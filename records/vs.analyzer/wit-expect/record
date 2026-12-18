@@ -2,21 +2,41 @@ vs-record 1
 name vs.analyzer/wit-expect
 source src/vs/analyzer.vs
 span sha256:3cdb06c6ccf1e3226977a861c24f3e997ab946fed1d39d76887d3323f57ed255 304
-module fn fn.wasm sha256:0a700752337a13836adbf386d619f6502a9bb5a264c0d69200629bd8b19755dd 1769 kind=1
+module fn fn.wasm sha256:6bdde9a21759fb53c4d88bc4f476fc82f8cad23fc4b1d87c63eff8df22c971a2 1741 kind=1
+module meta meta.wasm sha256:f995afcf7b5b328f65ed6863dca25cbc7c21690fd017f35e7161eb4c662079df 719 kind=0
 leaf fn 0 "js-nth"
-leaf fn 1 "values-equal"
-leaf fn 2 "expected "
-leaf fn 3 ""
-leaf fn 4 " \""
-leaf fn 5 "\""
-leaf fn 6 "str"
-leaf fn 7 ", got "
-leaf fn 8 "WIT parse error at "
-leaf fn 9 ":"
-leaf fn 10 ": "
-leaf fn 11 "vs.reader/reader-error!"
-leaf fn 12 "vs.core/rt-lng-bits"
-leaf fn 13 "vs.core/num-double"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "expected "
+leaf fn 4 ""
+leaf fn 5 " \""
+leaf fn 6 "\""
+leaf fn 7 "str"
+leaf fn 8 ", got "
+leaf fn 9 "WIT parse error at "
+leaf fn 10 ":"
+leaf fn 11 ": "
+leaf fn 12 "vs.reader/reader-error!"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "vs.core/num-double"
+leaf meta 0 "vs.analyzer/wit-expect"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wit-expect"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01toks"
+leaf meta 10 "\x01pos"
+leaf meta 11 "\x01kind"
+leaf meta 12 "\x01text"
+leaf meta 13 "\x01fnm"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/wit-at?
 inline vs.analyzer/wit-error
 inline vs.analyzer/wit-token
@@ -25,8 +45,5 @@ inline vs.analyzer/wit-token-text
 type 1 [:all [t0 t1 t2] [[:Arith :add t1 :long t2]] [:fn [[t0 t1 :string [:or :nil :string] :string] [:any [:no-summary "vs.reader/reader-error!"]]]]]
 typed 0 any,long,any,any,any>any fn$t0
 typed 1 any,double,any,any,any>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/wit-expect" ["toks" "pos" "kind" "text" "fnm"] [1 :if [2 :call "vs.analyzer/wit-at?" [3 :var "toks"] [4 :var "pos"] [5 :var "kind"] [6 :var "text"]] [7 :any "no-axiom +"] [8 :let "t" [9 :call "vs.analyzer/wit-token" [10 :var "toks"] [11 :var "pos"]] [12 :call "vs.analyzer/wit-error" [13 :var "fnm"] [14 :var "t"] [15 :any "no-axiom str"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

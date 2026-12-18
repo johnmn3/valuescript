@@ -6,4 +6,4 @@ module kbody k1.body sha256:0a77ba52a80e7b9075984f1c3a4c6f0746e0d0e32569b23315d8
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.ThreadUnsafePscr/stats"
 layout kernel
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

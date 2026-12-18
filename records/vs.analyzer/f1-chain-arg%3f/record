@@ -2,19 +2,33 @@ vs-record 1
 name vs.analyzer/f1-chain-arg?
 source src/vs/analyzer.vs
 span sha256:7aab6a7fd98463b3bc007185dad78919790b118764ba38ad795f11a0780a7633 165
-module fn fn.wasm sha256:536ef386a35d40cc18505d58fdb0c4a3d8e267ae9c111b150b6f3c8c800299a8 1223 kind=1
+module fn fn.wasm sha256:470bda053fbc5cd2d83e3eac9daff433eda0991c9606e56cf6352c6e63c7c1ca 1241 kind=1
+module meta meta.wasm sha256:3b9acb2f6717cd5d71f648d418ffb056f9276ffc6fdd90a6522e97d2f5db95ef 695 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "greater-than"
+leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
 leaf fn 3 "->>"
 leaf fn 4 "vs.analyzer/f1-core-head?"
 leaf fn 5 "vs.analyzer/f1-xthread-form?"
 leaf fn 6 "vs.analyzer/f1-thread-last-expand"
 leaf fn 7 "vs.analyzer/f1-step-kind-x"
+leaf meta 0 "vs.analyzer/f1-chain-arg?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f1-chain-arg?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c0"
+leaf meta 10 "\x01locals"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-any-thread-form?
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f1-chain-arg?" ["c0" "locals" "ns"] [1 :let "c" [2 :if [3 :call "vs.analyzer/f1-any-thread-form?" [4 :var "c0"] [5 :var "locals"] [6 :var "ns"]] [7 :call "vs.analyzer/f1-thread-last-expand" [8 :var "c0"]] [9 :var "c0"]] [10 :any "no-axiom not"]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

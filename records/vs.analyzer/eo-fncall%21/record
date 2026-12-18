@@ -2,36 +2,55 @@ vs-record 1
 name vs.analyzer/eo-fncall!
 source src/vs/analyzer.vs
 span sha256:25a1fe6ea7bec4e200ef7063f794eea09e68290adbe2dbdb3ce915f07feddc7b 969
-module fn fn.wasm sha256:614cf7f4e0ef37c0a5afe9f2eb60b2e5a6f6c4822f24467c60cf1722a6b7bd35 4207 kind=1
+module fn fn.wasm sha256:8d47d931b5fa2d44e281d6cb4602011890c32752981b534428f25ab1d07e7ac8 5698 kind=1
+module meta meta.wasm sha256:7d9c69112c98dbe93fc0c20a2888631760a97ec02773fabf187abaa31cec9ce0 698 kind=0
 leaf fn 0 "vs.analyzer/eo-unknown"
 leaf fn 1 "lookup-value"
 leaf fn 2 "?"
 leaf fn 3 "vs.analyzer/eo-ext"
-leaf fn 4 "count"
-leaf fn 5 "nth"
-leaf fn 6 "values-equal"
-leaf fn 7 "identity"
-leaf fn 8 "vs.analyzer/eo-call-unk"
-leaf fn 9 "vs.analyzer/eo-local-call!"
-leaf fn 10 ""
-leaf fn 11 "vs.analyzer/eo-rk"
-leaf fn 12 "deref"
-leaf fn 13 "vs.analyzer/eo-fate!"
-leaf fn 14 "vs.analyzer/form-set?"
-leaf fn 15 "form-count"
-leaf fn 16 "js-nth"
-leaf fn 17 "vs.analyzer/eo-core-class"
-leaf fn 18 "vs.analyzer/eo-core?"
-leaf fn 19 "vs.analyzer/eo-lab"
-leaf fn 20 "reset!"
+leaf fn 4 "vs.core/rt-count-raw"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "nth"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "identity"
+leaf fn 10 "vs.analyzer/eo-call-unk"
+leaf fn 11 "vs.analyzer/eo-local-call!"
+leaf fn 12 ""
+leaf fn 13 "vs.analyzer/eo-rk"
+leaf fn 14 "deref"
+leaf fn 15 "vs.analyzer/eo-fate!"
+leaf fn 16 "vs.analyzer/form-set?"
+leaf fn 17 "form-count"
+leaf fn 18 "vs.core/num-gt"
+leaf fn 19 "js-nth"
+leaf fn 20 "vs.analyzer/eo-core-class"
+leaf fn 21 "vs.analyzer/eo-core?"
+leaf fn 22 "vs.analyzer/eo-lab"
+leaf fn 23 "vs.core/num-bnot"
+leaf fn 24 "reset!"
+leaf meta 0 "vs.analyzer/eo-fncall!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-fncall!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01v"
+leaf meta 11 "\x01all"
+leaf meta 12 "\x01env"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-all-params?
 inline vs.analyzer/eo-builder-call?
 inline vs.analyzer/eo-env-get
 inline vs.analyzer/eo-escape!
 inline vs.analyzer/eo-label!
 type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any :ambiguous] [:or :nil [:list [:tuple [:any :loop-widen] [:any :loop-widen] [:any :loop-widen]]] [:vec [:or [:tuple :long :long :string] [:tuple [:any :loop-widen] [:any :loop-widen] [:any :loop-widen]]]] [:vec [:tuple :long :long :string]]] [:any :ambiguous]] [:any :ambiguous]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-fncall!" ["x" "v" "all" "env"] [1 :if [2 :any "no-axiom reader-keyword?"] [3 :if [4 :any "no-axiom nil?"] [5 :any "op var"] [6 :call "vs.analyzer/eo-ext" [7 :var "all"] [8 :const :other]]] [9 :if [10 :any "no-axiom reader-symbol?"] [11 :let "lv" [12 :if [13 :any "no-axiom nil?"] [14 :call "vs.analyzer/eo-env-get" [15 :var "env"] [16 :any "no-axiom reader-symbol-name"]] [17 :const nil]] [18 :if [19 :any "no-axiom nil?"] [20 :call "vs.analyzer/eo-call-unk" [21 :var "x"] [22 :var "all"] [23 :var "env"]] [24 :let "_" [25 :call "vs.analyzer/eo-local-call!" [26 :var "lv"] [27 :const :false]] [28 :let "_'1" [29 :if [30 :if [31 :any "no-axiom nil?"] [32 :const :true] [33 :call "vs.analyzer/eo-all-params?" [34 :var "lv"]]] [35 :const nil] [36 :call "vs.analyzer/eo-escape!" [37 :var "all"]]] [38 :any "op var"]]]]] [39 :if [40 :let "or__0" [41 :any "no-axiom form-vector?"] [42 :if [43 :var "or__0"] [44 :var "or__0"] [45 :let "or__1" [46 :any "no-axiom form-map?"] [47 :if [48 :var "or__1"] [49 :var "or__1"] [50 :call "vs.analyzer/form-set?" [51 :var "x"]]]]]] [52 :call "vs.analyzer/eo-ext" [53 :var "v"] [54 :const :other]] [55 :let "_'2" [56 :if [57 :call "vs.analyzer/eo-builder-call?" [58 :var "x"] [59 :var "env"]] [60 :const nil] [61 :call "vs.analyzer/eo-label!" [62 :const 64]]] [63 :let "_'3" [64 :if [65 :any "no-axiom nil?"] [66 :const nil] [67 :call "vs.analyzer/eo-escape!" [68 :var "all"]]] [69 :any "op var"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,19 +2,34 @@ vs-record 1
 name vs.macros/thread-last-core
 source src/vs/macros.vs
 span sha256:e7557aeeb0ad76d381446f3ba9acb80c663561174352bee81e60a407b2e952e6 338
-module fn fn.wasm sha256:5ba3dbd509d037e1902d200064c45cb54f0927277b67f6225bda371243ea69ae 1304 kind=1
+module fn fn.wasm sha256:5b529ef437dac4e9adcdf3c4882f837458986c5a3447edb10b2c9af534a35df2 5220 kind=1
+module meta meta.wasm sha256:523ee7200a579a3ae892ac5a0df2908af8a476c69197b240d572a75b5b719986 682 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
-leaf fn 1 "vs.macros/-fnth"
-leaf fn 2 "vs.form-runtime/isList"
-leaf fn 3 "vs.macros/-list-snoc"
-leaf fn 4 "vs.kernel-collections/reader_accum_new"
-leaf fn 5 "vs.kernel-collections/reader_accum_push"
-leaf fn 6 "vs.form-runtime/isVector"
-leaf fn 7 "vs.form-runtime/makeList"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "vs.form-runtime/isList"
+leaf fn 4 "vs.macros/-list-snoc"
+leaf fn 5 "vs.kernel-collections/reader_accum_new"
+leaf fn 6 "vs.kernel-collections/reader_accum_push"
+leaf fn 7 "vs.form-runtime/isVector"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.form-runtime/makeList"
+leaf meta 0 "vs.macros/thread-last-core"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01thread-last-core"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01forms"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list2
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/thread-last-core" ["x" "forms"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "forms"]] [4 :loop [["i" [5 :const 0]] ["result" [6 :var "x"]]] [7 :if [8 :any "no-axiom <"] [9 :let "form" [10 :call "vs.macros/-fnth" [11 :var "forms"] [12 :var "i"]] [13 :recur [14 :any "no-axiom +"] [15 :if [16 :call "vs.form-runtime/isList" [17 :var "form"]] [18 :call "vs.macros/-list-snoc" [19 :var "form"] [20 :var "result"]] [21 :call "vs.macros/-list2" [22 :var "form"] [23 :var "result"]]]]] [24 :var "result"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,27 +2,35 @@ vs-record 1
 name vs.analyzer/vs-foreign-analyze
 source src/vs/analyzer.vs
 span sha256:dcb51bd6d3a8b787d7e8d1db2c3a56794fd9d24c080fa4b7a926e7c5d19fd71d 391
-module fn fn.wasm sha256:5c4df6766b6fbe85ab2af328bc56c2c4f42ef1c28a49532dca3896fb41ecc2c7 1681 kind=1
+module fn fn.wasm sha256:95f145708deb19dd1c9f71325fcfa7f861574776487d0290b4ccabddc858a3f2 1110 kind=1
+module meta meta.wasm sha256:eb41045ef7c1dbbcb09e932b7d11d989932e35abb78c8fa71af1c5b5cf4d63bb 733 kind=0
 leaf fn 0 "vs.analyzer-scope/nsmod-ns"
 leaf fn 1 "vs.analyzer-scope/nsc-new"
 leaf fn 2 "js-nth"
 leaf fn 3 "form-count"
 leaf fn 4 "vs.analyzer-scope/nsmod-set-bound!"
-leaf fn 5 "vs.analyzer/f1-walk-q"
-leaf fn 6 "lookup-value"
-leaf fn 7 "deref"
-leaf fn 8 "vs.analyzer-scope/sc-parent"
-leaf fn 9 "vs.analyzer/f1-top-name"
-leaf fn 10 "vs.analyzer/vs-analyze-root"
-leaf fn 11 "vs.analyzer-scope/nsc-name"
-leaf fn 12 "/"
-leaf fn 13 "str"
-leaf fn 14 "reset!"
-leaf fn 15 "vs.analyzer/accumulator-push"
-inline vs.analyzer/vs-analyze
-type 1 [:all [t0 t1 t2] [[:Join [:or :nil t1] :nil t2]] [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-new"]] [:any [:no-summary "vs.analyzer-scope/nsmod-at"]] [:any [:no-summary "vs.analyzer/reader-accum-push"]] [:or :nil t0] [:or :nil t1]] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-foreign-analyze" ["acc" "wm" "fb" "scope" "opts"] [1 :let "mctx" [2 :call "vs.analyzer-scope/nsc-new" [3 :call "vs.analyzer-scope/nsmod-ns" [4 :var "wm"]]] [5 :let "forms" [6 :any "no-axiom form-nth"] [7 :let "n" [8 :any "no-axiom form-count"] [9 :let "_" [10 :call "vs.analyzer-scope/nsmod-set-bound!" [11 :var "wm"] [12 :any "no-axiom form-nth"]] [13 :let "_'1" [14 :loop [["i" [15 :const 0]]] [16 :if [17 :any "no-axiom <"] [18 :let "_'2" [19 :call "vs.analyzer/accumulator-push" [20 :var "acc"] [21 :call "vs.analyzer/vs-analyze" [22 :any "no-axiom form-nth"] [23 :var "scope"] [24 :var "mctx"] [25 :var "opts"]]] [26 :recur [27 :any "no-axiom +"]]] [28 :const nil]]] [29 :const nil]]]]]]]
-cost none :callee 3
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.analyzer/vs-analyze"
+leaf fn 8 "vs.analyzer/accumulator-push"
+leaf meta 0 "vs.analyzer/vs-foreign-analyze"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-foreign-analyze"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01acc"
+leaf meta 10 "\x01wm"
+leaf meta 11 "\x01fb"
+leaf meta 12 "\x01scope"
+leaf meta 13 "\x01opts"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1] [[:Join [:or :nil t0] :nil t1]] [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-new"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:any [:no-summary "vs.analyzer/reader-accum-push"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0]] :nil]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

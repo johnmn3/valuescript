@@ -1,23 +1,46 @@
 vs-record 1
 name vs.analyzer/tuple-force?
 source src/vs/analyzer.vs
-span sha256:d345762270b29d65f2c52ec7eddd8a8fe45f933237fc905109fc33e048862f0c 242
-module fn fn.wasm sha256:abe9fac6d59499e6bf8a817b49974d670ab588ca3f747af6ccdd4357e85dfe7e 1397 kind=1
+span sha256:96cc1e421af1de57de2f686eb70ade85077d43c093d3fb73668304a614f2ba5a 288
+module fn fn.wasm sha256:e25b620de5cdb4c2e61c892440630a476fc6f958d60a2bfac5b9e7a857a32384 2410 kind=1
+module meta meta.wasm sha256:a0859b9e570bbf538bcdc1cc8c86b51d6fbfe8dfc531e36af86ac67762187099 678 kind=0
 leaf fn 0 "VS_TUPLE"
 leaf fn 1 "System/getenv"
 leaf fn 2 "force"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.analyzer/tuple-force-skip"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.analyzer/shape-off-keys"
 leaf fn 5 "lookup-value"
 leaf fn 6 "deref"
-leaf fn 7 "vs.analyzer/user-def-meta?"
-leaf fn 8 "vs.analyzer/reader-form-meta-form"
-leaf fn 9 "form-count"
-leaf fn 10 "less-than"
-leaf fn 11 "less-or-equal"
+leaf fn 7 "VS_SHAPE_OFF"
+leaf fn 8 "vs.analyzer/shape-off-parse"
+leaf fn 9 "reset!"
+leaf fn 10 "vs.core/rt-count-raw"
+leaf fn 11 "vs.core/char-count"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "nth"
+leaf fn 14 "tuple"
+leaf fn 15 "vs.analyzer/tuple-force-skip"
+leaf fn 16 "vs.analyzer/user-def-meta?"
+leaf fn 17 "vs.analyzer/reader-form-meta-form"
+leaf fn 18 "form-count"
+leaf fn 19 "vs.core/num-lt"
+leaf fn 20 "vs.core/num-le"
+leaf meta 0 "vs.analyzer/tuple-force?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01tuple-force?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline vs.analyzer/shape-off?
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/tuple-force?" ["form" "ns"] [1 :let "and__0" [2 :any "no-axiom ="] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom not"] [7 :if [8 :var "and__1"] [9 :let "and__2" [10 :call "vs.analyzer/user-def-meta?" [11 :var "ns"]] [12 :if [13 :var "and__2"] [14 :let "and__3" [15 :any "no-axiom nil?"] [16 :if [17 :var "and__3"] [18 :let "and__4" [19 :any "no-axiom <"] [20 :if [21 :var "and__4"] [22 :any "no-axiom <="] [23 :var "and__4"]]] [24 :var "and__3"]]] [25 :var "and__2"]]] [26 :var "and__1"]]] [27 :var "and__0"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

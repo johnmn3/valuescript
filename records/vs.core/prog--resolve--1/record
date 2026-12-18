@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog--resolve--1
 source src/vs/core.vs
-span sha256:47d067b8c8046798dbc6ef0e06f99b8c7cfb8062190f072f41406012e851b52a 91
-module fn fn.wasm sha256:c9ec4c85eaacb9d7b1706065cc34ce855e1aa925b335aab62265c2c700a771f6 1041 kind=1
+span sha256:90e9c929d457584fb3b6fd0787c5ff5682de038a3d58080efc25ae6f38038aee 107
+module fn fn.wasm sha256:9f3c50b962acbd539a98f88c10c4771bac930042847fc9e8b16a3469034a222f 1201 kind=1
+module meta meta.wasm sha256:b020374a3d91518dcb906772fd0ca96db94548f4c215839483ba1f9f8e8402ad 664 kind=0
 leaf fn 0 " vs-load-ns"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -14,12 +15,26 @@ leaf fn 7 "vs.core/rt-ns-name"
 leaf fn 8 "vs.core/prog--contains?--2"
 leaf fn 9 "vs.core/rt-sym?"
 leaf fn 10 "vs.core/prog-h-resolve-in"
-leaf fn 11 "vs.core/prog-h-cast-error"
+leaf fn 11 "vs.core/rt-var?"
+leaf fn 12 "resolve"
+leaf fn 13 "vs.core/admit-var!"
+leaf fn 14 "vs.core/prog-h-cast-error"
+leaf meta 0 "vs.core/prog--resolve--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--resolve--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sym"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-load-ns
 inline vs.core/prog-h-ns-resolve
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-struct-shape"]]] [:any [:no-summary "vs.core/rt-nil"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--resolve--1" ["sym"] [1 :any "no-axiom vs.core/prog-h-ns-resolve"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

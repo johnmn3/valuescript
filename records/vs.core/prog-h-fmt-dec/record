@@ -2,19 +2,36 @@ vs-record 1
 name vs.core/prog-h-fmt-dec
 source src/vs/core.vs
 span sha256:e5adcb3d774e88005103125ff5acb91e392060eed0dcb001407f5e4f4183d10f 100
-module fn fn.wasm sha256:464eb08488ce8f13b9695e6318283e7cda5a47c824ec582cc2accd0d9740ffc5 1040 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "0"
-leaf fn 2 ""
-leaf fn 3 "vs.core/rt-floor-div"
-leaf fn 4 "0123456789abcdef"
-leaf fn 5 "vs.core/rt-ssub"
-leaf fn 6 "vs.core/rt-scat"
-leaf fn 7 "vs.core/prog-h-fmt-big-dec"
+module fn fn.wasm sha256:8d688607848e4ad19f8f0d1fcc99b7a5b884c7fa92a09b8463ef79d2e076463a 2257 kind=1
+module meta meta.wasm sha256:689fedf175ab061480a2bd26940edc6ffba2c4b1b7d0cc36fd9c48e6054a9e0c 658 kind=0
+leaf fn 0 "0"
+leaf fn 1 ""
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.core/rt-floor-div"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-sub"
+leaf fn 7 "0123456789abcdef"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "vs.core/rt-ssub"
+leaf fn 10 "vs.core/rt-scat"
+leaf fn 11 "vs.core/prog-h-fmt-big-dec"
+leaf fn 12 "vs.core/num-lt"
+leaf meta 0 "vs.core/prog-h-fmt-dec"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-fmt-dec"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-fmt-radix
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t1 :double t2] [:Arith :div t0 :double t3] [:Arith :mul t3 :double t1]] [:fn [[t0] [:any [:no-summary "vs.core/rt-scat"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-fmt-dec" ["v"] [1 :if [2 :any "no-axiom <"] [3 :any "no-axiom vs.core/prog-h-fmt-radix"] [4 :any "no-axiom vs.core/prog-h-fmt-big-dec"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

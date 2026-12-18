@@ -1,29 +1,43 @@
 vs-record 1
 name vs.core/prog--random-sample--2
 source src/vs/core.vs
-span sha256:0670a79e84b32d4843c9257419b9d2c72872e2f9218d2da49623d28c35792134 97
-module fn fn.wasm sha256:9beac907dc35ddbb40560b8c1930b9c5f46121936695cd9e36e61655ca95694d 963 kind=1
-module clo-090742ece40a819f clo-090742ece40a819f.wasm sha256:ac1fb209531d481b862804e45e589fdebc0348e2d4450080e0b245b445b65c17 601 kind=1 cid=clo-090742ece40a819f capc=1 argc=1
-leaf fn 0 "clo-090742ece40a819f"
+span sha256:c663c71d4c35e13b0f04de138e4031db0ea3abb0a1e6c25db7e9398571dc3cb9 105
+module fn fn.wasm sha256:3e073f07ab02831a2a5564cd4a57ed686fb0f6b445746eac2810cee9dbfd0943 985 kind=1
+module clo-a1f4f23f417a3b71 clo-a1f4f23f417a3b71.wasm sha256:75f05ee218150995e2c8677c5b188712cfd546ccce2228352e1fb0da8615fefe 945 kind=1 cid=clo-a1f4f23f417a3b71 capc=1 argc=1
+module meta meta.wasm sha256:e33de30cd63b59c0a360b6d667ae45b598aface10a188f502c0912795c1a6940 686 kind=0
+leaf fn 0 "clo-a1f4f23f417a3b71"
 leaf fn 1 "vs.core/rt-map?"
 leaf fn 2 "vs.core/rt-sorted?"
 leaf fn 3 "\x02:vs-type"
 leaf fn 4 "vs.core/rt-nil"
 leaf fn 5 "vs.core/-c2-get3"
 leaf fn 6 "vs.thread/AsyncIterable"
-leaf fn 7 "values-equal"
+leaf fn 7 "vs.core/num-equals"
 leaf fn 8 "vs.core/prog-h-filter-async-wasm"
 leaf fn 9 "vs.core/prog-h-jview"
 leaf fn 10 "vs.core/prog-h-lzhof"
-leaf clo-090742ece40a819f 0 "vs.core/prog-h-rand-next"
-leaf clo-090742ece40a819f 1 "vs.core/prog--unsigned-bit-shift-right--2"
-leaf clo-090742ece40a819f 2 "vs.core/rt-num"
-leaf clo-090742ece40a819f 3 "less-than"
+leaf clo-a1f4f23f417a3b71 0 "vs.core/prog-h-rand-next"
+leaf clo-a1f4f23f417a3b71 1 "vs.core/prog--unsigned-bit-shift-right--2"
+leaf clo-a1f4f23f417a3b71 2 "vs.core/num-double"
+leaf clo-a1f4f23f417a3b71 3 "vs.core/rt-num"
+leaf clo-a1f4f23f417a3b71 4 "vs.core/num-lt"
+leaf meta 0 "vs.core/prog--random-sample--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--random-sample--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "\x01c"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--filter
 inline vs.core/prog-h-rand-double
 type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/rt-passoc"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--random-sample--2" ["p" "c"] [1 :any "no-axiom vs.core/prog--filter"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

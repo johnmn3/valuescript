@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/future-core
 source src/vs/macros.vs
 span sha256:2670b16820845d330e5cb8844a806fbfd4c8bf7c8549cba8996d34ffab31012f 274
-module fn fn.wasm sha256:7f0bec2dd41fc72ece485efbde208ce8a9cdfacfd8aa9de5f9432c6d21cdb1b8 2503 kind=1
+module fn fn.wasm sha256:ecd8babd5f8666224d60d344ec8f89841b7af2de22c9d17d2dd2877210a6c57c 3992 kind=1
+module meta meta.wasm sha256:f076bf705de5f550efb232e3ecf0914c25d135cd1d16bac1fefdc4427acef44f 659 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "java.lang.IllegalArgumentException"
@@ -15,11 +16,27 @@ leaf fn 8 "fn"
 leaf fn 9 "vs.kernel-collections/reader_accum_new"
 leaf fn 10 "vs.form-runtime/isVector"
 leaf fn 11 "vs.form-runtime/isList"
-leaf fn 12 "vs.macros/-fnth"
-leaf fn 13 "vs.kernel-collections/reader_accum_push"
-leaf fn 14 "vs.form-runtime/makeVector"
-leaf fn 15 "vs.macros/one-or-do"
-leaf fn 16 "vs.form-runtime/makeList"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.macros/-fnth"
+leaf fn 14 "vs.kernel-collections/reader_accum_push"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.form-runtime/makeVector"
+leaf fn 17 "vs.macros/one-or-do"
+leaf fn 18 "vs.form-runtime/makeList"
+leaf meta 0 "vs.macros/future-core"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01future-core"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01body"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list2
 inline vs.macros/-list3
 inline vs.macros/-sym
@@ -27,8 +44,5 @@ inline vs.macros/-throw-err
 inline vs.macros/-val-eq
 inline vs.macros/-vec0
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/future-core" ["body"] [1 :if [2 :call "vs.macros/-val-eq" [3 :call "vs.form-runtime/formCount" [4 :var "body"]] [5 :const 0]] [6 :call "vs.macros/-throw-err" [7 :const :other]] [8 :call "vs.macros/-list2" [9 :call "vs.macros/-sym" [10 :const :other]] [11 :call "vs.macros/-list3" [12 :call "vs.macros/-sym" [13 :const :other]] [14 :call "vs.macros/-vec0"] [15 :call "vs.macros/one-or-do" [16 :var "body"]]]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

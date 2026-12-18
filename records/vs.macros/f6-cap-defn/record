@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/f6-cap-defn
 source src/vs/macros.vs
 span sha256:241db671e656a62c26387b1c717bb18021bfbe4cff9e14ba9057ebd4f1c6862d 477
-module fn fn.wasm sha256:96fe5e86194a772864e235d3994b98af44dce0e42a96d176d468af9a939f58ff 2025 kind=1
+module fn fn.wasm sha256:eca6a6497d9f189f79dbcb90064b28a860cbf8cf9a528e583c3cd4874ecca418 3514 kind=1
+module meta meta.wasm sha256:1b558d76677b68da5185efe9c405f0e51123b08496a461b0b8371bba7689c5d3 657 kind=0
 leaf fn 0 "def"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "__f6cap"
@@ -15,15 +16,28 @@ leaf fn 8 "vs.kernel-collections/reader_accum_push"
 leaf fn 9 "vs.form-runtime/isVector"
 leaf fn 10 "vs.form-runtime/isList"
 leaf fn 11 "vs.form-runtime/formCount"
-leaf fn 12 "vs.macros/-fnth"
-leaf fn 13 "vs.form-runtime/makeList"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.macros/-fnth"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "vs.form-runtime/makeList"
+leaf meta 0 "vs.macros/f6-cap-defn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-cap-defn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01rf"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-core-sym
 inline vs.macros/-list2
 inline vs.macros/-list3
 inline vs.macros/-sym
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/f6-cap-defn" ["rf"] [1 :call "vs.macros/-list3" [2 :call "vs.macros/-sym" [3 :const :other]] [4 :call "vs.macros/-sym" [5 :any "str of other than a text and a raw number"]] [6 :call "vs.macros/-list2" [7 :call "vs.macros/-core-sym" [8 :const :other]] [9 :call "vs.macros/-list2" [10 :call "vs.macros/-sym" [11 :const :other]] [12 :var "rf"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

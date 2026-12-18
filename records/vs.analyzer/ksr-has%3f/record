@@ -2,19 +2,34 @@ vs-record 1
 name vs.analyzer/ksr-has?
 source src/vs/analyzer.vs
 span sha256:6bc2022835364a8d978dc25067c43e7c0c6ace47fde5cff1d3fd55242b438729 882
-module fn fn.wasm sha256:1c01b892b424a6ad9561f073178bee5dc3a416d007d2554e014a23887ee53ad8 3256 kind=1
+module fn fn.wasm sha256:1c3c2a36670d79edc4ca4bf1cbcdc2490946f6d9339947243d4ff68fbb6e7f5f 4263 kind=1
+module meta meta.wasm sha256:5d96bb5578786a41ce8460962b7498ca84d4efb3321e34fe4f6d569a52dd4f4a 657 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "reduce"
-leaf fn 3 "values-equal"
-leaf fn 4 "loop"
-leaf fn 5 "vs.analyzer/auto-walk-skip-head?"
-leaf fn 6 "comment"
-leaf fn 7 "vs.analyzer/ksr-has?"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "reduce"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "loop"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.analyzer/auto-walk-skip-head?"
+leaf fn 9 "comment"
+leaf fn 10 "vs.analyzer/ksr-has?"
+leaf meta 0 "vs.analyzer/ksr-has?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ksr-has?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ksr-loop-map-init?
 type 1 [:fn [[[:any [:no-summary "form-nth"]]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ksr-has?" ["form"] [1 :if [2 :any "no-axiom form-list?"] [3 :let "n" [4 :any "no-axiom form-count"] [5 :let "h" [6 :if [7 :any "no-axiom >"] [8 :any "no-axiom form-nth"] [9 :const nil]] [10 :let "hn" [11 :if [12 :if [13 :any "no-axiom nil?"] [14 :const :false] [15 :any "no-axiom reader-symbol?"]] [16 :any "no-axiom reader-symbol-name"] [17 :const nil]] [18 :if [19 :if [20 :any "no-axiom nil?"] [21 :const :false] [22 :let "or__0" [23 :if [24 :any "no-axiom >"] [25 :any "no-axiom ="] [26 :const :false]] [27 :if [28 :var "or__0"] [29 :var "or__0"] [30 :if [31 :any "no-axiom ="] [32 :if [33 :any "no-axiom >"] [34 :call "vs.analyzer/ksr-loop-map-init?" [35 :any "no-axiom form-nth"]] [36 :const :false]] [37 :const :false]]]]] [38 :const :true] [39 :if [40 :if [41 :any "no-axiom nil?"] [42 :const :false] [43 :if [44 :any "no-axiom nil?"] [45 :let "or__0'1" [46 :call "vs.analyzer/auto-walk-skip-head?" [47 :var "hn"]] [48 :if [49 :var "or__0'1"] [50 :var "or__0'1"] [51 :any "no-axiom ="]]] [52 :const :false]]] [53 :const :false] [54 :loop [["i" [55 :const 0]]] [56 :if [57 :any "no-axiom <"] [58 :if [59 :call "vs.analyzer/ksr-has?" [60 :any "no-axiom form-nth"]] [61 :const :true] [62 :recur [63 :any "no-axiom +"]]] [64 :const :false]]]]]]]] [65 :if [66 :any "no-axiom form-vector?"] [67 :let "n'1" [68 :any "no-axiom form-count"] [69 :loop [["i'1" [70 :const 0]]] [71 :if [72 :any "no-axiom <"] [73 :if [74 :call "vs.analyzer/ksr-has?" [75 :any "no-axiom form-nth"]] [76 :const :true] [77 :recur [78 :any "no-axiom +"]]] [79 :const :false]]]] [80 :const :false]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,23 +2,44 @@ vs-record 1
 name vs.analyzer/rvm-if-hit?
 source src/vs/analyzer.vs
 span sha256:1fc84d435dadd64aef678adca628d1d454387130a8d86695eeb48dae7192c8b8 850
-module fn fn.wasm sha256:34d9c820852f1b3c78f08cfe758f45cfb2d778452a9d2389f1879ac054424439 3835 kind=1
+module fn fn.wasm sha256:0e7d26dd609c7bf849dd7edda9d6732271dc76b95f8a3969fc68cb76a4c098fd 4152 kind=1
+module meta meta.wasm sha256:2968bbb320dedfcb03b58677e545b5f58841252539c78eed3a40c46e64ce5d5f 729 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "values-equal"
-leaf fn 3 "if"
-leaf fn 4 "vs.analyzer-scope/sc-lookup"
-leaf fn 5 "vs.analyzer/lu-macro?"
-leaf fn 6 "#"
-leaf fn 7 "/"
-leaf fn 8 "str"
-leaf fn 9 "greater-or-equal"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "if"
+leaf fn 5 "vs.analyzer-scope/sc-lookup"
+leaf fn 6 "vs.analyzer/lu-macro?"
+leaf fn 7 "#"
+leaf fn 8 "/"
+leaf fn 9 "vs.core/num-sub"
+leaf fn 10 "str"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "vs.core/num-ge"
+leaf meta 0 "vs.analyzer/rvm-if-hit?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rvm-if-hit?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01h"
+leaf meta 11 "\x01r"
+leaf meta 12 "\x01names"
+leaf meta 13 "\x01scope"
+leaf meta 14 "\x01ns"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/local-head?
 inline vs.analyzer/rv-index
 inline vs.analyzer/rv-usym?
-type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 t2 t3 [:or :nil t4] [:or :nil t5]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/rvm-if-hit?" ["f" "h" "r" "names" "scope" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :if [4 :any "no-axiom >"] [5 :let "t" [6 :any "no-axiom form-nth"] [7 :if [8 :if [9 :any "no-axiom form-list?"] [10 :any "no-axiom ="] [11 :const :false]] [12 :let "ih" [13 :any "no-axiom form-nth"] [14 :let "x" [15 :any "no-axiom form-nth"] [16 :let "y" [17 :any "no-axiom form-nth"] [18 :if [19 :if [20 :call "vs.analyzer/rv-usym?" [21 :var "ih"]] [22 :if [23 :any "no-axiom ="] [24 :any "no-axiom not"] [25 :const :false]] [26 :const :false]] [27 :if [28 :if [29 :call "vs.analyzer/rv-usym?" [30 :var "x"]] [31 :call "vs.analyzer/rv-usym?" [32 :var "y"]] [33 :const :false]] [34 :if [35 :let "or__0" [36 :any "no-axiom ="] [37 :if [38 :var "or__0"] [39 :var "or__0"] [40 :any "no-axiom ="]]] [41 :if [42 :if [43 :call "vs.analyzer/local-head?" [44 :any "no-axiom reader-symbol-name"] [45 :var "scope"]] [46 :const :false] [47 :any "no-axiom not"]] [48 :any "no-axiom >="] [49 :const :false]] [50 :const :false]] [51 :const :false]] [52 :const :false]]]]] [53 :const :false]]] [54 :const :false]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t4]] :boolean]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

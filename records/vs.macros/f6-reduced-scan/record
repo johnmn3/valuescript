@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/f6-reduced-scan
 source src/vs/macros.vs
 span sha256:c3f926604d24b05eb32216f2f9f6c4ba6a5dfface768581317e435300681c723 496
-module fn fn.wasm sha256:24f57d1eaa2ecdcbcbfaeb08d64d0f4c3eea766c5231e43e7319bee5cc08763c 2379 kind=1
+module fn fn.wasm sha256:ffff59b841cabda7e1b93d1d702e5c388cf6e59cfd07efc85a9df847d5892343 5310 kind=1
+module meta meta.wasm sha256:8b2e3065cca4a138f9ac45eacca25cb809c534666dfbab519891bfcf02f96bec 683 kind=0
 leaf fn 0 "reduced"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "clojure.core"
@@ -11,12 +12,27 @@ leaf fn 4 "vs.form-runtime/isList"
 leaf fn 5 "vs.form-runtime/isVector"
 leaf fn 6 "vs.reader-host/isSet"
 leaf fn 7 "vs.form-runtime/formCount"
-leaf fn 8 "vs.macros/-fnth"
-leaf fn 9 "vs.macros/f6-reduced-scan"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.macros/-fnth"
+leaf fn 10 "vs.macros/f6-reduced-scan"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "vs.core/num-add"
+leaf meta 0 "vs.macros/f6-reduced-scan"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-reduced-scan"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01depth"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/f6-sym-named?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0] :none] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/f6-reduced-scan" ["form" "depth"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :call "vs.macros/f6-sym-named?" [4 :var "form"] [5 :const :other]] [6 :if [7 :let "or__0" [8 :call "vs.form-runtime/isList" [9 :var "form"]] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :let "or__1" [14 :call "vs.form-runtime/isVector" [15 :var "form"]] [16 :if [17 :var "or__1"] [18 :var "or__1"] [19 :let "or__2" [20 :any "no-axiom form-map?"] [21 :if [22 :var "or__2"] [23 :var "or__2"] [24 :call "vs.reader-host/isSet" [25 :var "form"]]]]]]]] [26 :if [27 :any "no-axiom <"] [28 :let "n" [29 :call "vs.form-runtime/formCount" [30 :var "form"]] [31 :loop [["i" [32 :const 0]]] [33 :if [34 :any "no-axiom <"] [35 :if [36 :call "vs.macros/f6-reduced-scan" [37 :call "vs.macros/-fnth" [38 :var "form"] [39 :var "i"]] [40 :any "no-axiom +"]] [41 :const :true] [42 :recur [43 :any "no-axiom +"]]] [44 :const :false]]]] [45 :const :true]] [46 :const :false]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

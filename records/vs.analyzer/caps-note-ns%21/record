@@ -1,0 +1,52 @@
+vs-record 1
+name vs.analyzer/caps-note-ns!
+source src/vs/analyzer.vs
+span sha256:1d43174bab394442162f651e4adcadceeea50927824a0339378fac6d49a1d618 581
+module fn fn.wasm sha256:fb4d4e6360265749c402f0fd585090ff6eca19e19855a21be1e053acce0843d6 2475 kind=1
+module clo-a4d7997882172577 clo-a4d7997882172577.wasm sha256:ed957df3d19b09eb21451c5126257f6d06a6d8572982b11b6233bd1ad24b562f 352 kind=1 cid=clo-a4d7997882172577 capc=2 argc=1
+module clo-eaf288d2fb97d6b4 clo-eaf288d2fb97d6b4.wasm sha256:ed957df3d19b09eb21451c5126257f6d06a6d8572982b11b6233bd1ad24b562f 352 kind=1 cid=clo-eaf288d2fb97d6b4 capc=2 argc=1
+module clo-4dd58dcd6956a52d clo-4dd58dcd6956a52d.wasm sha256:d6c9690df9f4099da4c74121899aa341d4f1761e4bcd59a9da5246b2da40fae2 368 kind=1 cid=clo-4dd58dcd6956a52d capc=1 argc=1
+module meta meta.wasm sha256:5c4e5b225bdc2b464dd6de37f1347875072baccf088cf0be5f6407e2e0c9f5e9 668 kind=0
+leaf fn 0 "form-count"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "ns"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "identity"
+leaf fn 6 "vs.analyzer/reader-symbol-meta-form"
+leaf fn 7 "caps"
+leaf fn 8 "vs.analyzer/caps-meta-get"
+leaf fn 9 "grant"
+leaf fn 10 "vs.core/rt-win-open"
+leaf fn 11 "vs.core/rt-win-q1"
+leaf fn 12 "vs.core/rt-win-q2"
+leaf fn 13 "vs.analyzer/caps-ns-decl"
+leaf fn 14 "lookup-value"
+leaf fn 15 "clo-a4d7997882172577"
+leaf fn 16 "vs.core/prog-h-state-swap-stmt2"
+leaf fn 17 "vs.analyzer/caps-ns-grant"
+leaf fn 18 "clo-eaf288d2fb97d6b4"
+leaf fn 19 "vs.analyzer/caps-started"
+leaf fn 20 "clo-4dd58dcd6956a52d"
+leaf fn 21 "vs.analyzer/caps-ns-add-require"
+leaf clo-a4d7997882172577 0 "vs.core/rt-passoc"
+leaf clo-eaf288d2fb97d6b4 0 "vs.core/rt-passoc"
+leaf clo-4dd58dcd6956a52d 0 "vs.core/rt-passoc"
+leaf meta 0 "vs.analyzer/caps-note-ns!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01caps-note-ns!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form0"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+inline vs.analyzer/eo-ns-form-name
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

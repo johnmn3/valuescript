@@ -2,27 +2,40 @@ vs-record 1
 name vs.jit-wasm/w5-eqk-k
 source src/vs/jit_wasm.vs
 span sha256:10c398cda38f39b29852ea5c5a98844e8dd98255d1107cd8f2c89dbd67ab8316 259
-module fn fn.wasm sha256:d99398685b6139035a7efe027ed1cced9e971c0e3cbef1753cecf743f825d3a6 1275 kind=1
-module clo-190ca97d46455d0b clo-190ca97d46455d0b.wasm sha256:32b4fd77335d4b75b0fb26a9b52e8681349c38e0ccf11a933b0dc46d386c78a4 1033 kind=1 cid=clo-190ca97d46455d0b capc=0 argc=1
+module fn fn.wasm sha256:19f21a43dadaa912a61735f4adaa637cbcc91bee2fca78091b2cae8590a51a01 1290 kind=1
+module clo-395e14936ceaf1be clo-395e14936ceaf1be.wasm sha256:b1bb94ce5f88f9f82c10fe018993c7c84e06af02dd08b8f2bb1ef1f50c263944 1336 kind=1 cid=clo-395e14936ceaf1be capc=0 argc=1
+module meta meta.wasm sha256:9591b157ddfbfe0f36861b5238b328bdd5f21d7caa34a94006556c991a370750 657 kind=0
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "clo-190ca97d46455d0b"
+leaf fn 2 "clo-395e14936ceaf1be"
 leaf fn 3 "vs.jit-wasm/w5-lit-i32?"
-leaf fn 4 "greater-or-equal"
-leaf fn 5 "less-or-equal"
-leaf clo-190ca97d46455d0b 0 "values-equal"
-leaf clo-190ca97d46455d0b 1 "kind"
-leaf clo-190ca97d46455d0b 2 "vs.jit-wasm/ir-get"
-leaf clo-190ca97d46455d0b 3 "value"
-leaf clo-190ca97d46455d0b 4 "greater-or-equal"
-leaf clo-190ca97d46455d0b 5 "less-or-equal"
+leaf fn 4 "vs.core/num-ge"
+leaf fn 5 "vs.core/num-le"
+leaf clo-395e14936ceaf1be 0 "vs.core/num-equals"
+leaf clo-395e14936ceaf1be 1 "kind"
+leaf clo-395e14936ceaf1be 2 "vs.jit-wasm/ir-get"
+leaf clo-395e14936ceaf1be 3 "vs.core/rt-lng-bits"
+leaf clo-395e14936ceaf1be 4 "value"
+leaf clo-395e14936ceaf1be 5 "vs.core/num-ge"
+leaf clo-395e14936ceaf1be 6 "vs.core/num-le"
+leaf meta 0 "vs.jit-wasm/w5-eqk-k"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-eqk-k"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01test"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-lit-int
 inline vs.jit-wasm/w5-lit-i32?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :long]]]
 typed 0 any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-eqk-k" ["test"] [1 :let "a0" [2 :call "vs.jit-wasm/call-arg" [3 :var "test"] [4 :const 0]] [5 :let "a1" [6 :call "vs.jit-wasm/call-arg" [7 :var "test"] [8 :const 1]] [9 :let "k?" [10 :fn []] [11 :if [12 :let "a" [13 :var "a1"] [14 :if [15 :call "vs.jit-wasm/w5-lit-i32?" [16 :var "a"]] [17 :let "v" [18 :call "vs.jit-wasm/ir-lit-int" [19 :var "a"]] [20 :let "and__0" [21 :any "no-axiom >="] [22 :if [23 :var "and__0"] [24 :any "no-axiom <="] [25 :var "and__0"]]]] [26 :const :false]]] [27 :const 1] [28 :if [29 :let "a'1" [30 :var "a0"] [31 :if [32 :call "vs.jit-wasm/w5-lit-i32?" [33 :var "a'1"]] [34 :let "v'1" [35 :call "vs.jit-wasm/ir-lit-int" [36 :var "a'1"]] [37 :let "and__0'1" [38 :any "no-axiom >="] [39 :if [40 :var "and__0'1"] [41 :any "no-axiom <="] [42 :var "and__0'1"]]]] [43 :const :false]]] [44 :const 0] [45 :const -1]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

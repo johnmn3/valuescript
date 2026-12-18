@@ -3,6 +3,7 @@ name vs.cost.axioms/divmod-box-why
 source src/vs/cost/axioms.vs
 span sha256:49014836bbd022ec06c22fd8beb16d5e9fc7d7020fcfdbf266dcc62065b088ca 222
 module value value.wasm sha256:56950809bee61eb5a9d7455bbd45c8f219b0a6b3ca2ca33d50a2c2f007ed2f8d 602 kind=2
+module meta meta.wasm sha256:fe197db3d30a1c0927e25e7c2db7e13834594ea3e8412d3bd490b392c7e4542a 631 kind=0
 leaf value 0 "src/vs/kernel/wasm/program_runtime.vs:4359-4360, the num-quot and num-rem rows -> :4018 n_qr (a zero divisor throws, :4021 nr_div0): "
 leaf value 1 "vs.cost.axioms/box-result"
 leaf value 2 "lookup-value"
@@ -10,9 +11,18 @@ leaf value 3 ". "
 leaf value 4 "vs.cost.axioms/box-around"
 leaf value 5 ". So 3 + 3 + 1 = 7"
 leaf value 6 "str"
+leaf meta 0 "vs.cost.axioms/divmod-box-why"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.axioms"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01divmod-box-why"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 :string
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.axioms/divmod-box-why" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

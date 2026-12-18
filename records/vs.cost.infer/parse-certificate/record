@@ -3,10 +3,25 @@ name vs.cost.infer/parse-certificate
 source src/vs/cost/infer.vs
 span sha256:43d047650c0a06b5a4008563a8cfe1ebdeb6312746c7fef44e1a3bd95b71db80 270
 module fn fn.wasm sha256:ba60a2427ea18fc01d46e3efde0158d27b9bb5246ec9cc055fc97889dddad5b3 373 kind=1
+module meta meta.wasm sha256:73a8bc89b4c9bf300f10e913e53c5c242acb053e9ed757c1fd766c24e1c290f9 935 kind=0
 leaf fn 0 "vs.cost.infer/parse-cert"
-type 1 [:fn [[:string] [:named {:callees [:any [:no-summary "vs.core/rt-kvmap-own"]] :claims [:tuple] :lp [:any [:no-summary "vs.core/rt-kvmap-own"]]}]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/parse-certificate" ["text"] [1 :call "vs.cost.infer/parse-cert" [2 :var "text"] [3 :const nil]]]
-cost none :callee 1
+leaf meta 0 "vs.cost.infer/parse-certificate"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01parse-certificate"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "a certificate's lines as data: {:resources [\xe2\x80\xa6] :axioms id :cir :lp {\"c.1\" lf \xe2\x80\xa6} :bound lf :c15 lf :kept lf\x0a   :callees {name {resource lf}} :claims [\xe2\x80\xa6] :none [reason node]} \xe2\x80\x94 the keys its lines give"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01text"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2] [[:Counted t0] [:Counted t1] [:Join [:tuple t0] [:vec [:any [:no-summary "vs.core/rt-text-subs3"]]] t2] [:Seqable t2 t1]] [:fn [[t0] [:named {:callees [:any [:no-summary "vs.core/rt-kvmap-own"]] :claims [:tuple] :lp [:any [:no-summary "vs.core/rt-kvmap-own"]]}]]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

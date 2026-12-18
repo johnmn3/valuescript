@@ -1,17 +1,32 @@
 vs-record 1
 name vs.core/prog-h-reduce-cycle
 source src/vs/core.vs
-span sha256:86e56c36560c042b3643adb0e240e135f201e669c8b2f3c8c4f27d982e122c43 316
+span sha256:a0288ec48ee7e5f59d55b8f851352cee42da12faa93194c8f424f91f81a609e6 324
 module fn fn.wasm sha256:e32d21730b4bb6c6b001186c42d6e393c8e5f6f2b1032845a8534c022e31e26f 1193 kind=1
+module meta meta.wasm sha256:4c8bc6104fff2bb71622fc0be07f3ced808751849602c1b6935b99082c5edd38 712 kind=0
 leaf fn 0 "vs.core/prog--next"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/prog--first"
 leaf fn 3 "vs.core/rt-call2"
 leaf fn 4 "vs.core/prog-h-reduced?"
+leaf meta 0 "vs.core/prog-h-reduce-cycle"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-reduce-cycle"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01init"
+leaf meta 11 "\x01c"
+leaf meta 12 "\x01seeded"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-cycle-next
 type 1 [:fn [[[:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]]] [:any [:no-summary "vs.core/rt-hof-at"]]]] [:any [:no-summary "vs.core/rt-nil"]] [:any :call-any] [:or :boolean :nil]] [:any [:no-summary "vs.core/frame-slot-offset"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-reduce-cycle" ["f" "init" "c" "seeded"] [1 :let "s0" [2 :any "no-axiom vs.core/frame-slot-offset"] [3 :loop [["s" [4 :if [5 :var "seeded"] [6 :var "s0"] [7 :any "no-axiom vs.core/prog-h-cycle-next"]]] ["acc" [8 :if [9 :var "seeded"] [10 :var "init"] [11 :any "no-axiom vs.core/prog--first"]]]] [12 :let "r" [13 :any "no-axiom vs.core/rt-call2"] [14 :if [15 :any "no-axiom vs.core/prog-h-reduced?"] [16 :any "no-axiom vs.core/frame-slot-offset"] [17 :recur [18 :any "no-axiom vs.core/prog-h-cycle-next"] [19 :var "r"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

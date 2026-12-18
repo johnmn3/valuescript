@@ -1,29 +1,45 @@
 vs-record 1
 name vs.analyzer/rd-earlier-reader-desc
 source src/vs/analyzer.vs
-span sha256:cf0f1ee40bfdbde8f682c1c458acd72c7fca730fafbd570b6278014dccb1b6fc 408
-module fn fn.wasm sha256:35bd3080af50bfc138486b0dced4ad8bd3d6bd350487951d52cbd5f5951826ef 1232 kind=1
+span sha256:c12718de20e53cba18c92ef88ef3ec396366dd6136e0057bb8a298c279e5b407 434
+module fn fn.wasm sha256:47cd4f2ec98fe9dc2578ad4286d4d89bf1ba446cf65776b49802d1fe4dd6e86f 1498 kind=1
+module meta meta.wasm sha256:66694d15027ee4bcfc17934f489e736750411cc31ea6574eaa41cf06d45521fa 683 kind=0
 leaf fn 0 "vs.analyzer/rd-forms"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "count"
-leaf fn 4 "nth"
-leaf fn 5 "vs.analyzer/rd-reads?"
-leaf fn 6 "vs.analyzer/rd-read-leaf"
-leaf fn 7 "pr-str"
-leaf fn 8 "form "
-leaf fn 9 "/"
-leaf fn 10 " LEAF "
-leaf fn 11 "subs"
-leaf fn 12 " SYM ns="
-leaf fn 13 " name="
-leaf fn 14 "str"
-leaf fn 15 ""
-leaf fn 16 "none"
+leaf fn 3 "vs.core/rt-count-raw"
+leaf fn 4 "vs.core/char-count"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "nth"
+leaf fn 7 "vs.analyzer/rd-reads?"
+leaf fn 8 "vs.analyzer/rd-read-leaf"
+leaf fn 9 "pr-str"
+leaf fn 10 "form "
+leaf fn 11 "/"
+leaf fn 12 " LEAF "
+leaf fn 13 "vs.core/byte-count"
+leaf fn 14 "vs.core/num-gt"
+leaf fn 15 "vs.core/byte-subs"
+leaf fn 16 " SYM ns="
+leaf fn 17 " name="
+leaf fn 18 "str"
+leaf fn 19 ""
+leaf fn 20 "none"
+leaf meta 0 "vs.analyzer/rd-earlier-reader-desc"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rd-earlier-reader-desc"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/rd-sym-desc
 type 1 [:all [t0] [] [:fn [[t0] :string]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/rd-earlier-reader-desc" ["nm"] [1 :let "fs" [2 :any "dom deref"] [3 :let "n" [4 :any "no-axiom count"] [5 :loop [["i" [6 :const 0]]] [7 :if [8 :any "no-axiom <"] [9 :let "f" [10 :any "dom nth"] [11 :if [12 :call "vs.analyzer/rd-reads?" [13 :var "f"] [14 :var "nm"] [15 :const :false]] [16 :let "lf" [17 :call "vs.analyzer/rd-read-leaf" [18 :var "f"] [19 :var "nm"]] [20 :let "s" [21 :any "no-axiom pr-str"] [22 :any "no-axiom str"]]] [23 :recur [24 :any "no-axiom +"]]]] [25 :const :other]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

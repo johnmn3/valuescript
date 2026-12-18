@@ -2,16 +2,31 @@ vs-record 1
 name vs.analyzer/ksr-body-refused?
 source src/vs/analyzer.vs
 span sha256:8feec15ca065ce03135853c2389faacc4978d7f25f4a535f5c8f65b02ed7e60b 372
-module fn fn.wasm sha256:d71b9c5f384ebc44ec90b828171548409d22b6975de58c3016068a4806a02bad 1094 kind=1
-leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "reduced"
-leaf fn 3 "vs.analyzer/ksr-form-has-sym?"
-leaf fn 4 "recur"
-leaf fn 5 "ksr$"
+module fn fn.wasm sha256:2935394bfd9da8a8f9346d930c9340cf4455db017a51664d915dd6c8c9e28b83 1348 kind=1
+module meta meta.wasm sha256:e17d33c17cb6dea0533790c1b9072b1a1fab7227c53a45af704a6eac44dfa1ba 688 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "form-count"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "reduced"
+leaf fn 5 "vs.analyzer/ksr-form-has-sym?"
+leaf fn 6 "recur"
+leaf fn 7 "ksr$"
+leaf meta 0 "vs.analyzer/ksr-body-refused?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ksr-body-refused?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01body"
+leaf meta 10 "\x01nm"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ksr-body-refused?" ["body" "nm"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :let "f" [6 :any "no-axiom form-nth"] [7 :if [8 :let "or__0" [9 :call "vs.analyzer/ksr-form-has-sym?" [10 :var "f"] [11 :const :other]] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :let "or__1" [16 :call "vs.analyzer/ksr-form-has-sym?" [17 :var "f"] [18 :const :other]] [19 :if [20 :var "or__1"] [21 :var "or__1"] [22 :let "or__2" [23 :call "vs.analyzer/ksr-form-has-sym?" [24 :var "f"] [25 :any "no-axiom reader-symbol-name"]] [26 :if [27 :var "or__2"] [28 :var "or__2"] [29 :call "vs.analyzer/ksr-form-has-sym?" [30 :var "f"] [31 :const :other]]]]]]]] [32 :const :true] [33 :recur [34 :any "no-axiom +"]]]] [35 :const :false]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

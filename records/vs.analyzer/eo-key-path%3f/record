@@ -2,17 +2,31 @@ vs-record 1
 name vs.analyzer/eo-key-path?
 source src/vs/analyzer.vs
 span sha256:37243fd692ce14d9ce758792c343035bb812e65e5518f2573fcac13c69dfee21 239
-module fn fn.wasm sha256:6e7f2a82d66ceb9dd6ebb3da20ec8da990ba4f7c1a0af2b3b858e0aebf11c245 919 kind=1
+module fn fn.wasm sha256:f04604245ea3d0fbe7da2c0e041b96a388538b497cc3bbe10488f1a209644f40 1924 kind=1
+module meta meta.wasm sha256:aa4b7181d1fad5ea32a9fcbde744c954b9592d02f8583b2584d5ea38058bb883 662 kind=0
 leaf fn 0 "?"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.analyzer/eo-path-steps"
-leaf fn 3 "count"
-leaf fn 4 "nth"
-leaf fn 5 "@"
-leaf fn 6 "*"
-type 1 [:fn [[:string] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-key-path?" ["p"] [1 :if [2 :any "no-axiom ="] [3 :const :false] [4 :let "s" [5 :call "vs.analyzer/eo-path-steps" [6 :var "p"]] [7 :loop [["i" [8 :const 0]]] [9 :if [10 :any "no-axiom <"] [11 :if [12 :let "or__0" [13 :any "no-axiom ="] [14 :if [15 :var "or__0"] [16 :var "or__0"] [17 :any "no-axiom ="]]] [18 :const :false] [19 :recur [20 :any "no-axiom +"]]] [21 :const :true]]]]]]
-cost none :any 2
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.analyzer/eo-path-steps"
+leaf fn 4 "vs.core/rt-count-raw"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "nth"
+leaf fn 7 "@"
+leaf fn 8 "*"
+leaf meta 0 "vs.analyzer/eo-key-path?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-key-path?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/expand-time
 source src/vs/macros.vs
 span sha256:5b0b04e65ac9f95a68184525d3e28e7a68798700ef0e13e5573790733b11b1ea 152
-module fn fn.wasm sha256:2a0b8c4cdb735bdcbc13d1a6c30505ba58e2291b3832656d8f6cce3822e7b499 1915 kind=1
+module fn fn.wasm sha256:2b5ef1206fa16b9abf478c8c19cfcf8c269e360e9fa6d7131e1a1bb3559fcda7 3404 kind=1
+module meta meta.wasm sha256:aee97bab64e31e8e9dfac8aa3504edd598be07e0f2633fa87da2604757ea4c25 659 kind=0
 leaf fn 0 "time*"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "fn*"
@@ -10,17 +11,30 @@ leaf fn 3 "vs.kernel-collections/reader_accum_new"
 leaf fn 4 "vs.form-runtime/isVector"
 leaf fn 5 "vs.form-runtime/isList"
 leaf fn 6 "vs.form-runtime/formCount"
-leaf fn 7 "vs.macros/-fnth"
-leaf fn 8 "vs.kernel-collections/reader_accum_push"
-leaf fn 9 "vs.form-runtime/makeVector"
-leaf fn 10 "vs.form-runtime/makeList"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.macros/-fnth"
+leaf fn 9 "vs.kernel-collections/reader_accum_push"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "vs.form-runtime/makeVector"
+leaf fn 12 "vs.form-runtime/makeList"
+leaf meta 0 "vs.macros/expand-time"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01expand-time"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01expr"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list2
 inline vs.macros/-list3
 inline vs.macros/-sym
 inline vs.macros/-vec0
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/expand-time" ["expr"] [1 :call "vs.macros/-list2" [2 :call "vs.macros/-sym" [3 :const :other]] [4 :call "vs.macros/-list3" [5 :call "vs.macros/-sym" [6 :const :other]] [7 :call "vs.macros/-vec0"] [8 :var "expr"]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

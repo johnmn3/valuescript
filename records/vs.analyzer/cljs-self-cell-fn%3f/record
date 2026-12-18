@@ -2,17 +2,30 @@ vs-record 1
 name vs.analyzer/cljs-self-cell-fn?
 source src/vs/analyzer.vs
 span sha256:d9338650378b121cedfc0a858c478d785f4a15c3850c24ec76ea586df828b428 177
-module fn fn.wasm sha256:da07abc63a312331b7b4db42ed803aca3ffe2c216de364d9a0c45837fb195477 1357 kind=1
+module fn fn.wasm sha256:923e433b766b1f292e23d1f236db6d061680b60281e38109e3b972c80f020ffe 2329 kind=1
+module meta meta.wasm sha256:d09d5a426ab9ab8a233830e5149230ed0e077c7eab82d15fa39c6c3e31cababd 693 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "greater-than"
+leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
 leaf fn 3 "vs.analyzer/cljs-fn-variadic?"
 leaf fn 4 "vs.analyzer-scope/sc-fn?"
 leaf fn 5 "vs.analyzer-scope/sc-parent"
+leaf meta 0 "vs.analyzer/cljs-self-cell-fn?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cljs-self-cell-fn?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/cljs-scope-in-fn?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cljs-self-cell-fn?" ["form" "scope"] [1 :let "and__0" [2 :any "no-axiom >"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom reader-symbol?"] [7 :if [8 :var "and__1"] [9 :let "and__2" [10 :call "vs.analyzer/cljs-fn-variadic?" [11 :var "form"]] [12 :if [13 :var "and__2"] [14 :call "vs.analyzer/cljs-scope-in-fn?" [15 :var "scope"]] [16 :var "and__2"]]] [17 :var "and__1"]]] [18 :var "and__0"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

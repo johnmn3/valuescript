@@ -1,8 +1,8 @@
-=
->
+clojure.core/merge
 form-count
 form-list?
 form-nth
+list
 nil?
 not
 vs.analyzer/f6-direct-l3
@@ -11,6 +11,12 @@ vs.analyzer/f6-direct-simple?
 vs.analyzer/f6-direct-unit-def
 vs.analyzer/rd-f1-site
 vs.analyzer/rd-pa?
+vs.core/num-equals
+vs.core/num-gt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/f6-reduced-scan
 vs.reader-host/sym

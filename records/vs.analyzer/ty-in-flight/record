@@ -3,11 +3,23 @@ name vs.analyzer/ty-in-flight
 source src/vs/analyzer.vs
 span sha256:5a2b469c78fbc9b24cbb500b9c88d4855cbdfe104b3c6066cb53ae1ff4305314 82
 module fn fn.wasm sha256:18dc042bf5d3590739176e2124a2e0779e544d9f1b7c5b114e1749e01a0a6c04 553 kind=1
+module meta meta.wasm sha256:71b5f06e8dd3d9c41066263054c5a04af2bc1e91122f4bbf1b2dcffea9d6183f 662 kind=0
 leaf fn 0 "vs.analyzer/ty-read"
 leaf fn 1 "vs.analyzer/ty-in-flight-t"
-type 1 [:fn [[:string] [:or :nil [:vec [:any [:no-instance :Seqable "[:tuple]"]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-in-flight" ["s"] [1 :let "t" [2 :call "vs.analyzer/ty-read" [3 :var "s"]] [4 :if [5 :any "no-axiom nil?"] [6 :const nil] [7 :call "vs.analyzer/ty-in-flight-t" [8 :var "t"]]]]]
-cost none :callee 2
+leaf meta 0 "vs.analyzer/ty-in-flight"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-in-flight"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:or :nil [:vec [:any [:no-instance :Seqable "[:tuple]"]]]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

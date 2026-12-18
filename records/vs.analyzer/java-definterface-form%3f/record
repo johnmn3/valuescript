@@ -2,21 +2,36 @@ vs-record 1
 name vs.analyzer/java-definterface-form?
 source src/vs/analyzer.vs
 span sha256:67c55be920e913fe75f7daf4ae93ac95be0f2b1d044cff28217cbb89cf65635c 438
-module fn fn.wasm sha256:4b0dc1a86156cb17d6ef42d53c1204a392ea577e6cdc9684c92a999b1d882c11 2348 kind=1
+module fn fn.wasm sha256:ce47854406afdf0eff5b06b25b53af62ffcff6c097fde0187cf9a1dc91996003 2372 kind=1
+module meta meta.wasm sha256:f6133d2c36a634504b9f11ba8c598a4839a3803dab9b6770e776fd2eccb96e5c 731 kind=0
 leaf fn 0 "definterface"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "form-count"
-leaf fn 3 "greater-than"
+leaf fn 3 "vs.core/num-gt"
 leaf fn 4 "js-nth"
 leaf fn 5 "vs.analyzer-scope/sc-lookup"
 leaf fn 6 "vs.analyzer-scope/bind-scope"
 leaf fn 7 "local"
 leaf fn 8 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 9 "vs.analyzer-scope/nsc-resolve"
+leaf meta 0 "vs.analyzer/java-definterface-form?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01java-definterface-form?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01head"
+leaf meta 10 "\x01form"
+leaf meta 11 "\x01scope"
+leaf meta 12 "\x01ns"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/scope-local
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/java-definterface-form?" ["head" "form" "scope" "ns"] [1 :let "and__0" [2 :any "no-axiom reader-symbol?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom nil?"] [7 :if [8 :var "and__1"] [9 :let "and__2" [10 :any "no-axiom ="] [11 :if [12 :var "and__2"] [13 :let "and__3" [14 :any "no-axiom >"] [15 :if [16 :var "and__3"] [17 :let "and__4" [18 :any "no-axiom reader-symbol?"] [19 :if [20 :var "and__4"] [21 :let "and__5" [22 :any "no-axiom nil?"] [23 :if [24 :var "and__5"] [25 :let "and__6" [26 :any "no-axiom nil?"] [27 :if [28 :var "and__6"] [29 :let "and__7" [30 :any "no-axiom not"] [31 :if [32 :var "and__7"] [33 :any "no-axiom nil?"] [34 :var "and__7"]]] [35 :var "and__6"]]] [36 :var "and__5"]]] [37 :var "and__4"]]] [38 :var "and__3"]]] [39 :var "and__2"]]] [40 :var "and__1"]]] [41 :var "and__0"]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t2] [:or :boolean :nil]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

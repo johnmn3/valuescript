@@ -1,12 +1,28 @@
 vs-record 1
 name vs.core/vs-lookup-shape-by-signature
 source src/vs/core.vs
-span sha256:e54d73bdca318817218d2f8b020cb3faa1d43023df87004d9bb477c016dd9be8 159
+span sha256:65efd1e4a1c7eb3d2fc85858e69b60f1507a9b2991d0975c4da5bee22a5100a4 167
 module fn fn.wasm sha256:a2b184c675400fac12c7abadad1b536647c1a2cdad3c29023e54303bbbf39293 366 kind=1
+module meta meta.wasm sha256:8907335d3ec5275d500774a2f362cd4c74099e2a1eb8fe833444b74a58546dc1 813 kind=0
 leaf fn 0 "vs.core/lookup-shape-by-signature"
+leaf meta 0 "vs.core/vs-lookup-shape-by-signature"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-lookup-shape-by-signature"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Look up a shape by its (keys, field-types) signature."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01keys"
+leaf meta 12 "\x01field-types"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/lookup-shape-by-signature"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/vs-lookup-shape-by-signature" ["keys" "field-types"] [1 :any "no-axiom vs.core/lookup-shape-by-signature"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,18 +1,30 @@
 vs-record 1
 name vs.core/prog-h-xf-fnstage-before
 source src/vs/core.vs
-span sha256:a3c3aa13abb00c4e31b5d3b9d372aa8a7438b78227a7dbc00fe79bb7267966c0 139
-module fn fn.wasm sha256:52df13b29916c445533e5a145381a8d6d004f03277c3c58399bc814ed4f1633d 840 kind=1
-leaf fn 0 "vs.core/rt-seqat"
-leaf fn 1 "vs.core/rt-xf-kind"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-double"
+span sha256:2b3dbc15e15de9373d4af8db6d6ea3bb26ce3d06b58d066fddb7e0f23ba9e9dc 155
+module fn fn.wasm sha256:d44b89fc79ca3e22427aed1abdf406c57b5b21f8fca99fa51856e8e68927c9f3 1653 kind=1
+module meta meta.wasm sha256:ee28355b257c4b9a3101f1b908152c92eab6232b3649e422c05e6a61a6a91445 691 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/rt-seqat"
+leaf fn 2 "vs.core/rt-xf-kind"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "vs.core/num-lt"
+leaf meta 0 "vs.core/prog-h-xf-fnstage-before"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-xf-fnstage-before"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sg"
+leaf meta 10 "\x01j"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :sub t1 :long t3] [:Arith :sub t2 :long t4] [:Join t3 t4 t2]] [:fn [[t0 t1] t2]]]
-typed 0 any,long>long fn$t0
-typed 1 any,double>double fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-xf-fnstage-before" ["sg" "j"] [1 :loop [["i" [2 :any "no-axiom -"]]] [3 :if [4 :any "no-axiom <"] [5 :var "i"] [6 :if [7 :any "no-axiom ="] [8 :var "i"] [9 :recur [10 :any "no-axiom -"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

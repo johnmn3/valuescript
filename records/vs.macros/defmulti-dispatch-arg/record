@@ -2,12 +2,25 @@ vs-record 1
 name vs.macros/defmulti-dispatch-arg
 source src/vs/macros.vs
 span sha256:cebd5d7d89f013c97edb09f8c1ebd2d3041e242bdc868085cad809531870e95a 155
-module fn fn.wasm sha256:55cfc3c2a263c16cd7aba6e3f9e192d735496eda2e8e9715480040fffd9f801c 922 kind=1
+module fn fn.wasm sha256:ace74068ef628238e44675892d9e29328f8965ca6f3a02ec4fd24a7df3948158 1003 kind=1
+module meta meta.wasm sha256:5c3cc4c54d29ba00331fe268d9bdcb6ab323f04f676676837e58b195755f44d1 676 kind=0
 leaf fn 0 "vs.macros/-fnth"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf meta 0 "vs.macros/defmulti-dispatch-arg"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01defmulti-dispatch-arg"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-docstring-form?
 type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "undefined"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/defmulti-dispatch-arg" ["a"] [1 :let "i1" [2 :if [3 :call "vs.macros/-docstring-form?" [4 :call "vs.macros/-fnth" [5 :var "a"] [6 :const 1]]] [7 :const 2] [8 :const 1]] [9 :let "i2" [10 :if [11 :any "no-axiom form-map?"] [12 :any "no-axiom +"] [13 :var "i1"]] [14 :call "vs.macros/-fnth" [15 :var "a"] [16 :var "i2"]]]]]
-cost none :callee 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,18 +1,37 @@
 vs-record 1
 name vs.analyzer/vs-let-bind0!
 source src/vs/analyzer.vs
-span sha256:ce3f3084a51776e6c1d53f662a8dfe89a4ba745d9ca9fb64076c62c331094543 2682
-module fn fn.wasm sha256:eee37768b6bd277857ecff151f77be5d50e674cd5263fcd0c664be676671a2d0 1764 kind=1
+span sha256:516fdba824b33369576b4f1f99f56e82d5780acb71249aa3d704b91e69e593f7 2706
+module fn fn.wasm sha256:ff1f88489e6788a11f034858c1763982e8fb77704e153c248cf186886a5d5b6a 2383 kind=1
+module meta meta.wasm sha256:d4c5f1e237e6b349f751ed026c56fa477338f87624c473708ff4fca012ff2ccb 746 kind=0
 leaf fn 0 "js-length"
-leaf fn 1 "js-nth"
-leaf fn 2 "vs.analyzer/vs-child-opts"
-leaf fn 3 "vs.analyzer/vs-analyze"
-leaf fn 4 "vs.analyzer/scope-bind"
-leaf fn 5 "vs.analyzer/reader-accum-push"
-leaf fn 6 "vs.analyzer/expand-destructure"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:any [:no-summary "polymorphic-nth"]] [:or :nil t0] [:or :nil t1] [:or :nil t2] [:any [:no-summary "vs.analyzer/reader-accum-new"]] :string] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-let-bind0!" ["bindings" "scope" "nsc" "opts" "acc" "btype"] [1 :let "blen" [2 :any "no-axiom polymorphic-count"] [3 :loop [["i" [4 :const 0]]] [5 :if [6 :any "no-axiom <"] [7 :let "target" [8 :any "no-axiom polymorphic-nth"] [9 :let "init" [10 :call "vs.analyzer/vs-analyze" [11 :any "no-axiom polymorphic-nth"] [12 :var "scope"] [13 :var "nsc"] [14 :call "vs.analyzer/vs-child-opts" [15 :var "opts"] [16 :const 1]]] [17 :let "_" [18 :if [19 :any "no-axiom reader-symbol?"] [20 :let "bname" [21 :any "no-axiom reader-symbol-name"] [22 :let "slot" [23 :call "vs.analyzer/scope-bind" [24 :var "scope"] [25 :var "bname"] [26 :var "btype"]] [27 :call "vs.analyzer/reader-accum-push" [28 :var "acc"] [29 :call "vs.analyzer/make-binding-node" [30 :var "slot"] [31 :var "bname"] [32 :var "init"]]]]] [33 :let "pairs" [34 :call "vs.analyzer/expand-destructure" [35 :var "target"] [36 :any "no-axiom polymorphic-nth"]] [37 :let "plen" [38 :any "no-axiom js-length"] [39 :loop [["j" [40 :const 0]]] [41 :if [42 :any "no-axiom <"] [43 :let "pair" [44 :any "no-axiom js-nth"] [45 :let "dinit" [46 :call "vs.analyzer/vs-analyze" [47 :any "no-axiom js-nth"] [48 :var "scope"] [49 :var "nsc"] [50 :call "vs.analyzer/vs-child-opts" [51 :var "opts"] [52 :const 1]]] [53 :let "dname" [54 :any "no-axiom reader-symbol-name"] [55 :let "dslot" [56 :call "vs.analyzer/scope-bind" [57 :var "scope"] [58 :var "dname"] [59 :var "btype"]] [60 :let "_'1" [61 :call "vs.analyzer/reader-accum-push" [62 :var "acc"] [63 :call "vs.analyzer/make-binding-node" [64 :var "dslot"] [65 :var "dname"] [66 :var "dinit"]]] [67 :recur [68 :any "no-axiom +"]]]]]]] [69 :const nil]]]]]] [70 :recur [71 :any "no-axiom +"]]]]] [72 :const nil]]]]]
-cost none :any 2
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/vs-child-opts"
+leaf fn 5 "vs.analyzer/vs-analyze"
+leaf fn 6 "vs.analyzer/scope-bind"
+leaf fn 7 "vs.analyzer/reader-accum-push"
+leaf fn 8 "vs.analyzer/expand-destructure"
+leaf meta 0 "vs.analyzer/vs-let-bind0!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-let-bind0!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bindings"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01nsc"
+leaf meta 12 "\x01opts"
+leaf meta 13 "\x01acc"
+leaf meta 14 "\x01btype"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t0] :boolean t2] [:Join [:or :nil t1] :nil t3]] [:fn [[[:any [:no-summary "polymorphic-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0] [:or :nil t1] [:any [:no-summary "vs.analyzer/reader-accum-new"]] :string] :nil]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

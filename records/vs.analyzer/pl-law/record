@@ -1,0 +1,28 @@
+vs-record 1
+name vs.analyzer/pl-law
+source src/vs/analyzer.vs
+span sha256:f2133d6219d845fff005330564002d3e9b70658517f67ee38a48d2e212a0d280 104
+module fn fn.wasm sha256:d7650c3ece7bfb44c1a3caff35965807d780ab6b91e6280ccc13c05cc56f206e 434 kind=1
+module meta meta.wasm sha256:d43200e914fe458ebac3be642b69d561b27bed5fc7d7904976bb077d1654d806 666 kind=0
+leaf fn 0 "law"
+leaf fn 1 "vs.reader-host/keyword"
+leaf fn 2 "vs.analyzer/accumulator-2"
+leaf fn 3 "vs.analyzer/make-vector"
+leaf meta 0 "vs.analyzer/pl-law"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pl-law"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "\x01inst"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+layout none
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

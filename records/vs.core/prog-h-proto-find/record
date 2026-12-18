@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-proto-find
 source src/vs/core.vs
-span sha256:982b3ee6e89e4b1e84a35cb08fb7f9b55e138684da81164ca27c240812fc144f 333
-module fn fn.wasm sha256:1b385c4ea3833483dba0544e164d963cfdc260c73b898c909eb363011a6fed1b 1464 kind=1
+span sha256:eb4e9939f89e5b1d5177198a14237c0dc8e2b275326c49831f648a48855ff07b 381
+module fn fn.wasm sha256:36347710a99b6482dc04d54c8f5c3e714446742f27f9460deff9868b1e8ef4cc 1500 kind=1
+module meta meta.wasm sha256:0fd283514293054883bc75d4594bd6a8131cfcc831882a631a4f2882790692a9 676 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/prog-h-proto-supers"
@@ -10,7 +11,7 @@ leaf fn 3 "vs.core/prog--seq"
 leaf fn 4 "vs.core/prog--first"
 leaf fn 5 "vs.core/prog-h-proto-class-key"
 leaf fn 6 "default"
-leaf fn 7 "values-equal"
+leaf fn 7 "vs.core/num-equals"
 leaf fn 8 "vs.core/rt-get-door"
 leaf fn 9 "vs.core/rt-text?"
 leaf fn 10 "vs.core/rt-str-char-at"
@@ -20,10 +21,22 @@ leaf fn 13 "vs.core/prog-h-iface-method"
 leaf fn 14 "vs.core/-c2-get3"
 leaf fn 15 "vs.core/rt-call2"
 leaf fn 16 "vs.core/prog--next"
+leaf meta 0 "vs.core/prog-h-proto-find"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-proto-find"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "\x01x"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--get--2
-type 1 [:all [t0 t1] [[:Get t0 [:any [:no-summary "clojure.string/lower-case"]] t1]] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/rt-nil"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-proto-find" ["t" "x"] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :any "no-axiom vs.core/rt-nil"] [4 :loop [["ss" [5 :any "no-axiom vs.core/prog--seq"]]] [6 :if [7 :any "no-axiom vs.core/rt-nil?"] [8 :any "no-axiom vs.core/rt-nil"] [9 :let "k" [10 :any "no-axiom vs.core/prog-h-proto-class-key"] [11 :let "f" [12 :if [13 :any "no-axiom ="] [14 :any "no-axiom vs.core/rt-nil"] [15 :any "no-axiom vs.core/prog--get--2"]] [16 :if [17 :any "no-axiom vs.core/rt-nil?"] [18 :recur [19 :any "no-axiom vs.core/prog--next"]] [20 :var "f"]]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1] [[:Get t0 [:any [:no-summary "vs.core/rt-str-all"]] t1]] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/rt-nil"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

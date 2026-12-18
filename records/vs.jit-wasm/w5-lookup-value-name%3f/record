@@ -1,17 +1,30 @@
 vs-record 1
 name vs.jit-wasm/w5-lookup-value-name?
 source src/vs/jit_wasm.vs
-span sha256:f2a9624a01a00c17a6f54bed2267bb9f9fc0f2d43bfc0e23e152bfefda54ee4a 253
-module fn fn.wasm sha256:312b3ae214c6eb2bc3d649d8bf23c77468808fa54e5f2a2022998919061f2648 875 kind=1
-leaf fn 0 "count"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.core/rt-scope-open-mark"
-leaf fn 3 "charCodeAt"
-leaf fn 4 "nth"
-type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] :boolean]]]
+span sha256:55e6421744dcb70b225d9a6a17da218b665eebcb7d00051c0356d0f73d5b768f 266
+module fn fn.wasm sha256:395f1247de43adbccfa85e6c17eb396f191e33c02ad3f3fb0d076fe57bb9f00c 1606 kind=1
+module meta meta.wasm sha256:6384780a852cf0adf9853f96fc3b6a726f5fa2a4bd27db39ca7364f5cfb44aac 681 kind=0
+leaf fn 0 "vs.core/byte-count"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/rt-scope-open-mark"
+leaf fn 4 "charCodeAt"
+leaf fn 5 "nth"
+leaf meta 0 "vs.jit-wasm/w5-lookup-value-name?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-lookup-value-name?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 [:fn [[[:any :call-any]] :boolean]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-lookup-value-name?" ["nm"] [1 :let "cs" [2 :any "vector-items"] [3 :let "and__0" [4 :any "no-axiom ="] [5 :if [6 :var "and__0"] [7 :loop [["i" [8 :const 0]]] [9 :if [10 :any "no-axiom <"] [11 :if [12 :any "no-axiom ="] [13 :recur [14 :any "no-axiom inc"]] [15 :const :false]] [16 :const :true]]] [17 :var "and__0"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

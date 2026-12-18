@@ -1,19 +1,31 @@
 vs-record 1
 name vs.core/prog-h-inst-proto?
 source src/vs/core.vs
-span sha256:2eb9b5e69bc72778ce72675dbb542f3b79b6d4a08696790f62a7be54dafd53c6 144
-module fn fn.wasm sha256:0da5fa7f7e56143f44a0d6379e6d340f4be4982a5ffa00f3704189c36db8f6e2 616 kind=1
+span sha256:593096d5709ae5c542ff39b38019d25abf820f1952f315603add063cfb72a6bd 168
+module fn fn.wasm sha256:42e5b6c7d892d3310ede074cd70d49ba9a3ee996c729a779f50a3dfd362e3f2a 638 kind=1
+module meta meta.wasm sha256:1bab5226be5a85439d2de31c3cc8385fef6b4679336d06bb0553f3081c41ba75 666 kind=0
 leaf fn 0 "vs.core/prog-h-proto-key"
 leaf fn 1 "map"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "\x02:on"
 leaf fn 4 "vs.core/rt-nil"
 leaf fn 5 "vs.core/-c2-get3"
 leaf fn 6 "clojure.core.Inst"
 leaf fn 7 "vs.core/rt-mksym2"
+leaf meta 0 "vs.core/prog-h-inst-proto?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-inst-proto?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-inst-proto?" ["p"] [1 :if [2 :any "no-axiom ="] [3 :any "no-axiom ="] [4 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

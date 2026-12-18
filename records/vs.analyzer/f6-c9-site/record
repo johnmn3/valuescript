@@ -2,20 +2,34 @@ vs-record 1
 name vs.analyzer/f6-c9-site
 source src/vs/analyzer.vs
 span sha256:c04db45a3e8e8983c482bc659e77f763ef6552785bf10b14df1633a0a2c443a2 184
-module fn fn.wasm sha256:308d43c8eb2bac5af68d633844337ebb40f22c19b8a0e4ac5e6f48d1faeb93ac 1573 kind=1
+module fn fn.wasm sha256:ff549dbd5eb93743cf6046c32360e6a761c4034a9f461a898efe6937f1990d6c 1662 kind=1
+module meta meta.wasm sha256:0a9c5f4e9f4d0d1fc9d27a882e4e1db213587985dfff94f2911acd9d49ecb54d 671 kind=0
 leaf fn 0 "vs.analyzer/f6-c9-site*"
 leaf fn 1 "form-count"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/accumulator-1"
-leaf fn 4 "vs.analyzer/f6-c9-guard-head?"
-leaf fn 5 "vs.analyzer/reader-accum-push"
-leaf fn 6 "vs.analyzer/make-vector"
-leaf fn 7 "vs.analyzer/zh-sp-fallback"
-leaf fn 8 "vs.analyzer/zh-guard"
+leaf fn 2 "vs.core/num-sub"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/accumulator-1"
+leaf fn 5 "vs.analyzer/f6-c9-guard-head?"
+leaf fn 6 "vs.analyzer/reader-accum-push"
+leaf fn 7 "vs.analyzer/make-vector"
+leaf fn 8 "vs.analyzer/zh-sp-fallback"
+leaf fn 9 "vs.analyzer/zh-guard"
+leaf meta 0 "vs.analyzer/f6-c9-site"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-c9-site"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01cx"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-c9-heads
 type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer/make-vector"]]] [:any [:no-summary "vs.analyzer/make-list"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-c9-site" ["x" "cx"] [1 :let "r" [2 :call "vs.analyzer/f6-c9-site*" [3 :var "x"] [4 :var "cx"]] [5 :if [6 :any "no-axiom nil?"] [7 :const nil] [8 :let "vars" [9 :call "vs.analyzer/f6-c9-heads" [10 :var "x"]] [11 :call "vs.analyzer/zh-guard" [12 :var "vars"] [13 :var "r"] [14 :call "vs.analyzer/zh-sp-fallback" [15 :var "x"] [16 :var "vars"]] [17 :any "no-axiom form-nth"]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

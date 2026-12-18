@@ -2,15 +2,29 @@ vs-record 1
 name vs.analyzer/par-partition?
 source src/vs/analyzer.vs
 span sha256:f86c96018910d215a75f20f3239e1babf1903594c1e7fe7792d94ad4ab1e93fe 152
-module fn fn.wasm sha256:5b0785a2936e43824362ed73c1e8c5ea0f8065415131a0f74b895bd2dfd0fbe0 782 kind=1
+module fn fn.wasm sha256:057d07ea1432a80c23bc17e870150c206d0a66b2409bb614d5d102534a713028 804 kind=1
+module meta meta.wasm sha256:0c3a8ea6741f77bcc4c1cde61d8862c5afea14f5da6081ecf2081eaf8c088fe7 696 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
 leaf fn 3 "partition-all"
 leaf fn 4 "vs.analyzer/f1-core-head?"
+leaf meta 0 "vs.analyzer/par-partition?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01par-partition?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01locals"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/par-partition?" ["x" "locals" "ns"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :any "no-axiom ="] [5 :const :false]] [6 :call "vs.analyzer/f1-core-head?" [7 :any "no-axiom form-nth"] [8 :const :other] [9 :var "locals"] [10 :var "ns"]] [11 :const :false]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

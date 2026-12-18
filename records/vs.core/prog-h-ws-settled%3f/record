@@ -2,14 +2,15 @@ vs-record 1
 name vs.core/prog-h-ws-settled?
 source src/vs/core.vs
 span sha256:63547d9f5dcdaa58322405eda51bfceab78f82ea7067ecc957bf01ba315fa836 83
-module fn fn.wasm sha256:1167e3ee7e61fef978f335bbfeb4a628162b02297cd7065a424551a3ece1e16d 1464 kind=1
+module fn fn.wasm sha256:22230582c670baa197f5bece63c2b3e703a90208e0f5b7df3e2e66ee1911b6d2 1486 kind=1
+module meta meta.wasm sha256:59ff269842a079981107649c9117f9b9f3e03ce88eefb654a0d529c9b5bda96f 666 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
 leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "vs.core/-c2-get3"
 leaf fn 5 "java.util.concurrent.FutureTask"
-leaf fn 6 "values-equal"
+leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "vs.core/-atom?"
 leaf fn 8 "kind"
 leaf fn 9 "vs.core/rt-atom-meta-get"
@@ -18,10 +19,21 @@ leaf fn 11 "clojure.core/Delay"
 leaf fn 12 "\x02:vs-future"
 leaf fn 13 "vs.core/rt-truthy?"
 leaf fn 14 "vs.core/prog-h-future-done?"
+leaf meta 0 "vs.core/prog-h-ws-settled?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-ws-settled?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-future?
 type 1 [:fn [[[:any :call-any]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-ws-settled?" ["m"] [1 :if [2 :any "no-axiom vs.core/prog-h-future?"] [3 :any "no-axiom vs.core/prog-h-future-done?"] [4 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

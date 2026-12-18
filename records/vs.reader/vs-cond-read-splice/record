@@ -2,13 +2,25 @@ vs-record 1
 name vs.reader/vs-cond-read-splice
 source src/vs/reader.vs
 span sha256:781f0886e186183cd6ee84456274c23616c443462b915eeef16927bdd9c03787 145
-module fn fn.wasm sha256:18037aad6524025d407b6e6efc1924a05ceedb58d4a70fe0f7aa681b55fd3270 722 kind=1
+module fn fn.wasm sha256:5fe8f735d4074a28dc33e275c10045666e12a9f933c3bb9c6b7ff5ae02ac2c46 744 kind=1
+module meta meta.wasm sha256:d824e7b438cd38f00a1bb207e63b013c4d7b74caccb4693a27740eae89d6b168 677 kind=0
 leaf fn 0 "vs.reader/cursor-peek-byte"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.reader/cursor-advance-byte"
+leaf meta 0 "vs.reader/vs-cond-read-splice"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-cond-read-splice"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01reader"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/vs-cond-read-splice" ["reader"] [1 :if [2 :any "no-axiom ="] [3 :let "_" [4 :call "vs.reader/cursor-advance-byte" [5 :var "reader"]] [6 :const :true]] [7 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

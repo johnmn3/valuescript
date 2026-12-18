@@ -4,6 +4,7 @@ source src/vs/core.vs
 span sha256:2cad123adfd4cd985fbce7c825bb2903523e9d3e2db8a92ea462c34de6a8b6a5 109
 module fn fn.wasm sha256:6243c36aad7860cabf6b67cb7800119040f938a255952cf24ead9bde5dc1537d 413 kind=1
 module clo-6e151ffce816a2b3 clo-6e151ffce816a2b3.wasm sha256:15076901fa63b6b8af6035eb5331ef96a69a1ff00af753b721e56a75c56898c6 885 kind=1 cid=clo-6e151ffce816a2b3 capc=1 argc=0
+module meta meta.wasm sha256:6fc30b6402fc24621cda3c88d72815b28d3a5093d3b67c5e43a46fe4d13fb3c5 666 kind=0
 leaf fn 0 "clo-6e151ffce816a2b3"
 leaf fn 1 "vs.core/lazy-seq*"
 leaf clo-6e151ffce816a2b3 0 "vs.core/rt-text?"
@@ -16,11 +17,22 @@ leaf clo-6e151ffce816a2b3 6 "vs.core/rt-accnew"
 leaf clo-6e151ffce816a2b3 7 "vs.core/rt-accpush"
 leaf clo-6e151ffce816a2b3 8 "vs.core/rt-acclist"
 leaf clo-6e151ffce816a2b3 9 "vs.core/prog-h-fileseq-step"
+leaf meta 0 "vs.core/prog--file-seq--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--file-seq--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01dir"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--list--1
 inline vs.core/prog--str--1
 type 1 [:fn [[:nil] [:any [:no-summary "vs.core/frame-create"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--file-seq--1" ["dir"] [1 :any "no-axiom vs.core/lazy-seq*"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

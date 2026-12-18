@@ -1,22 +1,37 @@
 vs-record 1
 name vs.core/prog--take--1
 source src/vs/core.vs
-span sha256:2657c47e047341103117afe9a7f59e5d1ea9d8293d3cfccd4b6c3fd12d8b5a07 77
-module fn fn.wasm sha256:b5954bf550811a50d706be97fe5d8be90a6dc5403bf318197984fb62076ab17c 1469 kind=1
+span sha256:706ae74ff7d1b329ec48da3741eeab4dfcdb8b116c317f56db1e04421f12025c 85
+module fn fn.wasm sha256:826217b699b5a3009df876471ace2fba4ae6632cae2f532b52d368793b34a111 1782 kind=1
+module meta meta.wasm sha256:225ac516183e00ee249a150736f6788e24c44c14cd2eb0f04e79090bbcf6d619 656 kind=0
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/rt-nkind"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.core/num-float?"
-leaf fn 4 "vs.core/num-int?"
-leaf fn 5 "vs.core/num-double"
-leaf fn 6 "vs.core/rt-floor-div"
-leaf fn 7 "vs.core/rt-idx"
-leaf fn 8 "vs.core/rt-xf-new-n"
-leaf fn 9 "vs.core/prog-h-xf-face"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.core/num-float?"
+leaf fn 5 "vs.core/num-int?"
+leaf fn 6 "vs.core/num-double"
+leaf fn 7 "vs.core/num-gt"
+leaf fn 8 "vs.core/num-sub"
+leaf fn 9 "vs.core/rt-floor-div"
+leaf fn 10 "vs.core/rt-idx"
+leaf fn 11 "vs.core/rt-xf-new-n"
+leaf fn 12 "vs.core/prog-h-xf-face"
+leaf meta 0 "vs.core/prog--take--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--take--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-xf-count
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-xf-callable"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--take--1" ["n"] [1 :any "no-axiom vs.core/prog-h-xf-face"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

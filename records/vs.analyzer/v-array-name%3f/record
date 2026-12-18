@@ -2,15 +2,27 @@ vs-record 1
 name vs.analyzer/v-array-name?
 source src/vs/analyzer.vs
 span sha256:e6622526dc0e13e9e6276a81fb9c2f8253f5e7c241dd1991bb12a53e4f61753d 180
-module fn fn.wasm sha256:f69beae49a7aa6c87fa2ee0e99e864dacd64dead5d032d5398c4f09e94c2f900 709 kind=1
+module fn fn.wasm sha256:a1927f1dd228acc0457354795ca885cd451918b23d160de2551c59b9fa3ec217 745 kind=1
+module meta meta.wasm sha256:1c2a793d524cc4d788096b6fddfb7c02811ef026398437dfe58c8bc7bbd8ecdb 665 kind=0
 leaf fn 0 "int-array"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "long-array"
 leaf fn 3 "float-array"
 leaf fn 4 "double-array"
+leaf meta 0 "vs.analyzer/v-array-name?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01v-array-name?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/v-array-name?" ["nm"] [1 :let "or__0" [2 :any "no-axiom ="] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom ="] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :let "or__2" [12 :any "no-axiom ="] [13 :if [14 :var "or__2"] [15 :var "or__2"] [16 :any "no-axiom ="]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,32 +1,51 @@
 vs-record 1
 name vs.analyzer/vs-synth-kw-prim-fn
 source src/vs/analyzer.vs
-span sha256:9c826e0892e7c219cde2ff63e2873b6f6e6334407cebfd8ccc5f0c5d182f4311 1422
-module fn fn.wasm sha256:5474e515013b3670b7ec87e7abc4dc59f08ce888017229cab1cd3ef56efe1c9e 1607 kind=1
+span sha256:49bf2ce7efb4ceeb4ae691e52a189e90efb83ddbda745ab30362aea00400f914 1458
+module fn fn.wasm sha256:ff8b749143807bb810346d4b38bd77fdb25cbf2ea61df7737440114d2ddb5187 2100 kind=1
+module meta meta.wasm sha256:c6353f150d624ad759c2b11f2001589e38c803ce0cf844c4fcd00aea54ca2ac0 766 kind=0
 leaf fn 0 "vs.analyzer/wit-params"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/reader-accum-new"
-leaf fn 3 "a"
-leaf fn 4 "str"
-leaf fn 5 "vs.analyzer/accumulator-push"
-leaf fn 6 "_lo"
-leaf fn 7 "_inst"
-leaf fn 8 "_ret"
-leaf fn 9 "vs.analyzer/wit-param-specs"
-leaf fn 10 "js-nth"
-leaf fn 11 "vs.analyzer/vs-kw-lower-form"
-leaf fn 12 "wasm-call"
-leaf fn 13 "vs.analyzer/wit-name"
-leaf fn 14 "vs.analyzer/accumulator-3"
-leaf fn 15 "vs.analyzer/__vs-jsConcat"
-leaf fn 16 "vs.analyzer/wit-result-spec"
-leaf fn 17 "vs.analyzer/vs-kw-lift-form"
-leaf fn 18 "let"
-leaf fn 19 "defn"
-leaf fn 20 "vs.analyzer/accumulator-4"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "a"
+leaf fn 6 "str"
+leaf fn 7 "vs.analyzer/accumulator-push"
+leaf fn 8 "_lo"
+leaf fn 9 "_inst"
+leaf fn 10 "_ret"
+leaf fn 11 "vs.analyzer/wit-param-specs"
+leaf fn 12 "js-nth"
+leaf fn 13 "vs.analyzer/vs-kw-lower-form"
+leaf fn 14 "wasm-call"
+leaf fn 15 "vs.analyzer/wit-name"
+leaf fn 16 "vs.analyzer/accumulator-3"
+leaf fn 17 "vs.analyzer/__vs-jsConcat"
+leaf fn 18 "vs.analyzer/wit-result-spec"
+leaf fn 19 "vs.analyzer/vs-kw-lift-form"
+leaf fn 20 "let"
+leaf fn 21 "defn"
+leaf fn 22 "vs.analyzer/accumulator-4"
+leaf meta 0 "vs.analyzer/vs-synth-kw-prim-fn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-synth-kw-prim-fn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mk-list"
+leaf meta 10 "\x01mk-vec"
+leaf meta 11 "\x01sym-fn"
+leaf meta 12 "\x01f"
+leaf meta 13 "\x01inst-getter"
+leaf meta 14 "\x01shape"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Join :long t0 t6] [:Join :nil t7 t8] [:Join t0 t2 t9] [:Join t0 t9 t7] [:Join t2 t8 t10]] [:fn [[[:fn [[[:any [:no-summary "vs.analyzer/reader-accum-push"]]] t0]] [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-new"]]] t1]] [:fn [[:string] t2]] t3 t4 t5] t0]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-synth-kw-prim-fn" ["mk-list" "mk-vec" "sym-fn" "f" "inst-getter" "shape"] [1 :let "nparams" [2 :any "no-axiom form-count"] [3 :let "params" [4 :call "vs.analyzer/reader-accum-new"] [5 :let "lowered" [6 :call "vs.analyzer/reader-accum-new"] [7 :let "_" [8 :loop [["i" [9 :const 0]]] [10 :if [11 :any "no-axiom <"] [12 :let "_'1" [13 :call "vs.analyzer/accumulator-push" [14 :var "params"] [15 :any "lcall"]] [16 :let "_'2" [17 :call "vs.analyzer/accumulator-push" [18 :var "lowered"] [19 :any "lcall"]] [20 :recur [21 :any "no-axiom +"]]]] [22 :const nil]]] [23 :let "inst" [24 :any "lcall"] [25 :let "ret" [26 :any "lcall"] [27 :let "param-specs" [28 :call "vs.analyzer/wit-param-specs" [29 :var "shape"]] [30 :let "let-bindings" [31 :call "vs.analyzer/reader-accum-new"] [32 :let "_2" [33 :let "_'3" [34 :call "vs.analyzer/accumulator-push" [35 :var "let-bindings"] [36 :var "inst"]] [37 :call "vs.analyzer/accumulator-push" [38 :var "let-bindings"] [39 :var "inst-getter"]]] [40 :let "_3" [41 :loop [["i'1" [42 :const 0]]] [43 :if [44 :any "no-axiom <"] [45 :let "_'4" [46 :call "vs.analyzer/accumulator-push" [47 :var "let-bindings"] [48 :any "no-axiom form-nth"]] [49 :let "_'5" [50 :call "vs.analyzer/accumulator-push" [51 :var "let-bindings"] [52 :call "vs.analyzer/vs-kw-lower-form" [53 :var "mk-list"] [54 :var "mk-vec"] [55 :var "sym-fn"] [56 :any "no-axiom form-nth"] [57 :any "no-axiom form-nth"]]] [58 :recur [59 :any "no-axiom +"]]]] [60 :const nil]]] [61 :let "call-form" [62 :any "lcall"] [63 :let "_4" [64 :let "_'6" [65 :call "vs.analyzer/accumulator-push" [66 :var "let-bindings"] [67 :var "ret"]] [68 :call "vs.analyzer/accumulator-push" [69 :var "let-bindings"] [70 :var "call-form"]]] [71 :let "lifted-ret" [72 :call "vs.analyzer/vs-kw-lift-form" [73 :var "mk-list"] [74 :var "mk-vec"] [75 :var "sym-fn"] [76 :var "ret"] [77 :call "vs.analyzer/wit-result-spec" [78 :var "shape"]]] [79 :let "body" [80 :any "lcall"] [81 :any "lcall"]]]]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

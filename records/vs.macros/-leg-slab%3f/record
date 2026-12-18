@@ -2,12 +2,30 @@ vs-record 1
 name vs.macros/-leg-slab?
 source src/vs/macros.vs
 span sha256:3986aae54d4950bbe89cb7907a631b3e556b02901616619ad560fec05e392393 216
-module fn fn.wasm sha256:c694457b13cfe5ade798e6b98151393ec975879fc08f42d62106232c78254173 688 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.form-runtime/formCount"
+module fn fn.wasm sha256:c6b661ec9f26afa703da86795435997e1b78c2180a9b3f1a040555c023a237c8 1588 kind=1
+module meta meta.wasm sha256:465933e9b3a6ca3fa6a909aaeebf8be831735d1165588f2b789f41e2e0c6af50 760 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "vs.form-runtime/formCount"
+leaf meta 0 "vs.macros/-leg-slab?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-leg-slab?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "\x01mut"
+leaf meta 11 "\x01kind"
+leaf meta 12 "\x01native"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-leg-slab?" ["n" "mut" "kind" "native"] [1 :if [2 :let "or__0" [3 :any "no-axiom ="] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom ="]]] [8 :if [9 :var "native"] [10 :any "no-axiom ="] [11 :const :false]] [12 :const :false]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

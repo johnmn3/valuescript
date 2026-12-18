@@ -2,23 +2,36 @@ vs-record 1
 name vs.core/prog-h-fmt-ex-sub?
 source src/vs/core.vs
 span sha256:f3002d35859f1c560baf170ba1849b80fd86c8a20bb87f4f5afa282e8928250d 752
-module fn fn.wasm sha256:d757f0daf02bcdbbb7dfd3fbb244d76aa3b34ee91201d03c5cf80723429f068a 2067 kind=1
+module fn fn.wasm sha256:46a95349eb186bced54d1e2f93e9eb09b9ae73fa37ddd760b9ff2638f7a687ab 6451 kind=1
+module meta meta.wasm sha256:e837a310edb25c5867803ed8c3bbd9daaf55fb8b4f79d711ea403dcdb9f6818c 666 kind=0
 leaf fn 0 "java.util.IllegalFormatConversionException"
-leaf fn 1 "values-equal"
-leaf fn 2 "java.util.UnknownFormatConversionException"
-leaf fn 3 "java.util.MissingFormatArgumentException"
-leaf fn 4 "java.util.FormatFlagsConversionMismatchException"
-leaf fn 5 "java.util.IllegalFormatPrecisionException"
-leaf fn 6 "java.util.IllegalFormatWidthException"
-leaf fn 7 "java.util.IllegalFormatFlagsException"
-leaf fn 8 "java.util.MissingFormatWidthException"
-leaf fn 9 "java.util.DuplicateFormatFlagsException"
-leaf fn 10 "java.util.UnknownFormatFlagsException"
-leaf fn 11 "java.util.IllegalFormatCodePointException"
-leaf fn 12 "java.util.IllegalFormatArgumentIndexException"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "java.util.UnknownFormatConversionException"
+leaf fn 4 "java.util.MissingFormatArgumentException"
+leaf fn 5 "java.util.FormatFlagsConversionMismatchException"
+leaf fn 6 "java.util.IllegalFormatPrecisionException"
+leaf fn 7 "java.util.IllegalFormatWidthException"
+leaf fn 8 "java.util.IllegalFormatFlagsException"
+leaf fn 9 "java.util.MissingFormatWidthException"
+leaf fn 10 "java.util.DuplicateFormatFlagsException"
+leaf fn 11 "java.util.UnknownFormatFlagsException"
+leaf fn 12 "java.util.IllegalFormatCodePointException"
+leaf fn 13 "java.util.IllegalFormatArgumentIndexException"
+leaf meta 0 "vs.core/prog-h-fmt-ex-sub?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-fmt-ex-sub?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-fmt-ex-sub?" ["c"] [1 :if [2 :any "no-axiom ="] [3 :const :true] [4 :if [5 :any "no-axiom ="] [6 :const :true] [7 :if [8 :any "no-axiom ="] [9 :const :true] [10 :if [11 :any "no-axiom ="] [12 :const :true] [13 :if [14 :any "no-axiom ="] [15 :const :true] [16 :if [17 :any "no-axiom ="] [18 :const :true] [19 :if [20 :any "no-axiom ="] [21 :const :true] [22 :if [23 :any "no-axiom ="] [24 :const :true] [25 :if [26 :any "no-axiom ="] [27 :const :true] [28 :if [29 :any "no-axiom ="] [30 :const :true] [31 :if [32 :any "no-axiom ="] [33 :const :true] [34 :if [35 :any "no-axiom ="] [36 :const :true] [37 :const :false]]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/materialise-text!
 source src/vs/core.vs
-span sha256:9f1f6d8e4457eea6995e826e261deb4b1a94a5678cb69fa766213210d2ae7641 365
+span sha256:0ee093cc5d80a9a9efb0de6dc530f68df6f21e5c0b1cdcb1cc2723088704ed96 397
 module fn fn.wasm sha256:985db9fee1c79ecdf087f6f0b4eb1f587f3cc1477d66bbb7a87b4cedb45bb377 1953 kind=1
+module meta meta.wasm sha256:21e3d27472f1d9347ff74fe229269d7a804152ff4a527d255716202bd9347612 665 kind=0
 leaf fn 0 "vs.core/rt-struct-get"
 leaf fn 1 "vs.core/rt-atom-peek"
 leaf fn 2 "vs.core/rt-raw?"
@@ -19,11 +20,22 @@ leaf fn 12 "vs.core/rt-struct-set-mut"
 leaf fn 13 "vs.core/fr-materialise-text"
 leaf fn 14 "vs.core/rt-nil"
 leaf fn 15 "vs.core/prog--compare-and-set!--3"
+leaf meta 0 "vs.core/materialise-text!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01materialise-text!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01dt"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/deferred-text-range
 inline vs.core/prog--string?--1
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-get"]]] [:any [:no-summary "vs.core/rt-cs-split"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/materialise-text!" ["dt"] [1 :let "cell" [2 :any "no-axiom vs.core/rt-struct-get"] [3 :let "cur" [4 :any "no-axiom vs.core/rt-atom-peek"] [5 :if [6 :any "no-axiom vs.core/prog--string?--1"] [7 :var "cur"] [8 :let "leaf" [9 :any "no-axiom vs.core/fr-materialise-text"] [10 :if [11 :any "no-axiom vs.core/prog--compare-and-set!--3"] [12 :var "leaf"] [13 :let "w" [14 :any "no-axiom vs.core/rt-atom-peek"] [15 :if [16 :any "no-axiom vs.core/prog--string?--1"] [17 :var "w"] [18 :var "leaf"]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

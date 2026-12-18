@@ -1,9 +1,10 @@
 vs-record 1
 name vs.core/prog--remove-watch--2
 source src/vs/core.vs
-span sha256:92eed1822c3936c07e3dd13b017f5091797493875361a9d3e4f2b9ce16f0582e 860
+span sha256:ae3d8eb904b32196ae13ebeea4c0b00e53de0141e1e49b512ea512a78117835f 964
 module fn fn.wasm sha256:8aac3778338bff33a968fed3e656855054680a21c9ff9c2189aa7b45c566ff99 1118 kind=1
-module clo-c35a5a306e381e46 clo-c35a5a306e381e46.wasm sha256:82c98b1198810e4052a59392e228ba43fa39c5a135f83333a690ee5a7fee207b 1835 kind=1 cid=clo-c35a5a306e381e46 capc=0 argc=3
+module clo-c35a5a306e381e46 clo-c35a5a306e381e46.wasm sha256:983c57e52de6227315239df2b34e6e88be9101d6c4b39a9dbabce7ad7d9d0a6e 4766 kind=1 cid=clo-c35a5a306e381e46 capc=0 argc=3
+module meta meta.wasm sha256:a4274e7b23b310aae10c7abb09274ea3c8a941c474ddbeef7b1d6a14bd2fbd91 686 kind=0
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "vs.core/prog-h-var-remove-watch"
 leaf fn 2 "vs.core/-volatile?"
@@ -35,15 +36,29 @@ leaf clo-c35a5a306e381e46 11 "vs.core/rt-acc?"
 leaf clo-c35a5a306e381e46 12 "vs.core/rt-seqview?"
 leaf clo-c35a5a306e381e46 13 "vs.core/rt-vcount"
 leaf clo-c35a5a306e381e46 14 "vs.core/rt-vec0"
-leaf clo-c35a5a306e381e46 15 "vs.core/rt-seqat"
-leaf clo-c35a5a306e381e46 16 "values-equal"
-leaf clo-c35a5a306e381e46 17 "vs.core/rt-vconj"
+leaf clo-c35a5a306e381e46 15 "vs.core/rt-lng-bits"
+leaf clo-c35a5a306e381e46 16 "vs.core/rt-seqat"
+leaf clo-c35a5a306e381e46 17 "vs.core/num-equals"
+leaf clo-c35a5a306e381e46 18 "vs.core/rt-vconj"
+leaf clo-c35a5a306e381e46 19 "vs.core/num-lt"
+leaf meta 0 "vs.core/prog--remove-watch--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--remove-watch--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01key"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-iref-check
 inline vs.core/prog-h-pred-vec?
 inline vs.core/prog-h-state-order-del
 type 1 [:fn [[[:any :call-any] :string] [:any :call-any]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--remove-watch--2" ["a" "key"] [1 :if [2 :any "no-axiom vs.core/rt-var?"] [3 :any "no-axiom vs.core/prog-h-var-remove-watch"] [4 :let "_" [5 :any "no-axiom vs.core/prog-h-iref-check"] [6 :if [7 :op "rt-map?" ["any"] [8 :any "no-axiom vs.core/rt-atom-meta-get"]] [9 :let "_'1" [10 :any "no-axiom vs.core/prog-h-atom-meta-swap!"] [11 :var "a"]] [12 :var "a"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

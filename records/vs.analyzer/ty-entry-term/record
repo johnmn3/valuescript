@@ -3,6 +3,7 @@ name vs.analyzer/ty-entry-term
 source src/vs/analyzer.vs
 span sha256:62e5daad8564c2d5fcaa27117238348533d1891cc54854912829f53ed8007e94 192
 module fn fn.wasm sha256:57326f7b7dd44b9a4ab0034ab12d9795897fc4588ccb87ac167455bb9ecc4ed4 1030 kind=1
+module meta meta.wasm sha256:778993499bf52e545b75dc73f3d8043e419bea0a70b9c4616dbe433b1b8c1135 664 kind=0
 leaf fn 0 "\x02:term"
 leaf fn 1 "get"
 leaf fn 2 "\x02:text"
@@ -16,10 +17,21 @@ leaf fn 9 "vs.core/rt-win-q1"
 leaf fn 10 "vs.core/rt-win-q2"
 leaf fn 11 "assoc"
 leaf fn 12 "vs.core/prog-h-state-swap-stmt4"
+leaf meta 0 "vs.analyzer/ty-entry-term"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-entry-term"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01e"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-term
-type 1 [:all [t0 t1] [[:Get t0 [:key :term] [:or :nil t1]] [:Get t0 [:key :text] :string]] [:fn [[t0] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-entry-term" ["e"] [1 :let "t" [2 :any "dom get"] [3 :if [4 :any "no-axiom nil?"] [5 :call "vs.analyzer/ty-term" [6 :any "dom get"]] [7 :var "t"]]]]
-cost none :any 2
+type 1 [:all [t0 t1] [[:Get t0 [:key :term] [:or :nil t1]] [:Get t0 [:key :text] [:any [:no-summary "vs.core/rt-vslice"]]]] [:fn [[t0] [:any [:no-summary "vs.core/rt-nil"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

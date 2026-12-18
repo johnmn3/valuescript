@@ -1,17 +1,32 @@
 vs-record 1
 name vs.analyzer/rvm-type-methods
 source src/vs/analyzer.vs
-span sha256:c738f703fc9c6a541602af50bc9b4f21c9205e1db601b6285fcf479083772ffc 481
-module fn fn.wasm sha256:65eea215aa152b46e6b10e1adad2aec9fb156688a591698caa62fc11e6fb15a4 1529 kind=1
+span sha256:0d5e2a912e15bf377ef2b06e359c3514d278902df90eccb1570be42d57092f82 517
+module fn fn.wasm sha256:e3ed41ed7edecfadf24e506e47d2d383954cdc73bb32b88e0674e5115b7c8e63 1783 kind=1
+module meta meta.wasm sha256:c899511f59f338b21d48a86ac288cb9e8116b9cbf590385cb07d55771b17f4f7 687 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/rvm-method"
-leaf fn 4 "vs.analyzer/reader-accum-push"
-leaf fn 5 "vs.analyzer/make-list"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/rvm-method"
+leaf fn 6 "vs.analyzer/reader-accum-push"
+leaf fn 7 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/rvm-type-methods"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rvm-type-methods"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01nsn"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/rvm-type-methods" ["form" "nsn"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 3]] ["proto" [5 :const nil]] ["a" [6 :call "vs.analyzer/reader-accum-new"]]] [7 :if [8 :any "no-axiom <"] [9 :let "x" [10 :any "no-axiom form-nth"] [11 :if [12 :any "no-axiom reader-symbol?"] [13 :recur [14 :any "no-axiom +"] [15 :if [16 :any "no-axiom nil?"] [17 :any "no-axiom reader-symbol-name"] [18 :const nil]] [19 :var "a"]] [20 :if [21 :any "no-axiom form-list?"] [22 :recur [23 :any "no-axiom +"] [24 :var "proto"] [25 :let "e" [26 :call "vs.analyzer/rvm-method" [27 :var "x"] [28 :var "proto"] [29 :var "nsn"]] [30 :if [31 :any "no-axiom nil?"] [32 :var "a"] [33 :call "vs.analyzer/reader-accum-push" [34 :var "a"] [35 :var "e"]]]]] [36 :recur [37 :any "no-axiom +"] [38 :var "proto"] [39 :var "a"]]]]] [40 :call "vs.analyzer/make-list" [41 :var "a"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

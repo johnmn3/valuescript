@@ -2,15 +2,31 @@ vs-record 1
 name vs.analyzer/esc-key-ix
 source src/vs/analyzer.vs
 span sha256:a7e6d2ec9637957d32fa697ee6555e7b10192d00e55d5778d4b8a6d70e2d14d6 169
-module fn fn.wasm sha256:768f19d2836f7a605bce5c24f64697c44de301fa7339a0607db292e36f403134 812 kind=1
+module fn fn.wasm sha256:1b082766199ccff9c9b44f45a8a37378ab8e97debc6f29ebdaf49b1712f7f399 1086 kind=1
+module meta meta.wasm sha256:59217628f68b7db95f7c8bf853c91aca05919dd7aa15ece3d1a1d985c6bca47b 671 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/vs-kw-text"
-leaf fn 2 "js-nth"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.analyzer/zh-half"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.analyzer/zh-half"
+leaf meta 0 "vs.analyzer/esc-key-ix"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01esc-key-ix"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "\x01kw"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0 [:or :nil :string]] :long]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/esc-key-ix" ["m" "kw"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "t" [4 :call "vs.analyzer/vs-kw-text" [5 :var "kw"]] [6 :loop [["j" [7 :const 0]]] [8 :if [9 :any "no-axiom <"] [10 :if [11 :any "no-axiom ="] [12 :call "vs.analyzer/zh-half" [13 :var "j"]] [14 :recur [15 :any "no-axiom +"]]] [16 :const -1]]]]]]
-cost none :any 2
+typed 0 any,any>long fn$t0
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

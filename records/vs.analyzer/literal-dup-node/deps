@@ -1,3 +1,5 @@
+clojure.core/merge
+list
 nil?
 not
 str
@@ -7,4 +9,8 @@ vs.analyzer/ns-op-throw
 vs.analyzer/user-def-meta?
 vs.analyzer/vs-analyze
 vs.analyzer/vs-form-to-string
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

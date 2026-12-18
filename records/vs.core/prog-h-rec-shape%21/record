@@ -1,49 +1,66 @@
 vs-record 1
 name vs.core/prog-h-rec-shape!
 source src/vs/core.vs
-span sha256:4173c4195a257f2aef6f97748e1491774343e78903c3433bc0d2dc7fb54ae531 501
-module fn fn.wasm sha256:1ae91b31b8822f0e05da92529f0642f9eb74ae82185e71b033f5f00909759b42 2044 kind=1
+span sha256:1c78391db976323392deaed8a623e322c42dc23e92dd386bb9805b609ed6ea05 597
+module fn fn.wasm sha256:3186775d084250ec8ad45c0cad5050997027217e180b6d586d8c24c47d41ec15 4786 kind=1
 module clo-2261009129ec2c97 clo-2261009129ec2c97.wasm sha256:ed957df3d19b09eb21451c5126257f6d06a6d8572982b11b6233bd1ad24b562f 352 kind=1 cid=clo-2261009129ec2c97 capc=2 argc=1
 module clo-de977b595e01cbe7 clo-de977b595e01cbe7.wasm sha256:a460d563115345629b3c27391fd4fa1aa0a5f14c17d16606369bfcb32baa020b 422 kind=1 cid=clo-de977b595e01cbe7 capc=0 argc=1
+module meta meta.wasm sha256:de432da108b8eecbfbd7d15a04e2e217c404c234222fe76f859afbf4077f869f 713 kind=0
 leaf fn 0 "vs.core/rt-count"
 leaf fn 1 "|"
 leaf fn 2 "vs.core/rt-scat"
-leaf fn 3 "vs.core/-c2-nth2"
-leaf fn 4 ":"
-leaf fn 5 "vs.core/rt-text?"
-leaf fn 6 "vs.core/rt-num?"
-leaf fn 7 "vs.core/rt-str1"
-leaf fn 8 "vs.core/deferred-text?"
-leaf fn 9 "vs.core/materialise-text!"
-leaf fn 10 "vs.core/prog-h-str1"
-leaf fn 11 "vs.core/rt-shape-register"
-leaf fn 12 "identity"
-leaf fn 13 " vs-struct-types"
-leaf fn 14 "vs.core/rt-var-find"
-leaf fn 15 "vs.core/rt-vec-lit"
-leaf fn 16 "vs.core/rt-nil?"
-leaf fn 17 "vs.core/rt-map0"
-leaf fn 18 "vs.core/rt-passoc"
-leaf fn 19 "vs.core/rt-atom-new"
-leaf fn 20 "vs.core/rt-var-set!"
-leaf fn 21 "clo-2261009129ec2c97"
-leaf fn 22 "vs.core/rt-known-swap-fn?"
-leaf fn 23 "vs.core/rt-nil"
-leaf fn 24 "vs.core/prog-h-state-commit-loop!"
-leaf fn 25 "vs.core/prog-h-state-swap-loop!"
-leaf fn 26 "vs.core/prog-h-struct-install!"
-leaf fn 27 " vs-rec-mat"
-leaf fn 28 "clo-de977b595e01cbe7"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/-c2-nth2"
+leaf fn 5 ":"
+leaf fn 6 "vs.core/rt-text?"
+leaf fn 7 "vs.core/rt-num?"
+leaf fn 8 "vs.core/rt-str1"
+leaf fn 9 "vs.core/deferred-text?"
+leaf fn 10 "vs.core/materialise-text!"
+leaf fn 11 "vs.core/prog-h-str1"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "vs.core/rt-shape-register"
+leaf fn 14 "identity"
+leaf fn 15 " vs-struct-types"
+leaf fn 16 "vs.core/rt-var-find"
+leaf fn 17 "vs.core/rt-vec-lit"
+leaf fn 18 "vs.core/rt-nil?"
+leaf fn 19 "vs.core/rt-map0"
+leaf fn 20 "vs.core/rt-passoc"
+leaf fn 21 "vs.core/rt-atom-new"
+leaf fn 22 "vs.core/rt-var-set!"
+leaf fn 23 "clo-2261009129ec2c97"
+leaf fn 24 "vs.core/rt-known-swap-fn?"
+leaf fn 25 "vs.core/rt-nil"
+leaf fn 26 "vs.core/prog-h-state-commit-loop!"
+leaf fn 27 "vs.core/prog-h-state-swap-loop!"
+leaf fn 28 "vs.core/prog-h-struct-install!"
+leaf fn 29 " vs-rec-mat"
+leaf fn 30 "clo-de977b595e01cbe7"
 leaf clo-2261009129ec2c97 0 "vs.core/rt-passoc"
 leaf clo-de977b595e01cbe7 0 "vs.core/prog-h-struct-entry"
 leaf clo-de977b595e01cbe7 1 "vs.core/-c2-nth2"
 leaf clo-de977b595e01cbe7 2 "vs.core/rt-call1"
+leaf meta 0 "vs.core/prog-h-rec-shape!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-rec-shape!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01qname"
+leaf meta 10 "\x01names"
+leaf meta 11 "\x01types"
+leaf meta 12 "\x01mk"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--swap!--2
 inline vs.core/prog-h-rec-mat
 inline vs.core/prog-h-shape-sig
 type 1 [:all [t0] [] [:fn [[:string [:tuple :string :string :string :string] [:tuple :long :long :long :long] t0] [:any [:no-summary "vs.core/rt-shape-register"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-rec-shape!" ["qname" "names" "types" "mk"] [1 :let "id" [2 :any "no-axiom vs.core/rt-shape-register"] [3 :let "a" [4 :any "no-axiom vs.core/rt-var-find"] [5 :let "e" [6 :op "vector" ["any" "any" "any"] [7 :var "qname"] [8 :var "names"] [9 :var "mk"]] [10 :let "_" [11 :if [12 :any "no-axiom vs.core/rt-nil?"] [13 :any "no-axiom vs.core/rt-var-set!"] [14 :any "no-axiom vs.core/prog--swap!--2"]] [15 :let "_'1" [16 :any "no-axiom vs.core/prog-h-struct-install!"] [17 :let "_'2" [18 :if [19 :any "no-axiom vs.core/rt-nil?"] [20 :any "no-axiom vs.core/rt-var-set!"] [21 :any "no-axiom vs.core/rt-nil"]] [22 :var "id"]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

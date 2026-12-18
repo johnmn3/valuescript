@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/task-run-micro!
 source src/vs/core.vs
-span sha256:78712b805e439ce513bc20c21030378bfeb8a9beab142c03deec271a02c93096 350
-module fn fn.wasm sha256:7efb1dee5ec78db1431e44d74179ad8060c4a9c9d1e19f6e251a227f60c30f54 1263 kind=1
+span sha256:57b4e12f522361057a73df388cab8bb44257baeb4ca29eaf15a63ddb69b32f0f 382
+module fn fn.wasm sha256:a0d294a82b801fb760bb32d62d1859c7742b4e1a6f439a38b960403ed77d63be 1829 kind=1
+module meta meta.wasm sha256:ba92ec85c3867e3cba6a9db782eb36a7dafc634f50d5994a9f6bba2a24bcb8ae 644 kind=0
 leaf fn 0 " vs-task-micro"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -11,19 +12,32 @@ leaf fn 4 "vs.core/rt-atom-new"
 leaf fn 5 "vs.core/rt-var-put-absent!"
 leaf fn 6 "vs.core/deref"
 leaf fn 7 "vs.core/rt-vcount"
-leaf fn 8 "vs.core/-atom?"
-leaf fn 9 "vs.core/prog--reset!--2"
-leaf fn 10 "reset!"
-leaf fn 11 "vs.core/prog-h-iatom-reset"
-leaf fn 12 "microtask"
-leaf fn 13 "vs.core/rt-seqat"
-leaf fn 14 "vs.core/task-run!"
-leaf fn 15 "vs.core/rt-nil"
+leaf fn 8 "vs.core/num-gt"
+leaf fn 9 "vs.core/-atom?"
+leaf fn 10 "vs.core/prog--reset!--2"
+leaf fn 11 "reset!"
+leaf fn 12 "vs.core/prog-h-iatom-reset"
+leaf fn 13 "microtask"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/rt-seqat"
+leaf fn 16 "vs.core/task-run!"
+leaf fn 17 "vs.core/rt-nil"
+leaf fn 18 "vs.core/num-lt"
+leaf meta 0 "vs.core/task-run-micro!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01task-run-micro!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/reset!
 inline vs.core/task-micro
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-nil"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/task-run-micro!" [] [1 :loop [] [2 :let "q" [3 :any "no-axiom vs.core/deref"] [4 :let "n" [5 :any "no-axiom vs.core/rt-vcount"] [6 :if [7 :any "no-axiom >"] [8 :let "_" [9 :any "no-axiom vs.core/reset!"] [10 :let "_'1" [11 :loop [["i" [12 :const 0]]] [13 :if [14 :any "no-axiom <"] [15 :let "_'2" [16 :any "no-axiom vs.core/task-run!"] [17 :recur [18 :any "no-axiom +"]]] [19 :any "no-axiom vs.core/rt-nil"]]] [20 :recur]]] [21 :any "no-axiom vs.core/rt-nil"]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

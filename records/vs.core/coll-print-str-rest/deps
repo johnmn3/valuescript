@@ -1,7 +1,8 @@
-=
 aget
+clojure.core/merge
 get
 js/Array.isArray
+list
 ref-instance?
 vs.core/-hostless-wall
 vs.core/__vs-strConcat
@@ -9,6 +10,11 @@ vs.core/coll-print-array
 vs.core/coll-print-cons
 vs.core/consish?
 vs.core/js-typeof
+vs.core/num-equals
+vs.core/prog-h-def-meta!
 vs.core/prog-h-var-field-miss!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.core/rt-var?
 vs.macros/defn-core

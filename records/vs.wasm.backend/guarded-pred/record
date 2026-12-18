@@ -2,33 +2,53 @@ vs-record 1
 name vs.wasm.backend/guarded-pred
 source src/vs/wasm/backend.vs
 span sha256:e321647a220babb8037b01cf1c2a9892c5ff81d932852e7bcea7fd81c956ab54 349
-module fn fn.wasm sha256:90500cc221c50cfef15ff22f74bbc2902b4bcb4c42fb6a7100559daaff9c379f 1274 kind=1
+module fn fn.wasm sha256:f525ea46c0a6af579f81e1563c7254344673795e5b50f5a8a9f5a363cc971a06 1011 kind=1
+module meta meta.wasm sha256:4c51d5e0866c273976ec2bef9614e7310d308398a7869f9fed139a18b9ecaa9e 961 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/boxbool-fi"
-leaf fn 2 "\x01wasm\x00if"
-leaf fn 3 "\x02:-"
-leaf fn 4 "\x02:i32"
-leaf fn 5 "\x01wasm\x00>=u"
-leaf fn 6 "\x01wasm\x00*"
-leaf fn 7 "\x01wasm\x00memory-size"
-leaf fn 8 "vs.compiler-utils/dsl-list1"
-leaf fn 9 "greater-or-equal"
-leaf fn 10 "less-than"
-leaf fn 11 "values-equal"
-leaf fn 12 "\x01wasm\x00bit-xor"
-leaf fn 13 "vs.compiler-utils/dsl-list3"
-leaf fn 14 "vs.compiler-utils/dsl-list6"
-leaf fn 15 "vs.wasm.backend/callee"
-leaf fn 16 "vs.compiler-utils/dsl-list*"
-leaf fn 17 "vs.wasm.backend/host-type"
-leaf fn 18 "lookup-value"
-leaf fn 19 "vs.compiler-utils/pair"
+leaf fn 2 "\x01wasm\x00memory-size"
+leaf fn 3 "vs.core/rt-flist1"
+leaf fn 4 "\x01wasm\x00bit-xor"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/rt-flist3"
+leaf fn 7 "\x01wasm\x00*"
+leaf fn 8 "\x01wasm\x00>=u"
+leaf fn 9 "\x01wasm\x00if"
+leaf fn 10 "\x02:-"
+leaf fn 11 "\x02:i32"
+leaf fn 12 "vs.core/rt-flist6"
+leaf fn 13 "vs.wasm.backend/callee"
+leaf fn 14 "vs.compiler-utils/dsl-list*"
+leaf fn 15 "vs.wasm.backend/host-type"
+leaf fn 16 "lookup-value"
+leaf fn 17 "vs.core/rt-flist2"
+leaf meta 0 "vs.wasm.backend/guarded-pred"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01guarded-pred"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the scalar predicates' shared shape over the operand form off: an out-of-slab HANDLE -> 0, else the in-slab body,\x0a   boxed to a canonical BOOL offset -> [form mt]"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01off"
+leaf meta 13 "\x01body"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list6
+inline vs.compiler-utils/pair
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/pred-box-fi
 inline vs.wasm.backend/slab-end
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/guarded-pred" ["cx" "off" "body"] [1 :call "vs.compiler-utils/pair" [2 :call "vs.wasm.backend/call-fi" [3 :var "cx"] [4 :call "vs.wasm.backend/pred-box-fi" [5 :var "cx"]] [6 :call "vs.compiler-utils/dsl-list1" [7 :call "vs.compiler-utils/dsl-list6" [8 :any "op quote"] [9 :const :kw] [10 :const :kw] [11 :call "vs.compiler-utils/dsl-list3" [12 :any "op quote"] [13 :var "off"] [14 :call "vs.wasm.backend/slab-end"]] [15 :const 0] [16 :var "body"]]]] [17 :any "op var"]]]
-cost none :callee 4
-layout value
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,18 +2,31 @@ vs-record 1
 name vs.analyzer/ty-or-plain?
 source src/vs/analyzer.vs
 span sha256:5d655d4056425d389273f6ee04460edb7d9bedae3f79dfb947f10a8fbc698473 548
-module fn fn.wasm sha256:b9f35f559168af25e4f72e6bdef7a380cd9bdc86046862c89bfed0b5849ec354 1350 kind=1
-leaf fn 0 "count"
-leaf fn 1 "less-than"
-leaf fn 2 "nth"
-leaf fn 3 "vector?"
-leaf fn 4 ":or"
-leaf fn 5 "values-equal"
-leaf fn 6 ":any"
-leaf fn 7 ":none"
+module fn fn.wasm sha256:34419a73e90f4e918e470027f8e3afb2771be60eb06b1749232ea4a77b07a8c3 1407 kind=1
+module meta meta.wasm sha256:18ac927a62f0b115768f984f7f6e015887d700a1c072afb54ac52b27e19b9129 662 kind=0
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "nth"
+leaf fn 4 "vector?"
+leaf fn 5 ":or"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 ":any"
+leaf fn 8 ":none"
+leaf meta 0 "vs.analyzer/ty-or-plain?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-or-plain?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Counted t0] [:Seqable t0 t1] [:Seqable t1 t2]] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-or-plain?" ["t"] [1 :let "n" [2 :any "no-axiom count"] [3 :if [4 :if [5 :any "no-axiom <"] [6 :any "no-axiom <"] [7 :const :false]] [8 :loop [["i" [9 :const 1]]] [10 :if [11 :any "no-axiom <"] [12 :let "m" [13 :any "dom nth"] [14 :if [15 :if [16 :any "no-axiom vector?"] [17 :let "or__0" [18 :any "no-axiom ="] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :any "no-axiom ="]]] [23 :any "no-axiom ="]] [24 :const :false] [25 :if [26 :loop [["j" [27 :any "no-axiom +"]]] [28 :if [29 :any "no-axiom <"] [30 :if [31 :any "no-axiom ="] [32 :const :true] [33 :recur [34 :any "no-axiom +"]]] [35 :const :false]]] [36 :const :false] [37 :recur [38 :any "no-axiom +"]]]]] [39 :const :true]]] [40 :const :false]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

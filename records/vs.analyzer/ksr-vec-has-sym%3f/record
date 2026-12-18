@@ -2,14 +2,29 @@ vs-record 1
 name vs.analyzer/ksr-vec-has-sym?
 source src/vs/analyzer.vs
 span sha256:62785b7004ec877421b29e30d57f111ad0527b46ca6b72aaff2ce4aa57c5f83e 154
-module fn fn.wasm sha256:15548623a6c85d860bc091ffb437c7313e2757546cdf5becf8d94f5f500e3d7d 1054 kind=1
-leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "values-equal"
+module fn fn.wasm sha256:4ad1476e32f78fa133c010e4e3a9c7293d0002150833fd109f0ecc0cecaef621 1314 kind=1
+module meta meta.wasm sha256:7f10798e0fb4bc0d1696af2ebf0464f81abb8a547dda1044b2d0c76a467d0a7b 683 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "form-count"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/ksr-vec-has-sym?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ksr-vec-has-sym?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "\x01nm"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ksr-sym-named?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ksr-vec-has-sym?" ["v" "nm"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :if [6 :call "vs.analyzer/ksr-sym-named?" [7 :any "no-axiom form-nth"] [8 :var "nm"]] [9 :const :true] [10 :recur [11 :any "no-axiom +"]]] [12 :const :false]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

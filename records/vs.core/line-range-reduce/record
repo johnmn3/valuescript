@@ -1,26 +1,43 @@
 vs-record 1
 name vs.core/line-range-reduce
 source src/vs/core.vs
-span sha256:ab5472d12a2234c1f01704f2dec411ac50d71435658a555a8f0b58f9e9af0d04 445
-module fn fn.wasm sha256:2264731ece6d32be51268a1e48a8c7b7f2d39bbd162bd4578880d034f32ef1d6 2210 kind=1
+span sha256:db759d5a0ea2e2b966811bb8adee4ef852706a24f4d86bd2a7eb17325d46af06 485
+module fn fn.wasm sha256:9f6f3e8dffe0c31806ce5197d881ae5efd1abe8f580ad5c059c90186727be790 4556 kind=1
+module meta meta.wasm sha256:a8f7e018424705458d92a13f24b7207cb01b0d45be52ce284b3b708495979984 692 kind=0
 leaf fn 0 "vs.core/rt-struct-get"
-leaf fn 1 "\x0a"
-leaf fn 2 "vs.core/rt-str-find"
-leaf fn 3 "vs.core/rt-nil?"
-leaf fn 4 "vs.core/rt-str-byte-at"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.core/rt-ssub"
-leaf fn 7 "vs.core/rt-call2"
-leaf fn 8 "vs.core/rt-num?"
-leaf fn 9 "vs.core/rt-kroot?"
-leaf fn 10 "vs.core/num-long"
-leaf fn 11 "vs.core/num-equals"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "\x0a"
+leaf fn 3 "vs.core/rt-str-find"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "vs.core/rt-str-byte-at"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "vs.core/rt-ssub"
+leaf fn 10 "vs.core/rt-call2"
+leaf fn 11 "vs.core/rt-num?"
+leaf fn 12 "vs.core/rt-kroot?"
+leaf fn 13 "vs.core/num-long"
+leaf fn 14 "vs.core/num-add"
+leaf meta 0 "vs.core/line-range-reduce"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01line-range-reduce"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01init"
+leaf meta 11 "\x01lr"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/line-range-eol
 inline vs.core/line-range-line
 inline vs.core/prog-h-reduced?
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/frame-slot-offset"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/line-range-reduce" ["f" "init" "lr"] [1 :let "leaf" [2 :any "no-axiom vs.core/rt-struct-get"] [3 :let "hi" [4 :any "no-axiom vs.core/rt-struct-get"] [5 :let "lim" [6 :any "no-axiom vs.core/rt-struct-get"] [7 :loop [["p" [8 :any "no-axiom vs.core/rt-struct-get"]] ["acc" [9 :var "init"]]] [10 :if [11 :any "no-axiom <"] [12 :let "le" [13 :any "no-axiom vs.core/line-range-eol"] [14 :let "r" [15 :any "no-axiom vs.core/rt-call2"] [16 :if [17 :any "no-axiom vs.core/prog-h-reduced?"] [18 :any "no-axiom vs.core/frame-slot-offset"] [19 :recur [20 :any "no-axiom +"] [21 :var "r"]]]]] [22 :var "acc"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,22 +2,42 @@ vs-record 1
 name vs.analyzer-scope/nsc-wit-module-add!
 source src/vs/analyzer_scope.vs
 span sha256:754dc9a8bd6cf8709d7924c77e372f1eafbdfc580bca22be4fddd81ac5318577 279
-module fn fn.wasm sha256:f2b1a46890697a0e5ad8dd02869f249a963621d82c7643983b7d8cdbee531860 2852 kind=1
+module fn fn.wasm sha256:04391c986c6a9324f2964e40639846d7976d6c8aad9ed35cab64c178745c23f0 3163 kind=1
+module meta meta.wasm sha256:cee225f6b978c774a7739089be7ff4d5ed33e3c2032bbf5fa6bfe75a5c33abc3 766 kind=0
 leaf fn 0 "vs.analyzer-scope/ns-context-abs"
-leaf fn 1 "nsc: not an NsContext (no NSCTX)"
-leaf fn 2 "ex-info"
-leaf fn 3 "throw-error"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.analyzer-scope/-FORM-LIST-TK"
-leaf fn 6 "lookup-value"
-leaf fn 7 "vs.analyzer-scope/frame-create"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "nsc: not an NsContext (no NSCTX)"
+leaf fn 3 "ex-info"
+leaf fn 4 "throw-error"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.analyzer-scope/-FORM-LIST-TK"
+leaf fn 8 "lookup-value"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "vs.analyzer-scope/frame-create"
+leaf meta 0 "vs.analyzer-scope/nsc-wit-module-add!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01nsc-wit-module-add!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ns"
+leaf meta 10 "\x01nsname"
+leaf meta 11 "\x01alias"
+leaf meta 12 "\x01from"
+leaf meta 13 "\x01m"
+leaf meta 14 "\x01memory"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.analyzer-scope/-list-append-off
 inline vs.analyzer-scope/-nsmod-head!
 inline vs.analyzer-scope/-nsmod-tail
 inline vs.analyzer-scope/-nx
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join :long t5 t6]] [:fn [[t0 t1 t2 t3 t4 [:or :nil t5]] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/nsc-wit-module-add!" ["ns" "nsname" "alias" "from" "m" "memory"] [1 :let "x" [2 :call "vs.analyzer-scope/-nx" [3 :var "ns"]] [4 :let "_" [5 :call "vs.analyzer-scope/frame-set-slot-offset" [6 :var "x"] [7 :const 8] [8 :call "vs.analyzer-scope/-list-append-off" [9 :call "vs.analyzer-scope/frame-slot-offset" [10 :var "x"] [11 :const 8]] [12 :call "vs.analyzer-scope/-nsmod-tail" [13 :call "vs.analyzer-scope/-nsmod-head!" [14 :var "m"] [15 :const 4] [16 :var "nsname"] [17 :var "alias"] [18 :var "from"]] [19 :const nil] [20 :const 0] [21 :const 0] [22 :const 0] [23 :var "memory"]]]] [24 :const nil]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

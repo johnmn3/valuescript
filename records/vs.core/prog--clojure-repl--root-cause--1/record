@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog--clojure-repl--root-cause--1
 source src/vs/core.vs
-span sha256:46fa56e7dd374597d9e170e880759fadb5a997f9b2c716b94980e7124ba49982 120
+span sha256:9fd319644b6b9a545dbcacf8a0eee55d81ea3f015362a02e315243728464c944 128
 module fn fn.wasm sha256:602b935f71bb2d6ff20c5520ba88e4312319729e86c75fbd5a0f18be8c4a0282 971 kind=1
+module meta meta.wasm sha256:a41351d0a398f3134a22a5bad132ee3a978c1060549539f6fbfb3b5153c6bed1 696 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "vs.core/rt-nil"
@@ -11,10 +12,21 @@ leaf fn 4 "vs.core/rt-raw?"
 leaf fn 5 "vs.core/rt-str?"
 leaf fn 6 "\x02:cause"
 leaf fn 7 "vs.core/rt-nil?"
+leaf meta 0 "vs.core/prog--clojure-repl--root-cause--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--clojure-repl--root-cause--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--ex-cause--1
 type 1 [:all [t0] [] [:fn [[t0] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--clojure-repl--root-cause--1" ["t"] [1 :loop [["c" [2 :var "t"]]] [3 :let "n" [4 :any "no-axiom vs.core/prog--ex-cause--1"] [5 :if [6 :any "no-axiom vs.core/rt-nil?"] [7 :var "c"] [8 :recur [9 :var "n"]]]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,20 +2,35 @@ vs-record 1
 name vs.jit-wasm/w5-body-scan16?
 source src/vs/jit_wasm.vs
 span sha256:25628cac8009c7d9bef82c7d0f0c4320f37613385a5e39cdc355465ef33a5718 233
-module fn fn.wasm sha256:cb09c97d219694711aa8af9f38f3b075867c641da0ae4eecd1b2c528815932a2 2223 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit-wasm/ir-node-shape-index"
-leaf fn 2 "greater-or-equal"
+module fn fn.wasm sha256:01c9ba95e8cfd3c6eb2dfa35cb3ce73842cf9751ac193e4f96097bdd53a9b7b0 8322 kind=1
+module meta meta.wasm sha256:93a1fd32080450676c218f496d90f46390e705a48d49e6e185bb628ac4f2f19e 671 kind=0
+leaf fn 0 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 1 "vs.core/num-ge"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.jit-wasm/uni-callee-name"
 leaf fn 4 "vs.jit-wasm/w5-rung-opname"
-leaf fn 5 "vs.jit-wasm/-ir-slab-unbox-form"
-leaf fn 6 "vs.jit-wasm/w5-body-scan16?"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.jit-wasm/-ir-slab-unbox-form"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.jit-wasm/w5-body-scan16?"
+leaf meta 0 "vs.jit-wasm/w5-body-scan16?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-body-scan16?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-count
+inline vs.jit-wasm/ir-nth
 inline vs.jit-wasm/ir-type-key
 inline vs.jit-wasm/w5-rung-op
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-body-scan16?" ["node"] [1 :let "or__0" [2 :let "and__0" [3 :any "no-axiom ="] [4 :if [5 :var "and__0"] [6 :any "no-axiom ="] [7 :var "and__0"]]] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :let "n" [12 :call "vs.jit-wasm/ir-count" [13 :var "node"]] [14 :loop [["i" [15 :const 0]]] [16 :if [17 :any "no-axiom <"] [18 :if [19 :call "vs.jit-wasm/w5-body-scan16?" [20 :call "vs.jit-wasm/ir-nth" [21 :var "node"] [22 :var "i"]]] [23 :const :true] [24 :recur [25 :any "no-axiom inc"]]] [26 :const :false]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

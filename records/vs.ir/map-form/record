@@ -2,14 +2,30 @@ vs-record 1
 name vs.ir/map-form
 source src/vs/ir.vs
 span sha256:721760af20adb8be62dfc71d20239c7a4c3b0c6a45e3571be435b68995424fed 170
-module fn fn.wasm sha256:17f9dc59d03317bb9bffd844c0129c3afcbd25f6661c1c9ad4c07d7d21d00dd1 731 kind=1
+module fn fn.wasm sha256:5e0b49b2f125d2f7c86d1b2c190c255220daa45e6ce7327cad26a39d7c0100f3 1011 kind=1
+module meta meta.wasm sha256:30ed63936ffef5f71c2d915811326c7a80e969c5e7239ec3c27838e5896c108b 656 kind=0
 leaf fn 0 "vs.ir/reader-accum-new"
-leaf fn 1 "form-count"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.ir/reader-accum-push"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "form-count"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.ir/reader-accum-push"
+leaf fn 6 "js-nth"
+leaf meta 0 "vs.ir/map-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.ir"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01map-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01arr"
+leaf meta 10 "\x01f"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 [:fn [[[:any [:no-summary "form-nth"]]] t1]]] [:any [:no-summary "vs.ir/reader-accum-new"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.ir/map-form" ["arr" "f"] [1 :loop [["i" [2 :const 0]] ["acc" [3 :call "vs.ir/reader-accum-new"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :call "vs.ir/reader-accum-push" [9 :var "acc"] [10 :any "lcall"]]] [11 :var "acc"]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

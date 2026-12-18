@@ -1,0 +1,30 @@
+vs-record 1
+name vs.core/prog-h-caps-outside
+source src/vs/core.vs
+span sha256:fd2460cd74ef0a2a2d52d2de6f22865d887f1896e804df42950a5a0375777862 254
+module fn fn.wasm sha256:6e60226b6d25a51d9e8bb891d4c484ff1d77e342bc2252f0e399168b0ef45687 809 kind=1
+module meta meta.wasm sha256:5e3da584ca89f815b435dcd3cf5fead5ae019361a8789d1e4b6f96573ede079d 684 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/prog--count--1"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.core/prog--nth--2"
+leaf fn 4 "vs.core/prog--contains?--2"
+leaf fn 5 "vs.core/rt-nil"
+leaf meta 0 "vs.core/prog-h-caps-outside"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-caps-outside"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01names"
+leaf meta 10 "\x01c"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+type 1 [:fn [[[:any :call-any] [:any :recursive-type]] [:any [:no-summary "vs.core/vector-nth2"]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,21 +1,36 @@
 vs-record 1
 name vs.macros/-agg-skip-head?
 source src/vs/macros.vs
-span sha256:968699c7e87e6233ebb763e0643d43f6e6e255c0ae110725ab71b70b088bc6b2 229
-module fn fn.wasm sha256:cee90f22bcfb2484779054e3d4e026037622032659cf7cb2012e50fcfd1eadd9 3479 kind=1
+span sha256:634e9a084660cde7cb3cad9d2e41d91cbdd5f65a34f46a52024e6b0535de1329 261
+module fn fn.wasm sha256:b09c14ae11de3119583a15627f6802b308e27b243b152a6c09a62fdcb8b9faca 3889 kind=1
+module meta meta.wasm sha256:97822a942fdeba88c221f7a09179b2315e922726368c280614c646a5d2a57495 724 kind=0
 leaf fn 0 "quote"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "no-fuse"
 leaf fn 3 "syntax-quote"
 leaf fn 4 "comment"
 leaf fn 5 "auto-explain"
-leaf fn 6 "is"
-leaf fn 7 "are"
-leaf fn 8 "assert"
+leaf fn 6 "pipeline-explain"
+leaf fn 7 "is"
+leaf fn 8 "are"
+leaf fn 9 "assert"
+leaf meta 0 "vs.macros/-agg-skip-head?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-agg-skip-head?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01hn"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-agg-skip-head?" ["hn"] [1 :let "or__0" [2 :call "vs.macros/-val-eq" [3 :var "hn"] [4 :const :other]] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :let "or__1" [9 :call "vs.macros/-val-eq" [10 :var "hn"] [11 :const :other]] [12 :if [13 :var "or__1"] [14 :var "or__1"] [15 :let "or__2" [16 :call "vs.macros/-val-eq" [17 :var "hn"] [18 :const :other]] [19 :if [20 :var "or__2"] [21 :var "or__2"] [22 :let "or__3" [23 :call "vs.macros/-val-eq" [24 :var "hn"] [25 :const :other]] [26 :if [27 :var "or__3"] [28 :var "or__3"] [29 :let "or__4" [30 :call "vs.macros/-val-eq" [31 :var "hn"] [32 :const :other]] [33 :if [34 :var "or__4"] [35 :var "or__4"] [36 :let "or__5" [37 :call "vs.macros/-val-eq" [38 :var "hn"] [39 :const :other]] [40 :if [41 :var "or__5"] [42 :var "or__5"] [43 :let "or__6" [44 :call "vs.macros/-val-eq" [45 :var "hn"] [46 :const :other]] [47 :if [48 :var "or__6"] [49 :var "or__6"] [50 :call "vs.macros/-val-eq" [51 :var "hn"] [52 :const :other]]]]]]]]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

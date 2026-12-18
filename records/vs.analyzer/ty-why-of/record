@@ -2,34 +2,48 @@ vs-record 1
 name vs.analyzer/ty-why-of
 source src/vs/analyzer.vs
 span sha256:bec5265d5ed450f4d23dd909b30f5600ae89257d956d7ae231d67c1315000289 1123
-module fn fn.wasm sha256:2134abdc411f035e2b3f60f0bf110e9301ba94054c0dbade94a1ec3db7a7d548 3473 kind=1
+module fn fn.wasm sha256:5ac5d2abb67170074928fb21b07cb27e1bfa8d0cd0eab680f7dae50c0c0e5028 7257 kind=1
+module meta meta.wasm sha256:cf9da1723cdd05d0c7a7ea9e4484fd881f0dff264d5abd1e0f2c55dbf10fe521 658 kind=0
 leaf fn 0 "string?"
 leaf fn 1 "vs.analyzer/ty-why-words"
 leaf fn 2 "lookup-value"
-leaf fn 3 "count"
-leaf fn 4 "nth"
-leaf fn 5 "values-equal"
-leaf fn 6 "$bad"
-leaf fn 7 "vs.core/rt-vec-lit"
-leaf fn 8 "vector?"
-leaf fn 9 ":with-redefs"
-leaf fn 10 ":dynamic"
-leaf fn 11 ":no-summary"
-leaf fn 12 ":interop"
-leaf fn 13 ":open-protocol"
-leaf fn 14 ":refused"
-leaf fn 15 "$str"
-leaf fn 16 ":arity"
-leaf fn 17 "vs.analyzer/ty-int-atom?"
-leaf fn 18 ":no-instance"
-leaf fn 19 "subs"
-leaf fn 20 ":"
+leaf fn 3 "vs.core/rt-count-raw"
+leaf fn 4 "vs.core/char-count"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "nth"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "$bad"
+leaf fn 9 "vs.core/rt-vec-lit"
+leaf fn 10 "vector?"
+leaf fn 11 ":with-redefs"
+leaf fn 12 ":dynamic"
+leaf fn 13 ":no-summary"
+leaf fn 14 ":interop"
+leaf fn 15 ":open-protocol"
+leaf fn 16 ":refused"
+leaf fn 17 "$str"
+leaf fn 18 ":arity"
+leaf fn 19 "vs.analyzer/ty-int-atom?"
+leaf fn 20 ":no-instance"
+leaf fn 21 "vs.core/rt-text-subs3"
+leaf fn 22 ":"
+leaf meta 0 "vs.analyzer/ty-why-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-why-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01raw"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-bad
 inline vs.analyzer/ty-in?
 inline vs.analyzer/ty-keyword?
-type 1 [:all [t0 t1] [[:Counted t0] [:Join t0 [:tuple :string] t1] [:Seqable t0 :string]] [:fn [[t0] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-why-of" ["raw"] [1 :if [2 :any "no-axiom string?"] [3 :if [4 :call "vs.analyzer/ty-in?" [5 :any "op var"] [6 :var "raw"]] [7 :var "raw"] [8 :call "vs.analyzer/ty-bad"]] [9 :if [10 :any "no-axiom vector?"] [11 :if [12 :any "no-axiom <"] [13 :let "h" [14 :any "dom nth"] [15 :if [16 :let "or__0" [17 :any "no-axiom ="] [18 :if [19 :var "or__0"] [20 :var "or__0"] [21 :let "or__1" [22 :any "no-axiom ="] [23 :if [24 :var "or__1"] [25 :var "or__1"] [26 :let "or__2" [27 :any "no-axiom ="] [28 :if [29 :var "or__2"] [30 :var "or__2"] [31 :let "or__3" [32 :any "no-axiom ="] [33 :if [34 :var "or__3"] [35 :var "or__3"] [36 :let "or__4" [37 :any "no-axiom ="] [38 :if [39 :var "or__4"] [40 :var "or__4"] [41 :any "no-axiom ="]]]]]]]]]]] [42 :if [43 :if [44 :any "no-axiom ="] [45 :any "no-axiom vector?"] [46 :const :false]] [47 :if [48 :any "no-axiom ="] [49 :any "vector-items"] [50 :call "vs.analyzer/ty-bad"]] [51 :call "vs.analyzer/ty-bad"]] [52 :if [53 :any "no-axiom ="] [54 :if [55 :any "no-axiom ="] [56 :let "s" [57 :any "dom nth"] [58 :let "nv" [59 :call "vs.analyzer/ty-int-atom?" [60 :any "dom nth"]] [61 :if [62 :if [63 :any "no-axiom vector?"] [64 :any "no-axiom ="] [65 :const :false]] [66 :if [67 :any "no-axiom nil?"] [68 :call "vs.analyzer/ty-bad"] [69 :any "vector-items"]] [70 :call "vs.analyzer/ty-bad"]]]] [71 :call "vs.analyzer/ty-bad"]] [72 :if [73 :any "no-axiom ="] [74 :if [75 :any "no-axiom ="] [76 :let "c" [77 :any "dom nth"] [78 :let "s'1" [79 :any "dom nth"] [80 :if [81 :if [82 :call "vs.analyzer/ty-keyword?" [83 :var "c"]] [84 :any "no-axiom vector?"] [85 :const :false]] [86 :if [87 :any "no-axiom ="] [88 :any "vector-items"] [89 :call "vs.analyzer/ty-bad"]] [90 :call "vs.analyzer/ty-bad"]]]] [91 :call "vs.analyzer/ty-bad"]] [92 :call "vs.analyzer/ty-bad"]]]]] [93 :call "vs.analyzer/ty-bad"]] [94 :call "vs.analyzer/ty-bad"]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Counted t0] [:Counted t1] [:Join [:tuple t1 t1 t8] [:tuple :string] t4] [:Join [:tuple t1 t8] [:tuple :string] t2] [:Join t0 [:tuple :string] t9] [:Join t2 [:tuple :string] t3] [:Join t4 [:tuple :string] t5] [:Join t5 [:tuple :string] t6] [:Join t6 [:tuple :string] t7] [:Seqable t0 t1] [:Seqable t1 t8]] [:fn [[t0] [:any :ambiguous]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

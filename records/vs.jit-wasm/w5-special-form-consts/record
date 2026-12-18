@@ -3,9 +3,20 @@ name vs.jit-wasm/w5-special-form-consts
 source src/vs/jit_wasm.vs
 span sha256:92b5b2593f3656eb8efe09bcc2561549ff3bef5ab8542616032a3785dd8e19d8 1422
 module fn fn.wasm sha256:1cce8f21074c743aa9d1e970dcde24ada902a8f95724d7b6a4fdadf7317feb29 1588 kind=1
+module meta meta.wasm sha256:b92ef1a68c5174f398640d2a3a6dc19a1ba08bbf3d20b7baf9d03d9bf599df4d 666 kind=0
+leaf meta 0 "vs.jit-wasm/w5-special-form-consts"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-special-form-consts"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:tuple :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-special-form-consts" [] [1 :any "vector-items"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

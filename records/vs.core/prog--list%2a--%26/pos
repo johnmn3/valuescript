@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
-b0+15 2 1 47 1 65
-b0+21 2 1 26 1 80 vs.core/prog-h-hof-liststar
-b0+23 2 1 66 1 79
-b0+29 2 1 26 1 80 vs.core/prog-h-hof-liststar
-b0+313 0 0 0 0 0
+b0+27 2 1 47 1 65
+b0+33 2 1 26 1 88 vs.core/prog-h-hof-liststar
+b0+35 2 1 66 1 87
+b0+41 2 1 26 1 88 vs.core/prog-h-hof-liststar
+b0+1280 0 0 0 0 0

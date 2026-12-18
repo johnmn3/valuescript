@@ -2,23 +2,37 @@ vs-record 1
 name vs.analyzer/ty-bind!
 source src/vs/analyzer.vs
 span sha256:3d0b349905ddc6515acd45a2fb135afbc0f406e852b7942eb0ed908f3e0f0d7b 248
-module fn fn.wasm sha256:9db7e35313473ac116247643b20539bd4626e48573e014d5e8f1c577613faac5 833 kind=1
+module fn fn.wasm sha256:64402c3e08d9a463096a6aabcfad5f172233a4aadceb15ccc025d21c3921f15c 1491 kind=1
+module meta meta.wasm sha256:07e00b89b9b1fc4db8c899734bd2a786c444e72ad1c304f84d27b40945c2077d 666 kind=0
 leaf fn 0 "vs.analyzer/ty-sub"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.analyzer/ty-occ?"
 leaf fn 4 "vs.analyzer/ty-walk-in"
-leaf fn 5 "values-equal"
-leaf fn 6 ":any"
-leaf fn 7 ":recursive-type"
-leaf fn 8 "vs.core/rt-vec-lit"
-leaf fn 9 "assoc"
-leaf fn 10 "reset!"
-leaf fn 11 "vs.analyzer/ty-woke!"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 ":any"
+leaf fn 8 ":recursive-type"
+leaf fn 9 "vs.core/rt-vec-lit"
+leaf fn 10 "assoc"
+leaf fn 11 "reset!"
+leaf fn 12 "vs.analyzer/ty-woke!"
+leaf meta 0 "vs.analyzer/ty-bind!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-bind!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "\x01t"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-any
 type 1 [:all [t0] [] [:fn [[t0 :none] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-bind!" ["v" "t"] [1 :let "sub" [2 :any "dom deref"] [3 :if [4 :call "vs.analyzer/ty-occ?" [5 :var "sub"] [6 :var "v"] [7 :var "t"]] [8 :if [9 :any "no-axiom ="] [10 :const nil] [11 :let "_" [12 :any "dom reset!"] [13 :call "vs.analyzer/ty-woke!" [14 :var "v"]]]] [15 :let "_'1" [16 :any "dom reset!"] [17 :call "vs.analyzer/ty-woke!" [18 :var "v"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

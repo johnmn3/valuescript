@@ -2,15 +2,30 @@ vs-record 1
 name vs.analyzer/lu-binds-any?
 source src/vs/analyzer.vs
 span sha256:8798cfcd8c71843f353e3b912a2c578f833aa75c9853464cecbcd8946effe6ac 156
-module fn fn.wasm sha256:925ebc1b8ba508cb4fa6d73bae91dce538d2148172cbfc1b0cc0d2cc019b3d05 1033 kind=1
+module fn fn.wasm sha256:80317a15fe2f7d42d8f0f7d59a1a4da5fe9ff9dcea1e21daa0b06f3c5c3dbabe 1482 kind=1
+module meta meta.wasm sha256:2b7b4d12de62d8d322e25c0c0f35aded6fed191be7b5d843a73c98c30414494a 678 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "js-length"
-leaf fn 3 "vs.analyzer/lu-mentions?"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "js-length"
+leaf fn 5 "vs.analyzer/lu-mentions?"
+leaf meta 0 "vs.analyzer/lu-binds-any?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lu-binds-any?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bv"
+leaf meta 10 "\x01xs"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/lu-mentions-any?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/lu-binds-any?" ["bv" "xs"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 0]]] [5 :if [6 :any "no-axiom <"] [7 :if [8 :call "vs.analyzer/lu-mentions-any?" [9 :any "no-axiom form-nth"] [10 :var "xs"]] [11 :const :true] [12 :recur [13 :any "no-axiom +"]]] [14 :const :false]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

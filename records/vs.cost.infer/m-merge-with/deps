@@ -1,8 +1,13 @@
 assoc
+clojure.core/merge
 clojure.core/nth
 get
+list
 nil?
 reduce
+vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.cost.infer/m-has?
 vs.macros/defn-core

@@ -3,14 +3,26 @@ name vs.analyzer/rd-sym-desc
 source src/vs/analyzer.vs
 span sha256:93d3985339b2597bcc48860e67cd6467805afd16b01ef0e11ef53af0a783e5d6 139
 module fn fn.wasm sha256:3861e7a2c62b0e627c60c054650f2a36f2ee7e3f03c928c56dccaa0b2c4296f3 615 kind=1
+module meta meta.wasm sha256:8303d3d5c0b6803b1ba361a481f5713533f0b80ee2353f4c2c3968feaa9c61db 660 kind=0
 leaf fn 0 " SYM ns="
 leaf fn 1 "pr-str"
 leaf fn 2 " name="
 leaf fn 3 "str"
 leaf fn 4 ""
+leaf meta 0 "vs.analyzer/rd-sym-desc"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rd-sym-desc"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :string]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/rd-sym-desc" ["x"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :any "no-axiom str"] [4 :const :other]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

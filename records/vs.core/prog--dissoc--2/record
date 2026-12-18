@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog--dissoc--2
 source src/vs/core.vs
-span sha256:761887b05e00936216a10f60241c999dc2810c5416f831236c32295638faf5b3 1083
-module fn fn.wasm sha256:aa620f6b63f23580e2e62d971f5c24b21901f58454309c14ca164f16b81b2318 1801 kind=1
+span sha256:5e010e3e46529e6b6653b7e906b9a7fac634e445d97edb4b1c629955e491caf2 1171
+module fn fn.wasm sha256:f1419dd83e297e0590aa41e1cd6a7beb4fa20b598a54b2347b2c4998236c9537 2105 kind=1
+module meta meta.wasm sha256:72b95599feaada5d35d8ab37315238fd3f09ab6ca97f2027f257a454a4f422e9 672 kind=0
 leaf fn 0 "clojure.lang.IPersistentMap"
 leaf fn 1 "without"
 leaf fn 2 "vs.core/prog-h-iface-method"
@@ -12,24 +13,37 @@ leaf fn 5 "vs.core/rt-map?"
 leaf fn 6 "vs.core/rt-set?"
 leaf fn 7 "vs.core/rt-coll-map-dissoc"
 leaf fn 8 "vs.core/rt-typed-kind"
-leaf fn 9 "values-equal"
-leaf fn 10 "vs.core/prog-h-rec-dissoc"
-leaf fn 11 "vs.core/flat-map?"
-leaf fn 12 "vs.core/flat-map->map"
-leaf fn 13 "vs.core/prog--dissoc--2"
-leaf fn 14 "vs.core/rt-rec-struct?"
-leaf fn 15 "vs.core/prog-h-rec-mat"
-leaf fn 16 "java.lang.ClassCastException"
-leaf fn 17 "class "
-leaf fn 18 "vs.core/prog-h-class-name"
-leaf fn 19 "vs.core/rt-scat"
-leaf fn 20 " cannot be cast to class clojure.lang.IPersistentMap"
-leaf fn 21 "vs.core/prog-h-throwable"
-leaf fn 22 "throw-error"
-leaf fn 23 "vs.core/rt-call2"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-equals"
+leaf fn 11 "vs.core/prog-h-rec-dissoc"
+leaf fn 12 "vs.core/flat-map?"
+leaf fn 13 "vs.core/flat-map->map"
+leaf fn 14 "vs.core/prog--dissoc--2"
+leaf fn 15 "vs.core/rt-rec-struct?"
+leaf fn 16 "vs.core/prog-h-rec-mat"
+leaf fn 17 "java.lang.ClassCastException"
+leaf fn 18 "class "
+leaf fn 19 "vs.core/prog-h-class-name"
+leaf fn 20 "vs.core/rt-scat"
+leaf fn 21 " cannot be cast to class clojure.lang.IPersistentMap"
+leaf fn 22 "vs.core/prog-h-throwable"
+leaf fn 23 "throw-error"
+leaf fn 24 "vs.core/rt-call2"
+leaf meta 0 "vs.core/prog--dissoc--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--dissoc--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "\x01k"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:any :call-any] t0] [:any [:no-summary "vs.core/rt-nil"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--dissoc--2" ["m" "k"] [1 :let "jm--" [2 :any "no-axiom vs.core/prog-h-iface-method"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :if [6 :any "no-axiom vs.core/rt-nil?"] [7 :any "no-axiom vs.core/rt-nil"] [8 :if [9 :if [10 :op "rt-map?" ["any"] [11 :var "m"]] [12 :if [13 :any "no-axiom vs.core/rt-set?"] [14 :const :false] [15 :const :true]] [16 :const :false]] [17 :let "r" [18 :any "no-axiom vs.core/rt-coll-map-dissoc"] [19 :if [20 :any "no-axiom ="] [21 :var "r"] [22 :any "no-axiom vs.core/prog-h-rec-dissoc"]]] [23 :if [24 :any "no-axiom vs.core/flat-map?"] [25 :call "vs.core/prog--dissoc--2" [26 :any "no-axiom vs.core/flat-map->map"] [27 :var "k"]] [28 :if [29 :any "no-axiom vs.core/rt-rec-struct?"] [30 :call "vs.core/prog--dissoc--2" [31 :any "no-axiom vs.core/prog-h-rec-mat"] [32 :var "k"]] [33 :any "op throw"]]]]] [34 :any "no-axiom vs.core/rt-call2"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,15 +1,16 @@
 vs-record 1
 name vs.analyzer/wit-parse-record
 source src/vs/analyzer.vs
-span sha256:f15fb26f01bbdf176753eff2e206f7aadaaa5cc03631eff6779eeaa9d4149bee 768
-module fn fn.wasm sha256:c9add15b50f8eab077b8820ad26300e7d0014567842af6c36bca4c12dca8489f 3137 kind=1
+span sha256:65ec6463a1da70f400acd5f4d4b1f085a91d237f012c522cfd4023db9d291038 792
+module fn fn.wasm sha256:59696811eb9100b80b9ede0300f3b165f5c6027c09278ecd1c65c9b102ba9955 3109 kind=1
+module meta meta.wasm sha256:732ca58e921f51c0177f6212a00475dd0d69fba5bd6fb473dda0d5ec76894d87 701 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "ident"
 leaf fn 2 "vs.analyzer/wit-expect"
 leaf fn 3 "punct"
 leaf fn 4 "{"
 leaf fn 5 "vs.analyzer/reader-accum-new"
-leaf fn 6 "values-equal"
+leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "}"
 leaf fn 8 "eof"
 leaf fn 9 "record"
@@ -17,9 +18,26 @@ leaf fn 10 "vs.analyzer/reader-accum-push"
 leaf fn 11 ":"
 leaf fn 12 "vs.analyzer/wit-parse-type"
 leaf fn 13 ","
-leaf fn 14 "field"
-leaf fn 15 "vs.core/rt-lng-bits"
-leaf fn 16 "vs.core/num-double"
+leaf fn 14 "vs.core/num-add"
+leaf fn 15 "field"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "vs.core/num-double"
+leaf meta 0 "vs.analyzer/wit-parse-record"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wit-parse-record"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01toks"
+leaf meta 10 "\x01pos"
+leaf meta 11 "\x01fnm"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/wit-at?
 inline vs.analyzer/wit-match
@@ -31,8 +49,5 @@ inline vs.analyzer/wit-token-text
 type 1 [:all [t0 t1 t2] [[:Arith :add t1 :long t2]] [:fn [[t0 t1 :string] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
 typed 0 any,long,any>any fn$t0
 typed 1 any,double,any>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/wit-parse-record" ["toks" "pos" "fnm"] [1 :let "name" [2 :call "vs.analyzer/wit-token-text" [3 :call "vs.analyzer/wit-token" [4 :var "toks"] [5 :var "pos"]]] [6 :let "pos1" [7 :call "vs.analyzer/wit-expect" [8 :var "toks"] [9 :call "vs.analyzer/wit-expect" [10 :var "toks"] [11 :var "pos"] [12 :const :other] [13 :const nil] [14 :var "fnm"]] [15 :const :other] [16 :const :other] [17 :var "fnm"]] [18 :loop [["pos'1" [19 :var "pos1"]] ["fields" [20 :call "vs.analyzer/reader-accum-new"]]] [21 :if [22 :let "or__0" [23 :call "vs.analyzer/wit-at?" [24 :var "toks"] [25 :var "pos'1"] [26 :const :other] [27 :const :other]] [28 :if [29 :var "or__0"] [30 :var "or__0"] [31 :call "vs.analyzer/wit-at?" [32 :var "toks"] [33 :var "pos'1"] [34 :const :other] [35 :const nil]]]] [36 :call "vs.analyzer/wit-parse-result" [37 :call "vs.analyzer/accumulator-3" [38 :const :other] [39 :var "name"] [40 :var "fields"]] [41 :call "vs.analyzer/wit-expect" [42 :var "toks"] [43 :var "pos'1"] [44 :const :other] [45 :const :other] [46 :var "fnm"]]] [47 :let "fname" [48 :call "vs.analyzer/wit-token-text" [49 :call "vs.analyzer/wit-token" [50 :var "toks"] [51 :var "pos'1"]]] [52 :let "pos2" [53 :call "vs.analyzer/wit-expect" [54 :var "toks"] [55 :call "vs.analyzer/wit-expect" [56 :var "toks"] [57 :var "pos'1"] [58 :const :other] [59 :const nil] [60 :var "fnm"]] [61 :const :other] [62 :const :other] [63 :var "fnm"]] [64 :let "tp" [65 :call "vs.analyzer/wit-parse-type" [66 :var "toks"] [67 :var "pos2"] [68 :var "fnm"]] [69 :let "pos3" [70 :call "vs.analyzer/wit-match" [71 :var "toks"] [72 :call "vs.analyzer/wit-parse-pos" [73 :var "tp"]] [74 :const :other] [75 :const :other]] [76 :recur [77 :var "pos3"] [78 :call "vs.analyzer/reader-accum-push" [79 :var "fields"] [80 :call "vs.analyzer/accumulator-3" [81 :const :other] [82 :var "fname"] [83 :call "vs.analyzer/wit-parse-node" [84 :var "tp"]]]]]]]]]]]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

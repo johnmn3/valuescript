@@ -3,6 +3,7 @@ name vs.analyzer/caps-label-prefixes
 source src/vs/analyzer.vs
 span sha256:91a073db00516be32f34ead993784eba3bf82ad378818f86ab43ba0047de56a3 720
 module value value.wasm sha256:c7c0511f88e5aa90127fa88aaf29d728f7e2a4c0426d1eb12b5217d76660901b 999 kind=2
+module meta meta.wasm sha256:55b1530139ffef757d7d1cf451a037c9a87033cbc9f7c8d94b0d2c9ffc790bba 421 kind=0
 leaf value 0 "\x0ajs/process.env."
 leaf value 1 "wasi:cli/environment"
 leaf value 2 "vs.core/rt-vec-lit"
@@ -26,9 +27,9 @@ leaf value 19 "\x0ajs/console"
 leaf value 20 "wasi:cli/stderr,wasi:cli/stdout"
 leaf value 21 "\x0ajs/fetch"
 leaf value 22 "wasi:http/outgoing-handler,wasi:http/types"
+leaf meta 0 "vs.analyzer/caps-label-prefixes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:tuple [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string] [:tuple :string :string]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/caps-label-prefixes" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

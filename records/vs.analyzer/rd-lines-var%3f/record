@@ -2,20 +2,35 @@ vs-record 1
 name vs.analyzer/rd-lines-var?
 source src/vs/analyzer.vs
 span sha256:d93de28fcd1db8c9d8d923ea229b34e6bad22dde0c8d6489b6d45ce10ac8bdd6 326
-module fn fn.wasm sha256:241a72946eb6401e1f36a36979207642ab70fc0ac60e7143cace19a3e8a90ed1 1281 kind=1
+module fn fn.wasm sha256:df9f3a39384d4c315a27b687b04a4e357e3c8da56b01989c2dc2911612462b4f 2840 kind=1
+module meta meta.wasm sha256:f3b07e97149b337d6162ebfda868a17b0b4fd78f319e089de1a99d48e95c38cf 679 kind=0
 leaf fn 0 "vs.analyzer/rd-vars"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.analyzer/reader-accum-new"
 leaf fn 4 "vs.analyzer/make-vector"
 leaf fn 5 "form-count"
-leaf fn 6 "js-nth"
-leaf fn 7 "values-equal"
-leaf fn 8 "lines"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "js-nth"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "lines"
+leaf meta 0 "vs.analyzer/rd-lines-var?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rd-lines-var?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "\x01nsn"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/rd-vars-vec
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/rd-lines-var?" ["nm" "nsn"] [1 :let "vars" [2 :call "vs.analyzer/rd-vars-vec"] [3 :let "n" [4 :any "no-axiom form-count"] [5 :loop [["i" [6 :const 0]]] [7 :if [8 :any "no-axiom <"] [9 :let "e" [10 :any "no-axiom form-nth"] [11 :if [12 :if [13 :any "no-axiom ="] [14 :if [15 :any "no-axiom ="] [16 :any "no-axiom ="] [17 :const :false]] [18 :const :false]] [19 :const :true] [20 :recur [21 :any "no-axiom +"]]]] [22 :const :false]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

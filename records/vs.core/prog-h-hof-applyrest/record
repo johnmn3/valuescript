@@ -1,28 +1,43 @@
 vs-record 1
 name vs.core/prog-h-hof-applyrest
 source src/vs/core.vs
-span sha256:de9138916bc9e9987dd9e6c1661eac32f3e484b73da1f41d4a491d5d81b01f28 238
-module fn fn.wasm sha256:d2555f7f59f3fe124bd179bbbd26efd14ed9ce104858096239a56326b21fbb1c 1345 kind=1
+span sha256:cd10841fc635ad514c50d5462a2f1b17a3c25f9eb1b5fd3bf0b4151d92a61473 270
+module fn fn.wasm sha256:b6ce37768f02d4169f0d073a89344f1839b6c4efb4b8983d4839102bc0bb2ef4 2906 kind=1
+module meta meta.wasm sha256:8b4801547c360fd4a4e920b5c113ad1d6b24796f8f4616642e7c1376f78a5a01 695 kind=0
 leaf fn 0 "binary"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.core/rt-accvec"
-leaf fn 3 "vs.core/prog--binary--&"
-leaf fn 4 "distinct?"
-leaf fn 5 "vs.core/prog--seq"
-leaf fn 6 "vs.core/rt-nil"
-leaf fn 7 "vs.core/rt-setof"
-leaf fn 8 "vs.core/rt-nil?"
-leaf fn 9 "vs.core/prog--first"
-leaf fn 10 "vs.core/prog--contains?--2"
-leaf fn 11 "vs.core/prog--next"
-leaf fn 12 "vs.core/rt-set-assoc"
-leaf fn 13 "format"
-leaf fn 14 "vs.core/prog--format--&"
-leaf fn 15 "vs.core/rt-calln"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/rt-accvec"
+leaf fn 4 "vs.core/prog--binary--&"
+leaf fn 5 "distinct?"
+leaf fn 6 "vs.core/prog--seq"
+leaf fn 7 "vs.core/rt-nil"
+leaf fn 8 "vs.core/rt-setof"
+leaf fn 9 "vs.core/rt-nil?"
+leaf fn 10 "vs.core/prog--first"
+leaf fn 11 "vs.core/prog--contains?--2"
+leaf fn 12 "vs.core/prog--next"
+leaf fn 13 "vs.core/rt-set-assoc"
+leaf fn 14 "format"
+leaf fn 15 "vs.core/prog--format--&"
+leaf fn 16 "vs.core/rt-calln"
+leaf meta 0 "vs.core/prog-h-hof-applyrest"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-hof-applyrest"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01nm"
+leaf meta 11 "\x01o"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--distinct?--&
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-get"]] [:any [:no-summary "vs.core/rt-clo-name"]] [:any [:no-summary "vs.core/rt-accpush"]]] [:any [:no-summary "vs.core/rt-bin-of"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-hof-applyrest" ["f" "nm" "o"] [1 :if [2 :any "no-axiom ="] [3 :any "no-axiom vs.core/prog--binary--&"] [4 :if [5 :any "no-axiom ="] [6 :any "no-axiom vs.core/prog--distinct?--&"] [7 :if [8 :any "no-axiom ="] [9 :any "no-axiom vs.core/prog--format--&"] [10 :any "no-axiom vs.core/rt-calln"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

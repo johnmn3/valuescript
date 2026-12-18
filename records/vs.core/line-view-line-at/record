@@ -1,30 +1,48 @@
 vs-record 1
 name vs.core/line-view-line-at
 source src/vs/core.vs
-span sha256:ca4f660251206a70c33722a87131b33707df8b8c24ce54c0bcef07d6f497b4f4 612
-module fn fn.wasm sha256:7b3d4a1041e9bbf2a107029c3f32fb3fa4a65bc6b1c46910b528028d2f429c98 2084 kind=1
+span sha256:a60a947069c9083b3d4a6c561541ab32bfb25525991e29a8241275fe9c0ee191 692
+module fn fn.wasm sha256:c3b41ff54eff413b3bbd20568cc791347e01d81b30f20ad154c4a2d841aa28fb 4397 kind=1
+module meta meta.wasm sha256:d5f2468a8c943859bf3fa54ccc980aad9ea693d8067ed45e863cf6829672da73 700 kind=0
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-struct-get"
 leaf fn 2 "js/kr.runtime_deref"
 leaf fn 3 "vs.core/rt-nil?"
 leaf fn 4 "vs.core/rt-vec0"
 leaf fn 5 "vs.core/rt-vcount"
-leaf fn 6 "vs.core/rt-nil"
-leaf fn 7 "\x0a"
-leaf fn 8 "vs.core/rt-str-find"
-leaf fn 9 "values-equal"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/rt-nil"
+leaf fn 8 "\x0a"
+leaf fn 9 "vs.core/rt-str-find"
 leaf fn 10 "vs.core/rt-strlen"
-leaf fn 11 "vs.core/rt-str-byte-at"
-leaf fn 12 "vs.core/rt-ssub"
-leaf fn 13 "vs.core/rt-vconj"
-leaf fn 14 "vs.core/prog--assoc--3"
-leaf fn 15 "vs.core/lazy-cas!"
+leaf fn 11 "vs.core/num-equals"
+leaf fn 12 "vs.core/num-sub"
+leaf fn 13 "vs.core/rt-str-byte-at"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/rt-ssub"
+leaf fn 16 "vs.core/rt-vconj"
+leaf fn 17 "vs.core/prog--assoc--3"
+leaf fn 18 "vs.core/lazy-cas!"
+leaf meta 0 "vs.core/line-view-line-at"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01line-view-line-at"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01e"
+leaf meta 10 "\x01v"
+leaf meta 11 "\x01g"
+leaf meta 12 "\x01p"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/line-range-eol
 inline vs.core/line-range-line
 inline vs.core/line-view-vec-put
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-seqat"]] [:any :recursive-type] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seqat"]]] [:any [:no-summary "vs.core/rt-seqat"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/line-view-line-at" ["e" "v" "g" "p"] [1 :let "cstr" [2 :any "no-axiom vs.core/rt-seqat"] [3 :let "leaf" [4 :any "no-axiom vs.core/rt-seqat"] [5 :let "vhi" [6 :any "no-axiom vs.core/rt-struct-get"] [7 :loop [] [8 :let "cs" [9 :any "op call"] [10 :let "csv" [11 :if [12 :any "no-axiom vs.core/rt-nil?"] [13 :any "no-axiom vs.core/rt-vec0"] [14 :var "cs"]] [15 :let "cur" [16 :if [17 :any "no-axiom <"] [18 :any "no-axiom vs.core/rt-seqat"] [19 :any "no-axiom vs.core/rt-nil"]] [20 :if [21 :any "no-axiom vs.core/rt-nil?"] [22 :let "le" [23 :any "no-axiom vs.core/line-range-eol"] [24 :let "s" [25 :if [26 :if [27 :any "no-axiom ="] [28 :any "no-axiom ="] [29 :const :false]] [30 :var "leaf"] [31 :any "no-axiom vs.core/line-range-line"]] [32 :if [33 :any "no-axiom vs.core/lazy-cas!"] [34 :var "s"] [35 :recur]]]] [36 :var "cur"]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

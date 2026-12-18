@@ -3,9 +3,21 @@ name vs.analyzer/mx-seq-form?
 source src/vs/analyzer.vs
 span sha256:ad099a2409dd2bce0d9131055da450eba30003be9260c6d3ebe838138cd2b97b 60
 module fn fn.wasm sha256:6bf001612381ed4e798564fab5d6e18a78458aaec60384450b5037eb63da6825 496 kind=1
+module meta meta.wasm sha256:2ff12b3369e4d12690248e9da2cd4215e42cac5622861f5d2dfa88b1fedd4854 662 kind=0
+leaf meta 0 "vs.analyzer/mx-seq-form?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mx-seq-form?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "form-vector?"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/mx-seq-form?" ["x"] [1 :let "or__0" [2 :any "no-axiom form-list?"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :any "no-axiom form-vector?"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

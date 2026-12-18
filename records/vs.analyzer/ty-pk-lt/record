@@ -2,18 +2,32 @@ vs-record 1
 name vs.analyzer/ty-pk-lt
 source src/vs/analyzer.vs
 span sha256:8cf73a0ef588deed54e1bb87bc1ee138312f8fdac9a923e6f0e4607ccd5d4302 1078
-module fn fn.wasm sha256:51f782b71bbf54374aa5a58768edc9fa21833d7d0c966523ad344e552df389fc 2433 kind=1
+module fn fn.wasm sha256:fe3ae3dc787d18b402608ed298684aae2046c15d6dbb5025725f81e8e9ebc5d0 3508 kind=1
+module meta meta.wasm sha256:ddc39f27c4e0dc5e79b230a5cb2561ed856213415824226540906562a86ef3ef 666 kind=0
 leaf fn 0 "nth"
-leaf fn 1 "count"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.core/rt-scope-open-mark"
-leaf fn 4 "charCodeAt"
-leaf fn 5 "less-than"
-leaf fn 6 "vs.analyzer/ty-str-lt"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/rt-scope-open-mark"
+leaf fn 6 "charCodeAt"
+leaf fn 7 "vs.analyzer/ty-str-lt"
+leaf meta 0 "vs.analyzer/ty-pk-lt"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-pk-lt"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01y"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted [:or :nil t2]] [:Counted [:or :nil t3]] [:Counted t2] [:Counted t3] [:Counted t4] [:Counted t5] [:Seqable [:or :nil t2] t4] [:Seqable [:or :nil t3] t5] [:Seqable t0 [:or :nil t2]] [:Seqable t1 [:or :nil t3]] [:Seqable t2 t6] [:Seqable t3 t7]] [:fn [[t0 t1] :boolean]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-pk-lt" ["x" "y"] [1 :let "px" [2 :any "dom nth"] [3 :let "py" [4 :any "dom nth"] [5 :if [6 :if [7 :any "no-axiom nil?"] [8 :const :false] [9 :if [10 :any "no-axiom nil?"] [11 :const :false] [12 :if [13 :any "no-axiom ="] [14 :any "no-axiom ="] [15 :const :false]]]] [16 :let "n" [17 :any "no-axiom count"] [18 :let "k" [19 :loop [["k'1" [20 :const 1]]] [21 :if [22 :any "no-axiom <"] [23 :if [24 :any "no-axiom ="] [25 :recur [26 :any "no-axiom +"]] [27 :var "k'1"]] [28 :var "n"]]] [29 :if [30 :any "no-axiom ="] [31 :const :false] [32 :let "a" [33 :any "dom nth"] [34 :let "b" [35 :any "dom nth"] [36 :let "na" [37 :any "no-axiom count"] [38 :let "nb" [39 :any "no-axiom count"] [40 :let "m" [41 :if [42 :any "no-axiom <"] [43 :var "na"] [44 :var "nb"]] [45 :let "d" [46 :if [47 :any "no-axiom <"] [48 :const 32] [49 :const 93]] [50 :let "j" [51 :loop [["j'1" [52 :const 0]]] [53 :if [54 :any "no-axiom <"] [55 :if [56 :any "no-axiom ="] [57 :recur [58 :any "no-axiom +"]] [59 :var "j'1"]] [60 :var "m"]]] [61 :if [62 :any "no-axiom <"] [63 :any "no-axiom <"] [64 :if [65 :any "no-axiom <"] [66 :let "c" [67 :any "op interop"] [68 :if [69 :any "no-axiom ="] [70 :call "vs.analyzer/ty-str-lt" [71 :any "dom nth"] [72 :any "dom nth"]] [73 :any "no-axiom <"]]] [74 :if [75 :any "no-axiom <"] [76 :let "c'1" [77 :any "op interop"] [78 :if [79 :any "no-axiom ="] [80 :call "vs.analyzer/ty-str-lt" [81 :any "dom nth"] [82 :any "dom nth"]] [83 :any "no-axiom <"]]] [84 :call "vs.analyzer/ty-str-lt" [85 :any "dom nth"] [86 :any "dom nth"]]]]]]]]]]]]]]] [87 :call "vs.analyzer/ty-str-lt" [88 :any "dom nth"] [89 :any "dom nth"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

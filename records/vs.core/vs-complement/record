@@ -4,19 +4,30 @@ source src/vs/core.vs
 span sha256:20783cf71762089326a60d833ae9ee7f879e9ef0fdc334ec22e2df1343b0daf2 716
 module fn fn.wasm sha256:8986048e13ea393c1776f7a914294cf004d2a11989e7df587769c3885b776a90 416 kind=1
 module clo-dcb43d7b129023dc clo-dcb43d7b129023dc.wasm sha256:3c99dd80917546185619409547731ce777b1f6c5c9d0efc0bd5e41f71d128a1e 1309 kind=1 cid=clo-dcb43d7b129023dc capc=1 argc=1
+module meta meta.wasm sha256:2a7e2a790e8f6245b7ce9edcb5e37c171a36c8c1e9a5e0724b9d72613052a6e3 1336 kind=0
 leaf fn 0 "clo-dcb43d7b129023dc"
 leaf fn 1 "make-variadic-fn"
 leaf clo-dcb43d7b129023dc 0 "vs.core/vs-apply"
 leaf clo-dcb43d7b129023dc 1 "vs.core/strict-equal?"
 leaf clo-dcb43d7b129023dc 2 ""
+leaf meta 0 "vs.core/vs-complement"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-complement"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Negate a predicate with JS truthiness: the returned fn is\x0a   `(...args) => !pred(...args)`. So a pred returning `0`, `\"\"` or\x0a   NaN complements to TRUE \xe2\x80\x94 unlike a Clojure `(not \xe2\x80\xa6)`, where only\x0a   nil/false are falsy. `js-falsy?` (above) is that test, written\x0a   natively. The variadic call is `(vs-apply pred more)`: the rest\x0a   array spread as the pred's arguments (it was `(.apply pred nil more)`,\x0a   a host method call no ground row serves).\x0a   Example: `((complement even?) 3)` \xe2\x86\x92 true.\x0a   The returned fn holds only `pred`; it allocates nothing per call\x0a   beyond the rest array.\x0a   See also `js-falsy?`, `js-truthy`."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01pred"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/js-falsy?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]]] [:fn [[& t0] :boolean]]]]]
-cost v1 resources=blocks,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/vs-complement" ["pred"] [1 :fn []]]
-cost lp c.1 1
-cost lp s.1 136
-cost bound blocks 1
-cost bound sigma 136
-cost kept blocks 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

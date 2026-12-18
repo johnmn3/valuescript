@@ -1,3 +1,5 @@
+clojure.core/merge
+list
 nil?
 not
 reader-symbol-name
@@ -7,6 +9,10 @@ str
 vs.analyzer-scope/nsc-resolve-alias
 vs.analyzer-scope/nsc-resolve-refer
 vs.analyzer/local-head?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/carried-macro?
 vs.macros/defn-core

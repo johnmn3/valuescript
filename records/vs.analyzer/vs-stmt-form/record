@@ -2,43 +2,59 @@ vs-record 1
 name vs.analyzer/vs-stmt-form
 source src/vs/analyzer.vs
 span sha256:17ee0928b04d81366261e04fa356c624b63a01d5bbced9455c9848b468c4bb7f 1091
-module fn fn.wasm sha256:16ff64fa2306c87ebccd6a5c4b4c82a6f46aef162891ec6e895db5b3448c2064 8384 kind=1
+module fn fn.wasm sha256:8a1554ea569e0a355aa7473841cda4d2e895a352e1bf24cf5d3832fe6d26ec47 9785 kind=1
+module meta meta.wasm sha256:919a511c4a57c934f512ff7f332811c1ee152aaeab99a7a1a6fe4e7051fc7b3c 694 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "greater-than"
+leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
-leaf fn 3 "swap!"
-leaf fn 4 "values-equal"
-leaf fn 5 "clojure.core"
-leaf fn 6 "vs.core"
-leaf fn 7 "cljs.core"
-leaf fn 8 "vs.analyzer/local-head?"
-leaf fn 9 "vs.analyzer-scope/nsc-resolve"
-leaf fn 10 "vs.analyzer/core-var?"
-leaf fn 11 "vs.analyzer/stmt-swap-form"
-leaf fn 12 "do"
-leaf fn 13 "vs.analyzer/reader-accum-new"
-leaf fn 14 "vs.analyzer/vs-stmt-form"
-leaf fn 15 "vs.analyzer/reader-accum-push"
-leaf fn 16 "vs.analyzer/make-list"
-leaf fn 17 "if"
-leaf fn 18 "let*"
-leaf fn 19 "loop*"
-leaf fn 20 "let"
-leaf fn 21 "loop"
-leaf fn 22 "when"
-leaf fn 23 "when-not"
-leaf fn 24 "vs.analyzer/ns-macro-get"
-leaf fn 25 "vs.analyzer/ns-refer-macro"
-leaf fn 26 "vs.analyzer/lookup-macro"
-leaf fn 27 "vs.macros/builtin-macro-form?"
-leaf fn 28 "vs.analyzer/apply-macro"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "swap!"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "clojure.core"
+leaf fn 7 "vs.core"
+leaf fn 8 "cljs.core"
+leaf fn 9 "vs.analyzer/local-head?"
+leaf fn 10 "vs.analyzer-scope/nsc-resolve"
+leaf fn 11 "vs.analyzer/core-var?"
+leaf fn 12 "vs.analyzer/stmt-swap-form"
+leaf fn 13 "do"
+leaf fn 14 "vs.analyzer/reader-accum-new"
+leaf fn 15 "vs.core/rt-lng-bits"
+leaf fn 16 "vs.analyzer/vs-stmt-form"
+leaf fn 17 "vs.analyzer/reader-accum-push"
+leaf fn 18 "vs.analyzer/make-list"
+leaf fn 19 "if"
+leaf fn 20 "let*"
+leaf fn 21 "loop*"
+leaf fn 22 "let"
+leaf fn 23 "loop"
+leaf fn 24 "when"
+leaf fn 25 "when-not"
+leaf fn 26 "vs.analyzer/ns-macro-get"
+leaf fn 27 "vs.analyzer/ns-refer-macro"
+leaf fn 28 "vs.analyzer/lookup-macro"
+leaf fn 29 "vs.macros/builtin-macro-form?"
+leaf fn 30 "vs.analyzer/apply-macro"
+leaf meta 0 "vs.analyzer/vs-stmt-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-stmt-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/stmt-binds-ok?
 inline vs.analyzer/stmt-macro-ok?
 inline vs.analyzer/stmt-rebuild
 inline vs.analyzer/stmt-swap-head?
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-stmt-form" ["form" "scope" "ns"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :any "no-axiom >"] [5 :const :false]] [6 :let "head" [7 :any "no-axiom form-nth"] [8 :let "n" [9 :any "no-axiom form-count"] [10 :let "uname" [11 :if [12 :any "no-axiom reader-symbol?"] [13 :if [14 :any "no-axiom reader-symbol-ns"] [15 :const nil] [16 :any "no-axiom reader-symbol-name"]] [17 :const nil]] [18 :if [19 :if [20 :any "no-axiom >"] [21 :if [22 :any "no-axiom <"] [23 :call "vs.analyzer/stmt-swap-head?" [24 :var "head"] [25 :var "scope"] [26 :var "ns"]] [27 :const :false]] [28 :const :false]] [29 :call "vs.analyzer/stmt-swap-form" [30 :var "form"]] [31 :if [32 :any "no-axiom nil?"] [33 :const nil] [34 :if [35 :any "no-axiom ="] [36 :call "vs.analyzer/stmt-rebuild" [37 :var "form"] [38 :const 1] [39 :var "scope"] [40 :var "ns"]] [41 :if [42 :any "no-axiom ="] [43 :call "vs.analyzer/stmt-rebuild" [44 :var "form"] [45 :const 2] [46 :var "scope"] [47 :var "ns"]] [48 :if [49 :let "or__0" [50 :any "no-axiom ="] [51 :if [52 :var "or__0"] [53 :var "or__0"] [54 :any "no-axiom ="]]] [55 :if [56 :call "vs.analyzer/stmt-binds-ok?" [57 :any "no-axiom form-nth"]] [58 :call "vs.analyzer/stmt-rebuild" [59 :var "form"] [60 :const 2] [61 :var "scope"] [62 :var "ns"]] [63 :const nil]] [64 :if [65 :let "or__0'1" [66 :any "no-axiom ="] [67 :if [68 :var "or__0'1"] [69 :var "or__0'1"] [70 :any "no-axiom ="]]] [71 :if [72 :call "vs.analyzer/local-head?" [73 :var "uname"] [74 :var "scope"]] [75 :const nil] [76 :if [77 :call "vs.analyzer/stmt-binds-ok?" [78 :any "no-axiom form-nth"]] [79 :call "vs.analyzer/stmt-rebuild" [80 :var "form"] [81 :const 2] [82 :var "scope"] [83 :var "ns"]] [84 :const nil]]] [85 :if [86 :let "or__0'2" [87 :any "no-axiom ="] [88 :if [89 :var "or__0'2"] [90 :var "or__0'2"] [91 :any "no-axiom ="]]] [92 :if [93 :call "vs.analyzer/stmt-macro-ok?" [94 :var "uname"] [95 :var "scope"] [96 :var "ns"] [97 :var "form"]] [98 :call "vs.analyzer/vs-stmt-form" [99 :call "vs.analyzer/apply-macro" [100 :var "uname"] [101 :var "form"]] [102 :var "scope"] [103 :var "ns"]] [104 :const nil]] [105 :const nil]]]]]]]]]]] [106 :const nil]]]
-cost none :any 3
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

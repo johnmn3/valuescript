@@ -1,0 +1,30 @@
+vs-record 1
+name vs.analyzer/pl-map2
+source src/vs/analyzer.vs
+span sha256:23d9764bb48554c7b534a0442bea58c358b7ef4bb403d4e821233b9a336240cb 83
+module fn fn.wasm sha256:86654e16c767c29cd8ea2158c8dfaea25a42324750e5610d358a734e99de89f3 452 kind=1
+module meta meta.wasm sha256:90504b24a61676063358e00737c3aea5adfca7b0623ce15cb7ba0e1cf7df649c 692 kind=0
+leaf fn 0 "vs.reader-host/keyword"
+leaf fn 1 "vs.analyzer/accumulator-4"
+leaf fn 2 "vs.analyzer/reader-map"
+leaf meta 0 "vs.analyzer/pl-map2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pl-map2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01k1"
+leaf meta 10 "\x01v1"
+leaf meta 11 "\x01k2"
+leaf meta 12 "\x01v2"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline vs.analyzer/pl-k
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.reader-host/makeMap"]]]]]
+layout none
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

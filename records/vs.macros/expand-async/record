@@ -3,10 +3,26 @@ name vs.macros/expand-async
 source src/vs/macros.vs
 span sha256:217157d35dce1a637c7536df6a94edcd49b01bff53a18b564e492fef3fbcafea 56
 module fn fn.wasm sha256:428c46e98d6a0f37bcc82f5ba1e7dc1de33127aecfa9279d8ddae28790014c5d 353 kind=1
+module meta meta.wasm sha256:f5a3c81bd17531affb6efdb82dd0d7a35ff295b38da2c00e7f5b3a8972cadffd 744 kind=0
 leaf fn 0 "vs.macros/async-core"
+leaf meta 0 "vs.macros/expand-async"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-of-fnv"
+leaf meta 4 "\x02:ns"
+leaf meta 5 "vs.macros"
+leaf meta 6 "vs.core/rt-ns-of"
+leaf meta 7 "\x02:name"
+leaf meta 8 "\x01expand-async"
+leaf meta 9 "vs.core/rt-kvmap-own"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01done"
+leaf meta 12 "\x01&"
+leaf meta 13 "\x01body"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 & t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/expand-async" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -3,10 +3,23 @@ name vs.core/prog--boolean-array--2
 source src/vs/core.vs
 span sha256:0a0a439c5b812e8c71403fcc07ccb2f51b93115f4bc91970f409e35a0765b216 56
 module fn fn.wasm sha256:0049580977449633b14e04f519fda231612f4c2ae59b1aa021a73f281bae539e 357 kind=1
+module meta meta.wasm sha256:2cf0d0cc71e974c63921fdd9e0c1e6bdf3b1b9992e8c6238f59d2ecc10b4f359 686 kind=0
 leaf fn 0 "vs.core/prog-h-arr-2"
+leaf meta 0 "vs.core/prog--boolean-array--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--boolean-array--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "\x01i"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any] [:any :call-any]] [:any [:no-summary "vs.core/rt-arr-kind!"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--boolean-array--2" ["n" "i"] [1 :any "no-axiom vs.core/prog-h-arr-2"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

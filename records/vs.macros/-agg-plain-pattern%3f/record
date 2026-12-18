@@ -2,16 +2,33 @@ vs-record 1
 name vs.macros/-agg-plain-pattern?
 source src/vs/macros.vs
 span sha256:7e1f3ea59461f67abcad918c793b0ff308d83e54c963d40e1071bbcbd293f9c0 715
-module fn fn.wasm sha256:4916c594964685bab3f443724b743ca1964359555b47491a5bd9cc7b52514561 2248 kind=1
+module fn fn.wasm sha256:493092908a8b752a8ef8c0cb69609f7aa94ae552a15239c7b6aed682c380224e 4224 kind=1
+module meta meta.wasm sha256:a87edec3e771c1cf77898cadee4a9fc06e7dea3f620e8da3f5e5b32e5519e01a 731 kind=0
 leaf fn 0 "vs.form-runtime/isVector"
 leaf fn 1 "vs.form-runtime/formCount"
-leaf fn 2 "vs.macros/-fnth"
-leaf fn 3 "&"
-leaf fn 4 "vs.macros/-strict-eq"
+leaf fn 2 "vs.core/num-gt"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.macros/-fnth"
+leaf fn 5 "&"
+leaf fn 6 "vs.macros/-strict-eq"
+leaf fn 7 "vs.core/num-lt"
+leaf meta 0 "vs.macros/-agg-plain-pattern?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-agg-plain-pattern?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-agg-plain-pattern?" ["p"] [1 :if [2 :call "vs.form-runtime/isVector" [3 :var "p"]] [4 :let "n" [5 :call "vs.form-runtime/formCount" [6 :var "p"]] [7 :if [8 :any "no-axiom >"] [9 :loop [["i" [10 :const 0]]] [11 :if [12 :any "no-axiom <"] [13 :let "e" [14 :call "vs.macros/-fnth" [15 :var "p"] [16 :var "i"]] [17 :if [18 :if [19 :any "no-axiom reader-symbol?"] [20 :if [21 :any "no-axiom nil?"] [22 :any "no-axiom not"] [23 :const :false]] [24 :const :false]] [25 :if [26 :loop [["j" [27 :const 0]]] [28 :if [29 :any "no-axiom <"] [30 :if [31 :call "vs.macros/-val-eq" [32 :any "no-axiom reader-symbol-name"] [33 :any "no-axiom reader-symbol-name"]] [34 :const :false] [35 :recur [36 :any "no-axiom +"]]] [37 :const :true]]] [38 :recur [39 :any "no-axiom +"]] [40 :const :false]] [41 :const :false]]] [42 :const :true]]] [43 :const :false]]] [44 :const :false]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

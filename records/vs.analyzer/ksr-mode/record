@@ -3,10 +3,11 @@ name vs.analyzer/ksr-mode
 source src/vs/analyzer.vs
 span sha256:5ea97f11591a89c594219ab9f15ba8d309e3e3c15eb5dce19274a5de7c3ecfe7 24
 module value value.wasm sha256:e5db33cf09d8ab08e70b783a571fa8b0f424fcdef425bef6749673cf2382fb70 337 kind=2
+module meta meta.wasm sha256:1ddda348068c6481e52200899c6c5919c1766de89ed0f84ffd683e609d75f9ba 410 kind=0
 leaf value 0 "atom"
+leaf meta 0 "vs.analyzer/ksr-mode"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom :long]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ksr-mode" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

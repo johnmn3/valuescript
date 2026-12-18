@@ -1,17 +1,31 @@
 vs-record 1
 name vs.core/line-view-vec
 source src/vs/core.vs
-span sha256:071600f244c38f9756bc5849feef169cc8ed0b62cefdae1db08feed028575511 211
-module fn fn.wasm sha256:78923de5e8fdff99558ee97b62b9dd048667057d3694fb83040175c031353b96 641 kind=1
+span sha256:82c7f4dca101bf51eb37b56bfd16659791491c4701dc7e2e5f16074d0d94ab07 243
+module fn fn.wasm sha256:e7259fd7b6cc6994a368048a05563c8f8e1bbb4a76a38b9eb0ec017f83daeae7 1133 kind=1
+module meta meta.wasm sha256:49aa62849f2fd2496eb844ec4b2f4900528ac6efe4dabe779e10d7fa4ad619f1 656 kind=0
 leaf fn 0 "vs.core/line-view-count"
 leaf fn 1 "vs.core/rt-accnew"
-leaf fn 2 "vs.core/rt-nil"
-leaf fn 3 "vs.core/line-view-nth-d"
-leaf fn 4 "vs.core/rt-accpush"
-leaf fn 5 "vs.core/rt-accvec"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-nil"
+leaf fn 4 "vs.core/line-view-nth-d"
+leaf fn 5 "vs.core/rt-accpush"
+leaf fn 6 "vs.core/rt-accvec"
+leaf fn 7 "vs.core/num-lt"
+leaf meta 0 "vs.core/line-view-vec"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01line-view-vec"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :recursive-type]] [:any [:no-summary "vs.core/rt-accvec"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/line-view-vec" ["v"] [1 :let "n" [2 :any "no-axiom vs.core/line-view-count"] [3 :let "o" [4 :any "no-axiom vs.core/rt-accnew"] [5 :loop [["i" [6 :const 0]]] [7 :if [8 :any "no-axiom <"] [9 :let "_" [10 :any "no-axiom vs.core/rt-accpush"] [11 :recur [12 :any "no-axiom +"]]] [13 :any "no-axiom vs.core/rt-accvec"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

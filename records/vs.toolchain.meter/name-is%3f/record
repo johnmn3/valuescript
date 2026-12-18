@@ -2,17 +2,38 @@ vs-record 1
 name vs.toolchain.meter/name-is?
 source src/vs/toolchain/meter.vs
 span sha256:33953861b7496418db7465dad98fab1b541fd222d2309cef07930f38413316a4 243
-module fn fn.wasm sha256:c44c5220a8046f81e899492890ccf2704101c3855610144e43397727efee7d6e 1267 kind=1
-leaf fn 0 "nth"
-leaf fn 1 "count"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.toolchain.meter/leb-end"
-leaf fn 4 "vs.core/rt-lng-bits"
+module fn fn.wasm sha256:276ca98a08d73e1e542592e48bf919341b529c181f1c7ea3c3d24894097384b6 3040 kind=1
+module meta meta.wasm sha256:e29818c2826c2243a942b5933b622dac7eff78b1908d96553c7c727561ab0c6a 755 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "nth"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.core/num-mul"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "vs.core/rt-count-raw"
+leaf fn 7 "vs.core/char-count"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "vs.toolchain.meter/leb-end"
+leaf meta 0 "vs.toolchain.meter/name-is?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.toolchain.meter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01name-is?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bs"
+leaf meta 10 "\x01p"
+leaf meta 11 "\x01want"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.toolchain.meter/uleb
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :add t2 t3 t4] [:Arith :add t2 t5 t6] [:Arith :mul t7 :long t3] [:Arith :mul t8 :long t5] [:Arith :sub t7 :long t8] [:Counted t1] [:Join :long t6 t2] [:Seqable t0 t7] [:Seqable t1 t9]] [:fn [[t0 :long t1] :boolean]]]
 typed 0 any,long,any>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.toolchain.meter/name-is?" ["bs" "p" "want"] [1 :let "and__0" [2 :any "no-axiom ="] [3 :if [4 :var "and__0"] [5 :let "q" [6 :call "vs.toolchain.meter/leb-end" [7 :var "bs"] [8 :var "p"]] [9 :loop [["i" [10 :const 0]]] [11 :if [12 :any "no-axiom >="] [13 :const :true] [14 :if [15 :any "no-axiom ="] [16 :recur [17 :any "no-axiom +"]] [18 :const :false]]]]] [19 :var "and__0"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

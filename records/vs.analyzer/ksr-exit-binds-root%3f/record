@@ -2,15 +2,30 @@ vs-record 1
 name vs.analyzer/ksr-exit-binds-root?
 source src/vs/analyzer.vs
 span sha256:242ddf4166eb30b26fdb89d2e342d48d0e7a1dd53a2638dca156b90436370637 254
-module fn fn.wasm sha256:f403bbb495b1ff8a6ab9d6fb6e7a0ccea1ecec4de8eb3dae6dde956e08f4b7cd 1518 kind=1
-leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "vs.analyzer/ksr-bound-syms"
-leaf fn 3 "values-equal"
+module fn fn.wasm sha256:f5463ceb23ea6eeda93e9fec1bbf8cb63957fe68b9d1c6b544cd3931ce14bb01 1971 kind=1
+module meta meta.wasm sha256:1e57902c507b08bbf60f72984df284ffcd05ccdb81b52e79e6238838d62c158c 698 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "form-count"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/ksr-bound-syms"
+leaf fn 5 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/ksr-exit-binds-root?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ksr-exit-binds-root?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bv"
+leaf meta 10 "\x01rootname"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ksr-vec-has-sym?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ksr-exit-binds-root?" ["bv" "rootname"] [1 :if [2 :any "no-axiom form-vector?"] [3 :loop [["i" [4 :const 0]]] [5 :if [6 :any "no-axiom <"] [7 :if [8 :call "vs.analyzer/ksr-vec-has-sym?" [9 :call "vs.analyzer/ksr-bound-syms" [10 :any "no-axiom form-nth"]] [11 :var "rootname"]] [12 :const :true] [13 :recur [14 :any "no-axiom +"]]] [15 :const :false]]] [16 :const :true]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

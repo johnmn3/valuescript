@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog--distinct?--&
 source src/vs/core.vs
-span sha256:65685c1ace9630b7b8a96c5356de96b40f208bbecce32a8536250e2c594bee6a 237
+span sha256:6b2e9b83e8c508becb338e196ad8a27c0ba5fb38a88234d1e48073b20794a1e3 269
 module fn fn.wasm sha256:46c65cf3ff5457e776f08b0b02d7a88ea3e0a34d6e20dc036ce6c00af27ae15b 873 kind=1
+module meta meta.wasm sha256:cf88a9d9de2eb6caf1616409191b17d6a4ae8e191e8ef3c5bfe2bb32b8a5099d 666 kind=0
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/rt-setof"
@@ -11,9 +12,20 @@ leaf fn 4 "vs.core/prog--first"
 leaf fn 5 "vs.core/prog--contains?--2"
 leaf fn 6 "vs.core/prog--next"
 leaf fn 7 "vs.core/rt-set-assoc"
+leaf meta 0 "vs.core/prog--distinct?--&"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--distinct?--&"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--distinct?--&" ["v"] [1 :loop [["s" [2 :any "no-axiom vs.core/prog--seq"]] ["seen" [3 :any "no-axiom vs.core/rt-setof"]]] [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :const :true] [7 :let "x" [8 :any "no-axiom vs.core/prog--first"] [9 :if [10 :any "no-axiom vs.core/prog--contains?--2"] [11 :const :false] [12 :recur [13 :any "no-axiom vs.core/prog--next"] [14 :any "no-axiom vs.core/rt-set-assoc"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

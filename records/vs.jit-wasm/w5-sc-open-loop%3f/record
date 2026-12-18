@@ -2,30 +2,47 @@ vs-record 1
 name vs.jit-wasm/w5-sc-open-loop?
 source src/vs/jit_wasm.vs
 span sha256:b7a02d02870f431ae5f9ccfdc426bb71a2a65ffa951896fcf9b54df51921181d 373
-module fn fn.wasm sha256:b9b54a3de92333ab58e001ce1d5d55d8322682cb14bd8ec1582f493601744dae 1693 kind=1
+module fn fn.wasm sha256:311a2ede808c210594c5ce071b8a86395955dbf3c37a5cabbfe75fe75ee29124 2303 kind=1
+module meta meta.wasm sha256:5815bc56f0d67f89bb86c40e8d46a946fc99a2c98e087150afcae74bdd292c82 700 kind=0
 leaf fn 0 "vs.jit-wasm/w5-sc-open?"
 leaf fn 1 "vs.jit-wasm/w5-f3-mask-memo"
 leaf fn 2 "lookup-value"
 leaf fn 3 "deref"
-leaf fn 4 "vs.jit-wasm/w5-f3-read-mask"
-leaf fn 5 "reset!"
-leaf fn 6 "values-equal"
-leaf fn 7 "vs.jit-wasm/w5-env-get"
-leaf fn 8 "vs.jit-wasm/w5-guarded?"
-leaf fn 9 "vs.jit-wasm/w5-why-cur"
-leaf fn 10 "loop first-impure="
-leaf fn 11 "vs.jit-wasm/w5-why-impure"
-leaf fn 12 "none(no-room)"
-leaf fn 13 "str"
-leaf fn 14 "SCOPE-OPEN"
-leaf fn 15 "println"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 6 "reset!"
+leaf fn 7 "vs.core/num-bnot"
+leaf fn 8 "vs.jit-wasm/w5-env-get"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-equals"
+leaf fn 11 "vs.jit-wasm/w5-guarded?"
+leaf fn 12 "vs.jit-wasm/w5-why-cur"
+leaf fn 13 "loop first-impure="
+leaf fn 14 "vs.jit-wasm/w5-why-impure"
+leaf fn 15 "none(no-room)"
+leaf fn 16 "str"
+leaf fn 17 "SCOPE-OPEN"
+leaf fn 18 "println"
+leaf meta 0 "vs.jit-wasm/w5-sc-open-loop?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-sc-open-loop?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01node"
+leaf meta 11 "\x01env"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-guard-on?
 inline vs.jit-wasm/w5-rung-frame?
 inline vs.jit-wasm/w5-rung-why?
 inline vs.jit-wasm/w5-why-line
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t4] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t5]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:or :nil t3]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-sc-open-loop?" ["mb" "node" "env"] [1 :let "r" [2 :call "vs.jit-wasm/w5-sc-open?" [3 :var "mb"] [4 :var "node"] [5 :var "env"]] [6 :let "_" [7 :if [8 :let "and__0" [9 :var "r"] [10 :if [11 :var "and__0"] [12 :let "and__1" [13 :call "vs.jit-wasm/w5-rung-why?"] [14 :if [15 :var "and__1"] [16 :let "and__2" [17 :call "vs.jit-wasm/w5-rung-frame?" [18 :var "env"]] [19 :if [20 :var "and__2"] [21 :let "or__0" [22 :call "vs.jit-wasm/w5-guard-on?" [23 :var "env"]] [24 :if [25 :var "or__0"] [26 :var "or__0"] [27 :any "no-axiom not"]]] [28 :var "and__2"]]] [29 :var "and__1"]]] [30 :var "and__0"]]] [31 :call "vs.jit-wasm/w5-why-line" [32 :const :other] [33 :any "dom deref"] [34 :any "str of other than a text and a raw number"]] [35 :const nil]] [36 :var "r"]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

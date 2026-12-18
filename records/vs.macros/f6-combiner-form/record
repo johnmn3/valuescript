@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/f6-combiner-form
 source src/vs/macros.vs
 span sha256:da11ad48f7edb983b3e6bcf8f933446860db48b06436f887413c1b380ceaeb2b 711
-module fn fn.wasm sha256:e90ce176941b87cf61282c69ce2a604871299a14c8821725812b29c6920a66bc 5040 kind=1
+module fn fn.wasm sha256:ece5a5bfbda8acc8d6034434520ddc90271db90e8cef0a0cee10a804021e1232 8510 kind=1
+module meta meta.wasm sha256:4b371666d6eeb662cac04a79309a952ebb4de3d7a102684713b47df460f6a816 666 kind=0
 leaf fn 0 "vs.macros/f6-combiner-op"
 leaf fn 1 "add"
 leaf fn 2 "vs.macros/-strict-eq"
@@ -13,15 +14,31 @@ leaf fn 6 "vs.kernel-collections/reader_accum_new"
 leaf fn 7 "vs.form-runtime/isVector"
 leaf fn 8 "vs.form-runtime/isList"
 leaf fn 9 "vs.form-runtime/formCount"
-leaf fn 10 "vs.macros/-fnth"
-leaf fn 11 "vs.kernel-collections/reader_accum_push"
-leaf fn 12 "vs.form-runtime/makeVector"
-leaf fn 13 "vs.macros/f6-seed-form"
-leaf fn 14 "vs.form-runtime/makeList"
-leaf fn 15 "a"
-leaf fn 16 "p"
-leaf fn 17 "conj"
-leaf fn 18 "reduce"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.macros/-fnth"
+leaf fn 12 "vs.kernel-collections/reader_accum_push"
+leaf fn 13 "vs.core/num-lt"
+leaf fn 14 "vs.form-runtime/makeVector"
+leaf fn 15 "vs.macros/f6-seed-form"
+leaf fn 16 "vs.form-runtime/makeList"
+leaf fn 17 "a"
+leaf fn 18 "p"
+leaf fn 19 "conj"
+leaf fn 20 "reduce"
+leaf meta 0 "vs.macros/f6-combiner-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-combiner-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list2
 inline vs.macros/-list3
 inline vs.macros/-list4
@@ -30,8 +47,5 @@ inline vs.macros/-val-eq
 inline vs.macros/-vec0
 inline vs.macros/-vec2
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/f6-combiner-form" ["c"] [1 :let "op" [2 :call "vs.macros/f6-combiner-op" [3 :var "c"]] [4 :if [5 :let "or__0" [6 :call "vs.macros/-val-eq" [7 :var "op"] [8 :const :other]] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :call "vs.macros/-val-eq" [13 :var "op"] [14 :const :other]]]] [15 :var "c"] [16 :call "vs.macros/-list3" [17 :call "vs.macros/-sym" [18 :const :other]] [19 :call "vs.macros/-list2" [20 :call "vs.macros/-vec0"] [21 :call "vs.macros/f6-seed-form" [22 :var "op"]]] [23 :call "vs.macros/-list2" [24 :call "vs.macros/-vec2" [25 :call "vs.macros/-sym" [26 :const :other]] [27 :call "vs.macros/-sym" [28 :const :other]]] [29 :if [30 :call "vs.macros/-val-eq" [31 :var "op"] [32 :const :other]] [33 :call "vs.macros/-list4" [34 :call "vs.macros/-sym" [35 :const :other]] [36 :var "c"] [37 :call "vs.macros/-sym" [38 :const :other]] [39 :call "vs.macros/-sym" [40 :const :other]]] [41 :call "vs.macros/-list3" [42 :var "c"] [43 :call "vs.macros/-sym" [44 :const :other]] [45 :call "vs.macros/-sym" [46 :const :other]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

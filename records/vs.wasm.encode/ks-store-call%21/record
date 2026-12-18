@@ -2,35 +2,54 @@ vs-record 1
 name vs.wasm.encode/ks-store-call!
 source src/vs/wasm/encode.vs
 span sha256:71efce23a3c4972c9c75e26a00bf49ee9af2e9db468beb72d246110e4f5f2479 760
-module fn fn.wasm sha256:1459e0ddef2d37e6dc753d7754563fbad8be27a0f0e3a7f50e7d085f20b6adf5 2046 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "\x01ks_store32"
-leaf fn 2 "vs.wasm.encode/ks-call!"
-leaf fn 3 "\x01ks_store8"
-leaf fn 4 "\x01ks_store16"
-leaf fn 5 "\x01ks_store64"
-leaf fn 6 "vs.compiler-utils/form-nth"
-leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 8 "\x01ks_store_f64"
-leaf fn 9 "\x01ks_store_f32"
-leaf fn 10 "K1: store "
-leaf fn 11 "str"
-leaf fn 12 "vs.wasm.backend/gap-mode"
-leaf fn 13 "lookup-value"
-leaf fn 14 "deref"
-leaf fn 15 "vs.wasm.backend/gap-why?"
-leaf fn 16 "UNI-GAP vs.wasm.encode:"
-leaf fn 17 "println"
-leaf fn 18 "vs.jit-wasm/emit-gap"
-leaf fn 19 "\x02:encode"
-leaf fn 20 "vs.wasm.encode: "
-leaf fn 21 "vs.core/rt-kvmap-own"
-leaf fn 22 "throw-error"
+module fn fn.wasm sha256:31c13ab96ce7b903a9b983da5b3c2ade6954bf9145021fe8fa021193954ab3c9 5464 kind=1
+module meta meta.wasm sha256:0408f98bf39f03466e2680d9a8f7ec014a5d930a3fd46553c5449c023c7034b3 892 kind=0
+leaf fn 0 "\x01ks_store32"
+leaf fn 1 "vs.wasm.encode/ks-call!"
+leaf fn 2 "\x01ks_store8"
+leaf fn 3 "\x01ks_store16"
+leaf fn 4 "\x01ks_store64"
+leaf fn 5 "vs.compiler-utils/form-nth"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 7 "\x01ks_store_f64"
+leaf fn 8 "\x01ks_store_f32"
+leaf fn 9 "K1: store "
+leaf fn 10 "str"
+leaf fn 11 "vs.wasm.backend/gap-mode"
+leaf fn 12 "lookup-value"
+leaf fn 13 "deref"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/num-equals"
+leaf fn 16 "vs.wasm.backend/gap-why?"
+leaf fn 17 "UNI-GAP vs.wasm.encode:"
+leaf fn 18 "println"
+leaf fn 19 "vs.jit-wasm/emit-gap"
+leaf fn 20 "\x02:encode"
+leaf fn 21 "vs.wasm.encode: "
+leaf fn 22 "vs.core/rt-kvmap-own"
+leaf fn 23 "throw-error"
+leaf meta 0 "vs.wasm.encode/ks-store-call!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ks-store-call!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "a lowered store's shim call over the address and value on the stack (transpile.vs ks-store-call)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01st"
+leaf meta 12 "\x01op"
+leaf meta 13 "\x01h"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/b!
 inline vs.wasm.encode/refuse!
-type 1 [:all [t0 t1] [] [:fn [[t0 t1 :string] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-uleb"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/ks-store-call!" ["st" "op" "h"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.wasm.encode/ks-call!" [4 :var "st"] [5 :any "op quote"]] [6 :if [7 :any "no-axiom ="] [8 :call "vs.wasm.encode/ks-call!" [9 :var "st"] [10 :any "op quote"]] [11 :if [12 :any "no-axiom ="] [13 :call "vs.wasm.encode/ks-call!" [14 :var "st"] [15 :any "op quote"]] [16 :if [17 :any "no-axiom ="] [18 :call "vs.wasm.encode/ks-call!" [19 :var "st"] [20 :any "op quote"]] [21 :if [22 :any "no-axiom ="] [23 :let "_" [24 :call "vs.wasm.encode/b!" [25 :var "st"] [26 :const 167]] [27 :call "vs.wasm.encode/ks-call!" [28 :var "st"] [29 :any "op quote"]]] [30 :if [31 :any "no-axiom ="] [32 :let "_'1" [33 :call "vs.wasm.encode/b!" [34 :var "st"] [35 :const 167]] [36 :call "vs.wasm.encode/ks-call!" [37 :var "st"] [38 :any "op quote"]]] [39 :if [40 :any "no-axiom ="] [41 :let "_'2" [42 :call "vs.wasm.encode/b!" [43 :var "st"] [44 :const 167]] [45 :call "vs.wasm.encode/ks-call!" [46 :var "st"] [47 :any "op quote"]]] [48 :if [49 :any "no-axiom ="] [50 :call "vs.wasm.encode/ks-call!" [51 :var "st"] [52 :any "op quote"]] [53 :if [54 :any "no-axiom ="] [55 :call "vs.wasm.encode/ks-call!" [56 :var "st"] [57 :any "op quote"]] [58 :call "vs.wasm.encode/refuse!" [59 :any "str of other than a text and a raw number"]]]]]]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1] [] [:fn [[t0 t1 :string] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

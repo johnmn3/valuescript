@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-jlast-index-of
 source src/vs/core.vs
-span sha256:3b6eb5974f52282d8a04fbe8a825bf5c42abc4d92ed847da7ac2652f890e54c1 787
-module fn fn.wasm sha256:4b7cc0192474f105c4d4628a81b84f466306580e5ac4c3eaa76ddc80b3a26a40 2306 kind=1
+span sha256:30bb9a2c3379f3c97e7c7ccb1f68391bbc21543ec0f25c8af2aecdd535d328da 851
+module fn fn.wasm sha256:06a8ae52743e609a03b59df81ab048590bfb7e5060ad1b5df342208f03c7144d 4149 kind=1
+module meta meta.wasm sha256:10f0c44c95e8ba14d464b7a6ac2394621eac0d85aebae0fa2030a80661c19afd 699 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "vs.core/rt-nil"
@@ -17,16 +18,33 @@ leaf fn 10 "vs.core/rt-str1"
 leaf fn 11 "vs.core/prog-h-cast-error"
 leaf fn 12 "vs.core/rt-text-count"
 leaf fn 13 ""
-leaf fn 14 "values-equal"
-leaf fn 15 "vs.core/rt-text-subs2"
-leaf fn 16 "vs.core/rt-str-find"
-leaf fn 17 "vs.core/rt-str-cidx"
+leaf fn 14 "vs.core/num-equals"
+leaf fn 15 "vs.core/num-le"
+leaf fn 16 "vs.core/rt-text-subs2"
+leaf fn 17 "vs.core/rt-str-find"
+leaf fn 18 "vs.core/rt-str-cidx"
+leaf fn 19 "vs.core/num-add"
+leaf fn 20 "vs.core/num-gt"
+leaf fn 21 "vs.core/num-lt"
+leaf meta 0 "vs.core/prog-h-jlast-index-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-jlast-index-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01x"
+leaf meta 11 "\x01from"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--clojure-string--index-of
 inline vs.core/prog-h-cs-cidx
 inline vs.core/prog-h-jindex-needle
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-text-count"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-jlast-index-of" ["s" "x" "from"] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :any "op throw"] [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :any "op throw"] [7 :if [8 :any "no-axiom vs.core/rt-str?"] [9 :let "xt" [10 :any "no-axiom vs.core/prog-h-jindex-needle"] [11 :let "n" [12 :any "no-axiom vs.core/rt-text-count"] [13 :if [14 :any "no-axiom <"] [15 :const -1] [16 :if [17 :any "no-axiom ="] [18 :if [19 :any "no-axiom <="] [20 :var "from"] [21 :var "n"]] [22 :loop [["start" [23 :const 0]] ["last" [24 :const -1]]] [25 :let "t" [26 :any "no-axiom vs.core/rt-text-subs2"] [27 :let "r" [28 :any "no-axiom vs.core/prog-h-cs-cidx"] [29 :if [30 :any "no-axiom vs.core/rt-nil?"] [31 :var "last"] [32 :let "i" [33 :any "no-axiom +"] [34 :if [35 :any "no-axiom >"] [36 :var "last"] [37 :recur [38 :any "no-axiom +"] [39 :var "i"]]]]]]]]]]]] [40 :any "no-axiom vs.core/prog-h-cast-error"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

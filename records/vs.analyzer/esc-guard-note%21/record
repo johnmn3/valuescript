@@ -2,21 +2,35 @@ vs-record 1
 name vs.analyzer/esc-guard-note!
 source src/vs/analyzer.vs
 span sha256:59df617486b85b5f07c288bf5816d33432442aebd21b2f85f576541f1413f21f 458
-module fn fn.wasm sha256:5f2f1ce752a2c417ffaf5f33e4af83bd59ddb8d6bec10b2896441ffcf914b453 1201 kind=1
+module fn fn.wasm sha256:f7b92488ad5b8d125ef66aaeb31e7eeb01e6745682730af329f4afad476b3f2a 1463 kind=1
+module meta meta.wasm sha256:6f5230c42bde0f5351873d40b3d5fe2ae871ff2bf448f8ea4059080a481ded26 668 kind=0
 leaf fn 0 "vs.analyzer/esc-inl-heads"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "count"
-leaf fn 4 "vs.analyzer/esc-guard-ixs"
-leaf fn 5 "conj"
-leaf fn 6 "reset!"
-leaf fn 7 "vs.analyzer/esc-guard-heads"
-leaf fn 8 "nth"
-leaf fn 9 "values-equal"
+leaf fn 3 "vs.core/rt-count-raw"
+leaf fn 4 "vs.core/char-count"
+leaf fn 5 "vs.analyzer/esc-guard-ixs"
+leaf fn 6 "conj"
+leaf fn 7 "reset!"
+leaf fn 8 "vs.analyzer/esc-guard-heads"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "nth"
+leaf fn 11 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/esc-guard-note!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01esc-guard-note!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01i"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/esc-name-in?
 type 1 [:all [t0] [] [:fn [[t0] [:or :nil [:tuple]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/esc-guard-note!" ["i"] [1 :let "hs" [2 :any "dom deref"] [3 :if [4 :any "no-axiom <"] [5 :let "_" [6 :any "dom reset!"] [7 :any "dom reset!"]] [8 :const nil]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

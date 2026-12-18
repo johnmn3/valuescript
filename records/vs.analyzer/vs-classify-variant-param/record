@@ -2,15 +2,16 @@ vs-record 1
 name vs.analyzer/vs-classify-variant-param
 source src/vs/analyzer.vs
 span sha256:cd793c6773ac6460dfe8d617f5da4ec95e0ec9aaa9468489c1c1a0c1963a23f9 1154
-module fn fn.wasm sha256:33acc6870b6a26f2ca7b0bf83cf47ab27979d042d5cbd19de687e87b537add1e 2148 kind=1
-module clo-df1de7e84a9300df clo-df1de7e84a9300df.wasm sha256:a20ea2647ed7ea7cf4055eb202da72787e0e67713e36709e75bfabdcc76a6ec9 1539 kind=1 cid=clo-df1de7e84a9300df capc=0 argc=1
-module clo-697a993c7ec84d30 clo-697a993c7ec84d30.wasm sha256:3da43ac4a312be6c4b4cd4d8f19eec003563e99e52dbc6554f193a2d2c655e5b 1046 kind=1 cid=clo-697a993c7ec84d30 capc=0 argc=1
+module fn fn.wasm sha256:e601861356ce226ae920717f63fa086fa1140a340d80b12b461bdc535b92857f 2170 kind=1
+module clo-df1de7e84a9300df clo-df1de7e84a9300df.wasm sha256:8f1597bac708af9a9832197dbc9da6d521bd06b64980f6b6513731f88d2f2f1c 1561 kind=1 cid=clo-df1de7e84a9300df capc=0 argc=1
+module clo-697a993c7ec84d30 clo-697a993c7ec84d30.wasm sha256:4878d270ae878c016fe4a649e5eb3828084193d88ab25767a76a1f4f7ca233b9 1068 kind=1 cid=clo-697a993c7ec84d30 capc=0 argc=1
+module meta meta.wasm sha256:d0bbf7975ce5e911d9d7c5c7f1562466867cf5915172601b2a71100316b4c60e 715 kind=0
 leaf fn 0 "vs.analyzer/wit-type-or-bare"
 leaf fn 1 "void"
 leaf fn 2 "vs.analyzer/accumulator-1"
 leaf fn 3 "vs.analyzer/wit-kind"
 leaf fn 4 "prim"
-leaf fn 5 "values-equal"
+leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "vs.analyzer/wit-name"
 leaf fn 7 "vs.analyzer/accumulator-2"
 leaf fn 8 "ref"
@@ -26,7 +27,7 @@ leaf fn 17 "other"
 leaf clo-df1de7e84a9300df 0 "vs.analyzer/wit-payload"
 leaf clo-df1de7e84a9300df 1 "vs.analyzer/wit-kind"
 leaf clo-df1de7e84a9300df 2 "prim"
-leaf clo-df1de7e84a9300df 3 "values-equal"
+leaf clo-df1de7e84a9300df 3 "vs.core/num-equals"
 leaf clo-df1de7e84a9300df 4 "vs.analyzer/wit-name"
 leaf clo-df1de7e84a9300df 5 "string"
 leaf clo-697a993c7ec84d30 0 "vs.analyzer/wit-payload"
@@ -36,15 +37,27 @@ leaf clo-697a993c7ec84d30 3 "void"
 leaf clo-697a993c7ec84d30 4 "vs.analyzer/accumulator-1"
 leaf clo-697a993c7ec84d30 5 "vs.analyzer/wit-kind"
 leaf clo-697a993c7ec84d30 6 "prim"
-leaf clo-697a993c7ec84d30 7 "values-equal"
+leaf clo-697a993c7ec84d30 7 "vs.core/num-equals"
 leaf clo-697a993c7ec84d30 8 "string"
 leaf clo-697a993c7ec84d30 9 "vs.analyzer/accumulator-2"
 leaf clo-697a993c7ec84d30 10 "vs.analyzer/accumulator-3"
+leaf meta 0 "vs.analyzer/vs-classify-variant-param"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-classify-variant-param"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01type-or-pair"
+leaf meta 10 "\x01tdefs"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-is-wit-primitive
 inline vs.analyzer/vs-is-wit-string
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-classify-variant-param" ["type-or-pair" "tdefs"] [1 :let "t" [2 :call "vs.analyzer/wit-type-or-bare" [3 :var "type-or-pair"]] [4 :if [5 :any "no-axiom not"] [6 :call "vs.analyzer/accumulator-1" [7 :const :other]] [8 :if [9 :call "vs.analyzer/vs-is-wit-primitive" [10 :var "t"]] [11 :call "vs.analyzer/accumulator-2" [12 :const :other] [13 :call "vs.analyzer/wit-name" [14 :var "t"]]] [15 :if [16 :any "no-axiom ="] [17 :let "td" [18 :call "vs.analyzer/type-def-find" [19 :var "tdefs"] [20 :call "vs.analyzer/wit-name" [21 :var "t"]]] [22 :if [23 :let "and__0" [24 :var "td"] [25 :if [26 :var "and__0"] [27 :let "and__1" [28 :any "no-axiom ="] [29 :if [30 :var "and__1"] [31 :call "vs.analyzer/accumulator-every?" [32 :call "vs.analyzer/wit-cases" [33 :var "td"]] [34 :fn []]] [35 :var "and__1"]]] [36 :var "and__0"]]] [37 :call "vs.analyzer/accumulator-3" [38 :const :other] [39 :call "vs.analyzer/wit-name" [40 :var "td"]] [41 :call "vs.analyzer/accumulator-map" [42 :call "vs.analyzer/wit-cases" [43 :var "td"]] [44 :fn []]]] [45 :call "vs.analyzer/accumulator-1" [46 :const :other]]]] [47 :call "vs.analyzer/accumulator-1" [48 :const :other]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

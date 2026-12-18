@@ -1,19 +1,33 @@
 vs-record 1
 name vs.core/prog-h-ns-load-libs!
 source src/vs/core.vs
-span sha256:8cf121dc9bd1c2b55ea154b13fbab9b692c63107263a531c2cae7e621ab7ab83 268
-module fn fn.wasm sha256:c28d6e7a95d46219c9037dccf24905178c419d4d1c867dc4ae3d071dcc26b224 766 kind=1
+span sha256:80fdcb46328ac06295cc5960d826cb1840ae4bb0fb37284096671fbb9c4d12ba 300
+module fn fn.wasm sha256:72e7f29de6a159454b689fb389e68d34d391ee9bbe200b7559e3b670fc86f1cf 1371 kind=1
+module meta meta.wasm sha256:6393f8f79335a1a8cf692576e775db566c29c48cc92a6a0d841d9a1c1772937d 674 kind=0
 leaf fn 0 " "
 leaf fn 1 "vs.core/rt-cs-split"
 leaf fn 2 "vs.core/rt-vcount"
-leaf fn 3 "vs.core/rt-seqat"
-leaf fn 4 ""
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.core/prog-h-ns-create!"
-leaf fn 7 "vs.core/rt-nil"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/rt-seqat"
+leaf fn 5 ""
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.core/prog-h-ns-create!"
+leaf fn 8 "vs.core/rt-nil"
+leaf fn 9 "vs.core/num-lt"
+leaf meta 0 "vs.core/prog-h-ns-load-libs!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-ns-load-libs!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01names"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-nil"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-ns-load-libs!" ["names"] [1 :let "v" [2 :any "no-axiom vs.core/rt-cs-split"] [3 :let "n" [4 :any "no-axiom vs.core/rt-vcount"] [5 :loop [["i" [6 :const 0]]] [7 :if [8 :any "no-axiom <"] [9 :let "x" [10 :any "no-axiom vs.core/rt-seqat"] [11 :if [12 :any "no-axiom ="] [13 :recur [14 :any "no-axiom +"]] [15 :let "_" [16 :any "no-axiom vs.core/prog-h-ns-create!"] [17 :recur [18 :any "no-axiom +"]]]]] [19 :any "no-axiom vs.core/rt-nil"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

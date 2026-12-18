@@ -1,13 +1,27 @@
 vs-record 1
 name vs.core/prog--aset-long--3
 source src/vs/core.vs
-span sha256:a91f032aa75e45130c117da384db2485708fecf867644ca1c988b312e440fe4c 68
+span sha256:511dc2853a56205f6fec11d564346ec5ea80d955c6eafe166365fe92f65befb5 76
 module fn fn.wasm sha256:4b4fa2031b62f8c1d9bb0e7ee5623f5837a5705c99d92bb26dbae817508d019f 401 kind=1
+module meta meta.wasm sha256:4af8ff0e459481399ff9c055dd64a8df072c19a284b945ac5c6b5d73f112bf62 690 kind=0
 leaf fn 0 "vs.core/num-long"
 leaf fn 1 "vs.core/prog--aset--3"
+leaf meta 0 "vs.core/prog--aset-long--3"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--aset-long--3"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01i"
+leaf meta 11 "\x01v"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--aset-long--3" ["a" "i" "v"] [1 :let "_" [2 :any "no-axiom vs.core/prog--aset--3"] [3 :var "v"]]]
-cost none :any 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

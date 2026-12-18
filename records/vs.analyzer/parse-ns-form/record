@@ -1,14 +1,26 @@
 vs-record 1
 name vs.analyzer/parse-ns-form
 source src/vs/analyzer.vs
-span sha256:5b325b18bceb0f225b112f71106d4e1121f0c6b02b42d670008c947690a37cc7 160
+span sha256:9afb81983e9cff85e54b62476359275380b3287343245cc58c3930971de91906 172
 module fn fn.wasm sha256:f36608f8fdb59e4d6a528805e96cd53e27fa38e89888f6a2363338499f6cad79 593 kind=1
+module meta meta.wasm sha256:595a25e58a75235d3fdb2f3036d53cc25e3471bd42fdaad392312f4648e923de 667 kind=0
 leaf fn 0 "vs.analyzer-scope/parse-ns-form"
 leaf fn 1 "Expected (ns ...) form"
 leaf fn 2 "vs.analyzer/host-throw-error"
+leaf meta 0 "vs.analyzer/parse-ns-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01parse-ns-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/parse-ns-form" ["form"] [1 :let "ctx" [2 :call "vs.analyzer-scope/parse-ns-form" [3 :var "form"]] [4 :if [5 :any "no-axiom nil?"] [6 :call "vs.analyzer/host-throw-error" [7 :const :other]] [8 :var "ctx"]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

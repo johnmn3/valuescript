@@ -1,35 +1,51 @@
 vs-record 1
 name vs.analyzer/defn-meta-form
 source src/vs/analyzer.vs
-span sha256:cfea99d72861ccdd868f751b7fbdec76804260a5a12e2cc5bc9dc1b8f4fe810c 1538
-module fn fn.wasm sha256:7d9440ffc6334a046f8d1ff2e6dcce1e681339f8ee64a2d03495f064b44ea765 5634 kind=1
+span sha256:0bec7d5da0a24f97f1272660fc0861493a75471fcc18df225f84277cdefe15a6 1694
+module fn fn.wasm sha256:40378b7db6effb567681c40d00fae5c56292773b467bec67bc02d1b81e6ddb7b 8228 kind=1
+module meta meta.wasm sha256:796ee169be42fa662453852977223b341a1d9b444d3652f36159a14ea7158b9b 688 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "greater-than"
+leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
-leaf fn 3 "&form"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.analyzer/form-slice"
-leaf fn 6 "vs.analyzer/make-vector"
-leaf fn 7 "vs.analyzer/accumulator-1"
-leaf fn 8 "vs.analyzer/reader-accum-new"
-leaf fn 9 "vs.analyzer/reader-accum-push"
-leaf fn 10 "identity"
-leaf fn 11 "merge"
-leaf fn 12 "clojure.core"
-leaf fn 13 "vs.reader-host/sym"
-leaf fn 14 "private"
-leaf fn 15 "vs.analyzer/accumulator-2"
-leaf fn 16 "vs.analyzer/reader-map"
-leaf fn 17 "quote"
-leaf fn 18 "vs.analyzer/reader-symbol"
-leaf fn 19 "vs.analyzer/make-list"
-leaf fn 20 "arglists"
-leaf fn 21 "doc"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "&form"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.analyzer/form-slice"
+leaf fn 8 "vs.analyzer/make-vector"
+leaf fn 9 "vs.analyzer/accumulator-1"
+leaf fn 10 "vs.analyzer/reader-accum-new"
+leaf fn 11 "vs.analyzer/reader-accum-push"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "identity"
+leaf fn 14 "merge"
+leaf fn 15 "clojure.core"
+leaf fn 16 "vs.reader-host/sym"
+leaf fn 17 "private"
+leaf fn 18 "vs.analyzer/accumulator-2"
+leaf fn 19 "vs.analyzer/reader-map"
+leaf fn 20 "quote"
+leaf fn 21 "vs.analyzer/reader-symbol"
+leaf fn 22 "vs.analyzer/make-list"
+leaf fn 23 "arglists"
+leaf fn 24 "doc"
+leaf meta 0 "vs.analyzer/defn-meta-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01defn-meta-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01private?"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/arglist-sig
 inline vs.analyzer/kw-map-form
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/defn-meta-form" ["form" "private?"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "doc" [4 :if [5 :let "and__0" [6 :any "no-axiom >"] [7 :if [8 :var "and__0"] [9 :any "no-axiom js-string?"] [10 :var "and__0"]]] [11 :any "no-axiom form-nth"] [12 :const nil]] [13 :let "i1" [14 :if [15 :var "doc"] [16 :const 3] [17 :const 2]] [18 :let "lead" [19 :if [20 :let "and__0'1" [21 :any "no-axiom >"] [22 :if [23 :var "and__0'1"] [24 :any "no-axiom form-map?"] [25 :var "and__0'1"]]] [26 :any "no-axiom form-nth"] [27 :const nil]] [28 :let "i2" [29 :if [30 :var "lead"] [31 :any "no-axiom +"] [32 :var "i1"]] [33 :let "single?" [34 :let "and__0'2" [35 :any "no-axiom >"] [36 :if [37 :var "and__0'2"] [38 :any "no-axiom form-vector?"] [39 :var "and__0'2"]]] [40 :let "trail" [41 :if [42 :let "and__0'3" [43 :any "no-axiom not"] [44 :if [45 :var "and__0'3"] [46 :let "and__1" [47 :any "no-axiom >"] [48 :if [49 :var "and__1"] [50 :any "no-axiom form-map?"] [51 :var "and__1"]]] [52 :var "and__0'3"]]] [53 :any "no-axiom form-nth"] [54 :const nil]] [55 :let "iend" [56 :if [57 :var "trail"] [58 :any "no-axiom -"] [59 :var "n"]] [60 :let "sigs" [61 :if [62 :var "single?"] [63 :call "vs.analyzer/accumulator-1" [64 :call "vs.analyzer/arglist-sig" [65 :any "no-axiom form-nth"]]] [66 :loop [["i" [67 :var "i2"]] ["acc" [68 :call "vs.analyzer/reader-accum-new"]]] [69 :if [70 :any "no-axiom <"] [71 :recur [72 :any "no-axiom +"] [73 :let "ar" [74 :any "no-axiom form-nth"] [75 :if [76 :let "and__0'4" [77 :any "no-axiom form-list?"] [78 :if [79 :var "and__0'4"] [80 :any "no-axiom >"] [81 :var "and__0'4"]]] [82 :call "vs.analyzer/reader-accum-push" [83 :var "acc"] [84 :call "vs.analyzer/arglist-sig" [85 :any "no-axiom form-nth"]]] [86 :var "acc"]]]] [87 :var "acc"]]]] [88 :let "p0" [89 :call "vs.analyzer/reader-accum-push" [90 :call "vs.analyzer/reader-accum-new"] [91 :call "vs.reader-host/sym" [92 :const :other] [93 :const :other]]] [94 :let "p1" [95 :if [96 :var "private?"] [97 :call "vs.analyzer/reader-accum-push" [98 :var "p0"] [99 :call "vs.analyzer/kw-map-form" [100 :const :other] [101 :const :true]]] [102 :var "p0"]] [103 :let "p2" [104 :call "vs.analyzer/reader-accum-push" [105 :var "p1"] [106 :call "vs.analyzer/kw-map-form" [107 :const :other] [108 :call "vs.analyzer/make-list" [109 :call "vs.analyzer/accumulator-2" [110 :call "vs.analyzer/reader-symbol" [111 :const :other]] [112 :call "vs.analyzer/make-list" [113 :var "sigs"]]]]]] [114 :let "p3" [115 :if [116 :var "doc"] [117 :call "vs.analyzer/reader-accum-push" [118 :var "p2"] [119 :call "vs.analyzer/kw-map-form" [120 :const :other] [121 :var "doc"]]] [122 :var "p2"]] [123 :let "p4" [124 :if [125 :var "lead"] [126 :call "vs.analyzer/reader-accum-push" [127 :var "p3"] [128 :var "lead"]] [129 :var "p3"]] [130 :let "p5" [131 :if [132 :var "trail"] [133 :call "vs.analyzer/reader-accum-push" [134 :var "p4"] [135 :var "trail"]] [136 :var "p4"]] [137 :call "vs.analyzer/make-list" [138 :var "p5"]]]]]]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,22 +1,40 @@
 vs-record 1
 name vs.analyzer/h8-collect
 source src/vs/analyzer.vs
-span sha256:eb2a8a551e4d74ed94daacdd617cbf37ffd87df707459230c43047fbba919b6c 913
-module fn fn.wasm sha256:3da3249cd7e7abced22ac80df1373bae82d90d1cf91ba9bebf6f28fa7565a92e 2895 kind=1
+span sha256:44026823d91a0421207868cf7be7ceb4f8ef2d7ba737f785f0b11ed810b7101c 937
+module fn fn.wasm sha256:4917aac36233d735a0e4148adab994db788ca3ff4a5ce3a3b77bdbae6e5798ed 6643 kind=1
+module meta meta.wasm sha256:1f170ed1182a2084dc80db040750f6a049b98841c8ee54da06b1265a3a2f47a7 702 kind=0
 leaf fn 0 "vs.analyzer/h8-no-enter?"
 leaf fn 1 "form-count"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/h8-cand?"
-leaf fn 4 "vs.analyzer/h8-kept?"
-leaf fn 5 "vs.analyzer/make-vector"
-leaf fn 6 "values-equal"
-leaf fn 7 "vs.analyzer/reader-accum-push"
-leaf fn 8 "vs.analyzer/h8-collect"
-leaf fn 9 "vs.analyzer/form-set?"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/h8-cand?"
+leaf fn 6 "vs.analyzer/h8-kept?"
+leaf fn 7 "vs.analyzer/make-vector"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "vs.analyzer/reader-accum-push"
+leaf fn 10 "vs.analyzer/h8-collect"
+leaf fn 11 "vs.core/num-gt"
+leaf fn 12 "vs.analyzer/form-set?"
+leaf meta 0 "vs.analyzer/h8-collect"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01h8-collect"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01acc"
+leaf meta 11 "\x01locals"
+leaf meta 12 "\x01ns"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/h8-has?
 type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] [:any [:no-summary "vs.analyzer/reader-accum-push"]] t1 [:or :nil t2]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/h8-collect" ["x" "acc" "locals" "ns"] [1 :if [2 :call "vs.analyzer/h8-no-enter?" [3 :var "x"]] [4 :var "acc"] [5 :if [6 :any "no-axiom form-list?"] [7 :let "n" [8 :any "no-axiom form-count"] [9 :loop [["i" [10 :const 1]] ["a" [11 :var "acc"]]] [12 :if [13 :any "no-axiom <"] [14 :let "e" [15 :any "no-axiom form-nth"] [16 :recur [17 :any "no-axiom +"] [18 :if [19 :call "vs.analyzer/h8-cand?" [20 :var "e"] [21 :var "locals"] [22 :var "ns"]] [23 :if [24 :if [25 :call "vs.analyzer/h8-kept?" [26 :var "x"] [27 :var "i"]] [28 :const :true] [29 :call "vs.analyzer/h8-has?" [30 :call "vs.analyzer/make-vector" [31 :var "a"]] [32 :any "no-axiom reader-symbol-name"]]] [33 :var "a"] [34 :call "vs.analyzer/reader-accum-push" [35 :var "a"] [36 :any "no-axiom reader-symbol-name"]]] [37 :call "vs.analyzer/h8-collect" [38 :var "e"] [39 :var "a"] [40 :var "locals"] [41 :var "ns"]]]]] [42 :let "h" [43 :if [44 :any "no-axiom >"] [45 :any "no-axiom form-nth"] [46 :const nil]] [47 :if [48 :if [49 :any "no-axiom nil?"] [50 :const :false] [51 :any "no-axiom not"]] [52 :call "vs.analyzer/h8-collect" [53 :var "h"] [54 :var "a"] [55 :var "locals"] [56 :var "ns"]] [57 :var "a"]]]]]] [58 :if [59 :let "or__0" [60 :any "no-axiom form-vector?"] [61 :if [62 :var "or__0"] [63 :var "or__0"] [64 :let "or__1" [65 :any "no-axiom form-map?"] [66 :if [67 :var "or__1"] [68 :var "or__1"] [69 :call "vs.analyzer/form-set?" [70 :var "x"]]]]]] [71 :let "n'1" [72 :any "no-axiom form-count"] [73 :loop [["i'1" [74 :const 0]] ["a'1" [75 :var "acc"]]] [76 :if [77 :any "no-axiom <"] [78 :recur [79 :any "no-axiom +"] [80 :call "vs.analyzer/h8-collect" [81 :any "no-axiom form-nth"] [82 :var "a'1"] [83 :var "locals"] [84 :var "ns"]]] [85 :var "a'1"]]]] [86 :var "acc"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

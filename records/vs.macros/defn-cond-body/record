@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/defn-cond-body
 source src/vs/macros.vs
 span sha256:c4a0fd53238fb73b3b2bdfe23ebf9d6af81879c0efaaa0ceba2be8d41cdcbe69 742
-module fn fn.wasm sha256:c41ee98226b2503f62f7c3eb67d9971f56686bc1be6567cd52f09c53c3c7f6f8 4429 kind=1
+module fn fn.wasm sha256:16be159f5c308f7c5468084b59ae4addbda8719f2fb2c4cea0ec19a77ea897ae 6394 kind=1
+module meta meta.wasm sha256:4e1dc0229de02e1d6335ef1133cf0e57e84e835064319e9943eb784f43a43b19 665 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "vs.macros/-fnth"
@@ -17,11 +18,27 @@ leaf fn 10 "vs.kernel-collections/reader_accum_new"
 leaf fn 11 "vs.kernel-collections/reader_accum_push"
 leaf fn 12 "vs.form-runtime/isVector"
 leaf fn 13 "vs.form-runtime/isList"
-leaf fn 14 "vs.form-runtime/makeVector"
-leaf fn 15 "vs.macros/assert-each"
-leaf fn 16 "vs.macros/-form-conj"
-leaf fn 17 "vs.macros/-form-into"
-leaf fn 18 "vs.form-runtime/makeList"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.form-runtime/makeVector"
+leaf fn 17 "vs.macros/assert-each"
+leaf fn 18 "vs.macros/-form-conj"
+leaf fn 19 "vs.macros/-form-into"
+leaf fn 20 "vs.form-runtime/makeList"
+leaf meta 0 "vs.macros/defn-cond-body"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01defn-cond-body"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01body"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-make-list
 inline vs.macros/-sym
 inline vs.macros/-val-eq
@@ -29,8 +46,5 @@ inline vs.macros/-vec1
 inline vs.macros/-vec2
 inline vs.macros/arr-push
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/defn-cond-body" ["body"] [1 :if [2 :let "or__0" [3 :call "vs.macros/-val-eq" [4 :call "vs.form-runtime/formCount" [5 :var "body"]] [6 :const 0]] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :any "no-axiom not"]]] [11 :var "body"] [12 :let "cond-map" [13 :call "vs.macros/-fnth" [14 :var "body"] [15 :const 0]] [16 :let "pre" [17 :call "vs.macros/defn-pre-asserts" [18 :var "cond-map"]] [19 :let "post" [20 :call "vs.macros/defn-post-conds" [21 :var "cond-map"]] [22 :if [23 :let "and__0" [24 :call "vs.macros/-val-eq" [25 :call "vs.form-runtime/formCount" [26 :var "pre"]] [27 :const 0]] [28 :if [29 :var "and__0"] [30 :call "vs.macros/-val-eq" [31 :call "vs.form-runtime/formCount" [32 :var "post"]] [33 :const 0]] [34 :var "and__0"]]] [35 :var "body"] [36 :let "b1" [37 :call "vs.macros/-form-into-from" [38 :var "pre"] [39 :var "body"] [40 :const 1]] [41 :if [42 :call "vs.macros/-val-eq" [43 :call "vs.form-runtime/formCount" [44 :var "post"]] [45 :const 0]] [46 :var "b1"] [47 :call "vs.macros/-vec1" [48 :call "vs.macros/-make-list" [49 :call "vs.macros/-form-into" [50 :call "vs.macros/-vec2" [51 :call "vs.macros/-sym" [52 :const :other]] [53 :call "vs.macros/-vec2" [54 :call "vs.macros/-sym" [55 :const :other]] [56 :call "vs.macros/one-or-do" [57 :var "b1"]]]] [58 :call "vs.macros/arr-push" [59 :call "vs.macros/assert-each" [60 :var "post"]] [61 :call "vs.macros/-sym" [62 :const :other]]]]]]]]]]]]]]
-cost none :callee 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

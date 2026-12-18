@@ -2,21 +2,36 @@ vs-record 1
 name vs.analyzer/sc-plain-head?
 source src/vs/analyzer.vs
 span sha256:7837e1be89096c63ea1a20b8f0a68857da995bb98a31fff2644472568c88e7d5 263
-module fn fn.wasm sha256:542246fcb9606d28172d9a665f415202a7b2ec88cf00df78758659e14f91b8f1 2811 kind=1
+module fn fn.wasm sha256:664678b9838b2bcb0060671e1ee1e8cf61d315b2c7bed3a30ec494594b96dec7 3456 kind=1
+module meta meta.wasm sha256:1bf17c259e228ca21d5575dabd7cc958c84e24d44e371fd8596d3945bc205bd8 696 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "if"
-leaf fn 3 "vs.analyzer/f1-core-head?"
-leaf fn 4 "do"
-leaf fn 5 "when"
-leaf fn 6 "when-not"
-leaf fn 7 "cond"
-leaf fn 8 "let"
-leaf fn 9 "let*"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "if"
+leaf fn 4 "vs.analyzer/f1-core-head?"
+leaf fn 5 "do"
+leaf fn 6 "when"
+leaf fn 7 "when-not"
+leaf fn 8 "cond"
+leaf fn 9 "let"
+leaf fn 10 "let*"
+leaf meta 0 "vs.analyzer/sc-plain-head?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sc-plain-head?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01locals"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/zh-core?
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/sc-plain-head?" ["x" "locals" "ns"] [1 :let "or__0" [2 :call "vs.analyzer/zh-core?" [3 :var "x"] [4 :const :other] [5 :var "locals"] [6 :var "ns"]] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :let "or__1" [11 :call "vs.analyzer/zh-core?" [12 :var "x"] [13 :const :other] [14 :var "locals"] [15 :var "ns"]] [16 :if [17 :var "or__1"] [18 :var "or__1"] [19 :let "or__2" [20 :call "vs.analyzer/zh-core?" [21 :var "x"] [22 :const :other] [23 :var "locals"] [24 :var "ns"]] [25 :if [26 :var "or__2"] [27 :var "or__2"] [28 :let "or__3" [29 :call "vs.analyzer/zh-core?" [30 :var "x"] [31 :const :other] [32 :var "locals"] [33 :var "ns"]] [34 :if [35 :var "or__3"] [36 :var "or__3"] [37 :let "or__4" [38 :call "vs.analyzer/zh-core?" [39 :var "x"] [40 :const :other] [41 :var "locals"] [42 :var "ns"]] [43 :if [44 :var "or__4"] [45 :var "or__4"] [46 :let "or__5" [47 :call "vs.analyzer/zh-core?" [48 :var "x"] [49 :const :other] [50 :var "locals"] [51 :var "ns"]] [52 :if [53 :var "or__5"] [54 :var "or__5"] [55 :call "vs.analyzer/zh-core?" [56 :var "x"] [57 :const :other] [58 :var "locals"] [59 :var "ns"]]]]]]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

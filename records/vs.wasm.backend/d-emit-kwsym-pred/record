@@ -2,23 +2,43 @@ vs-record 1
 name vs.wasm.backend/d-emit-kwsym-pred
 source src/vs/wasm/backend.vs
 span sha256:45b5645aa812579727a4b3eb1fcb6a3d5feeb2a54de67e1f4d5614cbb3507134 724
-module fn fn.wasm sha256:6b0a259e005d2bb7c13a6e897d81db161d3b33ab87c0c620a2ae24aa206e9d01 762 kind=1
+module fn fn.wasm sha256:6c0673008ab26891446093bce6c1eec68fe15ab299e28215e2e686b39ee6e710 772 kind=1
+module meta meta.wasm sha256:a78f417684a552e5d6d746d404483a97b6e36f574fcd0f875284278705c924a6 862 kind=0
 leaf fn 0 "vs.wasm.backend/d-host-operand-c"
-leaf fn 1 "\x01wasm\x00bit-or"
-leaf fn 2 "\x01wasm\x00="
-leaf fn 3 "\x01wasm\x00i32-load"
-leaf fn 4 "vs.compiler-utils/dsl-list2"
-leaf fn 5 "vs.compiler-utils/dsl-list3"
-leaf fn 6 "\x01wasm\x00bit-and"
+leaf fn 1 "\x01wasm\x00i32-load"
+leaf fn 2 "vs.core/rt-flist2"
+leaf fn 3 "\x01wasm\x00="
+leaf fn 4 "vs.core/rt-flist3"
+leaf fn 5 "\x02:offset"
+leaf fn 6 "vs.core/rt-flist4"
 leaf fn 7 "\x01wasm\x00>"
-leaf fn 8 "\x02:offset"
-leaf fn 9 "vs.compiler-utils/dsl-list4"
-leaf fn 10 "\x01wasm\x00i32-load8-u"
+leaf fn 8 "\x01wasm\x00bit-and"
+leaf fn 9 "\x01wasm\x00i32-load8-u"
+leaf fn 10 "\x01wasm\x00bit-or"
 leaf fn 11 "vs.wasm.backend/guarded-pred"
+leaf meta 0 "vs.wasm.backend/d-emit-kwsym-pred"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-emit-kwsym-pred"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-kwsym-pred: (tk==KEYWORD) | ((tk==STRING) & isSym-bytes), HANDLE-guarded, boxed -> [form mt]"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01operand"
+leaf meta 13 "\x01env"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list4
 inline vs.wasm.backend/d-host-operand
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/interop-arg"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-emit-kwsym-pred" ["cx" "operand" "env"] [1 :let "off" [2 :call "vs.wasm.backend/d-host-operand" [3 :var "cx"] [4 :var "operand"] [5 :var "env"]] [6 :call "vs.wasm.backend/guarded-pred" [7 :var "cx"] [8 :var "off"] [9 :call "vs.compiler-utils/dsl-list3" [10 :any "op quote"] [11 :call "vs.compiler-utils/dsl-list3" [12 :any "op quote"] [13 :call "vs.compiler-utils/dsl-list2" [14 :any "op quote"] [15 :var "off"]] [16 :const 1801812343]] [17 :call "vs.compiler-utils/dsl-list3" [18 :any "op quote"] [19 :call "vs.compiler-utils/dsl-list3" [20 :any "op quote"] [21 :call "vs.compiler-utils/dsl-list3" [22 :any "op quote"] [23 :call "vs.compiler-utils/dsl-list2" [24 :any "op quote"] [25 :var "off"]] [26 :const -1684234958]] [27 :call "vs.compiler-utils/dsl-list3" [28 :any "op quote"] [29 :call "vs.compiler-utils/dsl-list4" [30 :any "op quote"] [31 :var "off"] [32 :const :kw] [33 :const 16]] [34 :const 1]]] [35 :call "vs.compiler-utils/dsl-list3" [36 :any "op quote"] [37 :call "vs.compiler-utils/dsl-list4" [38 :any "op quote"] [39 :var "off"] [40 :const :kw] [41 :const 24]] [42 :const 1]]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

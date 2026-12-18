@@ -2,15 +2,28 @@ vs-record 1
 name vs.core/flat-varint-at
 source src/vs/core.vs
 span sha256:8c530eb48accd9784975d31611989ffcdfd055b9afbbe7cb3f6342c0fe30990f 268
-module fn fn.wasm sha256:f09c4e91a22e5d502799d98798c64857ef42a56ad818c9202bc85b38c8390c62 1341 kind=1
-leaf fn 0 "mmap/u8"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-double"
+module fn fn.wasm sha256:a242249d4d8663cac9bf96c2fb70894005ef9971cfdba8e71b88a9b1a02bd9c1 1706 kind=1
+module meta meta.wasm sha256:68255195e2591cfc18a754a4d8c61f9a7b5a0b3db37b229273352a3ba57305bf 658 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "mmap/u8"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "vs.core/num-double"
+leaf meta 0 "vs.core/flat-varint-at"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01flat-varint-at"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [[:Arith :add t0 :long t1]] [:fn [[t0] [:any [:no-summary "mmap/u8"]]]]]
 typed 0 long>any fn$t0
 typed 1 double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/flat-varint-at" ["p"] [1 :let "x0" [2 :op "u8" ["raw"] [3 :var "p"]] [4 :if [5 :any "no-axiom <"] [6 :var "x0"] [7 :let "x1" [8 :op "u8" ["raw"] [9 :any "no-axiom +"]] [10 :if [11 :any "no-axiom <"] [12 :any "no-axiom +"] [13 :any "no-axiom +"]]]]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

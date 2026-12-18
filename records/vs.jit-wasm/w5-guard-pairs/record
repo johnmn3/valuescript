@@ -2,26 +2,48 @@ vs-record 1
 name vs.jit-wasm/w5-guard-pairs
 source src/vs/jit_wasm.vs
 span sha256:23212e9390d5a2fef7f897a3d0d84794f02e9b782bbfcc1de34254da1d535271 357
-module fn fn.wasm sha256:01372f82b081332c64f1077590eb091b6fae60d589195e7208b56abd93a21aba 6607 kind=1
+module fn fn.wasm sha256:2d7b542b773b73bae76769d356ec2d2f4012fb15c4fe3d1f740f684e1f84d161 27882 kind=1
+module meta meta.wasm sha256:13854a29138baaad350a22a5fbeae4eb4af6f52e7d68d4220ccdfbcb8b365cdc 697 kind=0
 leaf fn 0 "vs.jit-wasm/w5-guarded?"
 leaf fn 1 "vs.jit-wasm/w5-env-get"
-leaf fn 2 "body"
-leaf fn 3 "vs.jit-wasm/ir-get"
-leaf fn 4 "vs.jit-wasm/w5-env-put"
-leaf fn 5 "vs.jit-wasm/-ACC-CAP0"
-leaf fn 6 "lookup-value"
-leaf fn 7 "vs.jit-wasm/-ACC-VEC-TK"
-leaf fn 8 "vs.jit-wasm/frame-create"
-leaf fn 9 "vs.jit-wasm/-ACCB-TK"
-leaf fn 10 "vs.jit-wasm/w5-collect-pairs"
-leaf fn 11 "values-equal"
-leaf fn 12 "count"
-leaf fn 13 "greater-or-equal"
-leaf fn 14 "vs.jit-wasm/emit-gap"
-leaf fn 15 "nth"
-leaf fn 16 "vs.jit-wasm/-v2"
-leaf fn 17 "vs.jit-wasm/-acc-append"
-leaf fn 18 "conj"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.core/num-sub"
+leaf fn 4 "body"
+leaf fn 5 "vs.jit-wasm/ir-get"
+leaf fn 6 "vs.jit-wasm/w5-env-put"
+leaf fn 7 "vs.jit-wasm/-ACC-CAP0"
+leaf fn 8 "lookup-value"
+leaf fn 9 "vs.jit-wasm/-ACC-VEC-TK"
+leaf fn 10 "vs.jit-wasm/frame-create"
+leaf fn 11 "vs.jit-wasm/-ACCB-TK"
+leaf fn 12 "vs.jit-wasm/w5-collect-pairs"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "vs.core/num-equals"
+leaf fn 15 "vs.core/char-count"
+leaf fn 16 "vs.core/num-ge"
+leaf fn 17 "vs.jit-wasm/emit-gap"
+leaf fn 18 "nth"
+leaf fn 19 "vs.core/num-add"
+leaf fn 20 "vs.jit-wasm/-v2"
+leaf fn 21 "vs.jit-wasm/-acc-append"
+leaf fn 22 "vs.core/num-inc"
+leaf fn 23 "conj"
+leaf meta 0 "vs.jit-wasm/w5-guard-pairs"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-guard-pairs"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01fn"
+leaf meta 10 "\x01env"
+leaf meta 11 "\x01pairs"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vempty
@@ -30,8 +52,5 @@ inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/w5-guard-k
 inline vs.jit-wasm/w5-guard-on
 type 1 [:all [t0 t1 t2 t3 t4] [[:Conj [:or :nil t1] :long t3] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t4]] [:fn [[[:or :nil t0] [:or :nil t1] t2] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-guard-pairs" ["fn" "env" "pairs"] [1 :if [2 :call "vs.jit-wasm/w5-guarded?" [3 :var "env"]] [4 :let "k" [5 :call "vs.jit-wasm/w5-guard-k" [6 :var "env"]] [7 :let "rp" [8 :call "vs.jit-wasm/w5-collect-pairs" [9 :call "vs.jit-wasm/ir-body" [10 :var "fn"]] [11 :call "vs.jit-wasm/w5-guard-on" [12 :var "env"]] [13 :call "vs.jit-wasm/-vempty"]] [14 :let "nr" [15 :call "vs.jit-wasm/-vcount" [16 :var "rp"]] [17 :loop [["i" [18 :const 0]] ["v" [19 :var "pairs"]]] [20 :if [21 :any "no-axiom <"] [22 :recur [23 :any "no-axiom inc"] [24 :call "vs.jit-wasm/-vconj" [25 :var "v"] [26 :call "vs.jit-wasm/-v2" [27 :any "no-axiom +"] [28 :call "vs.jit-wasm/-vnth" [29 :call "vs.jit-wasm/-vnth" [30 :var "rp"] [31 :var "i"]] [32 :const 1]]]]] [33 :var "v"]]]]]] [34 :var "pairs"]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

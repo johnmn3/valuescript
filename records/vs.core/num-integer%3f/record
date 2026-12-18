@@ -1,13 +1,26 @@
 vs-record 1
 name vs.core/num-integer?
 source src/vs/core.vs
-span sha256:00a23978a1c93c05a9ac3d2ef49af0b1fb1b47aa190c1cac8388d788ee877803 72
-module fn fn.wasm sha256:0790cbdc38e459f36924f0d52f80211f4ee740ee6490b504a0d064e5d5b7cd97 493 kind=1
+span sha256:347e17cf1b7689a732845f1aa15923049e5225a217274a56c9175bfcff68b1db 80
+module fn fn.wasm sha256:39cc9038875040760a2f0ff4839d6e05e1271cc2e94c4371dac2878a37cfb78a 1136 kind=1
+module meta meta.wasm sha256:18160e5986bcb230c562c37421671fa46d016a180de549aef260c29c3c4f815d 654 kind=0
 leaf fn 0 "vs.core/rt-nkind"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf meta 0 "vs.core/num-integer?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01num-integer?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/num-integer?" ["x"] [1 :let "k" [2 :any "no-axiom vs.core/rt-nkind"] [3 :if [4 :any "no-axiom ="] [5 :const :true] [6 :any "no-axiom ="]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

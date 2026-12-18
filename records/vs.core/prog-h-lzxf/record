@@ -1,25 +1,45 @@
 vs-record 1
 name vs.core/prog-h-lzxf
 source src/vs/core.vs
-span sha256:9435a7c5d8584134a0c22922181a83bf0506393f68587cc1a1f9e0e4d4479d5e 668
-module fn fn.wasm sha256:d7f4807b5f9a2538d3ab3e655a2dd17f51b71e4590d48c7104bd6347ee49efb9 431 kind=1
-module clo-070c880c51cc6dd2 clo-070c880c51cc6dd2.wasm sha256:4f58371e7e6fecb6e59dfdc19081c3114ff6214bdf06fb04d8b1bdec835b91ef 2077 kind=1 cid=clo-070c880c51cc6dd2 capc=3 argc=0
-leaf fn 0 "clo-070c880c51cc6dd2"
+span sha256:23eb0bb671a5d21eef0b51bb11996c97e6f2b0f5ba7e3e815fc6a542549923dc 732
+module fn fn.wasm sha256:15932e23b7a4ce568a3fa5f45c69a51c06a0d2c5ae0f8bb098bc93cdfbe06939 431 kind=1
+module clo-3fe3e2c9668bd0d6 clo-3fe3e2c9668bd0d6.wasm sha256:fe7a7b531ae065ec1886597becf00ca72334e8e6d56c970b77d8f8d55a065eb1 4115 kind=1 cid=clo-3fe3e2c9668bd0d6 capc=3 argc=0
+module meta meta.wasm sha256:f3605840e2a4fedc574b6a7decd1326b59d0236712ee9e34e0dc48d8f11a30de 677 kind=0
+leaf fn 0 "clo-3fe3e2c9668bd0d6"
 leaf fn 1 "vs.core/lazy-seq*"
-leaf clo-070c880c51cc6dd2 0 "vs.core/rt-hof-at"
-leaf clo-070c880c51cc6dd2 1 "false?"
-leaf clo-070c880c51cc6dd2 2 "vs.core/prog-h-fxpull"
-leaf clo-070c880c51cc6dd2 3 "vs.core/prog-h-lzxfpull"
-leaf clo-070c880c51cc6dd2 4 "vs.core/rt-hof-len"
-leaf clo-070c880c51cc6dd2 5 "vs.core/rt-nil"
-leaf clo-070c880c51cc6dd2 6 "vs.core/rt-accnew"
-leaf clo-070c880c51cc6dd2 7 "vs.core/rt-accpush"
-leaf clo-070c880c51cc6dd2 8 "vs.core/prog-h-lzxf"
-leaf clo-070c880c51cc6dd2 9 "vs.core/frame-create"
+leaf clo-3fe3e2c9668bd0d6 0 "vs.core/rt-hof-at"
+leaf clo-3fe3e2c9668bd0d6 1 "false?"
+leaf clo-3fe3e2c9668bd0d6 2 "vs.core/num-lt"
+leaf clo-3fe3e2c9668bd0d6 3 "vs.core/rt-lng-bits"
+leaf clo-3fe3e2c9668bd0d6 4 "vs.core/prog-h-fxpull"
+leaf clo-3fe3e2c9668bd0d6 5 "vs.core/prog-h-lzxfpull"
+leaf clo-3fe3e2c9668bd0d6 6 "vs.core/rt-hof-len"
+leaf clo-3fe3e2c9668bd0d6 7 "vs.core/num-ge"
+leaf clo-3fe3e2c9668bd0d6 8 "vs.core/rt-nil"
+leaf clo-3fe3e2c9668bd0d6 9 "vs.core/rt-accnew"
+leaf clo-3fe3e2c9668bd0d6 10 "vs.core/rt-accpush"
+leaf clo-3fe3e2c9668bd0d6 11 "vs.core/num-sub"
+leaf clo-3fe3e2c9668bd0d6 12 "vs.core/prog-h-lzxf"
+leaf clo-3fe3e2c9668bd0d6 13 "vs.core/frame-create"
+leaf clo-3fe3e2c9668bd0d6 14 "vs.core/num-add"
+leaf clo-3fe3e2c9668bd0d6 15 "vs.core/num-bnot"
+leaf meta 0 "vs.core/prog-h-lzxf"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-lzxf"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01st"
+leaf meta 10 "\x01j"
+leaf meta 11 "\x01x"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-lzchunk
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.core/rt-hof-len"]] [:any [:no-summary "vs.core/rt-hof-at"]]] [:any [:no-summary "vs.core/frame-create"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-lzxf" ["st" "j" "x"] [1 :any "no-axiom vs.core/lazy-seq*"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

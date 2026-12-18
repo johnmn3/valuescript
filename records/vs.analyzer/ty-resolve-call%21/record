@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/ty-resolve-call!
 source src/vs/analyzer.vs
 span sha256:056b70c59619f76fbe2ed5bf778f1f0820ce27cf49bd6621c3137de54adb567b 1274
-module fn fn.wasm sha256:a50df619d5593e4928dc77f09f1914e35502b4f45bc1c7c7bc17ecd2cd187265 3662 kind=1
+module fn fn.wasm sha256:89f5bc9c377c1c055c0d6968b08fa70fb086f19ca704341879c8e9eb943ddf6c 3697 kind=1
+module meta meta.wasm sha256:47aa95e6e3605be4a4e8947897565fcf21d8067f7b3741a9e61f6b998de0c6c5 685 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "get"
 leaf fn 2 "vs.analyzer/ty-env"
@@ -11,7 +12,7 @@ leaf fn 4 "deref"
 leaf fn 5 "vs.analyzer/ty-deps"
 leaf fn 6 "some?"
 leaf fn 7 "\x02:v"
-leaf fn 8 "values-equal"
+leaf fn 8 "vs.core/num-equals"
 leaf fn 9 "assoc"
 leaf fn 10 "reset!"
 leaf fn 11 "vs.analyzer/ty-apply-fn!"
@@ -28,7 +29,7 @@ leaf fn 21 "vs.core/rt-win-open"
 leaf fn 22 "vs.core/rt-win-q1"
 leaf fn 23 "vs.core/rt-win-q2"
 leaf fn 24 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 25 "count"
+leaf fn 25 "vs.core/char-count"
 leaf fn 26 "vs.analyzer/ty-const-ret"
 leaf fn 27 ":no-summary"
 leaf fn 28 "vs.analyzer/ty-inst"
@@ -37,11 +38,23 @@ leaf fn 30 "make-fn-value"
 leaf fn 31 "every?"
 leaf fn 32 "vs.analyzer/ty-ground-call!"
 leaf fn 33 "vs.core/rt-drop-own"
+leaf meta 0 "vs.analyzer/ty-resolve-call!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-resolve-call!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mono"
+leaf meta 10 "\x01c"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-any
 inline vs.analyzer/ty-entry-term
 type 1 [:all [t0 t1] [[:Get t0 :nil :nil] [:Seqable t1 :nil]] [:fn [[t0 t1] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-resolve-call!" ["mono" "c"] [1 :let "nm" [2 :any "dom nth"] [3 :let "args" [4 :any "dom nth"] [5 :let "r" [6 :any "dom nth"] [7 :let "peer" [8 :any "dom get"] [9 :let "e" [10 :any "dom get"] [11 :let "_" [12 :let "ds" [13 :any "dom deref"] [14 :if [15 :any "no-axiom some?"] [16 :let "dv" [17 :if [18 :any "no-axiom nil?"] [19 :const 0] [20 :let "v" [21 :any "dom get"] [22 :if [23 :any "no-axiom nil?"] [24 :const -1] [25 :var "v"]]]] [26 :if [27 :any "no-axiom not"] [28 :any "dom reset!"] [29 :const nil]]] [30 :const nil]]] [31 :if [32 :any "no-axiom some?"] [33 :call "vs.analyzer/ty-unify!" [34 :var "r"] [35 :if [36 :any "no-axiom nil?"] [37 :var "peer"] [38 :call "vs.analyzer/ty-apply-fn!" [39 :var "peer"] [40 :var "args"] [41 :var "nm"]]]] [42 :if [43 :if [44 :any "no-axiom some?"] [45 :any "dom get"] [46 :const :false]] [47 :call "vs.analyzer/ty-unify!" [48 :var "r"] [49 :call "vs.analyzer/ty-any" [50 :op "vector" ["any" "any"] [51 :const :other] [52 :var "nm"]]]] [53 :if [54 :if [55 :any "no-axiom some?"] [56 :any "no-axiom some?"] [57 :const :false]] [58 :let "t" [59 :call "vs.analyzer/ty-entry-term" [60 :var "e"]] [61 :let "k" [62 :if [63 :any "no-axiom nil?"] [64 :const nil] [65 :if [66 :any "no-axiom nil?"] [67 :const nil] [68 :call "vs.analyzer/ty-const-ret" [69 :var "t"] [70 :any "no-axiom count"]]]] [71 :if [72 :any "no-axiom nil?"] [73 :call "vs.analyzer/ty-unify!" [74 :var "r"] [75 :call "vs.analyzer/ty-any" [76 :op "vector" ["any" "any"] [77 :const :other] [78 :var "nm"]]]] [79 :if [80 :any "no-axiom some?"] [81 :call "vs.analyzer/ty-unify!" [82 :var "r"] [83 :var "k"]] [84 :let "inst" [85 :call "vs.analyzer/ty-inst" [86 :var "t"]] [87 :let "lu__retf135481582_0" [88 :if [89 :any "no-axiom nil?"] [90 :call "vs.analyzer/ty-unify!" [91 :var "r"] [92 :any "dom nth"]] [93 :let "_'1" [94 :call "vs.analyzer/ty-unify!" [95 :var "r"] [96 :call "vs.analyzer/ty-apply-fn!" [97 :any "dom nth"] [98 :var "args"] [99 :var "nm"]]] [100 :if [101 :any "no-axiom every?"] [102 :call "vs.analyzer/ty-ground-call!" [103 :var "inst"]] [104 :const nil]]]] [105 :let "_'2" [106 :any "no-axiom vs.core/rt-drop-own"] [107 :var "lu__retf135481582_0"]]]]]]]] [108 :call "vs.analyzer/ty-unify!" [109 :var "r"] [110 :call "vs.analyzer/ty-any" [111 :op "vector" ["any" "any"] [112 :const :other] [113 :var "nm"]]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

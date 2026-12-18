@@ -2,15 +2,27 @@ vs-record 1
 name vs.reader/vs-octal-char?
 source src/vs/reader.vs
 span sha256:7d442486eb83627e9dd286ecdc10e4b81685c7208578187c7cf2e2d91cbac57f 118
-module fn fn.wasm sha256:bddfa924790057c574d613fdda8eb509025b0b9d8cb14c5a7cc291763c5f1584 835 kind=1
+module fn fn.wasm sha256:4a03ce989d2e15c8b835719f6738a2951fbdc8c73b6c793bc53924c0bcfd89ec 870 kind=1
+module meta meta.wasm sha256:5ede84b0538db71e44c3d29ddfd52f6a622a3c2b96860536e6ff5ecaf16329d0 667 kind=0
 leaf fn 0 "vs.reader/cursor-peek-byte"
-leaf fn 1 "values-equal"
-leaf fn 2 "greater-or-equal"
-leaf fn 3 "less-or-equal"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "vs.core/num-ge"
+leaf fn 3 "vs.core/num-le"
+leaf meta 0 "vs.reader/vs-octal-char?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-octal-char?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01reader"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.reader/vs-octal-digit?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/vs-octal-char?" ["reader"] [1 :let "and__0" [2 :any "no-axiom ="] [3 :if [4 :var "and__0"] [5 :call "vs.reader/vs-octal-digit?" [6 :call "vs.reader/cursor-peek-byte" [7 :var "reader"] [8 :const 1]]] [9 :var "and__0"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

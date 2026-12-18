@@ -1,15 +1,27 @@
 vs-record 1
 name vs.analyzer/mx-args1
 source src/vs/analyzer.vs
-span sha256:f84a5407a4725b723e9b407fb1214a6e8da4b164ad663012b7991c4ae7771bca 49
+span sha256:0efdba326723cc874967144016bdaab69f41b9d2e04e57626568c0bf18e8217b 61
 module fn fn.wasm sha256:cb30e77312d6ca6c6f5cfd820b35b1e0a02478d89d2946c2b2d24087b2e7be7b 429 kind=1
+module meta meta.wasm sha256:c6943973d41a59fc63bd819569004195118046f052c6a2277b9ed517fa3dcbdd 654 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer/reader-accum-push"
 leaf fn 2 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/mx-args1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mx-args1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-1
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/mx-args1" ["x"] [1 :call "vs.analyzer/make-list" [2 :call "vs.analyzer/accumulator-1" [3 :var "x"]]]]
-cost none :callee 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

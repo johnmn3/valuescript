@@ -2,25 +2,41 @@ vs-record 1
 name vs.macros/defmethod-core
 source src/vs/macros.vs
 span sha256:dfa5932fcb0b7312041777174f78da139cd33792ba261a0b58c7b0b329f0e6e7 152
-module fn fn.wasm sha256:bbae5ce87e32522204726a8cb71b88110e0831f2821c38d70be4b372ac4997e8 1686 kind=1
+module fn fn.wasm sha256:b95cae20f6f25a52e9fb5c1a3ca56ab374b9f33ca4c468c4e2d9c61ce13065eb 3175 kind=1
+module meta meta.wasm sha256:ca5e8244f804065517baedbc704ec473a62a8e04c3e8a1ff392e7b10f5e722c3 703 kind=0
 leaf fn 0 "defmethod-add"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "fn"
 leaf fn 3 "vs.kernel-collections/reader_accum_new"
 leaf fn 4 "vs.kernel-collections/reader_accum_push"
 leaf fn 5 "vs.form-runtime/formCount"
-leaf fn 6 "vs.macros/-fnth"
-leaf fn 7 "vs.form-runtime/isVector"
-leaf fn 8 "vs.form-runtime/isList"
-leaf fn 9 "vs.form-runtime/makeList"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.macros/-fnth"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.form-runtime/isVector"
+leaf fn 10 "vs.form-runtime/isList"
+leaf fn 11 "vs.form-runtime/makeList"
+leaf meta 0 "vs.macros/defmethod-core"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01defmethod-core"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01name"
+leaf meta 10 "\x01dispatch-val"
+leaf meta 11 "\x01rest"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-into
 inline vs.macros/-acc1
 inline vs.macros/-list4
 inline vs.macros/-make-list
 inline vs.macros/-sym
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/defmethod-core" ["name" "dispatch-val" "rest"] [1 :call "vs.macros/-list4" [2 :call "vs.macros/-sym" [3 :const :other]] [4 :var "name"] [5 :var "dispatch-val"] [6 :call "vs.macros/-make-list" [7 :call "vs.macros/-acc-into" [8 :call "vs.macros/-acc1" [9 :call "vs.macros/-sym" [10 :const :other]]] [11 :var "rest"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

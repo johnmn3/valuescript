@@ -1,17 +1,31 @@
 vs-record 1
 name vs.core/prog-h-ea-wake1
 source src/vs/core.vs
-span sha256:86d2e55d58a95bd62a01c542a2e51f0ceaaca7bea837ce527b695ea1d1d692c1 184
-module fn fn.wasm sha256:55083357fd5cf84c5cee0d943d3c1e2577919e873d639fa5ab8dd3f02cc15c0b 674 kind=1
+span sha256:8f4351a096a829a370dc5d552397fa3fe346c51e8195e2f58dd3333f4f8e1d43 200
+module fn fn.wasm sha256:6467017fb1b82c91a008971eff3f64e127043d1f68bf7358b9990bd9e11a3b23 772 kind=1
+module meta meta.wasm sha256:8fa7fc1b37a99cf937ced4c753d9b34de47ee416effe6a89ea50b6f154e9da1a 660 kind=0
 leaf fn 0 "pc"
 leaf fn 1 "vs.core/rt-atom-meta-get"
 leaf fn 2 "vs.core/prog-h-ea-take!"
-leaf fn 3 "vs.core/prog-h-ea-skipped+!"
-leaf fn 4 "vs.core/prog-h-ea-relin!"
-leaf fn 5 "vs.core/rt-nil"
+leaf fn 3 "vs.core/num-gt"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "vs.core/prog-h-ea-skipped+!"
+leaf fn 6 "vs.core/prog-h-ea-relin!"
+leaf fn 7 "vs.core/rt-nil"
+leaf meta 0 "vs.core/prog-h-ea-wake1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-ea-wake1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01h"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-nil"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-ea-wake1" ["h"] [1 :let "p" [2 :any "no-axiom vs.core/prog-h-ea-take!"] [3 :let "_" [4 :if [5 :any "no-axiom >"] [6 :any "no-axiom vs.core/prog-h-ea-skipped+!"] [7 :const nil]] [8 :let "_'1" [9 :if [10 :any "no-axiom >"] [11 :any "no-axiom vs.core/prog-h-ea-relin!"] [12 :const nil]] [13 :any "no-axiom vs.core/rt-nil"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

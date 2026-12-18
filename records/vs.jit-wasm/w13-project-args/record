@@ -2,7 +2,8 @@ vs-record 1
 name vs.jit-wasm/w13-project-args
 source src/vs/jit_wasm.vs
 span sha256:5cd3c17ed7684fec2d7c0b77c74c8379ed0a98f94509cb2b8ef84e7bd9cd2669 264
-module fn fn.wasm sha256:c98ed0ef7367f78b8f3a9cf4bb5b1a3dda02d74114548cf8290f173c0692fbc4 2343 kind=1
+module fn fn.wasm sha256:279009e787b318846c9931b9d5f3b1aa0ff47239c90f1504ed5546ea87d57dd9 4889 kind=1
+module meta meta.wasm sha256:3b0b07764cac8c6da20cf49ccaae3ffb1191cda008382fc50190b144fc0ed6a2 673 kind=0
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -11,17 +12,31 @@ leaf fn 4 "lookup-value"
 leaf fn 5 "vs.jit-wasm/-ACC-VEC-TK"
 leaf fn 6 "vs.jit-wasm/frame-create"
 leaf fn 7 "vs.jit-wasm/-ACCB-TK"
-leaf fn 8 "vs.jit-wasm/w13-project"
-leaf fn 9 "values-equal"
-leaf fn 10 "vs.jit-wasm/-acc-append"
-leaf fn 11 "conj"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.jit-wasm/w13-project"
+leaf fn 10 "vs.core/num-equals"
+leaf fn 11 "vs.jit-wasm/-acc-append"
+leaf fn 12 "vs.core/num-inc"
+leaf fn 13 "conj"
+leaf fn 14 "vs.core/num-lt"
+leaf meta 0 "vs.jit-wasm/w13-project-args"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w13-project-args"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/-vempty
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 type 1 [:all [t0 t1 t2] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-create"]] t2]] [:fn [[[:or :nil t0]] [:or :nil t1]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w13-project-args" ["node"] [1 :let "k" [2 :call "vs.jit-wasm/ir-call-argc" [3 :var "node"]] [4 :loop [["i" [5 :const 0]] ["acc" [6 :call "vs.jit-wasm/-vempty"]]] [7 :if [8 :any "no-axiom <"] [9 :recur [10 :any "no-axiom inc"] [11 :call "vs.jit-wasm/-vconj" [12 :var "acc"] [13 :call "vs.jit-wasm/w13-project" [14 :call "vs.jit-wasm/call-arg" [15 :var "node"] [16 :var "i"]]]]] [17 :var "acc"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,29 +2,50 @@ vs-record 1
 name vs.wasm.encode/ctx-info
 source src/vs/wasm/encode.vs
 span sha256:f7e3bac15adfa23153ccbbe218c0903912bbc2a97951d92e2dc051420c286e9a 525
-module fn fn.wasm sha256:d4488359abe0781b2ce21d27d84ee66c29cba2eb91244608b43f85a459054510 1857 kind=1
+module fn fn.wasm sha256:7e21e1f4eb9ca809758665a480a265708e9e1e284918dd6814ed8d4d96a3df33 2897 kind=1
+module meta meta.wasm sha256:7c1b87442bad32afe88abf3cb350d808d105c3398656fcedb2a2a711cab37bc2 845 kind=0
 leaf fn 0 "\x02:fimp"
 leaf fn 1 "vs.wasm.encode/items-of"
 leaf fn 2 "\x02:mimp"
 leaf fn 3 "\x02:defn"
-leaf fn 4 "count"
-leaf fn 5 "nth"
-leaf fn 6 "vs.compiler-utils/form-count"
-leaf fn 7 "vs.form-runtime/formNth"
-leaf fn 8 "vs.core/rt-kwblk?"
-leaf fn 9 "vs.core/rt-kw-text"
-leaf fn 10 "\x02:as"
-leaf fn 11 "values-equal"
-leaf fn 12 "conj"
-leaf fn 13 "vs.core/rt-supersede"
-leaf fn 14 "identity"
-leaf fn 15 "vs.core/rt-vec-lit"
+leaf fn 4 "vs.core/rt-count-raw"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "nth"
+leaf fn 8 "vs.form-runtime/formCount"
+leaf fn 9 "vs.form-runtime/formNth"
+leaf fn 10 "vs.core/rt-kwblk?"
+leaf fn 11 "vs.core/rt-kw-text"
+leaf fn 12 "\x02:as"
+leaf fn 13 "vs.core/num-equals"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "vs.core/num-ge"
+leaf fn 16 "vs.core/num-inc"
+leaf fn 17 "conj"
+leaf fn 18 "vs.core/rt-supersede"
+leaf fn 19 "identity"
+leaf fn 20 "vs.core/rt-vec-lit"
+leaf meta 0 "vs.wasm.encode/ctx-info"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ctx-info"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "context module form ctx's index: [fimps mimp defns isyms dsyms fnames] (core vectors)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ctx"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/conj-all
 inline vs.wasm.encode/fnth
 inline vs.wasm.encode/import-sym
 type 1 [:all [t0] [] [:fn [[t0] [:tuple [:vec [:any [:no-summary "vs.form-runtime/formNth"]]] [:any [:no-summary "vs.form-runtime/formNth"]] [:vec [:any [:no-summary "vs.form-runtime/formNth"]]] [:vec [:any [:no-summary "vs.form-runtime/formNth"]]] [:vec [:any [:no-summary "vs.form-runtime/formNth"]]] [:vec [:any [:no-summary "vs.form-runtime/formNth"]]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/ctx-info" ["ctx"] [1 :let "fimps" [2 :call "vs.wasm.encode/items-of" [3 :var "ctx"] [4 :const :kw]] [5 :let "mv" [6 :call "vs.wasm.encode/items-of" [7 :var "ctx"] [8 :const :kw]] [9 :let "defns" [10 :call "vs.wasm.encode/items-of" [11 :var "ctx"] [12 :const :kw]] [13 :let "isyms" [14 :loop [["i" [15 :const 0]] ["v" [16 :op "vector" []]]] [17 :if [18 :any "no-axiom <"] [19 :recur [20 :any "no-axiom inc"] [21 :op "conj" ["any" "any"] [22 :var "v"] [23 :call "vs.wasm.encode/import-sym" [24 :any "dom nth"]]]] [25 :var "v"]]] [26 :let "dsyms" [27 :loop [["i'1" [28 :const 0]] ["v'1" [29 :op "vector" []]]] [30 :if [31 :any "no-axiom <"] [32 :recur [33 :any "no-axiom inc"] [34 :op "conj" ["any" "any"] [35 :var "v'1"] [36 :call "vs.wasm.encode/fnth" [37 :any "dom nth"] [38 :const 1]]]] [39 :var "v'1"]]] [40 :any "vector-items"]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

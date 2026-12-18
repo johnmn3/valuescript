@@ -2,11 +2,24 @@ vs-record 1
 name vs.ir/eve-coll-type?
 source src/vs/ir.vs
 span sha256:27d96c6d65fb23c60a6ee3798d509f18dbfeeb2971269a6447b387902ea186e7 70
-module fn fn.wasm sha256:692ed1c2f5b15d74b9297ef0a2f1878f727ec8f187d9f76615b15cff97b9c9eb 653 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:71d5dc67a8c9fde4dc32b194843fc9fe1b1f8ba7973376e959ba25482258187e 1824 kind=1
+module meta meta.wasm sha256:e9e401fa97ad27f456adc422054b35f52ea5efa13e04c425f97571829bf69edb 654 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-equals"
+leaf meta 0 "vs.ir/eve-coll-type?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.ir"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eve-coll-type?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.ir/eve-coll-type?" ["t"] [1 :let "or__0" [2 :any "no-axiom ="] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom ="] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :let "or__2" [12 :any "no-axiom ="] [13 :if [14 :var "or__2"] [15 :var "or__2"] [16 :any "no-axiom ="]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

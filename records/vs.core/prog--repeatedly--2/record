@@ -2,19 +2,34 @@ vs-record 1
 name vs.core/prog--repeatedly--2
 source src/vs/core.vs
 span sha256:af14e3a20fadff4ed47a0258a68280702002edd9c43e0cbf64c8c1089fbb130a 89
-module fn fn.wasm sha256:c2434a79b28412bf50fdbaf89f7c79f45c161a9f2cb9bf76cb1a1a81194dc3be 1240 kind=1
+module fn fn.wasm sha256:1e78214bc2da858419163a0a4ca0096df4830ab9ca27815247e7a09b31514e49 1265 kind=1
+module meta meta.wasm sha256:462d406cf8fa4cecfd526620361636f7700e06975e60aceef611ec464a0ec864 680 kind=0
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/num-float?"
 leaf fn 2 "vs.core/num-int?"
 leaf fn 3 "vs.core/num-double"
-leaf fn 4 "vs.core/rt-floor-div"
-leaf fn 5 "vs.core/rt-idx"
-leaf fn 6 "vs.core/prog--repeatedly--1"
-leaf fn 7 "vs.core/prog-h-lztk"
+leaf fn 4 "vs.core/num-gt"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "vs.core/rt-floor-div"
+leaf fn 7 "vs.core/rt-idx"
+leaf fn 8 "vs.core/prog--repeatedly--1"
+leaf fn 9 "vs.core/prog-h-lztk"
+leaf meta 0 "vs.core/prog--repeatedly--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--repeatedly--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "\x01f"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-lzcount
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/frame-create"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--repeatedly--2" ["n" "f"] [1 :any "no-axiom vs.core/prog-h-lztk"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

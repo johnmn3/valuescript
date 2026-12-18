@@ -1,10 +1,8 @@
-+
--
-<
->
+clojure.core/merge
 form-count
 form-nth
 js-nth
+list
 nil?
 reader-symbol?
 str
@@ -18,6 +16,14 @@ vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push
 vs.analyzer/sbv-loop-plan
 vs.analyzer/sbv-tail
+vs.core/num-add
+vs.core/num-gt
+vs.core/num-lt
+vs.core/num-sub
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/or-core
 vs.reader-host/sym

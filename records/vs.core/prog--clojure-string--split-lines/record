@@ -1,16 +1,28 @@
 vs-record 1
 name vs.core/prog--clojure-string--split-lines
 source src/vs/core.vs
-span sha256:04053e1666225cabd3060ef911dd7e2454ea41dba05c72497becc069d18d960e 148
+span sha256:232b955d81b471ad2c648a4de13a15029a1047df1bbd3ca156559f0808ceffad 156
 module fn fn.wasm sha256:c200569bb6cbffc8dc6cbeef86d6a7efca5ec8ae247f6a6d905b1fdf54fe733f 639 kind=1
+module meta meta.wasm sha256:030cc4f1ea22b193e5be6583a005d64ed48bef844c8d10ae059216db69ee5a82 696 kind=0
 leaf fn 0 "vs.core/deferred-text?"
 leaf fn 1 "vs.core/deferred-text-range"
 leaf fn 2 "vs.core/file-range?"
 leaf fn 3 "\x0a"
 leaf fn 4 "vs.core/rt-cs-split"
+leaf meta 0 "vs.core/prog--clojure-string--split-lines"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--clojure-string--split-lines"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-get"]]] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--clojure-string--split-lines" ["s"] [1 :if [2 :any "no-axiom vs.core/deferred-text?"] [3 :any "no-axiom vs.core/deferred-text-range"] [4 :if [5 :any "no-axiom vs.core/file-range?"] [6 :var "s"] [7 :any "no-axiom vs.core/rt-cs-split"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

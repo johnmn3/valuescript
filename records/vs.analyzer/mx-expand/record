@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/mx-expand
 source src/vs/analyzer.vs
-span sha256:8633fb699e0f7d507487e5d109d81bc121e1b9ec6af3bc9f7e7877f10f6f4b19 1310
-module fn fn.wasm sha256:dcfd94adc7485da24bf3543a62ceb6dca8cb34b8b702ff6d6fd9f09766a1efc6 3290 kind=1
+span sha256:923ad44b06f2723b87bfd2fc2900a55eddb8184fa62cd799d8358552673ae216 1322
+module fn fn.wasm sha256:3a483b391574fd538a98e75631f3da0b4ae7a040e3f04632a33e39b26e6d9c75 3419 kind=1
+module meta meta.wasm sha256:ba0a809fd6d184556449480c26563bf2c7e682b5e29b5e53b09a3de8f0328c12 701 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/mx-macro-ref-for-head"
 leaf fn 2 "vs.analyzer/rt-macro-edge"
@@ -13,25 +14,41 @@ leaf fn 6 "vs.analyzer/mx-table"
 leaf fn 7 "lookup-value"
 leaf fn 8 "deref"
 leaf fn 9 "form-count"
-leaf fn 10 "values-equal"
-leaf fn 11 "identity"
-leaf fn 12 "macroexpand: the macro "
-leaf fn 13 " is not loaded \xe2\x80\x94 a user macro expands only through its own fn,"
-leaf fn 14 " loaded into the running compiler (THE SESSION; the CLI's session compile); this compile"
-leaf fn 15 " loaded none"
-leaf fn 16 "str"
-leaf fn 17 "vs.reader/reader-error!"
-leaf fn 18 "number?"
-leaf fn 19 "vs.analyzer/mx-arity-ok?"
-leaf fn 20 "Wrong number of args ("
-leaf fn 21 ") passed to: "
-leaf fn 22 "vs.analyzer/mx-env-map"
-leaf fn 23 "vs.analyzer/mx-call-loaded"
+leaf fn 10 "vs.core/num-sub"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "identity"
+leaf fn 14 "macroexpand: the macro "
+leaf fn 15 " is not loaded \xe2\x80\x94 a user macro expands only through its own fn,"
+leaf fn 16 " loaded into the running compiler (THE SESSION; the CLI's session compile); this compile"
+leaf fn 17 " loaded none"
+leaf fn 18 "str"
+leaf fn 19 "vs.reader/reader-error!"
+leaf fn 20 "number?"
+leaf fn 21 "vs.analyzer/mx-arity-ok?"
+leaf fn 22 "Wrong number of args ("
+leaf fn 23 ") passed to: "
+leaf fn 24 "vs.analyzer/mx-env-map"
+leaf fn 25 "vs.analyzer/mx-call-loaded"
+leaf meta 0 "vs.analyzer/mx-expand"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mx-expand"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01um"
+leaf meta 10 "\x01form"
+leaf meta 11 "\x01scope"
+leaf meta 12 "\x01ns"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/mx-lookup
 inline vs.analyzer/vs-compile-error!
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:any [:no-summary "form-nth"]] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.reader/reader-error!"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/mx-expand" ["um" "form" "scope" "ns"] [1 :let "ref" [2 :call "vs.analyzer/mx-macro-ref-for-head" [3 :any "no-axiom form-nth"] [4 :var "ns"]] [5 :let "q" [6 :if [7 :any "no-axiom nil?"] [8 :const nil] [9 :any "no-axiom form-nth"]] [10 :let "_e" [11 :if [12 :any "no-axiom nil?"] [13 :const nil] [14 :call "vs.analyzer/rt-macro-edge" [15 :var "q"]]] [16 :let "f" [17 :if [18 :call "vs.analyzer/sq-has?" [19 :var "form"]] [20 :call "vs.analyzer/sq-normalize" [21 :var "form"] [22 :var "ns"]] [23 :var "form"]] [24 :let "lf" [25 :if [26 :any "no-axiom nil?"] [27 :const nil] [28 :call "vs.analyzer/mx-var-fn" [29 :var "q"]]] [30 :let "ar" [31 :if [32 :any "no-axiom nil?"] [33 :const nil] [34 :call "vs.analyzer/mx-lookup" [35 :var "q"]]] [36 :let "n" [37 :any "no-axiom -"] [38 :if [39 :any "no-axiom nil?"] [40 :call "vs.analyzer/vs-compile-error!" [41 :any "no-axiom str"]] [42 :if [43 :let "and__0" [44 :any "no-axiom not"] [45 :if [46 :var "and__0"] [47 :let "and__1" [48 :any "no-axiom not"] [49 :if [50 :var "and__1"] [51 :any "no-axiom not"] [52 :var "and__1"]]] [53 :var "and__0"]]] [54 :call "vs.analyzer/vs-compile-error!" [55 :any "no-axiom str"]] [56 :call "vs.analyzer/mx-call-loaded" [57 :var "lf"] [58 :var "f"] [59 :call "vs.analyzer/mx-env-map" [60 :var "scope"]]]]]]]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

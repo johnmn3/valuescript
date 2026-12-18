@@ -2,24 +2,39 @@ vs-record 1
 name vs.analyzer/caps-csv-add!
 source src/vs/analyzer.vs
 span sha256:fa10c080f56891c33557f463ae176908d7bc8fcd37947b4bf22f4d01102b625f 427
-module fn fn.wasm sha256:4735f9c005b28b186e2aa880ddd8d0b72c4344f286f4ba0e4f27c27e1a1fb458 1959 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "subs"
-leaf fn 2 "conj"
-leaf fn 3 ","
-leaf fn 4 "vs.analyzer/eo-capv"
-leaf fn 5 "lookup-value"
-leaf fn 6 "deref"
-leaf fn 7 "count"
-leaf fn 8 "nth"
-leaf fn 9 ""
-leaf fn 10 "vs.core/rt-vec-lit"
-leaf fn 11 "reset!"
+module fn fn.wasm sha256:01e43ef67702034262968c6f99ca600c4a8f56eccbb7b9004dfe8e9f85e28f8c 2315 kind=1
+module meta meta.wasm sha256:8593b072a5efc7c6d9a5cb971689b483bb71de23f093ef090864006931ff3814 681 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "vs.core/rt-text-subs3"
+leaf fn 3 "conj"
+leaf fn 4 ","
+leaf fn 5 "vs.analyzer/eo-capv"
+leaf fn 6 "lookup-value"
+leaf fn 7 "deref"
+leaf fn 8 "vs.core/rt-count-raw"
+leaf fn 9 "vs.core/char-count"
+leaf fn 10 "nth"
+leaf fn 11 ""
+leaf fn 12 "vs.core/rt-vec-lit"
+leaf fn 13 "reset!"
+leaf meta 0 "vs.analyzer/caps-csv-add!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01caps-csv-add!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01csv"
+leaf meta 10 "\x01path"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/caps-has?
 inline vs.analyzer/eo-split
-type 1 [:all [t0 t1] [[:Join :nil [:list [:tuple :string t0]] t1] [:Join :nil t1 :nil]] [:fn [[[:or :nil :string] t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/caps-csv-add!" ["csv" "path"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :let "parts" [5 :call "vs.analyzer/eo-split" [6 :var "csv"] [7 :const :other]] [8 :let "_" [9 :any "dom reset!"] [10 :const nil]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2] [[:Join :nil [:list [:tuple [:any [:no-summary "vs.core/rt-text-subs3"]] t1]] t2] [:Join :nil t2 :nil]] [:fn [[[:or :nil t0] t1] :nil]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

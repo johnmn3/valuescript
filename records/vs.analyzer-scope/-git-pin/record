@@ -2,11 +2,25 @@ vs-record 1
 name vs.analyzer-scope/-git-pin
 source src/vs/analyzer_scope.vs
 span sha256:da86709c0a6e5ca95ede3e05748859efeac9785e94bc2c43d68df79f7fa3d5c0 105
-module fn fn.wasm sha256:e7cd99cfb68c9b3bf3786e89d4a63238b719f44fbedb729d328517d2499e16d1 853 kind=1
+module fn fn.wasm sha256:347ca6a3bf1f3fec17cc33bd5fabbd4f0340c608285da3cfba0adfa9fc2522a8 854 kind=1
+module meta meta.wasm sha256:c315d9b05159a925c9615d4217cadc746292e362e5a8a59627bd86564badeb20 699 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf meta 0 "vs.analyzer-scope/-git-pin"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-git-pin"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sha"
+leaf meta 10 "\x01tag"
+leaf meta 11 "\x01branch"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] :long]]]
-typed 0 any,any,any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/-git-pin" ["sha" "tag" "branch"] [1 :any "no-axiom +"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

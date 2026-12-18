@@ -1,18 +1,30 @@
 vs-record 1
 name vs.core/prog--thread-provider--1
 source src/vs/core.vs
-span sha256:29ecffb0e2045e9d71906b3744cd026781bc968f862b30650e3ab2314fc145c2 85
+span sha256:26f293c50787a83860fb31e088f139640853e9b665aa9c8361bcb968b1900ced 93
 module fn fn.wasm sha256:a3fa43c1c3745c50414150d4fa4dd7ad535bc40fd8c67cfafe4286fe70b5d0d4 572 kind=1
+module meta meta.wasm sha256:43bcac80c57daa13b3c102de991661620e657915ea25c8df81328c20d1bf1594 678 kind=0
 leaf fn 0 " vs-thread-providers"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
 leaf fn 3 "vs.core/rt-map0"
 leaf fn 4 "vs.core/rt-nil"
 leaf fn 5 "vs.core/-c2-get3"
+leaf meta 0 "vs.core/prog--thread-provider--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--thread-provider--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01k"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-thread-providers
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-struct-shape"]]] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--thread-provider--1" ["k"] [1 :any "no-axiom vs.core/-c2-get3"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

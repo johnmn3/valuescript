@@ -1,26 +1,40 @@
 vs-record 1
 name vs.core/prog-h-hof-xfb4
 source src/vs/core.vs
-span sha256:36f5cf2ffb8a3582fa24a1396e1f345de803e8bc81a363bc6dc09258e5bd9aff 1262
-module fn fn.wasm sha256:bc0005e700961e387ac847edfcbda2b22dde6567a733caede73d116260549e3e 2732 kind=1
-leaf fn 0 "vs.core/rt-seqat"
-leaf fn 1 "less-than"
-leaf fn 2 "vs.core/rt-acc-set"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.core/prog-h-hof-xfstep"
-leaf fn 5 "vs.core/rt-nil?"
-leaf fn 6 "vs.core/rt-map0"
-leaf fn 7 "vs.core/rt-map-has?"
-leaf fn 8 "vs.core/rt-map-assoc"
-leaf fn 9 "vs.core/rt-call2"
-leaf fn 10 "vs.core/rt-lng-bits"
-leaf fn 11 "vs.core/num-double"
+span sha256:df2d774f592fd5b24f4f7980d48beaa897bd6a2a39ba324920c375a229fab95f 1390
+module fn fn.wasm sha256:1606d29d936bb4554b8b8ef2b44e09851aba7e7a711087cb0d23b7e34239eb86 3529 kind=1
+module meta meta.wasm sha256:5ee52ab5937e0238419ee02b8b6d9f2cdafb38d910b720cacf8e53810be31e2d 698 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/rt-seqat"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.core/rt-acc-set"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.core/prog-h-hof-xfstep"
+leaf fn 6 "vs.core/rt-nil?"
+leaf fn 7 "vs.core/rt-map0"
+leaf fn 8 "vs.core/rt-map-has?"
+leaf fn 9 "vs.core/rt-map-assoc"
+leaf fn 10 "vs.core/num-mul"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "vs.core/rt-call2"
+leaf meta 0 "vs.core/prog-h-hof-xfb4"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-hof-xfb4"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01r"
+leaf meta 10 "\x01i"
+leaf meta 11 "\x01acc"
+leaf meta 12 "\x01x"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-hof-bump
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] :long [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-nil"]]] [:any [:no-summary "vs.core/rt-hof-at"]]]]
-typed 0 any,long,any,any>any fn$t0
-typed 1 any,double,any,any>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-hof-xfb4" ["r" "i" "acc" "x"] [1 :let "b" [2 :any "no-axiom *"] [3 :let "kd" [4 :any "no-axiom vs.core/rt-seqat"] [5 :let "a" [6 :any "no-axiom vs.core/rt-seqat"] [7 :if [8 :any "no-axiom <"] [9 :let "seen?" [10 :any "no-axiom <"] [11 :let "prev" [12 :any "no-axiom vs.core/rt-seqat"] [13 :let "_" [14 :any "no-axiom vs.core/rt-acc-set"] [15 :let "_'1" [16 :any "no-axiom vs.core/rt-acc-set"] [17 :if [18 :if [19 :var "seen?"] [20 :any "no-axiom ="] [21 :const :false]] [22 :var "acc"] [23 :any "no-axiom vs.core/prog-h-hof-xfstep"]]]]]] [24 :if [25 :any "no-axiom <"] [26 :let "seen0" [27 :any "no-axiom vs.core/rt-seqat"] [28 :let "seen" [29 :if [30 :any "no-axiom vs.core/rt-nil?"] [31 :any "no-axiom vs.core/rt-map0"] [32 :var "seen0"]] [33 :if [34 :any "no-axiom vs.core/rt-map-has?"] [35 :var "acc"] [36 :let "_'2" [37 :any "no-axiom vs.core/rt-acc-set"] [38 :any "no-axiom vs.core/prog-h-hof-xfstep"]]]]] [39 :let "lo" [40 :any "no-axiom vs.core/rt-seqat"] [41 :let "hi" [42 :any "no-axiom vs.core/rt-seqat"] [43 :let "y" [44 :any "no-axiom vs.core/rt-call2"] [45 :let "_'3" [46 :any "no-axiom vs.core/prog-h-hof-bump"] [47 :if [48 :any "no-axiom vs.core/rt-nil?"] [49 :var "acc"] [50 :any "no-axiom vs.core/prog-h-hof-xfstep"]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

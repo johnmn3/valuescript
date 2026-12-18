@@ -2,45 +2,59 @@ vs-record 1
 name vs.analyzer/ty-pred-of
 source src/vs/analyzer.vs
 span sha256:4ff5eb21a7f246ce92ac1a789837f66ce929eece271ca459de661df9c8ea2600 1924
-module fn fn.wasm sha256:d7cbd5c48a3cc6499a978de9bfebe93b29d45a84a338dc2f6b5a121ce76c20db 10562 kind=1
+module fn fn.wasm sha256:96154ae67f6e8835f40850fda72e52a1fa3a17d2c9d00697b3d979b47bf9b9c2 12169 kind=1
+module meta meta.wasm sha256:32fe538c1dd426097620af7962a22b3816d9a20279e7b320837d7f06842357fa 660 kind=0
 leaf fn 0 "vector?"
-leaf fn 1 "count"
-leaf fn 2 "nth"
-leaf fn 3 ":Num"
-leaf fn 4 "values-equal"
-leaf fn 5 ":Counted"
-leaf fn 6 "vs.analyzer/ty-term-of"
-leaf fn 7 "$bad"
-leaf fn 8 "vs.core/rt-vec-lit"
-leaf fn 9 ":Seqable"
-leaf fn 10 ":Reducible"
-leaf fn 11 "conj"
-leaf fn 12 "vs.core/rt-supersede"
-leaf fn 13 "into"
-leaf fn 14 ":Associative"
-leaf fn 15 ":Join"
-leaf fn 16 ":Conj"
-leaf fn 17 ":Arith"
-leaf fn 18 "vs.analyzer/ty-ops"
-leaf fn 19 "lookup-value"
-leaf fn 20 ":Get"
-leaf fn 21 ":Dissoc"
-leaf fn 22 ":key"
-leaf fn 23 "string?"
-leaf fn 24 "subs"
-leaf fn 25 ":"
-leaf fn 26 ":Assoc"
-leaf fn 27 ":Call"
-leaf fn 28 "$str"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "nth"
+leaf fn 4 ":Num"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 ":Counted"
+leaf fn 7 "vs.analyzer/ty-term-of"
+leaf fn 8 "$bad"
+leaf fn 9 "vs.core/rt-vec-lit"
+leaf fn 10 ":Seqable"
+leaf fn 11 ":Reducible"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "conj"
+leaf fn 14 "vs.core/rt-supersede"
+leaf fn 15 "into"
+leaf fn 16 ":Associative"
+leaf fn 17 ":Join"
+leaf fn 18 ":Conj"
+leaf fn 19 ":Arith"
+leaf fn 20 "vs.analyzer/ty-ops"
+leaf fn 21 "lookup-value"
+leaf fn 22 ":Get"
+leaf fn 23 ":Dissoc"
+leaf fn 24 ":key"
+leaf fn 25 "string?"
+leaf fn 26 "vs.core/rt-text-subs3"
+leaf fn 27 ":"
+leaf fn 28 ":Assoc"
+leaf fn 29 ":Call"
+leaf fn 30 "$str"
+leaf meta 0 "vs.analyzer/ty-pred-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-pred-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01raw"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-bad
 inline vs.analyzer/ty-bad?
 inline vs.analyzer/ty-drop
 inline vs.analyzer/ty-in?
 inline vs.analyzer/ty-key-of
 inline vs.analyzer/ty-terms-of
-type 1 [:fn [[:string] [:any :loop-widen]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-pred-of" ["raw"] [1 :if [2 :any "no-axiom vector?"] [3 :if [4 :any "no-axiom <"] [5 :let "h" [6 :any "dom nth"] [7 :let "n" [8 :any "no-axiom count"] [9 :if [10 :let "or__0" [11 :any "no-axiom ="] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :any "no-axiom ="]]] [16 :if [17 :any "no-axiom ="] [18 :let "t" [19 :call "vs.analyzer/ty-term-of" [20 :any "dom nth"]] [21 :if [22 :call "vs.analyzer/ty-bad?" [23 :var "t"]] [24 :call "vs.analyzer/ty-bad"] [25 :op "vector" ["any" "any"] [26 :var "h"] [27 :var "t"]]]] [28 :call "vs.analyzer/ty-bad"]] [29 :if [30 :let "or__0'1" [31 :any "no-axiom ="] [32 :if [33 :var "or__0'1"] [34 :var "or__0'1"] [35 :any "no-axiom ="]]] [36 :if [37 :any "no-axiom ="] [38 :let "ts" [39 :call "vs.analyzer/ty-terms-of" [40 :call "vs.analyzer/ty-drop" [41 :var "raw"] [42 :const 1]]] [43 :if [44 :call "vs.analyzer/ty-bad?" [45 :var "ts"]] [46 :call "vs.analyzer/ty-bad"] [47 :any "no-axiom into"]]] [48 :call "vs.analyzer/ty-bad"]] [49 :if [50 :let "or__0'2" [51 :any "no-axiom ="] [52 :if [53 :var "or__0'2"] [54 :var "or__0'2"] [55 :let "or__1" [56 :any "no-axiom ="] [57 :if [58 :var "or__1"] [59 :var "or__1"] [60 :any "no-axiom ="]]]]] [61 :if [62 :any "no-axiom ="] [63 :let "ts'1" [64 :call "vs.analyzer/ty-terms-of" [65 :call "vs.analyzer/ty-drop" [66 :var "raw"] [67 :const 1]]] [68 :if [69 :call "vs.analyzer/ty-bad?" [70 :var "ts'1"]] [71 :call "vs.analyzer/ty-bad"] [72 :any "no-axiom into"]]] [73 :call "vs.analyzer/ty-bad"]] [74 :if [75 :any "no-axiom ="] [76 :if [77 :any "no-axiom ="] [78 :if [79 :call "vs.analyzer/ty-in?" [80 :any "op var"] [81 :any "dom nth"]] [82 :let "ts'2" [83 :call "vs.analyzer/ty-terms-of" [84 :call "vs.analyzer/ty-drop" [85 :var "raw"] [86 :const 2]]] [87 :if [88 :call "vs.analyzer/ty-bad?" [89 :var "ts'2"]] [90 :call "vs.analyzer/ty-bad"] [91 :any "no-axiom into"]]] [92 :call "vs.analyzer/ty-bad"]] [93 :call "vs.analyzer/ty-bad"]] [94 :if [95 :let "or__0'3" [96 :any "no-axiom ="] [97 :if [98 :var "or__0'3"] [99 :var "or__0'3"] [100 :any "no-axiom ="]]] [101 :if [102 :any "no-axiom ="] [103 :let "a" [104 :call "vs.analyzer/ty-term-of" [105 :any "dom nth"]] [106 :let "k" [107 :call "vs.analyzer/ty-key-of" [108 :any "dom nth"]] [109 :let "b" [110 :call "vs.analyzer/ty-term-of" [111 :any "dom nth"]] [112 :if [113 :let "or__0'4" [114 :call "vs.analyzer/ty-bad?" [115 :var "a"]] [116 :if [117 :var "or__0'4"] [118 :var "or__0'4"] [119 :let "or__0'5" [120 :call "vs.analyzer/ty-bad?" [121 :var "k"]] [122 :if [123 :var "or__0'5"] [124 :var "or__0'5"] [125 :call "vs.analyzer/ty-bad?" [126 :var "b"]]]]]] [127 :call "vs.analyzer/ty-bad"] [128 :op "vector" ["any" "any" "any" "any"] [129 :var "h"] [130 :var "a"] [131 :var "k"] [132 :var "b"]]]]]] [133 :call "vs.analyzer/ty-bad"]] [134 :if [135 :any "no-axiom ="] [136 :if [137 :any "no-axiom ="] [138 :let "a'1" [139 :call "vs.analyzer/ty-term-of" [140 :any "dom nth"]] [141 :let "k'1" [142 :call "vs.analyzer/ty-key-of" [143 :any "dom nth"]] [144 :let "b'1" [145 :call "vs.analyzer/ty-term-of" [146 :any "dom nth"]] [147 :let "c" [148 :call "vs.analyzer/ty-term-of" [149 :any "dom nth"]] [150 :if [151 :let "or__0'6" [152 :call "vs.analyzer/ty-bad?" [153 :var "a'1"]] [154 :if [155 :var "or__0'6"] [156 :var "or__0'6"] [157 :let "or__0'7" [158 :call "vs.analyzer/ty-bad?" [159 :var "k'1"]] [160 :if [161 :var "or__0'7"] [162 :var "or__0'7"] [163 :let "or__0'8" [164 :call "vs.analyzer/ty-bad?" [165 :var "b'1"]] [166 :if [167 :var "or__0'8"] [168 :var "or__0'8"] [169 :call "vs.analyzer/ty-bad?" [170 :var "c"]]]]]]]] [171 :call "vs.analyzer/ty-bad"] [172 :op "vector" ["any" "any" "any" "any" "any"] [173 :var "h"] [174 :var "a'1"] [175 :var "k'1"] [176 :var "b'1"] [177 :var "c"]]]]]]] [178 :call "vs.analyzer/ty-bad"]] [179 :if [180 :any "no-axiom ="] [181 :if [182 :any "no-axiom ="] [183 :let "s" [184 :any "dom nth"] [185 :let "ps" [186 :any "dom nth"] [187 :let "r" [188 :call "vs.analyzer/ty-term-of" [189 :any "dom nth"]] [190 :if [191 :if [192 :any "no-axiom vector?"] [193 :any "no-axiom ="] [194 :const :false]] [195 :if [196 :any "no-axiom vector?"] [197 :let "ts'3" [198 :call "vs.analyzer/ty-terms-of" [199 :var "ps"]] [200 :if [201 :let "or__0'9" [202 :call "vs.analyzer/ty-bad?" [203 :var "ts'3"]] [204 :if [205 :var "or__0'9"] [206 :var "or__0'9"] [207 :call "vs.analyzer/ty-bad?" [208 :var "r"]]]] [209 :call "vs.analyzer/ty-bad"] [210 :any "vector-items"]]] [211 :call "vs.analyzer/ty-bad"]] [212 :call "vs.analyzer/ty-bad"]]]]] [213 :call "vs.analyzer/ty-bad"]] [214 :call "vs.analyzer/ty-bad"]]]]]]]]]] [215 :call "vs.analyzer/ty-bad"]] [216 :call "vs.analyzer/ty-bad"]]]
-cost none :any 2
+type 1 [:fn [[[:any [:no-instance :Seqable "[:tuple]"]]] [:vec [:any [:no-instance :Seqable "[:tuple]"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

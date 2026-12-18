@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-vfuture-read
 source src/vs/core.vs
-span sha256:18b37a3ecccc827dd98f8e8b0eda35d7cba5a28da49b8ec69ce39c11b6be438b 505
-module fn fn.wasm sha256:cd009e27ac8c4492f31acc21bb8e2c81424c051f82d14ff1b75788cf339703bc 1414 kind=1
+span sha256:6e683e7ed1e8b5eb06d5e8810fae94be43b6c860ccd607f0c37bda6c8c79ef81 529
+module fn fn.wasm sha256:350fbfc3bea3710700899c7a82c1b389d9dcd5d393c3f72148cf821553e184c1 2232 kind=1
+module meta meta.wasm sha256:73ec258a8af15e46beef29e81d7d938414d097364f70228fc188c9b12f22093b 669 kind=0
 leaf fn 0 "\x02:cell"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/-c2-get3"
@@ -11,23 +12,35 @@ leaf fn 4 "vs.core/-volatile?"
 leaf fn 5 "js/kr.runtime_deref"
 leaf fn 6 "vs.core/rt-atom-peek"
 leaf fn 7 "vs.core/rt-seqat"
-leaf fn 8 "values-equal"
-leaf fn 9 "java.util.concurrent.ExecutionException"
-leaf fn 10 "vs.core/prog-h-exc-tostring"
-leaf fn 11 "vs.core/prog-h-throwable"
-leaf fn 12 "\x02:cause"
-leaf fn 13 "vs.core/rt-passoc"
-leaf fn 14 "throw-error"
-leaf fn 15 "java.util.concurrent.CancellationException"
-leaf fn 16 "future was cancelled"
-leaf fn 17 "java.lang.IllegalStateException"
-leaf fn 18 "deref: the future is still pending"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "java.util.concurrent.ExecutionException"
+leaf fn 11 "vs.core/prog-h-exc-tostring"
+leaf fn 12 "vs.core/prog-h-throwable"
+leaf fn 13 "\x02:cause"
+leaf fn 14 "vs.core/rt-passoc"
+leaf fn 15 "throw-error"
+leaf fn 16 "java.util.concurrent.CancellationException"
+leaf fn 17 "future was cancelled"
+leaf fn 18 "java.lang.IllegalStateException"
+leaf fn 19 "deref: the future is still pending"
+leaf meta 0 "vs.core/prog-h-vfuture-read"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-vfuture-read"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01vf"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/-atom-or-volatile?
 inline vs.core/prog-h-future-execution-exception
 inline vs.core/prog-h-vfuture-cell
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-seqat"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-vfuture-read" ["vf"] [1 :let "s" [2 :let "c" [3 :any "no-axiom vs.core/prog-h-vfuture-cell"] [4 :if [5 :any "no-axiom vs.core/-atom-or-volatile?"] [6 :any "op call"] [7 :any "no-axiom vs.core/rt-atom-peek"]]] [8 :let "st" [9 :any "no-axiom vs.core/rt-seqat"] [10 :let "v" [11 :any "no-axiom vs.core/rt-seqat"] [12 :if [13 :any "no-axiom ="] [14 :var "v"] [15 :if [16 :any "no-axiom ="] [17 :any "op throw"] [18 :if [19 :any "no-axiom ="] [20 :any "op throw"] [21 :any "op throw"]]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

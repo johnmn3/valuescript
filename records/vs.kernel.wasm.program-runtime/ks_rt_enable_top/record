@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/ks_rt_enable_top
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:dcaf6fffcd567994d3f574d97c1073a5fbac537faa86495306ed32d152c70964 121
-module kbody k1.body sha256:f739a6961ae08aece04ed145d9e0580f373a05d132283c90796c099013c33030 9 mode=k1
+module kbody k1.body sha256:87fc73f2dde6ae38cb1b50cc7b950cbbec416f8b9e55069c6a8c5fbeabf95042 9 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "leg:runtime.ks-enable-top"
 layout kernel
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

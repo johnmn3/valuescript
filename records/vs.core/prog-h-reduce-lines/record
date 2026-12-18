@@ -1,28 +1,44 @@
 vs-record 1
 name vs.core/prog-h-reduce-lines
 source src/vs/core.vs
-span sha256:4df9d210f18f683e88016c2100ee0088e60ef38b0a86a68de757535199e9683d 467
-module fn fn.wasm sha256:b2ff25eacda880c147247818301263949d1da2abcb8c3817afd3aeb504b3fd32 2666 kind=1
+span sha256:1f0fe27647caa44a3a83446ba63a591ada25ff181f3e0757a06f1b75decfb24a 507
+module fn fn.wasm sha256:33aa0aa04d5babfeee77248346f38c81afc4cb6d9440a6312b46bd82d298a27f 3211 kind=1
+module meta meta.wasm sha256:3ee71fbb6862d022edd1ef61f033b81b8a9b0f278045a460f072b648bf4ffff8 712 kind=0
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/prog-h-read-line"
 leaf fn 3 "vs.core/rt-stream-ref"
-leaf fn 4 "values-equal"
-leaf fn 5 " vs-invoke"
-leaf fn 6 "vs.core/rt-var-find"
-leaf fn 7 "readLine"
-leaf fn 8 "vs.core/rt-vec0"
-leaf fn 9 "vs.core/rt-call3"
-leaf fn 10 "vs.core/rt-call0"
-leaf fn 11 "vs.core/rt-call2"
-leaf fn 12 "vs.core/rt-num?"
-leaf fn 13 "vs.core/rt-kroot?"
-leaf fn 14 "vs.core/num-long"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 " vs-invoke"
+leaf fn 7 "vs.core/rt-var-find"
+leaf fn 8 "readLine"
+leaf fn 9 "vs.core/rt-vec0"
+leaf fn 10 "vs.core/rt-call3"
+leaf fn 11 "vs.core/rt-call0"
+leaf fn 12 "vs.core/rt-call2"
+leaf fn 13 "vs.core/rt-num?"
+leaf fn 14 "vs.core/rt-kroot?"
+leaf fn 15 "vs.core/num-long"
+leaf meta 0 "vs.core/prog-h-reduce-lines"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-reduce-lines"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01init"
+leaf meta 11 "\x01c"
+leaf meta 12 "\x01seeded"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-lines-next
 inline vs.core/prog-h-reduced?
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] [:any [:no-summary "vs.core/rt-call0"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-reduce-lines" ["f" "init" "c" "seeded"] [1 :let "r" [2 :any "no-axiom vs.core/frame-slot-offset"] [3 :let "b" [4 :any "no-axiom vs.core/frame-slot-offset"] [5 :let "l0" [6 :if [7 :var "seeded"] [8 :any "no-axiom vs.core/rt-nil"] [9 :any "no-axiom vs.core/prog-h-lines-next"]] [10 :if [11 :if [12 :var "seeded"] [13 :const :false] [14 :any "no-axiom vs.core/rt-nil?"]] [15 :any "no-axiom vs.core/rt-call0"] [16 :loop [["acc" [17 :if [18 :var "seeded"] [19 :var "init"] [20 :var "l0"]]]] [21 :let "l" [22 :any "no-axiom vs.core/prog-h-lines-next"] [23 :if [24 :any "no-axiom vs.core/rt-nil?"] [25 :var "acc"] [26 :let "x" [27 :any "no-axiom vs.core/rt-call2"] [28 :if [29 :any "no-axiom vs.core/prog-h-reduced?"] [30 :any "no-axiom vs.core/frame-slot-offset"] [31 :recur [32 :var "x"]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

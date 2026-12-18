@@ -1,12 +1,11 @@
 == fn
 vs-pos 1 relative
-b0+11 2 1 50 1 94
-b0+17 2 1 36 1 97 vs.core/prog--filter
-b0+337 0 0 0 0 0
-== clo-090742ece40a819f
+b0+27 2 1 50 1 102
+b0+33 2 1 36 1 105 vs.core/prog--filter
+b0+353 0 0 0 0 0
+== clo-a1f4f23f417a3b71
 vs-pos 1 relative
-b0+11 2 1 61 1 81 vs.core/prog-h-rand-double
-b0+120 2 1 58 1 93
-b0+167 2 1 82 1 92
-b0+173 2 1 58 1 93
-b0+177 0 0 0 0 0
+b0+27 2 1 61 1 81 vs.core/prog-h-rand-double
+b0+468 2 1 82 1 100
+b0+474 2 1 58 1 101
+b0+478 0 0 0 0 0

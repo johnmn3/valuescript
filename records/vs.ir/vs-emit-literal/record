@@ -2,10 +2,11 @@ vs-record 1
 name vs.ir/vs-emit-literal
 source src/vs/ir.vs
 span sha256:89beaf20aa27ad3c9493cedd51d27e97c45a367946861daa81fd118b271f0333 900
-module fn fn.wasm sha256:1229c210f3db29880e393b6476734fd57f5bff6a049a201138343adb77e4d989 1996 kind=1
+module fn fn.wasm sha256:e735f556a11dd4db1a6fbe3d9dd91deb3fd039714fdcfa7d6721fe1b57bafd17 2032 kind=1
+module meta meta.wasm sha256:1ca9936b77e7104299a8d385ac0c4aeeee6ecd70548a764e9048111126d5bc26 656 kind=0
 leaf fn 0 "vs.ir/__vs-litKind"
 leaf fn 1 "null"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.ir/__vs-irLitNull"
 leaf fn 4 "true"
 leaf fn 5 "vs.ir/__vs-irLitTrue"
@@ -29,9 +30,20 @@ leaf fn 22 "regex"
 leaf fn 23 "vs.ir/__vs-irLitRegex"
 leaf fn 24 "empty"
 leaf fn 25 "vs.ir/__vs-irLitOther"
+leaf meta 0 "vs.ir/vs-emit-literal"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.ir"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-emit-literal"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.ir/__vs-irLitNull"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.ir/vs-emit-literal" ["v"] [1 :let "kind" [2 :call "vs.ir/__vs-litKind" [3 :var "v"]] [4 :if [5 :any "no-axiom ="] [6 :call "vs.ir/__vs-irLitNull"] [7 :if [8 :any "no-axiom ="] [9 :call "vs.ir/__vs-irLitTrue"] [10 :if [11 :any "no-axiom ="] [12 :call "vs.ir/__vs-irLitFalse"] [13 :if [14 :any "no-axiom ="] [15 :call "vs.ir/__vs-irLitBigint" [16 :var "v"]] [17 :if [18 :any "no-axiom ="] [19 :call "vs.ir/__vs-irLitFloat" [20 :var "v"]] [21 :if [22 :any "no-axiom ="] [23 :call "vs.ir/__vs-irLitInt" [24 :var "v"]] [25 :if [26 :any "no-axiom ="] [27 :call "vs.ir/__vs-irLitEmpty" [28 :var "v"]] [29 :if [30 :any "no-axiom ="] [31 :call "vs.ir/__vs-irLitString" [32 :var "v"]] [33 :if [34 :any "no-axiom ="] [35 :call "vs.ir/__vs-irLitKw" [36 :var "v"]] [37 :if [38 :any "no-axiom ="] [39 :any "no-axiom vs.core/rt-irlitchar"] [40 :if [41 :any "no-axiom ="] [42 :call "vs.ir/__vs-irLitRegex" [43 :var "v"]] [44 :if [45 :any "no-axiom ="] [46 :call "vs.ir/__vs-irLitEmpty" [47 :var "v"]] [48 :call "vs.ir/__vs-irLitOther" [49 :var "v"]]]]]]]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

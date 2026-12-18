@@ -3,11 +3,23 @@ name vs.core/prog--repeat--1
 source src/vs/core.vs
 span sha256:62bc14fe56033b06ce08cc9eed85fd227f80df10311326769857a5fba42955ef 96
 module fn fn.wasm sha256:d26d7a914300c1252e8d49542d29a128cadf3042b17a76c8906d5d5a7cb370b6 698 kind=1
+module meta meta.wasm sha256:9ae30389c175e713d510e3f8c05e32e3a31b78059bfbd60e37eb615796ab4144 660 kind=0
 leaf fn 0 "vs.core/frame-create"
+leaf meta 0 "vs.core/prog--repeat--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--repeat--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-cell
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/frame-create"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--repeat--1" ["x"] [1 :let "c" [2 :any "no-axiom vs.core/lazy-cell"] [3 :let "_" [4 :any "no-axiom vs.core/frame-set-slot-offset"] [5 :var "c"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

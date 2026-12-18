@@ -3,13 +3,27 @@ name vs.jit-wasm/w5-rng-carried-env
 source src/vs/jit_wasm.vs
 span sha256:7299e787c1c549569240ef5a55d0ffc3e07fa0615f7cf512cbd2ea30fa882aea 201
 module fn fn.wasm sha256:a913352495b03d17273045a77999fb79b131ba08fb3e0a5be0453ad14d7b7234 465 kind=1
+module meta meta.wasm sha256:fb9a1ecfd773428fb24277a425d96bc805aaaf0bfbe537402e83d46a24189159 706 kind=0
 leaf fn 0 "vs.jit-wasm/w5-loop-slots"
 leaf fn 1 "vs.jit-wasm/w5-loop-mts"
 leaf fn 2 "vs.jit-wasm/w5-loop-env"
 leaf fn 3 "vs.jit-wasm/w5-rngs-env"
+leaf meta 0 "vs.jit-wasm/w5-rng-carried-env"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-rng-carried-env"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01env"
+leaf meta 11 "\x01rngs"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t4] [:Conj [:or :nil t3] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Counted [:or :nil t1]] [:Counted [:or :nil t2]] [:Seqable [:or :nil t1] t6] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] [:or :nil t3]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-rng-carried-env" ["node" "env" "rngs"] [1 :call "vs.jit-wasm/w5-rngs-env" [2 :call "vs.jit-wasm/w5-loop-slots" [3 :var "node"]] [4 :var "rngs"] [5 :call "vs.jit-wasm/w5-loop-env" [6 :var "node"] [7 :var "env"] [8 :call "vs.jit-wasm/w5-loop-mts" [9 :var "node"] [10 :var "env"]]]]]
-cost none :callee 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

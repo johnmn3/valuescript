@@ -1,0 +1,11 @@
+== fn
+vs-pos 1 relative
+b0+27 2 2 9 2 33 vs.cost.infer/s-starts?
+b0+362 2 2 3 2 99 cond
+b0+364 2 2 34 2 45
+b0+374 2 2 3 2 99 cond
+b0+375 2 2 46 2 75 vs.cost.infer/s-starts?
+b0+710 2 2 3 2 99 cond
+b0+712 2 2 76 2 88
+b0+722 2 2 3 2 99 cond
+b0+729 0 0 0 0 0

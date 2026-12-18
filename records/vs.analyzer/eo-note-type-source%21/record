@@ -1,0 +1,55 @@
+vs-record 1
+name vs.analyzer/eo-note-type-source!
+source src/vs/analyzer.vs
+span sha256:adfa80b985ad85deeb40f37287c77ac517e4b70549fa2144b2270adf60dd1c08 950
+module fn fn.wasm sha256:c2d3e6a83fe35bd52c606d51b2b124ba068eb675ed20063c2803993e53be5889 4079 kind=1
+module meta meta.wasm sha256:0a1a82dd50399c0c8400f715f61d52305b9d99961503efceee52a12a3e052d4f 694 kind=0
+leaf fn 0 "vs.analyzer/eo-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "VS_OWN"
+leaf fn 6 "System/getenv"
+leaf fn 7 "0"
+leaf fn 8 "reset!"
+leaf fn 9 "form-count"
+leaf fn 10 "vs.core/num-gt"
+leaf fn 11 "js-nth"
+leaf fn 12 "deftype"
+leaf fn 13 "defrecord"
+leaf fn 14 "vs.analyzer-scope/nsc-name"
+leaf fn 15 "/"
+leaf fn 16 "str"
+leaf fn 17 "vs.analyzer/eo-ns"
+leaf fn 18 "vs.core/num-lt"
+leaf fn 19 "vs.analyzer/eo-type-method"
+leaf fn 20 "."
+leaf fn 21 "vs.core/rt-vec-lit"
+leaf fn 22 "vs.analyzer/eo-table-push!"
+leaf fn 23 "vs.analyzer/reader-symbol-meta-form"
+leaf fn 24 "vs.analyzer/eo-meta-mark"
+leaf fn 25 "vs.analyzer/f1-meta-rebind?"
+leaf fn 26 "dyn"
+leaf fn 27 "vs.analyzer/eo-arities-at"
+leaf fn 28 "vs.analyzer/eo-note-arities!"
+leaf meta 0 "vs.analyzer/eo-note-type-source!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-note-type-source!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline vs.analyzer/eo-note-flags!
+inline vs.analyzer/eo-on?
+type 1 [:all [t0] [] [:fn [[t0 :nil] :nil]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

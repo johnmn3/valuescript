@@ -2,31 +2,47 @@ vs-record 1
 name vs.jit-wasm/w5-emit-raw-box
 source src/vs/jit_wasm.vs
 span sha256:f8cf678e943c8e3ba7171e9513d2ad5f7fa213094a461e8a1607e0f501ddc7f7 170
-module fn fn.wasm sha256:9b492c7a429f306d721f16e1641588c89d656b7ed4274dc131bc5c518a2e418c 1212 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "w5-emit-box-local (double)"
-leaf fn 2 "w5-emit-box-local (long)"
-leaf fn 3 "vs.jit-wasm/w5-unboxed-def"
-leaf fn 4 "lookup-value"
-leaf fn 5 "deref"
-leaf fn 6 "some?"
-leaf fn 7 "^:unboxed "
-leaf fn 8 ": a scalar is boxed at "
-leaf fn 9 "str"
-leaf fn 10 "\x02:def"
-leaf fn 11 "\x02:at"
-leaf fn 12 "vs.core/rt-kvmap-own"
-leaf fn 13 "ex-info"
-leaf fn 14 "throw-error"
-leaf fn 15 "vs.jit-wasm/w5-emit-box-local-raw"
-leaf fn 16 "vs.jit.wasm-builder/local-get"
-leaf fn 17 "vs.jit-wasm/w6-mt-host"
-leaf fn 18 "vs.jit-wasm/w5-coerce"
+module fn fn.wasm sha256:67f1b754ff1db84ecbfdbbcfc3d2b8622dfa2fd8dc7c0529ec3ab56edeeb9f39 2469 kind=1
+module meta meta.wasm sha256:014c8c351f7e5d537110aea65f69848aef6e277918d1234993ed1680934956ac 695 kind=0
+leaf fn 0 "w5-emit-box-local (double)"
+leaf fn 1 "w5-emit-box-local (long)"
+leaf fn 2 "vs.jit-wasm/w5-unboxed-def"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "some?"
+leaf fn 6 "^:unboxed "
+leaf fn 7 ": a scalar is boxed at "
+leaf fn 8 "str"
+leaf fn 9 "\x02:def"
+leaf fn 10 "\x02:at"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "ex-info"
+leaf fn 13 "throw-error"
+leaf fn 14 "vs.jit-wasm/w5-emit-box-local-raw"
+leaf fn 15 "vs.jit.wasm-builder/local-get"
+leaf fn 16 "vs.jit-wasm/w6-mt-host"
+leaf fn 17 "vs.jit-wasm/w5-coerce"
+leaf fn 18 "vs.core/rt-lng-bits"
+leaf fn 19 "vs.core/num-equals"
+leaf meta 0 "vs.jit-wasm/w5-emit-raw-box"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-emit-raw-box"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01vt"
+leaf meta 11 "\x01sv"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-emit-box-local
 inline vs.jit-wasm/w5-rung-type?
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-emit-raw-box" ["mb" "vt" "sv"] [1 :if [2 :call "vs.jit-wasm/w5-rung-type?" [3 :var "vt"]] [4 :call "vs.jit-wasm/w5-emit-box-local" [5 :var "mb"] [6 :var "sv"] [7 :var "vt"]] [8 :let "_" [9 :call "vs.jit.wasm-builder/local-get" [10 :var "mb"] [11 :var "sv"]] [12 :call "vs.jit-wasm/w5-coerce" [13 :var "mb"] [14 :var "vt"] [15 :call "vs.jit-wasm/w6-mt-host"]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1] [] [:fn [[t0 t1 :long] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+typed 0 any,any,long>any fn$t0
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

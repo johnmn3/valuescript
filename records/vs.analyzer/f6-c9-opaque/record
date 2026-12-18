@@ -1,28 +1,43 @@
 vs-record 1
 name vs.analyzer/f6-c9-opaque
 source src/vs/analyzer.vs
-span sha256:404ac811177a117566be14d8b58226a0be02d7d51275c103a530a8f69dcf1089 398
-module fn fn.wasm sha256:3c90d8d9529aa4be6cdb9bcfc8fe8e0cf6a5fd6f80d5f617015d8323a44bd1ba 2010 kind=1
+span sha256:7abfb5fb64e3d0a3c4a961c7cb7cdcaebcfe299ea6768a9d5042b7a25c7f55de 434
+module fn fn.wasm sha256:7a63f7ce70633f595ba298026972dae46e4c7cbc3197bb4d8ebe31b00631ac58 2266 kind=1
+module meta meta.wasm sha256:95a88f73ef883a6dd256008f50b1ac26e2e15d6ed7a35b1d1fe47052c0ee5531 675 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
-leaf fn 2 "greater-than"
+leaf fn 2 "vs.core/num-gt"
 leaf fn 3 "->>"
 leaf fn 4 "vs.analyzer/f1-core-head?"
 leaf fn 5 "vs.analyzer/f1-thread-last-expand"
 leaf fn 6 "vs.analyzer/f6-direct-walk"
 leaf fn 7 "vs.analyzer/reader-accum-new"
-leaf fn 8 "vs.analyzer/reader-accum-push"
-leaf fn 9 " c9-off"
-leaf fn 10 "vs.analyzer/make-vector"
-leaf fn 11 "vs.analyzer/accumulator-6"
-leaf fn 12 "vs.analyzer/f6-direct-kids"
-leaf fn 13 "vs.analyzer/make-list"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "vs.analyzer/reader-accum-push"
+leaf fn 11 " c9-off"
+leaf fn 12 "vs.analyzer/make-vector"
+leaf fn 13 "vs.analyzer/accumulator-6"
+leaf fn 14 "vs.analyzer/f6-direct-kids"
+leaf fn 15 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/f6-c9-opaque"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-c9-opaque"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01cx"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-acc-from
 inline vs.analyzer/f1-thread-form?
 inline vs.analyzer/f6-direct-cx
 type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer/make-vector"]]] [:any [:no-summary "vs.analyzer/make-list"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-c9-opaque" ["x" "cx"] [1 :let "t" [2 :if [3 :call "vs.analyzer/f1-thread-form?" [4 :var "x"] [5 :any "no-axiom form-nth"] [6 :any "no-axiom form-nth"]] [7 :call "vs.analyzer/f6-direct-walk" [8 :call "vs.analyzer/f1-thread-last-expand" [9 :var "x"]] [10 :var "cx"]] [11 :const nil]] [12 :if [13 :any "no-axiom nil?"] [14 :let "bd" [15 :any "no-axiom form-nth"] [16 :let "a" [17 :call "vs.analyzer/f6-direct-kids" [18 :var "x"] [19 :call "vs.analyzer/f6-direct-cx" [20 :call "vs.analyzer/make-vector" [21 :call "vs.analyzer/reader-accum-push" [22 :call "vs.analyzer/f1-acc-from" [23 :var "bd"] [24 :const 0] [25 :any "no-axiom form-count"]] [26 :const :other]]] [27 :var "cx"]]] [28 :if [29 :any "no-axiom nil?"] [30 :const nil] [31 :call "vs.analyzer/make-list" [32 :var "a"]]]]] [33 :var "t"]]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

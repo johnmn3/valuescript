@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/ses-type-decl?
 source src/vs/analyzer.vs
 span sha256:9278470f5d501a875244a15d3c503c4861e2988cd335bf642cafa525e0a868ca 255
-module fn fn.wasm sha256:6fd5df49c824d704bb63727038d3f05742b987b32c3a8f569c9a39fafdb07aca 1538 kind=1
+module fn fn.wasm sha256:f1a8ba06580cd509ce66f46a8ce7fcd60bf1f51492f8b7e0bf8c4653698f1d66 1556 kind=1
+module meta meta.wasm sha256:5f08604813430e8125ae2a3915d8a1fc04dcb5b02d71eca70888fedf3293a851 669 kind=0
 leaf fn 0 "vs.core/prog-h-load-ns"
 leaf fn 1 "vs.analyzer-scope/nsc-registered"
 leaf fn 2 "vs.analyzer/cljs-dialect"
@@ -12,14 +13,25 @@ leaf fn 5 "vs.analyzer-scope/nsc-name"
 leaf fn 6 "vs."
 leaf fn 7 "vs.analyzer/cljs-mutable-fields"
 leaf fn 8 "form-count"
-leaf fn 9 "greater-than"
+leaf fn 9 "vs.core/num-gt"
 leaf fn 10 "vs.analyzer/cljs-type-part"
 leaf fn 11 "vs.analyzer/java-type-part"
+leaf meta 0 "vs.analyzer/ses-type-decl?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ses-type-decl?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/cljs-lowering?
 inline vs.analyzer/cljs-type-form?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ses-type-decl?" ["form"] [1 :let "ns" [2 :call "vs.analyzer-scope/nsc-registered" [3 :any "no-axiom vs.core/prog-h-load-ns"]] [4 :if [5 :any "no-axiom nil?"] [6 :const :false] [7 :if [8 :let "and__0" [9 :call "vs.analyzer/cljs-lowering?" [10 :var "ns"]] [11 :if [12 :var "and__0"] [13 :call "vs.analyzer/cljs-type-form?" [14 :var "form"] [15 :var "ns"]] [16 :var "and__0"]]] [17 :const :true] [18 :if [19 :call "vs.analyzer/java-type-part" [20 :var "form"] [21 :const 3] [22 :var "ns"] [23 :const 3]] [24 :const :true] [25 :const :false]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

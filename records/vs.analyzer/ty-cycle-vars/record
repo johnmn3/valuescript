@@ -2,38 +2,51 @@ vs-record 1
 name vs.analyzer/ty-cycle-vars
 source src/vs/analyzer.vs
 span sha256:feb46afc211efab538aa60c12a3e0fb995b38dd803d2ca4d7df1b281c1f319fd 756
-module fn fn.wasm sha256:65e6fc0d86e90543678d893ba2e99d6e7404177e1bc3281382daa718c08ed28a 3304 kind=1
+module fn fn.wasm sha256:3c074d52ed15d0613b1cb9f6a82d63bc14c9f3f1cb6e05010e1e3218a4724be6 3566 kind=1
+module meta meta.wasm sha256:49386d33a02837c4576fe9d0f59dd3a84c0b0914ba6cf2a8b7d087607ef2bf10 648 kind=0
 leaf fn 0 "vs.analyzer/ty-sub"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.analyzer/ty-pend"
-leaf fn 4 "count"
-leaf fn 5 "nth"
-leaf fn 6 "vs.analyzer/ty-zk"
-leaf fn 7 "conj"
-leaf fn 8 "vs.core/rt-supersede"
-leaf fn 9 "vs.core/rt-kvmap-own"
-leaf fn 10 "vs.analyzer/ty-pred-ins-into"
-leaf fn 11 ":Arith"
-leaf fn 12 "values-equal"
-leaf fn 13 ":Join"
-leaf fn 14 ":Get"
-leaf fn 15 ":Assoc"
-leaf fn 16 ":Dissoc"
-leaf fn 17 ":Conj"
-leaf fn 18 ":Seqable"
-leaf fn 19 ":Reducible"
-leaf fn 20 ":Associative"
-leaf fn 21 ":Call"
-leaf fn 22 "vs.analyzer/ty-tv?"
-leaf fn 23 "get"
-leaf fn 24 "some?"
-leaf fn 25 "assoc"
+leaf fn 4 "vs.core/rt-count-raw"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "nth"
+leaf fn 8 "vs.analyzer/ty-zk"
+leaf fn 9 "conj"
+leaf fn 10 "vs.core/rt-supersede"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "vs.analyzer/ty-pred-ins-into"
+leaf fn 13 ":Arith"
+leaf fn 14 "vs.core/num-equals"
+leaf fn 15 ":Join"
+leaf fn 16 ":Get"
+leaf fn 17 ":Assoc"
+leaf fn 18 ":Dissoc"
+leaf fn 19 ":Conj"
+leaf fn 20 ":Seqable"
+leaf fn 21 ":Reducible"
+leaf fn 22 ":Associative"
+leaf fn 23 ":Call"
+leaf fn 24 "vs.analyzer/ty-tv?"
+leaf fn 25 "get"
+leaf fn 26 "some?"
+leaf fn 27 "assoc"
+leaf meta 0 "vs.analyzer/ty-cycle-vars"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-cycle-vars"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-out-ix
 inline vs.analyzer/ty-zonk-in
 type 1 [:fn [[] [:vec :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-cycle-vars" [] [1 :let "sub" [2 :any "dom deref"] [3 :let "pend" [4 :call "vs.analyzer/ty-pend"] [5 :let "ps" [6 :loop [["i" [7 :const 0]] ["acc" [8 :op "vector" []]]] [9 :if [10 :any "no-axiom <"] [11 :recur [12 :any "no-axiom +"] [13 :any "conj-receiver"]] [14 :var "acc"]]] [15 :let "ins" [16 :loop [["i'1" [17 :const 0]] ["m" [18 :op "map" []]]] [19 :if [20 :any "no-axiom <"] [21 :recur [22 :any "no-axiom +"] [23 :call "vs.analyzer/ty-pred-ins-into" [24 :any "dom nth"] [25 :var "m"]]] [26 :var "m"]]] [27 :loop [["i'2" [28 :const 0]] ["seen" [29 :op "map" []]] ["out" [30 :op "vector" []]]] [31 :if [32 :any "no-axiom <"] [33 :let "p" [34 :any "dom nth"] [35 :let "h" [36 :any "dom nth"] [37 :let "ix" [38 :call "vs.analyzer/ty-out-ix" [39 :var "h"]] [40 :let "v" [41 :if [42 :if [43 :any "no-axiom nil?"] [44 :const :false] [45 :any "no-axiom not"]] [46 :any "dom nth"] [47 :const nil]] [48 :if [49 :if [50 :call "vs.analyzer/ty-tv?" [51 :var "v"]] [52 :if [53 :any "no-axiom some?"] [54 :any "no-axiom nil?"] [55 :const :false]] [56 :const :false]] [57 :recur [58 :any "no-axiom +"] [59 :any "no-axiom assoc"] [60 :op "conj" ["any" "any"] [61 :var "out"] [62 :var "v"]]] [63 :recur [64 :any "no-axiom +"] [65 :var "seen"] [66 :var "out"]]]]]]] [67 :var "out"]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

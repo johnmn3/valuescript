@@ -1,26 +1,44 @@
 vs-record 1
 name vs.analyzer/mx-defmacro-expansion
 source src/vs/analyzer.vs
-span sha256:c97751d0df25530fc1df1cdeee2e272c85dfe77779f1deeffe690e7be3e7253c 1159
-module fn fn.wasm sha256:b12c9ca983911fdaf34998caf894d9f5821cf22163523c05e0d216c0b82409c0 3637 kind=1
+span sha256:78e11b1f967f659277e1875f01648b583443560d55f36b37e8911a6b480eb0a1 1279
+module fn fn.wasm sha256:8731c8f7b1c737d980277a955e9d8de463c0a76eed3e317fb9368552d35422b0 4997 kind=1
+module meta meta.wasm sha256:b4a8f1368014f6108d541ca75ca4b99406333bc03ab5ae1215ff1306aba59cf1 680 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "less-than"
-leaf fn 3 "vs.analyzer/string-form?"
-leaf fn 4 "vs.core/rt-char?"
-leaf fn 5 "defn"
-leaf fn 6 "clojure.core"
-leaf fn 7 "vs.reader-host/sym"
-leaf fn 8 "vs.analyzer/reader-accum-new"
-leaf fn 9 "vs.analyzer/reader-accum-push"
-leaf fn 10 "vs.analyzer/make-list"
-leaf fn 11 "vs.analyzer/mx-defmacro-arity"
-leaf fn 12 "identity"
-leaf fn 13 "var"
-leaf fn 14 "vs.analyzer/reader-symbol"
-leaf fn 15 "do"
-leaf fn 16 "."
-leaf fn 17 "setMacro"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.analyzer/string-form?"
+leaf fn 6 "vs.core/rt-char?"
+leaf fn 7 "defn"
+leaf fn 8 "clojure.core"
+leaf fn 9 "vs.reader-host/sym"
+leaf fn 10 "vs.analyzer/reader-accum-new"
+leaf fn 11 "vs.analyzer/reader-accum-push"
+leaf fn 12 "vs.core/num-ge"
+leaf fn 13 "vs.analyzer/make-list"
+leaf fn 14 "vs.analyzer/mx-defmacro-arity"
+leaf fn 15 "identity"
+leaf fn 16 "var"
+leaf fn 17 "vs.analyzer/reader-symbol"
+leaf fn 18 "do"
+leaf fn 19 "."
+leaf fn 20 "setMacro"
+leaf meta 0 "vs.analyzer/mx-defmacro-expansion"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mx-defmacro-expansion"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/accumulator-3
@@ -29,8 +47,5 @@ inline vs.analyzer/mx-acc-onto
 inline vs.analyzer/mx-list-from
 inline vs.analyzer/mx-string?
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/mx-defmacro-expansion" ["f"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "nm" [4 :if [5 :any "no-axiom >"] [6 :any "no-axiom form-nth"] [7 :const nil]] [8 :let "b" [9 :loop [["i" [10 :const 2]]] [11 :if [12 :let "and__0" [13 :any "no-axiom <"] [14 :if [15 :var "and__0"] [16 :let "or__0" [17 :call "vs.analyzer/mx-string?" [18 :any "no-axiom form-nth"]] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :any "no-axiom form-map?"]]] [23 :var "and__0"]]] [24 :recur [25 :any "no-axiom +"]] [26 :var "i"]]] [27 :let "head" [28 :call "vs.analyzer/mx-acc-onto" [29 :call "vs.analyzer/accumulator-1" [30 :call "vs.reader-host/sym" [31 :const :other] [32 :const :other]]] [33 :var "f"] [34 :const 1] [35 :var "b"]] [36 :let "decl" [37 :if [38 :any "no-axiom >="] [39 :var "head"] [40 :if [41 :any "no-axiom form-vector?"] [42 :call "vs.analyzer/reader-accum-push" [43 :var "head"] [44 :call "vs.analyzer/mx-defmacro-arity" [45 :call "vs.analyzer/mx-list-from" [46 :var "f"] [47 :var "b"]]]] [48 :loop [["i'1" [49 :var "b"]] ["a" [50 :var "head"]]] [51 :if [52 :any "no-axiom >="] [53 :var "a"] [54 :if [55 :any "no-axiom form-map?"] [56 :call "vs.analyzer/reader-accum-push" [57 :var "a"] [58 :any "no-axiom form-nth"]] [59 :recur [60 :any "no-axiom +"] [61 :call "vs.analyzer/reader-accum-push" [62 :var "a"] [63 :call "vs.analyzer/mx-defmacro-arity" [64 :any "no-axiom form-nth"]]]]]]]]] [65 :let "v" [66 :call "vs.analyzer/make-list" [67 :call "vs.analyzer/accumulator-2" [68 :call "vs.analyzer/reader-symbol" [69 :const :other]] [70 :var "nm"]]] [71 :call "vs.analyzer/make-list" [72 :call "vs.analyzer/accumulator-4" [73 :call "vs.analyzer/reader-symbol" [74 :const :other]] [75 :call "vs.analyzer/make-list" [76 :var "decl"]] [77 :call "vs.analyzer/make-list" [78 :call "vs.analyzer/accumulator-3" [79 :call "vs.reader-host/sym" [80 :const :other] [81 :const nil]] [82 :var "v"] [83 :call "vs.analyzer/make-list" [84 :call "vs.analyzer/accumulator-1" [85 :call "vs.reader-host/sym" [86 :const :other] [87 :const nil]]]]]] [88 :var "v"]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

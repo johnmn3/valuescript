@@ -2,13 +2,29 @@ vs-record 1
 name vs.analyzer/fn*-bad-params?
 source src/vs/analyzer.vs
 span sha256:161ea57662d6309882f6c921f4e063e1dc810daddf389543c2eb3c9a046d94a8 520
-module fn fn.wasm sha256:1dc7c2a605b2330e87eeefe049a1e34c2e6aebc72d7eed6202fdb390a0ca1225 2832 kind=1
+module fn fn.wasm sha256:157611f3dbfcbe3e107e9e06ada853cfd81a5035ce079e10c868696ff5fb40f8 4645 kind=1
+module meta meta.wasm sha256:784c0e2090bb2045a0ecbebb982ec2460a9aa1acc2159df08800f1422e383f2b 671 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-ge"
+leaf fn 5 "vs.core/num-lt"
+leaf meta 0 "vs.analyzer/fn*-bad-params?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01fn*-bad-params?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/fn*-params-bad?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/fn*-bad-params?" ["form"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "i0" [4 :if [5 :if [6 :any "no-axiom >"] [7 :any "no-axiom reader-symbol?"] [8 :const :false]] [9 :const 2] [10 :const 1]] [11 :if [12 :any "no-axiom >="] [13 :const :false] [14 :if [15 :any "no-axiom form-vector?"] [16 :call "vs.analyzer/fn*-params-bad?" [17 :any "no-axiom form-nth"]] [18 :loop [["i" [19 :var "i0"]]] [20 :if [21 :any "no-axiom <"] [22 :let "a" [23 :any "no-axiom form-nth"] [24 :if [25 :if [26 :any "no-axiom form-list?"] [27 :if [28 :any "no-axiom >"] [29 :call "vs.analyzer/fn*-params-bad?" [30 :any "no-axiom form-nth"]] [31 :const :false]] [32 :const :false]] [33 :const :true] [34 :recur [35 :any "no-axiom +"]]]] [36 :const :false]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

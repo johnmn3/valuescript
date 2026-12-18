@@ -2,17 +2,33 @@ vs-record 1
 name vs.jit.wasm-builder/table-section
 source src/vs/jit/wasm_builder.vs
 span sha256:c4563e0715b1da5bd8f09bc66a6a353a1802bff4c71d0c97721b288ddf3c9986 554
-module fn fn.wasm sha256:001b25be54b238df251aa946ad621c3ffbbdbe7ade3847778d5ad6edd9208d47 924 kind=1
+module fn fn.wasm sha256:a955f28fbc8aa1868df4ae8f02812e8541a9d67a4afb13037c23585e6429ca7e 1671 kind=1
+module meta meta.wasm sha256:a8ec834e90ad2034f5497b7d0a669ca0d91eb195d27b15d1471c741910a9638f 695 kind=0
 leaf fn 0 "\x02:overflow"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 leaf fn 2 "vs.core/rt-drop-own"
-leaf fn 3 "values-equal"
+leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "\x02:ok"
+leaf fn 5 "vs.core/num-gt"
+leaf fn 6 "vs.core/num-bnot"
+leaf meta 0 "vs.jit.wasm-builder/table-section"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-builder"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01table-section"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01min"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit.wasm-builder/wasm-buffer-byte
 inline vs.jit.wasm-builder/wasm-buffer-uleb
-type 1 [:all [t0 t1] [[:Join t1 :long :long]] [:fn [[t0 t1] :keyword]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-builder/table-section" ["mb" "min"] [1 :if [2 :any "no-axiom >"] [3 :const :kw] [4 :let "_" [5 :call "vs.jit.wasm-builder/wasm-buffer-byte" [6 :var "mb"] [7 :const 4]] [8 :let "_'1" [9 :call "vs.jit.wasm-builder/wasm-buffer-byte" [10 :var "mb"] [11 :const 4]] [12 :let "_'2" [13 :call "vs.jit.wasm-builder/wasm-buffer-byte" [14 :var "mb"] [15 :const 1]] [16 :let "_'3" [17 :call "vs.jit.wasm-builder/wasm-buffer-byte" [18 :var "mb"] [19 :const 112]] [20 :let "_'4" [21 :call "vs.jit.wasm-builder/wasm-buffer-byte" [22 :var "mb"] [23 :const 0]] [24 :let "_'5" [25 :call "vs.jit.wasm-builder/wasm-buffer-uleb" [26 :var "mb"] [27 :var "min"]] [28 :const :kw]]]]]]]]]
-cost none :any 2
+type 1 [:all [t0] [] [:fn [[t0 :long] :keyword]]]
+typed 0 any,long>any fn$t0
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

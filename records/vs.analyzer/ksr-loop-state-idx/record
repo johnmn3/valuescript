@@ -2,12 +2,27 @@ vs-record 1
 name vs.analyzer/ksr-loop-state-idx
 source src/vs/analyzer.vs
 span sha256:56a4af57816228729482d034daedb7b9e0a38029a9a398b9f78b55534dbbc8d8 220
-module fn fn.wasm sha256:4546b29b530775990913e14a246c68c17724c732b3928990dc3ec0d1873f2867 1307 kind=1
-leaf fn 0 "js-nth"
+module fn fn.wasm sha256:8a73a6a44e10358df2fc1d3709e2f84625ea2827f01ac1f09a4cfe32766e3e19 5051 kind=1
+module meta meta.wasm sha256:dc53d847a5daa8f5463c1b9a54c3ce5e69dc45bf55af7d2cbe5e0fcfa6c4b948 688 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.core/num-lt"
+leaf meta 0 "vs.analyzer/ksr-loop-state-idx"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ksr-loop-state-idx"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bv"
+leaf meta 10 "\x01nb"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
 typed 0 any,any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ksr-loop-state-idx" ["bv" "nb"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :if [6 :let "and__0" [7 :any "no-axiom reader-symbol?"] [8 :if [9 :var "and__0"] [10 :any "no-axiom form-map?"] [11 :var "and__0"]]] [12 :var "i"] [13 :recur [14 :any "no-axiom +"]]] [15 :const -1]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

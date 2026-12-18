@@ -2,11 +2,26 @@ vs-record 1
 name vs.reader/vs-advance-n
 source src/vs/reader.vs
 span sha256:84727ab552b0dce1cc9b71e5a8f2f4eca98cb2be15848b0dd85a761e822d6474 128
-module fn fn.wasm sha256:01bc71b4eae7b2799b13f09bb2559194c82805f29f0560041cd78c680c6f75ea 550 kind=1
+module fn fn.wasm sha256:ca0396b34e629c6e97ad0c655498d59619352091aa1db4c95980b290b1a8eced 1321 kind=1
+module meta meta.wasm sha256:134f884f4b2aed40cffb4908806fa01b2745f47253d5d5dbc60e499ac7f943c4 675 kind=0
 leaf fn 0 "vs.reader/cursor-advance-byte"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf meta 0 "vs.reader/vs-advance-n"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-advance-n"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01reader"
+leaf meta 10 "\x01n"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/vs-advance-n" ["reader" "n"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :let "_" [6 :call "vs.reader/cursor-advance-byte" [7 :var "reader"]] [8 :recur [9 :any "no-axiom +"]]] [10 :const nil]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

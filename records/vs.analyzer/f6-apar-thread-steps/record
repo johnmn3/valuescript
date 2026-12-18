@@ -1,18 +1,36 @@
 vs-record 1
 name vs.analyzer/f6-apar-thread-steps
 source src/vs/analyzer.vs
-span sha256:1a4a30ff600ee0d527ad45bb2efa936dd0227d488706131db0423098f016437e 340
-module fn fn.wasm sha256:ef4aae94bb1cd2bc8a92237769cc2485c5991ed2b72565a0e2963df79aa307ec 1040 kind=1
+span sha256:8fa171d311e9b4985c5a59588dc29b9fd445c1cb4014cac7f2ef32a3c2914a98 376
+module fn fn.wasm sha256:54b47920bab4698fe6676ddaf827e754b6b253149471a3ed66cb1ca4e235f2d5 1878 kind=1
+module meta meta.wasm sha256:17f4fe3ac6d91690b90b7bd0811cdd44a696d23e176c517e64df1d9379e78cdb 722 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-new"
-leaf fn 1 "js-nth"
-leaf fn 2 "vs.analyzer/reader-accum-push"
-leaf fn 3 "vs.analyzer/make-list"
-leaf fn 4 "vs.analyzer/f6-apar-stage?"
-leaf fn 5 "vs.analyzer/make-vector"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/reader-accum-push"
+leaf fn 4 "vs.analyzer/make-list"
+leaf fn 5 "vs.analyzer/f6-apar-stage?"
+leaf fn 6 "vs.analyzer/make-vector"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.core/num-add"
+leaf meta 0 "vs.analyzer/f6-apar-thread-steps"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-apar-thread-steps"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01from"
+leaf meta 11 "\x01to"
+leaf meta 12 "\x01bound"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-apar-spell
-type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t3 :long t4] [:Join t1 t4 t3]] [:fn [[t0 t1 t2 [:any [:no-summary "vs.macros/add-binding-locals"]]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-apar-thread-steps" ["x" "from" "to" "bound"] [1 :loop [["i" [2 :var "from"]] ["a" [3 :call "vs.analyzer/reader-accum-new"]]] [4 :if [5 :any "no-axiom <"] [6 :let "s" [7 :call "vs.analyzer/f6-apar-spell" [8 :any "no-axiom form-nth"]] [9 :if [10 :call "vs.analyzer/f6-apar-stage?" [11 :var "s"] [12 :var "bound"]] [13 :recur [14 :any "no-axiom +"] [15 :call "vs.analyzer/reader-accum-push" [16 :var "a"] [17 :var "s"]]] [18 :const nil]]] [19 :call "vs.analyzer/make-vector" [20 :var "a"]]]]]
-cost none :callee 3
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t3 :long t4] [:Join t1 t4 t3]] [:fn [[t0 t1 t2 [:any [:no-summary "vs.form-runtime/makeVector"]]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

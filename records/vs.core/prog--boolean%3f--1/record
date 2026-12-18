@@ -1,12 +1,24 @@
 vs-record 1
 name vs.core/prog--boolean?--1
 source src/vs/core.vs
-span sha256:20edf5b0e3956e804ca963ea05968a41fa33b12e570e87bea3b1d350a58ff370 41
+span sha256:8b7d0b766a0a9582771b576c7670b4f8d45ce3f7839e97c3fca7b9a792e1f087 49
 module fn fn.wasm sha256:4a89417b1f6522b258b666ecbf08bc04d3de23a6311ab7d8a8c263b5fcc0f9e0 347 kind=1
+module meta meta.wasm sha256:a613d7d09d01d89916d08be8e59af7ccbbfe8d560a755c291adb087424c53cdd 664 kind=0
 leaf fn 0 "vs.core/rt-bool?"
+leaf meta 0 "vs.core/prog--boolean?--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--boolean?--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-bool?"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--boolean?--1" ["x"] [1 :any "no-axiom vs.core/rt-bool?"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

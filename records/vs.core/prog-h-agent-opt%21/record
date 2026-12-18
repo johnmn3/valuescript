@@ -1,21 +1,35 @@
 vs-record 1
 name vs.core/prog-h-agent-opt!
 source src/vs/core.vs
-span sha256:cd1cc5b38c7081c975028d4cb7f0ba72d1f6d593853f5edb17fd2a9910937bd0 117
-module fn fn.wasm sha256:09a455c6c3e058a5d157b592102af8edd684340a6564e005410bf45d706ecabb 850 kind=1
+span sha256:30778c0c0bce621c97ecfdee0bad930b6d40f4ccee90db1bac46361d4fff0242 125
+module fn fn.wasm sha256:2fc13c111d72fb821f80942f21f6b487ed122be1129fc8c3d103619c9eedbec6 872 kind=1
+module meta meta.wasm sha256:ee3ca29595223c420fe08f9b3d1d90620e0ef0a820d5990f9e2301d31a214fd1 688 kind=0
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"
 leaf fn 2 "vs.core/rt-atom-meta-get"
 leaf fn 3 "vs.core/rt-nil?"
 leaf fn 4 "agent"
-leaf fn 5 "values-equal"
+leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "vs.core/prog-h-cast-error"
 leaf fn 7 "vs.core/prog-h-atom-meta-assoc!"
 leaf fn 8 "vs.core/rt-nil"
+leaf meta 0 "vs.core/prog-h-agent-opt!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-agent-opt!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01k"
+leaf meta 11 "\x01v"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-agent-cast
 type 1 [:fn [[[:any :call-any] :string [:any :call-any]] [:any [:no-summary "vs.core/rt-nil"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-agent-opt!" ["a" "k" "v"] [1 :let "a1" [2 :any "no-axiom vs.core/prog-h-agent-cast"] [3 :let "_" [4 :any "no-axiom vs.core/prog-h-atom-meta-assoc!"] [5 :any "no-axiom vs.core/rt-nil"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

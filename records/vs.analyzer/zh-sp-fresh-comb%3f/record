@@ -2,30 +2,43 @@ vs-record 1
 name vs.analyzer/zh-sp-fresh-comb?
 source src/vs/analyzer.vs
 span sha256:b2e19aa837b10c52d0e215840560daaf63e203e41d1efe8ab08365b37babdbdd 186
-module fn fn.wasm sha256:8dcb28c7ca6636e94168787fc06fe94ae70991a9c5fa906782f93a9a19832e3e 2258 kind=1
+module fn fn.wasm sha256:669a7193daf0f79ab238ea141620ce49f32e254b92a61786796eadcc00a8c1ce 8268 kind=1
+module meta meta.wasm sha256:b47119ff6ce517870e1421041946387edd9d3595a0e65bd281fe5d532bbc2fa0 673 kind=0
 leaf fn 0 "take"
-leaf fn 1 "values-equal"
-leaf fn 2 "take-while"
-leaf fn 3 "drop"
-leaf fn 4 "filter"
-leaf fn 5 "map"
-leaf fn 6 "mapcat"
-leaf fn 7 "mc"
-leaf fn 8 "partition"
-leaf fn 9 "part"
-leaf fn 10 "interleave"
-leaf fn 11 "concat"
-leaf fn 12 "distinct"
-leaf fn 13 "map-indexed"
-leaf fn 14 "keep"
-leaf fn 15 "keep-indexed"
-leaf fn 16 "reductions"
-leaf fn 17 "take-nth"
-leaf fn 18 "drop-while"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "take-while"
+leaf fn 4 "drop"
+leaf fn 5 "filter"
+leaf fn 6 "map"
+leaf fn 7 "mapcat"
+leaf fn 8 "mc"
+leaf fn 9 "partition"
+leaf fn 10 "part"
+leaf fn 11 "interleave"
+leaf fn 12 "concat"
+leaf fn 13 "distinct"
+leaf fn 14 "map-indexed"
+leaf fn 15 "keep"
+leaf fn 16 "keep-indexed"
+leaf fn 17 "reductions"
+leaf fn 18 "take-nth"
+leaf fn 19 "drop-while"
+leaf meta 0 "vs.analyzer/zh-sp-fresh-comb?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01zh-sp-fresh-comb?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01hn"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/zh-sp-comb
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/zh-sp-fresh-comb?" ["hn"] [1 :let "or__0" [2 :any "no-axiom not"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom ="] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :let "or__2" [12 :any "no-axiom ="] [13 :if [14 :var "or__2"] [15 :var "or__2"] [16 :let "or__3" [17 :any "no-axiom ="] [18 :if [19 :var "or__3"] [20 :var "or__3"] [21 :let "or__4" [22 :any "no-axiom ="] [23 :if [24 :var "or__4"] [25 :var "or__4"] [26 :let "or__5" [27 :any "no-axiom ="] [28 :if [29 :var "or__5"] [30 :var "or__5"] [31 :any "no-axiom ="]]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,5 +1,11 @@
+clojure.core/merge
 js/Math.abs
 js/Number.isFinite
 js/Number.isNaN
 js/Object.is
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

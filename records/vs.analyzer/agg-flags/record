@@ -1,26 +1,43 @@
 vs-record 1
 name vs.analyzer/agg-flags
 source src/vs/analyzer.vs
-span sha256:e4df63b751394ce4a2bd3002453268ca4cb97131235311c2f07b0c3b7c5fba9a 673
-module fn fn.wasm sha256:8c0a1a59bc4c37dc18660a971aa1dbf4c3aa0fee1537953820849586f93a2216 1506 kind=1
+span sha256:85de3a474d9bcb139483f06b59c58338c7518f5d1c9029b068251dd69a89dc3a 757
+module fn fn.wasm sha256:d74fa68a4b4ebd979d3790c542c27671634811909a7db903f75912781c6c2c38 3486 kind=1
+module meta meta.wasm sha256:33119f34950169687d216cc78ef428e06acfd37f05ea202abbfd357ab30d0bb1 714 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer/reader-symbol-meta-form"
 leaf fn 2 "vs.analyzer/f1-meta-rebind?"
 leaf fn 3 "defn"
-leaf fn 4 "values-equal"
-leaf fn 5 "defn-"
-leaf fn 6 "defmacro"
-leaf fn 7 "\x02:dynamic"
-leaf fn 8 "vs.analyzer/reader-accum-push"
-leaf fn 9 "\x02:macro"
-leaf fn 10 "vs.analyzer/agg-prim-hint?"
-leaf fn 11 "\x02:prim-hint"
-leaf fn 12 "vs.analyzer/agg-spine-meta?"
-leaf fn 13 "\x02:spine-meta"
-leaf fn 14 "vs.analyzer/make-vector"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "defn-"
+leaf fn 7 "defmacro"
+leaf fn 8 "\x02:dynamic"
+leaf fn 9 "vs.analyzer/reader-accum-push"
+leaf fn 10 "\x02:macro"
+leaf fn 11 "vs.analyzer/agg-prim-hint?"
+leaf fn 12 "\x02:prim-hint"
+leaf fn 13 "vs.analyzer/agg-spine-meta?"
+leaf fn 14 "\x02:spine-meta"
+leaf fn 15 "vs.analyzer/make-vector"
+leaf meta 0 "vs.analyzer/agg-flags"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01agg-flags"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01hn"
+leaf meta 10 "\x01nmf"
+leaf meta 11 "\x01attr"
+leaf meta 12 "\x01form"
+leaf meta 13 "\x01ns"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 [:or :nil t2] t3 t4] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/agg-flags" ["hn" "nmf" "attr" "form" "ns"] [1 :let "a" [2 :call "vs.analyzer/reader-accum-new"] [3 :let "a1" [4 :if [5 :let "or__0" [6 :call "vs.analyzer/f1-meta-rebind?" [7 :call "vs.analyzer/reader-symbol-meta-form" [8 :var "nmf"]]] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :if [13 :let "or__0'1" [14 :any "no-axiom ="] [15 :if [16 :var "or__0'1"] [17 :var "or__0'1"] [18 :let "or__1" [19 :any "no-axiom ="] [20 :if [21 :var "or__1"] [22 :var "or__1"] [23 :any "no-axiom ="]]]]] [24 :call "vs.analyzer/f1-meta-rebind?" [25 :var "attr"]] [26 :const :false]]]] [27 :call "vs.analyzer/reader-accum-push" [28 :var "a"] [29 :const :kw]] [30 :var "a"]] [31 :let "a2" [32 :if [33 :any "no-axiom ="] [34 :call "vs.analyzer/reader-accum-push" [35 :var "a1"] [36 :const :kw]] [37 :var "a1"]] [38 :let "a3" [39 :if [40 :call "vs.analyzer/agg-prim-hint?" [41 :var "form"] [42 :var "ns"]] [43 :call "vs.analyzer/reader-accum-push" [44 :var "a2"] [45 :const :kw]] [46 :var "a2"]] [47 :let "a4" [48 :if [49 :call "vs.analyzer/agg-spine-meta?" [50 :var "form"]] [51 :call "vs.analyzer/reader-accum-push" [52 :var "a3"] [53 :const :kw]] [54 :var "a3"]] [55 :call "vs.analyzer/make-vector" [56 :var "a4"]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

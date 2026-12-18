@@ -1,24 +1,42 @@
 vs-record 1
 name vs.analyzer/vs-wit-export-name
 source src/vs/analyzer.vs
-span sha256:f90af2963826cfcbc21c03c0a5afaa153bb70e1d74840aead7857df8f21187b5 555
-module fn fn.wasm sha256:9d52098147a08efa6bdd5efdcf11f1154082ab3f0fead5d874028aaefb485aca 3880 kind=1
-leaf fn 0 "@"
-leaf fn 1 "identity"
-leaf fn 2 "subs"
-leaf fn 3 "less-than"
-leaf fn 4 "/"
-leaf fn 5 "vs.analyzer/wit-name"
-leaf fn 6 "#"
-leaf fn 7 "str"
-leaf fn 8 "form-count"
-leaf fn 9 "js-nth"
-leaf fn 10 "values-equal"
+span sha256:165145cbb456c57af0b1d47e6cfe3b897eff4af742b1eedf0b3f389ae80e652e 568
+module fn fn.wasm sha256:2041d1be7134ad7b82e288ffc0c919759aa3561d907158dc45b0e80285d7282b 6084 kind=1
+module meta meta.wasm sha256:8ba343c4ad06f9ea53ade61b4e4a44380de27457e915f547807c08ea6ea5a60c 723 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "@"
+leaf fn 2 "vs.core/num-ge"
+leaf fn 3 "identity"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.core/byte-subs"
+leaf fn 6 "/"
+leaf fn 7 "vs.analyzer/wit-name"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "#"
+leaf fn 10 "str"
+leaf fn 11 "form-count"
+leaf fn 12 "js-nth"
+leaf fn 13 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/vs-wit-export-name"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-wit-export-name"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01pkg"
+leaf meta 10 "\x01iface"
+leaf meta 11 "\x01nm"
+leaf meta 12 "\x01exports"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-str-index
 inline vs.analyzer/wm-export-of
-type 1 [:all [t0 t1] [] [:fn [[[:or :nil :string] t0 [:or :nil :string] t1] [:or :nil :string]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-wit-export-name" ["pkg" "iface" "nm" "exports"] [1 :let "at" [2 :if [3 :any "no-axiom nil?"] [4 :const -1] [5 :call "vs.analyzer/vs-str-index" [6 :var "pkg"] [7 :const :other]]] [8 :let "base" [9 :if [10 :any "no-axiom <"] [11 :var "pkg"] [12 :any "no-axiom subs"]] [13 :let "full" [14 :if [15 :let "or__0" [16 :any "no-axiom nil?"] [17 :if [18 :var "or__0"] [19 :var "or__0"] [20 :any "no-axiom <"]]] [21 :const nil] [22 :any "no-axiom str"]] [23 :let "bare" [24 :if [25 :any "no-axiom nil?"] [26 :const nil] [27 :any "no-axiom str"]] [28 :if [29 :any "no-axiom not"] [30 :var "nm"] [31 :if [32 :let "and__0" [33 :var "full"] [34 :if [35 :var "and__0"] [36 :any "no-axiom not"] [37 :var "and__0"]]] [38 :var "full"] [39 :if [40 :let "and__0'1" [41 :var "bare"] [42 :if [43 :var "and__0'1"] [44 :any "no-axiom not"] [45 :var "and__0'1"]]] [46 :var "bare"] [47 :const nil]]]]]]]]]
-cost none :any 3
+type 1 [:all [t0 t1] [] [:fn [[[:or :nil :string] t0 :string t1] [:or :nil :string]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

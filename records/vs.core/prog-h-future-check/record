@@ -1,15 +1,16 @@
 vs-record 1
 name vs.core/prog-h-future-check
 source src/vs/core.vs
-span sha256:197a80c70228fed497f4f4642852b2edcb616a39db17b2b8ac60e906d6d04446 359
-module fn fn.wasm sha256:3e75384c28055e7e1574ec2b5e56a2f630639cc79551fae907d1a835d00430dc 1878 kind=1
+span sha256:518e3eedd08aa4f8c202940943cb365920ca7ae5af4c9a4babbcf70d8c5c15e4 391
+module fn fn.wasm sha256:444fda4e1fe34cf7db2cf94bfae81299cf9589f82ce65b7961800588088afb23 1900 kind=1
+module meta meta.wasm sha256:e2c59042fcd083f461953ec395224bb998262932a0047ff5c82c3e3e344fb64c 668 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
 leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "vs.core/-c2-get3"
 leaf fn 5 "java.util.concurrent.FutureTask"
-leaf fn 6 "values-equal"
+leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "vs.core/-atom?"
 leaf fn 8 "kind"
 leaf fn 9 "vs.core/rt-atom-meta-get"
@@ -28,11 +29,22 @@ leaf fn 21 "vs.core/prog-h-class-name"
 leaf fn 22 "vs.core/rt-scat"
 leaf fn 23 " cannot be cast to class java.util.concurrent.Future"
 leaf fn 24 "java.lang.ClassCastException"
+leaf meta 0 "vs.core/prog-h-future-check"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-future-check"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-future?
 inline vs.core/prog-h-throwable
 type 1 [:fn [[[:any :call-any]] [:any :call-any]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-future-check" ["x"] [1 :if [2 :any "no-axiom vs.core/prog-h-future?"] [3 :var "x"] [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :any "op throw"] [7 :any "op throw"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,20 +2,33 @@ vs-record 1
 name vs.analyzer/cljs-host-block?
 source src/vs/analyzer.vs
 span sha256:5de785765c3ce1f8bb73785ddb2420a71eb1c36e77aed812b4610b90ffbbea9a 468
-module fn fn.wasm sha256:055d24e85f187f1613f59ed06d91ae7b28a0b1fb89bd58635428bbb19cd6bcaf 1789 kind=1
+module fn fn.wasm sha256:3b0aeecc2c4bbd74117aa6851cd5be4013955c7290277ebcfb4532c141e5a4a4 1811 kind=1
+module meta meta.wasm sha256:07a1583abfef78ae28f4b9564f3ee43cd5cad62557cb813e35ea70825b2c8022 683 kind=0
 leaf fn 0 "vs.analyzer-scope/nsc-resolve-alias"
 leaf fn 1 "cljs.core"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "clojure.core"
 leaf fn 4 "Object"
 leaf fn 5 "cljs.core."
 leaf fn 6 "vs.analyzer/cljs-core-protocol?"
 leaf fn 7 "vs.analyzer-scope/nsc-resolve"
 leaf fn 8 "vs.analyzer-scope/nsc-defs-has?"
+leaf meta 0 "vs.analyzer/cljs-host-block?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cljs-host-block?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/cljs-core-alias?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cljs-host-block?" ["s" "ns"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :let "sn" [4 :any "no-axiom reader-symbol-ns"] [5 :let "nm" [6 :any "no-axiom reader-symbol-name"] [7 :if [8 :any "no-axiom not"] [9 :call "vs.analyzer/cljs-core-alias?" [10 :var "ns"] [11 :var "sn"]] [12 :if [13 :any "no-axiom ="] [14 :const :true] [15 :if [16 :any "no-axiom string-starts-with?"] [17 :const :true] [18 :if [19 :call "vs.analyzer/cljs-core-protocol?" [20 :var "nm"]] [21 :let "and__0" [22 :any "no-axiom nil?"] [23 :if [24 :var "and__0"] [25 :any "no-axiom not"] [26 :var "and__0"]]] [27 :const :false]]]]]]] [28 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

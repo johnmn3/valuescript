@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-dup-key
 source src/vs/core.vs
-span sha256:01df0d2ad13138bcafa9cc48340da0373af5a124d432e46a4a181e10ca24ca7f 135
+span sha256:cbf7c18cf6792a6673b74d68d7c55aa8bfef76b7d1f8c65393758fe282ea1381 143
 module fn fn.wasm sha256:dc4262daba32a599724efdf1e10a8cbe332cbf7ac9d491a45da4689869be15fb 557 kind=1
+module meta meta.wasm sha256:e9a6b75a00eaf7fa7189f9841028bd592dedd87ebb2e319c2eb71f5395fc4c40 658 kind=0
 leaf fn 0 "Duplicate key: "
 leaf fn 1 "vs.core/prog-h-str1"
 leaf fn 2 "vs.core/rt-scat"
@@ -12,10 +13,21 @@ leaf fn 5 "java.lang.IllegalArgumentException"
 leaf fn 6 "vs.core/rt-passoc"
 leaf fn 7 "\x02:message"
 leaf fn 8 "throw-error"
+leaf meta 0 "vs.core/prog-h-dup-key"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-dup-key"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01k"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-throwable
 type 1 [:fn [[[:any :call-any]] :none]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-dup-key" ["k"] [1 :any "op throw"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

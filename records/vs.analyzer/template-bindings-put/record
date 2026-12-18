@@ -1,12 +1,26 @@
 vs-record 1
 name vs.analyzer/template-bindings-put
 source src/vs/analyzer.vs
-span sha256:0f6e4c68e41731c7ce768d6ab81d46ea07f957de206ffe5ebf8bc906ca54e0ca 82
+span sha256:c2b865e508cad749f2c82f058465e35255dd6a34812758f78f92f3ae64acd2de 106
 module fn fn.wasm sha256:a7ef581dc2aeda50fc63b623a088580da32343a7a119df174eeb447664cb81dd 368 kind=1
+module meta meta.wasm sha256:62274b434443d75c54f114254c50e5b8fe669c2480ca2562cb9900af442d27f2 704 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-push"
+leaf meta 0 "vs.analyzer/template-bindings-put"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01template-bindings-put"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01b"
+leaf meta 10 "\x01k"
+leaf meta 11 "\x01v"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/template-bindings-put" ["b" "k" "v"] [1 :call "vs.analyzer/reader-accum-push" [2 :call "vs.analyzer/reader-accum-push" [3 :var "b"] [4 :var "k"]] [5 :var "v"]]]
-cost none :callee 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

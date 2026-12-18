@@ -2,13 +2,28 @@ vs-record 1
 name vs.analyzer/ua-names-has?
 source src/vs/analyzer.vs
 span sha256:9098bb708683c7268e74d73731efc292e4a57b53b414f6302b2b5bdcad0c8ed8 143
-module fn fn.wasm sha256:d6e42e74c31fa900ae75bd4ab0e9379d05f1ecdc1c2fc9bfe1e8632687647bf4 697 kind=1
+module fn fn.wasm sha256:29f666c9dea53c6ef6db84b01aaa65e04cae9aa8dceabee4bfef8730fe095a11 1807 kind=1
+module meta meta.wasm sha256:0f007aea81c7b7791f02fac6fa9dd5d65e52d84952dcbda3986ec93c9db03e32 681 kind=0
 leaf fn 0 "js-length"
-leaf fn 1 "js-nth"
-leaf fn 2 "values-equal"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/ua-names-has?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ua-names-has?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01names"
+leaf meta 10 "\x01nm"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ua-names-has?" ["names" "nm"] [1 :let "n" [2 :any "no-axiom js-length"] [3 :loop [["i" [4 :const 0]]] [5 :if [6 :any "no-axiom <"] [7 :if [8 :any "no-axiom ="] [9 :const :true] [10 :recur [11 :any "no-axiom +"]]] [12 :const :false]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

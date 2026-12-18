@@ -2,22 +2,42 @@ vs-record 1
 name vs.wasm.backend/uni-type
 source src/vs/wasm/backend.vs
 span sha256:c39e6f5fea12c52401b26c19080a28e612f2d61a0a2766c353f19204f7c09161 513
-module fn fn.wasm sha256:01f92c3411ca8343d52a51b0cb05eba137861c4b6a984401d15717b3c299036d 1056 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.compiler-utils/dsl-list0"
-leaf fn 2 "\x02:i32"
-leaf fn 3 "vs.compiler-utils/dsl-list1"
-leaf fn 4 "\x02:f64"
+module fn fn.wasm sha256:c7da55143bcff18d4784227c4f56951d16a91fa6c8444ebc329f80ba300b6730 2088 kind=1
+module meta meta.wasm sha256:48a0a4f6cb1ad6ccdadda949364ce621b0ffaa265f83a97f3a4fa259ec1bffd0 1038 kind=0
+leaf fn 0 "vs.core/rt-flist0"
+leaf fn 1 "\x02:i32"
+leaf fn 2 "vs.core/rt-flist1"
+leaf fn 3 "\x02:f64"
+leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.compiler-utils/form-repeat"
 leaf fn 6 "vs.compiler-utils/vec-form"
-leaf fn 7 "vs.compiler-utils/dsl-list2"
-leaf fn 8 "vs.core/rt-lng-bits"
-leaf fn 9 "vs.core/num-double"
-type 1 [:all [t0 t1] [[:Arith :sub t0 :long t1]] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
+leaf fn 7 "vs.core/rt-flist2"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "vs.core/num-sub"
+leaf fn 10 "vs.core/num-double"
+leaf meta 0 "vs.wasm.backend/uni-type"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01uni-type"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the frame's fixed type section (ra/wuni-functypes, and the wide variant's 9/10): typeidx -> (params ret), params a\x0a   vector form \xe2\x80\x94 0 [], 1 [i32], 2 [f64], t >= 3 t-1 i32s, each -> i32. A defn, not a def of the table: the builder keeps\x0a   literal defs only (host-type, above)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01t"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list0
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/dsl-list2
+type 1 [:all [t0 t1] [[:Arith :sub t0 :long t1]] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 typed 0 long>any fn$t0
 typed 1 double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/uni-type" ["t"] [1 :call "vs.compiler-utils/dsl-list2" [2 :call "vs.compiler-utils/vec-form" [3 :if [4 :any "no-axiom ="] [5 :call "vs.compiler-utils/dsl-list0"] [6 :if [7 :any "no-axiom ="] [8 :call "vs.compiler-utils/dsl-list1" [9 :const :kw]] [10 :if [11 :any "no-axiom ="] [12 :call "vs.compiler-utils/dsl-list1" [13 :const :kw]] [14 :call "vs.compiler-utils/form-repeat" [15 :any "no-axiom -"] [16 :const :kw]]]]]] [17 :const :kw]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

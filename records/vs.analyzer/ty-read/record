@@ -2,29 +2,43 @@ vs-record 1
 name vs.analyzer/ty-read
 source src/vs/analyzer.vs
 span sha256:64dd50e257ca266e2275f826b546eb6beacc3221fdb64c76afbd94cc3729185c 304
-module fn fn.wasm sha256:7bcb5ee9c414e3a1a64cecad66c20cc785d81e24daaf14ce1b6c91af6834ad9c 455 kind=1
-module clo-af1a75ab6663fca7 clo-af1a75ab6663fca7.wasm sha256:3ab99f363ac8215277f07ca195932c8794bef1f099250841695c91ae86c5eba2 1107 kind=1 cid=clo-af1a75ab6663fca7 capc=1 argc=0
+module fn fn.wasm sha256:cef6c2c21bcf9af3dce37988af3b6f1f219a58f190d314004c6958ea2bb35768 455 kind=1
+module clo-97da7f7dd26fe4d8 clo-97da7f7dd26fe4d8.wasm sha256:e0cd6239eaf371095cb4e967a5b85365be73835b3e37fa0de4c459dfcc2d1e7d 1499 kind=1 cid=clo-97da7f7dd26fe4d8 capc=1 argc=0
 module clo-15c2f24c54ef70c8 clo-15c2f24c54ef70c8.wasm sha256:eb338610ffd923e790ccf22a94e207e678ea3f1e85dfe47917a1f4c2a5ec5129 510 kind=1 cid=clo-15c2f24c54ef70c8 capc=0 argc=1
-leaf fn 0 "clo-af1a75ab6663fca7"
+module meta meta.wasm sha256:f7ae12f0ea16f45d2cee3122a3d0dafb560e6c980d037689bb473df23d5353d4 652 kind=0
+leaf fn 0 "clo-97da7f7dd26fe4d8"
 leaf fn 1 "clo-15c2f24c54ef70c8"
 leaf fn 2 "try-runtime"
-leaf clo-af1a75ab6663fca7 0 "string?"
-leaf clo-af1a75ab6663fca7 1 "vs.analyzer/ty-tok"
-leaf clo-af1a75ab6663fca7 2 "\x02:bad"
-leaf clo-af1a75ab6663fca7 3 "values-equal"
-leaf clo-af1a75ab6663fca7 4 "vs.analyzer/ty-parse"
-leaf clo-af1a75ab6663fca7 5 "vs.analyzer/ty-term-of"
-leaf clo-af1a75ab6663fca7 6 "vector?"
-leaf clo-af1a75ab6663fca7 7 "count"
-leaf clo-af1a75ab6663fca7 8 "nth"
-leaf clo-af1a75ab6663fca7 9 "$bad"
+leaf clo-97da7f7dd26fe4d8 0 "string?"
+leaf clo-97da7f7dd26fe4d8 1 "vs.analyzer/ty-tok"
+leaf clo-97da7f7dd26fe4d8 2 "\x02:bad"
+leaf clo-97da7f7dd26fe4d8 3 "identical?"
+leaf clo-97da7f7dd26fe4d8 4 "vs.analyzer/ty-parse"
+leaf clo-97da7f7dd26fe4d8 5 "vs.analyzer/ty-term-of"
+leaf clo-97da7f7dd26fe4d8 6 "vector?"
+leaf clo-97da7f7dd26fe4d8 7 "vs.core/rt-count-raw"
+leaf clo-97da7f7dd26fe4d8 8 "vs.core/char-count"
+leaf clo-97da7f7dd26fe4d8 9 "nth"
+leaf clo-97da7f7dd26fe4d8 10 "$bad"
+leaf clo-97da7f7dd26fe4d8 11 "vs.core/num-equals"
 leaf clo-15c2f24c54ef70c8 0 "java.lang.Throwable"
 leaf clo-15c2f24c54ef70c8 1 "vs.core/prog-h-catch?"
 leaf clo-15c2f24c54ef70c8 2 "throw-error"
+leaf meta 0 "vs.analyzer/ty-read"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-read"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-bad?
-type 1 [:fn [[:string] [:any :loop-widen]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-read" ["s"] [1 :any "op try"]]
-cost none :any 1
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-instance :Seqable "[:tuple]"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

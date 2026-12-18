@@ -1,17 +1,32 @@
 vs-record 1
 name vs.analyzer/ua-recur
 source src/vs/analyzer.vs
-span sha256:12dfc43f299179a6e6a92b8b879773a987ad08d63615f39767b5326713613bee 171
-module fn fn.wasm sha256:5c255619a4e51e8593c5650f346e96938a737a505467f1e6caa7bb6e51944192 741 kind=1
-leaf fn 0 "js-length"
-leaf fn 1 "js-nth"
-leaf fn 2 "vs.reader-host/sym"
-leaf fn 3 "vs.analyzer/reader-accum-push"
-leaf fn 4 "vs.analyzer/make-list"
+span sha256:c366d77938a8847b53948981531a4f177c543572add1f60b71b9b94c6946ae66 195
+module fn fn.wasm sha256:b253af26edaea1e0160ce33cf068874c06153b1cce1403bdd8d022de68d24afc 1559 kind=1
+module meta meta.wasm sha256:0af40803cff2ec37e39f5b515a0c9a2b84a7d32a281150d118249ce4076d15ce 673 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "js-length"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "vs.analyzer/reader-accum-push"
+leaf fn 6 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/ua-recur"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ua-recur"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01steps"
+leaf meta 10 "\x01mods"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ua-sym
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ua-recur" ["steps" "mods"] [1 :call "vs.analyzer/make-list" [2 :loop [["i" [3 :const 0]] ["a" [4 :var "steps"]]] [5 :if [6 :any "no-axiom <"] [7 :recur [8 :any "no-axiom +"] [9 :call "vs.analyzer/reader-accum-push" [10 :var "a"] [11 :call "vs.analyzer/ua-sym" [12 :any "no-axiom js-nth"]]]] [13 :var "a"]]]]]
-cost none :any 6
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

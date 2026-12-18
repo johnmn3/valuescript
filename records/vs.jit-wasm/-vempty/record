@@ -3,15 +3,26 @@ name vs.jit-wasm/-vempty
 source src/vs/jit_wasm.vs
 span sha256:dbdb8df9a2dea9e62bf54ff921f3572138c26ef57e46c9df5b2f95dd3a15bf59 30
 module fn fn.wasm sha256:ff3deda11b13af9fde09792a61368ad1f1c325ce337f629ecc51176821b22d8a 916 kind=1
+module meta meta.wasm sha256:8d7207206b3afbecbf283861ab1fbad0774b211d9cf1d49ddb447354a63cfbd8 636 kind=0
 leaf fn 0 "vs.jit-wasm/-ACC-CAP0"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.jit-wasm/-ACC-VEC-TK"
 leaf fn 3 "vs.jit-wasm/frame-create"
 leaf fn 4 "vs.jit-wasm/-ACCB-TK"
+leaf meta 0 "vs.jit-wasm/-vempty"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-vempty"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-acc-empty
 type 1 [:fn [[] [:any [:no-summary "vs.jit-wasm/frame-create"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/-vempty" [] [1 :call "vs.jit-wasm/-acc-empty"]]
-cost none :callee 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

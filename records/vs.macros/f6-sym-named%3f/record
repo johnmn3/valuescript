@@ -3,14 +3,27 @@ name vs.macros/f6-sym-named?
 source src/vs/macros.vs
 span sha256:7af627bd56add03de7a0e1b1c26ecde10bca0aa6620bcdd0b0aee2cb7d21e030 103
 module fn fn.wasm sha256:5dfd8d60dc7842e47cbccb6d38fc48fd61f6a1d06c2c6c16d94254ed7683439a 1295 kind=1
+module meta meta.wasm sha256:fb5dcaf2b7e631c2771d06d0c0524b87c8c1c29aa945ec80dc36cd9a518cd6c9 673 kind=0
 leaf fn 0 "vs.macros/-strict-eq"
 leaf fn 1 "clojure.core"
 leaf fn 2 "vs.reader-host/sym"
+leaf meta 0 "vs.macros/f6-sym-named?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-sym-named?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01nm"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 inline vs.macros/sym-named?
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/f6-sym-named?" ["f" "nm"] [1 :let "or__0" [2 :call "vs.macros/sym-named?" [3 :var "f"] [4 :var "nm"]] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :call "vs.macros/-val-eq" [9 :var "f"] [10 :call "vs.reader-host/sym" [11 :var "nm"] [12 :const :other]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,16 +1,31 @@
 vs-record 1
 name vs.core/prog--rem--2
 source src/vs/core.vs
-span sha256:6d024ec73f4df76a9db3797b092fc86e30fd5397ec7bdc37a580022d2a511202 144
-module fn fn.wasm sha256:648f1d88f122a80f3d7f39a293db44dbe61f967d21221181dd6702073fe53e6c 709 kind=1
+span sha256:b74f03f305519e6ab14757bfa2b55aa239289d5c75ac0e369106a200383832e3 214
+module fn fn.wasm sha256:3996e86b27be24571ed4c3dff706da470b9ab580ce4186b77a6e63ab57ba56fb 659 kind=1
+module meta meta.wasm sha256:4aecfa14638736882e4dc82d568f75f7c0a539f2acfec872f0292c43b3b84a72 666 kind=0
 leaf fn 0 "vs.core/rt-num"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-zero?"
 leaf fn 2 "vs.core/prog-h-div0"
 leaf fn 3 "vs.core/rt-trunc-div"
 leaf fn 4 "vs.core/prog-h-quot-finite"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-num"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--rem--2" ["a" "b"] [1 :let "n" [2 :any "no-axiom vs.core/rt-num"] [3 :let "d" [4 :any "no-axiom vs.core/rt-num"] [5 :if [6 :any "no-axiom ="] [7 :any "no-axiom vs.core/prog-h-div0"] [8 :any "no-axiom -"]]]]]
-cost none :any 2
+leaf fn 5 "vs.core/rt-js-mul"
+leaf fn 6 "vs.core/rt-js-sub"
+leaf meta 0 "vs.core/prog--rem--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--rem--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-js-sub"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

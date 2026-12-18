@@ -1,12 +1,27 @@
 vs-record 1
 name vs.core/vs-lookup-shape
 source src/vs/core.vs
-span sha256:b89d39a6dca56ae5ce3ed5079238e96b57b99e71755e770cdd1fca78e0fe0127 97
+span sha256:5b39c119ef04bf5191f10ca5809048b8da437cbc936b053090e2cc08ae52331b 105
 module fn fn.wasm sha256:4d6fc14ec02db8bbc1daa1c75773fc64af203afa4a95b8ceaec1514c297fc14a 351 kind=1
+module meta meta.wasm sha256:8af913123242188da59f665c09371927419d8d6cad0692c1f3501f4a103dba9f 749 kind=0
 leaf fn 0 "vs.core/lookup-shape"
+leaf meta 0 "vs.core/vs-lookup-shape"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-lookup-shape"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Look up a registered shape by id."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01shape-id"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/lookup-shape"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/vs-lookup-shape" ["shape-id"] [1 :any "no-axiom vs.core/lookup-shape"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

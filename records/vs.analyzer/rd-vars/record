@@ -3,10 +3,11 @@ name vs.analyzer/rd-vars
 source src/vs/analyzer.vs
 span sha256:0ce9db2796d89851372636db596a8eae2fad1824faf8b1c9ef11ef1a3dd986ec 24
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
+module meta meta.wasm sha256:38b5bde7e7f65576fe6ecdfb070fd12b3a3621f37ea2aa18103a15616f184417 409 kind=0
 leaf value 0 "atom"
+leaf meta 0 "vs.analyzer/rd-vars"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom :nil]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/rd-vars" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

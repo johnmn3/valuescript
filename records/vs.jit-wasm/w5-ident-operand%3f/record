@@ -2,18 +2,32 @@ vs-record 1
 name vs.jit-wasm/w5-ident-operand?
 source src/vs/jit_wasm.vs
 span sha256:3d35c1f1b250e77cabf75646643b35c657a4cd80f66f409e398b12998e4e9bae 165
-module fn fn.wasm sha256:7bfb6501f2ffd80f475f3e7f8a89653bcbf9fe129667b6b4a47d124719bc6a63 1007 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:be90d3cdc5dec7cd4b774d895e051999bc5bb908113cb887cf191d49396f4a08 1412 kind=1
+module meta meta.wasm sha256:a134a303c89f3e1fcc5320ea00bebbc57d788fc9a274132868beb1d78d674061 686 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "kind"
 leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "vs.jit-wasm/w5-rung-mt"
-leaf fn 4 "less-than"
-leaf fn 5 "vs.jit-wasm/w5-value-mt"
-leaf fn 6 "vs.jit-wasm/w6-mt-host"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.jit-wasm/w5-rung-mt"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.jit-wasm/w5-value-mt"
+leaf fn 7 "vs.jit-wasm/w6-mt-host"
+leaf meta 0 "vs.jit-wasm/w5-ident-operand?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-ident-operand?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01env"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-ident-kw-lit?
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-ident-operand?" ["x" "env"] [1 :let "or__0" [2 :call "vs.jit-wasm/w5-ident-kw-lit?" [3 :var "x"]] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "and__0" [8 :any "no-axiom ="] [9 :if [10 :var "and__0"] [11 :let "and__1" [12 :any "no-axiom <"] [13 :if [14 :var "and__1"] [15 :any "no-axiom ="] [16 :var "and__1"]]] [17 :var "and__0"]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

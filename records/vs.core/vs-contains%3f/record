@@ -1,9 +1,10 @@
 vs-record 1
 name vs.core/vs-contains?
 source src/vs/core.vs
-span sha256:42801653ae773e49f1f6692311e0eea7a47ad6d58c004484bfac6ce511117e8d 788
-module fn fn.wasm sha256:d04f75997f819dda292bb52960c22007d53592d90292a7555c088a0432378716 1978 kind=1
-leaf fn 0 "values-equal"
+span sha256:cfa5bbb261720c884e91c15fa97b3d2d44171b48c82933d14e65171595fb45a8 820
+module fn fn.wasm sha256:0b95a66237ac26478dfad1f7adeedf58846ce53edba8888d6c72cdbfd6eb3127 2014 kind=1
+module meta meta.wasm sha256:8d38b59137fe5ef6d06a4cd2f656f9a57aaa8f2195a841a0eb6916ee211ac30b 669 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.core/prog-h-tuple?"
 leaf fn 2 "vs.core/rt-coll-map-has?"
 leaf fn 3 "vs.core/hash-map-has-arm"
@@ -11,9 +12,21 @@ leaf fn 4 "vs.core/__vs-amContains"
 leaf fn 5 "vs.core/set-has-arm"
 leaf fn 6 "vs.core/vector-has-index-arm"
 leaf fn 7 "vs.core/coll-contains-rest"
+leaf meta 0 "vs.core/vs-contains?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-contains?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "\x01k"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.core/rt-coll-map-has?"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/vs-contains?" ["coll" "k"] [1 :let "tb" [2 :any "no-axiom type-byte"] [3 :if [4 :any "no-axiom ="] [5 :if [6 :any "no-axiom vs.core/prog-h-tuple?"] [7 :any "no-axiom vs.core/rt-coll-map-has?"] [8 :any "no-axiom vs.core/hash-map-has-arm"]] [9 :if [10 :any "no-axiom ="] [11 :any "no-axiom vs.core/__vs-amContains"] [12 :if [13 :any "no-axiom ="] [14 :if [15 :any "no-axiom vs.core/prog-h-tuple?"] [16 :any "no-axiom vs.core/rt-coll-map-has?"] [17 :any "no-axiom vs.core/set-has-arm"]] [18 :if [19 :any "no-axiom ="] [20 :any "no-axiom vs.core/vector-has-index-arm"] [21 :any "no-axiom vs.core/coll-contains-rest"]]]]]]]
-cost none :any 2
 layout value collection
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

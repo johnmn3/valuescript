@@ -2,20 +2,34 @@ vs-record 1
 name vs.analyzer/quote-built-num?
 source src/vs/analyzer.vs
 span sha256:717078d2e3c50fb646b01eac3d9b9967e886e5c08b2b0de4be8acb19426fad01 385
-module fn fn.wasm sha256:00e89b7523651d110a0fd79a0cc8614482cfc12861631b6722a042b469a415e5 1845 kind=1
+module fn fn.wasm sha256:c54a297f59d895a75e78cde462967b1b5dc8809f801e912459289c246970ff5d 2157 kind=1
+module meta meta.wasm sha256:0d35db21d0b5ab3d44ac8e1e3653ef5fbca25c8e49488b1edc1d18def754f2dc 683 kind=0
 leaf fn 0 "vs.analyzer/__vs-isNumberForm"
-leaf fn 1 "vs.analyzer/text-chars-ns?"
-leaf fn 2 "vs.analyzer/cljs-lowering?"
-leaf fn 3 "vs.core/rt-litkind"
-leaf fn 4 "values-equal"
+leaf fn 1 "vs.analyzer/cljs-lowering?"
+leaf fn 2 "vs.core/rt-litkind"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "vs.analyzer/form-set?"
 leaf fn 6 "form-count"
-leaf fn 7 "js-nth"
-leaf fn 8 "vs.analyzer/quote-built-num?"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "js-nth"
+leaf fn 9 "vs.analyzer/quote-built-num?"
+leaf meta 0 "vs.analyzer/quote-built-num?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01quote-built-num?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/quote-num-kind
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/quote-built-num?" ["x" "ns"] [1 :if [2 :call "vs.analyzer/__vs-isNumberForm" [3 :var "x"]] [4 :any "no-axiom not"] [5 :if [6 :let "or__0" [7 :any "no-axiom form-list?"] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :let "or__1" [12 :any "no-axiom form-vector?"] [13 :if [14 :var "or__1"] [15 :var "or__1"] [16 :let "or__2" [17 :any "no-axiom form-map?"] [18 :if [19 :var "or__2"] [20 :var "or__2"] [21 :call "vs.analyzer/form-set?" [22 :var "x"]]]]]]]] [23 :let "n" [24 :any "no-axiom form-count"] [25 :loop [["i" [26 :const 0]]] [27 :if [28 :any "no-axiom <"] [29 :if [30 :call "vs.analyzer/quote-built-num?" [31 :any "no-axiom form-nth"] [32 :var "ns"]] [33 :const :true] [34 :recur [35 :any "no-axiom +"]]] [36 :const :false]]]] [37 :const :false]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

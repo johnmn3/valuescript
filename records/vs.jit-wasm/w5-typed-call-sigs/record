@@ -2,7 +2,8 @@ vs-record 1
 name vs.jit-wasm/w5-typed-call-sigs
 source src/vs/jit_wasm.vs
 span sha256:acfb61d2b693e726433b0253c1cad063b9cf9499f29ca83b2ff0a09bb703dbc1 149
-module fn fn.wasm sha256:c494f0514168b131d4dc4616532d2462e1d7b856c625be8a41d24e46dd229cff 940 kind=1
+module fn fn.wasm sha256:61b2955c2ad56c780b681c9f68e374b7b04d5f4cf51673ad7f3ddccf7a4c9695 1069 kind=1
+module meta meta.wasm sha256:3797caf44a38c997159f902d523d332856161d267d2200bbb0475779441b1f1d 675 kind=0
 leaf fn 0 "vs.jit-wasm/w5-typed-def"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -12,12 +13,24 @@ leaf fn 5 "identical?"
 leaf fn 6 "body"
 leaf fn 7 "vs.jit-wasm/ir-get"
 leaf fn 8 "vs.jit-wasm/w5-typed-call-scan"
-leaf fn 9 "count"
+leaf fn 9 "vs.core/rt-count-raw"
+leaf fn 10 "vs.core/char-count"
+leaf meta 0 "vs.jit-wasm/w5-typed-call-sigs"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-typed-call-sigs"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01fn"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/w5-typed-caller
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:tuple]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-typed-call-sigs" ["fn"] [1 :if [2 :any "no-axiom nil?"] [3 :op "vector" []] [4 :let "v" [5 :call "vs.jit-wasm/w5-typed-call-scan" [6 :call "vs.jit-wasm/ir-body" [7 :var "fn"]] [8 :op "vector" []]] [9 :if [10 :any "no-axiom >"] [11 :op "vector" []] [12 :var "v"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

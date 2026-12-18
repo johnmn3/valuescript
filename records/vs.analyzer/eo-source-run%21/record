@@ -2,29 +2,45 @@ vs-record 1
 name vs.analyzer/eo-source-run!
 source src/vs/analyzer.vs
 span sha256:459ef0eb3de978d646d662ca8b6200cf193d1943325f8ba45b3f94516dd872ce 659
-module fn fn.wasm sha256:411880f59f1fecbf16e03bd8552ea4bd8c2ec28eb0d91c982bc6942a1ba42268 2843 kind=1
+module fn fn.wasm sha256:c94e543b1d8e9ffd959b73ec76c790a62ad4da986d01fa59381445a5fabf79fc 3311 kind=1
+module meta meta.wasm sha256:2b282ca589a3f7b42f960b367deae5c0383954ebdb24f5f1315a49d628a68d3a 668 kind=0
 leaf fn 0 "vs.reader/read-string-all"
 leaf fn 1 "js-length"
 leaf fn 2 "vs.analyzer-scope/nsc-new"
-leaf fn 3 "js-nth"
-leaf fn 4 "form-count"
-leaf fn 5 "ns"
-leaf fn 6 "values-equal"
-leaf fn 7 "vs.analyzer-scope/parse-ns-form"
-leaf fn 8 "Expected (ns ...) form"
-leaf fn 9 "vs.analyzer/host-throw-error"
-leaf fn 10 "vs.analyzer-scope/sc-new"
-leaf fn 11 "vs.analyzer/vs-analyze"
-leaf fn 12 "vs.analyzer/eo-note-top!"
-leaf fn 13 "count"
-leaf fn 14 "nth"
-leaf fn 15 "conj"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "js-nth"
+leaf fn 6 "form-count"
+leaf fn 7 "vs.core/num-gt"
+leaf fn 8 "ns"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "vs.analyzer-scope/parse-ns-form"
+leaf fn 11 "Expected (ns ...) form"
+leaf fn 12 "vs.analyzer/host-throw-error"
+leaf fn 13 "vs.analyzer-scope/sc-new"
+leaf fn 14 "vs.analyzer/vs-analyze"
+leaf fn 15 "vs.analyzer/eo-note-top!"
+leaf fn 16 "vs.core/rt-count-raw"
+leaf fn 17 "vs.core/char-count"
+leaf fn 18 "nth"
+leaf fn 19 "conj"
+leaf meta 0 "vs.analyzer/eo-source-run!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-source-run!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01src"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-ns-form-name
 inline vs.analyzer/eo-vadd
 inline vs.analyzer/parse-ns-form
 type 1 [:all [t0] [] [:fn [[t0] [:vec :string]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-source-run!" ["src"] [1 :let "acc" [2 :call "vs.reader/read-string-all" [3 :var "src"] [4 :const nil]] [5 :let "n" [6 :any "no-axiom js-length"] [7 :loop [["i" [8 :const 0]] ["ns" [9 :call "vs.analyzer-scope/nsc-new" [10 :const nil]]] ["out" [11 :op "vector" []]]] [12 :if [13 :any "no-axiom <"] [14 :let "form" [15 :any "no-axiom js-nth"] [16 :let "nn" [17 :call "vs.analyzer/eo-ns-form-name" [18 :var "form"]] [19 :let "ns2" [20 :if [21 :any "no-axiom nil?"] [22 :var "ns"] [23 :call "vs.analyzer/parse-ns-form" [24 :var "form"]]] [25 :let "_" [26 :call "vs.analyzer/vs-analyze" [27 :var "form"] [28 :call "vs.analyzer-scope/sc-new"] [29 :var "ns2"] [30 :const nil]] [31 :let "q" [32 :call "vs.analyzer/eo-note-top!" [33 :var "form"] [34 :var "ns2"]] [35 :recur [36 :any "no-axiom +"] [37 :var "ns2"] [38 :if [39 :any "no-axiom nil?"] [40 :var "out"] [41 :call "vs.analyzer/eo-vadd" [42 :var "out"] [43 :var "q"]]]]]]]]] [44 :var "out"]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

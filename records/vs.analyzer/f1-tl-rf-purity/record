@@ -1,36 +1,52 @@
 vs-record 1
 name vs.analyzer/f1-tl-rf-purity
 source src/vs/analyzer.vs
-span sha256:98ab7a9f756596aec9e1cda6b46c8352ca238d63c94c595acee6f7a3213656ce 1116
-module fn fn.wasm sha256:54df9a5f8b962d3126440a099bd0f418af9d4c6428122d5ae8303534ed9a64f0 3247 kind=1
+span sha256:399be7ea6449a00a9cf22f149af49b438730165727e6b8e0699e25cf74e27807 1128
+module fn fn.wasm sha256:f892ba2af73edbecf70d4fb76809b8887009360c2b8866a395d6c13b0d8307e6 3507 kind=1
+module meta meta.wasm sha256:674260db7afb1ecd697572a3c572f31b81b3f93aa2db4ffeb8402c1154465e1a 699 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "values-equal"
-leaf fn 3 "--vs-redef/"
-leaf fn 4 "str"
-leaf fn 5 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 6 "unknown"
-leaf fn 7 "vs.analyzer/agg-defs"
-leaf fn 8 "lookup-value"
-leaf fn 9 "deref"
-leaf fn 10 "vs.analyzer-scope/nsc-name"
-leaf fn 11 "/"
-leaf fn 12 "vs.analyzer/f6-direct-def-ent"
-leaf fn 13 "\x02:dynamic"
-leaf fn 14 "vs.analyzer/f6-direct-flag?"
-leaf fn 15 "\x02:macro"
-leaf fn 16 "vs.analyzer/f6-row-defn-parts"
-leaf fn 17 "fn"
-leaf fn 18 "clojure.core"
-leaf fn 19 "vs.reader-host/sym"
-leaf fn 20 "vs.analyzer/f1-tl-rewrite"
-leaf fn 21 "vs.analyzer/accumulator-3"
-leaf fn 22 "vs.analyzer/make-list"
-leaf fn 23 "vs.analyzer/f1-fn-purity"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "--vs-redef/"
+leaf fn 6 "str"
+leaf fn 7 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 8 "unknown"
+leaf fn 9 "vs.analyzer/agg-defs"
+leaf fn 10 "lookup-value"
+leaf fn 11 "deref"
+leaf fn 12 "vs.analyzer-scope/nsc-name"
+leaf fn 13 "/"
+leaf fn 14 "vs.analyzer/f6-direct-def-ent"
+leaf fn 15 "\x02:dynamic"
+leaf fn 16 "vs.analyzer/f6-direct-flag?"
+leaf fn 17 "\x02:macro"
+leaf fn 18 "vs.analyzer/f6-row-defn-parts"
+leaf fn 19 "fn"
+leaf fn 20 "clojure.core"
+leaf fn 21 "vs.reader-host/sym"
+leaf fn 22 "vs.analyzer/f1-tl-rewrite"
+leaf fn 23 "vs.analyzer/accumulator-3"
+leaf fn 24 "vs.analyzer/make-list"
+leaf fn 25 "vs.analyzer/f1-fn-purity"
+leaf meta 0 "vs.analyzer/f1-tl-rf-purity"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f1-tl-rf-purity"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01rf"
+leaf meta 10 "\x01locals"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-local?
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] [:any [:no-summary "vs.macros/purity-join"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f1-tl-rf-purity" ["rf" "locals" "ns"] [1 :if [2 :if [3 :any "no-axiom reader-symbol?"] [4 :any "no-axiom nil?"] [5 :const :false]] [6 :let "nm" [7 :any "no-axiom reader-symbol-name"] [8 :if [9 :let "or__0" [10 :call "vs.analyzer/f1-local?" [11 :var "locals"] [12 :var "nm"]] [13 :if [14 :var "or__0"] [15 :var "or__0"] [16 :call "vs.analyzer-scope/nsc-defs-has?" [17 :var "ns"] [18 :any "str of other than a text and a raw number"]]]] [19 :const :other] [20 :let "d" [21 :any "dom deref"] [22 :let "e" [23 :if [24 :any "no-axiom nil?"] [25 :const nil] [26 :call "vs.analyzer/f6-direct-def-ent" [27 :var "d"] [28 :any "no-axiom str"]]] [29 :let "parts" [30 :if [31 :any "no-axiom nil?"] [32 :const nil] [33 :if [34 :let "or__0'1" [35 :call "vs.analyzer/f6-direct-flag?" [36 :any "no-axiom form-nth"] [37 :const :kw]] [38 :if [39 :var "or__0'1"] [40 :var "or__0'1"] [41 :call "vs.analyzer/f6-direct-flag?" [42 :any "no-axiom form-nth"] [43 :const :kw]]]] [44 :const nil] [45 :call "vs.analyzer/f6-row-defn-parts" [46 :any "no-axiom form-nth"]]]] [47 :let "ps" [48 :if [49 :any "no-axiom nil?"] [50 :const nil] [51 :any "no-axiom form-nth"]] [52 :if [53 :if [54 :any "no-axiom nil?"] [55 :const :false] [56 :if [57 :any "no-axiom ="] [58 :any "no-axiom reader-symbol?"] [59 :const :false]]] [60 :call "vs.analyzer/f1-fn-purity" [61 :call "vs.analyzer/make-list" [62 :call "vs.analyzer/accumulator-3" [63 :call "vs.reader-host/sym" [64 :const :other] [65 :const :other]] [66 :var "ps"] [67 :call "vs.analyzer/f1-tl-rewrite" [68 :any "no-axiom form-nth"] [69 :any "no-axiom reader-symbol-name"] [70 :var "ns"]]]] [71 :const 1] [72 :var "locals"] [73 :var "ns"]] [74 :const :other]]]]]]]] [75 :const :other]]]
-cost none :any 3
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Join :string [:or :nil t7] [:or :nil t7]] [:Join :string t2 t3] [:Join :string t4 t5] [:Join :string t5 t6] [:Join [:or :nil :string] t11 t8] [:Join [:or :nil t1] :string t9] [:Join [:or :nil t7] :string t11] [:Join t3 :string [:or :nil t1]] [:Join t8 :string t2] [:Join t8 [:or :nil :string] t4] [:Join t9 [:or :nil t1] [:or :nil t10]]] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] [:or :nil t1]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

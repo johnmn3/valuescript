@@ -1,7 +1,13 @@
+clojure.core/merge
+list
 vs.core/lazy-tag
 vs.core/num-equals
 vs.core/num-long
+vs.core/prog-h-def-meta!
 vs.core/rt-kroot?
+vs.core/rt-kvmap-own
 vs.core/rt-nil?
+vs.core/rt-ns-of
 vs.core/rt-num?
+vs.core/rt-var-of-fn
 vs.macros/defn-core

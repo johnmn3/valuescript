@@ -1,18 +1,30 @@
 vs-record 1
 name vs.core/prog-h-delay?
 source src/vs/core.vs
-span sha256:73713f5f5a1cdf7dfa8ecedf80cc5713dfa5177a4335f7b8fcd13e99b36178e4 131
-module fn fn.wasm sha256:57971bb318b2a54abae9be2399286d6c339d5a6f61469444f3331df1861ec37d 685 kind=1
+span sha256:ce3ad846e817ea9031fbff818a2c8e7c2360cbdbc736c9a93a34ba299d048bb3 155
+module fn fn.wasm sha256:b11d26cdfc775839bd4005dd4f226c30f393762c8e2e4f7bcf0597028b67eeba 707 kind=1
+module meta meta.wasm sha256:a6866eb680d44c44c628de40c237df456737f3e57ccb1b157eb4f47a5020140d 656 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
 leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "vs.core/-c2-get3"
 leaf fn 5 "clojure.core/Delay"
-leaf fn 6 "values-equal"
+leaf fn 6 "vs.core/num-equals"
+leaf meta 0 "vs.core/prog-h-delay?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-delay?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-delay?" ["x"] [1 :if [2 :op "rt-map?" ["any"] [3 :var "x"]] [4 :if [5 :any "no-axiom vs.core/rt-sorted?"] [6 :const :false] [7 :any "no-axiom ="]] [8 :const :false]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

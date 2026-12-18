@@ -1,9 +1,8 @@
-+
-<
 assoc
+clojure.core/merge
 conj
-count
 get
+list
 nil?
 nth
 some?
@@ -12,7 +11,13 @@ vs.analyzer/ty-nil-or-other
 vs.analyzer/ty-nil-or?
 vs.analyzer/ty-out-ix
 vs.analyzer/ty-tv?
+vs.core/char-count
+vs.core/num-add
+vs.core/num-lt
+vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
+vs.core/rt-ns-of
 vs.core/rt-supersede
+vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core

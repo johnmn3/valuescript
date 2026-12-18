@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/m08-pr-str
 source src/vs/macros.vs
 span sha256:451cf92444dcedd8b43d3f3a1b63b5b1c5471fc1ed8ff5e3ee15ce2b2e710733 50
-module fn fn.wasm sha256:9654e7d72ef7f5edace74290b8731214989ca29be726e48daafd3dd997a057e8 1031 kind=1
+module fn fn.wasm sha256:8992110c4f262ce196938a381d22a05d56f8f2bf09cdff8736b9b7ad3d399f06 1568 kind=1
+module meta meta.wasm sha256:ab155a29316b7bb5c2f01bb53156c306e7f157c9a0a8dadef3b619f278e21c5e 654 kind=0
 leaf fn 0 "pr-str"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "vs.kernel-collections/reader_accum_new"
@@ -10,13 +11,26 @@ leaf fn 3 "vs.kernel-collections/reader_accum_push"
 leaf fn 4 "vs.form-runtime/isVector"
 leaf fn 5 "vs.form-runtime/isList"
 leaf fn 6 "vs.form-runtime/formCount"
-leaf fn 7 "vs.macros/-fnth"
-leaf fn 8 "vs.form-runtime/makeList"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.macros/-fnth"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "vs.form-runtime/makeList"
+leaf meta 0 "vs.macros/m08-pr-str"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01m08-pr-str"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list2
 inline vs.macros/-sym
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/m08-pr-str" ["x"] [1 :call "vs.macros/-list2" [2 :call "vs.macros/-sym" [3 :const :other]] [4 :var "x"]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

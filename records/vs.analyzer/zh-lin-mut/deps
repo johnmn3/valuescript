@@ -1,3 +1,5 @@
+clojure.core/merge
+list
 nil?
 vs.analyzer/accumulator-2
 vs.analyzer/zh-l
@@ -5,4 +7,8 @@ vs.analyzer/zh-onto
 vs.analyzer/zh-sym
 vs.analyzer/zh-target
 vs.analyzer/zh-upd!
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

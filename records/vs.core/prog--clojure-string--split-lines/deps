@@ -1,5 +1,11 @@
+clojure.core/merge
+list
 vs.core/deferred-text-range
 vs.core/deferred-text?
 vs.core/file-range?
+vs.core/prog-h-def-meta!
 vs.core/rt-cs-split
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

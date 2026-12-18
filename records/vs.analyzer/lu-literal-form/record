@@ -1,25 +1,52 @@
 vs-record 1
 name vs.analyzer/lu-literal-form
 source src/vs/analyzer.vs
-span sha256:651f0a2b4be0c2a9f9b8e1e0c0126f3a274852c269ba8c58e7b348ec13c83fa7 311
-module fn fn.wasm sha256:a0ef5fe691f01c604255f5e2aac6777bda6f0dbd2d42efb6324bdb5624dd5a28 1762 kind=1
-leaf fn 0 "form-count"
-leaf fn 1 "values-equal"
-leaf fn 2 "js-nth"
-leaf fn 3 "rt-setof-own"
-leaf fn 4 "rt-kvmap-own"
-leaf fn 5 "vs.core"
-leaf fn 6 "vs.reader-host/sym"
-leaf fn 7 "vs.analyzer/reader-accum-new"
-leaf fn 8 "vs.analyzer/reader-accum-push"
-leaf fn 9 "vs.analyzer/make-vector"
-leaf fn 10 "vs.analyzer/make-list"
+span sha256:87a88209e1d5d273f0e369a35cca46c45835b1a3da52fdaf65dfc5b1e8065d98 383
+module fn fn.wasm sha256:0b16915e14a98eda48023118f4c483be22d6441e384ac9aaca12e962ea363400 3137 kind=1
+module meta meta.wasm sha256:80ca544e1cc99493ea5c38adeded371abca0451de704452cc31989db111e7ae5 686 kind=0
+leaf fn 0 "vs.analyzer/shape-off-keys"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "VS_SHAPE_OFF"
+leaf fn 4 "System/getenv"
+leaf fn 5 "vs.analyzer/shape-off-parse"
+leaf fn 6 "reset!"
+leaf fn 7 "vs.core/rt-count-raw"
+leaf fn 8 "vs.core/char-count"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "nth"
+leaf fn 11 "lu"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "form-count"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "js-nth"
+leaf fn 16 "rt-setof-own"
+leaf fn 17 "rt-kvmap-own"
+leaf fn 18 "vs.core"
+leaf fn 19 "vs.reader-host/sym"
+leaf fn 20 "vs.analyzer/reader-accum-new"
+leaf fn 21 "vs.analyzer/reader-accum-push"
+leaf fn 22 "vs.analyzer/make-vector"
+leaf fn 23 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/lu-literal-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lu-literal-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01set?"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/lu-live-lit?
 inline vs.analyzer/mx-acc-onto
+inline vs.analyzer/shape-off?
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/lu-literal-form" ["form" "set?"] [1 :if [2 :call "vs.analyzer/lu-live-lit?" [3 :var "form"]] [4 :let "n" [5 :any "no-axiom form-count"] [6 :call "vs.analyzer/make-list" [7 :call "vs.analyzer/accumulator-2" [8 :call "vs.reader-host/sym" [9 :if [10 :var "set?"] [11 :const :other] [12 :const :other]] [13 :const :other]] [14 :if [15 :any "no-axiom ="] [16 :const nil] [17 :call "vs.analyzer/make-vector" [18 :call "vs.analyzer/mx-acc-onto" [19 :call "vs.analyzer/reader-accum-new"] [20 :var "form"] [21 :const 0] [22 :var "n"]]]]]]] [23 :const nil]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

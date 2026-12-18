@@ -1,15 +1,27 @@
 vs-record 1
 name vs.core/prog--clojure-walk--keywordize-keys
 source src/vs/core.vs
-span sha256:b3e88458ff9e80383b09280bb822e33d37a372c3ffed95441da5c858f8e3d4ec 82
+span sha256:3d24e4b9384e4a952d3b41c5969317f48e6563abc916b1e5562fdbb02100c97d 90
 module fn fn.wasm sha256:6f98efbcbb09ac0613abcd63d4de936ff392fa037f4b3b5eb2137c3753375f44 571 kind=1
+module meta meta.wasm sha256:559322f56a52090330e473b229bfb5f2323829f4e6a976bdb0fe206ea13f5288 700 kind=0
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-walk-kids"
 leaf fn 2 "vs.core/prog-h-walk-node"
+leaf meta 0 "vs.core/prog--clojure-walk--keywordize-keys"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--clojure-walk--keywordize-keys"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-walk-rec
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-call1"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--clojure-walk--keywordize-keys" ["m"] [1 :any "no-axiom vs.core/prog-h-walk-rec"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

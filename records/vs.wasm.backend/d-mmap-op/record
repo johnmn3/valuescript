@@ -2,27 +2,50 @@ vs-record 1
 name vs.wasm.backend/d-mmap-op
 source src/vs/wasm/backend.vs
 span sha256:15cee252b428e033355d3313b7e55e205ed0a14730e6dffbe6aaaf14851ab186 917
-module fn fn.wasm sha256:a820ab10035bfb8cbae0c76f87f1e9817aa46d01b0aa26ad41eb858a3f550268 1546 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "\x01wasm\x00i64-extend-i32-s"
-leaf fn 2 "\x01wasm\x00atomic-load"
-leaf fn 3 "\x02:i32"
-leaf fn 4 "vs.compiler-utils/dsl-list3"
-leaf fn 5 "vs.compiler-utils/dsl-list2"
-leaf fn 6 "\x01wasm\x00i32-load"
+module fn fn.wasm sha256:303225781eb0554f35eccdb4ba2718ffe771e1f26c7e94c8aef74b8ad155db67 3723 kind=1
+module meta meta.wasm sha256:6b7c18dfc9f8719b2f5acee655c5bc1bc466e9ed9e21782a098e8849db1b1166 921 kind=0
+leaf fn 0 "\x01wasm\x00atomic-load"
+leaf fn 1 "\x02:i32"
+leaf fn 2 "vs.core/rt-flist3"
+leaf fn 3 "\x01wasm\x00i64-extend-i32-s"
+leaf fn 4 "vs.core/rt-flist2"
+leaf fn 5 "\x01wasm\x00i32-load"
+leaf fn 6 "\x01wasm\x00i32-load8-u"
 leaf fn 7 "\x01wasm\x00i64-extend-i32-u"
-leaf fn 8 "\x01wasm\x00i32-load8-u"
-leaf fn 9 "\x01wasm\x00i32-load16-u"
-leaf fn 10 "\x01wasm\x00i64-load"
-leaf fn 11 "\x02:i64"
+leaf fn 8 "\x01wasm\x00i32-load16-u"
+leaf fn 9 "\x01wasm\x00i64-load"
+leaf fn 10 "\x02:i64"
+leaf fn 11 "vs.form-runtime/formNth"
 leaf fn 12 "\x01wasm\x00atomic-rmw-cas"
-leaf fn 13 "vs.compiler-utils/form-nth"
-leaf fn 14 "vs.compiler-utils/dsl-list5"
-leaf fn 15 "\x01wasm\x00atomic-rmw-add"
-leaf fn 16 "vs.compiler-utils/dsl-list4"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-mmap-op" ["op" "a" "vs"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.compiler-utils/dsl-list2" [4 :any "op quote"] [5 :call "vs.compiler-utils/dsl-list3" [6 :any "op quote"] [7 :const :kw] [8 :var "a"]]] [9 :if [10 :any "no-axiom ="] [11 :call "vs.compiler-utils/dsl-list2" [12 :any "op quote"] [13 :call "vs.compiler-utils/dsl-list2" [14 :any "op quote"] [15 :var "a"]]] [16 :if [17 :any "no-axiom ="] [18 :call "vs.compiler-utils/dsl-list2" [19 :any "op quote"] [20 :call "vs.compiler-utils/dsl-list2" [21 :any "op quote"] [22 :var "a"]]] [23 :if [24 :any "no-axiom ="] [25 :call "vs.compiler-utils/dsl-list2" [26 :any "op quote"] [27 :call "vs.compiler-utils/dsl-list2" [28 :any "op quote"] [29 :var "a"]]] [30 :if [31 :any "no-axiom ="] [32 :call "vs.compiler-utils/dsl-list2" [33 :any "op quote"] [34 :var "a"]] [35 :if [36 :any "no-axiom ="] [37 :call "vs.compiler-utils/dsl-list3" [38 :any "op quote"] [39 :const :kw] [40 :var "a"]] [41 :if [42 :any "no-axiom ="] [43 :call "vs.compiler-utils/dsl-list2" [44 :any "op quote"] [45 :call "vs.compiler-utils/dsl-list5" [46 :any "op quote"] [47 :const :kw] [48 :var "a"] [49 :call "vs.compiler-utils/form-nth" [50 :var "vs"] [51 :const 0]] [52 :call "vs.compiler-utils/form-nth" [53 :var "vs"] [54 :const 1]]]] [55 :call "vs.compiler-utils/dsl-list2" [56 :any "op quote"] [57 :call "vs.compiler-utils/dsl-list4" [58 :any "op quote"] [59 :const :kw] [60 :var "a"] [61 :call "vs.compiler-utils/form-nth" [62 :var "vs"] [63 :const 0]]]]]]]]]]]]
-cost none :any 2
+leaf fn 13 "vs.core/rt-flist5"
+leaf fn 14 "\x01wasm\x00atomic-rmw-add"
+leaf fn 15 "vs.core/rt-flist4"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "vs.core/num-equals"
+leaf meta 0 "vs.wasm.backend/d-mmap-op"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-mmap-op"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-mmap-op: memory arm op (40 load-i32 41 i32 42 u8 43 u16 44 i64 45 load-i64 46 cas-i32! 47 add-i32!) over the i32 address\x0a   form a and the i32 value forms vs, as an i64 form"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01op"
+leaf meta 12 "\x01a"
+leaf meta 13 "\x01vs"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list4
+inline vs.compiler-utils/dsl-list5
+inline vs.compiler-utils/form-nth
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

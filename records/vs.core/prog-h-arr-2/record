@@ -1,32 +1,47 @@
 vs-record 1
 name vs.core/prog-h-arr-2
 source src/vs/core.vs
-span sha256:6aa9dcfe1919ee875db940f1dbf6c4e35719b4cbf905f7b01146c305cd9eeb75 443
-module fn fn.wasm sha256:29739926585033dae7a13739cb08f79f962db78453dd20615d51b095d3eedb9e 1683 kind=1
+span sha256:9da09b9b69a25006015b30dc9923cce9a058d0fa61345a5a6d6e84844dd6143e 499
+module fn fn.wasm sha256:c3edbb0769deadecaf73121c8a8743ab084b921318465051655d9f5247687ac5 2155 kind=1
+module meta meta.wasm sha256:cdfb8aa3a19d4e549cd79f9c1086009cdb79c6e0280557d9e92fc9271e0b9451 681 kind=0
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/rt-char?"
 leaf fn 2 "vs.core/rt-bool?"
 leaf fn 3 "vs.core/prog-h-arr-coerce"
 leaf fn 4 "vs.core/rt-idx"
-leaf fn 5 "java.lang.NegativeArraySizeException"
-leaf fn 6 ""
-leaf fn 7 "vs.core/prog--str--2"
-leaf fn 8 "vs.core/prog-h-throwable"
-leaf fn 9 "throw-error"
-leaf fn 10 "vs.core/rt-acc-sized"
-leaf fn 11 "vs.core/rt-accpush"
-leaf fn 12 "vs.core/rt-arr-kind!"
-leaf fn 13 "vs.core/prog-h-arr-sized"
-leaf fn 14 "vs.core/prog--seq"
-leaf fn 15 "vs.core/rt-nil?"
-leaf fn 16 "less-than"
-leaf fn 17 "vs.core/prog--first"
-leaf fn 18 "vs.core/rt-acc-set"
-leaf fn 19 "vs.core/prog--next"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "java.lang.NegativeArraySizeException"
+leaf fn 7 ""
+leaf fn 8 "vs.core/prog--str--2"
+leaf fn 9 "vs.core/prog-h-throwable"
+leaf fn 10 "throw-error"
+leaf fn 11 "vs.core/rt-acc-sized"
+leaf fn 12 "vs.core/rt-accpush"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "vs.core/rt-arr-kind!"
+leaf fn 15 "vs.core/prog-h-arr-sized"
+leaf fn 16 "vs.core/prog--seq"
+leaf fn 17 "vs.core/rt-nil?"
+leaf fn 18 "vs.core/prog--first"
+leaf fn 19 "vs.core/rt-acc-set"
+leaf fn 20 "vs.core/prog--next"
+leaf meta 0 "vs.core/prog-h-arr-2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-arr-2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01k"
+leaf meta 10 "\x01n"
+leaf meta 11 "\x01init"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-coll-mkarr
 type 1 [:all [t0] [] [:fn [[t0 [:any :call-any] [:any :call-any]] [:any [:no-summary "vs.core/rt-arr-kind!"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-arr-2" ["k" "n" "init"] [1 :if [2 :if [3 :any "no-axiom vs.core/rt-num?"] [4 :const :true] [5 :if [6 :any "no-axiom vs.core/rt-char?"] [7 :const :true] [8 :any "no-axiom vs.core/rt-bool?"]]] [9 :any "no-axiom vs.core/rt-arr-kind!"] [10 :let "a" [11 :any "no-axiom vs.core/prog-h-arr-sized"] [12 :let "m" [13 :any "no-axiom vs.core/rt-idx"] [14 :loop [["q" [15 :any "no-axiom vs.core/prog--seq"]] ["i" [16 :const 0]]] [17 :if [18 :if [19 :any "no-axiom vs.core/rt-nil?"] [20 :const :false] [21 :any "no-axiom <"]] [22 :let "_" [23 :any "no-axiom vs.core/rt-acc-set"] [24 :recur [25 :any "no-axiom vs.core/prog--next"] [26 :any "no-axiom +"]]] [27 :var "a"]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

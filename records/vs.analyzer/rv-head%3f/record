@@ -2,16 +2,30 @@ vs-record 1
 name vs.analyzer/rv-head?
 source src/vs/analyzer.vs
 span sha256:7d7a40db4fcc4a910ed3fb798e745bb48a34a974865173d85aa472e18a9c7fe9 328
-module fn fn.wasm sha256:80acef17706515fda5fe0eb0a6dfd6e8419823022e37283ca71bc21634cb02ed 1410 kind=1
+module fn fn.wasm sha256:d5e918d34158057c793178ea85645e2b8805617c1cc7a02d1a77f2d50eccb1e7 1432 kind=1
+module meta meta.wasm sha256:43d57682a9e4a8e6d6f3e8f2f8936d27e4a7966d6d041a3751387c78718306be 686 kind=0
 leaf fn 0 "resolve"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "ns-resolve"
 leaf fn 3 "find-var"
 leaf fn 4 "vs.analyzer/scope-local"
 leaf fn 5 "vs.analyzer/rd-name-ok?"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/rv-head?" ["head" "scope" "ns"] [1 :if [2 :if [3 :any "no-axiom reader-symbol?"] [4 :any "no-axiom nil?"] [5 :const :false]] [6 :let "hn" [7 :any "no-axiom reader-symbol-name"] [8 :if [9 :let "or__0" [10 :any "no-axiom ="] [11 :if [12 :var "or__0"] [13 :var "or__0"] [14 :let "or__1" [15 :any "no-axiom ="] [16 :if [17 :var "or__1"] [18 :var "or__1"] [19 :any "no-axiom ="]]]]] [20 :if [21 :any "no-axiom nil?"] [22 :if [23 :any "no-axiom nil?"] [24 :const :false] [25 :call "vs.analyzer/rd-name-ok?" [26 :var "ns"] [27 :var "hn"]]] [28 :const :false]] [29 :const :false]]] [30 :const :false]]]
-cost none :any 3
+leaf meta 0 "vs.analyzer/rv-head?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rv-head?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01head"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1]] :boolean]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

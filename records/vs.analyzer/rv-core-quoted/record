@@ -1,17 +1,29 @@
 vs-record 1
 name vs.analyzer/rv-core-quoted
 source src/vs/analyzer.vs
-span sha256:8a086aa1063f8cb4d2e0ae85be0f23ab2070a12908fed4dfdaca8b454a2dc9e4 531
-module fn fn.wasm sha256:d8f03a2bef25ee0940010267f645fd116aed018c2586aa28cf0ef5a347e50040 1794 kind=1
+span sha256:0eeff5fc35d89b65d7d155fe624bc17611003f1318a6b1b68e44ac690af452ad 543
+module fn fn.wasm sha256:b1358f651681c726b4552be7d3277c06cbde826c3e1f15bfee26691841eb1a0c 1816 kind=1
+module meta meta.wasm sha256:e92876973721dff5c5340f36279aaed125df3411120f4e00e3b809d0a844d83f 666 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
 leaf fn 3 "quote"
 leaf fn 4 "clojure.core"
 leaf fn 5 "vs.analyzer/core-var?"
+leaf meta 0 "vs.analyzer/rv-core-quoted"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rv-core-quoted"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "reader-symbol-name"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/rv-core-quoted" ["x"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :any "no-axiom ="] [5 :const :false]] [6 :let "h" [7 :any "no-axiom form-nth"] [8 :let "s" [9 :any "no-axiom form-nth"] [10 :if [11 :if [12 :any "no-axiom reader-symbol?"] [13 :if [14 :any "no-axiom nil?"] [15 :if [16 :any "no-axiom ="] [17 :any "no-axiom reader-symbol?"] [18 :const :false]] [19 :const :false]] [20 :const :false]] [21 :let "q" [22 :any "no-axiom reader-symbol-ns"] [23 :let "nm" [24 :any "no-axiom reader-symbol-name"] [25 :if [26 :if [27 :let "or__0" [28 :any "no-axiom nil?"] [29 :if [30 :var "or__0"] [31 :var "or__0"] [32 :any "no-axiom ="]]] [33 :call "vs.analyzer/core-var?" [34 :var "nm"]] [35 :const :false]] [36 :var "nm"] [37 :const nil]]]] [38 :const nil]]]] [39 :const nil]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

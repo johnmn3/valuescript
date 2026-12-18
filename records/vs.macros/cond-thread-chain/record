@@ -2,9 +2,10 @@ vs-record 1
 name vs.macros/cond-thread-chain
 source src/vs/macros.vs
 span sha256:0766849bd037d0d5628d19e8103648c7ad945fee779b157d00d39f2694227a6e 729
-module fn fn.wasm sha256:7aa1333eefa71884bf4c153907863cfac2a73ef25c42b41a4ffc294cc962b719 2896 kind=1
+module fn fn.wasm sha256:87aba3f6966000e80e50661d9d70eaacaf9ca508907d59414f9dbce8899b0ebd 6466 kind=1
+module meta meta.wasm sha256:c8a22b198f4315d4fd4709fbc853d463f17c93d0e0c2f4ea30ad97fa553f5714 710 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
-leaf fn 1 "vs.macros/-even?"
+leaf fn 1 "vs.core/num-bnot"
 leaf fn 2 "cond-> requires even number of clauses"
 leaf fn 3 "cond->> requires even number of clauses"
 leaf fn 4 "java.lang.IllegalArgumentException"
@@ -20,20 +21,36 @@ leaf fn 13 "vs.kernel-collections/reader_accum_new"
 leaf fn 14 "vs.kernel-collections/reader_accum_push"
 leaf fn 15 "vs.form-runtime/isVector"
 leaf fn 16 "vs.form-runtime/isList"
-leaf fn 17 "vs.macros/-fnth"
-leaf fn 18 "vs.form-runtime/makeVector"
-leaf fn 19 "vs.macros/cond-thread-step"
-leaf fn 20 "vs.macros/-form-conj2"
-leaf fn 21 "let"
-leaf fn 22 "vs.form-runtime/makeList"
+leaf fn 17 "vs.core/rt-lng-bits"
+leaf fn 18 "vs.core/num-lt"
+leaf fn 19 "vs.macros/-fnth"
+leaf fn 20 "vs.form-runtime/makeVector"
+leaf fn 21 "vs.macros/cond-thread-step"
+leaf fn 22 "vs.macros/-form-conj2"
+leaf fn 23 "let"
+leaf fn 24 "vs.form-runtime/makeList"
+leaf meta 0 "vs.macros/cond-thread-chain"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cond-thread-chain"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01clauses"
+leaf meta 11 "\x01thread-first?"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline vs.macros/-even?
 inline vs.macros/-list3
 inline vs.macros/-make-vector
 inline vs.macros/-throw-err
 inline vs.macros/-vec2
 inline vs.macros/tmp-sym
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/cond-thread-chain" ["x" "clauses" "thread-first?"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "clauses"]] [4 :if [5 :any "no-axiom not"] [6 :call "vs.macros/-throw-err" [7 :if [8 :var "thread-first?"] [9 :const :other] [10 :const :other]]] [11 :let "g" [12 :call "vs.macros/tmp-sym" [13 :const :other] [14 :const 0]] [15 :let "arrow" [16 :call "vs.reader-host/sym" [17 :if [18 :var "thread-first?"] [19 :const :other] [20 :const :other]] [21 :const :other]] [22 :loop [["i" [23 :const 0]] ["bindings" [24 :call "vs.macros/-vec2" [25 :var "g"] [26 :var "x"]]]] [27 :if [28 :any "no-axiom <"] [29 :recur [30 :any "no-axiom +"] [31 :call "vs.macros/-form-conj2" [32 :var "bindings"] [33 :var "g"] [34 :call "vs.macros/cond-thread-step" [35 :var "clauses"] [36 :var "i"] [37 :var "g"] [38 :var "arrow"]]]] [39 :call "vs.macros/-list3" [40 :call "vs.reader-host/sym" [41 :const :other] [42 :const :other]] [43 :call "vs.macros/-make-vector" [44 :var "bindings"]] [45 :if [46 :any "no-axiom <"] [47 :call "vs.macros/cond-thread-step" [48 :var "clauses"] [49 :var "i"] [50 :var "g"] [51 :var "arrow"]] [52 :var "g"]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

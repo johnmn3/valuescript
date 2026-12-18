@@ -3,13 +3,26 @@ name vs.analyzer/sbv-sym
 source src/vs/analyzer.vs
 span sha256:eaa53cd73f212e1e0b441ea310fbb933906bac819c7749ecf84a29122bb42367 68
 module fn fn.wasm sha256:ec77d08e4f8e4d612a4590518485cfd7d912c9f4e85f9ef46c0974280034ce66 405 kind=1
+module meta meta.wasm sha256:53ac43b0f999b64d7241ea2c71cf4bff17c31e85b50ae4e279a7360f048b034c 664 kind=0
 leaf fn 0 "sbvr__"
 leaf fn 1 "_"
 leaf fn 2 "str"
 leaf fn 3 "vs.reader-host/sym"
+leaf meta 0 "vs.analyzer/sbv-sym"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sbv-sym"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01k"
+leaf meta 10 "\x01s"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[:string :string] [:any [:no-summary "vs.reader-host/sym"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/sbv-sym" ["k" "s"] [1 :call "vs.reader-host/sym" [2 :any "no-axiom str"] [3 :const nil]]]
-cost none :any 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

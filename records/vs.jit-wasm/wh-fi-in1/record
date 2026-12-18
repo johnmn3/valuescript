@@ -2,17 +2,21 @@ vs-record 1
 name vs.jit-wasm/wh-fi-in1
 source src/vs/jit_wasm.vs
 span sha256:fc06d25e5a1297ee741195fefbc7a05cbea5b43ce83caf3a114e9824233027d7 21
-module fn fn.wasm sha256:23d9dce3baeae61a1d55e95fe8a97fd592e031345ad280618250b3b3925b12e7 337 kind=1
+module fn fn.wasm sha256:ea06b0fba41c58667605779207b11f20cda6f848ae41dd5ad4af366a9a9e3906 315 kind=1
+module meta meta.wasm sha256:6212ec463d577bc85c0df11e98374e21919d0731821f4fbf57115275d25e7789 640 kind=0
+leaf meta 0 "vs.jit-wasm/wh-fi-in1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wh-fi-in1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :long]]
-typed 0 >long fn$t0
-cost v1 resources=blocks,c15,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/wh-fi-in1" [] [1 :const 7]]
-cost lp c.1 0
-cost lp b.1 0
-cost lp s.1 136
-cost bound blocks 0
-cost bound c15 0
-cost bound sigma 136
-cost kept blocks 0
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

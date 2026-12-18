@@ -2,23 +2,39 @@ vs-record 1
 name vs.macros/expand-deftype-leg
 source src/vs/macros.vs
 span sha256:dff2b654ce0cfb89d8d84726cadf4e6df3493eed1995a53f00dfd93e514cbc9a 91
-module fn fn.wasm sha256:ac2ad534c02e62ffd956f5ef15007eab5d4b4a3504b5d50eb899a1fc87c0d053 1083 kind=1
+module fn fn.wasm sha256:6f770dedab102d4f0b8f0a6a0bee17b6e3e9421287264bbdd1b3ba9f31e9c926 1620 kind=1
+module meta meta.wasm sha256:1a54cefe419fc9ef159a433a21b0eeb7c32319ef49c02c50d041e31ad37e95a6 705 kind=0
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.form-runtime/isVector"
 leaf fn 2 "vs.form-runtime/isList"
 leaf fn 3 "vs.form-runtime/formCount"
-leaf fn 4 "vs.macros/-fnth"
-leaf fn 5 "vs.kernel-collections/reader_accum_push"
-leaf fn 6 "vs.form-runtime/makeVector"
-leaf fn 7 "cell"
-leaf fn 8 "vs.cljs"
-leaf fn 9 "vs.reader-host/sym"
-leaf fn 10 "vs.macros/expand-deftype-leg-k*"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.macros/-fnth"
+leaf fn 6 "vs.kernel-collections/reader_accum_push"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.form-runtime/makeVector"
+leaf fn 9 "cell"
+leaf fn 10 "vs.cljs"
+leaf fn 11 "vs.reader-host/sym"
+leaf fn 12 "vs.macros/expand-deftype-leg-k*"
+leaf meta 0 "vs.macros/expand-deftype-leg"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01expand-deftype-leg"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01qname"
+leaf meta 10 "\x01tname"
+leaf meta 11 "\x01form"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-vec0
 inline vs.macros/expand-deftype-leg*
 type 1 [:all [t0 t1] [[:Join t0 :string :string]] [:fn [[t0 :string t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/expand-deftype-leg" ["qname" "tname" "form"] [1 :call "vs.macros/expand-deftype-leg*" [2 :var "qname"] [3 :var "tname"] [4 :var "form"] [5 :call "vs.macros/-vec0"]]]
-cost none :callee 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

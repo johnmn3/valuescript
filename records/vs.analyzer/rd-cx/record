@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/rd-cx
 source src/vs/analyzer.vs
-span sha256:d404491e019e249ac291e19edbf48f9b494adeb8c3b908cd03d9d96cc71cd685 433
+span sha256:193a538e4009d49c622086f4b2862feca860d0a4d6d4375993420ec5ea730ab7 541
 module fn fn.wasm sha256:c40c34c372d4ca1578982b3d078a615d1b3d6387ede5397a18ed902bdaa21d52 743 kind=1
+module meta meta.wasm sha256:a8df0ba16d1300dc4a3ebeae98c7e09dab04031eb89f4140fc213ead3a4af5e3 649 kind=0
 leaf fn 0 "vs.analyzer/agg-defs"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -12,9 +13,20 @@ leaf fn 5 "vs.analyzer-scope/nsc-name"
 leaf fn 6 "/"
 leaf fn 7 "str"
 leaf fn 8 "vs.analyzer/accumulator-6"
+leaf meta 0 "vs.analyzer/rd-cx"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rd-cx"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ns"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/rd-cx" ["ns"] [1 :let "d" [2 :any "dom deref"] [3 :call "vs.analyzer/make-vector" [4 :call "vs.analyzer/accumulator-6" [5 :call "vs.analyzer/make-vector" [6 :call "vs.analyzer/reader-accum-new"]] [7 :if [8 :any "no-axiom nil?"] [9 :call "vs.analyzer/make-vector" [10 :call "vs.analyzer/reader-accum-new"]] [11 :var "d"]] [12 :any "str of other than a text and a raw number"] [13 :call "vs.analyzer/make-vector" [14 :call "vs.analyzer/reader-accum-new"]] [15 :call "vs.analyzer/make-vector" [16 :call "vs.analyzer/reader-accum-new"]] [17 :var "ns"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

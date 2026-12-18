@@ -1,6 +1,12 @@
-=
+clojure.core/merge
+list
 nil?
-subs
+vs.core/byte-subs
+vs.core/num-equals
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.jit-wasm/-u5-strget
 vs.jit-wasm/ir-get
 vs.jit-wasm/wasm-intern-str

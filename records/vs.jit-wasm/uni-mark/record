@@ -3,10 +3,22 @@ name vs.jit-wasm/uni-mark
 source src/vs/jit_wasm.vs
 span sha256:58b62204de19338754215ab0f26033cdfb3f863c2906fc351ff0761ff73a7f80 81
 module fn fn.wasm sha256:3ad316600cda21ff923f4159611c117a4ec6937baf73412dabce491b0cfb7300 548 kind=1
+module meta meta.wasm sha256:f135a1b81927db47ba9e35402016891a8b32c102df158e53a5466760a7afe2b5 655 kind=0
 leaf fn 0 "_wbSlab"
+leaf meta 0 "vs.jit-wasm/uni-mark"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01uni-mark"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/uni-mark" ["mb"] [1 :let "_" [2 :if [3 :any "op interop-prop"] [4 :call "vs.jit-wasm/frame-set-slot-offset" [5 :var "mb"] [6 :const 43] [7 :const :true]] [8 :const nil]] [9 :const nil]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

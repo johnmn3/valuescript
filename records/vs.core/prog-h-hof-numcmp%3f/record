@@ -2,17 +2,29 @@ vs-record 1
 name vs.core/prog-h-hof-numcmp?
 source src/vs/core.vs
 span sha256:68be72e9b4818e55bde5bbd346c9ab930f102202b9a0639538c4457026ca3e55 222
-module fn fn.wasm sha256:77de28d8f186300f8492efcc76a11c4e85af4abe8283626035952926ff8e1516 953 kind=1
+module fn fn.wasm sha256:49a2dfba3711d14300565b318427ec02d68b0db179f3a7ba76276426ab486147 3179 kind=1
+module meta meta.wasm sha256:ece3d2b44668bda930bab5ebd124baf16d749003ecf79db29bfb888dca3ea858 667 kind=0
 leaf fn 0 "vs.core/num-lt"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.core/num-gt"
-leaf fn 3 "vs.core/num-le"
-leaf fn 4 "vs.core/num-ge"
-leaf fn 5 "vs.core/num-equals"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/num-gt"
+leaf fn 4 "vs.core/num-le"
+leaf fn 5 "vs.core/num-ge"
 leaf fn 6 "=="
+leaf meta 0 "vs.core/prog-h-hof-numcmp?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-hof-numcmp?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-hof-numcmp?" ["nm"] [1 :if [2 :any "no-axiom ="] [3 :const :true] [4 :if [5 :any "no-axiom ="] [6 :const :true] [7 :if [8 :any "no-axiom ="] [9 :const :true] [10 :if [11 :any "no-axiom ="] [12 :const :true] [13 :if [14 :any "no-axiom ="] [15 :const :true] [16 :any "no-axiom ="]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

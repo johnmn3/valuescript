@@ -2,15 +2,30 @@ vs-record 1
 name vs.analyzer/wit-at?
 source src/vs/analyzer.vs
 span sha256:b6da1f9b46996acbc7ffd14c975e01bda2c5f0555dc13a2ae1e8a3c331c742ee 179
-module fn fn.wasm sha256:9418a9af7b3dcaeffaf3be73a8e30f49b6237a2b2284f12c90fa9d1dd7157031 860 kind=1
+module fn fn.wasm sha256:454a823d39c52085d1e7de02f0259c34abebe046ea6ee339a9f6b2881fc628f0 882 kind=1
+module meta meta.wasm sha256:ab30d80586b515ed79cb2d4b4f6d5aa9253ad8de073c69761f1e699e4cfe115c 699 kind=0
 leaf fn 0 "js-nth"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/wit-at?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wit-at?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01toks"
+leaf meta 10 "\x01pos"
+leaf meta 11 "\x01kind"
+leaf meta 12 "\x01text"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/wit-token
 inline vs.analyzer/wit-token-kind
 inline vs.analyzer/wit-token-text
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/wit-at?" ["toks" "pos" "kind" "text"] [1 :let "t" [2 :call "vs.analyzer/wit-token" [3 :var "toks"] [4 :var "pos"]] [5 :if [6 :any "no-axiom not"] [7 :const :false] [8 :if [9 :any "no-axiom nil?"] [10 :const :true] [11 :any "no-axiom ="]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

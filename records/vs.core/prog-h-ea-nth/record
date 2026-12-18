@@ -1,35 +1,51 @@
 vs-record 1
 name vs.core/prog-h-ea-nth
 source src/vs/core.vs
-span sha256:f1f2b01b960cea4f38081858ba4411b61172cbbb57135d9672840b88ffdf9e40 436
-module fn fn.wasm sha256:ff64d2e4efef85f0a6f69359f98f6158c64183536da15a1e5e3ead3d72a304ea 1455 kind=1
+span sha256:6883a1dc0ea23c47d8dabf0d21676bc26ef967965a1f1d40040aea0c00c3301e 468
+module fn fn.wasm sha256:d95c221cbecb521f5c95374b4d214fa0f3e22eb6a51f6185016aa10ad9258a9c 1657 kind=1
+module meta meta.wasm sha256:4a92e8ead6d65c1beb430cd01cc6884a192ccfab686e270c8886e1aacbeae67d 696 kind=0
 leaf fn 0 "vs.core/prog-h-int-cast"
 leaf fn 1 "vs.core/rt-epoch-pin"
 leaf fn 2 "vs.core/rt-atom-peek"
 leaf fn 3 "n"
 leaf fn 4 "vs.core/rt-atom-meta-get"
-leaf fn 5 "greater-or-equal"
-leaf fn 6 "vs.core/rt-epoch-unpin"
-leaf fn 7 "java.lang.ArrayIndexOutOfBoundsException"
-leaf fn 8 "Index "
-leaf fn 9 "vs.core/rt-str1"
-leaf fn 10 "vs.core/rt-scat"
-leaf fn 11 " out of bounds for length "
-leaf fn 12 "vs.core/prog-h-throwable"
-leaf fn 13 "throw-error"
-leaf fn 14 "vs.core/rt-map?"
-leaf fn 15 "vs.core/rt-coll-map-has?"
-leaf fn 16 "vs.core/rt-nil"
-leaf fn 17 "vs.core/-c2-get3"
-leaf fn 18 "\x02:vs--ea-b"
-leaf fn 19 "vs.core/rt-aget1"
-leaf fn 20 "vs.core/prog-h-ea-held"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/num-ge"
+leaf fn 7 "vs.core/rt-epoch-unpin"
+leaf fn 8 "java.lang.ArrayIndexOutOfBoundsException"
+leaf fn 9 "Index "
+leaf fn 10 "vs.core/rt-str1"
+leaf fn 11 "vs.core/rt-scat"
+leaf fn 12 " out of bounds for length "
+leaf fn 13 "vs.core/prog-h-throwable"
+leaf fn 14 "throw-error"
+leaf fn 15 "vs.core/rt-map?"
+leaf fn 16 "vs.core/rt-coll-map-has?"
+leaf fn 17 "vs.core/rt-nil"
+leaf fn 18 "vs.core/-c2-get3"
+leaf fn 19 "\x02:vs--ea-b"
+leaf fn 20 "vs.core/rt-aget1"
+leaf fn 21 "vs.core/prog-h-ea-held"
+leaf meta 0 "vs.core/prog-h-ea-nth"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-ea-nth"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01h"
+leaf meta 10 "\x01k"
+leaf meta 11 "\x01d"
+leaf meta 12 "\x01dflt?"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-aioobe
 inline vs.core/prog-h-ea-at
 inline vs.core/prog-h-ea-n
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :sub :long t1 t4] [:Join t1 :long [:any [:no-summary "vs.core/rt-struct-shape"]]] [:Join t4 t1 t5]] [:fn [[t0 t1 t2 [:or :nil t3]] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-ea-nth" ["h" "k" "d" "dflt?"] [1 :let "i" [2 :any "no-axiom vs.core/prog-h-int-cast"] [3 :let "e" [4 :any "no-axiom vs.core/rt-epoch-pin"] [5 :let "root" [6 :any "no-axiom vs.core/rt-atom-peek"] [7 :let "n" [8 :any "no-axiom vs.core/prog-h-ea-n"] [9 :if [10 :if [11 :any "no-axiom <"] [12 :const :true] [13 :any "no-axiom >="]] [14 :let "_" [15 :if [16 :any "no-axiom >="] [17 :any "no-axiom vs.core/rt-epoch-unpin"] [18 :const nil]] [19 :if [20 :var "dflt?"] [21 :var "d"] [22 :any "no-axiom vs.core/prog-h-aioobe"]]] [23 :let "v" [24 :any "no-axiom vs.core/prog-h-ea-at"] [25 :let "_'1" [26 :if [27 :any "no-axiom >="] [28 :any "no-axiom vs.core/rt-epoch-unpin"] [29 :const nil]] [30 :any "no-axiom vs.core/prog-h-ea-held"]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

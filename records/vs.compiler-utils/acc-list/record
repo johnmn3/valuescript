@@ -3,10 +3,25 @@ name vs.compiler-utils/acc-list
 source src/vs/compiler_utils.vs
 span sha256:d2f0f185bfd440ff401475a62922e6f8c00fbaf3103f60628c8cfa691b48b5cd 92
 module fn fn.wasm sha256:09919ec416bb6b9c8627f5dc8d6fb1a6414581b4880f9e406f036d0d43909840 355 kind=1
+module meta meta.wasm sha256:91a73fe66c7aca3e39c30395d514091ddeaf06cd5b5afae4a8d7dc5db09cf518 756 kind=0
 leaf fn 0 "vs.form-runtime/makeList"
+leaf meta 0 "vs.compiler-utils/acc-list"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.compiler-utils"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01acc-list"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the accumulator's elements as a list form"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.compiler-utils/acc-list" ["a"] [1 :call "vs.form-runtime/makeList" [2 :var "a"]]]
-cost none :callee 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

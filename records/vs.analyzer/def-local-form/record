@@ -1,32 +1,47 @@
 vs-record 1
 name vs.analyzer/def-local-form
 source src/vs/analyzer.vs
-span sha256:3a27a08867d8dc4f2abc4ae715681c7fbec6018f4c31ff894d2cf4ce08e7ac9e 1007
-module fn fn.wasm sha256:5e1b90cbb9f32b04126e3e88bf761b11f5f5b760cd62f6efe5e76f0b33a88379 1837 kind=1
+span sha256:52503716df6fa0eca58ffc4726cefb69a016895359eea2de9c4241332da2956f 1175
+module fn fn.wasm sha256:f7c379cdde38c9c6ac16e6c203617488ed60710cddcd04fa3d415ce0f4a45544 2141 kind=1
+module meta meta.wasm sha256:883084a17048b08336b8e9651a4ad26b8babcce3a8dde50d2168f326bae867ae 698 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "var"
 leaf fn 4 "vs.analyzer/reader-symbol"
 leaf fn 5 "vs.analyzer/accumulator-2"
 leaf fn 6 "vs.analyzer/make-list"
 leaf fn 7 "vs.analyzer/user-def-meta?"
-leaf fn 8 "vs.analyzer/def-var-meta-form"
-leaf fn 9 "alter-var-root"
-leaf fn 10 "fn"
-leaf fn 11 "_"
-leaf fn 12 "vs.analyzer/accumulator-1"
-leaf fn 13 "vs.analyzer/make-vector"
-leaf fn 14 "vs.analyzer/accumulator-3"
-leaf fn 15 "do"
-leaf fn 16 "prog-h-def-meta!"
-leaf fn 17 "vs.core"
-leaf fn 18 "vs.reader-host/sym"
-leaf fn 19 "vs.analyzer/accumulator-4"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.analyzer/def-var-meta-form"
+leaf fn 10 "alter-var-root"
+leaf fn 11 "fn"
+leaf fn 12 "_"
+leaf fn 13 "vs.analyzer/accumulator-1"
+leaf fn 14 "vs.analyzer/make-vector"
+leaf fn 15 "vs.analyzer/accumulator-3"
+leaf fn 16 "do"
+leaf fn 17 "prog-h-def-meta!"
+leaf fn 18 "vs.core"
+leaf fn 19 "vs.reader-host/sym"
+leaf fn 20 "vs.analyzer/accumulator-4"
+leaf meta 0 "vs.analyzer/def-local-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01def-local-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01ns"
+leaf meta 11 "\x01dmeta"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/def-local-init-idx
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/def-local-form" ["form" "ns" "dmeta"] [1 :let "nsym" [2 :any "no-axiom form-nth"] [3 :let "i" [4 :call "vs.analyzer/def-local-init-idx" [5 :var "form"]] [6 :let "v" [7 :call "vs.analyzer/make-list" [8 :call "vs.analyzer/accumulator-2" [9 :call "vs.analyzer/reader-symbol" [10 :const :other]] [11 :var "nsym"]]] [12 :let "vm" [13 :if [14 :call "vs.analyzer/user-def-meta?" [15 :var "ns"]] [16 :call "vs.analyzer/def-var-meta-form" [17 :var "nsym"] [18 :if [19 :any "no-axiom ="] [20 :any "no-axiom form-nth"] [21 :const nil]] [22 :var "ns"] [23 :var "dmeta"] [24 :const :false]] [25 :const nil]] [26 :let "avr" [27 :call "vs.analyzer/make-list" [28 :call "vs.analyzer/accumulator-3" [29 :call "vs.analyzer/reader-symbol" [30 :const :other]] [31 :var "v"] [32 :call "vs.analyzer/make-list" [33 :call "vs.analyzer/accumulator-3" [34 :call "vs.analyzer/reader-symbol" [35 :const :other]] [36 :call "vs.analyzer/make-vector" [37 :call "vs.analyzer/accumulator-1" [38 :call "vs.analyzer/reader-symbol" [39 :const :other]]]] [40 :any "no-axiom form-nth"]]]]] [41 :call "vs.analyzer/make-list" [42 :if [43 :var "vm"] [44 :call "vs.analyzer/accumulator-4" [45 :call "vs.analyzer/reader-symbol" [46 :const :other]] [47 :var "avr"] [48 :call "vs.analyzer/make-list" [49 :call "vs.analyzer/accumulator-3" [50 :call "vs.reader-host/sym" [51 :const :other] [52 :const :other]] [53 :call "vs.analyzer/make-list" [54 :call "vs.analyzer/accumulator-2" [55 :call "vs.analyzer/reader-symbol" [56 :const :other]] [57 :var "nsym"]]] [58 :var "vm"]]] [59 :var "v"]] [60 :call "vs.analyzer/accumulator-3" [61 :call "vs.analyzer/reader-symbol" [62 :const :other]] [63 :var "avr"] [64 :var "v"]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

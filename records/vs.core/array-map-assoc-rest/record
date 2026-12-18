@@ -2,18 +2,34 @@ vs-record 1
 name vs.core/array-map-assoc-rest
 source src/vs/core.vs
 span sha256:dfb7e8347458e2ba9da1845de41bad27e5a1c2f8b35b669c3a5d74918d5961c0 180
-module fn fn.wasm sha256:ed8d10795b082ecb46be3fd06717479f3e013bf32f22ef2be116be5fbb058e70 1759 kind=1
+module fn fn.wasm sha256:235b117d7bd1f2a50f84ff8b11ab752194abae9a777acf8c623f1e15059be770 2527 kind=1
+module meta meta.wasm sha256:cedd9175f88004dc61760d895584497ef99e76be07ca467ce0028b6821f50094 696 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "alength"
-leaf fn 2 "vs.core/num-double"
-leaf fn 3 "aget"
-leaf fn 4 "vs.core/-c2-assoc3"
-leaf fn 5 "vs.core/array-map-assoc-rest"
-leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-ge"
+leaf fn 3 "vs.core/num-double"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "aget"
+leaf fn 6 "vs.core/-c2-assoc3"
+leaf fn 7 "vs.core/array-map-assoc-rest"
+leaf fn 8 "vs.core/num-add"
+leaf meta 0 "vs.core/array-map-assoc-rest"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01array-map-assoc-rest"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "\x01kvs"
+leaf meta 11 "\x01i"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:any :recursive-type] t0 :long] [:any :recursive-type]]]]
 typed 0 any,any,long>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/array-map-assoc-rest" ["m" "kvs" "i"] [1 :if [2 :any "no-axiom >="] [3 :var "m"] [4 :call "vs.core/array-map-assoc-rest" [5 :any "no-axiom vs.core/-c2-assoc3"] [6 :var "kvs"] [7 :any "no-axiom +"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

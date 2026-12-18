@@ -1,10 +1,11 @@
 vs-record 1
 name vs.core/prog-h-rec-dissoc
 source src/vs/core.vs
-span sha256:3eb12ef900176f801744c99d05370a7fe5d314d40cc50cbc9003ba8ede9c4220 201
-module fn fn.wasm sha256:d0201b171099fbd3e09b2971ebdfb4c7f526394f2b2622eac3e24b37bbe4dc0f 2027 kind=1
+span sha256:9c4888a1b55147778576f6e7ff38b224119513a0811cecf26df666f1c19a8061 225
+module fn fn.wasm sha256:27880e680ecb390566a8f0c075c1ed30ca85c4c63886901beb5261a304388b45 3917 kind=1
+module meta meta.wasm sha256:1df482b90db3589f5d3da0dbb15e4c88a8adda3a6608d53aad6a55e8a467e69c 688 kind=0
 leaf fn 0 "\x02:vs-type"
-leaf fn 1 "values-equal"
+leaf fn 1 "identical?"
 leaf fn 2 "vs.core/rt-map?"
 leaf fn 3 "vs.core/rt-sorted?"
 leaf fn 4 "vs.core/rt-nil"
@@ -17,15 +18,30 @@ leaf fn 10 " vs-record "
 leaf fn 11 "vs.core/rt-scat"
 leaf fn 12 "vs.core/rt-var-find"
 leaf fn 13 "vs.core/rt-nil?"
-leaf fn 14 "vs.core/rt-vec-in?"
-leaf fn 15 "vs.core/-c2-nth2"
-leaf fn 16 "vs.core/rt-untyped"
-leaf fn 17 "vs.core/rt-coll-map-dissoc"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/rt-vec-in?"
+leaf fn 16 "vs.core/-c2-nth2"
+leaf fn 17 "vs.core/num-equals"
+leaf fn 18 "vs.core/rt-untyped"
+leaf fn 19 "vs.core/rt-coll-map-dissoc"
+leaf meta 0 "vs.core/prog-h-rec-dissoc"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-rec-dissoc"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "\x01k"
+leaf meta 11 "\x01r"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-rec-field?
 inline vs.core/prog-h-rec-fields
 type 1 [:all [t0 t1] [] [:fn [[[:any :call-any] t0 t1] [:any [:no-summary "vs.core/rt-coll-map-dissoc"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-rec-dissoc" ["m" "k" "r"] [1 :if [2 :if [3 :any "no-axiom ="] [4 :const :true] [5 :let "fs" [6 :any "no-axiom vs.core/prog-h-rec-fields"] [7 :if [8 :any "no-axiom vs.core/rt-nil?"] [9 :const :false] [10 :any "no-axiom vs.core/prog-h-rec-field?"]]]] [11 :any "no-axiom vs.core/rt-coll-map-dissoc"] [12 :var "r"]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

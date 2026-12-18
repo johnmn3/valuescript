@@ -1,9 +1,15 @@
-<
+clojure.core/merge
+list
+vs.core/num-lt
+vs.core/prog-h-def-meta!
 vs.core/prog-h-xv-node
 vs.core/prog-h-xv-pull
 vs.core/prog-h-xv-rb
 vs.core/rt-accnew
 vs.core/rt-accpush
 vs.core/rt-hof-len
+vs.core/rt-kvmap-own
 vs.core/rt-nil
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

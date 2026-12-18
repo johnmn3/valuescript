@@ -2,32 +2,52 @@ vs-record 1
 name vs.wasm.backend/loop-form
 source src/vs/wasm/backend.vs
 span sha256:59c654c92ccc3d0e7daa782792aa63a37f5b8217c78c6fa8ad801b621d10e6f7 334
-module fn fn.wasm sha256:2393c0a952a08d6b313503e9d523c74d1a3b70d640185fc1c7dca443963a2ae6 1361 kind=1
-leaf fn 0 "\x01wasm\x00loop"
-leaf fn 1 "\x02:-"
-leaf fn 2 "vs.jit-wasm/w6-valtype"
-leaf fn 3 "values-equal"
-leaf fn 4 "\x02:i32"
-leaf fn 5 "\x02:f64"
-leaf fn 6 "\x02:i64"
-leaf fn 7 "\x02:f32"
-leaf fn 8 "valtype "
-leaf fn 9 "str"
-leaf fn 10 "vs.wasm.backend/gap-mode"
-leaf fn 11 "lookup-value"
-leaf fn 12 "deref"
-leaf fn 13 "vs.jit.runtime-abi/uni-frame-env-mode"
-leaf fn 14 "UNI-GAP"
-leaf fn 15 "println"
-leaf fn 16 "vs.jit-wasm/emit-gap"
-leaf fn 17 "\x02:dsl-gap"
-leaf fn 18 "vs.core/rt-kvmap-own"
-leaf fn 19 "throw-error"
-leaf fn 20 "vs.compiler-utils/dsl-list5"
+module fn fn.wasm sha256:ba38cb7bf0c784217e4f6df9a61107fbc00e7a89ca987c4e95ef695568656283 2944 kind=1
+module meta meta.wasm sha256:1fa375f1d4a516cc9780d40999ee02f658ff63ce59205ecf8cae74cbb8f2deb5 1021 kind=0
+leaf fn 0 "vs.jit-wasm/w6-valtype"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "\x02:i32"
+leaf fn 4 "\x02:f64"
+leaf fn 5 "\x02:i64"
+leaf fn 6 "\x02:f32"
+leaf fn 7 "valtype "
+leaf fn 8 "str"
+leaf fn 9 "vs.wasm.backend/gap-mode"
+leaf fn 10 "lookup-value"
+leaf fn 11 "deref"
+leaf fn 12 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 13 "UNI-GAP"
+leaf fn 14 "println"
+leaf fn 15 "vs.jit-wasm/emit-gap"
+leaf fn 16 "\x02:dsl-gap"
+leaf fn 17 "vs.core/rt-kvmap-own"
+leaf fn 18 "throw-error"
+leaf fn 19 "\x01wasm\x00loop"
+leaf fn 20 "\x02:-"
+leaf fn 21 "vs.core/rt-flist5"
+leaf meta 0 "vs.wasm.backend/loop-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01loop-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-loop-open \xe2\x80\xa6 end over a tail-walked body: `(wasm/loop L :- T body)` \xe2\x80\x94 the emitter writes `loop (result T)` for\x0a   every loop (T = (w6-valtype rmt)), so the result type is written out, whether or not the body falls through"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01lbl"
+leaf meta 12 "\x01rmt"
+leaf meta 13 "\x01body"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list5
 inline vs.wasm.backend/vt-kw
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.compiler-utils/dsl-list5"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/loop-form" ["lbl" "rmt" "body"] [1 :call "vs.compiler-utils/dsl-list5" [2 :any "op quote"] [3 :var "lbl"] [4 :const :kw] [5 :call "vs.wasm.backend/vt-kw" [6 :call "vs.jit-wasm/w6-valtype" [7 :var "rmt"]]] [8 :var "body"]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join :long t1 t4] [:Join :long t3 :string] [:Join :long t4 t3]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-flist5"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

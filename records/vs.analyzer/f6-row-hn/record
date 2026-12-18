@@ -2,17 +2,30 @@ vs-record 1
 name vs.analyzer/f6-row-hn
 source src/vs/analyzer.vs
 span sha256:06882e5ffcefb1b780d145038c2314891caf826e57f41c568c0171e668129403 282
-module fn fn.wasm sha256:8ac3ff3d05569dfa35cab2f8944fa3138e81436d1ed97689630629a99a94f5a9 1364 kind=1
+module fn fn.wasm sha256:9feb5d4e627eed7ed12f5767aeec5aa169486a578695599ae10e2b048dc26db0 1493 kind=1
+module meta meta.wasm sha256:f1c05fb125342ac8d13631d6b3bbeaea24e8731664b5fd7231a7494a2900362d 656 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "clojure.core"
-leaf fn 3 "values-equal"
-leaf fn 4 "cljs.core"
-leaf fn 5 "cohost.core"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "clojure.core"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "cljs.core"
+leaf fn 6 "cohost.core"
+leaf meta 0 "vs.analyzer/f6-row-hn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-row-hn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-core-ns-name?
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "reader-symbol-name"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-row-hn" ["x"] [1 :if [2 :any "no-axiom form-list?"] [3 :if [4 :any "no-axiom >"] [5 :let "h" [6 :any "no-axiom form-nth"] [7 :if [8 :any "no-axiom reader-symbol?"] [9 :if [10 :let "or__0" [11 :any "no-axiom nil?"] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :call "vs.analyzer/f1-core-ns-name?" [16 :any "no-axiom reader-symbol-ns"]]]] [17 :any "no-axiom reader-symbol-name"] [18 :const nil]] [19 :const nil]]] [20 :const nil]] [21 :const nil]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

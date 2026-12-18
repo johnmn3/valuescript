@@ -3,10 +3,24 @@ name vs.macros/-wc-kw
 source src/vs/macros.vs
 span sha256:fc75bad882807854e42b68a8ed5b87fa4b65d6974867d43a66ba658a6dfb71d8 30
 module fn fn.wasm sha256:b1566ccc37fe193bc3c8fc5d17a9cad5ad7d65a261c17717d9c5a6c9d399c951 350 kind=1
+module meta meta.wasm sha256:c1fc72635e80889249406d6e6c49058ddd201c66aed5e710e5e0b2228a371c0e 705 kind=0
 leaf fn 0 "vs.macros/-fnth"
+leaf meta 0 "vs.macros/-wc-kw"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-wc-kw"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01d"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "undefined"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-wc-kw" ["d"] [1 :call "vs.macros/-fnth" [2 :var "d"] [3 :const 0]]]
-cost none :callee 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

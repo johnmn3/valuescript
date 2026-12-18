@@ -1,5 +1,7 @@
+clojure.core/merge
 conj
 deref
+list
 nil?
 println
 reset!
@@ -8,4 +10,8 @@ vs.analyzer/f1-walk-q
 vs.analyzer/pass-trace-env?
 vs.analyzer/pass-trace-on?
 vs.analyzer/pass-trace-rec
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

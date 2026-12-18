@@ -2,19 +2,34 @@ vs-record 1
 name vs.analyzer-scope/nsc-aliases-text
 source src/vs/analyzer_scope.vs
 span sha256:9dd58a48ea85ad746363465d32bb14a5566d93ddb57cb5a4d15c68e5a9f1234b 255
-module fn fn.wasm sha256:01357a1efabe8cb19397645838cf9b24591ba3738c3ab1db40dc67e1f8e707fc 1229 kind=1
+module fn fn.wasm sha256:983e3e5075c2db537950e204c3bfd7773b50fa65f671a4a6986691b0f45572e8 1597 kind=1
+module meta meta.wasm sha256:dd8852c1541e7d8296e56ee671daed43446903e05aa8c3caddfbe5f8925f4d70 683 kind=0
 leaf fn 0 "vs.analyzer-scope/ns-context-abs"
-leaf fn 1 "nsc: not an NsContext (no NSCTX)"
-leaf fn 2 "ex-info"
-leaf fn 3 "throw-error"
-leaf fn 4 "values-equal"
-leaf fn 5 ""
-leaf fn 6 " "
-leaf fn 7 "str"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "nsc: not an NsContext (no NSCTX)"
+leaf fn 3 "ex-info"
+leaf fn 4 "throw-error"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 ""
+leaf fn 8 "vs.core/num-ge"
+leaf fn 9 " "
+leaf fn 10 "str"
+leaf meta 0 "vs.analyzer-scope/nsc-aliases-text"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01nsc-aliases-text"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ns"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer-scope/-nx
 type 1 [:all [t0] [] [:fn [[t0] :string]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/nsc-aliases-text" ["ns"] [1 :let "m" [2 :call "vs.analyzer-scope/frame-slot-offset" [3 :call "vs.analyzer-scope/-nx" [4 :var "ns"]] [5 :const 1]] [6 :if [7 :any "no-axiom ="] [8 :const :other] [9 :let "n" [10 :call "vs.analyzer-scope/frame-count" [11 :var "m"]] [12 :loop [["i" [13 :const 0]] ["out" [14 :const :other]]] [15 :if [16 :any "no-axiom >="] [17 :var "out"] [18 :recur [19 :any "no-axiom +"] [20 :any "no-axiom str"]]]]]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

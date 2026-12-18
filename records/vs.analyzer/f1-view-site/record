@@ -1,47 +1,85 @@
 vs-record 1
 name vs.analyzer/f1-view-site
 source src/vs/analyzer.vs
-span sha256:5a5c4186eb2329cccd146801ddab309390519ab1516bbd00c3799b95974f4c3e 1685
-module fn fn.wasm sha256:242c51330df39e20f4755b285ecdaa9f9e35850e5a40a51f7340545252bbc632 5133 kind=1
+span sha256:1163223891532447ade9c82641abea46e5f48965674fe403e82d813e20e1fd9b 2790
+module fn fn.wasm sha256:2e1846b98288ef35dcd65b79601448210b706d910af44df2bf0b63caff71ab34 12534 kind=1
+module meta meta.wasm sha256:27868a1a9c1697f9d000cd470aff8c5f04f08d07120c38f7f6dd056493173828 692 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "sequence"
-leaf fn 3 "values-equal"
+leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "vs.analyzer/reader-accum-new"
-leaf fn 5 "vs.analyzer/f1-xf-steps"
-leaf fn 6 "vs.analyzer/reader-accum-push"
-leaf fn 7 "vs.analyzer/make-vector"
-leaf fn 8 "vs.analyzer/accumulator-2"
-leaf fn 9 "vs.analyzer/f1-why?"
-leaf fn 10 "comp"
-leaf fn 11 "vs.analyzer/f1-core-head?"
-leaf fn 12 "head"
-leaf fn 13 "vs.analyzer/f1-why-off!"
-leaf fn 14 "vs.analyzer/f1-why-step-off!"
-leaf fn 15 "fn"
-leaf fn 16 "fn*"
-leaf fn 17 "vs.analyzer/f1-purity"
-leaf fn 18 "pure"
-leaf fn 19 "vs.analyzer/f1-arg-purity"
-leaf fn 20 "identity"
-leaf fn 21 "reduce"
-leaf fn 22 "vs.analyzer/f1-nored-f"
-leaf fn 23 "vs.analyzer/accumulator-6"
-leaf fn 24 "vs.analyzer/f1-walk-q"
-leaf fn 25 "lookup-value"
-leaf fn 26 "deref"
-leaf fn 27 "F1-OFF"
-leaf fn 28 "?"
-leaf fn 29 "purity"
-leaf fn 30 "println"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-sub"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.analyzer/f1-xf-steps"
+leaf fn 9 "vs.analyzer/reader-accum-push"
+leaf fn 10 "vs.analyzer/make-vector"
+leaf fn 11 "vs.analyzer/accumulator-2"
+leaf fn 12 "vs.analyzer/f1-why?"
+leaf fn 13 "vs.core/num-gt"
+leaf fn 14 "comp"
+leaf fn 15 "vs.analyzer/f1-core-head?"
+leaf fn 16 "head"
+leaf fn 17 "vs.analyzer/f1-why-off!"
+leaf fn 18 "vs.analyzer/f1-why-step-off!"
+leaf fn 19 "vs.analyzer/pl-explaining"
+leaf fn 20 "lookup-value"
+leaf fn 21 "deref"
+leaf fn 22 "vs.analyzer/pl-rows"
+leaf fn 23 "vs.analyzer/pl-off"
+leaf fn 24 "unknown-step"
+leaf fn 25 "vs.core/rt-vec-lit"
+leaf fn 26 "reset!"
+leaf fn 27 "vs.analyzer/pl-mode"
+leaf fn 28 "VS_PIPE"
+leaf fn 29 "System/getenv"
+leaf fn 30 "0"
+leaf fn 31 "vs.analyzer/pl-legal"
+leaf fn 32 "nth"
+leaf fn 33 "fn"
+leaf fn 34 "fn*"
+leaf fn 35 "vs.analyzer/f1-purity"
+leaf fn 36 "pure"
+leaf fn 37 "vs.analyzer/f1-arg-purity"
+leaf fn 38 "identity"
+leaf fn 39 "take"
+leaf fn 40 "vs.analyzer/__vs-isNumberForm"
+leaf fn 41 "take-count"
+leaf fn 42 "reduce"
+leaf fn 43 "vs.analyzer/f1-nored-f"
+leaf fn 44 "vs.analyzer/accumulator-6"
+leaf fn 45 "vs.analyzer/f1-walk-q"
+leaf fn 46 "F1-OFF"
+leaf fn 47 "?"
+leaf fn 48 "purity"
+leaf fn 49 "println"
+leaf fn 50 "impure-stage"
+leaf meta 0 "vs.analyzer/f1-view-site"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f1-view-site"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01locals"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-acc-into
 inline vs.analyzer/f1-fn-name
 inline vs.analyzer/f1-step-pure?
 inline vs.analyzer/f1-why-off!
 inline vs.analyzer/f1-why-xs-off!
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f1-view-site" ["f" "locals" "ns"] [1 :let "c" [2 :any "no-axiom form-nth"] [3 :let "nc" [4 :any "no-axiom form-count"] [5 :let "sq" [6 :any "no-axiom ="] [7 :let "parts" [8 :loop [["i" [9 :const 1]] ["ks" [10 :call "vs.analyzer/reader-accum-new"]] ["gs" [11 :call "vs.analyzer/reader-accum-new"]]] [12 :if [13 :any "no-axiom <"] [14 :let "p" [15 :call "vs.analyzer/f1-xf-steps" [16 :any "no-axiom form-nth"] [17 :var "locals"] [18 :var "ns"]] [19 :if [20 :any "no-axiom nil?"] [21 :const nil] [22 :recur [23 :any "no-axiom +"] [24 :call "vs.analyzer/f1-acc-into" [25 :var "ks"] [26 :any "no-axiom form-nth"]] [27 :call "vs.analyzer/f1-acc-into" [28 :var "gs"] [29 :any "no-axiom form-nth"]]]]] [30 :call "vs.analyzer/make-vector" [31 :call "vs.analyzer/accumulator-2" [32 :call "vs.analyzer/make-vector" [33 :var "ks"]] [34 :call "vs.analyzer/make-vector" [35 :var "gs"]]]]]] [36 :if [37 :any "no-axiom nil?"] [38 :let "_" [39 :call "vs.analyzer/f1-why-xs-off!" [40 :any "no-axiom form-nth"] [41 :var "locals"] [42 :var "ns"]] [43 :const nil]] [44 :let "gs'1" [45 :any "no-axiom form-nth"] [46 :let "m" [47 :any "no-axiom form-count"] [48 :let "bad" [49 :if [50 :var "sq"] [51 :loop [["i'1" [52 :const 0]]] [53 :if [54 :any "no-axiom <"] [55 :if [56 :call "vs.analyzer/f1-step-pure?" [57 :any "no-axiom form-nth"] [58 :var "locals"] [59 :var "ns"]] [60 :recur [61 :any "no-axiom +"]] [62 :var "i'1"]] [63 :const nil]]] [64 :const nil]] [65 :if [66 :any "no-axiom ="] [67 :const nil] [68 :if [69 :any "no-axiom nil?"] [70 :call "vs.analyzer/make-vector" [71 :call "vs.analyzer/accumulator-6" [72 :const :other] [73 :call "vs.analyzer/f1-nored-f" [74 :any "no-axiom form-nth"] [75 :var "locals"] [76 :var "ns"]] [77 :any "no-axiom form-nth"] [78 :any "no-axiom form-nth"] [79 :var "gs'1"] [80 :any "no-axiom form-nth"]]] [81 :let "_'1" [82 :call "vs.analyzer/f1-why-off!" [83 :const :other] [84 :call "vs.analyzer/f1-fn-name" [85 :any "no-axiom form-nth"]]] [86 :const nil]]]]]]]]]]]]]
-cost none :any 2
+inline vs.analyzer/pl-off!
+inline vs.analyzer/pl-off-row!
+inline vs.analyzer/pl-on?
+inline vs.analyzer/pl-take-open
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pscr_to_transient
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:ac520c3fb809a7c3058afb780ae392961d3fe4cfd68f7a408be22423932d395f 134
-module kbody k1.body sha256:191e8b16e4bb3a26ec7da5d65ba1de5de97ca33d219908c2297c5fe3a6d9d0c5 12 mode=k1
+module kbody k1.body sha256:1d264c8b5b9d925c8814575b1deceb16a13d095bee3d57415040bc1901415b10 12 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.ThreadUnsafePscr/to-transient!"
 layout kernel
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

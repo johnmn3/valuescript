@@ -2,17 +2,28 @@ vs-record 1
 name vs.jit-wasm/w5-typekey-slot?
 source src/vs/jit_wasm.vs
 span sha256:84085342985a42663f58a252cf77e52c461c79a3e8658929e5210ae233669caf 82
-module fn fn.wasm sha256:2f5bb06b99560470afdc6bd07b729e2e72f05931793925831e23b75a7431156c 604 kind=1
-leaf fn 0 "vs.jit-wasm/w5-env-get"
-leaf fn 1 "values-equal"
+module fn fn.wasm sha256:382f419ae72db1854cf34ffc4343eaf482001ad7f3dcfa9a763f1e4da3874097 815 kind=1
+module meta meta.wasm sha256:dfeb98a549c78c5a959c34352292785aae38fbdb3fb2a51f5bf3d9addfb4dcde 687 kind=0
+leaf fn 0 "vs.core/num-sub"
+leaf fn 1 "vs.jit-wasm/w5-env-get"
 leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-double"
+leaf fn 3 "vs.core/num-equals"
+leaf meta 0 "vs.jit-wasm/w5-typekey-slot?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-typekey-slot?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01env"
+leaf meta 10 "\x01slot"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-typekey-marker
 type 1 [:all [t0 t1 t2 t3] [[:Arith :sub :long t1 t2] [:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t3]] [:fn [[[:or :nil t0] t1] :boolean]]]
-typed 0 any,long>any fn$t0
-typed 1 any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-typekey-slot?" ["env" "slot"] [1 :any "no-axiom ="]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

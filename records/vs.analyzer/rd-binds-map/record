@@ -2,24 +2,39 @@ vs-record 1
 name vs.analyzer/rd-binds-map
 source src/vs/analyzer.vs
 span sha256:7e4b6ddfef6f72c90aabf7e57a8a139d8d3a5efe69453179735c42d3128bb028 704
-module fn fn.wasm sha256:fb696480938bbdf8d55b14a4a80e64e562932eae33b2a60d812a6f5cf203554e 2437 kind=1
+module fn fn.wasm sha256:010d597769ed2e943332493f29d0f04f7d994b2f46f67c102ad27e076853e672 3795 kind=1
+module meta meta.wasm sha256:144deca1f46b8dcca7da598842396361d2e81380effd6b5ef9382af0b9a5a6c1 675 kind=0
 leaf fn 0 "js-length"
-leaf fn 1 "js-nth"
-leaf fn 2 "name"
-leaf fn 3 "keys"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.analyzer/rd-binds-names"
-leaf fn 6 "strs"
-leaf fn 7 "syms"
-leaf fn 8 "as"
-leaf fn 9 "vs.analyzer/rd-binds"
-leaf fn 10 "or"
-leaf fn 11 "vs.analyzer/rd-count"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "name"
+leaf fn 5 "keys"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.analyzer/rd-binds-names"
+leaf fn 8 "strs"
+leaf fn 9 "syms"
+leaf fn 10 "as"
+leaf fn 11 "vs.analyzer/rd-binds"
+leaf fn 12 "or"
+leaf fn 13 "vs.analyzer/rd-count"
+leaf meta 0 "vs.analyzer/rd-binds-map"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rd-binds-map"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "\x01nm"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/rd-map-kw?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "polymorphic-nth"]] t0] :long]]]
 typed 0 any,any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/rd-binds-map" ["p" "nm"] [1 :let "n" [2 :any "no-axiom polymorphic-count"] [3 :loop [["i" [4 :const 0]] ["r" [5 :const 0]]] [6 :if [7 :any "no-axiom <"] [8 :let "k" [9 :any "no-axiom polymorphic-nth"] [10 :let "v" [11 :any "no-axiom polymorphic-nth"] [12 :let "b" [13 :if [14 :call "vs.analyzer/rd-map-kw?" [15 :var "k"] [16 :const :other]] [17 :call "vs.analyzer/rd-binds-names" [18 :var "v"] [19 :var "nm"]] [20 :if [21 :call "vs.analyzer/rd-map-kw?" [22 :var "k"] [23 :const :other]] [24 :call "vs.analyzer/rd-binds-names" [25 :var "v"] [26 :var "nm"]] [27 :if [28 :call "vs.analyzer/rd-map-kw?" [29 :var "k"] [30 :const :other]] [31 :call "vs.analyzer/rd-binds-names" [32 :var "v"] [33 :var "nm"]] [34 :if [35 :call "vs.analyzer/rd-map-kw?" [36 :var "k"] [37 :const :other]] [38 :call "vs.analyzer/rd-binds" [39 :var "v"] [40 :var "nm"]] [41 :if [42 :call "vs.analyzer/rd-map-kw?" [43 :var "k"] [44 :const :other]] [45 :if [46 :any "no-axiom <"] [47 :const 2] [48 :const 0]] [49 :let "bk" [50 :call "vs.analyzer/rd-binds" [51 :var "k"] [52 :var "nm"]] [53 :if [54 :any "no-axiom ="] [55 :const 2] [56 :if [57 :any "no-axiom <"] [58 :const 2] [59 :var "bk"]]]]]]]]] [60 :if [61 :any "no-axiom ="] [62 :const 2] [63 :recur [64 :any "no-axiom +"] [65 :if [66 :any "no-axiom ="] [67 :const 1] [68 :var "r"]]]]]]] [69 :if [70 :any "no-axiom <"] [71 :const 2] [72 :var "r"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

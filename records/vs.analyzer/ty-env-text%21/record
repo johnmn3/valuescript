@@ -2,23 +2,41 @@ vs-record 1
 name vs.analyzer/ty-env-text!
 source src/vs/analyzer.vs
 span sha256:5ba302f8830d6b9ace00acfdef9088a673615b8ded9f357dad47546a214f6e70 529
-module fn fn.wasm sha256:89315658bd4a559b567a042f68f31754de2e6953bfc2f25ced9c2ce60dbfbc7e 874 kind=1
+module fn fn.wasm sha256:497a38e87529ad5b4c5d2044f859681bb2d1497e6ee540f7555549593fc93afc 1428 kind=1
+module meta meta.wasm sha256:747ad535a319e368b8a3150d58dacf1d1a6ffee66b8c102466840e79c75f1b04 721 kind=0
 leaf fn 0 "vs.analyzer/ty-env"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "get"
 leaf fn 4 "\x02:text"
-leaf fn 5 "values-equal"
-leaf fn 6 "\x02:deps"
-leaf fn 7 "\x02:nf"
-leaf fn 8 "assoc"
-leaf fn 9 "reset!"
-leaf fn 10 "vs.analyzer/ty-ver"
-leaf fn 11 "\x02:term"
-leaf fn 12 "\x02:v"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "\x02:deps"
+leaf fn 8 "\x02:nf"
+leaf fn 9 "assoc"
+leaf fn 10 "reset!"
+leaf fn 11 "vs.analyzer/ty-ver"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "\x02:term"
+leaf fn 14 "\x02:v"
+leaf meta 0 "vs.analyzer/ty-env-text!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-env-text!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "\x01text"
+leaf meta 11 "\x01term"
+leaf meta 12 "\x01deps"
+leaf meta 13 "\x01nf"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-env-text!" ["nm" "text" "term" "deps" "nf"] [1 :let "e" [2 :any "dom get"] [3 :if [4 :any "no-axiom ="] [5 :any "dom reset!"] [6 :let "v" [7 :any "no-axiom +"] [8 :let "_" [9 :any "dom reset!"] [10 :any "dom reset!"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,10 +1,8 @@
-+
--
-<
-=
+clojure.core/merge
 conj
 form-count
 form-nth
+list
 nth
 vs.analyzer/caps-entry-add!
 vs.analyzer/eo-all-of
@@ -18,6 +16,14 @@ vs.analyzer/eo-label!
 vs.analyzer/eo-lat?
 vs.analyzer/eo-none
 vs.analyzer/eo-walk
+vs.core/num-add
+vs.core/num-equals
+vs.core/num-lt
+vs.core/num-sub
+vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
 vs.core/rt-supersede
+vs.core/rt-var-of-fn
 vs.macros/defn-core

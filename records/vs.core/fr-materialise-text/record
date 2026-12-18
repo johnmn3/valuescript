@@ -1,41 +1,56 @@
 vs-record 1
 name vs.core/fr-materialise-text
 source src/vs/core.vs
-span sha256:a93ea1154acddec5d633dc45d14cc90e8ec2cffff6b3312597247e2138646ecd 646
-module fn fn.wasm sha256:a9b37f99307e15791346e6b31a4ce714e8c3cad32e302d785b6e76605b7a96c6 516 kind=1
-module clo-2cae554c8d4f67cd clo-2cae554c8d4f67cd.wasm sha256:058b152b7f2cae3c85a2d9d4a99bd0ca69e8b5ced9dcf50c945208c5648f46b3 2436 kind=1 cid=clo-2cae554c8d4f67cd capc=2 argc=0
+span sha256:bfe283fd0daa2a2e17d5ea3e4ecd8fc63b77a44fee230b9e286f895dc682c0b8 750
+module fn fn.wasm sha256:0ce356bcdf20dbad0b188f8f10e7f48be45da5ec3b1cbe00e10a4d9326e1dbd4 516 kind=1
+module clo-cad412c2854bf765 clo-cad412c2854bf765.wasm sha256:c0068fb86fbb5e7a3c1dd03e02099809ffe2e79e5cb019586d5574d086d3539d 2377 kind=1 cid=clo-cad412c2854bf765 capc=2 argc=0
 module clo-598455a52ce57f93 clo-598455a52ce57f93.wasm sha256:847da22d77f3c82165644757dee0afa8be7573356a5629619172851bf0cc14ea 341 kind=1 cid=clo-598455a52ce57f93 capc=1 argc=0
+module meta meta.wasm sha256:0872f3762eddaabef43a2743f52cc61d7304d5236fd04edda9b2699d3bc94ccb 672 kind=0
 leaf fn 0 "vs.core/fr-open-stamped"
 leaf fn 1 "identity"
-leaf fn 2 "clo-2cae554c8d4f67cd"
+leaf fn 2 "clo-cad412c2854bf765"
 leaf fn 3 "clo-598455a52ce57f93"
 leaf fn 4 "try-runtime"
-leaf clo-2cae554c8d4f67cd 0 "vs.core/rt-struct-get"
-leaf clo-2cae554c8d4f67cd 1 "wasi/path-read"
-leaf clo-2cae554c8d4f67cd 2 "vs.core/rt-num?"
-leaf clo-2cae554c8d4f67cd 3 "vs.core/rt-nil"
-leaf clo-2cae554c8d4f67cd 4 "vs.core/fr-throw!"
-leaf clo-2cae554c8d4f67cd 5 "vs.core/rt-strlen"
-leaf clo-2cae554c8d4f67cd 6 "vs.core/rt-num"
-leaf clo-2cae554c8d4f67cd 7 "vs.core/rt-nan?"
-leaf clo-2cae554c8d4f67cd 8 "vs.core/num-long"
-leaf clo-2cae554c8d4f67cd 9 "vs.core/num-equals"
-leaf clo-2cae554c8d4f67cd 10 "vs.core/prog-h-tuple?"
-leaf clo-2cae554c8d4f67cd 11 " vs-line-range?"
-leaf clo-2cae554c8d4f67cd 12 "vs.core/rt-var-find"
-leaf clo-2cae554c8d4f67cd 13 "vs.core/rt-nil?"
-leaf clo-2cae554c8d4f67cd 14 "vs.core/rt-call1"
-leaf clo-2cae554c8d4f67cd 15 "vs.core/rt-truthy?"
-leaf clo-2cae554c8d4f67cd 16 "vs.core/rt-ssub"
-leaf clo-2cae554c8d4f67cd 17 "vs.core/file-stamp-of-fd"
-leaf clo-2cae554c8d4f67cd 18 "values-equal"
+leaf clo-cad412c2854bf765 0 "vs.core/rt-struct-get"
+leaf clo-cad412c2854bf765 1 "wasi/path-read"
+leaf clo-cad412c2854bf765 2 "vs.core/rt-num?"
+leaf clo-cad412c2854bf765 3 "vs.core/rt-nil"
+leaf clo-cad412c2854bf765 4 "vs.core/fr-throw!"
+leaf clo-cad412c2854bf765 5 "vs.core/rt-strlen"
+leaf clo-cad412c2854bf765 6 "vs.core/num-add"
+leaf clo-cad412c2854bf765 7 "vs.core/num-lt"
+leaf clo-cad412c2854bf765 8 "vs.core/num-sub"
+leaf clo-cad412c2854bf765 9 "vs.core/rt-num"
+leaf clo-cad412c2854bf765 10 "vs.core/rt-nan?"
+leaf clo-cad412c2854bf765 11 "vs.core/num-ge"
+leaf clo-cad412c2854bf765 12 "vs.core/num-long"
+leaf clo-cad412c2854bf765 13 "vs.core/prog-h-tuple?"
+leaf clo-cad412c2854bf765 14 " vs-line-range?"
+leaf clo-cad412c2854bf765 15 "vs.core/rt-var-find"
+leaf clo-cad412c2854bf765 16 "vs.core/rt-nil?"
+leaf clo-cad412c2854bf765 17 "vs.core/rt-call1"
+leaf clo-cad412c2854bf765 18 "vs.core/rt-truthy?"
+leaf clo-cad412c2854bf765 19 "vs.core/rt-ssub"
+leaf clo-cad412c2854bf765 20 "vs.core/file-stamp-of-fd"
+leaf clo-cad412c2854bf765 21 "vs.core/num-equals"
 leaf clo-598455a52ce57f93 0 "wasi/close"
+leaf meta 0 "vs.core/fr-materialise-text"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01fr-materialise-text"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01range"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/bw-view
 inline vs.core/fr-restamp!
 inline vs.core/prog--max--2
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-get"]]] [:any [:no-summary "vs.core/rt-ssub"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/fr-materialise-text" ["range"] [1 :let "fd" [2 :any "no-axiom vs.core/fr-open-stamped"] [3 :any "op try"]]]
-cost none :any 2
 layout value collection
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

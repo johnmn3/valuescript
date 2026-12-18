@@ -2,14 +2,31 @@ vs-record 1
 name vs.macros/-agg-splice-plain-let?
 source src/vs/macros.vs
 span sha256:9344b441bbec04c460c1459e1c307df052a91f41b744d73ad8fcbbfc3c8810bb 408
-module fn fn.wasm sha256:f0307db237072fd63b73c281fe0c54db894fd64da6840b52a37aeb1396fbc5a1 1102 kind=1
+module fn fn.wasm sha256:c56b01e0097caa0d00916ab762b0e89e002a8e7f842f812865658afcafcf0df2 2075 kind=1
+module meta meta.wasm sha256:18204fdd02bd28a5333dae5ae0a4728f1d61679976cafb65475c0d98c18fb9fc 737 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
-leaf fn 1 "vs.macros/-fnth"
-leaf fn 2 "vs.form-runtime/isVector"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "vs.form-runtime/isVector"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-lt"
+leaf meta 0 "vs.macros/-agg-splice-plain-let?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-agg-splice-plain-let?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-agg-sym?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-agg-splice-plain-let?" ["f"] [1 :if [2 :any "no-axiom >"] [3 :let "bv" [4 :call "vs.macros/-fnth" [5 :var "f"] [6 :const 1]] [7 :if [8 :call "vs.form-runtime/isVector" [9 :var "bv"]] [10 :let "m" [11 :call "vs.form-runtime/formCount" [12 :var "bv"]] [13 :loop [["i" [14 :const 0]]] [15 :if [16 :any "no-axiom <"] [17 :if [18 :any "no-axiom <"] [19 :if [20 :call "vs.macros/-agg-sym?" [21 :call "vs.macros/-fnth" [22 :var "bv"] [23 :var "i"]]] [24 :recur [25 :any "no-axiom +"]] [26 :const :false]] [27 :const :false]] [28 :const :true]]]] [29 :const :false]]] [30 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

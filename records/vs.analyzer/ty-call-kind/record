@@ -3,6 +3,7 @@ name vs.analyzer/ty-call-kind
 source src/vs/analyzer.vs
 span sha256:976934e5f4310cf1b2d0fc90e49c2ec8ce767323c11f8411339f2aeaa0e831c0 193
 module fn fn.wasm sha256:156b58db54ac7cb59ae381ebf30a5f4375b8fa6155754c2daa36fdd1988bd009 662 kind=1
+module meta meta.wasm sha256:a82d1c322db6aa69b0edcee45d9c0dd6e984e7f26286f249862b18800f0e4908 663 kind=0
 leaf fn 0 "vs.analyzer/ty-call-kinds"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -10,9 +11,20 @@ leaf fn 3 "get"
 leaf fn 4 "vs.analyzer/ty-call-kind-of"
 leaf fn 5 "assoc"
 leaf fn 6 "reset!"
-type 1 [:fn [[:string] [:any :ambiguous]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-call-kind" ["nm"] [1 :let "k" [2 :any "dom get"] [3 :if [4 :any "no-axiom nil?"] [5 :let "k2" [6 :call "vs.analyzer/ty-call-kind-of" [7 :var "nm"]] [8 :let "_" [9 :any "dom reset!"] [10 :var "k2"]]] [11 :var "k"]]]]
-cost none :any 2
+leaf meta 0 "vs.analyzer/ty-call-kind"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-call-kind"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any :ambiguous]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

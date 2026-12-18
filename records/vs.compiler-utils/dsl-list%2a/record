@@ -2,20 +2,38 @@ vs-record 1
 name vs.compiler-utils/dsl-list*
 source src/vs/compiler_utils.vs
 span sha256:e4601f787e448b9c960bfb622f328635ab3a6b29746e639f63cc88558f1717a4 309
-module fn fn.wasm sha256:15a728da511e45d684051adce025cbe220ebc6a128efd94eed7cfdf7d4aa4083 743 kind=1
+module fn fn.wasm sha256:741a73a38b4f4d0af7719b4cd51dd23be406e5874d82142a75aac54c00ab7350 1292 kind=1
+module meta meta.wasm sha256:e70ce9054eff0b22e70c3cf942ce99d650f2c2091037be43460f743345e9ad8b 866 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"
 leaf fn 2 "vs.kernel-collections/reader_accum_push"
-leaf fn 3 "vs.form-runtime/formNth"
-leaf fn 4 "vs.form-runtime/makeList"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.form-runtime/formNth"
+leaf fn 5 "vs.form-runtime/makeList"
+leaf fn 6 "vs.core/num-lt"
+leaf meta 0 "vs.compiler-utils/dsl-list*"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.compiler-utils"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01dsl-list*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the list form of head followed by the elements of items (a list form, a vector form or a vector) \xe2\x80\x94 `(apply list\x0a   head items)`"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01head"
+leaf meta 12 "\x01items"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.compiler-utils/acc
 inline vs.compiler-utils/acc+
 inline vs.compiler-utils/acc-list
 inline vs.compiler-utils/form-count
 inline vs.compiler-utils/form-nth
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.compiler-utils/dsl-list*" ["head" "items"] [1 :let "n" [2 :call "vs.compiler-utils/form-count" [3 :var "items"]] [4 :loop [["i" [5 :const 0]] ["a" [6 :call "vs.compiler-utils/acc+" [7 :call "vs.compiler-utils/acc"] [8 :var "head"]]]] [9 :if [10 :any "no-axiom <"] [11 :recur [12 :any "no-axiom inc"] [13 :call "vs.compiler-utils/acc+" [14 :var "a"] [15 :call "vs.compiler-utils/form-nth" [16 :var "items"] [17 :var "i"]]]] [18 :call "vs.compiler-utils/acc-list" [19 :var "a"]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

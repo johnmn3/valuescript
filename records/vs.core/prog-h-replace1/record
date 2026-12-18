@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-replace1
 source src/vs/core.vs
-span sha256:34c75316e3e5064beb8c6bfb1aee7cdeaebe95b6cdaa6795aefbcdbf80325030 96
+span sha256:73609b0cbc6b4f5008f56fd939911d292b11479478857fc8b517b7dce3096855 104
 module fn fn.wasm sha256:055bf85d59d07083b749cd725f4883853fe02053fa3504ca4d6570c411719ae5 1106 kind=1
+module meta meta.wasm sha256:6e960e8c8a19f60b8d263259ede23b454ffc70138ae5319e5d9ccb0e9f80e1dd 673 kind=0
 leaf fn 0 "vs.core/prog--find--2"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "clojure.lang.IMapEntry"
@@ -17,10 +18,22 @@ leaf fn 10 "vs.core/rt-nil"
 leaf fn 11 "vs.core/prog--nth--3"
 leaf fn 12 "vs.core/prog-h-entry-cce"
 leaf fn 13 "vs.core/rt-call1"
+leaf meta 0 "vs.core/prog-h-replace1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-replace1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sm"
+leaf meta 10 "\x01x"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--val--1
 type 1 [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-struct-shape"]]] [:any [:no-summary "vs.core/rt-struct-shape"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-replace1" ["sm" "x"] [1 :let "e" [2 :any "no-axiom vs.core/prog--find--2"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :var "x"] [6 :any "no-axiom vs.core/prog--val--1"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

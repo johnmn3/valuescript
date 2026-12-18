@@ -1,22 +1,39 @@
 vs-record 1
 name vs.core/lazy-seq-gen
 source src/vs/core.vs
-span sha256:d8e9030b99f77abc64bbea6bfd50edbfa31c46f3a53d7fad0e7fb49a0342f1e3 716
-module fn fn.wasm sha256:0f6c74e2115fb34b693001591d5cf438397d48b89b41e564f52a7c0616e24310 2117 kind=1
+span sha256:3f92b892fb7c0ec4737ea129ae3c986f0c19c131b3c0f90e72a7c586cb9088dc 712
+module fn fn.wasm sha256:c7b79437deae3cd9d8a56ca1bc9cc7efa303e6ec5ea3e41c404e94fb81e2741b 2287 kind=1
 module clo-f48c139a1d750c9f clo-f48c139a1d750c9f.wasm sha256:911a1eadc8830c23df0f1df74d45713692abbef7039a95dc5a1264cb8066788e 349 kind=1 cid=clo-f48c139a1d750c9f capc=1 argc=0
+module meta meta.wasm sha256:10354e08919f6ce7c9e38278ace9033f35eddad8efc49a75689f177d1ceac5d6 725 kind=0
 leaf fn 0 "vs.core/frame-create"
 leaf fn 1 "vs.core/rt-u1-lazy-off"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.core/rt-vec-lit"
-leaf fn 4 "vs.core/rt-atom-new"
-leaf fn 5 "identity"
-leaf fn 6 "clo-f48c139a1d750c9f"
-leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.core/rt-vec-lit"
+leaf fn 5 "vs.core/rt-atom-new"
+leaf fn 6 "identity"
+leaf fn 7 "clo-f48c139a1d750c9f"
+leaf fn 8 "vs.core/num-int"
 leaf clo-f48c139a1d750c9f 0 "vs.core/lazy-force"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1 :long :long :long :long] [:any [:no-summary "vs.core/frame-create"]]]]]
-typed 0 any,any,long,long,long,long>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/lazy-seq-gen" ["thunk" "cname" "kind" "p" "q" "r"] [1 :let "b" [2 :any "no-axiom vs.core/frame-create"] [3 :let "a" [4 :any "no-axiom vs.core/rt-atom-new"] [5 :let "_" [6 :any "no-axiom vs.core/frame-set-slot-offset"] [7 :let "_'1" [8 :any "no-axiom vs.core/frame-set-slot-int"] [9 :let "_'2" [10 :any "no-axiom vs.core/frame-set-slot-offset"] [11 :let "_'3" [12 :any "no-axiom vs.core/frame-set-slot-offset"] [13 :let "_'4" [14 :any "no-axiom vs.core/frame-set-slot-int"] [15 :let "_'5" [16 :any "no-axiom vs.core/frame-set-slot-int"] [17 :let "_'6" [18 :any "no-axiom vs.core/frame-set-slot-int"] [19 :let "_'7" [20 :any "no-axiom vs.core/frame-set-slot-int"] [21 :var "b"]]]]]]]]]]]]
-cost none :any 2
+leaf meta 0 "vs.core/lazy-seq-gen"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lazy-seq-gen"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01thunk"
+leaf meta 10 "\x01cname"
+leaf meta 11 "\x01kind"
+leaf meta 12 "\x01p"
+leaf meta 13 "\x01q"
+leaf meta 14 "\x01r"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 t2 t3 t4 t5] [:any [:no-summary "vs.core/frame-create"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

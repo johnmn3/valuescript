@@ -1,42 +1,42 @@
 == fn
 vs-pos 1 relative
-b0+11 2 2 30 2 50 vs.analyzer/wit-token
-b0+105 2 2 14 2 51 vs.analyzer/wit-token-text
-b0+139 2 2 3 11 104
-b0+141 2 3 14 3 85
-b0+143 2 3 31 3 68
-b0+159 2 3 14 3 85
-b0+169 2 2 3 11 104
-b0+171 2 4 5 11 103
-b0+183 2 4 28 4 46
-b0+187 2 4 5 11 103
-b0+246 2 5 15 5 45 vs.analyzer/wit-at?
-b0+732 2 5 11 5 75 or
-b0+821 2 5 46 5 74 vs.analyzer/wit-at?
-b0+1311 2 5 11 5 75 or
-b0+1392 2 5 7 11 102
-b0+1394 2 6 27 6 63 vs.analyzer/accumulator-3
-b0+1416 2 6 9 6 102 vs.analyzer/wit-parse-result
-b0+1418 2 6 64 6 101
+b0+27 2 2 30 2 50 vs.analyzer/wit-token
+b0+121 2 2 14 2 51 vs.analyzer/wit-token-text
+b0+155 2 2 3 11 116
+b0+157 2 3 14 3 85
+b0+159 2 3 31 3 68
+b0+175 2 3 14 3 85
+b0+185 2 2 3 11 116
+b0+187 2 4 5 11 115
+b0+199 2 4 28 4 58
+b0+203 2 4 5 11 115
+b0+262 2 5 15 5 45 vs.analyzer/wit-at?
+b0+748 2 5 11 5 75 or
+b0+837 2 5 46 5 74 vs.analyzer/wit-at?
+b0+1327 2 5 11 5 75 or
+b0+1408 2 5 7 11 114
+b0+1410 2 6 27 6 63 vs.analyzer/accumulator-3
 b0+1432 2 6 9 6 102 vs.analyzer/wit-parse-result
-b0+1458 2 5 7 11 102
-b0+1459 2 7 37 7 57 vs.analyzer/wit-token
-b0+1553 2 7 21 7 58 vs.analyzer/wit-token-text
-b0+1587 2 7 9 11 101
-b0+1589 2 8 20 8 91
-b0+1591 2 8 37 8 74
-b0+1607 2 8 20 8 91
-b0+1617 2 7 9 11 101
-b0+1619 2 9 18 9 48
-b0+1629 2 7 9 11 101
-b0+1631 2 10 36 10 54 vs.analyzer/wit-parse-pos
-b0+1663 2 10 20 10 67 vs.analyzer/wit-match
-b0+2318 2 7 9 11 101
-b0+2322 2 11 23 11 99
-b0+2324 2 11 78 11 97 vs.analyzer/wit-parse-node
-b0+2356 2 11 49 11 98 vs.analyzer/accumulator-3
-b0+2380 2 11 23 11 99
-b0+2384 2 7 9 11 101
-b0+2415 2 5 7 11 102
-b0+2416 2 4 5 11 103
-b0+2417 0 0 0 0 0
+b0+1434 2 6 64 6 101
+b0+1448 2 6 9 6 102 vs.analyzer/wit-parse-result
+b0+1474 2 5 7 11 114
+b0+1475 2 7 37 7 57 vs.analyzer/wit-token
+b0+1569 2 7 21 7 58 vs.analyzer/wit-token-text
+b0+1603 2 7 9 11 113
+b0+1605 2 8 20 8 91
+b0+1607 2 8 37 8 74
+b0+1623 2 8 20 8 91
+b0+1633 2 7 9 11 113
+b0+1635 2 9 18 9 48
+b0+1645 2 7 9 11 113
+b0+1647 2 10 36 10 54 vs.analyzer/wit-parse-pos
+b0+1679 2 10 20 10 67 vs.analyzer/wit-match
+b0+2263 2 7 9 11 113
+b0+2267 2 11 23 11 111
+b0+2269 2 11 90 11 109 vs.analyzer/wit-parse-node
+b0+2301 2 11 61 11 110 vs.analyzer/accumulator-3
+b0+2325 2 11 23 11 111
+b0+2329 2 7 9 11 113
+b0+2360 2 5 7 11 114
+b0+2361 2 4 5 11 115
+b0+2362 0 0 0 0 0

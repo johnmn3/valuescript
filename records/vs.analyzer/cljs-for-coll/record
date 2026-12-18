@@ -1,24 +1,40 @@
 vs-record 1
 name vs.analyzer/cljs-for-coll
 source src/vs/analyzer.vs
-span sha256:8ace253dcc391d8a93abbcb33378fd1e628ed0434760c5f927d2f54d7090ee85 285
-module fn fn.wasm sha256:243d7f7418601c4c3aea3e1b8a890bd23c5381f94cda3f5e09d181f96a663e43 1216 kind=1
-leaf fn 0 "js-length"
-leaf fn 1 "js-nth"
-leaf fn 2 "while"
-leaf fn 3 "values-equal"
-leaf fn 4 "take-while*"
-leaf fn 5 "vs.cljs.seq"
-leaf fn 6 "vs.reader-host/sym"
-leaf fn 7 "vs.analyzer/cljs-for-pred"
-leaf fn 8 "vs.analyzer/reader-accum-new"
-leaf fn 9 "vs.analyzer/reader-accum-push"
-leaf fn 10 "vs.analyzer/make-list"
+span sha256:5f935713835014390059b6ec7355bcdcc35c1c1dba328f4fc25a85b15349ea23 297
+module fn fn.wasm sha256:64dc7f97a73a101e82b57d49fa811d6667e6ce5199ed9908945c2eeecb06c8fb 2667 kind=1
+module meta meta.wasm sha256:90265c3ff2752b44b96a78f6324659b806e088751cbcf41811223f69abf97baa 691 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "js-length"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "while"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "take-while*"
+leaf fn 7 "vs.cljs.seq"
+leaf fn 8 "vs.reader-host/sym"
+leaf fn 9 "vs.analyzer/cljs-for-pred"
+leaf fn 10 "vs.analyzer/reader-accum-new"
+leaf fn 11 "vs.analyzer/reader-accum-push"
+leaf fn 12 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/cljs-for-coll"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cljs-for-coll"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01b"
+leaf meta 10 "\x01mods"
+leaf meta 11 "\x01c"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/cljs-seq-sym
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cljs-for-coll" ["b" "mods" "c"] [1 :loop [["j" [2 :const 0]] ["c'1" [3 :var "c"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :if [9 :any "no-axiom ="] [10 :call "vs.analyzer/make-list" [11 :call "vs.analyzer/accumulator-3" [12 :call "vs.analyzer/cljs-seq-sym" [13 :const :other]] [14 :call "vs.analyzer/cljs-for-pred" [15 :var "b"] [16 :var "mods"] [17 :var "j"]] [18 :var "c'1"]]] [19 :var "c'1"]]] [20 :var "c'1"]]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

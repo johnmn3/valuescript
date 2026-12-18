@@ -1,14 +1,26 @@
 vs-record 1
 name vs.jit.runtime-abi/mark-mkclo-fi
 source src/vs/jit/runtime_abi.vs
-span sha256:7e09e8cee3e4f1ac799d34af6a116a31d8c194166654673c34dc7efa9158e313 102
-module fn fn.wasm sha256:bb5ef04db20ee23da00b51a77c4efc343c75a583021c0bec23a58e12eedf8057 700 kind=1
+span sha256:8f70ef299c668f40af1c3d2e26124df4e91e44909991c8eca33e049a54815963 97
+module fn fn.wasm sha256:3ff67ba7a6ec326948eb0d8aebc4637e0810b8a8bc2516991bad65e06c5778c0 587 kind=1
+module meta meta.wasm sha256:39330f08133f4086ad7258076dd2ba94f7c63cb525e5c48a5b254b337d0cc521 694 kind=0
 leaf fn 0 "_wbSlab"
-leaf fn 1 "vs.core/rt-lng-bits"
-type 1 [:all [t0] [] [:fn [[t0 :long] :nil]]]
-typed 0 any,long>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.runtime-abi/mark-mkclo-fi" ["mb" "base"] [1 :let "_" [2 :if [3 :any "op interop-prop"] [4 :call "vs.jit.runtime-abi/frame-set-slot-offset" [5 :var "mb"] [6 :const 22] [7 :any "no-axiom bit-or"]] [8 :const nil]] [9 :const nil]]]
-cost none :any 3
+leaf fn 1 "vs.core/num-int"
+leaf meta 0 "vs.jit.runtime-abi/mark-mkclo-fi"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.runtime-abi"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mark-mkclo-fi"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01base"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,31 +2,51 @@ vs-record 1
 name vs.jit-wasm/w5-raw-read-var?
 source src/vs/jit_wasm.vs
 span sha256:ecd549f1dd7a6cef1715503e8c9d3a865e4bbb6ae29244022c953ba1d2807bbb 457
-module fn fn.wasm sha256:6d230c0c39d1512eedb8ea3a2d5b3c33357d4a45174a09cf3be46b5341d54805 3164 kind=1
+module fn fn.wasm sha256:92b00fbc205be38e985d9787cd3f3587b58c2f295508536eccc9367396f2dce3 4357 kind=1
+module meta meta.wasm sha256:d775567203c17dd28a8d262bc7576297cfe50bb1e1a84b57b44e3908e1333937 700 kind=0
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.jit-wasm/w5-f3-mask-memo"
-leaf fn 3 "lookup-value"
-leaf fn 4 "deref"
-leaf fn 5 "vs.jit-wasm/w5-f3-read-mask"
-leaf fn 6 "reset!"
-leaf fn 7 "vs.jit-wasm/uni-flag"
-leaf fn 8 "vs.jit-wasm/w5-env-get"
-leaf fn 9 "args"
-leaf fn 10 "vs.jit-wasm/ir-get"
-leaf fn 11 "vs.jit-wasm/ir-count"
-leaf fn 12 "vs.jit-wasm/uni-callee-name"
-leaf fn 13 "aget"
-leaf fn 14 "clojure.core/aget"
-leaf fn 15 "vs.core/aget"
-leaf fn 16 "vs.jit-wasm/-wcoff"
-leaf fn 17 "greater-or-equal"
-leaf fn 18 "vs.jit-wasm/w5-var-read-node?"
-leaf fn 19 "vs.jit-wasm/w5-var-ix-kind"
-leaf fn 20 "greater-than"
-leaf fn 21 "vs.jit-wasm/w5-ah-locals"
-leaf fn 22 "vs.jit-wasm/-ACCB-TK"
-leaf fn 23 "count"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.jit-wasm/w5-f3-mask-memo"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 7 "reset!"
+leaf fn 8 "vs.core/num-bnot"
+leaf fn 9 "vs.jit-wasm/uni-flag"
+leaf fn 10 "vs.jit-wasm/w5-env-get"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "args"
+leaf fn 13 "vs.jit-wasm/ir-get"
+leaf fn 14 "vs.jit-wasm/ir-count"
+leaf fn 15 "vs.jit-wasm/uni-callee-name"
+leaf fn 16 "aget"
+leaf fn 17 "clojure.core/aget"
+leaf fn 18 "vs.core/aget"
+leaf fn 19 "vs.jit-wasm/-wcoff"
+leaf fn 20 "vs.core/num-ge"
+leaf fn 21 "vs.jit-wasm/w5-var-read-node?"
+leaf fn 22 "vs.jit-wasm/w5-var-ix-kind"
+leaf fn 23 "vs.core/num-gt"
+leaf fn 24 "vs.jit-wasm/w5-ah-locals"
+leaf fn 25 "vs.jit-wasm/-ACCB-TK"
+leaf fn 26 "vs.core/char-count"
+leaf meta 0 "vs.jit-wasm/w5-raw-read-var?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-raw-read-var?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01node"
+leaf meta 11 "\x01env"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
@@ -34,8 +54,5 @@ inline vs.jit-wasm/w5-aget-name?
 inline vs.jit-wasm/w5-f3j?
 inline vs.jit-wasm/w5-rung-frame?
 type 1 [:all [t0 t1 t2 t3 t4] [[:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t4]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-raw-read-var?" ["mb" "node" "env"] [1 :if [2 :any "no-axiom <"] [3 :const :false] [4 :if [5 :any "no-axiom ="] [6 :let "and__0" [7 :call "vs.jit-wasm/w5-f3j?"] [8 :if [9 :var "and__0"] [10 :let "and__1" [11 :call "vs.jit-wasm/uni-flag" [12 :var "mb"]] [13 :if [14 :var "and__1"] [15 :let "and__2" [16 :any "no-axiom not"] [17 :if [18 :var "and__2"] [19 :let "and__3" [20 :any "no-axiom ="] [21 :if [22 :var "and__3"] [23 :let "and__4" [24 :call "vs.jit-wasm/w5-aget-name?" [25 :call "vs.jit-wasm/uni-callee-name" [26 :var "node"]]] [27 :if [28 :var "and__4"] [29 :let "and__5" [30 :any "no-axiom >="] [31 :if [32 :var "and__5"] [33 :let "and__6" [34 :call "vs.jit-wasm/w5-var-read-node?" [35 :call "vs.jit-wasm/call-arg" [36 :var "node"] [37 :const 0]]] [38 :if [39 :var "and__6"] [40 :let "and__7" [41 :any "no-axiom >"] [42 :if [43 :var "and__7"] [44 :any "no-axiom ="] [45 :var "and__7"]]] [46 :var "and__6"]]] [47 :var "and__5"]]] [48 :var "and__4"]]] [49 :var "and__3"]]] [50 :var "and__2"]]] [51 :var "and__1"]]] [52 :var "and__0"]]] [53 :const :false]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,21 +2,37 @@ vs-record 1
 name vs.jit-wasm/w5-rngs-put
 source src/vs/jit_wasm.vs
 span sha256:3d56ee033f4d4787a57ad1e3bce81e754b9c181a07b3f360ddc86041ce6db7b3 141
-module fn fn.wasm sha256:e7b70a2d7432a586e75803cffdec1671c6b67dd13ea4136eeea4e5bbe272ef74 2214 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit-wasm/-ACCB-TK"
-leaf fn 2 "lookup-value"
-leaf fn 3 "count"
-leaf fn 4 "greater-or-equal"
-leaf fn 5 "vs.jit-wasm/emit-gap"
-leaf fn 6 "nth"
-leaf fn 7 "conj"
-leaf fn 8 "vs.core/rt-supersede"
+module fn fn.wasm sha256:8c164fa3bc6dd836e194968b7f3416cd4cb2a7fd854a0ec4adf9f41b27e14ee0 7441 kind=1
+module meta meta.wasm sha256:c7c56e42f5b42e8aa713a78eb5f2bd43bd97a9f71eab55a351fa03900e4a3864 684 kind=0
+leaf fn 0 "vs.jit-wasm/-ACCB-TK"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "vs.jit-wasm/emit-gap"
+leaf fn 7 "nth"
+leaf fn 8 "conj"
+leaf fn 9 "vs.core/rt-supersede"
+leaf fn 10 "vs.core/num-lt"
+leaf meta 0 "vs.jit-wasm/w5-rngs-put"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-rngs-put"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "\x01j"
+leaf meta 11 "\x01x"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vnth
 type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t3]] [:fn [[[:or :nil t0] t1 t2] [:vec [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-rngs-put" ["v" "j" "x"] [1 :let "n" [2 :call "vs.jit-wasm/-vcount" [3 :var "v"]] [4 :loop [["i" [5 :const 0]] ["out" [6 :op "vector" []]]] [7 :if [8 :any "no-axiom <"] [9 :recur [10 :any "no-axiom inc"] [11 :op "conj" ["any" "any"] [12 :var "out"] [13 :if [14 :any "no-axiom ="] [15 :var "x"] [16 :call "vs.jit-wasm/-vnth" [17 :var "v"] [18 :var "i"]]]]] [19 :var "out"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

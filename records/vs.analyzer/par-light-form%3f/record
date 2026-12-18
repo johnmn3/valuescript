@@ -2,29 +2,46 @@ vs-record 1
 name vs.analyzer/par-light-form?
 source src/vs/analyzer.vs
 span sha256:304ab5481c7e2c00e894552b47e120f44c1babafc7e0842ba8d903e8fbae5e6b 886
-module fn fn.wasm sha256:2d534839e211e6e65f6aa289b601a714c45b0aa51b6a62ec194d25cdeefd97b5 4568 kind=1
+module fn fn.wasm sha256:8f6561e2287396b68fa7e064182b1de7f57a33d39c0bce979812d546944207ae 5587 kind=1
+module meta meta.wasm sha256:9ed10c49e48dc3e8419a68d64209e9d3914108459d6fe8b9630277e6eb4bbeca 698 kind=0
 leaf fn 0 "vs.analyzer/form-set?"
 leaf fn 1 "form-count"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "js-nth"
-leaf fn 4 "let"
-leaf fn 5 "let*"
-leaf fn 6 "vs.analyzer/f1-core-head?"
-leaf fn 7 "vs.analyzer/par-light-let?"
-leaf fn 8 "vs.analyzer/par-light-struct?"
-leaf fn 9 "vs.analyzer/par-light-form?"
-leaf fn 10 "vs.analyzer/par-light-core?"
-leaf fn 11 "vs.analyzer/f1-qname"
-leaf fn 12 "vs.analyzer/par-lights"
-leaf fn 13 "lookup-value"
-leaf fn 14 "deref"
-leaf fn 15 "light"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "let"
+leaf fn 7 "let*"
+leaf fn 8 "vs.analyzer/f1-core-head?"
+leaf fn 9 "vs.analyzer/par-light-let?"
+leaf fn 10 "vs.analyzer/par-light-struct?"
+leaf fn 11 "vs.analyzer/par-light-form?"
+leaf fn 12 "vs.analyzer/par-light-core?"
+leaf fn 13 "vs.analyzer/f1-qname"
+leaf fn 14 "vs.analyzer/par-lights"
+leaf fn 15 "lookup-value"
+leaf fn 16 "deref"
+leaf fn 17 "vs.core/num-sub"
+leaf fn 18 "light"
+leaf meta 0 "vs.analyzer/par-light-form?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01par-light-form?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01locals"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-local?
 inline vs.analyzer/par-light-kids?
 inline vs.analyzer/par-light-q?
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/par-light-form?" ["x" "locals" "ns"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :const :true] [4 :if [5 :let "or__0" [6 :any "no-axiom form-vector?"] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :let "or__1" [11 :any "no-axiom form-map?"] [12 :if [13 :var "or__1"] [14 :var "or__1"] [15 :call "vs.analyzer/form-set?" [16 :var "x"]]]]]] [17 :const :false] [18 :if [19 :any "no-axiom form-list?"] [20 :if [21 :any "no-axiom ="] [22 :const :true] [23 :let "h" [24 :any "no-axiom form-nth"] [25 :if [26 :any "no-axiom reader-symbol?"] [27 :let "nm" [28 :any "no-axiom reader-symbol-name"] [29 :if [30 :if [31 :any "no-axiom nil?"] [32 :call "vs.analyzer/f1-local?" [33 :var "locals"] [34 :var "nm"]] [35 :const :false]] [36 :const :false] [37 :if [38 :if [39 :let "or__0'1" [40 :any "no-axiom ="] [41 :if [42 :var "or__0'1"] [43 :var "or__0'1"] [44 :any "no-axiom ="]]] [45 :call "vs.analyzer/f1-core-head?" [46 :var "h"] [47 :var "nm"] [48 :var "locals"] [49 :var "ns"]] [50 :const :false]] [51 :call "vs.analyzer/par-light-let?" [52 :var "x"] [53 :var "locals"] [54 :var "ns"]] [55 :if [56 :if [57 :call "vs.analyzer/par-light-struct?" [58 :var "nm"]] [59 :call "vs.analyzer/f1-core-head?" [60 :var "h"] [61 :var "nm"] [62 :var "locals"] [63 :var "ns"]] [64 :const :false]] [65 :call "vs.analyzer/par-light-kids?" [66 :var "x"] [67 :const 1] [68 :var "locals"] [69 :var "ns"]] [70 :if [71 :if [72 :call "vs.analyzer/par-light-core?" [73 :var "nm"]] [74 :call "vs.analyzer/f1-core-head?" [75 :var "h"] [76 :var "nm"] [77 :var "locals"] [78 :var "ns"]] [79 :const :false]] [80 :call "vs.analyzer/par-light-kids?" [81 :var "x"] [82 :const 1] [83 :var "locals"] [84 :var "ns"]] [85 :if [86 :call "vs.analyzer/par-light-q?" [87 :call "vs.analyzer/f1-qname" [88 :var "h"] [89 :var "ns"]]] [90 :call "vs.analyzer/par-light-kids?" [91 :var "x"] [92 :const 1] [93 :var "locals"] [94 :var "ns"]] [95 :const :false]]]]]]] [96 :const :false]]]] [97 :const :true]]]]]
-cost none :any 2
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] :boolean]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,22 +1,38 @@
 vs-record 1
 name vs.analyzer/num-ret-body
 source src/vs/analyzer.vs
-span sha256:275cfa6104cc80767a3e7e21056b34c5db58a0e2515046e3504554e806ebc99c 537
-module fn fn.wasm sha256:f9c8eb2268ec2e6d98118f24ada52a6b1efbd80de53c6bd0253fed132b1d1445 986 kind=1
+span sha256:9f14bd2499a00bff12501015684780071d38ec1b86a921a6ccd8860cae582958 633
+module fn fn.wasm sha256:3cf78fc211d01544f021aa9f51d269a774ab67638f3b11fb917229eea5a8274a 1320 kind=1
+module meta meta.wasm sha256:dd8ae10ed6c23aa99253282a7a9ae109872e8b167bfa3001a471e1323e9607cb 695 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-new"
-leaf fn 1 "js-length"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/reader-symbol"
-leaf fn 4 "vs.analyzer/accumulator-push"
-leaf fn 5 "loop"
-leaf fn 6 "vs.analyzer/make-vector"
-leaf fn 7 "vs.analyzer/accumulator-2"
-leaf fn 8 "vs.analyzer/__vs-jsConcat"
-leaf fn 9 "vs.analyzer/make-list"
-leaf fn 10 "vs.analyzer/accumulator-1"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "js-length"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/reader-symbol"
+leaf fn 6 "vs.analyzer/accumulator-push"
+leaf fn 7 "loop"
+leaf fn 8 "vs.analyzer/make-vector"
+leaf fn 9 "vs.analyzer/accumulator-2"
+leaf fn 10 "vs.analyzer/__vs-jsConcat"
+leaf fn 11 "vs.analyzer/make-list"
+leaf fn 12 "vs.analyzer/accumulator-1"
+leaf meta 0 "vs.analyzer/num-ret-body"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01num-ret-body"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01conv"
+leaf meta 10 "\x01names"
+leaf meta 11 "\x01eff"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/num-ret-body" ["conv" "names" "eff"] [1 :let "binds" [2 :call "vs.analyzer/reader-accum-new"] [3 :let "_" [4 :loop [["i" [5 :const 0]]] [6 :if [7 :any "no-axiom <"] [8 :let "_'1" [9 :call "vs.analyzer/accumulator-push" [10 :var "binds"] [11 :call "vs.analyzer/reader-symbol" [12 :any "no-axiom js-nth"]]] [13 :let "_'2" [14 :call "vs.analyzer/accumulator-push" [15 :var "binds"] [16 :call "vs.analyzer/reader-symbol" [17 :any "no-axiom js-nth"]]] [18 :recur [19 :any "no-axiom +"]]]] [20 :const nil]]] [21 :call "vs.analyzer/accumulator-1" [22 :call "vs.analyzer/make-list" [23 :call "vs.analyzer/accumulator-2" [24 :call "vs.analyzer/reader-symbol" [25 :var "conv"]] [26 :call "vs.analyzer/make-list" [27 :call "vs.analyzer/__vs-jsConcat" [28 :call "vs.analyzer/accumulator-2" [29 :call "vs.analyzer/reader-symbol" [30 :const :other]] [31 :call "vs.analyzer/make-vector" [32 :var "binds"]]] [33 :var "eff"]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,17 +1,31 @@
 vs-record 1
 name vs.analyzer/vs-bind-sig-arity
 source src/vs/analyzer.vs
-span sha256:f4e0e66f077f3a1010db50a330d64b4b99f0907052a81f69afc548f0161a560d 404
-module fn fn.wasm sha256:df0fa736538406e9a31c73dc0e4e95474784ab83b9ec513345df6651509f7e45 1514 kind=1
+span sha256:832551c3cbd63c96beaa1a066276c926c4890d226a7f4f8fe46d15444a06a61e 416
+module fn fn.wasm sha256:e78ad8f608dc9e2681c4b1a21632272fe748e03688b784514312fe63094b04d5 1746 kind=1
+module meta meta.wasm sha256:127ea27d6f73b69119afa95360a45b7e52212150e6c2cc634b982f8810f8d7f5 674 kind=0
 leaf fn 0 "vs.analyzer/js-number?"
 leaf fn 1 "js-array?"
 leaf fn 2 "form-count"
-leaf fn 3 "js-nth"
-leaf fn 4 "->"
-leaf fn 5 "values-equal"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "js-nth"
+leaf fn 6 "->"
+leaf fn 7 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/vs-bind-sig-arity"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-bind-sig-arity"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sig"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [[:Join t0 :long t1]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-bind-sig-arity" ["sig"] [1 :if [2 :call "vs.analyzer/js-number?" [3 :var "sig"]] [4 :var "sig"] [5 :if [6 :let "or__0" [7 :any "no-axiom not"] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :any "no-axiom not"]]] [12 :const 0] [13 :let "n" [14 :any "no-axiom form-count"] [15 :loop [["i" [16 :const 0]]] [17 :if [18 :any "no-axiom <"] [19 :let "item" [20 :any "no-axiom form-nth"] [21 :if [22 :let "and__0" [23 :any "no-axiom reader-symbol?"] [24 :if [25 :var "and__0"] [26 :any "no-axiom ="] [27 :var "and__0"]]] [28 :var "i"] [29 :recur [30 :any "no-axiom +"]]]] [31 :var "n"]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

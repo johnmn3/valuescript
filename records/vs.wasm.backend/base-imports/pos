@@ -1,5 +1,5 @@
 == fn
 vs-pos 1 relative
-b0+11 2 4 7 4 15
-b0+15 2 4 3 7 61 vs.wasm.backend/imp+
-b0+435 0 0 0 0 0
+b0+13 2 4 7 4 15 vs.compiler-utils/acc
+b0+17 2 4 3 7 61 vs.wasm.backend/imp+
+b0+547 0 0 0 0 0

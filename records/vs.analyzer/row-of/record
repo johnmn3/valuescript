@@ -2,19 +2,34 @@ vs-record 1
 name vs.analyzer/row-of
 source src/vs/analyzer.vs
 span sha256:6e93f34d6045a54cf5efa65b46581bb7ab7e9f95142eca8fdbcea1e62209b761 296
-module fn fn.wasm sha256:2ad81393efe7f1d3ad40e6245f9a301cb8d3eed27c3962744dd01daf996db6e8 849 kind=1
+module fn fn.wasm sha256:84e789d7e88c43d4fbabd4ff640ac4654e3feac2c953535b0798a3e7c892fdd4 1358 kind=1
+module meta meta.wasm sha256:7578163ff0d1ce1b7ac16e9f50897d9581c36c81cb64a5222b6f98e5655ca059 667 kind=0
 leaf fn 0 "vs.analyzer/eo-form-in-env"
 leaf fn 1 "vs.analyzer/eo-lab"
 leaf fn 2 "lookup-value"
 leaf fn 3 "deref"
-leaf fn 4 "vs.analyzer/eo-lat"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.analyzer/eo-fuel"
-leaf fn 7 "less-than"
-leaf fn 8 "vs.analyzer/eo-labels-set"
+leaf fn 4 "vs.core/num-bnot"
+leaf fn 5 "vs.analyzer/eo-lat"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "vs.analyzer/eo-fuel"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "vs.analyzer/eo-labels-set"
+leaf meta 0 "vs.analyzer/row-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01row-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01env"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Counted t1] [:Get t0 [:key :classes] [:or :nil t2]] [:Get t0 [:key :locals] [:or :nil t5]] [:Get t0 [:key :ns] [:or :nil t6]] [:Get t2 t3 t4] [:Join :nil t4 [:or :nil t7]] [:Join [:tuple] t8 t1] [:Join t5 [:vec [:any [:no-summary "form-nth"]]] t8] [:Seqable t1 t3]] [:fn [[[:any [:no-summary "form-nth"]] t0] [:any [:no-summary "vs.core/rt-setof-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/row-of" ["form" "env"] [1 :let "res" [2 :call "vs.analyzer/eo-form-in-env" [3 :var "form"] [4 :var "env"]] [5 :let "lab" [6 :any "no-axiom bit-and"] [7 :call "vs.analyzer/eo-labels-set" [8 :if [9 :if [10 :any "no-axiom ="] [11 :any "no-axiom <"] [12 :const :false]] [13 :var "lab"] [14 :any "no-axiom bit-or"]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,19 +2,35 @@ vs-record 1
 name vs.wasm.backend/d-w6k-emit-tag
 source src/vs/wasm/backend.vs
 span sha256:cf61adeceacaab614759cb9082690c75cdd47907e98b77dcfcc05f90914436ef 147
-module fn fn.wasm sha256:2c22d93288af50dbcc0e66b05a849b4cd513a09880152a06bbbc830a9139f944 558 kind=1
-leaf fn 0 "\x01wasm\x00i32-load8-u"
-leaf fn 1 "vs.compiler-utils/form-nth"
-leaf fn 2 "vs.jit-wasm/w6k-scratch"
-leaf fn 3 "l"
-leaf fn 4 "str"
-leaf fn 5 "vs.reader-host/sym"
+module fn fn.wasm sha256:0ec6375533a574b356f15275a7d9f56bdc3439ba141c3f9a4ee2caa2c8f7da49 552 kind=1
+module meta meta.wasm sha256:ea6982cdb595e64e923d470f1225ac5f51b0d79d4cd49f364f8bd5285d889130 784 kind=0
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "vs.jit-wasm/w6k-scratch"
+leaf fn 2 "l"
+leaf fn 3 "str"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "\x01wasm\x00i32-load8-u"
 leaf fn 6 "\x02:offset"
-leaf fn 7 "vs.compiler-utils/dsl-list4"
+leaf fn 7 "vs.core/rt-flist4"
+leaf meta 0 "vs.wasm.backend/d-w6k-emit-tag"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-w6k-emit-tag"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w6k-emit-tag: the type tag byte @+256 of the scratch operand"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list4
 inline vs.wasm.backend/w6k-s
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/dsl-list4"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-w6k-emit-tag" ["cx"] [1 :call "vs.compiler-utils/dsl-list4" [2 :any "op quote"] [3 :call "vs.wasm.backend/w6k-s" [4 :var "cx"]] [5 :const :kw] [6 :const 256]]]
-cost none :any 2
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist4"]]]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

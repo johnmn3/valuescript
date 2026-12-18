@@ -1,0 +1,9 @@
+vs-record 1
+name vs.kernel.wasm.program-runtime/jsv_sub
+source src/vs/kernel/wasm/program_runtime.vs
+span sha256:7cd590f9108de1236472800f2fce2a627a4440959bc6c022557959ed3f0fd3da 115
+module kbody k1.body sha256:8f2f1c2857fde9c706f0d26252ee2bcce4e9b7375370e5a41417b89d6caf4b83 16 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+link export "prog:vs.core/rt-js-sub"
+layout kernel
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

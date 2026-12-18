@@ -1,31 +1,46 @@
 vs-record 1
 name vs.core/prog-h-var-add-watch
 source src/vs/core.vs
-span sha256:562b6a511b69695303a7fe4be203c0ddd81175a4c22ab9e1af74dbba5e2168e5 242
-module fn fn.wasm sha256:dc394b1419f13e1f6919dad1df741bdae1ed8dadd531c739ac9fa476cb24dded 1113 kind=1
+span sha256:e89b00791cbb881b314f324921b058432273cdea062ec134c745f6fd82b5352b 298
+module fn fn.wasm sha256:9bd9f099e195cbe938179462e878d8f30ba46f6c0838b9b34807fe1915d35688 1431 kind=1
+module meta meta.wasm sha256:e6e0f96f615d9b89819c51ffe4b3cdeaf24b266192e614ee749f1a20a118fa38 694 kind=0
 leaf fn 0 "vs.core/rt-var-flags"
 leaf fn 1 "vs.core/prog--bit-and--2"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.core/rt-nil"
-leaf fn 4 " vw "
-leaf fn 5 "vs.core/rt-var-name"
-leaf fn 6 "vs.core/rt-scat"
-leaf fn 7 "vs.core/rt-var-find"
-leaf fn 8 "vs.core/rt-nil?"
-leaf fn 9 "vs.core/rt-map0"
-leaf fn 10 "watches"
-leaf fn 11 "vs.core/-c2-get3"
-leaf fn 12 "vs.core/rt-map?"
-leaf fn 13 "vs.core/rt-passoc"
-leaf fn 14 "last"
-leaf fn 15 "vs.core/rt-var-root"
-leaf fn 16 "vs.core/rt-var-flags-swap!"
-leaf fn 17 "vs.core/rt-var-set!"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.core/rt-nil"
+leaf fn 5 " vw "
+leaf fn 6 "vs.core/rt-var-name"
+leaf fn 7 "vs.core/rt-scat"
+leaf fn 8 "vs.core/rt-var-find"
+leaf fn 9 "vs.core/rt-nil?"
+leaf fn 10 "vs.core/rt-map0"
+leaf fn 11 "watches"
+leaf fn 12 "vs.core/-c2-get3"
+leaf fn 13 "vs.core/rt-map?"
+leaf fn 14 "vs.core/rt-passoc"
+leaf fn 15 "last"
+leaf fn 16 "vs.core/rt-var-root"
+leaf fn 17 "vs.core/rt-var-flags-swap!"
+leaf fn 18 "vs.core/rt-var-set!"
+leaf meta 0 "vs.core/prog-h-var-add-watch"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-var-add-watch"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "\x01k"
+leaf meta 11 "\x01f"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-var-state
 inline vs.core/prog-h-vw!
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] t0]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-var-add-watch" ["v" "k" "f"] [1 :let "m" [2 :any "no-axiom vs.core/prog-h-var-state"] [3 :let "w0" [4 :any "no-axiom vs.core/-c2-get3"] [5 :let "_" [6 :any "no-axiom vs.core/prog-h-vw!"] [7 :var "v"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,13 +2,29 @@ vs-record 1
 name vs.wasm.backend/d-raw-kind
 source src/vs/wasm/backend.vs
 span sha256:9bfc810f4305b9ebc59bf794db900cc985d5a23a3e5017d7e9d3a714476bdea6 119
-module fn fn.wasm sha256:6426578aaa8698140f58bc6b3e9ddc9dd15b1c2e09c47533df1b42fe9c0cef69 400 kind=1
+module fn fn.wasm sha256:e0a419623341d5ccf485f80a23ea1af386dc7f26847af0fb4f0a838ae0148962 390 kind=1
+module meta meta.wasm sha256:f4c1310794b482375c863790086b388104f9508d57d34c02a6c941c3ae7c2e63 764 kind=0
 leaf fn 0 "\x01wasm\x00i32-load"
 leaf fn 1 "\x02:offset"
-leaf fn 2 "vs.compiler-utils/dsl-list4"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/dsl-list4"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-raw-kind" ["lw"] [1 :call "vs.compiler-utils/dsl-list4" [2 :any "op quote"] [3 :var "lw"] [4 :const :kw] [5 :const 12]]]
-cost none :any 2
+leaf fn 2 "vs.core/rt-flist4"
+leaf meta 0 "vs.wasm.backend/d-raw-kind"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-raw-kind"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-raw-kind: the handle's element kind @+12"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01lw"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list4
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist4"]]]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

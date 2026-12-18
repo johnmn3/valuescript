@@ -2,10 +2,24 @@ vs-record 1
 name vs.core/prog-h-fmt-digit?
 source src/vs/core.vs
 span sha256:684499f5882186ed3532bc5e2b381e42a796888e37d0fec74ddf113743a86ed5 73
-module fn fn.wasm sha256:5e4550ecf4ae7c7034771991c29bd6014fdc40a7c8d022e9492e753415f8ce86 421 kind=1
+module fn fn.wasm sha256:5a97e8aed67cb04e7cc84305f15b6352616a9660ad4dc053302590afadab0420 708 kind=1
+module meta meta.wasm sha256:691df2168ba5497bee313318afdcdc51e06e041ccab692640ced1f178201f0fe 664 kind=0
+leaf fn 0 "vs.core/num-lt"
+leaf fn 1 "vs.core/num-gt"
+leaf meta 0 "vs.core/prog-h-fmt-digit?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-fmt-digit?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-fmt-digit?" ["c"] [1 :if [2 :any "no-axiom <"] [3 :const :false] [4 :if [5 :any "no-axiom >"] [6 :const :false] [7 :const :true]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

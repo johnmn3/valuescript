@@ -2,21 +2,33 @@ vs-record 1
 name vs.analyzer/ty-live?
 source src/vs/analyzer.vs
 span sha256:8941d455abedf6384630cb960d99332d0582d61ec178b98208b8e6797c6ba1bd 263
-module fn fn.wasm sha256:9a077bf31ba7f97864f739f3a71979d351c1c65142b1cb0ed452a323b5095d91 1080 kind=1
+module fn fn.wasm sha256:1a3edf4c4ed4af4536f746db5ef75bbde417277c174a8f4ba8d68fa8f6412fa9 2319 kind=1
+module meta meta.wasm sha256:423619a9eacb65b076de7cd9b12cffe62ec54c51e46b3e1b34d3dfb69cf0d92c 638 kind=0
 leaf fn 0 "vs.analyzer/ty-live-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.analyzer/ty-exact-mode"
-leaf fn 5 "VS_TYPES_EXACT"
-leaf fn 6 "System/getenv"
-leaf fn 7 "1"
-leaf fn 8 "reset!"
-leaf fn 9 "VS_TYPES_LIVE"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.analyzer/ty-exact-mode"
+leaf fn 6 "VS_TYPES_EXACT"
+leaf fn 7 "System/getenv"
+leaf fn 8 "1"
+leaf fn 9 "reset!"
+leaf fn 10 "VS_TYPES_LIVE"
+leaf meta 0 "vs.analyzer/ty-live?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-live?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-exact?
 type 1 [:fn [[] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-live?" [] [1 :let "m" [2 :any "dom deref"] [3 :if [4 :any "no-axiom ="] [5 :let "b" [6 :if [7 :call "vs.analyzer/ty-exact?"] [8 :const :false] [9 :any "no-axiom ="]] [10 :let "_" [11 :any "dom reset!"] [12 :var "b"]]] [13 :any "no-axiom ="]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

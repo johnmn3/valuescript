@@ -2,19 +2,33 @@ vs-record 1
 name vs.jit-wasm/wclo-capture-dense?
 source src/vs/jit_wasm.vs
 span sha256:8604a7ee7a858bd7b580124cc2885eb922e746c1e861fdd53b5a25014766c62c 259
-module fn fn.wasm sha256:1678aa401b95a58e76be225fda8432fe98e30fd7116f7ccb4ce684dd34d22e49 1230 kind=1
+module fn fn.wasm sha256:c8cf56ca98d8c3664e1d00b61c558782ed09900992c5ddf5c39a3f7cb174fe30 4435 kind=1
+module meta meta.wasm sha256:c5f2c780091467c63902bcf377e9e81d7a334e8618384ac07a8286b76ae053cf 730 kind=0
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "slot"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "vs.core/num-double"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "slot"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/num-add"
+leaf meta 0 "vs.jit-wasm/wclo-capture-dense?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wclo-capture-dense?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01adder"
+leaf meta 10 "\x01innerfn"
+leaf meta 11 "\x01capc"
+leaf meta 12 "\x01pcount"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/param-slot
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t2 :long t4]] [:fn [[[:or :nil t0] [:or :nil t1] t2 t3] :boolean]]]
-typed 0 any,any,long,any>any fn$t0
-typed 1 any,any,double,any>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/wclo-capture-dense?" ["adder" "innerfn" "capc" "pcount"] [1 :let "and__0" [2 :loop [["i" [3 :const 0]]] [4 :if [5 :any "no-axiom <"] [6 :if [7 :any "no-axiom ="] [8 :recur [9 :any "no-axiom inc"]] [10 :const :false]] [11 :const :true]]] [12 :if [13 :var "and__0"] [14 :loop [["j" [15 :const 0]]] [16 :if [17 :any "no-axiom <"] [18 :if [19 :any "no-axiom ="] [20 :recur [21 :any "no-axiom inc"]] [22 :const :false]] [23 :const :true]]] [24 :var "and__0"]]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

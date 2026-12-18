@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/areduce-core
 source src/vs/macros.vs
 span sha256:dfec7390d3c1be894b6c2ca3eb2e56a4fadd85322cce826327b8125138e3da81 418
-module fn fn.wasm sha256:972914f88d71b9129b43d19d15dbc1f9c7e12f83e8d50075af68d5ba83c0d6b6 5127 kind=1
+module fn fn.wasm sha256:a2974d1b4db75900a4cf2e47b85a690c234b168ce6f7127874af043e9b67a893 9703 kind=1
+module meta meta.wasm sha256:d815381260014675e7c73c1e073076b224221e3936e39ca4ed326b784fcd4f42 658 kind=0
 leaf fn 0 "areduce_a__"
 leaf fn 1 "str"
 leaf fn 2 "vs.reader-host/sym"
@@ -16,13 +17,29 @@ leaf fn 9 "vs.kernel-collections/reader_accum_push"
 leaf fn 10 "vs.form-runtime/isVector"
 leaf fn 11 "vs.form-runtime/isList"
 leaf fn 12 "vs.form-runtime/formCount"
-leaf fn 13 "vs.form-runtime/makeList"
-leaf fn 14 "vs.form-runtime/makeVector"
-leaf fn 15 "loop"
-leaf fn 16 "if"
-leaf fn 17 "<"
-leaf fn 18 "recur"
-leaf fn 19 "inc"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "vs.form-runtime/makeList"
+leaf fn 16 "vs.form-runtime/makeVector"
+leaf fn 17 "loop"
+leaf fn 18 "if"
+leaf fn 19 "<"
+leaf fn 20 "recur"
+leaf fn 21 "inc"
+leaf meta 0 "vs.macros/areduce-core"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01areduce-core"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-core-sym
 inline vs.macros/-list2
 inline vs.macros/-list3
@@ -31,8 +48,5 @@ inline vs.macros/-sym
 inline vs.macros/-vec4
 inline vs.macros/tmp-sym
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/areduce-core" ["a"] [1 :let "arr" [2 :call "vs.macros/tmp-sym" [3 :const :other] [4 :const 0]] [5 :let "l" [6 :call "vs.macros/tmp-sym" [7 :const :other] [8 :const 0]] [9 :let "idx" [10 :call "vs.macros/-fnth" [11 :var "a"] [12 :const 1]] [13 :let "ret" [14 :call "vs.macros/-fnth" [15 :var "a"] [16 :const 2]] [17 :call "vs.macros/-list3" [18 :call "vs.macros/-sym" [19 :const :other]] [20 :call "vs.macros/-vec4" [21 :var "arr"] [22 :call "vs.macros/-fnth" [23 :var "a"] [24 :const 0]] [25 :var "l"] [26 :call "vs.macros/-list2" [27 :call "vs.macros/-core-sym" [28 :const :other]] [29 :var "arr"]]] [30 :call "vs.macros/-list3" [31 :call "vs.macros/-sym" [32 :const :other]] [33 :call "vs.macros/-vec4" [34 :var "idx"] [35 :const 0] [36 :var "ret"] [37 :call "vs.macros/-fnth" [38 :var "a"] [39 :const 3]]] [40 :call "vs.macros/-list4" [41 :call "vs.macros/-sym" [42 :const :other]] [43 :call "vs.macros/-list3" [44 :call "vs.macros/-sym" [45 :const :other]] [46 :var "idx"] [47 :var "l"]] [48 :call "vs.macros/-list3" [49 :call "vs.macros/-sym" [50 :const :other]] [51 :call "vs.macros/-list2" [52 :call "vs.macros/-sym" [53 :const :other]] [54 :var "idx"]] [55 :call "vs.macros/-fnth" [56 :var "a"] [57 :const 4]]] [58 :var "ret"]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

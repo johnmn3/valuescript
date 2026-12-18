@@ -1,12 +1,28 @@
 vs-record 1
 name vs.core/vs-defprotocol
 source src/vs/core.vs
-span sha256:210ced881aafa5ae44546fa8d5626b143c35aaaaa65b29b0920f9307a5e10974 223
+span sha256:f29dbe174790f20396016a6de96492e10c73c22df4b61cc87422d9f17cc127e9 231
 module fn fn.wasm sha256:22f35f179e183eddc29e0372e902e96d0e8dc6609f720135e44a139ac94d6196 357 kind=1
+module meta meta.wasm sha256:bafc2e00ece8683d3752a6ed4123b1f3825fc660757fe98af406f510052e6c3c 877 kind=0
 leaf fn 0 "vs.core/host-defprotocol"
+leaf meta 0 "vs.core/vs-defprotocol"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-defprotocol"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Define a protocol; returns an object with dispatch fns for each\x0a   method. Idempotent \xe2\x80\x94 re-defining the same protocol returns the\x0a   existing one."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01name"
+leaf meta 12 "\x01methods"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/host-defprotocol"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/vs-defprotocol" ["name" "methods"] [1 :any "no-axiom vs.core/host-defprotocol"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

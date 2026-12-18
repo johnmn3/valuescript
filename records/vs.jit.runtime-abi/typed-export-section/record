@@ -2,20 +2,39 @@ vs-record 1
 name vs.jit.runtime-abi/typed-export-section
 source src/vs/jit/runtime_abi.vs
 span sha256:1415777dacf1aca877602156d41fd3a4c83d1e9ebbd6c8267c501096723b688f 1719
-module fn fn.wasm sha256:3bee100c1c6716e42c1cdccf700871f5b40c69d5e3e04491a5cbd13f5f840493 1901 kind=1
-leaf fn 0 "count"
-leaf fn 1 "vs.jit-wasm/emit-gap"
-leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 3 "vs.core/rt-vec-lit"
-leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-bytes"
-leaf fn 5 "\x02:ok"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-double"
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t1 :long t4] [:Arith :add t4 :long t5] [:Counted t3]] [:fn [[t0 t1 [:or :nil t2] t3] :keyword]]]
+module fn fn.wasm sha256:d4363c30576af136a51261b6a2e58df59397e7f646475b0422f7c3fd712e99c6 3108 kind=1
+module meta meta.wasm sha256:08baa9965bf1ec95fc89326478afc4ead7cd28e781023e4191096fbb5a6e3b75 1019 kind=0
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.jit-wasm/emit-gap"
+leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/rt-vec-lit"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-bytes"
+leaf fn 7 "\x02:ok"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "vs.core/num-gt"
+leaf meta 0 "vs.jit.runtime-abi/typed-export-section"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.runtime-abi"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01typed-export-section"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the export section with the instances: \"$entry\" at efi, \"invoke.d0\" \xe2\x80\xa6 \"invoke.d3\" at efi+1 \xe2\x80\xa6 efi+4 when inv,\x0a   then \"fn$t<k>\" at the next \xe2\x80\x94 one-byte indices (the frames' $entry sits below 120); content 1 + 9 (+ 48) + 8 a sig"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01mb"
+leaf meta 12 "\x01efi"
+leaf meta 13 "\x01inv"
+leaf meta 14 "\x01sigs"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2] [[:Counted t2]] [:fn [[t0 :long [:or :nil t1] t2] :keyword]]]
 typed 0 any,long,any,any>any fn$t0
-typed 1 any,double,any,any>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.runtime-abi/typed-export-section" ["mb" "efi" "inv" "sigs"] [1 :let "n" [2 :any "no-axiom count"] [3 :let "t0" [4 :any "no-axiom +"] [5 :let "_" [6 :if [7 :any "no-axiom >"] [8 :call "vs.jit-wasm/emit-gap"] [9 :const nil]] [10 :let "_'1" [11 :call "vs.jit.wasm-builder/wasm-buffer-byte" [12 :var "mb"] [13 :const 7]] [14 :let "_'2" [15 :call "vs.jit.wasm-builder/wasm-buffer-byte" [16 :var "mb"] [17 :any "no-axiom +"]] [18 :let "_'3" [19 :call "vs.jit.wasm-builder/wasm-buffer-byte" [20 :var "mb"] [21 :any "no-axiom +"]] [22 :let "_'4" [23 :call "vs.jit.wasm-builder/wasm-buffer-byte" [24 :var "mb"] [25 :const 6]] [26 :let "_'5" [27 :call "vs.jit.wasm-builder/wasm-buffer-bytes" [28 :var "mb"] [29 :op "vector" ["any" "any" "any" "any" "any" "any"] [30 :const 36] [31 :const 101] [32 :const 110] [33 :const 116] [34 :const 114] [35 :const 121]]] [36 :let "_'6" [37 :call "vs.jit.wasm-builder/wasm-buffer-byte" [38 :var "mb"] [39 :const 0]] [40 :let "_'7" [41 :call "vs.jit.wasm-builder/wasm-buffer-byte" [42 :var "mb"] [43 :var "efi"]] [44 :let "_'8" [45 :if [46 :var "inv"] [47 :loop [["k" [48 :const 0]]] [49 :if [50 :any "no-axiom <="] [51 :let "_'9" [52 :call "vs.jit.wasm-builder/wasm-buffer-byte" [53 :var "mb"] [54 :const 9]] [55 :let "_'10" [56 :call "vs.jit.wasm-builder/wasm-buffer-bytes" [57 :var "mb"] [58 :any "vector-items"]] [59 :let "_'11" [60 :call "vs.jit.wasm-builder/wasm-buffer-byte" [61 :var "mb"] [62 :any "no-axiom +"]] [63 :let "_'12" [64 :call "vs.jit.wasm-builder/wasm-buffer-byte" [65 :var "mb"] [66 :const 0]] [67 :let "_'13" [68 :call "vs.jit.wasm-builder/wasm-buffer-byte" [69 :var "mb"] [70 :any "no-axiom +"]] [71 :recur [72 :any "no-axiom inc"]]]]]]] [73 :const nil]]] [74 :const nil]] [75 :let "_'14" [76 :loop [["k'1" [77 :const 0]]] [78 :if [79 :any "no-axiom <"] [80 :let "_'15" [81 :call "vs.jit.wasm-builder/wasm-buffer-byte" [82 :var "mb"] [83 :const 5]] [84 :let "_'16" [85 :call "vs.jit.wasm-builder/wasm-buffer-bytes" [86 :var "mb"] [87 :op "vector" ["any" "any" "any" "any"] [88 :const 102] [89 :const 110] [90 :const 36] [91 :const 116]]] [92 :let "_'17" [93 :call "vs.jit.wasm-builder/wasm-buffer-byte" [94 :var "mb"] [95 :any "no-axiom +"]] [96 :let "_'18" [97 :call "vs.jit.wasm-builder/wasm-buffer-byte" [98 :var "mb"] [99 :const 0]] [100 :let "_'19" [101 :call "vs.jit.wasm-builder/wasm-buffer-byte" [102 :var "mb"] [103 :any "no-axiom +"]] [104 :recur [105 :any "no-axiom inc"]]]]]]] [106 :const nil]]] [107 :const :kw]]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

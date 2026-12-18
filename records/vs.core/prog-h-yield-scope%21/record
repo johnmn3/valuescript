@@ -1,13 +1,25 @@
 vs-record 1
 name vs.core/prog-h-yield-scope!
 source src/vs/core.vs
-span sha256:5618814653946d0af83e25b455638c852115124d5ebb1dd1a45676deab32fd0c 66
+span sha256:da72d482da7e495940c1e2ac65817a5899bc0162dba52c04c54dd47076f1ee87 74
 module fn fn.wasm sha256:50db8e29432218c68443cae257ac9fd8ec41cc50acd9e1a13c74e2bd4a9148ae 373 kind=1
+module meta meta.wasm sha256:07fe9c97616d55931e3bbb33e1ee43562d146f0d2845399ea63c58e372b25330 669 kind=0
 leaf fn 0 " vs-yield-scope"
 leaf fn 1 "vs.core/rt-var-set!"
+leaf meta 0 "vs.core/prog-h-yield-scope!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-yield-scope!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01vf"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-var-set!"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-yield-scope!" ["vf"] [1 :any "no-axiom vs.core/rt-var-set!"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

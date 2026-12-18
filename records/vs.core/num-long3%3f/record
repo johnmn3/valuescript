@@ -1,13 +1,28 @@
 vs-record 1
 name vs.core/num-long3?
 source src/vs/core.vs
-span sha256:7e6a3419b2fa7919d231523cad7a01c83ce9e63cd894aafa4d736e1dce1ef374 104
-module fn fn.wasm sha256:3bb0081b49a80ccdd10a8e32d9858cd4b10fe027cf1db43666148861625ddd4f 593 kind=1
+span sha256:eaaea62375dc5308dc74949a190c7e595ef33b463c06b74742c8e069c642032e 128
+module fn fn.wasm sha256:f34d6317d7e5a75cc8925c3be71b74dddd536c9a1c2106b667a546b5fc716da0 1493 kind=1
+module meta meta.wasm sha256:cd65e330ce15248e226c36281bc2bd2f876e1d273df77f4b927ed418e6ce06b2 674 kind=0
 leaf fn 0 "vs.core/rt-nkind"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf meta 0 "vs.core/num-long3?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01num-long3?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "\x01s"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/num-long3?" ["a" "b" "s"] [1 :if [2 :any "no-axiom ="] [3 :if [4 :any "no-axiom ="] [5 :any "no-axiom ="] [6 :const :false]] [7 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

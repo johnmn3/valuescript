@@ -2,14 +2,31 @@ vs-record 1
 name vs.toolchain.meter/sec-at
 source src/vs/toolchain/meter.vs
 span sha256:d16ce7125c6fb8e183fee37a7c957fdfb28c979e9597eb02ecf6b440d028070a 199
-module fn fn.wasm sha256:c4067a1cd7556852545723b91d742211e7ca39fb33dd6e8bf779f239bcafaa6d 692 kind=1
-leaf fn 0 "count"
-leaf fn 1 "nth"
-leaf fn 2 "values-equal"
+module fn fn.wasm sha256:e0739dc8ac28082e8310d629285cbbc82a015c60f87d55e37e23a8f9a1cd7946 1472 kind=1
+module meta meta.wasm sha256:d6cf689dc1600d085cf830f8ca009cd375bae04f908f7b0f49a10a3d132aa3b9 737 kind=0
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "nth"
+leaf fn 4 "vs.core/num-equals"
+leaf meta 0 "vs.toolchain.meter/sec-at"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.toolchain.meter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sec-at"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ss"
+leaf meta 10 "\x01id"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Counted t0] [:Seqable t0 t2]] [:fn [[t0 t1] :long]]]
 typed 0 any,any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.toolchain.meter/sec-at" ["ss" "id"] [1 :loop [["j" [2 :const 0]]] [3 :if [4 :any "no-axiom >="] [5 :const -1] [6 :if [7 :any "no-axiom ="] [8 :var "j"] [9 :recur [10 :any "no-axiom +"]]]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

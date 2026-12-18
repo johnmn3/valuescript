@@ -2,15 +2,32 @@ vs-record 1
 name vs.jit-wasm/-u37-hash-handle-field
 source src/vs/jit_wasm.vs
 span sha256:bc37f16afc7b6876a73581c1377bd9b9cf76bbc797a9a24c9c5dea03ee8cd5e8 444
-module fn fn.wasm sha256:cb7deb8b07854b71d5284997382dfb483fe5b1996bb91b6d760250a5f0699318 1366 kind=1
+module fn fn.wasm sha256:f7ada4a3459446b82bb8ab731c61372bdee701efe800a3e4b0b4b334523bc303 1912 kind=1
+module meta meta.wasm sha256:d46b0316e17f66064295816ccd10a20a3794a504be10f2ae5a1b47e80e5e8607 716 kind=0
 leaf fn 0 "vs.jit-wasm/ir-node-field"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.jit-wasm/-cid-byte"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/num-bnot"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.jit-wasm/-cid-byte"
+leaf meta 0 "vs.jit-wasm/-u37-hash-handle-field"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-u37-hash-handle-field"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01hash"
+leaf meta 10 "\x01node"
+leaf meta 11 "\x01fname"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-ir-slab-type-key
 inline vs.jit-wasm/-u37-off?
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] t0]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/-u37-hash-handle-field" ["hash" "node" "fname"] [1 :let "p" [2 :call "vs.jit-wasm/ir-node-field" [3 :call "vs.jit-wasm/-ir-slab-type-key" [4 :var "node"]] [5 :var "fname"]] [6 :let "w" [7 :if [8 :any "no-axiom <"] [9 :const nil] [10 :call "vs.jit-wasm/frame-slot-offset" [11 :var "node"] [12 :any "no-axiom bit-shift-right"]]] [13 :if [14 :if [15 :any "no-axiom not"] [16 :const :true] [17 :any "no-axiom ="]] [18 :call "vs.jit-wasm/-cid-byte" [19 :var "hash"] [20 :const 0]] [21 :call "vs.jit-wasm/-cid-byte" [22 :call "vs.jit-wasm/-cid-byte" [23 :var "hash"] [24 :const 1]] [25 :const 22]]]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,15 +2,35 @@ vs-record 1
 name vs.wasm.encode/reach-of
 source src/vs/wasm/encode.vs
 span sha256:2e9f1f54d0143fc1ae2dbecb21bc99effb3edad034c2afb026826fc5d3de1919 217
-module fn fn.wasm sha256:6551995bfe5492b9f71716f3e7465cf0d2485fec8d86bf47f2031e18b319e448 671 kind=1
+module fn fn.wasm sha256:b7e7a1d2d480238141c628d6622828a9e079c07cf76ffb2b572d039d81f839f8 783 kind=1
+module meta meta.wasm sha256:4f0fc81e9030bf7653dc09a295ee270f3a4700887e49a4caa107fb034b61edda 851 kind=0
 leaf fn 0 "vs.core/rt-vec-lit"
-leaf fn 1 "vs.compiler-utils/form-count"
-leaf fn 2 "vs.form-runtime/formNth"
-leaf fn 3 "vs.wasm.encode/walk"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.form-runtime/formCount"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.form-runtime/formNth"
+leaf fn 5 "vs.wasm.encode/walk"
+leaf meta 0 "vs.wasm.encode/reach-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01reach-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "walk over defn form d's body (from its index 3): [calls globals tags tables]"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01d"
+leaf meta 12 "\x01fnames"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/form-count
 inline vs.wasm.encode/fnth
 type 1 [:all [t0 t1 t2] [[:Counted t1] [:Seqable t1 t2]] [:fn [[t0 t1] [:tuple [:any [:no-instance :Seqable "[:tuple :none :none :none :none]"]] [:any [:no-instance :Seqable "[:tuple :none :none :none :none]"]] [:any [:no-instance :Seqable "[:tuple :none :none :none :none]"]] [:any [:no-instance :Seqable "[:tuple :none :none :none :none]"]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/reach-of" ["d" "fnames"] [1 :loop [["i" [2 :const 3]] ["acc" [3 :any "vector-items"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom inc"] [8 :call "vs.wasm.encode/walk" [9 :call "vs.wasm.encode/fnth" [10 :var "d"] [11 :var "i"]] [12 :var "fnames"] [13 :var "acc"]]] [14 :var "acc"]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

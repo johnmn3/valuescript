@@ -2,17 +2,33 @@ vs-record 1
 name vs.jit-wasm/ir-get
 source src/vs/jit_wasm.vs
 span sha256:bf29ad73f3692957b9d564a0517c37e198d3fbcbf6a5fa5c5ff73fd3f58b8c90 123
-module fn fn.wasm sha256:186179839c3b553636fd569a2ea61a320d48a7945df4a3ccfe368bce8a68e6aa 2050 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit-wasm/ir-node-shape-index"
-leaf fn 2 "greater-or-equal"
-leaf fn 3 "vs.jit-wasm/ir-node-field"
-leaf fn 4 "vs.jit-wasm/-ir-slab-unbox-node"
+module fn fn.wasm sha256:519051beec1d9dbb296de75ba43a62472137ee04adec91efbf8fbe38d21f7dfc 4093 kind=1
+module meta meta.wasm sha256:bd1e8dc6f6a97f91c1d1daecfb72bfbadedae269de4a71b812a65afbfbda92ba 673 kind=0
+leaf fn 0 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 1 "vs.core/num-ge"
+leaf fn 2 "vs.jit-wasm/ir-node-field"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.core/num-bnot"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.jit-wasm/-ir-slab-unbox-node"
+leaf meta 0 "vs.jit-wasm/ir-get"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ir-get"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01fieldName"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-ir-node-block?
 inline vs.jit-wasm/-ir-slab-get
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/ir-get" ["node" "fieldName"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :if [5 :call "vs.jit-wasm/-ir-node-block?" [6 :var "node"]] [7 :call "vs.jit-wasm/-ir-slab-get" [8 :var "node"] [9 :var "fieldName"]] [10 :const nil]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

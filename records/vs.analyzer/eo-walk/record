@@ -2,24 +2,38 @@ vs-record 1
 name vs.analyzer/eo-walk
 source src/vs/analyzer.vs
 span sha256:670db3e2d72ca69386aaba19c6fee727f45905ebc36b7da9501d018dfb67712b 405
-module fn fn.wasm sha256:b3491ef8b93c26598bc4d21ad563bcf7f20e114bcadbbe9f9bbbb0e220bae52d 2142 kind=1
+module fn fn.wasm sha256:d249604c972e982e33ec3d46cfd42ae68fd7b80e2e5531b01cf46a6ecf242ed7 2119 kind=1
+module meta meta.wasm sha256:3d503bed814dba3e362e5da0e76f83e80307b5e62a68fba9c684b7e3c85b7d01 666 kind=0
 leaf fn 0 "vs.analyzer/eo-fuel"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "reset!"
-leaf fn 4 "less-than"
-leaf fn 5 "vs.analyzer/eo-unknown"
-leaf fn 6 "vs.analyzer/eo-scalar"
-leaf fn 7 "vs.analyzer/eo-sym"
-leaf fn 8 "vs.analyzer/form-set?"
-leaf fn 9 "vs.analyzer/eo-coll-lit"
-leaf fn 10 "form-count"
-leaf fn 11 "values-equal"
-leaf fn 12 "vs.analyzer/eo-list"
+leaf fn 3 "vs.core/num-sub"
+leaf fn 4 "reset!"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.analyzer/eo-unknown"
+leaf fn 7 "vs.analyzer/eo-scalar"
+leaf fn 8 "vs.analyzer/eo-sym"
+leaf fn 9 "vs.analyzer/form-set?"
+leaf fn 10 "vs.analyzer/eo-coll-lit"
+leaf fn 11 "form-count"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "vs.analyzer/eo-list"
+leaf meta 0 "vs.analyzer/eo-walk"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-walk"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01env"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-step!
 type 1 [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any :ambiguous]] [:any :ambiguous]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-walk" ["f" "env"] [1 :if [2 :any "no-axiom not"] [3 :any "op var"] [4 :if [5 :any "no-axiom nil?"] [6 :any "op var"] [7 :if [8 :any "no-axiom reader-symbol?"] [9 :call "vs.analyzer/eo-sym" [10 :var "f"] [11 :var "env"]] [12 :if [13 :any "no-axiom reader-keyword?"] [14 :any "op var"] [15 :if [16 :any "no-axiom js-string?"] [17 :any "op var"] [18 :if [19 :let "or__0" [20 :any "no-axiom form-vector?"] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :let "or__1" [25 :any "no-axiom form-map?"] [26 :if [27 :var "or__1"] [28 :var "or__1"] [29 :call "vs.analyzer/form-set?" [30 :var "f"]]]]]] [31 :call "vs.analyzer/eo-coll-lit" [32 :var "f"] [33 :var "env"]] [34 :if [35 :any "no-axiom form-list?"] [36 :if [37 :any "no-axiom ="] [38 :any "op var"] [39 :call "vs.analyzer/eo-list" [40 :var "f"] [41 :var "env"]]] [42 :any "op var"]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

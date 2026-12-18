@@ -2,22 +2,36 @@ vs-record 1
 name vs.jit-wasm/w5-rng-loop-env
 source src/vs/jit_wasm.vs
 span sha256:a9bff7662b80d4ad6216a9ab23b1cd599e07fe6bd8be6ce8846aa41cf72ab851 300
-module fn fn.wasm sha256:b7fedc81703a02e1c1108288b7e3673994b66593a035650b00c200885f881ea6 972 kind=1
+module fn fn.wasm sha256:029a3b01e79faa1753267d3e552003532be79a22db7d78ee6242ead644e09e86 1013 kind=1
+module meta meta.wasm sha256:b714fd6c23877d0004cdd2f3ec4bd3c279476c8235e09366abf9a051783b0f3c 685 kind=0
 leaf fn 0 "vs.jit-wasm/w5-loop-mts"
 leaf fn 1 "vs.jit-wasm/w5-loop-env"
 leaf fn 2 "vs.jit-wasm/w5-f3-mask-memo"
 leaf fn 3 "lookup-value"
 leaf fn 4 "deref"
-leaf fn 5 "vs.jit-wasm/w5-f3-read-mask"
-leaf fn 6 "reset!"
-leaf fn 7 "values-equal"
-leaf fn 8 "vs.jit-wasm/w5-loop-slots"
-leaf fn 9 "vs.jit-wasm/w5-loop-rngs"
-leaf fn 10 "vs.jit-wasm/w5-rngs-env"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 7 "reset!"
+leaf fn 8 "vs.core/num-bnot"
+leaf fn 9 "vs.jit-wasm/w5-loop-slots"
+leaf fn 10 "vs.jit-wasm/w5-loop-rngs"
+leaf fn 11 "vs.jit-wasm/w5-rngs-env"
+leaf meta 0 "vs.jit-wasm/w5-rng-loop-env"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-rng-loop-env"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01env"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-f3r?
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] [:or :nil t1]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-rng-loop-env" ["node" "env"] [1 :let "mts" [2 :call "vs.jit-wasm/w5-loop-mts" [3 :var "node"] [4 :var "env"]] [5 :let "e" [6 :call "vs.jit-wasm/w5-loop-env" [7 :var "node"] [8 :var "env"] [9 :var "mts"]] [10 :if [11 :call "vs.jit-wasm/w5-f3r?"] [12 :call "vs.jit-wasm/w5-rngs-env" [13 :call "vs.jit-wasm/w5-loop-slots" [14 :var "node"]] [15 :call "vs.jit-wasm/w5-loop-rngs" [16 :var "node"] [17 :var "env"]] [18 :var "e"]] [19 :var "e"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

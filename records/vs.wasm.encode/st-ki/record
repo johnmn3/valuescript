@@ -2,11 +2,28 @@ vs-record 1
 name vs.wasm.encode/st-ki
 source src/vs/wasm/encode.vs
 span sha256:02711a6b56ec7df33f828f2382743c48a0f32ebe8cd3cb4355781de3a481a2ca 45
-module fn fn.wasm sha256:c833c2f20452c4f40efd32c1d2f6e3230d04da08e1a729d204e41b0dfd4beac1 382 kind=1
-leaf fn 0 "vs.compiler-utils/form-nth-or"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/form-nth-or"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/st-ki" ["st"] [1 :call "vs.compiler-utils/form-nth-or" [2 :var "st"] [3 :const 10] [4 :const nil]]]
-cost none :callee 1
-layout none
+module fn fn.wasm sha256:702256c3c67042393d9e59517a3ff043002ab4feb363808f2367bec8a69e537a 543 kind=1
+module meta meta.wasm sha256:75ce6d3680f338505d85ad7bd7cfca5482384638ed6b42b6df38a6a646862ff1 714 kind=0
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.form-runtime/formNth"
+leaf meta 0 "vs.wasm.encode/st-ki"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01st-ki"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01st"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/form-nth-or
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/formNth"]]]]]
+layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

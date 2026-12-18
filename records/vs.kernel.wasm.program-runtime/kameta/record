@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/kameta
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:fc7c027f03e0081d687dd86fdb22e095f7bcfa7bcbf09ec95ee4adf93e03dff6 361
-module kbody k1.body sha256:3eedd9cc473b937ab3330799b1bb9b1077875439c181ded80acafe73b52877e5 54 mode=k1
+module kbody k1.body sha256:e159a01f776693e690d6a9a9084c2f96563f34975fc9e68699623ce4fb6b1ca6 54 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

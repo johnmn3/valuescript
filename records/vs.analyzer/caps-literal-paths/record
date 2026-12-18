@@ -1,0 +1,53 @@
+vs-record 1
+name vs.analyzer/caps-literal-paths
+source src/vs/analyzer.vs
+span sha256:8a08467f555596bbc87d1b976ce8ee34ac61ad88e1aeea247f44f85cab20eb06 754
+module fn fn.wasm sha256:6f08cf4cc8467d05ce6fdbd39cc070cf5d0bb52b7e87876641624b21f5a7850c 3443 kind=1
+module meta meta.wasm sha256:44caba6a229abe2fe128d4090188d7e89122d697a015807f3d72bc2ef11876d6 674 kind=0
+leaf fn 0 "form-count"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "slurp"
+leaf fn 4 "spit"
+leaf fn 5 "file"
+leaf fn 6 "reader"
+leaf fn 7 "writer"
+leaf fn 8 "input-stream"
+leaf fn 9 "output-stream"
+leaf fn 10 "file-seq"
+leaf fn 11 "delete-file"
+leaf fn 12 "make-parents"
+leaf fn 13 "java.io.File."
+leaf fn 14 "File."
+leaf fn 15 "FileReader."
+leaf fn 16 "FileWriter."
+leaf fn 17 "FileInputStream."
+leaf fn 18 "FileOutputStream."
+leaf fn 19 "vs.core/rt-count-raw"
+leaf fn 20 "vs.core/char-count"
+leaf fn 21 "vs.core/rt-lng-bits"
+leaf fn 22 "nth"
+leaf fn 23 "vs.core/num-equals"
+leaf fn 24 "vs.core/rt-vec-lit"
+leaf fn 25 "vs.core/num-lt"
+leaf fn 26 "vs.analyzer/caps-literal-paths"
+leaf fn 27 "into"
+leaf fn 28 "vs.analyzer/form-set?"
+leaf meta 0 "vs.analyzer/caps-literal-paths"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01caps-literal-paths"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+inline vs.analyzer/caps-path-call?
+type 1 [:fn [[[:any [:no-summary "form-nth"]]] [:vec [:tuple [:any [:no-summary "reader-symbol-name"]] [:any [:no-summary "form-nth"]]]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

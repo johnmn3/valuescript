@@ -1,46 +1,63 @@
 vs-record 1
 name vs.core/prog--sequence--2
 source src/vs/core.vs
-span sha256:94f0b46cc614ae239d36f51ca7503f4fc823f8d5d10bf53ec0209b781926a042 688
-module fn fn.wasm sha256:723d408c7ad9d5beca7da769ca3fe758e89652e81d4e39a5d021aafbca407a84 2188 kind=1
+span sha256:5b1305329b06887ced1869853d66bfc2c2be3082a1386e7f11e4a07b4061ddff 832
+module fn fn.wasm sha256:34cf278e09164e23f746d270f63a3b9346f4d02d75b52989b025253465e7418b 3739 kind=1
 module clo-491c6749669248c8 clo-491c6749669248c8.wasm sha256:bafcffd7661f0e1b832d75bc706281b38aaf3b6905040af13131e3f8c404d5cf 351 kind=1 cid=clo-491c6749669248c8 capc=0 argc=2
-module clo-0d2b645da92d6833 clo-0d2b645da92d6833.wasm sha256:1dc58c42559d11b66023e6f3210cb824472d30c9d136a3d78efbfc18280802cf 511 kind=1 cid=clo-0d2b645da92d6833 capc=1 argc=1
+module clo-0d2b645da92d6833 clo-0d2b645da92d6833.wasm sha256:71af5476218bd8d00e0d8e6022cc9386a1b58ad8050248c862bf790a8e14b394 603 kind=1 cid=clo-0d2b645da92d6833 capc=1 argc=1
+module meta meta.wasm sha256:f6e86bc208d0689fb8a42637270a78f86940db89bfe2a92101849f90e71a1d82 677 kind=0
 leaf fn 0 "vs.core/prog-h-xf-plain?"
 leaf fn 1 "vs.core/rt-xf?"
 leaf fn 2 "vs.core/rt-xf-kind"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.core/rt-xf-arg"
-leaf fn 5 "vs.core/rt-accnew"
-leaf fn 6 "vs.core/rt-accpush"
-leaf fn 7 "vs.core/rt-xf-new"
-leaf fn 8 "vs.core/rt-seqn"
-leaf fn 9 "clo-491c6749669248c8"
-leaf fn 10 "vs.core/prog-h-xf-run"
-leaf fn 11 "vs.core/rt-hof-len"
-leaf fn 12 "vs.core/rt-seqat"
-leaf fn 13 "vs.core/rt-nil"
-leaf fn 14 "vs.core/rt-acc-set"
-leaf fn 15 "vs.core/prog-h-xv-cursor"
-leaf fn 16 "vs.core/rt-hof-at"
-leaf fn 17 "vs.core/rt-nil?"
-leaf fn 18 "vs.core/prog-h-xv-pull"
-leaf fn 19 "vs.core/rt-list0"
-leaf fn 20 "vs.core/prog-h-xv-node"
-leaf fn 21 "clo-0d2b645da92d6833"
-leaf fn 22 "vs.core/prog-h-xv-rb"
-leaf fn 23 "vs.core/rt-call1"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.core/rt-xf-arg"
+leaf fn 6 "vs.core/rt-accnew"
+leaf fn 7 "vs.core/rt-accpush"
+leaf fn 8 "vs.core/rt-xf-new"
+leaf fn 9 "vs.core/rt-seqn"
+leaf fn 10 "clo-491c6749669248c8"
+leaf fn 11 "vs.core/prog-h-xf-run"
+leaf fn 12 "vs.core/rt-hof-len"
+leaf fn 13 "vs.core/num-sub"
+leaf fn 14 "vs.core/rt-seqat"
+leaf fn 15 "vs.core/rt-nil"
+leaf fn 16 "vs.core/rt-acc-set"
+leaf fn 17 "vs.core/num-lt"
+leaf fn 18 "vs.core/prog-h-xv-cursor"
+leaf fn 19 "vs.core/rt-hof-at"
+leaf fn 20 "vs.core/rt-nil?"
+leaf fn 21 "vs.core/prog-h-xv-pull"
+leaf fn 22 "vs.core/rt-list0"
+leaf fn 23 "vs.core/prog-h-xv-node"
+leaf fn 24 "clo-0d2b645da92d6833"
+leaf fn 25 "vs.core/prog-h-xv-rb"
+leaf fn 26 "vs.core/rt-call1"
 leaf clo-491c6749669248c8 0 "vs.core/rt-accpush"
 leaf clo-0d2b645da92d6833 0 "vs.core/prog-h-xf-run"
 leaf clo-0d2b645da92d6833 1 "vs.core/rt-hof-len"
-leaf clo-0d2b645da92d6833 2 "vs.core/rt-seqat"
-leaf clo-0d2b645da92d6833 3 "vs.core/prog-h-xf-segfn"
+leaf clo-0d2b645da92d6833 2 "vs.core/num-lt"
+leaf clo-0d2b645da92d6833 3 "vs.core/rt-seqat"
+leaf clo-0d2b645da92d6833 4 "vs.core/prog-h-xf-segfn"
+leaf meta 0 "vs.core/prog--sequence--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--sequence--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01xf"
+leaf meta 10 "\x01c"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-hof-stages
 inline vs.core/prog-h-xf-stepfn
 inline vs.core/prog-h-xv-cells!
 inline vs.core/prog-h-xv-start
 type 1 [:fn [[[:any [:no-summary "vs.core/frame-slot-offset"]] [:any [:no-summary "vs.core/frame-slot-offset"]]] [:any :call-any]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--sequence--2" ["xf" "c"] [1 :if [2 :any "no-axiom vs.core/prog-h-xf-plain?"] [3 :let "n" [4 :any "no-axiom vs.core/rt-seqn"] [5 :let "r" [6 :any "no-axiom vs.core/prog-h-xv-cells!"] [7 :any "no-axiom vs.core/prog-h-xv-start"]]] [8 :let "cell" [9 :any "no-axiom vs.core/rt-accpush"] [10 :let "rf" [11 :any "no-axiom vs.core/rt-call1"] [12 :any "no-axiom vs.core/prog-h-xv-start"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

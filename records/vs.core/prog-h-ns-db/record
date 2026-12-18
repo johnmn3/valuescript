@@ -3,6 +3,7 @@ name vs.core/prog-h-ns-db
 source src/vs/core.vs
 span sha256:a25d260fea3fddc706dfd568cf4e6a769e17c981b7f03ce019d7588e1415d3fd 62
 module fn fn.wasm sha256:6e3728d1f4821c63ae4943f8d81ea6b6c9ed39a9f398f5c54960b908993c221c 713 kind=1
+module meta meta.wasm sha256:6af4134d974be38816f064a1eed28b5762394bcb019b87f8ee2e463da46bd60d 638 kind=0
 leaf fn 0 "vs.core/rt-map0"
 leaf fn 1 "nss"
 leaf fn 2 "vs.core/rt-passoc"
@@ -15,10 +16,20 @@ leaf fn 8 "vs.core/rt-nil?"
 leaf fn 9 "vs.core/rt-atom-new"
 leaf fn 10 "vs.core/rt-var-put-absent!"
 leaf fn 11 "js/kr.runtime_deref"
+leaf meta 0 "vs.core/prog-h-ns-db"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-ns-db"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ns-place
 type 1 [:fn [[] [:any :call-any]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-ns-db" [] [1 :any "op call"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

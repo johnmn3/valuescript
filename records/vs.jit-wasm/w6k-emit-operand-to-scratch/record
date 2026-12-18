@@ -2,15 +2,30 @@ vs-record 1
 name vs.jit-wasm/w6k-emit-operand-to-scratch
 source src/vs/jit_wasm.vs
 span sha256:a1f01c56b2bbeb57afee31e3e5c82e7b7b14741f22edf9cc91d6731a71cef8d0 145
-module fn fn.wasm sha256:aaee220168176c41213891e8ae46139590bf19f5f22e5f13f5152114975e2e16 548 kind=1
+module fn fn.wasm sha256:eecf0876ad979d4ba5f74ce7f6334b64d61598543c64202d18ba8b5bb96bd126 512 kind=1
+module meta meta.wasm sha256:44bc6207e2f16e34405841b2980174f71a6e19cb6739c6e6fce8889737d410ab 725 kind=0
 leaf fn 0 "vs.jit-wasm/w6-emit-host-operand-c"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
-leaf fn 2 "vs.jit.wasm-builder/local-set"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "vs.jit.wasm-builder/local-set"
+leaf meta 0 "vs.jit-wasm/w6k-emit-operand-to-scratch"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w6k-emit-operand-to-scratch"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01operand"
+leaf meta 11 "\x01env"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w6-emit-host-operand
 inline vs.jit-wasm/w6k-scratch
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t4] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t5]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.jit.wasm-builder/local-set"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w6k-emit-operand-to-scratch" ["mb" "operand" "env"] [1 :let "_" [2 :call "vs.jit-wasm/w6-emit-host-operand" [3 :var "mb"] [4 :var "operand"] [5 :var "env"]] [6 :call "vs.jit.wasm-builder/local-set" [7 :var "mb"] [8 :call "vs.jit-wasm/w6k-scratch" [9 :var "mb"]]]]]
-cost none :callee 2
-layout value
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] :keyword]]]
+layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

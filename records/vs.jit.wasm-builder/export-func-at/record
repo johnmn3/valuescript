@@ -1,20 +1,35 @@
 vs-record 1
 name vs.jit.wasm-builder/export-func-at
 source src/vs/jit/wasm_builder.vs
-span sha256:69b5859b2f60ece66ded4462edd6f6b22c26ec60b1a376081db607837db5c606 636
-module fn fn.wasm sha256:0bf139124bc15848d1538d93b13c94c5bca9bfc7367bfe3c1a08519fe3bfc911 753 kind=1
+span sha256:a953504aede571a06b6c8d4ccaac3bdaea6912bbcc905ecb91470695f7a3a8da 766
+module fn fn.wasm sha256:ad4ecbde6c4b44ec8b8cee1625bbfd393f6566747e709613a9e5d4c277ee1700 1830 kind=1
+module meta meta.wasm sha256:40f890224efd0fbce1ae7c0cd937f3a23ee8cb2aacaec953effbbdb3a480792c 701 kind=0
 leaf fn 0 "\x02:overflow"
-leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 2 "vs.core/rt-drop-own"
-leaf fn 3 "vs.core/rt-vec-lit"
-leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-bytes"
-leaf fn 5 "\x02:ok"
-leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.jit.wasm-builder/meta-export-bytes"
+leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 3 "vs.core/rt-drop-own"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/rt-vec-lit"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-bytes"
+leaf fn 7 "\x02:ok"
+leaf fn 8 "vs.core/num-gt"
+leaf meta 0 "vs.jit.wasm-builder/export-func-at"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-builder"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01export-func-at"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01funcidx"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit.wasm-builder/wasm-buffer-byte
 type 1 [:all [t0] [] [:fn [[t0 :long] :keyword]]]
 typed 0 any,long>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-builder/export-func-at" ["mb" "funcidx"] [1 :if [2 :any "no-axiom >"] [3 :const :kw] [4 :let "_" [5 :call "vs.jit.wasm-builder/wasm-buffer-byte" [6 :var "mb"] [7 :const 7]] [8 :let "_'1" [9 :call "vs.jit.wasm-builder/wasm-buffer-byte" [10 :var "mb"] [11 :const 10]] [12 :let "_'2" [13 :call "vs.jit.wasm-builder/wasm-buffer-byte" [14 :var "mb"] [15 :const 1]] [16 :let "_'3" [17 :call "vs.jit.wasm-builder/wasm-buffer-byte" [18 :var "mb"] [19 :const 6]] [20 :let "_'4" [21 :call "vs.jit.wasm-builder/wasm-buffer-bytes" [22 :var "mb"] [23 :op "vector" ["any" "any" "any" "any" "any" "any"] [24 :const 36] [25 :const 101] [26 :const 110] [27 :const 116] [28 :const 114] [29 :const 121]]] [30 :let "_'5" [31 :call "vs.jit.wasm-builder/wasm-buffer-byte" [32 :var "mb"] [33 :const 0]] [34 :let "_'6" [35 :call "vs.jit.wasm-builder/wasm-buffer-byte" [36 :var "mb"] [37 :var "funcidx"]] [38 :const :kw]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

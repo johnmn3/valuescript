@@ -3,10 +3,11 @@ name vs.analyzer/zh-helpers
 source src/vs/analyzer.vs
 span sha256:eaf2246fde4ad496dd86238fbb59cdcbf0b610d8f11fc4c0f1387bc8f5f834a9 27
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
+module meta meta.wasm sha256:b6d44d876e1a4743d9bcd2aa735cea1c2e272be532d257af39fb236fe0657b64 412 kind=0
 leaf value 0 "atom"
+leaf meta 0 "vs.analyzer/zh-helpers"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom :nil]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/zh-helpers" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

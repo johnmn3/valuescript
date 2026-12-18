@@ -1,6 +1,9 @@
-<
->=
+clojure.core/merge
+list
+vs.core/num-ge
+vs.core/num-lt
 vs.core/prog-h-aioobe
+vs.core/prog-h-def-meta!
 vs.core/prog-h-ea-at
 vs.core/prog-h-ea-held
 vs.core/prog-h-ea-n
@@ -8,5 +11,8 @@ vs.core/prog-h-int-cast
 vs.core/rt-atom-peek
 vs.core/rt-epoch-pin
 vs.core/rt-epoch-unpin
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/when-core

@@ -1,37 +1,58 @@
 vs-record 1
 name vs.core/prog-h-sr-op2
 source src/vs/core.vs
-span sha256:e0644434618bae8cd2c7eed488a068f7092291ee37a3cdc78d91913a4cfc4f1b 430
-module fn fn.wasm sha256:65fb2530bd810e6968eba7f778fcc64b6022a3aee741af97d24d363f0701c556 3073 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.core/rt-num"
-leaf fn 2 "vs.core/rt-nan?"
-leaf fn 3 "vs.core/prog--bit-and--2"
-leaf fn 4 "vs.core/prog--bit-or--2"
-leaf fn 5 "vs.core/prog--bit-xor--2"
-leaf fn 6 "vs.core/rt-bigint?"
-leaf fn 7 "java.lang.IllegalArgumentException"
-leaf fn 8 "bit operation not supported for: "
-leaf fn 9 "vs.core/rt-jstype"
-leaf fn 10 "str"
-leaf fn 11 "vs.core/prog-h-throwable"
-leaf fn 12 "throw-error"
-leaf fn 13 "vs.core/rt-num?"
-leaf fn 14 "vs.core/rt-nil?"
-leaf fn 15 "java.lang.NullPointerException"
-leaf fn 16 "vs.core/rt-nil"
-leaf fn 17 "vs.core/prog--disj--2"
-leaf fn 18 "vs.core/prog--dissoc--2"
+span sha256:ef225c46b6b816f21f47fd5c89600e49129d34588fa86f3d6a0299308915e48e 462
+module fn fn.wasm sha256:2cbadd571c94218e1c491c1b7c2f5007f3fc3141f69dce1d2956fa36060d6954 7373 kind=1
+module meta meta.wasm sha256:37addcf411bed33dccac865a1c521cd86e45c201a441d8b2613db45c9c80ce73 680 kind=0
+leaf fn 0 "vs.core/rt-num"
+leaf fn 1 "vs.core/rt-nan?"
+leaf fn 2 "vs.core/num-ge"
+leaf fn 3 "vs.core/num-le"
+leaf fn 4 "vs.core/rt-js-sub"
+leaf fn 5 "vs.core/rt-js-mul"
+leaf fn 6 "vs.core/rt-js-div"
+leaf fn 7 "vs.core/prog--bit-and--2"
+leaf fn 8 "vs.core/prog--bit-or--2"
+leaf fn 9 "vs.core/prog--bit-xor--2"
+leaf fn 10 "vs.core/rt-bigint?"
+leaf fn 11 "java.lang.IllegalArgumentException"
+leaf fn 12 "bit operation not supported for: "
+leaf fn 13 "vs.core/rt-jstype"
+leaf fn 14 "str"
+leaf fn 15 "vs.core/prog-h-throwable"
+leaf fn 16 "throw-error"
+leaf fn 17 "vs.core/rt-num?"
+leaf fn 18 "vs.core/num-long"
 leaf fn 19 "vs.core/rt-lng-bits"
+leaf fn 20 "vs.core/rt-nil?"
+leaf fn 21 "java.lang.NullPointerException"
+leaf fn 22 "vs.core/rt-nil"
+leaf fn 23 "vs.core/num-bnot"
+leaf fn 24 "vs.core/prog--disj--2"
+leaf fn 25 "vs.core/prog--dissoc--2"
+leaf fn 26 "vs.core/num-lt"
+leaf fn 27 "vs.core/num-equals"
+leaf meta 0 "vs.core/prog-h-sr-op2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-sr-op2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01k"
+leaf meta 10 "\x01a"
+leaf meta 11 "\x01b"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--*--2
 inline vs.core/prog-----2
 inline vs.core/prog--bit-not--1
 inline vs.core/prog--max--2
 inline vs.core/prog--min--2
-type 1 [:all [t0] [] [:fn [[t0 :long :long] [:any [:no-summary "vs.core/rt-num"]]]]]
-typed 0 any,long,long>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-sr-op2" ["k" "a" "b"] [1 :if [2 :any "no-axiom <"] [3 :if [4 :any "no-axiom ="] [5 :any "no-axiom vs.core/prog--max--2"] [6 :if [7 :any "no-axiom ="] [8 :any "no-axiom vs.core/prog--min--2"] [9 :if [10 :any "no-axiom ="] [11 :any "no-axiom vs.core/prog-----2"] [12 :if [13 :any "no-axiom ="] [14 :any "no-axiom vs.core/prog--*--2"] [15 :call "/" [16 :any "no-axiom vs.core/rt-num"] [17 :any "no-axiom vs.core/rt-num"]]]]]] [18 :if [19 :any "no-axiom ="] [20 :any "no-axiom vs.core/prog--bit-and--2"] [21 :if [22 :any "no-axiom ="] [23 :any "no-axiom vs.core/prog--bit-or--2"] [24 :if [25 :any "no-axiom ="] [26 :any "no-axiom vs.core/prog--bit-xor--2"] [27 :if [28 :any "no-axiom ="] [29 :any "no-axiom vs.core/prog--bit-and--2"] [30 :if [31 :any "no-axiom ="] [32 :any "no-axiom vs.core/prog--disj--2"] [33 :any "no-axiom vs.core/prog--dissoc--2"]]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any :call-any] t1] [:any [:no-summary "vs.core/rt-js-sub"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

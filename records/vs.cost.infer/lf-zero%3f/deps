@@ -1,4 +1,10 @@
+clojure.core/merge
+list
 some?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.cost.infer/lf<=
 vs.cost.infer/zero
 vs.macros/and-core

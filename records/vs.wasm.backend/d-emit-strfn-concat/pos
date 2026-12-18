@@ -1,24 +1,43 @@
 == fn
 vs-pos 1 relative
-b0+15 2 5 29 5 39 vs.wasm.backend/cx-mb
-b0+25 2 5 18 5 40
-b0+29 2 5 15 5 43
-b0+63 2 5 3 8 64 vs.wasm.backend/call-fi
-b0+65 2 6 45 6 65
-b0+165 2 6 26 6 70 vs.wasm.backend/d-host-operand
-b0+181 2 6 75 6 91
-b0+183 2 6 80 6 90
-b0+217 2 6 75 6 91
-b0+348 2 6 71 8 62
-b0+350 2 7 34 7 60
-b0+376 2 7 52 7 59
-b0+410 2 7 34 7 60
-b0+419 2 7 15 7 65 vs.wasm.backend/d-host-operand
-b0+435 2 6 71 8 62
-b0+436 2 8 15 8 61
-b0+442 2 8 48 8 55
-b0+476 2 8 15 8 61
-b0+529 2 6 71 8 62
-b0+530 2 6 12 8 63
-b0+534 2 5 3 8 64 vs.wasm.backend/call-fi
-b0+597 0 0 0 0 0
+b0+196 2 5 29 5 39 vs.wasm.backend/cx-mb
+b0+206 2 5 18 5 40
+b0+210 2 5 15 5 43
+b0+218 2 5 3 8 64 vs.wasm.backend/call-fi
+b0+220 2 6 45 6 65 vs.jit-wasm/call-arg
+b0+329 2 6 26 6 70 vs.wasm.backend/d-host-operand
+b0+345 2 6 12 8 63 vs.compiler-utils/dsl-list2
+b0+347 2 6 75 6 91
+b0+356 2 6 71 8 62
+b0+358 2 7 34 7 60 vs.jit-wasm/call-arg
+b0+506 2 7 15 7 65 vs.wasm.backend/d-host-operand
+b0+522 2 6 71 8 62
+b0+523 2 8 15 8 61
+b0+529 2 8 48 8 55
+b0+570 2 8 15 8 61
+b0+576 2 6 71 8 62
+b0+577 2 6 12 8 63 vs.compiler-utils/dsl-list2
+b0+587 2 5 3 8 64 vs.wasm.backend/call-fi
+b0+603 0 0 0 0 0
+b0+604 2 5 29 5 39 vs.wasm.backend/cx-mb
+b0+614 2 5 18 5 40
+b0+618 2 5 15 5 43
+b0+626 2 5 3 8 64 vs.wasm.backend/call-fi
+b0+628 2 6 45 6 65 vs.jit-wasm/call-arg
+b0+737 2 6 26 6 70 vs.wasm.backend/d-host-operand
+b0+753 2 6 12 8 63 vs.compiler-utils/dsl-list2
+b0+755 2 6 75 6 91
+b0+757 2 6 80 6 90
+b0+767 2 6 75 6 91
+b0+851 2 6 71 8 62
+b0+853 2 7 52 7 59
+b0+863 2 7 34 7 60 vs.jit-wasm/call-arg
+b0+974 2 7 15 7 65 vs.wasm.backend/d-host-operand
+b0+990 2 6 71 8 62
+b0+991 2 8 15 8 61
+b0+997 2 8 48 8 55
+b0+1007 2 8 15 8 61
+b0+1013 2 6 71 8 62
+b0+1014 2 6 12 8 63 vs.compiler-utils/dsl-list2
+b0+1024 2 5 3 8 64 vs.wasm.backend/call-fi
+b0+1040 0 0 0 0 0

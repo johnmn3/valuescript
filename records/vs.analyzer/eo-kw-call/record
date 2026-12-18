@@ -2,19 +2,34 @@ vs-record 1
 name vs.analyzer/eo-kw-call
 source src/vs/analyzer.vs
 span sha256:85c748e6f50a3238ff94750012a46005da85141ccb998fc52b6e28b5239dc10d 248
-module fn fn.wasm sha256:a56f29efb7eff2e3a5af62056db80d9b2913997e340d4599b4592f076f703a5b 758 kind=1
+module fn fn.wasm sha256:a8a11dc025e0fffdd3479d7a54630feaadf8e81f3fcac2a5a00caa06db1ca6db 968 kind=1
+module meta meta.wasm sha256:7c38e20e84d94dc5db0e898273b3b664cff7f7d2276cfbad0d84db2ab82a8739 684 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "vs.analyzer/eo-walk"
-leaf fn 3 "vs.analyzer/eo-scalar"
-leaf fn 4 "lookup-value"
-leaf fn 5 "vs.analyzer/eo-none"
-leaf fn 6 "vs.analyzer/eo-key-step"
-leaf fn 7 "vs.analyzer/eo-ext"
-leaf fn 8 "vs.analyzer/eo-join"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/eo-walk"
+leaf fn 4 "vs.analyzer/eo-scalar"
+leaf fn 5 "lookup-value"
+leaf fn 6 "vs.analyzer/eo-none"
+leaf fn 7 "vs.analyzer/eo-key-step"
+leaf fn 8 "vs.analyzer/eo-ext"
+leaf fn 9 "vs.analyzer/eo-join"
+leaf meta 0 "vs.analyzer/eo-kw-call"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-kw-call"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01h"
+leaf meta 11 "\x01env"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any [:no-summary "form-nth"]] [:any :ambiguous]] [:vec [:or [:tuple :long :long :string] [:tuple [:any :ambiguous] [:any :ambiguous] [:any :ambiguous]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-kw-call" ["f" "h" "env"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "v" [4 :if [5 :any "no-axiom >"] [6 :call "vs.analyzer/eo-walk" [7 :any "no-axiom form-nth"] [8 :var "env"]] [9 :any "op var"]] [10 :let "d" [11 :if [12 :any "no-axiom >"] [13 :call "vs.analyzer/eo-walk" [14 :any "no-axiom form-nth"] [15 :var "env"]] [16 :any "op var"]] [17 :call "vs.analyzer/eo-join" [18 :call "vs.analyzer/eo-ext" [19 :var "v"] [20 :call "vs.analyzer/eo-key-step" [21 :var "h"]]] [22 :var "d"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -3,15 +3,28 @@ name vs.analyzer/rd-name-ok?
 source src/vs/analyzer.vs
 span sha256:723ccb17e168c1256218d6b74b903948f8b10fe15ccdd0d81f06e923353ac6d2 277
 module fn fn.wasm sha256:941cce1e7bf1f8c50ef439f32382855803b0ddd2d9e083fcd563b82d1d1438d8 923 kind=1
+module meta meta.wasm sha256:bfd3cab48761a77e4ae55b7321be3b662564c3cd1bc0be106eb1f584b7308fa9 674 kind=0
 leaf fn 0 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 1 "vs.analyzer-scope/nsc-excluded?"
 leaf fn 2 "vs.analyzer-scope/nsc-resolve-refer"
 leaf fn 3 "vs.reader-host/sym"
 leaf fn 4 "vs.analyzer/mx-macro-for-head"
+leaf meta 0 "vs.analyzer/rd-name-ok?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rd-name-ok?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ns"
+leaf meta 10 "\x01nm"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-direct-sym
-type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/rd-name-ok?" ["ns" "nm"] [1 :if [2 :call "vs.analyzer-scope/nsc-defs-has?" [3 :var "ns"] [4 :var "nm"]] [5 :const :false] [6 :if [7 :call "vs.analyzer-scope/nsc-excluded?" [8 :var "ns"] [9 :var "nm"]] [10 :const :false] [11 :if [12 :any "no-axiom nil?"] [13 :any "no-axiom nil?"] [14 :const :false]]]]]
-cost none :callee 2
+type 1 [:all [t0] [] [:fn [[[:or :nil t0] :string] :boolean]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

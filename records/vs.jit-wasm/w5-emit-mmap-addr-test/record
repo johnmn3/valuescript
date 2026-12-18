@@ -2,7 +2,8 @@ vs-record 1
 name vs.jit-wasm/w5-emit-mmap-addr-test
 source src/vs/jit_wasm.vs
 span sha256:3fd3ded176cb7efe94e9a33066181aa18338bba247e396994be8563974765b9c 906
-module fn fn.wasm sha256:30178adc4676061b94948b62a368f20d648dd6b43d8aa175991018651434af74 957 kind=1
+module fn fn.wasm sha256:4888729c4facbb9ecd2da9a235930096a91721e10a33b1428b146ef5dea17354 1040 kind=1
+module meta meta.wasm sha256:1a2f6cc41fe8e6acf38394acb76e6b485f760d3a6e99b5ca26049b52ac906e92 695 kind=0
 leaf fn 0 "vs.jit.wasm-builder/local-get"
 leaf fn 1 "vs.jit.wasm-builder/i32-const-int"
 leaf fn 2 "vs.jit.wasm-builder/i32-lt-u"
@@ -15,9 +16,23 @@ leaf fn 8 "vs.jit.wasm-builder/i32-mul"
 leaf fn 9 "vs.jit.wasm-builder/i32-load"
 leaf fn 10 "vs.jit.wasm-builder/i32-eq"
 leaf fn 11 "vs.jit.wasm-builder/wasm-buffer-end"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-end"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-emit-mmap-addr-test" ["mb" "t"] [1 :let "_" [2 :call "vs.jit.wasm-builder/local-get" [3 :var "mb"] [4 :var "t"]] [5 :let "_'1" [6 :call "vs.jit.wasm-builder/i32-const-int" [7 :var "mb"] [8 :const 65536]] [9 :let "_'2" [10 :call "vs.jit.wasm-builder/i32-lt-u" [11 :var "mb"]] [12 :let "_'3" [13 :call "vs.jit.wasm-builder/if-result-i32" [14 :var "mb"]] [15 :let "_'4" [16 :call "vs.jit.wasm-builder/local-get" [17 :var "mb"] [18 :var "t"]] [19 :let "_'5" [20 :call "vs.jit.wasm-builder/i32-const" [21 :var "mb"] [22 :const 0]] [23 :let "_'6" [24 :call "vs.jit.wasm-builder/i32-ne" [25 :var "mb"]] [26 :let "_'7" [27 :call "vs.jit.wasm-builder/wasm-buffer-else" [28 :var "mb"]] [29 :let "_'8" [30 :call "vs.jit.wasm-builder/local-get" [31 :var "mb"] [32 :var "t"]] [33 :let "_'9" [34 :call "vs.jit.wasm-builder/memory-size" [35 :var "mb"]] [36 :let "_'10" [37 :call "vs.jit.wasm-builder/i32-const-int" [38 :var "mb"] [39 :const 65536]] [40 :let "_'11" [41 :call "vs.jit.wasm-builder/i32-mul" [42 :var "mb"]] [43 :let "_'12" [44 :call "vs.jit.wasm-builder/i32-lt-u" [45 :var "mb"]] [46 :let "_'13" [47 :call "vs.jit.wasm-builder/if-result-i32" [48 :var "mb"]] [49 :let "_'14" [50 :call "vs.jit.wasm-builder/local-get" [51 :var "mb"] [52 :var "t"]] [53 :let "_'15" [54 :call "vs.jit.wasm-builder/i32-load" [55 :var "mb"] [56 :const 2] [57 :const 0]] [58 :let "_'16" [59 :call "vs.jit.wasm-builder/i32-const" [60 :var "mb"] [61 :const -791621423]] [62 :let "_'17" [63 :call "vs.jit.wasm-builder/i32-eq" [64 :var "mb"]] [65 :let "_'18" [66 :call "vs.jit.wasm-builder/wasm-buffer-else" [67 :var "mb"]] [68 :let "_'19" [69 :call "vs.jit.wasm-builder/i32-const" [70 :var "mb"] [71 :const 0]] [72 :let "_'20" [73 :call "vs.jit.wasm-builder/wasm-buffer-end" [74 :var "mb"]] [75 :call "vs.jit.wasm-builder/wasm-buffer-end" [76 :var "mb"]]]]]]]]]]]]]]]]]]]]]]]]
-cost none :callee 2
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf meta 0 "vs.jit-wasm/w5-emit-mmap-addr-test"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-emit-mmap-addr-test"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01t"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0 :long] :keyword]]]
+typed 0 any,long>any fn$t0
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

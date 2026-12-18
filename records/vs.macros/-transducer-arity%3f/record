@@ -3,16 +3,31 @@ name vs.macros/-transducer-arity?
 source src/vs/macros.vs
 span sha256:d8e24b25a272f0e07776adbc66ff34f9a20d4e51858d17a3a6fc372358a861ee 805
 module fn fn.wasm sha256:94145ecb5aea0a8e2db811de8a3225788b098295b4e514faa3298752a6b96af6 3658 kind=1
+module meta meta.wasm sha256:31f634af43c67207f736cfb5453cc04d291cdbb310b214feee5885258fe91bad 745 kind=0
 leaf fn 0 "dedupe"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "distinct"
 leaf fn 3 "cat"
 leaf fn 4 "partition-all"
 leaf fn 5 "halt-when"
+leaf meta 0 "vs.macros/-transducer-arity?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-transducer-arity?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "\x01argc"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-transducer-arity?" ["nm" "argc"] [1 :if [2 :let "or__0" [3 :call "vs.macros/-val-eq" [4 :var "nm"] [5 :const :other]] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :let "or__1" [10 :call "vs.macros/-val-eq" [11 :var "nm"] [12 :const :other]] [13 :if [14 :var "or__1"] [15 :var "or__1"] [16 :call "vs.macros/-val-eq" [17 :var "nm"] [18 :const :other]]]]]] [19 :call "vs.macros/-val-eq" [20 :var "argc"] [21 :const 0]] [22 :if [23 :let "or__0'1" [24 :call "vs.macros/-val-eq" [25 :var "nm"] [26 :const :other]] [27 :if [28 :var "or__0'1"] [29 :var "or__0'1"] [30 :call "vs.macros/-val-eq" [31 :var "nm"] [32 :const :other]]]] [33 :let "or__0'2" [34 :call "vs.macros/-val-eq" [35 :var "argc"] [36 :const 1]] [37 :if [38 :var "or__0'2"] [39 :var "or__0'2"] [40 :call "vs.macros/-val-eq" [41 :var "argc"] [42 :const 2]]]] [43 :call "vs.macros/-val-eq" [44 :var "argc"] [45 :const 1]]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

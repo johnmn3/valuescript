@@ -1,11 +1,9 @@
-+
-<
-=
->
+clojure.core/merge
 deref
 form-count
 js-length
 js-nth
+list
 nil?
 not
 pr-str
@@ -27,4 +25,12 @@ vs.analyzer/zh-loop-site
 vs.analyzer/zh-n
 vs.analyzer/zh-on?
 vs.analyzer/zh-site-vars
+vs.core/num-add
+vs.core/num-equals
+vs.core/num-gt
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

@@ -2,20 +2,34 @@ vs-record 1
 name vs.analyzer/ty-num-ground?
 source src/vs/analyzer.vs
 span sha256:108234df832c9fc1b233f86ee9d66b916ee341797c24a1f05d878fa09b14a490 85
-module fn fn.wasm sha256:b2cd88503df24d4d5a5ae10b2277e8db0002a09e1189440a1a9f2acfa6890cc2 710 kind=1
+module fn fn.wasm sha256:49cf8a25b227f2d839bbc7138aee7fc24ba1da189d8610677531561b3e569cec 1510 kind=1
+module meta meta.wasm sha256:91687f1a2475bf6adbfac62632d0f48842b8f8e749c2d170cfe6c9a02caef40a 666 kind=0
 leaf fn 0 ":long"
 leaf fn 1 ":double"
 leaf fn 2 ":ratio"
 leaf fn 3 ":bigint"
 leaf fn 4 ":bigdec"
 leaf fn 5 "vs.core/rt-vec-lit"
-leaf fn 6 "count"
-leaf fn 7 "nth"
-leaf fn 8 "values-equal"
+leaf fn 6 "vs.core/rt-count-raw"
+leaf fn 7 "vs.core/char-count"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "nth"
+leaf fn 10 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/ty-num-ground?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-num-ground?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-in?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-num-ground?" ["t"] [1 :call "vs.analyzer/ty-in?" [2 :op "vector" ["any" "any" "any" "any" "any"] [3 :const :other] [4 :const :other] [5 :const :other] [6 :const :other] [7 :const :other]] [8 :var "t"]]]
-cost none :no-axiom 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,14 +2,31 @@ vs-record 1
 name vs.jit-wasm/w5-guard-alias
 source src/vs/jit_wasm.vs
 span sha256:1073ef1c266a38ed2587cdefb75e518aaf3a07557a8327b553c389d521c67d39 106
-module fn fn.wasm sha256:d38514090039748bc1b4fb66be8dcc998dea279ad19f538075aff8fe2c02bf11 687 kind=1
+module fn fn.wasm sha256:a58342773d011646cd8697cc0007c39f5fc02c06f501a31f879bf67f74adc7ed 651 kind=1
+module meta meta.wasm sha256:dc2de5ae2571ec060aff8648c38f914b3561ef67f0fee2fa8aca5d4ada48dbf1 696 kind=0
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
-leaf fn 1 "vs.jit-wasm/w5-env-get"
-leaf fn 2 "vs.jit-wasm/w5-guard-rank"
+leaf fn 1 "vs.core/num-add"
+leaf fn 2 "vs.jit-wasm/w5-env-get"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "vs.jit-wasm/w5-guard-rank"
+leaf meta 0 "vs.jit-wasm/w5-guard-alias"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-guard-alias"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01env"
+leaf meta 11 "\x01slot"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-guard-mask
 type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[t0 [:or :nil t1] t2] [:any [:interop "_numboxScratch"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-guard-alias" ["mb" "env" "slot"] [1 :any "no-axiom +"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

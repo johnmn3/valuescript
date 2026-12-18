@@ -3,9 +3,21 @@ name vs.analyzer-scope/nsmod-pin-flags
 source src/vs/analyzer_scope.vs
 span sha256:6763295de73f769fdf8d2708d112980a544828ad292227b6a24f56664cc56d60 47
 module fn fn.wasm sha256:69d2a8654b16035caf888b79c5dadafd060abe5816685ae5e9724c2908793d02 393 kind=1
+module meta meta.wasm sha256:83ba828e1bc546a50260b7a8acc50569b7ab042f326ba1e6cd9db50e30933a9e 680 kind=0
+leaf meta 0 "vs.analyzer-scope/nsmod-pin-flags"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01nsmod-pin-flags"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-int"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/nsmod-pin-flags" ["m"] [1 :call "vs.analyzer-scope/frame-slot-int" [2 :var "m"] [3 :const 9]]]
-cost none :callee 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -3,17 +3,30 @@ name vs.jit.wasm-builder/f64-const
 source src/vs/jit/wasm_builder.vs
 span sha256:c100826b193d349cd5c8d47857a8e231a0ffa31c5afc81b4e3cdfeada5cb8dc9 91
 module fn fn.wasm sha256:92c7c1648fb1334ad89d7cc4fc8cfb334cc6a578621ddba0d7503bed6837b1d4 616 kind=1
+module meta meta.wasm sha256:bbf90ab778771a91044d85e9998b4c60085d9378d37e6d096f7ba3c3b9610476 685 kind=0
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 leaf fn 1 "vs.core/rt-drop-own"
 leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-put-f64"
 leaf fn 3 "\x02:ok"
 leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.core/num-double"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Arith :div :double t1 t2] [:Arith :mul t3 :double :long] [:Arith :mul t4 :double t5] [:Arith :mul t5 :double t6] [:Arith :mul t7 :double t8] [:Arith :mul t9 :double t10] [:Arith :sub :long t1 t11] [:Arith :sub t12 :double t13] [:Arith :sub t3 :double t12] [:Arith :sub t5 :double t9] [:Join t10 t6 t3] [:Join t11 t1 t4] [:Join t13 t12 :long] [:Join t14 t8 t7] [:Join t5 t8 t14]] [:fn [[t0 t1] :keyword]]]
+leaf meta 0 "vs.jit.wasm-builder/f64-const"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-builder"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f64-const"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01x"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Arith :div :double t1 t2] [:Arith :mul t10 :double t11] [:Arith :mul t3 :double t4] [:Arith :mul t4 :double t5] [:Arith :mul t6 :double t7] [:Arith :mul t8 :double t9] [:Arith :sub :long t1 t12] [:Arith :sub t10 :double t13] [:Arith :sub t13 :double t14] [:Arith :sub t4 :double t8] [:Join t12 t1 t3] [:Join t14 t13 t16] [:Join t15 t7 t6] [:Join t4 t7 t15] [:Join t9 t5 t10]] [:fn [[t0 t1] :keyword]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-builder/f64-const" ["mb" "x"] [1 :let "_" [2 :any "no-axiom vs.core/rt-drop-own"] [3 :let "_'1" [4 :any "no-axiom vs.core/rt-drop-own"] [5 :const :kw]]]]
-cost none :any 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

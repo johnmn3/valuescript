@@ -1,14 +1,31 @@
 vs-record 1
 name vs.analyzer/mx-acc-from
 source src/vs/analyzer.vs
-span sha256:43b74cd12fadb1da1630277f6b754d6a39289336808bcb61754d5c87eaa4877b 214
-module fn fn.wasm sha256:69e39e0eeae0206c670c7c06109d3af0242b6c0b59872857c5c25252bef78707 687 kind=1
+span sha256:d8df8c890abfc85ca52b3eddc48b0616f893b9e75d6cf17c36eeb04393d07734 238
+module fn fn.wasm sha256:7322a826587573d5b34ca164f3ee489b7123da98cbb25fc2a482edd0a5d0e5bf 1260 kind=1
+module meta meta.wasm sha256:ef21eeb40281a897f3e7852b038a857310286ffa36c9a0a45fcf0b7213e0a315 688 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-new"
-leaf fn 1 "js-nth"
-leaf fn 2 "vs.analyzer/reader-accum-push"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/reader-accum-push"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.core/num-add"
+leaf meta 0 "vs.analyzer/mx-acc-from"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mx-acc-from"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01from"
+leaf meta 11 "\x01to"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t3 :long t4] [:Join t1 t4 t3]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer/reader-accum-new"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/mx-acc-from" ["f" "from" "to"] [1 :loop [["i" [2 :var "from"]] ["a" [3 :call "vs.analyzer/reader-accum-new"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :call "vs.analyzer/reader-accum-push" [9 :var "a"] [10 :any "no-axiom form-nth"]]] [11 :var "a"]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,4 +1,5 @@
-=
+clojure.core/merge
+list
 nil?
 not
 reader-keyword?
@@ -14,6 +15,11 @@ vs.analyzer/ns-loaded?
 vs.analyzer/ns-op-alias!
 vs.analyzer/ns-op-throw
 vs.analyzer/ns-op-unlocated
+vs.core/num-equals
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core

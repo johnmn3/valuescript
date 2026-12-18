@@ -1,22 +1,37 @@
 vs-record 1
 name vs.core/prog-h-sr-kvmap
 source src/vs/core.vs
-span sha256:b938a70866918780c71e5ff8a2c2fc76c5bea78ac9f230023b3bc1463dfbafe0 243
-module fn fn.wasm sha256:963a9130882cf98cbda8d06c5a50e981f8643db8b8abb9d25032815672d3d06e 1080 kind=1
+span sha256:febf7df4d44bdd7b01df9229c7c4e44c05ac940be0871ffd39d439e4be997eba 283
+module fn fn.wasm sha256:3f10913e10f55a80ab749d6bc5f282efda277ed37f31630b03b84f5f6cc8343a 1616 kind=1
+module meta meta.wasm sha256:f96442d7a002f112dcbc58bd023e924d85bac8dc6653e7e7d66ea0ac7acabd13 660 kind=0
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/prog--even?"
 leaf fn 2 "vs.core/rt-kvmap-own"
-leaf fn 3 "vs.core/rt-seqat"
-leaf fn 4 "vs.core/rt-map-assoc"
-leaf fn 5 "java.lang.IllegalArgumentException"
-leaf fn 6 "No value supplied for key: "
-leaf fn 7 "vs.core/prog--str--2"
-leaf fn 8 "vs.core/prog-h-throwable"
-leaf fn 9 "throw-error"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/rt-seqat"
+leaf fn 5 "vs.core/rt-map-assoc"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/num-sub"
+leaf fn 8 "java.lang.IllegalArgumentException"
+leaf fn 9 "No value supplied for key: "
+leaf fn 10 "vs.core/prog--str--2"
+leaf fn 11 "vs.core/prog-h-throwable"
+leaf fn 12 "throw-error"
+leaf meta 0 "vs.core/prog-h-sr-kvmap"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-sr-kvmap"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-sr-nokv
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-sr-kvmap" ["v"] [1 :let "n" [2 :any "no-axiom vs.core/rt-vcount"] [3 :if [4 :any "no-axiom vs.core/prog--even?"] [5 :loop [["i" [6 :const 0]] ["m" [7 :op "map" []]]] [8 :if [9 :any "no-axiom <"] [10 :recur [11 :any "no-axiom +"] [12 :any "no-axiom vs.core/rt-map-assoc"]] [13 :var "m"]]] [14 :any "no-axiom vs.core/prog-h-sr-nokv"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

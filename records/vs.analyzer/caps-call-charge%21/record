@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/caps-call-charge!
 source src/vs/analyzer.vs
 span sha256:bf94ccb44c353d76234f30090add982a52073ca48924466cb4b799acce63f235 832
-module fn fn.wasm sha256:562e29351c56b61106ecaa9c8795b2cb86de201aae1e815b035ee2b11ba26bb0 2400 kind=1
+module fn fn.wasm sha256:8b0abd4c6ebe46e57a66c6ea40ca985c9a40c683956a4194b9d7aabfba42e468 2422 kind=1
+module meta meta.wasm sha256:e200c444959bced966b55940bd1f83c63b2d478c96405c8ed78f4922079fa475 672 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/eo-ns"
 leaf fn 2 "lookup-value"
@@ -12,7 +13,7 @@ leaf fn 5 "/"
 leaf fn 6 "str"
 leaf fn 7 "clojure.core/"
 leaf fn 8 "vs.host/op!"
-leaf fn 9 "values-equal"
+leaf fn 9 "vs.core/num-equals"
 leaf fn 10 "vs.host/value!"
 leaf fn 11 "vs.analyzer/caps-frame-family"
 leaf fn 12 "vs.analyzer/caps-frame-csv"
@@ -26,11 +27,22 @@ leaf fn 19 "\x0aload-file"
 leaf fn 20 "vs.core/rt-drop-own"
 leaf fn 21 "vsx:eval"
 leaf fn 22 "vs.analyzer/caps-label-of"
+leaf meta 0 "vs.analyzer/caps-call-charge!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01caps-call-charge!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/caps-key
 inline vs.analyzer/caps-path-to
 type 1 [:all [t0] [] [:fn [[t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/caps-call-charge!" ["f"] [1 :let "h" [2 :any "no-axiom form-nth"] [3 :let "nm" [4 :any "no-axiom reader-symbol-name"] [5 :let "sn" [6 :any "no-axiom reader-symbol-ns"] [7 :let "q" [8 :call "vs.analyzer/f1-qname" [9 :var "h"] [10 :any "dom deref"]] [11 :let "spell" [12 :if [13 :any "no-axiom nil?"] [14 :if [15 :any "no-axiom nil?"] [16 :var "nm"] [17 :any "no-axiom str"]] [18 :if [19 :any "no-axiom string-starts-with?"] [20 :any "no-axiom substring-from"] [21 :var "q"]]] [22 :if [23 :if [24 :any "no-axiom ="] [25 :const :true] [26 :any "no-axiom ="]] [27 :call "vs.analyzer/caps-csv-add!" [28 :call "vs.analyzer/caps-frame-csv" [29 :call "vs.analyzer/caps-frame-family" [30 :var "f"]]] [31 :call "vs.analyzer/caps-path-to" [32 :var "spell"]]] [33 :if [34 :let "k" [35 :call "vs.analyzer/caps-key" [36 :var "spell"]] [37 :let "lu__retf397253482_0" [38 :if [39 :any "no-axiom ="] [40 :const :true] [41 :if [42 :any "no-axiom ="] [43 :const :true] [44 :any "no-axiom ="]]] [45 :let "_" [46 :any "no-axiom vs.core/rt-drop-own"] [47 :var "lu__retf397253482_0"]]]] [48 :call "vs.analyzer/caps-csv-add!" [49 :const :other] [50 :call "vs.analyzer/caps-path-to" [51 :var "spell"]]] [52 :call "vs.analyzer/caps-csv-add!" [53 :call "vs.analyzer/caps-label-of" [54 :var "spell"]] [55 :call "vs.analyzer/caps-path-to" [56 :var "spell"]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

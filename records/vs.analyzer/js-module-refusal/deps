@@ -1,4 +1,5 @@
->
+clojure.core/merge
+list
 str
 string-starts-with?
 vs.analyzer-scope/nsc-js-modules
@@ -7,4 +8,9 @@ vs.analyzer-scope/nsmod-at
 vs.analyzer-scope/nsmod-count
 vs.analyzer-scope/nsmod-ns
 vs.analyzer/ns-op-throw
+vs.core/num-gt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

@@ -1,19 +1,33 @@
 vs-record 1
 name vs.analyzer/java-ctor-class
 source src/vs/analyzer.vs
-span sha256:5059d6a0243358c968227eac5b444a3588fea17f14f3f214f0c37b3624faff3d 324
-module fn fn.wasm sha256:c0f4ad311abb41af7fd465cb6a09351562c9d5df52d27684b764ecd113699481 1589 kind=1
-leaf fn 0 "greater-than"
+span sha256:3c1ee6a62eff912ee2752887918e6c6c31e81a4471c0126e4f7bc45ddf239fe6 337
+module fn fn.wasm sha256:b34d97a96e24655d85629571845bf848ac0ff709e9c59d952f91f68509f6111c 1570 kind=1
+module meta meta.wasm sha256:41a4824738f9d09797b33bd18979f6f0279dbde70cfeae6e81446d03a766f1a9 684 kind=0
+leaf fn 0 "vs.core/num-gt"
 leaf fn 1 "."
 leaf fn 2 "vs.analyzer-scope/nsc-name"
 leaf fn 3 "vs."
 leaf fn 4 "vs.analyzer/cljs-lowering?"
-leaf fn 5 "subs"
-leaf fn 6 "vs.analyzer-scope/class-name-for"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "vs.core/byte-subs"
+leaf fn 7 "vs.analyzer-scope/class-name-for"
+leaf meta 0 "vs.analyzer/java-ctor-class"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01java-ctor-class"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01head"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/java-lowering?
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/class-name-for"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/java-ctor-class" ["head" "ns"] [1 :let "nm" [2 :any "no-axiom reader-symbol-name"] [3 :let "n" [4 :any "no-axiom string-length"] [5 :if [6 :let "and__0" [7 :any "no-axiom >"] [8 :if [9 :var "and__0"] [10 :let "and__1" [11 :any "no-axiom string-ends-with?"] [12 :if [13 :var "and__1"] [14 :let "and__2" [15 :any "no-axiom not"] [16 :if [17 :var "and__2"] [18 :let "and__3" [19 :any "no-axiom nil?"] [20 :if [21 :var "and__3"] [22 :call "vs.analyzer/java-lowering?" [23 :var "ns"]] [24 :var "and__3"]]] [25 :var "and__2"]]] [26 :var "and__1"]]] [27 :var "and__0"]]] [28 :call "vs.analyzer-scope/class-name-for" [29 :var "ns"] [30 :any "no-axiom subs"]] [31 :const nil]]]]]
-cost none :any 2
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

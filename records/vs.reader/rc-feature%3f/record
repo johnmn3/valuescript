@@ -2,23 +2,37 @@ vs-record 1
 name vs.reader/rc-feature?
 source src/vs/reader.vs
 span sha256:3da505c36796199c5a657305e3c54eb0a59bc5f1b6beb442303449dd3a248514 336
-module fn fn.wasm sha256:b9c0d4a6e712d96af4e2c596d6e146986f0a36735a564ce89e56f2d6ea873182 1474 kind=1
+module fn fn.wasm sha256:2bc153e971c2f19e07df1c3edb7f26cfe5a5378384881fd38a970c52f7a3082a 4094 kind=1
+module meta meta.wasm sha256:f3066522f65dc32b80cf4d0ee31fe3feb3756a97b656f691c973bb24285199cf 657 kind=0
 leaf fn 0 "default"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs"
-leaf fn 3 "vs.reader/rc-mode"
-leaf fn 4 "lookup-value"
-leaf fn 5 "deref"
-leaf fn 6 "allow"
-leaf fn 7 "clj"
-leaf fn 8 "vs.reader/rc-features"
-leaf fn 9 "count"
-leaf fn 10 "nth"
-leaf fn 11 "vs.reader/rc-dialect"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs"
+leaf fn 4 "vs.reader/rc-mode"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf fn 7 "allow"
+leaf fn 8 "clj"
+leaf fn 9 "vs.reader/rc-features"
+leaf fn 10 "vs.core/rt-count-raw"
+leaf fn 11 "vs.core/char-count"
+leaf fn 12 "nth"
+leaf fn 13 "vs.reader/rc-dialect"
+leaf meta 0 "vs.reader/rc-feature?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rc-feature?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.reader/rc-feature-in?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/rc-feature?" ["nm"] [1 :let "or__0" [2 :any "no-axiom ="] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom ="] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :if [12 :any "no-axiom ="] [13 :let "or__0'1" [14 :any "no-axiom ="] [15 :if [16 :var "or__0'1"] [17 :var "or__0'1"] [18 :call "vs.reader/rc-feature-in?" [19 :any "dom deref"] [20 :var "nm"]]]] [21 :any "no-axiom ="]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

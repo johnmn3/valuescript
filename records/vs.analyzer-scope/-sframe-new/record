@@ -3,12 +3,25 @@ name vs.analyzer-scope/-sframe-new
 source src/vs/analyzer_scope.vs
 span sha256:bd77c2165c71f8a602962cd9866f06e48cb86933e92de5681da8ed18b30cb087 299
 module fn fn.wasm sha256:4c46a898ebd3d8fbeaf0ccf6c721fdc62f483e1f45bf885116d856909127022c 1058 kind=1
+module meta meta.wasm sha256:7cc96f4d3fc93a507e790876be80a290ea666d61bcef7159d2378649c0dc6d23 701 kind=0
 leaf fn 0 "vs.analyzer-scope/-SFRAME-TK"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.analyzer-scope/frame-create"
+leaf meta 0 "vs.analyzer-scope/-sframe-new"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-sframe-new"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01parent-abs"
+leaf meta 10 "\x01next-slot"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/frame-create"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/-sframe-new" ["parent-abs" "next-slot"] [1 :let "f" [2 :call "vs.analyzer-scope/frame-create" [3 :any "op var"] [4 :const 6]] [5 :let "_" [6 :call "vs.analyzer-scope/frame-set-slot-offset" [7 :var "f"] [8 :const 0] [9 :var "parent-abs"]] [10 :let "_'1" [11 :call "vs.analyzer-scope/frame-set-slot-int" [12 :var "f"] [13 :const 1] [14 :var "next-slot"]] [15 :let "_'2" [16 :call "vs.analyzer-scope/frame-set-slot-int" [17 :var "f"] [18 :const 2] [19 :const 0]] [20 :let "_'3" [21 :call "vs.analyzer-scope/frame-set-slot-int" [22 :var "f"] [23 :const 3] [24 :const 0]] [25 :let "_'4" [26 :call "vs.analyzer-scope/frame-set-slot-offset" [27 :var "f"] [28 :const 4] [29 :const 0]] [30 :let "_'5" [31 :call "vs.analyzer-scope/frame-set-slot-offset" [32 :var "f"] [33 :const 5] [34 :const 0]] [35 :var "f"]]]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

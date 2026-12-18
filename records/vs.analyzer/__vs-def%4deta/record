@@ -3,13 +3,26 @@ name vs.analyzer/__vs-defMeta
 source src/vs/analyzer.vs
 span sha256:3a45a8eb9cab8b0583be5d361e71ee430d0b755b4bf3ef8b4c62e5c0635556f0 520
 module fn fn.wasm sha256:b48796009387bb8d6f9ef2f36d50cd09517f663986d5a18cdbf3219ea7ef8de3 1033 kind=1
+module meta meta.wasm sha256:dcac5ad00ae1af2b03725ead6a42ff3ecb1b07d06b704ea4f4b7da5e61cfeb58 691 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "doc"
 leaf fn 2 "vs.analyzer/js-obj"
 leaf fn 3 "vs.analyzer/object-assign"
+leaf meta 0 "vs.analyzer/__vs-defMeta"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01__vs-defMeta"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01symMetaObj"
+leaf meta 10 "\x01docstring"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Join :nil t0 t2]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/js-obj"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/__vs-defMeta" ["symMetaObj" "docstring"] [1 :let "meta" [2 :var "symMetaObj"] [3 :if [4 :any "no-axiom nil?"] [5 :if [6 :any "no-axiom nil?"] [7 :const nil] [8 :var "meta"]] [9 :if [10 :any "no-axiom nil?"] [11 :call "vs.analyzer/js-obj" [12 :const :other] [13 :var "docstring"]] [14 :if [15 :any "no-axiom nil?"] [16 :call "vs.analyzer/object-assign" [17 :var "meta"] [18 :const :other] [19 :var "docstring"]] [20 :var "meta"]]]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

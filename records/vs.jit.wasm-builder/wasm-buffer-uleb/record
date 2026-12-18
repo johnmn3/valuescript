@@ -1,15 +1,30 @@
 vs-record 1
 name vs.jit.wasm-builder/wasm-buffer-uleb
 source src/vs/jit/wasm_builder.vs
-span sha256:d77cab4dcaa00c75228437c4002c08add1967b6bd3ff23ed1b27661d30cc88d8 269
-module fn fn.wasm sha256:4bb08a88df3ed63cca1817513d2649590b29421d618298ebf5c94440f6a45f92 777 kind=1
-leaf fn 0 "values-equal"
+span sha256:7a405292a87f855b5190c65891ebf498f231e470a8cd8d916a7955d42ee0caca 371
+module fn fn.wasm sha256:86e8f939898a165dbd2cb22d025fa2124d83441798e76baf884ae85cb586f55c 1272 kind=1
+module meta meta.wasm sha256:88f6a28186a5295a95f1a1e3285b52575e1133c90a0aefb248fa5b1fe9cb24a0 699 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 leaf fn 2 "vs.core/rt-drop-own"
 leaf fn 3 "\x02:ok"
-type 1 [:all [t0 t1] [[:Join t1 :long :long]] [:fn [[t0 t1] :keyword]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-builder/wasm-buffer-uleb" ["mb" "n"] [1 :let "_" [2 :loop [["n'1" [3 :var "n"]]] [4 :let "b" [5 :any "no-axiom bit-and"] [6 :let "more" [7 :any "no-axiom unsigned-bit-shift-right"] [8 :if [9 :any "no-axiom ="] [10 :call "vs.jit.wasm-builder/wasm-buffer-put-byte" [11 :var "mb"] [12 :var "b"]] [13 :let "_'1" [14 :any "no-axiom vs.core/rt-drop-own"] [15 :recur [16 :var "more"]]]]]]] [17 :const :kw]]]
-cost none :any 5
+leaf fn 4 "vs.core/num-bnot"
+leaf meta 0 "vs.jit.wasm-builder/wasm-buffer-uleb"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-builder"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wasm-buffer-uleb"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01n"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0 :long] :keyword]]]
+typed 0 any,long>any fn$t0
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

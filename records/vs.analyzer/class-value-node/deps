@@ -1,7 +1,6 @@
-+
->
+clojure.core/merge
+list
 string-concat-3
-subs
 vs.analyzer-scope/-last-dot
 vs.analyzer/__vs-internId
 vs.analyzer/form-vec
@@ -10,4 +9,11 @@ vs.analyzer/make-var-node
 vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push
 vs.analyzer/vs-analyze
+vs.core/byte-subs
+vs.core/num-add
+vs.core/num-gt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

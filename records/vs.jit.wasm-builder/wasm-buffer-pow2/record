@@ -2,14 +2,29 @@ vs-record 1
 name vs.jit.wasm-builder/wasm-buffer-pow2
 source src/vs/jit/wasm_builder.vs
 span sha256:43d8eb690582fafe6f455561c41a7a0c23e6f9c71907fe1668ff63b86627ca84 189
-module fn fn.wasm sha256:517971c3984f7d87023ba8063eca1790b045e15779e1fc383433bd079db5e39b 782 kind=1
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-double"
+module fn fn.wasm sha256:28e25aebc5132766274695eaede7e7b328e5571243ce663467bdd49264aef837 1849 kind=1
+module meta meta.wasm sha256:2b8908c33c4925f7c7592fbfdf8f2bc947e457f3de3ccd7a1df8c873364d27e7 686 kind=0
+leaf fn 0 "vs.core/num-double"
+leaf fn 1 "vs.core/num-ge"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.core/num-sub"
+leaf meta 0 "vs.jit.wasm-builder/wasm-buffer-pow2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-builder"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wasm-buffer-pow2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01k"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [[:Arith :sub :long t0 t1]] [:fn [[t0] :double]]]
 typed 0 long>double fn$t0
 typed 1 double>double fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-builder/wasm-buffer-pow2" ["k"] [1 :if [2 :any "no-axiom >="] [3 :loop [["i" [4 :const 0]] ["acc" [5 :const :other]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :any "no-axiom inc"] [10 :any "no-axiom *"]] [11 :var "acc"]]] [12 :loop [["i'1" [13 :const 0]] ["acc'1" [14 :const :other]]] [15 :if [16 :any "no-axiom <"] [17 :recur [18 :any "no-axiom inc"] [19 :any "no-axiom *"]] [20 :var "acc'1"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

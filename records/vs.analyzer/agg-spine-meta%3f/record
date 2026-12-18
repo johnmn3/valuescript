@@ -1,15 +1,30 @@
 vs-record 1
 name vs.analyzer/agg-spine-meta?
 source src/vs/analyzer.vs
-span sha256:f462bf3791ba3792c68f5dc40a6b0648ad4b56760743fe9ae980a4f46f38b4cd 905
-module fn fn.wasm sha256:ec3df9c5b070f83dfa792d85f8f52f269dfc14494c277f2c4d3d5eb6ea93eb12 2363 kind=1
+span sha256:8d96de0c906a7be781b77b601c073a0c0453d77023e126e20e15281ccfd2a0c2 929
+module fn fn.wasm sha256:60a6c3d2b1b1ec12ff9826bf2014df24b0f39cc195251422a3b5b34d2d5566b6 3073 kind=1
+module meta meta.wasm sha256:fa71b9e5a29b43d31499ff777c36839756995a566fa8126171e25f3d6281687f 671 kind=0
 leaf fn 0 "vs.analyzer/reader-form-meta-form"
 leaf fn 1 "form-count"
-leaf fn 2 "js-nth"
-leaf fn 3 "identity"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.core/num-gt"
+leaf fn 6 "identity"
+leaf meta 0 "vs.analyzer/agg-spine-meta?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01agg-spine-meta?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/agg-spine-meta?" ["form"] [1 :if [2 :any "no-axiom not"] [3 :const :true] [4 :let "n" [5 :any "no-axiom form-count"] [6 :let "pv" [7 :loop [["i" [8 :const 1]]] [9 :if [10 :any "no-axiom <"] [11 :let "x" [12 :any "no-axiom form-nth"] [13 :if [14 :any "no-axiom form-vector?"] [15 :var "x"] [16 :if [17 :any "no-axiom form-list?"] [18 :const nil] [19 :recur [20 :any "no-axiom +"]]]]] [21 :const nil]]] [22 :let "pv2" [23 :if [24 :any "no-axiom nil?"] [25 :let "init" [26 :if [27 :any "no-axiom >"] [28 :any "no-axiom form-nth"] [29 :const nil]] [30 :if [31 :if [32 :any "no-axiom nil?"] [33 :const :false] [34 :any "no-axiom form-list?"]] [35 :let "m" [36 :any "no-axiom form-count"] [37 :loop [["j" [38 :const 0]]] [39 :if [40 :any "no-axiom <"] [41 :if [42 :any "no-axiom form-vector?"] [43 :any "no-axiom form-nth"] [44 :recur [45 :any "no-axiom +"]]] [46 :const nil]]]] [47 :const nil]]] [48 :var "pv"]] [49 :if [50 :any "no-axiom nil?"] [51 :const :false] [52 :any "no-axiom not"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

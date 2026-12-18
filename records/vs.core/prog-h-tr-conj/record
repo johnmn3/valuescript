@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-tr-conj
 source src/vs/core.vs
-span sha256:6f808798dd71e0061ab2a3159f6d98e8d900872f9a136c321e990db971424cf0 1644
-module fn fn.wasm sha256:6ab280e71432df3800b28988d0087aaa7a7401bef7bed013d285c40845e08674 2636 kind=1
+span sha256:c1d81e6a41ee28c4674064b8ffdd09cba44e7aa7ddfd95124df8f414d92a0e54 1908
+module fn fn.wasm sha256:45c32baab65c2806a161c0ea988b47c391390fa3313bc5cb0af85fe80968b416 4847 kind=1
+module meta meta.wasm sha256:05813a047c3e3c0069e5668f696829948ad894020652b3b5594e2a506d47a555 670 kind=0
 leaf fn 0 "vs.core/rt-set?"
 leaf fn 1 "vs.core/rt-transient-assoc"
 leaf fn 2 "vs.core/rt-nil?"
@@ -10,26 +11,40 @@ leaf fn 3 "vs.core/rt-map?"
 leaf fn 4 "vs.core/rt-items"
 leaf fn 5 "vs.core/rt-lix"
 leaf fn 6 "vs.core/rt-hof-len"
-leaf fn 7 "vs.core/rt-hof-at"
-leaf fn 8 "vs.core/rt-seqat"
-leaf fn 9 "vs.core/rt-seqkind"
-leaf fn 10 "values-equal"
-leaf fn 11 "vs.core/rt-seqn"
-leaf fn 12 "java.lang.IllegalArgumentException"
-leaf fn 13 "Vector arg to map conj must be a pair"
-leaf fn 14 "vs.core/prog-h-throwable"
-leaf fn 15 "throw-error"
-leaf fn 16 "vs.core/prog--seq"
-leaf fn 17 "vs.core/prog--first"
-leaf fn 18 "vs.core/prog--next"
-leaf fn 19 "java.lang.ClassCastException"
-leaf fn 20 "class "
-leaf fn 21 "vs.core/prog-h-class-name"
-leaf fn 22 "vs.core/rt-scat"
-leaf fn 23 " cannot be cast to class java.util.Map$Entry"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/rt-hof-at"
+leaf fn 9 "vs.core/rt-seqat"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "vs.core/rt-seqkind"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "vs.core/rt-seqn"
+leaf fn 14 "java.lang.IllegalArgumentException"
+leaf fn 15 "Vector arg to map conj must be a pair"
+leaf fn 16 "vs.core/prog-h-throwable"
+leaf fn 17 "throw-error"
+leaf fn 18 "vs.core/prog--seq"
+leaf fn 19 "vs.core/prog--first"
+leaf fn 20 "vs.core/prog--next"
+leaf fn 21 "java.lang.ClassCastException"
+leaf fn 22 "class "
+leaf fn 23 "vs.core/prog-h-class-name"
+leaf fn 24 "vs.core/rt-scat"
+leaf fn 25 " cannot be cast to class java.util.Map$Entry"
+leaf meta 0 "vs.core/prog-h-tr-conj"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-tr-conj"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "\x01x"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/rt-transient-assoc"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-tr-conj" ["t" "x"] [1 :if [2 :any "no-axiom vs.core/rt-set?"] [3 :any "no-axiom vs.core/rt-transient-assoc"] [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :var "t"] [7 :if [8 :if [9 :op "rt-map?" ["any"] [10 :var "x"]] [11 :if [12 :any "no-axiom vs.core/rt-set?"] [13 :const :false] [14 :const :true]] [15 :const :false]] [16 :let "it" [17 :any "no-axiom vs.core/rt-lix"] [18 :let "n" [19 :any "no-axiom vs.core/rt-hof-len"] [20 :loop [["hi" [21 :const 0]] ["lo" [22 :const 0]]] [23 :if [24 :any "no-axiom <"] [25 :let "e" [26 :any "no-axiom vs.core/rt-hof-at"] [27 :let "_" [28 :any "no-axiom vs.core/rt-transient-assoc"] [29 :recur [30 :if [31 :any "no-axiom <"] [32 :var "hi"] [33 :any "no-axiom +"]] [34 :if [35 :any "no-axiom <"] [36 :any "no-axiom +"] [37 :const 0]]]]] [38 :var "t"]]]]] [39 :if [40 :let "or__0" [41 :any "no-axiom ="] [42 :if [43 :var "or__0"] [44 :var "or__0"] [45 :any "no-axiom ="]]] [46 :if [47 :any "no-axiom ="] [48 :any "no-axiom vs.core/rt-transient-assoc"] [49 :any "op throw"]] [50 :loop [["s" [51 :any "no-axiom vs.core/prog--seq"]]] [52 :if [53 :any "no-axiom vs.core/rt-nil?"] [54 :var "t"] [55 :let "e'1" [56 :any "no-axiom vs.core/prog--first"] [57 :if [58 :if [59 :let "or__0'1" [60 :any "no-axiom ="] [61 :if [62 :var "or__0'1"] [63 :var "or__0'1"] [64 :any "no-axiom ="]]] [65 :any "no-axiom ="] [66 :const :false]] [67 :let "_'1" [68 :any "no-axiom vs.core/rt-transient-assoc"] [69 :recur [70 :any "no-axiom vs.core/prog--next"]]] [71 :any "op throw"]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

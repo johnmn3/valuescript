@@ -1,21 +1,33 @@
 vs-record 1
 name vs.core/prog-h-rd-mode
 source src/vs/core.vs
-span sha256:d50c6ee486b9f95eaa63a370657a236a69c9d79f1b8525aafd0d546e4d05b6d2 178
-module fn fn.wasm sha256:c72b1f39fa4b11afccc086335feb83c5079fb4bcc01cb03b766a219cca4779d9 784 kind=1
+span sha256:03dc8b808cf24f640da5902071477227ce9bc80826f81873374e4a7f015af412 202
+module fn fn.wasm sha256:9cd286593c7b7e42478d82c915cbb4b369c1888e34f78eeb2030bee43ace7e24 1264 kind=1
+module meta meta.wasm sha256:765080fadc9bcac927618cc95bf638c4bca1078f340cf69720f867b7bdbb9000 661 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:read-cond"
 leaf fn 2 "vs.core/rt-nil"
 leaf fn 3 "vs.core/-c2-get3"
 leaf fn 4 "\x02:allow"
-leaf fn 5 "values-equal"
+leaf fn 5 "identical?"
 leaf fn 6 "allow"
 leaf fn 7 "\x02:preserve"
 leaf fn 8 "preserve"
 leaf fn 9 "throw"
+leaf meta 0 "vs.core/prog-h-rd-mode"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-rd-mode"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01opts"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] :string]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-rd-mode" ["opts"] [1 :let "rc" [2 :if [3 :op "rt-map?" ["any"] [4 :var "opts"]] [5 :any "no-axiom vs.core/-c2-get3"] [6 :any "no-axiom vs.core/rt-nil"]] [7 :if [8 :any "no-axiom ="] [9 :const :other] [10 :if [11 :any "no-axiom ="] [12 :const :other] [13 :const :other]]]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

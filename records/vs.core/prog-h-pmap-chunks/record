@@ -1,25 +1,40 @@
 vs-record 1
 name vs.core/prog-h-pmap-chunks
 source src/vs/core.vs
-span sha256:2c3e4ae8a9238f3e3ed4980669644afa0d7e1d8501da7d807b31dfab5424dbd5 478
-module fn fn.wasm sha256:45487c0a74b8a5da43a8d5545cc100a18afda3d9d9648fb6f6f06f807293f26b 429 kind=1
-module clo-c3346eab7de7d7cd clo-c3346eab7de7d7cd.wasm sha256:d01be3f1d5b92ed1cb2d19951b72cc0f342c9f2096ebb424663ca2262617a1cf 1452 kind=1 cid=clo-c3346eab7de7d7cd capc=2 argc=0
-leaf fn 0 "clo-c3346eab7de7d7cd"
+span sha256:015a3ae9d8ae29d9e18392d4ceba609083fb361e658a65e9e50a564a493f8e5e 534
+module fn fn.wasm sha256:003f2a248f33dd7532d01c0e0d09ff664b5accc8662d130142dcf2f60cdcf497 429 kind=1
+module clo-0a28563760158d12 clo-0a28563760158d12.wasm sha256:86a5c13d29b3ec62a74a73b7d981f3a234f813be590610d0986bcf247ed87629 2529 kind=1 cid=clo-0a28563760158d12 capc=2 argc=0
+module meta meta.wasm sha256:095071aada49f3d9893c6888f4a71345d22276d27c4266f0eb844b1c1ff62104 678 kind=0
+leaf fn 0 "clo-0a28563760158d12"
 leaf fn 1 "vs.core/lazy-seq*"
-leaf clo-c3346eab7de7d7cd 0 "vs.core/prog--seq"
-leaf clo-c3346eab7de7d7cd 1 "vs.core/rt-nil?"
-leaf clo-c3346eab7de7d7cd 2 "vs.core/rt-nil"
-leaf clo-c3346eab7de7d7cd 3 "vs.core/rt-vec0"
-leaf clo-c3346eab7de7d7cd 4 "vs.core/prog--first"
-leaf clo-c3346eab7de7d7cd 5 "vs.core/rt-vconj-lin"
-leaf clo-c3346eab7de7d7cd 6 "vs.core/prog--next"
-leaf clo-c3346eab7de7d7cd 7 "vs.core/frame-create"
-leaf clo-c3346eab7de7d7cd 8 "vs.core/prog--rest"
-leaf clo-c3346eab7de7d7cd 9 "vs.core/prog-h-pmap-chunks"
+leaf clo-0a28563760158d12 0 "vs.core/prog--seq"
+leaf clo-0a28563760158d12 1 "vs.core/rt-nil?"
+leaf clo-0a28563760158d12 2 "vs.core/rt-nil"
+leaf clo-0a28563760158d12 3 "vs.core/rt-vec0"
+leaf clo-0a28563760158d12 4 "vs.core/prog--first"
+leaf clo-0a28563760158d12 5 "vs.core/rt-vconj-lin"
+leaf clo-0a28563760158d12 6 "vs.core/prog--next"
+leaf clo-0a28563760158d12 7 "vs.core/frame-create"
+leaf clo-0a28563760158d12 8 "vs.core/prog--rest"
+leaf clo-0a28563760158d12 9 "vs.core/prog-h-pmap-chunks"
+leaf clo-0a28563760158d12 10 "vs.core/rt-lng-bits"
+leaf clo-0a28563760158d12 11 "vs.core/num-lt"
+leaf meta 0 "vs.core/prog-h-pmap-chunks"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-pmap-chunks"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "\x01c"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-cell
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-trunc-div"]] [:any :call-any]] [:any [:no-summary "vs.core/frame-create"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-pmap-chunks" ["n" "c"] [1 :any "no-axiom vs.core/lazy-seq*"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

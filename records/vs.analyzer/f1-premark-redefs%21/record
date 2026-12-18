@@ -1,29 +1,45 @@
 vs-record 1
 name vs.analyzer/f1-premark-redefs!
 source src/vs/analyzer.vs
-span sha256:a5041887bf5c97b9981b633ad4fd1993a8db9b64a5a8ec9cb79ab8c6bf864015 1448
-module fn fn.wasm sha256:e8f6e0ae012d5c99993aad38cd38dbcc4d2b52a89aa4ce948c507a966c08ef1a 4254 kind=1
+span sha256:fc4df72a13fa931b4621ae76ac3f9dd4b9b705eff4a060d18b4fb3e580bdfd6c 1472
+module fn fn.wasm sha256:973bc96258b64ef8d91e0b52e1ef4278d20716a64460be21a41070dec5508273 5321 kind=1
+module meta meta.wasm sha256:fe6786702611eff8201b454ba6075b9e127e57c13ebb3bb2a8ef585629b7e56a 687 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 ""
-leaf fn 3 "quote"
-leaf fn 4 "values-equal"
-leaf fn 5 "comment"
-leaf fn 6 "clojure.core"
-leaf fn 7 "syntax-quote"
-leaf fn 8 "with-redefs"
-leaf fn 9 "var"
-leaf fn 10 "vs.analyzer/reader-symbol"
-leaf fn 11 "vs.analyzer/accumulator-2"
-leaf fn 12 "vs.analyzer/make-list"
-leaf fn 13 "vs.analyzer/mark-redef-vars!"
-leaf fn 14 "with-redefs-fn"
-leaf fn 15 "vs.analyzer/f1-premark-redefs!"
-leaf fn 16 "vs.analyzer/form-set?"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 ""
+leaf fn 4 "quote"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "comment"
+leaf fn 7 "clojure.core"
+leaf fn 8 "syntax-quote"
+leaf fn 9 "with-redefs"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "var"
+leaf fn 13 "vs.analyzer/reader-symbol"
+leaf fn 14 "vs.analyzer/accumulator-2"
+leaf fn 15 "vs.analyzer/make-list"
+leaf fn 16 "vs.analyzer/mark-redef-vars!"
+leaf fn 17 "with-redefs-fn"
+leaf fn 18 "vs.analyzer/f1-premark-redefs!"
+leaf fn 19 "vs.analyzer/form-set?"
+leaf meta 0 "vs.analyzer/f1-premark-redefs!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f1-premark-redefs!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/agg-quoted-head?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f1-premark-redefs!" ["x" "ns"] [1 :if [2 :any "no-axiom form-list?"] [3 :let "n" [4 :any "no-axiom form-count"] [5 :let "h" [6 :if [7 :any "no-axiom >"] [8 :any "no-axiom form-nth"] [9 :const nil]] [10 :let "hn" [11 :if [12 :if [13 :any "no-axiom nil?"] [14 :const :false] [15 :any "no-axiom reader-symbol?"]] [16 :if [17 :any "no-axiom nil?"] [18 :any "no-axiom reader-symbol-name"] [19 :const :other]] [20 :const :other]] [21 :if [22 :call "vs.analyzer/agg-quoted-head?" [23 :var "h"]] [24 :const nil] [25 :let "_" [26 :if [27 :any "no-axiom ="] [28 :if [29 :any "no-axiom form-vector?"] [30 :let "b" [31 :any "no-axiom form-nth"] [32 :let "nb" [33 :any "no-axiom form-count"] [34 :loop [["i" [35 :const 0]]] [36 :if [37 :any "no-axiom <"] [38 :let "_'1" [39 :if [40 :any "no-axiom reader-symbol?"] [41 :call "vs.analyzer/mark-redef-vars!" [42 :var "ns"] [43 :call "vs.analyzer/make-list" [44 :call "vs.analyzer/accumulator-2" [45 :call "vs.analyzer/reader-symbol" [46 :const :other]] [47 :any "no-axiom form-nth"]]]] [48 :const nil]] [49 :recur [50 :any "no-axiom +"]]] [51 :const nil]]]]] [52 :const nil]] [53 :if [54 :any "no-axiom ="] [55 :call "vs.analyzer/mark-redef-vars!" [56 :var "ns"] [57 :any "no-axiom form-nth"]] [58 :const nil]]] [59 :loop [["i'1" [60 :const 0]]] [61 :if [62 :any "no-axiom <"] [63 :let "_'2" [64 :call "vs.analyzer/f1-premark-redefs!" [65 :any "no-axiom form-nth"] [66 :var "ns"]] [67 :recur [68 :any "no-axiom +"]]] [69 :const nil]]]]]]]] [70 :if [71 :let "or__0" [72 :any "no-axiom form-vector?"] [73 :if [74 :var "or__0"] [75 :var "or__0"] [76 :let "or__1" [77 :any "no-axiom form-map?"] [78 :if [79 :var "or__1"] [80 :var "or__1"] [81 :call "vs.analyzer/form-set?" [82 :var "x"]]]]]] [83 :let "n'1" [84 :any "no-axiom form-count"] [85 :loop [["i'2" [86 :const 0]]] [87 :if [88 :any "no-axiom <"] [89 :let "_'3" [90 :call "vs.analyzer/f1-premark-redefs!" [91 :any "no-axiom form-nth"] [92 :var "ns"]] [93 :recur [94 :any "no-axiom +"]]] [95 :const nil]]]] [96 :const nil]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

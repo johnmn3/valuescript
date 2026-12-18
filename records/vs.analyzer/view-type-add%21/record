@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/view-type-add!
 source src/vs/analyzer.vs
-span sha256:804c4f8376f95a02165893f36eaf9d61ba17158a9ed2f35345e80afe2b2e920b 266
+span sha256:749547f499f86ed5ccf65f142a5741aaec0f293415050c678b099769bd99084d 314
 module fn fn.wasm sha256:c3f055987da3690f996da9f9c8d352c10bdf280bab041f696b11b3731e03487c 878 kind=1
+module meta meta.wasm sha256:2836459cc28fc76babe31625875fd716d8b63983cb659bab8cda98ae20e5a42b 700 kind=0
 leaf fn 0 "vs.analyzer/view-types"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -13,9 +14,22 @@ leaf fn 6 "vs.analyzer/accumulator-3"
 leaf fn 7 "vs.analyzer/make-list"
 leaf fn 8 "vs.analyzer/reader-accum-push"
 leaf fn 9 "reset!"
+leaf meta 0 "vs.analyzer/view-type-add!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01view-type-add!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nsn"
+leaf meta 10 "\x01tname"
+leaf meta 11 "\x01names"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/view-type-add!" ["nsn" "tname" "names"] [1 :let "cur" [2 :any "dom deref"] [3 :let "a0" [4 :if [5 :any "no-axiom nil?"] [6 :call "vs.analyzer/reader-accum-new"] [7 :call "vs.analyzer/mx-acc-from" [8 :var "cur"] [9 :const 0] [10 :any "no-axiom form-count"]]] [11 :let "_" [12 :any "dom reset!"] [13 :const nil]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

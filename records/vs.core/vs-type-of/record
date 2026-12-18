@@ -1,12 +1,27 @@
 vs-record 1
 name vs.core/vs-type-of
 source src/vs/core.vs
-span sha256:c0cb0824b9b8ee442018e5ec9ff4bd580a6bcc6f7ce6063a8d729aed0b049d93 94
+span sha256:31145dcde541966a0895aefcd872cbd62d4c1ddb7e9d5f9620ef3fa09d95f6aa 102
 module fn fn.wasm sha256:b2adb1ba9e36b01393e5815f4dee72b6b967942f326667783c644781d29d7769 351 kind=1
+module meta meta.wasm sha256:5fe62f2fa0cc3c1900c1e8e29cb99745cb50092bd7c514f0dcdcd54b0ec21db2 748 kind=0
 leaf fn 0 "vs.core/host-type-of"
+leaf meta 0 "vs.core/vs-type-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-type-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Get the type-id of a slab-backed value (or null)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/host-type-of"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/vs-type-of" ["x"] [1 :any "no-axiom vs.core/host-type-of"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

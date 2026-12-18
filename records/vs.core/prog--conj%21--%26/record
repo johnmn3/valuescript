@@ -1,29 +1,42 @@
 vs-record 1
 name vs.core/prog--conj!--&
 source src/vs/core.vs
-span sha256:8f2781c54da9ac7617a6da9f4bf4e882921d87f5a89589744632f22d2ce6d84c 142
-module fn fn.wasm sha256:d4a1b51bb9f24b58d1e5f15162ad664c4b7395fcadf40a14f66fd81ba51a6fa7 1510 kind=1
+span sha256:f7a6b77618b4382ae0aede976a7d0db97f87e4446f5d45e19aada8ccb667bbce 166
+module fn fn.wasm sha256:11793f8572df353d20e598cd7732f929e7bccddb90ad854c5a55b3b207f624a3 1700 kind=1
+module meta meta.wasm sha256:bed3ffa43c975f03f2d10e778655f949a9a35285df86b2139705ba1a0b0fb31c 658 kind=0
 leaf fn 0 "vs.core/rt-seqat"
-leaf fn 1 "vs.core/rt-vcount"
-leaf fn 2 "vs.core/rt-acc?"
-leaf fn 3 "vs.core/rt-arr-kind"
-leaf fn 4 "vs.core/num-long"
-leaf fn 5 "vs.core/num-equals"
-leaf fn 6 "java.lang.IllegalAccessError"
-leaf fn 7 "Transient used after persistent! call"
-leaf fn 8 "vs.core/prog-h-throwable"
-leaf fn 9 "throw-error"
-leaf fn 10 "vs.core/rt-store!"
-leaf fn 11 "vs.core/rt-accpush"
-leaf fn 12 "vs.core/rt-transient?"
-leaf fn 13 "vs.core/prog-h-tr-conj"
-leaf fn 14 "vs.core/rt-persisted?"
-leaf fn 15 "vs.core/prog-h-tr-check"
-leaf fn 16 "vs.core/prog--conj"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/rt-vcount"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.core/rt-acc?"
+leaf fn 5 "vs.core/rt-arr-kind"
+leaf fn 6 "vs.core/num-long"
+leaf fn 7 "java.lang.IllegalAccessError"
+leaf fn 8 "Transient used after persistent! call"
+leaf fn 9 "vs.core/prog-h-throwable"
+leaf fn 10 "throw-error"
+leaf fn 11 "vs.core/rt-store!"
+leaf fn 12 "vs.core/rt-accpush"
+leaf fn 13 "vs.core/rt-transient?"
+leaf fn 14 "vs.core/prog-h-tr-conj"
+leaf fn 15 "vs.core/rt-persisted?"
+leaf fn 16 "vs.core/prog-h-tr-check"
+leaf fn 17 "vs.core/prog--conj"
+leaf meta 0 "vs.core/prog--conj!--&"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--conj!--&"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--conj!--2
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--conj!--&" ["v"] [1 :loop [["i" [2 :const 1]] ["t" [3 :any "no-axiom vs.core/rt-seqat"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :any "no-axiom vs.core/prog--conj!--2"]] [9 :var "t"]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

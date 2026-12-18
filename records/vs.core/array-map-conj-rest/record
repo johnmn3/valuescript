@@ -1,21 +1,38 @@
 vs-record 1
 name vs.core/array-map-conj-rest
 source src/vs/core.vs
-span sha256:c98984f214870e4f75d374fd75a7ab9cd57b9c3dfe58ccd5104b2c678ae228bd 550
-module fn fn.wasm sha256:82c41cf588b1f6c7e3d012f41a7286897a2870b28e9f24079dec372e02fc9c63 1048 kind=1
+span sha256:b28379fe6146338087c3176991dd1bdb238ed9719cf54696dff92cef08b61e6b 558
+module fn fn.wasm sha256:baae6e401f232bc507e8b6330a703cf0af60a40756fba2f9808eda55f346f767 1652 kind=1
+module meta meta.wasm sha256:d4d6160ae30bc96f963760254491fe170594cdfc0c3cb522b993739e70c99673 695 kind=0
 leaf fn 0 "vs.core/vs-count"
-leaf fn 1 "vs.core/-c2-nth2"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.core/-c2-nth3"
-leaf fn 4 "vs.core/-c2-assoc3"
-leaf fn 5 "vs.core/array-map-conj-rest"
-leaf fn 6 "vs.core/conj-fallback"
-leaf fn 7 "lookup-value"
-leaf fn 8 "vs.core/seq-from"
-leaf fn 9 "apply"
+leaf fn 1 "vs.core/num-ge"
+leaf fn 2 "vs.core/-c2-nth2"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.core/-c2-nth3"
+leaf fn 5 "vs.core/-c2-assoc3"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/array-map-conj-rest"
+leaf fn 8 "vs.core/conj-fallback"
+leaf fn 9 "lookup-value"
+leaf fn 10 "vs.core/seq-from"
+leaf fn 11 "apply"
+leaf fn 12 "vs.core/num-add"
+leaf meta 0 "vs.core/array-map-conj-rest"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01array-map-conj-rest"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "\x01vals"
+leaf meta 11 "\x01i"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :recursive-type] [:any :recursive-type] [:or :long :nil]] [:any :apply-unknown]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/array-map-conj-rest" ["m" "vals" "i"] [1 :if [2 :any "no-axiom >="] [3 :var "m"] [4 :let "v" [5 :any "no-axiom vs.core/-c2-nth2"] [6 :if [7 :any "no-axiom ="] [8 :call "vs.core/array-map-conj-rest" [9 :any "no-axiom vs.core/-c2-assoc3"] [10 :var "vals"] [11 :any "no-axiom +"]] [12 :any "no-axiom apply"]]]]]
-cost none :any 2
 layout value collection
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,22 +2,35 @@ vs-record 1
 name vs.analyzer/eo-trace!
 source src/vs/analyzer.vs
 span sha256:6ba134468a7c75a8d8af2552929ac77adf23ac6f574a30908f8725fb7e5b72cc 81
-module fn fn.wasm sha256:d15d10a61994fcec0c7203c7e76a58d8e011f4983667e8616932090362eb92df 845 kind=1
+module fn fn.wasm sha256:58e2c9fbcdb4cde91a7e8cedc83d40718146c86c2a986dcd355ed56dbeb274c7 1488 kind=1
+module meta meta.wasm sha256:281fe16a199ccb7f61cd3faad2b02a57f47ab07b095103e25b9180de1cc2304b 659 kind=0
 leaf fn 0 "vs.analyzer/eo-trace-on"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "values-equal"
-leaf fn 4 "VS_OWN_TRACE"
-leaf fn 5 "System/getenv"
-leaf fn 6 "1"
-leaf fn 7 "reset!"
-leaf fn 8 "VS_OWN_TRACE "
-leaf fn 9 "str"
-leaf fn 10 "println"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "VS_OWN_TRACE"
+leaf fn 6 "System/getenv"
+leaf fn 7 "1"
+leaf fn 8 "reset!"
+leaf fn 9 "VS_OWN_TRACE "
+leaf fn 10 "str"
+leaf fn 11 "println"
+leaf meta 0 "vs.analyzer/eo-trace!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-trace!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01what"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-trace?
 type 1 [:fn [[:string] :nil]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-trace!" ["what"] [1 :if [2 :call "vs.analyzer/eo-trace?"] [3 :any "no-axiom println"] [4 :const nil]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

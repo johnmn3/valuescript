@@ -2,22 +2,36 @@ vs-record 1
 name vs.analyzer/java-reify-form
 source src/vs/analyzer.vs
 span sha256:072075aa156ae9bdc2a4128adada73c0889c7224d270c1ffa92fdb2bda8b40f7 485
-module fn fn.wasm sha256:8d33bdcdf51cb493447418f8abdccc9e13f71c41e7315e91471410f033ee8bcd 1159 kind=1
+module fn fn.wasm sha256:c72ace0b8f0df93ac1a9dd907bc26cb754eef6fd52008498105781eddc5d5228 1138 kind=1
+module meta meta.wasm sha256:64fdbbe8a7d9c6c29aee4f348aeef824cc3dfe84f974c769bf9a74b9f38505b4 684 kind=0
 leaf fn 0 "--vs-reify/"
-leaf fn 1 "str"
-leaf fn 2 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 3 "vs.analyzer-scope/nsc-add-def!"
-leaf fn 4 "vs.analyzer-scope/nsc-name"
-leaf fn 5 "vs.analyzer/java-type-part"
-leaf fn 6 "--vs-java"
-leaf fn 7 "/reify__"
-leaf fn 8 ".reify__"
-leaf fn 9 "vs.analyzer/java-merge-overloads"
-leaf fn 10 "vs.macros/expand-reify-leg"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "str"
+leaf fn 3 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 4 "vs.analyzer-scope/nsc-add-def!"
+leaf fn 5 "vs.analyzer-scope/nsc-name"
+leaf fn 6 "vs.analyzer/java-type-part"
+leaf fn 7 "--vs-java"
+leaf fn 8 "/reify__"
+leaf fn 9 ".reify__"
+leaf fn 10 "vs.analyzer/java-merge-overloads"
+leaf fn 11 "vs.macros/expand-reify-leg"
+leaf meta 0 "vs.analyzer/java-reify-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01java-reify-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/java-reify-site!
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.macros/expand-reify-leg"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/java-reify-form" ["form" "ns"] [1 :let "k" [2 :call "vs.analyzer/java-reify-site!" [3 :var "ns"]] [4 :let "nsn" [5 :call "vs.analyzer-scope/nsc-name" [6 :var "ns"]] [7 :let "java?" [8 :call "vs.analyzer/java-type-part" [9 :var "form"] [10 :const 1] [11 :var "ns"] [12 :const 3]] [13 :let "_" [14 :if [15 :var "java?"] [16 :call "vs.analyzer-scope/nsc-add-def!" [17 :var "ns"] [18 :const :other]] [19 :const nil]] [20 :call "vs.macros/expand-reify-leg" [21 :any "no-axiom str"] [22 :any "no-axiom str"] [23 :call "vs.analyzer/java-type-part" [24 :var "form"] [25 :const 1] [26 :var "ns"] [27 :const 0]] [28 :call "vs.analyzer/java-type-part" [29 :var "form"] [30 :const 1] [31 :var "ns"] [32 :const 1]] [33 :call "vs.analyzer/java-merge-overloads" [34 :call "vs.analyzer/java-type-part" [35 :var "form"] [36 :const 1] [37 :var "ns"] [38 :const 2]]] [39 :var "java?"]]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,24 +1,41 @@
 vs-record 1
 name vs.analyzer/vs-foreign-defn
 source src/vs/analyzer.vs
-span sha256:df006753682ec598c1ed5a2eac351fd30cc1cd2de505b598cac2e1b21e97ca8e 547
-module fn fn.wasm sha256:e9639798afc95eceebe3b0d13417d353944a17c77867626a12fd6b2afc1ec40a 946 kind=1
+span sha256:eb60b42460a9a7728fea1682a1107e547a9bb17dc9b00909cfbd91db3598da74 655
+module fn fn.wasm sha256:ab259763a45697e04f154f52513caac82d5568e41d1e67de332dcbb4e1a28556 1781 kind=1
+module meta meta.wasm sha256:6669614a60a3280e3c9a3a8204c2b5b5bdd751e4b497117f415e0701336428c1 711 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer/vs-foreign-leaf"
 leaf fn 2 "vs.analyzer/accumulator-push"
 leaf fn 3 "a"
-leaf fn 4 "str"
-leaf fn 5 "vs.analyzer/reader-symbol"
-leaf fn 6 "defn"
-leaf fn 7 "wasm$"
-leaf fn 8 "vs.analyzer/vs-foreign-safe-name"
-leaf fn 9 "vs.analyzer/make-vector"
-leaf fn 10 "vs.analyzer/make-list"
-leaf fn 11 "vs.analyzer/vs-foreign-body"
-leaf fn 12 "vs.analyzer/accumulator-4"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "str"
+leaf fn 6 "vs.analyzer/reader-symbol"
+leaf fn 7 "defn"
+leaf fn 8 "wasm$"
+leaf fn 9 "vs.analyzer/vs-foreign-safe-name"
+leaf fn 10 "vs.analyzer/make-vector"
+leaf fn 11 "vs.analyzer/make-list"
+leaf fn 12 "vs.analyzer/vs-foreign-body"
+leaf fn 13 "vs.analyzer/accumulator-4"
+leaf fn 14 "vs.core/num-lt"
+leaf meta 0 "vs.analyzer/vs-foreign-defn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-foreign-defn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01path"
+leaf meta 10 "\x01nm"
+leaf meta 11 "\x01n"
+leaf meta 12 "\x01init"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[:string :string t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-foreign-defn" ["path" "nm" "n" "init"] [1 :let "params" [2 :call "vs.analyzer/reader-accum-new"] [3 :let "call" [4 :call "vs.analyzer/reader-accum-new"] [5 :let "_" [6 :call "vs.analyzer/accumulator-push" [7 :var "call"] [8 :call "vs.analyzer/vs-foreign-leaf" [9 :var "path"] [10 :var "nm"]]] [11 :let "_'1" [12 :loop [["i" [13 :const 0]]] [14 :if [15 :any "no-axiom <"] [16 :let "_'2" [17 :call "vs.analyzer/accumulator-push" [18 :var "params"] [19 :call "vs.analyzer/reader-symbol" [20 :any "str of other than a text and a raw number"]]] [21 :let "_'3" [22 :call "vs.analyzer/accumulator-push" [23 :var "call"] [24 :call "vs.analyzer/reader-symbol" [25 :any "str of other than a text and a raw number"]]] [26 :recur [27 :any "no-axiom +"]]]] [28 :const nil]]] [29 :call "vs.analyzer/make-list" [30 :call "vs.analyzer/accumulator-4" [31 :call "vs.analyzer/reader-symbol" [32 :const :other]] [33 :call "vs.analyzer/reader-symbol" [34 :any "str of other than a text and a raw number"]] [35 :call "vs.analyzer/make-vector" [36 :var "params"]] [37 :call "vs.analyzer/vs-foreign-body" [38 :call "vs.analyzer/make-list" [39 :var "call"]] [40 :var "init"]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

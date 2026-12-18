@@ -2,10 +2,11 @@ vs-record 1
 name vs.analyzer/f6-c9-rf-code
 source src/vs/analyzer.vs
 span sha256:72cbf78192f421a5f80ac8770443fbfa057ccae27f79d2c9421b02fdbe56ab8a 1292
-module fn fn.wasm sha256:64703c232d81d5bba2ad1c948b31e6b424c92256c4652d3a73434101c237c968 6822 kind=1
+module fn fn.wasm sha256:78fdb2b606d0813b6f74ddf37c5a2e62c67cf996cafe1258ae91c2d845dd3883 8411 kind=1
+module meta meta.wasm sha256:22bb6b57e4ad3d6a821311daf546b5937011169be58fbbb182fce33f34b514c6 678 kind=0
 leaf fn 0 "vs.analyzer/f6-c9-sym-code"
 leaf fn 1 "form-count"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "js-nth"
 leaf fn 4 "partial"
 leaf fn 5 "vs.analyzer/f1-core-head?"
@@ -13,12 +14,25 @@ leaf fn 6 "--vs-redef/"
 leaf fn 7 "str"
 leaf fn 8 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 9 "merge-with"
-leaf fn 10 "vs.analyzer/f6-row-fn-parts"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.analyzer/f6-row-fn-parts"
+leaf meta 0 "vs.analyzer/f6-c9-rf-code"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-c9-rf-code"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01rf"
+leaf meta 10 "\x01cx"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-c9-core?
 inline vs.analyzer/f6-c9-mw-code
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :long :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-c9-rf-code" ["rf" "cx"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :call "vs.analyzer/f6-c9-sym-code" [4 :var "rf"] [5 :var "cx"]] [6 :if [7 :if [8 :any "no-axiom form-list?"] [9 :if [10 :any "no-axiom ="] [11 :if [12 :call "vs.analyzer/f6-c9-core?" [13 :any "no-axiom form-nth"] [14 :const :other] [15 :var "cx"]] [16 :call "vs.analyzer/f6-c9-core?" [17 :any "no-axiom form-nth"] [18 :const :other] [19 :var "cx"]] [20 :const :false]] [21 :const :false]] [22 :const :false]] [23 :call "vs.analyzer/f6-c9-mw-code" [24 :any "no-axiom form-nth"] [25 :var "cx"]] [26 :let "p" [27 :call "vs.analyzer/f6-row-fn-parts" [28 :var "rf"]] [29 :if [30 :any "no-axiom nil?"] [31 :const nil] [32 :let "ps" [33 :any "no-axiom form-nth"] [34 :let "b" [35 :any "no-axiom form-nth"] [36 :if [37 :let "and__0" [38 :any "no-axiom ="] [39 :if [40 :var "and__0"] [41 :let "and__1" [42 :any "no-axiom reader-symbol?"] [43 :if [44 :var "and__1"] [45 :let "and__2" [46 :any "no-axiom reader-symbol?"] [47 :if [48 :var "and__2"] [49 :let "and__3" [50 :any "no-axiom form-list?"] [51 :if [52 :var "and__3"] [53 :let "and__4" [54 :any "no-axiom ="] [55 :if [56 :var "and__4"] [57 :let "and__5" [58 :any "no-axiom reader-symbol?"] [59 :if [60 :var "and__5"] [61 :let "and__6" [62 :any "no-axiom reader-symbol?"] [63 :if [64 :var "and__6"] [65 :any "no-axiom reader-symbol?"] [66 :var "and__6"]]] [67 :var "and__5"]]] [68 :var "and__4"]]] [69 :var "and__3"]]] [70 :var "and__2"]]] [71 :var "and__1"]]] [72 :var "and__0"]]] [73 :let "a1" [74 :any "no-axiom reader-symbol-name"] [75 :let "a2" [76 :any "no-axiom reader-symbol-name"] [77 :let "on" [78 :any "no-axiom reader-symbol-name"] [79 :if [80 :let "and__0'1" [81 :any "no-axiom not"] [82 :if [83 :var "and__0'1"] [84 :let "and__1'1" [85 :any "no-axiom not"] [86 :if [87 :var "and__1'1"] [88 :let "and__2'1" [89 :any "no-axiom not"] [90 :if [91 :var "and__2'1"] [92 :let "and__3'1" [93 :any "no-axiom ="] [94 :if [95 :var "and__3'1"] [96 :let "and__4'1" [97 :any "no-axiom ="] [98 :if [99 :var "and__4'1"] [100 :call "vs.analyzer/f6-c9-core?" [101 :any "no-axiom form-nth"] [102 :const :other] [103 :var "cx"]] [104 :var "and__4'1"]]] [105 :var "and__3'1"]]] [106 :var "and__2'1"]]] [107 :var "and__1'1"]]] [108 :var "and__0'1"]]] [109 :call "vs.analyzer/f6-c9-mw-code" [110 :any "no-axiom form-nth"] [111 :var "cx"]] [112 :const nil]]]]] [113 :const nil]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

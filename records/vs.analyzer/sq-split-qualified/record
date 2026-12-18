@@ -1,15 +1,31 @@
 vs-record 1
 name vs.analyzer/sq-split-qualified
 source src/vs/analyzer.vs
-span sha256:a5df8e410263777378c7258cfc3048d0c9958059c31d2cffc8fdd5a6e1521605 217
-module fn fn.wasm sha256:d9c4bc42b63e8eb88241f3a3516d62396659e789f847ec89519f2284b46388a0 831 kind=1
-leaf fn 0 "/"
-leaf fn 1 "subs"
-leaf fn 2 "vs.reader-host/sym"
+span sha256:768acab01c611a61297abe22a6560337bb141d1354634ae8c6716b742652993d 230
+module fn fn.wasm sha256:ed074c214db630c4c74c68d586d5c0e76d59a874a79467c92211cee633f964a5 990 kind=1
+module meta meta.wasm sha256:1c9e41293ff9323c11fcabc3573ff888b6f63d35881822655d831f2bbd980b52 674 kind=0
+leaf fn 0 "vs.core/num-sub"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "/"
+leaf fn 3 "vs.core/num-gt"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/byte-subs"
+leaf fn 6 "vs.reader-host/sym"
+leaf meta 0 "vs.analyzer/sq-split-qualified"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sq-split-qualified"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01q"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/str-last-slash
 type 1 [:fn [[:string] [:any [:no-summary "vs.reader-host/sym"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/sq-split-qualified" ["q"] [1 :let "i" [2 :call "vs.analyzer/str-last-slash" [3 :var "q"]] [4 :if [5 :any "no-axiom >"] [6 :call "vs.reader-host/sym" [7 :any "no-axiom substring-from"] [8 :any "no-axiom subs"]] [9 :call "vs.reader-host/sym" [10 :var "q"] [11 :const nil]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

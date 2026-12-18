@@ -1,18 +1,30 @@
 vs-record 1
 name vs.core/prog-h-ident-key?
 source src/vs/core.vs
-span sha256:d9fb2ed806867583fbde204e0a8763d4a2ed0be3967243e635848baf68eb856f 180
+span sha256:ed4ee1a86e9ffa8b2dd4ebcc0667637435a1e2adb663f7d2e9350bdf35cd068d 212
 module fn fn.wasm sha256:eba677953dc9eb184b294cb492d87af54bd8ce56a07a3ed005456267b7f363a6 1502 kind=1
+module meta meta.wasm sha256:6d6ebb407627cf3b6b0828fbdbf2acc92361e45c64d077f87925d9f1ee1f5b58 664 kind=0
 leaf fn 0 "vs.core/rt-fn?"
 leaf fn 1 "vs.core/-atom?"
 leaf fn 2 "vs.core/-volatile?"
 leaf fn 3 "vs.core/num-long"
 leaf fn 4 "vs.core/prog-h-tuple?"
 leaf fn 5 "vs.core/rt-arr-kind"
+leaf meta 0 "vs.core/prog-h-ident-key?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-ident-key?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01k"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-struct?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-ident-key?" ["k"] [1 :if [2 :any "no-axiom vs.core/rt-fn?"] [3 :const :true] [4 :if [5 :any "no-axiom vs.core/-atom?"] [6 :const :true] [7 :if [8 :any "no-axiom vs.core/-volatile?"] [9 :const :true] [10 :if [11 :any "no-axiom vs.core/prog-h-struct?"] [12 :const :true] [13 :if [14 :op "<" ["raw" "raw"] [15 :const 0] [16 :op "long" ["raw"] [17 :any "no-axiom vs.core/rt-arr-kind"]]] [18 :const :true] [19 :const :false]]]]]]]
-cost none :any 2
 layout value collection
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

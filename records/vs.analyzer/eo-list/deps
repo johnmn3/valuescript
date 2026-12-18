@@ -1,7 +1,9 @@
+clojure.core/merge
 form-list?
 form-map?
 form-nth
 form-vector?
+list
 reader-keyword?
 reader-symbol?
 vs.analyzer/eo-all-of
@@ -17,7 +19,11 @@ vs.analyzer/eo-unknown-call
 vs.analyzer/eo-vals
 vs.analyzer/eo-walk
 vs.analyzer/form-set?
+vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/or-core

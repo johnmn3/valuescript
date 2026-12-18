@@ -2,17 +2,30 @@ vs-record 1
 name vs.analyzer/ses-class-decl?
 source src/vs/analyzer.vs
 span sha256:9d23ff8392774f799db44534b36a113bd262ea97473179356f7f61bb820cf53b 355
-module fn fn.wasm sha256:d97df81307bee5076a4137f82171e4e57ced0bac8783ec5645796ed86366bc72 1301 kind=1
+module fn fn.wasm sha256:34f3dbd1e47ffc5f21a7a4403ed8dfe070b052b6859720510400107f37f9f6c6 1323 kind=1
+module meta meta.wasm sha256:b48006cc96979794c851e14f5b2e00f12452723d8fa1b234b34d481301f57f3f 682 kind=0
 leaf fn 0 "register-class!"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.interop"
 leaf fn 3 "vs.cljs"
 leaf fn 4 "vs.core/prog-h-load-ns"
 leaf fn 5 "vs.analyzer-scope/nsc-registered"
 leaf fn 6 "vs.analyzer-scope/nsc-resolve-alias"
+leaf meta 0 "vs.analyzer/ses-class-decl?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ses-class-decl?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01hs"
+leaf meta 10 "\x01hn"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ses-class-decl?" ["hs" "hn"] [1 :if [2 :let "and__0" [3 :any "no-axiom ="] [4 :if [5 :var "and__0"] [6 :any "no-axiom not"] [7 :var "and__0"]]] [8 :if [9 :let "or__0" [10 :any "no-axiom ="] [11 :if [12 :var "or__0"] [13 :var "or__0"] [14 :any "no-axiom ="]]] [15 :const :true] [16 :let "c" [17 :call "vs.analyzer-scope/nsc-registered" [18 :any "no-axiom vs.core/prog-h-load-ns"]] [19 :let "a" [20 :if [21 :any "no-axiom nil?"] [22 :const nil] [23 :call "vs.analyzer-scope/nsc-resolve-alias" [24 :var "c"] [25 :var "hs"]]] [26 :let "or__0'1" [27 :any "no-axiom ="] [28 :if [29 :var "or__0'1"] [30 :var "or__0'1"] [31 :any "no-axiom ="]]]]]] [32 :const :false]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

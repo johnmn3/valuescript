@@ -1,9 +1,8 @@
-=
->=
+clojure.core/merge
 form-count
 form-list?
 form-nth
-inc
+list
 make-try-node
 name
 reader-keyword?
@@ -21,6 +20,13 @@ vs.analyzer/try-check!
 vs.analyzer/try-dispatch-form
 vs.analyzer/try-has-clause?
 vs.analyzer/vs-analyze
+vs.core/num-equals
+vs.core/num-ge
+vs.core/num-inc
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core

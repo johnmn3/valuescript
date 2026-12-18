@@ -1,4 +1,10 @@
+clojure.core/merge
+list
+vs.core/prog-h-def-meta!
 vs.core/prog-h-xf-count
 vs.core/prog-h-xf-face
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.core/rt-xf-new-n
 vs.macros/defn-core

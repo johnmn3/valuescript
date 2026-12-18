@@ -1,0 +1,56 @@
+vs-record 1
+name vs.analyzer/caps-library-ceiling
+source src/vs/analyzer.vs
+span sha256:f304cf5d20fbaac5117cddb41b9145f8a562e9aa6902cad892a47a04aefc185e 650
+module fn fn.wasm sha256:b1cac8b67f9a4c8bc971316757f9052b087b5dd266df5455ce1793253f04754b 1656 kind=1
+module meta meta.wasm sha256:20f0669b58bc3da4e2e616220cfaaed8eb034f61200e5f27664d6d03792525a4 701 kind=0
+leaf fn 0 "keys"
+leaf fn 1 "vec"
+leaf fn 2 "vs.core/rt-count-raw"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "nth"
+leaf fn 6 "get"
+leaf fn 7 "namespaces"
+leaf fn 8 "keyword"
+leaf fn 9 "contains?"
+leaf fn 10 "\x02:names"
+leaf fn 11 "caps"
+leaf fn 12 "\x02:alloc"
+leaf fn 13 "\x02:src"
+leaf fn 14 "library "
+leaf fn 15 " (release/caps/"
+leaf fn 16 ""
+leaf fn 17 "vs.core/rt-text-subs3"
+leaf fn 18 "/"
+leaf fn 19 "vs.core/num-equals"
+leaf fn 20 "."
+leaf fn 21 "str"
+leaf fn 22 ".caps.edn)"
+leaf fn 23 "vs.core/rt-kvmap-own"
+leaf fn 24 "CAP REFUSED: namespace "
+leaf fn 25 " is in no library of the bundle"
+leaf fn 26 "\x02:vs/refused"
+leaf fn 27 "\x02:library"
+leaf fn 28 "\x02:where"
+leaf fn 29 "ex-info"
+leaf fn 30 "throw-error"
+leaf meta 0 "vs.analyzer/caps-library-ceiling"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01caps-library-ceiling"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bundle"
+leaf meta 10 "\x01ns-name"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline vs.analyzer/caps-dot-name
+type 1 [:all [t0 t1 t2 t3] [[:Get t0 :string t1] [:Get t1 :keyword t2] [:Seqable t0 [:tuple :string t3]]] [:fn [[t0 :string] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

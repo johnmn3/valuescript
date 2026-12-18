@@ -2,14 +2,26 @@ vs-record 1
 name vs.jit-wasm/w9e-wasm-buffer-bridge?
 source src/vs/jit_wasm.vs
 span sha256:53743de8faa0a80eb9e583882618f3aee9a48d5a2cef471e41c27868bb9b20ec 140
-module fn fn.wasm sha256:3dcfc833265982c331983f4d32691deaf34d05e033837e94a133b01a1d4f17f2 623 kind=1
+module fn fn.wasm sha256:8754ee1fd65157127cade938d716ff655796e3ef44b3a665544626828360b069 659 kind=1
+module meta meta.wasm sha256:d593a0e9e18713eb989803623ea7b882cd20003ca8ab1a24ec44ea1b5bdd9f66 687 kind=0
 leaf fn 0 "wasm-buffer-put-byte"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "wasm-buffer-length"
 leaf fn 3 "wasm-buffer-patch-byte"
+leaf meta 0 "vs.jit-wasm/w9e-wasm-buffer-bridge?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w9e-wasm-buffer-bridge?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bare"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w9e-wasm-buffer-bridge?" ["bare"] [1 :let "or__0" [2 :any "no-axiom ="] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom ="] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :any "no-axiom ="]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

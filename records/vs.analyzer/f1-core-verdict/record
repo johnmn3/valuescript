@@ -2,16 +2,28 @@ vs-record 1
 name vs.analyzer/f1-core-verdict
 source src/vs/analyzer.vs
 span sha256:67d854055b854a5766c174215f320b713021f5d1d11c3530013fdfc998b2772e 172
-module fn fn.wasm sha256:0c505c107c4b97e7e06b3a9c6b3a862cfe455bac86ee35446ef08163018d50df 677 kind=1
+module fn fn.wasm sha256:e3799a7255eb781909ba35c70e28cbd664084b521784e0e7255f66008484908d 699 kind=1
+module meta meta.wasm sha256:777d13effc5025dd50a3086f8834a90f47e71a4e2ed10d9c34dfeb8d272a9815 669 kind=0
 leaf fn 0 "vs.reader-host/sym"
 leaf fn 1 "vs.macros/purity-sym"
 leaf fn 2 "unknown"
-leaf fn 3 "values-equal"
+leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "vs.analyzer/f1-core-extra-pure?"
 leaf fn 5 "pure"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.macros/purity-sym"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f1-core-verdict" ["nm"] [1 :let "v" [2 :call "vs.macros/purity-sym" [3 :call "vs.reader-host/sym" [4 :var "nm"] [5 :const nil]] [6 :const nil] [7 :const nil]] [8 :if [9 :any "no-axiom ="] [10 :if [11 :call "vs.analyzer/f1-core-extra-pure?" [12 :var "nm"]] [13 :const :other] [14 :const :other]] [15 :var "v"]]]]
-cost none :callee 3
+leaf meta 0 "vs.analyzer/f1-core-verdict"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f1-core-verdict"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "get"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,19 +2,38 @@ vs-record 1
 name vs.cost.infer/bind-name!
 source src/vs/cost/infer.vs
 span sha256:1599ff7d01b5a4b9ad6666c67bf30cda3054de9f4324e555e686d76a377bb412 639
-module fn fn.wasm sha256:2b22ceccfba0456a903b2901557d09b1966428c0628fc5a512fe78011dbc5ce6 722 kind=1
+module fn fn.wasm sha256:5477302a485cd254ad8fc7d4bcd88b2b9f48f7f62c93b7ebd50b88681e988225 966 kind=1
+module meta meta.wasm sha256:9133d7bd393810d4ff64b01fe1ead5c18fae47e176eb94374ff71288e5fbc29f 1234 kind=0
 leaf fn 0 "deref"
 leaf fn 1 "\x02:vs.cost.infer/seen"
 leaf fn 2 "vs.core/rt-kvmap-own"
 leaf fn 3 "get"
-leaf fn 4 "assoc"
-leaf fn 5 "reset!"
-leaf fn 6 "values-equal"
-leaf fn 7 "'"
-leaf fn 8 "str"
+leaf fn 4 "vs.core/num-inc"
+leaf fn 5 "assoc"
+leaf fn 6 "reset!"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "'"
+leaf fn 10 "str"
+leaf meta 0 "vs.cost.infer/bind-name!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bind-name!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "a binder's CIR name, renamed apart where it binds (\xc2\xa72.3): the k-th binding of a source name in the definition gets a\x0a   '<k> suffix. Named per binding, not per slot: the analyzer hands a closed scope's slot to a later binder, so a\x0a   slot-keyed table gave both binders one name \xe2\x80\x94 MEASURED 2026-12-15 on the base 40a0bda9b5e's records, 1,177\x0a   certificates vs.cost.check refused :cir-order (vs.macros/-sig-arities: loop `k`, then `(let [k \xe2\x80\xa6])`, one slot)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01st"
+leaf meta 12 "\x01nm"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:atom :none] :string] :string]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/bind-name!" ["st" "nm"] [1 :let "seen" [2 :any "dom get"] [3 :let "k" [4 :any "dom get"] [5 :let "_" [6 :any "dom reset!"] [7 :if [8 :any "no-axiom ="] [9 :var "nm"] [10 :any "no-axiom str"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

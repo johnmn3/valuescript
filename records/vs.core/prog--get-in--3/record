@@ -3,10 +3,24 @@ name vs.core/prog--get-in--3
 source src/vs/core.vs
 span sha256:22a94fc6effdc6a062142f6158459a6256922517b325edaacd0e1d0dea22b524 60
 module fn fn.wasm sha256:9e90d914ecdb4b9ce659799a67c043f6c259d7281a7149a6fd153051e3f7dc87 360 kind=1
+module meta meta.wasm sha256:0ca2df50cc1094561dc71f3e585cb4a6abfc86537bf8cc7f02038643dee374dd 686 kind=0
 leaf fn 0 "vs.core/prog-h-coll-getin"
+leaf meta 0 "vs.core/prog--get-in--3"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--get-in--3"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "\x01ks"
+leaf meta 11 "\x01nf"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.core/rt-seq-from"]] t1] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--get-in--3" ["m" "ks" "nf"] [1 :any "no-axiom vs.core/prog-h-coll-getin"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

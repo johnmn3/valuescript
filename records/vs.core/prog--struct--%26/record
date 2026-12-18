@@ -1,27 +1,43 @@
 vs-record 1
 name vs.core/prog--struct--&
 source src/vs/core.vs
-span sha256:eb2ad5bbab529835667945fe39236b89078fcbcb3236b7335712d3c9816cd65b 417
-module fn fn.wasm sha256:e1b9a64908ca92987ea28046064a636db90cbfcb9f0d3c4d65acf99f90fc0f27 1246 kind=1
+span sha256:60d91a53715955932800cd2d25591aae5d1bde0bd403af32417a9629d61f6c5e 473
+module fn fn.wasm sha256:07bb2d6db53cc5e381bc95aa7b048478f58192bb65f3145528713d046e17ff06 2715 kind=1
+module meta meta.wasm sha256:4574634b91c6d5f89d0cf42681ea2e0ef3b8885ec514e3a379676ec64303ea72 660 kind=0
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "\x02:keys"
 leaf fn 2 "vs.core/rt-vec0"
 leaf fn 3 "vs.core/-c2-get3"
 leaf fn 4 "vs.core/rt-vcount"
-leaf fn 5 "vs.core/rt-map0"
-leaf fn 6 "\x02:vs-type"
-leaf fn 7 "java.lang.IllegalArgumentException"
-leaf fn 8 "vs.core/rt-passoc"
-leaf fn 9 "\x02:message"
-leaf fn 10 "Too many arguments to struct constructor"
-leaf fn 11 "throw-error"
-leaf fn 12 "vs.core/rt-nil"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "vs.core/num-gt"
+leaf fn 7 "vs.core/rt-map0"
+leaf fn 8 "\x02:vs-type"
+leaf fn 9 "java.lang.IllegalArgumentException"
+leaf fn 10 "vs.core/rt-passoc"
+leaf fn 11 "\x02:message"
+leaf fn 12 "Too many arguments to struct constructor"
+leaf fn 13 "throw-error"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.core/rt-nil"
+leaf meta 0 "vs.core/prog--struct--&"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--struct--&"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-struct-base
 inline vs.core/prog-h-struct-keys
 inline vs.core/prog-h-throwable
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/rt-map0"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--struct--&" ["v"] [1 :let "ks" [2 :any "no-axiom vs.core/prog-h-struct-keys"] [3 :let "nk" [4 :any "no-axiom vs.core/rt-vcount"] [5 :let "n" [6 :any "no-axiom -"] [7 :if [8 :any "no-axiom >"] [9 :any "op throw"] [10 :loop [["i" [11 :const 0]] ["m" [12 :any "no-axiom vs.core/prog-h-struct-base"]]] [13 :if [14 :any "no-axiom <"] [15 :recur [16 :any "no-axiom +"] [17 :any "no-axiom vs.core/rt-passoc"]] [18 :var "m"]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

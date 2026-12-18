@@ -1,5 +1,5 @@
-+
-=
+clojure.core/merge
+list
 make-ns-node
 nil?
 vs.analyzer-scope/nsc-name
@@ -16,4 +16,10 @@ vs.analyzer/opt-allow-unresolved
 vs.analyzer/parse-ns-form
 vs.analyzer/vs-analyze
 vs.analyzer/vs-foreign-nodes
+vs.core/num-add
+vs.core/num-equals
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

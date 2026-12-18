@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/expand-for
 source src/vs/macros.vs
 span sha256:2d8f7dcbb498ac38309771de869d79a4530cd76360fbd1e19e5a1450985d94bb 201
-module fn fn.wasm sha256:48925ac67d4892978cd6310132b7c1f9bff536608cb02ecad74cd07e0a86d2ea 1351 kind=1
+module fn fn.wasm sha256:38b4d0a68a4e66506312472f4b1ee62270a3a3c0f71f3e7604366739b95a8b69 1888 kind=1
+module meta meta.wasm sha256:79191e5277f4fa65bf3aa370fb20b1da3c5709e6ffbd27458677c27397ae66ec 676 kind=0
 leaf fn 0 "vs.form-runtime/isVector"
 leaf fn 1 "java.lang.IllegalArgumentException"
 leaf fn 2 "for requires a vector of bindings"
@@ -14,12 +15,26 @@ leaf fn 7 "vs.kernel-collections/reader_accum_new"
 leaf fn 8 "vs.kernel-collections/reader_accum_push"
 leaf fn 9 "vs.form-runtime/isList"
 leaf fn 10 "vs.form-runtime/formCount"
-leaf fn 11 "vs.form-runtime/makeList"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "vs.form-runtime/makeList"
+leaf meta 0 "vs.macros/expand-for"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01expand-for"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bindings"
+leaf meta 10 "\x01body"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list2
 inline vs.macros/-throw-err
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/expand-for" ["bindings" "body"] [1 :if [2 :any "no-axiom not"] [3 :call "vs.macros/-throw-err" [4 :const :other]] [5 :call "vs.macros/-list2" [6 :call "vs.macros/for-emit-bind" [7 :var "bindings"] [8 :const 0] [9 :const 0] [10 :var "body"]] [11 :call "vs.macros/-fnth" [12 :var "bindings"] [13 :const 1]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

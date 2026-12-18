@@ -1,15 +1,29 @@
 vs-record 1
 name vs.core/char-starts-with?
 source src/vs/core.vs
-span sha256:379d09fde59cc07eed907b3e21401979e2c6233a2fa8fdfc6b06a85e1d1bd102 178
-module fn fn.wasm sha256:699a8a69fcefcd6db71336a9f2447475742e1fe539c79bbf3dbbce31248d5d33 552 kind=1
+span sha256:810682732bb23e959b89f475f658f5d6b15c21e417fbb57dc689a3e1b6b5fffd 202
+module fn fn.wasm sha256:59d0206e3514abad3e0662dd7668117393a888f870ee139e52ab7b9eb64febfb 619 kind=1
+module meta meta.wasm sha256:45321143dd9da6ae4c312c92c7427a8c32cbd250f3fb0c0332d3b4c051ae2701 676 kind=0
 leaf fn 0 "vs.core/prog-h-cs-text"
 leaf fn 1 "vs.core/rt-strlen"
-leaf fn 2 "vs.core/rt-ssub"
-leaf fn 3 "values-equal"
+leaf fn 2 "vs.core/num-gt"
+leaf fn 3 "vs.core/rt-ssub"
+leaf fn 4 "vs.core/num-equals"
+leaf meta 0 "vs.core/char-starts-with?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01char-starts-with?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01x"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any] [:any :call-any]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/char-starts-with?" ["s" "x"] [1 :let "t" [2 :any "no-axiom vs.core/prog-h-cs-text"] [3 :let "u" [4 :any "no-axiom vs.core/prog-h-cs-text"] [5 :let "lu" [6 :any "no-axiom vs.core/rt-strlen"] [7 :if [8 :any "no-axiom >"] [9 :const :false] [10 :any "no-axiom ="]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

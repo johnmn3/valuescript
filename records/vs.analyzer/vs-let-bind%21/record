@@ -3,14 +3,31 @@ name vs.analyzer/vs-let-bind!
 source src/vs/analyzer.vs
 span sha256:77e23a6674418664ff30dad9b006e21c3a0d6a2838ab694aa42c50e3356f1558 239
 module fn fn.wasm sha256:caf7ee4e47b9eea568ee2fd6ea36667d58fc40297255dcf89881bc9f5bf8c846 491 kind=1
+module meta meta.wasm sha256:7ea84d21b0b80f2d993a9f4fa56cc44b8db138c1f1d225cf97f67d2e2a9a7a5f 744 kind=0
 leaf fn 0 "vs.analyzer/rtail"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "reset!"
 leaf fn 4 "vs.analyzer/vs-let-bind0!"
-type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t0] :boolean t2] [:Join [:or :nil t1] :nil t3]] [:fn [[[:any [:no-summary "polymorphic-nth"]] [:any [:no-summary "vs.analyzer-scope/sc-loop-child"]] [:or :nil t0] [:or :nil t1] [:any [:no-summary "vs.analyzer/reader-accum-new"]] :string] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-let-bind!" ["bindings" "scope" "nsc" "opts" "acc" "btype"] [1 :let "t" [2 :any "dom deref"] [3 :let "_" [4 :any "dom reset!"] [5 :let "r" [6 :call "vs.analyzer/vs-let-bind0!" [7 :var "bindings"] [8 :var "scope"] [9 :var "nsc"] [10 :var "opts"] [11 :var "acc"] [12 :var "btype"]] [13 :let "_'1" [14 :any "dom reset!"] [15 :var "r"]]]]]]
-cost none :any 2
+leaf meta 0 "vs.analyzer/vs-let-bind!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-let-bind!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bindings"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01nsc"
+leaf meta 12 "\x01opts"
+leaf meta 13 "\x01acc"
+leaf meta 14 "\x01btype"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t0] :boolean t2] [:Join [:or :nil t1] :nil t3]] [:fn [[[:any [:no-summary "polymorphic-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-create"]] [:or :nil t0] [:or :nil t1] [:any [:no-summary "vs.analyzer/reader-accum-new"]] :string] :nil]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

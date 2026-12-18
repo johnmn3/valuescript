@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_apairs
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:320599493e3076270c4ae21fb59dc45184527dc123452c5304387f78f3c34981 136
-module kbody k1.body sha256:6f22aaf6f0301a71760109f6013ff121a22c0d235d16058fb65680a1777abad3 18 mode=k1
+module kbody k1.body sha256:8518ebef51cabad7ff363b99abc89c33709936aab53e0c55fd169ff24d962ba4 18 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-alloc-free-pairs"
 layout kernel
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

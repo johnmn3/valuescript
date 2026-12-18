@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/defn-core
 source src/vs/macros.vs
 span sha256:e406d1acf3e2af28d08155dcd8bca8daad97613b9f7317e4bfad03d5bbd14a4b 642
-module fn fn.wasm sha256:7e59646d7225c0c83fd8ff7982bad00cf6513205e72047fd15bd619a2430cf72 3389 kind=1
+module fn fn.wasm sha256:dc6bc4bd3745b0e2c24ad104093d01c15a7c8137425295c7b2063c7cc65f5e24 5830 kind=1
+module meta meta.wasm sha256:7a68e701bbd178923814a58980c60b51021fbb441b3837537f73bcfdab07be20 672 kind=0
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.macros/-tail-of"
 leaf fn 2 "vs.form-runtime/isVector"
@@ -16,12 +17,29 @@ leaf fn 9 "vs.kernel-collections/reader_accum_new"
 leaf fn 10 "vs.kernel-collections/reader_accum_push"
 leaf fn 11 "vs.form-runtime/isList"
 leaf fn 12 "vs.form-runtime/formCount"
-leaf fn 13 "vs.form-runtime/makeList"
-leaf fn 14 "vs.macros/defn-strip-trail-meta"
-leaf fn 15 "java.lang.IllegalArgumentException"
-leaf fn 16 "defn expects parameter vector or arity list"
-leaf fn 17 "vs.core/prog-h-throwable"
-leaf fn 18 "throw-error"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "vs.form-runtime/makeList"
+leaf fn 16 "vs.macros/defn-strip-trail-meta"
+leaf fn 17 "java.lang.IllegalArgumentException"
+leaf fn 18 "defn expects parameter vector or arity list"
+leaf fn 19 "vs.core/prog-h-throwable"
+leaf fn 20 "throw-error"
+leaf meta 0 "vs.macros/defn-core"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01defn-core"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01name"
+leaf meta 10 "\x01bodies"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-into
 inline vs.macros/-acc2
 inline vs.macros/-list3
@@ -31,8 +49,5 @@ inline vs.macros/-sym
 inline vs.macros/-throw-err
 inline vs.macros/defn-strip-doc-meta
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/defn-core" ["name" "bodies"] [1 :let "b" [2 :call "vs.macros/defn-strip-doc-meta" [3 :var "bodies"]] [4 :let "head" [5 :call "vs.macros/-fnth" [6 :var "b"] [7 :const 0]] [8 :if [9 :call "vs.form-runtime/isVector" [10 :var "head"]] [11 :let "body" [12 :call "vs.macros/defn-cond-body" [13 :call "vs.macros/-tail-of" [14 :var "b"] [15 :const 1]]] [16 :let "nm" [17 :call "vs.macros/defn-name-meta" [18 :var "name"] [19 :var "bodies"]] [20 :call "vs.macros/-list3" [21 :call "vs.macros/-sym" [22 :const :other]] [23 :var "nm"] [24 :call "vs.macros/-list4" [25 :call "vs.macros/-sym" [26 :const :other]] [27 :var "nm"] [28 :var "head"] [29 :call "vs.macros/one-or-do" [30 :var "body"]]]]]] [31 :if [32 :call "vs.form-runtime/isList" [33 :var "head"]] [34 :let "nm'1" [35 :call "vs.macros/defn-name-meta" [36 :var "name"] [37 :var "bodies"]] [38 :call "vs.macros/-list3" [39 :call "vs.macros/-sym" [40 :const :other]] [41 :var "nm'1"] [42 :call "vs.macros/-make-list" [43 :call "vs.macros/-acc-into" [44 :call "vs.macros/-acc2" [45 :call "vs.macros/-sym" [46 :const :other]] [47 :var "nm'1"]] [48 :call "vs.macros/defn-strip-trail-meta" [49 :var "b"]]]]]] [50 :call "vs.macros/-throw-err" [51 :const :other]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,19 +1,32 @@
 vs-record 1
 name vs.core/prog-h-pa-cap
 source src/vs/core.vs
-span sha256:5ba80acec46549e87e9ed5f4bfc6c6876fe2ce5643ae6fcaee0818d0bc8217ae 335
-module fn fn.wasm sha256:54eb1289dbeb417cd927284c1ced4366431bdb24ffc70da863c8fd5e00db8a73 765 kind=1
-leaf fn 0 "less-than"
-leaf fn 1 "java.lang.IllegalArgumentException"
-leaf fn 2 "Value out of range for int: "
-leaf fn 3 "vs.core/rt-str1"
-leaf fn 4 "vs.core/rt-scat"
-leaf fn 5 "vs.core/prog-h-throwable"
-leaf fn 6 "throw-error"
-leaf fn 7 "Illegal Capacity: "
+span sha256:9e3c589cb6c9d94b74ccebc0dd9e3a0586af450a2f3c774810e8fb616e7885e2 367
+module fn fn.wasm sha256:53082481e634bc2e1dda98fdfdf96d536f6dd011126904a33ed96a872a6c2b12 1173 kind=1
+module meta meta.wasm sha256:c9b01673efb0b4273cef8b8d3b98f2890cdd7c75508d7263586506f2ab639a01 656 kind=0
+leaf fn 0 "java.lang.IllegalArgumentException"
+leaf fn 1 "Value out of range for int: "
+leaf fn 2 "vs.core/rt-str1"
+leaf fn 3 "vs.core/rt-scat"
+leaf fn 4 "vs.core/prog-h-throwable"
+leaf fn 5 "throw-error"
+leaf fn 6 "Illegal Capacity: "
+leaf fn 7 "vs.core/num-gt"
+leaf fn 8 "vs.core/num-lt"
+leaf meta 0 "vs.core/prog-h-pa-cap"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-pa-cap"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] t0]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-pa-cap" ["m"] [1 :if [2 :if [3 :any "no-axiom >"] [4 :const :true] [5 :any "no-axiom <"]] [6 :any "op throw"] [7 :if [8 :any "no-axiom <"] [9 :any "op throw"] [10 :var "m"]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

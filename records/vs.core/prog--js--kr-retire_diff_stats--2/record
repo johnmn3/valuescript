@@ -1,16 +1,29 @@
 vs-record 1
 name vs.core/prog--js--kr-retire_diff_stats--2
 source src/vs/core.vs
-span sha256:ba904bf71357daa1b44777ebbc342801e8aa6f9879cbc3700902b44f57984c76 95
+span sha256:f1a9eb731d9427a496dc9c4e33e9c0601a9d7b18d4079a917a18af425fb47af9 103
 module fn fn.wasm sha256:7e753e3a83f1ae42048d1c62c0b52d25b0a2a6e50c2f7e8c0fef223faf245ed7 525 kind=1
+module meta meta.wasm sha256:dbcde872ab5dae2ac6d5eb64999f3ba687bd605b721f20c83f2aca52eedd0b78 712 kind=0
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/rt-kstat-retire"
 leaf fn 2 "vs.core/rt-kstat-at"
 leaf fn 3 "vs.core/rt-kstat-free"
+leaf meta 0 "vs.core/prog--js--kr-retire_diff_stats--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--js--kr-retire_diff_stats--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01old"
+leaf meta 10 "\x01new"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-state-retire-stats
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:tuple [:any [:no-summary "vs.core/rt-kstat-at"]] [:any [:no-summary "vs.core/rt-kstat-at"]] [:any [:no-summary "vs.core/rt-kstat-at"]] [:any [:no-summary "vs.core/rt-kstat-at"]] [:any [:no-summary "vs.core/rt-kstat-at"]] [:any [:no-summary "vs.core/rt-kstat-at"]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--js--kr-retire_diff_stats--2" ["old" "new"] [1 :any "no-axiom vs.core/prog-h-state-retire-stats"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

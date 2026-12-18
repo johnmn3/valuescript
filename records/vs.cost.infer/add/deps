@@ -1,7 +1,12 @@
 assoc
+clojure.core/merge
 conj
 get
+list
+vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.cost.infer/raise
 vs.cost.infer/v-of
 vs.macros/defn-core

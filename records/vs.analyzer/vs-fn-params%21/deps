@@ -1,5 +1,5 @@
-+
-<
+clojure.core/merge
+list
 polymorphic-count
 polymorphic-nth
 reader-symbol-name
@@ -7,5 +7,11 @@ reader-symbol?
 vs.analyzer/make-slot-name-node
 vs.analyzer/reader-accum-push
 vs.analyzer/scope-bind
+vs.core/num-add
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/when-core

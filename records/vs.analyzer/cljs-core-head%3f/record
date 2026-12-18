@@ -2,19 +2,32 @@ vs-record 1
 name vs.analyzer/cljs-core-head?
 source src/vs/analyzer.vs
 span sha256:d2fd1200a83cc57fc8f5a8bdb2a03f13d19d387746c6a3f9ef55248790503c3c 265
-module fn fn.wasm sha256:53898a993d60a46e022bb01fb24651b9fb953556a0e03085282e6906b138f8a4 2668 kind=1
+module fn fn.wasm sha256:9bdae821443813a8220fff32ac0959011ad155af3d6b91dc60cf7f8d711fe99e 2690 kind=1
+module meta meta.wasm sha256:9b3b0db762a65165b22985d76cb7a5f300a88ff60fe1a0624d24aed636f5e161 684 kind=0
 leaf fn 0 "vs.analyzer-scope/nsc-resolve-alias"
 leaf fn 1 "cljs.core"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "clojure.core"
 leaf fn 4 "syntax-quote"
 leaf fn 5 "vs.macros/builtin-macro-name?"
+leaf meta 0 "vs.analyzer/cljs-core-head?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cljs-core-head?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01head"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/cljs-core-alias?
 inline vs.analyzer/lookup-macro
 inline vs.analyzer/special-form-name?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cljs-core-head?" ["head" "ns"] [1 :let "and__0" [2 :any "no-axiom reader-symbol?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom not"] [7 :if [8 :var "and__1"] [9 :let "and__2" [10 :call "vs.analyzer/cljs-core-alias?" [11 :var "ns"] [12 :any "no-axiom reader-symbol-ns"]] [13 :if [14 :var "and__2"] [15 :let "nm" [16 :any "no-axiom reader-symbol-name"] [17 :let "or__0" [18 :call "vs.analyzer/special-form-name?" [19 :var "nm"]] [20 :if [21 :var "or__0"] [22 :var "or__0"] [23 :any "no-axiom not"]]]] [24 :var "and__2"]]] [25 :var "and__1"]]] [26 :var "and__0"]]]]
-cost none :any 2
 layout value collection
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,15 +2,34 @@ vs-record 1
 name vs.analyzer/lu-fn-fresh?
 source src/vs/analyzer.vs
 span sha256:b8ac7ed5a72380fa572eb197361f86d576902547613b1b8e0f16a93cf0136617 549
-module fn fn.wasm sha256:d75173ad4ad369c56f09efc66badd2370b7d8200e1b7da797d7f262fcc801c60 2500 kind=1
+module fn fn.wasm sha256:7c2eb60196f2cf63b68236d0b9fa719f1e245861692b2fd7d582b2ae601d7f45 3417 kind=1
+module meta meta.wasm sha256:64ea21222cfdf444b5392756474682853649d2d9f505bc061bfaa1df086c5167 706 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "greater-than"
+leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/lu-tail-fresh?"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-ge"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "vs.analyzer/lu-tail-fresh?"
+leaf fn 7 "vs.core/num-lt"
+leaf meta 0 "vs.analyzer/lu-fn-fresh?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lu-fn-fresh?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01self"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01scope"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/lu-last-fresh?
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/lu-fn-fresh?" ["f" "self" "ns" "scope"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "i0" [4 :if [5 :let "and__0" [6 :any "no-axiom >"] [7 :if [8 :var "and__0"] [9 :any "no-axiom reader-symbol?"] [10 :var "and__0"]]] [11 :const 2] [12 :const 1]] [13 :if [14 :any "no-axiom >="] [15 :const :false] [16 :if [17 :any "no-axiom form-vector?"] [18 :call "vs.analyzer/lu-last-fresh?" [19 :var "f"] [20 :any "no-axiom +"] [21 :var "self"] [22 :var "ns"] [23 :var "scope"]] [24 :loop [["i" [25 :var "i0"]]] [26 :if [27 :any "no-axiom <"] [28 :let "a" [29 :any "no-axiom form-nth"] [30 :if [31 :let "and__0'1" [32 :any "no-axiom form-list?"] [33 :if [34 :var "and__0'1"] [35 :let "and__1" [36 :any "no-axiom >"] [37 :if [38 :var "and__1"] [39 :let "and__2" [40 :any "no-axiom form-vector?"] [41 :if [42 :var "and__2"] [43 :call "vs.analyzer/lu-last-fresh?" [44 :var "a"] [45 :const 1] [46 :var "self"] [47 :var "ns"] [48 :var "scope"]] [49 :var "and__2"]]] [50 :var "and__1"]]] [51 :var "and__0'1"]]] [52 :recur [53 :any "no-axiom +"]] [54 :const :false]]] [55 :const :true]]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] [:or :boolean :nil]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/case-eq
 source src/vs/macros.vs
 span sha256:86f8dd5610f0ca8b90f69265507a1a9bc1526352e0ddd66b467a3010c09d413b 161
-module fn fn.wasm sha256:a2a78635375097d07c25af0af3aa511184f02eaac816fc48979473fe873d5fa0 2027 kind=1
+module fn fn.wasm sha256:c3ff1e94f3e31539c816952950f9725f943385fe6691de014604eba2d4db6f33 3516 kind=1
+module meta meta.wasm sha256:4b26d4598fb639660e208184eb440269e1f68e8f90eaf1cb37406798f26cdaf9 662 kind=0
 leaf fn 0 "vs.macros/quoted-form?"
 leaf fn 1 "="
 leaf fn 2 "vs.reader-host/sym"
@@ -11,15 +12,29 @@ leaf fn 4 "vs.kernel-collections/reader_accum_push"
 leaf fn 5 "vs.form-runtime/isVector"
 leaf fn 6 "vs.form-runtime/isList"
 leaf fn 7 "vs.form-runtime/formCount"
-leaf fn 8 "vs.macros/-fnth"
-leaf fn 9 "vs.form-runtime/makeList"
-leaf fn 10 "quote"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.macros/-fnth"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "vs.form-runtime/makeList"
+leaf fn 12 "quote"
+leaf meta 0 "vs.macros/case-eq"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01case-eq"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01tmp"
+leaf meta 10 "\x01t"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list2
 inline vs.macros/-list3
 inline vs.macros/-sym
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/case-eq" ["tmp" "t"] [1 :if [2 :call "vs.macros/quoted-form?" [3 :var "t"]] [4 :call "vs.macros/-list3" [5 :call "vs.macros/-sym" [6 :const :other]] [7 :var "tmp"] [8 :var "t"]] [9 :call "vs.macros/-list3" [10 :call "vs.macros/-sym" [11 :const :other]] [12 :var "tmp"] [13 :call "vs.macros/-list2" [14 :call "vs.macros/-sym" [15 :const :other]] [16 :var "t"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,14 +1,31 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-tail
 source src/vs/jit_wasm.vs
-span sha256:0347ae07af2ed126211dc43472a0c31fcfd961c3f9ac2c2ee6afc7787eb5412b 174
+span sha256:377aad9b1fadad655ee7e4908d01fded6d84897f9bc45f660684ff906c685a79 198
 module fn fn.wasm sha256:d4562c13b982db0ddf2f11cefc277e6fc43a451f7d6c6ece4ca7c752a0712836 455 kind=1
+module meta meta.wasm sha256:effc3f6c860f3d4b8a9177c1b194f86f8243c4200387b6262365890bb6f7806b 738 kind=0
 leaf fn 0 "vs.jit-wasm/rt-pos-enter"
 leaf fn 1 "vs.jit-wasm/w5-emit-tail-node"
 leaf fn 2 "vs.jit-wasm/rt-pos-leave"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Conj [:or :nil t1] :long t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t1]] [:Counted [:or :nil t2]] [:Seqable [:or :nil t1] t7] [:Seqable [:or :nil t2] t8]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] :long [:or :nil t2]] :keyword]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-emit-tail" ["mb" "node" "env" "rmt" "depth" "slots"] [1 :let "pm" [2 :call "vs.jit-wasm/rt-pos-enter" [3 :var "mb"] [4 :var "node"]] [5 :let "r" [6 :call "vs.jit-wasm/w5-emit-tail-node" [7 :var "mb"] [8 :var "node"] [9 :var "env"] [10 :var "rmt"] [11 :var "depth"] [12 :var "slots"]] [13 :let "_" [14 :call "vs.jit-wasm/rt-pos-leave" [15 :var "mb"] [16 :var "pm"]] [17 :var "r"]]]]]
-cost none :callee 2
+leaf meta 0 "vs.jit-wasm/w5-emit-tail"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-emit-tail"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01node"
+leaf meta 11 "\x01env"
+leaf meta 12 "\x01rmt"
+leaf meta 13 "\x01depth"
+leaf meta 14 "\x01slots"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Conj [:or :nil t1] :long t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t7] [:Counted [:or :nil t1]] [:Counted [:or :nil t2]] [:Seqable [:or :nil t1] t8] [:Seqable [:or :nil t2] t9]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] :long [:or :nil t2]] :keyword]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,42 +1,63 @@
 vs-record 1
 name vs.analyzer/cvw-sub
 source src/vs/analyzer.vs
-span sha256:f8190dad30812db2abe857c343d27ef5dda26c05f7b84910619fe0bd88b5f028 1532
-module fn fn.wasm sha256:9297ba7347eae96b1a0bf48dac09b50440d5413e0b73b90c925c8e66d8652f33 8072 kind=1
+span sha256:3748391a08679d43165ce8485f6a2f94c440cf5193bd0adaa983e5a897c74fee 1604
+module fn fn.wasm sha256:b4ba9eb01d11b355a78353bd0b67620cbb75dba48881eb8a2b7a35f9d6ce1031 20969 kind=1
+module meta meta.wasm sha256:b51f9bdaaef561325145fdfba07fe7b629f124731d0412ea691f0237ff658ad3 722 kind=0
 leaf fn 0 "vs.analyzer/form-mentions?"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/reader-accum-new"
-leaf fn 3 "js-nth"
-leaf fn 4 "vs.analyzer/cvw-sub"
-leaf fn 5 "vs.analyzer/reader-accum-push"
-leaf fn 6 "vs.analyzer/make-vector"
-leaf fn 7 "vs.analyzer/cvw-hit"
-leaf fn 8 "vs.analyzer/make-list"
-leaf fn 9 "values-equal"
-leaf fn 10 "."
-leaf fn 11 ".."
-leaf fn 12 "vs.analyzer-scope/sc-lookup"
-leaf fn 13 "let"
-leaf fn 14 "loop"
-leaf fn 15 "vs.analyzer/cvw-sub-let"
-leaf fn 16 "if"
-leaf fn 17 "do"
-leaf fn 18 "recur"
-leaf fn 19 "when"
-leaf fn 20 "when-not"
-leaf fn 21 "if-not"
-leaf fn 22 "and"
-leaf fn 23 "or"
-leaf fn 24 "cond"
-leaf fn 25 "vs.analyzer/lu-macro?"
-leaf fn 26 "syntax-quote"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "js-nth"
+leaf fn 6 "vs.analyzer/cvw-sub"
+leaf fn 7 "vs.analyzer/reader-accum-push"
+leaf fn 8 "vs.analyzer/make-vector"
+leaf fn 9 "vs.analyzer/cvw-hit"
+leaf fn 10 "vs.core/num-gt"
+leaf fn 11 "vs.analyzer/make-list"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "."
+leaf fn 14 ".."
+leaf fn 15 "vs.analyzer-scope/sc-lookup"
+leaf fn 16 "let"
+leaf fn 17 "loop"
+leaf fn 18 "vs.core/num-bnot"
+leaf fn 19 "vs.analyzer/cvw-sub-let"
+leaf fn 20 "if"
+leaf fn 21 "do"
+leaf fn 22 "recur"
+leaf fn 23 "when"
+leaf fn 24 "when-not"
+leaf fn 25 "if-not"
+leaf fn 26 "and"
+leaf fn 27 "or"
+leaf fn 28 "cond"
+leaf fn 29 "vs.analyzer/lu-macro?"
+leaf fn 30 "syntax-quote"
+leaf meta 0 "vs.analyzer/cvw-sub"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cvw-sub"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01r"
+leaf meta 11 "\x01sh"
+leaf meta 12 "\x01temps"
+leaf meta 13 "\x01scope"
+leaf meta 14 "\x01ns"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/cvw-sub-from
 inline vs.analyzer/local-head?
 inline vs.analyzer/rv-usym?
 inline vs.analyzer/special-form-name?
-type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[[:any [:no-summary "form-nth"]] t0 t1 t2 [:or :nil t3] [:or :nil t4]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cvw-sub" ["f" "r" "sh" "temps" "scope" "ns"] [1 :if [2 :call "vs.analyzer/form-mentions?" [3 :var "f"] [4 :var "r"]] [5 :if [6 :any "no-axiom form-vector?"] [7 :call "vs.analyzer/make-vector" [8 :call "vs.analyzer/cvw-sub-from" [9 :var "f"] [10 :const 0] [11 :var "r"] [12 :var "sh"] [13 :var "temps"] [14 :var "scope"] [15 :var "ns"]]] [16 :if [17 :any "no-axiom form-list?"] [18 :let "hit" [19 :call "vs.analyzer/cvw-hit" [20 :var "f"] [21 :var "r"] [22 :var "sh"] [23 :var "scope"] [24 :var "ns"]] [25 :if [26 :any "no-axiom <"] [27 :let "n" [28 :any "no-axiom form-count"] [29 :let "h" [30 :if [31 :any "no-axiom >"] [32 :any "no-axiom form-nth"] [33 :const nil]] [34 :if [35 :any "no-axiom nil?"] [36 :var "f"] [37 :if [38 :any "no-axiom reader-keyword?"] [39 :call "vs.analyzer/make-list" [40 :call "vs.analyzer/cvw-sub-from" [41 :var "f"] [42 :const 1] [43 :var "r"] [44 :var "sh"] [45 :var "temps"] [46 :var "scope"] [47 :var "ns"]]] [48 :if [49 :call "vs.analyzer/rv-usym?" [50 :var "h"]] [51 :let "hn" [52 :any "no-axiom reader-symbol-name"] [53 :if [54 :any "no-axiom ="] [55 :var "f"] [56 :if [57 :let "or__0" [58 :any "no-axiom ="] [59 :if [60 :var "or__0"] [61 :var "or__0"] [62 :any "no-axiom ="]]] [63 :var "f"] [64 :if [65 :call "vs.analyzer/local-head?" [66 :var "hn"] [67 :var "scope"]] [68 :call "vs.analyzer/make-list" [69 :call "vs.analyzer/cvw-sub-from" [70 :var "f"] [71 :const 1] [72 :var "r"] [73 :var "sh"] [74 :var "temps"] [75 :var "scope"] [76 :var "ns"]]] [77 :if [78 :if [79 :let "or__0'1" [80 :any "no-axiom ="] [81 :if [82 :var "or__0'1"] [83 :var "or__0'1"] [84 :any "no-axiom ="]]] [85 :if [86 :any "no-axiom >"] [87 :if [88 :any "no-axiom form-vector?"] [89 :any "no-axiom ="] [90 :const :false]] [91 :const :false]] [92 :const :false]] [93 :call "vs.analyzer/cvw-sub-let" [94 :var "f"] [95 :var "r"] [96 :var "sh"] [97 :var "temps"] [98 :var "scope"] [99 :var "ns"]] [100 :if [101 :let "or__0'2" [102 :any "no-axiom ="] [103 :if [104 :var "or__0'2"] [105 :var "or__0'2"] [106 :let "or__1" [107 :any "no-axiom ="] [108 :if [109 :var "or__1"] [110 :var "or__1"] [111 :let "or__2" [112 :any "no-axiom ="] [113 :if [114 :var "or__2"] [115 :var "or__2"] [116 :let "or__3" [117 :any "no-axiom ="] [118 :if [119 :var "or__3"] [120 :var "or__3"] [121 :let "or__4" [122 :any "no-axiom ="] [123 :if [124 :var "or__4"] [125 :var "or__4"] [126 :let "or__5" [127 :any "no-axiom ="] [128 :if [129 :var "or__5"] [130 :var "or__5"] [131 :let "or__6" [132 :any "no-axiom ="] [133 :if [134 :var "or__6"] [135 :var "or__6"] [136 :let "or__7" [137 :any "no-axiom ="] [138 :if [139 :var "or__7"] [140 :var "or__7"] [141 :any "no-axiom ="]]]]]]]]]]]]]]]]] [142 :call "vs.analyzer/make-list" [143 :call "vs.analyzer/cvw-sub-from" [144 :var "f"] [145 :const 1] [146 :var "r"] [147 :var "sh"] [148 :var "temps"] [149 :var "scope"] [150 :var "ns"]]] [151 :if [152 :call "vs.analyzer/lu-macro?" [153 :var "h"] [154 :var "ns"] [155 :var "scope"]] [156 :var "f"] [157 :if [158 :call "vs.analyzer/special-form-name?" [159 :var "hn"]] [160 :var "f"] [161 :call "vs.analyzer/make-list" [162 :call "vs.analyzer/cvw-sub-from" [163 :var "f"] [164 :const 1] [165 :var "r"] [166 :var "sh"] [167 :var "temps"] [168 :var "scope"] [169 :var "ns"]]]]]]]]]]] [170 :if [171 :any "no-axiom reader-symbol?"] [172 :if [173 :call "vs.analyzer/lu-macro?" [174 :var "h"] [175 :var "ns"] [176 :var "scope"]] [177 :var "f"] [178 :call "vs.analyzer/make-list" [179 :call "vs.analyzer/cvw-sub-from" [180 :var "f"] [181 :const 1] [182 :var "r"] [183 :var "sh"] [184 :var "temps"] [185 :var "scope"] [186 :var "ns"]]]] [187 :var "f"]]]]]]] [188 :any "no-axiom form-nth"]]] [189 :var "f"]]] [190 :var "f"]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[[:any [:no-summary "form-nth"]] t0 t1 t2 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
 layout value collection
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

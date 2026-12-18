@@ -3,10 +3,23 @@ name vs.macros/-acc0
 source src/vs/macros.vs
 span sha256:9b4adbb705faecd9c9c23273944fc241fe7277ff11f3018709998d66d7b0390c 57
 module fn fn.wasm sha256:becff64f8267250fd3354d63283c14d04dca66929a3e1a99ee9eb3cd470c685f 367 kind=1
+module meta meta.wasm sha256:b03aa75a7e0124631181386ce688b0f94d7440408506f78a808c5e6c1f43c76b 687 kind=0
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
+leaf meta 0 "vs.macros/-acc0"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-acc0"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.kernel-collections/reader_accum_new"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-acc0" [] [1 :call "vs.kernel-collections/reader_accum_new"]]
-cost none :callee 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,8 +2,8 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_ablob
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:1c8f4568d9af17fcdefb638fa2827cc0237ad5c5c111be8ad8859e755ec53c6e 113
-module kbody k1.body sha256:a0a792bfe524016e5062cc5125154d0e12198d865a29e1d14c2a24d203fc2502 13 mode=k1
+module kbody k1.body sha256:dc76b4a0d83dd1214785541b1a32b2d17ca2929924917f4d1f02ddf64789226e 13 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-blob-off"
 layout kernel
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

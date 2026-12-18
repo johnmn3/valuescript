@@ -1,15 +1,29 @@
 vs-record 1
 name vs.jit-wasm/w1-emit-interned
 source src/vs/jit_wasm.vs
-span sha256:bf3c731fe604cb332b68507268ede079da5337974e2053210966bda7a54bb330 154
-module fn fn.wasm sha256:4b0f89f4f5bcda8e23dc4c1f06b1b84066b4c8a7fca6952634ed5455a10dc370 498 kind=1
+span sha256:efc99aa0f039a5c8c8a0bdc9b24b8eb30722ff164fe92b7e3004f0a04c832bc3 166
+module fn fn.wasm sha256:db8a12518ecdc1d2ecb9ef692d4c4f070035867420280e3cc60d8e1a96734ba6 592 kind=1
+module meta meta.wasm sha256:ec507c755bfbdcbcbc5a907d44e4d0cfb55a153905b688b8ae8cf82078d86b1f 686 kind=0
 leaf fn 0 "vs.jit-wasm/-w1istr"
-leaf fn 1 "vs.jit-wasm/emit-gap"
-leaf fn 2 "vs.jit.wasm-builder/i32-const"
-leaf fn 3 "\x02:emitted"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.jit-wasm/emit-gap"
+leaf fn 3 "vs.jit.wasm-builder/i32-const"
+leaf fn 4 "\x02:emitted"
+leaf meta 0 "vs.jit-wasm/w1-emit-interned"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w1-emit-interned"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01node"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] :keyword]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w1-emit-interned" ["mb" "node"] [1 :let "_" [2 :let "off" [3 :call "vs.jit-wasm/-w1istr" [4 :var "node"]] [5 :if [6 :any "no-axiom <"] [7 :call "vs.jit-wasm/emit-gap"] [8 :call "vs.jit.wasm-builder/i32-const" [9 :var "mb"] [10 :var "off"]]]] [11 :const :kw]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

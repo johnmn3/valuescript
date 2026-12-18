@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/wasm-mem-base
 source src/vs/core.vs
-span sha256:1651c911787f99be543a3034a9cd02fec5b0e1fa588bf25d6c01706e9eae6c3d 374
+span sha256:d89065d69a41fe6bf81985c43c0c29dc3c230e66748c7cbbd57c3259cef8341b 406
 module fn fn.wasm sha256:6c4f5a544595502b2d818376015fde274e777b91aec536c3c39476581d67a438 1866 kind=1
+module meta meta.wasm sha256:11076f8e459f134d9fa4ddfa3be6144fdd35b95422e92601e147f491b3e3465c 658 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/wasm-mem-scratch-base"
 leaf fn 2 "vs.core/rt-num?"
@@ -25,12 +26,23 @@ leaf fn 18 "java.lang.IllegalArgumentException"
 leaf fn 19 "vs.core/rt-passoc"
 leaf fn 20 "\x02:message"
 leaf fn 21 "throw-error"
+leaf meta 0 "vs.core/wasm-mem-base"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wasm-mem-base"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mem"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--pr-str--1
 inline vs.core/prog--str--2
 inline vs.core/prog-h-throwable
 type 1 [:fn [[[:any :recursive-type]] [:any :call-any]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/wasm-mem-base" ["mem"] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :any "no-axiom vs.core/wasm-mem-scratch-base"] [4 :if [5 :any "no-axiom vs.core/rt-num?"] [6 :var "mem"] [7 :if [8 :if [9 :op "rt-map?" ["any"] [10 :var "mem"]] [11 :any "no-axiom vs.core/prog--contains?--2"] [12 :const :false]] [13 :any "no-axiom vs.core/-c2-get3"] [14 :any "op throw"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,7 +1,7 @@
-+
->=
+clojure.core/merge
 form-count
 form-nth
+list
 nil?
 reader-keyword?
 str
@@ -9,4 +9,10 @@ vs.analyzer-scope/nsc-register!
 vs.analyzer-scope/quoted-form
 vs.analyzer/ns-op-spec
 vs.analyzer/ns-op-throw
+vs.core/num-add
+vs.core/num-ge
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

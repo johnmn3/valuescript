@@ -1,9 +1,10 @@
 vs-record 1
 name vs.core/prog--partial--2
 source src/vs/core.vs
-span sha256:2ce1b548f8701d29a31668f60cad8e1233b79857eb8944e3cfe2121f1cc95955 85
+span sha256:3863125f81140f0e92800a646f90e14fa52f14b0b6b6f89e2cc09492ff95af76 93
 module fn fn.wasm sha256:98ed0fe53878c00c5bd68b19fb5370a15ec3a354d576848fabecc93a55ab2e8a 430 kind=1
 module clo-ca5eba003a879882 clo-ca5eba003a879882.wasm sha256:4e0352dfb2881c83f020bc13ab3ec9bc5263978b2c6e891015c916f4e93c6076 804 kind=1 cid=clo-ca5eba003a879882 capc=2 argc=1
+module meta meta.wasm sha256:ce685fc08a7e2452130442c7695f29fecb111c9ec2cc0e6e78f40ba7a35f7cfd 674 kind=0
 leaf fn 0 "clo-ca5eba003a879882"
 leaf fn 1 "vs.core/rt-vfn"
 leaf clo-ca5eba003a879882 0 "vs.core/rt-var?"
@@ -12,10 +13,22 @@ leaf clo-ca5eba003a879882 2 "vs.core/rt-lazy?"
 leaf clo-ca5eba003a879882 3 "vs.core/prog--cons"
 leaf clo-ca5eba003a879882 4 "vs.core/prog-h-hof-lzapply"
 leaf clo-ca5eba003a879882 5 "vs.core/prog-h-hof-apply-eager"
+leaf meta 0 "vs.core/prog--partial--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--partial--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01a"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-hof-apply
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-nil"]]] [:any [:no-summary "vs.core/rt-vfn"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--partial--2" ["f" "a"] [1 :any "no-axiom vs.core/rt-vfn"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

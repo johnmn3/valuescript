@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-rec-key-of
 source src/vs/core.vs
-span sha256:e573ea81374ee314d1854ea3695e4a473c16ae49dce393920fd0f05178518e8b 495
-module fn fn.wasm sha256:ea595a008441af0855da3e79042af1c81b930127f8c14317186247c4f78adddd 1090 kind=1
+span sha256:ed7222287d0d53c92c0fe6bde72d2d832d1a4aecbc4c6da64b9b300b83a695ec 647
+module fn fn.wasm sha256:067a84172b74bce2a38b965d44ebbcba1eefbac749eff9853daf8977f9f81042 985 kind=1
+module meta meta.wasm sha256:3d81eb569a6de0cf69d813f0df006aea38dd9abd0a31ba21cc918f18e18871ff 666 kind=0
 leaf fn 0 "."
 leaf fn 1 "vs.core/rt-str-find-last"
 leaf fn 2 "vs.core/rt-nil?"
@@ -10,13 +11,25 @@ leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "vs.core/rt-ssub"
 leaf fn 5 "/"
 leaf fn 6 "vs.core/rt-scat"
-leaf fn 7 "vs.core/rt-strlen"
-leaf fn 8 " vs-record "
-leaf fn 9 "vs.core/rt-var-find"
-leaf fn 10 "vs.core/prog-h-demunge-ns"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "vs.core/rt-strlen"
+leaf fn 9 " vs-record "
+leaf fn 10 "vs.core/rt-var-find"
+leaf fn 11 "vs.core/prog-h-demunge-ns"
+leaf meta 0 "vs.core/prog-h-rec-key-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-rec-key-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01cls"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-nil"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-rec-key-of" ["cls"] [1 :let "k" [2 :any "no-axiom vs.core/rt-str-find-last"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :any "no-axiom vs.core/rt-nil"] [6 :let "pkg" [7 :any "no-axiom vs.core/rt-ssub"] [8 :let "key" [9 :any "no-axiom vs.core/rt-scat"] [10 :if [11 :any "no-axiom vs.core/rt-nil?"] [12 :let "key2" [13 :any "no-axiom vs.core/rt-scat"] [14 :if [15 :any "no-axiom vs.core/rt-nil?"] [16 :any "no-axiom vs.core/rt-nil"] [17 :var "key2"]]] [18 :var "key"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

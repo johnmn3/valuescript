@@ -2,13 +2,30 @@ vs-record 1
 name vs.jit-wasm/param-slot
 source src/vs/jit_wasm.vs
 span sha256:8a269c44cbc77a5db40197724b1c53dec77a4deb93cf7a5a158dd1a38ffd9247 78
-module fn fn.wasm sha256:2c5c1711d747af38026221ca4f2c5cf1e907654ceef2b44bd95ca18dcebe6ddc 482 kind=1
+module fn fn.wasm sha256:31f08aeb9e83bdebc5815419554a0ffe2743f1830e30061e624de83d38b29915 622 kind=1
+module meta meta.wasm sha256:ededd2466d5cdf1c4e732488c539c66225cead9283c37ecd69a76d65a4b7e613 673 kind=0
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "slot"
-type 1 [:all [t0 t1] [[:Arith :add t1 :double :long]] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/param-slot" ["node" "i"] [1 :call "vs.jit-wasm/ir-get" [2 :call "vs.jit-wasm/ir-nth" [3 :call "vs.jit-wasm/ir-get" [4 :var "node"] [5 :const :other]] [6 :var "i"]] [7 :const :other]]]
-cost none :callee 3
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-double"
+leaf meta 0 "vs.jit-wasm/param-slot"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01param-slot"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01i"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]]]]]
+typed 0 any,long>any fn$t0
+typed 1 any,double>any fn$t1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

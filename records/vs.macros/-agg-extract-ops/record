@@ -2,21 +2,40 @@ vs-record 1
 name vs.macros/-agg-extract-ops
 source src/vs/macros.vs
 span sha256:404996a58986d96dd8ea0c6c8cb3b860d8e7ff36c771723119ec908141cb82f5 230
-module fn fn.wasm sha256:0bc9244e1d9d2cb68155004c9feb9966ae78e58620fa3b7bfff4211aec38014e 1401 kind=1
+module fn fn.wasm sha256:b7fa6f4e15fb2f13b94f41ba7c89ea4d0d80b9874b930eb09b5a5a7c870ac1d1 4368 kind=1
+module meta meta.wasm sha256:7c609e0848ef2801e117c17024a7139e5a140590dc2b09ab030a12949dcb364c 769 kind=0
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
-leaf fn 1 "vs.macros/-fnth"
-leaf fn 2 "vs.macros/-agg-combiner"
-leaf fn 3 "vs.kernel-collections/reader_accum_push"
-leaf fn 4 "vs.form-runtime/isVector"
-leaf fn 5 "vs.form-runtime/isList"
-leaf fn 6 "vs.form-runtime/formCount"
-leaf fn 7 "vs.form-runtime/makeVector"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "vs.macros/-agg-combiner"
+leaf fn 4 "vs.kernel-collections/reader_accum_push"
+leaf fn 5 "vs.form-runtime/isVector"
+leaf fn 6 "vs.form-runtime/isList"
+leaf fn 7 "vs.form-runtime/formCount"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.form-runtime/makeVector"
+leaf meta 0 "vs.macros/-agg-extract-ops"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-agg-extract-ops"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01updf"
+leaf meta 10 "\x01nf"
+leaf meta 11 "\x01s"
+leaf meta 12 "\x01mode"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-make-vector
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-agg-extract-ops" ["updf" "nf" "s" "mode"] [1 :loop [["i" [2 :const 0]] ["a" [3 :call "vs.macros/-acc0"]]] [4 :if [5 :any "no-axiom <"] [6 :let "c" [7 :call "vs.macros/-agg-combiner" [8 :call "vs.macros/-fnth" [9 :var "updf"] [10 :var "i"]] [11 :var "i"] [12 :var "s"] [13 :var "mode"]] [14 :if [15 :any "no-axiom nil?"] [16 :const nil] [17 :recur [18 :any "no-axiom +"] [19 :call "vs.macros/-acc-push" [20 :var "a"] [21 :var "c"]]]]] [22 :call "vs.macros/-make-vector" [23 :var "a"]]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

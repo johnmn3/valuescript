@@ -2,14 +2,27 @@ vs-record 1
 name vs.jit-wasm/w5-holdmark
 source src/vs/jit_wasm.vs
 span sha256:a3ecb4c771185252dacf1cbbb65972a23060eaa032e07df739516604cd988320 44
-module fn fn.wasm sha256:206ada3a93e51c875b5a96086181de30deb7a37b7c38464ca8a43a4abf07a4e8 541 kind=1
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-double"
+module fn fn.wasm sha256:fa9e95464234c6d72ac5472e7a405bf44262d39008ae9ce4a8745529d3987d71 506 kind=1
+module meta meta.wasm sha256:92bdeacb4f6cf0dcce0f8f3c6d0bfa9ed5683c943d5ff4050efdf0bb5c53e8dd 663 kind=0
+leaf fn 0 "vs.core/num-sub"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-double"
+leaf meta 0 "vs.jit-wasm/w5-holdmark"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-holdmark"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01slot"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [[:Arith :sub :long t0 t1]] [:fn [[t0] t1]]]
 typed 0 long>long fn$t0
 typed 1 double>double fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-holdmark" ["slot"] [1 :any "no-axiom -"]]
-cost none :any 1
-layout value
+layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

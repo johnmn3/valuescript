@@ -1,20 +1,20 @@
 == fn
 vs-pos 1 relative
-b0+11 2 2 11 2 29
-b0+59 2 2 8 2 41
-b0+73 2 2 3 5 92 and
-b0+159 2 2 45 2 64 vs.jit-wasm/ir-call-argc
-b0+320 2 2 42 2 67
-b0+328 2 2 3 5 92 and
-b0+414 2 3 8 3 25 vs.jit-wasm/w5-uni-env?
-b0+433 2 2 3 5 92 and
-b0+519 2 4 11 4 33
-b0+525 2 4 8 4 53
-b0+531 2 2 3 5 92 and
-b0+617 2 5 27 5 44 vs.jit-wasm/call-arg
-b0+662 2 5 8 5 49 vs.jit-wasm/w5-ident-operand?
-b0+1196 2 2 3 5 92 and
-b0+1282 2 5 69 5 86 vs.jit-wasm/call-arg
-b0+1327 2 5 50 5 91 vs.jit-wasm/w5-ident-operand?
-b0+1861 2 2 3 5 92 and
-b0+1881 0 0 0 0 0
+b0+27 2 2 11 2 29
+b0+75 2 2 8 2 41
+b0+89 2 2 3 5 92 and
+b0+175 2 2 45 2 64 vs.jit-wasm/ir-call-argc
+b0+336 2 2 42 2 67
+b0+681 2 2 3 5 92 and
+b0+687 2 3 8 3 25 vs.jit-wasm/w5-uni-env?
+b0+706 2 2 3 5 92 and
+b0+792 2 4 11 4 33
+b0+798 2 4 8 4 53
+b0+804 2 2 3 5 92 and
+b0+890 2 5 27 5 44 vs.jit-wasm/call-arg
+b0+935 2 5 8 5 49 vs.jit-wasm/w5-ident-operand?
+b0+1808 2 2 3 5 92 and
+b0+1894 2 5 69 5 86 vs.jit-wasm/call-arg
+b0+1939 2 5 50 5 91 vs.jit-wasm/w5-ident-operand?
+b0+2812 2 2 3 5 92 and
+b0+2834 0 0 0 0 0

@@ -2,14 +2,28 @@ vs-record 1
 name vs.jit.wasm-builder/-wasm-buffer-slab-byte-at
 source src/vs/jit/wasm_builder.vs
 span sha256:e54b051b9f5e14a7b76a5a2530e2708cad5e6f08dbd341fec7211cfc72db9f65 196
-module fn fn.wasm sha256:21f27ef9b9b2a46ba085b2491c66f5b8a7f3b20a01fa0d9caca75dc23120d87b 945 kind=1
+module fn fn.wasm sha256:60daada434d1b3d91bfd98a29c96b44101d9306fb22c4f355de0c41574827377 2960 kind=1
+module meta meta.wasm sha256:8f4b2a3ff8239f0a63e87be83c76c24bf9268d17fff2db8c6be1a2526c7766ba 717 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-bnot"
+leaf meta 0 "vs.jit.wasm-builder/-wasm-buffer-slab-byte-at"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-builder"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-wasm-buffer-slab-byte-at"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01i"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit.wasm-builder/-wasm-buffer-slab-chunk-at
 inline vs.jit.wasm-builder/-wasm-buffer-word-byte
 type 1 [:all [t0] [] [:fn [[t0 :long] :long]]]
 typed 0 any,long>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-builder/-wasm-buffer-slab-byte-at" ["mb" "i"] [1 :let "c" [2 :call "vs.jit.wasm-builder/-wasm-buffer-slab-chunk-at" [3 :var "mb"] [4 :var "i"]] [5 :let "j" [6 :any "no-axiom bit-and"] [7 :call "vs.jit.wasm-builder/-wasm-buffer-word-byte" [8 :call "vs.jit.wasm-builder/frame-slot-int" [9 :var "c"] [10 :any "no-axiom bit-shift-right"]] [11 :any "no-axiom bit-and"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

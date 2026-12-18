@@ -3,14 +3,28 @@ name vs.analyzer/f6-c9-core?
 source src/vs/analyzer.vs
 span sha256:d02fed0decf651b90eb241e8c14961c559d48c532c71f2389c8271d49f6af703 223
 module fn fn.wasm sha256:bcb695da3ca4bd67d890f9fc8a11545b933f4f18c0efd1373cd210afc3c6c90f 872 kind=1
+module meta meta.wasm sha256:e25003ac4f881449f11a629198ad0aa219f8c3f2b06424a26b7466ec96f3176a 686 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/f1-core-head?"
 leaf fn 2 "--vs-redef/"
 leaf fn 3 "str"
 leaf fn 4 "vs.analyzer-scope/nsc-defs-has?"
+leaf meta 0 "vs.analyzer/f6-c9-core?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-c9-core?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01nm"
+leaf meta 11 "\x01cx"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 :string t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-c9-core?" ["s" "nm" "cx"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :if [4 :call "vs.analyzer/f1-core-head?" [5 :var "s"] [6 :var "nm"] [7 :any "no-axiom form-nth"] [8 :any "no-axiom form-nth"]] [9 :any "no-axiom not"] [10 :const :false]] [11 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -3,6 +3,7 @@ name vs.meter.schedule/control
 source src/vs/meter/schedule.vs
 span sha256:91a441e3b97a5506daada4509f995a0f0db370c03e5c60c1c0fa2478718d991e 430
 module value value.wasm sha256:5cb66ed32c672e6075d9f4cc165a7c047be0977475163a145c67f55198c91b49 916 kind=2
+module meta meta.wasm sha256:28c745f611e1bf1e360bc4edc7e40da4d64f494318d81251224e8c6cb573377b 623 kind=0
 leaf value 0 "unreachable"
 leaf value 1 "vs.core/rt-vec-lit"
 leaf value 2 "nop"
@@ -26,9 +27,18 @@ leaf value 19 "return_call_ref"
 leaf value 20 "try_table"
 leaf value 21 "br_on_null"
 leaf value 22 "br_on_non_null"
+leaf meta 0 "vs.meter.schedule/control"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.meter.schedule"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01control"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 [:tuple [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.meter.schedule/control" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

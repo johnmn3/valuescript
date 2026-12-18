@@ -2,23 +2,38 @@ vs-record 1
 name vs.analyzer/ty-in-term?
 source src/vs/analyzer.vs
 span sha256:c3f686f90502e7b6b549d2007b0cf67119b0a1a55caec29e626e26f6e899a593 1182
-module fn fn.wasm sha256:c16dcaf1dbe922b9bb71f28fb267f7e924c82dbc3055ff06bba0203262876b84 3332 kind=1
+module fn fn.wasm sha256:3b54ad5d5e3def31bece0ee8152aaabc02b095edaa61dfc98e5a9b0a4ff2887a 3711 kind=1
+module meta meta.wasm sha256:f4c5d6b0f947815ec2c9dcffbfbee363bc77b30e5e164ac1327a5c3edd3b89ad 672 kind=0
 leaf fn 0 "string?"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vector?"
 leaf fn 3 "nth"
 leaf fn 4 ":named"
-leaf fn 5 "count"
-leaf fn 6 "vs.analyzer/ty-in-term?"
-leaf fn 7 ":fn"
-leaf fn 8 ":any"
-leaf fn 9 ":struct"
-leaf fn 10 ":key"
-leaf fn 11 ":Call"
-leaf fn 12 ":Arith"
+leaf fn 5 "vs.core/rt-count-raw"
+leaf fn 6 "vs.core/char-count"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.analyzer/ty-in-term?"
+leaf fn 9 ":fn"
+leaf fn 10 ":any"
+leaf fn 11 ":struct"
+leaf fn 12 ":key"
+leaf fn 13 ":Call"
+leaf fn 14 ":Arith"
+leaf meta 0 "vs.analyzer/ty-in-term?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-in-term?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "\x01t"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0 :none] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-in-term?" ["v" "t"] [1 :if [2 :any "no-axiom string?"] [3 :any "no-axiom ="] [4 :if [5 :any "no-axiom vector?"] [6 :let "h" [7 :any "dom nth"] [8 :if [9 :any "no-axiom ="] [10 :let "ps" [11 :any "dom nth"] [12 :loop [["i" [13 :const 0]]] [14 :if [15 :any "no-axiom <"] [16 :if [17 :call "vs.analyzer/ty-in-term?" [18 :var "v"] [19 :any "dom nth"]] [20 :const :true] [21 :recur [22 :any "no-axiom +"]]] [23 :const :false]]]] [24 :if [25 :any "no-axiom ="] [26 :loop [["i'1" [27 :const 1]]] [28 :if [29 :any "no-axiom <"] [30 :let "a" [31 :any "dom nth"] [32 :if [33 :loop [["j" [34 :const 0]] ["ps'1" [35 :any "dom nth"]]] [36 :if [37 :any "no-axiom <"] [38 :if [39 :call "vs.analyzer/ty-in-term?" [40 :var "v"] [41 :any "dom nth"]] [42 :const :true] [43 :recur [44 :any "no-axiom +"] [45 :var "ps'1"]]] [46 :const :false]]] [47 :const :true] [48 :if [49 :if [50 :any "no-axiom nil?"] [51 :const :false] [52 :call "vs.analyzer/ty-in-term?" [53 :var "v"] [54 :any "dom nth"]]] [55 :const :true] [56 :if [57 :call "vs.analyzer/ty-in-term?" [58 :var "v"] [59 :any "dom nth"]] [60 :const :true] [61 :recur [62 :any "no-axiom +"]]]]]] [63 :const :false]]] [64 :if [65 :let "or__0" [66 :any "no-axiom ="] [67 :if [68 :var "or__0"] [69 :var "or__0"] [70 :let "or__1" [71 :any "no-axiom ="] [72 :if [73 :var "or__1"] [74 :var "or__1"] [75 :any "no-axiom ="]]]]] [76 :const :false] [77 :if [78 :any "no-axiom ="] [79 :if [80 :if [81 :any "no-axiom nil?"] [82 :const :false] [83 :loop [["j'1" [84 :const 0]] ["ps'2" [85 :any "dom nth"]]] [86 :if [87 :any "no-axiom <"] [88 :if [89 :call "vs.analyzer/ty-in-term?" [90 :var "v"] [91 :any "dom nth"]] [92 :const :true] [93 :recur [94 :any "no-axiom +"] [95 :var "ps'2"]]] [96 :const :false]]]] [97 :const :true] [98 :call "vs.analyzer/ty-in-term?" [99 :var "v"] [100 :any "dom nth"]]] [101 :loop [["i'2" [102 :if [103 :any "no-axiom ="] [104 :const 2] [105 :const 1]]]] [106 :if [107 :any "no-axiom <"] [108 :if [109 :call "vs.analyzer/ty-in-term?" [110 :var "v"] [111 :any "dom nth"]] [112 :const :true] [113 :recur [114 :any "no-axiom +"]]] [115 :const :false]]]]]]]] [116 :const :false]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

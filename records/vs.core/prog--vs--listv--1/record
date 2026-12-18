@@ -1,16 +1,30 @@
 vs-record 1
 name vs.core/prog--vs--listv--1
 source src/vs/core.vs
-span sha256:6fb073506a88c75d814f6d637f44daeeff825760380f3968a92b323dd2f5f0a7 209
-module fn fn.wasm sha256:c9ea2a5eaeb049095d368ce987f6ae8fb9e094acef62742cf3d30f6a727060c0 609 kind=1
+span sha256:6f4d9a272a2403294857f8ae814ec57aeec57a2a2d91294313c042b5437b59a3 249
+module fn fn.wasm sha256:510e25da44009d36419a58012a7f3c93da86584b5808bbc1114a353a6140616a 1101 kind=1
+module meta meta.wasm sha256:7143698b9ee416eab8fa7b1a75ad5922306dc0e2aeddff9f7fb6d13ad193c739 666 kind=0
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/rt-vcount"
-leaf fn 2 "vs.core/rt-seqat"
-leaf fn 3 "vs.core/rt-accpush"
-leaf fn 4 "vs.core/rt-acclist"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-seqat"
+leaf fn 4 "vs.core/rt-accpush"
+leaf fn 5 "vs.core/rt-acclist"
+leaf fn 6 "vs.core/num-lt"
+leaf meta 0 "vs.core/prog--vs--listv--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--vs--listv--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/rt-acclist"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--vs--listv--1" ["v"] [1 :let "o" [2 :any "no-axiom vs.core/rt-accnew"] [3 :let "n" [4 :any "no-axiom vs.core/rt-vcount"] [5 :loop [["i" [6 :const 0]]] [7 :if [8 :any "no-axiom <"] [9 :let "_" [10 :any "no-axiom vs.core/rt-accpush"] [11 :recur [12 :any "no-axiom +"]]] [13 :any "no-axiom vs.core/rt-acclist"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

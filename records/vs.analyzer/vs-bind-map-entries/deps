@@ -1,8 +1,7 @@
-+
-<
-=
+clojure.core/merge
 js-array?
 js-nth
+list
 not
 object-or-form?
 vs.analyzer/__vs-objGet
@@ -12,6 +11,13 @@ vs.analyzer/accumulator-push
 vs.analyzer/obj-keys
 vs.analyzer/reader-accum-new
 vs.analyzer/reader-symbol
+vs.core/num-add
+vs.core/num-equals
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core

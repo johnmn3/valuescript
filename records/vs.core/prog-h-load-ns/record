@@ -1,15 +1,26 @@
 vs-record 1
 name vs.core/prog-h-load-ns
 source src/vs/core.vs
-span sha256:f0f714d582989b2923086a848df6300c59a29285ccf4173ebf0d2a960b7a7b74 88
+span sha256:d3229aa30e1933ef5a783e2ce7d3d5df63fc325a8574fab1e6e1982a380b2116 104
 module fn fn.wasm sha256:cac8e17e083c100f1e0a5ea61076c4b9c3e3c730dc158a0ca1f23ce6e5a5bc0d 496 kind=1
+module meta meta.wasm sha256:80dfabc5a213092d16186a45ea778e9fce0c58e501486655bff90d363ebff6f6 642 kind=0
 leaf fn 0 " vs-load-ns"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
 leaf fn 3 "user"
+leaf meta 0 "vs.core/prog-h-load-ns"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-load-ns"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-var-find"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-load-ns" [] [1 :let "v" [2 :any "no-axiom vs.core/rt-var-find"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :const :other] [6 :var "v"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

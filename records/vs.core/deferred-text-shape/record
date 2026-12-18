@@ -1,9 +1,10 @@
 vs-record 1
 name vs.core/deferred-text-shape
 source src/vs/core.vs
-span sha256:936cdc75f0c4f19843e5f8cb1973b0b7bfebf9b4835bd1f444c26d8a5cc64562 640
-module fn fn.wasm sha256:cbff7d0c9cb9b81cf1cda074b6f2183a15af9dc449ac5626bdcf8835b0b7aa97 2969 kind=1
-module clo-1a5d0dd7e32281b0 clo-1a5d0dd7e32281b0.wasm sha256:3d053398bf3ec66ed2bcf3d801462862a35f9cd422ae008b6a2198e92f6f6806 378 kind=1 cid=clo-1a5d0dd7e32281b0 capc=1 argc=1
+span sha256:b2c3120ac889076ab7c43433d31ec928eee79309c8b79d966e57189fcb3f4dce 704
+module fn fn.wasm sha256:639fe9cd3e775f5460a78ca25ff1b85d695db4b0d06628a23dd36a4ace094265 3837 kind=1
+module clo-5579e46361d7f166 clo-5579e46361d7f166.wasm sha256:b7a9cc0949fd8327500742742e69d0ffd2b8857434d8bc5e054656496fad6c56 414 kind=1 cid=clo-5579e46361d7f166 capc=1 argc=1
+module meta meta.wasm sha256:add99a05480fe62d79b33b962cc7a3d6b5d0a5ea869baf48476bd109d3078de1 652 kind=0
 leaf fn 0 " vs-deferred-text-shape"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -21,36 +22,48 @@ leaf fn 13 " vs-deferred-text-lay"
 leaf fn 14 "vs.core/rt-count"
 leaf fn 15 "|"
 leaf fn 16 "vs.core/rt-scat"
-leaf fn 17 "vs.core/-c2-nth2"
-leaf fn 18 ":"
-leaf fn 19 "vs.core/rt-text?"
-leaf fn 20 "vs.core/rt-num?"
-leaf fn 21 "vs.core/rt-str1"
-leaf fn 22 "vs.core/deferred-text?"
-leaf fn 23 "vs.core/materialise-text!"
-leaf fn 24 "vs.core/prog-h-str1"
-leaf fn 25 "vs.core/rt-str-hash32"
-leaf fn 26 "vs-lay-"
-leaf fn 27 "vs.core/rt-scat-int"
-leaf fn 28 "vs.core/rt-nil"
-leaf fn 29 "vs.core/rt-kw?"
-leaf fn 30 "vs.core/rt-sym?"
-leaf fn 31 "vs.core/prog--namespace--1"
-leaf fn 32 "vs.core/prog--name--1"
-leaf fn 33 "vs.core/prog--keyword--2"
-leaf fn 34 "vs.core/rt-str?"
-leaf fn 35 "vs.core/rt-kw-of"
-leaf fn 36 " vs-deferred-text?"
-leaf fn 37 "clo-1a5d0dd7e32281b0"
-leaf clo-1a5d0dd7e32281b0 0 "vs.core/rt-struct-shape"
-leaf clo-1a5d0dd7e32281b0 1 "values-equal"
+leaf fn 17 "vs.core/rt-lng-bits"
+leaf fn 18 "vs.core/-c2-nth2"
+leaf fn 19 ":"
+leaf fn 20 "vs.core/rt-text?"
+leaf fn 21 "vs.core/rt-num?"
+leaf fn 22 "vs.core/rt-str1"
+leaf fn 23 "vs.core/deferred-text?"
+leaf fn 24 "vs.core/materialise-text!"
+leaf fn 25 "vs.core/prog-h-str1"
+leaf fn 26 "vs.core/num-lt"
+leaf fn 27 "vs.core/rt-str-hash32"
+leaf fn 28 "vs-lay-"
+leaf fn 29 "vs.core/rt-scat-int"
+leaf fn 30 "vs.core/rt-nil"
+leaf fn 31 "vs.core/rt-kw?"
+leaf fn 32 "vs.core/rt-sym?"
+leaf fn 33 "vs.core/prog--namespace--1"
+leaf fn 34 "vs.core/prog--name--1"
+leaf fn 35 "vs.core/prog--keyword--2"
+leaf fn 36 "vs.core/rt-str?"
+leaf fn 37 "vs.core/rt-kw-of"
+leaf fn 38 " vs-deferred-text?"
+leaf fn 39 "clo-5579e46361d7f166"
+leaf clo-5579e46361d7f166 0 "vs.core/rt-struct-shape"
+leaf clo-5579e46361d7f166 1 "vs.core/num-equals"
+leaf meta 0 "vs.core/deferred-text-shape"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01deferred-text-shape"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/deferred-text-qname
 inline vs.core/prog--keyword--1
 inline vs.core/prog--str--2
 inline vs.core/prog-h-shape-sig
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-shape-register"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/deferred-text-shape" [] [1 :let "id" [2 :any "no-axiom vs.core/rt-var-find"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :let "q" [6 :any "no-axiom vs.core/deferred-text-qname"] [7 :let "names" [8 :op "vector" ["any" "any" "any"] [9 :const :other] [10 :const :other] [11 :const :other]] [12 :let "types" [13 :op "vector" ["any" "any" "any"] [14 :const 4] [15 :const 4] [16 :const 4]] [17 :let "sh" [18 :any "no-axiom vs.core/prog-h-type-shape!"] [19 :let "_" [20 :any "no-axiom vs.core/rt-var-set!"] [21 :let "_'1" [22 :any "no-axiom vs.core/rt-var-set!"] [23 :let "_'2" [24 :any "no-axiom vs.core/rt-var-set!"] [25 :let "_'3" [26 :any "no-axiom vs.core/rt-var-set!"] [27 :var "sh"]]]]]]]]] [28 :var "id"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

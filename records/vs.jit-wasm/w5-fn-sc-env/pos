@@ -1,15 +1,15 @@
 == fn
 vs-pos 1 relative
-b0+23 2 2 3 6 10
-b0+107 2 3 5 5 50
-b0+191 2 4 63 4 84 vs.jit-wasm/w5-sc-open-env
-b0+454 2 4 47 4 85 vs.jit-wasm/w5-sc-open-env
-b0+719 2 4 31 4 90 vs.jit-wasm/w5-sc-loop-env
-b0+742 2 4 20 4 95 vs.jit-wasm/w5-cx-env
-b0+765 2 4 7 4 106
-b0+773 2 3 5 5 50
-b0+774 2 5 23 5 44 vs.jit-wasm/w5-sc-open-env
-b0+1037 2 5 7 5 49 vs.jit-wasm/w5-sc-loop-env
-b0+1060 2 3 5 5 50
-b0+1061 2 2 3 6 10
-b0+1065 0 0 0 0 0
+b0+39 2 2 3 6 10
+b0+123 2 3 5 5 50
+b0+207 2 4 63 4 84 vs.jit-wasm/w5-sc-open-env
+b0+696 2 4 47 4 85 vs.jit-wasm/w5-sc-open-env
+b0+1187 2 4 31 4 90 vs.jit-wasm/w5-sc-loop-env
+b0+1280 2 4 20 4 95 vs.jit-wasm/w5-cx-env
+b0+1373 2 4 7 4 106
+b0+1381 2 3 5 5 50
+b0+1382 2 5 23 5 44 vs.jit-wasm/w5-sc-open-env
+b0+1871 2 5 7 5 49 vs.jit-wasm/w5-sc-loop-env
+b0+1964 2 3 5 5 50
+b0+1965 2 2 3 6 10
+b0+1969 0 0 0 0 0

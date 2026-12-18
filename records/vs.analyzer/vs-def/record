@@ -1,10 +1,11 @@
 vs-record 1
 name vs.analyzer/vs-def
 source src/vs/analyzer.vs
-span sha256:3140334ed65c1be9237a6e7b7bc2a5a8d9de554f3da39c6b53bda0ee4d9b7cae 807
-module fn fn.wasm sha256:4f684fbc6cfa6dc23e3a1032a00f1fbfaeaa951eebba3b0f2de4fb28c61a7f98 2797 kind=1
+span sha256:ffe3101f5df202212c47bca51f1435754e48106f1fb0418ddda2ab10a8388b87 819
+module fn fn.wasm sha256:dd6cf4103103e926983f93cf268c9e2f2b58755f9ea355464e84c6bce785ac6c 2819 kind=1
+module meta meta.wasm sha256:3bfdbc91ed5036c705036d7420b23fd6724c8e5f2bd58edfe8a4d31c2b5a3b93 697 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
 leaf fn 3 "vs.analyzer/form-reads-local?"
 leaf fn 4 "vs.analyzer/cljs-spelled"
@@ -26,10 +27,24 @@ leaf fn 19 "vs.analyzer-scope/nsc-add-def!"
 leaf fn 20 "vs.analyzer/def-local-form"
 leaf fn 21 "vs.analyzer/vs-analyze"
 leaf fn 22 "vs.analyzer/vs-def-core"
+leaf meta 0 "vs.analyzer/vs-def"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-def"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01opts"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/def-reads-local?
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil :string] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-def-node"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-def" ["form" "scope" "ns" "opts"] [1 :if [2 :call "vs.analyzer/def-reads-local?" [3 :var "form"] [4 :var "scope"]] [5 :let "nsym" [6 :any "no-axiom form-nth"] [7 :let "name" [8 :call "vs.analyzer/cljs-spelled" [9 :var "ns"] [10 :any "no-axiom reader-symbol-name"]] [11 :let "pk" [12 :any "dom deref"] [13 :let "dmeta" [14 :if [15 :any "no-axiom ="] [16 :any "dom deref"] [17 :const nil]] [18 :let "_p" [19 :if [20 :any "no-axiom ="] [21 :let "_" [22 :any "dom reset!"] [23 :any "dom reset!"]] [24 :const nil]] [25 :let "_pv" [26 :if [27 :let "or__0" [28 :call "vs.analyzer/meta-form-private?" [29 :call "vs.analyzer/reader-symbol-meta-form" [30 :var "nsym"]]] [31 :if [32 :var "or__0"] [33 :var "or__0"] [34 :call "vs.analyzer/meta-form-private?" [35 :var "dmeta"]]]] [36 :call "vs.analyzer-scope/nsc-mark-private!" [37 :var "ns"] [38 :var "name"]] [39 :const nil]] [40 :let "_'1" [41 :call "vs.analyzer/ns-add-def" [42 :var "ns"] [43 :var "name"]] [44 :let "_'2" [45 :if [46 :any "no-axiom string-starts-with?"] [47 :const nil] [48 :call "vs.analyzer-scope/nsc-add-def!" [49 :var "ns"] [50 :any "str of other than a text and a raw number"]]] [51 :call "vs.analyzer/vs-analyze" [52 :call "vs.analyzer/def-local-form" [53 :var "form"] [54 :var "ns"] [55 :var "dmeta"]] [56 :var "scope"] [57 :var "ns"] [58 :var "opts"]]]]]]]]]] [59 :call "vs.analyzer/vs-def-core" [60 :var "form"] [61 :var "scope"] [62 :var "ns"] [63 :var "opts"]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-def-node"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

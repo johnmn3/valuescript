@@ -2,14 +2,27 @@ vs-record 1
 name vs.analyzer/dots-only?
 source src/vs/analyzer.vs
 span sha256:82ab678a535d470d928a567c680fff3853b239c918be4f20a8b427275c5adc6b 142
-module fn fn.wasm sha256:2f4bcb8e60e5c3390d6da764e4ad8511a8a0dc67b1a448fab19dba46491cba3c 645 kind=1
+module fn fn.wasm sha256:10364c40c2cbd54cbf6abaac4d710cae4847692293f7a6fea9916b556c2673cf 858 kind=1
+module meta meta.wasm sha256:2bb19ec10087b13c62fd30310be06063a142f115dd74b1b6578e92eaac0a1531 659 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
-leaf fn 1 "charCodeAt"
-leaf fn 2 "values-equal"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-ge"
+leaf fn 3 "charCodeAt"
+leaf meta 0 "vs.analyzer/dots-only?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01dots-only?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/dots-only?" ["nm"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom >="] [5 :const :true] [6 :if [7 :any "no-axiom ="] [8 :recur [9 :any "no-axiom inc"]] [10 :const :false]]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

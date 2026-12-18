@@ -2,13 +2,25 @@ vs-record 1
 name vs.analyzer/ty-nil-or-other
 source src/vs/analyzer.vs
 span sha256:0c2ffac75ba7f0327ed0b637f8f55cd2ffb1e3325679458d92fb3f0fbfb3f070 72
-module fn fn.wasm sha256:5eb4ec7443a844fadf224c4b0cf75476cdb9afb39b1709bbe2cb4c81383c30ab 478 kind=1
+module fn fn.wasm sha256:1c9bcf0de5556d3e008b188bdafeceb4e9ca2729426ce764078fecc847cc26c3 514 kind=1
+module meta meta.wasm sha256:eebbfafa95e026879572b7a15192879553ecd8241a8b9ac127d05837ece220e4 668 kind=0
 leaf fn 0 "nth"
 leaf fn 1 ":nil"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/ty-nil-or-other"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-nil-or-other"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-nil-or-other" ["t"] [1 :if [2 :any "no-axiom ="] [3 :any "dom nth"] [4 :any "dom nth"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

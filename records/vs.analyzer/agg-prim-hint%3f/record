@@ -2,26 +2,41 @@ vs-record 1
 name vs.analyzer/agg-prim-hint?
 source src/vs/analyzer.vs
 span sha256:c89d0205daf764dff260d9db4594408533c12ba12200fa24c174f4f5c77177e8 1466
-module fn fn.wasm sha256:022ed919266b69a083d72a2ed4e4c945d8c1dade5a61c0912ea636f9b7ccf5a4 4260 kind=1
+module fn fn.wasm sha256:e72e26f113bb5e3989d42358b55b8409827975605b0c95a3b8f621bc1baf2c3f 4802 kind=1
+module meta meta.wasm sha256:d21f405de16ad3c70096a98560c3d870363c8144a620b2c833ce19cbb3a303a0 682 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "def"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "form-count"
-leaf fn 4 "greater-than"
+leaf fn 4 "vs.core/num-gt"
 leaf fn 5 "fn"
 leaf fn 6 "fn*"
-leaf fn 7 "vs.analyzer/num-ret-conv"
-leaf fn 8 "&"
-leaf fn 9 "vs.analyzer/num-ns?"
-leaf fn 10 "vs.analyzer/reader-symbol-meta"
-leaf fn 11 "tag"
-leaf fn 12 "vs.analyzer-scope/meta-get"
-leaf fn 13 "long"
-leaf fn 14 "double"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.analyzer/num-ret-conv"
+leaf fn 10 "&"
+leaf fn 11 "vs.analyzer/num-ns?"
+leaf fn 12 "vs.analyzer/reader-symbol-meta"
+leaf fn 13 "tag"
+leaf fn 14 "vs.analyzer-scope/meta-get"
+leaf fn 15 "long"
+leaf fn 16 "double"
+leaf meta 0 "vs.analyzer/agg-prim-hint?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01agg-prim-hint?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/num-param-conv
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/agg-prim-hint?" ["form" "ns"] [1 :let "h" [2 :any "no-axiom form-nth"] [3 :let "f" [4 :if [5 :if [6 :any "no-axiom reader-symbol?"] [7 :any "no-axiom ="] [8 :const :false]] [9 :let "init" [10 :if [11 :any "no-axiom ="] [12 :any "no-axiom form-nth"] [13 :const nil]] [14 :let "ih" [15 :if [16 :if [17 :any "no-axiom form-list?"] [18 :any "no-axiom >"] [19 :const :false]] [20 :any "no-axiom form-nth"] [21 :const nil]] [22 :if [23 :if [24 :any "no-axiom reader-symbol?"] [25 :let "or__0" [26 :any "no-axiom ="] [27 :if [28 :var "or__0"] [29 :var "or__0"] [30 :any "no-axiom ="]]] [31 :const :false]] [32 :var "init"] [33 :const nil]]]] [34 :var "form"]] [35 :let "m" [36 :if [37 :any "no-axiom nil?"] [38 :const 0] [39 :any "no-axiom form-count"]] [40 :let "fsym" [41 :if [42 :any "no-axiom >"] [43 :if [44 :any "no-axiom reader-symbol?"] [45 :any "no-axiom form-nth"] [46 :const nil]] [47 :const nil]] [48 :let "pv" [49 :loop [["i" [50 :const 1]]] [51 :if [52 :any "no-axiom <"] [53 :let "x" [54 :any "no-axiom form-nth"] [55 :if [56 :any "no-axiom form-vector?"] [57 :var "x"] [58 :if [59 :any "no-axiom form-list?"] [60 :const nil] [61 :recur [62 :any "no-axiom +"]]]]] [63 :const nil]]] [64 :if [65 :any "no-axiom nil?"] [66 :const :false] [67 :if [68 :call "vs.analyzer/num-ret-conv" [69 :var "pv"] [70 :var "fsym"] [71 :var "ns"]] [72 :const :true] [73 :let "c" [74 :any "no-axiom form-count"] [75 :loop [["j" [76 :const 0]]] [77 :if [78 :any "no-axiom <"] [79 :let "p" [80 :any "no-axiom form-nth"] [81 :if [82 :any "no-axiom reader-symbol?"] [83 :if [84 :any "no-axiom ="] [85 :const :false] [86 :if [87 :call "vs.analyzer/num-param-conv" [88 :var "p"] [89 :var "ns"]] [90 :const :true] [91 :recur [92 :any "no-axiom +"]]]] [93 :recur [94 :any "no-axiom +"]]]] [95 :const :false]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/vs-loop
 source src/vs/analyzer.vs
-span sha256:73166ab66388937776030f0f4490a7ff6eca46849ebbe3553c6fb0fee74e7a60 1755
-module fn fn.wasm sha256:90495cdec9810350b1105d2a4126947c9b0a2416dcb48abbd73d71f4d9f4536f 3304 kind=1
+span sha256:06e99e0c09b9758335a87daa6e407b21014c847d891acaf9c78c12a6a6eb795f 1791
+module fn fn.wasm sha256:c0d0cdc14cae0419ef76cd1e3f0122bc1b6373cc714f4be9fc5208b3f3b17419 3804 kind=1
+module meta meta.wasm sha256:215850360af367657890074c1c6fbf0cb9940c80d550c2d965bfe7bb75813263 700 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/simple-bindings"
 leaf fn 2 "vs.analyzer/cvw-loop-form"
@@ -22,17 +23,35 @@ leaf fn 15 "vs.analyzer/lu-loop-form"
 leaf fn 16 "l21"
 leaf fn 17 "vs.analyzer/pass-fire!"
 leaf fn 18 "js-length"
-leaf fn 19 "values-equal"
-leaf fn 20 "vs.analyzer/vs-child-opts"
-leaf fn 21 "vs.analyzer/vs-analyze-stmts"
-leaf fn 22 "vs.analyzer/loop-budget"
-leaf fn 23 "vs.analyzer/sbv-loop-form"
-leaf fn 24 "vs.analyzer/loop-destructure-form"
+leaf fn 19 "vs.core/num-sub"
+leaf fn 20 "vs.core/rt-lng-bits"
+leaf fn 21 "vs.core/num-equals"
+leaf fn 22 "vs.analyzer/vs-child-opts"
+leaf fn 23 "vs.core/num-lt"
+leaf fn 24 "vs.analyzer/vs-analyze-stmts"
+leaf fn 25 "vs.analyzer/loop-budget"
+leaf fn 26 "vs.core/num-bnot"
+leaf fn 27 "vs.analyzer/sbv-loop-form"
+leaf fn 28 "vs.analyzer/loop-destructure-form"
+leaf meta 0 "vs.analyzer/vs-loop"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-loop"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01nsc"
+leaf meta 12 "\x01opts"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-body
 inline vs.analyzer/vs-let-bind!
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil :string] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-loop-node"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-loop" ["form" "scope" "nsc" "opts"] [1 :let "bindings" [2 :any "no-axiom polymorphic-nth"] [3 :let "cv" [4 :if [5 :call "vs.analyzer/simple-bindings" [6 :var "bindings"]] [7 :call "vs.analyzer/cvw-loop-form" [8 :var "form"] [9 :var "scope"] [10 :var "nsc"]] [11 :const nil]] [12 :if [13 :any "no-axiom not"] [14 :call "vs.analyzer/vs-analyze" [15 :var "cv"] [16 :var "scope"] [17 :var "nsc"] [18 :var "opts"]] [19 :if [20 :call "vs.analyzer/simple-bindings" [21 :var "bindings"]] [22 :let "loopscope" [23 :call "vs.analyzer/scope-loop-child" [24 :var "scope"]] [25 :let "acc" [26 :call "vs.analyzer/reader-accum-new"] [27 :let "_" [28 :call "vs.analyzer/vs-let-bind!" [29 :var "bindings"] [30 :var "loopscope"] [31 :var "nsc"] [32 :var "opts"] [33 :var "acc"] [34 :const :other]] [35 :call "vs.analyzer/make-loop-node" [36 :call "vs.analyzer/make-form-vector" [37 :var "acc"]] [38 :let "t" [39 :any "dom deref"] [40 :let "ra" [41 :any "dom deref"] [42 :let "_'1" [43 :any "dom reset!"] [44 :let "_ra" [45 :any "dom reset!"] [46 :let "lf" [47 :call "vs.analyzer/lu-loop-form" [48 :var "form"] [49 :var "nsc"] [50 :var "loopscope"]] [51 :let "b" [52 :call "vs.analyzer/vs-body" [53 :if [54 :any "no-axiom nil?"] [55 :var "form"] [56 :let "_'2" [57 :call "vs.analyzer/pass-fire!" [58 :const :other]] [59 :var "lf"]]] [60 :var "loopscope"] [61 :var "nsc"] [62 :var "opts"] [63 :const 2] [64 :const :true]] [65 :let "_'3" [66 :any "dom reset!"] [67 :let "_'4" [68 :any "dom reset!"] [69 :var "b"]]]]]]]]] [70 :call "vs.analyzer/loop-budget" [71 :var "form"]]]]]] [72 :if [73 :let "and__0" [74 :any "no-axiom form-vector?"] [75 :if [76 :var "and__0"] [77 :let "and__1" [78 :any "no-axiom ="] [79 :if [80 :var "and__1"] [81 :let "and__2" [82 :any "no-axiom reader-symbol?"] [83 :if [84 :var "and__2"] [85 :any "no-axiom ="] [86 :var "and__2"]]] [87 :var "and__1"]]] [88 :var "and__0"]]] [89 :call "vs.analyzer/vs-analyze" [90 :let "sf" [91 :call "vs.analyzer/sbv-loop-form" [92 :var "form"] [93 :var "scope"] [94 :var "nsc"]] [95 :if [96 :any "no-axiom nil?"] [97 :call "vs.analyzer/loop-destructure-form" [98 :var "form"]] [99 :var "sf"]]] [100 :var "scope"] [101 :var "nsc"] [102 :var "opts"]] [103 :const nil]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-loop-node"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

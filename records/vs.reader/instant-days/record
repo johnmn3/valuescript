@@ -2,15 +2,36 @@ vs-record 1
 name vs.reader/instant-days
 source src/vs/reader.vs
 span sha256:994cb30bae40b4b8655fcdc802f3dfa804f8118454ade778a91531e3fe179fe0 498
-module fn fn.wasm sha256:d5c0aca09a7371efdc2b49c6ba61198f32999d9354b4da2e2fd10720cc394060 1372 kind=1
-leaf fn 0 "vs.reader/instant-divide"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-double"
+module fn fn.wasm sha256:53e74113386acc178150df0476301148bf796d8b2032a12cd20431282e5d7f0f 1940 kind=1
+module meta meta.wasm sha256:f9ae6aa15dd2e99307d15b1fe8626d10f9c79a0c5b9437e3de98bd8041e2045e 750 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.reader/instant-divide"
+leaf fn 2 "vs.core/num-mul"
+leaf fn 3 "vs.core/num-sub"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-le"
+leaf fn 6 "vs.core/num-gt"
+leaf fn 7 "vs.core/num-double"
+leaf meta 0 "vs.reader/instant-days"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01instant-days"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01year"
+leaf meta 10 "\x01month"
+leaf meta 11 "\x01day"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24] [[:Arith :add :long t4 t5] [:Arith :add :long t6 t7] [:Arith :add t1 :long t15] [:Arith :add t10 :long t11] [:Arith :add t12 :long t13] [:Arith :add t14 t5 t6] [:Arith :add t8 :long t9] [:Arith :mul :long t16 t10] [:Arith :mul t17 :long t12] [:Arith :sub :long t11 t20] [:Arith :sub :long t17 t19] [:Arith :sub :long t9 t18] [:Arith :sub t0 :long t23] [:Arith :sub t1 :long t24] [:Arith :sub t11 :long t22] [:Arith :sub t13 :long t14] [:Arith :sub t17 :long t21] [:Arith :sub t2 :long t4] [:Arith :sub t7 :long t3] [:Arith :sub t9 :long t17] [:Join t18 t9 :long] [:Join t19 t17 :long] [:Join t20 t11 :long] [:Join t23 t0 t8] [:Join t24 t15 t16]] [:fn [[t0 t1 t2] t3]]]
 typed 0 long,long,long>long fn$t0
 typed 1 double,double,double>double fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/instant-days" ["year" "month" "day"] [1 :let "y" [2 :any "no-axiom +"] [3 :let "era" [4 :call "vs.reader/instant-divide" [5 :var "y"] [6 :const 400]] [7 :let "yoe" [8 :any "no-axiom -"] [9 :let "mp" [10 :if [11 :any "no-axiom >"] [12 :any "no-axiom -"] [13 :any "no-axiom +"]] [14 :let "doy" [15 :any "no-axiom +"] [16 :let "doe" [17 :any "no-axiom +"] [18 :any "no-axiom -"]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,27 +1,43 @@
 vs-record 1
 name vs.analyzer/cljs-reserved-route
 source src/vs/analyzer.vs
-span sha256:b3ecf400a2f271441c965d17d3e897cb463b2e05caddf597cf83e2e2ec809fdb 263
-module fn fn.wasm sha256:542e0c5c9ee2659e5c6abefa46cf03eb76663a5674f7c5eaa327a8172d239d86 3615 kind=1
+span sha256:f76b2d9222f98e3ad9b61791133e2b57785953f7e1fb395d18f60758c4774e7c 276
+module fn fn.wasm sha256:20387ed1467ddf6010f121673369c428287c97c6ce4ebb05df4260209acc12b1 4171 kind=1
+module meta meta.wasm sha256:be437b4afc3bde78f9b647d050b79ac080f4c653f44ef5316e6831ddca8eaf96 692 kind=0
 leaf fn 0 "vs.analyzer/cljs-dialect"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.analyzer-scope/nsc-name"
 leaf fn 4 "vs."
-leaf fn 5 "subs"
-leaf fn 6 "/"
-leaf fn 7 "values-equal"
-leaf fn 8 "greater-than"
-leaf fn 9 "syntax-quote"
-leaf fn 10 "vs.analyzer/reserved-name-message"
-leaf fn 11 "--cljs"
-leaf fn 12 "str"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/byte-subs"
+leaf fn 7 "/"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "vs.core/num-ge"
+leaf fn 10 "vs.core/num-gt"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "syntax-quote"
+leaf fn 13 "vs.analyzer/reserved-name-message"
+leaf fn 14 "--cljs"
+leaf fn 15 "str"
+leaf meta 0 "vs.analyzer/cljs-reserved-route"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cljs-reserved-route"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ns"
+leaf meta 10 "\x01full"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/cljs-lowering?
 inline vs.analyzer/cljs-reserved-in?
 inline vs.analyzer/cljs-slash-at
 type 1 [:all [t0] [] [:fn [[t0 :string] :string]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cljs-reserved-route" ["ns" "full"] [1 :if [2 :let "and__0" [3 :any "no-axiom not"] [4 :if [5 :var "and__0"] [6 :call "vs.analyzer/cljs-lowering?" [7 :var "ns"]] [8 :var "and__0"]]] [9 :let "i" [10 :call "vs.analyzer/cljs-slash-at" [11 :var "full"]] [12 :if [13 :let "and__0'1" [14 :any "no-axiom >"] [15 :if [16 :var "and__0'1"] [17 :call "vs.analyzer/cljs-reserved-in?" [18 :any "no-axiom subs"] [19 :any "no-axiom substring-from"]] [20 :var "and__0'1"]]] [21 :any "str of other than a text and a raw number"] [22 :var "full"]]] [23 :var "full"]]]
-cost none :any 3
 layout value collection
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

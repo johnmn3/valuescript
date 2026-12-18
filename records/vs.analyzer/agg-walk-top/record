@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/agg-walk-top
 source src/vs/analyzer.vs
-span sha256:67d680fc823b4923f46f7215e4c5a3ca999fc0496f87395081f036110f83983f 1836
-module fn fn.wasm sha256:6a447ad2665183862104be3532d80b6f527af552f4a49a4adce80f94be02597c 5231 kind=1
+span sha256:dfc1c83820dad59cd5745782e327a60fa6f064bab81c65fa389b63d516fb7cac 1932
+module fn fn.wasm sha256:5d5de94c4a96dff15ff0d7fd739dfaf0b2a70a4014cdcbbaeb56e6c9ea45a191 6790 kind=1
+module meta meta.wasm sha256:fe6c15f7d758bba0ac769ce9d7af1221c571548c371019a2d265110372f37d12 678 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer/make-vector"
 leaf fn 2 "vs.analyzer/agg-emit-names-ok?"
@@ -19,35 +20,50 @@ leaf fn 12 "vs.analyzer/agg-def-epochs"
 leaf fn 13 "vs.analyzer/agg-mark-epochs"
 leaf fn 14 "vs.analyzer/agg-mark-epoch"
 leaf fn 15 "vs.analyzer/agg-root-count"
-leaf fn 16 "vs.analyzer/accumulator-5"
-leaf fn 17 "vs.macros/agg-walk-form"
-leaf fn 18 "js-nth"
-leaf fn 19 "vs.analyzer/f6-direct-top"
-leaf fn 20 "vs.analyzer/f6-pb-subst"
-leaf fn 21 "vs.analyzer/agg-emitted"
-leaf fn 22 "form-count"
-leaf fn 23 "vs.analyzer/reader-accum-push"
-leaf fn 24 "vs.analyzer/agg-fresh-defs"
-leaf fn 25 "reset!"
-leaf fn 26 "VS_F5_TRACE"
-leaf fn 27 "System/getenv"
-leaf fn 28 "VS_F5_TRACE "
-leaf fn 29 " tier "
-leaf fn 30 "println"
-leaf fn 31 "identity"
-leaf fn 32 "values-equal"
-leaf fn 33 "do"
-leaf fn 34 "vs.analyzer/reader-symbol"
-leaf fn 35 "vs.analyzer/make-list"
-leaf fn 36 "vs.analyzer/f6-s1-top"
+leaf fn 16 "vs.core/num-sub"
+leaf fn 17 "vs.analyzer/accumulator-5"
+leaf fn 18 "vs.macros/agg-walk-form"
+leaf fn 19 "js-nth"
+leaf fn 20 "vs.analyzer/f6-direct-top"
+leaf fn 21 "vs.analyzer/f6-pb-subst"
+leaf fn 22 "vs.analyzer/agg-emitted"
+leaf fn 23 "form-count"
+leaf fn 24 "vs.core/rt-lng-bits"
+leaf fn 25 "vs.core/num-lt"
+leaf fn 26 "vs.analyzer/reader-accum-push"
+leaf fn 27 "vs.analyzer/agg-fresh-defs"
+leaf fn 28 "reset!"
+leaf fn 29 "VS_F5_TRACE"
+leaf fn 30 "System/getenv"
+leaf fn 31 "VS_F5_TRACE "
+leaf fn 32 " tier "
+leaf fn 33 "println"
+leaf fn 34 "identity"
+leaf fn 35 "vs.core/num-equals"
+leaf fn 36 "do"
+leaf fn 37 "vs.analyzer/reader-symbol"
+leaf fn 38 "vs.analyzer/make-list"
+leaf fn 39 "vs.analyzer/f6-s1-top"
+leaf meta 0 "vs.analyzer/agg-walk-top"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01agg-walk-top"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/agg-census-pack
 inline vs.analyzer/agg-join-defs
 inline vs.analyzer/agg-macro-heads
 inline vs.analyzer/agg-trace!
 inline vs.analyzer/f1-locals0
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0]] [:any [:no-summary "vs.macros/f6-identity-wrap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/agg-walk-top" ["form" "ns"] [1 :if [2 :call "vs.analyzer/agg-emit-names-ok?" [3 :call "vs.analyzer/f1-locals0"] [4 :var "ns"]] [5 :let "r" [6 :call "vs.macros/agg-walk-form" [7 :var "form"] [8 :any "dom deref"] [9 :any "str of other than a text and a raw number"] [10 :call "vs.analyzer/agg-macro-heads" [11 :var "form"] [12 :var "ns"]] [13 :call "vs.analyzer/agg-walk-shifts" [14 :var "form"] [15 :var "ns"]] [16 :call "vs.analyzer/agg-census-pack"]] [17 :let "w" [18 :any "no-axiom form-nth"] [19 :let "wd" [20 :call "vs.analyzer/f6-direct-top" [21 :var "form"] [22 :var "w"] [23 :var "ns"]] [24 :let "w2" [25 :call "vs.analyzer/f6-pb-subst" [26 :var "form"] [27 :any "no-axiom form-nth"]] [28 :let "seen0" [29 :if [30 :any "no-axiom nil?"] [31 :call "vs.analyzer/make-vector" [32 :call "vs.analyzer/reader-accum-new"]] [33 :any "dom deref"]] [34 :let "fr" [35 :call "vs.analyzer/agg-fresh-defs" [36 :call "vs.analyzer/agg-join-defs" [37 :call "vs.analyzer/agg-join-defs" [38 :any "no-axiom form-nth"] [39 :any "no-axiom form-nth"]] [40 :any "no-axiom form-nth"]] [41 :var "seen0"] [42 :any "str of other than a text and a raw number"]] [43 :let "fresh" [44 :any "no-axiom form-nth"] [45 :let "_" [46 :any "dom reset!"] [47 :let "_'1" [48 :call "vs.analyzer/agg-trace!" [49 :any "no-axiom form-nth"]] [50 :call "vs.analyzer/f6-s1-top" [51 :var "form"] [52 :var "w2"] [53 :if [54 :any "no-axiom ="] [55 :var "w2"] [56 :call "vs.analyzer/make-list" [57 :call "vs.analyzer/reader-accum-push" [58 :loop [["i" [59 :const 0]] ["a" [60 :call "vs.analyzer/reader-accum-push" [61 :call "vs.analyzer/reader-accum-new"] [62 :call "vs.analyzer/reader-symbol" [63 :const :other]]]]] [64 :if [65 :any "no-axiom <"] [66 :recur [67 :any "no-axiom +"] [68 :call "vs.analyzer/reader-accum-push" [69 :var "a"] [70 :any "no-axiom form-nth"]]] [71 :var "a"]]] [72 :var "w2"]]]] [73 :any "str of other than a text and a raw number"]]]]]]]]]]] [74 :var "form"]]]
-cost none :callee 3
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

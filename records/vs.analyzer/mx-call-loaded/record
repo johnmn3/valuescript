@@ -1,22 +1,38 @@
 vs-record 1
 name vs.analyzer/mx-call-loaded
 source src/vs/analyzer.vs
-span sha256:00e91131a114cdf6f9f44446cfdd570acc8d6da194552387d28602c676e816b9 724
-module fn fn.wasm sha256:09b856b27c4b2b9e1d5f7155bad0ea0f5202929088567c8cd3a9ce98475a077d 1190 kind=1
+span sha256:490b0dc6865e398eaec650746840f0f3ed8b5fe622a6fb2d0a9dbb91c0429096 736
+module fn fn.wasm sha256:173c1b59f7b7de9d91c519c21896142ad22c4cd3111305e21231450c47329a3f 1450 kind=1
+module meta meta.wasm sha256:c9bd1a4dedd9fa5894523ff0ef9d08ef928d6300eda66ddb9515577c431ece8a 695 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/prog-h-misc-form-val"
-leaf fn 2 "js-nth"
-leaf fn 3 "conj"
-leaf fn 4 "vs.core/rt-supersede"
-leaf fn 5 "vs.core/prog--apply--2"
-leaf fn 6 "vs.core/prog-h-pm-user"
-leaf fn 7 "vs.core/prog-h-cpr"
-leaf fn 8 "vs.reader/read-string-all"
-leaf fn 9 "values-equal"
-leaf fn 10 "vs.analyzer/rt-loc-unplace"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer/rt-loc-unplace"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/mx-call-loaded" ["f" "form" "env"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "args" [4 :loop [["i" [5 :const 1]] ["v" [6 :any "vector-items"]]] [7 :if [8 :any "no-axiom <"] [9 :recur [10 :any "no-axiom +"] [11 :any "conj-receiver"]] [12 :var "v"]]] [13 :let "r" [14 :any "no-axiom vs.core/prog--apply--2"] [15 :let "acc" [16 :call "vs.reader/read-string-all" [17 :any "no-axiom vs.core/prog-h-cpr"] [18 :const nil]] [19 :if [20 :any "no-axiom ="] [21 :const nil] [22 :call "vs.analyzer/rt-loc-unplace" [23 :any "no-axiom form-nth"]]]]]]]]
-cost none :any 2
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "conj"
+leaf fn 6 "vs.core/rt-supersede"
+leaf fn 7 "vs.core/prog--apply--2"
+leaf fn 8 "vs.core/prog-h-pm-user"
+leaf fn 9 "vs.core/prog-h-cpr"
+leaf fn 10 "vs.reader/read-string-all"
+leaf fn 11 "vs.core/num-equals"
+leaf fn 12 "vs.analyzer/rt-loc-unplace"
+leaf meta 0 "vs.analyzer/mx-call-loaded"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mx-call-loaded"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01form"
+leaf meta 11 "\x01env"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-fnth"]] [:any [:no-summary "vs.core/rt-fnth"]]] [:any [:no-summary "vs.analyzer/rt-loc-unplace"]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

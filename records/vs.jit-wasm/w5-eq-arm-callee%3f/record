@@ -2,21 +2,34 @@ vs-record 1
 name vs.jit-wasm/w5-eq-arm-callee?
 source src/vs/jit_wasm.vs
 span sha256:2fe0d6b17fec6951dd2df803c6b861aa8832c70de49346a56aebff947f979f1b 190
-module fn fn.wasm sha256:424fdfc5de5051c7020845dd7b9f85aca7f5c26feef31f2d306b6f653662a2e2 980 kind=1
+module fn fn.wasm sha256:87681939eb17052e30696eea4d4eb19c186aa86810a9e78eb0b14eed4ff9d3b0 1286 kind=1
+module meta meta.wasm sha256:0a6f5684c9e9775b8fb7e50a9ee800098e54fb56a5010058d1a355cf4bdb4cfd 675 kind=0
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.jit-wasm/-u5-core-name"
-leaf fn 5 "="
-leaf fn 6 "not="
-leaf fn 7 "vs.jit-wasm/-wcnm"
-leaf fn 8 "strict-equal?"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.jit-wasm/-u5-core-name"
+leaf fn 6 "="
+leaf fn 7 "not="
+leaf fn 8 "vs.jit-wasm/-wcnm"
+leaf fn 9 "strict-equal?"
+leaf meta 0 "vs.jit-wasm/w5-eq-arm-callee?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-eq-arm-callee?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-core-name
 inline vs.jit-wasm/ir-call-argc
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-eq-arm-callee?" ["node"] [1 :let "and__0" [2 :any "no-axiom ="] [3 :if [4 :var "and__0"] [5 :let "nm" [6 :call "vs.jit-wasm/call-core-name" [7 :var "node"]] [8 :let "or__0" [9 :any "no-axiom ="] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :let "or__1" [14 :any "no-axiom ="] [15 :if [16 :var "or__1"] [17 :var "or__1"] [18 :any "no-axiom ="]]]]]] [19 :var "and__0"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,7 +1,13 @@
-+
-<
+clojure.core/merge
+list
 not
-not=
+vs.core/num-add
+vs.core/num-lt
+vs.core/num-not-equals
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.jit-wasm/-vcount
 vs.jit-wasm/-vnth
 vs.jit-wasm/boxbool-fi

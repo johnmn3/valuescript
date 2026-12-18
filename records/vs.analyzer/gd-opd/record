@@ -1,13 +1,27 @@
 vs-record 1
 name vs.analyzer/gd-opd
 source src/vs/analyzer.vs
-span sha256:8306004be9913545666c5f753d6cbf08dc8780ad3c59773d65cb33d899d5fbe9 81
+span sha256:74bff34574f7e2324566a1853e425e9b6f3f75f77d9c5257c403deef1ec8151d 93
 module fn fn.wasm sha256:960f25002605ea1d39ecc0ce8610c3d8f3c4d811b88fbc34fa5cfe22c83f753a 728 kind=1
+module meta meta.wasm sha256:aa38d97ab48a8bf2550f3d01e1d20d4f59e8260c22125ad0bb7202245e943c08 681 kind=0
 leaf fn 0 "vs.analyzer/reader-symbol"
+leaf meta 0 "vs.analyzer/gd-opd"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01gd-opd"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01nm"
+leaf meta 11 "\x01direct?"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/gd-lit?
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any [:no-summary "vs.analyzer/reader-symbol"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/gd-opd" ["x" "nm" "direct?"] [1 :if [2 :var "direct?"] [3 :var "x"] [4 :if [5 :call "vs.analyzer/gd-lit?" [6 :var "x"]] [7 :var "x"] [8 :call "vs.analyzer/reader-symbol" [9 :var "nm"]]]]]
-cost none :callee 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

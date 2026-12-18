@@ -2,15 +2,33 @@ vs-record 1
 name vs.jit-wasm/w5-ah-cand?
 source src/vs/jit_wasm.vs
 span sha256:2d6a76d5bb2b5b6b2041d5637d13cda98cfce88147a2f7d30a826e2db5e2fd9d 132
-module fn fn.wasm sha256:4d7951dda824a036c3cd5bee9e5429057bff9de4d230d1e98685b066bc46a170 737 kind=1
+module fn fn.wasm sha256:014439db4f9a888d939b7534e697836a309c218a8d696433186abe292075ce1f 883 kind=1
+module meta meta.wasm sha256:2370d36eba2e930cb492c5f93fc00a9dacc7237ee0e7876428efc0e3beac13d9 689 kind=0
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-ah-cand-kind?"
 leaf fn 3 "vs.jit-wasm/w5-hold-scalar-node?"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-double"
+leaf meta 0 "vs.jit-wasm/w5-ah-cand?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-ah-cand?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01env"
+leaf meta 11 "\x01i"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
-type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t2 :double :long] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t4]] [:fn [[[:or :nil t0] [:or :nil t1] t2] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-ah-cand?" ["node" "env" "i"] [1 :let "a" [2 :call "vs.jit-wasm/call-arg" [3 :var "node"] [4 :var "i"]] [5 :if [6 :call "vs.jit-wasm/w5-ah-cand-kind?" [7 :var "a"]] [8 :any "no-axiom not"] [9 :const :false]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t4]] [:fn [[[:or :nil t0] [:or :nil t1] t2] :boolean]]]
+typed 0 any,any,long>any fn$t0
+typed 1 any,any,double>any fn$t1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

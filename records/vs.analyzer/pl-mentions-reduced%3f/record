@@ -1,0 +1,34 @@
+vs-record 1
+name vs.analyzer/pl-mentions-reduced?
+source src/vs/analyzer.vs
+span sha256:fb37c04c9b84bba40d3463a6c79e06c698de7a10eede30dcfe560a0589cb0215 389
+module fn fn.wasm sha256:5bf651d469b1a8f77cf5d22e48221261647ac97c984c1a86c615ba31e902fea1 1962 kind=1
+module meta meta.wasm sha256:9f83b731b52527e4f147eb175c06e906b7c604683f5fdc16ecfb4dda258b9c0b 678 kind=0
+leaf fn 0 "reduced"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "clojure.core"
+leaf fn 3 "cljs.core"
+leaf fn 4 "cohost.core"
+leaf fn 5 "form-count"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "js-nth"
+leaf fn 9 "vs.analyzer/pl-mentions-reduced?"
+leaf meta 0 "vs.analyzer/pl-mentions-reduced?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pl-mentions-reduced?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01g"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+inline vs.analyzer/f1-core-ns-name?
+type 1 [:fn [[[:any [:no-summary "form-nth"]]] :boolean]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

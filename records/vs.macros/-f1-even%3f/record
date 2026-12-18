@@ -2,12 +2,29 @@ vs-record 1
 name vs.macros/-f1-even?
 source src/vs/macros.vs
 span sha256:2af70daf6c879ab9240c41ac1ce9b4c03d19d805cbde78955b6354ad08060c94 79
-module fn fn.wasm sha256:3b0df42171d6a7e22769c2ef465eabd20b2a665aca022b660975a9a1eeb4aec5 832 kind=1
-leaf fn 0 "vs.macros/-strict-eq"
+module fn fn.wasm sha256:a3dbbb7666e757d8c25da6cdcef6602c06148b9636ab7c5eba90142b36fd4ba1 1281 kind=1
+module meta meta.wasm sha256:f859907e13235635a6bb9833bfbed6f51c951568b05ab5082ba1e90b75ed0d33 711 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.macros/-strict-eq"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.core/num-sub"
+leaf meta 0 "vs.macros/-f1-even?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-f1-even?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1 t2] [[:Arith :sub [:or :nil t1] :long t2] [:Join t0 t2 [:or :nil t1]]] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-f1-even?" ["n"] [1 :loop [["k" [2 :var "n"]]] [3 :if [4 :any "no-axiom <"] [5 :call "vs.macros/-val-eq" [6 :var "k"] [7 :const 0]] [8 :recur [9 :any "no-axiom -"]]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,20 +2,37 @@ vs-record 1
 name vs.analyzer-scope/sc-bind!
 source src/vs/analyzer_scope.vs
 span sha256:773c00767dd90d5e8f94c73c372c127116c7f52e433db28d5b02665e8d0a195c 243
-module fn fn.wasm sha256:0afdb46590416c961fb34475aa5a960a0129e0ff893349add08e760d4147e5a9 1565 kind=1
+module fn fn.wasm sha256:b0da80c4964e2e951406761fc6f6105c3d21b041c00ac4a7a851bdf96ae0a3ee 1636 kind=1
+module meta meta.wasm sha256:a6733bb04b59dd67b2ef6e3093d22d2c0685dd4d0924a1d68d2813a8130d32f8 711 kind=0
 leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
-leaf fn 1 "sc: not a Scope (no SFRAME)"
-leaf fn 2 "ex-info"
-leaf fn 3 "throw-error"
-leaf fn 4 "vs.analyzer-scope/-SBIND-TK"
-leaf fn 5 "lookup-value"
-leaf fn 6 "vs.analyzer-scope/frame-create"
-leaf fn 7 "vs.analyzer-scope/-map-put"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "sc: not a Scope (no SFRAME)"
+leaf fn 3 "ex-info"
+leaf fn 4 "throw-error"
+leaf fn 5 "vs.analyzer-scope/-SBIND-TK"
+leaf fn 6 "lookup-value"
+leaf fn 7 "vs.analyzer-scope/frame-create"
+leaf fn 8 "vs.analyzer-scope/-map-put"
+leaf fn 9 "vs.core/num-add"
+leaf meta 0 "vs.analyzer-scope/sc-bind!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sc-bind!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01name"
+leaf meta 11 "\x01type"
+leaf meta 12 "\x01rest"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer-scope/-sbind-new
 inline vs.analyzer-scope/-sf
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] [:any [:no-summary "vs.analyzer-scope/frame-slot-int"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/sc-bind!" ["s" "name" "type" "rest"] [1 :let "a" [2 :call "vs.analyzer-scope/-sf" [3 :var "s"]] [4 :let "slot" [5 :call "vs.analyzer-scope/frame-slot-int" [6 :var "a"] [7 :const 1]] [8 :let "_" [9 :call "vs.analyzer-scope/frame-set-slot-offset" [10 :var "a"] [11 :const 4] [12 :call "vs.analyzer-scope/-map-put" [13 :call "vs.analyzer-scope/frame-slot-offset" [14 :var "a"] [15 :const 4]] [16 :var "name"] [17 :call "vs.analyzer-scope/-sbind-new" [18 :var "slot"] [19 :var "type"] [20 :var "rest"] [21 :const nil]] [22 :const 0]]] [23 :let "_'1" [24 :call "vs.analyzer-scope/frame-set-slot-int" [25 :var "a"] [26 :const 1] [27 :any "no-axiom +"]] [28 :var "slot"]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

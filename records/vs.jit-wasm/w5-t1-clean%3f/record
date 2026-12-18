@@ -2,22 +2,39 @@ vs-record 1
 name vs.jit-wasm/w5-t1-clean?
 source src/vs/jit_wasm.vs
 span sha256:530018296b5905e7b627684fc41b3f46d0cf2ecbbd256c4c3ff8036f23f0850d 1118
-module fn fn.wasm sha256:341ad3885c009d66ae83ae7089dc49c419ed4b75e3efe91accb2fc3ef9710c19 2956 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:2dce9258131c67af2782217ec8904ac7489920bbcbcd422b93d3c14e6af09e9a 12713 kind=1
+module meta meta.wasm sha256:f2ad7313555e555e719766dd43b1922781fd0e611c8548fd51d69a80cbaee2fd 674 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "bindings"
 leaf fn 2 "vs.jit-wasm/ir-get"
 leaf fn 3 "vs.jit-wasm/ir-count"
-leaf fn 4 "slot"
-leaf fn 5 "vs.jit-wasm/w7i-node-ref-count"
-leaf fn 6 "vs.jit-wasm/w7i-node-ref"
-leaf fn 7 "vs.jit-wasm/w5-t1-clean?"
-leaf fn 8 "vs.jit-wasm/w7i-seq-ref-count"
-leaf fn 9 "vs.jit-wasm/w7i-seq-ref"
+leaf fn 4 "vs.core/num-bnot"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "slot"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.jit-wasm/w7i-node-ref-count"
+leaf fn 9 "vs.jit-wasm/w7i-node-ref"
+leaf fn 10 "vs.jit-wasm/w5-t1-clean?"
+leaf fn 11 "vs.core/num-ge"
+leaf fn 12 "vs.jit-wasm/w7i-seq-ref-count"
+leaf fn 13 "vs.jit-wasm/w7i-seq-ref"
+leaf meta 0 "vs.jit-wasm/w5-t1-clean?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-t1-clean?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "\x01s"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-bind-slot
 inline vs.jit-wasm/nbinds
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-t1-clean?" ["n" "s"] [1 :let "tk" [2 :call "vs.jit-wasm/ir-type-key" [3 :var "n"]] [4 :if [5 :any "no-axiom ="] [6 :const :true] [7 :if [8 :let "or__0" [9 :any "no-axiom ="] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :let "or__1" [14 :any "no-axiom ="] [15 :if [16 :var "or__1"] [17 :var "or__1"] [18 :any "no-axiom ="]]]]] [19 :const :false] [20 :if [21 :let "and__0" [22 :let "or__0'1" [23 :any "no-axiom ="] [24 :if [25 :var "or__0'1"] [26 :var "or__0'1"] [27 :any "no-axiom ="]]] [28 :if [29 :var "and__0"] [30 :let "nb" [31 :call "vs.jit-wasm/nbinds" [32 :var "n"]] [33 :loop [["i" [34 :const 0]]] [35 :if [36 :any "no-axiom <"] [37 :if [38 :any "no-axiom ="] [39 :const :true] [40 :recur [41 :any "no-axiom inc"]]] [42 :const :false]]]] [43 :var "and__0"]]] [44 :const :false] [45 :let "nn" [46 :call "vs.jit-wasm/w7i-node-ref-count" [47 :var "tk"]] [48 :let "ok" [49 :loop [["i'1" [50 :const 0]]] [51 :if [52 :any "no-axiom >="] [53 :const :true] [54 :let "c" [55 :call "vs.jit-wasm/ir-get" [56 :var "n"] [57 :call "vs.jit-wasm/w7i-node-ref" [58 :var "tk"] [59 :var "i'1"]]] [60 :if [61 :any "no-axiom nil?"] [62 :recur [63 :any "no-axiom inc"]] [64 :if [65 :call "vs.jit-wasm/w5-t1-clean?" [66 :var "c"] [67 :var "s"]] [68 :recur [69 :any "no-axiom inc"]] [70 :const :false]]]]]] [71 :if [72 :var "ok"] [73 :let "sn" [74 :call "vs.jit-wasm/w7i-seq-ref-count" [75 :var "tk"]] [76 :loop [["i'2" [77 :const 0]]] [78 :if [79 :any "no-axiom >="] [80 :const :true] [81 :let "c'1" [82 :call "vs.jit-wasm/ir-get" [83 :var "n"] [84 :call "vs.jit-wasm/w7i-seq-ref" [85 :var "tk"] [86 :var "i'2"]]] [87 :if [88 :any "no-axiom nil?"] [89 :recur [90 :any "no-axiom inc"]] [91 :let "k" [92 :call "vs.jit-wasm/ir-count" [93 :var "c'1"]] [94 :let "h" [95 :loop [["j" [96 :const 0]]] [97 :if [98 :any "no-axiom >="] [99 :const :true] [100 :if [101 :call "vs.jit-wasm/w5-t1-clean?" [102 :call "vs.jit-wasm/ir-nth" [103 :var "c'1"] [104 :var "j"]] [105 :var "s"]] [106 :recur [107 :any "no-axiom inc"]] [108 :const :false]]]] [109 :if [110 :var "h"] [111 :recur [112 :any "no-axiom inc"]] [113 :const :false]]]]]]]]] [114 :const :false]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

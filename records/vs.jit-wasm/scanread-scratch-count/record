@@ -2,15 +2,26 @@ vs-record 1
 name vs.jit-wasm/scanread-scratch-count
 source src/vs/jit_wasm.vs
 span sha256:976431fc7d98fe447a052c89da9397d1d2ddb1886f9ef84e95ee3ad2691fd99a 70
-module fn fn.wasm sha256:13def098c58a7b5fb73f59279fbb167b480d1279539e3c7d47bbd518b24ac510 514 kind=1
+module fn fn.wasm sha256:fcdad8c36aca07824cd65201bb0ac315692617f743858770cb4f51800c40b8c9 488 kind=1
+module meta meta.wasm sha256:dd1ffe7cc7cc4ec2f23acc36013cfc9533da1edda4146ca8c4d335f9b735d3ed 685 kind=0
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w8-walk"
+leaf meta 0 "vs.jit-wasm/scanread-scratch-count"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01scanread-scratch-count"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/body-has-scanread
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :long]]]
-typed 0 any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/scanread-scratch-count" ["node"] [1 :if [2 :call "vs.jit-wasm/body-has-scanread" [3 :var "node"]] [4 :const 9] [5 :const 0]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

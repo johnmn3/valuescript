@@ -2,17 +2,32 @@ vs-record 1
 name vs.jit.runtime-abi/wmulti-max-arity
 source src/vs/jit/runtime_abi.vs
 span sha256:361e4f1eef5ccf2620e1a16ed671458521f6d935416a25d711d4cd1ef4cc4904 192
-module fn fn.wasm sha256:073edfe53c2732c43a6ebae36c682e1c4bd395bde3080f724d8f2880638b50ac 992 kind=1
+module fn fn.wasm sha256:82fc10e6b697e2b3578b437b1727676db5d52b503915c527227f4ff19181baf8 2036 kind=1
+module meta meta.wasm sha256:0ea7ce87f7db1879cf134255c76131fd387f782a6317f368b6c7a83e1d04e7ed 685 kind=0
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
-leaf fn 3 "params"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "params"
+leaf fn 5 "vs.core/num-gt"
+leaf fn 6 "vs.core/num-lt"
+leaf meta 0 "vs.jit.runtime-abi/wmulti-max-arity"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.runtime-abi"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wmulti-max-arity"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01fn"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit.runtime-abi/arity-count
 inline vs.jit.runtime-abi/arity-nth
 inline vs.jit.runtime-abi/param-count
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit-wasm/ir-count"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.runtime-abi/wmulti-max-arity" ["fn"] [1 :let "n" [2 :call "vs.jit.runtime-abi/arity-count" [3 :var "fn"]] [4 :loop [["i" [5 :const 0]] ["m" [6 :const 0]]] [7 :if [8 :any "no-axiom <"] [9 :recur [10 :any "no-axiom inc"] [11 :let "pc" [12 :call "vs.jit.runtime-abi/param-count" [13 :call "vs.jit.runtime-abi/arity-nth" [14 :var "fn"] [15 :var "i"]]] [16 :if [17 :any "no-axiom >"] [18 :var "pc"] [19 :var "m"]]]] [20 :var "m"]]]]]
-cost none :callee 2
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/frame-count"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

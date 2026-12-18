@@ -1,12 +1,26 @@
 vs-record 1
 name vs.core/prog--vs-core--num-subx--3
 source src/vs/core.vs
-span sha256:4a0f11c975166e62ed0cb0505c3e655ba6ae1bce572d3226fb9898246f0977ce 69
+span sha256:618ccc0c22c4bc9aa0c1196c4e4de1cc8bdee0ad1d57aafd1fa3fee9086b58e6 85
 module fn fn.wasm sha256:060f0ecb71283dc061dc76e3e494fe70f154a8da612cde394e3372ae9b1b976a 371 kind=1
+module meta meta.wasm sha256:6b3f34a2a521a0f22ea8968ecd1d7957daf6e1f89e5b8c8782aaea2fcd504b3b 706 kind=0
 leaf fn 0 "vs.core/num-subx"
+leaf meta 0 "vs.core/prog--vs-core--num-subx--3"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--vs-core--num-subx--3"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "\x01c"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/num-subx"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--vs-core--num-subx--3" ["a" "b" "c"] [1 :any "no-axiom vs.core/num-subx"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

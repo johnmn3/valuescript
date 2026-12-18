@@ -1,15 +1,28 @@
 vs-record 1
 name vs.jit-wasm/mb-set-remap
 source src/vs/jit_wasm.vs
-span sha256:6f7f4188b733dc3a20ff1c24fc841f841aa11e789440efbce8ab6861b4de6177 135
-module fn fn.wasm sha256:3c0688c4f4f968a29a5eecc844f5fadf75959e07f86cfa836fbc38bbfa14bcfb 659 kind=1
+span sha256:c63a95e045ac56a88f0e2496a17aac76076d6d53707461ccb7553b3e57211ca3 130
+module fn fn.wasm sha256:27f4d2473c5a08cd9f98a8c62118dea7471d76f18e034726f8ee57ee218c2d73 543 kind=1
+module meta meta.wasm sha256:2e3fde4d352d4d831af1f5cfec1cb790ffc0076b23313a8f9c42d666d25e3679 692 kind=0
 leaf fn 0 "_wbSlab"
-leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-map-put"
-leaf fn 2 "vs.core/rt-lng-bits"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1 :long] :nil]]]
-typed 0 any,any,long>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/mb-set-remap" ["mb" "slot" "idx"] [1 :let "_" [2 :if [3 :any "op interop-prop"] [4 :call "vs.jit.wasm-builder/wasm-buffer-map-put" [5 :var "mb"] [6 :const 39] [7 :var "slot"] [8 :any "no-axiom bit-or"]] [9 :const nil]] [10 :const nil]]]
-cost none :any 3
+leaf fn 1 "vs.core/num-int"
+leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-map-put"
+leaf meta 0 "vs.jit-wasm/mb-set-remap"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mb-set-remap"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01slot"
+leaf meta 11 "\x01idx"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :nil]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

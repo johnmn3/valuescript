@@ -3,11 +3,23 @@ name vs.jit-wasm/uni-arrmap-arr
 source src/vs/jit_wasm.vs
 span sha256:8cafe4df6f2e0953bb3486f92148b18aed878415125216eb92bfd225633dfb21 60
 module fn fn.wasm sha256:c8a076e50cbcd81e0b814872fe4d5627b094796e0355b867427089e58879bc2e 398 kind=1
+module meta meta.wasm sha256:2f0c7a438fa631202dd093cdb617a5ee39860b297956dfa691970fd3dcfecee6 669 kind=0
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
+leaf meta 0 "vs.jit-wasm/uni-arrmap-arr"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01uni-arrmap-arr"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/uni-arrmap-arr" ["node"] [1 :call "vs.jit-wasm/ir-nth" [2 :call "vs.jit-wasm/ir-get" [3 :var "node"] [4 :const :other]] [5 :const 0]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

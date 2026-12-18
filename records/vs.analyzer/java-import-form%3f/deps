@@ -1,4 +1,5 @@
-=
+clojure.core/merge
+list
 nil?
 not
 reader-symbol-name
@@ -6,5 +7,10 @@ reader-symbol-ns
 reader-symbol?
 vs.analyzer-scope/nsc-defs-has?
 vs.analyzer/scope-local
+vs.core/num-equals
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core

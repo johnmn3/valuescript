@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-meta-cce
 source src/vs/core.vs
-span sha256:ec1cce3f46ac893e18fe6304b1a808415fe21ed968d4e82376f9ccdc1510f526 427
+span sha256:f166521c53523d0843e0278f4f198cd854e5c46e6d29d58b5f5cb77c77ba699b 459
 module fn fn.wasm sha256:7d66b07aa08541c8b69c47332bd9ab1a14c0ed0524d9bca495ef55d5f38bcbff 723 kind=1
+module meta meta.wasm sha256:65001e6b5aa79d7cfe3b05ead02d2d39d884bd482e7ce7c91e11a9631f008573 660 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "vs.core/rt-nil"
@@ -13,9 +14,20 @@ leaf fn 6 "class "
 leaf fn 7 "vs.core/prog-h-class-name"
 leaf fn 8 "vs.core/rt-scat"
 leaf fn 9 " cannot be cast to class clojure.lang.IObj"
+leaf meta 0 "vs.core/prog-h-meta-cce"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-meta-cce"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] :none]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-meta-cce" ["x"] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :any "op throw"] [4 :any "op throw"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,31 +1,42 @@
 vs-record 1
 name vs.core/prog--next
 source src/vs/core.vs
-span sha256:b3cbc5349953df30d55cbef7060962c2fb2015e40c4db73b65b5a4da1c6396b6 1433
-module fn fn.wasm sha256:73c5203984761bd4bdb7cbf677d92e2babc38322f497876e8d7201413da318f7 2158 kind=1
+span sha256:6b26f12454197c101c4268df35d7741726f0a1db24b448b8760388a5555e5c87 1617
+module fn fn.wasm sha256:0a540b7bb672cf0465aa8bf034db80f77a24b50c898ecd6998ecd694bb1583c1 2374 kind=1
+module meta meta.wasm sha256:824491806cf9775cafdeebbe54319b10318c607be1ec35a824dc8466f4837d53 651 kind=0
 leaf fn 0 "vs.core/rt-kroot?"
 leaf fn 1 "vs.core/rt-klist?"
 leaf fn 2 "vs.core/rt-seqn"
-leaf fn 3 "vs.core/rt-nil"
-leaf fn 4 "vs.core/rt-seq-from"
-leaf fn 5 "vs.core/rt-lazy?"
-leaf fn 6 "vs.core/rt-kvec?"
-leaf fn 7 "vs.core/prog-h-jview"
-leaf fn 8 "vs.core/rt-nil?"
-leaf fn 9 "vs.core/rt-lzv"
-leaf fn 10 "vs.core/rt-cell?"
-leaf fn 11 "vs.core/rt-cell-rest"
-leaf fn 12 "vs.core/prog--seq"
-leaf fn 13 "vs.core/prog-h-lzchunked?"
-leaf fn 14 "vs.core/prog--next"
-leaf fn 15 "vs.core/rt-seqkind"
-leaf fn 16 "vs.core/num-long"
-leaf fn 17 "vs.core/num-equals"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.core/rt-nil"
+leaf fn 5 "vs.core/rt-seq-from"
+leaf fn 6 "vs.core/rt-lazy?"
+leaf fn 7 "vs.core/rt-kvec?"
+leaf fn 8 "vs.core/prog-h-jview"
+leaf fn 9 "vs.core/rt-nil?"
+leaf fn 10 "vs.core/rt-lzv"
+leaf fn 11 "vs.core/rt-cell?"
+leaf fn 12 "vs.core/rt-cell-rest"
+leaf fn 13 "vs.core/prog--seq"
+leaf fn 14 "vs.core/prog-h-lzchunked?"
+leaf fn 15 "vs.core/prog--next"
+leaf fn 16 "vs.core/rt-seqkind"
+leaf fn 17 "vs.core/num-long"
 leaf fn 18 "vs.core/prog-h-lzitems"
-leaf fn 19 "vs.core/num-lt"
+leaf meta 0 "vs.core/prog--next"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--next"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c0"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/frame-slot-offset"]]] [:any [:no-summary "vs.core/frame-slot-offset"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--next" ["c0"] [1 :if [2 :if [3 :any "no-axiom vs.core/rt-kroot?"] [4 :any "no-axiom vs.core/rt-klist?"] [5 :const :false]] [6 :if [7 :any "no-axiom <"] [8 :any "no-axiom vs.core/rt-nil"] [9 :any "no-axiom vs.core/rt-seq-from"]] [10 :let "c0'1" [11 :if [12 :any "no-axiom vs.core/rt-lazy?"] [13 :var "c0"] [14 :if [15 :any "no-axiom vs.core/rt-kvec?"] [16 :var "c0"] [17 :any "no-axiom vs.core/prog-h-jview"]]] [18 :if [19 :any "no-axiom vs.core/rt-nil?"] [20 :any "no-axiom vs.core/rt-nil"] [21 :let "lz" [22 :any "no-axiom vs.core/rt-lazy?"] [23 :let "c" [24 :if [25 :var "lz"] [26 :any "no-axiom vs.core/rt-lzv"] [27 :var "c0'1"]] [28 :if [29 :if [30 :var "lz"] [31 :any "no-axiom vs.core/rt-nil?"] [32 :const :false]] [33 :any "no-axiom vs.core/rt-nil"] [34 :if [35 :if [36 :var "lz"] [37 :any "no-axiom vs.core/rt-cell?"] [38 :const :false]] [39 :any "no-axiom vs.core/prog--seq"] [40 :if [41 :any "no-axiom vs.core/prog-h-lzchunked?"] [42 :call "vs.core/prog--next" [43 :any "no-axiom vs.core/prog--seq"]] [44 :let "k" [45 :any "no-axiom vs.core/rt-seqkind"] [46 :if [47 :op "=" ["raw" "raw"] [48 :op "long" ["raw"] [49 :var "k"]] [50 :const 0]] [51 :call "vs.core/prog--next" [52 :any "no-axiom vs.core/prog-h-lzitems"]] [53 :let "n" [54 :any "no-axiom vs.core/rt-seqn"] [55 :if [56 :op "<" ["raw" "raw"] [57 :op "long" ["raw"] [58 :var "n"]] [59 :const 2]] [60 :any "no-axiom vs.core/rt-nil"] [61 :any "no-axiom vs.core/rt-seq-from"]]]]]]]]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

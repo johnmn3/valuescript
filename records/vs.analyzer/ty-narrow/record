@@ -2,12 +2,13 @@ vs-record 1
 name vs.analyzer/ty-narrow
 source src/vs/analyzer.vs
 span sha256:d089ba4a52e52c8f705500c26b87d936e106956f117afeb2ed56b31448ab08f2 1198
-module fn fn.wasm sha256:16b0bac05b6321da762c39e2d158e8ce856a65e44b272650c576dd3633038db8 4468 kind=1
+module fn fn.wasm sha256:55be9fd3c1874ebae543a7447e892967b62bc2d519d06eb7caf174b48df98702 5061 kind=1
+module meta meta.wasm sha256:2797591520e0901ff8b38df8c3ae7e63ef532af950f36b0926b8a57d21ef2c77 672 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.analyzer/ty-solve-plain!"
 leaf fn 2 "op"
 leaf fn 3 "local"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "slot"
 leaf fn 6 "\x02:g"
 leaf fn 7 "get"
@@ -26,26 +27,42 @@ leaf fn 19 "vs.analyzer/js-number?"
 leaf fn 20 "vs.analyzer/__vs-anodeViewOf"
 leaf fn 21 "vs.analyzer/ty-var-name"
 leaf fn 22 "args"
-leaf fn 23 "form-count"
-leaf fn 24 "js-nth"
-leaf fn 25 "conj"
-leaf fn 26 "vs.core/rt-supersede"
-leaf fn 27 "string?"
-leaf fn 28 "clojure.core/"
-leaf fn 29 "count"
-leaf fn 30 "subs"
-leaf fn 31 "nth"
-leaf fn 32 "not"
-leaf fn 33 "vs.analyzer/ty-narrow"
-leaf fn 34 "nil?"
-leaf fn 35 "seq"
+leaf fn 23 "vs.core/rt-lng-bits"
+leaf fn 24 "form-count"
+leaf fn 25 "vs.core/num-lt"
+leaf fn 26 "js-nth"
+leaf fn 27 "conj"
+leaf fn 28 "vs.core/rt-supersede"
+leaf fn 29 "string?"
+leaf fn 30 "clojure.core/"
+leaf fn 31 "vs.core/rt-count-raw"
+leaf fn 32 "vs.core/char-count"
+leaf fn 33 "vs.core/rt-text-subs3"
+leaf fn 34 "vs.core/rt-text-subs2"
+leaf fn 35 "nth"
+leaf fn 36 "not"
+leaf fn 37 "vs.analyzer/ty-narrow"
+leaf fn 38 "nil?"
+leaf fn 39 "seq"
+leaf meta 0 "vs.analyzer/ty-narrow"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-narrow"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01cx"
+leaf meta 10 "\x01test"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-bare
 inline vs.analyzer/ty-kids
 inline vs.analyzer/ty-node
 inline vs.analyzer/ty-slot!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30] [[:Assoc t0 [:key :g] t4 t13] [:Assoc t0 [:key :g] t8 t12] [:Assoc t10 [:any [:interop "slot"]] [:any [:no-instance :Seqable "[:tuple]"]] t10] [:Assoc t11 [:any [:interop "slot"]] [:any [:no-instance :Seqable "[:tuple]"]] t11] [:Assoc t2 [:any [:interop "slot"]] [:any :ambiguous] t2] [:Assoc t3 [:any [:interop "slot"]] [:any :ambiguous] t4] [:Assoc t3 [:any [:interop "slot"]] [:any [:no-instance :Seqable "[:tuple]"]] t8] [:Assoc t5 [:any [:interop "slot"]] [:any :ambiguous] t5] [:Assoc t6 [:any [:interop "slot"]] [:any :ambiguous] t6] [:Assoc t7 [:any [:interop "slot"]] [:any [:no-instance :Seqable "[:tuple]"]] t7] [:Assoc t9 [:any [:interop "slot"]] [:any [:no-instance :Seqable "[:tuple]"]] t9] [:Get t0 [:key :g] t3] [:Get t0 [:key :slots] [:or :nil [:atom t10]]] [:Get t0 [:key :slots] [:or :nil [:atom t11]]] [:Get t0 [:key :slots] [:or :nil [:atom t2]]] [:Get t0 [:key :slots] [:or :nil [:atom t5]]] [:Get t0 [:key :slots] [:or :nil [:atom t6]]] [:Get t0 [:key :slots] [:or :nil [:atom t7]]] [:Get t0 [:key :slots] [:or :nil [:atom t9]]] [:Get t3 [:any [:interop "slot"]] :nil] [:Join [:tuple t0 t0] [:tuple t12 t13] t21] [:Join [:tuple t0 t0] t29 t23] [:Join [:tuple t12 t0] [:tuple t0 t0] t27] [:Join [:tuple t12 t13] t27 t28] [:Join [:tuple t13 t12] t28 t29] [:Join [:tuple t30 t30] t24 t25] [:Join t10 :nil t18] [:Join t11 :nil t20] [:Join t2 :nil t15] [:Join t21 t22 t1] [:Join t23 [:tuple t0 t0] t24] [:Join t25 [:tuple t0 t0] t26] [:Join t26 [:tuple t0 t0] t22] [:Join t5 :nil t16] [:Join t6 :nil t19] [:Join t7 :nil t14] [:Join t9 :nil t17] [:Seqable t1 t30]] [:fn [[t0 [:any [:no-summary "vs.analyzer/__vs-anodeViewOf"]]] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-narrow" ["cx" "test"] [1 :let "_" [2 :call "vs.analyzer/ty-solve-plain!"] [3 :let "op" [4 :any "op interop-prop"] [5 :if [6 :any "no-axiom ="] [7 :let "s" [8 :any "op interop-prop"] [9 :let "t" [10 :any "dom get"] [11 :if [12 :any "no-axiom nil?"] [13 :op "vector" ["any" "any"] [14 :var "cx"] [15 :var "cx"]] [16 :any "vector-items"]]]] [17 :if [18 :any "no-axiom ="] [19 :let "hn" [20 :call "vs.analyzer/ty-var-name" [21 :call "vs.analyzer/ty-node" [22 :any "op interop-prop"]]] [23 :let "args" [24 :call "vs.analyzer/ty-kids" [25 :any "op interop-prop"]] [26 :let "b" [27 :if [28 :any "no-axiom nil?"] [29 :const nil] [30 :call "vs.analyzer/ty-bare" [31 :var "hn"]]] [32 :if [33 :if [34 :any "no-axiom some?"] [35 :any "no-axiom ="] [36 :const :false]] [37 :let "a" [38 :any "dom nth"] [39 :if [40 :any "no-axiom ="] [41 :let "r" [42 :call "vs.analyzer/ty-narrow" [43 :var "cx"] [44 :var "a"]] [45 :any "vector-items"]] [46 :if [47 :any "no-axiom ="] [48 :let "s'1" [49 :any "op interop-prop"] [50 :let "t'1" [51 :any "dom get"] [52 :if [53 :any "no-axiom nil?"] [54 :op "vector" ["any" "any"] [55 :var "cx"] [56 :var "cx"]] [57 :if [58 :any "no-axiom ="] [59 :any "vector-items"] [60 :if [61 :any "no-axiom ="] [62 :any "vector-items"] [63 :if [64 :any "no-axiom ="] [65 :any "vector-items"] [66 :op "vector" ["any" "any"] [67 :var "cx"] [68 :var "cx"]]]]]]]] [69 :op "vector" ["any" "any"] [70 :var "cx"] [71 :var "cx"]]]]] [72 :op "vector" ["any" "any"] [73 :var "cx"] [74 :var "cx"]]]]]] [75 :op "vector" ["any" "any"] [76 :var "cx"] [77 :var "cx"]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

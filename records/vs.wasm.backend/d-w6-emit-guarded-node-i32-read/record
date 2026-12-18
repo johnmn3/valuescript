@@ -2,32 +2,46 @@ vs-record 1
 name vs.wasm.backend/d-w6-emit-guarded-node-i32-read
 source src/vs/wasm/backend.vs
 span sha256:08e47b4767cd248d83e39e324b5dfa15f3e11af993716187ae51912298443107 557
-module fn fn.wasm sha256:50793581d2d9f2e6bee7c71981bafb5979f46001f447be290b18d859d2fefffd 1696 kind=1
+module fn fn.wasm sha256:a5c8d1026e697fbd95eb5d549e753a53485a0614ed815196805fefba6ecbe081 1805 kind=1
+module meta meta.wasm sha256:da3dc43775bfb995e28eed28c03bc132ef46c321ae5e88e7f6a34716a2c80210 1026 kind=0
 leaf fn 0 "vs.wasm.backend/d-host-operand-c"
-leaf fn 1 "\x01wasm\x00if"
-leaf fn 2 "\x02:-"
-leaf fn 3 "\x02:i32"
-leaf fn 4 "\x01wasm\x00="
-leaf fn 5 "values-equal"
-leaf fn 6 "\x01wasm\x00i32-load"
-leaf fn 7 "vs.compiler-utils/dsl-list2"
-leaf fn 8 "\x02:offset"
-leaf fn 9 "vs.compiler-utils/dsl-list4"
-leaf fn 10 "vs.compiler-utils/dsl-list3"
-leaf fn 11 "vs.compiler-utils/dsl-list6"
-leaf fn 12 "\x01wasm\x00>=u"
-leaf fn 13 "\x01wasm\x00*"
-leaf fn 14 "\x01wasm\x00memory-size"
-leaf fn 15 "vs.compiler-utils/dsl-list1"
-leaf fn 16 "greater-or-equal"
-leaf fn 17 "less-than"
-leaf fn 18 "\x01wasm\x00bit-xor"
+leaf fn 1 "\x01wasm\x00i32-load"
+leaf fn 2 "vs.core/rt-flist2"
+leaf fn 3 "\x02:offset"
+leaf fn 4 "vs.core/rt-flist4"
+leaf fn 5 "\x01wasm\x00="
+leaf fn 6 "vs.core/rt-flist3"
+leaf fn 7 "\x01wasm\x00if"
+leaf fn 8 "\x02:-"
+leaf fn 9 "\x02:i32"
+leaf fn 10 "vs.core/rt-flist6"
+leaf fn 11 "vs.wasm.backend/slab-guard-form"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/num-equals"
+leaf meta 0 "vs.wasm.backend/d-w6-emit-guarded-node-i32-read"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-w6-emit-guarded-node-i32-read"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w6-emit-guarded-node-i32-read: word `field` of a flat node operand \xe2\x80\x94 a handle reads 0, an INT32 box is unboxed to\x0a   the node offset in its payload @+16 first, a raw flat offset is read directly -> its form (an i32)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01operand"
+leaf meta 13 "\x01env"
+leaf meta 14 "\x01field"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list6
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/ld32
-inline vs.wasm.backend/slab-guard-form
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :long] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-w6-emit-guarded-node-i32-read" ["cx" "operand" "env" "field"] [1 :let "off" [2 :call "vs.wasm.backend/d-host-operand" [3 :var "cx"] [4 :var "operand"] [5 :var "env"]] [6 :call "vs.wasm.backend/slab-guard-form" [7 :var "off"] [8 :const 0] [9 :call "vs.compiler-utils/dsl-list6" [10 :any "op quote"] [11 :const :kw] [12 :const :kw] [13 :call "vs.compiler-utils/dsl-list3" [14 :any "op quote"] [15 :call "vs.wasm.backend/ld32" [16 :var "off"] [17 :const 0]] [18 :const -791621423]] [19 :call "vs.wasm.backend/ld32" [20 :call "vs.wasm.backend/ld32" [21 :var "off"] [22 :const 16]] [23 :var "field"]] [24 :call "vs.wasm.backend/ld32" [25 :var "off"] [26 :var "field"]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] :long] [:any [:no-summary "vs.core/rt-flist6"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

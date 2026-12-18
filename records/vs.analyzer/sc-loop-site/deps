@@ -1,11 +1,8 @@
-+
-<
-=
->
-bit-and
+clojure.core/merge
 form-count
 form-nth
 form-vector?
+list
 nil?
 reader-symbol-name
 reader-symbol-ns
@@ -22,6 +19,7 @@ vs.analyzer/sc-kids-ok?
 vs.analyzer/sc-post-ok?
 vs.analyzer/sc-pre-ok?
 vs.analyzer/sc-rw-onto
+vs.analyzer/shape-off?
 vs.analyzer/zh-core?
 vs.analyzer/zh-half
 vs.analyzer/zh-l
@@ -33,5 +31,14 @@ vs.analyzer/zh-sp-seq
 vs.analyzer/zh-sp-u
 vs.analyzer/zh-sp-vsq
 vs.analyzer/zh-sym
+vs.core/num-add
+vs.core/num-band
+vs.core/num-equals
+vs.core/num-gt
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/add-binding-locals
 vs.macros/defn-core

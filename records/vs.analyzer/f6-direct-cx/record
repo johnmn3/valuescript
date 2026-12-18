@@ -1,14 +1,27 @@
 vs-record 1
 name vs.analyzer/f6-direct-cx
 source src/vs/analyzer.vs
-span sha256:df3324d2e388a3da69c7111c0c507513d89e5996a4bc65e263c66a51952ffb31 148
+span sha256:8734d9496be8bc1c3204e18b2a13632bf2ee351d0ee094a7d706d18d2232c406 160
 module fn fn.wasm sha256:b771a6936cb5896ed98c912d2077ac9170fe2295b805f6b733711b43b105286b 570 kind=1
+module meta meta.wasm sha256:f42a616d7045447cc04e4e6662cf75141815b94cda593fd14345082ac9b70d2e 679 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/accumulator-6"
 leaf fn 2 "vs.analyzer/make-vector"
+leaf meta 0 "vs.analyzer/f6-direct-cx"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-direct-cx"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bound"
+leaf meta 10 "\x01cx"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-direct-cx" ["bound" "cx"] [1 :call "vs.analyzer/make-vector" [2 :call "vs.analyzer/accumulator-6" [3 :var "bound"] [4 :any "no-axiom form-nth"] [5 :any "no-axiom form-nth"] [6 :any "no-axiom form-nth"] [7 :any "no-axiom form-nth"] [8 :any "no-axiom form-nth"]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

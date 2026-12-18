@@ -2,22 +2,37 @@ vs-record 1
 name vs.jit.wasm-builder/elem-section
 source src/vs/jit/wasm_builder.vs
 span sha256:e50a7d58db3cf1497ec2065d97cf31ec6112be32d1b23714632616df378e9f94 754
-module fn fn.wasm sha256:12c2f6c2dc481c03132f74831c6629125117a7e325fdab015f77b302f552ec04 1863 kind=1
-leaf fn 0 "count"
-leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 2 "vs.core/rt-drop-own"
-leaf fn 3 "greater-than"
+module fn fn.wasm sha256:d0e10e46964f44b9854ccb3a6682dcb452da9005c9ffa776180cb361cf7f53b2 2542 kind=1
+module meta meta.wasm sha256:49ffe9fa7580c0893648ed26caa97f754574fd708ed5e3cec9083a8ab8fc3c92 713 kind=0
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 3 "vs.core/rt-drop-own"
 leaf fn 4 "\x02:overflow"
-leaf fn 5 "values-equal"
+leaf fn 5 "vs.core/rt-lng-bits"
 leaf fn 6 "nth"
-leaf fn 7 "\x02:ok"
-leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-bnot"
+leaf fn 8 "\x02:ok"
+leaf fn 9 "vs.core/num-gt"
+leaf meta 0 "vs.jit.wasm-builder/elem-section"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-builder"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01elem-section"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01base"
+leaf meta 11 "\x01funcidxs"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit.wasm-builder/wasm-buffer-byte
 inline vs.jit.wasm-builder/wasm-buffer-uleb
-type 1 [:all [t0 t1 t2] [[:Counted t1] [:Join t2 :long :long] [:Seqable t1 t2]] [:fn [[t0 :long t1] :keyword]]]
+type 1 [:all [t0 t1] [[:Counted t1] [:Seqable t1 :long]] [:fn [[t0 :long t1] :keyword]]]
 typed 0 any,long,any>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-builder/elem-section" ["mb" "base" "funcidxs"] [1 :let "n" [2 :any "no-axiom count"] [3 :let "sz" [4 :any "no-axiom +"] [5 :let "_" [6 :call "vs.jit.wasm-builder/wasm-buffer-byte" [7 :var "mb"] [8 :const 9]] [9 :if [10 :let "or__0" [11 :any "no-axiom >"] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :any "no-axiom >"]]] [16 :const :kw] [17 :let "_'1" [18 :call "vs.jit.wasm-builder/wasm-buffer-byte" [19 :var "mb"] [20 :var "sz"]] [21 :let "_'2" [22 :call "vs.jit.wasm-builder/wasm-buffer-byte" [23 :var "mb"] [24 :const 1]] [25 :let "_'3" [26 :call "vs.jit.wasm-builder/wasm-buffer-byte" [27 :var "mb"] [28 :const 0]] [29 :let "_'4" [30 :call "vs.jit.wasm-builder/wasm-buffer-byte" [31 :var "mb"] [32 :const 65]] [33 :let "_'5" [34 :call "vs.jit.wasm-builder/wasm-buffer-byte" [35 :var "mb"] [36 :var "base"]] [37 :let "_'6" [38 :call "vs.jit.wasm-builder/wasm-buffer-byte" [39 :var "mb"] [40 :const 11]] [41 :let "_'7" [42 :call "vs.jit.wasm-builder/wasm-buffer-uleb" [43 :var "mb"] [44 :var "n"]] [45 :let "_'8" [46 :loop [["i" [47 :const 0]]] [48 :if [49 :any "no-axiom <"] [50 :let "_'9" [51 :call "vs.jit.wasm-builder/wasm-buffer-uleb" [52 :var "mb"] [53 :any "dom nth"]] [54 :recur [55 :any "no-axiom inc"]]] [56 :const nil]]] [57 :const :kw]]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,7 +2,8 @@ vs-record 1
 name vs.jit-wasm/w5-emit-mmap-addr
 source src/vs/jit_wasm.vs
 span sha256:add5a4162d221837b30b62b3863574a4f626c2e2a8884197ba8f475d76fdade8 394
-module fn fn.wasm sha256:be287ac793903590eb83359502eb0eb1d8f9632be39af12217bd7a5b7ab679e7 668 kind=1
+module fn fn.wasm sha256:ed723b75bf222c230f999b9822355542bf89c29d5a16f2bbb86de074d78c1d19 752 kind=1
+module meta meta.wasm sha256:661f3f78f3cfe39e8a434b04feec8b2373e8c2b7dc02210221e622fc0330b3c0 685 kind=0
 leaf fn 0 "vs.jit.wasm-builder/local-get"
 leaf fn 1 "vs.jit.wasm-builder/i32-const-int"
 leaf fn 2 "vs.jit.wasm-builder/i32-lt-u"
@@ -10,9 +11,23 @@ leaf fn 3 "vs.jit.wasm-builder/if-result-i32"
 leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-else"
 leaf fn 5 "vs.jit.wasm-builder/i32-load"
 leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-end"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-end"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-emit-mmap-addr" ["mb" "t"] [1 :let "_" [2 :call "vs.jit.wasm-builder/local-get" [3 :var "mb"] [4 :var "t"]] [5 :let "_'1" [6 :call "vs.jit.wasm-builder/i32-const-int" [7 :var "mb"] [8 :const 65536]] [9 :let "_'2" [10 :call "vs.jit.wasm-builder/i32-lt-u" [11 :var "mb"]] [12 :let "_'3" [13 :call "vs.jit.wasm-builder/if-result-i32" [14 :var "mb"]] [15 :let "_'4" [16 :call "vs.jit.wasm-builder/local-get" [17 :var "mb"] [18 :var "t"]] [19 :let "_'5" [20 :call "vs.jit.wasm-builder/wasm-buffer-else" [21 :var "mb"]] [22 :let "_'6" [23 :call "vs.jit.wasm-builder/local-get" [24 :var "mb"] [25 :var "t"]] [26 :let "_'7" [27 :call "vs.jit.wasm-builder/i32-load" [28 :var "mb"] [29 :const 2] [30 :const 16]] [31 :call "vs.jit.wasm-builder/wasm-buffer-end" [32 :var "mb"]]]]]]]]]]]
-cost none :callee 2
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf meta 0 "vs.jit-wasm/w5-emit-mmap-addr"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-emit-mmap-addr"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01t"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0 :long] :keyword]]]
+typed 0 any,long>any fn$t0
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

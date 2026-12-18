@@ -2,9 +2,10 @@ vs-record 1
 name vs.analyzer/eo-oc-cand?
 source src/vs/analyzer.vs
 span sha256:a23aa34e474c1ab06be7a69ae9fa6a65bd878b1e56ff6cc244c9ecabca5f50bd 314
-module fn fn.wasm sha256:d62f64574f02bfd827b1460816f79b0a8a873696f7456d7dec248542dab5d921 2046 kind=1
+module fn fn.wasm sha256:c0faa6a9bc328db792b71df930974a0ff48c92a93dc5da3cdc0116d04ba78262 2068 kind=1
+module meta meta.wasm sha256:86ccd58b02432ac56d2aa772fe800689d882e8b147567c6d9682d7b52696e257 673 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
 leaf fn 3 "clojure.core"
 leaf fn 4 "volatile!"
@@ -12,12 +13,24 @@ leaf fn 5 "vs.analyzer/form-set?"
 leaf fn 6 "vs.analyzer/reader-accum-new"
 leaf fn 7 "vs.analyzer/make-vector"
 leaf fn 8 "vs.analyzer/zh-fresh-call?"
+leaf meta 0 "vs.analyzer/eo-oc-cand?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-oc-cand?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-core-hn
 inline vs.analyzer/f1-locals0
 inline vs.analyzer/zh-empty-lit?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-oc-cand?" ["v" "ns"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :any "no-axiom ="] [5 :const :false]] [6 :if [7 :any "no-axiom ="] [8 :let "x" [9 :any "no-axiom form-nth"] [10 :if [11 :call "vs.analyzer/zh-empty-lit?" [12 :var "x"]] [13 :const :true] [14 :call "vs.analyzer/zh-fresh-call?" [15 :var "x"] [16 :call "vs.analyzer/f1-locals0"] [17 :var "ns"]]]] [18 :const :false]] [19 :const :false]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

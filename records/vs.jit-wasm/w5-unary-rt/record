@@ -2,18 +2,31 @@ vs-record 1
 name vs.jit-wasm/w5-unary-rt
 source src/vs/jit_wasm.vs
 span sha256:5ea450dd8f7e9b022833f67eeda9c548f49a004bd6d2de7e01dc401b481eb6e5 71
-module fn fn.wasm sha256:fc50c6c6a78ad296d9abc3272eae1171a4b5fa8322020209688cb53f1d2ed89e 939 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:656f0cb6a327183a271c3a46206fd5d80e7c223753128b27ffdc150aee695437 1214 kind=1
+module meta meta.wasm sha256:4a7cdc4d2bbe6886fd5cf011cdcd46164bde71a7172392b6a7a62c86c55396c0 675 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "kind"
 leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "value"
-leaf fn 4 "greater-or-equal"
-leaf fn 5 "less-or-equal"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "value"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "vs.core/num-le"
+leaf meta 0 "vs.jit-wasm/w5-unary-rt"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-unary-rt"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a0"
+leaf meta 10 "\x01env"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-fold-safe-int-lit?
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] :long]]]
-typed 0 any,any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-unary-rt" ["a0" "env"] [1 :if [2 :call "vs.jit-wasm/w5-fold-safe-int-lit?" [3 :var "a0"]] [4 :const 127] [5 :const 124]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

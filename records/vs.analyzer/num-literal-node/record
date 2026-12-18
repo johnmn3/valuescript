@@ -1,24 +1,36 @@
 vs-record 1
 name vs.analyzer/num-literal-node
 source src/vs/analyzer.vs
-span sha256:167e220ed8a9b220555aecf48f836ada89a05085d67986e278af30f77c64b399 705
-module fn fn.wasm sha256:e1e425c43bca330c9cc276a97addcb49dfb62a74b9d124c4e169c297c9ba4dd3 1524 kind=1
-leaf fn 0 "vs.analyzer/text-chars-ns?"
-leaf fn 1 "vs.analyzer/cljs-lowering?"
-leaf fn 2 "vs.core/rt-litkind"
-leaf fn 3 "values-equal"
+span sha256:bf52d9e4673685e3e30c4e1ead498bb9d95b7ce00696d0e91a58ac43f6e67d42 709
+module fn fn.wasm sha256:943b0f762b4132578c3eeaeb81b2043e953533e55f8b4d40fd24ea2a4ee679ab 2108 kind=1
+module meta meta.wasm sha256:e5dba2e59c2ad7c1fa29887f1f0bc1799f8c65f3bfaeb82bb1cb253829c207be 686 kind=0
+leaf fn 0 "vs.analyzer/cljs-lowering?"
+leaf fn 1 "vs.core/rt-litkind"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "vs.core/rt-bigf-bign"
 leaf fn 5 "vs.core/rt-dbl-bits"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.analyzer/__vs-internId"
-leaf fn 8 "vs.analyzer/reader-accum-new"
-leaf fn 9 "vs.core/rt-litbits-hi"
-leaf fn 10 "vs.analyzer/reader-accum-push"
-leaf fn 11 "vs.core/rt-litbits-lo"
-leaf fn 12 "vs.analyzer/form-vec"
+leaf fn 6 "vs.analyzer/__vs-internId"
+leaf fn 7 "vs.analyzer/reader-accum-new"
+leaf fn 8 "vs.core/rt-litbits-hi"
+leaf fn 9 "vs.analyzer/reader-accum-push"
+leaf fn 10 "vs.core/rt-litbits-lo"
+leaf fn 11 "vs.analyzer/form-vec"
+leaf meta 0 "vs.analyzer/num-literal-node"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01num-literal-node"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-literal-node"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/num-literal-node" ["form" "ns"] [1 :let "k" [2 :if [3 :let "and__0" [4 :call "vs.analyzer/text-chars-ns?" [5 :var "ns"]] [6 :if [7 :var "and__0"] [8 :any "no-axiom not"] [9 :var "and__0"]]] [10 :any "no-axiom vs.core/rt-litkind"] [11 :const 0]] [12 :if [13 :any "no-axiom ="] [14 :call "vs.analyzer/make-literal-node" [15 :var "form"]] [16 :if [17 :any "no-axiom ="] [18 :call "vs.analyzer/make-literal-node" [19 :any "no-axiom vs.core/rt-bigf-bign"]] [20 :let "f" [21 :if [22 :any "no-axiom ="] [23 :const :other] [24 :const :other]] [25 :call "vs.analyzer/make-call-node" [26 :call "vs.analyzer/make-var-node" [27 :call "vs.analyzer/__vs-internId" [28 :var "f"]] [29 :var "f"]] [30 :call "vs.analyzer/form-vec" [31 :call "vs.analyzer/reader-accum-push" [32 :call "vs.analyzer/reader-accum-push" [33 :call "vs.analyzer/reader-accum-new"] [34 :call "vs.analyzer/make-literal-node" [35 :any "no-axiom vs.core/rt-litbits-hi"]]] [36 :call "vs.analyzer/make-literal-node" [37 :any "no-axiom vs.core/rt-litbits-lo"]]]]]]]]]]
-cost none :callee 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,6 +1,12 @@
+clojure.core/merge
+list
 vs.core/prog--conj!--2
 vs.core/prog--persistent!--1
 vs.core/prog--with-meta--2
+vs.core/prog-h-def-meta!
 vs.core/rt-afn
+vs.core/rt-kvmap-own
 vs.core/rt-nil?
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

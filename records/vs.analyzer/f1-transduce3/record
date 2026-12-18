@@ -1,10 +1,11 @@
 vs-record 1
 name vs.analyzer/f1-transduce3
 source src/vs/analyzer.vs
-span sha256:04f381b43f340ab60c924b055eed30e0eaf237e90e2435843473404aba9dcd72 1110
-module fn fn.wasm sha256:9dfe58663c8e8cca87fb9c7543627cfb3acf5112252d019658a633d37c6befab 2305 kind=1
+span sha256:a268ebc5aa8174a3dc66c2363f42d5b6626e6b8165f151bf5bc305ce61bfc79d 1182
+module fn fn.wasm sha256:028cf5bbc1e05a6409a07383d954f1f6b798fb023a87534527c90392cc4ab9e1 2327 kind=1
+module meta meta.wasm sha256:098df9500b058fbf4d823825a4e3985444cf57568b2f2f887ae04e2cfa7bd3e6 694 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
 leaf fn 3 "transduce"
 leaf fn 4 "vs.analyzer/f1-core-head?"
@@ -21,10 +22,23 @@ leaf fn 14 "vs.analyzer/make-vector"
 leaf fn 15 "vs.analyzer/accumulator-3"
 leaf fn 16 "vs.analyzer/f1-emit-names-culprit"
 leaf fn 17 "vs.analyzer/f1-site"
+leaf meta 0 "vs.analyzer/f1-transduce3"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f1-transduce3"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01locals"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-emit-names-ok?
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f1-transduce3" ["f" "locals" "ns"] [1 :if [2 :if [3 :any "no-axiom ="] [4 :call "vs.analyzer/f1-core-head?" [5 :any "no-axiom form-nth"] [6 :const :other] [7 :var "locals"] [8 :var "ns"]] [9 :const :false]] [10 :let "F" [11 :any "no-axiom form-nth"] [12 :let "sym?" [13 :any "no-axiom reader-symbol?"] [14 :let "fb" [15 :if [16 :var "sym?"] [17 :var "F"] [18 :call "vs.analyzer/reader-symbol" [19 :const :other]]] [20 :let "ident" [21 :if [22 :var "sym?"] [23 :if [24 :call "vs.analyzer/f1-core-head?" [25 :var "F"] [26 :const :other] [27 :var "locals"] [28 :var "ns"]] [29 :const 0] [30 :if [31 :call "vs.analyzer/f1-core-head?" [32 :var "F"] [33 :const :other] [34 :var "locals"] [35 :var "ns"]] [36 :const 1] [37 :const nil]]] [38 :const nil]] [39 :let "inner" [40 :call "vs.analyzer/make-list" [41 :call "vs.analyzer/accumulator-5" [42 :any "no-axiom form-nth"] [43 :any "no-axiom form-nth"] [44 :var "fb"] [45 :if [46 :any "no-axiom nil?"] [47 :call "vs.analyzer/make-list" [48 :call "vs.analyzer/accumulator-1" [49 :var "fb"]]] [50 :var "ident"]] [51 :any "no-axiom form-nth"]]] [52 :let "g" [53 :if [54 :var "sym?"] [55 :var "inner"] [56 :call "vs.analyzer/make-list" [57 :call "vs.analyzer/accumulator-3" [58 :call "vs.analyzer/reader-symbol" [59 :const :other]] [60 :call "vs.analyzer/make-vector" [61 :call "vs.analyzer/accumulator-2" [62 :var "fb"] [63 :var "F"]]] [64 :var "inner"]]]] [65 :if [66 :if [67 :call "vs.analyzer/f1-emit-names-ok?" [68 :var "locals"] [69 :var "ns"]] [70 :any "no-axiom not"] [71 :const :false]] [72 :var "g"] [73 :const nil]]]]]]]] [74 :const nil]]]
-cost none :any 3
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

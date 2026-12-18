@@ -1,24 +1,37 @@
 vs-record 1
 name vs.analyzer/defmulti-meta-form
 source src/vs/analyzer.vs
-span sha256:58cc00316a2e3914bb6b695860fb0a939b86cd89e8dc552aba47d5d54fb5da9d 577
-module fn fn.wasm sha256:333bd9fe13129225cba1a6ddbba5d5704c21b8af7ec4708c6050459ad5aab0d0 1935 kind=1
+span sha256:9c12f2d8985c43283f469484b106bb633659c2981f4d34649bf94d7c002303b1 637
+module fn fn.wasm sha256:4269a7241cf543273c958721f1ac705d51647c8a32985cf3cedbcc0b4495781f 2472 kind=1
+module meta meta.wasm sha256:1340af46428b4c2f15bee8aea9d7d38d1cc0e217921e0beb716e625fa400131e 677 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "greater-than"
-leaf fn 3 "vs.analyzer/reader-accum-new"
-leaf fn 4 "merge"
-leaf fn 5 "clojure.core"
-leaf fn 6 "vs.reader-host/sym"
-leaf fn 7 "vs.analyzer/reader-accum-push"
-leaf fn 8 "doc"
-leaf fn 9 "vs.analyzer/accumulator-2"
-leaf fn 10 "vs.analyzer/reader-map"
-leaf fn 11 "vs.analyzer/make-list"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.analyzer/reader-accum-new"
+leaf fn 5 "merge"
+leaf fn 6 "clojure.core"
+leaf fn 7 "vs.reader-host/sym"
+leaf fn 8 "vs.analyzer/reader-accum-push"
+leaf fn 9 "doc"
+leaf fn 10 "vs.analyzer/accumulator-2"
+leaf fn 11 "vs.analyzer/reader-map"
+leaf fn 12 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/defmulti-meta-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01defmulti-meta-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/kw-map-form
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/defmulti-meta-form" ["form"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "d0" [4 :if [5 :any "no-axiom >"] [6 :any "no-axiom form-nth"] [7 :const nil]] [8 :let "doc" [9 :if [10 :let "and__0" [11 :any "no-axiom js-string?"] [12 :if [13 :var "and__0"] [14 :any "no-axiom not"] [15 :var "and__0"]]] [16 :var "d0"] [17 :const nil]] [18 :let "i1" [19 :if [20 :var "doc"] [21 :const 3] [22 :const 2]] [23 :let "attr" [24 :if [25 :let "and__0'1" [26 :any "no-axiom >"] [27 :if [28 :var "and__0'1"] [29 :any "no-axiom form-map?"] [30 :var "and__0'1"]]] [31 :any "no-axiom form-nth"] [32 :const nil]] [33 :if [34 :let "or__0" [35 :var "doc"] [36 :if [37 :var "or__0"] [38 :var "or__0"] [39 :var "attr"]]] [40 :let "p0" [41 :call "vs.analyzer/reader-accum-push" [42 :call "vs.analyzer/reader-accum-new"] [43 :call "vs.reader-host/sym" [44 :const :other] [45 :const :other]]] [46 :let "p1" [47 :if [48 :var "doc"] [49 :call "vs.analyzer/reader-accum-push" [50 :var "p0"] [51 :call "vs.analyzer/kw-map-form" [52 :const :other] [53 :var "doc"]]] [54 :var "p0"]] [55 :let "p2" [56 :if [57 :var "attr"] [58 :call "vs.analyzer/reader-accum-push" [59 :var "p1"] [60 :var "attr"]] [61 :var "p1"]] [62 :call "vs.analyzer/make-list" [63 :var "p2"]]]]] [64 :const nil]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

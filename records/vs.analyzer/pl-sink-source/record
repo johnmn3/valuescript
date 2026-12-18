@@ -1,0 +1,73 @@
+vs-record 1
+name vs.analyzer/pl-sink-source
+source src/vs/analyzer.vs
+span sha256:f90bea2e8dd4f391d27e68036ae22c39af1aa29e51c1ca3357bdf262cc92f54e 3279
+module fn fn.wasm sha256:07265baacd419cab97b01e0503115aa195d424b19d5924af1914c27b91a01cb7 9930 kind=1
+module meta meta.wasm sha256:3bce139b945256d364669533de7bd68c486c8af726c5c59ecd67106a658b9fab 696 kind=0
+leaf fn 0 "vs.analyzer/pl-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "VS_PIPE"
+leaf fn 6 "System/getenv"
+leaf fn 7 "0"
+leaf fn 8 "reset!"
+leaf fn 9 "form-count"
+leaf fn 10 "vs.core/num-gt"
+leaf fn 11 "js-nth"
+leaf fn 12 "count"
+leaf fn 13 "vs.analyzer/f1-core-head?"
+leaf fn 14 "into"
+leaf fn 15 "vs.analyzer/pl-empty-target?"
+leaf fn 16 "vs.analyzer/f1-xf-steps"
+leaf fn 17 "reduce"
+leaf fn 18 "clojure.core"
+leaf fn 19 "vs.reader-host/sym"
+leaf fn 20 "fn"
+leaf fn 21 "vs.analyzer/reader-symbol"
+leaf fn 22 "a__vs-f1s"
+leaf fn 23 "x__vs-f1s"
+leaf fn 24 "vs.analyzer/accumulator-2"
+leaf fn 25 "vs.analyzer/make-vector"
+leaf fn 26 "inc"
+leaf fn 27 "vs.analyzer/make-list"
+leaf fn 28 "vs.analyzer/accumulator-3"
+leaf fn 29 "eduction"
+leaf fn 30 "vs.analyzer/accumulator-4"
+leaf fn 31 "vs.analyzer/f1-emit-names-culprit"
+leaf fn 32 "vs.analyzer/f1-site"
+leaf fn 33 "mapv"
+leaf fn 34 "map"
+leaf fn 35 "filterv"
+leaf fn 36 "filter"
+leaf fn 37 "fn*"
+leaf fn 38 "vs.analyzer/pl-call-row"
+leaf fn 39 "vs.core/num-bnot"
+leaf fn 40 "vs.analyzer/reader-accum-new"
+leaf fn 41 "comp"
+leaf fn 42 "vs.analyzer/f1-into-form"
+leaf meta 0 "vs.analyzer/pl-sink-source"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pl-sink-source"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01locals"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline vs.analyzer/f1-emit-names-ok?
+inline vs.analyzer/pl-on?
+inline vs.analyzer/pl-plain-fn?
+inline vs.analyzer/pl-silent?
+inline vs.analyzer/pl-vec-hof
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

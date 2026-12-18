@@ -3,17 +3,31 @@ name vs.macros/-leg-hint-code
 source src/vs/macros.vs
 span sha256:8a8fe5fff491dc24cf65b4e8d19955c9b7afb53b951c5e13c233d1c6eb52124b 203
 module fn fn.wasm sha256:b4838d73174f3d6df0c5b31fb7a1dff9d725ba5ab305edab0f88bced60f505fd 2367 kind=1
+module meta meta.wasm sha256:d0463b0c6d617cb403dd6ed8b06b0ddab004ccec116fffa50f81497e6d847c39 721 kind=0
 leaf fn 0 "int32"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "float64"
 leaf fn 3 "boolean"
 leaf fn 4 "ref"
 leaf fn 5 "int64"
+leaf meta 0 "vs.macros/-leg-hint-code"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-leg-hint-code"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01h"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :long]]]
 typed 0 any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-leg-hint-code" ["h"] [1 :if [2 :call "vs.macros/-val-eq" [3 :var "h"] [4 :const :other]] [5 :const 1] [6 :if [7 :call "vs.macros/-val-eq" [8 :var "h"] [9 :const :other]] [10 :const 2] [11 :if [12 :call "vs.macros/-val-eq" [13 :var "h"] [14 :const :other]] [15 :const 3] [16 :if [17 :call "vs.macros/-val-eq" [18 :var "h"] [19 :const :other]] [20 :const 4] [21 :if [22 :call "vs.macros/-val-eq" [23 :var "h"] [24 :const :other]] [25 :const 5] [26 :const 0]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

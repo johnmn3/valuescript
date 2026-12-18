@@ -2,9 +2,10 @@ vs-record 1
 name vs.jit-wasm/w5-typed-def-set!
 source src/vs/jit_wasm.vs
 span sha256:d4ad2126a34338655fbda051788e066deaf57725a5b6c5584ffaa224cbf830fe 784
-module fn fn.wasm sha256:9a3eea542a4dd422eb2bf4791845377cfaf2cc9c3fbb6cafbf7ee3c8effa9a17 2803 kind=1
+module fn fn.wasm sha256:edc7112692880da09ae61b89e81d350f912204b8434917577b1c69a25f5f0d8d 3437 kind=1
+module meta meta.wasm sha256:d733fab890efc016c5cf91b12b030de029920b8601942dd13c35ae481c13031c 687 kind=0
 leaf fn 0 "some?"
-leaf fn 1 "greater-than"
+leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "vs.jit-wasm/-u5-strget"
 leaf fn 3 "vs.jit-wasm/w5-typed-sigs-fn"
 leaf fn 4 "lookup-value"
@@ -13,28 +14,42 @@ leaf fn 6 "vs.analyzer/ty-typed-sigs"
 leaf fn 7 "params"
 leaf fn 8 "vs.jit-wasm/ir-get"
 leaf fn 9 "vs.jit-wasm/ir-count"
-leaf fn 10 "count"
-leaf fn 11 "typed entries of "
-leaf fn 12 ": its init is not a fn literal"
-leaf fn 13 "str"
-leaf fn 14 "\x02:def"
-leaf fn 15 "\x02:sigs"
-leaf fn 16 "vs.core/rt-kvmap-own"
-leaf fn 17 "ex-info"
-leaf fn 18 "throw-error"
-leaf fn 19 "nth"
-leaf fn 20 "values-not-equal"
-leaf fn 21 ": "
-leaf fn 22 " signatures of a fn of "
-leaf fn 23 " params"
-leaf fn 24 "vs.jit-wasm/w5-typed-def"
-leaf fn 25 "vs.core/rt-vec-lit"
-leaf fn 26 "reset!"
+leaf fn 10 "vs.core/rt-count-raw"
+leaf fn 11 "vs.core/char-count"
+leaf fn 12 "typed entries of "
+leaf fn 13 ": its init is not a fn literal"
+leaf fn 14 "str"
+leaf fn 15 "\x02:def"
+leaf fn 16 "\x02:sigs"
+leaf fn 17 "vs.core/rt-kvmap-own"
+leaf fn 18 "ex-info"
+leaf fn 19 "throw-error"
+leaf fn 20 "vs.core/rt-lng-bits"
+leaf fn 21 "nth"
+leaf fn 22 "vs.core/num-not-equals"
+leaf fn 23 ": "
+leaf fn 24 " signatures of a fn of "
+leaf fn 25 " params"
+leaf fn 26 "vs.jit-wasm/w5-typed-def"
+leaf fn 27 "vs.core/rt-vec-lit"
+leaf fn 28 "reset!"
+leaf meta 0 "vs.jit-wasm/w5-typed-def-set!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-typed-def-set!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nid"
+leaf meta 10 "\x01fn"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/param-count
 inline vs.jit-wasm/w5-typed-sigs
-type 1 [:all [t0 t1] [[:Join [:tuple [:or :nil t1] [:or :nil :string] [:any [:no-summary "vs.analyzer/ty-typed-sigs"]]] :nil :nil]] [:fn [[[:or :nil t0] [:or :nil t1]] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-typed-def-set!" ["nid" "fn"] [1 :let "qn" [2 :if [3 :let "and__0" [4 :any "no-axiom some?"] [5 :if [6 :var "and__0"] [7 :any "no-axiom >"] [8 :var "and__0"]]] [9 :call "vs.jit-wasm/-u5-strget" [10 :var "nid"]] [11 :const nil]] [12 :let "sigs" [13 :if [14 :any "no-axiom some?"] [15 :call "vs.jit-wasm/w5-typed-sigs" [16 :var "qn"]] [17 :op "vector" []]] [18 :let "n" [19 :if [20 :any "no-axiom some?"] [21 :call "vs.jit-wasm/param-count" [22 :var "fn"]] [23 :const 0]] [24 :let "_" [25 :if [26 :let "and__0'1" [27 :any "no-axiom nil?"] [28 :if [29 :var "and__0'1"] [30 :any "no-axiom >"] [31 :var "and__0'1"]]] [32 :any "op throw"] [33 :const nil]] [34 :let "_'1" [35 :if [36 :let "or__0" [37 :any "no-axiom >"] [38 :if [39 :var "or__0"] [40 :var "or__0"] [41 :loop [["k" [42 :const 0]]] [43 :if [44 :any "no-axiom <"] [45 :if [46 :let "or__0'1" [47 :any "no-axiom not="] [48 :if [49 :var "or__0'1"] [50 :var "or__0'1"] [51 :any "no-axiom >"]]] [52 :const :true] [53 :recur [54 :any "no-axiom +"]]] [55 :const :false]]]]] [56 :any "op throw"] [57 :const nil]] [58 :let "_'2" [59 :any "dom reset!"] [60 :const nil]]]]]]]]
-cost none :any 4
+type 1 [:all [t0 t1] [[:Join [:tuple [:or :nil t1] [:or :nil :string] [:any :ambiguous]] :nil :nil]] [:fn [[[:or :nil t0] [:or :nil t1]] :nil]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

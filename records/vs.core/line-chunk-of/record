@@ -1,24 +1,38 @@
 vs-record 1
 name vs.core/line-chunk-of
 source src/vs/core.vs
-span sha256:a0d263e82b01eda01bdb8b0471358ef833e249c9657c6ff5c323c9e66cc89fe2 268
-module fn fn.wasm sha256:a4cc26a787a2150b992de48f8ead99c59719f8f71b243f6a8f7ca4be8bd1acab 1737 kind=1
+span sha256:0425e82263b2d3d439259664b22048bf35db3eb80255854856e7be67684a4f89 276
+module fn fn.wasm sha256:b83346839e6ab860bfb5a60d458aff45511531aeb9f14cd257678da918678337 2569 kind=1
+module meta meta.wasm sha256:e787925611641f5d0311b193a8b73f9e895eed2fcc0b47dfbad15a4d371fc9b4 656 kind=0
 leaf fn 0 "vs.core/line-range-leaf?"
 leaf fn 1 "vs.core/rt-strlen"
-leaf fn 2 "less-than"
-leaf fn 3 "vs.core/rt-str-byte-at"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.core/prog-h-line-chunk"
-leaf fn 6 "vs.core/deferred-text?"
-leaf fn 7 "vs.core/deferred-text-range"
-leaf fn 8 "vs.core/file-range?"
-leaf fn 9 "\x0a"
-leaf fn 10 "vs.core/rt-cs-split"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.core/num-sub"
+leaf fn 4 "vs.core/rt-str-byte-at"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.core/prog-h-line-chunk"
+leaf fn 8 "vs.core/deferred-text?"
+leaf fn 9 "vs.core/deferred-text-range"
+leaf fn 10 "vs.core/file-range?"
+leaf fn 11 "\x0a"
+leaf fn 12 "vs.core/rt-cs-split"
+leaf meta 0 "vs.core/line-chunk-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01line-chunk-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/line-range-lim
 inline vs.core/prog--clojure-string--split-lines
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-get"]]] [:any [:no-summary "vs.core/frame-create"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/line-chunk-of" ["s"] [1 :if [2 :any "no-axiom vs.core/line-range-leaf?"] [3 :let "n" [4 :any "no-axiom vs.core/rt-strlen"] [5 :if [6 :if [7 :any "no-axiom <"] [8 :any "no-axiom <"] [9 :const :false]] [10 :any "no-axiom vs.core/prog-h-line-chunk"] [11 :any "no-axiom vs.core/prog--clojure-string--split-lines"]]] [12 :any "no-axiom vs.core/prog--clojure-string--split-lines"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

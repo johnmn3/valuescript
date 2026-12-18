@@ -2,7 +2,8 @@ vs-record 1
 name vs.wasm.encode/functype
 source src/vs/wasm/encode.vs
 span sha256:2c69039525bc095df82044d683de3e25c85abe35f1dab1c6b67d0595946b000a 225
-module fn fn.wasm sha256:e29c79b2efbdf7c16caafeee83bb929495d813cde9aa4b3bbd57d74145263e23 2091 kind=1
+module fn fn.wasm sha256:e72149978e8eb2cf12e1d583f399510c7fa678ecbdfb9e6fd9168766fadb474c 3809 kind=1
+module meta meta.wasm sha256:5d9ad5d4fc1d690e7abb1831384f79dc58bfbf71b091740eb7f19c4ef3bcbe0c 817 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "vs.wasm.encode/od-byte-state"
 leaf fn 2 "lookup-value"
@@ -14,7 +15,7 @@ leaf fn 7 "vs.wasm.encode/vec-bytes"
 leaf fn 8 "vs.core/rt-kwblk?"
 leaf fn 9 "vs.core/rt-kw-text"
 leaf fn 10 "\x02:i32"
-leaf fn 11 "values-equal"
+leaf fn 11 "identical?"
 leaf fn 12 "\x02:i64"
 leaf fn 13 "\x02:f32"
 leaf fn 14 "\x02:f64"
@@ -24,15 +25,34 @@ leaf fn 17 "str"
 leaf fn 18 "throw-error"
 leaf fn 19 "identity"
 leaf fn 20 "vs.core/rt-vec-lit"
-leaf fn 21 "count"
-leaf fn 22 "vs.wasm.encode/__vs-rt-strleaf"
-leaf fn 23 "vs.wasm.encode/__vs-rt-strput"
+leaf fn 21 "vs.core/rt-count-raw"
+leaf fn 22 "vs.core/char-count"
+leaf fn 23 "vs.core/rt-lng-bits"
+leaf fn 24 "vs.core/byte-count"
+leaf fn 25 "vs.core/num-add"
+leaf fn 26 "vs.wasm.encode/__vs-rt-strleaf"
+leaf fn 27 "vs.wasm.encode/__vs-rt-strput"
+leaf meta 0 "vs.wasm.encode/functype"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01functype"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "sig [ps r]: ps a core vector of value types, r one or nil"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sig"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/bcat
 inline vs.wasm.encode/od-byte-str
 inline vs.wasm.encode/vt
 type 1 [:all [t0 t1 t2] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t2] [:Seqable t0 [:or :nil t1]]] [:fn [[t0] [:any [:no-summary "vs.wasm.encode/__vs-rt-strleaf"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/functype" ["sig"] [1 :let "r" [2 :any "dom nth"] [3 :call "vs.wasm.encode/bcat" [4 :any "vector-items"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

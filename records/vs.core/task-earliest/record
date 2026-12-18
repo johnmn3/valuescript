@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/task-earliest
 source src/vs/core.vs
-span sha256:b30b990db1563e1fc29d673e1013f633ba3b6b7df11a60d00519d3260c5e73d8 286
-module fn fn.wasm sha256:26d8e520f532d8c830b09765bb28f1966e6d7c8fe571908172c646fc0247bb5c 1275 kind=1
+span sha256:fc77d8592d275d050482eeedc76ca924c5c72fc93e478899a1fde99a6b366f97 310
+module fn fn.wasm sha256:e2b753a69b3504cf3df2bcd9347b891f75c3ff2498ca0c900faf1df1b2e20f57 1818 kind=1
+module meta meta.wasm sha256:4d27c3ed56b4ac96cf24376083d3f2a082fb1e6952f394207b092a16150a76d8 640 kind=0
 leaf fn 0 " vs-task-timers"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -11,14 +12,24 @@ leaf fn 4 "vs.core/rt-atom-new"
 leaf fn 5 "vs.core/rt-var-put-absent!"
 leaf fn 6 "vs.core/deref"
 leaf fn 7 "vs.core/rt-vcount"
-leaf fn 8 "vs.core/rt-seqat"
-leaf fn 9 "values-equal"
-leaf fn 10 "less-than"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/rt-seqat"
+leaf fn 10 "vs.core/num-lt"
+leaf meta 0 "vs.core/task-earliest"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01task-earliest"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/task-timers
 type 1 [:fn [[] :long]]
 typed 0 >long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/task-earliest" [] [1 :let "ts" [2 :any "no-axiom vs.core/deref"] [3 :let "n" [4 :any "no-axiom vs.core/rt-vcount"] [5 :loop [["i" [6 :const 0]] ["best" [7 :const -1]] ["bd" [8 :const 0]]] [9 :if [10 :any "no-axiom <"] [11 :let "d" [12 :any "no-axiom vs.core/rt-seqat"] [13 :if [14 :if [15 :any "no-axiom ="] [16 :const :true] [17 :any "no-axiom <"]] [18 :recur [19 :any "no-axiom +"] [20 :var "i"] [21 :var "d"]] [22 :recur [23 :any "no-axiom +"] [24 :var "best"] [25 :var "bd"]]]] [26 :var "best"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

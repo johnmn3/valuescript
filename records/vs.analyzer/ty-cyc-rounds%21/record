@@ -2,20 +2,35 @@ vs-record 1
 name vs.analyzer/ty-cyc-rounds!
 source src/vs/analyzer.vs
 span sha256:da1c2dcf05470ff35cf043b45c081e09ca0a64c8bfa3a64e0d04a50062686547 468
-module fn fn.wasm sha256:9a79168e3d2b413f1246ef63329def80e812eb8e799d68caee95077b853d8597 1143 kind=1
+module fn fn.wasm sha256:548e0208acfea1bae79e96c215c5902723b326045242c5afb30bf225fce6bb5c 1287 kind=1
+module meta meta.wasm sha256:3d61cbb0d7304dc2c97618dbea5d37a61b94a93eea724671c27117dfa19a38c9 680 kind=0
 leaf fn 0 "vs.core/rt-kvmap-own"
-leaf fn 1 "count"
-leaf fn 2 "nth"
-leaf fn 3 ":none"
-leaf fn 4 "assoc"
-leaf fn 5 "vs.core/rt-supersede"
-leaf fn 6 "vs.analyzer/ty-cyc-bind!"
-leaf fn 7 "vs.core/rt-drop-own"
-leaf fn 8 "vs.analyzer/ty-cyc-round"
-leaf fn 9 "values-equal"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "nth"
+leaf fn 5 ":none"
+leaf fn 6 "assoc"
+leaf fn 7 "vs.core/rt-supersede"
+leaf fn 8 "vs.analyzer/ty-cyc-bind!"
+leaf fn 9 "vs.core/rt-drop-own"
+leaf fn 10 "vs.analyzer/ty-cyc-round"
+leaf fn 11 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/ty-cyc-rounds!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-cyc-rounds!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ms"
+leaf meta 10 "\x01cv"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Counted t0] [:Counted t1] [:Seqable t0 :none] [:Seqable t1 t2]] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-cyc-rounds!" ["ms" "cv"] [1 :loop [["round" [2 :const 0]] ["g" [3 :loop [["i" [4 :const 0]] ["m" [5 :op "map" []]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :any "no-axiom +"] [10 :any "no-axiom assoc"]] [11 :var "m"]]]]] [12 :if [13 :any "no-axiom <"] [14 :let "_" [15 :any "no-axiom vs.core/rt-drop-own"] [16 :const :true]] [17 :let "comp" [18 :call "vs.analyzer/ty-cyc-round" [19 :var "ms"] [20 :var "g"]] [21 :if [22 :any "no-axiom nil?"] [23 :const :false] [24 :if [25 :any "no-axiom ="] [26 :let "_'1" [27 :any "no-axiom vs.core/rt-drop-own"] [28 :const :true]] [29 :recur [30 :any "no-axiom +"] [31 :var "comp"]]]]]]]]
-cost none :any 7
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -3,6 +3,7 @@ name vs.macros/f6-lattice
 source src/vs/macros.vs
 span sha256:20e59854c3eb59d718f2024efdacbd23244b67555bb98b5d6444985838421591 216
 module fn fn.wasm sha256:0ccc216efe01306d167e61b5376bfc786e74c37d5f3f5900738036b169cd130f 1748 kind=1
+module meta meta.wasm sha256:8a4df9035e0a3192668ee46a1d2f493124df65436a46ebba4dee301af16cec44 669 kind=0
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "range"
@@ -12,10 +13,22 @@ leaf fn 5 "vs.reader-host/sym"
 leaf fn 6 "vs.macros/f6-range-proof"
 leaf fn 7 "vs.form-runtime/isVector"
 leaf fn 8 "vs.macros/f6-vector-proof"
+leaf meta 0 "vs.macros/f6-lattice"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-lattice"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01op"
+leaf meta 10 "\x01src"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/f6-sym-named?
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/f6-lattice" ["op" "src"] [1 :if [2 :let "and__0" [3 :call "vs.form-runtime/isList" [4 :var "src"]] [5 :if [6 :var "and__0"] [7 :call "vs.macros/f6-sym-named?" [8 :call "vs.macros/-fnth" [9 :var "src"] [10 :const 0]] [11 :const :other]] [12 :var "and__0"]]] [13 :call "vs.macros/f6-range-proof" [14 :var "op"] [15 :var "src"]] [16 :if [17 :call "vs.form-runtime/isVector" [18 :var "src"]] [19 :call "vs.macros/f6-vector-proof" [20 :var "op"] [21 :var "src"]] [22 :const :false]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

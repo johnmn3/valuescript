@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/node-seq
 source src/vs/core.vs
-span sha256:9a12cd555bf4a7f56b41685fdf5c6582659ce4387690c5e42825bd423ff17f1d 695
+span sha256:5d73dbcebdf226584cd26c6b9dc4d624e615bf6564a7071eecbdea4ada0b365c 703
 module fn fn.wasm sha256:a2b37b376da299fa744ba603730e1aeb97ee274322a964257a4d62cc517b76c7 1172 kind=1
+module meta meta.wasm sha256:efba793a42cffbfe35888956aba90e907dc1f3567edfe6e2205faea151028c69 649 kind=0
 leaf fn 0 "vs.core/vs-seq"
 leaf fn 1 "vs.core/rt-var?"
 leaf fn 2 "next"
@@ -14,9 +15,20 @@ leaf fn 7 "function"
 leaf fn 8 "vs.core/strict-equal?"
 leaf fn 9 "vs.core/iter-seq"
 leaf fn 10 "vs.core/coll-node?"
+leaf meta 0 "vs.core/node-seq"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01node-seq"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/cons-cell"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/node-seq" ["coll"] [1 :let "s" [2 :any "no-axiom vs.core/vs-seq"] [3 :if [4 :any "no-axiom nil?"] [5 :if [6 :any "no-axiom nil?"] [7 :const nil] [8 :if [9 :any "no-axiom vs.core/strict-equal?"] [10 :any "no-axiom vs.core/vs-seq"] [11 :const nil]]] [12 :if [13 :any "no-axiom vs.core/coll-node?"] [14 :var "s"] [15 :any "no-axiom vs.core/vs-seq"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

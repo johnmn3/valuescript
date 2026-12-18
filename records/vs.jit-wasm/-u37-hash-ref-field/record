@@ -2,21 +2,36 @@ vs-record 1
 name vs.jit-wasm/-u37-hash-ref-field
 source src/vs/jit_wasm.vs
 span sha256:11f954ee4251346023dbdd9853bc922296a799784b3c96932c512083bdee0029 534
-module fn fn.wasm sha256:39174e02e22bef70ff20c463d206c10b72818e1a1e5d438277995244fd9d16c5 2044 kind=1
+module fn fn.wasm sha256:ba2b998db948fe8fe0b6bf61b861858503dababa06bfebbc34653862e6df47be 2603 kind=1
+module meta meta.wasm sha256:2777289dafbbd15f4c7e82534e5f48c3e7211941d986e0df6b6f52520a4a2497 710 kind=0
 leaf fn 0 "vs.jit-wasm/-u37-ref-word"
 leaf fn 1 "vs.jit-wasm/-cid-byte"
 leaf fn 2 "number?"
 leaf fn 3 "vs.jit-wasm/-u37-ref-other"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.jit-wasm/ir-node-shape-index"
-leaf fn 6 "greater-or-equal"
-leaf fn 7 "vs.jit-wasm/-u37-hash-flat-node"
-leaf fn 8 "vs.jit-wasm/-u37-hash-children"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 7 "vs.core/num-ge"
+leaf fn 8 "vs.jit-wasm/-u37-hash-flat-node"
+leaf fn 9 "vs.jit-wasm/-u37-hash-children"
+leaf meta 0 "vs.jit-wasm/-u37-hash-ref-field"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-u37-hash-ref-field"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01hash"
+leaf meta 10 "\x01node"
+leaf meta 11 "\x01fname"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-ir-node-block?
 inline vs.jit-wasm/-u37-children-block?
 type 1 [:all [t0 t1] [[:Join t0 :nil t1]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] :string] t0]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/-u37-hash-ref-field" ["hash" "node" "fname"] [1 :let "w" [2 :call "vs.jit-wasm/-u37-ref-word" [3 :var "hash"] [4 :var "node"] [5 :var "fname"]] [6 :if [7 :any "no-axiom nil?"] [8 :call "vs.jit-wasm/-cid-byte" [9 :var "hash"] [10 :const 0]] [11 :let "h1" [12 :call "vs.jit-wasm/-cid-byte" [13 :var "hash"] [14 :const 1]] [15 :if [16 :any "no-axiom number?"] [17 :call "vs.jit-wasm/-u37-ref-other" [18 :var "h1"] [19 :var "w"]] [20 :if [21 :call "vs.jit-wasm/-ir-node-block?" [22 :var "w"]] [23 :call "vs.jit-wasm/-u37-hash-flat-node" [24 :var "h1"] [25 :var "w"]] [26 :if [27 :call "vs.jit-wasm/-u37-children-block?" [28 :var "h1"] [29 :var "w"]] [30 :call "vs.jit-wasm/-u37-hash-children" [31 :var "h1"] [32 :var "w"]] [33 :call "vs.jit-wasm/-u37-ref-other" [34 :var "h1"] [35 :var "w"]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

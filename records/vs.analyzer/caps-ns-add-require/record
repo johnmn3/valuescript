@@ -1,0 +1,53 @@
+vs-record 1
+name vs.analyzer/caps-ns-add-require
+source src/vs/analyzer.vs
+span sha256:e7f9fc852b6def5c133952494ca5f3d61386d5bc3f40fae96e105b8fad7f953e 947
+module fn fn.wasm sha256:c25394a36b3fbfd7df1294ef0573bdc0b7ee3ee20c3091e529b2e0f7d0b944e0 3233 kind=1
+module clo-bd695538eab94ade clo-bd695538eab94ade.wasm sha256:5711267e9ce72219e8e364fc208e71a0cff2707f69d1b1508469efe01e22452e 1012 kind=1 cid=clo-bd695538eab94ade capc=0 argc=1
+module meta meta.wasm sha256:3427d75b241d1b206eb55649f1f10beb8e696232dbc5ae9900722c88e842d890 679 kind=0
+leaf fn 0 "form-count"
+leaf fn 1 "clo-bd695538eab94ade"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/reader-accum-new"
+leaf fn 6 "vs.host.roots"
+leaf fn 7 "vs.reader-host/sym"
+leaf fn 8 "vs.analyzer/reader-accum-push"
+leaf fn 9 "vs.analyzer/make-vector"
+leaf fn 10 "conj"
+leaf fn 11 "vs.core/rt-supersede"
+leaf fn 12 "vs.core/rt-count-raw"
+leaf fn 13 "vs.core/char-count"
+leaf fn 14 "nth"
+leaf fn 15 "vs.analyzer/make-list"
+leaf fn 16 "require"
+leaf fn 17 "keyword"
+leaf fn 18 "vs.analyzer/accumulator-2"
+leaf clo-bd695538eab94ade 0 "vs.core/rt-scope-open-mark"
+leaf clo-bd695538eab94ade 1 "form-count"
+leaf clo-bd695538eab94ade 2 "vs.core/num-gt"
+leaf clo-bd695538eab94ade 3 "js-nth"
+leaf clo-bd695538eab94ade 4 "name"
+leaf clo-bd695538eab94ade 5 "require"
+leaf clo-bd695538eab94ade 6 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/caps-ns-add-require"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01caps-ns-add-require"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+inline vs.analyzer/caps-form-items
+inline vs.analyzer/caps-rebuild
+inline vs.analyzer/caps-sym
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

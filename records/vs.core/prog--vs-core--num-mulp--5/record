@@ -1,16 +1,32 @@
 vs-record 1
 name vs.core/prog--vs-core--num-mulp--5
 source src/vs/core.vs
-span sha256:594677552a0957fec138c72ea625ea6ee638e964872047c68fc35f602e9812fa 101
+span sha256:64f99868f634b9de82c0f4659729f0f3964ceae61ecc79e81a7e01ad4f6d064b 133
 module fn fn.wasm sha256:ed045b79f5a9676876d3dfebcb47090579eeccc357ca0d7eec01e733e2ea04c3 678 kind=1
+module meta meta.wasm sha256:24654da2c3b14a4c2d1543b502127346b907c05ddb04342d29bc4e44bf6dc4ba 730 kind=0
 leaf fn 0 "vs.core/num-mulp"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-double"
+leaf meta 0 "vs.core/prog--vs-core--num-mulp--5"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--vs-core--num-mulp--5"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "\x01c"
+leaf meta 12 "\x01d"
+leaf meta 13 "\x01e"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :mul t0 t1 t6] [:Arith :mul t6 t2 t7] [:Arith :mul t7 t3 t8] [:Arith :mul t8 t4 t5]] [:fn [[t0 t1 t2 t3 t4] t5]]]
 typed 0 long,long,long,long,long>long fn$t0
 typed 1 double,double,double,double,double>double fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--vs-core--num-mulp--5" ["a" "b" "c" "d" "e"] [1 :any "no-axiom vs.core/num-mulp"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

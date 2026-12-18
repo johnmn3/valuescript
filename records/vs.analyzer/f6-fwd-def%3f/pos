@@ -1,8 +1,7 @@
 == fn
 vs-pos 1 relative
-b0+19 2 2 9 2 31 vs.analyzer/f6-fwd-count
-b0+674 2 2 6 2 56
-b0+704 2 2 32 2 55 vs.analyzer/f6-fwd-count
-b0+1359 2 2 6 2 56
-b0+1390 2 2 3 2 59
-b0+1445 0 0 0 0 0
+b0+35 2 2 9 2 31 vs.analyzer/f6-fwd-count
+b0+883 2 2 32 2 55 vs.analyzer/f6-fwd-count
+b0+1731 2 2 6 2 56
+b0+1735 2 2 3 2 59
+b0+1743 0 0 0 0 0

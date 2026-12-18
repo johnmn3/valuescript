@@ -2,18 +2,30 @@ vs-record 1
 name vs.core/async-iterable?
 source src/vs/core.vs
 span sha256:884a0b0dbdb34009ec1f6c54db4e2dbbe4e5a1e0d713a222ce456b51d7799c43 458
-module fn fn.wasm sha256:d8af050a61ce653f21bbc3a7e098d24fb569dcf2911bc20fffb03cca7794cea2 690 kind=1
+module fn fn.wasm sha256:fb44af60011b271c2ee32acddda34e7f2111efe3241897ed6a7a86d101f2e136 712 kind=1
+module meta meta.wasm sha256:6f9b43ec63f8b950ffbab2ecddbf5ab314535c2b8509cb1b38d9dc5d2aefd342 657 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
 leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "vs.core/-c2-get3"
 leaf fn 5 "vs.thread/AsyncIterable"
-leaf fn 6 "values-equal"
+leaf fn 6 "vs.core/num-equals"
+leaf meta 0 "vs.core/async-iterable?"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01async-iterable?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-async-iterable?
 type 1 [:fn [[[:any :call-any]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/async-iterable?" ["x"] [1 :any "no-axiom vs.core/prog-h-async-iterable?"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

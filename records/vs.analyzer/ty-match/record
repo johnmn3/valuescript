@@ -2,29 +2,45 @@ vs-record 1
 name vs.analyzer/ty-match
 source src/vs/analyzer.vs
 span sha256:befe6f22dab5585a52af83a1eacc96d495883d9f23dd8b125caf5ff98bb0c1a6 897
-module fn fn.wasm sha256:2be6cffe8a1fc23783e9337cd7013ff949c56b34bfd979764196345f00258f34 3166 kind=1
+module fn fn.wasm sha256:12adf64725ec65650fc3ff04cd31ba6c52e583a077a34e0437d6f3d9fd0cc4f4 6828 kind=1
 module clo-72b28cfe58e58413 clo-72b28cfe58e58413.wasm sha256:9635e6378f0144f908b2933b986e7d859a56074fa45b689ea2292f8d74bf7888 338 kind=1 cid=clo-72b28cfe58e58413 capc=0 argc=1
+module meta meta.wasm sha256:df08e8ba3e05688550ad2755699fb21d203cf6eea0b5c599f45db1c3c4d66e27 681 kind=0
 leaf fn 0 "vs.analyzer/ty-var?"
 leaf fn 1 "get"
 leaf fn 2 "assoc"
-leaf fn 3 "values-equal"
-leaf fn 4 "string?"
-leaf fn 5 "vector?"
-leaf fn 6 "nth"
-leaf fn 7 ":tuple"
-leaf fn 8 "count"
-leaf fn 9 "conj"
-leaf fn 10 "vs.core/rt-supersede"
-leaf fn 11 "vs.analyzer/ty-join-terms"
-leaf fn 12 "vs.analyzer/ty-match"
-leaf fn 13 ":named"
-leaf fn 14 "clo-72b28cfe58e58413"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "string?"
+leaf fn 6 "vector?"
+leaf fn 7 "nth"
+leaf fn 8 ":tuple"
+leaf fn 9 "vs.core/rt-count-raw"
+leaf fn 10 "vs.core/char-count"
+leaf fn 11 "conj"
+leaf fn 12 "vs.core/rt-supersede"
+leaf fn 13 "vs.analyzer/ty-join-terms"
+leaf fn 14 "vs.analyzer/ty-match"
+leaf fn 15 ":named"
+leaf fn 16 "clo-72b28cfe58e58413"
 leaf clo-72b28cfe58e58413 0 "nth"
+leaf meta 0 "vs.analyzer/ty-match"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-match"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01pat"
+leaf meta 10 "\x01t"
+leaf meta 11 "\x01bs"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-drop
 inline vs.analyzer/ty-vmap
 type 1 [:fn [[:none [:any [:no-instance :Seqable "[:tuple]"]] [:any :recursive-type]] [:any :recursive-type]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-match" ["pat" "t" "bs"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :if [5 :call "vs.analyzer/ty-var?" [6 :var "pat"]] [7 :let "b" [8 :any "dom get"] [9 :if [10 :any "no-axiom nil?"] [11 :any "no-axiom assoc"] [12 :if [13 :any "no-axiom ="] [14 :var "bs"] [15 :const nil]]]] [16 :if [17 :any "no-axiom string?"] [18 :if [19 :any "no-axiom ="] [20 :var "bs"] [21 :const nil]] [22 :if [23 :any "no-axiom vector?"] [24 :if [25 :any "no-axiom vector?"] [26 :let "h" [27 :any "dom nth"] [28 :if [29 :if [30 :any "no-axiom ="] [31 :if [32 :any "no-axiom ="] [33 :call "vs.analyzer/ty-var?" [34 :any "dom nth"]] [35 :const :false]] [36 :const :false]] [37 :if [38 :any "no-axiom ="] [39 :call "vs.analyzer/ty-match" [40 :any "dom nth"] [41 :call "vs.analyzer/ty-join-terms" [42 :call "vs.analyzer/ty-drop" [43 :var "t"] [44 :const 1]]] [45 :var "bs"]] [46 :const nil]] [47 :if [48 :if [49 :any "no-axiom ="] [50 :call "vs.analyzer/ty-var?" [51 :any "dom nth"]] [52 :const :false]] [53 :if [54 :any "no-axiom ="] [55 :call "vs.analyzer/ty-match" [56 :any "dom nth"] [57 :call "vs.analyzer/ty-join-terms" [58 :call "vs.analyzer/ty-vmap" [59 :fn []] [60 :any "dom nth"]]] [61 :var "bs"]] [62 :const nil]] [63 :if [64 :if [65 :any "no-axiom ="] [66 :any "no-axiom ="] [67 :const :false]] [68 :loop [["i" [69 :const 1]] ["b'1" [70 :var "bs"]]] [71 :if [72 :any "no-axiom <"] [73 :recur [74 :any "no-axiom +"] [75 :call "vs.analyzer/ty-match" [76 :any "dom nth"] [77 :any "dom nth"] [78 :var "b'1"]]] [79 :var "b'1"]]] [80 :const nil]]]]] [81 :const nil]] [82 :const nil]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

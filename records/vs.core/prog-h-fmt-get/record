@@ -3,6 +3,7 @@ name vs.core/prog-h-fmt-get
 source src/vs/core.vs
 span sha256:236053de31cad58ba3f6a92c13608f655d5c3f6ca62867eac5a4385c85de85a1 55
 module fn fn.wasm sha256:17f226606b7f971bf1dde3e1bab85bfa8cada06c8e26a0df6e4bcee6677a3a64 575 kind=1
+module meta meta.wasm sha256:94f47c906aa0e831a433910f760b22b9269cb4d71f9ecce02c2f2b2cfdb244b0 670 kind=0
 leaf fn 0 " vs-invoke"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "get"
@@ -10,10 +11,22 @@ leaf fn 3 "vs.core/rt-nil?"
 leaf fn 4 "vs.core/rt-vec0"
 leaf fn 5 "vs.core/rt-vconj"
 leaf fn 6 "vs.core/rt-call3"
+leaf meta 0 "vs.core/prog-h-fmt-get"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-fmt-get"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "\x01k"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-fmt-call
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-call3"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-fmt-get" ["c" "k"] [1 :any "no-axiom vs.core/prog-h-fmt-call"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

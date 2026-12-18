@@ -1,29 +1,44 @@
 vs-record 1
 name vs.analyzer/rd-em-walk
 source src/vs/analyzer.vs
-span sha256:0b5819248150367c47e9e2290ba44574bd64496529cfb0952551b825f665bdc0 627
-module fn fn.wasm sha256:8251108d26e9968d2e177a2e378da380e1a9effab206381c16a9baa28ca50012 2300 kind=1
+span sha256:9540f7699ebec07888f0e5263e48f2ca13cb745e973c3b55169bff42c84f6182 675
+module fn fn.wasm sha256:c0fd5f434bc086d38bfc22f5eaa213b7c324eb23ceaa528095c82afbdb7c786f 2771 kind=1
+module meta meta.wasm sha256:f51874fabe4492c6618f0d43301d88ab388afebbb339edebcb105e52540c7df1 671 kind=0
 leaf fn 0 "vs.analyzer/rd-em-has?"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/rd-em-consumer"
 leaf fn 3 "vs.analyzer/reader-accum-new"
-leaf fn 4 "js-nth"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.analyzer/f1-qname"
-leaf fn 7 "clojure.core/map"
-leaf fn 8 "mapv"
-leaf fn 9 "vs.reader-host/sym"
-leaf fn 10 "vs.analyzer/rd-em-walk"
-leaf fn 11 "vs.analyzer/accumulator-3"
-leaf fn 12 "vs.analyzer/make-list"
-leaf fn 13 "vs.analyzer/reader-accum-push"
-leaf fn 14 "vs.analyzer/make-vector"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "js-nth"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "vs.analyzer/f1-qname"
+leaf fn 9 "clojure.core/map"
+leaf fn 10 "mapv"
+leaf fn 11 "vs.reader-host/sym"
+leaf fn 12 "vs.analyzer/rd-em-walk"
+leaf fn 13 "vs.analyzer/accumulator-3"
+leaf fn 14 "vs.analyzer/make-list"
+leaf fn 15 "vs.analyzer/reader-accum-push"
+leaf fn 16 "vs.analyzer/make-vector"
+leaf meta 0 "vs.analyzer/rd-em-walk"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rd-em-walk"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-direct-l3
 inline vs.analyzer/f6-direct-sym
 inline vs.analyzer/rd-em-map?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/rd-em-walk" ["x" "ns"] [1 :if [2 :call "vs.analyzer/rd-em-has?" [3 :var "x"] [4 :var "ns"]] [5 :let "n" [6 :any "no-axiom form-count"] [7 :let "k" [8 :if [9 :any "no-axiom form-list?"] [10 :call "vs.analyzer/rd-em-consumer" [11 :var "x"] [12 :var "ns"]] [13 :const -1]] [14 :let "a" [15 :loop [["i" [16 :const 0]] ["a'1" [17 :call "vs.analyzer/reader-accum-new"]]] [18 :if [19 :any "no-axiom <"] [20 :let "e" [21 :any "no-axiom form-nth"] [22 :let "e2" [23 :if [24 :if [25 :any "no-axiom ="] [26 :call "vs.analyzer/rd-em-map?" [27 :var "e"] [28 :var "ns"]] [29 :const :false]] [30 :call "vs.analyzer/f6-direct-l3" [31 :call "vs.analyzer/f6-direct-sym" [32 :const :other]] [33 :call "vs.analyzer/rd-em-walk" [34 :any "no-axiom form-nth"] [35 :var "ns"]] [36 :call "vs.analyzer/rd-em-walk" [37 :any "no-axiom form-nth"] [38 :var "ns"]]] [39 :call "vs.analyzer/rd-em-walk" [40 :var "e"] [41 :var "ns"]]] [42 :recur [43 :any "no-axiom +"] [44 :call "vs.analyzer/reader-accum-push" [45 :var "a'1"] [46 :var "e2"]]]]] [47 :var "a'1"]]] [48 :if [49 :any "no-axiom form-list?"] [50 :call "vs.analyzer/make-list" [51 :var "a"]] [52 :call "vs.analyzer/make-vector" [53 :var "a"]]]]]] [54 :var "x"]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

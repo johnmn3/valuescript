@@ -1,0 +1,35 @@
+vs-record 1
+name vs.cost.infer/rec-of
+source src/vs/cost/infer.vs
+span sha256:44611efcc206ca8987b16ad84635d39303a96a6750aa54e6c7827267168d51e7 207
+module fn fn.wasm sha256:98341e9d7b72d433624a684c69b133edbe647761d78ebda9e1e2f8f3a5156fba 1214 kind=1
+module meta meta.wasm sha256:76ba1a3878d858638fa2e730487e160c5bff56cd3663864414ec0fcd22393e83 835 kind=0
+leaf fn 0 "record/"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-text-subs3"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.core/rt-text-subs2"
+leaf fn 6 "atom/record/"
+leaf meta 0 "vs.cost.infer/rec-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rec-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the record type q a domain kind names, \"record/<q>\" or \"atom/record/<q>\", else nil"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01kd"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline vs.cost.infer/s-starts?
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/rt-text-subs2"]]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

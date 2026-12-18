@@ -2,20 +2,38 @@ vs-record 1
 name vs.analyzer/vs-foreign-tail
 source src/vs/analyzer.vs
 span sha256:f77da3649e40f7654e12a947f61626996e9aacea5ea86cb62a384fc71f495468 573
-module fn fn.wasm sha256:5e9bb412a84613c0c89165aece3bea6aeb25b8a5a2604a93fe6fd5566c398c82 1859 kind=1
+module fn fn.wasm sha256:97e81cdcb836c6fc8d4b1bd6090cc261b8ae7784d7b11bcbdbacdf8fa8480a32 6038 kind=1
+module meta meta.wasm sha256:8d5d2a14b87796da61a8c9c3db84247816d38bbc41f12c018996858e8f5cd8ec 721 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.analyzer/vs-foreign-safe-name"
-leaf fn 4 "|"
-leaf fn 5 "str"
-leaf fn 6 "vs.analyzer/vs-foreign-defn"
-leaf fn 7 "vs.analyzer/accumulator-push"
-leaf fn 8 "@mem|"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.analyzer/vs-foreign-safe-name"
+leaf fn 6 "|"
+leaf fn 7 "str"
+leaf fn 8 "vs.core/num-ge"
+leaf fn 9 "vs.analyzer/vs-foreign-defn"
+leaf fn 10 "vs.analyzer/accumulator-push"
+leaf fn 11 "@mem|"
+leaf meta 0 "vs.analyzer/vs-foreign-tail"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-foreign-tail"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bound"
+leaf meta 10 "\x01path"
+leaf meta 11 "\x01exports"
+leaf meta 12 "\x01forms"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-bound-has?
 type 1 [:all [t0 t1 t2 t3 t4] [[:Join t0 :string t4] [:Join t3 :string :string] [:Join t4 :string t3]] [:fn [[t0 :string t1 t2] :string]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-foreign-tail" ["bound" "path" "exports" "forms"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 0]] ["b" [5 :var "bound"]]] [6 :if [7 :any "no-axiom <"] [8 :let "e" [9 :any "no-axiom form-nth"] [10 :let "k" [11 :any "no-axiom form-nth"] [12 :if [13 :let "and__0" [14 :any "no-axiom ="] [15 :if [16 :var "and__0"] [17 :any "no-axiom not"] [18 :var "and__0"]]] [19 :let "_" [20 :call "vs.analyzer/accumulator-push" [21 :var "forms"] [22 :call "vs.analyzer/vs-foreign-defn" [23 :var "path"] [24 :any "no-axiom form-nth"] [25 :const 0] [26 :const :false]]] [27 :recur [28 :any "no-axiom +"] [29 :any "no-axiom str"]]] [30 :if [31 :any "no-axiom ="] [32 :recur [33 :any "no-axiom +"] [34 :any "str of other than a text and a raw number"]] [35 :recur [36 :any "no-axiom +"] [37 :var "b"]]]]]] [38 :var "b"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

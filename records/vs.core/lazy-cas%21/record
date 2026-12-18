@@ -1,15 +1,30 @@
 vs-record 1
 name vs.core/lazy-cas!
 source src/vs/core.vs
-span sha256:10cc4e9e0ebe59385f9a274707feb7c3c527e2636bb6ebb7194130dd010f03ba 131
-module fn fn.wasm sha256:04af7f89249121b1d4b0beb19e1d63fa986eb1137ec04d4801721bead5b5d1d5 452 kind=1
+span sha256:6f9bbbc70c0df10ceb6e6155fc3bbfd29d4ce5564ea699c932cedebc1a9382d1 139
+module fn fn.wasm sha256:73472627a7244226ff54b874ffd60686df937e29ea3fa081abd2ac1e14ddd597 854 kind=1
+module meta meta.wasm sha256:5502d432cbde1e75a23c9a6455ba411eb4e54c8f74296923f6559e44546462f6 676 kind=0
 leaf fn 0 "vs.core/rt-epoch-pin"
 leaf fn 1 "js/kr.runtime_cas_BANG"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.core/lazy-unpin"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.core/lazy-unpin"
+leaf meta 0 "vs.core/lazy-cas!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lazy-cas!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01old"
+leaf meta 11 "\x01new"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/lazy-cas!" ["a" "old" "new"] [1 :let "e" [2 :any "no-axiom vs.core/rt-epoch-pin"] [3 :let "w" [4 :any "no-axiom ="] [5 :let "_" [6 :any "no-axiom vs.core/lazy-unpin"] [7 :var "w"]]]]]
-cost none :any 2
-layout none
+layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

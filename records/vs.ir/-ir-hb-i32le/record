@@ -2,15 +2,32 @@ vs-record 1
 name vs.ir/-ir-hb-i32le
 source src/vs/ir.vs
 span sha256:4581dbdbb64ef8d9c5aa9325a4a44ef5559ddf041b051d041b057e46b39260ca 293
-module fn fn.wasm sha256:e11ff698d2f3a65491771654a0ccd0d95d24d4ff274969202ad24dceb73092ed 992 kind=1
-leaf fn 0 "char"
-leaf fn 1 "str"
-leaf fn 2 "vs.core/rt-lng-bits"
+module fn fn.wasm sha256:6433390113f8020d02186b6674e628d59803302a5c959f4e4fb89d7634de91cc 2068 kind=1
+module meta meta.wasm sha256:fd342f61c5209fac1270025e2a67871695f2f2cc928e468ce865f16d1a59786f 769 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "char"
+leaf fn 2 "str"
+leaf fn 3 "vs.core/num-bnot"
+leaf meta 0 "vs.ir/-ir-hb-i32le"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.ir"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-ir-hb-i32le"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w's four LITTLE-endian bytes (the f64.store byte order)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01buf"
+leaf meta 12 "\x01w"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.ir/ir-hashbuf-u8
 type 1 [:fn [[:char :long] :string]]
 typed 0 any,long>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.ir/-ir-hb-i32le" ["buf" "w"] [1 :call "vs.ir/ir-hashbuf-u8" [2 :call "vs.ir/ir-hashbuf-u8" [3 :call "vs.ir/ir-hashbuf-u8" [4 :call "vs.ir/ir-hashbuf-u8" [5 :var "buf"] [6 :var "w"]] [7 :any "no-axiom unsigned-bit-shift-right"]] [8 :any "no-axiom unsigned-bit-shift-right"]] [9 :any "no-axiom unsigned-bit-shift-right"]]]
-cost none :callee 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

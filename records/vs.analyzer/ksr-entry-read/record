@@ -2,20 +2,35 @@ vs-record 1
 name vs.analyzer/ksr-entry-read
 source src/vs/analyzer.vs
 span sha256:13910b5986610e962ba452214c07883dbf583be7a93f4b96f1c9725c4340483d 277
-module fn fn.wasm sha256:1a62717c8fa2fd038b0c85454407dc5746f2e792e14fd184ff4d529e8fc5ab6b 1931 kind=1
+module fn fn.wasm sha256:9b03bd2c4bf4e995c382d7dd2186e94c8bb1552596a6a44422adba188db59780 2924 kind=1
+module meta meta.wasm sha256:b55a6804354cfefe07446ed3b2c5a17120813638de9a823e4916e64880468d5a 683 kind=0
 leaf fn 0 "js-nth"
-leaf fn 1 "form-count"
-leaf fn 2 "vs.analyzer/mx="
-leaf fn 3 "vs.analyzer/ksr-path-prefix?"
-leaf fn 4 "vs.analyzer/reader-accum-new"
-leaf fn 5 "vs.analyzer/reader-accum-push"
-leaf fn 6 "vs.analyzer/make-vector"
-leaf fn 7 "vs.analyzer/ksr-materialize"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "form-count"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.analyzer/mx="
+leaf fn 5 "vs.analyzer/ksr-path-prefix?"
+leaf fn 6 "vs.analyzer/reader-accum-new"
+leaf fn 7 "vs.analyzer/reader-accum-push"
+leaf fn 8 "vs.analyzer/make-vector"
+leaf fn 9 "vs.analyzer/ksr-materialize"
+leaf meta 0 "vs.analyzer/ksr-entry-read"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ksr-entry-read"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ctx"
+leaf meta 10 "\x01path"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ksr-entry-chain
 inline vs.analyzer/ksr-slot-idx
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "form-nth"]]] [:any [:no-summary "form-nth"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ksr-entry-read" ["ctx" "path"] [1 :let "slots" [2 :any "no-axiom form-nth"] [3 :let "idx" [4 :call "vs.analyzer/ksr-slot-idx" [5 :var "slots"] [6 :var "path"]] [7 :if [8 :any "no-axiom >="] [9 :any "no-axiom form-nth"] [10 :if [11 :call "vs.analyzer/ksr-path-prefix?" [12 :var "slots"] [13 :var "path"]] [14 :call "vs.analyzer/ksr-materialize" [15 :var "slots"] [16 :call "vs.analyzer/ksr-entry-chain" [17 :var "slots"]] [18 :var "path"]] [19 :const nil]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

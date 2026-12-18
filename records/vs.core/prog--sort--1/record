@@ -1,17 +1,29 @@
 vs-record 1
 name vs.core/prog--sort--1
 source src/vs/core.vs
-span sha256:675e82451fc1b1024a583a949ca844fc6ba5a59c7b07ffdf1296100929ba1abc 103
+span sha256:5b0c3ce0e4a92071847dd72489f48f3a0a34ed957747b889da0a48f5535c46e0 127
 module fn fn.wasm sha256:192c8b369cce91af5c387a5d37d0eece29e3ce38bbf093d18db172c6e6f7b65c 447 kind=1
 module clo-18674515421dc8dc clo-18674515421dc8dc.wasm sha256:d0a6e1dd4be14c1c35a345083392952fcc6acacbacd46f061ffef8f538a6c109 374 kind=1 cid=clo-18674515421dc8dc capc=1 argc=0
+module meta meta.wasm sha256:22274b1ab0f0e64bfd474431ce776491ace774eb51a0311fc4bbd01dacaedeac 656 kind=0
 leaf fn 0 "clo-18674515421dc8dc"
 leaf fn 1 "clojure.lang.ArraySeq"
 leaf fn 2 "vs.core/lazy-seq-named"
 leaf clo-18674515421dc8dc 0 "vs.core/rt-nil"
 leaf clo-18674515421dc8dc 1 "vs.core/rt-sort"
+leaf meta 0 "vs.core/prog--sort--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--sort--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/frame-create"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--sort--1" ["c"] [1 :any "no-axiom vs.core/lazy-seq-named"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

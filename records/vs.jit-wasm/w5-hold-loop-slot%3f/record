@@ -2,20 +2,36 @@ vs-record 1
 name vs.jit-wasm/w5-hold-loop-slot?
 source src/vs/jit_wasm.vs
 span sha256:12f96d09565c55b701a9122cc328d7998759a8ea1a94c66190d6e278434e9306 126
-module fn fn.wasm sha256:672ee5138044cb7e2f9a376e225fe9058558e23e29a13865b9bbfe3a9de95733 2575 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit-wasm/-ACCB-TK"
-leaf fn 2 "lookup-value"
-leaf fn 3 "greater-or-equal"
+module fn fn.wasm sha256:ecd2722f5d0997fe1b023e84e019336ceb5989211f10e74c9eeb472731e62130 6703 kind=1
+module meta meta.wasm sha256:3d3645b211cd7bf4b23fc947cc3a130479c3cfb4716de1b2f81532e2a8c0c155 717 kind=0
+leaf fn 0 "vs.jit-wasm/-ACCB-TK"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/num-ge"
 leaf fn 4 "vs.jit-wasm/emit-gap"
-leaf fn 5 "nth"
-leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "nth"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.core/num-int"
+leaf meta 0 "vs.jit-wasm/w5-hold-loop-slot?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-hold-loop-slot?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01hf"
+leaf meta 10 "\x01flags"
+leaf meta 11 "\x01mts"
+leaf meta 12 "\x01i"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/w5-hold-mt?
 type 1 [:all [t0 t1 t2 t3 t4] [[:Seqable [:or :nil t1] t3] [:Seqable [:or :nil t2] t4]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :long] :boolean]]]
-typed 0 any,any,any,long>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-hold-loop-slot?" ["hf" "flags" "mts" "i"] [1 :if [2 :any "no-axiom >="] [3 :if [4 :call "vs.jit-wasm/w5-hold-mt?" [5 :call "vs.jit-wasm/-vnth" [6 :var "mts"] [7 :var "i"]]] [8 :any "no-axiom ="] [9 :const :false]] [10 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

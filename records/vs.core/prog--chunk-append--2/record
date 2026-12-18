@@ -1,13 +1,26 @@
 vs-record 1
 name vs.core/prog--chunk-append--2
 source src/vs/core.vs
-span sha256:17b1ad5adbc7bb25134f1a2f099b5b7c6ad9bebce8ed14985407518432fe858f 65
+span sha256:8e5eee5ab2f549901d207b76ca333f3d198e022a332c7643edf6674040bf985d 81
 module fn fn.wasm sha256:873ba2781b1f5716ccdc41f5412913415f3c828260292f37e634da937f09f66c 376 kind=1
+module meta meta.wasm sha256:592c30a9d9c5545ab6aad05181f9ac3f403fb15474097ff63ccf058ebca49983 684 kind=0
 leaf fn 0 "vs.core/rt-accpush"
 leaf fn 1 "vs.core/rt-nil"
+leaf meta 0 "vs.core/prog--chunk-append--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--chunk-append--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01b"
+leaf meta 10 "\x01x"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-nil"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--chunk-append--2" ["b" "x"] [1 :let "_" [2 :any "no-axiom vs.core/rt-accpush"] [3 :any "no-axiom vs.core/rt-nil"]]]
-cost none :any 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,27 +1,40 @@
 vs-record 1
 name vs.analyzer/num-predicate-name
 source src/vs/analyzer.vs
-span sha256:166eb258061e4385ae30217c9b2b420c7e9f1bccbb7ada7a221227f5352e896d 1055
-module fn fn.wasm sha256:577aa4d72b0f9745cd114d88f6bd2f3700d41f67a5cb87301124092342c76b36 1392 kind=1
+span sha256:febf31d3814ea61d0eb86a91f8a9feaaa47eb9af828fddfb2040c36856b55460 1045
+module fn fn.wasm sha256:b73570ea2f16c311f0a5f8824765c4b98c5335e5ff00168faf2578638a2c6d85 4344 kind=1
+module meta meta.wasm sha256:d0e58acfcd9c5390fb03adfbbe73341b52cebf027dba35453dc10e0b8e92e57b 675 kind=0
 leaf fn 0 "float?"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.core/num-float?"
-leaf fn 3 "double?"
-leaf fn 4 "integer?"
-leaf fn 5 "vs.core/num-integer?"
-leaf fn 6 "int?"
-leaf fn 7 "vs.core/num-int?"
-leaf fn 8 "rational?"
-leaf fn 9 "vs.core/num-rational?"
-leaf fn 10 "pos-int?"
-leaf fn 11 "vs.core/num-pos-int?"
-leaf fn 12 "neg-int?"
-leaf fn 13 "vs.core/num-neg-int?"
-leaf fn 14 "nat-int?"
-leaf fn 15 "vs.core/num-nat-int?"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/num-float?"
+leaf fn 4 "double?"
+leaf fn 5 "integer?"
+leaf fn 6 "vs.core/num-integer?"
+leaf fn 7 "int?"
+leaf fn 8 "vs.core/num-int?"
+leaf fn 9 "rational?"
+leaf fn 10 "vs.core/num-rational?"
+leaf fn 11 "pos-int?"
+leaf fn 12 "vs.core/num-pos-int?"
+leaf fn 13 "neg-int?"
+leaf fn 14 "vs.core/num-neg-int?"
+leaf fn 15 "nat-int?"
+leaf fn 16 "vs.core/num-nat-int?"
+leaf meta 0 "vs.analyzer/num-predicate-name"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01num-predicate-name"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:or :nil :string]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/num-predicate-name" ["nm"] [1 :if [2 :any "no-axiom ="] [3 :const :other] [4 :if [5 :any "no-axiom ="] [6 :const :other] [7 :if [8 :any "no-axiom ="] [9 :const :other] [10 :if [11 :any "no-axiom ="] [12 :const :other] [13 :if [14 :any "no-axiom ="] [15 :const :other] [16 :if [17 :any "no-axiom ="] [18 :const :other] [19 :if [20 :any "no-axiom ="] [21 :const :other] [22 :if [23 :any "no-axiom ="] [24 :const :other] [25 :const nil]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

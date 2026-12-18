@@ -1,15 +1,27 @@
 vs-record 1
 name vs.core/prog--commute--&
 source src/vs/core.vs
-span sha256:5990c018926b92d79e9d368ba1ccd4dd8e724ae872ed3f95a74f7ed373cb2ed5 106
+span sha256:0be0f7d0bd68adae5671e0747cd30be9f7d3194aef0a1a186979cc4fdbdec6db 138
 module fn fn.wasm sha256:89f3be3f781b917c96337cad90076acb14c278cdb2fa5f71d2fa9a280475d4ca 461 kind=1
+module meta meta.wasm sha256:8d25d04982994f1bc36a09bfc4b7f65760b8592bac97be080922cb4b6d2de500 662 kind=0
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-vcount"
 leaf fn 2 "vs.core/rt-vslice"
 leaf fn 3 "vs.core/prog-h-alter"
+leaf meta 0 "vs.core/prog--commute--&"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--commute--&"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/rt-nil"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--commute--&" ["v"] [1 :any "no-axiom vs.core/prog-h-alter"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

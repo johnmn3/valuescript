@@ -2,7 +2,8 @@ vs-record 1
 name vs.core/prog--coll?--1
 source src/vs/core.vs
 span sha256:40548da921499250bf5107e1ee2fbc45a5012b5f654f1417e497f97db32c9a14 188
-module fn fn.wasm sha256:aa94b356881396645067fb5813b683b80f2f5c9bbf14854e57e0879acf45c986 1930 kind=1
+module fn fn.wasm sha256:ab552be9aa84d39e8c9e0d9166536a05f69a2522f434860a0177ab15b26da229 2316 kind=1
+module meta meta.wasm sha256:e95a299ddf6b581fe49cf0224ad8adfc07ca3f5620acd4a03097bb526e378a5b 658 kind=0
 leaf fn 0 "clojure.lang.IPersistentCollection"
 leaf fn 1 "vs.core/prog-h-implements?"
 leaf fn 2 "vs.core/line-view?"
@@ -12,16 +13,28 @@ leaf fn 5 "vs.core/rt-vecform?"
 leaf fn 6 "vs.core/rt-acc?"
 leaf fn 7 "vs.core/rt-seqview?"
 leaf fn 8 "vs.core/rt-arr-kind"
-leaf fn 9 "values-equal"
-leaf fn 10 "vs.core/rt-klist?"
-leaf fn 11 "vs.core/rt-lazy?"
-leaf fn 12 "vs.core/line-range?"
-leaf fn 13 "vs.core/prog-h-coll-map?"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-equals"
+leaf fn 11 "vs.core/rt-klist?"
+leaf fn 12 "vs.core/rt-lazy?"
+leaf fn 13 "vs.core/line-range?"
+leaf fn 14 "vs.core/prog-h-coll-map?"
+leaf meta 0 "vs.core/prog--coll?--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--coll?--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-pred-seq?
 inline vs.core/prog-h-pred-uvec?
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-rec-struct?"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--coll?--1" ["x"] [1 :if [2 :any "no-axiom vs.core/prog-h-implements?"] [3 :const :true] [4 :if [5 :any "no-axiom vs.core/prog-h-pred-uvec?"] [6 :const :true] [7 :if [8 :any "no-axiom vs.core/prog-h-pred-seq?"] [9 :const :true] [10 :any "no-axiom vs.core/prog-h-coll-map?"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

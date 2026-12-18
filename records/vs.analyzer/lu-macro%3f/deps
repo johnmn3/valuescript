@@ -1,3 +1,5 @@
+clojure.core/merge
+list
 nil?
 not
 reader-symbol-name
@@ -7,6 +9,10 @@ vs.analyzer/local-head?
 vs.analyzer/mx-macro-for-head
 vs.analyzer/ns-macro-get
 vs.analyzer/ns-refer-macro
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/builtin-macro-name?
 vs.macros/defn-core

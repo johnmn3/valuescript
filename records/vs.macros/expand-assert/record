@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/expand-assert
 source src/vs/macros.vs
 span sha256:62fcb6c1281c167e75bdbe1bcff47427fe253d5d112f57313e971b76598608fe 603
-module fn fn.wasm sha256:af826cb37b59ba9f261911f095985c705374dfa58596affc986b7e74bd2582ea 5611 kind=1
+module fn fn.wasm sha256:82ed1a7c04cb7d3539a9627a0f25ebd46b52330c9975e3762001bf7f731be8f2 10138 kind=1
+module meta meta.wasm sha256:cbd510b360d3a09219966ce54d324b7fa1b45da4cc4e6e3c90d77204aad83a9b 677 kind=0
 leaf fn 0 "pr-str"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "quote"
@@ -11,22 +12,39 @@ leaf fn 4 "vs.kernel-collections/reader_accum_push"
 leaf fn 5 "vs.form-runtime/isVector"
 leaf fn 6 "vs.form-runtime/isList"
 leaf fn 7 "vs.form-runtime/formCount"
-leaf fn 8 "vs.macros/-fnth"
-leaf fn 9 "vs.form-runtime/makeList"
-leaf fn 10 "when"
-leaf fn 11 "*assert*"
-leaf fn 12 "throw"
-leaf fn 13 "prog-h-throwable"
-leaf fn 14 "vs.core"
-leaf fn 15 "vs.macros/-strict-eq"
-leaf fn 16 ""
-leaf fn 17 "str"
-leaf fn 18 "Assert failed: "
-leaf fn 19 "vs.form-runtime/makeVector"
-leaf fn 20 "\x0a"
-leaf fn 21 "vs.macros/-form-into"
-leaf fn 22 "java.lang.AssertionError"
-leaf fn 23 "vs.macros/-if-not2"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.macros/-fnth"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "vs.form-runtime/makeList"
+leaf fn 12 "when"
+leaf fn 13 "*assert*"
+leaf fn 14 "throw"
+leaf fn 15 "prog-h-throwable"
+leaf fn 16 "vs.core"
+leaf fn 17 "vs.macros/-strict-eq"
+leaf fn 18 ""
+leaf fn 19 "str"
+leaf fn 20 "Assert failed: "
+leaf fn 21 "vs.form-runtime/makeVector"
+leaf fn 22 "\x0a"
+leaf fn 23 "vs.macros/-form-into"
+leaf fn 24 "java.lang.AssertionError"
+leaf fn 25 "vs.macros/-if-not2"
+leaf meta 0 "vs.macros/expand-assert"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01expand-assert"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01expr"
+leaf meta 10 "\x01msg"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list2
 inline vs.macros/-list3
 inline vs.macros/-make-list
@@ -35,8 +53,5 @@ inline vs.macros/-truthy?
 inline vs.macros/-vec2
 inline vs.macros/-vec3
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/expand-assert" ["expr" "msg"] [1 :let "shown" [2 :call "vs.macros/-list2" [3 :call "vs.macros/-sym" [4 :const :other]] [5 :call "vs.macros/-list2" [6 :call "vs.macros/-sym" [7 :const :other]] [8 :var "expr"]]] [9 :call "vs.macros/-list3" [10 :call "vs.macros/-sym" [11 :const :other]] [12 :call "vs.macros/-sym" [13 :const :other]] [14 :call "vs.macros/-if-not2" [15 :var "expr"] [16 :call "vs.macros/-list2" [17 :call "vs.macros/-sym" [18 :const :other]] [19 :call "vs.macros/-list3" [20 :call "vs.reader-host/sym" [21 :const :other] [22 :const :other]] [23 :const :other] [24 :if [25 :call "vs.macros/-truthy?" [26 :var "msg"]] [27 :call "vs.macros/-make-list" [28 :call "vs.macros/-form-into" [29 :call "vs.macros/-vec2" [30 :call "vs.macros/-sym" [31 :const :other]] [32 :const :other]] [33 :call "vs.macros/-vec3" [34 :var "msg"] [35 :const :other] [36 :var "shown"]]]] [37 :call "vs.macros/-list3" [38 :call "vs.macros/-sym" [39 :const :other]] [40 :const :other] [41 :var "shown"]]]]]]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

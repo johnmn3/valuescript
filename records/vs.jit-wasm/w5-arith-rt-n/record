@@ -2,20 +2,35 @@ vs-record 1
 name vs.jit-wasm/w5-arith-rt-n
 source src/vs/jit_wasm.vs
 span sha256:6e46f314bb9590713bc45fa5632ce381c617affb30fcd7c523c0b502c5c51f1a 156
-module fn fn.wasm sha256:0975ec8f53955e3f682ad70a58ca9eaf688161a98388aeeae40b5654405bc7bb 1090 kind=1
+module fn fn.wasm sha256:08776dca3c926db156295ae8d2dc1b7af9e6032deafa78c3305302702b752154 3768 kind=1
+module meta meta.wasm sha256:8f1b7097c01ef0a1d4dcd6d85619a05c1088c6585c673ac30fd7a3d372958ad4 696 kind=0
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "values-equal"
-leaf fn 3 "kind"
-leaf fn 4 "value"
-leaf fn 5 "greater-or-equal"
-leaf fn 6 "less-or-equal"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "kind"
+leaf fn 5 "value"
+leaf fn 6 "vs.core/num-ge"
+leaf fn 7 "vs.core/num-le"
+leaf fn 8 "vs.core/num-lt"
+leaf meta 0 "vs.jit-wasm/w5-arith-rt-n"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-arith-rt-n"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01argc"
+leaf meta 11 "\x01env"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-fold-safe-int-lit?
 type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] t1 t2] :long]]]
-typed 0 any,any,any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-arith-rt-n" ["node" "argc" "env"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :if [6 :call "vs.jit-wasm/w5-fold-safe-int-lit?" [7 :call "vs.jit-wasm/call-arg" [8 :var "node"] [9 :var "i"]]] [10 :recur [11 :any "no-axiom +"]] [12 :const 124]] [13 :const 127]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

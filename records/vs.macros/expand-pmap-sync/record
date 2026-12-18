@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/expand-pmap-sync
 source src/vs/macros.vs
 span sha256:1d9cfb690f1c8e2c8154655da20bdd82775f26bc0190bdd385768959b500c810 343
-module fn fn.wasm sha256:2c32da84a45187646e8aa7733f74ad9254ef0618d86c7bdb84c430667008708e 3040 kind=1
+module fn fn.wasm sha256:e9a73ed7c31b03c7c061ffd130fd445833b22e618148cc0f7e29db5185293a43 4053 kind=1
+module meta meta.wasm sha256:37a24fde790a1a4251a53ce912e174a3844762b3c12d56b3c28e84e50cd50c6d 700 kind=0
 leaf fn 0 "vs.macros/-strict-eq"
 leaf fn 1 ""
 leaf fn 2 "java.lang.IllegalArgumentException"
@@ -18,16 +19,31 @@ leaf fn 11 "vs.kernel-collections/reader_accum_push"
 leaf fn 12 "vs.form-runtime/isVector"
 leaf fn 13 "vs.form-runtime/isList"
 leaf fn 14 "vs.form-runtime/formCount"
-leaf fn 15 "vs.macros/-fnth"
-leaf fn 16 "vs.form-runtime/makeList"
+leaf fn 15 "vs.core/rt-lng-bits"
+leaf fn 16 "vs.macros/-fnth"
+leaf fn 17 "vs.core/num-lt"
+leaf fn 18 "vs.form-runtime/makeList"
+leaf meta 0 "vs.macros/expand-pmap-sync"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01expand-pmap-sync"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01coll"
+leaf meta 11 "\x01combiner"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list3
 inline vs.macros/-list4
 inline vs.macros/-sym
 inline vs.macros/-throw-err
 inline vs.macros/-truthy?
 type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] [:or :nil t1] t2] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/expand-pmap-sync" ["f" "coll" "combiner"] [1 :if [2 :any "no-axiom not"] [3 :call "vs.macros/-throw-err" [4 :const :other]] [5 :if [6 :any "no-axiom not"] [7 :call "vs.macros/-throw-err" [8 :const :other]] [9 :if [10 :call "vs.macros/-defined?" [11 :var "combiner"]] [12 :call "vs.macros/-list4" [13 :call "vs.macros/-sym" [14 :const :other]] [15 :var "f"] [16 :var "coll"] [17 :var "combiner"]] [18 :call "vs.macros/-list3" [19 :call "vs.macros/-sym" [20 :const :other]] [21 :var "f"] [22 :var "coll"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

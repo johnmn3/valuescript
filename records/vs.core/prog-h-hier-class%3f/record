@@ -1,18 +1,30 @@
 vs-record 1
 name vs.core/prog-h-hier-class?
 source src/vs/core.vs
-span sha256:6eacaa8c9290638fcf398d017458a4578a00db4868abc9ac879e0a2e022e6411 133
-module fn fn.wasm sha256:035a8a6639b79b6bf5affef222cc8fb890882555373ae0bb5d6c05736364b64b 682 kind=1
+span sha256:e40fe815ed71f2745b462fc31ac778262189c393ccbb5f133d40ef9e98b20755 157
+module fn fn.wasm sha256:69473c7e578f2d1c944dd91e225eaa5c88afc3239d12bd8cd873d6aec697494e 704 kind=1
+module meta meta.wasm sha256:173143e9f8484548caab5779648c3fa42809eab5054a88a58fe3b460f0a82b74 666 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
 leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "vs.core/-c2-get3"
 leaf fn 5 "java.lang.Class"
-leaf fn 6 "values-equal"
+leaf fn 6 "vs.core/num-equals"
+leaf meta 0 "vs.core/prog-h-hier-class?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-hier-class?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-hier-class?" ["x"] [1 :if [2 :op "rt-map?" ["any"] [3 :var "x"]] [4 :if [5 :any "no-axiom vs.core/rt-sorted?"] [6 :const :false] [7 :any "no-axiom ="]] [8 :const :false]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

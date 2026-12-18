@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog--read+string--2
 source src/vs/core.vs
-span sha256:ab4e14b483451b1cff5818c72b84667ee826ffae7a08d1d05e1b4fa62392cff7 140
+span sha256:36d01f3a1980374212d940c59fa71d63cc9c1aea8e35c3c709675d07de5890ef 148
 module fn fn.wasm sha256:bfa2aaa5cbf5d9f644986b0dff2ff53a239a89ce2c70484ce202aca6ffdf9326 760 kind=1
+module meta meta.wasm sha256:b4379f452c557f679f4a5250c5ce1bb4711fc36da7bd9c136ac140d0fb97ed4f 685 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:eof"
 leaf fn 2 "vs.core/prog--contains?--2"
@@ -11,11 +12,23 @@ leaf fn 4 "vs.core/-c2-get3"
 leaf fn 5 "vs.core/prog-h-read2"
 leaf fn 6 "vs.core/rt-seqat"
 leaf fn 7 "vs.core/prog-h-trim-ws"
+leaf meta 0 "vs.core/prog--read+string--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--read+string--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01opts"
+leaf meta 10 "\x01s"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-read+string
 inline vs.core/prog-h-read-opts-eof
 type 1 [:all [t0] [] [:fn [[[:any :recursive-type] t0] [:tuple [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-ssub"]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--read+string--2" ["opts" "s"] [1 :any "no-axiom vs.core/prog-h-read+string"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

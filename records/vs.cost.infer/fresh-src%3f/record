@@ -2,12 +2,13 @@ vs-record 1
 name vs.cost.infer/fresh-src?
 source src/vs/cost/infer.vs
 span sha256:3b305e8668402e1d45ffe9eca5a7587260c61e421370ef54bfade0f85039a7af 434
-module fn fn.wasm sha256:791ccca21f86a2f2377fd6f7fdeaea50299d4b8479dec964f5a5e7f5ed629b45 1296 kind=1
+module fn fn.wasm sha256:569e0a8f244c86fedccb0ce5d893e259de0c12bff2d3ba3e5a0bd8f129fcb681 2116 kind=1
 module clo-a2f2756ffa93c010 clo-a2f2756ffa93c010.wasm sha256:b9a6d49ce37799610365575b57d14d179d246dd76a6707e8f68577827384e5b9 377 kind=1 cid=clo-a2f2756ffa93c010 capc=4 argc=1
+module meta meta.wasm sha256:fccb054126a9cb04d750e6bd17cb76cbb04554d2b6c1be06175e2e23169e3404 1019 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "identity"
 leaf fn 2 "\x02:const"
-leaf fn 3 "values-equal"
+leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "vs.core/num-integer?"
 leaf fn 5 "\x02:op"
 leaf fn 6 "number"
@@ -18,16 +19,37 @@ leaf fn 10 "\x02:answers"
 leaf fn 11 "\x02:var"
 leaf fn 12 "vs.cost.infer/in?"
 leaf fn 13 "\x02:vs.cost.infer/absent"
-leaf fn 14 "values-not-equal"
+leaf fn 14 "identical?"
 leaf fn 15 "clo-a2f2756ffa93c010"
 leaf fn 16 "vs.cost.infer/v-every?"
 leaf clo-a2f2756ffa93c010 0 "conj"
 leaf clo-a2f2756ffa93c010 1 "vs.cost.infer/fresh-src?"
+leaf meta 0 "vs.cost.infer/fresh-src?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01fresh-src?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "raw-result?'s test of one node: is it a number made in raw flight, a local judged by its sources in src (seen: the\x0a   locals on the way, a cycle through them adds nothing)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ctx"
+leaf meta 12 "\x01src"
+leaf meta 13 "\x01seen"
+leaf meta 14 "\x01_"
+leaf meta 15 "\x01k"
+leaf meta 16 "\x01a"
+leaf meta 17 "\x01b"
+leaf meta 18 "vs.core/rt-vec-lit"
+leaf meta 19 "\x02:private"
+leaf meta 20 "zipmap"
+leaf meta 21 "list"
+leaf meta 22 "merge"
+leaf meta 23 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/m-has?
 inline vs.cost.infer/scalar
 type 1 [:all [t0 t1 t2 t3 t4] [[:Get t0 [:key :axioms] t4] [:Get t1 :nil :keyword] [:Get t2 [:key :answers] t3] [:Get t4 [:tuple :nil :nil] t2]] [:fn [[t0 t1 :none [:any [:no-instance :Seqable ":keyword"]]] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/fresh-src?" ["ctx" "src" "seen" "p__3"] [1 :let "vec__0" [2 :var "p__3"] [3 :let "_" [4 :any "no-axiom clojure.core/nth"] [5 :let "k" [6 :any "no-axiom clojure.core/nth"] [7 :let "a" [8 :any "no-axiom clojure.core/nth"] [9 :let "b" [10 :any "no-axiom clojure.core/nth"] [11 :let "case__0" [12 :var "k"] [13 :if [14 :any "no-axiom ="] [15 :any "no-axiom vs.core/num-integer?"] [16 :if [17 :any "no-axiom ="] [18 :any "no-axiom ="] [19 :if [20 :any "no-axiom ="] [21 :let "or__0" [22 :call "vs.cost.infer/in?" [23 :var "seen"] [24 :var "a"]] [25 :if [26 :var "or__0"] [27 :var "or__0"] [28 :let "and__0" [29 :call "vs.cost.infer/m-has?" [30 :var "src"] [31 :var "a"]] [32 :if [33 :var "and__0"] [34 :call "vs.cost.infer/v-every?" [35 :fn []] [36 :any "dom get"]] [37 :var "and__0"]]]]] [38 :const :false]]]]]]]]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

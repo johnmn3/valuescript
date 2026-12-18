@@ -2,22 +2,38 @@ vs-record 1
 name vs.analyzer/eo-unknown-call
 source src/vs/analyzer.vs
 span sha256:687974b16c9d906f5d7da5db2d7fbbd822cd5ef613e175509ddc462dc78e0a22 168
-module fn fn.wasm sha256:35ac055e1713014beb551c612377a11a3acfb8b1ea7702fd834d6e18f83c9f78 887 kind=1
+module fn fn.wasm sha256:12ab60d5dfe029eec2988eba22794f42d81e0460a1709ed6718719cf43e2fbc0 1307 kind=1
+module meta meta.wasm sha256:5745d26d5851605a42cc98aba832ee760dd2cc6051df5f874c916c3d613fec8c 682 kind=0
 leaf fn 0 "vs.analyzer/eo-lab"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "reset!"
-leaf fn 4 "vs.core/rt-drop-own"
-leaf fn 5 "form-count"
-leaf fn 6 "js-nth"
-leaf fn 7 "vs.analyzer/eo-walk"
-leaf fn 8 "vs.analyzer/eo-fate!"
-leaf fn 9 "vs.analyzer/eo-unknown"
+leaf fn 3 "vs.core/num-bnot"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "reset!"
+leaf fn 6 "vs.core/rt-drop-own"
+leaf fn 7 "form-count"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "js-nth"
+leaf fn 10 "vs.analyzer/eo-walk"
+leaf fn 11 "vs.analyzer/eo-fate!"
+leaf fn 12 "vs.analyzer/eo-unknown"
+leaf meta 0 "vs.analyzer/eo-unknown-call"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-unknown-call"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01env"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-args-escape
 inline vs.analyzer/eo-label!
 type 1 [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any :ambiguous]] [:tuple [:tuple :long :long :string]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-unknown-call" ["f" "env"] [1 :let "_" [2 :any "no-axiom vs.core/rt-drop-own"] [3 :let "_'1" [4 :any "no-axiom vs.core/rt-drop-own"] [5 :any "op var"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

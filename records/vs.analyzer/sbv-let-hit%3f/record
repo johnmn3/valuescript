@@ -1,23 +1,42 @@
 vs-record 1
 name vs.analyzer/sbv-let-hit?
 source src/vs/analyzer.vs
-span sha256:fc44566256c5757130a12276d1e589ea9722e8f391dffdfc18a00ef6c0d69d2f 225
-module fn fn.wasm sha256:d7cd8311c294722cbdcfd17d302ed993078dda969b05bc67de818e1df6db39ea 1456 kind=1
-leaf fn 0 "vs.analyzer/sbv-mode"
+span sha256:c6b40d69d8d22f093d89c0e8e2530d31d70aeaea70acfb1bb6bc23dad1f21a2c 231
+module fn fn.wasm sha256:cf572181679944653f944cc22d6ca780296a576b14fdab1f6704f2a5af2c2180 2494 kind=1
+module meta meta.wasm sha256:6869d417dff2158710b02e74ac167decf8325cfce89a589d787a2c2a1cd4824c 663 kind=0
+leaf fn 0 "vs.analyzer/shape-off-keys"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "values-equal"
-leaf fn 4 "VS_SBV"
-leaf fn 5 "System/getenv"
-leaf fn 6 "0"
-leaf fn 7 "reset!"
-leaf fn 8 "form-count"
-leaf fn 9 "js-nth"
-leaf fn 10 "vs.analyzer/sbv-pat?"
-inline vs.analyzer/sbv-on?
+leaf fn 3 "VS_SHAPE_OFF"
+leaf fn 4 "System/getenv"
+leaf fn 5 "vs.analyzer/shape-off-parse"
+leaf fn 6 "reset!"
+leaf fn 7 "vs.core/rt-count-raw"
+leaf fn 8 "vs.core/char-count"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "nth"
+leaf fn 11 "sbv"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "vs.analyzer/sbv-on?"
+leaf fn 14 "form-count"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "js-nth"
+leaf fn 17 "vs.analyzer/sbv-pat?"
+leaf meta 0 "vs.analyzer/sbv-let-hit?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sbv-let-hit?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bv"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+inline vs.analyzer/sbv-shape-on?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/sbv-let-hit?" ["bv"] [1 :if [2 :call "vs.analyzer/sbv-on?"] [3 :loop [["i" [4 :const 0]]] [5 :if [6 :any "no-axiom <"] [7 :if [8 :let "and__0" [9 :call "vs.analyzer/sbv-pat?" [10 :any "no-axiom form-nth"]] [11 :if [12 :var "and__0"] [13 :any "no-axiom form-vector?"] [14 :var "and__0"]]] [15 :const :true] [16 :recur [17 :any "no-axiom +"]]] [18 :const :false]]] [19 :const :false]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

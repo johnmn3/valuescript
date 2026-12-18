@@ -2,17 +2,39 @@ vs-record 1
 name vs.macros/-agg-splice-closure-names
 source src/vs/macros.vs
 span sha256:4b7e155452a0673f3ef28bd62f2b32aa3979e70065785fb266d0929da5fade44 497
-module fn fn.wasm sha256:942ca71d47b0594ae4bf364d00e9e6cdf40fd6a132d682b9408f62c9eeaabaa5 3506 kind=1
+module fn fn.wasm sha256:3dfb1cd226828d8bea871eadb8cfdb3b20e5cadf2dd0eea993ed9977d92199a8 9532 kind=1
+module meta meta.wasm sha256:bd986ad53c47685d50f1e279e7365216cc85e8eaaaa344d38bb230c1a768eaff 796 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"
-leaf fn 2 "vs.macros/-fnth"
-leaf fn 3 "vs.macros/-strict-eq"
-leaf fn 4 "str"
-leaf fn 5 "greater-or-equal"
-leaf fn 6 "vs.form-runtime/isVector"
-leaf fn 7 "vs.form-runtime/isList"
-leaf fn 8 "vs.kernel-collections/reader_accum_push"
-leaf fn 9 "vs.form-runtime/makeVector"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.macros/-fnth"
+leaf fn 4 "vs.macros/-strict-eq"
+leaf fn 5 "str"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/num-ge"
+leaf fn 8 "vs.form-runtime/isVector"
+leaf fn 9 "vs.form-runtime/isList"
+leaf fn 10 "vs.kernel-collections/reader_accum_push"
+leaf fn 11 "vs.form-runtime/makeVector"
+leaf meta 0 "vs.macros/-agg-splice-closure-names"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-agg-splice-closure-names"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01free"
+leaf meta 10 "\x01defs"
+leaf meta 11 "\x01qprefix"
+leaf meta 12 "\x01gname"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-agg-defs-index
@@ -20,8 +42,5 @@ inline vs.macros/-agg-in-strs?
 inline vs.macros/-make-vector
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:any [:interop "undefined"]] t2] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-agg-splice-closure-names" ["free" "defs" "qprefix" "gname"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "free"]] [4 :loop [["i" [5 :const 0]] ["a" [6 :call "vs.macros/-acc0"]]] [7 :if [8 :any "no-axiom <"] [9 :let "nm" [10 :call "vs.macros/-fnth" [11 :var "free"] [12 :var "i"]] [13 :recur [14 :any "no-axiom +"] [15 :if [16 :let "and__0" [17 :any "no-axiom not"] [18 :if [19 :var "and__0"] [20 :let "and__1" [21 :any "no-axiom >="] [22 :if [23 :var "and__1"] [24 :any "no-axiom not"] [25 :var "and__1"]]] [26 :var "and__0"]]] [27 :call "vs.macros/-acc-push" [28 :var "a"] [29 :var "nm"]] [30 :var "a"]]]] [31 :call "vs.macros/-make-vector" [32 :var "a"]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

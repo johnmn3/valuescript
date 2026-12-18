@@ -1,18 +1,33 @@
 vs-record 1
 name vs.core/prog--js--kr-alloc_blocks--2
 source src/vs/core.vs
-span sha256:0133e739ff37698e90ba73ee0457a3ac134dd5d43a7e0a6d1a560ac5b27bdafd 158
-module fn fn.wasm sha256:2134979d6ecee81d90a87cadde246cb4feb6a902b326f0cc9f512bd6de77a843 669 kind=1
+span sha256:b6c4fbedf1800ca4dc5c8176c7026b33a69d8c7ff415d55c3fb170d367da4055 182
+module fn fn.wasm sha256:005aabbacbac943e3975cdfbc476db77bb580583e66c4d0eaac93dd0d3b2eb72 1169 kind=1
+module meta meta.wasm sha256:b91575a918f7e1ea11262ec2779621893e040b86b90eb6836ee9eab17ef5c4c6 700 kind=0
 leaf fn 0 "vs.core/rt-alloc-blocks"
 leaf fn 1 "vs.core/rt-kstat-at"
 leaf fn 2 "vs.core/rt-accnew"
-leaf fn 3 "vs.core/rt-accpush"
-leaf fn 4 "vs.core/rt-accvec"
-leaf fn 5 "vs.core/rt-kstat-free"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/rt-accpush"
+leaf fn 5 "vs.core/rt-accvec"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/rt-kstat-free"
+leaf meta 0 "vs.core/prog--js--kr-alloc_blocks--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--js--kr-alloc_blocks--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01cls"
+leaf meta 10 "\x01n"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-kstat-vec
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-accvec"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--js--kr-alloc_blocks--2" ["cls" "n"] [1 :let "s" [2 :any "no-axiom vs.core/rt-alloc-blocks"] [3 :let "v" [4 :any "no-axiom vs.core/prog-h-kstat-vec"] [5 :let "_" [6 :any "no-axiom vs.core/rt-kstat-free"] [7 :var "v"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

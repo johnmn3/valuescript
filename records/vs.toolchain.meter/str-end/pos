@@ -1,7 +1,10 @@
 == fn
 vs-pos 1 relative
-b0+15 2 1 26 1 40
-b0+23 2 1 23 1 53
-b0+53 2 1 41 1 52 vs.toolchain.meter/uleb
-b0+345 2 1 23 1 53
-b0+346 0 0 0 0 0
+b0+122 2 1 26 1 40
+b0+130 2 1 41 1 52 vs.toolchain.meter/uleb
+b0+469 2 1 23 1 53
+b0+473 0 0 0 0 0
+b0+474 2 1 26 1 40
+b0+482 2 1 41 1 52 vs.toolchain.meter/uleb
+b0+825 2 1 23 1 53
+b0+829 0 0 0 0 0

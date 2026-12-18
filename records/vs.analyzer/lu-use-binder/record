@@ -2,23 +2,45 @@ vs-record 1
 name vs.analyzer/lu-use-binder
 source src/vs/analyzer.vs
 span sha256:532f10a32c6a12c590df21fdbcedd357716f2580d65113bd784c77198f20df9e 1220
-module fn fn.wasm sha256:be8e9777bdc16dd790fa52b791e36350b9db2d3f5d8513d140512328499c39aa 3972 kind=1
+module fn fn.wasm sha256:dee2c4e9ef782a84c3923a4f6f962d21d3b4d176c65d0eb1c0c26b14a5f14679 5421 kind=1
+module meta meta.wasm sha256:574e85b9e03aa53aa5e88963f805cdb892535d825216e239aa1b1a3309188486 772 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "vs.analyzer/lu-mentions?"
-leaf fn 3 "loop"
-leaf fn 4 "values-equal"
-leaf fn 5 "loop*"
-leaf fn 6 "vs.analyzer/lu-use"
-leaf fn 7 "greater-than"
-leaf fn 8 "if-let"
-leaf fn 9 "if-some"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/lu-mentions?"
+leaf fn 4 "loop"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "loop*"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.analyzer/lu-use"
+leaf fn 10 "if-let"
+leaf fn 11 "if-some"
+leaf fn 12 "vs.core/num-sub"
+leaf meta 0 "vs.analyzer/lu-use-binder"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lu-use-binder"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01x"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01scope"
+leaf meta 13 "\x01tail"
+leaf meta 14 "\x01lp"
+leaf meta 15 "\x01hn"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/lu-max
 inline vs.analyzer/lu-use-from
 inline vs.analyzer/lu-x?
-type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:or :nil t1] [:or :nil t2] [:or :boolean :nil] :nil [:any [:no-summary "reader-symbol-name"]]] :long]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/lu-use-binder" ["f" "x" "ns" "scope" "tail" "lp" "hn"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "bv" [4 :if [5 :any "no-axiom >"] [6 :any "no-axiom form-nth"] [7 :const nil]] [8 :if [9 :any "no-axiom not"] [10 :if [11 :call "vs.analyzer/lu-mentions?" [12 :var "f"] [13 :var "x"]] [14 :const 2] [15 :const 0]] [16 :let "bn" [17 :any "no-axiom form-count"] [18 :let "nested-loop?" [19 :let "or__0" [20 :any "no-axiom ="] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :any "no-axiom ="]]] [25 :let "lp2" [26 :if [27 :var "nested-loop?"] [28 :const nil] [29 :var "lp"]] [30 :let "tail2" [31 :if [32 :var "nested-loop?"] [33 :const :false] [34 :var "tail"]] [35 :loop [["i" [36 :const 0]] ["u" [37 :const 0]]] [38 :if [39 :any "no-axiom <"] [40 :let "t" [41 :any "no-axiom form-nth"] [42 :let "u2" [43 :call "vs.analyzer/lu-max" [44 :var "u"] [45 :call "vs.analyzer/lu-use" [46 :any "no-axiom form-nth"] [47 :var "x"] [48 :var "ns"] [49 :var "scope"] [50 :const :false] [51 :var "lp"]]] [52 :if [53 :any "no-axiom not"] [54 :if [55 :call "vs.analyzer/lu-mentions?" [56 :var "f"] [57 :var "x"]] [58 :const 2] [59 :const 0]] [60 :if [61 :call "vs.analyzer/lu-x?" [62 :var "t"] [63 :var "x"]] [64 :if [65 :let "or__0'1" [66 :call "vs.analyzer/lu-mentions?" [67 :var "bv"] [68 :var "x"]] [69 :if [70 :var "or__0'1"] [71 :var "or__0'1"] [72 :any "no-axiom >"]]] [73 :const 2] [74 :var "u2"]] [75 :recur [76 :any "no-axiom +"] [77 :var "u2"]]]]]] [78 :if [79 :let "or__0'2" [80 :any "no-axiom ="] [81 :if [82 :var "or__0'2"] [83 :var "or__0'2"] [84 :any "no-axiom ="]]] [85 :call "vs.analyzer/lu-max" [86 :var "u"] [87 :call "vs.analyzer/lu-max" [88 :if [89 :any "no-axiom >"] [90 :call "vs.analyzer/lu-use" [91 :any "no-axiom form-nth"] [92 :var "x"] [93 :var "ns"] [94 :var "scope"] [95 :var "tail2"] [96 :var "lp2"]] [97 :const 0]] [98 :if [99 :any "no-axiom >"] [100 :call "vs.analyzer/lu-use" [101 :any "no-axiom form-nth"] [102 :var "x"] [103 :var "ns"] [104 :var "scope"] [105 :var "tail2"] [106 :var "lp2"]] [107 :const 0]]]] [108 :loop [["j" [109 :const 2]] ["v" [110 :var "u"]]] [111 :if [112 :any "no-axiom <"] [113 :recur [114 :any "no-axiom +"] [115 :call "vs.analyzer/lu-max" [116 :var "v"] [117 :call "vs.analyzer/lu-use" [118 :any "no-axiom form-nth"] [119 :var "x"] [120 :var "ns"] [121 :var "scope"] [122 :let "and__0" [123 :var "tail2"] [124 :if [125 :var "and__0"] [126 :any "no-axiom ="] [127 :var "and__0"]]] [128 :var "lp2"]]]] [129 :var "v"]]]]]]]]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:or :nil t1] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :boolean :nil] :nil [:any [:no-summary "reader-symbol-name"]]] :long]]]
+typed 0 any,any,any,any,any,any,any>long fn$t0
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

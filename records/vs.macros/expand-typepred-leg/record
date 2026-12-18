@@ -2,29 +2,45 @@ vs-record 1
 name vs.macros/expand-typepred-leg
 source src/vs/macros.vs
 span sha256:87c501f9a808d0062fe4b619dfc9a209b5e284a2b4346246f1a4b3faccc0c8cf 280
-module fn fn.wasm sha256:25105d8d1c3dc43c81c8f3dd839694252ef4f2fdb3a6c74a0bb1f8411f4ef32f 2582 kind=1
+module fn fn.wasm sha256:dd79f21a79b2e4fdf2ff02376be4b77cacac6ccce4e9975529c68c8974fa4571 9057 kind=1
+module meta meta.wasm sha256:e940ac42d8b3f509147d4c7d650b917ddae1e430921144a387b7f6584fc26331 697 kind=0
 leaf fn 0 "satisfies?"
-leaf fn 1 "values-equal"
-leaf fn 2 "--vs-sat?"
-leaf fn 3 "str"
-leaf fn 4 "vs.reader-host/sym"
-leaf fn 5 "vs.kernel-collections/reader_accum_new"
-leaf fn 6 "vs.kernel-collections/reader_accum_push"
-leaf fn 7 "vs.form-runtime/isVector"
-leaf fn 8 "vs.form-runtime/isList"
-leaf fn 9 "vs.form-runtime/formCount"
-leaf fn 10 "vs.macros/-fnth"
-leaf fn 11 "vs.form-runtime/makeList"
-leaf fn 12 "="
-leaf fn 13 "prog-h-vs-type"
-leaf fn 14 "vs.core"
-leaf fn 15 "prog-h-type-key"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "--vs-sat?"
+leaf fn 4 "str"
+leaf fn 5 "vs.reader-host/sym"
+leaf fn 6 "vs.kernel-collections/reader_accum_new"
+leaf fn 7 "vs.kernel-collections/reader_accum_push"
+leaf fn 8 "vs.form-runtime/isVector"
+leaf fn 9 "vs.form-runtime/isList"
+leaf fn 10 "vs.form-runtime/formCount"
+leaf fn 11 "vs.macros/-fnth"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "vs.form-runtime/makeList"
+leaf fn 14 "="
+leaf fn 15 "prog-h-vs-type"
+leaf fn 16 "vs.core"
+leaf fn 17 "prog-h-type-key"
+leaf meta 0 "vs.macros/expand-typepred-leg"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01expand-typepred-leg"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "\x01t"
+leaf meta 11 "\x01x"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list2
 inline vs.macros/-list3
 inline vs.macros/-sym
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/expand-typepred-leg" ["nm" "t" "x"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.macros/-list2" [4 :call "vs.macros/-sym" [5 :any "str of other than a text and a raw number"]] [6 :var "x"]] [7 :call "vs.macros/-list3" [8 :call "vs.macros/-sym" [9 :const :other]] [10 :call "vs.macros/-list2" [11 :call "vs.reader-host/sym" [12 :const :other] [13 :const :other]] [14 :var "x"]] [15 :call "vs.macros/-list2" [16 :call "vs.reader-host/sym" [17 :const :other] [18 :const :other]] [19 :var "t"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

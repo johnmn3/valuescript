@@ -1,0 +1,78 @@
+vs-record 1
+name vs.macros/-f1-armr
+source src/vs/macros.vs
+span sha256:b28973b08a56d9da31fad9f42e97fc8cbfa1cc85f1a5314bebd35f8836247728 1663
+module fn fn.wasm sha256:c3e3307227ab1f99a95cf8d5e7a39edc6e7529a94ca272d3e1f4c0fc90a0a476 22233 kind=1
+module meta meta.wasm sha256:0650e6ce8d1f972ab390b7e56cb193b3dfb07b06566622db2490a714fb234cbf 769 kind=0
+leaf fn 0 "vs.macros/-fnth"
+leaf fn 1 "lo"
+leaf fn 2 "__f"
+leaf fn 3 "str"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "en"
+leaf fn 6 "i"
+leaf fn 7 "acc"
+leaf fn 8 "inf"
+leaf fn 9 "vs.macros/-strict-eq"
+leaf fn 10 "lit"
+leaf fn 11 "up"
+leaf fn 12 "+"
+leaf fn 13 "vs.kernel-collections/reader_accum_new"
+leaf fn 14 "vs.kernel-collections/reader_accum_push"
+leaf fn 15 "vs.form-runtime/isVector"
+leaf fn 16 "vs.form-runtime/isList"
+leaf fn 17 "vs.form-runtime/formCount"
+leaf fn 18 "vs.core/rt-lng-bits"
+leaf fn 19 "vs.core/num-lt"
+leaf fn 20 "vs.form-runtime/makeList"
+leaf fn 21 "down"
+leaf fn 22 "inc"
+leaf fn 23 "vs.macros/-f1-body"
+leaf fn 24 "vs.macros/-f1-exit"
+leaf fn 25 "vs.macros/-f1-head"
+leaf fn 26 "loop"
+leaf fn 27 "vs.macros/-f1-lb"
+leaf fn 28 "if"
+leaf fn 29 ">"
+leaf fn 30 "<"
+leaf fn 31 "long"
+leaf fn 32 "vs.form-runtime/makeVector"
+leaf fn 33 "int?"
+leaf fn 34 "clojure.core"
+leaf fn 35 "1"
+leaf fn 36 "range"
+leaf fn 37 "let"
+leaf fn 38 "vs.macros/-f1-arm3"
+leaf meta 0 "vs.macros/-f1-armr"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-f1-armr"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01cx"
+leaf meta 10 "\x01parts"
+leaf meta 11 "\x01ra"
+leaf meta 12 "\x01re"
+leaf meta 13 "\x01init"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline vs.macros/-acc-push
+inline vs.macros/-acc0
+inline vs.macros/-core-sym
+inline vs.macros/-f1-t
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-make-vector
+inline vs.macros/-sym
+inline vs.macros/-val-eq
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[[:any [:no-summary "vs.form-runtime/makeVector"]] t0 t1 t2 t3] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

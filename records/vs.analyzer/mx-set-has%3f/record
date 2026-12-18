@@ -2,13 +2,28 @@ vs-record 1
 name vs.analyzer/mx-set-has?
 source src/vs/analyzer.vs
 span sha256:bc690ba4117febb19d1912218650f4b787a3bf5dff69bb7735fc2cfc21ba9ae5 136
-module fn fn.wasm sha256:534ab5ced3960493f3ddb01acd832ed4e6390c847bcc9efc658e984e0a040420 701 kind=1
+module fn fn.wasm sha256:72b0d92645d2439dd128312eb3b6a4a5bf555e394335915a0d2ea0d8179e2c16 957 kind=1
+module meta meta.wasm sha256:79d8d0002e67ca69fd7439c9d4831680348b5f27a9cab490e5a9c4bbcdf40c21 672 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "vs.analyzer/mx="
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/mx="
+leaf meta 0 "vs.analyzer/mx-set-has?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mx-set-has?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01x"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/mx-set-has?" ["s" "x"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 0]]] [5 :if [6 :any "no-axiom <"] [7 :if [8 :call "vs.analyzer/mx=" [9 :any "no-axiom form-nth"] [10 :var "x"]] [11 :const :true] [12 :recur [13 :any "no-axiom +"]]] [14 :const :false]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

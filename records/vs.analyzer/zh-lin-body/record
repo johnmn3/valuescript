@@ -1,16 +1,37 @@
 vs-record 1
 name vs.analyzer/zh-lin-body
 source src/vs/analyzer.vs
-span sha256:25ac127249a6f1ba55646d8d40ce0a587833a599f95e09e2298a29e89f437c78 372
-module fn fn.wasm sha256:9560df703247c472a2cdc1ea1628a8c8aa43e3579f2649559de5b27f82231a36 1175 kind=1
+span sha256:6613f854e11076075cdd4e4f3c0973668839817e9318bd8c7343f4a3d598c526 396
+module fn fn.wasm sha256:42491aa4c5bffe56d66b88959dd5f45eab2c8dda67e45d2efc88846a794f37e5 2866 kind=1
+module meta meta.wasm sha256:f29ddc9eabdfeee85b81c13bd9d331237658e15740fc24717313fe5461333b73 731 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "vs.analyzer/zh-read-ok?"
-leaf fn 3 "vs.analyzer/reader-accum-push"
-leaf fn 4 "vs.analyzer/zh-lin"
-type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-new"]] [:any [:no-summary "form-nth"]] :long [:or :nil t0] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:or :nil t2]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/zh-lin-body" ["acc" "x" "from" "a" "locals" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :if [4 :any "no-axiom <"] [5 :loop [["i" [6 :var "from"]] ["acc'1" [7 :var "acc"]]] [8 :if [9 :any "no-axiom <"] [10 :if [11 :call "vs.analyzer/zh-read-ok?" [12 :any "no-axiom form-nth"] [13 :var "a"] [14 :var "locals"] [15 :var "ns"]] [16 :recur [17 :any "no-axiom +"] [18 :call "vs.analyzer/reader-accum-push" [19 :var "acc'1"] [20 :any "no-axiom form-nth"]]] [21 :const nil]] [22 :let "l" [23 :call "vs.analyzer/zh-lin" [24 :any "no-axiom form-nth"] [25 :var "a"] [26 :var "locals"] [27 :var "ns"]] [28 :if [29 :any "no-axiom nil?"] [30 :const nil] [31 :call "vs.analyzer/reader-accum-push" [32 :var "acc'1"] [33 :var "l"]]]]]] [34 :const nil]]]]
-cost none :any 2
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-sub"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/zh-read-ok?"
+leaf fn 6 "vs.analyzer/reader-accum-push"
+leaf fn 7 "vs.analyzer/zh-lin"
+leaf fn 8 "vs.core/num-add"
+leaf meta 0 "vs.analyzer/zh-lin-body"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01zh-lin-body"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01acc"
+leaf meta 10 "\x01x"
+leaf meta 11 "\x01from"
+leaf meta 12 "\x01a"
+leaf meta 13 "\x01locals"
+leaf meta 14 "\x01ns"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-new"]] [:any [:no-summary "form-nth"]] :long [:or :nil t0] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:or :nil t2]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

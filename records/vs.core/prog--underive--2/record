@@ -1,9 +1,10 @@
 vs-record 1
 name vs.core/prog--underive--2
 source src/vs/core.vs
-span sha256:d403c33f0e7252aea93e5f6f3127e9c1a0b64473f96f0cdbd3f38128e445c07c 175
-module fn fn.wasm sha256:961e5b9ec6706965e01026ce6c4b3bf19d19aeb2eaf1106e89612d48dc04d308 1629 kind=1
+span sha256:d0aab176b48da5141b625b3e62296bdf695b045ad8272a8c48b9415c61674a0c 183
+module fn fn.wasm sha256:0604b47c576a0cdf388656ae04a10b8384ce03d9c6c78d3f9ae8fb0ad39888df 1651 kind=1
 module clo-11f6291faba5a25c clo-11f6291faba5a25c.wasm sha256:825d96033cb546023c17f185812a8996ab254b28909cd6b6599ec34d225e5a3a 360 kind=1 cid=clo-11f6291faba5a25c capc=0 argc=3
+module meta meta.wasm sha256:785c757fdc1821d5bae5068a8f30afd89f42c1093151cd35bdeab51a7ad090a5 683 kind=0
 leaf fn 0 " vs-hierarchy-atom"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -20,17 +21,29 @@ leaf fn 12 "vs.core/rt-clo-name"
 leaf fn 13 "vs.core/rt-raw?"
 leaf fn 14 "vs.core/rt-str?"
 leaf fn 15 "update"
-leaf fn 16 "values-equal"
+leaf fn 16 "vs.core/num-equals"
 leaf fn 17 "update-in"
 leaf fn 18 "vs.core/prog-h-state-commit-loop!"
 leaf fn 19 "vs.core/prog-h-state-swap-loop!"
 leaf fn 20 "vs.core/rt-nil"
 leaf clo-11f6291faba5a25c 0 "vs.core/prog--underive--3"
+leaf meta 0 "vs.core/prog--underive--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--underive--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01tag"
+leaf meta 10 "\x01parent"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--swap!--4
 inline vs.core/prog-h-hier-atom
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-vslice"]] [:any [:no-summary "vs.core/rt-nil"]]] [:any [:no-summary "vs.core/rt-nil"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--underive--2" ["tag" "parent"] [1 :let "_" [2 :any "no-axiom vs.core/prog--swap!--4"] [3 :any "no-axiom vs.core/rt-nil"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

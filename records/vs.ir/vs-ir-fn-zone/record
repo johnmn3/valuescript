@@ -2,16 +2,29 @@ vs-record 1
 name vs.ir/vs-ir-fn-zone
 source src/vs/ir.vs
 span sha256:184108d6140989f924d6c17392020d5b0b17fd9993ee08ebf9d39e7688cee735 300
-module fn fn.wasm sha256:ed4d3b932bcfac2d0513540d122afb7cb834d514da71698d926a2fffcce182e6 1078 kind=1
+module fn fn.wasm sha256:3b5278c7dfe7c1fe3d49fb910a5f3909635b8608ee1184fb3dd8c22b2dc8996e 1150 kind=1
+module meta meta.wasm sha256:f7e164fdf6c70ee2a56af00a152354ccf5edd5912450f5610a211858d18e807e 655 kind=0
 leaf fn 0 "vs.ir/host-type-of"
-leaf fn 1 "vs.ir/__vs-irFnTypeId"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.ir/__vs-irFnGetMeta"
-leaf fn 4 "zone"
-leaf fn 5 "get"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.ir/__vs-irFnTypeId"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.ir/__vs-irFnGetMeta"
+leaf fn 5 "zone"
+leaf fn 6 "get"
+leaf meta 0 "vs.ir/vs-ir-fn-zone"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.ir"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-ir-fn-zone"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.ir/__vs-irFnGetMeta"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.ir/vs-ir-fn-zone" ["node"] [1 :if [2 :any "no-axiom ref-instance?"] [3 :if [4 :any "no-axiom ="] [5 :let "meta" [6 :call "vs.ir/__vs-irFnGetMeta" [7 :var "node"]] [8 :if [9 :any "no-axiom ref-instance?"] [10 :let "zone" [11 :any "dom get"] [12 :if [13 :any "no-axiom js-string?"] [14 :var "zone"] [15 :const nil]]] [16 :const nil]]] [17 :const nil]] [18 :const nil]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

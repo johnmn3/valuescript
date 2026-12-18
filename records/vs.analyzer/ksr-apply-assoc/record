@@ -1,28 +1,45 @@
 vs-record 1
 name vs.analyzer/ksr-apply-assoc
 source src/vs/analyzer.vs
-span sha256:9e97bc98731d83c26f9978477cf713a3688ff7870781ab465e299d02d0640101 1681
-module fn fn.wasm sha256:8ed98a860a3b6dbdae193d5db72c88cd1f85b3fe13924c21709956f8e5536fcd 6289 kind=1
+span sha256:81995453c15d0ae953f69e692098afaa1880443ac57e5cf477c0b2927405ce1b 1705
+module fn fn.wasm sha256:f9e51127494e8d42aa5eea1d1fff7643099d1da18095d9e9f84a09d405babd75 15267 kind=1
+module meta meta.wasm sha256:97b2760219e0e748288f98369a81b5a9f0ec5ec4c5ef4534cb99a24e963cfaf2 721 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-bnot"
 leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/accumulator-1"
-leaf fn 4 "vs.analyzer/make-vector"
-leaf fn 5 "vs.analyzer/mx="
-leaf fn 6 "vs.analyzer/ksr-val"
-leaf fn 7 "vs.analyzer/reader-accum-new"
-leaf fn 8 "vs.analyzer/reader-accum-push"
-leaf fn 9 "vs.analyzer/ksr-path-prefix?"
-leaf fn 10 "vs.analyzer/ksr-init-slots"
-leaf fn 11 "vs.analyzer/ksr-count-under"
-leaf fn 12 "less-than"
-leaf fn 13 "vs.analyzer/accumulator-2"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.analyzer/accumulator-1"
+leaf fn 6 "vs.analyzer/make-vector"
+leaf fn 7 "vs.analyzer/mx="
+leaf fn 8 "vs.analyzer/ksr-val"
+leaf fn 9 "vs.analyzer/reader-accum-new"
+leaf fn 10 "vs.analyzer/reader-accum-push"
+leaf fn 11 "vs.analyzer/ksr-path-prefix?"
+leaf fn 12 "vs.analyzer/ksr-init-slots"
+leaf fn 13 "vs.analyzer/ksr-count-under"
+leaf fn 14 "vs.core/num-equals"
+leaf fn 15 "vs.analyzer/accumulator-2"
+leaf meta 0 "vs.analyzer/ksr-apply-assoc"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ksr-apply-assoc"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01pairs"
+leaf meta 10 "\x01ctx"
+leaf meta 11 "\x01chain"
+leaf meta 12 "\x01bindings"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ksr-chain-put
 inline vs.analyzer/ksr-slot-idx
 inline vs.analyzer/ksr-vec-push
 type 1 [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-new"]] [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]]] [:any [:no-summary "vs.analyzer/make-vector"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ksr-apply-assoc" ["pairs" "ctx" "chain" "bindings"] [1 :if [2 :any "no-axiom ="] [3 :const nil] [4 :let "slots" [5 :any "no-axiom form-nth"] [6 :loop [["i" [7 :const 0]] ["ch" [8 :var "chain"]] ["bd" [9 :const :false]]] [10 :if [11 :any "no-axiom <"] [12 :let "k" [13 :any "no-axiom form-nth"] [14 :let "v" [15 :any "no-axiom form-nth"] [16 :if [17 :any "no-axiom reader-keyword?"] [18 :let "path" [19 :call "vs.analyzer/make-vector" [20 :call "vs.analyzer/accumulator-1" [21 :var "k"]]] [22 :let "idx" [23 :call "vs.analyzer/ksr-slot-idx" [24 :var "slots"] [25 :var "path"]] [26 :if [27 :any "no-axiom >="] [28 :let "v'" [29 :call "vs.analyzer/ksr-val" [30 :var "v"] [31 :var "ctx"]] [32 :recur [33 :any "no-axiom +"] [34 :if [35 :any "no-axiom nil?"] [36 :var "ch"] [37 :call "vs.analyzer/ksr-chain-put" [38 :var "ch"] [39 :var "idx"] [40 :var "v'"]]] [41 :let "or__0" [42 :var "bd"] [43 :if [44 :var "or__0"] [45 :var "or__0"] [46 :any "no-axiom nil?"]]]]] [47 :if [48 :call "vs.analyzer/ksr-path-prefix?" [49 :var "slots"] [50 :var "path"]] [51 :if [52 :any "no-axiom form-map?"] [53 :let "sub" [54 :call "vs.analyzer/ksr-init-slots" [55 :var "v"]] [56 :if [57 :if [58 :any "no-axiom nil?"] [59 :const :true] [60 :any "no-axiom not"]] [61 :recur [62 :any "no-axiom +"] [63 :var "ch"] [64 :const :true]] [65 :loop [["j" [66 :const 0]] ["ch2" [67 :var "ch"]] ["bd2" [68 :var "bd"]]] [69 :if [70 :any "no-axiom <"] [71 :let "sp" [72 :call "vs.analyzer/ksr-vec-push" [73 :var "path"] [74 :any "no-axiom form-nth"]] [75 :let "sidx" [76 :call "vs.analyzer/ksr-slot-idx" [77 :var "slots"] [78 :var "sp"]] [79 :let "sv'" [80 :call "vs.analyzer/ksr-val" [81 :any "no-axiom form-nth"] [82 :var "ctx"]] [83 :recur [84 :any "no-axiom +"] [85 :if [86 :let "or__0'1" [87 :any "no-axiom <"] [88 :if [89 :var "or__0'1"] [90 :var "or__0'1"] [91 :any "no-axiom nil?"]]] [92 :var "ch2"] [93 :call "vs.analyzer/ksr-chain-put" [94 :var "ch2"] [95 :var "sidx"] [96 :var "sv'"]]] [97 :let "or__0'2" [98 :var "bd2"] [99 :if [100 :var "or__0'2"] [101 :var "or__0'2"] [102 :let "or__1" [103 :any "no-axiom <"] [104 :if [105 :var "or__1"] [106 :var "or__1"] [107 :any "no-axiom nil?"]]]]]]]]] [108 :recur [109 :any "no-axiom +"] [110 :var "ch2"] [111 :var "bd2"]]]]]] [112 :recur [113 :any "no-axiom +"] [114 :var "ch"] [115 :const :true]]] [116 :recur [117 :any "no-axiom +"] [118 :var "ch"] [119 :const :true]]]]]] [120 :recur [121 :any "no-axiom +"] [122 :var "ch"] [123 :const :true]]]]] [124 :if [125 :var "bd"] [126 :const nil] [127 :call "vs.analyzer/make-vector" [128 :call "vs.analyzer/accumulator-2" [129 :var "bindings"] [130 :var "ch"]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

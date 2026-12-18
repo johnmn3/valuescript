@@ -2,24 +2,40 @@ vs-record 1
 name vs.analyzer/f1-direct?
 source src/vs/analyzer.vs
 span sha256:6120becf0d3d5eb5e726e92f6b2f9c47711fe6e45a238ec732e67eaf3e87a535 462
-module fn fn.wasm sha256:d6171b7677759e31fed1f8b30635523b85ba71dc557d8e4583a7d6e235e4dcaa 2212 kind=1
+module fn fn.wasm sha256:f8ef5a3165dc9127cd2d26d8016185614d8b11e82ff0e1806aa577e7e2906d5b 2472 kind=1
+module meta meta.wasm sha256:fd8819ba7eb039bd877bb37170fe75cce197cf6b25ae8023d855077ad700ce28 688 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 4 "vs.analyzer-scope/nsc-resolve-refer"
-leaf fn 5 "vs.analyzer/f1-core-head?"
-leaf fn 6 "vs.reader-host/sym"
-leaf fn 7 "vs.macros/purity-sym"
-leaf fn 8 "unknown"
-leaf fn 9 "vs.analyzer/f1-core-extra-pure?"
-leaf fn 10 "pure"
-leaf fn 11 "js"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 6 "vs.analyzer-scope/nsc-resolve-refer"
+leaf fn 7 "vs.analyzer/f1-core-head?"
+leaf fn 8 "vs.reader-host/sym"
+leaf fn 9 "vs.macros/purity-sym"
+leaf fn 10 "unknown"
+leaf fn 11 "vs.analyzer/f1-core-extra-pure?"
+leaf fn 12 "pure"
+leaf fn 13 "js"
+leaf meta 0 "vs.analyzer/f1-direct?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f1-direct?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01g"
+leaf meta 10 "\x01locals"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-core-verdict
 inline vs.analyzer/f1-local?
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f1-direct?" ["g" "locals" "ns"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :let "nm" [4 :any "no-axiom reader-symbol-name"] [5 :if [6 :any "no-axiom nil?"] [7 :if [8 :call "vs.analyzer/f1-local?" [9 :var "locals"] [10 :var "nm"]] [11 :const :false] [12 :let "or__0" [13 :call "vs.analyzer-scope/nsc-defs-has?" [14 :var "ns"] [15 :var "nm"]] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :let "or__1" [20 :any "no-axiom not"] [21 :if [22 :var "or__1"] [23 :var "or__1"] [24 :if [25 :call "vs.analyzer/f1-core-head?" [26 :var "g"] [27 :var "nm"] [28 :var "locals"] [29 :var "ns"]] [30 :any "no-axiom not"] [31 :const :false]]]]]]] [32 :any "no-axiom not"]]] [33 :const :false]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] :boolean]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

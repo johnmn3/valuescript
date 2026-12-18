@@ -2,20 +2,40 @@ vs-record 1
 name vs.macros/-agg-pmap-head?
 source src/vs/macros.vs
 span sha256:12592907cc3a8f31dab074a694dce9be35e27e3cc9fb5e63e2e98420ad16d97a 409
-module fn fn.wasm sha256:53013685c2ab440ef773cd7f0af7f765f28bb86b258e62ce7d4fa73637ba0c27 3911 kind=1
+module fn fn.wasm sha256:9df7596e75f9d5f98465de311e4c839ed4570faaf45ccbe97fe495d7b492a738 6423 kind=1
+module meta meta.wasm sha256:1c1af592ddc56fb42bef298725891b7c883de49c0d0c657806862d0e187471d8 796 kind=0
 leaf fn 0 "pmap"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "clojure.core"
 leaf fn 3 "vs.form-runtime/formCount"
-leaf fn 4 "vs.macros/-fnth"
-leaf fn 5 "str"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.macros/-fnth"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "str"
+leaf meta 0 "vs.macros/-agg-pmap-head?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-agg-pmap-head?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01h"
+leaf meta 10 "\x01locals"
+leaf meta 11 "\x01macroheads"
+leaf meta 12 "\x01defs"
+leaf meta 13 "\x01qprefix"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.macros/-agg-defs-name?
 inline vs.macros/-agg-in-strs?
 inline vs.macros/-agg-local?
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3 [:any [:no-summary "reader-symbol-name"]]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-agg-pmap-head?" ["h" "locals" "macroheads" "defs" "qprefix"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :let "ns" [4 :any "no-axiom reader-symbol-ns"] [5 :let "nm" [6 :any "no-axiom reader-symbol-name"] [7 :if [8 :let "and__0" [9 :call "vs.macros/-val-eq" [10 :var "nm"] [11 :const :other]] [12 :if [13 :var "and__0"] [14 :let "and__1" [15 :let "or__0" [16 :any "no-axiom nil?"] [17 :if [18 :var "or__0"] [19 :var "or__0"] [20 :call "vs.macros/-val-eq" [21 :var "ns"] [22 :const :other]]]] [23 :if [24 :var "and__1"] [25 :let "and__2" [26 :any "no-axiom not"] [27 :if [28 :var "and__2"] [29 :let "and__3" [30 :any "no-axiom not"] [31 :if [32 :var "and__3"] [33 :any "no-axiom not"] [34 :var "and__3"]]] [35 :var "and__2"]]] [36 :var "and__1"]]] [37 :var "and__0"]]] [38 :const :true] [39 :const :false]]]] [40 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

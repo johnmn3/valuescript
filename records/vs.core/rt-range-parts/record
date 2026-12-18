@@ -1,14 +1,27 @@
 vs-record 1
 name vs.core/rt-range-parts
 source src/vs/core.vs
-span sha256:ee0fbcb3c3163dc9d16ecefda2f16d6dce198839c02a24083304d88e6d9a1d0d 170
-module fn fn.wasm sha256:e767ce0b429220c63e7aabf0c6b5c2f35c8ceb1a4ce0e4eed7116af2233aa642 1171 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.core/num-long"
+span sha256:e4194b23b8da3b7c02f2317b4f521c363f8ed05fb04c55ab1d0765ff12571daa 194
+module fn fn.wasm sha256:64e626e077103c32994c5cf8525642bae4303916bb7602d05450408a20f9bec7 1300 kind=1
+module meta meta.wasm sha256:19e814266a3d52097c9dae4519a9ae552a34502c367f187e3a54b80e7036203c 658 kind=0
+leaf fn 0 "vs.core/num-equals"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "vs.core/num-long"
+leaf meta 0 "vs.core/rt-range-parts"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rt-range-parts"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-gen-kind
 type 1 [:all [t0] [] [:fn [[t0] [:or :boolean [:tuple :long :long :long]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/rt-range-parts" ["c"] [1 :if [2 :any "no-axiom ="] [3 :any "vector-items"] [4 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

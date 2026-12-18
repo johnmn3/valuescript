@@ -2,26 +2,46 @@ vs-record 1
 name vs.macros/expand-cljs-deftype-leg
 source src/vs/macros.vs
 span sha256:33c4c03cc1b3a2f7c6ef513ffe94a8188ddec8832d1750b15f676cbd65310ed9 265
-module fn fn.wasm sha256:84c0fa463ac097b7e078273446f625eea30101ecf48e7ad9e81d7573b7f3044f 1223 kind=1
+module fn fn.wasm sha256:c3af0cf52f7f5b2c9ee362b24685c937d4bc589ed680b7ebef7fd3618275b9f4 1834 kind=1
+module meta meta.wasm sha256:9ad5aadb9e4070e36d90c97412811da7d7fe4f5aaff77b048d2d1a8161799b8f 761 kind=0
 leaf fn 0 "cell"
 leaf fn 1 "vs.cljs"
 leaf fn 2 "vs.reader-host/sym"
 leaf fn 3 "vs.macros/expand-deftype-leg-k*"
 leaf fn 4 "vs.form-runtime/formCount"
-leaf fn 5 "do"
-leaf fn 6 "vs.macros/-fnth"
-leaf fn 7 "vs.macros/expand-cljs-type-leg"
-leaf fn 8 "vs.kernel-collections/reader_accum_new"
-leaf fn 9 "vs.kernel-collections/reader_accum_push"
-leaf fn 10 "vs.form-runtime/isVector"
-leaf fn 11 "vs.form-runtime/isList"
-leaf fn 12 "vs.form-runtime/makeList"
+leaf fn 5 "vs.core/num-gt"
+leaf fn 6 "do"
+leaf fn 7 "vs.macros/-fnth"
+leaf fn 8 "vs.macros/expand-cljs-type-leg"
+leaf fn 9 "vs.kernel-collections/reader_accum_new"
+leaf fn 10 "vs.kernel-collections/reader_accum_push"
+leaf fn 11 "vs.form-runtime/isVector"
+leaf fn 12 "vs.form-runtime/isList"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "vs.form-runtime/makeList"
+leaf meta 0 "vs.macros/expand-cljs-deftype-leg"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01expand-cljs-deftype-leg"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01qname"
+leaf meta 10 "\x01tname"
+leaf meta 11 "\x01cls"
+leaf meta 12 "\x01pform"
+leaf meta 13 "\x01hspecs"
+leaf meta 14 "\x01mut"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list3
 inline vs.macros/-sym
 inline vs.macros/expand-deftype-leg*
 type 1 [:all [t0 t1 t2 t3 t4] [[:Join t0 :string :string]] [:fn [[t0 :string t1 t2 t3 t4] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/expand-cljs-deftype-leg" ["qname" "tname" "cls" "pform" "hspecs" "mut"] [1 :let "dt" [2 :call "vs.macros/expand-deftype-leg*" [3 :var "qname"] [4 :var "tname"] [5 :var "pform"] [6 :var "mut"]] [7 :if [8 :any "no-axiom >"] [9 :call "vs.macros/-list3" [10 :call "vs.macros/-sym" [11 :const :other]] [12 :var "dt"] [13 :call "vs.macros/expand-cljs-type-leg" [14 :var "cls"] [15 :call "vs.macros/-fnth" [16 :var "pform"] [17 :const 2]] [18 :var "mut"] [19 :var "hspecs"]]] [20 :var "dt"]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

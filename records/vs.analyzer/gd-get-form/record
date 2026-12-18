@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/gd-get-form
 source src/vs/analyzer.vs
-span sha256:7ae679757e6699618caf616fd94fbd999aa9272ff8620eea1263c0f5d9676aef 1084
+span sha256:2fde2f1a3df1465e61e319d37841946d4355dd3ce7b79d9bb2d98d4132eb4575 1180
 module fn fn.wasm sha256:63afd00667d312825542ab1dc791c2330b416d510b1229b50f7d4f0cabd0acb9 4530 kind=1
+module meta meta.wasm sha256:3d1cb843f0ba705edbc7a8360e0235e041d3c4120e1465b36437ec12cc325b0a 701 kind=0
 leaf fn 0 "vs.analyzer/mx-next-n"
 leaf fn 1 "c__gd"
 leaf fn 2 "str"
@@ -25,13 +26,27 @@ leaf fn 18 "let"
 leaf fn 19 "vs.analyzer/make-vector"
 leaf fn 20 "vs.analyzer/reader-accum-new"
 leaf fn 21 "vs.analyzer/reader-accum-push"
+leaf meta 0 "vs.analyzer/gd-get-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01gd-get-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "\x01k"
+leaf meta 11 "\x01d"
+leaf meta 12 "\x01three?"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/gd-bind
 inline vs.analyzer/gd-let
 inline vs.analyzer/gd-opd
 inline vs.analyzer/gd-plain?
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/gd-get-form" ["c" "k" "d" "three?"] [1 :let "direct?" [2 :if [3 :call "vs.analyzer/gd-plain?" [4 :var "c"]] [5 :if [6 :call "vs.analyzer/gd-plain?" [7 :var "k"]] [8 :if [9 :var "three?"] [10 :call "vs.analyzer/gd-plain?" [11 :var "d"]] [12 :const :true]] [13 :const :false]] [14 :const :false]] [15 :let "n" [16 :call "vs.analyzer/mx-next-n"] [17 :let "cn" [18 :any "str of other than a text and a raw number"] [19 :let "kn" [20 :any "str of other than a text and a raw number"] [21 :let "dn" [22 :any "str of other than a text and a raw number"] [23 :let "cs" [24 :call "vs.analyzer/gd-opd" [25 :var "c"] [26 :var "cn"] [27 :var "direct?"]] [28 :let "ks" [29 :call "vs.analyzer/gd-opd" [30 :var "k"] [31 :var "kn"] [32 :var "direct?"]] [33 :let "ds" [34 :if [35 :var "three?"] [36 :call "vs.analyzer/gd-opd" [37 :var "d"] [38 :var "dn"] [39 :var "direct?"]] [40 :const nil]] [41 :let "r" [42 :call "vs.analyzer/reader-symbol" [43 :any "str of other than a text and a raw number"]] [44 :let "miss" [45 :if [46 :var "three?"] [47 :call "vs.analyzer/make-list" [48 :call "vs.analyzer/accumulator-4" [49 :call "vs.reader-host/sym" [50 :const :other] [51 :const :other]] [52 :var "cs"] [53 :var "ks"] [54 :var "ds"]]] [55 :call "vs.analyzer/make-list" [56 :call "vs.analyzer/accumulator-3" [57 :call "vs.reader-host/sym" [58 :const :other] [59 :const :other]] [60 :var "cs"] [61 :var "ks"]]]] [62 :let "body" [63 :call "vs.analyzer/gd-let" [64 :call "vs.analyzer/accumulator-2" [65 :var "r"] [66 :call "vs.analyzer/make-list" [67 :call "vs.analyzer/accumulator-4" [68 :call "vs.reader-host/sym" [69 :const :other] [70 :const :other]] [71 :var "cs"] [72 :var "ks"] [73 :var "ds"]]]] [74 :call "vs.analyzer/make-list" [75 :call "vs.analyzer/accumulator-4" [76 :call "vs.analyzer/reader-symbol" [77 :const :other]] [78 :call "vs.analyzer/make-list" [79 :call "vs.analyzer/accumulator-3" [80 :call "vs.reader-host/sym" [81 :const :other] [82 :const :other]] [83 :var "r"] [84 :var "cs"]]] [85 :var "miss"] [86 :var "r"]]]] [87 :if [88 :var "direct?"] [89 :var "body"] [90 :call "vs.analyzer/gd-let" [91 :let "b" [92 :call "vs.analyzer/gd-bind" [93 :call "vs.analyzer/gd-bind" [94 :call "vs.analyzer/reader-accum-new"] [95 :var "c"] [96 :var "cn"]] [97 :var "k"] [98 :var "kn"]] [99 :if [100 :var "three?"] [101 :call "vs.analyzer/gd-bind" [102 :var "b"] [103 :var "d"] [104 :var "dn"]] [105 :var "b"]]] [106 :var "body"]]]]]]]]]]]]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

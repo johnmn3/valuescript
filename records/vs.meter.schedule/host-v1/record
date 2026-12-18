@@ -3,6 +3,7 @@ name vs.meter.schedule/host-v1
 source src/vs/meter/schedule.vs
 span sha256:41ea098534df557462910cbaebf951c34b9161be5daf7c7173fcab3902b8653a 1548
 module value value.wasm sha256:7510bc4b5379b6859a0cbac7aef63609bbf3ea2bdfd76470521ca69a272aad66 1875 kind=2
+module meta meta.wasm sha256:34c09401d366cbdef3635b67d30acbe1cf28f3120f56a720825d51a1fa37f4f1 623 kind=0
 leaf value 0 "analytics"
 leaf value 1 "binding"
 leaf value 2 "do"
@@ -52,9 +53,18 @@ leaf value 45 "\x02:exec"
 leaf value 46 "\x02:count"
 leaf value 47 "\x02:wait"
 leaf value 48 "\x02:post"
+leaf meta 0 "vs.meter.schedule/host-v1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.meter.schedule"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01host-v1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 [:map :string [:any :union-width]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.meter.schedule/host-v1" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

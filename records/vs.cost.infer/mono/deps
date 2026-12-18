@@ -1,0 +1,11 @@
+clojure.core/merge
+list
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.cost.infer/s-split
+vs.cost.infer/v-cat
+vs.cost.infer/v-join
+vs.cost.infer/v-sort
+vs.macros/defn-core

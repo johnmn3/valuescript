@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/ctor-class-name
 source src/vs/analyzer.vs
 span sha256:053594ca349b4c2a9c800273a05ad3a2ed9e187c03d78b1fd55aede27551982e 525
-module fn fn.wasm sha256:542fb31005b124bddf370a2982ee003db9ea39afb65cf95e6c3b5a3e90c11b20 1403 kind=1
+module fn fn.wasm sha256:9720b8b0213f2304b1b3296f4ff61ad4c1c39b4e9962a0f90e7047b8fe7a7bb6 1425 kind=1
+module meta meta.wasm sha256:a9dd23f182bef4bb0e08fc720f31325fa0cf89543a5e23563ee38334ddd1183e 687 kind=0
 leaf fn 0 "/"
 leaf fn 1 "str"
 leaf fn 2 "endsWith"
@@ -10,13 +11,25 @@ leaf fn 3 "."
 leaf fn 4 "slice"
 leaf fn 5 "includes"
 leaf fn 6 "js"
-leaf fn 7 "values-equal"
+leaf fn 7 "vs.core/num-equals"
 leaf fn 8 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 9 "vs.analyzer-scope/nsc-name"
+leaf meta 0 "vs.analyzer/ctor-class-name"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ctor-class-name"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01head"
+leaf meta 10 "\x01nsCtx"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:interop "slice"]]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ctor-class-name" ["head" "nsCtx"] [1 :let "sNs" [2 :any "no-axiom reader-symbol-ns"] [3 :let "nm" [4 :if [5 :any "no-axiom nil?"] [6 :any "no-axiom reader-symbol-name"] [7 :any "no-axiom str"]] [8 :if [9 :any "no-axiom not"] [10 :const nil] [11 :let "className" [12 :any "op interop"] [13 :if [14 :let "and__0" [15 :any "no-axiom not"] [16 :if [17 :var "and__0"] [18 :let "and__1" [19 :any "no-axiom not"] [20 :if [21 :var "and__1"] [22 :call "vs.analyzer-scope/nsc-defs-has?" [23 :var "nsCtx"] [24 :var "className"]] [25 :var "and__1"]]] [26 :var "and__0"]]] [27 :any "no-axiom str"] [28 :var "className"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

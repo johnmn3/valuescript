@@ -2,40 +2,54 @@ vs-record 1
 name vs.core/coll-print-array
 source src/vs/core.vs
 span sha256:7e1ac950f12aa1b60c0ab3e4823ba64c8d3e6b2693178ba6ad2483a495c4a775 580
-module fn fn.wasm sha256:54e683020bb1d579f0180400fd5033565b35b03f9ef55f983d0f50cd65b7dc0d 7951 kind=1
+module fn fn.wasm sha256:4c3fd1bb812998c3bf240f06600ee16f34bdd8c7dc4738da292cd7ead3c53840 7219 kind=1
+module meta meta.wasm sha256:0dac7a545059f3d52545844d0c473704ec9fdb2a612885513e3608aa410f65b8 662 kind=0
 leaf fn 0 "_type"
 leaf fn 1 "aget"
 leaf fn 2 "vector"
-leaf fn 3 "values-equal"
+leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "map-entry"
 leaf fn 5 "["
 leaf fn 6 "alength"
-leaf fn 7 ""
-leaf fn 8 "vs.core/rt-scope-open-mark"
-leaf fn 9 "vs.core/num-double"
-leaf fn 10 "vs.core/vs-pr-str"
-leaf fn 11 " "
-leaf fn 12 "vs.core/__vs-strConcat"
-leaf fn 13 "]"
-leaf fn 14 "list"
-leaf fn 15 "("
-leaf fn 16 ")"
-leaf fn 17 "js-map"
-leaf fn 18 "sorted-map"
-leaf fn 19 "{"
-leaf fn 20 ", "
-leaf fn 21 "}"
-leaf fn 22 "js-set"
-leaf fn 23 "sorted-set"
-leaf fn 24 "set"
-leaf fn 25 "#{"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 ""
+leaf fn 9 "vs.core/rt-scope-open-mark"
+leaf fn 10 "vs.core/num-double"
+leaf fn 11 "vs.core/vs-pr-str"
+leaf fn 12 "vs.core/num-ge"
+leaf fn 13 " "
+leaf fn 14 "vs.core/__vs-strConcat"
+leaf fn 15 "]"
+leaf fn 16 "list"
+leaf fn 17 "("
+leaf fn 18 ")"
+leaf fn 19 "js-map"
+leaf fn 20 "sorted-map"
+leaf fn 21 "{"
+leaf fn 22 ", "
+leaf fn 23 "}"
+leaf fn 24 "js-set"
+leaf fn 25 "sorted-set"
+leaf fn 26 "set"
+leaf fn 27 "#{"
+leaf meta 0 "vs.core/coll-print-array"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01coll-print-array"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/coll-jsmap-tagged?
 inline vs.core/coll-jsset-tagged?
 inline vs.core/coll-print-jsmap-pairs
 inline vs.core/print-elems
 type 1 [:all [t0 t1] [[:Get [:or :nil t0] [:key :off] t1]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/__vs-strConcat"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/coll-print-array" ["x"] [1 :let "tag" [2 :any "dom aget"] [3 :if [4 :if [5 :any "no-axiom ="] [6 :const :true] [7 :any "no-axiom ="]] [8 :any "no-axiom vs.core/__vs-strConcat"] [9 :if [10 :any "no-axiom ="] [11 :any "no-axiom vs.core/__vs-strConcat"] [12 :if [13 :any "no-axiom vs.core/coll-jsmap-tagged?"] [14 :any "no-axiom vs.core/__vs-strConcat"] [15 :if [16 :any "no-axiom vs.core/coll-jsset-tagged?"] [17 :any "no-axiom vs.core/__vs-strConcat"] [18 :any "no-axiom vs.core/__vs-strConcat"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

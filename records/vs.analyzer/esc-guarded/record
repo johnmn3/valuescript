@@ -2,30 +2,45 @@ vs-record 1
 name vs.analyzer/esc-guarded
 source src/vs/analyzer.vs
 span sha256:4d51075cfb74af026bb44612eec3cac9ee2bd1a9d876007e2c618ad01fb1e1c5 351
-module fn fn.wasm sha256:77a9e7b6a3b06bf4da5e56f86c966768f75819bd1aa375a5beff957934ad0535 1429 kind=1
+module fn fn.wasm sha256:c31ceab8c856ef4d994bdf1c9edd0b80611e7e7598f220225967c45927d7cbe7 2781 kind=1
+module meta meta.wasm sha256:2e64650c76e637d698d6b619e6ea7b83af5111f32d9adb8803098c589f4b99c3 677 kind=0
 leaf fn 0 "vs.analyzer/esc-guard-heads"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "count"
-leaf fn 4 "vs.analyzer/esc-trace-on"
-leaf fn 5 "values-equal"
-leaf fn 6 "VS_ESC_TRACE"
-leaf fn 7 "System/getenv"
-leaf fn 8 "1"
-leaf fn 9 "reset!"
-leaf fn 10 "inline guarded on "
-leaf fn 11 " var(s)"
-leaf fn 12 "str"
-leaf fn 13 "VS_ESC_TRACE "
-leaf fn 14 "println"
-leaf fn 15 "vs.analyzer/esc-guard-ixs"
-leaf fn 16 "vs.analyzer/esc-fallback"
-leaf fn 17 "vs.analyzer/esc-guard"
+leaf fn 3 "vs.core/rt-count-raw"
+leaf fn 4 "vs.core/char-count"
+leaf fn 5 "vs.analyzer/esc-trace-on"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "VS_ESC_TRACE"
+leaf fn 9 "System/getenv"
+leaf fn 10 "1"
+leaf fn 11 "reset!"
+leaf fn 12 "inline guarded on "
+leaf fn 13 " var(s)"
+leaf fn 14 "str"
+leaf fn 15 "VS_ESC_TRACE "
+leaf fn 16 "println"
+leaf fn 17 "vs.analyzer/esc-guard-ixs"
+leaf fn 18 "vs.analyzer/esc-fallback"
+leaf fn 19 "vs.analyzer/esc-guard"
+leaf meta 0 "vs.analyzer/esc-guarded"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01esc-guarded"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01cur"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/esc-trace!
 inline vs.analyzer/esc-trace?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/esc-guarded" ["form" "cur"] [1 :let "hs" [2 :any "dom deref"] [3 :if [4 :any "no-axiom <"] [5 :let "_" [6 :if [7 :call "vs.analyzer/esc-trace?"] [8 :call "vs.analyzer/esc-trace!" [9 :any "no-axiom str"]] [10 :const nil]] [11 :call "vs.analyzer/esc-guard" [12 :var "hs"] [13 :var "cur"] [14 :call "vs.analyzer/esc-fallback" [15 :var "form"] [16 :any "dom deref"]]]] [17 :var "cur"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

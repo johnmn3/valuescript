@@ -1,0 +1,38 @@
+vs-record 1
+name vs.analyzer/pl-stepless?
+source src/vs/analyzer.vs
+span sha256:3fadb2b53703ea536fd527dbedd7fa5a6806d3874f4fe33437a936c25e54fa2f 124
+module fn fn.wasm sha256:4b380ddcac16f1315dd85b2c6e4196a81009e5d4cb7081aafa4305eff302f115 1806 kind=1
+module meta meta.wasm sha256:fa0b0b8d98b74c22ca3ce046e61d6c5653bb674743a4b2d0553a4d1280892773 704 kind=0
+leaf fn 0 "vs.analyzer/pl-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "VS_PIPE"
+leaf fn 6 "System/getenv"
+leaf fn 7 "0"
+leaf fn 8 "reset!"
+leaf fn 9 "vs.analyzer/pl-nored?"
+leaf fn 10 "vs.analyzer/pl-range-parts"
+leaf meta 0 "vs.analyzer/pl-stepless?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pl-stepless?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01F"
+leaf meta 10 "\x01x"
+leaf meta 11 "\x01locals"
+leaf meta 12 "\x01ns"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline vs.analyzer/pl-on?
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] :boolean]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

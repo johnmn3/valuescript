@@ -3,10 +3,21 @@ name vs.core/run-parked!
 source src/vs/core.vs
 span sha256:af3bdefd16647ebc5fb676eba39249e7ff42ace1a905dbc17a43f1018394cc02 43
 module fn fn.wasm sha256:8c1e542d932d847b2faa2398d5678db68e5c4e4359de5d09e485fdb7dcc038f5 356 kind=1
+module meta meta.wasm sha256:0bc286699ffa89cdc54cb5196f01d93a2f0fd5cffc970b824644e8e776a0fbe4 636 kind=0
 leaf fn 0 "vs.core/prog-h-ea-wake-all!"
+leaf meta 0 "vs.core/run-parked!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01run-parked!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-nil"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/run-parked!" [] [1 :any "no-axiom vs.core/prog-h-ea-wake-all!"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

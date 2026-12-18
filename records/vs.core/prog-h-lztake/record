@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-lztake
 source src/vs/core.vs
-span sha256:d2ce5c3104afbbeaac30139f25f1e02cbb6a3097f7e7cd7d752bfa3638a6c5e3 410
-module fn fn.wasm sha256:994ac8cc6b76eeafb5584eab8db3c146b7688d569bb5174bb405c185af1eb6d6 1220 kind=1
+span sha256:81ab77e4c58bddca5d81fe58089030eaeddbfe2d18985c42ed0e475d26f6435f 490
+module fn fn.wasm sha256:10b0ef672cedefe33024324ebf7d7370e9167a2b5e6a251c0e8eca6ea65c0a99 1903 kind=1
+module meta meta.wasm sha256:2a29ad327066b0dcc874a5956dc969851e02e8067f23076a1c0a8810c1667064 670 kind=0
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/rt-lzv"
@@ -11,17 +12,31 @@ leaf fn 4 "vs.core/rt-cell?"
 leaf fn 5 "vs.core/rt-cell-first"
 leaf fn 6 "vs.core/rt-accpush"
 leaf fn 7 "vs.core/rt-cell-rest"
-leaf fn 8 "vs.core/prog-h-takedrop"
-leaf fn 9 "vs.core/rt-acc-cat"
-leaf fn 10 "vs.core/rt-seq-from"
-leaf fn 11 "vs.core/rt-lng-bits"
-leaf fn 12 "vs.core/num-double"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/prog-h-takedrop"
+leaf fn 10 "vs.core/rt-acc-cat"
+leaf fn 11 "vs.core/rt-seq-from"
+leaf fn 12 "vs.core/num-ge"
+leaf fn 13 "vs.core/num-sub"
+leaf fn 14 "vs.core/num-double"
+leaf meta 0 "vs.core/prog-h-lztake"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-lztake"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x0"
+leaf meta 10 "\x01n0"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-cat
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-lzv"]] [:any [:no-summary "vs.core/rt-idx"]]] [:any [:no-summary "vs.core/rt-seq-from"]]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-lztake" ["x0" "n0"] [1 :let "b" [2 :any "no-axiom vs.core/rt-accnew"] [3 :let "_" [4 :loop [["x" [5 :var "x0"]] ["i" [6 :const 0]]] [7 :if [8 :any "no-axiom >="] [9 :any "no-axiom vs.core/rt-nil"] [10 :let "s" [11 :any "no-axiom vs.core/rt-lzv"] [12 :if [13 :any "no-axiom vs.core/rt-nil?"] [14 :any "no-axiom vs.core/rt-nil"] [15 :if [16 :any "no-axiom vs.core/rt-cell?"] [17 :let "_'1" [18 :any "no-axiom vs.core/rt-accpush"] [19 :recur [20 :any "no-axiom vs.core/rt-cell-rest"] [21 :any "no-axiom +"]]] [22 :any "no-axiom vs.core/prog-h-cat"]]]]]] [23 :any "no-axiom vs.core/rt-seq-from"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

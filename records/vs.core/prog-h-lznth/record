@@ -1,24 +1,41 @@
 vs-record 1
 name vs.core/prog-h-lznth
 source src/vs/core.vs
-span sha256:1a23424e61fad8d604c1ae8c1c10f9356a12fe0cde43c2ff6f25284cdb777d15 135
-module fn fn.wasm sha256:dcb5d7a25f6735670fd088dd314a698f66ae2ecf653580f476fa693e9f37e2bc 1249 kind=1
+span sha256:82cb0fa881983bce038a3b3ffa82d36d1772f2d250d30311ef0b34cb2c0602f7 143
+module fn fn.wasm sha256:5ae02060d1b8dc2bc55fa8cdcac4f29691ff572ee032e1768bf05a7b73445579 2078 kind=1
+module meta meta.wasm sha256:701c81e4cb5b48790b8bcc6f70470a5061cd07a7dc9c06641c1e2393a59665de 678 kind=0
 leaf fn 0 "vs.core/rt-lzv"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-nil"
 leaf fn 3 "vs.core/rt-cell?"
 leaf fn 4 "vs.core/rt-cell-rest"
-leaf fn 5 "vs.core/prog-h-takedrop"
-leaf fn 6 "vs.core/prog--seq"
-leaf fn 7 "vs.core/prog--first"
-leaf fn 8 "vs.core/rt-lng-bits"
-leaf fn 9 "vs.core/num-double"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/prog-h-takedrop"
+leaf fn 7 "vs.core/prog--seq"
+leaf fn 8 "vs.core/prog--first"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "vs.core/num-ge"
+leaf fn 11 "vs.core/num-sub"
+leaf fn 12 "vs.core/num-double"
+leaf meta 0 "vs.core/prog-h-lznth"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-lznth"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01j"
+leaf meta 11 "\x01d"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-lzdrop
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-lzv"]] [:any [:no-summary "vs.core/rt-idx"]] [:any [:no-summary "vs.core/rt-nil"]]] [:any [:no-summary "vs.core/rt-nil"]]]]
 typed 0 any,long,any>any fn$t0
 typed 1 any,double,any>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-lznth" ["x" "j" "d"] [1 :if [2 :any "no-axiom <"] [3 :var "d"] [4 :let "s" [5 :any "no-axiom vs.core/prog--seq"] [6 :if [7 :any "no-axiom vs.core/rt-nil?"] [8 :var "d"] [9 :any "no-axiom vs.core/prog--first"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

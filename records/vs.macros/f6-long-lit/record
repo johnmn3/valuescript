@@ -2,15 +2,28 @@ vs-record 1
 name vs.macros/f6-long-lit
 source src/vs/macros.vs
 span sha256:5889311635f02e744340b7bb2d7753ebb303d2209dbbf2eb9aa5ebea6b117d56 132
-module fn fn.wasm sha256:cf326c28eb3cd5e4f90673aafd390b69aea219a56641b5c770c69488b4a919f0 635 kind=1
+module fn fn.wasm sha256:672dc6d5d21b1753348c2c56f1d8a82d0d113efbf150d2b80fafa784e28b1354 953 kind=1
+module meta meta.wasm sha256:723fb47c8ec82003eda584d7e35a3e6aa5e706c8aa1fb43862ca437cf4cc34f4 656 kind=0
 leaf fn 0 "vs.form-runtime/isNumberForm"
 leaf fn 1 "vs.core/rt-litkind"
-leaf fn 2 "values-equal"
-leaf fn 3 "js/undefined"
-leaf fn 4 "lookup-value"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "js/undefined"
+leaf fn 5 "lookup-value"
+leaf meta 0 "vs.macros/f6-long-lit"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-long-lit"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "undefined"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/f6-long-lit" ["x"] [1 :if [2 :call "vs.form-runtime/isNumberForm" [3 :var "x"]] [4 :if [5 :any "no-axiom ="] [6 :var "x"] [7 :any "op js-var"]] [8 :any "op js-var"]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

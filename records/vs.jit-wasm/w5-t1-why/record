@@ -2,24 +2,40 @@ vs-record 1
 name vs.jit-wasm/w5-t1-why
 source src/vs/jit_wasm.vs
 span sha256:c789d6690a02fa98993e91424498bdcf1d8d8f797c1506d9ef8b28221180a92e 130
-module fn fn.wasm sha256:797a548f35b40043d10d87c09604bfa3eee86960eb6a2029878101c335f8a1ca 1025 kind=1
+module fn fn.wasm sha256:338e7210954a90fedfe329b12fe00de6d319d66f353db233fcb958af798fb0b8 1372 kind=1
+module meta meta.wasm sha256:0c5beb46d6732e8d16b0240e41a1edcd6226e73cfd731c36327d533fee180762 673 kind=0
 leaf fn 0 "vs.jit-wasm/w5-f3-mask-memo"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "vs.jit-wasm/w5-f3-read-mask"
-leaf fn 4 "reset!"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.jit-wasm/w5-env-get"
-leaf fn 7 "vs.jit-wasm/w5-why-cur"
-leaf fn 8 "T1-OFF"
-leaf fn 9 "println"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 5 "reset!"
+leaf fn 6 "vs.core/num-bnot"
+leaf fn 7 "vs.jit-wasm/w5-env-get"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "vs.jit-wasm/w5-why-cur"
+leaf fn 11 "T1-OFF"
+leaf fn 12 "println"
+leaf meta 0 "vs.jit-wasm/w5-t1-why"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-t1-why"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01env"
+leaf meta 10 "\x01what"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-rung-frame?
 inline vs.jit-wasm/w5-rung-why?
 inline vs.jit-wasm/w5-why-line
 type 1 [:all [t0 t1] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0] :string] :long]]]
 typed 0 any,any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-t1-why" ["env" "what"] [1 :let "_" [2 :if [3 :let "and__0" [4 :call "vs.jit-wasm/w5-rung-why?"] [5 :if [6 :var "and__0"] [7 :call "vs.jit-wasm/w5-rung-frame?" [8 :var "env"]] [9 :var "and__0"]]] [10 :call "vs.jit-wasm/w5-why-line" [11 :const :other] [12 :any "dom deref"] [13 :var "what"]] [14 :const nil]] [15 :const -1]]]
-cost none :callee 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

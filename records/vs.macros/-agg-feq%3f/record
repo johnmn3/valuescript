@@ -2,18 +2,35 @@ vs-record 1
 name vs.macros/-agg-feq?
 source src/vs/macros.vs
 span sha256:dd4622d2aeffc747215d82ee9983f4c520f49daae48e9630d786200ab0a4370e 650
-module fn fn.wasm sha256:89dd468af3cd584a8262ddf752c17552a8bb0ce0ed1dc4001b4e69966aebe46e 2668 kind=1
+module fn fn.wasm sha256:faf177f1cb3e75ff22c3fbf010c45d035543a8e2f9e33253facb3623d9a4e157 2789 kind=1
+module meta meta.wasm sha256:5d6f0a3b26360e68b28bf5f8f4e3ad57b1609ced299851a937eab5ac54a7737d 723 kind=0
 leaf fn 0 "vs.macros/-strict-eq"
 leaf fn 1 "vs.form-runtime/isList"
 leaf fn 2 "vs.form-runtime/isVector"
 leaf fn 3 "vs.form-runtime/formCount"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.macros/-fnth"
-leaf fn 6 "vs.macros/-agg-feq?"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.macros/-fnth"
+leaf fn 8 "vs.macros/-agg-feq?"
+leaf meta 0 "vs.macros/-agg-feq?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-agg-feq?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 type 1 [:fn [[[:any [:interop "undefined"]] [:any [:interop "undefined"]]] [:or :boolean :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-agg-feq?" ["a" "b"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :if [4 :any "no-axiom reader-symbol?"] [5 :let "and__0" [6 :call "vs.macros/-val-eq" [7 :any "no-axiom reader-symbol-name"] [8 :any "no-axiom reader-symbol-name"]] [9 :if [10 :var "and__0"] [11 :call "vs.macros/-val-eq" [12 :any "no-axiom reader-symbol-ns"] [13 :any "no-axiom reader-symbol-ns"]] [14 :var "and__0"]]] [15 :const :false]] [16 :if [17 :let "or__0" [18 :call "vs.form-runtime/isList" [19 :var "a"]] [20 :if [21 :var "or__0"] [22 :var "or__0"] [23 :call "vs.form-runtime/isVector" [24 :var "a"]]]] [25 :if [26 :let "or__0'1" [27 :call "vs.form-runtime/isList" [28 :var "b"]] [29 :if [30 :var "or__0'1"] [31 :var "or__0'1"] [32 :call "vs.form-runtime/isVector" [33 :var "b"]]]] [34 :if [35 :any "no-axiom ="] [36 :loop [["i" [37 :const 0]]] [38 :if [39 :any "no-axiom <"] [40 :if [41 :call "vs.macros/-agg-feq?" [42 :call "vs.macros/-fnth" [43 :var "a"] [44 :var "i"]] [45 :call "vs.macros/-fnth" [46 :var "b"] [47 :var "i"]]] [48 :recur [49 :any "no-axiom +"]] [50 :const :false]] [51 :const :true]]] [52 :const :false]] [53 :const :false]] [54 :call "vs.macros/-val-eq" [55 :var "a"] [56 :var "b"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

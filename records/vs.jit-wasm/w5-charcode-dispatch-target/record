@@ -2,8 +2,9 @@ vs-record 1
 name vs.jit-wasm/w5-charcode-dispatch-target
 source src/vs/jit_wasm.vs
 span sha256:fc7d93a1aae0cac427bc94668a77da9e786b1030602012aaa7f2fbf1f580aae2 819
-module fn fn.wasm sha256:ffb7014daa6a053e3b32817c0b2a2ec1a62f8c030870e68fed56e2bfcebe8ca4 3026 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:690b48e51f5c30760d1b005c5e3f396848ce76725b3c26b032036984e21db31a 3332 kind=1
+module meta meta.wasm sha256:6a442c1bf67673b9c3de0dd7a5752e412871a44f5efe2127d196820cb0078d03 695 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "else"
 leaf fn 2 "vs.jit-wasm/ir-get"
 leaf fn 3 "then"
@@ -15,7 +16,22 @@ leaf fn 8 "vs.interop/invoke"
 leaf fn 9 "vs.core/rt-map?"
 leaf fn 10 "args"
 leaf fn 11 "vs.jit-wasm/ir-count"
-leaf fn 12 "slot"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "slot"
+leaf meta 0 "vs.jit-wasm/w5-charcode-dispatch-target"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-charcode-dispatch-target"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/ir-if-else
@@ -24,8 +40,5 @@ inline vs.jit-wasm/ir-if-then
 inline vs.jit-wasm/ir-interop-target
 inline vs.jit-wasm/w5-same-local?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-charcode-dispatch-target" ["node"] [1 :if [2 :any "no-axiom ="] [3 :let "el" [4 :call "vs.jit-wasm/ir-if-else" [5 :var "node"]] [6 :let "th" [7 :call "vs.jit-wasm/ir-if-then" [8 :var "node"]] [9 :let "ts" [10 :call "vs.jit-wasm/ir-if-test" [11 :var "node"]] [12 :if [13 :let "or__0" [14 :any "no-axiom nil?"] [15 :if [16 :var "or__0"] [17 :var "or__0"] [18 :let "or__1" [19 :any "no-axiom nil?"] [20 :if [21 :var "or__1"] [22 :var "or__1"] [23 :any "no-axiom nil?"]]]]] [24 :const nil] [25 :if [26 :let "and__0" [27 :call "vs.jit-wasm/w5-char-code-at?" [28 :var "el"]] [29 :if [30 :var "and__0"] [31 :let "and__1" [32 :any "no-axiom ="] [33 :if [34 :var "and__1"] [35 :let "and__2" [36 :any "no-axiom ="] [37 :if [38 :var "and__2"] [39 :let "and__3" [40 :any "no-axiom ="] [41 :if [42 :var "and__3"] [43 :let "and__4" [44 :any "no-axiom ="] [45 :if [46 :var "and__4"] [47 :let "t2" [48 :call "vs.jit-wasm/ir-if-test" [49 :var "ts"]] [50 :if [51 :any "no-axiom nil?"] [52 :const :false] [53 :let "and__0'1" [54 :any "no-axiom ="] [55 :if [56 :var "and__0'1"] [57 :let "and__1'1" [58 :any "no-axiom ="] [59 :if [60 :var "and__1'1"] [61 :let "and__2'1" [62 :any "no-axiom ="] [63 :if [64 :var "and__2'1"] [65 :call "vs.jit-wasm/w5-same-local?" [66 :call "vs.jit-wasm/call-arg" [67 :var "t2"] [68 :const 0]] [69 :call "vs.jit-wasm/ir-interop-target" [70 :var "el"]]] [71 :var "and__2'1"]]] [72 :var "and__1'1"]]] [73 :var "and__0'1"]]]]] [74 :var "and__4"]]] [75 :var "and__3"]]] [76 :var "and__2"]]] [77 :var "and__1"]]] [78 :var "and__0"]]] [79 :call "vs.jit-wasm/ir-interop-target" [80 :var "el"]] [81 :const nil]]]]]] [82 :const nil]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

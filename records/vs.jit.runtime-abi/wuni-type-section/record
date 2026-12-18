@@ -3,10 +3,23 @@ name vs.jit.runtime-abi/wuni-type-section
 source src/vs/jit/runtime_abi.vs
 span sha256:9ed4c0e0a3d055a7a490b83ab696e5efa661c7b011926236dfb6e5107fab48d7 72
 module fn fn.wasm sha256:a891a694776f60ace5c8b5f138b42f65e986eac525f9f584dc157f527f6e10f4 375 kind=1
+module meta meta.wasm sha256:be69914f74aa5a1fb8d9670c7ff5c1b7e31b759dd578a9f516769150a05c5645 703 kind=0
 leaf fn 0 "vs.jit.runtime-abi/wuni-type-section-t"
+leaf meta 0 "vs.jit.runtime-abi/wuni-type-section"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.runtime-abi"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wuni-type-section"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01wide?"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] :keyword]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.runtime-abi/wuni-type-section" ["mb" "wide?"] [1 :call "vs.jit.runtime-abi/wuni-type-section-t" [2 :var "mb"] [3 :var "wide?"] [4 :op "vector" []] [5 :op "vector" []]]]
-cost none :callee 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

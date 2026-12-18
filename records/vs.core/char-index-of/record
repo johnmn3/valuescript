@@ -3,6 +3,7 @@ name vs.core/char-index-of
 source src/vs/core.vs
 span sha256:d2a0c92a5086b05ccd40556988eefd2f8f5bc978acc186158975972fb79e91de 82
 module fn fn.wasm sha256:ddce05f9bcbe1fc9c7a096db3fbacb138ccf640e41b34e28e95ab3b8b5733ea7 889 kind=1
+module meta meta.wasm sha256:3755fc59035f47ba750e10f029fefc1eb1c5702d2e38ee9c13cad9ad2ca01cfc 668 kind=0
 leaf fn 0 "vs.core/rt-str?"
 leaf fn 1 "vs.core/rt-str-find"
 leaf fn 2 "vs.core/rt-char?"
@@ -10,11 +11,23 @@ leaf fn 3 "str"
 leaf fn 4 "vs.core/prog-h-cast-error"
 leaf fn 5 "vs.core/rt-nil?"
 leaf fn 6 "vs.core/rt-str-cidx"
+leaf meta 0 "vs.core/char-index-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01char-index-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01x"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--clojure-string--index-of
 inline vs.core/prog-h-cs-cidx
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-str-cidx"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/char-index-of" ["s" "x"] [1 :any "no-axiom vs.core/prog-h-cs-cidx"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

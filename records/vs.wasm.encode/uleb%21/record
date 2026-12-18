@@ -2,13 +2,30 @@ vs-record 1
 name vs.wasm.encode/uleb!
 source src/vs/wasm/encode.vs
 span sha256:7a49533ba3ba183c89f61e4285a20def733ce2d2aca84afe20dc30afe651b7ac 55
-module fn fn.wasm sha256:cb6665ebabb1576ae970c7c591fbb20c86a4ae5daf03874d41ac6d2ed2c7f65a 416 kind=1
+module fn fn.wasm sha256:5759ac4ec75e98092dc611cf3264a04081ffded41f9cd3300290715206256fdf 499 kind=1
+module meta meta.wasm sha256:d069a833aefb9f7387c5ffbe883a629223e50252bf912d6901471dd651400433 726 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-uleb"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf meta 0 "vs.wasm.encode/uleb!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01uleb!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01st"
+leaf meta 10 "\x01n"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/st-mb
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-uleb"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/uleb!" ["st" "n"] [1 :call "vs.jit.wasm-builder/wasm-buffer-uleb" [2 :call "vs.wasm.encode/st-mb" [3 :var "st"]] [4 :var "n"]]]
-cost none :callee 2
+type 1 [:all [t0] [] [:fn [[t0 :long] :keyword]]]
+typed 0 any,long>any fn$t0
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

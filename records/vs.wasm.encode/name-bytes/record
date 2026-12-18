@@ -1,27 +1,46 @@
 vs-record 1
 name vs.wasm.encode/name-bytes
 source src/vs/wasm/encode.vs
-span sha256:020c4df2a0375806415ef46c3d4fcebb8e12894c76ad9e960cb520ea1ed3a0d2 61
-module fn fn.wasm sha256:35af6cb4faf4cae77ba48ce2f0558823f85dce36c9e2fd8a14e0457233fa5788 1369 kind=1
-leaf fn 0 "count"
+span sha256:e10d5837b791a9df04a5828911cdab5318aee1bc7993d0c06b31e591db1a87de 74
+module fn fn.wasm sha256:7755d684641744509fa8c04113d94e5b6579cd66bb357bef3aa1c60e650dab49 2360 kind=1
+module meta meta.wasm sha256:2f8ab808eb511d6f85d1c934739d9140531f5a717335cb667c9324175d1388bf 723 kind=0
+leaf fn 0 "vs.core/byte-count"
 leaf fn 1 "vs.wasm.encode/od-uleb"
 leaf fn 2 "identity"
 leaf fn 3 "vs.wasm.encode/__vs-rt-strleaf"
 leaf fn 4 "vs.core/rt-scope-open-mark"
-leaf fn 5 "vs.core/rt-str-byte-at"
-leaf fn 6 "vs.wasm.encode/od-byte-state"
-leaf fn 7 "lookup-value"
-leaf fn 8 "deref"
-leaf fn 9 "second"
-leaf fn 10 "aget"
-leaf fn 11 "vs.wasm.encode/__vs-rt-strput"
-leaf fn 12 "vs.core/rt-vec-lit"
-leaf fn 13 "nth"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/rt-str-byte-at"
+leaf fn 7 "vs.wasm.encode/od-byte-state"
+leaf fn 8 "lookup-value"
+leaf fn 9 "deref"
+leaf fn 10 "second"
+leaf fn 11 "aget"
+leaf fn 12 "vs.wasm.encode/__vs-rt-strput"
+leaf fn 13 "vs.core/num-lt"
+leaf fn 14 "vs.core/rt-vec-lit"
+leaf fn 15 "vs.core/rt-count-raw"
+leaf fn 16 "vs.core/char-count"
+leaf fn 17 "nth"
+leaf fn 18 "vs.core/num-add"
+leaf meta 0 "vs.wasm.encode/name-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01name-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/ascii
 inline vs.wasm.encode/bcat
-type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.wasm.encode/__vs-rt-strleaf"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/name-bytes" ["s"] [1 :call "vs.wasm.encode/bcat" [2 :any "vector-items"]]]
-cost none :any 2
+type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.wasm.encode/__vs-rt-strleaf"]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/pl-chunk
+source src/vs/analyzer.vs
+span sha256:45c84e478f6bbc5f418db8c04615dd1d48e5d24dee0641142cad35c9a9118dff 27
+module value value.wasm sha256:ada3040e45cbbaeb997be49ab5af9ce3fbadcf5e0087b070953355d2374de9b9 351 kind=2
+module meta meta.wasm sha256:a694468db3b17ce7a7b08ef465211da18c13fc1a9aae84d4f6f426a11cb60688 410 kind=0
+leaf value 0 "atom"
+leaf meta 0 "vs.analyzer/pl-chunk"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:atom :boolean]
+layout none
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

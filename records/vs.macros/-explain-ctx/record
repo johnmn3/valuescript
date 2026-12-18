@@ -2,27 +2,42 @@ vs-record 1
 name vs.macros/-explain-ctx
 source src/vs/macros.vs
 span sha256:155cc7d284967ccb584d98b01aaeb44fc418c0e4a2dba4736419284cf2107287 523
-module fn fn.wasm sha256:540e4b900408c666516057a6e16f659a25c114f06c3ea3ef95b95979545d6ba9 4540 kind=1
+module fn fn.wasm sha256:9f181acca7cd5398a1afada40d362bb39e9ddf71e89c964ec7a3d78391d2d9f8 6712 kind=1
+module meta meta.wasm sha256:b25228c2e053a2ef1a7d5eba2a030eddc3d959b65676d72c2ecfa1e3c5adfd91 717 kind=0
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "vs.macros/-last-segment"
 leaf fn 3 "vs.form-runtime/formCount"
 leaf fn 4 "reduce"
 leaf fn 5 "vs.macros/-strict-eq"
-leaf fn 6 "values-equal"
-leaf fn 7 "transduce"
-leaf fn 8 "into"
-leaf fn 9 "mapv"
-leaf fn 10 "filterv"
-leaf fn 11 "greater-or-equal"
-leaf fn 12 "run!"
-leaf fn 13 "run"
-leaf fn 14 "doseq"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "transduce"
+leaf fn 9 "into"
+leaf fn 10 "mapv"
+leaf fn 11 "filterv"
+leaf fn 12 "vs.core/num-ge"
+leaf fn 13 "run!"
+leaf fn 14 "run"
+leaf fn 15 "doseq"
+leaf meta 0 "vs.macros/-explain-ctx"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-explain-ctx"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01e"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-form-head-name
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[t0] [:or :nil :string]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-explain-ctx" ["e"] [1 :let "head" [2 :call "vs.macros/-form-head-name" [3 :var "e"]] [4 :let "n" [5 :if [6 :call "vs.form-runtime/isList" [7 :var "e"]] [8 :call "vs.form-runtime/formCount" [9 :var "e"]] [10 :const 0]] [11 :if [12 :let "and__0" [13 :call "vs.macros/-val-eq" [14 :var "head"] [15 :const :other]] [16 :if [17 :var "and__0"] [18 :let "or__0" [19 :any "no-axiom ="] [20 :if [21 :var "or__0"] [22 :var "or__0"] [23 :any "no-axiom ="]]] [24 :var "and__0"]]] [25 :const :other] [26 :if [27 :let "and__0'1" [28 :call "vs.macros/-val-eq" [29 :var "head"] [30 :const :other]] [31 :if [32 :var "and__0'1"] [33 :let "or__0'1" [34 :any "no-axiom ="] [35 :if [36 :var "or__0'1"] [37 :var "or__0'1"] [38 :any "no-axiom ="]]] [39 :var "and__0'1"]]] [40 :const :other] [41 :if [42 :let "and__0'2" [43 :call "vs.macros/-val-eq" [44 :var "head"] [45 :const :other]] [46 :if [47 :var "and__0'2"] [48 :let "or__0'2" [49 :any "no-axiom ="] [50 :if [51 :var "or__0'2"] [52 :var "or__0'2"] [53 :any "no-axiom ="]]] [54 :var "and__0'2"]]] [55 :const :other] [56 :if [57 :let "and__0'3" [58 :let "or__0'3" [59 :call "vs.macros/-val-eq" [60 :var "head"] [61 :const :other]] [62 :if [63 :var "or__0'3"] [64 :var "or__0'3"] [65 :call "vs.macros/-val-eq" [66 :var "head"] [67 :const :other]]]] [68 :if [69 :var "and__0'3"] [70 :any "no-axiom >="] [71 :var "and__0'3"]]] [72 :const :other] [73 :if [74 :let "and__0'4" [75 :call "vs.macros/-val-eq" [76 :var "head"] [77 :const :other]] [78 :if [79 :var "and__0'4"] [80 :any "no-axiom ="] [81 :var "and__0'4"]]] [82 :const :other] [83 :if [84 :call "vs.macros/-val-eq" [85 :var "head"] [86 :const :other]] [87 :const :other] [88 :const nil]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

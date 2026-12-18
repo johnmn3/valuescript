@@ -3,6 +3,7 @@ name vs.analyzer/vs-synth-string-fn
 source src/vs/analyzer.vs
 span sha256:31a1c6ca1986ece597239419c9d6f5140870d7e7e705726c65ac6363ae853907 904
 module fn fn.wasm sha256:1d6c554280b6ea62572bf1489fd346afb2158e68d3dae4dca9de02b4a4dd3051 1120 kind=1
+module meta meta.wasm sha256:b264a930a805fec13d0c443c113d2b10d831142c07c39f9f1ca13b80c2a0cd5a 761 kind=0
 leaf fn 0 "a0"
 leaf fn 1 "_inst"
 leaf fn 2 "_mem"
@@ -26,9 +27,25 @@ leaf fn 19 "wasm-memory-decode-utf8"
 leaf fn 20 "vs.analyzer/accumulator-3"
 leaf fn 21 "defn"
 leaf fn 22 "vs.analyzer/accumulator-1"
+leaf meta 0 "vs.analyzer/vs-synth-string-fn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-synth-string-fn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mk-list"
+leaf meta 10 "\x01mk-vec"
+leaf meta 11 "\x01sym-fn"
+leaf meta 12 "\x01f"
+leaf meta 13 "\x01inst-getter"
+leaf meta 14 "\x01wm"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[[:fn [[[:any [:no-summary "vs.analyzer/reader-accum-push"]]] t0]] [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-push"]]] t1]] [:fn [[:string] t2]] t3 t4 t5] t0]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-synth-string-fn" ["mk-list" "mk-vec" "sym-fn" "f" "inst-getter" "wm"] [1 :let "a0" [2 :any "lcall"] [3 :let "inst" [4 :any "lcall"] [5 :let "mem" [6 :any "lcall"] [7 :let "in-ptr" [8 :any "lcall"] [9 :let "in-len" [10 :any "lcall"] [11 :let "out-ptr" [12 :any "lcall"] [13 :let "out-len" [14 :any "lcall"] [15 :let "binds" [16 :any "lcall"] [17 :let "body" [18 :any "lcall"] [19 :any "lcall"]]]]]]]]]]]
-cost none :any 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,4 +1,5 @@
-=
+clojure.core/merge
+list
 not
 type-byte
 vs.core/__vs-amContains
@@ -9,6 +10,8 @@ vs.core/flat-map-get
 vs.core/flat-map?
 vs.core/line-view-get
 vs.core/line-view?
+vs.core/num-equals
+vs.core/prog-h-def-meta!
 vs.core/prog-h-ident-key?
 vs.core/prog-h-iface-method
 vs.core/prog-h-tuple?
@@ -16,12 +19,15 @@ vs.core/rt-call3
 vs.core/rt-float?
 vs.core/rt-hm-get3
 vs.core/rt-int-key?
+vs.core/rt-kvmap-own
 vs.core/rt-kw?
 vs.core/rt-map?
 vs.core/rt-nil?
+vs.core/rt-ns-of
 vs.core/rt-rec-kw-get
 vs.core/rt-rec-struct?
 vs.core/rt-set?
+vs.core/rt-var-of-fn
 vs.core/struct-get-arm
 vs.core/tuple-get
 vs.core/vector-get-arm

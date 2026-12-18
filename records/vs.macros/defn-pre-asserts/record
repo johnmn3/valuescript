@@ -2,22 +2,37 @@ vs-record 1
 name vs.macros/defn-pre-asserts
 source src/vs/macros.vs
 span sha256:3a9c0216ef0355a6dfd643049ffb5a97ca35b6019a1fe9a52cc8f2dfdb316faa 410
-module fn fn.wasm sha256:0c797615fbebf013aedb8df20f51f01a7cb496d40bd2afcddd3876d90ee8839a 1522 kind=1
+module fn fn.wasm sha256:605ebdfa09d2c0611004472d6e3a0cc50d67f67c05e8740f970488f5235c5f7f 2142 kind=1
+module meta meta.wasm sha256:8bbb92d87ff46db4fd769f209f9b518b7297610f059b84e21e34b72b233757a4 673 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"
 leaf fn 2 "vs.form-runtime/isVector"
 leaf fn 3 "vs.form-runtime/isList"
-leaf fn 4 "vs.macros/-fnth"
-leaf fn 5 "vs.kernel-collections/reader_accum_push"
-leaf fn 6 "vs.form-runtime/makeVector"
-leaf fn 7 "pre"
-leaf fn 8 "vs.macros/kw-named?"
-leaf fn 9 "vs.macros/assert-each"
-leaf fn 10 "vs.macros/-form-into"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.macros/-fnth"
+leaf fn 6 "vs.kernel-collections/reader_accum_push"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.form-runtime/makeVector"
+leaf fn 9 "vs.core/num-sub"
+leaf fn 10 "pre"
+leaf fn 11 "vs.macros/kw-named?"
+leaf fn 12 "vs.macros/assert-each"
+leaf fn 13 "vs.macros/-form-into"
+leaf meta 0 "vs.macros/defn-pre-asserts"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01defn-pre-asserts"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01cond-map"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-vec0
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/defn-pre-asserts" ["cond-map"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "cond-map"]] [4 :loop [["ci" [5 :const 0]] ["acc" [6 :call "vs.macros/-vec0"]]] [7 :if [8 :any "no-axiom <"] [9 :let "k" [10 :call "vs.macros/-fnth" [11 :var "cond-map"] [12 :var "ci"]] [13 :let "v" [14 :call "vs.macros/-fnth" [15 :var "cond-map"] [16 :any "no-axiom +"]] [17 :recur [18 :any "no-axiom +"] [19 :if [20 :let "and__0" [21 :call "vs.macros/kw-named?" [22 :var "k"] [23 :const :other]] [24 :if [25 :var "and__0"] [26 :call "vs.form-runtime/isVector" [27 :var "v"]] [28 :var "and__0"]]] [29 :call "vs.macros/-form-into" [30 :var "acc"] [31 :call "vs.macros/assert-each" [32 :var "v"]]] [33 :var "acc"]]]]] [34 :var "acc"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

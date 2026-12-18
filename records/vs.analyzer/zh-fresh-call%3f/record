@@ -2,27 +2,43 @@ vs-record 1
 name vs.analyzer/zh-fresh-call?
 source src/vs/analyzer.vs
 span sha256:997d6b6eabefd9f135f8132beb77bd41d1fd4c47e2282ae1725b88bd824d3d53 570
-module fn fn.wasm sha256:8c4cf1a5e4b75eb9f9730c1bbf840b2d95d39cb82cd401add3925216a481b81f 2314 kind=1
+module fn fn.wasm sha256:da975d8497f392290f139bf5e80bb587901318f76ce354cd014a9387d4feefe8 3257 kind=1
+module meta meta.wasm sha256:6c898ad7d59aa0194f1667fb9ed33b03b649daf1e8b6e2c41230e84bc4b88c36 696 kind=0
 leaf fn 0 "vs.analyzer/eo-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "values-equal"
-leaf fn 4 "VS_OWN"
-leaf fn 5 "System/getenv"
-leaf fn 6 "0"
-leaf fn 7 "reset!"
-leaf fn 8 "form-count"
-leaf fn 9 "js-nth"
-leaf fn 10 "--vs-redef/"
-leaf fn 11 "str"
-leaf fn 12 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 13 "vs.analyzer/f1-qname"
-leaf fn 14 "vs.analyzer/eo-fresh-result?"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "VS_OWN"
+leaf fn 6 "System/getenv"
+leaf fn 7 "0"
+leaf fn 8 "reset!"
+leaf fn 9 "form-count"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "js-nth"
+leaf fn 12 "--vs-redef/"
+leaf fn 13 "str"
+leaf fn 14 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 15 "vs.analyzer/f1-qname"
+leaf fn 16 "vs.analyzer/eo-fresh-result?"
+leaf meta 0 "vs.analyzer/zh-fresh-call?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01zh-fresh-call?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01locals"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-on?
 inline vs.analyzer/f1-local?
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/zh-fresh-call?" ["x" "locals" "ns"] [1 :if [2 :call "vs.analyzer/eo-on?"] [3 :if [4 :any "no-axiom form-list?"] [5 :if [6 :any "no-axiom <"] [7 :let "h" [8 :any "no-axiom form-nth"] [9 :if [10 :any "no-axiom reader-symbol?"] [11 :if [12 :if [13 :any "no-axiom nil?"] [14 :let "or__0" [15 :call "vs.analyzer/f1-local?" [16 :var "locals"] [17 :any "no-axiom reader-symbol-name"]] [18 :if [19 :var "or__0"] [20 :var "or__0"] [21 :call "vs.analyzer-scope/nsc-defs-has?" [22 :var "ns"] [23 :any "str of other than a text and a raw number"]]]] [24 :const :false]] [25 :const :false] [26 :let "q" [27 :call "vs.analyzer/f1-qname" [28 :var "h"] [29 :var "ns"]] [30 :if [31 :any "no-axiom nil?"] [32 :const :false] [33 :call "vs.analyzer/eo-fresh-result?" [34 :var "q"]]]]] [35 :const :false]]] [36 :const :false]] [37 :const :false]] [38 :const :false]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

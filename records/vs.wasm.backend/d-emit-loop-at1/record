@@ -3,10 +3,28 @@ name vs.wasm.backend/d-emit-loop-at1
 source src/vs/wasm/backend.vs
 span sha256:f96a0d65e649ae3d40e9ba1326d56abc24b5a3f3f253f60bd1cfb25e0d74889f 139
 module fn fn.wasm sha256:128e4a4d3563e00a2495d97309d048bd933043e164977b03e9fd88ec295f3a13 376 kind=1
+module meta meta.wasm sha256:04e32edab507f3b4208d6f3966a04dbf0263913228929613c624b7756332d636 822 kind=0
 leaf fn 0 "vs.wasm.backend/d-emit-loop-at2"
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-summary "vs.jit-wasm/w5-lb-env"]] [:any [:no-summary "vs.jit-wasm/w5-lb-rmt"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-emit-loop-at1" ["cx" "node" "env" "rt"] [1 :call "vs.wasm.backend/d-emit-loop-at2" [2 :var "cx"] [3 :var "node"] [4 :var "env"] [5 :var "rt"] [6 :const -1] [7 :const -1]]]
-cost none :callee 1
+leaf meta 0 "vs.wasm.backend/d-emit-loop-at1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-emit-loop-at1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-loop-at1: d-emit-loop-at2 with no bail entry"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01node"
+leaf meta 13 "\x01env"
+leaf meta 14 "\x01rt"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-create"]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

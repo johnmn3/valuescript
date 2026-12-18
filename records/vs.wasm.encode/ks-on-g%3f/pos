@@ -1,17 +1,22 @@
 == fn
 vs-pos 1 relative
-b0+11 2 2 12 2 30
-b0+21 2 2 3 3 115
-b0+23 2 2 33 2 51
-b0+29 2 2 3 3 115
-b0+31 2 3 5 3 114
-b0+42 2 3 23 3 31
-b0+75 2 3 17 3 113 cond
-b0+86 2 3 54 3 72
-b0+141 2 3 41 3 75
-b0+149 2 3 38 3 85
-b0+235 2 3 17 3 113 cond
-b0+246 2 3 104 3 111
-b0+258 2 3 17 3 113 cond
-b0+271 2 3 5 3 114
-b0+272 0 0 0 0 0
+b0+31 2 2 12 2 30 vs.compiler-utils/form-nth
+b0+41 2 2 3 3 115
+b0+43 2 2 33 2 51 vs.compiler-utils/form-count
+b0+49 2 2 3 3 115
+b0+51 2 3 5 3 114
+b0+319 2 3 23 3 31
+b0+324 2 3 17 3 113 cond
+b0+335 2 3 54 3 72 vs.compiler-utils/form-nth
+b0+374 2 3 41 3 75 vs.compiler-utils/form-nth
+b0+386 2 3 38 3 85
+b0+472 2 3 17 3 113 cond
+b0+501 2 3 5 3 114
+b0+516 2 3 23 3 31
+b0+635 2 3 17 3 113 cond
+b0+646 2 3 54 3 72 vs.compiler-utils/form-nth
+b0+685 2 3 41 3 75 vs.compiler-utils/form-nth
+b0+697 2 3 38 3 85
+b0+783 2 3 17 3 113 cond
+b0+812 2 3 5 3 114
+b0+814 0 0 0 0 0

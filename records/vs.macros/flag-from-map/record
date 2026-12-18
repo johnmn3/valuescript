@@ -2,28 +2,47 @@ vs-record 1
 name vs.macros/flag-from-map
 source src/vs/macros.vs
 span sha256:cd87f0e4be7c34e694b72ccb05940303dd7161073aa4b9e8ca6a369a5c42226e 1051
-module fn fn.wasm sha256:83bc2a19bb63d81c553a956642fc0dea21c9c06564df4909a256e055f5bb0806 5661 kind=1
+module fn fn.wasm sha256:66a5e2e13c85b0484c22ea7f99c3171b344c976ff79fbdf70981dcb3dd301935 15824 kind=1
+module meta meta.wasm sha256:19cf1ace7a46426cad20a19050fef6b1ae8fb301ff9febf595f7b1f684c74256 677 kind=0
 leaf fn 0 "vs.macros/-strict-eq"
 leaf fn 1 ""
 leaf fn 2 "vs.form-runtime/formCount"
 leaf fn 3 "vs.core/rt-scope-open-mark"
-leaf fn 4 "vs.macros/-fnth"
-leaf fn 5 "name"
-leaf fn 6 "pure"
-leaf fn 7 "impure"
-leaf fn 8 "fuse"
-leaf fn 9 "sequential"
-leaf fn 10 "no-fuse"
-leaf fn 11 "associative"
-leaf fn 12 "vs.macros/-vec6"
-leaf fn 13 "vs.core/rt-store!"
-leaf fn 14 "vs.core/rt-acc-set"
-leaf fn 15 "aset"
-leaf fn 16 "vs.macros/-defined?"
-leaf fn 17 "fn?"
-leaf fn 18 "vs.form-runtime/isNumberForm"
-leaf fn 19 "vs.core/num-double"
-leaf fn 20 "aget"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.macros/-fnth"
+leaf fn 8 "name"
+leaf fn 9 "pure"
+leaf fn 10 "impure"
+leaf fn 11 "fuse"
+leaf fn 12 "sequential"
+leaf fn 13 "no-fuse"
+leaf fn 14 "associative"
+leaf fn 15 "vs.macros/-vec6"
+leaf fn 16 "vs.core/rt-store!"
+leaf fn 17 "vs.core/rt-acc-set"
+leaf fn 18 "aset"
+leaf fn 19 "vs.macros/-defined?"
+leaf fn 20 "fn?"
+leaf fn 21 "vs.form-runtime/isNumberForm"
+leaf fn 22 "vs.core/num-double"
+leaf fn 23 "aget"
+leaf meta 0 "vs.macros/flag-from-map"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01flag-from-map"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01meta"
+leaf meta 10 "\x01out"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-fusion-flag-names
 inline vs.macros/-in-arr?
 inline vs.macros/-js-get
@@ -31,8 +50,5 @@ inline vs.macros/-js-obj?
 inline vs.macros/-obj-set
 inline vs.macros/-truthy?
 type 1 [:all [t0 t1 t2] [[:Join t1 :nil t2]] [:fn [[[:or :nil t0] t1] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/flag-from-map" ["meta" "out"] [1 :if [2 :any "no-axiom not"] [3 :var "out"] [4 :if [5 :any "no-axiom form-map?"] [6 :let "n" [7 :call "vs.form-runtime/formCount" [8 :var "meta"]] [9 :loop [["i" [10 :const 0]]] [11 :if [12 :any "no-axiom <"] [13 :let "_" [14 :let "k" [15 :call "vs.macros/-fnth" [16 :var "meta"] [17 :var "i"]] [18 :let "kname" [19 :if [20 :any "no-axiom reader-keyword?"] [21 :any "op interop-prop"] [22 :if [23 :any "no-axiom analyzer-string?"] [24 :var "k"] [25 :const nil]]] [26 :if [27 :let "and__0" [28 :call "vs.macros/-truthy?" [29 :var "kname"]] [30 :if [31 :var "and__0"] [32 :call "vs.macros/-in-arr?" [33 :call "vs.macros/-fusion-flag-names"] [34 :var "kname"]] [35 :var "and__0"]]] [36 :call "vs.macros/-obj-set" [37 :var "out"] [38 :var "kname"] [39 :call "vs.macros/-fnth" [40 :var "meta"] [41 :any "no-axiom +"]]] [42 :const nil]]]] [43 :recur [44 :any "no-axiom +"]]] [45 :var "out"]]]] [46 :if [47 :call "vs.macros/-js-obj?" [48 :var "meta"]] [49 :let "n'1" [50 :call "vs.form-runtime/formCount" [51 :call "vs.macros/-fusion-flag-names"]] [52 :loop [["i'1" [53 :const 0]]] [54 :if [55 :any "no-axiom <"] [56 :let "_'1" [57 :let "flag" [58 :call "vs.macros/-fnth" [59 :call "vs.macros/-fusion-flag-names"] [60 :var "i'1"]] [61 :if [62 :if [63 :any "no-axiom nil?"] [64 :const :false] [65 :call "vs.macros/-defined?" [66 :any "dom aget"]]] [67 :call "vs.macros/-obj-set" [68 :var "out"] [69 :var "flag"] [70 :call "vs.macros/-js-get" [71 :var "meta"] [72 :var "flag"]]] [73 :const nil]]] [74 :recur [75 :any "no-axiom +"]]] [76 :var "out"]]]] [77 :var "out"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

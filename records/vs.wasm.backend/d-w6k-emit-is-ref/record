@@ -2,21 +2,40 @@ vs-record 1
 name vs.wasm.backend/d-w6k-emit-is-ref
 source src/vs/wasm/backend.vs
 span sha256:738f5ede4a120ba88ddd5908b84cfdf929162dace0643dd1c6c154713f03a19b 226
-module fn fn.wasm sha256:51d20499fdf759000644e7b2ded5d2bbc0bde4ccb316f50bed5ae8261f33a08a 658 kind=1
+module fn fn.wasm sha256:f578e744af6df189480e6e1c4ebb5953749baebf8606d2273bbd9882aecdaa23 655 kind=1
+module meta meta.wasm sha256:b27a8761c546b3520a3622d76e949138b21a002035f549daf92dac3a5a1d6b4f 828 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/boxbool-fi"
 leaf fn 2 "vs.wasm.backend/d-w6k-emit-is-ref-raw"
-leaf fn 3 "vs.compiler-utils/dsl-list1"
+leaf fn 3 "vs.core/rt-flist1"
 leaf fn 4 "vs.wasm.backend/callee"
 leaf fn 5 "vs.compiler-utils/dsl-list*"
 leaf fn 6 "vs.wasm.backend/host-type"
 leaf fn 7 "lookup-value"
-leaf fn 8 "vs.compiler-utils/pair"
+leaf fn 8 "vs.core/rt-flist2"
+leaf meta 0 "vs.wasm.backend/d-w6k-emit-is-ref"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-w6k-emit-is-ref"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w6k-emit-is-ref: is-ref-raw boxed to a canonical BOOL -> [form mt]"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01operand"
+leaf meta 13 "\x01env"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/pair
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-w6k-emit-is-ref" ["cx" "operand" "env"] [1 :call "vs.compiler-utils/pair" [2 :call "vs.wasm.backend/call-fi" [3 :var "cx"] [4 :call "vs.jit-wasm/boxbool-fi" [5 :call "vs.wasm.backend/cx-mb" [6 :var "cx"]]] [7 :call "vs.compiler-utils/dsl-list1" [8 :call "vs.wasm.backend/d-w6k-emit-is-ref-raw" [9 :var "cx"] [10 :var "operand"] [11 :var "env"]]]] [12 :any "op var"]]]
-cost none :callee 5
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

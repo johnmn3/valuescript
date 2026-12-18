@@ -1,3 +1,5 @@
+clojure.core/merge
+list
 nil?
 vs.analyzer-scope/sc-fn?
 vs.analyzer-scope/sc-loop?
@@ -5,6 +7,10 @@ vs.analyzer-scope/sc-parent
 vs.analyzer-scope/sc-try-tail?
 vs.analyzer-scope/sc-try?
 vs.analyzer/vs-compile-error!
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/or-core

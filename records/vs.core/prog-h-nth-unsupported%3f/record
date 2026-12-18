@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-nth-unsupported?
 source src/vs/core.vs
-span sha256:79f3c5398700b2b5fda788a171b8b75c314a85dc5d3f60488e331ace02c876b5 237
+span sha256:531449be0f5ee481f59d674b622967220f78c3e6e332eec97a872e629a98957f 285
 module fn fn.wasm sha256:08673495a2d243177adce8fa77274b115b0e5e7cdf31aa6104c2d1cc29dc40bf 1291 kind=1
+module meta meta.wasm sha256:3ce6fd9cab56c1fd512696a8916e414c0b7a845bac97b4c25bf2ebbe9fc6b5c0 676 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-kw?"
 leaf fn 2 "vs.core/rt-num?"
@@ -12,9 +13,20 @@ leaf fn 5 "vs.core/rt-char?"
 leaf fn 6 "vs.core/-atom?"
 leaf fn 7 "vs.core/-volatile?"
 leaf fn 8 "vs.core/prog-h-struct?"
+leaf meta 0 "vs.core/prog-h-nth-unsupported?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-nth-unsupported?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-nth-unsupported?" ["c"] [1 :if [2 :op "rt-map?" ["any"] [3 :var "c"]] [4 :const :true] [5 :if [6 :any "no-axiom vs.core/rt-kw?"] [7 :const :true] [8 :if [9 :any "no-axiom vs.core/rt-num?"] [10 :const :true] [11 :if [12 :any "no-axiom vs.core/rt-fn?"] [13 :const :true] [14 :if [15 :any "no-axiom vs.core/rt-bool?"] [16 :const :true] [17 :if [18 :any "no-axiom vs.core/rt-char?"] [19 :const :true] [20 :if [21 :any "no-axiom vs.core/-atom?"] [22 :const :true] [23 :if [24 :any "no-axiom vs.core/-volatile?"] [25 :const :true] [26 :any "no-axiom vs.core/prog-h-struct?"]]]]]]]]]]
-cost none :any 6
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

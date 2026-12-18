@@ -2,19 +2,32 @@ vs-record 1
 name vs.analyzer-scope/sc-child
 source src/vs/analyzer_scope.vs
 span sha256:a6bb0804c3f8079519920da3406cbc7c7dfe4201aab981bea57ac2eaa055eb3b 80
-module fn fn.wasm sha256:c7efc3d4ae1fbe884d7795798df18cb73781f12b36d0358372525de17a06766e 1242 kind=1
+module fn fn.wasm sha256:fd765d89d710ca7a04615c0b3fe617c4b7b46ebebcfb282f6c52af77908e6187 1334 kind=1
+module meta meta.wasm sha256:2e2cf7cc60bb5e4143613a9a705d06411ddc5046d39b639c2a856f15f86a6d0b 666 kind=0
 leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
-leaf fn 1 "sc: not a Scope (no SFRAME)"
-leaf fn 2 "ex-info"
-leaf fn 3 "throw-error"
-leaf fn 4 "vs.analyzer-scope/-SFRAME-TK"
-leaf fn 5 "lookup-value"
-leaf fn 6 "vs.analyzer-scope/frame-create"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "sc: not a Scope (no SFRAME)"
+leaf fn 3 "ex-info"
+leaf fn 4 "throw-error"
+leaf fn 5 "vs.analyzer-scope/-SFRAME-TK"
+leaf fn 6 "lookup-value"
+leaf fn 7 "vs.analyzer-scope/frame-create"
+leaf meta 0 "vs.analyzer-scope/sc-child"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sc-child"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer-scope/-sf
 inline vs.analyzer-scope/-sframe-new
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer-scope/frame-create"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/sc-child" ["s"] [1 :let "a" [2 :call "vs.analyzer-scope/-sf" [3 :var "s"]] [4 :call "vs.analyzer-scope/-sframe-new" [5 :var "a"] [6 :call "vs.analyzer-scope/frame-slot-int" [7 :var "a"] [8 :const 1]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

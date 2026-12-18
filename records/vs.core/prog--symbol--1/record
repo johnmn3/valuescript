@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog--symbol--1
 source src/vs/core.vs
-span sha256:f244caa1324339e4fdb759a4cca9e92dfae8eda13574e1b2107d5cec7e660d3e 610
-module fn fn.wasm sha256:41606354c1c0277264057c5c3716d0638f3215c618d31b76aa856b0107880c1b 1772 kind=1
+span sha256:d190ce8a0c56f9abf7b4567250462b14695ee22da33598f6d5912e580bd2e935 698
+module fn fn.wasm sha256:52db921a3ede5ff82796383c99d9304284f1e55d56fe5de6d75d6df49d62a243 1743 kind=1
+module meta meta.wasm sha256:72270279ad5a94e976a6385d7a44ef4b4ba14e5caddec507738149215153e0b2 660 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "java.lang.IllegalArgumentException"
 leaf fn 2 "no conversion to symbol"
@@ -14,15 +15,27 @@ leaf fn 7 "vs.core/prog--namespace--1"
 leaf fn 8 "vs.core/prog--name--1"
 leaf fn 9 "vs.core/rt-mksym2"
 leaf fn 10 "vs.core/rt-str?"
-leaf fn 11 "vs.core/rt-strlen-gt?"
-leaf fn 12 "vs.core/rt-str-byte?"
-leaf fn 13 "vs.core/rt-ssub"
-leaf fn 14 "vs.core/rt-ssub-r"
-leaf fn 15 "vs.core/rt-nil"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/rt-strlen-gt?"
+leaf fn 13 "vs.core/rt-str-byte?"
+leaf fn 14 "vs.core/rt-ssub"
+leaf fn 15 "vs.core/rt-ssub-r"
+leaf fn 16 "vs.core/rt-nil"
+leaf meta 0 "vs.core/prog--symbol--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--symbol--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-misc-bidx
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-mksym2"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--symbol--1" ["x"] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :any "op throw"] [4 :if [5 :any "no-axiom vs.core/rt-sym?"] [6 :var "x"] [7 :if [8 :any "no-axiom vs.core/rt-kw?"] [9 :any "no-axiom vs.core/rt-mksym2"] [10 :if [11 :any "no-axiom vs.core/rt-str?"] [12 :let "k" [13 :any "no-axiom vs.core/prog-h-misc-bidx"] [14 :if [15 :if [16 :any "no-axiom >"] [17 :any "no-axiom vs.core/rt-strlen-gt?"] [18 :const :false]] [19 :any "no-axiom vs.core/rt-mksym2"] [20 :any "no-axiom vs.core/rt-mksym2"]]] [21 :any "op throw"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

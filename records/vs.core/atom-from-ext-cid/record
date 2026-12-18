@@ -1,25 +1,41 @@
 vs-record 1
 name vs.core/atom-from-ext-cid
 source src/vs/core.vs
-span sha256:e7a98dee1d90ef4dd8e092b0ac3046589ada1e55a844bedb2234775430cab06f 1310
-module fn fn.wasm sha256:66c1af2607b4f70de41903135645e4b55f97d6b62381281f370116c124083ba0 1428 kind=1
+span sha256:6375962690431e80deea86e87fa3978f32eb55bf4ede9bc92f0c093f9c0ccf7d 1374
+module fn fn.wasm sha256:1384a3e72ca7e596f0367db150f7f913a94df9427455cd01658a3135eeacd926 1398 kind=1
+module meta meta.wasm sha256:9e98c4bb4c39e07506d3687776a38b5b1c92bd582795831542212c6560dba5b9 1414 kind=0
 leaf fn 0 "vs.core/rt-str?"
 leaf fn 1 "vs.core/rt-extcid-core"
-leaf fn 2 "vs.core/rt-strlen-gt?"
-leaf fn 3 "vs.core/rt-strleaf"
-leaf fn 4 "vs.core/rt-strput"
-leaf fn 5 "js/kr.atom_peek"
-leaf fn 6 "vs.core/-atom?"
-leaf fn 7 "vs.core/atom-ext-cid"
-leaf fn 8 "values-equal"
-leaf fn 9 "java.lang.IllegalArgumentException"
-leaf fn 10 "atom-from-ext-cid: not the ExtCID of an atom"
-leaf fn 11 "vs.core/prog-h-throwable"
-leaf fn 12 "throw-error"
-leaf fn 13 "atom-from-ext-cid: an ExtCID core is 64 bytes"
+leaf fn 2 "vs.core/num-sub"
+leaf fn 3 "vs.core/rt-strlen-gt?"
+leaf fn 4 "vs.core/rt-strleaf"
+leaf fn 5 "vs.core/rt-strput"
+leaf fn 6 "js/kr.atom_peek"
+leaf fn 7 "vs.core/-atom?"
+leaf fn 8 "vs.core/atom-ext-cid"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "java.lang.IllegalArgumentException"
+leaf fn 11 "atom-from-ext-cid: not the ExtCID of an atom"
+leaf fn 12 "vs.core/prog-h-throwable"
+leaf fn 13 "throw-error"
+leaf fn 14 "atom-from-ext-cid: an ExtCID core is 64 bytes"
+leaf meta 0 "vs.core/atom-from-ext-cid"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01atom-from-ext-cid"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The atom a 64-byte ExtCID core from `atom-ext-cid` names: the same atom, so\x0a   a write through either is seen through both. The bytes are copied into a\x0a   fresh 64-byte string leaf, whose payload starts at +24, where an ATOM\x0a   block keeps its slot (the leaf's length word at +16 reads as a settled\x0a   version), so the kernel's seqlocked slot read, `atom_peek`, answers the\x0a   INNER_OFFSET field. Throws unless `extcid` is a 64-byte string in\x0a   exactly the shape `atom-ext-cid` produces, whose INNER_OFFSET points at a\x0a   block stamped with the ATOM type-CID. The check reads that tag and cannot\x0a   tell a real ATOM block from bytes that copy it, so resolve only ExtCIDs\x0a   this program minted."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01extcid"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/atom-from-ext-cid" ["extcid"] [1 :if [2 :if [3 :any "no-axiom vs.core/rt-str?"] [4 :if [5 :any "no-axiom vs.core/rt-strlen-gt?"] [6 :any "no-axiom not"] [7 :const :false]] [8 :const :false]] [9 :let "r" [10 :any "no-axiom vs.core/rt-strleaf"] [11 :let "_" [12 :any "no-axiom vs.core/rt-strput"] [13 :let "a" [14 :any "op call"] [15 :if [16 :if [17 :any "no-axiom vs.core/-atom?"] [18 :any "no-axiom ="] [19 :const :false]] [20 :var "a"] [21 :any "op throw"]]]]] [22 :any "op throw"]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

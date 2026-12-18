@@ -1,11 +1,9 @@
-+
-<
-=
 assoc
+clojure.core/merge
 conj
-count
 deref
 get
+list
 nil?
 not
 nth
@@ -16,6 +14,13 @@ vs.analyzer/ty-pred-ins-into
 vs.analyzer/ty-sub
 vs.analyzer/ty-tv?
 vs.analyzer/ty-zonk-in
+vs.core/char-count
+vs.core/num-add
+vs.core/num-equals
+vs.core/num-lt
+vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
+vs.core/rt-ns-of
 vs.core/rt-supersede
+vs.core/rt-var-of-fn
 vs.macros/defn-core

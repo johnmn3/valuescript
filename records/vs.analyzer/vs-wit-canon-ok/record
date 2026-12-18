@@ -2,26 +2,40 @@ vs-record 1
 name vs.analyzer/vs-wit-canon-ok
 source src/vs/analyzer.vs
 span sha256:daa1abbac0887c454f66aedf0d03ce0f5a64af309e7c9d60d2385f9f55d1c6b7 351
-module fn fn.wasm sha256:adf1db22a5635c97c8d0449cfc59741f1e38ea755f0db8adf10612f01f005ff2 965 kind=1
-module clo-a786012b4c001d88 clo-a786012b4c001d88.wasm sha256:76750cb68bd7877ccb28d9f69b4b8ff18d7c88f957308bd520162342c3075d99 599 kind=1 cid=clo-a786012b4c001d88 capc=1 argc=1
-module clo-9c4818e6b8d5e2e3 clo-9c4818e6b8d5e2e3.wasm sha256:d2c848353284ab460548f348b75f1933022eb9247b6b1f0d4b63bada7c808a6d 375 kind=1 cid=clo-9c4818e6b8d5e2e3 capc=1 argc=1
-leaf fn 0 "clo-a786012b4c001d88"
+module fn fn.wasm sha256:f0d1cb0cfc621846f821338d731b71c03c4f72b409a189a06321145af9663328 1001 kind=1
+module clo-ee96f773cc8199e6 clo-ee96f773cc8199e6.wasm sha256:08b6fe40697a13f662fc9931ddbf3daaadbffaaef6d2244d67898e02721facaf 635 kind=1 cid=clo-ee96f773cc8199e6 capc=1 argc=1
+module clo-3df00ef55a405da5 clo-3df00ef55a405da5.wasm sha256:d73674329cb6f1842ba585e1025d17fe5e48b38c94085787d0a7b1df27253973 411 kind=1 cid=clo-3df00ef55a405da5 capc=1 argc=1
+module meta meta.wasm sha256:ad83ba00136cc5afb97ec306cd4ed88dbd8a2026ce373cb7b3d18e01b46e01d1 721 kind=0
+leaf fn 0 "clo-ee96f773cc8199e6"
 leaf fn 1 "vs.analyzer/accumulator-every?"
 leaf fn 2 "vs.analyzer/wit-kind"
 leaf fn 3 "prim"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "void"
-leaf fn 6 "clo-9c4818e6b8d5e2e3"
+leaf fn 6 "clo-3df00ef55a405da5"
 leaf fn 7 "vs.analyzer/accumulator-some?"
-leaf clo-a786012b4c001d88 0 "vs.analyzer/wit-kind"
-leaf clo-a786012b4c001d88 1 "prim"
-leaf clo-a786012b4c001d88 2 "values-equal"
-leaf clo-a786012b4c001d88 3 "void"
-leaf clo-9c4818e6b8d5e2e3 0 "vs.analyzer/wit-kind"
-leaf clo-9c4818e6b8d5e2e3 1 "values-equal"
+leaf clo-ee96f773cc8199e6 0 "vs.analyzer/wit-kind"
+leaf clo-ee96f773cc8199e6 1 "prim"
+leaf clo-ee96f773cc8199e6 2 "vs.core/num-equals"
+leaf clo-ee96f773cc8199e6 3 "void"
+leaf clo-3df00ef55a405da5 0 "vs.analyzer/wit-kind"
+leaf clo-3df00ef55a405da5 1 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/vs-wit-canon-ok"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-wit-canon-ok"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01param-specs"
+leaf meta 10 "\x01result-spec"
+leaf meta 11 "\x01inner-kind"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:any [:no-summary "form-nth"]] t1] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-wit-canon-ok" ["param-specs" "result-spec" "inner-kind"] [1 :let "lowerable" [2 :fn []] [3 :let "and__0" [4 :call "vs.analyzer/accumulator-every?" [5 :var "param-specs"] [6 :var "lowerable"]] [7 :if [8 :var "and__0"] [9 :let "and__1" [10 :let "s" [11 :var "result-spec"] [12 :let "k" [13 :call "vs.analyzer/wit-kind" [14 :var "s"]] [15 :let "or__0" [16 :any "no-axiom ="] [17 :if [18 :var "or__0"] [19 :var "or__0"] [20 :let "or__1" [21 :any "no-axiom ="] [22 :if [23 :var "or__1"] [24 :var "or__1"] [25 :any "no-axiom ="]]]]]]] [26 :if [27 :var "and__1"] [28 :call "vs.analyzer/accumulator-some?" [29 :var "param-specs"] [30 :fn []]] [31 :var "and__1"]]] [32 :var "and__0"]]]]]
-cost none :callee 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

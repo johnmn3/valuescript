@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/expand-pmap
 source src/vs/macros.vs
 span sha256:08e26409f29de7a022597217f01dd5f4eb817d61945b4d0556f57bfa5251e1e3 359
-module fn fn.wasm sha256:2e2a5e659e3c8781e2f4a806b7db11cf104a37ca1a158afe21ff9c86a003cad2 2926 kind=1
+module fn fn.wasm sha256:c6bbdb4c0e29b8b70ce4ccc2e7e76df967bf449e28f821dd19900b2fc334b2a7 3463 kind=1
+module meta meta.wasm sha256:ef8700bed6535821f8d8fdc00800a542bf40fde1debaa68775f9a4717a84a16c 687 kind=0
 leaf fn 0 "vs.macros/-strict-eq"
 leaf fn 1 ""
 leaf fn 2 "java.lang.IllegalArgumentException"
@@ -17,18 +18,33 @@ leaf fn 10 "vs.kernel-collections/reader_accum_new"
 leaf fn 11 "vs.kernel-collections/reader_accum_push"
 leaf fn 12 "vs.form-runtime/isVector"
 leaf fn 13 "vs.form-runtime/isList"
-leaf fn 14 "vs.macros/-fnth"
-leaf fn 15 "vs.form-runtime/makeList"
-leaf fn 16 "map"
-leaf fn 17 "vs.macros/-list-cons"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.macros/-fnth"
+leaf fn 16 "vs.core/num-lt"
+leaf fn 17 "vs.form-runtime/makeList"
+leaf fn 18 "map"
+leaf fn 19 "vs.macros/-list-cons"
+leaf meta 0 "vs.macros/expand-pmap"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01expand-pmap"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01coll"
+leaf meta 11 "\x01colls"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list3
 inline vs.macros/-sym
 inline vs.macros/-throw-err
 inline vs.macros/-truthy?
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] [:or :nil t1] t2] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/expand-pmap" ["f" "coll" "colls"] [1 :if [2 :any "no-axiom not"] [3 :call "vs.macros/-throw-err" [4 :const :other]] [5 :if [6 :any "no-axiom not"] [7 :call "vs.macros/-throw-err" [8 :const :other]] [9 :if [10 :call "vs.macros/-val-eq" [11 :call "vs.form-runtime/formCount" [12 :var "colls"]] [13 :const 0]] [14 :call "vs.macros/-list3" [15 :call "vs.macros/-sym" [16 :const :other]] [17 :var "f"] [18 :var "coll"]] [19 :call "vs.macros/-list-cons" [20 :call "vs.macros/-sym" [21 :const :other]] [22 :call "vs.macros/-list-cons" [23 :var "f"] [24 :call "vs.macros/-list-cons" [25 :var "coll"] [26 :var "colls"]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

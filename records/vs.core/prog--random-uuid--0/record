@@ -1,27 +1,41 @@
 vs-record 1
 name vs.core/prog--random-uuid--0
 source src/vs/core.vs
-span sha256:def79b71e21fc329e301bc8d75e7cb0e6c36ad27e0a76fd852839b75d0ddd900 661
-module fn fn.wasm sha256:08078e8e76cc437b3a047954a4110b68a3e5b95aacaf106b15f42e5c9664d92a 1450 kind=1
+span sha256:d8ad9cd4a85c8fdadc0a962c3f071da28db90a14fcab51fc9d8a3be11eb56138 805
+module fn fn.wasm sha256:976625cc06f9f028100e05ae292c6783a51e83a055c5e0873d7da53fdd233a81 1409 kind=1
+module meta meta.wasm sha256:d2443b62df2de53cafbcbe1be7aa56eddfed736d73c3ac75c840e43b6f49def9 654 kind=0
 leaf fn 0 "vs.core/prog-h-rand-next"
-leaf fn 1 "vs.core/prog-h-fmt-hexw"
-leaf fn 2 "vs.core/rt-scat"
-leaf fn 3 "vs.core/prog--bit-and--2"
-leaf fn 4 "vs.core/prog--bit-or--2"
-leaf fn 5 "vs.core/rt-ssub"
-leaf fn 6 "-"
-leaf fn 7 "-4"
-leaf fn 8 "0123456789abcdef"
-leaf fn 9 "vs.core/rt-map0"
-leaf fn 10 "\x02:vs-type"
-leaf fn 11 "java.util.UUID"
-leaf fn 12 "vs.core/rt-passoc"
-leaf fn 13 "\x02:uuid"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "vs.core/prog-h-fmt-hexw"
+leaf fn 5 "vs.core/rt-scat"
+leaf fn 6 "vs.core/prog--bit-and--2"
+leaf fn 7 "vs.core/prog--bit-or--2"
+leaf fn 8 "vs.core/rt-ssub"
+leaf fn 9 "-"
+leaf fn 10 "-4"
+leaf fn 11 "0123456789abcdef"
+leaf fn 12 "vs.core/rt-map0"
+leaf fn 13 "\x02:vs-type"
+leaf fn 14 "java.util.UUID"
+leaf fn 15 "vs.core/rt-passoc"
+leaf fn 16 "\x02:uuid"
+leaf meta 0 "vs.core/prog--random-uuid--0"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--random-uuid--0"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-hex8
 inline vs.core/prog-h-uuid-of
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-passoc"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--random-uuid--0" [] [1 :let "h" [2 :any "no-axiom vs.core/rt-scat"] [3 :let "v" [4 :any "no-axiom vs.core/prog--bit-or--2"] [5 :any "no-axiom vs.core/prog-h-uuid-of"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

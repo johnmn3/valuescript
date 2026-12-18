@@ -2,18 +2,31 @@ vs-record 1
 name vs.jit-wasm/-ir-slab-unbox-node
 source src/vs/jit_wasm.vs
 span sha256:8097116b6a0a964e6c7357dc6f81157ed1c16bc527418fef3c32991329f81ed2 220
-module fn fn.wasm sha256:1a929925427d0a2e1ec04fb22b67950dc640c1654c033c4a9bc619be042119b7 1629 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "number?"
-leaf fn 2 "vs.jit-wasm/frame-create"
-leaf fn 3 "vs.jit-wasm/ir-node-shape-index"
-leaf fn 4 "greater-or-equal"
+module fn fn.wasm sha256:7b0b7a84e4c4b4bd33f34f03ae0d980f1f329feaa5173da13f01640ed7f82d14 2270 kind=1
+module meta meta.wasm sha256:588a3fd2cae4316096c42d9ae64afc88dce3515855b51dd5a7f05ba4c3af0ca7 676 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "number?"
+leaf fn 3 "vs.jit-wasm/frame-create"
+leaf fn 4 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 5 "vs.core/num-ge"
+leaf meta 0 "vs.jit-wasm/-ir-slab-unbox-node"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-ir-slab-unbox-node"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-ir-node-block?
 inline vs.jit-wasm/-ir-slab-box-ref
 inline vs.jit-wasm/-ir-slab-type-key
 type 1 [:all [t0 t1] [[:Join :nil t0 t1]] [:fn [[t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/-ir-slab-unbox-node" ["v"] [1 :if [2 :let "or__0" [3 :any "no-axiom nil?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom ="]]] [8 :const nil] [9 :if [10 :any "no-axiom number?"] [11 :let "inner" [12 :call "vs.jit-wasm/-ir-slab-box-ref" [13 :var "v"]] [14 :if [15 :call "vs.jit-wasm/-ir-node-block?" [16 :var "inner"]] [17 :var "inner"] [18 :var "v"]]] [19 :if [20 :any "no-axiom ="] [21 :const nil] [22 :var "v"]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

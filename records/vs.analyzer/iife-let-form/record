@@ -1,33 +1,49 @@
 vs-record 1
 name vs.analyzer/iife-let-form
 source src/vs/analyzer.vs
-span sha256:50bfeefa4e3a3b080e0098b9d982b3b4dddd3da905866b1791e56069285333d0 999
-module fn fn.wasm sha256:ecd290e86bbda116653030227795a9984a30dedb5bb81ac61b54c98bc91104db 5346 kind=1
+span sha256:300d9ca5c4e7e12b350dffd84d85453d0d0918225d4af9b7b23230e2595550c5 1059
+module fn fn.wasm sha256:b7b54ce42d43d5046c251af81d0c85f7a14697b673f1047003349cb251d1b918 6519 kind=1
+module meta meta.wasm sha256:8061885454e101daa91ffc77c00fd49dcd909d67be7f407e5207c4603bb5e880 683 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
-leaf fn 2 "greater-or-equal"
+leaf fn 2 "vs.core/num-ge"
 leaf fn 3 "fn"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "vs.analyzer-scope/sc-lookup"
-leaf fn 6 "&"
-leaf fn 7 "vs.analyzer/iife-ret-hint?"
-leaf fn 8 "vs.analyzer/iife-sym-in?"
-leaf fn 9 "recur"
-leaf fn 10 "vs.analyzer/reader-accum-new"
-leaf fn 11 "let"
-leaf fn 12 "vs.analyzer/reader-symbol"
-leaf fn 13 "vs.analyzer/reader-accum-push"
-leaf fn 14 "vs.analyzer/make-vector"
-leaf fn 15 "vs.analyzer/mx-acc-onto"
-leaf fn 16 "vs.analyzer/make-list"
+leaf fn 6 "vs.core/num-sub"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "&"
+leaf fn 9 "vs.analyzer/iife-ret-hint?"
+leaf fn 10 "vs.analyzer/iife-sym-in?"
+leaf fn 11 "recur"
+leaf fn 12 "vs.analyzer/reader-accum-new"
+leaf fn 13 "let"
+leaf fn 14 "vs.analyzer/reader-symbol"
+leaf fn 15 "vs.analyzer/reader-accum-push"
+leaf fn 16 "vs.core/num-lt"
+leaf fn 17 "vs.analyzer/make-vector"
+leaf fn 18 "vs.analyzer/mx-acc-onto"
+leaf fn 19 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/iife-let-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01iife-let-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/iife-args-clear?
 inline vs.analyzer/iife-bindings
 inline vs.analyzer/iife-body-clear?
 inline vs.analyzer/iife-params-ok?
 inline vs.analyzer/local-head?
-type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/iife-let-form" ["form" "scope"] [1 :let "fh" [2 :any "no-axiom form-nth"] [3 :if [4 :let "and__0" [5 :any "no-axiom form-list?"] [6 :if [7 :var "and__0"] [8 :let "and__1" [9 :any "no-axiom >="] [10 :if [11 :var "and__1"] [12 :let "and__2" [13 :any "no-axiom reader-symbol?"] [14 :if [15 :var "and__2"] [16 :let "and__3" [17 :any "no-axiom nil?"] [18 :if [19 :var "and__3"] [20 :let "and__4" [21 :any "no-axiom ="] [22 :if [23 :var "and__4"] [24 :let "and__5" [25 :any "no-axiom not"] [26 :if [27 :var "and__5"] [28 :any "no-axiom form-vector?"] [29 :var "and__5"]]] [30 :var "and__4"]]] [31 :var "and__3"]]] [32 :var "and__2"]]] [33 :var "and__1"]]] [34 :var "and__0"]]] [35 :let "ps" [36 :any "no-axiom form-nth"] [37 :let "n" [38 :any "no-axiom form-count"] [39 :if [40 :let "and__0'1" [41 :any "no-axiom ="] [42 :if [43 :var "and__0'1"] [44 :let "and__1'1" [45 :call "vs.analyzer/iife-params-ok?" [46 :var "ps"]] [47 :if [48 :var "and__1'1"] [49 :let "and__2'1" [50 :any "no-axiom not"] [51 :if [52 :var "and__2'1"] [53 :let "and__3'1" [54 :call "vs.analyzer/iife-args-clear?" [55 :var "form"] [56 :var "ps"]] [57 :if [58 :var "and__3'1"] [59 :call "vs.analyzer/iife-body-clear?" [60 :var "fh"]] [61 :var "and__3'1"]]] [62 :var "and__2'1"]]] [63 :var "and__1'1"]]] [64 :var "and__0'1"]]] [65 :call "vs.analyzer/make-list" [66 :call "vs.analyzer/mx-acc-onto" [67 :call "vs.analyzer/reader-accum-push" [68 :call "vs.analyzer/reader-accum-push" [69 :call "vs.analyzer/reader-accum-new"] [70 :call "vs.analyzer/reader-symbol" [71 :const :other]]] [72 :call "vs.analyzer/iife-bindings" [73 :var "form"] [74 :var "ps"] [75 :var "n"]]] [76 :var "fh"] [77 :const 2] [78 :any "no-axiom form-count"]]] [79 :const nil]]]] [80 :const nil]]]]
-cost none :any 2
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

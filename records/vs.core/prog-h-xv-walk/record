@@ -1,19 +1,38 @@
 vs-record 1
 name vs.core/prog-h-xv-walk
 source src/vs/core.vs
-span sha256:11621fd0a9374f80704f59ae0bfc342b92b16afa109907d295d1711456f87bb4 237
-module fn fn.wasm sha256:b107f600ad690dc6de448e5d221e427f0604974f7b4b3505af188c4b220d2992 1449 kind=1
-leaf fn 0 "vs.core/rt-hof-at"
-leaf fn 1 "vs.core/rt-call2"
-leaf fn 2 "vs.core/rt-num?"
-leaf fn 3 "vs.core/rt-nil?"
-leaf fn 4 "vs.core/rt-kroot?"
-leaf fn 5 "vs.core/num-long"
-leaf fn 6 "vs.core/num-equals"
+span sha256:575116f00b4d6798ba553c1d78bbda3e0a97dc16003916eb6d64840012d4c189 253
+module fn fn.wasm sha256:30e827d8c5af9239c53bbc9537396a7e0fc54d3ad04b60d5dc9111c9882397e7 3250 kind=1
+module meta meta.wasm sha256:dbd280cce7bf4edd0f161ddd13add4c0d6e48526fd9594e0cc10454fdf9304b5 714 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/rt-hof-at"
+leaf fn 2 "vs.core/rt-call2"
+leaf fn 3 "vs.core/rt-num?"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 "vs.core/rt-kroot?"
+leaf fn 6 "vs.core/num-long"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.core/num-bnot"
+leaf fn 9 "vs.core/num-add"
+leaf meta 0 "vs.core/prog-h-xv-walk"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-xv-walk"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01acc0"
+leaf meta 11 "\x01items"
+leaf meta 12 "\x01j0"
+leaf meta 13 "\x01m"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-reduced?
 type 1 [:all [t0 t1 t2 t3 t4] [[:Join t3 :long :long]] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.core/rt-call2"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-xv-walk" ["f" "acc0" "items" "j0" "m"] [1 :loop [["j" [2 :var "j0"]] ["acc" [3 :var "acc0"]]] [4 :if [5 :any "no-axiom <"] [6 :let "r" [7 :any "no-axiom vs.core/rt-call2"] [8 :if [9 :any "no-axiom vs.core/prog-h-reduced?"] [10 :var "r"] [11 :recur [12 :any "no-axiom +"] [13 :var "r"]]]] [14 :var "acc"]]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

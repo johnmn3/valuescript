@@ -1,12 +1,28 @@
 vs-record 1
 name vs.core/vs-def-type-array
 source src/vs/core.vs
-span sha256:78877dd6cb19a669ca492c33f25a805d41d9f01cffa09ad524ac0b100093fede 216
+span sha256:ae52d025ab95778393c8f77f32b01344fa65b659f980ca7e838be2efef0355bc 224
 module fn fn.wasm sha256:b09753a63f0bcfab844f8072a269815a3b6a629dc125d52de48df5fc4d0fb0a8 355 kind=1
+module meta meta.wasm sha256:5d9ac79bac8afd7c5a58d4d23d1019a012b8f9629e36afa698625ca9f21ac114 873 kind=0
 leaf fn 0 "vs.core/def-type-array"
+leaf meta 0 "vs.core/vs-def-type-array"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-def-type-array"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Allocate a contiguous array of `count` instances of a fixed-layout\x0a   deftype. Zero per-element allocation; the array is one slab block."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01type-def"
+leaf meta 12 "\x01count"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/def-type-array"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/vs-def-type-array" ["type-def" "count"] [1 :any "no-axiom vs.core/def-type-array"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

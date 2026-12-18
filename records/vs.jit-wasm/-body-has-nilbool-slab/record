@@ -3,12 +3,24 @@ name vs.jit-wasm/-body-has-nilbool-slab
 source src/vs/jit_wasm.vs
 span sha256:022a9f5929a2da95d29ac91ef6b1ad7857ee67c2407c02a05a4e4e0397870e20 67
 module fn fn.wasm sha256:d3efb44b2f866765cb190a240f0ddc30f9014590a6170291b0c20a10fd664dda 392 kind=1
+module meta meta.wasm sha256:7e01ff8ca1e3f86406a96b5c0cc31af1d02a8ddfab229ed64e61126fa1b518a9 683 kind=0
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w6nb-walk"
+leaf meta 0 "vs.jit-wasm/-body-has-nilbool-slab"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-body-has-nilbool-slab"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01fn"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/-body-has-nilbool-slab" ["fn"] [1 :call "vs.jit-wasm/w6nb-walk" [2 :call "vs.jit-wasm/ir-get" [3 :var "fn"] [4 :const :other]]]]
-cost none :callee 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

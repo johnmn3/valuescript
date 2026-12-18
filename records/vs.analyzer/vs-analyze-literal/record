@@ -2,22 +2,50 @@ vs-record 1
 name vs.analyzer/vs-analyze-literal
 source src/vs/analyzer.vs
 span sha256:1794f20ecf09b945d359abd20864ade6c9a381e11107ea983dc58039a72cd518 1252
-module fn fn.wasm sha256:fb6b7abfbd467a7930807a35c7150ed18e854be9eab317e63f45e4d109fb137b 1821 kind=1
+module fn fn.wasm sha256:edb9ef2dcf047eccf9cfb7fd8f6f8762d1db4237cfb4edf4f95dd1f9c113b390 3560 kind=1
+module meta meta.wasm sha256:7648911def63c1bec204387e7de8f08eb845094a390531cda2a9e691b01f3a81 721 kind=0
 leaf fn 0 "vs.analyzer/null-form?"
 leaf fn 1 "vs.analyzer/__vs-isNumberForm"
-leaf fn 2 "vs.analyzer/num-literal-node"
-leaf fn 3 "vs.analyzer/string-form?"
-leaf fn 4 "count"
-leaf fn 5 "vs.analyzer/long-string-node"
-leaf fn 6 "vs.analyzer/boolean-form?"
-leaf fn 7 "vs.analyzer/regexp-form?"
-leaf fn 8 "vs.analyzer/keyword-form?"
-leaf fn 9 "vs.analyzer/resolve-auto-kw"
-leaf fn 10 "vs.core/rt-char?"
+leaf fn 2 "vs.analyzer/cljs-lowering?"
+leaf fn 3 "vs.core/rt-litkind"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.core/rt-bigf-bign"
+leaf fn 7 "vs.core/rt-dbl-bits"
+leaf fn 8 "vs.analyzer/__vs-internId"
+leaf fn 9 "vs.analyzer/reader-accum-new"
+leaf fn 10 "vs.core/rt-litbits-hi"
+leaf fn 11 "vs.analyzer/reader-accum-push"
+leaf fn 12 "vs.core/rt-litbits-lo"
+leaf fn 13 "vs.analyzer/form-vec"
+leaf fn 14 "vs.analyzer/string-form?"
+leaf fn 15 "vs.core/byte-count"
+leaf fn 16 "vs.core/num-gt"
+leaf fn 17 "vs.analyzer/long-string-node"
+leaf fn 18 "vs.analyzer/boolean-form?"
+leaf fn 19 "vs.analyzer/regexp-form?"
+leaf fn 20 "vs.analyzer/keyword-form?"
+leaf fn 21 "vs.analyzer/resolve-auto-kw"
+leaf fn 22 "vs.core/rt-char?"
+leaf meta 0 "vs.analyzer/vs-analyze-literal"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-analyze-literal"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01opts"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline vs.analyzer/num-literal-node
 inline vs.analyzer/string-literal-node
-type 1 [:all [t0 t1 t2] [] [:fn [[:string t0 [:or :nil t1] t2] [:any [:no-summary "vs.analyzer/make-literal-node"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-analyze-literal" ["form" "scope" "ns" "opts"] [1 :if [2 :call "vs.analyzer/null-form?" [3 :var "form"]] [4 :call "vs.analyzer/make-literal-node" [5 :const nil]] [6 :if [7 :call "vs.analyzer/__vs-isNumberForm" [8 :var "form"]] [9 :call "vs.analyzer/num-literal-node" [10 :var "form"] [11 :var "ns"]] [12 :if [13 :call "vs.analyzer/symbol-form?" [14 :var "form"]] [15 :const nil] [16 :if [17 :call "vs.analyzer/string-form?" [18 :var "form"]] [19 :call "vs.analyzer/string-literal-node" [20 :var "form"]] [21 :if [22 :call "vs.analyzer/boolean-form?" [23 :var "form"]] [24 :call "vs.analyzer/make-literal-node" [25 :var "form"]] [26 :if [27 :call "vs.analyzer/regexp-form?" [28 :var "form"]] [29 :call "vs.analyzer/make-literal-node" [30 :var "form"]] [31 :if [32 :call "vs.analyzer/keyword-form?" [33 :var "form"]] [34 :call "vs.analyzer/make-literal-node" [35 :call "vs.analyzer/resolve-auto-kw" [36 :var "form"] [37 :var "ns"]]] [38 :if [39 :any "no-axiom vs.core/rt-char?"] [40 :call "vs.analyzer/make-literal-node" [41 :var "form"]] [42 :const nil]]]]]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2] [] [:fn [[[:any :call-any] t0 [:or :nil t1] t2] [:any [:no-summary "vs.analyzer/make-literal-node"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

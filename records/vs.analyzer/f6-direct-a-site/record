@@ -2,14 +2,15 @@ vs-record 1
 name vs.analyzer/f6-direct-a-site
 source src/vs/analyzer.vs
 span sha256:c2c27c06b84f8765c7a707298fe0570eed7c48b12cdf2012d24f821c19a3700f 1374
-module fn fn.wasm sha256:929b90de67b1c8fc4f4d90be0b4514acc7ee29836a0896c0ed1cba301db7dc1f 5921 kind=1
+module fn fn.wasm sha256:7fd1d55fc7a780e24a9e474e8e35df3f231abdde3dcb71cdae1ff0132e613bf5 5945 kind=1
+module meta meta.wasm sha256:267cfe3e383658b9c81403f6c360691115ee7a0d336036d6a0625c5a010cc94d 683 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "greater-than"
+leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "vs.analyzer/rd-f1-norm"
 leaf fn 3 "js-nth"
 leaf fn 4 "vs.analyzer/f1-site"
 leaf fn 5 "reduce"
-leaf fn 6 "values-equal"
+leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "map"
 leaf fn 8 "partition-all"
 leaf fn 9 "vs.analyzer/f1-core-head?"
@@ -25,14 +26,26 @@ leaf fn 18 "vs.analyzer/__vs-isNumberForm"
 leaf fn 19 "vs.analyzer/form-set?"
 leaf fn 20 "vs.macros/f6-reduced-scan"
 leaf fn 21 "F6-A off: RF / CFN not unit defns, INIT not simple, or a fn may make `reduced`"
+leaf meta 0 "vs.analyzer/f6-direct-a-site"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-direct-a-site"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01cx"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-direct-l3
 inline vs.analyzer/f6-direct-l4
 inline vs.analyzer/f6-direct-simple?
 inline vs.analyzer/rd-f1-site
 inline vs.analyzer/rd-pa?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-direct-a-site" ["x" "cx"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :any "no-axiom >"] [5 :const :false]] [6 :let "st" [7 :call "vs.analyzer/rd-f1-site" [8 :var "x"] [9 :var "cx"]] [10 :let "f1ok" [11 :if [12 :any "no-axiom nil?"] [13 :const :false] [14 :if [15 :any "no-axiom ="] [16 :if [17 :any "no-axiom ="] [18 :if [19 :any "no-axiom ="] [20 :call "vs.analyzer/rd-pa?" [21 :any "no-axiom form-nth"] [22 :var "cx"]] [23 :const :false]] [24 :const :false]] [25 :const :false]]] [26 :let "s2" [27 :if [28 :var "f1ok"] [29 :call "vs.analyzer/f6-direct-l4" [30 :call "vs.reader-host/sym" [31 :const :other] [32 :const :other]] [33 :any "no-axiom form-nth"] [34 :any "no-axiom form-nth"] [35 :call "vs.analyzer/f6-direct-l3" [36 :call "vs.reader-host/sym" [37 :const :other] [38 :const :other]] [39 :any "no-axiom form-nth"] [40 :any "no-axiom form-nth"]]] [41 :const nil]] [42 :if [43 :any "no-axiom nil?"] [44 :if [45 :any "no-axiom nil?"] [46 :const nil] [47 :const :other]] [48 :let "rfd" [49 :call "vs.analyzer/f6-direct-unit-def" [50 :any "no-axiom form-nth"] [51 :var "cx"]] [52 :let "cfd" [53 :call "vs.analyzer/f6-direct-unit-def" [54 :any "no-axiom form-nth"] [55 :var "cx"]] [56 :if [57 :if [58 :any "no-axiom nil?"] [59 :const :false] [60 :if [61 :any "no-axiom nil?"] [62 :const :false] [63 :if [64 :call "vs.analyzer/f6-direct-simple?" [65 :any "no-axiom form-nth"]] [66 :if [67 :call "vs.macros/f6-reduced-scan" [68 :var "rfd"] [69 :const 0]] [70 :const :false] [71 :any "no-axiom not"]] [72 :const :false]]]] [73 :var "s2"] [74 :const :other]]]]]]]] [75 :const nil]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

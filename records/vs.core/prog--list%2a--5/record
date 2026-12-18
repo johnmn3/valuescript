@@ -3,10 +3,26 @@ name vs.core/prog--list*--5
 source src/vs/core.vs
 span sha256:83c8cb0e99f6fb5c4a30e9ecb336a64fa7f3a2625c7734180310bc1db2aa2724 95
 module fn fn.wasm sha256:4b75cebda5bd013afc2b0aa7ae55b34f7c583c7e7676d372f87bde2e2caf44e4 369 kind=1
+module meta meta.wasm sha256:652febbc53bc1331f0ca82cdd2a9e22cad8a31ff20173f9be2c1b757c0fbbcad 706 kind=0
 leaf fn 0 "vs.core/prog--cons"
-type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] [:any :recursive-type]] [:any [:no-summary "vs.core/frame-create"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--list*--5" ["a" "b" "c" "d" "s"] [1 :any "no-axiom vs.core/prog--cons"]]
-cost none :any 1
+leaf meta 0 "vs.core/prog--list*--5"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--list*--5"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "\x01c"
+leaf meta 12 "\x01d"
+leaf meta 13 "\x01s"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-kvmap-own"]]] [:any [:no-summary "vs.core/frame-create"]]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

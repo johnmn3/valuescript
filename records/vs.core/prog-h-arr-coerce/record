@@ -1,39 +1,53 @@
 vs-record 1
 name vs.core/prog-h-arr-coerce
 source src/vs/core.vs
-span sha256:7f3b084d8f7b892562f2e7e2c49fee533a71b52b6ceec1f04de9628df5866b50 903
-module fn fn.wasm sha256:ea6bbfea4417429c3225ee0562055dd39a4dd9591e9112343e642c3d3d727db6 3587 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.core/rt-num?"
-leaf fn 2 "vs.core/rt-nil?"
-leaf fn 3 "vs.core/rt-map0"
-leaf fn 4 "\x02:vs-type"
-leaf fn 5 "java.lang.NullPointerException"
-leaf fn 6 "vs.core/rt-passoc"
-leaf fn 7 "\x02:message"
-leaf fn 8 "Cannot invoke \"java.lang.Number.longValue()\" because the array element is null"
-leaf fn 9 "throw-error"
-leaf fn 10 "class "
-leaf fn 11 "vs.core/prog-h-class-name"
-leaf fn 12 "vs.core/rt-scat"
-leaf fn 13 " cannot be cast to class java.lang.Number"
-leaf fn 14 "java.lang.ClassCastException"
-leaf fn 15 "vs.core/num-ubyte"
-leaf fn 16 "vs.core/num-ushort"
-leaf fn 17 "vs.core/num-uint"
-leaf fn 18 "vs.core/num-ulong"
-leaf fn 19 "vs.core/rt-f32"
-leaf fn 20 "vs.core/num-double"
-leaf fn 21 "vs.core/rt-char?"
-leaf fn 22 " cannot be cast to class java.lang.Character"
-leaf fn 23 "vs.core/rt-bool?"
-leaf fn 24 " cannot be cast to class java.lang.Boolean"
+span sha256:77a325c06ff4e63e1131c224b85a907ed895267a2cbbb785ca042dd97442f597 991
+module fn fn.wasm sha256:4c1b50d5dca97f4c65390074139351673b6df85edf11ee1c169460b2d2c8ee6c 7655 kind=1
+module meta meta.wasm sha256:d213010241db6237a3f66aaeeabbdc61173bec6eed39cb86afaed808c3f400bb 676 kind=0
+leaf fn 0 "vs.core/rt-num?"
+leaf fn 1 "vs.core/rt-nil?"
+leaf fn 2 "vs.core/rt-map0"
+leaf fn 3 "\x02:vs-type"
+leaf fn 4 "java.lang.NullPointerException"
+leaf fn 5 "vs.core/rt-passoc"
+leaf fn 6 "\x02:message"
+leaf fn 7 "Cannot invoke \"java.lang.Number.longValue()\" because the array element is null"
+leaf fn 8 "throw-error"
+leaf fn 9 "class "
+leaf fn 10 "vs.core/prog-h-class-name"
+leaf fn 11 "vs.core/rt-scat"
+leaf fn 12 " cannot be cast to class java.lang.Number"
+leaf fn 13 "java.lang.ClassCastException"
+leaf fn 14 "vs.core/num-ubyte"
+leaf fn 15 "vs.core/num-ushort"
+leaf fn 16 "vs.core/num-uint"
+leaf fn 17 "vs.core/num-ulong"
+leaf fn 18 "vs.core/rt-f32"
+leaf fn 19 "vs.core/num-double"
+leaf fn 20 "vs.core/rt-char?"
+leaf fn 21 " cannot be cast to class java.lang.Character"
+leaf fn 22 "vs.core/rt-bool?"
+leaf fn 23 " cannot be cast to class java.lang.Boolean"
+leaf fn 24 "vs.core/rt-lng-bits"
+leaf fn 25 "vs.core/num-equals"
+leaf meta 0 "vs.core/prog-h-arr-coerce"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-arr-coerce"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01k"
+leaf meta 10 "\x01v"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--double--1
 inline vs.core/prog-h-arr-num
 inline vs.core/prog-h-throwable
 type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/num-ubyte"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-arr-coerce" ["k" "v"] [1 :if [2 :any "no-axiom ="] [3 :any "no-axiom vs.core/num-ubyte"] [4 :if [5 :any "no-axiom ="] [6 :any "no-axiom vs.core/num-ushort"] [7 :if [8 :any "no-axiom ="] [9 :any "no-axiom vs.core/num-uint"] [10 :if [11 :any "no-axiom ="] [12 :any "no-axiom vs.core/num-ulong"] [13 :if [14 :any "no-axiom ="] [15 :any "no-axiom vs.core/rt-f32"] [16 :if [17 :any "no-axiom ="] [18 :any "no-axiom vs.core/prog--double--1"] [19 :if [20 :any "no-axiom ="] [21 :if [22 :any "no-axiom vs.core/rt-char?"] [23 :var "v"] [24 :any "op throw"]] [25 :if [26 :any "no-axiom ="] [27 :if [28 :any "no-axiom vs.core/rt-bool?"] [29 :var "v"] [30 :any "op throw"]] [31 :var "v"]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

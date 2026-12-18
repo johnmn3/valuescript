@@ -1,19 +1,33 @@
 vs-record 1
 name vs.analyzer-scope/nsc-excludes-text
 source src/vs/analyzer_scope.vs
-span sha256:39204d397019d3a5f2100cd036b3a901f2a0f88f0096c39f8387fa6ac330faa6 589
-module fn fn.wasm sha256:20a89c30ff5989257cb83fc0371fd678211769034bb656c9d8250e73fe188992 1752 kind=1
+span sha256:18ed6ba970fd743f616f26ea41c9101cebe2105a7fc2a58e866c79e647bcdc1b 615
+module fn fn.wasm sha256:e9da4829f274b650a1a4b0bcb56be7531cefde3abf3687cec666fea2413cddee 2300 kind=1
+module meta meta.wasm sha256:d7f532f2ad122fa399472dd981703cc34d4790cf9757bfb16b2ea7d9f920559a 685 kind=0
 leaf fn 0 "vs.analyzer-scope/-nx"
-leaf fn 1 "values-equal"
-leaf fn 2 ""
-leaf fn 3 "greater-than"
-leaf fn 4 "subs"
-leaf fn 5 "--vs-exclude/"
-leaf fn 6 " "
-leaf fn 7 "str"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 ""
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.core/num-gt"
+leaf fn 6 "vs.core/byte-subs"
+leaf fn 7 "--vs-exclude/"
+leaf fn 8 " "
+leaf fn 9 "str"
+leaf meta 0 "vs.analyzer-scope/nsc-excludes-text"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01nsc-excludes-text"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ns"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :string]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/nsc-excludes-text" ["ns"] [1 :let "d" [2 :call "vs.analyzer-scope/frame-slot-offset" [3 :call "vs.analyzer-scope/-nx" [4 :var "ns"]] [5 :const 2]] [6 :let "n" [7 :if [8 :any "no-axiom ="] [9 :const 0] [10 :call "vs.analyzer-scope/frame-count" [11 :var "d"]]] [12 :loop [["i" [13 :const 0]] ["out" [14 :const :other]]] [15 :if [16 :any "no-axiom <"] [17 :let "x" [18 :if [19 :let "or__0" [20 :any "no-axiom ="] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :any "no-axiom ="]]] [25 :const :other] [26 :call "vs.analyzer-scope/frame-slot-string" [27 :var "d"] [28 :var "i"]]] [29 :recur [30 :any "no-axiom +"] [31 :if [32 :let "and__0" [33 :any "no-axiom >"] [34 :if [35 :var "and__0"] [36 :any "no-axiom ="] [37 :var "and__0"]]] [38 :any "no-axiom str"] [39 :var "out"]]]] [40 :var "out"]]]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,15 +1,30 @@
 vs-record 1
 name vs.core/prog--js-obj--4
 source src/vs/core.vs
-span sha256:e6bb9b73760a3612de5a7247f006ec743c6486031da73bed095bf45fb1054714 70
+span sha256:f518f7da3cfed20a9dc29d7531e9c30a160033610cfbf29776a158ec8b459647 78
 module fn fn.wasm sha256:c196df98c9b9c7cf16832d9c21143e52fb2d07910a44404dfc1cefda14f4bd98 413 kind=1
+module meta meta.wasm sha256:bfceea88b791d278ed70207e702eb1263f9dfcef5386035f42926246267fc1b6 696 kind=0
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/rt-zipmap"
 leaf fn 2 "vs.core/rt-passoc"
+leaf meta 0 "vs.core/prog--js-obj--4"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--js-obj--4"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "\x01c"
+leaf meta 12 "\x01d"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--js-obj--2
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/rt-passoc"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--js-obj--4" ["a" "b" "c" "d"] [1 :any "no-axiom vs.core/rt-passoc"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

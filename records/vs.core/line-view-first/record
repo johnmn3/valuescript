@@ -1,13 +1,25 @@
 vs-record 1
 name vs.core/line-view-first
 source src/vs/core.vs
-span sha256:0a3c1a531f98879ff1bcd492ffcac5f103102f4ee6a29907fe2e5fc3e3ff7762 57
-module fn fn.wasm sha256:3e7d880ddb0360ffb763bd6ba90811464c256b96513f3d4179d96f9e7e545ecb 424 kind=1
+span sha256:824d6e56ac6592f7a354ae8c757ece64a921b6a8a78f4bb2d1fe8777cccf6ef0 65
+module fn fn.wasm sha256:226cfa90477e782c7c1d66425d98261688fd686da7dab9504982d3ea1fc91130 382 kind=1
+module meta meta.wasm sha256:657b9108454c056fcbde0d155de1bfaf9ba5dd96bcb2be1da64b1182164dee0f 660 kind=0
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/line-view-nth-d"
+leaf meta 0 "vs.core/line-view-first"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01line-view-first"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :recursive-type]] [:any :recursive-type]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/line-view-first" ["v"] [1 :any "no-axiom vs.core/line-view-nth-d"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

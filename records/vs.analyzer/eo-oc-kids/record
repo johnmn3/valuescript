@@ -2,12 +2,34 @@ vs-record 1
 name vs.analyzer/eo-oc-kids
 source src/vs/analyzer.vs
 span sha256:5ff64421ad7d27b62751cb2977bcf00ede9452a3308dcd0bdbc66a1d46de7837 185
-module fn fn.wasm sha256:cc82c7bbb33aad9ad6110cd343488a609afa35fd6cccdbb782d5ae16b12cfe39 644 kind=1
-leaf fn 0 "js-nth"
-leaf fn 1 "vs.analyzer/eo-oc-check"
+module fn fn.wasm sha256:2720c8700f0b381f7bec185952ca2628034532f7f47f4d572bcfc70a9312f7f7 1168 kind=1
+module meta meta.wasm sha256:0e41eda1b7eab943017edf15d6b9cbb457bf8bb5ecebd66a2b038f5f3195053e 784 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/eo-oc-check"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.core/num-add"
+leaf meta 0 "vs.analyzer/eo-oc-kids"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-oc-kids"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01from"
+leaf meta 11 "\x01to"
+leaf meta 12 "\x01P"
+leaf meta 13 "\x01stmt"
+leaf meta 14 "\x01K"
+leaf meta 15 "\x01ns"
+leaf meta 16 "\x01depth"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Counted t0] [:Seqable t0 t2]] [:fn [[[:any [:no-summary "form-nth"]] :long :long [:any [:no-summary "form-nth"]] :boolean t0 [:or :nil t1] :none] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-oc-kids" ["x" "from" "to" "P" "stmt" "K" "ns" "depth"] [1 :loop [["i" [2 :var "from"]]] [3 :if [4 :any "no-axiom <"] [5 :let "_" [6 :call "vs.analyzer/eo-oc-check" [7 :any "no-axiom form-nth"] [8 :var "P"] [9 :var "stmt"] [10 :var "K"] [11 :var "ns"] [12 :var "depth"]] [13 :recur [14 :any "no-axiom +"]]] [15 :const nil]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,14 +1,14 @@
 == fn
 vs-pos 1 relative
-b0+11 2 1 31 1 42
-b0+17 2 1 26 1 115 and
-b0+103 2 1 48 1 61 vs.cost.infer/num-type?
-b0+209 2 1 43 1 62
-b0+290 2 1 26 1 115 and
-b0+376 2 1 68 1 85 vs.cost.infer/s-starts?
-b0+504 2 1 63 1 86
-b0+585 2 1 26 1 115 and
-b0+671 2 1 92 1 113 vs.cost.infer/s-starts?
-b0+799 2 1 87 1 114
-b0+880 2 1 26 1 115 and
-b0+892 0 0 0 0 0
+b0+27 2 1 31 1 42
+b0+33 2 1 26 1 115 and
+b0+119 2 1 48 1 61 vs.cost.infer/num-type?
+b0+225 2 1 43 1 62
+b0+306 2 1 26 1 115 and
+b0+392 2 1 68 1 85 vs.cost.infer/s-starts?
+b0+647 2 1 63 1 86
+b0+728 2 1 26 1 115 and
+b0+814 2 1 92 1 113 vs.cost.infer/s-starts?
+b0+1069 2 1 87 1 114
+b0+1150 2 1 26 1 115 and
+b0+1162 0 0 0 0 0

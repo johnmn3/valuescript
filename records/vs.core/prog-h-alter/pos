@@ -1,10 +1,10 @@
 == fn
 vs-pos 1 relative
-b0+15 2 2 12 2 31 vs.core/prog-h-ref-cast
-b0+313 2 2 3 4 80
-b0+315 2 3 11 3 29 vs.core/prog-h-txn-check
-b0+425 2 2 3 4 80
-b0+427 2 4 46 4 67
-b0+435 2 4 26 4 78 vs.core/prog-h-hof-apply
-b0+745 2 4 5 4 79 vs.core/prog-h-txn-set
-b0+1111 0 0 0 0 0
+b0+29 2 2 12 2 31 vs.core/prog-h-ref-cast
+b0+327 2 2 3 4 80
+b0+329 2 3 11 3 29 vs.core/prog-h-txn-check
+b0+439 2 2 3 4 80
+b0+441 2 4 46 4 67
+b0+449 2 4 26 4 78 vs.core/prog-h-hof-apply
+b0+759 2 4 5 4 79 vs.core/prog-h-txn-set
+b0+1731 0 0 0 0 0

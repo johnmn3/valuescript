@@ -2,19 +2,34 @@ vs-record 1
 name vs.analyzer/zh-acc-param
 source src/vs/analyzer.vs
 span sha256:0afc56980577125e659b6a2032d299825722d64f6043f5aae038398513fa83a6 462
-module fn fn.wasm sha256:dc9dbcd5d32c540366ca31f828866eec97c4023198c15cb77d4e6e6372500a67 2453 kind=1
+module fn fn.wasm sha256:3f8455c3d56aab8ba4fbb27c864a0ab946d476eb8a0eed1f10561617ed520663 6954 kind=1
+module meta meta.wasm sha256:d86d4d3cd1261404ba8f2be1443cdbffad24f958a16b3e47e1320e3be86ab0ef 675 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
 leaf fn 3 "&"
-leaf fn 4 "vs.analyzer/reader-accum-new"
-leaf fn 5 "vs.analyzer/make-vector"
-leaf fn 6 "vs.macros/add-binding-locals"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.analyzer/reader-accum-new"
+leaf fn 6 "vs.analyzer/make-vector"
+leaf fn 7 "vs.macros/add-binding-locals"
+leaf fn 8 "vs.core/num-lt"
+leaf meta 0 "vs.analyzer/zh-acc-param"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01zh-acc-param"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ps"
+leaf meta 10 "\x01n"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/zh-binds?
 inline vs.analyzer/zh-is?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "reader-symbol-name"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/zh-acc-param" ["ps" "n"] [1 :if [2 :if [3 :any "no-axiom form-vector?"] [4 :any "no-axiom ="] [5 :const :false]] [6 :let "p" [7 :any "no-axiom form-nth"] [8 :if [9 :if [10 :any "no-axiom reader-symbol?"] [11 :any "no-axiom nil?"] [12 :const :false]] [13 :let "nm" [14 :any "no-axiom reader-symbol-name"] [15 :if [16 :any "no-axiom ="] [17 :const nil] [18 :if [19 :loop [["i" [20 :const 1]]] [21 :if [22 :any "no-axiom <"] [23 :if [24 :let "or__0" [25 :call "vs.analyzer/zh-is?" [26 :any "no-axiom form-nth"] [27 :const :other]] [28 :if [29 :var "or__0"] [30 :var "or__0"] [31 :call "vs.analyzer/zh-binds?" [32 :any "no-axiom form-nth"] [33 :var "nm"]]]] [34 :const :false] [35 :recur [36 :any "no-axiom +"]]] [37 :const :true]]] [38 :var "nm"] [39 :const nil]]]] [40 :const nil]]] [41 :const nil]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

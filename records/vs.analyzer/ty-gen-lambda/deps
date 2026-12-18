@@ -1,9 +1,15 @@
 assoc-in
+clojure.core/merge
 into
+list
 nil?
 vs.analyzer/ty-fn-arities
 vs.analyzer/ty-fresh
 vs.analyzer/ty-gen-fn-arity
 vs.analyzer/ty-unify!
 vs.analyzer/ty-vmap
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

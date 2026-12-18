@@ -1,0 +1,24 @@
+vs-record 1
+name vs.analyzer/pl-off-stage
+source src/vs/analyzer.vs
+span sha256:45738f0aadedcdbf7c892da9056ecdcae324c5f6a63a02f74e54e29cee8e07fc 41
+module fn fn.wasm sha256:82d299d5edda511c9a534ef7ce181a0122fbd82a6dcd819c42a6651b135cd592 346 kind=1
+module meta meta.wasm sha256:9f07de7ef17a53282b074f640d37b9bad785b7967364dfd4e1786d392737922e 662 kind=0
+leaf fn 0 "nth"
+leaf meta 0 "vs.analyzer/pl-off-stage"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pl-off-stage"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01o"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2] [[:Seqable t0 t2] [:Seqable t2 t1]] [:fn [[t0] t1]]]
+layout none
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

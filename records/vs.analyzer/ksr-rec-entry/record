@@ -2,16 +2,30 @@ vs-record 1
 name vs.analyzer/ksr-rec-entry
 source src/vs/analyzer.vs
 span sha256:7b92f0c0cc48c6b47d7efe2023f86b90fb04cbf08c564253718e835229cf9a54 262
-module fn fn.wasm sha256:1f9b6586b46a7c11eabff208cbe66a22f0242fd4bf20a44f3e8092fc93c7f9f7 1162 kind=1
+module fn fn.wasm sha256:10423db3538f30ea1c72ed5812848d4939d940036194aa5a8b7e0456946c698d 3149 kind=1
+module meta meta.wasm sha256:3eb4b1b3756de8fb1674365a663a679f680c84b87b41ab1b81032b016010a8d4 664 kind=0
 leaf fn 0 "vs.analyzer/ksr-recs"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "form-count"
-leaf fn 4 "js-nth"
-leaf fn 5 "values-equal"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "form-count"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "js-nth"
+leaf fn 7 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/ksr-rec-entry"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ksr-rec-entry"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01q"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "form-nth"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ksr-rec-entry" ["q"] [1 :let "cur" [2 :any "dom deref"] [3 :if [4 :any "no-axiom nil?"] [5 :const nil] [6 :loop [["i" [7 :const 0]]] [8 :if [9 :any "no-axiom <"] [10 :if [11 :any "no-axiom ="] [12 :any "no-axiom form-nth"] [13 :recur [14 :any "no-axiom +"]]] [15 :const nil]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

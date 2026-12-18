@@ -2,20 +2,39 @@ vs-record 1
 name vs.macros/-form-insert
 source src/vs/macros.vs
 span sha256:cf4b207854c435ceb8461738b758707a205424e5af01baa5a5c88e75db02edf4 215
-module fn fn.wasm sha256:6546aca292820283a1c3bb527650fe118f22ef9b3d9564ab946631cf502391ea 1419 kind=1
+module fn fn.wasm sha256:8c74ea80c48839626f034c7217f81a63e32c2e762e5f0fb7f69fc03cf82544c7 4257 kind=1
+module meta meta.wasm sha256:218d7b9a6c7bfbde24b233dede1e7d25d441f0ede51070f67afa1a011acf8c86 743 kind=0
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
-leaf fn 1 "vs.macros/-fnth"
-leaf fn 2 "vs.kernel-collections/reader_accum_push"
-leaf fn 3 "vs.form-runtime/formCount"
-leaf fn 4 "vs.form-runtime/isVector"
-leaf fn 5 "vs.form-runtime/isList"
-leaf fn 6 "vs.form-runtime/makeVector"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "vs.kernel-collections/reader_accum_push"
+leaf fn 4 "vs.form-runtime/formCount"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.form-runtime/isVector"
+leaf fn 7 "vs.form-runtime/isList"
+leaf fn 8 "vs.form-runtime/makeVector"
+leaf fn 9 "vs.core/num-add"
+leaf meta 0 "vs.macros/-form-insert"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-form-insert"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01pos"
+leaf meta 11 "\x01x"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-onto-range
 inline vs.macros/-acc-push
 inline vs.macros/-make-vector
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t3 :long t4] [:Join t1 t4 t3]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-form-insert" ["f" "pos" "x"] [1 :call "vs.macros/-make-vector" [2 :call "vs.macros/-acc-onto-range" [3 :call "vs.macros/-acc-push" [4 :call "vs.macros/-acc-onto-range" [5 :call "vs.kernel-collections/reader_accum_new"] [6 :var "f"] [7 :const 0] [8 :var "pos"]] [9 :var "x"]] [10 :var "f"] [11 :var "pos"] [12 :call "vs.form-runtime/formCount" [13 :var "f"]]]]]
-cost none :callee 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

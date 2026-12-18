@@ -1,11 +1,12 @@
 vs-record 1
 name vs.core/prog--satisfies?--2
 source src/vs/core.vs
-span sha256:11a734b1161fafea993f9bc6d46d5624b86183cb67c12f20f4d903b69d9a2ae9 304
-module fn fn.wasm sha256:b71c06e9c3f3322c1185247ceb07fcfd492d4e24873d8d29e6f126034a7d63bc 1870 kind=1
+span sha256:4a722ad4ba311b0e947066eb2df35b2b82ce3f142eb544ccd6edea1c9a31e912 312
+module fn fn.wasm sha256:6eb59fb6020192c041e783e31e1467b4e4450f032dc98806c707634e54b632bd 1892 kind=1
+module meta meta.wasm sha256:148a2c582d8a55317a13a80dc22496e9a558d07668254bcf27ca1e9aefd50fb3 680 kind=0
 leaf fn 0 "vs.core/prog-h-proto-key"
 leaf fn 1 "map"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "\x02:on"
 leaf fn 4 "vs.core/rt-nil"
 leaf fn 5 "vs.core/-c2-get3"
@@ -28,11 +29,23 @@ leaf fn 21 "vs.core/prog-h-class-name"
 leaf fn 22 "vs.core/rt-scat"
 leaf fn 23 "vs.core/prog-h-throwable"
 leaf fn 24 "throw-error"
+leaf meta 0 "vs.core/prog--satisfies?--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--satisfies?--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "\x01x"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-inst-proto?
 inline vs.core/prog-h-proto-atom-sat?
 type 1 [:fn [[[:any :call-any] [:any :call-any]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--satisfies?--2" ["p" "x"] [1 :if [2 :any "no-axiom vs.core/prog-h-inst-proto?"] [3 :any "no-axiom vs.core/prog--inst?--1"] [4 :if [5 :any "no-axiom vs.core/-atom?"] [6 :any "no-axiom vs.core/prog-h-proto-atom-sat?"] [7 :any "op throw"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

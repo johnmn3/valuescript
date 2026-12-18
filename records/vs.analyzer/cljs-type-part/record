@@ -1,19 +1,37 @@
 vs-record 1
 name vs.analyzer/cljs-type-part
 source src/vs/analyzer.vs
-span sha256:5a27ec93d29959fb9e728956edebfcc1151b7902e2fc40e35bda9423e8fd6cde 937
-module fn fn.wasm sha256:1f81e30748395107c180cc93075c7beb638fc8bad506c8551f8c502b664107af 2740 kind=1
+span sha256:4b4c7ce817a3bd15c4c555647727e17c3ad74fa0f6f3d679dca5425f3843cf69 1009
+module fn fn.wasm sha256:27aff973abff49d61d9491da956b851c6fc757c9252d6481d1bacfc115af4c2e 6498 kind=1
+module meta meta.wasm sha256:1ff9648d582ede84ff62ef30b3087b963c89627f9a94157d33a5cec2bf925d79 713 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "less-than"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/reader-accum-new"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.analyzer/make-vector"
-leaf fn 6 "vs.analyzer/cljs-host-block?"
-leaf fn 7 "vs.analyzer/reader-accum-push"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/reader-accum-new"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "vs.analyzer/make-vector"
+leaf fn 7 "vs.analyzer/cljs-host-block?"
+leaf fn 8 "vs.analyzer/reader-accum-push"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/cljs-type-part"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cljs-type-part"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01start"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01what"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :add t4 :long t5] [:Arith :add t6 :long t7] [:Join t1 t5 t4] [:Join t4 t7 t8] [:Join t8 t7 t9] [:Join t9 t7 t6]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cljs-type-part" ["form" "start" "ns" "what"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "i0" [4 :loop [["i" [5 :var "start"]]] [6 :if [7 :let "and__0" [8 :any "no-axiom <"] [9 :if [10 :var "and__0"] [11 :any "no-axiom reader-keyword?"] [12 :var "and__0"]]] [13 :recur [14 :any "no-axiom +"]] [15 :var "i"]]] [16 :loop [["i'1" [17 :var "i0"]] ["host" [18 :const :false]] ["acc" [19 :call "vs.analyzer/reader-accum-new"]] ["any" [20 :const :false]]] [21 :if [22 :any "no-axiom >="] [23 :if [24 :any "no-axiom ="] [25 :var "any"] [26 :call "vs.analyzer/make-vector" [27 :var "acc"]]] [28 :let "x" [29 :any "no-axiom form-nth"] [30 :if [31 :any "no-axiom reader-symbol?"] [32 :let "h" [33 :call "vs.analyzer/cljs-host-block?" [34 :var "x"] [35 :var "ns"]] [36 :recur [37 :any "no-axiom +"] [38 :var "h"] [39 :if [40 :let "and__0'1" [41 :any "no-axiom ="] [42 :if [43 :var "and__0'1"] [44 :any "no-axiom not"] [45 :var "and__0'1"]]] [46 :call "vs.analyzer/reader-accum-push" [47 :var "acc"] [48 :var "x"]] [49 :var "acc"]] [50 :let "or__0" [51 :var "any"] [52 :if [53 :var "or__0"] [54 :var "or__0"] [55 :var "h"]]]]] [56 :if [57 :any "no-axiom form-list?"] [58 :recur [59 :any "no-axiom +"] [60 :var "host"] [61 :if [62 :any "no-axiom ="] [63 :if [64 :var "host"] [65 :var "acc"] [66 :call "vs.analyzer/reader-accum-push" [67 :var "acc"] [68 :var "x"]]] [69 :if [70 :any "no-axiom ="] [71 :if [72 :var "host"] [73 :call "vs.analyzer/reader-accum-push" [74 :var "acc"] [75 :var "x"]] [76 :var "acc"]] [77 :if [78 :any "no-axiom ="] [79 :call "vs.analyzer/reader-accum-push" [80 :var "acc"] [81 :var "x"]] [82 :var "acc"]]]] [83 :var "any"]] [84 :recur [85 :any "no-axiom +"] [86 :var "host"] [87 :var "acc"] [88 :var "any"]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

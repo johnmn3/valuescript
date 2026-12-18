@@ -1,16 +1,29 @@
 vs-record 1
 name vs.core/prog--clojure-string--index-of
 source src/vs/core.vs
-span sha256:7e51bd76edf502e2d011f32ba5147419c4018b64197869a39004f5f87055191b 225
+span sha256:7337c6e9f5321e2d3e914fc8b07ccab37d690a2e18fea76d31db5d25b8295a60 265
 module fn fn.wasm sha256:c6a3cf4678c61bc9f1ac2344085bfe552376657e8de398084b28e245c2945dbc 739 kind=1
+module meta meta.wasm sha256:be49b682e38b5db9153525e83ee9bc4c0e57f4fed11fdb5f52622a389c0e9c94 702 kind=0
 leaf fn 0 "vs.core/rt-str?"
 leaf fn 1 "vs.core/rt-str-find"
 leaf fn 2 "vs.core/rt-char?"
 leaf fn 3 "str"
 leaf fn 4 "vs.core/prog-h-cast-error"
+leaf meta 0 "vs.core/prog--clojure-string--index-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--clojure-string--index-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01x"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-str-find"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--clojure-string--index-of" ["s" "x"] [1 :if [2 :any "no-axiom vs.core/rt-str?"] [3 :if [4 :any "no-axiom vs.core/rt-str?"] [5 :any "no-axiom vs.core/rt-str-find"] [6 :if [7 :any "no-axiom vs.core/rt-char?"] [8 :any "no-axiom vs.core/rt-str-find"] [9 :any "no-axiom vs.core/prog-h-cast-error"]]] [10 :any "no-axiom vs.core/prog-h-cast-error"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

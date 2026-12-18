@@ -1,28 +1,42 @@
 vs-record 1
 name vs.core/line-view-pop
 source src/vs/core.vs
-span sha256:1f66077b3e0230971bda2f0ad878dd7e158301a8881ec8bb687480b45bb63112 199
-module fn fn.wasm sha256:c782e102f4b6b0401c549d6b513cec5c0e2e0f94ecd9c081c7e845ba42d6077d 966 kind=1
+span sha256:c709095e27a049ab0d709e324d6ff343d0b9146fd32eeba65bb0e671f3d27f09 207
+module fn fn.wasm sha256:551cdbf2cdea822a2ba1f1540492f957fc8e495124e8bf8c8a0e66b1aa38c0d9 1721 kind=1
+module meta meta.wasm sha256:cfba208b697f643ff5776b1070cfca7426f79c0b03d8ca4911cc1156ea50751c 656 kind=0
 leaf fn 0 "vs.core/line-view-count"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.core/rt-map0"
-leaf fn 3 "\x02:vs-type"
-leaf fn 4 "java.lang.IllegalStateException"
-leaf fn 5 "vs.core/rt-passoc"
-leaf fn 6 "\x02:message"
-leaf fn 7 "Can't pop empty vector"
-leaf fn 8 "throw-error"
-leaf fn 9 "vs.core/rt-accnew"
-leaf fn 10 "vs.core/rt-nil"
-leaf fn 11 "vs.core/line-view-nth-d"
-leaf fn 12 "vs.core/rt-accpush"
-leaf fn 13 "vs.core/rt-accvec"
-leaf fn 14 "vs.core/rt-vpop"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/rt-map0"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "java.lang.IllegalStateException"
+leaf fn 6 "vs.core/rt-passoc"
+leaf fn 7 "\x02:message"
+leaf fn 8 "Can't pop empty vector"
+leaf fn 9 "throw-error"
+leaf fn 10 "vs.core/rt-accnew"
+leaf fn 11 "vs.core/rt-nil"
+leaf fn 12 "vs.core/line-view-nth-d"
+leaf fn 13 "vs.core/rt-accpush"
+leaf fn 14 "vs.core/rt-accvec"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.core/rt-vpop"
+leaf meta 0 "vs.core/line-view-pop"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01line-view-pop"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/line-view-vec
 inline vs.core/prog-h-throwable
 type 1 [:fn [[[:any :recursive-type]] [:any [:no-summary "vs.core/rt-vpop"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/line-view-pop" ["v"] [1 :let "n" [2 :any "no-axiom vs.core/line-view-count"] [3 :if [4 :any "no-axiom ="] [5 :any "op throw"] [6 :any "no-axiom vs.core/rt-vpop"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

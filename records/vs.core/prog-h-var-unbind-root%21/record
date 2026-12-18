@@ -1,18 +1,30 @@
 vs-record 1
 name vs.core/prog-h-var-unbind-root!
 source src/vs/core.vs
-span sha256:d2106369dc1772496fda21d266387d7ea4309c99d833ad8e96e259bb9e17baa9 79
+span sha256:1ab379a59d0b5d1d39c606375cacce787f73514a837c85812d436a71077f4969 95
 module fn fn.wasm sha256:854fa025ad5cf0f0fb4cfd4bae95c9ddf5502fc9f6037a66faa58a1d8cbeb9e0 470 kind=1
+module meta meta.wasm sha256:6a6694519af40fdcd85e88b3fd759f28110d4a3c9fddd5464ca10bfb14e21336 676 kind=0
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "clojure.lang.Var$Unbound"
 leaf fn 2 "\x02:var"
 leaf fn 3 "vs.core/rt-kvmap-own"
 leaf fn 4 "vs.core/rt-var-root!"
 leaf fn 5 "vs.core/rt-nil"
+leaf meta 0 "vs.core/prog-h-var-unbind-root!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-var-unbind-root!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-unbound
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-nil"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-var-unbind-root!" ["v"] [1 :let "_" [2 :any "no-axiom vs.core/rt-var-root!"] [3 :any "no-axiom vs.core/rt-nil"]]]
-cost none :any 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

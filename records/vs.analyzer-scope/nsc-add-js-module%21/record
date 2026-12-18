@@ -2,20 +2,42 @@ vs-record 1
 name vs.analyzer-scope/nsc-add-js-module!
 source src/vs/analyzer_scope.vs
 span sha256:5a1d382b5eb80def411dd36eb3718c44e341615cdb0d476a37c994458d657e94 438
-module fn fn.wasm sha256:fa607a37e91b43ea8e91026a1d213edbc1228cc3fda5e21095df4e62731fd78a 4107 kind=1
+module fn fn.wasm sha256:cdff7fc2b34c5da5233264105346fc22e589e5e030c2de1eb6e20c2eb1f45112 4339 kind=1
+module meta meta.wasm sha256:e584c3b843582c83b45d253778fdc21ad30c6dd435124856ca8c2eddb556b93f 753 kind=0
 leaf fn 0 "vs.analyzer-scope/ns-context-abs"
-leaf fn 1 "nsc: not an NsContext (no NSCTX)"
-leaf fn 2 "ex-info"
-leaf fn 3 "throw-error"
-leaf fn 4 ""
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.analyzer-scope/-NSMOD-TK"
-leaf fn 7 "lookup-value"
-leaf fn 8 "vs.analyzer-scope/frame-create"
-leaf fn 9 "vs.analyzer-scope/-FORM-LIST-TK"
-leaf fn 10 "vs.analyzer-scope/-map-put"
-leaf fn 11 "vs.analyzer-scope/register-refers"
-leaf fn 12 "vs.core/rt-drop-own"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "nsc: not an NsContext (no NSCTX)"
+leaf fn 3 "ex-info"
+leaf fn 4 "throw-error"
+leaf fn 5 ""
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.analyzer-scope/-NSMOD-TK"
+leaf fn 8 "lookup-value"
+leaf fn 9 "vs.analyzer-scope/frame-create"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.analyzer-scope/-FORM-LIST-TK"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "vs.analyzer-scope/-map-put"
+leaf fn 14 "vs.analyzer-scope/register-refers"
+leaf fn 15 "vs.core/rt-drop-own"
+leaf meta 0 "vs.analyzer-scope/nsc-add-js-module!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01nsc-add-js-module!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ns"
+leaf meta 10 "\x01spec"
+leaf meta 11 "\x01alias"
+leaf meta 12 "\x01refers"
+leaf meta 13 "\x01version"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.analyzer-scope/-list-append-off
 inline vs.analyzer-scope/-nsmod-head!
 inline vs.analyzer-scope/-nsmod-mid!
@@ -25,8 +47,5 @@ inline vs.analyzer-scope/-nx
 inline vs.analyzer-scope/-truthy-str?
 inline vs.analyzer-scope/nsc-add-alias!
 type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :nil [:or :nil t4]]] [:fn [[t0 :string [:or :nil t1] t2 t3] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/nsc-add-js-module!" ["ns" "spec" "alias" "refers" "version"] [1 :let "x" [2 :call "vs.analyzer-scope/-nx" [3 :var "ns"]] [4 :let "a" [5 :if [6 :call "vs.analyzer-scope/-truthy-str?" [7 :var "alias"]] [8 :var "alias"] [9 :const nil]] [10 :let "_" [11 :call "vs.analyzer-scope/frame-set-slot-offset" [12 :var "x"] [13 :const 5] [14 :call "vs.analyzer-scope/-list-append-off" [15 :call "vs.analyzer-scope/frame-slot-offset" [16 :var "x"] [17 :const 5]] [18 :call "vs.analyzer-scope/-nsmod-tail" [19 :call "vs.analyzer-scope/-nsmod-head!" [20 :call "vs.analyzer-scope/-nsmod-mid!" [21 :call "vs.analyzer-scope/-nsmod-new"] [22 :const nil] [23 :const nil] [24 :const nil] [25 :const nil]] [26 :const 1] [27 :var "spec"] [28 :var "a"] [29 :const nil]] [30 :var "version"] [31 :const 8] [32 :var "refers"] [33 :const 0] [34 :const 0]]]] [35 :let "_'1" [36 :if [37 :var "a"] [38 :call "vs.analyzer-scope/nsc-add-alias!" [39 :var "ns"] [40 :var "a"] [41 :var "spec"]] [42 :const nil]] [43 :let "_'2" [44 :any "no-axiom vs.core/rt-drop-own"] [45 :const nil]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

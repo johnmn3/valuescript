@@ -1,0 +1,63 @@
+vs-record 1
+name vs.core/admit-var!
+source src/vs/core.vs
+span sha256:48f6f54af62a9b5f66eb21ed3ef57de846e2d4d14f04422b9b5643e487398077 855
+module fn fn.wasm sha256:e7c4d105fe5f334a2bdf70b29788d124bbf9c7cc5082868b84927936874f50f4 3023 kind=1
+module meta meta.wasm sha256:b26f3daeb93090f83f242a530bd17b70ca999298507ddc193985ec3e64e5711a 666 kind=0
+leaf fn 0 "vs.cap/*ceiling*"
+leaf fn 1 "vs.core/rt-var-find"
+leaf fn 2 "vs.core/rt-nil?"
+leaf fn 3 "vs.cap/top"
+leaf fn 4 "identical?"
+leaf fn 5 "vs.core/prog--count--1"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.core/prog-h-caps-row"
+leaf fn 8 "vs.core/rt-var-text"
+leaf fn 9 "vs.core/rt-ssub-r"
+leaf fn 10 "vs.core/rt-nil"
+leaf fn 11 "vs.core/rt-set?"
+leaf fn 12 "vs.core/prog--vec--1"
+leaf fn 13 "vs.core/prog--keys--1"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.core/prog--nth--2"
+leaf fn 17 "vs.core/rt-str?"
+leaf fn 18 "conj"
+leaf fn 19 "vs.core/prog--set--1"
+leaf fn 20 "vs.core/prog--pr-str--1"
+leaf fn 21 "CAP REFUSED: "
+leaf fn 22 " of "
+leaf fn 23 " (row unknown: it publishes none) under the ceiling in force "
+leaf fn 24 "str"
+leaf fn 25 "\x02:vs/refused"
+leaf fn 26 "\x02:capability"
+leaf fn 27 "\x02:where"
+leaf fn 28 "vs.core/rt-kvmap-own"
+leaf fn 29 "vs.core/prog--ex-info--2"
+leaf fn 30 "throw-error"
+leaf fn 31 "vs.core/prog--contains?--2"
+leaf fn 32 " (row "
+leaf fn 33 ") under the ceiling in force "
+leaf meta 0 "vs.core/admit-var!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01admit-var!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "\x01where"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline vs.core/prog-h-caps-ceiling
+inline vs.core/prog-h-caps-names
+inline vs.core/prog-h-caps-open?
+inline vs.core/prog-h-caps-outside
+inline vs.core/prog-h-caps-refuse
+type 1 [:fn [[[:any :call-any] :string] [:any :call-any]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

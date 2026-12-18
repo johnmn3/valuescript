@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/par-go
 source src/vs/analyzer.vs
-span sha256:84e8579da64950483579254b5a77b45b14cf30c060c76385f93edaaaa9e3bf40 448
+span sha256:e93977a5c8945a5d173a9f7268fe3f4c833a45291d4a0caf4f02b5fc149444d3 472
 module fn fn.wasm sha256:d6d725e2273fd38655a4437201ecc731d3a57da40ad1cce93b952f25899329dd 886 kind=1
+module meta meta.wasm sha256:e3b9752d5b9214928ad0203536256c268b275f6ddbfb870375e4889477648fc9 664 kind=0
 leaf fn 0 "if"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "prog-h-worker?"
@@ -17,6 +18,21 @@ leaf fn 10 "vs.analyzer/accumulator-2"
 leaf fn 11 "count"
 leaf fn 12 "clojure.core"
 leaf fn 13 "vs.analyzer/accumulator-4"
+leaf meta 0 "vs.analyzer/par-go"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01par-go"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ps"
+leaf meta 10 "\x01mn"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/par-c
 inline vs.analyzer/par-l2
 inline vs.analyzer/par-l3
@@ -24,8 +40,5 @@ inline vs.analyzer/par-l4
 inline vs.analyzer/par-s
 inline vs.analyzer/par-v
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/par-go" ["ps" "mn"] [1 :call "vs.analyzer/par-l4" [2 :call "vs.analyzer/par-s" [3 :const :other]] [4 :call "vs.analyzer/make-list" [5 :call "vs.analyzer/accumulator-1" [6 :call "vs.analyzer/par-v" [7 :const :other]]]] [8 :const nil] [9 :call "vs.analyzer/par-l4" [10 :call "vs.analyzer/par-s" [11 :const :other]] [12 :call "vs.analyzer/par-l3" [13 :call "vs.analyzer/par-s" [14 :const :other]] [15 :call "vs.analyzer/make-list" [16 :call "vs.analyzer/accumulator-1" [17 :call "vs.analyzer/par-v" [18 :const :other]]]] [19 :const 2]] [20 :const nil] [21 :call "vs.analyzer/par-l4" [22 :call "vs.analyzer/par-s" [23 :const :other]] [24 :call "vs.analyzer/par-l2" [25 :call "vs.analyzer/par-v" [26 :const :other]] [27 :var "ps"]] [28 :call "vs.analyzer/par-l3" [29 :call "vs.analyzer/par-s" [30 :const :other]] [31 :var "mn"] [32 :call "vs.analyzer/par-l2" [33 :call "vs.analyzer/par-c" [34 :const :other]] [35 :var "ps"]]] [36 :const nil]]]]]
-cost none :callee 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

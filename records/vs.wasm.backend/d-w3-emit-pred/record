@@ -2,38 +2,64 @@ vs-record 1
 name vs.wasm.backend/d-w3-emit-pred
 source src/vs/wasm/backend.vs
 span sha256:bf754845d92029f36160fcea58b778d4f70e641617f67b22d3ea9d1e6828be94 871
-module fn fn.wasm sha256:1ba662f0ff42da6e0da64df9e946a5d3ef210ba639ffde735e389532ab2a62d3 2019 kind=1
-leaf fn 0 "vs.jit-wasm/expr-machine-type"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.wasm.backend/gap-mode"
-leaf fn 3 "lookup-value"
-leaf fn 4 "deref"
-leaf fn 5 "vs.jit.runtime-abi/uni-frame-env-mode"
-leaf fn 6 "UNI-GAP"
-leaf fn 7 "w3-emit-pred: a non-numeric operand (the current frame gaps)"
-leaf fn 8 "println"
-leaf fn 9 "vs.jit-wasm/emit-gap"
-leaf fn 10 "\x02:dsl-gap"
-leaf fn 11 "vs.core/rt-kvmap-own"
-leaf fn 12 "throw-error"
-leaf fn 13 "vs.jit-wasm/w5-rung-type?"
-leaf fn 14 "vs.wasm.backend/d-emit-rung"
-leaf fn 15 "vs.compiler-utils/pair"
-leaf fn 16 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 17 "vs.compiler-utils/pair-form"
-leaf fn 18 "\x01wasm\x00="
-leaf fn 19 "\x01wasm\x00f64-const"
-leaf fn 20 "0"
-leaf fn 21 "vs.compiler-utils/dsl-list2"
-leaf fn 22 "vs.compiler-utils/dsl-list3"
-leaf fn 23 "\x01wasm\x00zero?"
-leaf fn 24 "\x01wasm\x00>"
-leaf fn 25 "\x01wasm\x00<"
+module fn fn.wasm sha256:cfdf1c8faf49f4eb1e96262c658f05b90d7e8c366c2c8c50f802c821aa87ef1e 5322 kind=1
+module meta meta.wasm sha256:b8bd30fc659fe52d780ea01f33e59f34d2c6e9b86665ea2eb4f62158839a40ed 964 kind=0
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/w13-expr-mt"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.wasm.backend/gap-mode"
+leaf fn 6 "lookup-value"
+leaf fn 7 "deref"
+leaf fn 8 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 9 "UNI-GAP"
+leaf fn 10 "w3-emit-pred: a non-numeric operand (the current frame gaps)"
+leaf fn 11 "println"
+leaf fn 12 "vs.jit-wasm/emit-gap"
+leaf fn 13 "\x02:dsl-gap"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "throw-error"
+leaf fn 16 "vs.jit-wasm/w5-rung-type?"
+leaf fn 17 "vs.wasm.backend/d-emit-rung"
+leaf fn 18 "vs.core/rt-flist2"
+leaf fn 19 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 20 "vs.form-runtime/formNth"
+leaf fn 21 "\x01wasm\x00f64-const"
+leaf fn 22 "0"
+leaf fn 23 "\x01wasm\x00="
+leaf fn 24 "vs.core/rt-flist3"
+leaf fn 25 "\x01wasm\x00zero?"
+leaf fn 26 "\x01wasm\x00>"
+leaf fn 27 "\x01wasm\x00<"
+leaf meta 0 "vs.wasm.backend/d-w3-emit-pred"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-w3-emit-pred"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w3-emit-pred: zero? / pos? / neg? (kind 0 / 1 / 2) of a numeric operand at its strict machine type \xe2\x80\x94 i32.eqz /\x0a   i32.gt_s 0 / i32.lt_s 0, or f64.eq / f64.gt / f64.lt against 0.0 -> [form mt]"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01node"
+leaf meta 13 "\x01env"
+leaf meta 14 "\x01kind"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/pair
+inline vs.compiler-utils/pair-form
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/expr-machine-type
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/gap!
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :long] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-w3-emit-pred" ["cx" "node" "env" "kind"] [1 :let "a0" [2 :call "vs.jit-wasm/call-arg" [3 :var "node"] [4 :const 0]] [5 :let "m0" [6 :call "vs.jit-wasm/expr-machine-type" [7 :var "a0"] [8 :var "env"]] [9 :if [10 :any "no-axiom ="] [11 :call "vs.wasm.backend/gap!" [12 :const :other]] [13 :let "v" [14 :call "vs.compiler-utils/pair-form" [15 :call "vs.wasm.backend/d-emit-as" [16 :var "cx"] [17 :var "a0"] [18 :var "env"] [19 :var "m0"]]] [20 :let "f?" [21 :any "no-axiom ="] [22 :call "vs.compiler-utils/pair" [23 :if [24 :any "no-axiom ="] [25 :if [26 :var "f?"] [27 :call "vs.compiler-utils/dsl-list3" [28 :any "op quote"] [29 :var "v"] [30 :call "vs.compiler-utils/dsl-list2" [31 :any "op quote"] [32 :const :other]]] [33 :call "vs.compiler-utils/dsl-list2" [34 :any "op quote"] [35 :var "v"]]] [36 :if [37 :any "no-axiom ="] [38 :if [39 :var "f?"] [40 :call "vs.compiler-utils/dsl-list3" [41 :any "op quote"] [42 :var "v"] [43 :call "vs.compiler-utils/dsl-list2" [44 :any "op quote"] [45 :const :other]]] [46 :call "vs.compiler-utils/dsl-list3" [47 :any "op quote"] [48 :var "v"] [49 :const 0]]] [50 :if [51 :var "f?"] [52 :call "vs.compiler-utils/dsl-list3" [53 :any "op quote"] [54 :var "v"] [55 :call "vs.compiler-utils/dsl-list2" [56 :any "op quote"] [57 :const :other]]] [58 :call "vs.compiler-utils/dsl-list3" [59 :any "op quote"] [60 :var "v"] [61 :const 0]]]]] [62 :const 127]]]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

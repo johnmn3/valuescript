@@ -2,7 +2,8 @@ vs-record 1
 name vs.jit-wasm/w5-emit-door-dbl?
 source src/vs/jit_wasm.vs
 span sha256:1771e86a0e44c2e24a3a6c3b15e0f1c86d01a37e6e8ce682736793573b50d966 1489
-module fn fn.wasm sha256:3f51c8ab3b910f46b6c1712ec362d13804ff55700ff36a11094c872188475d22 1073 kind=1
+module fn fn.wasm sha256:16a337135af4a01980677adf17610b9c22c1d44ce1f6ab1fa771d6e27cd28bf1 1156 kind=1
+module meta meta.wasm sha256:0615e8ca108100c4ac08f164dd031df50ca449c5a73ff24c9b1c9f102e9ec874 686 kind=0
 leaf fn 0 "vs.jit.wasm-builder/local-get"
 leaf fn 1 "vs.jit.wasm-builder/i32-const-int"
 leaf fn 2 "vs.jit.wasm-builder/i32-lt-u"
@@ -15,9 +16,23 @@ leaf fn 8 "vs.jit.wasm-builder/i32-load"
 leaf fn 9 "vs.jit.wasm-builder/i32-eq"
 leaf fn 10 "vs.jit.wasm-builder/i32-and"
 leaf fn 11 "vs.jit.wasm-builder/wasm-buffer-end"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-end"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-emit-door-dbl?" ["mb" "lp"] [1 :let "_" [2 :call "vs.jit.wasm-builder/local-get" [3 :var "mb"] [4 :var "lp"]] [5 :let "_'1" [6 :call "vs.jit.wasm-builder/i32-const-int" [7 :var "mb"] [8 :const 65536]] [9 :let "_'2" [10 :call "vs.jit.wasm-builder/i32-lt-u" [11 :var "mb"]] [12 :let "_'3" [13 :call "vs.jit.wasm-builder/if-result-i32" [14 :var "mb"]] [15 :let "_'4" [16 :call "vs.jit.wasm-builder/i32-const" [17 :var "mb"] [18 :const 0]] [19 :let "_'5" [20 :call "vs.jit.wasm-builder/wasm-buffer-else" [21 :var "mb"]] [22 :let "_'6" [23 :call "vs.jit.wasm-builder/local-get" [24 :var "mb"] [25 :var "lp"]] [26 :let "_'7" [27 :call "vs.jit.wasm-builder/memory-size" [28 :var "mb"]] [29 :let "_'8" [30 :call "vs.jit.wasm-builder/i32-const-int" [31 :var "mb"] [32 :const 65536]] [33 :let "_'9" [34 :call "vs.jit.wasm-builder/i32-mul" [35 :var "mb"]] [36 :let "_'10" [37 :call "vs.jit.wasm-builder/i32-lt-u" [38 :var "mb"]] [39 :let "_'11" [40 :call "vs.jit.wasm-builder/if-result-i32" [41 :var "mb"]] [42 :let "_'12" [43 :call "vs.jit.wasm-builder/local-get" [44 :var "mb"] [45 :var "lp"]] [46 :let "_'13" [47 :call "vs.jit.wasm-builder/i32-load" [48 :var "mb"] [49 :const 2] [50 :const 0]] [51 :let "_'14" [52 :call "vs.jit.wasm-builder/i32-const" [53 :var "mb"] [54 :const -151587082]] [55 :let "_'15" [56 :call "vs.jit.wasm-builder/i32-eq" [57 :var "mb"]] [58 :let "_'16" [59 :call "vs.jit.wasm-builder/if-result-i32" [60 :var "mb"]] [61 :let "_'17" [62 :call "vs.jit.wasm-builder/local-get" [63 :var "mb"] [64 :var "lp"]] [65 :let "_'18" [66 :call "vs.jit.wasm-builder/i32-load" [67 :var "mb"] [68 :const 2] [69 :const 8]] [70 :let "_'19" [71 :call "vs.jit.wasm-builder/i32-const-int" [72 :var "mb"] [73 :const 843141205]] [74 :let "_'20" [75 :call "vs.jit.wasm-builder/i32-eq" [76 :var "mb"]] [77 :let "_'21" [78 :call "vs.jit.wasm-builder/local-get" [79 :var "mb"] [80 :var "lp"]] [81 :let "_'22" [82 :call "vs.jit.wasm-builder/i32-load" [83 :var "mb"] [84 :const 2] [85 :const 12]] [86 :let "_'23" [87 :call "vs.jit.wasm-builder/i32-const-int" [88 :var "mb"] [89 :const 543973988]] [90 :let "_'24" [91 :call "vs.jit.wasm-builder/i32-eq" [92 :var "mb"]] [93 :let "_'25" [94 :call "vs.jit.wasm-builder/i32-and" [95 :var "mb"]] [96 :let "_'26" [97 :call "vs.jit.wasm-builder/wasm-buffer-else" [98 :var "mb"]] [99 :let "_'27" [100 :call "vs.jit.wasm-builder/i32-const" [101 :var "mb"] [102 :const 0]] [103 :let "_'28" [104 :call "vs.jit.wasm-builder/wasm-buffer-end" [105 :var "mb"]] [106 :let "_'29" [107 :call "vs.jit.wasm-builder/wasm-buffer-else" [108 :var "mb"]] [109 :let "_'30" [110 :call "vs.jit.wasm-builder/i32-const" [111 :var "mb"] [112 :const 0]] [113 :let "_'31" [114 :call "vs.jit.wasm-builder/wasm-buffer-end" [115 :var "mb"]] [116 :call "vs.jit.wasm-builder/wasm-buffer-end" [117 :var "mb"]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]
-cost none :callee 2
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf meta 0 "vs.jit-wasm/w5-emit-door-dbl?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-emit-door-dbl?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01lp"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0 :long] :keyword]]]
+typed 0 any,long>any fn$t0
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,33 +1,51 @@
 vs-record 1
 name vs.analyzer/sq-symbol
 source src/vs/analyzer.vs
-span sha256:62ffb64c8f7e29bb38f57713e8ba7f8a59c5f82fb3e0776963b22dab80a724c1 835
-module fn fn.wasm sha256:6627ddab0b40859336d43ec216b13898a061f7f8d7e909531ae2faee7708b33c 3630 kind=1
+span sha256:57ae1ded9e56d816a63023ba8a2e0c2c25569f5ca2fb19de78065f9092748dfb 848
+module fn fn.wasm sha256:beb613c019e093c307becc55e61c4caf4b0ce33e5c01385e70df4cd1349720eb 4179 kind=1
+module meta meta.wasm sha256:b3476eabad55b3b27d68a2d0d9f977c6e3c1190f723049ff43195612e601aad7 700 kind=0
 leaf fn 0 "vs.analyzer-scope/nsc-resolve-alias"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "vs.analyzer/sq-special?"
-leaf fn 3 "greater-than"
+leaf fn 3 "vs.core/num-gt"
 leaf fn 4 "#"
 leaf fn 5 "vs.analyzer/sq-gensym"
 leaf fn 6 "%"
 leaf fn 7 "vs.analyzer-scope/sc-lookup"
 leaf fn 8 "vs.analyzer-scope/bind-scope"
 leaf fn 9 "local"
-leaf fn 10 "values-equal"
+leaf fn 10 "vs.core/num-equals"
 leaf fn 11 "."
-leaf fn 12 "subs"
-leaf fn 13 "vs.analyzer-scope/nsc-name"
-leaf fn 14 "vs."
-leaf fn 15 "vs.analyzer/cljs-lowering?"
-leaf fn 16 "vs.analyzer-scope/class-name-for"
-leaf fn 17 "vs.analyzer/sq-qualify"
-leaf fn 18 "str"
+leaf fn 12 "vs.core/num-sub"
+leaf fn 13 "vs.core/byte-subs"
+leaf fn 14 "vs.analyzer-scope/nsc-name"
+leaf fn 15 "vs."
+leaf fn 16 "vs.analyzer/cljs-lowering?"
+leaf fn 17 "vs.analyzer-scope/class-name-for"
+leaf fn 18 "vs.analyzer/sq-qualify"
+leaf fn 19 "str"
+leaf fn 20 "vs.core/rt-lng-bits"
+leaf fn 21 "vs.core/num-lt"
+leaf meta 0 "vs.analyzer/sq-symbol"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sq-symbol"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sym"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01gs"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/java-class-symbol
 inline vs.analyzer/scope-local
 inline vs.analyzer/sq-dotted?
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.reader-host/sym"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/sq-symbol" ["sym" "scope" "ns" "gs"] [1 :let "n" [2 :any "no-axiom reader-symbol-name"] [3 :let "sn" [4 :any "no-axiom reader-symbol-ns"] [5 :let "k" [6 :any "no-axiom string-length"] [7 :if [8 :any "no-axiom not"] [9 :let "a" [10 :call "vs.analyzer-scope/nsc-resolve-alias" [11 :var "ns"] [12 :var "sn"]] [13 :if [14 :any "no-axiom nil?"] [15 :var "sym"] [16 :call "vs.reader-host/sym" [17 :var "n"] [18 :var "a"]]]] [19 :if [20 :call "vs.analyzer/sq-special?" [21 :var "n"]] [22 :var "sym"] [23 :if [24 :let "and__0" [25 :any "no-axiom >"] [26 :if [27 :var "and__0"] [28 :any "no-axiom string-ends-with?"] [29 :var "and__0"]]] [30 :call "vs.analyzer/sq-gensym" [31 :var "n"] [32 :var "gs"]] [33 :if [34 :any "no-axiom string-starts-with?"] [35 :var "sym"] [36 :if [37 :let "and__0'1" [38 :any "no-axiom not"] [39 :if [40 :var "and__0'1"] [41 :any "no-axiom not"] [42 :var "and__0'1"]]] [43 :var "sym"] [44 :if [45 :any "no-axiom string-starts-with?"] [46 :var "sym"] [47 :if [48 :let "and__0'2" [49 :any "no-axiom >"] [50 :if [51 :var "and__0'2"] [52 :any "no-axiom string-ends-with?"] [53 :var "and__0'2"]]] [54 :let "c" [55 :any "no-axiom subs"] [56 :let "cls" [57 :call "vs.analyzer/java-class-symbol" [58 :var "ns"] [59 :var "c"]] [60 :call "vs.reader-host/sym" [61 :any "str of other than a text and a raw number"] [62 :const nil]]]] [63 :if [64 :call "vs.analyzer/sq-dotted?" [65 :var "n"]] [66 :var "sym"] [67 :call "vs.analyzer/sq-qualify" [68 :var "n"] [69 :var "ns"]]]]]]]]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t1 t2] [:any [:no-summary "vs.reader-host/sym"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

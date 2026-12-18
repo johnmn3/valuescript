@@ -1,16 +1,29 @@
 vs-record 1
 name vs.analyzer/purity-cache-name
 source src/vs/analyzer.vs
-span sha256:7bf6398b84acd7590b5b1affcdf9325180172452f268ee7974f117d84856f705 274
+span sha256:455c66e2dda64c5578e969e632f97c1bbcf451d9023a547556e03e96c48d2d06 322
 module fn fn.wasm sha256:5ebda1821b69bda77b169626c3f1fd9170f1a9569a2cf3db58d1cf39a4cc8f62 892 kind=1
+module meta meta.wasm sha256:34b08a084ed646556401d7240c22ec53b19ca048aa44b7798d5b800b5bf13ca8 695 kind=0
 leaf fn 0 "vs.analyzer/reader-symbol-meta"
 leaf fn 1 "impure"
 leaf fn 2 "vs.analyzer/map-set"
 leaf fn 3 "vs.analyzer/host-map-has"
 leaf fn 4 "pure"
+leaf meta 0 "vs.analyzer/purity-cache-name"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01purity-cache-name"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01cache"
+leaf meta 10 "\x01name-sym"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/purity-cache-name" ["cache" "name-sym"] [1 :let "meta" [2 :call "vs.analyzer/reader-symbol-meta" [3 :var "name-sym"]] [4 :let "nm" [5 :any "no-axiom reader-symbol-name"] [6 :let "_" [7 :if [8 :let "and__0" [9 :var "meta"] [10 :if [11 :var "and__0"] [12 :any "op interop-prop"] [13 :var "and__0"]]] [14 :call "vs.analyzer/map-set" [15 :var "cache"] [16 :var "nm"] [17 :const :other]] [18 :if [19 :any "no-axiom not"] [20 :call "vs.analyzer/map-set" [21 :var "cache"] [22 :var "nm"] [23 :const :other]] [24 :const nil]]] [25 :const nil]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

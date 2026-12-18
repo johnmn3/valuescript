@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/cljs-string-route
 source src/vs/analyzer.vs
 span sha256:dce56a36d8e7f04826d975e9c35268bd74124e54f6f9120c6a37df6399f2c9ec 637
-module fn fn.wasm sha256:6ce7579d95daa55e23927bbcf729e47290d4e1620f31ee9f367a3c6d2269bd66 1431 kind=1
+module fn fn.wasm sha256:df8791a8dd4a243889f668e7e63dba69afd114a3c17830795247e1c1eed3c49c 1453 kind=1
+module meta meta.wasm sha256:6b2abc00e511babc196a824addea243b48e1f455f1a28d95d4e09b22c5bf46e0 688 kind=0
 leaf fn 0 "vs.analyzer/cljs-dialect"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -10,15 +11,27 @@ leaf fn 3 "vs.analyzer-scope/nsc-name"
 leaf fn 4 "vs."
 leaf fn 5 "clojure.string/"
 leaf fn 6 "reverse"
-leaf fn 7 "values-equal"
+leaf fn 7 "vs.core/num-equals"
 leaf fn 8 "vs.cljs.string/reverse-string"
 leaf fn 9 "replace"
 leaf fn 10 "vs.cljs.string/"
 leaf fn 11 "str"
+leaf meta 0 "vs.analyzer/cljs-string-route"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cljs-string-route"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ns"
+leaf meta 10 "\x01full"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/cljs-lowering?
 type 1 [:all [t0] [] [:fn [[t0 :string] :string]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cljs-string-route" ["ns" "full"] [1 :if [2 :let "and__0" [3 :any "no-axiom not"] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :call "vs.analyzer/cljs-lowering?" [8 :var "ns"]] [9 :if [10 :var "and__1"] [11 :any "no-axiom string-starts-with?"] [12 :var "and__1"]]] [13 :var "and__0"]]] [14 :let "nm" [15 :any "no-axiom substring-from"] [16 :if [17 :any "no-axiom ="] [18 :const :other] [19 :if [20 :any "no-axiom ="] [21 :var "full"] [22 :any "str of other than a text and a raw number"]]]] [23 :var "full"]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

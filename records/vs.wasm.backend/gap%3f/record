@@ -3,12 +3,27 @@ name vs.wasm.backend/gap?
 source src/vs/wasm/backend.vs
 span sha256:acf144fb9ee680b848078c4d6bbe021b0bb20422cdd645db098cbe05ebc52de3 101
 module fn fn.wasm sha256:b33459a97469271a91924b5d0cbfc57b91933bb43ed9b628d96191c236bb2564 465 kind=1
+module meta meta.wasm sha256:04ecf5f7e00ee90fcd2a8d06fd8cd66cbc35b0af8f679ba0838a40f928f285f1 748 kind=0
 leaf fn 0 "map?"
 leaf fn 1 "\x02:dsl-gap"
 leaf fn 2 "contains?"
+leaf meta 0 "vs.wasm.backend/gap?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01gap?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "r is a gap a program caught (gap-mode 1 or 2)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01r"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/gap?" ["r"] [1 :let "and__0" [2 :any "no-axiom map?"] [3 :if [4 :var "and__0"] [5 :any "no-axiom contains?"] [6 :var "and__0"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

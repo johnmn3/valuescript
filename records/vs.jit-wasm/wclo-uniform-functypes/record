@@ -2,13 +2,27 @@ vs-record 1
 name vs.jit-wasm/wclo-uniform-functypes
 source src/vs/jit_wasm.vs
 span sha256:5e5e56404774a0c61710fb087b6657966b414fd7b11c19dc4a00046c5546f3ec 144
-module fn fn.wasm sha256:e517f5dd1978bb783a220c2e2c2148a8fbdf07893db9d9e56fbe17c011c6f571 629 kind=1
-leaf fn 0 "vs.jit-wasm/w5-vec-fill"
-leaf fn 1 "vs.core/rt-vec-lit"
-leaf fn 2 "vs.jit-wasm/-vconj"
+module fn fn.wasm sha256:811b5b2b643cd5d73e26fb33762ecfb0c3c38450f543b96afbf529ba04afc7a5 1427 kind=1
+module meta meta.wasm sha256:bf207cdf57377cb747afe44e6a74b97dec152997562f5f65d2137de1a661574e 686 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.jit-wasm/w5-vec-fill"
+leaf fn 2 "vs.core/rt-vec-lit"
+leaf fn 3 "vs.jit-wasm/-vconj"
+leaf fn 4 "vs.core/num-le"
+leaf meta 0 "vs.jit-wasm/wclo-uniform-functypes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wclo-uniform-functypes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01maxar"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0] [:or :nil t1]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/wclo-uniform-functypes" ["maxar"] [1 :loop [["k" [2 :const 0]] ["out" [3 :op "vector" []]]] [4 :if [5 :any "no-axiom <="] [6 :recur [7 :any "no-axiom inc"] [8 :call "vs.jit-wasm/-vconj" [9 :var "out"] [10 :any "vector-items"]]] [11 :var "out"]]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

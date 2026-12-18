@@ -2,11 +2,25 @@ vs-record 1
 name vs.analyzer/sq-dotted?
 source src/vs/analyzer.vs
 span sha256:06cea291a173732afc565f2d3f227e3856f7356343385c4478beed54d734171d 228
-module fn fn.wasm sha256:75f8962aaa8c7c01c3b7af843bc60ab698fc673faa7a7292d26252ccd4ab6682 633 kind=1
-leaf fn 0 "."
+module fn fn.wasm sha256:961d1ef5eba1066259442b6133b75506d07612cd4f40cac13b0eb3f0eea8373b 1213 kind=1
+module meta meta.wasm sha256:8c7ce4e8c08dfd833089cbe8f1a5c2eb4b55747a9efa089ad1bbb08bab4da4c6 658 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "."
+leaf fn 2 "vs.core/num-lt"
+leaf meta 0 "vs.analyzer/sq-dotted?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sq-dotted?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[:string] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/sq-dotted?" ["n"] [1 :let "k" [2 :any "no-axiom string-length"] [3 :loop [["i" [4 :const 1]]] [5 :if [6 :any "no-axiom <"] [7 :if [8 :any "no-axiom string-starts-with?"] [9 :const :true] [10 :recur [11 :any "no-axiom +"]]] [12 :const :false]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

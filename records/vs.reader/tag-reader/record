@@ -3,15 +3,24 @@ name vs.reader/tag-reader
 source src/vs/reader.vs
 span sha256:678b68c375b20706e175200832b8ca1bca5613468457df08ce041cb5fd256952 35
 module fn fn.wasm sha256:cf7d32434685e94424565f14cfcec40f474fd8c59d6ae0a36df35461a3f1ac89 329 kind=1
+module meta meta.wasm sha256:fba05d0a355b37dcc63c9a2e66a68ef606f16ce1b4e2faac743834110d652e3a 732 kind=0
+leaf meta 0 "vs.reader/tag-reader"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01tag-reader"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01reader"
+leaf meta 10 "\x01tag"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
-cost v1 resources=blocks,c15,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/tag-reader" ["reader" "tag"] [1 :const nil]]
-cost lp c.1 0
-cost lp b.1 0
-cost lp s.1 136
-cost bound blocks 0
-cost bound c15 0
-cost bound sigma 136
-cost kept blocks 0
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

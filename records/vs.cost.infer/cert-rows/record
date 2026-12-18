@@ -2,24 +2,42 @@ vs-record 1
 name vs.cost.infer/cert-rows
 source src/vs/cost/infer.vs
 span sha256:9846c4054234c8f9caac2176e684ed3b6bac3da46c0efa85af93c47419f81f9f 422
-module fn fn.wasm sha256:735a2ad898918ef17abe4f63e0a9e2db7756df297a9064c7068e6049c61bbe14 495 kind=1
+module fn fn.wasm sha256:4755caf9892a1e99e2b9a93b6f03ccb859641b4a35fdc9562f757e9fab22c409 509 kind=1
 module clo-fee3867e376b70b4 clo-fee3867e376b70b4.wasm sha256:f265371a7e4e8b7d073881a4b996715661aabfb8f514213cd4c6022398b1677f 345 kind=1 cid=clo-fee3867e376b70b4 capc=1 argc=1
-module clo-9673e5289db6c49f clo-9673e5289db6c49f.wasm sha256:f6ac9265498889eabb1ada767f140496c81b16b29d861695e56ed0681c8a3b24 782 kind=1 cid=clo-9673e5289db6c49f capc=0 argc=1
+module clo-fbd81952b9f8979f clo-fbd81952b9f8979f.wasm sha256:2275e560b232e77d35020cc1d50b2678c05654942dd16762780547e3dda53c89 1043 kind=1 cid=clo-fbd81952b9f8979f capc=0 argc=1
+module meta meta.wasm sha256:c940a60918ef335fe50a4270d4baf9be941c8d90d5a0a2f5fd21f1824d3c6681 920 kind=0
 leaf fn 0 "clo-fee3867e376b70b4"
-leaf fn 1 "clo-9673e5289db6c49f"
+leaf fn 1 "clo-fbd81952b9f8979f"
 leaf fn 2 "\x0a"
 leaf fn 3 "vs.cost.infer/s-split"
 leaf fn 4 "vs.cost.infer/v-map"
 leaf clo-fee3867e376b70b4 0 " "
 leaf clo-fee3867e376b70b4 1 "str"
-leaf clo-9673e5289db6c49f 0 "count"
-leaf clo-9673e5289db6c49f 1 "less-than"
-leaf clo-9673e5289db6c49f 2 "\x0d"
-leaf clo-9673e5289db6c49f 3 "subs"
-leaf clo-9673e5289db6c49f 4 "values-equal"
-type 1 [:fn [[:string :string] [:tuple]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/cert-rows" ["qualified" "text"] [1 :call "vs.cost.infer/v-map" [2 :fn []] [3 :call "vs.cost.infer/v-map" [4 :fn []] [5 :call "vs.cost.infer/s-split" [6 :var "text"] [7 :const :other] [8 :const 0]]]]]
-cost none :callee 5
+leaf clo-fbd81952b9f8979f 0 "vs.core/rt-count-raw"
+leaf clo-fbd81952b9f8979f 1 "vs.core/char-count"
+leaf clo-fbd81952b9f8979f 2 "\x0d"
+leaf clo-fbd81952b9f8979f 3 "vs.core/rt-lng-bits"
+leaf clo-fbd81952b9f8979f 4 "vs.core/rt-text-subs2"
+leaf clo-fbd81952b9f8979f 5 "vs.core/num-equals"
+leaf clo-fbd81952b9f8979f 6 "vs.core/rt-text-subs3"
+leaf meta 0 "vs.cost.infer/cert-rows"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cert-rows"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "\xc2\xa73 step 6: a certificate's text -> the minting session's dump rows, `<qualified> <cost line>`, in the certificate's\x0a   own line order (records.vs reads them back by their `cost ` prefix)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01qualified"
+leaf meta 12 "\x01text"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2] [[:Counted t0] [:Counted t1] [:Join [:tuple t0] [:vec [:any [:no-summary "vs.core/rt-text-subs3"]]] t2] [:Seqable t2 t1]] [:fn [[:string t0] [:tuple]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,14 +1,15 @@
 vs-record 1
 name vs.core/prog-h-rd-post
 source src/vs/core.vs
-span sha256:abbf8a2b91090d1db12786db4bc534ef17fa7cd1593258fea376741486602920 937
-module fn fn.wasm sha256:fa1b09f57ebdc1925d02f584e6e87c9148d3a3d5e461a2bf60cc6e8e5f0d8440 6676 kind=1
+span sha256:5b6113216d3b457b870e2b545a0bc13e755b574115460b620316e09d277a6ca6 1001
+module fn fn.wasm sha256:3ae83c843bcefc075ad49289414cba848bd0c9014e4344392733f52861a8a5c6 6698 kind=1
+module meta meta.wasm sha256:5cf720b995f2b1417ae4f2a48b30f92b132349fd0ef8706c4995202aa9306440 658 kind=0
 leaf fn 0 "vs.core/rt-klist?"
 leaf fn 1 "vs.core/prog--first"
 leaf fn 2 "vs.core/rt-sym?"
 leaf fn 3 "vs.core/prog--name--1"
 leaf fn 4 "syntax-quote"
-leaf fn 5 "values-equal"
+leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "vs.core/prog--namespace--1"
 leaf fn 7 "clojure.core"
 leaf fn 8 "vs.core/prog--nth--2"
@@ -57,6 +58,20 @@ leaf fn 50 "vs.core/prog--conj"
 leaf fn 51 "identity"
 leaf fn 52 "vs.core/-c2-nth2"
 leaf fn 53 "vs.core/rt-passoc"
+leaf meta 0 "vs.core/prog-h-rd-post"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-rd-post"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--vector?--1
 inline vs.core/prog-h-host-obj?
 inline vs.core/prog-h-rd-head?
@@ -66,8 +81,5 @@ inline vs.core/prog-h-rd-post-seq
 inline vs.core/prog-h-rd-post-set
 inline vs.core/prog-h-rec-fields
 type 1 [:fn [[[:any [:interop "charAt"]]] [:any [:no-summary "vs.core/rt-hof-at"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-rd-post" ["v"] [1 :if [2 :any "no-axiom vs.core/prog-h-rd-head?"] [3 :any "no-axiom vs.core/prog-h-sq"] [4 :if [5 :any "no-axiom vs.core/prog-h-rd-head?"] [6 :any "no-axiom vs.core/prog-h-rc-of"] [7 :if [8 :any "no-axiom vs.core/prog-h-rd-head?"] [9 :any "no-axiom vs.core/prog-h-rd-tagged"] [10 :if [11 :any "no-axiom vs.core/prog-h-rd-head?"] [12 :any "no-axiom vs.core/prog-h-record-lit"] [13 :if [14 :any "no-axiom vs.core/rt-klist?"] [15 :any "no-axiom vs.core/prog-h-rd-keep-meta"] [16 :if [17 :any "no-axiom vs.core/prog--vector?--1"] [18 :any "no-axiom vs.core/prog-h-rd-keep-meta"] [19 :if [20 :op "rt-map?" ["any"] [21 :var "v"]] [22 :if [23 :any "no-axiom vs.core/prog-h-host-obj?"] [24 :var "v"] [25 :if [26 :any "no-axiom vs.core/rt-nil?"] [27 :any "no-axiom vs.core/prog-h-rd-keep-meta"] [28 :var "v"]]] [29 :var "v"]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

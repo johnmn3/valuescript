@@ -1,18 +1,30 @@
 vs-record 1
 name vs.analyzer/sq-core?
 source src/vs/analyzer.vs
-span sha256:97fbb606c96dc0447b1a2ecb02e999b8723a13da6d67664899a36b20fee6d982 110
-module fn fn.wasm sha256:4bf477a7a7acdd7bd5b6d5f40ca752ca2331afb53022b7d85f4a5bda3ee96ddc 2079 kind=1
+span sha256:56aa59287c32db705688341e538ed3b471710c78d4860dd84c662419a2bc7c17 122
+module fn fn.wasm sha256:b4646f666453e5dda09b3bea6971515e430cbf24deaa2804cdb483a1ededa8d9 2101 kind=1
+module meta meta.wasm sha256:feb8689a5909157a77050a5020c1fc0e8c8064d7c5a99c5bc3ff8b355ffb0034 654 kind=0
 leaf fn 0 "vs.analyzer/core-var?"
 leaf fn 1 "vs.macros/builtin-macro-name?"
 leaf fn 2 "syntax-quote"
-leaf fn 3 "values-equal"
+leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "vs.analyzer/sq-core-macro?"
+leaf meta 0 "vs.analyzer/sq-core?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sq-core?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/lookup-macro
 inline vs.analyzer/special-form-name?
-type 1 [:all [t0 t1] [[:Join t0 :nil t1]] [:fn [[t0] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/sq-core?" ["n"] [1 :let "or__0" [2 :call "vs.analyzer/core-var?" [3 :var "n"]] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "or__1" [8 :any "no-axiom not"] [9 :if [10 :var "or__1"] [11 :var "or__1"] [12 :let "or__2" [13 :call "vs.analyzer/special-form-name?" [14 :var "n"]] [15 :if [16 :var "or__2"] [17 :var "or__2"] [18 :call "vs.analyzer/sq-core-macro?" [19 :var "n"]]]]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1] [[:Join [:or :nil t0] :nil t1]] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
 layout value collection
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

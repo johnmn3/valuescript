@@ -2,12 +2,13 @@ vs-record 1
 name vs.analyzer/ty-pred-in-vars
 source src/vs/analyzer.vs
 span sha256:38668dff003f1573895f6d4d112bf7dd46c0a4a795b4ab7994fbdb58df6c142a 373
-module fn fn.wasm sha256:308eaee69a8e681234113c5ddf47ab90f27719f2f7bcfe0af726f45ef1839cb0 1994 kind=1
+module fn fn.wasm sha256:daafef5cffb7f1a28710cab7bec9f4eb321e9ef23fb87411a26ff188e24281ba 2029 kind=1
 module clo-b655ac7af9b41f84 clo-b655ac7af9b41f84.wasm sha256:fc66fcf818c31f9aecc26c0c398e1798d09a3cb63e33faf2de030b1b4d8c8080 632 kind=1 cid=clo-b655ac7af9b41f84 capc=0 argc=2
-module clo-19c975687bef6ed2 clo-19c975687bef6ed2.wasm sha256:464ff7b590dfc4fa4a4115df1adfc0e39214bca63d363c56f764eade3dcf81c9 989 kind=1 cid=clo-19c975687bef6ed2 capc=2 argc=2
+module clo-6e9e651ca1f72004 clo-6e9e651ca1f72004.wasm sha256:9db1e60b4d4b4ca09f86e7e71b70724d5db2a45bcf08720b1122db25202db5bf 1011 kind=1 cid=clo-6e9e651ca1f72004 capc=2 argc=2
+module meta meta.wasm sha256:b74e70e14406c7cb0e9619d833e356a6fcceedfb2b3e78d8513ef4ae86d93b3f 668 kind=0
 leaf fn 0 "nth"
 leaf fn 1 ":Call"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "clo-b655ac7af9b41f84"
 leaf fn 4 "reduce"
 leaf fn 5 ":Arith"
@@ -20,8 +21,8 @@ leaf fn 11 ":Seqable"
 leaf fn 12 ":Reducible"
 leaf fn 13 ":Associative"
 leaf fn 14 "identity"
-leaf fn 15 "clo-19c975687bef6ed2"
-leaf fn 16 "count"
+leaf fn 15 "clo-6e9e651ca1f72004"
+leaf fn 16 "vs.core/char-count"
 leaf fn 17 "range"
 leaf clo-b655ac7af9b41f84 0 "vs.analyzer/ty-sub"
 leaf clo-b655ac7af9b41f84 1 "lookup-value"
@@ -29,19 +30,30 @@ leaf clo-b655ac7af9b41f84 2 "deref"
 leaf clo-b655ac7af9b41f84 3 "vs.analyzer/ty-zk"
 leaf clo-b655ac7af9b41f84 4 "vs.analyzer/ty-vars-walk"
 leaf clo-b655ac7af9b41f84 5 "into"
-leaf clo-19c975687bef6ed2 0 "values-equal"
-leaf clo-19c975687bef6ed2 1 "nth"
-leaf clo-19c975687bef6ed2 2 "vs.analyzer/ty-sub"
-leaf clo-19c975687bef6ed2 3 "lookup-value"
-leaf clo-19c975687bef6ed2 4 "deref"
-leaf clo-19c975687bef6ed2 5 "vs.analyzer/ty-zk"
-leaf clo-19c975687bef6ed2 6 "vs.analyzer/ty-vars-walk"
-leaf clo-19c975687bef6ed2 7 "into"
+leaf clo-6e9e651ca1f72004 0 "vs.core/num-equals"
+leaf clo-6e9e651ca1f72004 1 "nth"
+leaf clo-6e9e651ca1f72004 2 "vs.analyzer/ty-sub"
+leaf clo-6e9e651ca1f72004 3 "lookup-value"
+leaf clo-6e9e651ca1f72004 4 "deref"
+leaf clo-6e9e651ca1f72004 5 "vs.analyzer/ty-zk"
+leaf clo-6e9e651ca1f72004 6 "vs.analyzer/ty-vars-walk"
+leaf clo-6e9e651ca1f72004 7 "into"
+leaf meta 0 "vs.analyzer/ty-pred-in-vars"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-pred-in-vars"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-out-ix
 inline vs.analyzer/ty-vars
 type 1 [:all [t0] [[:Counted t0] [:Seqable t0 :none]] [:fn [[t0] [:tuple]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-pred-in-vars" ["p"] [1 :let "h" [2 :any "dom nth"] [3 :if [4 :any "no-axiom ="] [5 :any "no-axiom reduce"] [6 :let "ix" [7 :call "vs.analyzer/ty-out-ix" [8 :var "h"]] [9 :any "no-axiom reduce"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

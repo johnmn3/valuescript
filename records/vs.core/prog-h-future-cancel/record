@@ -1,29 +1,42 @@
 vs-record 1
 name vs.core/prog-h-future-cancel
 source src/vs/core.vs
-span sha256:0ca911ea74e12d52f4bf5e5addcf42030accb1946dad1977f598e3e7cd1f6815 497
-module fn fn.wasm sha256:32fc4d87c7be2122e6ad60e19588dd6c8f2e4b3d7342b3d78617cfdcf19bb071 1337 kind=1
+span sha256:0e2335ade4b7dbb078b87f87f4262fc8498301ed1b3ffe875abc221fcac165b5 513
+module fn fn.wasm sha256:8152f0291a2863bf88bcac9b9c66082d375309d91368bdd9ae00c1ffdb16436e 1898 kind=1
+module meta meta.wasm sha256:16e9b2c42e14bec842215f225dfb4fe483a21c8793de81510c5d60707a50392c 671 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
 leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "vs.core/-c2-get3"
 leaf fn 5 "java.util.concurrent.FutureTask"
-leaf fn 6 "values-equal"
+leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "\x02:slot"
 leaf fn 8 "vs.core/rt-nil?"
 leaf fn 9 "vs.core/prog-h-vfuture-status"
-leaf fn 10 "\x02:cell"
-leaf fn 11 "vs.core/rt-vec-lit"
-leaf fn 12 "vs.core/rt-atom-write!"
-leaf fn 13 "vs.core/prog-h-vfuture-slot-cancel"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "\x02:cell"
+leaf fn 12 "vs.core/rt-vec-lit"
+leaf fn 13 "vs.core/rt-atom-write!"
+leaf fn 14 "vs.core/prog-h-vfuture-slot-cancel"
+leaf meta 0 "vs.core/prog-h-future-cancel"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-future-cancel"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01vf"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-vfuture-cell
 inline vs.core/prog-h-vfuture-settle!
 inline vs.core/prog-h-vfuture-slot
 inline vs.core/prog-h-vfuture?
 type 1 [:fn [[[:any :call-any]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-future-cancel" ["vf"] [1 :if [2 :any "no-axiom vs.core/prog-h-vfuture?"] [3 :let "slot" [4 :any "no-axiom vs.core/prog-h-vfuture-slot"] [5 :if [6 :any "no-axiom vs.core/rt-nil?"] [7 :if [8 :any "no-axiom ="] [9 :let "_" [10 :any "no-axiom vs.core/prog-h-vfuture-settle!"] [11 :const :true]] [12 :const :false]] [13 :if [14 :any "no-axiom ="] [15 :let "_'1" [16 :any "no-axiom vs.core/rt-atom-write!"] [17 :const :true]] [18 :const :false]]]] [19 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

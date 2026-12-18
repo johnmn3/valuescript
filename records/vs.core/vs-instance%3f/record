@@ -1,12 +1,28 @@
 vs-record 1
 name vs.core/vs-instance?
 source src/vs/core.vs
-span sha256:76514933f3bf558ddf95a2e4b598738e4409098130fdd103342199df554a7891 108
+span sha256:beb9e84517b513e497f6bf11bfe0baf66d6a6133387dda45783d552b60eff528 116
 module fn fn.wasm sha256:6e39c1f2346b7b9e375eac65474459af99b4fa9da8b8c7212c91bdd38cbfb473 354 kind=1
+module meta meta.wasm sha256:861489044f9923e7057b87ae269a297b81c7fdf0a577338b5a3ea7066e856166 764 kind=0
 leaf fn 0 "vs.core/host-instance"
+leaf meta 0 "vs.core/vs-instance?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-instance?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "True iff `x` is an instance of `type-def`."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01type-def"
+leaf meta 12 "\x01x"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/host-instance"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/vs-instance?" ["type-def" "x"] [1 :any "no-axiom vs.core/host-instance"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

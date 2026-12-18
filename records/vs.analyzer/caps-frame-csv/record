@@ -2,20 +2,34 @@ vs-record 1
 name vs.analyzer/caps-frame-csv
 source src/vs/analyzer.vs
 span sha256:5ef78b40ab18df745ddf7fd3a6c6085d7d2c98f0cfef859ac2bf63187d46d810 446
-module fn fn.wasm sha256:d06f26216fbf0670122c06cd47d81d691ac2720b4f6921123874c84b9aae3cf6 1328 kind=1
+module fn fn.wasm sha256:a8ed0becbd311adbf6966fd061f2934b55a47212378eeba7fd580f43a6e15c4f 1474 kind=1
+module meta meta.wasm sha256:e522436425b01a91d28d9133d6ad702cef136fad543fe83af5d675e00a5f2ab5 671 kind=0
 leaf fn 0 "\x0a"
 leaf fn 1 "str"
 leaf fn 2 "vs.analyzer/caps-frame-rows"
 leaf fn 3 "lookup-value"
-leaf fn 4 "count"
-leaf fn 5 ""
-leaf fn 6 "nth"
-leaf fn 7 "values-equal"
-leaf fn 8 ","
+leaf fn 4 "vs.core/rt-count-raw"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 ""
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "nth"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 ","
+leaf meta 0 "vs.analyzer/caps-frame-csv"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01caps-frame-csv"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01family"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/caps-key
 type 1 [:fn [[[:or :nil :string]] [:or :nil :string]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/caps-frame-csv" ["family"] [1 :let "k" [2 :if [3 :any "no-axiom nil?"] [4 :const nil] [5 :call "vs.analyzer/caps-key" [6 :var "family"]]] [7 :let "rows" [8 :any "op var"] [9 :let "n" [10 :any "no-axiom count"] [11 :loop [["i" [12 :const 0]] ["s" [13 :const :other]]] [14 :if [15 :any "no-axiom <"] [16 :let "r" [17 :any "dom nth"] [18 :if [19 :any "no-axiom nil?"] [20 :recur [21 :any "no-axiom +"] [22 :if [23 :any "no-axiom ="] [24 :any "dom nth"] [25 :any "no-axiom str"]]] [26 :if [27 :any "no-axiom ="] [28 :any "dom nth"] [29 :recur [30 :any "no-axiom +"] [31 :var "s"]]]]] [32 :if [33 :any "no-axiom ="] [34 :const nil] [35 :var "s"]]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

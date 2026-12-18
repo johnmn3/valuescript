@@ -2,17 +2,31 @@ vs-record 1
 name vs.analyzer/ty-meta-unboxed?
 source src/vs/analyzer.vs
 span sha256:e4c1e7be15a2e974bbdc343b0590e74115a79c9c3fb75b7b9549a3e5bc888b58 582
-module fn fn.wasm sha256:074d86962ca915a630d7ada02fa1d8e0e196eff79a314faf200f22856ac861b5 1965 kind=1
+module fn fn.wasm sha256:6de8c264d7a8d9a4a255930b60ee4ca3b3c38842636944d66f5af7ed1f215a1a 2510 kind=1
+module meta meta.wasm sha256:cf38e4f5a3b296555801b80c160d20eca4406a90850140f7e39dcf78656adf5e 671 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
-leaf fn 1 "form-count"
-leaf fn 2 "js-nth"
-leaf fn 3 "name"
-leaf fn 4 "unboxed"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.analyzer/ty-meta-unboxed?"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "form-count"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "name"
+leaf fn 6 "unboxed"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "vs.analyzer/ty-meta-unboxed?"
+leaf meta 0 "vs.analyzer/ty-meta-unboxed?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-meta-unboxed?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mf"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-meta-unboxed?" ["mf"] [1 :if [2 :any "no-axiom nil?"] [3 :const :false] [4 :if [5 :any "no-axiom form-map?"] [6 :loop [["i" [7 :const 0]]] [8 :if [9 :any "no-axiom <"] [10 :let "k" [11 :any "no-axiom form-nth"] [12 :if [13 :if [14 :any "no-axiom reader-keyword?"] [15 :any "no-axiom ="] [16 :const :false]] [17 :let "v" [18 :any "no-axiom form-nth"] [19 :if [20 :any "no-axiom nil?"] [21 :recur [22 :any "no-axiom +"]] [23 :if [24 :any "no-axiom ="] [25 :recur [26 :any "no-axiom +"]] [27 :const :true]]]] [28 :recur [29 :any "no-axiom +"]]]] [30 :const :false]]] [31 :if [32 :any "no-axiom form-list?"] [33 :loop [["i'1" [34 :const 0]]] [35 :if [36 :any "no-axiom <"] [37 :if [38 :call "vs.analyzer/ty-meta-unboxed?" [39 :any "no-axiom form-nth"]] [40 :const :true] [41 :recur [42 :any "no-axiom +"]]] [43 :const :false]]] [44 :const :false]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

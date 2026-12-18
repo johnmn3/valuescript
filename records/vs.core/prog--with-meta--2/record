@@ -1,9 +1,10 @@
 vs-record 1
 name vs.core/prog--with-meta--2
 source src/vs/core.vs
-span sha256:7881bbf7ed0d784f06598373f18d055f8b6a15ab8d371456883f8d3da48ed290 1949
+span sha256:df6f90ce2a6fef976b0ee32d219d4fa1e4a91b6cbcd20d90d59a1247005cfb78 2109
 module fn fn.wasm sha256:0cb2f3662e715e12bfd3552efb36ff9f8d0dd5f6d296465e00ba79776d317422 5410 kind=1
 module clo-fbb94212e0b4d4c0 clo-fbb94212e0b4d4c0.wasm sha256:ddf51f5417b267635f14c1cb516ef7a7aa3a7e10f64c4d49baccefb07e2039c3 313 kind=1 cid=clo-fbb94212e0b4d4c0 capc=1 argc=0
+module meta meta.wasm sha256:6f43c69e842b5bd1a38234391c94765755ef5534da8b6118cbf968a9d774f262 678 kind=0
 leaf fn 0 "clojure.lang.IObj"
 leaf fn 1 "withMeta"
 leaf fn 2 "vs.core/prog-h-iface-method"
@@ -54,6 +55,21 @@ leaf fn 46 "vs.core/prog--with-meta--2"
 leaf fn 47 "vs.core/rt-rec-struct?"
 leaf fn 48 "vs.core/prog-h-rec-mat"
 leaf fn 49 "vs.core/rt-call2"
+leaf meta 0 "vs.core/prog--with-meta--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--with-meta--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01m"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-meta-cce
 inline vs.core/prog-h-meta-list
 inline vs.core/prog-h-meta-same?
@@ -61,8 +77,5 @@ inline vs.core/prog-h-meta-side
 inline vs.core/prog-h-pred-seq?
 inline vs.core/prog-h-pred-vec?
 type 1 [:fn [[[:any :call-any] [:any :call-any]] [:any [:no-summary "vs.core/rt-root-with-meta"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--with-meta--2" ["x" "m"] [1 :let "jm--" [2 :any "no-axiom vs.core/prog-h-iface-method"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :if [6 :any "no-axiom vs.core/rt-kroot?"] [7 :if [8 :if [9 :any "no-axiom vs.core/rt-transient?"] [10 :const :true] [11 :any "no-axiom vs.core/rt-map-entry?"]] [12 :any "no-axiom vs.core/prog-h-meta-cce"] [13 :any "no-axiom vs.core/rt-root-with-meta"]] [14 :if [15 :any "no-axiom vs.core/rt-sym?"] [16 :if [17 :any "no-axiom vs.core/prog-h-meta-same?"] [18 :var "x"] [19 :any "no-axiom vs.core/prog-h-meta-side"]] [20 :if [21 :any "no-axiom vs.core/rt-fn?"] [22 :if [23 :any "no-axiom vs.core/rt-mfn?"] [24 :any "no-axiom vs.core/prog-h-meta-cce"] [25 :if [26 :any "no-axiom vs.core/prog-h-meta-same?"] [27 :var "x"] [28 :any "no-axiom vs.core/prog-h-meta-side"]]] [29 :if [30 :any "no-axiom vs.core/prog-h-pred-seq?"] [31 :if [32 :any "no-axiom vs.core/prog-h-meta-same?"] [33 :var "x"] [34 :if [35 :any "no-axiom vs.core/rt-lazy?"] [36 :let "q" [37 :any "no-axiom vs.core/prog--seq"] [38 :let "l" [39 :any "no-axiom vs.core/lazy-seq*"] [40 :let "_" [41 :any "no-axiom vs.core/prog--seq"] [42 :any "no-axiom vs.core/prog-h-meta-side"]]]] [43 :let "l'1" [44 :any "no-axiom vs.core/prog-h-meta-list"] [45 :if [46 :any "no-axiom vs.core/rt-nil?"] [47 :any "no-axiom vs.core/prog-h-meta-side"] [48 :any "no-axiom vs.core/rt-root-with-meta"]]]]] [49 :if [50 :any "no-axiom vs.core/prog-h-pred-vec?"] [51 :any "no-axiom vs.core/rt-root-with-meta"] [52 :if [53 :any "no-axiom vs.core/flat-map?"] [54 :call "vs.core/prog--with-meta--2" [55 :any "no-axiom vs.core/flat-map->map"] [56 :var "m"]] [57 :if [58 :any "no-axiom vs.core/rt-rec-struct?"] [59 :call "vs.core/prog--with-meta--2" [60 :any "no-axiom vs.core/prog-h-rec-mat"] [61 :var "m"]] [62 :any "no-axiom vs.core/prog-h-meta-cce"]]]]]]]] [63 :any "no-axiom vs.core/rt-call2"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

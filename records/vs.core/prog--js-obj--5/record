@@ -3,14 +3,30 @@ name vs.core/prog--js-obj--5
 source src/vs/core.vs
 span sha256:366358e48ea62f487eec931d2c3a620236f476541d322c0c7c7aab0637a20e9b 58
 module fn fn.wasm sha256:64e9d7ccd12242327ab511102519e4cb5c2e245918ca55cee3bfb7cfe0b2b3e2 450 kind=1
+module meta meta.wasm sha256:c102ae642a092f9f79bd3b4c24ab6f620471419b7dd89dc11efd6cf9ae5091eb 708 kind=0
 leaf fn 0 "java.lang.IllegalArgumentException"
 leaf fn 1 "js-obj: odd number of args"
 leaf fn 2 "vs.core/prog-h-throwable"
 leaf fn 3 "throw-error"
+leaf meta 0 "vs.core/prog--js-obj--5"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--js-obj--5"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "\x01c"
+leaf meta 12 "\x01d"
+leaf meta 13 "\x01e"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-coll-jsobj-odd
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 t4] :none]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--js-obj--5" ["a" "b" "c" "d" "e"] [1 :any "no-axiom vs.core/prog-h-coll-jsobj-odd"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

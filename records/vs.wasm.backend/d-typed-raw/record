@@ -2,46 +2,84 @@ vs-record 1
 name vs.wasm.backend/d-typed-raw
 source src/vs/wasm/backend.vs
 span sha256:f3631c3a904ab55cf223de63c6efc21b9ed3cd0d268ea6e700c8fac7511f3372 1879
-module fn fn.wasm sha256:14ada99c382c18a379f63c96b37859b187c2d49927e81d7bf105200e9454276a 3068 kind=1
+module fn fn.wasm sha256:e53236354523034d8e910e7abb9620effa981ddb9983faaabe8c68edf4297f13 6441 kind=1
+module meta meta.wasm sha256:da35957950a388816c8d4a1044f3025b48da2c26f0c6a6693d5690398724bb8b 1275 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "vs.jit-wasm/w5-typed-raw-slots"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.compiler-utils/form-nth"
 leaf fn 4 "vs.jit-wasm/w5-guard-mask"
 leaf fn 5 "vs.jit-wasm/numbox-scratch"
 leaf fn 6 "vs.jit-wasm/w5-guard-on"
-leaf fn 7 "vs.compiler-utils/acc"
-leaf fn 8 "vs.jit-wasm/w5-guard-has?"
-leaf fn 9 "\x01wasm\x00set!"
-leaf fn 10 "vs.jit-wasm/w5-guard-rank"
-leaf fn 11 "l"
-leaf fn 12 "str"
-leaf fn 13 "vs.reader-host/sym"
-leaf fn 14 "vs.compiler-utils/dsl-list3"
-leaf fn 15 "vs.compiler-utils/acc+"
-leaf fn 16 "vs.compiler-utils/acc-list"
-leaf fn 17 "long"
-leaf fn 18 "vs.jit-wasm/w5-rung-mt"
-leaf fn 19 "vs.jit-wasm/w5-guard-k"
-leaf fn 20 "vs.jit-wasm/w5-guard-remap-on"
-leaf fn 21 "vs.jit-wasm/w5-typed-raw-watch!"
-leaf fn 22 "vs.jit-wasm/w5-rung-type?"
-leaf fn 23 "vs.wasm.backend/d-emit-rung"
-leaf fn 24 "vs.compiler-utils/pair"
-leaf fn 25 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 26 "vs.compiler-utils/pair-form"
-leaf fn 27 "vs.jit-wasm/w5-typed-raw-noted?"
-leaf fn 28 "vs.jit-wasm/w5-guard-remap-off"
-leaf fn 29 "some?"
-leaf fn 30 "\x01wasm\x00do"
-leaf fn 31 "vs.compiler-utils/form-conj"
-leaf fn 32 "vs.compiler-utils/dsl-list*"
+leaf fn 7 "vs.kernel-collections/reader_accum_new"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.jit-wasm/w5-guard-has?"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "vs.jit-wasm/w5-guard-rank"
+leaf fn 12 "l"
+leaf fn 13 "str"
+leaf fn 14 "vs.reader-host/sym"
+leaf fn 15 "\x01wasm\x00set!"
+leaf fn 16 "vs.core/rt-flist3"
+leaf fn 17 "vs.kernel-collections/reader_accum_push"
+leaf fn 18 "vs.form-runtime/makeList"
+leaf fn 19 "long"
+leaf fn 20 "body"
+leaf fn 21 "vs.jit-wasm/ir-get"
+leaf fn 22 "vs.jit-wasm/w5-rung-mt"
+leaf fn 23 "params"
+leaf fn 24 "vs.jit-wasm/ir-count"
+leaf fn 25 "vs.jit-wasm/w5-guard-k"
+leaf fn 26 "vs.jit-wasm/w5-guard-remap-on"
+leaf fn 27 "vs.core/rt-drop-own"
+leaf fn 28 "vs.jit-wasm/w5-typed-raw-watch!"
+leaf fn 29 "vs.jit-wasm/w5-rung-type?"
+leaf fn 30 "vs.wasm.backend/d-emit-rung"
+leaf fn 31 "vs.core/rt-flist2"
+leaf fn 32 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 33 "vs.form-runtime/formNth"
+leaf fn 34 "vs.jit-wasm/w5-typed-raw-noted?"
+leaf fn 35 "vs.jit-wasm/w5-guard-remap-off"
+leaf fn 36 "some?"
+leaf fn 37 "vs.form-runtime/formCount"
+leaf fn 38 "vs.core/num-lt"
+leaf fn 39 "\x01wasm\x00do"
+leaf fn 40 "identity"
+leaf fn 41 "vs.core/rt-vec-lit"
+leaf meta 0 "vs.wasm.backend/d-typed-raw"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-typed-raw"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "sig's raw instance, unwrapped: [raw boxed] \xe2\x80\x94 raw the raw-long body form (tag 0 once wrapped; nil when the rung walk\x0a   noted a slot or the signature is not a long's), boxed the guarded body over a host offset (tag 1) \xe2\x80\x94 or nil for the\x0a   boxing adapter. uni-module puts the scope wrapper (d-sc-wrap) and $entry's let on each, raw first and boxed when raw\x0a   wraps to nil (no park). gp: $entry's d-guarded-parts (nil when the frame is not guarded), walked under the watch of slots"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01irfn"
+leaf meta 13 "\x01env"
+leaf meta 14 "\x01gp"
+leaf meta 15 "\x01slots"
+leaf meta 16 "\x01sig"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "list"
+leaf meta 19 "zipmap"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/acc
+inline vs.compiler-utils/acc+
+inline vs.compiler-utils/acc-list
+inline vs.compiler-utils/dsl-list*
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/form-conj
+inline vs.compiler-utils/pair-form
+inline vs.jit-wasm/ir-body
+inline vs.jit-wasm/param-count
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Join :boolean t6 t7] [:Join :boolean t7 t8] [:Join t9 :boolean t6] [:Seqable t3 [:or :nil t9]] [:Seqable t5 t10]] [:fn [[t0 t1 t2 t3 t4 t5] [:or :nil [:tuple [:any [:no-summary "vs.compiler-utils/dsl-list*"]] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-typed-raw" ["cx" "irfn" "env" "gp" "slots" "sig"] [1 :if [2 :let "or__0" [3 :any "no-axiom nil?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "or__1" [8 :any "no-axiom nil?"] [9 :if [10 :var "or__1"] [11 :var "or__1"] [12 :let "or__2" [13 :any "dom nth"] [14 :if [15 :var "or__2"] [16 :var "or__2"] [17 :any "no-axiom not"]]]]]]] [18 :const nil] [19 :let "mb" [20 :call "vs.wasm.backend/cx-mb" [21 :var "cx"]] [22 :let "mask" [23 :call "vs.jit-wasm/w5-guard-mask" [24 :var "env"]] [25 :let "nb" [26 :call "vs.jit-wasm/numbox-scratch" [27 :var "mb"]] [28 :let "genv" [29 :call "vs.jit-wasm/w5-guard-on" [30 :var "env"]] [31 :let "sets" [32 :loop [["p" [33 :const 0]] ["a" [34 :call "vs.compiler-utils/acc"]]] [35 :if [36 :any "no-axiom <"] [37 :recur [38 :any "no-axiom inc"] [39 :if [40 :call "vs.jit-wasm/w5-guard-has?" [41 :var "mask"] [42 :var "p"]] [43 :call "vs.compiler-utils/acc+" [44 :var "a"] [45 :call "vs.compiler-utils/dsl-list3" [46 :any "op quote"] [47 :call "vs.wasm.backend/lsym" [48 :any "no-axiom +"]] [49 :call "vs.wasm.backend/lsym" [50 :var "p"]]]] [51 :var "a"]]] [52 :call "vs.compiler-utils/acc-list" [53 :var "a"]]]] [54 :let "raw" [55 :if [56 :let "and__0" [57 :any "no-axiom ="] [58 :if [59 :var "and__0"] [60 :any "no-axiom ="] [61 :var "and__0"]]] [62 :let "f" [63 :let "_" [64 :call "vs.jit-wasm/w5-guard-remap-on" [65 :var "mb"] [66 :call "vs.jit-wasm/param-count" [67 :var "irfn"]] [68 :call "vs.jit-wasm/w5-guard-k" [69 :var "env"]]] [70 :let "_'1" [71 :call "vs.jit-wasm/w5-typed-raw-watch!" [72 :var "slots"]] [73 :call "vs.compiler-utils/pair-form" [74 :call "vs.wasm.backend/d-emit-as" [75 :var "cx"] [76 :call "vs.jit-wasm/ir-body" [77 :var "irfn"]] [78 :var "genv"] [79 :const 242]]]]] [80 :let "noted" [81 :call "vs.jit-wasm/w5-typed-raw-noted?"] [82 :let "_'2" [83 :call "vs.jit-wasm/w5-typed-raw-watch!" [84 :const nil]] [85 :let "_'3" [86 :call "vs.jit-wasm/w5-guard-remap-off" [87 :var "mb"]] [88 :if [89 :var "noted"] [90 :const nil] [91 :var "f"]]]]]] [92 :const nil]] [93 :any "vector-items"]]]]]]]]]
-cost none :any 3
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Conj [:or :nil t2] :long t6] [:Counted [:or :nil t2]] [:Counted t7] [:Join :boolean t8 t9] [:Join :boolean t9 t10] [:Join :nil [:tuple t4 :boolean] :nil] [:Join t11 :boolean t8] [:Seqable [:or :nil t2] t13] [:Seqable t3 [:or :nil t11]] [:Seqable t5 t7] [:Seqable t7 t12]] [:fn [[t0 [:or :nil t1] [:or :nil t2] t3 [:or :nil t4] t5] [:or :nil [:tuple [:any [:no-summary "vs.form-runtime/makeList"]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,17 +2,29 @@ vs-record 1
 name vs.analyzer/ty-nil-lit?
 source src/vs/analyzer.vs
 span sha256:66bcd9d3f5026807a9a6f7fad532d3ad1784939bf8dbddff67f1587488fd25a0 100
-module fn fn.wasm sha256:303428ccd3f9f928ef590151d9e1544e29fc2ad34d214ebe3a54ee365718289e 569 kind=1
+module fn fn.wasm sha256:79d4fcb4919b5e735962845c8a410e9e6d1df47540f4778c0616de6221c4229e 591 kind=1
+module meta meta.wasm sha256:7396daaad08fcbed178afb5ed939699db272237c6fefd72eac3de4168d4f0419 660 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "op"
 leaf fn 2 "literal"
-leaf fn 3 "values-equal"
+leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "value"
 leaf fn 5 "vs.ir/__vs-litKind"
 leaf fn 6 "null"
+leaf meta 0 "vs.analyzer/ty-nil-lit?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-nil-lit?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-nil-lit?" ["n"] [1 :if [2 :any "no-axiom ="] [3 :any "no-axiom ="] [4 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

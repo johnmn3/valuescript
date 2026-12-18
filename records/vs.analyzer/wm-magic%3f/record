@@ -2,12 +2,25 @@ vs-record 1
 name vs.analyzer/wm-magic?
 source src/vs/analyzer.vs
 span sha256:36323ff37d1b78e4174774424c8aa6a8528e8816f1381665f38c3cbb458f37f8 344
-module fn fn.wasm sha256:43d6ca9a4a65cd33101459852a12cc1d2a3ba9994ba9827d4adc889a9ccc1272 1294 kind=1
+module fn fn.wasm sha256:ac2a5e8f3d59610049765ac64f9db313d05845786dcefd50d4d2f96586ac49f9 1423 kind=1
+module meta meta.wasm sha256:4e9e5cd76bf69c75ed102c0233cea7fef8ab5a1983f6baf0993887240f75a17f 657 kind=0
 leaf fn 0 "vs.reader/cursor-peek-byte"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "vs.core/num-lt"
+leaf meta 0 "vs.analyzer/wm-magic?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wm-magic?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01rd"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/wm-magic?" ["rd"] [1 :if [2 :any "no-axiom ="] [3 :if [4 :any "no-axiom ="] [5 :if [6 :any "no-axiom ="] [7 :if [8 :any "no-axiom ="] [9 :if [10 :any "no-axiom <"] [11 :const :false] [12 :const :true]] [13 :const :false]] [14 :const :false]] [15 :const :false]] [16 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

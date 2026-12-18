@@ -2,34 +2,50 @@ vs-record 1
 name vs.jit-wasm/w5-idoor-init?
 source src/vs/jit_wasm.vs
 span sha256:f807dff01ba5b6c333aef0786de46651296ccf550ba1270e29288c91ff6463ce 309
-module fn fn.wasm sha256:264ef86623fefc21900ab5518329f579cee7555df5a71692700ddc017fe5c633 2641 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:d66397a22119349d20c437583f41e368302b296292607052b87cf393d2ce5e96 3941 kind=1
+module meta meta.wasm sha256:e6fd448e79a78cc3179229e0ff44f88cb30193a934e53a54fb5a17a27f74e8a2 696 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/ir-get"
 leaf fn 3 "vs.jit-wasm/ir-count"
-leaf fn 4 "vs.jit-wasm/uni-callee-name"
-leaf fn 5 "aget"
-leaf fn 6 "clojure.core/aget"
-leaf fn 7 "vs.core/aget"
-leaf fn 8 "vs.jit-wasm/-wcoff"
-leaf fn 9 "greater-or-equal"
-leaf fn 10 "vs.jit-wasm/local-fnidx"
-leaf fn 11 "slot"
-leaf fn 12 "vs.jit-wasm/w5-env-get"
-leaf fn 13 "vs.jit-wasm/w6-mt-host"
-leaf fn 14 "vs.jit-wasm/w5-ah-locals"
-leaf fn 15 "vs.jit-wasm/-ACCB-TK"
-leaf fn 16 "lookup-value"
-leaf fn 17 "count"
-leaf fn 18 "vs.jit-wasm/w5-raw-ix-kind"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.jit-wasm/uni-callee-name"
+leaf fn 6 "aget"
+leaf fn 7 "clojure.core/aget"
+leaf fn 8 "vs.core/aget"
+leaf fn 9 "vs.jit-wasm/-wcoff"
+leaf fn 10 "vs.core/num-ge"
+leaf fn 11 "vs.jit-wasm/local-fnidx"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "slot"
+leaf fn 14 "vs.jit-wasm/w5-env-get"
+leaf fn 15 "vs.jit-wasm/w6-mt-host"
+leaf fn 16 "vs.jit-wasm/w5-ah-locals"
+leaf fn 17 "vs.jit-wasm/-ACCB-TK"
+leaf fn 18 "lookup-value"
+leaf fn 19 "vs.core/char-count"
+leaf fn 20 "vs.jit-wasm/w5-raw-ix-kind"
+leaf meta 0 "vs.jit-wasm/w5-idoor-init?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-idoor-init?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01node"
+leaf meta 11 "\x01env"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-aget-name?
 inline vs.jit-wasm/w5-arr-local?
 type 1 [:all [t0 t1 t2 t3 t4] [[:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t4]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-idoor-init?" ["mb" "node" "env"] [1 :let "and__0" [2 :any "no-axiom ="] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom ="] [7 :if [8 :var "and__1"] [9 :let "and__2" [10 :call "vs.jit-wasm/w5-aget-name?" [11 :call "vs.jit-wasm/uni-callee-name" [12 :var "node"]]] [13 :if [14 :var "and__2"] [15 :let "and__3" [16 :any "no-axiom >="] [17 :if [18 :var "and__3"] [19 :let "and__4" [20 :call "vs.jit-wasm/w5-arr-local?" [21 :var "mb"] [22 :call "vs.jit-wasm/call-arg" [23 :var "node"] [24 :const 0]] [25 :var "env"]] [26 :if [27 :var "and__4"] [28 :let "and__5" [29 :any "no-axiom ="] [30 :if [31 :var "and__5"] [32 :any "no-axiom ="] [33 :var "and__5"]]] [34 :var "and__4"]]] [35 :var "and__3"]]] [36 :var "and__2"]]] [37 :var "and__1"]]] [38 :var "and__0"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

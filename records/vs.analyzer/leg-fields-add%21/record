@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/leg-fields-add!
 source src/vs/analyzer.vs
-span sha256:8864da40a90b8a55e9f9c5790973bb1a9b7225227363b39ecac582652c8a1560 557
-module fn fn.wasm sha256:4a7b80f00a81eec00e5fd631af1b4e6bea5d0be2becb6a54243541e195190da2 1341 kind=1
+span sha256:112b72e38ef9ed1d20c5cb1a5e5d90d830c1df2ed9ceadf4edfd3d8ba8346dd5 605
+module fn fn.wasm sha256:0f1cc5d49f7db8378e12c888157dea2a97b1ae1715fa82634ab17c813a8bc162 1673 kind=1
+module meta meta.wasm sha256:c8d155b99c0036b9c8660635cccc943bbe4d4e7621454cf00b416311803b1c52 718 kind=0
 leaf fn 0 "vs.macros/-leg-layout"
 leaf fn 1 "js-nth"
 leaf fn 2 "form-count"
@@ -11,13 +12,29 @@ leaf fn 4 "lookup-value"
 leaf fn 5 "deref"
 leaf fn 6 "vs.analyzer/reader-accum-new"
 leaf fn 7 "vs.analyzer/mx-acc-from"
-leaf fn 8 "vs.analyzer/accumulator-4"
-leaf fn 9 "vs.analyzer/make-list"
-leaf fn 10 "vs.analyzer/reader-accum-push"
-leaf fn 11 "reset!"
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/leg-fields-add!" ["nsn" "qname" "names" "hints"] [1 :let "lay" [2 :call "vs.macros/-leg-layout" [3 :var "qname"] [4 :var "names"] [5 :var "hints"]] [6 :let "lid" [7 :any "no-axiom form-nth"] [8 :let "aks" [9 :any "no-axiom form-nth"] [10 :let "n" [11 :any "no-axiom form-count"] [12 :let "cur" [13 :any "dom deref"] [14 :let "a0" [15 :if [16 :any "no-axiom nil?"] [17 :call "vs.analyzer/reader-accum-new"] [18 :call "vs.analyzer/mx-acc-from" [19 :var "cur"] [20 :const 0] [21 :any "no-axiom form-count"]]] [22 :let "_" [23 :any "dom reset!"] [24 :const nil]]]]]]]]]
-cost none :callee 2
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "vs.analyzer/accumulator-4"
+leaf fn 11 "vs.analyzer/make-list"
+leaf fn 12 "vs.analyzer/reader-accum-push"
+leaf fn 13 "reset!"
+leaf meta 0 "vs.analyzer/leg-fields-add!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01leg-fields-add!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nsn"
+leaf meta 10 "\x01qname"
+leaf meta 11 "\x01names"
+leaf meta 12 "\x01hints"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2 t3] [[:Join t1 :string :string]] [:fn [[t0 t1 t2 t3] :nil]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

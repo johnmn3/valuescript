@@ -2,22 +2,39 @@ vs-record 1
 name vs.macros/-f1-expansions
 source src/vs/macros.vs
 span sha256:3c36aa8b155324d5be4fa338ce2b9af8cfb9268264ac33712ecbb7dac696417c 1658
-module fn fn.wasm sha256:ec8edfe696065109f683a873a7cec4f4bc8c8303c57e2520b9735ab60b208091 2674 kind=1
+module fn fn.wasm sha256:8b2b59a2b55e3a3200f884a9bfba8af8dada36f04bc86d203e5e88e20126efa0 9566 kind=1
+module meta meta.wasm sha256:fc5c2b557482822bc582241d53bc937a1075b437e37c529483f8c2fe31be853b 739 kind=0
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
-leaf fn 1 "vs.macros/-fnth"
-leaf fn 2 "vs.macros/-f1-defn-tail"
-leaf fn 3 "vs.kernel-collections/reader_accum_push"
-leaf fn 4 "vs.form-runtime/isVector"
-leaf fn 5 "vs.form-runtime/isList"
-leaf fn 6 "vs.form-runtime/formCount"
-leaf fn 7 "vs.form-runtime/makeVector"
-leaf fn 8 "vs.macros/-f1-covered?"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "vs.macros/-f1-defn-tail"
+leaf fn 4 "vs.kernel-collections/reader_accum_push"
+leaf fn 5 "vs.form-runtime/isVector"
+leaf fn 6 "vs.form-runtime/isList"
+leaf fn 7 "vs.form-runtime/formCount"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.form-runtime/makeVector"
+leaf fn 10 "vs.macros/-f1-covered?"
+leaf meta 0 "vs.macros/-f1-expansions"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-f1-expansions"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bodies"
+leaf meta 10 "\x01nf"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-make-vector
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-f1-expansions" ["bodies" "nf"] [1 :let "chain" [2 :call "vs.macros/-make-vector" [3 :loop [["j" [4 :const 0]] ["acc" [5 :call "vs.macros/-acc0"]]] [6 :if [7 :any "no-axiom <"] [8 :let "b" [9 :call "vs.macros/-fnth" [10 :var "bodies"] [11 :any "no-axiom +"]] [12 :recur [13 :any "no-axiom +"] [14 :if [15 :let "and__0" [16 :var "b"] [17 :if [18 :var "and__0"] [19 :call "vs.macros/-f1-defn-tail" [20 :var "b"]] [21 :var "and__0"]]] [22 :call "vs.macros/-acc-push" [23 :var "acc"] [24 :any "no-axiom reader-symbol-name"]] [25 :var "acc"]]]] [26 :var "acc"]]]] [27 :call "vs.macros/-make-vector" [28 :loop [["j'1" [29 :const 0]] ["acc'1" [30 :call "vs.macros/-acc-push" [31 :call "vs.macros/-acc0"] [32 :const :false]]]] [33 :if [34 :any "no-axiom <"] [35 :let "b'1" [36 :call "vs.macros/-fnth" [37 :var "bodies"] [38 :any "no-axiom +"]] [39 :let "tail" [40 :if [41 :var "b'1"] [42 :call "vs.macros/-f1-defn-tail" [43 :var "b'1"]] [44 :const nil]] [45 :recur [46 :any "no-axiom +"] [47 :call "vs.macros/-acc-push" [48 :var "acc'1"] [49 :if [50 :let "and__0'1" [51 :var "tail"] [52 :if [53 :var "and__0'1"] [54 :let "body" [55 :call "vs.macros/-fnth" [56 :var "tail"] [57 :const 1]] [58 :let "nm" [59 :any "no-axiom reader-symbol-name"] [60 :let "n" [61 :call "vs.form-runtime/formCount" [62 :var "body"]] [63 :loop [["i" [64 :const 0]]] [65 :if [66 :any "no-axiom <"] [67 :if [68 :call "vs.macros/-f1-covered?" [69 :call "vs.macros/-fnth" [70 :var "body"] [71 :var "i"]] [72 :var "nm"] [73 :var "chain"]] [74 :recur [75 :any "no-axiom +"]] [76 :const :false]] [77 :const :true]]]]]] [78 :var "and__0'1"]]] [79 :var "tail"] [80 :const :false]]]]]] [81 :var "acc'1"]]]]]]
-cost none :callee 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

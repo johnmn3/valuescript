@@ -2,8 +2,9 @@ vs-record 1
 name vs.core/prog-h-par-stat!
 source src/vs/core.vs
 span sha256:85f1a70c003140e4414af219e5a85afdc10cadf8039391a07c77b2e1db9f313c 128
-module fn fn.wasm sha256:d317199e626e86102dc7cad5bc5a17963ba6e6510e205b9ac2eb02e9d6100033 755 kind=1
-module clo-20f0692088c3e679 clo-20f0692088c3e679.wasm sha256:8312a2b99ddd93bc2e8c9a5c90712ea72c6d1b8058a41c41009d23d295ae9a51 470 kind=1 cid=clo-20f0692088c3e679 capc=1 argc=1
+module fn fn.wasm sha256:321aca341d02eac417f4cb4496ce3a648bd6b9813461a93173b12f1963f5bbb9 730 kind=1
+module clo-dbef1966e7c00c6b clo-dbef1966e7c00c6b.wasm sha256:9d8c59599365ffa9d13fdc64da5cfc1151e14595ca3ce0887adab93baf1fe074 434 kind=1 cid=clo-dbef1966e7c00c6b capc=1 argc=1
+module meta meta.wasm sha256:45b493013e6d1d70c747e4bd7b2f6e36bf86d0a28d7d079173d6052632dcd532 662 kind=0
 leaf fn 0 " vs-par-stats"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -11,15 +12,26 @@ leaf fn 3 "vs.core/rt-vec0"
 leaf fn 4 "vs.core/rt-vconj-lin"
 leaf fn 5 "vs.core/rt-atom-new"
 leaf fn 6 "vs.core/rt-var-put-absent!"
-leaf fn 7 "clo-20f0692088c3e679"
+leaf fn 7 "clo-dbef1966e7c00c6b"
 leaf fn 8 "vs.core/prog-h-place-swap!"
-leaf clo-20f0692088c3e679 0 "vs.core/prog--nth--2"
-leaf clo-20f0692088c3e679 1 "vs.core/prog--assoc--3"
+leaf clo-dbef1966e7c00c6b 0 "vs.core/prog--nth--2"
+leaf clo-dbef1966e7c00c6b 1 "vs.core/num-add"
+leaf clo-dbef1966e7c00c6b 2 "vs.core/prog--assoc--3"
+leaf meta 0 "vs.core/prog-h-par-stat!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-par-stat!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01i"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-par-place
 type 1 [:fn [[:long] :long]]
-typed 0 any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-par-stat!" ["i"] [1 :let "_" [2 :any "no-axiom vs.core/prog-h-place-swap!"] [3 :const 0]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

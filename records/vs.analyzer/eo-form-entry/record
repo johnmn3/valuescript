@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/eo-form-entry
 source src/vs/analyzer.vs
 span sha256:c63b0d1b9ddadae18cf8aad1be82cd247a2664e3fbe76d24e8f095052a36e18f 887
-module fn fn.wasm sha256:3bb1ba5f9e8a8a16f57c6e49f5e5568ceeeb58ce018bc4fcb40abf856b250bb1 2983 kind=1
+module fn fn.wasm sha256:bf979aa4852ce3fd6b7fc330592611a42b66cc498a8bac0bd43570f5edf229dd 3564 kind=1
+module meta meta.wasm sha256:0a217cb69046247de083488e4192953189b1d63e0441bc56e0d290eb5ae7d45d 710 kind=0
 leaf fn 0 "vs.analyzer/eo-frame-reset!"
 leaf fn 1 "vs.core/rt-drop-own"
 leaf fn 2 "vs.analyzer/eo-fuel"
@@ -13,35 +14,53 @@ leaf fn 6 "vs.analyzer-scope/nsc-new"
 leaf fn 7 "vs.analyzer/eo-self"
 leaf fn 8 "vs.analyzer/eo-free"
 leaf fn 9 "form-count"
-leaf fn 10 "js-nth"
-leaf fn 11 "fn"
-leaf fn 12 "vs.analyzer/eo-core?"
-leaf fn 13 "fn*"
-leaf fn 14 "vs.analyzer/eo-lab"
-leaf fn 15 "deref"
-leaf fn 16 "vs.analyzer/eo-inline-fn"
-leaf fn 17 "vs.analyzer/eo-walk"
-leaf fn 18 "vs.analyzer/eo-fate!"
-leaf fn 19 "vs.analyzer/eo-settle!"
-leaf fn 20 "identity"
-leaf fn 21 "conj"
-leaf fn 22 "vs.core/rt-supersede"
-leaf fn 23 "shared"
-leaf fn 24 "vs.analyzer/eo-cells"
-leaf fn 25 "count"
-leaf fn 26 "nth"
-leaf fn 27 "r:"
-leaf fn 28 "values-equal"
-leaf fn 29 "vs.analyzer/eo-lat"
-leaf fn 30 "vs.analyzer/eo-result-text"
-leaf fn 31 "vs.analyzer/eo-capv"
+leaf fn 10 "vs.core/num-gt"
+leaf fn 11 "js-nth"
+leaf fn 12 "fn"
+leaf fn 13 "vs.analyzer/eo-core?"
+leaf fn 14 "fn*"
+leaf fn 15 "vs.analyzer/eo-lab"
+leaf fn 16 "deref"
+leaf fn 17 "vs.core/num-bnot"
+leaf fn 18 "vs.core/rt-lng-bits"
+leaf fn 19 "vs.analyzer/eo-inline-fn"
+leaf fn 20 "vs.analyzer/eo-walk"
+leaf fn 21 "vs.analyzer/eo-fate!"
+leaf fn 22 "vs.analyzer/eo-settle!"
+leaf fn 23 "vs.core/num-lt"
+leaf fn 24 "identity"
+leaf fn 25 "conj"
+leaf fn 26 "vs.core/rt-supersede"
+leaf fn 27 "shared"
+leaf fn 28 "vs.analyzer/eo-cells"
+leaf fn 29 "vs.core/rt-count-raw"
+leaf fn 30 "vs.core/char-count"
+leaf fn 31 "nth"
+leaf fn 32 "r:"
+leaf fn 33 "vs.analyzer/eo-lat"
+leaf fn 34 "vs.analyzer/eo-result-text"
+leaf fn 35 "vs.analyzer/eo-capv"
+leaf meta 0 "vs.analyzer/eo-form-entry"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-form-entry"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01ns"
+leaf meta 11 "\x01env"
+leaf meta 12 "\x01free?"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-fn-lit?
 inline vs.analyzer/eo-has?
 inline vs.analyzer/eo-label!
 inline vs.analyzer/eo-top-entry
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:any :ambiguous] :boolean] [:tuple :nil :long :boolean :long [:vec :none] :long [:vec :long] :string [:or :nil [:tuple]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-form-entry" ["form" "ns" "env" "free?"] [1 :let "_" [2 :any "no-axiom vs.core/rt-drop-own"] [3 :let "_'1" [4 :any "dom reset!"] [5 :let "_'2" [6 :any "dom reset!"] [7 :let "_'3" [8 :any "dom reset!"] [9 :let "_'4" [10 :any "dom reset!"] [11 :let "res" [12 :if [13 :call "vs.analyzer/eo-fn-lit?" [14 :var "form"] [15 :var "env"]] [16 :let "_'5" [17 :any "no-axiom vs.core/rt-drop-own"] [18 :call "vs.analyzer/eo-inline-fn" [19 :var "form"] [20 :const nil] [21 :const nil] [22 :var "env"]]] [23 :call "vs.analyzer/eo-walk" [24 :var "form"] [25 :var "env"]]] [26 :let "_'6" [27 :call "vs.analyzer/eo-fate!" [28 :var "res"] [29 :const 1]] [30 :let "_'7" [31 :call "vs.analyzer/eo-settle!"] [32 :let "_'8" [33 :any "dom reset!"] [34 :if [35 :any "no-axiom <"] [36 :call "vs.analyzer/eo-top-entry" [37 :const nil] [38 :const 0] [39 :const :false]] [40 :let "lab" [41 :any "dom deref"] [42 :let "cs" [43 :any "dom deref"] [44 :let "cells" [45 :loop [["k" [46 :const 0]] ["out" [47 :op "vector" []]]] [48 :if [49 :any "no-axiom <"] [50 :let "c" [51 :any "dom nth"] [52 :recur [53 :any "no-axiom +"] [54 :if [55 :if [56 :any "no-axiom string-starts-with?"] [57 :call "vs.analyzer/eo-has?" [58 :var "lab"] [59 :const 128]] [60 :call "vs.analyzer/eo-has?" [61 :var "lab"] [62 :const 256]]] [63 :var "out"] [64 :op "conj" ["any" "any"] [65 :var "out"] [66 :var "c"]]]]] [67 :var "out"]]] [68 :any "vector-items"]]]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

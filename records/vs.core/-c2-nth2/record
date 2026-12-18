@@ -1,29 +1,42 @@
 vs-record 1
 name vs.core/-c2-nth2
 source src/vs/core.vs
-span sha256:ca80cd21dfbaf608773db9de0fe6cc61e32e7c95d958feb42542c93bec31122b 476
-module fn fn.wasm sha256:4d13d3b659755d03dbcad212e800440a4354de9fc6e13e145d8aa0f847b981ff 2379 kind=1
+span sha256:29f55e21a5085c0e305cc3fb4771388e83dc942c7b1f6f4433d9bdf9247f9d1d 500
+module fn fn.wasm sha256:b22eede3b37f87b8d4c1459b3cd5cf1acbcda9bdff012b120c9eb465d5f3dfaf 2404 kind=1
+module meta meta.wasm sha256:60aa231e2d2dbe6378616e00f493f52e25a981fa4950cf8a4ed856eb1ba16b0f 663 kind=0
 leaf fn 0 "vs.core/line-view?"
 leaf fn 1 "vs.core/rt-num?"
 leaf fn 2 "vs.core/line-view-nth"
 leaf fn 3 "vs.core/coll-nth-total"
 leaf fn 4 "vs.core/prog-h-tuple?"
 leaf fn 5 "vs.core/rt-trunc"
-leaf fn 6 "greater-or-equal"
+leaf fn 6 "vs.core/num-ge"
 leaf fn 7 "vs.core/rt-seqn"
-leaf fn 8 "less-than"
+leaf fn 8 "vs.core/num-lt"
 leaf fn 9 "vs.core/rt-seqat"
 leaf fn 10 "vs.core/coll-nth-oob"
-leaf fn 11 "values-equal"
+leaf fn 11 "vs.core/num-equals"
 leaf fn 12 "vs.core/vector-nth2"
 leaf fn 13 "js-array?"
 leaf fn 14 "vs.core/lazy-nth"
+leaf meta 0 "vs.core/-c2-nth2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-c2-nth2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "\x01idx"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-cell?
 inline vs.core/lazy-seq?
 inline vs.core/tuple-nth
 type 1 [:fn [[[:any :recursive-type] [:or :long :nil]] [:any [:interop "charAt"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/-c2-nth2" ["coll" "idx"] [1 :if [2 :any "no-axiom vs.core/line-view?"] [3 :if [4 :any "no-axiom vs.core/rt-num?"] [5 :any "no-axiom vs.core/line-view-nth"] [6 :any "no-axiom vs.core/coll-nth-total"]] [7 :if [8 :any "no-axiom vs.core/prog-h-tuple?"] [9 :if [10 :any "no-axiom vs.core/rt-num?"] [11 :any "no-axiom vs.core/tuple-nth"] [12 :any "no-axiom vs.core/coll-nth-total"]] [13 :if [14 :any "no-axiom ="] [15 :any "no-axiom vs.core/vector-nth2"] [16 :if [17 :any "no-axiom js-array?"] [18 :any "no-axiom vs.core/coll-nth-total"] [19 :if [20 :let "or__0" [21 :any "no-axiom vs.core/lazy-seq?"] [22 :if [23 :var "or__0"] [24 :var "or__0"] [25 :any "no-axiom vs.core/lazy-cell?"]]] [26 :any "no-axiom vs.core/lazy-nth"] [27 :any "no-axiom vs.core/coll-nth-total"]]]]]]]
-cost none :any 2
 layout value collection
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

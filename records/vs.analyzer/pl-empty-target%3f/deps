@@ -1,0 +1,16 @@
+clojure.core/merge
+form-count
+form-map?
+form-vector?
+list
+nil?
+vs.analyzer/form-set?
+vs.analyzer/pl-on?
+vs.analyzer/reader-form-meta-form
+vs.core/num-equals
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/or-core

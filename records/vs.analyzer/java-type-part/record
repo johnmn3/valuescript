@@ -1,25 +1,43 @@
 vs-record 1
 name vs.analyzer/java-type-part
 source src/vs/analyzer.vs
-span sha256:dde23dcfb2a93784d58b99e011230e025dc8a2059b0e66ce5d8420a7128fd42f 1064
-module fn fn.wasm sha256:d6fa92950014bb63b3c3bbf90cecc0dbea1fa4013460a8ef95b36e3eafb0d4d0 4042 kind=1
+span sha256:32d60ad7d6f03005962ab0503d46565cdd6d510051987273b8d8015a9d38ee27 1136
+module fn fn.wasm sha256:6ada3e6eb15778a64b4980c1fe4abb9819f8957f17f2caf96444c79b7d42c7e5 11575 kind=1
+module meta meta.wasm sha256:68580d2cd833e12daeba112c7e8dd023f34207a74d6c80b6c74e03c26078863b 713 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "less-than"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/reader-accum-new"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.analyzer/make-vector"
-leaf fn 6 "vs.analyzer-scope/nsc-name"
-leaf fn 7 "vs."
-leaf fn 8 "vs.analyzer/cljs-lowering?"
-leaf fn 9 "vs.analyzer-scope/nsc-resolve"
-leaf fn 10 "vs.analyzer-scope/class-name-for"
-leaf fn 11 "vs.analyzer/reader-accum-push"
-leaf fn 12 "java.lang.Object"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/reader-accum-new"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "vs.analyzer/make-vector"
+leaf fn 7 "vs.analyzer-scope/nsc-name"
+leaf fn 8 "vs."
+leaf fn 9 "vs.analyzer/cljs-lowering?"
+leaf fn 10 "vs.analyzer-scope/nsc-resolve"
+leaf fn 11 "vs.analyzer-scope/class-name-for"
+leaf fn 12 "vs.analyzer/reader-accum-push"
+leaf fn 13 "java.lang.Object"
+leaf fn 14 "vs.core/num-equals"
+leaf fn 15 "vs.core/num-add"
+leaf meta 0 "vs.analyzer/java-type-part"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01java-type-part"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01start"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01what"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/java-block-class
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :add t4 :long t5] [:Arith :add t6 :long t7] [:Join t1 t5 t4] [:Join t4 t7 t8] [:Join t8 t7 t9] [:Join t9 t7 t6]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/java-type-part" ["form" "start" "ns" "what"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "i0" [4 :loop [["i" [5 :var "start"]]] [6 :if [7 :let "and__0" [8 :any "no-axiom <"] [9 :if [10 :var "and__0"] [11 :any "no-axiom reader-keyword?"] [12 :var "and__0"]]] [13 :recur [14 :any "no-axiom +"]] [15 :var "i"]]] [16 :loop [["i'1" [17 :var "i0"]] ["java" [18 :const nil]] ["acc" [19 :call "vs.analyzer/reader-accum-new"]] ["any" [20 :const :false]]] [21 :if [22 :any "no-axiom >="] [23 :if [24 :any "no-axiom ="] [25 :var "any"] [26 :call "vs.analyzer/make-vector" [27 :var "acc"]]] [28 :let "x" [29 :any "no-axiom form-nth"] [30 :if [31 :any "no-axiom reader-symbol?"] [32 :let "c" [33 :call "vs.analyzer/java-block-class" [34 :var "x"] [35 :var "ns"]] [36 :recur [37 :any "no-axiom +"] [38 :var "c"] [39 :if [40 :any "no-axiom ="] [41 :if [42 :var "c"] [43 :var "acc"] [44 :call "vs.analyzer/reader-accum-push" [45 :var "acc"] [46 :var "x"]]] [47 :if [48 :any "no-axiom ="] [49 :if [50 :let "and__0'1" [51 :var "c"] [52 :if [53 :var "and__0'1"] [54 :any "no-axiom not"] [55 :var "and__0'1"]]] [56 :call "vs.analyzer/reader-accum-push" [57 :var "acc"] [58 :var "c"]] [59 :var "acc"]] [60 :var "acc"]]] [61 :let "or__0" [62 :var "any"] [63 :if [64 :var "or__0"] [65 :var "or__0"] [66 :any "no-axiom not"]]]]] [67 :if [68 :any "no-axiom form-list?"] [69 :recur [70 :any "no-axiom +"] [71 :var "java"] [72 :if [73 :any "no-axiom ="] [74 :if [75 :var "java"] [76 :var "acc"] [77 :call "vs.analyzer/reader-accum-push" [78 :var "acc"] [79 :var "x"]]] [80 :if [81 :any "no-axiom ="] [82 :call "vs.analyzer/reader-accum-push" [83 :var "acc"] [84 :var "x"]] [85 :var "acc"]]] [86 :var "any"]] [87 :recur [88 :any "no-axiom +"] [89 :var "java"] [90 :var "acc"] [91 :var "any"]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

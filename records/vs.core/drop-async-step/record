@@ -1,31 +1,45 @@
 vs-record 1
 name vs.core/drop-async-step
 source src/vs/core.vs
-span sha256:970df462f4477fd0fac45cc4bbcfbb8563339417d5eed39f5a26b7a7c75deca5 404
-module fn fn.wasm sha256:504ec73fcef5b44bc4188abb1a74b36ad384726e061f05569f9094d073611e10 472 kind=1
-module clo-a3ce3c0b1576e514 clo-a3ce3c0b1576e514.wasm sha256:5d864bdaf1b98a42c9bdabf6c63b64e079699d327b31d81925ac1d48028ccb92 1976 kind=1 cid=clo-a3ce3c0b1576e514 capc=1 argc=1
+span sha256:1120ada09cefeaecdaaf2e699023ca986ca3f02d621c5f1930c5885fa996a249 420
+module fn fn.wasm sha256:934e637de09763f477c0228a103a5e67b0b6be8aa348c06cfe29c0f7f7eaba6b 472 kind=1
+module clo-719d61af01d45233 clo-719d61af01d45233.wasm sha256:0ec5766994482362ffbe6760606466490eb2efa0a889c57c621ba3109272fa58 1987 kind=1 cid=clo-719d61af01d45233 capc=1 argc=1
+module meta meta.wasm sha256:d4c0178a52dd89a2e429678144a5943efe706f62eaf2a2f7eb8825e813202dc5 661 kind=0
 leaf fn 0 "vs.core/async-iter-next"
-leaf fn 1 "clo-a3ce3c0b1576e514"
+leaf fn 1 "clo-719d61af01d45233"
 leaf fn 2 "vs.core/prog-h-vfuture-then"
-leaf clo-a3ce3c0b1576e514 0 "\x02:done"
-leaf clo-a3ce3c0b1576e514 1 "vs.core/rt-nil"
-leaf clo-a3ce3c0b1576e514 2 "vs.core/-c2-get3"
-leaf clo-a3ce3c0b1576e514 3 "vs.core/rt-ident?"
-leaf clo-a3ce3c0b1576e514 4 "\x02:d"
-leaf clo-a3ce3c0b1576e514 5 "vs.core/async-st-put!"
-leaf clo-a3ce3c0b1576e514 6 "vs.core/rt-map0"
-leaf clo-a3ce3c0b1576e514 7 "vs.core/rt-passoc"
-leaf clo-a3ce3c0b1576e514 8 "\x02:value"
-leaf clo-a3ce3c0b1576e514 9 "\x02:i"
-leaf clo-a3ce3c0b1576e514 10 "vs.core/async-st-get"
-leaf clo-a3ce3c0b1576e514 11 "\x02:n"
-leaf clo-a3ce3c0b1576e514 12 "vs.core/drop-async-step"
-leaf clo-a3ce3c0b1576e514 13 "vs.core/async-iter-yield"
+leaf clo-719d61af01d45233 0 "\x02:done"
+leaf clo-719d61af01d45233 1 "vs.core/rt-nil"
+leaf clo-719d61af01d45233 2 "vs.core/-c2-get3"
+leaf clo-719d61af01d45233 3 "vs.core/rt-ident?"
+leaf clo-719d61af01d45233 4 "\x02:d"
+leaf clo-719d61af01d45233 5 "vs.core/async-st-put!"
+leaf clo-719d61af01d45233 6 "vs.core/rt-map0"
+leaf clo-719d61af01d45233 7 "vs.core/rt-passoc"
+leaf clo-719d61af01d45233 8 "\x02:value"
+leaf clo-719d61af01d45233 9 "\x02:i"
+leaf clo-719d61af01d45233 10 "vs.core/async-st-get"
+leaf clo-719d61af01d45233 11 "vs.core/num-add"
+leaf clo-719d61af01d45233 12 "\x02:n"
+leaf clo-719d61af01d45233 13 "vs.core/num-lt"
+leaf clo-719d61af01d45233 14 "vs.core/drop-async-step"
+leaf clo-719d61af01d45233 15 "vs.core/async-iter-yield"
+leaf meta 0 "vs.core/drop-async-step"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01drop-async-step"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01st"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/async-iter-end
 inline vs.core/strict-equal?
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-passoc"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/drop-async-step" ["st"] [1 :any "no-axiom vs.core/prog-h-vfuture-then"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

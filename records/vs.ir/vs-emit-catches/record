@@ -2,24 +2,39 @@ vs-record 1
 name vs.ir/vs-emit-catches
 source src/vs/ir.vs
 span sha256:9f5e5b1cefb72b7922711a40d11d0aaa0e9135eff83dcbcccd32c3e33efe62f3 215
-module fn fn.wasm sha256:ad0fb180d8484425de0c8d1007bf1a2543fae67116bbcbbe24eb9f49f6e95a45 1234 kind=1
+module fn fn.wasm sha256:a1ad06fe2d6011324a3dd03e7e3c094b207548f66d1708b4a9b489246feaf928 1715 kind=1
 module clo-6f4a52eed405e83c clo-6f4a52eed405e83c.wasm sha256:c4666fe4d43719bca5b8ec81a0c538bebc4f4bce68c40b49a30641c9d277b8b7 467 kind=1 cid=clo-6f4a52eed405e83c capc=0 argc=1
 module clo-f17aabac1e9274bf clo-f17aabac1e9274bf.wasm sha256:01da575fb89fdfd85b2c45e9410ff86a3f9b20f40ec1eaa835e721e71f3123b5 352 kind=1 cid=clo-f17aabac1e9274bf capc=0 argc=1
+module meta meta.wasm sha256:cbee0d0efaff952a54a43b7dbf3758b916a25dc4ed47da798d36c7b80199c4a3 662 kind=0
 leaf fn 0 "clo-6f4a52eed405e83c"
 leaf fn 1 "vs.ir/reader-accum-new"
-leaf fn 2 "form-count"
-leaf fn 3 "js-nth"
-leaf fn 4 "vs.ir/reader-accum-push"
-leaf fn 5 "clo-f17aabac1e9274bf"
-leaf fn 6 "vs.ir/emit-catches-raw"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "form-count"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.ir/reader-accum-push"
+leaf fn 7 "js-nth"
+leaf fn 8 "clo-f17aabac1e9274bf"
+leaf fn 9 "vs.ir/emit-catches-raw"
 leaf clo-6f4a52eed405e83c 0 "vs.ir/js-number?"
 leaf clo-6f4a52eed405e83c 1 "vs.ir/__vs-anodeViewOf"
 leaf clo-f17aabac1e9274bf 0 "vs.ir/emit-catch-body"
+leaf meta 0 "vs.ir/vs-emit-catches"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.ir"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-emit-catches"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01catches"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.ir/anode-view-or-self
 inline vs.ir/map-form
-type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.reader/form-list-of"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.ir/vs-emit-catches" ["catches"] [1 :if [2 :var "catches"] [3 :let "catches'1" [4 :call "vs.ir/map-form" [5 :var "catches"] [6 :fn []]] [7 :call "vs.ir/emit-catches-raw" [8 :var "catches'1"] [9 :call "vs.ir/map-form" [10 :var "catches'1"] [11 :fn []]]]] [12 :const nil]]]
-cost none :callee 4
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.reader/make-list"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,19 +2,37 @@ vs-record 1
 name vs.jit.wasm-numtype/env-type
 source src/vs/jit/wasm_numtype.vs
 span sha256:95ee1cafd83dd307a73459a36ed7a2c884f88a0ffe5e96242ef26c84bd715bb2 272
-module fn fn.wasm sha256:8e2cec2b9830487a2797e91c03ef31d77bdd07b71b77f4c00c148844f30106ad 1334 kind=1
+module fn fn.wasm sha256:c8365bed63f4adf861789fd516a64f165212a556291519e2403290c7bb2a5e43 5645 kind=1
+module meta meta.wasm sha256:68a4681515d237ff369706be97f048bb847839498bf15a48c4d4b409cca4e63e 686 kind=0
 leaf fn 0 "vs.jit-wasm/-vcount"
-leaf fn 1 "\x02:unknown"
-leaf fn 2 "vs.jit-wasm/-vnth"
-leaf fn 3 "values-equal"
-leaf fn 4 "\x02:float64"
-leaf fn 5 "\x02:int32"
-leaf fn 6 "\x02:mixed"
-leaf fn 7 "\x02:bool"
+leaf fn 1 "vs.core/num-sub"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "\x02:unknown"
+leaf fn 4 "vs.jit-wasm/-vnth"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "\x02:float64"
+leaf fn 9 "identical?"
+leaf fn 10 "\x02:int32"
+leaf fn 11 "\x02:mixed"
+leaf fn 12 "\x02:bool"
+leaf meta 0 "vs.jit.wasm-numtype/env-type"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-numtype"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01env-type"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01env"
+leaf meta 10 "\x01sym"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit.wasm-numtype/env-get
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :keyword]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-numtype/env-type" ["env" "sym"] [1 :let "v" [2 :call "vs.jit.wasm-numtype/env-get" [3 :var "env"] [4 :var "sym"]] [5 :if [6 :any "no-axiom ="] [7 :const :kw] [8 :if [9 :any "no-axiom ="] [10 :const :kw] [11 :if [12 :any "no-axiom ="] [13 :const :kw] [14 :if [15 :any "no-axiom ="] [16 :const :kw] [17 :if [18 :any "no-axiom ="] [19 :const :kw] [20 :if [21 :any "no-axiom ="] [22 :const :kw] [23 :const :kw]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

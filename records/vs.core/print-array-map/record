@@ -2,21 +2,39 @@ vs-record 1
 name vs.core/print-array-map
 source src/vs/core.vs
 span sha256:af25edc14eb1ed65655b052eeaabacf5002d19ba241ad7456658448056fe95ee 720
-module fn fn.wasm sha256:61274d3be8c166c1534777306221f18c38dfd6a59b5f1d48c2891b8d36cdd8a7 1754 kind=1
+module fn fn.wasm sha256:e24b74782e6adeec73a2e3356c5db1051184023b45b7b0e2b379aaa9d7167cc9 1485 kind=1
+module meta meta.wasm sha256:be0f3fffde7b7c36bc7ec7c62ce45a87d5b07ab6fe6f9e878c9287c00505a691 878 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/num-double"
-leaf fn 2 "aget"
-leaf fn 3 "vs.core/vs-pr-str"
-leaf fn 4 " "
-leaf fn 5 "vs.core/__vs-strConcat"
-leaf fn 6 "vs.core/__vs-amGetArm"
-leaf fn 7 "alength"
-leaf fn 8 "{"
-leaf fn 9 "}"
-leaf fn 10 ", "
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "aget"
+leaf fn 4 "vs.core/vs-pr-str"
+leaf fn 5 " "
+leaf fn 6 "vs.core/__vs-strConcat"
+leaf fn 7 "vs.core/__vs-amGetArm"
+leaf fn 8 "alength"
+leaf fn 9 "vs.core/num-ge"
+leaf fn 10 "{"
+leaf fn 11 "}"
+leaf fn 12 ", "
+leaf meta 0 "vs.core/print-array-map"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01print-array-map"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Print an ArrayMap map body \xe2\x80\x94 same shape as `print-hash-map` but reading\x0a   through the pure `__vs-amKeysArm`/`__vs-amGetArm` arms, in insertion\x0a   order."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "\x01ks"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-ssub"]] [:any [:no-summary "vs.core/__vs-amKeysArm"]]] [:any [:no-summary "vs.core/__vs-strConcat"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/print-array-map" ["x" "ks"] [1 :loop [["i" [2 :const 1]] ["acc" [3 :let "k" [4 :any "dom aget"] [5 :any "no-axiom vs.core/__vs-strConcat"]]]] [6 :if [7 :any "no-axiom >="] [8 :any "no-axiom vs.core/__vs-strConcat"] [9 :recur [10 :any "no-axiom +"] [11 :let "k'1" [12 :any "dom aget"] [13 :let "pair" [14 :any "no-axiom vs.core/__vs-strConcat"] [15 :any "no-axiom vs.core/__vs-strConcat"]]]]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

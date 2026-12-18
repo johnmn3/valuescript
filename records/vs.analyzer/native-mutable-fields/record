@@ -1,21 +1,35 @@
 vs-record 1
 name vs.analyzer/native-mutable-fields
 source src/vs/analyzer.vs
-span sha256:372444e4563d0b09e6d11cc0313155152879fa5c895e2717c763e36c3a846dfd 956
-module fn fn.wasm sha256:5b4ac6e9f15eabddb7dd37766571c34311a42bab515697a891b7801519d265ae 1463 kind=1
+span sha256:c18989662ec8316901188bee8737c226a31e3173fa30b52aee0b8d43393f98a8 1004
+module fn fn.wasm sha256:157e62a020d2b295852cab54584ccd23612109ff266198cedf8330d8f7b4ad36 1717 kind=1
+module meta meta.wasm sha256:5c4dd1b9b624a312c33e1d7f1e31d01a8564a5f0ff82b080f7dffee8ab037352 688 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/reader-symbol-meta"
-leaf fn 4 "mutable"
-leaf fn 5 "vs.analyzer-scope/meta-get"
-leaf fn 6 "volatile-mutable"
-leaf fn 7 "unsynchronized-mutable"
-leaf fn 8 "vs.analyzer/reader-accum-push"
-leaf fn 9 "vs.analyzer/make-vector"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/reader-symbol-meta"
+leaf fn 6 "mutable"
+leaf fn 7 "vs.analyzer-scope/meta-get"
+leaf fn 8 "volatile-mutable"
+leaf fn 9 "unsynchronized-mutable"
+leaf fn 10 "vs.analyzer/reader-accum-push"
+leaf fn 11 "vs.analyzer/make-vector"
+leaf meta 0 "vs.analyzer/native-mutable-fields"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01native-mutable-fields"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01field-vec"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/native-mutable-fields" ["field-vec"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 0]] ["acc" [5 :call "vs.analyzer/reader-accum-new"]]] [6 :if [7 :any "no-axiom <"] [8 :let "f" [9 :any "no-axiom form-nth"] [10 :let "m" [11 :if [12 :any "no-axiom reader-symbol?"] [13 :call "vs.analyzer/reader-symbol-meta" [14 :var "f"]] [15 :const nil]] [16 :recur [17 :any "no-axiom +"] [18 :if [19 :let "and__0" [20 :var "m"] [21 :if [22 :var "and__0"] [23 :let "or__0" [24 :call "vs.analyzer-scope/meta-get" [25 :var "m"] [26 :const :other]] [27 :if [28 :var "or__0"] [29 :var "or__0"] [30 :let "or__1" [31 :call "vs.analyzer-scope/meta-get" [32 :var "m"] [33 :const :other]] [34 :if [35 :var "or__1"] [36 :var "or__1"] [37 :call "vs.analyzer-scope/meta-get" [38 :var "m"] [39 :const :other]]]]]] [40 :var "and__0"]]] [41 :call "vs.analyzer/reader-accum-push" [42 :var "acc"] [43 :any "no-axiom reader-symbol-name"]] [44 :var "acc"]]]]] [45 :call "vs.analyzer/make-vector" [46 :var "acc"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

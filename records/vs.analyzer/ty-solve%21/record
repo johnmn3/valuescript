@@ -2,36 +2,50 @@ vs-record 1
 name vs.analyzer/ty-solve!
 source src/vs/analyzer.vs
 span sha256:427a562af07d98910eedecd5360854a2ea20ca978bf560c088af8483c709d11d 325
-module fn fn.wasm sha256:c97e9b2134cfaa00b3f4ae3f6472292d39c1d4aa4f07a458357c3436724823d6 2491 kind=1
+module fn fn.wasm sha256:8d91662fff49084f3224dd620e889e0300b4a6849eb016a29b8d44ea3ed21cf9 3195 kind=1
+module meta meta.wasm sha256:9458e90aed3a3d3d5d904e69395f238708a75e3130d72882602415c7ebf85558 640 kind=0
 leaf fn 0 "vs.analyzer/ty-quiet"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.analyzer/ty-ss"
 leaf fn 4 "vs.analyzer/ty-sub"
-leaf fn 5 "count"
+leaf fn 5 "vs.core/char-count"
 leaf fn 6 "vs.analyzer/ty-preds"
 leaf fn 7 "nth"
-leaf fn 8 "values-equal"
+leaf fn 8 "vs.core/num-equals"
 leaf fn 9 "vs.analyzer/ty-stat"
 leaf fn 10 "some?"
-leaf fn 11 "assoc"
-leaf fn 12 "reset!"
-leaf fn 13 "vs.analyzer/ty-exact-mode"
-leaf fn 14 "VS_TYPES_EXACT"
-leaf fn 15 "System/getenv"
-leaf fn 16 "1"
-leaf fn 17 "vs.analyzer/ty-solve-plain!"
-leaf fn 18 "vs.analyzer/ty-cycle-vars"
-leaf fn 19 "vs.analyzer/ty-iterate!"
-leaf fn 20 "vs.analyzer/ty-cycles!"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "assoc"
+leaf fn 13 "reset!"
+leaf fn 14 "vs.analyzer/ty-exact-mode"
+leaf fn 15 "vs.core/rt-lng-bits"
+leaf fn 16 "VS_TYPES_EXACT"
+leaf fn 17 "System/getenv"
+leaf fn 18 "1"
+leaf fn 19 "vs.analyzer/ty-solve-plain!"
+leaf fn 20 "vs.analyzer/ty-cycle-vars"
+leaf fn 21 "vs.core/rt-count-raw"
+leaf fn 22 "vs.analyzer/ty-iterate!"
+leaf fn 23 "vs.analyzer/ty-cycles!"
+leaf meta 0 "vs.analyzer/ty-solve!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-solve!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-exact?
 inline vs.analyzer/ty-quiet?
 inline vs.analyzer/ty-solve-all!
 inline vs.analyzer/ty-stat-add!
 inline vs.analyzer/ty-state-sig
 type 1 [:fn [[] :nil]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-solve!" [] [1 :if [2 :any "no-axiom not"] [3 :let "_" [4 :call "vs.analyzer/ty-stat-add!" [5 :const 6] [6 :const 1]] [7 :if [8 :if [9 :call "vs.analyzer/ty-exact?"] [10 :call "vs.analyzer/ty-solve-all!"] [11 :loop [["n" [12 :const 0]]] [13 :let "_'1" [14 :call "vs.analyzer/ty-solve-plain!"] [15 :if [16 :any "no-axiom <"] [17 :if [18 :call "vs.analyzer/ty-cycles!"] [19 :recur [20 :any "no-axiom +"]] [21 :const :true]] [22 :const :false]]]]] [23 :any "dom reset!"] [24 :const nil]]] [25 :const nil]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

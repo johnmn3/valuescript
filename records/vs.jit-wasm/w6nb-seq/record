@@ -2,15 +2,31 @@ vs-record 1
 name vs.jit-wasm/w6nb-seq
 source src/vs/jit_wasm.vs
 span sha256:af4fdaeb06b880359378721e6eaf49f09120e24cc4fe25fb731f88dc8b17620f 221
-module fn fn.wasm sha256:39d7ddbbd2dc6566acb3797d34657676910ac84e3abb743a419a4c98e03ac01a 1493 kind=1
+module fn fn.wasm sha256:2e00f1173c1938ff1647fe3283c61f8a1e6fc0ce801107eb659fbeca6e5bf166 3577 kind=1
+module meta meta.wasm sha256:a54ce045229f2cf52a84c5b5b74cdab1f5e056abd7ca2051115a01883462cfd3 654 kind=0
 leaf fn 0 "vs.jit-wasm/-ir-slab-unbox-form"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.jit-wasm/w6nb-walk"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/num-gt"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.jit-wasm/w6nb-walk"
+leaf meta 0 "vs.jit-wasm/w6nb-seq"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w6nb-seq"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-count
+inline vs.jit-wasm/ir-nth
 inline vs.jit-wasm/w8j-number?
 type 1 [:fn [[[:any [:no-summary "vs.jit-wasm/frame-slot-int"]]] [:or :boolean :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w6nb-seq" ["c"] [1 :let "n" [2 :if [3 :call "vs.jit-wasm/w8j-number?" [4 :var "c"]] [5 :call "vs.jit-wasm/ir-count" [6 :var "c"]] [7 :const 0]] [8 :if [9 :any "no-axiom >"] [10 :loop [["i" [11 :const 0]]] [12 :if [13 :any "no-axiom <"] [14 :if [15 :call "vs.jit-wasm/w6nb-walk" [16 :call "vs.jit-wasm/ir-nth" [17 :var "c"] [18 :var "i"]]] [19 :const :true] [20 :recur [21 :any "no-axiom inc"]]] [22 :const :false]]] [23 :call "vs.jit-wasm/w6nb-walk" [24 :var "c"]]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

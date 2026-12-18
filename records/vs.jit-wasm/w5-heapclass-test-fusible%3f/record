@@ -2,27 +2,42 @@ vs-record 1
 name vs.jit-wasm/w5-heapclass-test-fusible?
 source src/vs/jit_wasm.vs
 span sha256:852634c388fac74ed44e4965bf97984e5604b09a0708f153ba069f3a689163b9 393
-module fn fn.wasm sha256:0af61ae67a9c87d1ca9aa4093dc8a9369449a264c6f7915170fbb61267f91214 2303 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:bd314408368eb3a642e2f6836ae7b8bd6e0ba70f60685e67e965f7e766fc5055 3460 kind=1
+module meta meta.wasm sha256:c1d4f0f8b7b095c44016e89a08e31058e60145086134823726bb9261ebd9185c 720 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/ir-get"
 leaf fn 3 "vs.jit-wasm/ir-count"
-leaf fn 4 "vs.jit-wasm/uni-flag"
-leaf fn 5 "kind"
-leaf fn 6 "vs.jit-wasm/-wcnm"
-leaf fn 7 "cons-instance?"
-leaf fn 8 "lazy-seq-instance?"
-leaf fn 9 "eof-sentinel?"
-leaf fn 10 "skip-sentinel?"
-leaf fn 11 "splice-marker?"
-leaf fn 12 "vs.jit-wasm/-wcoff"
-leaf fn 13 "greater-or-equal"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.jit-wasm/uni-flag"
+leaf fn 6 "kind"
+leaf fn 7 "vs.jit-wasm/-wcnm"
+leaf fn 8 "cons-instance?"
+leaf fn 9 "lazy-seq-instance?"
+leaf fn 10 "eof-sentinel?"
+leaf fn 11 "skip-sentinel?"
+leaf fn 12 "splice-marker?"
+leaf fn 13 "vs.jit-wasm/-wcoff"
+leaf fn 14 "vs.core/num-ge"
+leaf meta 0 "vs.jit-wasm/w5-heapclass-test-fusible?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-heapclass-test-fusible?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01test"
+leaf meta 11 "\x01env"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/str-idem-arg?
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] t2] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-heapclass-test-fusible?" ["mb" "test" "env"] [1 :let "and__0" [2 :any "no-axiom ="] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom ="] [7 :if [8 :var "and__1"] [9 :let "and__2" [10 :call "vs.jit-wasm/uni-flag" [11 :var "mb"]] [12 :if [13 :var "and__2"] [14 :let "and__3" [15 :call "vs.jit-wasm/str-idem-arg?" [16 :call "vs.jit-wasm/call-arg" [17 :var "test"] [18 :const 0]]] [19 :if [20 :var "and__3"] [21 :let "and__4" [22 :let "cn" [23 :call "vs.jit-wasm/-wcnm" [24 :var "test"]] [25 :let "or__0" [26 :any "no-axiom ="] [27 :if [28 :var "or__0"] [29 :var "or__0"] [30 :let "or__1" [31 :any "no-axiom ="] [32 :if [33 :var "or__1"] [34 :var "or__1"] [35 :let "or__2" [36 :any "no-axiom ="] [37 :if [38 :var "or__2"] [39 :var "or__2"] [40 :let "or__3" [41 :any "no-axiom ="] [42 :if [43 :var "or__3"] [44 :var "or__3"] [45 :any "no-axiom ="]]]]]]]]]] [46 :if [47 :var "and__4"] [48 :any "no-axiom >="] [49 :var "and__4"]]] [50 :var "and__3"]]] [51 :var "and__2"]]] [52 :var "and__1"]]] [53 :var "and__0"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

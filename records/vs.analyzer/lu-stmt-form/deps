@@ -1,5 +1,12 @@
+clojure.core/merge
+list
 vs.analyzer/accumulator-2
 vs.analyzer/lu-fresh-form?
 vs.analyzer/make-list
+vs.analyzer/shape-off?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.reader-host/sym

@@ -2,15 +2,33 @@ vs-record 1
 name vs.analyzer/cljs-multi-variadic?
 source src/vs/analyzer.vs
 span sha256:01d7de9c343b42461dfd4e713f61812d31d1ff0e1ce9e388918ae518f2c4b6a8 507
-module fn fn.wasm sha256:7ed53e01fb3afdc909b69130959a81cbd8bdca07b026c513247c3b8562551df6 2307 kind=1
+module fn fn.wasm sha256:a303134c9208e631b406eaa3c8f66655be9ac19e66c7c9bb73b9c1286a9139f1 3249 kind=1
+module meta meta.wasm sha256:6c41387407b31aa064eb4b12eed6ab1748c0ae45b38d7dd7cc20e15e9ae38dd4 779 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "greater-than"
-leaf fn 3 "vs.analyzer/cljs-params-variadic?"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-gt"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "vs.analyzer/cljs-params-variadic?"
+leaf meta 0 "vs.analyzer/cljs-multi-variadic?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cljs-multi-variadic?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "a fn of two arities or more, one of them variadic"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01form"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-fn-arities-valid?
 type 1 [:all [t0] [] [:fn [[t0] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cljs-multi-variadic?" ["form"] [1 :if [2 :any "no-axiom <"] [3 :const :false] [4 :let "idx" [5 :if [6 :any "no-axiom reader-symbol?"] [7 :const 2] [8 :const 1]] [9 :let "and__0" [10 :any "no-axiom >"] [11 :if [12 :var "and__0"] [13 :let "and__1" [14 :any "no-axiom form-list?"] [15 :if [16 :var "and__1"] [17 :let "and__2" [18 :call "vs.analyzer/vs-fn-arities-valid?" [19 :var "form"] [20 :var "idx"]] [21 :if [22 :var "and__2"] [23 :loop [["i" [24 :var "idx"]]] [25 :if [26 :any "no-axiom <"] [27 :if [28 :call "vs.analyzer/cljs-params-variadic?" [29 :any "no-axiom form-nth"]] [30 :const :true] [31 :recur [32 :any "no-axiom +"]]] [33 :const :false]]] [34 :var "and__2"]]] [35 :var "and__1"]]] [36 :var "and__0"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

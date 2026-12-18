@@ -2,34 +2,50 @@ vs-record 1
 name vs.cost.infer/claim-bound
 source src/vs/cost/infer.vs
 span sha256:9551b1f92b548471e9189ced7725ccf6a1f5a830dd6cc6b3e338fbf25918961f 209
-module fn fn.wasm sha256:670427923bbce53d8e6ce612118825a88866f2fb9a7d8d51b75e457e8ece9e6d 1538 kind=1
+module fn fn.wasm sha256:7a1ca015b44f591c5e1dee76267f6ebb4aeb94c3ea56dc144d50c1032d817bb6 1718 kind=1
+module meta meta.wasm sha256:bff7dc485558637b7fe67009d3f1a6ca05291c4090197bae38108e888351d851 735 kind=0
 leaf fn 0 "\x02:vs.cost.infer/absent"
 leaf fn 1 "get"
-leaf fn 2 "values-not-equal"
+leaf fn 2 "identical?"
 leaf fn 3 "seq?"
 leaf fn 4 "vs.cost.infer/v-of"
-leaf fn 5 "count"
-leaf fn 6 "values-equal"
+leaf fn 5 "vs.core/rt-count-raw"
+leaf fn 6 "vs.core/char-count"
 leaf fn 7 "\x01quote"
 leaf fn 8 "nth"
-leaf fn 9 "\x01<="
-leaf fn 10 "vs.cost.infer/claim-lf"
-leaf fn 11 "vs.core/rt-vec-lit"
-leaf fn 12 "vs.core/rt-kvmap-own"
-leaf fn 13 "vs.cost: a claim out of syntax: "
-leaf fn 14 "pr-str"
-leaf fn 15 "str"
-leaf fn 16 "\x02:vs.cost/claim-syntax"
-leaf fn 17 "\x02:form"
-leaf fn 18 "zipmap"
-leaf fn 19 "ex-info"
-leaf fn 20 "throw-error"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "\x01<="
+leaf fn 11 "vs.cost.infer/claim-lf"
+leaf fn 12 "vs.core/rt-vec-lit"
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "vs.cost: a claim out of syntax: "
+leaf fn 15 "pr-str"
+leaf fn 16 "str"
+leaf fn 17 "\x02:vs.cost/claim-syntax"
+leaf fn 18 "\x02:form"
+leaf fn 19 "zipmap"
+leaf fn 20 "ex-info"
+leaf fn 21 "throw-error"
+leaf meta 0 "vs.cost.infer/claim-bound"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01claim-bound"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "\x01k"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/bad-claim
 inline vs.cost.infer/claim-unq
 inline vs.cost.infer/m-has?
 type 1 [:all [t0 t1 t2] [[:Get t0 t1 :keyword] [:Join [:tuple [:tuple t1 [:any [:no-summary "vs.core/rt-kvmap-own"]]]] :nil t2]] [:fn [[t0 t1] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/claim-bound" ["m" "k"] [1 :if [2 :call "vs.cost.infer/m-has?" [3 :var "m"] [4 :var "k"]] [5 :let "f" [6 :call "vs.cost.infer/claim-unq" [7 :any "dom get"]] [8 :if [9 :let "and__0" [10 :any "no-axiom seq?"] [11 :if [12 :var "and__0"] [13 :let "and__1" [14 :any "no-axiom ="] [15 :if [16 :var "and__1"] [17 :any "no-axiom ="] [18 :var "and__1"]]] [19 :var "and__0"]]] [20 :any "vector-items"] [21 :call "vs.cost.infer/bad-claim" [22 :any "map-items"]]]] [23 :const nil]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,8 +1,14 @@
+clojure.core/merge
 form-count
+list
 vs.analyzer/accumulator-1
 vs.analyzer/accumulator-2
 vs.analyzer/make-list
 vs.analyzer/mx-acc-onto
 vs.analyzer/sq-parts
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.reader-host/sym

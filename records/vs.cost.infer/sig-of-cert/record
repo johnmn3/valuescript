@@ -1,59 +1,100 @@
 vs-record 1
 name vs.cost.infer/sig-of-cert
 source src/vs/cost/infer.vs
-span sha256:4e3bbc0aef46c1c2b633c0a103742d988f0ce2b0cad1de2e277d8804466570a3 598
-module fn fn.wasm sha256:50bf162c08fbb1c7f6b0cf089d9e8ad115a8ad824f0ce1ae5fb6d6956ab275a5 1744 kind=1
+span sha256:7b4f21892aab1702661e29122a6f59aedad92daf7387dd3a180db6f5bca5f0f3 921
+module fn fn.wasm sha256:cde21d67048096232cff2a47f617c3f533e030b8ae6cee5a5a9633da6987af66 2251 kind=1
 module clo-82cf223bbbcbf0a2 clo-82cf223bbbcbf0a2.wasm sha256:6a6f190731357503fae660f1d30f5e1d134b0c1e045940e1fb561762ed11975f 351 kind=1 cid=clo-82cf223bbbcbf0a2 capc=0 argc=2
-module clo-2385cc9cd9c68478 clo-2385cc9cd9c68478.wasm sha256:b3edb10e047ed2b104828b6820ec25a48bf5f2654d0be1a75302c79cd07de1fa 625 kind=1 cid=clo-2385cc9cd9c68478 capc=1 argc=1
-module clo-e3bfcc5b5d46ecae clo-e3bfcc5b5d46ecae.wasm sha256:cec9af5905949491adf0c205749c99b5ddb973b3a652d4f18419af3e975b2110 405 kind=1 cid=clo-e3bfcc5b5d46ecae capc=1 argc=1
-module clo-414138d229179569 clo-414138d229179569.wasm sha256:915ca8b47a88764902caedf9b1aeb8942193e80c67f567c5962d081c242ed054 437 kind=1 cid=clo-414138d229179569 capc=0 argc=1
-module clo-35ae1c3b2ddd7237 clo-35ae1c3b2ddd7237.wasm sha256:68232951e8947a2799538534f4e27ebde6717b7973b6d73da1d43b4a73ded910 369 kind=1 cid=clo-35ae1c3b2ddd7237 capc=1 argc=1
+module clo-765dabc04d36ca1d clo-765dabc04d36ca1d.wasm sha256:244bb8fdb7da6d00c8c7b46b67b69ce213a84e69b613f4510653a9fc59dea547 1009 kind=1 cid=clo-765dabc04d36ca1d capc=1 argc=1
+module clo-187a1854e64e284c clo-187a1854e64e284c.wasm sha256:e9051262f4696f535f86c9d4b82ad5a95d59721ad8407d8beda6fba68733fcbd 895 kind=1 cid=clo-187a1854e64e284c capc=1 argc=1
+module clo-679f471a777a50b2 clo-679f471a777a50b2.wasm sha256:c7959ddccbd186d530c930f1234997e8ee837fea49cd9a88e18700decbd8536c 653 kind=1 cid=clo-679f471a777a50b2 capc=1 argc=1
+module clo-13234fb944f60443 clo-13234fb944f60443.wasm sha256:acbeb2fa066d8223478338cc978e3f801680ea77a6a1e40731efaee58b4c9726 422 kind=1 cid=clo-13234fb944f60443 capc=1 argc=1
+module clo-c71ca76cbd61b47b clo-c71ca76cbd61b47b.wasm sha256:eaff63574f3cdb984412b403a0e8610d3264057b9c3e2e117ed96533b7078b1c 437 kind=1 cid=clo-c71ca76cbd61b47b capc=0 argc=1
+module clo-0e58532eaaf8ee42 clo-0e58532eaaf8ee42.wasm sha256:68232951e8947a2799538534f4e27ebde6717b7973b6d73da1d43b4a73ded910 369 kind=1 cid=clo-0e58532eaaf8ee42 capc=1 argc=1
+module meta meta.wasm sha256:dad8c4eae97b1da1395e3fa0554cb8871d6c55c75dd893af03164902c6133b57 723 kind=0
 leaf fn 0 "\x02:cir"
 leaf fn 1 "get"
 leaf fn 2 "nth"
 leaf fn 3 "vs.cost.infer/v-of"
 leaf fn 4 "clo-82cf223bbbcbf0a2"
-leaf fn 5 "count"
-leaf fn 6 "vs.core/num-add"
-leaf fn 7 "conj"
-leaf fn 8 "vs.core/rt-supersede"
-leaf fn 9 "vs.cost.infer/m-of"
-leaf fn 10 "identity"
-leaf fn 11 "clo-2385cc9cd9c68478"
-leaf fn 12 "\x02:bound"
-leaf fn 13 "clo-414138d229179569"
-leaf fn 14 "blocks"
-leaf fn 15 "c15"
-leaf fn 16 "\x02:c15"
-leaf fn 17 "sigma"
-leaf fn 18 "\x02:sigma"
-leaf fn 19 "kept"
-leaf fn 20 "\x02:kept"
-leaf fn 21 "dom"
-leaf fn 22 "\x02:dom"
-leaf fn 23 "clo-35ae1c3b2ddd7237"
-leaf fn 24 "vs.cost.infer/v-map"
-leaf fn 25 "vs.core/rt-vec-lit"
-leaf fn 26 "vs.cost.infer/v-remove"
+leaf fn 5 "vs.core/rt-count-raw"
+leaf fn 6 "vs.core/char-count"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "conj"
+leaf fn 9 "vs.core/rt-supersede"
+leaf fn 10 "vs.cost.infer/m-of"
+leaf fn 11 "identity"
+leaf fn 12 "clo-765dabc04d36ca1d"
+leaf fn 13 "clo-679f471a777a50b2"
+leaf fn 14 "\x02:bound"
+leaf fn 15 "clo-c71ca76cbd61b47b"
+leaf fn 16 "blocks"
+leaf fn 17 "c15"
+leaf fn 18 "\x02:c15"
+leaf fn 19 "sigma"
+leaf fn 20 "\x02:sigma"
+leaf fn 21 "kept"
+leaf fn 22 "\x02:kept"
+leaf fn 23 "dom"
+leaf fn 24 "\x02:dom"
+leaf fn 25 "clo-0e58532eaaf8ee42"
+leaf fn 26 "vs.cost.infer/v-map"
+leaf fn 27 "vs.core/rt-vec-lit"
+leaf fn 28 "vs.cost.infer/v-remove"
 leaf clo-82cf223bbbcbf0a2 0 "$"
 leaf clo-82cf223bbbcbf0a2 1 "str"
-leaf clo-2385cc9cd9c68478 0 "\x02:const"
-leaf clo-2385cc9cd9c68478 1 "get"
-leaf clo-2385cc9cd9c68478 2 "clo-e3bfcc5b5d46ecae"
-leaf clo-2385cc9cd9c68478 3 "\x02:coef"
-leaf clo-2385cc9cd9c68478 4 "vs.cost.infer/v-map"
-leaf clo-2385cc9cd9c68478 5 "vs.cost.infer/m-of"
-leaf clo-2385cc9cd9c68478 6 "vs.cost.infer/lf"
-leaf clo-e3bfcc5b5d46ecae 0 "nth"
-leaf clo-e3bfcc5b5d46ecae 1 "get"
-leaf clo-414138d229179569 0 "nth"
-leaf clo-35ae1c3b2ddd7237 0 "nth"
-leaf clo-35ae1c3b2ddd7237 1 "get"
+leaf clo-765dabc04d36ca1d 0 "clo-187a1854e64e284c"
+leaf clo-765dabc04d36ca1d 1 ","
+leaf clo-765dabc04d36ca1d 2 "vs.cost.infer/s-split"
+leaf clo-765dabc04d36ca1d 3 "vs.cost.infer/v-map"
+leaf clo-765dabc04d36ca1d 4 "vs.cost.infer/v-sort"
+leaf clo-765dabc04d36ca1d 5 "vs.cost.infer/v-of"
+leaf clo-765dabc04d36ca1d 6 "vs.core/rt-count-raw"
+leaf clo-765dabc04d36ca1d 7 "vs.core/char-count"
+leaf clo-765dabc04d36ca1d 8 ""
+leaf clo-765dabc04d36ca1d 9 "vs.core/rt-lng-bits"
+leaf clo-765dabc04d36ca1d 10 "nth"
+leaf clo-765dabc04d36ca1d 11 "str"
+leaf clo-765dabc04d36ca1d 12 "vs.core/rt-drop-own"
+leaf clo-187a1854e64e284c 0 "@"
+leaf clo-187a1854e64e284c 1 "vs.core/rt-count-raw"
+leaf clo-187a1854e64e284c 2 "vs.core/char-count"
+leaf clo-187a1854e64e284c 3 "vs.core/rt-text-subs3"
+leaf clo-187a1854e64e284c 4 "vs.core/num-equals"
+leaf clo-187a1854e64e284c 5 "vs.core/rt-text-subs2"
+leaf clo-187a1854e64e284c 6 "$?"
+leaf clo-187a1854e64e284c 7 "get"
+leaf clo-187a1854e64e284c 8 "str"
+leaf clo-679f471a777a50b2 0 "\x02:const"
+leaf clo-679f471a777a50b2 1 "get"
+leaf clo-679f471a777a50b2 2 "clo-13234fb944f60443"
+leaf clo-679f471a777a50b2 3 "\x02:coef"
+leaf clo-679f471a777a50b2 4 "vs.cost.infer/v-map"
+leaf clo-679f471a777a50b2 5 "vs.cost.infer/m-of"
+leaf clo-679f471a777a50b2 6 "vs.cost.infer/lf"
+leaf clo-13234fb944f60443 0 "nth"
+leaf clo-c71ca76cbd61b47b 0 "nth"
+leaf clo-0e58532eaaf8ee42 0 "nth"
+leaf clo-0e58532eaaf8ee42 1 "get"
+leaf meta 0 "vs.cost.infer/sig-of-cert"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sig-of-cert"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline vs.cost.infer/s-starts?
+inline vs.cost.infer/v-join
 inline vs.cost.infer/v-map2
 inline vs.cost.infer/v-range
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Get t0 [:key :bound] [:or :nil t1]] [:Get t0 [:key :c15] [:or :nil t1]] [:Get t0 [:key :cir] t4] [:Get t0 [:key :dom] t5] [:Get t0 [:key :kept] [:or :nil t1]] [:Get t0 [:key :sigma] [:or :nil t1]] [:Get t1 [:key :coef] t2] [:Get t1 [:key :const] t3] [:Seqable t10 t11] [:Seqable t2 t10] [:Seqable t4 t6] [:Seqable t5 t7] [:Seqable t6 t9] [:Seqable t7 t8]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/sig-of-cert" ["c"] [1 :let "ps" [2 :call "vs.cost.infer/v-of" [3 :any "dom nth"]] [4 :let "pos" [5 :call "vs.cost.infer/m-of" [6 :call "vs.cost.infer/v-map2" [7 :fn []] [8 :var "ps"] [9 :call "vs.cost.infer/v-range" [10 :any "no-axiom count"]]]] [11 :let "by-pos" [12 :fn []] [13 :if [14 :any "dom get"] [15 :call "vs.cost.infer/m-of" [16 :call "vs.cost.infer/v-remove" [17 :fn []] [18 :any "vector-items"]]] [19 :const nil]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,12 +2,25 @@ vs-record 1
 name vs.analyzer/eo-rooted?
 source src/vs/analyzer.vs
 span sha256:624c4bb9db890f6ae4eb86a50ffd25f4a0468944deee8913ee974515de7ff439 58
-module fn fn.wasm sha256:2e3cd582be4bc87f827a068face8800aa01dc9f1975221027c26d9e833d7cd4a 476 kind=1
+module fn fn.wasm sha256:b443abbf8ba69a18b8fd0b3986ac309d97284633a51a24960912bbd875e38119 1133 kind=1
+module meta meta.wasm sha256:f466fcfb7ee0d86633a4f40906326315584f83c38265f3ec18479067bb0633cf 658 kind=0
 leaf fn 0 "nth"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/eo-rooted?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-rooted?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-rooted?" ["a"] [1 :let "or__0" [2 :any "no-axiom ="] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :any "no-axiom ="]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

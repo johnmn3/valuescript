@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/expand-defonce
 source src/vs/macros.vs
 span sha256:40d283dc382175eb68deadea6868b2deb4b7b9d6fc38dc79be6e2c17ca6f04eb 184
-module fn fn.wasm sha256:ffa9efffa9ced01328c065db1c2c500fb7573870d6f4a0b9a6fdc73ef8b015d4 2826 kind=1
+module fn fn.wasm sha256:3523c0911db3add377e7bcfed4e64493a12307d1c2bbd15267e3061753e8b1c6 5267 kind=1
+module meta meta.wasm sha256:3f9a1011d95eadcdb439425ddbf38d85d0cbf126935326635967b558ae85c970 680 kind=0
 leaf fn 0 "def"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "prog-h-defonce"
@@ -13,17 +14,31 @@ leaf fn 6 "vs.kernel-collections/reader_accum_push"
 leaf fn 7 "vs.form-runtime/isVector"
 leaf fn 8 "vs.form-runtime/isList"
 leaf fn 9 "vs.form-runtime/formCount"
-leaf fn 10 "vs.macros/-fnth"
-leaf fn 11 "vs.form-runtime/makeList"
-leaf fn 12 "fn"
-leaf fn 13 "vs.form-runtime/makeVector"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.macros/-fnth"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "vs.form-runtime/makeList"
+leaf fn 14 "fn"
+leaf fn 15 "vs.form-runtime/makeVector"
+leaf meta 0 "vs.macros/expand-defonce"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01expand-defonce"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01name"
+leaf meta 10 "\x01expr"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list2
 inline vs.macros/-list3
 inline vs.macros/-sym
 inline vs.macros/-vec0
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/expand-defonce" ["name" "expr"] [1 :call "vs.macros/-list3" [2 :call "vs.macros/-sym" [3 :const :other]] [4 :var "name"] [5 :call "vs.macros/-list3" [6 :call "vs.reader-host/sym" [7 :const :other] [8 :const :other]] [9 :call "vs.macros/-list2" [10 :call "vs.macros/-sym" [11 :const :other]] [12 :var "name"]] [13 :call "vs.macros/-list3" [14 :call "vs.macros/-sym" [15 :const :other]] [16 :call "vs.macros/-vec0"] [17 :var "expr"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,16 +2,17 @@ vs-record 1
 name vs.analyzer/cost-record-note!
 source src/vs/analyzer.vs
 span sha256:b307b79f1eadbaad121244151557246b6fa37057e73bac7ebcea6abdd5dfe8af 1167
-module fn fn.wasm sha256:413df10ba409486fb8e91bc0b294718c3340185e3781fee0765330e502d09480 3679 kind=1
+module fn fn.wasm sha256:3b5df4c70f479505daa2016bab8a0a467dfffc23a9f4d25e93c2e2c49bacb97e 4306 kind=1
 module clo-4e961ebff638cbc8 clo-4e961ebff638cbc8.wasm sha256:5e5c957967c1b0bfb9bb140836cb23af4c24224d0c76d364515d7d5ad79f84ab 357 kind=1 cid=clo-4e961ebff638cbc8 capc=2 argc=0
 module clo-08ddaa6fcba25d63 clo-08ddaa6fcba25d63.wasm sha256:fdc4042c057ebf974204b5b004da1a63138debef8d66b69c3d8ed951c6ff4fd8 510 kind=1 cid=clo-08ddaa6fcba25d63 capc=0 argc=1
+module meta meta.wasm sha256:6035a2bb3fd33310e5db788d40152b6f5ac78d2c00518a9d9dbc838be8dc58bb 739 kind=0
 leaf fn 0 "vs.analyzer-scope/nsc-name"
-leaf fn 1 "vs.analyzer-scope/nsc-lang?"
-leaf fn 2 "vs.analyzer/ty-memo"
-leaf fn 3 "lookup-value"
-leaf fn 4 "reset!"
-leaf fn 5 "vs.analyzer/ty-def-seq"
-leaf fn 6 "deref"
+leaf fn 1 "vs.analyzer/ty-memo"
+leaf fn 2 "lookup-value"
+leaf fn 3 "reset!"
+leaf fn 4 "vs.analyzer/ty-def-seq"
+leaf fn 5 "deref"
+leaf fn 6 "vs.core/num-add"
 leaf fn 7 "vs.analyzer/ty-armed"
 leaf fn 8 "vs.wasm.backend/__vs-session-exec?"
 leaf fn 9 "true?"
@@ -20,32 +21,49 @@ leaf fn 11 "vs.analyzer/cost-cert-mint"
 leaf fn 12 "some?"
 leaf fn 13 "vs.cost.infer/cert-rows"
 leaf fn 14 "vs.analyzer/cost-cert-rows"
-leaf fn 15 "count"
-leaf fn 16 "nth"
-leaf fn 17 "conj"
-leaf fn 18 "vs.analyzer/ty-mode"
-leaf fn 19 "values-equal"
-leaf fn 20 "VS_TYPES"
-leaf fn 21 "System/getenv"
-leaf fn 22 "0"
-leaf fn 23 "vs.analyzer/cost-pending"
-leaf fn 24 "vs.core/rt-vec-lit"
-leaf fn 25 "clo-4e961ebff638cbc8"
-leaf fn 26 "clo-08ddaa6fcba25d63"
-leaf fn 27 "try-runtime"
-leaf fn 28 "vs.cost.infer/record-certificate"
+leaf fn 15 "vs.core/rt-count-raw"
+leaf fn 16 "vs.core/char-count"
+leaf fn 17 "vs.core/rt-lng-bits"
+leaf fn 18 "nth"
+leaf fn 19 "conj"
+leaf fn 20 "vs.analyzer/ty-mode"
+leaf fn 21 "vs.core/num-equals"
+leaf fn 22 "VS_TYPES"
+leaf fn 23 "System/getenv"
+leaf fn 24 "0"
+leaf fn 25 "vs.analyzer/cost-pending"
+leaf fn 26 "vs.core/rt-vec-lit"
+leaf fn 27 "clo-4e961ebff638cbc8"
+leaf fn 28 "clo-08ddaa6fcba25d63"
+leaf fn 29 "try-runtime"
+leaf fn 30 "vs.cost.infer/record-certificate"
 leaf clo-4e961ebff638cbc8 0 "vs.analyzer/cost-core-of"
 leaf clo-08ddaa6fcba25d63 0 "java.lang.Throwable"
 leaf clo-08ddaa6fcba25d63 1 "vs.core/prog-h-catch?"
 leaf clo-08ddaa6fcba25d63 2 "throw-error"
+leaf meta 0 "vs.analyzer/cost-record-note!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cost-record-note!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01qualified"
+leaf meta 10 "\x01dnode"
+leaf meta 11 "\x01init"
+leaf meta 12 "\x01ns"
+leaf meta 13 "\x01cert"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/cost-minting?
 inline vs.analyzer/cost-note-cert!
 inline vs.analyzer/cost-record-wanted?
 inline vs.analyzer/ty-on?
 inline vs.analyzer/user-def-meta?
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join [:tuple :keyword t0 [:vec [:tuple [:any [:interop "slot"]] [:any [:interop "name"]] :nil]] [:any :ambiguous]] :nil t5] [:Join t5 :nil t6]] [:fn [[t0 t1 t2 [:or :nil t3] [:or :nil t4]] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cost-record-note!" ["qualified" "dnode" "init" "ns" "cert"] [1 :let "_" [2 :if [3 :any "no-axiom not"] [4 :let "_'1" [5 :any "dom reset!"] [6 :any "dom reset!"]] [7 :const nil]] [8 :let "_'2" [9 :if [10 :if [11 :call "vs.analyzer/cost-minting?"] [12 :call "vs.analyzer/cost-record-wanted?" [13 :call "vs.analyzer/user-def-meta?" [14 :var "ns"]] [15 :var "cert"]] [16 :const :false]] [17 :if [18 :any "no-axiom string?"] [19 :call "vs.analyzer/cost-note-cert!" [20 :var "qualified"] [21 :var "cert"]] [22 :if [23 :call "vs.analyzer/ty-on?"] [24 :any "dom reset!"] [25 :call "vs.analyzer/cost-note-cert!" [26 :var "qualified"] [27 :call "vs.cost.infer/record-certificate" [28 :var "qualified"] [29 :any "op try"]]]]] [30 :const nil]] [31 :const nil]]]]
-cost none :any 3
+type 1 [:all [t0 t1 t2] [] [:fn [[:string t0 t1 [:or :nil t2] [:or :nil :string]] :nil]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,23 +2,35 @@ vs-record 1
 name vs.analyzer/vs-classify-option-param
 source src/vs/analyzer.vs
 span sha256:059b59a4a8d5dcf6e0b145f90380dd784545fde3a52530ab49aa1fe290770c47 377
-module fn fn.wasm sha256:db79ab67cc40fe9bd2df6431e7974721ad550ee812741f9e9b770f8957d622f2 2343 kind=1
+module fn fn.wasm sha256:875b59688e1d6bfe2ce5c2ed918057deb67502e9b39b64655ac8e22284f56d2f 2365 kind=1
+module meta meta.wasm sha256:d0781ce1fb4ace544814b1b9289781cb8ff4d81c7a97f411795cad8e0fcdeb70 697 kind=0
 leaf fn 0 "vs.analyzer/wit-type-or-bare"
 leaf fn 1 "void"
 leaf fn 2 "vs.analyzer/accumulator-1"
 leaf fn 3 "vs.analyzer/wit-kind"
 leaf fn 4 "prim"
-leaf fn 5 "values-equal"
+leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "vs.analyzer/wit-name"
 leaf fn 7 "vs.analyzer/accumulator-2"
 leaf fn 8 "option"
 leaf fn 9 "vs.analyzer/wit-inner"
 leaf fn 10 "option-prim"
 leaf fn 11 "other"
+leaf meta 0 "vs.analyzer/vs-classify-option-param"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-classify-option-param"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01type-or-pair"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-is-wit-primitive
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-classify-option-param" ["type-or-pair"] [1 :let "t" [2 :call "vs.analyzer/wit-type-or-bare" [3 :var "type-or-pair"]] [4 :if [5 :any "no-axiom not"] [6 :call "vs.analyzer/accumulator-1" [7 :const :other]] [8 :if [9 :call "vs.analyzer/vs-is-wit-primitive" [10 :var "t"]] [11 :call "vs.analyzer/accumulator-2" [12 :const :other] [13 :call "vs.analyzer/wit-name" [14 :var "t"]]] [15 :if [16 :let "and__0" [17 :any "no-axiom ="] [18 :if [19 :var "and__0"] [20 :call "vs.analyzer/vs-is-wit-primitive" [21 :call "vs.analyzer/wit-inner" [22 :var "t"]]] [23 :var "and__0"]]] [24 :call "vs.analyzer/accumulator-2" [25 :const :other] [26 :call "vs.analyzer/wit-name" [27 :call "vs.analyzer/wit-inner" [28 :var "t"]]]] [29 :call "vs.analyzer/accumulator-1" [30 :const :other]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

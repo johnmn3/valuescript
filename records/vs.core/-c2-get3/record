@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/-c2-get3
 source src/vs/core.vs
-span sha256:3399bdf10b01caade9651f889eddcdd8ed48a04076d78d193f16e0428a3e382d 4505
-module fn fn.wasm sha256:99ef5c9fed1daeb50f289292f8ddd8ab62f4b1b688f6ab4c1d8d217edcd52258 4691 kind=1
+span sha256:fa00241bc96a37e3248eaf81426fb6de4983061098a1b98e51d4f25227dc7f1f 4609
+module fn fn.wasm sha256:f72e79462dffb2c3fe0d82e23bbd1f65030cf91c95cd08646b4aaf0df9b84f7d 4716 kind=1
+module meta meta.wasm sha256:96215b2e09316a9824fad5b3d834000785221abe158e019309c01cf594caf559 681 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-set?"
 leaf fn 2 "vs.core/rt-kw?"
@@ -18,11 +19,11 @@ leaf fn 11 "vs.core/line-view?"
 leaf fn 12 "vs.core/line-view-get"
 leaf fn 13 "vs.core/rt-num?"
 leaf fn 14 "vs.core/rt-trunc"
-leaf fn 15 "greater-or-equal"
+leaf fn 15 "vs.core/num-ge"
 leaf fn 16 "vs.core/rt-seqn"
-leaf fn 17 "less-than"
+leaf fn 17 "vs.core/num-lt"
 leaf fn 18 "vs.core/rt-seqat"
-leaf fn 19 "values-equal"
+leaf fn 19 "vs.core/num-equals"
 leaf fn 20 "vs.core/rt-float?"
 leaf fn 21 "vs.core/vector-get-arm"
 leaf fn 22 "vs.core/__vs-setGetArm"
@@ -35,10 +36,23 @@ leaf fn 28 "valAt"
 leaf fn 29 "vs.core/prog-h-iface-method"
 leaf fn 30 "vs.core/rt-call3"
 leaf fn 31 "vs.core/coll-get-rest"
+leaf meta 0 "vs.core/-c2-get3"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-c2-get3"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "\x01k"
+leaf meta 11 "\x01not-found"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/tuple-get
 type 1 [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-struct-shape"]] [:any [:no-summary "vs.core/rt-nil"]]] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/-c2-get3" ["coll" "k" "not-found"] [1 :if [2 :if [3 :op "rt-map?" ["any"] [4 :var "coll"]] [5 :if [6 :any "no-axiom vs.core/rt-set?"] [7 :const :false] [8 :const :true]] [9 :const :false]] [10 :if [11 :if [12 :any "no-axiom vs.core/rt-kw?"] [13 :const :false] [14 :if [15 :any "no-axiom vs.core/rt-int-key?"] [16 :const :false] [17 :if [18 :any "no-axiom vs.core/prog-h-tuple?"] [19 :const :false] [20 :any "no-axiom vs.core/prog-h-ident-key?"]]]] [21 :if [22 :any "no-axiom vs.core/__vs-amContains"] [23 :any "no-axiom vs.core/__vs-amGetArm"] [24 :var "not-found"]] [25 :any "no-axiom vs.core/rt-hm-get3"]] [26 :let "rv" [27 :any "no-axiom vs.core/rt-rec-kw-get"] [28 :if [29 :any "no-axiom not"] [30 :var "rv"] [31 :if [32 :any "no-axiom vs.core/line-view?"] [33 :any "no-axiom vs.core/line-view-get"] [34 :if [35 :any "no-axiom vs.core/prog-h-tuple?"] [36 :any "no-axiom vs.core/tuple-get"] [37 :let "tb" [38 :any "no-axiom type-byte"] [39 :if [40 :any "no-axiom ="] [41 :if [42 :if [43 :any "no-axiom vs.core/prog-h-tuple?"] [44 :const :false] [45 :any "no-axiom vs.core/prog-h-ident-key?"]] [46 :if [47 :any "no-axiom vs.core/__vs-amContains"] [48 :any "no-axiom vs.core/__vs-amGetArm"] [49 :var "not-found"]] [50 :any "no-axiom vs.core/rt-hm-get3"]] [51 :if [52 :any "no-axiom ="] [53 :if [54 :any "no-axiom vs.core/__vs-amContains"] [55 :any "no-axiom vs.core/__vs-amGetArm"] [56 :var "not-found"]] [57 :if [58 :any "no-axiom ="] [59 :if [60 :any "no-axiom vs.core/rt-float?"] [61 :var "not-found"] [62 :any "no-axiom vs.core/vector-get-arm"]] [63 :if [64 :any "no-axiom ="] [65 :any "no-axiom vs.core/__vs-setGetArm"] [66 :if [67 :any "no-axiom ="] [68 :if [69 :any "no-axiom vs.core/rt-rec-struct?"] [70 :any "no-axiom vs.core/struct-get-arm"] [71 :if [72 :any "no-axiom vs.core/flat-map?"] [73 :any "no-axiom vs.core/flat-map-get"] [74 :let "f" [75 :any "no-axiom vs.core/prog-h-iface-method"] [76 :if [77 :any "no-axiom vs.core/rt-nil?"] [78 :any "no-axiom vs.core/struct-get-arm"] [79 :any "no-axiom vs.core/rt-call3"]]]]] [80 :any "no-axiom vs.core/coll-get-rest"]]]]]]]]]]]]]
-cost none :any 6
 layout value collection
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

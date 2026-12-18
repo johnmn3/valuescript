@@ -1,7 +1,13 @@
-<
+clojure.core/merge
 deref
+list
 nth
 reset!
 vs.analyzer/eo-rm
 vs.analyzer/eo-vset
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

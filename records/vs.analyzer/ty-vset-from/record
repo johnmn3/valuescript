@@ -2,13 +2,31 @@ vs-record 1
 name vs.analyzer/ty-vset-from
 source src/vs/analyzer.vs
 span sha256:c88baa7efa660cbc0b1a5fe3e2b87d5d0cbddd9d18a4725aa647ec9339a3d6cf 118
-module fn fn.wasm sha256:934a9b2e3ecb0197687cf98616bcdecd867241c1bf7fc2afd80f3b4ebed38b95 624 kind=1
-leaf fn 0 "count"
-leaf fn 1 "nth"
-leaf fn 2 "vs.analyzer/ty-vset-into"
+module fn fn.wasm sha256:dc05d00bab8e108e3e013595224e549076f5780db72131fb238f70e19db4c9cb 1166 kind=1
+module meta meta.wasm sha256:8dbc5df3b71675fa310f990fcefa30520f85f2ae0da5441fa978796716091962 689 kind=0
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "nth"
+leaf fn 4 "vs.analyzer/ty-vset-into"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/num-add"
+leaf meta 0 "vs.analyzer/ty-vset-from"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-vset-from"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "\x01from"
+leaf meta 11 "\x01m"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[:none :long :none] :none]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-vset-from" ["v" "from" "m"] [1 :loop [["i" [2 :var "from"]] ["a" [3 :var "m"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :call "vs.analyzer/ty-vset-into" [9 :any "dom nth"] [10 :var "a"]]] [11 :var "a"]]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

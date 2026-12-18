@@ -1,15 +1,33 @@
 vs-record 1
 name vs.wasm.backend/d-emit-typed
 source src/vs/wasm/backend.vs
-span sha256:e931ea189c853488b96ba93aff39a48495f1b1ff6fc0acd330d00c6b7000f059 334
-module fn fn.wasm sha256:3f38b70132f96927d8ee0b267b224c2997627f6dfa71b5edb01d2bfa207136c1 494 kind=1
+span sha256:c59741cdbbd830304eebd96dd0e8a005d429c88184542b4f71adca13d34be50a 350
+module fn fn.wasm sha256:864c02e521923a9404fe14bfa1aca3883bbc94b4df27c876a16af86563872438 494 kind=1
+module meta meta.wasm sha256:d97030d3473a3901796f9aed43271969f78eddc2b2f2a17f07b5b92c25b40941 855 kind=0
 leaf fn 0 "vs.wasm.backend/d-emit-typed-node"
 leaf fn 1 "vs.wasm.backend/d-ah-hook"
-leaf fn 2 "vs.compiler-utils/pair-form"
+leaf fn 2 "vs.form-runtime/formNth"
 leaf fn 3 "vs.wasm.backend/rt-pos-link"
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-emit-typed" ["cx" "node" "env"] [1 :let "r" [2 :call "vs.wasm.backend/d-ah-hook" [3 :var "cx"] [4 :var "node"] [5 :var "env"] [6 :call "vs.wasm.backend/d-emit-typed-node" [7 :var "cx"] [8 :var "node"] [9 :var "env"]]] [10 :let "_" [11 :call "vs.wasm.backend/rt-pos-link" [12 :call "vs.compiler-utils/pair-form" [13 :var "r"]] [14 :var "node"]] [15 :var "r"]]]]
-cost none :callee 6
+leaf meta 0 "vs.wasm.backend/d-emit-typed"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-emit-typed"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-typed: the VALUE-position typed walk -> [form mt], the form carrying node's source-location record"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01node"
+leaf meta 13 "\x01env"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/pair-form
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

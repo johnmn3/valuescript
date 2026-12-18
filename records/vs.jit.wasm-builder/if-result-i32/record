@@ -3,13 +3,25 @@ name vs.jit.wasm-builder/if-result-i32
 source src/vs/jit/wasm_builder.vs
 span sha256:50061d36f99ba3ce47abfa7140181100739bd7879217c45189b5f8d4da6ebe39 45
 module fn fn.wasm sha256:30e848b144aab60709fba74ac94dc3fff093659b93f3524cea15cada42550e97 433 kind=1
+module meta meta.wasm sha256:1ed5b16e159ebef3ed9f6ea22a300e8a4dcdf98d5f3145c296f0f3b60aeffd71 681 kind=0
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 leaf fn 1 "vs.core/rt-drop-own"
 leaf fn 2 "\x02:ok"
+leaf meta 0 "vs.jit.wasm-builder/if-result-i32"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-builder"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01if-result-i32"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit.wasm-builder/if-result
 type 1 [:all [t0] [] [:fn [[t0] :keyword]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-builder/if-result-i32" ["mb"] [1 :call "vs.jit.wasm-builder/if-result" [2 :var "mb"] [3 :const 127]]]
-cost none :callee 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

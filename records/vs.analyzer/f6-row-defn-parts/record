@@ -1,21 +1,35 @@
 vs-record 1
 name vs.analyzer/f6-row-defn-parts
 source src/vs/analyzer.vs
-span sha256:2faabb401ed91dbc101dafac2aedbaf155ceffec6f045bb5e9018d407570dda9 986
-module fn fn.wasm sha256:a5cf6e8a17e98abd74f227616b4ea68c9f9dbf983e2c0d5048f55db8b0a0d771 3170 kind=1
+span sha256:3c573a1dc03a2aa319441446cbdda5bbf4613fcf0a79f88e843fcff39a1ce5ea 1010
+module fn fn.wasm sha256:f616b24e452d5958c3ec9b42e277ad7bf99e521b747a0b70b77fb056a74c3e92 3804 kind=1
+module meta meta.wasm sha256:baa8909fef57d4352ce548bb10e8ebec54edc7cebe8925d58527b23db3804b45 675 kind=0
 leaf fn 0 "vs.analyzer/f6-row-hn"
 leaf fn 1 "form-count"
 leaf fn 2 "defn"
-leaf fn 3 "values-equal"
+leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "defn-"
-leaf fn 5 "js-nth"
-leaf fn 6 "vs.analyzer/accumulator-2"
-leaf fn 7 "vs.analyzer/make-vector"
-leaf fn 8 "def"
-leaf fn 9 "vs.analyzer/f6-row-fn-parts"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "js-nth"
+leaf fn 8 "vs.analyzer/accumulator-2"
+leaf fn 9 "vs.analyzer/make-vector"
+leaf fn 10 "def"
+leaf fn 11 "vs.analyzer/f6-row-fn-parts"
+leaf meta 0 "vs.analyzer/f6-row-defn-parts"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-row-defn-parts"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-row-defn-parts" ["form"] [1 :if [2 :any "no-axiom form-list?"] [3 :let "hn" [4 :call "vs.analyzer/f6-row-hn" [5 :var "form"]] [6 :let "n" [7 :any "no-axiom form-count"] [8 :if [9 :let "or__0" [10 :any "no-axiom ="] [11 :if [12 :var "or__0"] [13 :var "or__0"] [14 :any "no-axiom ="]]] [15 :let "i" [16 :loop [["k" [17 :const 2]]] [18 :if [19 :any "no-axiom <"] [20 :let "a" [21 :any "no-axiom form-nth"] [22 :if [23 :let "or__0'1" [24 :any "no-axiom form-map?"] [25 :if [26 :var "or__0'1"] [27 :var "or__0'1"] [28 :if [29 :any "no-axiom js-string?"] [30 :any "no-axiom not"] [31 :const :false]]]] [32 :recur [33 :any "no-axiom +"]] [34 :var "k"]]] [35 :var "k"]]] [36 :if [37 :if [38 :any "no-axiom ="] [39 :any "no-axiom form-vector?"] [40 :const :false]] [41 :call "vs.analyzer/make-vector" [42 :call "vs.analyzer/accumulator-2" [43 :any "no-axiom form-nth"] [44 :any "no-axiom form-nth"]]] [45 :if [46 :any "no-axiom ="] [47 :let "ar" [48 :any "no-axiom form-nth"] [49 :if [50 :if [51 :any "no-axiom form-list?"] [52 :if [53 :any "no-axiom ="] [54 :any "no-axiom form-vector?"] [55 :const :false]] [56 :const :false]] [57 :call "vs.analyzer/make-vector" [58 :call "vs.analyzer/accumulator-2" [59 :any "no-axiom form-nth"] [60 :any "no-axiom form-nth"]]] [61 :const nil]]] [62 :const nil]]]] [63 :if [64 :if [65 :any "no-axiom ="] [66 :any "no-axiom ="] [67 :const :false]] [68 :call "vs.analyzer/f6-row-fn-parts" [69 :any "no-axiom form-nth"]] [70 :const nil]]]]] [71 :const nil]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

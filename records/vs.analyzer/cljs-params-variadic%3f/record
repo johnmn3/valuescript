@@ -2,14 +2,28 @@ vs-record 1
 name vs.analyzer/cljs-params-variadic?
 source src/vs/analyzer.vs
 span sha256:fc346d6a812d0b4fde539619a792a25006bde8bd66be972e29aecdb06722d965 253
-module fn fn.wasm sha256:90e1c1be09fbc74ebd206d61631c3b0ea8658c87b568b3e8291a7267936ab806 1401 kind=1
-leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "&"
-leaf fn 3 "values-equal"
+module fn fn.wasm sha256:1c4fa34a19ea944cfa8a985f8fbd6cad672d2e6dba6815492d21987040aa7a90 2051 kind=1
+module meta meta.wasm sha256:a842a06f24b35a8a684673888456b895ef74fcc88cb7d9789f5ccd345a9df04f 681 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "form-count"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "&"
+leaf fn 5 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/cljs-params-variadic?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cljs-params-variadic?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01pv"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cljs-params-variadic?" ["pv"] [1 :let "and__0" [2 :any "no-axiom form-vector?"] [3 :if [4 :var "and__0"] [5 :loop [["i" [6 :const 0]]] [7 :if [8 :any "no-axiom <"] [9 :if [10 :let "and__0'1" [11 :any "no-axiom reader-symbol?"] [12 :if [13 :var "and__0'1"] [14 :any "no-axiom ="] [15 :var "and__0'1"]]] [16 :const :true] [17 :recur [18 :any "no-axiom +"]]] [19 :const :false]]] [20 :var "and__0"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,25 +1,40 @@
 vs-record 1
 name vs.core/num-foldx
 source src/vs/core.vs
-span sha256:8dcc4db08d7b6e7a5d29a67d0b3b9dc39631d02d005c5f3a1632c1813303ebaf 489
-module fn fn.wasm sha256:c8e05634e2664224591a94cdd426b550cb5eddf60c12882925d65f1f51883200 1598 kind=1
+span sha256:bf0daaf6ef6850b5e90e62cd77ecfe3f5678e2fe3b40b7ca9a98993136317c74 553
+module fn fn.wasm sha256:35a11c5d6924874c35c3f473545c969051c00c86c53e17b4d8cc22509766b3da 5968 kind=1
+module meta meta.wasm sha256:3412e0922994a18eb597ec13ea531c3ef211a03824120828a38a13d7f49cc77e 660 kind=0
 leaf fn 0 "vs.core/rt-vcount"
-leaf fn 1 "values-equal"
-leaf fn 2 "Wrong number of args (0) passed to: "
-leaf fn 3 "-"
-leaf fn 4 "vs.core/prog--str--2"
-leaf fn 5 "throw-error"
-leaf fn 6 "vs.core/rt-seqat"
-leaf fn 7 "vs.core/num-negx"
-leaf fn 8 "vs.core/rt-nil?"
-leaf fn 9 "vs.core/num-cast"
-leaf fn 10 "vs.core/num-addx"
-leaf fn 11 "vs.core/num-subx"
-leaf fn 12 "vs.core/num-mulx"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "Wrong number of args (0) passed to: "
+leaf fn 5 "-"
+leaf fn 6 "vs.core/prog--str--2"
+leaf fn 7 "throw-error"
+leaf fn 8 "vs.core/rt-seqat"
+leaf fn 9 "vs.core/num-negx"
+leaf fn 10 "vs.core/rt-nil?"
+leaf fn 11 "vs.core/num-cast"
+leaf fn 12 "vs.core/num-addx"
+leaf fn 13 "vs.core/num-subx"
+leaf fn 14 "vs.core/num-mulx"
+leaf meta 0 "vs.core/num-foldx"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01num-foldx"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "\x01k"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-cast-number
 type 1 [:all [t0 t1] [[:Counted t0]] [:fn [[t0 t1] [:any [:no-summary "vs.core/num-negx"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/num-foldx" ["v" "k"] [1 :let "n" [2 :any "no-axiom vs.core/rt-vcount"] [3 :if [4 :any "no-axiom <"] [5 :if [6 :any "no-axiom ="] [7 :if [8 :any "no-axiom ="] [9 :const 1] [10 :if [11 :any "no-axiom ="] [12 :const 0] [13 :any "op throw"]]] [14 :let "a" [15 :any "no-axiom vs.core/rt-seqat"] [16 :if [17 :any "no-axiom ="] [18 :any "no-axiom vs.core/num-negx"] [19 :any "no-axiom vs.core/prog-h-cast-number"]]]] [20 :loop [["i" [21 :const 1]] ["acc" [22 :any "no-axiom vs.core/rt-seqat"]]] [23 :if [24 :any "no-axiom <"] [25 :let "b" [26 :any "no-axiom vs.core/rt-seqat"] [27 :recur [28 :any "no-axiom +"] [29 :if [30 :any "no-axiom ="] [31 :any "no-axiom vs.core/num-addx"] [32 :if [33 :any "no-axiom ="] [34 :any "no-axiom vs.core/num-subx"] [35 :any "no-axiom vs.core/num-mulx"]]]]] [36 :var "acc"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

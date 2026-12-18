@@ -2,33 +2,49 @@ vs-record 1
 name vs.wasm.encode/vt-bytes
 source src/vs/wasm/encode.vs
 span sha256:3e8d13be24a78033ef5beb49f19c6a0e26399046a711b072919ff61ae8a05d51 118
-module fn fn.wasm sha256:862f3305a4597a856ccd8f2b233cb7efc4a3e1033d5786c3a5938ce99171180b 1524 kind=1
+module fn fn.wasm sha256:d4dca0f7456a4d8b0a5b5d608fb0b267ee8823508fcc32cdd6292f25c214a77c 2858 kind=1
+module meta meta.wasm sha256:f1a97ca9e610d0b92deba01a96636e557d338c6e87f109edc266fc5a0b2b4d60 720 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
-leaf fn 1 "count"
-leaf fn 2 "nth"
-leaf fn 3 "vs.core/rt-kwblk?"
-leaf fn 4 "vs.core/rt-kw-text"
-leaf fn 5 "\x02:i32"
-leaf fn 6 "values-equal"
-leaf fn 7 "\x02:i64"
-leaf fn 8 "\x02:f32"
-leaf fn 9 "\x02:f64"
-leaf fn 10 "\x02:v128"
-leaf fn 11 "kernel-onedefn: value type "
-leaf fn 12 "str"
-leaf fn 13 "throw-error"
-leaf fn 14 "vs.wasm.encode/od-byte-state"
-leaf fn 15 "lookup-value"
-leaf fn 16 "deref"
-leaf fn 17 "second"
-leaf fn 18 "aget"
-leaf fn 19 "conj"
-leaf fn 20 "vs.core/rt-supersede"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "nth"
+leaf fn 5 "vs.core/rt-kwblk?"
+leaf fn 6 "vs.core/rt-kw-text"
+leaf fn 7 "\x02:i32"
+leaf fn 8 "identical?"
+leaf fn 9 "\x02:i64"
+leaf fn 10 "\x02:f32"
+leaf fn 11 "\x02:f64"
+leaf fn 12 "\x02:v128"
+leaf fn 13 "kernel-onedefn: value type "
+leaf fn 14 "str"
+leaf fn 15 "throw-error"
+leaf fn 16 "vs.wasm.encode/od-byte-state"
+leaf fn 17 "lookup-value"
+leaf fn 18 "deref"
+leaf fn 19 "second"
+leaf fn 20 "aget"
+leaf fn 21 "conj"
+leaf fn 22 "vs.core/rt-supersede"
+leaf meta 0 "vs.wasm.encode/vt-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vt-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ts"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/od-byte-str
 inline vs.wasm.encode/vt
 type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 t1]] [:fn [[t0] [:vec :none]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/vt-bytes" ["ts"] [1 :loop [["i" [2 :const 0]] ["v" [3 :op "vector" []]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom inc"] [8 :op "conj" ["any" "any"] [9 :var "v"] [10 :call "vs.wasm.encode/od-byte-str" [11 :call "vs.wasm.encode/vt" [12 :any "dom nth"]]]]] [13 :var "v"]]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

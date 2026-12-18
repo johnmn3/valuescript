@@ -2,22 +2,28 @@ vs-record 1
 name vs.analyzer/vs-analyze-child
 source src/vs/analyzer.vs
 span sha256:e52b818bf73d3b178e965072fbc8f98ca2f5badcedf1a9fd3b48982707ce7b58 98
-module fn fn.wasm sha256:d64a9565c3cf45bb55ba4af4b7377aafc43f4019914785f9bf81fcf1303dbc05 1237 kind=1
+module fn fn.wasm sha256:cef96c170081cc74f69466f3c102bc7275f80b76ed4a82475b6acad024a42536 396 kind=1
+module meta meta.wasm sha256:0dc170f8863450473dc7233d5de24f9d6fce4b60eee184ae1a4f1a467ac09c13 729 kind=0
 leaf fn 0 "vs.analyzer/vs-child-opts"
-leaf fn 1 "vs.analyzer/f1-walk-q"
-leaf fn 2 "lookup-value"
-leaf fn 3 "deref"
-leaf fn 4 "vs.analyzer-scope/sc-parent"
-leaf fn 5 "vs.analyzer/f1-top-name"
-leaf fn 6 "vs.analyzer/vs-analyze-root"
-leaf fn 7 "vs.analyzer-scope/nsc-name"
-leaf fn 8 "/"
-leaf fn 9 "str"
-leaf fn 10 "reset!"
-inline vs.analyzer/vs-analyze
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-analyze-child" ["form" "scope" "ns" "opts" "i"] [1 :call "vs.analyzer/vs-analyze" [2 :var "form"] [3 :var "scope"] [4 :var "ns"] [5 :call "vs.analyzer/vs-child-opts" [6 :var "opts"] [7 :var "i"]]]]
-cost none :callee 5
-layout value
+leaf fn 1 "vs.analyzer/vs-analyze"
+leaf meta 0 "vs.analyzer/vs-analyze-child"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-analyze-child"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01opts"
+leaf meta 13 "\x01i"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t0] :boolean t2] [:Join [:or :nil t1] :nil t3]] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0] [:or :nil t1] :long] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
+layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

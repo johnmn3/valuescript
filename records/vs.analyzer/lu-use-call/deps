@@ -1,8 +1,7 @@
-+
--
-<
+clojure.core/merge
 deref
 form-nth
+list
 nil?
 not
 reader-symbol-name
@@ -16,6 +15,13 @@ vs.analyzer/lu-use
 vs.analyzer/lu-use-from
 vs.analyzer/lu-x?
 vs.analyzer/starts-with
+vs.core/num-add
+vs.core/num-lt
+vs.core/num-sub
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core
 vs.macros/or-core

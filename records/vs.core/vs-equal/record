@@ -2,29 +2,47 @@ vs-record 1
 name vs.core/vs-equal
 source src/vs/core.vs
 span sha256:d17fb064468c7a7003bc16b992f2b5eb6acd14c2428e56196c4415c92635efeb 1734
-module fn fn.wasm sha256:dd88006336a72fd69fa772010cae8fbd7f5c4c9dfad3f80c7a222de09a6494ea 5030 kind=1
+module fn fn.wasm sha256:f06db22bbc4a222895d2de9450ee2523ed657a0b310b0f28b48ce58224a17be2 5096 kind=1
+module meta meta.wasm sha256:9671245c1e22a2ee629ffaff4dfa05bb278ad805136e1a2036352dce8db9d7c4 1451 kind=0
 leaf fn 0 "vs.core/strict-equal?"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.core/equal-maps"
 leaf fn 3 "vs.core/__vs-setSeqArm"
 leaf fn 4 "alength"
-leaf fn 5 "values-not-equal"
+leaf fn 5 "vs.core/num-not-equals"
 leaf fn 6 "vs.core/rt-scope-open-mark"
-leaf fn 7 "vs.core/num-double"
-leaf fn 8 "aget"
-leaf fn 9 "vs.core/set-has-arm"
-leaf fn 10 "vs.core/equal-seqs"
-leaf fn 11 "vs.core/coll-equal-rest"
-leaf fn 12 "vs.core/coll-node?"
-leaf fn 13 "vs.core/coll-lazy?"
+leaf fn 7 "vs.core/num-ge"
+leaf fn 8 "vs.core/num-double"
+leaf fn 9 "aget"
+leaf fn 10 "vs.core/set-has-arm"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "vs.core/equal-seqs"
+leaf fn 13 "vs.core/coll-equal-rest"
+leaf fn 14 "vs.core/coll-node?"
+leaf fn 15 "vs.core/coll-lazy?"
+leaf meta 0 "vs.core/vs-equal"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-equal"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Structural equality (Clojure `=` semantics), grounded in core.vs:\x0a   a type-byte-dispatched STRUCTURAL WALK \xe2\x80\x94 never a seal digest (see\x0a   the block comment above). Host `===` short-circuits first (covers\x0a   identity, nil/nil, and every scalar). Two distinct Refs dispatch on\x0a   the type byte: maps (0x16/0xED, any mix) compare order-independent;\x0a   sets (0xEE) order-independent; vecs/lists (0x12/0x13, any mix)\x0a   positional; everything recurses through `vs-equal`. Two known\x0a   collections of different categories are unequal; any other Ref\x0a   pair (deftype / typed-array / unknown) takes `coll-equal-rest`.\x0a   A non-Ref pair that is not `===` is unequal (a Cons/LazySeq pair\x0a   goes through `coll-equal-rest`, which answers false for it)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01b"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.core/consish?
 inline vs.core/equal-sets
 inline vs.core/known-collection-type?
 inline vs.core/map-type?
 inline vs.core/sequential-type?
 type 1 [:fn [[[:any [:no-summary "vs.core/vector-nth-arm"]] [:any [:no-summary "vs.core/vector-nth-arm"]]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/vs-equal" ["a" "b"] [1 :if [2 :any "no-axiom vs.core/strict-equal?"] [3 :const :true] [4 :if [5 :if [6 :any "no-axiom ref-instance?"] [7 :any "no-axiom ref-instance?"] [8 :const :false]] [9 :let "tba" [10 :any "no-axiom type-byte"] [11 :let "tbb" [12 :any "no-axiom type-byte"] [13 :if [14 :if [15 :any "no-axiom vs.core/map-type?"] [16 :any "no-axiom vs.core/map-type?"] [17 :const :false]] [18 :any "no-axiom vs.core/equal-maps"] [19 :if [20 :if [21 :any "no-axiom ="] [22 :any "no-axiom ="] [23 :const :false]] [24 :any "no-axiom vs.core/equal-sets"] [25 :if [26 :if [27 :any "no-axiom vs.core/sequential-type?"] [28 :any "no-axiom vs.core/sequential-type?"] [29 :const :false]] [30 :any "no-axiom vs.core/equal-seqs"] [31 :if [32 :if [33 :any "no-axiom vs.core/known-collection-type?"] [34 :any "no-axiom vs.core/known-collection-type?"] [35 :const :false]] [36 :const :false] [37 :any "no-axiom vs.core/coll-equal-rest"]]]]]]] [38 :if [39 :if [40 :any "no-axiom vs.core/consish?"] [41 :const :true] [42 :any "no-axiom vs.core/consish?"]] [43 :any "no-axiom vs.core/coll-equal-rest"] [44 :const :false]]]]]
-cost none :any 2
 layout value collection
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

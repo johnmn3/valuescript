@@ -4,6 +4,7 @@ source src/vs/core.vs
 span sha256:b3d74faf95acbc5e7d75b7d86d8d0f47940b6c14dbcc0ee313db15485191da28 75
 module fn fn.wasm sha256:617f5dac7d8f1de1fcb75132280eed33f74b2f4f09059af41d0c7715f91381fd 455 kind=1
 module clo-4fc2946006f909c0 clo-4fc2946006f909c0.wasm sha256:7c547dfe325bab0644301e7e10d1c59f352d50ad6659e989c6a959b7e88cbc1f 1106 kind=1 cid=clo-4fc2946006f909c0 capc=1 argc=1
+module meta meta.wasm sha256:6c6aa05980d866b283e00dce241ce871aa7ddf79cb5606d72ed9edbc947d59e9 663 kind=0
 leaf fn 0 "clo-4fc2946006f909c0"
 leaf fn 1 "vs.core/rt-xf-new"
 leaf fn 2 "vs.core/prog-h-xf-face"
@@ -21,11 +22,22 @@ leaf clo-4fc2946006f909c0 10 "vs.core/rt-nil"
 leaf clo-4fc2946006f909c0 11 "vs.core/prog--nth--3"
 leaf clo-4fc2946006f909c0 12 "vs.core/prog-h-entry-cce"
 leaf clo-4fc2946006f909c0 13 "vs.core/rt-call1"
+leaf meta 0 "vs.core/prog--replace--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--replace--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sm"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--map--1
 inline vs.core/prog-h-replace1
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-xf-callable"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--replace--1" ["sm"] [1 :any "no-axiom vs.core/prog--map--1"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

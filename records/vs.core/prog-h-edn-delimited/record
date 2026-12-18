@@ -1,20 +1,36 @@
 vs-record 1
 name vs.core/prog-h-edn-delimited
 source src/vs/core.vs
-span sha256:288239c06441794c0d73fb735a215fa720b0ebb4eb9873e6ff8cae4d9dffe312 334
-module fn fn.wasm sha256:c8f27f69e3e468fb9f99bd7ab583729ff978acaffe3435bd5008164b0f1a2012 805 kind=1
+span sha256:6fdddebe8a4b196ec5fe773a3e2c22951bd57972244bcc24e5d7e92963bc355e 366
+module fn fn.wasm sha256:acc67d09100e9e2af87fe3fb4f5081549c283f32239448618635d644497e1ab6 1732 kind=1
+module meta meta.wasm sha256:7981c84881749e30e0e511df4f8030f28984db382f02aa2407dd4842f82540bf 709 kind=0
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/prog-h-edn-read"
 leaf fn 3 "vs.core/prog--nth--3"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.core/rt-vec0"
-leaf fn 6 "vs.core/rt-vconj-lin"
-leaf fn 7 "vs.core/rt-accpush"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.core/rt-vec0"
+leaf fn 7 "vs.core/rt-vconj-lin"
+leaf fn 8 "vs.core/rt-accpush"
+leaf meta 0 "vs.core/prog-h-edn-delimited"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-edn-delimited"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "\x01i"
+leaf meta 11 "\x01opts"
+leaf meta 12 "\x01d"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--vector--2
 type 1 [:all [t0 t1 t2 t3] [[:Get t1 [:key :default] t2] [:Get t1 [:key :readers] t3]] [:fn [[t0 :nil t1 :long] [:any :recursive-type]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-edn-delimited" ["v" "i" "opts" "d"] [1 :let "o" [2 :any "no-axiom vs.core/rt-accnew"] [3 :loop [["j" [4 :var "i"]]] [5 :let "r" [6 :any "no-axiom vs.core/prog-h-edn-read"] [7 :let "t" [8 :any "no-axiom vs.core/prog--nth--3"] [9 :if [10 :any "no-axiom ="] [11 :any "no-axiom vs.core/prog--vector--2"] [12 :let "_" [13 :any "no-axiom vs.core/rt-accpush"] [14 :recur [15 :any "no-axiom vs.core/prog--nth--3"]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

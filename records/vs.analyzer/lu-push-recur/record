@@ -1,30 +1,51 @@
 vs-record 1
 name vs.analyzer/lu-push-recur
 source src/vs/analyzer.vs
-span sha256:6c51cf39f29600e859da952c44dc12495baa05a45778f5dc4c8ebe28a8bda62f 864
-module fn fn.wasm sha256:2e87c5cdfc41910e8ff8bd0813bb244c50a076ee4a30cdd45290f67152c367b1 2626 kind=1
+span sha256:3da37a21be12d57ed140e8ad6874b8081a6ddcc635e7dbd56ffef121a657f403 972
+module fn fn.wasm sha256:efe8423bfc893a52e708c622518f94bf526ede8ce6cccbbc01aca2da21f54dbe 4808 kind=1
+module meta meta.wasm sha256:66560ba04791c2acf7e2d9606e89759fdcf29d16e97fc9a4b8ad392c27b57117 677 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "js-length"
-leaf fn 3 "vs.analyzer/lu-mentions?"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.analyzer/lu-then"
-leaf fn 6 "vs.analyzer/mx-gensym-n"
-leaf fn 7 "lookup-value"
-leaf fn 8 "deref"
-leaf fn 9 "reset!"
-leaf fn 10 "vs.analyzer/mx-gensym-tag"
-leaf fn 11 "str"
-leaf fn 12 "vs.analyzer/reader-accum-new"
-leaf fn 13 "vs.analyzer/reader-accum-push"
-leaf fn 14 "lu__a"
-leaf fn 15 "_"
-leaf fn 16 "vs.reader-host/sym"
-leaf fn 17 "let*"
-leaf fn 18 "vs.analyzer/make-vector"
-leaf fn 19 "rt-drop-own"
-leaf fn 20 "vs.core"
-leaf fn 21 "vs.analyzer/make-list"
+leaf fn 1 "vs.core/num-sub"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "js-length"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.analyzer/lu-mentions?"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "vs.analyzer/lu-then"
+leaf fn 9 "vs.analyzer/mx-gensym-n"
+leaf fn 10 "lookup-value"
+leaf fn 11 "deref"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "reset!"
+leaf fn 14 "vs.analyzer/mx-gensym-tag"
+leaf fn 15 "str"
+leaf fn 16 "vs.analyzer/reader-accum-new"
+leaf fn 17 "vs.analyzer/reader-accum-push"
+leaf fn 18 "lu__a"
+leaf fn 19 "_"
+leaf fn 20 "vs.reader-host/sym"
+leaf fn 21 "vs.core/num-le"
+leaf fn 22 "let*"
+leaf fn 23 "vs.analyzer/make-vector"
+leaf fn 24 "rt-drop-own"
+leaf fn 25 "vs.core"
+leaf fn 26 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/lu-push-recur"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lu-push-recur"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01xs"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/lu-drops-onto
@@ -32,8 +53,5 @@ inline vs.analyzer/lu-mentions-any?
 inline vs.analyzer/lu-sym
 inline vs.analyzer/mx-next-n
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/lu-push-recur" ["f" "xs"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "k" [4 :loop [["j" [5 :any "no-axiom -"]]] [6 :if [7 :any "no-axiom <"] [8 :const 0] [9 :if [10 :call "vs.analyzer/lu-mentions-any?" [11 :any "no-axiom form-nth"] [12 :var "xs"]] [13 :var "j"] [14 :recur [15 :any "no-axiom -"]]]]] [16 :if [17 :any "no-axiom ="] [18 :call "vs.analyzer/lu-then" [19 :var "xs"] [20 :var "f"]] [21 :let "base" [22 :call "vs.analyzer/mx-next-n"] [23 :let "r" [24 :loop [["j'1" [25 :const 1]] ["bs" [26 :call "vs.analyzer/reader-accum-new"]] ["args" [27 :call "vs.analyzer/accumulator-1" [28 :any "no-axiom form-nth"]]]] [29 :if [30 :any "no-axiom <"] [31 :if [32 :any "no-axiom <="] [33 :let "t" [34 :call "vs.analyzer/lu-sym" [35 :any "no-axiom str"]] [36 :recur [37 :any "no-axiom +"] [38 :call "vs.analyzer/reader-accum-push" [39 :call "vs.analyzer/reader-accum-push" [40 :var "bs"] [41 :var "t"]] [42 :any "no-axiom form-nth"]] [43 :call "vs.analyzer/reader-accum-push" [44 :var "args"] [45 :var "t"]]]] [46 :recur [47 :any "no-axiom +"] [48 :var "bs"] [49 :call "vs.analyzer/reader-accum-push" [50 :var "args"] [51 :any "no-axiom form-nth"]]]] [52 :call "vs.analyzer/accumulator-2" [53 :var "bs"] [54 :var "args"]]]] [55 :call "vs.analyzer/make-list" [56 :call "vs.analyzer/reader-accum-push" [57 :call "vs.analyzer/lu-drops-onto" [58 :call "vs.analyzer/accumulator-2" [59 :call "vs.analyzer/lu-sym" [60 :const :other]] [61 :call "vs.analyzer/make-vector" [62 :any "no-axiom js-nth"]]] [63 :var "xs"]] [64 :call "vs.analyzer/make-list" [65 :any "no-axiom js-nth"]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

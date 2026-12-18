@@ -1,0 +1,32 @@
+vs-record 1
+name vs.cost.infer/rec-new
+source src/vs/cost/infer.vs
+span sha256:15e880f0a8f2b23da092d44c0bddf6a8bbb4b72044f738f8886fb7674e3dff3d 189
+module fn fn.wasm sha256:91c5133abcc0cc9bc0360534261e5f3e8c9892bd5cb65148a913fd09c67dd085 652 kind=1
+module meta meta.wasm sha256:8bd14404f19ae85c5cb079145b6ed434bac1b9b9ae9a8fc3d1cc367bfd292b72 843 kind=0
+leaf fn 0 "\x02:op"
+leaf fn 1 "nth"
+leaf fn 2 "identical?"
+leaf fn 3 "record"
+leaf fn 4 "vs.core/num-equals"
+leaf meta 0 "vs.cost.infer/rec-new"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rec-new"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the record type q CIR node x constructs, [i :op \"record\" reps [j :const q] \xe2\x80\xa6], else nil"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2 t3] [[:Join t2 :nil t1] [:Seqable t0 t3] [:Seqable t3 t2]] [:fn [[t0] t1]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

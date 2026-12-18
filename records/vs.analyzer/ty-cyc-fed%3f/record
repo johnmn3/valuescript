@@ -2,32 +2,46 @@ vs-record 1
 name vs.analyzer/ty-cyc-fed?
 source src/vs/analyzer.vs
 span sha256:7c58b300abdd5cd7c37c9c225911b614b0b89db86dc171d3c01c3504170f983a 826
-module fn fn.wasm sha256:f1d01f579046ed3b1a323fb7ccdeb5d567c97be4f9104f14df57969e56a7d56c 2592 kind=1
+module fn fn.wasm sha256:b091ca5baf29ac0cf4c7e49430ccacfc5797766adc346fa2fc401c019af11cbf 2720 kind=1
+module meta meta.wasm sha256:4016703ae899edad6f94b6219f49e0c144c5cdfe7f344ad592d9bec7d0d6fb9d 661 kind=0
 leaf fn 0 "vs.analyzer/ty-ss"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.analyzer/ty-sub"
 leaf fn 4 "nth"
-leaf fn 5 "count"
-leaf fn 6 "get"
-leaf fn 7 "some?"
-leaf fn 8 ":Arith"
-leaf fn 9 "values-equal"
-leaf fn 10 ":Join"
-leaf fn 11 ":Get"
-leaf fn 12 ":Assoc"
-leaf fn 13 ":Dissoc"
-leaf fn 14 ":Conj"
-leaf fn 15 ":Seqable"
-leaf fn 16 ":Reducible"
-leaf fn 17 ":Associative"
-leaf fn 18 ":Call"
-leaf fn 19 "vs.analyzer/ty-walk-in"
-leaf fn 20 "string?"
+leaf fn 5 "vs.core/rt-count-raw"
+leaf fn 6 "vs.core/char-count"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "get"
+leaf fn 9 "some?"
+leaf fn 10 ":Arith"
+leaf fn 11 "vs.core/num-equals"
+leaf fn 12 ":Join"
+leaf fn 13 ":Get"
+leaf fn 14 ":Assoc"
+leaf fn 15 ":Dissoc"
+leaf fn 16 ":Conj"
+leaf fn 17 ":Seqable"
+leaf fn 18 ":Reducible"
+leaf fn 19 ":Associative"
+leaf fn 20 ":Call"
+leaf fn 21 "vs.analyzer/ty-walk-in"
+leaf fn 22 "string?"
+leaf meta 0 "vs.analyzer/ty-cyc-fed?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-cyc-fed?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ps"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-out-ix
 type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t0] [:Counted t1] [:Join t1 t2 t3] [:Join t3 t1 t2] [:Seqable t0 t4] [:Seqable t4 t1]] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-cyc-fed?" ["ps"] [1 :let "st" [2 :any "dom deref"] [3 :let "sub" [4 :any "dom deref"] [5 :if [6 :any "no-axiom nil?"] [7 :const :true] [8 :let "w" [9 :any "dom nth"] [10 :let "dead" [11 :any "dom nth"] [12 :loop [["i" [13 :const 0]]] [14 :if [15 :any "no-axiom <"] [16 :if [17 :any "no-axiom some?"] [18 :recur [19 :any "no-axiom +"]] [20 :let "p" [21 :any "dom nth"] [22 :let "ix" [23 :call "vs.analyzer/ty-out-ix" [24 :any "dom nth"]] [25 :if [26 :if [27 :any "no-axiom nil?"] [28 :const :true] [29 :any "no-axiom ="]] [30 :recur [31 :any "no-axiom +"]] [32 :let "o" [33 :call "vs.analyzer/ty-walk-in" [34 :var "sub"] [35 :any "dom nth"]] [36 :if [37 :any "no-axiom string?"] [38 :if [39 :any "no-axiom some?"] [40 :const :true] [41 :recur [42 :any "no-axiom +"]]] [43 :const :true]]]]]]] [44 :const :false]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

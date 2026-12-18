@@ -3,11 +3,23 @@ name vs.jit-wasm/uni-mcn-fi
 source src/vs/jit_wasm.vs
 span sha256:c715f6370becf53472ee15e72d1abfa31700302a5e84a9db61666e5dfde57731 78
 module fn fn.wasm sha256:5ff1d1c1b3a657729074794da2828bd727780586219d2efca1ed0c079eec16f5 626 kind=1
+module meta meta.wasm sha256:4464691cecb2f8b0b9d16486cffb05e38b96266e15003e35ac7a88636cd34f8e 659 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "_mcnFi"
+leaf meta 0 "vs.jit-wasm/uni-mcn-fi"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01uni-mcn-fi"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:interop "_mcnFi"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/uni-mcn-fi" ["mb"] [1 :if [2 :var "mb"] [3 :if [4 :any "no-axiom nil?"] [5 :const -1] [6 :any "op interop-prop"]] [7 :const -1]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

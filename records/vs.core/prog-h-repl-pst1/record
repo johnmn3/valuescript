@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-repl-pst1
 source src/vs/core.vs
-span sha256:31e30a3b440d3a52fae3c9636a6cea186088d8981d583a97967bf0432778e5ae 418
-module fn fn.wasm sha256:0678c96c643445569d1da72585781975b47b50f5b978333cf77a2185c6d6ba45 1009 kind=1
+span sha256:c45a60836056f120bb961bddbccd6ffe2d8d2fc9732bf5e7b17bae8ac6a8d80f 522
+module fn fn.wasm sha256:cdefca9ea63030a4cbd42bceb84ec2b2acb4a72f14883fcd74e8078aaa627838 975 kind=1
+module meta meta.wasm sha256:5be8d07788568cddbb83513eab6511af5ac93cd30a0bcbf634c26234959e373b 677 kind=0
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/-c2-get3"
@@ -10,20 +11,33 @@ leaf fn 3 "vs.core/prog-h-str1"
 leaf fn 4 "."
 leaf fn 5 "vs.core/rt-str-find-last"
 leaf fn 6 "vs.core/rt-nil?"
-leaf fn 7 "vs.core/rt-strlen"
-leaf fn 8 "vs.core/rt-ssub"
-leaf fn 9 "\x02:message"
-leaf fn 10 "\x02:data"
-leaf fn 11 "vs.core/rt-scat"
-leaf fn 12 " "
-leaf fn 13 ""
-leaf fn 14 "vs.core/vs-pr-str"
-leaf fn 15 "\x0a"
-leaf fn 16 "vs.core/rt-write"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "vs.core/rt-strlen"
+leaf fn 9 "vs.core/rt-ssub"
+leaf fn 10 "\x02:message"
+leaf fn 11 "\x02:data"
+leaf fn 12 "vs.core/rt-scat"
+leaf fn 13 " "
+leaf fn 14 ""
+leaf fn 15 "vs.core/vs-pr-str"
+leaf fn 16 "\x0a"
+leaf fn 17 "vs.core/rt-write"
+leaf meta 0 "vs.core/prog-h-repl-pst1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-repl-pst1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "\x01lead"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-println
 type 1 [:all [t0] [] [:fn [[[:any :call-any] t0] [:any [:no-summary "vs.core/rt-write"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-repl-pst1" ["t" "lead"] [1 :let "cls" [2 :any "no-axiom vs.core/prog-h-str1"] [3 :let "k" [4 :any "no-axiom vs.core/rt-str-find-last"] [5 :let "sn" [6 :if [7 :any "no-axiom vs.core/rt-nil?"] [8 :var "cls"] [9 :any "no-axiom vs.core/rt-ssub"]] [10 :let "msg" [11 :any "no-axiom vs.core/-c2-get3"] [12 :let "d" [13 :any "no-axiom vs.core/-c2-get3"] [14 :any "no-axiom vs.core/prog-h-println"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

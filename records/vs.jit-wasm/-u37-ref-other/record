@@ -1,19 +1,35 @@
 vs-record 1
 name vs.jit-wasm/-u37-ref-other
 source src/vs/jit_wasm.vs
-span sha256:fa47954716240595444677e7c2f31fed9421493dd6201800d7f4b128d2bd9f7a 596
-module fn fn.wasm sha256:6e22bc8dfb9794908adb4407f14e0ac7e07a4004c014338ddbe8afff263b2e63 1273 kind=1
+span sha256:05bce40b4a9af5801c13c8e8c321770fed2168822139291d0761346aaca8e408 608
+module fn fn.wasm sha256:2b65b75f890f09b850db88ebccc6de3caaf84f006d329456507ca174c9b329aa 2210 kind=1
+module meta meta.wasm sha256:ba142327fcf70223da8e90b8f3cca7465db4e4d70cea99a797d8678f688f84e6 681 kind=0
 leaf fn 0 "number?"
 leaf fn 1 "vs.jit-wasm/-cid-byte"
 leaf fn 2 "str"
 leaf fn 3 "vs.jit-wasm/wasm-intern-str"
 leaf fn 4 "vs.jit-wasm/-cid-leaf"
-leaf fn 5 "values-equal"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.core/num-int"
+leaf fn 7 "vs.core/num-bnot"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf meta 0 "vs.jit-wasm/-u37-ref-other"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-u37-ref-other"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01hash"
+leaf meta 10 "\x01w"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-cid-i32
 inline vs.jit-wasm/-cid-leaf?
 type 1 [:all [t0 t1 t2] [[:Join t0 :nil t2]] [:fn [[t0 t1] t0]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/-u37-ref-other" ["hash" "w"] [1 :if [2 :any "no-axiom number?"] [3 :call "vs.jit-wasm/-cid-leaf" [4 :call "vs.jit-wasm/-cid-byte" [5 :var "hash"] [6 :const 5]] [7 :call "vs.jit-wasm/wasm-intern-str" [8 :any "no-axiom str"]]] [9 :if [10 :call "vs.jit-wasm/-cid-leaf?" [11 :var "w"]] [12 :call "vs.jit-wasm/-cid-leaf" [13 :call "vs.jit-wasm/-cid-byte" [14 :var "hash"] [15 :const 4]] [16 :var "w"]] [17 :call "vs.jit-wasm/-cid-i32" [18 :call "vs.jit-wasm/-cid-byte" [19 :var "hash"] [20 :const 6]] [21 :call "vs.jit-wasm/frame-slot-int" [22 :var "w"] [23 :const -6]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

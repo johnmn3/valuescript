@@ -2,18 +2,35 @@ vs-record 1
 name vs.jit-wasm/-u37-ref-word
 source src/vs/jit_wasm.vs
 span sha256:2cb84004f9805f9b8eaa5a9d9e452ebabdc9250eb424f36d44f3be832b76ac25 1075
-module fn fn.wasm sha256:54cbd852d77d81a67dbe44a36af498ad805ab5b4525e43a73c7ce978ea56872b 2596 kind=1
+module fn fn.wasm sha256:7ee0c661dca0d645c2b8ea45d5ee931fc2ad0ffb3d619582ad6fc9362f47a306 3227 kind=1
+module meta meta.wasm sha256:01be21b19a46f8bedbb65a895130aa386bc796dcf4b24505354d86f19303a0aa 698 kind=0
 leaf fn 0 "vs.jit-wasm/ir-node-field"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.jit-wasm/ir-node-shape-index"
-leaf fn 3 "greater-or-equal"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/num-bnot"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 6 "vs.core/num-ge"
+leaf meta 0 "vs.jit-wasm/-u37-ref-word"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-u37-ref-word"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01hash"
+leaf meta 10 "\x01node"
+leaf meta 11 "\x01fname"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-ir-node-block?
 inline vs.jit-wasm/-ir-slab-list?
 inline vs.jit-wasm/-ir-slab-type-key
 inline vs.jit-wasm/-u37-off?
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/-u37-ref-word" ["hash" "node" "fname"] [1 :let "p" [2 :call "vs.jit-wasm/ir-node-field" [3 :call "vs.jit-wasm/-ir-slab-type-key" [4 :var "node"]] [5 :var "fname"]] [6 :if [7 :any "no-axiom <"] [8 :const nil] [9 :let "w" [10 :call "vs.jit-wasm/frame-slot-offset" [11 :var "node"] [12 :any "no-axiom bit-shift-right"]] [13 :if [14 :any "no-axiom not"] [15 :const nil] [16 :let "tk" [17 :call "vs.jit-wasm/-ir-slab-type-key" [18 :var "w"]] [19 :if [20 :any "no-axiom ="] [21 :const nil] [22 :if [23 :any "no-axiom ="] [24 :let "q" [25 :call "vs.jit-wasm/frame-slot-int" [26 :var "w"] [27 :const -2]] [28 :if [29 :any "no-axiom <"] [30 :var "w"] [31 :if [32 :any "no-axiom ="] [33 :const nil] [34 :if [35 :let "or__0" [36 :call "vs.jit-wasm/-ir-slab-list?" [37 :var "q"]] [38 :if [39 :var "or__0"] [40 :var "or__0"] [41 :call "vs.jit-wasm/-ir-node-block?" [42 :var "q"]]]] [43 :var "q"] [44 :var "w"]]]]] [45 :var "w"]]]]]]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

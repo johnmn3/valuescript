@@ -2,15 +2,32 @@ vs-record 1
 name vs.wasm.encode/invoke-name
 source src/vs/wasm/encode.vs
 span sha256:af02c5f0b7ab0e6ea3e906972804c3e3fb6413c8a7c817108b7f7d755c813f06 230
-module fn fn.wasm sha256:d07731c65223bd57a287d832877241d0c1ffa264ab9c998060eb5f6e3344684f 693 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "\x01invoke-d0"
-leaf fn 2 "\x01invoke-d1"
-leaf fn 3 "\x01invoke-d2"
-leaf fn 4 "\x01invoke-d3"
+module fn fn.wasm sha256:2e0f72c0d3680338e6c940fb38590893114b73c62c1a663fa8bae56bf68b9598 1648 kind=1
+module meta meta.wasm sha256:09d67084d73aa4c3af5104ddb9fcdfa37a1a8f8722867ce1780762ad57c3fa70 881 kind=0
+leaf fn 0 "\x01invoke-d0"
+leaf fn 1 "\x01invoke-d1"
+leaf fn 2 "\x01invoke-d2"
+leaf fn 3 "\x01invoke-d3"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-equals"
+leaf meta 0 "vs.wasm.encode/invoke-name"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01invoke-name"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the module-local name of invoke.d<k> (a literal symbol each, compared by =: a symbol's str is its marker string here)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01k"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :string]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/invoke-name" ["k"] [1 :if [2 :any "no-axiom ="] [3 :any "op quote"] [4 :if [5 :any "no-axiom ="] [6 :any "op quote"] [7 :if [8 :any "no-axiom ="] [9 :any "op quote"] [10 :any "op quote"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

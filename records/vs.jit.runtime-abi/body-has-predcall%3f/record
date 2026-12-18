@@ -3,10 +3,22 @@ name vs.jit.runtime-abi/body-has-predcall?
 source src/vs/jit/runtime_abi.vs
 span sha256:7910637dbf82e2ea459344f8734a85f5394826f0c6792b0696d68035a3b431a1 69
 module fn fn.wasm sha256:5265b90ba94c0872746f87ff05ad21a9d96b756c127a5bbf1d46b87c944abaaf 366 kind=1
+module meta meta.wasm sha256:de17246258a1234de2b7e3e47d65e63e4ce6da9fb787012a9916f4acc405d553 688 kind=0
 leaf fn 0 "vs.jit-wasm/-body-has-predcall-slab"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit-wasm/-body-has-predcall-slab"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.runtime-abi/body-has-predcall?" ["f"] [1 :call "vs.jit-wasm/-body-has-predcall-slab" [2 :var "f"]]]
-cost none :callee 1
+leaf meta 0 "vs.jit.runtime-abi/body-has-predcall?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.runtime-abi"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01body-has-predcall?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

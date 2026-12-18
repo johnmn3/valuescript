@@ -1,13 +1,26 @@
 vs-record 1
 name vs.core/prog--juxt--2
 source src/vs/core.vs
-span sha256:bc79bebcd94fa6372cb01b107c07494fc2986c44823383b0b2f92df61e9e3027 46
+span sha256:0b163e39a32727f3f2614a70e4267ca76e8037cf318d7d98361e19070d5c0da6 54
 module fn fn.wasm sha256:2a5c856557d53bbc94761710784ab3002953f2ba650ad1f29dd6be446700328a 380 kind=1
+module meta meta.wasm sha256:ea37d1bb49df71443daf651848024fa773df5459f49796f4774967b97b1a243b 668 kind=0
 leaf fn 0 "vs.core/rt-vec-lit"
 leaf fn 1 "vs.core/rt-fobj-jxt"
+leaf meta 0 "vs.core/prog--juxt--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--juxt--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-fobj-jxt"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--juxt--2" ["a" "b"] [1 :any "no-axiom vs.core/rt-fobj-jxt"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

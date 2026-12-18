@@ -2,12 +2,25 @@ vs-record 1
 name vs.core/prog--number-positive?
 source src/vs/core.vs
 span sha256:77fae2e182e5359e3493deb5ef3ef5f59554fdd77d69e85a3990d6facee82d83 48
-module fn fn.wasm sha256:c7bea098e886d608a67812ff669cd02ad5c0b810a09bb9f12d52f311661d6dd5 405 kind=1
+module fn fn.wasm sha256:5c2f6dc610ea6ff97720f9d9e693ee91755e305431d5085f6f61166cebec234c 497 kind=1
+module meta meta.wasm sha256:50771c7c95e709b17ab42fb5ddbee0f0d01faae1180ac49f03406af7ce557627 674 kind=0
 leaf fn 0 "vs.core/rt-num"
+leaf fn 1 "vs.core/num-gt"
+leaf meta 0 "vs.core/prog--number-positive?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--number-positive?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--pos?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--number-positive?" ["x"] [1 :any "no-axiom vs.core/prog--pos?"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

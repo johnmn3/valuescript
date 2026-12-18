@@ -2,15 +2,28 @@ vs-record 1
 name vs.analyzer/def-reads-local?
 source src/vs/analyzer.vs
 span sha256:0c91e940fa47723eda1e8b69c9e59764367e363a47cc71d85588b02c36cbeedd 196
-module fn fn.wasm sha256:b0d823e81e76c3a4f3ff08545df02dc0ddc7965a68c2afda6f3a387571f2dac7 1488 kind=1
+module fn fn.wasm sha256:06804413305cce327ecbb8e0f17e358ef49742f29392fe71e094fbc0c4bd98e2 1510 kind=1
+module meta meta.wasm sha256:7c0736987134ffd49e8486887a6516f2a88886a2edf4dcaba02afe8efa5bdea5 689 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
 leaf fn 3 "vs.analyzer/form-reads-local?"
+leaf meta 0 "vs.analyzer/def-reads-local?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01def-reads-local?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/def-local-init-idx
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/def-reads-local?" ["form" "scope"] [1 :let "i" [2 :call "vs.analyzer/def-local-init-idx" [3 :var "form"]] [4 :let "and__0" [5 :any "no-axiom not"] [6 :if [7 :var "and__0"] [8 :let "and__1" [9 :any "no-axiom reader-symbol?"] [10 :if [11 :var "and__1"] [12 :call "vs.analyzer/form-reads-local?" [13 :any "no-axiom form-nth"] [14 :var "scope"]] [15 :var "and__1"]]] [16 :var "and__0"]]]]]
-cost none :callee 2
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] [:or :boolean :nil]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

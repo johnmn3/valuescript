@@ -2,23 +2,37 @@ vs-record 1
 name vs.jit-wasm/w5-door-op
 source src/vs/jit_wasm.vs
 span sha256:8daaef54461c76169b1469e83155b42713f7b89c1384fdedd806e7f522b8de1a 239
-module fn fn.wasm sha256:2516cf4ddc4bab8173a03a5e3e93a31eb56a58417906651e82c1076da8e56dee 1496 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:c404b74ea18a8d1a780fe11f1c99983f58bf7e691239cbc1fded6c2ed38d9e0c 2056 kind=1
+module meta meta.wasm sha256:5f705c1a60f98e87a121af31519ce35a0b2d9a16203f621622a8da1d72a9ac59 675 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.jit-wasm/uni-callee-name"
 leaf fn 2 "vs.jit-wasm/w5-rung-opname"
-leaf fn 3 "greater-or-equal"
-leaf fn 4 "less-or-equal"
+leaf fn 3 "vs.core/num-ge"
+leaf fn 4 "vs.core/num-le"
 leaf fn 5 "args"
 leaf fn 6 "vs.jit-wasm/ir-get"
 leaf fn 7 "vs.jit-wasm/ir-count"
 leaf fn 8 "vs.jit-wasm/w5-rung-mt"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf meta 0 "vs.jit-wasm/w5-door-op"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-door-op"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01env"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-rung-op
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] :long]]]
 typed 0 any,any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-door-op" ["node" "env"] [1 :let "op" [2 :call "vs.jit-wasm/w5-rung-op" [3 :var "node"]] [4 :if [5 :let "and__0" [6 :any "no-axiom >="] [7 :if [8 :var "and__0"] [9 :let "and__1" [10 :any "no-axiom <="] [11 :if [12 :var "and__1"] [13 :any "no-axiom >="] [14 :var "and__1"]]] [15 :var "and__0"]]] [16 :if [17 :let "and__0'1" [18 :any "no-axiom ="] [19 :if [20 :var "and__0'1"] [21 :any "no-axiom ="] [22 :var "and__0'1"]]] [23 :const 0] [24 :var "op"]] [25 :const 0]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

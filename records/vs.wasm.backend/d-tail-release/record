@@ -2,21 +2,40 @@ vs-record 1
 name vs.wasm.backend/d-tail-release
 source src/vs/wasm/backend.vs
 span sha256:43436af5442977e8314de4263644fa7bbb9ceac79147b8ced63284cdb490ebed 550
-module fn fn.wasm sha256:92266845206eed706227318b832f75779bdcc29a84e7e53deea0a339843ed1c2 851 kind=1
+module fn fn.wasm sha256:400b0b7ff40a1e8eb6e7e38c34aac799f8c66252ef24d0d350943e48a4685e35 941 kind=1
+module meta meta.wasm sha256:b57483d7b459e1cad5cd0190baa9f7035375d73b3328c41ea8b70d3872650f05 989 kind=0
 leaf fn 0 "vs.jit-wasm/w5-hold-fi"
-leaf fn 1 "vs.jit-wasm/w5-hold-loop-id"
-leaf fn 2 "vs.jit-wasm/-vempty"
-leaf fn 3 "vs.jit-wasm/w5-hold-marks"
-leaf fn 4 "vs.wasm.backend/d-rel-all"
-leaf fn 5 "vs.compiler-utils/form-nth"
-leaf fn 6 "vs.jit-wasm/w5-sc-on?"
-leaf fn 7 "vs.jit-wasm/w5-sc-depth"
-leaf fn 8 "vs.jit-wasm/w5-sc-loop-base"
-leaf fn 9 "vs.wasm.backend/d-sc-close-all"
+leaf fn 1 "vs.core/num-ge"
+leaf fn 2 "vs.jit-wasm/w5-hold-loop-id"
+leaf fn 3 "vs.jit-wasm/-vempty"
+leaf fn 4 "vs.jit-wasm/w5-hold-marks"
+leaf fn 5 "vs.wasm.backend/d-rel-all"
+leaf fn 6 "vs.compiler-utils/form-nth"
+leaf fn 7 "vs.jit-wasm/w5-sc-on?"
+leaf fn 8 "vs.jit-wasm/w5-sc-depth"
+leaf fn 9 "vs.jit-wasm/w5-sc-loop-base"
+leaf fn 10 "vs.wasm.backend/d-sc-close-all"
+leaf meta 0 "vs.wasm.backend/d-tail-release"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-tail-release"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "jw/w5-emit-tail-release: a tail walk's leaf form v (type rmt) with the scope of every let and loop local of the loop's\x0a   depth ended, then (L24) every scope opened since the loop head closed with the value passing through"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01env"
+leaf meta 13 "\x01v"
+leaf meta 14 "\x01rmt"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/cx-mb
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.compiler-utils/form-conj"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-tail-release" ["cx" "env" "v" "rmt"] [1 :let "v'1" [2 :if [3 :any "no-axiom >="] [4 :call "vs.wasm.backend/d-rel-all" [5 :var "cx"] [6 :var "env"] [7 :call "vs.jit-wasm/w5-hold-marks" [8 :var "env"] [9 :call "vs.jit-wasm/w5-hold-loop-id" [10 :var "env"]] [11 :call "vs.jit-wasm/-vempty"]] [12 :var "v"] [13 :var "rmt"]] [14 :var "v"]] [15 :if [16 :call "vs.jit-wasm/w5-sc-on?" [17 :call "vs.wasm.backend/cx-mb" [18 :var "cx"]] [19 :var "env"]] [20 :call "vs.wasm.backend/d-sc-close-all" [21 :var "cx"] [22 :var "env"] [23 :call "vs.jit-wasm/w5-sc-depth" [24 :var "env"]] [25 :call "vs.jit-wasm/w5-sc-loop-base" [26 :var "env"]] [27 :var "v'1"] [28 :var "rmt"]] [29 :var "v'1"]]]]
-cost none :any 3
+type 1 [:all [t0 t1 t2 t3 t4] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t4]] [:fn [[t0 [:or :nil t1] t2 t3] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

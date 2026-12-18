@@ -2,7 +2,8 @@ vs-record 1
 name vs.wasm.backend/d-door-x
 source src/vs/wasm/backend.vs
 span sha256:7ccce712a773cb9592f78dd5b3f0f1a4ff1ef605113af40b6e57bc5f8c9831e9 1035
-module fn fn.wasm sha256:35fdab58dd4853c0574b618085d182f16f7147d245bed2e768983d10f23700ca 1389 kind=1
+module fn fn.wasm sha256:94db3a0d11bff44c75c6422518ca0a731dc56438b9e9c626892d358f652ef4fc 2478 kind=1
+module meta meta.wasm sha256:973b5da8bafb6827edcdfbe8b16f5fa8e9e7e9c71c026c65636b5e887b1518c2 1280 kind=0
 leaf fn 0 "l"
 leaf fn 1 "str"
 leaf fn 2 "vs.reader-host/sym"
@@ -10,25 +11,49 @@ leaf fn 3 "vs.jit-wasm/w5-door-begin!"
 leaf fn 4 "vs.wasm.backend/host-type"
 leaf fn 5 "lookup-value"
 leaf fn 6 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 7 "vs.compiler-utils/pair-form"
+leaf fn 7 "vs.form-runtime/formNth"
 leaf fn 8 "vs.jit-wasm/w5-door-end!"
-leaf fn 9 "\x01wasm\x00do"
-leaf fn 10 "\x01wasm\x00set!"
-leaf fn 11 "vs.compiler-utils/dsl-list3"
+leaf fn 9 "\x01wasm\x00set!"
+leaf fn 10 "vs.core/rt-flist3"
+leaf fn 11 "\x01wasm\x00do"
 leaf fn 12 "nth"
-leaf fn 13 "\x01wasm\x00if"
-leaf fn 14 "\x02:-"
-leaf fn 15 "values-equal"
-leaf fn 16 "\x02:f64"
-leaf fn 17 "\x02:i64"
-leaf fn 18 "long"
-leaf fn 19 "\x01wasm\x00f64-convert-i64"
-leaf fn 20 "vs.compiler-utils/dsl-list2"
-leaf fn 21 "vs.compiler-utils/dsl-list6"
+leaf fn 13 "\x02:f64"
+leaf fn 14 "\x02:i64"
+leaf fn 15 "long"
+leaf fn 16 "vs.core/num-equals"
+leaf fn 17 "\x01wasm\x00f64-convert-i64"
+leaf fn 18 "vs.core/rt-flist2"
+leaf fn 19 "\x01wasm\x00if"
+leaf fn 20 "\x02:-"
+leaf fn 21 "vs.core/rt-flist6"
+leaf fn 22 "vs.core/rt-lng-bits"
+leaf meta 0 "vs.wasm.backend/d-door-x"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-door-x"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "jw/w5-emit-door-x / w5-emit-door-x-end (THE TYPED CALL AT A DOOR, U2 step 5b): x boxed into the derived i32 scratch\x0a   l<ti>, then door (the door's own test and arms over it) \xe2\x80\x94 `(wasm/do (wasm/set! t x) door)`. When x itself reached the\x0a   typed site in door mode, that site gave the handle as x's form and left the call to the door:\x0a   `(wasm/if :- vt <the call> (wasm/do (wasm/set! t <the handle>) door) <tag 0: the payload raw, a long into the double\x0a   door converted>)`. The callee runs once"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01x"
+leaf meta 13 "\x01env"
+leaf meta 14 "\x01vt"
+leaf meta 15 "\x01ti"
+leaf meta 16 "\x01door"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "list"
+leaf meta 19 "zipmap"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list6
+inline vs.compiler-utils/pair-form
 inline vs.wasm.backend/lsym
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :long [:any [:no-summary "vs.jit-wasm/w5-mmap-scratch"]] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-door-x" ["cx" "x" "env" "vt" "ti" "door"] [1 :let "t" [2 :call "vs.wasm.backend/lsym" [3 :var "ti"]] [4 :let "old" [5 :call "vs.jit-wasm/w5-door-begin!" [6 :var "x"] [7 :var "vt"]] [8 :let "xf" [9 :call "vs.compiler-utils/pair-form" [10 :call "vs.wasm.backend/d-emit-as-boxed" [11 :var "cx"] [12 :var "x"] [13 :var "env"] [14 :any "op var"]]] [15 :let "tp" [16 :call "vs.jit-wasm/w5-door-end!" [17 :var "old"]] [18 :let "body" [19 :call "vs.compiler-utils/dsl-list3" [20 :any "op quote"] [21 :call "vs.compiler-utils/dsl-list3" [22 :any "op quote"] [23 :var "t"] [24 :var "xf"]] [25 :var "door"]] [26 :if [27 :any "no-axiom nil?"] [28 :var "body"] [29 :let "lp" [30 :call "vs.wasm.backend/lsym" [31 :any "dom nth"]] [32 :let "r" [33 :any "dom nth"] [34 :call "vs.compiler-utils/dsl-list6" [35 :any "op quote"] [36 :const :kw] [37 :if [38 :any "no-axiom ="] [39 :const :kw] [40 :const :kw]] [41 :any "dom nth"] [42 :var "body"] [43 :if [44 :let "and__0" [45 :any "no-axiom ="] [46 :if [47 :var "and__0"] [48 :any "no-axiom ="] [49 :var "and__0"]]] [50 :call "vs.compiler-utils/dsl-list2" [51 :any "op quote"] [52 :var "lp"]] [53 :var "lp"]]]]]]]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] :long [:any [:interop "_numboxScratch"]] [:any [:no-summary "vs.core/rt-flist6"]]] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

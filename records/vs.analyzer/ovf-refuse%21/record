@@ -3,12 +3,23 @@ name vs.analyzer/ovf-refuse!
 source src/vs/analyzer.vs
 span sha256:dd4acb6c533e245d6ef5429c0f6e4a1838a2b6ddb8eb863c0a73efcb05d35786 240
 module fn fn.wasm sha256:fc80a430ff83cd66356f8fdb2ca117556affbb8beec0c114050f47922f54179f 573 kind=1
+module meta meta.wasm sha256:d5098a16351e8e50897afba38a9fd66ec925646d649ba43bf7e1cc127240d184 644 kind=0
 leaf fn 0 "--vs-long-overflow is not a form of the language: the overflow mode is the command line's option --long-overflow wrap|throw (of vs run, eval, -e, compile, test and bench), never a program's text"
 leaf fn 1 "vs.reader/reader-error!"
+leaf meta 0 "vs.analyzer/ovf-refuse!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ovf-refuse!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-compile-error!
 type 1 [:fn [[] [:any [:no-summary "vs.reader/reader-error!"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ovf-refuse!" [] [1 :call "vs.analyzer/vs-compile-error!" [2 :const :other]]]
-cost none :callee 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,9 +1,7 @@
-+
--
-<
->=
+clojure.core/merge
 form-count
 form-nth
+list
 reader-symbol-name
 reader-symbol?
 str
@@ -19,4 +17,12 @@ vs.analyzer/form-slice
 vs.analyzer/make-list
 vs.analyzer/make-vector
 vs.analyzer/reader-symbol
+vs.core/num-add
+vs.core/num-ge
+vs.core/num-lt
+vs.core/num-sub
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

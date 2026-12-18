@@ -1,4 +1,5 @@
-+
+clojure.core/merge
+list
 vs.analyzer/accumulator-1
 vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push
@@ -7,4 +8,9 @@ vs.analyzer/wit-parse-node
 vs.analyzer/wit-parse-pos
 vs.analyzer/wit-parse-result
 vs.analyzer/wit-parse-type-or-underscore
+vs.core/num-add
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

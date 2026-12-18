@@ -2,19 +2,33 @@ vs-record 1
 name vs.analyzer/cljs-has-recur?
 source src/vs/analyzer.vs
 span sha256:6b715521c556ec6b6b040ee6bb02e3d2050eff0e9269044c18fe17b5c0fe05b4 773
-module fn fn.wasm sha256:c6f39ab15b30160066596a2c818a984769961fabd115b6094ec18def6ce14c3c 2490 kind=1
+module fn fn.wasm sha256:4d209a2c1be188d5c0011df8ccd1a6c7257d30d017ffefc828de2882e84dfdcd 2754 kind=1
+module meta meta.wasm sha256:f8927ceb9b99bc0e038027b5fdf79f9bc223e4f43edd8506b765a35c6ee5311c 668 kind=0
 leaf fn 0 "recur"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "form-count"
-leaf fn 3 "greater-than"
+leaf fn 3 "vs.core/num-gt"
 leaf fn 4 "js-nth"
 leaf fn 5 "loop"
 leaf fn 6 "fn"
 leaf fn 7 "fn*"
-leaf fn 8 "vs.analyzer/cljs-has-recur?"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "vs.analyzer/cljs-has-recur?"
+leaf meta 0 "vs.analyzer/cljs-has-recur?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cljs-has-recur?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "form-nth"]]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cljs-has-recur?" ["x"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :let "and__0" [4 :any "no-axiom nil?"] [5 :if [6 :var "and__0"] [7 :any "no-axiom ="] [8 :var "and__0"]]] [9 :if [10 :let "and__0'1" [11 :any "no-axiom form-list?"] [12 :if [13 :var "and__0'1"] [14 :let "and__1" [15 :any "no-axiom >"] [16 :if [17 :var "and__1"] [18 :let "and__2" [19 :any "no-axiom reader-symbol?"] [20 :if [21 :var "and__2"] [22 :let "or__0" [23 :any "no-axiom ="] [24 :if [25 :var "or__0"] [26 :var "or__0"] [27 :let "or__1" [28 :any "no-axiom ="] [29 :if [30 :var "or__1"] [31 :var "or__1"] [32 :any "no-axiom ="]]]]] [33 :var "and__2"]]] [34 :var "and__1"]]] [35 :var "and__0'1"]]] [36 :const :false] [37 :if [38 :let "or__0'1" [39 :any "no-axiom form-list?"] [40 :if [41 :var "or__0'1"] [42 :var "or__0'1"] [43 :any "no-axiom form-vector?"]]] [44 :loop [["i" [45 :const 0]]] [46 :if [47 :any "no-axiom <"] [48 :if [49 :call "vs.analyzer/cljs-has-recur?" [50 :any "no-axiom form-nth"]] [51 :const :true] [52 :recur [53 :any "no-axiom +"]]] [54 :const :false]]] [55 :const :false]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

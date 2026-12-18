@@ -1,7 +1,13 @@
-+
-<
+clojure.core/merge
+list
 vs.core/-c2-nth2
+vs.core/num-add
+vs.core/num-lt
 vs.core/prog--str--1
+vs.core/prog-h-def-meta!
 vs.core/rt-count
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
 vs.core/rt-scat
+vs.core/rt-var-of-fn
 vs.macros/defn-core

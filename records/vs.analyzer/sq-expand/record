@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/sq-expand
 source src/vs/analyzer.vs
-span sha256:64a86b21eadaec4db7841b54455de5f0bc1ea75af2d6117bc5d513fd4a737428 2088
-module fn fn.wasm sha256:851663fecd057929fee58909a70598492e34b6598ae847a300036fad97d1b849 5881 kind=1
+span sha256:5bffa67e08bd14f846eacbdd3a18b36407e77b68c9a82ead175fa9e6b36bc584 2196
+module fn fn.wasm sha256:2619771eda60fd805bb10ebf692922a644777edb40e79f815cf3691c9852453f 5903 kind=1
+module meta meta.wasm sha256:bb4d0afc8ff0c8b9bd637921a671e64fab0ca6d674bb1d789961b63ab26132e0 701 kind=0
 leaf fn 0 "vs.analyzer/sq-def-name"
 leaf fn 1 "vs.analyzer-scope/nsc-name"
 leaf fn 2 "/"
@@ -10,7 +11,7 @@ leaf fn 3 "str"
 leaf fn 4 "vs.analyzer/mx-intern!"
 leaf fn 5 "vs.core/rt-drop-own"
 leaf fn 6 "form-count"
-leaf fn 7 "values-equal"
+leaf fn 7 "vs.core/num-equals"
 leaf fn 8 "js-nth"
 leaf fn 9 "unquote"
 leaf fn 10 "clojure.core"
@@ -38,6 +39,23 @@ leaf fn 31 "vs.analyzer/string-form?"
 leaf fn 32 "vs.analyzer/keyword-form?"
 leaf fn 33 "vs.analyzer/__vs-isNumberForm"
 leaf fn 34 "vs.core/rt-char?"
+leaf meta 0 "vs.analyzer/sq-expand"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sq-expand"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01gs"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/accumulator-3
@@ -46,9 +64,6 @@ inline vs.analyzer/sq-intern!
 inline vs.analyzer/sq-nested?
 inline vs.analyzer/sq-splice?
 inline vs.analyzer/sq-unquote?
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 t1 [:any [:no-summary "vs.analyzer/reader-accum-new"]]] [:any [:no-summary "form-nth"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/sq-expand" ["form" "scope" "ns" "gs"] [1 :let "_" [2 :any "no-axiom vs.core/rt-drop-own"] [3 :if [4 :call "vs.analyzer/sq-unquote?" [5 :var "form"]] [6 :any "no-axiom form-nth"] [7 :if [8 :call "vs.analyzer/sq-splice?" [9 :var "form"]] [10 :call "vs.analyzer/mx-err" [11 :const :other]] [12 :if [13 :call "vs.analyzer/sq-nested?" [14 :var "form"]] [15 :call "vs.analyzer/sq-expand" [16 :call "vs.analyzer/sq-expand" [17 :any "no-axiom form-nth"] [18 :var "scope"] [19 :var "ns"] [20 :call "vs.analyzer/reader-accum-new"]] [21 :var "scope"] [22 :var "ns"] [23 :var "gs"]] [24 :if [25 :any "no-axiom reader-symbol?"] [26 :call "vs.analyzer/make-list" [27 :call "vs.analyzer/accumulator-2" [28 :call "vs.analyzer/reader-symbol" [29 :const :other]] [30 :call "vs.analyzer/sq-symbol" [31 :var "form"] [32 :var "scope"] [33 :var "ns"] [34 :var "gs"]]]] [35 :if [36 :any "no-axiom form-list?"] [37 :if [38 :any "no-axiom ="] [39 :call "vs.analyzer/make-list" [40 :call "vs.analyzer/accumulator-1" [41 :call "vs.reader-host/sym" [42 :const :other] [43 :const :other]]]] [44 :call "vs.analyzer/sq-concat" [45 :var "form"] [46 :var "scope"] [47 :var "ns"] [48 :var "gs"]]] [49 :if [50 :any "no-axiom form-vector?"] [51 :call "vs.analyzer/make-list" [52 :call "vs.analyzer/accumulator-3" [53 :call "vs.reader-host/sym" [54 :const :other] [55 :const :other]] [56 :call "vs.reader-host/sym" [57 :const :other] [58 :const :other]] [59 :call "vs.analyzer/sq-concat" [60 :var "form"] [61 :var "scope"] [62 :var "ns"] [63 :var "gs"]]]] [64 :if [65 :call "vs.analyzer/form-set?" [66 :var "form"]] [67 :call "vs.analyzer/make-list" [68 :call "vs.analyzer/accumulator-3" [69 :call "vs.reader-host/sym" [70 :const :other] [71 :const :other]] [72 :call "vs.reader-host/sym" [73 :const :other] [74 :const :other]] [75 :call "vs.analyzer/sq-concat" [76 :var "form"] [77 :var "scope"] [78 :var "ns"] [79 :var "gs"]]]] [80 :if [81 :any "no-axiom form-map?"] [82 :call "vs.analyzer/make-list" [83 :call "vs.analyzer/accumulator-3" [84 :call "vs.reader-host/sym" [85 :const :other] [86 :const :other]] [87 :call "vs.reader-host/sym" [88 :const :other] [89 :const :other]] [90 :call "vs.analyzer/sq-concat" [91 :var "form"] [92 :var "scope"] [93 :var "ns"] [94 :var "gs"]]]] [95 :if [96 :let "or__0" [97 :call "vs.analyzer/string-form?" [98 :var "form"]] [99 :if [100 :var "or__0"] [101 :var "or__0"] [102 :let "or__1" [103 :call "vs.analyzer/keyword-form?" [104 :var "form"]] [105 :if [106 :var "or__1"] [107 :var "or__1"] [108 :let "or__2" [109 :call "vs.analyzer/__vs-isNumberForm" [110 :var "form"]] [111 :if [112 :var "or__2"] [113 :var "or__2"] [114 :any "no-axiom vs.core/rt-char?"]]]]]]] [115 :var "form"] [116 :call "vs.analyzer/make-list" [117 :call "vs.analyzer/accumulator-2" [118 :call "vs.analyzer/reader-symbol" [119 :const :other]] [120 :var "form"]]]]]]]]]]]]]]
-cost none :any 2
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t0 [:any [:no-summary "vs.analyzer/reader-accum-new"]]] [:any [:no-summary "form-nth"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

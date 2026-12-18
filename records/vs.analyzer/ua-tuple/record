@@ -1,19 +1,33 @@
 vs-record 1
 name vs.analyzer/ua-tuple
 source src/vs/analyzer.vs
-span sha256:bb096364b749a966c12dc6444f4cee8d73d76ce6bbc5239b468f3e364c617d5d 245
-module fn fn.wasm sha256:d1d6617858a853e5fe70155fbb6241cff46b187b28c7da9d09aaeee1a7604521 1018 kind=1
+span sha256:e34aca8f51e2eba9d53584cd34f3312217f8b407e3520330cbdf37f7dd217ec8 281
+module fn fn.wasm sha256:ec41d07cdc0df1233f3b6fc77191db890843a08c09cf046c9cfff267c5d54e3d 1278 kind=1
+module meta meta.wasm sha256:8030357cf74aff7e06c37b5c28c9154ac54faf421473eab8c6d2b24057a56478 657 kind=0
 leaf fn 0 "js-length"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
 leaf fn 3 "vs.reader-host/sym"
 leaf fn 4 "vs.analyzer/reader-accum-new"
-leaf fn 5 "vs.analyzer/reader-accum-push"
-leaf fn 6 "vs.analyzer/make-vector"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.analyzer/reader-accum-push"
+leaf fn 8 "vs.analyzer/make-vector"
+leaf meta 0 "vs.analyzer/ua-tuple"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ua-tuple"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mods"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ua-sym
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader-host/sym"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ua-tuple" ["mods"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.analyzer/ua-sym" [4 :any "no-axiom js-nth"]] [5 :call "vs.analyzer/make-vector" [6 :loop [["i" [7 :const 0]] ["a" [8 :call "vs.analyzer/reader-accum-new"]]] [9 :if [10 :any "no-axiom <"] [11 :recur [12 :any "no-axiom +"] [13 :call "vs.analyzer/reader-accum-push" [14 :var "a"] [15 :call "vs.analyzer/ua-sym" [16 :any "no-axiom js-nth"]]]] [17 :var "a"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

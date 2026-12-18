@@ -1,21 +1,36 @@
 vs-record 1
 name vs.core/prog-h-hof-printn
 source src/vs/core.vs
-span sha256:17c61aeb9697a12f721616fc3d913441ee30c7df7b73adc70a3052b05c7f4007 213
-module fn fn.wasm sha256:e4eb670a1d8d16294c863ce64ad85a2f7df51f370dc527711e6cb55cc8dae85d 1116 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "greater-than"
-leaf fn 2 "vs.core/prog-h-pr-join"
-leaf fn 3 "\x0a"
-leaf fn 4 "vs.core/rt-scat"
-leaf fn 5 "vs.core/rt-write"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-double"
+span sha256:28f5ed61adb9b91c2ea739fd0cd49f5dff0c72b7088231a5db88fb7933332bcd 229
+module fn fn.wasm sha256:44f43ad7f5d6f6f11a98ed4a1e81d403cfb9a8b5f71eec8109c4de4ea3f3d198 1985 kind=1
+module meta meta.wasm sha256:46ba9ba08cd7e6f3628e8fc2097bb9ae623c8724ef557d8adb163ae4ed18f62b 676 kind=0
+leaf fn 0 "vs.core/prog-h-pr-join"
+leaf fn 1 "\x0a"
+leaf fn 2 "vs.core/rt-scat"
+leaf fn 3 "vs.core/rt-write"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.core/num-gt"
+leaf fn 8 "vs.core/num-bnot"
+leaf fn 9 "vs.core/num-double"
+leaf meta 0 "vs.core/prog-h-hof-printn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-hof-printn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01k"
+leaf meta 10 "\x01v"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[:long [:any [:no-summary "vs.core/rt-accvec"]]] [:any [:no-summary "vs.core/rt-write"]]]]
 typed 0 long,any>any fn$t0
 typed 1 double,any>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-hof-printn" ["k" "v"] [1 :let "b" [2 :any "no-axiom -"] [3 :let "s" [4 :any "no-axiom vs.core/prog-h-pr-join"] [5 :let "s2" [6 :if [7 :any "no-axiom ="] [8 :any "no-axiom vs.core/rt-scat"] [9 :var "s"]] [10 :if [11 :any "no-axiom >"] [12 :any "no-axiom vs.core/rt-write"] [13 :var "s2"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

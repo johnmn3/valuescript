@@ -2,16 +2,28 @@ vs-record 1
 name vs.analyzer/sq-unquote?
 source src/vs/analyzer.vs
 span sha256:295c21baae1455d66181cdcfe3300a49216403a7c35f62adabdecf2d737e005e 47
-module fn fn.wasm sha256:e8dd349db0e6635b4f6537771120fe9ad8ba5749901de6abd94d3e18a5b36292 1284 kind=1
+module fn fn.wasm sha256:e97428e962b8fb34fd26a08cb39342ffe0dcb978ae703fea72bc69939642edd9 1306 kind=1
+module meta meta.wasm sha256:cf9084d768e4c3397abb4decc16c744ec21751d192ae9a8576d962639d6bcd94 660 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
 leaf fn 3 "unquote"
 leaf fn 4 "clojure.core"
+leaf meta 0 "vs.analyzer/sq-unquote?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sq-unquote?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/sq-marker?
 type 1 [:all [t0] [] [:fn [[t0] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/sq-unquote?" ["x"] [1 :call "vs.analyzer/sq-marker?" [2 :var "x"] [3 :const :other]]]
-cost none :callee 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

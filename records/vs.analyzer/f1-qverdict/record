@@ -2,32 +2,47 @@ vs-record 1
 name vs.analyzer/f1-qverdict
 source src/vs/analyzer.vs
 span sha256:53cad9d1d790a138f87498acb2455ecb70014135d1e9c13b434270fbe958fa7c 1288
-module fn fn.wasm sha256:0957b0d8e457955c388a80841befbad09eb77f2fe2fd2a1bf93da37561fc20e6 2558 kind=1
+module fn fn.wasm sha256:65093e83d9c9be7d1a41d2705495358b9c8655cd3071dcf764c3a2b4ccae86a6 5928 kind=1
+module meta meta.wasm sha256:1bdf727c812ea5e8908eb26b7a24a7815cd67891e9153cfd717f5fcb0263bf07 660 kind=0
 leaf fn 0 "unknown"
 leaf fn 1 "vs.core/rt-typed-t"
-leaf fn 2 "values-equal"
-leaf fn 3 "pure"
-leaf fn 4 "vs.core/rt-struct-alloc-t"
-leaf fn 5 "vs.core/rt-struct-set-mut"
-leaf fn 6 "vs.core/rt-struct-get"
-leaf fn 7 "clojure.core/"
-leaf fn 8 "vs.reader-host/sym"
-leaf fn 9 "vs.macros/purity-sym"
-leaf fn 10 "vs.analyzer/f1-core-extra-pure?"
-leaf fn 11 "clojure.string/"
-leaf fn 12 "vs.analyzer/f1-string-pure?"
-leaf fn 13 "vs.analyzer/f1-verdicts"
-leaf fn 14 "lookup-value"
-leaf fn 15 "deref"
-leaf fn 16 "form-count"
-leaf fn 17 "js-nth"
-leaf fn 18 "identity"
-leaf fn 19 "vs.analyzer/eo-qverdict"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "pure"
+leaf fn 5 "vs.core/rt-struct-alloc-t"
+leaf fn 6 "vs.core/rt-struct-set-mut"
+leaf fn 7 "vs.core/rt-struct-get"
+leaf fn 8 "clojure.core/"
+leaf fn 9 "vs.reader-host/sym"
+leaf fn 10 "vs.macros/purity-sym"
+leaf fn 11 "vs.analyzer/f1-core-extra-pure?"
+leaf fn 12 "clojure.string/"
+leaf fn 13 "vs.analyzer/f1-string-pure?"
+leaf fn 14 "vs.analyzer/f1-verdicts"
+leaf fn 15 "lookup-value"
+leaf fn 16 "deref"
+leaf fn 17 "form-count"
+leaf fn 18 "vs.core/num-sub"
+leaf fn 19 "vs.core/num-lt"
+leaf fn 20 "js-nth"
+leaf fn 21 "identity"
+leaf fn 22 "vs.analyzer/eo-qverdict"
+leaf meta 0 "vs.analyzer/f1-qverdict"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f1-qverdict"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01q"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-core-verdict
 inline vs.analyzer/f1-verdict-find
-type 1 [:fn [[[:or :nil :string]] [:any [:no-summary "vs.macros/purity-sym"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f1-qverdict" ["q"] [1 :if [2 :any "no-axiom nil?"] [3 :const :other] [4 :if [5 :any "no-axiom ="] [6 :const :other] [7 :if [8 :any "no-axiom ="] [9 :const :other] [10 :if [11 :any "no-axiom ="] [12 :const :other] [13 :if [14 :any "no-axiom ="] [15 :const :other] [16 :if [17 :any "no-axiom string-starts-with?"] [18 :call "vs.analyzer/f1-core-verdict" [19 :any "no-axiom substring-from"]] [20 :if [21 :any "no-axiom string-starts-with?"] [22 :if [23 :call "vs.analyzer/f1-string-pure?" [24 :any "no-axiom substring-from"]] [25 :const :other] [26 :const :other]] [27 :let "v" [28 :call "vs.analyzer/f1-verdict-find" [29 :var "q"]] [30 :if [31 :any "no-axiom nil?"] [32 :call "vs.analyzer/eo-qverdict" [33 :var "q"]] [34 :var "v"]]]]]]]]]]]
-cost none :any 2
+type 1 [:fn [[[:or :nil :string]] [:any [:interop "get"]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

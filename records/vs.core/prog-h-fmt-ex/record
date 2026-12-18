@@ -1,14 +1,27 @@
 vs-record 1
 name vs.core/prog-h-fmt-ex
 source src/vs/core.vs
-span sha256:07c9f9bc2cb3dab4da96dafd232ec24811fb104e5ee81753758dc479beb38393 80
+span sha256:6dddb009fa8fc92d13aebc0712400c5327bdfd814a0d75eb4763677788b59674 88
 module fn fn.wasm sha256:7cd175bb00ee703f88ea2d71a9f82665e64951c03315623280f3557cb2a80102 400 kind=1
+module meta meta.wasm sha256:790f378aaf3cbf443b5bf05de61b9fba4b13a26fba65369168e642b5eb35a082 672 kind=0
 leaf fn 0 "java.util."
 leaf fn 1 "vs.core/rt-scat"
 leaf fn 2 "vs.core/prog-h-throwable"
+leaf meta 0 "vs.core/prog-h-fmt-ex"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-fmt-ex"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01cls"
+leaf meta 10 "\x01msg"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-passoc"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-fmt-ex" ["cls" "msg"] [1 :any "no-axiom vs.core/prog-h-throwable"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,13 +2,14 @@ vs-record 1
 name vs.analyzer/ty-self-counts
 source src/vs/analyzer.vs
 span sha256:0b614b40d92cba40f0b38db9bf0e6da6c4c8ee4d5927bba00ba0a445bb5e4bfe 649
-module fn fn.wasm sha256:258b8d73b23418052bff68ca2610f26cf4b0481a85a361b33fb536fe650a69e6 1630 kind=1
+module fn fn.wasm sha256:8715c4a6c51d229901087ec71ce2696a13eaa46c27ada45a308e1993a81fa883 1652 kind=1
 module clo-fc4f77981957cbbf clo-fc4f77981957cbbf.wasm sha256:08eaeb7a70de8ef5cedc889cc7ac567493a9e0bddefc16095c496af4bcb2de8d 363 kind=1 cid=clo-fc4f77981957cbbf capc=2 argc=2
+module meta meta.wasm sha256:3e3b73a7c8f4080f3f26ee9ee203c70038a95096ad508f8603e9e14c956f4678 720 kind=0
 leaf fn 0 "vs.analyzer/js-number?"
 leaf fn 1 "vs.analyzer/__vs-anodeViewOf"
 leaf fn 2 "op"
 leaf fn 3 "call"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "fn"
 leaf fn 6 "local"
 leaf fn 7 "some?"
@@ -22,10 +23,24 @@ leaf fn 14 "clo-fc4f77981957cbbf"
 leaf fn 15 "vs.analyzer/ty-children"
 leaf fn 16 "reduce"
 leaf clo-fc4f77981957cbbf 0 "vs.analyzer/ty-self-counts"
+leaf meta 0 "vs.analyzer/ty-self-counts"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-self-counts"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "\x01self-slot"
+leaf meta 11 "\x01self-name"
+leaf meta 12 "\x01acc"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-node
 type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "vs.analyzer/__vs-anodeViewOf"]] [:or :nil t0] t1 :none] :none]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-self-counts" ["n" "self-slot" "self-name" "acc"] [1 :let "m" [2 :call "vs.analyzer/ty-node" [3 :var "n"]] [4 :if [5 :any "no-axiom nil?"] [6 :var "acc"] [7 :let "acc2" [8 :if [9 :any "no-axiom ="] [10 :let "h" [11 :call "vs.analyzer/ty-node" [12 :any "op interop-prop"]] [13 :if [14 :let "or__0" [15 :if [16 :any "no-axiom ="] [17 :if [18 :any "no-axiom some?"] [19 :any "no-axiom ="] [20 :const :false]] [21 :const :false]] [22 :if [23 :var "or__0"] [24 :var "or__0"] [25 :if [26 :any "no-axiom ="] [27 :any "no-axiom ="] [28 :const :false]]]] [29 :any "conj-receiver"] [30 :var "acc"]]] [31 :var "acc"]] [32 :any "no-axiom reduce"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

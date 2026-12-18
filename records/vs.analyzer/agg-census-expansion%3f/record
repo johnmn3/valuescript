@@ -1,23 +1,37 @@
 vs-record 1
 name vs.analyzer/agg-census-expansion?
 source src/vs/analyzer.vs
-span sha256:ef8fa01d1ba033a732d76e537cac8cbfe24d507af7f32232abfb482b3e44bcd3 534
-module fn fn.wasm sha256:5ed62cd9c38687dcf6988d56fbf4af9d504c1d09bf2274bedcad17a125196b13 1592 kind=1
+span sha256:3aaf86b4b0a0a4d113e9c0d0eeb41bf7ef6d39e57a37fb0b8625294c1bc7c5f9 558
+module fn fn.wasm sha256:d8ee3e8fe0d043bd6fd14224d9f26116533c09cb86d89d5b413329164e1b2940 1715 kind=1
+module meta meta.wasm sha256:3e627e3eb1d3d56be33d9f1eda2afc8e13dab3c09de759cb1767c909dedb731b 696 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "vs.analyzer/agg-defs"
-leaf fn 3 "lookup-value"
-leaf fn 4 "deref"
-leaf fn 5 "vs.analyzer/reader-accum-new"
-leaf fn 6 "vs.analyzer/make-vector"
-leaf fn 7 "vs.analyzer-scope/nsc-name"
-leaf fn 8 "/"
-leaf fn 9 "str"
-leaf fn 10 "vs.analyzer/f6-direct-def-ent"
-leaf fn 11 "vs.analyzer/agg-defn-expansion?"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/agg-defs"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "vs.analyzer/reader-accum-new"
+leaf fn 7 "vs.analyzer/make-vector"
+leaf fn 8 "vs.analyzer-scope/nsc-name"
+leaf fn 9 "/"
+leaf fn 10 "str"
+leaf fn 11 "vs.analyzer/f6-direct-def-ent"
+leaf fn 12 "vs.analyzer/agg-defn-expansion?"
+leaf meta 0 "vs.analyzer/agg-census-expansion?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01agg-census-expansion?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/agg-census-expansion?" ["form" "ns"] [1 :if [2 :any "no-axiom form-list?"] [3 :if [4 :any "no-axiom >"] [5 :let "nmf" [6 :any "no-axiom form-nth"] [7 :if [8 :any "no-axiom reader-symbol?"] [9 :let "e" [10 :call "vs.analyzer/f6-direct-def-ent" [11 :if [12 :any "no-axiom nil?"] [13 :call "vs.analyzer/make-vector" [14 :call "vs.analyzer/reader-accum-new"]] [15 :any "dom deref"]] [16 :any "no-axiom str"]] [17 :if [18 :any "no-axiom nil?"] [19 :const :false] [20 :if [21 :any "no-axiom nil?"] [22 :const :false] [23 :call "vs.analyzer/agg-defn-expansion?" [24 :any "no-axiom form-nth"] [25 :var "form"]]]]] [26 :const :false]]] [27 :const :false]] [28 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

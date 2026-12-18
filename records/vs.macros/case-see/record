@@ -2,18 +2,34 @@ vs-record 1
 name vs.macros/case-see
 source src/vs/macros.vs
 span sha256:4e76ced1f66d062d794aad9c1e8f4a19632291a54344ec43041eb12af131cd26 291
-module fn fn.wasm sha256:d0aa094b12e93692371a7b5ede00c806668a20dd214856f80b07e26f45fedf0c 897 kind=1
+module fn fn.wasm sha256:7313485f487b042fdb5b14312905b53dee49ee81947af05c6911d0e412cb1f94 1524 kind=1
+module meta meta.wasm sha256:0f4b11452375de51a982c022b5c137fe92af7019f13cab124b1ff057cd5afdc3 665 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
-leaf fn 1 "vs.macros/-fnth"
-leaf fn 2 "vs.macros/case-const-eq?"
-leaf fn 3 "Duplicate case test constant: "
-leaf fn 4 "vs.macros/case-const-text"
-leaf fn 5 "str"
-leaf fn 6 "vs.reader/reader-error!"
-leaf fn 7 "vs.macros/-form-conj"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "vs.macros/case-const-eq?"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.reader/reader-error!"
+leaf fn 6 "lookup-value"
+leaf fn 7 "Duplicate case test constant: "
+leaf fn 8 "vs.macros/case-const-text"
+leaf fn 9 "str"
+leaf fn 10 "vs.macros/-form-conj"
+leaf meta 0 "vs.macros/case-see"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01case-see"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01seen"
+leaf meta 10 "\x01c"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.reader/reader-error!"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/case-see" ["seen" "c"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "seen"]] [4 :if [5 :loop [["j" [6 :const 0]]] [7 :if [8 :any "no-axiom <"] [9 :if [10 :call "vs.macros/case-const-eq?" [11 :call "vs.macros/-fnth" [12 :var "seen"] [13 :var "j"]] [14 :var "c"]] [15 :const :true] [16 :recur [17 :any "no-axiom +"]]] [18 :const :false]]] [19 :call "vs.reader/reader-error!" [20 :const nil] [21 :any "str of other than a text and a raw number"]] [22 :call "vs.macros/-form-conj" [23 :var "seen"] [24 :var "c"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

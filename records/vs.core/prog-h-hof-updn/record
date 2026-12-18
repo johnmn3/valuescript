@@ -1,34 +1,50 @@
 vs-record 1
 name vs.core/prog-h-hof-updn
 source src/vs/core.vs
-span sha256:7fe4fe39ea93d24d0b49fb9f962410aa861b357295649b65b6100375f59c84a9 1049
-module fn fn.wasm sha256:84fe472555e6a2335670461129d3e5bf064244f818c969345333c9a8ec1906bf 1241 kind=1
-module clo-df04a611ad01995f clo-df04a611ad01995f.wasm sha256:730261f614a654d1f0378948a46a37e3e5b5a0aa907427c1372c95e3585470b3 882 kind=1 cid=clo-df04a611ad01995f capc=2 argc=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.core/rt-hof-at"
-leaf fn 2 "vs.core/rt-nil"
-leaf fn 3 "vs.core/-c2-get3"
-leaf fn 4 "vs.core/rt-seq-from"
-leaf fn 5 "vs.core/prog-h-hof-apply"
-leaf fn 6 "vs.core/prog--assoc--3"
-leaf fn 7 "identity"
-leaf fn 8 "clo-df04a611ad01995f"
-leaf fn 9 "vs.core/rt-vfn"
-leaf fn 10 "vs.core/prog--update-in--3"
-leaf fn 11 "vs.core/prog-h-state-swapn"
-leaf fn 12 "vs.core/prog-h-trampoline"
+span sha256:68a34453d2958c148cd0b6a586c9945e370aebb6859a8c2fc26cb9d0ae73049c 1185
+module fn fn.wasm sha256:fb433753294b68bbb797583138f2ac74d61584351d2524e7a81bda09cd9564ef 2440 kind=1
+module clo-df04a611ad01995f clo-df04a611ad01995f.wasm sha256:693113ee299f09efd01d966fd7bb430ffb89cde618ace7dfc806dec5011ec7aa 1435 kind=1 cid=clo-df04a611ad01995f capc=2 argc=1
+module meta meta.wasm sha256:7042fa2b3d90e8394941c17125829659f1281911ac827666b127a5dc8c36f9fb 672 kind=0
+leaf fn 0 "vs.core/rt-hof-at"
+leaf fn 1 "vs.core/rt-nil"
+leaf fn 2 "vs.core/-c2-get3"
+leaf fn 3 "vs.core/rt-seq-from"
+leaf fn 4 "vs.core/prog-h-hof-apply"
+leaf fn 5 "vs.core/prog--assoc--3"
+leaf fn 6 "identity"
+leaf fn 7 "clo-df04a611ad01995f"
+leaf fn 8 "vs.core/rt-vfn"
+leaf fn 9 "vs.core/prog--update-in--3"
+leaf fn 10 "vs.core/prog-h-state-swapn"
+leaf fn 11 "vs.core/prog-h-trampoline"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/num-equals"
 leaf clo-df04a611ad01995f 0 "vs.core/rt-accnew"
 leaf clo-df04a611ad01995f 1 "vs.core/rt-nil?"
 leaf clo-df04a611ad01995f 2 "vs.core/rt-items"
 leaf clo-df04a611ad01995f 3 "vs.core/rt-lix"
 leaf clo-df04a611ad01995f 4 "vs.core/rt-hof-len"
-leaf clo-df04a611ad01995f 5 "vs.core/rt-hof-at"
-leaf clo-df04a611ad01995f 6 "vs.core/rt-accpush"
-leaf clo-df04a611ad01995f 7 "vs.core/prog-h-hof-applyv"
+leaf clo-df04a611ad01995f 5 "vs.core/rt-lng-bits"
+leaf clo-df04a611ad01995f 6 "vs.core/rt-hof-at"
+leaf clo-df04a611ad01995f 7 "vs.core/rt-accpush"
+leaf clo-df04a611ad01995f 8 "vs.core/num-lt"
+leaf clo-df04a611ad01995f 9 "vs.core/prog-h-hof-applyv"
+leaf meta 0 "vs.core/prog-h-hof-updn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-hof-updn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01k"
+leaf meta 10 "\x01o"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-hof-cat
 type 1 [:fn [[:long [:any [:no-summary "vs.core/rt-accpush"]]] [:any [:no-summary "vs.core/rt-passoc"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-hof-updn" ["k" "o"] [1 :if [2 :any "no-axiom ="] [3 :let "m" [4 :any "no-axiom vs.core/rt-hof-at"] [5 :let "kk" [6 :any "no-axiom vs.core/rt-hof-at"] [7 :any "no-axiom vs.core/prog--assoc--3"]]] [8 :if [9 :any "no-axiom ="] [10 :let "g" [11 :any "no-axiom vs.core/rt-hof-at"] [12 :let "more" [13 :any "no-axiom vs.core/rt-seq-from"] [14 :any "no-axiom vs.core/prog--update-in--3"]]] [15 :if [16 :any "no-axiom ="] [17 :any "no-axiom vs.core/prog-h-state-swapn"] [18 :any "no-axiom vs.core/prog-h-trampoline"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -3,16 +3,28 @@ name vs.macros/quoted-form?
 source src/vs/macros.vs
 span sha256:eb4f389e54a4f7f743b590066f5894eb3747666a8f9f48738087245258bbc659 147
 module fn fn.wasm sha256:8ba38bc2e778eb1c34776a4b74b2aa2f5b11149aac226ea294248d5d4513f214 1454 kind=1
+module meta meta.wasm sha256:2ee8ec46db1a4c53ca1367266d2276e9acc2c8bf57b75d783daa52abaf4e59ee 658 kind=0
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "vs.macros/-strict-eq"
 leaf fn 3 "vs.macros/-fnth"
 leaf fn 4 "quote"
+leaf meta 0 "vs.macros/quoted-form?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01quoted-form?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 inline vs.macros/sym-named?
 type 1 [:all [t0] [] [:fn [[t0] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/quoted-form?" ["t"] [1 :let "and__0" [2 :call "vs.form-runtime/isList" [3 :var "t"]] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :call "vs.macros/-val-eq" [8 :call "vs.form-runtime/formCount" [9 :var "t"]] [10 :const 2]] [11 :if [12 :var "and__1"] [13 :call "vs.macros/sym-named?" [14 :call "vs.macros/-fnth" [15 :var "t"] [16 :const 0]] [17 :const :other]] [18 :var "and__1"]]] [19 :var "and__0"]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

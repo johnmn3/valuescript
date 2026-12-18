@@ -1,6 +1,9 @@
-=
->=
+clojure.core/merge
 js/kr.runtime_cas_BANG
+list
+vs.core/num-equals
+vs.core/num-ge
+vs.core/prog-h-def-meta!
 vs.core/prog-h-state-pinned-apply
 vs.core/prog-h-state-tail
 vs.core/rt-atom-mark!
@@ -8,6 +11,9 @@ vs.core/rt-atom-peek
 vs.core/rt-atom-retire!
 vs.core/rt-epoch-pin
 vs.core/rt-epoch-unpin
+vs.core/rt-kvmap-own
 vs.core/rt-nil
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/when-core

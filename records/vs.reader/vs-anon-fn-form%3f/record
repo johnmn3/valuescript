@@ -2,19 +2,34 @@ vs-record 1
 name vs.reader/vs-anon-fn-form?
 source src/vs/reader.vs
 span sha256:72ade356d009c5294b55f24fc1dc1460421cdce5112ca533f959d796f034e908 821
-module fn fn.wasm sha256:780d9826c46c4d0434dd30fca798796ba8b456b4c01f21fb941ecf0707dcdb3d 2686 kind=1
+module fn fn.wasm sha256:d9551c5ae3c95ab63a62a70430431a51c1eafc3d38a6cbfa0f5f44bf65f5b4f2 3328 kind=1
+module meta meta.wasm sha256:2fb330fcac8c4e2fad00d80aa03a92b254f590c06505ab1d12a0e63103c89fb6 669 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
 leaf fn 3 "fn"
-leaf fn 4 "greater-than"
-leaf fn 5 "%"
-leaf fn 6 "str"
-leaf fn 7 "&"
-leaf fn 8 "%&"
+leaf fn 4 "vs.core/num-gt"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "%"
+leaf fn 8 "str"
+leaf fn 9 "&"
+leaf fn 10 "vs.core/num-sub"
+leaf fn 11 "%&"
+leaf meta 0 "vs.reader/vs-anon-fn-form?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-anon-fn-form?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/vs-anon-fn-form?" ["form"] [1 :if [2 :any "no-axiom form-list?"] [3 :if [4 :any "no-axiom ="] [5 :let "h" [6 :any "no-axiom form-nth"] [7 :let "v" [8 :any "no-axiom form-nth"] [9 :if [10 :let "and__0" [11 :any "no-axiom reader-symbol?"] [12 :if [13 :var "and__0"] [14 :let "and__1" [15 :any "no-axiom ="] [16 :if [17 :var "and__1"] [18 :let "and__2" [19 :any "no-axiom form-vector?"] [20 :if [21 :var "and__2"] [22 :any "no-axiom >"] [23 :var "and__2"]]] [24 :var "and__1"]]] [25 :var "and__0"]]] [26 :let "n" [27 :any "no-axiom form-count"] [28 :loop [["i" [29 :const 0]]] [30 :if [31 :any "no-axiom <"] [32 :let "p" [33 :any "no-axiom form-nth"] [34 :if [35 :if [36 :any "no-axiom reader-symbol?"] [37 :let "pn" [38 :any "no-axiom reader-symbol-name"] [39 :let "or__0" [40 :any "no-axiom ="] [41 :if [42 :var "or__0"] [43 :var "or__0"] [44 :let "or__1" [45 :let "and__0'1" [46 :any "no-axiom ="] [47 :if [48 :var "and__0'1"] [49 :any "no-axiom ="] [50 :var "and__0'1"]]] [51 :if [52 :var "or__1"] [53 :var "or__1"] [54 :let "and__0'2" [55 :any "no-axiom ="] [56 :if [57 :var "and__0'2"] [58 :let "and__1'1" [59 :any "no-axiom ="] [60 :if [61 :var "and__1'1"] [62 :any "no-axiom >"] [63 :var "and__1'1"]]] [64 :var "and__0'2"]]]]]]]] [65 :const :false]] [66 :recur [67 :any "no-axiom +"]] [68 :const :false]]] [69 :const :true]]]] [70 :const :false]]]] [71 :const :false]] [72 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,7 +1,13 @@
-+
+clojure.core/merge
+list
+vs.core/num-add
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
 vs.core/rt-passoc
 vs.core/rt-seqat
 vs.core/rt-state-acc-has?
 vs.core/rt-var-find
 vs.core/rt-var-named
+vs.core/rt-var-of-fn
 vs.macros/defn-core

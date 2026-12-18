@@ -2,17 +2,36 @@ vs-record 1
 name vs.jit.runtime-abi/invoke-func-section
 source src/vs/jit/runtime_abi.vs
 span sha256:03370fca0f55f37cdb9c11ab5fe3e06d75d1246c7ea41075e050e0d81a53e5ef 139
-module fn fn.wasm sha256:468eac37c27d1a5a4c7615d733e67dc59a333449eaf5b14eb9c06c4a00dd2e2b 994 kind=1
+module fn fn.wasm sha256:df6a35ee09c58f6f27831413f40c1973bd450fe65bc70eabc100868d8b126d97 1182 kind=1
+module meta meta.wasm sha256:e4fbf6d7a27970851e00eef381b5079dd67da603762bbdc50ccd832685a0a0c9 793 kind=0
 leaf fn 0 "vs.core/rt-vec-lit"
-leaf fn 1 "count"
-leaf fn 2 "nth"
-leaf fn 3 "conj"
-leaf fn 4 "vs.core/rt-supersede"
-leaf fn 5 "vs.jit.wasm-builder/func-section-many"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "nth"
+leaf fn 5 "conj"
+leaf fn 6 "vs.core/rt-supersede"
+leaf fn 7 "vs.jit.wasm-builder/func-section-many"
+leaf meta 0 "vs.jit.runtime-abi/invoke-func-section"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.runtime-abi"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01invoke-func-section"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01tidx"
+leaf meta 11 "\x01inv"
+leaf meta 12 "\x01ts"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.jit.runtime-abi/typed-fidx
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Conj t4 :long t5] [:Conj t6 t7 t8] [:Counted t3] [:Counted t9] [:Join [:tuple t1 :long :long :long :long] [:tuple t1] t9] [:Join [:tuple] t8 t6] [:Join t6 t5 t4] [:Seqable t9 t7]] [:fn [[t0 t1 [:or :nil t2] t3] [:any [:no-summary "vs.jit.wasm-builder/func-section-many"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.runtime-abi/invoke-func-section" ["mb" "tidx" "inv" "ts"] [1 :call "vs.jit.wasm-builder/func-section-many" [2 :var "mb"] [3 :call "vs.jit.runtime-abi/typed-fidx" [4 :if [5 :var "inv"] [6 :op "vector" ["any" "any" "any" "any" "any"] [7 :var "tidx"] [8 :const 3] [9 :const 4] [10 :const 5] [11 :const 6]] [12 :op "vector" ["any"] [13 :var "tidx"]]] [14 :const 11] [15 :var "ts"]]]]
-cost none :no-axiom 6
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Conj t4 :long t5] [:Conj t6 t7 t8] [:Conj t9 [:any :ambiguous] t12] [:Conj t9 t10 t11] [:Counted t13] [:Counted t14] [:Counted t3] [:Counted t4] [:Join [:tuple t1 :long :long :long :long] [:tuple t1] t13] [:Join [:tuple] t11 t9] [:Join [:tuple] t8 t6] [:Join t4 t12 t14] [:Join t6 t5 t4] [:Seqable t13 t7] [:Seqable t14 :long] [:Seqable t4 t10]] [:fn [[t0 t1 [:or :nil t2] t3] :keyword]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

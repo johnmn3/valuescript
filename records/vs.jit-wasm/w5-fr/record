@@ -3,10 +3,26 @@ name vs.jit-wasm/w5-fr
 source src/vs/jit_wasm.vs
 span sha256:a50724b1fde4c5f444fa4dbf363bb282addf8bd843228370f24e4d7ddcd3f623 70
 module fn fn.wasm sha256:c19d52a0ecb2d5ddb87816035c6c81349cf06a99aa63ca8f927f38e1f1cc2a10 369 kind=1
+module meta meta.wasm sha256:0766ddeb1f4468d38e774d753a72307a6808d04e10db54618caaf15318ab9ebc 710 kind=0
 leaf fn 0 "vs.core/rt-vec-lit"
+leaf meta 0 "vs.jit-wasm/w5-fr"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-fr"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01irfn"
+leaf meta 10 "\x01env0"
+leaf meta 11 "\x01env"
+leaf meta 12 "\x01sc"
+leaf meta 13 "\x01lbytes"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 t4] [:tuple [:tuple t0 t1] [:tuple [:tuple t2 t3] t4]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-fr" ["irfn" "env0" "env" "sc" "lbytes"] [1 :any "vector-items"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,17 +2,31 @@ vs-record 1
 name vs.reader/vs-has-bare-percent?
 source src/vs/reader.vs
 span sha256:4379842335b82bed0c146ed5958c1d8c9c6577d15f7841d2a0680afa1fbc97bd 343
-module fn fn.wasm sha256:51017e61c4a84900ef374abdba82c24c8e1f9d3c195344d9b8bd037aa8f33071 1246 kind=1
+module fn fn.wasm sha256:d72473a9c229f43eea0184822e12c9cbb818a8a4af2a40f07b5829b3a6488d1b 1501 kind=1
+module meta meta.wasm sha256:6fed323e1eb6d2dd40f53a7e493b03bd8d24aff90c9e82c75a56bbc408cd9785 677 kind=0
 leaf fn 0 "%"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.reader/vs-anon-fn-form?"
 leaf fn 3 "reader-array?"
 leaf fn 4 "form-count"
-leaf fn 5 "js-nth"
-leaf fn 6 "vs.reader/vs-has-bare-percent?"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "js-nth"
+leaf fn 8 "vs.reader/vs-has-bare-percent?"
+leaf meta 0 "vs.reader/vs-has-bare-percent?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-has-bare-percent?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "form-nth"]]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/vs-has-bare-percent?" ["form"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :any "no-axiom ="] [4 :if [5 :call "vs.reader/vs-anon-fn-form?" [6 :var "form"]] [7 :const :false] [8 :if [9 :any "no-axiom reader-array?"] [10 :let "n" [11 :any "no-axiom form-count"] [12 :loop [["i" [13 :const 0]]] [14 :if [15 :any "no-axiom <"] [16 :if [17 :call "vs.reader/vs-has-bare-percent?" [18 :any "no-axiom form-nth"]] [19 :const :true] [20 :recur [21 :any "no-axiom inc"]]] [22 :const :false]]]] [23 :const :false]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

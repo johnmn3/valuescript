@@ -1,7 +1,13 @@
-+
--
+clojure.core/merge
+list
 vs.core/bw-view
 vs.core/line-range-lim
+vs.core/num-add
+vs.core/num-sub
 vs.core/prog--min--2
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
 vs.core/rt-strlen
+vs.core/rt-var-of-fn
 vs.macros/defn-core

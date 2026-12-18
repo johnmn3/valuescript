@@ -2,20 +2,38 @@ vs-record 1
 name vs.jit-wasm/w6-no-throw?
 source src/vs/jit_wasm.vs
 span sha256:0442dbad2bed125a90897d7c691bac5aa170f32a44a8e9eebb36289a268b5b1b 1469
-module fn fn.wasm sha256:63474b940d8483ba974a2fb1b50ffc2a4216dc743d2bcbb057b564c378aae278 2986 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:b8ba575d39df5daee353124da5ee4ed4155281565196ab7855a64edde4240127 4698 kind=1
+module meta meta.wasm sha256:f175a242e8ff0f589a7a10ce5ee9a2f78a9e29ea6872b5cbdf0bc2a2af021978 665 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "catches"
 leaf fn 2 "vs.jit-wasm/ir-get"
 leaf fn 3 "finally"
 leaf fn 4 "vs.jit-wasm/ir-count"
-leaf fn 5 "greater-than"
+leaf fn 5 "vs.core/num-gt"
 leaf fn 6 "body"
 leaf fn 7 "vs.jit-wasm/w6-no-throw?"
 leaf fn 8 "test"
 leaf fn 9 "then"
 leaf fn 10 "else"
 leaf fn 11 "forms"
-leaf fn 12 "bindings"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/num-lt"
+leaf fn 14 "bindings"
+leaf fn 15 "vs.core/num-bnot"
+leaf meta 0 "vs.jit-wasm/w6-no-throw?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w6-no-throw?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/bind-init
 inline vs.jit-wasm/catch-body
 inline vs.jit-wasm/catch-count
@@ -31,8 +49,5 @@ inline vs.jit-wasm/nbinds
 inline vs.jit-wasm/try-catches
 inline vs.jit-wasm/try-finally
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w6-no-throw?" ["node"] [1 :let "tn" [2 :call "vs.jit-wasm/ir-type-key" [3 :var "node"]] [4 :if [5 :any "no-axiom ="] [6 :const :false] [7 :if [8 :any "no-axiom ="] [9 :const :false] [10 :if [11 :any "no-axiom ="] [12 :let "catches" [13 :call "vs.jit-wasm/try-catches" [14 :var "node"]] [15 :let "fin" [16 :call "vs.jit-wasm/try-finally" [17 :var "node"]] [18 :let "has-catch" [19 :let "and__0" [20 :var "catches"] [21 :if [22 :var "and__0"] [23 :any "no-axiom >"] [24 :var "and__0"]]] [25 :let "inner-ok" [26 :if [27 :var "has-catch"] [28 :call "vs.jit-wasm/w6-no-throw?" [29 :call "vs.jit-wasm/catch-body" [30 :call "vs.jit-wasm/catch-nth" [31 :var "node"] [32 :const 0]]]] [33 :call "vs.jit-wasm/w6-no-throw?" [34 :call "vs.jit-wasm/ir-try-body" [35 :var "node"]]]] [36 :let "and__0'1" [37 :var "inner-ok"] [38 :if [39 :var "and__0'1"] [40 :if [41 :var "fin"] [42 :call "vs.jit-wasm/w6-no-throw?" [43 :var "fin"]] [44 :const :true]] [45 :var "and__0'1"]]]]]]] [46 :if [47 :any "no-axiom ="] [48 :let "and__0'2" [49 :call "vs.jit-wasm/w6-no-throw?" [50 :call "vs.jit-wasm/ir-if-test" [51 :var "node"]]] [52 :if [53 :var "and__0'2"] [54 :let "and__1" [55 :call "vs.jit-wasm/w6-no-throw?" [56 :call "vs.jit-wasm/ir-if-then" [57 :var "node"]]] [58 :if [59 :var "and__1"] [60 :call "vs.jit-wasm/w6-no-throw?" [61 :call "vs.jit-wasm/ir-if-else" [62 :var "node"]]] [63 :var "and__1"]]] [64 :var "and__0'2"]]] [65 :if [66 :any "no-axiom ="] [67 :let "n" [68 :call "vs.jit-wasm/forms-count" [69 :var "node"]] [70 :loop [["i" [71 :const 0]]] [72 :if [73 :any "no-axiom <"] [74 :if [75 :call "vs.jit-wasm/w6-no-throw?" [76 :call "vs.jit-wasm/forms-nth" [77 :var "node"] [78 :var "i"]]] [79 :recur [80 :any "no-axiom inc"]] [81 :const :false]] [82 :const :true]]]] [83 :if [84 :any "no-axiom ="] [85 :let "nb" [86 :call "vs.jit-wasm/nbinds" [87 :var "node"]] [88 :let "and__0'3" [89 :loop [["i'1" [90 :const 0]]] [91 :if [92 :any "no-axiom <"] [93 :if [94 :call "vs.jit-wasm/w6-no-throw?" [95 :call "vs.jit-wasm/bind-init" [96 :var "node"] [97 :var "i'1"]]] [98 :recur [99 :any "no-axiom inc"]] [100 :const :false]] [101 :const :true]]] [102 :if [103 :var "and__0'3"] [104 :call "vs.jit-wasm/w6-no-throw?" [105 :call "vs.jit-wasm/ir-body" [106 :var "node"]]] [107 :var "and__0'3"]]]] [108 :const :true]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

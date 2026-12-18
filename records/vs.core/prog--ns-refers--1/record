@@ -1,12 +1,13 @@
 vs-record 1
 name vs.core/prog--ns-refers--1
 source src/vs/core.vs
-span sha256:8caf3f6aca9aa02cdb54cac69d67cce864ae1e07d0f42a1324b8164a60f341c0 1264
-module fn fn.wasm sha256:c9e6dd75782ae56ce660b4142da3a87016dd0c3e65918274dda42ad47eb73f8d 2944 kind=1
+span sha256:1d79bcacfdc9c13dee39ef64bc090bfd0f1fe7a503ec0bc313c0d9de21e3bfeb 1392
+module fn fn.wasm sha256:8a01ba1ab365165d2c130824d6ac0a3ef012956b8c4b44bd6bea35ef86974aed 4847 kind=1
+module meta meta.wasm sha256:64e208289923dd63d96fac17a272f4e6ef5cd45f0b27a5f7474183d61d922456 666 kind=0
 leaf fn 0 "vs.core/prog--the-ns--1"
 leaf fn 1 "vs.core/rt-ns-name"
 leaf fn 2 "clojure.core"
-leaf fn 3 "values-equal"
+leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "vs.core/rt-map0"
 leaf fn 5 "vs.core/prog-h-ns-db"
 leaf fn 6 "nss"
@@ -20,25 +21,38 @@ leaf fn 13 " vs-core-map"
 leaf fn 14 "vs.core/rt-var-find"
 leaf fn 15 "vs.core/prog-h-core-names"
 leaf fn 16 "vs.core/rt-vcount"
-leaf fn 17 "vs.core/rt-seqat"
-leaf fn 18 "vs.core/rt-mksym2"
-leaf fn 19 "vs.core/rt-var-named"
-leaf fn 20 "vs.core/rt-passoc"
-leaf fn 21 "vs.core/rt-var-set!"
-leaf fn 22 "vs.core/rt-items"
-leaf fn 23 "vs.core/rt-state-fcount"
-leaf fn 24 "vs.core/prog--contains?--2"
-leaf fn 25 "vs.core/rt-map-dissoc"
-leaf fn 26 "refers"
-leaf fn 27 "/"
-leaf fn 28 "vs.core/rt-cs-split"
-leaf fn 29 "vs.core/prog-h-ns-own"
+leaf fn 17 "vs.core/rt-lng-bits"
+leaf fn 18 "vs.core/rt-seqat"
+leaf fn 19 "vs.core/rt-mksym2"
+leaf fn 20 "vs.core/rt-var-named"
+leaf fn 21 "vs.core/rt-passoc"
+leaf fn 22 "vs.core/num-lt"
+leaf fn 23 "vs.core/rt-var-set!"
+leaf fn 24 "vs.core/rt-items"
+leaf fn 25 "vs.core/rt-state-fcount"
+leaf fn 26 "vs.core/prog--contains?--2"
+leaf fn 27 "vs.core/rt-map-dissoc"
+leaf fn 28 "refers"
+leaf fn 29 "/"
+leaf fn 30 "vs.core/rt-cs-split"
+leaf fn 31 "vs.core/prog-h-ns-own"
+leaf meta 0 "vs.core/prog--ns-refers--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--ns-refers--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-core-map
 inline vs.core/prog-h-ns-get
 inline vs.core/prog-h-ns-of
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-map0"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--ns-refers--1" ["x"] [1 :let "nm" [2 :any "no-axiom vs.core/prog-h-ns-of"] [3 :if [4 :any "no-axiom ="] [5 :any "no-axiom vs.core/rt-map0"] [6 :let "um" [7 :any "no-axiom vs.core/prog-h-ns-get"] [8 :let "im" [9 :any "no-axiom vs.core/prog-h-ns-get"] [10 :let "cm" [11 :any "no-axiom vs.core/prog-h-core-map"] [12 :let "it" [13 :any "no-axiom vs.core/rt-items"] [14 :let "n" [15 :any "no-axiom vs.core/rt-state-fcount"] [16 :let "base" [17 :loop [["i" [18 :const 0]] ["r" [19 :var "cm"]]] [20 :if [21 :any "no-axiom <"] [22 :let "k" [23 :any "no-axiom vs.core/rt-seqat"] [24 :recur [25 :any "no-axiom +"] [26 :if [27 :if [28 :any "no-axiom vs.core/prog--contains?--2"] [29 :const :true] [30 :any "no-axiom vs.core/prog--contains?--2"]] [31 :any "no-axiom vs.core/rt-map-dissoc"] [32 :var "r"]]]] [33 :var "r"]]] [34 :let "rm" [35 :any "no-axiom vs.core/prog-h-ns-get"] [36 :let "it2" [37 :any "no-axiom vs.core/rt-items"] [38 :let "n2" [39 :any "no-axiom vs.core/rt-state-fcount"] [40 :loop [["j" [41 :const 0]] ["r'1" [42 :var "base"]]] [43 :if [44 :any "no-axiom <"] [45 :let "e" [46 :any "no-axiom vs.core/rt-seqat"] [47 :let "v" [48 :any "no-axiom vs.core/rt-cs-split"] [49 :let "tvar" [50 :any "no-axiom vs.core/prog-h-ns-own"] [51 :recur [52 :any "no-axiom +"] [53 :if [54 :any "no-axiom vs.core/rt-nil?"] [55 :var "r'1"] [56 :any "no-axiom vs.core/rt-passoc"]]]]]] [57 :var "r'1"]]]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

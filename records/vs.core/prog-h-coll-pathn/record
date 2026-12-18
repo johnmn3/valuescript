@@ -1,15 +1,29 @@
 vs-record 1
 name vs.core/prog-h-coll-pathn
 source src/vs/core.vs
-span sha256:434107c025e9b3f90619a7b7d59ff63e4e7513a7924e183b5edfd0cc6fae04b7 149
-module fn fn.wasm sha256:d1abfc6bcf05a8429ae25962c5e0cf257610f3ec02cd1e0234232fb14eb01d06 795 kind=1
+span sha256:a2f94ba8171e0fa7363742688a6b1773291d248fac68fc94b387dfec2a0738d6 173
+module fn fn.wasm sha256:5ca986c87a917edc0b66963b4b4ca9ca6460ef852031bd252d78869734b30566 1576 kind=1
+module meta meta.wasm sha256:50e787d7896ece062dfb53baf9f2ef513d43c746c14e0b63b143197d73ee5cce 665 kind=0
 leaf fn 0 "vs.core/rt-seqkind"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.core/rt-seqn"
-leaf fn 3 "vs.core/rt-trap"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:arity "-" 1]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-coll-pathn" ["ks"] [1 :let "kk" [2 :any "no-axiom vs.core/rt-seqkind"] [3 :let "n" [4 :if [5 :any "no-axiom ="] [6 :const 0] [7 :any "no-axiom vs.core/rt-seqn"]] [8 :if [9 :any "no-axiom ="] [10 :any "no-axiom vs.core/rt-trap"] [11 :if [12 :any "no-axiom ="] [13 :any "no-axiom -"] [14 :var "n"]]]]]]
-cost none :any 2
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/rt-seqn"
+leaf fn 4 "vs.core/rt-trap"
+leaf fn 5 "vs.core/num-sub"
+leaf meta 0 "vs.core/prog-h-coll-pathn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-coll-pathn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ks"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:arity "vs.core/num-sub" 1]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

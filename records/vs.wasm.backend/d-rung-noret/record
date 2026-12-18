@@ -2,18 +2,39 @@ vs-record 1
 name vs.wasm.backend/d-rung-noret
 source src/vs/wasm/backend.vs
 span sha256:a7dae478328d7c4f48d41588295bf2f1eaf7af4bd2862c0ee5dd329e8d38ea2b 291
-module fn fn.wasm sha256:b0171b5f21c204746428499276b435746ba77475fa18208111be8e3da4afb003 570 kind=1
-leaf fn 0 "\x01wasm\x00do"
-leaf fn 1 "\x01wasm\x00drop"
-leaf fn 2 "vs.wasm.backend/d-emit-typed"
-leaf fn 3 "vs.compiler-utils/pair-form"
-leaf fn 4 "vs.compiler-utils/dsl-list2"
-leaf fn 5 "\x01wasm\x00unreachable"
-leaf fn 6 "vs.compiler-utils/dsl-list1"
-leaf fn 7 "vs.compiler-utils/dsl-list3"
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-rung-noret" ["cx" "node" "env"] [1 :call "vs.compiler-utils/dsl-list3" [2 :any "op quote"] [3 :call "vs.compiler-utils/dsl-list2" [4 :any "op quote"] [5 :call "vs.compiler-utils/pair-form" [6 :call "vs.wasm.backend/d-emit-typed" [7 :var "cx"] [8 :var "node"] [9 :var "env"]]]] [10 :call "vs.compiler-utils/dsl-list1" [11 :any "op quote"]]]]
-cost none :any 2
+module fn fn.wasm sha256:1141462bbb5530459927849a89a01ec644ec5ba5451a2f94ee1c93b4fa09e2bd 558 kind=1
+module meta meta.wasm sha256:ef356549dd533fb4f4592da60772c79875e838332b1368dbc11e58ef805943bc 873 kind=0
+leaf fn 0 "vs.wasm.backend/d-emit-typed"
+leaf fn 1 "vs.form-runtime/formNth"
+leaf fn 2 "\x01wasm\x00drop"
+leaf fn 3 "vs.core/rt-flist2"
+leaf fn 4 "\x01wasm\x00unreachable"
+leaf fn 5 "vs.core/rt-flist1"
+leaf fn 6 "\x01wasm\x00do"
+leaf fn 7 "vs.core/rt-flist3"
+leaf meta 0 "vs.wasm.backend/d-rung-noret"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-rung-noret"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "jw/w5-emit-rung-noret: an `if` arm that never returns (jw/w5-rung-if-mt) \xe2\x80\x94 the call, its value dropped, then `unreachable`"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01node"
+leaf meta 13 "\x01env"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/pair-form
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

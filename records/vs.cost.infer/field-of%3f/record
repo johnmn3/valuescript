@@ -1,0 +1,45 @@
+vs-record 1
+name vs.cost.infer/field-of?
+source src/vs/cost/infer.vs
+span sha256:4c6744526d88b4ab1c367a04e9f08896c03ac51dc0594aa423c16d1cc6ac6ec9 369
+module fn fn.wasm sha256:5e6fcced834b474cd737e084055c16ec651c9598d83d42e6eef27c21363c0e20 1047 kind=1
+module clo-92bc7670cbcd71ca clo-92bc7670cbcd71ca.wasm sha256:cc57e2c81fdba45f5132c476d916b02b21558861872e365979d8d0528f057615 402 kind=1 cid=clo-92bc7670cbcd71ca capc=1 argc=1
+module meta meta.wasm sha256:7a3faedb1f1927e3aa3fe799ffe25c16c0ee57cc8af859eb03cc7fcabd83977c 992 kind=0
+leaf fn 0 "record/"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-text-subs3"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "clo-92bc7670cbcd71ca"
+leaf fn 6 "vs.cost.infer/record-types"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "vs.core/rt-text-subs2"
+leaf fn 10 "get"
+leaf fn 11 "vs.cost.infer/v-some"
+leaf fn 12 "some?"
+leaf clo-92bc7670cbcd71ca 0 "nth"
+leaf clo-92bc7670cbcd71ca 1 "vs.core/num-equals"
+leaf meta 0 "vs.cost.infer/field-of?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01field-of?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "is keyword literal core node x ([:lit \"kw\" length text], analyzer cost-core) one of the declared fields of record\x0a   kind kd (\"record/<q>\", note-record-type!): the kernel door's record arm reads it in place (pm_get_door)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01kd"
+leaf meta 12 "\x01x"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.cost.infer/s-starts?
+type 1 [:all [t0 t1 t2] [[:Counted t0] [:Seqable t1 t2]] [:fn [[t0 t1] [:or :boolean :nil]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

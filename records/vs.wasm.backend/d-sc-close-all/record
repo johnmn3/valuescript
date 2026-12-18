@@ -2,34 +2,62 @@ vs-record 1
 name vs.wasm.backend/d-sc-close-all
 source src/vs/wasm/backend.vs
 span sha256:667e48543c92c941a7ef11bb6d7d63ed91d8719243bf7c33d030b206b8c52342 796
-module fn fn.wasm sha256:f8c3558fd240d0dc2fe9bb654466da2dfa6307e40a7b06345f30ff703d6024eb 1810 kind=1
+module fn fn.wasm sha256:aeb567462e8145468d7058c3eab15686e61dea9d0382694aded8a67eb79104d8 3887 kind=1
+module meta meta.wasm sha256:8aae9887c14e1466a04e1390640ebe4b7bd6c2fe5a8ff979c9b69ee2f12ef096 992 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-sc-base"
 leaf fn 2 "vs.jit-wasm/w5-sc-raw-mt?"
 leaf fn 3 "vs.jit-wasm/w5-sc-raw-park"
-leaf fn 4 "\x01wasm\x00do"
-leaf fn 5 "\x01wasm\x00set!"
-leaf fn 6 "l"
-leaf fn 7 "str"
-leaf fn 8 "vs.reader-host/sym"
-leaf fn 9 "vs.compiler-utils/dsl-list3"
-leaf fn 10 "vs.compiler-utils/dsl-list2"
-leaf fn 11 "\x01wasm\x00drop"
-leaf fn 12 "vs.jit-wasm/w5-sc-fi-close"
-leaf fn 13 "vs.wasm.backend/callee"
-leaf fn 14 "vs.compiler-utils/dsl-list*"
-leaf fn 15 "vs.compiler-utils/form-conj"
-leaf fn 16 "vs.core/rt-lng-bits"
-leaf fn 17 "vs.core/num-double"
+leaf fn 4 "vs.core/num-ge"
+leaf fn 5 "l"
+leaf fn 6 "str"
+leaf fn 7 "vs.reader-host/sym"
+leaf fn 8 "\x01wasm\x00set!"
+leaf fn 9 "vs.core/rt-flist3"
+leaf fn 10 "\x01wasm\x00do"
+leaf fn 11 "vs.core/rt-flist2"
+leaf fn 12 "vs.wasm.backend/d-sc-close-neutral-all"
+leaf fn 13 "vs.form-runtime/formCount"
+leaf fn 14 "vs.kernel-collections/reader_accum_new"
+leaf fn 15 "vs.core/rt-lng-bits"
+leaf fn 16 "vs.form-runtime/formNth"
+leaf fn 17 "vs.kernel-collections/reader_accum_push"
+leaf fn 18 "vs.form-runtime/makeList"
+leaf fn 19 "vs.core/num-lt"
+leaf fn 20 "vs.core/num-add"
+leaf fn 21 "vs.jit-wasm/w5-sc-fi-close"
+leaf fn 22 "vs.wasm.backend/callee"
+leaf fn 23 "vs.compiler-utils/dsl-list*"
+leaf fn 24 "vs.core/num-le"
+leaf fn 25 "vs.core/num-sub"
+leaf meta 0 "vs.wasm.backend/d-sc-close-all"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-sc-close-all"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "jw/w5-emit-sc-close-all: the value form v (type rmt) through the closes of depths from-1 down to to; an f64 / long value\x0a   parked in the numbox scratch around neutral closes, as d-rel-all parks it"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01env"
+leaf meta 13 "\x01from"
+leaf meta 14 "\x01to"
+leaf meta 15 "\x01v"
+leaf meta 16 "\x01rmt"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "list"
+leaf meta 19 "zipmap"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/form-conj
 inline vs.wasm.backend/cx-mb
-inline vs.wasm.backend/d-sc-close-neutral-all
 inline vs.wasm.backend/d-sc-close-pass
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :add [:any [:no-summary "vs.jit-wasm/w5-sc-base"]] t6 :string] [:Arith :add [:any [:no-summary "vs.jit-wasm/w5-sc-base"]] t7 :string] [:Arith :sub t2 :long t10] [:Arith :sub t6 :long t8] [:Arith :sub t7 :long t9] [:Join t10 t8 t6] [:Join t10 t9 t7]] [:fn [[t0 t1 t2 t3 t4 t5] [:any [:no-summary "vs.compiler-utils/form-conj"]]]]]
-typed 0 any,any,long,any,any,any>any fn$t0
-typed 1 any,any,double,any,any,any>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-sc-close-all" ["cx" "env" "from" "to" "v" "rmt"] [1 :if [2 :any "no-axiom <="] [3 :var "v"] [4 :let "mb" [5 :call "vs.wasm.backend/cx-mb" [6 :var "cx"]] [7 :let "b" [8 :call "vs.jit-wasm/w5-sc-base" [9 :var "mb"] [10 :var "env"]] [11 :if [12 :call "vs.jit-wasm/w5-sc-raw-mt?" [13 :var "rmt"]] [14 :let "sc" [15 :call "vs.jit-wasm/w5-sc-raw-park" [16 :var "mb"] [17 :var "env"] [18 :var "rmt"]] [19 :if [20 :any "no-axiom >="] [21 :call "vs.compiler-utils/form-conj" [22 :call "vs.wasm.backend/d-sc-close-neutral-all" [23 :var "cx"] [24 :var "env"] [25 :var "from"] [26 :var "to"] [27 :call "vs.compiler-utils/dsl-list2" [28 :any "op quote"] [29 :call "vs.compiler-utils/dsl-list3" [30 :any "op quote"] [31 :call "vs.wasm.backend/lsym" [32 :var "sc"]] [33 :var "v"]]]] [34 :call "vs.wasm.backend/lsym" [35 :var "sc"]]] [36 :var "v"]]] [37 :loop [["k" [38 :any "no-axiom -"]] ["acc" [39 :var "v"]]] [40 :if [41 :any "no-axiom >="] [42 :recur [43 :any "no-axiom -"] [44 :call "vs.wasm.backend/d-sc-close-pass" [45 :var "cx"] [46 :var "env"] [47 :var "acc"] [48 :any "no-axiom +"]]] [49 :var "acc"]]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Arith :add [:any [:no-summary "vs.jit-wasm/emit-gap"]] t6 :string] [:Arith :add [:any [:no-summary "vs.jit-wasm/emit-gap"]] t7 :string] [:Arith :sub t2 :long t10] [:Arith :sub t6 :long t8] [:Arith :sub t7 :long t9] [:Counted [:or :nil t1]] [:Join t10 t8 t6] [:Join t10 t9 t7] [:Seqable [:or :nil t1] t11]] [:fn [[t0 [:or :nil t1] t2 t3 t4 t5] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,15 +1,30 @@
 vs-record 1
 name vs.core/prog-h-tap-index
 source src/vs/core.vs
-span sha256:1ffdb4ec99e41dd1c6be6f7e2b21656c7ddc414cb5b8df4204e9110e563a4d85 137
-module fn fn.wasm sha256:5cca985e0c22c5cc428d72394f936cdee75a9d10f085ce6fcbddaf32a7715fef 721 kind=1
-leaf fn 0 "vs.core/rt-vcount"
-leaf fn 1 "vs.core/rt-seqat"
-leaf fn 2 "values-equal"
+span sha256:161f88a194c22431c9cf80f05a932181ee6bcec95170708abfab8b948b2826b6 153
+module fn fn.wasm sha256:f8498392c5b1f60c0dcca1a99de73019bb0a6bce1192522610ee16791fa10364 1506 kind=1
+module meta meta.wasm sha256:240d45439ae5c0b16fa7d2dfe5c650e123bb1a54b7fe27d0e0b2004c5fd68aa8 675 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/rt-vcount"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.core/rt-seqat"
+leaf fn 4 "vs.core/num-equals"
+leaf meta 0 "vs.core/prog-h-tap-index"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-tap-index"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ts"
+leaf meta 10 "\x01f"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [[:Counted t0]] [:fn [[t0 t1] :long]]]
 typed 0 any,any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-tap-index" ["ts" "f"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :if [6 :any "no-axiom ="] [7 :var "i"] [8 :recur [9 :any "no-axiom +"]]] [10 :const -1]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

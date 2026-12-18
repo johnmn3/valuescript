@@ -1,13 +1,25 @@
 vs-record 1
 name vs.core/prog--remove--1
 source src/vs/core.vs
-span sha256:70a459be78f9a33c3682fd1ceb1c07ffd4d84126f66bf61d2c95936199776d5d 59
+span sha256:936ca9e26d0b3fdbd159cc36e4139802dd7323da8d5fcf17d4616f5628990a2d 67
 module fn fn.wasm sha256:a8a6646df3915b4d0886565a978b036581f7224f1017ee3559a94897822d4121 384 kind=1
+module meta meta.wasm sha256:1ecdb4c01384c0d7c095efbbac87ec2d5676ec0f084f8581936d4c755661dec7 660 kind=0
 leaf fn 0 "vs.core/rt-xf-new"
 leaf fn 1 "vs.core/prog-h-xf-face"
+leaf meta 0 "vs.core/prog--remove--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--remove--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-xf-callable"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--remove--1" ["f"] [1 :any "no-axiom vs.core/prog-h-xf-face"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,15 +2,32 @@ vs-record 1
 name vs.analyzer-scope/import-specs!
 source src/vs/analyzer_scope.vs
 span sha256:9e3cd7bbf21a561b901779eea23ab43c1ac820c723ef99a616c81a07177333eb 238
-module fn fn.wasm sha256:21166305f55db50b6782e92d1c98233165d681a04c903f523b25b185e36a2670 802 kind=1
+module fn fn.wasm sha256:daf04d1d0aa7a7dfc23fe357bc3d0d363efee45712effce5df0a557e9b898431 1614 kind=1
+module meta meta.wasm sha256:45a4b1a9914bad354beacdb732f44460b583fed2a56be71df3e9a6a92b0647d8 709 kind=0
 leaf fn 0 "scope-form-count"
-leaf fn 1 "--vs-java"
-leaf fn 2 "vs.analyzer-scope/nsc-add-def!"
-leaf fn 3 "js-nth"
-leaf fn 4 "vs.analyzer-scope/import-spec!"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "--vs-java"
+leaf fn 3 "vs.analyzer-scope/nsc-add-def!"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "js-nth"
+leaf fn 6 "vs.analyzer-scope/import-spec!"
+leaf fn 7 "vs.core/num-inc"
+leaf meta 0 "vs.analyzer-scope/import-specs!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01import-specs!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ctx"
+leaf meta 10 "\x01form"
+leaf meta 11 "\x01start"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [[:Join t2 t3 t3] [:Num t3]] [:fn [[t0 t1 t2] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/import-specs!" ["ctx" "form" "start"] [1 :let "n" [2 :any "no-axiom scope-form-count"] [3 :let "_" [4 :if [5 :any "no-axiom <"] [6 :call "vs.analyzer-scope/nsc-add-def!" [7 :var "ctx"] [8 :const :other]] [9 :const nil]] [10 :loop [["i" [11 :var "start"]]] [12 :if [13 :any "no-axiom <"] [14 :let "_'1" [15 :call "vs.analyzer-scope/import-spec!" [16 :var "ctx"] [17 :any "no-axiom form-nth"]] [18 :recur [19 :any "no-axiom inc"]]] [20 :const nil]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,13 +2,14 @@ vs-record 1
 name vs.analyzer/vs-classify-rec-param
 source src/vs/analyzer.vs
 span sha256:f05bc29bad7b8f90375cd2b0af62032177af1cf4c51448bd0eff95767012a871 514
-module fn fn.wasm sha256:a034c790f238dcd837a4903fdf34aec9679ed4d9c622fbea260579997af9dbde 2073 kind=1
-module clo-f5e77e65392d0300 clo-f5e77e65392d0300.wasm sha256:f98b91a1a82ecb0f6a9188fd83347292dda6c61cac59912fdd2906437455df11 1081 kind=1 cid=clo-f5e77e65392d0300 capc=0 argc=1
+module fn fn.wasm sha256:9ed8681f3a60f9a4cc0d4fbcc0db068706b32cd0cc95fe0d5a221d0ac861b719 2095 kind=1
+module clo-f5e77e65392d0300 clo-f5e77e65392d0300.wasm sha256:bfe95330cad14bbf76abdbaa0a7bb7b0a777628694f5d266969901f86a1a129f 1103 kind=1 cid=clo-f5e77e65392d0300 capc=0 argc=1
+module meta meta.wasm sha256:ebec844de5992595970120cff1e7fd3e97ea788578e08d994a66f42154a2ad2a 696 kind=0
 leaf fn 0 "void"
 leaf fn 1 "vs.analyzer/accumulator-1"
 leaf fn 2 "vs.analyzer/wit-kind"
 leaf fn 3 "prim"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "vs.analyzer/wit-name"
 leaf fn 6 "vs.analyzer/accumulator-2"
 leaf fn 7 "ref"
@@ -23,12 +24,24 @@ leaf fn 15 "other"
 leaf clo-f5e77e65392d0300 0 "vs.analyzer/wit-type"
 leaf clo-f5e77e65392d0300 1 "vs.analyzer/wit-kind"
 leaf clo-f5e77e65392d0300 2 "prim"
-leaf clo-f5e77e65392d0300 3 "values-equal"
+leaf clo-f5e77e65392d0300 3 "vs.core/num-equals"
 leaf clo-f5e77e65392d0300 4 "vs.analyzer/wit-name"
+leaf meta 0 "vs.analyzer/vs-classify-rec-param"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-classify-rec-param"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "\x01tdefs"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-is-wit-primitive
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-classify-rec-param" ["t" "tdefs"] [1 :if [2 :any "no-axiom not"] [3 :call "vs.analyzer/accumulator-1" [4 :const :other]] [5 :if [6 :call "vs.analyzer/vs-is-wit-primitive" [7 :var "t"]] [8 :call "vs.analyzer/accumulator-2" [9 :const :other] [10 :call "vs.analyzer/wit-name" [11 :var "t"]]] [12 :if [13 :any "no-axiom ="] [14 :let "td" [15 :call "vs.analyzer/type-def-find" [16 :var "tdefs"] [17 :call "vs.analyzer/wit-name" [18 :var "t"]]] [19 :if [20 :let "and__0" [21 :var "td"] [22 :if [23 :var "and__0"] [24 :let "and__1" [25 :any "no-axiom ="] [26 :if [27 :var "and__1"] [28 :call "vs.analyzer/accumulator-every?" [29 :call "vs.analyzer/wit-fields" [30 :var "td"]] [31 :fn []]] [32 :var "and__1"]]] [33 :var "and__0"]]] [34 :call "vs.analyzer/accumulator-3" [35 :const :other] [36 :call "vs.analyzer/wit-name" [37 :var "t"]] [38 :call "vs.analyzer/vs-record-layout" [39 :var "td"]]] [40 :call "vs.analyzer/accumulator-1" [41 :const :other]]]] [42 :call "vs.analyzer/accumulator-1" [43 :const :other]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

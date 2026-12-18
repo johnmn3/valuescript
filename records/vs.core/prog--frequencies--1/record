@@ -1,21 +1,36 @@
 vs-record 1
 name vs.core/prog--frequencies--1
 source src/vs/core.vs
-span sha256:73f2949c2682dbea537f6cb070af6bbab5a1b4b6e0f329ead8f02f80ae22f504 361
-module fn fn.wasm sha256:a0e7ec997fa9333639107a8d0e31ae0808868d44e1a7d7f7735e078d920a1b7e 955 kind=1
+span sha256:cce242f314ccc5cc0db989381f00aecc8284822c4a77a9a8de63ce6dbb4a7481 409
+module fn fn.wasm sha256:8f8bc2c8081c2c808ca657ce1e5ba5c76a9100314448628a1c7c46965b8afe86 1547 kind=1
+module meta meta.wasm sha256:696b86b6a58e3e4506e52f722677f1f211b24fa683b432e939bb8dd5b874af4d 670 kind=0
 leaf fn 0 "vs.core/rt-items"
 leaf fn 1 "vs.core/rt-lix"
 leaf fn 2 "vs.core/rt-hof-len"
 leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "vs.core/rt-zipmap"
-leaf fn 5 "vs.core/rt-hof-at"
-leaf fn 6 "vs.core/-c2-get3"
-leaf fn 7 "vs.core/rt-num"
-leaf fn 8 "vs.core/rt-passoc"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/rt-hof-at"
+leaf fn 7 "vs.core/-c2-get3"
+leaf fn 8 "vs.core/rt-num"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "vs.core/rt-passoc"
+leaf fn 11 "vs.core/num-lt"
+leaf meta 0 "vs.core/prog--frequencies--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--frequencies--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-coll-map0
 type 1 [:all [t0] [] [:fn [[t0] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--frequencies--1" ["c"] [1 :let "it" [2 :any "no-axiom vs.core/rt-lix"] [3 :let "n" [4 :any "no-axiom vs.core/rt-hof-len"] [5 :loop [["hi" [6 :const 0]] ["lo" [7 :const 0]] ["m" [8 :any "no-axiom vs.core/prog-h-coll-map0"]]] [9 :if [10 :any "no-axiom <"] [11 :let "x" [12 :any "no-axiom vs.core/rt-hof-at"] [13 :recur [14 :if [15 :any "no-axiom <"] [16 :var "hi"] [17 :any "no-axiom +"]] [18 :if [19 :any "no-axiom <"] [20 :any "no-axiom +"] [21 :const 0]] [22 :any "no-axiom vs.core/rt-passoc"]]] [23 :var "m"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

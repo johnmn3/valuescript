@@ -2,24 +2,48 @@ vs-record 1
 name vs.wasm.backend/d-rung-cmp
 source src/vs/wasm/backend.vs
 span sha256:ac257405d77f3ea781ba66550accbf410763e7e9ae641947d7e17241c4b01f06 1121
-module fn fn.wasm sha256:54befe64ba54a806b869f0061897c943ae1cd9ada4a8e8841d36de7470f4007c 2343 kind=1
-leaf fn 0 "vs.jit-wasm/w5-rung-mt"
-leaf fn 1 "less-than"
-leaf fn 2 "vs.wasm.backend/d-rung-eq-door"
-leaf fn 3 "vs.wasm.backend/d-emit-rung"
-leaf fn 4 "values-equal"
-leaf fn 5 "\x01wasm\x00<"
-leaf fn 6 "\x01wasm\x00>"
-leaf fn 7 "\x01wasm\x00<="
-leaf fn 8 "\x01wasm\x00>="
-leaf fn 9 "\x01wasm\x00="
-leaf fn 10 "\x01wasm\x00not="
-leaf fn 11 "vs.compiler-utils/dsl-list3"
-leaf fn 12 "\x01wasm\x00f64-convert-i64"
-leaf fn 13 "vs.compiler-utils/dsl-list2"
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/w5-rung-op"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-rung-cmp" ["cx" "test" "env" "op"] [1 :let "a" [2 :call "vs.jit-wasm/call-arg" [3 :var "test"] [4 :const 0]] [5 :let "b" [6 :call "vs.jit-wasm/call-arg" [7 :var "test"] [8 :const 1]] [9 :let "ca" [10 :call "vs.jit-wasm/w5-rung-mt" [11 :var "a"] [12 :var "env"]] [13 :let "cb" [14 :call "vs.jit-wasm/w5-rung-mt" [15 :var "b"] [16 :var "env"]] [17 :if [18 :let "or__0" [19 :any "no-axiom <"] [20 :if [21 :var "or__0"] [22 :var "or__0"] [23 :any "no-axiom <"]]] [24 :call "vs.wasm.backend/d-rung-eq-door" [25 :var "cx"] [26 :var "test"] [27 :var "env"] [28 :var "op"]] [29 :let "x" [30 :call "vs.wasm.backend/d-emit-rung" [31 :var "cx"] [32 :var "a"] [33 :var "env"] [34 :var "ca"]] [35 :let "y" [36 :call "vs.wasm.backend/d-emit-rung" [37 :var "cx"] [38 :var "b"] [39 :var "env"] [40 :var "cb"]] [41 :if [42 :let "and__0" [43 :any "no-axiom ="] [44 :if [45 :var "and__0"] [46 :any "no-axiom ="] [47 :var "and__0"]]] [48 :call "vs.compiler-utils/dsl-list3" [49 :if [50 :any "no-axiom ="] [51 :any "op quote"] [52 :if [53 :any "no-axiom ="] [54 :any "op quote"] [55 :if [56 :any "no-axiom ="] [57 :any "op quote"] [58 :if [59 :any "no-axiom ="] [60 :any "op quote"] [61 :if [62 :any "no-axiom ="] [63 :any "op quote"] [64 :if [65 :any "no-axiom ="] [66 :any "op quote"] [67 :any "op quote"]]]]]]] [68 :var "x"] [69 :var "y"]] [70 :call "vs.compiler-utils/dsl-list3" [71 :if [72 :any "no-axiom ="] [73 :any "op quote"] [74 :if [75 :any "no-axiom ="] [76 :any "op quote"] [77 :if [78 :any "no-axiom ="] [79 :any "op quote"] [80 :if [81 :any "no-axiom ="] [82 :any "op quote"] [83 :any "op quote"]]]]] [84 :if [85 :any "no-axiom ="] [86 :call "vs.compiler-utils/dsl-list2" [87 :any "op quote"] [88 :var "x"]] [89 :var "x"]] [90 :if [91 :any "no-axiom ="] [92 :call "vs.compiler-utils/dsl-list2" [93 :any "op quote"] [94 :var "y"]] [95 :var "y"]]]]]]]]]]]]
-cost none :callee 2
+module fn fn.wasm sha256:2e08b45227b650a1b7f80153fbe7b53328ce19d3f655f96705c6908e32101180 8076 kind=1
+module meta meta.wasm sha256:5ece51abc4ed0949326df81167c64d1f810127bdd70243eb82da8c25c2a480c6 1105 kind=0
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/w5-rung-mt"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.wasm.backend/d-rung-eq-door"
+leaf fn 5 "vs.wasm.backend/d-emit-rung"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "\x01wasm\x00<"
+leaf fn 9 "\x01wasm\x00>"
+leaf fn 10 "\x01wasm\x00<="
+leaf fn 11 "\x01wasm\x00>="
+leaf fn 12 "\x01wasm\x00="
+leaf fn 13 "\x01wasm\x00not="
+leaf fn 14 "vs.core/rt-flist3"
+leaf fn 15 "\x01wasm\x00f64-convert-i64"
+leaf fn 16 "vs.core/rt-flist2"
+leaf meta 0 "vs.wasm.backend/d-rung-cmp"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-rung-cmp"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-rung-cmp: a fused two-operand test \xe2\x80\x94 both long: the i64 compare (11 lt 12 gt 13 le 14 ge 15 eq 16 ne); a Double in the mix:\x0a   both operands as f64 (a long converted), the f64 compare. 78 (unit N): (== a b), eq in either class. Pair 2: an operand the\x0a   rung does not class (jw/w5-rung-test? admits it for 15 / 16 only) is THE EQ DOOR"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01test"
+leaf meta 13 "\x01env"
+leaf meta 14 "\x01op"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.jit-wasm/call-arg
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

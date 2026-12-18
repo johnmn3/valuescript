@@ -3,11 +3,23 @@ name vs.analyzer/mx-string?
 source src/vs/analyzer.vs
 span sha256:fa2ed5efee22ce83b62d4cebf4b9cce92fec607fc9c495d139f6c79bc6bb5ed1 124
 module fn fn.wasm sha256:24474833589385eb88a6c2e568111a027b869401c98ab4258f9bbdde69f3a4d5 1055 kind=1
+module meta meta.wasm sha256:2ac04a446029ec5919927aa3046c085339d8a565a8f1b8f19711003852f0894f 658 kind=0
 leaf fn 0 "vs.analyzer/string-form?"
 leaf fn 1 "vs.core/rt-char?"
+leaf meta 0 "vs.analyzer/mx-string?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mx-string?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/mx-string?" ["x"] [1 :let "and__0" [2 :call "vs.analyzer/string-form?" [3 :var "x"]] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom not"] [8 :if [9 :var "and__1"] [10 :let "and__2" [11 :any "no-axiom not"] [12 :if [13 :var "and__2"] [14 :any "no-axiom not"] [15 :var "and__2"]]] [16 :var "and__1"]]] [17 :var "and__0"]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

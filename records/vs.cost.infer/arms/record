@@ -2,18 +2,35 @@ vs-record 1
 name vs.cost.infer/arms
 source src/vs/cost/infer.vs
 span sha256:9dfc5f34bcd099def2bbdc7b53d24ec28fe78bd19e68ebf1c34ade63428de28b 230
-module fn fn.wasm sha256:d6232d7fdea4e78f49b51d14caef7c2560d07f6ef5ab819680278d51b64a192c 817 kind=1
+module fn fn.wasm sha256:85c5c101d3501d865d3c2766d3746d0840fd9a5c422869e61fded5a4e4da8d1e 1297 kind=1
+module meta meta.wasm sha256:094cf4027701e4154b81711bcea0abe3f510840db9f7718ce636e668d4470701 815 kind=0
 leaf fn 0 "\x02:if"
 leaf fn 1 "second"
-leaf fn 2 "values-equal"
+leaf fn 2 "identical?"
 leaf fn 3 "nth"
 leaf fn 4 "vs.cost.infer/tv"
 leaf fn 5 "\x02:true"
 leaf fn 6 "\x02:false"
 leaf fn 7 "vs.cost.infer/kids"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Counted t1] [:Get t0 [:key :axioms] t7] [:Get t0 [:key :dom] t2] [:Get t2 :none t3] [:Get t4 [:key :false-of] [:or :nil t5]] [:Get t4 [:key :true-of] [:or :nil t6]] [:Get t7 [:tuple :none :none] t4] [:Join t3 [:or :nil :string] :string] [:Join t5 [:tuple] t8] [:Join t6 [:tuple] t9] [:Seqable t1 :none] [:Seqable t8 t11] [:Seqable t9 t10]] [:fn [[t0 t1] [:any :union-width]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/arms" ["ctx" "n"] [1 :let "t" [2 :if [3 :any "no-axiom ="] [4 :call "vs.cost.infer/tv" [5 :var "ctx"] [6 :any "dom nth"]] [7 :const nil]] [8 :if [9 :any "no-axiom ="] [10 :any "vector-items"] [11 :if [12 :any "no-axiom ="] [13 :any "vector-items"] [14 :call "vs.cost.infer/kids" [15 :var "n"]]]]]]
-cost none :any 3
+leaf meta 0 "vs.cost.infer/arms"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01arms"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "n's kids, less the arm a decided test (tv) never runs"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ctx"
+leaf meta 12 "\x01n"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Counted t1] [:Get t0 [:key :axioms] t7] [:Get t0 [:key :dom] t2] [:Get t2 :none t3] [:Get t4 [:key :false-of] [:or :nil t5]] [:Get t4 [:key :true-of] [:or :nil t6]] [:Get t7 [:tuple :none :none] t4] [:Join t5 [:tuple] t8] [:Join t6 [:tuple] t9] [:Seqable t1 :none] [:Seqable t8 t11] [:Seqable t9 t10]] [:fn [[t0 t1] [:any :union-width]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

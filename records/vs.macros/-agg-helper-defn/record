@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/-agg-helper-defn
 source src/vs/macros.vs
 span sha256:13dd5269073cc961ecb6bbc6b84c450c5f09975c8db4174e75dd167ec90cd1d4 564
-module fn fn.wasm sha256:756beb31e0e82a59dc7d24c49376d259cafa61a1148ef1ab4f3e38e35b5d6f58 3502 kind=1
+module fn fn.wasm sha256:1ce3dfcd69ce6982bd3031fb10b16ee953497137a18ab15f9ccddbb804b26865 6541 kind=1
+module meta meta.wasm sha256:b82c9f76a6cc9a672f2881d64d09ed0e5a06718030b95734dbf13a65a2407607 750 kind=0
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "t"
@@ -17,13 +18,32 @@ leaf fn 10 "vs.kernel-collections/reader_accum_push"
 leaf fn 11 "name"
 leaf fn 12 "vs.form-runtime/isVector"
 leaf fn 13 "vs.form-runtime/isList"
-leaf fn 14 "vs.form-runtime/makeVector"
-leaf fn 15 "if"
-leaf fn 16 "rt-int32?"
-leaf fn 17 "vs.core"
-leaf fn 18 "vs.form-runtime/makeList"
-leaf fn 19 "string?"
-leaf fn 20 "clojure.core"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.form-runtime/makeVector"
+leaf fn 17 "if"
+leaf fn 18 "rt-int32?"
+leaf fn 19 "vs.core"
+leaf fn 20 "vs.form-runtime/makeList"
+leaf fn 21 "string?"
+leaf fn 22 "clojure.core"
+leaf meta 0 "vs.macros/-agg-helper-defn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-agg-helper-defn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01step-name"
+leaf meta 10 "\x01detail"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-push
 inline vs.macros/-acc1
 inline vs.macros/-core-sym
@@ -32,8 +52,5 @@ inline vs.macros/-list4
 inline vs.macros/-make-vector
 inline vs.macros/-sym
 type 1 [:all [t0] [] [:fn [[:string t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-agg-helper-defn" ["step-name" "detail"] [1 :let "ops" [2 :call "vs.macros/-fnth" [3 :var "detail"] [4 :const 8]] [5 :let "n" [6 :call "vs.form-runtime/formCount" [7 :var "ops"]] [8 :let "t" [9 :call "vs.macros/-sym" [10 :const :other]] [11 :let "tab" [12 :call "vs.macros/-sym" [13 :const :other]] [14 :let "body" [15 :call "vs.macros/-agg-helper-row" [16 :var "ops"] [17 :var "n"] [18 :var "tab"] [19 :var "t"]] [20 :call "vs.macros/-list4" [21 :call "vs.macros/-sym" [22 :const :other]] [23 :call "vs.macros/-sym" [24 :any "str of other than a text and a raw number"]] [25 :call "vs.macros/-make-vector" [26 :call "vs.macros/-acc-push" [27 :call "vs.macros/-acc-push" [28 :call "vs.macros/-acc1" [29 :var "tab"]] [30 :call "vs.macros/-sym" [31 :const :other]]] [32 :var "t"]]] [33 :call "vs.macros/-list4" [34 :call "vs.macros/-sym" [35 :const :other]] [36 :call "vs.macros/-list2" [37 :call "vs.reader-host/sym" [38 :const :other] [39 :const :other]] [40 :var "t"]] [41 :call "vs.macros/-list4" [42 :call "vs.macros/-sym" [43 :const :other]] [44 :call "vs.macros/-list2" [45 :call "vs.macros/-core-sym" [46 :const :other]] [47 :call "vs.macros/-sym" [48 :const :other]]] [49 :var "body"] [50 :const 2]] [51 :const 2]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

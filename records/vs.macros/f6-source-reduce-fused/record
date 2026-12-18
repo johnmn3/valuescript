@@ -3,6 +3,7 @@ name vs.macros/f6-source-reduce-fused
 source src/vs/macros.vs
 span sha256:e24dd50d22be6762297e5218abbfad7a9e5126450892b2fff1338bbb70cf4eef 984
 module fn fn.wasm sha256:f9cdb0e0fa7e5981519c916435b522a526b00a7ccf39c41694ac312c14a0c96b 2080 kind=1
+module meta meta.wasm sha256:1c0e54a5a2e867ddddcf8e700cc635bdaeb6ed310f1db5f81aafe00795a5fb45 681 kind=0
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "rt-reduce"
 leaf fn 2 "vs.reader-host/sym"
@@ -17,14 +18,25 @@ leaf fn 10 "_meta"
 leaf fn 11 "aget"
 leaf fn 12 "aset"
 leaf fn 13 "vs.macros/f6-walk-top"
+leaf meta 0 "vs.macros/f6-source-reduce-fused"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-source-reduce-fused"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-js-get
 inline vs.macros/-js-obj?
 inline vs.macros/-kw
 inline vs.macros/-obj-set
 inline vs.macros/-sym
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/f6-source-reduce-fused" ["node"] [1 :let "rf" [2 :call "vs.macros/-fnth" [3 :var "node"] [4 :const 1]] [5 :let "init" [6 :call "vs.macros/-fnth" [7 :var "node"] [8 :const 2]] [9 :let "src" [10 :call "vs.macros/-fnth" [11 :var "node"] [12 :const 3]] [13 :let "form" [14 :call "vs.macros/-list6" [15 :call "vs.macros/-sym" [16 :const :other]] [17 :call "vs.macros/-kw" [18 :const :other]] [19 :var "src"] [20 :const nil] [21 :var "rf"] [22 :var "init"]] [23 :let "m" [24 :if [25 :call "vs.macros/-js-obj?" [26 :var "rf"]] [27 :call "vs.macros/-js-get" [28 :var "rf"] [29 :const :other]] [30 :const nil]] [31 :let "_" [32 :if [33 :any "no-axiom nil?"] [34 :const nil] [35 :call "vs.macros/-obj-set" [36 :var "form"] [37 :const :other] [38 :var "m"]]] [39 :let "out" [40 :call "vs.macros/f6-walk-top" [41 :var "form"]] [42 :if [43 :call "vs.macros/-strict-eq" [44 :var "out"] [45 :var "form"]] [46 :const nil] [47 :var "out"]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

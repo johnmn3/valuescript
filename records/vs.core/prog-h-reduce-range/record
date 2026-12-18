@@ -1,15 +1,31 @@
 vs-record 1
 name vs.core/prog-h-reduce-range
 source src/vs/core.vs
-span sha256:5360cd14ca824a5fee3bb4be87a2b391e8bb1b0d09d510d06892aa6b3ea94cb7 488
-module fn fn.wasm sha256:877a80ab95be4d586cad9eba2ec4796c9f2c720ebf4043ba19a15c91460119a7 1627 kind=1
+span sha256:b3608a79d9893fe0be476359904e02fcac977e09ddb0d9e58424e35bf2f77682 544
+module fn fn.wasm sha256:f00eccee3cf210326d65274dbe26b331cd6ffa703d2bee10ddd74f6a7a4e8ffb 1958 kind=1
+module meta meta.wasm sha256:c9dbfc4315f3e076075bb894abd77c6fc8d7bf6274b673b6f26db56ea0a46676 712 kind=0
 leaf fn 0 "vs.core/num-long"
 leaf fn 1 "vs.core/rt-call0"
-leaf fn 2 "vs.core/rt-call2"
-leaf fn 3 "vs.core/prog-h-reduced?"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-call2"
+leaf fn 4 "vs.core/prog-h-reduced?"
+leaf meta 0 "vs.core/prog-h-reduce-range"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-reduce-range"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01init"
+leaf meta 11 "\x01c"
+leaf meta 12 "\x01seeded"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Join t1 :long t4]] [:fn [[t0 t1 t2 [:or :nil t3]] [:any [:no-summary "vs.core/rt-call0"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-reduce-range" ["f" "init" "c" "seeded"] [1 :let "a" [2 :op "long" ["raw"] [3 :any "no-axiom vs.core/frame-slot-int"]] [4 :let "s" [5 :op "long" ["raw"] [6 :any "no-axiom vs.core/frame-slot-int"]] [7 :let "n" [8 :op "long" ["raw"] [9 :any "no-axiom vs.core/frame-slot-int"]] [10 :if [11 :any "no-axiom <"] [12 :if [13 :var "seeded"] [14 :var "init"] [15 :any "no-axiom vs.core/rt-call0"]] [16 :loop [["k" [17 :if [18 :var "seeded"] [19 :const 0] [20 :const 1]]] ["x" [21 :if [22 :var "seeded"] [23 :var "a"] [24 :any "no-axiom +"]]] ["acc" [25 :if [26 :var "seeded"] [27 :var "init"] [28 :op "long" ["raw"] [29 :var "a"]]]]] [30 :if [31 :any "no-axiom <"] [32 :let "r" [33 :any "no-axiom vs.core/rt-call2"] [34 :if [35 :any "no-axiom vs.core/prog-h-reduced?"] [36 :any "no-axiom vs.core/frame-slot-offset"] [37 :recur [38 :any "no-axiom inc"] [39 :any "no-axiom +"] [40 :var "r"]]]] [41 :var "acc"]]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

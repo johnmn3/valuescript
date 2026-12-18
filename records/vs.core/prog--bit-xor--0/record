@@ -3,6 +3,7 @@ name vs.core/prog--bit-xor--0
 source src/vs/core.vs
 span sha256:3360bfa8df1cc8313a50ba41760601ec3499bbabb79795b59a69ad2c8c5d53fb 57
 module fn fn.wasm sha256:c9f826998c4833ff87fbbbfd9cb40f3eed08d5bdb57cc7130612c36457ebe7f6 492 kind=1
+module meta meta.wasm sha256:4e3f7962d39d02a2902121a4bc897d79228086ef7c115c84903c7d29276443c8 646 kind=0
 leaf fn 0 "clojure.lang.ArityException"
 leaf fn 1 "Wrong number of args ("
 leaf fn 2 ") passed to: "
@@ -10,10 +11,20 @@ leaf fn 3 "bit-xor"
 leaf fn 4 "str"
 leaf fn 5 "vs.core/prog-h-throwable"
 leaf fn 6 "throw-error"
+leaf meta 0 "vs.core/prog--bit-xor--0"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--bit-xor--0"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-bit-arity
 type 1 [:fn [[] :none]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--bit-xor--0" [] [1 :any "no-axiom vs.core/prog-h-bit-arity"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

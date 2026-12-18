@@ -1,9 +1,10 @@
 vs-record 1
 name vs.core/prog--reductions--2
 source src/vs/core.vs
-span sha256:646e5575d99d6aa77224d61925cce3584be534173cc82e81413badae0f3eb360 247
+span sha256:754a5443f0d2e4070f46b7ca7bf811870f6b1bfbf3a9740614a7bcaf09af451b 263
 module fn fn.wasm sha256:2f3af89e0b9db75b173e954432ca0c609baa8419835106ef6bc0b2e0ae8e3d1d 415 kind=1
 module clo-7a72d4b7ababa700 clo-7a72d4b7ababa700.wasm sha256:91b497f5d974289f939404baa7826e161b5c0415109ed834f36ffdee331c6f7b 678 kind=1 cid=clo-7a72d4b7ababa700 capc=2 argc=0
+module meta meta.wasm sha256:b7586057d1273d9f9c9e332eefbef814566548233fcec5fc048c196fd9ff1b9e 680 kind=0
 leaf fn 0 "clo-7a72d4b7ababa700"
 leaf fn 1 "vs.core/lazy-seq*"
 leaf clo-7a72d4b7ababa700 0 "vs.core/prog--seq"
@@ -15,10 +16,22 @@ leaf clo-7a72d4b7ababa700 5 "vs.core/rt-acclist"
 leaf clo-7a72d4b7ababa700 6 "vs.core/prog--first"
 leaf clo-7a72d4b7ababa700 7 "vs.core/prog--rest"
 leaf clo-7a72d4b7ababa700 8 "vs.core/prog-h-reductions"
+leaf meta 0 "vs.core/prog--reductions--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--reductions--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01c"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--list--1
 type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/frame-create"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--reductions--2" ["f" "c"] [1 :any "no-axiom vs.core/lazy-seq*"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

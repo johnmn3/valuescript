@@ -2,13 +2,24 @@ vs-record 1
 name vs.analyzer/opt-allow-unresolved-ns?
 source src/vs/analyzer.vs
 span sha256:c6c7be0cab0b5873cfd97bbc9dd73ee61c226cdb1bfcdeda4484b6d1704b7745 56
-module fn fn.wasm sha256:9eaec7287aa381fec662932a023994597cbd91f879a0661e719d867e9e6ed979 677 kind=1
+module fn fn.wasm sha256:3152a851da7a17087a22a0c448af5a8e209ada9d41c1769556c62a6245156b6e 599 kind=1
+module meta meta.wasm sha256:4e1eacaaefa07bd95bbfcb2606d135d0db6a47667e50275e8cb6b2753e602621 687 kind=0
 leaf fn 0 "vs.analyzer-scope/nsc-name"
-leaf fn 1 "vs.analyzer-scope/nsc-lang?"
+leaf meta 0 "vs.analyzer/opt-allow-unresolved-ns?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01opt-allow-unresolved-ns?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ns"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/user-def-meta?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/opt-allow-unresolved-ns?" ["ns"] [1 :call "vs.analyzer/user-def-meta?" [2 :var "ns"]]]
-cost none :callee 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

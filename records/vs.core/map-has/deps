@@ -1,6 +1,12 @@
-=
+clojure.core/merge
+list
 vs.core/__vs-amContains
 vs.core/hash-map-has-arm
+vs.core/num-equals
+vs.core/prog-h-def-meta!
 vs.core/prog-h-tuple?
 vs.core/rt-coll-map-has?
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

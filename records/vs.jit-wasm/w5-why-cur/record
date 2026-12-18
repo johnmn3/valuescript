@@ -3,11 +3,12 @@ name vs.jit-wasm/w5-why-cur
 source src/vs/jit_wasm.vs
 span sha256:f6a6594e195d9ea5f639e3a9b371b695c3d26954e487ba42779385c841936d87 28
 module value value.wasm sha256:fb5ef356dc15c9e334c385f19e840df001af1d0c7829c95c0ebfaabd256bc11b 343 kind=2
+module meta meta.wasm sha256:ecc0e36ef0581cd8d5b3d6b98646b35fd86ceb6bbb56b2dae8d2834be89fd7a6 412 kind=0
 leaf value 0 "fn"
 leaf value 1 "atom"
+leaf meta 0 "vs.jit-wasm/w5-why-cur"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom :string]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-why-cur" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

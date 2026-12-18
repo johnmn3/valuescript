@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
-b0+15 2 1 25 1 41
-b0+131 2 1 21 1 65
-b0+133 2 1 42 1 62 vs.analyzer-scope/collect-refers
-b0+571 2 1 21 1 65
-b0+577 0 0 0 0 0
+b0+31 2 1 25 1 41
+b0+147 2 1 21 1 65
+b0+149 2 1 42 1 62 vs.analyzer-scope/collect-refers
+b0+780 2 1 21 1 65
+b0+786 0 0 0 0 0

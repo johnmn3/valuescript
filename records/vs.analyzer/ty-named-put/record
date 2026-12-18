@@ -2,24 +2,41 @@ vs-record 1
 name vs.analyzer/ty-named-put
 source src/vs/analyzer.vs
 span sha256:72d45c84d310791f2f24b8b7d94ae50a9ec259705adbbbe390e789b8f0ad7d87 354
-module fn fn.wasm sha256:363416b8699471803283a3f5c5ec409ad4a97e4968b5be254cf02c9c7069e381 1137 kind=1
-module clo-7ddf431dfc57d46f clo-7ddf431dfc57d46f.wasm sha256:8b14083449d34a976941912384e60b310ec82a9bc637db9a3ea3fdb41f8dfed3 466 kind=1 cid=clo-7ddf431dfc57d46f capc=1 argc=2
-leaf fn 0 "clo-7ddf431dfc57d46f"
+module fn fn.wasm sha256:e6dfd37a65c3877fe4df7a6c1eb04026ac112c0badc2d55f0801d24298a091de 1317 kind=1
+module clo-03f8f7f7eadadca9 clo-03f8f7f7eadadca9.wasm sha256:61902fe90028e31bdbd2e1d440daa564a7d384a215ddb32feebe90c812b5c5b4 982 kind=1 cid=clo-03f8f7f7eadadca9 capc=1 argc=2
+module meta meta.wasm sha256:55185e858647ef4a67123ae8e641575bcb84c987ceb89b66a2f24550e338c11c 691 kind=0
+leaf fn 0 "clo-03f8f7f7eadadca9"
 leaf fn 1 "reduce"
-leaf fn 2 "count"
-leaf fn 3 "nth"
-leaf fn 4 "vs.analyzer/ty-str-lt"
-leaf fn 5 "vs.core/rt-vec-lit"
-leaf fn 6 "conj"
-leaf fn 7 "vs.core/rt-supersede"
-leaf fn 8 "into"
-leaf clo-7ddf431dfc57d46f 0 "nth"
-leaf clo-7ddf431dfc57d46f 1 "values-equal"
-leaf clo-7ddf431dfc57d46f 2 "conj"
+leaf fn 2 "vs.core/rt-count-raw"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "nth"
+leaf fn 6 "vs.analyzer/ty-str-lt"
+leaf fn 7 "vs.core/rt-vec-lit"
+leaf fn 8 "conj"
+leaf fn 9 "vs.core/rt-supersede"
+leaf fn 10 "into"
+leaf clo-03f8f7f7eadadca9 0 "nth"
+leaf clo-03f8f7f7eadadca9 1 "vs.core/rt-lng-bits"
+leaf clo-03f8f7f7eadadca9 2 "vs.core/num-equals"
+leaf clo-03f8f7f7eadadca9 3 "conj"
+leaf meta 0 "vs.analyzer/ty-named-put"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-named-put"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01fields"
+leaf meta 10 "\x01k"
+leaf meta 11 "\x01v"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-drop
 type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t1] [:Join [:tuple] [:vec t3] [:tuple]] [:Seqable t0 t3] [:Seqable t3 t4]] [:fn [[t0 t1 t2] [:vec [:any [:no-instance :Seqable "[:tuple]"]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-named-put" ["fields" "k" "v"] [1 :let "without" [2 :any "no-axiom reduce"] [3 :loop [["i" [4 :const 0]] ["out" [5 :op "vector" []]]] [6 :if [7 :any "no-axiom <"] [8 :if [9 :call "vs.analyzer/ty-str-lt" [10 :var "k"] [11 :any "dom nth"]] [12 :any "no-axiom into"] [13 :recur [14 :any "no-axiom +"] [15 :op "conj" ["any" "any"] [16 :var "out"] [17 :any "dom nth"]]]] [18 :op "conj" ["any" "any"] [19 :var "out"] [20 :op "vector" ["any" "any"] [21 :var "k"] [22 :var "v"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

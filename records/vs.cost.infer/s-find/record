@@ -2,13 +2,32 @@ vs-record 1
 name vs.cost.infer/s-find
 source src/vs/cost/infer.vs
 span sha256:3902c422d8281b51d27e503204247ea5d71a64c93daef8b098e805f0aa757894 176
-module fn fn.wasm sha256:10ee9794c96ba1607c2cf8c668bbb7d01a7c5e11473543668d69909be1aeb394 781 kind=1
-leaf fn 0 "count"
-leaf fn 1 "subs"
-leaf fn 2 "values-equal"
-type 1 [:all [t0] [[:Counted t0]] [:fn [[:string t0] [:or :long :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/s-find" ["s" "p"] [1 :let "n" [2 :any "no-axiom count"] [3 :let "m" [4 :any "no-axiom count"] [5 :loop [["i" [6 :const 0]]] [7 :if [8 :any "no-axiom >"] [9 :const nil] [10 :if [11 :any "no-axiom ="] [12 :var "i"] [13 :recur [14 :any "no-axiom inc"]]]]]]]]
-cost none :any 2
+module fn fn.wasm sha256:897463cc212bd1445dc787373d9e1edc9f9f49b794c2f3cfc564e1ce52995813 1778 kind=1
+module meta meta.wasm sha256:ad3caa873b0ed865bab25782d0628f09738b79e632002044beb575a704ac2e7d 796 kind=0
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-text-subs3"
+leaf fn 4 "vs.core/num-equals"
+leaf meta 0 "vs.cost.infer/s-find"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01s-find"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the index of text p in s, or nil"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01s"
+leaf meta 12 "\x01p"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1] [[:Counted t0] [:Counted t1]] [:fn [[t0 t1] [:or :long :nil]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,32 +2,49 @@ vs-record 1
 name vs.analyzer/f1-arg-purity
 source src/vs/analyzer.vs
 span sha256:3b5d32ba6af5c1d2715b3b87887f7f512f852cac8e6bbaeabf0a176161d4a978 671
-module fn fn.wasm sha256:fb2adf620a7964e8a3c8db231117bc69455d7bfa80d09f6862d7c0480cf4f3ad 3425 kind=1
+module fn fn.wasm sha256:7a017dced107982c0beb6554ca077760c78a83464b7b2098924738f23770e92f 4072 kind=1
+module meta meta.wasm sha256:d2d3bcb5b6cdedc7e5a92b0cf5ceb1d277fa1fb4f675fcebf37d0de0f4dd4f32 694 kind=0
 leaf fn 0 "pure"
 leaf fn 1 "form-count"
-leaf fn 2 "js-nth"
-leaf fn 3 "values-equal"
-leaf fn 4 "--vs-redef/"
-leaf fn 5 "str"
-leaf fn 6 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 7 "unknown"
-leaf fn 8 "vs.analyzer/f1-qname"
-leaf fn 9 "vs.analyzer/f1-qverdict"
-leaf fn 10 "fn"
-leaf fn 11 "vs.analyzer/f1-core-head?"
-leaf fn 12 "fn*"
-leaf fn 13 "vs.analyzer/f1-purity"
-leaf fn 14 "vs.analyzer/form-set?"
-leaf fn 15 "vs.analyzer/f1-fn-builder?"
-leaf fn 16 "vs.analyzer/f1-arg-purity"
-leaf fn 17 "vs.macros/purity-join"
-leaf fn 18 "impure"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "--vs-redef/"
+leaf fn 7 "str"
+leaf fn 8 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 9 "unknown"
+leaf fn 10 "vs.analyzer/f1-qname"
+leaf fn 11 "vs.analyzer/f1-qverdict"
+leaf fn 12 "vs.core/num-gt"
+leaf fn 13 "fn"
+leaf fn 14 "vs.analyzer/f1-core-head?"
+leaf fn 15 "fn*"
+leaf fn 16 "vs.analyzer/f1-purity"
+leaf fn 17 "vs.analyzer/form-set?"
+leaf fn 18 "vs.analyzer/f1-fn-builder?"
+leaf fn 19 "vs.analyzer/f1-arg-purity"
+leaf fn 20 "vs.macros/purity-join"
+leaf fn 21 "impure"
+leaf meta 0 "vs.analyzer/f1-arg-purity"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f1-arg-purity"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01locals"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-fn-literal?
 inline vs.analyzer/f1-kids-purity
 inline vs.analyzer/f1-local?
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] [:any [:no-summary "vs.macros/purity-sym"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f1-arg-purity" ["f" "locals" "ns"] [1 :if [2 :any "no-axiom reader-keyword?"] [3 :const :other] [4 :if [5 :any "no-axiom reader-symbol?"] [6 :if [7 :if [8 :any "no-axiom nil?"] [9 :let "or__0" [10 :call "vs.analyzer/f1-local?" [11 :var "locals"] [12 :any "no-axiom reader-symbol-name"]] [13 :if [14 :var "or__0"] [15 :var "or__0"] [16 :call "vs.analyzer-scope/nsc-defs-has?" [17 :var "ns"] [18 :any "str of other than a text and a raw number"]]]] [19 :const :false]] [20 :const :other] [21 :call "vs.analyzer/f1-qverdict" [22 :call "vs.analyzer/f1-qname" [23 :var "f"] [24 :var "ns"]]]] [25 :if [26 :call "vs.analyzer/f1-fn-literal?" [27 :var "f"] [28 :var "locals"] [29 :var "ns"]] [30 :call "vs.analyzer/f1-purity" [31 :var "f"] [32 :var "locals"] [33 :var "ns"]] [34 :if [35 :let "or__0'1" [36 :any "no-axiom form-vector?"] [37 :if [38 :var "or__0'1"] [39 :var "or__0'1"] [40 :let "or__1" [41 :any "no-axiom form-map?"] [42 :if [43 :var "or__1"] [44 :var "or__1"] [45 :call "vs.analyzer/form-set?" [46 :var "f"]]]]]] [47 :call "vs.analyzer/f1-purity" [48 :var "f"] [49 :var "locals"] [50 :var "ns"]] [51 :if [52 :if [53 :any "no-axiom form-list?"] [54 :if [55 :any "no-axiom >"] [56 :call "vs.analyzer/f1-fn-builder?" [57 :any "no-axiom form-nth"] [58 :var "locals"] [59 :var "ns"]] [60 :const :false]] [61 :const :false]] [62 :call "vs.analyzer/f1-kids-purity" [63 :var "f"] [64 :const 1] [65 :var "locals"] [66 :var "ns"] [67 :const :true]] [68 :const :other]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] [:or :nil t1]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

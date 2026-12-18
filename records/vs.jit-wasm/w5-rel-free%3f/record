@@ -2,10 +2,11 @@ vs-record 1
 name vs.jit-wasm/w5-rel-free?
 source src/vs/jit_wasm.vs
 span sha256:ad849d8057dbd7080f2b0cab46ccddfbc2ebdc3aabd75fe0062088c3f5248cc4 634
-module fn fn.wasm sha256:539c364ba7a5417c595fc0e0f06d70df8c55129cfe7f9bf1ddd806f3e73d08e2 2430 kind=1
+module fn fn.wasm sha256:9f243b3ac134582b8967e542fd31a1236b302e0b02fb51c16221305343a89241 2999 kind=1
 module clo-5fb0e0e3e1b6d0d6 clo-5fb0e0e3e1b6d0d6.wasm sha256:6319c1fa36d7d4757125b0014de6565a901880bb85ad21ac0428b2f40a5ea641 462 kind=1 cid=clo-5fb0e0e3e1b6d0d6 capc=1 argc=1
 module clo-1e510c53d3dc4d7b clo-1e510c53d3dc4d7b.wasm sha256:8d54a68e61f968879f6a7cf465f095788126e9fad5ae2665d1f09cf9966310c4 450 kind=1 cid=clo-1e510c53d3dc4d7b capc=0 argc=1
-leaf fn 0 "values-equal"
+module meta meta.wasm sha256:5ec1aa1fae3da3106829d665d05c9180032e8933dae41b52a171ccebb56b0fb8 665 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "test"
 leaf fn 2 "vs.jit-wasm/ir-get"
 leaf fn 3 "vs.jit-wasm/w5-rel-free?"
@@ -20,9 +21,25 @@ leaf fn 11 "clo-5fb0e0e3e1b6d0d6"
 leaf fn 12 "clo-1e510c53d3dc4d7b"
 leaf fn 13 "args"
 leaf fn 14 "vs.jit-wasm/ir-count"
+leaf fn 15 "vs.core/rt-lng-bits"
+leaf fn 16 "vs.core/num-lt"
 leaf clo-5fb0e0e3e1b6d0d6 0 "args"
 leaf clo-5fb0e0e3e1b6d0d6 1 "vs.jit-wasm/ir-get"
 leaf clo-1e510c53d3dc4d7b 0 "vs.jit-wasm/w5-rel-free?"
+leaf meta 0 "vs.jit-wasm/w5-rel-free?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-rel-free?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/ir-if-else
@@ -31,8 +48,5 @@ inline vs.jit-wasm/ir-if-then
 inline vs.jit-wasm/w5-aget-name?
 inline vs.jit-wasm/w5-any-n?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-rel-free?" ["node"] [1 :if [2 :any "no-axiom nil?"] [3 :const :true] [4 :let "tn" [5 :call "vs.jit-wasm/ir-type-key" [6 :var "node"]] [7 :if [8 :let "or__0" [9 :any "no-axiom ="] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :any "no-axiom ="]]] [14 :const :true] [15 :if [16 :any "no-axiom ="] [17 :let "and__0" [18 :call "vs.jit-wasm/w5-rel-free?" [19 :call "vs.jit-wasm/ir-if-test" [20 :var "node"]]] [21 :if [22 :var "and__0"] [23 :let "and__1" [24 :call "vs.jit-wasm/w5-rel-free?" [25 :call "vs.jit-wasm/ir-if-then" [26 :var "node"]]] [27 :if [28 :var "and__1"] [29 :call "vs.jit-wasm/w5-rel-free?" [30 :call "vs.jit-wasm/ir-if-else" [31 :var "node"]]] [32 :var "and__1"]]] [33 :var "and__0"]]] [34 :if [35 :any "no-axiom ="] [36 :let "and__0'1" [37 :let "or__0'1" [38 :call "vs.jit-wasm/w5-ah-numeric-callee?" [39 :var "node"]] [40 :if [41 :var "or__0'1"] [42 :var "or__0'1"] [43 :call "vs.jit-wasm/w5-aget-name?" [44 :call "vs.jit-wasm/uni-callee-name" [45 :var "node"]]]]] [46 :if [47 :var "and__0'1"] [48 :any "no-axiom not"] [49 :var "and__0'1"]]] [50 :const :false]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

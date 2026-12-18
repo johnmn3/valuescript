@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/parse_long_range
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:8feb7992abad91767e7f83e1596bf03e86c30649cdfc4e6f797dd093571bfe64 1739
-module kbody k1.body sha256:169e7db2d64981d2e60a83729048748e1af0a4d3d257f7ff7bf45b6bb7ee56ae 345 mode=k1
+module kbody k1.body sha256:c79c426409a11c92d05ee0103075952f3ff3132e210d443464e91b7c608a5116 345 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

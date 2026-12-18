@@ -2,16 +2,30 @@ vs-record 1
 name vs.analyzer/zh-seed-init?
 source src/vs/analyzer.vs
 span sha256:5a4cde1eeac3ab0aed3ea4b0dd027af87c8694b718f05e05361ff3f53493d0f2 233
-module fn fn.wasm sha256:77797a1365ed3469ed4b181a9cf32b7da4c0c27db115d1ccfa8f0654845a1418 1128 kind=1
+module fn fn.wasm sha256:cccf30c544178c402482a8130da6805fae03bd72d50d8270cf65fab6c8bd443a 1384 kind=1
+module meta meta.wasm sha256:398d26ce5a02c755eab6721423328f03dd65d989d3f12372df087e330049c012 664 kind=0
 leaf fn 0 "vs.analyzer/zh-seed-syms"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "form-count"
-leaf fn 4 "js-nth"
-leaf fn 5 "identical?"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "form-count"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "js-nth"
+leaf fn 7 "identical?"
+leaf meta 0 "vs.analyzer/zh-seed-init?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01zh-seed-init?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/zh-seed-init?" ["x"] [1 :let "hs" [2 :any "dom deref"] [3 :if [4 :if [5 :any "no-axiom nil?"] [6 :const :true] [7 :any "no-axiom not"]] [8 :const :false] [9 :loop [["i" [10 :const 0]]] [11 :if [12 :any "no-axiom <"] [13 :if [14 :any "no-axiom identical?"] [15 :const :true] [16 :recur [17 :any "no-axiom +"]]] [18 :const :false]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

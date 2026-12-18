@@ -1,5 +1,12 @@
-<
-inc
+clojure.core/merge
+list
+vs.core/num-inc
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-drop-own
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.jit-wasm/def-name-id
 vs.jit-wasm/forms-count
 vs.jit-wasm/forms-nth

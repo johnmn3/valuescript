@@ -2,14 +2,27 @@ vs-record 1
 name vs.analyzer/top-try-head?
 source src/vs/analyzer.vs
 span sha256:c212631c715066b7920d50184058048410fd66842b65b1ec8d2a96e540a16bdd 194
-module fn fn.wasm sha256:cbdb4d861852b1f958c45bece36c83c96dfcf68f6beb1b8155773c281b4d9801 1320 kind=1
+module fn fn.wasm sha256:442ecca345b44c08c1063495f0817cf014b01432c6530ae84913c9987451e22e 1344 kind=1
+module meta meta.wasm sha256:85e432c085450fffb5aa6098076782b1e6f28ee4c3fe2c3c82f4cf623bc2a6b3 677 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "greater-than"
+leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
-leaf fn 3 "values-equal"
+leaf fn 3 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/top-try-head?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01top-try-head?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01nm"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/top-try-head?" ["f" "nm"] [1 :let "and__0" [2 :any "no-axiom form-list?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom >"] [7 :if [8 :var "and__1"] [9 :let "and__2" [10 :any "no-axiom reader-symbol?"] [11 :if [12 :var "and__2"] [13 :let "and__3" [14 :any "no-axiom nil?"] [15 :if [16 :var "and__3"] [17 :any "no-axiom ="] [18 :var "and__3"]]] [19 :var "and__2"]]] [20 :var "and__1"]]] [21 :var "and__0"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

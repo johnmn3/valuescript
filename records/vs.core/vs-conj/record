@@ -3,10 +3,26 @@ name vs.core/vs-conj
 source src/vs/core.vs
 span sha256:55d8178f5d40bd4605ffbaef4b9c540b04ae548e99872770ff0c9b0fd6618d1a 901
 module fn fn.wasm sha256:2d97c11499ce3b9b12c8a459f2da23fffd965adef2ca52f11a5e4ab1e205a18a 354 kind=1
+module meta meta.wasm sha256:6d8e707996c726445a84334faab4631d34bcffccd4c13c85855a6ebc0af9a774 730 kind=0
 leaf fn 0 "vs.core/-c2-conj-vals"
+leaf meta 0 "vs.core/vs-conj"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-of-fnv"
+leaf meta 4 "\x02:ns"
+leaf meta 5 "vs.core"
+leaf meta 6 "vs.core/rt-ns-of"
+leaf meta 7 "\x02:name"
+leaf meta 8 "\x01vs-conj"
+leaf meta 9 "vs.core/rt-kvmap-own"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01coll"
+leaf meta 12 "\x01&"
+leaf meta 13 "\x01vals"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:any :recursive-type] & t0] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/vs-conj" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

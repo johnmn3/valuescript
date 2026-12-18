@@ -1,13 +1,25 @@
 vs-record 1
 name vs.core/file-range-size
 source src/vs/core.vs
-span sha256:3d974dc04de1301b188439aae600a42c9baa562b1565929aa81a3adfec92a741 63
+span sha256:424c364867d681bbeaa38ff0a6eacfe812244d615ada91dfc75b31f00bfbc8fd 71
 module fn fn.wasm sha256:cc9fe7e04e8654811e8515a629f0d32767045581882388bb3e3a7778c9ffc941 390 kind=1
+module meta meta.wasm sha256:b436089d669717ddb0e55438b7a4aa94602b0a8fe6aed9f66759f3cdafd9ab43 660 kind=0
 leaf fn 0 "vs.core/rt-struct-get"
 leaf fn 1 "vs.core/prog--nth--2"
+leaf meta 0 "vs.core/file-range-size"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01file-range-size"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01r"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/vector-nth2"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/file-range-size" ["r"] [1 :any "no-axiom vs.core/prog--nth--2"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

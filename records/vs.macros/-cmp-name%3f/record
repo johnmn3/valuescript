@@ -3,6 +3,7 @@ name vs.macros/-cmp-name?
 source src/vs/macros.vs
 span sha256:5625b956fbd3044374a67f8c4d46386ce291a295c255a4125958de2f82a2862d 223
 module fn fn.wasm sha256:4bc010a6048e07b1f2aa84102422bf677e619c118dea00501f1f7dc75c909b5f 2728 kind=1
+module meta meta.wasm sha256:ca8bdeddd3f2a6f3adc06b5b80def02f16796c8c4c399a14b44885310454b245 716 kind=0
 leaf fn 0 "<"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "<="
@@ -10,10 +11,23 @@ leaf fn 3 ">"
 leaf fn 4 ">="
 leaf fn 5 "="
 leaf fn 6 "not="
+leaf meta 0 "vs.macros/-cmp-name?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-cmp-name?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01name"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-cmp-name?" ["name"] [1 :if [2 :call "vs.macros/-val-eq" [3 :var "name"] [4 :const :other]] [5 :const :true] [6 :if [7 :call "vs.macros/-val-eq" [8 :var "name"] [9 :const :other]] [10 :const :true] [11 :if [12 :call "vs.macros/-val-eq" [13 :var "name"] [14 :const :other]] [15 :const :true] [16 :if [17 :call "vs.macros/-val-eq" [18 :var "name"] [19 :const :other]] [20 :const :true] [21 :if [22 :call "vs.macros/-val-eq" [23 :var "name"] [24 :const :other]] [25 :const :true] [26 :if [27 :call "vs.macros/-val-eq" [28 :var "name"] [29 :const :other]] [30 :const :true] [31 :const :false]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

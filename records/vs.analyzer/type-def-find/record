@@ -2,15 +2,30 @@ vs-record 1
 name vs.analyzer/type-def-find
 source src/vs/analyzer.vs
 span sha256:e9209821c4bad3ac7569f61ce8a0d62d2956617b0741253543a80f33dcdb8a60 201
-module fn fn.wasm sha256:f59a872e182a5c881130b2c1202e81431c79f928a8da77b4b1b116176d25d13e 877 kind=1
+module fn fn.wasm sha256:63e48dbb893069288cf28da979ef885baad4740b4abe3b0971371a78f2348b1a 2160 kind=1
+module meta meta.wasm sha256:d63eb7610aa216af6e264ac82379be7bf34e121ec7e532126f35e022ba9577c4 679 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "values-equal"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/type-def-find"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01type-def-find"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01tds"
+leaf meta 10 "\x01nm"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-count
 inline vs.analyzer/wit-name
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "form-nth"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/type-def-find" ["tds" "nm"] [1 :let "n" [2 :call "vs.analyzer/accumulator-count" [3 :var "tds"]] [4 :loop [["i" [5 :const 0]]] [6 :if [7 :any "no-axiom <"] [8 :let "t" [9 :any "no-axiom form-nth"] [10 :if [11 :any "no-axiom ="] [12 :var "t"] [13 :recur [14 :any "no-axiom +"]]]] [15 :const nil]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

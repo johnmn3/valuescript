@@ -1,9 +1,10 @@
 vs-record 1
 name vs.core/prog-h-pp-write
 source src/vs/core.vs
-span sha256:83c4904a3941fa11a682f1303351cd227cae09d0dd4a059bf1953f1d950fd7a7 899
-module fn fn.wasm sha256:1e1fa46ef135ef7b8d369f3cbe3360ff2d1db5d1dade7680fa4d623b8f7a3fbc 1912 kind=1
+span sha256:7425d59b8fa0b5fa878ab2d8166442c309c2895079ea44adf10f465cb5744792 1011
+module fn fn.wasm sha256:e15fc9798d764d9097f243c4115c1dceab6d0cc589cb5e0ef3ab85096b707d76 2216 kind=1
 module clo-af7865788720a42f clo-af7865788720a42f.wasm sha256:7d1c909907ba8d10b96e09c23fecf94a932c14f6ad27659e36eec882a435be72 745 kind=1 cid=clo-af7865788720a42f capc=3 argc=0
+module meta meta.wasm sha256:4b4d7ad8d4343b553907d7d9bf2869c01b6ef57fe05abb10e45e8c495dda238b 675 kind=0
 leaf fn 0 "vs.core/rt-map0"
 leaf fn 1 "\x02:length"
 leaf fn 2 "*print-length*"
@@ -26,11 +27,12 @@ leaf fn 18 "\x02:right-margin"
 leaf fn 19 "identity"
 leaf fn 20 "clo-af7865788720a42f"
 leaf fn 21 "vs.core/rt-count"
-leaf fn 22 "values-equal"
-leaf fn 23 "vs.core/rt-call0"
-leaf fn 24 "vs.core/prog--with-bindings*--2"
-leaf fn 25 "\x02:stream"
-leaf fn 26 "vs.core/prog-h-pp-to"
+leaf fn 22 "vs.core/rt-lng-bits"
+leaf fn 23 "vs.core/num-equals"
+leaf fn 24 "vs.core/rt-call0"
+leaf fn 25 "vs.core/prog--with-bindings*--2"
+leaf fn 26 "\x02:stream"
+leaf fn 27 "vs.core/prog-h-pp-to"
 leaf clo-af7865788720a42f 0 "\x02:pretty"
 leaf clo-af7865788720a42f 1 "vs.core/prog--contains?--2"
 leaf clo-af7865788720a42f 2 "vs.core/rt-nil"
@@ -39,11 +41,23 @@ leaf clo-af7865788720a42f 4 "vs.core/rt-truthy?"
 leaf clo-af7865788720a42f 5 "vs.core/prog-h-pp-text"
 leaf clo-af7865788720a42f 6 "vs.core/rt-vec-lit"
 leaf clo-af7865788720a42f 7 "vs.core/prog-h-pr-join"
+leaf meta 0 "vs.core/prog-h-pp-write"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-pp-write"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01opts"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--pr-str--1
 inline vs.core/prog-h-pp-opt
 type 1 [:fn [[[:any :call-any] [:any :recursive-type]] [:any [:no-summary "vs.core/rt-call0"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-pp-write" ["x" "opts"] [1 :let "bs" [2 :loop [["m" [3 :any "no-axiom vs.core/rt-map0"]] ["ks" [4 :any "vector-items"]]] [5 :if [6 :any "no-axiom vs.core/rt-nil?"] [7 :var "m"] [8 :let "k" [9 :any "no-axiom vs.core/rt-seqat"] [10 :recur [11 :if [12 :any "no-axiom vs.core/prog--contains?--2"] [13 :any "no-axiom vs.core/rt-passoc"] [14 :var "m"]] [15 :any "no-axiom vs.core/prog--rest"]]]]] [16 :let "rm" [17 :any "no-axiom vs.core/prog-h-pp-opt"] [18 :let "txt" [19 :fn []] [20 :let "s" [21 :if [22 :any "no-axiom ="] [23 :any "no-axiom vs.core/rt-call0"] [24 :any "no-axiom vs.core/prog--with-bindings*--2"]] [25 :if [26 :any "no-axiom vs.core/prog--contains?--2"] [27 :let "w" [28 :any "no-axiom vs.core/-c2-get3"] [29 :if [30 :any "no-axiom vs.core/rt-nil?"] [31 :var "s"] [32 :any "no-axiom vs.core/prog-h-pp-to"]]] [33 :any "no-axiom vs.core/prog-h-pp-to"]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

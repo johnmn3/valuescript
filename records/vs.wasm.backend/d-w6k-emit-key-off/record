@@ -2,61 +2,78 @@ vs-record 1
 name vs.wasm.backend/d-w6k-emit-key-off
 source src/vs/wasm/backend.vs
 span sha256:cb26e0550c7bd585ac93bc063c72c9bc5661b4c1c9751ed6eb2453d7638e99df 3478
-module fn fn.wasm sha256:fc8b8817d507355c80c319aae4c45e4e5c268958aec47fcfc890e3a808f31ae8 9468 kind=1
-module clo-2deca1a0c7259aaf clo-2deca1a0c7259aaf.wasm sha256:88bec3613664202687998410517274b3c60770f8ffe115ca9f15d56cb4e2cccd 402 kind=1 cid=clo-2deca1a0c7259aaf capc=0 argc=3
+module fn fn.wasm sha256:0303b3a1db648ab821b5a72e15d79c11847df9619db69fc64d3cc681d1232090 6164 kind=1
+module clo-2deca1a0c7259aaf clo-2deca1a0c7259aaf.wasm sha256:1e8ee857b7b46403832343abbb8f87a18309182909193efa269f77bb0eb272bd 392 kind=1 cid=clo-2deca1a0c7259aaf capc=0 argc=3
+module meta meta.wasm sha256:85b9ea04e1020c6d934eda3d5e6568db40a235a4b4cd273f26f34d08637b0b32 883 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w6k-scratch"
 leaf fn 2 "l"
 leaf fn 3 "str"
 leaf fn 4 "vs.reader-host/sym"
 leaf fn 5 "clo-2deca1a0c7259aaf"
-leaf fn 6 "\x01wasm\x00do"
+leaf fn 6 "vs.wasm.backend/d-host-operand-c"
 leaf fn 7 "\x01wasm\x00set!"
-leaf fn 8 "vs.wasm.backend/d-host-operand-c"
-leaf fn 9 "vs.compiler-utils/dsl-list3"
-leaf fn 10 "\x01wasm\x00zero?"
-leaf fn 11 "vs.compiler-utils/dsl-list2"
-leaf fn 12 "vs.compiler-utils/dsl-list0"
+leaf fn 8 "vs.core/rt-flist3"
+leaf fn 9 "\x01wasm\x00zero?"
+leaf fn 10 "vs.core/rt-flist2"
+leaf fn 11 "vs.core/rt-flist0"
+leaf fn 12 "vs.core/rt-lng-bits"
 leaf fn 13 "vs.wasm.backend/callee"
 leaf fn 14 "vs.compiler-utils/dsl-list*"
-leaf fn 15 "\x01wasm\x00>=u"
-leaf fn 16 "\x01wasm\x00*"
-leaf fn 17 "\x01wasm\x00memory-size"
-leaf fn 18 "vs.compiler-utils/dsl-list1"
-leaf fn 19 "greater-or-equal"
-leaf fn 20 "less-than"
-leaf fn 21 "values-equal"
-leaf fn 22 "\x01wasm\x00bit-xor"
-leaf fn 23 "\x01wasm\x00unreachable"
-leaf fn 24 "\x01wasm\x00="
-leaf fn 25 "\x01wasm\x00i32-load"
-leaf fn 26 "\x01wasm\x00f64-convert-i32"
-leaf fn 27 "vs.wasm.backend/unbox-int-form"
-leaf fn 28 "\x01wasm\x00+"
-leaf fn 29 "\x02:offset"
-leaf fn 30 "vs.compiler-utils/dsl-list4"
-leaf fn 31 "\x01wasm\x00bit-or"
-leaf fn 32 "vs.wasm.backend/d-w6k-emit-coll-root-p"
-leaf fn 33 "\x01wasm\x00if"
-leaf fn 34 "\x02:-"
-leaf fn 35 "\x02:i32"
-leaf fn 36 "vs.compiler-utils/dsl-list6"
-leaf fn 37 "vs.core/rt-lng-bits"
-leaf fn 38 "vs.core/num-double"
+leaf fn 15 "vs.wasm.backend/d-w6k-emit-handle-p"
+leaf fn 16 "\x01wasm\x00unreachable"
+leaf fn 17 "vs.core/rt-flist1"
+leaf fn 18 "vs.wasm.backend/d-w6k-emit-lo-eq"
+leaf fn 19 "vs.wasm.backend/unbox-int-form"
+leaf fn 20 "\x01wasm\x00f64-convert-i32"
+leaf fn 21 "\x01wasm\x00+"
+leaf fn 22 "\x01wasm\x00i32-load"
+leaf fn 23 "\x02:offset"
+leaf fn 24 "vs.core/rt-flist4"
+leaf fn 25 "\x01wasm\x00bit-or"
+leaf fn 26 "\x01wasm\x00if"
+leaf fn 27 "\x02:-"
+leaf fn 28 "\x02:i32"
+leaf fn 29 "vs.compiler-utils/dsl-list6"
+leaf fn 30 "\x01wasm\x00do"
+leaf fn 31 "vs.core/num-add"
+leaf fn 32 "vs.core/num-double"
 leaf clo-2deca1a0c7259aaf 0 "\x01wasm\x00if"
 leaf clo-2deca1a0c7259aaf 1 "\x02:-"
 leaf clo-2deca1a0c7259aaf 2 "\x02:i32"
-leaf clo-2deca1a0c7259aaf 3 "vs.compiler-utils/dsl-list6"
+leaf clo-2deca1a0c7259aaf 3 "vs.core/rt-flist6"
+leaf meta 0 "vs.wasm.backend/d-w6k-emit-key-off"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-w6k-emit-key-off"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w6k-emit-key-off: the kernel map-key leaf of the operand through k.tkn/tks/tkb/tkz/tkr (ombase+4..8)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01operand"
+leaf meta 13 "\x01env"
+leaf meta 14 "\x01ombase"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list0
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list4
+inline vs.compiler-utils/dsl-list6
 inline vs.wasm.backend/call-fi
-inline vs.wasm.backend/d-w6k-emit-handle-p
-inline vs.wasm.backend/d-w6k-emit-lo-eq
+inline vs.wasm.backend/d-w6k-emit-coll-root-p
 inline vs.wasm.backend/d-w6k-emit-operand-to-scratch
 inline vs.wasm.backend/w6k-s
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/objmodel-arm-fi"]]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] [:any [:interop "_objmodelArmFi"]]] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 typed 0 any,any,any,long>any fn$t0
 typed 1 any,any,any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-w6k-emit-key-off" ["cx" "operand" "env" "ombase"] [1 :let "s" [2 :call "vs.wasm.backend/w6k-s" [3 :var "cx"]] [4 :let "ifi" [5 :fn []] [6 :call "vs.compiler-utils/dsl-list3" [7 :any "op quote"] [8 :call "vs.wasm.backend/d-w6k-emit-operand-to-scratch" [9 :var "cx"] [10 :var "operand"] [11 :var "env"]] [12 :let "c" [13 :call "vs.compiler-utils/dsl-list2" [14 :any "op quote"] [15 :var "s"]] [16 :let "t" [17 :call "vs.wasm.backend/call-fi" [18 :var "cx"] [19 :any "no-axiom +"] [20 :call "vs.compiler-utils/dsl-list0"]] [21 :let "e" [22 :any "lcall"] [23 :call "vs.compiler-utils/dsl-list6" [24 :any "op quote"] [25 :const :kw] [26 :const :kw] [27 :var "c"] [28 :var "t"] [29 :var "e"]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

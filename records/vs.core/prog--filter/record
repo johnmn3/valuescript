@@ -2,21 +2,34 @@ vs-record 1
 name vs.core/prog--filter
 source src/vs/core.vs
 span sha256:f3a1c13d5b2ee48b5932236ad682e567546fde2e92553171deb819458e1cba90 128
-module fn fn.wasm sha256:451a1e290581a64038f7a68ffb7e34206c6710eda9adb13d77135984e588649f 892 kind=1
+module fn fn.wasm sha256:6c1962031eeb2702bf79fe2e7044d798870981b9c2e2d202dd39694c67c04937 914 kind=1
+module meta meta.wasm sha256:82c0313c2f9bdf878c4f14d8293c028e961c39309f44ae4d0d697702f135e65e 666 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
 leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "vs.core/-c2-get3"
 leaf fn 5 "vs.thread/AsyncIterable"
-leaf fn 6 "values-equal"
+leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "vs.core/prog-h-filter-async-wasm"
 leaf fn 8 "vs.core/prog-h-jview"
 leaf fn 9 "vs.core/prog-h-lzhof"
+leaf meta 0 "vs.core/prog--filter"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--filter"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01c"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-async-iterable?
 type 1 [:all [t0] [[:Counted t0]] [:fn [[[:fn [[t0] [:any [:no-summary "vs.core/rt-vec0"]]]] [:any :call-any]] [:any [:no-summary "vs.core/rt-passoc"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--filter" ["f" "c"] [1 :if [2 :any "no-axiom vs.core/prog-h-async-iterable?"] [3 :any "no-axiom vs.core/prog-h-filter-async-wasm"] [4 :any "no-axiom vs.core/prog-h-lzhof"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

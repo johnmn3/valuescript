@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/flush-par-xfs
 source src/vs/macros.vs
 span sha256:d8cdb63503cb5077b265c72a40d8bf8ba48aa67ef851a5efc612ba669e59ffc8 453
-module fn fn.wasm sha256:03e60328bc41e35c54cce75b1068395cb873b26d268da85c2bfa247dbd9be439 4430 kind=1
+module fn fn.wasm sha256:5c4936f004930d219f92aad50b52f3c445167f8dfe51c588f85142b044629c24 7900 kind=1
+module meta meta.wasm sha256:6df7e244e57a178550776cd609c54b3ee9a1d1f0d766b0b0cbae067ea96f9ff2 679 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "chunk__par"
@@ -16,18 +17,35 @@ leaf fn 9 "vs.kernel-collections/reader_accum_new"
 leaf fn 10 "vs.kernel-collections/reader_accum_push"
 leaf fn 11 "vs.form-runtime/isVector"
 leaf fn 12 "vs.form-runtime/isList"
-leaf fn 13 "vs.macros/-fnth"
-leaf fn 14 "vs.form-runtime/makeList"
-leaf fn 15 "pmap-sync"
-leaf fn 16 "fn"
-leaf fn 17 "vs.form-runtime/makeVector"
-leaf fn 18 "vec"
-leaf fn 19 "clojure.core"
-leaf fn 20 "sequence"
-leaf fn 21 "vs.macros/compose-xfs"
-leaf fn 22 "apply"
-leaf fn 23 "concat"
-leaf fn 24 "vs.macros/-form-conj3"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "vs.macros/-fnth"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.form-runtime/makeList"
+leaf fn 17 "pmap-sync"
+leaf fn 18 "fn"
+leaf fn 19 "vs.form-runtime/makeVector"
+leaf fn 20 "vec"
+leaf fn 21 "clojure.core"
+leaf fn 22 "sequence"
+leaf fn 23 "vs.macros/compose-xfs"
+leaf fn 24 "apply"
+leaf fn 25 "concat"
+leaf fn 26 "vs.macros/-form-conj3"
+leaf meta 0 "vs.macros/flush-par-xfs"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01flush-par-xfs"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01result"
+leaf meta 10 "\x01grp"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-core-sym
 inline vs.macros/-list2
 inline vs.macros/-list3
@@ -36,8 +54,5 @@ inline vs.macros/-val-eq
 inline vs.macros/-vec1
 inline vs.macros/m-auto-par-chunk-size-get
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/flush-par-xfs" ["result" "grp"] [1 :if [2 :call "vs.macros/-val-eq" [3 :call "vs.form-runtime/formCount" [4 :var "grp"]] [5 :const 0]] [6 :var "result"] [7 :let "chunk" [8 :call "vs.macros/-sym" [9 :const :other]] [10 :call "vs.macros/-form-conj3" [11 :var "result"] [12 :call "vs.macros/-list2" [13 :call "vs.macros/-sym" [14 :const :other]] [15 :call "vs.macros/m-auto-par-chunk-size-get"]] [16 :call "vs.macros/-list2" [17 :call "vs.macros/-sym" [18 :const :other]] [19 :call "vs.macros/-list3" [20 :call "vs.macros/-sym" [21 :const :other]] [22 :call "vs.macros/-vec1" [23 :var "chunk"]] [24 :call "vs.macros/-list2" [25 :call "vs.macros/-core-sym" [26 :const :other]] [27 :call "vs.macros/-list3" [28 :call "vs.macros/-sym" [29 :const :other]] [30 :call "vs.macros/compose-xfs" [31 :var "grp"]] [32 :var "chunk"]]]]] [33 :call "vs.macros/-list2" [34 :call "vs.macros/-sym" [35 :const :other]] [36 :call "vs.macros/-sym" [37 :const :other]]]]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/vs-wasm-module-forms
 source src/vs/analyzer.vs
-span sha256:d1b7c7e880fe2dc65e314dcf5b5d2c0acc0f5079da2a26f0b2e69e16fb9bf3f5 1032
-module fn fn.wasm sha256:2f5e1af21ad7d77092c049eddc8460bd999be1f779f7a6b05301b1fc5d9f1a10 11671 kind=1
+span sha256:41e4f2fede98bcd1c9e07fe7b9f7e982961fdf3da26c2292e694571f6341adf0 1044
+module fn fn.wasm sha256:7c8f6c7b684a3ec2c024f6b49bcc1cb9a2b836ff756c38efd4248ec96502e4c3 17169 kind=1
+module meta meta.wasm sha256:9d4709107ca71360150195b9196c59ed8e4ea8e7f58a95a9991ed084b49df373 679 kind=0
 leaf fn 0 "vs.analyzer-scope/nsmod-from"
 leaf fn 1 "vs.analyzer-scope/nsmod-ns"
 leaf fn 2 "vs.analyzer/rt-slurp"
@@ -23,24 +24,37 @@ leaf fn 16 "vs.analyzer-scope/nsmod-bind"
 leaf fn 17 "vs.analyzer/vs-bind-validate"
 leaf fn 18 "form-count"
 leaf fn 19 "vs.analyzer/reader-accum-new"
-leaf fn 20 "js-nth"
-leaf fn 21 "values-equal"
-leaf fn 22 "vs.analyzer/reader-accum-push"
-leaf fn 23 "identity"
-leaf fn 24 "vs.analyzer/vs-foreign-init"
-leaf fn 25 "|"
-leaf fn 26 "vs.analyzer/vs-foreign-defn"
-leaf fn 27 "vs.analyzer/accumulator-push"
-leaf fn 28 "vs.analyzer/vs-foreign-safe-name"
-leaf fn 29 "vs.analyzer/vs-foreign-tail"
-leaf fn 30 "vs.analyzer/accumulator-2"
+leaf fn 20 "vs.core/rt-lng-bits"
+leaf fn 21 "vs.core/num-lt"
+leaf fn 22 "js-nth"
+leaf fn 23 "vs.core/num-equals"
+leaf fn 24 "vs.analyzer/reader-accum-push"
+leaf fn 25 "identity"
+leaf fn 26 "vs.analyzer/vs-foreign-init"
+leaf fn 27 "|"
+leaf fn 28 "vs.analyzer/vs-foreign-defn"
+leaf fn 29 "vs.analyzer/accumulator-push"
+leaf fn 30 "vs.analyzer/vs-foreign-safe-name"
+leaf fn 31 "vs.analyzer/vs-foreign-tail"
+leaf fn 32 "vs.analyzer/accumulator-2"
+leaf meta 0 "vs.analyzer/vs-wasm-module-forms"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-wasm-module-forms"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01wm"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-compile-error!
 inline vs.analyzer/vs-foreign-bytes
 inline vs.analyzer/wm-export-names
 inline vs.analyzer/wm-sig
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-wasm-module-forms" ["wm"] [1 :let "path" [2 :call "vs.analyzer-scope/nsmod-from" [3 :var "wm"]] [4 :let "mns" [5 :call "vs.analyzer-scope/nsmod-ns" [6 :var "wm"]] [7 :let "s" [8 :call "vs.analyzer/vs-foreign-bytes" [9 :const :other] [10 :var "wm"] [11 :var "path"]] [12 :let "why" [13 :call "vs.analyzer/wm-refusal" [14 :var "s"]] [15 :let "_" [16 :if [17 :var "why"] [18 :call "vs.analyzer/vs-compile-error!" [19 :any "no-axiom str"]] [20 :const nil]] [21 :let "types" [22 :call "vs.analyzer/wm-types" [23 :var "s"]] [24 :let "ftypes" [25 :call "vs.analyzer/wm-ftypes" [26 :var "s"]] [27 :let "exports" [28 :call "vs.analyzer/wm-exports" [29 :var "s"]] [30 :let "names" [31 :if [32 :call "vs.analyzer-scope/nsmod-bind" [33 :var "wm"]] [34 :call "vs.analyzer/vs-bind-validate" [35 :var "wm"] [36 :var "types"] [37 :var "ftypes"] [38 :var "exports"]] [39 :call "vs.analyzer/wm-export-names" [40 :var "exports"] [41 :const 0]]] [42 :let "n" [43 :any "no-axiom form-count"] [44 :let "forms" [45 :call "vs.analyzer/reader-accum-new"] [46 :let "init" [47 :call "vs.analyzer/vs-foreign-init" [48 :var "path"] [49 :var "exports"] [50 :var "forms"]] [51 :loop [["i" [52 :const 0]] ["bound" [53 :const :other]]] [54 :if [55 :any "no-axiom <"] [56 :let "nm" [57 :any "no-axiom form-nth"] [58 :let "_'1" [59 :call "vs.analyzer/accumulator-push" [60 :var "forms"] [61 :call "vs.analyzer/vs-foreign-defn" [62 :var "path"] [63 :var "nm"] [64 :any "no-axiom form-count"] [65 :var "init"]]] [66 :recur [67 :any "no-axiom +"] [68 :any "no-axiom str"]]]] [69 :call "vs.analyzer/accumulator-2" [70 :var "forms"] [71 :call "vs.analyzer/vs-foreign-tail" [72 :var "bound"] [73 :var "path"] [74 :var "exports"] [75 :var "forms"]]]]]]]]]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

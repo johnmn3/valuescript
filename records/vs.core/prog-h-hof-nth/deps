@@ -1,4 +1,10 @@
-bit-and
-bit-shift-right
+clojure.core/merge
+list
+vs.core/num-band
+vs.core/num-shr
+vs.core/prog-h-def-meta!
 vs.core/rt-hof-at
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

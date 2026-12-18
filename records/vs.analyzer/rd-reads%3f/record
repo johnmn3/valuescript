@@ -2,30 +2,46 @@ vs-record 1
 name vs.analyzer/rd-reads?
 source src/vs/analyzer.vs
 span sha256:5a574c204a3743927ffb9757e7ed72db4b9c1a6de17b098c84ef1f1f93f0b460 1360
-module fn fn.wasm sha256:0536581fcaccb748861b5e4d21b023880cce44737b8895c71784912e4cfd7caa 4085 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.analyzer/f6-row-hn"
-leaf fn 2 "form-count"
-leaf fn 3 "js-nth"
-leaf fn 4 "vs.analyzer/rd-reads?"
-leaf fn 5 "quote"
-leaf fn 6 "syntax-quote"
-leaf fn 7 "vs.analyzer/rd-reads-sq?"
-leaf fn 8 "fn"
-leaf fn 9 "fn*"
-leaf fn 10 "defn"
-leaf fn 11 "defn-"
-leaf fn 12 "vs.analyzer/rd-reads-fn?"
-leaf fn 13 "let"
-leaf fn 14 "let*"
-leaf fn 15 "loop"
-leaf fn 16 "loop*"
-leaf fn 17 "vs.analyzer/rd-reads-let?"
-leaf fn 18 "vs.analyzer/form-set?"
+module fn fn.wasm sha256:b0f46438acbf7bab986779378cf6b24c237161599bff3a7ff3bf558577b4fb40 9215 kind=1
+module meta meta.wasm sha256:5d2041ea1855509563245391ae87471a1e584f2c2a73a978a2630bc167a129bb 682 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "vs.analyzer/f6-row-hn"
+leaf fn 3 "form-count"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "js-nth"
+leaf fn 6 "vs.analyzer/rd-reads?"
+leaf fn 7 "quote"
+leaf fn 8 "syntax-quote"
+leaf fn 9 "vs.analyzer/rd-reads-sq?"
+leaf fn 10 "fn"
+leaf fn 11 "fn*"
+leaf fn 12 "defn"
+leaf fn 13 "defn-"
+leaf fn 14 "vs.analyzer/rd-reads-fn?"
+leaf fn 15 "let"
+leaf fn 16 "let*"
+leaf fn 17 "loop"
+leaf fn 18 "loop*"
+leaf fn 19 "vs.analyzer/rd-reads-let?"
+leaf fn 20 "vs.analyzer/form-set?"
+leaf meta 0 "vs.analyzer/rd-reads?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rd-reads?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01nm"
+leaf meta 11 "\x01sh"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/rd-reads-kids?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0 :boolean] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/rd-reads?" ["x" "nm" "sh"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :if [4 :any "no-axiom ="] [5 :if [6 :any "no-axiom nil?"] [7 :any "no-axiom not"] [8 :const :true]] [9 :const :false]] [10 :if [11 :any "no-axiom form-list?"] [12 :let "hn" [13 :call "vs.analyzer/f6-row-hn" [14 :var "x"]] [15 :if [16 :any "no-axiom ="] [17 :const :false] [18 :if [19 :any "no-axiom nil?"] [20 :call "vs.analyzer/rd-reads-kids?" [21 :var "x"] [22 :var "nm"] [23 :var "sh"] [24 :const 0]] [25 :if [26 :any "no-axiom ="] [27 :const :false] [28 :if [29 :any "no-axiom ="] [30 :if [31 :any "no-axiom <"] [32 :call "vs.analyzer/rd-reads-sq?" [33 :any "no-axiom form-nth"] [34 :var "nm"] [35 :var "sh"]] [36 :const :false]] [37 :if [38 :let "or__0" [39 :any "no-axiom ="] [40 :if [41 :var "or__0"] [42 :var "or__0"] [43 :let "or__1" [44 :any "no-axiom ="] [45 :if [46 :var "or__1"] [47 :var "or__1"] [48 :let "or__2" [49 :any "no-axiom ="] [50 :if [51 :var "or__2"] [52 :var "or__2"] [53 :any "no-axiom ="]]]]]]] [54 :call "vs.analyzer/rd-reads-fn?" [55 :var "x"] [56 :var "nm"] [57 :var "sh"]] [58 :if [59 :let "or__0'1" [60 :any "no-axiom ="] [61 :if [62 :var "or__0'1"] [63 :var "or__0'1"] [64 :let "or__1'1" [65 :any "no-axiom ="] [66 :if [67 :var "or__1'1"] [68 :var "or__1'1"] [69 :let "or__2'1" [70 :any "no-axiom ="] [71 :if [72 :var "or__2'1"] [73 :var "or__2'1"] [74 :any "no-axiom ="]]]]]]] [75 :call "vs.analyzer/rd-reads-let?" [76 :var "x"] [77 :var "nm"] [78 :var "sh"]] [79 :call "vs.analyzer/rd-reads-kids?" [80 :var "x"] [81 :var "nm"] [82 :var "sh"] [83 :const 0]]]]]]]]] [84 :if [85 :let "or__0'2" [86 :any "no-axiom form-vector?"] [87 :if [88 :var "or__0'2"] [89 :var "or__0'2"] [90 :let "or__1'2" [91 :any "no-axiom form-map?"] [92 :if [93 :var "or__1'2"] [94 :var "or__1'2"] [95 :call "vs.analyzer/form-set?" [96 :var "x"]]]]]] [97 :call "vs.analyzer/rd-reads-kids?" [98 :var "x"] [99 :var "nm"] [100 :var "sh"] [101 :const 0]] [102 :const :false]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

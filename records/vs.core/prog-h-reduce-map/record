@@ -1,14 +1,30 @@
 vs-record 1
 name vs.core/prog-h-reduce-map
 source src/vs/core.vs
-span sha256:47b8d4ae543bbfefa7df115b6db91f24a64ca97925d9eea224be12c7bdfed7e7 402
-module fn fn.wasm sha256:a2bbd62ae9d3f97f1c33b877d8b255f495b84813d3a11d8f1eb3905449e18aca 653 kind=1
+span sha256:a779629d54ba5d65f91b5724e0b37a26dcd010e68992861dfb9181f12c8d6c00 426
+module fn fn.wasm sha256:a21371375ea6a5a840e4423b45254b55b3e01641e1403c01d9f2e1ea43f40b38 745 kind=1
+module meta meta.wasm sha256:ca6119d89822bb43509b08dadf61a59ea2fc1a101c351c8c7f323a0860425d97 708 kind=0
 leaf fn 0 "vs.core/rt-count"
-leaf fn 1 "vs.core/rt-call0"
-leaf fn 2 "vs.core/rt-map-reduce-kv"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/rt-call0"
+leaf fn 3 "vs.core/rt-map-reduce-kv"
+leaf meta 0 "vs.core/prog-h-reduce-map"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-reduce-map"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01m"
+leaf meta 11 "\x01seeded"
+leaf meta 12 "\x01init"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 [:or :nil t2] t3] [:any [:no-summary "vs.core/rt-call0"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-reduce-map" ["f" "m" "seeded" "init"] [1 :let "n" [2 :any "no-axiom vs.core/rt-count"] [3 :if [4 :any "no-axiom <"] [5 :if [6 :var "seeded"] [7 :var "init"] [8 :any "no-axiom vs.core/rt-call0"]] [9 :any "no-axiom vs.core/rt-map-reduce-kv"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

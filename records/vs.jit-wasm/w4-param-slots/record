@@ -2,11 +2,25 @@ vs-record 1
 name vs.jit-wasm/w4-param-slots
 source src/vs/jit_wasm.vs
 span sha256:327d6631df06bc02ca780d728499ef6e532c7da8ef82005d167463e2819b88b1 89
-module fn fn.wasm sha256:4565a4ad39a5f819840d8eb137dbd87629bac5092d9cc8cec53f2f01046127d9 552 kind=1
-leaf fn 0 "vs.jit-wasm/-vconj"
+module fn fn.wasm sha256:b801a7e2e8117eae1764b24e733a30d8f9b19c5aeb7f42a58c792899207a9624 1302 kind=1
+module meta meta.wasm sha256:e8c5dc402afeff0bd9b2b0b72cbf699c5ced3b05328eb34f7a3b9828e208241a 666 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.jit-wasm/-vconj"
+leaf fn 2 "vs.core/num-lt"
+leaf meta 0 "vs.jit-wasm/w4-param-slots"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w4-param-slots"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Conj [:or :nil t1] :long t2]] [:fn [[t0] [:or :nil t1]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w4-param-slots" ["n"] [1 :loop [["i" [2 :const 0]] ["v" [3 :op "vector" []]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom inc"] [8 :call "vs.jit-wasm/-vconj" [9 :var "v"] [10 :var "i"]]] [11 :var "v"]]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -3,15 +3,21 @@ name vs.core/prog--vs-core--num-equals--1
 source src/vs/core.vs
 span sha256:e5bcfa35c9899555948df3cd53be21012e15a08f2859d5a141073bf235b67f90 44
 module fn fn.wasm sha256:81d28f63a80c1dc8e8da625c6cd11e70c66a3a8cf4567675cb2579bd8d210048 329 kind=1
+module meta meta.wasm sha256:1008adcafcf3311ffab27e18d0bc6d101f85ba49a23a501440011f8036df8313 686 kind=0
+leaf meta 0 "vs.core/prog--vs-core--num-equals--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--vs-core--num-equals--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks,c15,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--vs-core--num-equals--1" ["a"] [1 :const :true]]
-cost lp c.1 0
-cost lp b.1 0
-cost lp s.1 136
-cost bound blocks 0
-cost bound c15 0
-cost bound sigma 136
-cost kept blocks 0
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

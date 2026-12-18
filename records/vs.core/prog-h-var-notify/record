@@ -1,40 +1,55 @@
 vs-record 1
 name vs.core/prog-h-var-notify
 source src/vs/core.vs
-span sha256:8994cc238c324df7eb55f9192529fc6fe1a1e8c56da44f69a891c4916b3a5e23 1105
-module fn fn.wasm sha256:33c28b27cd8bb4cf08902402ca9498e0523db2edf3606a54b75a10d5a5910613 1928 kind=1
+span sha256:0fee5977390dfc9297fd998950d373601b946295dfe5deeae01c7ba98ebd1944 1201
+module fn fn.wasm sha256:7d627ec09f86655efd452ab253acd52bc9d49cfcb75031f28c06d6a09d24c198 2322 kind=1
+module meta meta.wasm sha256:55228b5d6f0008158bf6cd2f7cef62b465392a25692e200b432ee39711a481d9 677 kind=0
 leaf fn 0 "vs.core/rt-var-flags"
 leaf fn 1 "vs.core/prog--bit-and--2"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.core/rt-nil"
-leaf fn 4 " vw "
-leaf fn 5 "vs.core/rt-var-name"
-leaf fn 6 "vs.core/rt-scat"
-leaf fn 7 "vs.core/rt-var-find"
-leaf fn 8 "vs.core/rt-nil?"
-leaf fn 9 "watches"
-leaf fn 10 "vs.core/-c2-get3"
-leaf fn 11 "last"
-leaf fn 12 "vs.core/rt-passoc"
-leaf fn 13 "vs.core/rt-var-flags-swap!"
-leaf fn 14 "vs.core/rt-var-set!"
-leaf fn 15 "vs.core/rt-map?"
-leaf fn 16 "vs.core/rt-items"
-leaf fn 17 "vs.core/rt-state-fcount"
-leaf fn 18 "vs.core/rt-seqat"
-leaf fn 19 "vs.core/rt-clo?"
-leaf fn 20 "vs.core/rt-var?"
-leaf fn 21 "vs.core/rt-var-get"
-leaf fn 22 "vs.core/rt-lazy?"
-leaf fn 23 "vs.core/prog--cons"
-leaf fn 24 "vs.core/prog-h-hof-lzapply"
-leaf fn 25 "vs.core/prog-h-hof-apply-eager"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.core/rt-nil"
+leaf fn 5 " vw "
+leaf fn 6 "vs.core/rt-var-name"
+leaf fn 7 "vs.core/rt-scat"
+leaf fn 8 "vs.core/rt-var-find"
+leaf fn 9 "vs.core/rt-nil?"
+leaf fn 10 "watches"
+leaf fn 11 "vs.core/-c2-get3"
+leaf fn 12 "last"
+leaf fn 13 "vs.core/rt-passoc"
+leaf fn 14 "vs.core/rt-var-flags-swap!"
+leaf fn 15 "vs.core/rt-var-set!"
+leaf fn 16 "vs.core/rt-map?"
+leaf fn 17 "vs.core/rt-items"
+leaf fn 18 "vs.core/rt-state-fcount"
+leaf fn 19 "vs.core/num-lt"
+leaf fn 20 "vs.core/rt-seqat"
+leaf fn 21 "vs.core/rt-clo?"
+leaf fn 22 "vs.core/rt-var?"
+leaf fn 23 "vs.core/rt-var-get"
+leaf fn 24 "vs.core/rt-lazy?"
+leaf fn 25 "vs.core/prog--cons"
+leaf fn 26 "vs.core/prog-h-hof-lzapply"
+leaf fn 27 "vs.core/prog-h-hof-apply-eager"
+leaf meta 0 "vs.core/prog-h-var-notify"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-var-notify"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "\x01nv"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-hof-apply
 inline vs.core/prog-h-vw
 inline vs.core/prog-h-vw!
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-cs-split"]]] [:any [:no-summary "vs.core/rt-nil"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-var-notify" ["v" "nv"] [1 :let "m" [2 :any "no-axiom vs.core/prog-h-vw"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :var "m"] [6 :let "w" [7 :any "no-axiom vs.core/-c2-get3"] [8 :let "old" [9 :any "no-axiom vs.core/-c2-get3"] [10 :let "_" [11 :any "no-axiom vs.core/prog-h-vw!"] [12 :if [13 :op "rt-map?" ["any"] [14 :var "w"]] [15 :let "it" [16 :any "no-axiom vs.core/rt-items"] [17 :let "n" [18 :any "no-axiom vs.core/rt-state-fcount"] [19 :loop [["i" [20 :const 0]]] [21 :if [22 :any "no-axiom <"] [23 :let "e" [24 :any "no-axiom vs.core/rt-seqat"] [25 :let "f" [26 :any "no-axiom vs.core/rt-seqat"] [27 :let "_'1" [28 :if [29 :any "no-axiom vs.core/rt-clo?"] [30 :any "no-axiom vs.core/prog-h-hof-apply"] [31 :var "f"]] [32 :recur [33 :any "no-axiom +"]]]]] [34 :var "n"]]]]] [35 :var "w"]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

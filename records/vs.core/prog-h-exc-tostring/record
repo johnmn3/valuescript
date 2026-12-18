@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-exc-tostring
 source src/vs/core.vs
-span sha256:c1054e6e6c8c2df1a9717820edf24547e0710c8bba347458134f3e6a573ea5c7 357
-module fn fn.wasm sha256:f02b9095907fda65997b4c22cba5f0c90f55512342c1e495f66fc10c7966da7e 928 kind=1
+span sha256:4e9776ca42514bfbf6ac60b5a5d64f53d1f058cae605928526dc3d87b798123d 421
+module fn fn.wasm sha256:29c4789f5663ab648c90482eeeda128d02a2cb7037483ccb219865b6e037e89e 964 kind=1
+module meta meta.wasm sha256:017a198283af82e54b142b85b1890a197a8d553dd99b3c0c92e45c4a4020061d 668 kind=0
 leaf fn 0 "vs.core/prog-h-throwable?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "vs.core/rt-nil"
@@ -13,12 +14,23 @@ leaf fn 6 ": "
 leaf fn 7 "vs.core/rt-scat"
 leaf fn 8 "vs.core/prog-h-str1"
 leaf fn 9 "clojure.lang.ExceptionInfo"
-leaf fn 10 "values-equal"
+leaf fn 10 "vs.core/num-equals"
 leaf fn 11 " "
 leaf fn 12 "\x02:data"
+leaf meta 0 "vs.core/prog-h-exc-tostring"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-exc-tostring"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-scat"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-exc-tostring" ["t"] [1 :if [2 :any "no-axiom vs.core/prog-h-throwable?"] [3 :let "c" [4 :any "no-axiom vs.core/-c2-get3"] [5 :let "m" [6 :any "no-axiom vs.core/-c2-get3"] [7 :let "s" [8 :if [9 :any "no-axiom vs.core/rt-nil?"] [10 :var "c"] [11 :any "no-axiom vs.core/rt-scat"]] [12 :if [13 :any "no-axiom ="] [14 :any "no-axiom vs.core/rt-scat"] [15 :var "s"]]]]] [16 :any "no-axiom vs.core/prog-h-str1"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

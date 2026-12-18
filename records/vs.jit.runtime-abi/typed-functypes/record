@@ -2,20 +2,38 @@ vs-record 1
 name vs.jit.runtime-abi/typed-functypes
 source src/vs/jit/runtime_abi.vs
 span sha256:2474c657a3593716bd9d73cc2fe25fcf7e4aa7b0efb26523124b75a236316821 451
-module fn fn.wasm sha256:7217d7ffc2399d41028f0931dc90365c388d8e8144b01d0315f9c7279e5fd096 1340 kind=1
-leaf fn 0 "count"
-leaf fn 1 "nth"
-leaf fn 2 "long"
-leaf fn 3 "values-equal"
-leaf fn 4 "double"
-leaf fn 5 "conj"
-leaf fn 6 "vs.core/rt-supersede"
-leaf fn 7 "identity"
-leaf fn 8 "vs.core/rt-vec-lit"
+module fn fn.wasm sha256:f3a24a5d239275fc8f0f4437c1030c17cdd0e005ec4ca94340810ae3080ed6c9 2586 kind=1
+module meta meta.wasm sha256:fbc05c0a9e6afb0a2b845e268321b5cc737092a8d3ee9e97e0504602e027ec87 867 kind=0
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "nth"
+leaf fn 4 "long"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "double"
+leaf fn 7 "conj"
+leaf fn 8 "vs.core/rt-supersede"
+leaf fn 9 "identity"
+leaf fn 10 "vs.core/rt-vec-lit"
+leaf meta 0 "vs.jit.runtime-abi/typed-functypes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.runtime-abi"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01typed-functypes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the type table `base` with one functype per signature of `sigs` after it: [[the params' valtypes] [0x7f the result's]]"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01base"
+leaf meta 12 "\x01sigs"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.jit.runtime-abi/typed-vt
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj t2 [:tuple [:vec :long] [:tuple :long :long]] t3] [:Counted t1] [:Counted t4] [:Join t0 t3 t2] [:Seqable t1 t5] [:Seqable t4 t6] [:Seqable t5 t4]] [:fn [[t0 t1] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.runtime-abi/typed-functypes" ["base" "sigs"] [1 :loop [["k" [2 :const 0]] ["acc" [3 :var "base"]]] [4 :if [5 :any "no-axiom <"] [6 :let "s" [7 :any "dom nth"] [8 :let "ps" [9 :any "dom nth"] [10 :recur [11 :any "no-axiom inc"] [12 :any "conj-receiver"]]]] [13 :var "acc"]]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

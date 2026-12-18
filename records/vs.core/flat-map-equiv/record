@@ -1,36 +1,53 @@
 vs-record 1
 name vs.core/flat-map-equiv
 source src/vs/core.vs
-span sha256:76802a59e85c548d50cd96a31ca2b427269238302fb2f012e227a58db541bd3c 581
-module fn fn.wasm sha256:3c6b53080479ad0c152a01bc689139219697fa16e326720bf9f7a961d8d8d69f 3689 kind=1
+span sha256:ea45f9e9f0a0ad9320badb9ed3bd59c3f3ff148b29857d7e65e50ee17b1430a6 621
+module fn fn.wasm sha256:48247b10b6245794a4df182ff10f0e30a04bec04c8ae812e72117a1f3767146c 5331 kind=1
+module meta meta.wasm sha256:f9cd3dd52e97bb4dcc11bc70a7519cc8b6df2cfbfeda06a6923bcb3bcfb3d19c 688 kind=0
 leaf fn 0 "vs.core/num-long"
-leaf fn 1 "vs.core/num-equals"
-leaf fn 2 "vs.core/prog-h-tuple?"
-leaf fn 3 " vs-flat-map?"
-leaf fn 4 "vs.core/rt-var-find"
-leaf fn 5 "vs.core/rt-nil?"
-leaf fn 6 "vs.core/rt-call1"
-leaf fn 7 "vs.core/rt-truthy?"
-leaf fn 8 "vs.core/rt-map?"
-leaf fn 9 "vs.core/rt-set?"
-leaf fn 10 "vs.core/rt-typed-kind"
-leaf fn 11 "values-equal"
+leaf fn 1 "vs.core/prog-h-tuple?"
+leaf fn 2 " vs-flat-map?"
+leaf fn 3 "vs.core/rt-var-find"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 "vs.core/rt-call1"
+leaf fn 6 "vs.core/rt-truthy?"
+leaf fn 7 "vs.core/rt-map?"
+leaf fn 8 "vs.core/rt-set?"
+leaf fn 9 "vs.core/rt-typed-kind"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/num-equals"
 leaf fn 12 "vs.core/flat-map-geom"
 leaf fn 13 "vs.core/rt-seqat"
 leaf fn 14 "vs.core/flat-map-n"
 leaf fn 15 "vs.core/rt-count"
-leaf fn 16 "mmap/i32"
-leaf fn 17 "vs.core/rt-struct-get"
-leaf fn 18 "vs.core/rt-ssub"
-leaf fn 19 "vs.core/-c2-get3"
-leaf fn 20 "vs.core/rt-ident?"
-leaf fn 21 "vs.core/flat-map-row-g"
+leaf fn 16 "vs.core/num-sub"
+leaf fn 17 "vs.core/num-add"
+leaf fn 18 "mmap/i32"
+leaf fn 19 "vs.core/rt-struct-get"
+leaf fn 20 "vs.core/rt-ssub"
+leaf fn 21 "vs.core/-c2-get3"
+leaf fn 22 "vs.core/rt-ident?"
+leaf fn 23 "vs.core/flat-map-row-g"
+leaf fn 24 "vs.core/num-lt"
+leaf meta 0 "vs.core/flat-map-equiv"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01flat-map-equiv"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01fm"
+leaf meta 10 "\x01x"
+leaf meta 11 "\x01strict"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/flat-map-key
 inline vs.core/flat-map?
 inline vs.core/prog-h-kv-map?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.core/rt-nil"]] [:any :call-any] [:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/flat-map-equiv" ["fm" "x" "strict"] [1 :if [2 :if [3 :any "no-axiom vs.core/flat-map?"] [4 :const :true] [5 :any "no-axiom vs.core/prog-h-kv-map?"]] [6 :let "g" [7 :any "no-axiom vs.core/flat-map-geom"] [8 :let "n" [9 :any "no-axiom vs.core/rt-seqat"] [10 :if [11 :any "no-axiom ="] [12 :loop [["i" [13 :const 0]]] [14 :if [15 :any "no-axiom <"] [16 :let "v" [17 :any "no-axiom vs.core/-c2-get3"] [18 :if [19 :any "no-axiom vs.core/rt-ident?"] [20 :const :false] [21 :if [22 :any "no-axiom vs.core/rt-truthy?"] [23 :recur [24 :any "no-axiom +"]] [25 :const :false]]]] [26 :const :true]]] [27 :const :false]]]] [28 :const :false]]]
-cost none :any 3
 layout value collection
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,22 +2,40 @@ vs-record 1
 name vs.jit-wasm/w5-arr-scan-mark
 source src/vs/jit_wasm.vs
 span sha256:c0ca4ec885f2adbdab0283009524ce58bf0bf5e90c3cc65b4e8d6bbc950f07d6 638
-module fn fn.wasm sha256:a7d3b005a6e82a930d34d61e9635348425a9801ec52da976896bc31da26f1363 3027 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:32f5433e4ddda4db87ace357f40f4a10456c4c9af744c203bc9a244605baf54d 11162 kind=1
+module meta meta.wasm sha256:d0ba9bb35c193a72e784116850b418b434c199d4baa8b125f09f15479fe439d1 700 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/ir-get"
 leaf fn 3 "vs.jit-wasm/ir-count"
 leaf fn 4 "vs.jit-wasm/uni-callee-name"
 leaf fn 5 "vs.jit-wasm/w5-rung-opname"
 leaf fn 6 "vs.jit-wasm/w5-rung-num-op?"
-leaf fn 7 "greater-or-equal"
-leaf fn 8 "less-or-equal"
-leaf fn 9 "vs.jit-wasm/w5-arr-get-param"
-leaf fn 10 "slot"
-leaf fn 11 "vs.jit-wasm/w5-aset-name?"
-leaf fn 12 "less-than"
-leaf fn 13 "vs.jit-wasm/w5-arr-num-node?"
-leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-ge"
+leaf fn 8 "vs.core/num-le"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.jit-wasm/w5-arr-get-param"
+leaf fn 11 "slot"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "vs.core/num-bnot"
+leaf fn 14 "vs.jit-wasm/w5-aset-name?"
+leaf fn 15 "vs.jit-wasm/w5-arr-num-node?"
+leaf meta 0 "vs.jit-wasm/w5-arr-scan-mark"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-arr-scan-mark"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01n"
+leaf meta 11 "\x01mask"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/ir-local-slot
@@ -27,8 +45,5 @@ inline vs.jit-wasm/w5-guard-param-local?
 inline vs.jit-wasm/w5-rung-op
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1 :long] :long]]]
 typed 0 any,any,long>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-arr-scan-mark" ["node" "n" "mask"] [1 :if [2 :any "no-axiom ="] [3 :let "k" [4 :call "vs.jit-wasm/ir-call-argc" [5 :var "node"]] [6 :if [7 :call "vs.jit-wasm/w5-arr-num-op?" [8 :call "vs.jit-wasm/w5-rung-op" [9 :var "node"]]] [10 :loop [["i" [11 :const 0]] ["m" [12 :var "mask"]]] [13 :if [14 :any "no-axiom <"] [15 :let "p" [16 :call "vs.jit-wasm/w5-arr-get-param" [17 :call "vs.jit-wasm/call-arg" [18 :var "node"] [19 :var "i"]] [20 :var "n"]] [21 :recur [22 :any "no-axiom inc"] [23 :if [24 :any "no-axiom nil?"] [25 :var "m"] [26 :any "no-axiom bit-or"]]]] [27 :var "m"]]] [28 :if [29 :let "and__0" [30 :any "no-axiom ="] [31 :if [32 :var "and__0"] [33 :let "and__1" [34 :call "vs.jit-wasm/w5-aset-name?" [35 :call "vs.jit-wasm/uni-callee-name" [36 :var "node"]]] [37 :if [38 :var "and__1"] [39 :let "and__2" [40 :call "vs.jit-wasm/w5-guard-param-local?" [41 :call "vs.jit-wasm/call-arg" [42 :var "node"] [43 :const 0]] [44 :var "n"]] [45 :if [46 :var "and__2"] [47 :call "vs.jit-wasm/w5-arr-num-node?" [48 :call "vs.jit-wasm/call-arg" [49 :var "node"] [50 :const 2]]] [51 :var "and__2"]]] [52 :var "and__1"]]] [53 :var "and__0"]]] [54 :any "no-axiom bit-or"] [55 :var "mask"]]]] [56 :var "mask"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

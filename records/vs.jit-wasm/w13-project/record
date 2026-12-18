@@ -2,36 +2,52 @@ vs-record 1
 name vs.jit-wasm/w13-project
 source src/vs/jit_wasm.vs
 span sha256:1d045feb164d23ab9bec852305c5fb782445f7c3e2bafd1d1808582667c20c21 1617
-module fn fn.wasm sha256:2f32b78fd353e47357b84e383ad74e41a9768d070d8e595039aa7e8c68ecf454 2396 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit-wasm/ir-node-shape-index"
-leaf fn 2 "greater-or-equal"
+module fn fn.wasm sha256:2df8002eee7ed35a7f70ef24f55437b0a5058d5c39e62ec1e101c8db805bd1ff 6169 kind=1
+module meta meta.wasm sha256:e1d9190b4b77befa0c08ee81256f06b85c917c1dff0dd5b79c23b206a1316096 663 kind=0
+leaf fn 0 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 1 "vs.core/num-ge"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "kind"
 leaf fn 4 "vs.jit-wasm/ir-get"
-leaf fn 5 "\x02:literal"
-leaf fn 6 "\x02:int"
-leaf fn 7 "value"
-leaf fn 8 "vs.jit-wasm/-v3"
-leaf fn 9 "\x02:bool"
-leaf fn 10 "\x02:float"
-leaf fn 11 "\x02:other"
-leaf fn 12 "\x02:call"
-leaf fn 13 "vs.jit-wasm/w13-call-key"
-leaf fn 14 "vs.jit-wasm/w13-project-args"
-leaf fn 15 "\x02:if"
-leaf fn 16 "test"
-leaf fn 17 "vs.jit-wasm/w13-project"
-leaf fn 18 "then"
-leaf fn 19 "else"
-leaf fn 20 "vs.jit-wasm/-v4"
-leaf fn 21 "\x02:let"
-leaf fn 22 "vs.jit-wasm/w13-project-binds"
-leaf fn 23 "body"
-leaf fn 24 "\x02:local-ref"
-leaf fn 25 "slot"
-leaf fn 26 "vs.jit-wasm/-v2"
-leaf fn 27 "\x02:unknown"
-leaf fn 28 "vs.jit-wasm/-v1"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "\x02:literal"
+leaf fn 7 "\x02:int"
+leaf fn 8 "value"
+leaf fn 9 "vs.jit-wasm/-v3"
+leaf fn 10 "\x02:bool"
+leaf fn 11 "\x02:float"
+leaf fn 12 "\x02:other"
+leaf fn 13 "\x02:call"
+leaf fn 14 "vs.jit-wasm/w13-call-key"
+leaf fn 15 "vs.jit-wasm/w13-project-args"
+leaf fn 16 "\x02:if"
+leaf fn 17 "test"
+leaf fn 18 "vs.jit-wasm/w13-project"
+leaf fn 19 "then"
+leaf fn 20 "else"
+leaf fn 21 "vs.jit-wasm/-v4"
+leaf fn 22 "\x02:let"
+leaf fn 23 "vs.jit-wasm/w13-project-binds"
+leaf fn 24 "body"
+leaf fn 25 "\x02:local-ref"
+leaf fn 26 "slot"
+leaf fn 27 "vs.jit-wasm/-v2"
+leaf fn 28 "\x02:unknown"
+leaf fn 29 "vs.jit-wasm/-v1"
+leaf meta 0 "vs.jit-wasm/w13-project"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w13-project"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/ir-if-else
 inline vs.jit-wasm/ir-if-test
@@ -41,8 +57,5 @@ inline vs.jit-wasm/ir-lit-kind
 inline vs.jit-wasm/ir-local-slot
 inline vs.jit-wasm/ir-type-key
 type 1 [:fn [[[:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]] [:any [:no-summary "vs.jit-wasm/frame-create"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w13-project" ["node"] [1 :let "tn" [2 :call "vs.jit-wasm/ir-type-key" [3 :var "node"]] [4 :if [5 :any "no-axiom ="] [6 :let "kind" [7 :call "vs.jit-wasm/ir-lit-kind" [8 :var "node"]] [9 :if [10 :any "no-axiom ="] [11 :call "vs.jit-wasm/-v3" [12 :const :kw] [13 :const :kw] [14 :call "vs.jit-wasm/ir-lit-int" [15 :var "node"]]] [16 :if [17 :any "no-axiom ="] [18 :call "vs.jit-wasm/-v3" [19 :const :kw] [20 :const :kw] [21 :const :true]] [22 :if [23 :any "no-axiom ="] [24 :call "vs.jit-wasm/-v3" [25 :const :kw] [26 :const :kw] [27 :const :false]] [28 :if [29 :any "no-axiom ="] [30 :call "vs.jit-wasm/-v3" [31 :const :kw] [32 :const :kw] [33 :const 0]] [34 :call "vs.jit-wasm/-v3" [35 :const :kw] [36 :const :kw] [37 :const nil]]]]]]] [38 :if [39 :any "no-axiom ="] [40 :call "vs.jit-wasm/-v3" [41 :const :kw] [42 :call "vs.jit-wasm/w13-call-key" [43 :var "node"]] [44 :call "vs.jit-wasm/w13-project-args" [45 :var "node"]]] [46 :if [47 :any "no-axiom ="] [48 :call "vs.jit-wasm/-v4" [49 :const :kw] [50 :call "vs.jit-wasm/w13-project" [51 :call "vs.jit-wasm/ir-if-test" [52 :var "node"]]] [53 :call "vs.jit-wasm/w13-project" [54 :call "vs.jit-wasm/ir-if-then" [55 :var "node"]]] [56 :call "vs.jit-wasm/w13-project" [57 :call "vs.jit-wasm/ir-if-else" [58 :var "node"]]]] [59 :if [60 :any "no-axiom ="] [61 :call "vs.jit-wasm/-v3" [62 :const :kw] [63 :call "vs.jit-wasm/w13-project-binds" [64 :var "node"]] [65 :call "vs.jit-wasm/w13-project" [66 :call "vs.jit-wasm/ir-body" [67 :var "node"]]]] [68 :if [69 :any "no-axiom ="] [70 :call "vs.jit-wasm/-v2" [71 :const :kw] [72 :call "vs.jit-wasm/ir-local-slot" [73 :var "node"]]] [74 :call "vs.jit-wasm/-v1" [75 :const :kw]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

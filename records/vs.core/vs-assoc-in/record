@@ -3,12 +3,26 @@ name vs.core/vs-assoc-in
 source src/vs/core.vs
 span sha256:ebc417be7cfa6f64ab759354146de63fac837fb4961c6d06bee56de3247b3785 417
 module fn fn.wasm sha256:06bcd9a8a03c0c51029c6226c18a8edd452a6ff112f7a07b132652bca22fbe84 423 kind=1
+module meta meta.wasm sha256:95d07f9d114e80fdbc7c0a1cb5954e4ff95400cc723b516cf867b861f3d1cd21 684 kind=0
 leaf fn 0 "vs.core/as-host-array"
 leaf fn 1 "vs.core/vs-count"
 leaf fn 2 "vs.core/assoc-in-at"
+leaf meta 0 "vs.core/vs-assoc-in"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-assoc-in"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "\x01path"
+leaf meta 11 "\x01val"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:any :recursive-type] t0 [:any [:no-summary "vs.core/rt-seqat"]]] [:any [:no-summary "vs.core/rt-seqat"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/vs-assoc-in" ["coll" "path" "val"] [1 :let "p" [2 :any "no-axiom vs.core/as-host-array"] [3 :any "no-axiom vs.core/assoc-in-at"]]]
-cost none :any 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

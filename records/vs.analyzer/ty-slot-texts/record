@@ -2,25 +2,40 @@ vs-record 1
 name vs.analyzer/ty-slot-texts
 source src/vs/analyzer.vs
 span sha256:9a70c37a0e15505cab1c18d7d3dd127ab31969a823e6588022c6d68d1786727f 367
-module fn fn.wasm sha256:5071d31503ea365ab107e45ac5303754ae94416b0148022e8779268309a7808a 1130 kind=1
-module clo-f320f090d465c941 clo-f320f090d465c941.wasm sha256:fdf02653eda30d308fae368a283b3b618df610a97d6995a251ad6f890191492d 429 kind=1 cid=clo-f320f090d465c941 capc=0 argc=2
-leaf fn 0 "clo-f320f090d465c941"
+module fn fn.wasm sha256:0d1757ed951072a5c46c1116dbdb0085dd55fb767fda492dca3302492f94771e 2001 kind=1
+module clo-93b39a5b1624aa16 clo-93b39a5b1624aa16.wasm sha256:da349cec4b9190378a635241c2e6f63c6a7dbe469198d3f6b8468f497a38b57e 689 kind=1 cid=clo-93b39a5b1624aa16 capc=0 argc=2
+module meta meta.wasm sha256:79f0c7fb5b3883a118d086f35f6facb3d5ee517abe4c7dc7c5ca212841ccff86 668 kind=0
+leaf fn 0 "clo-93b39a5b1624aa16"
 leaf fn 1 "reduce"
-leaf fn 2 "get"
-leaf fn 3 "[:any [:refused \"slot\"]]"
-leaf fn 4 "vs.analyzer/ty-sub"
-leaf fn 5 "lookup-value"
-leaf fn 6 "deref"
-leaf fn 7 "vs.analyzer/ty-zk"
-leaf fn 8 "vs.analyzer/ty-print"
-leaf fn 9 "conj"
-leaf fn 10 "vs.core/rt-supersede"
-leaf clo-f320f090d465c941 0 "nth"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "get"
+leaf fn 4 "[:any [:refused \"slot\"]]"
+leaf fn 5 "vs.analyzer/ty-sub"
+leaf fn 6 "lookup-value"
+leaf fn 7 "deref"
+leaf fn 8 "vs.analyzer/ty-zk"
+leaf fn 9 "vs.analyzer/ty-print"
+leaf fn 10 "conj"
+leaf fn 11 "vs.core/rt-supersede"
+leaf fn 12 "vs.core/num-le"
+leaf clo-93b39a5b1624aa16 0 "nth"
+leaf clo-93b39a5b1624aa16 1 "vs.core/num-lt"
+leaf meta 0 "vs.analyzer/ty-slot-texts"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-slot-texts"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01slots"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-text
 inline vs.analyzer/ty-zonk
 type 1 [:all [t0 t1 t2] [[:Get t0 :long :nil] [:Join t1 :long :long] [:Seqable t0 t2] [:Seqable t2 t1]] [:fn [[t0] [:vec :string]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-slot-texts" ["slots"] [1 :let "mx" [2 :any "no-axiom reduce"] [3 :loop [["i" [4 :const 0]] ["v" [5 :op "vector" []]]] [6 :if [7 :any "no-axiom <="] [8 :let "t" [9 :any "dom get"] [10 :recur [11 :any "no-axiom +"] [12 :op "conj" ["any" "any"] [13 :var "v"] [14 :if [15 :any "no-axiom nil?"] [16 :const :other] [17 :call "vs.analyzer/ty-text" [18 :call "vs.analyzer/ty-zonk" [19 :var "t"]]]]]]] [20 :var "v"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

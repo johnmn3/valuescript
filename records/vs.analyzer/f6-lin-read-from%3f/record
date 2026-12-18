@@ -2,13 +2,31 @@ vs-record 1
 name vs.analyzer/f6-lin-read-from?
 source src/vs/analyzer.vs
 span sha256:3a85ea63d00ed3ef6eba90b3b4e2304f118b8e7deae4e9beff75464de2942221 169
-module fn fn.wasm sha256:bee9315a248952c5ab3f39f829397bcf14e70ffc8ec468c0df6c64642cfc816f 779 kind=1
-leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "vs.analyzer/f6-lin-read?"
+module fn fn.wasm sha256:1966ac630d31d042260570ebca0770486055fc5772c43cac0676ef501eb4c355 1532 kind=1
+module meta meta.wasm sha256:9edf447d55374f0e4b4b2f79e3d1d0c56a4540763634225216773b9eef4de425 714 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "form-count"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/f6-lin-read?"
+leaf fn 5 "vs.core/num-add"
+leaf meta 0 "vs.analyzer/f6-lin-read-from?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-lin-read-from?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01from"
+leaf meta 11 "\x01acc"
+leaf meta 12 "\x01cx"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] :long t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-lin-read-from?" ["x" "from" "acc" "cx"] [1 :loop [["i" [2 :var "from"]]] [3 :if [4 :any "no-axiom <"] [5 :if [6 :call "vs.analyzer/f6-lin-read?" [7 :any "no-axiom form-nth"] [8 :var "acc"] [9 :var "cx"]] [10 :recur [11 :any "no-axiom +"]] [12 :const :false]] [13 :const :true]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

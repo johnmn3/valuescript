@@ -2,8 +2,9 @@ vs-record 1
 name vs.jit-wasm/w5-ovf-checked?
 source src/vs/jit_wasm.vs
 span sha256:a19ccd036d7176c415b64c1181a7bd0d4a3ed8bc3ca3e791dc6ffd17204b7758 122
-module fn fn.wasm sha256:697a449e874dc5c0c4adcc176f9d7b8ca8a682f3909fa1fb1c529fc2594e2235 1100 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:c0d857a0ac309b735dd41b68e7cb7a68d74863c123547f28f29321c6884778cf 1122 kind=1
+module meta meta.wasm sha256:e2688c0d8b8bf6d4e273c2bacaf5c37253453f817a0462f576a9a6ddee330394 671 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.jit-wasm/uni-callee-name"
 leaf fn 2 "vs.core/num-addx"
 leaf fn 3 "vs.core/num-subx"
@@ -11,10 +12,21 @@ leaf fn 4 "vs.core/num-mulx"
 leaf fn 5 "vs.analyzer/num-incx-name"
 leaf fn 6 "lookup-value"
 leaf fn 7 "vs.analyzer/num-decx-name"
+leaf meta 0 "vs.jit-wasm/w5-ovf-checked?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-ovf-checked?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-ovf-checked-name?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-ovf-checked?" ["node"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.jit-wasm/w5-ovf-checked-name?" [4 :call "vs.jit-wasm/uni-callee-name" [5 :var "node"]]] [6 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

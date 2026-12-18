@@ -1,15 +1,28 @@
 vs-record 1
 name vs.core/prog-h-reader
 source src/vs/core.vs
-span sha256:d3ee2e492da8d7ba23ca474802b7ac3f3f37b0a927fa7d98a6a0777902ff60bc 157
-module fn fn.wasm sha256:732dfb5e9a7f78f38a37c47ef18b6bcbb67197461f66ef57dcdc975d394f89b9 726 kind=1
+span sha256:13d945d117f8031aae3c1214e9b270be466c1f135293607ac20e30ba0a1ea232 173
+module fn fn.wasm sha256:0cd2c16e93d12afc67dcbabc9d43993be08c48b91a90c717b845a6d89b36b7be 1301 kind=1
+module meta meta.wasm sha256:093d56df641ec6777746d45f8b4bf83e8e2eb0d5cfac6b75efe0d55261a8c692 656 kind=0
 leaf fn 0 "vs.core/rt-stream?"
 leaf fn 1 "vs.core/rt-stream-kind"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.core/prog-h-cast-error"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.core/prog-h-cast-error"
+leaf meta 0 "vs.core/prog-h-reader"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-reader"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01r"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] t0]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-reader" ["r"] [1 :if [2 :any "no-axiom vs.core/rt-stream?"] [3 :let "k" [4 :any "no-axiom vs.core/rt-stream-kind"] [5 :if [6 :any "no-axiom ="] [7 :var "r"] [8 :if [9 :any "no-axiom ="] [10 :var "r"] [11 :any "no-axiom vs.core/prog-h-cast-error"]]]] [12 :any "no-axiom vs.core/prog-h-cast-error"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

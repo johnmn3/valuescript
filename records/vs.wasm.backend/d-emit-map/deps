@@ -1,5 +1,11 @@
+clojure.core/merge
+list
 vs.compiler-utils/dsl-list3
 vs.compiler-utils/pair
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.jit-wasm/map-count
 vs.jit-wasm/map-key
 vs.jit-wasm/map-val

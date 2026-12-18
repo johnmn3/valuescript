@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/f6-stage-veto
 source src/vs/macros.vs
 span sha256:c6506771d31b5049d9ec4669427c609ebcf64c083be258a628970b3539581a90 489
-module fn fn.wasm sha256:e021eb91b4f20fbe8540900d4c257d2bd12ab0ffc5b71f4007a4af1b128876f7 4736 kind=1
+module fn fn.wasm sha256:9fbce0d0ba619a71773378511933200e6c5f08468e5d7d6f5febfad469b21ff6 5309 kind=1
+module meta meta.wasm sha256:b69dbda0d77caa994edc969336426b7dbbd165f77ef8092528fa6423b0fa6072 664 kind=0
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "take"
@@ -13,11 +14,24 @@ leaf fn 6 "take-while"
 leaf fn 7 "halt-when"
 leaf fn 8 "comp"
 leaf fn 9 "vs.form-runtime/formCount"
-leaf fn 10 "vs.macros/f6-stage-veto"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.macros/f6-stage-veto"
+leaf fn 12 "vs.core/num-lt"
+leaf meta 0 "vs.macros/f6-stage-veto"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-stage-veto"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01stage"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/f6-sym-named?
 type 1 [:fn [[[:any [:interop "undefined"]]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/f6-stage-veto" ["stage"] [1 :if [2 :call "vs.form-runtime/isList" [3 :var "stage"]] [4 :let "h" [5 :call "vs.macros/-fnth" [6 :var "stage"] [7 :const 0]] [8 :if [9 :call "vs.macros/f6-sym-named?" [10 :var "h"] [11 :const :other]] [12 :const :true] [13 :if [14 :call "vs.macros/f6-sym-named?" [15 :var "h"] [16 :const :other]] [17 :const :true] [18 :if [19 :call "vs.macros/f6-sym-named?" [20 :var "h"] [21 :const :other]] [22 :const :true] [23 :if [24 :call "vs.macros/f6-sym-named?" [25 :var "h"] [26 :const :other]] [27 :let "n" [28 :call "vs.form-runtime/formCount" [29 :var "stage"]] [30 :loop [["i" [31 :const 1]]] [32 :if [33 :any "no-axiom <"] [34 :if [35 :call "vs.macros/f6-stage-veto" [36 :call "vs.macros/-fnth" [37 :var "stage"] [38 :var "i"]]] [39 :const :true] [40 :recur [41 :any "no-axiom +"]]] [42 :const :false]]]] [43 :const :false]]]]]] [44 :const :false]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

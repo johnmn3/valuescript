@@ -1,23 +1,41 @@
 vs-record 1
 name vs.analyzer/vs-synth-primitive-fn
 source src/vs/analyzer.vs
-span sha256:7a323358d4d65423d86402d35280011cf1ede5589cc11a5cededf384af49aadd 538
-module fn fn.wasm sha256:f0bebaa47bed63db930757d95d182a0dc429482fecf811b51cb18fa0abed30ac 928 kind=1
+span sha256:0cc9a23788dd7c406d7cbeea1858d33799c959b4fcac50f8bcfcfa455bf22dea 550
+module fn fn.wasm sha256:a0476cf710be69b4b8f9851d37293dd44f7604a673ca19816c952c4dd892c600 1088 kind=1
+module meta meta.wasm sha256:a7293698417fcf54c326a25e8c2e18c83d504117b802fe4c35379da7d6acb52c 754 kind=0
 leaf fn 0 "vs.analyzer/wit-params"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/reader-accum-new"
-leaf fn 3 "a"
-leaf fn 4 "str"
-leaf fn 5 "vs.analyzer/accumulator-push"
-leaf fn 6 "wasm-call"
-leaf fn 7 "vs.analyzer/wit-name"
-leaf fn 8 "vs.analyzer/accumulator-3"
-leaf fn 9 "vs.analyzer/__vs-jsConcat"
-leaf fn 10 "defn"
-leaf fn 11 "vs.analyzer/accumulator-4"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "a"
+leaf fn 6 "str"
+leaf fn 7 "vs.analyzer/accumulator-push"
+leaf fn 8 "wasm-call"
+leaf fn 9 "vs.analyzer/wit-name"
+leaf fn 10 "vs.analyzer/accumulator-3"
+leaf fn 11 "vs.analyzer/__vs-jsConcat"
+leaf fn 12 "defn"
+leaf fn 13 "vs.analyzer/accumulator-4"
+leaf meta 0 "vs.analyzer/vs-synth-primitive-fn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-synth-primitive-fn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mk-list"
+leaf meta 10 "\x01mk-vec"
+leaf meta 11 "\x01sym-fn"
+leaf meta 12 "\x01f"
+leaf meta 13 "\x01inst-getter"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[[:fn [[[:any [:no-summary "vs.analyzer/reader-accum-push"]]] t0]] [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-new"]]] t1]] [:fn [[:string] t2]] t3 t4] t0]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-synth-primitive-fn" ["mk-list" "mk-vec" "sym-fn" "f" "inst-getter"] [1 :let "nparams" [2 :any "no-axiom form-count"] [3 :let "params" [4 :call "vs.analyzer/reader-accum-new"] [5 :let "_" [6 :loop [["i" [7 :const 0]]] [8 :if [9 :any "no-axiom <"] [10 :let "_'1" [11 :call "vs.analyzer/accumulator-push" [12 :var "params"] [13 :any "lcall"]] [14 :recur [15 :any "no-axiom +"]]] [16 :const nil]]] [17 :let "body" [18 :any "lcall"] [19 :any "lcall"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

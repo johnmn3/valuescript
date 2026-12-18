@@ -2,32 +2,48 @@ vs-record 1
 name vs.analyzer/ty-occ?
 source src/vs/analyzer.vs
 span sha256:465357793d5a6286e4d0d036d06d739c699f5a6e555f73278c6eba6e7f8b7522 1127
-module fn fn.wasm sha256:a5bfbdc185aa3d935e8264c243888dc4c95be1f54cf2fe3a504b94d4005e7c6f 4112 kind=1
+module fn fn.wasm sha256:0d7ba3a3a517b690f3a2e975cf065c0a87b766ebc47fde723dec90097f94ce76 4683 kind=1
+module meta meta.wasm sha256:d0cd039df6118d5d7a0e4c087e2cf2ed0ae3507807549ba169350198efb7317e 678 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "string?"
 leaf fn 2 "charCodeAt"
-leaf fn 3 "values-equal"
+leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "get"
-leaf fn 5 "vs.analyzer/ty-occ?"
-leaf fn 6 "vector?"
-leaf fn 7 "nth"
-leaf fn 8 ":named"
-leaf fn 9 "count"
-leaf fn 10 ":fn"
-leaf fn 11 ":any"
-leaf fn 12 ":struct"
-leaf fn 13 ":key"
-leaf fn 14 ":Arith"
-leaf fn 15 ":Call"
-leaf fn 16 ":or"
-leaf fn 17 "vs.analyzer/ty-zk"
-leaf fn 18 "vs.analyzer/ty-in-term?"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.analyzer/ty-occ?"
+leaf fn 7 "vector?"
+leaf fn 8 "nth"
+leaf fn 9 ":named"
+leaf fn 10 "vs.core/rt-count-raw"
+leaf fn 11 "vs.core/char-count"
+leaf fn 12 ":fn"
+leaf fn 13 ":any"
+leaf fn 14 ":struct"
+leaf fn 15 ":key"
+leaf fn 16 ":Arith"
+leaf fn 17 ":Call"
+leaf fn 18 ":or"
+leaf fn 19 "vs.analyzer/ty-zk"
+leaf fn 20 "vs.analyzer/ty-in-term?"
+leaf meta 0 "vs.analyzer/ty-occ?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-occ?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sub"
+leaf meta 10 "\x01v"
+leaf meta 11 "\x01t"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-occ-from?
 inline vs.analyzer/ty-zonk-in
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Conj t11 t2 t12] [:Conj t13 t2 t14] [:Conj t15 t2 t16] [:Conj t3 t4 t5] [:Conj t6 t7 t8] [:Conj t9 t2 t10] [:Counted t13] [:Counted t2] [:Counted t4] [:Get t0 t2 [:or :nil t2]] [:Join [:tuple :string] t5 t3] [:Join [:tuple] t10 t9] [:Join [:tuple] t12 t11] [:Join [:tuple] t14 t13] [:Join [:tuple] t16 t15] [:Join [:tuple] t8 t6] [:Join [:vec t17] [:vec t4] [:tuple]] [:Seqable t13 t4] [:Seqable t2 t2] [:Seqable t4 t7] [:Seqable t6 t17]] [:fn [[t0 t1 t2] :boolean]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-occ?" ["sub" "v" "t"] [1 :if [2 :any "no-axiom string?"] [3 :if [4 :any "no-axiom ="] [5 :let "b" [6 :any "dom get"] [7 :if [8 :any "no-axiom nil?"] [9 :any "no-axiom ="] [10 :call "vs.analyzer/ty-occ?" [11 :var "sub"] [12 :var "v"] [13 :var "b"]]]] [14 :const :false]] [15 :if [16 :any "no-axiom vector?"] [17 :let "h" [18 :any "dom nth"] [19 :if [20 :any "no-axiom ="] [21 :let "ps" [22 :any "dom nth"] [23 :loop [["i" [24 :const 0]]] [25 :if [26 :any "no-axiom <"] [27 :if [28 :call "vs.analyzer/ty-occ?" [29 :var "sub"] [30 :var "v"] [31 :any "dom nth"]] [32 :const :true] [33 :recur [34 :any "no-axiom +"]]] [35 :const :false]]]] [36 :if [37 :any "no-axiom ="] [38 :loop [["i'1" [39 :const 1]]] [40 :if [41 :any "no-axiom <"] [42 :let "a" [43 :any "dom nth"] [44 :if [45 :call "vs.analyzer/ty-occ-from?" [46 :var "sub"] [47 :var "v"] [48 :any "dom nth"] [49 :const 0]] [50 :const :true] [51 :if [52 :if [53 :any "no-axiom nil?"] [54 :const :false] [55 :call "vs.analyzer/ty-occ?" [56 :var "sub"] [57 :var "v"] [58 :any "dom nth"]]] [59 :const :true] [60 :if [61 :call "vs.analyzer/ty-occ?" [62 :var "sub"] [63 :var "v"] [64 :any "dom nth"]] [65 :const :true] [66 :recur [67 :any "no-axiom +"]]]]]] [68 :const :false]]] [69 :if [70 :let "or__0" [71 :any "no-axiom ="] [72 :if [73 :var "or__0"] [74 :var "or__0"] [75 :let "or__1" [76 :any "no-axiom ="] [77 :if [78 :var "or__1"] [79 :var "or__1"] [80 :any "no-axiom ="]]]]] [81 :const :false] [82 :if [83 :any "no-axiom ="] [84 :call "vs.analyzer/ty-occ-from?" [85 :var "sub"] [86 :var "v"] [87 :var "t"] [88 :const 2]] [89 :if [90 :any "no-axiom ="] [91 :if [92 :if [93 :any "no-axiom nil?"] [94 :const :false] [95 :call "vs.analyzer/ty-occ-from?" [96 :var "sub"] [97 :var "v"] [98 :any "dom nth"] [99 :const 0]]] [100 :const :true] [101 :call "vs.analyzer/ty-occ?" [102 :var "sub"] [103 :var "v"] [104 :any "dom nth"]]] [105 :if [106 :any "no-axiom ="] [107 :call "vs.analyzer/ty-in-term?" [108 :var "v"] [109 :call "vs.analyzer/ty-zonk-in" [110 :var "sub"] [111 :var "t"]]] [112 :call "vs.analyzer/ty-occ-from?" [113 :var "sub"] [114 :var "v"] [115 :var "t"] [116 :const 1]]]]]]]]] [117 :const :false]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

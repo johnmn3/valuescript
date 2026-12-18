@@ -1,0 +1,28 @@
+vs-record 1
+name vs.analyzer/lazy-kw-text
+source src/vs/analyzer.vs
+span sha256:4d997db292a59887a56cfde7722d6147aa13bf8210b397163682b02d9df139d1 132
+module fn fn.wasm sha256:148114d1801be7d27dd7dbca4b4d8eac05300eecc1a33329f11f3a341b1963af 573 kind=1
+module meta meta.wasm sha256:2c3a8890b905653250d0b9174d93b367b59905936824de4d6309cdbab133300f 662 kind=0
+leaf fn 0 "vs.reader/keyword-ns"
+leaf fn 1 ":"
+leaf fn 2 "name"
+leaf fn 3 "str"
+leaf fn 4 "/"
+leaf meta 0 "vs.analyzer/lazy-kw-text"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lazy-kw-text"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01k"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0] :string]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

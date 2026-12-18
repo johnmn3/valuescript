@@ -3,10 +3,11 @@ name vs.analyzer/agg-census
 source src/vs/analyzer.vs
 span sha256:33f70e817693748061186ca3a64b12530a0dd0a40f2139ef40a0fc2a671ef6e5 27
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
+module meta meta.wasm sha256:b692b7f6d5ed6fba5e5a1348c93009dbc6e13a9765a1f9611114f903d979c03b 412 kind=0
 leaf value 0 "atom"
+leaf meta 0 "vs.analyzer/agg-census"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom :nil]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/agg-census" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

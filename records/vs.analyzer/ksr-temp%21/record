@@ -1,18 +1,30 @@
 vs-record 1
 name vs.analyzer/ksr-temp!
 source src/vs/analyzer.vs
-span sha256:08e4861976eaf0b69ec4da318618eed3bbef7156b7b1d8445ee630eb385edf11 116
-module fn fn.wasm sha256:93f0b56bddc47ad6bab7ae59b29a5c9c5568ad478f7d2db4860914e5add736ac 605 kind=1
+span sha256:739ea47d7ea10bbd35b7f489c2b5212c39b63c4ada6038770921381a9d6aa082 128
+module fn fn.wasm sha256:de21649a4169dee189338e390fdd3c9ad734afe3638ebd6bda9e133c28b3b065 522 kind=1
+module meta meta.wasm sha256:2ad0ef05a30099a66d2e78295c84a9149ece95d537ea03a0e6ee4c7a1b0ebd22 640 kind=0
 leaf fn 0 "vs.analyzer/ksr-temps"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "reset!"
-leaf fn 4 "ksr$t"
-leaf fn 5 "str"
-leaf fn 6 "vs.analyzer/reader-symbol"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "reset!"
+leaf fn 5 "ksr$t"
+leaf fn 6 "str"
+leaf fn 7 "vs.analyzer/reader-symbol"
+leaf meta 0 "vs.analyzer/ksr-temp!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ksr-temp!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.analyzer/reader-symbol"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ksr-temp!" [] [1 :let "n" [2 :any "no-axiom +"] [3 :let "_" [4 :any "dom reset!"] [5 :call "vs.analyzer/reader-symbol" [6 :any "str of other than a text and a raw number"]]]]]
-cost none :any 2
-layout value
+layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

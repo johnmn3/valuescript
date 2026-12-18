@@ -2,17 +2,39 @@ vs-record 1
 name vs.wasm.backend/d-same-test
 source src/vs/wasm/backend.vs
 span sha256:0eb2da87eccff78e90d7f5186e84aa52a2c7962988a583bcec9826d9212e3211 449
-module fn fn.wasm sha256:b13e7672b6c7e60ee9be3d6190dcac22fd7899e3ca52a254ffc8533eb8653032 669 kind=1
-leaf fn 0 "\x01wasm\x00="
-leaf fn 1 "vs.wasm.backend/d-emit-typed-node"
-leaf fn 2 "vs.wasm.backend/d-ah-hook"
-leaf fn 3 "vs.compiler-utils/pair-form"
-leaf fn 4 "vs.wasm.backend/rt-pos-link"
-leaf fn 5 "vs.compiler-utils/dsl-list3"
+module fn fn.wasm sha256:97ab46e938bc74966353d980b2b2dad6f9e16711114f1b8aadd49b4c56f758ea 739 kind=1
+module meta meta.wasm sha256:f8bf2301ed1b20d48d7fd95258310d4d1f05fc784ea0978142d94969258f3178 985 kind=0
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.wasm.backend/d-emit-typed-node"
+leaf fn 3 "vs.wasm.backend/d-ah-hook"
+leaf fn 4 "vs.form-runtime/formNth"
+leaf fn 5 "vs.wasm.backend/rt-pos-link"
+leaf fn 6 "\x01wasm\x00="
+leaf fn 7 "vs.core/rt-flist3"
+leaf meta 0 "vs.wasm.backend/d-same-test"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-same-test"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "jw/w5-emit-same-test (THE DOOR'S SAME WORD): (vs.core/rt-same? r c) of two pure operands \xe2\x80\x94 the two words compared, each\x0a   emitted once in the call's order; the row's own answer ($pm_same: box_bool of the same compare) without its call"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01test"
+leaf meta 13 "\x01env"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/pair-form
+inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/d-emit-typed
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-same-test" ["cx" "test" "env"] [1 :call "vs.compiler-utils/dsl-list3" [2 :any "op quote"] [3 :call "vs.compiler-utils/pair-form" [4 :call "vs.wasm.backend/d-emit-typed" [5 :var "cx"] [6 :call "vs.jit-wasm/call-arg" [7 :var "test"] [8 :const 0]] [9 :var "env"]]] [10 :call "vs.compiler-utils/pair-form" [11 :call "vs.wasm.backend/d-emit-typed" [12 :var "cx"] [13 :call "vs.jit-wasm/call-arg" [14 :var "test"] [15 :const 1]] [16 :var "env"]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

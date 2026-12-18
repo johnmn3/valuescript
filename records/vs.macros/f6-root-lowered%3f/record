@@ -2,21 +2,34 @@ vs-record 1
 name vs.macros/f6-root-lowered?
 source src/vs/macros.vs
 span sha256:63e2d918cb4a2611879fe06a0ccb45d7654c090c3d031ee1d40dd20c24624647 700
-module fn fn.wasm sha256:e7dad85e61c8dbc23ab2ab030229ea12799641a280db2550715a36f336511eb0 4378 kind=1
+module fn fn.wasm sha256:c3239d60b24665d767ac8f829286654c92a7a6c1536f770a298b541edf81ad16 4686 kind=1
+module meta meta.wasm sha256:75f046b31f06d15a6dea0d8b9f6254162e40d26ab83b7aec643e7ab38b46bc15 666 kind=0
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.form-runtime/formCount"
-leaf fn 2 "greater-than"
+leaf fn 2 "vs.core/num-gt"
 leaf fn 3 "vs.macros/-fnth"
 leaf fn 4 "no-fuse"
 leaf fn 5 "vs.macros/-strict-eq"
 leaf fn 6 "clojure.core"
 leaf fn 7 "vs.reader-host/sym"
 leaf fn 8 "persistent!"
-leaf fn 9 "values-equal"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-equals"
+leaf meta 0 "vs.macros/f6-root-lowered?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-root-lowered?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01w"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/f6-sym-named?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/f6-root-lowered?" ["w"] [1 :if [2 :let "and__0" [3 :call "vs.form-runtime/isList" [4 :var "w"]] [5 :if [6 :var "and__0"] [7 :any "no-axiom >"] [8 :var "and__0"]]] [9 :let "h" [10 :call "vs.macros/-fnth" [11 :var "w"] [12 :const 0]] [13 :if [14 :let "and__0'1" [15 :any "no-axiom reader-symbol?"] [16 :if [17 :var "and__0'1"] [18 :call "vs.macros/f6-sym-named?" [19 :var "h"] [20 :const :other]] [21 :var "and__0'1"]]] [22 :const :true] [23 :if [24 :let "and__0'2" [25 :any "no-axiom reader-symbol?"] [26 :if [27 :var "and__0'2"] [28 :let "and__1" [29 :call "vs.macros/f6-sym-named?" [30 :var "h"] [31 :const :other]] [32 :if [33 :var "and__1"] [34 :let "and__2" [35 :any "no-axiom ="] [36 :if [37 :var "and__2"] [38 :let "and__3" [39 :call "vs.form-runtime/isList" [40 :call "vs.macros/-fnth" [41 :var "w"] [42 :const 1]]] [43 :if [44 :var "and__3"] [45 :let "and__4" [46 :any "no-axiom >"] [47 :if [48 :var "and__4"] [49 :any "no-axiom reader-symbol?"] [50 :var "and__4"]]] [51 :var "and__3"]]] [52 :var "and__2"]]] [53 :var "and__1"]]] [54 :var "and__0'2"]]] [55 :call "vs.macros/f6-sym-named?" [56 :call "vs.macros/-fnth" [57 :call "vs.macros/-fnth" [58 :var "w"] [59 :const 1]] [60 :const 0]] [61 :const :other]] [62 :const :false]]]] [63 :const :false]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

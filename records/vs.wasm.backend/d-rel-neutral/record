@@ -2,26 +2,55 @@ vs-record 1
 name vs.wasm.backend/d-rel-neutral
 source src/vs/wasm/backend.vs
 span sha256:b95c9cb5a00ed73d2873ba3e682bb78b147b730deb680be24be013d314619234 467
-module fn fn.wasm sha256:f7b8ebf746dbcaf419bc7523b419b5a0b4e82f7b3f85d71bd901b64dff54d9e3 1025 kind=1
+module fn fn.wasm sha256:6e2a97731133d480808a5c0e6a3da978e67c3239c3ad402b4f1eb59a8006414a 3099 kind=1
+module meta meta.wasm sha256:0bca32dce6187a6aa6d7d36cd2c5e021967e535414f7987a091318d9a5e78f1c 891 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-hold-fi"
 leaf fn 2 "vs.jit-wasm/-vcount"
-leaf fn 3 "vs.jit-wasm/-vnth"
-leaf fn 4 "vs.jit-wasm/windex"
-leaf fn 5 "l"
-leaf fn 6 "str"
-leaf fn 7 "vs.reader-host/sym"
-leaf fn 8 "\x01wasm\x00drop"
-leaf fn 9 "vs.compiler-utils/dsl-list2"
-leaf fn 10 "vs.wasm.backend/callee"
-leaf fn 11 "vs.compiler-utils/dsl-list*"
-leaf fn 12 "vs.compiler-utils/form-conj"
+leaf fn 3 "vs.core/num-sub"
+leaf fn 4 "vs.core/num-ge"
+leaf fn 5 "vs.jit-wasm/-vnth"
+leaf fn 6 "vs.jit-wasm/windex"
+leaf fn 7 "l"
+leaf fn 8 "str"
+leaf fn 9 "vs.reader-host/sym"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "vs.core/rt-flist2"
+leaf fn 12 "vs.wasm.backend/callee"
+leaf fn 13 "vs.compiler-utils/dsl-list*"
+leaf fn 14 "\x01wasm\x00drop"
+leaf fn 15 "vs.form-runtime/formCount"
+leaf fn 16 "vs.kernel-collections/reader_accum_new"
+leaf fn 17 "vs.core/rt-lng-bits"
+leaf fn 18 "vs.form-runtime/formNth"
+leaf fn 19 "vs.kernel-collections/reader_accum_push"
+leaf fn 20 "vs.form-runtime/makeList"
+leaf fn 21 "vs.core/num-lt"
+leaf meta 0 "vs.wasm.backend/d-rel-neutral"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-rel-neutral"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "jw/w5-emit-rel-neutral over slots, the last first: statement forms \xe2\x80\x94 r.l (x, x) \xc2\xb7 drop \xe2\x80\x94 appended to the form list acc"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01env"
+leaf meta 13 "\x01slots"
+leaf meta 14 "\x01acc"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/form-conj
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.compiler-utils/form-conj"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-rel-neutral" ["cx" "env" "slots" "acc"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "hf" [5 :call "vs.jit-wasm/w5-hold-fi" [6 :var "env"]] [7 :loop [["i" [8 :any "no-axiom -"]] ["acc'1" [9 :var "acc"]]] [10 :if [11 :any "no-axiom >="] [12 :let "x" [13 :call "vs.wasm.backend/lsym" [14 :call "vs.jit-wasm/windex" [15 :var "mb"] [16 :call "vs.jit-wasm/-vnth" [17 :var "slots"] [18 :var "i"]]]] [19 :recur [20 :any "no-axiom -"] [21 :call "vs.compiler-utils/form-conj" [22 :var "acc'1"] [23 :call "vs.compiler-utils/dsl-list2" [24 :any "op quote"] [25 :call "vs.wasm.backend/call-fi" [26 :var "cx"] [27 :any "no-axiom +"] [28 :call "vs.compiler-utils/dsl-list2" [29 :var "x"] [30 :var "x"]]]]]]] [31 :var "acc'1"]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted [:or :nil t1]] [:Counted [:or :nil t2]] [:Seqable [:or :nil t1] t4] [:Seqable [:or :nil t2] t5]] [:fn [[t0 [:or :nil t1] [:or :nil t2] t3] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

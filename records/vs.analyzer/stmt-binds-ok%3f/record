@@ -2,14 +2,28 @@ vs-record 1
 name vs.analyzer/stmt-binds-ok?
 source src/vs/analyzer.vs
 span sha256:8af9224fb5ed898cbcd96e19d63b133b3480dadb63dfd6ebad7843924d4b65c3 320
-module fn fn.wasm sha256:c96e232bcf2cbfe007ef684e41384381976d913bf14a08756d3908e3c527fc57 1110 kind=1
+module fn fn.wasm sha256:a6d422633919b1eea28f5be152332d5e3876f767b0b679fb6384ef1a8a5fe7c0 1370 kind=1
+module meta meta.wasm sha256:b834487ac36c57a31c8b188f3409f7426c8898c3397209ca88c7af6f57281fa7 667 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "swap!"
-leaf fn 3 "values-equal"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "swap!"
+leaf fn 5 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/stmt-binds-ok?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01stmt-binds-ok?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bv"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/stmt-binds-ok?" ["bv"] [1 :if [2 :any "no-axiom form-vector?"] [3 :let "n" [4 :any "no-axiom form-count"] [5 :loop [["i" [6 :const 0]]] [7 :if [8 :any "no-axiom <"] [9 :let "t" [10 :any "no-axiom form-nth"] [11 :if [12 :if [13 :any "no-axiom reader-symbol?"] [14 :any "no-axiom not"] [15 :const :false]] [16 :recur [17 :any "no-axiom +"]] [18 :const :false]]] [19 :const :true]]]] [20 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

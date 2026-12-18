@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/f6-c9-inb
 source src/vs/analyzer.vs
-span sha256:47b92a4001203a6aae9cb52b0a5d6f5831a2979a31b6c797cb6a6bbb19bc8cfd 357
+span sha256:dc532e4070145e9d2d7420910b819189bc9089d23d35a86db0482c96475a4e4a 429
 module fn fn.wasm sha256:f8dc0916845caef54358645f6f2556ca83c0bee4d5b535bbc3503f4827bf0ec8 630 kind=1
+module meta meta.wasm sha256:8d113808cecb3a2fc213680cdef88cf44b6ed6123e8f0a6879b3b51ce796b0d1 699 kind=0
 leaf fn 0 "<"
 leaf fn 1 "clojure.core"
 leaf fn 2 "vs.reader-host/sym"
@@ -13,9 +14,23 @@ leaf fn 6 "vs.analyzer/accumulator-3"
 leaf fn 7 "vs.analyzer/make-list"
 leaf fn 8 "vs.analyzer/f6-c9-lo"
 leaf fn 9 "vs.analyzer/accumulator-4"
+leaf meta 0 "vs.analyzer/f6-c9-inb"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-c9-inb"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "\x01b"
+leaf meta 11 "\x01deopt"
+leaf meta 12 "\x01body"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-c9-inb" ["v" "b" "deopt" "body"] [1 :let "lt" [2 :call "vs.reader-host/sym" [3 :const :other] [4 :const :other]] [5 :call "vs.analyzer/make-list" [6 :call "vs.analyzer/accumulator-4" [7 :call "vs.analyzer/reader-symbol" [8 :const :other]] [9 :call "vs.analyzer/make-list" [10 :call "vs.analyzer/accumulator-3" [11 :var "lt"] [12 :var "v"] [13 :call "vs.analyzer/f6-c9-hi" [14 :var "b"]]]] [15 :call "vs.analyzer/make-list" [16 :call "vs.analyzer/accumulator-4" [17 :call "vs.analyzer/reader-symbol" [18 :const :other]] [19 :call "vs.analyzer/make-list" [20 :call "vs.analyzer/accumulator-3" [21 :var "lt"] [22 :call "vs.analyzer/f6-c9-lo" [23 :var "b"]] [24 :var "v"]]] [25 :var "body"] [26 :var "deopt"]]] [27 :var "deopt"]]]]]
-cost none :callee 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

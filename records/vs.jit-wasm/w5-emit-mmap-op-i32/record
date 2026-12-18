@@ -2,14 +2,28 @@ vs-record 1
 name vs.jit-wasm/w5-emit-mmap-op-i32
 source src/vs/jit_wasm.vs
 span sha256:12e5c022aa2c577f7be5a98f5b7c8e196a67fe9d9b3387c818223cacc56e4a16 290
-module fn fn.wasm sha256:ae0373df70fc1268de0ebfcc147c12fe43a24f970217b2d1989641934103b0f6 819 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 2 "vs.jit.wasm-builder/i32-load"
+module fn fn.wasm sha256:d083561ad1db40d9d22614f0b286c3440a2071bb4d3239a23e5ff90bef3b620c 1888 kind=1
+module meta meta.wasm sha256:c8c0f53b1d6b14565f55de6ec42b4134da42e0536c3fecd0b0be541a2df7073b 690 kind=0
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 1 "vs.jit.wasm-builder/i32-load"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf meta 0 "vs.jit-wasm/w5-emit-mmap-op-i32"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-emit-mmap-op-i32"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01op"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-emit-mmap-op-i32" ["mb" "op"] [1 :if [2 :any "no-axiom ="] [3 :let "_" [4 :call "vs.jit-wasm/w5-op" [5 :var "mb"] [6 :const 254]] [7 :let "_'1" [8 :call "vs.jit-wasm/w5-op" [9 :var "mb"] [10 :const 16]] [11 :let "_'2" [12 :call "vs.jit-wasm/w5-op" [13 :var "mb"] [14 :const 2]] [15 :call "vs.jit-wasm/w5-op" [16 :var "mb"] [17 :const 0]]]]] [18 :if [19 :any "no-axiom ="] [20 :call "vs.jit.wasm-builder/i32-load" [21 :var "mb"] [22 :const 2] [23 :const 0]] [24 :if [25 :any "no-axiom ="] [26 :let "_'3" [27 :call "vs.jit-wasm/w5-op" [28 :var "mb"] [29 :const 45]] [30 :let "_'4" [31 :call "vs.jit-wasm/w5-op" [32 :var "mb"] [33 :const 0]] [34 :call "vs.jit-wasm/w5-op" [35 :var "mb"] [36 :const 0]]]] [37 :let "_'5" [38 :call "vs.jit-wasm/w5-op" [39 :var "mb"] [40 :const 47]] [41 :let "_'6" [42 :call "vs.jit-wasm/w5-op" [43 :var "mb"] [44 :const 1]] [45 :call "vs.jit-wasm/w5-op" [46 :var "mb"] [47 :const 0]]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :keyword]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

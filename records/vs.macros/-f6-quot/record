@@ -2,14 +2,34 @@ vs-record 1
 name vs.macros/-f6-quot
 source src/vs/macros.vs
 span sha256:91d854e29b049e00cffa9b0dd3b1c33633a39f1b8fd17782333d4c64b51cfe82 229
-module fn fn.wasm sha256:08b2d51327ec2da62c3f90a74eee2a47160cfb703b1b387a10a5dfac56123548 956 kind=1
+module fn fn.wasm sha256:b2391bdecb05ff41d64f4dae12dbf7fba074fceb797b58abda341fb9c14d8972 1352 kind=1
+module meta meta.wasm sha256:b31a8f081f31fd8543d8124f10aed1385d92c29252d8f14a67160fad71bfb822 721 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-double"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/num-sub"
+leaf fn 3 "vs.core/num-le"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-double"
+leaf meta 0 "vs.macros/-f6-quot"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-f6-quot"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t2 t2 t3] [:Arith :mul :long t1 t4] [:Arith :sub t5 t2 t6] [:Arith :sub t5 t4 t7] [:Join t0 t7 t5] [:Join t1 t3 t2]] [:fn [[t0 t1] :long]]]
 typed 0 any,long>long fn$t0
 typed 1 any,double>long fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-f6-quot" ["a" "b"] [1 :loop [["q" [2 :const 0]] ["r" [3 :var "a"]]] [4 :if [5 :any "no-axiom <"] [6 :var "q"] [7 :let "k" [8 :loop [["d" [9 :var "b"]] ["k'1" [10 :const 1]]] [11 :if [12 :any "no-axiom <="] [13 :recur [14 :any "no-axiom +"] [15 :any "no-axiom +"]] [16 :var "k'1"]]] [17 :recur [18 :any "no-axiom +"] [19 :any "no-axiom -"]]]]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

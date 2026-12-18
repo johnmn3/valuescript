@@ -1,24 +1,40 @@
 vs-record 1
 name vs.analyzer/expand-with-shape
 source src/vs/analyzer.vs
-span sha256:b06dad404c2727caa394e75b77949c77d7dff2a4013ef85e684db92c31c099fa 1295
-module fn fn.wasm sha256:5bfcbbbf44c1c0f82b12d3f667b196ddf1aa5e9de1d571addf6fcfcadde156b8 1601 kind=1
+span sha256:5098c31246307fabdb54fe1e0cbfa1d841a3269bbb962981116060896af03e58 1319
+module fn fn.wasm sha256:6fca16cbf9657bcfd4a3b2c9baa844afa186a0a08d64a0c1f5576f7da9883f42 2936 kind=1
+module meta meta.wasm sha256:64a7a8144fdd8b695443d5af876bf02d458eef73dda6a52955aa0a9afa48bbef 691 kind=0
 leaf fn 0 "vs.analyzer/arity-shape-param-names"
 leaf fn 1 "vs.analyzer/arity-shape-fixed-count"
 leaf fn 2 "vs.analyzer/arity-shape-rest-param"
 leaf fn 3 "js-length"
 leaf fn 4 "vs.analyzer/template-bindings-new"
-leaf fn 5 "js-nth"
-leaf fn 6 "vs.analyzer/template-bindings-put"
-leaf fn 7 "vs.analyzer/reader-accum-new"
-leaf fn 8 "vs.analyzer/accumulator-push"
-leaf fn 9 "vs.analyzer/form-slice"
-leaf fn 10 "vs.analyzer/make-list"
-leaf fn 11 "vs.analyzer/arity-shape-body"
-leaf fn 12 "vs.analyzer/vs-expand-template"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "js-nth"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.analyzer/template-bindings-put"
+leaf fn 9 "vs.analyzer/reader-accum-new"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "vs.analyzer/accumulator-push"
+leaf fn 12 "vs.analyzer/form-slice"
+leaf fn 13 "vs.analyzer/make-list"
+leaf fn 14 "vs.analyzer/arity-shape-body"
+leaf fn 15 "vs.analyzer/vs-expand-template"
+leaf meta 0 "vs.analyzer/expand-with-shape"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01expand-with-shape"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01shape"
+leaf meta 10 "\x01argv"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "form-nth"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/expand-with-shape" ["shape" "argv"] [1 :let "pn" [2 :call "vs.analyzer/arity-shape-param-names" [3 :var "shape"]] [4 :let "nfixed" [5 :call "vs.analyzer/arity-shape-fixed-count" [6 :var "shape"]] [7 :let "rest-param" [8 :call "vs.analyzer/arity-shape-rest-param" [9 :var "shape"]] [10 :let "nargs" [11 :any "no-axiom js-length"] [12 :let "fixed-bound" [13 :loop [["i" [14 :const 0]] ["b" [15 :call "vs.analyzer/template-bindings-new"]]] [16 :if [17 :any "no-axiom <"] [18 :recur [19 :any "no-axiom +"] [20 :call "vs.analyzer/template-bindings-put" [21 :var "b"] [22 :any "no-axiom js-nth"] [23 :if [24 :any "no-axiom <"] [25 :any "no-axiom js-nth"] [26 :const nil]]]] [27 :var "b"]]] [28 :let "bindings" [29 :if [30 :any "no-axiom nil?"] [31 :var "fixed-bound"] [32 :let "rest-arr" [33 :loop [["i'1" [34 :var "nfixed"]] ["acc" [35 :call "vs.analyzer/reader-accum-new"]]] [36 :if [37 :any "no-axiom <"] [38 :recur [39 :any "no-axiom +"] [40 :call "vs.analyzer/accumulator-push" [41 :var "acc"] [42 :any "no-axiom js-nth"]]] [43 :var "acc"]]] [44 :call "vs.analyzer/template-bindings-put" [45 :var "fixed-bound"] [46 :var "rest-param"] [47 :call "vs.analyzer/make-list" [48 :call "vs.analyzer/form-slice" [49 :var "rest-arr"] [50 :const 0]]]]]] [51 :call "vs.analyzer/vs-expand-template" [52 :call "vs.analyzer/arity-shape-body" [53 :var "shape"]] [54 :var "bindings"]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

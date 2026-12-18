@@ -1,19 +1,33 @@
 vs-record 1
 name vs.core/lazy-realized?
 source src/vs/core.vs
-span sha256:515e56c48e3071382bfbe40803bab4ac8c2264162e907a961a20fd4b8dfd2c2f 531
-module fn fn.wasm sha256:c2ee957f840d07f82e6f8c6d7713cdf442f8cb74d4a256c7b4d30a2318bec6c2 1385 kind=1
+span sha256:9ee015f3727c06f7bb494bb86cf69ca07fbaf425458d156705a38b55888ab5ed 563
+module fn fn.wasm sha256:07af6489cb1de90fa0dfb154b4d5f20d9945c10cf2eea84cac751169a19d7a05 1847 kind=1
+module meta meta.wasm sha256:fb5eabf465280cc0c5cc4116d82340242cd7eeac12446dfc4eb6b869b077d8fe 659 kind=0
 leaf fn 0 "vs.core/rt-epoch-pin"
 leaf fn 1 "vs.core/rt-atom-peek"
 leaf fn 2 "vs.core/rt-lazy?"
-leaf fn 3 "values-equal"
+leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "vs.core/prog--vector?--1"
 leaf fn 5 "vs.core/rt-seqat"
-leaf fn 6 "vs.core/rt-epoch-unpin"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-ge"
+leaf fn 8 "vs.core/rt-epoch-unpin"
+leaf meta 0 "vs.core/lazy-realized?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lazy-realized?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01lz"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-unpin
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/lazy-realized?" ["lz"] [1 :let "e" [2 :any "no-axiom vs.core/rt-epoch-pin"] [3 :let "s" [4 :any "no-axiom vs.core/rt-atom-peek"] [5 :let "r" [6 :if [7 :any "no-axiom nil?"] [8 :const :true] [9 :if [10 :any "no-axiom quote-not-object?"] [11 :const :true] [12 :if [13 :any "no-axiom vs.core/rt-lazy?"] [14 :const :true] [15 :if [16 :any "no-axiom ="] [17 :any "no-axiom ="] [18 :if [19 :any "no-axiom vs.core/prog--vector?--1"] [20 :any "no-axiom ="] [21 :const :true]]]]]] [22 :let "_" [23 :any "no-axiom vs.core/lazy-unpin"] [24 :var "r"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

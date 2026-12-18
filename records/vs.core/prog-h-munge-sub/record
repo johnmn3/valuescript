@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-munge-sub
 source src/vs/core.vs
-span sha256:de45c68009fd203f4cca82e66205b5fb25cef8ebd29ccf34401dfaccc601a042 947
+span sha256:e678910f685e361b5a29de78ab6e7c57a718d448e2312049a4981e9301365c0c 1147
 module fn fn.wasm sha256:109b8673a19da3e9cd13daf961b34e49579824a15f783b7562823546c9beabf5 3047 kind=1
+module meta meta.wasm sha256:34570ccc34ae4159856c65b343e2541a5845c4abed6d12fb3c18589e8f0d3ba0 674 kind=0
 leaf fn 0 "vs.core/rt-str-byte?"
 leaf fn 1 "_"
 leaf fn 2 "_COLON_"
@@ -29,9 +30,21 @@ leaf fn 22 "_SLASH_"
 leaf fn 23 "_BSLASH_"
 leaf fn 24 "_QMARK_"
 leaf fn 25 "vs.core/rt-nil"
+leaf meta 0 "vs.core/prog-h-munge-sub"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-munge-sub"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01i"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-nil"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-munge-sub" ["s" "i"] [1 :if [2 :any "no-axiom vs.core/rt-str-byte?"] [3 :const :other] [4 :if [5 :any "no-axiom vs.core/rt-str-byte?"] [6 :const :other] [7 :if [8 :any "no-axiom vs.core/rt-str-byte?"] [9 :const :other] [10 :if [11 :any "no-axiom vs.core/rt-str-byte?"] [12 :const :other] [13 :if [14 :any "no-axiom vs.core/rt-str-byte?"] [15 :const :other] [16 :if [17 :any "no-axiom vs.core/rt-str-byte?"] [18 :const :other] [19 :if [20 :any "no-axiom vs.core/rt-str-byte?"] [21 :const :other] [22 :if [23 :any "no-axiom vs.core/rt-str-byte?"] [24 :const :other] [25 :if [26 :any "no-axiom vs.core/rt-str-byte?"] [27 :const :other] [28 :if [29 :any "no-axiom vs.core/rt-str-byte?"] [30 :const :other] [31 :if [32 :any "no-axiom vs.core/rt-str-byte?"] [33 :const :other] [34 :if [35 :any "no-axiom vs.core/rt-str-byte?"] [36 :const :other] [37 :if [38 :any "no-axiom vs.core/rt-str-byte?"] [39 :const :other] [40 :if [41 :any "no-axiom vs.core/rt-str-byte?"] [42 :const :other] [43 :if [44 :any "no-axiom vs.core/rt-str-byte?"] [45 :const :other] [46 :if [47 :any "no-axiom vs.core/rt-str-byte?"] [48 :const :other] [49 :if [50 :any "no-axiom vs.core/rt-str-byte?"] [51 :const :other] [52 :if [53 :any "no-axiom vs.core/rt-str-byte?"] [54 :const :other] [55 :if [56 :any "no-axiom vs.core/rt-str-byte?"] [57 :const :other] [58 :if [59 :any "no-axiom vs.core/rt-str-byte?"] [60 :const :other] [61 :if [62 :any "no-axiom vs.core/rt-str-byte?"] [63 :const :other] [64 :if [65 :any "no-axiom vs.core/rt-str-byte?"] [66 :const :other] [67 :if [68 :any "no-axiom vs.core/rt-str-byte?"] [69 :const :other] [70 :if [71 :any "no-axiom vs.core/rt-str-byte?"] [72 :const :other] [73 :any "no-axiom vs.core/rt-nil"]]]]]]]]]]]]]]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

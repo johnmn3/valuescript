@@ -1,0 +1,25 @@
+vs-record 1
+name vs.macros/f1-beta?
+source src/vs/macros.vs
+span sha256:77f05423675f5b76ee269ddb00f62dc569a50d46f803d8b1671cd42f0d63ff68 57
+module fn fn.wasm sha256:e610aeb61f4a3e05aef39d59c9ee0703eab411083b61b8b01c338c7169f72f0a 503 kind=1
+module meta meta.wasm sha256:f7667317a082aa3da72af1115344e98b4f35a12ef84c793aafb84a5d37f2d89d 666 kind=0
+leaf fn 0 "vs.macros/-f1-beta"
+leaf meta 0 "vs.macros/f1-beta?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f1-beta?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01g"
+leaf meta 10 "\x01arity"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[[:any [:interop "undefined"]] t0] :boolean]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -3,13 +3,25 @@ name vs.jit-wasm/w5-body-has-cursor
 source src/vs/jit_wasm.vs
 span sha256:d3ad591939008ba9791879a0e1a44d66ba5304a910d3c26988f6edc216ee78ca 60
 module fn fn.wasm sha256:85ad44c58867418bfe42417c0775a2b2725bd0efa782210196f103a4d90dd2df 397 kind=1
+module meta meta.wasm sha256:402deafda687fe48c1710a0c96cca9ba8b28a26b5313abdb026531295f682e37 674 kind=0
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-cursor-scan"
+leaf meta 0 "vs.jit-wasm/w5-body-has-cursor"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-body-has-cursor"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-body
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-body-has-cursor" ["f"] [1 :call "vs.jit-wasm/w5-cursor-scan" [2 :call "vs.jit-wasm/ir-body" [3 :var "f"]]]]
-cost none :callee 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

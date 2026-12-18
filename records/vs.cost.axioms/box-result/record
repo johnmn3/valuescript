@@ -3,10 +3,20 @@ name vs.cost.axioms/box-result
 source src/vs/cost/axioms.vs
 span sha256:da47d9117586bf8840a55cfd4fec2e6a90cce9859d69093182a5c499f6225399 359
 module value value.wasm sha256:a5c0567a04d122387d726e7e02dcd17637fe3eff33dabf68b5afff45815b5c6e 648 kind=2
+module meta meta.wasm sha256:b803c8613d6f9e42aa9c60170dc66c8882e28c5d0bda44b1b9a52035f86e4bed 623 kind=0
 leaf value 0 "the answer through src/vs/kernel/wasm/program_runtime.vs:3109 mk_lng (an INT32 box, :21876 cbox_i32; to 2^53 the LONG cache, :3466 lng_box; past it :3100 mk_lngm) or :3093 mk_dbl, one block either way; Long or Double operands, as every number row (a BigInt, Ratio or BigDecimal operand allocates by its size: outside this table)"
+leaf meta 0 "vs.cost.axioms/box-result"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.axioms"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01box-result"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 :string
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.axioms/box-result" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

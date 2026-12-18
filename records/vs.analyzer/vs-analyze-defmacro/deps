@@ -1,5 +1,7 @@
+clojure.core/merge
 deref
 form-nth
+list
 reset!
 vs.analyzer/accumulator-2
 vs.analyzer/accumulator-3
@@ -14,5 +16,9 @@ vs.analyzer/reader-symbol
 vs.analyzer/ses-saw-defmacro
 vs.analyzer/user-def-meta?
 vs.analyzer/vs-analyze
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.reader-host/sym

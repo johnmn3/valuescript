@@ -2,20 +2,32 @@ vs-record 1
 name vs.jit.runtime-abi/uni-frame-bytes?
 source src/vs/jit/runtime_abi.vs
 span sha256:15cafb29c075822ba2535af92318b20091452ffbcc3be6d1baf1ef0ccb304c25 53
-module fn fn.wasm sha256:c37ae007009632681bda883136a0c296bb33b4a8fb249d72d72b07ca64e3503c 813 kind=1
+module fn fn.wasm sha256:25f049b374378fe122e82e9a47ab2b7de9657da08f6f6caf010b253227044d14 1533 kind=1
+module meta meta.wasm sha256:197a53d62bde2e83e3aace97789a93b2bf3a1dff3defb9e3af944b9dfcfdd8c3 668 kind=0
 leaf fn 0 "vs.jit.runtime-abi/uni-frame-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "values-equal"
-leaf fn 4 "VS_UNI_FRAME"
-leaf fn 5 "System/getenv"
-leaf fn 6 "bytes"
-leaf fn 7 "why"
-leaf fn 8 "reset!"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "VS_UNI_FRAME"
+leaf fn 6 "System/getenv"
+leaf fn 7 "bytes"
+leaf fn 8 "why"
+leaf fn 9 "reset!"
+leaf meta 0 "vs.jit.runtime-abi/uni-frame-bytes?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.runtime-abi"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01uni-frame-bytes?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.jit.runtime-abi/uni-frame-env-mode
 type 1 [:fn [[] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.runtime-abi/uni-frame-bytes?" [] [1 :any "no-axiom ="]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

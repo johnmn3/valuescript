@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog--vec--1
 source src/vs/core.vs
-span sha256:6edc31ebbf9054c9cf4b17acf5b48113999068164f632d6e882cd78acec1249f 829
-module fn fn.wasm sha256:870436a355b4ccefc76567d50670ca240f46b0f8220af3887f9dd7d05b19ba3d 1750 kind=1
+span sha256:c56843ab3384a8cd453cf01016bc7a154cad783a86e127fa67af31051343908d 981
+module fn fn.wasm sha256:a03457f97c9b94a98b357d0e45d3dde90a1642cbaf8f5cc7c802991848eb842d 2811 kind=1
+module meta meta.wasm sha256:4268ba89b207065ff3c6bab325c141c0705ac837a2d4e53b37894b501569aef5 654 kind=0
 leaf fn 0 "vs.core/prog-h-jview"
 leaf fn 1 "vs.core/line-view?"
 leaf fn 2 "vs.core/line-view-vec"
@@ -19,13 +20,26 @@ leaf fn 12 "vs.core/prog-h-lzitems"
 leaf fn 13 "vs.core/rt-items"
 leaf fn 14 "vs.core/rt-lix"
 leaf fn 15 "vs.core/rt-seqkind"
-leaf fn 16 "values-equal"
-leaf fn 17 "vs.core/rt-accvec"
-leaf fn 18 "vs.core/rt-seqn"
-leaf fn 19 "vs.core/rt-vconj-lin"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "vs.core/num-equals"
+leaf fn 18 "vs.core/rt-accvec"
+leaf fn 19 "vs.core/rt-seqn"
+leaf fn 20 "vs.core/rt-vconj-lin"
+leaf fn 21 "vs.core/num-lt"
+leaf meta 0 "vs.core/prog--vec--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--vec--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-seq-from"]]] [:any [:no-summary "vs.core/rt-hof-at"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--vec--1" ["c"] [1 :let "c'1" [2 :any "no-axiom vs.core/prog-h-jview"] [3 :if [4 :any "no-axiom vs.core/line-view?"] [5 :any "no-axiom vs.core/line-view-vec"] [6 :if [7 :any "no-axiom vs.core/rt-nil?"] [8 :any "no-axiom vs.core/rt-vec0"] [9 :if [10 :any "no-axiom vs.core/rt-vec?"] [11 :if [12 :any "no-axiom vs.core/rt-map-entry?"] [13 :any "no-axiom vs.core/rt-vconj"] [14 :any "no-axiom vs.core/rt-root-with-meta"]] [15 :let "it" [16 :any "no-axiom vs.core/rt-lix"] [17 :let "k" [18 :any "no-axiom vs.core/rt-seqkind"] [19 :if [20 :any "no-axiom ="] [21 :any "no-axiom vs.core/rt-accvec"] [22 :let "n" [23 :if [24 :any "no-axiom ="] [25 :const 0] [26 :any "no-axiom vs.core/rt-seqn"]] [27 :loop [["i" [28 :const 0]] ["v" [29 :any "no-axiom vs.core/rt-vec0"]]] [30 :if [31 :any "no-axiom <"] [32 :recur [33 :any "no-axiom +"] [34 :any "no-axiom vs.core/rt-vconj-lin"]] [35 :var "v"]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

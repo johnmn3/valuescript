@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog--inst-ms*--1
 source src/vs/core.vs
-span sha256:979e39897e820cd777ef02e8b509085750d94230a82abd0a4b56629993f3c93d 610
-module fn fn.wasm sha256:8ec7aad60eea76d401f0f888c727453083012ef14c1a026dae2c3d43e0e95d03 2726 kind=1
+span sha256:3a84d7f234d871960d14a4fb6026e3f0a20c6365c20876b470939118d1f0f99b 674
+module fn fn.wasm sha256:9c5c9a52fbfbe72bc0ab6f389da98081640b850e3d6e81925987fce5b013e46c 2769 kind=1
+module meta meta.wasm sha256:a333b941617879e92a70547489cf8c94b80d2b1da28b25acf2498469dbc97687 664 kind=0
 leaf fn 0 "Inst"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -17,31 +18,45 @@ leaf fn 10 "vs.core/rt-map?"
 leaf fn 11 "vs.core/rt-sorted?"
 leaf fn 12 "\x02:vs-type"
 leaf fn 13 "java.util.Date"
-leaf fn 14 "values-equal"
+leaf fn 14 "vs.core/num-equals"
 leaf fn 15 "\x02:millis"
 leaf fn 16 "default"
 leaf fn 17 "java.lang.IllegalArgumentException"
 leaf fn 18 "No implementation of method: :inst-ms* of protocol: #'clojure.core/Inst found for class: "
 leaf fn 19 "vs.core/prog-h-misc-last-slash"
-leaf fn 20 "vs.core/rt-strlen-gt?"
-leaf fn 21 "vs.core/rt-str-byte?"
-leaf fn 22 "vs.core/rt-char?"
-leaf fn 23 "java.lang.Character"
-leaf fn 24 "vs.core/prog-h-class-name"
-leaf fn 25 "vs.core/rt-ssub"
-leaf fn 26 "."
-leaf fn 27 "vs.core/rt-scat"
-leaf fn 28 "vs.core/rt-ssub-r"
-leaf fn 29 "vs.core/prog-h-throwable"
-leaf fn 30 "throw-error"
-leaf fn 31 "vs.core/rt-call1"
+leaf fn 20 "vs.core/num-lt"
+leaf fn 21 "vs.core/rt-lng-bits"
+leaf fn 22 "vs.core/rt-strlen-gt?"
+leaf fn 23 "vs.core/rt-str-byte?"
+leaf fn 24 "vs.core/rt-char?"
+leaf fn 25 "java.lang.Character"
+leaf fn 26 "vs.core/prog-h-class-name"
+leaf fn 27 "vs.core/rt-ssub"
+leaf fn 28 "."
+leaf fn 29 "vs.core/rt-scat"
+leaf fn 30 "vs.core/num-add"
+leaf fn 31 "vs.core/rt-ssub-r"
+leaf fn 32 "vs.core/prog-h-throwable"
+leaf fn 33 "throw-error"
+leaf fn 34 "vs.core/rt-call1"
+leaf meta 0 "vs.core/prog--inst-ms*--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--inst-ms*--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/inst-protocol
 inline vs.core/prog-h-inst-class
 inline vs.core/prog-h-inst-impl
 inline vs.core/prog-h-inst?
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--inst-ms*--1" ["x"] [1 :let "p" [2 :any "no-axiom vs.core/inst-protocol"] [3 :let "k" [4 :any "no-axiom vs.core/prog-h-proto-key"] [5 :let "f" [6 :any "no-axiom vs.core/prog-h-inst-impl"] [7 :if [8 :any "no-axiom vs.core/rt-nil?"] [9 :if [10 :any "no-axiom vs.core/prog-h-inst?"] [11 :any "no-axiom vs.core/-c2-get3"] [12 :let "d" [13 :if [14 :any "no-axiom vs.core/rt-nil?"] [15 :any "no-axiom vs.core/rt-nil"] [16 :any "no-axiom vs.core/prog-h-inst-impl"]] [17 :if [18 :any "no-axiom vs.core/rt-nil?"] [19 :any "op throw"] [20 :any "no-axiom vs.core/rt-call1"]]]] [21 :any "no-axiom vs.core/rt-call1"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,14 +2,32 @@ vs-record 1
 name vs.compiler-utils/form-some
 source src/vs/compiler_utils.vs
 span sha256:a1efc05b4402d8933cc5133b8050af1f3a3a5ce24db57e3ba2fc0dce4d10bed9 238
-module fn fn.wasm sha256:c6fd9399bcd65357fbd94cf5e2968f732e4b44d835294731142bd3251ca13312 670 kind=1
+module fn fn.wasm sha256:96284047d0d7288f0eca3bcc002205d2259bddb4eee94e363159df6246db8366 1237 kind=1
+module meta meta.wasm sha256:0b0617d7f542fef99e4c6eb6a86342df922ae0567f28cbfe945ece7bc5bc712f 822 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
-leaf fn 1 "vs.form-runtime/formNth"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.form-runtime/formNth"
+leaf fn 3 "vs.core/num-lt"
+leaf meta 0 "vs.compiler-utils/form-some"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.compiler-utils"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01form-some"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the first truthy (pred x) over the elements of xs in order, else nil \xe2\x80\x94 `(some pred xs)`"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01pred"
+leaf meta 12 "\x01xs"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.compiler-utils/form-count
 inline vs.compiler-utils/form-nth
 type 1 [:all [t0 t1 t2] [[:Join t0 :nil t2]] [:fn [[[:fn [[[:any [:no-summary "vs.form-runtime/formNth"]]] [:or :nil t0]]] t1] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.compiler-utils/form-some" ["pred" "xs"] [1 :let "n" [2 :call "vs.compiler-utils/form-count" [3 :var "xs"]] [4 :loop [["i" [5 :const 0]]] [6 :if [7 :any "no-axiom <"] [8 :let "r" [9 :any "lcall"] [10 :if [11 :var "r"] [12 :var "r"] [13 :recur [14 :any "no-axiom inc"]]]] [15 :const nil]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

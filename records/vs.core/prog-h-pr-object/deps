@@ -1,6 +1,9 @@
+clojure.core/merge
+list
 not
 vs.core/-c2-get3
 vs.core/prog-h-catch?
+vs.core/prog-h-def-meta!
 vs.core/prog-h-inst-text
 vs.core/prog-h-inst?
 vs.core/prog-h-rec-fields
@@ -8,10 +11,13 @@ vs.core/prog-h-rec-text
 vs.core/prog-h-throwable-text
 vs.core/prog-h-uuid?
 vs.core/rt-call1
+vs.core/rt-kvmap-own
 vs.core/rt-nil
 vs.core/rt-nil?
+vs.core/rt-ns-of
 vs.core/rt-scat
 vs.core/rt-sorted?
 vs.core/rt-var-find
+vs.core/rt-var-of-fn
 vs.core/vs-pr-str
 vs.macros/defn-core

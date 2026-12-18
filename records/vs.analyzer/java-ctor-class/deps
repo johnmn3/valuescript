@@ -1,5 +1,5 @@
--
->
+clojure.core/merge
+list
 nil?
 not
 reader-symbol-name
@@ -7,8 +7,14 @@ reader-symbol-ns
 string-ends-with?
 string-length
 string-starts-with?
-subs
 vs.analyzer-scope/class-name-for
 vs.analyzer/java-lowering?
+vs.core/byte-subs
+vs.core/num-gt
+vs.core/num-sub
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core

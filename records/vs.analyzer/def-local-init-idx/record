@@ -2,13 +2,25 @@ vs-record 1
 name vs.analyzer/def-local-init-idx
 source src/vs/analyzer.vs
 span sha256:b5d0ad291a8379060bc0113c73cd46ca69a6284a3b4cc753bed4a86f6e0d0266 160
-module fn fn.wasm sha256:4d940f0084fea4d866191036d1c0f3de8655e7989aca26727428f2dba0c1d01a 862 kind=1
+module fn fn.wasm sha256:bd3f208e8d42a4741628bb76fdf8312b84faad51acdd655e149fd2a1d8b3133a 884 kind=1
+module meta meta.wasm sha256:812e29f24c4c6c544dfb8b8be7bbe0ff5eae919a80147a56d4632a77f929aa98 677 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
+leaf meta 0 "vs.analyzer/def-local-init-idx"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01def-local-init-idx"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:or :long :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/def-local-init-idx" ["form"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :if [4 :any "no-axiom ="] [5 :const 2] [6 :if [7 :let "and__0" [8 :any "no-axiom ="] [9 :if [10 :var "and__0"] [11 :any "no-axiom js-string?"] [12 :var "and__0"]]] [13 :const 3] [14 :const nil]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -3,10 +3,24 @@ name vs.macros/-agg-sym-meta
 source src/vs/macros.vs
 span sha256:8c79f3cf49e3edd892a6332896c7ca589d0adb93cafd4db61f00a0e02c7e21fe 57
 module fn fn.wasm sha256:93eb7735c8914863ea5e0d9122cb913d31a8fa0dc82832585cba71e69d5004a5 358 kind=1
+module meta meta.wasm sha256:3872a701ac96984776ae075d67463b78fef19a835c7cf7fd38ea8ed423465bbc 719 kind=0
 leaf fn 0 "vs.core/rt-reader-meta-form"
+leaf meta 0 "vs.macros/-agg-sym-meta"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-agg-sym-meta"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-reader-meta-form"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-agg-sym-meta" ["s"] [1 :any "no-axiom vs.core/rt-reader-meta-form"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,24 +1,42 @@
 vs-record 1
 name vs.core/prog-h-hof-xfcat
 source src/vs/core.vs
-span sha256:5ed3d3fef75979271c2655cf7de2f73409b8e76aca9411a12544040f056af035 315
-module fn fn.wasm sha256:bd13e7d5148bca6e02fd13f58cd11a69e933a1a75032b6f59aa39ec3ebbab14c 2500 kind=1
-leaf fn 0 "vs.core/rt-seqat"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.core/prog-h-xv-cat-range"
-leaf fn 3 "vs.core/rt-seqkind"
-leaf fn 4 "vs.core/num-long"
-leaf fn 5 "vs.core/num-equals"
-leaf fn 6 "vs.core/prog--seq"
-leaf fn 7 "vs.core/prog-h-xv-cat-seq"
-leaf fn 8 "vs.core/rt-items"
-leaf fn 9 "vs.core/rt-lix"
-leaf fn 10 "vs.core/prog-h-xv-cat-ix"
+span sha256:85c89234c24858bd02a4a76d20230766902f3ca06d0f7600b6fadb23d1433916 339
+module fn fn.wasm sha256:04487006797a256e29159a3b6280594b1957d549d35912bb5b6828c6c02f8693 1832 kind=1
+module meta meta.wasm sha256:f0ab78a5377bf0f1c058d9c6bda163808c67ba96a213c4e093a8c1ed873282b3 700 kind=0
+leaf fn 0 "vs.core/num-sub"
+leaf fn 1 "vs.core/num-mul"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "vs.core/rt-seqat"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.core/num-gt"
+leaf fn 6 "vs.core/prog-h-xv-cat-range"
+leaf fn 7 "vs.core/rt-seqkind"
+leaf fn 8 "vs.core/num-long"
+leaf fn 9 "vs.core/prog--seq"
+leaf fn 10 "vs.core/prog-h-xv-cat-seq"
+leaf fn 11 "vs.core/rt-items"
+leaf fn 12 "vs.core/rt-lix"
+leaf fn 13 "vs.core/prog-h-xv-cat-ix"
+leaf meta 0 "vs.core/prog-h-hof-xfcat"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-hof-xfcat"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01r"
+leaf meta 10 "\x01i"
+leaf meta 11 "\x01acc"
+leaf meta 12 "\x01y"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-gen-kind
 inline vs.core/prog-h-lzchunked?
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] :long [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-nil"]]] [:any [:no-summary "vs.core/rt-hof-at"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-hof-xfcat" ["r" "i" "acc" "y"] [1 :let "pc" [2 :any "no-axiom vs.core/rt-seqat"] [3 :if [4 :any "no-axiom ="] [5 :any "no-axiom vs.core/prog-h-xv-cat-range"] [6 :if [7 :any "no-axiom not"] [8 :any "no-axiom vs.core/prog-h-xv-cat-seq"] [9 :any "no-axiom vs.core/prog-h-xv-cat-ix"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,8 +1,14 @@
+clojure.core/merge
+list
 vs.core/prog--swap!--2
+vs.core/prog-h-def-meta!
 vs.core/rt-atom-new
+vs.core/rt-kvmap-own
 vs.core/rt-map0
 vs.core/rt-nil?
+vs.core/rt-ns-of
 vs.core/rt-passoc
 vs.core/rt-var-find
+vs.core/rt-var-of-fn
 vs.core/rt-var-set!
 vs.macros/defn-core

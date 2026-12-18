@@ -1,28 +1,45 @@
 vs-record 1
 name vs.analyzer/tc-rw
 source src/vs/analyzer.vs
-span sha256:d668d98ed06fe275488ea493e9147b924cf0c8b9d695645071e132e8a57504e6 662
-module fn fn.wasm sha256:121a0d24802ec0adcdcf977b88a1facc2d9fd1e02caf4ad4930b9f8d314fd4ef 2565 kind=1
+span sha256:df19249d9ec7626906f0ae91163f243d6a8423d957937bbe408a9db2007fc7c2 698
+module fn fn.wasm sha256:b86f2424f8aa9522a739f8414ec6fdfacd8e32de911f5b0fcff2c8bc08e2d5a3 3018 kind=1
+module meta meta.wasm sha256:8f500a2568594871e662c4e9254d7d0cdf377eaeb1dedb4e3a358711285ac5e1 691 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "form-count"
-leaf fn 3 "js-nth"
-leaf fn 4 "vs.analyzer/tc-rw"
-leaf fn 5 "vs.analyzer/reader-accum-push"
-leaf fn 6 "vs.analyzer/make-vector"
-leaf fn 7 "values-equal"
-leaf fn 8 "vs.analyzer/tc-len?"
-leaf fn 9 "vs.analyzer/tc-stop-head?"
-leaf fn 10 "vs.analyzer/tc-cmp"
-leaf fn 11 "vs.analyzer/tc-code"
-leaf fn 12 "vs.analyzer/make-list"
-leaf fn 13 "vs.analyzer/tc-read"
-leaf fn 14 "vs.core/rt-drop-own"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "js-nth"
+leaf fn 6 "vs.analyzer/tc-rw"
+leaf fn 7 "vs.analyzer/reader-accum-push"
+leaf fn 8 "vs.analyzer/make-vector"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "vs.analyzer/tc-len?"
+leaf fn 11 "vs.analyzer/tc-stop-head?"
+leaf fn 12 "vs.analyzer/tc-cmp"
+leaf fn 13 "vs.analyzer/tc-code"
+leaf fn 14 "vs.analyzer/make-list"
+leaf fn 15 "vs.analyzer/tc-read"
+leaf fn 16 "vs.core/rt-drop-own"
+leaf meta 0 "vs.analyzer/tc-rw"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01tc-rw"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01cx"
+leaf meta 11 "\x01locals"
+leaf meta 12 "\x01ns"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/tc-rw-onto
 inline vs.analyzer/zh-l
 type 1 [:all [t0 t1 t2 t3] [[:Seqable t1 :string]] [:fn [[[:or :nil t0] t1 t2 [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/tc-rw" ["x" "cx" "locals" "ns"] [1 :let "s" [2 :any "dom nth"] [3 :if [4 :any "no-axiom reader-symbol?"] [5 :var "x"] [6 :if [7 :any "no-axiom form-vector?"] [8 :call "vs.analyzer/make-vector" [9 :call "vs.analyzer/tc-rw-onto" [10 :call "vs.analyzer/reader-accum-new"] [11 :var "x"] [12 :const 0] [13 :var "cx"] [14 :var "locals"] [15 :var "ns"]]] [16 :if [17 :any "no-axiom not"] [18 :var "x"] [19 :if [20 :any "no-axiom ="] [21 :var "x"] [22 :if [23 :call "vs.analyzer/tc-len?" [24 :var "x"] [25 :var "s"] [26 :var "locals"] [27 :var "ns"]] [28 :any "dom nth"] [29 :if [30 :call "vs.analyzer/tc-stop-head?" [31 :var "x"] [32 :var "ns"]] [33 :var "x"] [34 :let "m" [35 :call "vs.analyzer/tc-cmp" [36 :var "x"] [37 :var "s"] [38 :var "locals"] [39 :var "ns"]] [40 :let "lu__retf1025761261_0" [41 :if [42 :any "no-axiom nil?"] [43 :let "c" [44 :call "vs.analyzer/tc-code" [45 :var "x"] [46 :var "s"] [47 :var "locals"] [48 :var "ns"]] [49 :if [50 :any "no-axiom nil?"] [51 :call "vs.analyzer/zh-l" [52 :call "vs.analyzer/tc-rw-onto" [53 :call "vs.analyzer/reader-accum-new"] [54 :var "x"] [55 :const 0] [56 :var "cx"] [57 :var "locals"] [58 :var "ns"]]] [59 :call "vs.analyzer/tc-read" [60 :call "vs.analyzer/tc-rw" [61 :any "dom nth"] [62 :var "cx"] [63 :var "locals"] [64 :var "ns"]] [65 :var "cx"] [66 :any "no-axiom form-nth"] [67 :const nil]]]] [68 :call "vs.analyzer/tc-read" [69 :call "vs.analyzer/tc-rw" [70 :any "dom nth"] [71 :var "cx"] [72 :var "locals"] [73 :var "ns"]] [74 :var "cx"] [75 :const nil] [76 :any "dom nth"]]] [77 :let "_" [78 :any "no-axiom vs.core/rt-drop-own"] [79 :var "lu__retf1025761261_0"]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

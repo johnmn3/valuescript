@@ -1,20 +1,36 @@
 vs-record 1
 name vs.core/flat-map->map
 source src/vs/core.vs
-span sha256:14622fc623912b894af0ed3f77a3f035ff2051ccab00884cad5323ec52020f82 331
-module fn fn.wasm sha256:71efcbdec297843e38a9bbe8fd56616214445ad515c976e6afd8d33fa880606c 1628 kind=1
+span sha256:7f0c304c20bf8e8b24481555a2fd1591cc0b3a4c25c4824aa6346b9e04d8c4a5 371
+module fn fn.wasm sha256:5fc986e2e6fdef6e188e26bffeb77a66029dbbbb55a9454f62323382d8b38941 2818 kind=1
+module meta meta.wasm sha256:bb0b5eb7b1b6e1544ff4a06ffa05597bd823c7560221028e0fad96f9882beaa8 657 kind=0
 leaf fn 0 "vs.core/flat-map-geom"
 leaf fn 1 "vs.core/rt-seqat"
-leaf fn 2 "mmap/i32"
-leaf fn 3 "vs.core/rt-struct-get"
-leaf fn 4 "vs.core/rt-ssub"
-leaf fn 5 "vs.core/rt-vconj"
-leaf fn 6 "vs.core/flat-map-row-g"
-leaf fn 7 "vs.core/rt-hash-zipmap"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "mmap/i32"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "vs.core/rt-struct-get"
+leaf fn 7 "vs.core/rt-ssub"
+leaf fn 8 "vs.core/rt-vconj"
+leaf fn 9 "vs.core/flat-map-row-g"
+leaf fn 10 "vs.core/rt-hash-zipmap"
+leaf fn 11 "vs.core/num-lt"
+leaf meta 0 "vs.core/flat-map->map"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01flat-map->map"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01fm"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/flat-map-key
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-hash-zipmap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/flat-map->map" ["fm"] [1 :let "g" [2 :any "no-axiom vs.core/flat-map-geom"] [3 :let "n" [4 :any "no-axiom vs.core/rt-seqat"] [5 :let "ob" [6 :any "no-axiom vs.core/rt-seqat"] [7 :loop [["j" [8 :const 0]] ["ks" [9 :op "vector" []]] ["vs" [10 :op "vector" []]]] [11 :if [12 :any "no-axiom <"] [13 :let "i" [14 :call "mmap/i32" [15 :any "no-axiom +"]] [16 :recur [17 :any "no-axiom +"] [18 :any "no-axiom vs.core/rt-vconj"] [19 :any "no-axiom vs.core/rt-vconj"]]] [20 :any "no-axiom vs.core/rt-hash-zipmap"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

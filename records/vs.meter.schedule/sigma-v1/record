@@ -3,6 +3,7 @@ name vs.meter.schedule/sigma-v1
 source src/vs/meter/schedule.vs
 span sha256:1db1a2714731fc951c004f6e7785cca841f57f71fcdafad4d47005caa64d4c26 195
 module value value.wasm sha256:bec6651614b71ec3a30e65dff5445c0c3e84d6a4a0782b9eead52db596c95868 823 kind=2
+module meta meta.wasm sha256:0816334852fe82d3dee952fcea40919d1cc2df7f7e5f413ffc5fc3b359c1cf78 616 kind=0
 leaf value 0 "\x02:schedule"
 leaf value 1 "vs.meter.schedule"
 leaf value 2 "\x02:version"
@@ -21,9 +22,19 @@ leaf value 14 "vs.meter.schedule/VS_METER_EXHAUSTED"
 leaf value 15 "\x02:stack-exhausted"
 leaf value 16 "vs.meter.schedule/VS_METER_STACK_EXHAUSTED"
 leaf value 17 "vs.core/rt-kvmap-own"
+leaf meta 0 "vs.meter.schedule/sigma-v1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.meter.schedule"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sigma-v1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "\xcf\x83 v1"
+leaf meta 10 "zipmap"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:any [:no-summary "vs.core/rt-kvmap-own"]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.meter.schedule/sigma-v1" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

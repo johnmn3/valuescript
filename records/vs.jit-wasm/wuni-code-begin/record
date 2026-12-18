@@ -3,15 +3,28 @@ name vs.jit-wasm/wuni-code-begin
 source src/vs/jit_wasm.vs
 span sha256:19d67a4e0d9355596e56327dabfc4ca833a01ea68812f84950bac03cf36a7433 690
 module fn fn.wasm sha256:f92d449fe57da5ea6a007dd4836691e404452da29d1503d548f478fe165cab8f 655 kind=1
+module meta meta.wasm sha256:215dd2d478f5cbe0b6020c327ed4ba8e828f59ab1d58dba1e8ed0f11575c4e8f 691 kind=0
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-length"
 leaf fn 2 "vs.jit-wasm/w5-emit-local-decls"
 leaf fn 3 "vs.core/rt-vec-lit"
+leaf meta 0 "vs.jit-wasm/wuni-code-begin"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wuni-code-begin"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01local-bytes"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/wasm-buffer-length
 inline vs.jit-wasm/wuni-reserve5
-type 1 [:all [t0 t1 t2] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t2]] [:fn [[t0 [:or :nil t1]] [:tuple [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-length"]] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-length"]] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-length"]] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-length"]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/wuni-code-begin" ["mb" "local-bytes"] [1 :let "_" [2 :call "vs.jit.wasm-builder/wasm-buffer-byte" [3 :var "mb"] [4 :const 10]] [5 :let "sec-size-pos" [6 :call "vs.jit-wasm/wasm-buffer-length" [7 :var "mb"]] [8 :let "_'1" [9 :call "vs.jit-wasm/wuni-reserve5" [10 :var "mb"]] [11 :let "content-start" [12 :call "vs.jit-wasm/wasm-buffer-length" [13 :var "mb"]] [14 :let "_'2" [15 :call "vs.jit.wasm-builder/wasm-buffer-byte" [16 :var "mb"] [17 :const 1]] [18 :let "body-size-pos" [19 :call "vs.jit-wasm/wasm-buffer-length" [20 :var "mb"]] [21 :let "_'3" [22 :call "vs.jit-wasm/wuni-reserve5" [23 :var "mb"]] [24 :let "body-start" [25 :call "vs.jit-wasm/wasm-buffer-length" [26 :var "mb"]] [27 :let "_'4" [28 :call "vs.jit-wasm/w5-emit-local-decls" [29 :var "mb"] [30 :var "local-bytes"]] [31 :op "vector" ["any" "any" "any" "any"] [32 :var "sec-size-pos"] [33 :var "content-start"] [34 :var "body-size-pos"] [35 :var "body-start"]]]]]]]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t2]] [:fn [[t0 [:or :nil t1]] [:tuple [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]] [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]] [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]] [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]]]]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

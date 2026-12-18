@@ -1,0 +1,41 @@
+vs-record 1
+name vs.analyzer/pl-stage-rows
+source src/vs/analyzer.vs
+span sha256:abc115ca7f88f9335dded9642314baa5ae56cf166f23c637b573678a5b305363 300
+module fn fn.wasm sha256:369cea0eaeffb9ea2b5f58399ae7f8343d327b4dd218ac1aa6bc54bb0c6d6059 1881 kind=1
+module meta meta.wasm sha256:ad36c16123f863df23c80f5431cca182720923c28bc429133109e1b5ff31ffeb 711 kind=0
+leaf fn 0 "form-count"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "take"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "take-nth"
+leaf fn 7 "map-indexed"
+leaf fn 8 "keep-indexed"
+leaf fn 9 "vs.analyzer/pl-call-row"
+leaf fn 10 "conj"
+leaf fn 11 "vs.core/rt-supersede"
+leaf meta 0 "vs.analyzer/pl-stage-rows"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pl-stage-rows"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01kinds"
+leaf meta 10 "\x01gs"
+leaf meta 11 "\x01locals"
+leaf meta 12 "\x01ns"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline vs.analyzer/pl-kind-name
+inline vs.analyzer/pl-row-asked?
+inline vs.analyzer/pl-stage-arity
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] [:vec :long]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,13 +2,26 @@ vs-record 1
 name vs.jit-wasm/w5-static?
 source src/vs/jit_wasm.vs
 span sha256:a970dbb9f1504b5e884f3e608ac180312589bc22e492293bc92fc2c3fffe91cd 62
-module fn fn.wasm sha256:97e4abce362f7941915862d1a2ce220878c3f31c919a1fca0feda3b712b4a830 384 kind=1
+module fn fn.wasm sha256:1e45f501abb1c1d3129fe98a1f6129f10d20f12b419190ccc8930058ae9a9d60 786 kind=1
+module meta meta.wasm sha256:cd359582c3092966397d90c5daab36e04595bcf9007270aa8ea1b5cac9957939 660 kind=0
 leaf fn 0 "vs.jit-wasm/w5-env-get"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf meta 0 "vs.jit-wasm/w5-static?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-static?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01env"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-static-key
 type 1 [:all [t0 t1] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-static?" ["env"] [1 :any "no-axiom ="]]
-cost none :any 1
-layout none
+layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

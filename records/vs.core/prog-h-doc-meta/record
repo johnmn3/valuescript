@@ -1,38 +1,52 @@
 vs-record 1
 name vs.core/prog-h-doc-meta
 source src/vs/core.vs
-span sha256:429c76deb9c8caaf1312e3bd2909cef5badb6944176d968132b722e71e128d35 647
-module fn fn.wasm sha256:407c9795f8e195ee284da1c3dec7c6ba077c8e7b271b144937d2084831f5eb1c 2302 kind=1
+span sha256:e49af1bdf299b2a76926a232cfce32a7bc139ec69c49cccbbb5228022be76509 751
+module fn fn.wasm sha256:efb9ae3933debddad871e6a6315cb9170dc0eb0ef1c89c7be4d66f16d41331b1 2863 kind=1
+module meta meta.wasm sha256:64461cd5105b9468f134de7cc6a233bd26ba31b93b22cbecceb97768d470b7d8 673 kind=0
 leaf fn 0 "vs.core/prog-h-doc-find"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-seqat"
 leaf fn 3 ""
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "\x02:arglists"
 leaf fn 6 "vs.reader/read-string-all"
 leaf fn 7 "vs.core/rt-fc"
-leaf fn 8 "vs.core/rt-nil"
-leaf fn 9 "vs.core/rt-fnth"
-leaf fn 10 "vs.core/prog-h-misc-form-val0"
-leaf fn 11 "vs.core/rt-raw?"
-leaf fn 12 "vs.core/rt-reader-meta-form"
-leaf fn 13 "vs.core/prog--with-meta--2"
-leaf fn 14 "vs.core/rt-passoc"
-leaf fn 15 "\x02:doc"
-leaf fn 16 "m"
-leaf fn 17 "S"
-leaf fn 18 "\x02:macro"
-leaf fn 19 "d"
-leaf fn 20 "\x02:dynamic"
-leaf fn 21 "\x02:special-form"
-leaf fn 22 "\x02:forms"
-leaf fn 23 "["
-leaf fn 24 "vs.core/rt-scat"
-leaf fn 25 "]"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/rt-nil"
+leaf fn 10 "vs.core/rt-fnth"
+leaf fn 11 "vs.core/prog-h-misc-form-val0"
+leaf fn 12 "vs.core/rt-raw?"
+leaf fn 13 "vs.core/rt-reader-meta-form"
+leaf fn 14 "vs.core/prog--with-meta--2"
+leaf fn 15 "vs.core/rt-passoc"
+leaf fn 16 "\x02:doc"
+leaf fn 17 "m"
+leaf fn 18 "S"
+leaf fn 19 "\x02:macro"
+leaf fn 20 "d"
+leaf fn 21 "\x02:dynamic"
+leaf fn 22 "\x02:special-form"
+leaf fn 23 "\x02:forms"
+leaf fn 24 "["
+leaf fn 25 "vs.core/rt-scat"
+leaf fn 26 "]"
+leaf meta 0 "vs.core/prog-h-doc-meta"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-doc-meta"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01qn"
+leaf meta 10 "\x01m"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-misc-read1
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-scat"]] [:any [:no-summary "vs.core/rt-passoc"]]] [:any [:no-summary "vs.core/rt-passoc"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-doc-meta" ["qn" "m"] [1 :let "r" [2 :any "no-axiom vs.core/prog-h-doc-find"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :var "m"] [6 :let "kind" [7 :any "no-axiom vs.core/rt-seqat"] [8 :let "al" [9 :any "no-axiom vs.core/rt-seqat"] [10 :let "doc" [11 :any "no-axiom vs.core/rt-seqat"] [12 :let "m1" [13 :if [14 :any "no-axiom ="] [15 :var "m"] [16 :any "no-axiom vs.core/rt-passoc"]] [17 :let "m2" [18 :if [19 :any "no-axiom ="] [20 :var "m1"] [21 :any "no-axiom vs.core/rt-passoc"]] [22 :let "m3" [23 :if [24 :if [25 :any "no-axiom ="] [26 :const :true] [27 :any "no-axiom ="]] [28 :any "no-axiom vs.core/rt-passoc"] [29 :var "m2"]] [30 :let "m4" [31 :if [32 :any "no-axiom ="] [33 :any "no-axiom vs.core/rt-passoc"] [34 :var "m3"]] [35 :if [36 :any "no-axiom ="] [37 :any "no-axiom vs.core/rt-passoc"] [38 :var "m4"]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

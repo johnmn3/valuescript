@@ -1,13 +1,26 @@
 vs-record 1
 name vs.core/prog--intern--2
 source src/vs/core.vs
-span sha256:069d599698864ef87d1b7b3535c5d78b078cc059686f01253f4842582b511e05 67
+span sha256:55227514a3652d1dcec6a44072bc2f32b234ec95bf6efd501ab87b617842b90b 75
 module fn fn.wasm sha256:7ebe11c9732e76985fcd82900c397ee2606cbe4a0bc99a029d708ad156574261 396 kind=1
+module meta meta.wasm sha256:3d5b05a2f88243749f06b90ec465f985b9a0049b72aef7fd2f5920779c63b879 674 kind=0
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-intern"
+leaf meta 0 "vs.core/prog--intern--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--intern--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01sym"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/rt-var-named"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--intern--2" ["x" "sym"] [1 :any "no-axiom vs.core/prog-h-intern"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

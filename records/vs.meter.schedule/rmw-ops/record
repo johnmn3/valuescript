@@ -3,6 +3,7 @@ name vs.meter.schedule/rmw-ops
 source src/vs/meter/schedule.vs
 span sha256:04959f730a7664598e78deff5d615e79b4470b9c6d01559ae2efc42107e1c022 71
 module value value.wasm sha256:a09660fc21607548b217cc83ab507a7da08a0107bf4327d7f0c6843c51893061 416 kind=2
+module meta meta.wasm sha256:3df7afe20add91e05405ac66062f5b81b6a16d7c4c13786b456deda2eb751371 623 kind=0
 leaf value 0 "add"
 leaf value 1 "sub"
 leaf value 2 "and"
@@ -10,9 +11,18 @@ leaf value 3 "or"
 leaf value 4 "xor"
 leaf value 5 "xchg"
 leaf value 6 "cmpxchg"
+leaf meta 0 "vs.meter.schedule/rmw-ops"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.meter.schedule"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rmw-ops"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 [:tuple :string :string :string :string :string :string :string]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.meter.schedule/rmw-ops" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

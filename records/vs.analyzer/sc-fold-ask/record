@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/sc-fold-ask
 source src/vs/analyzer.vs
-span sha256:da20f18a47e497d2f6581fdca474b9e35462cad8220634ab16919428cf158616 453
-module fn fn.wasm sha256:a4def6d21bb8dfeab517c481a900c89c0f5783d5023cba272f0ca84c4991dc0f 1191 kind=1
+span sha256:ea316eaca0086184d3e6c739b55f3860b8588f42b17acc8001d74cb1bf25a7f5 465
+module fn fn.wasm sha256:5323d2e004ba82f26616e190dd11c90422a5df2d5336cde3b930f5929272ec3b 2049 kind=1
+module meta meta.wasm sha256:bbf04f4c434fc402fd3e0edba43f152d39b08511e45ee238640eafa00275d2ff 714 kind=0
 leaf fn 0 "__scr"
 leaf fn 1 "str"
 leaf fn 2 "vs.reader-host/sym"
@@ -10,19 +11,39 @@ leaf fn 3 "let"
 leaf fn 4 "clojure.core"
 leaf fn 5 "prog-h-c9-vsum"
 leaf fn 6 "vs.core"
-leaf fn 7 "js-nth"
-leaf fn 8 "vs.analyzer/accumulator-3"
-leaf fn 9 "vs.analyzer/make-list"
-leaf fn 10 "vs.analyzer/accumulator-2"
-leaf fn 11 "vs.analyzer/make-vector"
-leaf fn 12 "if"
-leaf fn 13 "identical?"
-leaf fn 14 "rerun"
-leaf fn 15 "vs.fold"
-leaf fn 16 "vs.reader-host/keyword"
-leaf fn 17 "vs.analyzer/accumulator-4"
-leaf fn 18 "vs.core/rt-lng-bits"
-leaf fn 19 "vs.core/num-double"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "js-nth"
+leaf fn 9 "vs.analyzer/accumulator-3"
+leaf fn 10 "vs.analyzer/make-list"
+leaf fn 11 "vs.analyzer/accumulator-2"
+leaf fn 12 "vs.analyzer/make-vector"
+leaf fn 13 "if"
+leaf fn 14 "identical?"
+leaf fn 15 "rerun"
+leaf fn 16 "vs.fold"
+leaf fn 17 "vs.reader-host/keyword"
+leaf fn 18 "vs.analyzer/accumulator-4"
+leaf fn 19 "vs.core/num-lt"
+leaf fn 20 "vs.core/num-add"
+leaf fn 21 "vs.core/num-double"
+leaf meta 0 "vs.analyzer/sc-fold-ask"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sc-fold-ask"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01fq"
+leaf meta 10 "\x01bv"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01g"
+leaf meta 13 "\x01inner"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/zh-sp-l3
 inline vs.analyzer/zh-sp-l4
 inline vs.analyzer/zh-sp-u
@@ -31,8 +52,5 @@ inline vs.analyzer/zh-sym
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t4]] [:fn [[t0 t1 :string t2 t3] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 typed 0 long,any,any,any,any>any fn$t0
 typed 1 double,any,any,any,any>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/sc-fold-ask" ["fq" "bv" "a" "g" "inner"] [1 :if [2 :any "no-axiom <"] [3 :var "inner"] [4 :let "r" [5 :call "vs.analyzer/zh-sp-u" [6 :any "str of other than a text and a raw number"]] [7 :call "vs.analyzer/zh-sp-l3" [8 :call "vs.analyzer/zh-sym" [9 :const :other]] [10 :call "vs.analyzer/make-vector" [11 :call "vs.analyzer/accumulator-2" [12 :var "r"] [13 :call "vs.analyzer/zh-sp-l3" [14 :call "vs.analyzer/zh-sp-vsq" [15 :const :other]] [16 :any "no-axiom form-nth"] [17 :var "g"]]]] [18 :call "vs.analyzer/zh-sp-l4" [19 :call "vs.analyzer/zh-sp-u" [20 :const :other]] [21 :call "vs.analyzer/zh-sp-l3" [22 :call "vs.analyzer/zh-sym" [23 :const :other]] [24 :var "r"] [25 :call "vs.reader-host/keyword" [26 :const :other] [27 :const :other]]] [28 :var "inner"] [29 :var "r"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

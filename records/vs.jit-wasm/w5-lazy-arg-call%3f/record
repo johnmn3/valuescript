@@ -2,19 +2,33 @@ vs-record 1
 name vs.jit-wasm/w5-lazy-arg-call?
 source src/vs/jit_wasm.vs
 span sha256:ad6b23275716d50a2348cee12fad48c0b946a4249b3c705290bb00ba6281336e 274
-module fn fn.wasm sha256:04222eba39be59504c33ff5f961fcf8d425a85da19486207162367df16c4e152 1311 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:12630a40f32c42a72865e8d17f84b56708dbf4ad94ce5771dd423a2abe177b2f 2845 kind=1
+module meta meta.wasm sha256:97fd8e920e60855b22f5e721a2c21e087ca73d07854b3b434cf30d5a5c2803a4 675 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.jit-wasm/-u5-core-name"
 leaf fn 2 "vs.jit-wasm/w5-lazy-ctor-name?"
 leaf fn 3 "args"
 leaf fn 4 "vs.jit-wasm/ir-get"
 leaf fn 5 "vs.jit-wasm/ir-count"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-lt"
+leaf meta 0 "vs.jit-wasm/w5-lazy-arg-call?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-lazy-arg-call?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/call-core-name
 inline vs.jit-wasm/ir-call-argc
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-lazy-arg-call?" ["node"] [1 :let "and__0" [2 :any "no-axiom ="] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :call "vs.jit-wasm/w5-lazy-ctor-name?" [7 :call "vs.jit-wasm/call-core-name" [8 :var "node"]]] [9 :if [10 :var "and__1"] [11 :let "n" [12 :call "vs.jit-wasm/ir-call-argc" [13 :var "node"]] [14 :loop [["i" [15 :const 0]]] [16 :if [17 :any "no-axiom <"] [18 :if [19 :any "no-axiom ="] [20 :const :true] [21 :recur [22 :any "no-axiom inc"]]] [23 :const :false]]]] [24 :var "and__1"]]] [25 :var "and__0"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -3,12 +3,26 @@ name vs.macros/-throw-err
 source src/vs/macros.vs
 span sha256:38c21fd65a0e4d82ce1e9958f245a024848b64eb02ba052820aea0b7433c5361 100
 module fn fn.wasm sha256:5f29d9d17b7995011c357e671cc1eb641cf44d3f3a1615ebf30815d160bf75a2 418 kind=1
+module meta meta.wasm sha256:969ad6e76ec7a8f4144606edd84d4205323c0d8d5d478f4d211f0b257f6b8a71 715 kind=0
 leaf fn 0 "java.lang.IllegalArgumentException"
 leaf fn 1 "vs.core/prog-h-throwable"
 leaf fn 2 "throw-error"
+leaf meta 0 "vs.macros/-throw-err"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-throw-err"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01msg"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :none]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-throw-err" ["msg"] [1 :any "op throw"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -3,13 +3,28 @@ name vs.macros/expand-and
 source src/vs/macros.vs
 span sha256:545033d45fc3b0f7925354b4547bbc2cb614e0f0ce31461a7fc8c68b6f98e8aa 44
 module fn fn.wasm sha256:24a30c85e9b3c0a5da3acf295609b0b915e3e76d436d621d9f38d149bb3dc926 831 kind=1
+module meta meta.wasm sha256:c2dd53c0bd69eb6cdaf74a32170a2d624315ea4d8db055864a21d5a07dfe07dc 726 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "vs.macros/and-chain"
+leaf meta 0 "vs.macros/expand-and"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-of-fnv"
+leaf meta 4 "\x02:ns"
+leaf meta 5 "vs.macros"
+leaf meta 6 "vs.core/rt-ns-of"
+leaf meta 7 "\x02:name"
+leaf meta 8 "\x01expand-and"
+leaf meta 9 "vs.core/rt-kvmap-own"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01&"
+leaf meta 12 "\x01forms"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/and-core
 type 1 [:all [t0] [] [:fn [[& t0] [:any [:interop "undefined"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/expand-and" [] [1 :any "no typed core"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

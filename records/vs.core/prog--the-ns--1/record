@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog--the-ns--1
 source src/vs/core.vs
-span sha256:6b2bf11f5252b0a03478c19657da1f80783462b2c2deb2cc6443e50d17e67918 241
+span sha256:4cf7f627bc7675cb55ba714ae962b9d4393f43e1415f592c1034ea1eb5fca412 273
 module fn fn.wasm sha256:23cf26842851e6b4fd26f7f169b749239e37ca5a2b46c2afab196e6d6a50dec7 921 kind=1
+module meta meta.wasm sha256:a968ef4a58b98e5777a3b649b4eaa1211d48c3051365bdb0b0f3a161720506ef 660 kind=0
 leaf fn 0 "vs.core/rt-ns?"
 leaf fn 1 "vs.core/prog--find-ns--1"
 leaf fn 2 "vs.core/rt-nil?"
@@ -15,10 +16,21 @@ leaf fn 8 "vs.core/rt-scat"
 leaf fn 9 " found"
 leaf fn 10 "vs.core/prog-h-throwable"
 leaf fn 11 "throw-error"
+leaf meta 0 "vs.core/prog--the-ns--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--the-ns--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-sym-text
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-ns-of"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--the-ns--1" ["x"] [1 :if [2 :any "no-axiom vs.core/rt-ns?"] [3 :var "x"] [4 :let "n" [5 :any "no-axiom vs.core/prog--find-ns--1"] [6 :if [7 :any "no-axiom vs.core/rt-nil?"] [8 :any "op throw"] [9 :var "n"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

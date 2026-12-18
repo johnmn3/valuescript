@@ -1,15 +1,31 @@
 vs-record 1
 name vs.core/prog-h-trim-ws
 source src/vs/core.vs
-span sha256:25ecc2e669542301278e37811586451a59c4565c6941a6648eac5fd16f8c4455 251
-module fn fn.wasm sha256:4a892ffb2044bbab00af6b3bdf85cd6e8b9bd7549c28bb195ab7f19e6d1bd894 2199 kind=1
+span sha256:bc580a402da02e886bed9a38247ab249c5e0d82d32e0eb2c9f7043aa7698e88c 267
+module fn fn.wasm sha256:6f49002b63fe65e7c0a8e04b2d8bff7fb274834bf8d8d6e52d6f87114cf6a9bd 2113 kind=1
+module meta meta.wasm sha256:9b8c6e4436a84f8de5115c176e90fe05f219e27f54d2dcae0d1e946b26fb4d5d 658 kind=0
 leaf fn 0 "vs.core/rt-strlen"
-leaf fn 1 "vs.core/rt-str-byte?"
-leaf fn 2 "vs.core/rt-ssub"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.core/rt-str-byte?"
+leaf fn 4 "vs.core/num-gt"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "vs.core/rt-ssub"
+leaf meta 0 "vs.core/prog-h-trim-ws"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-trim-ws"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ws-byte?
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-ssub"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-trim-ws" ["s"] [1 :let "n" [2 :any "no-axiom vs.core/rt-strlen"] [3 :let "a" [4 :loop [["i" [5 :const 0]]] [6 :if [7 :if [8 :any "no-axiom <"] [9 :any "no-axiom vs.core/prog-h-ws-byte?"] [10 :const :false]] [11 :recur [12 :any "no-axiom +"]] [13 :var "i"]]] [14 :let "b" [15 :loop [["j" [16 :var "n"]]] [17 :if [18 :if [19 :any "no-axiom >"] [20 :any "no-axiom vs.core/prog-h-ws-byte?"] [21 :const :false]] [22 :recur [23 :any "no-axiom -"]] [24 :var "j"]]] [25 :any "no-axiom vs.core/rt-ssub"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

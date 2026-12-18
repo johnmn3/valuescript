@@ -2,38 +2,59 @@ vs-record 1
 name vs.wasm.backend/boxed-float-pred-form
 source src/vs/wasm/backend.vs
 span sha256:b5c24f71382d5a54d0dc5ed5a5b513935d320e7bf4f07f9483a635f5510db1a5 732
-module fn fn.wasm sha256:457505e5e00cf81490f6b6d4792b573a5611b9998699a0a2a93fa1fc3c07deb5 1526 kind=1
+module fn fn.wasm sha256:29d63af52f52d705bf5c8fdcd8babf95935464d24d9821abcc6c1efd989fe501 1270 kind=1
+module meta meta.wasm sha256:98a71e7827c1aee581c823384685d11231826e22161dabd61b771b9e47b09bd0 1072 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/uni-flag"
 leaf fn 2 "vs.jit-wasm/boxbool-fi"
 leaf fn 3 "vs.jit-wasm/wext-fi-box-bool"
-leaf fn 4 "\x01wasm\x00if"
-leaf fn 5 "\x02:-"
-leaf fn 6 "\x02:i32"
-leaf fn 7 "\x01wasm\x00>=u"
-leaf fn 8 "\x01wasm\x00*"
-leaf fn 9 "\x01wasm\x00memory-size"
-leaf fn 10 "vs.compiler-utils/dsl-list1"
-leaf fn 11 "greater-or-equal"
-leaf fn 12 "less-than"
-leaf fn 13 "values-equal"
-leaf fn 14 "\x01wasm\x00bit-xor"
-leaf fn 15 "vs.compiler-utils/dsl-list3"
-leaf fn 16 "\x01wasm\x00="
-leaf fn 17 "\x01wasm\x00i32-load"
-leaf fn 18 "vs.compiler-utils/dsl-list2"
-leaf fn 19 "\x01wasm\x00f64-load"
-leaf fn 20 "\x01wasm\x00+"
-leaf fn 21 "vs.compiler-utils/dsl-list6"
-leaf fn 22 "vs.wasm.backend/callee"
-leaf fn 23 "vs.compiler-utils/dsl-list*"
+leaf fn 4 "\x01wasm\x00memory-size"
+leaf fn 5 "vs.core/rt-flist1"
+leaf fn 6 "\x01wasm\x00bit-xor"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/rt-flist3"
+leaf fn 9 "\x01wasm\x00*"
+leaf fn 10 "\x01wasm\x00>=u"
+leaf fn 11 "\x01wasm\x00i32-load"
+leaf fn 12 "vs.core/rt-flist2"
+leaf fn 13 "\x01wasm\x00="
+leaf fn 14 "\x01wasm\x00+"
+leaf fn 15 "\x01wasm\x00f64-load"
+leaf fn 16 "\x01wasm\x00if"
+leaf fn 17 "\x02:-"
+leaf fn 18 "\x02:i32"
+leaf fn 19 "vs.core/rt-flist6"
+leaf fn 20 "vs.wasm.backend/callee"
+leaf fn 21 "vs.compiler-utils/dsl-list*"
+leaf meta 0 "vs.wasm.backend/boxed-float-pred-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01boxed-float-pred-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the js-nan? / quote-finite? arms' host-offset leg over the operand form off: a handle -> 0, a FLOAT64 box -> the f64\x0a   test over its payload (fl, given the payload form), an INT box -> int-v; boxed through r.bb (uni) or the wext\x0a   box-bool"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01off"
+leaf meta 13 "\x01fl"
+leaf meta 14 "\x01int-v"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "\x02:private"
+leaf meta 17 "zipmap"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list6
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/slab-end
 inline vs.wasm.backend/unbox-f64-inline-form
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 [:fn [[[:any [:no-summary "vs.compiler-utils/dsl-list2"]]] t2]] t3] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/boxed-float-pred-form" ["cx" "off" "fl" "int-v"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :call "vs.wasm.backend/call-fi" [5 :var "cx"] [6 :if [7 :call "vs.jit-wasm/uni-flag" [8 :var "mb"]] [9 :call "vs.jit-wasm/boxbool-fi" [10 :var "mb"]] [11 :call "vs.jit-wasm/wext-fi-box-bool"]] [12 :call "vs.compiler-utils/dsl-list1" [13 :call "vs.compiler-utils/dsl-list6" [14 :any "op quote"] [15 :const :kw] [16 :const :kw] [17 :call "vs.compiler-utils/dsl-list3" [18 :any "op quote"] [19 :var "off"] [20 :call "vs.wasm.backend/slab-end"]] [21 :const 0] [22 :call "vs.compiler-utils/dsl-list6" [23 :any "op quote"] [24 :const :kw] [25 :const :kw] [26 :call "vs.compiler-utils/dsl-list3" [27 :any "op quote"] [28 :call "vs.compiler-utils/dsl-list2" [29 :any "op quote"] [30 :var "off"]] [31 :const -151587082]] [32 :any "lcall"] [33 :var "int-v"]]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 [:fn [[[:any [:no-summary "vs.core/rt-flist2"]]] t2]] t3] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

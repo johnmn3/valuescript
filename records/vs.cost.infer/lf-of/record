@@ -2,30 +2,51 @@ vs-record 1
 name vs.cost.infer/lf-of
 source src/vs/cost/infer.vs
 span sha256:bc4838b752a6534cfae3163da0112c84ff879506351b2d473037f78dbb6f7574 400
-module fn fn.wasm sha256:47bb1b6784d9bd21be450b159eccfb435b6b39b93ac2a1d20441dd2362c9a5be 878 kind=1
-module clo-2300bff30d843a8a clo-2300bff30d843a8a.wasm sha256:13101055ea592443b030b5956304ffebdff22ec3eb112da8b5bdb9accb44998a 857 kind=1 cid=clo-2300bff30d843a8a capc=0 argc=1
+module fn fn.wasm sha256:0e120397d2a1e6346481c6a38de99bb18f8698bb931c98a004d31989c9c00fcc 1011 kind=1
+module clo-9055e8966ccea087 clo-9055e8966ccea087.wasm sha256:d98e7232bd5ccd4c8ff60cd7af8114c877757a34fd4be38bd0d99bcf2a95c722 960 kind=1 cid=clo-9055e8966ccea087 capc=0 argc=1
+module meta meta.wasm sha256:13d57d876b106bad6e7532d2ca1e260e3301affc7d9f6da4016b5c41a2bae1fc 899 kind=0
 leaf fn 0 " "
 leaf fn 1 "vs.cost.infer/s-split"
 leaf fn 2 "nth"
 leaf fn 3 "vs.cost.infer/rat-of"
-leaf fn 4 "clo-2300bff30d843a8a"
-leaf fn 5 "count"
-leaf fn 6 "conj"
-leaf fn 7 "vs.core/rt-supersede"
-leaf fn 8 "vs.cost.infer/v-map"
-leaf fn 9 "vs.cost.infer/m-of"
-leaf fn 10 "vs.cost.infer/lf"
-leaf fn 11 "vs.core/rt-drop-own"
-leaf clo-2300bff30d843a8a 0 "count"
-leaf clo-2300bff30d843a8a 1 ":"
-leaf clo-2300bff30d843a8a 2 "subs"
-leaf clo-2300bff30d843a8a 3 "values-equal"
-leaf clo-2300bff30d843a8a 4 "vs.cost.infer/rat-of"
+leaf fn 4 "clo-9055e8966ccea087"
+leaf fn 5 "vs.core/rt-count-raw"
+leaf fn 6 "vs.core/char-count"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "conj"
+leaf fn 9 "vs.core/rt-supersede"
+leaf fn 10 "vs.cost.infer/v-map"
+leaf fn 11 "vs.cost.infer/m-of"
+leaf fn 12 "vs.cost.infer/lf"
+leaf fn 13 "vs.core/rt-drop-own"
+leaf clo-9055e8966ccea087 0 "vs.core/rt-count-raw"
+leaf clo-9055e8966ccea087 1 "vs.core/char-count"
+leaf clo-9055e8966ccea087 2 ":"
+leaf clo-9055e8966ccea087 3 "vs.core/rt-lng-bits"
+leaf clo-9055e8966ccea087 4 "vs.core/rt-text-subs3"
+leaf clo-9055e8966ccea087 5 "vs.core/num-equals"
+leaf clo-9055e8966ccea087 6 "vs.core/num-inc"
+leaf clo-9055e8966ccea087 7 "vs.core/rt-text-subs2"
+leaf clo-9055e8966ccea087 8 "vs.cost.infer/rat-of"
+leaf meta 0 "vs.cost.infer/lf-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lf-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "a linear form's text -> the form. Its words by index, the kit's (MEASURED, pair P3 of ts/unit-7, 2026-12-14,\x0a   `(i/lf-of \"3\")` from a program, when they were (rest ws): RUN-TRIP vs.core/cons-cell)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01s"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/s-last-index
 inline vs.cost.infer/v-from
-type 1 [:fn [[:string] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/lf-of" ["s"] [1 :let "ws" [2 :call "vs.cost.infer/s-split" [3 :var "s"] [4 :const :other] [5 :const 0]] [6 :let "lu__retf404788732_0" [7 :call "vs.cost.infer/lf" [8 :call "vs.cost.infer/rat-of" [9 :any "dom nth"]] [10 :call "vs.cost.infer/m-of" [11 :call "vs.cost.infer/v-map" [12 :fn []] [13 :call "vs.cost.infer/v-from" [14 :var "ws"] [15 :const 1]]]]] [16 :let "_" [17 :any "no-axiom vs.core/rt-drop-own"] [18 :var "lu__retf404788732_0"]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj t1 t2 t3] [:Counted t0] [:Counted t2] [:Counted t4] [:Counted t5] [:Join [:tuple t0] [:vec [:any [:no-summary "vs.core/rt-text-subs3"]]] t4] [:Join [:tuple] t3 t1] [:Seqable t1 t5] [:Seqable t4 t2]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

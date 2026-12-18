@@ -1,23 +1,40 @@
 vs-record 1
 name vs.core/prog--vs-core--char-index-of--3
 source src/vs/core.vs
-span sha256:68ac77b6b04ae1455f55e5717d8db08cfb527258aac0adf27791d0f2c4cb4894 300
-module fn fn.wasm sha256:fa33951f8a6aa151362df4e00dacca2a55d95b8fa01d79501a6cf33dceb75f2c 1405 kind=1
+span sha256:8ebaa4cf859ded67e5dec30ac7526ef7fe7c783f6c773bf4102cdc59b4ef97a3 340
+module fn fn.wasm sha256:042e05103a6a1c29a0c25f8f62b145c9f986aa2d5ef05d22bba74e80ffaf7c94 2288 kind=1
+module meta meta.wasm sha256:30e9dd868cbff1c04724d8f28aed34dadf5c80219203636c04463c2f47c09540 719 kind=0
 leaf fn 0 "vs.core/rt-str?"
 leaf fn 1 "vs.core/rt-text-count"
-leaf fn 2 "vs.core/rt-text-subs2"
-leaf fn 3 "vs.core/rt-str-find"
-leaf fn 4 "vs.core/rt-char?"
-leaf fn 5 "str"
-leaf fn 6 "vs.core/prog-h-cast-error"
-leaf fn 7 "vs.core/rt-nil?"
-leaf fn 8 "vs.core/rt-str-cidx"
-leaf fn 9 "vs.core/rt-trap"
+leaf fn 2 "vs.core/num-gt"
+leaf fn 3 "vs.core/rt-text-subs2"
+leaf fn 4 "vs.core/rt-str-find"
+leaf fn 5 "vs.core/rt-char?"
+leaf fn 6 "str"
+leaf fn 7 "vs.core/prog-h-cast-error"
+leaf fn 8 "vs.core/rt-nil?"
+leaf fn 9 "vs.core/rt-str-cidx"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "vs.core/rt-trap"
+leaf fn 12 "vs.core/num-lt"
+leaf meta 0 "vs.core/prog--vs-core--char-index-of--3"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--vs-core--char-index-of--3"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01x"
+leaf meta 11 "\x01from"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--clojure-string--index-of
 inline vs.core/prog-h-cs-cidx
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-str-cidx"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--vs-core--char-index-of--3" ["s" "x" "from"] [1 :if [2 :any "no-axiom vs.core/rt-str?"] [3 :let "n" [4 :any "no-axiom vs.core/rt-text-count"] [5 :let "b" [6 :if [7 :any "no-axiom <"] [8 :const 0] [9 :if [10 :any "no-axiom >"] [11 :var "n"] [12 :var "from"]]] [13 :let "t" [14 :any "no-axiom vs.core/rt-text-subs2"] [15 :let "r" [16 :any "no-axiom vs.core/prog-h-cs-cidx"] [17 :if [18 :any "no-axiom vs.core/rt-nil?"] [19 :var "r"] [20 :any "no-axiom +"]]]]]] [21 :any "no-axiom vs.core/rt-trap"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

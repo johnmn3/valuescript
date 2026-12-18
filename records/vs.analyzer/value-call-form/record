@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/value-call-form
 source src/vs/analyzer.vs
-span sha256:b8fa9fb47c0a52ebdba334f942e2cb2f05f94951e2bd106a61efbbd23057af99 374
+span sha256:ebc3c4738828c818f2ac65b9b3ee49a01029d9142408faba982dea9aa09bf812 470
 module fn fn.wasm sha256:3d8a7f0e9f7d788d0a8d43d1496e9ab02d47ca3afa3b180a4299e9d5d120b17b 682 kind=1
+module meta meta.wasm sha256:d5aa3a758e0a8a296e84007702afa479c24a8dcc494f2cb595b73d85cbbfd201 686 kind=0
 leaf fn 0 "let"
 leaf fn 1 "vs.analyzer/reader-symbol"
 leaf fn 2 "callee__v"
@@ -14,9 +15,21 @@ leaf fn 7 "vs.analyzer/form-slice"
 leaf fn 8 "vs.analyzer/__vs-jsConcat"
 leaf fn 9 "vs.analyzer/make-list"
 leaf fn 10 "vs.analyzer/accumulator-3"
+leaf meta 0 "vs.analyzer/value-call-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01value-call-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01head"
+leaf meta 10 "\x01form"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/value-call-form" ["head" "form"] [1 :call "vs.analyzer/make-list" [2 :call "vs.analyzer/accumulator-3" [3 :call "vs.analyzer/reader-symbol" [4 :const :other]] [5 :call "vs.analyzer/make-vector" [6 :call "vs.analyzer/accumulator-2" [7 :call "vs.analyzer/reader-symbol" [8 :const :other]] [9 :var "head"]]] [10 :call "vs.analyzer/make-list" [11 :call "vs.analyzer/__vs-jsConcat" [12 :call "vs.analyzer/reader-accum-push" [13 :call "vs.analyzer/reader-accum-new"] [14 :call "vs.analyzer/reader-symbol" [15 :const :other]]] [16 :call "vs.analyzer/form-slice" [17 :var "form"] [18 :const 1]]]]]]]
-cost none :callee 3
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

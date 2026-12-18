@@ -3,6 +3,7 @@ name vs.core/undefined?
 source src/vs/core.vs
 span sha256:9520557f605ecebc0683d24cf31e83fc5e0ead20ac816e60b93a1327d64fe072 65
 module fn fn.wasm sha256:c4d4427791f74788cad8765432be97ca8beac94904a9c2124bdf1a4fc3b67e0f 1587 kind=1
+module meta meta.wasm sha256:ea0600bf93be581be8fe718cb947789909bd0e6fb67092808f1a6db36f90a554 647 kind=0
 leaf fn 0 "vs.core/js-typeof"
 leaf fn 1 "number"
 leaf fn 2 "string"
@@ -10,10 +11,21 @@ leaf fn 3 "boolean"
 leaf fn 4 "object"
 leaf fn 5 "undefined"
 leaf fn 6 "vs.core/rt-ident?"
+leaf meta 0 "vs.core/undefined?"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01undefined?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/strict-equal?
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-ident?"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/undefined?" ["x"] [1 :any "no-axiom vs.core/strict-equal?"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

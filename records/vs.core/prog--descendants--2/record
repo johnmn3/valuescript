@@ -2,14 +2,15 @@ vs-record 1
 name vs.core/prog--descendants--2
 source src/vs/core.vs
 span sha256:e42a1a01e5037b651f5565403e27cdb449f03ab7b906f3fb0f66b4be1808f532 235
-module fn fn.wasm sha256:0fb2db0cf2b97668fd866547106dc1edb2c9d7e9f9b5a1b4cda111075f4d925b 1189 kind=1
+module fn fn.wasm sha256:bfd124657c1eefbeb5e9cdca701cea1f1add52fa471bf7fcd90c9093390a20f2 1211 kind=1
+module meta meta.wasm sha256:55535f6bb1ad141c7fc8314ecad6e23a35565b63e75aaaea364a19ad22f685d2 684 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
 leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "vs.core/-c2-get3"
 leaf fn 5 "java.lang.Class"
-leaf fn 6 "values-equal"
+leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "java.lang.UnsupportedOperationException"
 leaf fn 8 "Can't get descendants of classes"
 leaf fn 9 "vs.core/prog-h-throwable"
@@ -17,12 +18,24 @@ leaf fn 10 "throw-error"
 leaf fn 11 "\x02:descendants"
 leaf fn 12 "vs.core/rt-nil?"
 leaf fn 13 "vs.core/prog--seq"
+leaf meta 0 "vs.core/prog--descendants--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--descendants--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01h"
+leaf meta 10 "\x01tag"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-hier-class?
 inline vs.core/prog-h-hier-get
 inline vs.core/prog-h-not-empty
 type 1 [:fn [[[:any :call-any] [:any :call-any]] [:any :call-any]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--descendants--2" ["h" "tag"] [1 :if [2 :any "no-axiom vs.core/prog-h-hier-class?"] [3 :any "op throw"] [4 :any "no-axiom vs.core/prog-h-not-empty"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

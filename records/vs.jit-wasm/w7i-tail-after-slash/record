@@ -1,15 +1,29 @@
 vs-record 1
 name vs.jit-wasm/w7i-tail-after-slash
 source src/vs/jit_wasm.vs
-span sha256:3c012dc22721e658e9cfe34fac90b18e226c08a72766d03dda0b3425d95b8a64 136
-module fn fn.wasm sha256:51b5840146538b3361fee2a6bfd50aa0176bdeca4d1e62d3292cee38ee9e325c 448 kind=1
-leaf fn 0 "lastIndexOf"
-leaf fn 1 "/"
-leaf fn 2 "subs"
-type 1 [:fn [[:string] :string]]
+span sha256:c4891b0c291694c9f9c2bc14baaf1780104a9b92364d1e35f535d66c38075ef9 149
+module fn fn.wasm sha256:cbfa3c2085278090524d9ac02f35a0ac4c10f348890af2d3f4f318a1e8474276 459 kind=1
+module meta meta.wasm sha256:bab6b377596622c2616f13a6f19281132f09c86a63184e820e5fa4189a73c672 679 kind=0
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "lastIndexOf"
+leaf fn 2 "/"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "vs.core/byte-subs"
+leaf meta 0 "vs.jit-wasm/w7i-tail-after-slash"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w7i-tail-after-slash"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/byte-subs"]]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w7i-tail-after-slash" ["nm"] [1 :any "no-axiom subs"]]
-cost none :any 1
-layout value
+layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

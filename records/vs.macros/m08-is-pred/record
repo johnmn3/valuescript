@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/m08-is-pred
 source src/vs/macros.vs
 span sha256:f5b0ce4746bafe2e17f8937bc780738841e4b001a96df03e3c9fb3433d9af9c1 1617
-module fn fn.wasm sha256:616e2dcc6243aa7163e47e437e593116d8633c1eb7a114ff0bccc1e14c5d1e06 6188 kind=1
+module fn fn.wasm sha256:c4c032cb89201ea6afceba74dd0630a97c534b0bceaba67d9db383f7cbc1d164 11260 kind=1
+module meta meta.wasm sha256:5ac5820d7d781d274a787c37050bb22c924e1a0bc1bf0dfed5f130a4e1d02161 673 kind=0
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "val__"
 leaf fn 2 "vs.macros/m-gensym"
@@ -17,17 +18,34 @@ leaf fn 10 "vs.kernel-collections/reader_accum_push"
 leaf fn 11 "vs.form-runtime/isVector"
 leaf fn 12 "vs.form-runtime/isList"
 leaf fn 13 "vs.form-runtime/formCount"
-leaf fn 14 "vs.form-runtime/makeList"
-leaf fn 15 "\x0a  expected: ("
-leaf fn 16 " "
-leaf fn 17 "pr-str"
-leaf fn 18 ") to be truthy"
-leaf fn 19 "FAIL: ("
-leaf fn 20 ")"
-leaf fn 21 "vs.macros/-list6"
-leaf fn 22 "let"
-leaf fn 23 "vs.form-runtime/makeVector"
-leaf fn 24 "vs.macros/m08-report"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.form-runtime/makeList"
+leaf fn 17 "\x0a  expected: ("
+leaf fn 18 " "
+leaf fn 19 "pr-str"
+leaf fn 20 ") to be truthy"
+leaf fn 21 "FAIL: ("
+leaf fn 22 ")"
+leaf fn 23 "vs.macros/-list6"
+leaf fn 24 "let"
+leaf fn 25 "vs.form-runtime/makeVector"
+leaf fn 26 "vs.macros/m08-report"
+leaf meta 0 "vs.macros/m08-is-pred"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01m08-is-pred"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01msg"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-push
 inline vs.macros/-acc5
 inline vs.macros/-list2
@@ -39,8 +57,5 @@ inline vs.macros/-vec2
 inline vs.macros/m08-pr-str
 inline vs.macros/m08-quote
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/m08-is-pred" ["form" "msg"] [1 :let "pred" [2 :call "vs.macros/-fnth" [3 :var "form"] [4 :const 0]] [5 :let "arg" [6 :call "vs.macros/-fnth" [7 :var "form"] [8 :const 1]] [9 :let "v-sym" [10 :call "vs.macros/m-gensym" [11 :const :other]] [12 :let "failstr" [13 :if [14 :call "vs.macros/-truthy?" [15 :var "msg"]] [16 :call "vs.macros/-make-list" [17 :call "vs.macros/-acc-push" [18 :call "vs.macros/-acc-push" [19 :call "vs.macros/-acc5" [20 :call "vs.macros/-sym" [21 :const :other]] [22 :var "msg"] [23 :const :other] [24 :call "vs.macros/-list2" [25 :call "vs.macros/-sym" [26 :const :other]] [27 :call "vs.macros/m08-quote" [28 :var "pred"]]] [29 :const :other]] [30 :call "vs.macros/m08-pr-str" [31 :var "v-sym"]]] [32 :const :other]]] [33 :call "vs.macros/-list6" [34 :call "vs.macros/-sym" [35 :const :other]] [36 :const :other] [37 :call "vs.macros/-list2" [38 :call "vs.macros/-sym" [39 :const :other]] [40 :call "vs.macros/m08-quote" [41 :var "pred"]]] [42 :const :other] [43 :call "vs.macros/m08-pr-str" [44 :var "v-sym"]] [45 :const :other]]] [46 :call "vs.macros/-list3" [47 :call "vs.macros/-sym" [48 :const :other]] [49 :call "vs.macros/-vec2" [50 :var "v-sym"] [51 :var "arg"]] [52 :call "vs.macros/m08-report" [53 :call "vs.macros/-list2" [54 :var "pred"] [55 :var "v-sym"]] [56 :var "failstr"]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

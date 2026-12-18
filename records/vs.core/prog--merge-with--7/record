@@ -3,11 +3,29 @@ name vs.core/prog--merge-with--7
 source src/vs/core.vs
 span sha256:421f6ccc962d124da9817179457025d79d63a029046224f492b6bc4632841ff9 105
 module fn fn.wasm sha256:c17b01f38a6c28b4321c619bdea325ee2a76bb7905513be43c3e0ebb78ad1510 397 kind=1
+module meta meta.wasm sha256:6bebe6568e61d61688b3f9d039939ca2c5a4cd42a49a9be00c8187e4f6006b1c 766 kind=0
 leaf fn 0 "vs.core/prog-h-coll-merge-with"
+leaf meta 0 "vs.core/prog--merge-with--7"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--merge-with--7"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01a"
+leaf meta 11 "\x01b"
+leaf meta 12 "\x01c"
+leaf meta 13 "\x01d"
+leaf meta 14 "\x01e"
+leaf meta 15 "\x01g"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--merge-with--6
 type 1 [:all [t0] [] [:fn [[t0 [:any :recursive-type] [:any :recursive-type] [:any :recursive-type] [:any :recursive-type] [:any :recursive-type] [:any :recursive-type]] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--merge-with--7" ["f" "a" "b" "c" "d" "e" "g"] [1 :any "no-axiom vs.core/prog-h-coll-merge-with"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

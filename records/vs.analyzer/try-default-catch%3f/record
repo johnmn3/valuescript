@@ -2,17 +2,30 @@ vs-record 1
 name vs.analyzer/try-default-catch?
 source src/vs/analyzer.vs
 span sha256:32fd35f2d1678a9b519ce5005a10a6fff16c274d3fe6567b90f0bba905886970 433
-module fn fn.wasm sha256:772d140a4e120fc1c31da483c5a58d644f58a60e87252c28ef3df26cfd4f6245 1620 kind=1
+module fn fn.wasm sha256:ccb20ca3a12e06b4f52907fe46f4816cc7d508ea043ade82358d83965d6ebcb9 1836 kind=1
+module meta meta.wasm sha256:980302260da06892a6da0e5c30ca20b6e704603a22feba87b5c684f03f195ea1 674 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "e__vsx"
-leaf fn 3 "values-equal"
-leaf fn 4 "name"
-leaf fn 5 "default"
-leaf fn 6 "keyword?"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "e__vsx"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "name"
+leaf fn 6 "default"
+leaf fn 7 "keyword?"
+leaf meta 0 "vs.analyzer/try-default-catch?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01try-default-catch?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/try-default-catch?" ["c"] [1 :if [2 :any "no-axiom >"] [3 :let "t" [4 :any "no-axiom form-nth"] [5 :if [6 :any "no-axiom reader-symbol?"] [7 :const :false] [8 :if [9 :any "no-axiom form-list?"] [10 :const :false] [11 :if [12 :if [13 :any "no-axiom >"] [14 :if [15 :any "no-axiom reader-symbol?"] [16 :any "no-axiom ="] [17 :const :false]] [18 :const :false]] [19 :const :true] [20 :if [21 :any "no-axiom reader-keyword?"] [22 :any "no-axiom ="] [23 :if [24 :any "no-axiom keyword?"] [25 :any "no-axiom ="] [26 :const :false]]]]]]] [27 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

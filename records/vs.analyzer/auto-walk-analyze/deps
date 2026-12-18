@@ -1,5 +1,7 @@
+clojure.core/merge
 deref
 identical?
+list
 nil?
 not
 reset!
@@ -27,7 +29,10 @@ vs.analyzer/ksr-has?
 vs.analyzer/ksr-on?
 vs.analyzer/ksr-walk-top
 vs.analyzer/pass-fire!
+vs.analyzer/pl-chain-silent?
+vs.analyzer/pl-on?
 vs.analyzer/rd-walk-held
+vs.analyzer/shape-off?
 vs.analyzer/vs-analyze
 vs.analyzer/zh-helpers
 vs.analyzer/zh-on?
@@ -35,6 +40,11 @@ vs.analyzer/zh-seed-syms
 vs.analyzer/zh-splice
 vs.analyzer/zh-upd-helpers
 vs.analyzer/zh-walk-top
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/auto-walk-form
 vs.macros/defn-core
 vs.macros/f6-on?
+vs.macros/xf-chain-gate!

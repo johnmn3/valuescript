@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/ty-prelude-term
 source src/vs/analyzer.vs
 span sha256:e2c3d4d3659be8b60bcdf3ce6e1a9d3504fe051c2cd81cf82a68b7ae0666f26f 570
-module fn fn.wasm sha256:19d755b63b1a71e34fb4fe9e7b3eb2305dd3b96ecd4860dec50c267d2c9740a4 2782 kind=1
+module fn fn.wasm sha256:d19da8a1cf54a4329fea263d97feda90264cbf6e3a7ed1827e58488054123083 3176 kind=1
+module meta meta.wasm sha256:09370c815889f4d12f1913a3a977a5f86d55f3e7a3180cdb1d4f947e7a2f734c 671 kind=0
 leaf fn 0 "vs.analyzer/ty-prelude-terms"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -10,29 +11,43 @@ leaf fn 3 "get"
 leaf fn 4 "vs.analyzer/ty-prelude-parsed"
 leaf fn 5 "vs.core/rt-kvmap-own"
 leaf fn 6 "vs.analyzer/ty-prelude"
-leaf fn 7 "count"
-leaf fn 8 "nth"
-leaf fn 9 "assoc"
-leaf fn 10 "vs.core/rt-supersede"
-leaf fn 11 "reset!"
-leaf fn 12 "some?"
-leaf fn 13 "vs.analyzer/ty-term-cache"
-leaf fn 14 "vs.analyzer/ty-read"
-leaf fn 15 "vs.core/rt-win-open"
-leaf fn 16 "vs.core/rt-win-q1"
-leaf fn 17 "vs.core/rt-win-q2"
-leaf fn 18 "vs.core/prog-h-state-swap-stmt4"
-leaf fn 19 "string?"
-leaf fn 20 "clojure.core/"
-leaf fn 21 "subs"
-leaf fn 22 "values-equal"
-leaf fn 23 "vs.core/rt-vec-lit"
+leaf fn 7 "vs.core/rt-count-raw"
+leaf fn 8 "vs.core/char-count"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "nth"
+leaf fn 11 "assoc"
+leaf fn 12 "vs.core/rt-supersede"
+leaf fn 13 "reset!"
+leaf fn 14 "some?"
+leaf fn 15 "vs.analyzer/ty-term-cache"
+leaf fn 16 "vs.analyzer/ty-read"
+leaf fn 17 "vs.core/rt-win-open"
+leaf fn 18 "vs.core/rt-win-q1"
+leaf fn 19 "vs.core/rt-win-q2"
+leaf fn 20 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 21 "string?"
+leaf fn 22 "clojure.core/"
+leaf fn 23 "vs.core/rt-text-subs3"
+leaf fn 24 "vs.core/num-equals"
+leaf fn 25 "vs.core/rt-text-subs2"
+leaf fn 26 "vs.core/rt-vec-lit"
+leaf meta 0 "vs.analyzer/ty-prelude-term"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-prelude-term"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01name"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-prelude-scheme
 inline vs.analyzer/ty-starts?
 inline vs.analyzer/ty-term
-type 1 [:fn [[:string] [:any :ambiguous]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-prelude-term" ["name"] [1 :let "hit" [2 :any "dom get"] [3 :if [4 :any "no-axiom nil?"] [5 :let "s" [6 :call "vs.analyzer/ty-prelude-scheme" [7 :var "name"]] [8 :let "t" [9 :if [10 :any "no-axiom some?"] [11 :call "vs.analyzer/ty-term" [12 :var "s"]] [13 :if [14 :call "vs.analyzer/ty-starts?" [15 :var "name"] [16 :const :other]] [17 :let "s2" [18 :call "vs.analyzer/ty-prelude-scheme" [19 :any "no-axiom subs"]] [20 :if [21 :any "no-axiom some?"] [22 :call "vs.analyzer/ty-term" [23 :var "s2"]] [24 :const nil]]] [25 :const nil]]] [26 :let "_" [27 :any "dom reset!"] [28 :var "t"]]]] [29 :any "dom nth"]]]]
-cost none :any 2
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/rt-nil"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,0 +1,40 @@
+vs-record 1
+name vs.macros/f1-tag?
+source src/vs/macros.vs
+span sha256:45fa923909a4d1b0c1994c7a3910fe965a8c35c13f25b594c9501ce6192b3dda 110
+module fn fn.wasm sha256:276999dd54d357c992c2395d9826d801dbc82724d84a422fe55365684f2254a7 632 kind=1
+module clo-6775eeb98b38e6d7 clo-6775eeb98b38e6d7.wasm sha256:e448bc197bb4faa89ea3b32506c9e910d693c2dcb46dcc6f7acbf0456b11e4f7 1516 kind=1 cid=clo-6775eeb98b38e6d7 capc=0 argc=1
+module meta meta.wasm sha256:2903eeaea66851f252319c7ceff5b7f894014bdd38cb96ea369d68b36a6410be 648 kind=0
+leaf fn 0 "a"
+leaf fn 1 "vs.reader-host/sym"
+leaf fn 2 "x"
+leaf fn 3 "clo-6775eeb98b38e6d7"
+leaf fn 4 "vs.macros/-f1-tag-step"
+leaf clo-6775eeb98b38e6d7 0 "vs.kernel-collections/reader_accum_new"
+leaf clo-6775eeb98b38e6d7 1 "vs.kernel-collections/reader_accum_push"
+leaf clo-6775eeb98b38e6d7 2 "vs.form-runtime/isVector"
+leaf clo-6775eeb98b38e6d7 3 "vs.form-runtime/isList"
+leaf clo-6775eeb98b38e6d7 4 "vs.form-runtime/formCount"
+leaf clo-6775eeb98b38e6d7 5 "vs.core/rt-lng-bits"
+leaf clo-6775eeb98b38e6d7 6 "vs.macros/-fnth"
+leaf clo-6775eeb98b38e6d7 7 "vs.core/num-lt"
+leaf clo-6775eeb98b38e6d7 8 "vs.form-runtime/makeVector"
+leaf meta 0 "vs.macros/f1-tag?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f1-tag?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01g"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+inline vs.macros/-sym
+inline vs.macros/-vec1
+type 1 [:fn [[[:any [:interop "undefined"]]] :boolean]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

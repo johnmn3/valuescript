@@ -3,10 +3,22 @@ name vs.core/lazy-realize
 source src/vs/core.vs
 span sha256:be31d3ec485595f7472c661e909113517a364076d1428a38cf2da3b894bfec84 64
 module fn fn.wasm sha256:87e98638a93598f3657b5de78c1d29a85cb56aabbc0ffcf4cbcbc136dc77e149 419 kind=1
+module meta meta.wasm sha256:99d9eda848035acd6953d4bbb3bfd22ae8ef750e576a78fb37dfffdb3f57a067 655 kind=0
 leaf fn 0 "vs.core/lazy-force"
+leaf meta 0 "vs.core/lazy-realize"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lazy-realize"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01lz"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/frame-slot-offset"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/lazy-realize" ["lz"] [1 :any "no-axiom vs.core/lazy-force"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

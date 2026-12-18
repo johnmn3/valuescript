@@ -1,3 +1,5 @@
+clojure.core/merge
+list
 nil?
 not
 vs.analyzer-scope/nsc-core-referred?
@@ -7,6 +9,10 @@ vs.analyzer-scope/nsc-resolve-refer
 vs.analyzer/java-class-symbol
 vs.analyzer/sq-core?
 vs.analyzer/sq-split-qualified
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core

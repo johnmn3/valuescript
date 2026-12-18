@@ -2,44 +2,68 @@ vs-record 1
 name vs.wasm.backend/d-field-read
 source src/vs/wasm/backend.vs
 span sha256:7433f17d465ac1af6d5f7871afb5e7bdf9bd18c19e8ce97a009080d85a7a29a3 469
-module fn fn.wasm sha256:f846118630aac87a29888c2983b9fa92d36fa9c138f37b407d60ac6a4b1267e4 2086 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "\x01wasm\x00i32-load"
-leaf fn 2 "\x02:offset"
-leaf fn 3 "vs.compiler-utils/dsl-list4"
+module fn fn.wasm sha256:cd5cf4ae7615b4671ce59e66b78470caf146f3e5d38f28093a9be81ced6baac8 7235 kind=1
+module meta meta.wasm sha256:a8cddac104c04dd06296c1b9e8d3971e870b94721eef13d2d9af24f174c20118 805 kind=0
+leaf fn 0 "\x01wasm\x00i32-load"
+leaf fn 1 "\x02:offset"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-flist4"
 leaf fn 4 "vs.jit-wasm/wh-fi-box-i32"
-leaf fn 5 "vs.compiler-utils/dsl-list1"
+leaf fn 5 "vs.core/rt-flist1"
 leaf fn 6 "vs.wasm.backend/callee"
 leaf fn 7 "vs.compiler-utils/dsl-list*"
 leaf fn 8 "vs.core/rt-slot-ref"
 leaf fn 9 "vs.jit-wasm/wasm-intern-str"
-leaf fn 10 "vs.wasm.backend/gap-mode"
-leaf fn 11 "lookup-value"
-leaf fn 12 "deref"
-leaf fn 13 "vs.jit.runtime-abi/uni-frame-env-mode"
-leaf fn 14 "UNI-GAP"
-leaf fn 15 "w5-emit-field-read: the rt-slot-ref leaf"
-leaf fn 16 "println"
-leaf fn 17 "vs.jit-wasm/emit-gap"
-leaf fn 18 "\x02:dsl-gap"
-leaf fn 19 "vs.core/rt-kvmap-own"
-leaf fn 20 "throw-error"
-leaf fn 21 "\x01wasm\x00+"
-leaf fn 22 "greater-or-equal"
-leaf fn 23 "less-than"
-leaf fn 24 "\x01wasm\x00bit-xor"
-leaf fn 25 "vs.compiler-utils/dsl-list3"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "vs.wasm.backend/gap-mode"
+leaf fn 12 "lookup-value"
+leaf fn 13 "deref"
+leaf fn 14 "vs.core/num-equals"
+leaf fn 15 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 16 "UNI-GAP"
+leaf fn 17 "w5-emit-field-read: the rt-slot-ref leaf"
+leaf fn 18 "println"
+leaf fn 19 "vs.jit-wasm/emit-gap"
+leaf fn 20 "\x02:dsl-gap"
+leaf fn 21 "vs.core/rt-kvmap-own"
+leaf fn 22 "throw-error"
+leaf fn 23 "\x01wasm\x00bit-xor"
+leaf fn 24 "vs.core/rt-flist3"
+leaf fn 25 "\x01wasm\x00+"
 leaf fn 26 "vs.jit-wasm/wu-fi-d1"
-leaf fn 27 "vs.compiler-utils/form-conj"
-leaf fn 28 "vs.core/rt-lng-bits"
+leaf fn 27 "vs.form-runtime/formCount"
+leaf fn 28 "vs.kernel-collections/reader_accum_new"
+leaf fn 29 "vs.form-runtime/formNth"
+leaf fn 30 "vs.kernel-collections/reader_accum_push"
+leaf fn 31 "vs.form-runtime/makeList"
+leaf fn 32 "vs.core/num-bnot"
+leaf meta 0 "vs.wasm.backend/d-field-read"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-field-read"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-field-read: the field at ak of the struct in local t"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01t"
+leaf meta 13 "\x01ak"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list4
 inline vs.wasm.backend/d-bi
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/int-form
-type 1 [:all [t0 t1] [] [:fn [[t0 t1 :long] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1 :long] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 typed 0 any,any,long>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-field-read" ["cx" "t" "ak"] [1 :let "off" [2 :any "no-axiom bit-shift-right"] [3 :if [4 :any "no-axiom ="] [5 :call "vs.wasm.backend/d-bi" [6 :var "cx"] [7 :call "vs.compiler-utils/dsl-list4" [8 :any "op quote"] [9 :var "t"] [10 :const :kw] [11 :var "off"]]] [12 :let "noff" [13 :call "vs.jit-wasm/wasm-intern-str" [14 :const :other]] [15 :if [16 :any "no-axiom <"] [17 :call "vs.wasm.backend/gap!" [18 :const :other]] [19 :call "vs.wasm.backend/dcall-form" [20 :var "cx"] [21 :call "vs.compiler-utils/dsl-list1" [22 :call "vs.compiler-utils/dsl-list3" [23 :any "op quote"] [24 :var "t"] [25 :call "vs.wasm.backend/int-form" [26 :var "off"]]]] [27 :var "noff"] [28 :call "vs.jit-wasm/wu-fi-d1"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

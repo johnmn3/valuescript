@@ -1,35 +1,53 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-literal
 source src/vs/jit_wasm.vs
-span sha256:57eadd922ef57318c0dd12d2332a6e6b56054629a1c15e359790e69af2667c78 5077
-module fn fn.wasm sha256:469d2d60f5a84ffe11177ee16de836d58a7ccdad4d97bddff1559d108877918a 4875 kind=1
+span sha256:be628aa43d2cd76d9c810c0e40dd08671c57a3a4bbd1707f57c1bfdc4b4306a6 5100
+module fn fn.wasm sha256:4152bd468b7c5b9026ed67088a67b605461194d04084810951dcbac1e238632e 8886 kind=1
+module meta meta.wasm sha256:e856b2143259e6785dc2f3891483506e153fa2824baead5bc93cf943cdd2f5ff 684 kind=0
 leaf fn 0 "kind"
 leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "values-equal"
-leaf fn 3 "value"
-leaf fn 4 "greater-or-equal"
-leaf fn 5 "less-or-equal"
-leaf fn 6 "vs.jit.wasm-builder/i32-const-int"
-leaf fn 7 "vs.jit.wasm-builder/f64-const"
-leaf fn 8 "vs.jit-wasm/uni-flag"
-leaf fn 9 "vs.jit.wasm-builder/i32-const"
-leaf fn 10 "vs.jit-wasm/boolbox-abi"
-leaf fn 11 "vs.jit-wasm/boxnil-fi"
-leaf fn 12 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 13 "vs.jit-wasm/wh-fi-box-i32"
-leaf fn 14 "vs.jit-wasm/w6-mt-host"
-leaf fn 15 "vs.jit-wasm/boxbool-fi"
-leaf fn 16 "vs.jit-wasm/lit-float"
-leaf fn 17 "vs.jit-wasm/-w1istr"
-leaf fn 18 "vs.jit-wasm/emit-gap"
-leaf fn 19 "vs.ir/vs-lookup-string"
-leaf fn 20 "greater-than"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "value"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "vs.core/num-le"
+leaf fn 7 "vs.jit.wasm-builder/i32-const-int"
+leaf fn 8 "vs.jit.wasm-builder/f64-const"
+leaf fn 9 "vs.jit-wasm/uni-flag"
+leaf fn 10 "vs.jit.wasm-builder/i32-const"
+leaf fn 11 "vs.jit-wasm/boolbox-abi"
+leaf fn 12 "vs.jit-wasm/boxnil-fi"
+leaf fn 13 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 14 "vs.jit-wasm/wh-fi-box-i32"
+leaf fn 15 "vs.jit-wasm/w6-mt-host"
+leaf fn 16 "vs.jit-wasm/boxbool-fi"
+leaf fn 17 "vs.jit-wasm/lit-float"
+leaf fn 18 "vs.jit-wasm/-w1istr"
+leaf fn 19 "vs.core/num-lt"
+leaf fn 20 "vs.jit-wasm/emit-gap"
+leaf fn 21 "vs.ir/vs-lookup-string"
+leaf fn 22 "vs.core/num-gt"
+leaf fn 23 "vs.core/num-bnot"
+leaf fn 24 "vs.core/num-sub"
+leaf fn 25 "vs.core/num-double"
+leaf meta 0 "vs.jit-wasm/w5-emit-literal"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-emit-literal"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01node"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-lit-int
 inline vs.jit-wasm/ir-lit-kind
 inline vs.jit-wasm/w1-emit-interned
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-emit-literal" ["mb" "node"] [1 :let "kind" [2 :call "vs.jit-wasm/ir-lit-kind" [3 :var "node"]] [4 :if [5 :any "no-axiom ="] [6 :let "v" [7 :call "vs.jit-wasm/ir-lit-int" [8 :var "node"]] [9 :if [10 :let "and__0" [11 :any "no-axiom >="] [12 :if [13 :var "and__0"] [14 :any "no-axiom <="] [15 :var "and__0"]]] [16 :let "_" [17 :call "vs.jit.wasm-builder/i32-const-int" [18 :var "mb"] [19 :var "v"]] [20 :const 127]] [21 :let "_'1" [22 :call "vs.jit.wasm-builder/f64-const" [23 :var "mb"] [24 :var "v"]] [25 :const 124]]]] [26 :if [27 :any "no-axiom ="] [28 :if [29 :call "vs.jit-wasm/uni-flag" [30 :var "mb"]] [31 :let "_'2" [32 :call "vs.jit.wasm-builder/i32-const" [33 :var "mb"] [34 :const 0]] [35 :let "_'3" [36 :if [37 :call "vs.jit-wasm/boolbox-abi" [38 :var "mb"]] [39 :call "vs.jit.wasm-builder/wasm-buffer-call" [40 :var "mb"] [41 :call "vs.jit-wasm/boxnil-fi" [42 :var "mb"]]] [43 :call "vs.jit.wasm-builder/wasm-buffer-call" [44 :var "mb"] [45 :call "vs.jit-wasm/wh-fi-box-i32"]]] [46 :call "vs.jit-wasm/w6-mt-host"]]] [47 :let "_'4" [48 :call "vs.jit.wasm-builder/i32-const" [49 :var "mb"] [50 :const 0]] [51 :const 127]]] [52 :if [53 :any "no-axiom ="] [54 :if [55 :call "vs.jit-wasm/uni-flag" [56 :var "mb"]] [57 :let "_'5" [58 :call "vs.jit.wasm-builder/i32-const" [59 :var "mb"] [60 :const 1]] [61 :let "_'6" [62 :if [63 :call "vs.jit-wasm/boolbox-abi" [64 :var "mb"]] [65 :call "vs.jit.wasm-builder/wasm-buffer-call" [66 :var "mb"] [67 :call "vs.jit-wasm/boxbool-fi" [68 :var "mb"]]] [69 :call "vs.jit.wasm-builder/wasm-buffer-call" [70 :var "mb"] [71 :call "vs.jit-wasm/wh-fi-box-i32"]]] [72 :call "vs.jit-wasm/w6-mt-host"]]] [73 :let "_'7" [74 :call "vs.jit.wasm-builder/i32-const" [75 :var "mb"] [76 :const 1]] [77 :const 127]]] [78 :if [79 :any "no-axiom ="] [80 :if [81 :call "vs.jit-wasm/uni-flag" [82 :var "mb"]] [83 :let "_'8" [84 :call "vs.jit.wasm-builder/i32-const" [85 :var "mb"] [86 :const 0]] [87 :let "_'9" [88 :if [89 :call "vs.jit-wasm/boolbox-abi" [90 :var "mb"]] [91 :call "vs.jit.wasm-builder/wasm-buffer-call" [92 :var "mb"] [93 :call "vs.jit-wasm/boxbool-fi" [94 :var "mb"]]] [95 :call "vs.jit.wasm-builder/wasm-buffer-call" [96 :var "mb"] [97 :call "vs.jit-wasm/wh-fi-box-i32"]]] [98 :call "vs.jit-wasm/w6-mt-host"]]] [99 :let "_'10" [100 :call "vs.jit.wasm-builder/i32-const" [101 :var "mb"] [102 :const 0]] [103 :const 127]]] [104 :if [105 :any "no-axiom ="] [106 :let "_'11" [107 :call "vs.jit.wasm-builder/f64-const" [108 :var "mb"] [109 :call "vs.jit-wasm/lit-float" [110 :var "node"]]] [111 :const 124]] [112 :if [113 :let "and__0'1" [114 :any "no-axiom ="] [115 :if [116 :var "and__0'1"] [117 :call "vs.jit-wasm/uni-flag" [118 :var "mb"]] [119 :var "and__0'1"]]] [120 :let "_'12" [121 :call "vs.jit-wasm/w1-emit-interned" [122 :var "mb"] [123 :var "node"]] [124 :call "vs.jit-wasm/w6-mt-host"]] [125 :if [126 :let "and__0'2" [127 :any "no-axiom ="] [128 :if [129 :var "and__0'2"] [130 :call "vs.jit-wasm/uni-flag" [131 :var "mb"]] [132 :var "and__0'2"]]] [133 :let "_'13" [134 :call "vs.jit-wasm/w1-emit-interned" [135 :var "mb"] [136 :var "node"]] [137 :call "vs.jit-wasm/w6-mt-host"]] [138 :if [139 :let "and__0'3" [140 :any "no-axiom ="] [141 :if [142 :var "and__0'3"] [143 :call "vs.jit-wasm/uni-flag" [144 :var "mb"]] [145 :var "and__0'3"]]] [146 :let "_'14" [147 :call "vs.jit-wasm/w1-emit-interned" [148 :var "mb"] [149 :var "node"]] [150 :call "vs.jit-wasm/w6-mt-host"]] [151 :if [152 :let "or__0" [153 :any "no-axiom ="] [154 :if [155 :var "or__0"] [156 :var "or__0"] [157 :let "or__1" [158 :any "no-axiom ="] [159 :if [160 :var "or__1"] [161 :var "or__1"] [162 :any "no-axiom ="]]]]] [163 :let "_'15" [164 :call "vs.jit-wasm/w1-emit-interned" [165 :var "mb"] [166 :var "node"]] [167 :const 127]] [168 :if [169 :any "no-axiom ="] [170 :let "s" [171 :call "vs.ir/vs-lookup-string" [172 :call "vs.jit-wasm/ir-lit-int" [173 :var "node"]]] [174 :let "n" [175 :if [176 :any "no-axiom nil?"] [177 :const 0] [178 :call "vs.jit-wasm/frame-count" [179 :var "s"]]] [180 :let "neg" [181 :if [182 :any "no-axiom >"] [183 :any "no-axiom ="] [184 :const :false]] [185 :let "i0" [186 :if [187 :var "neg"] [188 :const 1] [189 :const 0]] [190 :if [191 :let "or__0'1" [192 :any "no-axiom <="] [193 :if [194 :var "or__0'1"] [195 :var "or__0'1"] [196 :any "no-axiom >"]]] [197 :call "vs.jit-wasm/emit-gap"] [198 :let "v'1" [199 :loop [["i" [200 :var "i0"]] ["acc" [201 :const :other]]] [202 :if [203 :any "no-axiom >="] [204 :var "acc"] [205 :let "b" [206 :any "no-axiom bit-and"] [207 :if [208 :let "and__0'4" [209 :any "no-axiom >="] [210 :if [211 :var "and__0'4"] [212 :any "no-axiom <="] [213 :var "and__0'4"]]] [214 :recur [215 :any "no-axiom inc"] [216 :any "no-axiom +"]] [217 :call "vs.jit-wasm/emit-gap"]]]]] [218 :let "_'16" [219 :call "vs.jit.wasm-builder/f64-const" [220 :var "mb"] [221 :if [222 :var "neg"] [223 :any "no-axiom -"] [224 :var "v'1"]]] [225 :const 124]]]]]]]] [226 :call "vs.jit-wasm/emit-gap"]]]]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

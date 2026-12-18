@@ -1,31 +1,46 @@
 vs-record 1
 name vs.analyzer/agg-walk-shifts
 source src/vs/analyzer.vs
-span sha256:88dc15ff859783e800331d571a5f459e2133216c354b602cb01dadafc6f1b47e 572
-module fn fn.wasm sha256:c0185ced57d350a1a968ac5ede759c70aa87743bce4d1a3ee7376589ffd54299 1704 kind=1
+span sha256:d4407e0b829ae386aba0b333685ae9f16f502070ca8507dd75576d71ab6ff8f7 656
+module fn fn.wasm sha256:d7a61fba1f34799487c7499f1581881a209b358b2f12edffc4495287f2962dd5 2560 kind=1
+module meta meta.wasm sha256:45c5dbbbb03ff899b1b80369697932c07a6fe3c8053aff764935ff0909964f56 684 kind=0
 leaf fn 0 "vs.analyzer/agg-shifts"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.analyzer/reader-accum-new"
 leaf fn 4 "vs.analyzer/make-vector"
 leaf fn 5 "vs.analyzer/f1-mode"
-leaf fn 6 "values-equal"
-leaf fn 7 "VS_F1"
-leaf fn 8 "System/getenv"
-leaf fn 9 "0"
-leaf fn 10 "reset!"
-leaf fn 11 "vs.analyzer/agg-has-redefs?"
-leaf fn 12 "form-count"
-leaf fn 13 "js-nth"
-leaf fn 14 "vs.analyzer/reader-accum-push"
-leaf fn 15 "vs.analyzer-scope/nsc-name"
-leaf fn 16 "/"
-leaf fn 17 "str"
-leaf fn 18 "vs.analyzer/accumulator-2"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "VS_F1"
+leaf fn 9 "System/getenv"
+leaf fn 10 "0"
+leaf fn 11 "reset!"
+leaf fn 12 "vs.analyzer/agg-has-redefs?"
+leaf fn 13 "form-count"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "js-nth"
+leaf fn 16 "vs.analyzer/reader-accum-push"
+leaf fn 17 "vs.analyzer-scope/nsc-name"
+leaf fn 18 "/"
+leaf fn 19 "str"
+leaf fn 20 "vs.analyzer/accumulator-2"
+leaf meta 0 "vs.analyzer/agg-walk-shifts"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01agg-walk-shifts"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-on?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/agg-walk-shifts" ["form" "ns"] [1 :let "s0" [2 :any "dom deref"] [3 :let "s" [4 :if [5 :any "no-axiom nil?"] [6 :call "vs.analyzer/make-vector" [7 :call "vs.analyzer/reader-accum-new"]] [8 :var "s0"]] [9 :if [10 :if [11 :call "vs.analyzer/f1-on?"] [12 :const :false] [13 :call "vs.analyzer/agg-has-redefs?" [14 :var "form"]]] [15 :let "n" [16 :any "no-axiom form-count"] [17 :call "vs.analyzer/make-vector" [18 :call "vs.analyzer/reader-accum-push" [19 :loop [["i" [20 :const 0]] ["a" [21 :call "vs.analyzer/reader-accum-new"]]] [22 :if [23 :any "no-axiom <"] [24 :recur [25 :any "no-axiom +"] [26 :call "vs.analyzer/reader-accum-push" [27 :var "a"] [28 :any "no-axiom form-nth"]]] [29 :var "a"]]] [30 :call "vs.analyzer/make-vector" [31 :call "vs.analyzer/accumulator-2" [32 :any "str of other than a text and a raw number"] [33 :const 2147483647]]]]]] [34 :var "s"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

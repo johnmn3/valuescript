@@ -1,9 +1,9 @@
-=
+clojure.core/merge
 deref
 form-nth
+list
 reader-symbol-name
 reset!
-vs.analyzer-scope/nsc-lang?
 vs.analyzer-scope/nsc-mark-private!
 vs.analyzer/apply-macro
 vs.analyzer/def-meta-form
@@ -13,6 +13,10 @@ vs.analyzer/defn-meta-form
 vs.analyzer/rt-loc-macro
 vs.analyzer/user-def-meta?
 vs.analyzer/vs-analyze
-vs.analyzer/vs-declare-lang
+vs.core/num-equals
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core

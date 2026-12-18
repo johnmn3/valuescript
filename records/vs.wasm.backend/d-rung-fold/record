@@ -2,25 +2,52 @@ vs-record 1
 name vs.wasm.backend/d-rung-fold
 source src/vs/wasm/backend.vs
 span sha256:1df8a8af4e3e4df6074ea6823cb8027a7f78509bda0343c7a9f6aea1daca1343 1847
-module fn fn.wasm sha256:948b7bcb477a0bb49eef7e54e1d6b06b358e242f4a8560885d63148c290f8bf2 3100 kind=1
-leaf fn 0 "vs.jit-wasm/w5-rung-mt"
-leaf fn 1 "vs.wasm.backend/d-rung-dbl-door"
-leaf fn 2 "vs.wasm.backend/d-emit-rung"
-leaf fn 3 "values-equal"
-leaf fn 4 "\x01wasm\x00+"
-leaf fn 5 "\x01wasm\x00-"
-leaf fn 6 "\x01wasm\x00*"
-leaf fn 7 "vs.compiler-utils/dsl-list3"
-leaf fn 8 "vs.jit-wasm/w5-mul-k-side"
-leaf fn 9 "vs.jit-wasm/w5-range-safe-env?"
-leaf fn 10 "vs.jit-wasm/w5-mul-k"
-leaf fn 11 "vs.wasm.backend/d-long-checked"
-leaf fn 12 "\x01wasm\x00f64-convert-i64"
-leaf fn 13 "vs.compiler-utils/dsl-list2"
+module fn fn.wasm sha256:2cb400ea8a52a8fd10343cc66ff89fe27a63672f2785efd8209bf3add9b30c5a 19705 kind=1
+module meta meta.wasm sha256:b966ca5f0814e86758a7da6c54c12de8c0dade8a3f8ba3b4c0023d48bad10c55 1223 kind=0
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "vs.jit-wasm/w5-rung-mt"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.wasm.backend/d-rung-dbl-door"
+leaf fn 6 "vs.wasm.backend/d-emit-rung"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "\x01wasm\x00+"
+leaf fn 9 "\x01wasm\x00-"
+leaf fn 10 "\x01wasm\x00*"
+leaf fn 11 "vs.core/rt-flist3"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "vs.jit-wasm/w5-mul-k-side"
+leaf fn 14 "vs.jit-wasm/w5-range-safe-env?"
+leaf fn 15 "vs.jit-wasm/w5-mul-k"
+leaf fn 16 "vs.wasm.backend/d-long-checked"
+leaf fn 17 "\x01wasm\x00f64-convert-i64"
+leaf fn 18 "vs.core/rt-flist2"
+leaf meta 0 "vs.wasm.backend/d-rung-fold"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-rung-fold"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-rung-fold: the left fold of a vs.core/num-add / sub / mul over rung operands \xe2\x80\x94 the accumulator form against the next operand,\x0a   a long accumulator meeting a Double converted first (f64.convert_i64_s), a long operand meeting a Double accumulator after it.\x0a   Pair 2 (unit N): an operand the rung does not class \xe2\x80\x94 the first, or one meeting a Double accumulator (jw/w5-rung-dd-fold-mt\x0a   admits no other) \xe2\x80\x94 through THE DOUBLE DOOR (d-rung-dbl-door)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01node"
+leaf meta 13 "\x01env"
+leaf meta 14 "\x01op"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
 inline vs.wasm.backend/d-dbl-op
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/w5-rung-op"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-rung-fold" ["cx" "node" "env" "op"] [1 :let "argc" [2 :call "vs.jit-wasm/ir-call-argc" [3 :var "node"]] [4 :let "a0" [5 :call "vs.jit-wasm/call-arg" [6 :var "node"] [7 :const 0]] [8 :let "c0" [9 :call "vs.jit-wasm/w5-rung-mt" [10 :var "a0"] [11 :var "env"]] [12 :loop [["i" [13 :const 1]] ["acc" [14 :if [15 :any "no-axiom <"] [16 :call "vs.wasm.backend/d-rung-dbl-door" [17 :var "cx"] [18 :var "a0"] [19 :var "env"]] [20 :call "vs.wasm.backend/d-emit-rung" [21 :var "cx"] [22 :var "a0"] [23 :var "env"] [24 :var "c0"]]]] ["ca" [25 :if [26 :any "no-axiom <"] [27 :const 243] [28 :var "c0"]]]] [29 :if [30 :any "no-axiom <"] [31 :let "a" [32 :call "vs.jit-wasm/call-arg" [33 :var "node"] [34 :var "i"]] [35 :let "ci" [36 :call "vs.jit-wasm/w5-rung-mt" [37 :var "a"] [38 :var "env"]] [39 :if [40 :any "no-axiom <"] [41 :recur [42 :any "no-axiom inc"] [43 :call "vs.wasm.backend/d-dbl-op" [44 :var "op"] [45 :var "acc"] [46 :call "vs.wasm.backend/d-rung-dbl-door" [47 :var "cx"] [48 :var "a"] [49 :var "env"]]] [50 :const 243]] [51 :if [52 :let "and__0" [53 :any "no-axiom ="] [54 :if [55 :var "and__0"] [56 :any "no-axiom ="] [57 :var "and__0"]]] [58 :let "ks" [59 :call "vs.jit-wasm/w5-mul-k-side" [60 :var "node"] [61 :var "op"] [62 :var "i"]] [63 :recur [64 :any "no-axiom inc"] [65 :if [66 :call "vs.jit-wasm/w5-range-safe-env?" [67 :var "node"] [68 :var "env"]] [69 :call "vs.compiler-utils/dsl-list3" [70 :if [71 :any "no-axiom ="] [72 :any "op quote"] [73 :if [74 :any "no-axiom ="] [75 :any "op quote"] [76 :any "op quote"]]] [77 :var "acc"] [78 :call "vs.wasm.backend/d-emit-rung" [79 :var "cx"] [80 :var "a"] [81 :var "env"] [82 :const 242]]] [83 :call "vs.wasm.backend/d-long-checked" [84 :var "cx"] [85 :var "node"] [86 :var "op"] [87 :var "acc"] [88 :call "vs.wasm.backend/d-emit-rung" [89 :var "cx"] [90 :var "a"] [91 :var "env"] [92 :const 242]] [93 :const 2] [94 :var "ks"] [95 :call "vs.jit-wasm/w5-mul-k" [96 :var "node"] [97 :var "i"] [98 :var "ks"]]]] [99 :const 242]]] [100 :if [101 :any "no-axiom ="] [102 :recur [103 :any "no-axiom inc"] [104 :call "vs.wasm.backend/d-dbl-op" [105 :var "op"] [106 :call "vs.compiler-utils/dsl-list2" [107 :any "op quote"] [108 :var "acc"]] [109 :call "vs.wasm.backend/d-emit-rung" [110 :var "cx"] [111 :var "a"] [112 :var "env"] [113 :const 243]]] [114 :const 243]] [115 :if [116 :any "no-axiom ="] [117 :recur [118 :any "no-axiom inc"] [119 :call "vs.wasm.backend/d-dbl-op" [120 :var "op"] [121 :var "acc"] [122 :call "vs.compiler-utils/dsl-list2" [123 :any "op quote"] [124 :call "vs.wasm.backend/d-emit-rung" [125 :var "cx"] [126 :var "a"] [127 :var "env"] [128 :const 242]]]] [129 :const 243]] [130 :recur [131 :any "no-axiom inc"] [132 :call "vs.wasm.backend/d-dbl-op" [133 :var "op"] [134 :var "acc"] [135 :call "vs.wasm.backend/d-emit-rung" [136 :var "cx"] [137 :var "a"] [138 :var "env"] [139 :const 243]]] [140 :const 243]]]]]]]] [141 :var "acc"]]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

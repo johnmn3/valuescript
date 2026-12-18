@@ -2,11 +2,31 @@ vs-record 1
 name vs.analyzer-scope/-name-hash
 source src/vs/analyzer_scope.vs
 span sha256:6775e843fe86fb68bdf6f681c4b5612e21aec965710ec2e21c64eb8bb12a83b2 989
-module fn fn.wasm sha256:396678daf9fab33885e652a4ae0d8dbd959eee4fc728f9a891f4caddae8e30d2 1168 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:745be0ab27560c9215f1d67fb7ba7bcd3d477f52669209913303b8cfc33b60a0 3142 kind=1
+module meta meta.wasm sha256:100313612f19399d74771dd693d707376597feef8dd6cc5182e53d237db8bc7a 1269 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/num-sub"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.core/num-bnot"
+leaf fn 5 "vs.core/num-mul"
+leaf meta 0 "vs.analyzer-scope/-name-hash"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-name-hash"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "a name's probe hash over its leaf's bytes, a word at a time (a STRING leaf: length @+16, bytes from +24 \xe2\x80\x94 read as\x0a   jit_wasm.vs -cid-leaf reads them), the last word masked to the length (the bytes past it are whatever the block\x0a   held); h*31 xor word, kept to 24 bits so every step stays an i32. The compiler's own code: MEASURED with (hash k)\x0a   gen-1's smoke compile trapped at stage 2 (`X 2 0 3201 hash`, not a callee in the builder), and with (.charCodeAt\x0a   k i) THE LINK dropped the member (DROP_HC: an interop call) and left it unresolved"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01k"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer-scope/frame-count"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/-name-hash" ["k"] [1 :let "n" [2 :call "vs.analyzer-scope/frame-count" [3 :var "k"]] [4 :loop [["i" [5 :const 0]] ["h" [6 :var "n"]]] [7 :if [8 :any "no-axiom <"] [9 :let "m" [10 :any "no-axiom -"] [11 :let "w" [12 :call "vs.analyzer-scope/frame-slot-int" [13 :var "k"] [14 :var "i"]] [15 :let "w'1" [16 :if [17 :any "no-axiom ="] [18 :any "no-axiom bit-and"] [19 :if [20 :any "no-axiom ="] [21 :any "no-axiom bit-and"] [22 :if [23 :any "no-axiom ="] [24 :any "no-axiom bit-and"] [25 :var "w"]]]] [26 :recur [27 :any "no-axiom +"] [28 :any "no-axiom bit-and"]]]]] [29 :var "h"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

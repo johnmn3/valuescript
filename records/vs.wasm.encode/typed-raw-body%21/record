@@ -2,34 +2,58 @@ vs-record 1
 name vs.wasm.encode/typed-raw-body!
 source src/vs/wasm/encode.vs
 span sha256:c9b96fbdc1948f8204b33d049bd07d8a64a1e97b2f3dcddd53c2b5d79bcee90c 1299
-module fn fn.wasm sha256:85f0c7766feb6e1718997f3033987c90ee0173894311a83f8bc671236c4c7b1f 2049 kind=1
-leaf fn 0 "vs.compiler-utils/form-nth"
+module fn fn.wasm sha256:fff2b030afb78676a57e3e45864893ed4f0a4b219d22f83d94e7aa748bd85fc9 2285 kind=1
+module meta meta.wasm sha256:8160d89c067a778a7ac1e7bb5d4132a58dce4e11e12fbbe320d221565d2ef891 1316 kind=0
+leaf fn 0 "vs.form-runtime/formNth"
 leaf fn 1 "nth"
 leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-length"
 leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-uleb5-ph"
 leaf fn 4 "vs.jit-wasm/w5-emit-local-decls"
 leaf fn 5 "vs.jit.wasm-builder/i32-const"
-leaf fn 6 "vs.compiler-utils/dsl-form?"
-leaf fn 7 "vs.compiler-utils/form-count"
-leaf fn 8 "greater-than"
+leaf fn 6 "vs.form-runtime/isList"
+leaf fn 7 "vs.form-runtime/formCount"
+leaf fn 8 "vs.core/num-gt"
 leaf fn 9 "\x01wasm\x00let"
-leaf fn 10 "values-equal"
-leaf fn 11 "vs.compiler-utils/dsl-list0"
+leaf fn 10 "vs.core/num-equals"
+leaf fn 11 "vs.core/rt-flist0"
 leaf fn 12 "vs.wasm.encode/do!"
-leaf fn 13 "vs.jit-wasm/rt-pos-enter"
-leaf fn 14 "vs.wasm.encode/enc-form!"
-leaf fn 15 "vs.jit-wasm/rt-pos-leave"
-leaf fn 16 "any"
-leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 18 "double"
-leaf fn 19 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 20 "vs.jit.wasm-builder/patch-uleb5"
-leaf fn 21 "\x02:ok"
+leaf fn 13 "vs.compiler-utils/form-nth"
+leaf fn 14 "vs.jit-wasm/rt-pos-enter"
+leaf fn 15 "vs.wasm.encode/enc-form!"
+leaf fn 16 "vs.jit-wasm/rt-pos-leave"
+leaf fn 17 "vs.core/rt-lng-bits"
+leaf fn 18 "any"
+leaf fn 19 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 20 "double"
+leaf fn 21 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 22 "vs.core/num-sub"
+leaf fn 23 "vs.jit.wasm-builder/patch-uleb5"
+leaf fn 24 "\x02:ok"
+leaf meta 0 "vs.wasm.encode/typed-raw-body!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01typed-raw-body!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "THE RAW INSTANCE's code entry, from the backend's [body tag]: $entry's local declarations (lbytes), `i32.const tag`, the\x0a   body encoded under the state st (its params at the signature's valtypes), then for tag 1 the host offset made the result's\x0a   payload as the boxing adapter makes it (jit_wasm.vs w5-emit-typed-instance: i64.extend_i32_u for a long or double result,\x0a   then f64.reinterpret_i64 for a double); tag 0's payload is the raw long. The answer (tag, payload) is the stack at the end"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01st"
+leaf meta 12 "\x01lbytes"
+leaf meta 13 "\x01raw"
+leaf meta 14 "\x01sig"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "\x02:private"
+leaf meta 17 "zipmap"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list0
+inline vs.compiler-utils/form-nth
 inline vs.wasm.encode/enc!
 inline vs.wasm.encode/head?
-type 1 [:all [t0 t1 t2 t3 t4] [[:Seqable t2 [:any [:no-summary "vs.compiler-utils/form-nth"]]] [:Seqable t3 t4]] [:fn [[t0 t1 t2 t3] :keyword]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/typed-raw-body!" ["st" "lbytes" "raw" "sig"] [1 :let "mb" [2 :call "vs.compiler-utils/form-nth" [3 :var "st"] [4 :const 0]] [5 :let "b" [6 :any "dom nth"] [7 :let "tag" [8 :any "dom nth"] [9 :let "r" [10 :any "dom nth"] [11 :let "sp" [12 :call "vs.jit.wasm-builder/wasm-buffer-length" [13 :var "mb"]] [14 :let "_" [15 :call "vs.jit.wasm-builder/wasm-buffer-uleb5-ph" [16 :var "mb"]] [17 :let "bs" [18 :call "vs.jit.wasm-builder/wasm-buffer-length" [19 :var "mb"]] [20 :let "_'1" [21 :call "vs.jit-wasm/w5-emit-local-decls" [22 :var "mb"] [23 :var "lbytes"]] [24 :let "_'2" [25 :call "vs.jit.wasm-builder/i32-const" [26 :var "mb"] [27 :var "tag"]] [28 :let "_'3" [29 :if [30 :call "vs.wasm.encode/head?" [31 :var "b"] [32 :any "op quote"]] [33 :call "vs.wasm.encode/do!" [34 :var "st"] [35 :var "b"] [36 :const 2] [37 :const nil] [38 :call "vs.compiler-utils/dsl-list0"]] [39 :call "vs.wasm.encode/enc!" [40 :var "st"] [41 :var "b"] [42 :const nil] [43 :call "vs.compiler-utils/dsl-list0"]]] [44 :let "_'4" [45 :if [46 :any "no-axiom ="] [47 :let "_'5" [48 :if [49 :any "no-axiom not"] [50 :call "vs.jit.wasm-builder/wasm-buffer-byte" [51 :var "mb"] [52 :const 173]] [53 :const nil]] [54 :if [55 :any "no-axiom ="] [56 :call "vs.jit.wasm-builder/wasm-buffer-byte" [57 :var "mb"] [58 :const 191]] [59 :const nil]]] [60 :const nil]] [61 :let "_'6" [62 :call "vs.jit.wasm-builder/wasm-buffer-end" [63 :var "mb"]] [64 :let "_'7" [65 :call "vs.jit.wasm-builder/patch-uleb5" [66 :var "mb"] [67 :var "sp"] [68 :any "no-axiom -"]] [69 :const :kw]]]]]]]]]]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t4] [:Seqable t2 :long] [:Seqable t3 t5]] [:fn [[t0 [:or :nil t1] t2 t3] :keyword]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

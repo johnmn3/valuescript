@@ -3,10 +3,25 @@ name vs.wasm.backend/cx-self
 source src/vs/wasm/backend.vs
 span sha256:2c37c297ff9ef843ca86dbd86d3c4a2b73ef71353dc7ba7cd11c965372534575 67
 module fn fn.wasm sha256:12a5d1b3892214247b4ee24bdfcb01631ece25a093e3969df82cac9e8b7e28f7 368 kind=1
+module meta meta.wasm sha256:a32a024ad8b22dfc68365545664e1ae471760e3689b140b033ced842767b2686 736 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/form-nth"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/cx-self" ["cx"] [1 :call "vs.compiler-utils/form-nth" [2 :var "cx"] [3 :const 1]]]
-cost none :callee 1
+leaf meta 0 "vs.wasm.backend/cx-self"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cx-self"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the frame's $entry funcidx"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/formNth"]]]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

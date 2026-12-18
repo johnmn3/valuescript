@@ -1,13 +1,14 @@
 vs-record 1
 name vs.core/prog-h-pr-reader-obj
 source src/vs/core.vs
-span sha256:c83a6c960e3a1cffbc2077aec01538499013db43cd0f1cdd8f57210ac7a433f3 428
-module fn fn.wasm sha256:ef4aa8cb99da141f79962037052d6a38015f536529e2d72081812e3c04607b3b 979 kind=1
+span sha256:9435d4c07debe56f2a2b1cb21662517a6c87512af6167ec38717d5a2025bcd2c 516
+module fn fn.wasm sha256:7e7fa28bc3c8464c4d25eb4f2d88e6148f76a1eeecd633a67c31b09d076f1fd5 1015 kind=1
+module meta meta.wasm sha256:a046267fe2e29fa6b44bbc2a073679b904c4ad9423326582b4f587ff7683f9f5 670 kind=0
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/-c2-get3"
 leaf fn 3 "clojure.lang.TaggedLiteral"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "#"
 leaf fn 6 "\x02:tag"
 leaf fn 7 "vs.core/vs-pr-str"
@@ -19,9 +20,20 @@ leaf fn 12 "\x02:splicing?"
 leaf fn 13 "vs.core/rt-truthy?"
 leaf fn 14 "#?@"
 leaf fn 15 "#?"
+leaf meta 0 "vs.core/prog-h-pr-reader-obj"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-pr-reader-obj"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-scat"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-pr-reader-obj" ["x"] [1 :let "t" [2 :any "no-axiom vs.core/-c2-get3"] [3 :if [4 :any "no-axiom ="] [5 :any "no-axiom vs.core/rt-scat"] [6 :if [7 :any "no-axiom ="] [8 :any "no-axiom vs.core/rt-scat"] [9 :any "no-axiom vs.core/rt-nil"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

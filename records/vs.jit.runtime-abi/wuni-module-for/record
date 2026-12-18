@@ -2,30 +2,44 @@ vs-record 1
 name vs.jit.runtime-abi/wuni-module-for
 source src/vs/jit/runtime_abi.vs
 span sha256:1dd9bf3cd9dff7fcd0f5c73be31ad7e13d55b8f2a5d1a716b4b3364f09409455 1336
-module fn fn.wasm sha256:feb044f47f0cc248b214e2a3c41897703d2754d871eaab3cd05857eced9856f9 1353 kind=1
+module fn fn.wasm sha256:6244ea8309608ab2100b66ae7c96437d9785c926b1edd4fe7ea45fa62db3197b 1991 kind=1
+module meta meta.wasm sha256:63ee6acd7f4255eb86890fde6eebb62d74645a68d8b31d06f0124e2c22863e90 698 kind=0
 leaf fn 0 "vs.jit-wasm/uni-self-name-id"
 leaf fn 1 "vs.jit-wasm/w5-frame-def-set!"
 leaf fn 2 "vs.jit.runtime-abi/uni-frame-mode"
 leaf fn 3 "lookup-value"
 leaf fn 4 "deref"
-leaf fn 5 "values-equal"
-leaf fn 6 "VS_UNI_FRAME"
-leaf fn 7 "System/getenv"
-leaf fn 8 "bytes"
-leaf fn 9 "why"
-leaf fn 10 "reset!"
-leaf fn 11 "vs.jit.runtime-abi/wuni-module-for-bytes"
-leaf fn 12 "vs.wasm.backend/gap-why?"
-leaf fn 13 "UNI-TRACE frame"
-leaf fn 14 "println"
-leaf fn 15 "vs.wasm.backend/uni-module"
-leaf fn 16 "UNI-TRACE framed"
-leaf fn 17 "vs.wasm.encode/write-uni-module!"
-leaf fn 18 "UNI-TRACE encoded"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "VS_UNI_FRAME"
+leaf fn 8 "System/getenv"
+leaf fn 9 "bytes"
+leaf fn 10 "why"
+leaf fn 11 "reset!"
+leaf fn 12 "vs.jit.runtime-abi/wuni-module-for-bytes"
+leaf fn 13 "vs.wasm.backend/gap-why?"
+leaf fn 14 "UNI-TRACE frame"
+leaf fn 15 "println"
+leaf fn 16 "vs.wasm.backend/uni-module"
+leaf fn 17 "UNI-TRACE framed"
+leaf fn 18 "vs.wasm.encode/write-uni-module!"
+leaf fn 19 "UNI-TRACE encoded"
+leaf meta 0 "vs.jit.runtime-abi/wuni-module-for"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.runtime-abi"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wuni-module-for"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01irfn"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit.runtime-abi/uni-frame-bytes?
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.runtime-abi/wuni-module-for" ["mb" "irfn"] [1 :let "_" [2 :call "vs.jit-wasm/w5-frame-def-set!" [3 :call "vs.jit-wasm/uni-self-name-id" [4 :var "mb"]] [5 :var "irfn"]] [6 :if [7 :call "vs.jit.runtime-abi/uni-frame-bytes?"] [8 :call "vs.jit.runtime-abi/wuni-module-for-bytes" [9 :var "mb"] [10 :var "irfn"]] [11 :if [12 :call "vs.wasm.backend/gap-why?"] [13 :let "_'1" [14 :any "no-axiom println"] [15 :let "form" [16 :call "vs.wasm.backend/uni-module" [17 :var "irfn"]] [18 :let "_'2" [19 :any "no-axiom println"] [20 :let "r" [21 :call "vs.wasm.encode/write-uni-module!" [22 :var "mb"] [23 :var "form"]] [24 :let "_'3" [25 :any "no-axiom println"] [26 :var "r"]]]]]] [27 :call "vs.wasm.encode/write-uni-module!" [28 :var "mb"] [29 :call "vs.wasm.backend/uni-module" [30 :var "irfn"]]]]]]]
-cost none :callee 3
+type 1 [:all [t0 t1 t2] [[:Join :long t1 t2] [:Join [:tuple [:or :nil t0] [:any [:arity "vs.core/num-add" 3]] [:vec [:any [:no-instance :Seqable "[:tuple]"]]] :nil] :nil :nil] [:Join [:tuple [:or :nil t1] [:or :nil :string] [:any :ambiguous]] :nil :nil] [:Join [:tuple t0 [:any [:no-instance :Seqable "[:tuple]"]] :long] :nil :nil]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

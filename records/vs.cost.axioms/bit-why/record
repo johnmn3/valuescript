@@ -3,10 +3,20 @@ name vs.cost.axioms/bit-why
 source src/vs/cost/axioms.vs
 span sha256:796d226b1144da82d1849631f71be801904d78ba7722566633dc16bd8d12bf01 139
 module value value.wasm sha256:fe46e9a3cd58c2d79cf9794720734f5ad1f62ba619d05120fb9e724fe1644c9d 430 kind=2
+module meta meta.wasm sha256:867239403f05aa9f690fe5a20012986bcb457f07ec28e3a9e183cbcdc09312a7 617 kind=0
 leaf value 0 "src/vs/wasm/backend.vs:916 d-rung-bit: one i64 instruction on in-flight operands (jit_wasm.vs:7778 w5-bitwise?)"
+leaf meta 0 "vs.cost.axioms/bit-why"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.axioms"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bit-why"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 :string
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.axioms/bit-why" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,23 +2,38 @@ vs-record 1
 name vs.analyzer/zh-mut-of
 source src/vs/analyzer.vs
 span sha256:4c1c6c529d48b4be3a854f37dd863d1972c683ef6f49b107c498c14fcbfff8d8 352
-module fn fn.wasm sha256:89a9b4f47999467b2b37f57fcc1ff5f24e2a39eba969345d8a9e39cf345f9658 2372 kind=1
+module fn fn.wasm sha256:90235b3979bb211446c909b89b0395247c2c6c599e7d45866de1f794a906a830 2762 kind=1
+module meta meta.wasm sha256:097dd5b0a86bac99e29916aa3939402b2c2f007c65f075d7ef2f75ab84b4c6c9 686 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "values-equal"
-leaf fn 2 "js-nth"
-leaf fn 3 "assoc"
-leaf fn 4 "vs.analyzer/f1-core-head?"
-leaf fn 5 "assoc!"
-leaf fn 6 "conj"
-leaf fn 7 "conj!"
-leaf fn 8 "dissoc"
-leaf fn 9 "dissoc!"
-leaf fn 10 "disj"
-leaf fn 11 "disj!"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "vs.core/num-gt"
+leaf fn 3 "js-nth"
+leaf fn 4 "assoc"
+leaf fn 5 "vs.analyzer/f1-core-head?"
+leaf fn 6 "assoc!"
+leaf fn 7 "conj"
+leaf fn 8 "conj!"
+leaf fn 9 "dissoc"
+leaf fn 10 "dissoc!"
+leaf fn 11 "disj"
+leaf fn 12 "disj!"
+leaf meta 0 "vs.analyzer/zh-mut-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01zh-mut-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01locals"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/zh-core?
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:or :nil :string]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/zh-mut-of" ["x" "locals" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :if [4 :if [5 :any "no-axiom ="] [6 :call "vs.analyzer/zh-core?" [7 :var "x"] [8 :const :other] [9 :var "locals"] [10 :var "ns"]] [11 :const :false]] [12 :const :other] [13 :if [14 :if [15 :any "no-axiom ="] [16 :call "vs.analyzer/zh-core?" [17 :var "x"] [18 :const :other] [19 :var "locals"] [20 :var "ns"]] [21 :const :false]] [22 :const :other] [23 :if [24 :if [25 :any "no-axiom ="] [26 :call "vs.analyzer/zh-core?" [27 :var "x"] [28 :const :other] [29 :var "locals"] [30 :var "ns"]] [31 :const :false]] [32 :const :other] [33 :if [34 :if [35 :any "no-axiom ="] [36 :call "vs.analyzer/zh-core?" [37 :var "x"] [38 :const :other] [39 :var "locals"] [40 :var "ns"]] [41 :const :false]] [42 :const :other] [43 :const nil]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

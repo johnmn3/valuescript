@@ -2,16 +2,31 @@ vs-record 1
 name vs.analyzer-scope/nsc-register!
 source src/vs/analyzer_scope.vs
 span sha256:c55647f7ccf18ae4549d9ef5fd78c0758c11480e3b3c637bb33a3bba0da28b1a 229
-module fn fn.wasm sha256:65bb74b56b08a3b27b4c55cbfcdfa49e6d09470a4a95e2fbef9e27543e9c69b8 974 kind=1
+module fn fn.wasm sha256:a588b0413d81518b7991f572e475cb77438b65d6d8f4d5b8000b9867dbe8e718 1364 kind=1
+module meta meta.wasm sha256:445c6df1b958bb745ee1fc4f91b8e2ae5cf984adb2f62d60bf96ac10c207b11b 678 kind=0
 leaf fn 0 "vs.analyzer-scope/ns-registry"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.analyzer-scope/-list-append-off"
-leaf fn 5 "reset!"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.core/num-gt"
+leaf fn 6 "vs.core/num-sub"
+leaf fn 7 "vs.analyzer-scope/-list-append-off"
+leaf fn 8 "reset!"
+leaf meta 0 "vs.analyzer-scope/nsc-register!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01nsc-register!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ctx"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/nsc-register!" ["ctx"] [1 :let "l" [2 :any "dom deref"] [3 :let "n" [4 :if [5 :any "no-axiom ="] [6 :const 0] [7 :call "vs.analyzer-scope/frame-count" [8 :var "l"]]] [9 :if [10 :if [11 :any "no-axiom >"] [12 :any "no-axiom ="] [13 :const :false]] [14 :const nil] [15 :let "_" [16 :any "dom reset!"] [17 :const nil]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

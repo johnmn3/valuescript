@@ -1,19 +1,35 @@
 vs-record 1
 name vs.core/prog-h-kstat-vec
 source src/vs/core.vs
-span sha256:1180a4fe8e432a8189f990603b42f9ed2dfd121971fcf2d6c2a38ce132ceff7d 199
-module fn fn.wasm sha256:9673c46de1b80f9f8cf23da5463ede4b10b7068ece2b026b412f75a8d521a130 753 kind=1
+span sha256:5affd8d21bb925c6489b254e56979dc1be264732b68e095b02a671862b84aec1 231
+module fn fn.wasm sha256:421e86c56fed03fa2c2dbcaeaa453cccd5060f492464b3edb05699b782713db6 1413 kind=1
+module meta meta.wasm sha256:ce4730f58437bf8a9fba7ff7615ca5d9fde5be9a474bcb1a016b4d387a72d036 689 kind=0
 leaf fn 0 "vs.core/rt-accnew"
-leaf fn 1 "vs.core/rt-kstat-at"
-leaf fn 2 "vs.core/rt-accpush"
-leaf fn 3 "vs.core/rt-accvec"
-leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "vs.core/num-double"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "vs.core/rt-kstat-at"
+leaf fn 4 "vs.core/rt-accpush"
+leaf fn 5 "vs.core/rt-accvec"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/num-double"
+leaf meta 0 "vs.core/prog-h-kstat-vec"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-kstat-vec"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01from"
+leaf meta 11 "\x01n"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t1 :long t3]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-accvec"]]]]]
 typed 0 any,long,any>any fn$t0
 typed 1 any,double,any>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-kstat-vec" ["s" "from" "n"] [1 :let "b" [2 :any "no-axiom vs.core/rt-accnew"] [3 :loop [["i" [4 :const 0]]] [5 :if [6 :any "no-axiom <"] [7 :let "_" [8 :any "no-axiom vs.core/rt-accpush"] [9 :recur [10 :any "no-axiom +"]]] [11 :any "no-axiom vs.core/rt-accvec"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

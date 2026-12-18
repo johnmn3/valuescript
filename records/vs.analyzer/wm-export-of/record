@@ -2,13 +2,29 @@ vs-record 1
 name vs.analyzer/wm-export-of
 source src/vs/analyzer.vs
 span sha256:d9666c8b688136585790132550c40db7324be651156673cd1f27195fac1d7374 242
-module fn fn.wasm sha256:5738a90daed3447b2653ccf27c47b77850bc52bd529d391f709df0239432b2a3 862 kind=1
+module fn fn.wasm sha256:77eae83c21c40e9a5078f0cc3d38701723aac4c4fff7362f547b4b57d4a7741e 1122 kind=1
+module meta meta.wasm sha256:dde2f47bf3269d46c15457fceea5822bc84293915f88d371bc468b3930bcea29 696 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "values-equal"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/wm-export-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wm-export-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01exports"
+leaf meta 10 "\x01nm"
+leaf meta 11 "\x01kind"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "form-nth"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/wm-export-of" ["exports" "nm" "kind"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 0]]] [5 :if [6 :any "no-axiom <"] [7 :let "e" [8 :any "no-axiom form-nth"] [9 :if [10 :let "and__0" [11 :any "no-axiom ="] [12 :if [13 :var "and__0"] [14 :any "no-axiom ="] [15 :var "and__0"]]] [16 :var "e"] [17 :recur [18 :any "no-axiom +"]]]] [19 :const nil]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

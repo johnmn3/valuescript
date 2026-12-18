@@ -2,24 +2,44 @@ vs-record 1
 name vs.macros/-agg-stage-kind
 source src/vs/macros.vs
 span sha256:2bbf0ce608ec68c574f087f458357e44385490fd528b2c40cb261605d7560633 600
-module fn fn.wasm sha256:11922991437f6fc219e8088a91bc17bf7d6b35e56c649c318ab0db13b223ca20 5042 kind=1
+module fn fn.wasm sha256:d4feb2557ba5ae333f11e401692efeaf783d1b5f7a21a31d0fa38e58baf38dcb 7899 kind=1
+module meta meta.wasm sha256:a65a205c16ed4f941d382eb75e17940b6e2d035ea882ded7ad06867589c977b2 796 kind=0
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.form-runtime/formCount"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.macros/-fnth"
-leaf fn 4 "map"
-leaf fn 5 "vs.macros/-strict-eq"
-leaf fn 6 "filter"
-leaf fn 7 "remove"
-leaf fn 8 "keep"
-leaf fn 9 "str"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.macros/-fnth"
+leaf fn 5 "map"
+leaf fn 6 "vs.macros/-strict-eq"
+leaf fn 7 "filter"
+leaf fn 8 "remove"
+leaf fn 9 "keep"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "str"
+leaf meta 0 "vs.macros/-agg-stage-kind"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-agg-stage-kind"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "\x01macroheads"
+leaf meta 11 "\x01locals"
+leaf meta 12 "\x01defs"
+leaf meta 13 "\x01qprefix"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.macros/-agg-defs-name?
 inline vs.macros/-agg-in-strs?
 inline vs.macros/-agg-local?
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join [:or :nil t4] :nil t6] [:Join t6 :nil t5]] [:fn [[t0 t1 t2 t3 [:or :nil t4]] t5]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-agg-stage-kind" ["c" "macroheads" "locals" "defs" "qprefix"] [1 :if [2 :let "and__0" [3 :call "vs.form-runtime/isList" [4 :var "c"]] [5 :if [6 :var "and__0"] [7 :any "no-axiom ="] [8 :var "and__0"]]] [9 :let "h" [10 :call "vs.macros/-fnth" [11 :var "c"] [12 :const 0]] [13 :let "nm" [14 :if [15 :any "no-axiom reader-symbol?"] [16 :if [17 :any "no-axiom nil?"] [18 :any "no-axiom reader-symbol-name"] [19 :const nil]] [20 :const nil]] [21 :if [22 :let "and__0'1" [23 :var "nm"] [24 :if [25 :var "and__0'1"] [26 :let "and__1" [27 :let "or__0" [28 :call "vs.macros/-val-eq" [29 :var "nm"] [30 :const :other]] [31 :if [32 :var "or__0"] [33 :var "or__0"] [34 :let "or__1" [35 :call "vs.macros/-val-eq" [36 :var "nm"] [37 :const :other]] [38 :if [39 :var "or__1"] [40 :var "or__1"] [41 :let "or__2" [42 :call "vs.macros/-val-eq" [43 :var "nm"] [44 :const :other]] [45 :if [46 :var "or__2"] [47 :var "or__2"] [48 :call "vs.macros/-val-eq" [49 :var "nm"] [50 :const :other]]]]]]]] [51 :if [52 :var "and__1"] [53 :let "and__2" [54 :any "no-axiom not"] [55 :if [56 :var "and__2"] [57 :let "and__3" [58 :any "no-axiom not"] [59 :if [60 :var "and__3"] [61 :any "no-axiom not"] [62 :var "and__3"]]] [63 :var "and__2"]]] [64 :var "and__1"]]] [65 :var "and__0'1"]]] [66 :var "nm"] [67 :const nil]]]] [68 :const nil]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,17 +2,30 @@ vs-record 1
 name vs.core/prog-h-promise-ms
 source src/vs/core.vs
 span sha256:39f130570d67ef1a093073b20e1dbb6bd03aab270268156e3d5897a69ef51479 85
-module fn fn.wasm sha256:b9519492f0f7748521678f944db748f7e3eaaffacf1a6bc5b74bdf1467fe8658 693 kind=1
+module fn fn.wasm sha256:01d0fbacb401c1d48d52d0724fe090637123e45a7c05c500aeaf1fa41901dfdd 841 kind=1
+module meta meta.wasm sha256:7b294f57b6099401ee9d2f186217d022b3daebb3df81f5f9fd0bd07ab59ab0c0 665 kind=0
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/rt-trunc"
-leaf fn 2 "java.lang.ClassCastException"
-leaf fn 3 "deref: ms must be a number"
-leaf fn 4 "vs.core/prog-h-throwable"
-leaf fn 5 "throw-error"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "java.lang.ClassCastException"
+leaf fn 4 "deref: ms must be a number"
+leaf fn 5 "vs.core/prog-h-throwable"
+leaf fn 6 "throw-error"
+leaf meta 0 "vs.core/prog-h-promise-ms"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-promise-ms"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ms"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-await-timeout-ms
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-trunc"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-promise-ms" ["ms"] [1 :let "t" [2 :any "no-axiom vs.core/prog-h-await-timeout-ms"] [3 :if [4 :any "no-axiom <"] [5 :const 0] [6 :var "t"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

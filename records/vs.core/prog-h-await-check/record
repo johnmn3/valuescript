@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-await-check
 source src/vs/core.vs
-span sha256:628fc9b97bf5be9ca16bceb5f0adc1f752a07b75a12e1b608a4bbcdc203146a6 207
+span sha256:80c099b61e03d776a6080378506c62728177f2dbcc732d4a4cc696a34d9c6331 239
 module fn fn.wasm sha256:4d8f41e991fcb3227e60459240577422872a73c7832fdda74011f382a51c9f7c 802 kind=1
+module meta meta.wasm sha256:6a79919934540e08963f4fd6ec4f22adf9283b3cf2cccf68235aa523312111d5 650 kind=0
 leaf fn 0 "vs.core/rt-txn"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "java.lang.IllegalStateException"
@@ -14,10 +15,20 @@ leaf fn 7 "vs.core/rt-nil"
 leaf fn 8 "vs.core/rt-dyn"
 leaf fn 9 "java.lang.Exception"
 leaf fn 10 "Can't await in agent action"
+leaf meta 0 "vs.core/prog-h-await-check"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-await-check"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-io!
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-nil"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-await-check" [] [1 :let "_" [2 :any "no-axiom vs.core/prog-h-io!"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :any "no-axiom vs.core/rt-nil"] [6 :any "op throw"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

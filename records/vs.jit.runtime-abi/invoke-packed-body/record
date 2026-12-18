@@ -2,18 +2,36 @@ vs-record 1
 name vs.jit.runtime-abi/invoke-packed-body
 source src/vs/jit/runtime_abi.vs
 span sha256:0a90078625b5f46c68aa7cb8d5ef6b23700274d6fdb6f7ef52f5da7cc61fa3ad 2207
-module fn fn.wasm sha256:4a56d5e356bcedec990595346636b39b974ca2add2d4bb4b612fc06506e9d010 1479 kind=1
-leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-bytes"
-leaf fn 2 "vs.core/rt-vec-lit"
-leaf fn 3 "\x02:ok"
-leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "vs.core/num-double"
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add :long t3 t4] [:Arith :mul :long t2 t3] [:Arith :sub t2 :long t5]] [:fn [[t0 t1 t2] :keyword]]]
-typed 0 any,any,long>any fn$t0
-typed 1 any,any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.runtime-abi/invoke-packed-body" ["mb" "efi" "arity"] [1 :let "_" [2 :call "vs.jit.wasm-builder/wasm-buffer-byte" [3 :var "mb"] [4 :any "no-axiom +"]] [5 :let "_'1" [6 :call "vs.jit.wasm-builder/wasm-buffer-bytes" [7 :var "mb"] [8 :any "vector-items"]] [9 :let "_'2" [10 :call "vs.jit.wasm-builder/wasm-buffer-byte" [11 :var "mb"] [12 :any "no-axiom -"]] [13 :let "_'3" [14 :call "vs.jit.wasm-builder/wasm-buffer-bytes" [15 :var "mb"] [16 :op "vector" ["any" "any" "any"] [17 :const 70] [18 :const 4] [19 :const 127]]] [20 :let "_'4" [21 :loop [["i" [22 :const 0]]] [23 :if [24 :any "no-axiom <"] [25 :let "_'5" [26 :call "vs.jit.wasm-builder/wasm-buffer-bytes" [27 :var "mb"] [28 :op "vector" ["any" "any" "any" "any"] [29 :const 32] [30 :const 1] [31 :const 40] [32 :const 2]]] [33 :let "_'6" [34 :call "vs.jit.wasm-builder/wasm-buffer-byte" [35 :var "mb"] [36 :any "no-axiom +"]] [37 :recur [38 :any "no-axiom inc"]]]] [39 :const nil]]] [40 :let "_'7" [41 :call "vs.jit.wasm-builder/wasm-buffer-bytes" [42 :var "mb"] [43 :op "vector" ["any" "any" "any"] [44 :const 32] [45 :const 2] [46 :const 16]]] [47 :let "_'8" [48 :call "vs.jit.wasm-builder/wasm-buffer-byte" [49 :var "mb"] [50 :var "efi"]] [51 :let "_'9" [52 :call "vs.jit.wasm-builder/wasm-buffer-bytes" [53 :var "mb"] [54 :any "vector-items"]] [55 :let "_'10" [56 :call "vs.jit.wasm-builder/wasm-buffer-byte" [57 :var "mb"] [58 :var "arity"]] [59 :let "_'11" [60 :call "vs.jit.wasm-builder/wasm-buffer-bytes" [61 :var "mb"] [62 :op "vector" ["any" "any" "any" "any"] [63 :const 70] [64 :const 113] [65 :const 4] [66 :const 127]]] [67 :let "_'12" [68 :loop [["j" [69 :const 0]]] [70 :if [71 :any "no-axiom <"] [72 :let "_'13" [73 :call "vs.jit.wasm-builder/wasm-buffer-bytes" [74 :var "mb"] [75 :op "vector" ["any" "any" "any" "any"] [76 :const 32] [77 :const 2] [78 :const 40] [79 :const 2]]] [80 :let "_'14" [81 :call "vs.jit.wasm-builder/wasm-buffer-byte" [82 :var "mb"] [83 :any "no-axiom +"]] [84 :recur [85 :any "no-axiom inc"]]]] [86 :const nil]]] [87 :let "_'15" [88 :call "vs.jit.wasm-builder/wasm-buffer-byte" [89 :var "mb"] [90 :const 16]] [91 :let "_'16" [92 :call "vs.jit.wasm-builder/wasm-buffer-byte" [93 :var "mb"] [94 :var "efi"]] [95 :let "_'17" [96 :call "vs.jit.wasm-builder/wasm-buffer-bytes" [97 :var "mb"] [98 :op "vector" ["any" "any" "any" "any" "any"] [99 :const 5] [100 :const 0] [101 :const 11] [102 :const 11] [103 :const 11]]] [104 :const :kw]]]]]]]]]]]]]]]]
-cost none :any 4
+module fn fn.wasm sha256:d86f4ae49e9e6555284e481596692073b381b46cf3dc4767a9be36cb184da9aa 2808 kind=1
+module meta meta.wasm sha256:0a419d7d2e1edf03bba40af9653331a4a366c5e126704accaff8632ad7907385 778 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-bytes"
+leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 4 "\x02:ok"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "vs.core/num-sub"
+leaf fn 8 "vs.core/num-lt"
+leaf meta 0 "vs.jit.runtime-abi/invoke-packed-body"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.runtime-abi"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01invoke-packed-body"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01efi"
+leaf meta 11 "\x01arity"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0 :long :long] :keyword]]]
+typed 0 any,long,long>any fn$t0
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

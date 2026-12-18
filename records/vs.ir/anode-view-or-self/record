@@ -3,11 +3,23 @@ name vs.ir/anode-view-or-self
 source src/vs/ir.vs
 span sha256:5c9ec06f94f71f4d724b2351fc28a90bec96460f3440a91e107bfb947a9fcfb3 72
 module fn fn.wasm sha256:c4666fe4d43719bca5b8ec81a0c538bebc4f4bce68c40b49a30641c9d277b8b7 467 kind=1
+module meta meta.wasm sha256:bfe7ee13d75732191aa8106618b32c118010b7ca6134ade3a4c73f6a1ea75eda 662 kind=0
 leaf fn 0 "vs.ir/js-number?"
 leaf fn 1 "vs.ir/__vs-anodeViewOf"
+leaf meta 0 "vs.ir/anode-view-or-self"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.ir"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01anode-view-or-self"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.ir/__vs-anodeViewOf"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.ir/anode-view-or-self" ["x"] [1 :if [2 :call "vs.ir/js-number?" [3 :var "x"]] [4 :call "vs.ir/__vs-anodeViewOf" [5 :var "x"]] [6 :var "x"]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

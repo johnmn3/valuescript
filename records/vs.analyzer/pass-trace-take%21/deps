@@ -1,6 +1,12 @@
+clojure.core/merge
 deref
 into
+list
 reset!
 vs.analyzer/pass-trace-rec
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.jit-wasm/rung-trace-take!
 vs.macros/defn-core

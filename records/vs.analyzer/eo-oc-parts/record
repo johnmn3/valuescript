@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/eo-oc-parts
 source src/vs/analyzer.vs
 span sha256:71f3d761ae3041f4bdc970ae2b98b3d15666b3f53d0a38087bd651febc530dd4 801
-module fn fn.wasm sha256:97d257e74f57770425de637817a29be196f0eeec68b15875206d1ae490919384 4044 kind=1
+module fn fn.wasm sha256:44a9513a35c65b12a2f58254b9df3e72307a2d82fceeab10b653ea2a674775d8 8939 kind=1
+module meta meta.wasm sha256:50a0b35e8f79cdef3e10c483b6434a1a7cfd40c621fa4fad0a99d7682f5ec0c8 700 kind=0
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "/"
 leaf fn 2 "str"
@@ -12,23 +13,38 @@ leaf fn 5 "deref"
 leaf fn 6 "--vs-redef/"
 leaf fn 7 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 8 "vs.analyzer/eo-borrowed-at?"
-leaf fn 9 "form-count"
-leaf fn 10 "js-nth"
-leaf fn 11 "values-equal"
-leaf fn 12 "identity"
-leaf fn 13 "\x02:dynamic"
-leaf fn 14 "\x02:macro"
-leaf fn 15 "\x02:twice-defined"
-leaf fn 16 "vs.analyzer/eo-defn-parts"
-leaf fn 17 "vs.analyzer/zh-param-at"
-leaf fn 18 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "form-count"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "js-nth"
+leaf fn 13 "vs.core/num-equals"
+leaf fn 14 "identity"
+leaf fn 15 "\x02:dynamic"
+leaf fn 16 "\x02:macro"
+leaf fn 17 "\x02:twice-defined"
+leaf fn 18 "vs.analyzer/eo-defn-parts"
+leaf fn 19 "vs.analyzer/zh-param-at"
+leaf meta 0 "vs.analyzer/eo-oc-parts"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-oc-parts"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01h"
+leaf meta 10 "\x01i"
+leaf meta 11 "\x01argc"
+leaf meta 12 "\x01ns"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-bare-sym-name
 inline vs.analyzer/f6-direct-def-ent
 inline vs.analyzer/f6-direct-flag?
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 :long t1 t2] [:any :ambiguous]]]]
 typed 0 any,long,any,any>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-oc-parts" ["h" "i" "argc" "ns"] [1 :let "nm" [2 :call "vs.analyzer/eo-bare-sym-name" [3 :var "h"]] [4 :let "q" [5 :if [6 :any "no-axiom nil?"] [7 :const nil] [8 :any "no-axiom str"]] [9 :let "d" [10 :any "dom deref"] [11 :let "e" [12 :if [13 :if [14 :any "no-axiom nil?"] [15 :const :true] [16 :let "or__0" [17 :any "no-axiom nil?"] [18 :if [19 :var "or__0"] [20 :var "or__0"] [21 :call "vs.analyzer-scope/nsc-defs-has?" [22 :var "ns"] [23 :any "str of other than a text and a raw number"]]]]] [24 :const nil] [25 :if [26 :call "vs.analyzer/eo-borrowed-at?" [27 :var "q"] [28 :var "argc"] [29 :var "i"]] [30 :call "vs.analyzer/f6-direct-def-ent" [31 :var "d"] [32 :var "q"]] [33 :const nil]]] [34 :let "parts" [35 :if [36 :any "no-axiom nil?"] [37 :const nil] [38 :if [39 :let "or__0'1" [40 :call "vs.analyzer/f6-direct-flag?" [41 :any "no-axiom form-nth"] [42 :const :kw]] [43 :if [44 :var "or__0'1"] [45 :var "or__0'1"] [46 :let "or__1" [47 :call "vs.analyzer/f6-direct-flag?" [48 :any "no-axiom form-nth"] [49 :const :kw]] [50 :if [51 :var "or__1"] [52 :var "or__1"] [53 :call "vs.analyzer/f6-direct-flag?" [54 :any "no-axiom form-nth"] [55 :const :kw]]]]]] [56 :const nil] [57 :call "vs.analyzer/eo-defn-parts" [58 :any "no-axiom form-nth"]]]] [59 :let "pa" [60 :if [61 :any "no-axiom nil?"] [62 :const nil] [63 :call "vs.analyzer/zh-param-at" [64 :any "no-axiom form-nth"] [65 :var "argc"] [66 :var "i"]]] [67 :if [68 :any "no-axiom nil?"] [69 :const nil] [70 :any "vector-items"]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

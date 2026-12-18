@@ -3,16 +3,21 @@ name vs.core/deferred-text-qname
 source src/vs/core.vs
 span sha256:c8f412efc02cae6ae2e1a15d960e982ae83aca0445a260148c8a8cbca0d90f43 52
 module fn fn.wasm sha256:dbbdf58fe89bb5862bcff71faf9499ffa320b55519c6d04fef3e78d644b82ec0 339 kind=1
+module meta meta.wasm sha256:ae2cbbd19f980ba05939f29a8bbd6990f755adfd144b99421962808e9d9e7eda 652 kind=0
 leaf fn 0 "vs.core/DeferredText"
+leaf meta 0 "vs.core/deferred-text-qname"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01deferred-text-qname"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :string]]
-cost v1 resources=blocks,c15,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/deferred-text-qname" [] [1 :const :other]]
-cost lp c.1 0
-cost lp b.1 0
-cost lp s.1 136
-cost bound blocks 0
-cost bound c15 0
-cost bound sigma 136
-cost kept blocks 0
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

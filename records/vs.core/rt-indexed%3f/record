@@ -2,7 +2,8 @@ vs-record 1
 name vs.core/rt-indexed?
 source src/vs/core.vs
 span sha256:ad11f4cab4c81c8423913ddfb06cc5b3cd9a9bcfae95c72256eb3e49967d81a8 44
-module fn fn.wasm sha256:d305a095fe2ca9aa53bba59972f4f665adb780913fbf66272b17761a8315ed31 1192 kind=1
+module fn fn.wasm sha256:04f6dd7d0b6ff04aab26b4df16b3514b46df8bf6d59cb0b297bb9735bc7fb6b0 1578 kind=1
+module meta meta.wasm sha256:e6c9a0f631cfa0ac721ae89e38ca12d93330a49dbe8e1d25ea5093d5377617f9 652 kind=0
 leaf fn 0 "vs.core/line-view?"
 leaf fn 1 "vs.core/prog-h-tuple?"
 leaf fn 2 "vs.core/rt-kvec?"
@@ -10,11 +11,23 @@ leaf fn 3 "vs.core/rt-vecform?"
 leaf fn 4 "vs.core/rt-acc?"
 leaf fn 5 "vs.core/rt-seqview?"
 leaf fn 6 "vs.core/rt-arr-kind"
-leaf fn 7 "values-equal"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-equals"
+leaf meta 0 "vs.core/rt-indexed?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rt-indexed?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-pred-uvec?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/rt-indexed?" ["x"] [1 :any "no-axiom vs.core/prog-h-pred-uvec?"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/ed-seq-walk
 source src/vs/analyzer.vs
-span sha256:0bf221bf17c2d10cfb60b0176d421af57c3ab23265496492e5e643864febc65f 1676
-module fn fn.wasm sha256:a5f70a9e0f9ab1fa9a3749f737d5213689f7d4aff1528e5f217f6b76d67abf83 2605 kind=1
+span sha256:5d7570965420b486e6a0a784f7ae64d29bcab40530cf6299657ead3711508479 1760
+module fn fn.wasm sha256:1eb4a70324dfc6e19caa6c11a5a61715003ddec352e403532efb3e3ccf998a38 4992 kind=1
+module meta meta.wasm sha256:0404b48e669626c042419942d2b8764cc53d96b83140eb2ed52f9cbd70a94d52 695 kind=0
 leaf fn 0 "vec__"
 leaf fn 1 "str"
 leaf fn 2 "vs.analyzer/reader-symbol"
@@ -15,18 +16,34 @@ leaf fn 8 "clojure.core"
 leaf fn 9 "vs.reader-host/sym"
 leaf fn 10 "vs.analyzer/make-list"
 leaf fn 11 "vs.analyzer/__vs-jsConcat"
-leaf fn 12 "js-nth"
-leaf fn 13 "&"
-leaf fn 14 "values-equal"
-leaf fn 15 "vs.analyzer/ed-go"
-leaf fn 16 "name"
-leaf fn 17 "as"
-leaf fn 18 "first__"
-leaf fn 19 "first"
-leaf fn 20 "next"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/num-lt"
+leaf fn 14 "js-nth"
+leaf fn 15 "&"
+leaf fn 16 "vs.core/num-equals"
+leaf fn 17 "vs.analyzer/ed-go"
+leaf fn 18 "name"
+leaf fn 19 "as"
+leaf fn 20 "first__"
+leaf fn 21 "first"
+leaf fn 22 "next"
+leaf fn 23 "vs.core/num-add"
+leaf meta 0 "vs.analyzer/ed-seq-walk"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ed-seq-walk"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01binding"
+leaf meta 10 "\x01expr"
+leaf meta 11 "\x01ctr"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[:string [:any [:no-summary "vs.analyzer/reader-symbol"]] :string] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ed-seq-walk" ["binding" "expr" "ctr"] [1 :let "tmp" [2 :call "vs.analyzer/reader-symbol" [3 :any "str of other than a text and a raw number"]] [4 :let "sq0" [5 :call "vs.analyzer/reader-symbol" [6 :any "str of other than a text and a raw number"]] [7 :let "len" [8 :any "no-axiom polymorphic-count"] [9 :loop [["i" [10 :const 0]] ["pairs" [11 :call "vs.analyzer/__vs-jsConcat" [12 :call "vs.analyzer/accumulator-1" [13 :call "vs.analyzer/accumulator-2" [14 :var "tmp"] [15 :var "expr"]]] [16 :call "vs.analyzer/accumulator-1" [17 :call "vs.analyzer/accumulator-2" [18 :var "sq0"] [19 :call "vs.analyzer/make-list" [20 :call "vs.analyzer/accumulator-2" [21 :call "vs.reader-host/sym" [22 :const :other] [23 :const :other]] [24 :var "tmp"]]]]]]] ["sq" [25 :var "sq0"]] ["c" [26 :any "no-axiom +"]]] [27 :if [28 :any "no-axiom <"] [29 :let "b" [30 :any "no-axiom polymorphic-nth"] [31 :if [32 :let "and__0" [33 :any "no-axiom reader-symbol?"] [34 :if [35 :var "and__0"] [36 :any "no-axiom ="] [37 :var "and__0"]]] [38 :let "restSym" [39 :any "no-axiom polymorphic-nth"] [40 :if [41 :var "restSym"] [42 :let "r" [43 :call "vs.analyzer/ed-go" [44 :var "restSym"] [45 :var "sq"] [46 :var "c"]] [47 :recur [48 :any "no-axiom +"] [49 :call "vs.analyzer/__vs-jsConcat" [50 :var "pairs"] [51 :any "no-axiom js-nth"]] [52 :var "sq"] [53 :any "no-axiom js-nth"]]] [54 :recur [55 :any "no-axiom +"] [56 :var "pairs"] [57 :var "sq"] [58 :var "c"]]]] [59 :if [60 :let "and__0'1" [61 :any "no-axiom reader-keyword?"] [62 :if [63 :var "and__0'1"] [64 :any "no-axiom ="] [65 :var "and__0'1"]]] [66 :let "r'1" [67 :call "vs.analyzer/ed-go" [68 :any "no-axiom polymorphic-nth"] [69 :var "tmp"] [70 :var "c"]] [71 :recur [72 :any "no-axiom +"] [73 :call "vs.analyzer/__vs-jsConcat" [74 :var "pairs"] [75 :any "no-axiom js-nth"]] [76 :var "sq"] [77 :any "no-axiom js-nth"]]] [78 :let "f" [79 :call "vs.analyzer/reader-symbol" [80 :any "str of other than a text and a raw number"]] [81 :let "nsq" [82 :call "vs.analyzer/reader-symbol" [83 :any "str of other than a text and a raw number"]] [84 :let "p2" [85 :call "vs.analyzer/__vs-jsConcat" [86 :var "pairs"] [87 :call "vs.analyzer/accumulator-2" [88 :call "vs.analyzer/accumulator-2" [89 :var "f"] [90 :call "vs.analyzer/make-list" [91 :call "vs.analyzer/accumulator-2" [92 :call "vs.reader-host/sym" [93 :const :other] [94 :const :other]] [95 :var "sq"]]]] [96 :call "vs.analyzer/accumulator-2" [97 :var "nsq"] [98 :call "vs.analyzer/make-list" [99 :call "vs.analyzer/accumulator-2" [100 :call "vs.reader-host/sym" [101 :const :other] [102 :const :other]] [103 :var "sq"]]]]]] [104 :let "r'2" [105 :call "vs.analyzer/ed-go" [106 :var "b"] [107 :var "f"] [108 :any "no-axiom +"]] [109 :recur [110 :any "no-axiom +"] [111 :call "vs.analyzer/__vs-jsConcat" [112 :var "p2"] [113 :any "no-axiom js-nth"]] [114 :var "nsq"] [115 :any "no-axiom js-nth"]]]]]]]]] [116 :call "vs.analyzer/accumulator-2" [117 :var "pairs"] [118 :var "c"]]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

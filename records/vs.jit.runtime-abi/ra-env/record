@@ -3,10 +3,21 @@ name vs.jit.runtime-abi/ra-env
 source src/vs/jit/runtime_abi.vs
 span sha256:616067c00d5baced4f7a253644c2deaf4a1201a961cabdd1105171271fc4c994 36
 module fn fn.wasm sha256:c352ae80554a24d7723f3aa6ac9849b542d9a71205c07bec4fb009e058b6c844 362 kind=1
+module meta meta.wasm sha256:93de22c91c24c3648085247501ff8bd07027f5175c2d6ba3b9561929cb595a50 648 kind=0
 leaf fn 0 "vs.core/rt-vec-lit"
+leaf meta 0 "vs.jit.runtime-abi/ra-env"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.runtime-abi"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ra-env"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:tuple :long :long :long]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.runtime-abi/ra-env" [] [1 :op "vector" ["any" "any" "any"] [2 :const 101] [3 :const 110] [4 :const 118]]]
-cost none :no-axiom 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

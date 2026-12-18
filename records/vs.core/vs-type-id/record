@@ -3,9 +3,24 @@ name vs.core/vs-type-id
 source src/vs/core.vs
 span sha256:d32f6ab2a64150ea50ca4822530e9befa9024cedd4829bf6b210976d1f2e26d7 1047
 module fn fn.wasm sha256:b57b6a0c89eb942cd3cf7e7e7be526558aea969bae6c1940d7c74f12917c87c5 700 kind=1
+module meta meta.wasm sha256:3f727093b9c15fd3229ebb857fc0813534e4a3a6daad4bbed3b3d0f62c4f8505 1675 kind=0
+leaf meta 0 "vs.core/vs-type-id"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-type-id"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Read the slab type-id byte. Returns -1 for non-Refs.\x0a   The isRef guard and the `-1` live here; only the raw type-byte read\x0a   delegates, to the same primitive `vs-pr-str` / `vs-equal` dispatch\x0a   on (`type-byte`).\x0a   Checked on 16 reps (vec/AM/HAMT/set/list Refs +\x0a   Cons/string/number/keyword/nil/undefined/js-array/js-object/fn/bool).\x0a   `type-byte` itself also guards `off === 0` (a live Ref's `.off`\x0a   is never falsy) and catches a throwing read as `-1`; neither case\x0a   arises for a Ref that passed the isRef guard.\x0a   Reading the byte through `type-byte` rather than re-deriving it\x0a   matters for kernel-homed collections: `type-byte` maps a kernel\x0a   map / vector onto 237 / 18 (its knc arm), so such a coll answers\x0a   237/18 here exactly as it does for `vs-count`.\x0a   Type bytes: 0x12=18 vec, 0x13=19 list, 0x16=22 ArrayMap,\x0a   0xED=237 HAMT, 0xEE=238 set, 0x1A=26 slab-struct, \xe2\x89\xa5 0x40\x0a   deftype.\x0a   See `vs-count` / `vs-get` for the dispatch over these bytes."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ref"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "type-byte"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/vs-type-id" ["ref"] [1 :if [2 :any "no-axiom ref-instance?"] [3 :any "no-axiom type-byte"] [4 :const -1]]]
-cost none :any 2
 layout value collection
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

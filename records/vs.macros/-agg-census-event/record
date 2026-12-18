@@ -2,18 +2,36 @@ vs-record 1
 name vs.macros/-agg-census-event
 source src/vs/macros.vs
 span sha256:28d859435fe054011d0a4cca891e6a659934159ea10f0df89f997e7090431490 294
-module fn fn.wasm sha256:2b8485ee5da9d40173330df86d8eadfd55ebdff7e71c26a1fbe646829cd806e5 1511 kind=1
+module fn fn.wasm sha256:b033d645ce4a60c39c0425527ffb021ee5e511d04542200b23e768925819d76d 2904 kind=1
+module meta meta.wasm sha256:de3b7e63fb5cdacc9e1075ec45d0c9b074ce099a87b85fbead684e437cbe5164 760 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
-leaf fn 1 "vs.macros/-fnth"
-leaf fn 2 "vs.macros/-strict-eq"
-leaf fn 3 "vs.macros/-kw-is?"
-leaf fn 4 "str"
-leaf fn 5 ":"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "vs.macros/-strict-eq"
+leaf fn 4 "vs.macros/-kw-is?"
+leaf fn 5 "str"
+leaf fn 6 ":"
+leaf fn 7 "vs.core/num-lt"
+leaf meta 0 "vs.macros/-agg-census-event"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-agg-census-event"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01entries"
+leaf meta 10 "\x01q"
+leaf meta 11 "\x01kind"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.macros/-agg-kind-is?
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[t0 t1 :string] [:any [:interop "undefined"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-agg-census-event" ["entries" "q" "kind"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "entries"]] [4 :loop [["i" [5 :const 0]]] [6 :if [7 :any "no-axiom <"] [8 :let "e" [9 :call "vs.macros/-fnth" [10 :var "entries"] [11 :var "i"]] [12 :if [13 :let "and__0" [14 :call "vs.macros/-val-eq" [15 :call "vs.macros/-fnth" [16 :var "e"] [17 :const 0]] [18 :var "q"]] [19 :if [20 :var "and__0"] [21 :call "vs.macros/-agg-kind-is?" [22 :call "vs.macros/-fnth" [23 :var "e"] [24 :const 4]] [25 :var "kind"]] [26 :var "and__0"]]] [27 :var "e"] [28 :recur [29 :any "no-axiom +"]]]] [30 :const nil]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

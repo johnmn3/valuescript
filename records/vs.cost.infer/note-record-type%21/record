@@ -1,0 +1,33 @@
+vs-record 1
+name vs.cost.infer/note-record-type!
+source src/vs/cost/infer.vs
+span sha256:e23848ebf4134c50993709010e6e51df2332bfd214f2fc8b1f65f6ffccfdd763 88
+module fn fn.wasm sha256:79d33fd1b4e773248ac308d66c5f24a31951c968ccb3231876f9a5dff1ddc5dc 587 kind=1
+module clo-7afc161564f27bcc clo-7afc161564f27bcc.wasm sha256:a5c75969e2d80e7192fa5630e1fb4cac0d38c885bbb184c762c480c19588e857 340 kind=1 cid=clo-7afc161564f27bcc capc=2 argc=1
+module meta meta.wasm sha256:55054addadbad19d36ede14d20085d3d75286d11c00c395089fe45a9987ea852 693 kind=0
+leaf fn 0 "vs.core/rt-win-open"
+leaf fn 1 "vs.core/rt-win-q1"
+leaf fn 2 "vs.core/rt-win-q2"
+leaf fn 3 "vs.cost.infer/record-types"
+leaf fn 4 "lookup-value"
+leaf fn 5 "clo-7afc161564f27bcc"
+leaf fn 6 "vs.core/prog-h-state-swap-stmt2"
+leaf clo-7afc161564f27bcc 0 "assoc"
+leaf meta 0 "vs.cost.infer/note-record-type!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01note-record-type!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01q"
+leaf meta 10 "\x01fields"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
+layout none
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

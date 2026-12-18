@@ -1,0 +1,42 @@
+vs-record 1
+name vs.cost.infer/guard-test?
+source src/vs/cost/infer.vs
+span sha256:ba9a8247d1bf43013cf494c7e9a870d0d42bd5b382ff1d0bf3ed129f3e319e23 599
+module fn fn.wasm sha256:3fb2ca7f10a848636c2a3aa54992530ff1a95cece634e31ba84d69845c1f49db 2620 kind=1
+module meta meta.wasm sha256:5dd3f8bdb06324f9759082373d7564a3e507175a2c9647ec674b8123336f7c98 723 kind=0
+leaf fn 0 "first"
+leaf fn 1 "\x02:if"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "nth"
+leaf fn 4 "vs.cost.infer/guard-test?"
+leaf fn 5 "\x02:lit"
+leaf fn 6 "identical?"
+leaf fn 7 "false"
+leaf fn 8 "second"
+leaf fn 9 "\x02:call"
+leaf fn 10 "clojure.core/identical?"
+leaf fn 11 "vs.core/rt-count-raw"
+leaf fn 12 "vs.core/char-count"
+leaf fn 13 "clojure.core/deref"
+leaf fn 14 "vs.core/rt-var-of"
+leaf fn 15 "\x02:other"
+leaf fn 16 "var"
+leaf meta 0 "vs.cost.infer/guard-test?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01guard-test?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+type 1 [:fn [[:none] [:or :boolean :nil]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

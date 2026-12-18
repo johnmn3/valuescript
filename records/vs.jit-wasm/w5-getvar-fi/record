@@ -2,12 +2,26 @@ vs-record 1
 name vs.jit-wasm/w5-getvar-fi
 source src/vs/jit_wasm.vs
 span sha256:562d6dad938df4a96e19fed8646dade691c515d6fe0f1f852aecfb3797372d85 101
-module fn fn.wasm sha256:2d21d77ce2e467473669a4eb7fbc0f91e0584944135ecd9bb58380b8e5d168e0 500 kind=1
+module fn fn.wasm sha256:9bcad9f9a0ecd7b22f7e3f1073377b69babf1ae7789ad8504075e195955916b8 543 kind=1
+module meta meta.wasm sha256:43353f0c2b24b0f5b685c3938049653c0d911856f7e18955292d7cb48103b0bf 664 kind=0
 leaf fn 0 "vs.jit-wasm/w5-env-get"
+leaf fn 1 "vs.core/num-le"
+leaf fn 2 "vs.core/num-sub"
+leaf meta 0 "vs.jit-wasm/w5-getvar-fi"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-getvar-fi"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01env"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-getvar-key
 type 1 [:all [t0 t1] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-getvar-fi" ["env"] [1 :let "v" [2 :call "vs.jit-wasm/w5-env-get" [3 :var "env"] [4 :call "vs.jit-wasm/w5-getvar-key"]] [5 :if [6 :any "no-axiom <="] [7 :any "no-axiom -"] [8 :const -1]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

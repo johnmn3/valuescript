@@ -1,33 +1,48 @@
 vs-record 1
 name vs.core/prog-h-cset-filter
 source src/vs/core.vs
-span sha256:20059172264f62034a4aa7278e3fe3f270cc8619c9227221b7bf855a2c8031f0 223
-module fn fn.wasm sha256:a7391da32b097bcb5c094114d24d07729c503da9fb4a71afa09057008f8b628a 1592 kind=1
+span sha256:bf13fed8d7062e839debc62db7587f2515235f85abf48aff18fcf8413d854b0a 231
+module fn fn.wasm sha256:d1909410538ae949f5f35f8239d1401c00ae8a420bcc9fcb0ecbd310936724fc 2831 kind=1
+module meta meta.wasm sha256:7b5295adc1a02a4b2843f499da33402ceec4b8cec5a970870f3f8405bf9b3cd9 694 kind=0
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/prog--first"
 leaf fn 3 "vs.core/prog--next"
 leaf fn 4 "vs.core/prog--contains?--2"
-leaf fn 5 "values-equal"
-leaf fn 6 "clojure.lang.IPersistentSet"
-leaf fn 7 "disjoin"
-leaf fn 8 "vs.core/prog-h-iface-method"
-leaf fn 9 "vs.core/rt-nil"
-leaf fn 10 "vs.core/rt-map?"
-leaf fn 11 "vs.core/rt-set?"
-leaf fn 12 "vs.core/rt-coll-map-dissoc"
-leaf fn 13 "vs.core/rt-set-flag"
-leaf fn 14 "java.lang.ClassCastException"
-leaf fn 15 "disj: not a set: "
-leaf fn 16 "vs.core/rt-jstype"
-leaf fn 17 "vs.core/prog--str--2"
-leaf fn 18 "vs.core/prog-h-throwable"
-leaf fn 19 "throw-error"
-leaf fn 20 "vs.core/rt-call2"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "clojure.lang.IPersistentSet"
+leaf fn 8 "disjoin"
+leaf fn 9 "vs.core/prog-h-iface-method"
+leaf fn 10 "vs.core/rt-nil"
+leaf fn 11 "vs.core/rt-map?"
+leaf fn 12 "vs.core/rt-set?"
+leaf fn 13 "vs.core/rt-coll-map-dissoc"
+leaf fn 14 "vs.core/rt-set-flag"
+leaf fn 15 "java.lang.ClassCastException"
+leaf fn 16 "disj: not a set: "
+leaf fn 17 "vs.core/rt-jstype"
+leaf fn 18 "vs.core/prog--str--2"
+leaf fn 19 "vs.core/prog-h-throwable"
+leaf fn 20 "throw-error"
+leaf fn 21 "vs.core/rt-call2"
+leaf meta 0 "vs.core/prog-h-cset-filter"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-cset-filter"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s1"
+leaf meta 10 "\x01s2"
+leaf meta 11 "\x01in?"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--disj--2
 type 1 [:all [t0] [] [:fn [[[:any :call-any] [:any :recursive-type] t0] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-cset-filter" ["s1" "s2" "in?"] [1 :loop [["q" [2 :any "no-axiom vs.core/prog--seq"]] ["r" [3 :var "s1"]]] [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :var "r"] [7 :let "x" [8 :any "no-axiom vs.core/prog--first"] [9 :recur [10 :any "no-axiom vs.core/prog--next"] [11 :if [12 :any "no-axiom ="] [13 :var "r"] [14 :any "no-axiom vs.core/prog--disj--2"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,29 +2,46 @@ vs-record 1
 name vs.analyzer/zh-sp-f1-takes?
 source src/vs/analyzer.vs
 span sha256:231bc0508151f4f0fcab36de2339351b642600b83fa6d7fbb4fa1fff5231b9d2 690
-module fn fn.wasm sha256:0c0eab6a2d0378f6c826390d6abaff5e72801a4cfa5b1630e37d4ed19516249e 2366 kind=1
+module fn fn.wasm sha256:efabef98341c6e3c3525fd8023e7f6152ae8f2fb844dc9553abe5b194766175c 3223 kind=1
+module meta meta.wasm sha256:2d529853b37cd4d415392f9ab9d4ec493f214065d938a409bacf368e4f7c02c4 698 kind=0
 leaf fn 0 "vs.analyzer/f1-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "values-equal"
-leaf fn 4 "VS_F1"
-leaf fn 5 "System/getenv"
-leaf fn 6 "0"
-leaf fn 7 "reset!"
-leaf fn 8 "vs.analyzer/f1-site"
-leaf fn 9 "form-count"
-leaf fn 10 "js-nth"
-leaf fn 11 "reduce"
-leaf fn 12 "transduce"
-leaf fn 13 "vs.analyzer/f1-emit-names-culprit"
-leaf fn 14 "range"
-leaf fn 15 "vs.analyzer/f1-core-head?"
-leaf fn 16 "vec"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "VS_F1"
+leaf fn 6 "System/getenv"
+leaf fn 7 "0"
+leaf fn 8 "reset!"
+leaf fn 9 "vs.analyzer/f1-site"
+leaf fn 10 "form-count"
+leaf fn 11 "vs.core/num-ge"
+leaf fn 12 "js-nth"
+leaf fn 13 "reduce"
+leaf fn 14 "transduce"
+leaf fn 15 "vs.analyzer/f1-emit-names-culprit"
+leaf fn 16 "vs.core/num-gt"
+leaf fn 17 "range"
+leaf fn 18 "vs.analyzer/f1-core-head?"
+leaf fn 19 "vec"
+leaf meta 0 "vs.analyzer/zh-sp-f1-takes?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01zh-sp-f1-takes?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01locals"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-emit-names-ok?
 inline vs.analyzer/f1-on?
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/zh-sp-f1-takes?" ["f" "locals" "ns"] [1 :if [2 :call "vs.analyzer/f1-on?"] [3 :let "site" [4 :call "vs.analyzer/f1-site" [5 :var "f"] [6 :var "locals"] [7 :var "ns"]] [8 :if [9 :if [10 :any "no-axiom nil?"] [11 :const :false] [12 :if [13 :any "no-axiom form-vector?"] [14 :if [15 :any "no-axiom >="] [16 :let "or__0" [17 :any "no-axiom ="] [18 :if [19 :var "or__0"] [20 :var "or__0"] [21 :any "no-axiom ="]]] [22 :const :false]] [23 :const :false]]] [24 :if [25 :call "vs.analyzer/f1-emit-names-ok?" [26 :var "locals"] [27 :var "ns"]] [28 :let "x" [29 :any "no-axiom form-nth"] [30 :if [31 :any "no-axiom form-vector?"] [32 :const :true] [33 :if [34 :any "no-axiom form-list?"] [35 :if [36 :any "no-axiom >"] [37 :let "or__0'1" [38 :call "vs.analyzer/f1-core-head?" [39 :any "no-axiom form-nth"] [40 :const :other] [41 :var "locals"] [42 :var "ns"]] [43 :if [44 :var "or__0'1"] [45 :var "or__0'1"] [46 :call "vs.analyzer/f1-core-head?" [47 :any "no-axiom form-nth"] [48 :const :other] [49 :var "locals"] [50 :var "ns"]]]] [51 :const :false]] [52 :const :false]]]] [53 :const :false]] [54 :const :false]]] [55 :const :false]]]
-cost none :callee 2
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:or :boolean :nil]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -3,9 +3,10 @@ name vs.meter.schedule/VS_METER_EXHAUSTED
 source src/vs/meter/schedule.vs
 span sha256:0d4f18d627aa580f935b3482413dc854902e77ec656b0d4f260c48066f4e1770 27
 module value value.wasm sha256:996ac214530129a7d3a02d5beb7b37eca096dd354bd8f17f7e725995795f94a6 316 kind=2
+module meta meta.wasm sha256:25afa0a488bab3a89865e235ca62ac81e2308ae8f2bf9038dc309190a3d65551 426 kind=0
+leaf meta 0 "vs.meter.schedule/VS_METER_EXHAUSTED"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 :long
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.meter.schedule/VS_METER_EXHAUSTED" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

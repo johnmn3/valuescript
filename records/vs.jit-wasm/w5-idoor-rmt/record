@@ -2,7 +2,8 @@ vs-record 1
 name vs.jit-wasm/w5-idoor-rmt
 source src/vs/jit_wasm.vs
 span sha256:acb2b1f5738b0b16701ee3129fd95b7c3f5dbc4a18307d6026c35f4784a59ed3 206
-module fn fn.wasm sha256:b1a1299fd6fce7fe3b25cae845fa6f8f2d2b5ba5bdc14f3254fe1d25bdbb3c8e 1811 kind=1
+module fn fn.wasm sha256:35b7690fe882cff957067cf5c2ee18ee173f377c580347a52411f38e2c3b6c6e 3539 kind=1
+module meta meta.wasm sha256:1c4c0abddb967a743d3780efc219ff3f050ec94e8720dbc9a8c132a75704a028 692 kind=0
 leaf fn 0 "vs.jit-wasm/-ACC-CAP0"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.jit-wasm/-ACC-VEC-TK"
@@ -15,19 +16,36 @@ leaf fn 8 "vs.jit-wasm/w5-loop-mts"
 leaf fn 9 "vs.jit-wasm/w5-loop-env"
 leaf fn 10 "vs.jit-wasm/w5-f3-mask-memo"
 leaf fn 11 "deref"
-leaf fn 12 "vs.jit-wasm/w5-f3-read-mask"
-leaf fn 13 "reset!"
-leaf fn 14 "values-equal"
-leaf fn 15 "vs.jit-wasm/w5-loop-slots"
-leaf fn 16 "vs.jit-wasm/w5-loop-rngs"
-leaf fn 17 "vs.jit-wasm/w5-rngs-env"
-leaf fn 18 "vs.jit-wasm/w5-tail-result-mt"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 14 "reset!"
+leaf fn 15 "vs.core/num-bnot"
+leaf fn 16 "vs.jit-wasm/w5-loop-slots"
+leaf fn 17 "vs.jit-wasm/w5-loop-rngs"
+leaf fn 18 "vs.jit-wasm/w5-rngs-env"
+leaf fn 19 "vs.jit-wasm/w5-tail-result-mt"
+leaf fn 20 "vs.core/rt-lng-bits"
+leaf fn 21 "vs.core/num-equals"
+leaf fn 22 "vs.core/num-ge"
+leaf meta 0 "vs.jit-wasm/w5-idoor-rmt"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-idoor-rmt"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01env"
+leaf meta 11 "\x01rt"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vempty
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/w5-rng-loop-env
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] :long t3]] [:fn [[[:or :nil t0] [:or :nil t1] t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-idoor-rmt" ["node" "env" "rt"] [1 :if [2 :any "no-axiom >="] [3 :var "rt"] [4 :let "eb" [5 :call "vs.jit-wasm/w5-idoor-env" [6 :var "node"] [7 :var "env"] [8 :call "vs.jit-wasm/-vempty"]] [9 :let "r" [10 :call "vs.jit-wasm/w5-tail-result-mt" [11 :call "vs.jit-wasm/ir-body" [12 :var "node"]] [13 :call "vs.jit-wasm/w5-rng-loop-env" [14 :var "node"] [15 :var "eb"]]] [16 :if [17 :any "no-axiom ="] [18 :const 127] [19 :var "r"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

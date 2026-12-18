@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog--peek--1
 source src/vs/core.vs
-span sha256:fdb3817a777880d67bcce2c3e28608f74ff67c2c6bb352064a3d691a2d2ea553 671
-module fn fn.wasm sha256:360676d4d37f76ca66af25cc8a62d8ebfd6d098539926e75218360ced53ee6d8 2217 kind=1
+span sha256:2aab9c6762b9c1766c3f6306fe852e5ab65bebb02f12f4dca450cff69e4e6a59 751
+module fn fn.wasm sha256:f4bc9bf69ed6eb06da4c403339f96234d0f84c55d16b98a6bd17a2e47b24a0bd 3242 kind=1
+module meta meta.wasm sha256:330021140e150ce5ab094b136483f4c3c8604c1fc025533d97fd345cf2fef2a7 656 kind=0
 leaf fn 0 "clojure.lang.IPersistentStack"
 leaf fn 1 "peek"
 leaf fn 2 "vs.core/prog-h-iface-method"
@@ -22,17 +23,30 @@ leaf fn 15 "vs.core/prog-h-throwable"
 leaf fn 16 "throw-error"
 leaf fn 17 "vs.core/rt-nil"
 leaf fn 18 "vs.core/rt-seqkind"
-leaf fn 19 "values-equal"
-leaf fn 20 "peek: not a stack: "
-leaf fn 21 "vs.core/rt-jstype"
-leaf fn 22 "vs.core/prog--str--2"
-leaf fn 23 "vs.core/rt-seqn"
-leaf fn 24 "vs.core/rt-seqat"
-leaf fn 25 "vs.core/rt-call1"
+leaf fn 19 "vs.core/rt-lng-bits"
+leaf fn 20 "vs.core/num-equals"
+leaf fn 21 "peek: not a stack: "
+leaf fn 22 "vs.core/rt-jstype"
+leaf fn 23 "vs.core/prog--str--2"
+leaf fn 24 "vs.core/rt-seqn"
+leaf fn 25 "vs.core/num-sub"
+leaf fn 26 "vs.core/rt-seqat"
+leaf fn 27 "vs.core/rt-call1"
+leaf meta 0 "vs.core/prog--peek--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--peek--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-not-stack
 type 1 [:fn [[[:any :recursive-type]] [:any [:no-summary "vs.core/rt-nil"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--peek--1" ["c"] [1 :let "jm--" [2 :any "no-axiom vs.core/prog-h-iface-method"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :if [6 :any "no-axiom vs.core/line-view?"] [7 :any "no-axiom vs.core/line-view-peek"] [8 :let "_" [9 :any "no-axiom vs.core/prog-h-not-stack"] [10 :if [11 :any "no-axiom vs.core/rt-nil?"] [12 :any "no-axiom vs.core/rt-nil"] [13 :let "k" [14 :any "no-axiom vs.core/rt-seqkind"] [15 :if [16 :any "no-axiom ="] [17 :any "op throw"] [18 :let "n" [19 :any "no-axiom vs.core/rt-seqn"] [20 :if [21 :any "no-axiom ="] [22 :any "no-axiom vs.core/rt-nil"] [23 :if [24 :let "or__0" [25 :any "no-axiom ="] [26 :if [27 :var "or__0"] [28 :var "or__0"] [29 :any "no-axiom ="]]] [30 :any "no-axiom vs.core/rt-seqat"] [31 :any "no-axiom vs.core/rt-seqat"]]]]]]]]] [32 :any "no-axiom vs.core/rt-call1"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

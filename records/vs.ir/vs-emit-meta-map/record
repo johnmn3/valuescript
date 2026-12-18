@@ -2,25 +2,40 @@ vs-record 1
 name vs.ir/vs-emit-meta-map
 source src/vs/ir.vs
 span sha256:6311c9466ae6db000d7118305c2c64ed4f9dff794e02bf3ee18f80a4adbbbc42 270
-module fn fn.wasm sha256:4450a40cc9c8e4a4eff77bf836ad5547b266060ad2a92e5b243d41e14a70fcdd 1525 kind=1
+module fn fn.wasm sha256:d3f6e0469916f325df46bcc39fb1b2e53fa1e0afb685ef0531f7d83014b2ad00 2269 kind=1
 module clo-f43f985388f1a72c clo-f43f985388f1a72c.wasm sha256:a16f33aec59e5987a7e64de49c0923935030cabca8d794da9f78a53c126e888a 348 kind=1 cid=clo-f43f985388f1a72c capc=0 argc=1
 module clo-2c6f2855e795a5a4 clo-2c6f2855e795a5a4.wasm sha256:3d66895b7af03312b61a8f983f9f30777de4c6d543bb10f8f5c8248729ac2e2a 348 kind=1 cid=clo-2c6f2855e795a5a4 capc=0 argc=1
+module meta meta.wasm sha256:7eef0e1b87a7008b1df8154decb0a08678284c0fa3ba39be7cf3a6cb0843426e 661 kind=0
 leaf fn 0 "vs.ir/__vs-metaEntries"
 leaf fn 1 "length"
-leaf fn 2 "values-equal"
-leaf fn 3 "clo-f43f985388f1a72c"
-leaf fn 4 "vs.ir/reader-accum-new"
-leaf fn 5 "form-count"
-leaf fn 6 "js-nth"
-leaf fn 7 "vs.ir/reader-accum-push"
-leaf fn 8 "vs.ir/ir-refs-vec"
-leaf fn 9 "clo-2c6f2855e795a5a4"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "clo-f43f985388f1a72c"
+leaf fn 5 "vs.ir/reader-accum-new"
+leaf fn 6 "lookup-value"
+leaf fn 7 "form-count"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.ir/reader-accum-push"
+leaf fn 10 "js-nth"
+leaf fn 11 "vs.ir/ir-refs-vec"
+leaf fn 12 "clo-2c6f2855e795a5a4"
 leaf clo-f43f985388f1a72c 0 "vs.ir/meta-key-of"
 leaf clo-2c6f2855e795a5a4 0 "vs.ir/meta-val-of"
+leaf meta 0 "vs.ir/vs-emit-meta-map"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.ir"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-emit-meta-map"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01meta"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.ir/map-form
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.ir/ir-map-create"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.ir/vs-emit-meta-map" ["meta"] [1 :let "entries" [2 :call "vs.ir/__vs-metaEntries" [3 :var "meta"]] [4 :if [5 :any "no-axiom ="] [6 :const nil] [7 :call "vs.ir/ir-map-create" [8 :call "vs.ir/ir-refs-vec" [9 :call "vs.ir/map-form" [10 :var "entries"] [11 :fn []]]] [12 :call "vs.ir/ir-refs-vec" [13 :call "vs.ir/map-form" [14 :var "entries"] [15 :fn []]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

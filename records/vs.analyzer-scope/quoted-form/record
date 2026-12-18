@@ -2,14 +2,26 @@ vs-record 1
 name vs.analyzer-scope/quoted-form
 source src/vs/analyzer_scope.vs
 span sha256:fd904806fb1544f4bb23c1be3ce34d0b32b1fc66ebe581aae483d128e1b6146b 195
-module fn fn.wasm sha256:90437bbd4b72874853f98beab58916f0bc5fb8715dc391c4f332415f2fea3f3e 1211 kind=1
+module fn fn.wasm sha256:26ac4cb00e047119f15e445515ef8048c2e7701df8f6ab5ece0c37087a2e470e 1233 kind=1
+module meta meta.wasm sha256:5a2c718aecf399b69d455eb59ebfd03b3dd253c5bd6c59b94c7c0d7495b43095 672 kind=0
 leaf fn 0 "scope-form-count"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
 leaf fn 3 "quote"
+leaf meta 0 "vs.analyzer-scope/quoted-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01quoted-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "form-nth"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/quoted-form" ["f"] [1 :if [2 :let "and__0" [3 :any "no-axiom form-list?"] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom ="] [8 :if [9 :var "and__1"] [10 :let "and__2" [11 :any "no-axiom reader-symbol?"] [12 :if [13 :var "and__2"] [14 :any "no-axiom ="] [15 :var "and__2"]]] [16 :var "and__1"]]] [17 :var "and__0"]]] [18 :any "no-axiom form-nth"] [19 :const nil]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

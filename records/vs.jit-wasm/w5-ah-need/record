@@ -2,24 +2,40 @@ vs-record 1
 name vs.jit-wasm/w5-ah-need
 source src/vs/jit_wasm.vs
 span sha256:090f90ca9db4fb8d6bf92d8406d0e0ebe4bc533e82d569ddbd33312b2367a00f 552
-module fn fn.wasm sha256:51cbdf9137ff45ca2647453795b85726c84432e5696d5cbda229aefc9d598981 2288 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit-wasm/ir-node-shape-index"
-leaf fn 2 "greater-or-equal"
+module fn fn.wasm sha256:a51ede7cdbc6e4f1457b1af3ace572cc21191d7334d2240d16725ff06fcf0ca1 7079 kind=1
+module meta meta.wasm sha256:508ba5fd4081a911d876b0905237563e532a9dce7d4ce12fc022dbc6cebd36c2 661 kind=0
+leaf fn 0 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 1 "vs.core/num-ge"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "args"
 leaf fn 4 "vs.jit-wasm/ir-get"
 leaf fn 5 "vs.jit-wasm/ir-count"
-leaf fn 6 "vs.jit-wasm/w5-ah-cand-kind?"
-leaf fn 7 "fn"
-leaf fn 8 "vs.jit-wasm/w5-ah-need"
-leaf fn 9 "vs.jit-wasm/w5-ah-need-kids"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.jit-wasm/w5-ah-cand-kind?"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "fn"
+leaf fn 10 "vs.jit-wasm/w5-ah-need"
+leaf fn 11 "vs.core/num-gt"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "vs.jit-wasm/w5-ah-need-kids"
+leaf meta 0 "vs.jit-wasm/w5-ah-need"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-ah-need"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/call-fn-node
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/ir-type-key
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :long]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-ah-need" ["node"] [1 :if [2 :any "no-axiom nil?"] [3 :const 0] [4 :let "tk" [5 :call "vs.jit-wasm/ir-type-key" [6 :var "node"]] [7 :if [8 :any "no-axiom ="] [9 :const 0] [10 :if [11 :any "no-axiom ="] [12 :const 0] [13 :if [14 :any "no-axiom ="] [15 :let "n" [16 :call "vs.jit-wasm/ir-call-argc" [17 :var "node"]] [18 :let "c" [19 :loop [["i" [20 :const 0]] ["c'1" [21 :const 0]]] [22 :if [23 :any "no-axiom <"] [24 :recur [25 :any "no-axiom inc"] [26 :if [27 :call "vs.jit-wasm/w5-ah-cand-kind?" [28 :call "vs.jit-wasm/call-arg" [29 :var "node"] [30 :var "i"]]] [31 :any "no-axiom inc"] [32 :var "c'1"]]] [33 :var "c'1"]]] [34 :let "m" [35 :loop [["i'1" [36 :const 0]] ["m'1" [37 :call "vs.jit-wasm/w5-ah-need" [38 :call "vs.jit-wasm/call-fn-node" [39 :var "node"]]]]] [40 :if [41 :any "no-axiom <"] [42 :recur [43 :any "no-axiom inc"] [44 :let "q" [45 :call "vs.jit-wasm/w5-ah-need" [46 :call "vs.jit-wasm/call-arg" [47 :var "node"] [48 :var "i'1"]]] [49 :if [50 :any "no-axiom >"] [51 :var "q"] [52 :var "m'1"]]]] [53 :var "m'1"]]] [54 :any "no-axiom +"]]]] [55 :call "vs.jit-wasm/w5-ah-need-kids" [56 :var "node"] [57 :var "tk"]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

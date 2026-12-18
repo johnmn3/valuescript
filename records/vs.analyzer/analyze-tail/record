@@ -1,27 +1,36 @@
 vs-record 1
 name vs.analyzer/analyze-tail
 source src/vs/analyzer.vs
-span sha256:1d64e9d0622a69d093c3826e87ca517828db2994093382175041e11df98ea77d 266
-module fn fn.wasm sha256:8f473b12788b05bcdf4a7703af254bba011c2ff070dcd8648c714053707c2dae 1765 kind=1
+span sha256:8da9764b34e4f1dd41c9c83db62df95872ce6218da26562f91c5614c908a82e3 290
+module fn fn.wasm sha256:6b2121d76d330e90d3ed2cecd0104336a400f2dfbc3b8610afad31b4717fbcff 1816 kind=1
+module meta meta.wasm sha256:70236f9c152cf75b1438b0821d39135b4b3fa1df3e520e9b568f0c16f6fb3795 730 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/f1-walk-q"
-leaf fn 4 "lookup-value"
-leaf fn 5 "deref"
-leaf fn 6 "vs.analyzer-scope/sc-parent"
-leaf fn 7 "vs.analyzer/f1-top-name"
-leaf fn 8 "vs.analyzer/vs-analyze-root"
-leaf fn 9 "vs.analyzer-scope/nsc-name"
-leaf fn 10 "/"
-leaf fn 11 "str"
-leaf fn 12 "reset!"
-leaf fn 13 "vs.analyzer/reader-accum-push"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/vs-analyze"
+leaf fn 6 "vs.analyzer/reader-accum-push"
+leaf fn 7 "vs.core/num-add"
+leaf meta 0 "vs.analyzer/analyze-tail"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01analyze-tail"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01list-form"
+leaf meta 10 "\x01start"
+leaf meta 11 "\x01scope"
+leaf meta 12 "\x01ns"
+leaf meta 13 "\x01opts"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-count
-inline vs.analyzer/vs-analyze
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil t1] :boolean t4] [:Join [:or :nil t2] :nil t5]] [:fn [[[:or :nil :string] :long [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:or :nil t3]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/analyze-tail" ["list-form" "start" "scope" "ns" "opts"] [1 :let "n" [2 :call "vs.analyzer/accumulator-count" [3 :var "list-form"]] [4 :loop [["i" [5 :var "start"]] ["acc" [6 :call "vs.analyzer/reader-accum-new"]]] [7 :if [8 :any "no-axiom <"] [9 :recur [10 :any "no-axiom +"] [11 :call "vs.analyzer/reader-accum-push" [12 :var "acc"] [13 :call "vs.analyzer/vs-analyze" [14 :any "no-axiom form-nth"] [15 :var "scope"] [16 :var "ns"] [17 :var "opts"]]]] [18 :var "acc"]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil t1] :boolean t4] [:Join [:or :nil t2] :nil t5]] [:fn [[[:or :nil t0] :long [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2]] [:or :nil t3]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,13 +2,31 @@ vs-record 1
 name vs.analyzer/par-light-kids?
 source src/vs/analyzer.vs
 span sha256:87bd33b93e48a1dd26618f5e00878826e2aa2909e06a10d3bbee73e735546384 176
-module fn fn.wasm sha256:63535f6b7c5156de4e60e59fafdef20399120405f5d8dd05fcff7e5ca067e74e 786 kind=1
+module fn fn.wasm sha256:3e461ee58e7a9425c152ce10ab0354398c95f56c6e56d3e8d2e36487be0b1a30 1543 kind=1
+module meta meta.wasm sha256:4fe5c8a45e5c315494683464c7d64bc4915a341c6ef1de192147610de7e2064f 713 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "vs.analyzer/par-light-form?"
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] :long [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/par-light-kids?" ["f" "from" "locals" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :var "from"]]] [5 :if [6 :any "no-axiom <"] [7 :if [8 :call "vs.analyzer/par-light-form?" [9 :any "no-axiom form-nth"] [10 :var "locals"] [11 :var "ns"]] [12 :recur [13 :any "no-axiom +"]] [14 :const :false]] [15 :const :true]]]]]
-cost none :any 2
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/par-light-form?"
+leaf fn 5 "vs.core/num-add"
+leaf meta 0 "vs.analyzer/par-light-kids?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01par-light-kids?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01from"
+leaf meta 11 "\x01locals"
+leaf meta 12 "\x01ns"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] :long [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] :boolean]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

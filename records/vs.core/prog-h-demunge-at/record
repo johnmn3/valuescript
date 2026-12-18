@@ -1,44 +1,59 @@
 vs-record 1
 name vs.core/prog-h-demunge-at
 source src/vs/core.vs
-span sha256:974a3265a064c56116c36429e9217b0d8164a7da46ac2edb3d555056748eb161 1203
-module fn fn.wasm sha256:11655b836abe871359c5fb0826a05223a35376faf53254fec46107f7c84c7753 10694 kind=1
+span sha256:bf5edb874db6a9b5605ac0b8102dc9e0832d74a83d35585d71a7ea788ed5f6fb 1211
+module fn fn.wasm sha256:24b6c89d269a99b3b2740f3cc8e65e3d6b1a9cce916d1f5f7157c090c32478e9 6158 kind=1
+module meta meta.wasm sha256:af7476ba4272f5165c9eaa78bb44b1deda60d4e1224b5a7bbf80b406f4956ef3 676 kind=0
 leaf fn 0 "_DOUBLEQUOTE_"
 leaf fn 1 "vs.core/rt-strlen"
-leaf fn 2 "vs.core/rt-strlen-gt?"
-leaf fn 3 "vs.core/rt-ssub"
-leaf fn 4 "values-equal"
-leaf fn 5 "_SINGLEQUOTE_"
-leaf fn 6 "_AMPERSAND_"
-leaf fn 7 "_PERCENT_"
-leaf fn 8 "_LBRACE_"
-leaf fn 9 "_RBRACE_"
-leaf fn 10 "_LBRACK_"
-leaf fn 11 "_RBRACK_"
-leaf fn 12 "_BSLASH_"
-leaf fn 13 "_COLON_"
-leaf fn 14 "_TILDE_"
-leaf fn 15 "_CIRCA_"
-leaf fn 16 "_SHARP_"
-leaf fn 17 "_CARET_"
-leaf fn 18 "_SLASH_"
-leaf fn 19 "_QMARK_"
-leaf fn 20 "_PLUS_"
-leaf fn 21 "_BANG_"
-leaf fn 22 "_STAR_"
-leaf fn 23 "_BAR_"
-leaf fn 24 "_GT_"
-leaf fn 25 "_LT_"
-leaf fn 26 "_EQ_"
-leaf fn 27 "vs.core/rt-nil"
-leaf fn 28 "vs.core/rt-lng-bits"
-leaf fn 29 "vs.core/num-double"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "vs.core/num-sub"
+leaf fn 4 "vs.core/rt-strlen-gt?"
+leaf fn 5 "vs.core/rt-ssub"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "_SINGLEQUOTE_"
+leaf fn 8 "_AMPERSAND_"
+leaf fn 9 "_PERCENT_"
+leaf fn 10 "_LBRACE_"
+leaf fn 11 "_RBRACE_"
+leaf fn 12 "_LBRACK_"
+leaf fn 13 "_RBRACK_"
+leaf fn 14 "_BSLASH_"
+leaf fn 15 "_COLON_"
+leaf fn 16 "_TILDE_"
+leaf fn 17 "_CIRCA_"
+leaf fn 18 "_SHARP_"
+leaf fn 19 "_CARET_"
+leaf fn 20 "_SLASH_"
+leaf fn 21 "_QMARK_"
+leaf fn 22 "_PLUS_"
+leaf fn 23 "_BANG_"
+leaf fn 24 "_STAR_"
+leaf fn 25 "_BAR_"
+leaf fn 26 "_GT_"
+leaf fn 27 "_LT_"
+leaf fn 28 "_EQ_"
+leaf fn 29 "vs.core/rt-nil"
+leaf fn 30 "vs.core/rt-lng-bits"
+leaf fn 31 "vs.core/num-double"
+leaf meta 0 "vs.core/prog-h-demunge-at"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-demunge-at"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01i"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-demunge-is?
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t1 [:any [:no-summary "vs.core/rt-strlen"]] t2] [:Arith :sub t2 :long t3]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-nil"]]]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-demunge-at" ["s" "i"] [1 :if [2 :any "no-axiom vs.core/prog-h-demunge-is?"] [3 :const :other] [4 :if [5 :any "no-axiom vs.core/prog-h-demunge-is?"] [6 :const :other] [7 :if [8 :any "no-axiom vs.core/prog-h-demunge-is?"] [9 :const :other] [10 :if [11 :any "no-axiom vs.core/prog-h-demunge-is?"] [12 :const :other] [13 :if [14 :any "no-axiom vs.core/prog-h-demunge-is?"] [15 :const :other] [16 :if [17 :any "no-axiom vs.core/prog-h-demunge-is?"] [18 :const :other] [19 :if [20 :any "no-axiom vs.core/prog-h-demunge-is?"] [21 :const :other] [22 :if [23 :any "no-axiom vs.core/prog-h-demunge-is?"] [24 :const :other] [25 :if [26 :any "no-axiom vs.core/prog-h-demunge-is?"] [27 :const :other] [28 :if [29 :any "no-axiom vs.core/prog-h-demunge-is?"] [30 :const :other] [31 :if [32 :any "no-axiom vs.core/prog-h-demunge-is?"] [33 :const :other] [34 :if [35 :any "no-axiom vs.core/prog-h-demunge-is?"] [36 :const :other] [37 :if [38 :any "no-axiom vs.core/prog-h-demunge-is?"] [39 :const :other] [40 :if [41 :any "no-axiom vs.core/prog-h-demunge-is?"] [42 :const :other] [43 :if [44 :any "no-axiom vs.core/prog-h-demunge-is?"] [45 :const :other] [46 :if [47 :any "no-axiom vs.core/prog-h-demunge-is?"] [48 :const :other] [49 :if [50 :any "no-axiom vs.core/prog-h-demunge-is?"] [51 :const :other] [52 :if [53 :any "no-axiom vs.core/prog-h-demunge-is?"] [54 :const :other] [55 :if [56 :any "no-axiom vs.core/prog-h-demunge-is?"] [57 :const :other] [58 :if [59 :any "no-axiom vs.core/prog-h-demunge-is?"] [60 :const :other] [61 :if [62 :any "no-axiom vs.core/prog-h-demunge-is?"] [63 :const :other] [64 :if [65 :any "no-axiom vs.core/prog-h-demunge-is?"] [66 :const :other] [67 :if [68 :any "no-axiom vs.core/prog-h-demunge-is?"] [69 :const :other] [70 :any "no-axiom vs.core/rt-nil"]]]]]]]]]]]]]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

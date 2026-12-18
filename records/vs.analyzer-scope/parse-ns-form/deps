@@ -1,9 +1,8 @@
-=
->=
+clojure.core/merge
 form-list?
 form-nth
 form-vector?
-inc
+list
 nil?
 not
 object-or-form?
@@ -24,6 +23,13 @@ vs.analyzer-scope/parse-require-wasm
 vs.analyzer-scope/parse-require-wit
 vs.analyzer-scope/parse-use
 vs.analyzer-scope/sc-to-str
+vs.core/num-equals
+vs.core/num-ge
+vs.core/num-inc
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core

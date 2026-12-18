@@ -1,14 +1,28 @@
 vs-record 1
 name vs.jit-wasm/w7i-method-is?
 source src/vs/jit_wasm.vs
-span sha256:3722557edff056a5d7af729acd66bd6a3ce91c96d5705c8b550b61506923860a 646
-module fn fn.wasm sha256:30c08648b9dee1fd45da0251834dbaac34bf4d88d8f00ee5f6f56aad71e11aaa 473 kind=1
+span sha256:d6d6b4b042b5b2dfd3a93a2ef644dbd4ff52dd88f9c6ad07f26d5f8626bdb528 658
+module fn fn.wasm sha256:871ae88f3a23905c697d18207998103ce5de2b16d7ad52d33fd23cdc32de5ee9 573 kind=1
+module meta meta.wasm sha256:95d65e8c4d6483ccbd4cb3f0a55de3c226227f6209b52435d5ce6c5c6bb27b1b 684 kind=0
 leaf fn 0 "vs.jit-wasm/-w6noff"
-leaf fn 1 "vs.jit-wasm/wasm-intern-str"
-leaf fn 2 "values-equal"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.jit-wasm/wasm-intern-str"
+leaf fn 3 "vs.core/num-equals"
+leaf meta 0 "vs.jit-wasm/w7i-method-is?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w7i-method-is?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01name"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w7i-method-is?" ["node" "name"] [1 :let "off" [2 :call "vs.jit-wasm/-w6noff" [3 :var "node"]] [4 :if [5 :any "no-axiom <"] [6 :const :false] [7 :any "no-axiom ="]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

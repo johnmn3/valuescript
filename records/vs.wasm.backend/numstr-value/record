@@ -1,32 +1,57 @@
 vs-record 1
 name vs.wasm.backend/numstr-value
 source src/vs/wasm/backend.vs
-span sha256:8b2f9056e6140280f1b83e90e04248a5c90bccdd8f51e4cd62b01bf3d3b4a886 1150
-module fn fn.wasm sha256:6576d592619cb0322e687263a8e5a52cb950aacc5d0b85b808cc3501efa030d4 2706 kind=1
-module clo-e2c956173742b046 clo-e2c956173742b046.wasm sha256:abaf1a4881ebc19bdf4c138540c7d72ef5c32c7358ac52dfd5525b514c558320 637 kind=1 cid=clo-e2c956173742b046 capc=1 argc=1
-leaf fn 0 "vs.ir/vs-lookup-string"
-leaf fn 1 "identity"
-leaf fn 2 "clo-e2c956173742b046"
-leaf fn 3 "values-equal"
-leaf fn 4 "less-or-equal"
-leaf fn 5 "greater-than"
-leaf fn 6 "vs.wasm.backend/gap-mode"
-leaf fn 7 "lookup-value"
-leaf fn 8 "deref"
-leaf fn 9 "vs.jit.runtime-abi/uni-frame-env-mode"
-leaf fn 10 "UNI-GAP"
-leaf fn 11 "w5-emit-literal#numstr: not an integer text (the current frame gaps)"
-leaf fn 12 "println"
-leaf fn 13 "vs.jit-wasm/emit-gap"
-leaf fn 14 "\x02:dsl-gap"
-leaf fn 15 "vs.core/rt-kvmap-own"
-leaf fn 16 "throw-error"
-leaf fn 17 "greater-or-equal"
-leaf fn 18 "w5-emit-literal#numstr: a non-digit (the current frame gaps)"
+span sha256:fe69fe1a0b8d087e194dedca240fa978bdef345982605e4ebe5a6e4a10c30ed0 1137
+module fn fn.wasm sha256:4690a76dbf8c4883526626a22b6e99056eb6a587971c93dfe4fcaf8c10552d1d 4381 kind=1
+module clo-550237224fa511ac clo-550237224fa511ac.wasm sha256:3bd944ac4af545f7199ade7785b9580be6a00991f44764916e6c581cf976ccea 1146 kind=1 cid=clo-550237224fa511ac capc=1 argc=1
+module meta meta.wasm sha256:536fb6637b377071368ccaafba96837f812413a17e11727d0320b165305266bb 1025 kind=0
+leaf fn 0 "value"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.ir/vs-lookup-string"
+leaf fn 3 "identity"
+leaf fn 4 "clo-550237224fa511ac"
+leaf fn 5 "vs.core/num-gt"
+leaf fn 6 "vs.core/num-bnot"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-le"
+leaf fn 9 "vs.core/num-sub"
+leaf fn 10 "vs.wasm.backend/gap-mode"
+leaf fn 11 "lookup-value"
+leaf fn 12 "deref"
+leaf fn 13 "vs.core/num-equals"
+leaf fn 14 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 15 "UNI-GAP"
+leaf fn 16 "w5-emit-literal#numstr: not an integer text (the current frame gaps)"
+leaf fn 17 "println"
+leaf fn 18 "vs.jit-wasm/emit-gap"
+leaf fn 19 "\x02:dsl-gap"
+leaf fn 20 "vs.core/rt-kvmap-own"
+leaf fn 21 "throw-error"
+leaf fn 22 "vs.core/num-ge"
+leaf fn 23 "vs.core/num-double"
+leaf fn 24 "w5-emit-literal#numstr: a non-digit (the current frame gaps)"
+leaf clo-550237224fa511ac 0 "vs.core/num-bnot"
+leaf clo-550237224fa511ac 1 "vs.core/rt-lng-bits"
+leaf meta 0 "vs.wasm.backend/numstr-value"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01numstr-value"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "a LIT_NUMSTR literal's value (ir.vs `wide-int`: an integer past the i32 slot, its decimal text an interned leaf):\x0a   an optional '-' then at most 15 digits, read as the f64 it denotes \xe2\x80\x94 w5-emit-literal's kind-8 reading, which\x0a   gaps on any other text"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01node"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline vs.jit-wasm/ir-lit-int
 inline vs.wasm.backend/gap!
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/numstr-value" ["node"] [1 :let "s" [2 :call "vs.ir/vs-lookup-string" [3 :call "vs.jit-wasm/ir-lit-int" [4 :var "node"]]] [5 :let "n" [6 :if [7 :any "no-axiom nil?"] [8 :const 0] [9 :call "vs.wasm.backend/frame-count" [10 :var "s"]]] [11 :let "byte" [12 :fn []] [13 :let "neg" [14 :if [15 :any "no-axiom >"] [16 :any "no-axiom ="] [17 :const :false]] [18 :let "i0" [19 :if [20 :var "neg"] [21 :const 1] [22 :const 0]] [23 :let "_" [24 :if [25 :let "or__0" [26 :any "no-axiom <="] [27 :if [28 :var "or__0"] [29 :var "or__0"] [30 :any "no-axiom >"]]] [31 :call "vs.wasm.backend/gap!" [32 :const :other]] [33 :const nil]] [34 :let "v" [35 :loop [["i" [36 :var "i0"]] ["acc" [37 :const :other]]] [38 :if [39 :any "no-axiom >="] [40 :var "acc"] [41 :let "b" [42 :let "i'1" [43 :var "i"] [44 :any "no-axiom bit-and"]] [45 :if [46 :let "and__0" [47 :any "no-axiom >="] [48 :if [49 :var "and__0"] [50 :any "no-axiom <="] [51 :var "and__0"]]] [52 :recur [53 :any "no-axiom inc"] [54 :any "no-axiom +"]] [55 :call "vs.wasm.backend/gap!" [56 :const :other]]]]]] [57 :if [58 :var "neg"] [59 :any "no-axiom -"] [60 :var "v"]]]]]]]]]]
-cost none :callee 3
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

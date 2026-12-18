@@ -2,33 +2,51 @@ vs-record 1
 name vs.macros/-leg-coerce
 source src/vs/macros.vs
 span sha256:e07fb7de721e3f6bfd93b5646b2cd2784e1d3674298a757eecb4d9826c606fe7 831
-module fn fn.wasm sha256:2ccc61e1a8312c290325871fe1ba41a8b56354972de42e3f3b1d11258c388ee1 4125 kind=1
+module fn fn.wasm sha256:08cf395029dd0afb7446f7263d69cb505b9c95119e9c68b29d7429b41377a282 12183 kind=1
+module meta meta.wasm sha256:f8ea2e3446e0a0f463b586adba3d039befa9c89441e1502d63f938766f4c1738 743 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
-leaf fn 1 "vs.macros/-fnth"
-leaf fn 2 ""
-leaf fn 3 "int32"
-leaf fn 4 "vs.macros/-strict-eq"
-leaf fn 5 "unchecked-int"
-leaf fn 6 "clojure.core"
-leaf fn 7 "vs.reader-host/sym"
-leaf fn 8 "vs.kernel-collections/reader_accum_new"
-leaf fn 9 "vs.kernel-collections/reader_accum_push"
-leaf fn 10 "vs.form-runtime/isVector"
-leaf fn 11 "vs.form-runtime/isList"
-leaf fn 12 "vs.form-runtime/makeList"
-leaf fn 13 "boolean"
-leaf fn 14 "int64"
-leaf fn 15 "num-long"
-leaf fn 16 "vs.core"
-leaf fn 17 "float64"
-leaf fn 18 "double"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 ""
+leaf fn 4 "int32"
+leaf fn 5 "vs.macros/-strict-eq"
+leaf fn 6 "unchecked-int"
+leaf fn 7 "clojure.core"
+leaf fn 8 "vs.reader-host/sym"
+leaf fn 9 "vs.kernel-collections/reader_accum_new"
+leaf fn 10 "vs.kernel-collections/reader_accum_push"
+leaf fn 11 "vs.form-runtime/isVector"
+leaf fn 12 "vs.form-runtime/isList"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "vs.form-runtime/makeList"
+leaf fn 15 "boolean"
+leaf fn 16 "int64"
+leaf fn 17 "num-long"
+leaf fn 18 "vs.core"
+leaf fn 19 "float64"
+leaf fn 20 "double"
+leaf meta 0 "vs.macros/-leg-coerce"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-leg-coerce"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01hints"
+leaf meta 10 "\x01i"
+leaf meta 11 "\x01f"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.macros/-core-sym
 inline vs.macros/-list2
 inline vs.macros/-sym
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-leg-coerce" ["hints" "i" "f"] [1 :let "h" [2 :if [3 :any "no-axiom <"] [4 :call "vs.macros/-fnth" [5 :var "hints"] [6 :var "i"]] [7 :const :other]] [8 :if [9 :call "vs.macros/-val-eq" [10 :var "h"] [11 :const :other]] [12 :call "vs.macros/-list2" [13 :call "vs.macros/-core-sym" [14 :const :other]] [15 :call "vs.macros/-sym" [16 :var "f"]]] [17 :if [18 :call "vs.macros/-val-eq" [19 :var "h"] [20 :const :other]] [21 :call "vs.macros/-list2" [22 :call "vs.macros/-sym" [23 :const :other]] [24 :call "vs.macros/-sym" [25 :var "f"]]] [26 :if [27 :call "vs.macros/-val-eq" [28 :var "h"] [29 :const :other]] [30 :call "vs.macros/-list2" [31 :call "vs.reader-host/sym" [32 :const :other] [33 :const :other]] [34 :call "vs.macros/-sym" [35 :var "f"]]] [36 :if [37 :call "vs.macros/-val-eq" [38 :var "h"] [39 :const :other]] [40 :call "vs.macros/-list2" [41 :call "vs.macros/-core-sym" [42 :const :other]] [43 :call "vs.macros/-sym" [44 :var "f"]]] [45 :call "vs.macros/-sym" [46 :var "f"]]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

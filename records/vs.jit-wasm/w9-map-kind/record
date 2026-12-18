@@ -2,40 +2,54 @@ vs-record 1
 name vs.jit-wasm/w9-map-kind
 source src/vs/jit_wasm.vs
 span sha256:e513f301874bdb067dea4d38e713b6d5f04059cc600c40bd0e11e5caff77e326 1178
-module fn fn.wasm sha256:3cedf335884115095808b257a71daead8ddcf0b33a431e287c2310b5096dc045 4797 kind=1
+module fn fn.wasm sha256:3007cd052d623b9989c87e20e520bf0f3ba753f43cdd8383fb0002e2a26b3e1d 6434 kind=1
+module meta meta.wasm sha256:2f101cdee7c463e8269f225f9b381052b813b90274d058ee3d0fd8cde4301245 663 kind=0
 leaf fn 0 "kind"
 leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "values-equal"
-leaf fn 3 "nameId"
-leaf fn 4 "vs.ir/vs-lookup-string"
-leaf fn 5 ""
-leaf fn 6 "subs"
-leaf fn 7 "."
-leaf fn 8 "map"
-leaf fn 9 "vs.jit-wasm/-ir-node-block?"
-leaf fn 10 "args"
-leaf fn 11 "vs.jit-wasm/-ir-slab-get"
-leaf fn 12 "vs.jit-wasm/-ir-slab-unbox-form"
-leaf fn 13 "vs.jit-wasm/ir-node-shape-index"
-leaf fn 14 "greater-or-equal"
-leaf fn 15 "vs.jit-wasm/-u5-symref-name-slab"
-leaf fn 16 "slot"
-leaf fn 17 "params"
-leaf fn 18 "vs.jit-wasm/closed-at"
-leaf fn 19 "vs.jit-wasm/w9-map-selfrec?"
-leaf fn 20 "vs.jit-wasm/w9-map-capturing?"
-leaf fn 21 "vs.jit-wasm/w9-map-plain-kind"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "nameId"
+leaf fn 5 "vs.ir/vs-lookup-string"
+leaf fn 6 ""
+leaf fn 7 "vs.core/byte-subs"
+leaf fn 8 "."
+leaf fn 9 "map"
+leaf fn 10 "vs.jit-wasm/-ir-node-block?"
+leaf fn 11 "args"
+leaf fn 12 "vs.jit-wasm/-ir-slab-get"
+leaf fn 13 "vs.jit-wasm/-ir-slab-unbox-form"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 16 "vs.core/num-ge"
+leaf fn 17 "vs.jit-wasm/-u5-symref-name-slab"
+leaf fn 18 "slot"
+leaf fn 19 "vs.jit-wasm/w9-sole-param-slot"
+leaf fn 20 "vs.jit-wasm/closed-at"
+leaf fn 21 "vs.jit-wasm/w9-map-selfrec?"
+leaf fn 22 "vs.jit-wasm/w9-map-capturing?"
+leaf fn 23 "vs.jit-wasm/w9-map-plain-kind"
+leaf meta 0 "vs.jit-wasm/w9-map-kind"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w9-map-kind"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-ir-args
 inline vs.jit-wasm/-wsrn
 inline vs.jit-wasm/closed-count
 inline vs.jit-wasm/ir-count
+inline vs.jit-wasm/ir-nth
 inline vs.jit-wasm/ir-type-key
 inline vs.jit-wasm/w9-interop-method
-inline vs.jit-wasm/w9-sole-param-slot
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :long]]]
 typed 0 any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w9-map-kind" ["node"] [1 :if [2 :any "no-axiom ="] [3 :if [4 :any "no-axiom ="] [5 :let "a" [6 :call "vs.jit-wasm/-ir-args" [7 :var "node"]] [8 :if [9 :any "no-axiom ="] [10 :let "f" [11 :call "vs.jit-wasm/ir-nth" [12 :var "a"] [13 :const 0]] [14 :let "tk" [15 :call "vs.jit-wasm/ir-type-key" [16 :var "f"]] [17 :if [18 :any "no-axiom ="] [19 :if [20 :any "no-axiom ="] [21 :const -1] [22 :const 1]] [23 :if [24 :any "no-axiom ="] [25 :if [26 :any "no-axiom <"] [27 :const 1] [28 :const -1]] [29 :if [30 :any "no-axiom ="] [31 :let "pslot" [32 :call "vs.jit-wasm/w9-sole-param-slot" [33 :var "f"]] [34 :if [35 :any "no-axiom <"] [36 :const -1] [37 :let "nclosed" [38 :call "vs.jit-wasm/closed-count" [39 :var "f"]] [40 :if [41 :any "no-axiom ="] [42 :if [43 :call "vs.jit-wasm/w9-map-selfrec?" [44 :var "f"] [45 :var "pslot"]] [46 :const 1] [47 :if [48 :call "vs.jit-wasm/w9-map-capturing?" [49 :var "f"] [50 :var "pslot"]] [51 :const 3] [52 :const -1]]] [53 :if [54 :any "no-axiom >"] [55 :if [56 :call "vs.jit-wasm/w9-map-capturing?" [57 :var "f"] [58 :var "pslot"]] [59 :const 3] [60 :const -1]] [61 :call "vs.jit-wasm/w9-map-plain-kind" [62 :var "f"] [63 :var "pslot"]]]]]]] [64 :const -1]]]]]] [65 :const -1]]] [66 :const -1]] [67 :const -1]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

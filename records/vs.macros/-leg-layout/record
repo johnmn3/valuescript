@@ -2,24 +2,46 @@ vs-record 1
 name vs.macros/-leg-layout
 source src/vs/macros.vs
 span sha256:d2dfa50f0ba7226da50ec386b32655cb2004645f0a71bba66d6168521c1d0f5f 446
-module fn fn.wasm sha256:2896e726d9b449c535199e5afcfdba423b13e5562a34fc5965a59f5fc012296c 2978 kind=1
+module fn fn.wasm sha256:0b519e09b7aa0eb2b0b380d0932e6532ecb1c40d749bb5f1c4eea69bc164928e 20178 kind=1
+module meta meta.wasm sha256:cae6e030e4051a4dfdad789ad8620b04dc875413ad9df584280f5fe70d211b04 692 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"
-leaf fn 2 "vs.macros/-fnth"
-leaf fn 3 "vs.macros/-leg-hint-code"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.core/rt-extcid-core"
-leaf fn 6 "|"
-leaf fn 7 ":"
-leaf fn 8 "str"
-leaf fn 9 "vs.core/rt-extcid-own"
-leaf fn 10 "vs.kernel-collections/reader_accum_push"
-leaf fn 11 "vs-lay-"
-leaf fn 12 "vs.core/rt-str-hash32"
-leaf fn 13 "vs.reader-host/keyword"
-leaf fn 14 "vs.form-runtime/isVector"
-leaf fn 15 "vs.form-runtime/isList"
-leaf fn 16 "vs.form-runtime/makeVector"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.macros/-fnth"
+leaf fn 5 "vs.macros/-leg-hint-code"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.core/num-bnot"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "vs.core/rt-extcid-core"
+leaf fn 10 "|"
+leaf fn 11 ":"
+leaf fn 12 "str"
+leaf fn 13 "vs.core/rt-extcid-own"
+leaf fn 14 "vs.core/num-mul"
+leaf fn 15 "vs.kernel-collections/reader_accum_push"
+leaf fn 16 "vs-lay-"
+leaf fn 17 "vs.core/rt-str-hash32"
+leaf fn 18 "vs.reader-host/keyword"
+leaf fn 19 "vs.form-runtime/isVector"
+leaf fn 20 "vs.form-runtime/isList"
+leaf fn 21 "vs.form-runtime/makeVector"
+leaf meta 0 "vs.macros/-leg-layout"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-leg-layout"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01qname"
+leaf meta 10 "\x01names"
+leaf meta 11 "\x01hints"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-kw
@@ -29,8 +51,5 @@ inline vs.macros/-leg-size
 inline vs.macros/-make-vector
 inline vs.macros/-vec2
 type 1 [:all [t0 t1 t2] [[:Join t0 :string :string]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-leg-layout" ["qname" "names" "hints"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "names"]] [4 :loop [["i" [5 :const 0]] ["off" [6 :const 8]] ["sig" [7 :var "qname"]] ["aks" [8 :call "vs.macros/-acc0"]]] [9 :if [10 :any "no-axiom <"] [11 :let "c" [12 :call "vs.macros/-leg-code" [13 :var "hints"] [14 :var "i"]] [15 :let "o" [16 :call "vs.macros/-leg-align" [17 :var "off"] [18 :var "c"]] [19 :recur [20 :any "no-axiom +"] [21 :any "no-axiom +"] [22 :any "no-axiom str"] [23 :call "vs.macros/-acc-push" [24 :var "aks"] [25 :any "no-axiom +"]]]]] [26 :call "vs.macros/-vec2" [27 :call "vs.macros/-kw" [28 :any "str of other than a text and a raw number"]] [29 :call "vs.macros/-make-vector" [30 :var "aks"]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

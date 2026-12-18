@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-hof-some
 source src/vs/core.vs
-span sha256:b9583989b170c9a4aa6d1de901b287e61b3a549f221d6df6f5acd8874f2fac88 473
+span sha256:ded0a57dbb4d899f8a9ff5bbc21a29d26baa9cb42244f1874df87e321ab3a56c 553
 module fn fn.wasm sha256:780a60b3bdd1835fa7cecf1c3a9cc68a48dd2dafe05229233234604e55d368e4 1390 kind=1
+module meta meta.wasm sha256:08cd447dafa3cf9be537bf6388a6a002918d89ffcd37e343e16c0998a242e369 689 kind=0
 leaf fn 0 "vs.core/rt-lazy?"
 leaf fn 1 "vs.core/rt-lzv"
 leaf fn 2 "vs.core/rt-nil?"
@@ -13,9 +14,22 @@ leaf fn 6 "vs.core/rt-call1"
 leaf fn 7 "vs.core/rt-truthy?"
 leaf fn 8 "vs.core/rt-cell-rest"
 leaf fn 9 "vs.core/prog-h-hof-some-items"
+leaf meta 0 "vs.core/prog-h-hof-some"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-hof-some"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01c0"
+leaf meta 11 "\x01every"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any [:no-summary "vs.core/rt-nil"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-hof-some" ["f" "c0" "every"] [1 :if [2 :any "no-axiom vs.core/rt-lazy?"] [3 :loop [["c" [4 :var "c0"]]] [5 :let "s" [6 :any "no-axiom vs.core/rt-lzv"] [7 :if [8 :any "no-axiom vs.core/rt-nil?"] [9 :if [10 :var "every"] [11 :const :true] [12 :any "no-axiom vs.core/rt-nil"]] [13 :if [14 :any "no-axiom vs.core/rt-cell?"] [15 :let "r" [16 :any "no-axiom vs.core/rt-call1"] [17 :if [18 :any "no-axiom vs.core/rt-truthy?"] [19 :if [20 :var "every"] [21 :recur [22 :any "no-axiom vs.core/rt-cell-rest"]] [23 :var "r"]] [24 :if [25 :var "every"] [26 :const :false] [27 :recur [28 :any "no-axiom vs.core/rt-cell-rest"]]]]] [29 :any "no-axiom vs.core/prog-h-hof-some-items"]]]]] [30 :any "no-axiom vs.core/prog-h-hof-some-items"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

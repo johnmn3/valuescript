@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-jdouble-big
 source src/vs/core.vs
-span sha256:cbff72fc60279eda244b8c132109b46f2c95220fd26a325a9ffed5885cca9050 941
-module fn fn.wasm sha256:1cd4f40361bfb8df4386064870ff56edb2daedbcd20272547a8863aa826d4d50 2183 kind=1
+span sha256:2dc9161a335cae47d0ee920f5fab858867c11165d50e8be0efaf870191289490 1189
+module fn fn.wasm sha256:1726cb0362834c1161f4be5de02908427c1ccc0fe92be77ee08deaba2c057c63 2009 kind=1
+module meta meta.wasm sha256:f5e0824334b5401553793412a41ccf257de2c472a2e3c4d210a064ac2718c153 666 kind=0
 leaf fn 0 "vs.core/rt-finite?"
 leaf fn 1 "vs.core/rt-str1"
 leaf fn 2 "vs.core/prog-h-fmt-e-at"
@@ -11,17 +12,31 @@ leaf fn 4 "."
 leaf fn 5 "vs.core/rt-str-find"
 leaf fn 6 "vs.core/rt-nil"
 leaf fn 7 "vs.core/rt-ssub"
-leaf fn 8 "vs.core/rt-ssub-r"
-leaf fn 9 "vs.core/rt-scat"
-leaf fn 10 "vs.core/rt-strlen"
-leaf fn 11 "vs.core/prog-h-fmt-int-of"
-leaf fn 12 "vs.core/rt-str-byte?"
-leaf fn 13 "0"
-leaf fn 14 "E"
-leaf fn 15 "Infinity"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "vs.core/rt-ssub-r"
+leaf fn 10 "vs.core/rt-scat"
+leaf fn 11 "vs.core/rt-strlen"
+leaf fn 12 "vs.core/num-sub"
+leaf fn 13 "vs.core/prog-h-fmt-int-of"
+leaf fn 14 "vs.core/num-gt"
+leaf fn 15 "vs.core/rt-str-byte?"
+leaf fn 16 "0"
+leaf fn 17 "E"
+leaf fn 18 "Infinity"
+leaf meta 0 "vs.core/prog-h-jdouble-big"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-jdouble-big"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-scat"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-jdouble-big" ["v"] [1 :if [2 :any "no-axiom vs.core/rt-finite?"] [3 :let "s" [4 :any "no-axiom vs.core/rt-str1"] [5 :let "e0" [6 :any "no-axiom vs.core/prog-h-fmt-e-at"] [7 :let "dot0" [8 :if [9 :any "no-axiom vs.core/rt-nil?"] [10 :any "no-axiom vs.core/rt-str-find"] [11 :any "no-axiom vs.core/rt-nil"]] [12 :let "ds" [13 :if [14 :any "no-axiom vs.core/rt-nil?"] [15 :if [16 :any "no-axiom vs.core/rt-nil?"] [17 :var "s"] [18 :any "no-axiom vs.core/rt-scat"]] [19 :let "m" [20 :any "no-axiom vs.core/rt-ssub"] [21 :let "dot" [22 :any "no-axiom vs.core/rt-str-find"] [23 :if [24 :any "no-axiom vs.core/rt-nil?"] [25 :var "m"] [26 :any "no-axiom vs.core/rt-scat"]]]]] [27 :let "ex" [28 :if [29 :any "no-axiom vs.core/rt-nil?"] [30 :any "no-axiom -"] [31 :any "no-axiom vs.core/prog-h-fmt-int-of"]] [32 :let "d" [33 :loop [["k" [34 :any "no-axiom vs.core/rt-strlen"]]] [35 :if [36 :if [37 :any "no-axiom >"] [38 :any "no-axiom vs.core/rt-str-byte?"] [39 :const :false]] [40 :recur [41 :any "no-axiom -"]] [42 :any "no-axiom vs.core/rt-ssub"]]] [43 :any "no-axiom vs.core/rt-scat"]]]]]]] [44 :const :other]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

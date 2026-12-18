@@ -2,12 +2,13 @@ vs-record 1
 name vs.analyzer/lu-note-def!
 source src/vs/analyzer.vs
 span sha256:803c32424afff2c5efea571408b956b89c29bfa805c6ac27c268fce17cd8a6fb 313
-module fn fn.wasm sha256:bdd1507dff0cf2a09092c9c8846af8a9a89de4ec97e07f2c97e951d441d15c83 2936 kind=1
+module fn fn.wasm sha256:cd847e684355fed5bfe4b1328695109f36b82a289cfa01cbc6de14702d8775c1 5911 kind=1
+module meta meta.wasm sha256:f6114f44d27d035661ad3b9881d628d76cca0722ba3d54841a3fe4e6bb610370 714 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "greater-than"
+leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
 leaf fn 3 "fn"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "fn*"
 leaf fn 6 "vs.analyzer/lu-fn-fresh?"
 leaf fn 7 "vs.analyzer/lu-tails-unshadowed?"
@@ -20,13 +21,30 @@ leaf fn 13 "vs.analyzer/reader-accum-push"
 leaf fn 14 "!"
 leaf fn 15 "str"
 leaf fn 16 "js-length"
-leaf fn 17 "vs.analyzer/lu-note-noret!"
+leaf fn 17 "vs.core/num-sub"
+leaf fn 18 "vs.core/num-lt"
+leaf fn 19 "vs.core/rt-lng-bits"
+leaf fn 20 "vs.analyzer/lu-note-noret!"
+leaf meta 0 "vs.analyzer/lu-note-def!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lu-note-def!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01qualified"
+leaf meta 10 "\x01init"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01scope"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/fn-form?
 inline vs.analyzer/lu-add-fresh!
 inline vs.analyzer/lu-fresh-name?
-type 1 [:all [t0 t1] [] [:fn [[:string [:any [:no-summary "form-nth"]] [:or :nil t0] [:or :nil t1]] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/lu-note-def!" ["qualified" "init" "ns" "scope"] [1 :let "_" [2 :if [3 :let "and__0" [4 :any "no-axiom form-list?"] [5 :if [6 :var "and__0"] [7 :let "and__1" [8 :call "vs.analyzer/fn-form?" [9 :var "init"]] [10 :if [11 :var "and__1"] [12 :let "and__2" [13 :call "vs.analyzer/lu-fn-fresh?" [14 :var "init"] [15 :var "qualified"] [16 :var "ns"] [17 :var "scope"]] [18 :if [19 :var "and__2"] [20 :call "vs.analyzer/lu-tails-unshadowed?" [21 :var "init"] [22 :var "init"]] [23 :var "and__2"]]] [24 :var "and__1"]]] [25 :var "and__0"]]] [26 :call "vs.analyzer/lu-add-fresh!" [27 :var "qualified"]] [28 :if [29 :call "vs.analyzer/lu-fresh-name?" [30 :var "qualified"]] [31 :call "vs.analyzer/lu-add-fresh!" [32 :any "str of other than a text and a raw number"]] [33 :const nil]]] [34 :call "vs.analyzer/lu-note-noret!" [35 :var "qualified"] [36 :var "init"] [37 :var "ns"] [38 :var "scope"]]]]
-cost none :any 4
+type 1 [:all [t0] [] [:fn [[:string [:any [:no-summary "form-nth"]] [:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] :nil]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

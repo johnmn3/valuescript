@@ -3,11 +3,12 @@ name vs.analyzer/ty-sub
 source src/vs/analyzer.vs
 span sha256:42dab01cbb9c7ca789fe7762e99a68ecc67dc40cf18fc308330f1761a0a9d39f 22
 module value value.wasm sha256:128e0f93fb9991b974e51181974d4d72f22f04746fd95d24bc260039592e670a 381 kind=2
+module meta meta.wasm sha256:97c4fb97af28ff0cecd44f8ea44cd5020b79cac1f67dc439baa6ee19669c2c7a 408 kind=0
 leaf value 0 "vs.core/rt-kvmap-own"
 leaf value 1 "atom"
+leaf meta 0 "vs.analyzer/ty-sub"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom [:any [:no-summary "vs.core/rt-kvmap-own"]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-sub" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

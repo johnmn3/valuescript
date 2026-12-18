@@ -1,31 +1,48 @@
 vs-record 1
 name vs.core/prog-h-fmt-round
 source src/vs/core.vs
-span sha256:cdbe6d148225cbce26b6adf6328b1f881dc4bc3ed84405612943a0fe9c31440f 1043
-module fn fn.wasm sha256:879ed21a546dd3c59f82d4382fd101067f8397b378135253f281cd410ee04fba 2188 kind=1
+span sha256:f82da45c3dbfe6fcc9313b10b43b8b6f95cb2bc00697a952334deebc4ff5ffb4 1235
+module fn fn.wasm sha256:62e2bbb583b829fde9c24d511c609c426512376cf2c669ee0fed840105deb2b7 4014 kind=1
+module meta meta.wasm sha256:8e3ccc0ab2d419dbfba69854987ef822824bdc492465af6ccd0246689cc3c2c8 687 kind=0
 leaf fn 0 "vs.core/rt-strlen"
 leaf fn 1 "vs.core/rt-accnew"
-leaf fn 2 "less-than"
+leaf fn 2 "vs.core/num-ge"
 leaf fn 3 "vs.core/rt-accpush"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.core/rt-char-code"
-leaf fn 6 "1"
+leaf fn 4 "vs.core/rt-char-code"
+leaf fn 5 "1"
+leaf fn 6 "vs.core/num-add"
 leaf fn 7 "0"
-leaf fn 8 "vs.core/rt-ssub"
-leaf fn 9 "vs.core/rt-str-byte?"
-leaf fn 10 "vs.core/rt-char-of-code"
-leaf fn 11 "vs.core/rt-str1"
-leaf fn 12 "vs.core/rt-scat"
-leaf fn 13 ""
-leaf fn 14 "vs.core/rt-lng-bits"
-leaf fn 15 "vs.core/num-double"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/rt-ssub"
+leaf fn 10 "vs.core/rt-str-byte?"
+leaf fn 11 "vs.core/rt-char-of-code"
+leaf fn 12 "vs.core/rt-str1"
+leaf fn 13 "vs.core/rt-scat"
+leaf fn 14 ""
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.core/num-equals"
+leaf fn 17 "vs.core/num-sub"
+leaf fn 18 "vs.core/num-double"
+leaf meta 0 "vs.core/prog-h-fmt-round"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-fmt-round"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ds"
+leaf meta 10 "\x01e"
+leaf meta 11 "\x01k"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-fmt-chr
 inline vs.core/prog-h-fmt-rep
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :add t1 :long t5] [:Arith :add t2 :long t6] [:Arith :add t3 :long t4] [:Arith :sub t2 :long t10] [:Arith :sub t2 t3 t8] [:Arith :sub t3 :long t7] [:Arith :sub t8 :long t9] [:Join t10 t7 t3]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-accnew"]]]]]
 typed 0 any,long,long>any fn$t0
 typed 1 any,double,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-fmt-round" ["ds" "e" "k"] [1 :let "n" [2 :any "no-axiom vs.core/rt-strlen"] [3 :let "o" [4 :any "no-axiom vs.core/rt-accnew"] [5 :if [6 :if [7 :any "no-axiom >="] [8 :const :true] [9 :any "no-axiom <"]] [10 :let "_" [11 :any "no-axiom vs.core/rt-accpush"] [12 :let "_'1" [13 :any "no-axiom vs.core/rt-accpush"] [14 :var "o"]]] [15 :if [16 :any "no-axiom ="] [17 :if [18 :any "no-axiom >="] [19 :let "_'2" [20 :any "no-axiom vs.core/rt-accpush"] [21 :let "_'3" [22 :any "no-axiom vs.core/rt-accpush"] [23 :var "o"]]] [24 :let "_'4" [25 :any "no-axiom vs.core/rt-accpush"] [26 :let "_'5" [27 :any "no-axiom vs.core/rt-accpush"] [28 :var "o"]]]] [29 :if [30 :any "no-axiom >="] [31 :let "j" [32 :loop [["i" [33 :any "no-axiom -"]]] [34 :if [35 :if [36 :any "no-axiom >="] [37 :any "no-axiom vs.core/rt-str-byte?"] [38 :const :false]] [39 :recur [40 :any "no-axiom -"]] [41 :var "i"]]] [42 :if [43 :any "no-axiom <"] [44 :let "_'6" [45 :any "no-axiom vs.core/rt-accpush"] [46 :let "_'7" [47 :any "no-axiom vs.core/rt-accpush"] [48 :var "o"]]] [49 :let "_'8" [50 :any "no-axiom vs.core/rt-accpush"] [51 :let "_'9" [52 :any "no-axiom vs.core/rt-accpush"] [53 :var "o"]]]]] [54 :let "_'10" [55 :any "no-axiom vs.core/rt-accpush"] [56 :let "_'11" [57 :any "no-axiom vs.core/rt-accpush"] [58 :var "o"]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

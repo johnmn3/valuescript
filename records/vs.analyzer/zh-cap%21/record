@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/zh-cap!
 source src/vs/analyzer.vs
-span sha256:6ca0ab561ef60ab9690dd8e53bc9e2c0bbf0ccd03066d7a92f4885647d54add4 898
-module fn fn.wasm sha256:a6b463398c0be6af0f52e5984e47faa6c698e8c820f5f4b0c660accf480495df 2616 kind=1
+span sha256:288ea5c952f22da3a00d3e257f672b2dd0a394bb112a20f3adfe282421ae7dc9 934
+module fn fn.wasm sha256:370f55e46b27cabff8dc9e2c3b0d61a90511f114ecf82c1ffe7ff1c4bf1c8c78 3262 kind=1
+module meta meta.wasm sha256:3d7ebeb1be3098f356b88101880ee3401efe6f6a78675a2bc60bc000d4995959 665 kind=0
 leaf fn 0 "__zhcap"
 leaf fn 1 "str"
 leaf fn 2 "zhcap_c_"
@@ -11,30 +12,44 @@ leaf fn 4 "/"
 leaf fn 5 "vs.analyzer/zh-caps-emitted"
 leaf fn 6 "lookup-value"
 leaf fn 7 "deref"
-leaf fn 8 "form-count"
-leaf fn 9 "js-nth"
-leaf fn 10 "values-equal"
-leaf fn 11 "identity"
-leaf fn 12 "vs.analyzer/reader-accum-new"
-leaf fn 13 "vs.analyzer/reader-accum-push"
-leaf fn 14 "vs.analyzer/make-vector"
-leaf fn 15 "reset!"
-leaf fn 16 "def"
-leaf fn 17 "vs.reader-host/sym"
-leaf fn 18 "clojure.core"
-leaf fn 19 "var"
-leaf fn 20 "vs.analyzer/accumulator-2"
-leaf fn 21 "vs.analyzer/make-list"
-leaf fn 22 "vs.analyzer/accumulator-3"
-leaf fn 23 "vs.analyzer/zh-helpers"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "form-count"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "js-nth"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "identity"
+leaf fn 14 "vs.analyzer/reader-accum-new"
+leaf fn 15 "vs.analyzer/reader-accum-push"
+leaf fn 16 "vs.analyzer/make-vector"
+leaf fn 17 "reset!"
+leaf fn 18 "def"
+leaf fn 19 "vs.reader-host/sym"
+leaf fn 20 "clojure.core"
+leaf fn 21 "var"
+leaf fn 22 "vs.analyzer/accumulator-2"
+leaf fn 23 "vs.analyzer/make-list"
+leaf fn 24 "vs.analyzer/accumulator-3"
+leaf fn 25 "vs.analyzer/zh-helpers"
+leaf meta 0 "vs.analyzer/zh-cap!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01zh-cap!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-acc-from
 inline vs.analyzer/zh-cap-sym-name
 inline vs.analyzer/zh-l
 inline vs.analyzer/zh-push-helper!
 inline vs.analyzer/zh-sym
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/zh-cap!" ["s" "ns"] [1 :let "cn" [2 :call "vs.analyzer/zh-cap-sym-name" [3 :var "s"]] [4 :let "capname" [5 :any "no-axiom str"] [6 :let "seen" [7 :any "dom deref"] [8 :let "has" [9 :if [10 :any "no-axiom nil?"] [11 :const :false] [12 :loop [["i" [13 :const 0]]] [14 :if [15 :any "no-axiom <"] [16 :if [17 :any "no-axiom ="] [18 :const :true] [19 :recur [20 :any "no-axiom +"]]] [21 :const :false]]]] [22 :if [23 :var "has"] [24 :const nil] [25 :let "_" [26 :any "dom reset!"] [27 :let "_'1" [28 :call "vs.analyzer/zh-push-helper!" [29 :call "vs.analyzer/zh-l" [30 :call "vs.analyzer/accumulator-3" [31 :call "vs.reader-host/sym" [32 :const :other] [33 :const nil]] [34 :call "vs.reader-host/sym" [35 :var "cn"] [36 :const nil]] [37 :call "vs.analyzer/zh-l" [38 :call "vs.analyzer/accumulator-2" [39 :call "vs.analyzer/zh-sym" [40 :const :other]] [41 :call "vs.analyzer/zh-l" [42 :call "vs.analyzer/accumulator-2" [43 :call "vs.reader-host/sym" [44 :const :other] [45 :const nil]] [46 :var "s"]]]]]]]] [47 :const nil]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

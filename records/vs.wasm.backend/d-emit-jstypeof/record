@@ -2,56 +2,64 @@ vs-record 1
 name vs.wasm.backend/d-emit-jstypeof
 source src/vs/wasm/backend.vs
 span sha256:688ae1f21ab7dfc6ce0ddb74eefc25e583b1535bf98e01be61b50ebceaa584ad 1036
-module fn fn.wasm sha256:3462ed63334e7ac8891ae28bce5397ea0b8d41068d188b6ca243a623f925cb17 1910 kind=1
-module clo-08f63e87d79ec210 clo-08f63e87d79ec210.wasm sha256:7b2c3db50abe6ad62febb4512bf72922f07778c2366159788707a8d8f150e40a 1081 kind=1 cid=clo-08f63e87d79ec210 capc=3 argc=1
-leaf fn 0 "identity"
-leaf fn 1 "vs.wasm.backend/d-host-operand-c"
-leaf fn 2 "vs.compiler-utils/dsl-list1"
-leaf fn 3 "vs.jit-wasm/-wcoff"
-leaf fn 4 "vs.jit-wasm/wu-fi-d1"
-leaf fn 5 "vs.compiler-utils/form-conj"
-leaf fn 6 "vs.wasm.backend/callee"
-leaf fn 7 "vs.compiler-utils/dsl-list*"
-leaf fn 8 "clo-08f63e87d79ec210"
-leaf fn 9 "\x01wasm\x00if"
-leaf fn 10 "\x02:-"
-leaf fn 11 "\x02:i32"
-leaf fn 12 "\x01wasm\x00bit-or"
-leaf fn 13 "\x01wasm\x00zero?"
-leaf fn 14 "vs.compiler-utils/dsl-list2"
-leaf fn 15 "\x01wasm\x00>=u"
-leaf fn 16 "\x01wasm\x00*"
-leaf fn 17 "\x01wasm\x00memory-size"
-leaf fn 18 "greater-or-equal"
-leaf fn 19 "less-than"
-leaf fn 20 "values-equal"
-leaf fn 21 "\x01wasm\x00bit-xor"
-leaf fn 22 "vs.compiler-utils/dsl-list3"
-leaf fn 23 "vs.wasm.backend/d-eq-emit-word-eq"
-leaf fn 24 "number"
-leaf fn 25 "vs.jit-wasm/wasm-intern-str"
-leaf fn 26 "string"
-leaf fn 27 "boolean"
-leaf fn 28 "object"
-leaf fn 29 "vs.compiler-utils/dsl-list6"
-leaf fn 30 "vs.wasm.backend/host-type"
-leaf fn 31 "lookup-value"
-leaf fn 32 "vs.compiler-utils/pair"
-leaf clo-08f63e87d79ec210 0 "\x01wasm\x00="
+module fn fn.wasm sha256:c9c425f8f79d72c4013f648a0875dee5bcabb5269d6bde279fa7ba2e2826ca80 1140 kind=1
+module clo-08f63e87d79ec210 clo-08f63e87d79ec210.wasm sha256:f4a6f445b66da1c8e4544d233416563397c0f35a5cbc5022b4dbc07c6f855c4e 1578 kind=1 cid=clo-08f63e87d79ec210 capc=3 argc=1
+module meta meta.wasm sha256:8259a8ed274e8e40dff0b64156b683935346f132215e1533740f931641d4f99a 933 kind=0
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "identity"
+leaf fn 3 "vs.wasm.backend/d-emit-jstype-host-leg"
+leaf fn 4 "clo-08f63e87d79ec210"
+leaf fn 5 "vs.wasm.backend/d-eq-emit-bad?"
+leaf fn 6 "vs.wasm.backend/d-eq-emit-word-eq"
+leaf fn 7 "number"
+leaf fn 8 "vs.jit-wasm/wasm-intern-str"
+leaf fn 9 "string"
+leaf fn 10 "\x01wasm\x00bit-or"
+leaf fn 11 "vs.core/rt-flist3"
+leaf fn 12 "boolean"
+leaf fn 13 "object"
+leaf fn 14 "\x01wasm\x00if"
+leaf fn 15 "\x02:-"
+leaf fn 16 "\x02:i32"
+leaf fn 17 "vs.core/rt-flist6"
+leaf fn 18 "vs.wasm.backend/host-type"
+leaf fn 19 "lookup-value"
+leaf fn 20 "vs.core/rt-flist2"
+leaf clo-08f63e87d79ec210 0 "vs.wasm.backend/d-host-operand-c"
 leaf clo-08f63e87d79ec210 1 "\x01wasm\x00i32-load"
-leaf clo-08f63e87d79ec210 2 "vs.wasm.backend/d-host-operand-c"
-leaf clo-08f63e87d79ec210 3 "vs.compiler-utils/dsl-list2"
-leaf clo-08f63e87d79ec210 4 "greater-or-equal"
-leaf clo-08f63e87d79ec210 5 "less-than"
-leaf clo-08f63e87d79ec210 6 "values-equal"
-leaf clo-08f63e87d79ec210 7 "\x01wasm\x00bit-xor"
-leaf clo-08f63e87d79ec210 8 "vs.compiler-utils/dsl-list3"
-inline vs.wasm.backend/d-emit-jstype-host-leg
-inline vs.wasm.backend/d-eq-emit-bad?
+leaf clo-08f63e87d79ec210 2 "vs.core/rt-flist2"
+leaf clo-08f63e87d79ec210 3 "\x01wasm\x00bit-xor"
+leaf clo-08f63e87d79ec210 4 "vs.core/rt-lng-bits"
+leaf clo-08f63e87d79ec210 5 "vs.core/rt-flist3"
+leaf clo-08f63e87d79ec210 6 "\x01wasm\x00="
+leaf clo-08f63e87d79ec210 7 "vs.core/num-ge"
+leaf clo-08f63e87d79ec210 8 "vs.core/num-lt"
+leaf clo-08f63e87d79ec210 9 "vs.core/num-bnot"
+leaf meta 0 "vs.wasm.backend/d-emit-jstypeof"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-emit-jstypeof"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-jstypeof: the typeof string natively for INT32 / STRING_LEAF / BOOL / NIL (emit-time interned leaves), the\x0a   host leg for 0, a HANDLE and every other block -> [form mt]"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01node"
+leaf meta 13 "\x01env"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list6
+inline vs.compiler-utils/pair
+inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/d-eq-emit-word-eq
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-emit-jstypeof" ["cx" "node" "env"] [1 :let "x" [2 :call "vs.jit-wasm/call-arg" [3 :var "node"] [4 :const 0]] [5 :let "host" [6 :call "vs.wasm.backend/d-emit-jstype-host-leg" [7 :var "cx"] [8 :var "node"] [9 :var "env"]] [10 :let "we" [11 :fn []] [12 :call "vs.compiler-utils/pair" [13 :call "vs.compiler-utils/dsl-list6" [14 :any "op quote"] [15 :const :kw] [16 :const :kw] [17 :call "vs.wasm.backend/d-eq-emit-bad?" [18 :var "cx"] [19 :var "x"] [20 :var "env"]] [21 :var "host"] [22 :call "vs.compiler-utils/dsl-list6" [23 :any "op quote"] [24 :const :kw] [25 :const :kw] [26 :let "w" [27 :const -791621423] [28 :call "vs.wasm.backend/d-eq-emit-word-eq" [29 :var "cx"] [30 :var "x"] [31 :var "env"] [32 :var "w"]]] [33 :call "vs.jit-wasm/wasm-intern-str" [34 :const :other]] [35 :call "vs.compiler-utils/dsl-list6" [36 :any "op quote"] [37 :const :kw] [38 :const :kw] [39 :let "w'1" [40 :const -1684234958] [41 :call "vs.wasm.backend/d-eq-emit-word-eq" [42 :var "cx"] [43 :var "x"] [44 :var "env"] [45 :var "w'1"]]] [46 :call "vs.jit-wasm/wasm-intern-str" [47 :const :other]] [48 :call "vs.compiler-utils/dsl-list6" [49 :any "op quote"] [50 :const :kw] [51 :const :kw] [52 :call "vs.compiler-utils/dsl-list3" [53 :any "op quote"] [54 :let "w'2" [55 :const -1414812757] [56 :call "vs.wasm.backend/d-eq-emit-word-eq" [57 :var "cx"] [58 :var "x"] [59 :var "env"] [60 :var "w'2"]]] [61 :let "w'3" [62 :const -2004318072] [63 :call "vs.wasm.backend/d-eq-emit-word-eq" [64 :var "cx"] [65 :var "x"] [66 :var "env"] [67 :var "w'3"]]]] [68 :call "vs.jit-wasm/wasm-intern-str" [69 :const :other]] [70 :call "vs.compiler-utils/dsl-list6" [71 :any "op quote"] [72 :const :kw] [73 :const :kw] [74 :let "w'4" [75 :const -353703190] [76 :call "vs.wasm.backend/d-eq-emit-word-eq" [77 :var "cx"] [78 :var "x"] [79 :var "env"] [80 :var "w'4"]]] [81 :call "vs.jit-wasm/wasm-intern-str" [82 :const :other]] [83 :var "host"]]]]]] [84 :any "op var"]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

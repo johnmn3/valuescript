@@ -2,22 +2,35 @@ vs-record 1
 name vs.analyzer/par-trace!
 source src/vs/analyzer.vs
 span sha256:8dcfa61fdf9878e3c4f2becf029a75bc25827c409a4ae06cb177a273ab6648b9 75
-module fn fn.wasm sha256:1b3d09c8482038998eb8de8db5e5df790be20a5bfc663a7b1e1a12581585c786 842 kind=1
+module fn fn.wasm sha256:04352275c6451d79be77c2618edd2880e0520d532d8c05bbd93b6a2c9477f7f4 1485 kind=1
+module meta meta.wasm sha256:39fb33daf2e349fa5cf31d6583e4c49b591876ea8c1baee7ddd40ea1bed19223 660 kind=0
 leaf fn 0 "vs.analyzer/par-trace-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "values-equal"
-leaf fn 4 "VS_PAR_TRACE"
-leaf fn 5 "System/getenv"
-leaf fn 6 "1"
-leaf fn 7 "reset!"
-leaf fn 8 "VS_PAR "
-leaf fn 9 "str"
-leaf fn 10 "println"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "VS_PAR_TRACE"
+leaf fn 6 "System/getenv"
+leaf fn 7 "1"
+leaf fn 8 "reset!"
+leaf fn 9 "VS_PAR "
+leaf fn 10 "str"
+leaf fn 11 "println"
+leaf meta 0 "vs.analyzer/par-trace!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01par-trace!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01msg"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/par-trace?
 type 1 [:fn [[:string] :nil]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/par-trace!" ["msg"] [1 :if [2 :call "vs.analyzer/par-trace?"] [3 :any "no-axiom println"] [4 :const nil]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

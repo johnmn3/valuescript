@@ -1,10 +1,11 @@
 vs-record 1
 name vs.analyzer/zh-sp-fallback
 source src/vs/analyzer.vs
-span sha256:6a30b445ab2d1d92d2e55871b729f702aa14c8fef1436dfb8f101f88aaab8bc9 465
-module fn fn.wasm sha256:98b680420cdb167993a2a47ea201ab35dd9db274548f817df5735b76ded18203 1541 kind=1
+span sha256:f7e04f540f075494186a2defde209ab7805ecc9e5d3c1698eded78bb5e53dbf1 477
+module fn fn.wasm sha256:265710ba0d37011bd82257ed3760f1a1d623b787d4a416b787f6ed9b5c8848cd 1797 kind=1
+module meta meta.wasm sha256:8758a77d2438e78472975198ad0312b8043a3ee275b3c6fbca2b0ce64a41efd2 681 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "greater-than"
+leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
 leaf fn 3 "vs.analyzer/zh-sp-guarded?"
 leaf fn 4 "deref"
@@ -14,13 +15,27 @@ leaf fn 7 "var"
 leaf fn 8 "vs.analyzer/accumulator-2"
 leaf fn 9 "vs.analyzer/make-list"
 leaf fn 10 "vs.analyzer/accumulator-1"
-leaf fn 11 "vs.analyzer/zh-sp-fallback"
-leaf fn 12 "vs.analyzer/reader-accum-push"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "vs.analyzer/zh-sp-fallback"
+leaf fn 14 "vs.analyzer/reader-accum-push"
+leaf meta 0 "vs.analyzer/zh-sp-fallback"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01zh-sp-fallback"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01vars"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/zh-l
 inline vs.analyzer/zh-sym
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/zh-sp-fallback" ["x" "vars"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :any "no-axiom >"] [5 :const :false]] [6 :let "h" [7 :any "no-axiom form-nth"] [8 :let "n" [9 :any "no-axiom form-count"] [10 :if [11 :if [12 :any "no-axiom reader-symbol?"] [13 :call "vs.analyzer/zh-sp-guarded?" [14 :var "h"] [15 :var "vars"]] [16 :const :false]] [17 :call "vs.analyzer/zh-l" [18 :loop [["i" [19 :const 1]] ["acc" [20 :call "vs.analyzer/accumulator-1" [21 :call "vs.analyzer/zh-l" [22 :call "vs.analyzer/accumulator-2" [23 :call "vs.analyzer/zh-sym" [24 :const :other]] [25 :call "vs.analyzer/zh-l" [26 :call "vs.analyzer/accumulator-2" [27 :call "vs.reader-host/sym" [28 :const :other] [29 :const nil]] [30 :var "h"]]]]]]]] [31 :if [32 :any "no-axiom <"] [33 :recur [34 :any "no-axiom +"] [35 :call "vs.analyzer/reader-accum-push" [36 :var "acc"] [37 :call "vs.analyzer/zh-sp-fallback" [38 :any "no-axiom form-nth"] [39 :var "vars"]]]] [40 :var "acc"]]]] [41 :var "x"]]]] [42 :var "x"]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

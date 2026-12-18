@@ -3,15 +3,30 @@ name vs.analyzer/vs-try
 source src/vs/analyzer.vs
 span sha256:14892222e661cc1d0874b55a76ce82def1b2cf7114e2ad83ee2909e6af5f2e97 314
 module fn fn.wasm sha256:12a3c54bd6bc9e58e5d7bb89a2ef9b49052e393e9f2b04315105040006733518 855 kind=1
+module meta meta.wasm sha256:82d709a8e048f53a5af7c27ae6d142e6e436d09aa9513e69a15a7a119284ad74 697 kind=0
 leaf fn 0 "vs.analyzer/try-refusal"
 leaf fn 1 "vs.analyzer/top-try-load-form"
 leaf fn 2 "vs.analyzer/vs-analyze"
 leaf fn 3 "java.lang.IllegalArgumentException"
 leaf fn 4 "vs.analyzer/ns-op-throw"
 leaf fn 5 "vs.analyzer/vs-try-core"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil :string] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "make-try-node"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-try" ["form" "scope" "ns" "opts"] [1 :let "m" [2 :call "vs.analyzer/try-refusal" [3 :var "form"] [4 :var "scope"] [5 :var "ns"]] [6 :let "tl" [7 :if [8 :var "m"] [9 :const nil] [10 :call "vs.analyzer/top-try-load-form" [11 :var "form"] [12 :var "scope"] [13 :var "ns"]]] [14 :if [15 :var "tl"] [16 :call "vs.analyzer/vs-analyze" [17 :var "tl"] [18 :var "scope"] [19 :var "ns"] [20 :var "opts"]] [21 :if [22 :var "m"] [23 :call "vs.analyzer/vs-analyze" [24 :call "vs.analyzer/ns-op-throw" [25 :const :other] [26 :var "m"]] [27 :var "scope"] [28 :var "ns"] [29 :var "opts"]] [30 :call "vs.analyzer/vs-try-core" [31 :var "form"] [32 :var "scope"] [33 :var "ns"] [34 :var "opts"]]]]]]]
-cost none :callee 2
+leaf meta 0 "vs.analyzer/vs-try"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-try"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01opts"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "make-try-node"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

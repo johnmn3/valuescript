@@ -3,13 +3,25 @@ name vs.jit-wasm/body-has-objmodel-arm
 source src/vs/jit_wasm.vs
 span sha256:2b9a5c1af0418fa7714b16bf787d5c5bcd170e4283157cf597fcb093a0a3022f 54
 module fn fn.wasm sha256:60cee73fdac450a432266b6282835b8c39259c893748c0784cf663ec81e5f30c 398 kind=1
+module meta meta.wasm sha256:25e86a22f86864925d42a838e1fe8db5502b290adfa531ac543324fa1f93f137 683 kind=0
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w8-walk"
+leaf meta 0 "vs.jit-wasm/body-has-objmodel-arm"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01body-has-objmodel-arm"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w8-body
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/body-has-objmodel-arm" ["node"] [1 :call "vs.jit-wasm/w8-body" [2 :var "node"] [3 :const 0] [4 :const 1]]]
-cost none :callee 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

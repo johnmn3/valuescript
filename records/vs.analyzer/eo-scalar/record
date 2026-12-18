@@ -3,11 +3,12 @@ name vs.analyzer/eo-scalar
 source src/vs/analyzer.vs
 span sha256:0c2a6ebea544c68e8086a305d714ef692187aa4d457f15510be3be9a907ba2b7 27
 module value value.wasm sha256:c11f7fdf6a094057bfb7560ba7cd3713b676cb6f8585bab7179f9312c8e59e33 367 kind=2
+module meta meta.wasm sha256:b143de11544e88fe6a68c1063c95b0164254f091fdf5840de05f1990feaf6691 411 kind=0
 leaf value 0 ""
 leaf value 1 "vs.core/rt-vec-lit"
+leaf meta 0 "vs.analyzer/eo-scalar"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:tuple [:tuple :long :long :string]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-scalar" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

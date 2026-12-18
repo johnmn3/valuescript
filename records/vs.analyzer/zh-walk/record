@@ -1,43 +1,60 @@
 vs-record 1
 name vs.analyzer/zh-walk
 source src/vs/analyzer.vs
-span sha256:2cebfc2f494b1218c7744503b930cf5ef5e51b000b27c2cc87d5de8d16a7d4a1 1126
-module fn fn.wasm sha256:6d8c185da166162f21b2ade4ff891f84edf3f97e5922c06fcdc3e6ed5881872a 6897 kind=1
+span sha256:f94013707539168969dc26465002b1cc6335fdcd37e8ca845eca8cd0569d3f09 1150
+module fn fn.wasm sha256:1eab44fd801b9a61e4a1b60c99fe64a1f983ff484b75fe4274dc04265dbdf81f 7650 kind=1
+module meta meta.wasm sha256:9825fc3e2a2aaec932ec6a223474010ec5f51565ee9941bcc4f10817a03499e6 682 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.analyzer/auto-walk-skip-head?"
-leaf fn 4 "comment"
-leaf fn 5 "is"
-leaf fn 6 "are"
-leaf fn 7 "assert"
-leaf fn 8 "vs.analyzer/mx-macro-for-head"
-leaf fn 9 "fn"
-leaf fn 10 "fn*"
-leaf fn 11 "vs.analyzer/zh-body-lit-wrap"
-leaf fn 12 "loop"
-leaf fn 13 "vs.analyzer/zh-loop-site"
-leaf fn 14 "vs.analyzer/sc-loop-site"
-leaf fn 15 "vs.analyzer/tc-loop-site"
-leaf fn 16 "vs.analyzer/h8-loop-site"
-leaf fn 17 "vs.analyzer/zh-site"
-leaf fn 18 "reduce"
-leaf fn 19 "count"
-leaf fn 20 "last"
-leaf fn 21 "vs.analyzer/zh-sp-site"
-leaf fn 22 "vs.analyzer/rm-site"
-leaf fn 23 "vs.analyzer/f1-form-locals"
-leaf fn 24 "vs.analyzer/reader-accum-new"
-leaf fn 25 "vs.analyzer/zh-walk"
-leaf fn 26 "vs.analyzer/reader-accum-push"
-leaf fn 27 "vs.analyzer/make-list"
-leaf fn 28 "vs.analyzer/make-vector"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.analyzer/auto-walk-skip-head?"
+leaf fn 5 "comment"
+leaf fn 6 "is"
+leaf fn 7 "are"
+leaf fn 8 "assert"
+leaf fn 9 "vs.analyzer/mx-macro-for-head"
+leaf fn 10 "fn"
+leaf fn 11 "fn*"
+leaf fn 12 "vs.analyzer/zh-body-lit-wrap"
+leaf fn 13 "loop"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.analyzer/zh-loop-site"
+leaf fn 17 "vs.analyzer/sc-loop-site"
+leaf fn 18 "vs.analyzer/tc-loop-site"
+leaf fn 19 "vs.analyzer/h8-loop-site"
+leaf fn 20 "vs.analyzer/zh-site"
+leaf fn 21 "reduce"
+leaf fn 22 "count"
+leaf fn 23 "last"
+leaf fn 24 "vs.analyzer/zh-sp-site"
+leaf fn 25 "vs.analyzer/rm-site"
+leaf fn 26 "vs.analyzer/f1-form-locals"
+leaf fn 27 "vs.analyzer/reader-accum-new"
+leaf fn 28 "vs.analyzer/zh-walk"
+leaf fn 29 "vs.analyzer/reader-accum-push"
+leaf fn 30 "vs.analyzer/make-list"
+leaf fn 31 "vs.analyzer/make-vector"
+leaf meta 0 "vs.analyzer/zh-walk"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01zh-walk"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01locals"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-local?
 inline vs.analyzer/zh-site-or-spine
 inline vs.analyzer/zh-walk-kids
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] [:or :nil t1]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/zh-walk" ["f" "locals" "ns"] [1 :if [2 :any "no-axiom form-list?"] [3 :let "n" [4 :any "no-axiom form-count"] [5 :let "h" [6 :if [7 :any "no-axiom >"] [8 :any "no-axiom form-nth"] [9 :const nil]] [10 :let "hn" [11 :if [12 :if [13 :any "no-axiom nil?"] [14 :const :false] [15 :any "no-axiom reader-symbol?"]] [16 :if [17 :any "no-axiom nil?"] [18 :any "no-axiom reader-symbol-name"] [19 :const nil]] [20 :const nil]] [21 :if [22 :let "or__0" [23 :any "no-axiom ="] [24 :if [25 :var "or__0"] [26 :var "or__0"] [27 :let "or__1" [28 :if [29 :any "no-axiom nil?"] [30 :const :false] [31 :let "or__0'1" [32 :call "vs.analyzer/auto-walk-skip-head?" [33 :var "hn"]] [34 :if [35 :var "or__0'1"] [36 :var "or__0'1"] [37 :let "or__1'1" [38 :any "no-axiom ="] [39 :if [40 :var "or__1'1"] [41 :var "or__1'1"] [42 :let "or__2" [43 :any "no-axiom ="] [44 :if [45 :var "or__2"] [46 :var "or__2"] [47 :let "or__3" [48 :any "no-axiom ="] [49 :if [50 :var "or__3"] [51 :var "or__3"] [52 :any "no-axiom ="]]]]]]]]]] [53 :if [54 :var "or__1"] [55 :var "or__1"] [56 :if [57 :any "no-axiom reader-symbol?"] [58 :any "no-axiom not"] [59 :const :false]]]]]] [60 :const nil] [61 :let "f'1" [62 :if [63 :let "or__0'2" [64 :any "no-axiom ="] [65 :if [66 :var "or__0'2"] [67 :var "or__0'2"] [68 :any "no-axiom ="]]] [69 :call "vs.analyzer/zh-body-lit-wrap" [70 :var "f"]] [71 :var "f"]] [72 :let "s" [73 :if [74 :if [75 :any "no-axiom ="] [76 :any "no-axiom not"] [77 :const :false]] [78 :let "z" [79 :call "vs.analyzer/zh-loop-site" [80 :var "f'1"] [81 :var "locals"] [82 :var "ns"]] [83 :let "z2" [84 :if [85 :any "no-axiom nil?"] [86 :call "vs.analyzer/sc-loop-site" [87 :var "f'1"] [88 :var "locals"] [89 :var "ns"]] [90 :var "z"]] [91 :let "z3" [92 :if [93 :any "no-axiom nil?"] [94 :call "vs.analyzer/tc-loop-site" [95 :var "f'1"] [96 :var "locals"] [97 :var "ns"]] [98 :var "z2"]] [99 :if [100 :any "no-axiom nil?"] [101 :call "vs.analyzer/h8-loop-site" [102 :var "f'1"] [103 :var "locals"] [104 :var "ns"]] [105 :var "z3"]]]]] [106 :call "vs.analyzer/zh-site-or-spine" [107 :var "f'1"] [108 :var "locals"] [109 :var "ns"] [110 :var "hn"]]] [111 :if [112 :any "no-axiom nil?"] [113 :let "acc" [114 :call "vs.analyzer/zh-walk-kids" [115 :var "f'1"] [116 :call "vs.analyzer/f1-form-locals" [117 :var "f'1"] [118 :var "locals"]] [119 :var "ns"]] [120 :if [121 :any "no-axiom nil?"] [122 :const nil] [123 :call "vs.analyzer/make-list" [124 :var "acc"]]]] [125 :var "s"]]]]]]]] [126 :if [127 :any "no-axiom form-vector?"] [128 :let "acc'1" [129 :call "vs.analyzer/zh-walk-kids" [130 :var "f"] [131 :var "locals"] [132 :var "ns"]] [133 :if [134 :any "no-axiom nil?"] [135 :const nil] [136 :call "vs.analyzer/make-vector" [137 :var "acc'1"]]]] [138 :const nil]]]]
-cost none :any 2
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] [:or :nil t1]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

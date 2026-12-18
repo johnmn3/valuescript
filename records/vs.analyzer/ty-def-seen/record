@@ -3,11 +3,12 @@ name vs.analyzer/ty-def-seen
 source src/vs/analyzer.vs
 span sha256:7e5981803a3e4b3055cadefb86401fafd72879b9c8634cd38a4adcc4fd80bb8d 27
 module value value.wasm sha256:128e0f93fb9991b974e51181974d4d72f22f04746fd95d24bc260039592e670a 381 kind=2
+module meta meta.wasm sha256:fdfd77d956711b59f890bfae36d759a67b98e689fb4243640caeda26ab6b29fe 413 kind=0
 leaf value 0 "vs.core/rt-kvmap-own"
 leaf value 1 "atom"
+leaf meta 0 "vs.analyzer/ty-def-seen"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom [:any [:no-summary "vs.core/rt-kvmap-own"]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-def-seen" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

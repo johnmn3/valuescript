@@ -2,21 +2,38 @@ vs-record 1
 name vs.macros/-auto-walk-bindings
 source src/vs/macros.vs
 span sha256:4b4b3f8c67df980eb50781c030662fd80c9f0b6f06c57c7cf5464d25674b4904 438
-module fn fn.wasm sha256:0042ca0e747e017f94d1de0d415ccec598c44fb5dc8dba069aecd960ddceec56 1328 kind=1
+module fn fn.wasm sha256:af142802ecbf840ba3d244452b036a50e5b5d269e4727f972a5dd7376fff19a5 2507 kind=1
+module meta meta.wasm sha256:30434fcaadfa2da62977103c3d320bb503a5e4a67a9875a6017c12f8724fe5aa 758 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"
-leaf fn 2 "vs.macros/-fnth"
-leaf fn 3 "vs.kernel-collections/reader_accum_push"
-leaf fn 4 "vs.macros/auto-walk-form"
-leaf fn 5 "vs.form-runtime/isVector"
-leaf fn 6 "vs.form-runtime/isList"
-leaf fn 7 "vs.form-runtime/makeVector"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.macros/-fnth"
+leaf fn 4 "vs.kernel-collections/reader_accum_push"
+leaf fn 5 "vs.macros/auto-walk-form"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.form-runtime/isVector"
+leaf fn 8 "vs.form-runtime/isList"
+leaf fn 9 "vs.form-runtime/makeVector"
+leaf meta 0 "vs.macros/-auto-walk-bindings"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-auto-walk-bindings"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bindings"
+leaf meta 10 "\x01parallel?"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-make-vector
 type 1 [:fn [[[:any [:interop "undefined"]] :boolean] [:any [:no-summary "vs.form-runtime/makeVector"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-auto-walk-bindings" ["bindings" "parallel?"] [1 :let "bn" [2 :call "vs.form-runtime/formCount" [3 :var "bindings"]] [4 :call "vs.macros/-make-vector" [5 :loop [["k" [6 :const 0]] ["acc" [7 :call "vs.macros/-acc0"]]] [8 :if [9 :any "no-axiom <"] [10 :recur [11 :any "no-axiom +"] [12 :call "vs.macros/-acc-push" [13 :call "vs.macros/-acc-push" [14 :var "acc"] [15 :call "vs.macros/-fnth" [16 :var "bindings"] [17 :var "k"]]] [18 :if [19 :any "no-axiom <"] [20 :call "vs.macros/auto-walk-form" [21 :call "vs.macros/-fnth" [22 :var "bindings"] [23 :any "no-axiom +"]] [24 :var "parallel?"]] [25 :const nil]]]] [26 :var "acc"]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

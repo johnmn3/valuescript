@@ -1,26 +1,42 @@
 vs-record 1
 name vs.reader/inst-literal
 source src/vs/reader.vs
-span sha256:16f7eeb0cf7337d36bef22975f27bf37d044f158dcccf01a92d8ff22dcf52e2f 344
-module fn fn.wasm sha256:77f1473e780f4b1bb425f644a3d8275ef4556dc24d78e3ad86432663b0f2a527 1340 kind=1
-leaf fn 0 "vs.reader/reader-accum-new"
-leaf fn 1 "vs-type"
-leaf fn 2 "vs.reader/reader-accum-push"
-leaf fn 3 "java.util.Date"
-leaf fn 4 "millis"
-leaf fn 5 "greater-or-equal"
-leaf fn 6 "less-than"
-leaf fn 7 "str"
-leaf fn 8 "vs.core/rt-int-token"
-leaf fn 9 "vs.reader/__vs-makeMap"
-leaf fn 10 "vs.core/rt-lng-bits"
+span sha256:6f79efadbfec8c78489c0eb99500bb2fcf8a963fdad22af710c73b52faaa41bb 336
+module fn fn.wasm sha256:3a883b7bb05aea36e5647669807eef82565239b3973769ec5150d5a4a949b752 1275 kind=1
+module meta meta.wasm sha256:63e00995b1741acb0bb63639d1f93c0d77cd4e536c53f653115b8a091b754427 751 kind=0
+leaf fn 0 "vs.reader/reader-accum-push"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.reader/reader-accum-new"
+leaf fn 3 "vs-type"
+leaf fn 4 "java.util.Date"
+leaf fn 5 "millis"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.reader/__vs-makeMap"
+leaf fn 8 "vs.core/num-mul"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "vs.core/num-long"
 leaf fn 11 "vs.core/num-double"
+leaf meta 0 "vs.reader/inst-literal"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01inst-literal"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01reader"
+leaf meta 10 "\x01dnum"
+leaf meta 11 "\x01tod"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.reader/inst-long
-type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t1 :double t4] [:Arith :add t3 t2 :long] [:Arith :mul t4 :long t3]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.reader/__vs-makeMap"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t3 t2 t4] [:Arith :mul t1 :long t3]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.reader/__vs-makeMap"]]]]]
 typed 0 any,long,long>any fn$t0
 typed 1 any,double,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/inst-literal" ["reader" "dnum" "tod"] [1 :call "vs.reader/__vs-makeMap" [2 :var "reader"] [3 :call "vs.reader/reader-accum-push" [4 :call "vs.reader/reader-accum-push" [5 :call "vs.reader/reader-accum-push" [6 :call "vs.reader/reader-accum-push" [7 :call "vs.reader/reader-accum-new"] [8 :any "no-axiom reader-keyword"]] [9 :const :other]] [10 :any "no-axiom reader-keyword"]] [11 :call "vs.reader/inst-long" [12 :any "no-axiom +"]]]]]
-cost none :callee 7
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

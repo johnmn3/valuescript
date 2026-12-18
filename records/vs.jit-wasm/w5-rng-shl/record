@@ -2,16 +2,31 @@ vs-record 1
 name vs.jit-wasm/w5-rng-shl
 source src/vs/jit_wasm.vs
 span sha256:a26f93d6585fc63228c21bf99761ed09c35b4712fb1a734843f44be3ce8872d0 424
-module fn fn.wasm sha256:2cde723aa4470f13b3002f55c98358a4b1cbe3d448f9daf10ff618f101a67dc1 1420 kind=1
-leaf fn 0 "less-than"
-leaf fn 1 "greater-than"
-leaf fn 2 "identity"
-leaf fn 3 "vs.core/rt-vec-lit"
-leaf fn 4 "vs.jit-wasm/w5-rng-mul"
+module fn fn.wasm sha256:b5003bd30913ffdd6819fbcb027683764b0b818203f5a26995de0be453d5511b 2144 kind=1
+module meta meta.wasm sha256:49f85013c6fd65d159ce9474c3ffbc86911b5e1309da1596e6b999cf1b66fefc 670 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "identity"
+leaf fn 2 "vs.core/rt-vec-lit"
+leaf fn 3 "vs.jit-wasm/w5-rng-mul"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.core/num-gt"
+leaf fn 6 "vs.core/num-dec"
+leaf meta 0 "vs.jit-wasm/w5-rng-shl"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-rng-shl"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01c"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-rng-pow2
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :mul t3 [:any [:no-instance :Seqable "[:tuple :long :long]"]] t4] [:Join :nil t5 t2] [:Join [:tuple t4 t4] :nil t6] [:Join t1 t7 t7] [:Join t1 t8 t8] [:Join t6 :nil t5] [:Num t7] [:Num t8] [:Seqable [:or :nil t0] t3] [:Seqable t0 t9]] [:fn [[[:or :nil t0] t1] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-rng-shl" ["a" "c"] [1 :if [2 :let "or__0" [3 :any "no-axiom nil?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "or__1" [8 :any "no-axiom nil?"] [9 :if [10 :var "or__1"] [11 :var "or__1"] [12 :let "or__2" [13 :any "no-axiom <"] [14 :if [15 :var "or__2"] [16 :var "or__2"] [17 :any "no-axiom >"]]]]]]] [18 :const nil] [19 :call "vs.jit-wasm/w5-rng-mul" [20 :var "a"] [21 :any "vector-items"]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

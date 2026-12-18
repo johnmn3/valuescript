@@ -1,11 +1,12 @@
 vs-record 1
 name vs.core/prog--accessor--2
 source src/vs/core.vs
-span sha256:0f24d89120a81fd4f3569721fa0b978829bdd2643d5f980001ca110160b06f70 230
-module fn fn.wasm sha256:6e6d1a8bd01fce84d16066ae2a7a1c0a8f0c9187f098426bbd74b3f5170416ca 1838 kind=1
-module clo-e6a0ca169ba27dbb clo-e6a0ca169ba27dbb.wasm sha256:7bc9e73def8045e3a7817b68314beb0397cdbe06550ba8ed0038c7bba2c5f239 345 kind=1 cid=clo-e6a0ca169ba27dbb capc=1 argc=1
+span sha256:bed45e1a1076e9b1ac99693e8a3c1d27fcc07b51fe4e8258e78b3d9c9ada1d3b 246
+module fn fn.wasm sha256:f449f99f30591a202a58e61678ed4bab4a5133d07fc4c3a7c44f52a2afbe35b5 1838 kind=1
+module clo-bc41e6bf055c2825 clo-bc41e6bf055c2825.wasm sha256:75919f310238492f34c4c5610ba6f738f1316a2fd6b0afe493002228c19e6cab 381 kind=1 cid=clo-bc41e6bf055c2825 capc=1 argc=1
 module clo-fe2e7137833f0e32 clo-fe2e7137833f0e32.wasm sha256:ac917777cc632540c06fd91097ce4137ecfd90ec9ce061c6b7a407cce2be58e1 373 kind=1 cid=clo-fe2e7137833f0e32 capc=1 argc=1
-leaf fn 0 "clo-e6a0ca169ba27dbb"
+module meta meta.wasm sha256:1ec7069ea1cdac4aee783267aff3ea98cb7adcaa0359d37f23e2990b9e4d1c91 676 kind=0
+leaf fn 0 "clo-bc41e6bf055c2825"
 leaf fn 1 "\x02:keys"
 leaf fn 2 "vs.core/rt-vec0"
 leaf fn 3 "vs.core/-c2-get3"
@@ -27,15 +28,27 @@ leaf fn 18 "vs.core/rt-passoc"
 leaf fn 19 "\x02:message"
 leaf fn 20 "Not a key of struct"
 leaf fn 21 "throw-error"
-leaf clo-e6a0ca169ba27dbb 0 "values-equal"
+leaf clo-bc41e6bf055c2825 0 "vs.core/num-equals"
 leaf clo-fe2e7137833f0e32 0 "vs.core/rt-nil"
 leaf clo-fe2e7137833f0e32 1 "vs.core/-c2-get3"
+leaf meta 0 "vs.core/prog--accessor--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--accessor--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01k"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--some
 inline vs.core/prog-h-struct-keys
 inline vs.core/prog-h-throwable
 type 1 [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-struct-shape"]]] [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--accessor--2" ["s" "k"] [1 :if [2 :any "no-axiom vs.core/rt-truthy?"] [3 :fn []] [4 :any "op throw"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

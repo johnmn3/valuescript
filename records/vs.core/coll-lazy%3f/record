@@ -2,15 +2,27 @@ vs-record 1
 name vs.core/coll-lazy?
 source src/vs/core.vs
 span sha256:4722e4447045aa4c4d7d000c34093da186e24ad597a670f456440abc101fffc7 74
-module fn fn.wasm sha256:f61b339e1576a9bf9619c6cfedb7264201de3832083f9c61d0dc78d2448056d7 1067 kind=1
+module fn fn.wasm sha256:373d7326c61a9a915fba7440c83a34b530ddbee950e0c40d7918f9cb205bb6a4 1784 kind=1
+module meta meta.wasm sha256:c3bb3ee651ea34e3e25f77f9b7117388f45b1a177102cd734a2a58a1d4e5d329 650 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "_isLazySeq"
 leaf fn 2 "vs.core/num-double"
 leaf fn 3 "aget"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
+leaf meta 0 "vs.core/coll-lazy?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01coll-lazy?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/coll-lazy?" ["x"] [1 :if [2 :any "no-axiom nil?"] [3 :const :false] [4 :any "no-axiom ="]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

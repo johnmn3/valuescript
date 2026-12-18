@@ -3,10 +3,11 @@ name vs.analyzer/f6-fwd-verdicts
 source src/vs/analyzer.vs
 span sha256:95944327bf7e2b1bb653d95e191ea63e18014e2d6a8848914e3595dc6d0d66dd 32
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
+module meta meta.wasm sha256:cde8030f74ed323a9d0d837b055d9b803d2580a7616825d1c220a8b156524582 417 kind=0
 leaf value 0 "atom"
+leaf meta 0 "vs.analyzer/f6-fwd-verdicts"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom :nil]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-fwd-verdicts" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,14 +2,15 @@ vs-record 1
 name vs.analyzer/java-io-call?
 source src/vs/analyzer.vs
 span sha256:1b30a17816ce0d3e35c7cc581970e7f8c5176acf427138badd9d29838bb92101 974
-module fn fn.wasm sha256:f57749c3ff33c35d57d84f1a5a14a4726c362956657299e5d21f53e3efe33606 3742 kind=1
+module fn fn.wasm sha256:ef539870dff1f74c477b2985218a07748d9da67f2661287f67f5f07be084a9cd 3762 kind=1
+module meta meta.wasm sha256:7f4882f936924722dc01ba62dc1cdda45f33a90c5ac4f5699fe6b31d566c949a 711 kind=0
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "vs."
 leaf fn 2 "vs.analyzer/cljs-lowering?"
 leaf fn 3 "form-count"
 leaf fn 4 "slurp"
-leaf fn 5 "values-equal"
-leaf fn 6 "greater-or-equal"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.core/num-ge"
 leaf fn 7 "spit"
 leaf fn 8 "vs.analyzer-scope/sc-lookup"
 leaf fn 9 "vs.analyzer-scope/bind-scope"
@@ -22,11 +23,25 @@ leaf fn 15 "vs.analyzer/rd-slurp-arm"
 leaf fn 16 "lookup-value"
 leaf fn 17 "deref"
 leaf fn 18 "vs.analyzer/string-form?"
+leaf meta 0 "vs.analyzer/java-io-call?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01java-io-call?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01head"
+leaf meta 10 "\x01form"
+leaf meta 11 "\x01scope"
+leaf meta 12 "\x01ns"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/java-lowering?
 inline vs.analyzer/scope-local
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/java-io-call?" ["head" "form" "scope" "ns"] [1 :if [2 :let "and__0" [3 :any "no-axiom reader-symbol?"] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom nil?"] [8 :if [9 :var "and__1"] [10 :call "vs.analyzer/java-lowering?" [11 :var "ns"]] [12 :var "and__1"]]] [13 :var "and__0"]]] [14 :let "nm" [15 :any "no-axiom reader-symbol-name"] [16 :let "n" [17 :any "no-axiom form-count"] [18 :if [19 :let "and__0'1" [20 :let "or__0" [21 :let "and__0'2" [22 :any "no-axiom ="] [23 :if [24 :var "and__0'2"] [25 :any "no-axiom >="] [26 :var "and__0'2"]]] [27 :if [28 :var "or__0"] [29 :var "or__0"] [30 :let "and__0'3" [31 :any "no-axiom ="] [32 :if [33 :var "and__0'3"] [34 :any "no-axiom >="] [35 :var "and__0'3"]]]]] [36 :if [37 :var "and__0'1"] [38 :let "and__1'1" [39 :any "no-axiom nil?"] [40 :if [41 :var "and__1'1"] [42 :let "and__2" [43 :any "no-axiom nil?"] [44 :if [45 :var "and__2"] [46 :any "no-axiom not"] [47 :var "and__2"]]] [48 :var "and__1'1"]]] [49 :var "and__0'1"]]] [50 :let "src" [51 :any "no-axiom form-nth"] [52 :let "plain" [53 :if [54 :any "no-axiom ="] [55 :any "no-axiom ="] [56 :any "no-axiom ="]] [57 :if [58 :any "no-axiom reader-symbol?"] [59 :any "no-axiom not"] [60 :if [61 :if [62 :any "no-axiom ="] [63 :any "dom deref"] [64 :const :false]] [65 :const :true] [66 :any "no-axiom not"]]]]] [67 :const :false]]]] [68 :const :false]]]
-cost none :any 3
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t2] :boolean]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

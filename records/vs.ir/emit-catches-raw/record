@@ -2,18 +2,35 @@ vs-record 1
 name vs.ir/emit-catches-raw
 source src/vs/ir.vs
 span sha256:98a43a699f29b76a355cb5bb2a138c96e1a8df2accb09941517042f328e5fe2b 430
-module fn fn.wasm sha256:ddf1191458c01004b87b209846e56a9389a47e949db3218bde64529971f961ff 1198 kind=1
+module fn fn.wasm sha256:2b250f944c71efdae3cde1170308911c99971e27dd7bbd8e20f344d34121f43c 1691 kind=1
+module meta meta.wasm sha256:bf80773b9edf825f0e2ae2cccb7d6393f781e4638e066037444cdfcc7583da1a 688 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "vs.core/rt-scope-open-mark"
-leaf fn 2 "vs.ir/reader-accum-new"
-leaf fn 3 "js-nth"
-leaf fn 4 "bindSlot"
-leaf fn 5 "vs.ir/reader-accum-push"
-leaf fn 6 "vs.reader/form-list-of"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "vs.core/rt-scope-open-mark"
+leaf fn 3 "vs.ir/reader-accum-new"
+leaf fn 4 "lookup-value"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.ir/reader-accum-push"
+leaf fn 8 "js-nth"
+leaf fn 9 "bindSlot"
+leaf fn 10 "vs.reader/form-list-of"
+leaf meta 0 "vs.ir/emit-catches-raw"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.ir"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01emit-catches-raw"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01catches"
+leaf meta 10 "\x01emittedBodies"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.ir/ir-refs-vec
-type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.reader/form-list-of"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.ir/emit-catches-raw" ["catches" "emittedBodies"] [1 :if [2 :var "catches"] [3 :if [4 :any "no-axiom >"] [5 :loop [["i" [6 :const 0]] ["acc" [7 :call "vs.ir/reader-accum-new"]]] [8 :if [9 :any "no-axiom <"] [10 :recur [11 :any "no-axiom +"] [12 :call "vs.ir/reader-accum-push" [13 :var "acc"] [14 :call "vs.ir/ir-catch-create" [15 :any "op interop-prop"] [16 :any "no-axiom form-nth"]]]] [17 :call "vs.ir/ir-refs-vec" [18 :var "acc"]]]] [19 :const nil]] [20 :const nil]]]
-cost none :any 4
+type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.reader/make-list"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

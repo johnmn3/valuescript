@@ -1,4 +1,10 @@
+clojure.core/merge
+list
 vs.core/prog--apply--2
+vs.core/prog-h-def-meta!
 vs.core/prog-h-hof-bitfn?
 vs.core/rt-apply
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

@@ -1,16 +1,28 @@
 vs-record 1
 name vs.core/prog-h-io!
 source src/vs/core.vs
-span sha256:18e4d0e07f70b77330f6482b8d606096de9e2ce01ad895a9f201369a441d10fc 116
+span sha256:1745b67f73443253ffb689864f5ffc4a9c555adf8e476a54a3e4d7e63b549f76 132
 module fn fn.wasm sha256:15212364ec3cdab86b636fe7331d21a471e714c84a69b9f7cd215253d7dbcdff 550 kind=1
+module meta meta.wasm sha256:08af508964d8e23251c0f8e949a8ed67066e8135d9d9d3d2e1de30f1ed2029c7 652 kind=0
 leaf fn 0 "vs.core/rt-txn"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "java.lang.IllegalStateException"
 leaf fn 3 "vs.core/prog-h-throwable"
 leaf fn 4 "throw-error"
+leaf meta 0 "vs.core/prog-h-io!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-io!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01msg"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] t0]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-io!" ["msg"] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :var "msg"] [4 :any "op throw"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

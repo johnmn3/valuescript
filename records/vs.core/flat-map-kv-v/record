@@ -1,24 +1,41 @@
 vs-record 1
 name vs.core/flat-map-kv-v
 source src/vs/core.vs
-span sha256:fde596571a94793cddf07a0d328ef6fb73b60a8060d10db07843d8a6d5c9af72 337
-module fn fn.wasm sha256:75b1637eaba3b50bcc45c743ab95b8458efdc8e15374996250dfe9497292991f 1777 kind=1
+span sha256:d1eda2694966558037e3fb1d8560fc2ce832dcd233b312984e8ca0587ecdc207 377
+module fn fn.wasm sha256:45661938918c7177965e33153cd1924a7472145c4098b9d9cb6f52f36ca5ffd4 5920 kind=1
+module meta meta.wasm sha256:b89e67b14f8543244b2f26822582f0154610996ed1fbc0d26973061e8290aeed 671 kind=0
 leaf fn 0 "vs.core/flat-map-geom"
 leaf fn 1 "vs.core/rt-seqat"
-leaf fn 2 "vs.core/rt-nil"
-leaf fn 3 "vs.core/rt-accnew"
-leaf fn 4 "mmap/i32"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.core/rt-struct-get"
-leaf fn 7 "vs.core/rt-ssub"
-leaf fn 8 "vs.core/flat-map-row-g"
-leaf fn 9 "vs.core/rt-accpush"
-leaf fn 10 "vs.core/rt-accvec"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.core/rt-nil"
+leaf fn 4 "vs.core/rt-accnew"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "mmap/i32"
+leaf fn 8 "vs.core/num-sub"
+leaf fn 9 "vs.core/rt-struct-get"
+leaf fn 10 "vs.core/rt-ssub"
+leaf fn 11 "vs.core/flat-map-row-g"
+leaf fn 12 "vs.core/rt-accpush"
+leaf fn 13 "vs.core/rt-accvec"
+leaf fn 14 "vs.core/num-equals"
+leaf meta 0 "vs.core/flat-map-kv-v"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01flat-map-kv-v"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01fm"
+leaf meta 10 "\x01col"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/flat-map-key
 inline vs.core/flat-map-ord
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-nil"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/flat-map-kv-v" ["fm" "col"] [1 :let "g" [2 :any "no-axiom vs.core/flat-map-geom"] [3 :let "n" [4 :any "no-axiom vs.core/rt-seqat"] [5 :if [6 :any "no-axiom <"] [7 :any "no-axiom vs.core/rt-nil"] [8 :loop [["j" [9 :const 0]] ["o" [10 :any "no-axiom vs.core/rt-accnew"]]] [11 :if [12 :any "no-axiom <"] [13 :let "i" [14 :any "no-axiom vs.core/flat-map-ord"] [15 :recur [16 :any "no-axiom +"] [17 :any "no-axiom vs.core/rt-accpush"]]] [18 :any "no-axiom vs.core/rt-accvec"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

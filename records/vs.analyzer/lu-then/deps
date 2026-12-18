@@ -1,6 +1,12 @@
+clojure.core/merge
+list
 vs.analyzer/accumulator-1
 vs.analyzer/lu-drops-onto
 vs.analyzer/lu-sym
 vs.analyzer/make-list
 vs.analyzer/reader-accum-push
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

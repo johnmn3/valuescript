@@ -2,22 +2,39 @@ vs-record 1
 name vs.analyzer/f1-let-purity
 source src/vs/analyzer.vs
 span sha256:80442968e53c5dbf049e52f7d71107902aa87e862a0411d0ee5f2667357bf716 494
-module fn fn.wasm sha256:e057466f98cef973dc46870c6d1b876b3caf0d652ab4da23e6034e2f950775d6 1966 kind=1
+module fn fn.wasm sha256:ce8594a937f054b79ed697d9b8e9b9880ab12ae1ea57c987067ee265029025b2 4686 kind=1
+module meta meta.wasm sha256:1ba2dc3ba87bdd5e25284fd85cc8cf59d0d93a8663542c93dc8d82b321f99e16 694 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "pure"
-leaf fn 3 "vs.analyzer/f1-purity"
-leaf fn 4 "vs.macros/purity-join"
-leaf fn 5 "impure"
-leaf fn 6 "values-equal"
-leaf fn 7 "vs.macros/add-binding-locals"
-leaf fn 8 "vs.analyzer/f1-arg-purity"
-leaf fn 9 "unknown"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "pure"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.analyzer/f1-purity"
+leaf fn 7 "vs.macros/purity-join"
+leaf fn 8 "impure"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "vs.macros/add-binding-locals"
+leaf fn 11 "vs.analyzer/f1-arg-purity"
+leaf fn 12 "unknown"
+leaf meta 0 "vs.analyzer/f1-let-purity"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f1-let-purity"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01locals"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-join
 inline vs.analyzer/f1-kids-purity
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] [:any [:no-summary "vs.macros/purity-join"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f1-let-purity" ["f" "locals" "ns"] [1 :let "b" [2 :if [3 :any "no-axiom >"] [4 :any "no-axiom form-nth"] [5 :const nil]] [6 :if [7 :if [8 :any "no-axiom nil?"] [9 :const :false] [10 :any "no-axiom form-vector?"]] [11 :let "nb" [12 :any "no-axiom form-count"] [13 :loop [["i" [14 :const 0]] ["v" [15 :const :other]] ["l" [16 :var "locals"]]] [17 :if [18 :any "no-axiom <"] [19 :let "v2" [20 :call "vs.analyzer/f1-join" [21 :var "v"] [22 :call "vs.analyzer/f1-purity" [23 :any "no-axiom form-nth"] [24 :var "l"] [25 :var "ns"]]] [26 :if [27 :any "no-axiom ="] [28 :const :other] [29 :recur [30 :any "no-axiom +"] [31 :var "v2"] [32 :call "vs.macros/add-binding-locals" [33 :any "no-axiom form-nth"] [34 :var "l"]]]]] [35 :call "vs.analyzer/f1-join" [36 :var "v"] [37 :call "vs.analyzer/f1-kids-purity" [38 :var "f"] [39 :const 2] [40 :var "l"] [41 :var "ns"] [42 :const :false]]]]]] [43 :const :other]]]]
-cost none :any 3
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] :string]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

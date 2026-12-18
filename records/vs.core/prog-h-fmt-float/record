@@ -1,38 +1,57 @@
 vs-record 1
 name vs.core/prog-h-fmt-float
 source src/vs/core.vs
-span sha256:6a674b46e0e6e4920202099d18ff434c3a0d570a2ecc0a3246232f21128266a8 713
-module fn fn.wasm sha256:1c0047cb6bf26f254650555de21787b56ab27df7484a1964f5402474635cdda2 3313 kind=1
+span sha256:cd512cffba55e9d28902ea041e6767f4f6947b2725be439199c3e79834d627c2 783
+module fn fn.wasm sha256:28ce6b6d1610cc2f6e395efb7cb9176ab2b91cb3fb816555c841949e5a92249b 9563 kind=1
+module meta meta.wasm sha256:82d1139f6a5817f76702e6f43fb388ac8e2afbfc1a556e6aceb5d340bafbcab6 710 kind=0
 leaf fn 0 "vs.core/rt-nan?"
 leaf fn 1 "vs.core/prog--bit-and--2"
-leaf fn 2 "values-equal"
-leaf fn 3 "NAN"
-leaf fn 4 "NaN"
-leaf fn 5 "vs.core/prog-h-fmt-justify"
-leaf fn 6 "vs.core/rt-str1"
-leaf fn 7 "vs.core/rt-str-byte?"
-leaf fn 8 "("
-leaf fn 9 "-"
-leaf fn 10 "+"
-leaf fn 11 " "
-leaf fn 12 ""
-leaf fn 13 "vs.core/rt-finite?"
-leaf fn 14 "vs.core/prog-h-fmt-hexfloat"
-leaf fn 15 "vs.core/prog-h-fmt-decfloat"
-leaf fn 16 ")"
-leaf fn 17 "vs.core/rt-scat"
-leaf fn 18 "INFINITY"
-leaf fn 19 "Infinity"
-leaf fn 20 "vs.core/rt-lng-bits"
-leaf fn 21 "vs.core/num-double"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "NAN"
+leaf fn 5 "NaN"
+leaf fn 6 "vs.core/prog-h-fmt-justify"
+leaf fn 7 "vs.core/rt-str1"
+leaf fn 8 "vs.core/rt-str-byte?"
+leaf fn 9 "("
+leaf fn 10 "-"
+leaf fn 11 "+"
+leaf fn 12 " "
+leaf fn 13 ""
+leaf fn 14 "vs.core/rt-finite?"
+leaf fn 15 "vs.core/prog-h-fmt-hexfloat"
+leaf fn 16 "vs.core/prog-h-fmt-decfloat"
+leaf fn 17 ")"
+leaf fn 18 "vs.core/rt-scat"
+leaf fn 19 "INFINITY"
+leaf fn 20 "Infinity"
+leaf fn 21 "vs.core/num-lt"
+leaf fn 22 "vs.core/num-zero?"
+leaf fn 23 "vs.core/num-sub"
+leaf fn 24 "vs.core/num-double"
+leaf meta 0 "vs.core/prog-h-fmt-float"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-fmt-float"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "\x01v"
+leaf meta 11 "\x01f"
+leaf meta 12 "\x01w"
+leaf meta 13 "\x01p"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-fmt-has?
 inline vs.core/prog-h-fmt-lead
 inline vs.core/prog-h-fmt-trail
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51 t52 t53 t54 t55 t56 t57 t58 t59 t60 t61 t62 t63 t64 t65 t66 t67 t68 t69 t70 t71 t72 t73 t74 t75] [[:Arith :add [:any [:no-summary "vs.core/rt-seqat"]] t6 t8] [:Arith :add t10 :long t11] [:Arith :add t13 :long t14] [:Arith :add t15 :long t16] [:Arith :add t17 :long t18] [:Arith :add t20 [:any [:no-summary "vs.core/rt-seqat"]] t21] [:Arith :add t4 :double t5] [:Arith :add t6 :long t7] [:Arith :add t6 [:any [:no-summary "vs.core/rt-seqat"]] t19] [:Arith :add t7 :long t12] [:Arith :add t8 :long t9] [:Arith :div t22 :double t23] [:Arith :div t24 :double t25] [:Arith :div t26 :double t27] [:Arith :div t28 :double t29] [:Arith :div t30 :double t31] [:Arith :mul :long t10 t32] [:Arith :mul t23 :double t4] [:Arith :mul t30 :double t39] [:Arith :mul t33 :double t34] [:Arith :mul t35 :double t36] [:Arith :mul t37 :double t38] [:Arith :mul t40 :long t41] [:Arith :sub :long t1 t43] [:Arith :sub :long t32 t42] [:Arith :sub t10 :long t47] [:Arith :sub t10 [:any [:no-summary "vs.core/rt-seqat"]] t20] [:Arith :sub t10 [:any [:no-summary "vs.core/rt-strlen"]] t65] [:Arith :sub t10 t17 t56] [:Arith :sub t13 :long t49] [:Arith :sub t15 :long t50] [:Arith :sub t17 :long t51] [:Arith :sub t2 :long t68] [:Arith :sub t2 [:any [:no-summary "vs.core/rt-strlen"]] t44] [:Arith :sub t2 [:any [:no-summary "vs.core/rt-text-count"]] t69] [:Arith :sub t20 [:any [:no-summary "vs.core/rt-strlen"]] t66] [:Arith :sub t41 [:any [:no-summary "vs.core/rt-floor-div"]] t59] [:Arith :sub t44 :long t45] [:Arith :sub t47 [:any [:no-summary "vs.core/rt-strlen"]] t67] [:Arith :sub t52 :long t53] [:Arith :sub t54 :long t55] [:Arith :sub t56 :long t57] [:Arith :sub t58 :long t40] [:Arith :sub t6 [:any [:no-summary "vs.core/rt-strlen"]] t64] [:Arith :sub t60 [:any [:no-summary "vs.core/rt-strlen"]] t61] [:Arith :sub t62 [:any [:no-summary "vs.core/rt-strlen"]] t63] [:Arith :sub t7 :long t48] [:Arith :sub t7 t13 t52] [:Arith :sub t8 :long t46] [:Arith :sub t8 t15 t54] [:Join :long t1 t70] [:Join :long t3 t6] [:Join :long t6 t10] [:Join t2 t71 t60] [:Join t22 t25 t24] [:Join t22 t27 t26] [:Join t22 t34 t33] [:Join t22 t36 t35] [:Join t33 t24 t72] [:Join t35 t26 t74] [:Join t37 t28 t58] [:Join t43 t70 t22] [:Join t45 t44 t71] [:Join t46 t50 t15] [:Join t47 t51 t17] [:Join t48 t49 t13] [:Join t68 t2 t62] [:Join t72 t22 t73] [:Join t73 t29 t28] [:Join t73 t31 t75] [:Join t73 t38 t37] [:Join t75 t39 t30]] [:fn [[t0 t1 :long t2 t3] [:any [:no-summary "vs.core/rt-scat"]]]]]
-typed 0 any,long,long,long,any>any fn$t0
-typed 1 any,double,long,double,any>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-fmt-float" ["c" "v" "f" "w" "p"] [1 :if [2 :any "no-axiom vs.core/rt-nan?"] [3 :any "no-axiom vs.core/prog-h-fmt-justify"] [4 :let "neg" [5 :if [6 :any "no-axiom <"] [7 :const :true] [8 :if [9 :any "no-axiom ="] [10 :any "no-axiom vs.core/rt-str-byte?"] [11 :const :false]]] [12 :let "a" [13 :if [14 :any "no-axiom <"] [15 :any "no-axiom -"] [16 :if [17 :var "neg"] [18 :const 0] [19 :var "v"]]] [20 :let "lead" [21 :any "no-axiom vs.core/prog-h-fmt-lead"] [22 :if [23 :any "no-axiom vs.core/rt-finite?"] [24 :any "no-axiom vs.core/prog-h-fmt-justify"] [25 :any "no-axiom vs.core/prog-h-fmt-justify"]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42 t43 t44 t45 t46 t47 t48 t49 t50 t51 t52 t53 t54 t55 t56 t57 t58 t59 t60 t61 t62 t63 t64 t65 t66 t67 t68 t69 t70 t71 t72 t73 t74 t75] [[:Arith :add [:any [:no-summary "vs.core/rt-seqat"]] t7 t9] [:Arith :add t11 :long t12] [:Arith :add t14 :long t15] [:Arith :add t16 :long t17] [:Arith :add t18 :long t19] [:Arith :add t21 [:any [:no-summary "vs.core/rt-seqat"]] t22] [:Arith :add t5 :double t6] [:Arith :add t7 :long t8] [:Arith :add t7 [:any [:no-summary "vs.core/rt-seqat"]] t20] [:Arith :add t8 :long t13] [:Arith :add t9 :long t10] [:Arith :div t23 :double t24] [:Arith :div t25 :double t26] [:Arith :div t27 :double t28] [:Arith :div t29 :double t30] [:Arith :div t31 :double t32] [:Arith :mul :long t11 t33] [:Arith :mul t24 :double t5] [:Arith :mul t31 :double t40] [:Arith :mul t34 :double t35] [:Arith :mul t36 :double t37] [:Arith :mul t38 :double t39] [:Arith :mul t41 :long t42] [:Arith :sub :long t1 t44] [:Arith :sub :long t33 t43] [:Arith :sub t11 :long t48] [:Arith :sub t11 [:any [:no-summary "vs.core/rt-seqat"]] t21] [:Arith :sub t11 [:any [:no-summary "vs.core/rt-strlen"]] t65] [:Arith :sub t11 t18 t57] [:Arith :sub t14 :long t50] [:Arith :sub t16 :long t51] [:Arith :sub t18 :long t52] [:Arith :sub t21 [:any [:no-summary "vs.core/rt-strlen"]] t66] [:Arith :sub t3 :long t68] [:Arith :sub t3 [:any [:no-summary "vs.core/rt-strlen"]] t45] [:Arith :sub t3 [:any [:no-summary "vs.core/rt-text-count"]] t69] [:Arith :sub t45 :long t46] [:Arith :sub t48 [:any [:no-summary "vs.core/rt-strlen"]] t67] [:Arith :sub t53 :long t54] [:Arith :sub t55 :long t56] [:Arith :sub t57 :long t58] [:Arith :sub t59 :long t41] [:Arith :sub t60 [:any [:no-summary "vs.core/rt-strlen"]] t61] [:Arith :sub t62 [:any [:no-summary "vs.core/rt-strlen"]] t63] [:Arith :sub t7 [:any [:no-summary "vs.core/rt-strlen"]] t64] [:Arith :sub t8 :long t49] [:Arith :sub t8 t14 t53] [:Arith :sub t9 :long t47] [:Arith :sub t9 t16 t55] [:Join :long t1 t70] [:Join :long t4 t7] [:Join :long t7 t11] [:Join t23 t26 t25] [:Join t23 t28 t27] [:Join t23 t35 t34] [:Join t23 t37 t36] [:Join t3 t71 t60] [:Join t34 t25 t72] [:Join t36 t27 t74] [:Join t38 t29 t59] [:Join t44 t70 t23] [:Join t46 t45 t71] [:Join t47 t51 t16] [:Join t48 t52 t18] [:Join t49 t50 t14] [:Join t68 t3 t62] [:Join t72 t23 t73] [:Join t73 t30 t29] [:Join t73 t32 t75] [:Join t73 t39 t38] [:Join t75 t40 t31]] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.core/rt-scat"]]]]]
+typed 0 any,long,any,long,any>any fn$t0
+typed 1 any,double,any,double,any>any fn$t1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

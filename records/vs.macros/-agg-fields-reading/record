@@ -2,28 +2,46 @@ vs-record 1
 name vs.macros/-agg-fields-reading
 source src/vs/macros.vs
 span sha256:b3ca4763ae40a4965234337621d7fdd2d40d13d809a341838f49088adb3d37c2 800
-module fn fn.wasm sha256:c15d92765b16a52d48dd1b047f068cc0b56c56712bb01c704aeef66f5df5605a 3413 kind=1
+module fn fn.wasm sha256:f0b0621bec3a3b8c0f5a736e85e53c06af83b5cef874db0e081049f45630458f 4678 kind=1
+module meta meta.wasm sha256:5b939387277cecf1ce7aaf89a7b99b9dfccb86eafbd36cbb6144f7000edef2de 748 kind=0
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.form-runtime/formCount"
-leaf fn 2 "vs.macros/-fnth"
-leaf fn 3 "let"
-leaf fn 4 "vs.macros/-strict-eq"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.form-runtime/isVector"
-leaf fn 7 "vs.macros/-agg-plain-pattern?"
-leaf fn 8 "nth"
-leaf fn 9 "vs.reader-host/sym"
-leaf fn 10 "vs.kernel-collections/reader_accum_new"
-leaf fn 11 "vs.kernel-collections/reader_accum_push"
-leaf fn 12 "vs.form-runtime/makeList"
-leaf fn 13 "vs.macros/-agg-subst"
+leaf fn 2 "vs.core/num-gt"
+leaf fn 3 "vs.macros/-fnth"
+leaf fn 4 "let"
+leaf fn 5 "vs.macros/-strict-eq"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "vs.form-runtime/isVector"
+leaf fn 9 "vs.macros/-agg-plain-pattern?"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "nth"
+leaf fn 12 "vs.reader-host/sym"
+leaf fn 13 "vs.kernel-collections/reader_accum_new"
+leaf fn 14 "vs.kernel-collections/reader_accum_push"
+leaf fn 15 "vs.form-runtime/makeList"
+leaf fn 16 "vs.macros/-agg-subst"
+leaf meta 0 "vs.macros/-agg-fields-reading"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-agg-fields-reading"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01branch"
+leaf meta 10 "\x01s"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-agg-head
 inline vs.macros/-list3
 inline vs.macros/-sym
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:interop "undefined"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-agg-fields-reading" ["branch" "s"] [1 :if [2 :if [3 :call "vs.form-runtime/isList" [4 :var "branch"]] [5 :if [6 :call "vs.macros/-val-eq" [7 :call "vs.macros/-agg-head" [8 :var "branch"]] [9 :const :other]] [10 :if [11 :any "no-axiom ="] [12 :if [13 :call "vs.form-runtime/isVector" [14 :call "vs.macros/-fnth" [15 :var "branch"] [16 :const 1]]] [17 :any "no-axiom ="] [18 :const :false]] [19 :const :false]] [20 :const :false]] [21 :const :false]] [22 :let "p" [23 :call "vs.macros/-fnth" [24 :call "vs.macros/-fnth" [25 :var "branch"] [26 :const 1]] [27 :const 0]] [28 :let "x" [29 :call "vs.macros/-fnth" [30 :call "vs.macros/-fnth" [31 :var "branch"] [32 :const 1]] [33 :const 1]] [34 :if [35 :if [36 :call "vs.macros/-agg-plain-pattern?" [37 :var "p"]] [38 :if [39 :any "no-axiom reader-symbol?"] [40 :call "vs.macros/-val-eq" [41 :any "no-axiom reader-symbol-name"] [42 :any "no-axiom reader-symbol-name"]] [43 :const :false]] [44 :const :false]] [45 :loop [["j" [46 :const 0]] ["e" [47 :call "vs.macros/-fnth" [48 :var "branch"] [49 :const 2]]]] [50 :if [51 :any "no-axiom <"] [52 :recur [53 :any "no-axiom +"] [54 :call "vs.macros/-agg-subst" [55 :var "e"] [56 :call "vs.macros/-fnth" [57 :var "p"] [58 :var "j"]] [59 :call "vs.macros/-list3" [60 :call "vs.macros/-sym" [61 :const :other]] [62 :var "s"] [63 :var "j"]]]] [64 :var "e"]]] [65 :var "branch"]]]] [66 :var "branch"]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

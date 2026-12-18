@@ -2,25 +2,38 @@ vs-record 1
 name vs.jit-wasm/w5-sc-div-const-call?
 source src/vs/jit_wasm.vs
 span sha256:41c76fd356365f46485ad9c6e55c3f1d005c9e5f5fde5eae97e4172d00edd44b 279
-module fn fn.wasm sha256:3271c856b21e19cd595835bf4ee420671019b49676e3f35d938072b6f44c4aa7 1889 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:355c924c2bf36aa2bce7b0179ba7b8010e29f94b7459d4e26b1d6b37ea8dfe38 3045 kind=1
+module meta meta.wasm sha256:364441f0d29a6e2646b1bfc13f06c741a40a18230b53f98a1a1985fbb3ace609 683 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.jit-wasm/uni-callee-name"
 leaf fn 2 "vs.jit-wasm/w5-rung-opname"
-leaf fn 3 "greater-or-equal"
-leaf fn 4 "less-or-equal"
+leaf fn 3 "vs.core/num-ge"
+leaf fn 4 "vs.core/num-le"
 leaf fn 5 "args"
 leaf fn 6 "vs.jit-wasm/ir-get"
 leaf fn 7 "vs.jit-wasm/ir-count"
-leaf fn 8 "kind"
-leaf fn 9 "value"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "kind"
+leaf fn 10 "value"
+leaf meta 0 "vs.jit-wasm/w5-sc-div-const-call?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-sc-div-const-call?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/ir-lit-int
 inline vs.jit-wasm/w5-lit-i32?
 inline vs.jit-wasm/w5-rung-op
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-sc-div-const-call?" ["node"] [1 :let "op" [2 :call "vs.jit-wasm/w5-rung-op" [3 :var "node"]] [4 :if [5 :let "and__0" [6 :any "no-axiom >="] [7 :if [8 :var "and__0"] [9 :let "and__1" [10 :any "no-axiom <="] [11 :if [12 :var "and__1"] [13 :any "no-axiom ="] [14 :var "and__1"]]] [15 :var "and__0"]]] [16 :let "d" [17 :call "vs.jit-wasm/call-arg" [18 :var "node"] [19 :const 1]] [20 :if [21 :call "vs.jit-wasm/w5-lit-i32?" [22 :var "d"]] [23 :let "v" [24 :call "vs.jit-wasm/ir-lit-int" [25 :var "d"]] [26 :if [27 :any "no-axiom ="] [28 :const :false] [29 :if [30 :any "no-axiom ="] [31 :const :false] [32 :const :true]]]] [33 :const :false]]] [34 :const :false]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

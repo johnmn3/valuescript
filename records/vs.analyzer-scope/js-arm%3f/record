@@ -2,9 +2,10 @@ vs-record 1
 name vs.analyzer-scope/js-arm?
 source src/vs/analyzer_scope.vs
 span sha256:f4fd68609f68d49976fe53b10b95c512a5d1dea48bae255f96e11559ac90376e 614
-module fn fn.wasm sha256:9c6a79f2e087d9d46acd1b00b0c150b8822e17634a4600271fa4ddd9108e2c63 3351 kind=1
+module fn fn.wasm sha256:28fb38685e198f928217d38e8d38336e1dc3b35034e48b665438f3f661ed1a20 3387 kind=1
+module meta meta.wasm sha256:e9c66ac5154d09e1cfbb6d2cbdc4c910c68ad9a231849724a9688d020912e07a 665 kind=0
 leaf fn 0 "Number"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "Number.isNaN"
 leaf fn 3 "Number.isFinite"
 leaf fn 4 "Number.isInteger"
@@ -31,9 +32,20 @@ leaf fn 24 "Date."
 leaf fn 25 "URL."
 leaf fn 26 "kr."
 leaf fn 27 "V."
+leaf meta 0 "vs.analyzer-scope/js-arm?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01js-arm?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "string-starts-with?"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/js-arm?" ["nm"] [1 :let "or__0" [2 :any "no-axiom ="] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom ="] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :let "or__2" [12 :any "no-axiom ="] [13 :if [14 :var "or__2"] [15 :var "or__2"] [16 :let "or__3" [17 :any "no-axiom ="] [18 :if [19 :var "or__3"] [20 :var "or__3"] [21 :let "or__4" [22 :any "no-axiom ="] [23 :if [24 :var "or__4"] [25 :var "or__4"] [26 :let "or__5" [27 :any "no-axiom ="] [28 :if [29 :var "or__5"] [30 :var "or__5"] [31 :let "or__6" [32 :any "no-axiom ="] [33 :if [34 :var "or__6"] [35 :var "or__6"] [36 :let "or__7" [37 :any "no-axiom ="] [38 :if [39 :var "or__7"] [40 :var "or__7"] [41 :let "or__8" [42 :any "no-axiom ="] [43 :if [44 :var "or__8"] [45 :var "or__8"] [46 :let "or__9" [47 :any "no-axiom ="] [48 :if [49 :var "or__9"] [50 :var "or__9"] [51 :let "or__10" [52 :any "no-axiom ="] [53 :if [54 :var "or__10"] [55 :var "or__10"] [56 :let "or__11" [57 :any "no-axiom ="] [58 :if [59 :var "or__11"] [60 :var "or__11"] [61 :let "or__12" [62 :any "no-axiom ="] [63 :if [64 :var "or__12"] [65 :var "or__12"] [66 :let "or__13" [67 :any "no-axiom ="] [68 :if [69 :var "or__13"] [70 :var "or__13"] [71 :let "or__14" [72 :any "no-axiom ="] [73 :if [74 :var "or__14"] [75 :var "or__14"] [76 :let "or__15" [77 :any "no-axiom ="] [78 :if [79 :var "or__15"] [80 :var "or__15"] [81 :let "or__16" [82 :any "no-axiom ="] [83 :if [84 :var "or__16"] [85 :var "or__16"] [86 :let "or__17" [87 :any "no-axiom ="] [88 :if [89 :var "or__17"] [90 :var "or__17"] [91 :let "or__18" [92 :any "no-axiom ="] [93 :if [94 :var "or__18"] [95 :var "or__18"] [96 :let "or__19" [97 :any "no-axiom ="] [98 :if [99 :var "or__19"] [100 :var "or__19"] [101 :let "or__20" [102 :any "no-axiom ="] [103 :if [104 :var "or__20"] [105 :var "or__20"] [106 :let "or__21" [107 :any "no-axiom ="] [108 :if [109 :var "or__21"] [110 :var "or__21"] [111 :let "or__22" [112 :any "no-axiom ="] [113 :if [114 :var "or__22"] [115 :var "or__22"] [116 :let "or__23" [117 :any "no-axiom ="] [118 :if [119 :var "or__23"] [120 :var "or__23"] [121 :let "or__24" [122 :any "no-axiom ="] [123 :if [124 :var "or__24"] [125 :var "or__24"] [126 :let "or__25" [127 :any "no-axiom string-starts-with?"] [128 :if [129 :var "or__25"] [130 :var "or__25"] [131 :any "no-axiom string-starts-with?"]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

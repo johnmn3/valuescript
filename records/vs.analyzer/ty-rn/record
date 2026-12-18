@@ -2,35 +2,50 @@ vs-record 1
 name vs.analyzer/ty-rn
 source src/vs/analyzer.vs
 span sha256:a3834d59994cee1ff15e70ca86dc56b53fe6c9a9fb8a7c6c8ebc5be9b8f1a24c 1301
-module fn fn.wasm sha256:ac0645707a140b559eb7a027e1ac83dd47180154006fdf5514107ec234532f2c 4006 kind=1
+module fn fn.wasm sha256:a7444e8c961df8fbe8908006176bf7a35cc4f6698c3c2da124594a825ef7f9e9 4524 kind=1
+module meta meta.wasm sha256:9553b6d15a164f53d7148a2add6e94f51cf1a65b05b31dc1ea8e7d7f5da19d59 662 kind=0
 leaf fn 0 "string?"
 leaf fn 1 "vs.analyzer/ty-var?"
 leaf fn 2 "get"
 leaf fn 3 "vector?"
 leaf fn 4 "nth"
 leaf fn 5 ":named"
-leaf fn 6 "values-equal"
-leaf fn 7 "count"
-leaf fn 8 "vs.analyzer/ty-rn"
-leaf fn 9 "conj"
-leaf fn 10 "vs.core/rt-supersede"
-leaf fn 11 "identity"
-leaf fn 12 "vs.core/rt-vec-lit"
-leaf fn 13 ":fn"
-leaf fn 14 ":any"
-leaf fn 15 ":struct"
-leaf fn 16 ":key"
-leaf fn 17 ":Call"
-leaf fn 18 ":Arith"
-leaf fn 19 ":or"
-leaf fn 20 "vs.analyzer/ty-print"
-leaf fn 21 "vs.analyzer/ty-first-lt"
-leaf fn 22 "make-fn-value"
-leaf fn 23 "vs.analyzer/ty-msort"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.core/rt-count-raw"
+leaf fn 8 "vs.core/char-count"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.analyzer/ty-rn"
+leaf fn 11 "conj"
+leaf fn 12 "vs.core/rt-supersede"
+leaf fn 13 "identity"
+leaf fn 14 "vs.core/rt-vec-lit"
+leaf fn 15 ":fn"
+leaf fn 16 ":any"
+leaf fn 17 ":struct"
+leaf fn 18 ":key"
+leaf fn 19 ":Call"
+leaf fn 20 ":Arith"
+leaf fn 21 ":or"
+leaf fn 22 "vs.analyzer/ty-print"
+leaf fn 23 "vs.analyzer/ty-first-lt"
+leaf fn 24 "make-fn-value"
+leaf fn 25 "vs.analyzer/ty-msort"
+leaf meta 0 "vs.analyzer/ty-rn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-rn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "\x01ren"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-rn-all
 type 1 [:fn [[:string [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] :string]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-rn" ["t" "ren"] [1 :if [2 :any "no-axiom string?"] [3 :if [4 :call "vs.analyzer/ty-var?" [5 :var "t"]] [6 :let "r" [7 :any "dom get"] [8 :if [9 :any "no-axiom nil?"] [10 :var "t"] [11 :var "r"]]] [12 :var "t"]] [13 :if [14 :any "no-axiom vector?"] [15 :let "h" [16 :any "dom nth"] [17 :if [18 :any "no-axiom ="] [19 :let "ps" [20 :any "dom nth"] [21 :any "vector-items"]] [22 :if [23 :any "no-axiom ="] [24 :loop [["i" [25 :const 1]] ["acc" [26 :op "vector" ["any"] [27 :const :other]]]] [28 :if [29 :any "no-axiom <"] [30 :let "a" [31 :any "dom nth"] [32 :recur [33 :any "no-axiom +"] [34 :any "conj-receiver"]]] [35 :var "acc"]]] [36 :if [37 :let "or__0" [38 :any "no-axiom ="] [39 :if [40 :var "or__0"] [41 :var "or__0"] [42 :let "or__1" [43 :any "no-axiom ="] [44 :if [45 :var "or__1"] [46 :var "or__1"] [47 :let "or__2" [48 :any "no-axiom ="] [49 :if [50 :var "or__2"] [51 :var "or__2"] [52 :any "no-axiom ="]]]]]]] [53 :var "t"] [54 :if [55 :any "no-axiom ="] [56 :call "vs.analyzer/ty-rn-all" [57 :var "t"] [58 :const 2] [59 :var "ren"] [60 :any "vector-items"]] [61 :if [62 :any "no-axiom ="] [63 :let "ms" [64 :call "vs.analyzer/ty-rn-all" [65 :var "t"] [66 :const 1] [67 :var "ren"] [68 :op "vector" []]] [69 :let "srt" [70 :call "vs.analyzer/ty-msort" [71 :loop [["i'1" [72 :const 0]] ["acc'1" [73 :op "vector" []]]] [74 :if [75 :any "no-axiom <"] [76 :recur [77 :any "no-axiom +"] [78 :any "conj-receiver"]] [79 :var "acc'1"]]] [80 :any "op var"]] [81 :loop [["i'2" [82 :const 0]] ["acc'2" [83 :op "vector" ["any"] [84 :const :other]]]] [85 :if [86 :any "no-axiom <"] [87 :recur [88 :any "no-axiom +"] [89 :op "conj" ["any" "any"] [90 :var "acc'2"] [91 :any "dom nth"]]] [92 :var "acc'2"]]]]] [93 :call "vs.analyzer/ty-rn-all" [94 :var "t"] [95 :const 1] [96 :var "ren"] [97 :op "vector" ["any"] [98 :var "h"]]]]]]]]] [99 :var "t"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

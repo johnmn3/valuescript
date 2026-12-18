@@ -2,14 +2,28 @@ vs-record 1
 name vs.jit-wasm/letfn-count
 source src/vs/jit_wasm.vs
 span sha256:145b017151343a372b4c4051ac167817a1722e5e010615627f1064c10ca75e8e 109
-module fn fn.wasm sha256:b5589a06c7651d49730603599fdaa826f4260acf51ef1d71fe94cf0455c80740 656 kind=1
+module fn fn.wasm sha256:9d513850430bb7bb7825632edaa3564702eb06c5a3e7b0c2fcdebc00111e5101 865 kind=1
+module meta meta.wasm sha256:548de36007fc715630ae69e498f7f1a331f726f0578cb03bbc83522a0dbf4bf0 663 kind=0
 leaf fn 0 "bindings"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "vs.core/num-bnot"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf meta 0 "vs.jit-wasm/letfn-count"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01letfn-count"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :long]]]
 typed 0 any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/letfn-count" ["node"] [1 :let "b" [2 :call "vs.jit-wasm/ir-get" [3 :var "node"] [4 :const :other]] [5 :if [6 :any "no-axiom nil?"] [7 :const 0] [8 :any "no-axiom bit-shift-right"]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

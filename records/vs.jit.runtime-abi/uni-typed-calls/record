@@ -2,17 +2,36 @@ vs-record 1
 name vs.jit.runtime-abi/uni-typed-calls
 source src/vs/jit/runtime_abi.vs
 span sha256:98477c90a69ae428bf9e12f45328b798868a76248025941f0896f208900a22d4 407
-module fn fn.wasm sha256:475635b1944f68f56e1cfea35a858aed8523061c20752cdb06c369ae2d9cb2ba 1118 kind=1
+module fn fn.wasm sha256:ddd6c9d1ecdb07bcbce9b33fde32d41461c8e96badf708b3e716fc07d148805f 1428 kind=1
+module meta meta.wasm sha256:10f0d0d93d67db966b997611e3ce0cf4d906c0195c07f8c441837afe4bdf2925 1029 kind=0
 leaf fn 0 "vs.jit-wasm/w5-typed-call-sigs"
-leaf fn 1 "count"
-leaf fn 2 "nth"
-leaf fn 3 "conj"
-leaf fn 4 "vs.core/rt-supersede"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "nth"
+leaf fn 5 "conj"
+leaf fn 6 "vs.core/rt-supersede"
+leaf meta 0 "vs.jit.runtime-abi/uni-typed-calls"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.runtime-abi"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01uni-typed-calls"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the signatures the uni frame over irfn imports u.t:<sig> for: the def's own fn's callees' (vs.jit-wasm/w5-typed-call-sigs,\x0a   [] for any other fn) that fit its type section (wide?: the wide table's 91 content bytes, else 66) beside the instances'\x0a   functypes of ts"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01irfn"
+leaf meta 12 "\x01wide?"
+leaf meta 13 "\x01ts"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.jit.runtime-abi/typed-call-fit
 inline vs.jit.runtime-abi/typed-ft-size
-type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t2] [:Counted t3] [:Seqable t2 t4] [:Seqable t4 t3]] [:fn [[t0 [:or :nil t1] t2] [:vec [:any [:no-summary "vs.jit-wasm/w5-typed-call-sigs"]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.runtime-abi/uni-typed-calls" ["irfn" "wide?" "ts"] [1 :call "vs.jit.runtime-abi/typed-call-fit" [2 :call "vs.jit-wasm/w5-typed-call-sigs" [3 :var "irfn"]] [4 :any "no-axiom +"]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t2] [:Counted t3] [:Seqable t2 t4] [:Seqable t4 t3]] [:fn [[[:or :nil t0] [:or :nil t1] t2] [:vec [:any [:no-instance :Seqable "[:tuple]"]]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,12 +1,13 @@
 vs-record 1
 name vs.core/coll-get-rest
 source src/vs/core.vs
-span sha256:4fad992d5b839c8980403a421e6861c24d65fdaa094544b60b2afbe48924d11a 3042
-module fn fn.wasm sha256:d6677b9f105c1eef4dff62de9fed861d3188614dcc34829e106659801365b092 9398 kind=1
+span sha256:be8d3acb9046e9f27b8342fa4999c5a6c62c6330a713a9c6c4bf58a7a2c1dc14 3050
+module fn fn.wasm sha256:28e7aeb04bc13bb072141ee38fbebc927e06cd760b82a1d65f249580583894f9 17435 kind=1
+module meta meta.wasm sha256:3ad8f269c0c49620679ca8876bd7ac87223fc949926ddc1561119495d10bc024 691 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/rt-var?"
 leaf fn 2 "\x02:ns"
-leaf fn 3 "values-equal"
+leaf fn 3 "identical?"
 leaf fn 4 "vs.core/prog-h-var-ns"
 leaf fn 5 "\x02:sym"
 leaf fn 6 "vs.core/prog-h-var-sym"
@@ -15,39 +16,54 @@ leaf fn 8 "number"
 leaf fn 9 "string"
 leaf fn 10 "boolean"
 leaf fn 11 "object"
-leaf fn 12 "length"
-leaf fn 13 "less-than"
-leaf fn 14 "charAt"
-leaf fn 15 "js/Array.isArray"
-leaf fn 16 "_type"
-leaf fn 17 "vs.core/num-double"
-leaf fn 18 "aget"
-leaf fn 19 "js-map"
-leaf fn 20 "sorted-map"
-leaf fn 21 "alength"
-leaf fn 22 "js-set"
-leaf fn 23 "sorted-set"
-leaf fn 24 "set"
-leaf fn 25 "java.lang.UnsupportedOperationException"
-leaf fn 26 "get"
-leaf fn 27 ": hostless wall \xe2\x80\x94 "
-leaf fn 28 "vs.core/__vs-strConcat"
-leaf fn 29 "a deftype instance reads through its type descriptor and backing-map offset"
-leaf fn 30 "vs.core/prog-h-throwable"
-leaf fn 31 "throw-error"
-leaf fn 32 "undefined"
-leaf fn 33 "vs.core/char-code-at-0"
-leaf fn 34 "slice"
-leaf fn 35 ":"
-leaf fn 36 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "length"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "charAt"
+leaf fn 16 "js/Array.isArray"
+leaf fn 17 "_type"
+leaf fn 18 "vs.core/num-double"
+leaf fn 19 "aget"
+leaf fn 20 "js-map"
+leaf fn 21 "sorted-map"
+leaf fn 22 "vs.core/rt-lng-bits"
+leaf fn 23 "alength"
+leaf fn 24 "vs.core/num-ge"
+leaf fn 25 "vs.core/rt-long-of"
+leaf fn 26 "js-set"
+leaf fn 27 "sorted-set"
+leaf fn 28 "set"
+leaf fn 29 "java.lang.UnsupportedOperationException"
+leaf fn 30 "get"
+leaf fn 31 ": hostless wall \xe2\x80\x94 "
+leaf fn 32 "vs.core/__vs-strConcat"
+leaf fn 33 "a deftype instance reads through its type descriptor and backing-map offset"
+leaf fn 34 "vs.core/prog-h-throwable"
+leaf fn 35 "throw-error"
+leaf fn 36 "undefined"
+leaf fn 37 "vs.core/char-code-at-0"
+leaf fn 38 "slice"
+leaf fn 39 ":"
+leaf meta 0 "vs.core/coll-get-rest"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01coll-get-rest"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "\x01k"
+leaf meta 11 "\x01not-found"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/-hostless-wall
 inline vs.core/coll-jsmap-tagged?
 inline vs.core/coll-jsset-tagged?
 type 1 [:all [t0 t1 t2] [[:Join t1 :long t2]] [:fn [[[:or :nil t0] :long t1] [:any [:interop "charAt"]]]]]
-typed 0 any,long,any>any fn$t0
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/coll-get-rest" ["coll" "k" "not-found"] [1 :if [2 :any "no-axiom nil?"] [3 :var "not-found"] [4 :if [5 :any "no-axiom vs.core/rt-var?"] [6 :if [7 :any "no-axiom ="] [8 :any "no-axiom vs.core/prog-h-var-ns"] [9 :if [10 :any "no-axiom ="] [11 :any "no-axiom vs.core/prog-h-var-sym"] [12 :var "not-found"]]] [13 :let "t" [14 :any "no-axiom vs.core/js-typeof"] [15 :if [16 :any "no-axiom ="] [17 :if [18 :if [19 :any "no-axiom ="] [20 :if [21 :any "no-axiom >="] [22 :any "no-axiom <"] [23 :const :false]] [24 :const :false]] [25 :any "op interop"] [26 :var "not-found"]] [27 :if [28 :any "op call"] [29 :if [30 :any "no-axiom vs.core/coll-jsmap-tagged?"] [31 :loop [["i" [32 :const 0]]] [33 :if [34 :any "no-axiom >="] [35 :var "not-found"] [36 :if [37 :any "no-axiom ="] [38 :any "dom aget"] [39 :recur [40 :any "no-axiom +"]]]]] [41 :if [42 :any "no-axiom vs.core/coll-jsset-tagged?"] [43 :loop [["i'1" [44 :const 0]]] [45 :if [46 :any "no-axiom >="] [47 :var "not-found"] [48 :if [49 :any "no-axiom ="] [50 :var "k"] [51 :recur [52 :any "no-axiom +"]]]]] [53 :if [54 :if [55 :any "no-axiom ="] [56 :if [57 :any "no-axiom >="] [58 :any "no-axiom <"] [59 :const :false]] [60 :const :false]] [61 :any "dom aget"] [62 :var "not-found"]]]] [63 :if [64 :any "no-axiom ref-instance?"] [65 :if [66 :any "no-axiom >="] [67 :any "no-axiom vs.core/-hostless-wall"] [68 :var "not-found"]] [69 :if [70 :any "no-axiom ="] [71 :let "v" [72 :any "dom aget"] [73 :if [74 :any "no-axiom ="] [75 :if [76 :any "no-axiom ="] [77 :if [78 :any "no-axiom ="] [79 :let "v2" [80 :any "dom aget"] [81 :if [82 :any "no-axiom ="] [83 :var "not-found"] [84 :var "v2"]]] [85 :let "v3" [86 :any "dom aget"] [87 :if [88 :any "no-axiom ="] [89 :var "not-found"] [90 :var "v3"]]]] [91 :var "not-found"]] [92 :var "v"]]] [93 :var "not-found"]]]]]]]]]
-cost none :any 2
 layout value collection
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

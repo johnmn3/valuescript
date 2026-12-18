@@ -2,18 +2,32 @@ vs-record 1
 name vs.jit-wasm/w5-str-eq?
 source src/vs/jit_wasm.vs
 span sha256:4060603032d1c7da4ca59737bcaf75283fc524e43f5dfaac046d758c6b95160c 271
-module fn fn.wasm sha256:12adf7ae919d9d349571a976c033125a52bb9fe2975c2ec8810961164c0b5a16 2480 kind=1
+module fn fn.wasm sha256:c9c0708e60fcaf280d16499317ad9541597cebac2305b40a5cea807b5d80f59d 6631 kind=1
+module meta meta.wasm sha256:4692adae9e58b7cfa6f472bb42f8e953c028da5ad98d19ce9bd6cbbca4ea8cdc 675 kind=0
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "kind"
-leaf fn 4 "vs.jit-wasm/w13-expr-mt"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.jit-wasm/w13-expr-mt"
+leaf meta 0 "vs.jit-wasm/w5-str-eq?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-str-eq?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01env"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w2-str-lit?
 inline vs.jit-wasm/w5-str-operand-ok?
 type 1 [:all [t0 t1 t2] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t2]] [:fn [[[:or :nil t0] [:or :nil t1]] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-str-eq?" ["node" "env"] [1 :let "a0" [2 :call "vs.jit-wasm/call-arg" [3 :var "node"] [4 :const 0]] [5 :let "a1" [6 :call "vs.jit-wasm/call-arg" [7 :var "node"] [8 :const 1]] [9 :let "and__0" [10 :let "or__0" [11 :call "vs.jit-wasm/w2-str-lit?" [12 :var "a0"]] [13 :if [14 :var "or__0"] [15 :var "or__0"] [16 :call "vs.jit-wasm/w2-str-lit?" [17 :var "a1"]]]] [18 :if [19 :var "and__0"] [20 :let "and__1" [21 :call "vs.jit-wasm/w5-str-operand-ok?" [22 :var "a0"] [23 :var "env"]] [24 :if [25 :var "and__1"] [26 :call "vs.jit-wasm/w5-str-operand-ok?" [27 :var "a1"] [28 :var "env"]] [29 :var "and__1"]]] [30 :var "and__0"]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,13 +1,24 @@
 vs-record 1
 name vs.core/line-view-shape
 source src/vs/core.vs
-span sha256:7254445febffbde162d46eb8fe95741dd16604719655f7bbbdd1846a87a0f4ef 59
+span sha256:d56b4d49c5d3906f91e9b690a87edadef696b510a8e6a1e2110def3044de61b6 67
 module fn fn.wasm sha256:ec747b860dc82b8bd465e70823ccfca156231cf5dee83b86c3d1f32a8a9048cb 387 kind=1
+module meta meta.wasm sha256:30d6064a8b3bbf35ed6c6d4c20b28d9650f500dab8f71d89e591f6ad69ecf4d7 644 kind=0
 leaf fn 0 "vs.core/line-view-bundle"
 leaf fn 1 "vs.core/rt-seqat"
+leaf meta 0 "vs.core/line-view-shape"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01line-view-shape"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-seqat"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/line-view-shape" [] [1 :any "no-axiom vs.core/rt-seqat"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

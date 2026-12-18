@@ -2,15 +2,30 @@ vs-record 1
 name vs.analyzer/lu-in-a-vector?
 source src/vs/analyzer.vs
 span sha256:9b218e0c1aee2426a1950ed5a9dc56597e50704ff5608523b776c24e1d8e27c2 269
-module fn fn.wasm sha256:db5c660bf7ed40748a2fc33c9889d91d0e14fbd1749f3a7395963be8307dc7c8 1279 kind=1
+module fn fn.wasm sha256:d87d0e9ce1122c5983288952687f41422738a6650bbc021641da92e8315b7011 1535 kind=1
+module meta meta.wasm sha256:9b35da3f399f1a5489d286f823d54b79a2361eb5879720bb0295470876160618 680 kind=0
 leaf fn 0 "vs.analyzer/lu-mentions?"
 leaf fn 1 "vs.analyzer/form-set?"
 leaf fn 2 "form-count"
-leaf fn 3 "js-nth"
-leaf fn 4 "vs.analyzer/lu-in-a-vector?"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "js-nth"
+leaf fn 6 "vs.analyzer/lu-in-a-vector?"
+leaf meta 0 "vs.analyzer/lu-in-a-vector?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lu-in-a-vector?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01x"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/lu-in-a-vector?" ["f" "x"] [1 :if [2 :any "no-axiom form-vector?"] [3 :call "vs.analyzer/lu-mentions?" [4 :var "f"] [5 :var "x"]] [6 :if [7 :let "or__0" [8 :any "no-axiom form-list?"] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :let "or__1" [13 :any "no-axiom form-map?"] [14 :if [15 :var "or__1"] [16 :var "or__1"] [17 :call "vs.analyzer/form-set?" [18 :var "f"]]]]]] [19 :let "n" [20 :any "no-axiom form-count"] [21 :loop [["i" [22 :const 0]]] [23 :if [24 :any "no-axiom <"] [25 :if [26 :call "vs.analyzer/lu-in-a-vector?" [27 :any "no-axiom form-nth"] [28 :var "x"]] [29 :const :true] [30 :recur [31 :any "no-axiom +"]]] [32 :const :false]]]] [33 :const :false]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

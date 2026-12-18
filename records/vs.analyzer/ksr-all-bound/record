@@ -1,33 +1,48 @@
 vs-record 1
 name vs.analyzer/ksr-all-bound
 source src/vs/analyzer.vs
-span sha256:2f7d25cb34b3ac39514f3a06323d75367aed2d1c36a946ea8f13ab14c467bd55 5022
-module fn fn.wasm sha256:99b8b8bf77a4bea2ad4d98ff69d1d12acd2828aee303e5abf78f367d60e8bb24 10349 kind=1
+span sha256:07a3cea5f535d27784d3c68f6d964d1f54839666b456c8a92bbc9c354942dc44 5370
+module fn fn.wasm sha256:a0508d5078df7961bde4fb583e0abcd3529499cac1d54cb44fca6a642c442937 14623 kind=1
+module meta meta.wasm sha256:b32af3bd7bb2a886edb27f74d6968da139a613263ac80eebec4db1c7dffe5c23 667 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 ""
-leaf fn 3 "quote"
-leaf fn 4 "values-equal"
-leaf fn 5 "syntax-quote"
-leaf fn 6 "vs.analyzer/reader-accum-new"
-leaf fn 7 "vs.analyzer/make-vector"
-leaf fn 8 "let"
-leaf fn 9 "loop"
-leaf fn 10 "vs.analyzer/ksr-bound-syms"
-leaf fn 11 "vs.analyzer/reader-accum-push"
-leaf fn 12 "vs.analyzer/ksr-all-bound"
-leaf fn 13 "fn"
-leaf fn 14 "catch"
-leaf fn 15 "vs.analyzer/accumulator-1"
-leaf fn 16 "defn"
-leaf fn 17 "defn-"
-leaf fn 18 "def"
-leaf fn 19 "letfn"
-leaf fn 20 "vs.analyzer/form-set?"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 ""
+leaf fn 4 "quote"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "syntax-quote"
+leaf fn 7 "vs.analyzer/reader-accum-new"
+leaf fn 8 "vs.analyzer/make-vector"
+leaf fn 9 "let"
+leaf fn 10 "loop"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "vs.analyzer/ksr-bound-syms"
+leaf fn 14 "vs.analyzer/reader-accum-push"
+leaf fn 15 "vs.analyzer/ksr-all-bound"
+leaf fn 16 "fn"
+leaf fn 17 "catch"
+leaf fn 18 "vs.analyzer/accumulator-1"
+leaf fn 19 "defn"
+leaf fn 20 "defn-"
+leaf fn 21 "def"
+leaf fn 22 "letfn"
+leaf fn 23 "vs.analyzer/form-set?"
+leaf meta 0 "vs.analyzer/ksr-all-bound"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ksr-all-bound"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ksr-acc-cat
 type 1 [:fn [[[:any [:no-summary "form-nth"]]] [:any [:no-summary "vs.analyzer/make-vector"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ksr-all-bound" ["form"] [1 :if [2 :any "no-axiom form-list?"] [3 :let "h" [4 :if [5 :any "no-axiom >"] [6 :any "no-axiom form-nth"] [7 :const nil]] [8 :let "hn" [9 :if [10 :any "no-axiom reader-symbol?"] [11 :any "no-axiom reader-symbol-name"] [12 :const :other]] [13 :if [14 :let "or__0" [15 :any "no-axiom ="] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :any "no-axiom ="]]] [20 :call "vs.analyzer/make-vector" [21 :call "vs.analyzer/reader-accum-new"]] [22 :if [23 :let "or__0'1" [24 :any "no-axiom ="] [25 :if [26 :var "or__0'1"] [27 :var "or__0'1"] [28 :any "no-axiom ="]]] [29 :let "bv" [30 :any "no-axiom form-nth"] [31 :call "vs.analyzer/make-vector" [32 :loop [["i" [33 :const 0]] ["a" [34 :call "vs.analyzer/reader-accum-new"]]] [35 :if [36 :any "no-axiom <"] [37 :recur [38 :any "no-axiom +"] [39 :call "vs.analyzer/ksr-acc-cat" [40 :var "a"] [41 :if [42 :any "no-axiom ="] [43 :call "vs.analyzer/make-vector" [44 :loop [["j" [45 :const 0]] ["b" [46 :call "vs.analyzer/reader-accum-new"]]] [47 :if [48 :any "no-axiom <"] [49 :recur [50 :any "no-axiom +"] [51 :call "vs.analyzer/ksr-acc-cat" [52 :var "b"] [53 :call "vs.analyzer/ksr-bound-syms" [54 :any "no-axiom form-nth"]]]] [55 :var "b"]]]] [56 :call "vs.analyzer/ksr-all-bound" [57 :any "no-axiom form-nth"]]]]] [58 :var "a"]]]]] [59 :if [60 :any "no-axiom ="] [61 :call "vs.analyzer/make-vector" [62 :loop [["i'1" [63 :const 0]] ["a'1" [64 :call "vs.analyzer/reader-accum-new"]]] [65 :if [66 :any "no-axiom <"] [67 :recur [68 :any "no-axiom +"] [69 :call "vs.analyzer/ksr-acc-cat" [70 :var "a'1"] [71 :if [72 :any "no-axiom form-vector?"] [73 :call "vs.analyzer/ksr-bound-syms" [74 :any "no-axiom form-nth"]] [75 :call "vs.analyzer/ksr-all-bound" [76 :any "no-axiom form-nth"]]]]] [77 :var "a'1"]]]] [78 :if [79 :any "no-axiom ="] [80 :call "vs.analyzer/make-vector" [81 :loop [["i'2" [82 :const 0]] ["a'2" [83 :call "vs.analyzer/reader-accum-new"]]] [84 :if [85 :any "no-axiom <"] [86 :recur [87 :any "no-axiom +"] [88 :call "vs.analyzer/ksr-acc-cat" [89 :var "a'2"] [90 :if [91 :any "no-axiom ="] [92 :call "vs.analyzer/make-vector" [93 :call "vs.analyzer/accumulator-1" [94 :any "no-axiom form-nth"]]] [95 :call "vs.analyzer/ksr-all-bound" [96 :any "no-axiom form-nth"]]]]] [97 :var "a'2"]]]] [98 :if [99 :let "or__0'2" [100 :any "no-axiom ="] [101 :if [102 :var "or__0'2"] [103 :var "or__0'2"] [104 :let "or__1" [105 :any "no-axiom ="] [106 :if [107 :var "or__1"] [108 :var "or__1"] [109 :any "no-axiom ="]]]]] [110 :call "vs.analyzer/make-vector" [111 :loop [["i'3" [112 :const 0]] ["a'3" [113 :call "vs.analyzer/reader-accum-new"]]] [114 :if [115 :any "no-axiom <"] [116 :recur [117 :any "no-axiom +"] [118 :call "vs.analyzer/ksr-acc-cat" [119 :var "a'3"] [120 :if [121 :any "no-axiom ="] [122 :call "vs.analyzer/make-vector" [123 :call "vs.analyzer/accumulator-1" [124 :any "no-axiom form-nth"]]] [125 :if [126 :any "no-axiom form-vector?"] [127 :call "vs.analyzer/ksr-bound-syms" [128 :any "no-axiom form-nth"]] [129 :call "vs.analyzer/ksr-all-bound" [130 :any "no-axiom form-nth"]]]]]] [131 :var "a'3"]]]] [132 :if [133 :any "no-axiom ="] [134 :let "bv'1" [135 :any "no-axiom form-nth"] [136 :call "vs.analyzer/make-vector" [137 :loop [["i'4" [138 :const 0]] ["a'4" [139 :call "vs.analyzer/reader-accum-new"]]] [140 :if [141 :any "no-axiom <"] [142 :recur [143 :any "no-axiom +"] [144 :call "vs.analyzer/ksr-acc-cat" [145 :var "a'4"] [146 :if [147 :any "no-axiom ="] [148 :call "vs.analyzer/make-vector" [149 :loop [["j'1" [150 :const 0]] ["b'1" [151 :call "vs.analyzer/reader-accum-new"]]] [152 :if [153 :any "no-axiom <"] [154 :let "bd" [155 :any "no-axiom form-nth"] [156 :recur [157 :any "no-axiom +"] [158 :call "vs.analyzer/ksr-acc-cat" [159 :call "vs.analyzer/ksr-acc-cat" [160 :var "b'1"] [161 :call "vs.analyzer/make-vector" [162 :call "vs.analyzer/accumulator-1" [163 :any "no-axiom form-nth"]]]] [164 :if [165 :any "no-axiom form-vector?"] [166 :call "vs.analyzer/ksr-bound-syms" [167 :any "no-axiom form-nth"]] [168 :call "vs.analyzer/make-vector" [169 :call "vs.analyzer/reader-accum-new"]]]]]] [170 :var "b'1"]]]] [171 :call "vs.analyzer/ksr-all-bound" [172 :any "no-axiom form-nth"]]]]] [173 :var "a'4"]]]]] [174 :if [175 :any "no-axiom form-vector?"] [176 :call "vs.analyzer/make-vector" [177 :loop [["i'5" [178 :const 0]] ["a'5" [179 :call "vs.analyzer/reader-accum-new"]]] [180 :if [181 :any "no-axiom <"] [182 :recur [183 :any "no-axiom +"] [184 :call "vs.analyzer/ksr-acc-cat" [185 :var "a'5"] [186 :if [187 :any "no-axiom ="] [188 :call "vs.analyzer/ksr-bound-syms" [189 :any "no-axiom form-nth"]] [190 :call "vs.analyzer/ksr-all-bound" [191 :any "no-axiom form-nth"]]]]] [192 :var "a'5"]]]] [193 :call "vs.analyzer/make-vector" [194 :loop [["i'6" [195 :const 0]] ["a'6" [196 :call "vs.analyzer/reader-accum-new"]]] [197 :if [198 :any "no-axiom <"] [199 :recur [200 :any "no-axiom +"] [201 :call "vs.analyzer/ksr-acc-cat" [202 :var "a'6"] [203 :call "vs.analyzer/ksr-all-bound" [204 :any "no-axiom form-nth"]]]] [205 :var "a'6"]]]]]]]]]]]]] [206 :if [207 :let "or__0'3" [208 :any "no-axiom form-vector?"] [209 :if [210 :var "or__0'3"] [211 :var "or__0'3"] [212 :let "or__1'1" [213 :any "no-axiom form-map?"] [214 :if [215 :var "or__1'1"] [216 :var "or__1'1"] [217 :call "vs.analyzer/form-set?" [218 :var "form"]]]]]] [219 :call "vs.analyzer/make-vector" [220 :loop [["i'7" [221 :const 0]] ["a'7" [222 :call "vs.analyzer/reader-accum-new"]]] [223 :if [224 :any "no-axiom <"] [225 :recur [226 :any "no-axiom +"] [227 :call "vs.analyzer/ksr-acc-cat" [228 :var "a'7"] [229 :call "vs.analyzer/ksr-all-bound" [230 :any "no-axiom form-nth"]]]] [231 :var "a'7"]]]] [232 :call "vs.analyzer/make-vector" [233 :call "vs.analyzer/reader-accum-new"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

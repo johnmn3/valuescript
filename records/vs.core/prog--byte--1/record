@@ -1,12 +1,24 @@
 vs-record 1
 name vs.core/prog--byte--1
 source src/vs/core.vs
-span sha256:3b98f587de7c863e9a9228263f59252c7608a3fe5282142db58a19e463f3ae25 36
+span sha256:d1fd23a71ac2d087644c8a8a563979fcfda87b63d56ff99f713abacfae2edab2 44
 module fn fn.wasm sha256:5ddd6127304d9c81c0c4d5b2f7002e13215b0769b3f38169d940e32e25d05b04 346 kind=1
+module meta meta.wasm sha256:0e122caef96b0bbb01003b3193b21111064828a217eba6c967df83cf835cc864 656 kind=0
 leaf fn 0 "vs.core/rt-byte"
+leaf meta 0 "vs.core/prog--byte--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--byte--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-byte"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--byte--1" ["n"] [1 :any "no-axiom vs.core/rt-byte"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

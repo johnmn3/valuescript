@@ -2,12 +2,24 @@ vs-record 1
 name vs.analyzer/eo-core-hn
 source src/vs/analyzer.vs
 span sha256:6be3b813388c72eb4d516116d5482f0f13fb5bc72e7aa281269420d9cfd5d6ac 228
-module fn fn.wasm sha256:66dcf48dd6c1fae601a262ab0fb3da9ae72bc374dcc5c06e3a6a04b816c17ae6 829 kind=1
+module fn fn.wasm sha256:2f57b1a71c148322f7365639bbb4c4cabd3533c48518295c1f88d5f1d2fa3a04 851 kind=1
+module meta meta.wasm sha256:ccac75dacc857b30cfa1a6d98db545ee93962da1914a0c0c521ced5e48c0e75c 658 kind=0
 leaf fn 0 "clojure.core"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/eo-core-hn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-core-hn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01h"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "reader-symbol-name"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-core-hn" ["h"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :let "sn" [4 :any "no-axiom reader-symbol-ns"] [5 :if [6 :if [7 :any "no-axiom nil?"] [8 :const :true] [9 :any "no-axiom ="]] [10 :any "no-axiom reader-symbol-name"] [11 :const nil]]] [12 :const nil]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

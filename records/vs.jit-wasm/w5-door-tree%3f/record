@@ -2,22 +2,37 @@ vs-record 1
 name vs.jit-wasm/w5-door-tree?
 source src/vs/jit_wasm.vs
 span sha256:9229d7fb29aff8279c9d6e6c097cf7c620b7685b62e79fcf523cdcc1bc7ae578 268
-module fn fn.wasm sha256:977fbf1243e23f66702b72605229a6ff1867cf2de32c1970e131af62853cd38c 1438 kind=1
+module fn fn.wasm sha256:b4517cebf9c97c7984d145ed656663438769dfe1c5201e830bcba04808e67af8 3842 kind=1
+module meta meta.wasm sha256:04851a9277835cfa81df5740847d0b1101811bcfc4bf6ce7edccf344369c186f 710 kind=0
 leaf fn 0 "vs.jit-wasm/w5-door-leaf"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.jit-wasm/w5-door-op"
-leaf fn 3 "args"
-leaf fn 4 "vs.jit-wasm/ir-get"
-leaf fn 5 "vs.jit-wasm/ir-count"
-leaf fn 6 "vs.jit-wasm/w5-door-tree?"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.jit-wasm/w5-door-op"
+leaf fn 4 "args"
+leaf fn 5 "vs.jit-wasm/ir-get"
+leaf fn 6 "vs.jit-wasm/ir-count"
 leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.core/num-double"
+leaf fn 8 "vs.jit-wasm/w5-door-tree?"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "vs.core/num-inc"
+leaf meta 0 "vs.jit-wasm/w5-door-tree?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-door-tree?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01node"
+leaf meta 11 "\x01env"
+leaf meta 12 "\x01depth"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-door-args?
 type 1 [:all [t0 t1 t2 t3 t4] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3] [:Counted [:or :nil t1]] [:Num t2] [:Seqable [:or :nil t1] t4]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] t2] :boolean]]]
-typed 0 any,any,any,long>any fn$t0
-typed 1 any,any,any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-door-tree?" ["mb" "node" "env" "depth"] [1 :if [2 :any "no-axiom >"] [3 :const :true] [4 :if [5 :any "no-axiom <"] [6 :if [7 :any "no-axiom ="] [8 :if [9 :any "no-axiom >"] [10 :call "vs.jit-wasm/w5-door-args?" [11 :var "mb"] [12 :var "node"] [13 :var "env"] [14 :any "no-axiom inc"]] [15 :const :false]] [16 :const :false]] [17 :const :false]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

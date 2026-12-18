@@ -2,19 +2,32 @@ vs-record 1
 name vs.meter.schedule/s0-v1
 source src/vs/meter/schedule.vs
 span sha256:cd526b3c5819388d767d76870c48c2d2e62156c5fe7317e5838f155b59caec57 377
-module value value.wasm sha256:0f8e55a198d58dc4388c20a5f8d3628c1af08bdb5b3da6ed8231648835cb5cbd 1107 kind=2
+module value value.wasm sha256:932cc8ea7a53df9574d35e4b102bff634eece236bb1a932c7f139c805c532db6 1309 kind=2
+module meta meta.wasm sha256:288b93eb5cba4cc45afc96e907952b83e593abbcf56e4dfcbfac731afd6ffa01 660 kind=0
 leaf value 0 "vs.core/rt-kvmap-own"
 leaf value 1 "vs.meter.schedule/instructions"
 leaf value 2 "lookup-value"
-leaf value 3 "count"
-leaf value 4 "nth"
-leaf value 5 "vs.meter.schedule/zero-weight"
-leaf value 6 "values-equal"
-leaf value 7 "assoc"
-leaf value 8 "vs.core/rt-supersede"
+leaf value 3 "vs.core/rt-count-raw"
+leaf value 4 "vs.core/char-count"
+leaf value 5 "vs.core/rt-lng-bits"
+leaf value 6 "nth"
+leaf value 7 "vs.meter.schedule/zero-weight"
+leaf value 8 "vs.core/num-equals"
+leaf value 9 "assoc"
+leaf value 10 "vs.core/rt-supersede"
+leaf meta 0 "vs.meter.schedule/s0-v1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.meter.schedule"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01s0-v1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "S0 v1: op-key -> cost \xe2\x80\x94 wasmtime 45's default weights"
+leaf meta 10 "zipmap"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:any [:no-summary "vs.core/rt-kvmap-own"]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.meter.schedule/s0-v1" [] [1 :any "no typed core"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

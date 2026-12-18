@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/cljs-cell-read
 source src/vs/analyzer.vs
-span sha256:ed1b97ef5b259fc3264df8aa9a3744610862cfcff8b92dc2deb76dd846d15325 115
+span sha256:93b585ddec66118071b703b27cadfc706aeae769ae6f7fdd23b0a7c70271df6b 139
 module fn fn.wasm sha256:3287ee1fc7bcbdc62397c58b734179678b276457380252f56e648a7641b9be16 567 kind=1
+module meta meta.wasm sha256:eae742796896ddeecd313e79cb67317d7dad2a8b01da30a186c479068ba6ca52 667 kind=0
 leaf fn 0 "cell-get"
 leaf fn 1 "vs.cljs"
 leaf fn 2 "vs.reader-host/sym"
@@ -12,11 +13,22 @@ leaf fn 5 "vs.analyzer/reader-symbol"
 leaf fn 6 "vs.analyzer/reader-accum-new"
 leaf fn 7 "vs.analyzer/reader-accum-push"
 leaf fn 8 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/cljs-cell-read"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cljs-cell-read"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/cljs-sym
 type 1 [:fn [[:string] [:any [:no-summary "vs.analyzer/make-list"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cljs-cell-read" ["nm"] [1 :call "vs.analyzer/make-list" [2 :call "vs.analyzer/accumulator-2" [3 :call "vs.analyzer/cljs-sym" [4 :const :other]] [5 :call "vs.analyzer/reader-symbol" [6 :any "str of other than a text and a raw number"]]]]]
-cost none :callee 3
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

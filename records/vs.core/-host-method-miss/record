@@ -3,6 +3,7 @@ name vs.core/-host-method-miss
 source src/vs/core.vs
 span sha256:a62f3618500412f68401eff6b91dee31dfd42557ab3c4c0b8b845a6211331f30 1160
 module fn fn.wasm sha256:75d8ddb134f7d26b9af362040758cdcc1c3492c39166cf03028cc2534fbcf551 543 kind=1
+module meta meta.wasm sha256:631f85f343deddcdba98c455f0131d140849023566cf45d299d1baeb1eb2be54 1617 kind=0
 leaf fn 0 "java.lang.IllegalArgumentException"
 leaf fn 1 "."
 leaf fn 2 "vs.core/__vs-strConcat"
@@ -10,9 +11,24 @@ leaf fn 3 ": no host method of "
 leaf fn 4 " arguments in a standalone program"
 leaf fn 5 "vs.core/prog-h-throwable"
 leaf fn 6 "throw-error"
+leaf meta 0 "vs.core/-host-method-miss"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-host-method-miss"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The run-time end of a host method call with three or more arguments, `(.m target a0 a1 a2 \xe2\x80\xa6)`\x0a   (sim-fixes-2 F2): the emitter (jit_wasm.vs w6-emit-wide-method-call) calls `-host-method-call-<n>` by name\x0a   with the target, the method's name and the n arguments, as the 0-2-argument calls reach the host-method legs\x0a   h.c0-h.c2, whose dispatchers serve ground.json's `h.c<n>` rows. No row serves three or more arguments, so this\x0a   is the dispatch's miss: a throw naming the method and its arity (catchable; uncaught,\x0a   `RUN-TRIP form <k> throw .<m>: \xe2\x80\xa6`), never a silent value. It throws its message, as vs.core's own raises do\x0a   (`coll-nth-oob`). Fixed arities, not one `& args` member: a call-direct u.d<n> reaches a member of exactly n\x0a   params (MEASURED on the combined builder chain-final, 1084bced: the rest member tripped\x0a   `RUN-TRIP form 11 vs.core/-host-method-call`)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01method"
+leaf meta 12 "\x01n"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :none]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/-host-method-miss" ["method" "n"] [1 :any "op throw"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,0 +1,30 @@
+vs-record 1
+name vs.analyzer/caps-set-into
+source src/vs/analyzer.vs
+span sha256:fa71b244a447d6d3dd3fd672ac946978dafada8f22123c566f409fe9522f4e76 135
+module fn fn.wasm sha256:e3fc352c81b94e19b9f485dd5e427103982e4d28dd90fd47268bf150e92a2590 1087 kind=1
+module meta meta.wasm sha256:34608870eac41c5fe3657491aee8be93df8237dd3f1d453974d3b45d9504dae7 676 kind=0
+leaf fn 0 "vec"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "nth"
+leaf fn 5 "vs.core/rt-set-assoc"
+leaf meta 0 "vs.analyzer/caps-set-into"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01caps-set-into"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01t"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2] [[:Seqable t1 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-set-assoc"]]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

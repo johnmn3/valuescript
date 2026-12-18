@@ -1,22 +1,36 @@
 vs-record 1
 name vs.jit-wasm/w2-emit-val
 source src/vs/jit_wasm.vs
-span sha256:d29054ce55ae93e5333a079df845fd858ec87d4a00568ff22a983b32d6929071 856
-module fn fn.wasm sha256:67fbd5a0ab95f9d9056bc82fd273f817cf73e0a8e960ef62fa00375548e4a9f8 1640 kind=1
-leaf fn 0 "values-equal"
+span sha256:1c410631ed9b87b6f7dd942b6814f7f02f7ef59e640b224a0e78888fdf787523 868
+module fn fn.wasm sha256:b114ce3e793e03105910f5185d47dd429805636bb3376cbf7cee1d08cee755c0 3068 kind=1
+module meta meta.wasm sha256:fb57f217bf960ed3bb059f61616eeb5452833bd696803da22baf76ef909b94f2 676 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.jit-wasm/emit-ir-node"
 leaf fn 2 "kind"
 leaf fn 3 "vs.jit-wasm/ir-get"
-leaf fn 4 "vs.jit-wasm/w5-env-empty"
-leaf fn 5 "vs.jit-wasm/w13-expr-mt"
-leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 7 "vs.jit-wasm/emit-gap"
-leaf fn 8 "\x02:ok"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.jit-wasm/w5-env-empty"
+leaf fn 6 "vs.jit-wasm/w13-expr-mt"
+leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 8 "vs.jit-wasm/emit-gap"
+leaf fn 9 "\x02:ok"
+leaf meta 0 "vs.jit-wasm/w2-emit-val"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w2-emit-val"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01item"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/expr-machine-type
 inline vs.jit-wasm/w2-str-lit?
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1]] :keyword]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w2-emit-val" ["mb" "item"] [1 :let "_" [2 :let "tn" [3 :call "vs.jit-wasm/ir-type-key" [4 :var "item"]] [5 :if [6 :any "no-axiom ="] [7 :call "vs.jit-wasm/emit-ir-node" [8 :var "mb"] [9 :var "item"]] [10 :if [11 :any "no-axiom ="] [12 :call "vs.jit-wasm/emit-ir-node" [13 :var "mb"] [14 :var "item"]] [15 :if [16 :any "no-axiom ="] [17 :call "vs.jit-wasm/emit-ir-node" [18 :var "mb"] [19 :var "item"]] [20 :if [21 :call "vs.jit-wasm/w2-str-lit?" [22 :var "item"]] [23 :call "vs.jit-wasm/emit-ir-node" [24 :var "mb"] [25 :var "item"]] [26 :let "m" [27 :call "vs.jit-wasm/expr-machine-type" [28 :var "item"] [29 :call "vs.jit-wasm/w5-env-empty"]] [30 :if [31 :any "no-axiom ="] [32 :let "_'1" [33 :call "vs.jit-wasm/emit-ir-node" [34 :var "mb"] [35 :var "item"]] [36 :call "vs.jit.wasm-builder/wasm-buffer-call" [37 :var "mb"] [38 :const 4]]] [39 :if [40 :any "no-axiom ="] [41 :let "_'2" [42 :call "vs.jit-wasm/emit-ir-node" [43 :var "mb"] [44 :var "item"]] [45 :call "vs.jit.wasm-builder/wasm-buffer-call" [46 :var "mb"] [47 :const 5]]] [48 :call "vs.jit-wasm/emit-gap"]]]]]]]]] [49 :const :kw]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,14 +1,30 @@
 vs-record 1
 name vs.core/vs-apply
 source src/vs/core.vs
-span sha256:2e3bb4ad7cafcc59f3fa895d3ae80d150018953f04aaee79927d5904021cdb36 302
+span sha256:15d5425286e33f2fe681a61ea38b697552751e97e456be3a9a47e0d499e7a7e9 310
 module fn fn.wasm sha256:9cdc89cf8bf90d8dd9f283f24722654793ea5d6701ac6bf61a072dd0b4ae3ce4 506 kind=1
+module meta meta.wasm sha256:947f98172cfb68af78a7a5381068ba5c2e225d7857e179521c89b553aac83b6d 913 kind=0
 leaf fn 0 "vs.core/prog-h-hof-bitfn?"
 leaf fn 1 "vs.core/prog--apply--2"
 leaf fn 2 "vs.core/rt-apply"
+leaf meta 0 "vs.core/vs-apply"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-apply"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Apply `f` to args, a seqable whose items become the call's arguments.\x0a   Served by the runtime's `rt-apply`; a core bit op folds through the\x0a   rows' own apply (`prog--apply--2`).\x0a   See also `partial`."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01f"
+leaf meta 12 "\x01args"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-cell-first"]]] [:any [:no-summary "vs.core/rt-nil"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/vs-apply" ["f" "args"] [1 :if [2 :any "no-axiom vs.core/prog-h-hof-bitfn?"] [3 :any "no-axiom vs.core/prog--apply--2"] [4 :any "no-axiom vs.core/rt-apply"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

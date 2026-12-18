@@ -1,5 +1,13 @@
--
-bit-or
-bit-shift-left
-unsigned-bit-shift-right
+clojure.core/merge
+list
+vs.core/num-bor
+vs.core/num-shl
+vs.core/num-sub
+vs.core/num-ushr
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.ir/-ir-i32
+vs.ir/-ir-u32
 vs.macros/defn-core

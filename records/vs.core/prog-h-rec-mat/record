@@ -1,14 +1,26 @@
 vs-record 1
 name vs.core/prog-h-rec-mat
 source src/vs/core.vs
-span sha256:60ac63541d0b743639d94e3ac35b8371ac3fc7019583965d75cce0a70e6b5e99 89
+span sha256:cb19d391f649d2aeb64cd3be096dfe81773b904e56f8324f2bdcc9fe280b54b3 97
 module fn fn.wasm sha256:1c5cda89d7c5222702269a76f2e1b83ad721ff88a054e9acf787f5375a37216d 422 kind=1
+module meta meta.wasm sha256:de3253a63bffd4556d6104a9332d684a867a0b3173b6e8c7118531cdf0d41289 658 kind=0
 leaf fn 0 "vs.core/prog-h-struct-entry"
 leaf fn 1 "vs.core/-c2-nth2"
 leaf fn 2 "vs.core/rt-call1"
+leaf meta 0 "vs.core/prog-h-rec-mat"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-rec-mat"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :recursive-type]] [:any [:no-summary "vs.core/rt-call1"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-rec-mat" ["s"] [1 :let "e" [2 :any "no-axiom vs.core/prog-h-struct-entry"] [3 :any "no-axiom vs.core/rt-call1"]]]
-cost none :any 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

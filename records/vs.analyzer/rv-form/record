@@ -1,24 +1,52 @@
 vs-record 1
 name vs.analyzer/rv-form
 source src/vs/analyzer.vs
-span sha256:440299366acd73427f81ec87b7524f33612bd27cb6589ba618b670e8041e792c 464
-module fn fn.wasm sha256:a185d28a01d87dcfdc297360dda10969e67572d1f759df9155da24dc9da80329 2303 kind=1
-leaf fn 0 "vs.analyzer/view-types"
+span sha256:e5da22ab8772a556965fcd7b0d2f40f4c23044bada03e0f638c647d328c4d00d 500
+module fn fn.wasm sha256:ab8faeb2356c1fa5513edcbdc806c8560735286657293c3bea039d1d42462d10 3549 kind=1
+module meta meta.wasm sha256:62cdc10578c7dae6c55a3881dd5b078bd31bc4279794f2b8d23df81dde75c889 699 kind=0
+leaf fn 0 "vs.analyzer/shape-off-keys"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "vs.analyzer/java-lowering?"
-leaf fn 4 "let"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.analyzer-scope/sc-lookup"
-leaf fn 7 "form-count"
-leaf fn 8 "js-nth"
-leaf fn 9 "vs.analyzer/rv-let-form"
-leaf fn 10 "vs.analyzer/rv-direct-form"
+leaf fn 3 "VS_SHAPE_OFF"
+leaf fn 4 "System/getenv"
+leaf fn 5 "vs.analyzer/shape-off-parse"
+leaf fn 6 "reset!"
+leaf fn 7 "vs.core/rt-count-raw"
+leaf fn 8 "vs.core/char-count"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "nth"
+leaf fn 11 "rv"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "vs.analyzer/view-types"
+leaf fn 14 "vs.analyzer/java-lowering?"
+leaf fn 15 "let"
+leaf fn 16 "vs.analyzer-scope/sc-lookup"
+leaf fn 17 "form-count"
+leaf fn 18 "vs.core/num-gt"
+leaf fn 19 "js-nth"
+leaf fn 20 "vs.core/num-bnot"
+leaf fn 21 "vs.analyzer/rv-let-form"
+leaf fn 22 "vs.analyzer/rv-direct-form"
+leaf meta 0 "vs.analyzer/rv-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rv-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01head"
+leaf meta 11 "\x01scope"
+leaf meta 12 "\x01ns"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/local-head?
 inline vs.analyzer/rv-usym?
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/rv-form" ["form" "head" "scope" "ns"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :if [5 :call "vs.analyzer/java-lowering?" [6 :var "ns"]] [7 :if [8 :if [9 :call "vs.analyzer/rv-usym?" [10 :var "head"]] [11 :if [12 :any "no-axiom ="] [13 :any "no-axiom not"] [14 :const :false]] [15 :const :false]] [16 :if [17 :if [18 :any "no-axiom >"] [19 :if [20 :any "no-axiom form-vector?"] [21 :any "no-axiom ="] [22 :const :false]] [23 :const :false]] [24 :call "vs.analyzer/rv-let-form" [25 :var "form"] [26 :var "scope"] [27 :var "ns"]] [28 :const nil]] [29 :call "vs.analyzer/rv-direct-form" [30 :var "form"] [31 :var "scope"] [32 :var "ns"]]] [33 :const nil]]]]
-cost none :any 2
+inline vs.analyzer/shape-off?
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

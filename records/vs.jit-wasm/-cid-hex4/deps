@@ -1,5 +1,11 @@
-bit-and
+clojure.core/merge
+list
 str
-unsigned-bit-shift-right
+vs.core/num-band
+vs.core/num-ushr
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.ir/-ir-hex-digit
 vs.macros/defn-core

@@ -1,11 +1,12 @@
 vs-record 1
 name vs.core/prog--thread-dispatch--2
 source src/vs/core.vs
-span sha256:ec1b6b9853872ea8c4e1a3372d8f68dbc471a6ac14238caecc84bd595a9d811c 1459
-module fn fn.wasm sha256:66c223bc64c092636745c9abbe5767987132ec311d9ce5627bea3c87c4d25d4e 3053 kind=1
+span sha256:d785e77414bb806c9227a9ce5623e1caa42b866e52d34e7b67a5052fbb4cd768 1499
+module fn fn.wasm sha256:43c2d2b2a578dc4040472a8fd84d88f70d15437a1055008a4ffcc374e581e635 3705 kind=1
+module meta meta.wasm sha256:2936972398a3bb4998018d8c1df87f5e188b5c78ec80bf6c7ee1780091e90b08 695 kind=0
 leaf fn 0 "vs.core/rt-kw?"
 leaf fn 1 "\x02:pool"
-leaf fn 2 "values-equal"
+leaf fn 2 "identical?"
 leaf fn 3 "\x02:cloud-pool"
 leaf fn 4 "vs.core/prog-h-pool-closed?"
 leaf fn 5 "java.util.concurrent.RejectedExecutionException"
@@ -17,37 +18,51 @@ leaf fn 10 "vs.core/prog-h-mesh-init-active?"
 leaf fn 11 "vs.core/prog-h-vfuture-new"
 leaf fn 12 "vs.core/prog-h-convey"
 leaf fn 13 "vs.core/prog-h-mesh-spawn"
-leaf fn 14 "java.lang.IllegalStateException"
-leaf fn 15 "future: every mesh slot holds a task or a future nobody joined"
-leaf fn 16 "vs.core/prog-h-vfuture-from-slot"
-leaf fn 17 "vs.core/prog-h-vfuture-force"
-leaf fn 18 "\x02:inline"
-leaf fn 19 "vs.core/rt-call0"
-leaf fn 20 " vs-thread-providers"
-leaf fn 21 "vs.core/rt-var-find"
-leaf fn 22 "vs.core/rt-nil?"
-leaf fn 23 "vs.core/rt-map0"
-leaf fn 24 "vs.core/rt-nil"
-leaf fn 25 "vs.core/-c2-get3"
-leaf fn 26 "thread-dispatch: unknown target "
-leaf fn 27 "vs.core/prog-h-str1"
-leaf fn 28 "vs.core/rt-scat"
-leaf fn 29 "\x02:vs-type"
-leaf fn 30 "java.lang.IllegalArgumentException"
-leaf fn 31 "vs.core/rt-passoc"
-leaf fn 32 "\x02:message"
-leaf fn 33 "vs.core/prog-h-vfuture-run-here"
-leaf fn 34 "vs.core/rt-map?"
-leaf fn 35 "vs.thread/WorkerHandle"
-leaf fn 36 "thread-dispatch: unsupported target "
-leaf fn 37 "java.lang.ClassCastException"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "java.lang.IllegalStateException"
+leaf fn 16 "future: every mesh slot holds a task or a future nobody joined"
+leaf fn 17 "vs.core/prog-h-vfuture-from-slot"
+leaf fn 18 "vs.core/prog-h-vfuture-force"
+leaf fn 19 "\x02:inline"
+leaf fn 20 "vs.core/rt-call0"
+leaf fn 21 " vs-thread-providers"
+leaf fn 22 "vs.core/rt-var-find"
+leaf fn 23 "vs.core/rt-nil?"
+leaf fn 24 "vs.core/rt-map0"
+leaf fn 25 "vs.core/rt-nil"
+leaf fn 26 "vs.core/-c2-get3"
+leaf fn 27 "thread-dispatch: unknown target "
+leaf fn 28 "vs.core/prog-h-str1"
+leaf fn 29 "vs.core/rt-scat"
+leaf fn 30 "\x02:vs-type"
+leaf fn 31 "java.lang.IllegalArgumentException"
+leaf fn 32 "vs.core/rt-passoc"
+leaf fn 33 "\x02:message"
+leaf fn 34 "vs.core/prog-h-vfuture-run-here"
+leaf fn 35 "vs.core/rt-map?"
+leaf fn 36 "vs.thread/WorkerHandle"
+leaf fn 37 "vs.core/num-equals"
+leaf fn 38 "thread-dispatch: unsupported target "
+leaf fn 39 "java.lang.ClassCastException"
+leaf meta 0 "vs.core/prog--thread-dispatch--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--thread-dispatch--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01target"
+leaf meta 10 "\x01f"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--thread-future
 inline vs.core/prog--thread-provider--1
 inline vs.core/prog-h-throwable
 inline vs.core/prog-h-worker-handle?
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-struct-shape"]] [:fn [[] [:any [:no-summary "vs.core/rt-vec0"]]]]] [:any [:no-summary "vs.core/rt-passoc"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--thread-dispatch--2" ["target" "f"] [1 :if [2 :any "no-axiom vs.core/rt-kw?"] [3 :if [4 :if [5 :any "no-axiom ="] [6 :const :true] [7 :any "no-axiom ="]] [8 :any "no-axiom vs.core/prog--thread-future"] [9 :if [10 :any "no-axiom ="] [11 :any "no-axiom vs.core/rt-call0"] [12 :if [13 :any "no-axiom vs.core/rt-nil?"] [14 :any "op throw"] [15 :any "no-axiom vs.core/prog-h-vfuture-run-here"]]]] [16 :if [17 :any "no-axiom vs.core/prog-h-worker-handle?"] [18 :any "no-axiom vs.core/prog--thread-future"] [19 :any "op throw"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

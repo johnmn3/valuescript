@@ -2,7 +2,8 @@ vs-record 1
 name vs.jit-wasm/w5-emit-f64box-test
 source src/vs/jit_wasm.vs
 span sha256:1e2a9253faad2a094deeee6e337ef51b47bd6848821d9b3960623e909f0ab6cd 1406
-module fn fn.wasm sha256:4d69f67b2dfa20bec33cb65cd09d9a16dabb2276431aa3a11b742f93925162a7 1147 kind=1
+module fn fn.wasm sha256:54392ed427785b904245b38cf524d2be0ce0be55583f8226c190668d935eae55 1230 kind=1
+module meta meta.wasm sha256:99a45e6cf0b21bd32233e5e6334de4eb45d70f84c4edb1ab0970d7223d53be49 689 kind=0
 leaf fn 0 "vs.jit.wasm-builder/local-get"
 leaf fn 1 "vs.jit.wasm-builder/i32-const-int"
 leaf fn 2 "vs.jit.wasm-builder/i32-ge-u"
@@ -17,9 +18,23 @@ leaf fn 10 "vs.jit.wasm-builder/i32-and"
 leaf fn 11 "vs.jit.wasm-builder/i32-eqz"
 leaf fn 12 "vs.jit.wasm-builder/wasm-buffer-else"
 leaf fn 13 "vs.jit.wasm-builder/wasm-buffer-end"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-end"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-emit-f64box-test" ["mb" "t"] [1 :let "_" [2 :call "vs.jit.wasm-builder/local-get" [3 :var "mb"] [4 :var "t"]] [5 :let "_'1" [6 :call "vs.jit.wasm-builder/i32-const-int" [7 :var "mb"] [8 :const 65536]] [9 :let "_'2" [10 :call "vs.jit.wasm-builder/i32-ge-u" [11 :var "mb"]] [12 :let "_'3" [13 :call "vs.jit.wasm-builder/if-result-i32" [14 :var "mb"]] [15 :let "_'4" [16 :call "vs.jit.wasm-builder/local-get" [17 :var "mb"] [18 :var "t"]] [19 :let "_'5" [20 :call "vs.jit.wasm-builder/memory-size" [21 :var "mb"]] [22 :let "_'6" [23 :call "vs.jit.wasm-builder/i32-const-int" [24 :var "mb"] [25 :const 65536]] [26 :let "_'7" [27 :call "vs.jit.wasm-builder/i32-mul" [28 :var "mb"]] [29 :let "_'8" [30 :call "vs.jit.wasm-builder/i32-lt-u" [31 :var "mb"]] [32 :let "_'9" [33 :call "vs.jit.wasm-builder/if-result-i32" [34 :var "mb"]] [35 :let "_'10" [36 :call "vs.jit.wasm-builder/local-get" [37 :var "mb"] [38 :var "t"]] [39 :let "_'11" [40 :call "vs.jit.wasm-builder/i32-load" [41 :var "mb"] [42 :const 2] [43 :const 0]] [44 :let "_'12" [45 :call "vs.jit.wasm-builder/i32-const" [46 :var "mb"] [47 :const -151587082]] [48 :let "_'13" [49 :call "vs.jit.wasm-builder/i32-eq" [50 :var "mb"]] [51 :let "_'14" [52 :call "vs.jit.wasm-builder/if-result-i32" [53 :var "mb"]] [54 :let "_'15" [55 :call "vs.jit.wasm-builder/local-get" [56 :var "mb"] [57 :var "t"]] [58 :let "_'16" [59 :call "vs.jit.wasm-builder/i32-load" [60 :var "mb"] [61 :const 2] [62 :const 8]] [63 :let "_'17" [64 :call "vs.jit.wasm-builder/i32-const-int" [65 :var "mb"] [66 :const 843141205]] [67 :let "_'18" [68 :call "vs.jit.wasm-builder/i32-eq" [69 :var "mb"]] [70 :let "_'19" [71 :call "vs.jit.wasm-builder/local-get" [72 :var "mb"] [73 :var "t"]] [74 :let "_'20" [75 :call "vs.jit.wasm-builder/i32-load" [76 :var "mb"] [77 :const 2] [78 :const 12]] [79 :let "_'21" [80 :call "vs.jit.wasm-builder/i32-const-int" [81 :var "mb"] [82 :const 543648098]] [83 :let "_'22" [84 :call "vs.jit.wasm-builder/i32-eq" [85 :var "mb"]] [86 :let "_'23" [87 :call "vs.jit.wasm-builder/i32-and" [88 :var "mb"]] [89 :let "_'24" [90 :call "vs.jit.wasm-builder/i32-eqz" [91 :var "mb"]] [92 :let "_'25" [93 :call "vs.jit.wasm-builder/wasm-buffer-else" [94 :var "mb"]] [95 :let "_'26" [96 :call "vs.jit.wasm-builder/i32-const" [97 :var "mb"] [98 :const 0]] [99 :let "_'27" [100 :call "vs.jit.wasm-builder/wasm-buffer-end" [101 :var "mb"]] [102 :let "_'28" [103 :call "vs.jit.wasm-builder/wasm-buffer-else" [104 :var "mb"]] [105 :let "_'29" [106 :call "vs.jit.wasm-builder/i32-const" [107 :var "mb"] [108 :const 0]] [109 :let "_'30" [110 :call "vs.jit.wasm-builder/wasm-buffer-end" [111 :var "mb"]] [112 :let "_'31" [113 :call "vs.jit.wasm-builder/wasm-buffer-else" [114 :var "mb"]] [115 :let "_'32" [116 :call "vs.jit.wasm-builder/i32-const" [117 :var "mb"] [118 :const 0]] [119 :call "vs.jit.wasm-builder/wasm-buffer-end" [120 :var "mb"]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]
-cost none :callee 2
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf meta 0 "vs.jit-wasm/w5-emit-f64box-test"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-emit-f64box-test"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01t"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0 :long] :keyword]]]
+typed 0 any,long>any fn$t0
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

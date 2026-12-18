@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/redef-call-form
 source src/vs/analyzer.vs
-span sha256:b39e4c4e320c91def5912e02163717095dc184799915dd4ff8e43d285d59f686 326
+span sha256:632cae429c9bdda170760258ae609c01ded485ae7a814a3647271c73ccac6f91 374
 module fn fn.wasm sha256:9a76cad2c7b259c142803cbbe0bc61a5020a9d456f2be43061a9a985f9afb719 616 kind=1
+module meta meta.wasm sha256:7585ee85203489e968187763a34a6f40643999205dd40dd42fbafe1090e5a698 686 kind=0
 leaf fn 0 "var-get"
 leaf fn 1 "clojure.core"
 leaf fn 2 "vs.reader-host/sym"
@@ -13,9 +14,21 @@ leaf fn 6 "vs.analyzer/make-list"
 leaf fn 7 "vs.analyzer/accumulator-1"
 leaf fn 8 "vs.analyzer/form-slice"
 leaf fn 9 "vs.analyzer/__vs-jsConcat"
+leaf meta 0 "vs.analyzer/redef-call-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01redef-call-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01head"
+leaf meta 10 "\x01form"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/redef-call-form" ["head" "form"] [1 :call "vs.analyzer/make-list" [2 :call "vs.analyzer/__vs-jsConcat" [3 :call "vs.analyzer/accumulator-1" [4 :call "vs.analyzer/make-list" [5 :call "vs.analyzer/accumulator-2" [6 :call "vs.reader-host/sym" [7 :const :other] [8 :const :other]] [9 :call "vs.analyzer/make-list" [10 :call "vs.analyzer/accumulator-2" [11 :call "vs.analyzer/reader-symbol" [12 :const :other]] [13 :var "head"]]]]]] [14 :call "vs.analyzer/form-slice" [15 :var "form"] [16 :const 1]]]]]
-cost none :callee 6
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

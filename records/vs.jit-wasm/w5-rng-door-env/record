@@ -2,31 +2,47 @@ vs-record 1
 name vs.jit-wasm/w5-rng-door-env
 source src/vs/jit_wasm.vs
 span sha256:e2dff584d7d80dda4970b4c296452a50372ee0b80fab9254d030f112ad6255ce 515
-module fn fn.wasm sha256:1f3cc8c6fcbe3ae0696cd1bdac5fec22e288f6ea61f0a7cbc2743b076b4a50e2 2233 kind=1
+module fn fn.wasm sha256:507821879470995037aa8888d4133e4346c39b50ce2318cf605e005ffc585478 6722 kind=1
+module meta meta.wasm sha256:c67a20dfb7dae16508efc58c78d435e26143efa56dda038b28d50d14daae142b 685 kind=0
 leaf fn 0 "vs.jit-wasm/w5-f3-mask-memo"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "vs.jit-wasm/w5-f3-read-mask"
-leaf fn 4 "reset!"
-leaf fn 5 "values-equal"
-leaf fn 6 "meta"
-leaf fn 7 "vs.jit-wasm/ir-get"
-leaf fn 8 "rngParams"
-leaf fn 9 "get"
-leaf fn 10 "params"
-leaf fn 11 "vs.jit-wasm/ir-count"
-leaf fn 12 "count"
-leaf fn 13 "nth"
-leaf fn 14 "vector?"
-leaf fn 15 "slot"
-leaf fn 16 "vs.jit-wasm/w5-rng-env-put"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 5 "reset!"
+leaf fn 6 "vs.core/num-bnot"
+leaf fn 7 "meta"
+leaf fn 8 "vs.jit-wasm/ir-get"
+leaf fn 9 "rngParams"
+leaf fn 10 "get"
+leaf fn 11 "params"
+leaf fn 12 "vs.jit-wasm/ir-count"
+leaf fn 13 "vs.core/rt-count-raw"
+leaf fn 14 "vs.core/char-count"
+leaf fn 15 "vs.core/rt-lng-bits"
+leaf fn 16 "nth"
+leaf fn 17 "vector?"
+leaf fn 18 "slot"
+leaf fn 19 "vs.jit-wasm/w5-rng-env-put"
+leaf meta 0 "vs.jit-wasm/w5-rng-door-env"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-rng-door-env"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01env"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/param-count
 inline vs.jit-wasm/param-slot
 inline vs.jit-wasm/w5-f3r?
 inline vs.jit-wasm/w5-rng-door-annotation
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-rng-door-env" ["node" "env"] [1 :if [2 :any "no-axiom not"] [3 :var "env"] [4 :let "ann" [5 :call "vs.jit-wasm/w5-rng-door-annotation" [6 :var "node"]] [7 :if [8 :any "no-axiom nil?"] [9 :var "env"] [10 :let "n" [11 :call "vs.jit-wasm/param-count" [12 :var "node"]] [13 :let "na" [14 :any "no-axiom count"] [15 :loop [["i" [16 :const 0]] ["e" [17 :var "env"]]] [18 :if [19 :any "no-axiom <"] [20 :let "r" [21 :if [22 :any "no-axiom <"] [23 :any "dom nth"] [24 :const nil]] [25 :recur [26 :any "no-axiom inc"] [27 :if [28 :let "and__0" [29 :any "no-axiom not"] [30 :if [31 :var "and__0"] [32 :let "and__1" [33 :any "no-axiom vector?"] [34 :if [35 :var "and__1"] [36 :any "no-axiom ="] [37 :var "and__1"]]] [38 :var "and__0"]]] [39 :call "vs.jit-wasm/w5-rng-env-put" [40 :var "e"] [41 :call "vs.jit-wasm/param-slot" [42 :var "node"] [43 :var "i"]] [44 :var "r"]] [45 :var "e"]]]] [46 :var "e"]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

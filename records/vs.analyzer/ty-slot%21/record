@@ -3,6 +3,7 @@ name vs.analyzer/ty-slot!
 source src/vs/analyzer.vs
 span sha256:6a302796723618e2a1e103a78329f2509815eac14e75603b5de2060dd98b5b6a 143
 module fn fn.wasm sha256:c3532a496cbddf40330bbdcac2c49b25418e7b35ed7aa93c4b53365969a96fa2 558 kind=1
+module meta meta.wasm sha256:9edbccffdafc07c2fcbe566eba6727c486df1c8507571ab8cccecdcc2047b3ce 682 kind=0
 leaf fn 0 "\x02:slots"
 leaf fn 1 "get"
 leaf fn 2 "some?"
@@ -10,9 +11,22 @@ leaf fn 3 "deref"
 leaf fn 4 "assoc"
 leaf fn 5 "reset!"
 leaf fn 6 "\x02:g"
+leaf meta 0 "vs.analyzer/ty-slot!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-slot!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01cx"
+leaf meta 10 "\x01slot"
+leaf meta 11 "\x01t"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Assoc t0 [:key :g] t6 t3] [:Assoc t4 t1 t2 t4] [:Assoc t5 t1 t2 t6] [:Get t0 [:key :g] t5] [:Get t0 [:key :slots] [:or :nil [:atom t4]]] [:Join t4 :nil t7]] [:fn [[t0 t1 t2] t3]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-slot!" ["cx" "slot" "t"] [1 :let "_" [2 :let "s" [3 :any "dom get"] [4 :if [5 :any "no-axiom some?"] [6 :any "dom reset!"] [7 :const nil]]] [8 :any "no-axiom assoc"]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,27 +2,43 @@ vs-record 1
 name vs.jit-wasm/w5-typed-raw-slots
 source src/vs/jit_wasm.vs
 span sha256:12df30a71077030d6feb7b91315fe09042b89e18487bfa3d133d4c98a38c30d2 487
-module fn fn.wasm sha256:caf2410f9dc077ac5579f8728a7ce6217ccd13f4f4b40e778f83c0ca62b9707d 2744 kind=1
+module fn fn.wasm sha256:c9b9c22ec1fd7369b64b97e85f905852412abdeb05e39c0175e1e43f77ad7beb 2656 kind=1
+module meta meta.wasm sha256:cf6454947bdb569be09d367cacd9a6917f0f46ae18acc6ba36eeb5aa2d67aed4 690 kind=0
 leaf fn 0 "nth"
-leaf fn 1 "count"
-leaf fn 2 "vs.jit-wasm/w5-env-get"
-leaf fn 3 "values-equal"
-leaf fn 4 "greater-than"
-leaf fn 5 "vs.core/rt-setof-own"
-leaf fn 6 "greater-or-equal"
-leaf fn 7 "less-than"
-leaf fn 8 "double"
-leaf fn 9 "long"
-leaf fn 10 "conj"
-leaf fn 11 "vs.core/rt-supersede"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.jit-wasm/w5-env-get"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "vs.core/num-gt"
+leaf fn 9 "vs.core/rt-setof-own"
+leaf fn 10 "vs.core/num-bnot"
+leaf fn 11 "double"
+leaf fn 12 "long"
+leaf fn 13 "conj"
+leaf fn 14 "vs.core/rt-supersede"
+leaf meta 0 "vs.jit-wasm/w5-typed-raw-slots"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-typed-raw-slots"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01env"
+leaf meta 10 "\x01sig"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-guard-amask
 inline vs.jit-wasm/w5-guard-dmask
 inline vs.jit-wasm/w5-guard-has?
 inline vs.jit-wasm/w5-guard-mask
 inline vs.jit-wasm/w5-guard-smask
 type 1 [:all [t0 t1 t2 t3 t4] [[:Counted [:or :nil t0]] [:Counted t2] [:Seqable [:or :nil t0] t4] [:Seqable t1 t2] [:Seqable t2 t3]] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.core/rt-setof-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-typed-raw-slots" ["env" "sig"] [1 :let "ps" [2 :any "dom nth"] [3 :let "n" [4 :any "no-axiom count"] [5 :let "m" [6 :call "vs.jit-wasm/w5-guard-mask" [7 :var "env"]] [8 :if [9 :let "or__0" [10 :any "no-axiom ="] [11 :if [12 :var "or__0"] [13 :var "or__0"] [14 :let "or__1" [15 :any "no-axiom >"] [16 :if [17 :var "or__1"] [18 :var "or__1"] [19 :let "or__2" [20 :any "no-axiom >"] [21 :if [22 :var "or__2"] [23 :var "or__2"] [24 :let "or__3" [25 :any "no-axiom >"] [26 :if [27 :var "or__3"] [28 :var "or__3"] [29 :any "no-axiom >"]]]]]]]]] [30 :const nil] [31 :loop [["p" [32 :const 0]] ["s" [33 :any "no-axiom vs.core/rt-setof-own"]]] [34 :if [35 :any "no-axiom <"] [36 :let "t" [37 :any "dom nth"] [38 :let "g" [39 :call "vs.jit-wasm/w5-guard-has?" [40 :var "m"] [41 :var "p"]] [42 :if [43 :any "no-axiom ="] [44 :const nil] [45 :if [46 :any "no-axiom ="] [47 :if [48 :var "g"] [49 :recur [50 :any "no-axiom +"] [51 :any "conj-receiver"]] [52 :const nil]] [53 :if [54 :var "g"] [55 :const nil] [56 :recur [57 :any "no-axiom +"] [58 :var "s"]]]]]]] [59 :var "s"]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

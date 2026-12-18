@@ -2,15 +2,31 @@ vs-record 1
 name vs.wasm.encode/distinct-in-order
 source src/vs/wasm/encode.vs
 span sha256:1e9332811e9ebff0b86669e9c5c94c84a599d66af1ed395a6a92336644a53b89 131
-module fn fn.wasm sha256:2d43edde56d92a980501cf6425bcb806c520b98ad14ed9d16e7d2ed2f12f487c 970 kind=1
-leaf fn 0 "count"
-leaf fn 1 "nth"
-leaf fn 2 "values-equal"
-leaf fn 3 "conj"
+module fn fn.wasm sha256:9b078662b40b899d5dea912b380032b3f44118abd005bbb17dacf0a46ab5914b 1144 kind=1
+module meta meta.wasm sha256:1d5029517b0db20c698ea6fd4bd43eabed79dd8bd851f0408a0bc79bcb54dd7c 737 kind=0
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "nth"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "conj"
+leaf meta 0 "vs.wasm.encode/distinct-in-order"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01distinct-in-order"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/has?
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj t1 t2 t3] [:Counted t0] [:Counted t1] [:Join [:tuple] t4 t1] [:Join t1 t3 t4] [:Seqable t0 t2] [:Seqable t1 t5]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/distinct-in-order" ["v"] [1 :loop [["i" [2 :const 0]] ["o" [3 :op "vector" []]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom inc"] [8 :if [9 :call "vs.wasm.encode/has?" [10 :var "o"] [11 :any "dom nth"]] [12 :var "o"] [13 :any "conj-receiver"]]] [14 :var "o"]]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

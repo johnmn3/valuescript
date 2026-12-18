@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/f6-range-proof
 source src/vs/macros.vs
 span sha256:2f6274c4324e6240bf613b5f9bd2da5b5ca7400f1bc63b7d5f1611b864d18f7d 1239
-module fn fn.wasm sha256:cefd8fc7f3026a94d1a21e7c346fa3ebcde1b148edfdd5eb4be24e0633a73d52 4357 kind=1
+module fn fn.wasm sha256:8bc591c356e4b53a586e908141d5f76756d4a21b4c179b253a3cf5e938d3a600 7030 kind=1
+module meta meta.wasm sha256:62a45e5c91a8b260290cc2bccc6ffc4aafedc19b1703fa996abc88750ca84d5d 677 kind=0
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "range"
@@ -10,22 +11,40 @@ leaf fn 3 "vs.macros/-strict-eq"
 leaf fn 4 "clojure.core"
 leaf fn 5 "vs.reader-host/sym"
 leaf fn 6 "vs.form-runtime/formCount"
-leaf fn 7 "vs.macros/f6-long-lit"
-leaf fn 8 "js/undefined"
-leaf fn 9 "lookup-value"
-leaf fn 10 "vs.macros/-defined?"
-leaf fn 11 "greater-or-equal"
-leaf fn 12 "values-equal"
-leaf fn 13 "add"
-leaf fn 14 "less-or-equal"
+leaf fn 7 "vs.core/num-ge"
+leaf fn 8 "vs.macros/f6-long-lit"
+leaf fn 9 "js/undefined"
+leaf fn 10 "lookup-value"
+leaf fn 11 "vs.macros/-defined?"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/num-equals"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "vs.core/num-sub"
+leaf fn 16 "vs.core/num-gt"
+leaf fn 17 "vs.core/num-add"
+leaf fn 18 "add"
+leaf fn 19 "vs.core/num-le"
+leaf fn 20 "vs.core/num-mul"
+leaf meta 0 "vs.macros/f6-range-proof"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-range-proof"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01op"
+leaf meta 10 "\x01src"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-f6-max
 inline vs.macros/-f6-quot
 inline vs.macros/-val-eq
 inline vs.macros/f6-abs
 inline vs.macros/f6-sym-named?
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/f6-range-proof" ["op" "src"] [1 :if [2 :let "and__0" [3 :call "vs.form-runtime/isList" [4 :var "src"]] [5 :if [6 :var "and__0"] [7 :call "vs.macros/f6-sym-named?" [8 :call "vs.macros/-fnth" [9 :var "src"] [10 :const 0]] [11 :const :other]] [12 :var "and__0"]]] [13 :let "n" [14 :call "vs.form-runtime/formCount" [15 :var "src"]] [16 :let "a" [17 :if [18 :any "no-axiom >="] [19 :call "vs.macros/f6-long-lit" [20 :call "vs.macros/-fnth" [21 :var "src"] [22 :const 1]]] [23 :any "op js-var"]] [24 :let "b" [25 :if [26 :any "no-axiom >="] [27 :call "vs.macros/f6-long-lit" [28 :call "vs.macros/-fnth" [29 :var "src"] [30 :const 2]]] [31 :any "op js-var"]] [32 :let "s" [33 :if [34 :any "no-axiom >="] [35 :call "vs.macros/f6-long-lit" [36 :call "vs.macros/-fnth" [37 :var "src"] [38 :const 3]]] [39 :const 1]] [40 :if [41 :let "or__0" [42 :any "no-axiom not"] [43 :if [44 :var "or__0"] [45 :var "or__0"] [46 :let "or__1" [47 :let "and__0'1" [48 :any "no-axiom >="] [49 :if [50 :var "and__0'1"] [51 :any "no-axiom not"] [52 :var "and__0'1"]]] [53 :if [54 :var "or__1"] [55 :var "or__1"] [56 :let "and__0'2" [57 :any "no-axiom >="] [58 :if [59 :var "and__0'2"] [60 :any "no-axiom not"] [61 :var "and__0'2"]]]]]]] [62 :const :false] [63 :let "lo" [64 :if [65 :any "no-axiom >="] [66 :var "a"] [67 :const 0]] [68 :let "hi" [69 :if [70 :any "no-axiom >="] [71 :var "b"] [72 :var "a"]] [73 :let "st" [74 :if [75 :any "no-axiom >="] [76 :var "s"] [77 :const 1]] [78 :if [79 :any "no-axiom ="] [80 :const :false] [81 :let "m" [82 :call "vs.macros/-f6-max" [83 :call "vs.macros/f6-abs" [84 :var "lo"]] [85 :call "vs.macros/f6-abs" [86 :var "hi"]]] [87 :let "cnt" [88 :any "no-axiom +"] [89 :if [90 :call "vs.macros/-val-eq" [91 :var "op"] [92 :const :other]] [93 :any "no-axiom <="] [94 :if [95 :any "no-axiom <="] [96 :const :true] [97 :if [98 :any "no-axiom >="] [99 :const :false] [100 :loop [["i" [101 :const 0]] ["acc" [102 :const 1]]] [103 :if [104 :any "no-axiom <"] [105 :if [106 :any "no-axiom <="] [107 :recur [108 :any "no-axiom +"] [109 :any "no-axiom *"]] [110 :const :false]] [111 :const :true]]]]]]]]]]]]]]]]] [112 :const :false]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,34 +2,56 @@ vs-record 1
 name vs.wasm.backend/d-w6-emit-uni-mcN
 source src/vs/wasm/backend.vs
 span sha256:cbbda8ef571ccf1c3c4bdb096c5fa1d4bfe620f4a38b96dd84b9979ac828173a 469
-module fn fn.wasm sha256:1153424f3e4cf8e8761086ea98140b9c5cf0e78bfc3b88f95b233528a6226d12 1313 kind=1
+module fn fn.wasm sha256:5c11d02ca968e99ba5c6ded3ec753c93feb2f14881fd4c46b10a64e59382283f 1875 kind=1
 module clo-c070afeda2744915 clo-c070afeda2744915.wasm sha256:3246f45531e8b9ff0a16e8c7bc6dcf7690a26b5fb7691ad411dac330f2c9750b 361 kind=1 cid=clo-c070afeda2744915 capc=1 argc=1
-leaf fn 0 "vs.jit-wasm/ir-interop-target"
-leaf fn 1 "vs.wasm.backend/d-host-operand-c"
-leaf fn 2 "vs.compiler-utils/form-nth"
-leaf fn 3 "vs.jit-wasm/uni-mcn-fi"
-leaf fn 4 "vs.jit-wasm/uni-mcn-gname-off"
-leaf fn 5 "vs.jit-wasm/uni-mcn-elempos"
-leaf fn 6 "vs.jit-wasm/uni-mcn-ncaps"
-leaf fn 7 "clo-c070afeda2744915"
-leaf fn 8 "vs.jit-wasm/wu-fi-vc"
-leaf fn 9 "vs.compiler-utils/dsl-list0"
-leaf fn 10 "vs.wasm.backend/callee"
-leaf fn 11 "vs.compiler-utils/dsl-list*"
-leaf fn 12 "vs.jit-wasm/wu-fi-vj"
-leaf fn 13 "vs.compiler-utils/dsl-list2"
-leaf fn 14 "vs.compiler-utils/dsl-list4"
-leaf fn 15 "vs.wasm.backend/host-type"
-leaf fn 16 "lookup-value"
-leaf fn 17 "vs.compiler-utils/pair"
+module meta meta.wasm sha256:2d3b64de3abe89cb41379aa2434705c5dacc8320512f50f9ab27fb84c6cb6025 886 kind=0
+leaf fn 0 "target"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.wasm.backend/d-host-operand-c"
+leaf fn 3 "vs.compiler-utils/form-nth"
+leaf fn 4 "vs.jit-wasm/uni-mcn-fi"
+leaf fn 5 "vs.jit-wasm/uni-mcn-gname-off"
+leaf fn 6 "vs.jit-wasm/uni-mcn-elempos"
+leaf fn 7 "vs.jit-wasm/uni-mcn-ncaps"
+leaf fn 8 "clo-c070afeda2744915"
+leaf fn 9 "vs.jit-wasm/wu-fi-vc"
+leaf fn 10 "vs.core/rt-flist0"
+leaf fn 11 "vs.wasm.backend/callee"
+leaf fn 12 "vs.compiler-utils/dsl-list*"
+leaf fn 13 "vs.jit-wasm/wu-fi-vj"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/rt-flist2"
+leaf fn 16 "vs.core/num-lt"
+leaf fn 17 "vs.core/rt-flist4"
+leaf fn 18 "vs.wasm.backend/host-type"
+leaf fn 19 "lookup-value"
 leaf clo-c070afeda2744915 0 "vs.jit-wasm/uni-mcn-cap-node"
+leaf meta 0 "vs.wasm.backend/d-w6-emit-uni-mcN"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-w6-emit-uni-mcN"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w6-emit-uni-mcN: the positional N-capture map as u.mcN (arr, g, element position, the caps' vec_create /\x0a   vec_conj_off chain)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01node"
+leaf meta 13 "\x01env"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list4
+inline vs.compiler-utils/pair
+inline vs.jit-wasm/ir-interop-target
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/conj-all
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-w6-emit-uni-mcN" ["cx" "node" "env"] [1 :let "arr" [2 :call "vs.wasm.backend/d-host-operand" [3 :var "cx"] [4 :call "vs.jit-wasm/ir-interop-target" [5 :var "node"]] [6 :var "env"]] [7 :call "vs.compiler-utils/pair" [8 :call "vs.wasm.backend/call-fi" [9 :var "cx"] [10 :call "vs.jit-wasm/uni-mcn-fi" [11 :call "vs.wasm.backend/cx-mb" [12 :var "cx"]]] [13 :call "vs.compiler-utils/dsl-list4" [14 :var "arr"] [15 :call "vs.jit-wasm/uni-mcn-gname-off" [16 :var "node"]] [17 :call "vs.jit-wasm/uni-mcn-elempos" [18 :var "node"]] [19 :call "vs.wasm.backend/conj-all" [20 :var "cx"] [21 :var "env"] [22 :call "vs.jit-wasm/uni-mcn-ncaps" [23 :var "node"]] [24 :fn []]]]] [25 :any "op var"]]]]
-cost none :callee 4
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

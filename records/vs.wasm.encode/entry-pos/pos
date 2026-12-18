@@ -1,14 +1,30 @@
 == fn
 vs-pos 1 relative
-b0+13 2 4 3 7 34
-b0+24 2 5 11 5 20
-b0+57 2 5 5 7 33 cond
-b0+59 2 5 21 5 46 vs.wasm.encode/refuse!
-b0+384 2 5 5 7 33 cond
-b0+385 2 6 18 6 38
-b0+440 2 6 11 6 50 vs.wasm.encode/head?
-b0+738 2 5 5 7 33 cond
-b0+749 2 7 24 7 31
-b0+761 2 5 5 7 33 cond
-b0+774 2 4 3 7 34
-b0+775 0 0 0 0 0
+b0+116 2 4 3 7 34
+b0+127 2 5 11 5 20
+b0+132 2 5 5 7 33 cond
+b0+134 2 5 21 5 46 vs.wasm.encode/refuse!
+b0+626 2 5 5 7 33 cond
+b0+627 2 6 18 6 38 vs.compiler-utils/form-nth
+b0+666 2 6 11 6 50 vs.wasm.encode/head?
+b0+964 2 5 5 7 33 cond
+b0+1022 2 4 3 7 34
+b0+1023 0 0 0 0 0
+b0+1024 2 4 3 7 34
+b0+1292 2 5 11 5 20
+b0+1297 2 5 5 7 33 cond
+b0+1299 2 5 21 5 46 vs.wasm.encode/refuse!
+b0+1791 2 5 5 7 33 cond
+b0+1792 2 6 18 6 38 vs.compiler-utils/form-nth
+b0+1831 2 6 11 6 50 vs.wasm.encode/head?
+b0+2129 2 5 5 7 33 cond
+b0+2187 2 4 3 7 34
+b0+2202 2 5 11 5 20
+b0+2321 2 5 5 7 33 cond
+b0+2323 2 5 21 5 46 vs.wasm.encode/refuse!
+b0+2815 2 5 5 7 33 cond
+b0+2816 2 6 18 6 38 vs.compiler-utils/form-nth
+b0+2855 2 6 11 6 50 vs.wasm.encode/head?
+b0+3153 2 5 5 7 33 cond
+b0+3211 2 4 3 7 34
+b0+3213 0 0 0 0 0

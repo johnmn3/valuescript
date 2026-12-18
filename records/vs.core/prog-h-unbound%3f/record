@@ -1,18 +1,30 @@
 vs-record 1
 name vs.core/prog-h-unbound?
 source src/vs/core.vs
-span sha256:0ac5a329abe43bccfe9ce309bd88085a5619fb77f3e9c0f63567661e5cba4231 137
-module fn fn.wasm sha256:ec9b63421cc8d783a926c8abbf151cca20065da57ced4d9d68ea7a8f80caf254 691 kind=1
+span sha256:2f6fe791fc3f9524385eaad60d57b1be5f5dce470064de0f9199b7e138128ae9 161
+module fn fn.wasm sha256:0a659acf10ed49ca1e88e0a65528b27708906f4235ce2e8c0873ccb4da111db1 713 kind=1
+module meta meta.wasm sha256:9c6d22d0bedb66f52ad980dde1b5b8c5c9e9d42ca38722a64759ee936a855cf4 660 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
 leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "vs.core/-c2-get3"
 leaf fn 5 "clojure.lang.Var$Unbound"
-leaf fn 6 "values-equal"
+leaf fn 6 "vs.core/num-equals"
+leaf meta 0 "vs.core/prog-h-unbound?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-unbound?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-unbound?" ["x"] [1 :if [2 :op "rt-map?" ["any"] [3 :var "x"]] [4 :if [5 :any "no-axiom vs.core/rt-sorted?"] [6 :const :false] [7 :any "no-axiom ="]] [8 :const :false]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

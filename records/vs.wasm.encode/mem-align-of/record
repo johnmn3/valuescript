@@ -2,17 +2,36 @@ vs-record 1
 name vs.wasm.encode/mem-align-of
 source src/vs/wasm/encode.vs
 span sha256:f2bd9fd2fe1ee06111431089987c83b8d55e3ec4c1b2014dcd23291c7bd8c2fd 294
-module fn fn.wasm sha256:7dad0656af7ce3f9c796131158b32439593c75ba7398d1e2987e2cf12055ad4a 860 kind=1
+module fn fn.wasm sha256:7e7d6ded79c1c3c12fdc1a2e0ded206a5562989d30ff2a9d9062cea235b0ebcc 1287 kind=1
+module meta meta.wasm sha256:9963dca3b16ca53656efcdebf8106e8f3d4b9f7f21b76089608a073f82cf7a1b 924 kind=0
 leaf fn 0 "\x02:align"
 leaf fn 1 "vs.wasm.encode/mem-opt"
 leaf fn 2 "vs.wasm.encode/mem-align"
 leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-double"
+leaf fn 4 "vs.core/num-ge"
+leaf fn 5 "vs.core/num-double"
+leaf meta 0 "vs.wasm.encode/mem-align-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mem-align-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "a load's / store's alignment immediate: log2 of its :align bytes (U4.4-S2: the kernel's `:align 1`), else the op's\x0a   natural one"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01form"
+leaf meta 12 "\x01n"
+leaf meta 13 "\x01op"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add :long t1 t3] [:Arith :add t4 :long t5] [:Join t3 t5 t6] [:Join t6 t5 t4] [:Num t4]] [:fn [[t0 t1 t2] :long]]]
 typed 0 any,long,any>long fn$t0
 typed 1 any,double,any>long fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/mem-align-of" ["form" "n" "op"] [1 :let "a" [2 :call "vs.wasm.encode/mem-opt" [3 :var "form"] [4 :var "n"] [5 :const :kw]] [6 :if [7 :any "no-axiom nil?"] [8 :call "vs.wasm.encode/mem-align" [9 :var "op"]] [10 :loop [["k" [11 :const 0]] ["v" [12 :const 1]]] [13 :if [14 :any "no-axiom >="] [15 :var "k"] [16 :recur [17 :any "no-axiom inc"] [18 :any "no-axiom *"]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

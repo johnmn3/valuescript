@@ -2,31 +2,46 @@ vs-record 1
 name vs.reader/vs-number-finish
 source src/vs/reader.vs
 span sha256:e9ad0d7c7aa95b2bf567187b0fcaf0f04ae735eaf4da3d537dabf2d0a70c1bf5 1844
-module fn fn.wasm sha256:6050580b4fdbbe984b8146ed04d3b91757f8aa3a8e24b5a72a9321efbcf65b14 4819 kind=1
+module fn fn.wasm sha256:20b8a460072ed50b5d43c39a1e9d843e3a278b547ca428e45775ec3d691054d6 4946 kind=1
+module meta meta.wasm sha256:09d709f25cc405d6bb349864f98442293cac072efd4d0f60972f7449d3807590 704 kind=0
 leaf fn 0 "vs.reader/cursor-peek-byte"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.reader/cursor-advance"
-leaf fn 3 "str"
-leaf fn 4 "vs.reader/cursor-pos"
-leaf fn 5 "greater-or-equal"
-leaf fn 6 "less-or-equal"
-leaf fn 7 "vs.reader/cursor-advance-byte"
-leaf fn 8 "vs.reader/cursor-slice"
-leaf fn 9 "vs.reader/ratio-literal"
-leaf fn 10 "vs.reader/ratio-integral"
-leaf fn 11 "Invalid number: "
-leaf fn 12 "N"
-leaf fn 13 "vs.reader/reader-error!"
-leaf fn 14 "vs.reader/bigint-literal"
-leaf fn 15 "bigdec"
-leaf fn 16 "vs.reader/vs-parse-float"
-leaf fn 17 "Invalid number: \""
-leaf fn 18 "\""
-leaf fn 19 "vs.reader/tagFloat"
+leaf fn 3 "lookup-value"
+leaf fn 4 "str"
+leaf fn 5 "vs.reader/cursor-pos"
+leaf fn 6 "vs.core/num-ge"
+leaf fn 7 "vs.core/num-le"
+leaf fn 8 "vs.reader/cursor-advance-byte"
+leaf fn 9 "vs.reader/cursor-slice"
+leaf fn 10 "vs.reader/ratio-literal"
+leaf fn 11 "vs.reader/ratio-integral"
+leaf fn 12 "vs.reader/reader-error!"
+leaf fn 13 "Invalid number: "
+leaf fn 14 "N"
+leaf fn 15 "vs.reader/bigint-literal"
+leaf fn 16 "vs.core/num-bigdec"
+leaf fn 17 "vs.reader/vs-parse-float"
+leaf fn 18 "Invalid number: \""
+leaf fn 19 "\""
+leaf fn 20 "vs.reader/tagFloat"
+leaf meta 0 "vs.reader/vs-number-finish"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-number-finish"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01reader"
+leaf meta 10 "\x01s0"
+leaf meta 11 "\x01is-float0"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.reader/vs-scan-digits
 type 1 [:all [t0 t1 t2] [[:Join t1 :boolean [:or :nil t2]]] [:fn [[t0 [:any [:no-summary "vs.reader/cursor-advance"]] [:or :nil t1]] [:any [:no-summary "vs.core/rt-int-token"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/vs-number-finish" ["reader" "s0" "is-float0"] [1 :let "has-dec" [2 :any "no-axiom ="] [3 :let "s1" [4 :if [5 :var "has-dec"] [6 :any "str of other than a text and a raw number"] [7 :var "s0"]] [8 :let "has-exp" [9 :let "eb" [10 :call "vs.reader/cursor-peek-byte" [11 :var "reader"]] [12 :let "or__0" [13 :any "no-axiom ="] [14 :if [15 :var "or__0"] [16 :var "or__0"] [17 :any "no-axiom ="]]]] [18 :let "s2" [19 :if [20 :var "has-exp"] [21 :let "se" [22 :any "str of other than a text and a raw number"] [23 :let "se2" [24 :let "sb" [25 :call "vs.reader/cursor-peek-byte" [26 :var "reader"]] [27 :if [28 :let "or__0'1" [29 :any "no-axiom ="] [30 :if [31 :var "or__0'1"] [32 :var "or__0'1"] [33 :any "no-axiom ="]]] [34 :any "str of other than a text and a raw number"] [35 :var "se"]]] [36 :any "str of other than a text and a raw number"]]] [37 :var "s1"]] [38 :let "is-float" [39 :let "or__0'2" [40 :var "is-float0"] [41 :if [42 :var "or__0'2"] [43 :var "or__0'2"] [44 :let "or__1" [45 :var "has-dec"] [46 :if [47 :var "or__1"] [48 :var "or__1"] [49 :var "has-exp"]]]]] [50 :if [51 :any "no-axiom ="] [52 :let "sr" [53 :any "str of other than a text and a raw number"] [54 :let "sr2" [55 :any "str of other than a text and a raw number"] [56 :call "vs.reader/ratio-integral" [57 :call "vs.reader/ratio-literal" [58 :var "sr2"]]]]] [59 :if [60 :any "no-axiom ="] [61 :let "_" [62 :call "vs.reader/cursor-advance-byte" [63 :var "reader"]] [64 :if [65 :var "is-float"] [66 :call "vs.reader/reader-error!" [67 :var "reader"] [68 :any "no-axiom str"]] [69 :call "vs.reader/bigint-literal" [70 :var "s2"]]]] [71 :if [72 :any "no-axiom ="] [73 :let "_'1" [74 :call "vs.reader/cursor-advance-byte" [75 :var "reader"]] [76 :any "no-axiom bigdec"]] [77 :let "num" [78 :call "vs.reader/vs-parse-float" [79 :var "s2"]] [80 :if [81 :any "no-axiom js-nan?"] [82 :call "vs.reader/reader-error!" [83 :var "reader"] [84 :any "no-axiom str"]] [85 :if [86 :var "is-float"] [87 :call "vs.reader/tagFloat" [88 :var "num"]] [89 :var "num"]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,30 +1,48 @@
 vs-record 1
 name vs.analyzer/mx-dl-fold
 source src/vs/analyzer.vs
-span sha256:59156447997aad74d528a84c95bbb0f0f06dfa08c51ad5f7458cff372957d895 1278
-module fn fn.wasm sha256:5b0c289b5f00406d0292a9f84b75d1fb9471a35c556994ce56194d88ea0bb475 9062 kind=1
+span sha256:fcc85e69fdb6dbb80ea709214196b601fccb2c513ed4ec74d20be929082e07b8 1314
+module fn fn.wasm sha256:54e236d919e5a09864ae663b1c89aa94ff8223820657146182f3fe3b4844df71 9901 kind=1
+module meta meta.wasm sha256:d8fa03529fb0748dc207fc13d83227d43631c25c5265b4b1a8ae3f27e51882c8 671 kind=0
 leaf fn 0 "vs.analyzer/mx-dl-param?"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "vs.analyzer/reader-accum-push"
 leaf fn 3 "vs.analyzer/make-list"
 leaf fn 4 "vs.analyzer/form-set?"
 leaf fn 5 "form-count"
-leaf fn 6 "values-equal"
+leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "js-nth"
 leaf fn 8 "quote"
 leaf fn 9 "list"
 leaf fn 10 "clojure.core"
-leaf fn 11 "vs.analyzer/mx-dl-fold"
-leaf fn 12 "seq"
-leaf fn 13 "concat"
-leaf fn 14 "vs.analyzer/mx-dl-spread"
-leaf fn 15 "vec"
-leaf fn 16 "vs.analyzer/make-vector"
-leaf fn 17 "set"
-leaf fn 18 "vs.reader-host/makeSet"
-leaf fn 19 "apply"
-leaf fn 20 "hash-map"
-leaf fn 21 "vs.reader-host/makeMap"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "vs.analyzer/mx-dl-fold"
+leaf fn 14 "seq"
+leaf fn 15 "concat"
+leaf fn 16 "vs.analyzer/mx-dl-spread"
+leaf fn 17 "vec"
+leaf fn 18 "vs.analyzer/make-vector"
+leaf fn 19 "set"
+leaf fn 20 "vs.reader-host/makeSet"
+leaf fn 21 "apply"
+leaf fn 22 "hash-map"
+leaf fn 23 "vs.reader-host/makeMap"
+leaf meta 0 "vs.analyzer/mx-dl-fold"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mx-dl-fold"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01ps"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/mx-acc-from
 inline vs.analyzer/mx-args1
 inline vs.analyzer/mx-dl-core?
@@ -32,8 +50,5 @@ inline vs.analyzer/mx-dl-items
 inline vs.analyzer/mx-sym-named?
 inline vs.analyzer/reader-map
 type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0] [:or :nil t1]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/mx-dl-fold" ["x" "ps"] [1 :if [2 :call "vs.analyzer/mx-dl-param?" [3 :var "x"] [4 :var "ps"]] [5 :call "vs.analyzer/mx-args1" [6 :var "x"]] [7 :if [8 :let "or__0" [9 :any "no-axiom reader-symbol?"] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :let "or__1" [14 :any "no-axiom form-vector?"] [15 :if [16 :var "or__1"] [17 :var "or__1"] [18 :let "or__2" [19 :any "no-axiom form-map?"] [20 :if [21 :var "or__2"] [22 :var "or__2"] [23 :call "vs.analyzer/form-set?" [24 :var "x"]]]]]]]] [25 :const nil] [26 :if [27 :any "no-axiom not"] [28 :call "vs.analyzer/mx-args1" [29 :var "x"]] [30 :if [31 :any "no-axiom ="] [32 :call "vs.analyzer/mx-args1" [33 :var "x"]] [34 :if [35 :call "vs.analyzer/mx-sym-named?" [36 :any "no-axiom form-nth"] [37 :const :other]] [38 :call "vs.analyzer/mx-args1" [39 :any "no-axiom form-nth"]] [40 :if [41 :call "vs.analyzer/mx-dl-core?" [42 :any "no-axiom form-nth"] [43 :const :other]] [44 :let "a" [45 :call "vs.analyzer/mx-dl-items" [46 :var "x"] [47 :var "ps"] [48 :const 1]] [49 :if [50 :any "no-axiom nil?"] [51 :const nil] [52 :call "vs.analyzer/mx-args1" [53 :call "vs.analyzer/make-list" [54 :var "a"]]]]] [55 :if [56 :call "vs.analyzer/mx-dl-core?" [57 :any "no-axiom form-nth"] [58 :const :other]] [59 :call "vs.analyzer/mx-dl-fold" [60 :any "no-axiom form-nth"] [61 :var "ps"]] [62 :if [63 :call "vs.analyzer/mx-dl-core?" [64 :any "no-axiom form-nth"] [65 :const :other]] [66 :let "a'1" [67 :call "vs.analyzer/mx-dl-spread" [68 :var "x"] [69 :var "ps"] [70 :const 1]] [71 :if [72 :any "no-axiom nil?"] [73 :const nil] [74 :call "vs.analyzer/mx-args1" [75 :call "vs.analyzer/make-list" [76 :var "a'1"]]]]] [77 :if [78 :call "vs.analyzer/mx-dl-core?" [79 :any "no-axiom form-nth"] [80 :const :other]] [81 :let "v" [82 :call "vs.analyzer/mx-dl-fold" [83 :any "no-axiom form-nth"] [84 :var "ps"]] [85 :if [86 :any "no-axiom nil?"] [87 :const nil] [88 :call "vs.analyzer/mx-args1" [89 :call "vs.analyzer/make-vector" [90 :call "vs.analyzer/mx-acc-from" [91 :any "no-axiom form-nth"] [92 :const 0] [93 :any "no-axiom form-count"]]]]]] [94 :if [95 :call "vs.analyzer/mx-dl-core?" [96 :any "no-axiom form-nth"] [97 :const :other]] [98 :let "v'1" [99 :call "vs.analyzer/mx-dl-fold" [100 :any "no-axiom form-nth"] [101 :var "ps"]] [102 :if [103 :any "no-axiom nil?"] [104 :const nil] [105 :call "vs.analyzer/mx-args1" [106 :call "vs.reader-host/makeSet" [107 :call "vs.analyzer/mx-acc-from" [108 :any "no-axiom form-nth"] [109 :const 0] [110 :any "no-axiom form-count"]]]]]] [111 :if [112 :let "and__0" [113 :call "vs.analyzer/mx-dl-core?" [114 :any "no-axiom form-nth"] [115 :const :other]] [116 :if [117 :var "and__0"] [118 :call "vs.analyzer/mx-dl-core?" [119 :any "no-axiom form-nth"] [120 :const :other]] [121 :var "and__0"]]] [122 :let "v'2" [123 :call "vs.analyzer/mx-dl-fold" [124 :any "no-axiom form-nth"] [125 :var "ps"]] [126 :if [127 :any "no-axiom nil?"] [128 :const nil] [129 :call "vs.analyzer/mx-args1" [130 :call "vs.analyzer/reader-map" [131 :call "vs.analyzer/mx-acc-from" [132 :any "no-axiom form-nth"] [133 :const 0] [134 :any "no-axiom form-count"]]]]]] [135 :const nil]]]]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,0 +1,47 @@
+vs-record 1
+name vs.analyzer/caps-reaches-eval?
+source src/vs/analyzer.vs
+span sha256:01a817801561ff794898b9eaead741f18bcda7955e5147b5837b500f42e694ae 631
+module fn fn.wasm sha256:073692ecd3114d88b8575c9eab269a40e18e2e98fd384e43016df8405701eb58 3852 kind=1
+module meta meta.wasm sha256:804fdbeabbe695756d0e5cf18ed16a6060995b54c3d618bcf3a9d4623d057b9b 674 kind=0
+leaf fn 0 "form-count"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "quote"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "syntax-quote"
+leaf fn 6 "eval"
+leaf fn 7 "load-string"
+leaf fn 8 "load-file"
+leaf fn 9 "load"
+leaf fn 10 "load-reader"
+leaf fn 11 "resolve"
+leaf fn 12 "ns-resolve"
+leaf fn 13 "requiring-resolve"
+leaf fn 14 "find-var"
+leaf fn 15 "vs.core/rt-count-raw"
+leaf fn 16 "vs.core/char-count"
+leaf fn 17 "vs.core/rt-lng-bits"
+leaf fn 18 "nth"
+leaf fn 19 "vs.core/num-lt"
+leaf fn 20 "vs.analyzer/caps-reaches-eval?"
+leaf fn 21 "vs.analyzer/form-set?"
+leaf meta 0 "vs.analyzer/caps-reaches-eval?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01caps-reaches-eval?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+inline vs.analyzer/caps-eval-call?
+inline vs.analyzer/caps-quoted?
+type 1 [:fn [[[:any [:no-summary "form-nth"]]] :boolean]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

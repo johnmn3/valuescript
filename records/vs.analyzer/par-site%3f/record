@@ -3,12 +3,26 @@ name vs.analyzer/par-site?
 source src/vs/analyzer.vs
 span sha256:708a36d2c9f10d185f06ac169fa07363b88cd0893b527715f2bc72a7957c8e3f 118
 module fn fn.wasm sha256:8321e0f38b381d219aba744293ca4771f5a5bbbe9491fb3b15ead0550f2b0899 512 kind=1
+module meta meta.wasm sha256:1a28f09affdf3e1de00be50a26ad50e54b2565d5b6ef8108e048d8630e19344e 689 kind=0
 leaf fn 0 "vs.analyzer/par-site?-judge"
 leaf fn 1 "par"
 leaf fn 2 "vs.analyzer/pass-fire!"
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/par-site?" ["site" "locals" "ns"] [1 :let "r" [2 :call "vs.analyzer/par-site?-judge" [3 :var "site"] [4 :var "locals"] [5 :var "ns"]] [6 :let "_" [7 :if [8 :var "r"] [9 :call "vs.analyzer/pass-fire!" [10 :const :other]] [11 :const nil]] [12 :var "r"]]]]
-cost none :callee 2
+leaf meta 0 "vs.analyzer/par-site?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01par-site?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01site"
+leaf meta 10 "\x01locals"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:or :boolean :nil]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,15 +2,28 @@ vs-record 1
 name vs.analyzer/sc-recur?
 source src/vs/analyzer.vs
 span sha256:194554c70c52c6c19ed762911783c8007fffa78cf21e90a4b20a77accb25d7da 112
-module fn fn.wasm sha256:737fe1e4a2861f84c04311a9c75c8fe5402a00a21c103f068210b44b724e8f69 1012 kind=1
+module fn fn.wasm sha256:52e53f91aac1a96cd2aca1e0b68c8037433ea575fb515f1211f79d54dedb94b6 1141 kind=1
+module meta meta.wasm sha256:108adfe6e0bb6b63ad4e4ca182b0509f9ffabb85ecb2a57184c15647613a32b7 656 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "recur"
-leaf fn 3 "values-equal"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "recur"
+leaf fn 4 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/sc-recur?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sc-recur?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/zh-is?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/sc-recur?" ["x"] [1 :if [2 :any "no-axiom form-list?"] [3 :if [4 :any "no-axiom >"] [5 :call "vs.analyzer/zh-is?" [6 :any "no-axiom form-nth"] [7 :const :other]] [8 :const :false]] [9 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

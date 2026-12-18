@@ -1,14 +1,27 @@
 vs-record 1
 name vs.analyzer/vs-suffix-sym
 source src/vs/analyzer.vs
-span sha256:4b45bcc56797a221c78995ab8a6242ccba4152d690ce2fbcbce3138b7e11b953 201
+span sha256:e0f58c36d607eacc07be2e13147a4eec810c37caf93beee597ee86b8950dcfa3 213
 module fn fn.wasm sha256:ba2b91007f32cf7861bceebddb2f8f452b31a78c566879a8491bced68351c426 594 kind=1
+module meta meta.wasm sha256:ef8dffce129bf2c816364566005b06baa2aa3f60443af8f9421d7e3878bbdca6 681 kind=0
 leaf fn 0 "str"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "vs.analyzer/reader-symbol"
+leaf meta 0 "vs.analyzer/vs-suffix-sym"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-suffix-sym"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01l"
+leaf meta 10 "\x01suffix"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "reader-symbol-name"]]] [:any [:no-summary "vs.reader-host/sym"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-suffix-sym" ["l" "suffix"] [1 :let "sn" [2 :any "no-axiom reader-symbol-ns"] [3 :if [4 :var "sn"] [5 :call "vs.reader-host/sym" [6 :any "str of other than a text and a raw number"] [7 :var "sn"]] [8 :call "vs.analyzer/reader-symbol" [9 :any "str of other than a text and a raw number"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,21 +2,41 @@ vs-record 1
 name vs.jit-wasm/w7i-scan-caps
 source src/vs/jit_wasm.vs
 span sha256:72e549c8844eaabaac65ac43a0004e3e2a6ad3a53fd8b4b62bc134e72dcddbe5 231
-module fn fn.wasm sha256:0c668be6483ccb5d14cbd328359a5462f3146124730b6c5cadec408e2ad4c6e3 2047 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:0ed62e79e8aa50503bc811741594227d1cddbc7ff4beca27decdccd368f15bd0 3597 kind=1
+module meta meta.wasm sha256:99ffaf2f14c48b277336a8f7a8b84d4f38521823132a19534b26a9be5086f90f 719 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "slot"
 leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "vs.jit-wasm/w7i-scan-caps"
-leaf fn 4 "vs.jit-wasm/-ACCB-TK"
-leaf fn 5 "lookup-value"
-leaf fn 6 "vs.jit-wasm/-acc-append"
-leaf fn 7 "vs.jit-wasm/frame-create"
-leaf fn 8 "conj"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.jit-wasm/w7i-scan-caps"
+leaf fn 5 "vs.jit-wasm/-ACCB-TK"
+leaf fn 6 "lookup-value"
+leaf fn 7 "vs.jit-wasm/-acc-append"
+leaf fn 8 "vs.core/num-inc"
+leaf fn 9 "vs.jit-wasm/frame-create"
+leaf fn 10 "conj"
+leaf fn 11 "vs.core/num-ge"
+leaf fn 12 "vs.core/num-add"
+leaf meta 0 "vs.jit-wasm/w7i-scan-caps"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w7i-scan-caps"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ba"
+leaf meta 10 "\x01k"
+leaf meta 11 "\x01i"
+leaf meta 12 "\x01pslot"
+leaf meta 13 "\x01acc"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/w7i-is-el?
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t3] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t5] [:Join [:or :nil t3] t4 t4]] [:fn [[[:or :nil t0] t1 :none t2 [:or :nil t3]] t4]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w7i-scan-caps" ["ba" "k" "i" "pslot" "acc"] [1 :if [2 :any "no-axiom >="] [3 :var "acc"] [4 :let "ai" [5 :call "vs.jit-wasm/ir-nth" [6 :var "ba"] [7 :var "i"]] [8 :if [9 :call "vs.jit-wasm/w7i-is-el?" [10 :var "ai"] [11 :var "pslot"]] [12 :call "vs.jit-wasm/w7i-scan-caps" [13 :var "ba"] [14 :var "k"] [15 :any "no-axiom +"] [16 :var "pslot"] [17 :var "acc"]] [18 :call "vs.jit-wasm/w7i-scan-caps" [19 :var "ba"] [20 :var "k"] [21 :any "no-axiom +"] [22 :var "pslot"] [23 :call "vs.jit-wasm/-vconj" [24 :var "acc"] [25 :var "ai"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

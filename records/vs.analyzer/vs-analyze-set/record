@@ -3,13 +3,28 @@ name vs.analyzer/vs-analyze-set
 source src/vs/analyzer.vs
 span sha256:eeb8b05af783125adcb1e0c703754f03d7d07c7113ead02c207386780db73ebd 298
 module fn fn.wasm sha256:5e8e2c00e3d658348dcdb5cedc34ef286d558eee57d9dbeb9c3bfa85d6527689 803 kind=1
+module meta meta.wasm sha256:bc8c87091a63f4ed62024d767df5cb5915dfad92e08dab5bf53fb47b50c937a8 713 kind=0
 leaf fn 0 "vs.analyzer/literal-dup-node"
 leaf fn 1 "vs.analyzer/lu-literal-form"
 leaf fn 2 "vs.analyzer/vs-analyze-set0"
 leaf fn 3 "vs.analyzer/vs-analyze"
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil t1] :boolean t4] [:Join [:or :nil t2] :nil t5]] [:fn [[:string [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:or :nil t3]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-analyze-set" ["form" "scope" "ns" "opts"] [1 :let "dn" [2 :call "vs.analyzer/literal-dup-node" [3 :var "form"] [4 :const 1] [5 :var "scope"] [6 :var "ns"] [7 :var "opts"]] [8 :if [9 :any "no-axiom nil?"] [10 :let "lf" [11 :call "vs.analyzer/lu-literal-form" [12 :var "form"] [13 :const :true]] [14 :if [15 :any "no-axiom nil?"] [16 :call "vs.analyzer/vs-analyze-set0" [17 :var "form"] [18 :var "scope"] [19 :var "ns"] [20 :var "opts"]] [21 :call "vs.analyzer/vs-analyze" [22 :var "lf"] [23 :var "scope"] [24 :var "ns"] [25 :var "opts"]]]] [26 :var "dn"]]]]
-cost none :callee 2
+leaf meta 0 "vs.analyzer/vs-analyze-set"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-analyze-set"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01opts"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t0] :boolean t3] [:Join [:or :nil t1] :nil t4]] [:fn [[[:any :call-any] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0] [:or :nil t1]] [:or :nil t2]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,4 +1,6 @@
+clojure.core/merge
 deref
+list
 nth
 reset!
 some?
@@ -7,5 +9,9 @@ vs.analyzer/ty-lo-merge
 vs.analyzer/ty-lo2
 vs.analyzer/ty-msort
 vs.analyzer/ty-ss
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/when-core

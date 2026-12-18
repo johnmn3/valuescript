@@ -3,10 +3,11 @@ name vs.analyzer/par-wide
 source src/vs/analyzer.vs
 span sha256:c9580a19252e4e3abfa53215c00ce1e16fc182a00e69097dcb3be8a48208c453 27
 module value value.wasm sha256:ada3040e45cbbaeb997be49ab5af9ce3fbadcf5e0087b070953355d2374de9b9 351 kind=2
+module meta meta.wasm sha256:35bc496748a98ffed0eeaed99a2447e44c0ee4764b61f1ed2bcff0ba767b8bb9 410 kind=0
 leaf value 0 "atom"
+leaf meta 0 "vs.analyzer/par-wide"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom :boolean]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/par-wide" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

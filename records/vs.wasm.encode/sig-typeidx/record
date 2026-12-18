@@ -2,39 +2,62 @@ vs-record 1
 name vs.wasm.encode/sig-typeidx
 source src/vs/wasm/encode.vs
 span sha256:fb8d8fd52dd87d5406fcd4824eadb0db589b8982d1da0f24e35ba1cf3e9ea56e 627
-module fn fn.wasm sha256:f1cffe67c00c7b5151cc4270d973af31bb36b8a4fe12b6d7326568df5e230e47 2441 kind=1
-module clo-7ec81934e8a114fd clo-7ec81934e8a114fd.wasm sha256:243c23d5ad2261029c1eb09222616fb52017fe10bb3fcf8985489a43f54c3bbd 356 kind=1 cid=clo-7ec81934e8a114fd capc=0 argc=1
+module fn fn.wasm sha256:385e31cb2ba67aa87b45474adae26f2718f341331ed95c46d964ef5e12dc35e6 4867 kind=1
+module clo-e9e90f92f0a88038 clo-e9e90f92f0a88038.wasm sha256:62b254f53c605bb634930d45ccdc58f9f4181d952f892fd1a9a48252f559a988 346 kind=1 cid=clo-e9e90f92f0a88038 capc=0 argc=1
+module meta meta.wasm sha256:273dde5d8323e30a85de3aaa5486ff472b1fcd8e936f1a309904d5e83d4bffe1 954 kind=0
 leaf fn 0 "\x02:i32"
-leaf fn 1 "values-equal"
+leaf fn 1 "identical?"
 leaf fn 2 "a function returning "
 leaf fn 3 "str"
 leaf fn 4 "vs.wasm.backend/gap-mode"
 leaf fn 5 "lookup-value"
 leaf fn 6 "deref"
-leaf fn 7 "vs.wasm.backend/gap-why?"
-leaf fn 8 "UNI-GAP vs.wasm.encode:"
-leaf fn 9 "println"
-leaf fn 10 "vs.jit-wasm/emit-gap"
-leaf fn 11 "\x02:encode"
-leaf fn 12 "vs.wasm.encode: "
-leaf fn 13 "vs.core/rt-kvmap-own"
-leaf fn 14 "throw-error"
-leaf fn 15 "vs.compiler-utils/form-count"
-leaf fn 16 "vs.compiler-utils/form-nth"
-leaf fn 17 "\x02:f64"
-leaf fn 18 "clo-7ec81934e8a114fd"
-leaf fn 19 "vs.compiler-utils/form-every?"
-leaf fn 20 "signature "
-leaf fn 21 "pr-str"
-leaf fn 22 "vs.jit.runtime-abi/wuni-arity-typeidx"
-leaf fn 23 "a function of "
-leaf fn 24 " params"
-leaf clo-7ec81934e8a114fd 0 "\x02:i32"
-leaf clo-7ec81934e8a114fd 1 "values-equal"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "vs.wasm.backend/gap-why?"
+leaf fn 10 "UNI-GAP vs.wasm.encode:"
+leaf fn 11 "println"
+leaf fn 12 "vs.jit-wasm/emit-gap"
+leaf fn 13 "\x02:encode"
+leaf fn 14 "vs.wasm.encode: "
+leaf fn 15 "vs.core/rt-kvmap-own"
+leaf fn 16 "throw-error"
+leaf fn 17 "vs.form-runtime/formCount"
+leaf fn 18 "vs.form-runtime/formNth"
+leaf fn 19 "\x02:f64"
+leaf fn 20 "clo-e9e90f92f0a88038"
+leaf fn 21 "vs.core/num-lt"
+leaf fn 22 "signature "
+leaf fn 23 "pr-str"
+leaf fn 24 "vs.core/num-le"
+leaf fn 25 "vs.jit.runtime-abi/wuni-arity-typeidx"
+leaf fn 26 "a function of "
+leaf fn 27 " params"
+leaf clo-e9e90f92f0a88038 0 "\x02:i32"
+leaf clo-e9e90f92f0a88038 1 "identical?"
+leaf meta 0 "vs.wasm.encode/sig-typeidx"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sig-typeidx"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "an import's or the entry's signature as its index in the UNI frame's fixed type section (runtime_abi.vs\x0a   wuni-functypes / -wide): (i32^k)->i32 for k in 0..9, (f64)->i32"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01params"
+leaf meta 12 "\x01ret"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/form-count
+inline vs.compiler-utils/form-every?
+inline vs.compiler-utils/form-nth
 inline vs.wasm.encode/refuse!
 type 1 [:all [t0] [] [:fn [[t0 :string] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/sig-typeidx" ["params" "ret"] [1 :let "_" [2 :if [3 :any "no-axiom not"] [4 :call "vs.wasm.encode/refuse!" [5 :any "str of other than a text and a raw number"]] [6 :const nil]] [7 :let "k" [8 :call "vs.compiler-utils/form-count" [9 :var "params"]] [10 :if [11 :let "and__0" [12 :any "no-axiom ="] [13 :if [14 :var "and__0"] [15 :any "no-axiom ="] [16 :var "and__0"]]] [17 :const 2] [18 :if [19 :any "no-axiom not"] [20 :call "vs.wasm.encode/refuse!" [21 :any "str of other than a text and a raw number"]] [22 :if [23 :any "no-axiom <="] [24 :call "vs.jit.runtime-abi/wuni-arity-typeidx" [25 :var "k"]] [26 :if [27 :any "no-axiom ="] [28 :const 9] [29 :if [30 :any "no-axiom ="] [31 :const 10] [32 :call "vs.wasm.encode/refuse!" [33 :any "no-axiom str"]]]]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

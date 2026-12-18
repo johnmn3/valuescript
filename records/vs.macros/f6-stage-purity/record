@@ -2,24 +2,38 @@ vs-record 1
 name vs.macros/f6-stage-purity
 source src/vs/macros.vs
 span sha256:c890bf6e05980ce3fa49d8cb2f4635e12e0be9c89b269ffd9d033e1354c3ce35 500
-module fn fn.wasm sha256:3c77236fbab6acc002d2cd92a23b4fea34e0fb8f65ae6afeb199c8fcf14cd719 6576 kind=1
+module fn fn.wasm sha256:b11b00a672e2d9cd6a0a6c924833990b5556ec3b1d51ac4fa9c73f0102239081 7149 kind=1
+module meta meta.wasm sha256:b1ca54fd2e1d64cc180af1d6a92f0459a8dbb2fef0a4da09969a73033070b886 668 kind=0
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "comp"
 leaf fn 2 "vs.macros/-strict-eq"
 leaf fn 3 "clojure.core"
 leaf fn 4 "vs.reader-host/sym"
 leaf fn 5 "vs.form-runtime/formCount"
-leaf fn 6 "vs.macros/f6-stage-purity"
-leaf fn 7 "map"
-leaf fn 8 "filter"
-leaf fn 9 "remove"
-leaf fn 10 "keep"
-leaf fn 11 "mapcat"
-leaf fn 12 "vs.macros/-f6-pure-fn?"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.macros/f6-stage-purity"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "map"
+leaf fn 10 "filter"
+leaf fn 11 "remove"
+leaf fn 12 "keep"
+leaf fn 13 "mapcat"
+leaf fn 14 "vs.macros/-f6-pure-fn?"
+leaf meta 0 "vs.macros/f6-stage-purity"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-stage-purity"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01stage"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/f6-sym-named?
 type 1 [:fn [[[:any [:interop "undefined"]]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/f6-stage-purity" ["stage"] [1 :let "h" [2 :call "vs.macros/-fnth" [3 :var "stage"] [4 :const 0]] [5 :if [6 :call "vs.macros/f6-sym-named?" [7 :var "h"] [8 :const :other]] [9 :let "n" [10 :call "vs.form-runtime/formCount" [11 :var "stage"]] [12 :loop [["i" [13 :const 1]]] [14 :if [15 :any "no-axiom <"] [16 :if [17 :call "vs.macros/f6-stage-purity" [18 :call "vs.macros/-fnth" [19 :var "stage"] [20 :var "i"]]] [21 :recur [22 :any "no-axiom +"]] [23 :const :false]] [24 :const :true]]]] [25 :if [26 :let "or__0" [27 :call "vs.macros/f6-sym-named?" [28 :var "h"] [29 :const :other]] [30 :if [31 :var "or__0"] [32 :var "or__0"] [33 :let "or__1" [34 :call "vs.macros/f6-sym-named?" [35 :var "h"] [36 :const :other]] [37 :if [38 :var "or__1"] [39 :var "or__1"] [40 :let "or__2" [41 :call "vs.macros/f6-sym-named?" [42 :var "h"] [43 :const :other]] [44 :if [45 :var "or__2"] [46 :var "or__2"] [47 :let "or__3" [48 :call "vs.macros/f6-sym-named?" [49 :var "h"] [50 :const :other]] [51 :if [52 :var "or__3"] [53 :var "or__3"] [54 :call "vs.macros/f6-sym-named?" [55 :var "h"] [56 :const :other]]]]]]]]]] [57 :call "vs.macros/-f6-pure-fn?" [58 :call "vs.macros/-fnth" [59 :var "stage"] [60 :const 1]]] [61 :const :false]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

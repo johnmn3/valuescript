@@ -1,30 +1,44 @@
 vs-record 1
 name vs.core/count-nonslab
 source src/vs/core.vs
-span sha256:86d660e8fe7472244b3a16a264de9bae36467e1d7c9e2d400a3eb96c6dbf4955 653
-module fn fn.wasm sha256:5d837590265c7ef97fc614c99e2765eb0e656291fff69d9daaf6d96166061d6e 1691 kind=1
+span sha256:fe0f34bcf9aba1926679f0b0e6c69e0011ff5e6c2e51ba567f6bc07c814a935c 656
+module fn fn.wasm sha256:8bb9135130c468f25a3503bf7aecda0d1bde29da3d9df8e88c0ac2a6acbef2a6 1944 kind=1
+module meta meta.wasm sha256:fa48953ca34bd400029ecf895c9acff835d1428d7fa2178adb7ff1b5dd62d3ab 659 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "js/Array.isArray"
 leaf fn 2 "_type"
 leaf fn 3 "js-map"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "sorted-map"
 leaf fn 6 "alength"
-leaf fn 7 "vs.core/js-typeof"
-leaf fn 8 "number"
-leaf fn 9 "string"
-leaf fn 10 "boolean"
-leaf fn 11 "object"
-leaf fn 12 "vs.core/char-code-at-0"
-leaf fn 13 "java.lang.UnsupportedOperationException"
-leaf fn 14 "count: can't apply to symbol"
-leaf fn 15 "vs.core/prog-h-throwable"
-leaf fn 16 "throw-error"
-leaf fn 17 "length"
-leaf fn 18 "vs.core/coll-count-rest"
+leaf fn 7 "vs.core/num-quot"
+leaf fn 8 "vs.core/js-typeof"
+leaf fn 9 "number"
+leaf fn 10 "string"
+leaf fn 11 "boolean"
+leaf fn 12 "object"
+leaf fn 13 "vs.core/char-code-at-0"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "java.lang.UnsupportedOperationException"
+leaf fn 16 "count: can't apply to symbol"
+leaf fn 17 "vs.core/prog-h-throwable"
+leaf fn 18 "throw-error"
+leaf fn 19 "length"
+leaf fn 20 "vs.core/coll-count-rest"
+leaf meta 0 "vs.core/count-nonslab"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01count-nonslab"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :recursive-type]] [:any [:interop "length"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/count-nonslab" ["coll"] [1 :if [2 :any "no-axiom nil?"] [3 :const 0] [4 :if [5 :any "op call"] [6 :let "t" [7 :any "op interop-prop"] [8 :if [9 :let "or__0" [10 :any "no-axiom ="] [11 :if [12 :var "or__0"] [13 :var "or__0"] [14 :any "no-axiom ="]]] [15 :call "/" [16 :any "no-axiom alength"] [17 :const 2]] [18 :any "no-axiom alength"]]] [19 :if [20 :any "no-axiom ="] [21 :if [22 :any "no-axiom ="] [23 :any "op throw"] [24 :any "op interop-prop"]] [25 :any "no-axiom vs.core/coll-count-rest"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

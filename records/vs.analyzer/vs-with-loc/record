@@ -1,17 +1,31 @@
 vs-record 1
 name vs.analyzer/vs-with-loc
 source src/vs/analyzer.vs
-span sha256:accc103119bb44c1180d1d712593b29a7876e0a8033db07f7aa00209be923371 291
+span sha256:ec016bb6d0dec305e2278e9088a65e5440409dc7586123dcdf12b014cd2fe357 327
 module fn fn.wasm sha256:04a429ccad352ace3205df35cd4b35a5ac3ee3e8c9003e1269044e9a10bd1e47 1065 kind=1
+module meta meta.wasm sha256:c2d93661acbf8d801997d9f7e1c27d4df903e30b0fea3cb9cd2396fe291131b2 692 kind=0
 leaf fn 0 "vs.analyzer/rt-loc-link"
 leaf fn 1 "vs.analyzer/opt-struct-path"
 leaf fn 2 "structPath"
 leaf fn 3 "vs.analyzer/set-property"
 leaf fn 4 "vs.analyzer/opt-def-name"
 leaf fn 5 "defName"
+leaf meta 0 "vs.analyzer/vs-with-loc"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-with-loc"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01loc"
+leaf meta 11 "\x01opts"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t2] :nil t3] [:Join t1 :nil t4]] [:fn [[[:or :nil t0] t1 [:or :nil t2]] [:or :nil t0]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-with-loc" ["node" "loc" "opts"] [1 :let "_" [2 :if [3 :let "and__0" [4 :var "node"] [5 :if [6 :var "and__0"] [7 :var "loc"] [8 :var "and__0"]]] [9 :call "vs.analyzer/rt-loc-link" [10 :var "node"] [11 :var "loc"]] [12 :const nil]] [13 :let "_'1" [14 :if [15 :let "and__0'1" [16 :var "node"] [17 :if [18 :var "and__0'1"] [19 :var "opts"] [20 :var "and__0'1"]]] [21 :let "_'2" [22 :let "sp" [23 :call "vs.analyzer/opt-struct-path" [24 :var "opts"]] [25 :if [26 :var "sp"] [27 :call "vs.analyzer/set-property" [28 :var "node"] [29 :const :other] [30 :var "sp"]] [31 :const nil]]] [32 :let "dn" [33 :call "vs.analyzer/opt-def-name" [34 :var "opts"]] [35 :if [36 :var "dn"] [37 :call "vs.analyzer/set-property" [38 :var "node"] [39 :const :other] [40 :var "dn"]] [41 :const nil]]]] [42 :const nil]] [43 :var "node"]]]]
-cost none :callee 9
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

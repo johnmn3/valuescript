@@ -1,36 +1,52 @@
 vs-record 1
 name vs.analyzer/java-dot-form
 source src/vs/analyzer.vs
-span sha256:d74c83714526f1a7cc66b7d6cde645fb8691343e1f1621ce6cf9854dddaa2933 750
-module fn fn.wasm sha256:d9f69e24a32c472d9b2c5c8b9c725122bb6a00a93bff94ca19158716501dc217 4642 kind=1
+span sha256:2fdf8928fee2a04f0e2bde5cc321168b5957f1fc46c9b032aa5e53346b769c1f 810
+module fn fn.wasm sha256:37a6a4b5158d06b6cdd5f7b7aba1b8507138996a20a9dae34e2cd29af119d718 5867 kind=1
+module meta meta.wasm sha256:d8cee2172a5908c27f03194a9c2b544639f3950f32f43cde8d049516b424f5dc 696 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/reader-accum-new"
-leaf fn 3 "vs.analyzer/reader-accum-push"
-leaf fn 4 "identity"
-leaf fn 5 "vs.analyzer-scope/sc-lookup"
-leaf fn 6 "vs.analyzer-scope/bind-scope"
-leaf fn 7 "local"
-leaf fn 8 "values-equal"
-leaf fn 9 "vs.analyzer-scope/nsc-name"
-leaf fn 10 "vs."
-leaf fn 11 "vs.analyzer/cljs-lowering?"
-leaf fn 12 "vs.analyzer-scope/class-name-for"
-leaf fn 13 "vs.reader-host/sym"
-leaf fn 14 "vs.analyzer/make-list"
-leaf fn 15 "-"
-leaf fn 16 "."
-leaf fn 17 "str"
-leaf fn 18 "vs.analyzer/reader-symbol"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.analyzer/reader-accum-push"
+leaf fn 6 "identity"
+leaf fn 7 "vs.analyzer-scope/sc-lookup"
+leaf fn 8 "vs.analyzer-scope/bind-scope"
+leaf fn 9 "local"
+leaf fn 10 "vs.core/num-equals"
+leaf fn 11 "vs.analyzer-scope/nsc-name"
+leaf fn 12 "vs."
+leaf fn 13 "vs.analyzer/cljs-lowering?"
+leaf fn 14 "vs.analyzer-scope/class-name-for"
+leaf fn 15 "vs.reader-host/sym"
+leaf fn 16 "vs.analyzer/make-list"
+leaf fn 17 "-"
+leaf fn 18 "."
+leaf fn 19 "str"
+leaf fn 20 "vs.analyzer/reader-symbol"
+leaf meta 0 "vs.analyzer/java-dot-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01java-dot-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/form-slice
 inline vs.analyzer/java-class-symbol
 inline vs.analyzer/scope-local
-type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] t1 t2] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/java-dot-form" ["form" "scope" "ns"] [1 :let "t" [2 :any "no-axiom form-nth"] [3 :let "m0" [4 :any "no-axiom form-nth"] [5 :let "lst" [6 :any "no-axiom form-list?"] [7 :let "m" [8 :if [9 :var "lst"] [10 :any "no-axiom form-nth"] [11 :var "m0"]] [12 :let "mn" [13 :any "no-axiom reader-symbol-name"] [14 :let "args" [15 :if [16 :var "lst"] [17 :call "vs.analyzer/form-slice" [18 :var "m0"] [19 :const 1]] [20 :call "vs.analyzer/form-slice" [21 :var "form"] [22 :const 3]]] [23 :let "cls" [24 :if [25 :let "and__0" [26 :any "no-axiom reader-symbol?"] [27 :if [28 :var "and__0"] [29 :let "and__1" [30 :any "no-axiom nil?"] [31 :if [32 :var "and__1"] [33 :any "no-axiom nil?"] [34 :var "and__1"]]] [35 :var "and__0"]]] [36 :call "vs.analyzer/java-class-symbol" [37 :var "ns"] [38 :any "no-axiom reader-symbol-name"]] [39 :const nil]] [40 :if [41 :any "no-axiom not"] [42 :call "vs.analyzer/make-list" [43 :call "vs.analyzer/__vs-jsConcat" [44 :call "vs.analyzer/accumulator-1" [45 :call "vs.reader-host/sym" [46 :var "mn"] [47 :var "cls"]]] [48 :var "args"]]] [49 :if [50 :any "no-axiom string-starts-with?"] [51 :call "vs.analyzer/make-list" [52 :call "vs.analyzer/accumulator-2" [53 :call "vs.analyzer/reader-symbol" [54 :any "str of other than a text and a raw number"]] [55 :var "t"]]] [56 :call "vs.analyzer/make-list" [57 :call "vs.analyzer/__vs-jsConcat" [58 :call "vs.analyzer/accumulator-2" [59 :call "vs.analyzer/reader-symbol" [60 :any "str of other than a text and a raw number"]] [61 :var "t"]] [62 :var "args"]]]]]]]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

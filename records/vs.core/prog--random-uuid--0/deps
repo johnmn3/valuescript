@@ -1,9 +1,15 @@
-+
+clojure.core/merge
+list
+vs.core/num-add
 vs.core/prog--bit-and--2
 vs.core/prog--bit-or--2
+vs.core/prog-h-def-meta!
 vs.core/prog-h-hex8
 vs.core/prog-h-rand-next
 vs.core/prog-h-uuid-of
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
 vs.core/rt-scat
 vs.core/rt-ssub
+vs.core/rt-var-of-fn
 vs.macros/defn-core

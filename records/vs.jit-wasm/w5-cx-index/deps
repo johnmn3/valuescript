@@ -1,5 +1,11 @@
--
-<=
+clojure.core/merge
+list
+vs.core/num-le
+vs.core/num-sub
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.jit-wasm/w5-cxmark
 vs.jit-wasm/w5-env-get
 vs.macros/defn-core

@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-var-intern2
 source src/vs/core.vs
-span sha256:b1646c8a5c4e2ad8618ab35cdd56a2fb080390be27472192d5de8ccee407f314 130
+span sha256:b3ce56218e53c56af082c36d68d3c076ef7cf7d5af232aa3beee9bc199064413 146
 module fn fn.wasm sha256:bc3952a03ec4074925e060e60f5938519498cd503557b69336f73421c6336eac 927 kind=1
+module meta meta.wasm sha256:a579b0c8ca7de6f0865b4eb33cb508b24cfb62f56b0d3babe7d281762b6e2add 680 kind=0
 leaf fn 0 "vs.core/rt-ns?"
 leaf fn 1 "vs.core/rt-sym?"
 leaf fn 2 "vs.core/prog--namespace--1"
@@ -14,10 +15,22 @@ leaf fn 7 "vs.core/prog-h-cast-error"
 leaf fn 8 "vs.core/prog-h-ns-create!"
 leaf fn 9 "vs.core/rt-nil"
 leaf fn 10 "vs.core/prog-h-var-intern"
+leaf meta 0 "vs.core/prog-h-var-intern2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-var-intern2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01sym"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ns-sym
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-var-named"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-var-intern2" ["x" "sym"] [1 :any "no-axiom vs.core/prog-h-var-intern"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

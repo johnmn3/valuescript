@@ -2,7 +2,8 @@ vs-record 1
 name vs.reader/vs-read-symbolic
 source src/vs/reader.vs
 span sha256:61518b2197072d33c9e169fe6f1228a720293d398955f831d8c68d37caea0a57 308
-module fn fn.wasm sha256:b311b48569ae26421cfd5c207ac28c21f596ba6e0027b691862b30cb21f68502 2079 kind=1
+module fn fn.wasm sha256:e3529102bd1b7f29588648ce75bdf9a10808808483e79eb82f200865d83b9294 2153 kind=1
+module meta meta.wasm sha256:5d2b1a2b0d936a1e2386fe1506d17f02418ff47faa27d5d1f71194185b840030 671 kind=0
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 "vs.reader/cursor-pos"
 leaf fn 2 "vs.reader/rc-mode"
@@ -10,12 +11,12 @@ leaf fn 3 "lookup-value"
 leaf fn 4 "deref"
 leaf fn 5 "vs.reader/cursor-peek-byte"
 leaf fn 6 "vs.reader/vs-token-end?"
-leaf fn 7 "values-equal"
-leaf fn 8 "Unexpected character: '"
-leaf fn 9 "vs.reader/cursor-peek"
-leaf fn 10 "'"
-leaf fn 11 "str"
-leaf fn 12 "vs.reader/reader-error!"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "vs.reader/reader-error!"
+leaf fn 9 "Unexpected character: '"
+leaf fn 10 "vs.reader/cursor-peek"
+leaf fn 11 "'"
+leaf fn 12 "str"
 leaf fn 13 "vs.reader/cursor-slice"
 leaf fn 14 "Inf"
 leaf fn 15 "vs.reader/float-infinity"
@@ -24,10 +25,21 @@ leaf fn 17 "vs.reader/float-neg-infinity"
 leaf fn 18 "NaN"
 leaf fn 19 "vs.reader/float-nan"
 leaf fn 20 "Unknown symbolic value: ##"
+leaf meta 0 "vs.reader/vs-read-symbolic"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-read-symbolic"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01reader"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.reader/vs-read-token
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader/float-infinity"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/vs-read-symbolic" ["reader"] [1 :let "_" [2 :call "vs.reader/cursor-advance-byte" [3 :var "reader"]] [4 :let "token" [5 :call "vs.reader/vs-read-token" [6 :var "reader"]] [7 :if [8 :any "no-axiom ="] [9 :call "vs.reader/float-infinity"] [10 :if [11 :any "no-axiom ="] [12 :call "vs.reader/float-neg-infinity"] [13 :if [14 :any "no-axiom ="] [15 :call "vs.reader/float-nan"] [16 :call "vs.reader/reader-error!" [17 :var "reader"] [18 :any "str of other than a text and a raw number"]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

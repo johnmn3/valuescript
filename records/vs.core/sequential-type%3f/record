@@ -2,11 +2,27 @@ vs-record 1
 name vs.core/sequential-type?
 source src/vs/core.vs
 span sha256:74e8316a557f2b1f935fee98b1ab3620b03c3b0d05a3681e6306a68258337a58 126
-module fn fn.wasm sha256:930ad9b01b3e0da5f2bbd893649c67ddea2086f2ee6d2b50e6d9aaa00662acb4 459 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:403152a748267e6d23ee02b8c19d27253b991474b32861e06df03291dfd418d4 1211 kind=1
+module meta meta.wasm sha256:9fa643397a810ba49e876bb6e401a572f135837e69a3bdefb6db8b7b47387e55 775 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-equals"
+leaf meta 0 "vs.core/sequential-type?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sequential-type?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "true iff `tb` is a sequential type-byte (0x12 vec / 0x13 list)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01tb"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/sequential-type?" ["tb"] [1 :if [2 :any "no-axiom ="] [3 :const :true] [4 :any "no-axiom ="]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

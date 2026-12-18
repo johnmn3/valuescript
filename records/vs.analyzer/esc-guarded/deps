@@ -1,6 +1,6 @@
-<
-count
+clojure.core/merge
 deref
+list
 str
 vs.analyzer/esc-fallback
 vs.analyzer/esc-guard
@@ -8,4 +8,10 @@ vs.analyzer/esc-guard-heads
 vs.analyzer/esc-guard-ixs
 vs.analyzer/esc-trace!
 vs.analyzer/esc-trace?
+vs.core/char-count
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

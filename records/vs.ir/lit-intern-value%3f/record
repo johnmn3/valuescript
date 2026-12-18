@@ -2,12 +2,27 @@ vs-record 1
 name vs.ir/lit-intern-value?
 source src/vs/ir.vs
 span sha256:42384105c89ccaf9f2553a7905b5cd499e9c726d2b1c9eba3f33d9462cc048fe 163
-module fn fn.wasm sha256:450c5e8c984f5997a29e6a887c8a652ab5aeac82a9e49f539a138154bcf0facb 1052 kind=1
+module fn fn.wasm sha256:d0027329459e97e07c820e72b1bc2b5f6a1937b140e1ffef18473674a73fac37 2737 kind=1
+module meta meta.wasm sha256:4f7ab6e16cc89a5dcbe5019879d2d2894b06b8db0cae0658adf2f878913f7c5c 696 kind=0
 leaf fn 0 "value"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf meta 0 "vs.ir/lit-intern-value?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.ir"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lit-intern-value?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01is-lit"
+leaf meta 10 "\x01fname"
+leaf meta 11 "\x01kind"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] t1 t2] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.ir/lit-intern-value?" ["is-lit" "fname" "kind"] [1 :let "and__0" [2 :var "is-lit"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom ="] [7 :if [8 :var "and__1"] [9 :let "or__0" [10 :any "no-axiom ="] [11 :if [12 :var "or__0"] [13 :var "or__0"] [14 :let "or__1" [15 :any "no-axiom ="] [16 :if [17 :var "or__1"] [18 :var "or__1"] [19 :let "or__2" [20 :any "no-axiom ="] [21 :if [22 :var "or__2"] [23 :var "or__2"] [24 :let "or__3" [25 :any "no-axiom ="] [26 :if [27 :var "or__3"] [28 :var "or__3"] [29 :let "or__4" [30 :any "no-axiom ="] [31 :if [32 :var "or__4"] [33 :var "or__4"] [34 :any "no-axiom ="]]]]]]]]]]] [35 :var "and__1"]]] [36 :var "and__0"]]]]
-cost none :any 6
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

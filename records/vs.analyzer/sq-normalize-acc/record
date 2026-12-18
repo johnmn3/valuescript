@@ -1,16 +1,31 @@
 vs-record 1
 name vs.analyzer/sq-normalize-acc
 source src/vs/analyzer.vs
-span sha256:579d31435ae6ed3e854cb71e9cdc4afb03a9835169cf468119161f14990590ce 181
-module fn fn.wasm sha256:f9d7a014d584ecf7b0426b1584665da31bdb5bd880e7ca17858a92d900277767 753 kind=1
+span sha256:fff2087c7b0df850dcedc1776a63c573590f8dee2a546555a398a0d34f382748 205
+module fn fn.wasm sha256:07f4463501395147499d6d3cd4bc5bf9ddf49642d93dbd41bc4b3f0ee08daa06 1007 kind=1
+module meta meta.wasm sha256:d5dfc187bca3ef60ee2d844d0f534ccd0015a9ac02da511906cc911eca6f2ca8 683 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/sq-normalize"
-leaf fn 4 "vs.analyzer/reader-accum-push"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/sq-normalize"
+leaf fn 6 "vs.analyzer/reader-accum-push"
+leaf meta 0 "vs.analyzer/sq-normalize-acc"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sq-normalize-acc"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0] [:any [:no-summary "vs.analyzer/reader-accum-new"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/sq-normalize-acc" ["x" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 0]] ["a" [5 :call "vs.analyzer/reader-accum-new"]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :any "no-axiom +"] [10 :call "vs.analyzer/reader-accum-push" [11 :var "a"] [12 :call "vs.analyzer/sq-normalize" [13 :any "no-axiom form-nth"] [14 :var "ns"]]]] [15 :var "a"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,0 +1,35 @@
+vs-record 1
+name vs.jit.wasm-builder/meta-export-bytes
+source src/vs/jit/wasm_builder.vs
+span sha256:ecd2d918fa0c1e8c401877998b5d0b38128f49c9472da307e1c6b09b1f8bfb04 218
+module fn fn.wasm sha256:2a328c000e30edd224d1ea34b389ea6e66183d04fb891a002e5ea75d9a5ec74a 1384 kind=1
+module meta meta.wasm sha256:c325fce4bf1756d7ae7b961d32ae2fb6cd590b340573562b4b56fc31734086d1 689 kind=0
+leaf fn 0 "vs.jit.wasm-builder/meta-pending"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "nth"
+leaf fn 4 "identical?"
+leaf fn 5 "vs.jit.wasm-builder/meta-funcidx"
+leaf fn 6 "vs.core/num-gt"
+leaf fn 7 "assoc"
+leaf fn 8 "reset!"
+leaf fn 9 "vs.core/rt-drop-own"
+leaf meta 0 "vs.jit.wasm-builder/meta-export-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-builder"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01meta-export-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+inline vs.jit.wasm-builder/meta-armed
+inline vs.jit.wasm-builder/meta-set!
+type 1 [:all [t0] [] [:fn [[t0] [:or :nil [:tuple :long :long :long :long :long :long :long [:any [:no-instance :Seqable "[:tuple :long :long]"]]]]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

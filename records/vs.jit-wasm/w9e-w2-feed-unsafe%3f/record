@@ -2,31 +2,45 @@ vs-record 1
 name vs.jit-wasm/w9e-w2-feed-unsafe?
 source src/vs/jit_wasm.vs
 span sha256:942bc7efadd37f14c47b7784ccb3573daa11e88854038c1993148374bb3fcf2a 855
-module fn fn.wasm sha256:16feb91019ab81aba09b7d3f74f3936807e9e6f51e5c7c92d9ec34338e3a78f2 6159 kind=1
+module fn fn.wasm sha256:6279eddef3bed476f5f5263b1f7857fe0d41e7310a54a6c07da46933787a5b17 13222 kind=1
+module meta meta.wasm sha256:2e01380c00a061c03f7aa8130793e52a8c0eb54ecdcc89f802330553bcd6957d 678 kind=0
 leaf fn 0 "vs.jit-wasm/w9e-w2-op-tail"
 leaf fn 1 "vs.jit-wasm/-ir-node-block?"
 leaf fn 2 "args"
 leaf fn 3 "vs.jit-wasm/-ir-slab-get"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.jit-wasm/-ir-slab-unbox-form"
-leaf fn 6 "inc"
-leaf fn 7 "dec"
-leaf fn 8 "vs.jit-wasm/ir-node-shape-index"
-leaf fn 9 "greater-or-equal"
-leaf fn 10 "+"
-leaf fn 11 "-"
-leaf fn 12 "kind"
-leaf fn 13 "vs.jit-wasm/ir-get"
-leaf fn 14 "*"
-leaf fn 15 "/"
-leaf fn 16 "vs.core/rt-drop-own"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.jit-wasm/-ir-slab-unbox-form"
+leaf fn 7 "inc"
+leaf fn 8 "dec"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 11 "vs.core/num-ge"
+leaf fn 12 "+"
+leaf fn 13 "-"
+leaf fn 14 "kind"
+leaf fn 15 "vs.jit-wasm/ir-get"
+leaf fn 16 "*"
+leaf fn 17 "/"
+leaf meta 0 "vs.jit-wasm/w9e-w2-feed-unsafe?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w9e-w2-feed-unsafe?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01arg"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-count
+inline vs.jit-wasm/ir-nth
 inline vs.jit-wasm/w9e-w2-args-of
 inline vs.jit-wasm/w9e-w2-int-lit?
 inline vs.jit-wasm/w9e-w2-local?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w9e-w2-feed-unsafe?" ["arg"] [1 :let "op" [2 :call "vs.jit-wasm/w9e-w2-op-tail" [3 :var "arg"]] [4 :let "lu__retf173308801_0" [5 :if [6 :any "no-axiom nil?"] [7 :const :false] [8 :let "a" [9 :call "vs.jit-wasm/w9e-w2-args-of" [10 :var "arg"]] [11 :let "ac" [12 :if [13 :any "no-axiom nil?"] [14 :const -1] [15 :call "vs.jit-wasm/ir-count" [16 :var "a"]]] [17 :if [18 :let "or__0" [19 :any "no-axiom ="] [20 :if [21 :var "or__0"] [22 :var "or__0"] [23 :any "no-axiom ="]]] [24 :any "no-axiom not"] [25 :if [26 :let "or__0'1" [27 :any "no-axiom ="] [28 :if [29 :var "or__0'1"] [30 :var "or__0'1"] [31 :any "no-axiom ="]]] [32 :if [33 :any "no-axiom not"] [34 :const :true] [35 :let "a0" [36 :call "vs.jit-wasm/ir-nth" [37 :var "a"] [38 :const 0]] [39 :let "a1" [40 :call "vs.jit-wasm/ir-nth" [41 :var "a"] [42 :const 1]] [43 :any "no-axiom not"]]]] [44 :if [45 :let "or__0'2" [46 :any "no-axiom ="] [47 :if [48 :var "or__0'2"] [49 :var "or__0'2"] [50 :any "no-axiom ="]]] [51 :const :true] [52 :const :false]]]]]]] [53 :let "_" [54 :any "no-axiom vs.core/rt-drop-own"] [55 :var "lu__retf173308801_0"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

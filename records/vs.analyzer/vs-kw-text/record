@@ -3,11 +3,23 @@ name vs.analyzer/vs-kw-text
 source src/vs/analyzer.vs
 span sha256:7cb94728650319d63b4a2fab44e92189e0a554e558349e0113fea6d4a7c88f54 126
 module fn fn.wasm sha256:543b9f297f9bcfe44929c15940a0be7f2bfca0c5a55c81200794d5ac2306868f 695 kind=1
+module meta meta.wasm sha256:a41dca3d90fbb4a9c711226b3eebcd9e6acb2955beb7c84a68e4bc53278d4ca8 658 kind=0
 leaf fn 0 "name"
 leaf fn 1 "vs.analyzer/vs-form-to-string"
+leaf meta 0 "vs.analyzer/vs-kw-text"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-kw-text"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:or :nil :string]] [:any [:interop "name"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-kw-text" ["x"] [1 :if [2 :any "no-axiom reader-keyword?"] [3 :any "op interop-prop"] [4 :if [5 :any "no-axiom reader-symbol?"] [6 :any "no-axiom reader-symbol-name"] [7 :call "vs.analyzer/vs-form-to-string" [8 :var "x"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

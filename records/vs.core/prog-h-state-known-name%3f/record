@@ -2,24 +2,37 @@ vs-record 1
 name vs.core/prog-h-state-known-name?
 source src/vs/core.vs
 span sha256:6d1d78f785bdf14d5561c99d1703d10ef21064bc59e6965dfc1ef16871535e77 343
-module fn fn.wasm sha256:4f4d1300cb010df513ddbbe02513775ab51d6c7f91c654759befe25226203240 1636 kind=1
+module fn fn.wasm sha256:ac67f53b8c2a7e11e5d2ce50a6167740b06fc2e9d6b27464a7077c1fd8a8c994 6364 kind=1
+module meta meta.wasm sha256:b08fbe6739a455f6e7b43d03e29b5a0fa243f0164a1ca0495a3aa27a2fb044ed 679 kind=0
 leaf fn 0 "assoc"
-leaf fn 1 "values-equal"
-leaf fn 2 "dissoc"
-leaf fn 3 "conj"
-leaf fn 4 "disj"
-leaf fn 5 "pop"
-leaf fn 6 "assoc-in"
-leaf fn 7 "inc"
-leaf fn 8 "dec"
-leaf fn 9 "+"
-leaf fn 10 "-"
-leaf fn 11 "*"
-leaf fn 12 "max"
-leaf fn 13 "min"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "dissoc"
+leaf fn 4 "conj"
+leaf fn 5 "disj"
+leaf fn 6 "pop"
+leaf fn 7 "assoc-in"
+leaf fn 8 "inc"
+leaf fn 9 "dec"
+leaf fn 10 "+"
+leaf fn 11 "-"
+leaf fn 12 "*"
+leaf fn 13 "max"
+leaf fn 14 "min"
+leaf meta 0 "vs.core/prog-h-state-known-name?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-state-known-name?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-state-known-name?" ["nm"] [1 :if [2 :any "no-axiom ="] [3 :const :true] [4 :if [5 :any "no-axiom ="] [6 :const :true] [7 :if [8 :any "no-axiom ="] [9 :const :true] [10 :if [11 :any "no-axiom ="] [12 :const :true] [13 :if [14 :any "no-axiom ="] [15 :const :true] [16 :if [17 :any "no-axiom ="] [18 :const :true] [19 :if [20 :any "no-axiom ="] [21 :const :true] [22 :if [23 :any "no-axiom ="] [24 :const :true] [25 :if [26 :any "no-axiom ="] [27 :const :true] [28 :if [29 :any "no-axiom ="] [30 :const :true] [31 :if [32 :any "no-axiom ="] [33 :const :true] [34 :if [35 :any "no-axiom ="] [36 :const :true] [37 :any "no-axiom ="]]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

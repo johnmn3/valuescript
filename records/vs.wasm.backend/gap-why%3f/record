@@ -2,12 +2,24 @@ vs-record 1
 name vs.wasm.backend/gap-why?
 source src/vs/wasm/backend.vs
 span sha256:c7c6912d20a5a09adb0a4f0736d4ba19113f4096f9c1ad7099468aa514652704 48
-module fn fn.wasm sha256:f1f9896f9d93947760ea5acc4fa12a93a54e4a384e4cbaad8266321733abe16f 392 kind=1
+module fn fn.wasm sha256:8538ada6c424b089b793b3846abe13f239542c96ac52a1b026b1464e3587432c 794 kind=1
+module meta meta.wasm sha256:39104e648a0ccf3eaacf813e4a9bf3606dd418e726b86e519b480518521d6751 646 kind=0
 leaf fn 0 "vs.jit.runtime-abi/uni-frame-env-mode"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf meta 0 "vs.wasm.backend/gap-why?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01gap-why?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/gap-why?" [] [1 :any "no-axiom ="]]
-cost none :any 1
-layout none
+layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

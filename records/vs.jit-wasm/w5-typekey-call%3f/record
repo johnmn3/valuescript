@@ -2,14 +2,26 @@ vs-record 1
 name vs.jit-wasm/w5-typekey-call?
 source src/vs/jit_wasm.vs
 span sha256:8cef698e2f71d5283c97be086945882520d24c0a408550b3a9161f45be68fe8d 182
-module fn fn.wasm sha256:84709b9f03ec457e078961180a58b244dbb3e2a8ea23ca0d230dee59cb858205 666 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:ca8752115375dd047e3c5b82bbefb90826ef0cf8ba7cee6c826b57a1dff26e43 702 kind=1
+module meta meta.wasm sha256:0caa152bf4edf630602c24341055f335f6c5d89196f88a193997fd948f022845 673 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.jit-wasm/-wcnm"
 leaf fn 2 "ir-type-key"
 leaf fn 3 "get-type-name"
+leaf meta 0 "vs.jit-wasm/w5-typekey-call?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-typekey-call?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-typekey-call?" ["node"] [1 :let "and__0" [2 :any "no-axiom ="] [3 :if [4 :var "and__0"] [5 :let "cn" [6 :call "vs.jit-wasm/-wcnm" [7 :var "node"]] [8 :let "or__0" [9 :any "no-axiom ="] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :any "no-axiom ="]]]] [14 :var "and__0"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

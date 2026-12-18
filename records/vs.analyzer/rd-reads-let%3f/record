@@ -2,16 +2,32 @@ vs-record 1
 name vs.analyzer/rd-reads-let?
 source src/vs/analyzer.vs
 span sha256:31f85c279ad950897a10ec6c08f156358dd787ce266b36773b3f7a557f7d481d 511
-module fn fn.wasm sha256:4085cda557747237d2665cedae8b5e9cd5d9a41d7f6eaf7fec434db776aa4274 2071 kind=1
+module fn fn.wasm sha256:57fd21c0565b73c87117d7bf3cc2cf562687e11c1f38949951c785d39404ad9f 6627 kind=1
+module meta meta.wasm sha256:960525feb7cfd6ac48a9126796846dee7eedf4e95f5ba6254ff80e4095aeb5f6 690 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "vs.analyzer/rd-reads?"
-leaf fn 3 "vs.analyzer/rd-binds"
-leaf fn 4 "values-equal"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.analyzer/rd-reads?"
+leaf fn 5 "vs.analyzer/rd-binds"
+leaf fn 6 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/rd-reads-let?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rd-reads-let?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01nm"
+leaf meta 11 "\x01sh"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/rd-reads-kids?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0 :boolean] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/rd-reads-let?" ["x" "nm" "sh"] [1 :if [2 :if [3 :any "no-axiom <"] [4 :any "no-axiom form-vector?"] [5 :const :false]] [6 :let "bv" [7 :any "no-axiom form-nth"] [8 :let "nb" [9 :any "no-axiom form-count"] [10 :loop [["j" [11 :const 0]] ["s" [12 :var "sh"]]] [13 :if [14 :any "no-axiom <"] [15 :if [16 :call "vs.analyzer/rd-reads?" [17 :any "no-axiom form-nth"] [18 :var "nm"] [19 :var "s"]] [20 :const :true] [21 :let "b" [22 :call "vs.analyzer/rd-binds" [23 :any "no-axiom form-nth"] [24 :var "nm"]] [25 :if [26 :any "no-axiom ="] [27 :const :true] [28 :recur [29 :any "no-axiom +"] [30 :if [31 :any "no-axiom ="] [32 :const :true] [33 :var "s"]]]]]] [34 :if [35 :any "no-axiom <"] [36 :const :true] [37 :call "vs.analyzer/rd-reads-kids?" [38 :var "x"] [39 :var "nm"] [40 :var "s"] [41 :const 2]]]]]]] [42 :call "vs.analyzer/rd-reads-kids?" [43 :var "x"] [44 :var "nm"] [45 :var "sh"] [46 :const 0]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

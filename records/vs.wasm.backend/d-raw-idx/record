@@ -2,33 +2,50 @@ vs-record 1
 name vs.wasm.backend/d-raw-idx
 source src/vs/wasm/backend.vs
 span sha256:1bc99a9aaf2e92ae7cb1bf7ef63769efcf1ce4c3de09b2f8e09457609c4beee3 452
-module fn fn.wasm sha256:40a3ec3406d73cdd57af8d95cec9d8f5d0c9ff2169967a056df054b4d05ca670 2169 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "greater-or-equal"
-leaf fn 2 "less-than"
-leaf fn 3 "\x01wasm\x00bit-xor"
-leaf fn 4 "vs.compiler-utils/dsl-list3"
-leaf fn 5 "l"
-leaf fn 6 "str"
-leaf fn 7 "vs.reader-host/sym"
-leaf fn 8 "\x01wasm\x00i32-trunc-sat-f64-s"
-leaf fn 9 "vs.compiler-utils/dsl-list2"
-leaf fn 10 "\x01wasm\x00if"
-leaf fn 11 "\x02:-"
-leaf fn 12 "\x02:i32"
-leaf fn 13 "\x01wasm\x00<u"
-leaf fn 14 "\x01wasm\x00i32-load"
-leaf fn 15 "\x02:offset"
-leaf fn 16 "vs.compiler-utils/dsl-list4"
-leaf fn 17 "vs.compiler-utils/dsl-list6"
-leaf fn 18 "\x01wasm\x00i32-wrap-i64"
-leaf fn 19 "vs.wasm.backend/d-emit-rung"
-inline vs.wasm.backend/d-aidx
+module fn fn.wasm sha256:b2732d192cf78700dd92d04f265b1dc1a275d10adba1a28677483ba429da9e95 4300 kind=1
+module meta meta.wasm sha256:5f0e3c80bbe135e5007b5c753bbcd41ce5f543cf5c692c5793580532831b742b 863 kind=0
+leaf fn 0 "value"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.core/num-ge"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.core/num-bnot"
+leaf fn 6 "\x01wasm\x00bit-xor"
+leaf fn 7 "vs.core/rt-flist3"
+leaf fn 8 "l"
+leaf fn 9 "str"
+leaf fn 10 "vs.reader-host/sym"
+leaf fn 11 "\x01wasm\x00i32-trunc-sat-f64-s"
+leaf fn 12 "vs.core/rt-flist2"
+leaf fn 13 "vs.wasm.backend/d-aidx"
+leaf fn 14 "\x01wasm\x00i32-wrap-i64"
+leaf fn 15 "vs.wasm.backend/d-emit-rung"
+leaf fn 16 "vs.core/num-equals"
+leaf meta 0 "vs.wasm.backend/d-raw-idx"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-raw-idx"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-raw-idx: the index (kind ik, in local li \xe2\x80\x94 its index \xe2\x80\x94 or the node) as an i32 form"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01ix"
+leaf meta 13 "\x01env"
+leaf meta 14 "\x01ik"
+leaf meta 15 "\x01li"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "list"
+leaf meta 18 "zipmap"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list2
+inline vs.jit-wasm/ir-lit-int
 inline vs.wasm.backend/int-form
 inline vs.wasm.backend/lsym
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :long :long] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-raw-idx" ["cx" "ix" "env" "ik" "li"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.wasm.backend/int-form" [4 :call "vs.jit-wasm/ir-lit-int" [5 :var "ix"]]] [6 :if [7 :any "no-axiom ="] [8 :call "vs.wasm.backend/lsym" [9 :var "li"]] [10 :if [11 :any "no-axiom ="] [12 :call "vs.compiler-utils/dsl-list2" [13 :any "op quote"] [14 :call "vs.wasm.backend/lsym" [15 :var "li"]]] [16 :if [17 :any "no-axiom ="] [18 :call "vs.wasm.backend/d-aidx" [19 :call "vs.wasm.backend/lsym" [20 :var "li"]]] [21 :if [22 :any "no-axiom ="] [23 :call "vs.compiler-utils/dsl-list2" [24 :any "op quote"] [25 :call "vs.wasm.backend/lsym" [26 :var "li"]]] [27 :call "vs.compiler-utils/dsl-list2" [28 :any "op quote"] [29 :call "vs.wasm.backend/d-emit-rung" [30 :var "cx"] [31 :var "ix"] [32 :var "env"] [33 :const 242]]]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] :long :long] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,5 +1,11 @@
->
+clojure.core/merge
+list
 str
+vs.core/num-gt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.form-runtime/formCount
 vs.macros/-acc-into
 vs.macros/-acc1
@@ -55,6 +61,7 @@ vs.macros/expand-defonce
 vs.macros/expand-for
 vs.macros/expand-is
 vs.macros/expand-no-fuse
+vs.macros/expand-pipeline-explain
 vs.macros/expand-pmap
 vs.macros/expand-pmap-sync
 vs.macros/expand-time

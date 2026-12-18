@@ -1,14 +1,15 @@
 vs-record 1
 name vs.core/prog-h-agent-restart
 source src/vs/core.vs
-span sha256:3d9c5dbed965a25ce72af7318acb789a28217dfcac61a5b727f6aefc91d926fb 358
-module fn fn.wasm sha256:aa2c6ee18b82a6742706c4bce3d35dd6e271f619e440d0d9e89ee1e5e70074be 1502 kind=1
+span sha256:e97455d917988819360412ccd6affd195f78b316d34a7f450be40bea96260f46 398
+module fn fn.wasm sha256:744b31974aafe611b9233cbf13524e8420e9a1c7977bfb23d103c850bb0b4448 1524 kind=1
+module meta meta.wasm sha256:2f8ee62d47c149783b13d6ea0dd7bb7e094f66c85ef312b5269cecc46a710066 682 kind=0
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"
 leaf fn 2 "vs.core/rt-atom-meta-get"
 leaf fn 3 "vs.core/rt-nil?"
 leaf fn 4 "agent"
-leaf fn 5 "values-equal"
+leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "vs.core/prog-h-cast-error"
 leaf fn 7 "error"
 leaf fn 8 "java.lang.RuntimeException"
@@ -24,11 +25,23 @@ leaf fn 17 "vs.core/rt-atom-write!"
 leaf fn 18 "vs.core/rt-atom-mark!"
 leaf fn 19 "vs.core/rt-nil"
 leaf fn 20 "vs.core/prog-h-atom-meta-assoc!"
+leaf meta 0 "vs.core/prog-h-agent-restart"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-agent-restart"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01s"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-agent-cast
 inline vs.core/prog-h-ref-validate
 type 1 [:all [t0] [] [:fn [[[:any :call-any] t0] t0]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-agent-restart" ["a" "s"] [1 :let "a1" [2 :any "no-axiom vs.core/prog-h-agent-cast"] [3 :let "_" [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :any "op throw"] [7 :var "a1"]] [8 :let "_'1" [9 :any "no-axiom vs.core/prog-h-ref-validate"] [10 :let "_'2" [11 :any "no-axiom vs.core/rt-atom-write!"] [12 :let "_'3" [13 :any "no-axiom vs.core/rt-atom-mark!"] [14 :let "_'4" [15 :any "no-axiom vs.core/prog-h-atom-meta-assoc!"] [16 :var "s"]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

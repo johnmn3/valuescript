@@ -2,32 +2,45 @@ vs-record 1
 name vs.reader/vs-read-dispatch
 source src/vs/reader.vs
 span sha256:10c923b0bd11cba440330eefed41bafdc13559684e8b38460cf9cf298c0fac0f 2115
-module fn fn.wasm sha256:14a529342fdb22a2b42ed3090c0640fbbe80a7f6b007f0e3b3ad8673721a1c2c 2651 kind=1
+module fn fn.wasm sha256:ff66e388a592166f351f36b78db2a0688db529021390290120e532f729a1ae65 2745 kind=1
+module meta meta.wasm sha256:537caf99c9e8ad8f59f43381af4eeeebf2e2fa377a18a3c1a13d6a2bc45084d0 671 kind=0
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 "vs.reader/cursor-at-end?"
 leaf fn 2 "vs.reader/eof-error-after-hash!"
-leaf fn 3 "vs.reader/cursor-peek-byte"
-leaf fn 4 "values-equal"
-leaf fn 5 "}"
-leaf fn 6 "vs.reader/vs-read-until"
-leaf fn 7 "vs.reader/__vs-makeSet"
-leaf fn 8 "vs.reader/vs-read-anon-fn"
-leaf fn 9 "vs.reader/vs-read-form"
-leaf fn 10 "vs.reader/__vs-varQuote"
-leaf fn 11 "vs.reader/vs-read-discard"
-leaf fn 12 "vs.reader/vs-read-reader-conditional"
-leaf fn 13 "vs.reader/vs-read-regex"
-leaf fn 14 "vs.reader/vs-read-symbolic"
-leaf fn 15 "vs.reader/vs-read-meta"
-leaf fn 16 "vs.reader/vs-read-shebang"
-leaf fn 17 "vs.reader/vs-read-ns-map"
-leaf fn 18 "#= is not supported (no read-time eval)"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.reader/cursor-peek-byte"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "}"
+leaf fn 7 "vs.reader/vs-read-until"
+leaf fn 8 "vs.reader/__vs-makeSet"
+leaf fn 9 "vs.reader/vs-read-anon-fn"
+leaf fn 10 "vs.reader/vs-read-form"
+leaf fn 11 "vs.reader/__vs-varQuote"
+leaf fn 12 "vs.reader/vs-read-discard"
+leaf fn 13 "vs.reader/vs-read-reader-conditional"
+leaf fn 14 "vs.reader/vs-read-regex"
+leaf fn 15 "vs.reader/vs-read-symbolic"
+leaf fn 16 "vs.reader/vs-read-meta"
+leaf fn 17 "vs.reader/vs-read-shebang"
+leaf fn 18 "vs.reader/vs-read-ns-map"
 leaf fn 19 "vs.reader/reader-error!"
-leaf fn 20 "Unreadable form"
-leaf fn 21 "vs.reader/vs-read-tagged"
+leaf fn 20 "#= is not supported (no read-time eval)"
+leaf fn 21 "Unreadable form"
+leaf fn 22 "vs.reader/vs-read-tagged"
+leaf meta 0 "vs.reader/vs-read-dispatch"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-read-dispatch"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01reader"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader/eof-error-after-hash!"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/vs-read-dispatch" ["reader"] [1 :let "_" [2 :call "vs.reader/cursor-advance-byte" [3 :var "reader"]] [4 :if [5 :call "vs.reader/cursor-at-end?" [6 :var "reader"]] [7 :call "vs.reader/eof-error-after-hash!" [8 :var "reader"]] [9 :let "b" [10 :call "vs.reader/cursor-peek-byte" [11 :var "reader"]] [12 :if [13 :any "no-axiom ="] [14 :let "_'1" [15 :call "vs.reader/cursor-advance-byte" [16 :var "reader"]] [17 :call "vs.reader/__vs-makeSet" [18 :call "vs.reader/vs-read-until" [19 :var "reader"] [20 :const :other]]]] [21 :if [22 :any "no-axiom ="] [23 :call "vs.reader/vs-read-anon-fn" [24 :var "reader"]] [25 :if [26 :any "no-axiom ="] [27 :let "_'2" [28 :call "vs.reader/cursor-advance-byte" [29 :var "reader"]] [30 :call "vs.reader/__vs-varQuote" [31 :call "vs.reader/vs-read-form" [32 :var "reader"]]]] [33 :if [34 :any "no-axiom ="] [35 :call "vs.reader/vs-read-discard" [36 :var "reader"]] [37 :if [38 :any "no-axiom ="] [39 :call "vs.reader/vs-read-reader-conditional" [40 :var "reader"]] [41 :if [42 :any "no-axiom ="] [43 :call "vs.reader/vs-read-regex" [44 :var "reader"]] [45 :if [46 :any "no-axiom ="] [47 :call "vs.reader/vs-read-symbolic" [48 :var "reader"]] [49 :if [50 :any "no-axiom ="] [51 :call "vs.reader/vs-read-meta" [52 :var "reader"]] [53 :if [54 :any "no-axiom ="] [55 :call "vs.reader/vs-read-shebang" [56 :var "reader"]] [57 :if [58 :any "no-axiom ="] [59 :call "vs.reader/vs-read-ns-map" [60 :var "reader"]] [61 :if [62 :any "no-axiom ="] [63 :call "vs.reader/reader-error!" [64 :var "reader"] [65 :const :other]] [66 :if [67 :any "no-axiom ="] [68 :call "vs.reader/reader-error!" [69 :var "reader"] [70 :const :other]] [71 :call "vs.reader/vs-read-tagged" [72 :var "reader"]]]]]]]]]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,17 +2,31 @@ vs-record 1
 name vs.analyzer/eo-cell-unt!
 source src/vs/analyzer.vs
 span sha256:5cd3c0c3a2e1164d4196a749f71e5fd15fa2f36a68896074d928346afd66f8e6 64
-module fn fn.wasm sha256:18f5a7b2c5e7d3611032a6b9444e2f87f5f0ab811becc93efb24ee58bd5059f6 623 kind=1
+module fn fn.wasm sha256:9c6a47cf0f916b13824505317c29f4c2dbf63b71353009f58f8d9fac37df03b2 1521 kind=1
+module meta meta.wasm sha256:5a083773edb0bfa3b606ea3c5c7a90f9c778355e6aa05affd2dc61593557ea41 665 kind=0
 leaf fn 0 "r"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.analyzer/eo-lab"
-leaf fn 3 "lookup-value"
-leaf fn 4 "deref"
-leaf fn 5 "reset!"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.analyzer/eo-lab"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "vs.core/num-bnot"
+leaf fn 7 "reset!"
+leaf meta 0 "vs.analyzer/eo-cell-unt!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-cell-unt!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01kind"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-label!
 type 1 [:all [t0] [] [:fn [[t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-cell-unt!" ["kind"] [1 :call "vs.analyzer/eo-label!" [2 :if [3 :any "no-axiom ="] [4 :const 130] [5 :const 260]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

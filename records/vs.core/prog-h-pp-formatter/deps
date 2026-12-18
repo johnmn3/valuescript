@@ -1,7 +1,13 @@
+clojure.core/merge
+list
 vs.core/prog--clojure-pprint--cl-format--&
 vs.core/prog--cons
 vs.core/prog--rest
 vs.core/prog--vec--1
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
 vs.core/rt-seqat
+vs.core/rt-var-of-fn
 vs.core/rt-vfn
 vs.macros/defn-core

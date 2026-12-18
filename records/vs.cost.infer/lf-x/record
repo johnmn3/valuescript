@@ -1,0 +1,54 @@
+vs-record 1
+name vs.cost.infer/lf-x
+source src/vs/cost/infer.vs
+span sha256:b75bdb00cc890432867ad9fb769660bde330e0055095e21b7d1a97330722f85a 282
+module fn fn.wasm sha256:499c9a4045e4da357205132082d5d84bcdbcb021d0a15cf4411943d71bd0c056 523 kind=1
+module clo-76d6944dd99e08a3 clo-76d6944dd99e08a3.wasm sha256:285bbd674f74861178697932fb420fd101815636e53c44df56097f61851a2118 776 kind=1 cid=clo-76d6944dd99e08a3 capc=1 argc=2
+module clo-9c19ae9ab10e8941 clo-9c19ae9ab10e8941.wasm sha256:d8edc3caad07db72a7654c03565fa374b61f83c84bc51104784bbf912634235c 448 kind=1 cid=clo-9c19ae9ab10e8941 capc=2 argc=1
+module meta meta.wasm sha256:9cd81ae4c2c96e1c576612c0536aa92a2379fb45b2cc04a6f738c7a2d2b7bd4c 769 kind=0
+leaf fn 0 "clo-76d6944dd99e08a3"
+leaf fn 1 "\x02:const"
+leaf fn 2 "get"
+leaf fn 3 "vs.cost.infer/lf*"
+leaf fn 4 "\x02:coef"
+leaf fn 5 "vs.cost.infer/v-of"
+leaf fn 6 "reduce"
+leaf clo-76d6944dd99e08a3 0 "nth"
+leaf clo-76d6944dd99e08a3 1 "identity"
+leaf clo-76d6944dd99e08a3 2 "vs.core/rt-vec-lit"
+leaf clo-76d6944dd99e08a3 3 "\x02:const"
+leaf clo-76d6944dd99e08a3 4 "get"
+leaf clo-76d6944dd99e08a3 5 "vs.cost.infer/r*"
+leaf clo-76d6944dd99e08a3 6 "clo-9c19ae9ab10e8941"
+leaf clo-76d6944dd99e08a3 7 "\x02:coef"
+leaf clo-76d6944dd99e08a3 8 "vs.cost.infer/v-of"
+leaf clo-76d6944dd99e08a3 9 "vs.cost.infer/v-map"
+leaf clo-76d6944dd99e08a3 10 "vs.cost.infer/v-cat"
+leaf clo-76d6944dd99e08a3 11 "vs.cost.infer/m-of"
+leaf clo-76d6944dd99e08a3 12 "vs.cost.infer/lf"
+leaf clo-76d6944dd99e08a3 13 "vs.cost.infer/lf+"
+leaf clo-9c19ae9ab10e8941 0 "nth"
+leaf clo-9c19ae9ab10e8941 1 "vs.cost.infer/mono"
+leaf clo-9c19ae9ab10e8941 2 "vs.cost.infer/r*"
+leaf meta 0 "vs.cost.infer/lf-x"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lf-x"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "x times y"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "\x01y"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Get t0 [:key :coef] t2] [:Get t0 [:key :const] t3] [:Get t1 [:key :coef] t4] [:Get t1 [:key :const] t5] [:Seqable t2 t9] [:Seqable t3 t8] [:Seqable t4 t7] [:Seqable t5 t6] [:Seqable t7 t10]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+layout none
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

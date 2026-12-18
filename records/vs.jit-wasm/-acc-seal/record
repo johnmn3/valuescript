@@ -2,18 +2,33 @@ vs-record 1
 name vs.jit-wasm/-acc-seal
 source src/vs/jit_wasm.vs
 span sha256:a3368b351072a47213bcb2fe0e786242da7e2a70bad8de98e5e93800e675bddb 365
-module fn fn.wasm sha256:f9155a5d1f145e6d06f8cf147de5a794dfe1ee5e11e5f905f8d44c59e46f6f52 2196 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:08a99d692ab331af81945f52d238f1d7c87c73d13caa0e664e808e3c1c9cca6a 2339 kind=1
+module meta meta.wasm sha256:6fb05018d5983715938e9195d1ed8a63fc09e2141ff98544ce49de84be50c91c 669 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.jit-wasm/-ACC-VEC-TK"
 leaf fn 2 "lookup-value"
 leaf fn 3 "vs.jit-wasm/frame-create"
-leaf fn 4 "identity"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "identity"
+leaf meta 0 "vs.jit-wasm/-acc-seal"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-acc-seal"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01h"
+leaf meta 10 "\x01tk"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-acc-data
 inline vs.jit-wasm/-acc-data-copy
 inline vs.jit-wasm/-acc-len
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/-acc-seal" ["h" "tk"] [1 :let "d" [2 :call "vs.jit-wasm/-acc-data" [3 :var "h"]] [4 :let "n" [5 :call "vs.jit-wasm/-acc-len" [6 :var "h"]] [7 :if [8 :let "and__0" [9 :any "no-axiom ="] [10 :if [11 :var "and__0"] [12 :any "no-axiom ="] [13 :var "and__0"]]] [14 :let "_" [15 :call "vs.jit-wasm/frame-set-slot-int" [16 :var "d"] [17 :const -6] [18 :var "tk"]] [19 :let "_'1" [20 :call "vs.jit-wasm/frame-set-slot-int" [21 :var "d"] [22 :const -1] [23 :const 0]] [24 :var "d"]]] [25 :let "b" [26 :call "vs.jit-wasm/-acc-data-copy" [27 :var "d"] [28 :var "n"] [29 :var "n"]] [30 :let "_'2" [31 :call "vs.jit-wasm/frame-set-slot-int" [32 :var "b"] [33 :const -6] [34 :var "tk"]] [35 :let "_'3" [36 :call "vs.jit-wasm/frame-set-slot-int" [37 :var "b"] [38 :const -1] [39 :const 0]] [40 :var "b"]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

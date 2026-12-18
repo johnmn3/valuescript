@@ -1,0 +1,19 @@
+vs-record 1
+name vs.analyzer/caps-key-methods
+source src/vs/analyzer.vs
+span sha256:ffc67fb0d9613f46d285cd9f251d8d8d5543031101a4150eced5d2e712d5e209 102
+module value value.wasm sha256:fb8933fe7bd0ac22a810390a7f9111e1d8fa44ba741a923b60bb9c6cf83aaffd 479 kind=2
+module meta meta.wasm sha256:e5601958981c0834f9fb6601ec05c40eeb77f2495adac168cf90bea9e3c265cd 418 kind=0
+leaf value 0 "-equiv"
+leaf value 1 "vs.core/rt-vec-lit"
+leaf value 2 "-hash"
+leaf value 3 "equiv"
+leaf value 4 "hasheq"
+leaf value 5 "equals"
+leaf value 6 "hashCode"
+leaf meta 0 "vs.analyzer/caps-key-methods"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:tuple [:tuple :string :long] [:tuple :string :long] [:tuple :string :long] [:tuple :string :long] [:tuple :string :long] [:tuple :string :long]]
+layout none
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

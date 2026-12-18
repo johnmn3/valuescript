@@ -1,6 +1,5 @@
-<
-=
-count
+clojure.core/merge
+list
 nil?
 not
 nth
@@ -9,6 +8,14 @@ vs.analyzer/cost-binds
 vs.analyzer/cost-list
 vs.analyzer/cost-ty
 vs.analyzer/ty-kw-text
+vs.core/byte-count
+vs.core/char-count
+vs.core/num-equals
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.ir/__vs-litKind
 vs.macros/cond-core
 vs.macros/defn-core

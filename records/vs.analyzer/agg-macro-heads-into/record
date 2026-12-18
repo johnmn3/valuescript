@@ -1,16 +1,33 @@
 vs-record 1
 name vs.analyzer/agg-macro-heads-into
 source src/vs/analyzer.vs
-span sha256:9a1f9b3f8547942e71ad5024a3cfd94fa679d221a454f83362d256a211fb5f46 808
-module fn fn.wasm sha256:200a3172a157b1fe3818bc65d1bc90026a2badd97ab07c92e72a80997304bb93 1912 kind=1
+span sha256:8e40c410892760da57574dca6d79ea38d3b6a903a095da82a1876a98a7edf12b 820
+module fn fn.wasm sha256:2cb6e999c38a0d14428dd295dfac51b47d9562079b0c4bd2a85ed00340601e45 4428 kind=1
+module meta meta.wasm sha256:b4d6f3d94e0fb84d1c86f2247605d9e0e755572bf1b147a77647c3f606ddbb16 708 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "vs.analyzer/mx-macro-for-head"
-leaf fn 3 "vs.analyzer/reader-accum-push"
-leaf fn 4 "vs.analyzer/agg-macro-heads-into"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/mx-macro-for-head"
+leaf fn 4 "vs.analyzer/reader-accum-push"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.analyzer/agg-macro-heads-into"
+leaf meta 0 "vs.analyzer/agg-macro-heads-into"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01agg-macro-heads-into"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01ns"
+leaf meta 11 "\x01acc"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:any [:no-summary "vs.analyzer/reader-accum-push"]]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/agg-macro-heads-into" ["form" "ns" "acc"] [1 :if [2 :any "no-axiom form-list?"] [3 :let "n" [4 :any "no-axiom form-count"] [5 :let "h" [6 :if [7 :any "no-axiom >"] [8 :any "no-axiom form-nth"] [9 :const nil]] [10 :let "acc1" [11 :if [12 :if [13 :any "no-axiom reader-symbol?"] [14 :if [15 :any "no-axiom nil?"] [16 :any "no-axiom not"] [17 :const :false]] [18 :const :false]] [19 :call "vs.analyzer/reader-accum-push" [20 :var "acc"] [21 :any "no-axiom reader-symbol-name"]] [22 :var "acc"]] [23 :loop [["i" [24 :const 0]] ["a" [25 :var "acc1"]]] [26 :if [27 :any "no-axiom <"] [28 :recur [29 :any "no-axiom +"] [30 :call "vs.analyzer/agg-macro-heads-into" [31 :any "no-axiom form-nth"] [32 :var "ns"] [33 :var "a"]]] [34 :var "a"]]]]]] [35 :if [36 :any "no-axiom form-vector?"] [37 :let "n'1" [38 :any "no-axiom form-count"] [39 :loop [["i'1" [40 :const 0]] ["a'1" [41 :var "acc"]]] [42 :if [43 :any "no-axiom <"] [44 :recur [45 :any "no-axiom +"] [46 :call "vs.analyzer/agg-macro-heads-into" [47 :any "no-axiom form-nth"] [48 :var "ns"] [49 :var "a'1"]]] [50 :var "a'1"]]]] [51 :var "acc"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,58 +2,90 @@ vs-record 1
 name vs.wasm.backend/d-w6-emit-wide-method-call
 source src/vs/wasm/backend.vs
 span sha256:51f8bbb8ad92c27b2dd55cd1abf9a46575ce78bb5a4f3f03ee8b6e2d137d1589 1537
-module fn fn.wasm sha256:f540e904cbb7e724bc049f806d80cafc6f72ea34d12054edb75c0fa74a7993a8 3197 kind=1
-module clo-8db74c0e04ff004c clo-8db74c0e04ff004c.wasm sha256:9521a92119e8ce84ccc3d6f7c5bfa69afb057d15cb1249a01baf2973da2c8b60 426 kind=1 cid=clo-8db74c0e04ff004c capc=3 argc=1
+module fn fn.wasm sha256:766325db6ba95e59029c658daf30b6a9fc555a0a0670effc6cfde1fe8c010701 15341 kind=1
+module clo-8db74c0e04ff004c clo-8db74c0e04ff004c.wasm sha256:83307d90b428cf1153d03fb909f8af8c5ea8fd742a3f45d24e4c70ac20f82fbd 761 kind=1 cid=clo-8db74c0e04ff004c capc=3 argc=1
+module meta meta.wasm sha256:1ecdc4274bf4fa3e51095a458eebee836794bab611cf31d5ebb6617c82faee33 1143 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/uni-flag"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.jit-wasm/wu-fi-d5"
-leaf fn 4 "vs.jit-wasm/wu-fi-d6"
-leaf fn 5 "less-or-equal"
-leaf fn 6 "vs.jit-wasm/w5-wide-fi-d"
-leaf fn 7 "greater-or-equal"
+leaf fn 2 "vs.jit-wasm/wu-fi-d5"
+leaf fn 3 "vs.jit-wasm/wu-fi-d6"
+leaf fn 4 "vs.jit-wasm/w5-wide-fi-d"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-add"
 leaf fn 8 "vs.jit-wasm/host-call-abi"
 leaf fn 9 "vs.jit-wasm/wext-d-funcidx"
-leaf fn 10 "vs.wasm.backend/gap-mode"
-leaf fn 11 "lookup-value"
-leaf fn 12 "deref"
-leaf fn 13 "vs.jit.runtime-abi/uni-frame-env-mode"
-leaf fn 14 "UNI-GAP"
-leaf fn 15 "w6-emit-wide-method-call: a method call past the frame's call-direct slots (the current frame gaps)"
-leaf fn 16 "println"
-leaf fn 17 "vs.jit-wasm/emit-gap"
-leaf fn 18 "\x02:dsl-gap"
-leaf fn 19 "vs.core/rt-kvmap-own"
-leaf fn 20 "throw-error"
-leaf fn 21 "vs.jit-wasm/ir-interop-target"
-leaf fn 22 "vs.wasm.backend/d-host-operand-c"
-leaf fn 23 "vs.compiler-utils/dsl-list2"
-leaf fn 24 "clo-8db74c0e04ff004c"
-leaf fn 25 "vs.compiler-utils/form-range"
-leaf fn 26 "vs.compiler-utils/form-concat"
-leaf fn 27 "vs.core/-host-method-call-3"
-leaf fn 28 "vs.core/-host-method-call-4"
-leaf fn 29 "vs.core/-host-method-call-5"
-leaf fn 30 "vs.core/-host-method-call-6"
-leaf fn 31 "vs.jit-wasm/wasm-intern-str"
-leaf fn 32 "vs.compiler-utils/form-conj"
-leaf fn 33 "vs.wasm.backend/callee"
-leaf fn 34 "vs.compiler-utils/dsl-list*"
-leaf fn 35 "vs.wasm.backend/host-type"
-leaf fn 36 "vs.compiler-utils/pair"
-leaf fn 37 "vs.core/rt-lng-bits"
-leaf fn 38 "vs.core/num-double"
-leaf clo-8db74c0e04ff004c 0 "vs.jit-wasm/interop-arg"
-leaf clo-8db74c0e04ff004c 1 "vs.wasm.backend/d-host-operand-c"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "vs.wasm.backend/gap-mode"
+leaf fn 12 "lookup-value"
+leaf fn 13 "deref"
+leaf fn 14 "vs.core/num-equals"
+leaf fn 15 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 16 "UNI-GAP"
+leaf fn 17 "w6-emit-wide-method-call: a method call past the frame's call-direct slots (the current frame gaps)"
+leaf fn 18 "println"
+leaf fn 19 "vs.jit-wasm/emit-gap"
+leaf fn 20 "\x02:dsl-gap"
+leaf fn 21 "vs.core/rt-kvmap-own"
+leaf fn 22 "throw-error"
+leaf fn 23 "target"
+leaf fn 24 "vs.jit-wasm/ir-get"
+leaf fn 25 "vs.wasm.backend/d-host-operand-c"
+leaf fn 26 "vs.core/rt-flist2"
+leaf fn 27 "clo-8db74c0e04ff004c"
+leaf fn 28 "vs.kernel-collections/reader_accum_new"
+leaf fn 29 "vs.kernel-collections/reader_accum_push"
+leaf fn 30 "vs.form-runtime/makeList"
+leaf fn 31 "vs.form-runtime/formCount"
+leaf fn 32 "vs.form-runtime/formNth"
+leaf fn 33 "vs.core/-host-method-call-3"
+leaf fn 34 "vs.core/-host-method-call-4"
+leaf fn 35 "vs.core/-host-method-call-5"
+leaf fn 36 "vs.core/-host-method-call-6"
+leaf fn 37 "vs.jit-wasm/wasm-intern-str"
+leaf fn 38 "vs.wasm.backend/callee"
+leaf fn 39 "vs.compiler-utils/dsl-list*"
+leaf fn 40 "vs.wasm.backend/host-type"
+leaf fn 41 "vs.core/num-le"
+leaf fn 42 "vs.core/num-sub"
+leaf fn 43 "vs.core/num-double"
+leaf clo-8db74c0e04ff004c 0 "vs.jit-wasm/-ir-node-block?"
+leaf clo-8db74c0e04ff004c 1 "args"
+leaf clo-8db74c0e04ff004c 2 "vs.jit-wasm/-ir-slab-get"
+leaf clo-8db74c0e04ff004c 3 "vs.wasm.backend/d-host-operand-c"
+leaf meta 0 "vs.wasm.backend/d-w6-emit-wide-method-call"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-w6-emit-wide-method-call"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w6-emit-wide-method-call (sim-fixes-2 F2): a method call of three or more arguments rides the call-direct ABI \xe2\x80\x94\x0a   target \xc2\xb7 the method's name \xc2\xb7 the arguments \xc2\xb7 the callee name vs.core/-host-method-call-<argc>, u.d<argc+2> (u.d5 /\x0a   u.d6, or u.d7 / u.d8 when the frame imported them) -> [form mt]; past the frame's slots it gaps"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01node"
+leaf meta 13 "\x01env"
+leaf meta 14 "\x01noff"
+leaf meta 15 "\x01argc"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "list"
+leaf meta 18 "zipmap"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/form-concat
+inline vs.compiler-utils/form-range
+inline vs.compiler-utils/pair
+inline vs.jit-wasm/interop-arg
+inline vs.jit-wasm/ir-interop-target
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/-w6noff"]] [:any [:no-summary "vs.jit-wasm/interop-argc"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:any [:no-summary "vs.jit-wasm/wasm-intern-str"]] [:any [:no-summary "vs.jit-wasm/frame-count"]]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 typed 0 any,any,any,any,long>any fn$t0
 typed 1 any,any,any,any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-w6-emit-wide-method-call" ["cx" "node" "env" "noff" "argc"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "n" [5 :any "no-axiom +"] [6 :let "fi" [7 :if [8 :call "vs.jit-wasm/uni-flag" [9 :var "mb"]] [10 :if [11 :any "no-axiom ="] [12 :call "vs.jit-wasm/wu-fi-d5"] [13 :if [14 :any "no-axiom ="] [15 :call "vs.jit-wasm/wu-fi-d6"] [16 :if [17 :let "and__0" [18 :any "no-axiom <="] [19 :if [20 :var "and__0"] [21 :any "no-axiom >="] [22 :var "and__0"]]] [23 :any "no-axiom +"] [24 :const -1]]]] [25 :if [26 :call "vs.jit-wasm/host-call-abi" [27 :var "mb"]] [28 :call "vs.jit-wasm/wext-d-funcidx" [29 :var "n"]] [30 :const -1]]] [31 :let "_" [32 :if [33 :any "no-axiom <"] [34 :call "vs.wasm.backend/gap!" [35 :const :other]] [36 :const nil]] [37 :call "vs.compiler-utils/pair" [38 :call "vs.wasm.backend/dcall-form" [39 :var "cx"] [40 :call "vs.compiler-utils/form-concat" [41 :call "vs.compiler-utils/dsl-list2" [42 :call "vs.wasm.backend/d-host-operand" [43 :var "cx"] [44 :call "vs.jit-wasm/ir-interop-target" [45 :var "node"]] [46 :var "env"]] [47 :var "noff"]] [48 :call "vs.compiler-utils/form-range" [49 :var "argc"] [50 :fn []]]] [51 :call "vs.jit-wasm/wasm-intern-str" [52 :if [53 :any "no-axiom ="] [54 :const :other] [55 :if [56 :any "no-axiom ="] [57 :const :other] [58 :if [59 :any "no-axiom ="] [60 :const :other] [61 :const :other]]]]] [62 :var "fi"]] [63 :any "op var"]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

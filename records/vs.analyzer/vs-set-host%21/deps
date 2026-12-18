@@ -1,4 +1,6 @@
+clojure.core/merge
 form-nth
+list
 nil?
 reader-symbol-name
 reader-symbol?
@@ -9,5 +11,9 @@ vs.analyzer/reader-symbol
 vs.analyzer/scope-local
 vs.analyzer/vs-analyze
 vs.analyzer/vs-set-host-place!
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core

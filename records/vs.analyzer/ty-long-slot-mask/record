@@ -2,24 +2,40 @@ vs-record 1
 name vs.analyzer/ty-long-slot-mask
 source src/vs/analyzer.vs
 span sha256:c36a3cb8bbbd4fd73d74596d569a5eb424f1804965b0032281f3ad6306d3e7fb 466
-module fn fn.wasm sha256:cb7a70548f88dd189144c539ce3d714d8d6d96399c1a30a8fb55717d4463a2d5 1590 kind=1
+module fn fn.wasm sha256:a05b3138f582c4a62cc58040c67e8bc661eacfd7cc43dcb6d8ee7566127ab737 3710 kind=1
+module meta meta.wasm sha256:c1d42f59a6ddba2a2810e6bae3beb9ca5f26d7ab245d24c9e975f8434496b59d 691 kind=0
 leaf fn 0 "vs.analyzer/ty-frames"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "get"
-leaf fn 4 "count"
-leaf fn 5 "less-than"
-leaf fn 6 "nth"
-leaf fn 7 "vs.analyzer/ty-read"
-leaf fn 8 "vs.analyzer/ty-id-t"
-leaf fn 9 "values-equal"
+leaf fn 4 "vs.core/rt-count-raw"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "nth"
+leaf fn 8 "vs.analyzer/ty-read"
+leaf fn 9 "vs.analyzer/ty-id-t"
+leaf fn 10 "vs.core/num-equals"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "vs.core/num-lt"
+leaf meta 0 "vs.analyzer/ty-long-slot-mask"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-long-slot-mask"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01name"
+leaf meta 10 "\x01arity"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-id
 inline vs.analyzer/ty-long?
 inline vs.analyzer/ty-slot-types
 type 1 [:all [t0 t1 t2 t3] [[:Join :long t2 t3] [:Join t1 :long t2]] [:fn [[t0 t1] :long]]]
 typed 0 any,any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-long-slot-mask" ["name" "arity"] [1 :let "ts" [2 :call "vs.analyzer/ty-slot-types" [3 :var "name"] [4 :var "arity"]] [5 :if [6 :any "no-axiom nil?"] [7 :const 0] [8 :let "k" [9 :if [10 :any "no-axiom <"] [11 :const 0] [12 :if [13 :any "no-axiom <"] [14 :var "arity"] [15 :any "no-axiom count"]]] [16 :loop [["p" [17 :const 0]] ["m" [18 :const 0]] ["b" [19 :const 1]]] [20 :if [21 :if [22 :any "no-axiom <"] [23 :any "no-axiom <"] [24 :const :false]] [25 :recur [26 :any "no-axiom inc"] [27 :let "t" [28 :any "dom nth"] [29 :if [30 :if [31 :any "no-axiom nil?"] [32 :const :false] [33 :call "vs.analyzer/ty-long?" [34 :call "vs.analyzer/ty-id" [35 :var "t"]]]] [36 :any "no-axiom +"] [37 :var "m"]]] [38 :any "no-axiom *"]] [39 :var "m"]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

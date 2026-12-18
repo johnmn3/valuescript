@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/vs-foreign-ref
 source src/vs/analyzer.vs
 span sha256:b68108781c814c68f88cbdc12bfb1fc5e0a520ea0df1dcd9844f928f86c8ad9b 758
-module fn fn.wasm sha256:6039599c6bcf5ad8f93cfd76032399cde3ec42bd704be7fce39b49675ceaabda 3031 kind=1
+module fn fn.wasm sha256:ebf39b03ff6cf2f7283c498f7f39ef55e4b2c2737ce7f15f83f54feb7e146c57 5141 kind=1
+module meta meta.wasm sha256:e9a556beda8258f6c1ba35b99076b5ea3d075f950194ac3f0e5615ecb876604a 680 kind=0
 leaf fn 0 "vs.analyzer-scope/nsmod-bound"
 leaf fn 1 "vs.analyzer-scope/nsmod-ns"
 leaf fn 2 "vs.analyzer/vs-mem-accessor"
@@ -10,28 +11,43 @@ leaf fn 3 "/"
 leaf fn 4 "vs.analyzer/__vs-internId"
 leaf fn 5 "|"
 leaf fn 6 "str"
-leaf fn 7 "/wasm$"
-leaf fn 8 "@mem"
-leaf fn 9 "wasm:"
-leaf fn 10 "vs.analyzer-scope/nsmod-from"
-leaf fn 11 "/@"
-leaf fn 12 "Unable to resolve symbol: "
-leaf fn 13 " \xe2\x80\x94 the ns form binds no "
-leaf fn 14 " from "
-leaf fn 15 " (bound: "
-leaf fn 16 ""
-leaf fn 17 "subs"
-leaf fn 18 "values-equal"
-leaf fn 19 " "
-leaf fn 20 ")"
-leaf fn 21 "vs.core/rt-scat"
-leaf fn 22 "vs.reader/reader-error!"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-ge"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "/wasm$"
+leaf fn 11 "@mem"
+leaf fn 12 "wasm:"
+leaf fn 13 "vs.analyzer-scope/nsmod-from"
+leaf fn 14 "/@"
+leaf fn 15 "Unable to resolve symbol: "
+leaf fn 16 " \xe2\x80\x94 the ns form binds no "
+leaf fn 17 " from "
+leaf fn 18 " (bound: "
+leaf fn 19 ""
+leaf fn 20 "vs.core/byte-subs"
+leaf fn 21 "vs.core/num-equals"
+leaf fn 22 " "
+leaf fn 23 ")"
+leaf fn 24 "vs.core/rt-scat"
+leaf fn 25 "vs.reader/reader-error!"
+leaf meta 0 "vs.analyzer/vs-foreign-ref"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-foreign-ref"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01fm"
+leaf meta 10 "\x01nm"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-bound-has?
 inline vs.analyzer/vs-bound-text
 inline vs.analyzer/vs-compile-error!
 type 1 [:all [t0] [] [:fn [[t0 :string] [:any [:no-summary "vs.analyzer/make-var-node"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-foreign-ref" ["fm" "nm"] [1 :let "bound" [2 :call "vs.analyzer-scope/nsmod-bound" [3 :var "fm"]] [4 :let "mns" [5 :call "vs.analyzer-scope/nsmod-ns" [6 :var "fm"]] [7 :let "op" [8 :call "vs.analyzer/vs-mem-accessor" [9 :var "nm"]] [10 :if [11 :any "no-axiom nil?"] [12 :let "q" [13 :any "no-axiom string-concat-3"] [14 :call "vs.analyzer/make-var-node" [15 :call "vs.analyzer/__vs-internId" [16 :var "q"]] [17 :var "q"]]] [18 :if [19 :call "vs.analyzer/vs-bound-has?" [20 :var "bound"] [21 :var "nm"]] [22 :let "q'1" [23 :any "no-axiom str"] [24 :call "vs.analyzer/make-var-node" [25 :call "vs.analyzer/__vs-internId" [26 :var "q'1"]] [27 :var "q'1"]]] [28 :if [29 :let "and__0" [30 :any "no-axiom not"] [31 :if [32 :var "and__0"] [33 :call "vs.analyzer/vs-bound-has?" [34 :var "bound"] [35 :const :other]] [36 :var "and__0"]]] [37 :let "q'2" [38 :any "no-axiom str"] [39 :call "vs.analyzer/make-var-node" [40 :call "vs.analyzer/__vs-internId" [41 :var "q'2"]] [42 :var "q'2"]]] [43 :call "vs.analyzer/vs-compile-error!" [44 :any "no-axiom str"]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

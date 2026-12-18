@@ -2,22 +2,43 @@ vs-record 1
 name vs.macros/and-chain
 source src/vs/macros.vs
 span sha256:ed711405b4973ed3777af770dcba7060b0ef66507bf581294310e6dc61cd57ea 348
-module fn fn.wasm sha256:b5bdf28a5dcbd6b55f9e4e3c753dbf6c79fae1759523666aa9c772f4b51867b3 2770 kind=1
+module fn fn.wasm sha256:02a71a4798a29c748f24e4fa84124c32f3a70de1d142337c4754e76881d9080f 7437 kind=1
+module meta meta.wasm sha256:60ecd5332a87624dcad6eaaec127b6e7e904859147c3785e0a5c7239f1ac9d11 680 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
-leaf fn 1 "vs.macros/-strict-eq"
-leaf fn 2 "vs.macros/-fnth"
-leaf fn 3 "and__"
-leaf fn 4 "str"
-leaf fn 5 "vs.reader-host/sym"
-leaf fn 6 "let"
-leaf fn 7 "vs.kernel-collections/reader_accum_new"
-leaf fn 8 "vs.kernel-collections/reader_accum_push"
-leaf fn 9 "vs.form-runtime/isVector"
-leaf fn 10 "vs.form-runtime/isList"
-leaf fn 11 "vs.form-runtime/makeVector"
-leaf fn 12 "if"
-leaf fn 13 "vs.macros/and-chain"
-leaf fn 14 "vs.form-runtime/makeList"
+leaf fn 1 "vs.core/num-sub"
+leaf fn 2 "vs.macros/-strict-eq"
+leaf fn 3 "vs.macros/-fnth"
+leaf fn 4 "and__"
+leaf fn 5 "str"
+leaf fn 6 "vs.reader-host/sym"
+leaf fn 7 "let"
+leaf fn 8 "vs.kernel-collections/reader_accum_new"
+leaf fn 9 "vs.kernel-collections/reader_accum_push"
+leaf fn 10 "vs.form-runtime/isVector"
+leaf fn 11 "vs.form-runtime/isList"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/num-lt"
+leaf fn 14 "vs.form-runtime/makeVector"
+leaf fn 15 "if"
+leaf fn 16 "vs.core/num-add"
+leaf fn 17 "vs.macros/and-chain"
+leaf fn 18 "vs.form-runtime/makeList"
+leaf meta 0 "vs.macros/and-chain"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01and-chain"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01forms"
+leaf meta 10 "\x01i"
+leaf meta 11 "\x01n"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list3
 inline vs.macros/-list4
 inline vs.macros/-sym
@@ -25,8 +46,5 @@ inline vs.macros/-val-eq
 inline vs.macros/-vec2
 inline vs.macros/tmp-sym
 type 1 [:all [t0] [] [:fn [[t0 :none :string] [:any [:interop "undefined"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/and-chain" ["forms" "i" "n"] [1 :if [2 :call "vs.macros/-val-eq" [3 :any "no-axiom -"] [4 :const 1]] [5 :call "vs.macros/-fnth" [6 :var "forms"] [7 :var "i"]] [8 :let "tmp" [9 :call "vs.macros/tmp-sym" [10 :const :other] [11 :var "n"]] [12 :call "vs.macros/-list3" [13 :call "vs.macros/-sym" [14 :const :other]] [15 :call "vs.macros/-vec2" [16 :var "tmp"] [17 :call "vs.macros/-fnth" [18 :var "forms"] [19 :var "i"]]] [20 :call "vs.macros/-list4" [21 :call "vs.macros/-sym" [22 :const :other]] [23 :var "tmp"] [24 :call "vs.macros/and-chain" [25 :var "forms"] [26 :any "no-axiom +"] [27 :any "no-axiom +"]] [28 :var "tmp"]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

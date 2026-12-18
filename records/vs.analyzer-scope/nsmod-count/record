@@ -2,11 +2,24 @@ vs-record 1
 name vs.analyzer-scope/nsmod-count
 source src/vs/analyzer_scope.vs
 span sha256:97099f83b99de3d514fa2a3869cf677f92b94ca7e08b5b35484ba315f1959cab 53
-module fn fn.wasm sha256:3ac96cad283ef6474fbf904cb290856994b733d3a6f6f94974523d62c434f349 506 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:fc9d4f54287fb06d8bee5592b62f705d34fa0585fe23a7a36df6c841c00ac54b 992 kind=1
+module meta meta.wasm sha256:70169991a954eadef05a9eb5cba192d472f16ccb368ed50d595fe00b6e8a0516 672 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer-scope/nsmod-count"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01nsmod-count"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01l"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer-scope/frame-count"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/nsmod-count" ["l"] [1 :if [2 :any "no-axiom ="] [3 :const 0] [4 :call "vs.analyzer-scope/frame-count" [5 :var "l"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

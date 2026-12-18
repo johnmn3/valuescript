@@ -1,26 +1,43 @@
 vs-record 1
 name vs.core/prog-h-inst-text
 source src/vs/core.vs
-span sha256:ede548b1d7a8a82f953256fb07c64f6c1f310d5a359eb7e46101163bfde16ede 1323
-module fn fn.wasm sha256:5fdeb0a1ec3fb7abacb87ea4e0a56d9395a548369a44f70b48d93fb742179d67 3283 kind=1
+span sha256:b0e5b85f967f7996421d34869c2388f92577cdda460d39673c8d53898e73e18b 1547
+module fn fn.wasm sha256:13d6b1e83026e36d7cc1a4f134233eaaf351d3039bd1ba341b1d558e74495f04 2738 kind=1
+module meta meta.wasm sha256:9e680c8d30e24d1fabb9b31e525882e8fb88a7fb86c5c65f73e2e234c14c2323 662 kind=0
 leaf fn 0 "\x02:millis"
 leaf fn 1 "vs.core/-c2-get3"
 leaf fn 2 "vs.core/rt-num"
 leaf fn 3 "vs.core/rt-floor-div"
-leaf fn 4 "#inst \""
-leaf fn 5 "vs.core/rt-str1"
-leaf fn 6 "vs.core/rt-strlen"
-leaf fn 7 "0"
-leaf fn 8 "vs.core/rt-scat"
-leaf fn 9 "-"
-leaf fn 10 "T"
-leaf fn 11 ":"
-leaf fn 12 "."
-leaf fn 13 "-00:00\""
+leaf fn 4 "vs.core/num-mul"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.core/num-le"
+leaf fn 9 "#inst \""
+leaf fn 10 "vs.core/rt-str1"
+leaf fn 11 "vs.core/rt-strlen"
+leaf fn 12 "0"
+leaf fn 13 "vs.core/rt-scat"
+leaf fn 14 "-"
+leaf fn 15 "T"
+leaf fn 16 ":"
+leaf fn 17 "."
+leaf fn 18 "-00:00\""
+leaf meta 0 "vs.core/prog-h-inst-text"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-inst-text"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-inst-pad
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-scat"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-inst-text" ["x"] [1 :let "t" [2 :any "no-axiom vs.core/rt-num"] [3 :let "dn" [4 :any "no-axiom vs.core/rt-floor-div"] [5 :let "tod" [6 :any "no-axiom -"] [7 :let "z" [8 :any "no-axiom +"] [9 :let "era" [10 :any "no-axiom vs.core/rt-floor-div"] [11 :let "doe" [12 :any "no-axiom -"] [13 :let "yoe" [14 :any "no-axiom vs.core/rt-floor-div"] [15 :let "doy" [16 :any "no-axiom -"] [17 :let "mp" [18 :any "no-axiom vs.core/rt-floor-div"] [19 :let "d" [20 :any "no-axiom +"] [21 :let "m" [22 :if [23 :any "no-axiom <"] [24 :any "no-axiom +"] [25 :any "no-axiom -"]] [26 :let "y" [27 :any "no-axiom +"] [28 :let "hh" [29 :any "no-axiom vs.core/rt-floor-div"] [30 :let "mi" [31 :any "no-axiom vs.core/rt-floor-div"] [32 :let "ss" [33 :any "no-axiom vs.core/rt-floor-div"] [34 :let "ms" [35 :any "no-axiom -"] [36 :any "no-axiom vs.core/rt-scat"]]]]]]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -3,10 +3,22 @@ name vs.analyzer/opt-def-name
 source src/vs/analyzer.vs
 span sha256:1227a23854e5a695a1e9a805390292fceb7cbb3231560e740902c9c4fc55d8d0 65
 module fn fn.wasm sha256:7e0de7c383482e8c6d54e437ad1e311016e757709c32ffeea1f797fd7bf31382 500 kind=1
+module meta meta.wasm sha256:91dc56ae017e4eb1e9dc1c2bcee8a44b747936de9c4dac75da39eac960910885 665 kind=0
 leaf fn 0 "_defName"
+leaf meta 0 "vs.analyzer/opt-def-name"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01opt-def-name"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01opts"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:interop "_defName"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/opt-def-name" ["opts"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :any "op interop-prop"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,9 +2,10 @@ vs-record 1
 name vs.ir/meta-val-of
 source src/vs/ir.vs
 span sha256:5c6371e5525a4a59ce8018ab811b574b02fa7cdbd603f85ae6443749b9ec16ff 49
-module fn fn.wasm sha256:3d2dea9f80fc43caf9f4d84c026382c82a2eeb65a23b47cde30d78637bf63912 1088 kind=1
+module fn fn.wasm sha256:4a76763f450bf3b9d167a8f225c9850273fd5eb0941d2a227def2f1d6d53f177 1110 kind=1
+module meta meta.wasm sha256:25523c0dab96dd38ce81be58635c4a96820feddb1f59027796803d311edadda3 648 kind=0
 leaf fn 0 "v"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.ir/__vs-irLitTrue"
 leaf fn 3 "vs.ir/__vs-irLitFalse"
 leaf fn 4 "vs.ir/__vs-isInt"
@@ -14,10 +15,21 @@ leaf fn 7 "vs.ir/__vs-toJsForm"
 leaf fn 8 "vs.ir/vs-encode-quoted-form"
 leaf fn 9 "vs.ir/__vs-irQuoteFromEncoded"
 leaf fn 10 "vs.ir/__vs-metaStrNode"
+leaf meta 0 "vs.ir/meta-val-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.ir"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01meta-val-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01e"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.ir/vs-emit-meta-val
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.ir/__vs-irLitTrue"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.ir/meta-val-of" ["e"] [1 :call "vs.ir/vs-emit-meta-val" [2 :any "op interop-prop"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

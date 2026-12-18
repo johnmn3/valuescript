@@ -2,15 +2,33 @@ vs-record 1
 name vs.ir/-ir-hb-cp
 source src/vs/ir.vs
 span sha256:e2e30d6c2522e9c51da4748c45f0421d8d04f16560b1ce00cdd4c1c51230d578 932
-module fn fn.wasm sha256:e6ea97964f1a375bffd18c221e59214eb7e7552c13c1efc1a8bd373b2db36241 2107 kind=1
-leaf fn 0 "char"
-leaf fn 1 "str"
-leaf fn 2 "vs.core/rt-lng-bits"
+module fn fn.wasm sha256:2fd4eac29004b41bb9e2d8a543a1fe0f9a7b603ac2c98f6f7890326478bfa1eb 4976 kind=1
+module meta meta.wasm sha256:381261776a390645da8ce6078ab6ab32e5d6d4c1b2be9f94a0467ce9bcd38f1e 754 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "char"
+leaf fn 2 "str"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.core/num-bnot"
+leaf meta 0 "vs.ir/-ir-hb-cp"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.ir"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-ir-hb-cp"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "one Unicode code point as its 1-4 UTF-8 bytes."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01buf"
+leaf meta 12 "\x01cp"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.ir/ir-hashbuf-u8
 type 1 [:fn [[:char :long] :string]]
 typed 0 any,long>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.ir/-ir-hb-cp" ["buf" "cp"] [1 :if [2 :any "no-axiom <"] [3 :call "vs.ir/ir-hashbuf-u8" [4 :var "buf"] [5 :var "cp"]] [6 :if [7 :any "no-axiom <"] [8 :call "vs.ir/ir-hashbuf-u8" [9 :call "vs.ir/ir-hashbuf-u8" [10 :var "buf"] [11 :any "no-axiom +"]] [12 :any "no-axiom +"]] [13 :if [14 :any "no-axiom <"] [15 :call "vs.ir/ir-hashbuf-u8" [16 :call "vs.ir/ir-hashbuf-u8" [17 :call "vs.ir/ir-hashbuf-u8" [18 :var "buf"] [19 :any "no-axiom +"]] [20 :any "no-axiom +"]] [21 :any "no-axiom +"]] [22 :call "vs.ir/ir-hashbuf-u8" [23 :call "vs.ir/ir-hashbuf-u8" [24 :call "vs.ir/ir-hashbuf-u8" [25 :call "vs.ir/ir-hashbuf-u8" [26 :var "buf"] [27 :any "no-axiom +"]] [28 :any "no-axiom +"]] [29 :any "no-axiom +"]] [30 :any "no-axiom +"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

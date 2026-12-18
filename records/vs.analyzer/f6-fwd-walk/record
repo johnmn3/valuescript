@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/f6-fwd-walk
 source src/vs/analyzer.vs
 span sha256:ab1e56281ef749bde9e6256e4aa5dbe8a4fe01a53605f4f8257de268eb0d7690 2032
-module fn fn.wasm sha256:d9dbdfe0be88230cd402314b5f71ec4f3d4c22d833e6d98f980b613f444e59c2 5730 kind=1
+module fn fn.wasm sha256:2e278b2df06696326a02b6b384c41e60adfb46670aad3d618dc9c82bf947ec1d 6871 kind=1
+module meta meta.wasm sha256:818a3c4c47f952fbc172588e9c0d19dbb3b3d7deb0f3fde0c74c8468cf37da94 704 kind=0
 leaf fn 0 "vs.analyzer/f1-qname"
 leaf fn 1 "/"
 leaf fn 2 "str"
@@ -10,24 +11,41 @@ leaf fn 3 "vs.analyzer/f6-fwd-def?"
 leaf fn 4 "read"
 leaf fn 5 "vs.analyzer/f6-fwd-bump!"
 leaf fn 6 "form-count"
-leaf fn 7 "js-nth"
-leaf fn 8 "values-equal"
-leaf fn 9 "quote"
-leaf fn 10 "syntax-quote"
-leaf fn 11 "var"
-leaf fn 12 "declare"
-leaf fn 13 "vs.analyzer/mx-macro-for-head"
-leaf fn 14 "vs.analyzer/f1-site"
-leaf fn 15 "vs.analyzer/f1-emit-names-culprit"
-leaf fn 16 "fold"
-leaf fn 17 "vs.analyzer/f1-form-locals"
-leaf fn 18 "vs.analyzer/f6-fwd-walk"
-leaf fn 19 "vs.analyzer/form-set?"
+leaf fn 7 "vs.core/num-gt"
+leaf fn 8 "js-nth"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "quote"
+leaf fn 11 "syntax-quote"
+leaf fn 12 "var"
+leaf fn 13 "declare"
+leaf fn 14 "vs.analyzer/mx-macro-for-head"
+leaf fn 15 "vs.analyzer/f1-site"
+leaf fn 16 "vs.analyzer/f1-emit-names-culprit"
+leaf fn 17 "vs.core/rt-lng-bits"
+leaf fn 18 "vs.core/num-lt"
+leaf fn 19 "fold"
+leaf fn 20 "vs.analyzer/f1-form-locals"
+leaf fn 21 "vs.analyzer/f6-fwd-walk"
+leaf fn 22 "vs.analyzer/form-set?"
+leaf meta 0 "vs.analyzer/f6-fwd-walk"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-fwd-walk"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01locals"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01uns"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-emit-names-ok?
 inline vs.analyzer/f1-local?
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0] :string] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-fwd-walk" ["f" "locals" "ns" "uns"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :let "q" [4 :call "vs.analyzer/f1-qname" [5 :var "f"] [6 :var "ns"]] [7 :if [8 :if [9 :any "no-axiom nil?"] [10 :const :false] [11 :any "no-axiom string-starts-with?"]] [12 :if [13 :call "vs.analyzer/f6-fwd-def?" [14 :var "q"]] [15 :call "vs.analyzer/f6-fwd-bump!" [16 :var "q"] [17 :const :other]] [18 :const nil]] [19 :const nil]]] [20 :if [21 :any "no-axiom form-list?"] [22 :let "n" [23 :any "no-axiom form-count"] [24 :let "h" [25 :if [26 :any "no-axiom >"] [27 :any "no-axiom form-nth"] [28 :const nil]] [29 :let "hn" [30 :if [31 :if [32 :any "no-axiom nil?"] [33 :const :false] [34 :any "no-axiom reader-symbol?"]] [35 :if [36 :any "no-axiom nil?"] [37 :any "no-axiom reader-symbol-name"] [38 :const nil]] [39 :const nil]] [40 :if [41 :let "or__0" [42 :any "no-axiom ="] [43 :if [44 :var "or__0"] [45 :var "or__0"] [46 :let "or__1" [47 :if [48 :any "no-axiom nil?"] [49 :const :false] [50 :let "or__0'1" [51 :any "no-axiom ="] [52 :if [53 :var "or__0'1"] [54 :var "or__0'1"] [55 :let "or__1'1" [56 :any "no-axiom ="] [57 :if [58 :var "or__1'1"] [59 :var "or__1'1"] [60 :let "or__2" [61 :any "no-axiom ="] [62 :if [63 :var "or__2"] [64 :var "or__2"] [65 :any "no-axiom ="]]]]]]]] [66 :if [67 :var "or__1"] [68 :var "or__1"] [69 :if [70 :any "no-axiom reader-symbol?"] [71 :any "no-axiom not"] [72 :const :false]]]]]] [73 :const nil] [74 :let "site0" [75 :call "vs.analyzer/f1-site" [76 :var "f"] [77 :var "locals"] [78 :var "ns"]] [79 :let "site" [80 :if [81 :any "no-axiom nil?"] [82 :const nil] [83 :if [84 :call "vs.analyzer/f1-emit-names-ok?" [85 :var "locals"] [86 :var "ns"]] [87 :var "site0"] [88 :const nil]]] [89 :let "seed" [90 :if [91 :any "no-axiom nil?"] [92 :const nil] [93 :any "no-axiom form-nth"]] [94 :let "_" [95 :if [96 :any "no-axiom reader-symbol?"] [97 :let "q'1" [98 :call "vs.analyzer/f1-qname" [99 :var "seed"] [100 :var "ns"]] [101 :if [102 :if [103 :any "no-axiom nil?"] [104 :const :false] [105 :any "no-axiom string-starts-with?"]] [106 :if [107 :let "and__0" [108 :call "vs.analyzer/f6-fwd-def?" [109 :var "q'1"]] [110 :if [111 :var "and__0"] [112 :any "no-axiom not"] [113 :var "and__0"]]] [114 :call "vs.analyzer/f6-fwd-bump!" [115 :var "q'1"] [116 :const :other]] [117 :const nil]] [118 :const nil]]] [119 :const nil]] [120 :let "kl" [121 :call "vs.analyzer/f1-form-locals" [122 :var "f"] [123 :var "locals"]] [124 :loop [["i" [125 :const 0]]] [126 :if [127 :any "no-axiom <"] [128 :let "_'1" [129 :call "vs.analyzer/f6-fwd-walk" [130 :any "no-axiom form-nth"] [131 :var "kl"] [132 :var "ns"] [133 :var "uns"]] [134 :recur [135 :any "no-axiom +"]]] [136 :const nil]]]]]]]]]]]] [137 :if [138 :any "no-axiom form-vector?"] [139 :let "n'1" [140 :any "no-axiom form-count"] [141 :loop [["i'1" [142 :const 0]]] [143 :if [144 :any "no-axiom <"] [145 :let "_'2" [146 :call "vs.analyzer/f6-fwd-walk" [147 :any "no-axiom form-nth"] [148 :var "locals"] [149 :var "ns"] [150 :var "uns"]] [151 :recur [152 :any "no-axiom +"]]] [153 :const nil]]]] [154 :if [155 :any "no-axiom form-map?"] [156 :let "n'2" [157 :any "no-axiom form-count"] [158 :loop [["i'2" [159 :const 0]]] [160 :if [161 :any "no-axiom <"] [162 :let "_'3" [163 :call "vs.analyzer/f6-fwd-walk" [164 :any "no-axiom form-nth"] [165 :var "locals"] [166 :var "ns"] [167 :var "uns"]] [168 :recur [169 :any "no-axiom +"]]] [170 :const nil]]]] [171 :if [172 :call "vs.analyzer/form-set?" [173 :var "f"]] [174 :let "n'3" [175 :any "no-axiom form-count"] [176 :loop [["i'3" [177 :const 0]]] [178 :if [179 :any "no-axiom <"] [180 :let "_'4" [181 :call "vs.analyzer/f6-fwd-walk" [182 :any "no-axiom form-nth"] [183 :var "locals"] [184 :var "ns"] [185 :var "uns"]] [186 :recur [187 :any "no-axiom +"]]] [188 :const nil]]]] [189 :const nil]]]]]]]
-cost none :any 2
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0] :string] :nil]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

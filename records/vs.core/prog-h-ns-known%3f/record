@@ -1,25 +1,38 @@
 vs-record 1
 name vs.core/prog-h-ns-known?
 source src/vs/core.vs
-span sha256:7d1ce89e688b4efde83ffccf579f024cbc33115d7341404b4587945fde81db8e 245
-module fn fn.wasm sha256:1960f2aba5e158480383b2de576cb0b24e04adea9f889e44c566ddbd54b9ba42 1073 kind=1
+span sha256:80dd4f84b69ff12ba19fcd32ed1b2d17c3d83900bf66a760e209feee6c85d249 269
+module fn fn.wasm sha256:f8f35e5accf839f12c6ef58d8db0233418e4bf36fe8b22958cfdb39bc3dafbfe 2228 kind=1
+module meta meta.wasm sha256:c531fd2310d4af075c120d6bea52cd3842f112bfed3d138da1b08f86b242920d 663 kind=0
 leaf fn 0 "vs.core/prog-h-ns-db"
 leaf fn 1 "gone"
 leaf fn 2 "vs.core/rt-map0"
 leaf fn 3 "vs.core/-c2-get3"
 leaf fn 4 "vs.core/prog--contains?--2"
 leaf fn 5 "clojure.core"
-leaf fn 6 "values-equal"
-leaf fn 7 "user"
-leaf fn 8 "nss"
-leaf fn 9 "vs.core/rt-nil"
-leaf fn 10 "vs.core/rt-nil?"
-leaf fn 11 "vs.core/rt-ns-find"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "user"
+leaf fn 9 "nss"
+leaf fn 10 "vs.core/rt-nil"
+leaf fn 11 "vs.core/rt-nil?"
+leaf fn 12 "vs.core/rt-ns-find"
+leaf meta 0 "vs.core/prog-h-ns-known?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-ns-known?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ns-gone
 inline vs.core/prog-h-ns-row
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-struct-shape"]]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-ns-known?" ["nm"] [1 :if [2 :any "no-axiom vs.core/prog--contains?--2"] [3 :const :false] [4 :if [5 :any "no-axiom ="] [6 :const :true] [7 :if [8 :any "no-axiom ="] [9 :const :true] [10 :if [11 :any "no-axiom vs.core/rt-nil?"] [12 :any "no-axiom not"] [13 :const :true]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

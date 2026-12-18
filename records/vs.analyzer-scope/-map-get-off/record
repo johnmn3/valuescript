@@ -2,13 +2,30 @@ vs-record 1
 name vs.analyzer-scope/-map-get-off
 source src/vs/analyzer_scope.vs
 span sha256:3b7307775583e93a25433cb4092f3d815f1f45d0fcbb071bfd1fcb3d91e8e723 103
-module fn fn.wasm sha256:be69e9ff613b57c6eeb2fed70caf10178fcd3c0c7487ca56a737a5e107ad7061 1199 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "identity"
+module fn fn.wasm sha256:672f03257118958c43a00a40063c397b96051e6b55feb9f498c258903c158a39 2851 kind=1
+module meta meta.wasm sha256:c2ff0fb0102a7b0d057a598695f968e3f51a57f9179fb7cf7d863b3dbe0c3abc 686 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-ge"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "identity"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.core/num-add"
+leaf meta 0 "vs.analyzer-scope/-map-get-off"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-map-get-off"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "\x01k"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer-scope/-map-index
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/-map-get-off" ["m" "k"] [1 :let "i" [2 :call "vs.analyzer-scope/-map-index" [3 :var "m"] [4 :var "k"]] [5 :if [6 :any "no-axiom <"] [7 :const 0] [8 :call "vs.analyzer-scope/frame-slot-offset" [9 :var "m"] [10 :any "no-axiom +"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

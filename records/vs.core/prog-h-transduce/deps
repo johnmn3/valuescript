@@ -1,5 +1,8 @@
--
+clojure.core/merge
+list
+vs.core/num-sub
 vs.core/prog--reduce--3
+vs.core/prog-h-def-meta!
 vs.core/prog-h-hof-xfdone
 vs.core/prog-h-hof-xfstep
 vs.core/prog-h-xf-run
@@ -7,6 +10,9 @@ vs.core/prog-h-xfc-try
 vs.core/rt-call1
 vs.core/rt-hof-len
 vs.core/rt-ident?
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
 vs.core/rt-seqat
+vs.core/rt-var-of-fn
 vs.core/rt-xf?
 vs.macros/defn-core

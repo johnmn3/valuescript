@@ -1,18 +1,30 @@
 vs-record 1
 name vs.core/rest-carrier
 source src/vs/core.vs
-span sha256:c994964b768b6bcad565ae89a95b14d0d4c0a4f0338fb95776cd1570a22ce3e8 173
-module fn fn.wasm sha256:7e139b555b101bcf357ee4128c766b4fb528cb3416dddd3a81c6273497c542be 1185 kind=1
-leaf fn 0 "values-equal"
+span sha256:bc1a12a36c7b07683a281eb63b565e6046a9d4e42749da651ba490d3b4d1f54b 181
+module fn fn.wasm sha256:7f12f9b5daaccdc2a8529a0b0f0a390f91de0bf662db31040725dd8d453098d9 2001 kind=1
+module meta meta.wasm sha256:6ab70ab228a510e0921907e5109d98ba65bbadcc640894d05552cbeda7eb9307 657 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.core/lazy-force"
 leaf fn 2 "vs.core/coll-rest-empty"
 leaf fn 3 "vs.core/coll-node?"
 leaf fn 4 "vs.core/cons-rest"
 leaf fn 5 "vs.core/vs-rest"
+leaf meta 0 "vs.core/rest-carrier"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rest-carrier"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/carrier-head
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/rest-carrier" ["coll"] [1 :let "h" [2 :any "no-axiom vs.core/carrier-head"] [3 :if [4 :any "no-axiom nil?"] [5 :any "no-axiom vs.core/coll-rest-empty"] [6 :if [7 :any "no-axiom vs.core/coll-node?"] [8 :any "no-axiom vs.core/cons-rest"] [9 :any "no-axiom vs.core/vs-rest"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

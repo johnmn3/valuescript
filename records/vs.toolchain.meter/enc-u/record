@@ -2,13 +2,31 @@ vs-record 1
 name vs.toolchain.meter/enc-u
 source src/vs/toolchain/meter.vs
 span sha256:4b11f5e852c74e1ca179f70facf647f40e2067bb7139141852e8dc31c9c4ce00 189
-module fn fn.wasm sha256:2fc617bb77c48d78640d4bf690a3062107cda5abb7da99020d544e312a074d77 641 kind=1
-leaf fn 0 "rem"
-leaf fn 1 "quot"
-leaf fn 2 "conj"
+module fn fn.wasm sha256:0869dc946e34eb8ef9e249692cfaf4507594e5fbc403dead833bad5e76ca41da 1210 kind=1
+module meta meta.wasm sha256:b6b445cb0b5ae21c811480e86b85305f934047df1321348f90efeaf3702b99ec 751 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-rem"
+leaf fn 2 "vs.core/num-quot"
+leaf fn 3 "conj"
+leaf fn 4 "vs.core/num-gt"
+leaf fn 5 "vs.core/num-add"
+leaf meta 0 "vs.toolchain.meter/enc-u"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.toolchain.meter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01enc-u"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the unsigned LEB128 bytes of v, a vector"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t2 :long t3] [:Arith :quot t4 :long t5] [:Arith :rem t4 :long t2] [:Conj t6 t2 t1] [:Conj t6 t3 t7] [:Join [:tuple] t7 t6] [:Join t0 t5 t4]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.toolchain.meter/enc-u" ["v"] [1 :loop [["v'1" [2 :var "v"]] ["out" [3 :op "vector" []]]] [4 :let "c" [5 :any "no-axiom rem"] [6 :let "v'2" [7 :any "no-axiom quot"] [8 :if [9 :any "no-axiom >"] [10 :recur [11 :var "v'2"] [12 :any "conj-receiver"]] [13 :any "conj-receiver"]]]]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

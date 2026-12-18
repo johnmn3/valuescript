@@ -2,10 +2,11 @@ vs-record 1
 name vs.analyzer/ty-pred-out-vars
 source src/vs/analyzer.vs
 span sha256:ac3746c34695bdb3840161f9c9db8b8bf184f4ac76d1734cce01f0df692213b2 105
-module fn fn.wasm sha256:98adbbf3dcc070b2beb3f60539c7c26439e56b555dcab3e8d5d5345a0f64783c 1902 kind=1
+module fn fn.wasm sha256:7bf536e691681fb4cc468f3cee4729aaeb963f2a0770add1de8458a20c22e0e6 1924 kind=1
+module meta meta.wasm sha256:e04c6d8a77db796e715cf31a1ea4f5d07f1ae822e73ddd04332f105c9e5d4c7c 670 kind=0
 leaf fn 0 "nth"
 leaf fn 1 ":Arith"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 ":Join"
 leaf fn 4 ":Get"
 leaf fn 5 ":Assoc"
@@ -20,11 +21,22 @@ leaf fn 13 "lookup-value"
 leaf fn 14 "deref"
 leaf fn 15 "vs.analyzer/ty-zk"
 leaf fn 16 "vs.analyzer/ty-vars-walk"
+leaf meta 0 "vs.analyzer/ty-pred-out-vars"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-pred-out-vars"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-out-ix
 inline vs.analyzer/ty-vars
 type 1 [:all [t0] [[:Seqable t0 :none]] [:fn [[t0] [:tuple]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-pred-out-vars" ["p"] [1 :let "ix" [2 :call "vs.analyzer/ty-out-ix" [3 :any "dom nth"]] [4 :if [5 :any "no-axiom nil?"] [6 :op "vector" []] [7 :call "vs.analyzer/ty-vars" [8 :any "dom nth"]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

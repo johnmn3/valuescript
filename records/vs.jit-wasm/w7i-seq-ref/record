@@ -2,20 +2,34 @@ vs-record 1
 name vs.jit-wasm/w7i-seq-ref
 source src/vs/jit_wasm.vs
 span sha256:d87a5fc487093054d70d9c01c6ddf5625d3965e3a4bab0e479448a31118915c8 422
-module fn fn.wasm sha256:1a7ebdf5acb69e24c11bcc36db98651ff1d01bc3f082e5b0ea3e13e717aec0c6 1979 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "keys"
-leaf fn 2 "vals"
-leaf fn 3 "items"
-leaf fn 4 "args"
-leaf fn 5 "params"
-leaf fn 6 "bindings"
-leaf fn 7 "forms"
-leaf fn 8 "catches"
-leaf fn 9 ""
+module fn fn.wasm sha256:732616a37bf106fa4cd45239bfec913e002ff4f1a61b5103bc657f281b94bcc7 6343 kind=1
+module meta meta.wasm sha256:8b5076c584ef774c1fb146fec2dc40fe575db08386abb6abb67f4a77147561dc 673 kind=0
+leaf fn 0 "keys"
+leaf fn 1 "vals"
+leaf fn 2 "items"
+leaf fn 3 "args"
+leaf fn 4 "params"
+leaf fn 5 "bindings"
+leaf fn 6 "forms"
+leaf fn 7 "catches"
+leaf fn 8 ""
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-equals"
+leaf meta 0 "vs.jit-wasm/w7i-seq-ref"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w7i-seq-ref"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01tk"
+leaf meta 10 "\x01i"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :string]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w7i-seq-ref" ["tk" "i"] [1 :if [2 :any "no-axiom ="] [3 :if [4 :any "no-axiom ="] [5 :const :other] [6 :const :other]] [7 :if [8 :let "or__0" [9 :any "no-axiom ="] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :any "no-axiom ="]]] [14 :const :other] [15 :if [16 :let "or__0'1" [17 :any "no-axiom ="] [18 :if [19 :var "or__0'1"] [20 :var "or__0'1"] [21 :let "or__1" [22 :any "no-axiom ="] [23 :if [24 :var "or__1"] [25 :var "or__1"] [26 :let "or__2" [27 :any "no-axiom ="] [28 :if [29 :var "or__2"] [30 :var "or__2"] [31 :let "or__3" [32 :any "no-axiom ="] [33 :if [34 :var "or__3"] [35 :var "or__3"] [36 :any "no-axiom ="]]]]]]]]] [37 :const :other] [38 :if [39 :any "no-axiom ="] [40 :const :other] [41 :if [42 :let "or__0'2" [43 :any "no-axiom ="] [44 :if [45 :var "or__0'2"] [46 :var "or__0'2"] [47 :let "or__1'1" [48 :any "no-axiom ="] [49 :if [50 :var "or__1'1"] [51 :var "or__1'1"] [52 :any "no-axiom ="]]]]] [53 :const :other] [54 :if [55 :any "no-axiom ="] [56 :const :other] [57 :if [58 :any "no-axiom ="] [59 :const :other] [60 :const :other]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

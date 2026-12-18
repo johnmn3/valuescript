@@ -2,20 +2,40 @@ vs-record 1
 name vs.wasm.backend/d-mmap-store-op
 source src/vs/wasm/backend.vs
 span sha256:d7ce7cdc86222ab933d88e83f2f5f8d4656c451214c67836e7f8828b048c12e6 485
-module fn fn.wasm sha256:fe04f7bb29b45068a9344b9f0979e22611b2a54a9ee4de0a93c1c0fa83debdac 1072 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "\x01wasm\x00i32-store"
-leaf fn 2 "vs.compiler-utils/dsl-list3"
-leaf fn 3 "\x01wasm\x00atomic-store"
-leaf fn 4 "\x02:i32"
-leaf fn 5 "vs.compiler-utils/dsl-list4"
-leaf fn 6 "\x01wasm\x00i32-store8"
-leaf fn 7 "\x01wasm\x00i32-store16"
-leaf fn 8 "\x01wasm\x00i64-store"
-leaf fn 9 "\x02:i64"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-mmap-store-op" ["op" "a" "v"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.compiler-utils/dsl-list3" [4 :any "op quote"] [5 :var "a"] [6 :var "v"]] [7 :if [8 :any "no-axiom ="] [9 :call "vs.compiler-utils/dsl-list4" [10 :any "op quote"] [11 :const :kw] [12 :var "a"] [13 :var "v"]] [14 :if [15 :any "no-axiom ="] [16 :call "vs.compiler-utils/dsl-list3" [17 :any "op quote"] [18 :var "a"] [19 :var "v"]] [20 :if [21 :any "no-axiom ="] [22 :call "vs.compiler-utils/dsl-list3" [23 :any "op quote"] [24 :var "a"] [25 :var "v"]] [26 :if [27 :any "no-axiom ="] [28 :call "vs.compiler-utils/dsl-list3" [29 :any "op quote"] [30 :var "a"] [31 :var "v"]] [32 :call "vs.compiler-utils/dsl-list4" [33 :any "op quote"] [34 :const :kw] [35 :var "a"] [36 :var "v"]]]]]]]]
-cost none :any 2
+module fn fn.wasm sha256:f1937c8be22b8cf47d38bfd2bafc8a16f49257fb7792543e5f70ecc1b02d849f 2597 kind=1
+module meta meta.wasm sha256:37f57f792e1a386d1a6ff208cbad8031fd11775161404147bfc424314215e023 880 kind=0
+leaf fn 0 "\x01wasm\x00i32-store"
+leaf fn 1 "vs.core/rt-flist3"
+leaf fn 2 "\x01wasm\x00atomic-store"
+leaf fn 3 "\x02:i32"
+leaf fn 4 "vs.core/rt-flist4"
+leaf fn 5 "\x01wasm\x00i32-store8"
+leaf fn 6 "\x01wasm\x00i32-store16"
+leaf fn 7 "\x01wasm\x00i64-store"
+leaf fn 8 "\x02:i64"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-equals"
+leaf meta 0 "vs.wasm.backend/d-mmap-store-op"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-mmap-store-op"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-mmap-store-op: store arm op (50 i32! 51 store-i32! 52 u8! 53 u16! 54 i64! 55 store-i64!) of the value form v at address a"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01op"
+leaf meta 12 "\x01a"
+leaf meta 13 "\x01v"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list4
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

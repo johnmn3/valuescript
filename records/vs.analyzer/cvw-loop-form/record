@@ -1,32 +1,55 @@
 vs-record 1
 name vs.analyzer/cvw-loop-form
 source src/vs/analyzer.vs
-span sha256:81ae63dfa67aa12088936cc3efbd5fe95d3b2960deac94709fc91ef72ae076c3 635
-module fn fn.wasm sha256:6a3ffbd1f6314263283a2ac3c613ef54a6a20f3f421a2129afa70ff82add1a24 2568 kind=1
-leaf fn 0 "vs.analyzer/sbv-mode"
+span sha256:d5355a7165fa5f57be4b6e604cc21d86d4690b4a15053b526ba733aef06c4a25 672
+module fn fn.wasm sha256:47b4a94b011b8dcadc1be25c147c890caf2dc752db005f624aa880a2b880bfc4 4399 kind=1
+module meta meta.wasm sha256:68990e5e185e3b39b9f754936ce22bb1b780bf607d449b176b1239badef72ac4 696 kind=0
+leaf fn 0 "vs.analyzer/shape-off-keys"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "values-equal"
-leaf fn 4 "VS_SBV"
-leaf fn 5 "System/getenv"
-leaf fn 6 "0"
-leaf fn 7 "reset!"
-leaf fn 8 "vs.analyzer/java-lowering?"
-leaf fn 9 "js-nth"
-leaf fn 10 "form-count"
-leaf fn 11 "nth"
-leaf fn 12 "vs.analyzer/form-mentions?"
-leaf fn 13 "first"
-leaf fn 14 "second"
-leaf fn 15 "peek"
-leaf fn 16 "get"
-leaf fn 17 "vs.analyzer/cvw-cand?"
-leaf fn 18 "vs.analyzer/cvw-loop-at"
+leaf fn 3 "VS_SHAPE_OFF"
+leaf fn 4 "System/getenv"
+leaf fn 5 "vs.analyzer/shape-off-parse"
+leaf fn 6 "reset!"
+leaf fn 7 "vs.core/rt-count-raw"
+leaf fn 8 "vs.core/char-count"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "nth"
+leaf fn 11 "cvw"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "vs.analyzer/sbv-mode"
+leaf fn 14 "VS_SBV"
+leaf fn 15 "0"
+leaf fn 16 "vs.analyzer/java-lowering?"
+leaf fn 17 "js-nth"
+leaf fn 18 "form-count"
+leaf fn 19 "vs.core/num-lt"
+leaf fn 20 "vs.analyzer/form-mentions?"
+leaf fn 21 "first"
+leaf fn 22 "second"
+leaf fn 23 "peek"
+leaf fn 24 "get"
+leaf fn 25 "vs.analyzer/cvw-cand?"
+leaf fn 26 "vs.analyzer/cvw-loop-at"
+leaf meta 0 "vs.analyzer/cvw-loop-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cvw-loop-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/cvw-reader-name?
 inline vs.analyzer/sbv-on?
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cvw-loop-form" ["form" "scope" "ns"] [1 :if [2 :if [3 :call "vs.analyzer/sbv-on?"] [4 :if [5 :any "no-axiom nil?"] [6 :const :false] [7 :call "vs.analyzer/java-lowering?" [8 :var "ns"]]] [9 :const :false]] [10 :let "bv" [11 :any "no-axiom form-nth"] [12 :let "nb2" [13 :any "no-axiom form-count"] [14 :if [15 :if [16 :any "no-axiom <"] [17 :const :true] [18 :loop [["i" [19 :const 0]]] [20 :if [21 :any "no-axiom <"] [22 :if [23 :call "vs.analyzer/cvw-reader-name?" [24 :any "no-axiom form-nth"]] [25 :const :true] [26 :recur [27 :any "no-axiom +"]]] [28 :const :false]]]] [29 :const nil] [30 :loop [["j" [31 :const 0]]] [32 :if [33 :any "no-axiom <"] [34 :let "t" [35 :if [36 :call "vs.analyzer/cvw-cand?" [37 :var "bv"] [38 :var "j"] [39 :var "ns"]] [40 :call "vs.analyzer/cvw-loop-at" [41 :var "form"] [42 :var "bv"] [43 :var "j"] [44 :var "scope"] [45 :var "ns"]] [46 :const nil]] [47 :if [48 :any "no-axiom nil?"] [49 :recur [50 :any "no-axiom +"]] [51 :var "t"]]] [52 :const nil]]]]]] [53 :const nil]]]
-cost none :callee 3
+inline vs.analyzer/shape-off?
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1]] [:any :ambiguous]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

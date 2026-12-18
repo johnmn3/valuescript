@@ -2,23 +2,36 @@ vs-record 1
 name vs.analyzer/ty-key-of
 source src/vs/analyzer.vs
 span sha256:6c7de561991395da74afa1dc7ffd01d837307191cfaca0c5b4ede9dbf47fc295 242
-module fn fn.wasm sha256:33ef8b439687443b7fb87b5e5112b8402607945920128c9b3a19e4d5f840527c 1076 kind=1
+module fn fn.wasm sha256:f0bd96975aab7bb49f5aae59b601ae365b8c14475cea0dd685819a9255daa3bf 1248 kind=1
+module meta meta.wasm sha256:fe799794b5e3b738565c549e425b092c73e6123a5ec7dc676acd1e25dca8aea6 658 kind=0
 leaf fn 0 "vector?"
-leaf fn 1 "count"
-leaf fn 2 "values-equal"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
 leaf fn 3 "nth"
 leaf fn 4 ":key"
-leaf fn 5 "string?"
-leaf fn 6 "subs"
-leaf fn 7 ":"
-leaf fn 8 "$bad"
-leaf fn 9 "vs.core/rt-vec-lit"
-leaf fn 10 "vs.analyzer/ty-term-of"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "string?"
+leaf fn 7 "vs.core/rt-text-subs3"
+leaf fn 8 ":"
+leaf fn 9 "$bad"
+leaf fn 10 "vs.core/rt-vec-lit"
+leaf fn 11 "vs.analyzer/ty-term-of"
+leaf meta 0 "vs.analyzer/ty-key-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-key-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01raw"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-bad
 inline vs.analyzer/ty-keyword?
-type 1 [:fn [[:string] [:any :loop-widen]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-key-of" ["raw"] [1 :if [2 :any "no-axiom vector?"] [3 :if [4 :if [5 :any "no-axiom ="] [6 :any "no-axiom ="] [7 :const :false]] [8 :if [9 :call "vs.analyzer/ty-keyword?" [10 :any "dom nth"]] [11 :any "vector-items"] [12 :call "vs.analyzer/ty-bad"]] [13 :call "vs.analyzer/ty-term-of" [14 :var "raw"]]] [15 :call "vs.analyzer/ty-term-of" [16 :var "raw"]]]]
-cost none :any 2
+type 1 [:fn [[[:any [:no-instance :Seqable "[:tuple]"]]] [:any [:no-instance :Seqable "[:tuple]"]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,14 +2,29 @@ vs-record 1
 name vs.analyzer/ty-short
 source src/vs/analyzer.vs
 span sha256:855aae9a54fa4ad76094bc3d0e099717963bff7d7a2fd9f374dfe9c0c6f9857a 125
-module fn fn.wasm sha256:5378d1006b5c9d0abf23ae21f27d41b5b16b420b5f926ef4f703ae8b6e4f99d2 720 kind=1
-leaf fn 0 "count"
-leaf fn 1 "subs"
-leaf fn 2 "/"
-leaf fn 3 "values-equal"
-type 1 [:fn [[:string] :string]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-short" ["nm"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :if [6 :any "no-axiom ="] [7 :any "no-axiom subs"] [8 :recur [9 :any "no-axiom +"]]] [10 :var "nm"]]]]
-cost none :any 4
+module fn fn.wasm sha256:5d1c8a6601701510bc1acb2e38aab1f49b78f2a5fbcfc3155707a4b5253b1292 886 kind=1
+module meta meta.wasm sha256:095ef6cf10aaf7321664f09d747d458c1cbe718602c0d352ef67604a26be120a 655 kind=0
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-text-subs3"
+leaf fn 4 "/"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.core/rt-text-subs2"
+leaf meta 0 "vs.analyzer/ty-short"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-short"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/rt-text-subs2"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

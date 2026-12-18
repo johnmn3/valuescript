@@ -4,12 +4,27 @@ source src/vs/cost/infer.vs
 span sha256:4a2797c873f50b26709165d13c9f45ed37065715076901eda2027467cb7bd8f6 77
 module fn fn.wasm sha256:f9c5baaf373b4ef114ccf5c11a9bae492b7f5d4e27ab4ad554dfe6b588edd789 434 kind=1
 module clo-2331de0401c4cbff clo-2331de0401c4cbff.wasm sha256:1eb0c38ef221aa97b6f5049c5fda758006bd670dbf915279d8e8072ec84ec246 457 kind=1 cid=clo-2331de0401c4cbff capc=1 argc=2
+module meta meta.wasm sha256:b96f85a1f360825d0fbb768fea6770490716b001651f4bb4bff8cb09a7af3725 729 kind=0
 leaf fn 0 "clo-2331de0401c4cbff"
 leaf fn 1 "reduce"
 leaf clo-2331de0401c4cbff 0 "conj"
+leaf meta 0 "vs.cost.infer/v-remove"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01v-remove"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01c"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Join [:tuple] [:vec t0] [:tuple]] [:Seqable t2 t0]] [:fn [[[:fn [[t0] t1]] t2] [:tuple]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/v-remove" ["f" "c"] [1 :any "no-axiom reduce"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,20 +2,43 @@ vs-record 1
 name vs.wasm.backend/d-rung-lng-lit
 source src/vs/wasm/backend.vs
 span sha256:3623623e7320a96abf933c7ec5987ee747b18d3672422253e94ef1c92dcad12a 377
-module fn fn.wasm sha256:9aaec7dd26011ac115a68c61df06676a5e8fc60b3cc9dd8f3ba8258efd32e37a 1502 kind=1
-leaf fn 0 "\x01wasm\x00bit-or"
-leaf fn 1 "\x01wasm\x00shl"
-leaf fn 2 "\x01wasm\x00i64-extend-i32-u"
-leaf fn 3 "greater-or-equal"
-leaf fn 4 "less-than"
-leaf fn 5 "values-equal"
-leaf fn 6 "\x01wasm\x00bit-xor"
-leaf fn 7 "vs.compiler-utils/dsl-list3"
-leaf fn 8 "vs.compiler-utils/dsl-list2"
+module fn fn.wasm sha256:97a080c2fa7aac0cb56c4ebe471e1071e864ebdb2af2bbb1a172bc8626d27015 2217 kind=1
+module meta meta.wasm sha256:0fb1fa6f6ca0173d50a390e6f3ed08773559cfe87b3e369c4f60f79a984174b0 806 kind=0
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "value"
+leaf fn 3 "vs.core/num-ge"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/num-bnot"
+leaf fn 7 "\x01wasm\x00bit-xor"
+leaf fn 8 "vs.core/rt-flist3"
+leaf fn 9 "\x01wasm\x00i64-extend-i32-u"
+leaf fn 10 "vs.core/rt-flist2"
+leaf fn 11 "\x01wasm\x00shl"
+leaf fn 12 "\x01wasm\x00bit-or"
+leaf meta 0 "vs.wasm.backend/d-rung-lng-lit"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-rung-lng-lit"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-lng-lit: (vs.core/rt-lng-bits hi lo) \xe2\x80\x94 (hi << 32) | lo as one i64 form"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01node"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-lit-int
 inline vs.wasm.backend/int-form
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-rung-lng-lit" ["node"] [1 :call "vs.compiler-utils/dsl-list3" [2 :any "op quote"] [3 :call "vs.compiler-utils/dsl-list3" [4 :any "op quote"] [5 :call "vs.compiler-utils/dsl-list2" [6 :any "op quote"] [7 :call "vs.wasm.backend/int-form" [8 :call "vs.jit-wasm/ir-lit-int" [9 :call "vs.jit-wasm/call-arg" [10 :var "node"] [11 :const 0]]]]] [12 :const 32]] [13 :call "vs.compiler-utils/dsl-list2" [14 :any "op quote"] [15 :call "vs.wasm.backend/int-form" [16 :call "vs.jit-wasm/ir-lit-int" [17 :call "vs.jit-wasm/call-arg" [18 :var "node"] [19 :const 1]]]]]]]
-cost none :any 2
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

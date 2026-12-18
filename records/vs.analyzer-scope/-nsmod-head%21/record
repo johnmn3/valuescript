@@ -3,9 +3,25 @@ name vs.analyzer-scope/-nsmod-head!
 source src/vs/analyzer_scope.vs
 span sha256:df2d414ba64249be5d8c949de3ecc5a44aeccf1ca9bca54fd970acbb83c04442 182
 module fn fn.wasm sha256:795367f7cd1a2e874253985839035b6f0cc8b297e9c87a1229886b7630feb33b 784 kind=1
+module meta meta.wasm sha256:4e2c8c7a378b7f555ff683660974dd20ebb3af0e646f5f233e3e0546296f464d 733 kind=0
+leaf meta 0 "vs.analyzer-scope/-nsmod-head!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-nsmod-head!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "\x01kind"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01alias"
+leaf meta 13 "\x01from"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 t4] t0]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/-nsmod-head!" ["m" "kind" "ns" "alias" "from"] [1 :let "_" [2 :call "vs.analyzer-scope/frame-set-slot-int" [3 :var "m"] [4 :const 0] [5 :var "kind"]] [6 :let "_'1" [7 :call "vs.analyzer-scope/frame-set-slot-string" [8 :var "m"] [9 :const 1] [10 :var "ns"]] [11 :let "_'2" [12 :call "vs.analyzer-scope/frame-set-slot-string" [13 :var "m"] [14 :const 2] [15 :var "alias"]] [16 :let "_'3" [17 :call "vs.analyzer-scope/frame-set-slot-string" [18 :var "m"] [19 :const 3] [20 :var "from"]] [21 :var "m"]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

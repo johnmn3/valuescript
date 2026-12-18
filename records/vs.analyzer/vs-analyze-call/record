@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/vs-analyze-call
 source src/vs/analyzer.vs
 span sha256:b16659d390d99a540c4097189a52106eb98c5d9adfd741278d34b525252bed26 1882
-module fn fn.wasm sha256:8c4698626a293e3b3b8349e1ca566676961573f000cf1accb656fc004f6ee7b3 1614 kind=1
+module fn fn.wasm sha256:414cc8e0ab06a4a9c26d37d61bec339ef28395f410b2ea00b046a18bd95e4bb2 2138 kind=1
+module meta meta.wasm sha256:c9d6aa934cfb6361f28a87929b5525eb0794d81c1b2433755ed215a3ae2c2332 716 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/vs-child-opts"
 leaf fn 2 "vs.analyzer/rtail"
@@ -10,16 +11,32 @@ leaf fn 3 "lookup-value"
 leaf fn 4 "deref"
 leaf fn 5 "reset!"
 leaf fn 6 "js-length"
-leaf fn 7 "values-equal"
-leaf fn 8 "vs.analyzer/call-head-argc"
-leaf fn 9 "allowUnresolved"
-leaf fn 10 "call-head"
-leaf fn 11 "vs.analyzer/object-assign"
-leaf fn 12 "vs.analyzer/vs-analyze"
-leaf fn 13 "vs.analyzer/vs-analyze-children"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil :string] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-call-node"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-analyze-call" ["form" "scope" "nsc" "opts"] [1 :let "head" [2 :any "no-axiom polymorphic-nth"] [3 :let "hopts" [4 :call "vs.analyzer/vs-child-opts" [5 :var "opts"] [6 :const 0]] [7 :let "t" [8 :any "dom deref"] [9 :let "_" [10 :any "dom reset!"] [11 :let "nargs" [12 :any "no-axiom -"] [13 :let "_c" [14 :if [15 :let "and__0" [16 :any "no-axiom reader-symbol?"] [17 :if [18 :var "and__0"] [19 :let "or__0" [20 :any "no-axiom ="] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :any "no-axiom ="]]] [25 :var "and__0"]]] [26 :any "dom reset!"] [27 :const nil]] [28 :let "node" [29 :call "vs.analyzer/make-call-node" [30 :call "vs.analyzer/vs-analyze" [31 :var "head"] [32 :var "scope"] [33 :var "nsc"] [34 :if [35 :any "no-axiom reader-symbol?"] [36 :call "vs.analyzer/object-assign" [37 :var "hopts"] [38 :const :other] [39 :const :other]] [40 :var "hopts"]]] [41 :call "vs.analyzer/vs-analyze-children" [42 :var "form"] [43 :var "scope"] [44 :var "nsc"] [45 :var "opts"] [46 :const 1] [47 :const :true]]] [48 :let "_'1" [49 :any "dom reset!"] [50 :var "node"]]]]]]]]]]
-cost none :any 2
+leaf fn 7 "vs.core/num-sub"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "vs.analyzer/call-head-argc"
+leaf fn 11 "allowUnresolved"
+leaf fn 12 "call-head"
+leaf fn 13 "vs.analyzer/object-assign"
+leaf fn 14 "vs.analyzer/vs-analyze"
+leaf fn 15 "vs.analyzer/vs-analyze-children"
+leaf meta 0 "vs.analyzer/vs-analyze-call"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-analyze-call"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01nsc"
+leaf meta 12 "\x01opts"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-call-node"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

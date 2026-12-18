@@ -1,13 +1,17 @@
-=
 assoc
+clojure.core/merge
 clojure.core/nth
 first
 get
+list
 nil?
-not=
 reduce
 some?
+vs.core/num-equals
+vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.cost.infer/arms
 vs.cost.infer/callee
 vs.cost.infer/capped
@@ -17,6 +21,7 @@ vs.cost.infer/lf+
 vs.cost.infer/lf-max
 vs.cost.infer/m-has?
 vs.cost.infer/q
+vs.cost.infer/s-starts?
 vs.cost.infer/sized
 vs.cost.infer/v-every?
 vs.cost.infer/v-from

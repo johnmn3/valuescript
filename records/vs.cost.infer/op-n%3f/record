@@ -2,19 +2,38 @@ vs-record 1
 name vs.cost.infer/op-n?
 source src/vs/cost/infer.vs
 span sha256:3121fad3375743c1ca35799b4ef9e66c8e8b158fe079975d7df9e72014d7006a 90
-module fn fn.wasm sha256:5f7379fd6404af17e01651d98d1e2af00f76a48aa33de8226fd229f7610b0083 828 kind=1
+module fn fn.wasm sha256:00d6c84e36852764bd1d94a8ea81b97d46d2475f13fc7b3ea62944d46474d8d0 1313 kind=1
+module meta meta.wasm sha256:7880754d32a543b5e64e3ffaf6d1a37f63490703802ccf93bf7b7aad9bf811cb 738 kind=0
 leaf fn 0 "\x02:op"
 leaf fn 1 "second"
-leaf fn 2 "values-equal"
+leaf fn 2 "identical?"
 leaf fn 3 "nth"
-leaf fn 4 "count"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-double"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "vs.core/rt-count-raw"
+leaf fn 7 "vs.core/char-count"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-double"
+leaf meta 0 "vs.cost.infer/op-n?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01op-n?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "\x01o"
+leaf meta 11 "\x01argc"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add :long t2 t3] [:Counted t0] [:Seqable t0 t4]] [:fn [[t0 t1 t2] :boolean]]]
 typed 0 any,any,long>any fn$t0
 typed 1 any,any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/op-n?" ["n" "o" "argc"] [1 :let "and__0" [2 :any "no-axiom ="] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom ="] [7 :if [8 :var "and__1"] [9 :any "no-axiom ="] [10 :var "and__1"]]] [11 :var "and__0"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

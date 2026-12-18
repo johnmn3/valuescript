@@ -1,15 +1,29 @@
 vs-record 1
 name vs.core/line-range-lim
 source src/vs/core.vs
-span sha256:ea77a86376efb6ff38fe786d40256d28bfcff0e8c12a3568e01a76f5f32a2f8f 225
-module fn fn.wasm sha256:7aa5cfefee65963a732db79fa4efda35c10b1d994af16784dc151f86e7909ae9 929 kind=1
-leaf fn 0 "vs.core/rt-str-byte-at"
-leaf fn 1 "values-equal"
+span sha256:7cacd53577027c9499a940ca017bf3b961fda6eacfb22a2e4646b596f834449e 241
+module fn fn.wasm sha256:66521c887fffa5085dfcf81b3b29825bc3f815ae4808060c0894212509a69d44 2809 kind=1
+module meta meta.wasm sha256:2d120522085be56a2144bc38b1b7381489d80f38fd2f94f38d8889c6730ba926 670 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/rt-str-byte-at"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.core/num-sub"
+leaf meta 0 "vs.core/line-range-lim"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01line-range-lim"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01n"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :sub t2 :long t3] [:Arith :sub t3 :long t4] [:Join t1 t5 t2] [:Join t4 t3 t5]] [:fn [[t0 t1] t2]]]
-typed 0 any,any>long fn$t0
-typed 1 any,any>double fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/line-range-lim" ["s" "n"] [1 :loop [["e" [2 :var "n"]]] [3 :if [4 :if [5 :any "no-axiom <"] [6 :any "no-axiom ="] [7 :const :false]] [8 :let "e1" [9 :any "no-axiom -"] [10 :recur [11 :if [12 :if [13 :any "no-axiom <"] [14 :any "no-axiom ="] [15 :const :false]] [16 :any "no-axiom -"] [17 :var "e1"]]]] [18 :var "e"]]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,9 +1,9 @@
-=
 assoc
-count
+clojure.core/merge
 deref
 every?
 get
+list
 nil?
 not
 nth
@@ -19,7 +19,13 @@ vs.analyzer/ty-ground-call!
 vs.analyzer/ty-ground?
 vs.analyzer/ty-inst
 vs.analyzer/ty-unify!
+vs.core/char-count
+vs.core/num-equals
+vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/when-core

@@ -2,22 +2,38 @@ vs-record 1
 name vs.meter.schedule/canon-word
 source src/vs/meter/schedule.vs
 span sha256:5a305f41338b1e1c0f39003ed97316c69d771b0782538fc6f396f08d10786dd5 249
-module fn fn.wasm sha256:7f8cd84a76a1b8e564ee0eae780ec0e30f477b6672a82f1818e46a9e1c2e66ed 922 kind=1
+module fn fn.wasm sha256:64f4515d39ad35a0e3161692abe205a6daaa7e103e7ae7da920e2cb9b34c79cd 1055 kind=1
+module meta meta.wasm sha256:ae2110bc508c899e5ac4a75cef8563a67077c1c2fc9bde58cb60e75d5ec69287 729 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
-leaf fn 1 "count"
-leaf fn 2 "charCodeAt"
-leaf fn 3 "vs.meter.schedule/canon-byte?"
-leaf fn 4 "vs.meter.schedule: a character outside \xcf\x83's alphabet in "
-leaf fn 5 "pr-str"
-leaf fn 6 "str"
-leaf fn 7 "\x02:in"
-leaf fn 8 "vs.core/rt-kvmap-own"
-leaf fn 9 "ex-info"
-leaf fn 10 "throw-error"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "charCodeAt"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.meter.schedule/canon-byte?"
+leaf fn 6 "vs.meter.schedule: a character outside \xcf\x83's alphabet in "
+leaf fn 7 "pr-str"
+leaf fn 8 "str"
+leaf fn 9 "\x02:in"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "ex-info"
+leaf fn 12 "throw-error"
+leaf meta 0 "vs.meter.schedule/canon-word"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.meter.schedule"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01canon-word"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] t0]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.meter.schedule/canon-word" ["s"] [1 :let "_" [2 :loop [["i" [3 :const 0]]] [4 :if [5 :any "no-axiom <"] [6 :let "_'1" [7 :if [8 :any "no-axiom not"] [9 :any "op throw"] [10 :const nil]] [11 :recur [12 :any "no-axiom inc"]]] [13 :const nil]]] [14 :var "s"]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

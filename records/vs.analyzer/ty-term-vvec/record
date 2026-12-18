@@ -2,21 +2,34 @@ vs-record 1
 name vs.analyzer/ty-term-vvec
 source src/vs/analyzer.vs
 span sha256:d04b6e6ef91d03f0d86e88947bb065871b90666d11ce12da22910efcdf75eb44 251
-module fn fn.wasm sha256:2066030d623e274a06f930436a0b50d846de8115bf508105393d1685c4184d7c 842 kind=1
+module fn fn.wasm sha256:d6f28c09d683470b016efd2e52abb969116b8f2444cc6aaa32062da3041be2d1 1115 kind=1
+module meta meta.wasm sha256:e9ab073d05ac7a3caa010fc7c2fd37e04b509fb174d11ae75216d8be1280da74 662 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "string?"
 leaf fn 2 "charCodeAt"
-leaf fn 3 "values-equal"
+leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "vs.core/rt-vec-lit"
 leaf fn 5 "vs.analyzer/ty-vvec-into"
-leaf fn 6 "count"
-leaf fn 7 "vs.core/rt-kvmap-own"
-leaf fn 8 "vs.analyzer/ty-vset-into"
-leaf fn 9 "vs.analyzer/ty-cyc-vec"
+leaf fn 6 "vs.core/rt-count-raw"
+leaf fn 7 "vs.core/char-count"
+leaf fn 8 "vs.core/rt-kvmap-own"
+leaf fn 9 "vs.analyzer/ty-vset-into"
+leaf fn 10 "vs.analyzer/ty-cyc-vec"
+leaf meta 0 "vs.analyzer/ty-term-vvec"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-term-vvec"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[:none] [:vec :none]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-term-vvec" ["t"] [1 :if [2 :any "no-axiom string?"] [3 :if [4 :any "no-axiom ="] [5 :op "vector" ["any"] [6 :var "t"]] [7 :op "vector" []]] [8 :let "v" [9 :call "vs.analyzer/ty-vvec-into" [10 :var "t"] [11 :op "vector" []]] [12 :if [13 :any "no-axiom <"] [14 :call "vs.analyzer/ty-cyc-vec" [15 :call "vs.analyzer/ty-vset-into" [16 :var "t"] [17 :op "map" []]]] [18 :var "v"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -3,10 +3,11 @@ name vs.analyzer/ty-mode
 source src/vs/analyzer.vs
 span sha256:b06f19996f02f36d37be0b4071f022bcd985e28be6f69cb8b7b3c0b9731e3cd5 22
 module value value.wasm sha256:5556ef33ae7900d76a4a065c82e0515843baefd8a5285608e0fdb123ad0be3ee 337 kind=2
+module meta meta.wasm sha256:7ce52c84cf50410d2d84898a2bfd7b151aac35ef3a7fca81a3bbb5acc636aa93 409 kind=0
 leaf value 0 "atom"
+leaf meta 0 "vs.analyzer/ty-mode"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom :long]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-mode" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

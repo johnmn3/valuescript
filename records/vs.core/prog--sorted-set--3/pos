@@ -1,5 +1,5 @@
 == fn
 vs-pos 1 relative
-b0+15 2 1 59 1 82 vs.core/prog--vector--3
-b0+37 2 1 35 1 83 vs.core/prog-h-coll-sorted-set
-b0+242 0 0 0 0 0
+b0+31 2 1 59 1 82 vs.core/prog--vector--3
+b0+53 2 1 35 1 83 vs.core/prog-h-coll-sorted-set
+b0+740 0 0 0 0 0

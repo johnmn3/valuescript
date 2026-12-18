@@ -2,18 +2,32 @@ vs-record 1
 name vs.analyzer/meta-form-macro?
 source src/vs/analyzer.vs
 span sha256:044d42e7336e46863136fb19e00b41336ccb9283eec4ed7d27946727df38eb65 613
-module fn fn.wasm sha256:f6608f7c8889c31fc8f18792e38604c7a75fd00806a5550cd494339c9b0c4728 2242 kind=1
+module fn fn.wasm sha256:7c64dabd55a9373ba2999eb55304e38740358d6449c71cb75e7c8b9fea40e6cb 2943 kind=1
+module meta meta.wasm sha256:da6dee7d308b62578fb2ed65f3bebc161fc4e718bd691875155a88152c2b7d16 671 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
-leaf fn 1 "form-count"
-leaf fn 2 "js-nth"
-leaf fn 3 "name"
-leaf fn 4 "macro"
-leaf fn 5 "values-equal"
-leaf fn 6 "true"
-leaf fn 7 "vs.analyzer/meta-form-macro?"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "form-count"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "name"
+leaf fn 6 "macro"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "true"
+leaf fn 9 "vs.analyzer/meta-form-macro?"
+leaf meta 0 "vs.analyzer/meta-form-macro?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01meta-form-macro?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mf"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/meta-form-macro?" ["mf"] [1 :if [2 :any "no-axiom nil?"] [3 :const :false] [4 :if [5 :any "no-axiom form-map?"] [6 :loop [["i" [7 :const 0]]] [8 :if [9 :any "no-axiom <"] [10 :if [11 :let "and__0" [12 :any "no-axiom reader-keyword?"] [13 :if [14 :var "and__0"] [15 :let "and__1" [16 :any "no-axiom ="] [17 :if [18 :var "and__1"] [19 :let "v" [20 :any "no-axiom form-nth"] [21 :let "or__0" [22 :any "no-axiom ="] [23 :if [24 :var "or__0"] [25 :var "or__0"] [26 :let "and__0'1" [27 :any "no-axiom reader-symbol?"] [28 :if [29 :var "and__0'1"] [30 :any "no-axiom ="] [31 :var "and__0'1"]]]]]] [32 :var "and__1"]]] [33 :var "and__0"]]] [34 :const :true] [35 :recur [36 :any "no-axiom +"]]] [37 :const :false]]] [38 :if [39 :any "no-axiom form-list?"] [40 :loop [["i'1" [41 :const 0]]] [42 :if [43 :any "no-axiom <"] [44 :if [45 :call "vs.analyzer/meta-form-macro?" [46 :any "no-axiom form-nth"]] [47 :const :true] [48 :recur [49 :any "no-axiom +"]]] [50 :const :false]]] [51 :const :false]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

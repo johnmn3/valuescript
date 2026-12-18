@@ -1,14 +1,29 @@
 vs-record 1
 name vs.core/prog-h-walk-rec
 source src/vs/core.vs
-span sha256:d8dd4854be9b8df6c95ffeb3407e29f451b972250c8d6785881ef7189d66bac8 204
+span sha256:5b63928baef430ce28d0e192dcea0ec7958bffd659dc6f5d5618a2ff8e5dba29 220
 module fn fn.wasm sha256:2d00a53842da3726c08f837e6b1cb643e31ed96c6579996c7c03675cbc6c54b8 553 kind=1
+module meta meta.wasm sha256:ec8e15defccac1de3a8d6505fb5e1acd13c3b0fa96f9e9edcaa63b50005b4b85 705 kind=0
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-walk-kids"
 leaf fn 2 "vs.core/prog-h-walk-node"
+leaf meta 0 "vs.core/prog-h-walk-rec"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-walk-rec"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01post"
+leaf meta 10 "\x01mode"
+leaf meta 11 "\x01f"
+leaf meta 12 "\x01form"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :boolean :nil] t0 [:any :recursive-type] [:any :call-any]] [:any [:no-summary "vs.core/rt-call1"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-walk-rec" ["post" "mode" "f" "form"] [1 :if [2 :var "post"] [3 :any "no-axiom vs.core/prog-h-walk-node"] [4 :any "no-axiom vs.core/prog-h-walk-kids"]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,14 +1,28 @@
 vs-record 1
 name vs.analyzer/rd-record!
 source src/vs/analyzer.vs
-span sha256:94c35adb6fd96b7486733187aff204ca9c67d75d024015345827fc4e5e16dc99 95
+span sha256:0c2f32243eb1e4035668233ea0110b8791bcf5c06a652817d7e616a18318ea98 107
 module fn fn.wasm sha256:f7d64ee6fdbe882309fa4d3b9e298e0a12bf4d35da89f123814e31ffb79ba5ee 431 kind=1
+module meta meta.wasm sha256:5d932265fac3767ab0ea5b35bf821adfb20067b0391ecb4e760cf6f21db348aa 688 kind=0
 leaf fn 0 "vs.analyzer/accumulator-3"
 leaf fn 1 "vs.analyzer/make-vector"
 leaf fn 2 "vs.analyzer/rd-record-e!"
+leaf meta 0 "vs.analyzer/rd-record!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rd-record!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "\x01kind"
+leaf meta 11 "\x01nsn"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/rd-record!" ["nm" "kind" "nsn"] [1 :call "vs.analyzer/rd-record-e!" [2 :var "nm"] [3 :var "nsn"] [4 :call "vs.analyzer/make-vector" [5 :call "vs.analyzer/accumulator-3" [6 :var "nm"] [7 :var "kind"] [8 :var "nsn"]]]]]
-cost none :callee 5
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

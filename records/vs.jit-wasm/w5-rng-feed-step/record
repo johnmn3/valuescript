@@ -2,26 +2,40 @@ vs-record 1
 name vs.jit-wasm/w5-rng-feed-step
 source src/vs/jit_wasm.vs
 span sha256:3e2a0b8cf28ebf83a5a17c17fb42aa0c0669a0fdbd69137f9f12017e9c4baca3 1092
-module fn fn.wasm sha256:437fcd52e20de3f5a1f0537f429d2cdab861a9bfacdb0203ecd6b4f886febb95 4917 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:e83acc9ceb08ae574021823b38f5820957dc4b3c60aa2fa0f414d4e7907c3e97 7284 kind=1
+module meta meta.wasm sha256:bd5aab5b042353d58d394d2fe2799c655113807df4d93d88ac8d0c441e9285ec 688 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "slot"
 leaf fn 2 "vs.jit-wasm/ir-get"
 leaf fn 3 "vs.jit-wasm/uni-callee-name"
 leaf fn 4 "vs.jit-wasm/w5-rung-opname"
 leaf fn 5 "args"
 leaf fn 6 "vs.jit-wasm/ir-count"
-leaf fn 7 "kind"
-leaf fn 8 "value"
-leaf fn 9 "greater-or-equal"
-leaf fn 10 "less-or-equal"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "kind"
+leaf fn 9 "value"
+leaf fn 10 "vs.core/num-ge"
+leaf fn 11 "vs.core/num-le"
+leaf meta 0 "vs.jit-wasm/w5-rng-feed-step"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-rng-feed-step"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01feed"
+leaf meta 10 "\x01slot"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/ir-local-slot
 inline vs.jit-wasm/w5-rng-lit
 inline vs.jit-wasm/w5-rung-op
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-rng-feed-step" ["feed" "slot"] [1 :if [2 :let "and__0" [3 :any "no-axiom ="] [4 :if [5 :var "and__0"] [6 :any "no-axiom ="] [7 :var "and__0"]]] [8 :const 0] [9 :if [10 :any "no-axiom ="] [11 :let "op" [12 :call "vs.jit-wasm/w5-rung-op" [13 :var "feed"]] [14 :let "argc" [15 :call "vs.jit-wasm/ir-call-argc" [16 :var "feed"]] [17 :if [18 :let "and__0'1" [19 :any "no-axiom ="] [20 :if [21 :var "and__0'1"] [22 :let "and__1" [23 :any "no-axiom ="] [24 :if [25 :var "and__1"] [26 :let "and__2" [27 :any "no-axiom ="] [28 :if [29 :var "and__2"] [30 :any "no-axiom ="] [31 :var "and__2"]]] [32 :var "and__1"]]] [33 :var "and__0'1"]]] [34 :const 1] [35 :if [36 :let "and__0'2" [37 :any "no-axiom ="] [38 :if [39 :var "and__0'2"] [40 :let "and__1'1" [41 :any "no-axiom ="] [42 :if [43 :var "and__1'1"] [44 :let "and__2'1" [45 :any "no-axiom ="] [46 :if [47 :var "and__2'1"] [48 :any "no-axiom ="] [49 :var "and__2'1"]]] [50 :var "and__1'1"]]] [51 :var "and__0'2"]]] [52 :const -1] [53 :if [54 :let "and__0'3" [55 :let "or__0" [56 :any "no-axiom ="] [57 :if [58 :var "or__0"] [59 :var "or__0"] [60 :any "no-axiom ="]]] [61 :if [62 :var "and__0'3"] [63 :any "no-axiom ="] [64 :var "and__0'3"]]] [65 :if [66 :let "and__0'4" [67 :any "no-axiom ="] [68 :if [69 :var "and__0'4"] [70 :any "no-axiom ="] [71 :var "and__0'4"]]] [72 :call "vs.jit-wasm/w5-rng-lit" [73 :call "vs.jit-wasm/call-arg" [74 :var "feed"] [75 :const 1]]] [76 :if [77 :let "and__0'5" [78 :any "no-axiom ="] [79 :if [80 :var "and__0'5"] [81 :any "no-axiom ="] [82 :var "and__0'5"]]] [83 :call "vs.jit-wasm/w5-rng-lit" [84 :call "vs.jit-wasm/call-arg" [85 :var "feed"] [86 :const 0]]] [87 :const :false]]] [88 :const :false]]]]]] [89 :const :false]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

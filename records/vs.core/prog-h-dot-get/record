@@ -1,15 +1,28 @@
 vs-record 1
 name vs.core/prog-h-dot-get
 source src/vs/core.vs
-span sha256:51678e81c3d2b40ab14c2830ac83ad116119bcbe7f97af8a502c9c47e99e7c9e 107
+span sha256:7fa86b01c0c51dbfc5a47cd395761b56a09b5a0d76fbc7f558eb1244d70e5274 123
 module fn fn.wasm sha256:b13739abd100549f83ab634aead36d8d1d43f271fdd0dbd2913a3a1cd1127fa3 533 kind=1
+module meta meta.wasm sha256:865d172cc881016c7a0e2eab13ade81ffff53906b9e551a23f01b0ace028494f 670 kind=0
 leaf fn 0 "vs.core/prog-h-struct?"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/struct-get-arm"
 leaf fn 3 "vs.core/-c2-get3"
+leaf meta 0 "vs.core/prog-h-dot-get"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-dot-get"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01k"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-struct-shape"]]] [:any [:no-summary "vs.core/rt-call3"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-dot-get" ["x" "k"] [1 :if [2 :any "no-axiom vs.core/prog-h-struct?"] [3 :any "no-axiom vs.core/struct-get-arm"] [4 :any "no-axiom vs.core/-c2-get3"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

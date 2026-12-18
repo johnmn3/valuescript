@@ -1,10 +1,9 @@
-+
-<
->
+clojure.core/merge
 deref
 form-count
 form-list?
 form-nth
+list
 nil?
 not
 reader-symbol-name
@@ -22,6 +21,13 @@ vs.analyzer/zh-n
 vs.analyzer/zh-push-helper!
 vs.analyzer/zh-push-var!
 vs.analyzer/zh-top
+vs.core/num-add
+vs.core/num-gt
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/or-core
 vs.reader-host/sym

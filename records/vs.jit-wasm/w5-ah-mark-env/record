@@ -1,31 +1,51 @@
 vs-record 1
 name vs.jit-wasm/w5-ah-mark-env
 source src/vs/jit_wasm.vs
-span sha256:2abe8a07ffad05eb9140dfa6e7e76bafff00a9b3d5896a0fb98bd80635e07793 395
-module fn fn.wasm sha256:ff8e0d0b17047879b85b1948bc2addb3c84f4e0807a0e6c23896fb01c53a124b 2776 kind=1
+span sha256:86e94e6596840087cbbd9e2a11e502e24a7f5276717df309b5788fe92eb8a82a 402
+module fn fn.wasm sha256:7c7365552ba512b66c6376115a6830bd5f3e6bec0a81321d7dea067cb53e372b 9573 kind=1
+module meta meta.wasm sha256:57d3b5b6b31c4fd1015f3df93f75d4a33da8557d76776cc094d3de8ab3ccf475 711 kind=0
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
 leaf fn 3 "vs.jit-wasm/numbox-scratch"
 leaf fn 4 "vs.jit-wasm/w5-env-get"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.jit-wasm/w5-guard-count"
-leaf fn 7 "vs.jit-wasm/w5-ah-cand-kind?"
-leaf fn 8 "vs.jit-wasm/w5-hold-scalar-node?"
-leaf fn 9 "vs.jit-wasm/-ACCB-TK"
-leaf fn 10 "lookup-value"
-leaf fn 11 "greater-or-equal"
-leaf fn 12 "vs.jit-wasm/emit-gap"
-leaf fn 13 "nth"
-leaf fn 14 "vs.jit-wasm/w5-env-put"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.jit-wasm/w5-guard-count"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "vs.jit-wasm/w5-ah-cand-kind?"
+leaf fn 10 "vs.jit-wasm/w5-hold-scalar-node?"
+leaf fn 11 "vs.jit-wasm/-ACCB-TK"
+leaf fn 12 "lookup-value"
+leaf fn 13 "vs.core/num-ge"
+leaf fn 14 "vs.jit-wasm/emit-gap"
+leaf fn 15 "nth"
+leaf fn 16 "vs.core/num-sub"
+leaf fn 17 "vs.core/rt-addr"
+leaf fn 18 "vs.jit-wasm/w5-env-put"
+leaf fn 19 "vs.core/num-lt"
+leaf meta 0 "vs.jit-wasm/w5-ah-mark-env"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-ah-mark-env"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01node"
+leaf meta 11 "\x01env"
+leaf meta 12 "\x01idxs"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-ah-base
 inline vs.jit-wasm/w5-ah-cand?
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Conj [:or :nil t4] :long t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7] [:Seqable [:or :nil t3] t8]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:or :nil t4]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-ah-mark-env" ["mb" "node" "env" "idxs"] [1 :let "n" [2 :call "vs.jit-wasm/ir-call-argc" [3 :var "node"]] [4 :let "base" [5 :call "vs.jit-wasm/w5-ah-base" [6 :var "mb"] [7 :var "env"]] [8 :loop [["i" [9 :const 0]] ["j" [10 :const 0]] ["e" [11 :var "env"]]] [12 :if [13 :any "no-axiom <"] [14 :if [15 :call "vs.jit-wasm/w5-ah-cand?" [16 :var "node"] [17 :var "env"] [18 :var "i"]] [19 :let "idx" [20 :any "no-axiom -"] [21 :recur [22 :any "no-axiom inc"] [23 :any "no-axiom inc"] [24 :call "vs.jit-wasm/w5-env-put" [25 :call "vs.jit-wasm/w5-env-put" [26 :var "e"] [27 :any "no-axiom bit-or"] [28 :any "no-axiom -"]] [29 :any "no-axiom -"] [30 :const 1]]]] [31 :recur [32 :any "no-axiom inc"] [33 :var "j"] [34 :var "e"]]] [35 :var "e"]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Conj [:or :nil t4] [:any [:no-summary "vs.core/rt-addr"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7] [:Seqable [:or :nil t3] t8]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:or :nil t4]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

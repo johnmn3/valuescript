@@ -2,16 +2,30 @@ vs-record 1
 name vs.jit-wasm/w5-objmodel-arm-argc-ok?
 source src/vs/jit_wasm.vs
 span sha256:3454b1859044e18ed3ea07dc101712b86edb00922d9b8c94a014b54aecd6fb12 335
-module fn fn.wasm sha256:f23b2c25fc2b1c6c33121f1c9b67ab8feda8e169cae89a33d675ec0c05058379 1064 kind=1
+module fn fn.wasm sha256:a52ffab792932e30d707f6c3460e2b03194c181e65e1efcbf086b51a91164626 7682 kind=1
+module meta meta.wasm sha256:9123ff098c2b8be99d001457c704987e08d0877700aff620d8895390a098c43e 704 kind=0
 leaf fn 0 "hash-map-has-arm"
-leaf fn 1 "values-equal"
-leaf fn 2 "hash-map-get-arm"
-leaf fn 3 "vector-get-arm"
-leaf fn 4 "vector-nth-arm"
-leaf fn 5 "conj-slab-arm"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "hash-map-get-arm"
+leaf fn 4 "vector-get-arm"
+leaf fn 5 "vector-nth-arm"
+leaf fn 6 "conj-slab-arm"
+leaf meta 0 "vs.jit-wasm/w5-objmodel-arm-argc-ok?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-objmodel-arm-argc-ok?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01name"
+leaf meta 10 "\x01argc"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-objmodel-arm-argc-ok?" ["name" "argc"] [1 :if [2 :any "no-axiom ="] [3 :any "no-axiom ="] [4 :if [5 :any "no-axiom ="] [6 :any "no-axiom ="] [7 :if [8 :any "no-axiom ="] [9 :any "no-axiom ="] [10 :if [11 :any "no-axiom ="] [12 :let "or__0" [13 :any "no-axiom ="] [14 :if [15 :var "or__0"] [16 :var "or__0"] [17 :any "no-axiom ="]]] [18 :if [19 :any "no-axiom ="] [20 :any "no-axiom ="] [21 :any "no-axiom ="]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

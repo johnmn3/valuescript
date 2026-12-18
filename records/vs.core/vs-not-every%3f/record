@@ -3,13 +3,26 @@ name vs.core/vs-not-every?
 source src/vs/core.vs
 span sha256:f2ab2fb06d76d42e96522515b4fc1e08c9177a543ff630fb947131f965f063b0 62
 module fn fn.wasm sha256:e09a0d88bdade168f8584632d86e7890ae61fc07be5dcc62060d4cb86036daf3 1082 kind=1
+module meta meta.wasm sha256:fbf3e1c829dd4e80be60d30a669037decf58203f7d20c07153346ff4e9ddd9fd 674 kind=0
 leaf fn 0 "vs.core/vs-seq"
 leaf fn 1 "vs.core/vs-first"
 leaf fn 2 "vs.core/cons-rest"
+leaf meta 0 "vs.core/vs-not-every?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-not-every?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01pred"
+leaf meta 10 "\x01coll"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/vs-every?
 type 1 [:all [t0 t1] [] [:fn [[[:fn [[[:any [:no-summary "vs.core/vector-nth-arm"]]] t0]] [:or :nil t1]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/vs-not-every?" ["pred" "coll"] [1 :any "no-axiom not"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

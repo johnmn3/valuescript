@@ -3,6 +3,7 @@ name vs.analyzer/ty-prelude-const-ret
 source src/vs/analyzer.vs
 span sha256:c1ee6ce0c468395de6ebe9ad2a4d0c75fa59bcbe9a7c9b7f0f4fedef3b765e0e 296
 module fn fn.wasm sha256:4701e93b472ac6a4afd3c9fa0ef6e8930001394dd34ea2665d0abf0a92d6c328 1044 kind=1
+module meta meta.wasm sha256:e3c0df6e0a6321cd15a3dbdbaa4cf035445ac6d8b8168e2891f6b4ad02b0df79 703 kind=0
 leaf fn 0 "vs.analyzer/ty-const-rets"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -13,9 +14,22 @@ leaf fn 6 "vs.core/rt-vec-lit"
 leaf fn 7 "assoc"
 leaf fn 8 "reset!"
 leaf fn 9 "nth"
+leaf meta 0 "vs.analyzer/ty-prelude-const-ret"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-prelude-const-ret"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "\x01t"
+leaf meta 11 "\x01n"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25] [[:Conj t10 t4 t11] [:Conj t12 t13 t14] [:Conj t15 t16 t17] [:Conj t3 t4 t5] [:Conj t6 t4 t7] [:Conj t8 t4 t9] [:Counted t13] [:Counted t18] [:Counted t4] [:Counted t8] [:Join :nil t19 t20] [:Join [:tuple :string] t14 t12] [:Join [:tuple] t11 t10] [:Join [:tuple] t17 t15] [:Join [:tuple] t5 t3] [:Join [:tuple] t7 t6] [:Join [:tuple] t9 t8] [:Join [:vec t24] [:vec t13] [:tuple]] [:Join t20 :nil t22] [:Join t21 :nil t19] [:Join t22 :nil t23] [:Join t4 :nil t21] [:Seqable t1 t18] [:Seqable t13 t16] [:Seqable t15 t24] [:Seqable t18 t25] [:Seqable t25 t4] [:Seqable t4 t4] [:Seqable t8 t13]] [:fn [[t0 t1 t2] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-prelude-const-ret" ["nm" "t" "n"] [1 :let "by" [2 :any "dom get"] [3 :let "hit" [4 :if [5 :any "no-axiom nil?"] [6 :const nil] [7 :any "dom get"]] [8 :if [9 :any "no-axiom nil?"] [10 :let "r" [11 :call "vs.analyzer/ty-const-ret" [12 :var "t"] [13 :var "n"]] [14 :let "_" [15 :any "dom reset!"] [16 :var "r"]]] [17 :any "dom nth"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

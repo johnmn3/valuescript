@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog--apply--2
 source src/vs/core.vs
-span sha256:7d27cef4e69052bce47a5dabed27489b85d91c6e7d98e5b263198a3cf062ab4e 65
+span sha256:c0f13ad6fcf428291548be568caebaa36bcb1b1238ff38e33da3f34442cfdf2b 73
 module fn fn.wasm sha256:15fc5716a2bdcf1062b7c6299db8881b7603e5920400899d9380de8bbd0bf0b5 830 kind=1
+module meta meta.wasm sha256:4ba37c0c4781bf59488a197f59b5f5346aefb9f954dda5b772fc3ec25a56df19 670 kind=0
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/rt-var?"
 leaf fn 2 "vs.core/rt-var-get"
@@ -10,10 +11,22 @@ leaf fn 3 "vs.core/rt-lazy?"
 leaf fn 4 "vs.core/prog--cons"
 leaf fn 5 "vs.core/prog-h-hof-lzapply"
 leaf fn 6 "vs.core/prog-h-hof-apply-eager"
+leaf meta 0 "vs.core/prog--apply--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--apply--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01c"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-hof-apply
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-cell-first"]]] [:any [:no-summary "vs.core/rt-nil"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--apply--2" ["f" "c"] [1 :any "no-axiom vs.core/prog-h-hof-apply"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

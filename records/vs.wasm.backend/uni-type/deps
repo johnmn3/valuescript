@@ -1,9 +1,15 @@
--
-=
+clojure.core/merge
+list
 vs.compiler-utils/dsl-list0
 vs.compiler-utils/dsl-list1
 vs.compiler-utils/dsl-list2
 vs.compiler-utils/form-repeat
 vs.compiler-utils/vec-form
+vs.core/num-equals
+vs.core/num-sub
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core

@@ -3,10 +3,20 @@ name vs.cost.axioms/plain
 source src/vs/cost/axioms.vs
 span sha256:ee4500a99f22d1d46dcd852ed646d1eef4e020bc9eeab9c89c7db4edcbeb9b97 90
 module value value.wasm sha256:cdf82a379e11d4ca6bb6f6228266746951857b830a631b4ad4e54c6327bf170e 385 kind=2
+module meta meta.wasm sha256:70ff4cefc819d435119a1eee241537086684e41b1152b52feffe064122e899a9 613 kind=0
 leaf value 0 "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.-/:"
+leaf meta 0 "vs.cost.axioms/plain"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.axioms"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01plain"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 :string
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.axioms/plain" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

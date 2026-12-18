@@ -2,17 +2,31 @@ vs-record 1
 name vs.analyzer/eo-self-find
 source src/vs/analyzer.vs
 span sha256:d1194629b8cef86b468d30856c03c78bebf21bd15a3a3ef8617c93e76142286c 315
-module fn fn.wasm sha256:50c5a654f27eb25580f246c35f067b8622220f0ae5e9a8f5b443df3cb955e719 899 kind=1
+module fn fn.wasm sha256:56effca13782562f650c636d66b3ab57be8890a148509911dbed178d650e4761 1048 kind=1
+module meta meta.wasm sha256:4d3af6ee2ba38f7fb9b278bebaecdc88f0737b185f68b3097425941e0875279d 665 kind=0
 leaf fn 0 "vs.analyzer/eo-self-ents"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "count"
-leaf fn 4 "nth"
-leaf fn 5 "less-than"
-leaf fn 6 "values-equal"
+leaf fn 3 "vs.core/rt-count-raw"
+leaf fn 4 "vs.core/char-count"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "nth"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/eo-self-find"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-self-find"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01argc"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-self-find" ["argc"] [1 :let "es" [2 :any "dom deref"] [3 :loop [["i" [4 :const 0]]] [5 :if [6 :any "no-axiom <"] [7 :let "e" [8 :any "dom nth"] [9 :if [10 :if [11 :any "dom nth"] [12 :any "no-axiom not"] [13 :any "no-axiom ="]] [14 :var "e"] [15 :recur [16 :any "no-axiom +"]]]] [17 :const nil]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

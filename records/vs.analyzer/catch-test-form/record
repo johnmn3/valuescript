@@ -1,33 +1,49 @@
 vs-record 1
 name vs.analyzer/catch-test-form
 source src/vs/analyzer.vs
-span sha256:c002c03222188c05f5d6fc0bd81b34f9d6532d97e1b789e00ad0d5f809a29ed8 461
-module fn fn.wasm sha256:7e75b68ad6c69573ce6e494cc06b879cbcdd45c5f86712f356d7eae601c9fe71 2174 kind=1
+span sha256:f513e95b57077e5ebdac837fb95b449e3b8265e905c4760c02098a5e84c0abc8 485
+module fn fn.wasm sha256:513a1e37b7d8266b36ff65a61e5dcdf4439fe0c261cafe208c62a8328e2c1e41 2297 kind=1
+module meta meta.wasm sha256:cb1a5180215ddb43875fdd9f7181709d6fff1a995d572bbc2b9038db6bc0125b 710 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "vs.analyzer/catch-class-name"
-leaf fn 3 "vs.analyzer/try-default-catch?"
-leaf fn 4 "prog-h-catch?"
-leaf fn 5 "vs.core"
-leaf fn 6 "vs.reader-host/sym"
-leaf fn 7 "vs.analyzer/reader-accum-new"
-leaf fn 8 "vs.analyzer/reader-accum-push"
-leaf fn 9 "vs.analyzer/make-list"
-leaf fn 10 "vs.analyzer/catch-predicate?"
-leaf fn 11 "Unable to resolve classname: "
-leaf fn 12 "null"
-leaf fn 13 "/"
-leaf fn 14 "str"
-leaf fn 15 ":"
-leaf fn 16 "name"
-leaf fn 17 "vs.reader/reader-error!"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/catch-class-name"
+leaf fn 4 "vs.analyzer/try-default-catch?"
+leaf fn 5 "prog-h-catch?"
+leaf fn 6 "vs.core"
+leaf fn 7 "vs.reader-host/sym"
+leaf fn 8 "vs.analyzer/reader-accum-new"
+leaf fn 9 "vs.analyzer/reader-accum-push"
+leaf fn 10 "vs.analyzer/make-list"
+leaf fn 11 "vs.analyzer/catch-predicate?"
+leaf fn 12 "Unable to resolve classname: "
+leaf fn 13 "null"
+leaf fn 14 "/"
+leaf fn 15 "str"
+leaf fn 16 ":"
+leaf fn 17 "name"
+leaf fn 18 "vs.reader/reader-error!"
+leaf meta 0 "vs.analyzer/catch-test-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01catch-test-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "\x01ev"
+leaf meta 11 "\x01scope"
+leaf meta 12 "\x01ns"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/try-show
 inline vs.analyzer/vs-compile-error!
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/catch-test-form" ["c" "ev" "scope" "ns"] [1 :let "t" [2 :if [3 :any "no-axiom >"] [4 :any "no-axiom form-nth"] [5 :const nil]] [6 :let "cls" [7 :if [8 :any "no-axiom reader-symbol?"] [9 :call "vs.analyzer/catch-class-name" [10 :var "t"] [11 :var "ns"]] [12 :const nil]] [13 :if [14 :call "vs.analyzer/try-default-catch?" [15 :var "c"]] [16 :const :true] [17 :if [18 :any "no-axiom not"] [19 :call "vs.analyzer/make-list" [20 :call "vs.analyzer/accumulator-3" [21 :call "vs.reader-host/sym" [22 :const :other] [23 :const :other]] [24 :var "cls"] [25 :var "ev"]]] [26 :if [27 :call "vs.analyzer/catch-predicate?" [28 :var "t"] [29 :var "scope"] [30 :var "ns"]] [31 :call "vs.analyzer/make-list" [32 :call "vs.analyzer/accumulator-2" [33 :var "t"] [34 :var "ev"]]] [35 :call "vs.analyzer/vs-compile-error!" [36 :any "str of other than a text and a raw number"]]]]]]]]
-cost none :any 3
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t2] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,17 +2,31 @@ vs-record 1
 name vs.analyzer/java-import-form?
 source src/vs/analyzer.vs
 span sha256:767004a852b61e6592f4b2ad26c90a451cd598ae236f8c9d7e5027e2ff5d5a36 235
-module fn fn.wasm sha256:5faf34b8e77d85766fd7bec2a140859b1c40d1f4200eca3b4f834b19901efb11 1429 kind=1
+module fn fn.wasm sha256:ddc0874008422e00349b7be574a4a449445bdfc5a5a31db7f3114e2f52c8369b 1451 kind=1
+module meta meta.wasm sha256:6f3deca17732a0405d5da7e149d4a8a429dcda765a9c023e0b9db01e4b9bdd64 704 kind=0
 leaf fn 0 "import"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.analyzer-scope/sc-lookup"
 leaf fn 3 "vs.analyzer-scope/bind-scope"
 leaf fn 4 "local"
 leaf fn 5 "vs.analyzer-scope/nsc-defs-has?"
+leaf meta 0 "vs.analyzer/java-import-form?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01java-import-form?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01head"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/scope-local
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/java-import-form?" ["head" "scope" "ns"] [1 :let "and__0" [2 :any "no-axiom reader-symbol?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom nil?"] [7 :if [8 :var "and__1"] [9 :let "and__2" [10 :any "no-axiom ="] [11 :if [12 :var "and__2"] [13 :let "and__3" [14 :any "no-axiom nil?"] [15 :if [16 :var "and__3"] [17 :any "no-axiom not"] [18 :var "and__3"]]] [19 :var "and__2"]]] [20 :var "and__1"]]] [21 :var "and__0"]]]]
-cost none :any 2
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t1] [:or :boolean :nil]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

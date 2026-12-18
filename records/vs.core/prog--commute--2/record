@@ -3,10 +3,23 @@ name vs.core/prog--commute--2
 source src/vs/core.vs
 span sha256:02c1472220815fd4287fcc6e2625b41b06d47b2d2886e15870a9bfa4dbb9c6f2 51
 module fn fn.wasm sha256:1907600b57c9bce9f33683281dfc4fcf496225aa687026ac7d5461c218dabd55 355 kind=1
+module meta meta.wasm sha256:bb0684d688b77b60d16b8ccc73d569db321a6430ebf719d0420708ac9d7b4719 674 kind=0
 leaf fn 0 "vs.core/prog-h-alter"
+leaf meta 0 "vs.core/prog--commute--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--commute--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01r"
+leaf meta 10 "\x01f"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.core/rt-hof-at"]]] [:any [:no-summary "vs.core/rt-nil"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--commute--2" ["r" "f"] [1 :any "no-axiom vs.core/prog-h-alter"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

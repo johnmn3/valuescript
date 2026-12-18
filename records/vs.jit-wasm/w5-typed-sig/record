@@ -2,8 +2,9 @@ vs-record 1
 name vs.jit-wasm/w5-typed-sig
 source src/vs/jit_wasm.vs
 span sha256:2a8c2bfafaeffc7263b312bf3dbdb645b18321a04b08301f0cf343ef99e4cf2a 803
-module fn fn.wasm sha256:2fe7d832f154454032765f0af3f4089029200f973e132e64fa806716b8e772de 2792 kind=1
-leaf fn 0 "values-not-equal"
+module fn fn.wasm sha256:5391eb32d07d4841dd1cbd5a593780ba3f67d8f81088c1c9b20c85dc0fd04381 5911 kind=1
+module meta meta.wasm sha256:85e2e1aff70d9165a0a63cecb398da937ecd7868006a0d00c4d13989bcb55982 679 kind=0
+leaf fn 0 "vs.core/num-not-equals"
 leaf fn 1 "vs.jit-wasm/uni-callee-name"
 leaf fn 2 "vs.jit-wasm/w5-typed-sigs-fn"
 leaf fn 3 "lookup-value"
@@ -13,23 +14,38 @@ leaf fn 6 "vs.analyzer/ty-typed-sigs"
 leaf fn 7 "args"
 leaf fn 8 "vs.jit-wasm/ir-get"
 leaf fn 9 "vs.jit-wasm/ir-count"
-leaf fn 10 "count"
-leaf fn 11 "values-equal"
-leaf fn 12 "vs.jit-wasm/w5-rung-mt"
-leaf fn 13 "long"
-leaf fn 14 "double"
-leaf fn 15 "conj"
-leaf fn 16 "vs.core/rt-supersede"
-leaf fn 17 "nth"
-leaf fn 18 "any"
-leaf fn 19 "vs.core/rt-vec-lit"
+leaf fn 10 "vs.core/rt-count-raw"
+leaf fn 11 "vs.core/char-count"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.jit-wasm/w5-rung-mt"
+leaf fn 14 "vs.core/num-equals"
+leaf fn 15 "long"
+leaf fn 16 "double"
+leaf fn 17 "conj"
+leaf fn 18 "vs.core/rt-supersede"
+leaf fn 19 "vs.core/num-lt"
+leaf fn 20 "nth"
+leaf fn 21 "any"
+leaf fn 22 "vs.core/rt-vec-lit"
+leaf meta 0 "vs.jit-wasm/w5-typed-sig"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-typed-sig"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01env"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-typed-arg-name
 inline vs.jit-wasm/w5-typed-sigs
-type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] [:or :nil [:tuple :long [:any [:no-summary "vs.analyzer/ty-typed-sigs"]]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-typed-sig" ["node" "env"] [1 :if [2 :any "no-axiom not="] [3 :const nil] [4 :let "nm" [5 :call "vs.jit-wasm/uni-callee-name" [6 :var "node"]] [7 :let "sigs" [8 :if [9 :any "no-axiom nil?"] [10 :op "vector" []] [11 :call "vs.jit-wasm/w5-typed-sigs" [12 :var "nm"]]] [13 :let "argc" [14 :call "vs.jit-wasm/ir-call-argc" [15 :var "node"]] [16 :if [17 :any "no-axiom ="] [18 :const nil] [19 :let "as" [20 :loop [["i" [21 :const 0]] ["acc" [22 :op "vector" []]]] [23 :if [24 :any "no-axiom <"] [25 :recur [26 :any "no-axiom +"] [27 :any "conj-receiver"]] [28 :var "acc"]]] [29 :loop [["k" [30 :const 0]]] [31 :if [32 :any "no-axiom <"] [33 :let "s" [34 :any "dom nth"] [35 :let "ps" [36 :any "dom nth"] [37 :if [38 :if [39 :any "no-axiom ="] [40 :loop [["i'1" [41 :const 0]]] [42 :if [43 :any "no-axiom <"] [44 :if [45 :let "or__0" [46 :any "no-axiom ="] [47 :if [48 :var "or__0"] [49 :var "or__0"] [50 :any "no-axiom ="]]] [51 :recur [52 :any "no-axiom +"]] [53 :const :false]] [54 :const :true]]] [55 :const :false]] [56 :op "vector" ["raw" "any"] [57 :var "k"] [58 :var "s"]] [59 :recur [60 :any "no-axiom +"]]]]] [61 :const nil]]]]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] [:or :nil [:tuple :long [:any :ambiguous]]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

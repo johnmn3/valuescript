@@ -3,13 +3,26 @@ name vs.ir/ir-hashbuf-f64
 source src/vs/ir.vs
 span sha256:294c90e76f852aa1bf9404469c2eaf3bbbeefca70ac31b3e07bf74e7600109e0 130
 module fn fn.wasm sha256:cdf483c01bc8527c1942c1406797fbe61b04fba236b45444cdf36cd16d6ab8ef 422 kind=1
+module meta meta.wasm sha256:06ba582bb9f33792c0380d0950f80a8ed479cbcf68e3281aa342912c6604d7e5 668 kind=0
 leaf fn 0 "vs.ir/__vs-f64ToI32Pair"
 leaf fn 1 "aget"
 leaf fn 2 "vs.ir/-ir-hb-i32le"
+leaf meta 0 "vs.ir/ir-hashbuf-f64"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.ir"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ir-hashbuf-f64"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01buf"
+leaf meta 10 "\x01v"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.ir/vs-float64-to-int32-pair
 type 1 [:all [t0] [] [:fn [[:char t0] :string]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.ir/ir-hashbuf-f64" ["buf" "v"] [1 :let "p" [2 :call "vs.ir/vs-float64-to-int32-pair" [3 :var "v"]] [4 :call "vs.ir/-ir-hb-i32le" [5 :call "vs.ir/-ir-hb-i32le" [6 :var "buf"] [7 :any "dom aget"]] [8 :any "dom aget"]]]]
-cost none :callee 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

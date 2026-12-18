@@ -2,14 +2,27 @@ vs-record 1
 name vs.jit-wasm/-cid-hex4
 source src/vs/jit_wasm.vs
 span sha256:a8dadcfc156dc047848d5ad1fcd590c7cfd69d5140b96b7db329e3495fe707e1 368
-module fn fn.wasm sha256:2a301aa3807fd76006453cebfeec9abf8651efa973deafc3a5ba3c85b71bdd2b 756 kind=1
-leaf fn 0 "vs.ir/-ir-hex-digit"
-leaf fn 1 "str"
-leaf fn 2 "vs.core/rt-lng-bits"
+module fn fn.wasm sha256:5073e16855e7ce3afe4afd253d65a7c29b9436fa950fee60b40c3ce88dc20e1e 1848 kind=1
+module meta meta.wasm sha256:fa5164590d910b4ab86cf1e9775f7e9fe00c6390a882df7c382c9094394480e4 656 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.ir/-ir-hex-digit"
+leaf fn 2 "str"
+leaf fn 3 "vs.core/num-bnot"
+leaf meta 0 "vs.jit-wasm/-cid-hex4"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-cid-hex4"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[:long] :string]]
 typed 0 long>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/-cid-hex4" ["x"] [1 :any "no-axiom str"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

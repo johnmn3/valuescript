@@ -1,32 +1,47 @@
 vs-record 1
 name vs.core/prog--into-array--1
 source src/vs/core.vs
-span sha256:a20ea0a25fc48f86e4d9ef0ae7971405e9561e1aa381c2469a6bd7634ee06b35 147
-module fn fn.wasm sha256:27420b257dbe38783e1c8d9002547250d7daf0ad0168ff1305a771654ed30e2f 1655 kind=1
+span sha256:a0a5119c46784c0eddb1b8dce49d559bf8c83981082e79d34ea3ce9846918741 155
+module fn fn.wasm sha256:83e0d89fc6172d505b0ee1b248598557b56fbe9805450d18f5fedd96c79711d9 1763 kind=1
+module meta meta.wasm sha256:f9e48afc97dfa9f73579fd7c37ec52df096395e51fe2860be5a8bf178aa598a6 668 kind=0
 leaf fn 0 "vs.core/prog--first"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/prog-h-class-name"
 leaf fn 3 "java.lang.Object"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 " vs-arr-classes"
 leaf fn 6 "vs.core/rt-var-find"
 leaf fn 7 "vs.core/rt-vec0"
 leaf fn 8 "vs.core/rt-vcount"
-leaf fn 9 "vs.core/rt-seqat"
-leaf fn 10 "vs.core/rt-vconj"
-leaf fn 11 "vs.core/rt-var-set!"
-leaf fn 12 "identity"
-leaf fn 13 "vs.core/rt-accnew"
-leaf fn 14 "vs.core/prog--seq"
-leaf fn 15 "vs.core/rt-arr-kind!"
-leaf fn 16 "vs.core/prog-h-arr-store"
-leaf fn 17 "vs.core/rt-accpush"
-leaf fn 18 "vs.core/prog--next"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "vs.core/rt-seqat"
+leaf fn 12 "vs.core/rt-vconj"
+leaf fn 13 "vs.core/rt-var-set!"
+leaf fn 14 "vs.core/num-add"
+leaf fn 15 "identity"
+leaf fn 16 "vs.core/rt-accnew"
+leaf fn 17 "vs.core/prog--seq"
+leaf fn 18 "vs.core/rt-arr-kind!"
+leaf fn 19 "vs.core/prog-h-arr-store"
+leaf fn 20 "vs.core/rt-accpush"
+leaf fn 21 "vs.core/prog--next"
+leaf meta 0 "vs.core/prog--into-array--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--into-array--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-arr-class-kind
 inline vs.core/prog-h-arr-from
 type 1 [:fn [[[:any [:no-summary "vs.core/frame-slot-offset"]]] [:any [:no-summary "vs.core/rt-arr-kind!"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--into-array--1" ["s"] [1 :let "f" [2 :any "no-axiom vs.core/prog--first"] [3 :any "no-axiom vs.core/prog-h-arr-from"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

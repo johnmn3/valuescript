@@ -3,15 +3,27 @@ name vs.analyzer/cvw-reader-name?
 source src/vs/analyzer.vs
 span sha256:0c9a51503fb7e597ed77a47601004c6725e6b4acca05803440d66c9d09cd31da 165
 module fn fn.wasm sha256:18828e557c3bf858daf6d88995df9c4a0b07e2449ccc68ec50ad8a79320d48de 806 kind=1
+module meta meta.wasm sha256:a71bf3bbbe74a89ffc690fbab145203679487b00773cdabf7995debd87ef06a9 670 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "vs.analyzer/form-mentions?"
 leaf fn 2 "first"
 leaf fn 3 "second"
 leaf fn 4 "peek"
 leaf fn 5 "get"
+leaf meta 0 "vs.analyzer/cvw-reader-name?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cvw-reader-name?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01b"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "form-nth"]]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cvw-reader-name?" ["b"] [1 :let "or__0" [2 :call "vs.analyzer/form-mentions?" [3 :var "b"] [4 :const :other]] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :let "or__1" [9 :call "vs.analyzer/form-mentions?" [10 :var "b"] [11 :const :other]] [12 :if [13 :var "or__1"] [14 :var "or__1"] [15 :let "or__2" [16 :call "vs.analyzer/form-mentions?" [17 :var "b"] [18 :const :other]] [19 :if [20 :var "or__2"] [21 :var "or__2"] [22 :let "or__3" [23 :call "vs.analyzer/form-mentions?" [24 :var "b"] [25 :const :other]] [26 :if [27 :var "or__3"] [28 :var "or__3"] [29 :call "vs.analyzer/form-mentions?" [30 :var "b"] [31 :const :other]]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

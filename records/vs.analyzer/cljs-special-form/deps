@@ -1,9 +1,8 @@
-=
->
-count
+clojure.core/merge
 form-count
 form-nth
 form-vector?
+list
 nil?
 not
 reader-symbol-name
@@ -29,7 +28,14 @@ vs.analyzer/form-slice
 vs.analyzer/make-list
 vs.analyzer/reader-symbol
 vs.analyzer/scope-local
+vs.core/char-count
+vs.core/num-equals
+vs.core/num-gt
+vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core

@@ -2,12 +2,13 @@ vs-record 1
 name vs.jit-wasm/w5-why-impure
 source src/vs/jit_wasm.vs
 span sha256:2b4108eb05c026bd82eb8e82b863e2620766d2742f770bf3a9d43931e26794de 2005
-module fn fn.wasm sha256:994c963f2f9ca0acd055319e26cb8415019997f30cb85f7937ab5aabc0765bc7 7599 kind=1
+module fn fn.wasm sha256:f13700cf30d29d0d7e1e6829f836ed5e788eb73a5c142a66b6c58e40c950e271 11874 kind=1
 module clo-9312569f7ccc32dc clo-9312569f7ccc32dc.wasm sha256:a09a2fbd7b191212a3bf8b67cd644be6ef711e5d9ab57ce1d5204c7a2d9e70ff 463 kind=1 cid=clo-9312569f7ccc32dc capc=1 argc=1
-module clo-160455f38b6880ba clo-160455f38b6880ba.wasm sha256:16789d14e511ea3a660adbbc5e44be097bde9314aa798d1622e6a5f444d13957 357 kind=1 cid=clo-160455f38b6880ba capc=1 argc=1
+module clo-160455f38b6880ba clo-160455f38b6880ba.wasm sha256:747d0b4aa8865609a64500425bf3392945b53028bd54453e3abd90c9d4e1beb5 395 kind=1 cid=clo-160455f38b6880ba capc=1 argc=1
 module clo-5fb0e0e3e1b6d0d6 clo-5fb0e0e3e1b6d0d6.wasm sha256:6319c1fa36d7d4757125b0014de6565a901880bb85ad21ac0428b2f40a5ea641 462 kind=1 cid=clo-5fb0e0e3e1b6d0d6 capc=1 argc=1
-module clo-14ca029b227d4cb8 clo-14ca029b227d4cb8.wasm sha256:114bfb85e8a17a02a081a0cb6f00d84ea559097051b79060ce38bbc19b60e0ef 439 kind=1 cid=clo-14ca029b227d4cb8 capc=1 argc=1
-leaf fn 0 "values-equal"
+module clo-14ca029b227d4cb8 clo-14ca029b227d4cb8.wasm sha256:7e6f80cb796495e44d5705c3e8bfcf0f7bcf285d9ac9cd53dda950c5e6b2581f 542 kind=1 cid=clo-14ca029b227d4cb8 capc=1 argc=1
+module meta meta.wasm sha256:5e2ea52b2b9c302d4e013104a5bb5c5a9fcbde399baea664770656a1314e20de 681 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "test"
 leaf fn 2 "vs.jit-wasm/ir-get"
 leaf fn 3 "vs.jit-wasm/w5-rung-test?"
@@ -19,30 +20,33 @@ leaf fn 8 "else"
 leaf fn 9 "clo-9312569f7ccc32dc"
 leaf fn 10 "forms"
 leaf fn 11 "vs.jit-wasm/ir-count"
-leaf fn 12 "clo-160455f38b6880ba"
-leaf fn 13 "vs.jit-wasm/-ir-node-block?"
-leaf fn 14 "vs.jit-wasm/-ir-slab-get"
-leaf fn 15 "vs.jit-wasm/w5-sc-pure?"
-leaf fn 16 "vs.jit-wasm/w5-sc-numeric-call?"
-leaf fn 17 "vs.jit-wasm/w5-rung-mt"
-leaf fn 18 "vs.jit-wasm/w5-sc-door-call?"
-leaf fn 19 "door:"
-leaf fn 20 "vs.jit-wasm/uni-callee-name"
-leaf fn 21 "str"
-leaf fn 22 "clo-5fb0e0e3e1b6d0d6"
-leaf fn 23 "vs.jit-wasm/w5-rung-opname"
-leaf fn 24 "greater-or-equal"
-leaf fn 25 "less-or-equal"
-leaf fn 26 "boxed-arm:"
-leaf fn 27 "call:"
-leaf fn 28 "vs.jit-wasm/w5-sc-elide?"
-leaf fn 29 "clo-14ca029b227d4cb8"
-leaf fn 30 "bindings"
-leaf fn 31 "body"
-leaf fn 32 "vs.jit-wasm/w5-let-env"
-leaf fn 33 "vs.jit-wasm/w5-loop-mts"
-leaf fn 34 "vs.jit-wasm/w5-loop-env"
-leaf fn 35 "node-key:"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/num-lt"
+leaf fn 14 "clo-160455f38b6880ba"
+leaf fn 15 "vs.jit-wasm/-ir-node-block?"
+leaf fn 16 "vs.jit-wasm/-ir-slab-get"
+leaf fn 17 "vs.jit-wasm/w5-sc-pure?"
+leaf fn 18 "vs.jit-wasm/w5-sc-numeric-call?"
+leaf fn 19 "vs.jit-wasm/w5-rung-mt"
+leaf fn 20 "vs.jit-wasm/w5-sc-door-call?"
+leaf fn 21 "door:"
+leaf fn 22 "vs.jit-wasm/uni-callee-name"
+leaf fn 23 "str"
+leaf fn 24 "clo-5fb0e0e3e1b6d0d6"
+leaf fn 25 "vs.jit-wasm/w5-rung-opname"
+leaf fn 26 "vs.core/num-ge"
+leaf fn 27 "vs.core/num-le"
+leaf fn 28 "boxed-arm:"
+leaf fn 29 "call:"
+leaf fn 30 "vs.jit-wasm/w5-sc-elide?"
+leaf fn 31 "clo-14ca029b227d4cb8"
+leaf fn 32 "bindings"
+leaf fn 33 "vs.core/num-bnot"
+leaf fn 34 "body"
+leaf fn 35 "vs.jit-wasm/w5-let-env"
+leaf fn 36 "vs.jit-wasm/w5-loop-mts"
+leaf fn 37 "vs.jit-wasm/w5-loop-env"
+leaf fn 38 "node-key:"
 leaf clo-9312569f7ccc32dc 0 "forms"
 leaf clo-9312569f7ccc32dc 1 "vs.jit-wasm/ir-get"
 leaf clo-160455f38b6880ba 0 "vs.jit-wasm/w5-recur-arg"
@@ -50,6 +54,23 @@ leaf clo-5fb0e0e3e1b6d0d6 0 "args"
 leaf clo-5fb0e0e3e1b6d0d6 1 "vs.jit-wasm/ir-get"
 leaf clo-14ca029b227d4cb8 0 "bindings"
 leaf clo-14ca029b227d4cb8 1 "vs.jit-wasm/ir-get"
+leaf clo-14ca029b227d4cb8 2 "vs.core/num-mul"
+leaf clo-14ca029b227d4cb8 3 "vs.core/num-add"
+leaf meta 0 "vs.jit-wasm/w5-why-impure"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-why-impure"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01env"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/bind-init
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/forms-count
@@ -66,8 +87,5 @@ inline vs.jit-wasm/w5-sc-int-true?
 inline vs.jit-wasm/w5-sc-rung-call?
 inline vs.jit-wasm/w5-why-impure-n
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3] [:Counted [:or :nil t1]] [:Join :nil t4 t5] [:Join :nil t6 t7] [:Join :nil t7 [:or :nil t2]] [:Join :nil t8 t9] [:Join :string t10 t8] [:Join [:or :nil t18] :string t10] [:Join [:or :nil t18] t16 t19] [:Join [:or :nil t18] t19 t17] [:Join [:or :nil t2] t18 t4] [:Join [:or :nil t2] t2 t12] [:Join t12 t13 t14] [:Join t12 t2 t13] [:Join t14 t17 t6] [:Join t2 :nil [:or :nil t18]] [:Join t5 :string t11] [:Join t5 t11 t15] [:Join t9 t15 t16] [:Seqable [:or :nil t1] t20]] [:fn [[[:or :nil t0] [:or :nil t1]] [:or :nil t2]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-why-impure" ["node" "env"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :let "tn" [5 :call "vs.jit-wasm/ir-type-key" [6 :var "node"]] [7 :if [8 :let "or__0" [9 :any "no-axiom ="] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :any "no-axiom ="]]] [14 :const nil] [15 :if [16 :any "no-axiom ="] [17 :if [18 :call "vs.jit-wasm/w5-sc-int-true?" [19 :call "vs.jit-wasm/ir-if-test" [20 :var "node"]] [21 :var "env"]] [22 :let "r" [23 :call "vs.jit-wasm/w5-why-impure" [24 :call "vs.jit-wasm/call-arg" [25 :call "vs.jit-wasm/ir-if-test" [26 :var "node"]] [27 :const 0]] [28 :var "env"]] [29 :if [30 :any "no-axiom nil?"] [31 :call "vs.jit-wasm/w5-why-impure" [32 :call "vs.jit-wasm/ir-if-then" [33 :var "node"]] [34 :var "env"]] [35 :var "r"]]] [36 :let "r'1" [37 :call "vs.jit-wasm/w5-why-impure" [38 :call "vs.jit-wasm/ir-if-test" [39 :var "node"]] [40 :var "env"]] [41 :if [42 :any "no-axiom nil?"] [43 :let "r2" [44 :call "vs.jit-wasm/w5-why-impure" [45 :call "vs.jit-wasm/ir-if-then" [46 :var "node"]] [47 :var "env"]] [48 :if [49 :any "no-axiom nil?"] [50 :call "vs.jit-wasm/w5-why-impure" [51 :call "vs.jit-wasm/ir-if-else" [52 :var "node"]] [53 :var "env"]] [54 :var "r2"]]] [55 :var "r'1"]]]] [56 :if [57 :any "no-axiom ="] [58 :call "vs.jit-wasm/w5-why-impure-n" [59 :fn []] [60 :call "vs.jit-wasm/forms-count" [61 :var "node"]] [62 :var "env"]] [63 :if [64 :any "no-axiom ="] [65 :call "vs.jit-wasm/w5-why-impure-n" [66 :fn []] [67 :call "vs.jit-wasm/recur-argc" [68 :var "node"]] [69 :var "env"]] [70 :if [71 :any "no-axiom ="] [72 :if [73 :call "vs.jit-wasm/w5-sc-pure?" [74 :var "node"] [75 :var "env"]] [76 :const nil] [77 :if [78 :let "and__0" [79 :call "vs.jit-wasm/w5-sc-numeric-call?" [80 :var "node"]] [81 :if [82 :var "and__0"] [83 :let "and__1" [84 :call "vs.jit-wasm/w5-sc-rung-call?" [85 :var "node"] [86 :var "env"]] [87 :if [88 :var "and__1"] [89 :call "vs.jit-wasm/w5-sc-door-call?" [90 :var "node"] [91 :var "env"]] [92 :var "and__1"]]] [93 :var "and__0"]]] [94 :any "str of other than a text and a raw number"] [95 :if [96 :let "and__0'1" [97 :call "vs.jit-wasm/w5-sc-numeric-call?" [98 :var "node"]] [99 :if [100 :var "and__0'1"] [101 :call "vs.jit-wasm/w5-sc-rung-call?" [102 :var "node"] [103 :var "env"]] [104 :var "and__0'1"]]] [105 :call "vs.jit-wasm/w5-why-impure-n" [106 :fn []] [107 :call "vs.jit-wasm/ir-call-argc" [108 :var "node"]] [109 :var "env"]] [110 :if [111 :let "op" [112 :call "vs.jit-wasm/w5-rung-op" [113 :var "node"]] [114 :let "or__0'1" [115 :let "and__0'2" [116 :any "no-axiom >="] [117 :if [118 :var "and__0'2"] [119 :any "no-axiom <="] [120 :var "and__0'2"]]] [121 :if [122 :var "or__0'1"] [123 :var "or__0'1"] [124 :let "and__0'3" [125 :any "no-axiom >="] [126 :if [127 :var "and__0'3"] [128 :any "no-axiom <="] [129 :var "and__0'3"]]]]]] [130 :any "str of other than a text and a raw number"] [131 :any "str of other than a text and a raw number"]]]]] [132 :if [133 :any "no-axiom ="] [134 :if [135 :call "vs.jit-wasm/w5-sc-elide?" [136 :var "node"] [137 :var "env"]] [138 :const nil] [139 :let "r'2" [140 :call "vs.jit-wasm/w5-why-impure-n" [141 :fn []] [142 :call "vs.jit-wasm/nbinds" [143 :var "node"]] [144 :var "env"]] [145 :if [146 :any "no-axiom nil?"] [147 :call "vs.jit-wasm/w5-why-impure" [148 :call "vs.jit-wasm/ir-body" [149 :var "node"]] [150 :call "vs.jit-wasm/w5-let-env" [151 :var "node"] [152 :var "env"]]] [153 :var "r'2"]]]] [154 :if [155 :any "no-axiom ="] [156 :if [157 :call "vs.jit-wasm/w5-sc-elide?" [158 :var "node"] [159 :var "env"]] [160 :const nil] [161 :let "r'3" [162 :call "vs.jit-wasm/w5-why-impure-n" [163 :fn []] [164 :call "vs.jit-wasm/nbinds" [165 :var "node"]] [166 :var "env"]] [167 :if [168 :any "no-axiom nil?"] [169 :call "vs.jit-wasm/w5-why-impure" [170 :call "vs.jit-wasm/ir-body" [171 :var "node"]] [172 :call "vs.jit-wasm/w5-loop-env" [173 :var "node"] [174 :var "env"] [175 :call "vs.jit-wasm/w5-loop-mts" [176 :var "node"] [177 :var "env"]]]] [178 :var "r'3"]]]] [179 :any "str of other than a text and a raw number"]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,23 +1,38 @@
 vs-record 1
 name vs.analyzer/f6-fwd-forms-put!
 source src/vs/analyzer.vs
-span sha256:a29dc1eb03e4c3e1494d70cb8837d8171bb40ced162a63937daca55ad742f93c 389
-module fn fn.wasm sha256:3af2401ca4d02dfa8a18729bf721e9e3f6e1ad7e71459628752619dca0fe5494 1099 kind=1
+span sha256:09dda9758124d14e6daa29dfc0b532aaafa405c47e353902bea5e755689e811d 437
+module fn fn.wasm sha256:9e18bc6e12d57ab2b3960d367c54319dea6a5c706028b74ae321905bfca22462 1353 kind=1
+module meta meta.wasm sha256:8df1a339c8e551cb9a61db30c7deb9606fb9e1535f0011f2f240a8dc756bbe60 687 kind=0
 leaf fn 0 "vs.analyzer/f6-fwd-forms"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.analyzer/reader-accum-new"
 leaf fn 4 "form-count"
-leaf fn 5 "js-nth"
-leaf fn 6 "vs.analyzer/reader-accum-push"
-leaf fn 7 "vs.analyzer/accumulator-2"
-leaf fn 8 "vs.analyzer/make-vector"
-leaf fn 9 "vs.analyzer/make-list"
-leaf fn 10 "reset!"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "js-nth"
+leaf fn 8 "vs.analyzer/reader-accum-push"
+leaf fn 9 "vs.analyzer/accumulator-2"
+leaf fn 10 "vs.analyzer/make-vector"
+leaf fn 11 "vs.analyzer/make-list"
+leaf fn 12 "reset!"
+leaf meta 0 "vs.analyzer/f6-fwd-forms-put!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-fwd-forms-put!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01q"
+leaf meta 10 "\x01init"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-acc-from
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-fwd-forms-put!" ["q" "init"] [1 :let "_" [2 :any "dom reset!"] [3 :const nil]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

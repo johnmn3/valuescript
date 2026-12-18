@@ -2,14 +2,29 @@ vs-record 1
 name vs.analyzer/cljs-let-defs?
 source src/vs/analyzer.vs
 span sha256:04ba2a8cc5aa5c518a8ae0e3d8b4fbc66082b219ce19a538230d95433cda57a5 219
-module fn fn.wasm sha256:3af1f7d62e76386e61bc3e780d83b2646232d51475740abbf0196d43d9bc6228 963 kind=1
+module fn fn.wasm sha256:4565719ceeb1faad835ca5e632e37a849d04f56e6f9462300d14f46367f13f4a 1221 kind=1
+module meta meta.wasm sha256:7e262ef027d51ebef6a2312fe05a395ae44423e8eda272d07dec87371997bc06 682 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "greater-than"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/cljs-def-kind"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/cljs-def-kind"
+leaf meta 0 "vs.analyzer/cljs-let-defs?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cljs-let-defs?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cljs-let-defs?" ["form" "ns"] [1 :let "and__0" [2 :any "no-axiom >"] [3 :if [4 :var "and__0"] [5 :loop [["i" [6 :const 2]]] [7 :if [8 :any "no-axiom <"] [9 :if [10 :any "no-axiom nil?"] [11 :recur [12 :any "no-axiom +"]] [13 :const :true]] [14 :const :false]]] [15 :var "and__0"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

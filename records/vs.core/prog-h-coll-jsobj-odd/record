@@ -3,13 +3,24 @@ name vs.core/prog-h-coll-jsobj-odd
 source src/vs/core.vs
 span sha256:6e60b4323c336a801f24cae01fcabb49cb42313302974a265e4adb7982adf930 124
 module fn fn.wasm sha256:ac2512fc85be471f53d1cd3cd119044c273c233476b6da524b63ab87c768fb7a 450 kind=1
+module meta meta.wasm sha256:78152ad82827d1cb05d3b7f654cb8ef75495519b01ddeb3b7eb1482253d8aa50 656 kind=0
 leaf fn 0 "java.lang.IllegalArgumentException"
 leaf fn 1 "js-obj: odd number of args"
 leaf fn 2 "vs.core/prog-h-throwable"
 leaf fn 3 "throw-error"
+leaf meta 0 "vs.core/prog-h-coll-jsobj-odd"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-coll-jsobj-odd"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :none]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-coll-jsobj-odd" [] [1 :any "op throw"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

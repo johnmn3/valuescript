@@ -1,31 +1,44 @@
 vs-record 1
 name vs.core/prog--namespace--1
 source src/vs/core.vs
-span sha256:eed39c7019f27ba2ed06d6c4eabdd28c638261bd3c760019c9aae4ba98aafaa3 785
-module fn fn.wasm sha256:f3d9d3382831f3a22bd6fe19106e1b2ad68db0da09a24bd618e1234ead8fb1e6 2219 kind=1
+span sha256:2fe7f60cae648d6bccacaceb3c039f7e9b083e94878ba0a336d7cb763ad2c274 897
+module fn fn.wasm sha256:a4291a87bc1047c34a2cd7d03ba9405defa6c442ce888fcbe2845c05947b0045 2154 kind=1
+module meta meta.wasm sha256:934e547affcc53af3b695c0f4ff6cfb3fa9f47348de27998ddb7322211d7d48e 666 kind=0
 leaf fn 0 "clojure.lang.Named"
 leaf fn 1 "getNamespace"
 leaf fn 2 "vs.core/prog-h-iface-method"
 leaf fn 3 "vs.core/rt-nil?"
 leaf fn 4 "vs.core/rt-kw?"
 leaf fn 5 "vs.core/rt-kw-str"
-leaf fn 6 "vs.core/rt-strlen-gt?"
-leaf fn 7 "vs.core/rt-str-byte?"
-leaf fn 8 "vs.core/rt-ssub"
-leaf fn 9 "vs.core/rt-nil"
-leaf fn 10 "vs.core/rt-sym?"
-leaf fn 11 "java.lang.NullPointerException"
-leaf fn 12 "vs.core/prog-h-throwable"
-leaf fn 13 "throw-error"
-leaf fn 14 "java.lang.ClassCastException"
-leaf fn 15 "namespace: not a symbol or keyword: "
-leaf fn 16 "vs.core/rt-str1"
-leaf fn 17 "vs.core/rt-scat"
-leaf fn 18 "vs.core/rt-call1"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/rt-strlen-gt?"
+leaf fn 8 "vs.core/rt-str-byte?"
+leaf fn 9 "vs.core/rt-ssub"
+leaf fn 10 "vs.core/rt-nil"
+leaf fn 11 "vs.core/rt-sym?"
+leaf fn 12 "java.lang.NullPointerException"
+leaf fn 13 "vs.core/prog-h-throwable"
+leaf fn 14 "throw-error"
+leaf fn 15 "java.lang.ClassCastException"
+leaf fn 16 "namespace: not a symbol or keyword: "
+leaf fn 17 "vs.core/rt-str1"
+leaf fn 18 "vs.core/rt-scat"
+leaf fn 19 "vs.core/rt-call1"
+leaf meta 0 "vs.core/prog--namespace--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--namespace--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-misc-bidx
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-ssub"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--namespace--1" ["x"] [1 :let "jm--" [2 :any "no-axiom vs.core/prog-h-iface-method"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :if [6 :any "no-axiom vs.core/rt-kw?"] [7 :let "s" [8 :any "no-axiom vs.core/rt-kw-str"] [9 :let "k" [10 :any "no-axiom vs.core/prog-h-misc-bidx"] [11 :if [12 :if [13 :any "no-axiom <"] [14 :const :false] [15 :any "no-axiom vs.core/rt-strlen-gt?"]] [16 :any "no-axiom vs.core/rt-ssub"] [17 :any "no-axiom vs.core/rt-nil"]]]] [18 :if [19 :any "no-axiom vs.core/rt-sym?"] [20 :let "k'1" [21 :any "no-axiom vs.core/prog-h-misc-bidx"] [22 :if [23 :any "no-axiom <"] [24 :any "no-axiom vs.core/rt-nil"] [25 :any "no-axiom vs.core/rt-ssub"]]] [26 :if [27 :any "no-axiom vs.core/rt-nil?"] [28 :any "op throw"] [29 :any "op throw"]]]] [30 :any "no-axiom vs.core/rt-call1"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

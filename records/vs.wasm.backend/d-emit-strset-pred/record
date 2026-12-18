@@ -2,38 +2,65 @@ vs-record 1
 name vs.wasm.backend/d-emit-strset-pred
 source src/vs/wasm/backend.vs
 span sha256:e3d6f3ed59d5e2b74174622401428ee3b515e77bbbd6cfa74be523ed7ee5fe70 1302
-module fn fn.wasm sha256:80cfa2cc3433b80f1ff7b6214e402f9f9071a1a3d9c30b32759a4f0e52f2b450 1873 kind=1
-module clo-316b02bc1f05aa9d clo-316b02bc1f05aa9d.wasm sha256:f166a28892195b74c975d5bf6aad76397e3a7888ab1664928e81a40f045cbef8 1567 kind=1 cid=clo-316b02bc1f05aa9d capc=1 argc=3
+module fn fn.wasm sha256:f4e7497d3662ea2e2fc032961d8fd26cc6bf5ea7fb7db2067bb2e2ad14b0a486 4270 kind=1
+module clo-316b02bc1f05aa9d clo-316b02bc1f05aa9d.wasm sha256:fb7a6da3d312c4a1b92f3037974641bb3d55a999e056e15aa6ff065d565a43cd 2500 kind=1 cid=clo-316b02bc1f05aa9d capc=1 argc=3
+module meta meta.wasm sha256:fa2b27edb1065c64bdc590887ef0c2fddb53df65a264600e41c0c2009496b528 981 kind=0
 leaf fn 0 "vs.wasm.backend/d-host-operand-c"
 leaf fn 1 "identity"
-leaf fn 2 "vs.compiler-utils/form-count"
+leaf fn 2 "vs.form-runtime/formCount"
 leaf fn 3 "clo-316b02bc1f05aa9d"
-leaf fn 4 "vs.compiler-utils/form-nth"
-leaf fn 5 "\x01wasm\x00bit-and"
-leaf fn 6 "\x01wasm\x00="
-leaf fn 7 "\x01wasm\x00i32-load"
-leaf fn 8 "\x02:offset"
-leaf fn 9 "vs.compiler-utils/dsl-list4"
-leaf fn 10 "vs.compiler-utils/dsl-list3"
-leaf fn 11 "vs.wasm.backend/int-form"
-leaf fn 12 "values-not-equal"
-leaf fn 13 "\x01wasm\x00bit-or"
-leaf fn 14 "vs.wasm.backend/guarded-pred"
-leaf clo-316b02bc1f05aa9d 0 "\x01wasm\x00="
-leaf clo-316b02bc1f05aa9d 1 "\x01wasm\x00bit-and"
-leaf clo-316b02bc1f05aa9d 2 "\x01wasm\x00i32-load"
-leaf clo-316b02bc1f05aa9d 3 "\x02:offset"
-leaf clo-316b02bc1f05aa9d 4 "vs.compiler-utils/dsl-list4"
-leaf clo-316b02bc1f05aa9d 5 "greater-or-equal"
-leaf clo-316b02bc1f05aa9d 6 "less-than"
-leaf clo-316b02bc1f05aa9d 7 "values-equal"
-leaf clo-316b02bc1f05aa9d 8 "\x01wasm\x00bit-xor"
-leaf clo-316b02bc1f05aa9d 9 "vs.compiler-utils/dsl-list3"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.form-runtime/formNth"
+leaf fn 6 "\x01wasm\x00i32-load"
+leaf fn 7 "\x02:offset"
+leaf fn 8 "vs.core/rt-flist4"
+leaf fn 9 "\x01wasm\x00="
+leaf fn 10 "vs.core/rt-flist3"
+leaf fn 11 "\x01wasm\x00bit-and"
+leaf fn 12 "vs.compiler-utils/dsl-list4"
+leaf fn 13 "vs.wasm.backend/int-form"
+leaf fn 14 "vs.compiler-utils/dsl-list3"
+leaf fn 15 "vs.core/num-not-equals"
+leaf fn 16 "\x01wasm\x00bit-or"
+leaf fn 17 "vs.core/num-lt"
+leaf fn 18 "vs.wasm.backend/guarded-pred"
+leaf clo-316b02bc1f05aa9d 0 "\x01wasm\x00i32-load"
+leaf clo-316b02bc1f05aa9d 1 "\x02:offset"
+leaf clo-316b02bc1f05aa9d 2 "vs.core/rt-flist4"
+leaf clo-316b02bc1f05aa9d 3 "\x01wasm\x00bit-xor"
+leaf clo-316b02bc1f05aa9d 4 "vs.core/rt-lng-bits"
+leaf clo-316b02bc1f05aa9d 5 "vs.core/rt-flist3"
+leaf clo-316b02bc1f05aa9d 6 "\x01wasm\x00bit-and"
+leaf clo-316b02bc1f05aa9d 7 "\x01wasm\x00="
+leaf clo-316b02bc1f05aa9d 8 "vs.core/num-ge"
+leaf clo-316b02bc1f05aa9d 9 "vs.core/num-lt"
+leaf clo-316b02bc1f05aa9d 10 "vs.core/num-bnot"
+leaf meta 0 "vs.wasm.backend/d-emit-strset-pred"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-emit-strset-pred"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-strset-pred: exact membership in the constant rows [len pat0 mask0 pat1 mask1 pat2 mask2 \xe2\x80\xa6] (a word read\x0a   only where its mask is non-zero), OR-folded, HANDLE-guarded, boxed -> [form mt]"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01operand"
+leaf meta 13 "\x01env"
+leaf meta 14 "\x01consts"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list4
+inline vs.compiler-utils/form-count
+inline vs.compiler-utils/form-nth
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/int-form
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/interop-arg"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/w5-special-form-consts"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-emit-strset-pred" ["cx" "operand" "env" "consts"] [1 :let "off" [2 :call "vs.wasm.backend/d-host-operand" [3 :var "cx"] [4 :var "operand"] [5 :var "env"]] [6 :let "n" [7 :call "vs.compiler-utils/form-count" [8 :var "consts"]] [9 :let "word" [10 :fn []] [11 :let "body" [12 :loop [["i" [13 :const 0]] ["acc" [14 :const nil]]] [15 :if [16 :any "no-axiom <"] [17 :let "L" [18 :call "vs.compiler-utils/form-nth" [19 :var "consts"] [20 :var "i"]] [21 :let "p0" [22 :call "vs.compiler-utils/form-nth" [23 :var "consts"] [24 :any "no-axiom +"]] [25 :let "m0" [26 :call "vs.compiler-utils/form-nth" [27 :var "consts"] [28 :any "no-axiom +"]] [29 :let "p1" [30 :call "vs.compiler-utils/form-nth" [31 :var "consts"] [32 :any "no-axiom +"]] [33 :let "m1" [34 :call "vs.compiler-utils/form-nth" [35 :var "consts"] [36 :any "no-axiom +"]] [37 :let "p2" [38 :call "vs.compiler-utils/form-nth" [39 :var "consts"] [40 :any "no-axiom +"]] [41 :let "m2" [42 :call "vs.compiler-utils/form-nth" [43 :var "consts"] [44 :any "no-axiom +"]] [45 :let "t0" [46 :call "vs.compiler-utils/dsl-list3" [47 :any "op quote"] [48 :call "vs.compiler-utils/dsl-list3" [49 :any "op quote"] [50 :call "vs.compiler-utils/dsl-list4" [51 :any "op quote"] [52 :var "off"] [53 :const :kw] [54 :const 16]] [55 :var "L"]] [56 :let "at" [57 :const 24] [58 :let "m" [59 :var "m0"] [60 :let "p" [61 :var "p0"] [62 :call "vs.compiler-utils/dsl-list3" [63 :any "op quote"] [64 :call "vs.compiler-utils/dsl-list3" [65 :any "op quote"] [66 :call "vs.compiler-utils/dsl-list4" [67 :any "op quote"] [68 :var "off"] [69 :const :kw] [70 :var "at"]] [71 :call "vs.wasm.backend/int-form" [72 :var "m"]]] [73 :call "vs.wasm.backend/int-form" [74 :var "p"]]]]]]] [75 :let "t1" [76 :if [77 :any "no-axiom not="] [78 :call "vs.compiler-utils/dsl-list3" [79 :any "op quote"] [80 :var "t0"] [81 :let "at'1" [82 :const 28] [83 :let "m'1" [84 :var "m1"] [85 :let "p'1" [86 :var "p1"] [87 :call "vs.compiler-utils/dsl-list3" [88 :any "op quote"] [89 :call "vs.compiler-utils/dsl-list3" [90 :any "op quote"] [91 :call "vs.compiler-utils/dsl-list4" [92 :any "op quote"] [93 :var "off"] [94 :const :kw] [95 :var "at'1"]] [96 :call "vs.wasm.backend/int-form" [97 :var "m'1"]]] [98 :call "vs.wasm.backend/int-form" [99 :var "p'1"]]]]]]] [100 :var "t0"]] [101 :let "t2" [102 :if [103 :any "no-axiom not="] [104 :call "vs.compiler-utils/dsl-list3" [105 :any "op quote"] [106 :var "t1"] [107 :let "at'2" [108 :const 32] [109 :let "m'2" [110 :var "m2"] [111 :let "p'2" [112 :var "p2"] [113 :call "vs.compiler-utils/dsl-list3" [114 :any "op quote"] [115 :call "vs.compiler-utils/dsl-list3" [116 :any "op quote"] [117 :call "vs.compiler-utils/dsl-list4" [118 :any "op quote"] [119 :var "off"] [120 :const :kw] [121 :var "at'2"]] [122 :call "vs.wasm.backend/int-form" [123 :var "m'2"]]] [124 :call "vs.wasm.backend/int-form" [125 :var "p'2"]]]]]]] [126 :var "t1"]] [127 :recur [128 :any "no-axiom +"] [129 :if [130 :any "no-axiom nil?"] [131 :var "t2"] [132 :call "vs.compiler-utils/dsl-list3" [133 :any "op quote"] [134 :var "acc"] [135 :var "t2"]]]]]]]]]]]]]] [136 :var "acc"]]] [137 :call "vs.wasm.backend/guarded-pred" [138 :var "cx"] [139 :var "off"] [140 :var "body"]]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] [:tuple :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/async-core
 source src/vs/macros.vs
 span sha256:9d762e8a43e99cd714179e1345bbb77d5339da937f5c44c51016f328f94c4929 253
-module fn fn.wasm sha256:79b299e8eea7ac5dc137a1ce4c8d60f6bf6800bb2e1797f719e42194085aea65 2766 kind=1
+module fn fn.wasm sha256:790571c3f9d807ac3c9331b490c0fd3b446b2ec0ee54a404af235ebbe8d995f0 5207 kind=1
+module meta meta.wasm sha256:a6bb8aad1c12d8856219ff00fb6dff5994234f9df4fcc96f4aed8c2bd3086e44 672 kind=0
 leaf fn 0 "let"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "fn"
@@ -10,19 +11,33 @@ leaf fn 3 "vs.kernel-collections/reader_accum_new"
 leaf fn 4 "vs.form-runtime/isVector"
 leaf fn 5 "vs.form-runtime/isList"
 leaf fn 6 "vs.form-runtime/formCount"
-leaf fn 7 "vs.macros/-fnth"
-leaf fn 8 "vs.kernel-collections/reader_accum_push"
-leaf fn 9 "vs.form-runtime/makeVector"
-leaf fn 10 "vs.form-runtime/makeList"
-leaf fn 11 "vs.macros/-form-into"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.macros/-fnth"
+leaf fn 9 "vs.kernel-collections/reader_accum_push"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "vs.form-runtime/makeVector"
+leaf fn 12 "vs.form-runtime/makeList"
+leaf fn 13 "vs.macros/-form-into"
+leaf meta 0 "vs.macros/async-core"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01async-core"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01done"
+leaf meta 10 "\x01body"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list3
 inline vs.macros/-make-list
 inline vs.macros/-sym
 inline vs.macros/-vec0
 inline vs.macros/-vec2
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/async-core" ["done" "body"] [1 :call "vs.macros/-make-list" [2 :call "vs.macros/-form-into" [3 :call "vs.macros/-vec2" [4 :call "vs.macros/-sym" [5 :const :other]] [6 :call "vs.macros/-vec2" [7 :var "done"] [8 :call "vs.macros/-list3" [9 :call "vs.macros/-sym" [10 :const :other]] [11 :call "vs.macros/-vec0"] [12 :const nil]]]] [13 :var "body"]]]]
-cost none :callee 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

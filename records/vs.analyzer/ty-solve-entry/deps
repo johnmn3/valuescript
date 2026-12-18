@@ -1,5 +1,6 @@
--
+clojure.core/merge
 deref
+list
 nth
 reset!
 vs.analyzer/ty-cs-take
@@ -10,6 +11,10 @@ vs.analyzer/ty-resolve-calls!
 vs.analyzer/ty-scheme-out
 vs.analyzer/ty-set-preds!
 vs.analyzer/ty-set-state!
+vs.core/num-sub
+vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
 vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

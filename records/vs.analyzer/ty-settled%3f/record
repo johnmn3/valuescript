@@ -2,20 +2,31 @@ vs-record 1
 name vs.analyzer/ty-settled?
 source src/vs/analyzer.vs
 span sha256:b77478e446d999a594add489d10a753a4644e0518c793388721da1fb1c7e7db9 91
-module fn fn.wasm sha256:e014778421d8dc110c9fb00884a37e26552e1860322e6dd281d03eb01b1f8ea7 871 kind=1
+module fn fn.wasm sha256:c219922efa4ce52a198e57833626023a7573b9908116d82a4f863e8311e70e02 906 kind=1
+module meta meta.wasm sha256:09677bb361c1ccca92b569989b811535146f9472e62b3498aea293b585a8a0dd 644 kind=0
 leaf fn 0 "vs.analyzer/ty-settled"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.analyzer/ty-ss"
 leaf fn 4 "vs.analyzer/ty-sub"
-leaf fn 5 "count"
+leaf fn 5 "vs.core/char-count"
 leaf fn 6 "vs.analyzer/ty-preds"
 leaf fn 7 "nth"
-leaf fn 8 "values-equal"
+leaf fn 8 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/ty-settled?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-settled?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-state-sig
 type 1 [:fn [[] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-settled?" [] [1 :let "q" [2 :any "dom deref"] [3 :if [4 :any "no-axiom nil?"] [5 :const :false] [6 :any "no-axiom ="]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

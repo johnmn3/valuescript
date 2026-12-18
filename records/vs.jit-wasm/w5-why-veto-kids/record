@@ -2,19 +2,34 @@ vs-record 1
 name vs.jit-wasm/w5-why-veto-kids
 source src/vs/jit_wasm.vs
 span sha256:908672ab72fa83c80686a7c122f02abfc2294b30d0dcd43791c0e9a108d86057 603
-module fn fn.wasm sha256:8eb36bf7f4a893f924c51effc328f952b1852ef640e5eb38b28ed0b9cb4958b4 1888 kind=1
+module fn fn.wasm sha256:553c4007309885c9c953990c4c43d8c63ac82ec1703a4b9e5dac5de4eb4c96a1 4589 kind=1
+module meta meta.wasm sha256:80d7817e62b6b27179cec8ef092681d54f3a5fea8e8c38bc0f549dca74dec243 686 kind=0
 leaf fn 0 "vs.jit-wasm/w7i-node-ref-count"
-leaf fn 1 "vs.jit-wasm/w7i-node-ref"
-leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "vs.jit-wasm/w5-why-veto"
-leaf fn 4 "vs.jit-wasm/w7i-seq-ref-count"
-leaf fn 5 "vs.jit-wasm/w7i-seq-ref"
-leaf fn 6 "vs.jit-wasm/ir-count"
-leaf fn 7 "identity"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.jit-wasm/w7i-node-ref"
+leaf fn 3 "vs.jit-wasm/ir-get"
+leaf fn 4 "vs.jit-wasm/w5-why-veto"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "vs.jit-wasm/w7i-seq-ref-count"
+leaf fn 7 "vs.jit-wasm/w7i-seq-ref"
+leaf fn 8 "vs.jit-wasm/ir-count"
+leaf fn 9 "identity"
+leaf meta 0 "vs.jit-wasm/w5-why-veto-kids"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-why-veto-kids"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01tk"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-why-veto-seq
 type 1 [:all [t0] [] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]]] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-why-veto-kids" ["node" "tk"] [1 :let "nn" [2 :call "vs.jit-wasm/w7i-node-ref-count" [3 :var "tk"]] [4 :let "hit" [5 :loop [["i" [6 :const 0]]] [7 :if [8 :any "no-axiom >="] [9 :const nil] [10 :let "c" [11 :call "vs.jit-wasm/ir-get" [12 :var "node"] [13 :call "vs.jit-wasm/w7i-node-ref" [14 :var "tk"] [15 :var "i"]]] [16 :let "r" [17 :if [18 :any "no-axiom nil?"] [19 :const nil] [20 :call "vs.jit-wasm/w5-why-veto" [21 :var "c"]]] [22 :if [23 :any "no-axiom nil?"] [24 :recur [25 :any "no-axiom inc"]] [26 :var "r"]]]]]] [27 :if [28 :any "no-axiom nil?"] [29 :let "sn" [30 :call "vs.jit-wasm/w7i-seq-ref-count" [31 :var "tk"]] [32 :loop [["i'1" [33 :const 0]]] [34 :if [35 :any "no-axiom >="] [36 :const nil] [37 :let "c'1" [38 :call "vs.jit-wasm/ir-get" [39 :var "node"] [40 :call "vs.jit-wasm/w7i-seq-ref" [41 :var "tk"] [42 :var "i'1"]]] [43 :let "r'1" [44 :if [45 :any "no-axiom nil?"] [46 :const nil] [47 :call "vs.jit-wasm/w5-why-veto-seq" [48 :var "c'1"]]] [49 :if [50 :any "no-axiom nil?"] [51 :recur [52 :any "no-axiom inc"]] [53 :var "r'1"]]]]]]] [54 :var "hit"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -3,10 +3,11 @@ name vs.analyzer/ty-def-last
 source src/vs/analyzer.vs
 span sha256:58d794a9fa6439f5876a76b20bad1f08d91a2e1e837c16851f3d9a8d2a31f280 30
 module value value.wasm sha256:ada3040e45cbbaeb997be49ab5af9ce3fbadcf5e0087b070953355d2374de9b9 351 kind=2
+module meta meta.wasm sha256:c58d42dd26ae140952611471d8b8e374da872e6b9c88ca8f70da0a042fd8e4fd 413 kind=0
 leaf value 0 "atom"
+leaf meta 0 "vs.analyzer/ty-def-last"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom :boolean]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-def-last" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

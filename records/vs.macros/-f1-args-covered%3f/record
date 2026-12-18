@@ -2,13 +2,33 @@ vs-record 1
 name vs.macros/-f1-args-covered?
 source src/vs/macros.vs
 span sha256:4c67f40afe44c6cb13760d2ff59289bb832793705957abd2c93c82adc9996ddc 208
-module fn fn.wasm sha256:5719e53c364bcaf54d6ec96edb6741be151cbf5b619e8b2b2fc30debedd5e667 719 kind=1
+module fn fn.wasm sha256:96b4c3e99ec170a0ecea718d3caea5b5a9dc238d2ae018ed6561f7082d9f0276 1639 kind=1
+module meta meta.wasm sha256:1e7676b5dddfaf5b5dbf98f0ad172eb5316b5b91156e973ef0dbd9db20c0287c 772 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
-leaf fn 1 "vs.macros/-fnth"
-leaf fn 2 "vs.macros/-f1-covered?"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "vs.macros/-f1-covered?"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.core/num-add"
+leaf meta 0 "vs.macros/-f1-args-covered?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-f1-args-covered?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01from"
+leaf meta 11 "\x01nm"
+leaf meta 12 "\x01chain"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[[:any [:interop "undefined"]] :long t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-f1-args-covered?" ["f" "from" "nm" "chain"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "f"]] [4 :loop [["i" [5 :var "from"]]] [6 :if [7 :any "no-axiom <"] [8 :if [9 :call "vs.macros/-f1-covered?" [10 :call "vs.macros/-fnth" [11 :var "f"] [12 :var "i"]] [13 :var "nm"] [14 :var "chain"]] [15 :recur [16 :any "no-axiom +"]] [17 :const :false]] [18 :const :true]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

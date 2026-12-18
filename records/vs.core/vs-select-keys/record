@@ -2,7 +2,8 @@ vs-record 1
 name vs.core/vs-select-keys
 source src/vs/core.vs
 span sha256:92cfc11e4c8777dee375514fa401ca5454e47143f77b5a87b397d4d8379e0f82 2306
-module fn fn.wasm sha256:a004f1de718bc367ec1b43e191f08ab118abb7c98a83d7c3d066e9d7a6ed4c89 3010 kind=1
+module fn fn.wasm sha256:95fa9d3b70f44f8ce7ad653231dd7a56b3e47502f0bfb8df0cf36c278003e297 4554 kind=1
+module meta meta.wasm sha256:2778551c98d93278e4620778d3881e0b2733600af8690438ecb24ec414d36124 674 kind=0
 leaf fn 0 "vs.core/-c2-hash-map0"
 leaf fn 1 "vs.core/js-typeof"
 leaf fn 2 "number"
@@ -17,17 +18,31 @@ leaf fn 10 "vs.core/prog-h-throwable"
 leaf fn 11 "throw-error"
 leaf fn 12 "vs.core/as-host-array"
 leaf fn 13 "vs.core/vs-count"
-leaf fn 14 "values-equal"
+leaf fn 14 "vs.core/num-equals"
 leaf fn 15 "vs.core/rt-kvmap-own"
-leaf fn 16 "vs.core/-c2-nth2"
-leaf fn 17 "vs.core/__vs-amContains"
-leaf fn 18 "vs.core/__vs-amGetArm"
-leaf fn 19 "vs.core/-c2-assoc3"
-leaf fn 20 "\x02:vs.core/vs-absent"
-leaf fn 21 "vs.core/-c2-get3"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "vs.core/-c2-nth2"
+leaf fn 18 "vs.core/__vs-amContains"
+leaf fn 19 "vs.core/__vs-amGetArm"
+leaf fn 20 "vs.core/-c2-assoc3"
+leaf fn 21 "\x02:vs.core/vs-absent"
+leaf fn 22 "vs.core/-c2-get3"
+leaf fn 23 "identical?"
+leaf meta 0 "vs.core/vs-select-keys"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-select-keys"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "\x01ks"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:any :call-any] [:or :nil t0]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/vs-select-keys" ["coll" "ks"] [1 :if [2 :any "no-axiom nil?"] [3 :any "no-axiom vs.core/-c2-hash-map0"] [4 :let "t" [5 :any "no-axiom vs.core/js-typeof"] [6 :if [7 :let "or__0" [8 :any "no-axiom vs.core/strict-equal?"] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :let "or__1" [13 :any "no-axiom vs.core/strict-equal?"] [14 :if [15 :var "or__1"] [16 :var "or__1"] [17 :any "no-axiom vs.core/strict-equal?"]]]]] [18 :any "op throw"] [19 :let "p" [20 :any "no-axiom vs.core/as-host-array"] [21 :let "n" [22 :any "no-axiom vs.core/vs-count"] [23 :let "am?" [24 :any "no-axiom ="] [25 :loop [["i" [26 :const 0]] ["acc" [27 :op "map" []]]] [28 :if [29 :any "no-axiom ="] [30 :var "acc"] [31 :let "k" [32 :any "no-axiom vs.core/-c2-nth2"] [33 :if [34 :var "am?"] [35 :if [36 :any "no-axiom vs.core/__vs-amContains"] [37 :recur [38 :any "no-axiom +"] [39 :any "no-axiom vs.core/-c2-assoc3"]] [40 :recur [41 :any "no-axiom +"] [42 :var "acc"]]] [43 :let "v" [44 :any "no-axiom vs.core/-c2-get3"] [45 :if [46 :any "no-axiom ="] [47 :recur [48 :any "no-axiom +"] [49 :var "acc"]] [50 :recur [51 :any "no-axiom +"] [52 :any "no-axiom vs.core/-c2-assoc3"]]]]]]]]]]]]]]]
-cost none :any 2
 layout value collection
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

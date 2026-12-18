@@ -1,0 +1,38 @@
+vs-record 1
+name vs.analyzer/caps-eval-call?
+source src/vs/analyzer.vs
+span sha256:7bb0f1f62113de53ccb2e4557b36e1df4a1d7c9c6be62f6ebffc87176c3a13c8 168
+module fn fn.wasm sha256:7ecf14f9d36cecce2efbde90b92fa50a9e10133c2ec83c864f5c463f752d0c59 1607 kind=1
+module meta meta.wasm sha256:452871525ac405f8d16b31b4ebde03ead7606a8818d1235f06e9a5dcef464df2 669 kind=0
+leaf fn 0 "eval"
+leaf fn 1 "load-string"
+leaf fn 2 "load-file"
+leaf fn 3 "load"
+leaf fn 4 "load-reader"
+leaf fn 5 "resolve"
+leaf fn 6 "ns-resolve"
+leaf fn 7 "requiring-resolve"
+leaf fn 8 "find-var"
+leaf fn 9 "vs.core/rt-count-raw"
+leaf fn 10 "vs.core/char-count"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "nth"
+leaf fn 13 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/caps-eval-call?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01caps-eval-call?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01hn"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+inline vs.analyzer/caps-in?
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

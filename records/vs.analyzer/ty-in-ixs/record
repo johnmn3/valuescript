@@ -2,23 +2,36 @@ vs-record 1
 name vs.analyzer/ty-in-ixs
 source src/vs/analyzer.vs
 span sha256:8446176a7c7eb4054f87c2a1eb1fb24155d23fb599024ad6395fc76d502203e6 276
-module fn fn.wasm sha256:7aa5a5cf61b74ebc254944809055aa245bacf3ee82758c30ac47d056b96fb6c4 1614 kind=1
+module fn fn.wasm sha256:a2b1d4d8bd2b43bfb89c15a245c2b3ce692cab668cde0f2858e41a46ef80501c 5708 kind=1
+module meta meta.wasm sha256:f13f55a88531544d6ce37cefb6264c4d3dd4bb74d6ab2f49f159736d7ac9b215 656 kind=0
 leaf fn 0 ":Arith"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.core/rt-vec-lit"
-leaf fn 3 ":Join"
-leaf fn 4 ":Get"
-leaf fn 5 ":Assoc"
-leaf fn 6 ":Dissoc"
-leaf fn 7 ":Conj"
-leaf fn 8 ":Seqable"
-leaf fn 9 ":Reducible"
-leaf fn 10 ":Associative"
-leaf fn 11 ":Num"
-leaf fn 12 ":Counted"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 4 ":Join"
+leaf fn 5 ":Get"
+leaf fn 6 ":Assoc"
+leaf fn 7 ":Dissoc"
+leaf fn 8 ":Conj"
+leaf fn 9 ":Seqable"
+leaf fn 10 ":Reducible"
+leaf fn 11 ":Associative"
+leaf fn 12 ":Num"
+leaf fn 13 ":Counted"
+leaf meta 0 "vs.analyzer/ty-in-ixs"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-in-ixs"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01h"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:vec :long]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-in-ixs" ["h"] [1 :if [2 :any "no-axiom ="] [3 :op "vector" ["any" "any"] [4 :const 2] [5 :const 3]] [6 :if [7 :any "no-axiom ="] [8 :op "vector" ["any" "any"] [9 :const 1] [10 :const 2]] [11 :if [12 :any "no-axiom ="] [13 :op "vector" ["any"] [14 :const 1]] [15 :if [16 :any "no-axiom ="] [17 :op "vector" ["any"] [18 :const 1]] [19 :if [20 :any "no-axiom ="] [21 :op "vector" ["any"] [22 :const 1]] [23 :if [24 :any "no-axiom ="] [25 :op "vector" ["any"] [26 :const 1]] [27 :if [28 :any "no-axiom ="] [29 :op "vector" ["any"] [30 :const 1]] [31 :if [32 :any "no-axiom ="] [33 :op "vector" ["any"] [34 :const 1]] [35 :if [36 :any "no-axiom ="] [37 :op "vector" ["any"] [38 :const 1]] [39 :if [40 :any "no-axiom ="] [41 :op "vector" ["any"] [42 :const 1]] [43 :if [44 :any "no-axiom ="] [45 :op "vector" ["any"] [46 :const 1]] [47 :op "vector" []]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,18 +2,37 @@ vs-record 1
 name vs.jit-wasm/w5-emit-mmap-vals-raw
 source src/vs/jit_wasm.vs
 span sha256:e8476bedfef3c137f7247bd12b75881f5e78124b5f09971da908892320513f96 220
-module fn fn.wasm sha256:4a306407b729a04e5c6260b07b693b2cbdc0ff3f8f3167835cb6f00b0703c99e 1063 kind=1
-leaf fn 0 "args"
-leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.jit-wasm/ir-count"
-leaf fn 3 "vs.jit-wasm/w5-emit-rung"
-leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-byte"
+module fn fn.wasm sha256:17de1aa085e9a4e1eacb444d9f0d31fe2aee568f36af6d55012b57109fbb8add 1929 kind=1
+module meta meta.wasm sha256:e2ab717952fc0976e5e39abe082533653eba2bd9cabf29f7c66d40a90d5eac8e 740 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "args"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/ir-count"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.jit-wasm/w5-emit-rung"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 7 "vs.core/num-inc"
+leaf meta 0 "vs.jit-wasm/w5-emit-mmap-vals-raw"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-emit-mmap-vals-raw"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01node"
+leaf meta 11 "\x01env"
+leaf meta 12 "\x01from"
+leaf meta 13 "\x01wide"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long [:or :boolean :nil]] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-emit-mmap-vals-raw" ["mb" "node" "env" "from" "wide"] [1 :loop [["i" [2 :var "from"]]] [3 :if [4 :any "no-axiom <"] [5 :let "_" [6 :call "vs.jit-wasm/w5-emit-rung" [7 :var "mb"] [8 :call "vs.jit-wasm/call-arg" [9 :var "node"] [10 :var "i"]] [11 :var "env"] [12 :const 242]] [13 :let "_'1" [14 :if [15 :any "no-axiom not"] [16 :call "vs.jit-wasm/w5-op" [17 :var "mb"] [18 :const 167]] [19 :const nil]] [20 :recur [21 :any "no-axiom inc"]]]] [22 :const nil]]]]
-cost none :any 4
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long [:or :boolean :nil]] :nil]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

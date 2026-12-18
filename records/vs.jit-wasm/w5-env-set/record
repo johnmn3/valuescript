@@ -2,27 +2,44 @@ vs-record 1
 name vs.jit-wasm/w5-env-set
 source src/vs/jit_wasm.vs
 span sha256:3792c819542d67d7406d5a6e1477be989f98e0e839b8ab48ae2c4997c2473155 352
-module fn fn.wasm sha256:b3c9bd36b5c2287b19536b332fe6222f57cf50d02dcbf7e6669fb4865fd2501d 8449 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit-wasm/-ACCB-TK"
-leaf fn 2 "lookup-value"
-leaf fn 3 "count"
+module fn fn.wasm sha256:8bb52f1d69e8f3405cd0d016e0a43c6f951f0ff376c941c7b438854e55983435 35927 kind=1
+module meta meta.wasm sha256:64be2393b2cc7b5281843c325fd0798133bae64fe4ceb5a22f0cb2b78b5ce047 690 kind=0
+leaf fn 0 "vs.jit-wasm/-ACCB-TK"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/char-count"
 leaf fn 4 "vs.jit-wasm/-ACC-CAP0"
 leaf fn 5 "vs.jit-wasm/-ACC-VEC-TK"
 leaf fn 6 "vs.jit-wasm/frame-create"
-leaf fn 7 "greater-or-equal"
-leaf fn 8 "vs.jit-wasm/emit-gap"
-leaf fn 9 "nth"
-leaf fn 10 "vs.jit-wasm/-acc-append"
-leaf fn 11 "conj"
-leaf fn 12 "vs.jit-wasm/w5-env-put"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-ge"
+leaf fn 9 "vs.jit-wasm/emit-gap"
+leaf fn 10 "nth"
+leaf fn 11 "vs.jit-wasm/-acc-append"
+leaf fn 12 "vs.core/num-inc"
+leaf fn 13 "conj"
+leaf fn 14 "vs.jit-wasm/w5-env-put"
+leaf fn 15 "vs.core/num-lt"
+leaf meta 0 "vs.jit-wasm/w5-env-set"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-env-set"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01env"
+leaf meta 10 "\x01slot"
+leaf meta 11 "\x01byte"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vempty
 inline vs.jit-wasm/-vnth
 type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t3]] [:fn [[[:or :nil t0] t1 t2] [:any [:no-summary "vs.jit-wasm/frame-create"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-env-set" ["env" "slot" "byte"] [1 :let "n" [2 :call "vs.jit-wasm/-vcount" [3 :var "env"]] [4 :loop [["i" [5 :const 0]] ["out" [6 :call "vs.jit-wasm/-vempty"]] ["hit" [7 :const :false]]] [8 :if [9 :any "no-axiom <"] [10 :if [11 :any "no-axiom ="] [12 :recur [13 :any "no-axiom +"] [14 :call "vs.jit-wasm/-vconj" [15 :call "vs.jit-wasm/-vconj" [16 :var "out"] [17 :var "slot"]] [18 :var "byte"]] [19 :const :true]] [20 :recur [21 :any "no-axiom +"] [22 :call "vs.jit-wasm/-vconj" [23 :call "vs.jit-wasm/-vconj" [24 :var "out"] [25 :call "vs.jit-wasm/-vnth" [26 :var "env"] [27 :var "i"]]] [28 :call "vs.jit-wasm/-vnth" [29 :var "env"] [30 :any "no-axiom +"]]] [31 :var "hit"]]] [32 :if [33 :var "hit"] [34 :var "out"] [35 :call "vs.jit-wasm/w5-env-put" [36 :var "out"] [37 :var "slot"] [38 :var "byte"]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

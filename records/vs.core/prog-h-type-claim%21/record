@@ -1,9 +1,10 @@
 vs-record 1
 name vs.core/prog-h-type-claim!
 source src/vs/core.vs
-span sha256:9200af26f44ac900db18cd21392c251372dce84d56b7fad7fd755c6139c178ca 655
-module fn fn.wasm sha256:a40efb5d8de361ad61b0bd313db7611ff1facd831cb26808a67a334f0a07e48e 1520 kind=1
+span sha256:a997c1bb6ff2a60fc7996949179b5cf5215817ecce54bb87e7979b89af279d41 775
+module fn fn.wasm sha256:a587ee3ccb4741ca90d6cb9b139ca1d5d44b3460535a9312e07708a67802d2fa 2453 kind=1
 module clo-46944d1ba6221a2a clo-46944d1ba6221a2a.wasm sha256:ed957df3d19b09eb21451c5126257f6d06a6d8572982b11b6233bd1ad24b562f 352 kind=1 cid=clo-46944d1ba6221a2a capc=2 argc=1
+module meta meta.wasm sha256:637259df275ff375b5d643700027a82938e530e86fd06b20c476533cdd93fdd1 670 kind=0
 leaf fn 0 "vs.core/rt-type-word"
 leaf fn 1 "identity"
 leaf fn 2 " vs-type-words"
@@ -20,21 +21,33 @@ leaf fn 12 "clo-46944d1ba6221a2a"
 leaf fn 13 "vs.core/rt-known-swap-fn?"
 leaf fn 14 "vs.core/prog-h-state-commit-loop!"
 leaf fn 15 "vs.core/prog-h-state-swap-loop!"
-leaf fn 16 "values-equal"
-leaf fn 17 "deftype "
-leaf fn 18 "vs.core/rt-scat"
-leaf fn 19 " and "
-leaf fn 20 " have the same type-id and name hash; rename one"
-leaf fn 21 "\x02:vs-type"
-leaf fn 22 "java.lang.IllegalArgumentException"
-leaf fn 23 "\x02:message"
-leaf fn 24 "throw-error"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "vs.core/num-equals"
+leaf fn 18 "deftype "
+leaf fn 19 "vs.core/rt-scat"
+leaf fn 20 " and "
+leaf fn 21 " have the same type-id and name hash; rename one"
+leaf fn 22 "\x02:vs-type"
+leaf fn 23 "java.lang.IllegalArgumentException"
+leaf fn 24 "\x02:message"
+leaf fn 25 "throw-error"
 leaf clo-46944d1ba6221a2a 0 "vs.core/rt-passoc"
+leaf meta 0 "vs.core/prog-h-type-claim!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-type-claim!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01qname"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--swap!--2
 inline vs.core/prog-h-throwable
 type 1 [:fn [[:string] [:any [:no-summary "vs.core/rt-type-word"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-type-claim!" ["qname"] [1 :let "w" [2 :any "no-axiom vs.core/rt-type-word"] [3 :let "a" [4 :any "no-axiom vs.core/rt-var-find"] [5 :let "_" [6 :if [7 :any "no-axiom vs.core/rt-nil?"] [8 :any "no-axiom vs.core/rt-var-set!"] [9 :let "h" [10 :any "no-axiom vs.core/-c2-get3"] [11 :if [12 :any "no-axiom vs.core/rt-nil?"] [13 :any "no-axiom vs.core/prog--swap!--2"] [14 :if [15 :any "no-axiom ="] [16 :any "no-axiom vs.core/rt-nil"] [17 :any "op throw"]]]]] [18 :var "w"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

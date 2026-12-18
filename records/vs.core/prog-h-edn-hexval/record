@@ -1,33 +1,53 @@
 vs-record 1
 name vs.core/prog-h-edn-hexval
 source src/vs/core.vs
-span sha256:e6ab6965f9d230e395b8a1946f8a0e9353171e4a4ae3fb30605dcbc277e43f1c 423
-module fn fn.wasm sha256:b050dd1b40a0c81db6faeaf7bc60c326ab832c50df346692a971dcf55148eedf 1807 kind=1
-leaf fn 0 "vs.core/rt-vec-in?"
-leaf fn 1 "vs.core/rt-seqat"
-leaf fn 2 "vs.core/prog-h-edn-is?"
-leaf fn 3 "less-or-equal"
-leaf fn 4 "Invalid digit: "
-leaf fn 5 "values-equal"
-leaf fn 6 "EOF"
-leaf fn 7 "vs.core/rt-char-of-code"
-leaf fn 8 "vs.core/rt-scat"
-leaf fn 9 "vs.core/rt-map0"
-leaf fn 10 "\x02:vs-type"
-leaf fn 11 "java.lang.RuntimeException"
-leaf fn 12 "vs.core/rt-passoc"
-leaf fn 13 "\x02:message"
-leaf fn 14 "throw-error"
-leaf fn 15 "vs.core/rt-lng-bits"
-leaf fn 16 "vs.core/num-double"
+span sha256:6d2ba71ab4f3fabb2a855997e52256862a658c477989276196f86cb7b0f227bf 439
+module fn fn.wasm sha256:dc2b49f1f6a8a469d6ee03a0c182434dc447dd04c7f34a5b60168ef5120aa659 5162 kind=1
+module meta meta.wasm sha256:dcd038bf6ce670a22bb344c307625e962e615ed9c2f4c54e064d5ad0c58379ef 705 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/rt-vec-in?"
+leaf fn 2 "vs.core/rt-seqat"
+leaf fn 3 "vs.core/prog-h-edn-is?"
+leaf fn 4 "vs.core/num-ge"
+leaf fn 5 "vs.core/num-le"
+leaf fn 6 "vs.core/num-sub"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.core/num-mul"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "Invalid digit: "
+leaf fn 11 "vs.core/num-equals"
+leaf fn 12 "EOF"
+leaf fn 13 "vs.core/rt-char-of-code"
+leaf fn 14 "vs.core/rt-scat"
+leaf fn 15 "vs.core/rt-map0"
+leaf fn 16 "\x02:vs-type"
+leaf fn 17 "java.lang.RuntimeException"
+leaf fn 18 "vs.core/rt-passoc"
+leaf fn 19 "\x02:message"
+leaf fn 20 "throw-error"
+leaf fn 21 "vs.core/num-double"
+leaf meta 0 "vs.core/prog-h-edn-hexval"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-edn-hexval"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "\x01i"
+leaf meta 11 "\x01cnt"
+leaf meta 12 "\x01base"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-edn-at
 inline vs.core/prog-h-edn-digval
 inline vs.core/prog-h-edn-err
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t1 :long t7] [:Arith :add t5 [:any [:no-summary "vs.core/rt-seqat"]] t6] [:Arith :mul t4 t3 t5] [:Join :long t6 t4]] [:fn [[t0 t1 t2 t3] t4]]]
 typed 0 any,long,any,long>long fn$t0
 typed 1 any,double,any,double>double fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-edn-hexval" ["v" "i" "cnt" "base"] [1 :loop [["j" [2 :const 0]] ["acc" [3 :const 0]]] [4 :if [5 :any "no-axiom <"] [6 :let "p" [7 :any "no-axiom vs.core/prog-h-edn-at"] [8 :let "d" [9 :if [10 :any "no-axiom vs.core/prog-h-edn-is?"] [11 :any "no-axiom vs.core/prog-h-edn-digval"] [12 :const 99]] [13 :if [14 :any "no-axiom <"] [15 :recur [16 :any "no-axiom +"] [17 :any "no-axiom +"]] [18 :any "no-axiom vs.core/prog-h-edn-err"]]]] [19 :var "acc"]]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

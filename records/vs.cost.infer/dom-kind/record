@@ -1,0 +1,48 @@
+vs-record 1
+name vs.cost.infer/dom-kind
+source src/vs/cost/infer.vs
+span sha256:225fba24df7d7ee4525320626edac7cbbdcb842e56de4011e1719b558b1f34d9 592
+module fn fn.wasm sha256:da1d32adc7e00d15afe0082621059223b7dab20c38d3f259b1549c99a0ac4850 1802 kind=1
+module clo-10b7d0d773852468 clo-10b7d0d773852468.wasm sha256:75919f310238492f34c4c5610ba6f738f1316a2fd6b0afe493002228c19e6cab 381 kind=1 cid=clo-10b7d0d773852468 capc=1 argc=1
+module meta meta.wasm sha256:2af3334ec7d4d505a040a516ad8c977872f3ed841ff5f67304ba9167da697fab 997 kind=0
+leaf fn 0 "clo-10b7d0d773852468"
+leaf fn 1 "vs.cost.infer/dom-kinds"
+leaf fn 2 "lookup-value"
+leaf fn 3 "vs.cost.infer/v-some"
+leaf fn 4 "record/"
+leaf fn 5 "vs.core/rt-count-raw"
+leaf fn 6 "vs.core/char-count"
+leaf fn 7 "vs.core/rt-text-subs3"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "vs.cost.infer/record-types"
+leaf fn 10 "deref"
+leaf fn 11 "/"
+leaf fn 12 "vs.core/rt-text-subs2"
+leaf fn 13 "str"
+leaf fn 14 "contains?"
+leaf fn 15 "atom-record/"
+leaf fn 16 "atom/record/"
+leaf clo-10b7d0d773852468 0 "vs.core/num-equals"
+leaf meta 0 "vs.cost.infer/dom-kind"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01dom-kind"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the kind a domain keyword's text t states in a definition of namespace nsn: one of dom-kinds, or a record type R of\x0a   nsn the analyzer noted, :record/R -> \"record/<nsn>/R\" and :atom-record/R -> \"atom/record/<nsn>/R\"; else nil"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01t"
+leaf meta 12 "\x01nsn"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.cost.infer/s-starts?
+type 1 [:all [t0 t1] [[:Counted t0] [:Join t0 [:or :nil :string] t1]] [:fn [[t0 :string] t1]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

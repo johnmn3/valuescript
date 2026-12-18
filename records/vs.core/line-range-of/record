@@ -1,30 +1,44 @@
 vs-record 1
 name vs.core/line-range-of
 source src/vs/core.vs
-span sha256:ec9e2dfdfd25ab2a9aae40d7cc878240ff14bc341b5eb5a0cf573dc548ee7355 263
-module fn fn.wasm sha256:0d2279e42fee70d2e9571214adc58754cad972fe38a25f197e623e4dd091e941 1954 kind=1
+span sha256:b9d5b98ac569f09ddd1d56ad126312bb8c2d49c51c1f1404167ad37a91263f92 271
+module fn fn.wasm sha256:a9f160e4d9a239b9c3abc2d62c4c372ece4d8ac9e1c65eb695fdceceeac42b52 2782 kind=1
+module meta meta.wasm sha256:13f87a6bc4dbee24ac4d40e45d3a47ee4263391f2a2e17a512883e41111aec76 656 kind=0
 leaf fn 0 "vs.core/line-range-leaf?"
 leaf fn 1 "vs.core/rt-strlen"
-leaf fn 2 "less-than"
-leaf fn 3 "vs.core/rt-str-byte-at"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.core/line-range-shape"
-leaf fn 6 " vs-line-range-word"
-leaf fn 7 "vs.core/rt-var-find"
-leaf fn 8 " vs-line-range-lay"
-leaf fn 9 "vs.core/rt-struct-alloc-t"
-leaf fn 10 "vs.core/rt-struct-set-mut"
-leaf fn 11 "vs.core/deferred-text?"
-leaf fn 12 "vs.core/deferred-text-range"
-leaf fn 13 "vs.core/file-range?"
-leaf fn 14 "\x0a"
-leaf fn 15 "vs.core/rt-cs-split"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.core/num-sub"
+leaf fn 4 "vs.core/rt-str-byte-at"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.core/line-range-shape"
+leaf fn 8 " vs-line-range-word"
+leaf fn 9 "vs.core/rt-var-find"
+leaf fn 10 " vs-line-range-lay"
+leaf fn 11 "vs.core/rt-struct-alloc-t"
+leaf fn 12 "vs.core/rt-struct-set-mut"
+leaf fn 13 "vs.core/deferred-text?"
+leaf fn 14 "vs.core/deferred-text-range"
+leaf fn 15 "vs.core/file-range?"
+leaf fn 16 "\x0a"
+leaf fn 17 "vs.core/rt-cs-split"
+leaf meta 0 "vs.core/line-range-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01line-range-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/line-range
 inline vs.core/line-range-lim
 inline vs.core/prog--clojure-string--split-lines
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-get"]]] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/line-range-of" ["s"] [1 :if [2 :any "no-axiom vs.core/line-range-leaf?"] [3 :let "n" [4 :any "no-axiom vs.core/rt-strlen"] [5 :if [6 :if [7 :any "no-axiom <"] [8 :any "no-axiom <"] [9 :const :false]] [10 :any "no-axiom vs.core/line-range"] [11 :any "no-axiom vs.core/prog--clojure-string--split-lines"]]] [12 :any "no-axiom vs.core/prog--clojure-string--split-lines"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

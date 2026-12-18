@@ -3,11 +3,28 @@ name vs.wasm.backend/call-fi
 source src/vs/wasm/backend.vs
 span sha256:7f443d5cd572d848ab92a6028c5316ba9ab6de4036ec5e17d9ea7619c7188fd7 120
 module fn fn.wasm sha256:3e4b0b8aeef9508e419768a6536278df6609586f996be69fef019d047d78ae66 394 kind=1
+module meta meta.wasm sha256:17fba4f90426d99a294f0b5108498f9f7d0c3b1c88746d3fe294620bd5b6bcc6 791 kind=0
 leaf fn 0 "vs.wasm.backend/callee"
 leaf fn 1 "vs.compiler-utils/dsl-list*"
-type 1 [:all [t0 t1] [] [:fn [[t0 :string t1] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/call-fi" ["cx" "fi" "args"] [1 :call "vs.compiler-utils/dsl-list*" [2 :call "vs.wasm.backend/callee" [3 :var "cx"] [4 :var "fi"]] [5 :var "args"]]]
-cost none :callee 2
+leaf meta 0 "vs.wasm.backend/call-fi"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01call-fi"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "a call of funcidx fi over the arg forms (a list form)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01fi"
+leaf meta 13 "\x01args"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1] [] [:fn [[t0 :string t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

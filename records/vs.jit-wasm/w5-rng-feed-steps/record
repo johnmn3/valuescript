@@ -2,23 +2,43 @@ vs-record 1
 name vs.jit-wasm/w5-rng-feed-steps
 source src/vs/jit_wasm.vs
 span sha256:b5847066f4fb03f17d8a1976629298067bed4c95392b7d294b2c3922c5b2cfb6 868
-module fn fn.wasm sha256:5edf806ad378d4ed49c57ce040565d2433692cc9dec85e6c2f5972eaa78b2c77 3339 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit-wasm/-ACCB-TK"
-leaf fn 2 "lookup-value"
-leaf fn 3 "greater-or-equal"
+module fn fn.wasm sha256:c91b56bf529b7fed380e6aaa63f93ed9e9bd6e9e4ea96732b7c111df4c5e3d50 8027 kind=1
+module meta meta.wasm sha256:ec93b26459da5df2885bd0caa099332c699a4d0bce1750024c00de34b260d481 703 kind=0
+leaf fn 0 "vs.jit-wasm/-ACCB-TK"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/num-ge"
 leaf fn 4 "vs.jit-wasm/emit-gap"
-leaf fn 5 "nth"
-leaf fn 6 "vs.jit-wasm/w5-recur-arg"
-leaf fn 7 "vs.jit-wasm/w5-rng-feed-step"
-leaf fn 8 "then"
-leaf fn 9 "vs.jit-wasm/ir-get"
-leaf fn 10 "vs.jit-wasm/w5-rng-feed-steps"
-leaf fn 11 "else"
-leaf fn 12 "forms"
-leaf fn 13 "vs.jit-wasm/ir-count"
-leaf fn 14 "body"
-leaf fn 15 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "nth"
+leaf fn 7 "vs.jit-wasm/w5-recur-arg"
+leaf fn 8 "vs.jit-wasm/w5-rng-feed-step"
+leaf fn 9 "then"
+leaf fn 10 "vs.jit-wasm/ir-get"
+leaf fn 11 "vs.jit-wasm/w5-rng-feed-steps"
+leaf fn 12 "else"
+leaf fn 13 "forms"
+leaf fn 14 "vs.jit-wasm/ir-count"
+leaf fn 15 "vs.core/num-sub"
+leaf fn 16 "body"
+leaf fn 17 "vs.core/num-lt"
+leaf fn 18 "vs.core/num-int"
+leaf meta 0 "vs.jit-wasm/w5-rng-feed-steps"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-rng-feed-steps"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01slots"
+leaf meta 11 "\x01j"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/forms-count
 inline vs.jit-wasm/forms-nth
@@ -27,8 +47,5 @@ inline vs.jit-wasm/ir-if-else
 inline vs.jit-wasm/ir-if-then
 type 1 [:all [t0 t1 t2] [[:Seqable [:or :nil t1] t2]] [:fn [[[:or :nil t0] [:or :nil t1] :long] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]]]]]
 typed 0 any,any,long>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-rng-feed-steps" ["node" "slots" "j"] [1 :let "tn" [2 :call "vs.jit-wasm/ir-type-key" [3 :var "node"]] [4 :let "slot" [5 :call "vs.jit-wasm/-vnth" [6 :var "slots"] [7 :var "j"]] [8 :if [9 :any "no-axiom ="] [10 :call "vs.jit-wasm/w5-rng-feed-step" [11 :call "vs.jit-wasm/w5-recur-arg" [12 :var "node"] [13 :var "j"]] [14 :var "slot"]] [15 :if [16 :any "no-axiom ="] [17 :let "a" [18 :call "vs.jit-wasm/w5-rng-feed-steps" [19 :call "vs.jit-wasm/ir-if-then" [20 :var "node"]] [21 :var "slots"] [22 :var "j"]] [23 :let "b" [24 :call "vs.jit-wasm/w5-rng-feed-steps" [25 :call "vs.jit-wasm/ir-if-else" [26 :var "node"]] [27 :var "slots"] [28 :var "j"]] [29 :if [30 :let "or__0" [31 :any "no-axiom ="] [32 :if [33 :var "or__0"] [34 :var "or__0"] [35 :any "no-axiom ="]]] [36 :const :false] [37 :if [38 :let "and__0" [39 :any "no-axiom not"] [40 :if [41 :var "and__0"] [42 :let "and__1" [43 :any "no-axiom not"] [44 :if [45 :var "and__1"] [46 :any "no-axiom not"] [47 :var "and__1"]]] [48 :var "and__0"]]] [49 :const :false] [50 :if [51 :any "no-axiom ="] [52 :var "b"] [53 :var "a"]]]]]] [54 :if [55 :any "no-axiom ="] [56 :let "n" [57 :call "vs.jit-wasm/forms-count" [58 :var "node"]] [59 :if [60 :any "no-axiom ="] [61 :const 0] [62 :call "vs.jit-wasm/w5-rng-feed-steps" [63 :call "vs.jit-wasm/forms-nth" [64 :var "node"] [65 :any "no-axiom -"]] [66 :var "slots"] [67 :var "j"]]]] [68 :if [69 :any "no-axiom ="] [70 :call "vs.jit-wasm/w5-rng-feed-steps" [71 :call "vs.jit-wasm/ir-body" [72 :var "node"]] [73 :var "slots"] [74 :var "j"]] [75 :const 0]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

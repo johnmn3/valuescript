@@ -2,31 +2,45 @@ vs-record 1
 name vs.jit-wasm/w7i-wu-reduce
 source src/vs/jit_wasm.vs
 span sha256:b6993464b73dadd53d92a4b2383c37f8990c79221d53a879d734e33bcdd252c4 3030
-module fn fn.wasm sha256:cc4a5f4af16ac3765ba3a4675ea5af50552a9ae6b41573007fe7b7b3397ad860 5145 kind=1
+module fn fn.wasm sha256:6fc3ce8aa24bd1a37e152e07af950f3fde56702a7ef4f90ef3680718ef241686 6537 kind=1
+module meta meta.wasm sha256:12717cea2d39fec2220684e7785fd95d304dee1922a43eba78c20390bfd4e5da 667 kind=0
 leaf fn 0 "kind"
 leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.jit-wasm/-w6noff"
-leaf fn 4 "reduce"
-leaf fn 5 "vs.jit-wasm/wasm-intern-str"
-leaf fn 6 "vs.jit-wasm/-ir-node-block?"
-leaf fn 7 "args"
-leaf fn 8 "vs.jit-wasm/-ir-slab-get"
-leaf fn 9 "vs.jit-wasm/ir-count"
-leaf fn 10 "params"
-leaf fn 11 "slot"
-leaf fn 12 "body"
-leaf fn 13 "fn"
-leaf fn 14 "vs.jit-wasm/-wsrn"
-leaf fn 15 ""
-leaf fn 16 "vs.core/rt-vec-lit"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.jit-wasm/-w6noff"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "reduce"
+leaf fn 7 "vs.jit-wasm/wasm-intern-str"
+leaf fn 8 "vs.jit-wasm/-ir-node-block?"
+leaf fn 9 "args"
+leaf fn 10 "vs.jit-wasm/-ir-slab-get"
+leaf fn 11 "vs.jit-wasm/ir-count"
+leaf fn 12 "params"
+leaf fn 13 "slot"
+leaf fn 14 "body"
+leaf fn 15 "fn"
+leaf fn 16 "vs.jit-wasm/-wsrn"
+leaf fn 17 ""
+leaf fn 18 "vs.core/rt-vec-lit"
+leaf meta 0 "vs.jit-wasm/w7i-wu-reduce"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w7i-wu-reduce"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-ir-args
 inline vs.jit-wasm/ir-interop-kind
 inline vs.jit-wasm/w7i-is-el?
 inline vs.jit-wasm/w7i-method-is?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w7i-wu-reduce" ["node"] [1 :if [2 :any "no-axiom not"] [3 :const nil] [4 :if [5 :any "no-axiom not"] [6 :const nil] [7 :let "a" [8 :call "vs.jit-wasm/-ir-args" [9 :var "node"]] [10 :if [11 :if [12 :any "no-axiom nil?"] [13 :const :true] [14 :any "no-axiom not"]] [15 :const nil] [16 :let "fn-" [17 :call "vs.jit-wasm/ir-nth" [18 :var "a"] [19 :const 0]] [20 :if [21 :any "no-axiom not"] [22 :const nil] [23 :let "params" [24 :call "vs.jit-wasm/ir-get" [25 :var "fn-"] [26 :const :other]] [27 :if [28 :if [29 :any "no-axiom nil?"] [30 :const :true] [31 :any "no-axiom not"]] [32 :const nil] [33 :let "acc-slot" [34 :call "vs.jit-wasm/ir-get" [35 :call "vs.jit-wasm/ir-nth" [36 :var "params"] [37 :const 0]] [38 :const :other]] [39 :let "el-slot" [40 :call "vs.jit-wasm/ir-get" [41 :call "vs.jit-wasm/ir-nth" [42 :var "params"] [43 :const 1]] [44 :const :other]] [45 :let "body" [46 :call "vs.jit-wasm/ir-get" [47 :var "fn-"] [48 :const :other]] [49 :if [50 :any "no-axiom not"] [51 :const nil] [52 :let "rfn" [53 :call "vs.jit-wasm/ir-get" [54 :var "body"] [55 :const :other]] [56 :if [57 :any "no-axiom not"] [58 :const nil] [59 :let "reducer-name" [60 :call "vs.jit-wasm/-wsrn" [61 :var "rfn"]] [62 :let "ba" [63 :call "vs.jit-wasm/ir-get" [64 :var "body"] [65 :const :other]] [66 :if [67 :if [68 :any "no-axiom nil?"] [69 :const :true] [70 :any "no-axiom not"]] [71 :const nil] [72 :let "a0" [73 :call "vs.jit-wasm/ir-nth" [74 :var "ba"] [75 :const 0]] [76 :let "a1" [77 :call "vs.jit-wasm/ir-nth" [78 :var "ba"] [79 :const 1]] [80 :if [81 :any "no-axiom not"] [82 :const nil] [83 :if [84 :any "no-axiom not"] [85 :const nil] [86 :let "pfn" [87 :call "vs.jit-wasm/ir-get" [88 :var "a1"] [89 :const :other]] [90 :let "pba" [91 :call "vs.jit-wasm/ir-get" [92 :var "a1"] [93 :const :other]] [94 :if [95 :if [96 :any "no-axiom nil?"] [97 :const :true] [98 :any "no-axiom not"]] [99 :const nil] [100 :let "parg" [101 :call "vs.jit-wasm/ir-nth" [102 :var "pba"] [103 :const 0]] [104 :if [105 :any "no-axiom not"] [106 :const nil] [107 :let "ptk" [108 :call "vs.jit-wasm/ir-type-key" [109 :var "pfn"]] [110 :if [111 :any "no-axiom ="] [112 :let "pre-name" [113 :call "vs.jit-wasm/-wsrn" [114 :var "pfn"]] [115 :if [116 :if [117 :any "no-axiom ="] [118 :const :true] [119 :any "no-axiom ="]] [120 :const nil] [121 :op "vector" ["any" "any" "any" "any"] [122 :var "reducer-name"] [123 :var "pre-name"] [124 :const :false] [125 :const 0]]]] [126 :if [127 :any "no-axiom ="] [128 :let "ps" [129 :call "vs.jit-wasm/ir-get" [130 :var "pfn"] [131 :const :other]] [132 :if [133 :if [134 :any "no-axiom nil?"] [135 :const :true] [136 :if [137 :any "no-axiom <"] [138 :any "no-axiom ="] [139 :const :true]]] [140 :const nil] [141 :op "vector" ["any" "any" "any" "any"] [142 :var "reducer-name"] [143 :const nil] [144 :const :true] [145 :var "ps"]]]] [146 :const nil]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

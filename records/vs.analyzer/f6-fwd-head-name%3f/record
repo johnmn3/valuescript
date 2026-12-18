@@ -2,13 +2,27 @@ vs-record 1
 name vs.analyzer/f6-fwd-head-name?
 source src/vs/analyzer.vs
 span sha256:48c0030de29990e54c546140bc520021db68c0381d211b6ff9770295510315e6 415
-module fn fn.wasm sha256:aad26cf948976cc3800ebaeec393980991a9f275eb92f506801e0e862590945d 980 kind=1
+module fn fn.wasm sha256:113cb8075cf2578349dca30f1217b2a99f039260000fcf4dfe0d9ab8ed436057 1109 kind=1
+module meta meta.wasm sha256:7c79fdf0e9ac7674cc30c2d273c21246003e0051a65a4d927915de68a560c1a7 688 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "values-equal"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/f6-fwd-head-name?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-fwd-head-name?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01nm"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-fwd-head-name?" ["form" "nm"] [1 :if [2 :any "no-axiom form-list?"] [3 :let "h" [4 :if [5 :any "no-axiom >"] [6 :any "no-axiom form-nth"] [7 :const nil]] [8 :if [9 :if [10 :any "no-axiom nil?"] [11 :const :false] [12 :any "no-axiom reader-symbol?"]] [13 :any "no-axiom ="] [14 :const :false]]] [15 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/task-fire!
 source src/vs/core.vs
-span sha256:354626c3d65502df21543ac670cb737d2686443704c29c35924d8ff6afcea516 386
-module fn fn.wasm sha256:8173678cd3bd5dcd5fbb502215fd2d3f5e58451ab08872b7d748ed2ddb6f56cf 1661 kind=1
+span sha256:b00ca46ad673b3467aefdbc03589243bd175b3112a0f2cbbcd3cccb5abf663ed 450
+module fn fn.wasm sha256:62aa328f0534bd83b2594c2ddd10b19ad709eba285c5c53df75c81141dfa084a 1598 kind=1
+module meta meta.wasm sha256:524e4efe16917aced84557155d838632471015d1d7d27fb828abeb5b734b405d 664 kind=0
 leaf fn 0 " vs-task-timers"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -13,23 +14,36 @@ leaf fn 6 "vs.core/deref"
 leaf fn 7 "vs.core/rt-seqat"
 leaf fn 8 "vs.core/task-clear!"
 leaf fn 9 "vs.core/rt-nil"
-leaf fn 10 "vs.core/rt-vconj"
-leaf fn 11 "vs.core/-atom?"
-leaf fn 12 "vs.core/prog--reset!--2"
-leaf fn 13 "reset!"
-leaf fn 14 "vs.core/prog-h-iatom-reset"
-leaf fn 15 "timer"
-leaf fn 16 "vs.core/task-run!"
-leaf fn 17 "vs.core/task-run-micro!"
-leaf fn 18 "vs.core/rt-lng-bits"
-leaf fn 19 "vs.core/num-double"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "vs.core/rt-vconj"
+leaf fn 12 "vs.core/-atom?"
+leaf fn 13 "vs.core/prog--reset!--2"
+leaf fn 14 "reset!"
+leaf fn 15 "vs.core/prog-h-iatom-reset"
+leaf fn 16 "timer"
+leaf fn 17 "vs.core/task-run!"
+leaf fn 18 "vs.core/task-run-micro!"
+leaf fn 19 "vs.core/rt-lng-bits"
+leaf fn 20 "vs.core/num-double"
+leaf meta 0 "vs.core/task-fire!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01task-fire!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01i"
+leaf meta 10 "\x01now"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/reset!
 inline vs.core/task-timers
 type 1 [:fn [[:long [:any [:no-summary "System/currentTimeMillis"]]] [:any [:no-summary "vs.core/rt-nil"]]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/task-fire!" ["i" "now"] [1 :let "e" [2 :any "no-axiom vs.core/rt-seqat"] [3 :let "id" [4 :any "no-axiom vs.core/rt-seqat"] [5 :let "f" [6 :any "no-axiom vs.core/rt-seqat"] [7 :let "iv" [8 :any "no-axiom vs.core/rt-seqat"] [9 :let "args" [10 :any "no-axiom vs.core/rt-seqat"] [11 :let "_" [12 :any "no-axiom vs.core/task-clear!"] [13 :let "_'1" [14 :if [15 :any "no-axiom vs.core/rt-nil?"] [16 :any "no-axiom vs.core/rt-nil"] [17 :any "no-axiom vs.core/reset!"]] [18 :let "_'2" [19 :any "no-axiom vs.core/task-run!"] [20 :any "no-axiom vs.core/task-run-micro!"]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

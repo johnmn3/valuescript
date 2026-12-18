@@ -1,31 +1,45 @@
 vs-record 1
 name vs.core/prog-h-pcalls-of
 source src/vs/core.vs
-span sha256:fa8773f506baf1748282a93da579b2d7937b72ae3bc04f5392376be2e4bf5495 326
-module fn fn.wasm sha256:57b7c9f605a77305b18c874332ebc939f067f73213b32dc81f53a97bf9f78043 1784 kind=1
+span sha256:ea2a738606b1429ebbc39ecca1c8d6f25f4f2f34e105dd9a388dd415386b9dcc 390
+module fn fn.wasm sha256:5e31d65e68eae349571954e78f1aaea70e02a9b83a81f2c0d9cbb4a3e64cd4ca 3302 kind=1
+module meta meta.wasm sha256:e82b12a3df1054b0ca1b86520f1b67f06806ef11d95bbd8d1f24e653dbfa5c2b 662 kind=0
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/rt-vec0"
-leaf fn 2 "vs.core/rt-seqat"
-leaf fn 3 "vs.core/prog-h-pool-closed?"
-leaf fn 4 "java.util.concurrent.RejectedExecutionException"
-leaf fn 5 "thread-future: the pool was shut down (thread-shutdown)"
-leaf fn 6 "vs.core/prog-h-throwable"
-leaf fn 7 "throw-error"
-leaf fn 8 "vs.core/prog-h-mesh-active?"
-leaf fn 9 "vs.core/prog-h-mesh-init-active?"
-leaf fn 10 "vs.core/prog-h-vfuture-new"
-leaf fn 11 "vs.core/prog-h-convey"
-leaf fn 12 "vs.core/prog-h-mesh-spawn"
-leaf fn 13 "java.lang.IllegalStateException"
-leaf fn 14 "future: every mesh slot holds a task or a future nobody joined"
-leaf fn 15 "vs.core/prog-h-vfuture-from-slot"
-leaf fn 16 "vs.core/prog-h-vfuture-force"
-leaf fn 17 "vs.core/rt-vconj"
-leaf fn 18 "vs.core/prog-h-pool-join"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-seqat"
+leaf fn 4 "vs.core/prog-h-pool-closed?"
+leaf fn 5 "java.util.concurrent.RejectedExecutionException"
+leaf fn 6 "thread-future: the pool was shut down (thread-shutdown)"
+leaf fn 7 "vs.core/prog-h-throwable"
+leaf fn 8 "throw-error"
+leaf fn 9 "vs.core/prog-h-mesh-active?"
+leaf fn 10 "vs.core/prog-h-mesh-init-active?"
+leaf fn 11 "vs.core/prog-h-vfuture-new"
+leaf fn 12 "vs.core/prog-h-convey"
+leaf fn 13 "vs.core/prog-h-mesh-spawn"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "java.lang.IllegalStateException"
+leaf fn 16 "future: every mesh slot holds a task or a future nobody joined"
+leaf fn 17 "vs.core/prog-h-vfuture-from-slot"
+leaf fn 18 "vs.core/prog-h-vfuture-force"
+leaf fn 19 "vs.core/rt-vconj"
+leaf fn 20 "vs.core/prog-h-pool-join"
+leaf meta 0 "vs.core/prog-h-pcalls-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-pcalls-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--thread-future
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-accvec"]]] [:any [:no-summary "vs.core/rt-vec0"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-pcalls-of" ["v"] [1 :let "m" [2 :any "no-axiom vs.core/rt-vcount"] [3 :let "fs" [4 :loop [["i" [5 :const 0]] ["o" [6 :any "no-axiom vs.core/rt-vec0"]]] [7 :if [8 :any "no-axiom <"] [9 :recur [10 :any "no-axiom +"] [11 :any "no-axiom vs.core/rt-vconj"]] [12 :var "o"]]] [13 :let "n" [14 :any "no-axiom vs.core/rt-vcount"] [15 :loop [["i'1" [16 :const 0]] ["o'1" [17 :any "no-axiom vs.core/rt-vec0"]]] [18 :if [19 :any "no-axiom <"] [20 :recur [21 :any "no-axiom +"] [22 :any "no-axiom vs.core/rt-vconj"]] [23 :var "o'1"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

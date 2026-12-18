@@ -2,15 +2,27 @@ vs-record 1
 name vs.jit-wasm/w5-f3-mask
 source src/vs/jit_wasm.vs
 span sha256:75e7bdbb047fec9378e8b456a71a06f4c3619fe670765ccdd7288625c41bfadf 132
-module fn fn.wasm sha256:011bd104099140bb6d1f91a75683b380e267cd12e5dcbc08b5bdc20d05c9aab2 515 kind=1
+module fn fn.wasm sha256:753e62a9a897877447b52754c60e9c3a604c8cb3c958591ac02422acbade3f81 609 kind=1
+module meta meta.wasm sha256:d8f73418d63400a56bddd2f1125146fb86a68eabf1655e19f32ebef3d40ff916 642 kind=0
 leaf fn 0 "vs.jit-wasm/w5-f3-mask-memo"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "vs.jit-wasm/w5-f3-read-mask"
-leaf fn 4 "reset!"
-type 1 [:fn [[] [:any [:arity "+" 12]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-f3-mask" [] [1 :let "m" [2 :any "dom deref"] [3 :if [4 :any "no-axiom <"] [5 :let "v" [6 :call "vs.jit-wasm/w5-f3-read-mask"] [7 :let "_" [8 :any "dom reset!"] [9 :var "v"]]] [10 :var "m"]]]]
-cost none :any 2
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 5 "reset!"
+leaf meta 0 "vs.jit-wasm/w5-f3-mask"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-f3-mask"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+type 1 [:fn [[] [:any [:arity "vs.core/num-add" 12]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

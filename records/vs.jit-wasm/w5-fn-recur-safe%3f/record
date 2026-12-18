@@ -3,10 +3,22 @@ name vs.jit-wasm/w5-fn-recur-safe?
 source src/vs/jit_wasm.vs
 span sha256:82557f081d5bfb9c05fa23fa38d665bee5d94df5feb4d96dbd61bd8d9a9c46ad 63
 module fn fn.wasm sha256:7daa7c156577ca8dc377aff28507f5661349211487f6f80dcfe5b630d5273c5b 458 kind=1
+module meta meta.wasm sha256:1a0d06466cbd0ac726aa5210415fe75ecedcf487818cade407f234b8bce6a95f 673 kind=0
 leaf fn 0 "vs.jit-wasm/fn-recur-feed-unsafe"
+leaf meta 0 "vs.jit-wasm/w5-fn-recur-safe?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-fn-recur-safe?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01fn"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-fn-recur-safe?" ["fn"] [1 :any "no-axiom not"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,14 +1,15 @@
 vs-record 1
 name vs.analyzer/ua-loop
 source src/vs/analyzer.vs
-span sha256:f4168790fd949983940f38d8193850ac85ad5170d6b9cbe0f5ab75d9ede87b3e 5655
-module fn fn.wasm sha256:7a8997f0ce4c6caee78bf932aa6d8101b8b8a1147abbe12b2a225ef4987523bd 9167 kind=1
+span sha256:768fcd56aaccf3424156f0fbc42a9282d954b2f9a9b85284b3f3825bc4535f67 6339
+module fn fn.wasm sha256:a272f04bc57374c4856d6a3baa075dfa332d94ce42d9a29ee13404263d870775 10873 kind=1
 module clo-bc158339f148e9e9 clo-bc158339f148e9e9.wasm sha256:8271398930cdcd7deb3ec70d528c74535db6b492a15a7cf18de4c17e292ceb58 436 kind=1 cid=clo-bc158339f148e9e9 capc=0 argc=3
+module meta meta.wasm sha256:0bbb0a7f7387ff3123fdf74824cc6e67a7b4214967f601f3d82f57be1a7eac69 728 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
-leaf fn 2 "greater-than"
+leaf fn 2 "vs.core/num-gt"
 leaf fn 3 "clojure.core"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "vs.core"
 leaf fn 6 "cljs.core"
 leaf fn 7 "dotimes"
@@ -18,40 +19,61 @@ leaf fn 10 "vs.reader-host/sym"
 leaf fn 11 "vs.analyzer/ua-read"
 leaf fn 12 "vs.analyzer/scope-local"
 leaf fn 13 "js-length"
-leaf fn 14 "vs.analyzer/form-mentions?"
-leaf fn 15 "e--vs-ua"
-leaf fn 16 "s--vs-ua"
-leaf fn 17 "c--vs-ua"
-leaf fn 18 "i--vs-ua"
-leaf fn 19 "n--vs-ua"
-leaf fn 20 "<"
-leaf fn 21 "+"
-leaf fn 22 "rt-kvec?"
-leaf fn 23 "count"
-leaf fn 24 "vs.analyzer/accumulator-3"
-leaf fn 25 "vs.analyzer/make-list"
-leaf fn 26 "clo-bc158339f148e9e9"
-leaf fn 27 "let"
-leaf fn 28 "vs.analyzer/reader-symbol"
-leaf fn 29 "vs.analyzer/accumulator-2"
-leaf fn 30 "vs.analyzer/make-vector"
-leaf fn 31 "if"
-leaf fn 32 "vs.analyzer/accumulator-4"
-leaf fn 33 "seq"
-leaf fn 34 "vs.analyzer/reader-accum-new"
-leaf fn 35 "vs.analyzer/reader-accum-push"
-leaf fn 36 "recur"
-leaf fn 37 "next"
-leaf fn 38 "loop"
-leaf fn 39 "first"
-leaf fn 40 "nth"
-leaf fn 41 "vs.analyzer/ua-block"
-leaf fn 42 "vs.analyzer/ua-rebind"
-leaf fn 43 "vs.analyzer/esc-zh-loop"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.analyzer/form-mentions?"
+leaf fn 17 "e--vs-ua"
+leaf fn 18 "s--vs-ua"
+leaf fn 19 "c--vs-ua"
+leaf fn 20 "i--vs-ua"
+leaf fn 21 "n--vs-ua"
+leaf fn 22 "<"
+leaf fn 23 "+"
+leaf fn 24 "rt-kvec?"
+leaf fn 25 "count"
+leaf fn 26 "vs.analyzer/accumulator-3"
+leaf fn 27 "vs.analyzer/make-list"
+leaf fn 28 "clo-bc158339f148e9e9"
+leaf fn 29 "let"
+leaf fn 30 "vs.analyzer/reader-symbol"
+leaf fn 31 "vs.analyzer/accumulator-2"
+leaf fn 32 "vs.analyzer/make-vector"
+leaf fn 33 "if"
+leaf fn 34 "vs.analyzer/accumulator-4"
+leaf fn 35 "seq"
+leaf fn 36 "vs.analyzer/reader-accum-new"
+leaf fn 37 "vs.analyzer/reader-accum-push"
+leaf fn 38 "recur"
+leaf fn 39 "next"
+leaf fn 40 "loop"
+leaf fn 41 "first"
+leaf fn 42 "nth"
+leaf fn 43 "vs.analyzer/ua-block"
+leaf fn 44 "vs.analyzer/ua-rebind"
+leaf fn 45 "vs.analyzer/esc-zh-loop"
 leaf clo-bc158339f148e9e9 0 "if"
 leaf clo-bc158339f148e9e9 1 "vs.analyzer/reader-symbol"
 leaf clo-bc158339f148e9e9 2 "vs.analyzer/accumulator-4"
 leaf clo-bc158339f148e9e9 3 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/ua-loop"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ua-loop"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01st"
+leaf meta 10 "\x01rest"
+leaf meta 11 "\x01mods"
+leaf meta 12 "\x01names"
+leaf meta 13 "\x01scope"
+leaf meta 14 "\x01ns"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/esc-bound-local?
 inline vs.analyzer/ua-hn
 inline vs.analyzer/ua-loop-binds
@@ -59,9 +81,6 @@ inline vs.analyzer/ua-mentions?
 inline vs.analyzer/ua-recur
 inline vs.analyzer/ua-sym
 inline vs.analyzer/ua-tuple
-type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] :nil [:any [:no-summary "vs.analyzer/reader-accum-new"]] t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ua-loop" ["st" "rest" "mods" "names" "scope" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "bv" [4 :any "no-axiom form-nth"] [5 :let "b" [6 :any "no-axiom form-nth"] [7 :let "c" [8 :any "no-axiom form-nth"] [9 :let "counted" [10 :if [11 :any "no-axiom ="] [12 :var "c"] [13 :if [14 :if [15 :any "no-axiom ="] [16 :any "no-axiom ="] [17 :const :false]] [18 :any "no-axiom form-nth"] [19 :const nil]]] [20 :let "x" [21 :call "vs.analyzer/ua-sym" [22 :const :other]] [23 :let "cb" [24 :if [25 :any "no-axiom nil?"] [26 :const nil] [27 :call "vs.analyzer/ua-read" [28 :var "counted"] [29 :var "names"] [30 :var "scope"] [31 :var "ns"]]] [32 :let "cd" [33 :if [34 :any "no-axiom nil?"] [35 :const :false] [36 :if [37 :call "vs.analyzer/esc-bound-local?" [38 :var "cb"] [39 :var "scope"]] [40 :any "no-axiom not"] [41 :const :false]]] [42 :let "e" [43 :if [44 :var "cd"] [45 :var "cb"] [46 :call "vs.analyzer/ua-sym" [47 :const :other]]] [48 :let "sq" [49 :call "vs.analyzer/ua-sym" [50 :const :other]] [51 :if [52 :any "no-axiom nil?"] [53 :let "c0" [54 :call "vs.analyzer/ua-sym" [55 :const :other]] [56 :let "ix" [57 :call "vs.analyzer/ua-sym" [58 :const :other]] [59 :let "cn" [60 :call "vs.analyzer/ua-sym" [61 :const :other]] [62 :let "lt" [63 :call "vs.reader-host/sym" [64 :const :other] [65 :const :other]] [66 :let "pl" [67 :call "vs.reader-host/sym" [68 :const :other] [69 :const :other]] [70 :let "kv" [71 :call "vs.reader-host/sym" [72 :const :other] [73 :const :other]] [74 :let "ct" [75 :call "vs.reader-host/sym" [76 :const :other] [77 :const :other]] [78 :let "seq?" [79 :call "vs.analyzer/make-list" [80 :call "vs.analyzer/accumulator-3" [81 :var "lt"] [82 :var "ix"] [83 :const 0]]] [84 :let "if3" [85 :fn []] [86 :let "init" [87 :call "vs.analyzer/make-list" [88 :call "vs.analyzer/accumulator-3" [89 :call "vs.analyzer/reader-symbol" [90 :const :other]] [91 :call "vs.analyzer/make-vector" [92 :call "vs.analyzer/accumulator-2" [93 :var "c0"] [94 :call "vs.analyzer/ua-read" [95 :var "c"] [96 :var "names"] [97 :var "scope"] [98 :var "ns"]]]] [99 :let "t" [100 :call "vs.analyzer/make-list" [101 :call "vs.analyzer/accumulator-2" [102 :var "kv"] [103 :var "c0"]]] [104 :let "a" [105 :any "lcall"] [106 :let "b'1" [107 :call "vs.analyzer/make-list" [108 :call "vs.analyzer/accumulator-2" [109 :call "vs.reader-host/sym" [110 :const :other] [111 :const :other]] [112 :var "c0"]]] [113 :call "vs.analyzer/make-list" [114 :call "vs.analyzer/accumulator-4" [115 :call "vs.analyzer/reader-symbol" [116 :const :other]] [117 :var "t"] [118 :var "a"] [119 :var "b'1"]]]]]]]] [120 :let "pre" [121 :call "vs.analyzer/reader-accum-push" [122 :call "vs.analyzer/reader-accum-push" [123 :call "vs.analyzer/reader-accum-push" [124 :call "vs.analyzer/reader-accum-push" [125 :call "vs.analyzer/reader-accum-push" [126 :call "vs.analyzer/reader-accum-push" [127 :call "vs.analyzer/reader-accum-new"] [128 :var "sq"]] [129 :var "init"]] [130 :var "ix"]] [131 :let "t'1" [132 :call "vs.analyzer/make-list" [133 :call "vs.analyzer/accumulator-2" [134 :var "kv"] [135 :var "sq"]]] [136 :let "a'1" [137 :const 0] [138 :let "b'2" [139 :const -1] [140 :call "vs.analyzer/make-list" [141 :call "vs.analyzer/accumulator-4" [142 :call "vs.analyzer/reader-symbol" [143 :const :other]] [144 :var "t'1"] [145 :var "a'1"] [146 :var "b'2"]]]]]]] [147 :var "cn"]] [148 :let "t'2" [149 :var "seq?"] [150 :let "a'2" [151 :const 0] [152 :let "b'3" [153 :call "vs.analyzer/make-list" [154 :call "vs.analyzer/accumulator-2" [155 :var "ct"] [156 :var "sq"]]] [157 :call "vs.analyzer/make-list" [158 :call "vs.analyzer/accumulator-4" [159 :call "vs.analyzer/reader-symbol" [160 :const :other]] [161 :var "t'2"] [162 :var "a'2"] [163 :var "b'3"]]]]]]] [164 :let "steps" [165 :call "vs.analyzer/reader-accum-push" [166 :call "vs.analyzer/reader-accum-push" [167 :call "vs.analyzer/reader-accum-push" [168 :call "vs.analyzer/reader-accum-push" [169 :call "vs.analyzer/reader-accum-new"] [170 :call "vs.analyzer/reader-symbol" [171 :const :other]]] [172 :let "t'3" [173 :var "seq?"] [174 :let "a'3" [175 :call "vs.analyzer/make-list" [176 :call "vs.analyzer/accumulator-2" [177 :call "vs.reader-host/sym" [178 :const :other] [179 :const :other]] [180 :var "sq"]]] [181 :let "b'4" [182 :any "lcall"] [183 :call "vs.analyzer/make-list" [184 :call "vs.analyzer/accumulator-4" [185 :call "vs.analyzer/reader-symbol" [186 :const :other]] [187 :var "t'3"] [188 :var "a'3"] [189 :var "b'4"]]]]]]] [190 :let "t'4" [191 :var "seq?"] [192 :let "a'4" [193 :const -1] [194 :let "b'5" [195 :call "vs.analyzer/make-list" [196 :call "vs.analyzer/accumulator-3" [197 :var "pl"] [198 :var "ix"] [199 :const 1]]] [200 :call "vs.analyzer/make-list" [201 :call "vs.analyzer/accumulator-4" [202 :call "vs.analyzer/reader-symbol" [203 :const :other]] [204 :var "t'4"] [205 :var "a'4"] [206 :var "b'5"]]]]]]] [207 :var "cn"]] [208 :call "vs.analyzer/ua-rebind" [209 :call "vs.analyzer/reader-accum-new"] [210 :var "mods"] [211 :call "vs.analyzer/make-list" [212 :call "vs.analyzer/accumulator-3" [213 :call "vs.analyzer/reader-symbol" [214 :const :other]] [215 :call "vs.analyzer/ua-loop-binds" [216 :var "pre"] [217 :var "mods"]] [218 :let "t'5" [219 :var "sq"] [220 :let "a'5" [221 :call "vs.analyzer/make-list" [222 :call "vs.analyzer/accumulator-3" [223 :call "vs.analyzer/reader-symbol" [224 :const :other]] [225 :call "vs.analyzer/make-vector" [226 :call "vs.analyzer/accumulator-2" [227 :var "b"] [228 :any "lcall"]]] [229 :call "vs.analyzer/ua-block" [230 :var "st"] [231 :const 2] [232 :var "n"] [233 :var "names"] [234 :call "vs.analyzer/ua-recur" [235 :var "steps"] [236 :var "mods"]] [237 :const :true] [238 :var "scope"] [239 :var "ns"]]]] [240 :let "b'6" [241 :call "vs.analyzer/ua-tuple" [242 :var "mods"]] [243 :call "vs.analyzer/make-list" [244 :call "vs.analyzer/accumulator-4" [245 :call "vs.analyzer/reader-symbol" [246 :const :other]] [247 :var "t'5"] [248 :var "a'5"] [249 :var "b'6"]]]]]]]] [250 :var "rest"]]]]]]]]]]]]]] [251 :call "vs.analyzer/ua-rebind" [252 :if [253 :var "cd"] [254 :call "vs.analyzer/reader-accum-new"] [255 :call "vs.analyzer/reader-accum-push" [256 :call "vs.analyzer/reader-accum-push" [257 :call "vs.analyzer/reader-accum-new"] [258 :var "e"]] [259 :var "cb"]]] [260 :var "mods"] [261 :call "vs.analyzer/esc-zh-loop" [262 :call "vs.analyzer/make-list" [263 :call "vs.analyzer/accumulator-3" [264 :call "vs.analyzer/reader-symbol" [265 :const :other]] [266 :call "vs.analyzer/ua-loop-binds" [267 :call "vs.analyzer/reader-accum-push" [268 :call "vs.analyzer/reader-accum-push" [269 :call "vs.analyzer/reader-accum-new"] [270 :var "x"]] [271 :const 0]] [272 :var "mods"]] [273 :call "vs.analyzer/make-list" [274 :call "vs.analyzer/accumulator-4" [275 :call "vs.analyzer/reader-symbol" [276 :const :other]] [277 :call "vs.analyzer/make-list" [278 :call "vs.analyzer/accumulator-3" [279 :call "vs.reader-host/sym" [280 :const :other] [281 :const :other]] [282 :var "x"] [283 :var "e"]]] [284 :call "vs.analyzer/make-list" [285 :call "vs.analyzer/accumulator-3" [286 :call "vs.analyzer/reader-symbol" [287 :const :other]] [288 :call "vs.analyzer/make-vector" [289 :call "vs.analyzer/accumulator-2" [290 :var "b"] [291 :var "x"]]] [292 :call "vs.analyzer/ua-block" [293 :var "st"] [294 :const 2] [295 :var "n"] [296 :var "names"] [297 :call "vs.analyzer/ua-recur" [298 :call "vs.analyzer/reader-accum-push" [299 :call "vs.analyzer/reader-accum-push" [300 :call "vs.analyzer/reader-accum-new"] [301 :call "vs.analyzer/reader-symbol" [302 :const :other]]] [303 :call "vs.analyzer/make-list" [304 :call "vs.analyzer/accumulator-3" [305 :call "vs.reader-host/sym" [306 :const :other] [307 :const :other]] [308 :var "x"] [309 :const 1]]]] [310 :var "mods"]] [311 :const :true] [312 :var "scope"] [313 :var "ns"]]]] [314 :call "vs.analyzer/ua-tuple" [315 :var "mods"]]]]]] [316 :var "mods"] [317 :var "scope"] [318 :var "ns"]] [319 :var "rest"]]]]]]]]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] :nil [:any [:no-summary "vs.analyzer/reader-accum-new"]] t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

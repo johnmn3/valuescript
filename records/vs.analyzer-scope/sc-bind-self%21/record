@@ -2,21 +2,36 @@ vs-record 1
 name vs.analyzer-scope/sc-bind-self!
 source src/vs/analyzer_scope.vs
 span sha256:99703c20d9658c5656536d17fe4c3fba75ac1131f5dedce4a0eadf3bdc7ef24f 173
-module fn fn.wasm sha256:d459dfe4c917b25a20a796eee7d49a0dfb15998ebdbc5e929f21ec003f66b68b 1371 kind=1
+module fn fn.wasm sha256:f07eef76940b4880164814dcf37eef2b20d44c7a06c13ac117da18dd0e788da5 1463 kind=1
+module meta meta.wasm sha256:273161e3676cdde5fcd71d2cba641719e761428cfab6c1fce5e924e07c952263 706 kind=0
 leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
-leaf fn 1 "sc: not a Scope (no SFRAME)"
-leaf fn 2 "ex-info"
-leaf fn 3 "throw-error"
-leaf fn 4 "vs.analyzer-scope/-SBIND-TK"
-leaf fn 5 "lookup-value"
-leaf fn 6 "vs.analyzer-scope/frame-create"
-leaf fn 7 "fnself"
-leaf fn 8 "vs.analyzer-scope/-map-put"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "sc: not a Scope (no SFRAME)"
+leaf fn 3 "ex-info"
+leaf fn 4 "throw-error"
+leaf fn 5 "vs.analyzer-scope/-SBIND-TK"
+leaf fn 6 "lookup-value"
+leaf fn 7 "vs.analyzer-scope/frame-create"
+leaf fn 8 "fnself"
+leaf fn 9 "vs.analyzer-scope/-map-put"
+leaf meta 0 "vs.analyzer-scope/sc-bind-self!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sc-bind-self!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01name"
+leaf meta 11 "\x01slot"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer-scope/-sbind-new
 inline vs.analyzer-scope/-sf
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/sc-bind-self!" ["s" "name" "slot"] [1 :let "a" [2 :call "vs.analyzer-scope/-sf" [3 :var "s"]] [4 :let "_" [5 :call "vs.analyzer-scope/frame-set-slot-offset" [6 :var "a"] [7 :const 4] [8 :call "vs.analyzer-scope/-map-put" [9 :call "vs.analyzer-scope/frame-slot-offset" [10 :var "a"] [11 :const 4]] [12 :var "name"] [13 :call "vs.analyzer-scope/-sbind-new" [14 :var "slot"] [15 :const :other] [16 :const :false] [17 :const nil]] [18 :const 0]]] [19 :const nil]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

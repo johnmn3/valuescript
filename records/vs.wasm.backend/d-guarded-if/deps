@@ -1,8 +1,14 @@
+clojure.core/merge
+list
 nth
 vs.compiler-utils/acc-list
 vs.compiler-utils/dsl-list*
 vs.compiler-utils/dsl-list6
 vs.compiler-utils/form-conj
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.jit-wasm/w5-guard-amask
 vs.jit-wasm/w5-guard-dmask
 vs.jit-wasm/w5-guard-mask

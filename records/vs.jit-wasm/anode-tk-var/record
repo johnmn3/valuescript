@@ -2,11 +2,23 @@ vs-record 1
 name vs.jit-wasm/anode-tk-var
 source src/vs/jit_wasm.vs
 span sha256:5ec9c7ec989be55201ee392966e11acee4a6698dc1e1a6eca94a741dcff38771 65
-module fn fn.wasm sha256:344abc34fb1ffaf1a641d7edeecb21745205cd5d107a0ed3026332dff8b98210 355 kind=1
+module fn fn.wasm sha256:009de090eb6443cece3ec65280f6de6c864c89a0e8677bab5f6bd67a18a18a39 424 kind=1
+module meta meta.wasm sha256:3992ec394f7f06ad99e9e27150ec1ca1cea925dee552df02c0e57e9645239f1b 646 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf meta 0 "vs.jit-wasm/anode-tk-var"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01anode-tk-var"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :long]]
 typed 0 >long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/anode-tk-var" [] [1 :any "no-axiom bit-or"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

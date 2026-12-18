@@ -1,14 +1,26 @@
 vs-record 1
 name vs.core/prog--var-get--1
 source src/vs/core.vs
-span sha256:5db5bb6b66feb9769aaf45d2d0cbad01cc899e953d097fa71c34db4d974440fe 92
+span sha256:0cd54a51f60218a1ea2f6f82078ce095df725cad7143548d06d37ed2f161fb02 100
 module fn fn.wasm sha256:14b275d3d69013856971cb8cac66f76299e08d05907a10cef1067f46b236e3dc 508 kind=1
+module meta meta.wasm sha256:128260ab98b9c46eed0007e525a8ca5f8475669de00237eec9967fc6016fc714 662 kind=0
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "vs.core/prog-h-var-get-forced"
 leaf fn 2 "vs.core/prog-h-cast-error"
+leaf meta 0 "vs.core/prog--var-get--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--var-get--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-seqat"]]] [:any [:no-summary "vs.core/rt-cs-split"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--var-get--1" ["v"] [1 :if [2 :any "no-axiom vs.core/rt-var?"] [3 :any "no-axiom vs.core/prog-h-var-get-forced"] [4 :any "no-axiom vs.core/prog-h-cast-error"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,20 +2,33 @@ vs-record 1
 name vs.jit-wasm/w6k-emit-node-p
 source src/vs/jit_wasm.vs
 span sha256:253404ee9a90d82e32fc3718205d39957071573d8a3dc5f8a27a5c5b1b3de4fa 469
-module fn fn.wasm sha256:de39e44426afcf0c06105fca97fbf81661c2b5579cdaa68a2141ab75196ed2e6 950 kind=1
+module fn fn.wasm sha256:8987619a567454b0dfef77000bba9e494368b22cccd8ae1c29ae74a1f06212f9 768 kind=1
+module meta meta.wasm sha256:2201cc10cd6417775412a045c4eee0ca39f5be0b764bf297dcc3d4430676535b 669 kind=0
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
-leaf fn 1 "vs.jit.wasm-builder/local-get"
-leaf fn 2 "vs.jit.wasm-builder/i32-load"
-leaf fn 3 "vs.jit.wasm-builder/i32-const"
-leaf fn 4 "vs.jit.wasm-builder/i32-shr-u"
-leaf fn 5 "vs.jit.wasm-builder/local-tee"
-leaf fn 6 "vs.jit.wasm-builder/i32-eq"
-leaf fn 7 "vs.jit.wasm-builder/i32-or"
+leaf fn 1 "vs.core/num-add"
+leaf fn 2 "vs.jit.wasm-builder/local-get"
+leaf fn 3 "vs.jit.wasm-builder/i32-load"
+leaf fn 4 "vs.jit.wasm-builder/i32-const"
+leaf fn 5 "vs.jit.wasm-builder/i32-shr-u"
+leaf fn 6 "vs.jit.wasm-builder/local-tee"
+leaf fn 7 "vs.jit.wasm-builder/i32-eq"
+leaf fn 8 "vs.jit.wasm-builder/i32-or"
+leaf meta 0 "vs.jit-wasm/w6k-emit-node-p"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w6k-emit-node-p"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w6k-emit-lo
 inline vs.jit-wasm/w6k-scratch
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit.wasm-builder/i32-or"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w6k-emit-node-p" ["mb"] [1 :let "_" [2 :call "vs.jit-wasm/w6k-emit-lo" [3 :var "mb"]] [4 :let "_'1" [5 :call "vs.jit.wasm-builder/i32-const" [6 :var "mb"] [7 :const 24]] [8 :let "_'2" [9 :call "vs.jit.wasm-builder/i32-shr-u" [10 :var "mb"]] [11 :let "_'3" [12 :call "vs.jit.wasm-builder/local-tee" [13 :var "mb"] [14 :call "vs.jit-wasm/w6k-scratch" [15 :var "mb"]]] [16 :let "_'4" [17 :call "vs.jit.wasm-builder/i32-const" [18 :var "mb"] [19 :const 78]] [20 :let "_'5" [21 :call "vs.jit.wasm-builder/i32-eq" [22 :var "mb"]] [23 :let "_'6" [24 :call "vs.jit.wasm-builder/local-get" [25 :var "mb"] [26 :call "vs.jit-wasm/w6k-scratch" [27 :var "mb"]]] [28 :let "_'7" [29 :call "vs.jit.wasm-builder/i32-const" [30 :var "mb"] [31 :const 65]] [32 :let "_'8" [33 :call "vs.jit.wasm-builder/i32-eq" [34 :var "mb"]] [35 :call "vs.jit.wasm-builder/i32-or" [36 :var "mb"]]]]]]]]]]]]
-cost none :callee 2
-layout value
+type 1 [:all [t0] [] [:fn [[t0] :keyword]]]
+layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

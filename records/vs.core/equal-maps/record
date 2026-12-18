@@ -2,32 +2,53 @@ vs-record 1
 name vs.core/equal-maps
 source src/vs/core.vs
 span sha256:7eee67bb7b5dd07f65f80dcf4a7942991349bcbf9944aa28c4a3936368794097 1194
-module fn fn.wasm sha256:4e464ff1b74872396330f2d5c501901046adf724cbc0bfd261232b8322c1006b 6049 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.core/__vs-amCount"
-leaf fn 2 "vs.core/hash-map-count"
-leaf fn 3 "values-not-equal"
-leaf fn 4 "vs.core/__vs-amKeysArm"
-leaf fn 5 "vs.core/__vs-hmKeysArm"
-leaf fn 6 "vs.core/rt-scope-open-mark"
-leaf fn 7 "alength"
-leaf fn 8 "vs.core/num-double"
-leaf fn 9 "aget"
-leaf fn 10 "vs.core/__vs-amContains"
-leaf fn 11 "vs.core/prog-h-tuple?"
-leaf fn 12 "vs.core/rt-coll-map-has?"
-leaf fn 13 "vs.core/hash-map-has-arm"
-leaf fn 14 "vs.core/__vs-amGetArm"
-leaf fn 15 "vs.core/rt-hm-get3"
-leaf fn 16 "vs.core/hash-map-get-arm"
-leaf fn 17 "vs.core/vs-equal"
+module fn fn.wasm sha256:168cce5382be0821abd724793aca4bf1cdb0b60e3a7ee25f34a03ad53a53a442 12965 kind=1
+module meta meta.wasm sha256:eb33141d20d50ade2976e2797d01d1504df68e739a38c7f0e3c369a364b0e119 964 kind=0
+leaf fn 0 "vs.core/__vs-amCount"
+leaf fn 1 "vs.core/hash-map-count"
+leaf fn 2 "vs.core/num-not-equals"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.core/__vs-amKeysArm"
+leaf fn 6 "vs.core/__vs-hmKeysArm"
+leaf fn 7 "vs.core/rt-scope-open-mark"
+leaf fn 8 "alength"
+leaf fn 9 "vs.core/num-ge"
+leaf fn 10 "vs.core/num-double"
+leaf fn 11 "aget"
+leaf fn 12 "vs.core/__vs-amContains"
+leaf fn 13 "vs.core/prog-h-tuple?"
+leaf fn 14 "vs.core/rt-coll-map-has?"
+leaf fn 15 "vs.core/hash-map-has-arm"
+leaf fn 16 "vs.core/__vs-amGetArm"
+leaf fn 17 "vs.core/rt-hm-get3"
+leaf fn 18 "vs.core/hash-map-get-arm"
+leaf fn 19 "vs.core/vs-equal"
+leaf fn 20 "vs.core/num-add"
+leaf meta 0 "vs.core/equal-maps"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01equal-maps"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Order-independent map equality (any AM/HAMT mix). Equal counts, then\x0a   every key of `a` present in `b` with a recursively-`vs-equal` value.\x0a   ArrayMap-vs-ArrayMap and ArrayMap-vs-HAMT of the same entries\x0a   compare true."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01b"
+leaf meta 13 "\x01tba"
+leaf meta 14 "\x01tbb"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.core/map-count
 inline vs.core/map-get
 inline vs.core/map-has
 inline vs.core/map-keys
 type 1 [:fn [[[:any [:no-summary "vs.core/vector-nth-arm"]] [:any [:no-summary "vs.core/vector-nth-arm"]] [:any [:no-summary "type-byte"]] [:any [:no-summary "type-byte"]]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/equal-maps" ["a" "b" "tba" "tbb"] [1 :let "ca" [2 :any "no-axiom vs.core/map-count"] [3 :if [4 :any "no-axiom not="] [5 :const :false] [6 :if [7 :any "no-axiom ="] [8 :const :true] [9 :let "ks" [10 :any "no-axiom vs.core/map-keys"] [11 :loop [["i" [12 :const 0]] ["ok" [13 :const :true]]] [14 :if [15 :any "no-axiom >="] [16 :var "ok"] [17 :let "k" [18 :any "dom aget"] [19 :if [20 :any "no-axiom vs.core/map-has"] [21 :if [22 :any "no-axiom vs.core/vs-equal"] [23 :recur [24 :any "no-axiom +"] [25 :var "ok"]] [26 :recur [27 :any "no-axiom alength"] [28 :const :false]]] [29 :recur [30 :any "no-axiom alength"] [31 :const :false]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,43 +2,64 @@ vs-record 1
 name vs.wasm.encode/invoke-parts?
 source src/vs/wasm/encode.vs
 span sha256:97ec39c3ebad8aaf62dac28dcf66be0509aa47fb5d7c61cb3121d2e9b70c4db4 686
-module fn fn.wasm sha256:8dc2157dbdc028e26b3b61ab3acb5015c9ee36978957b4068259b41a8e2181f4 3230 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:b57de8e68f260e37d77915e414bf64b967e6f91e44e10d0df1984f0ee20e08d0 7242 kind=1
+module meta meta.wasm sha256:323383f7d11f3920daf4f929120fed87540abb5386da3ec1447b3e1480d70a04 919 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "pr-str"
 leaf fn 2 " parts after the entry defn"
 leaf fn 3 "str"
 leaf fn 4 "vs.wasm.backend/gap-mode"
 leaf fn 5 "lookup-value"
 leaf fn 6 "deref"
-leaf fn 7 "vs.wasm.backend/gap-why?"
-leaf fn 8 "UNI-GAP vs.wasm.encode:"
-leaf fn 9 "println"
-leaf fn 10 "vs.jit-wasm/emit-gap"
-leaf fn 11 "\x02:encode"
-leaf fn 12 "vs.wasm.encode: "
-leaf fn 13 "vs.core/rt-kvmap-own"
-leaf fn 14 "throw-error"
-leaf fn 15 "vs.compiler-utils/form-nth"
-leaf fn 16 "vs.compiler-utils/dsl-form?"
-leaf fn 17 "vs.compiler-utils/form-count"
-leaf fn 18 "greater-than"
-leaf fn 19 "\x01wasm\x00defn"
-leaf fn 20 "\x01invoke-d0"
-leaf fn 21 "\x01invoke-d1"
-leaf fn 22 "\x01invoke-d2"
-leaf fn 23 "\x01invoke-d3"
-leaf fn 24 "part "
-leaf fn 25 " is not invoke-d"
-leaf fn 26 "vs.core/rt-lng-bits"
-leaf fn 27 "vs.core/num-double"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "vs.wasm.backend/gap-why?"
+leaf fn 9 "UNI-GAP vs.wasm.encode:"
+leaf fn 10 "println"
+leaf fn 11 "vs.jit-wasm/emit-gap"
+leaf fn 12 "\x02:encode"
+leaf fn 13 "vs.wasm.encode: "
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "throw-error"
+leaf fn 16 "vs.form-runtime/formNth"
+leaf fn 17 "vs.form-runtime/isList"
+leaf fn 18 "vs.form-runtime/formCount"
+leaf fn 19 "vs.core/num-gt"
+leaf fn 20 "\x01wasm\x00defn"
+leaf fn 21 "\x01invoke-d0"
+leaf fn 22 "\x01invoke-d1"
+leaf fn 23 "\x01invoke-d2"
+leaf fn 24 "\x01invoke-d3"
+leaf fn 25 "part "
+leaf fn 26 " is not invoke-d"
+leaf fn 27 "vs.core/num-add"
+leaf fn 28 "vs.core/num-sub"
+leaf fn 29 "vs.core/num-double"
+leaf meta 0 "vs.wasm.encode/invoke-parts?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01invoke-parts?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the parts after entry, at ei+1 \xe2\x80\xa6 nf-1: none, or exactly invoke-d0 \xe2\x80\xa6 invoke-d3 in order -> true when the four are there"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01form"
+leaf meta 12 "\x01ei"
+leaf meta 13 "\x01nf"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/form-nth
 inline vs.wasm.encode/head?
 inline vs.wasm.encode/invoke-name
 inline vs.wasm.encode/refuse!
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t1 :long t3] [:Arith :sub t2 t3 t4]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 typed 0 any,long,long>any fn$t0
 typed 1 any,double,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/invoke-parts?" ["form" "ei" "nf"] [1 :let "n" [2 :any "no-axiom -"] [3 :if [4 :any "no-axiom ="] [5 :const :false] [6 :if [7 :any "no-axiom not"] [8 :call "vs.wasm.encode/refuse!" [9 :any "str of other than a text and a raw number"]] [10 :loop [["k" [11 :const 0]]] [12 :if [13 :any "no-axiom >"] [14 :const :true] [15 :let "d" [16 :call "vs.compiler-utils/form-nth" [17 :var "form"] [18 :any "no-axiom +"]] [19 :let "_" [20 :if [21 :any "no-axiom not"] [22 :call "vs.wasm.encode/refuse!" [23 :any "no-axiom str"]] [24 :const nil]] [25 :recur [26 :any "no-axiom inc"]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

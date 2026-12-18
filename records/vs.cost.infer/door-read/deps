@@ -1,8 +1,14 @@
-<
-count
+clojure.core/merge
+list
 nth
 second
 some?
+vs.core/char-count
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.cost.infer/door
 vs.cost.infer/door-sub
 vs.cost.infer/s-find

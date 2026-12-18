@@ -2,28 +2,32 @@ vs-record 1
 name vs.jit-wasm/def-meter!
 source src/vs/jit_wasm.vs
 span sha256:3d97ec7ed4261bf1d85f9b766649b1671f46faa9719ddd29ed738e6439587c1b 953
-module fn fn.wasm sha256:972d3f5fbb4ab51742931447dcf0b86313ef0c40417d1cfd59cb6eef40fd093c 1769 kind=1
+module fn fn.wasm sha256:35a2ddcdac49a2b2d895477c2cd8e763bd5e71224aba6d1131b6c41296185c21 2413 kind=1
 module clo-739d491576b43aa6 clo-739d491576b43aa6.wasm sha256:eac6648c073c538e739d7640ced94de482c2bb05c6f05233af76a15ea7263db9 356 kind=1 cid=clo-739d491576b43aa6 capc=1 argc=0
 module clo-95e83a32dcc5d8f6 clo-95e83a32dcc5d8f6.wasm sha256:ee7998e02cf2d95b16d233411597dbc2938b324763110ca212a970bef6abffe4 732 kind=1 cid=clo-95e83a32dcc5d8f6 capc=1 argc=1
+module meta meta.wasm sha256:4d603fb6f77839b01d441a2aec7610fb9228448aa18121d2beeffeacf6e50c2f 672 kind=0
 leaf fn 0 "vs.analyzer/cost-metering?"
 leaf fn 1 "nameId"
 leaf fn 2 "vs.jit-wasm/ir-get"
 leaf fn 3 "some?"
-leaf fn 4 "greater-than"
+leaf fn 4 "vs.core/num-gt"
 leaf fn 5 "vs.jit-wasm/-u5-strget"
 leaf fn 6 "identity"
 leaf fn 7 "vs.analyzer/cost-metered?"
 leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-length"
-leaf fn 9 "vs.jit.wasm-builder/-wasm-buffer-slab-byte-at"
-leaf fn 10 "conj"
-leaf fn 11 "vs.core/rt-supersede"
-leaf fn 12 "clo-739d491576b43aa6"
-leaf fn 13 "clo-95e83a32dcc5d8f6"
-leaf fn 14 "try-runtime"
-leaf fn 15 "vs.jit.wasm-builder/wasm-buffer-rewind"
-leaf fn 16 "count"
-leaf fn 17 "nth"
-leaf fn 18 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.jit.wasm-builder/-wasm-buffer-slab-byte-at"
+leaf fn 11 "conj"
+leaf fn 12 "vs.core/rt-supersede"
+leaf fn 13 "vs.core/num-lt"
+leaf fn 14 "clo-739d491576b43aa6"
+leaf fn 15 "clo-95e83a32dcc5d8f6"
+leaf fn 16 "try-runtime"
+leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-rewind"
+leaf fn 18 "vs.core/rt-count-raw"
+leaf fn 19 "vs.core/char-count"
+leaf fn 20 "nth"
+leaf fn 21 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 leaf clo-739d491576b43aa6 0 "vs.toolchain.meter/inject"
 leaf clo-95e83a32dcc5d8f6 0 "java.lang.Throwable"
 leaf clo-95e83a32dcc5d8f6 1 "vs.core/prog-h-catch?"
@@ -38,11 +42,23 @@ leaf clo-95e83a32dcc5d8f6 9 "get"
 leaf clo-95e83a32dcc5d8f6 10 "vs.core/rt-kvmap-own"
 leaf clo-95e83a32dcc5d8f6 11 "ex-info"
 leaf clo-95e83a32dcc5d8f6 12 "throw-error"
+leaf meta 0 "vs.jit-wasm/def-meter!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01def-meter!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01nd"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/def-name-id
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] :long]]]
 typed 0 any,any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/def-meter!" ["mb" "nd"] [1 :let "nid" [2 :if [3 :call "vs.analyzer/cost-metering?"] [4 :call "vs.jit-wasm/def-name-id" [5 :var "nd"]] [6 :const nil]] [7 :let "q" [8 :if [9 :let "and__0" [10 :any "no-axiom some?"] [11 :if [12 :var "and__0"] [13 :any "no-axiom >"] [14 :var "and__0"]]] [15 :call "vs.jit-wasm/-u5-strget" [16 :var "nid"]] [17 :const nil]] [18 :if [19 :let "and__0'1" [20 :any "no-axiom some?"] [21 :if [22 :var "and__0'1"] [23 :call "vs.analyzer/cost-metered?" [24 :var "q"]] [25 :var "and__0'1"]]] [26 :let "n" [27 :call "vs.jit.wasm-builder/wasm-buffer-length" [28 :var "mb"]] [29 :let "bs" [30 :loop [["i" [31 :const 0]] ["out" [32 :op "vector" []]]] [33 :if [34 :any "no-axiom <"] [35 :recur [36 :any "no-axiom +"] [37 :any "conj-receiver"]] [38 :var "out"]]] [39 :let "m" [40 :any "op try"] [41 :let "_" [42 :call "vs.jit.wasm-builder/wasm-buffer-rewind" [43 :var "mb"] [44 :const 0]] [45 :let "_'1" [46 :loop [["i'1" [47 :const 0]]] [48 :if [49 :any "no-axiom <"] [50 :let "_'2" [51 :call "vs.jit.wasm-builder/wasm-buffer-put-byte" [52 :var "mb"] [53 :any "dom nth"]] [54 :recur [55 :any "no-axiom +"]]] [56 :const nil]]] [57 :const 1]]]]]] [58 :const 0]]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,14 +2,26 @@ vs-record 1
 name vs.jit.wasm-numtype/numeric-type?
 source src/vs/jit/wasm_numtype.vs
 span sha256:6eea236dc96a11fd555edcd7ec6b2ab8295f6294444601f1d4b0a699d52ad79c 77
-module fn fn.wasm sha256:885473b01d3fa7b64b4b4a585ba57f7dd5a0661b27adbe52a93882d12ffc4fea 586 kind=1
+module fn fn.wasm sha256:3c6eaa2356340093ed70f5400f5906f073654cf4000bbfdc0f8ee681155d43ca 576 kind=1
+module meta meta.wasm sha256:d593a2863d6cdd43d6dcdedb403a54e9895cb5040fa647459be9ef2a7e52bf47 680 kind=0
 leaf fn 0 "\x02:int32"
-leaf fn 1 "values-equal"
+leaf fn 1 "identical?"
 leaf fn 2 "\x02:float64"
 leaf fn 3 "\x02:mixed"
+leaf meta 0 "vs.jit.wasm-numtype/numeric-type?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-numtype"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01numeric-type?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-numtype/numeric-type?" ["t"] [1 :let "or__0" [2 :any "no-axiom ="] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__0'1" [7 :any "no-axiom ="] [8 :if [9 :var "or__0'1"] [10 :var "or__0'1"] [11 :any "no-axiom ="]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

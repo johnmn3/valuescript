@@ -3,6 +3,7 @@ name vs.meter.schedule/schedule-id
 source src/vs/meter/schedule.vs
 span sha256:1309040a0369ec29f6a375caefe3296731333b6b4f67ad449425442f6ec2bd33 146
 module fn fn.wasm sha256:c5df69b8f6edb7d49f77e8328070510e46cfc65fdf5f09a359d6001e803ac482 580 kind=1
+module meta meta.wasm sha256:a61fad7c628805a657aa82950c74fb174cb32d010e04580ee1e3177cb183243e 775 kind=0
 leaf fn 0 "vs.meter.schedule/sigma-v1"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.meter.schedule/injector-version"
@@ -12,10 +13,23 @@ leaf fn 5 "\x0a"
 leaf fn 6 "vs.meter.schedule/canon-word"
 leaf fn 7 "str"
 leaf fn 8 "vs.toolchain.sha256/hex"
+leaf meta 0 "vs.meter.schedule/schedule-id"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.meter.schedule"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01schedule-id"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "schedule-id-under \xcf\x83 v1 and this injector's version (injector-version)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.meter.schedule/schedule-id-under
 type 1 [:fn [[] :string]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.meter.schedule/schedule-id" [] [1 :call "vs.meter.schedule/schedule-id-under" [2 :any "op var"] [3 :any "op var"]]]
-cost none :any 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,24 +2,40 @@ vs-record 1
 name vs.macros/-agg-row-bindings
 source src/vs/macros.vs
 span sha256:36596342dc229655c94e3a963ee0d420218415d8177ea6ce97262953d14ac115 369
-module fn fn.wasm sha256:61d1a21cfd7ef71b96d02a9b0492fc6343ea085fe25bbf62bef6d7adb9d95ac0 3062 kind=1
+module fn fn.wasm sha256:ac6ccad297e8a3ebcb048a89d2cdcbd4ed884534971f267eb575cd2cd7027b53 5292 kind=1
+module meta meta.wasm sha256:3a1a18696bd94f273981d6f3d7b82503bbc1481f7632a96c96d019b043fa926f 730 kind=0
 leaf fn 0 "vs.form-runtime/isVector"
 leaf fn 1 "vs.form-runtime/formCount"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.macros/-fnth"
-leaf fn 4 "vs.kernel-collections/reader_accum_new"
-leaf fn 5 "vs.kernel-collections/reader_accum_push"
-leaf fn 6 "vs.form-runtime/isList"
-leaf fn 7 "vs.form-runtime/makeVector"
-leaf fn 8 "nth"
-leaf fn 9 "vs.reader-host/sym"
-leaf fn 10 "vs.form-runtime/makeList"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.macros/-fnth"
+leaf fn 5 "vs.kernel-collections/reader_accum_new"
+leaf fn 6 "vs.kernel-collections/reader_accum_push"
+leaf fn 7 "vs.form-runtime/isList"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.form-runtime/makeVector"
+leaf fn 10 "nth"
+leaf fn 11 "vs.reader-host/sym"
+leaf fn 12 "vs.form-runtime/makeList"
+leaf meta 0 "vs.macros/-agg-row-bindings"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-agg-row-bindings"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01rowp"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list3
 inline vs.macros/-sym
 inline vs.macros/-vec2
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-agg-row-bindings" ["rowp"] [1 :if [2 :call "vs.form-runtime/isVector" [3 :var "rowp"]] [4 :if [5 :let "and__0" [6 :any "no-axiom ="] [7 :if [8 :var "and__0"] [9 :let "and__1" [10 :any "no-axiom reader-symbol?"] [11 :if [12 :var "and__1"] [13 :any "no-axiom reader-symbol?"] [14 :var "and__1"]]] [15 :var "and__0"]]] [16 :call "vs.macros/-vec2" [17 :call "vs.macros/-fnth" [18 :var "rowp"] [19 :const 0]] [20 :call "vs.macros/-fnth" [21 :var "rowp"] [22 :const 1]]] [23 :const nil]] [24 :if [25 :any "no-axiom reader-symbol?"] [26 :call "vs.macros/-vec2" [27 :call "vs.macros/-list3" [28 :call "vs.macros/-sym" [29 :const :other]] [30 :var "rowp"] [31 :const 0]] [32 :call "vs.macros/-list3" [33 :call "vs.macros/-sym" [34 :const :other]] [35 :var "rowp"] [36 :const 1]]] [37 :const nil]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

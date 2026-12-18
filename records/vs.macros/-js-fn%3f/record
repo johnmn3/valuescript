@@ -3,10 +3,24 @@ name vs.macros/-js-fn?
 source src/vs/macros.vs
 span sha256:fa4ed67835c342f67819790e713fd50b82e1533c75471e025f0cdd546fa40759 27
 module fn fn.wasm sha256:f2a2132f8bf8a006e2cf20eb2704ed63b70d1ac607616c0d3369077a3c375773 334 kind=1
+module meta meta.wasm sha256:71fae8ebeb33628bf4549f84a5d0c4784891ba72c257129fc35e9ebce4486b5b 707 kind=0
 leaf fn 0 "fn?"
+leaf meta 0 "vs.macros/-js-fn?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-js-fn?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-js-fn?" ["x"] [1 :any "no-axiom fn?"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

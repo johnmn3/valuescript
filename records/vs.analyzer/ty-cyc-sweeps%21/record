@@ -2,21 +2,37 @@ vs-record 1
 name vs.analyzer/ty-cyc-sweeps!
 source src/vs/analyzer.vs
 span sha256:1ea64bc9cd8f8dee8c988c5f289a8bdac2eb0ccc7e69d5a39021724cda03ffff 680
-module fn fn.wasm sha256:ab033382e4a4c2cd536ebc1565f7aeca9d4268b94fec99cf3a65c7ba7db5cfcb 1495 kind=1
+module fn fn.wasm sha256:bfdbb08a4031bd3540fd828083874edad589792c8a5a2e660b5b915ee9e633e9 1681 kind=1
+module meta meta.wasm sha256:5ed14863c1c4f88019aecada567f2998c7f2f659ed3383e6e93723b156f8c70c 693 kind=0
 leaf fn 0 "vs.core/rt-kvmap-own"
-leaf fn 1 "count"
-leaf fn 2 "nth"
-leaf fn 3 ":none"
-leaf fn 4 "assoc"
-leaf fn 5 "vs.core/rt-supersede"
-leaf fn 6 "vs.analyzer/ty-cyc-bind!"
-leaf fn 7 "vs.core/rt-drop-own"
-leaf fn 8 "vs.analyzer/ty-cyc-sweep"
-leaf fn 9 "get"
-leaf fn 10 "values-equal"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "nth"
+leaf fn 5 ":none"
+leaf fn 6 "assoc"
+leaf fn 7 "vs.core/rt-supersede"
+leaf fn 8 "vs.analyzer/ty-cyc-bind!"
+leaf fn 9 "vs.core/rt-drop-own"
+leaf fn 10 "vs.analyzer/ty-cyc-sweep"
+leaf fn 11 "get"
+leaf fn 12 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/ty-cyc-sweeps!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-cyc-sweeps!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ms"
+leaf meta 10 "\x01ks"
+leaf meta 11 "\x01cv"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t0] [:Counted t2] [:Seqable t0 :none] [:Seqable t1 t3] [:Seqable t2 t4]] [:fn [[t0 t1 t2] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-cyc-sweeps!" ["ms" "ks" "cv"] [1 :loop [["round" [2 :const 0]] ["g" [3 :loop [["i" [4 :const 0]] ["m" [5 :op "map" []]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :any "no-axiom +"] [10 :any "no-axiom assoc"]] [11 :var "m"]]]] ["memo" [12 :op "map" []]]] [13 :if [14 :any "no-axiom <"] [15 :let "_" [16 :any "no-axiom vs.core/rt-drop-own"] [17 :const :true]] [18 :let "r" [19 :call "vs.analyzer/ty-cyc-sweep" [20 :var "ms"] [21 :var "ks"] [22 :var "g"] [23 :var "memo"]] [24 :if [25 :any "no-axiom nil?"] [26 :const :false] [27 :let "env" [28 :any "dom nth"] [29 :let "comp" [30 :loop [["i'1" [31 :const 0]] ["m'1" [32 :op "map" []]]] [33 :if [34 :any "no-axiom <"] [35 :recur [36 :any "no-axiom +"] [37 :any "no-axiom assoc"]] [38 :var "m'1"]]] [39 :if [40 :any "no-axiom ="] [41 :let "_'1" [42 :any "no-axiom vs.core/rt-drop-own"] [43 :const :true]] [44 :recur [45 :any "no-axiom +"] [46 :var "comp"] [47 :any "dom nth"]]]]]]]]]]
-cost none :any 7
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

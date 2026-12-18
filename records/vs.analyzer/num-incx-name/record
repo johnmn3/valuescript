@@ -2,12 +2,13 @@ vs-record 1
 name vs.analyzer/num-incx-name
 source src/vs/analyzer.vs
 span sha256:206985d6ad7fd5b548c978ff299793fb486a80a5bfec65a765c378af9d22ce3a 51
-module value value.wasm sha256:84a3a2342e8f4e8cea7e4d15fa8b62fa704132809dcd801d57b9ce9214788167 366 kind=2
+module value value.wasm sha256:3406da337f10c94c98d0e3a8846b6364b1ecb56493f7bee77a8b34d4033f2ff2 383 kind=2
+module meta meta.wasm sha256:2217ce93a31dfcf602864701882e0777aac6ed31ccbf9aaa80741140737267d3 415 kind=0
 leaf value 0 "vs.core/num-incx "
-leaf value 1 "subs"
-type 1 :string
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/num-incx-name" [] [1 :any "no typed core"]]
-cost none :any 1
+leaf value 1 "vs.core/rt-text-subs3"
+leaf meta 0 "vs.analyzer/num-incx-name"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:any [:no-summary "vs.core/rt-text-subs3"]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

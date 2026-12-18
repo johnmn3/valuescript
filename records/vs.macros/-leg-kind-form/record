@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/-leg-kind-form
 source src/vs/macros.vs
 span sha256:db319e8d6243c7c1312af45b204c62b610e7e25f49f39747c36ba99c43e11747 1446
-module fn fn.wasm sha256:5a8745194ab2b9fcdc8860ae5671da741d4db3758ecd87a290c911057eb21ae9 4100 kind=1
+module fn fn.wasm sha256:7fd88342054e3f8aaac9283dcab994bf79822e58a9c1f4af5e10c86277730de0 7110 kind=1
+module meta meta.wasm sha256:1cecd2d02ec700a69c80c6e844db740aa1979ad6977bfe9d03537370a6959f41 724 kind=0
 leaf fn 0 "string?"
 leaf fn 1 "string"
 leaf fn 2 "vs.core/rt-vec-lit"
@@ -35,18 +36,37 @@ leaf fn 28 "vs.core"
 leaf fn 29 "vs.form-runtime/isVector"
 leaf fn 30 "vs.form-runtime/isList"
 leaf fn 31 "vs.form-runtime/formCount"
-leaf fn 32 "vs.macros/-fnth"
-leaf fn 33 "vs.form-runtime/makeList"
-leaf fn 34 "map?"
-leaf fn 35 "clojure.core"
-leaf fn 36 "map"
-leaf fn 37 "count"
-leaf fn 38 "nth"
-leaf fn 39 "rt-regex?"
-leaf fn 40 "regexp"
-leaf fn 41 "else"
-leaf fn 42 "vs.reader-host/keyword"
-leaf fn 43 "object"
+leaf fn 32 "vs.core/rt-lng-bits"
+leaf fn 33 "vs.macros/-fnth"
+leaf fn 34 "vs.core/num-lt"
+leaf fn 35 "vs.form-runtime/makeList"
+leaf fn 36 "map?"
+leaf fn 37 "clojure.core"
+leaf fn 38 "map"
+leaf fn 39 "vs.core/rt-count-raw"
+leaf fn 40 "vs.core/char-count"
+leaf fn 41 "nth"
+leaf fn 42 "rt-regex?"
+leaf fn 43 "regexp"
+leaf fn 44 "else"
+leaf fn 45 "vs.reader-host/keyword"
+leaf fn 46 "object"
+leaf meta 0 "vs.macros/-leg-kind-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-leg-kind-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01this"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-push
 inline vs.macros/-acc1
 inline vs.macros/-core-sym
@@ -55,8 +75,5 @@ inline vs.macros/-list2
 inline vs.macros/-make-list
 inline vs.macros/-sym
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-leg-kind-form" ["this"] [1 :let "kinds" [2 :any "vector-items"] [3 :loop [["i" [4 :const 0]] ["acc" [5 :call "vs.macros/-acc-push" [6 :call "vs.macros/-acc-push" [7 :call "vs.macros/-acc-push" [8 :call "vs.macros/-acc-push" [9 :call "vs.macros/-acc1" [10 :call "vs.macros/-sym" [11 :const :other]]] [12 :call "vs.macros/-list2" [13 :call "vs.reader-host/sym" [14 :const :other] [15 :const :other]] [16 :var "this"]]] [17 :call "vs.macros/-list2" [18 :call "vs.reader-host/sym" [19 :const :other] [20 :const :other]] [21 :var "this"]]] [22 :call "vs.macros/-list2" [23 :call "vs.macros/-core-sym" [24 :const :other]] [25 :var "this"]]] [26 :const :other]]]] [27 :if [28 :any "no-axiom <"] [29 :recur [30 :any "no-axiom +"] [31 :call "vs.macros/-acc-push" [32 :call "vs.macros/-acc-push" [33 :var "acc"] [34 :call "vs.macros/-list2" [35 :call "vs.macros/-core-sym" [36 :any "dom nth"]] [37 :var "this"]]] [38 :any "dom nth"]]] [39 :call "vs.macros/-make-list" [40 :call "vs.macros/-acc-push" [41 :call "vs.macros/-acc-push" [42 :call "vs.macros/-acc-push" [43 :call "vs.macros/-acc-push" [44 :var "acc"] [45 :call "vs.macros/-list2" [46 :call "vs.reader-host/sym" [47 :const :other] [48 :const :other]] [49 :var "this"]]] [50 :const :other]] [51 :call "vs.macros/-kw" [52 :const :other]]] [53 :const :other]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

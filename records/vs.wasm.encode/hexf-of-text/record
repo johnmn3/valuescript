@@ -1,31 +1,53 @@
 vs-record 1
 name vs.wasm.encode/hexf-of-text
 source src/vs/wasm/encode.vs
-span sha256:04c78b35c1104730f9f96bbeb4710f06228c863dfcf8188a116f69e378a2980f 966
-module fn fn.wasm sha256:fb341b804a914636ff37ce34cd40ac9e9775a1db0161de49595d0d404db11915 2758 kind=1
-leaf fn 0 "count"
-leaf fn 1 "greater-or-equal"
-leaf fn 2 "vs.core/rt-str-byte-at"
-leaf fn 3 "values-equal"
-leaf fn 4 "less-than"
-leaf fn 5 "f64 text "
-leaf fn 6 "str"
-leaf fn 7 "vs.wasm.backend/gap-mode"
-leaf fn 8 "lookup-value"
-leaf fn 9 "deref"
-leaf fn 10 "vs.wasm.backend/gap-why?"
-leaf fn 11 "UNI-GAP vs.wasm.encode:"
-leaf fn 12 "println"
-leaf fn 13 "vs.jit-wasm/emit-gap"
-leaf fn 14 "\x02:encode"
-leaf fn 15 "vs.wasm.encode: "
-leaf fn 16 "vs.core/rt-kvmap-own"
-leaf fn 17 "throw-error"
-leaf fn 18 "vs.jit.wasm-builder/wasm-buffer-pow2"
+span sha256:1d994b9eb12970f446e6331a83604c44d1152c8f2f61bd20ce9c0b73040b2da2 979
+module fn fn.wasm sha256:e6f0cee90959745c64a843d0a2bcd5e5808506a6c959d1c11a17cdff1e107f15 4538 kind=1
+module meta meta.wasm sha256:673ff8039ddc2ed7034d1b8f16f918d94f31903db78db86d04f50b40aeb620f9 951 kind=0
+leaf fn 0 "vs.core/byte-count"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-ge"
+leaf fn 3 "vs.core/rt-str-byte-at"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.core/num-le"
+leaf fn 6 "vs.core/num-sub"
+leaf fn 7 "vs.core/num-double"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.core/num-mul"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "f64 text "
+leaf fn 12 "str"
+leaf fn 13 "vs.wasm.backend/gap-mode"
+leaf fn 14 "lookup-value"
+leaf fn 15 "deref"
+leaf fn 16 "vs.wasm.backend/gap-why?"
+leaf fn 17 "UNI-GAP vs.wasm.encode:"
+leaf fn 18 "println"
+leaf fn 19 "vs.jit-wasm/emit-gap"
+leaf fn 20 "\x02:encode"
+leaf fn 21 "vs.wasm.encode: "
+leaf fn 22 "vs.core/rt-kvmap-own"
+leaf fn 23 "throw-error"
+leaf fn 24 "vs.jit.wasm-builder/wasm-buffer-pow2"
+leaf meta 0 "vs.wasm.encode/hexf-of-text"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01hexf-of-text"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "a hex float's text `0x<hex digits>p<signed decimal>` as wabt reads it: the digits' integer times 2^exponent (U4.4-S2:\x0a   program_runtime's `0x1p63`; exact while the digits fit 53 bits)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/refuse!
 type 1 [:fn [[:string] [:any [:no-summary "vs.core/rt-str-byte-at"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/hexf-of-text" ["v"] [1 :let "n" [2 :any "no-axiom count"] [3 :let "pe" [4 :loop [["i" [5 :const 2]]] [6 :if [7 :let "or__0" [8 :any "no-axiom >="] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :any "no-axiom ="]]] [13 :var "i"] [14 :recur [15 :any "no-axiom inc"]]]] [16 :let "m" [17 :loop [["i'1" [18 :const 2]] ["m'1" [19 :const :other]]] [20 :if [21 :any "no-axiom >="] [22 :var "m'1"] [23 :let "c" [24 :any "no-axiom vs.core/rt-str-byte-at"] [25 :recur [26 :any "no-axiom inc"] [27 :any "no-axiom +"]]]]] [28 :let "neg" [29 :let "and__0" [30 :any "no-axiom <"] [31 :if [32 :var "and__0"] [33 :any "no-axiom ="] [34 :var "and__0"]]] [35 :let "e" [36 :loop [["i'2" [37 :if [38 :let "and__0'1" [39 :any "no-axiom <"] [40 :if [41 :var "and__0'1"] [42 :let "or__0'1" [43 :var "neg"] [44 :if [45 :var "or__0'1"] [46 :var "or__0'1"] [47 :any "no-axiom ="]]] [48 :var "and__0'1"]]] [49 :any "no-axiom +"] [50 :any "no-axiom inc"]]] ["e'1" [51 :const 0]]] [52 :if [53 :any "no-axiom >="] [54 :var "e'1"] [55 :recur [56 :any "no-axiom inc"] [57 :any "no-axiom +"]]]] [58 :let "_" [59 :if [60 :any "no-axiom >="] [61 :call "vs.wasm.encode/refuse!" [62 :any "str of other than a text and a raw number"]] [63 :const nil]] [64 :any "no-axiom *"]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

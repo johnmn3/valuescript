@@ -2,15 +2,33 @@ vs-record 1
 name vs.core/vs-update
 source src/vs/core.vs
 span sha256:80d9220910c1cb8a9e2af5fd05498f655731b38a426983cdaa65fa4960752785 393
-module fn fn.wasm sha256:1629fb828ae5b287c1e110f98cffd9d119ff1f9f9f6bc6f6a4e9078db32e12ba 747 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:6b27e749d638832af291b5ea1c1049fe2f58811bf721ded755d7dc386ec731f0 769 kind=1
+module meta meta.wasm sha256:8ce2c7f93b09e7d14cd82c753dc6d48318ec518c626229ff0f06e7c9d2f8f95a 759 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.core/__vs-amGetArm"
 leaf fn 2 "vs.core/-c2-get3"
 leaf fn 3 "apply"
 leaf fn 4 "vs.core/-c2-assoc3"
+leaf meta 0 "vs.core/vs-update"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-of-fnv"
+leaf meta 4 "\x02:ns"
+leaf meta 5 "vs.core"
+leaf meta 6 "vs.core/rt-ns-of"
+leaf meta 7 "\x02:name"
+leaf meta 8 "\x01vs-update"
+leaf meta 9 "vs.core/rt-kvmap-own"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01coll"
+leaf meta 12 "\x01k"
+leaf meta 13 "\x01f"
+leaf meta 14 "\x01&"
+leaf meta 15 "\x01args"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-struct-shape"]] t0 & t1] [:any [:no-summary "vs.core/rt-passoc"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/vs-update" [] [1 :any "no typed core"]]
-cost none :any 1
 layout value collection
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

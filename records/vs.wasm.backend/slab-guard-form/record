@@ -2,24 +2,42 @@ vs-record 1
 name vs.wasm.backend/slab-guard-form
 source src/vs/wasm/backend.vs
 span sha256:01bce081af858c25dc5bdc4caac55344f18574fc582eb2db7c7a2b16266adbd1 286
-module fn fn.wasm sha256:01b07f538ac527735a21e7d4ef8640eb3acfd508ba1f806a16804994cf6c4813 1021 kind=1
-leaf fn 0 "\x01wasm\x00if"
-leaf fn 1 "\x02:-"
-leaf fn 2 "\x02:i32"
-leaf fn 3 "\x01wasm\x00>=u"
-leaf fn 4 "\x01wasm\x00*"
-leaf fn 5 "\x01wasm\x00memory-size"
-leaf fn 6 "vs.compiler-utils/dsl-list1"
-leaf fn 7 "greater-or-equal"
-leaf fn 8 "less-than"
-leaf fn 9 "values-equal"
-leaf fn 10 "\x01wasm\x00bit-xor"
-leaf fn 11 "vs.compiler-utils/dsl-list3"
-leaf fn 12 "vs.compiler-utils/dsl-list6"
+module fn fn.wasm sha256:1fa2e2276460c16eba2b5e2d0d8997598e2fa0ce2d3f7723e25118da589ac2f6 751 kind=1
+module meta meta.wasm sha256:0b25e71753366f3eda0092d1c158903f1bd4577cd1ea271f56570a73a45d2d30 969 kind=0
+leaf fn 0 "\x01wasm\x00memory-size"
+leaf fn 1 "vs.core/rt-flist1"
+leaf fn 2 "\x01wasm\x00bit-xor"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/rt-flist3"
+leaf fn 5 "\x01wasm\x00*"
+leaf fn 6 "\x01wasm\x00>=u"
+leaf fn 7 "\x01wasm\x00if"
+leaf fn 8 "\x02:-"
+leaf fn 9 "\x02:i32"
+leaf fn 10 "vs.core/rt-flist6"
+leaf meta 0 "vs.wasm.backend/slab-guard-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01slab-guard-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the native read arms' out-of-slab HANDLE guard over the operand form off: off >= memory.size*65536 answers the\x0a   i32 form h (0, or a host leg), else the in-slab form v"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01off"
+leaf meta 12 "\x01h"
+leaf meta 13 "\x01v"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list6
 inline vs.wasm.backend/slab-end
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/slab-guard-form" ["off" "h" "v"] [1 :call "vs.compiler-utils/dsl-list6" [2 :any "op quote"] [3 :const :kw] [4 :const :kw] [5 :call "vs.compiler-utils/dsl-list3" [6 :any "op quote"] [7 :var "off"] [8 :call "vs.wasm.backend/slab-end"]] [9 :var "h"] [10 :var "v"]]]
-cost none :any 2
-layout value
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-flist6"]]]]]
+layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

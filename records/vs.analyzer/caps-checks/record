@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/caps-checks
+source src/vs/analyzer.vs
+span sha256:6b564258efcf03b28d9bbfe952b3420d135273d63f70d235cbcaddb4decf4a64 31
+module value value.wasm sha256:0e35c869dea1314a8ec4bbcddb11ed7d1a433fb7c98f845d49697efda547e033 372 kind=2
+module meta meta.wasm sha256:6acee77423ba56a6163e040440ecdf3f188a7a53833489c4e690eed4dbaf6b35 413 kind=0
+leaf value 0 "\x02:n"
+leaf value 1 "zipmap"
+leaf value 2 "atom"
+leaf meta 0 "vs.analyzer/caps-checks"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:atom [:named {:n :long}]]
+layout none
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -3,9 +3,23 @@ name vs.macros/-docstring-form?
 source src/vs/macros.vs
 span sha256:4d1237618d1a5807b3887e2ae6fca2372269eeb7bcfb27cf3b3b50ccdd966732 80
 module fn fn.wasm sha256:0c8c69b558ff7809683edcf54a3ebd19445d87644fd2774cb8a9d993cbdac04f 592 kind=1
+module meta meta.wasm sha256:b1b180d128ca5600e05fba4bac560917a35fd57186a3f0639fc3e55b061489f6 725 kind=0
+leaf meta 0 "vs.macros/-docstring-form?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-docstring-form?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-docstring-form?" ["x"] [1 :let "and__0" [2 :any "no-axiom analyzer-string?"] [3 :if [4 :var "and__0"] [5 :any "no-axiom not"] [6 :var "and__0"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

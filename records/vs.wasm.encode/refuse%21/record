@@ -2,23 +2,40 @@ vs-record 1
 name vs.wasm.encode/refuse!
 source src/vs/wasm/encode.vs
 span sha256:1c45f425110766cc7dff8c521a6ad9530bfbbe9c0188f5ea78706aa26d86653f 350
-module fn fn.wasm sha256:f0b4d76cd55fbace10b5ce6470964eaea852c3289ea186766525939d3ad00dd3 825 kind=1
+module fn fn.wasm sha256:4ebff7c31de4507cdd7b02eca50ef5f24d81ff7dc3bbf511bdf4f77351847c75 1129 kind=1
+module meta meta.wasm sha256:97d5b58a9cc0b4af4143d5088b7a7d1409dec189a69a7ed5061f54efc653ed13 859 kind=0
 leaf fn 0 "vs.wasm.backend/gap-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.wasm.backend/gap-why?"
-leaf fn 5 "UNI-GAP vs.wasm.encode:"
-leaf fn 6 "println"
-leaf fn 7 "vs.jit-wasm/emit-gap"
-leaf fn 8 "\x02:encode"
-leaf fn 9 "vs.wasm.encode: "
-leaf fn 10 "str"
-leaf fn 11 "vs.core/rt-kvmap-own"
-leaf fn 12 "throw-error"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.wasm.backend/gap-why?"
+leaf fn 6 "UNI-GAP vs.wasm.encode:"
+leaf fn 7 "println"
+leaf fn 8 "vs.jit-wasm/emit-gap"
+leaf fn 9 "\x02:encode"
+leaf fn 10 "vs.wasm.encode: "
+leaf fn 11 "str"
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "throw-error"
+leaf meta 0 "vs.wasm.encode/refuse!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01refuse!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the form is outside the surface: the frame's gap in the builder, a thrown {:encode why} for a program"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01why"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[:string] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/refuse!" ["why"] [1 :if [2 :any "no-axiom ="] [3 :let "_" [4 :if [5 :call "vs.wasm.backend/gap-why?"] [6 :any "no-axiom println"] [7 :const nil]] [8 :call "vs.jit-wasm/emit-gap"]] [9 :any "op throw"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

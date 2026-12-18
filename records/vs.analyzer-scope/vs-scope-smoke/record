@@ -3,16 +3,21 @@ name vs.analyzer-scope/vs-scope-smoke
 source src/vs/analyzer_scope.vs
 span sha256:f5734127fdbbf0332d6e84c4dba11b267b96d506e514c3046f92d837806a95f8 28
 module fn fn.wasm sha256:ede5c65d3535970a264941d1a7d69517c0f8dd0c812b9cf853824ad223df03b1 338 kind=1
+module meta meta.wasm sha256:5efbaa9427cc57af56435ad8049cbd77090adcee38b3ba7a3d6951e8d4735b7b 662 kind=0
+leaf meta 0 "vs.analyzer-scope/vs-scope-smoke"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-scope-smoke"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :long]]
 typed 0 >long fn$t0
-cost v1 resources=blocks,c15,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/vs-scope-smoke" [] [1 :const 257]]
-cost lp c.1 0
-cost lp b.1 0
-cost lp s.1 136
-cost bound blocks 0
-cost bound c15 0
-cost bound sigma 136
-cost kept blocks 0
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

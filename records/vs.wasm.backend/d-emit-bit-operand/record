@@ -2,7 +2,8 @@ vs-record 1
 name vs.wasm.backend/d-emit-bit-operand
 source src/vs/wasm/backend.vs
 span sha256:d24621711734fd448f6472aa675c006315d7ff033d53c8c56136b20011ef5652 987
-module fn fn.wasm sha256:98601fd941d10b26bd58e19196c5669088f294ad32951b48066fb680f4c05be9 2272 kind=1
+module fn fn.wasm sha256:557d7ad8efc4a025466714f3424a5b12cd6fb6f9e7dd186f64e7b440d98d4ab2 2574 kind=1
+module meta meta.wasm sha256:46ca5d07f984d8b8742ffdce043da49f6ae319ce2bc012fce349199bf5887107 965 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-value-mt"
 leaf fn 2 "vs.jit-wasm/w5-raw-read?"
@@ -11,25 +12,42 @@ leaf fn 4 "vs.jit-wasm/w5-charcode-operand?"
 leaf fn 5 "vs.wasm.backend/d-emit-raw-read"
 leaf fn 6 "vs.wasm.backend/d-emit-raw-read-var"
 leaf fn 7 "vs.wasm.backend/d-emit-charcode-operand"
-leaf fn 8 "values-equal"
-leaf fn 9 "vs.jit-wasm/w5-rung-type?"
-leaf fn 10 "vs.wasm.backend/d-emit-rung"
-leaf fn 11 "vs.compiler-utils/pair"
-leaf fn 12 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 13 "vs.compiler-utils/pair-form"
-leaf fn 14 "\x01wasm\x00i32-wrap-i64"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "vs.jit-wasm/w5-rung-type?"
+leaf fn 11 "vs.wasm.backend/d-emit-rung"
+leaf fn 12 "vs.core/rt-flist2"
+leaf fn 13 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 14 "vs.form-runtime/formNth"
 leaf fn 15 "\x01wasm\x00i64-trunc-sat-f64-s"
-leaf fn 16 "vs.compiler-utils/dsl-list2"
+leaf fn 16 "\x01wasm\x00i32-wrap-i64"
 leaf fn 17 "vs.jit-wasm/uni-flag"
 leaf fn 18 "vs.wasm.backend/host-type"
 leaf fn 19 "lookup-value"
 leaf fn 20 "vs.wasm.backend/unbox-int-form"
+leaf meta 0 "vs.wasm.backend/d-emit-bit-operand"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-emit-bit-operand"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-bit-operand: a bit operand as a raw i32 \xe2\x80\x94 an f64 operand ToInt32 (trunc_sat + wrap), a uni frame's host\x0a   operand unboxed with the FLOAT64 box wrapped (w5-uni-unbox-bits), anything else at i32"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01node"
+leaf meta 13 "\x01env"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/pair-form
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/f64-toint32-form
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-emit-bit-operand" ["cx" "node" "env"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "mt" [5 :call "vs.jit-wasm/w5-value-mt" [6 :var "node"] [7 :var "env"]] [8 :if [9 :let "or__0" [10 :call "vs.jit-wasm/w5-raw-read?" [11 :var "mb"] [12 :var "node"] [13 :var "env"]] [14 :if [15 :var "or__0"] [16 :var "or__0"] [17 :let "or__1" [18 :call "vs.jit-wasm/w5-raw-read-var?" [19 :var "mb"] [20 :var "node"] [21 :var "env"]] [22 :if [23 :var "or__1"] [24 :var "or__1"] [25 :call "vs.jit-wasm/w5-charcode-operand?" [26 :var "mb"] [27 :var "node"] [28 :var "env"]]]]]] [29 :if [30 :call "vs.jit-wasm/w5-raw-read?" [31 :var "mb"] [32 :var "node"] [33 :var "env"]] [34 :call "vs.wasm.backend/d-emit-raw-read" [35 :var "cx"] [36 :var "node"] [37 :var "env"] [38 :const 0]] [39 :if [40 :call "vs.jit-wasm/w5-raw-read-var?" [41 :var "mb"] [42 :var "node"] [43 :var "env"]] [44 :call "vs.wasm.backend/d-emit-raw-read-var" [45 :var "cx"] [46 :var "node"] [47 :var "env"] [48 :const 0]] [49 :call "vs.wasm.backend/d-emit-charcode-operand" [50 :var "cx"] [51 :var "node"] [52 :var "env"] [53 :const 0]]]] [54 :if [55 :any "no-axiom ="] [56 :call "vs.wasm.backend/f64-toint32-form" [57 :call "vs.compiler-utils/pair-form" [58 :call "vs.wasm.backend/d-emit-as" [59 :var "cx"] [60 :var "node"] [61 :var "env"] [62 :const 124]]]] [63 :if [64 :let "and__0" [65 :call "vs.jit-wasm/uni-flag" [66 :var "mb"]] [67 :if [68 :var "and__0"] [69 :any "no-axiom ="] [70 :var "and__0"]]] [71 :call "vs.wasm.backend/unbox-int-form" [72 :var "cx"] [73 :call "vs.compiler-utils/pair-form" [74 :call "vs.wasm.backend/d-emit-as" [75 :var "cx"] [76 :var "node"] [77 :var "env"] [78 :any "op var"]]] [79 :const :true]] [80 :call "vs.compiler-utils/pair-form" [81 :call "vs.wasm.backend/d-emit-as" [82 :var "cx"] [83 :var "node"] [84 :var "env"] [85 :const 127]]]]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

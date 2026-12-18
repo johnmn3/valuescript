@@ -2,23 +2,37 @@ vs-record 1
 name vs.jit-wasm/w5-emit-bitwise
 source src/vs/jit_wasm.vs
 span sha256:e369e8220581e6967b4b017f22bdb33ef43f09e2d6036b93431f654fca16f690 483
-module fn fn.wasm sha256:ac14d34e051d5de800c3d8fa190e777f2a31e7505501773493c70ff2f6c969bc 1233 kind=1
+module fn fn.wasm sha256:e4253471c2b1e58c465c85ea18e0e3df926eb4ceaf6004da4c8118605e6b9d4b 3521 kind=1
+module meta meta.wasm sha256:bdd49806611ff4760895ec77c644af680041aba60638361795217a64d4dc6e1d 684 kind=0
 leaf fn 0 "bit-and"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.jit.wasm-builder/i32-and"
-leaf fn 3 "bit-or"
-leaf fn 4 "vs.jit.wasm-builder/i32-or"
-leaf fn 5 "bit-xor"
-leaf fn 6 "vs.jit.wasm-builder/i32-xor"
-leaf fn 7 "bit-shift-left"
-leaf fn 8 "vs.jit.wasm-builder/i32-shl"
-leaf fn 9 "bit-shift-right"
-leaf fn 10 "vs.jit.wasm-builder/i32-shr-s"
-leaf fn 11 "shift-left-i32"
-leaf fn 12 "vs.jit.wasm-builder/i32-shr-u"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/i32-and"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-emit-bitwise" ["mb" "name"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.jit.wasm-builder/i32-and" [4 :var "mb"]] [5 :if [6 :any "no-axiom ="] [7 :call "vs.jit.wasm-builder/i32-or" [8 :var "mb"]] [9 :if [10 :any "no-axiom ="] [11 :call "vs.jit.wasm-builder/i32-xor" [12 :var "mb"]] [13 :if [14 :any "no-axiom ="] [15 :call "vs.jit.wasm-builder/i32-shl" [16 :var "mb"]] [17 :if [18 :any "no-axiom ="] [19 :call "vs.jit.wasm-builder/i32-shr-s" [20 :var "mb"]] [21 :if [22 :any "no-axiom ="] [23 :call "vs.jit.wasm-builder/i32-shl" [24 :var "mb"]] [25 :call "vs.jit.wasm-builder/i32-shr-u" [26 :var "mb"]]]]]]]]]
-cost none :any 2
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.jit.wasm-builder/i32-and"
+leaf fn 4 "bit-or"
+leaf fn 5 "vs.jit.wasm-builder/i32-or"
+leaf fn 6 "bit-xor"
+leaf fn 7 "vs.jit.wasm-builder/i32-xor"
+leaf fn 8 "bit-shift-left"
+leaf fn 9 "vs.jit.wasm-builder/i32-shl"
+leaf fn 10 "bit-shift-right"
+leaf fn 11 "vs.jit.wasm-builder/i32-shr-s"
+leaf fn 12 "shift-left-i32"
+leaf fn 13 "vs.jit.wasm-builder/i32-shr-u"
+leaf meta 0 "vs.jit-wasm/w5-emit-bitwise"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-emit-bitwise"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01name"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :keyword]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

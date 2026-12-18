@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/f6-hint
 source src/vs/macros.vs
 span sha256:94bea9be303b0342829402a0a36e95d17648eec081a131456ffe5588db8d0e08 1549
-module fn fn.wasm sha256:19014bbe0f982c753e96819728b7c23c234a48ba6e16546594b5448b74aed084 3904 kind=1
+module fn fn.wasm sha256:8a3b9b057982779755bf4a43e0f0470a2aaf059c294df3cc750ac193f599d2da 4313 kind=1
+module meta meta.wasm sha256:da0f299c032bebc43933d19165d2ae1a40811fe3e4543c6f9b5cb1ef0acf57ef 651 kind=0
 leaf fn 0 "vs.core/rt-reader-meta-form"
 leaf fn 1 "vs.macros/-defined?"
 leaf fn 2 "fn?"
@@ -13,16 +14,30 @@ leaf fn 6 "aget"
 leaf fn 7 ""
 leaf fn 8 "vs.form-runtime/isList"
 leaf fn 9 "vs.form-runtime/formCount"
-leaf fn 10 "values-equal"
-leaf fn 11 "vs.macros/-fnth"
-leaf fn 12 "combiner"
-leaf fn 13 "vs.macros/-kw-is?"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/num-equals"
+leaf fn 12 "vs.macros/-fnth"
+leaf fn 13 "vs.core/num-sub"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "combiner"
+leaf fn 16 "vs.macros/-kw-is?"
+leaf meta 0 "vs.macros/f6-hint"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-hint"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-js-get
 inline vs.macros/-js-obj?
 inline vs.macros/-truthy?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:interop "undefined"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/f6-hint" ["form"] [1 :let "m0" [2 :if [3 :any "no-axiom reader-symbol?"] [4 :any "no-axiom vs.core/rt-reader-meta-form"] [5 :if [6 :call "vs.macros/-js-obj?" [7 :var "form"]] [8 :call "vs.macros/-js-get" [9 :var "form"] [10 :const :other]] [11 :const nil]]] [12 :let "m" [13 :if [14 :let "and__0" [15 :call "vs.macros/-truthy?" [16 :var "m0"]] [17 :if [18 :var "and__0"] [19 :any "no-axiom form-map?"] [20 :var "and__0"]]] [21 :var "m0"] [22 :if [23 :let "and__0'1" [24 :call "vs.form-runtime/isList" [25 :var "form"]] [26 :if [27 :var "and__0'1"] [28 :let "and__1" [29 :any "no-axiom ="] [30 :if [31 :var "and__1"] [32 :any "no-axiom reader-symbol?"] [33 :var "and__1"]]] [34 :var "and__0'1"]]] [35 :any "no-axiom vs.core/rt-reader-meta-form"] [36 :const nil]]] [37 :if [38 :let "and__0'2" [39 :call "vs.macros/-truthy?" [40 :var "m"]] [41 :if [42 :var "and__0'2"] [43 :any "no-axiom form-map?"] [44 :var "and__0'2"]]] [45 :let "n" [46 :call "vs.form-runtime/formCount" [47 :var "m"]] [48 :loop [["i" [49 :const 0]]] [50 :if [51 :any "no-axiom <"] [52 :if [53 :call "vs.macros/-kw-is?" [54 :call "vs.macros/-fnth" [55 :var "m"] [56 :var "i"]] [57 :const :other]] [58 :call "vs.macros/-fnth" [59 :var "m"] [60 :any "no-axiom +"]] [61 :recur [62 :any "no-axiom +"]]] [63 :const nil]]]] [64 :const nil]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

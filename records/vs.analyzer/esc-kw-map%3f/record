@@ -2,12 +2,26 @@ vs-record 1
 name vs.analyzer/esc-kw-map?
 source src/vs/analyzer.vs
 span sha256:20bb39959dc0647167c9271768e6bd98691d6a8f841b9b63e60b5d80430a0f87 267
-module fn fn.wasm sha256:bdbc4b09399b5311c1ca10bb8dea971eca6930eced44d19e4dd68068ceec8e3b 993 kind=1
+module fn fn.wasm sha256:5faedb25d101a812d47863a8330615df72c136e18b86e10563cb980dad5119d7 1414 kind=1
+module meta meta.wasm sha256:c5854f5cf0b0a2c8696d099ca51fe569e469c383c241083c03fd0eb62b78c088 660 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "js-nth"
+leaf meta 0 "vs.analyzer/esc-kw-map?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01esc-kw-map?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/esc-kw-map?" ["v"] [1 :if [2 :any "no-axiom form-map?"] [3 :if [4 :any "no-axiom <"] [5 :loop [["j" [6 :const 0]]] [7 :if [8 :any "no-axiom <"] [9 :if [10 :any "no-axiom reader-keyword?"] [11 :recur [12 :any "no-axiom +"]] [13 :const :false]] [14 :const :true]]] [15 :const :false]] [16 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

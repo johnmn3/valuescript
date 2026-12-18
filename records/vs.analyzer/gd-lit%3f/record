@@ -3,9 +3,21 @@ name vs.analyzer/gd-lit?
 source src/vs/analyzer.vs
 span sha256:aa7308919b1c0586e63f6fb7d0dae6be1435de6da4e0ccc5f118a2fd323cd5f2 52
 module fn fn.wasm sha256:5bf7a50722ccd0d9f3f7e05fbdc94e17410a5c6f27febeec6646ab71a7ef0cd2 517 kind=1
+module meta meta.wasm sha256:ac0606a17c1280d5051956a831397fad385cbc15b291cb6e0915bf39aa1a6ca9 652 kind=0
+leaf meta 0 "vs.analyzer/gd-lit?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01gd-lit?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/gd-lit?" ["x"] [1 :let "or__0" [2 :any "no-axiom reader-keyword?"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :any "no-axiom nil?"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

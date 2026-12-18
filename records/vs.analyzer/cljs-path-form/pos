@@ -1,20 +1,51 @@
 == fn
 vs-pos 1 relative
-b0+13 2 2 3 5 12
-b0+26 2 2 44 2 63 vs.analyzer/cljs-sym
-b0+34 2 2 29 2 77 vs.analyzer/accumulator-2
-b0+36 2 2 64 2 76
-b0+46 2 2 29 2 77 vs.analyzer/accumulator-2
-b0+64 2 2 18 2 78
-b0+68 2 2 3 5 12
-b0+105 2 3 9 3 16
-b0+138 2 3 5 5 11
-b0+140 2 4 14 4 21
-b0+146 2 4 48 4 69 vs.analyzer/cljs-sym
-b0+154 2 4 33 4 87 vs.analyzer/accumulator-3
-b0+156 2 4 74 4 86
-b0+211 2 4 33 4 87 vs.analyzer/accumulator-3
-b0+235 2 4 22 4 88
-b0+239 2 3 5 5 11
-b0+273 2 2 3 5 12
-b0+274 0 0 0 0 0
+b0+116 2 2 3 5 12
+b0+129 2 2 56 2 75 vs.analyzer/cljs-sym
+b0+137 2 2 41 2 89 vs.analyzer/accumulator-2
+b0+139 2 2 76 2 88
+b0+149 2 2 41 2 89 vs.analyzer/accumulator-2
+b0+167 2 2 18 2 90
+b0+171 2 2 3 5 12
+b0+208 2 3 9 3 16
+b0+213 2 3 5 5 11
+b0+221 2 4 60 4 81 vs.analyzer/cljs-sym
+b0+229 2 4 45 4 99 vs.analyzer/accumulator-3
+b0+231 2 4 86 4 98
+b0+270 2 4 45 4 99 vs.analyzer/accumulator-3
+b0+294 2 4 22 4 100
+b0+298 2 3 5 5 11
+b0+332 2 2 3 5 12
+b0+333 0 0 0 0 0
+b0+334 2 2 3 5 12
+b0+604 2 2 56 2 75 vs.analyzer/cljs-sym
+b0+612 2 2 41 2 89 vs.analyzer/accumulator-2
+b0+614 2 2 76 2 88
+b0+624 2 2 41 2 89 vs.analyzer/accumulator-2
+b0+642 2 2 18 2 90
+b0+646 2 2 3 5 12
+b0+683 2 3 9 3 16
+b0+688 2 3 5 5 11
+b0+696 2 4 60 4 81 vs.analyzer/cljs-sym
+b0+704 2 4 45 4 99 vs.analyzer/accumulator-3
+b0+706 2 4 86 4 98
+b0+745 2 4 45 4 99 vs.analyzer/accumulator-3
+b0+769 2 4 22 4 100
+b0+773 2 3 5 5 11
+b0+807 2 2 3 5 12
+b0+824 2 2 56 2 75 vs.analyzer/cljs-sym
+b0+832 2 2 41 2 89 vs.analyzer/accumulator-2
+b0+834 2 2 76 2 88
+b0+844 2 2 41 2 89 vs.analyzer/accumulator-2
+b0+862 2 2 18 2 90
+b0+866 2 2 3 5 12
+b0+903 2 3 9 3 16
+b0+1022 2 3 5 5 11
+b0+1030 2 4 60 4 81 vs.analyzer/cljs-sym
+b0+1038 2 4 45 4 99 vs.analyzer/accumulator-3
+b0+1040 2 4 86 4 98
+b0+1079 2 4 45 4 99 vs.analyzer/accumulator-3
+b0+1103 2 4 22 4 100
+b0+1107 2 3 5 5 11
+b0+1141 2 2 3 5 12
+b0+1143 0 0 0 0 0

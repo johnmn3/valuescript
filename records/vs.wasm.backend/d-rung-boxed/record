@@ -2,16 +2,34 @@ vs-record 1
 name vs.wasm.backend/d-rung-boxed
 source src/vs/wasm/backend.vs
 span sha256:680674ffa17c26c3a2223f569c9d37c4fd1fef414b9219e17f218eff3cfc5776 320
-module fn fn.wasm sha256:89486b577edcdaa495f760888fa4a942829168b6835be894bd3d40717f43450e 531 kind=1
+module fn fn.wasm sha256:31c2b84691f6b8356265ca3870a07a0d577fd14fdc156a59799e007200e51000 534 kind=1
+module meta meta.wasm sha256:7c8f26c7fd83d5fc8c6c47561ce6970666bf6425d393d4d2aa18c9a0a6745ed0 923 kind=0
 leaf fn 0 "vs.jit-wasm/w5-rung-mt"
 leaf fn 1 "vs.wasm.backend/d-emit-rung"
 leaf fn 2 "vs.wasm.backend/d-box-rung"
 leaf fn 3 "vs.wasm.backend/host-type"
 leaf fn 4 "lookup-value"
-leaf fn 5 "vs.compiler-utils/pair"
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-rung-boxed" ["cx" "node" "env"] [1 :let "c" [2 :call "vs.jit-wasm/w5-rung-mt" [3 :var "node"] [4 :var "env"]] [5 :call "vs.compiler-utils/pair" [6 :call "vs.wasm.backend/d-box-rung" [7 :var "cx"] [8 :call "vs.wasm.backend/d-emit-rung" [9 :var "cx"] [10 :var "node"] [11 :var "env"] [12 :var "c"]] [13 :var "c"]] [14 :any "op var"]]]]
-cost none :callee 2
+leaf fn 5 "vs.core/rt-flist2"
+leaf meta 0 "vs.wasm.backend/d-rung-boxed"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-rung-boxed"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "jw/w5-emit-rung-boxed (K8, c-speed U2.1): a rung value op met where a slab offset is wanted (jw/w5-rung-boxed?) \xe2\x80\x94 raw at its class,\x0a   its answer boxed once -> [form host]"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01node"
+leaf meta 13 "\x01env"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/pair
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

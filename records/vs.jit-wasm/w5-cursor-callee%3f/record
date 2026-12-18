@@ -2,18 +2,30 @@ vs-record 1
 name vs.jit-wasm/w5-cursor-callee?
 source src/vs/jit_wasm.vs
 span sha256:a28471da9c636895a8552c0cff3d159317386315510407bd185dc5f2f104b145 413
-module fn fn.wasm sha256:bef5c50887a618264363300998667cdc7d8064ac9b90c51559faf1970e3ad9d8 985 kind=1
+module fn fn.wasm sha256:7a09f70aefcb81e8b8a0fe302f0db528c58b9080d08a21f15d6eb750b951cb94 1021 kind=1
+module meta meta.wasm sha256:9e0cca8fe357d2c42372f6b9d290507f3058377721062383b6ef9d3b016a1f60 675 kind=0
 leaf fn 0 "vs.jit-wasm/-wcnm"
 leaf fn 1 "cursor-peek-byte"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "cursor-advance-byte"
 leaf fn 4 "cursor-pos"
 leaf fn 5 "cursor-at-end?"
 leaf fn 6 "cursor-loc"
 leaf fn 7 "attach-loc"
+leaf meta 0 "vs.jit-wasm/w5-cursor-callee?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-cursor-callee?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-cursor-callee?" ["node"] [1 :let "cn" [2 :call "vs.jit-wasm/-wcnm" [3 :var "node"]] [4 :let "or__0" [5 :any "no-axiom ="] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :let "or__1" [10 :any "no-axiom ="] [11 :if [12 :var "or__1"] [13 :var "or__1"] [14 :let "or__2" [15 :any "no-axiom ="] [16 :if [17 :var "or__2"] [18 :var "or__2"] [19 :let "or__3" [20 :any "no-axiom ="] [21 :if [22 :var "or__3"] [23 :var "or__3"] [24 :let "or__4" [25 :any "no-axiom ="] [26 :if [27 :var "or__4"] [28 :var "or__4"] [29 :any "no-axiom ="]]]]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

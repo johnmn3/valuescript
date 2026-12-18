@@ -1,0 +1,58 @@
+vs-record 1
+name vs.analyzer/caps-check-literal-paths!
+source src/vs/analyzer.vs
+span sha256:fac56afa50be89de89aa339ab9017f9c9c68f1c52710c3c1cebac5d0fcc9f130 1156
+module fn fn.wasm sha256:41f146b21ef828ed9fb2dac880a05aa9dd6b2e6e731f7f6e6dcf2e9f7731e8a2 2694 kind=1
+module meta meta.wasm sha256:6592b274dc125901b0ca0a34dff111baef4b08604f8f8fd00427cbead9013591 720 kind=0
+leaf fn 0 "vs.analyzer/caps-literal-paths"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "nth"
+leaf fn 5 "vs.analyzer/caps-normal-path"
+leaf fn 6 "under"
+leaf fn 7 "keyword"
+leaf fn 8 "get"
+leaf fn 9 "wasi:filesystem/types"
+leaf fn 10 "/"
+leaf fn 11 "vs.core/num-equals"
+leaf fn 12 "str"
+leaf fn 13 "vs.core/rt-vec-lit"
+leaf fn 14 "CONSTRAINT REFUSED: "
+leaf fn 15 "'s "
+leaf fn 16 " of "
+leaf fn 17 "pr-str"
+leaf fn 18 " is outside :under "
+leaf fn 19 " ("
+leaf fn 20 "src"
+leaf fn 21 ")"
+leaf fn 22 "vs.core/rt-scat"
+leaf fn 23 "\x02:vs/refused"
+leaf fn 24 "\x02:constraint"
+leaf fn 25 "\x02:capability"
+leaf fn 26 "\x02:path"
+leaf fn 27 "\x02:where"
+leaf fn 28 "\x02:literal"
+leaf fn 29 "vs.core/rt-kvmap-own"
+leaf fn 30 "ex-info"
+leaf fn 31 "throw-error"
+leaf meta 0 "vs.analyzer/caps-check-literal-paths!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01caps-check-literal-paths!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01q"
+leaf meta 10 "\x01form"
+leaf meta 11 "\x01levels"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline vs.analyzer/caps-under?
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted t0] [:Counted t1] [:Counted t2] [:Get t3 :keyword :string] [:Get t4 :keyword t5] [:Get t5 :string t6] [:Join :nil t6 [:or :nil t1]] [:Join [:tuple [:or :nil t4] [:or :nil t1]] :nil [:or :nil t7]] [:Seqable t0 [:or :nil t4]] [:Seqable t1 t2] [:Seqable t7 t3]] [:fn [[:string [:any [:no-summary "form-nth"]] t0] :nil]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

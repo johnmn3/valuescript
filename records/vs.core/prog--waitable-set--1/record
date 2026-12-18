@@ -1,31 +1,44 @@
 vs-record 1
 name vs.core/prog--waitable-set--1
 source src/vs/core.vs
-span sha256:da53e74f7c44b2c397f51965b103b6a8af1e2d36ecb8ba357338ff11043cdabe 338
-module fn fn.wasm sha256:2e0a9384cff3c1dff2d7ad049c6d4ae7bb05bc3daf642b44eb18cdb4f24f864c 1418 kind=1
+span sha256:cc0abd078cf053042d3161f3f7e02d999483656e31fde7afae93669327c5076c 378
+module fn fn.wasm sha256:3b9bab21df35eb2819a684b8fd94a97700a9634307132b38d27d25bdfe3b6e4c 1508 kind=1
+module meta meta.wasm sha256:e4f60d6193c7df6ca9b3c30700a68ef94c238461ca667585e6a864a80b857fc0 678 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-lazy?"
 leaf fn 2 "vs.core/rt-seqkind"
-leaf fn 3 "vs.core/rt-text?"
-leaf fn 4 "vs.core/rt-map?"
-leaf fn 5 "\x02:vs-type"
-leaf fn 6 "vs.core/rt-nil"
-leaf fn 7 "vs.core/-c2-get3"
-leaf fn 8 "vs.core/rt-map0"
-leaf fn 9 "vs.thread/WaitableSet"
-leaf fn 10 "vs.core/rt-passoc"
-leaf fn 11 "\x02:members"
-leaf fn 12 "vs.core/rt-vec0"
-leaf fn 13 "vs.core/prog--vec--1"
-leaf fn 14 "java.lang.ClassCastException"
-leaf fn 15 "\x02:message"
-leaf fn 16 "waitable-set: expected collection of VFutures"
-leaf fn 17 "throw-error"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.core/rt-text?"
+leaf fn 5 "vs.core/rt-map?"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "vs.core/rt-nil"
+leaf fn 8 "vs.core/-c2-get3"
+leaf fn 9 "vs.core/rt-map0"
+leaf fn 10 "vs.thread/WaitableSet"
+leaf fn 11 "vs.core/rt-passoc"
+leaf fn 12 "\x02:members"
+leaf fn 13 "vs.core/rt-vec0"
+leaf fn 14 "vs.core/prog--vec--1"
+leaf fn 15 "java.lang.ClassCastException"
+leaf fn 16 "\x02:message"
+leaf fn 17 "waitable-set: expected collection of VFutures"
+leaf fn 18 "throw-error"
+leaf meta 0 "vs.core/prog--waitable-set--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--waitable-set--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01members"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-throwable
 inline vs.core/prog-h-ws-collection?
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-passoc"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--waitable-set--1" ["members"] [1 :if [2 :any "no-axiom vs.core/prog-h-ws-collection?"] [3 :any "no-axiom vs.core/rt-passoc"] [4 :any "op throw"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,7 +1,13 @@
+clojure.core/merge
 deref
+list
 reset!
 vs.analyzer/rd-busy
 vs.analyzer/rd-pending
 vs.analyzer/rd-slurp-arm
 vs.analyzer/vs-analyze
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

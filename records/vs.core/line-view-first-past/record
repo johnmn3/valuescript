@@ -1,13 +1,28 @@
 vs-record 1
 name vs.core/line-view-first-past
 source src/vs/core.vs
-span sha256:6756fffbf32c47942c0e48a3ab6ad3047d914582377d8d3e18486b27b39805de 110
-module fn fn.wasm sha256:91ccad6c9bf8d47a6754022c59f728b21f3e3a0c3c9409079aa6f6776f180f79 598 kind=1
-leaf fn 0 "vs.core/rt-seqat"
+span sha256:a280e74b8d5021af175c8d567e6873c12381f5be9d0c73cc1cec5dbb93ff5a16 118
+module fn fn.wasm sha256:e7054fe0ec156ab92ae4d503d5c92120139376626c38d155ab001b1ff02199f4 931 kind=1
+module meta meta.wasm sha256:1b664937b7a4508db989a1d6330a5c874dd533237f171d5617829c4b03622ea0 688 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/rt-seqat"
+leaf fn 2 "vs.core/num-lt"
+leaf meta 0 "vs.core/line-view-first-past"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01line-view-first-past"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01offs"
+leaf meta 10 "\x01vlim"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
 typed 0 any,any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/line-view-first-past" ["offs" "vlim"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :recur [6 :any "no-axiom +"]] [7 :var "i"]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

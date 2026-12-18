@@ -1,0 +1,33 @@
+vs-record 1
+name vs.analyzer/pl-row-push!
+source src/vs/analyzer.vs
+span sha256:c331bd5301a8d966094a9d3df6c307c352d611e591bf91b86c52164a1f8f5a2b 178
+module fn fn.wasm sha256:771ba1ea627009314bc58f44e28aee056b01c188ea6ba31056352e1c376099ec 597 kind=1
+module meta meta.wasm sha256:276c9baff33d853e87c39f185933635491def65593bb8c70ee560d5e011664aa 663 kind=0
+leaf fn 0 "vs.analyzer/pl-rows-n"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "reset!"
+leaf fn 5 "vs.analyzer/pl-rows"
+leaf fn 6 " "
+leaf fn 7 "vs.analyzer/pl-edn"
+leaf fn 8 "str"
+leaf fn 9 "vs.analyzer/reader-accum-push"
+leaf meta 0 "vs.analyzer/pl-row-push!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pl-row-push!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ir"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :nil]]]
+layout none
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

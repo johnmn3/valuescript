@@ -1,14 +1,28 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-test
 source src/vs/jit_wasm.vs
-span sha256:e8ac4b13b3b41f143c83c3e668a4325b3f806b8dd6ba066af60b48babff733cf 142
+span sha256:650c22b04424ba6f93ac452f48d99c2492ca7d892c94ea31eb4b05ef6654681e 166
 module fn fn.wasm sha256:bc661d65baabbf0453d9e94bb8e1a0b3bd255145134bbf140dcbd6154fe6833f 449 kind=1
+module meta meta.wasm sha256:20ad598491bf376581b92efbe0838ea0d458aff0478b6c933799e551403e5f93 692 kind=0
 leaf fn 0 "vs.jit-wasm/rt-pos-enter"
 leaf fn 1 "vs.jit-wasm/w5-emit-test-node"
 leaf fn 2 "vs.jit-wasm/rt-pos-leave"
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t4] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t5]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] [:or :nil t1]] [:any [:no-summary "vs.jit.wasm-builder/i32-const"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-emit-test" ["mb" "test" "env"] [1 :let "pm" [2 :call "vs.jit-wasm/rt-pos-enter" [3 :var "mb"] [4 :var "test"]] [5 :let "r" [6 :call "vs.jit-wasm/w5-emit-test-node" [7 :var "mb"] [8 :var "test"] [9 :var "env"]] [10 :let "_" [11 :call "vs.jit-wasm/rt-pos-leave" [12 :var "mb"] [13 :var "pm"]] [14 :var "r"]]]]]
-cost none :callee 2
+leaf meta 0 "vs.jit-wasm/w5-emit-test"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-emit-test"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01test"
+leaf meta 11 "\x01env"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

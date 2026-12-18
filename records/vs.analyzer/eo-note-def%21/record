@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/eo-note-def!
 source src/vs/analyzer.vs
 span sha256:95ea9ed177555e3bab3357cc0f56e4131277be1be56c3ae2ab75f983704cbbc1 356
-module fn fn.wasm sha256:448ce90f23483700f1d445fce74705e42356e4f3525c9d940ae9852ebc613bc6 3390 kind=1
+module fn fn.wasm sha256:bed829a3946e6b8e63c658fb3654606ec00badde437a83007356a89ca81bcb38 3501 kind=1
+module meta meta.wasm sha256:00589b2ab1f34242efbe902e7d041c10dca85dfab4573c62127ebbe8097631f5 733 kind=0
 leaf fn 0 "vs.analyzer/eo-ns"
 leaf fn 1 "lookup-value"
 leaf fn 2 "reset!"
@@ -13,10 +14,10 @@ leaf fn 6 "vs.analyzer/eo-meta-mark"
 leaf fn 7 "vs.analyzer/f1-meta-rebind?"
 leaf fn 8 "dyn"
 leaf fn 9 "form-count"
-leaf fn 10 "greater-than"
+leaf fn 10 "vs.core/num-gt"
 leaf fn 11 "js-nth"
 leaf fn 12 "fn"
-leaf fn 13 "values-equal"
+leaf fn 13 "vs.core/num-equals"
 leaf fn 14 "fn*"
 leaf fn 15 "vs.analyzer/eo-arities-at"
 leaf fn 16 "vs.analyzer/eo-note-arities!"
@@ -25,13 +26,28 @@ leaf fn 18 "atom"
 leaf fn 19 "volatile!"
 leaf fn 20 "cell"
 leaf fn 21 "val"
+leaf meta 0 "vs.analyzer/eo-note-def!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-note-def!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01qualified"
+leaf meta 10 "\x01name-sym"
+leaf meta 11 "\x01dmeta"
+leaf meta 12 "\x01init"
+leaf meta 13 "\x01ns"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-arities
 inline vs.analyzer/eo-head-name
 inline vs.analyzer/eo-note-flags!
 inline vs.analyzer/fn-form?
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted t3] [:Join [:tuple [:tuple [:any [:no-summary "form-nth"]] t2 :long]] [:vec [:tuple [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] :long]] t4] [:Join [:tuple] t4 t3] [:Seqable t3 t5] [:Seqable t5 [:any [:no-summary "form-nth"]]]] [:fn [[:string t0 [:or :nil t1] t2 :nil] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-note-def!" ["qualified" "name-sym" "dmeta" "init" "ns"] [1 :let "_" [2 :any "dom reset!"] [3 :let "_'1" [4 :call "vs.analyzer/eo-note-flags!" [5 :var "qualified"] [6 :var "name-sym"] [7 :var "dmeta"]] [8 :let "_'2" [9 :if [10 :if [11 :any "no-axiom form-list?"] [12 :call "vs.analyzer/fn-form?" [13 :var "init"]] [14 :const :false]] [15 :call "vs.analyzer/eo-note-arities!" [16 :var "qualified"] [17 :call "vs.analyzer/eo-arities" [18 :var "init"]]] [19 :let "hn" [20 :call "vs.analyzer/eo-head-name" [21 :var "init"]] [22 :call "vs.analyzer/eo-table-push!" [23 :any "vector-items"]]]] [24 :const nil]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

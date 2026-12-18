@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/vs-wit-stub
 source src/vs/analyzer.vs
-span sha256:1c919552b1075c773d9c0a993b4b9ab14222f5ef9243fd42e776dd77eb849ce9 568
+span sha256:2e12d0c20ff4f35944ceb5b86a640d8c8b5ecd987d94b4aac7fcd1721218831a 640
 module fn fn.wasm sha256:bfc58d7fd42c76c9f69da40a98a00298af522a62fdcb3c9d8563f136367dba1d 974 kind=1
+module meta meta.wasm sha256:4d966971976a0e721ea2e9b5f896b9699b4cb616a0218e88547aceaed1022bb5 675 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "throw"
 leaf fn 2 "vs.analyzer/reader-symbol"
@@ -17,10 +18,22 @@ leaf fn 10 "vs.analyzer/accumulator-3"
 leaf fn 11 "vs.analyzer/make-list"
 leaf fn 12 "vs.analyzer/accumulator-2"
 leaf fn 13 "vs.analyzer/accumulator-4"
+leaf meta 0 "vs.analyzer/vs-wit-stub"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-wit-stub"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01path"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/reader-map
 type 1 [:all [t0] [] [:fn [[t0 :string] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-wit-stub" ["f" "path"] [1 :call "vs.analyzer/make-list" [2 :call "vs.analyzer/accumulator-4" [3 :any "no-axiom form-nth"] [4 :any "no-axiom form-nth"] [5 :any "no-axiom form-nth"] [6 :call "vs.analyzer/make-list" [7 :call "vs.analyzer/accumulator-2" [8 :call "vs.analyzer/reader-symbol" [9 :const :other]] [10 :call "vs.analyzer/make-list" [11 :call "vs.analyzer/accumulator-3" [12 :call "vs.analyzer/reader-symbol" [13 :const :other]] [14 :any "no-axiom str"] [15 :call "vs.analyzer/reader-map" [16 :call "vs.analyzer/reader-accum-new"]]]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

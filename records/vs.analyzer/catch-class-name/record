@@ -2,9 +2,10 @@ vs-record 1
 name vs.analyzer/catch-class-name
 source src/vs/analyzer.vs
 span sha256:196236fead67d8dd35410169e7bfa5b2e0a36588d57829abd126562a19872bb1 525
-module fn fn.wasm sha256:2107de238f464e133615234194076748632e65fc7d002d82a8dedec325fcad34 1671 kind=1
+module fn fn.wasm sha256:58b8e901297b10fed4442106d05b712b03062a39aed9a0c080bde0c8ffac26ef 1693 kind=1
+module meta meta.wasm sha256:f806597ead38d20146ac494056cb1c9702218fc4bb4675b66adddf533e8e8ebb 683 kind=0
 leaf fn 0 "js"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "Object"
 leaf fn 3 "java.lang.Object"
 leaf fn 4 "Error"
@@ -16,9 +17,21 @@ leaf fn 9 "EvalError"
 leaf fn 10 "URIError"
 leaf fn 11 "java.lang.Throwable"
 leaf fn 12 "vs.analyzer-scope/class-name-for"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/class-name-for"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/catch-class-name" ["s" "ns"] [1 :let "sns" [2 :any "no-axiom reader-symbol-ns"] [3 :let "nm" [4 :any "no-axiom reader-symbol-name"] [5 :if [6 :any "no-axiom ="] [7 :if [8 :any "no-axiom ="] [9 :const :other] [10 :if [11 :let "or__0" [12 :any "no-axiom ="] [13 :if [14 :var "or__0"] [15 :var "or__0"] [16 :let "or__1" [17 :any "no-axiom ="] [18 :if [19 :var "or__1"] [20 :var "or__1"] [21 :let "or__2" [22 :any "no-axiom ="] [23 :if [24 :var "or__2"] [25 :var "or__2"] [26 :let "or__3" [27 :any "no-axiom ="] [28 :if [29 :var "or__3"] [30 :var "or__3"] [31 :let "or__4" [32 :any "no-axiom ="] [33 :if [34 :var "or__4"] [35 :var "or__4"] [36 :let "or__5" [37 :any "no-axiom ="] [38 :if [39 :var "or__5"] [40 :var "or__5"] [41 :any "no-axiom ="]]]]]]]]]]]]] [42 :const :other] [43 :const nil]]] [44 :if [45 :any "no-axiom nil?"] [46 :call "vs.analyzer-scope/class-name-for" [47 :var "ns"] [48 :var "nm"]] [49 :const nil]]]]]]
-cost none :any 2
+leaf meta 0 "vs.analyzer/catch-class-name"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01catch-class-name"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

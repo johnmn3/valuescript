@@ -1,4 +1,10 @@
-count
+clojure.core/merge
+list
+vs.core/char-count
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.jit.wasm-builder/wasm-buffer-bytes
 vs.jit.wasm-builder/wasm-buffer-uleb
 vs.macros/defn-core

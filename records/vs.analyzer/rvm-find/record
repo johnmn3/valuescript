@@ -2,14 +2,31 @@ vs-record 1
 name vs.analyzer/rvm-find
 source src/vs/analyzer.vs
 span sha256:fb76ce7742f1e54d1dbbd703e56c731daadd1b4bae37bea9f6607ef35084ca27 300
-module fn fn.wasm sha256:7dcee431f073d7aef14de5eda7f0220677946271a12b3e6c222cca03c99d631f 1054 kind=1
+module fn fn.wasm sha256:79267993e174e84e7f86725f8c4a6586acdea928bc691f769322b258d48a8c8b 2456 kind=1
+module meta meta.wasm sha256:c858413ee63fcb6da3f548e6cddb40d765f68e521eb77e22ba5fa9f4b12f18e1 683 kind=0
 leaf fn 0 "deref"
 leaf fn 1 "form-count"
-leaf fn 2 "js-nth"
-leaf fn 3 "values-equal"
+leaf fn 2 "vs.core/num-sub"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/rvm-find"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rvm-find"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01reg"
+leaf meta 10 "\x01nm"
+leaf meta 11 "\x01nsn"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[[:atom [:or :nil t0]] t1 t2] [:any [:no-summary "form-nth"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/rvm-find" ["reg" "nm" "nsn"] [1 :let "cur" [2 :any "dom deref"] [3 :if [4 :any "no-axiom nil?"] [5 :const nil] [6 :loop [["i" [7 :any "no-axiom -"]]] [8 :if [9 :any "no-axiom <"] [10 :const nil] [11 :let "e" [12 :any "no-axiom form-nth"] [13 :if [14 :if [15 :any "no-axiom ="] [16 :any "no-axiom ="] [17 :const :false]] [18 :any "no-axiom form-nth"] [19 :recur [20 :any "no-axiom -"]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

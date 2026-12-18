@@ -2,14 +2,28 @@ vs-record 1
 name vs.reader/vs-tag-dotted?
 source src/vs/reader.vs
 span sha256:cf9fb2aac5bf8a8d670cf9b91866a162c3cc1ed7f3dbcf0edc8ac7c32f2056c0 192
-module fn fn.wasm sha256:5d10a8f1dba739f06f328bbcf707a41a23e6e1842ddd9fcda0ce82cb073bee51 671 kind=1
-leaf fn 0 "count"
-leaf fn 1 "subs"
-leaf fn 2 "."
-leaf fn 3 "values-equal"
-type 1 [:fn [[:string] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/vs-tag-dotted?" ["tag"] [1 :let "n" [2 :any "no-axiom count"] [3 :loop [["i" [4 :const 1]]] [5 :if [6 :any "no-axiom <"] [7 :if [8 :any "no-axiom ="] [9 :const :true] [10 :recur [11 :any "no-axiom +"]]] [12 :const :false]]]]]
-cost none :any 2
+module fn fn.wasm sha256:e7a370ab7c76f25bfd0690f37e744fffc7e794b8ccb902be11284d8b4de8d98f 822 kind=1
+module meta meta.wasm sha256:a8ab160234b68871880e727b90ff8d064f9ff4e79a413cc14325b84db0299b79 664 kind=0
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-text-subs3"
+leaf fn 4 "."
+leaf fn 5 "vs.core/num-equals"
+leaf meta 0 "vs.reader/vs-tag-dotted?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-tag-dotted?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01tag"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] :boolean]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

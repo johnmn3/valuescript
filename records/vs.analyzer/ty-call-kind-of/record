@@ -2,33 +2,47 @@ vs-record 1
 name vs.analyzer/ty-call-kind-of
 source src/vs/analyzer.vs
 span sha256:3f0b3a7d7e0866fc21f9a6a7bf52e11ef78c4e35674566b72eeba4412c71e375 614
-module fn fn.wasm sha256:f495091649bad809a8b0e12142b757bfde0af5072196af032a6b8fd7b1146ba7 3010 kind=1
+module fn fn.wasm sha256:7aeaba37b0fd78a331a6662df49fa6e78cae420a5d09a600cdccaaf56311b660 7714 kind=1
+module meta meta.wasm sha256:da2abbe8f07119771705b63befaeab98ab7fe661e57e768cac8761682a746e34 669 kind=0
 leaf fn 0 "string?"
 leaf fn 1 "clojure.core/"
-leaf fn 2 "count"
-leaf fn 3 "subs"
-leaf fn 4 "values-equal"
-leaf fn 5 "eval"
-leaf fn 6 "load-string"
-leaf fn 7 "apply"
-leaf fn 8 "with-redefs-fn"
-leaf fn 9 "vs.core/rt-get-door"
-leaf fn 10 "vs.core/prog--get--"
-leaf fn 11 "vs.core/rt-same?"
+leaf fn 2 "vs.core/rt-count-raw"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "vs.core/rt-text-subs3"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.core/rt-text-subs2"
+leaf fn 7 "eval"
+leaf fn 8 "load-string"
+leaf fn 9 "apply"
+leaf fn 10 "with-redefs-fn"
+leaf fn 11 "vs.core/rt-get-door"
 leaf fn 12 "vs.core/rt-lng-bits"
-leaf fn 13 "vs.core/rt-dbl-bits"
-leaf fn 14 "vs.core/rt-ptc-call"
-leaf fn 15 "vs.core/prog-h-defmulti"
-leaf fn 16 "get"
-leaf fn 17 "assoc"
-leaf fn 18 "dissoc"
-leaf fn 19 "contains?"
+leaf fn 13 "vs.core/prog--get--"
+leaf fn 14 "vs.core/rt-same?"
+leaf fn 15 "vs.core/rt-dbl-bits"
+leaf fn 16 "vs.core/rt-ptc-call"
+leaf fn 17 "vs.core/prog-h-defmulti"
+leaf fn 18 "get"
+leaf fn 19 "assoc"
+leaf fn 20 "dissoc"
+leaf fn 21 "contains?"
+leaf meta 0 "vs.analyzer/ty-call-kind-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-call-kind-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-bare
 inline vs.analyzer/ty-starts?
-type 1 [:fn [[:string] :long]]
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] :long]]]
 typed 0 any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-call-kind-of" ["nm"] [1 :let "b" [2 :call "vs.analyzer/ty-bare" [3 :var "nm"]] [4 :if [5 :let "or__0" [6 :any "no-axiom ="] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :any "no-axiom ="]]] [11 :const 1] [12 :if [13 :any "no-axiom ="] [14 :const 2] [15 :if [16 :any "no-axiom ="] [17 :const 3] [18 :if [19 :let "or__0'1" [20 :any "no-axiom ="] [21 :if [22 :var "or__0'1"] [23 :var "or__0'1"] [24 :call "vs.analyzer/ty-starts?" [25 :var "nm"] [26 :const :other]]]] [27 :const 4] [28 :if [29 :any "no-axiom ="] [30 :const 5] [31 :if [32 :any "no-axiom ="] [33 :const 6] [34 :if [35 :any "no-axiom ="] [36 :const 7] [37 :if [38 :call "vs.analyzer/ty-starts?" [39 :var "nm"] [40 :const :other]] [41 :const 8] [42 :if [43 :call "vs.analyzer/ty-starts?" [44 :var "nm"] [45 :const :other]] [46 :const 9] [47 :if [48 :let "or__0'2" [49 :any "no-axiom ="] [50 :if [51 :var "or__0'2"] [52 :var "or__0'2"] [53 :let "or__1" [54 :any "no-axiom ="] [55 :if [56 :var "or__1"] [57 :var "or__1"] [58 :let "or__2" [59 :any "no-axiom ="] [60 :if [61 :var "or__2"] [62 :var "or__2"] [63 :any "no-axiom ="]]]]]]] [64 :const 10] [65 :const 0]]]]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

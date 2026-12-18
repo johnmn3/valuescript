@@ -1,14 +1,29 @@
 vs-record 1
 name vs.core/vs-hash-set
 source src/vs/core.vs
-span sha256:d741dd1a892b9b3dc9059a9da06c693ede1fb9988b4e534bbde17996d7e60b01 324
+span sha256:39a042baf6ca93b3081597f6658fc36129c68386a21bd0cfe872a22f47548eda 332
 module fn fn.wasm sha256:f886b73b1c526d105d4cc99bf5be90c308db746817322965f0d845cb7bb4bd79 1005 kind=1
+module meta meta.wasm sha256:f757777046718b48bf782522d6dd46608482d1eede258c325bfd716b8d00a173 724 kind=0
 leaf fn 0 "vs.core/rt-setof-own"
 leaf fn 1 "vs.core/conj-slab-arm"
 leaf fn 2 "vs.core/coll-hash-set-nonstorable"
+leaf meta 0 "vs.core/vs-hash-set"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-of-fnv"
+leaf meta 4 "\x02:ns"
+leaf meta 5 "vs.core"
+leaf meta 6 "vs.core/rt-ns-of"
+leaf meta 7 "\x02:name"
+leaf meta 8 "\x01vs-hash-set"
+leaf meta 9 "vs.core/rt-kvmap-own"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01&"
+leaf meta 12 "\x01items"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[& t0] [:any [:no-summary "vs.core/rt-acc-sized"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/vs-hash-set" [] [1 :any "no typed core"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

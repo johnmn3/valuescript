@@ -2,20 +2,37 @@ vs-record 1
 name vs.wasm.backend/f64-form
 source src/vs/wasm/backend.vs
 span sha256:3199b05ea26d63b49e0c72437b0776c8f152f42765a4a97e40cc2d55d78968bb 719
-module fn fn.wasm sha256:a9bad3a29f72c15e477be12eab44fe00ac0bafd2333db3d2ec9ad0e0bceac781 786 kind=1
+module fn fn.wasm sha256:8d29860a05fb8d5bb8505d7d4af0e3c193e8f630e72e055352d4085d5d4c5b6b 812 kind=1
+module meta meta.wasm sha256:398205f690f5d4e090f22a8d348ae4bd3cebd68ec9bf07dd3fc58be5ba5450b7 1194 kind=0
 leaf fn 0 "str"
 leaf fn 1 "NaN"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "\x01wasm\x00f64-const"
 leaf fn 4 "nan"
-leaf fn 5 "vs.compiler-utils/dsl-list2"
+leaf fn 5 "vs.core/rt-flist2"
 leaf fn 6 "Infinity"
 leaf fn 7 "inf"
 leaf fn 8 "-Infinity"
 leaf fn 9 "-inf"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/f64-form" ["v"] [1 :let "s" [2 :any "no-axiom str"] [3 :if [4 :any "no-axiom ="] [5 :call "vs.compiler-utils/dsl-list2" [6 :any "op quote"] [7 :const :other]] [8 :if [9 :any "no-axiom ="] [10 :call "vs.compiler-utils/dsl-list2" [11 :any "op quote"] [12 :const :other]] [13 :if [14 :any "no-axiom ="] [15 :call "vs.compiler-utils/dsl-list2" [16 :any "op quote"] [17 :const :other]] [18 :call "vs.compiler-utils/dsl-list2" [19 :any "op quote"] [20 :var "s"]]]]]]]
-cost none :any 2
+leaf meta 0 "vs.wasm.backend/f64-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f64-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "an f64 constant in its WAT spelling, read off its decimal text: `NaN` / `Infinity` / `-Infinity` (what `str` writes\x0a   of them, in a member and in a program alike) are spelled `nan` / `inf` / `-inf`. NaN? trips in a member, and whether\x0a   `=` holds of the NaN value with itself, or js-nan? answers 1 of it, depends on how the value was passed (MEASURED:\x0a   pkt_a6a_numbers_test.vs roots 52, 73, 76 wrote `f64.const NaN` past js-nan?)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list2
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

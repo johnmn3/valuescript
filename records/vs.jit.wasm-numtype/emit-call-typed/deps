@@ -1,5 +1,12 @@
-=
+clojure.core/identical?
+clojure.core/merge
+list
 nth
+vs.core/prog-h-def-meta!
+vs.core/rt-dbl-bits
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.jit.wasm-builder/f64-add
 vs.jit.wasm-builder/f64-const
 vs.jit.wasm-builder/f64-div

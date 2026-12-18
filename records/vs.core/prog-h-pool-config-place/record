@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-pool-config-place
 source src/vs/core.vs
-span sha256:7427dead577440e57a2438d2c2f6c0d3001b0123e41bc25369ad8404ac8a0bb4 154
+span sha256:221c0ae0616481a47dac6e1fee82c263f6e239b9e9b17623e68d7e1bda502dc4 178
 module fn fn.wasm sha256:f37be5d72febfa997c12873b0fdf0cdbab53424be3923f9f2784c498d951a956 717 kind=1
+module meta meta.wasm sha256:0344726039bab24abbe25a348a3d59591facfa619fbf8256e24f3f54d48d98f3 662 kind=0
 leaf fn 0 "vs.base.thread/pool-config"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -10,10 +11,20 @@ leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 " vs-pool-config"
 leaf fn 5 "vs.core/rt-atom-new"
 leaf fn 6 "vs.core/rt-var-put-absent!"
+leaf meta 0 "vs.core/prog-h-pool-config-place"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-pool-config-place"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-place
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-var-put-absent!"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-pool-config-place" [] [1 :let "m" [2 :any "no-axiom vs.core/rt-var-find"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :any "no-axiom vs.core/prog-h-place"] [6 :var "m"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

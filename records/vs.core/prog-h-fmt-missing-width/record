@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-fmt-missing-width
 source src/vs/core.vs
-span sha256:84a4bcb11dcab481fbdc03dd9511a973938393ef8e3d76eb7af2a7c761f62fac 133
+span sha256:6a5ec38d7b77a75d968c6386ee4a96800541cb0dc0da7b838425ceb95d0120d7 141
 module fn fn.wasm sha256:51fc371f4e6b480cfdce4b8bc333a1172ac62a4930b4d2a62294847592fe02f7 508 kind=1
+module meta meta.wasm sha256:24dc74529db0c9b3beb4ca278ae7e8886ea0832574276e8b1f7af7184b97da5c 681 kind=0
 leaf fn 0 "java.util."
 leaf fn 1 "MissingFormatWidthException"
 leaf fn 2 "vs.core/rt-scat"
@@ -10,10 +11,21 @@ leaf fn 3 "vs.core/prog-h-throwable"
 leaf fn 4 "\x02:formatSpecifier"
 leaf fn 5 "vs.core/rt-passoc"
 leaf fn 6 "throw-error"
+leaf meta 0 "vs.core/prog-h-fmt-missing-width"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-fmt-missing-width"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01spec"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-fmt-ex
 type 1 [:all [t0] [] [:fn [[t0] :none]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-fmt-missing-width" ["spec"] [1 :any "op throw"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

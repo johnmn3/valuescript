@@ -1,17 +1,37 @@
 vs-record 1
 name vs.wasm.encode/sleb-hex!
 source src/vs/wasm/encode.vs
-span sha256:64a785fa3719de813c6c9963ab2a60ed077a48c8fbfef64b5b9de7bda8e669b6 615
-module fn fn.wasm sha256:4de7323ab476bb4502d49a165820f713ceb90b8f5eb391dce49152de159ab5e1 1386 kind=1
-leaf fn 0 "count"
-leaf fn 1 "vs.wasm.encode/hex-bit"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.compiler-utils/form-nth"
-leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-byte"
+span sha256:87bb0f3bee09323fbd7b4e75b476c1d24150bfe01e3d6bc78ee48804c2c8fdc5 628
+module fn fn.wasm sha256:9ab9f1896af0cc6dbdca5dda83a35bc85cef22bc2128f84d47948729c05a2409 1437 kind=1
+module meta meta.wasm sha256:4a8f3f665328bc1447edde59dcd6eb796bfa2638054f7f02fc8a98bc4a1962b5 971 kind=0
+leaf fn 0 "vs.core/byte-count"
+leaf fn 1 "vs.core/num-sub"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.wasm.encode/hex-bit"
+leaf fn 4 "vs.core/num-bnot"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.compiler-utils/form-nth"
+leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf meta 0 "vs.wasm.encode/sleb-hex!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sleb-hex!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the signed LEB128 of the i64 whose hex text is s (U4.4-S2: `(wasm/i64-const \"0x\xe2\x80\xa6\")`), seven bits at a time from\x0a   bit 0, ending at the first group past which every bit equals the group's top bit"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01st"
+leaf meta 12 "\x01s"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/b!
-type 1 [:all [t0 t1] [[:Counted t1]] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/sleb-hex!" ["st" "s"] [1 :let "n" [2 :any "no-axiom -"] [3 :loop [["i" [4 :const 0]]] [5 :let "b" [6 :loop [["j" [7 :const 0]] ["b'1" [8 :const 0]]] [9 :if [10 :any "no-axiom <"] [11 :recur [12 :any "no-axiom inc"] [13 :any "no-axiom bit-or"]] [14 :var "b'1"]]] [15 :let "sg" [16 :call "vs.wasm.encode/hex-bit" [17 :var "s"] [18 :var "n"] [19 :any "no-axiom +"]] [20 :let "done" [21 :loop [["j'1" [22 :any "no-axiom +"]]] [23 :if [24 :any "no-axiom >"] [25 :const :true] [26 :if [27 :any "no-axiom not"] [28 :const :false] [29 :recur [30 :any "no-axiom inc"]]]]] [31 :if [32 :var "done"] [33 :call "vs.wasm.encode/b!" [34 :var "st"] [35 :var "b"]] [36 :let "_" [37 :call "vs.wasm.encode/b!" [38 :var "st"] [39 :any "no-axiom bit-or"]] [40 :recur [41 :any "no-axiom +"]]]]]]]]]]
-cost none :any 2
+type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] :keyword]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

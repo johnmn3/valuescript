@@ -1,31 +1,49 @@
 vs-record 1
 name vs.analyzer/vs-letfn-hoistable
 source src/vs/analyzer.vs
-span sha256:2f7c28ec851d8e24501e30bbf4fa39c0570a28064d23b07f70382d15a5f4cb70 2998
-module fn fn.wasm sha256:47ed613b9667b4d40234b47c5a01b46a4077138c0afc97ecab6a3c782f55cf29 3646 kind=1
+span sha256:7ea0baacff8e0b704c8ce553f18c5cd42bcb571a48e4fc490484095d61a54704 3082
+module fn fn.wasm sha256:90a8e7884ffe2fd057c3337831203841237a6b2812271c6bfff0b9c4d2fff0f6 5174 kind=1
+module meta meta.wasm sha256:212ea2edd1b46f694582ded2bbabce850c1ed2463f1b7f8d7c145930135ee052 722 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/letfn-specs-valid"
 leaf fn 2 "vs.analyzer/scope-child"
 leaf fn 3 "vs.analyzer-scope/sc-next-slot"
 leaf fn 4 "vs.analyzer/reader-accum-new"
 leaf fn 5 "js-length"
-leaf fn 6 "letfn"
-leaf fn 7 "vs.analyzer/scope-bind"
-leaf fn 8 "vs.analyzer/reader-accum-push"
-leaf fn 9 "vs.analyzer/scope-fn-child"
-leaf fn 10 "param"
-leaf fn 11 "vs.core/rt-drop-own"
-leaf fn 12 "vs.analyzer/make-form-vector"
-leaf fn 13 "values-equal"
-leaf fn 14 "vs.analyzer/vs-child-opts"
-leaf fn 15 "vs.analyzer/vs-analyze"
-leaf fn 16 "vs.analyzer/vs-analyze-stmts"
-leaf fn 17 "vs.analyzer/letfn-captures-outer?"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "letfn"
+leaf fn 9 "vs.analyzer/scope-bind"
+leaf fn 10 "vs.analyzer/reader-accum-push"
+leaf fn 11 "vs.analyzer/scope-fn-child"
+leaf fn 12 "param"
+leaf fn 13 "vs.core/rt-drop-own"
+leaf fn 14 "vs.analyzer/make-form-vector"
+leaf fn 15 "vs.core/num-sub"
+leaf fn 16 "vs.core/num-equals"
+leaf fn 17 "vs.analyzer/vs-child-opts"
+leaf fn 18 "vs.analyzer/vs-analyze"
+leaf fn 19 "vs.analyzer/vs-analyze-stmts"
+leaf fn 20 "vs.analyzer/letfn-captures-outer?"
+leaf meta 0 "vs.analyzer/vs-letfn-hoistable"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-letfn-hoistable"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01nsc"
+leaf meta 12 "\x01opts"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-body
 inline vs.analyzer/vs-fn-params!
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:any [:no-summary "polymorphic-nth"]] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-letfn-node"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-letfn-hoistable" ["form" "scope" "nsc" "opts"] [1 :let "specs" [2 :any "no-axiom polymorphic-nth"] [3 :if [4 :call "vs.analyzer/letfn-specs-valid" [5 :var "specs"]] [6 :let "letfnscope" [7 :call "vs.analyzer/scope-child" [8 :var "scope"]] [9 :let "lo" [10 :call "vs.analyzer-scope/sc-next-slot" [11 :var "letfnscope"]] [12 :let "bindings" [13 :call "vs.analyzer/reader-accum-new"] [14 :let "nspecs" [15 :any "no-axiom polymorphic-count"] [16 :let "_" [17 :loop [["i" [18 :const 0]]] [19 :if [20 :any "no-axiom <"] [21 :let "spec" [22 :any "no-axiom polymorphic-nth"] [23 :let "nm" [24 :any "no-axiom reader-symbol-name"] [25 :let "slot" [26 :call "vs.analyzer/scope-bind" [27 :var "letfnscope"] [28 :var "nm"] [29 :const :other]] [30 :let "_'1" [31 :call "vs.analyzer/reader-accum-push" [32 :var "bindings"] [33 :call "vs.analyzer/make-slot-name-node" [34 :var "slot"] [35 :var "nm"]]] [36 :recur [37 :any "no-axiom +"]]]]]] [38 :const nil]]] [39 :let "fnstart" [40 :call "vs.analyzer-scope/sc-next-slot" [41 :var "letfnscope"]] [42 :let "fnscopes" [43 :loop [["i'1" [44 :const 0]] ["acc" [45 :call "vs.analyzer/reader-accum-new"]]] [46 :if [47 :any "no-axiom <"] [48 :recur [49 :any "no-axiom +"] [50 :call "vs.analyzer/reader-accum-push" [51 :var "acc"] [52 :call "vs.analyzer/scope-fn-child" [53 :var "letfnscope"] [54 :var "fnstart"]]]] [55 :var "acc"]]] [56 :let "_'2" [57 :loop [["i'2" [58 :const 0]]] [59 :if [60 :any "no-axiom <"] [61 :let "spec'1" [62 :any "no-axiom polymorphic-nth"] [63 :let "paramvec" [64 :any "no-axiom polymorphic-nth"] [65 :let "fnscope" [66 :any "no-axiom form-nth"] [67 :let "params" [68 :call "vs.analyzer/reader-accum-new"] [69 :let "_'3" [70 :any "no-axiom vs.core/rt-drop-own"] [71 :let "_'4" [72 :call "vs.analyzer/set-init" [73 :any "no-axiom js-nth"] [74 :call "vs.analyzer/make-fn-node" [75 :call "vs.analyzer/make-form-vector" [76 :var "params"]] [77 :call "vs.analyzer/vs-body" [78 :var "spec'1"] [79 :var "fnscope"] [80 :var "nsc"] [81 :var "opts"] [82 :const 2] [83 :const :false]]]] [84 :recur [85 :any "no-axiom +"]]]]]]]] [86 :const nil]]] [87 :if [88 :call "vs.analyzer/letfn-captures-outer?" [89 :var "fnscopes"] [90 :var "lo"] [91 :var "fnstart"]] [92 :const :false] [93 :call "vs.analyzer/make-letfn-node" [94 :call "vs.analyzer/make-form-vector" [95 :var "bindings"]] [96 :call "vs.analyzer/vs-body" [97 :var "form"] [98 :var "letfnscope"] [99 :var "nsc"] [100 :var "opts"] [101 :const 2] [102 :const :false]]]]]]]]]]]] [103 :const nil]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t0] :boolean t2] [:Join [:or :nil t1] :nil t3]] [:fn [[[:any [:no-summary "polymorphic-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-letfn-node"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

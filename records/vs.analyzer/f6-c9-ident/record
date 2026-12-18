@@ -2,27 +2,43 @@ vs-record 1
 name vs.analyzer/f6-c9-ident
 source src/vs/analyzer.vs
 span sha256:e8966794506cbbb1469a01f4af411a241e7fa3eb51a86bd8400cc5f6d8f9b369 653
-module fn fn.wasm sha256:f10080075ec03369bbb7ea145f0e4ba332ee45743ee1ab482b4f6ec8e363e7d6 3670 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "max"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/f1-core-head?"
-leaf fn 4 "--vs-redef/"
-leaf fn 5 "str"
-leaf fn 6 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 7 "clojure.core"
-leaf fn 8 "vs.reader-host/sym"
-leaf fn 9 "-9223372036854775808"
-leaf fn 10 "vs.reader/read-string"
-leaf fn 11 "min"
-leaf fn 12 "9223372036854775807"
-leaf fn 13 "bit-and"
-leaf fn 14 "bit-or"
-leaf fn 15 "bit-xor"
+module fn fn.wasm sha256:f5f8baf9727c8c4072f3246482af22b10da460c21d91e8287dfd935599bfc40c 7003 kind=1
+module meta meta.wasm sha256:f5d3a74311df1e9dc133e14f80bd7651276f8fcb6a8be09b2ee364b78f892bef 704 kind=0
+leaf fn 0 "max"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/f1-core-head?"
+leaf fn 3 "--vs-redef/"
+leaf fn 4 "str"
+leaf fn 5 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 6 "clojure.core"
+leaf fn 7 "vs.reader-host/sym"
+leaf fn 8 "-9223372036854775808"
+leaf fn 9 "vs.reader/read-string"
+leaf fn 10 "min"
+leaf fn 11 "9223372036854775807"
+leaf fn 12 "bit-and"
+leaf fn 13 "bit-or"
+leaf fn 14 "bit-xor"
+leaf fn 15 "vs.core/rt-lng-bits"
+leaf fn 16 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/f6-c9-ident"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-c9-ident"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01code"
+leaf meta 10 "\x01rf"
+leaf meta 11 "\x01init"
+leaf meta 12 "\x01cx"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-c9-core?
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 [:or :nil t2] t3] [:or :nil [:tuple [:any [:no-summary "vs.reader-host/sym"]] :long] [:tuple [:any [:no-summary "vs.reader-host/sym"]] [:any [:no-summary "vs.reader/read-string"]]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-c9-ident" ["code" "rf" "init" "cx"] [1 :if [2 :if [3 :any "no-axiom ="] [4 :if [5 :any "no-axiom nil?"] [6 :const :false] [7 :any "no-axiom reader-symbol?"]] [8 :const :false]] [9 :if [10 :call "vs.analyzer/f6-c9-core?" [11 :var "rf"] [12 :const :other] [13 :var "cx"]] [14 :any "vector-items"] [15 :if [16 :call "vs.analyzer/f6-c9-core?" [17 :var "rf"] [18 :const :other] [19 :var "cx"]] [20 :any "vector-items"] [21 :if [22 :call "vs.analyzer/f6-c9-core?" [23 :var "rf"] [24 :const :other] [25 :var "cx"]] [26 :any "vector-items"] [27 :if [28 :call "vs.analyzer/f6-c9-core?" [29 :var "rf"] [30 :const :other] [31 :var "cx"]] [32 :any "vector-items"] [33 :if [34 :call "vs.analyzer/f6-c9-core?" [35 :var "rf"] [36 :const :other] [37 :var "cx"]] [38 :any "vector-items"] [39 :const nil]]]]]] [40 :const nil]]]
-cost none :any 3
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 [:or :nil t2] t3] [:or :nil [:tuple [:any [:no-summary "vs.reader-host/sym"]] :long] [:tuple [:any [:no-summary "vs.reader-host/sym"]] :string]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

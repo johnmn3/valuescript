@@ -1,40 +1,42 @@
 vs-record 1
 name vs.core/prog-h-kv
 source src/vs/core.vs
-span sha256:81a85d8b02e3f145c800d57fd667a749b7813eac535807866bce05dcfe843ed0 1207
-module fn fn.wasm sha256:d293bbd82436aef870905f7c7b283189d7465ef69922a578a193fdc46ac3f6d0 3636 kind=1
+span sha256:60075ff06604d6b86bf7d2710719ef29875e2850b63af5e2b96a0bd2e7aa8cbb 1255
+module fn fn.wasm sha256:da3aeb973cb9c21b603d8a1af617d5573b78189afecf9c1f6bed2701ae91b3e5 8523 kind=1
 module clo-66ef824775c02bd0 clo-66ef824775c02bd0.wasm sha256:092f796e5642b7ba2238c3b1ad458b428f7f093c53703565962599fc2cdf48a2 1014 kind=1 cid=clo-66ef824775c02bd0 capc=0 argc=1
 module clo-85d701b95df9bee8 clo-85d701b95df9bee8.wasm sha256:ce0b3252a5d2904d0a03c142e098ddffed36853f2ff11dcace167d4e3609caef 1014 kind=1 cid=clo-85d701b95df9bee8 capc=0 argc=1
 module clo-a85df6bdadb4dd84 clo-a85df6bdadb4dd84.wasm sha256:ddf51f5417b267635f14c1cb516ef7a7aa3a7e10f64c4d49baccefb07e2039c3 313 kind=1 cid=clo-a85df6bdadb4dd84 capc=1 argc=0
+module meta meta.wasm sha256:a0d1a1a0549c13fbca3430ebdeb13c12cbf2828dce5cf521da42a781a7aa25d2 662 kind=0
 leaf fn 0 "vs.core/prog-h-jview"
 leaf fn 1 "vs.core/rt-map?"
 leaf fn 2 "vs.core/rt-set?"
 leaf fn 3 "vs.core/rt-typed-kind"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.core/__vs-hmKeysArm"
-leaf fn 6 "vs.core/__vs-amKeysArm"
-leaf fn 7 "alength"
-leaf fn 8 "vs.core/keys-vals-nonslab"
-leaf fn 9 "vs.core/__vs-hmValsArm"
-leaf fn 10 "vs.core/__vs-amValsArm"
-leaf fn 11 "vs.core/flat-map?"
-leaf fn 12 "vs.core/flat-map-kv-v"
-leaf fn 13 "vs.core/prog--seq"
-leaf fn 14 "vs.core/rt-nil?"
-leaf fn 15 "vs.core/rt-nil"
-leaf fn 16 "clo-66ef824775c02bd0"
-leaf fn 17 "vs.core/rt-sorted?"
-leaf fn 18 "\x02:vs-type"
-leaf fn 19 "vs.core/-c2-get3"
-leaf fn 20 "vs.thread/AsyncIterable"
-leaf fn 21 "vs.core/prog-h-map-async-wasm"
-leaf fn 22 "vs.core/prog-h-lzhof"
-leaf fn 23 "clo-85d701b95df9bee8"
-leaf fn 24 "identity"
-leaf fn 25 "clo-a85df6bdadb4dd84"
-leaf fn 26 "clojure.lang.APersistentMap$KeySeq"
-leaf fn 27 "clojure.lang.APersistentMap$ValSeq"
-leaf fn 28 "vs.core/lazy-seq-named"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.core/__vs-hmKeysArm"
+leaf fn 7 "vs.core/__vs-amKeysArm"
+leaf fn 8 "alength"
+leaf fn 9 "vs.core/keys-vals-nonslab"
+leaf fn 10 "vs.core/__vs-hmValsArm"
+leaf fn 11 "vs.core/__vs-amValsArm"
+leaf fn 12 "vs.core/flat-map?"
+leaf fn 13 "vs.core/flat-map-kv-v"
+leaf fn 14 "vs.core/prog--seq"
+leaf fn 15 "vs.core/rt-nil?"
+leaf fn 16 "vs.core/rt-nil"
+leaf fn 17 "clo-66ef824775c02bd0"
+leaf fn 18 "vs.core/rt-sorted?"
+leaf fn 19 "\x02:vs-type"
+leaf fn 20 "vs.core/-c2-get3"
+leaf fn 21 "vs.thread/AsyncIterable"
+leaf fn 22 "vs.core/prog-h-map-async-wasm"
+leaf fn 23 "vs.core/prog-h-lzhof"
+leaf fn 24 "clo-85d701b95df9bee8"
+leaf fn 25 "identity"
+leaf fn 26 "clo-a85df6bdadb4dd84"
+leaf fn 27 "clojure.lang.APersistentMap$KeySeq"
+leaf fn 28 "clojure.lang.APersistentMap$ValSeq"
+leaf fn 29 "vs.core/lazy-seq-named"
 leaf clo-66ef824775c02bd0 0 "vs.core/prog-h-kv-entry"
 leaf clo-66ef824775c02bd0 1 "clojure.lang.IMapEntry"
 leaf clo-66ef824775c02bd0 2 "key"
@@ -63,14 +65,26 @@ leaf clo-85d701b95df9bee8 10 "vs.core/rt-nil"
 leaf clo-85d701b95df9bee8 11 "vs.core/prog--nth--3"
 leaf clo-85d701b95df9bee8 12 "vs.core/prog-h-entry-cce"
 leaf clo-85d701b95df9bee8 13 "vs.core/rt-call1"
+leaf meta 0 "vs.core/prog-h-kv"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-kv"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "\x01col"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--key--1
 inline vs.core/prog--map
 inline vs.core/prog--val--1
 inline vs.core/vs-keys
 inline vs.core/vs-vals
 type 1 [:all [t0] [] [:fn [[[:any :call-any] t0] [:any [:no-summary "vs.core/__vs-hmKeysArm"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-kv" ["c" "col"] [1 :let "c'1" [2 :any "no-axiom vs.core/prog-h-jview"] [3 :let "r" [4 :if [5 :if [6 :op "rt-map?" ["any"] [7 :var "c'1"]] [8 :if [9 :any "no-axiom vs.core/rt-set?"] [10 :const :false] [11 :any "no-axiom ="]] [12 :const :false]] [13 :if [14 :any "no-axiom ="] [15 :any "no-axiom vs.core/vs-keys"] [16 :any "no-axiom vs.core/vs-vals"]] [17 :if [18 :any "no-axiom vs.core/flat-map?"] [19 :any "no-axiom vs.core/flat-map-kv-v"] [20 :let "s" [21 :any "no-axiom vs.core/prog--seq"] [22 :if [23 :any "no-axiom vs.core/rt-nil?"] [24 :any "no-axiom vs.core/rt-nil"] [25 :if [26 :any "no-axiom ="] [27 :any "no-axiom vs.core/prog--map"] [28 :any "no-axiom vs.core/prog--map"]]]]]] [29 :if [30 :any "no-axiom vs.core/rt-nil?"] [31 :var "r"] [32 :any "no-axiom vs.core/lazy-seq-named"]]]]]
-cost none :any 2
 layout value collection
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

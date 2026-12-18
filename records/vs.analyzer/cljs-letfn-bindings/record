@@ -1,32 +1,46 @@
 vs-record 1
 name vs.analyzer/cljs-letfn-bindings
 source src/vs/analyzer.vs
-span sha256:01c52b9b0b9c0a2fa047e79c67eb58f2d58220447729119d20c535c8f52d6f26 1715
-module fn fn.wasm sha256:80f3ea5a9378edff1616217fe2688a63c7970913aaaae1c5754476133b79d15a 1905 kind=1
+span sha256:fa85ff3fca3c3b32cd2b23b672e7168a2e048011e270c61bcb09740e32d14786 1967
+module fn fn.wasm sha256:73e9c3b135833033a2c7a515320f6c7909ec48726327122c09a3ad7476822c5e 2545 kind=1
+module meta meta.wasm sha256:0925cfc28204c71d31f2587f50e1b0e9ab7473fb6e75540a7c01653b477608a6 680 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "args--vs-lf"
 leaf fn 2 "vs.analyzer/reader-symbol"
 leaf fn 3 "vs.analyzer/reader-accum-new"
-leaf fn 4 "js-nth"
-leaf fn 5 "--vs-lf"
-leaf fn 6 "str"
-leaf fn 7 "vs.analyzer/reader-accum-push"
-leaf fn 8 "volatile!"
-leaf fn 9 "vs.analyzer/make-list"
-leaf fn 10 "fn"
-leaf fn 11 "&"
-leaf fn 12 "vs.analyzer/make-vector"
-leaf fn 13 "apply"
-leaf fn 14 "deref"
-leaf fn 15 "_"
-leaf fn 16 "vreset!"
-leaf fn 17 "vs.analyzer/cljs-letfn-fn"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "js-nth"
+leaf fn 7 "--vs-lf"
+leaf fn 8 "str"
+leaf fn 9 "vs.analyzer/reader-accum-push"
+leaf fn 10 "volatile!"
+leaf fn 11 "vs.analyzer/make-list"
+leaf fn 12 "fn"
+leaf fn 13 "&"
+leaf fn 14 "vs.analyzer/make-vector"
+leaf fn 15 "apply"
+leaf fn 16 "deref"
+leaf fn 17 "_"
+leaf fn 18 "vreset!"
+leaf fn 19 "vs.analyzer/cljs-letfn-fn"
+leaf meta 0 "vs.analyzer/cljs-letfn-bindings"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cljs-letfn-bindings"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01specs"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/cljs-letfn-cell
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/reader-accum-new"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cljs-letfn-bindings" ["specs"] [1 :let "k" [2 :any "no-axiom form-count"] [3 :let "args" [4 :call "vs.analyzer/reader-symbol" [5 :const :other]] [6 :let "a1" [7 :loop [["i" [8 :const 0]] ["acc" [9 :call "vs.analyzer/reader-accum-new"]]] [10 :if [11 :any "no-axiom <"] [12 :recur [13 :any "no-axiom +"] [14 :call "vs.analyzer/reader-accum-push" [15 :call "vs.analyzer/reader-accum-push" [16 :var "acc"] [17 :call "vs.analyzer/cljs-letfn-cell" [18 :any "no-axiom form-nth"]]] [19 :call "vs.analyzer/make-list" [20 :call "vs.analyzer/accumulator-2" [21 :call "vs.analyzer/reader-symbol" [22 :const :other]] [23 :const :false]]]]] [24 :var "acc"]]] [25 :let "a2" [26 :loop [["i'1" [27 :const 0]] ["acc'1" [28 :var "a1"]]] [29 :if [30 :any "no-axiom <"] [31 :let "spec" [32 :any "no-axiom form-nth"] [33 :recur [34 :any "no-axiom +"] [35 :call "vs.analyzer/reader-accum-push" [36 :call "vs.analyzer/reader-accum-push" [37 :var "acc'1"] [38 :any "no-axiom form-nth"]] [39 :call "vs.analyzer/make-list" [40 :call "vs.analyzer/accumulator-3" [41 :call "vs.analyzer/reader-symbol" [42 :const :other]] [43 :call "vs.analyzer/make-vector" [44 :call "vs.analyzer/accumulator-2" [45 :call "vs.analyzer/reader-symbol" [46 :const :other]] [47 :var "args"]]] [48 :call "vs.analyzer/make-list" [49 :call "vs.analyzer/accumulator-3" [50 :call "vs.analyzer/reader-symbol" [51 :const :other]] [52 :call "vs.analyzer/make-list" [53 :call "vs.analyzer/accumulator-2" [54 :call "vs.analyzer/reader-symbol" [55 :const :other]] [56 :call "vs.analyzer/cljs-letfn-cell" [57 :var "spec"]]]] [58 :var "args"]]]]]]]] [59 :var "acc'1"]]] [60 :loop [["i'2" [61 :const 0]] ["acc'2" [62 :var "a2"]]] [63 :if [64 :any "no-axiom <"] [65 :let "spec'1" [66 :any "no-axiom form-nth"] [67 :recur [68 :any "no-axiom +"] [69 :call "vs.analyzer/reader-accum-push" [70 :call "vs.analyzer/reader-accum-push" [71 :var "acc'2"] [72 :call "vs.analyzer/reader-symbol" [73 :const :other]]] [74 :call "vs.analyzer/make-list" [75 :call "vs.analyzer/accumulator-3" [76 :call "vs.analyzer/reader-symbol" [77 :const :other]] [78 :call "vs.analyzer/cljs-letfn-cell" [79 :var "spec'1"]] [80 :call "vs.analyzer/cljs-letfn-fn" [81 :var "spec'1"]]]]]]] [82 :var "acc'2"]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

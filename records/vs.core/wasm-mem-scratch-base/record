@@ -1,9 +1,10 @@
 vs-record 1
 name vs.core/wasm-mem-scratch-base
 source src/vs/core.vs
-span sha256:c1ffb2467275993745ff67972b070e378028614b111b51a27393b35ecca1f5c3 710
+span sha256:433224f93db7977d6c7a733e26bcbe36b0116502539a1731f38e2cead6009ff4 742
 module fn fn.wasm sha256:4baa8f7b6882bda5156d9eda4c0e231ea91d11872d34fbef6530d43a5d5190de 1173 kind=1
 module clo-55c6d77ec25b8b3f clo-55c6d77ec25b8b3f.wasm sha256:d6b89345b7cfb1a0b2b5e699e382d35828971e4a388af803610f87534fc2799e 434 kind=1 cid=clo-55c6d77ec25b8b3f capc=1 argc=1
+module meta meta.wasm sha256:13bf63695a70a47060ca40d82552ff626d52436ae00c9c223e1182f97f0d2cd2 656 kind=0
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 " vs-wasm-mem-scratch"
 leaf fn 2 "vs.core/rt-var-find"
@@ -23,11 +24,21 @@ leaf fn 15 "throw-error"
 leaf fn 16 "clo-55c6d77ec25b8b3f"
 leaf fn 17 "vs.core/prog-h-place-swap!"
 leaf clo-55c6d77ec25b8b3f 0 "vs.core/rt-nil?"
+leaf meta 0 "vs.core/wasm-mem-scratch-base"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wasm-mem-scratch-base"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-place
 inline vs.core/prog-h-throwable
 type 1 [:fn [[] [:any :call-any]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/wasm-mem-scratch-base" [] [1 :let "p" [2 :any "no-axiom vs.core/prog-h-place"] [3 :let "b" [4 :any "op call"] [5 :if [6 :any "no-axiom vs.core/rt-nil?"] [7 :let "nb" [8 :call "mmap/reserve!" [9 :const 65536]] [10 :if [11 :any "no-axiom vs.core/rt-nil?"] [12 :any "op throw"] [13 :any "no-axiom vs.core/prog-h-place-swap!"]]] [14 :var "b"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

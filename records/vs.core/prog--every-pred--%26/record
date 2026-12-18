@@ -1,15 +1,27 @@
 vs-record 1
 name vs.core/prog--every-pred--&
 source src/vs/core.vs
-span sha256:2b9ac2fd6e319d172bf7b93ea70bb2cb0f1dea4e4d84ae3b1358bc15ef713f6e 74
+span sha256:7ca1671616c11fe9519ea76afe8f8d6113034f7a6c66bb7d52c8cca68dfa102e 82
 module fn fn.wasm sha256:cd52957afeaca0f0ee46987dbfb90d4217445ab894fa2b118b761fe8b906436d 414 kind=1
 module clo-6158d6e2e921bb74 clo-6158d6e2e921bb74.wasm sha256:45df47f2cce3fbb1fafee5fdec0f9bd4458a8b95f70f257b773249694ea984c7 354 kind=1 cid=clo-6158d6e2e921bb74 capc=1 argc=1
+module meta meta.wasm sha256:906808d542facd030a249d24f42739d31b5e328ec3eebc44107e6a9424197d72 669 kind=0
 leaf fn 0 "clo-6158d6e2e921bb74"
 leaf fn 1 "vs.core/rt-vfn"
 leaf clo-6158d6e2e921bb74 0 "vs.core/prog-h-everyp"
+leaf meta 0 "vs.core/prog--every-pred--&"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--every-pred--&"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ps"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/rt-vfn"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--every-pred--&" ["ps"] [1 :any "no-axiom vs.core/rt-vfn"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

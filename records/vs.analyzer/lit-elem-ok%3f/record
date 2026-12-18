@@ -2,13 +2,27 @@ vs-record 1
 name vs.analyzer/lit-elem-ok?
 source src/vs/analyzer.vs
 span sha256:e7c7579c1fcc7f134cfb768d232b70231959ea6c4489d91319944307210b170d 214
-module fn fn.wasm sha256:8173d526884e7e3d070019cd32f564e496ca393736947a9fbe2602f26a338a0f 1022 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.analyzer/__vs-isNumberForm"
-leaf fn 2 "vs.core/rt-nkind"
+module fn fn.wasm sha256:cb70de399744292c83ed11b848a7afc2d1d0c0fcbc04c7574cb90c51c2fdd901 3812 kind=1
+module meta meta.wasm sha256:5a86014ecb6feec4a7d2173cf1ded40b343ccd0c7e47e1180f15505d5e2e09da 674 kind=0
+leaf fn 0 "vs.analyzer/__vs-isNumberForm"
+leaf fn 1 "vs.core/rt-nkind"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/lit-elem-ok?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lit-elem-ok?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "\x01e"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/lit-elem-ok?" ["c" "e"] [1 :if [2 :any "no-axiom ="] [3 :let "and__0" [4 :call "vs.analyzer/__vs-isNumberForm" [5 :var "e"]] [6 :if [7 :var "and__0"] [8 :any "no-axiom ="] [9 :var "and__0"]]] [10 :if [11 :any "no-axiom ="] [12 :let "and__0'1" [13 :call "vs.analyzer/__vs-isNumberForm" [14 :var "e"]] [15 :if [16 :var "and__0'1"] [17 :any "no-axiom ="] [18 :var "and__0'1"]]] [19 :if [20 :let "or__0" [21 :any "no-axiom ="] [22 :if [23 :var "or__0"] [24 :var "or__0"] [25 :any "no-axiom ="]]] [26 :const :true] [27 :const :false]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

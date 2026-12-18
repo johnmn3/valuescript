@@ -2,11 +2,12 @@ vs-record 1
 name vs.analyzer/ty-kw-text
 source src/vs/analyzer.vs
 span sha256:bcf3596100042b4ca9442743ab88d387e3158e746256a78d2e03007bb63c756b 292
-module fn fn.wasm sha256:35e295e3a4f38e2f37f24b28e69a216ba18d2a4a181a7c5abdbc3f8b82253657 897 kind=1
+module fn fn.wasm sha256:ef892d4dbeb25d154bda5f04996578a577ac1c19d866f47ddfdf7502bbadf14f 919 kind=1
+module meta meta.wasm sha256:3ab1c172d658d927a442171ae7522d78a5583205b840ce31e7d79455b6f6503e 658 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "op"
 leaf fn 2 "literal"
-leaf fn 3 "values-equal"
+leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "value"
 leaf fn 5 "vs.ir/__vs-litKind"
 leaf fn 6 "kw"
@@ -16,9 +17,20 @@ leaf fn 9 ""
 leaf fn 10 "/"
 leaf fn 11 "str"
 leaf fn 12 "name"
+leaf meta 0 "vs.analyzer/ty-kw-text"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-kw-text"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:or :nil :string]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-kw-text" ["n"] [1 :if [2 :any "no-axiom ="] [3 :let "v" [4 :any "op interop-prop"] [5 :if [6 :any "no-axiom ="] [7 :let "ns" [8 :call "vs.reader/keyword-ns" [9 :var "v"]] [10 :any "no-axiom str"]] [11 :const nil]]] [12 :const nil]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

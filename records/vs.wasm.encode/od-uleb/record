@@ -2,21 +2,38 @@ vs-record 1
 name vs.wasm.encode/od-uleb
 source src/vs/wasm/encode.vs
 span sha256:6162545d319834eec2cf774ad3ba992e4955a2b3d47671bbf849ab1c22af5893 77
-module fn fn.wasm sha256:e7296da6ea10ac5597f04175f0a032ea82e09a9044cdd968891cb14b73b18e0c 1222 kind=1
-leaf fn 0 "vs.wasm.encode/__vs-rt-strleaf"
-leaf fn 1 "vs.core/rt-scope-open-mark"
-leaf fn 2 "vs.wasm.encode/od-byte-state"
-leaf fn 3 "lookup-value"
-leaf fn 4 "deref"
-leaf fn 5 "second"
-leaf fn 6 "aget"
-leaf fn 7 "vs.wasm.encode/__vs-rt-strput"
+module fn fn.wasm sha256:117ea0ad87aba8afb9307067b3f74e4e001ed6bb4112173440e214bffabcabd9 2198 kind=1
+module meta meta.wasm sha256:1aef7f3c8e44fcebd57e23239d850fa3d226a8f45e2394b72cf281c806b42272 717 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.wasm.encode/__vs-rt-strleaf"
+leaf fn 2 "vs.core/rt-scope-open-mark"
+leaf fn 3 "vs.wasm.encode/od-byte-state"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "second"
+leaf fn 7 "aget"
+leaf fn 8 "vs.wasm.encode/__vs-rt-strput"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "vs.core/num-bnot"
+leaf meta 0 "vs.wasm.encode/od-uleb"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01od-uleb"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/od-leaf
 inline vs.wasm.encode/od-put-uleb
 inline vs.wasm.encode/od-uleb-len
 type 1 [:all [t0] [[:Join t0 :long :long]] [:fn [[t0] [:any [:no-summary "vs.wasm.encode/__vs-rt-strleaf"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/od-uleb" ["n"] [1 :let "b" [2 :call "vs.wasm.encode/od-leaf" [3 :call "vs.wasm.encode/od-uleb-len" [4 :var "n"]]] [5 :let "_" [6 :call "vs.wasm.encode/od-put-uleb" [7 :var "b"] [8 :const 0] [9 :var "n"]] [10 :var "b"]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

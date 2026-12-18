@@ -2,20 +2,36 @@ vs-record 1
 name vs.jit-wasm/w5-vec-fill
 source src/vs/jit_wasm.vs
 span sha256:09406e4600c36ac21e41728bbd852c3feb430e23015156b45e684833ce5c3473 93
-module fn fn.wasm sha256:56796b42efb58758923f0b7be144e3fbaec9918c2344ea1d59462674d132e4e5 2037 kind=1
+module fn fn.wasm sha256:e83e67c92cd25f59534176e2b447cf789655c96efc9d40abec3250a433a4caaf 6109 kind=1
+module meta meta.wasm sha256:59463421b83267ab0bc5ea961ebb37d9869f34dcf3293944c6ff27f4e447129a 672 kind=0
 leaf fn 0 "vs.jit-wasm/-ACC-CAP0"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.jit-wasm/-ACC-VEC-TK"
 leaf fn 3 "vs.jit-wasm/frame-create"
 leaf fn 4 "vs.jit-wasm/-ACCB-TK"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.jit-wasm/-acc-append"
-leaf fn 7 "conj"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.jit-wasm/-acc-append"
+leaf fn 8 "vs.core/num-inc"
+leaf fn 9 "conj"
+leaf fn 10 "vs.core/num-lt"
+leaf meta 0 "vs.jit-wasm/w5-vec-fill"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-vec-fill"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "\x01x"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/-vempty
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t2] t1 t3]] [:fn [[t0 t1] [:or :nil t2]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-vec-fill" ["n" "x"] [1 :loop [["i" [2 :const 0]] ["v" [3 :call "vs.jit-wasm/-vempty"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom inc"] [8 :call "vs.jit-wasm/-vconj" [9 :var "v"] [10 :var "x"]]] [11 :var "v"]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

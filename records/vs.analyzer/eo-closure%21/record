@@ -2,31 +2,49 @@ vs-record 1
 name vs.analyzer/eo-closure!
 source src/vs/analyzer.vs
 span sha256:00c3218d737cfffae012ed40fc3fcfd7b22330f47a046dfd72c2d0f45aa298a5 155
-module fn fn.wasm sha256:8ec98c822ffc6b28c5d73bc7b4eaa33564197d102b127ece217ee244e6a385e8 1341 kind=1
+module fn fn.wasm sha256:0d8227dd878ea4aed64dbba656d28449ef736c275e0319d3995d9af611784e9b 1630 kind=1
+module meta meta.wasm sha256:68059ad33e1500c7ddd276844d68f6c9b487f9ca1d32149a802776dceb238cb3 674 kind=0
 leaf fn 0 "vs.analyzer/eo-lab"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "reset!"
-leaf fn 4 "vs.core/rt-drop-own"
-leaf fn 5 "count"
-leaf fn 6 "nth"
-leaf fn 7 "vs.analyzer/lu-mentions?"
-leaf fn 8 "vs.analyzer/eo-fate!"
-leaf fn 9 "vs.analyzer/eo-site"
-leaf fn 10 "vs.analyzer/eo-sites"
-leaf fn 11 "vs.analyzer/eo-root-make!"
-leaf fn 12 "conj"
-leaf fn 13 "vs.analyzer/eo-inline-fn"
-leaf fn 14 ""
-leaf fn 15 "vs.core/rt-vec-lit"
+leaf fn 3 "vs.core/num-bnot"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "reset!"
+leaf fn 6 "vs.core/rt-drop-own"
+leaf fn 7 "vs.core/rt-count-raw"
+leaf fn 8 "vs.core/char-count"
+leaf fn 9 "nth"
+leaf fn 10 "vs.analyzer/lu-mentions?"
+leaf fn 11 "vs.analyzer/eo-fate!"
+leaf fn 12 "vs.analyzer/eo-site"
+leaf fn 13 "vs.analyzer/eo-sites"
+leaf fn 14 "vs.core/num-add"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.analyzer/eo-root-make!"
+leaf fn 17 "conj"
+leaf fn 18 "vs.analyzer/eo-inline-fn"
+leaf fn 19 ""
+leaf fn 20 "vs.core/rt-vec-lit"
+leaf meta 0 "vs.analyzer/eo-closure!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-closure!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01env"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-captures!
 inline vs.analyzer/eo-escape!
 inline vs.analyzer/eo-label!
 inline vs.analyzer/eo-of
 inline vs.analyzer/eo-site-root!
 type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any :ambiguous]] [:tuple [:tuple :long :long :string]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-closure!" ["x" "env"] [1 :let "_" [2 :any "no-axiom vs.core/rt-drop-own"] [3 :let "_'1" [4 :any "no-axiom vs.core/rt-drop-own"] [5 :let "t" [6 :call "vs.analyzer/eo-site-root!" [7 :const 1]] [8 :let "_'2" [9 :call "vs.analyzer/eo-escape!" [10 :call "vs.analyzer/eo-inline-fn" [11 :var "x"] [12 :const nil] [13 :const nil] [14 :var "env"]]] [15 :call "vs.analyzer/eo-of" [16 :var "t"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

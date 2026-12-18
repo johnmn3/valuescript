@@ -2,14 +2,28 @@ vs-record 1
 name vs.macros/f6-abs
 source src/vs/macros.vs
 span sha256:14b1f1b54a3e256333304206c1e7d56c692c2d8e1bcd3afb4e3dbe48f9afacb9 42
-module fn fn.wasm sha256:edfb1c6d135a695c4777972f7246622d6764024dec61c7dc15b8a47d8289846b 590 kind=1
+module fn fn.wasm sha256:4022b3be2654b574a406c9f0670a57327cce2d87d13c54b2e63c54753de6a8f1 770 kind=1
+module meta meta.wasm sha256:619891e7d567e7dc3d297aead72d72aed2ec9a9e388f993a31556045619287cc 646 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-double"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/num-sub"
+leaf fn 3 "vs.core/num-double"
+leaf meta 0 "vs.macros/f6-abs"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-abs"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Arith :sub :long t0 t2] [:Join t2 t0 t1]] [:fn [[t0] t1]]]
 typed 0 long>any fn$t0
 typed 1 double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/f6-abs" ["x"] [1 :if [2 :any "no-axiom <"] [3 :any "no-axiom -"] [4 :var "x"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,13 +2,27 @@ vs-record 1
 name vs.analyzer/ty-join-all
 source src/vs/analyzer.vs
 span sha256:b376dcc7ee13b2c5a3185f9941db758ef5cdb27be4ef3811a0a94594474cd643 169
-module fn fn.wasm sha256:a82bd46508b52565fc01d3726055217bc23b0c2102dd1adee7d8ea305e48d5e7 589 kind=1
+module fn fn.wasm sha256:1c273aabafc26fc47bd90d1b6833b3ac42e6d0d206ee5fb89f42776ba8d4b805 727 kind=1
+module meta meta.wasm sha256:ba2f2300d145b9bc28f02242e66f8d5af696fc2e974ebb0c0d7932b5c7681a70 661 kind=0
 leaf fn 0 "nth"
-leaf fn 1 "count"
-leaf fn 2 "vs.analyzer/ty-join-t"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.analyzer/ty-join-t"
+leaf meta 0 "vs.analyzer/ty-join-all"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-join-all"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ts"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:vec [:any [:no-instance :Seqable "[:tuple :none]"]]]] [:any [:no-instance :Seqable "[:tuple]"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-join-all" ["ts"] [1 :loop [["i" [2 :const 1]] ["acc" [3 :any "dom nth"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :call "vs.analyzer/ty-join-t" [9 :var "acc"] [10 :any "dom nth"]]] [11 :var "acc"]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

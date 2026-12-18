@@ -1,36 +1,51 @@
 vs-record 1
 name vs.analyzer/lu-rw-recur
 source src/vs/analyzer.vs
-span sha256:f51059753c4581e71c17a5a405a2b7a7d8eca387cac8300e3992bc0a044831b2 1017
-module fn fn.wasm sha256:cff35004a4f1fd9464c8b43f7a84cb2fdb74b431f74af33e5555917576dbf2cb 5457 kind=1
+span sha256:56848e6cdc1b070612fb45a9cae7bd21baa19f14e49d1d6cc63aa77c384f7f5d 1089
+module fn fn.wasm sha256:1eaf604368be7e2e1ff25ddf301f48abc8e5f3aabc5b80f11e7af6c0206a5a43 6243 kind=1
+module meta meta.wasm sha256:21a57ed7a83a2c4e9422392d04a7d0d2eddfbc3657252c24a71a27096b42b055 686 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.analyzer/lu-has-recur?"
-leaf fn 3 "greater-than"
+leaf fn 3 "vs.core/num-gt"
 leaf fn 4 "js-nth"
 leaf fn 5 "recur"
 leaf fn 6 "vs.analyzer/reader-accum-new"
 leaf fn 7 "vs.analyzer/reader-accum-push"
-leaf fn 8 "js-length"
-leaf fn 9 "greater-or-equal"
-leaf fn 10 "assoc"
-leaf fn 11 "conj"
-leaf fn 12 "dissoc"
-leaf fn 13 "disj"
-leaf fn 14 "pop"
-leaf fn 15 "rt-supersede"
-leaf fn 16 "vs.core"
-leaf fn 17 "vs.reader-host/sym"
-leaf fn 18 "vs.analyzer/make-list"
-leaf fn 19 "vs.analyzer/lu-rw-recur"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "js-length"
+leaf fn 11 "assoc"
+leaf fn 12 "conj"
+leaf fn 13 "dissoc"
+leaf fn 14 "disj"
+leaf fn 15 "pop"
+leaf fn 16 "rt-supersede"
+leaf fn 17 "vs.core"
+leaf fn 18 "vs.reader-host/sym"
+leaf fn 19 "vs.analyzer/make-list"
+leaf fn 20 "vs.analyzer/lu-rw-recur"
+leaf meta 0 "vs.analyzer/lu-rw-recur"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lu-rw-recur"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01ps"
+leaf meta 11 "\x01xs"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/lu-hn
 inline vs.analyzer/lu-sup-op?
 inline vs.analyzer/lu-sym
 type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 t1] [:any [:no-summary "form-nth"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/lu-rw-recur" ["f" "ps" "xs"] [1 :if [2 :any "no-axiom not"] [3 :var "f"] [4 :if [5 :any "no-axiom ="] [6 :var "f"] [7 :if [8 :any "no-axiom not"] [9 :var "f"] [10 :let "hn" [11 :call "vs.analyzer/lu-hn" [12 :var "f"]] [13 :let "n" [14 :any "no-axiom form-count"] [15 :if [16 :any "no-axiom ="] [17 :loop [["j" [18 :const 1]] ["a" [19 :call "vs.analyzer/accumulator-1" [20 :any "no-axiom form-nth"]]]] [21 :if [22 :any "no-axiom <"] [23 :let "arg" [24 :any "no-axiom form-nth"] [25 :let "w" [26 :loop [["k" [27 :const 0]]] [28 :if [29 :any "no-axiom <"] [30 :if [31 :any "no-axiom ="] [32 :var "k"] [33 :recur [34 :any "no-axiom +"]]] [35 :const -1]]] [36 :recur [37 :any "no-axiom +"] [38 :call "vs.analyzer/reader-accum-push" [39 :var "a"] [40 :if [41 :let "and__0" [42 :any "no-axiom >="] [43 :if [44 :var "and__0"] [45 :let "and__1" [46 :any "no-axiom form-list?"] [47 :if [48 :var "and__1"] [49 :let "and__2" [50 :any "no-axiom >"] [51 :if [52 :var "and__2"] [53 :let "and__3" [54 :call "vs.analyzer/lu-hn" [55 :var "arg"]] [56 :if [57 :var "and__3"] [58 :call "vs.analyzer/lu-sup-op?" [59 :call "vs.analyzer/lu-hn" [60 :var "arg"]]] [61 :var "and__3"]]] [62 :var "and__2"]]] [63 :var "and__1"]]] [64 :var "and__0"]]] [65 :call "vs.analyzer/make-list" [66 :call "vs.analyzer/accumulator-3" [67 :call "vs.reader-host/sym" [68 :const :other] [69 :const :other]] [70 :call "vs.analyzer/lu-sym" [71 :any "no-axiom js-nth"]] [72 :var "arg"]]] [73 :var "arg"]]]]]] [74 :call "vs.analyzer/make-list" [75 :var "a"]]]] [76 :loop [["j'1" [77 :const 0]] ["a'1" [78 :call "vs.analyzer/reader-accum-new"]]] [79 :if [80 :any "no-axiom <"] [81 :recur [82 :any "no-axiom +"] [83 :call "vs.analyzer/reader-accum-push" [84 :var "a'1"] [85 :call "vs.analyzer/lu-rw-recur" [86 :any "no-axiom form-nth"] [87 :var "ps"] [88 :var "xs"]]]] [89 :call "vs.analyzer/make-list" [90 :var "a'1"]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

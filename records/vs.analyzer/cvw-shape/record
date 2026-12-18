@@ -2,30 +2,47 @@ vs-record 1
 name vs.analyzer/cvw-shape
 source src/vs/analyzer.vs
 span sha256:ee6ede372209f44a2b2d5ecfea0cca6a4b75da8537613126ecd963036b87d39d 708
-module fn fn.wasm sha256:65153a6f077de314f7de6b6bf0439bed217618ad6324b10896e42d34a1f88e1f 3852 kind=1
+module fn fn.wasm sha256:85ba621e7e4c2758835ce9c95ef25ff0f0e2e20ac84aed416ec77edafa59b384 5761 kind=1
+module meta meta.wasm sha256:52d688b02dc59ec655de74aeb0f140ff90049ce686d1801206702930d24b0edf 669 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "form-count"
-leaf fn 2 "_meta"
-leaf fn 3 ""
-leaf fn 4 "vs.core/rt-vec-lit"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.analyzer/reader-accum-new"
-leaf fn 7 "js-nth"
-leaf fn 8 "vs.reader/keyword-ns"
-leaf fn 9 "vs.analyzer/vs-kw-text"
-leaf fn 10 "vs.analyzer/reader-accum-push"
-leaf fn 11 "vs.analyzer/make-vector"
-leaf fn 12 "vs.analyzer/rv-ctor"
-leaf fn 13 "identity"
-leaf fn 14 " "
-leaf fn 15 "vs.analyzer/vs-form-to-string"
-leaf fn 16 "str"
+leaf fn 2 "vs.core/num-gt"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "_meta"
+leaf fn 5 ""
+leaf fn 6 "vs.core/rt-vec-lit"
+leaf fn 7 "vs.core/num-bnot"
+leaf fn 8 "vs.analyzer/reader-accum-new"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "js-nth"
+leaf fn 11 "vs.reader/keyword-ns"
+leaf fn 12 "vs.analyzer/vs-kw-text"
+leaf fn 13 "vs.analyzer/reader-accum-push"
+leaf fn 14 "vs.analyzer/make-vector"
+leaf fn 15 "vs.core/num-equals"
+leaf fn 16 "vs.analyzer/rv-ctor"
+leaf fn 17 "identity"
+leaf fn 18 " "
+leaf fn 19 "vs.analyzer/vs-form-to-string"
+leaf fn 20 "str"
+leaf meta 0 "vs.analyzer/cvw-shape"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cvw-shape"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/cvw-ctor-key
 inline vs.analyzer/cvw-distinct?
 inline vs.analyzer/cvw-map-names
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cvw-shape" ["f" "ns"] [1 :if [2 :any "no-axiom form-vector?"] [3 :let "w" [4 :any "no-axiom form-count"] [5 :if [6 :if [7 :any "no-axiom >"] [8 :if [9 :any "no-axiom <"] [10 :any "no-axiom nil?"] [11 :const :false]] [12 :const :false]] [13 :op "vector" ["any" "any" "any" "any" "any"] [14 :const 0] [15 :const nil] [16 :const 0] [17 :var "w"] [18 :const :other]] [19 :const nil]]] [20 :if [21 :any "no-axiom form-map?"] [22 :let "n" [23 :any "no-axiom form-count"] [24 :if [25 :if [26 :any "no-axiom >"] [27 :if [28 :any "no-axiom <"] [29 :if [30 :any "no-axiom ="] [31 :any "no-axiom nil?"] [32 :const :false]] [33 :const :false]] [34 :const :false]] [35 :let "names" [36 :call "vs.analyzer/cvw-map-names" [37 :var "f"]] [38 :if [39 :any "no-axiom nil?"] [40 :const nil] [41 :if [42 :call "vs.analyzer/cvw-distinct?" [43 :var "names"]] [44 :any "vector-items"] [45 :const nil]]]] [46 :const nil]]] [47 :if [48 :any "no-axiom form-list?"] [49 :let "c" [50 :call "vs.analyzer/rv-ctor" [51 :var "f"] [52 :var "ns"]] [53 :if [54 :any "no-axiom nil?"] [55 :const nil] [56 :let "w'1" [57 :any "no-axiom form-count"] [58 :if [59 :any "no-axiom <"] [60 :any "vector-items"] [61 :const nil]]]]] [62 :const nil]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

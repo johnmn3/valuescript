@@ -2,20 +2,33 @@ vs-record 1
 name vs.analyzer-scope/sc-loop-child
 source src/vs/analyzer_scope.vs
 span sha256:fb6c2358243cf4fc139a900940717fdda807df0b846dfe402e930e573106c923 81
-module fn fn.wasm sha256:ae924eda589dda319a7aaad8a27048d5bf435199d12b772e81d695acf77a2399 1512 kind=1
+module fn fn.wasm sha256:469942a4e847a1dc28401bc058f9c5f4a7239d991f153587dcbd3f26a3e4b7a9 1660 kind=1
+module meta meta.wasm sha256:1dc41716cea31e945e44a2295dc94d06f95976b647f1a760678f4b6491169e87 676 kind=0
 leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
-leaf fn 1 "sc: not a Scope (no SFRAME)"
-leaf fn 2 "ex-info"
-leaf fn 3 "throw-error"
-leaf fn 4 "vs.analyzer-scope/-SFRAME-TK"
-leaf fn 5 "lookup-value"
-leaf fn 6 "vs.analyzer-scope/frame-create"
-leaf fn 7 "vs.core/rt-drop-own"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "sc: not a Scope (no SFRAME)"
+leaf fn 3 "ex-info"
+leaf fn 4 "throw-error"
+leaf fn 5 "vs.analyzer-scope/-SFRAME-TK"
+leaf fn 6 "lookup-value"
+leaf fn 7 "vs.analyzer-scope/frame-create"
+leaf fn 8 "vs.core/rt-drop-own"
+leaf meta 0 "vs.analyzer-scope/sc-loop-child"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sc-loop-child"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer-scope/sc-child
 inline vs.analyzer-scope/sc-set-loop!
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer-scope/frame-create"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/sc-loop-child" ["s"] [1 :let "c" [2 :call "vs.analyzer-scope/sc-child" [3 :var "s"]] [4 :let "_" [5 :any "no-axiom vs.core/rt-drop-own"] [6 :var "c"]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

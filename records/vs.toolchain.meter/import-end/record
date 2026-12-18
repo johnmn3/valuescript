@@ -2,31 +2,50 @@ vs-record 1
 name vs.toolchain.meter/import-end
 source src/vs/toolchain/meter.vs
 span sha256:c0154c7f2091c663df625b149288938c58d54d791226ca1b16c10630a9a5c624 455
-module fn fn.wasm sha256:b3cd37dbd4464e6892fe0d94ffafa34b98d301140544555b56508efa656abccd 2687 kind=1
+module fn fn.wasm sha256:a6b0f854cdc5b26dc461ee114dfe68a99bfd501a66e0483804899cdd4c291ea1 6724 kind=1
+module meta meta.wasm sha256:134014bce3ce53bda8b0b14542358cd1ba673a50ab31ac39f450fc72a0f929ce 744 kind=0
 leaf fn 0 "vs.toolchain.meter/leb-end"
-leaf fn 1 "nth"
-leaf fn 2 "values-equal"
-leaf fn 3 "odd?"
-leaf fn 4 "identity"
-leaf fn 5 "vs.core/rt-vec-lit"
-leaf fn 6 "\x02:at"
-leaf fn 7 "vs.core/rt-kvmap-own"
-leaf fn 8 "vs.toolchain.meter: "
-leaf fn 9 "an import the injector does not read"
-leaf fn 10 "str"
-leaf fn 11 "\x02:vs.meter/refused"
-leaf fn 12 "\x02:why"
-leaf fn 13 "assoc"
-leaf fn 14 "ex-info"
-leaf fn 15 "throw-error"
-leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "nth"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.core/num-mul"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "vs.core/num-sub"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "vs.core/num-odd?"
+leaf fn 9 "identity"
+leaf fn 10 "vs.core/rt-vec-lit"
+leaf fn 11 "\x02:at"
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "vs.toolchain.meter: "
+leaf fn 14 "an import the injector does not read"
+leaf fn 15 "str"
+leaf fn 16 "\x02:vs.meter/refused"
+leaf fn 17 "\x02:why"
+leaf fn 18 "assoc"
+leaf fn 19 "ex-info"
+leaf fn 20 "throw-error"
+leaf meta 0 "vs.toolchain.meter/import-end"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.toolchain.meter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01import-end"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bs"
+leaf meta 10 "\x01p"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.toolchain.meter/limits-end
 inline vs.toolchain.meter/name-end
 inline vs.toolchain.meter/refuse
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :add :long t1 :long] [:Arith :add :long t2 :long] [:Arith :add t3 t4 t1] [:Arith :add t3 t6 t7] [:Arith :add t5 t4 t2] [:Arith :add t5 t6 t8] [:Arith :mul t10 :long t6] [:Arith :mul t9 :long t4] [:Arith :sub t9 :long t10] [:Join :long t7 t3] [:Join :long t8 t5] [:Seqable t0 t9]] [:fn [[t0 :long] [:tuple :long :long]]]]
 typed 0 any,long>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.toolchain.meter/import-end" ["bs" "p"] [1 :let "q" [2 :call "vs.toolchain.meter/name-end" [3 :var "bs"] [4 :call "vs.toolchain.meter/name-end" [5 :var "bs"] [6 :var "p"]]] [7 :let "kd" [8 :any "dom nth"] [9 :let "r" [10 :any "no-axiom +"] [11 :if [12 :any "no-axiom ="] [13 :any "vector-items"] [14 :if [15 :any "no-axiom ="] [16 :any "vector-items"] [17 :if [18 :any "no-axiom ="] [19 :any "vector-items"] [20 :if [21 :any "no-axiom ="] [22 :any "vector-items"] [23 :if [24 :any "no-axiom ="] [25 :any "vector-items"] [26 :call "vs.toolchain.meter/refuse" [27 :const :other] [28 :op "map" ["any" "any"] [29 :const :kw] [30 :var "q"]]]]]]]]]]]]
-cost none :callee 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

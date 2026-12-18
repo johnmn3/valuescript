@@ -1,44 +1,58 @@
 vs-record 1
 name vs.core/prog-h-cs-text
 source src/vs/core.vs
-span sha256:8ede2bd4467fd7b456070937cee7ec449e832f757fc95b23ff08a0f772d85575 1462
-module fn fn.wasm sha256:d519a3ec4807c1ea4361b4b7344b31a5b0e09f5e528497aa1cc179139658ce24 2634 kind=1
+span sha256:40a801c107b4802914cf7e5ebe83a70bb0671997ebc765cbbb0596b5639d7780 1590
+module fn fn.wasm sha256:35ee40ef67109a2a2ba9c65409fd67beefc0d9670b830484b9d048120fd942a3 5090 kind=1
+module meta meta.wasm sha256:1781b9a3acdff2b46dc4c51c5be491ad90bbac46a1146dce49611db007e27f1c 670 kind=0
 leaf fn 0 "vs.core/rt-nil?"
-leaf fn 1 "values-equal"
-leaf fn 2 "Cannot invoke \"Object.toString()\" because \"s\" is null"
-leaf fn 3 "Cannot invoke \"java.lang.CharSequence.length()\" because \"s\" is null"
-leaf fn 4 "vs.core/rt-map0"
-leaf fn 5 "\x02:vs-type"
-leaf fn 6 "java.lang.NullPointerException"
-leaf fn 7 "vs.core/rt-passoc"
-leaf fn 8 "\x02:message"
-leaf fn 9 "throw-error"
-leaf fn 10 "vs.core/rt-char?"
-leaf fn 11 "vs.core/rt-raw?"
-leaf fn 12 "vs.core/rt-str?"
-leaf fn 13 "vs.core/rt-sym?"
-leaf fn 14 "vs.core/rt-kw?"
-leaf fn 15 "vs.core/rt-str1"
-leaf fn 16 "java.lang.Character"
-leaf fn 17 "vs.core/prog-h-class-name"
-leaf fn 18 "java.lang.CharSequence"
-leaf fn 19 "java.lang.String"
-leaf fn 20 "class "
-leaf fn 21 "vs.core/rt-scat"
-leaf fn 22 " cannot be cast to class "
-leaf fn 23 "vs.core/rt-ssub"
-leaf fn 24 "java."
+leaf fn 1 "Cannot invoke \"Object.toString()\" because \"s\" is null"
+leaf fn 2 "Cannot invoke \"java.lang.CharSequence.length()\" because \"s\" is null"
+leaf fn 3 "vs.core/rt-map0"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "java.lang.NullPointerException"
+leaf fn 6 "vs.core/rt-passoc"
+leaf fn 7 "\x02:message"
+leaf fn 8 "throw-error"
+leaf fn 9 "vs.core/rt-char?"
+leaf fn 10 "vs.core/rt-raw?"
+leaf fn 11 "vs.core/rt-str?"
+leaf fn 12 "vs.core/rt-sym?"
+leaf fn 13 "vs.core/rt-kw?"
+leaf fn 14 "vs.core/rt-str1"
+leaf fn 15 "java.lang.Character"
+leaf fn 16 "vs.core/prog-h-class-name"
+leaf fn 17 "java.lang.CharSequence"
+leaf fn 18 "java.lang.String"
+leaf fn 19 "class "
+leaf fn 20 "vs.core/rt-scat"
+leaf fn 21 " cannot be cast to class "
+leaf fn 22 "vs.core/rt-ssub"
+leaf fn 23 "java."
+leaf fn 24 "vs.core/num-equals"
 leaf fn 25 " ("
 leaf fn 26 " and "
 leaf fn 27 " are in module java.base of loader 'bootstrap')"
 leaf fn 28 " is in unnamed module of loader 'app'; "
 leaf fn 29 " is in module java.base of loader 'bootstrap')"
 leaf fn 30 "java.lang.ClassCastException"
+leaf fn 31 "vs.core/rt-lng-bits"
+leaf meta 0 "vs.core/prog-h-cs-text"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-cs-text"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01k"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--string?--1
 inline vs.core/prog-h-throwable
 type 1 [:all [t0] [] [:fn [[[:any :call-any] t0] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-cs-text" ["s" "k"] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :any "op throw"] [4 :let "c?" [5 :any "no-axiom vs.core/rt-char?"] [6 :if [7 :if [8 :var "c?"] [9 :const :false] [10 :any "no-axiom vs.core/prog--string?--1"]] [11 :var "s"] [12 :if [13 :if [14 :any "no-axiom ="] [15 :const :true] [16 :if [17 :var "c?"] [18 :any "no-axiom ="] [19 :const :false]]] [20 :any "no-axiom vs.core/rt-str1"] [21 :let "cn" [22 :if [23 :var "c?"] [24 :const :other] [25 :any "no-axiom vs.core/prog-h-class-name"]] [26 :let "tn" [27 :if [28 :any "no-axiom ="] [29 :const :other] [30 :const :other]] [31 :any "op throw"]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

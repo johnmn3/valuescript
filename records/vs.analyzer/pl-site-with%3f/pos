@@ -1,0 +1,18 @@
+== fn
+vs-pos 1 relative
+b0+35 2 2 7 2 24 vs.analyzer/pl-arg-of?
+b0+1063 2 2 3 8 11
+b0+1065 2 3 13 3 27
+b0+1075 2 3 5 7 9
+b0+1077 2 4 14 4 39 vs.analyzer/pl-subst-arg
+b0+1984 2 3 5 7 9
+b0+1986 2 5 31 5 65 vs.analyzer/f1-any-thread-form?
+b0+2510 2 5 27 5 96
+b0+2512 2 5 66 5 92
+b0+2518 2 5 27 5 96
+b0+2522 2 5 13 5 107 vs.analyzer/pl-top-site?
+b0+3556 2 3 5 7 9
+b0+3558 2 6 7 6 24
+b0+3570 2 3 5 7 9
+b0+3573 2 2 3 8 11
+b0+3579 0 0 0 0 0

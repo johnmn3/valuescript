@@ -1,18 +1,31 @@
 vs-record 1
 name vs.core/prog-h-qname-cname
 source src/vs/core.vs
-span sha256:5e9f24b0b09878d53d2756086d8bf0782c0dc268f29253677bec76d96266f5eb 184
-module fn fn.wasm sha256:7a6a7736d595ff935455f56f3730983b186b9bcae1f518324d813cafdab52cc9 669 kind=1
+span sha256:543d6972baa05e2e89e4d5f14f2759407c1738332126d643707e8f428e7ce41c 240
+module fn fn.wasm sha256:a41a3afb8718a17b90f163f7cd407e05a0fac9995d0d455ba392da84371b4d0c 635 kind=1
+module meta meta.wasm sha256:0b6fd8a0c16f566eb2e5bd380f035be563ddddeea6917a4d100d5be8aa771fb4 670 kind=0
 leaf fn 0 "/"
 leaf fn 1 "vs.core/rt-str-find"
 leaf fn 2 "vs.core/rt-nil?"
 leaf fn 3 "vs.core/rt-ssub"
 leaf fn 4 "."
 leaf fn 5 "vs.core/rt-scat"
-leaf fn 6 "vs.core/rt-strlen"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "vs.core/rt-strlen"
+leaf meta 0 "vs.core/prog-h-qname-cname"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-qname-cname"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01qname"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-scat"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-qname-cname" ["qname"] [1 :let "i" [2 :any "no-axiom vs.core/rt-str-find"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :var "qname"] [6 :any "no-axiom vs.core/rt-scat"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

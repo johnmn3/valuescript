@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/ty-generalize
 source src/vs/analyzer.vs
 span sha256:7c90865676fd400a21e93afbac8455e719ab55a01a7e76ab3796928386dc334b 1846
-module fn fn.wasm sha256:c53d287b0eaea0a299d2b5c5960ca30ac27d63fb296edac6af2d27832083d898 4102 kind=1
+module fn fn.wasm sha256:28f1432f5e94eed6bccd6844dfbf0a3669cfadec1dc3adf3ee15e5bad21e3736 6989 kind=1
+module meta meta.wasm sha256:ec53a75452ae4398daf579b7808e0765512868d44e70d19655dc6ff4390f3d9e 684 kind=0
 leaf fn 0 "vs.analyzer/ty-settle!"
 leaf fn 1 "vs.analyzer/ty-gz-at"
 leaf fn 2 "lookup-value"
@@ -17,34 +18,50 @@ leaf fn 10 "vs.analyzer/ty-pend"
 leaf fn 11 "vs.analyzer/ty-gz-dedupe"
 leaf fn 12 "vs.analyzer/ty-vars-walk"
 leaf fn 13 "vs.analyzer/ty-live-mode"
-leaf fn 14 "values-equal"
-leaf fn 15 "vs.analyzer/ty-exact-mode"
-leaf fn 16 "VS_TYPES_EXACT"
-leaf fn 17 "System/getenv"
-leaf fn 18 "1"
-leaf fn 19 "VS_TYPES_LIVE"
-leaf fn 20 "vs.analyzer/ty-gz-live"
-leaf fn 21 "nth"
-leaf fn 22 "count"
-leaf fn 23 "vs.analyzer/ty-stat"
-leaf fn 24 "assoc"
-leaf fn 25 "vs.analyzer/ty-gz-twins"
-leaf fn 26 "vs.analyzer/ty-unify!"
-leaf fn 27 "vs.core/rt-drop-own"
-leaf fn 28 "vs.analyzer/ty-generalize"
-leaf fn 29 "vs.analyzer/ty-gz-occ"
-leaf fn 30 "vs.analyzer/ty-gz-levels"
-leaf fn 31 "vs.analyzer/ty-gz-kept"
-leaf fn 32 "vs.analyzer/ty-gz-amb"
-leaf fn 33 "vs.analyzer/ty-gz-amb-bind!"
-leaf fn 34 "vs.analyzer/ty-gz-scheme"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/num-equals"
+leaf fn 16 "vs.analyzer/ty-exact-mode"
+leaf fn 17 "VS_TYPES_EXACT"
+leaf fn 18 "System/getenv"
+leaf fn 19 "1"
+leaf fn 20 "VS_TYPES_LIVE"
+leaf fn 21 "vs.analyzer/ty-gz-live"
+leaf fn 22 "nth"
+leaf fn 23 "vs.core/rt-count-raw"
+leaf fn 24 "vs.core/char-count"
+leaf fn 25 "vs.analyzer/ty-stat"
+leaf fn 26 "vs.core/num-lt"
+leaf fn 27 "vs.core/num-add"
+leaf fn 28 "assoc"
+leaf fn 29 "vs.analyzer/ty-gz-twins"
+leaf fn 30 "vs.analyzer/ty-unify!"
+leaf fn 31 "vs.core/rt-drop-own"
+leaf fn 32 "vs.analyzer/ty-generalize"
+leaf fn 33 "vs.analyzer/ty-gz-occ"
+leaf fn 34 "vs.analyzer/ty-gz-levels"
+leaf fn 35 "vs.analyzer/ty-gz-kept"
+leaf fn 36 "vs.analyzer/ty-gz-amb"
+leaf fn 37 "vs.analyzer/ty-gz-amb-bind!"
+leaf fn 38 "vs.analyzer/ty-gz-scheme"
+leaf meta 0 "vs.analyzer/ty-generalize"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-generalize"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01body0"
+leaf meta 10 "\x01final"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-gz-twins!
 inline vs.analyzer/ty-live?
 inline vs.analyzer/ty-stat-gz!
 inline vs.analyzer/ty-zonk-in
 type 1 [:all [t0] [] [:fn [[[:any [:no-instance :Seqable "[:tuple]"]] [:or :nil t0]] [:any [:no-instance :Seqable "[:tuple]"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-generalize" ["body0" "final"] [1 :let "_" [2 :call "vs.analyzer/ty-settle!"] [3 :let "at" [4 :any "dom deref"] [5 :if [6 :any "no-axiom some?"] [7 :let "_'1" [8 :any "dom reset!"] [9 :call "vs.analyzer/ty-generalize-at" [10 :var "at"] [11 :call "vs.analyzer/ty-zonk-in" [12 :any "dom deref"] [13 :var "body0"]] [14 :var "final"]]] [15 :let "sub" [16 :any "dom deref"] [17 :let "body" [18 :call "vs.analyzer/ty-zonk-in" [19 :var "sub"] [20 :var "body0"]] [21 :let "pre" [22 :any "dom deref"] [23 :let "dd0" [24 :if [25 :any "no-axiom nil?"] [26 :call "vs.analyzer/ty-gz-dedupe" [27 :var "sub"] [28 :call "vs.analyzer/ty-pend"]] [29 :let "_'2" [30 :any "dom reset!"] [31 :var "pre"]]] [32 :let "bvars" [33 :call "vs.analyzer/ty-vars-walk" [34 :var "body"] [35 :op "vector" []]] [36 :let "dd" [37 :if [38 :call "vs.analyzer/ty-live?"] [39 :call "vs.analyzer/ty-gz-live" [40 :var "dd0"] [41 :var "bvars"]] [42 :var "dd0"]] [43 :let "_'3" [44 :call "vs.analyzer/ty-stat-gz!" [45 :any "no-axiom count"] [46 :any "no-axiom count"]] [47 :let "tw" [48 :if [49 :call "vs.analyzer/ty-live?"] [50 :call "vs.analyzer/ty-gz-twins" [51 :var "dd"] [52 :var "bvars"]] [53 :op "vector" []]] [54 :if [55 :any "no-axiom <"] [56 :let "_'4" [57 :any "no-axiom vs.core/rt-drop-own"] [58 :call "vs.analyzer/ty-generalize" [59 :var "body"] [60 :var "final"]]] [61 :let "ps0" [62 :any "dom nth"] [63 :let "vss" [64 :any "dom nth"] [65 :let "occ" [66 :call "vs.analyzer/ty-gz-occ" [67 :var "vss"]] [68 :let "lv" [69 :call "vs.analyzer/ty-gz-levels" [70 :var "bvars"] [71 :var "vss"] [72 :var "occ"]] [73 :let "vl" [74 :any "dom nth"] [75 :let "kept" [76 :call "vs.analyzer/ty-gz-kept" [77 :any "no-axiom count"] [78 :any "dom nth"]] [79 :let "amb" [80 :if [81 :var "final"] [82 :call "vs.analyzer/ty-gz-amb" [83 :var "ps0"] [84 :var "kept"] [85 :var "vl"] [86 :var "occ"]] [87 :op "vector" []]] [88 :let "lu__retf1389464339_0" [89 :if [90 :any "no-axiom <"] [91 :let "_'5" [92 :call "vs.analyzer/ty-gz-amb-bind!" [93 :var "ps0"] [94 :var "kept"] [95 :var "amb"]] [96 :call "vs.analyzer/ty-generalize" [97 :var "body"] [98 :var "final"]]] [99 :call "vs.analyzer/ty-gz-scheme" [100 :var "ps0"] [101 :var "vss"] [102 :var "kept"] [103 :var "vl"] [104 :var "bvars"] [105 :var "body"]]] [106 :let "_'6" [107 :any "no-axiom vs.core/rt-drop-own"] [108 :var "lu__retf1389464339_0"]]]]]]]]]]]]]]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

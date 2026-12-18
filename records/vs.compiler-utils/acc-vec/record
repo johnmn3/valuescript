@@ -3,10 +3,25 @@ name vs.compiler-utils/acc-vec
 source src/vs/compiler_utils.vs
 span sha256:7be237cf84ffdd6ef969d244a53ae4a265ae99d89c2f6af66031f903d1afaf29 95
 module fn fn.wasm sha256:9deb1e5c55405fdbf7e2414c266b037e0a6b504f796be473abcdeaf79f269b95 357 kind=1
+module meta meta.wasm sha256:bf56024c4f8ef6dcebb7b7a717b1eeb3a84986874ad0e3ccdd1bdb00844bf990 756 kind=0
 leaf fn 0 "vs.form-runtime/makeVector"
+leaf meta 0 "vs.compiler-utils/acc-vec"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.compiler-utils"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01acc-vec"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the accumulator's elements as a vector form"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.compiler-utils/acc-vec" ["a"] [1 :call "vs.form-runtime/makeVector" [2 :var "a"]]]
-cost none :callee 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

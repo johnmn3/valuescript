@@ -3,14 +3,27 @@ name vs.jit-wasm/w5-door-begin!
 source src/vs/jit_wasm.vs
 span sha256:ea85af57f5e8303e77c334e9f7097e832900c2b6efd98c80b6676ddd9006d46e 100
 module fn fn.wasm sha256:8d3ea30416181a5038385425668b877392d03f1e4877d82e547ddc95543a02b5 468 kind=1
+module meta meta.wasm sha256:3c5f8b6eaa5890a354f85c0254875ac09aa598d36ee16fc8876ac40ccb8df1b7 679 kind=0
 leaf fn 0 "vs.jit-wasm/w5-door-typed"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.core/rt-vec-lit"
 leaf fn 4 "reset!"
+leaf meta 0 "vs.jit-wasm/w5-door-begin!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-door-begin!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01vt"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-door-begin!" ["x" "vt"] [1 :let "old" [2 :any "dom deref"] [3 :let "_" [4 :any "dom reset!"] [5 :var "old"]]]]
-cost none :any 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

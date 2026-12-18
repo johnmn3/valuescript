@@ -2,26 +2,40 @@ vs-record 1
 name vs.macros/m-gensym
 source src/vs/macros.vs
 span sha256:6d5a21aaadd0a59c887f8c70f7bcd5a8eefcd19e811e1130442f402a5b163cae 317
-module fn fn.wasm sha256:65882457b45eef27889ed2ba983461f93da102605605575bae33fc8a9a32d572 710 kind=1
-module clo-540c89f4068e52ed clo-540c89f4068e52ed.wasm sha256:610c659cea17aaa20c47cce2f7d369e2ac125a740fa440f3fe96e225c2497886 675 kind=1 cid=clo-540c89f4068e52ed capc=0 argc=1
+module fn fn.wasm sha256:fe133a4b8754216a9e36430f5dcd792b38a7fa058694c22610667ca14e72c1f4 807 kind=1
+module clo-698de7f2b635ba4b clo-698de7f2b635ba4b.wasm sha256:a0bcd6ab0659cba9e65132c5c39e009b5b467c9b6f2696504df2e88a1e8f9618 639 kind=1 cid=clo-698de7f2b635ba4b capc=0 argc=1
+module meta meta.wasm sha256:c9067ce072f7188b7a2ea5043147989a135021aca844b8b848687a05b02808cb 655 kind=0
 leaf fn 0 "vs.core/runtime-atom"
-leaf fn 1 "clo-540c89f4068e52ed"
+leaf fn 1 "clo-698de7f2b635ba4b"
 leaf fn 2 "swap!"
 leaf fn 3 "\x02:vs.macros/gensym-counter"
 leaf fn 4 "get"
-leaf fn 5 "str"
-leaf fn 6 "vs.reader-host/sym"
-leaf fn 7 "vs.core/rt-lng-bits"
-leaf clo-540c89f4068e52ed 0 "\x02:vs.macros/gensym-counter"
-leaf clo-540c89f4068e52ed 1 "get"
-leaf clo-540c89f4068e52ed 2 "vs.core/rt-map0"
-leaf clo-540c89f4068e52ed 3 "vs.core/rt-map-assoc"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "str"
+leaf fn 7 "vs.reader-host/sym"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf clo-698de7f2b635ba4b 0 "\x02:vs.macros/gensym-counter"
+leaf clo-698de7f2b635ba4b 1 "get"
+leaf clo-698de7f2b635ba4b 2 "vs.core/num-add"
+leaf clo-698de7f2b635ba4b 3 "vs.core/rt-map0"
+leaf clo-698de7f2b635ba4b 4 "vs.core/rt-map-assoc"
+leaf meta 0 "vs.macros/m-gensym"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01m-gensym"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01prefix"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-macro-state-assoc
 inline vs.macros/-sym
 type 1 [:fn [[:long] [:any [:no-summary "vs.reader-host/sym"]]]]
 typed 0 long>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/m-gensym" ["prefix"] [1 :let "new-st" [2 :any "no-axiom swap!"] [3 :call "vs.macros/-sym" [4 :any "str of other than a text and a raw number"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

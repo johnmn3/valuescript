@@ -1,16 +1,26 @@
 vs-record 1
 name vs.core/prog--vs-core--num-min--3
 source src/vs/core.vs
-span sha256:9cfe2379fda2a32b2673d01b812d9de40fd7a7e7c3ac5015e7a8ca268e5f5132 68
-module fn fn.wasm sha256:0b5a0f10d90b1794b39b7d7dda93e73308329261c7412712838be7cbb62f9976 594 kind=1
+span sha256:3804bc07e7ac9f8da1525a27295448d31b5414ae608401da1746e816453aabc6 84
+module fn fn.wasm sha256:a4838815627b3ef8867ea816936ec33e735aa08ae016213eadf4e26d67de56f0 370 kind=1
+module meta meta.wasm sha256:de4f8a4a1dad55342d1f62d58e4e2f47be684151989c695532315cf6cc2cb5f8 704 kind=0
 leaf fn 0 "vs.core/num-min"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-double"
+leaf meta 0 "vs.core/prog--vs-core--num-min--3"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--vs-core--num-min--3"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "\x01c"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :min t0 t1 t4] [:Arith :min t4 t2 t3]] [:fn [[t0 t1 t2] t3]]]
-typed 0 long,long,long>long fn$t0
-typed 1 double,double,double>double fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--vs-core--num-min--3" ["a" "b" "c"] [1 :any "no-axiom vs.core/num-min"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

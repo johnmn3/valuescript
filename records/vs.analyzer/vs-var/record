@@ -1,33 +1,49 @@
 vs-record 1
 name vs.analyzer/vs-var
 source src/vs/analyzer.vs
-span sha256:2433df9be0d6870aad27b2158503c2153a9fd24eda96d3b5237a323367148722 1651
-module fn fn.wasm sha256:41eefb45603f98ddb85b98bf3d018b2796ffe3d21ff0d72b99973e905fe3c5a6 2390 kind=1
+span sha256:e1f015d0740127e99ee45fad361a34c789c92dc0b30a7437eced42c52597190e 1711
+module fn fn.wasm sha256:068c428c7de37b9437a3047e10177dc1b1183229423466014aabcd266b445f6f 2488 kind=1
+module meta meta.wasm sha256:a586db60b3b919e807b72895cfee1cda32ac2678915aecfba687dbc8369cf4bd 697 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "clojure.core"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 4 "vs.analyzer/core-dyn-kind"
-leaf fn 5 "rt-var-of-root"
-leaf fn 6 "vs.core"
-leaf fn 7 "vs.reader-host/sym"
-leaf fn 8 "vs.analyzer/core-dyn-root-form"
-leaf fn 9 "vs.analyzer/accumulator-3"
-leaf fn 10 "vs.analyzer/make-list"
-leaf fn 11 "*print-namespace-maps*"
-leaf fn 12 "do"
-leaf fn 13 "vs.analyzer/reader-symbol"
-leaf fn 14 "prog-h-lift-install!"
-leaf fn 15 "vs.analyzer/accumulator-1"
-leaf fn 16 "vs.analyzer/vs-analyze"
-leaf fn 17 "vs.analyzer/core-protocol-sym?"
-leaf fn 18 "rt-var-of"
-leaf fn 19 "vs.analyzer/accumulator-2"
-leaf fn 20 "vs.analyzer/vs-var-of"
+leaf fn 5 "vs.core/num-gt"
+leaf fn 6 "rt-var-of-root"
+leaf fn 7 "vs.core"
+leaf fn 8 "vs.reader-host/sym"
+leaf fn 9 "vs.analyzer/core-dyn-root-form"
+leaf fn 10 "vs.analyzer/accumulator-3"
+leaf fn 11 "vs.analyzer/make-list"
+leaf fn 12 "*print-namespace-maps*"
+leaf fn 13 "do"
+leaf fn 14 "vs.analyzer/reader-symbol"
+leaf fn 15 "prog-h-lift-install!"
+leaf fn 16 "vs.analyzer/accumulator-1"
+leaf fn 17 "vs.analyzer/vs-analyze"
+leaf fn 18 "vs.analyzer/core-protocol-sym?"
+leaf fn 19 "rt-var-of"
+leaf fn 20 "vs.analyzer/accumulator-2"
+leaf fn 21 "vs.analyzer/vs-var-of"
+leaf meta 0 "vs.analyzer/vs-var"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-var"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01opts"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/core-dyn-applies?
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil :string] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-var" ["form" "scope" "ns" "opts"] [1 :let "var-sym" [2 :any "no-axiom form-nth"] [3 :let "k" [4 :if [5 :any "no-axiom reader-symbol?"] [6 :if [7 :let "and__0" [8 :let "or__0" [9 :any "no-axiom nil?"] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :any "no-axiom ="]]] [14 :if [15 :var "and__0"] [16 :call "vs.analyzer/core-dyn-applies?" [17 :any "no-axiom reader-symbol-ns"] [18 :any "no-axiom reader-symbol-name"] [19 :var "ns"]] [20 :var "and__0"]]] [21 :call "vs.analyzer/core-dyn-kind" [22 :any "no-axiom reader-symbol-name"]] [23 :const 0]] [24 :const 0]] [25 :if [26 :any "no-axiom >"] [27 :let "v" [28 :call "vs.analyzer/make-list" [29 :call "vs.analyzer/accumulator-3" [30 :call "vs.reader-host/sym" [31 :const :other] [32 :const :other]] [33 :any "no-axiom reader-symbol-name"] [34 :call "vs.analyzer/core-dyn-root-form" [35 :var "k"] [36 :var "ns"]]]] [37 :call "vs.analyzer/vs-analyze" [38 :if [39 :any "no-axiom ="] [40 :call "vs.analyzer/make-list" [41 :call "vs.analyzer/accumulator-3" [42 :call "vs.analyzer/reader-symbol" [43 :const :other]] [44 :call "vs.analyzer/make-list" [45 :call "vs.analyzer/accumulator-1" [46 :call "vs.reader-host/sym" [47 :const :other] [48 :const :other]]]] [49 :var "v"]]] [50 :var "v"]] [51 :var "scope"] [52 :var "ns"] [53 :var "opts"]]] [54 :if [55 :call "vs.analyzer/core-protocol-sym?" [56 :var "var-sym"] [57 :var "scope"] [58 :var "ns"]] [59 :call "vs.analyzer/vs-analyze" [60 :call "vs.analyzer/make-list" [61 :call "vs.analyzer/accumulator-2" [62 :call "vs.reader-host/sym" [63 :const :other] [64 :const :other]] [65 :any "no-axiom reader-symbol-name"]]] [66 :var "scope"] [67 :var "ns"] [68 :var "opts"]] [69 :call "vs.analyzer/vs-var-of" [70 :var "form"] [71 :var "scope"] [72 :var "ns"] [73 :var "opts"]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

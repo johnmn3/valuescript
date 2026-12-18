@@ -3,10 +3,22 @@ name vs.analyzer/wit-item
 source src/vs/analyzer.vs
 span sha256:293bdc7b8ec5c6e581e6dcac69a821bf3a3bf0e362d3b0f3f7bab2c8d79e01b4 34
 module fn fn.wasm sha256:3e18a443d88bb75906956080f43f82ca7914fda3fc2666c9b6ac28e66397a6db 370 kind=1
+module meta meta.wasm sha256:172ab767b52eb925331cd3d1c83f2a88dbccfe2a4c85c30e7cd649b2d9b6d643 654 kind=0
 leaf fn 0 "js-nth"
+leaf meta 0 "vs.analyzer/wit-item"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wit-item"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01r"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "form-nth"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/wit-item" ["r"] [1 :any "no-axiom form-nth"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

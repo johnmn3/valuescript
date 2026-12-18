@@ -3,10 +3,22 @@ name vs.ir/vs-eve-vec
 source src/vs/ir.vs
 span sha256:84b6acd5f64b6ae8350dfee4afb6dbe0dd70a6f179c09d3a5bb3933dcd6af571 54
 module fn fn.wasm sha256:07caafd400097d0d629ab4a6af62a73f71beed5e1c18c448fce91e537dd49999 357 kind=1
+module meta meta.wasm sha256:218a4f67794020836d49514460ed16649144bdf03089f1f08e2edbc1264fb660 650 kind=0
 leaf fn 0 "vs.ir/__vs-eveVectorRawArr"
+leaf meta 0 "vs.ir/vs-eve-vec"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.ir"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-eve-vec"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01items"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.ir/__vs-eveVectorRawArr"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.ir/vs-eve-vec" ["items"] [1 :call "vs.ir/__vs-eveVectorRawArr" [2 :var "items"]]]
-cost none :callee 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

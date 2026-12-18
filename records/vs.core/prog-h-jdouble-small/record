@@ -1,17 +1,29 @@
 vs-record 1
 name vs.core/prog-h-jdouble-small
 source src/vs/core.vs
-span sha256:e1a835ec2e97abebee49dfc127638d435274e33ae233fc458228974450f44953 115
+span sha256:331983565408b65db3bdefbdfd72c8b6410c9c0c3ef2382a4ecfef9254a950e6 147
 module fn fn.wasm sha256:1d49a145c6b460a600c5282992eaa3a76bb0081e5018e2eb27ca4d7f9b5098e9 544 kind=1
+module meta meta.wasm sha256:2672e5aff65dc2adbcc92aabda036069d00ea32d9217929802890bba69da62ac 670 kind=0
 leaf fn 0 "vs.core/rt-str1"
 leaf fn 1 "."
 leaf fn 2 "vs.core/rt-str-find"
 leaf fn 3 "vs.core/rt-nil?"
 leaf fn 4 ".0"
 leaf fn 5 "vs.core/rt-scat"
+leaf meta 0 "vs.core/prog-h-jdouble-small"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-jdouble-small"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-scat"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-jdouble-small" ["a"] [1 :let "s" [2 :any "no-axiom vs.core/rt-str1"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :any "no-axiom vs.core/rt-scat"] [6 :var "s"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

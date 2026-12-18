@@ -1,7 +1,13 @@
-+
-<
-bit-or
-inc
+clojure.core/merge
+list
+vs.core/num-add
+vs.core/num-inc
+vs.core/num-int
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.jit-wasm/frame-set-slot-offset
 vs.jit-wasm/mb-set-remap
 vs.jit.wasm-builder/-wasm-buffer-map-new

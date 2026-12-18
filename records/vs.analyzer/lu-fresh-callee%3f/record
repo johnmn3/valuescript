@@ -2,23 +2,38 @@ vs-record 1
 name vs.analyzer/lu-fresh-callee?
 source src/vs/analyzer.vs
 span sha256:e981d55208cc4c641b91862404015526c2734d01eec582d6b0232b79dcace633 105
-module fn fn.wasm sha256:a302ef080f1c71696c24ed7818ae6c503c6493fea96f1dd8e43312176cffc111 1325 kind=1
+module fn fn.wasm sha256:c5f235afc3cb0c6bf317df947e2d115bd5c4a3be46891a136cb853a3ae0c4329 2861 kind=1
+module meta meta.wasm sha256:5f4f23ceb9e0eab9e9680a8f5c226b919d45145544004556455508019ea3ec88 670 kind=0
 leaf fn 0 "vs.analyzer/lu-fresh"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "!"
 leaf fn 4 "str"
 leaf fn 5 "js-length"
-leaf fn 6 "js-nth"
-leaf fn 7 "values-equal"
-leaf fn 8 "identity"
-leaf fn 9 "vs."
-leaf fn 10 "vs.analyzer/starts-with"
-leaf fn 11 "vs.analyzer/eo-fresh-result?"
+leaf fn 6 "vs.core/num-sub"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "js-nth"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-equals"
+leaf fn 11 "identity"
+leaf fn 12 "vs."
+leaf fn 13 "vs.analyzer/starts-with"
+leaf fn 14 "vs.analyzer/eo-fresh-result?"
+leaf meta 0 "vs.analyzer/lu-fresh-callee?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lu-fresh-callee?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01q"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/lu-fresh-name?
 type 1 [:fn [[:string] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/lu-fresh-callee?" ["q"] [1 :let "or__0" [2 :call "vs.analyzer/lu-fresh-name?" [3 :var "q"]] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :if [8 :call "vs.analyzer/starts-with" [9 :var "q"] [10 :const :other]] [11 :call "vs.analyzer/eo-fresh-result?" [12 :var "q"]] [13 :const :false]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

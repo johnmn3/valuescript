@@ -1,0 +1,52 @@
+vs-record 1
+name vs.macros/-f1-take-test
+source src/vs/macros.vs
+span sha256:bd28184ef92349289b5dd5d066aee97eb9c61fb9f9d075f1d9c75dd5061dc70b 508
+module fn fn.wasm sha256:58eb8b34863b2ce52a86c2ce0e7a2f710eac3edea85edc3613949cf5c7eec1eb 5381 kind=1
+module meta meta.wasm sha256:a4ab20e2bdc59728ee129f599a75872a5220815d57920bc0efb854123dee5c55 751 kind=0
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.core/num-sub"
+leaf fn 2 "vs.core/num-gt"
+leaf fn 3 "vs.macros/-fnth"
+leaf fn 4 "take"
+leaf fn 5 "vs.macros/-strict-eq"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "number?"
+leaf fn 8 "if"
+leaf fn 9 "vs.reader-host/sym"
+leaf fn 10 "clojure.core"
+leaf fn 11 "vs.kernel-collections/reader_accum_new"
+leaf fn 12 "vs.kernel-collections/reader_accum_push"
+leaf fn 13 "vs.form-runtime/isVector"
+leaf fn 14 "vs.form-runtime/isList"
+leaf fn 15 "vs.core/rt-lng-bits"
+leaf fn 16 "vs.core/num-lt"
+leaf fn 17 "vs.form-runtime/makeList"
+leaf fn 18 "<"
+leaf meta 0 "vs.macros/-f1-take-test"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-f1-take-test"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01kinds"
+leaf meta 10 "\x01allf"
+leaf meta 11 "\x01sc"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline vs.macros/-core-sym
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-sym
+inline vs.macros/-val-eq
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2] [:or :nil t3]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

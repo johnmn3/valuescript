@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-var-fn
 source src/vs/core.vs
-span sha256:48c4bcd6da1a939a6856655037eadae2e57b8a4165648d7d0a729751ba6b2461 244
+span sha256:95336a83f5e2edf3d623ad534ddbde4fba3cbdbefeb1237a500a974a87c36b07 268
 module fn fn.wasm sha256:72d2eddb8cd1ed0fe24443c2d9571c00ef33c25b4d943767f76879c5bfa20e17 659 kind=1
+module meta meta.wasm sha256:8febf64e9bc775f6a8a1ef3edb037ef173e3726696cedb928013c98cac3bfcd5 669 kind=0
 leaf fn 0 "vs.core/rt-var-get"
 leaf fn 1 "vs.core/prog--ifn?--1"
 leaf fn 2 "java.lang.ClassCastException"
@@ -11,9 +12,21 @@ leaf fn 4 "vs.core/rt-scat"
 leaf fn 5 " cannot be cast to class clojure.lang.IFn"
 leaf fn 6 "vs.core/prog-h-throwable"
 leaf fn 7 "throw-error"
+leaf meta 0 "vs.core/prog-h-var-fn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-var-fn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "\x01cn"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-var-get"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-var-fn" ["v" "cn"] [1 :let "x" [2 :any "no-axiom vs.core/rt-var-get"] [3 :if [4 :any "no-axiom vs.core/prog--ifn?--1"] [5 :var "x"] [6 :any "op throw"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

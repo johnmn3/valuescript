@@ -1,7 +1,13 @@
--
+clojure.core/merge
+list
+vs.core/num-sub
+vs.core/prog-h-def-meta!
 vs.core/prog-h-fmt-digits
 vs.core/prog-h-fmt-rep
 vs.core/prog-h-fmt-sp
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
 vs.core/rt-scat
 vs.core/rt-strlen
+vs.core/rt-var-of-fn
 vs.macros/defn-core

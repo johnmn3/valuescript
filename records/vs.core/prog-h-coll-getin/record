@@ -1,23 +1,39 @@
 vs-record 1
 name vs.core/prog-h-coll-getin
 source src/vs/core.vs
-span sha256:ef1c266a2b9545fcf57d2d0a73ceb6b52063411e140edfe8e7159f22711dee69 556
-module fn fn.wasm sha256:c268c0c8b8126d21b77bad44ca7b5e636b0c8a3f384e22c03b297369c678334d 1208 kind=1
+span sha256:22e99e273fa150cda4a83b848d11582c9a33af5a5fa51921e271aac0b1c24845 596
+module fn fn.wasm sha256:c09c81db684646bfe672ff74a889df5dd322584aa24e368dafe058ce50ec8bda 3667 kind=1
+module meta meta.wasm sha256:73b601f03444e57b68370f2ec49eca40762140bc6c3983b6596b331f8b982442 692 kind=0
 leaf fn 0 "vs.core/rt-lazy?"
 leaf fn 1 "vs.core/rt-items"
 leaf fn 2 "vs.core/prog-h-tuple?"
 leaf fn 3 "vs.core/prog--vec--1"
 leaf fn 4 "vs.core/rt-seqkind"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.core/rt-seqn"
-leaf fn 7 "vs.core/rt-accnew"
-leaf fn 8 "vs.core/rt-seqat"
-leaf fn 9 "vs.core/-c2-get3"
-leaf fn 10 "vs.core/rt-ident?"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.core/rt-seqn"
+leaf fn 8 "vs.core/rt-accnew"
+leaf fn 9 "vs.core/rt-seqat"
+leaf fn 10 "vs.core/-c2-get3"
+leaf fn 11 "vs.core/rt-ident?"
+leaf fn 12 "vs.core/num-lt"
+leaf meta 0 "vs.core/prog-h-coll-getin"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-coll-getin"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m0"
+leaf meta 10 "\x01ks0"
+leaf meta 11 "\x01nf"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-coll-lzpath
 type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.core/rt-seq-from"]] t1] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-coll-getin" ["m0" "ks0" "nf"] [1 :let "ks" [2 :any "no-axiom vs.core/prog-h-coll-lzpath"] [3 :let "kk" [4 :any "no-axiom vs.core/rt-seqkind"] [5 :let "n" [6 :if [7 :any "no-axiom ="] [8 :const 0] [9 :any "no-axiom vs.core/rt-seqn"]] [10 :let "sentinel" [11 :any "no-axiom vs.core/rt-accnew"] [12 :loop [["m" [13 :var "m0"]] ["i" [14 :const 0]]] [15 :if [16 :any "no-axiom <"] [17 :let "m1" [18 :any "no-axiom vs.core/-c2-get3"] [19 :if [20 :any "no-axiom vs.core/rt-ident?"] [21 :var "nf"] [22 :recur [23 :var "m1"] [24 :any "no-axiom +"]]]] [25 :var "m"]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

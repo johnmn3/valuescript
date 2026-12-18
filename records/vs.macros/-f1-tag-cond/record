@@ -1,0 +1,46 @@
+vs-record 1
+name vs.macros/-f1-tag-cond
+source src/vs/macros.vs
+span sha256:c39e9951d0eb45e8dac8fe8d355dc366252fffbd75105c7557fb858214789b71 484
+module fn fn.wasm sha256:b29c88bef87ddeaea69d19c9bae6f1f709adb8d1c7c3689ca40dab13d4cb62c1 4361 kind=1
+module meta meta.wasm sha256:0dce19fa934c5116953ff1695bb1a87aa201fabc424a2b8c22010e896f998e3a 773 kind=0
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.macros/-fnth"
+leaf fn 4 "vs.macros/-f1-reduced-in?"
+leaf fn 5 "vs.macros/-f1-tag-tail"
+leaf fn 6 "vs.macros/-f1-tag-cond"
+leaf fn 7 "if"
+leaf fn 8 "vs.reader-host/sym"
+leaf fn 9 "vs.kernel-collections/reader_accum_new"
+leaf fn 10 "vs.kernel-collections/reader_accum_push"
+leaf fn 11 "vs.form-runtime/isVector"
+leaf fn 12 "vs.form-runtime/isList"
+leaf fn 13 "vs.form-runtime/makeList"
+leaf fn 14 "vs.core/num-add"
+leaf meta 0 "vs.macros/-f1-tag-cond"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-f1-tag-cond"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01i"
+leaf meta 11 "\x01bound"
+leaf meta 12 "\x01rc"
+leaf meta 13 "\x01rv"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline vs.macros/-list4
+inline vs.macros/-sym
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join :nil t0 t3] [:Join [:or :nil t2] :nil t4] [:Join t0 t1 t6] [:Join t4 :nil t5]] [:fn [[:nil :long [:any [:no-summary "vs.form-runtime/makeVector"]] [:fn [[:nil] t0]] [:fn [[:nil] t1]]] [:or :nil t2]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -3,9 +3,10 @@ name vs.jit.wasm-builder/-WBUF-TK
 source src/vs/jit/wasm_builder.vs
 span sha256:d0c4139e887e969f4ae0e240027bd1a65dddc5e6acc2a9c2b9f858d89a50ee37 25
 module value value.wasm sha256:a4bb8a846a0a3d0c6a371123e6a2dff0a29f3c189592b8db8851a6395d887dad 319 kind=2
+module meta meta.wasm sha256:c775779f32f8d099cbe244312526bb04772b1d0189c18f7b2bf296307b8d611d 418 kind=0
+leaf meta 0 "vs.jit.wasm-builder/-WBUF-TK"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 :long
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-builder/-WBUF-TK" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,10 +2,11 @@ vs-record 1
 name vs.analyzer/f1-mapcat-ok?
 source src/vs/analyzer.vs
 span sha256:810a91e2b5bed9522b94982da839f0f3f8510aca510ba2b8ca1e1ff159c5e1e0 738
-module fn fn.wasm sha256:08d3a45b12b94d52d9e0b0c5d98060366641acf21e69017bd0044165b7b957f9 2552 kind=1
+module fn fn.wasm sha256:8a87228bf3d463aafaddb29179e92ebaef897a12adc830d17aecb59243a183ad 2812 kind=1
+module meta meta.wasm sha256:e08b119c99f8ef1415e53874e56136be7204de8cca8630533f56312e76f8af34 667 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "clojure.core"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "+"
 leaf fn 4 "*"
 leaf fn 5 "-"
@@ -14,15 +15,28 @@ leaf fn 7 "min"
 leaf fn 8 "bit-and"
 leaf fn 9 "bit-or"
 leaf fn 10 "bit-xor"
-leaf fn 11 "form-count"
-leaf fn 12 "take-while"
-leaf fn 13 "take"
-leaf fn 14 "take-nth"
-leaf fn 15 "map-indexed"
-leaf fn 16 "vs.analyzer/f1-first-mark?"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "form-count"
+leaf fn 13 "vs.core/num-lt"
+leaf fn 14 "take-while"
+leaf fn 15 "take"
+leaf fn 16 "take-nth"
+leaf fn 17 "map-indexed"
+leaf fn 18 "vs.analyzer/f1-first-mark?"
+leaf meta 0 "vs.analyzer/f1-mapcat-ok?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f1-mapcat-ok?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01site"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f1-mapcat-ok?" ["site"] [1 :let "ks" [2 :any "no-axiom form-nth"] [3 :let "F" [4 :any "no-axiom form-nth"] [5 :let "nored" [6 :if [7 :any "no-axiom reader-symbol?"] [8 :if [9 :any "no-axiom ="] [10 :let "nm" [11 :any "no-axiom reader-symbol-name"] [12 :let "or__0" [13 :any "no-axiom ="] [14 :if [15 :var "or__0"] [16 :var "or__0"] [17 :let "or__1" [18 :any "no-axiom ="] [19 :if [20 :var "or__1"] [21 :var "or__1"] [22 :let "or__2" [23 :any "no-axiom ="] [24 :if [25 :var "or__2"] [26 :var "or__2"] [27 :let "or__3" [28 :any "no-axiom ="] [29 :if [30 :var "or__3"] [31 :var "or__3"] [32 :let "or__4" [33 :any "no-axiom ="] [34 :if [35 :var "or__4"] [36 :var "or__4"] [37 :let "or__5" [38 :any "no-axiom ="] [39 :if [40 :var "or__5"] [41 :var "or__5"] [42 :let "or__6" [43 :any "no-axiom ="] [44 :if [45 :var "or__6"] [46 :var "or__6"] [47 :any "no-axiom ="]]]]]]]]]]]]]]]] [48 :const :false]] [49 :const :false]] [50 :let "stops" [51 :loop [["i" [52 :const 0]]] [53 :if [54 :any "no-axiom <"] [55 :let "k" [56 :any "no-axiom form-nth"] [57 :if [58 :let "or__0'1" [59 :any "no-axiom ="] [60 :if [61 :var "or__0'1"] [62 :var "or__0'1"] [63 :let "or__1'1" [64 :any "no-axiom ="] [65 :if [66 :var "or__1'1"] [67 :var "or__1'1"] [68 :let "or__2'1" [69 :any "no-axiom ="] [70 :if [71 :var "or__2'1"] [72 :var "or__2'1"] [73 :any "no-axiom ="]]]]]]] [74 :const :true] [75 :recur [76 :any "no-axiom +"]]]] [77 :const :false]]] [78 :if [79 :var "nored"] [80 :if [81 :var "stops"] [82 :const :false] [83 :any "no-axiom not"]] [84 :const :false]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

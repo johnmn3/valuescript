@@ -2,22 +2,36 @@ vs-record 1
 name vs.jit-wasm/wmf-all-native?
 source src/vs/jit_wasm.vs
 span sha256:065a03f882f19237a628d8c3ef3ed8a62f0b6f5cc255d7040724fbf466b3df0f 365
-module fn fn.wasm sha256:4fcb6e9fa91af84179a10c7adeb5d59c58155b17a0ff846d69c0dbe4e5e758ea 1352 kind=1
+module fn fn.wasm sha256:08de5ee79e081bde42e634f04d47e793e3f04c54369d357dedd3278c5464e977 3081 kind=1
+module meta meta.wasm sha256:40c401843b32974b7ea87123cd9935c8b1ec3c11f50e40202e1ae54f4c2bd858 670 kind=0
 leaf fn 0 "vs.jit-wasm/-vcount"
-leaf fn 1 "vs.jit-wasm/-vnth"
-leaf fn 2 "vs.jit-wasm/w4-fixed-native?"
-leaf fn 3 "vs.jit-wasm/contains-recur"
-leaf fn 4 "body"
-leaf fn 5 "vs.jit-wasm/ir-get"
-leaf fn 6 "vs.jit-wasm/w5-env-empty"
-leaf fn 7 "vs.jit-wasm/-vempty"
-leaf fn 8 "vs.jit-wasm/w5-collect-pairs"
-leaf fn 9 "values-equal"
-leaf fn 10 "vs.jit-wasm/body-uses-self-slot"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.jit-wasm/-vnth"
+leaf fn 3 "vs.jit-wasm/w4-fixed-native?"
+leaf fn 4 "vs.jit-wasm/contains-recur"
+leaf fn 5 "body"
+leaf fn 6 "vs.jit-wasm/ir-get"
+leaf fn 7 "vs.jit-wasm/w5-env-empty"
+leaf fn 8 "vs.jit-wasm/-vempty"
+leaf fn 9 "vs.jit-wasm/w5-collect-pairs"
+leaf fn 10 "vs.core/num-equals"
+leaf fn 11 "vs.jit-wasm/body-uses-self-slot"
+leaf fn 12 "vs.core/num-lt"
+leaf meta 0 "vs.jit-wasm/wmf-all-native?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wmf-all-native?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01fns"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w4-scalar-native?
 type 1 [:all [t0 t1] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/wmf-all-native?" ["fns"] [1 :let "k" [2 :call "vs.jit-wasm/-vcount" [3 :var "fns"]] [4 :loop [["i" [5 :const 0]]] [6 :if [7 :any "no-axiom <"] [8 :let "f" [9 :call "vs.jit-wasm/-vnth" [10 :var "fns"] [11 :var "i"]] [12 :if [13 :let "and__0" [14 :call "vs.jit-wasm/w4-scalar-native?" [15 :var "f"]] [16 :if [17 :var "and__0"] [18 :any "no-axiom not"] [19 :var "and__0"]]] [20 :recur [21 :any "no-axiom inc"]] [22 :const :false]]] [23 :const :true]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

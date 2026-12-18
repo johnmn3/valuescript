@@ -1,16 +1,29 @@
 vs-record 1
 name vs.core/fr-restamp!
 source src/vs/core.vs
-span sha256:bcedc1e86945a1fe66fe13319f85633971ca0232303f6df3c98c18fd5c5fbe5a 206
-module fn fn.wasm sha256:635d5975fdae9440a5e899185badbfcff08860d628234a39483bd3a93625161e 587 kind=1
+span sha256:8372f09f14382435f63f311b16d6e610f32765857f86a304cdff60cdadd73b20 254
+module fn fn.wasm sha256:d8de34c9b123fb5de51d3756db14bbb071ff29485901d8953b3cf1dbce4ff0bb 623 kind=1
+module meta meta.wasm sha256:0929af67e37a3784fbfb0ca622553254d6d112d26b524fb2dd7432982133c53e 669 kind=0
 leaf fn 0 "vs.core/file-stamp-of-fd"
 leaf fn 1 "vs.core/rt-struct-get"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "vs.core/fr-throw!"
+leaf meta 0 "vs.core/fr-restamp!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01fr-restamp!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01range"
+leaf meta 10 "\x01fd"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-get"]] [:any [:no-summary "wasi/open"]]] [:any [:no-summary "vs.core/rt-nil"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/fr-restamp!" ["range" "fd"] [1 :let "st" [2 :any "no-axiom vs.core/file-stamp-of-fd"] [3 :if [4 :any "no-axiom ="] [5 :any "no-axiom vs.core/rt-nil"] [6 :any "no-axiom vs.core/fr-throw!"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

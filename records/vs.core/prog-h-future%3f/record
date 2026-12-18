@@ -1,15 +1,16 @@
 vs-record 1
 name vs.core/prog-h-future?
 source src/vs/core.vs
-span sha256:6692bc9c486d98005f4543594941b0b4e768bff6ac4bbdfb14a18b33485b8a0b 148
-module fn fn.wasm sha256:ff911e74c628caf76a6fa012e33480a9491a050b1054f4adecd0691cf1116a81 1337 kind=1
+span sha256:9f73bb598ac81c95d8473002d0aa64ac23635c2565173a00b6f9af1431fe883c 156
+module fn fn.wasm sha256:460732606188a9aa1f5e446cac7fa3fc697946838adb9644322e285de36ff27e 1359 kind=1
+module meta meta.wasm sha256:0bfff724a1570ebe83bfc9cd45a807cc2907ba1b73c683ec10db5222b2935490 658 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
 leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "vs.core/-c2-get3"
 leaf fn 5 "java.util.concurrent.FutureTask"
-leaf fn 6 "values-equal"
+leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "vs.core/-atom?"
 leaf fn 8 "kind"
 leaf fn 9 "vs.core/rt-atom-meta-get"
@@ -17,11 +18,22 @@ leaf fn 10 "future"
 leaf fn 11 "clojure.core/Delay"
 leaf fn 12 "\x02:vs-future"
 leaf fn 13 "vs.core/rt-truthy?"
+leaf meta 0 "vs.core/prog-h-future?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-future?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-future-failed?
 inline vs.core/prog-h-vfuture?
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-truthy?"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-future?" ["x"] [1 :if [2 :any "no-axiom vs.core/prog-h-vfuture?"] [3 :const :true] [4 :if [5 :any "no-axiom vs.core/-atom?"] [6 :any "no-axiom ="] [7 :any "no-axiom vs.core/prog-h-future-failed?"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

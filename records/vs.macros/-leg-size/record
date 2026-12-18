@@ -2,12 +2,27 @@ vs-record 1
 name vs.macros/-leg-size
 source src/vs/macros.vs
 span sha256:4dd37111d6cdb29a88e87f39aa04b10fd4d223583cf427a2d2c6c749d550e63f 116
-module fn fn.wasm sha256:ec07638ec52bd2c31d33f713422a71f2a2a86ac1f9308c20f82143ab86febf54 763 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.core/rt-extcid-core"
+module fn fn.wasm sha256:440ce62fbe0e6a4a80b137fdf74bd8e19790791c4bb662699fd9adffbc4e1623 1997 kind=1
+module meta meta.wasm sha256:19777bab8a40fed0acefd9d90dbe1fee10cd63b9f64e4e9377bbfd56bd1d9d58 711 kind=0
+leaf fn 0 "vs.core/rt-extcid-core"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf meta 0 "vs.macros/-leg-size"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-leg-size"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-extcid-core"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-leg-size" ["c"] [1 :if [2 :any "no-axiom ="] [3 :const 4] [4 :if [5 :any "no-axiom ="] [6 :const 8] [7 :if [8 :any "no-axiom ="] [9 :const 1] [10 :if [11 :any "no-axiom ="] [12 :const 8] [13 :any "no-axiom vs.core/rt-extcid-core"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,8 +2,25 @@ vs-record 1
 name vs.jit-wasm/w5-str-run-fi
 source src/vs/jit_wasm.vs
 span sha256:104bf5a909e13df32ce988725b4deb3492dd20c66540cfcf18b673e20d8cc42a 295
-module fn fn.wasm sha256:47fc906a539825067dab8f63261e7f9091094e67c66a82c1d8b9341f50643f24 1811 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:4fee0362b2f8b2724fddb557fd6dffe12b637c2df1f3346eb61381bb297f7439 6078 kind=1
+module meta meta.wasm sha256:8acbaeb1059765c8c09be4fed6a6e6859741258fa543cc1a00cc7eeae218aa2a 676 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-equals"
+leaf meta 0 "vs.jit-wasm/w5-str-run-fi"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-str-run-fi"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01w"
+leaf meta 10 "\x01m"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/wext-d-funcidx
 inline vs.jit-wasm/wu-fi-d1
 inline vs.jit-wasm/wu-fi-d2
@@ -13,8 +30,5 @@ inline vs.jit-wasm/wu-fi-d5
 inline vs.jit-wasm/wu-fi-d6
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
 typed 0 any,any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-str-run-fi" ["w" "m"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.jit-wasm/wext-d-funcidx" [4 :var "m"]] [5 :if [6 :any "no-axiom ="] [7 :call "vs.jit-wasm/wu-fi-d1"] [8 :if [9 :any "no-axiom ="] [10 :call "vs.jit-wasm/wu-fi-d2"] [11 :if [12 :any "no-axiom ="] [13 :call "vs.jit-wasm/wu-fi-d3"] [14 :if [15 :any "no-axiom ="] [16 :call "vs.jit-wasm/wu-fi-d4"] [17 :if [18 :any "no-axiom ="] [19 :call "vs.jit-wasm/wu-fi-d5"] [20 :call "vs.jit-wasm/wu-fi-d6"]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

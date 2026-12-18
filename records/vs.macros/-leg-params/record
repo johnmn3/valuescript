@@ -2,19 +2,36 @@ vs-record 1
 name vs.macros/-leg-params
 source src/vs/macros.vs
 span sha256:ef10f7934d1c879f7e7b1e74ddedd7ef9fa380746ee5d3feed2dc3d64af1aa42 133
-module fn fn.wasm sha256:1162413bafa6b0526ee1bea514d0898b341a1b7a3c6effc4a774995007954bfd 691 kind=1
+module fn fn.wasm sha256:b0fd72932881c78e9f52bac04ab8b971b7bb75478825b15321f3d860a73597d8 1514 kind=1
+module meta meta.wasm sha256:89cf03dafe2c51a3bd1addc70791c3eb54a036520bcf109e6701cb69fb2c960e 731 kind=0
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.kernel-collections/reader_accum_push"
 leaf fn 2 "a"
-leaf fn 3 "__"
-leaf fn 4 "str"
-leaf fn 5 "vs.reader-host/sym"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "__"
+leaf fn 5 "str"
+leaf fn 6 "vs.reader-host/sym"
+leaf fn 7 "vs.core/num-lt"
+leaf meta 0 "vs.macros/-leg-params"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-leg-params"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01this"
+leaf meta 10 "\x01ar"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-push
 inline vs.macros/-acc1
 inline vs.macros/-sym
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.kernel-collections/reader_accum_push"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-leg-params" ["this" "ar"] [1 :loop [["q" [2 :const 1]] ["a" [3 :call "vs.macros/-acc1" [4 :var "this"]]]] [5 :if [6 :any "no-axiom <"] [7 :recur [8 :any "no-axiom +"] [9 :call "vs.macros/-acc-push" [10 :var "a"] [11 :call "vs.macros/-sym" [12 :any "no-axiom str"]]]] [13 :var "a"]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

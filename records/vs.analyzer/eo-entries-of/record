@@ -2,19 +2,33 @@ vs-record 1
 name vs.analyzer/eo-entries-of
 source src/vs/analyzer.vs
 span sha256:4057349e4097a154b1e4f70974b7b19aff722c02e118f3b22ff5d3a0ca586351 556
-module fn fn.wasm sha256:caa1589fe357d3420b998fcd5c5696ab81af2ed3febb0798512a49ca589675a4 1530 kind=1
+module fn fn.wasm sha256:7098a2047a0748a82990301084a514ae56470be09712590ef888b6d3656eba55 4325 kind=1
+module meta meta.wasm sha256:c2d30b29fae1d905a2a737f9036eb07d0d70e0499642a4ac403861a20b71e3a4 664 kind=0
 leaf fn 0 "vs.analyzer/eo-table"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "nth"
-leaf fn 4 "count"
-leaf fn 5 "values-equal"
-leaf fn 6 "less-than"
-leaf fn 7 "conj"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "nth"
+leaf fn 5 "vs.core/rt-count-raw"
+leaf fn 6 "vs.core/char-count"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "conj"
+leaf meta 0 "vs.analyzer/eo-entries-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-entries-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01q"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-bucket
 type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-entries-of" ["q"] [1 :let "t" [2 :any "dom deref"] [3 :if [4 :any "no-axiom nil?"] [5 :op "vector" []] [6 :let "b" [7 :any "dom nth"] [8 :let "from" [9 :loop [["i" [10 :any "no-axiom -"]]] [11 :if [12 :any "no-axiom <"] [13 :const 0] [14 :let "e" [15 :any "dom nth"] [16 :if [17 :if [18 :any "no-axiom ="] [19 :any "no-axiom ="] [20 :const :false]] [21 :var "i"] [22 :recur [23 :any "no-axiom -"]]]]]] [24 :loop [["i'1" [25 :var "from"]] ["out" [26 :op "vector" []]]] [27 :if [28 :any "no-axiom <"] [29 :let "e'1" [30 :any "dom nth"] [31 :recur [32 :any "no-axiom +"] [33 :if [34 :if [35 :any "no-axiom ="] [36 :any "no-axiom not"] [37 :const :false]] [38 :any "conj-receiver"] [39 :var "out"]]]] [40 :var "out"]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,22 +1,37 @@
 vs-record 1
 name vs.analyzer/ovl-branch
 source src/vs/analyzer.vs
-span sha256:4176938ac20b7039aa297e98224289090700ad09b5bdeb06da78c14003d92fc9 337
-module fn fn.wasm sha256:79a05fdb635745bdb8e4538b73a1b19cc845fb882fe7a274714055947b9a6c71 1926 kind=1
+span sha256:80e259e9cc4b36b53e09e18ac8c33df2f15d7785ba7ece5ddb29870e907f47eb 409
+module fn fn.wasm sha256:79795d67358cc6c2fdb3a3dc136e56445f048bc6985efc22e96ed1a50432d756 2837 kind=1
+module meta meta.wasm sha256:74a9ad357a6a1bb72485c58d8f85800fbf28829859a16e6cd41bd5c675bb302a 671 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/reader-accum-new"
-leaf fn 3 "vs.analyzer/reader-accum-push"
-leaf fn 4 "vs.analyzer/make-vector"
-leaf fn 5 "let"
-leaf fn 6 "vs.analyzer/reader-symbol"
-leaf fn 7 "vs.analyzer/make-list"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.analyzer/reader-accum-push"
+leaf fn 6 "vs.analyzer/make-vector"
+leaf fn 7 "let"
+leaf fn 8 "vs.analyzer/reader-symbol"
+leaf fn 9 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/ovl-branch"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ovl-branch"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01ps"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/form-slice
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ovl-branch" ["s" "ps"] [1 :let "pv" [2 :any "no-axiom form-nth"] [3 :let "n" [4 :any "no-axiom form-count"] [5 :let "bv" [6 :loop [["i" [7 :const 0]] ["a" [8 :call "vs.analyzer/reader-accum-new"]]] [9 :if [10 :any "no-axiom <"] [11 :recur [12 :any "no-axiom +"] [13 :call "vs.analyzer/reader-accum-push" [14 :call "vs.analyzer/reader-accum-push" [15 :var "a"] [16 :any "no-axiom form-nth"]] [17 :any "no-axiom form-nth"]]] [18 :call "vs.analyzer/make-vector" [19 :var "a"]]]] [20 :call "vs.analyzer/make-list" [21 :call "vs.analyzer/__vs-jsConcat" [22 :call "vs.analyzer/accumulator-2" [23 :call "vs.analyzer/reader-symbol" [24 :const :other]] [25 :var "bv"]] [26 :call "vs.analyzer/form-slice" [27 :var "s"] [28 :const 2]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

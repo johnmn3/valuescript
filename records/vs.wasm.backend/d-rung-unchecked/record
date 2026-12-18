@@ -2,16 +2,40 @@ vs-record 1
 name vs.wasm.backend/d-rung-unchecked
 source src/vs/wasm/backend.vs
 span sha256:8f640a44d505dfc0fdaafa42757ea6a3eb71e255458997ab05b5ba4075a547d2 408
-module fn fn.wasm sha256:a435997cae57dd29bcd51b8a3a4e5a572a511f9db4f7b7cb11b529de9a3c76ed 906 kind=1
-leaf fn 0 "vs.wasm.backend/d-emit-rung"
-leaf fn 1 "values-equal"
-leaf fn 2 "\x01wasm\x00+"
-leaf fn 3 "\x01wasm\x00-"
-leaf fn 4 "\x01wasm\x00*"
-leaf fn 5 "vs.compiler-utils/dsl-list3"
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/w5-rung-op"]]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-rung-unchecked" ["cx" "node" "env" "op"] [1 :let "x" [2 :call "vs.wasm.backend/d-emit-rung" [3 :var "cx"] [4 :call "vs.jit-wasm/call-arg" [5 :var "node"] [6 :const 0]] [7 :var "env"] [8 :const 242]] [9 :if [10 :any "no-axiom <="] [11 :call "vs.compiler-utils/dsl-list3" [12 :if [13 :any "no-axiom ="] [14 :any "op quote"] [15 :if [16 :any "no-axiom ="] [17 :any "op quote"] [18 :any "op quote"]]] [19 :var "x"] [20 :call "vs.wasm.backend/d-emit-rung" [21 :var "cx"] [22 :call "vs.jit-wasm/call-arg" [23 :var "node"] [24 :const 1]] [25 :var "env"] [26 :const 242]]] [27 :call "vs.compiler-utils/dsl-list3" [28 :if [29 :any "no-axiom ="] [30 :any "op quote"] [31 :any "op quote"]] [32 :var "x"] [33 :const 1]]]]]
-cost none :callee 4
+module fn fn.wasm sha256:224d981f44a0617d9effb4c27462cda09f24eee5a8d0152f3a398d488491c245 2135 kind=1
+module meta meta.wasm sha256:96c5854c9626a5a7c0413d32e6c0e6339c6c38e14dc093d545bc3826ff33222a 875 kind=0
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.wasm.backend/d-emit-rung"
+leaf fn 3 "\x01wasm\x00+"
+leaf fn 4 "\x01wasm\x00-"
+leaf fn 5 "\x01wasm\x00*"
+leaf fn 6 "vs.core/rt-flist3"
+leaf fn 7 "vs.core/num-le"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-equals"
+leaf meta 0 "vs.wasm.backend/d-rung-unchecked"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-rung-unchecked"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-rung-unchecked: the unchecked rows (6 uadd 7 usub 8 umul 9 uinc 10 udec), bare wrapping i64 ops"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01node"
+leaf meta 13 "\x01env"
+leaf meta 14 "\x01op"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list3
+inline vs.jit-wasm/call-arg
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :long] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

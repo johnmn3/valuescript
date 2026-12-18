@@ -3,10 +3,11 @@ name vs.analyzer/zh-caps-emitted
 source src/vs/analyzer.vs
 span sha256:b4e303ef16885b89d5fca855373fe9559e9ae1b0c7279bccca950132d5f7561a 32
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
+module meta meta.wasm sha256:d309fa783a7be73fcbe8ccc43b07ff29f67dc80669f9f5973ba73503c4f8e559 417 kind=0
 leaf value 0 "atom"
+leaf meta 0 "vs.analyzer/zh-caps-emitted"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom :nil]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/zh-caps-emitted" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

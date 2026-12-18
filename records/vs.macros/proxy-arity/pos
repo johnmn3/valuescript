@@ -1,12 +1,12 @@
 == fn
 vs-pos 1 relative
-b0+27 2 2 37 2 47 vs.macros/-acc1
-b0+37 2 2 26 2 104 vs.macros/-acc-push
-b0+39 2 2 80 2 93 vs.macros/-sym
-b0+49 2 2 73 2 94 vs.macros/-acc1
-b0+61 2 2 62 2 102 vs.macros/-acc-into
-b0+260 2 2 48 2 103 vs.macros/-make-vector
-b0+657 2 2 26 2 104 vs.macros/-acc-push
-b0+667 2 2 15 2 110 vs.macros/-acc-into
-b0+866 2 2 3 2 111 vs.macros/-make-list
-b0+1263 0 0 0 0 0
+b0+43 2 2 37 2 47 vs.macros/-acc1
+b0+53 2 2 26 2 104 vs.macros/-acc-push
+b0+55 2 2 80 2 93 vs.macros/-sym
+b0+65 2 2 73 2 94 vs.macros/-acc1
+b0+77 2 2 62 2 102 vs.macros/-acc-into
+b0+752 2 2 48 2 103 vs.macros/-make-vector
+b0+1625 2 2 26 2 104 vs.macros/-acc-push
+b0+1635 2 2 15 2 110 vs.macros/-acc-into
+b0+2310 2 2 3 2 111 vs.macros/-make-list
+b0+3183 0 0 0 0 0

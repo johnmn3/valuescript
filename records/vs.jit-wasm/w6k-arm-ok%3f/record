@@ -2,13 +2,25 @@ vs-record 1
 name vs.jit-wasm/w6k-arm-ok?
 source src/vs/jit_wasm.vs
 span sha256:659ac1fa2a2754ec2b3b8fdff0375e154e706ebfa98d13d263ceb013f74bdce9 70
-module fn fn.wasm sha256:1d9792d863e8e9222962949f5d976ded52151701a2e902e28f7db5407c3c6ace 512 kind=1
+module fn fn.wasm sha256:7c5215e1b304aa46942a3cf18d30e676354ef3a3f58adc0169423821aadf5bc7 541 kind=1
+module meta meta.wasm sha256:3a2aae24a6c6ae30f073cf651688c6a24a5fce50cbcdb0d38cdba664584bbe59 661 kind=0
 leaf fn 0 "vs.jit-wasm/uni-flag"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
-leaf fn 2 "greater-or-equal"
+leaf fn 2 "vs.core/num-ge"
+leaf meta 0 "vs.jit-wasm/w6k-arm-ok?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w6k-arm-ok?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w6k-arm-ok?" ["mb"] [1 :let "and__0" [2 :call "vs.jit-wasm/uni-flag" [3 :var "mb"]] [4 :if [5 :var "and__0"] [6 :any "no-axiom >="] [7 :var "and__0"]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

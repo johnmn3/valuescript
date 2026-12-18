@@ -3,6 +3,7 @@ name vs.jit-wasm/rung-fire!
 source src/vs/jit_wasm.vs
 span sha256:f9382ec01a9e2df4e99af8b73d465d75743724f3b66ab86fba99a855d5084f87 115
 module fn fn.wasm sha256:7e7c04d9726f324be4efccf06186e215c7b7a55d85efc60d7c037446ed6fb4c8 586 kind=1
+module meta meta.wasm sha256:1f9942f9044ff82a36a63ce580a4446ccd4190de86f931ca918f12ad1498f966 642 kind=0
 leaf fn 0 "vs.jit-wasm/rung-trace-armed"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -10,9 +11,19 @@ leaf fn 3 "vs.jit-wasm/rung-trace-rec"
 leaf fn 4 "rung"
 leaf fn 5 "conj"
 leaf fn 6 "reset!"
+leaf meta 0 "vs.jit-wasm/rung-fire!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rung-fire!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:or :nil [:tuple]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/rung-fire!" [] [1 :if [2 :any "dom deref"] [3 :any "dom reset!"] [4 :const nil]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

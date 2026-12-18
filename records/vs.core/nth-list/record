@@ -2,19 +2,33 @@ vs-record 1
 name vs.core/nth-list
 source src/vs/core.vs
 span sha256:ae44ca08a54baed3a4bae879f9e658d052ffbfaf055f442dcbaec4a566a92a54 210
-module fn fn.wasm sha256:0eb35ecae80e2e3800a00c07a7e4576c0c671a0b4a8548796a95adbd69e14db8 1396 kind=1
+module fn fn.wasm sha256:5d419b7fa1ce0fbb348c2746738b35d0efde61e7d94137aa8ef3f9c703e5b2d8 2069 kind=1
+module meta meta.wasm sha256:56ebf46801847ceae9763f5963a28281b72047d0cb01d92fcd12e54651875f96 683 kind=0
 leaf fn 0 "vs.core/__vs-listSeqArm"
 leaf fn 1 "alength"
-leaf fn 2 "less-than"
-leaf fn 3 "greater-or-equal"
-leaf fn 4 "vs.core/coll-nth-oob"
-leaf fn 5 "vs.core/num-double"
+leaf fn 2 "vs.core/num-ge"
+leaf fn 3 "vs.core/coll-nth-oob"
+leaf fn 4 "vs.core/num-double"
+leaf fn 5 "vs.core/rt-lng-bits"
 leaf fn 6 "aget"
-leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-lt"
+leaf meta 0 "vs.core/nth-list"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01nth-list"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "\x01idx"
+leaf meta 11 "\x01not-found"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 :long [:or :nil t1]] [:any :ambiguous]]]]
 typed 0 any,long,any>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/nth-list" ["coll" "idx" "not-found"] [1 :let "arr" [2 :any "no-axiom vs.core/__vs-listSeqArm"] [3 :let "c" [4 :any "no-axiom alength"] [5 :if [6 :let "or__0" [7 :any "no-axiom <"] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :any "no-axiom >="]]] [12 :if [13 :any "no-axiom nil?"] [14 :any "no-axiom vs.core/coll-nth-oob"] [15 :var "not-found"]] [16 :any "dom aget"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

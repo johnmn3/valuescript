@@ -3,10 +3,24 @@ name vs.analyzer/scope-bind
 source src/vs/analyzer.vs
 span sha256:5460e4a2b80c332c96fa097de9870345dcba69c515407ff89082ee61f30e587d 80
 module fn fn.wasm sha256:512e8babf578e242ece08fd5e85a0b387d9e8d6714832e5745e7c0cf3e60c02c 379 kind=1
+module meta meta.wasm sha256:53c2116d1d6a40a2612b43c65d7c3e1a2882d308f500d1f26c3fd5ecb4cfe10b 688 kind=0
 leaf fn 0 "vs.analyzer-scope/sc-bind!"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer-scope/sc-bind!"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/scope-bind" ["s" "name" "type"] [1 :call "vs.analyzer-scope/sc-bind!" [2 :var "s"] [3 :var "name"] [4 :var "type"] [5 :const :false]]]
-cost none :callee 1
+leaf meta 0 "vs.analyzer/scope-bind"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01scope-bind"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01name"
+leaf meta 11 "\x01type"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer-scope/frame-slot-int"]]]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

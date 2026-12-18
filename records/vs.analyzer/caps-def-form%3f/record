@@ -1,0 +1,30 @@
+vs-record 1
+name vs.analyzer/caps-def-form?
+source src/vs/analyzer.vs
+span sha256:bb251010bad781e9111fa53408f34da8177f7f6faf32ac37c99122a451482a8b 309
+module fn fn.wasm sha256:66bb6c76745e754f01c662ac95a66e48228c618411addaaa7beaa1313d21ca8a 1453 kind=1
+module meta meta.wasm sha256:7df20c09e55156ea8d93eb2a278e5fe1bde12b920f0b1917dc6c515bde56a5ef 669 kind=0
+leaf fn 0 "form-count"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "defn"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "defn-"
+leaf fn 6 "def"
+leaf meta 0 "vs.analyzer/caps-def-form?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01caps-def-form?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "reader-symbol?"]]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

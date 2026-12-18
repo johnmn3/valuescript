@@ -1,13 +1,26 @@
 vs-record 1
 name vs.core/num-float?
 source src/vs/core.vs
-span sha256:6ba8de39d187c86d944006a939c63f43c16ba38bf2d91eacf5074043522087df 40
-module fn fn.wasm sha256:77794c0ea74b43f2f8933bbc254e49e062be49c35e5977b03f090947255cb038 373 kind=1
+span sha256:0d4480cf3a5031bf88c496885c524ff96d18dd35d3594f88e49bbb58584be052 48
+module fn fn.wasm sha256:502063a101dafb6737df4e1749c9495068a22aa489469f0cc13c8a546402295f 775 kind=1
+module meta meta.wasm sha256:d36e16f1ac048a6aa033d5d7a1ba5649299afe04319097ab01600bb5215b9be3 650 kind=0
 leaf fn 0 "vs.core/rt-nkind"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf meta 0 "vs.core/num-float?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01num-float?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/num-float?" ["x"] [1 :any "no-axiom ="]]
-cost none :any 1
-layout none
+layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

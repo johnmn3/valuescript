@@ -1,15 +1,29 @@
 vs-record 1
 name vs.jit-wasm/symref-const-i32
 source src/vs/jit_wasm.vs
-span sha256:d74c7cc1e90a0ca5205ea0688e2fa4872b5303a62da8e9c5de06bf1d68c1f886 120
-module fn fn.wasm sha256:da3a050c2aa2da1837b84ebc58c93d219ad5f8414e4310d3837fad7b8b1719e2 600 kind=1
+span sha256:e0a527f00568b465989da218b9d34da9a5644b789406d655c959f6511e1778b0 145
+module fn fn.wasm sha256:8254267c5ea0f68119a372bce7347608922b206235ecade8616445e67273b776 733 kind=1
+module meta meta.wasm sha256:b34c921c7acaeca8846a1427e388f7e0d275ebff19121493dc897385701dd806 686 kind=0
 leaf fn 0 "_constEnv"
 leaf fn 1 "get"
+leaf fn 2 "vs.core/num-int"
+leaf meta 0 "vs.jit-wasm/symref-const-i32"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01symref-const-i32"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01node"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
 typed 0 any,any>long fn$t0
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/symref-const-i32" ["mb" "node"] [1 :let "e" [2 :any "op interop-prop"] [3 :any "no-axiom bit-or"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

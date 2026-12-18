@@ -2,15 +2,29 @@ vs-record 1
 name vs.analyzer-scope/sc-set-loop!
 source src/vs/analyzer_scope.vs
 span sha256:f01a01dc5119ff358abf6ba25b39213a19bb5abb0465281cd12c7f93feaac300 76
-module fn fn.wasm sha256:0a53534f3a4a7554a29ca16b936c8a559383da99f2dbb92835149dcd43d57659 673 kind=1
+module fn fn.wasm sha256:77cb3ac09ffe829bd399db4f6a62ba5c8d712292c8ebcd0fdada2ba018dbeff3 765 kind=1
+module meta meta.wasm sha256:d11281f08508f88c99452b5624ba62aacb0f1b3ffe887225bfe690e09521a76f 686 kind=0
 leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
-leaf fn 1 "sc: not a Scope (no SFRAME)"
-leaf fn 2 "ex-info"
-leaf fn 3 "throw-error"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "sc: not a Scope (no SFRAME)"
+leaf fn 3 "ex-info"
+leaf fn 4 "throw-error"
+leaf meta 0 "vs.analyzer-scope/sc-set-loop!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sc-set-loop!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01b"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer-scope/-sf
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/sc-set-loop!" ["s" "b"] [1 :let "_" [2 :call "vs.analyzer-scope/frame-set-slot-int" [3 :call "vs.analyzer-scope/-sf" [4 :var "s"]] [5 :const 2] [6 :if [7 :var "b"] [8 :const 1] [9 :const 0]]] [10 :const nil]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

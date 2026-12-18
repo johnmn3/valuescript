@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/vs-try-core
 source src/vs/analyzer.vs
-span sha256:10385fafab57ab55608ac2a533967e6e27bfd23d33b35f883aed5d0c3e27be58 2671
-module fn fn.wasm sha256:2bc7cae15f889dfb32f230bdba90dc8b0c7b574aca013df20d22cfbe0270cce1 3097 kind=1
+span sha256:482d965eb3c9f925f1b17023a977fd4c79d7ec74145526b3f00fdcb6fa3d0b0a 2731
+module fn fn.wasm sha256:a5a26489c1d4389deca66cee5910524676d9349abaf62df78ee8855eb69ab919 3329 kind=1
+module meta meta.wasm sha256:5d29c14721b1194f33a1d94f63c4c89e22920b384a08ecb23e20f524e9ba1edf 707 kind=0
 leaf fn 0 "vs.analyzer/try-check!"
 leaf fn 1 "vs.analyzer/try-dispatch-form"
 leaf fn 2 "vs.analyzer/vs-analyze"
@@ -10,22 +11,38 @@ leaf fn 3 "vs.analyzer/reader-accum-new"
 leaf fn 4 "form-count"
 leaf fn 5 "vs.analyzer/try-has-clause?"
 leaf fn 6 "vs.analyzer-scope/sc-try-child"
-leaf fn 7 "vs.analyzer/do-wrap"
-leaf fn 8 "vs.analyzer/form-vec"
-leaf fn 9 "js-nth"
-leaf fn 10 "catch"
-leaf fn 11 "values-equal"
-leaf fn 12 "e"
-leaf fn 13 "vs.analyzer/scope-bind-catch"
-leaf fn 14 "__e"
-leaf fn 15 "name"
-leaf fn 16 "default"
-leaf fn 17 "vs.analyzer/analyze-tail"
-leaf fn 18 "vs.analyzer/reader-accum-push"
-leaf fn 19 "finally"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil :string] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "make-try-node"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-try-core" ["form" "scope" "ns" "opts"] [1 :if [2 :call "vs.analyzer/try-check!" [3 :var "form"]] [4 :call "vs.analyzer/vs-analyze" [5 :call "vs.analyzer/try-dispatch-form" [6 :var "form"] [7 :var "scope"] [8 :var "ns"]] [9 :var "scope"] [10 :var "ns"] [11 :var "opts"]] [12 :let "body" [13 :call "vs.analyzer/reader-accum-new"] [14 :let "catches" [15 :call "vs.analyzer/reader-accum-new"] [16 :let "n" [17 :any "no-axiom form-count"] [18 :let "scope'1" [19 :call "vs.analyzer-scope/sc-try-child" [20 :var "scope"] [21 :if [22 :call "vs.analyzer/try-has-clause?" [23 :var "form"]] [24 :const 2] [25 :const 3]]] [26 :loop [["i" [27 :const 1]] ["fin" [28 :const nil]]] [29 :if [30 :any "no-axiom >="] [31 :any "no-axiom make-try-node"] [32 :let "f" [33 :any "no-axiom form-nth"] [34 :if [35 :let "and__0" [36 :any "no-axiom form-list?"] [37 :if [38 :var "and__0"] [39 :any "no-axiom reader-symbol?"] [40 :var "and__0"]]] [41 :let "h" [42 :any "no-axiom reader-symbol-name"] [43 :if [44 :any "no-axiom ="] [45 :let "exType" [46 :any "no-axiom form-nth"] [47 :let "bindSym" [48 :any "no-axiom form-nth"] [49 :let "cScope" [50 :call "vs.analyzer-scope/sc-try-child" [51 :var "scope'1"] [52 :const 3]] [53 :let "bindName" [54 :if [55 :any "no-axiom reader-symbol?"] [56 :any "no-axiom reader-symbol-name"] [57 :const :other]] [58 :let "bindSlot" [59 :if [60 :any "no-axiom reader-symbol?"] [61 :call "vs.analyzer/scope-bind-catch" [62 :var "cScope"] [63 :any "no-axiom reader-symbol-name"]] [64 :call "vs.analyzer/scope-bind-catch" [65 :var "cScope"] [66 :const :other]]] [67 :let "cType" [68 :if [69 :any "no-axiom reader-keyword?"] [70 :any "no-axiom name"] [71 :if [72 :any "no-axiom reader-symbol?"] [73 :any "no-axiom reader-symbol-name"] [74 :const :other]]] [75 :let "cBody" [76 :call "vs.analyzer/analyze-tail" [77 :var "f"] [78 :const 3] [79 :var "cScope"] [80 :var "ns"] [81 :var "opts"]] [82 :let "_" [83 :call "vs.analyzer/reader-accum-push" [84 :var "catches"] [85 :call "vs.analyzer/make-catch-node" [86 :var "cType"] [87 :var "bindName"] [88 :var "bindSlot"] [89 :call "vs.analyzer/do-wrap" [90 :var "cBody"]]]] [91 :recur [92 :any "no-axiom inc"] [93 :var "fin"]]]]]]]]]] [94 :if [95 :any "no-axiom ="] [96 :recur [97 :any "no-axiom inc"] [98 :call "vs.analyzer/do-wrap" [99 :call "vs.analyzer/analyze-tail" [100 :var "f"] [101 :const 1] [102 :call "vs.analyzer-scope/sc-try-child" [103 :var "scope'1"] [104 :const 3]] [105 :var "ns"] [106 :var "opts"]]]] [107 :let "_'1" [108 :call "vs.analyzer/reader-accum-push" [109 :var "body"] [110 :call "vs.analyzer/vs-analyze" [111 :var "f"] [112 :var "scope'1"] [113 :var "ns"] [114 :var "opts"]]] [115 :recur [116 :any "no-axiom inc"] [117 :var "fin"]]]]]] [118 :let "_'2" [119 :call "vs.analyzer/reader-accum-push" [120 :var "body"] [121 :call "vs.analyzer/vs-analyze" [122 :var "f"] [123 :var "scope'1"] [124 :var "ns"] [125 :var "opts"]]] [126 :recur [127 :any "no-axiom inc"] [128 :var "fin"]]]]]]]]]]]]]
-cost none :callee 2
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-ge"
+leaf fn 9 "vs.analyzer/do-wrap"
+leaf fn 10 "vs.analyzer/form-vec"
+leaf fn 11 "js-nth"
+leaf fn 12 "catch"
+leaf fn 13 "vs.core/num-equals"
+leaf fn 14 "e"
+leaf fn 15 "vs.analyzer/scope-bind-catch"
+leaf fn 16 "__e"
+leaf fn 17 "name"
+leaf fn 18 "default"
+leaf fn 19 "vs.analyzer/analyze-tail"
+leaf fn 20 "vs.analyzer/reader-accum-push"
+leaf fn 21 "finally"
+leaf meta 0 "vs.analyzer/vs-try-core"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-try-core"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01opts"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "make-try-node"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

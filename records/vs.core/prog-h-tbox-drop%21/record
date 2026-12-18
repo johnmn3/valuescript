@@ -1,26 +1,40 @@
 vs-record 1
 name vs.core/prog-h-tbox-drop!
 source src/vs/core.vs
-span sha256:e3a51e961013f827cd578d1771fd4c975782b423ffd0512a06f0c14dac9869e6 522
-module fn fn.wasm sha256:a48823c3ae9e52cff0e8602297fa003a8a23500ed171d11af5c26f5bcd2828b3 1240 kind=1
+span sha256:e00293c747ec1c3c0b2bb0dbd1bf3ebd29c3dc1236788ade6204838d46487f3d 634
+module fn fn.wasm sha256:e0c8104748be9ac7b3d8763c6e149137a45b44779f3526f1e5a3367bf1a2d0a8 1275 kind=1
+module meta meta.wasm sha256:b9207a87c32da26707028ccb8dbc63e116023e20d0326f788586702a20995b38 648 kind=0
 leaf fn 0 " vs-tbox?"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
 leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "vs.core/rt-bind-stack"
 leaf fn 5 "vs.core/rt-seqn"
-leaf fn 6 "vs.core/rt-bind-fid"
-leaf fn 7 " vs-tbox-keys "
-leaf fn 8 "vs.core/prog-h-str1"
-leaf fn 9 "vs.core/rt-scat"
-leaf fn 10 "vs.core/rt-vec-in?"
-leaf fn 11 "vs.core/-c2-nth2"
-leaf fn 12 "vs.core/rt-var-set!"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/num-sub"
+leaf fn 8 "vs.core/rt-bind-fid"
+leaf fn 9 " vs-tbox-keys "
+leaf fn 10 "vs.core/prog-h-str1"
+leaf fn 11 "vs.core/rt-scat"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/rt-vec-in?"
+leaf fn 14 "vs.core/-c2-nth2"
+leaf fn 15 "vs.core/rt-var-set!"
+leaf meta 0 "vs.core/prog-h-tbox-drop!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-tbox-drop!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-bind-depth
 inline vs.core/prog-h-tbox-keys-key
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-nil"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-tbox-drop!" [] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :any "no-axiom vs.core/rt-nil"] [4 :let "d" [5 :any "no-axiom vs.core/prog-h-bind-depth"] [6 :if [7 :any "no-axiom <"] [8 :any "no-axiom vs.core/rt-nil"] [9 :let "kk" [10 :any "no-axiom vs.core/prog-h-tbox-keys-key"] [11 :let "ks" [12 :any "no-axiom vs.core/rt-var-find"] [13 :if [14 :any "no-axiom vs.core/rt-nil?"] [15 :any "no-axiom vs.core/rt-nil"] [16 :let "_" [17 :loop [["i" [18 :const 0]]] [19 :if [20 :any "no-axiom vs.core/rt-vec-in?"] [21 :let "_'1" [22 :any "no-axiom vs.core/rt-var-set!"] [23 :recur [24 :any "no-axiom +"]]] [25 :any "no-axiom vs.core/rt-nil"]]] [26 :any "no-axiom vs.core/rt-var-set!"]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

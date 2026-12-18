@@ -2,32 +2,46 @@ vs-record 1
 name vs.analyzer/eo-result-data
 source src/vs/analyzer.vs
 span sha256:c748845b10cfd6fb13b5eb112569ee2a6952befa1de9bcd30354b26687d0dac6 529
-module fn fn.wasm sha256:a5f01a0bb1d1a0ae6779697e98990285f6f21942093768e0d3b88b0045bd26e2 2153 kind=1
+module fn fn.wasm sha256:a9142dbd46aaaefa979e2b11bb4a57cad78abe2cd0b66767db11932bc0b4d1fb 4741 kind=1
+module meta meta.wasm sha256:e16edbb8785c144c3ceb4bd6b2dcaaf6654d8585a52b66e97fbb98bf6ff9e57e 666 kind=0
 leaf fn 0 "fresh"
-leaf fn 1 "values-equal"
-leaf fn 2 "\x02:fresh"
-leaf fn 3 "scalar"
-leaf fn 4 "\x02:scalar"
-leaf fn 5 "reuse:"
-leaf fn 6 "\x02:reuse"
-leaf fn 7 "vs.analyzer/eo-int"
-leaf fn 8 "vector"
-leaf fn 9 "alias:"
-leaf fn 10 "subs"
-leaf fn 11 "conj"
-leaf fn 12 "."
-leaf fn 13 "\x02:alias"
-leaf fn 14 "nth"
-leaf fn 15 "count"
-leaf fn 16 "@"
-leaf fn 17 "*"
-leaf fn 18 "keyword"
-leaf fn 19 "vs.core/rt-supersede"
-leaf fn 20 "\x02:shared"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "\x02:fresh"
+leaf fn 4 "scalar"
+leaf fn 5 "\x02:scalar"
+leaf fn 6 "reuse:"
+leaf fn 7 "\x02:reuse"
+leaf fn 8 "vs.analyzer/eo-int"
+leaf fn 9 "vector"
+leaf fn 10 "alias:"
+leaf fn 11 "vs.core/rt-text-subs3"
+leaf fn 12 "conj"
+leaf fn 13 "."
+leaf fn 14 "\x02:alias"
+leaf fn 15 "nth"
+leaf fn 16 "vs.core/rt-count-raw"
+leaf fn 17 "vs.core/char-count"
+leaf fn 18 "@"
+leaf fn 19 "*"
+leaf fn 20 "keyword"
+leaf fn 21 "vs.core/rt-supersede"
+leaf fn 22 "\x02:shared"
+leaf meta 0 "vs.analyzer/eo-result-data"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-result-data"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01r"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-split
 type 1 [:fn [[:string] [:or :keyword [:vec :keyword]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-result-data" ["r"] [1 :if [2 :any "no-axiom ="] [3 :const :kw] [4 :if [5 :any "no-axiom ="] [6 :const :kw] [7 :if [8 :any "no-axiom string-starts-with?"] [9 :any "no-axiom vector"] [10 :if [11 :any "no-axiom string-starts-with?"] [12 :let "s" [13 :call "vs.analyzer/eo-split" [14 :any "no-axiom substring-from"] [15 :const :other]] [16 :any "no-axiom vector"]] [17 :const :kw]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

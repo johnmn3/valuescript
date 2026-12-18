@@ -2,12 +2,26 @@ vs-record 1
 name vs.reader/read-string-all
 source src/vs/reader.vs
 span sha256:f25ce8bf463bcc79ec6ff805053821bff6e72afd9b48c2f6ea92053ffbf6ba53 80
-module fn fn.wasm sha256:03d5f6334d7505cd623f2625dd76f77b2451a2b450eb1ce2c8e8092069927933 389 kind=1
+module fn fn.wasm sha256:db03ec42443d984b8080ce6703f7043a68d846a4dd7b740f0dca3e1814777e83 439 kind=1
+module meta meta.wasm sha256:73743f3c656bd1ea9bb6d0535a98a39bb2e79a689439c6c6a3bae8dbe2e43ee6 683 kind=0
 leaf fn 0 "vs.reader/make-reader-all"
-leaf fn 1 "vs.reader/vs-read-all"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.reader/vs-read-all"
+leaf meta 0 "vs.reader/read-string-all"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01read-string-all"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01input"
+leaf meta 10 "\x01opts"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.reader/reader-accum-new"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/read-string-all" ["input" "opts"] [1 :call "vs.reader/vs-read-all" [2 :call "vs.reader/make-reader-all" [3 :var "input"] [4 :var "opts"]]]]
-cost none :callee 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

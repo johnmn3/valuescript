@@ -2,13 +2,27 @@ vs-record 1
 name vs.jit-wasm/w5-join-pos
 source src/vs/jit_wasm.vs
 span sha256:73b569a37bfb1d0238428c4a8c607ead48cd4977e84d8ce0301e28e8e098d793 436
-module fn fn.wasm sha256:a66785f4da2b7985f1a4417b9774ccc2ba58240aaf623fe219699898968c2ada 896 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit-wasm/w6-mt-host-f64"
-leaf fn 2 "vs.jit-wasm/w6-mt-host"
+module fn fn.wasm sha256:9a526b2c139c34a324a3a6b68e36bc22d6dcfeb6a4f36d36feb74cfc9026a9ac 2568 kind=1
+module meta meta.wasm sha256:3bf36e41d730a641e0a24e1f3fb303665eac1665fcdd50ea0daf17208d0cca89 672 kind=0
+leaf fn 0 "vs.jit-wasm/w6-mt-host-f64"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.jit-wasm/w6-mt-host"
+leaf meta 0 "vs.jit-wasm/w5-join-pos"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-join-pos"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Join t0 :long t2]] [:fn [[t0 t1] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-join-pos" ["a" "b"] [1 :if [2 :any "no-axiom ="] [3 :var "a"] [4 :if [5 :let "or__0" [6 :any "no-axiom ="] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :any "no-axiom ="]]] [11 :call "vs.jit-wasm/w6-mt-host-f64"] [12 :if [13 :let "or__0'1" [14 :any "no-axiom ="] [15 :if [16 :var "or__0'1"] [17 :var "or__0'1"] [18 :any "no-axiom ="]]] [19 :call "vs.jit-wasm/w6-mt-host"] [20 :const 124]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,0 +1,59 @@
+vs-record 1
+name vs.analyzer/caps-binders
+source src/vs/analyzer.vs
+span sha256:20ef071568d998d4d3320bbe9556478fc9afa3f4ae072ee393463b88083e30df 1492
+module fn fn.wasm sha256:1f4417be4a452bd7919febe353c8b24821373ca75c5932f33cf8c29e6d6f5234 6071 kind=1
+module meta meta.wasm sha256:cf5451bc516bb2df27142d20b64c35731a89c40c2152e7b1d16999ce703b1b98 662 kind=0
+leaf fn 0 "form-count"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 ""
+leaf fn 4 "let"
+leaf fn 5 "let*"
+leaf fn 6 "loop"
+leaf fn 7 "loop*"
+leaf fn 8 "binding"
+leaf fn 9 "when-let"
+leaf fn 10 "if-let"
+leaf fn 11 "doseq"
+leaf fn 12 "for"
+leaf fn 13 "dotimes"
+leaf fn 14 "with-open"
+leaf fn 15 "vs.core/rt-count-raw"
+leaf fn 16 "vs.core/char-count"
+leaf fn 17 "vs.core/rt-lng-bits"
+leaf fn 18 "nth"
+leaf fn 19 "vs.core/num-equals"
+leaf fn 20 "vs.analyzer/caps-syms-in"
+leaf fn 21 "vs.core/rt-setof-own"
+leaf fn 22 "fn"
+leaf fn 23 "fn*"
+leaf fn 24 "defn"
+leaf fn 25 "defn-"
+leaf fn 26 "defmacro"
+leaf fn 27 "vs.core/rt-vec-lit"
+leaf fn 28 "vs.core/num-lt"
+leaf fn 29 "vec"
+leaf fn 30 "vs.core/rt-set-assoc"
+leaf fn 31 "identity"
+leaf fn 32 "vs.analyzer/caps-binders"
+leaf fn 33 "vs.analyzer/form-set?"
+leaf meta 0 "vs.analyzer/caps-binders"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01caps-binders"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+inline vs.analyzer/caps-in?
+inline vs.analyzer/caps-set-into
+type 1 [:fn [[[:any [:no-summary "form-nth"]]] [:any [:no-summary "vs.core/rt-set-assoc"]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

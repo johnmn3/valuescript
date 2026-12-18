@@ -1,15 +1,27 @@
 vs-record 1
 name vs.core/prog-h-count-num
 source src/vs/core.vs
-span sha256:ea2ed034b05ce489b1ed48b8926c4d83a6a781de846843548a135424a68c6211 105
+span sha256:b15ea01e7cba44724c9509a253b1cbbc92f4229dbc966b9deaf379cb88449ba5 121
 module fn fn.wasm sha256:c3ebdc8899a1657f08546a05b7abef3670eeab1bd5f86c68dcd9f43a368e893f 842 kind=1
+module meta meta.wasm sha256:4a43f61c098bd98e7308efb4b087cdf61cb9aa16affd2eb40a8c976ac932bbcb 662 kind=0
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/num-float?"
 leaf fn 2 "vs.core/num-int?"
 leaf fn 3 "vs.core/num-double"
+leaf meta 0 "vs.core/prog-h-count-num"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-count-num"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/num-double"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-count-num" ["n"] [1 :if [2 :any "no-axiom vs.core/rt-num?"] [3 :if [4 :any "no-axiom vs.core/num-float?"] [5 :var "n"] [6 :if [7 :op "int?" ["raw"] [8 :var "n"]] [9 :var "n"] [10 :any "no-axiom vs.core/num-double"]]] [11 :var "n"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

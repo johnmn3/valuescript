@@ -2,22 +2,44 @@ vs-record 1
 name vs.wasm.backend/tk-disj
 source src/vs/wasm/backend.vs
 span sha256:1d0670e87f50b63b901b80a02970d8a767aea047ab0c51644d0e43ce7e41b6ec 429
-module fn fn.wasm sha256:01c8f446282a53d4c472a737da08157072f2f8a902c36c52673856546bf89d9f 1478 kind=1
-leaf fn 0 "vs.compiler-utils/form-count"
-leaf fn 1 "\x01wasm\x00="
-leaf fn 2 "\x01wasm\x00i32-load"
-leaf fn 3 "vs.compiler-utils/dsl-list2"
-leaf fn 4 "vs.compiler-utils/form-nth"
-leaf fn 5 "greater-or-equal"
-leaf fn 6 "less-than"
-leaf fn 7 "values-equal"
+module fn fn.wasm sha256:959b9b98157d13adee480640a974817091fbad214bfa8755a5d112676434edc9 1777 kind=1
+module meta meta.wasm sha256:9dd2578287bfe6077df1a82c51b70941238c00d8972e32b9bf20f178a29f920e 922 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "\x01wasm\x00i32-load"
+leaf fn 4 "vs.core/rt-flist2"
+leaf fn 5 "vs.form-runtime/formNth"
+leaf fn 6 "vs.core/num-ge"
+leaf fn 7 "vs.core/num-bnot"
 leaf fn 8 "\x01wasm\x00bit-xor"
-leaf fn 9 "vs.compiler-utils/dsl-list3"
-leaf fn 10 "\x01wasm\x00bit-or"
+leaf fn 9 "vs.core/rt-flist3"
+leaf fn 10 "\x01wasm\x00="
+leaf fn 11 "\x01wasm\x00bit-or"
+leaf meta 0 "vs.wasm.backend/tk-disj"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01tk-disj"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "(tk==k0)|(tk==k1)|\xe2\x80\xa6 \xe2\x80\x94 the running disjunction over the CID word @+0 of the operand form off, each key spelled as\x0a   wb/i32-const-int spells it"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01off"
+leaf meta 12 "\x01keys"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/form-count
+inline vs.compiler-utils/form-nth
 inline vs.wasm.backend/int-form
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1] [:or :nil t2]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/tk-disj" ["off" "keys"] [1 :loop [["i" [2 :const 0]] ["acc" [3 :const nil]]] [4 :if [5 :any "no-axiom <"] [6 :let "t" [7 :call "vs.compiler-utils/dsl-list3" [8 :any "op quote"] [9 :call "vs.compiler-utils/dsl-list2" [10 :any "op quote"] [11 :var "off"]] [12 :call "vs.wasm.backend/int-form" [13 :call "vs.compiler-utils/form-nth" [14 :var "keys"] [15 :var "i"]]]] [16 :recur [17 :any "no-axiom inc"] [18 :if [19 :any "no-axiom nil?"] [20 :var "t"] [21 :call "vs.compiler-utils/dsl-list3" [22 :any "op quote"] [23 :var "acc"] [24 :var "t"]]]]] [25 :var "acc"]]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

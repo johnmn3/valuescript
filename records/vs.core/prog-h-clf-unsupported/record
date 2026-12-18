@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-clf-unsupported
 source src/vs/core.vs
-span sha256:c53ca71fa871f6d2682fa9d50e0d0f88a496e0f9a964e8d2abee12bb4ae955a5 173
+span sha256:931823bd61fa35bbb6f9526aa6d4054416a3a34bf37693f770c74a513c197ba7 189
 module fn fn.wasm sha256:827eb550d2e1add880701c66faaf3bfbd77953434b8d1f332acac87eaeaaba92 571 kind=1
+module meta meta.wasm sha256:1dd084fd8fd2a0945d34d11f0f471b2d202ffc61ef71fd4a5dde72987a4e85be 675 kind=0
 leaf fn 0 "cl-format: the directive ~"
 leaf fn 1 "vs.core/rt-scat"
 leaf fn 2 " is not carried"
@@ -12,10 +13,21 @@ leaf fn 5 "java.lang.UnsupportedOperationException"
 leaf fn 6 "vs.core/rt-passoc"
 leaf fn 7 "\x02:message"
 leaf fn 8 "throw-error"
+leaf meta 0 "vs.core/prog-h-clf-unsupported"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-clf-unsupported"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ch"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-throwable
 type 1 [:all [t0] [] [:fn [[t0] :none]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-clf-unsupported" ["ch"] [1 :any "op throw"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

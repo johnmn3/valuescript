@@ -1,23 +1,39 @@
 vs-record 1
 name vs.core/prog-h-hof-pairs
 source src/vs/core.vs
-span sha256:40307a52309d05cfbc8f25f4196314b943ea13d67fa8f9ebb6736d6d539de51b 608
-module fn fn.wasm sha256:5ae705452f487a130782fc8f1eddcff05e7511173f52573a22e48b9fea2f6dfc 1199 kind=1
+span sha256:5c4b26271add8d29e6af9897c4606d05c9a5b463937a5e6d94124fc9ee4a9f63 640
+module fn fn.wasm sha256:8e9d366e3c44c8800cb2ce99e14b50e65b415e38e5a8a7e4c23fd97875fb2192 2858 kind=1
+module meta meta.wasm sha256:ddf4cf6f7495504b24b421a9205fec28133803501fa4230fd10ad3a6ccce61cb 686 kind=0
 leaf fn 0 "vs.core/prog--even?"
 leaf fn 1 "vs.core/rt-clo-name"
 leaf fn 2 "assoc!"
-leaf fn 3 "values-equal"
+leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "java.lang.IllegalArgumentException"
 leaf fn 5 "assoc expects even number of arguments after map/vector, found odd number"
 leaf fn 6 "vs.core/prog-h-throwable"
 leaf fn 7 "throw-error"
 leaf fn 8 "vs.core/rt-hof-at"
-leaf fn 9 "vs.core/rt-nil"
-leaf fn 10 "vs.core/rt-call3"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/rt-nil"
+leaf fn 11 "vs.core/rt-call3"
+leaf fn 12 "vs.core/num-lt"
+leaf meta 0 "vs.core/prog-h-hof-pairs"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-hof-pairs"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01o"
+leaf meta 11 "\x01n"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-hof-nth
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-hof-at"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-hof-pairs" ["f" "o" "n"] [1 :if [2 :if [3 :any "no-axiom vs.core/prog--even?"] [4 :if [5 :any "no-axiom ="] [6 :const :false] [7 :const :true]] [8 :const :false]] [9 :any "op throw"] [10 :loop [["i" [11 :const 1]] ["acc" [12 :any "no-axiom vs.core/rt-hof-at"]]] [13 :if [14 :any "no-axiom <"] [15 :recur [16 :any "no-axiom +"] [17 :any "no-axiom vs.core/rt-call3"]] [18 :var "acc"]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,22 +2,37 @@ vs-record 1
 name vs.jit-wasm/wuni-code-end
 source src/vs/jit_wasm.vs
 span sha256:7e58c06167a64d257c638d80d12e01f6c891e3a127936ae1aa2372692231620b 418
-module fn fn.wasm sha256:cdb1e4bddb9bac7c576b3ab382fa7f2db844009992612879e0c89d8e99b9aad2 4203 kind=1
+module fn fn.wasm sha256:e4380eebd536f3e6f518968286160d071004c2fd4810a838d03e75b3e36fb9ad 7885 kind=1
+module meta meta.wasm sha256:538a935acd1daf4b3af1cfaac8e0a1f1f8764d95b2d52f48dfedbec557bd479f 685 kind=0
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-length"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.jit-wasm/-ACCB-TK"
-leaf fn 4 "lookup-value"
-leaf fn 5 "greater-or-equal"
+leaf fn 2 "vs.jit-wasm/-ACCB-TK"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.core/num-ge"
 leaf fn 6 "vs.jit-wasm/emit-gap"
-leaf fn 7 "nth"
-leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-patch5"
-leaf fn 9 "\x02:ok"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "nth"
+leaf fn 9 "vs.core/num-sub"
+leaf fn 10 "vs.jit.wasm-builder/wasm-buffer-patch5"
+leaf fn 11 "\x02:ok"
+leaf meta 0 "vs.jit-wasm/wuni-code-end"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wuni-code-end"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01positions"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/wasm-buffer-length
 type 1 [:all [t0 t1 t2] [[:Seqable [:or :nil t1] t2]] [:fn [[t0 [:or :nil t1]] :keyword]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/wuni-code-end" ["mb" "positions"] [1 :let "_" [2 :call "vs.jit.wasm-builder/wasm-buffer-byte" [3 :var "mb"] [4 :const 11]] [5 :let "end-pos" [6 :call "vs.jit-wasm/wasm-buffer-length" [7 :var "mb"]] [8 :let "body-size" [9 :any "no-axiom -"] [10 :let "sec-size" [11 :any "no-axiom -"] [12 :let "_'1" [13 :call "vs.jit.wasm-builder/wasm-buffer-patch5" [14 :var "mb"] [15 :call "vs.jit-wasm/-vnth" [16 :var "positions"] [17 :const 2]] [18 :var "body-size"]] [19 :let "_'2" [20 :call "vs.jit.wasm-builder/wasm-buffer-patch5" [21 :var "mb"] [22 :call "vs.jit-wasm/-vnth" [23 :var "positions"] [24 :const 0]] [25 :var "sec-size"]] [26 :const :kw]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,10 +2,11 @@ vs-record 1
 name vs.analyzer/rd-f1-norm
 source src/vs/analyzer.vs
 span sha256:4026b644340bea6a391f02a7e7c6284b8c3cbb414bfa8d5b769d48f491bba928 480
-module fn fn.wasm sha256:a03b4158ce7dfecba59acf84f585e3be825fe1c2097baa746ae57b79ee458a17 2427 kind=1
+module fn fn.wasm sha256:4e4a1da72fcd439756ce8c250c721b2c860cadf4e2a31691e3971f934bf2ccf1 2451 kind=1
+module meta meta.wasm sha256:2d169630a22408ec29669b9def8236e90b67c766274a97d137f6decf1d5e72fd 671 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "values-equal"
-leaf fn 2 "greater-than"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "vs.core/num-gt"
 leaf fn 3 "js-nth"
 leaf fn 4 "reduce"
 leaf fn 5 "vs.analyzer/f1-core-head?"
@@ -16,12 +17,24 @@ leaf fn 9 "vs.reader-host/sym"
 leaf fn 10 "vs.analyzer/accumulator-3"
 leaf fn 11 "vs.analyzer/make-list"
 leaf fn 12 "vs.analyzer/accumulator-4"
+leaf meta 0 "vs.analyzer/rd-f1-norm"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rd-f1-norm"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01cx"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-direct-head?
 inline vs.analyzer/f6-direct-l3
 inline vs.analyzer/f6-direct-l4
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/rd-f1-norm" ["x" "cx"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :any "no-axiom ="] [5 :const :false]] [6 :if [7 :call "vs.analyzer/f6-direct-head?" [8 :var "x"] [9 :const :other] [10 :var "cx"]] [11 :let "c" [12 :any "no-axiom form-nth"] [13 :if [14 :if [15 :any "no-axiom form-list?"] [16 :any "no-axiom ="] [17 :const :false]] [18 :if [19 :call "vs.analyzer/f6-direct-head?" [20 :var "c"] [21 :const :other] [22 :var "cx"]] [23 :call "vs.analyzer/f6-direct-l4" [24 :any "no-axiom form-nth"] [25 :any "no-axiom form-nth"] [26 :any "no-axiom form-nth"] [27 :call "vs.analyzer/f6-direct-l3" [28 :call "vs.reader-host/sym" [29 :const :other] [30 :const :other]] [31 :any "no-axiom form-nth"] [32 :any "no-axiom form-nth"]]] [33 :var "x"]] [34 :var "x"]]] [35 :var "x"]] [36 :var "x"]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

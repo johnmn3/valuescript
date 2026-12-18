@@ -2,59 +2,83 @@ vs-record 1
 name vs.wasm.backend/d-emit-nilnot-pred
 source src/vs/wasm/backend.vs
 span sha256:40daeb2fd55ed8f7355cb4a635775a72380923a9e76830bb7ec295a0cac1a783 986
-module fn fn.wasm sha256:fe66c74953bad0a24ff4084dae7e3ed6ecb59599c8669c3344355edf718797df 2092 kind=1
-module clo-d9c2025c1da0a8a1 clo-d9c2025c1da0a8a1.wasm sha256:3546585d2c37e0a5f8861e7b738081f52e48850e695d8e0625866937636f15b7 528 kind=1 cid=clo-d9c2025c1da0a8a1 capc=1 argc=1
+module fn fn.wasm sha256:d722eae140afaa7efef7716d9634a41bf1f0a001a6c498b7500dceaba8c6ee49 1816 kind=1
+module clo-d9c2025c1da0a8a1 clo-d9c2025c1da0a8a1.wasm sha256:f5e0a937da6c26fe4205c959edaec52d30e30f025186db262a425e7beca31267 516 kind=1 cid=clo-d9c2025c1da0a8a1 capc=1 argc=1
+module meta meta.wasm sha256:16811f291733d1c6917e5af9c1070a5eb2adce4450fee5d1ece5581583461acc 1002 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
-leaf fn 2 "l"
-leaf fn 3 "str"
-leaf fn 4 "vs.reader-host/sym"
-leaf fn 5 "identity"
-leaf fn 6 "clo-d9c2025c1da0a8a1"
-leaf fn 7 "\x01wasm\x00bit-and"
-leaf fn 8 "\x01wasm\x00="
-leaf fn 9 "\x01wasm\x00i32-load"
-leaf fn 10 "vs.compiler-utils/dsl-list2"
-leaf fn 11 "vs.compiler-utils/dsl-list3"
-leaf fn 12 "\x02:offset"
-leaf fn 13 "vs.compiler-utils/dsl-list4"
-leaf fn 14 "\x01wasm\x00bit-or"
-leaf fn 15 "vs.jit-wasm/boxbool-fi"
-leaf fn 16 "\x01wasm\x00if"
-leaf fn 17 "\x02:-"
-leaf fn 18 "\x02:i32"
-leaf fn 19 "\x01wasm\x00zero?"
-leaf fn 20 "\x01wasm\x00local-tee"
-leaf fn 21 "vs.wasm.backend/d-host-operand-c"
-leaf fn 22 "\x01wasm\x00>=u"
-leaf fn 23 "\x01wasm\x00*"
-leaf fn 24 "\x01wasm\x00memory-size"
-leaf fn 25 "vs.compiler-utils/dsl-list1"
-leaf fn 26 "greater-or-equal"
-leaf fn 27 "less-than"
-leaf fn 28 "values-equal"
-leaf fn 29 "\x01wasm\x00bit-xor"
-leaf fn 30 "vs.compiler-utils/dsl-list6"
-leaf fn 31 "vs.wasm.backend/callee"
-leaf fn 32 "vs.compiler-utils/dsl-list*"
-leaf fn 33 "vs.wasm.backend/host-type"
-leaf fn 34 "lookup-value"
-leaf fn 35 "vs.compiler-utils/pair"
-leaf clo-d9c2025c1da0a8a1 0 "\x01wasm\x00bit-and"
-leaf clo-d9c2025c1da0a8a1 1 "\x01wasm\x00="
-leaf clo-d9c2025c1da0a8a1 2 "\x01wasm\x00i32-load"
-leaf clo-d9c2025c1da0a8a1 3 "vs.compiler-utils/dsl-list2"
-leaf clo-d9c2025c1da0a8a1 4 "vs.compiler-utils/dsl-list3"
-leaf clo-d9c2025c1da0a8a1 5 "\x02:offset"
-leaf clo-d9c2025c1da0a8a1 6 "vs.compiler-utils/dsl-list4"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "l"
+leaf fn 4 "str"
+leaf fn 5 "vs.reader-host/sym"
+leaf fn 6 "identity"
+leaf fn 7 "clo-d9c2025c1da0a8a1"
+leaf fn 8 "\x01wasm\x00bit-and"
+leaf fn 9 "\x01wasm\x00="
+leaf fn 10 "\x01wasm\x00i32-load"
+leaf fn 11 "vs.compiler-utils/dsl-list2"
+leaf fn 12 "vs.compiler-utils/dsl-list3"
+leaf fn 13 "\x02:offset"
+leaf fn 14 "vs.compiler-utils/dsl-list4"
+leaf fn 15 "\x01wasm\x00bit-or"
+leaf fn 16 "vs.core/rt-flist3"
+leaf fn 17 "vs.jit-wasm/boxbool-fi"
+leaf fn 18 "vs.wasm.backend/d-host-operand-c"
+leaf fn 19 "\x01wasm\x00local-tee"
+leaf fn 20 "\x01wasm\x00zero?"
+leaf fn 21 "vs.core/rt-flist2"
+leaf fn 22 "\x01wasm\x00memory-size"
+leaf fn 23 "vs.core/rt-flist1"
+leaf fn 24 "\x01wasm\x00bit-xor"
+leaf fn 25 "vs.core/rt-lng-bits"
+leaf fn 26 "\x01wasm\x00*"
+leaf fn 27 "\x01wasm\x00>=u"
+leaf fn 28 "\x01wasm\x00if"
+leaf fn 29 "\x02:-"
+leaf fn 30 "\x02:i32"
+leaf fn 31 "vs.core/rt-flist6"
+leaf fn 32 "vs.wasm.backend/callee"
+leaf fn 33 "vs.compiler-utils/dsl-list*"
+leaf fn 34 "vs.wasm.backend/host-type"
+leaf fn 35 "lookup-value"
+leaf clo-d9c2025c1da0a8a1 0 "\x01wasm\x00i32-load"
+leaf clo-d9c2025c1da0a8a1 1 "vs.core/rt-flist2"
+leaf clo-d9c2025c1da0a8a1 2 "\x01wasm\x00="
+leaf clo-d9c2025c1da0a8a1 3 "vs.core/rt-flist3"
+leaf clo-d9c2025c1da0a8a1 4 "\x02:offset"
+leaf clo-d9c2025c1da0a8a1 5 "vs.core/rt-flist4"
+leaf clo-d9c2025c1da0a8a1 6 "\x01wasm\x00bit-and"
+leaf meta 0 "vs.wasm.backend/d-emit-nilnot-pred"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-emit-nilnot-pred"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-nilnot-pred: (nil? x) / (not x) decoded natively over the operand's slab block (0 -> true, a handle ->\x0a   false, else the NIL (or, for not, BOOL_FALSE) CID word, both halves), boxed through r.bb -> [form mt]"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01operand"
+leaf meta 13 "\x01env"
+leaf meta 14 "\x01nil-only?"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list4
+inline vs.compiler-utils/dsl-list6
+inline vs.compiler-utils/pair
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/slab-end
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:or :boolean :nil]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-emit-nilnot-pred" ["cx" "operand" "env" "nil-only?"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "ts" [5 :call "vs.wasm.backend/lsym" [6 :any "no-axiom +"]] [7 :let "cid2" [8 :fn []] [9 :let "v" [10 :if [11 :var "nil-only?"] [12 :let "w" [13 :const -353703190] [14 :call "vs.compiler-utils/dsl-list3" [15 :any "op quote"] [16 :call "vs.compiler-utils/dsl-list3" [17 :any "op quote"] [18 :call "vs.compiler-utils/dsl-list2" [19 :any "op quote"] [20 :var "ts"]] [21 :var "w"]] [22 :call "vs.compiler-utils/dsl-list3" [23 :any "op quote"] [24 :call "vs.compiler-utils/dsl-list4" [25 :any "op quote"] [26 :var "ts"] [27 :const :kw] [28 :const 4]] [29 :var "w"]]]] [30 :call "vs.compiler-utils/dsl-list3" [31 :any "op quote"] [32 :let "w'1" [33 :const -353703190] [34 :call "vs.compiler-utils/dsl-list3" [35 :any "op quote"] [36 :call "vs.compiler-utils/dsl-list3" [37 :any "op quote"] [38 :call "vs.compiler-utils/dsl-list2" [39 :any "op quote"] [40 :var "ts"]] [41 :var "w'1"]] [42 :call "vs.compiler-utils/dsl-list3" [43 :any "op quote"] [44 :call "vs.compiler-utils/dsl-list4" [45 :any "op quote"] [46 :var "ts"] [47 :const :kw] [48 :const 4]] [49 :var "w'1"]]]] [50 :let "w'2" [51 :const -2004318072] [52 :call "vs.compiler-utils/dsl-list3" [53 :any "op quote"] [54 :call "vs.compiler-utils/dsl-list3" [55 :any "op quote"] [56 :call "vs.compiler-utils/dsl-list2" [57 :any "op quote"] [58 :var "ts"]] [59 :var "w'2"]] [60 :call "vs.compiler-utils/dsl-list3" [61 :any "op quote"] [62 :call "vs.compiler-utils/dsl-list4" [63 :any "op quote"] [64 :var "ts"] [65 :const :kw] [66 :const 4]] [67 :var "w'2"]]]]]] [68 :call "vs.compiler-utils/pair" [69 :call "vs.wasm.backend/call-fi" [70 :var "cx"] [71 :call "vs.jit-wasm/boxbool-fi" [72 :var "mb"]] [73 :call "vs.compiler-utils/dsl-list1" [74 :call "vs.compiler-utils/dsl-list6" [75 :any "op quote"] [76 :const :kw] [77 :const :kw] [78 :call "vs.compiler-utils/dsl-list2" [79 :any "op quote"] [80 :call "vs.compiler-utils/dsl-list3" [81 :any "op quote"] [82 :var "ts"] [83 :call "vs.wasm.backend/d-host-operand" [84 :var "cx"] [85 :var "operand"] [86 :var "env"]]]] [87 :const 1] [88 :call "vs.compiler-utils/dsl-list6" [89 :any "op quote"] [90 :const :kw] [91 :const :kw] [92 :call "vs.compiler-utils/dsl-list3" [93 :any "op quote"] [94 :var "ts"] [95 :call "vs.wasm.backend/slab-end"]] [96 :const 0] [97 :var "v"]]]]] [98 :any "op var"]]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] [:or :boolean :nil]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

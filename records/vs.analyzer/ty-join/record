@@ -3,13 +3,26 @@ name vs.analyzer/ty-join
 source src/vs/analyzer.vs
 span sha256:f17255ac9b2f11df1eeef402975f95bdf9e014e10f5f0dda547d2dc9ae1a52e4 126
 module fn fn.wasm sha256:a3e38de2cdf77df56b9c58ba3c8ab54b53c0aeda73de89d678b8453e707e894e 747 kind=1
+module meta meta.wasm sha256:625cfb978a7ae8fc257ba0d78fb468cb6ccb4b9a9b6d685a549256bf78ee4651 664 kind=0
 leaf fn 0 "vs.analyzer/ty-read"
 leaf fn 1 "vs.analyzer/ty-join-t"
 leaf fn 2 "vs.analyzer/ty-print"
+leaf meta 0 "vs.analyzer/ty-join"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-join"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-text
-type 1 [:fn [[:string :string] [:or :nil :string]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-join" ["a" "b"] [1 :let "ta" [2 :call "vs.analyzer/ty-read" [3 :var "a"]] [4 :let "tb" [5 :call "vs.analyzer/ty-read" [6 :var "b"]] [7 :if [8 :let "or__0" [9 :any "no-axiom nil?"] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :any "no-axiom nil?"]]] [14 :const nil] [15 :call "vs.analyzer/ty-text" [16 :call "vs.analyzer/ty-join-t" [17 :var "ta"] [18 :var "tb"]]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1] [[:Counted t0] [:Counted t1]] [:fn [[t0 t1] [:or :nil :string]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

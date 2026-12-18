@@ -2,12 +2,25 @@ vs-record 1
 name vs.jit-wasm/closed-count
 source src/vs/jit_wasm.vs
 span sha256:f389d791d70c747ed06e07d55dde504e2b1d1f6bd8f67e04386e326b37145a78 93
-module fn fn.wasm sha256:09df8ae04b19f09420fbce0ebb4331eb545bf6ad0a359a2219872409f7a113c1 569 kind=1
-leaf fn 0 "vs.jit-wasm/closed-at"
+module fn fn.wasm sha256:6d00ea9a740cc8c6bd1647f721b2fb75244577baca6dea1b291a035843d10317 622 kind=1
+module meta meta.wasm sha256:2f09d01295091c59bf3bb7ce01b2c0215917c0de07e1517f57a724e085d70807 665 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.jit-wasm/closed-at"
+leaf fn 2 "vs.core/num-lt"
+leaf meta 0 "vs.jit-wasm/closed-count"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01closed-count"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :long]]]
-typed 0 any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/closed-count" ["node"] [1 :loop [["k" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :var "k"] [6 :recur [7 :any "no-axiom +"]]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

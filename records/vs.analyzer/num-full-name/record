@@ -1,13 +1,14 @@
 vs-record 1
 name vs.analyzer/num-full-name
 source src/vs/analyzer.vs
-span sha256:791cb9e41239a9ad1c3f4f7d6a25fa0faaacaccef88f610f382b6661c0d4c7e0 768
-module fn fn.wasm sha256:08d1cf7a791fc9afcd8220f53b1924b933533d07ffa6c40cd8e941f00b0a8efc 6132 kind=1
-leaf fn 0 "vs.analyzer-scope/nsc-lang?"
-leaf fn 1 "vs.analyzer/cljs-lowering?"
+span sha256:32d38de04473418b431aae992566a0b6bb81e5e394b9dc912480fe927987eb71 818
+module fn fn.wasm sha256:1e34568c9ae18b5869102ea355344c413a6919661029cb1b8aba1d579bc25f53 6072 kind=1
+module meta meta.wasm sha256:2f37d8c84ddae26904802b884175735dd224a6e84e0a3d8c4f8ff5a08f48ad14 680 kind=0
+leaf fn 0 "vs.analyzer/cljs-lowering?"
+leaf fn 1 "vs.analyzer/num-exact-name"
 leaf fn 2 "clojure.core/"
 leaf fn 3 "float?"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "vs.core/num-float?"
 leaf fn 6 "double?"
 leaf fn 7 "integer?"
@@ -45,14 +46,26 @@ leaf fn 38 "vs.analyzer/num-decx-name"
 leaf fn 39 "vs.core/"
 leaf fn 40 "long-overflow-mode"
 leaf fn 41 "vs.core/long-overflow-mode--throw"
+leaf meta 0 "vs.analyzer/num-full-name"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01num-full-name"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ns"
+leaf meta 10 "\x01full"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/num-name
 inline vs.analyzer/num-ns?
 inline vs.analyzer/num-ovf-name
 inline vs.analyzer/num-predicate-name
 inline vs.analyzer/ovf-throw?
-type 1 [:all [t0] [] [:fn [[t0 :string] :string]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/num-full-name" ["ns" "full"] [1 :if [2 :call "vs.analyzer/num-ns?" [3 :var "ns"]] [4 :if [5 :any "no-axiom string-starts-with?"] [6 :let "t" [7 :call "vs.analyzer/num-ovf-name" [8 :var "ns"] [9 :call "vs.analyzer/num-name" [10 :any "no-axiom substring-from"]]] [11 :if [12 :var "t"] [13 :var "t"] [14 :var "full"]]] [15 :if [16 :any "no-axiom string-starts-with?"] [17 :let "b" [18 :any "no-axiom substring-from"] [19 :if [20 :call "vs.analyzer/num-name" [21 :var "b"]] [22 :var "b"] [23 :if [24 :if [25 :any "no-axiom ="] [26 :call "vs.analyzer/ovf-throw?" [27 :var "ns"]] [28 :const :false]] [29 :const :other] [30 :var "full"]]]] [31 :var "full"]]] [32 :if [33 :any "no-axiom string-starts-with?"] [34 :let "p" [35 :call "vs.analyzer/num-predicate-name" [36 :any "no-axiom substring-from"]] [37 :if [38 :var "p"] [39 :var "p"] [40 :var "full"]]] [41 :var "full"]]]]
-cost none :callee 2
+type 1 [:all [t0] [] [:fn [[t0 :string] [:any [:no-summary "vs.core/rt-text-subs3"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

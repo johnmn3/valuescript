@@ -2,15 +2,27 @@ vs-record 1
 name vs.analyzer/zh-upd!
 source src/vs/analyzer.vs
 span sha256:67276b4ba38c122b11997c153ac7ecb3d3c1f42835bb204e14a9b98c20686bbd 54
-module fn fn.wasm sha256:9d1759c8d11f7d7bf724d232a927f7404234f204f771f8328c2dec70400b0429 507 kind=1
+module fn fn.wasm sha256:abd30350158dcad4619e4eaf6e8a71a203a26c7a5d6463e8030bf6e3025c2f81 471 kind=1
+module meta meta.wasm sha256:073bfdcd1f8f0c10d459fda4b874c8fa6c3b6f05b211cc53a6bcf93e157ef496 636 kind=0
 leaf fn 0 "vs.analyzer/zh-upd"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "reset!"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "reset!"
+leaf meta 0 "vs.analyzer/zh-upd!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01zh-upd!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :long]]
 typed 0 >long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/zh-upd!" [] [1 :any "dom reset!"]]
-cost none :any 1
-layout value
+layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

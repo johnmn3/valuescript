@@ -1,0 +1,85 @@
+vs-record 1
+name vs.wasm.backend/d-emit-typed-self-call
+source src/vs/wasm/backend.vs
+span sha256:bd6c1a7ea2e7382c3b9aeff8e7667d995e4d08264085dadb1c715076454af7db 1398
+module fn fn.wasm sha256:85abb0e04adfa5684cfe919066b531c27d3ae47ed690f8a0a5a9242aa14149e8 4160 kind=1
+module clo-741a47cbb788e89e clo-741a47cbb788e89e.wasm sha256:4ec7c9c76114f5f2638b25edbc6768dcf837c697fbd105225fe213ead4888f7e 862 kind=1 cid=clo-741a47cbb788e89e capc=4 argc=1
+module meta meta.wasm sha256:1bb6f1b6be3200405bb1da6101fb34107c1aa993913703f47ee009d2d55417d7 1217 kind=0
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "nth"
+leaf fn 2 "identity"
+leaf fn 3 "vs.jit-wasm/w5-typed-park"
+leaf fn 4 "l"
+leaf fn 5 "str"
+leaf fn 6 "vs.reader-host/sym"
+leaf fn 7 "vs.core/rt-count-raw"
+leaf fn 8 "vs.core/char-count"
+leaf fn 9 "clo-741a47cbb788e89e"
+leaf fn 10 "vs.kernel-collections/reader_accum_new"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.kernel-collections/reader_accum_push"
+leaf fn 13 "vs.form-runtime/makeList"
+leaf fn 14 "vs.core/rt-flist3"
+leaf fn 15 "vs.form-runtime/formCount"
+leaf fn 16 "vs.form-runtime/formNth"
+leaf fn 17 "vs.core/num-lt"
+leaf fn 18 "\x01wasm\x00typed-self"
+leaf fn 19 "double"
+leaf fn 20 "vs.core/num-equals"
+leaf fn 21 "\x01wasm\x00i64-reinterpret-f64"
+leaf fn 22 "vs.core/rt-flist2"
+leaf fn 23 "\x01wasm\x00i32-wrap-i64"
+leaf fn 24 "long"
+leaf fn 25 "vs.wasm.backend/d-box-local"
+leaf fn 26 "\x01wasm\x00if"
+leaf fn 27 "\x02:-"
+leaf fn 28 "\x02:i32"
+leaf fn 29 "vs.core/rt-flist6"
+leaf fn 30 "\x01wasm\x00drop"
+leaf fn 31 "\x01wasm\x00do"
+leaf fn 32 "vs.wasm.backend/host-type"
+leaf fn 33 "lookup-value"
+leaf fn 34 "vs.core/rt-drop-own"
+leaf clo-741a47cbb788e89e 0 "nth"
+leaf clo-741a47cbb788e89e 1 "args"
+leaf clo-741a47cbb788e89e 2 "vs.jit-wasm/ir-get"
+leaf clo-741a47cbb788e89e 3 "long"
+leaf clo-741a47cbb788e89e 4 "vs.core/num-equals"
+leaf clo-741a47cbb788e89e 5 "vs.wasm.backend/d-emit-rung"
+leaf clo-741a47cbb788e89e 6 "double"
+leaf clo-741a47cbb788e89e 7 "vs.wasm.backend/d-host-operand-c"
+leaf meta 0 "vs.wasm.backend/d-emit-typed-self-call"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-emit-typed-self-call"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "jw/w5-emit-typed-self-call (THE INSTANCE'S SELF-CALL): the instance itself at funcidx fi over the arguments raw at the\x0a   signature's valtypes, no name leaf \xe2\x80\x94 `(wasm/typed-self l<p> fi sig arg\xe2\x80\xa6)`, which vs.wasm.encode writes as the arguments,\x0a   `call fi` and the payload set into the park, the tag left; then tag 1 the handle, tag 0 the scalar boxed once, an any\x0a   result the handle whatever the tag -> [form mt]"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01node"
+leaf meta 13 "\x01env"
+leaf meta 14 "\x01sig"
+leaf meta 15 "\x01fi"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "list"
+leaf meta 18 "zipmap"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list*
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list6
+inline vs.compiler-utils/form-concat
+inline vs.compiler-utils/form-range
+inline vs.compiler-utils/pair
+inline vs.jit-wasm/call-arg
+inline vs.wasm.backend/cx-mb
+inline vs.wasm.backend/d-host-operand
+inline vs.wasm.backend/lsym
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :none :none] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

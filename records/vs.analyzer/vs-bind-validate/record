@@ -1,44 +1,66 @@
 vs-record 1
 name vs.analyzer/vs-bind-validate
 source src/vs/analyzer.vs
-span sha256:f79b95362dcdded9e4bc12c78478c8fe86dec8b47ca7983aa2c8003ea87bc676 1855
-module fn fn.wasm sha256:42e08a4cd8d1c5fe2eab13e29e2b71b920149665cafb26438cc1bc989fc73201 6509 kind=1
+span sha256:cbd537059b19fac535e693338e9cd9fa5b58ba55dcac47ecf8cb7d3cf58713a8 1880
+module fn fn.wasm sha256:cdf9575c5b642daa265e23deceaf7545de214f61baa7e8f5321632e33e125df7 9047 kind=1
+module meta meta.wasm sha256:c2efdde62b4ea6f53bb57d4e7536e04741f2317da945ec6937702a8febe7c6af 722 kind=0
 leaf fn 0 "vs.analyzer-scope/nsmod-ns"
 leaf fn 1 "vs.analyzer-scope/nsmod-alias"
 leaf fn 2 "vs.analyzer-scope/nsmod-bind"
 leaf fn 3 "vs.analyzer/vs-bind-map-entries"
 leaf fn 4 "form-count"
 leaf fn 5 "vs.analyzer/reader-accum-new"
-leaf fn 6 "js-nth"
-leaf fn 7 "vs.analyzer/bind-entry-key"
-leaf fn 8 "."
-leaf fn 9 "str"
-leaf fn 10 "vs.analyzer/vs-form-to-string"
-leaf fn 11 "subs"
-leaf fn 12 "values-equal"
-leaf fn 13 "vs.analyzer/bind-entry-sig"
-leaf fn 14 "vs.analyzer/vs-bind-sig-types"
-leaf fn 15 ":require-wasm "
-leaf fn 16 " \xe2\x80\x94 :bind "
-leaf fn 17 ": the key names alias "
-leaf fn 18 ", this module's alias is "
-leaf fn 19 "vs.reader/reader-error!"
-leaf fn 20 ": "
-leaf fn 21 "vs.analyzer-scope/nsmod-from"
-leaf fn 22 " has no function export \""
-leaf fn 23 "\" (its functions: "
-leaf fn 24 "vs.analyzer/reader-accum-push"
-leaf fn 25 ""
-leaf fn 26 " "
-leaf fn 27 ")"
-leaf fn 28 "vs.core/rt-scat"
-leaf fn 29 "vs.analyzer/vs-bind-check-types"
-leaf fn 30 "identity"
-leaf fn 31 " declares "
-leaf fn 32 "vs.analyzer/vs-sig-text"
-leaf fn 33 "; the module's "
-leaf fn 34 " is "
-leaf fn 35 "vs.analyzer/accumulator-push"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "js-nth"
+leaf fn 9 "vs.analyzer/bind-entry-key"
+leaf fn 10 "."
+leaf fn 11 "str"
+leaf fn 12 "vs.analyzer/vs-form-to-string"
+leaf fn 13 "vs.core/num-ge"
+leaf fn 14 "vs.core/num-add"
+leaf fn 15 "vs.core/byte-subs"
+leaf fn 16 "vs.core/num-equals"
+leaf fn 17 "vs.analyzer/bind-entry-sig"
+leaf fn 18 "vs.analyzer/vs-bind-sig-types"
+leaf fn 19 ":require-wasm "
+leaf fn 20 " \xe2\x80\x94 :bind "
+leaf fn 21 ": the key names alias "
+leaf fn 22 ", this module's alias is "
+leaf fn 23 "vs.reader/reader-error!"
+leaf fn 24 ": "
+leaf fn 25 "vs.analyzer-scope/nsmod-from"
+leaf fn 26 " has no function export \""
+leaf fn 27 "\" (its functions: "
+leaf fn 28 "vs.analyzer/reader-accum-push"
+leaf fn 29 ""
+leaf fn 30 " "
+leaf fn 31 ")"
+leaf fn 32 "vs.core/rt-scat"
+leaf fn 33 "vs.analyzer/vs-bind-check-types"
+leaf fn 34 "identity"
+leaf fn 35 " declares "
+leaf fn 36 "vs.analyzer/vs-sig-text"
+leaf fn 37 "; the module's "
+leaf fn 38 " is "
+leaf fn 39 "vs.analyzer/accumulator-push"
+leaf meta 0 "vs.analyzer/vs-bind-validate"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-bind-validate"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01wm"
+leaf meta 10 "\x01types"
+leaf meta 11 "\x01ftypes"
+leaf meta 12 "\x01exports"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-compile-error!
 inline vs.analyzer/vs-join-names
 inline vs.analyzer/vs-str-index
@@ -47,8 +69,5 @@ inline vs.analyzer/vs-types-eq?
 inline vs.analyzer/wm-export-names
 inline vs.analyzer/wm-sig
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.analyzer/reader-accum-new"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-bind-validate" ["wm" "types" "ftypes" "exports"] [1 :let "mns" [2 :call "vs.analyzer-scope/nsmod-ns" [3 :var "wm"]] [4 :let "alias" [5 :call "vs.analyzer-scope/nsmod-alias" [6 :var "wm"]] [7 :let "entries" [8 :call "vs.analyzer/vs-bind-map-entries" [9 :call "vs.analyzer-scope/nsmod-bind" [10 :var "wm"]]] [11 :let "n" [12 :any "no-axiom form-count"] [13 :let "out" [14 :call "vs.analyzer/reader-accum-new"] [15 :loop [["i" [16 :const 0]]] [17 :if [18 :any "no-axiom <"] [19 :let "ent" [20 :any "no-axiom form-nth"] [21 :let "k" [22 :call "vs.analyzer/bind-entry-key" [23 :var "ent"]] [24 :let "key-name" [25 :if [26 :any "no-axiom reader-symbol?"] [27 :call "vs.analyzer/vs-sym-text" [28 :var "k"]] [29 :call "vs.analyzer/vs-form-to-string" [30 :var "k"]]] [31 :let "dot" [32 :call "vs.analyzer/vs-str-index" [33 :var "key-name"] [34 :const :other]] [35 :let "nm" [36 :if [37 :any "no-axiom <"] [38 :var "key-name"] [39 :any "no-axiom substring-from"]] [40 :let "ap" [41 :if [42 :any "no-axiom <"] [43 :const nil] [44 :any "no-axiom subs"]] [45 :let "sig" [46 :call "vs.analyzer/wm-sig" [47 :var "types"] [48 :var "ftypes"] [49 :var "exports"] [50 :var "nm"]] [51 :let "d" [52 :call "vs.analyzer/vs-bind-sig-types" [53 :call "vs.analyzer/bind-entry-sig" [54 :var "ent"]]] [55 :let "_" [56 :if [57 :let "and__0" [58 :var "alias"] [59 :if [60 :var "and__0"] [61 :let "and__1" [62 :var "ap"] [63 :if [64 :var "and__1"] [65 :any "no-axiom not"] [66 :var "and__1"]]] [67 :var "and__0"]]] [68 :call "vs.analyzer/vs-compile-error!" [69 :any "no-axiom str"]] [70 :const nil]] [71 :let "_'1" [72 :if [73 :any "no-axiom nil?"] [74 :call "vs.analyzer/vs-compile-error!" [75 :any "no-axiom str"]] [76 :const nil]] [77 :let "_'2" [78 :call "vs.analyzer/vs-bind-check-types" [79 :var "mns"] [80 :var "key-name"] [81 :var "d"]] [82 :let "_'3" [83 :if [84 :any "no-axiom not"] [85 :call "vs.analyzer/vs-compile-error!" [86 :any "no-axiom str"]] [87 :const nil]] [88 :let "_'4" [89 :call "vs.analyzer/accumulator-push" [90 :var "out"] [91 :var "nm"]] [92 :recur [93 :any "no-axiom +"]]]]]]]]]]]]]]] [94 :var "out"]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

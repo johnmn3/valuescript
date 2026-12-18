@@ -1,23 +1,39 @@
 vs-record 1
 name vs.wasm.encode/ascii
 source src/vs/wasm/encode.vs
-span sha256:d4ab80ec01f7935d743c22966c33aa08a8a2ff162b1e978a3c51c4ce20d63f52 146
-module fn fn.wasm sha256:3aa5fd69d8ed2233f7cc378074ae686fa4188abf15a5885fe679a96a8583536e 802 kind=1
-leaf fn 0 "count"
+span sha256:ac9b0354c9cc3a6634eae057662dd006aca5941177c2c93e6168fb2421603e92 159
+module fn fn.wasm sha256:72f0245ae006d72cf2d206152783b4d1640c81a5026cf14b417d36bf054c0b45 1332 kind=1
+module meta meta.wasm sha256:110c05089e6d9fec310bcce56542b5e2658325387be18b5600f192d0bf3a09f2 713 kind=0
+leaf fn 0 "vs.core/byte-count"
 leaf fn 1 "vs.wasm.encode/__vs-rt-strleaf"
 leaf fn 2 "vs.core/rt-scope-open-mark"
-leaf fn 3 "vs.core/rt-str-byte-at"
-leaf fn 4 "vs.wasm.encode/od-byte-state"
-leaf fn 5 "lookup-value"
-leaf fn 6 "deref"
-leaf fn 7 "second"
-leaf fn 8 "aget"
-leaf fn 9 "vs.wasm.encode/__vs-rt-strput"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/rt-str-byte-at"
+leaf fn 5 "vs.wasm.encode/od-byte-state"
+leaf fn 6 "lookup-value"
+leaf fn 7 "deref"
+leaf fn 8 "second"
+leaf fn 9 "aget"
+leaf fn 10 "vs.wasm.encode/__vs-rt-strput"
+leaf fn 11 "vs.core/num-lt"
+leaf meta 0 "vs.wasm.encode/ascii"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ascii"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/od-leaf
 inline vs.wasm.encode/od-put8
-type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.wasm.encode/__vs-rt-strleaf"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/ascii" ["s"] [1 :let "n" [2 :any "no-axiom count"] [3 :let "out" [4 :call "vs.wasm.encode/od-leaf" [5 :var "n"]] [6 :let "_" [7 :loop [["i" [8 :const 0]]] [9 :if [10 :any "no-axiom <"] [11 :let "_'1" [12 :call "vs.wasm.encode/od-put8" [13 :var "out"] [14 :var "i"] [15 :any "no-axiom vs.core/rt-str-byte-at"]] [16 :recur [17 :any "no-axiom inc"]]] [18 :const nil]]] [19 :var "out"]]]]]
-cost none :any 2
+type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.wasm.encode/__vs-rt-strleaf"]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

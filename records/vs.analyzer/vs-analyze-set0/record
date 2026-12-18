@@ -1,21 +1,38 @@
 vs-record 1
 name vs.analyzer/vs-analyze-set0
 source src/vs/analyzer.vs
-span sha256:c1b64f9826f566d9f748479ffe6ed5e6d68e62beb9973de8e3506117a87bc14c 561
-module fn fn.wasm sha256:1008209196015324911d7617acf510b3081c217ff3c6ef33f1fbe6051d8334f6 999 kind=1
+span sha256:d50850f4b98172ce9867bbe5231e5792240cea6c5f705e0ef68998a55e27373b 585
+module fn fn.wasm sha256:831098fa771f471e624665fafffd42af72360efe704931552837b279ed6f9bc8 1239 kind=1
+module meta meta.wasm sha256:198df7570d4d5eb7b31ba03a6be8997c6040df6897074a07c48f8330b9de580f 715 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "vs.analyzer/rtail"
 leaf fn 3 "lookup-value"
 leaf fn 4 "deref"
 leaf fn 5 "reset!"
-leaf fn 6 "js-nth"
-leaf fn 7 "vs.analyzer/vs-analyze-child"
-leaf fn 8 "vs.analyzer/reader-accum-push"
-leaf fn 9 "vs.analyzer/form-vec"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[:string [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-set-node"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-analyze-set0" ["form" "scope" "ns" "opts"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "items" [4 :call "vs.analyzer/reader-accum-new"] [5 :let "t" [6 :any "dom deref"] [7 :let "_" [8 :any "dom reset!"] [9 :loop [["i" [10 :const 0]]] [11 :if [12 :any "no-axiom <"] [13 :let "_'1" [14 :call "vs.analyzer/reader-accum-push" [15 :var "items"] [16 :call "vs.analyzer/vs-analyze-child" [17 :any "no-axiom form-nth"] [18 :var "scope"] [19 :var "ns"] [20 :var "opts"] [21 :var "i"]]] [22 :recur [23 :any "no-axiom +"]]] [24 :let "_'2" [25 :any "dom reset!"] [26 :call "vs.analyzer/make-set-node" [27 :call "vs.analyzer/form-vec" [28 :var "items"]]]]]]]]]]]
-cost none :any 2
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "js-nth"
+leaf fn 9 "vs.analyzer/vs-analyze-child"
+leaf fn 10 "vs.analyzer/reader-accum-push"
+leaf fn 11 "vs.analyzer/form-vec"
+leaf meta 0 "vs.analyzer/vs-analyze-set0"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-analyze-set0"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01opts"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t0] :boolean t2] [:Join [:or :nil t1] :nil t3]] [:fn [[[:any :call-any] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-set-node"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

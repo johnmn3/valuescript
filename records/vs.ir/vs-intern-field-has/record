@@ -2,11 +2,24 @@ vs-record 1
 name vs.ir/vs-intern-field-has
 source src/vs/ir.vs
 span sha256:2cdfd3979c75aefde13c33b055c99a47237cf3086f962ae17db451e776379258 106
-module fn fn.wasm sha256:839c78234664c7769785a85707b3625c4cb99120c6b756b1c748d36eae449d38 449 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:f8a541ab27221864a418678f8b8749506c5657ba879d563fcd1d4dc992f45dfc 473 kind=1
+module meta meta.wasm sha256:df41640a1761bf5f32631951c4d359de2ba9ee2d81aa05b43894b381c6970931 696 kind=0
+leaf fn 0 "vs.core/num-equals"
+leaf meta 0 "vs.ir/vs-intern-field-has"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.ir"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-intern-field-has"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01intern-field"
+leaf meta 10 "\x01field-name"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.ir/vs-intern-field-has" ["intern-field" "field-name"] [1 :if [2 :var "intern-field"] [3 :any "no-axiom ="] [4 :const :false]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

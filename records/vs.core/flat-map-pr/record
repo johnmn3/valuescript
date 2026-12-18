@@ -1,27 +1,43 @@
 vs-record 1
 name vs.core/flat-map-pr
 source src/vs/core.vs
-span sha256:f3c9320191fb479f867f6aac5e4a28f4e6a541db23e85a8667adcd44516f30b6 477
-module fn fn.wasm sha256:01d8e70983cb6a14d31a8a33c48206402e43cb3cb7523a98081ad6fc5e7bc8c8 1931 kind=1
+span sha256:68ff25979f4713f3b8d94002043eacda8af84ec9283124cbadc8366d62b1211f 525
+module fn fn.wasm sha256:233b9967394fe8b5471d335903d2960842cc3025179934fe3d597e231e0b435b 3123 kind=1
+module meta meta.wasm sha256:69848e648754f0f8d7f4d7a9445afc011cae5153381545aa05448c6624926e68 670 kind=0
 leaf fn 0 "vs.core/flat-map-geom"
 leaf fn 1 "vs.core/rt-seqat"
-leaf fn 2 "{}"
-leaf fn 3 "{"
-leaf fn 4 "mmap/i32"
-leaf fn 5 "vs.core/rt-struct-get"
-leaf fn 6 "vs.core/rt-ssub"
-leaf fn 7 "values-equal"
-leaf fn 8 ", "
-leaf fn 9 "vs.core/rt-scat"
-leaf fn 10 "vs.core/vs-pr-str"
-leaf fn 11 " "
-leaf fn 12 "vs.core/flat-map-row-g"
-leaf fn 13 "}"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "{}"
+leaf fn 4 "{"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "mmap/i32"
+leaf fn 8 "vs.core/num-sub"
+leaf fn 9 "vs.core/rt-struct-get"
+leaf fn 10 "vs.core/rt-ssub"
+leaf fn 11 ", "
+leaf fn 12 "vs.core/rt-scat"
+leaf fn 13 "vs.core/vs-pr-str"
+leaf fn 14 " "
+leaf fn 15 "vs.core/flat-map-row-g"
+leaf fn 16 "}"
+leaf meta 0 "vs.core/flat-map-pr"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01flat-map-pr"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01fm"
+leaf meta 10 "\x01print?"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/flat-map-key
 inline vs.core/flat-map-ord
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-ssub"]] [:or :boolean :nil]] [:any [:no-summary "vs.core/rt-scat"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/flat-map-pr" ["fm" "print?"] [1 :let "g" [2 :any "no-axiom vs.core/flat-map-geom"] [3 :let "n" [4 :any "no-axiom vs.core/rt-seqat"] [5 :if [6 :any "no-axiom <"] [7 :const :other] [8 :loop [["j" [9 :const 0]] ["acc" [10 :const :other]]] [11 :if [12 :any "no-axiom <"] [13 :let "i" [14 :any "no-axiom vs.core/flat-map-ord"] [15 :let "k" [16 :any "no-axiom vs.core/flat-map-key"] [17 :recur [18 :any "no-axiom +"] [19 :any "no-axiom vs.core/rt-scat"]]]] [20 :any "no-axiom vs.core/rt-scat"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

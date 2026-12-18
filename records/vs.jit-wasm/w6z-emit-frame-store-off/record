@@ -2,22 +2,41 @@ vs-record 1
 name vs.jit-wasm/w6z-emit-frame-store-off
 source src/vs/jit_wasm.vs
 span sha256:67f6c2b99b5c98c89d038a983ff5e19c5b3ac7f135abefdafe72507d48b406fb 1022
-module fn fn.wasm sha256:fccbcb6f22901fb392380562f03e8bcc2d33d09d850f132ab8d060265414d497 1064 kind=1
+module fn fn.wasm sha256:29105720ed7c890c74061bcbf07603db15bdfa123d9852665cbdd8a4294e2a23 1185 kind=1
+module meta meta.wasm sha256:008bb1eb05b2c3d1a99cd1d1b5ad1e45bae990eca626f0840335402c694927f2 716 kind=0
 leaf fn 0 "vs.jit-wasm/w5-env-get"
-leaf fn 1 "vs.jit-wasm/numbox-scratch"
-leaf fn 2 "vs.jit-wasm/w6-emit-host-operand-c"
-leaf fn 3 "vs.jit.wasm-builder/local-tee"
-leaf fn 4 "vs.jit.wasm-builder/local-get"
-leaf fn 5 "vs.jit.wasm-builder/i32-load"
-leaf fn 6 "vs.jit.wasm-builder/i32-const"
-leaf fn 7 "vs.jit.wasm-builder/i32-ne"
-leaf fn 8 "vs.jit.wasm-builder/i32-mul"
-leaf fn 9 "\x02:ok"
+leaf fn 1 "vs.core/num-le"
+leaf fn 2 "vs.core/num-sub"
+leaf fn 3 "vs.core/num-ge"
+leaf fn 4 "vs.jit-wasm/numbox-scratch"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "vs.jit-wasm/w6-emit-host-operand-c"
+leaf fn 8 "vs.jit.wasm-builder/local-tee"
+leaf fn 9 "vs.jit.wasm-builder/local-get"
+leaf fn 10 "vs.jit.wasm-builder/i32-load"
+leaf fn 11 "vs.jit.wasm-builder/i32-const"
+leaf fn 12 "vs.jit.wasm-builder/i32-ne"
+leaf fn 13 "vs.jit.wasm-builder/i32-mul"
+leaf fn 14 "\x02:ok"
+leaf meta 0 "vs.jit-wasm/w6z-emit-frame-store-off"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w6z-emit-frame-store-off"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01node"
+leaf meta 11 "\x01env"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-i32-scratch
 inline vs.jit-wasm/w6-emit-host-operand
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t4] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t5]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] :keyword]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w6z-emit-frame-store-off" ["mb" "node" "env"] [1 :let "s" [2 :call "vs.jit-wasm/w5-i32-scratch" [3 :var "mb"] [4 :var "env"]] [5 :let "_" [6 :call "vs.jit-wasm/w6-emit-host-operand" [7 :var "mb"] [8 :var "node"] [9 :var "env"]] [10 :let "_'1" [11 :call "vs.jit.wasm-builder/local-tee" [12 :var "mb"] [13 :var "s"]] [14 :let "_'2" [15 :call "vs.jit.wasm-builder/local-get" [16 :var "mb"] [17 :var "s"]] [18 :let "_'3" [19 :call "vs.jit.wasm-builder/i32-load" [20 :var "mb"] [21 :const 2] [22 :const 0]] [23 :let "_'4" [24 :call "vs.jit.wasm-builder/i32-const" [25 :var "mb"] [26 :const -353703190]] [27 :let "_'5" [28 :call "vs.jit.wasm-builder/i32-ne" [29 :var "mb"]] [30 :let "_'6" [31 :call "vs.jit.wasm-builder/i32-mul" [32 :var "mb"]] [33 :const :kw]]]]]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] :keyword]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

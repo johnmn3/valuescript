@@ -1,15 +1,16 @@
 vs-record 1
 name vs.core/prog--offer!--2
 source src/vs/core.vs
-span sha256:b274643de1fb3d12174b0f5dd6add70571042ca67e1932cbb2d4fbeccdbc8224 470
-module fn fn.wasm sha256:d1cebd58b2e6015aa33610eb7756efc82db7ff779dd47ca17148c04dcbd03046 1356 kind=1
-module clo-375c09620f9a5429 clo-375c09620f9a5429.wasm sha256:dbaa1dadd3491a605de346c645b096c4328f3937001e6670ac4b79a06dd7e140 832 kind=1 cid=clo-375c09620f9a5429 capc=0 argc=1
+span sha256:a453997b2da1f501a52568a02f65bbca73a41db828dedbc2b0b6aff3b5d3048e 494
+module fn fn.wasm sha256:7ab422206598060fb59c5624e408ae3bd9c1c7823ff377e29b1db6b7d39b77d1 1660 kind=1
+module clo-375c09620f9a5429 clo-375c09620f9a5429.wasm sha256:b8ba31cc1a68229bc29bf3c68621412fd62645af49c5ae027217e29160724933 1136 kind=1 cid=clo-375c09620f9a5429 capc=0 argc=1
+module meta meta.wasm sha256:e99a8d980dd52ec812cc25699a1f24b9d76c037cbf0aa95b250231fe8321b7ab 672 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "vs.core/rt-nil"
 leaf fn 3 "vs.core/-c2-get3"
 leaf fn 4 "vs.thread/Stream"
-leaf fn 5 "values-equal"
+leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "vs.core/rt-map0"
 leaf fn 7 "java.lang.ClassCastException"
 leaf fn 8 "vs.core/rt-passoc"
@@ -24,18 +25,35 @@ leaf fn 16 "\x02:closed"
 leaf fn 17 "vs.core/rt-truthy?"
 leaf fn 18 "\x02:takers"
 leaf fn 19 "vs.core/rt-vcount"
-leaf fn 20 "vs.core/prog--vfuture-resolve--2"
+leaf fn 20 "vs.core/rt-lng-bits"
+leaf fn 21 "vs.core/prog--vfuture-resolve--2"
 leaf clo-375c09620f9a5429 0 "\x02:takers"
 leaf clo-375c09620f9a5429 1 "vs.core/rt-nil"
 leaf clo-375c09620f9a5429 2 "vs.core/-c2-get3"
 leaf clo-375c09620f9a5429 3 "\x02:closed"
 leaf clo-375c09620f9a5429 4 "vs.core/rt-truthy?"
 leaf clo-375c09620f9a5429 5 "vs.core/rt-vcount"
-leaf clo-375c09620f9a5429 6 "values-equal"
-leaf clo-375c09620f9a5429 7 "vs.core/rt-vslice"
-leaf clo-375c09620f9a5429 8 "\x02:putters"
-leaf clo-375c09620f9a5429 9 "vs.core/rt-map0"
-leaf clo-375c09620f9a5429 10 "vs.core/rt-passoc"
+leaf clo-375c09620f9a5429 6 "vs.core/rt-lng-bits"
+leaf clo-375c09620f9a5429 7 "vs.core/num-equals"
+leaf clo-375c09620f9a5429 8 "vs.core/rt-vslice"
+leaf clo-375c09620f9a5429 9 "\x02:putters"
+leaf clo-375c09620f9a5429 10 "vs.core/rt-map0"
+leaf clo-375c09620f9a5429 11 "vs.core/rt-passoc"
+leaf meta 0 "vs.core/prog--offer!--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--offer!--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01v"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--swap-vals!--2
 inline vs.core/prog-h-stream-cell
 inline vs.core/prog-h-stream-check
@@ -43,8 +61,5 @@ inline vs.core/prog-h-stream-closed?
 inline vs.core/prog-h-stream-pop-taker
 inline vs.core/prog-h-stream-takers
 type 1 [:all [t0] [] [:fn [[[:any :call-any] t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--offer!--2" ["s" "v"] [1 :let "_" [2 :any "no-axiom vs.core/prog-h-stream-check"] [3 :let "old" [4 :any "no-axiom vs.core/rt-seqat"] [5 :if [6 :any "no-axiom vs.core/prog-h-stream-closed?"] [7 :const :false] [8 :let "ts" [9 :any "no-axiom vs.core/prog-h-stream-takers"] [10 :if [11 :any "no-axiom ="] [12 :const :false] [13 :let "_'1" [14 :any "no-axiom vs.core/prog--vfuture-resolve--2"] [15 :const :true]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

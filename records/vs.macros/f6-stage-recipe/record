@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/f6-stage-recipe
 source src/vs/macros.vs
 span sha256:97c47a90ecf8adbfcb9067f8e19d3a2a956d8f993580a07f40d21e075bedde11 921
-module fn fn.wasm sha256:109edcb9378ef513dd88ad87608bc217145e79e305552b01fbe9a6469e41bf0b 9378 kind=1
+module fn fn.wasm sha256:86a5d4b8549ce816b72e057ba4d14913e7b5347a9ab838a4e21499d618a7b76a 10721 kind=1
+module meta meta.wasm sha256:4f7ae0947e3c6fecaf61f63c0e0185819a7999b1b8deb4df1cd64998cff8ceee 668 kind=0
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "map"
@@ -19,13 +20,26 @@ leaf fn 12 "split-merge"
 leaf fn 13 "distinct"
 leaf fn 14 "comp"
 leaf fn 15 "vs.form-runtime/formCount"
-leaf fn 16 "vs.macros/f6-stage-recipe"
-leaf fn 17 "sequential"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "vs.macros/f6-stage-recipe"
+leaf fn 18 "sequential"
+leaf fn 19 "vs.core/num-lt"
+leaf meta 0 "vs.macros/f6-stage-recipe"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-stage-recipe"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01stage"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 inline vs.macros/f6-sym-named?
 type 1 [:fn [[[:any [:interop "undefined"]]] [:or :nil :string]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/f6-stage-recipe" ["stage"] [1 :if [2 :call "vs.form-runtime/isList" [3 :var "stage"]] [4 :let "h" [5 :call "vs.macros/-fnth" [6 :var "stage"] [7 :const 0]] [8 :if [9 :call "vs.macros/f6-sym-named?" [10 :var "h"] [11 :const :other]] [12 :const :other] [13 :if [14 :call "vs.macros/f6-sym-named?" [15 :var "h"] [16 :const :other]] [17 :const :other] [18 :if [19 :call "vs.macros/f6-sym-named?" [20 :var "h"] [21 :const :other]] [22 :const :other] [23 :if [24 :call "vs.macros/f6-sym-named?" [25 :var "h"] [26 :const :other]] [27 :const :other] [28 :if [29 :call "vs.macros/f6-sym-named?" [30 :var "h"] [31 :const :other]] [32 :const :other] [33 :if [34 :call "vs.macros/f6-sym-named?" [35 :var "h"] [36 :const :other]] [37 :const :other] [38 :if [39 :call "vs.macros/f6-sym-named?" [40 :var "h"] [41 :const :other]] [42 :const :other] [43 :if [44 :call "vs.macros/f6-sym-named?" [45 :var "h"] [46 :const :other]] [47 :let "n" [48 :call "vs.form-runtime/formCount" [49 :var "stage"]] [50 :loop [["i" [51 :const 1]] ["r" [52 :const :other]]] [53 :if [54 :any "no-axiom <"] [55 :let "sr" [56 :call "vs.macros/f6-stage-recipe" [57 :call "vs.macros/-fnth" [58 :var "stage"] [59 :var "i"]]] [60 :if [61 :call "vs.macros/-val-eq" [62 :var "sr"] [63 :const :other]] [64 :const :other] [65 :if [66 :call "vs.macros/-val-eq" [67 :var "sr"] [68 :const :other]] [69 :recur [70 :any "no-axiom +"] [71 :const :other]] [72 :recur [73 :any "no-axiom +"] [74 :var "r"]]]]] [75 :var "r"]]]] [76 :const :other]]]]]]]]]] [77 :const :other]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

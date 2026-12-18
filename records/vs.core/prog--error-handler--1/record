@@ -1,20 +1,32 @@
 vs-record 1
 name vs.core/prog--error-handler--1
 source src/vs/core.vs
-span sha256:e7eb98ef4435ae007e9b795fb340583a262ba114f077d9e153492a29c2aa7758 84
-module fn fn.wasm sha256:73fc16f59f7f9af27fcdb9c05950a86be7903b1bddbde84bd2d4ce5093e92a6a 795 kind=1
+span sha256:cf97f492ab909550455ea815ffc5b2c7c49df997e13c98852384286b82dc6c7b 92
+module fn fn.wasm sha256:bbc1fb2b0a9d6f31512f684ebf322e958afb61fd52e691cfbfba0bce43d8ea9c 817 kind=1
+module meta meta.wasm sha256:7711a6876afb3645d7c874ecf83c5babe77e180437c19704ffe5a7d177b4c3da 674 kind=0
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"
 leaf fn 2 "vs.core/rt-atom-meta-get"
 leaf fn 3 "vs.core/rt-nil?"
 leaf fn 4 "agent"
-leaf fn 5 "values-equal"
+leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "vs.core/prog-h-cast-error"
 leaf fn 7 "handler"
+leaf meta 0 "vs.core/prog--error-handler--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--error-handler--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-agent-cast
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-atom-meta-get"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--error-handler--1" ["a"] [1 :any "no-axiom vs.core/rt-atom-meta-get"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

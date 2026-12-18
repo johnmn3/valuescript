@@ -2,28 +2,43 @@ vs-record 1
 name vs.jit-wasm/w9e-w2-recur-scan
 source src/vs/jit_wasm.vs
 span sha256:0f805689f4469ea3b74d5f902015b1c65c582f11d6a11fbc61b29cc42714de27 1600
-module fn fn.wasm sha256:6c316768d7fd9ed065ec8d8de2294beb7c55a7400b196129da59894b8a5d6d95 5217 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit-wasm/ir-node-shape-index"
-leaf fn 2 "greater-or-equal"
+module fn fn.wasm sha256:bb2f33e2bbed9a065fec29694c0f655631ca47093309b6484d4421dc17c7c55d 28991 kind=1
+module meta meta.wasm sha256:bf9574f696c01f6b7ff0f235b186df47a5d16cc09914dd7ef4191ea3eaff294f 672 kind=0
+leaf fn 0 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 1 "vs.core/num-ge"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.jit-wasm/-ir-node-block?"
 leaf fn 4 "args"
 leaf fn 5 "vs.jit-wasm/-ir-slab-get"
-leaf fn 6 "vs.jit-wasm/-ir-slab-unbox-form"
-leaf fn 7 "vs.jit-wasm/w9e-w2-feed-unsafe?"
-leaf fn 8 "vs.jit-wasm/w7i-node-ref-count"
-leaf fn 9 "vs.jit-wasm/w7i-node-ref"
-leaf fn 10 "vs.jit-wasm/ir-get"
-leaf fn 11 "vs.jit-wasm/w9e-w2-recur-scan"
-leaf fn 12 "vs.jit-wasm/w7i-seq-ref-count"
-leaf fn 13 "vs.jit-wasm/w7i-seq-ref"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.jit-wasm/-ir-slab-unbox-form"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.jit-wasm/w9e-w2-feed-unsafe?"
+leaf fn 10 "vs.jit-wasm/w7i-node-ref-count"
+leaf fn 11 "vs.jit-wasm/w7i-node-ref"
+leaf fn 12 "vs.jit-wasm/ir-get"
+leaf fn 13 "vs.jit-wasm/w9e-w2-recur-scan"
+leaf fn 14 "vs.jit-wasm/w7i-seq-ref-count"
+leaf fn 15 "vs.jit-wasm/w7i-seq-ref"
+leaf meta 0 "vs.jit-wasm/w9e-w2-recur-scan"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w9e-w2-recur-scan"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-count
+inline vs.jit-wasm/ir-nth
 inline vs.jit-wasm/ir-type-key
 inline vs.jit-wasm/w9e-none?
 inline vs.jit-wasm/w9e-w2-args-of
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w9e-w2-recur-scan" ["n"] [1 :let "tk" [2 :call "vs.jit-wasm/ir-type-key" [3 :var "n"]] [4 :if [5 :any "no-axiom ="] [6 :const :false] [7 :if [8 :any "no-axiom ="] [9 :let "a" [10 :call "vs.jit-wasm/w9e-w2-args-of" [11 :var "n"]] [12 :if [13 :any "no-axiom nil?"] [14 :const :false] [15 :let "k" [16 :call "vs.jit-wasm/ir-count" [17 :var "a"]] [18 :loop [["i" [19 :const 0]]] [20 :if [21 :any "no-axiom >="] [22 :const :false] [23 :if [24 :call "vs.jit-wasm/w9e-w2-feed-unsafe?" [25 :call "vs.jit-wasm/ir-nth" [26 :var "a"] [27 :var "i"]]] [28 :const :true] [29 :recur [30 :any "no-axiom inc"]]]]]]]] [31 :if [32 :let "or__0" [33 :any "no-axiom ="] [34 :if [35 :var "or__0"] [36 :var "or__0"] [37 :any "no-axiom ="]]] [38 :const :false] [39 :let "nn" [40 :call "vs.jit-wasm/w7i-node-ref-count" [41 :var "tk"]] [42 :let "hit" [43 :loop [["i'1" [44 :const 0]]] [45 :if [46 :any "no-axiom >="] [47 :const :false] [48 :let "c" [49 :call "vs.jit-wasm/ir-get" [50 :var "n"] [51 :call "vs.jit-wasm/w7i-node-ref" [52 :var "tk"] [53 :var "i'1"]]] [54 :if [55 :call "vs.jit-wasm/w9e-none?" [56 :var "c"]] [57 :recur [58 :any "no-axiom inc"]] [59 :if [60 :call "vs.jit-wasm/w9e-w2-recur-scan" [61 :var "c"]] [62 :const :true] [63 :recur [64 :any "no-axiom inc"]]]]]]] [65 :if [66 :var "hit"] [67 :const :true] [68 :let "sn" [69 :call "vs.jit-wasm/w7i-seq-ref-count" [70 :var "tk"]] [71 :loop [["i'2" [72 :const 0]]] [73 :if [74 :any "no-axiom >="] [75 :const :false] [76 :let "c'1" [77 :call "vs.jit-wasm/ir-get" [78 :var "n"] [79 :call "vs.jit-wasm/w7i-seq-ref" [80 :var "tk"] [81 :var "i'2"]]] [82 :if [83 :call "vs.jit-wasm/w9e-none?" [84 :var "c'1"]] [85 :recur [86 :any "no-axiom inc"]] [87 :let "k'1" [88 :call "vs.jit-wasm/ir-count" [89 :var "c'1"]] [90 :let "h" [91 :loop [["j" [92 :const 0]]] [93 :if [94 :any "no-axiom >="] [95 :const :false] [96 :if [97 :call "vs.jit-wasm/w9e-w2-recur-scan" [98 :call "vs.jit-wasm/ir-nth" [99 :var "c'1"] [100 :var "j"]]] [101 :const :true] [102 :recur [103 :any "no-axiom inc"]]]]] [104 :if [105 :var "h"] [106 :const :true] [107 :recur [108 :any "no-axiom inc"]]]]]]]]]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

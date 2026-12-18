@@ -6,6 +6,7 @@ module fn fn.wasm sha256:32c91655081be530adca72ec3c7fbd968ea5ca48fe073900cf5f032
 module clo-b76f9168657f3f13 clo-b76f9168657f3f13.wasm sha256:6376537faa837a48ba8080f68b84e02b2541476df04d8d00e4ba85b57164dc55 465 kind=1 cid=clo-b76f9168657f3f13 capc=0 argc=1
 module clo-ff114970d3caf497 clo-ff114970d3caf497.wasm sha256:ae1935fd6c0d7dbc94c3b2c8a677703051925bdcaeb1e8aa306af5c6cdf9e7b4 359 kind=1 cid=clo-ff114970d3caf497 capc=0 argc=1
 module clo-2633733d718c55f0 clo-2633733d718c55f0.wasm sha256:914e3af9266fef5ad638635724eeb81416e1b03a9201b8b121bb85731905420d 348 kind=1 cid=clo-2633733d718c55f0 capc=0 argc=1
+module meta meta.wasm sha256:8fdc2a6bb390017fa280f7e6ef0ec77fdf2bea1d60a7b727b118c4b713d12b67 662 kind=0
 leaf fn 0 "clo-b76f9168657f3f13"
 leaf fn 1 "clo-ff114970d3caf497"
 leaf fn 2 "clo-2633733d718c55f0"
@@ -15,9 +16,20 @@ leaf fn 5 "vs.core/prog--filter"
 leaf clo-b76f9168657f3f13 0 "vs.core/prog--sequential?--1"
 leaf clo-ff114970d3caf497 0 "vs.core/prog--sequential?--1"
 leaf clo-2633733d718c55f0 0 "vs.core/prog--seq"
+leaf meta 0 "vs.core/prog--flatten--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--flatten--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/rt-passoc"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--flatten--1" ["x"] [1 :any "no-axiom vs.core/prog--filter"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

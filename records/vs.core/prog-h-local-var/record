@@ -1,17 +1,28 @@
 vs-record 1
 name vs.core/prog-h-local-var
 source src/vs/core.vs
-span sha256:8372f1868048a2f661e8843ad03331f0f8bc1ff4ed521aae1842956b91fe13af 193
+span sha256:175ca4d024084d18de1636d7ad944c20062b0fa277dd4d818aa1bd5bd54506c4 233
 module fn fn.wasm sha256:ecaf3d3ca35afa28833080dcbcbe5ce32d6ccd0813f29eec0cbb2bf201a843a3 495 kind=1
+module meta meta.wasm sha256:383d95e7f70cdac02529abcf7988432ff5fb882e54cf82dec546d434200a65bd 646 kind=0
 leaf fn 0 " lv"
 leaf fn 1 "vs.core/rt-gensym-next"
 leaf fn 2 "vs.core/rt-str1"
 leaf fn 3 "vs.core/rt-scat"
 leaf fn 4 "vs.core/rt-var-named"
 leaf fn 5 "vs.core/rt-var-flags-swap!"
+leaf meta 0 "vs.core/prog-h-local-var"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-local-var"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-var-named"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-local-var" [] [1 :let "v" [2 :any "no-axiom vs.core/rt-var-named"] [3 :let "_" [4 :any "no-axiom vs.core/rt-var-flags-swap!"] [5 :var "v"]]]]
-cost none :any 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

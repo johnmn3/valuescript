@@ -1,12 +1,27 @@
 vs-record 1
 name vs.core/vs-js-to-clj
 source src/vs/core.vs
-span sha256:92bb402f9334db4f79e1d33fc6dd7c08e5d88a486eab72a7167d93f8440a708f 235
+span sha256:0af2bf736423502df9a3f03c79cc7f1f4d1fdecf57032b27a7ceef0301981e4d 243
 module fn fn.wasm sha256:ffdc16f66b9b3a0dea3ed2c5468d5e2c808147848aadd4cf61a33c73f0de6c03 348 kind=1
+module meta meta.wasm sha256:980cda8a2451722871557fca726ac0e9b1ab51533d52fe090cf499b033015e1f 895 kind=0
 leaf fn 0 "vs.core/js-to-clj"
+leaf meta 0 "vs.core/vs-js-to-clj"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-js-to-clj"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Convert JS plain values into Eve maps / vectors. Plain object \xe2\x86\x92\x0a   HAMT (JS keys gain `:` prefix to become keywords), array \xe2\x86\x92 Vec,\x0a   scalars pass through. Used by JIT/serial round-trips."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/js-to-clj"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/vs-js-to-clj" ["x"] [1 :any "no-axiom vs.core/js-to-clj"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

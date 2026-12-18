@@ -1,17 +1,30 @@
 vs-record 1
 name vs.analyzer/vs-attach-struct-path
 source src/vs/analyzer.vs
-span sha256:00cabe89bd4acc8c5e3e4b8a112482b6e0f4cf0c01ca363379e7a55dd8c1b7dd 235
+span sha256:957792d9f2913cfc1bcf71e9653e50187001bd5328b721665b04df1bd116c3d5 259
 module fn fn.wasm sha256:a139ab36fb61f93fc0a4029865c426a8e79ba375e76dff21d1d336c88de68e3d 851 kind=1
+module meta meta.wasm sha256:f0f503f0616a6e526f8d9ef810a717daa8bffd3ab4909a83df7d9a5d6903eb48 698 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "_structPath"
 leaf fn 2 "structPath"
 leaf fn 3 "vs.analyzer/set-property"
 leaf fn 4 "_defName"
 leaf fn 5 "defName"
+leaf meta 0 "vs.analyzer/vs-attach-struct-path"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-attach-struct-path"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01opts"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Join t1 :nil t2]] [:fn [[[:or :nil t0] t1] [:or :nil t0]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-attach-struct-path" ["node" "opts"] [1 :let "_" [2 :if [3 :let "and__0" [4 :var "node"] [5 :if [6 :var "and__0"] [7 :var "opts"] [8 :var "and__0"]]] [9 :let "_'1" [10 :if [11 :any "op interop-prop"] [12 :call "vs.analyzer/set-property" [13 :var "node"] [14 :const :other] [15 :any "op interop-prop"]] [16 :const nil]] [17 :if [18 :any "op interop-prop"] [19 :call "vs.analyzer/set-property" [20 :var "node"] [21 :const :other] [22 :any "op interop-prop"]] [23 :const nil]]] [24 :const nil]] [25 :var "node"]]]
-cost none :any 11
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

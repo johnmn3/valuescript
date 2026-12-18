@@ -1,38 +1,54 @@
 vs-record 1
 name vs.analyzer/ksr-note-def!
 source src/vs/analyzer.vs
-span sha256:5b057d159d781ee7f5d1170f6bfb800f3a28af534d90aa6532a5c86c7ee3eca4 2934
-module fn fn.wasm sha256:44266b7dd4cdbeb3c6b593dcf510a30f86758c92f8b7d12e35d758dfda8ffd76 5520 kind=1
+span sha256:a54247eef85c9cc81fb58f1646589eb6a8a88de502de6362e22c5acc0467d085 3066
+module fn fn.wasm sha256:a04482851a9a6e5ce7b74e962369989224a058704e32fad753ce4da78dcd0333 6743 kind=1
+module meta meta.wasm sha256:8cf40952838a3276ddb982bcb66d1236d4c19474452dcd2b321cc3c6c34565a8 680 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "defrecord"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.analyzer/ksr-note-record!"
-leaf fn 5 "defn"
-leaf fn 6 "defn-"
-leaf fn 7 "def"
-leaf fn 8 "vs.analyzer-scope/nsc-name"
-leaf fn 9 "/"
-leaf fn 10 "str"
-leaf fn 11 "vs.analyzer/ksr-defs"
-leaf fn 12 "lookup-value"
-leaf fn 13 "deref"
-leaf fn 14 "identity"
-leaf fn 15 "vs.analyzer/reader-accum-new"
-leaf fn 16 "vs.analyzer/reader-accum-push"
-leaf fn 17 "vs.analyzer/make-vector"
-leaf fn 18 "vs.analyzer/accumulator-3"
-leaf fn 19 "reset!"
-leaf fn 20 "vs.analyzer/auto-walk-busy"
-leaf fn 21 "vs.analyzer/mx="
-leaf fn 22 "\x02:twice-defined"
-leaf fn 23 "vs.analyzer/accumulator-1"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "defrecord"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.analyzer/ksr-note-record!"
+leaf fn 6 "defn"
+leaf fn 7 "defn-"
+leaf fn 8 "def"
+leaf fn 9 "vs.analyzer-scope/nsc-name"
+leaf fn 10 "/"
+leaf fn 11 "str"
+leaf fn 12 "vs.analyzer/ksr-defs"
+leaf fn 13 "lookup-value"
+leaf fn 14 "deref"
+leaf fn 15 "vs.core/rt-lng-bits"
+leaf fn 16 "vs.core/num-lt"
+leaf fn 17 "identity"
+leaf fn 18 "vs.analyzer/reader-accum-new"
+leaf fn 19 "vs.analyzer/reader-accum-push"
+leaf fn 20 "vs.analyzer/make-vector"
+leaf fn 21 "vs.analyzer/accumulator-3"
+leaf fn 22 "reset!"
+leaf fn 23 "vs.analyzer/auto-walk-busy"
+leaf fn 24 "vs.analyzer/mx="
+leaf fn 25 "\x02:twice-defined"
+leaf fn 26 "vs.analyzer/accumulator-1"
+leaf meta 0 "vs.analyzer/ksr-note-def!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ksr-note-def!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-acc-from
 inline vs.analyzer/ksr-def-entry
 inline vs.analyzer/ksr-qname
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ksr-note-def!" ["form" "ns"] [1 :if [2 :any "no-axiom form-list?"] [3 :if [4 :any "no-axiom >"] [5 :let "h" [6 :any "no-axiom form-nth"] [7 :let "nmf" [8 :any "no-axiom form-nth"] [9 :if [10 :if [11 :any "no-axiom reader-symbol?"] [12 :if [13 :any "no-axiom nil?"] [14 :any "no-axiom reader-symbol?"] [15 :const :false]] [16 :const :false]] [17 :let "hn" [18 :any "no-axiom reader-symbol-name"] [19 :let "nm" [20 :any "no-axiom reader-symbol-name"] [21 :if [22 :any "no-axiom ="] [23 :call "vs.analyzer/ksr-note-record!" [24 :var "form"] [25 :var "ns"] [26 :var "nm"]] [27 :if [28 :let "or__0" [29 :any "no-axiom ="] [30 :if [31 :var "or__0"] [32 :var "or__0"] [33 :let "or__1" [34 :any "no-axiom ="] [35 :if [36 :var "or__1"] [37 :var "or__1"] [38 :any "no-axiom ="]]]]] [39 :let "q" [40 :call "vs.analyzer/ksr-qname" [41 :var "ns"] [42 :var "nm"]] [43 :let "cur" [44 :any "dom deref"] [45 :let "old" [46 :call "vs.analyzer/ksr-def-entry" [47 :var "q"]] [48 :if [49 :any "no-axiom nil?"] [50 :any "dom reset!"] [51 :if [52 :if [53 :any "dom deref"] [54 :const :true] [55 :const :false]] [56 :const nil] [57 :if [58 :call "vs.analyzer/mx=" [59 :any "no-axiom form-nth"] [60 :var "form"]] [61 :const nil] [62 :if [63 :if [64 :any "no-axiom nil?"] [65 :const :false] [66 :if [67 :let "and__0" [68 :let "or__0'1" [69 :any "no-axiom ="] [70 :if [71 :var "or__0'1"] [72 :var "or__0'1"] [73 :any "no-axiom ="]]] [74 :if [75 :var "and__0"] [76 :any "no-axiom ="] [77 :var "and__0"]]] [78 :const :true] [79 :const :false]]] [80 :const nil] [81 :any "dom reset!"]]]]]]]] [82 :const nil]]]]] [83 :const nil]]]] [84 :const nil]] [85 :const nil]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

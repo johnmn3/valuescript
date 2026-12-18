@@ -1,14 +1,28 @@
 vs-record 1
 name vs.analyzer/f6-apar-v3
 source src/vs/analyzer.vs
-span sha256:635b45d463852f08239cc65edf983e86bdc59d5afbfc3d78be0a9604248e2bcc 126
+span sha256:f3834f1e5dde9e7ee0479901aeffcc9362e1d95682984e679bd3a9e2ed13ff44 186
 module fn fn.wasm sha256:2d33b7aac72e9753c153280228c53a96da532c88b28f9f4a21a2c3bb0b7d63db 443 kind=1
+module meta meta.wasm sha256:bec4a268a757e8bfdc378fc3991d24e9279ca53e031d4180c578173626b443b7 682 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer/reader-accum-push"
 leaf fn 2 "vs.analyzer/make-vector"
+leaf meta 0 "vs.analyzer/f6-apar-v3"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-apar-v3"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "\x01c"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-apar-v3" ["a" "b" "c"] [1 :call "vs.analyzer/make-vector" [2 :call "vs.analyzer/reader-accum-push" [3 :call "vs.analyzer/reader-accum-push" [4 :call "vs.analyzer/reader-accum-push" [5 :call "vs.analyzer/reader-accum-new"] [6 :var "a"]] [7 :var "b"]] [8 :var "c"]]]]
-cost none :callee 5
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

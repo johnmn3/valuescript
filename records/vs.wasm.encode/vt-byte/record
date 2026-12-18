@@ -2,9 +2,10 @@ vs-record 1
 name vs.wasm.encode/vt-byte
 source src/vs/wasm/encode.vs
 span sha256:605090beabcb7c2c6af082efcf7bcfc8420803d399525d50dc2e6e1f36013070 187
-module fn fn.wasm sha256:c66b72a9a3af5bd66a0e61462b972d0d49e3ec82dc4afa23c38c150f74d82832 1395 kind=1
+module fn fn.wasm sha256:e04fea0d2615e389699c133c5fd22bbc419e157a7a8f9398c49dcb122bed684a 2920 kind=1
+module meta meta.wasm sha256:d52b28613e88c9a503c113aa115978cd74a73b3cfc0880c6d02b3caf8e16cf55 793 kind=0
 leaf fn 0 "\x02:i32"
-leaf fn 1 "values-equal"
+leaf fn 1 "identical?"
 leaf fn 2 "\x02:f64"
 leaf fn 3 "\x02:i64"
 leaf fn 4 "\x02:f32"
@@ -14,18 +15,35 @@ leaf fn 7 "str"
 leaf fn 8 "vs.wasm.backend/gap-mode"
 leaf fn 9 "lookup-value"
 leaf fn 10 "deref"
-leaf fn 11 "vs.wasm.backend/gap-why?"
-leaf fn 12 "UNI-GAP vs.wasm.encode:"
-leaf fn 13 "println"
-leaf fn 14 "vs.jit-wasm/emit-gap"
-leaf fn 15 "\x02:encode"
-leaf fn 16 "vs.wasm.encode: "
-leaf fn 17 "vs.core/rt-kvmap-own"
-leaf fn 18 "throw-error"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "vs.wasm.backend/gap-why?"
+leaf fn 14 "UNI-GAP vs.wasm.encode:"
+leaf fn 15 "println"
+leaf fn 16 "vs.jit-wasm/emit-gap"
+leaf fn 17 "\x02:encode"
+leaf fn 18 "vs.wasm.encode: "
+leaf fn 19 "vs.core/rt-kvmap-own"
+leaf fn 20 "throw-error"
+leaf meta 0 "vs.wasm.encode/vt-byte"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vt-byte"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "a value type keyword as its type byte"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01t"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/refuse!
 type 1 [:fn [[:string] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/vt-byte" ["t"] [1 :if [2 :any "no-axiom ="] [3 :const 127] [4 :if [5 :any "no-axiom ="] [6 :const 124] [7 :if [8 :any "no-axiom ="] [9 :const 126] [10 :if [11 :any "no-axiom ="] [12 :const 125] [13 :if [14 :any "no-axiom ="] [15 :const 123] [16 :call "vs.wasm.encode/refuse!" [17 :any "str of other than a text and a raw number"]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

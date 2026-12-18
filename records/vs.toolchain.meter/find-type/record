@@ -2,31 +2,49 @@ vs-record 1
 name vs.toolchain.meter/find-type
 source src/vs/toolchain/meter.vs
 span sha256:5e619d0e5c584d2be2aba1291a472191931c51a38081688e009174d758158bfc 602
-module fn fn.wasm sha256:08f09f7e67e8cec8366807870787cbf1feea4fb2565d4e4f94c050bc9f470545 2410 kind=1
-leaf fn 0 "nth"
-leaf fn 1 "vs.toolchain.meter/leb-end"
-leaf fn 2 "values-not-equal"
-leaf fn 3 "\x02:at"
-leaf fn 4 "vs.core/rt-kvmap-own"
-leaf fn 5 "vs.toolchain.meter: "
-leaf fn 6 "a type the injector does not read"
-leaf fn 7 "str"
-leaf fn 8 "\x02:vs.meter/refused"
-leaf fn 9 "\x02:why"
-leaf fn 10 "assoc"
-leaf fn 11 "ex-info"
-leaf fn 12 "throw-error"
-leaf fn 13 "vs.toolchain.meter/valtypes-end"
-leaf fn 14 "less-than"
-leaf fn 15 "values-equal"
-leaf fn 16 "vs.core/rt-vec-lit"
-leaf fn 17 "vs.core/rt-lng-bits"
+module fn fn.wasm sha256:a19849d93e29113b974aec224499fe285a9b0388c0c91d00246eca394513320b 6044 kind=1
+module meta meta.wasm sha256:33e0a701a071735f3f7985b7451687f701866d307afbdb4fe248d2e20717866d 742 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "nth"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.core/num-mul"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "vs.toolchain.meter/leb-end"
+leaf fn 7 "vs.core/num-not-equals"
+leaf fn 8 "\x02:at"
+leaf fn 9 "vs.core/rt-kvmap-own"
+leaf fn 10 "vs.toolchain.meter: "
+leaf fn 11 "a type the injector does not read"
+leaf fn 12 "str"
+leaf fn 13 "\x02:vs.meter/refused"
+leaf fn 14 "\x02:why"
+leaf fn 15 "assoc"
+leaf fn 16 "ex-info"
+leaf fn 17 "throw-error"
+leaf fn 18 "vs.toolchain.meter/valtypes-end"
+leaf fn 19 "vs.core/num-equals"
+leaf fn 20 "vs.core/rt-vec-lit"
+leaf meta 0 "vs.toolchain.meter/find-type"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.toolchain.meter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01find-type"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bs"
+leaf meta 10 "\x01a"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.toolchain.meter/refuse
 inline vs.toolchain.meter/uleb
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Arith :add :long t2 :long] [:Arith :add :long t3 t4] [:Arith :add t10 t6 t12] [:Arith :add t10 t9 t3] [:Arith :add t5 t6 t7] [:Arith :add t5 t9 t1] [:Arith :add t8 t6 t11] [:Arith :add t8 t9 t2] [:Arith :mul t13 :long t9] [:Arith :mul t14 :long t6] [:Arith :sub t13 :long t14] [:Join :long t11 t8] [:Join :long t12 t10] [:Join :long t4 :long] [:Join :long t7 t5] [:Seqable t0 t13]] [:fn [[t0 :long] [:tuple :long t1]]]]
 typed 0 any,long>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.toolchain.meter/find-type" ["bs" "a"] [1 :let "n" [2 :call "vs.toolchain.meter/uleb" [3 :var "bs"] [4 :var "a"]] [5 :loop [["i" [6 :const 0]] ["p" [7 :call "vs.toolchain.meter/leb-end" [8 :var "bs"] [9 :var "a"]]] ["found" [10 :const -1]]] [11 :if [12 :any "no-axiom <"] [13 :let "_" [14 :if [15 :any "no-axiom not="] [16 :call "vs.toolchain.meter/refuse" [17 :const :other] [18 :op "map" ["any" "any"] [19 :const :kw] [20 :var "p"]]] [21 :const nil]] [22 :recur [23 :any "no-axiom +"] [24 :call "vs.toolchain.meter/valtypes-end" [25 :var "bs"] [26 :call "vs.toolchain.meter/valtypes-end" [27 :var "bs"] [28 :any "no-axiom +"]]] [29 :if [30 :let "and__0" [31 :any "no-axiom <"] [32 :if [33 :var "and__0"] [34 :let "and__1" [35 :any "no-axiom ="] [36 :if [37 :var "and__1"] [38 :let "and__2" [39 :any "no-axiom ="] [40 :if [41 :var "and__2"] [42 :let "and__3" [43 :any "no-axiom ="] [44 :if [45 :var "and__3"] [46 :any "no-axiom ="] [47 :var "and__3"]]] [48 :var "and__2"]]] [49 :var "and__1"]]] [50 :var "and__0"]]] [51 :var "i"] [52 :var "found"]]]] [53 :op "vector" ["raw" "any"] [54 :var "found"] [55 :var "n"]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

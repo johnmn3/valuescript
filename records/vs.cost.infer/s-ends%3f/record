@@ -1,0 +1,32 @@
+vs-record 1
+name vs.cost.infer/s-ends?
+source src/vs/cost/infer.vs
+span sha256:20602bcb4c52bf1d46b0623ba50653a191f0fdafbc9e21e98d36fcee88de518b 103
+module fn fn.wasm sha256:bcb7a47b7e42d936831e8de2b49bd6166ecc4a304780c9645ff5d8b9704d623e 1089 kind=1
+module meta meta.wasm sha256:dbe28b292f4d1a30f59f30e8891a092336011aa94a241020ebffe2a392ea8d67 727 kind=0
+leaf fn 0 "string?"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/rt-text-subs2"
+leaf fn 5 "vs.core/num-equals"
+leaf meta 0 "vs.cost.infer/s-ends?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01s-ends?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01p"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1] [[:Counted t0] [:Counted t1]] [:fn [[t0 t1] :boolean]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

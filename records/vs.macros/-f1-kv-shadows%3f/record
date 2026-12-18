@@ -1,0 +1,44 @@
+vs-record 1
+name vs.macros/-f1-kv-shadows?
+source src/vs/macros.vs
+span sha256:399061bb94e72a4419836c8a7bbcd3fcdb2d5ce6b3995739ab53c94d0aa267b2 370
+module fn fn.wasm sha256:e77aa8b4a8fc6a46f9086b297ab41565aaf8db299feb1cfd031d8be5fffa35f0 2633 kind=1
+module clo-603f1d8c7683019a clo-603f1d8c7683019a.wasm sha256:f877a13f7b20aff40acdac4aeb18810983d25696459597e96056e701ee12d6f6 806 kind=1 cid=clo-603f1d8c7683019a capc=0 argc=1
+module meta meta.wasm sha256:f3ec8a4fbf4da51aadaabdc5391ab12408f09aa1b086b36646f3f310e7e31f45 737 kind=0
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "clo-603f1d8c7683019a"
+leaf fn 2 "key"
+leaf fn 3 "vs.macros/-f1-mentions-sym?"
+leaf fn 4 "val"
+leaf fn 5 "first"
+leaf fn 6 "second"
+leaf fn 7 "nth"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.macros/-fnth"
+leaf fn 10 "vs.core/num-lt"
+leaf clo-603f1d8c7683019a 0 "key"
+leaf clo-603f1d8c7683019a 1 "vs.macros/-f1-mentions-sym?"
+leaf clo-603f1d8c7683019a 2 "val"
+leaf clo-603f1d8c7683019a 3 "first"
+leaf clo-603f1d8c7683019a 4 "second"
+leaf clo-603f1d8c7683019a 5 "nth"
+leaf meta 0 "vs.macros/-f1-kv-shadows?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-f1-kv-shadows?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01pre"
+leaf meta 10 "\x01p"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0 [:any [:interop "undefined"]]] :boolean]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

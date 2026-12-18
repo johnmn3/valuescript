@@ -3,10 +3,11 @@ name vs.analyzer/eo-oc-bad
 source src/vs/analyzer.vs
 span sha256:a165851a727f7b48a589cb86f490ef2f1186bf0fa319a93bb0a8cee20df8d8cc 25
 module value value.wasm sha256:2fcaa0517db3479732852ced74992f1a7cc3af23ce379f024cb22029e5b622ec 335 kind=2
+module meta meta.wasm sha256:19c157245a14efd0a97b62c82396f647dd346475cef1ec4e28be2824286fff8e 411 kind=0
 leaf value 0 "atom"
+leaf meta 0 "vs.analyzer/eo-oc-bad"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom [:tuple]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-oc-bad" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

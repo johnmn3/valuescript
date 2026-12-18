@@ -1,9 +1,8 @@
-<
-=
->
+clojure.core/merge
 form-count
 form-list?
 form-nth
+list
 nil?
 not
 vs.analyzer/accumulator-1
@@ -21,6 +20,13 @@ vs.analyzer/zh-lin-reduce
 vs.analyzer/zh-lin-update
 vs.analyzer/zh-lin-user
 vs.analyzer/zh-mut-of
+vs.core/num-equals
+vs.core/num-gt
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/or-core

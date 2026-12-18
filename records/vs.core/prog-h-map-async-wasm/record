@@ -1,9 +1,10 @@
 vs-record 1
 name vs.core/prog-h-map-async-wasm
 source src/vs/core.vs
-span sha256:59a67adfd687af24ca8f45ffcfc1d498c2372db572b91ab915d9081b0cb47f33 275
+span sha256:9e4cb342db4e1e6a248beb5ff7a752b95c1ae6428f2a942621f247a6d8c3df58 307
 module fn fn.wasm sha256:95078866f5425ab1f75d191b8da8790344df9ad87f6fc6a8b120af9258914784 512 kind=1
 module clo-aaa478751a77fcae clo-aaa478751a77fcae.wasm sha256:db4d279f19ea8e8cfad765c13028ed0ce264f5bb7d2024a359feea36d451a890 810 kind=1 cid=clo-aaa478751a77fcae capc=2 argc=0
+module meta meta.wasm sha256:d0a66dbdfd803ded34d1c2cfcde6ec2a53f8a840b23bc332c2967274e0f25768 687 kind=0
 leaf fn 0 "clo-aaa478751a77fcae"
 leaf fn 1 "vs.core/rt-map0"
 leaf fn 2 "\x02:vs-type"
@@ -21,13 +22,25 @@ leaf clo-aaa478751a77fcae 7 "vs.core/prog-h-vfuture-settle!"
 leaf clo-aaa478751a77fcae 8 "vs.core/rt-seqat"
 leaf clo-aaa478751a77fcae 9 "vs.core/rt-call1"
 leaf clo-aaa478751a77fcae 10 "vs.core/prog-h-map-async-wasm"
+leaf meta 0 "vs.core/prog-h-map-async-wasm"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-map-async-wasm"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01g"
+leaf meta 10 "\x01coll"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-aiter
 inline vs.core/prog-h-aiter-end
 inline vs.core/prog-h-async-step
 inline vs.core/prog-h-vfuture-done
 type 1 [:all [t0] [[:Counted t0]] [:fn [[[:fn [[t0] [:any [:no-summary "vs.core/rt-vec0"]]]] [:any [:no-summary "vs.core/rt-seqat"]]] [:any [:no-summary "vs.core/rt-passoc"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-map-async-wasm" ["g" "coll"] [1 :any "no-axiom vs.core/prog-h-aiter"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,16 +2,28 @@ vs-record 1
 name vs.analyzer-scope/java-arm?
 source src/vs/analyzer_scope.vs
 span sha256:a25c092b79f67f8f8d59f2d3cdeae67c89b2956f11e006a2ae44bf00e493dafc 171
-module fn fn.wasm sha256:26f7e218a55b02727b2ac90546bf1b47c1f0b7097e6aa5eeb010d55b8862b830 846 kind=1
+module fn fn.wasm sha256:32a362b7cdc6b5e3293935e1f7604b25aa6b662839ffb0c7858cf3f57e8f6afa 882 kind=1
+module meta meta.wasm sha256:2f27ce732ad7996dadf6f497b8b1c4007f0caea8337b39282df765975b35d7d6 671 kind=0
 leaf fn 0 "System/currentTimeMillis"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "System/exit"
 leaf fn 3 "System/getenv"
 leaf fn 4 "System/nanoTime"
 leaf fn 5 "Thread/sleep"
+leaf meta 0 "vs.analyzer-scope/java-arm?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01java-arm?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01full"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/java-arm?" ["full"] [1 :let "or__0" [2 :any "no-axiom ="] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom ="] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :let "or__2" [12 :any "no-axiom ="] [13 :if [14 :var "or__2"] [15 :var "or__2"] [16 :let "or__3" [17 :any "no-axiom ="] [18 :if [19 :var "or__3"] [20 :var "or__3"] [21 :any "no-axiom ="]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

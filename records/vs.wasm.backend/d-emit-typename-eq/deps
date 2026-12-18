@@ -1,6 +1,12 @@
+clojure.core/merge
+list
 vs.compiler-utils/dsl-list3
 vs.compiler-utils/pair
 vs.compiler-utils/pair-form
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.jit-wasm/-wnkfl
 vs.jit-wasm/call-arg
 vs.jit-wasm/w5-tk-operand?

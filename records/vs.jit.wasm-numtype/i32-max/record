@@ -3,16 +3,21 @@ name vs.jit.wasm-numtype/i32-max
 source src/vs/jit/wasm_numtype.vs
 span sha256:e4a7b8e21b223aa110697042006bda6c8064bacca16739461d0a7070005ccd1e 28
 module fn fn.wasm sha256:df0d14cf566c3da4f6aa5e9104e4a5ea19914ae47bb1f87b5bf24caea8e9b9c3 341 kind=1
+module meta meta.wasm sha256:8b759c2217b9157a6c20ed389fd82c573493ffe94b511d55e6eee0cea5cd5d6e 652 kind=0
+leaf meta 0 "vs.jit.wasm-numtype/i32-max"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-numtype"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01i32-max"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :long]]
 typed 0 >long fn$t0
-cost v1 resources=blocks,c15,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-numtype/i32-max" [] [1 :const 2147483647]]
-cost lp c.1 0
-cost lp b.1 0
-cost lp s.1 136
-cost bound blocks 0
-cost bound c15 0
-cost bound sigma 136
-cost kept blocks 0
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,5 +1,7 @@
 str
+vs.core/prog-h-def-var!
 vs.core/rt-kvmap-own
+vs.core/rt-var-of-fn
 vs.cost.axioms/arith-box-why
 vs.cost.axioms/arith-why
 vs.cost.axioms/bit-box-why
@@ -13,3 +15,5 @@ vs.cost.axioms/conj-why
 vs.cost.axioms/divmod-box-why
 vs.cost.axioms/divmod-why
 vs.cost.axioms/step-why
+vs.cost.axioms/sum-list-why
+vs.cost.axioms/sum-vector-why

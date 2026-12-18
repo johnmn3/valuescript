@@ -2,17 +2,32 @@ vs-record 1
 name vs.analyzer/ty-sccs
 source src/vs/analyzer.vs
 span sha256:847e1dd22983a035e651860970ae348ccdbda6f0a6d620326040c328b16727e3 371
-module fn fn.wasm sha256:e32eeb3f07d3d425d071ff7a44b8daeed9f76456f66882052e5c0cd83c6e7bbb 816 kind=1
+module fn fn.wasm sha256:8f3602f4a6f24412b62618dd4f80d680e668d3f0ade3f19e574a7ab6d88ff920 954 kind=1
+module meta meta.wasm sha256:44de4be7a937925e3be5aa47cdadbc20e65247f8fdf20e13309cfda53af2ff70 672 kind=0
 leaf fn 0 "vs.core/rt-kvmap-own"
 leaf fn 1 "atom"
-leaf fn 2 "count"
-leaf fn 3 "nth"
-leaf fn 4 "deref"
-leaf fn 5 "get"
-leaf fn 6 "vs.analyzer/ty-scc-visit!"
+leaf fn 2 "vs.core/rt-count-raw"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "nth"
+leaf fn 6 "deref"
+leaf fn 7 "get"
+leaf fn 8 "vs.analyzer/ty-scc-visit!"
+leaf meta 0 "vs.analyzer/ty-sccs"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-sccs"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nodes"
+leaf meta 10 "\x01edges"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Assoc t3 [:any :recursive-type] :long t3] [:Assoc t3 t4 :none t3] [:Counted t0] [:Counted t5] [:Get t1 t4 [:or :nil t5]] [:Get t3 t4 [:or :nil t6]] [:Join t6 t7 t9] [:Join t7 :nil t8] [:Join t7 t10 t7] [:Join t7 t9 t10] [:Seqable t0 t4] [:Seqable t5 t4]] [:fn [[t0 t1] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-sccs" ["nodes" "edges"] [1 :let "st" [2 :any "vector-items"] [3 :let "_" [4 :loop [["i" [5 :const 0]]] [6 :if [7 :any "no-axiom <"] [8 :let "_'1" [9 :let "v" [10 :any "dom nth"] [11 :if [12 :any "no-axiom nil?"] [13 :call "vs.analyzer/ty-scc-visit!" [14 :var "st"] [15 :var "edges"] [16 :var "v"]] [17 :const nil]]] [18 :recur [19 :any "no-axiom +"]]] [20 :const nil]]] [21 :any "dom deref"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

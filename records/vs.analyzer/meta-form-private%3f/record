@@ -2,18 +2,32 @@ vs-record 1
 name vs.analyzer/meta-form-private?
 source src/vs/analyzer.vs
 span sha256:e04738499355f1e504f5281a3d94705092421d4d8b6c912536520fad62139889 774
-module fn fn.wasm sha256:fb3f223139f76fb961690ba20a2d2018df5b3e49d768595a1c533e8d217f02ca 2246 kind=1
+module fn fn.wasm sha256:d9817c8efadec437fc9f95a94a074efc14bcbbd0b167a561440858b0a972a532 2947 kind=1
+module meta meta.wasm sha256:96d65c04ef0d5d8bd08b3ad990cb4f6892f51908a1baec52c6e04e5611085ec1 675 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
-leaf fn 1 "form-count"
-leaf fn 2 "js-nth"
-leaf fn 3 "name"
-leaf fn 4 "private"
-leaf fn 5 "values-equal"
-leaf fn 6 "true"
-leaf fn 7 "vs.analyzer/meta-form-private?"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "form-count"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "name"
+leaf fn 6 "private"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "true"
+leaf fn 9 "vs.analyzer/meta-form-private?"
+leaf meta 0 "vs.analyzer/meta-form-private?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01meta-form-private?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mf"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/meta-form-private?" ["mf"] [1 :if [2 :any "no-axiom nil?"] [3 :const :false] [4 :if [5 :any "no-axiom form-map?"] [6 :loop [["i" [7 :const 0]]] [8 :if [9 :any "no-axiom <"] [10 :if [11 :let "and__0" [12 :any "no-axiom reader-keyword?"] [13 :if [14 :var "and__0"] [15 :let "and__1" [16 :any "no-axiom ="] [17 :if [18 :var "and__1"] [19 :let "v" [20 :any "no-axiom form-nth"] [21 :let "or__0" [22 :any "no-axiom ="] [23 :if [24 :var "or__0"] [25 :var "or__0"] [26 :let "and__0'1" [27 :any "no-axiom reader-symbol?"] [28 :if [29 :var "and__0'1"] [30 :any "no-axiom ="] [31 :var "and__0'1"]]]]]] [32 :var "and__1"]]] [33 :var "and__0"]]] [34 :const :true] [35 :recur [36 :any "no-axiom +"]]] [37 :const :false]]] [38 :if [39 :any "no-axiom form-list?"] [40 :loop [["i'1" [41 :const 0]]] [42 :if [43 :any "no-axiom <"] [44 :if [45 :call "vs.analyzer/meta-form-private?" [46 :any "no-axiom form-nth"]] [47 :const :true] [48 :recur [49 :any "no-axiom +"]]] [50 :const :false]]] [51 :const :false]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

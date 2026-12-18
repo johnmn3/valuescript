@@ -1,15 +1,26 @@
 vs-record 1
 name vs.analyzer/ua-vols-now
 source src/vs/analyzer.vs
-span sha256:47bdb8bdcb7dd1f13bd8ddb1373cfebb553942e7996ac57f5664cd4f752b31f3 82
+span sha256:baf27450fd66277070a37e53e59ed98bbabc6ee72dc5305e9b7c6555f79b2915 94
 module fn fn.wasm sha256:c9e8466e517917ba3ab8b491e4b46c74de4632625ee44889f44cc243e5767c4d 584 kind=1
+module meta meta.wasm sha256:9df7a0d69b56286ff10b1a0ee1e82db665ddbadd4a464f700e6d08ea424e17c3 644 kind=0
 leaf fn 0 "vs.analyzer/ua-vols"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.analyzer/reader-accum-new"
+leaf meta 0 "vs.analyzer/ua-vols-now"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ua-vols-now"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.analyzer/reader-accum-new"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ua-vols-now" [] [1 :let "v" [2 :any "dom deref"] [3 :if [4 :any "no-axiom nil?"] [5 :call "vs.analyzer/reader-accum-new"] [6 :var "v"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

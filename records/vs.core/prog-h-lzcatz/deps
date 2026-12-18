@@ -1,8 +1,11 @@
-<
+clojure.core/merge
+list
 vs.core/lazy-cell
 vs.core/lazy-seq*
+vs.core/num-lt
 vs.core/prog--first
 vs.core/prog--next
+vs.core/prog-h-def-meta!
 vs.core/prog-h-lzchunk
 vs.core/prog-h-lzcopy
 vs.core/prog-h-lzk
@@ -10,6 +13,9 @@ vs.core/prog-h-lzstep
 vs.core/rt-accnew
 vs.core/rt-cell-first
 vs.core/rt-cell-rest
+vs.core/rt-kvmap-own
 vs.core/rt-nil
 vs.core/rt-nil?
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

@@ -2,9 +2,10 @@ vs-record 1
 name vs.jit.wasm-numtype/emit-bitwise-op
 source src/vs/jit/wasm_numtype.vs
 span sha256:9d2cfd869c48fc564323db06f7024b08cc5b5e556cdb18d9918d95072030ba1e 382
-module fn fn.wasm sha256:833526e8a73c2c5e88cc05a6e4599960c592a285f4b10c5542e86a63dc291659 1110 kind=1
+module fn fn.wasm sha256:4a712dc4fa41a47adc726392bfcc45427cfbeac607d29785ec6fabe6c5925f74 2313 kind=1
+module meta meta.wasm sha256:ab1ea25b9ea519bba43e80512031f4e5c5e2317a48df2d178df29754c59ee7be 698 kind=0
 leaf fn 0 "\x02:bit-and"
-leaf fn 1 "values-equal"
+leaf fn 1 "identical?"
 leaf fn 2 "vs.jit.wasm-builder/i32-and"
 leaf fn 3 "\x02:bit-or"
 leaf fn 4 "vs.jit.wasm-builder/i32-or"
@@ -15,9 +16,21 @@ leaf fn 8 "vs.jit.wasm-builder/i32-shl"
 leaf fn 9 "\x02:bit-shr"
 leaf fn 10 "vs.jit.wasm-builder/i32-shr-s"
 leaf fn 11 "vs.jit.wasm-builder/i32-shr-u"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/i32-and"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-numtype/emit-bitwise-op" ["mb" "fk"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.jit.wasm-builder/i32-and" [4 :var "mb"]] [5 :if [6 :any "no-axiom ="] [7 :call "vs.jit.wasm-builder/i32-or" [8 :var "mb"]] [9 :if [10 :any "no-axiom ="] [11 :call "vs.jit.wasm-builder/i32-xor" [12 :var "mb"]] [13 :if [14 :any "no-axiom ="] [15 :call "vs.jit.wasm-builder/i32-shl" [16 :var "mb"]] [17 :if [18 :any "no-axiom ="] [19 :call "vs.jit.wasm-builder/i32-shr-s" [20 :var "mb"]] [21 :call "vs.jit.wasm-builder/i32-shr-u" [22 :var "mb"]]]]]]]]
-cost none :any 2
+leaf meta 0 "vs.jit.wasm-numtype/emit-bitwise-op"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-numtype"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01emit-bitwise-op"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01fk"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :keyword]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

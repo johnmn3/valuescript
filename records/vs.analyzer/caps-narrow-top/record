@@ -1,0 +1,43 @@
+vs-record 1
+name vs.analyzer/caps-narrow-top
+source src/vs/analyzer.vs
+span sha256:27e1be0e2d8db25ad6ed58cb946e9bcc3158b05967834cf46856a0f536730314 445
+module fn fn.wasm sha256:e1e5bad2619dbff89b8c349f0390341a2b5a47d586f06385f25da6ab8d2cb23f 2471 kind=1
+module meta meta.wasm sha256:ed339cfb1f232e066b7f9f64a982372864e2c06eb80c6832cdc79f59d1d2b81f 685 kind=0
+leaf fn 0 "form-count"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "ns"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.analyzer/caps-note-ns!"
+leaf fn 6 "vs.analyzer-scope/nsc-name"
+leaf fn 7 "vs.core"
+leaf fn 8 "vs.cap"
+leaf fn 9 "vs.host.roots"
+leaf fn 10 "vs.core/rt-vec-lit"
+leaf fn 11 "vs.core/rt-count-raw"
+leaf fn 12 "vs.core/char-count"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "nth"
+leaf fn 15 "vs.analyzer/caps-narrow-body"
+leaf fn 16 "vs.analyzer/caps-prelude-wrap"
+leaf meta 0 "vs.analyzer/caps-narrow-top"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01caps-narrow-top"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form0"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline vs.analyzer/caps-in?
+inline vs.analyzer/eo-ns-form-name
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

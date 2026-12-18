@@ -2,16 +2,34 @@ vs-record 1
 name vs.core/assoc-in-at
 source src/vs/core.vs
 span sha256:5053744f2a475a3d5f770504ebe892bcfb1c13efbf416126bdd01c5a187a64b4 273
-module fn fn.wasm sha256:43a07ad1b50140d968752685286a2422a8976b824c4afe4e7ccce447b588b68c 926 kind=1
+module fn fn.wasm sha256:0b9d385618555e64692d052254a84d923808c8f7088787594409655395f62ee6 1272 kind=1
+module meta meta.wasm sha256:495b959dfd0443ff14d735b0b1afff81e7ed69b48e8c5dfe7c0af4916113d6e2 705 kind=0
 leaf fn 0 "vs.core/-c2-nth2"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.core/-c2-assoc3"
-leaf fn 3 "vs.core/-c2-get3"
-leaf fn 4 "vs.core/-c2-hash-map0"
+leaf fn 1 "vs.core/-c2-assoc3"
+leaf fn 2 "vs.core/-c2-get3"
+leaf fn 3 "vs.core/-c2-hash-map0"
+leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.core/assoc-in-at"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "vs.core/num-equals"
+leaf meta 0 "vs.core/assoc-in-at"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01assoc-in-at"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "\x01p"
+leaf meta 11 "\x01i"
+leaf meta 12 "\x01n"
+leaf meta 13 "\x01val"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:any :recursive-type] [:any :recursive-type] [:or :long :nil] t0 [:any [:no-summary "vs.core/rt-seqat"]]] [:any [:no-summary "vs.core/rt-seqat"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/assoc-in-at" ["coll" "p" "i" "n" "val"] [1 :let "k" [2 :any "no-axiom vs.core/-c2-nth2"] [3 :if [4 :any "no-axiom ="] [5 :any "no-axiom vs.core/-c2-assoc3"] [6 :let "child" [7 :any "no-axiom vs.core/-c2-get3"] [8 :any "no-axiom vs.core/-c2-assoc3"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

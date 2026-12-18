@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog--find-ns--1
 source src/vs/core.vs
-span sha256:694b1e700c9bdccc847ef05bb084f88e3c139129de1edd0ffc406b29872590d3 106
-module fn fn.wasm sha256:ff17eae387134d0dcb13dc1736e31770ab44a92205e3c367fb83e28a7d76b115 1550 kind=1
+span sha256:60f319b5e012de6c04b35815eded1606ddf1be88948ee36ae9cac14cc8811cf0 122
+module fn fn.wasm sha256:e0273fd990e639f3331eb9b248d97505c26d8cc13556cf5124dff3f1ac4cfc2a 1572 kind=1
+module meta meta.wasm sha256:ac39f3990e0228b1db1b50afe864dc77b21b04e3752f676b7bd7eec7f26e8a1a 662 kind=0
 leaf fn 0 "vs.core/rt-sym?"
 leaf fn 1 "vs.core/prog--namespace--1"
 leaf fn 2 "vs.core/rt-nil?"
@@ -16,17 +17,28 @@ leaf fn 9 "vs.core/rt-map0"
 leaf fn 10 "vs.core/-c2-get3"
 leaf fn 11 "vs.core/prog--contains?--2"
 leaf fn 12 "clojure.core"
-leaf fn 13 "values-equal"
+leaf fn 13 "vs.core/num-equals"
 leaf fn 14 "user"
 leaf fn 15 "nss"
 leaf fn 16 "vs.core/rt-nil"
 leaf fn 17 "vs.core/rt-ns-find"
 leaf fn 18 "vs.core/rt-ns-of"
+leaf meta 0 "vs.core/prog--find-ns--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--find-ns--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ns-known?
 inline vs.core/prog-h-ns-sym
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-ns-of"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--find-ns--1" ["x"] [1 :let "nm" [2 :any "no-axiom vs.core/prog-h-ns-sym"] [3 :if [4 :any "no-axiom vs.core/prog-h-ns-known?"] [5 :any "no-axiom vs.core/rt-ns-of"] [6 :any "no-axiom vs.core/rt-nil"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,17 +2,30 @@ vs-record 1
 name vs.core/prog-h-fmt-adjw
 source src/vs/core.vs
 span sha256:99400642ae27e09d4e16402c78c4483b3c47014a01e78b332a85ffd8ea5289bb 105
-module fn fn.wasm sha256:3f19babadcbc726600cad7ec6ae229730dd4246d66243dc13436b42e0da4a17a 1001 kind=1
+module fn fn.wasm sha256:cc96500384c9076628adc00e7b568f1c699965445cd088316dbbdda892134b9c 1807 kind=1
+module meta meta.wasm sha256:e9cfb75fd15854d391652d2e84b28a5488c92ba20924215f35fc510bdd5f053e 686 kind=0
 leaf fn 0 "vs.core/prog--bit-and--2"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-double"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/num-ge"
+leaf fn 4 "vs.core/num-sub"
+leaf meta 0 "vs.core/prog-h-fmt-adjw"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-fmt-adjw"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01w"
+leaf meta 10 "\x01f"
+leaf meta 11 "\x01neg"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-fmt-has?
-type 1 [:all [t0 t1 t2 t3] [[:Arith :sub t0 :long t3] [:Join t3 t0 t2]] [:fn [[t0 :long [:or :nil t1]] t2]]]
-typed 0 long,long,any>any fn$t0
-typed 1 double,long,any>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-fmt-adjw" ["w" "f" "neg"] [1 :if [2 :if [3 :any "no-axiom >="] [4 :if [5 :var "neg"] [6 :any "no-axiom vs.core/prog-h-fmt-has?"] [7 :const :false]] [8 :const :false]] [9 :any "no-axiom -"] [10 :var "w"]]]
-cost none :any 3
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :sub t0 :long t4] [:Join t4 t0 t3]] [:fn [[t0 t1 [:or :nil t2]] t3]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

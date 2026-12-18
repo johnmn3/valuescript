@@ -2,19 +2,34 @@ vs-record 1
 name vs.jit-wasm/w5-emit-rung-todbl
 source src/vs/jit_wasm.vs
 span sha256:0d04faf76b37c3d814ace5b656c2f8f77e866f84850d38504abf387c6d6e9e79 160
-module fn fn.wasm sha256:3b8eecfa4c219a98647d88ba5d0a0663d3931dc8be683e5a9801f71db999ef57 663 kind=1
+module fn fn.wasm sha256:bf04c62feec0985dafe735aecdc367e255fcd8a777195664f2be10848dbb53b9 981 kind=1
+module meta meta.wasm sha256:696b4301b63dcd637354d98858822c4d3ee7b9a1b9eb40345d6c10f816854189 704 kind=0
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-rung-mt"
 leaf fn 3 "vs.jit-wasm/w5-emit-rung"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 6 "\x02:ok"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 7 "\x02:ok"
+leaf meta 0 "vs.jit-wasm/w5-emit-rung-todbl"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-emit-rung-todbl"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01node"
+leaf meta 11 "\x01env"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-emit-rung-todbl" ["mb" "node" "env"] [1 :let "a" [2 :call "vs.jit-wasm/call-arg" [3 :var "node"] [4 :const 0]] [5 :let "c" [6 :call "vs.jit-wasm/w5-rung-mt" [7 :var "a"] [8 :var "env"]] [9 :let "_" [10 :call "vs.jit-wasm/w5-emit-rung" [11 :var "mb"] [12 :var "a"] [13 :var "env"] [14 :var "c"]] [15 :if [16 :any "no-axiom ="] [17 :call "vs.jit-wasm/w5-op" [18 :var "mb"] [19 :const 185]] [20 :const :kw]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] :keyword]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

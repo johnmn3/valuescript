@@ -2,19 +2,42 @@ vs-record 1
 name vs.wasm.backend/conj-all
 source src/vs/wasm/backend.vs
 span sha256:e75f7309307479b08813c856a5f6eca26780f045cf815206613ca1a043f59b0d 332
-module fn fn.wasm sha256:599ee2ded70ef879c9e76d5589d99dce64ef3768ef2243dff5948af5d7f68e2e 839 kind=1
+module fn fn.wasm sha256:609ffbfc162c8e1547a4d85bc0cfc5ef0c8024694e8dd26470afbc96ccfe88c7 1713 kind=1
+module meta meta.wasm sha256:a2c33cce9746edfe24122bd077e020e5d34f8020c74cffa1e215e71fc9728eaa 918 kind=0
 leaf fn 0 "vs.jit-wasm/wu-fi-vc"
-leaf fn 1 "vs.compiler-utils/dsl-list0"
+leaf fn 1 "vs.core/rt-flist0"
 leaf fn 2 "vs.wasm.backend/callee"
 leaf fn 3 "vs.compiler-utils/dsl-list*"
 leaf fn 4 "vs.jit-wasm/wu-fi-vj"
-leaf fn 5 "vs.wasm.backend/d-host-operand-c"
-leaf fn 6 "vs.compiler-utils/dsl-list2"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.wasm.backend/d-host-operand-c"
+leaf fn 7 "vs.core/rt-flist2"
+leaf fn 8 "vs.core/num-lt"
+leaf meta 0 "vs.wasm.backend/conj-all"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01conj-all"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the vec_create / vec_conj_off chain over the elements: (vj \xe2\x80\xa6 (vj (vc) e0) \xe2\x80\xa6 e_{n-1}), each element a slab offset"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01env"
+leaf meta 13 "\x01n"
+leaf meta 14 "\x01item"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "\x02:private"
+leaf meta 17 "zipmap"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list0
+inline vs.compiler-utils/dsl-list2
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/d-host-operand
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/uni-mcn-ncaps"]] [:fn [[:long] [:any [:no-summary "vs.jit-wasm/uni-mcn-cap-node"]]]]] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/conj-all" ["cx" "env" "n" "item"] [1 :loop [["i" [2 :const 0]] ["acc" [3 :call "vs.wasm.backend/call-fi" [4 :var "cx"] [5 :call "vs.jit-wasm/wu-fi-vc"] [6 :call "vs.compiler-utils/dsl-list0"]]]] [7 :if [8 :any "no-axiom <"] [9 :recur [10 :any "no-axiom inc"] [11 :call "vs.wasm.backend/call-fi" [12 :var "cx"] [13 :call "vs.jit-wasm/wu-fi-vj"] [14 :call "vs.compiler-utils/dsl-list2" [15 :var "acc"] [16 :call "vs.wasm.backend/d-host-operand" [17 :var "cx"] [18 :any "lcall"] [19 :var "env"]]]]] [20 :var "acc"]]]]
-cost none :callee 5
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] [:fn [[:long] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

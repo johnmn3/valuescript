@@ -1,14 +1,15 @@
 vs-record 1
 name vs.core/prog--wait-all--1
 source src/vs/core.vs
-span sha256:95c190422f006fcab8d591f0bab4320d6da3bf69285a46a91809249daef0703c 443
-module fn fn.wasm sha256:8aeae7cc071f2e887dde1972fd01427e9a47b1684e55a450807326987ef6fa3c 2384 kind=1
+span sha256:294cbc214356e27aa7baf2056fdde64b0c8cba69982d5786651937092c636751 475
+module fn fn.wasm sha256:d39395599a66f19ca0113dc3c2ab2b53f50832398931fbb7dfd34a4b5473870d 2521 kind=1
+module meta meta.wasm sha256:6ae76ec9f25617a313045ded44677d7a5057601138b4243019a417babb459471 665 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "vs.core/rt-nil"
 leaf fn 3 "vs.core/-c2-get3"
 leaf fn 4 "vs.thread/WaitableSet"
-leaf fn 5 "values-equal"
+leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "\x02:members"
 leaf fn 7 "wait-all"
 leaf fn 8 ": not a waitable-set"
@@ -20,26 +21,39 @@ leaf fn 13 "\x02:message"
 leaf fn 14 "throw-error"
 leaf fn 15 "vs.core/rt-vcount"
 leaf fn 16 "vs.core/rt-vec0"
-leaf fn 17 "vs.core/rt-seqat"
-leaf fn 18 "vs.core/rt-sorted?"
-leaf fn 19 "java.util.concurrent.FutureTask"
-leaf fn 20 "vs.core/-atom?"
-leaf fn 21 "kind"
-leaf fn 22 "vs.core/rt-atom-meta-get"
-leaf fn 23 "future"
-leaf fn 24 "clojure.core/Delay"
-leaf fn 25 "\x02:vs-future"
-leaf fn 26 "vs.core/rt-truthy?"
-leaf fn 27 "vs.core/prog-h-future-deref"
-leaf fn 28 "vs.core/rt-vconj"
-leaf fn 29 "java.lang.IllegalStateException"
-leaf fn 30 "wait-any/wait-all: no member can make progress on this leg"
+leaf fn 17 "vs.core/rt-lng-bits"
+leaf fn 18 "vs.core/num-lt"
+leaf fn 19 "vs.core/rt-seqat"
+leaf fn 20 "vs.core/rt-sorted?"
+leaf fn 21 "java.util.concurrent.FutureTask"
+leaf fn 22 "vs.core/-atom?"
+leaf fn 23 "kind"
+leaf fn 24 "vs.core/rt-atom-meta-get"
+leaf fn 25 "future"
+leaf fn 26 "clojure.core/Delay"
+leaf fn 27 "\x02:vs-future"
+leaf fn 28 "vs.core/rt-truthy?"
+leaf fn 29 "vs.core/prog-h-future-deref"
+leaf fn 30 "vs.core/rt-vconj"
+leaf fn 31 "java.lang.IllegalStateException"
+leaf fn 32 "wait-any/wait-all: no member can make progress on this leg"
+leaf meta 0 "vs.core/prog--wait-all--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--wait-all--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ws"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-future?
 inline vs.core/prog-h-ws-members
 inline vs.core/prog-h-ws-stuck
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-vec0"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--wait-all--1" ["ws"] [1 :let "ms" [2 :any "no-axiom vs.core/prog-h-ws-members"] [3 :loop [["i" [4 :const 0]] ["n" [5 :any "no-axiom vs.core/rt-vcount"]] ["acc" [6 :any "no-axiom vs.core/rt-vec0"]]] [7 :if [8 :any "no-axiom <"] [9 :let "vf" [10 :any "no-axiom vs.core/rt-seqat"] [11 :if [12 :any "no-axiom vs.core/prog-h-future?"] [13 :recur [14 :any "no-axiom +"] [15 :var "n"] [16 :any "no-axiom vs.core/rt-vconj"]] [17 :any "no-axiom vs.core/prog-h-ws-stuck"]]] [18 :var "acc"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

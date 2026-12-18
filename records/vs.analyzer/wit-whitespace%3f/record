@@ -2,11 +2,24 @@ vs-record 1
 name vs.analyzer/wit-whitespace?
 source src/vs/analyzer.vs
 span sha256:efb95b954cc5a3b684a4809ed6839a3ce48dbd9ccd2e188ee39d111e8c0d1d5f 66
-module fn fn.wasm sha256:3b4cb8ff3e47eeb35837573d49f88d160a140c64b72dddb912b1e90d6d15c3e3 651 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:133b15f00b6bc6b4565d6121c0ee90b929394d69bf8d0309dfc8fc1f3417a84f 1822 kind=1
+module meta meta.wasm sha256:5c1412b801454c5b1fa17428952302690750c9d0bd1af150e0050c383d33181e 668 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/wit-whitespace?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wit-whitespace?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/wit-whitespace?" ["c"] [1 :let "or__0" [2 :any "no-axiom ="] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom ="] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :let "or__2" [12 :any "no-axiom ="] [13 :if [14 :var "or__2"] [15 :var "or__2"] [16 :any "no-axiom ="]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

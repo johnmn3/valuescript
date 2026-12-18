@@ -1,14 +1,27 @@
 vs-record 1
 name vs.jit-wasm/emit-ir-node
 source src/vs/jit_wasm.vs
-span sha256:d30b9b05e38ace64386da3ec3077a507233682b7a6c09ab1c3f067eeb7c9698c 132
+span sha256:ddedc151923f599b63b3c6b545d46f414a094a234abd80e22ecb15f01592b694 156
 module fn fn.wasm sha256:ac5dcc3c64bb3b861a0c675e2ed06263391ca1e1199ed466872ffc8943823d5d 445 kind=1
+module meta meta.wasm sha256:300a726e4a48ee94b7ce63c1952a82c230ca16b86e731f837df1cbad075ea8f7 678 kind=0
 leaf fn 0 "vs.jit-wasm/rt-pos-enter"
 leaf fn 1 "vs.jit-wasm/emit-ir-node-at"
 leaf fn 2 "vs.jit-wasm/rt-pos-leave"
+leaf meta 0 "vs.jit-wasm/emit-ir-node"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01emit-ir-node"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01node"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/emit-ir-node" ["mb" "node"] [1 :let "pm" [2 :call "vs.jit-wasm/rt-pos-enter" [3 :var "mb"] [4 :var "node"]] [5 :let "r" [6 :call "vs.jit-wasm/emit-ir-node-at" [7 :var "mb"] [8 :var "node"]] [9 :let "_" [10 :call "vs.jit-wasm/rt-pos-leave" [11 :var "mb"] [12 :var "pm"]] [13 :var "r"]]]]]
-cost none :callee 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

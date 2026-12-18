@@ -2,11 +2,22 @@ vs-record 1
 name vs.core/prog--range--0
 source src/vs/core.vs
 span sha256:511c7c542c8a41ec8a21db5dad85cfb71cc46b67a1f1769c290614beeb05701f 51
-module fn fn.wasm sha256:597d2261d4301093d9878fd02749beee70cb8942a75e3073cefd461cedba93cc 380 kind=1
+module fn fn.wasm sha256:421a0ff54cb26ad136fe81c28ac697bd93332834a34c84f2b233c0f3cb66a7e3 363 kind=1
+module meta meta.wasm sha256:561654f36c3f5197f4b2c0ef36d3c5a1db4bd8f022baa1b0f07d06c1987a7b48 642 kind=0
 leaf fn 0 "vs.core/prog-h-coll-count-from"
+leaf meta 0 "vs.core/prog--range--0"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--range--0"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/frame-create"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--range--0" [] [1 :any "no-axiom vs.core/prog-h-coll-count-from"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

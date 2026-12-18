@@ -2,24 +2,40 @@ vs-record 1
 name vs.analyzer/eo-int
 source src/vs/analyzer.vs
 span sha256:2c6d7c2eb09a368a95a351b740b7d1991638f0448d11386af2d206cb852403e8 278
-module fn fn.wasm sha256:a04dba51050fbe3c06fd1cd89eba1eb7e53007e02fc5538a41fd203f26f46424 1790 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "subs"
-leaf fn 2 "0"
-leaf fn 3 "1"
-leaf fn 4 "2"
-leaf fn 5 "3"
-leaf fn 6 "4"
-leaf fn 7 "5"
-leaf fn 8 "6"
-leaf fn 9 "7"
-leaf fn 10 "8"
-leaf fn 11 "9"
+module fn fn.wasm sha256:e701bf2e79367c8c61b20b83df8c94b6e0968b6b055539d02155042702252f9b 3837 kind=1
+module meta meta.wasm sha256:9f5e635732a718c8382c229e782ad93814210da4506ffc20d3447d5fa2097aa2 650 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "vs.core/rt-text-subs3"
+leaf fn 3 "0"
+leaf fn 4 "1"
+leaf fn 5 "2"
+leaf fn 6 "3"
+leaf fn 7 "4"
+leaf fn 8 "5"
+leaf fn 9 "6"
+leaf fn 10 "7"
+leaf fn 11 "8"
+leaf fn 12 "9"
+leaf fn 13 "vs.core/num-lt"
+leaf fn 14 "vs.core/num-mul"
+leaf fn 15 "vs.core/num-add"
+leaf meta 0 "vs.analyzer/eo-int"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-int"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-digit
-type 1 [:fn [[:string] :long]]
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
 typed 0 any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-int" ["s"] [1 :let "n" [2 :any "no-axiom string-length"] [3 :if [4 :any "no-axiom ="] [5 :const -1] [6 :loop [["i" [7 :const 0]] ["v" [8 :const 0]]] [9 :if [10 :any "no-axiom <"] [11 :let "d" [12 :call "vs.analyzer/eo-digit" [13 :any "no-axiom subs"]] [14 :if [15 :any "no-axiom <"] [16 :const -1] [17 :recur [18 :any "no-axiom +"] [19 :any "no-axiom +"]]]] [20 :var "v"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

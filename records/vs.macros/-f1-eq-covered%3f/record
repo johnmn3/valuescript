@@ -2,20 +2,38 @@ vs-record 1
 name vs.macros/-f1-eq-covered?
 source src/vs/macros.vs
 span sha256:99f1a44daf41b28b51fca4ada26c10366193e42ff0ba6680b8ff151a99fad6f1 694
-module fn fn.wasm sha256:4a53039916c37908c2dff4a402de84cd525098c15c0099c3e6227437316b39c2 3538 kind=1
+module fn fn.wasm sha256:741830c5f60d7d6015ac6cc63b4a6d18739f6f00c929b6229555bb63edb8cf14 7390 kind=1
+module meta meta.wasm sha256:8cb2176c41c1fae6c5c3d231ef0fd8cc7021d9923281dc2714312f5caf76b487 752 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
-leaf fn 1 "vs.macros/-fnth"
-leaf fn 2 "vs.macros/-strict-eq"
-leaf fn 3 "vs.form-runtime/isList"
-leaf fn 4 "values-equal"
-leaf fn 5 "first"
-leaf fn 6 "clojure.core"
-leaf fn 7 "vs.macros/-f1-covered?"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "vs.macros/-strict-eq"
+leaf fn 4 "vs.form-runtime/isList"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "first"
+leaf fn 7 "clojure.core"
+leaf fn 8 "vs.macros/-f1-covered?"
+leaf fn 9 "vs.core/num-lt"
+leaf meta 0 "vs.macros/-f1-eq-covered?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-f1-eq-covered?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01nm"
+leaf meta 11 "\x01chain"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.macros/-f1-sole-head?
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[[:any [:interop "undefined"]] t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-f1-eq-covered?" ["f" "nm" "chain"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "f"]] [4 :loop [["i" [5 :const 1]]] [6 :if [7 :any "no-axiom <"] [8 :let "a" [9 :call "vs.macros/-fnth" [10 :var "f"] [11 :var "i"]] [12 :if [13 :if [14 :any "no-axiom reader-symbol?"] [15 :let "and__0" [16 :any "no-axiom nil?"] [17 :if [18 :var "and__0"] [19 :call "vs.macros/-val-eq" [20 :any "no-axiom reader-symbol-name"] [21 :var "nm"]] [22 :var "and__0"]]] [23 :let "and__0'1" [24 :call "vs.form-runtime/isList" [25 :var "a"]] [26 :if [27 :var "and__0'1"] [28 :let "and__1" [29 :any "no-axiom ="] [30 :if [31 :var "and__1"] [32 :let "and__2" [33 :call "vs.macros/-f1-sole-head?" [34 :call "vs.macros/-fnth" [35 :var "a"] [36 :const 0]] [37 :const :other]] [38 :if [39 :var "and__2"] [40 :let "and__3" [41 :any "no-axiom reader-symbol?"] [42 :if [43 :var "and__3"] [44 :let "and__4" [45 :any "no-axiom nil?"] [46 :if [47 :var "and__4"] [48 :call "vs.macros/-val-eq" [49 :any "no-axiom reader-symbol-name"] [50 :var "nm"]] [51 :var "and__4"]]] [52 :var "and__3"]]] [53 :var "and__2"]]] [54 :var "and__1"]]] [55 :var "and__0'1"]]]] [56 :recur [57 :any "no-axiom +"]] [58 :if [59 :call "vs.macros/-f1-covered?" [60 :var "a"] [61 :var "nm"] [62 :var "chain"]] [63 :recur [64 :any "no-axiom +"]] [65 :const :false]]]] [66 :const :true]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

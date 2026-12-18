@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/coll-nth-checked
 source src/vs/core.vs
-span sha256:ec931bfa2c42e25f06402cc83c063668ca416258b1e74b6603b093de418944fc 1042
-module fn fn.wasm sha256:2b291177eda8849ab8f78f90185e5c1bf7b084acb0c3785c5974d1112717b9a4 3022 kind=1
+span sha256:863c019426a1f3286872962de46af8045ea2b03d0dcd55de69466ddb333045b2 1082
+module fn fn.wasm sha256:d28ba051a96a2de09ef55ab781a3516175771487aae25101579c0cde032cc6d8 3044 kind=1
+module meta meta.wasm sha256:8c94732b53fc94edae8bce36b8298e76cd19c80ac262a640b29ce0c5c135b4c1 699 kind=0
 leaf fn 0 "vs.core/rt-nan?"
 leaf fn 1 "java.lang.IndexOutOfBoundsException"
 leaf fn 2 "nth: index out of bounds: "
@@ -15,7 +16,7 @@ leaf fn 8 "js-array?"
 leaf fn 9 "vs.core/rt-raw?"
 leaf fn 10 "vs.core/rt-str?"
 leaf fn 11 "vs.core/coll-nth-total"
-leaf fn 12 "values-equal"
+leaf fn 12 "vs.core/num-equals"
 leaf fn 13 "vs.core/line-view?"
 leaf fn 14 "vs.core/line-view-nth"
 leaf fn 15 "vs.core/rt-trunc"
@@ -25,11 +26,24 @@ leaf fn 18 "nth: unsupported collection type 0x"
 leaf fn 19 "vs.core/coll-hex-byte"
 leaf fn 20 "nth: can't apply to "
 leaf fn 21 "vs.core/rt-jstype"
+leaf meta 0 "vs.core/coll-nth-checked"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01coll-nth-checked"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "\x01idx"
+leaf meta 11 "\x01not-found"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/coll-nth-oob
 inline vs.core/consish?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0] [:or :long :nil] [:any :recursive-type]] [:any :recursive-type]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/coll-nth-checked" ["coll" "idx" "not-found"] [1 :if [2 :any "no-axiom nil?"] [3 :var "not-found"] [4 :if [5 :any "no-axiom vs.core/rt-nan?"] [6 :if [7 :any "no-axiom nil?"] [8 :any "no-axiom vs.core/coll-nth-oob"] [9 :var "not-found"]] [10 :if [11 :if [12 :any "no-axiom vs.core/consish?"] [13 :const :true] [14 :if [15 :any "no-axiom js-array?"] [16 :const :true] [17 :if [18 :any "no-axiom vs.core/rt-raw?"] [19 :const :false] [20 :any "no-axiom vs.core/rt-str?"]]]] [21 :any "no-axiom vs.core/coll-nth-total"] [22 :if [23 :any "no-axiom ref-instance?"] [24 :let "tb" [25 :any "no-axiom type-byte"] [26 :if [27 :if [28 :any "no-axiom ="] [29 :const :true] [30 :any "no-axiom ="]] [31 :any "no-axiom vs.core/coll-nth-total"] [32 :if [33 :any "no-axiom vs.core/line-view?"] [34 :if [35 :any "no-axiom nil?"] [36 :any "no-axiom vs.core/line-view-nth"] [37 :any "no-axiom vs.core/line-view-nth-d"]] [38 :if [39 :any "no-axiom nil?"] [40 :any "op throw"] [41 :var "not-found"]]]]] [42 :if [43 :any "no-axiom nil?"] [44 :any "op throw"] [45 :var "not-found"]]]]]]]
-cost none :any 2
 layout value collection
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

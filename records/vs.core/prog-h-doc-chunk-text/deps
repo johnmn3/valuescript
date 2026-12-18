@@ -1,4 +1,7 @@
-=
+clojure.core/merge
+list
+vs.core/num-equals
+vs.core/prog-h-def-meta!
 vs.core/prog-h-doc-chunk-0
 vs.core/prog-h-doc-chunk-1
 vs.core/prog-h-doc-chunk-10
@@ -24,5 +27,8 @@ vs.core/prog-h-doc-chunk-6
 vs.core/prog-h-doc-chunk-7
 vs.core/prog-h-doc-chunk-8
 vs.core/prog-h-doc-chunk-9
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core

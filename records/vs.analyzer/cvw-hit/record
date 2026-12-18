@@ -2,27 +2,47 @@ vs-record 1
 name vs.analyzer/cvw-hit
 source src/vs/analyzer.vs
 span sha256:22e6aadb5af02d45b9d612552538adfed2492de1b811a1e83a50c1aa5e8d217b 1267
-module fn fn.wasm sha256:2eb0f10ff7f3654e4277b7307e352588c7559c7626321f346824a71164bfa218 5377 kind=1
+module fn fn.wasm sha256:002a80b9022888d4d6700c1d202c754a0a8dfdf3bec4d3abe6e6d853098565c6 7879 kind=1
+module meta meta.wasm sha256:2ed97927cf50f29944a37e00bdacb52a1cef180aa0d95d1156c94c513254f1b4 706 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "values-equal"
-leaf fn 3 "nth"
-leaf fn 4 "vs.analyzer/sbv-core-fn-head?"
-leaf fn 5 "number?"
-leaf fn 6 "first"
-leaf fn 7 "second"
-leaf fn 8 "peek"
-leaf fn 9 "vs.reader/keyword-ns"
-leaf fn 10 "vs.analyzer/vs-kw-text"
-leaf fn 11 "get"
-leaf fn 12 ".-"
-leaf fn 13 "subs"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "nth"
+leaf fn 6 "vs.analyzer/sbv-core-fn-head?"
+leaf fn 7 "number?"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "first"
+leaf fn 10 "second"
+leaf fn 11 "peek"
+leaf fn 12 "vs.core/num-sub"
+leaf fn 13 "vs.reader/keyword-ns"
+leaf fn 14 "vs.analyzer/vs-kw-text"
+leaf fn 15 "get"
+leaf fn 16 ".-"
+leaf fn 17 "vs.core/rt-text-subs2"
+leaf meta 0 "vs.analyzer/cvw-hit"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cvw-hit"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01r"
+leaf meta 11 "\x01sh"
+leaf meta 12 "\x01scope"
+leaf meta 13 "\x01ns"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/cvw-ukw?
 inline vs.analyzer/rv-index
 inline vs.analyzer/rv-usym?
-type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 [:or :nil t3] [:or :nil t4]] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cvw-hit" ["f" "r" "sh" "scope" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "h" [4 :if [5 :any "no-axiom >"] [6 :any "no-axiom form-nth"] [7 :const nil]] [8 :let "kind" [9 :any "no-axiom js-nth"] [10 :let "w" [11 :any "no-axiom js-nth"] [12 :let "t" [13 :if [14 :any "no-axiom >"] [15 :any "no-axiom form-nth"] [16 :const nil]] [17 :if [18 :if [19 :call "vs.analyzer/rv-usym?" [20 :var "t"]] [21 :any "no-axiom ="] [22 :const :false]] [23 :if [24 :any "no-axiom ="] [25 :if [26 :if [27 :any "no-axiom ="] [28 :call "vs.analyzer/sbv-core-fn-head?" [29 :var "h"] [30 :const :other] [31 :var "scope"] [32 :var "ns"]] [33 :const :false]] [34 :let "k" [35 :any "no-axiom form-nth"] [36 :if [37 :any "no-axiom number?"] [38 :loop [["q" [39 :const 0]]] [40 :if [41 :any "no-axiom <"] [42 :if [43 :any "no-axiom ="] [44 :var "q"] [45 :recur [46 :any "no-axiom +"]]] [47 :const -1]]] [48 :const -1]]] [49 :if [50 :if [51 :any "no-axiom ="] [52 :call "vs.analyzer/sbv-core-fn-head?" [53 :var "h"] [54 :const :other] [55 :var "scope"] [56 :var "ns"]] [57 :const :false]] [58 :const 0] [59 :if [60 :if [61 :any "no-axiom ="] [62 :call "vs.analyzer/sbv-core-fn-head?" [63 :var "h"] [64 :const :other] [65 :var "scope"] [66 :var "ns"]] [67 :const :false]] [68 :if [69 :any "no-axiom >"] [70 :const 1] [71 :const -1]] [72 :if [73 :if [74 :any "no-axiom ="] [75 :call "vs.analyzer/sbv-core-fn-head?" [76 :var "h"] [77 :const :other] [78 :var "scope"] [79 :var "ns"]] [80 :const :false]] [81 :any "no-axiom -"] [82 :const -1]]]]] [83 :if [84 :if [85 :any "no-axiom ="] [86 :call "vs.analyzer/cvw-ukw?" [87 :var "h"]] [88 :const :false]] [89 :call "vs.analyzer/rv-index" [90 :any "no-axiom js-nth"] [91 :call "vs.analyzer/vs-kw-text" [92 :var "h"]]] [93 :if [94 :if [95 :any "no-axiom ="] [96 :if [97 :call "vs.analyzer/sbv-core-fn-head?" [98 :var "h"] [99 :const :other] [100 :var "scope"] [101 :var "ns"]] [102 :call "vs.analyzer/cvw-ukw?" [103 :any "no-axiom form-nth"]] [104 :const :false]] [105 :const :false]] [106 :call "vs.analyzer/rv-index" [107 :any "no-axiom js-nth"] [108 :call "vs.analyzer/vs-kw-text" [109 :any "no-axiom form-nth"]]] [110 :if [111 :if [112 :any "no-axiom ="] [113 :if [114 :any "no-axiom ="] [115 :if [116 :call "vs.analyzer/rv-usym?" [117 :var "h"]] [118 :if [119 :any "no-axiom >"] [120 :any "no-axiom string-starts-with?"] [121 :const :false]] [122 :const :false]] [123 :const :false]] [124 :const :false]] [125 :call "vs.analyzer/rv-index" [126 :any "no-axiom js-nth"] [127 :any "no-axiom subs"]] [128 :const -1]]]]] [129 :const -1]]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t3]] [:any :ambiguous]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

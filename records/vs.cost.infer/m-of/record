@@ -4,14 +4,30 @@ source src/vs/cost/infer.vs
 span sha256:0bfd6f06d642bc1059cfff2ec3d36cbe3732ccf69b5af5ceb893acbca1991895 96
 module fn fn.wasm sha256:117288e30d85e77e467a78f5a867972aea7b7e811b39a82121f5c1e7e5a0ad88 450 kind=1
 module clo-e1fe24d21f222f05 clo-e1fe24d21f222f05.wasm sha256:3cd97201adc5e32d1e08b3b2fb31e0a2afd280e4a5d6b1ffdd45ef9105c429fb 401 kind=1 cid=clo-e1fe24d21f222f05 capc=0 argc=2
+module meta meta.wasm sha256:086989159291d6143a5f686665d0e175cb689f2bbd120d35e40e5c84e25db841 781 kind=0
 leaf fn 0 "clo-e1fe24d21f222f05"
 leaf fn 1 "vs.core/rt-kvmap-own"
 leaf fn 2 "reduce"
 leaf clo-e1fe24d21f222f05 0 "nth"
 leaf clo-e1fe24d21f222f05 1 "assoc"
+leaf meta 0 "vs.cost.infer/m-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01m-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "a map from [k v] pairs, in order"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ps"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Seqable t0 t1] [:Seqable t1 t2]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/m-of" ["ps"] [1 :any "no-axiom reduce"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

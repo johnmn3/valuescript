@@ -3,14 +3,30 @@ name vs.core/-hostless-wall
 source src/vs/core.vs
 span sha256:d9992a8c7aad21efaf3b9af01c4217842bf754f2dba10de413ba27a02641374a 369
 module fn fn.wasm sha256:7acba36a29b2ffc70088865117efe3960ffcb00bbc028b39077491947b023904 489 kind=1
+module meta meta.wasm sha256:5d7280804e1487ef8eb96278ae4cb2478a57a5c8e3a03a311827e8b77f1c2dd2 917 kind=0
 leaf fn 0 "java.lang.UnsupportedOperationException"
 leaf fn 1 ": hostless wall \xe2\x80\x94 "
 leaf fn 2 "vs.core/__vs-strConcat"
 leaf fn 3 "vs.core/prog-h-throwable"
 leaf fn 4 "throw-error"
+leaf meta 0 "vs.core/-hostless-wall"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-hostless-wall"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A genuine host capability with no in-module leg: throw by name, never a\x0a   silent no-op. `who` names the fn, `why` the missing capability; the\x0a   message reads \"<who>: hostless wall \xe2\x80\x94 <why>\"."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01who"
+leaf meta 12 "\x01why"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :none]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/-hostless-wall" ["who" "why"] [1 :any "op throw"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

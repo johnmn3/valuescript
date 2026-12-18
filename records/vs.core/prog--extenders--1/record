@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog--extenders--1
 source src/vs/core.vs
-span sha256:74ce3e186be5ad3f56c6e10b4e512ec3b696bdf798302b6d2be45fec5d1c846a 181
+span sha256:54d713c9ba4f90fa407c48543bc72d4d779aebeec07e556c4d1e5d997819c0a1 197
 module fn fn.wasm sha256:20301502140dd8e24b2650bf9885fdffd9220a47d38f5be6005167e4d1668816 901 kind=1
+module meta meta.wasm sha256:3b552059d935f96274b2a2d4692595e1dee347db5f8f4d10e1fb8e3462f4d8e0 666 kind=0
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "vs.core/-volatile?"
 leaf fn 2 "js/kr.runtime_deref"
@@ -14,12 +15,23 @@ leaf fn 7 "vs.core/rt-map?"
 leaf fn 8 "vs.core/rt-map0"
 leaf fn 9 "vs.core/prog-h-kv"
 leaf fn 10 "vs.core/prog--seq"
+leaf meta 0 "vs.core/prog--extenders--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--extenders--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/-atom-or-volatile?
 inline vs.core/prog--keys--1
 inline vs.core/prog-h-map-or0
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/frame-slot-offset"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--extenders--1" ["p"] [1 :any "no-axiom vs.core/prog--seq"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

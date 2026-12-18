@@ -1,16 +1,31 @@
 vs-record 1
 name vs.analyzer/esc-syms-in
 source src/vs/analyzer.vs
-span sha256:41e0b00b760143a38a9374d1369072236d423022ad09741072b7b2d4d973d595 389
-module fn fn.wasm sha256:8b2cfae4e38783f2a12a72a92cc41bea157924b19dab72e1cc1ec98f4cb4b519 1598 kind=1
+span sha256:237cee315819235f641e0f2249ef4ba653db9370acb22bcca6242de04f1a2ca8 401
+module fn fn.wasm sha256:0f880ae31dffd02fe506f4e8db62235ea18aaa3875d7f8163d03f015039f4cda 3237 kind=1
+module meta meta.wasm sha256:ab85a921cc4042db6f562d7d10dd3638b2b93b3e7571241901861284bab75942 674 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-push"
 leaf fn 1 "vs.analyzer/form-set?"
 leaf fn 2 "form-count"
-leaf fn 3 "js-nth"
-leaf fn 4 "vs.analyzer/esc-syms-in"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "js-nth"
+leaf fn 6 "vs.analyzer/esc-syms-in"
+leaf meta 0 "vs.analyzer/esc-syms-in"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01esc-syms-in"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01acc"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/esc-syms-in" ["x" "acc"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :if [4 :any "no-axiom nil?"] [5 :call "vs.analyzer/reader-accum-push" [6 :var "acc"] [7 :any "no-axiom reader-symbol-name"]] [8 :var "acc"]] [9 :if [10 :let "or__0" [11 :any "no-axiom form-list?"] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :let "or__1" [16 :any "no-axiom form-vector?"] [17 :if [18 :var "or__1"] [19 :var "or__1"] [20 :let "or__2" [21 :any "no-axiom form-map?"] [22 :if [23 :var "or__2"] [24 :var "or__2"] [25 :call "vs.analyzer/form-set?" [26 :var "x"]]]]]]]] [27 :let "n" [28 :any "no-axiom form-count"] [29 :loop [["j" [30 :const 0]] ["a" [31 :var "acc"]]] [32 :if [33 :any "no-axiom <"] [34 :recur [35 :any "no-axiom +"] [36 :call "vs.analyzer/esc-syms-in" [37 :any "no-axiom form-nth"] [38 :var "a"]]] [39 :var "a"]]]] [40 :var "acc"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

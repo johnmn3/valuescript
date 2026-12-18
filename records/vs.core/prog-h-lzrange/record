@@ -1,23 +1,44 @@
 vs-record 1
 name vs.core/prog-h-lzrange
 source src/vs/core.vs
-span sha256:535ada2a58e8e7d8ef13354bf8b905682f8c4936d2ede96823d0bc276ad93228 352
-module fn fn.wasm sha256:349e8b8e5baedc2e3b1ffbd261364152a0af58ad0cb2fab9c63170701ce81f16 2015 kind=1
-module clo-efbafaa6b44cb1df clo-efbafaa6b44cb1df.wasm sha256:1eef8b487c7e09354028470751d580f277467e855c87412b0adbb8dc23ba492d 405 kind=1 cid=clo-efbafaa6b44cb1df capc=4 argc=0
+span sha256:9a430a8eee907725397f9733bf37b73de8ffd0fdc73a49ee071f8316eb9d15dd 360
+module fn fn.wasm sha256:d9d552b928f21e87fceff07ec1f80fc966731d58cd53a5957700a55834ed1451 2917 kind=1
+module clo-efbafaa6b44cb1df clo-efbafaa6b44cb1df.wasm sha256:ed52e0ce7004148e9d6a7297a91ad36d21bfb293ec4a5e0a55e534a20a2e9f16 359 kind=1 cid=clo-efbafaa6b44cb1df capc=4 argc=0
+module meta meta.wasm sha256:dcc12ce7d27725325bf95f29fb18ce058d8638ce71706af861dce15e6f3e3c52 694 kind=0
 leaf fn 0 "vs.core/rt-nil"
-leaf fn 1 "identity"
-leaf fn 2 "clo-efbafaa6b44cb1df"
-leaf fn 3 "vs.core/prog-h-range-seq"
-leaf fn 4 "vs.core/frame-create"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-double"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "identity"
+leaf fn 3 "clo-efbafaa6b44cb1df"
+leaf fn 4 "vs.core/num-mul"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "vs.core/num-sub"
+leaf fn 7 "vs.core/prog-h-range-i32?"
+leaf fn 8 "clojure.lang.LongRange"
+leaf fn 9 "vs.core/lazy-seq-gen"
+leaf fn 10 "vs.core/lazy-seq-named"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "vs.core/frame-create"
+leaf fn 13 "vs.core/num-ge"
 leaf clo-efbafaa6b44cb1df 0 "vs.core/prog-h-lzrange"
+leaf meta 0 "vs.core/prog-h-lzrange"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-lzrange"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01s"
+leaf meta 11 "\x01j"
+leaf meta 12 "\x01n"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-lzc
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :add t0 t3 :long] [:Arith :add t0 t4 t5] [:Arith :add t1 :long t6] [:Arith :mul t1 :long t3] [:Arith :mul t7 :long t4] [:Arith :sub t1 :long t9] [:Arith :sub t1 t7 t10] [:Arith :sub t2 t1 :long] [:Arith :sub t7 :long t8] [:Join t6 t2 t1] [:Join t9 t8 t7]] [:fn [[t0 :long t1 t2] [:any [:no-summary "vs.core/rt-nil"]]]]]
-typed 0 long,long,long,long>any fn$t0
-typed 1 double,long,double,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-lzrange" ["a" "s" "j" "n"] [1 :if [2 :any "no-axiom >="] [3 :any "no-axiom vs.core/rt-nil"] [4 :let "e" [5 :if [6 :any "no-axiom <"] [7 :any "no-axiom +"] [8 :var "n"]] [9 :let "t" [10 :any "no-axiom vs.core/prog-h-range-seq"] [11 :loop [["q" [12 :any "no-axiom -"]] ["tail" [13 :var "t"]]] [14 :if [15 :any "no-axiom <"] [16 :var "tail"] [17 :recur [18 :any "no-axiom -"] [19 :any "no-axiom vs.core/prog-h-lzc"]]]]]]]]
-cost none :any 2
+inline vs.core/prog-h-range-seq
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Arith :add t0 t7 t4] [:Arith :add t0 t8 t9] [:Arith :add t2 :long t10] [:Arith :add t4 t5 t6] [:Arith :mul t11 t1 t8] [:Arith :mul t12 t1 t5] [:Arith :mul t2 t1 t7] [:Arith :sub t11 :long t13] [:Arith :sub t14 :long t12] [:Arith :sub t2 :long t15] [:Arith :sub t2 t11 t16] [:Arith :sub t3 t2 t14] [:Join t10 t3 t2] [:Join t15 t13 t11]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/rt-nil"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

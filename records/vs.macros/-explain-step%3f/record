@@ -2,22 +2,37 @@ vs-record 1
 name vs.macros/-explain-step?
 source src/vs/macros.vs
 span sha256:b17d9946ffdba2c7e4cb13ab33a3be4de7897751664249d31f4015c251327e70 238
-module fn fn.wasm sha256:b246ae077c82f52297d3e16bedb17933acee1d3268b3d61bf1ab6c5e0e93160e 2533 kind=1
+module fn fn.wasm sha256:ae2fb5ad374c30983cc052b19362ffc60adb566acb50b256e0235f19bc0509b5 2919 kind=1
+module meta meta.wasm sha256:bdc509e3221ed74e85a56853eeba98874130f3e1a64c35f690b7e9b16d2c7e94 721 kind=0
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "vs.macros/-last-segment"
 leaf fn 3 "vs.form-runtime/formCount"
-leaf fn 4 "values-equal"
-leaf fn 5 "map"
-leaf fn 6 "vs.macros/-strict-eq"
-leaf fn 7 "filter"
-leaf fn 8 "remove"
-leaf fn 9 "keep"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "map"
+leaf fn 7 "vs.macros/-strict-eq"
+leaf fn 8 "filter"
+leaf fn 9 "remove"
+leaf fn 10 "keep"
+leaf meta 0 "vs.macros/-explain-step?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-explain-step?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-form-head-name
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-explain-step?" ["c"] [1 :let "h" [2 :call "vs.macros/-form-head-name" [3 :var "c"]] [4 :if [5 :let "and__0" [6 :call "vs.form-runtime/isList" [7 :var "c"]] [8 :if [9 :var "and__0"] [10 :any "no-axiom ="] [11 :var "and__0"]]] [12 :let "or__0" [13 :call "vs.macros/-val-eq" [14 :var "h"] [15 :const :other]] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :let "or__1" [20 :call "vs.macros/-val-eq" [21 :var "h"] [22 :const :other]] [23 :if [24 :var "or__1"] [25 :var "or__1"] [26 :let "or__2" [27 :call "vs.macros/-val-eq" [28 :var "h"] [29 :const :other]] [30 :if [31 :var "or__2"] [32 :var "or__2"] [33 :call "vs.macros/-val-eq" [34 :var "h"] [35 :const :other]]]]]]]] [36 :const :false]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

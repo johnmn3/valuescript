@@ -1,0 +1,63 @@
+vs-record 1
+name vs.analyzer/caps-narrow-sites
+source src/vs/analyzer.vs
+span sha256:8c3a19c396e3b2b69ecbb5dc4741cda335c8b2a8e5ed23217743db9e96aa2a2c 1301
+module fn fn.wasm sha256:2a56ad555d7dac4c222c6f16d6690a3ad18914b17aa651266f40aec39c52ab53 7166 kind=1
+module meta meta.wasm sha256:443367a86841b0ccdb8e87758666979bf347891a9d4fa2f878342466873a056c 685 kind=0
+leaf fn 0 "form-count"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "quote"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "syntax-quote"
+leaf fn 6 "fn"
+leaf fn 7 "fn*"
+leaf fn 8 "vs.analyzer/reader-form-meta-form"
+leaf fn 9 "caps"
+leaf fn 10 "vs.analyzer/caps-meta-get"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "vs.analyzer/caps-narrow-sites"
+leaf fn 14 "conj"
+leaf fn 15 "vs.core/rt-supersede"
+leaf fn 16 "vs.analyzer/reader-accum-new"
+leaf fn 17 "vs.core/rt-count-raw"
+leaf fn 18 "vs.core/char-count"
+leaf fn 19 "nth"
+leaf fn 20 "vs.analyzer/reader-accum-push"
+leaf fn 21 "vs.analyzer/make-vector"
+leaf fn 22 "vs.analyzer/make-list"
+leaf fn 23 "vs.analyzer/caps-wrap-fn"
+leaf fn 24 "eval"
+leaf fn 25 "load-string"
+leaf fn 26 "load-file"
+leaf fn 27 "load"
+leaf fn 28 "load-reader"
+leaf fn 29 "resolve"
+leaf fn 30 "ns-resolve"
+leaf fn 31 "requiring-resolve"
+leaf fn 32 "find-var"
+leaf fn 33 "vs.core/rt-vec-lit"
+leaf fn 34 "vs.analyzer/caps-narrow-binding"
+leaf meta 0 "vs.analyzer/caps-narrow-sites"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01caps-narrow-sites"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01cf"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline vs.analyzer/caps-eval-call?
+inline vs.analyzer/caps-fn-head?
+inline vs.analyzer/caps-quoted?
+inline vs.analyzer/caps-rebuild
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any :ambiguous]] [:or :nil t0]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

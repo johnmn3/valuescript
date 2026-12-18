@@ -1,15 +1,16 @@
 vs-record 1
 name vs.core/prog--close!--1
 source src/vs/core.vs
-span sha256:5c562c2a3d34dd116705cb4b8fbc9a3dd5121e5f61b9792f8798d06c2cff69a9 757
-module fn fn.wasm sha256:b4be0474dc9267a1a8e13a3c584cc1fbf4d5c26af87cca592a846a25958992f0 1710 kind=1
+span sha256:8def255e3c8c127ad144eb9a7e36314387cde7e4565231d483bcf44af5570bde 821
+module fn fn.wasm sha256:cc8917897d6090edcc38e052a95b6360fa67adb932098c589ff70c5e475c6ed1 1917 kind=1
 module clo-91a69a7c336667ad clo-91a69a7c336667ad.wasm sha256:545ac891348dee9f98d88d1805c0b34f2f7b5b6d22c9f0aba3a648c555bee7c3 655 kind=1 cid=clo-91a69a7c336667ad capc=0 argc=1
+module meta meta.wasm sha256:73f104bf6c81e8a99ed775cff6544ba3c2a4e4f2b8c10aee0e4ae895c9448da4 660 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "vs.core/rt-nil"
 leaf fn 3 "vs.core/-c2-get3"
 leaf fn 4 "vs.thread/Stream"
-leaf fn 5 "values-equal"
+leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "vs.core/rt-map0"
 leaf fn 7 "java.lang.ClassCastException"
 leaf fn 8 "vs.core/rt-passoc"
@@ -25,8 +26,10 @@ leaf fn 17 "vs.core/rt-truthy?"
 leaf fn 18 "\x02:takers"
 leaf fn 19 "\x02:putters"
 leaf fn 20 "vs.core/rt-vcount"
-leaf fn 21 "vs.core/prog--vfuture-resolve--2"
-leaf fn 22 "\x02:vs.thread/closed"
+leaf fn 21 "vs.core/rt-lng-bits"
+leaf fn 22 "vs.core/num-lt"
+leaf fn 23 "vs.core/prog--vfuture-resolve--2"
+leaf fn 24 "\x02:vs.thread/closed"
 leaf clo-91a69a7c336667ad 0 "\x02:closed"
 leaf clo-91a69a7c336667ad 1 "vs.core/rt-nil"
 leaf clo-91a69a7c336667ad 2 "vs.core/-c2-get3"
@@ -36,6 +39,20 @@ leaf clo-91a69a7c336667ad 5 "vs.core/rt-map0"
 leaf clo-91a69a7c336667ad 6 "vs.core/rt-passoc"
 leaf clo-91a69a7c336667ad 7 "\x02:takers"
 leaf clo-91a69a7c336667ad 8 "\x02:putters"
+leaf meta 0 "vs.core/prog--close!--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--close!--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--swap-vals!--2
 inline vs.core/prog-h-stream-cell
 inline vs.core/prog-h-stream-check
@@ -44,8 +61,5 @@ inline vs.core/prog-h-stream-putters
 inline vs.core/prog-h-stream-state
 inline vs.core/prog-h-stream-takers
 type 1 [:fn [[[:any :call-any]] [:any :call-any]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--close!--1" ["s"] [1 :let "_" [2 :any "no-axiom vs.core/prog-h-stream-check"] [3 :let "old" [4 :any "no-axiom vs.core/rt-seqat"] [5 :if [6 :any "no-axiom vs.core/prog-h-stream-closed?"] [7 :var "s"] [8 :let "takers" [9 :any "no-axiom vs.core/prog-h-stream-takers"] [10 :let "putters" [11 :any "no-axiom vs.core/prog-h-stream-putters"] [12 :let "_'1" [13 :loop [["i" [14 :const 0]] ["n" [15 :any "no-axiom vs.core/rt-vcount"]]] [16 :if [17 :any "no-axiom <"] [18 :let "_'2" [19 :any "no-axiom vs.core/prog--vfuture-resolve--2"] [20 :recur [21 :any "no-axiom +"] [22 :var "n"]]] [23 :const nil]]] [24 :let "_'3" [25 :loop [["i'1" [26 :const 0]] ["n'1" [27 :any "no-axiom vs.core/rt-vcount"]]] [28 :if [29 :any "no-axiom <"] [30 :let "_'4" [31 :any "no-axiom vs.core/prog--vfuture-resolve--2"] [32 :recur [33 :any "no-axiom +"] [34 :var "n'1"]]] [35 :const nil]]] [36 :var "s"]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,7 +1,7 @@
-+
-<
+clojure.core/merge
 js-length
 js-nth
+list
 nil?
 vs.analyzer-scope/nsc-new
 vs.analyzer-scope/sc-new
@@ -10,5 +10,11 @@ vs.analyzer/eo-ns-form-name
 vs.analyzer/eo-vadd
 vs.analyzer/parse-ns-form
 vs.analyzer/vs-analyze
+vs.core/num-add
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.reader/read-string-all

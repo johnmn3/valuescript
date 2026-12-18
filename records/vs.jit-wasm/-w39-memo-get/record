@@ -2,12 +2,29 @@ vs-record 1
 name vs.jit-wasm/-w39-memo-get
 source src/vs/jit_wasm.vs
 span sha256:5d9fdc9c78d4a4914b316a64826a24161ed622edb3dce32c76855dee54687edd 292
-module fn fn.wasm sha256:8810d7367d9875f581bcb819489d116cd58ab1a5f1817b844aae16d11b7dceae 1307 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:fd69fbe5fad2cead3e2d5a746bdae0c86880e32aef0596fd8f6e163c29af801b 1975 kind=1
+module meta meta.wasm sha256:12ce70a0df222416740500f8f60e62c67d2effc7eae6ac3947fc5c8cb2879871 712 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "vs.core/num-gt"
+leaf meta 0 "vs.jit-wasm/-w39-memo-get"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-w39-memo-get"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01kslot"
+leaf meta 11 "\x01vslot"
+leaf meta 12 "\x01key0"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-w39-key
 type 1 [:all [t0 t1 t2 t3 t4] [[:Join :long t3 t4]] [:fn [[t0 t1 t2 [:or :nil t3]] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/-w39-memo-get" ["mb" "kslot" "vslot" "key0"] [1 :let "key" [2 :call "vs.jit-wasm/-w39-key" [3 :var "key0"]] [4 :if [5 :any "no-axiom ="] [6 :const nil] [7 :if [8 :any "no-axiom >"] [9 :let "k" [10 :call "vs.jit-wasm/frame-slot-offset" [11 :var "mb"] [12 :var "kslot"]] [13 :if [14 :if [15 :any "no-axiom nil?"] [16 :const :false] [17 :if [18 :any "no-axiom ="] [19 :const :false] [20 :any "no-axiom ="]]] [21 :call "vs.jit-wasm/frame-slot-offset" [22 :var "mb"] [23 :var "vslot"]] [24 :const nil]]] [25 :const nil]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

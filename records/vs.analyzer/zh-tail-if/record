@@ -2,18 +2,39 @@ vs-record 1
 name vs.analyzer/zh-tail-if
 source src/vs/analyzer.vs
 span sha256:1d5432718a39bd3b084fe48978536fee0771bb49669075c4b654be6629b0c693 341
-module fn fn.wasm sha256:42cbe4d1fcd647dab13a6978d3f74a8c8a91490f12b851f23c370efebd1e776e 1279 kind=1
+module fn fn.wasm sha256:08ec8977f1fcd8f30c1171051e10b9a261f01f4dfb59edb9e87205757ef89998 1465 kind=1
+module meta meta.wasm sha256:4cd7aad4f88ded981d3e543cf6bc24e8b1470ee16824cac5c4c424cc17e2fefb 725 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
 leaf fn 3 "vs.analyzer/zh-read-ok?"
 leaf fn 4 "vs.analyzer/zh-tail"
 leaf fn 5 "vs.analyzer/accumulator-4"
 leaf fn 6 "vs.analyzer/make-list"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-double"
+leaf meta 0 "vs.analyzer/zh-tail-if"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01zh-tail-if"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01a"
+leaf meta 11 "\x01j"
+leaf meta 12 "\x01nb"
+leaf meta 13 "\x01locals"
+leaf meta 14 "\x01ns"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/zh-l
-type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t2 :long t4]] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] t1 t2 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/zh-tail-if" ["x" "a" "j" "nb" "locals" "ns"] [1 :if [2 :if [3 :any "no-axiom ="] [4 :call "vs.analyzer/zh-read-ok?" [5 :any "no-axiom form-nth"] [6 :var "a"] [7 :var "locals"] [8 :var "ns"]] [9 :const :false]] [10 :let "b1" [11 :call "vs.analyzer/zh-tail" [12 :any "no-axiom form-nth"] [13 :var "a"] [14 :var "j"] [15 :var "nb"] [16 :var "locals"] [17 :var "ns"]] [18 :let "b2" [19 :if [20 :any "no-axiom nil?"] [21 :const nil] [22 :call "vs.analyzer/zh-tail" [23 :any "no-axiom form-nth"] [24 :var "a"] [25 :var "j"] [26 :var "nb"] [27 :var "locals"] [28 :var "ns"]]] [29 :if [30 :any "no-axiom nil?"] [31 :const nil] [32 :call "vs.analyzer/zh-l" [33 :call "vs.analyzer/accumulator-4" [34 :any "no-axiom form-nth"] [35 :any "no-axiom form-nth"] [36 :var "b1"] [37 :var "b2"]]]]]] [38 :const nil]]]
-cost none :any 3
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t2 :long t4]] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] t1 t2 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+typed 0 any,any,any,long,any,any>any fn$t0
+typed 1 any,any,any,double,any,any>any fn$t1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

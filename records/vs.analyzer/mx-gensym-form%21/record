@@ -2,21 +2,35 @@ vs-record 1
 name vs.analyzer/mx-gensym-form!
 source src/vs/analyzer.vs
 span sha256:ab945b8a9da4445628340047370c3724eb504ce4c0497d466ce4fc87141a07e9 227
-module fn fn.wasm sha256:c053e85149481e9640b42f3edcc91dde16678a77c42193c566e4161a85a836c3 673 kind=1
+module fn fn.wasm sha256:cc93c6dff008c733093da652cc75bb2cd543479c8e693364f4dbf04210f1c468 880 kind=1
+module meta meta.wasm sha256:cf3fb55b4d3a9104919fac548d46e0db83353159cb8efbe986ad996413a50be6 671 kind=0
 leaf fn 0 "f"
 leaf fn 1 "vs.analyzer/vs-form-to-string"
 leaf fn 2 "vs.core/rt-str-hash32"
-leaf fn 3 "_"
-leaf fn 4 "str"
-leaf fn 5 "vs.analyzer/mx-gensym-n"
-leaf fn 6 "lookup-value"
-leaf fn 7 "reset!"
-leaf fn 8 "vs.analyzer/mx-gensym-tag"
-leaf fn 9 "r"
-leaf fn 10 "vs.core/prog-h-gensym-form!"
-type 1 [:fn [[[:or :nil :string]] [:any [:no-summary "vs.core/prog-h-gensym-form!"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/mx-gensym-form!" ["form"] [1 :let "t" [2 :any "no-axiom str"] [3 :let "_" [4 :any "dom reset!"] [5 :let "_'1" [6 :any "dom reset!"] [7 :any "no-axiom vs.core/prog-h-gensym-form!"]]]]]
-cost none :any 2
+leaf fn 3 "vs.core/num-bnot"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "_"
+leaf fn 6 "str"
+leaf fn 7 "vs.analyzer/mx-gensym-n"
+leaf fn 8 "lookup-value"
+leaf fn 9 "reset!"
+leaf fn 10 "vs.analyzer/mx-gensym-tag"
+leaf fn 11 "r"
+leaf fn 12 "vs.core/prog-h-gensym-form!"
+leaf meta 0 "vs.analyzer/mx-gensym-form!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mx-gensym-form!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 [:fn [[[:or :nil :string]] :string]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

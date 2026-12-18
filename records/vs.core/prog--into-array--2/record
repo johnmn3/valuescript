@@ -3,6 +3,7 @@ name vs.core/prog--into-array--2
 source src/vs/core.vs
 span sha256:5e7e9d424cd47daa1d587bed55eb810d3b64667bbbd8cd71f60ecef4412642c0 73
 module fn fn.wasm sha256:ddd14f7d3a95f450826b399ae050060cbffa4095c2bee9a3954fbe721ce3239a 1484 kind=1
+module meta meta.wasm sha256:6e02e02cba0fb578e01700b00ae92d8b98f80bb5ede3e595679b9110f584be00 680 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:name"
 leaf fn 2 "vs.core/rt-nil"
@@ -22,11 +23,23 @@ leaf fn 15 "vs.core/prog--first"
 leaf fn 16 "vs.core/prog-h-arr-store"
 leaf fn 17 "vs.core/rt-accpush"
 leaf fn 18 "vs.core/prog--next"
+leaf meta 0 "vs.core/prog--into-array--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--into-array--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "\x01s"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-arr-from
 inline vs.core/prog-h-type-kind
 type 1 [:fn [[[:any :call-any] [:any :call-any]] [:any [:no-summary "vs.core/rt-arr-kind!"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--into-array--2" ["t" "s"] [1 :any "no-axiom vs.core/prog-h-arr-from"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,23 +1,37 @@
 vs-record 1
 name vs.analyzer/num-ret-conv
 source src/vs/analyzer.vs
-span sha256:9944e7611a39e6df0f3ba348780c21c8e1608033bcf322e2726ab721a5954734 363
-module fn fn.wasm sha256:ead3746c54b5a662792fa1477a55a65287c85528047849e423e3634fc474ff46 2034 kind=1
+span sha256:f75d653e8c1a1249c8e2bbdad8a7d763722e7bdfaaad0b84596fcb9e3b702752 375
+module fn fn.wasm sha256:c444766a8ffa0b5900eff2d2f5d3401c4d48675ee9e99eec72c6e0bbdfdddc5b 2056 kind=1
+module meta meta.wasm sha256:2563a8dac3911594d6ac2dc8f08a09e1a60879786bb742850ebda3948d45af94 700 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.analyzer/num-ns?"
 leaf fn 2 "_meta"
 leaf fn 3 "tag"
 leaf fn 4 "vs.analyzer-scope/meta-get"
 leaf fn 5 "long"
-leaf fn 6 "values-equal"
+leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "unchecked-long"
 leaf fn 8 "double"
 leaf fn 9 "unchecked-double"
 leaf fn 10 "vs.analyzer/reader-symbol-meta"
+leaf meta 0 "vs.analyzer/num-ret-conv"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01num-ret-conv"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01param-vec"
+leaf meta 10 "\x01fn-sym"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/num-hint-conv
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] t2] [:or :nil :string]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/num-ret-conv" ["param-vec" "fn-sym" "ns"] [1 :if [2 :call "vs.analyzer/num-ns?" [3 :var "ns"]] [4 :let "m" [5 :any "op interop-prop"] [6 :let "a" [7 :if [8 :var "m"] [9 :call "vs.analyzer/num-hint-conv" [10 :call "vs.analyzer-scope/meta-get" [11 :var "m"] [12 :const :other]]] [13 :const nil]] [14 :if [15 :var "a"] [16 :var "a"] [17 :if [18 :var "fn-sym"] [19 :let "sm" [20 :call "vs.analyzer/reader-symbol-meta" [21 :var "fn-sym"]] [22 :if [23 :var "sm"] [24 :call "vs.analyzer/num-hint-conv" [25 :call "vs.analyzer-scope/meta-get" [26 :var "sm"] [27 :const :other]]] [28 :const nil]]] [29 :const nil]]]]] [30 :const nil]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

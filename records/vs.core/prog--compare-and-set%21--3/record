@@ -1,33 +1,48 @@
 vs-record 1
 name vs.core/prog--compare-and-set!--3
 source src/vs/core.vs
-span sha256:165d3fb00e2f0f69672c940edf9bf40cefb1296e0fd1860f416d22f1f5c4ed46 283
-module fn fn.wasm sha256:35a5dea2ea03926243ad89af8f4f484e7cee8b0110f164c0719add0b0fab5b02 1504 kind=1
+span sha256:742557dff61a241428e376e62ae4fa61f8db36ab7f88e66bc3647b1da1e167d9 331
+module fn fn.wasm sha256:5ca338bc70c3c1767a22703c403d4b44d49fd98354901afbabd1ab4e5c96cd30 1596 kind=1
+module meta meta.wasm sha256:d38e9ce59d95f87641985dfed9494f87b2caa20dc4eef0263477c0a4359c6cf0 708 kind=0
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "vs.core/-volatile?"
 leaf fn 2 "vs.core/rt-epoch-pin"
 leaf fn 3 "vs.core/prog-h-state-cas-fn"
 leaf fn 4 "vs.core/rt-try3"
-leaf fn 5 "vs.core/rt-epoch-unpin"
-leaf fn 6 "vs.core/rt-thrown?"
-leaf fn 7 "vs.core/rt-rethrow"
-leaf fn 8 "vs.core/rt-nil"
-leaf fn 9 "clojure.lang.IAtom"
-leaf fn 10 "compareAndSet"
-leaf fn 11 "vs.core/prog-h-iface-method"
-leaf fn 12 "vs.core/rt-nil?"
-leaf fn 13 "java.lang.NullPointerException"
-leaf fn 14 "java.lang.ClassCastException"
-leaf fn 15 ": not an atom"
-leaf fn 16 "vs.core/rt-scat"
-leaf fn 17 "vs.core/prog-h-throwable"
-leaf fn 18 "throw-error"
-leaf fn 19 "vs.core/rt-call3"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "vs.core/rt-epoch-unpin"
+leaf fn 7 "vs.core/rt-thrown?"
+leaf fn 8 "vs.core/rt-rethrow"
+leaf fn 9 "vs.core/rt-nil"
+leaf fn 10 "clojure.lang.IAtom"
+leaf fn 11 "compareAndSet"
+leaf fn 12 "vs.core/prog-h-iface-method"
+leaf fn 13 "vs.core/rt-nil?"
+leaf fn 14 "java.lang.NullPointerException"
+leaf fn 15 "java.lang.ClassCastException"
+leaf fn 16 ": not an atom"
+leaf fn 17 "vs.core/rt-scat"
+leaf fn 18 "vs.core/prog-h-throwable"
+leaf fn 19 "throw-error"
+leaf fn 20 "vs.core/rt-call3"
+leaf meta 0 "vs.core/prog--compare-and-set!--3"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--compare-and-set!--3"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01old"
+leaf meta 11 "\x01new"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/-atom-or-volatile?
 inline vs.core/prog-h-iatom-cas
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-struct-get"]] [:any [:no-summary "vs.core/rt-nil"]] [:any [:no-summary "vs.core/rt-ssub"]]] [:any [:no-summary "vs.core/rt-rethrow"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--compare-and-set!--3" ["a" "old" "new"] [1 :if [2 :any "no-axiom vs.core/-atom-or-volatile?"] [3 :let "e" [4 :any "no-axiom vs.core/rt-epoch-pin"] [5 :let "r" [6 :any "no-axiom vs.core/rt-try3"] [7 :let "_" [8 :if [9 :any "no-axiom >="] [10 :any "no-axiom vs.core/rt-epoch-unpin"] [11 :const nil]] [12 :if [13 :any "no-axiom vs.core/rt-thrown?"] [14 :any "no-axiom vs.core/rt-rethrow"] [15 :var "r"]]]]] [16 :any "no-axiom vs.core/prog-h-iatom-cas"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

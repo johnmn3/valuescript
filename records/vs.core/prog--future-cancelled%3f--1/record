@@ -2,7 +2,8 @@ vs-record 1
 name vs.core/prog--future-cancelled?--1
 source src/vs/core.vs
 span sha256:0892a63f6c8a40a7faf37ffbb2371d6aa8395298cd752c89e45e058d1c887525 88
-module fn fn.wasm sha256:3368521c29a6321846d7839e911ec501d3e639a47d3dce6732079c1238a2c283 1067 kind=1
+module fn fn.wasm sha256:38fe16b7a83948704e86e27067d2fac3b6183683bdf59ccb3d07ce771491a54b 1790 kind=1
+module meta meta.wasm sha256:431136e108ef3a5832535d4475f2a70f54b99df656abb9f8d69a56241bb9d322 682 kind=0
 leaf fn 0 "vs.core/prog-h-future-check"
 leaf fn 1 "vs.core/rt-map?"
 leaf fn 2 "vs.core/rt-sorted?"
@@ -10,15 +11,27 @@ leaf fn 3 "\x02:vs-type"
 leaf fn 4 "vs.core/rt-nil"
 leaf fn 5 "vs.core/-c2-get3"
 leaf fn 6 "java.util.concurrent.FutureTask"
-leaf fn 7 "values-equal"
+leaf fn 7 "vs.core/num-equals"
 leaf fn 8 "\x02:slot"
 leaf fn 9 "vs.core/rt-nil?"
 leaf fn 10 "vs.core/prog-h-vfuture-status"
-leaf fn 11 "vs.core/prog-h-vfuture-slot-poll"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/prog-h-vfuture-slot-poll"
+leaf meta 0 "vs.core/prog--future-cancelled?--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--future-cancelled?--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-future-cancelled?
 type 1 [:fn [[[:any :call-any]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--future-cancelled?--1" ["f"] [1 :any "no-axiom vs.core/prog-h-future-cancelled?"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

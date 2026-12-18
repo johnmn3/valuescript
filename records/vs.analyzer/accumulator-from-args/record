@@ -1,16 +1,30 @@
 vs-record 1
 name vs.analyzer/accumulator-from-args
 source src/vs/analyzer.vs
-span sha256:fa8a68bd7833d4cf216232c119f8861ad62e1b665ef4abcc03981e5c43aceb29 214
-module fn fn.wasm sha256:b706cc50fd94ad0a2149de2730179d7230213cd2ca7c70d42e7c66c0c5f18c24 614 kind=1
-leaf fn 0 "count"
-leaf fn 1 "vs.analyzer/reader-accum-new"
-leaf fn 2 "nth"
-leaf fn 3 "vs.analyzer/accumulator-push"
-leaf fn 4 "vs.analyzer/form-slice"
+span sha256:87fd83d9a10e8d1301e26b2ab56b4a5f2d7f944370a2b81c459607fa861f3fb7 226
+module fn fn.wasm sha256:ace8a7be4a97ab524c6a0d76526aa267e7a4bc87590fc7fcf491c3c87a13db7d 758 kind=1
+module meta meta.wasm sha256:1f46aa03d8dec9d291a3722c562917b32f24986af439cc9bf253ceec0b862a9c 683 kind=0
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.analyzer/reader-accum-new"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "nth"
+leaf fn 5 "vs.analyzer/accumulator-push"
+leaf fn 6 "vs.analyzer/form-slice"
+leaf meta 0 "vs.analyzer/accumulator-from-args"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01accumulator-from-args"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01args"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 t1]] [:fn [[t0] [:any [:no-summary "vs.analyzer/reader-accum-new"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/accumulator-from-args" ["args"] [1 :let "n" [2 :any "no-axiom count"] [3 :let "a" [4 :call "vs.analyzer/reader-accum-new"] [5 :let "_" [6 :loop [["i" [7 :const 0]]] [8 :if [9 :any "no-axiom <"] [10 :let "_'1" [11 :call "vs.analyzer/accumulator-push" [12 :var "a"] [13 :any "dom nth"]] [14 :recur [15 :any "no-axiom +"]]] [16 :const nil]]] [17 :call "vs.analyzer/form-slice" [18 :var "a"] [19 :const 0]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

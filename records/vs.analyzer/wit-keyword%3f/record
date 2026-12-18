@@ -2,15 +2,27 @@ vs-record 1
 name vs.analyzer/wit-keyword?
 source src/vs/analyzer.vs
 span sha256:b068566900c5283a7fbddd41e2df828be387da77b87d5a42f048000bab28d91d 88
-module fn fn.wasm sha256:c89ac2832f4fffd45bbd083094db5c7f3a2f953070646e8ef36efa70a96adbfd 691 kind=1
+module fn fn.wasm sha256:bb7df8cc9cb69941a0293f575eb1647d001a22a9b3e2eb6fcf2411598026802c 727 kind=1
+module meta meta.wasm sha256:d700ef227d8557c96abfaf32bbd21ec0007794201762461c2524a44cc4731ffd 662 kind=0
 leaf fn 0 "interface"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "world"
 leaf fn 3 "use"
 leaf fn 4 "package"
+leaf meta 0 "vs.analyzer/wit-keyword?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wit-keyword?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/wit-keyword?" ["s"] [1 :let "or__0" [2 :any "no-axiom ="] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom ="] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :let "or__2" [12 :any "no-axiom ="] [13 :if [14 :var "or__2"] [15 :var "or__2"] [16 :any "no-axiom ="]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

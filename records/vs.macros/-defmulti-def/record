@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/-defmulti-def
 source src/vs/macros.vs
 span sha256:6ea1acabfc4bbd658ce2616eaaf8b4f65e664ddb44d7f7039906b95c1c039e68 555
-module fn fn.wasm sha256:cb3a3830197b322c320d9c012b21afc713d6a619cdce43352dce69c0f153605d 2681 kind=1
+module fn fn.wasm sha256:45247c41dd4e84825e9f798de62a6af0d4df0a5b77556b128057688367183e79 4170 kind=1
+module meta meta.wasm sha256:46a6ac61226ee2e8f9179add20f3c14b08b162615cbc94c75847288277fbecd0 779 kind=0
 leaf fn 0 "def"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "prog-h-defmulti"
@@ -14,11 +15,33 @@ leaf fn 7 "vs.kernel-collections/reader_accum_push"
 leaf fn 8 "vs.form-runtime/isVector"
 leaf fn 9 "vs.form-runtime/isList"
 leaf fn 10 "vs.form-runtime/formCount"
-leaf fn 11 "vs.macros/-fnth"
-leaf fn 12 "vs.form-runtime/makeList"
-leaf fn 13 "str"
-leaf fn 14 "default"
-leaf fn 15 "vs.reader-host/keyword"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.macros/-fnth"
+leaf fn 13 "vs.core/num-lt"
+leaf fn 14 "vs.form-runtime/makeList"
+leaf fn 15 "str"
+leaf fn 16 "default"
+leaf fn 17 "vs.reader-host/keyword"
+leaf meta 0 "vs.macros/-defmulti-def"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-defmulti-def"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01name"
+leaf meta 10 "\x01d"
+leaf meta 11 "\x01dflt"
+leaf meta 12 "\x01hier"
+leaf meta 13 "\x01kr"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-push
 inline vs.macros/-acc6
 inline vs.macros/-kw
@@ -27,8 +50,5 @@ inline vs.macros/-list3
 inline vs.macros/-make-list
 inline vs.macros/-sym
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 [:or :nil t2] t3 [:or :nil t4]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-defmulti-def" ["name" "d" "dflt" "hier" "kr"] [1 :call "vs.macros/-list3" [2 :call "vs.macros/-sym" [3 :const :other]] [4 :var "name"] [5 :call "vs.macros/-make-list" [6 :let "a" [7 :call "vs.macros/-acc6" [8 :call "vs.reader-host/sym" [9 :if [10 :any "no-axiom nil?"] [11 :const :other] [12 :const :other]] [13 :const :other]] [14 :call "vs.macros/-list2" [15 :call "vs.macros/-sym" [16 :const :other]] [17 :var "name"]] [18 :if [19 :any "no-axiom reader-symbol?"] [20 :any "no-axiom reader-symbol-name"] [21 :any "no-axiom str"]] [22 :var "d"] [23 :if [24 :any "no-axiom nil?"] [25 :call "vs.macros/-kw" [26 :const :other]] [27 :var "dflt"]] [28 :var "hier"]] [29 :if [30 :any "no-axiom nil?"] [31 :var "a"] [32 :call "vs.macros/-acc-push" [33 :var "a"] [34 :var "kr"]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

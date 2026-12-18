@@ -2,20 +2,33 @@ vs-record 1
 name vs.analyzer/ty-refusal
 source src/vs/analyzer.vs
 span sha256:bf09a9ae34b03dbcfb90d0759381aa6233c286cf6824fa8ee189b76c8d3dad35 111
-module fn fn.wasm sha256:895444f420b572474577ec08ffefa0dfc11983430da906318604c343b3efb9c0 564 kind=1
+module fn fn.wasm sha256:02c693f54c27510c21884894e607b03695f47b73c1c4caf3cfab8939f936c376 711 kind=1
+module meta meta.wasm sha256:6b1170b3d2db558434e3b992b9a98464cf605ea487211f5b86980ef73e6804c5 658 kind=0
 leaf fn 0 "str"
-leaf fn 1 "count"
-leaf fn 2 "subs"
-leaf fn 3 "identity"
-leaf fn 4 ":refused"
-leaf fn 5 "vs.core/rt-vec-lit"
-leaf fn 6 ":any"
-leaf fn 7 "vs.analyzer/ty-print"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-text-subs3"
+leaf fn 4 "identity"
+leaf fn 5 ":refused"
+leaf fn 6 "vs.core/rt-vec-lit"
+leaf fn 7 ":any"
+leaf fn 8 "vs.analyzer/ty-print"
+leaf meta 0 "vs.analyzer/ty-refusal"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-refusal"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01e"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-any
 inline vs.analyzer/ty-text
 type 1 [:all [t0] [] [:fn [[t0] :string]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-refusal" ["e"] [1 :call "vs.analyzer/ty-text" [2 :call "vs.analyzer/ty-any" [3 :any "vector-items"]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

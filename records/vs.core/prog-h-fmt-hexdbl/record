@@ -1,38 +1,58 @@
 vs-record 1
 name vs.core/prog-h-fmt-hexdbl
 source src/vs/core.vs
-span sha256:140a7d6a9e8be15850d2fe7b7b1136ebd2272e4e15921b908cf990b4334afa9b 1387
-module fn fn.wasm sha256:57f43374de6fe8eeeb58a16ced84ddf4e10375c6fd12e01925022eb0077a0bc7 3237 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "0.0p0"
-leaf fn 2 "less-than"
-leaf fn 3 "vs.core/prog-h-fmt-scale"
-leaf fn 4 "vs.core/prog-h-fmt-binexp"
-leaf fn 5 "greater-or-equal"
-leaf fn 6 "0."
-leaf fn 7 "vs.core/prog-h-fmt-hex13"
-leaf fn 8 "vs.core/rt-scat"
-leaf fn 9 "p-1022"
-leaf fn 10 "1."
-leaf fn 11 "p"
-leaf fn 12 "vs.core/rt-str1"
-leaf fn 13 "vs.core/prog-h-fmt-pow2"
-leaf fn 14 "vs.core/rt-floor-div"
-leaf fn 15 "vs.core/rt-num"
-leaf fn 16 "vs.core/prog-h-div0"
-leaf fn 17 "vs.core/rt-trunc-div"
-leaf fn 18 "vs.core/prog-h-quot-finite"
-leaf fn 19 "1.0p1024"
-leaf fn 20 "vs.core/prog-h-fmt-hexw"
-leaf fn 21 "vs.core/prog-h-fmt-hex-trim"
-leaf fn 22 "vs.core/rt-lng-bits"
-leaf fn 23 "vs.core/num-double"
+span sha256:35f5623063eb69e3537bdd83be73652767a0cbf5a40cfed9707422a0ab038cfa 1530
+module fn fn.wasm sha256:4395abe3886584d5ddd356beae7efcc3f8f67d298d516ed9c8576ffada935750 5480 kind=1
+module meta meta.wasm sha256:3549ae474a7cf81906626062e2cf637524f279dea4c77c2b5f55151944ba4e85 679 kind=0
+leaf fn 0 "0.0p0"
+leaf fn 1 "vs.core/prog-h-fmt-scale"
+leaf fn 2 "vs.core/prog-h-fmt-binexp"
+leaf fn 3 "vs.core/num-sub"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-long"
+leaf fn 7 "0."
+leaf fn 8 "vs.core/prog-h-fmt-hex13"
+leaf fn 9 "vs.core/rt-scat"
+leaf fn 10 "p-1022"
+leaf fn 11 "1."
+leaf fn 12 "p"
+leaf fn 13 "vs.core/rt-str1"
+leaf fn 14 "vs.core/prog-h-fmt-pow2"
+leaf fn 15 "vs.core/rt-floor-div"
+leaf fn 16 "vs.core/num-quot"
+leaf fn 17 "vs.core/num-gt"
+leaf fn 18 "vs.core/num-equals"
+leaf fn 19 "vs.core/rt-num"
+leaf fn 20 "vs.core/num-zero?"
+leaf fn 21 "vs.core/prog-h-div0"
+leaf fn 22 "vs.core/rt-trunc-div"
+leaf fn 23 "vs.core/prog-h-quot-finite"
+leaf fn 24 "vs.core/rt-js-mul"
+leaf fn 25 "vs.core/rt-js-sub"
+leaf fn 26 "vs.core/num-add"
+leaf fn 27 "vs.core/num-ge"
+leaf fn 28 "1.0p1024"
+leaf fn 29 "vs.core/prog-h-fmt-hexw"
+leaf fn 30 "vs.core/prog-h-fmt-hex-trim"
+leaf fn 31 "vs.core/rt-dbl-bits"
+leaf fn 32 "vs.core/num-lt"
+leaf meta 0 "vs.core/prog-h-fmt-hexdbl"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-fmt-hexdbl"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01prec"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--rem--2
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27] [[:Arith :div t2 :double t3] [:Arith :div t4 :double t5] [:Arith :div t6 :double t7] [:Arith :div t8 :double t9] [:Arith :mul :long t1 t10] [:Arith :mul t11 :double t12] [:Arith :mul t13 :double t14] [:Arith :mul t15 :double t16] [:Arith :mul t18 :long t19] [:Arith :mul t6 :double t17] [:Arith :sub :long t10 t20] [:Arith :sub t1 [:any [:no-summary "vs.core/rt-strlen"]] t23] [:Arith :sub t19 [:any [:no-summary "vs.core/rt-floor-div"]] t22] [:Arith :sub t21 :long t18] [:Join t0 t12 t11] [:Join t0 t14 t13] [:Join t0 t3 t2] [:Join t0 t5 t4] [:Join t11 t2 t24] [:Join t13 t4 t27] [:Join t15 t8 t21] [:Join t24 t0 t25] [:Join t25 t16 t15] [:Join t25 t7 t26] [:Join t25 t9 t8] [:Join t26 t17 t6]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-scat"]]]]]
-typed 0 any,long>any fn$t0
-typed 1 any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-fmt-hexdbl" ["a" "prec"] [1 :if [2 :any "no-axiom ="] [3 :const :other] [4 :let "sub" [5 :any "no-axiom <"] [6 :let "a1" [7 :if [8 :var "sub"] [9 :any "no-axiom vs.core/prog-h-fmt-scale"] [10 :var "a"]] [11 :let "e0" [12 :any "no-axiom vs.core/prog-h-fmt-binexp"] [13 :let "m" [14 :any "no-axiom vs.core/prog-h-fmt-scale"] [15 :let "frac" [16 :any "no-axiom *"] [17 :if [18 :if [19 :any "no-axiom ="] [20 :const :true] [21 :any "no-axiom >="]] [22 :if [23 :var "sub"] [24 :any "no-axiom vs.core/rt-scat"] [25 :any "no-axiom vs.core/rt-scat"]] [26 :let "sh" [27 :any "no-axiom vs.core/prog-h-fmt-pow2"] [28 :let "q" [29 :any "no-axiom vs.core/rt-floor-div"] [30 :let "r" [31 :any "no-axiom -"] [32 :let "half" [33 :call "/" [34 :var "sh"] [35 :const 2]] [36 :let "q1" [37 :if [38 :if [39 :any "no-axiom >"] [40 :const :true] [41 :if [42 :any "no-axiom ="] [43 :any "no-axiom ="] [44 :const :false]]] [45 :any "no-axiom +"] [46 :var "q"]] [47 :let "carry" [48 :any "no-axiom >="] [49 :let "e1" [50 :if [51 :var "carry"] [52 :any "no-axiom +"] [53 :var "e0"]] [54 :let "q2" [55 :if [56 :var "carry"] [57 :const 0] [58 :var "q1"]] [59 :let "eo" [60 :if [61 :var "sub"] [62 :any "no-axiom -"] [63 :var "e1"]] [64 :if [65 :any "no-axiom >"] [66 :const :other] [67 :any "no-axiom vs.core/rt-scat"]]]]]]]]]]]]]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26] [[:Arith :div t2 :double t3] [:Arith :div t4 :double t5] [:Arith :div t6 :double t7] [:Arith :div t8 :double t9] [:Arith :mul :long t1 t10] [:Arith :mul t11 :double t12] [:Arith :mul t13 :double t14] [:Arith :mul t15 :double t16] [:Arith :mul t18 :long t19] [:Arith :mul t6 :double t17] [:Arith :sub :long t10 t20] [:Arith :sub t1 [:any [:no-summary "vs.core/rt-strlen"]] t22] [:Arith :sub t21 :long t18] [:Join t0 t12 t11] [:Join t0 t14 t13] [:Join t0 t3 t2] [:Join t0 t5 t4] [:Join t11 t2 t23] [:Join t13 t4 t26] [:Join t15 t8 t21] [:Join t23 t0 t24] [:Join t24 t16 t15] [:Join t24 t7 t25] [:Join t24 t9 t8] [:Join t25 t17 t6]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-scat"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

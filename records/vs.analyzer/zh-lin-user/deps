@@ -1,10 +1,8 @@
-+
--
-<
-=
+clojure.core/merge
 deref
 form-count
 form-nth
+list
 nil?
 not
 reader-symbol-name
@@ -39,6 +37,14 @@ vs.analyzer/zh-upd
 vs.analyzer/zh-upd!
 vs.analyzer/zh-upd-helper?
 vs.analyzer/zh-user-depth
+vs.core/num-add
+vs.core/num-equals
+vs.core/num-lt
+vs.core/num-sub
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/add-binding-locals
 vs.macros/cond-core
 vs.macros/defn-core

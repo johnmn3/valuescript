@@ -2,16 +2,31 @@ vs-record 1
 name vs.jit-wasm/w9-sole-param-slot
 source src/vs/jit_wasm.vs
 span sha256:b6cfd64ec5a2cdfeefdec616c1f154b7a03d0674ad9990ef6b39cec905b775fe 222
-module fn fn.wasm sha256:37f854ebe2ee40b0fbc88ababe3f9cf73585789f49a9816391ce02cd6057bc62 1220 kind=1
+module fn fn.wasm sha256:c5a35facd640cb4a348fe30d9b1eda2f870cdcfc59f6d7b769b57c9f4668e7b0 3063 kind=1
+module meta meta.wasm sha256:c9fb8f1d0c3765105187d79f54b45970369ce89d933009a5b18577fa978d6055 674 kind=0
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/-ir-slab-unbox-form"
-leaf fn 3 "values-equal"
-leaf fn 4 "slot"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "slot"
+leaf meta 0 "vs.jit-wasm/w9-sole-param-slot"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w9-sole-param-slot"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-count
+inline vs.jit-wasm/ir-nth
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w9-sole-param-slot" ["f"] [1 :let "ps" [2 :call "vs.jit-wasm/ir-get" [3 :var "f"] [4 :const :other]] [5 :if [6 :any "no-axiom ="] [7 :call "vs.jit-wasm/ir-get" [8 :call "vs.jit-wasm/ir-nth" [9 :var "ps"] [10 :const 0]] [11 :const :other]] [12 :const -1]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

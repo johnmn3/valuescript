@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog--keyword--2
 source src/vs/core.vs
-span sha256:965cbbd5240023e6fb2c001e87f6921e81cb0bceb2dc81373a9f160d3e3c521a 522
+span sha256:ee555d4f971043d15c87fe967bd51ca8927428a7a38662e84f35870ec0cd664c 610
 module fn fn.wasm sha256:fe8ea276fc1d444dc937a9511ad8f43bc1cbe6caeb2f6ca28077fe1b0fa39e12 1148 kind=1
+module meta meta.wasm sha256:0c6a4eba0b3644a07ad573ecd7d75963dae4cce7768f79c0174878d39a4cced3 676 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "keyword: the name is nil"
@@ -15,9 +16,21 @@ leaf fn 8 "vs.core/rt-kw-of"
 leaf fn 9 "/"
 leaf fn 10 "java.lang.ClassCastException"
 leaf fn 11 "keyword: the namespace and name are strings"
+leaf meta 0 "vs.core/prog--keyword--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--keyword--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ns"
+leaf meta 10 "\x01nm"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kw-of"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--keyword--2" ["ns" "nm"] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :any "op throw"] [4 :if [5 :if [6 :any "no-axiom vs.core/rt-str?"] [7 :if [8 :any "no-axiom vs.core/rt-nil?"] [9 :const :true] [10 :any "no-axiom vs.core/rt-str?"]] [11 :const :false]] [12 :if [13 :any "no-axiom vs.core/rt-nil?"] [14 :any "no-axiom vs.core/rt-kw-of"] [15 :any "no-axiom vs.core/rt-kw-of"]] [16 :any "op throw"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
-b0+11 2 2 11 2 18 vs.analyzer-scope/-sf
-b0+73 2 2 3 3 42
-b0+75 2 3 20 3 40
-b0+147 2 3 5 3 41 vs.analyzer-scope/-sframe-new
-b0+726 0 0 0 0 0
+b0+27 2 2 11 2 18 vs.analyzer-scope/-sf
+b0+145 2 2 3 3 42
+b0+147 2 3 20 3 40
+b0+219 2 3 5 3 41 vs.analyzer-scope/-sframe-new
+b0+798 0 0 0 0 0

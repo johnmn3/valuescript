@@ -2,25 +2,44 @@ vs-record 1
 name vs.cost.infer/slot-clash?
 source src/vs/cost/infer.vs
 span sha256:a97546068399d25d1a86f26bdba5b7a929800e6251e3bbbdba00b06c93d687b2 492
-module fn fn.wasm sha256:6559579205dbbdf2137ccc7cdaa717736df0cc87264b239b56cc2f8273148217 1379 kind=1
-module clo-37c17fbbaa04f4f1 clo-37c17fbbaa04f4f1.wasm sha256:1d922e9a8cecbbd5b4e78feb6e493491e91af3f66ef8d4d4c58a0e0b36109507 482 kind=1 cid=clo-37c17fbbaa04f4f1 capc=1 argc=1
+module fn fn.wasm sha256:d36a640a7e4c13a816163220beb406dc7c03b81ba176addb00efdb4c07f928e5 1605 kind=1
+module clo-7009f3caae5cf0c3 clo-7009f3caae5cf0c3.wasm sha256:a91c2a3a2237e68469597858ec632071ce1ac4c59359809568316ccf07d1d4a4 506 kind=1 cid=clo-7009f3caae5cf0c3 capc=1 argc=1
+module meta meta.wasm sha256:db41251721ba764df5c1276386a11dfccea079b12e6a6ea78419dd4b3592b076 907 kind=0
 leaf fn 0 "vector?"
 leaf fn 1 "\x02:local"
 leaf fn 2 "first"
-leaf fn 3 "values-equal"
-leaf fn 4 "count"
-leaf fn 5 "less-than"
-leaf fn 6 "clo-37c17fbbaa04f4f1"
+leaf fn 3 "identical?"
+leaf fn 4 "vs.core/rt-count-raw"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "clo-7009f3caae5cf0c3"
 leaf fn 7 "vs.cost.infer/v-some"
 leaf fn 8 "nth"
-leaf fn 9 "values-not-equal"
-leaf fn 10 "vs.cost.infer/slot-clash?"
-leaf clo-37c17fbbaa04f4f1 0 "nth"
-leaf clo-37c17fbbaa04f4f1 1 "second"
-leaf clo-37c17fbbaa04f4f1 2 "values-equal"
+leaf fn 9 "vs.core/num-not-equals"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.cost.infer/slot-clash?"
+leaf clo-7009f3caae5cf0c3 0 "nth"
+leaf clo-7009f3caae5cf0c3 1 "second"
+leaf clo-7009f3caae5cf0c3 2 "vs.core/num-equals"
+leaf meta 0 "vs.cost.infer/slot-clash?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01slot-clash?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "does core node x read a slot of ps ([[slot name nil] \xe2\x80\xa6]) under another name than the param's, or at all (any? true)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "\x01ps"
+leaf meta 13 "\x01any?"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Join :boolean t3 t4] [:Join t1 :boolean t3] [:Join t4 :boolean t5] [:Join t5 :boolean t2] [:Join t6 :nil t7] [:Join t8 t7 [:or :nil t8]] [:Seqable t0 t6] [:Seqable t6 t9] [:Seqable t8 t10]] [:fn [[:none t0 [:or :nil t1]] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/slot-clash?" ["x" "ps" "any?"] [1 :if [2 :any "no-axiom vector?"] [3 :if [4 :let "and__0" [5 :any "no-axiom ="] [6 :if [7 :var "and__0"] [8 :any "no-axiom <"] [9 :var "and__0"]]] [10 :let "p" [11 :call "vs.cost.infer/v-some" [12 :fn []] [13 :var "ps"]] [14 :if [15 :any "no-axiom nil?"] [16 :const :false] [17 :let "or__0" [18 :var "any?"] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :any "no-axiom not="]]]]] [23 :let "n" [24 :any "no-axiom count"] [25 :loop [["k" [26 :const 0]]] [27 :if [28 :any "no-axiom >="] [29 :const :false] [30 :if [31 :call "vs.cost.infer/slot-clash?" [32 :any "dom nth"] [33 :var "ps"] [34 :var "any?"]] [35 :const :true] [36 :recur [37 :any "no-axiom inc"]]]]]]] [38 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

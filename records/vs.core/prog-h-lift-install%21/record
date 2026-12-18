@@ -1,9 +1,10 @@
 vs-record 1
 name vs.core/prog-h-lift-install!
 source src/vs/core.vs
-span sha256:80bf6b265d534152144c88dc41237ac1d17a39baf3d9c53e9383675bf16b1513 148
+span sha256:fd1816caf9d98db4d61ba8b1351882f259b089dd81d5871fe0876b7ae24f4fc2 180
 module fn fn.wasm sha256:f8e9c28c0b0ef86f6232ec8e9d13017acc3f56993565852f2caf4cc01e5756e8 596 kind=1
 module clo-0805b96ce64b353d clo-0805b96ce64b353d.wasm sha256:0bc0434321486df76ad60ef889114ade5eb60c78d24880c9c250eb0129d2a49c 353 kind=1 cid=clo-0805b96ce64b353d capc=0 argc=1
+module meta meta.wasm sha256:680f81e4b4caf947fc83870e828c9a41f6b5ea0385e070162c5bf6ff4ad2bcd5 654 kind=0
 leaf fn 0 " vs-lift-ns"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -11,9 +12,19 @@ leaf fn 3 "clo-0805b96ce64b353d"
 leaf fn 4 "vs.core/rt-var-set!"
 leaf fn 5 "vs.core/rt-nil"
 leaf clo-0805b96ce64b353d 0 "vs.core/prog-h-lift-ns"
+leaf meta 0 "vs.core/prog-h-lift-install!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-lift-install!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-var-set!"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-lift-install!" [] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :any "no-axiom vs.core/rt-var-set!"] [4 :any "no-axiom vs.core/rt-nil"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

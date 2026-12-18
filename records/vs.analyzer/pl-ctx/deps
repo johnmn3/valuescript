@@ -1,0 +1,14 @@
+clojure.core/merge
+form-nth
+list
+vs.analyzer/f1-first-mark?
+vs.analyzer/pl-into-site?
+vs.analyzer/pl-sink-f?
+vs.analyzer/pl-view?
+vs.core/num-equals
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/cond-core
+vs.macros/defn-core

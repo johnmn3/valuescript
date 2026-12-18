@@ -3,10 +3,24 @@ name vs.core/prog--vs-core--byte-last-index-of--3
 source src/vs/core.vs
 span sha256:2f2f1a4f6824cf47d0d58f4ad061c9f0640d3ddadaff8dd80c6401337c23870c 104
 module fn fn.wasm sha256:516b2a96d9bc01c3eb9e40b47cadbc311431ff55c2279f5031c82712940ec7c1 381 kind=1
+module meta meta.wasm sha256:85d209eb5e62d843d32aa8fa809057003faef8dc07c67b95d7e51a65f9eebf39 729 kind=0
 leaf fn 0 "vs.core/prog--clojure-string--last-index-of--3"
+leaf meta 0 "vs.core/prog--vs-core--byte-last-index-of--3"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--vs-core--byte-last-index-of--3"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01x"
+leaf meta 11 "\x01from"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:any :call-any] [:any :call-any] t0] [:any [:no-summary "vs.core/rt-nil"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--vs-core--byte-last-index-of--3" ["s" "x" "from"] [1 :any "no-axiom vs.core/prog--clojure-string--last-index-of--3"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

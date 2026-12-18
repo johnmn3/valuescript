@@ -2,19 +2,34 @@ vs-record 1
 name vs.analyzer/sc-test?
 source src/vs/analyzer.vs
 span sha256:79181b928ac3403c4ec61161f14f1d32df4b81cb43a9427c3231b2f8518c1e2a 312
-module fn fn.wasm sha256:ffa38675254e52a0d9f34a3c0e162f4765a4449f0ae4f89392e03e7f08662070 2452 kind=1
+module fn fn.wasm sha256:e9e954c24719ac0ba5b01bc9cb12cd176b03e484e8abd0da118ff7e9bfcf0ff2 2650 kind=1
+module meta meta.wasm sha256:fe31c36d7d3a11c5f39a280e52a0edc168f357605b665053cf5219cb24ebb6a8 696 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "if"
-leaf fn 3 "vs.analyzer/f1-core-head?"
-leaf fn 4 "values-equal"
-leaf fn 5 "when"
-leaf fn 6 "greater-than"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "if"
+leaf fn 4 "vs.analyzer/f1-core-head?"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "when"
+leaf meta 0 "vs.analyzer/sc-test?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sc-test?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01a"
+leaf meta 11 "\x01locals"
+leaf meta 12 "\x01ns"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/zh-core?
 inline vs.analyzer/zh-is?
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/sc-test?" ["x" "a" "locals" "ns"] [1 :if [2 :if [3 :call "vs.analyzer/zh-core?" [4 :var "x"] [5 :const :other] [6 :var "locals"] [7 :var "ns"]] [8 :let "or__0" [9 :any "no-axiom ="] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :any "no-axiom ="]]] [14 :const :false]] [15 :call "vs.analyzer/zh-is?" [16 :any "no-axiom form-nth"] [17 :var "a"]] [18 :if [19 :if [20 :call "vs.analyzer/zh-core?" [21 :var "x"] [22 :const :other] [23 :var "locals"] [24 :var "ns"]] [25 :any "no-axiom >"] [26 :const :false]] [27 :call "vs.analyzer/zh-is?" [28 :any "no-axiom form-nth"] [29 :var "a"]] [30 :const :false]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

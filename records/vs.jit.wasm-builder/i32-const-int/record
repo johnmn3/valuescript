@@ -2,21 +2,34 @@ vs-record 1
 name vs.jit.wasm-builder/i32-const-int
 source src/vs/jit/wasm_builder.vs
 span sha256:01a16c68396683b2b291212aa854089fc62a7991626c998b154dab0e0ee5276d 182
-module fn fn.wasm sha256:f3328b82596cf9fd94aa1f033f166bfe95830d7a9698cbd4933f90c022e24b31 1178 kind=1
-leaf fn 0 "greater-or-equal"
-leaf fn 1 "less-than"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 4 "vs.core/rt-drop-own"
-leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-sleb"
-leaf fn 6 "\x02:ok"
-leaf fn 7 "vs.core/rt-lng-bits"
+module fn fn.wasm sha256:2cee634552d38094fbfe98ee726adf265648821933fc3a76daa13ee639b4fd57 1711 kind=1
+module meta meta.wasm sha256:d467bcb9b4e7865edec663f8b568d9e16ca9fe4820079b78ca19ff9e91f6cbf5 693 kind=0
+leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 1 "vs.core/rt-drop-own"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 4 "\x02:ok"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/num-bnot"
+leaf meta 0 "vs.jit.wasm-builder/i32-const-int"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-builder"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01i32-const-int"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01n"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit.wasm-builder/i32-const
 inline vs.jit.wasm-builder/i32-xor
 type 1 [:all [t0] [] [:fn [[t0 :long] :keyword]]]
 typed 0 any,long>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-builder/i32-const-int" ["mb" "n"] [1 :if [2 :let "and__0" [3 :any "no-axiom >="] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom <"] [8 :if [9 :var "and__1"] [10 :any "no-axiom ="] [11 :var "and__1"]]] [12 :var "and__0"]]] [13 :let "_" [14 :call "vs.jit.wasm-builder/i32-const" [15 :var "mb"] [16 :any "no-axiom bit-or"]] [17 :let "_'1" [18 :call "vs.jit.wasm-builder/i32-const" [19 :var "mb"] [20 :const 1]] [21 :let "_'2" [22 :call "vs.jit.wasm-builder/i32-xor" [23 :var "mb"]] [24 :const :kw]]]] [25 :call "vs.jit.wasm-builder/i32-const" [26 :var "mb"] [27 :var "n"]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

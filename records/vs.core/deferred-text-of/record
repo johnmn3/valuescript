@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/deferred-text-of
 source src/vs/core.vs
-span sha256:ca64811c26ef72e24d9946c21096a4c3ef9c7987f7c47a1d79e139aa66ab71be 162
+span sha256:0015a363675903101aaa18ccba4726ebaeabadc90e3f96f7f9c5c299fe50cd8e 194
 module fn fn.wasm sha256:982d111b10ed8dcb8d4a6abcbdd843c818c5c6d13339fec47af98fdc24e19b89 817 kind=1
+module meta meta.wasm sha256:e4b62fe090563117bb46537ee844d285d450ab522c43b91a15da2e14e778afe6 662 kind=0
 leaf fn 0 "vs.core/file-range-of"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-nil"
@@ -14,11 +15,22 @@ leaf fn 7 "vs.core/rt-var-find"
 leaf fn 8 " vs-deferred-text-lay"
 leaf fn 9 "vs.core/rt-struct-alloc-t"
 leaf fn 10 "vs.core/rt-struct-set-mut"
+leaf meta 0 "vs.core/deferred-text-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01deferred-text-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/deferred-text
 inline vs.core/prog--atom--1
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-struct-get"]]] [:any [:no-summary "vs.core/rt-nil"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/deferred-text-of" ["p"] [1 :let "r" [2 :any "no-axiom vs.core/file-range-of"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :any "no-axiom vs.core/rt-nil"] [6 :any "no-axiom vs.core/deferred-text"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

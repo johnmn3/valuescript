@@ -1,18 +1,33 @@
 vs-record 1
 name vs.analyzer/f6-apar-extend-one
 source src/vs/analyzer.vs
-span sha256:4756e5190eff91860fa2c079866a6f6e716998f54dab0e9ed748c315dcdedef5 123
-module fn fn.wasm sha256:05ccd5840d4898f28c63b9abb7f512f510e1b5b378171ee154e1dd59e0b3db3b 788 kind=1
+span sha256:5d3f2d9dfd1a974bd9712f9e35e6a62cac8cf0b25b7171db0b5f58074514e435 135
+module fn fn.wasm sha256:d78b5106a86002c5f96afe401002444cd5268baeea10edb82aaa4b90ec7bc33a 1042 kind=1
+module meta meta.wasm sha256:abe1a464fe7a2ecb36a448688cf480533be67dc30e95d81065db8cb2f7c86d3b 696 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/reader-accum-push"
-leaf fn 4 "vs.analyzer/f6-direct-syms"
-leaf fn 5 "vs.analyzer/make-vector"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/reader-accum-push"
+leaf fn 6 "vs.analyzer/f6-direct-syms"
+leaf fn 7 "vs.analyzer/make-vector"
+leaf meta 0 "vs.analyzer/f6-apar-extend-one"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-apar-extend-one"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bound"
+leaf meta 10 "\x01nm-form"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-acc-from
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "form-nth"]]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-apar-extend-one" ["bound" "nm-form"] [1 :call "vs.analyzer/make-vector" [2 :call "vs.analyzer/f6-direct-syms" [3 :var "nm-form"] [4 :call "vs.analyzer/f1-acc-from" [5 :var "bound"] [6 :const 0] [7 :any "no-axiom form-count"]]]]]
-cost none :any 7
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,17 +1,29 @@
 vs-record 1
 name vs.core/prog--get-validator--1
 source src/vs/core.vs
-span sha256:95d4386c933022ab73aa4e962b95c53ffabcdf9978948e62c0794343e9293077 138
+span sha256:7926bdba7facbdae10466433b8d0365bfc5d5668ea0cce0a950283421687eaff 162
 module fn fn.wasm sha256:6d73d5058494016b3fd4cfa2ca74a6c96a386c3ba7ca0b58237dad422192584b 573 kind=1
+module meta meta.wasm sha256:d3279b3d8f72321663eb4972268824bd12ef4296f6ad4d00d31442cfa5b7e12f 674 kind=0
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "vs.core/prog-h-var-state"
 leaf fn 2 "validator"
 leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "vs.core/-c2-get3"
 leaf fn 5 "vs.core/rt-atom-meta-get"
+leaf meta 0 "vs.core/prog--get-validator--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--get-validator--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--get-validator--1" ["a"] [1 :if [2 :any "no-axiom vs.core/rt-var?"] [3 :any "no-axiom vs.core/-c2-get3"] [4 :any "no-axiom vs.core/rt-atom-meta-get"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

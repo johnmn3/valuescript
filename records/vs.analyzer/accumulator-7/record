@@ -1,14 +1,32 @@
 vs-record 1
 name vs.analyzer/accumulator-7
 source src/vs/analyzer.vs
-span sha256:05d4b82f225f1f8dd212de89ff33605287f3564c6f16da7bbda20d9830b47beb 86
+span sha256:b19291c659140c8836edb96c636f7c5676e72e86d6a0fb29160f2e16f0874517 98
 module fn fn.wasm sha256:080b9a1db47ebcaa541ced4054f49551fa1c8acb765dfcceb38bede73a27f7e1 434 kind=1
+module meta meta.wasm sha256:e533cb062518b521035aa4ebc038ae2c7bc95c21dfcc8ce6ea70ac6473dcf4a5 762 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer/reader-accum-push"
+leaf meta 0 "vs.analyzer/accumulator-7"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01accumulator-7"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "\x01c"
+leaf meta 12 "\x01d"
+leaf meta 13 "\x01e"
+leaf meta 14 "\x01f"
+leaf meta 15 "\x01g"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-6
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [] [:fn [[t0 t1 t2 t3 t4 t5 t6] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/accumulator-7" ["a" "b" "c" "d" "e" "f" "g"] [1 :call "vs.analyzer/reader-accum-push" [2 :call "vs.analyzer/accumulator-6" [3 :var "a"] [4 :var "b"] [5 :var "c"] [6 :var "d"] [7 :var "e"] [8 :var "f"]] [9 :var "g"]]]
-cost none :callee 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

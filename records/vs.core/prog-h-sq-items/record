@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-sq-items
 source src/vs/core.vs
-span sha256:b054b9ded3e17d8f4c8b3ba2046671b63fa5aa4dbdd62f8f5c95124e97d10dd9 638
-module fn fn.wasm sha256:9cb822460d401833e64917f82743dbd1167a31dc9b3006d37435f363cac7c567 1883 kind=1
+span sha256:4df686649eb8a40c9730c24e3c61e6407174f0ee1a3889c767bfef7d8d52b342 678
+module fn fn.wasm sha256:a78493a1dd4186ba0fdc50b6d36e4da4e64388c7247f94fa6e4f42fc45a8b943 1905 kind=1
+module meta meta.wasm sha256:848ff96c7d8b383babdc00e93469126d4412066f14446edb05bc6fdff8897df4 674 kind=0
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "clojure.core"
 leaf fn 2 "concat"
@@ -16,19 +17,31 @@ leaf fn 9 "vs.core/rt-klist?"
 leaf fn 10 "vs.core/rt-sym?"
 leaf fn 11 "vs.core/prog--name--1"
 leaf fn 12 "unquote"
-leaf fn 13 "values-equal"
+leaf fn 13 "vs.core/num-equals"
 leaf fn 14 "vs.core/prog--namespace--1"
 leaf fn 15 "list"
 leaf fn 16 "vs.core/prog--nth--2"
 leaf fn 17 "unquote-splicing"
 leaf fn 18 "vs.core/prog-h-sq"
 leaf fn 19 "vs.core/prog--next"
+leaf meta 0 "vs.core/prog-h-sq-items"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-sq-items"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01env"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-l2
 inline vs.core/prog-h-rd-head?
 inline vs.core/prog-h-sq-c
 type 1 [:all [t0] [] [:fn [[[:any :call-any] t0] [:any [:no-summary "vs.core/rt-acclist"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-sq-items" ["s" "env"] [1 :let "o" [2 :any "no-axiom vs.core/rt-accnew"] [3 :let "_" [4 :any "no-axiom vs.core/rt-accpush"] [5 :loop [["s'1" [6 :any "no-axiom vs.core/prog--seq"]]] [7 :if [8 :any "no-axiom vs.core/rt-nil?"] [9 :any "no-axiom vs.core/rt-acclist"] [10 :let "x" [11 :any "no-axiom vs.core/prog--first"] [12 :let "_'1" [13 :any "no-axiom vs.core/rt-accpush"] [14 :recur [15 :any "no-axiom vs.core/prog--next"]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

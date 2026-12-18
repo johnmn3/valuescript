@@ -2,14 +2,29 @@ vs-record 1
 name vs.jit.wasm-builder/-wasm-buffer-slab-u8
 source src/vs/jit/wasm_builder.vs
 span sha256:6addbaf53330c5cd5914233da19fbe9b144597a67d827d6ff19fe964537ef170 455
-module fn fn.wasm sha256:6faac499f6ee66da3a458a849ddb2a90dd1b3f41c3933e0917f481d1742b8910 1313 kind=1
-leaf fn 0 "vs.jit.wasm-builder/-WBU8-TK"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.jit.wasm-builder/frame-create"
+module fn fn.wasm sha256:3b291b4a7cf3f9a21162f4b0c63bbb9e0ea466fab2aa8e2f72dcfc0d518eabd3 1610 kind=1
+module meta meta.wasm sha256:788cfbbfbc8327a94c6bffe554ddacc09a6a693c202d14b49b1facd54e7cef0f 695 kind=0
+leaf fn 0 "vs.core/num-add"
+leaf fn 1 "vs.core/num-bnot"
+leaf fn 2 "vs.jit.wasm-builder/-WBU8-TK"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.jit.wasm-builder/frame-create"
+leaf meta 0 "vs.jit.wasm-builder/-wasm-buffer-slab-u8"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-builder"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-wasm-buffer-slab-u8"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit.wasm-builder/-wasm-buffer-slab-chunk-at
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit.wasm-builder/frame-create"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-builder/-wasm-buffer-slab-u8" ["mb"] [1 :let "len" [2 :call "vs.jit.wasm-builder/frame-slot-int" [3 :var "mb"] [4 :const 1]] [5 :let "nwords" [6 :any "no-axiom bit-shift-right"] [7 :let "out" [8 :call "vs.jit.wasm-builder/frame-create" [9 :any "op var"] [10 :any "no-axiom +"]] [11 :let "_" [12 :call "vs.jit.wasm-builder/frame-set-slot-int" [13 :var "out"] [14 :const 0] [15 :var "len"]] [16 :let "_'1" [17 :loop [["w" [18 :const 0]]] [19 :if [20 :any "no-axiom <"] [21 :let "i" [22 :any "no-axiom *"] [23 :let "c" [24 :call "vs.jit.wasm-builder/-wasm-buffer-slab-chunk-at" [25 :var "mb"] [26 :var "i"]] [27 :let "_'2" [28 :call "vs.jit.wasm-builder/frame-set-slot-int" [29 :var "out"] [30 :any "no-axiom +"] [31 :call "vs.jit.wasm-builder/frame-slot-int" [32 :var "c"] [33 :any "no-axiom bit-shift-right"]]] [34 :recur [35 :any "no-axiom inc"]]]]] [36 :const nil]]] [37 :var "out"]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,15 +1,27 @@
 vs-record 1
 name vs.core/prog-h-field-cell?
 source src/vs/core.vs
-span sha256:1bb76d8bf9589ec0254cc5abf6b9195058f53a4480eb16b957155c7235db9720 110
+span sha256:83734b37f75829f3e86b864b15a7c01e0539dff32a11da811dbd262c5281b2d1 126
 module fn fn.wasm sha256:90e4b588d569c8732bb58b8b4d3d6ab968fc07bc30a83c6f5ede919050f94d79 616 kind=1
+module meta meta.wasm sha256:b35e04aaf7312e80f615ed0462b1147e93cf4fc62876bf7425ff7f2abdfa6c50 666 kind=0
 leaf fn 0 "vs.core/-volatile?"
 leaf fn 1 "vs-field-cell"
 leaf fn 2 "vs.core/rt-atom-meta-get"
 leaf fn 3 "vs.core/rt-nil?"
+leaf meta 0 "vs.core/prog-h-field-cell?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-field-cell?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-field-cell?" ["x"] [1 :if [2 :any "no-axiom vs.core/-volatile?"] [3 :any "no-axiom not"] [4 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

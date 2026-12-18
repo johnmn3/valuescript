@@ -3,10 +3,21 @@ name vs.ir/vs-init-ir
 source src/vs/ir.vs
 span sha256:4123f95d1fde7133f1c3b0ff2a8a29a9eb148f6e0ef5a0020a2a51b6c64c4314 34
 module fn fn.wasm sha256:7ae1e630781039e041b6b69f66b0f3be4d0909f7e2f0b776a69c80455bf9f53f 346 kind=1
+module meta meta.wasm sha256:592682b4781d7a6312cc3aa644cd0a8b43cedb7f258e77e02a86de3781e702aa 630 kind=0
 leaf fn 0 "vs.ir/__vs-initIR"
+leaf meta 0 "vs.ir/vs-init-ir"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.ir"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-init-ir"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.ir/__vs-initIR"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.ir/vs-init-ir" [] [1 :call "vs.ir/__vs-initIR"]]
-cost none :callee 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

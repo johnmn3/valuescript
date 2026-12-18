@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/pl-mode
+source src/vs/analyzer.vs
+span sha256:0cc8a5516c2dfbaebf53fa2a969d28174ee679d19baee5dc653aa25301edfe66 22
+module value value.wasm sha256:5556ef33ae7900d76a4a065c82e0515843baefd8a5285608e0fdb123ad0be3ee 337 kind=2
+module meta meta.wasm sha256:27be8e71ec78872cf9c112d54ca1be8b8dd7476e8063cc9dd9e7592fab940c1f 409 kind=0
+leaf value 0 "atom"
+leaf meta 0 "vs.analyzer/pl-mode"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:atom :long]
+layout none
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

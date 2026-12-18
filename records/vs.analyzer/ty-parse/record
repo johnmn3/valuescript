@@ -2,26 +2,41 @@ vs-record 1
 name vs.analyzer/ty-parse
 source src/vs/analyzer.vs
 span sha256:8940480365fd8d71e14b49388d37cf864b45087e52c1fdda341aafcfc5fc67f0 1306
-module fn fn.wasm sha256:e10dd30629aff1b80b28ddf1879531eb10e475b8448a40af9849f08842c5d4a0 769 kind=1
-module clo-bbc57b155b4e0591 clo-bbc57b155b4e0591.wasm sha256:b8aa7db0d0302a1719f3a960cc2c64e2bc9137fdb34d87c57e3e084ec1f70913 2409 kind=1 cid=clo-bbc57b155b4e0591 capc=2 argc=1
-leaf fn 0 "count"
+module fn fn.wasm sha256:8d30c14362aa92c59548dbe8487e01d1c5683d67202d4e2660f0088a0353834b 804 kind=1
+module clo-415cb3f21e50cd8e clo-415cb3f21e50cd8e.wasm sha256:d4510fe3aa243c631357e1cf2a19cf6e7bd64b71b120ff6193101e851da0ca9a 4249 kind=1 cid=clo-415cb3f21e50cd8e capc=2 argc=1
+module meta meta.wasm sha256:063d7132e98805ec55c294acc58e4a79b1f4e652854e560eeb58ed5bb1b9908c 657 kind=0
+leaf fn 0 "vs.core/char-count"
 leaf fn 1 "identity"
-leaf fn 2 "clo-bbc57b155b4e0591"
+leaf fn 2 "clo-415cb3f21e50cd8e"
 leaf fn 3 "nth"
-leaf fn 4 "values-equal"
-leaf clo-bbc57b155b4e0591 0 "nth"
-leaf clo-bbc57b155b4e0591 1 "["
-leaf clo-bbc57b155b4e0591 2 "values-equal"
-leaf clo-bbc57b155b4e0591 3 "]"
-leaf clo-bbc57b155b4e0591 4 "clo-bbc57b155b4e0591"
-leaf clo-bbc57b155b4e0591 5 "conj"
-leaf clo-bbc57b155b4e0591 6 "{"
-leaf clo-bbc57b155b4e0591 7 "}"
-leaf clo-bbc57b155b4e0591 8 "$map"
-leaf clo-bbc57b155b4e0591 9 "vs.core/rt-vec-lit"
+leaf fn 4 "vs.core/num-equals"
+leaf clo-415cb3f21e50cd8e 0 "nth"
+leaf clo-415cb3f21e50cd8e 1 "["
+leaf clo-415cb3f21e50cd8e 2 "vs.core/num-equals"
+leaf clo-415cb3f21e50cd8e 3 "vs.core/rt-lng-bits"
+leaf clo-415cb3f21e50cd8e 4 "vs.core/num-lt"
+leaf clo-415cb3f21e50cd8e 5 "]"
+leaf clo-415cb3f21e50cd8e 6 "vs.core/num-add"
+leaf clo-415cb3f21e50cd8e 7 "clo-415cb3f21e50cd8e"
+leaf clo-415cb3f21e50cd8e 8 "conj"
+leaf clo-415cb3f21e50cd8e 9 "{"
+leaf clo-415cb3f21e50cd8e 10 "}"
+leaf clo-415cb3f21e50cd8e 11 "$map"
+leaf clo-415cb3f21e50cd8e 12 "vs.core/rt-vec-lit"
+leaf meta 0 "vs.analyzer/ty-parse"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-parse"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01toks"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted t0] [:Join :nil [:tuple t2 :long] t3] [:Join [:or :nil [:tuple [:tuple :string [:vec [:tuple :long :long]]] :long]] t3 t7] [:Join [:or :nil [:tuple [:vec :long] :long]] t7 t4] [:Join t4 :nil [:or :nil t5]] [:Join t6 :nil t1] [:Seqable [:or :nil t5] t6] [:Seqable t0 t2] [:Seqable t5 :long]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-parse" ["toks"] [1 :let "n" [2 :any "no-axiom count"] [3 :let "p" [4 :fn []] [5 :let "r" [6 :any "lcall"] [7 :if [8 :if [9 :any "no-axiom nil?"] [10 :const :false] [11 :any "no-axiom ="]] [12 :any "dom nth"] [13 :const nil]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

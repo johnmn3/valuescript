@@ -1,6 +1,7 @@
-=
+clojure.core/merge
 form-count
 form-nth
+list
 nil?
 not
 vs.analyzer/accumulator-2
@@ -22,5 +23,10 @@ vs.analyzer/ua-rebind
 vs.analyzer/ua-recur
 vs.analyzer/ua-sym
 vs.analyzer/ua-tuple
+vs.core/num-equals
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.reader-host/sym

@@ -2,22 +2,37 @@ vs-record 1
 name vs.analyzer-scope/parse-refer-clojure
 source src/vs/analyzer_scope.vs
 span sha256:8b845be917d414cf83792541b1261302439ae5bd401d2888914a4474da07a275 753
-module fn fn.wasm sha256:aebb85d90493a759d625076200701c9aeac4fcbe7236403f0880c0c1a50cf606 1654 kind=1
+module fn fn.wasm sha256:6da5773f340a3c53db4db9733281109c8a12384221560741b9675f3584d5cfc5 2103 kind=1
+module meta meta.wasm sha256:e31b3f6c8eb60edaafcba4c2fbe07b1e8eceaa8b297cafcd1d3a5183fe289f0d 707 kind=0
 leaf fn 0 "exclude"
 leaf fn 1 "vs.analyzer-scope/spec-opt"
 leaf fn 2 "scope-form-count"
-leaf fn 3 "--vs-exclude/"
-leaf fn 4 "js-nth"
-leaf fn 5 "vs.analyzer-scope/sc-to-str"
-leaf fn 6 "str"
-leaf fn 7 "vs.analyzer-scope/nsc-add-def!"
-leaf fn 8 "only"
-leaf fn 9 "--vs-only-restricted"
-leaf fn 10 "--vs-only/"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "--vs-exclude/"
+leaf fn 6 "js-nth"
+leaf fn 7 "vs.analyzer-scope/sc-to-str"
+leaf fn 8 "str"
+leaf fn 9 "vs.analyzer-scope/nsc-add-def!"
+leaf fn 10 "only"
+leaf fn 11 "--vs-only-restricted"
+leaf fn 12 "--vs-only/"
+leaf meta 0 "vs.analyzer-scope/parse-refer-clojure"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01parse-refer-clojure"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ctx"
+leaf meta 10 "\x01clause"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer-scope/sym-or-str
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/parse-refer-clojure" ["ctx" "clause"] [1 :let "_" [2 :let "ex" [3 :call "vs.analyzer-scope/spec-opt" [4 :var "clause"] [5 :const :other]] [6 :let "n" [7 :if [8 :any "no-axiom form-vector?"] [9 :any "no-axiom scope-form-count"] [10 :const 0]] [11 :loop [["k" [12 :const 0]]] [13 :if [14 :any "no-axiom <"] [15 :let "_'1" [16 :call "vs.analyzer-scope/nsc-add-def!" [17 :var "ctx"] [18 :any "str of other than a text and a raw number"]] [19 :recur [20 :any "no-axiom +"]]] [21 :const nil]]]]] [22 :let "on" [23 :call "vs.analyzer-scope/spec-opt" [24 :var "clause"] [25 :const :other]] [26 :if [27 :any "no-axiom form-vector?"] [28 :let "_'2" [29 :call "vs.analyzer-scope/nsc-add-def!" [30 :var "ctx"] [31 :const :other]] [32 :loop [["k'1" [33 :const 0]]] [34 :if [35 :any "no-axiom <"] [36 :let "_'3" [37 :call "vs.analyzer-scope/nsc-add-def!" [38 :var "ctx"] [39 :any "str of other than a text and a raw number"]] [40 :recur [41 :any "no-axiom +"]]] [42 :const nil]]]] [43 :const nil]]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

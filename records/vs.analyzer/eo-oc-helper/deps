@@ -1,10 +1,9 @@
-+
--
-<
+clojure.core/merge
 conj
 deref
 form-count
 form-nth
+list
 nil?
 nth
 reset!
@@ -15,5 +14,12 @@ vs.analyzer/eo-oc-check
 vs.analyzer/eo-oc-memo
 vs.analyzer/eo-oc-parts
 vs.analyzer/eo-vhas?
+vs.core/num-add
+vs.core/num-lt
+vs.core/num-sub
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core

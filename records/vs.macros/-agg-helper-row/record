@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/-agg-helper-row
 source src/vs/macros.vs
 span sha256:17d7bc44eb828e66f1cbd6a48ffbb11e15f82b74e109ed54b50b8ef893140928 359
-module fn fn.wasm sha256:9f4257b1396a82100ea493b089d9a89cdc7eee038da3f8b2c6fdf6475b3cc993 2495 kind=1
+module fn fn.wasm sha256:f2e320eae19351fad5049503b8d1601f23f6ac5f460177559ecbd9caf25e7a6d 10403 kind=1
+module meta meta.wasm sha256:c928ccc787d052d33f782f7191ead838158a8ac10fa1abc89a8b81b4509ea979 764 kind=0
 leaf fn 0 "add!"
 leaf fn 1 "vs.ThreadUnsafePscr"
 leaf fn 2 "vs.reader-host/sym"
@@ -12,12 +13,33 @@ leaf fn 5 "vs.kernel-collections/reader_accum_push"
 leaf fn 6 "vs.form-runtime/isVector"
 leaf fn 7 "vs.form-runtime/isList"
 leaf fn 8 "vs.form-runtime/formCount"
-leaf fn 9 "vs.macros/-fnth"
-leaf fn 10 "vs.form-runtime/makeList"
-leaf fn 11 "do"
-leaf fn 12 "stage!"
-leaf fn 13 "vs.core/rt-lng-bits"
-leaf fn 14 "vs.core/num-double"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.macros/-fnth"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "vs.form-runtime/makeList"
+leaf fn 13 "do"
+leaf fn 14 "stage!"
+leaf fn 15 "vs.core/num-sub"
+leaf fn 16 "vs.core/num-double"
+leaf meta 0 "vs.macros/-agg-helper-row"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-agg-helper-row"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ops"
+leaf meta 10 "\x01n"
+leaf meta 11 "\x01tab"
+leaf meta 12 "\x01t"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.macros/-agg-pscr
 inline vs.macros/-list3
 inline vs.macros/-list4
@@ -25,8 +47,5 @@ inline vs.macros/-sym
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :sub t1 :long t6] [:Arith :sub t4 :long t5] [:Join t6 t5 t4]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 typed 0 any,long,any,any>any fn$t0
 typed 1 any,double,any,any>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-agg-helper-row" ["ops" "n" "tab" "t"] [1 :loop [["i" [2 :any "no-axiom -"]] ["acc" [3 :call "vs.macros/-list3" [4 :call "vs.macros/-agg-pscr" [5 :const :other]] [6 :var "tab"] [7 :call "vs.macros/-sym" [8 :const :other]]]]] [9 :if [10 :any "no-axiom <"] [11 :var "acc"] [12 :let "o" [13 :call "vs.macros/-fnth" [14 :call "vs.macros/-fnth" [15 :var "ops"] [16 :var "i"]] [17 :const 1]] [18 :recur [19 :any "no-axiom -"] [20 :call "vs.macros/-list3" [21 :call "vs.macros/-sym" [22 :const :other]] [23 :call "vs.macros/-list4" [24 :call "vs.macros/-agg-pscr" [25 :const :other]] [26 :var "tab"] [27 :var "i"] [28 :if [29 :any "no-axiom reader-keyword?"] [30 :var "t"] [31 :var "o"]]] [32 :var "acc"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

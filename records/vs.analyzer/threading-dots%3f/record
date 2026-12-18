@@ -2,15 +2,27 @@ vs-record 1
 name vs.analyzer/threading-dots?
 source src/vs/analyzer.vs
 span sha256:60d60575cc8add4a73efcaf7a94dd271c2e35f6ac957757847469f423114e8a2 211
-module fn fn.wasm sha256:29c53a110956fc1e93701a8a1f35879f147fa4c959be7803dd208115b88d8d2b 1029 kind=1
+module fn fn.wasm sha256:827174a237b1d59996a1750836f66a514ca1b2c7806e41dfe7c05eaf148d83b3 1049 kind=1
+module meta meta.wasm sha256:3a7d8c0babbe8fbac1b5db77c4f420106e8ce48ef7bd217cebd223fe82eda3f9 671 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 ".."
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "form-count"
-leaf fn 4 "greater-or-equal"
+leaf fn 4 "vs.core/num-ge"
+leaf meta 0 "vs.analyzer/threading-dots?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01threading-dots?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/threading-dots?" ["form"] [1 :let "head" [2 :any "no-axiom form-nth"] [3 :let "and__0" [4 :any "no-axiom reader-symbol?"] [5 :if [6 :var "and__0"] [7 :let "and__1" [8 :any "no-axiom not"] [9 :if [10 :var "and__1"] [11 :let "and__2" [12 :any "no-axiom ="] [13 :if [14 :var "and__2"] [15 :any "no-axiom >="] [16 :var "and__2"]]] [17 :var "and__1"]]] [18 :var "and__0"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

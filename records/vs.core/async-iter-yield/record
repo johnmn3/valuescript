@@ -4,6 +4,7 @@ source src/vs/core.vs
 span sha256:68837f6ae5e12f4181c38596828420ce9753ee9096f0b37ea0e33ab583c7a4a8 117
 module fn fn.wasm sha256:186f93cc38b219d3da3e7db2eec3be2c8922343e796c83eb30117a5878f21e57 668 kind=1
 module clo-9f760ee7a0b542bd clo-9f760ee7a0b542bd.wasm sha256:e7eb1ca2cccbcc6ad93fe129527d0fa42cb24369e2d97d02bb15bd79ea2b8833 424 kind=1 cid=clo-9f760ee7a0b542bd capc=0 argc=1
+module meta meta.wasm sha256:ac49441b66fc8406ad4f732d6b8862dc825e77459e7c01e8fb5b295b3b1532d1 662 kind=0
 leaf fn 0 "vs.core/prog-h-vfuture?"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/prog-h-vfuture-new"
@@ -14,11 +15,22 @@ leaf clo-9f760ee7a0b542bd 0 "vs.core/rt-map0"
 leaf clo-9f760ee7a0b542bd 1 "\x02:done"
 leaf clo-9f760ee7a0b542bd 2 "vs.core/rt-passoc"
 leaf clo-9f760ee7a0b542bd 3 "\x02:value"
+leaf meta 0 "vs.core/async-iter-yield"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01async-iter-yield"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/async-iter-result
 inline vs.core/prog-h-vfuture-resolve
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-passoc"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/async-iter-yield" ["v"] [1 :any "no-axiom vs.core/prog-h-vfuture-then"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

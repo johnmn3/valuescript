@@ -2,18 +2,30 @@ vs-record 1
 name vs.macros/f5-splice-on?
 source src/vs/macros.vs
 span sha256:7c7323c5efde2e0d1c8ef242c1803d36d14cff57ba23ade016cc1e7d8fe1f4ae 203
-module fn fn.wasm sha256:b3dda92ca77f5d05b160c6bfa72542a658fe8c4081af4992b0826f0723ffdde7 786 kind=1
+module fn fn.wasm sha256:bda331b457a780857d287a8c0c7608b69a9c89d9501b80910e923e8023bd7a46 1429 kind=1
+module meta meta.wasm sha256:04a0268f97df977acea09671983a36822d37126ef2c5ceae0eb191463b363626 644 kind=0
 leaf fn 0 "vs.macros/f5-splice-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "values-equal"
-leaf fn 4 "VS_F5_SPLICE"
-leaf fn 5 "System/getenv"
-leaf fn 6 "0"
-leaf fn 7 "reset!"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "VS_F5_SPLICE"
+leaf fn 6 "System/getenv"
+leaf fn 7 "0"
+leaf fn 8 "reset!"
+leaf meta 0 "vs.macros/f5-splice-on?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f5-splice-on?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/f5-splice-on?" [] [1 :let "m" [2 :any "dom deref"] [3 :if [4 :any "no-axiom ="] [5 :let "b" [6 :any "no-axiom not"] [7 :let "_" [8 :any "dom reset!"] [9 :var "b"]]] [10 :any "no-axiom ="]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

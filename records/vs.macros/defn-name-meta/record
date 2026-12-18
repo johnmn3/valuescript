@@ -2,29 +2,48 @@ vs-record 1
 name vs.macros/defn-name-meta
 source src/vs/macros.vs
 span sha256:da5ad31044ccefc421fd772a130087a0c1745a1e828564714913cda03b24f1d8 2666
-module fn fn.wasm sha256:7d6105a476b56e6694ecc1e5c1c05bd9318ef3a31d733fdd4f2644890494f352 6988 kind=1
+module fn fn.wasm sha256:8bf796e05d2f3232072d37a4ab6eb69405338417139d6883e9e78c5884b51e2f 10083 kind=1
+module meta meta.wasm sha256:c3d9dc95fb366156daed4a081cc149772c745d761b02be7f73e37ea01aa6c16f 682 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
-leaf fn 1 "greater-than"
+leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "vs.macros/-fnth"
-leaf fn 3 "vs.macros/-tail-of"
-leaf fn 4 "vs.form-runtime/isList"
-leaf fn 5 "vs.kernel-collections/reader_accum_new"
-leaf fn 6 "vs.kernel-collections/reader_accum_push"
-leaf fn 7 "vs.form-runtime/isVector"
-leaf fn 8 "vs.form-runtime/makeVector"
-leaf fn 9 "identity"
-leaf fn 10 "doc"
-leaf fn 11 "vs.reader-host/keyword"
-leaf fn 12 "vs.macros/-make-map"
-leaf fn 13 "arglists"
-leaf fn 14 "quote"
-leaf fn 15 "vs.reader-host/sym"
-leaf fn 16 "vs.form-runtime/makeList"
-leaf fn 17 "vs.core/rt-reader-meta-form"
-leaf fn 18 "vs.macros/-strict-eq"
-leaf fn 19 ""
-leaf fn 20 "vs.reader/__vs-attachMeta"
-leaf fn 21 "vs.macros/defn-meta-entries"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.macros/-tail-of"
+leaf fn 5 "vs.form-runtime/isList"
+leaf fn 6 "vs.core/num-sub"
+leaf fn 7 "vs.kernel-collections/reader_accum_new"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.kernel-collections/reader_accum_push"
+leaf fn 10 "vs.form-runtime/isVector"
+leaf fn 11 "vs.form-runtime/makeVector"
+leaf fn 12 "identity"
+leaf fn 13 "doc"
+leaf fn 14 "vs.reader-host/keyword"
+leaf fn 15 "vs.macros/-make-map"
+leaf fn 16 "arglists"
+leaf fn 17 "quote"
+leaf fn 18 "vs.reader-host/sym"
+leaf fn 19 "vs.form-runtime/makeList"
+leaf fn 20 "vs.core/rt-reader-meta-form"
+leaf fn 21 "vs.macros/-strict-eq"
+leaf fn 22 ""
+leaf fn 23 "vs.reader/__vs-attachMeta"
+leaf fn 24 "vs.macros/defn-meta-entries"
+leaf meta 0 "vs.macros/defn-name-meta"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01defn-name-meta"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01name"
+leaf meta 10 "\x01bodies"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-acc1
@@ -35,8 +54,5 @@ inline vs.macros/-sym
 inline vs.macros/-truthy?
 inline vs.macros/-vec2
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.reader-host/sym"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/defn-name-meta" ["name" "bodies"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "bodies"]] [4 :let "doc" [5 :if [6 :let "and__0" [7 :any "no-axiom >"] [8 :if [9 :var "and__0"] [10 :any "no-axiom analyzer-string?"] [11 :var "and__0"]]] [12 :call "vs.macros/-fnth" [13 :var "bodies"] [14 :const 0]] [15 :const nil]] [16 :let "i1" [17 :if [18 :any "no-axiom nil?"] [19 :const 0] [20 :const 1]] [21 :let "lead" [22 :if [23 :let "and__0'1" [24 :any "no-axiom >"] [25 :if [26 :var "and__0'1"] [27 :any "no-axiom form-map?"] [28 :var "and__0'1"]]] [29 :call "vs.macros/-fnth" [30 :var "bodies"] [31 :var "i1"]] [32 :const nil]] [33 :let "i2" [34 :if [35 :any "no-axiom nil?"] [36 :var "i1"] [37 :any "no-axiom +"]] [38 :let "r" [39 :call "vs.macros/-tail-of" [40 :var "bodies"] [41 :var "i2"]] [42 :let "rn" [43 :call "vs.form-runtime/formCount" [44 :var "r"]] [45 :let "head" [46 :if [47 :any "no-axiom >"] [48 :call "vs.macros/-fnth" [49 :var "r"] [50 :const 0]] [51 :const nil]] [52 :let "multi?" [53 :call "vs.form-runtime/isList" [54 :var "head"]] [55 :let "trail" [56 :if [57 :let "and__0'2" [58 :var "multi?"] [59 :if [60 :var "and__0'2"] [61 :let "and__1" [62 :any "no-axiom >"] [63 :if [64 :var "and__1"] [65 :any "no-axiom form-map?"] [66 :var "and__1"]]] [67 :var "and__0'2"]]] [68 :call "vs.macros/-fnth" [69 :var "r"] [70 :any "no-axiom -"]] [71 :const nil]] [72 :let "arities" [73 :if [74 :any "no-axiom nil?"] [75 :var "r"] [76 :call "vs.macros/-make-vector" [77 :loop [["j" [78 :const 0]] ["a" [79 :call "vs.macros/-acc0"]]] [80 :if [81 :any "no-axiom <"] [82 :recur [83 :any "no-axiom +"] [84 :call "vs.macros/-acc-push" [85 :var "a"] [86 :call "vs.macros/-fnth" [87 :var "r"] [88 :var "j"]]]] [89 :var "a"]]]]] [90 :let "sigs" [91 :if [92 :var "multi?"] [93 :loop [["j'1" [94 :const 0]] ["a'1" [95 :call "vs.macros/-acc0"]]] [96 :if [97 :any "no-axiom <"] [98 :recur [99 :any "no-axiom +"] [100 :call "vs.macros/-acc-push" [101 :var "a'1"] [102 :call "vs.macros/-fnth" [103 :call "vs.macros/-fnth" [104 :var "arities"] [105 :var "j'1"]] [106 :const 0]]]] [107 :var "a'1"]]] [108 :if [109 :call "vs.form-runtime/isVector" [110 :var "head"]] [111 :call "vs.macros/-acc1" [112 :var "head"]] [113 :call "vs.macros/-acc0"]]] [114 :let "pieces" [115 :let "ps0" [116 :call "vs.macros/-acc0"] [117 :let "ps1" [118 :if [119 :any "no-axiom nil?"] [120 :var "ps0"] [121 :call "vs.macros/-acc-push" [122 :var "ps0"] [123 :call "vs.macros/-make-map" [124 :call "vs.macros/-vec2" [125 :call "vs.macros/-kw" [126 :const :other]] [127 :var "doc"]]]]] [128 :let "ps2" [129 :if [130 :any "no-axiom nil?"] [131 :var "ps1"] [132 :call "vs.macros/-acc-push" [133 :var "ps1"] [134 :var "lead"]]] [135 :let "ps3" [136 :call "vs.macros/-acc-push" [137 :var "ps2"] [138 :call "vs.macros/-make-map" [139 :call "vs.macros/-vec2" [140 :call "vs.macros/-kw" [141 :const :other]] [142 :call "vs.macros/-list2" [143 :call "vs.macros/-sym" [144 :const :other]] [145 :call "vs.macros/-make-vector" [146 :var "sigs"]]]]]] [147 :let "ps4" [148 :if [149 :any "no-axiom nil?"] [150 :var "ps3"] [151 :call "vs.macros/-acc-push" [152 :var "ps3"] [153 :var "trail"]]] [154 :call "vs.macros/-make-vector" [155 :var "ps4"]]]]]]] [156 :let "own" [157 :any "no-axiom vs.core/rt-reader-meta-form"] [158 :let "nm" [159 :call "vs.reader-host/sym" [160 :any "no-axiom reader-symbol-name"] [161 :any "no-axiom reader-symbol-ns"]] [162 :let "_" [163 :if [164 :if [165 :call "vs.macros/-truthy?" [166 :var "own"]] [167 :any "no-axiom form-map?"] [168 :const :false]] [169 :call "vs.reader/__vs-attachMeta" [170 :var "nm"] [171 :var "own"]] [172 :const nil]] [173 :let "_'1" [174 :call "vs.reader/__vs-attachMeta" [175 :var "nm"] [176 :call "vs.macros/-make-map" [177 :call "vs.macros/defn-meta-entries" [178 :var "pieces"]]]] [179 :var "nm"]]]]]]]]]]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

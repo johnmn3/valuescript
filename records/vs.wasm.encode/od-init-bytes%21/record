@@ -1,22 +1,36 @@
 vs-record 1
 name vs.wasm.encode/od-init-bytes!
 source src/vs/wasm/encode.vs
-span sha256:905000784c069402b0e05d585e2f170312e052c646d48318056df4e74b5fbe9c 260
-module fn fn.wasm sha256:cde5e6422c658c55b2f2e3494b38ddd653b240cd85cadd7d6da13bc7e6edcb4b 1018 kind=1
+span sha256:201e35116e1c96e7ae02bbd9faacc9e2691f71adc87cb8385ff9c6619a1c63e4 273
+module fn fn.wasm sha256:9d5b6c204c48f323ae099380881493d46b60aeda9a4a5ff3d21a084713ff675f 991 kind=1
+module meta meta.wasm sha256:d4c63a64ddf4daa373d8ff6120cbb6d0dbd12568716a3e315a9ab64c46f69f0c 715 kind=0
 leaf fn 0 "vs.wasm.encode/__vs-rt-strleaf"
-leaf fn 1 "vs.core/rt-byte"
-leaf fn 2 "vs.wasm.encode/__vs-rt-strput"
-leaf fn 3 "vs.wasm.encode/od-byte-state"
-leaf fn 4 "lookup-value"
-leaf fn 5 "subs"
-leaf fn 6 "conj"
-leaf fn 7 "vs.core/rt-supersede"
-leaf fn 8 "identity"
-leaf fn 9 "vs.core/rt-vec-lit"
-leaf fn 10 "reset!"
-type 1 [:fn [[] [:tuple :string [:vec :string]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/od-init-bytes!" [] [1 :let "t" [2 :call "vs.wasm.encode/__vs-rt-strleaf" [3 :const 256]] [4 :let "_" [5 :loop [["b" [6 :const 0]]] [7 :if [8 :any "no-axiom <"] [9 :let "_'1" [10 :call "vs.wasm.encode/__vs-rt-strput" [11 :var "t"] [12 :var "b"] [13 :any "no-axiom vs.core/rt-byte"]] [14 :recur [15 :any "no-axiom inc"]]] [16 :const nil]]] [17 :any "dom reset!"]]]]
-cost none :callee 2
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/rt-byte"
+leaf fn 3 "vs.wasm.encode/__vs-rt-strput"
+leaf fn 4 "vs.wasm.encode/od-byte-state"
+leaf fn 5 "lookup-value"
+leaf fn 6 "vs.core/byte-subs"
+leaf fn 7 "conj"
+leaf fn 8 "vs.core/rt-supersede"
+leaf fn 9 "identity"
+leaf fn 10 "vs.core/rt-vec-lit"
+leaf fn 11 "reset!"
+leaf meta 0 "vs.wasm.encode/od-init-bytes!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01od-init-bytes!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+type 1 [:fn [[] [:tuple [:any [:no-summary "vs.wasm.encode/__vs-rt-strleaf"]] [:vec [:any [:no-summary "vs.core/byte-subs"]]]]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-state-commit-loop-w!
 source src/vs/core.vs
-span sha256:4b6ad0de43e51e9ce9ac0231af3e0c3348a53dc7c992a1daa3e2e89dc33fe1c2 838
-module fn fn.wasm sha256:e7906cd85c4faa4aa6b278b59efcbec0f14ff30eb06c78bd3c84cdf71a1a7dcd 2878 kind=1
+span sha256:1da180fdf2e2d2a28a58e397a233e79e9d41bd88aca3c322b05f9da7e9c04c24 894
+module fn fn.wasm sha256:646cdb0cace36991f46e83366da23a9642373a5c7ce32b88ff3c81f161ad1810 2989 kind=1
+module meta meta.wasm sha256:f3b78f169b840272e277ec8b9f30f0f93500dfae7ffa76ee15febd5d08b2228e 801 kind=0
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "vs.core/-volatile?"
 leaf fn 2 "vs.core/rt-nil"
@@ -16,29 +17,48 @@ leaf fn 9 "vs.core/rt-atom-meta-get"
 leaf fn 10 "vs.core/rt-nil?"
 leaf fn 11 "vs.core/prog-h-state-validate-fn"
 leaf fn 12 "vs.core/rt-try2"
-leaf fn 13 "vs.core/rt-epoch-unpin"
-leaf fn 14 "vs.core/rt-rethrow"
-leaf fn 15 "vs.core/rt-swap-own-kind"
-leaf fn 16 "vs.core/num-long"
-leaf fn 17 "vs.core/num-equals"
+leaf fn 13 "vs.core/num-ge"
+leaf fn 14 "vs.core/rt-epoch-unpin"
+leaf fn 15 "vs.core/rt-rethrow"
+leaf fn 16 "vs.core/rt-swap-own-kind"
+leaf fn 17 "vs.core/num-long"
 leaf fn 18 "vs.core/prog-h-state-conj-own?"
 leaf fn 19 "vs.core/rt-win-fresh?"
 leaf fn 20 "vs.core/rt-atom-cas-id!"
-leaf fn 21 "values-equal"
-leaf fn 22 "vs.core/rt-atom-retire!"
-leaf fn 23 "vs.core/rt-atom-mark!"
-leaf fn 24 "vs.core/prog-h-state-tail"
-leaf fn 25 "java.lang.IllegalStateException"
-leaf fn 26 "swap!: CAS retry cap (1000) exhausted"
-leaf fn 27 "vs.core/prog-h-throwable"
-leaf fn 28 "throw-error"
+leaf fn 21 "vs.core/rt-lng-bits"
+leaf fn 22 "vs.core/num-equals"
+leaf fn 23 "vs.core/rt-atom-retire!"
+leaf fn 24 "vs.core/rt-atom-mark!"
+leaf fn 25 "vs.core/prog-h-state-tail"
+leaf fn 26 "java.lang.IllegalStateException"
+leaf fn 27 "swap!: CAS retry cap (1000) exhausted"
+leaf fn 28 "vs.core/prog-h-throwable"
+leaf fn 29 "throw-error"
+leaf meta 0 "vs.core/prog-h-state-commit-loop-w!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-state-commit-loop-w!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01f"
+leaf meta 11 "\x01x"
+leaf meta 12 "\x01y"
+leaf meta 13 "\x01n"
+leaf meta 14 "\x01q0"
+leaf meta 15 "\x01q1"
+leaf meta 16 "\x01q2"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 inline vs.core/-atom-or-volatile?
 inline vs.core/prog-h-state-cap-exhausted
 inline vs.core/prog-h-state-own?
 inline vs.core/prog-h-state-pinned-apply
 type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-vslice"]] [:any [:no-summary "vs.core/rt-nil"]] :long t0 t1 t2] [:any [:no-summary "vs.core/rt-call2"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-state-commit-loop-w!" ["a" "f" "x" "y" "n" "q0" "q1" "q2"] [1 :if [2 :any "no-axiom not"] [3 :any "no-axiom vs.core/prog-h-iatom-swap"] [4 :loop [["i" [5 :const 0]]] [6 :let "e" [7 :any "no-axiom vs.core/rt-epoch-pin"] [8 :let "old" [9 :any "no-axiom vs.core/rt-atom-peek"] [10 :let "nv" [11 :any "no-axiom vs.core/prog-h-state-pinned-apply"] [12 :let "own" [13 :any "no-axiom vs.core/prog-h-state-own?"] [14 :if [15 :any "no-axiom ="] [16 :let "_" [17 :any "no-axiom vs.core/rt-atom-retire!"] [18 :let "_'1" [19 :if [20 :any "no-axiom not"] [21 :any "no-axiom vs.core/rt-atom-mark!"] [22 :const nil]] [23 :any "no-axiom vs.core/prog-h-state-tail"]]] [24 :let "_'2" [25 :if [26 :any "no-axiom >="] [27 :any "no-axiom vs.core/rt-epoch-unpin"] [28 :const nil]] [29 :if [30 :any "no-axiom <"] [31 :recur [32 :any "no-axiom +"]] [33 :any "no-axiom vs.core/prog-h-state-cap-exhausted"]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,27 +2,40 @@ vs-record 1
 name vs.analyzer/ty-lit-kind
 source src/vs/analyzer.vs
 span sha256:787169a54a16f48c17e61d03449ab6e0e6ef1eaa0525d6af3e462d774b405c04 505
-module fn fn.wasm sha256:32917e62ffd6375e8b90dd1418c809b89694b0b83596f366e4e71a763a44429f 1557 kind=1
+module fn fn.wasm sha256:5dee18bc90228fdd2b4dd53f338875167e6ee137f6888ccb215646f3b39c513e 4616 kind=1
+module meta meta.wasm sha256:dcfc2eabe43d983f951eb3d4817dd64bcd84af511bc4a253322a703b8518de22 660 kind=0
 leaf fn 0 "nil"
-leaf fn 1 "values-equal"
-leaf fn 2 "true"
-leaf fn 3 "false"
-leaf fn 4 "number?"
-leaf fn 5 "vs.core/rt-litkind"
-leaf fn 6 "double"
-leaf fn 7 "long"
-leaf fn 8 "bigint"
-leaf fn 9 "number"
-leaf fn 10 "string?"
-leaf fn 11 "string"
-leaf fn 12 "keyword?"
-leaf fn 13 "keyword"
-leaf fn 14 "symbol?"
-leaf fn 15 "symbol"
-leaf fn 16 "other"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "true"
+leaf fn 4 "false"
+leaf fn 5 "number?"
+leaf fn 6 "vs.core/rt-litkind"
+leaf fn 7 "double"
+leaf fn 8 "long"
+leaf fn 9 "bigint"
+leaf fn 10 "number"
+leaf fn 11 "string?"
+leaf fn 12 "string"
+leaf fn 13 "keyword?"
+leaf fn 14 "keyword"
+leaf fn 15 "symbol?"
+leaf fn 16 "symbol"
+leaf fn 17 "other"
+leaf meta 0 "vs.analyzer/ty-lit-kind"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-lit-kind"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :string]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-lit-kind" ["v"] [1 :if [2 :any "no-axiom nil?"] [3 :const :other] [4 :if [5 :any "no-axiom ="] [6 :const :other] [7 :if [8 :any "no-axiom ="] [9 :const :other] [10 :if [11 :any "no-axiom number?"] [12 :let "k" [13 :any "no-axiom vs.core/rt-litkind"] [14 :if [15 :any "no-axiom ="] [16 :const :other] [17 :if [18 :any "no-axiom ="] [19 :const :other] [20 :if [21 :any "no-axiom ="] [22 :const :other] [23 :const :other]]]]] [24 :if [25 :any "no-axiom string?"] [26 :const :other] [27 :if [28 :any "no-axiom keyword?"] [29 :const :other] [30 :if [31 :any "no-axiom symbol?"] [32 :const :other] [33 :const :other]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

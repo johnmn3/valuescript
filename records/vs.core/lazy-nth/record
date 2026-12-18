@@ -2,16 +2,32 @@ vs-record 1
 name vs.core/lazy-nth
 source src/vs/core.vs
 span sha256:21be058cdc24706d1632d85768528682dc27c2d36576713a72bc3eb07c049f1d 333
-module fn fn.wasm sha256:fac0cf152c01997d257e621e7eddf821968a0e57c715c48f48e48764104e615b 2272 kind=1
+module fn fn.wasm sha256:13aedb77b4c1984521618613139ed479e50d5945f12fae37dea8ba9a7f60a291 4475 kind=1
+module meta meta.wasm sha256:3c45c57dba5aa47680fec963102dbfce26a11c7c740455e8ebb004c0f3f88e7c 663 kind=0
 leaf fn 0 "vs.core/coll-nth-oob"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.core/lazy-force"
-leaf fn 3 "vs.core/-c2-nth2"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/-c2-nth2"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/num-sub"
+leaf meta 0 "vs.core/lazy-nth"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lazy-nth"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "\x01idx"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/carrier-head
 inline vs.core/lazy-cell?
 type 1 [:fn [[[:any :recursive-type] [:or :long :nil]] [:any [:no-summary "vs.core/frame-slot-offset"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/lazy-nth" ["coll" "idx"] [1 :if [2 :any "no-axiom <"] [3 :any "no-axiom vs.core/coll-nth-oob"] [4 :loop [["s" [5 :any "no-axiom vs.core/carrier-head"]] ["i" [6 :var "idx"]]] [7 :if [8 :any "no-axiom nil?"] [9 :any "no-axiom vs.core/coll-nth-oob"] [10 :if [11 :any "no-axiom vs.core/lazy-cell?"] [12 :if [13 :any "no-axiom ="] [14 :any "no-axiom vs.core/frame-slot-offset"] [15 :recur [16 :any "no-axiom vs.core/carrier-head"] [17 :any "no-axiom -"]]] [18 :any "no-axiom vs.core/-c2-nth2"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

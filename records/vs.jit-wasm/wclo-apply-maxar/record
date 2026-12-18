@@ -2,17 +2,33 @@ vs-record 1
 name vs.jit-wasm/wclo-apply-maxar
 source src/vs/jit_wasm.vs
 span sha256:f8c69bd6d81ab8ee75699d544974bb46b8a51aadd0c870e097ae57e5a415220a 319
-module fn fn.wasm sha256:fe8528de03d8437abfe1323780cfe1f007488cac0ac0eb9166c46e84b73fdad1 996 kind=1
+module fn fn.wasm sha256:58ba0c017f9a0a36dc4a5e44ee3523f65f04c9c6784578e7532e59d6892bbe8a 2939 kind=1
+module meta meta.wasm sha256:cc5c204991b044619c3bb87cfb3dfada5d0f5ad58552da9f2bb9e68dedfeea0a 688 kind=0
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "values-equal"
-leaf fn 3 "params"
-leaf fn 4 "vs.jit-wasm/ir-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "params"
+leaf fn 5 "vs.jit-wasm/ir-count"
+leaf fn 6 "vs.core/num-gt"
+leaf fn 7 "vs.core/num-lt"
+leaf meta 0 "vs.jit-wasm/wclo-apply-maxar"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wclo-apply-maxar"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01argc"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/param-count
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.jit-wasm/frame-count"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/wclo-apply-maxar" ["node" "argc"] [1 :loop [["i" [2 :const 0]] ["m" [3 :const 0]]] [4 :if [5 :any "no-axiom <"] [6 :let "arg" [7 :call "vs.jit-wasm/call-arg" [8 :var "node"] [9 :var "i"]] [10 :recur [11 :any "no-axiom inc"] [12 :if [13 :any "no-axiom ="] [14 :let "p" [15 :call "vs.jit-wasm/param-count" [16 :var "arg"]] [17 :if [18 :any "no-axiom >"] [19 :var "p"] [20 :var "m"]]] [21 :var "m"]]]] [22 :var "m"]]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

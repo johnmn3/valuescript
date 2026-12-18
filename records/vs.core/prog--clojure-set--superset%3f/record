@@ -1,24 +1,39 @@
 vs-record 1
 name vs.core/prog--clojure-set--superset?
 source src/vs/core.vs
-span sha256:fc231d9a07c8917410769a3d6a42607709a69543e150ad4fe187f41a242c665f 255
-module fn fn.wasm sha256:43ee132def43e36480d97f75bf3e08d2d5893da25d5512466389bc72a2d85d89 1599 kind=1
+span sha256:3a73ca53ed95add1ebeab7fe0f8af73e7543526826301bbb91c25d9610714f3f 263
+module fn fn.wasm sha256:c9f8cf11d40709c70d7ca38bc9a9bbdf49b7e8bd1f2f41b6b44c65c929b2aa7e 2203 kind=1
+module meta meta.wasm sha256:f342335fb70d70ef7646d73f25a045382d391bef62c9ea643ff467c0aa1e2f75 704 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-map?"
 leaf fn 2 "vs.core/rt-count"
 leaf fn 3 "vs.core/rt-items"
 leaf fn 4 "vs.core/rt-lix"
 leaf fn 5 "vs.core/rt-seqkind"
-leaf fn 6 "values-equal"
-leaf fn 7 "vs.core/rt-seqn"
-leaf fn 8 "vs.core/prog--seq"
-leaf fn 9 "vs.core/prog--first"
-leaf fn 10 "vs.core/prog--contains?--2"
-leaf fn 11 "vs.core/prog--next"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "vs.core/rt-seqn"
+leaf fn 9 "vs.core/num-ge"
+leaf fn 10 "vs.core/prog--seq"
+leaf fn 11 "vs.core/prog--first"
+leaf fn 12 "vs.core/prog--contains?--2"
+leaf fn 13 "vs.core/prog--next"
+leaf meta 0 "vs.core/prog--clojure-set--superset?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--clojure-set--superset?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01set1"
+leaf meta 10 "\x01set2"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-cset-count
 type 1 [:fn [[[:any :recursive-type] [:any :call-any]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--clojure-set--superset?" ["set1" "set2"] [1 :if [2 :any "no-axiom >="] [3 :loop [["q" [4 :any "no-axiom vs.core/prog--seq"]]] [5 :if [6 :any "no-axiom vs.core/rt-nil?"] [7 :const :true] [8 :if [9 :any "no-axiom vs.core/prog--contains?--2"] [10 :recur [11 :any "no-axiom vs.core/prog--next"]] [12 :const :false]]]] [13 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

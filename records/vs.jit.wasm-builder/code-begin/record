@@ -2,18 +2,34 @@ vs-record 1
 name vs.jit.wasm-builder/code-begin
 source src/vs/jit/wasm_builder.vs
 span sha256:4776cdcc5e9e77ebeb0b2ccb56af2890d3891f9ba30c8214cb7ec8cb9ca83ba2 970
-module fn fn.wasm sha256:551807ecc8bc38761213a950a8773f0f5f3b98f54a97e8a738f027515b16946c 1425 kind=1
+module fn fn.wasm sha256:9a728ff2b8b00e14b9418c02c891534c97c486edf9b8851f6e35321b36928da5 3313 kind=1
+module meta meta.wasm sha256:057b8595588c23fe26e60553d4cdf4aea9a336a2d48b2c55f0a0eab70c5561fa 693 kind=0
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 leaf fn 1 "vs.core/rt-drop-own"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.core/num-bnot"
+leaf meta 0 "vs.jit.wasm-builder/code-begin"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-builder"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01code-begin"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01nlocals"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit.wasm-builder/wasm-buffer-byte
 inline vs.jit.wasm-builder/wasm-buffer-fixed5
 inline vs.jit.wasm-builder/wasm-buffer-length
 inline vs.jit.wasm-builder/wasm-buffer-uleb
-type 1 [:all [t0 t1] [[:Join t1 :long :long]] [:fn [[t0 t1] [:tuple [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]] [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]] [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]] [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-builder/code-begin" ["mb" "nlocals"] [1 :let "_" [2 :call "vs.jit.wasm-builder/wasm-buffer-byte" [3 :var "mb"] [4 :const 10]] [5 :let "sec-size-pos" [6 :call "vs.jit.wasm-builder/wasm-buffer-length" [7 :var "mb"]] [8 :let "_'1" [9 :call "vs.jit.wasm-builder/wasm-buffer-fixed5" [10 :var "mb"]] [11 :let "content-start" [12 :call "vs.jit.wasm-builder/wasm-buffer-length" [13 :var "mb"]] [14 :let "_'2" [15 :call "vs.jit.wasm-builder/wasm-buffer-byte" [16 :var "mb"] [17 :const 1]] [18 :let "body-size-pos" [19 :call "vs.jit.wasm-builder/wasm-buffer-length" [20 :var "mb"]] [21 :let "_'3" [22 :call "vs.jit.wasm-builder/wasm-buffer-fixed5" [23 :var "mb"]] [24 :let "body-start" [25 :call "vs.jit.wasm-builder/wasm-buffer-length" [26 :var "mb"]] [27 :let "_'4" [28 :if [29 :any "no-axiom ="] [30 :call "vs.jit.wasm-builder/wasm-buffer-byte" [31 :var "mb"] [32 :const 0]] [33 :let "_'5" [34 :call "vs.jit.wasm-builder/wasm-buffer-byte" [35 :var "mb"] [36 :const 1]] [37 :let "_'6" [38 :call "vs.jit.wasm-builder/wasm-buffer-uleb" [39 :var "mb"] [40 :var "nlocals"]] [41 :call "vs.jit.wasm-builder/wasm-buffer-byte" [42 :var "mb"] [43 :const 127]]]]] [44 :op "vector" ["any" "any" "any" "any"] [45 :var "sec-size-pos"] [46 :var "content-start"] [47 :var "body-size-pos"] [48 :var "body-start"]]]]]]]]]]]]
-cost none :callee 2
+type 1 [:all [t0] [] [:fn [[t0 :long] [:tuple [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]] [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]] [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]] [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]]]]]]
+typed 0 any,long>any fn$t0
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

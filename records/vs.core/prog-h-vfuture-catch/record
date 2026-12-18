@@ -1,11 +1,12 @@
 vs-record 1
 name vs.core/prog-h-vfuture-catch
 source src/vs/core.vs
-span sha256:fadf86e222deedc3cae40d7cb47a125cdc53d1dbd3a037947587b4198bba7208 212
+span sha256:a8ceea0e5df2a486baea236632de99adc15766bde9990db1d959ac917e071274 220
 module fn fn.wasm sha256:f9f64264f8d5e0812142984fae8bbcb934c8294d67e6ec0f515eda82325f80f7 439 kind=1
 module clo-e64c2aff99976aa1 clo-e64c2aff99976aa1.wasm sha256:e6ad670eafc47cc7947ead55ac61d529159dc6f8ce7cb26a6deb966753bbf990 457 kind=1 cid=clo-e64c2aff99976aa1 capc=2 argc=0
 module clo-56e5786cd3e60bf1 clo-56e5786cd3e60bf1.wasm sha256:2570d04ea6b2dd5b60f2322817a5abdc679e7467cb2e82b96014a3212e8abdc8 358 kind=1 cid=clo-56e5786cd3e60bf1 capc=1 argc=0
 module clo-7f2406bd17595785 clo-7f2406bd17595785.wasm sha256:5ab89eb571a94cefe7964e47eae4a548341758cc085397882a0a8166cf80d651 349 kind=1 cid=clo-7f2406bd17595785 capc=1 argc=1
+module meta meta.wasm sha256:355f46c298c63b09f075648f71206feca0e89ab8daa1bcf36781d710c0722dd7 682 kind=0
 leaf fn 0 "clo-e64c2aff99976aa1"
 leaf fn 1 "vs.core/prog--thread-future"
 leaf clo-e64c2aff99976aa1 0 "clo-56e5786cd3e60bf1"
@@ -13,9 +14,21 @@ leaf clo-e64c2aff99976aa1 1 "clo-7f2406bd17595785"
 leaf clo-e64c2aff99976aa1 2 "try-runtime"
 leaf clo-56e5786cd3e60bf1 0 "vs.core/prog-h-future-deref"
 leaf clo-7f2406bd17595785 0 "vs.core/rt-call1"
+leaf meta 0 "vs.core/prog-h-vfuture-catch"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-vfuture-catch"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "\x01h"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.core/rt-call0"]] t0] [:any [:no-summary "vs.core/rt-passoc"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-vfuture-catch" ["p" "h"] [1 :any "no-axiom vs.core/prog--thread-future"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

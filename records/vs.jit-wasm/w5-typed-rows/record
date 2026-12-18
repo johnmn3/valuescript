@@ -3,10 +3,11 @@ name vs.jit-wasm/w5-typed-rows
 source src/vs/jit_wasm.vs
 span sha256:b3d16c5cf5388da11c94d9c92a17cbad07596004e455167b2f6574656dc39c5c 30
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
+module meta meta.wasm sha256:ce917c1b204079b9fd4b0acfc5216a3dbdfe6e937ce88c9eafab687746b320ce 415 kind=0
 leaf value 0 "atom"
+leaf meta 0 "vs.jit-wasm/w5-typed-rows"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom :nil]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-typed-rows" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/line-view-nth
 source src/vs/core.vs
-span sha256:6f56f21a11a34bc9685ea7167ef03ac4e60ace7bae1bbcaedb6acda0b10f482e 213
-module fn fn.wasm sha256:1a8dc98f792dd9aa9a69fdbbdc0eb1235a29392c46af7179debe556900334818 909 kind=1
+span sha256:a570c46b09217824da5214aba218df6e0b40b2b928082e5f59c78007eb024e7b 237
+module fn fn.wasm sha256:edafe4b5f2d700d85834098f1b8496511f6479a3f646298ef44d4f951826ad3d 1002 kind=1
+module meta meta.wasm sha256:e5fd31d78d662d9db5336b6b386771822f68d40257fa91d4a3a7becf695b7d47 668 kind=0
 leaf fn 0 "vs.core/rt-nan?"
 leaf fn 1 "java.lang.IndexOutOfBoundsException"
 leaf fn 2 "nth: index out of bounds: "
@@ -10,14 +11,27 @@ leaf fn 3 "vs.core/__vs-strConcat"
 leaf fn 4 "vs.core/prog-h-throwable"
 leaf fn 5 "throw-error"
 leaf fn 6 "vs.core/rt-trunc"
-leaf fn 7 "vs.core/line-view-count"
-leaf fn 8 "less-or-equal"
-leaf fn 9 "vs.core/rt-nil"
-leaf fn 10 "vs.core/line-view-nth-d"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.core/line-view-count"
+leaf fn 9 "vs.core/num-le"
+leaf fn 10 "vs.core/rt-nil"
+leaf fn 11 "vs.core/line-view-nth-d"
+leaf meta 0 "vs.core/line-view-nth"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01line-view-nth"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "\x01i"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/coll-nth-oob
 type 1 [:fn [[[:any :recursive-type] [:or :long :nil]] [:any :recursive-type]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/line-view-nth" ["v" "i"] [1 :if [2 :any "no-axiom vs.core/rt-nan?"] [3 :any "no-axiom vs.core/coll-nth-oob"] [4 :let "j" [5 :any "no-axiom vs.core/rt-trunc"] [6 :if [7 :if [8 :any "no-axiom <"] [9 :const :true] [10 :any "no-axiom <="]] [11 :any "no-axiom vs.core/coll-nth-oob"] [12 :any "no-axiom vs.core/line-view-nth-d"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

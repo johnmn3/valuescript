@@ -3,10 +3,23 @@ name vs.analyzer/esc-bound-local?
 source src/vs/analyzer.vs
 span sha256:198571f29d56a9090e4e037f28cc3fc89355e22b1565020efd084f2d80f860a3 144
 module fn fn.wasm sha256:090fe38f09eedd6ecbaa461d83e56df9c8be029ee5512299ef314b2511f0044c 868 kind=1
+module meta meta.wasm sha256:122ba6eff65d6854e65ccec9994ee05e7d392b075ad793686c0ddfe8f6a9d753 686 kind=0
 leaf fn 0 "vs.analyzer/scope-local"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/esc-bound-local?" ["x" "scope"] [1 :let "and__0" [2 :any "no-axiom reader-symbol?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom nil?"] [7 :if [8 :var "and__1"] [9 :any "no-axiom not"] [10 :var "and__1"]]] [11 :var "and__0"]]]]
-cost none :any 2
+leaf meta 0 "vs.analyzer/esc-bound-local?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01esc-bound-local?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01scope"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] [:or :boolean :nil]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

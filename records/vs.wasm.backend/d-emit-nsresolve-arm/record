@@ -2,63 +2,94 @@ vs-record 1
 name vs.wasm.backend/d-emit-nsresolve-arm
 source src/vs/wasm/backend.vs
 span sha256:3209341425b27d00501e48e1ab147a047e2809b7baaa8a536afec0132185d2d4 2519
-module fn fn.wasm sha256:84d61c80c01f86d748b98c66d8f2d379e3b8bea6e78003910eb092e8de3cb93f 3216 kind=1
+module fn fn.wasm sha256:fc8884edd8fb82cb9a3767ce31dbf8e5aee588b04846d24b918a645136ff35f1 12652 kind=1
+module meta meta.wasm sha256:ec2271ba357b1c0dc3fc44f43f83b1f169e205c6a024ab5ed98431ae6eb19e65 1113 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "l"
-leaf fn 2 "str"
-leaf fn 3 "vs.reader-host/sym"
-leaf fn 4 "\x01wasm\x00if"
-leaf fn 5 "\x02:-"
-leaf fn 6 "\x02:i32"
-leaf fn 7 "\x01wasm\x00>="
-leaf fn 8 "vs.wasm.backend/d-host-operand-c"
-leaf fn 9 "vs.compiler-utils/dsl-list1"
-leaf fn 10 "vs.jit-wasm/uni-nsctx-abs-off"
-leaf fn 11 "vs.jit-wasm/wu-fi-d1"
-leaf fn 12 "vs.compiler-utils/form-conj"
-leaf fn 13 "vs.wasm.backend/callee"
-leaf fn 14 "vs.compiler-utils/dsl-list*"
-leaf fn 15 "vs.wasm.backend/unbox-int-form"
-leaf fn 16 "vs.compiler-utils/dsl-list3"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "str"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "vs.wasm.backend/d-emit-nsctx-abs"
+leaf fn 6 "\x01wasm\x00>="
+leaf fn 7 "vs.core/rt-flist3"
+leaf fn 8 "\x01wasm\x00i32-load"
+leaf fn 9 "\x02:offset"
+leaf fn 10 "vs.core/rt-flist4"
+leaf fn 11 "\x01wasm\x00set!"
+leaf fn 12 "args"
+leaf fn 13 "vs.jit-wasm/ir-get"
+leaf fn 14 "vs.wasm.backend/d-host-operand-c"
+leaf fn 15 "\x01wasm\x00zero?"
+leaf fn 16 "vs.core/rt-flist2"
 leaf fn 17 "\x01wasm\x00do"
-leaf fn 18 "\x01wasm\x00set!"
-leaf fn 19 "\x01wasm\x00i32-load"
-leaf fn 20 "\x02:offset"
-leaf fn 21 "vs.compiler-utils/dsl-list4"
-leaf fn 22 "\x02:none"
-leaf fn 23 "\x01wasm\x00zero?"
-leaf fn 24 "vs.compiler-utils/dsl-list2"
-leaf fn 25 "\x01wasm\x00block"
-leaf fn 26 "\x01scan-exit"
-leaf fn 27 "\x01wasm\x00loop"
-leaf fn 28 "\x01scan-loop"
-leaf fn 29 "\x01wasm\x00br-if"
-leaf fn 30 "\x01wasm\x00+"
-leaf fn 31 "\x01wasm\x00*"
-leaf fn 32 "vs.wasm.backend/d-emit-leaf-byte-eq"
-leaf fn 33 "\x01wasm\x00when"
-leaf fn 34 "\x01wasm\x00br"
-leaf fn 35 "vs.compiler-utils/dsl-list6"
-leaf fn 36 "vs.compiler-utils/form-concat"
-leaf fn 37 "vs.jit-wasm/uni-flag"
-leaf fn 38 "vs.jit-wasm/boxnil-fi"
-leaf fn 39 "vs.jit-wasm/wext-fi-box-nil"
-leaf fn 40 "\x01wasm\x00unreachable"
-leaf fn 41 "vs.wasm.backend/host-type"
-leaf fn 42 "lookup-value"
-leaf fn 43 "vs.compiler-utils/pair"
-leaf fn 44 "vs.core/rt-lng-bits"
-leaf fn 45 "vs.core/num-double"
+leaf fn 18 "vs.core/rt-flist1"
+leaf fn 19 "\x01wasm\x00br-if"
+leaf fn 20 "\x01scan-exit"
+leaf fn 21 "\x01wasm\x00*"
+leaf fn 22 "\x01wasm\x00+"
+leaf fn 23 "vs.wasm.backend/d-emit-leaf-byte-eq"
+leaf fn 24 "\x01wasm\x00br"
+leaf fn 25 "\x01wasm\x00when"
+leaf fn 26 "\x01scan-loop"
+leaf fn 27 "vs.core/rt-flist6"
+leaf fn 28 "vs.form-runtime/formCount"
+leaf fn 29 "vs.kernel-collections/reader_accum_new"
+leaf fn 30 "vs.form-runtime/formNth"
+leaf fn 31 "vs.kernel-collections/reader_accum_push"
+leaf fn 32 "vs.core/num-lt"
+leaf fn 33 "vs.form-runtime/makeList"
+leaf fn 34 "\x01wasm\x00loop"
+leaf fn 35 "\x01wasm\x00block"
+leaf fn 36 "\x01wasm\x00if"
+leaf fn 37 "\x02:-"
+leaf fn 38 "\x02:none"
+leaf fn 39 "vs.jit-wasm/uni-flag"
+leaf fn 40 "vs.jit-wasm/boxnil-fi"
+leaf fn 41 "vs.jit-wasm/wext-fi-box-nil"
+leaf fn 42 "vs.wasm.backend/callee"
+leaf fn 43 "vs.compiler-utils/dsl-list*"
+leaf fn 44 "\x02:i32"
+leaf fn 45 "\x01wasm\x00unreachable"
+leaf fn 46 "vs.wasm.backend/host-type"
+leaf fn 47 "lookup-value"
+leaf fn 48 "vs.core/num-add"
+leaf fn 49 "vs.core/num-double"
+leaf meta 0 "vs.wasm.backend/d-emit-nsresolve-arm"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-emit-nsresolve-arm"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-nsresolve-arm: ns-resolve-alias / ns-resolve-refer \xe2\x80\x94 resolve the NSCTX abs, then a native byte-compare scan\x0a   of its MAP form at mapfieldoff (k@+24+8e, v@+28+8e) for the key: the matching value STRING_LEAF, or NIL boxed when\x0a   absent; abs < 0 is unreachable. Scratch locals from base -> [form mt]"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01node"
+leaf meta 13 "\x01env"
+leaf meta 14 "\x01base"
+leaf meta 15 "\x01mapfieldoff"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "list"
+leaf meta 18 "zipmap"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list*
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list4
+inline vs.compiler-utils/dsl-list6
+inline vs.compiler-utils/form-concat
+inline vs.compiler-utils/pair
+inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
-inline vs.wasm.backend/d-emit-nsctx-abs
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/lsym
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/scan-base"]] :long] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:any [:interop "_scanBase"]] :long] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 typed 0 any,any,any,long,any>any fn$t0
 typed 1 any,any,any,double,any>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-emit-nsresolve-arm" ["cx" "node" "env" "base" "mapfieldoff"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "smap" [5 :call "vs.wasm.backend/lsym" [6 :any "no-axiom +"]] [7 :let "sn" [8 :call "vs.wasm.backend/lsym" [9 :any "no-axiom +"]] [10 :let "si" [11 :call "vs.wasm.backend/lsym" [12 :any "no-axiom +"]] [13 :let "sarg" [14 :call "vs.wasm.backend/lsym" [15 :any "no-axiom +"]] [16 :let "sval" [17 :call "vs.wasm.backend/lsym" [18 :any "no-axiom +"]] [19 :let "skey" [20 :any "no-axiom +"] [21 :let "sout" [22 :any "no-axiom +"] [23 :let "sj" [24 :any "no-axiom +"] [25 :call "vs.compiler-utils/pair" [26 :call "vs.compiler-utils/dsl-list6" [27 :any "op quote"] [28 :const :kw] [29 :const :kw] [30 :call "vs.compiler-utils/dsl-list3" [31 :any "op quote"] [32 :call "vs.wasm.backend/d-emit-nsctx-abs" [33 :var "cx"] [34 :var "node"] [35 :var "env"]] [36 :const 0]] [37 :call "vs.compiler-utils/dsl-list6" [38 :any "op quote"] [39 :call "vs.compiler-utils/dsl-list3" [40 :any "op quote"] [41 :var "smap"] [42 :call "vs.compiler-utils/dsl-list4" [43 :any "op quote"] [44 :call "vs.wasm.backend/d-emit-nsctx-abs" [45 :var "cx"] [46 :var "node"] [47 :var "env"]] [48 :const :kw] [49 :var "mapfieldoff"]]] [50 :call "vs.compiler-utils/dsl-list3" [51 :any "op quote"] [52 :var "sarg"] [53 :call "vs.wasm.backend/d-host-operand" [54 :var "cx"] [55 :call "vs.jit-wasm/call-arg" [56 :var "node"] [57 :const 1]] [58 :var "env"]]] [59 :call "vs.compiler-utils/dsl-list3" [60 :any "op quote"] [61 :var "sval"] [62 :const 0]] [63 :call "vs.compiler-utils/dsl-list6" [64 :any "op quote"] [65 :const :kw] [66 :const :kw] [67 :call "vs.compiler-utils/dsl-list2" [68 :any "op quote"] [69 :var "smap"]] [70 :call "vs.compiler-utils/dsl-list1" [71 :any "op quote"]] [72 :call "vs.compiler-utils/dsl-list4" [73 :any "op quote"] [74 :call "vs.compiler-utils/dsl-list3" [75 :any "op quote"] [76 :var "sn"] [77 :call "vs.compiler-utils/dsl-list4" [78 :any "op quote"] [79 :var "smap"] [80 :const :kw] [81 :const 16]]] [82 :call "vs.compiler-utils/dsl-list3" [83 :any "op quote"] [84 :var "si"] [85 :const 0]] [86 :call "vs.compiler-utils/dsl-list3" [87 :any "op quote"] [88 :any "op quote"] [89 :call "vs.compiler-utils/dsl-list*" [90 :any "op quote"] [91 :call "vs.compiler-utils/form-concat" [92 :call "vs.compiler-utils/dsl-list6" [93 :any "op quote"] [94 :call "vs.compiler-utils/dsl-list3" [95 :any "op quote"] [96 :any "op quote"] [97 :call "vs.compiler-utils/dsl-list3" [98 :any "op quote"] [99 :var "si"] [100 :var "sn"]]] [101 :call "vs.compiler-utils/dsl-list3" [102 :any "op quote"] [103 :call "vs.wasm.backend/lsym" [104 :var "skey"]] [105 :call "vs.compiler-utils/dsl-list4" [106 :any "op quote"] [107 :call "vs.compiler-utils/dsl-list3" [108 :any "op quote"] [109 :var "smap"] [110 :call "vs.compiler-utils/dsl-list3" [111 :any "op quote"] [112 :var "si"] [113 :const 4]]] [114 :const :kw] [115 :const 24]]] [116 :call "vs.wasm.backend/d-emit-leaf-byte-eq" [117 :var "skey"] [118 :any "no-axiom +"] [119 :var "sj"] [120 :var "sout"]] [121 :call "vs.compiler-utils/dsl-list4" [122 :any "op quote"] [123 :call "vs.wasm.backend/lsym" [124 :var "sout"]] [125 :call "vs.compiler-utils/dsl-list3" [126 :any "op quote"] [127 :var "sval"] [128 :call "vs.compiler-utils/dsl-list4" [129 :any "op quote"] [130 :call "vs.compiler-utils/dsl-list3" [131 :any "op quote"] [132 :var "smap"] [133 :call "vs.compiler-utils/dsl-list3" [134 :any "op quote"] [135 :var "si"] [136 :const 4]]] [137 :const :kw] [138 :const 28]]] [139 :call "vs.compiler-utils/dsl-list2" [140 :any "op quote"] [141 :any "op quote"]]] [142 :call "vs.compiler-utils/dsl-list3" [143 :any "op quote"] [144 :var "si"] [145 :call "vs.compiler-utils/dsl-list3" [146 :any "op quote"] [147 :var "si"] [148 :const 2]]]] [149 :call "vs.compiler-utils/dsl-list1" [150 :call "vs.compiler-utils/dsl-list2" [151 :any "op quote"] [152 :any "op quote"]]]]]]]] [153 :call "vs.compiler-utils/dsl-list6" [154 :any "op quote"] [155 :const :kw] [156 :const :kw] [157 :call "vs.compiler-utils/dsl-list2" [158 :any "op quote"] [159 :var "sval"]] [160 :call "vs.wasm.backend/call-fi" [161 :var "cx"] [162 :if [163 :call "vs.jit-wasm/uni-flag" [164 :var "mb"]] [165 :call "vs.jit-wasm/boxnil-fi" [166 :var "mb"]] [167 :call "vs.jit-wasm/wext-fi-box-nil"]] [168 :call "vs.compiler-utils/dsl-list1" [169 :const 0]]] [170 :var "sval"]]] [171 :call "vs.compiler-utils/dsl-list1" [172 :any "op quote"]]] [173 :any "op var"]]]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

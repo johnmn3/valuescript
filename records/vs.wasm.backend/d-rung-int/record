@@ -2,17 +2,40 @@ vs-record 1
 name vs.wasm.backend/d-rung-int
 source src/vs/wasm/backend.vs
 span sha256:42635b99fb14708e0af8303b3ff0a1d3c6b5418c137f36078086ff1407311630 548
-module fn fn.wasm sha256:b60b63a044817970a6ab5b12ab6a00a406f542625175867efe1bea5011a0feee 951 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit-wasm/w5-rung-mt"
-leaf fn 2 "vs.wasm.backend/d-rung-int-long"
-leaf fn 3 "\x01wasm\x00i64-trunc-sat-f64-s"
-leaf fn 4 "vs.wasm.backend/d-emit-rung"
-leaf fn 5 "vs.compiler-utils/dsl-list2"
-leaf fn 6 "vs.wasm.backend/d-rung-long-door"
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/w5-rung-op"]]] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-rung-int" ["cx" "node" "env" "op"] [1 :let "c" [2 :if [3 :any "no-axiom ="] [4 :call "vs.jit-wasm/w5-rung-mt" [5 :call "vs.jit-wasm/call-arg" [6 :var "node"] [7 :const 0]] [8 :var "env"]] [9 :const 242]] [10 :if [11 :any "no-axiom ="] [12 :call "vs.wasm.backend/d-rung-int-long" [13 :var "cx"] [14 :var "node"] [15 :var "env"] [16 :var "op"]] [17 :if [18 :any "no-axiom ="] [19 :call "vs.compiler-utils/dsl-list2" [20 :any "op quote"] [21 :call "vs.wasm.backend/d-emit-rung" [22 :var "cx"] [23 :call "vs.jit-wasm/call-arg" [24 :var "node"] [25 :const 0]] [26 :var "env"] [27 :const 243]]] [28 :call "vs.wasm.backend/d-rung-long-door" [29 :var "cx"] [30 :var "node"] [31 :var "env"]]]]]]
-cost none :any 3
+module fn fn.wasm sha256:3b42e47384d09f319244f081a85ac8a8f1cba96e8363888fa30d478d8949ac9f 2776 kind=1
+module meta meta.wasm sha256:c149661c0101a5b9547ff85317c61631377b5e737f7466fe32a6815071611dc9 904 kind=0
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/w5-rung-mt"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.wasm.backend/d-rung-int-long"
+leaf fn 6 "vs.wasm.backend/d-emit-rung"
+leaf fn 7 "\x01wasm\x00i64-trunc-sat-f64-s"
+leaf fn 8 "vs.core/rt-flist2"
+leaf fn 9 "vs.wasm.backend/d-rung-long-door"
+leaf meta 0 "vs.wasm.backend/d-rung-int"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-rung-int"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-rung-int: (long x) of an operand the rung does not class long is THE LONG BINDING EDGE (F3f, d-rung-long-door); else\x0a   d-rung-int-long"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01node"
+leaf meta 13 "\x01env"
+leaf meta 14 "\x01op"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list2
+inline vs.jit-wasm/call-arg
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

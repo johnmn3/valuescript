@@ -1,13 +1,24 @@
 vs-record 1
 name vs.analyzer/user-def-meta?
 source src/vs/analyzer.vs
-span sha256:4a004c8add0105815a1dabbb5b98dd25a329e3f7fa1618620b140b58439c7f91 152
-module fn fn.wasm sha256:9672e0311e1f5626d0c69d181af8fbab627d5bb554bdb99d33c8e6886c3ffc22 677 kind=1
+span sha256:c77f41ec772ce4f7beb1d58092ebc727100a3c44ef32d3ab183920490856982e 85
+module fn fn.wasm sha256:3152a851da7a17087a22a0c448af5a8e209ada9d41c1769556c62a6245156b6e 599 kind=1
+module meta meta.wasm sha256:0948e47fbe5005033247f333084eca774cd4a81e4f9c35998a4a95fc5c1898fa 667 kind=0
 leaf fn 0 "vs.analyzer-scope/nsc-name"
-leaf fn 1 "vs.analyzer-scope/nsc-lang?"
+leaf meta 0 "vs.analyzer/user-def-meta?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01user-def-meta?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ns"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/user-def-meta?" ["ns"] [1 :let "nm" [2 :if [3 :var "ns"] [4 :call "vs.analyzer-scope/nsc-name" [5 :var "ns"]] [6 :const nil]] [7 :if [8 :var "nm"] [9 :any "no-axiom not"] [10 :const :false]]]]
-cost none :callee 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

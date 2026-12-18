@@ -2,18 +2,32 @@ vs-record 1
 name vs.jit-wasm/w5-vlit-n
 source src/vs/jit_wasm.vs
 span sha256:212bc9f467346e14df586d5709ed5a9ca8c5f2aa9d782f34b42dc07823d2f442 287
-module fn fn.wasm sha256:2cfba7d3c2f5073cd8b371a16ae3d62b45cdc94b30e8a521f63a90bbbcd5c84c 999 kind=1
+module fn fn.wasm sha256:f9c6fcf5c57710d7fa670ae2505a722e1241b64c5a3cdb88a70b0a11f41c9672 1776 kind=1
+module meta meta.wasm sha256:6a0efd515f6c1dad3167e4893ee39c09b423ec273c9f95bc4931557116dfcbcd 659 kind=0
 leaf fn 0 "items"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
-leaf fn 3 "greater-or-equal"
-leaf fn 4 "less-or-equal"
-leaf fn 5 "vs.jit-wasm/w5-ah-cand-kind?"
+leaf fn 3 "vs.core/num-ge"
+leaf fn 4 "vs.core/num-le"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.jit-wasm/w5-ah-cand-kind?"
+leaf fn 7 "vs.core/num-lt"
+leaf meta 0 "vs.jit-wasm/w5-vlit-n"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-vlit-n"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-vec-count
 inline vs.jit-wasm/vec-item
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/frame-count"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-vlit-n" ["node"] [1 :let "n" [2 :call "vs.jit-wasm/ir-vec-count" [3 :var "node"]] [4 :if [5 :let "and__0" [6 :any "no-axiom >="] [7 :if [8 :var "and__0"] [9 :let "and__1" [10 :any "no-axiom <="] [11 :if [12 :var "and__1"] [13 :loop [["i" [14 :const 0]]] [15 :if [16 :any "no-axiom <"] [17 :if [18 :call "vs.jit-wasm/w5-ah-cand-kind?" [19 :call "vs.jit-wasm/vec-item" [20 :var "node"] [21 :var "i"]]] [22 :const :false] [23 :recur [24 :any "no-axiom inc"]]] [25 :const :true]]] [26 :var "and__1"]]] [27 :var "and__0"]]] [28 :var "n"] [29 :const 0]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

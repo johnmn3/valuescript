@@ -1,20 +1,33 @@
 vs-record 1
 name vs.jit-wasm/uni-reduce-reducer-off
 source src/vs/jit_wasm.vs
-span sha256:5764bbe7842ad51c7f49f1eda4562b9888d2f215b87411f7421f013b670af2ad 127
-module fn fn.wasm sha256:fb537e663f1c9202563d618dd2b5aa01b63446631c0e6cabbc9cd09dad610ccf 1514 kind=1
+span sha256:8f98db7bd0ee4c0bf656a6e41af6a53e06d311639c01252e5e252c10dec97274 139
+module fn fn.wasm sha256:7c414027608501efc4d449d3d8a63a0a9abd971022ce56fe97fb115d3969a61d 1837 kind=1
+module meta meta.wasm sha256:399dc4219298ead741e19ace251ce731393270bd53bc27f161aca6c93f1dd7c8 685 kind=0
 leaf fn 0 "vs.jit-wasm/w7i-wu-reduce"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.jit-wasm/-ACCB-TK"
-leaf fn 3 "lookup-value"
-leaf fn 4 "greater-or-equal"
-leaf fn 5 "vs.jit-wasm/emit-gap"
-leaf fn 6 "nth"
-leaf fn 7 "vs.jit-wasm/wasm-intern-str"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.jit-wasm/-ACCB-TK"
+leaf fn 4 "lookup-value"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "vs.jit-wasm/emit-gap"
+leaf fn 7 "nth"
+leaf fn 8 "vs.jit-wasm/wasm-intern-str"
+leaf meta 0 "vs.jit-wasm/uni-reduce-reducer-off"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01uni-reduce-reducer-off"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w7i-rd-reducer
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/wasm-intern-str"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/uni-reduce-reducer-off" ["node"] [1 :let "r" [2 :call "vs.jit-wasm/w7i-wu-reduce" [3 :var "node"]] [4 :if [5 :any "no-axiom nil?"] [6 :const -1] [7 :call "vs.jit-wasm/wasm-intern-str" [8 :call "vs.jit-wasm/w7i-rd-reducer" [9 :var "r"]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

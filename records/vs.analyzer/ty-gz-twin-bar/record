@@ -2,17 +2,33 @@ vs-record 1
 name vs.analyzer/ty-gz-twin-bar
 source src/vs/analyzer.vs
 span sha256:151463c401df73bb7e77cf14bad633162af04a776a9faff3f3e8bd15ca0253df 490
-module fn fn.wasm sha256:6e5ca3602b1568fdb2f78047da6aedf61eb7a4a637312e875a93d45b7b8fda40 1209 kind=1
+module fn fn.wasm sha256:3f6dc13809188faf67805752ef643c8b82ec13a45341193a1fc34cd7757d7bf3 1453 kind=1
+module meta meta.wasm sha256:4f5096cf6a89fd1433c119c513e2ccd3a78d4809dbc791cb5d8d8b077cfde0fd 697 kind=0
 leaf fn 0 "vs.core/rt-kvmap-own"
-leaf fn 1 "count"
-leaf fn 2 "nth"
-leaf fn 3 "assoc"
-leaf fn 4 "vs.core/rt-supersede"
-leaf fn 5 ":Call"
-leaf fn 6 "values-equal"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "nth"
+leaf fn 5 "assoc"
+leaf fn 6 "vs.core/rt-supersede"
+leaf fn 7 ":Call"
+leaf fn 8 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/ty-gz-twin-bar"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-gz-twin-bar"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ps"
+leaf meta 10 "\x01vss"
+leaf meta 11 "\x01bvars"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted t0] [:Counted t2] [:Counted t3] [:Seqable t0 t4] [:Seqable t1 t3] [:Seqable t2 t7] [:Seqable t3 t6] [:Seqable t4 t5]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-gz-twin-bar" ["ps" "vss" "bvars"] [1 :loop [["i" [2 :const 0]] ["m" [3 :loop [["j" [4 :const 0]] ["m0" [5 :op "map" []]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :any "no-axiom +"] [10 :any "no-axiom assoc"]] [11 :var "m0"]]]]] [12 :if [13 :any "no-axiom <"] [14 :recur [15 :any "no-axiom +"] [16 :if [17 :any "no-axiom ="] [18 :let "vs" [19 :any "dom nth"] [20 :loop [["j'1" [21 :const 0]] ["m2" [22 :var "m"]]] [23 :if [24 :any "no-axiom <"] [25 :recur [26 :any "no-axiom +"] [27 :any "no-axiom assoc"]] [28 :var "m2"]]]] [29 :var "m"]]] [30 :var "m"]]]]
-cost none :any 7
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

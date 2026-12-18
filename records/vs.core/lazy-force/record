@@ -1,26 +1,39 @@
 vs-record 1
 name vs.core/lazy-force
 source src/vs/core.vs
-span sha256:9d8858910cdc69bb0c0c74075cc0aefec5f933e24c89ea9417bad1a8243a8b95 2598
-module fn fn.wasm sha256:261d2c29c24a3ed52f7b6235d60af1d2c1600d538a5a859ebd6ae1f185d73d6d 3122 kind=1
+span sha256:85d99106772572c60738a315fcfc3e0cc2a62fd2e885a12d7d052743813f6251 2686
+module fn fn.wasm sha256:39451e557d880bae1bb3a55d4f94e4b66d051fb831cf7b980910870316061977 4197 kind=1
+module meta meta.wasm sha256:3857105bfd1029028fa3dd84e3d27ffdbfbc12bde14d2ab08195f134bc0fb8e3 650 kind=0
 leaf fn 0 "vs.core/rt-epoch-pin"
 leaf fn 1 "vs.core/rt-atom-peek"
 leaf fn 2 "vs.core/lazy-unpin"
 leaf fn 3 "vs.core/rt-lazy?"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "vs.core/frame-create"
 leaf fn 6 "vs.core/rt-thread-id"
 leaf fn 7 "js/kr.runtime_cas_BANG"
-leaf fn 8 "vs.core/lazy-run"
-leaf fn 9 "java.lang.IllegalStateException"
-leaf fn 10 "lazy seq: its thunk forced its own seq while realizing it"
-leaf fn 11 "vs.core/prog-h-throwable"
-leaf fn 12 "throw-error"
-leaf fn 13 "vs.core/prog--vector?--1"
-leaf fn 14 "vs.core/rt-seqat"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/lazy-run"
+leaf fn 10 "java.lang.IllegalStateException"
+leaf fn 11 "lazy seq: its thunk forced its own seq while realizing it"
+leaf fn 12 "vs.core/prog-h-throwable"
+leaf fn 13 "throw-error"
+leaf fn 14 "vs.core/prog--vector?--1"
+leaf fn 15 "vs.core/rt-seqat"
+leaf meta 0 "vs.core/lazy-force"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lazy-force"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/frame-slot-offset"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/lazy-force" ["a"] [1 :loop [] [2 :let "e" [3 :any "no-axiom vs.core/rt-epoch-pin"] [4 :let "s" [5 :any "no-axiom vs.core/rt-atom-peek"] [6 :if [7 :any "no-axiom nil?"] [8 :let "_" [9 :any "no-axiom vs.core/lazy-unpin"] [10 :var "s"]] [11 :if [12 :any "no-axiom quote-not-object?"] [13 :let "_'1" [14 :any "no-axiom vs.core/lazy-unpin"] [15 :var "s"]] [16 :if [17 :any "no-axiom vs.core/rt-lazy?"] [18 :let "_'2" [19 :any "no-axiom vs.core/lazy-unpin"] [20 :var "s"]] [21 :if [22 :any "no-axiom ="] [23 :let "t" [24 :any "no-axiom vs.core/frame-slot-int"] [25 :if [26 :any "no-axiom ="] [27 :let "v" [28 :any "no-axiom vs.core/frame-slot-offset"] [29 :let "_'3" [30 :any "no-axiom vs.core/lazy-unpin"] [31 :var "v"]]] [32 :if [33 :any "no-axiom ="] [34 :let "f" [35 :any "no-axiom vs.core/frame-slot-offset"] [36 :let "c" [37 :any "no-axiom vs.core/frame-set-slot-offset"] [38 :if [39 :any "no-axiom ="] [40 :let "_'4" [41 :any "no-axiom vs.core/lazy-unpin"] [42 :any "no-axiom vs.core/lazy-run"]] [43 :let "_'5" [44 :any "no-axiom vs.core/lazy-unpin"] [45 :recur]]]]] [46 :if [47 :any "no-axiom ="] [48 :let "_'6" [49 :any "no-axiom vs.core/lazy-unpin"] [50 :any "op throw"]] [51 :let "_'7" [52 :any "no-axiom vs.core/lazy-unpin"] [53 :recur]]]]]] [54 :if [55 :any "no-axiom vs.core/prog--vector?--1"] [56 :let "t'1" [57 :any "no-axiom vs.core/rt-seqat"] [58 :if [59 :any "no-axiom ="] [60 :let "v'1" [61 :any "no-axiom vs.core/rt-seqat"] [62 :let "_'8" [63 :any "no-axiom vs.core/lazy-unpin"] [64 :var "v'1"]]] [65 :if [66 :any "no-axiom ="] [67 :let "f'1" [68 :any "no-axiom vs.core/rt-seqat"] [69 :let "c'1" [70 :any "vector-items"] [71 :if [72 :any "no-axiom ="] [73 :let "_'9" [74 :any "no-axiom vs.core/lazy-unpin"] [75 :any "no-axiom vs.core/lazy-run"]] [76 :let "_'10" [77 :any "no-axiom vs.core/lazy-unpin"] [78 :recur]]]]] [79 :if [80 :any "no-axiom ="] [81 :let "_'11" [82 :any "no-axiom vs.core/lazy-unpin"] [83 :any "op throw"]] [84 :let "_'12" [85 :any "no-axiom vs.core/lazy-unpin"] [86 :recur]]]]]] [87 :let "_'13" [88 :any "no-axiom vs.core/lazy-unpin"] [89 :var "s"]]]]]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

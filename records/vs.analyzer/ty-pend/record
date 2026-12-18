@@ -2,29 +2,42 @@ vs-record 1
 name vs.analyzer/ty-pend
 source src/vs/analyzer.vs
 span sha256:bd85d27a7d1bb90ff8344583c6ffed6fd4c873a9fe6b234e6c22c1b62def3507 685
-module fn fn.wasm sha256:e412fa652ca1c36b4558adf36cfe9711ff2941e2de1190473e58d456dd56719e 2712 kind=1
+module fn fn.wasm sha256:b91ba762bab26e0500d3e8d9cb6802ca7077eb898709ffe8003f5cb08929e495 2845 kind=1
+module meta meta.wasm sha256:a07997651805627cb2f98fc3208607a375445a7203cc005c66e3560b16a1c3ca 636 kind=0
 leaf fn 0 "vs.analyzer/ty-ss"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "nth"
-leaf fn 4 "less-than"
+leaf fn 4 "vs.core/num-lt"
 leaf fn 5 "vs.analyzer/ty-preds"
 leaf fn 6 "vs.analyzer/ty-quiet"
 leaf fn 7 "vs.analyzer/ty-sub"
-leaf fn 8 "count"
-leaf fn 9 "values-equal"
+leaf fn 8 "vs.core/char-count"
+leaf fn 9 "vs.core/num-equals"
 leaf fn 10 "vs.analyzer/ty-settled"
-leaf fn 11 "get"
-leaf fn 12 "conj"
-leaf fn 13 "reset!"
-leaf fn 14 "vs.analyzer/ty-lo2"
-leaf fn 15 "vs.analyzer/ty-seen"
+leaf fn 11 "vs.core/rt-count-raw"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "get"
+leaf fn 14 "conj"
+leaf fn 15 "reset!"
+leaf fn 16 "vs.analyzer/ty-lo2"
+leaf fn 17 "vs.analyzer/ty-seen"
+leaf meta 0 "vs.analyzer/ty-pend"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-pend"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-quiet?
 inline vs.analyzer/ty-settled?
 inline vs.analyzer/ty-state-sig
 type 1 [:fn [[] [:tuple]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-pend" [] [1 :let "st" [2 :any "dom deref"] [3 :if [4 :if [5 :any "no-axiom nil?"] [6 :const :false] [7 :any "no-axiom <"]] [8 :let "ps" [9 :any "dom deref"] [10 :let "dead" [11 :any "dom nth"] [12 :let "quiet" [13 :call "vs.analyzer/ty-quiet?"] [14 :let "settled" [15 :call "vs.analyzer/ty-settled?"] [16 :let "out" [17 :loop [["i" [18 :const 0]] ["acc" [19 :op "vector" []]]] [20 :if [21 :any "no-axiom <"] [22 :recur [23 :any "no-axiom +"] [24 :if [25 :any "no-axiom nil?"] [26 :op "conj" ["any" "any"] [27 :var "acc"] [28 :any "dom nth"]] [29 :var "acc"]]] [30 :var "acc"]]] [31 :let "_" [32 :any "dom reset!"] [33 :let "_'1" [34 :any "dom reset!"] [35 :let "_'2" [36 :any "dom reset!"] [37 :let "_'3" [38 :any "dom reset!"] [39 :let "_'4" [40 :if [41 :var "quiet"] [42 :any "dom reset!"] [43 :const nil]] [44 :let "_'5" [45 :if [46 :var "settled"] [47 :any "dom reset!"] [48 :const nil]] [49 :var "out"]]]]]]]]]]]] [50 :any "dom deref"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

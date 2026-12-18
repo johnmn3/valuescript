@@ -1,26 +1,45 @@
 vs-record 1
 name vs.analyzer/cvw-sub-let
 source src/vs/analyzer.vs
-span sha256:966edfb6549dbf1d4441f73db9b84db916bd8c1a6d2f72becf52c74138870c5d 1036
-module fn fn.wasm sha256:aca70611098160d7380ed0395d429c05495e1bf1b3460ea60997e282648da605 2642 kind=1
+span sha256:31ecf5cddc648f4ec5e00a5da7061f75d8fe6796498defdf9c3ab6396eeab4bd 1144
+module fn fn.wasm sha256:754ad727999b212688c5509acd6786e64189d4cfc871cfaa6fb382bd2d2c18ef 3450 kind=1
+module meta meta.wasm sha256:9fd389e4504467ef84d5fcfa98ad4c7d9316578bafaebdbf5e800ee0c62441eb 730 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
-leaf fn 2 "nth"
-leaf fn 3 "vs.analyzer/form-mentions?"
-leaf fn 4 "first"
-leaf fn 5 "second"
-leaf fn 6 "peek"
-leaf fn 7 "get"
-leaf fn 8 "vs.analyzer/reader-accum-new"
-leaf fn 9 "vs.analyzer/reader-accum-push"
-leaf fn 10 "vs.analyzer/cvw-sub"
-leaf fn 11 "vs.core/rt-vec-lit"
-leaf fn 12 "vs.analyzer/make-vector"
-leaf fn 13 "vs.analyzer/make-list"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "nth"
+leaf fn 5 "vs.analyzer/form-mentions?"
+leaf fn 6 "first"
+leaf fn 7 "second"
+leaf fn 8 "peek"
+leaf fn 9 "get"
+leaf fn 10 "vs.analyzer/reader-accum-new"
+leaf fn 11 "vs.analyzer/reader-accum-push"
+leaf fn 12 "vs.analyzer/cvw-sub"
+leaf fn 13 "vs.core/rt-vec-lit"
+leaf fn 14 "vs.analyzer/make-vector"
+leaf fn 15 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/cvw-sub-let"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cvw-sub-let"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01r"
+leaf meta 11 "\x01sh"
+leaf meta 12 "\x01temps"
+leaf meta 13 "\x01scope"
+leaf meta 14 "\x01ns"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/cvw-reader-name?
-type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[[:any [:no-summary "form-nth"]] t0 t1 t2 [:or :nil t3] [:or :nil t4]] [:any [:no-summary "form-nth"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cvw-sub-let" ["f" "r" "sh" "temps" "scope" "ns"] [1 :let "bv" [2 :any "no-axiom form-nth"] [3 :let "nb" [4 :any "no-axiom form-count"] [5 :if [6 :loop [["i" [7 :const 0]]] [8 :if [9 :any "no-axiom <"] [10 :if [11 :call "vs.analyzer/cvw-reader-name?" [12 :any "no-axiom form-nth"]] [13 :const :true] [14 :recur [15 :any "no-axiom +"]]] [16 :const :false]]] [17 :var "f"] [18 :let "res" [19 :loop [["i'1" [20 :const 0]] ["a" [21 :call "vs.analyzer/reader-accum-new"]] ["live" [22 :const :true]]] [23 :if [24 :any "no-axiom <"] [25 :let "b" [26 :any "no-axiom form-nth"] [27 :let "init" [28 :any "no-axiom form-nth"] [29 :recur [30 :any "no-axiom +"] [31 :call "vs.analyzer/reader-accum-push" [32 :call "vs.analyzer/reader-accum-push" [33 :var "a"] [34 :var "b"]] [35 :if [36 :var "live"] [37 :call "vs.analyzer/cvw-sub" [38 :var "init"] [39 :var "r"] [40 :var "sh"] [41 :var "temps"] [42 :var "scope"] [43 :var "ns"]] [44 :var "init"]]] [45 :if [46 :var "live"] [47 :any "no-axiom not"] [48 :const :false]]]]] [49 :op "vector" ["any" "any"] [50 :var "a"] [51 :var "live"]]]] [52 :let "n" [53 :any "no-axiom form-count"] [54 :call "vs.analyzer/make-list" [55 :loop [["i'2" [56 :const 2]] ["a'1" [57 :call "vs.analyzer/reader-accum-push" [58 :call "vs.analyzer/reader-accum-push" [59 :call "vs.analyzer/reader-accum-new"] [60 :any "no-axiom form-nth"]] [61 :call "vs.analyzer/make-vector" [62 :any "no-axiom js-nth"]]]]] [63 :if [64 :any "no-axiom <"] [65 :recur [66 :any "no-axiom +"] [67 :call "vs.analyzer/reader-accum-push" [68 :var "a'1"] [69 :if [70 :any "no-axiom js-nth"] [71 :call "vs.analyzer/cvw-sub" [72 :any "no-axiom form-nth"] [73 :var "r"] [74 :var "sh"] [75 :var "temps"] [76 :var "scope"] [77 :var "ns"]] [78 :any "no-axiom form-nth"]]]] [79 :var "a'1"]]]]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[[:any [:no-summary "form-nth"]] t0 t1 t2 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t3]] [:any [:no-summary "form-nth"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,18 +1,30 @@
 vs-record 1
 name vs.core/prog--memoize--1
 source src/vs/core.vs
-span sha256:6a97cc16b5c71bd9b75a0bafc557704a4c16c5e0ac8d327895ffeaa0e3ec0e91 126
+span sha256:1f82f0780db4a2464cbfe28c61a8b1729705bc40b254992a3ace373286792e19 150
 module fn fn.wasm sha256:15ba2ded1360fef697edf33c268eba07b32d9d5c877399b4e623faa866f15f8f 492 kind=1
 module clo-f64cf4b740ea4212 clo-f64cf4b740ea4212.wasm sha256:b80c7ee034449cc5833b60581670ecea70567d7793f96f79b60b01739ea9e6e6 359 kind=1 cid=clo-f64cf4b740ea4212 capc=2 argc=1
+module meta meta.wasm sha256:e630738393bafdc37febe81995bc30b6a85d71f3f31b9212f29a1ab831cba063 662 kind=0
 leaf fn 0 "vs.core/rt-map0"
 leaf fn 1 "vs.core/rt-atom-new"
 leaf fn 2 "identity"
 leaf fn 3 "clo-f64cf4b740ea4212"
 leaf fn 4 "vs.core/rt-vfn"
 leaf clo-f64cf4b740ea4212 0 "vs.core/prog-h-memo-call"
+leaf meta 0 "vs.core/prog--memoize--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--memoize--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]]] [:any [:no-summary "vs.core/rt-vfn"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--memoize--1" ["f"] [1 :let "cache" [2 :any "no-axiom vs.core/rt-atom-new"] [3 :any "no-axiom vs.core/rt-vfn"]]]
-cost none :any 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,23 +1,37 @@
 vs-record 1
 name vs.analyzer/ovl-test
 source src/vs/analyzer.vs
-span sha256:ca30a71082e7e7b80ad57a5e98a3ecf5e568996323e9a47940bd7ffb6ba285b7 520
-module fn fn.wasm sha256:2ed7a881fb909f0b8626dc12a8b8f53349a677e46519c278aea36b713a0993cf 2069 kind=1
+span sha256:fe6d2dd432c714dd5a9aac1661fff0d00fdbe67e46eccced9338cddd6ef4143d 592
+module fn fn.wasm sha256:532beb318d5f871ba527f470a2d1783e9b5ba63eed59e38026ec43653130ed3f 2507 kind=1
+module meta meta.wasm sha256:5e63475518de5bebfde41e609dec29678e12c084a6ed860279c60709b486d090 667 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/reader-accum-new"
-leaf fn 3 "vs.analyzer/ovl-prim-pred"
-leaf fn 4 "vs.analyzer/reader-symbol"
-leaf fn 5 "vs.analyzer/reader-accum-push"
-leaf fn 6 "vs.analyzer/make-list"
-leaf fn 7 "values-equal"
-leaf fn 8 "and"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.analyzer/ovl-prim-pred"
+leaf fn 6 "vs.analyzer/reader-symbol"
+leaf fn 7 "vs.analyzer/reader-accum-push"
+leaf fn 8 "vs.analyzer/make-list"
+leaf fn 9 "and"
+leaf meta 0 "vs.analyzer/ovl-test"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ovl-test"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01ps"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/accumulator-2
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "form-nth"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ovl-test" ["s" "ps"] [1 :let "pv" [2 :any "no-axiom form-nth"] [3 :let "n" [4 :any "no-axiom form-count"] [5 :loop [["i" [6 :const 0]] ["acc" [7 :call "vs.analyzer/reader-accum-new"]] ["k" [8 :const 0]]] [9 :if [10 :any "no-axiom <"] [11 :let "pr" [12 :call "vs.analyzer/ovl-prim-pred" [13 :any "no-axiom form-nth"]] [14 :if [15 :any "no-axiom nil?"] [16 :recur [17 :any "no-axiom +"] [18 :var "acc"] [19 :var "k"]] [20 :recur [21 :any "no-axiom +"] [22 :call "vs.analyzer/reader-accum-push" [23 :var "acc"] [24 :call "vs.analyzer/make-list" [25 :call "vs.analyzer/accumulator-2" [26 :call "vs.analyzer/reader-symbol" [27 :var "pr"]] [28 :any "no-axiom form-nth"]]]] [29 :any "no-axiom +"]]]] [30 :if [31 :any "no-axiom ="] [32 :const nil] [33 :if [34 :any "no-axiom ="] [35 :any "no-axiom form-nth"] [36 :call "vs.analyzer/make-list" [37 :call "vs.analyzer/__vs-jsConcat" [38 :call "vs.analyzer/accumulator-1" [39 :call "vs.analyzer/reader-symbol" [40 :const :other]]] [41 :var "acc"]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,19 +1,33 @@
 vs-record 1
 name vs.core/prog--range--2
 source src/vs/core.vs
-span sha256:6ca84b8e6b639dc2152c69d2ca88e06f04d5df20dc6a7a650389f181a1c82c5a 197
-module fn fn.wasm sha256:a66f0de90cd1801f6fab8e0bee58ab2dc0485446d72575a98e0ab69bd8313afe 864 kind=1
+span sha256:ad14f839242be2f205dc3a89e1255b1330db956c83614a06fd6bcc4d585426ae 229
+module fn fn.wasm sha256:04649ac95baea8a58530e011bcb6ff05d8f6392bb02d8ebefa4755d931819ef6 1764 kind=1
+module meta meta.wasm sha256:d648dfc5e91a69285edeb0d7fa6f92ea023c8af5c47e47a2146cc648409c412c 670 kind=0
 leaf fn 0 "vs.core/prog-h-range-long"
 leaf fn 1 "vs.core/rt-nkind"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.core/rt-num"
-leaf fn 4 "vs.core/prog-h-coll-range"
-leaf fn 5 "vs.core/num-cast"
-leaf fn 6 "vs.core/num-range"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.core/rt-num"
+leaf fn 5 "vs.core/prog-h-coll-range"
+leaf fn 6 "vs.core/num-cast"
+leaf fn 7 "vs.core/num-range"
+leaf meta 0 "vs.core/prog--range--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--range--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/num-long3?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-list0"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--range--2" ["a" "b"] [1 :let "a'1" [2 :any "no-axiom vs.core/prog-h-range-long"] [3 :let "b'1" [4 :any "no-axiom vs.core/prog-h-range-long"] [5 :if [6 :any "no-axiom vs.core/num-long3?"] [7 :any "no-axiom vs.core/prog-h-coll-range"] [8 :any "no-axiom vs.core/num-range"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

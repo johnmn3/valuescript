@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/f6-identity-term
 source src/vs/macros.vs
 span sha256:d228fb34574271f5c86095bcb29f99ea2149aca8a38f540d28afdf1393b4108e 259
-module fn fn.wasm sha256:ee01e82ef0b9df09b5bc1a1c02dfc8b1c152e570f38500aa842057a01a3d3fa1 3044 kind=1
+module fn fn.wasm sha256:0fc13c9134c14e712199e858da733b564cdb259c98f31a54f4dd02bf50ce695a 5485 kind=1
+module meta meta.wasm sha256:c38a6275967cded29c826f0a86a1331916d0f5f28aa6922b66154fd358f23954 668 kind=0
 leaf fn 0 "var-get"
 leaf fn 1 "clojure.core"
 leaf fn 2 "vs.reader-host/sym"
@@ -13,17 +14,30 @@ leaf fn 6 "vs.kernel-collections/reader_accum_push"
 leaf fn 7 "vs.form-runtime/isVector"
 leaf fn 8 "vs.form-runtime/isList"
 leaf fn 9 "vs.form-runtime/formCount"
-leaf fn 10 "vs.macros/-fnth"
-leaf fn 11 "vs.form-runtime/makeList"
-leaf fn 12 "__f6cap"
-leaf fn 13 "str"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.macros/-fnth"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "vs.form-runtime/makeList"
+leaf fn 14 "__f6cap"
+leaf fn 15 "str"
+leaf meta 0 "vs.macros/f6-identity-term"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-identity-term"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sym"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list2
 inline vs.macros/-list3
 inline vs.macros/-sym
 inline vs.macros/f6-capture-sym
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/f6-identity-term" ["sym"] [1 :let "vg" [2 :call "vs.reader-host/sym" [3 :const :other] [4 :const :other]] [5 :let "vr" [6 :call "vs.reader-host/sym" [7 :const :other] [8 :const :other]] [9 :call "vs.macros/-list3" [10 :call "vs.macros/-sym" [11 :const :other]] [12 :call "vs.macros/-list2" [13 :var "vg"] [14 :call "vs.macros/-list2" [15 :var "vr"] [16 :var "sym"]]] [17 :call "vs.macros/-list2" [18 :var "vg"] [19 :call "vs.macros/-list2" [20 :var "vr"] [21 :call "vs.macros/f6-capture-sym" [22 :var "sym"]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

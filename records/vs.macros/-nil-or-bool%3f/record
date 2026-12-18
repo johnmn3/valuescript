@@ -3,10 +3,24 @@ name vs.macros/-nil-or-bool?
 source src/vs/macros.vs
 span sha256:b77b4efd5d3ae524496e3425bc7723c06d2a938714fa813fa13f75bec19470c3 97
 module fn fn.wasm sha256:828b648dd89a8c082ad769f8c149de563b728c7db713860588b0787e26c8be6b 614 kind=1
+module meta meta.wasm sha256:c609817f9491c19736d2ad1844046606c2e9573b696468605e7c7c21d4d286da 719 kind=0
 leaf fn 0 "vs.macros/-strict-eq"
+leaf meta 0 "vs.macros/-nil-or-bool?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-nil-or-bool?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-nil-or-bool?" ["x"] [1 :if [2 :any "no-axiom nil?"] [3 :const :true] [4 :if [5 :call "vs.macros/-strict-eq" [6 :var "x"] [7 :const :true]] [8 :const :true] [9 :call "vs.macros/-strict-eq" [10 :var "x"] [11 :const :false]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

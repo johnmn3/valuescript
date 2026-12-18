@@ -1,13 +1,14 @@
 vs-record 1
 name vs.core/prog-h-hof-applycoll
 source src/vs/core.vs
-span sha256:6b8c48d264746303fba7db36a9dfb968479103b3860144df8fdda8f5d5a9a172 3059
-module fn fn.wasm sha256:f6fe739130f864de1fc58f1dd1680808b3f338ee9bbb938354c4d17a3adf8ca5 4204 kind=1
+span sha256:ea10eaa664717731b7a3215c3f3e94343de43f38bfd3664989333e4db654fd7d 3227
+module fn fn.wasm sha256:a7ca109a07729ec78f8d9ea7c230de9f81c803fd72b109db19faec1422bf8603 9127 kind=1
+module meta meta.wasm sha256:9f537763971d33cfdd9a7d2bcd8a1bafb5bf972dc41edc88e8ac470f920b7c00 724 kind=0
 leaf fn 0 "vs.core/rt-clo-name"
 leaf fn 1 "vs.core/rt-raw?"
 leaf fn 2 "vs.core/rt-str?"
 leaf fn 3 "list"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "vector"
 leaf fn 6 "hash-set"
 leaf fn 7 "hash-map"
@@ -20,27 +21,45 @@ leaf fn 13 "thread-pcalls"
 leaf fn 14 "vs.core/rt-nil"
 leaf fn 15 "vs.core/rt-accnew"
 leaf fn 16 "vs.core/rt-accpush"
-leaf fn 17 "vs.core/rt-hof-at"
-leaf fn 18 "vs.core/rt-acclist"
-leaf fn 19 "vs.core/rt-accvec"
-leaf fn 20 "vs.core/rt-setof"
-leaf fn 21 "vs.core/prog-h-kv-zip"
-leaf fn 22 "vs.core/prog--vector-of--&"
-leaf fn 23 "vs.core/prog-h-ea-new"
-leaf fn 24 "vs.core/prog-h-pcalls-of"
-leaf fn 25 "vs.core/rt-hof-len"
-leaf fn 26 "vs.core/rt-sorted-set0"
-leaf fn 27 "vs.core/rt-set-assoc"
-leaf fn 28 "vs.core/prog--even?"
-leaf fn 29 "vs.core/rt-sorted-map0"
-leaf fn 30 "vs.core/rt-kvmap-own"
-leaf fn 31 "vs.core/rt-map-assoc"
-leaf fn 32 "vs.core/prog-h-hof-nth"
-leaf fn 33 "vs.core/prog-h-sr-nokv"
+leaf fn 17 "vs.core/rt-lng-bits"
+leaf fn 18 "vs.core/rt-hof-at"
+leaf fn 19 "vs.core/rt-acclist"
+leaf fn 20 "vs.core/rt-accvec"
+leaf fn 21 "vs.core/rt-setof"
+leaf fn 22 "vs.core/prog-h-kv-zip"
+leaf fn 23 "vs.core/prog--vector-of--&"
+leaf fn 24 "vs.core/prog-h-ea-new"
+leaf fn 25 "vs.core/prog-h-pcalls-of"
+leaf fn 26 "vs.core/rt-hof-len"
+leaf fn 27 "vs.core/rt-sorted-set0"
+leaf fn 28 "vs.core/rt-set-assoc"
+leaf fn 29 "vs.core/num-lt"
+leaf fn 30 "vs.core/prog--even?"
+leaf fn 31 "vs.core/rt-sorted-map0"
+leaf fn 32 "vs.core/rt-kvmap-own"
+leaf fn 33 "vs.core/rt-map-assoc"
+leaf fn 34 "vs.core/num-sub"
+leaf fn 35 "vs.core/prog-h-hof-nth"
+leaf fn 36 "vs.core/prog-h-sr-nokv"
+leaf meta 0 "vs.core/prog-h-hof-applycoll"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-hof-applycoll"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01pre"
+leaf meta 11 "\x01pre?"
+leaf meta 12 "\x01it"
+leaf meta 13 "\x01n"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-hof-pushn
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-get"]] [:any [:no-summary "vs.core/rt-nil"]] [:or :boolean :nil] [:any [:no-summary "vs.core/rt-lix"]] [:any [:no-summary "vs.core/rt-hof-len"]]] [:any [:no-summary "vs.core/rt-nil"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-hof-applycoll" ["f" "pre" "pre?" "it" "n"] [1 :let "nm" [2 :any "no-axiom vs.core/rt-clo-name"] [3 :let "w" [4 :if [5 :any "no-axiom vs.core/rt-raw?"] [6 :const 0] [7 :if [8 :any "no-axiom vs.core/rt-str?"] [9 :if [10 :any "no-axiom ="] [11 :const 1] [12 :if [13 :any "no-axiom ="] [14 :const 2] [15 :if [16 :any "no-axiom ="] [17 :const 2] [18 :if [19 :any "no-axiom ="] [20 :const 3] [21 :if [22 :any "no-axiom ="] [23 :const 3] [24 :if [25 :any "no-axiom ="] [26 :const 4] [27 :if [28 :any "no-axiom ="] [29 :const 5] [30 :if [31 :any "no-axiom ="] [32 :const 6] [33 :if [34 :any "no-axiom ="] [35 :const 7] [36 :if [37 :any "no-axiom ="] [38 :const 8] [39 :const 0]]]]]]]]]]] [40 :const 0]]] [41 :if [42 :any "no-axiom <"] [43 :any "no-axiom vs.core/rt-nil"] [44 :let "o" [45 :any "no-axiom vs.core/rt-accnew"] [46 :let "_" [47 :if [48 :var "pre?"] [49 :any "no-axiom vs.core/rt-accpush"] [50 :var "o"]] [51 :let "_'1" [52 :any "no-axiom vs.core/prog-h-hof-pushn"] [53 :if [54 :any "no-axiom <"] [55 :any "no-axiom vs.core/rt-acclist"] [56 :if [57 :any "no-axiom <"] [58 :if [59 :any "no-axiom ="] [60 :any "no-axiom vs.core/rt-setof"] [61 :any "no-axiom vs.core/rt-accvec"]] [62 :if [63 :any "no-axiom ="] [64 :any "no-axiom vs.core/prog-h-kv-zip"] [65 :if [66 :any "no-axiom ="] [67 :any "no-axiom vs.core/prog--vector-of--&"] [68 :if [69 :any "no-axiom ="] [70 :any "no-axiom vs.core/prog-h-ea-new"] [71 :if [72 :any "no-axiom ="] [73 :any "no-axiom vs.core/prog-h-pcalls-of"] [74 :let "m" [75 :any "no-axiom vs.core/rt-hof-len"] [76 :if [77 :any "no-axiom ="] [78 :loop [["hi" [79 :const 0]] ["lo" [80 :const 0]] ["h" [81 :any "no-axiom vs.core/rt-sorted-set0"]]] [82 :if [83 :any "no-axiom <"] [84 :recur [85 :if [86 :any "no-axiom <"] [87 :var "hi"] [88 :any "no-axiom +"]] [89 :if [90 :any "no-axiom <"] [91 :any "no-axiom +"] [92 :const 0]] [93 :any "no-axiom vs.core/rt-set-assoc"]] [94 :var "h"]]] [95 :if [96 :any "no-axiom vs.core/prog--even?"] [97 :loop [["hi'1" [98 :const 0]] ["lo'1" [99 :const 0]] ["h'1" [100 :if [101 :any "no-axiom ="] [102 :any "no-axiom vs.core/rt-sorted-map0"] [103 :op "map" []]]]] [104 :if [105 :any "no-axiom <"] [106 :recur [107 :if [108 :any "no-axiom <"] [109 :var "hi'1"] [110 :any "no-axiom +"]] [111 :if [112 :any "no-axiom <"] [113 :any "no-axiom +"] [114 :const 0]] [115 :any "no-axiom vs.core/rt-map-assoc"]] [116 :var "h'1"]]] [117 :any "no-axiom vs.core/prog-h-sr-nokv"]]]]]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,17 +2,31 @@ vs-record 1
 name vs.jit-wasm/w5-str-operand-ok?
 source src/vs/jit_wasm.vs
 span sha256:bce75ae3239b37147f5c0fe4ac2b2850a5bf6a69fbdbc8a65403ffeb256f1a0b 188
-module fn fn.wasm sha256:24ce4956a3d331c683b4973e3d40becd63a047d5db6d6b36e0309b3909496d8c 883 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:2c53f8e6ddec2a0c1e422be629c5bfb65a9f9f66033eeaa2adf243670ae9a3d2 2136 kind=1
+module meta meta.wasm sha256:f9a84fe6cee12f425166c172419fd1efd1e846697c13947b5404c3f1169ba830 691 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "kind"
 leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "vs.jit-wasm/w13-expr-mt"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.jit-wasm/w13-expr-mt"
+leaf meta 0 "vs.jit-wasm/w5-str-operand-ok?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-str-operand-ok?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01item"
+leaf meta 10 "\x01env"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/expr-machine-type
 inline vs.jit-wasm/w2-str-lit?
 inline vs.jit-wasm/w5-env-vec
 type 1 [:all [t0 t1 t2] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t2]] [:fn [[[:or :nil t0] [:or :nil t1]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-str-operand-ok?" ["item" "env"] [1 :let "or__0" [2 :call "vs.jit-wasm/w2-str-lit?" [3 :var "item"]] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom ="]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

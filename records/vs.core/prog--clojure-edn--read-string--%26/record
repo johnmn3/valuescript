@@ -1,45 +1,61 @@
 vs-record 1
 name vs.core/prog--clojure-edn--read-string--&
 source src/vs/core.vs
-span sha256:f2457c5a211248652840315f936463c2bdc51c595f20ce62fe6421578527a719 473
-module fn fn.wasm sha256:de7ccf1e8e130cbf3ea9e64cabc4ca67abd3d57d811a333442e83bd943ed16d7 2367 kind=1
+span sha256:c8643ef275f6ea3740e8b1366f8e552a47507ee35f6ffa04f4102c38736bc9ac 537
+module fn fn.wasm sha256:1e910aa55db5aa7dffe0cb456204289255440ca00f7390824daedfd2ed8fb3f0 2963 kind=1
+module meta meta.wasm sha256:beccad9cd72bc8d0475b3363b37f88a659e90a66c16af73fc1617185810324f7 696 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-map?"
 leaf fn 2 "vs.core/rt-count"
 leaf fn 3 "vs.core/rt-items"
 leaf fn 4 "vs.core/rt-lix"
 leaf fn 5 "vs.core/rt-seqkind"
-leaf fn 6 "values-equal"
-leaf fn 7 "vs.core/rt-seqn"
-leaf fn 8 "vs.core/rt-map0"
-leaf fn 9 "\x02:eof"
-leaf fn 10 "vs.core/rt-nil"
-leaf fn 11 "vs.core/prog--assoc--3"
-leaf fn 12 "vs.core/prog--nth--3"
-leaf fn 13 "vs.core/prog-h-cs-text"
-leaf fn 14 "vs.core/rt-strlen"
-leaf fn 15 "vs.core/rt-accnew"
-leaf fn 16 "vs.core/rt-ssub"
-leaf fn 17 "vs.core/rt-first-char"
-leaf fn 18 "vs.core/rt-char-code"
-leaf fn 19 "vs.core/rt-accpush"
-leaf fn 20 "vs.core/rt-accvec"
-leaf fn 21 "vs.core/prog--contains?--2"
-leaf fn 22 "vs.core/rt-get-door"
-leaf fn 23 "vs.core/rt-text?"
-leaf fn 24 "vs.core/rt-str-char-at"
-leaf fn 25 "clojure.lang.ILookup"
-leaf fn 26 "valAt"
-leaf fn 27 "vs.core/prog-h-iface-method"
-leaf fn 28 "vs.core/-c2-get3"
-leaf fn 29 "vs.core/rt-call3"
-leaf fn 30 "vs.core/prog-h-edn-read"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "vs.core/rt-seqn"
+leaf fn 9 "vs.core/rt-map0"
+leaf fn 10 "\x02:eof"
+leaf fn 11 "vs.core/rt-nil"
+leaf fn 12 "vs.core/prog--assoc--3"
+leaf fn 13 "vs.core/prog--nth--3"
+leaf fn 14 "vs.core/num-sub"
+leaf fn 15 "vs.core/prog-h-cs-text"
+leaf fn 16 "vs.core/rt-strlen"
+leaf fn 17 "vs.core/rt-accnew"
+leaf fn 18 "vs.core/num-lt"
+leaf fn 19 "vs.core/num-add"
+leaf fn 20 "vs.core/rt-ssub"
+leaf fn 21 "vs.core/rt-first-char"
+leaf fn 22 "vs.core/rt-char-code"
+leaf fn 23 "vs.core/rt-accpush"
+leaf fn 24 "vs.core/rt-accvec"
+leaf fn 25 "vs.core/prog--contains?--2"
+leaf fn 26 "vs.core/rt-get-door"
+leaf fn 27 "vs.core/rt-text?"
+leaf fn 28 "vs.core/rt-str-char-at"
+leaf fn 29 "clojure.lang.ILookup"
+leaf fn 30 "valAt"
+leaf fn 31 "vs.core/prog-h-iface-method"
+leaf fn 32 "vs.core/-c2-get3"
+leaf fn 33 "vs.core/rt-call3"
+leaf fn 34 "vs.core/prog-h-edn-read"
+leaf meta 0 "vs.core/prog--clojure-edn--read-string--&"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--clojure-edn--read-string--&"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--get--3
 inline vs.core/prog-h-cset-count
 inline vs.core/prog-h-edn-cps
 type 1 [:fn [[[:any :recursive-type]] [:any [:no-summary "vs.core/rt-nil"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--clojure-edn--read-string--&" ["a"] [1 :let "n" [2 :any "no-axiom vs.core/prog-h-cset-count"] [3 :let "opts" [4 :if [5 :any "no-axiom ="] [6 :any "no-axiom vs.core/prog--assoc--3"] [7 :any "no-axiom vs.core/prog--nth--3"]] [8 :let "s" [9 :any "no-axiom vs.core/prog--nth--3"] [10 :if [11 :any "no-axiom vs.core/rt-nil?"] [12 :any "no-axiom vs.core/rt-nil"] [13 :let "r" [14 :any "no-axiom vs.core/prog-h-edn-read"] [15 :any "no-axiom vs.core/prog--nth--3"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

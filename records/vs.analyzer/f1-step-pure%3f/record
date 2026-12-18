@@ -2,20 +2,35 @@ vs-record 1
 name vs.analyzer/f1-step-pure?
 source src/vs/analyzer.vs
 span sha256:40553f26102b5d904945227b0cb87a6fe1f489fc370e31b18e6fb9598de8d93e 152
-module fn fn.wasm sha256:3504c4e7e1e367abb7942d8f25ec7c7652fae46d0eb3d4cc1fccca4e5aaf7e56 985 kind=1
+module fn fn.wasm sha256:5e8e6a6957caddb24f2be5cfcefbbabadc5e47a1a7ff574a7321a7dc2da9a723 1114 kind=1
+module meta meta.wasm sha256:1052cc4e95430c60232ef8a393f221b30b26d6548ca0350bb3815f772cdf4796 694 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "fn"
-leaf fn 3 "vs.analyzer/f1-core-head?"
-leaf fn 4 "fn*"
-leaf fn 5 "vs.analyzer/f1-purity"
-leaf fn 6 "pure"
-leaf fn 7 "values-equal"
-leaf fn 8 "vs.analyzer/f1-arg-purity"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "fn"
+leaf fn 4 "vs.analyzer/f1-core-head?"
+leaf fn 5 "fn*"
+leaf fn 6 "vs.analyzer/f1-purity"
+leaf fn 7 "pure"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "vs.analyzer/f1-arg-purity"
+leaf meta 0 "vs.analyzer/f1-step-pure?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f1-step-pure?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01g"
+leaf meta 10 "\x01locals"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-fn-literal?
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f1-step-pure?" ["g" "locals" "ns"] [1 :if [2 :call "vs.analyzer/f1-fn-literal?" [3 :var "g"] [4 :var "locals"] [5 :var "ns"]] [6 :any "no-axiom ="] [7 :any "no-axiom ="]]]
-cost none :callee 2
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] :boolean]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,10 +1,10 @@
-+
-<
+clojure.core/merge
 form-count
 form-list?
 form-map?
 form-nth
 form-vector?
+list
 nil?
 reader-symbol-name
 reader-symbol?
@@ -14,6 +14,12 @@ vs.analyzer/accumulator-5
 vs.analyzer/agg-census-var-sym
 vs.analyzer/agg-vec-append
 vs.analyzer/make-vector
+vs.core/num-add
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/or-core

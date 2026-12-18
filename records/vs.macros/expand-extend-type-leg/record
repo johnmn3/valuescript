@@ -4,11 +4,24 @@ source src/vs/macros.vs
 span sha256:c44d2c343d6d4ddf993025d11a1b0f4401c7a9eacb8cfdcbcfe9f56de8c8f118 88
 module fn fn.wasm sha256:984888a70f59f4a74ae1997f230e904614a19ea7973769d7b503414c4d4b5d8f 445 kind=1
 module clo-998ea973555aa546 clo-998ea973555aa546.wasm sha256:31ebb19959fa2bfb650fe21b840335142458f3bbc685a818eab379b5a06cb373 329 kind=1 cid=clo-998ea973555aa546 capc=0 argc=1
+module meta meta.wasm sha256:f211e7b672b7848ab2c1e140a5e86a8434354e81680a474719cb2a986e8e5dfa 694 kind=0
 leaf fn 0 "clo-998ea973555aa546"
 leaf fn 1 "vs.macros/expand-extend-type-leg*"
+leaf meta 0 "vs.macros/expand-extend-type-leg"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01expand-extend-type-leg"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01tk"
+leaf meta 10 "\x01form"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/expand-extend-type-leg" ["tk" "form"] [1 :call "vs.macros/expand-extend-type-leg*" [2 :var "tk"] [3 :var "form"] [4 :fn []]]]
-cost none :callee 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

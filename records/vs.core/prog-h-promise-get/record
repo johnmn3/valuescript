@@ -1,21 +1,34 @@
 vs-record 1
 name vs.core/prog-h-promise-get
 source src/vs/core.vs
-span sha256:77db7e25fc855d784637c14510daf2332fada69186d15893a11d0219ca19cdf9 324
-module fn fn.wasm sha256:5f2283a232de9ba236819dabd804d3988abb1ef18f7e39f3961d3b58d5e6cd57 1132 kind=1
+span sha256:f71250bfbc3407e15b475de98240736148fa730b47f57198ff7cec600f3e1e71 356
+module fn fn.wasm sha256:ca0bdf2ac0162f7f75b1534395128683a5e78eb1f8d6abdc63e1927ac8088070 1547 kind=1
+module meta meta.wasm sha256:3a3068c97af3a2dd0cb18d1f83ac2e1f05236ff282d3620697cfd5685d28a2de 692 kind=0
 leaf fn 0 "vs.core/rt-nano-time"
 leaf fn 1 "vs.core/rt-num"
 leaf fn 2 "vs.core/prog-h-promise-ready?"
 leaf fn 3 "vs.core/prog-h-promise-val"
-leaf fn 4 "greater-than"
-leaf fn 5 "Thread/sleep"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-double"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "vs.core/num-double"
+leaf fn 6 "vs.core/num-gt"
+leaf fn 7 "Thread/sleep"
+leaf fn 8 "vs.core/num-lt"
+leaf meta 0 "vs.core/prog-h-promise-get"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-promise-get"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "\x01ms"
+leaf meta 11 "\x01tv"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [[:Arith :mul t1 :double t3]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-seqat"]]]]]
-typed 0 any,long,any>any fn$t0
-typed 1 any,double,any>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-promise-get" ["p" "ms" "tv"] [1 :let "t0" [2 :any "no-axiom vs.core/rt-num"] [3 :loop [["i" [4 :const 0]]] [5 :if [6 :any "no-axiom vs.core/prog-h-promise-ready?"] [7 :any "no-axiom vs.core/prog-h-promise-val"] [8 :if [9 :if [10 :any "no-axiom <"] [11 :const :false] [12 :any "no-axiom >"]] [13 :var "tv"] [14 :let "_" [15 :if [16 :any "no-axiom <"] [17 :const nil] [18 :call "Thread/sleep" [19 :const 1]]] [20 :recur [21 :any "no-axiom +"]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

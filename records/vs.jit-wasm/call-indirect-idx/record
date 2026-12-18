@@ -2,18 +2,32 @@ vs-record 1
 name vs.jit-wasm/call-indirect-idx
 source src/vs/jit_wasm.vs
 span sha256:f77425a87970ed02ae66adbc324e606b22ed65eeaf9493255b8d3d39253c13cd 374
-module fn fn.wasm sha256:2133a65c2eefceebbc1d447e09ede8399e2b8e66c429c0c1b94631f7255a0e7d 860 kind=1
+module fn fn.wasm sha256:2a4cb9e03808c841944573f062beab283df8b75e5eb0fec43072c23fde7bc2aa 958 kind=1
+module meta meta.wasm sha256:efa95743a98305c430095becb02d34db6485e3a311168bac5935c92def5baac2 688 kind=0
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "slot"
 leaf fn 4 "_slotFnEnv"
 leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-map-get-or"
-leaf fn 6 "_funcrefParamSlots"
-leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-set-has"
-type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-map-get-or"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/call-indirect-idx" ["mb" "node"] [1 :let "f" [2 :call "vs.jit-wasm/ir-get" [3 :var "node"] [4 :const :other]] [5 :if [6 :any "no-axiom ="] [7 :let "slot" [8 :call "vs.jit-wasm/ir-get" [9 :var "f"] [10 :const :other]] [11 :let "v" [12 :call "vs.jit.wasm-builder/wasm-buffer-map-get-or" [13 :any "op interop-prop"] [14 :var "slot"] [15 :const -1]] [16 :if [17 :any "no-axiom >="] [18 :var "v"] [19 :if [20 :call "vs.jit.wasm-builder/wasm-buffer-set-has" [21 :any "op interop-prop"] [22 :var "slot"]] [23 :const -2] [24 :const -1]]]]] [25 :const -1]]]]
-cost none :callee 2
+leaf fn 6 "vs.core/num-ge"
+leaf fn 7 "_funcrefParamSlots"
+leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-set-has"
+leaf meta 0 "vs.jit-wasm/call-indirect-idx"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01call-indirect-idx"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01node"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

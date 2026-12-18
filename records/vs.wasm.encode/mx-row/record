@@ -2,32 +2,56 @@ vs-record 1
 name vs.wasm.encode/mx-row
 source src/vs/wasm/encode.vs
 span sha256:ab030b19a50da66da67333fe741917dbe784655392c96fe707e869bf4a6a0ee9 377
-module fn fn.wasm sha256:bc2a8cf22953c6a099ef90b9b3dc565786057d2316dd194be551086f4ab0d197 1469 kind=1
-leaf fn 0 "vs.compiler-utils/dsl-list0"
-leaf fn 1 "vs.compiler-utils/dsl-list3"
-leaf fn 2 "vs.compiler-utils/form-nth-or"
-leaf fn 3 "vs.compiler-utils/form-nth"
-leaf fn 4 "vs.compiler-utils/form-count"
-leaf fn 5 "values-equal"
-leaf fn 6 " "
-leaf fn 7 "str"
-leaf fn 8 "vs.wasm.backend/gap-mode"
-leaf fn 9 "lookup-value"
-leaf fn 10 "deref"
-leaf fn 11 "vs.wasm.backend/gap-why?"
-leaf fn 12 "UNI-GAP vs.wasm.encode:"
-leaf fn 13 "println"
-leaf fn 14 "vs.jit-wasm/emit-gap"
-leaf fn 15 "\x02:encode"
-leaf fn 16 "vs.wasm.encode: "
-leaf fn 17 "vs.core/rt-kvmap-own"
-leaf fn 18 "throw-error"
-leaf fn 19 "vs.compiler-utils/dsl-list2"
+module fn fn.wasm sha256:be060d835de7f34408a1131f5664b343ca93f9616170d6fbb85de211afe034ad 3306 kind=1
+module meta meta.wasm sha256:c383f236e00ae5f8cca5149ba943c7ba5926018cf478daf99daa10cf8a1900a7 892 kind=0
+leaf fn 0 "vs.core/rt-flist0"
+leaf fn 1 "vs.core/rt-flist3"
+leaf fn 2 "vs.form-runtime/formCount"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.form-runtime/formNth"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-ge"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 " "
+leaf fn 9 "str"
+leaf fn 10 "vs.wasm.backend/gap-mode"
+leaf fn 11 "lookup-value"
+leaf fn 12 "deref"
+leaf fn 13 "vs.wasm.backend/gap-why?"
+leaf fn 14 "UNI-GAP vs.wasm.encode:"
+leaf fn 15 "println"
+leaf fn 16 "vs.jit-wasm/emit-gap"
+leaf fn 17 "\x02:encode"
+leaf fn 18 "vs.wasm.encode: "
+leaf fn 19 "vs.core/rt-kvmap-own"
+leaf fn 20 "throw-error"
+leaf fn 21 "vs.core/rt-flist2"
+leaf meta 0 "vs.wasm.encode/mx-row"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mx-row"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the row named sym of the context's part k (0 globals, 1 types) with its index, refused when none"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01st"
+leaf meta 12 "\x01k"
+leaf meta 13 "\x01sym"
+leaf meta 14 "\x01what"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "\x02:private"
+leaf meta 17 "zipmap"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/form-count
+inline vs.compiler-utils/form-nth
 inline vs.wasm.encode/refuse!
 inline vs.wasm.encode/st-mx
 type 1 [:all [t0 t1] [] [:fn [[t0 t1 :string :string] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/mx-row" ["st" "k" "sym" "what"] [1 :let "rs" [2 :call "vs.compiler-utils/form-nth" [3 :call "vs.wasm.encode/st-mx" [4 :var "st"]] [5 :var "k"]] [6 :let "i" [7 :loop [["i'1" [8 :const 0]]] [9 :if [10 :any "no-axiom >="] [11 :const -1] [12 :if [13 :any "no-axiom ="] [14 :var "i'1"] [15 :recur [16 :any "no-axiom inc"]]]]] [17 :if [18 :any "no-axiom <"] [19 :call "vs.wasm.encode/refuse!" [20 :any "no-axiom str"]] [21 :call "vs.compiler-utils/dsl-list2" [22 :var "i"] [23 :call "vs.compiler-utils/form-nth" [24 :var "rs"] [25 :var "i"]]]]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

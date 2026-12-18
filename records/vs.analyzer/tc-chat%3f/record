@@ -2,15 +2,28 @@ vs-record 1
 name vs.analyzer/tc-chat?
 source src/vs/analyzer.vs
 span sha256:d6a97ab3fc1f466799a6816d723b14f78e7dd3fa34435607e3618780dd11ab91 160
-module fn fn.wasm sha256:f194b5d13e09b347168751a9745d44ee29d3d65d58e25e997f14fc05604e34e4 1557 kind=1
+module fn fn.wasm sha256:d2332adc831dabcc4b6c08afbbb2487a01fb9679490ad37b2c4d96d30fe13065 1579 kind=1
+module meta meta.wasm sha256:31165db6fb44add104bf526224d5d1ee550ee3852d10f29b99b59efe5b803d46 666 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
 leaf fn 3 ".charAt"
+leaf meta 0 "vs.analyzer/tc-chat?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01tc-chat?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01s"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/zh-is?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/tc-chat?" ["x" "s"] [1 :if [2 :any "no-axiom form-list?"] [3 :if [4 :any "no-axiom ="] [5 :if [6 :call "vs.analyzer/zh-is?" [7 :any "no-axiom form-nth"] [8 :const :other]] [9 :call "vs.analyzer/zh-is?" [10 :any "no-axiom form-nth"] [11 :var "s"]] [12 :const :false]] [13 :const :false]] [14 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

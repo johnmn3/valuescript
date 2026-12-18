@@ -1,13 +1,25 @@
 vs-record 1
 name vs.analyzer/ty-node
 source src/vs/analyzer.vs
-span sha256:60832f4a94f613baeabb3f049475191916e62873ce25769a6a0b4b1b9beb232a 61
+span sha256:15646442333e7be0f2776013f1ade4f8778958bc81922a46dc41a5df6b65bfd0 73
 module fn fn.wasm sha256:d5bce22ad7220131e01da5ddd9a8b3cd6d8c13889697dbf48b55b800a9631617 479 kind=1
+module meta meta.wasm sha256:bcd05e1a0a32129970a0becfb17388b8901639bc3da42c22acc4d20e0c36159e 652 kind=0
 leaf fn 0 "vs.analyzer/js-number?"
 leaf fn 1 "vs.analyzer/__vs-anodeViewOf"
+leaf meta 0 "vs.analyzer/ty-node"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-node"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/__vs-anodeViewOf"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-node" ["x"] [1 :if [2 :call "vs.analyzer/js-number?" [3 :var "x"]] [4 :call "vs.analyzer/__vs-anodeViewOf" [5 :var "x"]] [6 :var "x"]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

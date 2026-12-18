@@ -1,13 +1,24 @@
 vs-record 1
 name vs.analyzer/gd-site?
 source src/vs/analyzer.vs
-span sha256:6ed07f3d3e756dd17e5eaf4df6133e4ba04cda0f3f5b9b7d66baf7f29eb24b16 90
-module fn fn.wasm sha256:5bb595a857308b849b5a6d248c7f3c4ca60e4628d9aaf8fe68c8777f2baa1f12 581 kind=1
+span sha256:1c96096eda31ff40e81d32cea475abc264d22484ae9c686e71a369d0c8243eb0 40
+module fn fn.wasm sha256:c039e6248ada07c1cc1afc2ac6da32c883f0464a6760a8f77ce9c35330e15340 357 kind=1
+module meta meta.wasm sha256:f644c2003f110d55695e7826e7dd96c371c21d55bd1a94beaaf5f807baa10ddf 655 kind=0
 leaf fn 0 "vs.analyzer/java-lowering?"
-leaf fn 1 "vs.analyzer-scope/nsc-lang?"
+leaf meta 0 "vs.analyzer/gd-site?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01gd-site?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ns"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/gd-site?" ["ns"] [1 :if [2 :call "vs.analyzer/java-lowering?" [3 :var "ns"]] [4 :any "no-axiom not"] [5 :const :false]]]
-cost none :callee 2
-layout value
+layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

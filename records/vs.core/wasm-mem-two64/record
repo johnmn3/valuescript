@@ -1,13 +1,25 @@
 vs-record 1
 name vs.core/wasm-mem-two64
 source src/vs/core.vs
-span sha256:e84116c03d42c036f2603c3ac6a14a936e311e02f94d41e67245133b623a0bfa 57
-module fn fn.wasm sha256:b6f0595bef53b14e94dedcaa08c101f8d4aebefb08e726a25216d301d6050223 481 kind=1
-leaf fn 0 "vs.core/num-mulp"
+span sha256:f61ab410efbc845a0f34ce7d809011b3a3248d5d8fb5b16edb638c9501a706fe 65
+module fn fn.wasm sha256:73154c16c6e432d3da5102658a444554c32f6b88e650906f61c0e5bdfaf5a5d4 416 kind=1
+module meta meta.wasm sha256:c03d89ee8383dc16bb318f986ee124dbceb78e5733790cc75dce53defa5c9e0c 642 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-mulp"
+leaf meta 0 "vs.core/wasm-mem-two64"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wasm-mem-two64"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :long]]
 typed 0 >long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/wasm-mem-two64" [] [1 :any "no-axiom vs.core/num-mulp"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

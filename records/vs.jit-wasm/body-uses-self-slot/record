@@ -2,17 +2,30 @@ vs-record 1
 name vs.jit-wasm/body-uses-self-slot
 source src/vs/jit_wasm.vs
 span sha256:834cde91034028ea89252941e525a8c41d77189203f6f9c3b8e85b7bea9c094a 130
-module fn fn.wasm sha256:54e4a1a497cdbfa626eb6df9277cb801e9fabcf99d1074a9fe0e5722f8f34269 951 kind=1
+module fn fn.wasm sha256:02ce63347b038c8e1797adb2c873c60866794ba3545523f1a039b1c0f7e2f16b 1043 kind=1
+module meta meta.wasm sha256:88ba399fa90882f78391acb96625c8679c14a43b269612d0273f7f0f5b04186b 679 kind=0
 leaf fn 0 "meta"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "selfSlot"
 leaf fn 3 "get"
-leaf fn 4 "body"
-leaf fn 5 "vs.jit-wasm/w7i-refs-slot?"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "body"
+leaf fn 6 "vs.jit-wasm/w7i-refs-slot?"
+leaf meta 0 "vs.jit-wasm/body-uses-self-slot"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01body-uses-self-slot"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w7i-self-slot
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/body-uses-self-slot" ["node"] [1 :let "s" [2 :call "vs.jit-wasm/w7i-self-slot" [3 :var "node"]] [4 :if [5 :any "no-axiom nil?"] [6 :const :false] [7 :call "vs.jit-wasm/w7i-refs-slot?" [8 :call "vs.jit-wasm/ir-get" [9 :var "node"] [10 :const :other]] [11 :var "s"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

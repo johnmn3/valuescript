@@ -2,23 +2,36 @@ vs-record 1
 name vs.core/prog--char-name-string--1
 source src/vs/core.vs
 span sha256:56cc886bf0d6a04782a46fd0e3b3a2701fa8ed1110d277c701c713a0a6a0eefe 205
-module fn fn.wasm sha256:93c2ea380521fbab707236d1c5c09e11db49268e33620621b8af658cf153af7d 1043 kind=1
+module fn fn.wasm sha256:e0f803ef395353f055a3b4496d045799ca9050e6c1ba57051be8858b9d6e0f4f 3291 kind=1
+module meta meta.wasm sha256:5ef787803735bea7aef68894220a15b3e1cff20d0ec7b3ff5d86634573056441 680 kind=0
 leaf fn 0 "\x04\x0a"
-leaf fn 1 "values-equal"
-leaf fn 2 "newline"
-leaf fn 3 "\x04\x09"
-leaf fn 4 "tab"
-leaf fn 5 "\x04 "
-leaf fn 6 "space"
-leaf fn 7 "\x04\x08"
-leaf fn 8 "backspace"
-leaf fn 9 "\x04\x0c"
-leaf fn 10 "formfeed"
-leaf fn 11 "\x04\x0d"
-leaf fn 12 "return"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "newline"
+leaf fn 4 "\x04\x09"
+leaf fn 5 "tab"
+leaf fn 6 "\x04 "
+leaf fn 7 "space"
+leaf fn 8 "\x04\x08"
+leaf fn 9 "backspace"
+leaf fn 10 "\x04\x0c"
+leaf fn 11 "formfeed"
+leaf fn 12 "\x04\x0d"
+leaf fn 13 "return"
+leaf meta 0 "vs.core/prog--char-name-string--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--char-name-string--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:or :nil :string]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--char-name-string--1" ["c"] [1 :if [2 :any "no-axiom ="] [3 :const :other] [4 :if [5 :any "no-axiom ="] [6 :const :other] [7 :if [8 :any "no-axiom ="] [9 :const :other] [10 :if [11 :any "no-axiom ="] [12 :const :other] [13 :if [14 :any "no-axiom ="] [15 :const :other] [16 :if [17 :any "no-axiom ="] [18 :const :other] [19 :const nil]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

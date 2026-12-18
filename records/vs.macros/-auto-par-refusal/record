@@ -2,22 +2,38 @@ vs-record 1
 name vs.macros/-auto-par-refusal
 source src/vs/macros.vs
 span sha256:000e125b5fe7d6ed1ec99d073ba9cd35f5f2983ffaf9af1bbfb6b740b7420b52 377
-module fn fn.wasm sha256:114747e081700e1287961baa03b69a2d29a2b4ffbc0c39635f450402c4de9ec5 1950 kind=1
+module fn fn.wasm sha256:0949d498c87a096e8356872b6f9bb50e44eb40b1d9bec85e943471f6feb4cc6f 4664 kind=1
+module meta meta.wasm sha256:4d39a4499ebbd03b7c30a07698c7bd3564178d65b1f9f3a4507fd577e6e954b9 731 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"
 leaf fn 2 "vs.form-runtime/isVector"
 leaf fn 3 "vs.form-runtime/isList"
-leaf fn 4 "vs.macros/-fnth"
-leaf fn 5 "vs.kernel-collections/reader_accum_push"
-leaf fn 6 "vs.form-runtime/makeVector"
-leaf fn 7 "vs.macros/is-transducible?"
-leaf fn 8 "vs.macros/-form-conj"
-leaf fn 9 "vs.macros/-group-refusal"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.macros/-fnth"
+leaf fn 7 "vs.kernel-collections/reader_accum_push"
+leaf fn 8 "vs.form-runtime/makeVector"
+leaf fn 9 "vs.macros/is-transducible?"
+leaf fn 10 "vs.macros/-form-conj"
+leaf fn 11 "vs.macros/-group-refusal"
+leaf meta 0 "vs.macros/-auto-par-refusal"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-auto-par-refusal"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01forms"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-vec0
 inline vs.macros/arr-push
 type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-auto-par-refusal" ["forms"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "forms"]] [4 :loop [["i" [5 :const 0]] ["grp" [6 :call "vs.macros/-vec0"]]] [7 :if [8 :any "no-axiom <"] [9 :let "form" [10 :call "vs.macros/-fnth" [11 :var "forms"] [12 :var "i"]] [13 :if [14 :call "vs.macros/is-transducible?" [15 :var "form"]] [16 :recur [17 :any "no-axiom +"] [18 :call "vs.macros/arr-push" [19 :var "grp"] [20 :var "form"]]] [21 :let "r" [22 :call "vs.macros/-group-refusal" [23 :var "grp"]] [24 :if [25 :any "no-axiom nil?"] [26 :recur [27 :any "no-axiom +"] [28 :call "vs.macros/-vec0"]] [29 :var "r"]]]]] [30 :call "vs.macros/-group-refusal" [31 :var "grp"]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

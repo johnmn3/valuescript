@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/agg-census-pack
 source src/vs/analyzer.vs
-span sha256:b4b8006293db66671940e8f4b2b46a2e01460e3fdd495118e29997f50f564cec 496
-module fn fn.wasm sha256:1b8a550d0fa4f38f01d5f9b4c76c6a51b8310e9bdccb9d268b76ee805d7d93d4 1225 kind=1
+span sha256:cf13afcd801acf430dbba7abe4e8ec1f6ea5927908caebecdcdb8bcec0722060 580
+module fn fn.wasm sha256:b45ef6a696fe64234a1a3b599359737fb5836666aa8ca61fd430dd726c1052c9 1189 kind=1
+module meta meta.wasm sha256:8e4b62bec2f71770e131b0b4275bb7404b4f978a982d538ab0cfd0d748ae3249 652 kind=0
 leaf fn 0 "vs.analyzer/agg-census"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -12,10 +13,21 @@ leaf fn 5 "vs.analyzer/agg-def-epochs"
 leaf fn 6 "vs.analyzer/agg-mark-epochs"
 leaf fn 7 "vs.analyzer/agg-mark-epoch"
 leaf fn 8 "vs.analyzer/agg-root-count"
-leaf fn 9 "vs.analyzer/accumulator-5"
+leaf fn 9 "vs.core/num-sub"
+leaf fn 10 "vs.analyzer/accumulator-5"
+leaf meta 0 "vs.analyzer/agg-census-pack"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01agg-census-pack"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.analyzer/make-vector"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/agg-census-pack" [] [1 :call "vs.analyzer/make-vector" [2 :call "vs.analyzer/accumulator-5" [3 :if [4 :any "no-axiom nil?"] [5 :call "vs.analyzer/make-vector" [6 :call "vs.analyzer/reader-accum-new"]] [7 :any "dom deref"]] [8 :if [9 :any "no-axiom nil?"] [10 :call "vs.analyzer/make-vector" [11 :call "vs.analyzer/reader-accum-new"]] [12 :any "dom deref"]] [13 :if [14 :any "no-axiom nil?"] [15 :call "vs.analyzer/make-vector" [16 :call "vs.analyzer/reader-accum-new"]] [17 :any "dom deref"]] [18 :any "dom deref"] [19 :any "no-axiom -"]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

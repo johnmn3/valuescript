@@ -2,10 +2,11 @@ vs-record 1
 name vs.jit.wasm-numtype/emit-if-typed
 source src/vs/jit/wasm_numtype.vs
 span sha256:439cece982286bb67b2b4eac875212ad4272f6334a5394a3a3dba4af9ffbd3f6 777
-module fn fn.wasm sha256:c15fcce47a3169a8867e1f39c10b7afc5bcd628cc420130fa0f5f9fb9686759b 2349 kind=1
+module fn fn.wasm sha256:1aca7e73f6debac6d5268a8d402ba27bef86cf2f2b50c0f277101c1ac73fce05 4069 kind=1
+module meta meta.wasm sha256:85c0f63967ce49734de33337862159cc1e4ed0699bdc8dc2c80510e63d1f9c13 710 kind=0
 leaf fn 0 "vs.jit.wasm-numtype/infer-if"
 leaf fn 1 "\x02:mixed"
-leaf fn 2 "values-equal"
+leaf fn 2 "identical?"
 leaf fn 3 "\x02:float64"
 leaf fn 4 "nth"
 leaf fn 5 "\x02:literal"
@@ -16,14 +17,32 @@ leaf fn 9 "\x02:if"
 leaf fn 10 "vs.jit.wasm-numtype/emit-if-typed"
 leaf fn 11 "\x02:unknown"
 leaf fn 12 "\x02:int32"
-leaf fn 13 "vs.jit.wasm-builder/f64-const"
-leaf fn 14 "vs.jit.wasm-builder/f64-ne"
-leaf fn 15 "vs.jit.wasm-builder/if-result-f64"
-leaf fn 16 "vs.jit.wasm-builder/if-result-i32"
-leaf fn 17 "vs.jit.wasm-numtype/emit-node"
-leaf fn 18 "vs.jit.wasm-builder/f64-convert-i32-s"
-leaf fn 19 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 20 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 13 "vs.core/rt-dbl-bits"
+leaf fn 14 "vs.jit.wasm-builder/f64-const"
+leaf fn 15 "vs.jit.wasm-builder/f64-ne"
+leaf fn 16 "vs.jit.wasm-builder/if-result-f64"
+leaf fn 17 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 18 "vs.jit.wasm-numtype/emit-node"
+leaf fn 19 "vs.core/num-equals"
+leaf fn 20 "vs.jit.wasm-builder/f64-convert-i32-s"
+leaf fn 21 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 22 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf meta 0 "vs.jit.wasm-numtype/emit-if-typed"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-numtype"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01emit-if-typed"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01node"
+leaf meta 11 "\x01env"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit.wasm-numtype/emit-as
 inline vs.jit.wasm-numtype/emit-node
 inline vs.jit.wasm-numtype/if-else
@@ -31,8 +50,5 @@ inline vs.jit.wasm-numtype/if-test
 inline vs.jit.wasm-numtype/if-then
 inline vs.jit.wasm-numtype/machine-type
 type 1 [:all [t0] [] [:fn [[t0 :none [:any [:no-summary "vs.jit-wasm/-vconj"]]] :keyword]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-numtype/emit-if-typed" ["mb" "node" "env"] [1 :let "rt" [2 :call "vs.jit.wasm-numtype/machine-type" [3 :call "vs.jit.wasm-numtype/infer-if" [4 :var "node"] [5 :var "env"]]] [6 :let "test" [7 :call "vs.jit.wasm-numtype/if-test" [8 :var "node"]] [9 :let "tmt" [10 :call "vs.jit.wasm-numtype/emit-node" [11 :var "mb"] [12 :var "test"] [13 :var "env"]] [14 :let "_" [15 :if [16 :any "no-axiom ="] [17 :const :kw] [18 :if [19 :any "no-axiom ="] [20 :let "_'1" [21 :call "vs.jit.wasm-builder/f64-const" [22 :var "mb"] [23 :const :other]] [24 :call "vs.jit.wasm-builder/f64-ne" [25 :var "mb"]]] [26 :const :kw]]] [27 :let "_'2" [28 :if [29 :any "no-axiom ="] [30 :call "vs.jit.wasm-builder/if-result-f64" [31 :var "mb"]] [32 :call "vs.jit.wasm-builder/if-result-i32" [33 :var "mb"]]] [34 :let "_'3" [35 :call "vs.jit.wasm-numtype/emit-as" [36 :var "mb"] [37 :call "vs.jit.wasm-numtype/if-then" [38 :var "node"]] [39 :var "rt"] [40 :var "env"]] [41 :let "_'4" [42 :call "vs.jit.wasm-builder/wasm-buffer-else" [43 :var "mb"]] [44 :let "_'5" [45 :call "vs.jit.wasm-numtype/emit-as" [46 :var "mb"] [47 :call "vs.jit.wasm-numtype/if-else" [48 :var "node"]] [49 :var "rt"] [50 :var "env"]] [51 :let "_'6" [52 :call "vs.jit.wasm-builder/wasm-buffer-end" [53 :var "mb"]] [54 :var "rt"]]]]]]]]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,36 +1,53 @@
 vs-record 1
 name vs.core/prog--with-redefs-fn--2
 source src/vs/core.vs
-span sha256:b902d85021ca436d47015d10ccbfbbe0996f45fb83acb027c85c2d44b170a18a 371
-module fn fn.wasm sha256:ee8043ace950df6bae2470123d4711873eaae198f52b7595a2a3ed0358053947 1425 kind=1
+span sha256:a671e62029e203e2327b1369a4f24cbf89b3aaea483f3150ed84ee6d212e5e1a 443
+module fn fn.wasm sha256:41e1df5682db58b127b957069a3506af5dd558c785dd84019fb67e4e8537caca 2624 kind=1
 module clo-ee2983d5dcad2f34 clo-ee2983d5dcad2f34.wasm sha256:8f1a229bcd2537b880ab779375e78b2b9d9c5687b293b5a1cfb439331c6c1c80 347 kind=1 cid=clo-ee2983d5dcad2f34 capc=1 argc=0
-module clo-52924f9b060b7c44 clo-52924f9b060b7c44.wasm sha256:b5ca734e3a527970979a9c7000167027482bbbbaca0bce6c6a78e2ce2381f2c6 738 kind=1 cid=clo-52924f9b060b7c44 capc=3 argc=0
+module clo-52924f9b060b7c44 clo-52924f9b060b7c44.wasm sha256:dcafbac11ffd736164460fdcdfd98fbe580b8c52857d17de851f4130d4b795be 1677 kind=1 cid=clo-52924f9b060b7c44 capc=3 argc=0
+module meta meta.wasm sha256:a9364cb220c807b5e8cba24c849d4266279bdbd0b1552e87fdd14e5cce502850 688 kind=0
 leaf fn 0 "vs.core/rt-map-keys"
 leaf fn 1 "identity"
 leaf fn 2 "vs.core/rt-count"
 leaf fn 3 "vs.core/rt-vec0"
-leaf fn 4 "vs.core/rt-seqat"
-leaf fn 5 "vs.core/rt-var?"
-leaf fn 6 "vs.core/prog-h-cast-error"
-leaf fn 7 "vs.core/rt-var-root"
-leaf fn 8 "vs.core/rt-vconj"
-leaf fn 9 "vs.core/rt-map-vals"
-leaf fn 10 "vs.core/rt-var-root!"
-leaf fn 11 "vs.core/rt-drop-own"
-leaf fn 12 "clo-ee2983d5dcad2f34"
-leaf fn 13 "vs.core/rt-nil"
-leaf fn 14 "clo-52924f9b060b7c44"
-leaf fn 15 "vs.core/prog--try-runtime"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/rt-seqat"
+leaf fn 6 "vs.core/rt-var?"
+leaf fn 7 "vs.core/prog-h-cast-error"
+leaf fn 8 "vs.core/rt-var-root"
+leaf fn 9 "vs.core/rt-vconj"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "vs.core/rt-map-vals"
+leaf fn 12 "vs.core/rt-var-root!"
+leaf fn 13 "vs.core/rt-drop-own"
+leaf fn 14 "clo-ee2983d5dcad2f34"
+leaf fn 15 "vs.core/rt-nil"
+leaf fn 16 "clo-52924f9b060b7c44"
+leaf fn 17 "vs.core/prog--try-runtime"
 leaf clo-ee2983d5dcad2f34 0 "vs.core/rt-call0"
-leaf clo-52924f9b060b7c44 0 "vs.core/rt-seqat"
-leaf clo-52924f9b060b7c44 1 "vs.core/rt-var?"
-leaf clo-52924f9b060b7c44 2 "vs.core/prog-h-cast-error"
-leaf clo-52924f9b060b7c44 3 "vs.core/rt-var-root!"
+leaf clo-52924f9b060b7c44 0 "vs.core/rt-lng-bits"
+leaf clo-52924f9b060b7c44 1 "vs.core/rt-seqat"
+leaf clo-52924f9b060b7c44 2 "vs.core/rt-var?"
+leaf clo-52924f9b060b7c44 3 "vs.core/prog-h-cast-error"
+leaf clo-52924f9b060b7c44 4 "vs.core/rt-var-root!"
+leaf clo-52924f9b060b7c44 5 "vs.core/num-lt"
+leaf meta 0 "vs.core/prog--with-redefs-fn--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--with-redefs-fn--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "\x01f"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-redef-set
 inline vs.core/prog-h-var-check
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-rethrow"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--with-redefs-fn--2" ["m" "f"] [1 :let "ks" [2 :any "no-axiom vs.core/rt-map-keys"] [3 :let "n" [4 :any "no-axiom vs.core/rt-count"] [5 :let "olds" [6 :loop [["i" [7 :const 0]] ["o" [8 :any "no-axiom vs.core/rt-vec0"]]] [9 :if [10 :any "no-axiom <"] [11 :recur [12 :any "no-axiom +"] [13 :any "no-axiom vs.core/rt-vconj"]] [14 :var "o"]]] [15 :let "_" [16 :any "no-axiom vs.core/rt-drop-own"] [17 :any "no-axiom vs.core/prog--try-runtime"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

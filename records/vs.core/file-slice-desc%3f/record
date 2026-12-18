@@ -1,23 +1,36 @@
 vs-record 1
 name vs.core/file-slice-desc?
 source src/vs/core.vs
-span sha256:56b56c773d158b20ca24b7e0df18f1898af07aaa37d357b225b33add09599c2e 136
-module fn fn.wasm sha256:b7c158c8750d89cd663c833aa5795d135bac6eb4ee52be61467a191cb18caa95 1461 kind=1
+span sha256:4bbf12b2bf261bb6604e783cd6fa255ce1e91749cb6715edea0e5ec819d138be 152
+module fn fn.wasm sha256:a627381f6e49a40927209a5241000923d6362587eada37c9e8bcc05bce902ebc 1749 kind=1
+module meta meta.wasm sha256:a899037b58615fedcda136862f3e0106cb3aa7fe656875682a13f84d44939e53 662 kind=0
 leaf fn 0 "vs.core/rt-vec?"
 leaf fn 1 "vs.core/rt-vcount"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.core/prog--nth--2"
-leaf fn 4 "vs.core/num-long"
-leaf fn 5 "vs.core/prog-h-tuple?"
-leaf fn 6 " vs-file-range?"
-leaf fn 7 "vs.core/rt-var-find"
-leaf fn 8 "vs.core/rt-nil?"
-leaf fn 9 "vs.core/rt-call1"
-leaf fn 10 "vs.core/rt-truthy?"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.core/prog--nth--2"
+leaf fn 5 "vs.core/num-long"
+leaf fn 6 "vs.core/prog-h-tuple?"
+leaf fn 7 " vs-file-range?"
+leaf fn 8 "vs.core/rt-var-find"
+leaf fn 9 "vs.core/rt-nil?"
+leaf fn 10 "vs.core/rt-call1"
+leaf fn 11 "vs.core/rt-truthy?"
+leaf meta 0 "vs.core/file-slice-desc?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01file-slice-desc?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/file-range?
 type 1 [:fn [[[:any :recursive-type]] [:any [:no-summary "vs.core/rt-truthy?"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/file-slice-desc?" ["x"] [1 :if [2 :any "no-axiom vs.core/rt-vec?"] [3 :if [4 :any "no-axiom ="] [5 :any "no-axiom vs.core/file-range?"] [6 :const :false]] [7 :const :false]]]
-cost none :any 2
 layout value collection
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

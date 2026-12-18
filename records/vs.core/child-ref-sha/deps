@@ -1,4 +1,10 @@
+clojure.core/merge
+list
 vs.core/prog-h-child-ref
+vs.core/prog-h-def-meta!
 vs.core/prog-h-kstat-bytes
 vs.core/rt-kstat-free
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

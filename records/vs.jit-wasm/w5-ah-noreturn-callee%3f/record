@@ -2,19 +2,31 @@ vs-record 1
 name vs.jit-wasm/w5-ah-noreturn-callee?
 source src/vs/jit_wasm.vs
 span sha256:da011a321a8614d902cdafe625614ab1a74edadd394eed05d2f20e3a3f750282 196
-module fn fn.wasm sha256:e7327d7e14c5b18edfc8d3a73c12344eec8d64c8397b22d60ec5f16f86175949 736 kind=1
+module fn fn.wasm sha256:9dba11f56b9586cae6411108097ff62db7d5b4368e1e09ff3e9aafc7c2844ca4 772 kind=1
+module meta meta.wasm sha256:11717377db11930ae8f84fa49c2050e1abef30f186d5622376221c3c33a224ea 685 kind=0
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/-wsrn"
 leaf fn 3 "vs.jit-wasm/w7i-tail-after-slash"
 leaf fn 4 "throw-error"
-leaf fn 5 "values-equal"
+leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "vs.core/prog-h-fold-deopt!"
 leaf fn 7 "vs.core/prog-h-text-miss!"
+leaf meta 0 "vs.jit-wasm/w5-ah-noreturn-callee?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-ah-noreturn-callee?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/uni-callee-name
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-ah-noreturn-callee?" ["node"] [1 :let "nm" [2 :call "vs.jit-wasm/uni-callee-name" [3 :var "node"]] [4 :let "or__0" [5 :any "no-axiom ="] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :let "or__1" [10 :any "no-axiom ="] [11 :if [12 :var "or__1"] [13 :var "or__1"] [14 :any "no-axiom ="]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

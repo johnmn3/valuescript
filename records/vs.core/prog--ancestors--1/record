@@ -3,6 +3,7 @@ name vs.core/prog--ancestors--1
 source src/vs/core.vs
 span sha256:7b41f5a5a3b69c779612301407c360058e56a3f6dead234375927f107d7299cc 77
 module fn fn.wasm sha256:8a3f8f3b206f81653f78201ba672c7d09b8e2016d9b098695692478eeaf7c439 995 kind=1
+module meta meta.wasm sha256:9e9ad881a4e9fdab1a04eb46b56442533eac9614854d82a6496d2ff649c3b6ae 668 kind=0
 leaf fn 0 " vs-hierarchy-atom"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -17,11 +18,22 @@ leaf fn 10 "vs.core/deref"
 leaf fn 11 "vs.core/rt-nil"
 leaf fn 12 "vs.core/-c2-get3"
 leaf fn 13 "vs.core/prog--seq"
+leaf meta 0 "vs.core/prog--ancestors--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--ancestors--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01tag"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--ancestors--2
 inline vs.core/prog-h-hier-global
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-struct-shape"]]] [:any :call-any]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--ancestors--1" ["tag"] [1 :any "no-axiom vs.core/prog--ancestors--2"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

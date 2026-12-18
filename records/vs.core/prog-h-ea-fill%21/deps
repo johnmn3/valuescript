@@ -1,9 +1,15 @@
-+
-<
+clojure.core/merge
+list
 vs.core/-c2-get3
+vs.core/num-add
+vs.core/num-lt
+vs.core/prog-h-def-meta!
 vs.core/rt-accpush
 vs.core/rt-aget1
 vs.core/rt-coll-map-has?
+vs.core/rt-kvmap-own
 vs.core/rt-nil
+vs.core/rt-ns-of
 vs.core/rt-str?
+vs.core/rt-var-of-fn
 vs.macros/defn-core

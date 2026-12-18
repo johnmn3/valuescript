@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/readFusionFlags
 source src/vs/macros.vs
 span sha256:debb577ded0206fd073a342a34ff062d27eb26e1f3247b39191d334eeb6b2833 864
-module fn fn.wasm sha256:1dbf16146c198ef40fc2603a7f4694c61d765ebf52dbc05abfd377fc2dcdc33d 4181 kind=1
+module fn fn.wasm sha256:77f1c4c51eaaf5a48c6975c7893a959b01d184bc368229d982f0c07cb48a2610 4349 kind=1
+module meta meta.wasm sha256:a1b2da1db8cb8ce25cedd0ed1f192bf30073dccb67055e7bc0fa75e7009ccd6b 667 kind=0
 leaf fn 0 "seq-rest"
 leaf fn 1 "vs.macros/-obj"
 leaf fn 2 "vs.macros/-defined?"
@@ -15,15 +16,27 @@ leaf fn 8 ""
 leaf fn 9 "vs.macros/flag-from-map"
 leaf fn 10 "vs.form-runtime/isList"
 leaf fn 11 "vs.form-runtime/formCount"
-leaf fn 12 "less-than"
+leaf fn 12 "vs.core/num-lt"
 leaf fn 13 "vs.macros/-fnth"
 leaf fn 14 "vs.reader-host/symMeta"
+leaf fn 15 "vs.core/rt-lng-bits"
+leaf meta 0 "vs.macros/readFusionFlags"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01readFusionFlags"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-js-get
 inline vs.macros/-js-obj?
 inline vs.macros/-truthy?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:interop "js/Object"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/readFusionFlags" ["form"] [1 :let "out" [2 :call "vs.macros/-obj"] [3 :if [4 :let "or__0" [5 :any "no-axiom nil?"] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :any "no-axiom not"]]] [10 :var "out"] [11 :let "_" [12 :if [13 :call "vs.macros/-truthy?" [14 :call "vs.macros/-js-get" [15 :var "form"] [16 :const :other]]] [17 :call "vs.macros/flag-from-map" [18 :call "vs.macros/-js-get" [19 :var "form"] [20 :const :other]] [21 :var "out"]] [22 :const nil]] [23 :if [24 :let "or__0'1" [25 :any "no-axiom not"] [26 :if [27 :var "or__0'1"] [28 :var "or__0'1"] [29 :any "no-axiom <"]]] [30 :var "out"] [31 :let "_'1" [32 :let "nm" [33 :call "vs.macros/-fnth" [34 :var "form"] [35 :const 1]] [36 :if [37 :any "no-axiom reader-symbol?"] [38 :let "m" [39 :call "vs.reader-host/symMeta" [40 :var "nm"]] [41 :if [42 :call "vs.macros/-truthy?" [43 :var "m"]] [44 :call "vs.macros/flag-from-map" [45 :var "m"] [46 :var "out"]] [47 :const nil]]] [48 :const nil]]] [49 :let "_'2" [50 :let "idx" [51 :if [52 :let "and__0" [53 :any "no-axiom <"] [54 :if [55 :var "and__0"] [56 :any "no-axiom analyzer-string?"] [57 :var "and__0"]]] [58 :const 3] [59 :const 2]] [60 :if [61 :let "and__0'1" [62 :any "no-axiom <"] [63 :if [64 :var "and__0'1"] [65 :any "no-axiom form-map?"] [66 :var "and__0'1"]]] [67 :call "vs.macros/flag-from-map" [68 :call "vs.macros/-fnth" [69 :var "form"] [70 :var "idx"]] [71 :var "out"]] [72 :const nil]]] [73 :var "out"]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

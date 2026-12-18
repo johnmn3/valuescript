@@ -2,20 +2,35 @@ vs-record 1
 name vs.jit-wasm/wclo-param-env
 source src/vs/jit_wasm.vs
 span sha256:612affc54834eb576a5ef1ff83f908d216904e6ef58f743abe0229ae77e36996 265
-module fn fn.wasm sha256:bb3dcc7571323b667a3ee97ae026af0f9bec4a505218291621e4f759a6b4aa38 961 kind=1
+module fn fn.wasm sha256:54fa4bf6fa2023e87ed1c557afdfd42c102062aa38105f3e61380c69bf24908c 1744 kind=1
+module meta meta.wasm sha256:65a6cf7f40d819f4eaa2a88e496b09b81a69389e76051d072eb87e6a3da8b071 683 kind=0
 leaf fn 0 "vs.jit-wasm/mb-fn-begin"
 leaf fn 1 "params"
 leaf fn 2 "vs.jit-wasm/ir-get"
 leaf fn 3 "vs.jit-wasm/ir-count"
 leaf fn 4 "vs.jit-wasm/w5-env-empty"
-leaf fn 5 "slot"
-leaf fn 6 "vs.jit-wasm/mb-set-remap"
-leaf fn 7 "vs.jit-wasm/w5-env-put"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "slot"
+leaf fn 7 "vs.jit-wasm/mb-set-remap"
+leaf fn 8 "vs.jit-wasm/w5-env-put"
+leaf fn 9 "vs.core/num-lt"
+leaf meta 0 "vs.jit-wasm/wclo-param-env"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wclo-param-env"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01fnode"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/param-count
 inline vs.jit-wasm/param-slot
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3]] [:fn [[t0 [:or :nil t1]] [:or :nil t2]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/wclo-param-env" ["mb" "fnode"] [1 :let "_" [2 :call "vs.jit-wasm/mb-fn-begin" [3 :var "mb"]] [4 :let "n" [5 :call "vs.jit-wasm/param-count" [6 :var "fnode"]] [7 :loop [["i" [8 :const 0]] ["e" [9 :call "vs.jit-wasm/w5-env-empty"]]] [10 :if [11 :any "no-axiom <"] [12 :let "s" [13 :call "vs.jit-wasm/param-slot" [14 :var "fnode"] [15 :var "i"]] [16 :let "_'1" [17 :call "vs.jit-wasm/mb-set-remap" [18 :var "mb"] [19 :var "s"] [20 :var "i"]] [21 :recur [22 :any "no-axiom inc"] [23 :call "vs.jit-wasm/w5-env-put" [24 :var "e"] [25 :var "s"] [26 :const 124]]]]] [27 :var "e"]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

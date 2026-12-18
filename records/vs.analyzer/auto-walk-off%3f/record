@@ -2,16 +2,30 @@ vs-record 1
 name vs.analyzer/auto-walk-off?
 source src/vs/analyzer.vs
 span sha256:f06818319a7c3d95ced6438cf08745c4acb0cd0861dc6d062d35b980952ef700 450
-module fn fn.wasm sha256:393ce37040fbbd15242e9a1694fe018da9c43fed4bf5379fd55d311c46b12753 1385 kind=1
+module fn fn.wasm sha256:912432a29eec361011a49521f0f566802215afd539160bc4048a67fef6ad0c0b 1735 kind=1
+module meta meta.wasm sha256:1d38e4ef0b44199c99c7dc48c78069f6c3ae0ff2f225be7a6bdb1a4b14af8b01 667 kind=0
 leaf fn 0 "vs.analyzer-scope/nsc-meta"
 leaf fn 1 "form-count"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/vs-kw-text"
-leaf fn 4 "vs/auto-walk"
-leaf fn 5 "values-equal"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/vs-kw-text"
+leaf fn 6 "vs/auto-walk"
+leaf fn 7 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/auto-walk-off?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01auto-walk-off?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ns"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/auto-walk-off?" ["ns"] [1 :let "m" [2 :call "vs.analyzer-scope/nsc-meta" [3 :var "ns"]] [4 :if [5 :if [6 :any "no-axiom nil?"] [7 :const :false] [8 :any "no-axiom form-map?"]] [9 :let "n" [10 :any "no-axiom form-count"] [11 :loop [["i" [12 :const 0]]] [13 :if [14 :any "no-axiom <"] [15 :let "k" [16 :any "no-axiom form-nth"] [17 :if [18 :if [19 :any "no-axiom reader-keyword?"] [20 :any "no-axiom ="] [21 :const :false]] [22 :if [23 :any "no-axiom ="] [24 :const :true] [25 :recur [26 :any "no-axiom +"]]] [27 :recur [28 :any "no-axiom +"]]]] [29 :const :false]]]] [30 :const :false]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

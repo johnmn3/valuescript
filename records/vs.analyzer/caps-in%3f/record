@@ -1,0 +1,29 @@
+vs-record 1
+name vs.analyzer/caps-in?
+source src/vs/analyzer.vs
+span sha256:7d9a1293c8b571b873b856e0b61ac246b9f64eb08ad8999363c3f37cf0b5ca04 103
+module fn fn.wasm sha256:43cde5cc0ad4e62e08282f453f2256b6d0a8454688b5dbd0371d9eb604f64ac6 1386 kind=1
+module meta meta.wasm sha256:4c821a45e3a772915dd617d5281c7ed57232afcf7c8215e0519b56d4598d0ba1 666 kind=0
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "nth"
+leaf fn 4 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/caps-in?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01caps-in?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01v"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2] [[:Counted t1] [:Seqable t1 t2]] [:fn [[t0 t1] :boolean]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

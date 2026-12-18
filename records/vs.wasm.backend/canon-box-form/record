@@ -2,19 +2,39 @@ vs-record 1
 name vs.wasm.backend/canon-box-form
 source src/vs/wasm/backend.vs
 span sha256:263bf2e3b4eac849fe2a049f9d9563736e1a9d970b8291adcc25138f1ac16948 286
-module fn fn.wasm sha256:8fb4ee4195c607a945436661c00aecfbc672f4af12a14bb26273cf8b2db4eba8 675 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.compiler-utils/form-nth"
-leaf fn 2 "vs.jit-wasm/boxnil-fi"
-leaf fn 3 "vs.jit-wasm/boxbool-fi"
-leaf fn 4 "vs.compiler-utils/dsl-list1"
-leaf fn 5 "vs.wasm.backend/callee"
-leaf fn 6 "vs.compiler-utils/dsl-list*"
+module fn fn.wasm sha256:8e6bfb85c5d451553c9d5477b0664edb2a088553df65a5bf5bf1aa655ba1a6f5 1130 kind=1
+module meta meta.wasm sha256:c8fc0ad4968ed126e5e09692c20b5fc6239cb6780bd7cf8ff3acfcc17d1bc822 948 kind=0
+leaf fn 0 "vs.compiler-utils/form-nth"
+leaf fn 1 "vs.jit-wasm/boxnil-fi"
+leaf fn 2 "vs.jit-wasm/boxbool-fi"
+leaf fn 3 "vs.core/rt-flist1"
+leaf fn 4 "vs.wasm.backend/callee"
+leaf fn 5 "vs.compiler-utils/dsl-list*"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-equals"
+leaf meta 0 "vs.wasm.backend/canon-box-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01canon-box-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-canon-box-kind over the raw form v of nil/bool kind k (jw/w5-nilbool-kind: 1 a boolean, 2 nil): the frame's r.bn\x0a   for nil, its r.bb for a boolean"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01v"
+leaf meta 13 "\x01k"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list1
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/canon-box-form" ["cx" "v" "k"] [1 :call "vs.wasm.backend/call-fi" [2 :var "cx"] [3 :if [4 :any "no-axiom ="] [5 :call "vs.jit-wasm/boxnil-fi" [6 :call "vs.wasm.backend/cx-mb" [7 :var "cx"]]] [8 :call "vs.jit-wasm/boxbool-fi" [9 :call "vs.wasm.backend/cx-mb" [10 :var "cx"]]]] [11 :call "vs.compiler-utils/dsl-list1" [12 :var "v"]]]]
-cost none :any 4
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

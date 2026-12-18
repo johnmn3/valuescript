@@ -2,32 +2,49 @@ vs-record 1
 name vs.wasm.backend/d-lng-of
 source src/vs/wasm/backend.vs
 span sha256:4160cd3a6f7e8e80738f867e566a25598208766db00c9e0f648e06b7083f6798 1196
-module fn fn.wasm sha256:534c862621e50c9083c47e1ec4a170f977a26d676be7eaca260edf58740a0d00 2146 kind=1
-leaf fn 0 "\x01wasm\x00if"
-leaf fn 1 "\x02:-"
-leaf fn 2 "\x02:i64"
+module fn fn.wasm sha256:ffb94979565085ffc4f2d1484c89d4cc72bfb7b4de24684ff9e5c358c432a37c 1414 kind=1
+module meta meta.wasm sha256:829a4d64f2fa8c6b456f36ab2192dd07077b0a4ce6af50a202845fcbe050c4d3 885 kind=0
+leaf fn 0 "\x01wasm\x00bit-xor"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/rt-flist3"
 leaf fn 3 "\x01wasm\x00<u"
-leaf fn 4 "greater-or-equal"
-leaf fn 5 "less-than"
-leaf fn 6 "values-equal"
-leaf fn 7 "\x01wasm\x00bit-xor"
-leaf fn 8 "vs.compiler-utils/dsl-list3"
-leaf fn 9 "\x01wasm\x00i64-extend-i32-u"
-leaf fn 10 "vs.compiler-utils/dsl-list2"
-leaf fn 11 "\x01wasm\x00="
-leaf fn 12 "\x01wasm\x00i32-load"
-leaf fn 13 "\x01wasm\x00i64-extend-i32-s"
-leaf fn 14 "\x02:offset"
-leaf fn 15 "vs.compiler-utils/dsl-list4"
-leaf fn 16 "\x01wasm\x00bit-and"
-leaf fn 17 "\x01wasm\x00i64-load"
-leaf fn 18 "\x01wasm\x00i64-trunc-sat-f64-s"
-leaf fn 19 "\x01wasm\x00f64-load"
-leaf fn 20 "vs.compiler-utils/dsl-list6"
+leaf fn 4 "\x01wasm\x00i64-extend-i32-u"
+leaf fn 5 "vs.core/rt-flist2"
+leaf fn 6 "\x01wasm\x00i32-load"
+leaf fn 7 "\x01wasm\x00="
+leaf fn 8 "\x02:offset"
+leaf fn 9 "vs.core/rt-flist4"
+leaf fn 10 "\x01wasm\x00i64-extend-i32-s"
+leaf fn 11 "\x01wasm\x00bit-and"
+leaf fn 12 "\x01wasm\x00i64-load"
+leaf fn 13 "\x01wasm\x00f64-load"
+leaf fn 14 "\x01wasm\x00i64-trunc-sat-f64-s"
+leaf fn 15 "\x01wasm\x00if"
+leaf fn 16 "\x02:-"
+leaf fn 17 "\x02:i64"
+leaf fn 18 "vs.core/rt-flist6"
+leaf meta 0 "vs.wasm.backend/d-lng-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-lng-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-lng-of: the long of the boxed number in local t ($lng_v) \xe2\x80\x94 a raw scalar, an INT32 box, a LONG box (its mark's two words),\x0a   else a FLOAT64's saturating truncation"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01t"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list4
+inline vs.compiler-utils/dsl-list6
 inline vs.wasm.backend/int-form
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-lng-of" ["t"] [1 :call "vs.compiler-utils/dsl-list6" [2 :any "op quote"] [3 :const :kw] [4 :const :kw] [5 :call "vs.compiler-utils/dsl-list3" [6 :any "op quote"] [7 :var "t"] [8 :call "vs.wasm.backend/int-form" [9 :const 65536]]] [10 :call "vs.compiler-utils/dsl-list2" [11 :any "op quote"] [12 :var "t"]] [13 :call "vs.compiler-utils/dsl-list6" [14 :any "op quote"] [15 :const :kw] [16 :const :kw] [17 :call "vs.compiler-utils/dsl-list3" [18 :any "op quote"] [19 :call "vs.compiler-utils/dsl-list2" [20 :any "op quote"] [21 :var "t"]] [22 :const -791621423]] [23 :call "vs.compiler-utils/dsl-list2" [24 :any "op quote"] [25 :call "vs.compiler-utils/dsl-list4" [26 :any "op quote"] [27 :var "t"] [28 :const :kw] [29 :const 16]]] [30 :call "vs.compiler-utils/dsl-list6" [31 :any "op quote"] [32 :const :kw] [33 :const :kw] [34 :call "vs.compiler-utils/dsl-list3" [35 :any "op quote"] [36 :call "vs.compiler-utils/dsl-list3" [37 :any "op quote"] [38 :call "vs.compiler-utils/dsl-list4" [39 :any "op quote"] [40 :var "t"] [41 :const :kw] [42 :const 8]] [43 :call "vs.wasm.backend/int-form" [44 :const 843141205]]] [45 :call "vs.compiler-utils/dsl-list3" [46 :any "op quote"] [47 :call "vs.compiler-utils/dsl-list4" [48 :any "op quote"] [49 :var "t"] [50 :const :kw] [51 :const 12]] [52 :call "vs.wasm.backend/int-form" [53 :const 543649388]]]] [54 :call "vs.compiler-utils/dsl-list4" [55 :any "op quote"] [56 :var "t"] [57 :const :kw] [58 :const 24]] [59 :call "vs.compiler-utils/dsl-list2" [60 :any "op quote"] [61 :call "vs.compiler-utils/dsl-list4" [62 :any "op quote"] [63 :var "t"] [64 :const :kw] [65 :const 16]]]]]]]
-cost none :any 2
-layout value
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist6"]]]]]
+layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

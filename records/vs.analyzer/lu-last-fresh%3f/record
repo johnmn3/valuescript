@@ -2,13 +2,31 @@ vs-record 1
 name vs.analyzer/lu-last-fresh?
 source src/vs/analyzer.vs
 span sha256:a65fbce2db4a11c4bef515f079c5568b0103f4b72c7b74e0c119c6106bc08742 145
-module fn fn.wasm sha256:13c47952d0d3cd81db74327a43fa05662e1ffda856864d91e9a9684df841a767 785 kind=1
+module fn fn.wasm sha256:18ace2d5fce4c38ace62a5e35aa873e2ba71ab3b691d87586ed3fa30f1674af3 1474 kind=1
+module meta meta.wasm sha256:9dfc14cef35aa406ee1bfc7af8ba07abe777f0278dde25d8068ef27000280a6e 725 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "vs.analyzer/lu-tail-fresh?"
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 :long t1 t2 [:or :nil t3]] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/lu-last-fresh?" ["f" "from" "self" "ns" "scope"] [1 :if [2 :any "no-axiom >"] [3 :call "vs.analyzer/lu-tail-fresh?" [4 :any "no-axiom form-nth"] [5 :var "self"] [6 :var "ns"] [7 :var "scope"]] [8 :const :true]]]
-cost none :any 2
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "vs.core/num-sub"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/lu-tail-fresh?"
+leaf meta 0 "vs.analyzer/lu-last-fresh?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lu-last-fresh?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01from"
+leaf meta 11 "\x01self"
+leaf meta 12 "\x01ns"
+leaf meta 13 "\x01scope"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 :long t1 t2 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] [:or :boolean :nil]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

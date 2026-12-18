@@ -2,32 +2,51 @@ vs-record 1
 name vs.jit-wasm/w5-loop-join
 source src/vs/jit_wasm.vs
 span sha256:d1bdfb025ddb2d88032fdd2b045aaecabccab20b945f86dba6a98498fde7b9f8 476
-module fn fn.wasm sha256:414cc025ecbd9699de6a61575729b762558d059c8261e31eca7ca16e270f82ee 4357 kind=1
+module fn fn.wasm sha256:087b5080b87f92a1513a303b3ee62f6b49fe26b18700a084adf138bb93cf40c9 17356 kind=1
+module meta meta.wasm sha256:e44635c90c806848545fc01e0da1f309c035503f4d4e2ed17f66281ebb5de6bc 711 kind=0
 leaf fn 0 "bindings"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
-leaf fn 3 "vs.jit-wasm/-ACC-CAP0"
-leaf fn 4 "lookup-value"
-leaf fn 5 "vs.jit-wasm/-ACC-VEC-TK"
-leaf fn 6 "vs.jit-wasm/frame-create"
-leaf fn 7 "vs.jit-wasm/-ACCB-TK"
-leaf fn 8 "slot"
-leaf fn 9 "values-equal"
-leaf fn 10 "greater-or-equal"
-leaf fn 11 "vs.jit-wasm/emit-gap"
-leaf fn 12 "nth"
-leaf fn 13 "vs.jit-wasm/w5-join-skip"
-leaf fn 14 "vs.jit-wasm/w5-demote-type"
-leaf fn 15 "vs.jit-wasm/-acc-append"
-leaf fn 16 "conj"
+leaf fn 3 "vs.core/num-bnot"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.jit-wasm/-ACC-CAP0"
+leaf fn 6 "lookup-value"
+leaf fn 7 "vs.jit-wasm/-ACC-VEC-TK"
+leaf fn 8 "vs.jit-wasm/frame-create"
+leaf fn 9 "vs.jit-wasm/-ACCB-TK"
+leaf fn 10 "slot"
+leaf fn 11 "vs.core/num-equals"
+leaf fn 12 "vs.core/num-ge"
+leaf fn 13 "vs.jit-wasm/emit-gap"
+leaf fn 14 "nth"
+leaf fn 15 "vs.jit-wasm/w5-join-skip"
+leaf fn 16 "vs.jit-wasm/w5-demote-type"
+leaf fn 17 "vs.jit-wasm/-acc-append"
+leaf fn 18 "vs.core/num-inc"
+leaf fn 19 "conj"
+leaf fn 20 "vs.core/num-lt"
+leaf meta 0 "vs.jit-wasm/w5-loop-join"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-loop-join"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01env"
+leaf meta 11 "\x01inits"
+leaf meta 12 "\x01feeds"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/-vempty
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/ir-bind-slot
 inline vs.jit-wasm/nbinds
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Conj [:or :nil t4] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6] [:Seqable [:or :nil t2] t7] [:Seqable [:or :nil t3] t8]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:or :nil t4]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-loop-join" ["node" "env" "inits" "feeds"] [1 :let "nb" [2 :call "vs.jit-wasm/nbinds" [3 :var "node"]] [4 :loop [["i" [5 :const 0]] ["v" [6 :call "vs.jit-wasm/-vempty"]]] [7 :if [8 :any "no-axiom <"] [9 :recur [10 :any "no-axiom inc"] [11 :call "vs.jit-wasm/-vconj" [12 :var "v"] [13 :call "vs.jit-wasm/w5-demote-type" [14 :var "env"] [15 :call "vs.jit-wasm/ir-bind-slot" [16 :var "node"] [17 :var "i"]] [18 :call "vs.jit-wasm/w5-join-skip" [19 :call "vs.jit-wasm/-vnth" [20 :var "inits"] [21 :var "i"]] [22 :call "vs.jit-wasm/-vnth" [23 :var "feeds"] [24 :var "i"]]]]]] [25 :var "v"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

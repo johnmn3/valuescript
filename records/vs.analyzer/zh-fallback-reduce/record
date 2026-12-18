@@ -3,6 +3,7 @@ name vs.analyzer/zh-fallback-reduce
 source src/vs/analyzer.vs
 span sha256:ca6be70b6c0b6018495d0eec0062f95c3cf1def98ea16a05f374a6550d9c009f 325
 module fn fn.wasm sha256:275e1c979236772cae5fbcfb35ac2072c9c784715d2a9c37c24281fc0cdacc4f 998 kind=1
+module meta meta.wasm sha256:1fd6bee81e3625d7123b69b8b17f4b6a2afec38044942d5dd199827eadb0f4f7 687 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "deref"
 leaf fn 2 "clojure.core"
@@ -11,11 +12,23 @@ leaf fn 4 "var"
 leaf fn 5 "vs.analyzer/accumulator-2"
 leaf fn 6 "vs.analyzer/make-list"
 leaf fn 7 "vs.analyzer/accumulator-4"
+leaf meta 0 "vs.analyzer/zh-fallback-reduce"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01zh-fallback-reduce"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01c2"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/zh-l
 inline vs.analyzer/zh-sym
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/zh-fallback-reduce" ["f" "c2"] [1 :let "s0" [2 :any "no-axiom form-nth"] [3 :let "s1" [4 :if [5 :if [6 :any "no-axiom reader-symbol?"] [7 :any "no-axiom nil?"] [8 :const :false]] [9 :call "vs.analyzer/zh-l" [10 :call "vs.analyzer/accumulator-2" [11 :call "vs.analyzer/zh-sym" [12 :const :other]] [13 :call "vs.analyzer/zh-l" [14 :call "vs.analyzer/accumulator-2" [15 :call "vs.reader-host/sym" [16 :const :other] [17 :const nil]] [18 :var "s0"]]]]] [19 :var "s0"]] [20 :call "vs.analyzer/zh-l" [21 :call "vs.analyzer/accumulator-4" [22 :any "no-axiom form-nth"] [23 :var "s1"] [24 :any "no-axiom form-nth"] [25 :var "c2"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,23 +2,37 @@ vs-record 1
 name vs.analyzer/eo-infer-source
 source src/vs/analyzer.vs
 span sha256:fe0eaa6ed3505af65ac8ce65cb22c11f97fe2be318a43ef6d416a43506101bfb 865
-module fn fn.wasm sha256:729c9f208c416f0a0bf1300932bfc39eb89f770d3ac817cd6b012f3f491b7220 1082 kind=1
+module fn fn.wasm sha256:32d5ccbf1b7c5656d9467b9b025887bd0dae4444c68af56d648297fb2c5891fe 1278 kind=1
+module meta meta.wasm sha256:d51fbe193bf775e27be05b93653fd02f0fd7c7f7831a6561067f305c2f1e40ea 670 kind=0
 leaf fn 0 "vs.analyzer/eo-table"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "reset!"
 leaf fn 4 "vs.analyzer/eo-source-run!"
 leaf fn 5 "vs.core/rt-kvmap-own"
-leaf fn 6 "count"
-leaf fn 7 "nth"
-leaf fn 8 "vs.analyzer/eo-entries-of"
-leaf fn 9 "vs.analyzer/eo-ent-summary"
-leaf fn 10 "conj"
-leaf fn 11 "vs.core/rt-supersede"
-leaf fn 12 "vs.core/rt-passoc"
+leaf fn 6 "vs.core/rt-count-raw"
+leaf fn 7 "vs.core/char-count"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "nth"
+leaf fn 10 "vs.analyzer/eo-entries-of"
+leaf fn 11 "vs.analyzer/eo-ent-summary"
+leaf fn 12 "conj"
+leaf fn 13 "vs.core/rt-supersede"
+leaf fn 14 "vs.core/rt-passoc"
+leaf meta 0 "vs.analyzer/eo-infer-source"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-infer-source"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01src"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-infer-source" ["src"] [1 :let "saved" [2 :any "dom deref"] [3 :let "_" [4 :any "dom reset!"] [5 :let "qs" [6 :call "vs.analyzer/eo-source-run!" [7 :var "src"]] [8 :let "out" [9 :loop [["i" [10 :const 0]] ["m" [11 :op "map" []]]] [12 :if [13 :any "no-axiom <"] [14 :let "q" [15 :any "dom nth"] [16 :let "es" [17 :call "vs.analyzer/eo-entries-of" [18 :var "q"]] [19 :recur [20 :any "no-axiom +"] [21 :any "no-axiom vs.core/rt-passoc"]]]] [22 :var "m"]]] [23 :let "_'1" [24 :any "dom reset!"] [25 :var "out"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

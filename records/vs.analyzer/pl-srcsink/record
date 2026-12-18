@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/pl-srcsink
+source src/vs/analyzer.vs
+span sha256:722e95fda9651987fa4d42bfe112f8a4a6bb9fcc5d4a4ee9569401d667a00368 29
+module value value.wasm sha256:ada3040e45cbbaeb997be49ab5af9ce3fbadcf5e0087b070953355d2374de9b9 351 kind=2
+module meta meta.wasm sha256:e6a5defa5f77887eb2c5b957dd83cf30f6de55bf5c957575515d26aa950b314f 412 kind=0
+leaf value 0 "atom"
+leaf meta 0 "vs.analyzer/pl-srcsink"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:atom :boolean]
+layout none
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

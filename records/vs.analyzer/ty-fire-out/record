@@ -2,12 +2,13 @@ vs-record 1
 name vs.analyzer/ty-fire-out
 source src/vs/analyzer.vs
 span sha256:e8b58bbcb1f5138d238157a790de9c36255ebd80979fbe655e5b59abf9d15496 567
-module fn fn.wasm sha256:bd29108bbec0fd1a4422abc2da04afb226d1801b0b02805642c782cd278bdad2 1876 kind=1
+module fn fn.wasm sha256:02bf440b3184e015f4745b8fe1a842163b99f6e28e84102b7a87b3bc32c9af67 2078 kind=1
 module clo-d12fefc57dadcd04 clo-d12fefc57dadcd04.wasm sha256:1353b7bf506e9b5e8bb64556705a2c5cf97e2b36a9804f8714f2bcbb5f265dc5 568 kind=1 cid=clo-d12fefc57dadcd04 capc=2 argc=1
+module meta meta.wasm sha256:2720f6b7492cdee2547ec1a4775e30b5228983112593fc566bd710eb1d15e6f7 660 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "identity"
 leaf fn 2 ":Arith"
-leaf fn 3 "values-equal"
+leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "vs.analyzer/ty-arith-out"
 leaf fn 5 ":Join"
 leaf fn 6 ":none"
@@ -15,18 +16,31 @@ leaf fn 7 "vs.analyzer/ty-join-t"
 leaf fn 8 "clo-d12fefc57dadcd04"
 leaf fn 9 "vector?"
 leaf fn 10 ":or"
-leaf fn 11 "count"
-leaf fn 12 "conj"
-leaf fn 13 "vs.core/rt-supersede"
-leaf fn 14 "vs.core/rt-vec-lit"
-leaf fn 15 "vs.analyzer/ty-join-terms"
+leaf fn 11 "vs.core/rt-count-raw"
+leaf fn 12 "vs.core/char-count"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "conj"
+leaf fn 15 "vs.core/rt-supersede"
+leaf fn 16 "vs.core/rt-vec-lit"
+leaf fn 17 "vs.analyzer/ty-join-terms"
 leaf clo-d12fefc57dadcd04 0 "vs.analyzer/ty-pred-member-out"
 leaf clo-d12fefc57dadcd04 1 "vs.analyzer/ty-no-instance"
+leaf meta 0 "vs.analyzer/ty-fire-out"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-fire-out"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-members
 inline vs.analyzer/ty-vmap
 type 1 [:all [t0] [[:Seqable t0 [:any [:no-instance :Seqable "[:tuple]"]]]] [:fn [[t0] [:any [:no-instance :Seqable "[:tuple]"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-fire-out" ["p"] [1 :let "h" [2 :any "dom nth"] [3 :if [4 :any "no-axiom ="] [5 :call "vs.analyzer/ty-arith-out" [6 :any "dom nth"] [7 :any "dom nth"] [8 :any "dom nth"]] [9 :if [10 :any "no-axiom ="] [11 :let "a" [12 :any "dom nth"] [13 :let "b" [14 :any "dom nth"] [15 :if [16 :any "no-axiom ="] [17 :var "b"] [18 :if [19 :any "no-axiom ="] [20 :var "a"] [21 :if [22 :any "no-axiom ="] [23 :var "a"] [24 :call "vs.analyzer/ty-join-t" [25 :var "a"] [26 :var "b"]]]]]]] [27 :call "vs.analyzer/ty-join-terms" [28 :call "vs.analyzer/ty-vmap" [29 :fn []] [30 :call "vs.analyzer/ty-members" [31 :any "dom nth"]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

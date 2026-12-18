@@ -2,39 +2,55 @@ vs-record 1
 name vs.analyzer/ty-in-flight-t
 source src/vs/analyzer.vs
 span sha256:95fb8f7775236ad7539226889e0043aa94acac9b9773e7aa889c348fc875449b 2548
-module fn fn.wasm sha256:733e0ecc0f3d93f91e6f121aec96090d5783cd0465a398b8e26d3099486b3a69 3592 kind=1
-module clo-89265dd463ef6faa clo-89265dd463ef6faa.wasm sha256:ea34318bcc44495a7403817f29d26bdecb43a4e646244cdc198578d3e13e021e 1058 kind=1 cid=clo-89265dd463ef6faa capc=0 argc=2
+module fn fn.wasm sha256:f9c8e963c93c9475ba62d508f2ed00919c363250a3999eca8d583773227f8ac4 8426 kind=1
+module clo-5ab4fc812b94a2cc clo-5ab4fc812b94a2cc.wasm sha256:d7a7c8cfd689b61e0e6682196e1f35bca80c9a41e6dbd37d178e479806667ecf 1238 kind=1 cid=clo-5ab4fc812b94a2cc capc=0 argc=2
+module meta meta.wasm sha256:e0d985bca4a051073b6b9feea76fb5f161f46aba2fbe7478b4b6b1f731ef270b 666 kind=0
 leaf fn 0 ":long"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.core/rt-vec-lit"
-leaf fn 3 ":double"
-leaf fn 4 ":string"
-leaf fn 5 "vector?"
-leaf fn 6 "nth"
-leaf fn 7 ":or"
-leaf fn 8 "count"
-leaf fn 9 "conj"
-leaf fn 10 "vs.core/rt-supersede"
-leaf fn 11 "clo-89265dd463ef6faa"
-leaf fn 12 "reduce"
-leaf fn 13 ":nil"
-leaf fn 14 "vs.analyzer/ty-in-flight-t"
-leaf fn 15 "into"
-leaf fn 16 ":tuple"
-leaf fn 17 ":named"
-leaf clo-89265dd463ef6faa 0 "count"
-leaf clo-89265dd463ef6faa 1 "vs.analyzer/ty-print"
-leaf clo-89265dd463ef6faa 2 "nth"
-leaf clo-89265dd463ef6faa 3 "vs.analyzer/ty-str-lt"
-leaf clo-89265dd463ef6faa 4 "conj"
-leaf clo-89265dd463ef6faa 5 "vs.core/rt-supersede"
-leaf clo-89265dd463ef6faa 6 "into"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 4 ":double"
+leaf fn 5 ":string"
+leaf fn 6 "vector?"
+leaf fn 7 "nth"
+leaf fn 8 ":or"
+leaf fn 9 "vs.core/rt-count-raw"
+leaf fn 10 "vs.core/char-count"
+leaf fn 11 "conj"
+leaf fn 12 "vs.core/rt-supersede"
+leaf fn 13 "clo-5ab4fc812b94a2cc"
+leaf fn 14 "reduce"
+leaf fn 15 ":nil"
+leaf fn 16 "vs.analyzer/ty-in-flight-t"
+leaf fn 17 "into"
+leaf fn 18 ":tuple"
+leaf fn 19 ":named"
+leaf clo-5ab4fc812b94a2cc 0 "vs.core/rt-count-raw"
+leaf clo-5ab4fc812b94a2cc 1 "vs.core/char-count"
+leaf clo-5ab4fc812b94a2cc 2 "vs.analyzer/ty-print"
+leaf clo-5ab4fc812b94a2cc 3 "vs.core/rt-lng-bits"
+leaf clo-5ab4fc812b94a2cc 4 "nth"
+leaf clo-5ab4fc812b94a2cc 5 "vs.analyzer/ty-str-lt"
+leaf clo-5ab4fc812b94a2cc 6 "conj"
+leaf clo-5ab4fc812b94a2cc 7 "vs.core/rt-supersede"
+leaf clo-5ab4fc812b94a2cc 8 "into"
+leaf meta 0 "vs.analyzer/ty-in-flight-t"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-in-flight-t"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-drop
 inline vs.analyzer/ty-in?
 inline vs.analyzer/ty-text
 type 1 [:fn [[[:any [:no-instance :Seqable "[:tuple]"]]] [:vec [:any [:no-instance :Seqable "[:tuple]"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-in-flight-t" ["t"] [1 :if [2 :any "no-axiom ="] [3 :op "vector" ["any"] [4 :const 126]] [5 :if [6 :any "no-axiom ="] [7 :op "vector" ["any"] [8 :const 124]] [9 :if [10 :any "no-axiom ="] [11 :op "vector" ["any" "any"] [12 :const 127] [13 :const 127]] [14 :if [15 :any "no-axiom vector?"] [16 :let "h" [17 :any "dom nth"] [18 :if [19 :any "no-axiom ="] [20 :let "ms" [21 :loop [["i" [22 :const 1]] ["acc" [23 :op "vector" []]]] [24 :if [25 :any "no-axiom <"] [26 :recur [27 :any "no-axiom +"] [28 :op "conj" ["any" "any"] [29 :var "acc"] [30 :any "dom nth"]]] [31 :var "acc"]]] [32 :let "ms'1" [33 :loop [["a" [34 :var "ms"]]] [35 :any "no-axiom reduce"]] [36 :let "slots" [37 :loop [["i'1" [38 :const 0]] ["slots'1" [39 :op "vector" []]]] [40 :if [41 :any "no-axiom <"] [42 :let "m" [43 :any "dom nth"] [44 :if [45 :any "no-axiom ="] [46 :recur [47 :any "no-axiom +"] [48 :var "slots'1"]] [49 :let "vts" [50 :call "vs.analyzer/ty-in-flight-t" [51 :var "m"]] [52 :recur [53 :any "no-axiom +"] [54 :loop [["k" [55 :const 0]] ["s2" [56 :var "slots'1"]] ["used" [57 :op "vector" []]]] [58 :if [59 :any "no-axiom <"] [60 :let "v" [61 :any "dom nth"] [62 :let "hit" [63 :loop [["j" [64 :const 0]]] [65 :if [66 :any "no-axiom <"] [67 :if [68 :if [69 :any "no-axiom ="] [70 :any "no-axiom not"] [71 :const :false]] [72 :var "j"] [73 :recur [74 :any "no-axiom +"]]] [75 :const -1]]] [76 :if [77 :any "no-axiom ="] [78 :recur [79 :any "no-axiom +"] [80 :op "conj" ["any" "any"] [81 :var "s2"] [82 :var "v"]] [83 :op "conj" ["any" "any"] [84 :var "used"] [85 :any "no-axiom count"]]] [86 :recur [87 :any "no-axiom +"] [88 :var "s2"] [89 :op "conj" ["any" "box"] [90 :var "used"] [91 :var "hit"]]]]]] [92 :var "s2"]]]]]]] [93 :var "slots'1"]]] [94 :any "no-axiom into"]]]] [95 :if [96 :any "no-axiom ="] [97 :loop [["i'2" [98 :const 1]] ["acc'1" [99 :op "vector" []]]] [100 :if [101 :any "no-axiom <"] [102 :recur [103 :any "no-axiom +"] [104 :any "no-axiom into"]] [105 :var "acc'1"]]] [106 :if [107 :any "no-axiom ="] [108 :loop [["i'3" [109 :const 0]] ["acc'2" [110 :op "vector" []]]] [111 :if [112 :any "no-axiom <"] [113 :recur [114 :any "no-axiom +"] [115 :any "no-axiom into"]] [116 :var "acc'2"]]] [117 :op "vector" ["any"] [118 :const 127]]]]]] [119 :op "vector" ["any"] [120 :const 127]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

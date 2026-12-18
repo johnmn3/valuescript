@@ -2,20 +2,21 @@ vs-record 1
 name vs.reader/vs-cond-read-select
 source src/vs/reader.vs
 span sha256:027c6aab4b11ac54fbe9be840e49c2d915f79c4fbe9c5b29a7645a124c226589 1294
-module fn fn.wasm sha256:f0f760354892555cc4d7c11565c603bbd6fae6684fc0c549afbe0d09b0be8765 3126 kind=1
+module fn fn.wasm sha256:bfd26b0b74b3eae4dac5256f403358add4a01a3bf0ea0d304cdfc7646b2b3d86 3016 kind=1
+module meta meta.wasm sha256:d100c8002fca1685564daf72c6d10d2f2c12171da6c28817a282216e47ad88a4 696 kind=0
 leaf fn 0 "vs.reader/rc-suppress"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.reader/vs-skip-whitespace"
 leaf fn 4 "vs.core/rt-drop-own"
 leaf fn 5 "vs.reader/cursor-at-end?"
-leaf fn 6 ")"
-leaf fn 7 "vs.reader/eof-error!"
+leaf fn 6 "vs.reader/eof-error!"
+leaf fn 7 ")"
 leaf fn 8 "vs.reader/cursor-peek-byte"
-leaf fn 9 "values-equal"
+leaf fn 9 "vs.core/num-equals"
 leaf fn 10 "vs.reader/cursor-advance-byte"
-leaf fn 11 "read-cond requires an even number of forms."
-leaf fn 12 "vs.reader/reader-error!"
+leaf fn 11 "vs.reader/reader-error!"
+leaf fn 12 "read-cond requires an even number of forms."
 leaf fn 13 "vs.reader/splice-wrap"
 leaf fn 14 "vs.reader/skip-sentinel"
 leaf fn 15 "vs.reader/vs-read-form"
@@ -24,9 +25,21 @@ leaf fn 17 "vs.reader/skip-sentinel?"
 leaf fn 18 "name"
 leaf fn 19 "vs.reader/rc-feature?"
 leaf fn 20 "reset!"
+leaf meta 0 "vs.reader/vs-cond-read-select"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-cond-read-select"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01reader"
+leaf meta 10 "\x01splicing"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0 [:or :boolean :nil]] [:any [:no-summary "vs.reader/eof-error!"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/vs-cond-read-select" ["reader" "splicing"] [1 :let "outer" [2 :any "dom deref"] [3 :loop [["n" [4 :const 0]] ["feature" [5 :const nil]] ["picked" [6 :const nil]] ["found" [7 :const :false]]] [8 :let "_" [9 :any "no-axiom vs.core/rt-drop-own"] [10 :if [11 :call "vs.reader/cursor-at-end?" [12 :var "reader"]] [13 :call "vs.reader/eof-error!" [14 :var "reader"] [15 :const :other]] [16 :if [17 :any "no-axiom ="] [18 :let "_'1" [19 :call "vs.reader/cursor-advance-byte" [20 :var "reader"]] [21 :if [22 :any "no-axiom ="] [23 :call "vs.reader/reader-error!" [24 :var "reader"] [25 :const :other]] [26 :if [27 :var "found"] [28 :if [29 :var "splicing"] [30 :call "vs.reader/splice-wrap" [31 :var "picked"]] [32 :var "picked"]] [33 :call "vs.reader/skip-sentinel"]]]] [34 :if [35 :any "no-axiom ="] [36 :let "f" [37 :call "vs.reader/vs-read-form" [38 :var "reader"]] [39 :if [40 :let "or__0" [41 :call "vs.reader/eof-sentinel?" [42 :var "f"]] [43 :if [44 :var "or__0"] [45 :var "or__0"] [46 :call "vs.reader/skip-sentinel?" [47 :var "f"]]]] [48 :recur [49 :var "n"] [50 :var "feature"] [51 :var "picked"] [52 :var "found"]] [53 :recur [54 :any "no-axiom +"] [55 :var "f"] [56 :var "picked"] [57 :var "found"]]]] [58 :let "sel" [59 :let "and__0" [60 :any "no-axiom not"] [61 :if [62 :var "and__0"] [63 :let "and__1" [64 :any "no-axiom reader-keyword?"] [65 :if [66 :var "and__1"] [67 :call "vs.reader/rc-feature?" [68 :any "no-axiom name"]] [69 :var "and__1"]]] [70 :var "and__0"]]] [71 :let "f'1" [72 :let "_'2" [73 :any "dom reset!"] [74 :call "vs.reader/vs-read-form" [75 :var "reader"]]] [76 :let "_'3" [77 :any "dom reset!"] [78 :if [79 :let "or__0'1" [80 :call "vs.reader/eof-sentinel?" [81 :var "f'1"]] [82 :if [83 :var "or__0'1"] [84 :var "or__0'1"] [85 :call "vs.reader/skip-sentinel?" [86 :var "f'1"]]]] [87 :recur [88 :var "n"] [89 :var "feature"] [90 :var "picked"] [91 :var "found"]] [92 :if [93 :var "sel"] [94 :recur [95 :any "no-axiom +"] [96 :const nil] [97 :var "f'1"] [98 :const :true]] [99 :recur [100 :any "no-axiom +"] [101 :const nil] [102 :var "picked"] [103 :var "found"]]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

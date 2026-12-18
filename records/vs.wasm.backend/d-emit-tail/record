@@ -1,13 +1,33 @@
 vs-record 1
 name vs.wasm.backend/d-emit-tail
 source src/vs/wasm/backend.vs
-span sha256:851b67cc52033d66da672d02a33e272d6e7f2da41aabc41221a2ed7914bb3bc2 237
+span sha256:a84ab241f32aee77b0ec7bfdb8170e95ff827df6ce63b237d7fdd25d52ecaf04 253
 module fn fn.wasm sha256:f169f6aa31fe0ff9caa86e51bbc551912ebbb013fb400ffb5b56d3f6aeb482e9 412 kind=1
+module meta meta.wasm sha256:88e59ba8ce51e47746776c4016872b6638fb8012dd2e45e15da1fb7811132152 911 kind=0
 leaf fn 0 "vs.wasm.backend/d-emit-tail-node"
 leaf fn 1 "vs.wasm.backend/rt-pos-link"
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-if-then"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/w5-binding-mt"]] [:any [:no-summary "vs.compiler-utils/fresh-label"]] [:any [:no-summary "vs.jit-wasm/w5-loop-slots"]]] [:any [:no-summary "vs.wasm.backend/rt-pos-link"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-emit-tail" ["cx" "node" "env" "rmt" "lbl" "slots"] [1 :call "vs.wasm.backend/rt-pos-link" [2 :call "vs.wasm.backend/d-emit-tail-node" [3 :var "cx"] [4 :var "node"] [5 :var "env"] [6 :var "rmt"] [7 :var "lbl"] [8 :var "slots"]] [9 :var "node"]]]
-cost none :callee 2
+leaf meta 0 "vs.wasm.backend/d-emit-tail"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-emit-tail"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-tail: d-emit-tail-node's form, carrying node's source-location record (THE POSITION MARKS, above d-emit-typed)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01node"
+leaf meta 13 "\x01env"
+leaf meta 14 "\x01rmt"
+leaf meta 15 "\x01lbl"
+leaf meta 16 "\x01slots"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "list"
+leaf meta 19 "zipmap"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Conj [:or :nil t1] :long t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t7] [:Counted [:or :nil t1]] [:Counted [:or :nil t2]] [:Seqable [:or :nil t1] t8] [:Seqable [:or :nil t2] t9]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] [:any [:no-summary "vs.reader-host/sym"]] [:or :nil t2]] [:any [:no-summary "vs.wasm.backend/rt-pos-link"]]]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,15 +2,28 @@ vs-record 1
 name vs.reader/vs-cond-require-paren
 source src/vs/reader.vs
 span sha256:1141a3c55c3c41f4c6186dc5c0200541d6eebecdbcda2e9c916e04d342565b6e 190
-module fn fn.wasm sha256:7f02ea2410844c2a2a66ed8b6d9b2b4f75506446e14f9fa27eafc53082f5c6df 871 kind=1
+module fn fn.wasm sha256:8f5017c2531743775a720a98e333d5c5afdf701f2bc7810a6de988e35221f51b 943 kind=1
+module meta meta.wasm sha256:4fb649313e5c3595f821bb772e67ffb98ba151f992c02fad73665f09a95debdb 681 kind=0
 leaf fn 0 "vs.reader/cursor-peek-byte"
-leaf fn 1 "values-equal"
-leaf fn 2 "Reader conditional must be a list"
-leaf fn 3 "vs.reader/reader-error!"
-leaf fn 4 "vs.reader/cursor-advance-byte"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "vs.reader/reader-error!"
+leaf fn 3 "lookup-value"
+leaf fn 4 "Reader conditional must be a list"
+leaf fn 5 "vs.reader/cursor-advance-byte"
+leaf meta 0 "vs.reader/vs-cond-require-paren"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-cond-require-paren"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01reader"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader/reader-error!"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/vs-cond-require-paren" ["reader"] [1 :if [2 :any "no-axiom not"] [3 :call "vs.reader/reader-error!" [4 :var "reader"] [5 :const :other]] [6 :call "vs.reader/cursor-advance-byte" [7 :var "reader"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

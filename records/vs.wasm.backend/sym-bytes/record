@@ -2,18 +2,36 @@ vs-record 1
 name vs.wasm.backend/sym-bytes
 source src/vs/wasm/backend.vs
 span sha256:1590d9cbaf81f74106322e7c1b8ae0cd78099dd4665031cab3344e29a5c80feb 294
-module fn fn.wasm sha256:53a66d012f0d938a2a122d689445c5202f4280875185b12ab2a739fc78457635 541 kind=1
-leaf fn 0 "\x01wasm\x00bit-and"
-leaf fn 1 "\x01wasm\x00>"
-leaf fn 2 "\x01wasm\x00i32-load"
-leaf fn 3 "\x02:offset"
-leaf fn 4 "vs.compiler-utils/dsl-list4"
-leaf fn 5 "vs.compiler-utils/dsl-list3"
+module fn fn.wasm sha256:03469d477f5c3c2fe1e5af7c414784ab969e87e9db0a7a59f36ed6a148fa4a85 539 kind=1
+module meta meta.wasm sha256:e8cc591bde2f468652809ccec8f1c52dda612dd59a8e214f6c17c46a0210477f 846 kind=0
+leaf fn 0 "\x01wasm\x00i32-load"
+leaf fn 1 "\x02:offset"
+leaf fn 2 "vs.core/rt-flist4"
+leaf fn 3 "\x01wasm\x00>"
+leaf fn 4 "vs.core/rt-flist3"
+leaf fn 5 "\x01wasm\x00i32-load8-u"
 leaf fn 6 "\x01wasm\x00="
-leaf fn 7 "\x01wasm\x00i32-load8-u"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/sym-bytes" ["off"] [1 :call "vs.compiler-utils/dsl-list3" [2 :any "op quote"] [3 :call "vs.compiler-utils/dsl-list3" [4 :any "op quote"] [5 :call "vs.compiler-utils/dsl-list4" [6 :any "op quote"] [7 :var "off"] [8 :const :kw] [9 :const 16]] [10 :const 1]] [11 :call "vs.compiler-utils/dsl-list3" [12 :any "op quote"] [13 :call "vs.compiler-utils/dsl-list4" [14 :any "op quote"] [15 :var "off"] [16 :const :kw] [17 :const 24]] [18 :const 1]]]]
-cost none :any 2
+leaf fn 7 "\x01wasm\x00bit-and"
+leaf meta 0 "vs.wasm.backend/sym-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sym-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the isSym byte test over the operand form off: (len@+16 > 1) & (byte0@+24 == 0x01)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01off"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list4
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

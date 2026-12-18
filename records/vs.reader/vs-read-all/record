@@ -2,19 +2,34 @@ vs-record 1
 name vs.reader/vs-read-all
 source src/vs/reader.vs
 span sha256:1dbac872b4a492735ac2c45fb412305ee182c3e068e39ede80df9b26553d5872 542
-module fn fn.wasm sha256:87ceda9027cc22fd2b52549719d6c6d0650307fbf48c111d5cab90059865bcb1 1116 kind=1
+module fn fn.wasm sha256:b75102035ed92b1af709fd7dcf31fc8ed0cefa951f4d7ea1976a5b1d68379216 1432 kind=1
+module meta meta.wasm sha256:f357158152dbd1a4226c8294f21159d4ddcafe4a1f55f40b7c14b1aa719ab060 661 kind=0
 leaf fn 0 "vs.reader/reader-accum-new"
-leaf fn 1 "vs.reader/vs-read-form"
-leaf fn 2 "vs.reader/eof-sentinel?"
-leaf fn 3 "vs.reader/skip-sentinel?"
-leaf fn 4 "vs.reader/splice-marker?"
-leaf fn 5 "vs.reader/splice-unwrap"
-leaf fn 6 "form-count"
-leaf fn 7 "js-nth"
-leaf fn 8 "vs.reader/reader-accum-push"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.reader/vs-read-form"
+leaf fn 3 "vs.reader/eof-sentinel?"
+leaf fn 4 "vs.reader/skip-sentinel?"
+leaf fn 5 "vs.reader/splice-marker?"
+leaf fn 6 "vs.reader/splice-unwrap"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "form-count"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "vs.reader/reader-accum-push"
+leaf fn 11 "js-nth"
+leaf meta 0 "vs.reader/vs-read-all"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-read-all"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01reader"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader/reader-accum-new"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/vs-read-all" ["reader"] [1 :loop [["forms" [2 :call "vs.reader/reader-accum-new"]]] [3 :let "form" [4 :call "vs.reader/vs-read-form" [5 :var "reader"]] [6 :if [7 :call "vs.reader/eof-sentinel?" [8 :var "form"]] [9 :var "forms"] [10 :if [11 :call "vs.reader/skip-sentinel?" [12 :var "form"]] [13 :recur [14 :var "forms"]] [15 :if [16 :call "vs.reader/splice-marker?" [17 :var "form"]] [18 :recur [19 :let "inner" [20 :call "vs.reader/splice-unwrap" [21 :var "form"]] [22 :loop [["i" [23 :const 0]] ["acc" [24 :var "forms"]]] [25 :if [26 :any "no-axiom <"] [27 :recur [28 :any "no-axiom +"] [29 :call "vs.reader/reader-accum-push" [30 :var "acc"] [31 :any "no-axiom form-nth"]]] [32 :var "acc"]]]]] [33 :recur [34 :call "vs.reader/reader-accum-push" [35 :var "forms"] [36 :var "form"]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

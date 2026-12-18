@@ -1,45 +1,63 @@
 vs-record 1
 name vs.analyzer/eo-swap
 source src/vs/analyzer.vs
-span sha256:68f3cf73ae1a7f79e9ef1dae24d5d5e70a790f1ee6e4b29cced00238be9f0c17 812
-module fn fn.wasm sha256:58f4921863ba740bc2551733ab65307f3bac2ef53f835511fb9f61852d9d7419 2335 kind=1
+span sha256:bf3c2ffc98b1af7e915de73ef17da5c66530f250bb64c1683fe47dced936318c 836
+module fn fn.wasm sha256:73375afd1aee59c861bdf1af37de8ae18535e7f0f3a72dcbfeeb1b62cd6463e6 3629 kind=1
+module meta meta.wasm sha256:30bc0cba7b57a54589e3c5556736356a2148434f49c262937edd94cacace44f6 666 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "vs.analyzer/eo-lab"
-leaf fn 2 "lookup-value"
-leaf fn 3 "deref"
-leaf fn 4 "reset!"
-leaf fn 5 "vs.core/rt-drop-own"
-leaf fn 6 "js-nth"
-leaf fn 7 "vs.analyzer/eo-walk"
-leaf fn 8 "vs.analyzer/eo-fate!"
-leaf fn 9 "vs.analyzer/eo-unknown"
-leaf fn 10 "vs.analyzer/eo-site"
-leaf fn 11 "vs.analyzer/eo-sites"
-leaf fn 12 "count"
-leaf fn 13 "nth"
-leaf fn 14 "vs.analyzer/eo-root-make!"
-leaf fn 15 "conj"
-leaf fn 16 "eo--content"
-leaf fn 17 "vs.reader-host/sym"
-leaf fn 18 "vs.analyzer/accumulator-2"
-leaf fn 19 "vs.analyzer/reader-accum-push"
-leaf fn 20 "vs.analyzer/make-list"
-leaf fn 21 "w"
-leaf fn 22 "vs.analyzer/eo-cell!"
-leaf fn 23 "values-equal"
-leaf fn 24 "vs.analyzer/eo-rph-add!"
-leaf fn 25 ""
-leaf fn 26 "vs.core/rt-vec-lit"
-leaf fn 27 "vs.analyzer/eo-store!"
-leaf fn 28 "@"
-leaf fn 29 "vs.analyzer/eo-ext"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.analyzer/eo-lab"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "vs.core/num-bnot"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "reset!"
+leaf fn 8 "vs.core/rt-drop-own"
+leaf fn 9 "js-nth"
+leaf fn 10 "vs.analyzer/eo-walk"
+leaf fn 11 "vs.analyzer/eo-fate!"
+leaf fn 12 "vs.analyzer/eo-unknown"
+leaf fn 13 "vs.analyzer/eo-site"
+leaf fn 14 "vs.analyzer/eo-sites"
+leaf fn 15 "vs.core/num-add"
+leaf fn 16 "vs.core/char-count"
+leaf fn 17 "nth"
+leaf fn 18 "vs.analyzer/eo-root-make!"
+leaf fn 19 "conj"
+leaf fn 20 "eo--content"
+leaf fn 21 "vs.reader-host/sym"
+leaf fn 22 "vs.analyzer/accumulator-2"
+leaf fn 23 "vs.analyzer/reader-accum-push"
+leaf fn 24 "vs.analyzer/make-list"
+leaf fn 25 "w"
+leaf fn 26 "vs.analyzer/eo-cell!"
+leaf fn 27 "vs.core/rt-count-raw"
+leaf fn 28 "vs.core/num-equals"
+leaf fn 29 "vs.analyzer/eo-rph-add!"
+leaf fn 30 ""
+leaf fn 31 "vs.core/rt-vec-lit"
+leaf fn 32 "vs.analyzer/eo-store!"
+leaf fn 33 "@"
+leaf fn 34 "vs.analyzer/eo-ext"
+leaf meta 0 "vs.analyzer/eo-swap"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-swap"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01env"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-of
 inline vs.analyzer/eo-rooted?
 inline vs.analyzer/eo-site-root!
 inline vs.analyzer/eo-unknown-call
 type 1 [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any :ambiguous]] [:vec [:tuple :long :long :string]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-swap" ["f" "env"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :if [4 :any "no-axiom <"] [5 :call "vs.analyzer/eo-unknown-call" [6 :var "f"] [7 :var "env"]] [8 :let "cv" [9 :call "vs.analyzer/eo-walk" [10 :any "no-axiom form-nth"] [11 :var "env"]] [12 :let "p" [13 :call "vs.analyzer/eo-site-root!" [14 :const 1]] [15 :let "s" [16 :call "vs.reader-host/sym" [17 :const :other] [18 :const nil]] [19 :let "call" [20 :call "vs.analyzer/make-list" [21 :loop [["i" [22 :const 3]] ["a" [23 :call "vs.analyzer/accumulator-2" [24 :any "no-axiom form-nth"] [25 :var "s"]]]] [26 :if [27 :any "no-axiom <"] [28 :recur [29 :any "no-axiom +"] [30 :call "vs.analyzer/reader-accum-push" [31 :var "a"] [32 :any "no-axiom form-nth"]]] [33 :var "a"]]]] [34 :let "_" [35 :call "vs.analyzer/eo-cell!" [36 :var "cv"] [37 :const :other]] [38 :let "_'1" [39 :loop [["i'1" [40 :const 0]]] [41 :if [42 :any "no-axiom <"] [43 :let "a'1" [44 :any "dom nth"] [45 :let "_'2" [46 :if [47 :call "vs.analyzer/eo-rooted?" [48 :var "a'1"]] [49 :call "vs.analyzer/eo-rph-add!" [50 :any "dom nth"] [51 :var "p"]] [52 :const nil]] [53 :recur [54 :any "no-axiom +"]]]] [55 :const nil]]] [56 :let "_'3" [57 :call "vs.analyzer/eo-store!" [58 :var "cv"] [59 :call "vs.analyzer/eo-walk" [60 :var "call"] [61 :op "conj" ["any" "any"] [62 :any "conj-receiver"] [63 :call "vs.analyzer/eo-of" [64 :var "p"]]]] [65 :var "p"]] [66 :call "vs.analyzer/eo-ext" [67 :var "cv"] [68 :const :other]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

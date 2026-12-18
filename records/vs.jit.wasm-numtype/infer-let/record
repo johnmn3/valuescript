@@ -2,30 +2,45 @@ vs-record 1
 name vs.jit.wasm-numtype/infer-let
 source src/vs/jit/wasm_numtype.vs
 span sha256:19eafdd5a9268f04bf6b6e74c173d0268a902a506a714fe4c11203d0cfbd72c3 426
-module fn fn.wasm sha256:9ee3b46588a0c2a0a48c602230f006751c0a6539fdea342c05c2d538a6877262 2019 kind=1
+module fn fn.wasm sha256:b2288774594bf54753dbcc546b6a7e568ff2b8f1457d6d427b1927e0f932a846 8461 kind=1
+module meta meta.wasm sha256:101222f11690de842705134e68ce7123f74a0c1d9c3acf6cb874eb234bc7ec7e 689 kind=0
 leaf fn 0 "nth"
-leaf fn 1 "count"
-leaf fn 2 "vs.jit-wasm/-vnth"
-leaf fn 3 "\x02:literal"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.jit.wasm-numtype/infer-literal"
-leaf fn 6 "\x02:local-ref"
-leaf fn 7 "vs.jit.wasm-numtype/env-type"
-leaf fn 8 "\x02:if"
-leaf fn 9 "vs.jit.wasm-numtype/infer-if"
-leaf fn 10 "\x02:let"
-leaf fn 11 "vs.jit.wasm-numtype/infer-let"
-leaf fn 12 "\x02:call"
-leaf fn 13 "vs.jit.wasm-numtype/infer-call"
-leaf fn 14 "\x02:unknown"
-leaf fn 15 "vs.jit-wasm/-vconj"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.jit-wasm/-vnth"
+leaf fn 5 "\x02:literal"
+leaf fn 6 "identical?"
+leaf fn 7 "vs.jit.wasm-numtype/infer-literal"
+leaf fn 8 "\x02:local-ref"
+leaf fn 9 "vs.jit.wasm-numtype/env-type"
+leaf fn 10 "\x02:if"
+leaf fn 11 "vs.jit.wasm-numtype/infer-if"
+leaf fn 12 "\x02:let"
+leaf fn 13 "vs.jit.wasm-numtype/infer-let"
+leaf fn 14 "\x02:call"
+leaf fn 15 "vs.jit.wasm-numtype/infer-call"
+leaf fn 16 "\x02:unknown"
+leaf fn 17 "vs.jit-wasm/-vconj"
+leaf meta 0 "vs.jit.wasm-numtype/infer-let"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-numtype"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01infer-let"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01env"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit.wasm-numtype/env-put
 inline vs.jit.wasm-numtype/infer-type
 inline vs.jit.wasm-numtype/let-binds
 inline vs.jit.wasm-numtype/let-body
 type 1 [:fn [[:none [:any [:no-summary "vs.jit-wasm/-vconj"]]] :keyword]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-numtype/infer-let" ["node" "env"] [1 :let "binds" [2 :call "vs.jit.wasm-numtype/let-binds" [3 :var "node"]] [4 :let "n" [5 :any "no-axiom count"] [6 :loop [["i" [7 :const 0]] ["e" [8 :var "env"]]] [9 :if [10 :any "no-axiom <"] [11 :let "pair" [12 :any "dom nth"] [13 :let "sym" [14 :call "vs.jit-wasm/-vnth" [15 :var "pair"] [16 :const 0]] [17 :let "init" [18 :any "dom nth"] [19 :let "ty" [20 :call "vs.jit.wasm-numtype/infer-type" [21 :var "init"] [22 :var "e"]] [23 :recur [24 :any "no-axiom +"] [25 :call "vs.jit.wasm-numtype/env-put" [26 :var "e"] [27 :var "sym"] [28 :var "ty"]]]]]]] [29 :call "vs.jit.wasm-numtype/infer-type" [30 :call "vs.jit.wasm-numtype/let-body" [31 :var "node"]] [32 :var "e"]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

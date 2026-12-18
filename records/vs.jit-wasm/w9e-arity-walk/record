@@ -2,23 +2,38 @@ vs-record 1
 name vs.jit-wasm/w9e-arity-walk
 source src/vs/jit_wasm.vs
 span sha256:bc9aabdad07642aafadd297267daf76bd882dbce5b906ad5c047cd012e9c46aa 358
-module fn fn.wasm sha256:f0d30b536a06871c7e43ffd0dc5b7bddf8db679ec95aa40236f08f0ebe23158a 2681 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit-wasm/ir-node-shape-index"
-leaf fn 2 "greater-or-equal"
+module fn fn.wasm sha256:3a2b5dfab8e0f69b70803f9bae003556bde07b1b86f8ebc0ce8b116f09bfc352 6024 kind=1
+module meta meta.wasm sha256:f7c164641dd733c06560a493987859d3472d81cd43623b590b90c597a14bf9e8 691 kind=0
+leaf fn 0 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 1 "vs.core/num-ge"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "fn"
 leaf fn 4 "vs.jit-wasm/ir-get"
 leaf fn 5 "slot"
 leaf fn 6 "args"
-leaf fn 7 "vs.jit-wasm/-ir-slab-unbox-form"
-leaf fn 8 "vs.jit-wasm/w9e-arity-fields"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.jit-wasm/-ir-slab-unbox-form"
+leaf fn 9 "vs.jit-wasm/w9e-arity-fields"
+leaf meta 0 "vs.jit-wasm/w9e-arity-walk"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w9e-arity-walk"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "\x01s"
+leaf meta 11 "\x01pc"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-count
 inline vs.jit-wasm/ir-type-key
 inline vs.jit-wasm/w7i-self-local?
 inline vs.jit-wasm/w9e-none?
 type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w9e-arity-walk" ["n" "s" "pc"] [1 :let "tk" [2 :call "vs.jit-wasm/ir-type-key" [3 :var "n"]] [4 :if [5 :any "no-axiom ="] [6 :const :true] [7 :if [8 :if [9 :any "no-axiom ="] [10 :call "vs.jit-wasm/w7i-self-local?" [11 :call "vs.jit-wasm/ir-get" [12 :var "n"] [13 :const :other]] [14 :var "s"]] [15 :const :false]] [16 :let "a" [17 :call "vs.jit-wasm/ir-get" [18 :var "n"] [19 :const :other]] [20 :let "argc" [21 :if [22 :call "vs.jit-wasm/w9e-none?" [23 :var "a"]] [24 :const 0] [25 :call "vs.jit-wasm/ir-count" [26 :var "a"]]] [27 :if [28 :any "no-axiom not"] [29 :const :false] [30 :call "vs.jit-wasm/w9e-arity-fields" [31 :var "n"] [32 :var "tk"] [33 :var "s"] [34 :var "pc"]]]]] [35 :call "vs.jit-wasm/w9e-arity-fields" [36 :var "n"] [37 :var "tk"] [38 :var "s"] [39 :var "pc"]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

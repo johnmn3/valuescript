@@ -2,10 +2,11 @@ vs-record 1
 name vs.analyzer/ty-gz-amb?
 source src/vs/analyzer.vs
 span sha256:251864c607e2232944dd51a1048332da910ea3f31d550d0561823c1b0fed1924 379
-module fn fn.wasm sha256:c0e8006da3b7e75bba62bd07029d3580385350e185e6069a3cd92fc049b79c12 2223 kind=1
+module fn fn.wasm sha256:1546f9fc339035077263631e899868363ab312ef7bf3bc7a831444d060821241 2581 kind=1
+module meta meta.wasm sha256:2a73411c40d2319862c65d324c78eb70fdc1b39a4d6aad97677334568c19ac2c 685 kind=0
 leaf fn 0 "nth"
 leaf fn 1 ":Arith"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 ":Join"
 leaf fn 4 ":Get"
 leaf fn 5 ":Assoc"
@@ -15,12 +16,27 @@ leaf fn 8 ":Seqable"
 leaf fn 9 ":Reducible"
 leaf fn 10 ":Associative"
 leaf fn 11 ":Call"
-leaf fn 12 "count"
-leaf fn 13 "vs.analyzer/ty-gz-lone?"
+leaf fn 12 "vs.core/rt-count-raw"
+leaf fn 13 "vs.core/char-count"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.analyzer/ty-gz-lone?"
+leaf meta 0 "vs.analyzer/ty-gz-amb?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-gz-amb?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "\x01vl"
+leaf meta 11 "\x01occ"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-out-ix
 type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t0] [:Counted t3] [:Get t1 :none t4] [:Get t2 :none t3] [:Seqable t0 :none]] [:fn [[t0 t1 t2] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-gz-amb?" ["p" "vl" "occ"] [1 :let "h" [2 :any "dom nth"] [3 :let "ix" [4 :call "vs.analyzer/ty-out-ix" [5 :var "h"]] [6 :if [7 :if [8 :any "no-axiom nil?"] [9 :const :true] [10 :any "no-axiom ="]] [11 :const :false] [12 :loop [["i" [13 :if [14 :any "no-axiom ="] [15 :const 2] [16 :const 1]]]] [17 :if [18 :any "no-axiom <"] [19 :if [20 :if [21 :any "no-axiom ="] [22 :const :false] [23 :call "vs.analyzer/ty-gz-lone?" [24 :any "dom nth"] [25 :var "vl"] [26 :var "occ"]]] [27 :const :true] [28 :recur [29 :any "no-axiom +"]]] [30 :const :false]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

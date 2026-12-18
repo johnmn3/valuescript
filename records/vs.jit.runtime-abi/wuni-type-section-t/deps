@@ -1,7 +1,13 @@
-+
-<=
-count
-inc
+clojure.core/merge
+list
+vs.core/char-count
+vs.core/num-add
+vs.core/num-inc
+vs.core/num-le
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.jit.runtime-abi/-wuni-ft-i32n
 vs.jit.runtime-abi/typed-call-ft!
 vs.jit.runtime-abi/typed-call-ft-size

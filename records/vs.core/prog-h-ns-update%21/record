@@ -4,6 +4,7 @@ source src/vs/core.vs
 span sha256:e46f05499dde40d0f1aa9c4300a50b4bcb3b2dc69345ef2b130e9ec365a6403b 90
 module fn fn.wasm sha256:9a04cc7d959a869b57ca4447d0eb7a3cf5a8c243d2c7ab5dbfb68a6c36f3b80d 793 kind=1
 module clo-aa9bba7ea093b9ab clo-aa9bba7ea093b9ab.wasm sha256:10490e1c3f3b1954f00e701d6aed2b81c3e7c22d34cfccb00360112b2c627753 785 kind=1 cid=clo-aa9bba7ea093b9ab capc=2 argc=1
+module meta meta.wasm sha256:6c1980330e32258aeb843df647d344ec2e746dd9bbb6173f295dac43f53728dd 677 kind=0
 leaf fn 0 "clo-aa9bba7ea093b9ab"
 leaf fn 1 "vs.core/rt-map0"
 leaf fn 2 "nss"
@@ -26,11 +27,23 @@ leaf clo-aa9bba7ea093b9ab 5 "vs.core/rt-passoc"
 leaf clo-aa9bba7ea093b9ab 6 "order"
 leaf clo-aa9bba7ea093b9ab 7 "vs.core/rt-vec0"
 leaf clo-aa9bba7ea093b9ab 8 "vs.core/rt-vconj"
+leaf meta 0 "vs.core/prog-h-ns-update!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-ns-update!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "\x01f"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ns-db-swap!
 inline vs.core/prog-h-ns-db-with
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-struct-shape"]] [:fn [[[:any [:no-summary "vs.core/rt-map0"]]] [:any [:no-summary "vs.core/rt-passoc"]]]]] [:any [:no-summary "vs.core/rt-rethrow"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-ns-update!" ["nm" "f"] [1 :any "no-axiom vs.core/prog-h-ns-db-swap!"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

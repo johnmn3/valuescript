@@ -1,15 +1,26 @@
 vs-record 1
 name vs.core/prog-h-ns-gone
 source src/vs/core.vs
-span sha256:08b809c877dc756678a8d2918312b4c8818c4d6a5c4b07c26f102457d96ce28c 67
+span sha256:bc92e45a3c65fbcf0452844fe45d8ed2e3b558c67838bc3b120255bb1d4604a5 75
 module fn fn.wasm sha256:521e898ced7848d9443b10fb3195099ac464069e063ccee076675c2bfce5f1e5 412 kind=1
+module meta meta.wasm sha256:53208428b8160f620e206e6a1d3ee14c29f221c2bc6c02d08065d2de1389fa5d 642 kind=0
 leaf fn 0 "vs.core/prog-h-ns-db"
 leaf fn 1 "gone"
 leaf fn 2 "vs.core/rt-map0"
 leaf fn 3 "vs.core/-c2-get3"
+leaf meta 0 "vs.core/prog-h-ns-gone"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-ns-gone"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-ns-gone" [] [1 :any "no-axiom vs.core/-c2-get3"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

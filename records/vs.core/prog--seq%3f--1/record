@@ -3,16 +3,28 @@ name vs.core/prog--seq?--1
 source src/vs/core.vs
 span sha256:27beff3fb1897de703eb335dc93a4d6e401bef0b0f21708791d3ec2942cb92dc 105
 module fn fn.wasm sha256:07ece90ef3f15969560287c86f8511d02fa29307562ead89b6d9f4d82fb70de0 869 kind=1
+module meta meta.wasm sha256:6fd4899d464614af0fe7d7c35f709a77e1418dd46190ac84bd8131b7db9c73e0 656 kind=0
 leaf fn 0 "clojure.lang.ISeq"
 leaf fn 1 "vs.core/prog-h-implements?"
 leaf fn 2 "vs.core/rt-klist?"
 leaf fn 3 "vs.core/rt-seqview?"
 leaf fn 4 "vs.core/rt-lazy?"
 leaf fn 5 "vs.core/line-range?"
+leaf meta 0 "vs.core/prog--seq?--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--seq?--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-pred-seq?
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-truthy?"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--seq?--1" ["x"] [1 :if [2 :any "no-axiom vs.core/prog-h-implements?"] [3 :const :true] [4 :any "no-axiom vs.core/prog-h-pred-seq?"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

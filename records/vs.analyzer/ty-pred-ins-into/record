@@ -2,26 +2,41 @@ vs-record 1
 name vs.analyzer/ty-pred-ins-into
 source src/vs/analyzer.vs
 span sha256:b2571b49e3f116429babe83a2ef7581f694c180179573ca118613cca83318eb9 446
-module fn fn.wasm sha256:0340a57c871ca905bc09b4c06fe7675eba2608e2c6d1cb0742dcb09d1a30e3de 2625 kind=1
+module fn fn.wasm sha256:38ae5411962d06f29a12a41c5d28de125e8bc5119722fa38c9c37b27c058d2d8 5548 kind=1
+module meta meta.wasm sha256:12f38a328d1fdd25f7b7f66a76f1ec8c78aaab7ee7a1b067d3178b1c6db128cb 682 kind=0
 leaf fn 0 "nth"
 leaf fn 1 ":Call"
-leaf fn 2 "values-equal"
-leaf fn 3 "count"
-leaf fn 4 "vs.analyzer/ty-vset-into"
-leaf fn 5 ":Arith"
-leaf fn 6 ":Join"
-leaf fn 7 ":Get"
-leaf fn 8 ":Assoc"
-leaf fn 9 ":Dissoc"
-leaf fn 10 ":Conj"
-leaf fn 11 ":Seqable"
-leaf fn 12 ":Reducible"
-leaf fn 13 ":Associative"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/rt-count-raw"
+leaf fn 4 "vs.core/char-count"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.analyzer/ty-vset-into"
+leaf fn 7 ":Arith"
+leaf fn 8 ":Join"
+leaf fn 9 ":Get"
+leaf fn 10 ":Assoc"
+leaf fn 11 ":Dissoc"
+leaf fn 12 ":Conj"
+leaf fn 13 ":Seqable"
+leaf fn 14 ":Reducible"
+leaf fn 15 ":Associative"
+leaf meta 0 "vs.analyzer/ty-pred-ins-into"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-pred-ins-into"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "\x01m"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-out-ix
 inline vs.analyzer/ty-vset-from
 type 1 [:all [t0] [[:Counted t0] [:Seqable t0 :none]] [:fn [[t0 :none] :none]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-pred-ins-into" ["p" "m"] [1 :let "h" [2 :any "dom nth"] [3 :if [4 :any "no-axiom ="] [5 :if [6 :any "no-axiom nil?"] [7 :var "m"] [8 :call "vs.analyzer/ty-vset-from" [9 :any "dom nth"] [10 :const 0] [11 :var "m"]]] [12 :let "ix" [13 :call "vs.analyzer/ty-out-ix" [14 :var "h"]] [15 :loop [["i" [16 :if [17 :any "no-axiom ="] [18 :const 2] [19 :const 1]]] ["a" [20 :var "m"]]] [21 :if [22 :any "no-axiom <"] [23 :recur [24 :any "no-axiom +"] [25 :if [26 :if [27 :any "no-axiom nil?"] [28 :const :true] [29 :any "no-axiom not"]] [30 :call "vs.analyzer/ty-vset-into" [31 :any "dom nth"] [32 :var "a"]] [33 :var "a"]]] [34 :var "a"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

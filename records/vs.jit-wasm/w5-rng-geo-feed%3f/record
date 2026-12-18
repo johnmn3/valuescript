@@ -2,26 +2,41 @@ vs-record 1
 name vs.jit-wasm/w5-rng-geo-feed?
 source src/vs/jit_wasm.vs
 span sha256:53c880331605d2633a2362185f5396af4f1d58d9d1c61bd24f844f6529aa7c83 824
-module fn fn.wasm sha256:62958635dc60024df9284016edfaa4bc1fb96923f5d328f9f782f4a3c0f4e36e 3071 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:4cf0d4f7391e1cce9372bf0834ff90ae0e030dc3eb84dfd204bb6faf34818f30 3970 kind=1
+module meta meta.wasm sha256:147df00a6c2448ba7e598666927f4fc9b3a93640a68e352c23a8263d7048ee84 701 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "slot"
 leaf fn 2 "vs.jit-wasm/ir-get"
 leaf fn 3 "vs.jit-wasm/w5-rng-geo-form?"
 leaf fn 4 "vs.jit-wasm/uni-callee-name"
 leaf fn 5 "vs.jit-wasm/w5-rung-opname"
-leaf fn 6 "args"
-leaf fn 7 "vs.jit-wasm/ir-count"
-leaf fn 8 "vs.jit-wasm/w5-rng-env"
-leaf fn 9 "nth"
-leaf fn 10 "greater-or-equal"
-leaf fn 11 "less-or-equal"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "args"
+leaf fn 8 "vs.jit-wasm/ir-count"
+leaf fn 9 "vs.jit-wasm/w5-rng-env"
+leaf fn 10 "nth"
+leaf fn 11 "vs.core/num-ge"
+leaf fn 12 "vs.core/num-le"
+leaf meta 0 "vs.jit-wasm/w5-rng-geo-feed?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-rng-geo-feed?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01feed"
+leaf meta 10 "\x01slot"
+leaf meta 11 "\x01ec"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/ir-local-slot
 inline vs.jit-wasm/w5-rung-op
 type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t3]] [:fn [[[:or :nil t0] t1 [:or :nil t2]] [:or :boolean :long]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-rng-geo-feed?" ["feed" "slot" "ec"] [1 :if [2 :let "and__0" [3 :any "no-axiom ="] [4 :if [5 :var "and__0"] [6 :any "no-axiom ="] [7 :var "and__0"]]] [8 :const 0] [9 :if [10 :call "vs.jit-wasm/w5-rng-geo-form?" [11 :var "feed"] [12 :var "slot"]] [13 :const 1] [14 :if [15 :let "and__0'1" [16 :any "no-axiom ="] [17 :if [18 :var "and__0'1"] [19 :let "and__1" [20 :let "or__0" [21 :any "no-axiom ="] [22 :if [23 :var "or__0"] [24 :var "or__0"] [25 :any "no-axiom ="]]] [26 :if [27 :var "and__1"] [28 :any "no-axiom ="] [29 :var "and__1"]]] [30 :var "and__0'1"]]] [31 :let "a0" [32 :call "vs.jit-wasm/call-arg" [33 :var "feed"] [34 :const 0]] [35 :let "a1" [36 :call "vs.jit-wasm/call-arg" [37 :var "feed"] [38 :const 1]] [39 :if [40 :call "vs.jit-wasm/w5-rng-geo-form?" [41 :var "a0"] [42 :var "slot"]] [43 :let "d" [44 :call "vs.jit-wasm/w5-rng-env" [45 :var "a1"] [46 :var "ec"]] [47 :if [48 :let "and__0'2" [49 :any "no-axiom not"] [50 :if [51 :var "and__0'2"] [52 :let "and__1'1" [53 :any "no-axiom >="] [54 :if [55 :var "and__1'1"] [56 :any "no-axiom <="] [57 :var "and__1'1"]]] [58 :var "and__0'2"]]] [59 :const 1] [60 :const :false]]] [61 :if [62 :call "vs.jit-wasm/w5-rng-geo-form?" [63 :var "a1"] [64 :var "slot"]] [65 :let "d'1" [66 :call "vs.jit-wasm/w5-rng-env" [67 :var "a0"] [68 :var "ec"]] [69 :if [70 :let "and__0'3" [71 :any "no-axiom not"] [72 :if [73 :var "and__0'3"] [74 :let "and__1'2" [75 :any "no-axiom >="] [76 :if [77 :var "and__1'2"] [78 :any "no-axiom <="] [79 :var "and__1'2"]]] [80 :var "and__0'3"]]] [81 :const 1] [82 :const :false]]] [83 :const :false]]]]] [84 :const :false]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

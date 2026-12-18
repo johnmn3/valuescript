@@ -1,32 +1,46 @@
 vs-record 1
 name vs.core/prog-h-var-root!
 source src/vs/core.vs
-span sha256:f9670c7a8878e991c1a3d11859507e7d231b7343f3b6926e67c37f82665d8292 108
-module fn fn.wasm sha256:cb916d0d6d7d428f09e6537a756864aa4a8ce34d5efb5b9e04b99f531519de1b 1254 kind=1
+span sha256:b476711d7c8724b975ec9d13f9ee38362510dc39580cda5521faee9868402923 116
+module fn fn.wasm sha256:26a1f0247d77ba2b511246be18d3550217b44449b21eb80bfac2d8425a1afd7e 1572 kind=1
+module meta meta.wasm sha256:3555d2ae7cf08603484fbd00a95345fc4c2acd7b60f17bdfb1b210c5dd7ee187 674 kind=0
 leaf fn 0 "vs.core/rt-var-flags"
 leaf fn 1 "vs.core/prog--bit-and--2"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.core/rt-nil"
-leaf fn 4 " vw "
-leaf fn 5 "vs.core/rt-var-name"
-leaf fn 6 "vs.core/rt-scat"
-leaf fn 7 "vs.core/rt-var-find"
-leaf fn 8 "vs.core/rt-nil?"
-leaf fn 9 "vs.core/rt-map0"
-leaf fn 10 "validator"
-leaf fn 11 "vs.core/-c2-get3"
-leaf fn 12 "vs.core/rt-call1"
-leaf fn 13 "vs.core/rt-truthy?"
-leaf fn 14 "java.lang.IllegalStateException"
-leaf fn 15 "Invalid reference state"
-leaf fn 16 "vs.core/prog-h-throwable"
-leaf fn 17 "throw-error"
-leaf fn 18 "vs.core/rt-var-root!"
-leaf fn 19 "vs.core/prog-h-var-notify"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.core/rt-nil"
+leaf fn 5 " vw "
+leaf fn 6 "vs.core/rt-var-name"
+leaf fn 7 "vs.core/rt-scat"
+leaf fn 8 "vs.core/rt-var-find"
+leaf fn 9 "vs.core/rt-nil?"
+leaf fn 10 "vs.core/rt-map0"
+leaf fn 11 "validator"
+leaf fn 12 "vs.core/-c2-get3"
+leaf fn 13 "vs.core/rt-call1"
+leaf fn 14 "vs.core/rt-truthy?"
+leaf fn 15 "java.lang.IllegalStateException"
+leaf fn 16 "Invalid reference state"
+leaf fn 17 "vs.core/prog-h-throwable"
+leaf fn 18 "throw-error"
+leaf fn 19 "vs.core/rt-var-root!"
+leaf fn 20 "vs.core/prog-h-var-notify"
+leaf meta 0 "vs.core/prog-h-var-root!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-var-root!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "\x01x"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-var-validate
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-cs-split"]]] [:any [:no-summary "vs.core/rt-cs-split"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-var-root!" ["v" "x"] [1 :let "_" [2 :any "no-axiom vs.core/prog-h-var-validate"] [3 :let "_'1" [4 :any "no-axiom vs.core/rt-var-root!"] [5 :let "_'2" [6 :any "no-axiom vs.core/prog-h-var-notify"] [7 :var "x"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

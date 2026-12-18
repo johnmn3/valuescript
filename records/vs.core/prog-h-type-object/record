@@ -1,9 +1,10 @@
 vs-record 1
 name vs.core/prog-h-type-object
 source src/vs/core.vs
-span sha256:bc5706d358e1ffb865d266ef97673a722f75356b239a76a224d0ae63e848c5fd 504
-module fn fn.wasm sha256:ee22c758128af0712a5ebc994d10091fdffa1deae2a250fc29aa512cf120aaa3 1524 kind=1
-module clo-923ab03c7d6f6bd6 clo-923ab03c7d6f6bd6.wasm sha256:7d542065114f5c0b57ab53afd3d13242ae747ff6c56bbbaf01cafcd57c67abb8 787 kind=1 cid=clo-923ab03c7d6f6bd6 capc=1 argc=1
+span sha256:161b8f4db710742bc42eb4db844dbefe9bf34234a7165058fc89af06129269de 584
+module fn fn.wasm sha256:0e779b84f0276fbe3f3f642473934bccac5d22e62ccb7fba8717199570ee7d49 1490 kind=1
+module clo-923ab03c7d6f6bd6 clo-923ab03c7d6f6bd6.wasm sha256:ede6a14ee75b543427c84ba3647dee9b32a244fdfb0b311f62b75efab24af76e 753 kind=1 cid=clo-923ab03c7d6f6bd6 capc=1 argc=1
+module meta meta.wasm sha256:66d18269bf85ae3b1eb5dd60ecde90e0800c6af6faa4a8349557bab4036f717e 670 kind=0
 leaf fn 0 " vs-type-objects"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -17,16 +18,17 @@ leaf fn 9 "vs.core/rt-str-find"
 leaf fn 10 "vs.core/rt-ssub"
 leaf fn 11 "."
 leaf fn 12 "vs.core/rt-scat"
-leaf fn 13 "vs.core/rt-strlen"
-leaf fn 14 "vs.core/rt-atom-new"
-leaf fn 15 "vs.core/rt-var-set!"
-leaf fn 16 "js/kr.runtime_deref"
-leaf fn 17 "vs.core/rt-nil"
-leaf fn 18 "vs.core/-c2-get3"
-leaf fn 19 "clo-923ab03c7d6f6bd6"
-leaf fn 20 "vs.core/rt-known-swap-fn?"
-leaf fn 21 "vs.core/prog-h-state-commit-loop!"
-leaf fn 22 "vs.core/prog-h-state-swap-loop!"
+leaf fn 13 "vs.core/num-add"
+leaf fn 14 "vs.core/rt-strlen"
+leaf fn 15 "vs.core/rt-atom-new"
+leaf fn 16 "vs.core/rt-var-set!"
+leaf fn 17 "js/kr.runtime_deref"
+leaf fn 18 "vs.core/rt-nil"
+leaf fn 19 "vs.core/-c2-get3"
+leaf fn 20 "clo-923ab03c7d6f6bd6"
+leaf fn 21 "vs.core/rt-known-swap-fn?"
+leaf fn 22 "vs.core/prog-h-state-commit-loop!"
+leaf fn 23 "vs.core/prog-h-state-swap-loop!"
 leaf clo-923ab03c7d6f6bd6 0 "vs.core/rt-map0"
 leaf clo-923ab03c7d6f6bd6 1 "\x02:vs-type"
 leaf clo-923ab03c7d6f6bd6 2 "java.lang.Class"
@@ -38,12 +40,24 @@ leaf clo-923ab03c7d6f6bd6 7 "vs.core/rt-nil?"
 leaf clo-923ab03c7d6f6bd6 8 "vs.core/rt-ssub"
 leaf clo-923ab03c7d6f6bd6 9 "."
 leaf clo-923ab03c7d6f6bd6 10 "vs.core/rt-scat"
-leaf clo-923ab03c7d6f6bd6 11 "vs.core/rt-strlen"
+leaf clo-923ab03c7d6f6bd6 11 "vs.core/num-add"
+leaf clo-923ab03c7d6f6bd6 12 "vs.core/rt-strlen"
+leaf meta 0 "vs.core/prog-h-type-object"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-type-object"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01qname"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--swap!--2
 inline vs.core/prog-h-make-type-object
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-struct-shape"]]] [:any [:no-summary "vs.core/rt-passoc"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-type-object" ["qname"] [1 :let "a" [2 :any "no-axiom vs.core/rt-var-find"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :let "o" [6 :any "no-axiom vs.core/prog-h-make-type-object"] [7 :let "_" [8 :any "no-axiom vs.core/rt-var-set!"] [9 :var "o"]]] [10 :let "o'1" [11 :any "no-axiom vs.core/-c2-get3"] [12 :if [13 :any "no-axiom vs.core/rt-nil?"] [14 :let "_'1" [15 :any "no-axiom vs.core/prog--swap!--2"] [16 :any "no-axiom vs.core/-c2-get3"]] [17 :var "o'1"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

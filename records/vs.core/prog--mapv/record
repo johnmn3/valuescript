@@ -1,14 +1,27 @@
 vs-record 1
 name vs.core/prog--mapv
 source src/vs/core.vs
-span sha256:208d3820a7ae1f52f7b0cf0b711fa896799f7f90e91ae82cb43f44761abdf71f 74
+span sha256:9c6e6cbafcf6d210e6d051ef1cccd66846d5a30093c38a635c369c90fe959f81 82
 module fn fn.wasm sha256:7ae68fcaa1caba9e2a9ed30163d0d7c46ea7569c9ce83d2ef88a2f5ac11fcbc3 417 kind=1
+module meta meta.wasm sha256:a22666e0c462756b9fa55fed0023e8659e5bfad7ad171e60e959b02c9942f59f 662 kind=0
 leaf fn 0 "vs.core/prog-h-jview"
 leaf fn 1 "vs.core/prog-h-hof-each"
 leaf fn 2 "vs.core/rt-accvec"
+leaf meta 0 "vs.core/prog--mapv"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--mapv"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01c"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/rt-accvec"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--mapv" ["f" "c"] [1 :any "no-axiom vs.core/rt-accvec"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

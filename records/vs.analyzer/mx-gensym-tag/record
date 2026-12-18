@@ -3,11 +3,12 @@ name vs.analyzer/mx-gensym-tag
 source src/vs/analyzer.vs
 span sha256:5400741bab121ec7911ef99307dad744040abd60369acfcd7906c275bc67a5b3 29
 module value value.wasm sha256:086145d61c60e0ab914420a7a7a76ca369869b71f4ff074778f8fe2484011391 341 kind=2
+module meta meta.wasm sha256:2b8dcf85e46c97306d8a6e25f91f331ed5f11beadc6d1a7b266355a9c7772ab1 415 kind=0
 leaf value 0 ""
 leaf value 1 "atom"
+leaf meta 0 "vs.analyzer/mx-gensym-tag"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom :string]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/mx-gensym-tag" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,16 +1,29 @@
 vs-record 1
 name vs.core/prog--run!--2
 source src/vs/core.vs
-span sha256:f20b064677a22dec5520d186d52978abca5084e5473f5a3769d9834535a9394c 102
+span sha256:6066c628a956321ea468ddaaf875aa61c0c62db01ebb9922031f6a62cdd21800 126
 module fn fn.wasm sha256:bc698d4227574583ba5881ec8f92d3a967370950c6a71f2a3754abdb7c6ef5d7 450 kind=1
 module clo-7bc1edb72cf0b2a6 clo-7bc1edb72cf0b2a6.wasm sha256:bb53d31d71d22aa8e3434f63c0309ab639b4b4b275756d36c3f60c3bc7cea683 349 kind=1 cid=clo-7bc1edb72cf0b2a6 capc=1 argc=2
+module meta meta.wasm sha256:1cb8438750e4fa26e4fbec8f4f286a13d538178531b98f2ac354ea7116584814 671 kind=0
 leaf fn 0 "clo-7bc1edb72cf0b2a6"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/prog--reduce--3"
 leaf clo-7bc1edb72cf0b2a6 0 "vs.core/rt-call1"
+leaf meta 0 "vs.core/prog--run!--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--run!--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01proc"
+leaf meta 10 "\x01c"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/rt-nil"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--run!--2" ["proc" "c"] [1 :let "_" [2 :any "no-axiom vs.core/prog--reduce--3"] [3 :any "no-axiom vs.core/rt-nil"]]]
-cost none :any 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

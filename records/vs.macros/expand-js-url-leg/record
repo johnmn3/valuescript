@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/expand-js-url-leg
 source src/vs/macros.vs
 span sha256:8575b1e580cf73582c7ba3971df9b8f91fd6e657ba5c805dbefa5254513a32f8 1079
-module fn fn.wasm sha256:573702505c277de6970dfab554bc5244c88d01c47794648713634d8c8ff5ed45 11336 kind=1
+module fn fn.wasm sha256:68d773bf760bfe9bcdada76ea2dbb3c6cd5078343b9a1b4f0aeda1634f752814 23375 kind=1
+module meta meta.wasm sha256:e5c2055aac96bcfcd95039738356b03f9735b2e769a743d7df5cb59ae1ee6e21 668 kind=0
 leaf fn 0 "s__"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "i__"
@@ -17,26 +18,42 @@ leaf fn 10 "://"
 leaf fn 11 "vs.form-runtime/isVector"
 leaf fn 12 "vs.form-runtime/isList"
 leaf fn 13 "vs.form-runtime/formCount"
-leaf fn 14 "vs.macros/-fnth"
-leaf fn 15 "vs.form-runtime/makeList"
-leaf fn 16 "subs"
-leaf fn 17 "+"
-leaf fn 18 "vs.macros/-vec6"
-leaf fn 19 "/"
-leaf fn 20 "if"
-leaf fn 21 "vs.macros/-lt0"
-leaf fn 22 ":"
-leaf fn 23 "vs.form-runtime/makeVector"
-leaf fn 24 "href"
-leaf fn 25 "vs.reader-host/keyword"
-leaf fn 26 "protocol"
-leaf fn 27 "host"
-leaf fn 28 "hostname"
-leaf fn 29 "port"
-leaf fn 30 ""
-leaf fn 31 "pathname"
-leaf fn 32 "vs.reader-host/makeMap"
-leaf fn 33 "let"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.macros/-fnth"
+leaf fn 16 "vs.core/num-lt"
+leaf fn 17 "vs.form-runtime/makeList"
+leaf fn 18 "subs"
+leaf fn 19 "+"
+leaf fn 20 "vs.macros/-vec6"
+leaf fn 21 "/"
+leaf fn 22 "if"
+leaf fn 23 "vs.macros/-lt0"
+leaf fn 24 ":"
+leaf fn 25 "vs.form-runtime/makeVector"
+leaf fn 26 "href"
+leaf fn 27 "vs.reader-host/keyword"
+leaf fn 28 "protocol"
+leaf fn 29 "host"
+leaf fn 30 "hostname"
+leaf fn 31 "port"
+leaf fn 32 ""
+leaf fn 33 "pathname"
+leaf fn 34 "vs.reader-host/makeMap"
+leaf fn 35 "let"
+leaf meta 0 "vs.macros/expand-js-url-leg"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01expand-js-url-leg"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-into
 inline vs.macros/-acc0
 inline vs.macros/-kw
@@ -46,8 +63,5 @@ inline vs.macros/-make-map
 inline vs.macros/-make-vector
 inline vs.macros/-sym
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/expand-js-url-leg" ["s"] [1 :let "ss" [2 :call "vs.macros/-sym" [3 :const :other]] [4 :let "i" [5 :call "vs.macros/-sym" [6 :const :other]] [7 :let "r" [8 :call "vs.macros/-sym" [9 :const :other]] [10 :let "j" [11 :call "vs.macros/-sym" [12 :const :other]] [13 :let "h" [14 :call "vs.macros/-sym" [15 :const :other]] [16 :let "k" [17 :call "vs.macros/-sym" [18 :const :other]] [19 :let "bnd" [20 :call "vs.macros/-make-vector" [21 :call "vs.macros/-acc-into" [22 :call "vs.macros/-acc-into" [23 :call "vs.macros/-acc0"] [24 :call "vs.macros/-vec6" [25 :var "ss"] [26 :var "s"] [27 :var "i"] [28 :call "vs.macros/-list3" [29 :call "vs.macros/-sym" [30 :const :other]] [31 :var "ss"] [32 :const :other]] [33 :var "r"] [34 :call "vs.macros/-list3" [35 :call "vs.macros/-sym" [36 :const :other]] [37 :var "ss"] [38 :call "vs.macros/-list3" [39 :call "vs.macros/-sym" [40 :const :other]] [41 :var "i"] [42 :const 3]]]]] [43 :call "vs.macros/-vec6" [44 :var "j"] [45 :call "vs.macros/-list3" [46 :call "vs.macros/-sym" [47 :const :other]] [48 :var "r"] [49 :const :other]] [50 :var "h"] [51 :call "vs.macros/-list4" [52 :call "vs.macros/-sym" [53 :const :other]] [54 :call "vs.macros/-lt0" [55 :var "j"]] [56 :var "r"] [57 :call "vs.macros/-list4" [58 :call "vs.macros/-sym" [59 :const :other]] [60 :var "r"] [61 :const 0] [62 :var "j"]]] [63 :var "k"] [64 :call "vs.macros/-list3" [65 :call "vs.macros/-sym" [66 :const :other]] [67 :var "h"] [68 :const :other]]]]] [69 :let "body" [70 :call "vs.macros/-make-map" [71 :call "vs.macros/-acc-into" [72 :call "vs.macros/-acc-into" [73 :call "vs.macros/-acc0"] [74 :call "vs.macros/-vec6" [75 :call "vs.macros/-kw" [76 :const :other]] [77 :var "ss"] [78 :call "vs.macros/-kw" [79 :const :other]] [80 :call "vs.macros/-list4" [81 :call "vs.macros/-sym" [82 :const :other]] [83 :var "ss"] [84 :const 0] [85 :call "vs.macros/-list3" [86 :call "vs.macros/-sym" [87 :const :other]] [88 :var "i"] [89 :const 1]]] [90 :call "vs.macros/-kw" [91 :const :other]] [92 :var "h"]]] [93 :call "vs.macros/-vec6" [94 :call "vs.macros/-kw" [95 :const :other]] [96 :call "vs.macros/-list4" [97 :call "vs.macros/-sym" [98 :const :other]] [99 :call "vs.macros/-lt0" [100 :var "k"]] [101 :var "h"] [102 :call "vs.macros/-list4" [103 :call "vs.macros/-sym" [104 :const :other]] [105 :var "h"] [106 :const 0] [107 :var "k"]]] [108 :call "vs.macros/-kw" [109 :const :other]] [110 :call "vs.macros/-list4" [111 :call "vs.macros/-sym" [112 :const :other]] [113 :call "vs.macros/-lt0" [114 :var "k"]] [115 :const :other] [116 :call "vs.macros/-list3" [117 :call "vs.macros/-sym" [118 :const :other]] [119 :var "h"] [120 :call "vs.macros/-list3" [121 :call "vs.macros/-sym" [122 :const :other]] [123 :var "k"] [124 :const 1]]]] [125 :call "vs.macros/-kw" [126 :const :other]] [127 :call "vs.macros/-list4" [128 :call "vs.macros/-sym" [129 :const :other]] [130 :call "vs.macros/-lt0" [131 :var "j"]] [132 :const :other] [133 :call "vs.macros/-list3" [134 :call "vs.macros/-sym" [135 :const :other]] [136 :var "r"] [137 :var "j"]]]]]] [138 :call "vs.macros/-list3" [139 :call "vs.macros/-sym" [140 :const :other]] [141 :var "bnd"] [142 :var "body"]]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -3,10 +3,23 @@ name vs.jit-wasm/mark-self-funcidx
 source src/vs/jit_wasm.vs
 span sha256:dbf0e91e4f1bf6c4bb146a4afaaf709df230d6c0e1faf5b2bfea78b6e6db3486 93
 module fn fn.wasm sha256:7c4a0f9fc5da75b88f1ef07614e8251045b54b8930d1e1e8558d3cb0efebdd9f 546 kind=1
+module meta meta.wasm sha256:ef359b799e4377ebb44146b1ce9c5a0658be58001442cdbabf7b702eaa0b2135 687 kind=0
 leaf fn 0 "_wbSlab"
+leaf meta 0 "vs.jit-wasm/mark-self-funcidx"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mark-self-funcidx"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01idx"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/mark-self-funcidx" ["mb" "idx"] [1 :let "_" [2 :if [3 :any "op interop-prop"] [4 :call "vs.jit-wasm/frame-set-slot-offset" [5 :var "mb"] [6 :const 35] [7 :var "idx"]] [8 :const nil]] [9 :const nil]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

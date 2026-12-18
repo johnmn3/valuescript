@@ -2,19 +2,35 @@ vs-record 1
 name vs.analyzer/zh-const-arg?
 source src/vs/analyzer.vs
 span sha256:f2a53274dc408c1655a22fd7b1490ccebc3816ba7176049d13faf1d14d502804 423
-module fn fn.wasm sha256:8f8e9f03ab0bc60be4ed1a2958ae993c501ff7d8a30e36b7420008a07051ddab 1930 kind=1
+module fn fn.wasm sha256:a1848bff2521d4b48dc3ff0dfe8e71c2890fe2d95c00f763b1b3d8124ceb8031 2190 kind=1
+module meta meta.wasm sha256:ad9a206f32616bc1979e40616a809ca491f1f376d9352f466e716a8e3b9fdff1 694 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "values-equal"
-leaf fn 3 "--vs-redef/"
-leaf fn 4 "str"
-leaf fn 5 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 6 "vs.analyzer-scope/nsc-core-referred?"
-leaf fn 7 "vs.analyzer/form-set?"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "--vs-redef/"
+leaf fn 6 "str"
+leaf fn 7 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 8 "vs.analyzer-scope/nsc-core-referred?"
+leaf fn 9 "vs.analyzer/form-set?"
+leaf meta 0 "vs.analyzer/zh-const-arg?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01zh-const-arg?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01locals"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-local?
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer-scope/nsc-core-referred?"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/zh-const-arg?" ["x" "locals" "ns"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :if [4 :any "no-axiom nil?"] [5 :if [6 :let "or__0" [7 :call "vs.analyzer/f1-local?" [8 :var "locals"] [9 :any "no-axiom reader-symbol-name"]] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :call "vs.analyzer-scope/nsc-defs-has?" [14 :var "ns"] [15 :any "str of other than a text and a raw number"]]]] [16 :const :false] [17 :call "vs.analyzer-scope/nsc-core-referred?" [18 :var "ns"] [19 :any "no-axiom reader-symbol-name"]]] [20 :const :false]] [21 :any "no-axiom not"]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :boolean]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

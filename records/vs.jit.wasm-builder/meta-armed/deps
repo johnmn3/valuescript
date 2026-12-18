@@ -1,0 +1,12 @@
+clojure.core/merge
+deref
+identical?
+list
+nil?
+nth
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.jit.wasm-builder/meta-pending
+vs.macros/defn-core

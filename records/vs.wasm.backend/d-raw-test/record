@@ -2,21 +2,39 @@ vs-record 1
 name vs.wasm.backend/d-raw-test
 source src/vs/wasm/backend.vs
 span sha256:5a916d930040d70ba639587f7d741ebc093a5e116b38820503d8641aed70793b 316
-module fn fn.wasm sha256:9383213ef99caa588b73b8e2394331bde74a9bd5d9f2d228bc859f62d7cc82d4 599 kind=1
-leaf fn 0 "\x01wasm\x00if"
-leaf fn 1 "\x02:-"
-leaf fn 2 "\x02:i32"
-leaf fn 3 "vs.wasm.backend/d-acc-test"
-leaf fn 4 "\x01wasm\x00<u"
-leaf fn 5 "\x01wasm\x00-"
-leaf fn 6 "\x01wasm\x00i32-load"
-leaf fn 7 "\x02:offset"
-leaf fn 8 "vs.compiler-utils/dsl-list4"
-leaf fn 9 "vs.compiler-utils/dsl-list3"
-leaf fn 10 "vs.compiler-utils/dsl-list6"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-raw-test" ["lw"] [1 :call "vs.compiler-utils/dsl-list6" [2 :any "op quote"] [3 :const :kw] [4 :const :kw] [5 :call "vs.wasm.backend/d-acc-test" [6 :var "lw"]] [7 :call "vs.compiler-utils/dsl-list3" [8 :any "op quote"] [9 :call "vs.compiler-utils/dsl-list3" [10 :any "op quote"] [11 :call "vs.compiler-utils/dsl-list4" [12 :any "op quote"] [13 :var "lw"] [14 :const :kw] [15 :const 4]] [16 :const 1]] [17 :const 2]] [18 :const 0]]]
-cost none :any 2
+module fn fn.wasm sha256:db1f9479d835a9d14325baadff1f956ee777bfd5e56aa6811bba407b01db6aff 587 kind=1
+module meta meta.wasm sha256:b7ccda664c6f7dde9ca8cb6900a728ce901cd7c41c6a43e92d5055d8019648cf 825 kind=0
+leaf fn 0 "vs.wasm.backend/d-acc-test"
+leaf fn 1 "\x01wasm\x00i32-load"
+leaf fn 2 "\x02:offset"
+leaf fn 3 "vs.core/rt-flist4"
+leaf fn 4 "\x01wasm\x00-"
+leaf fn 5 "vs.core/rt-flist3"
+leaf fn 6 "\x01wasm\x00<u"
+leaf fn 7 "\x01wasm\x00if"
+leaf fn 8 "\x02:-"
+leaf fn 9 "\x02:i32"
+leaf fn 10 "vs.core/rt-flist6"
+leaf meta 0 "vs.wasm.backend/d-raw-test"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-raw-test"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-raw-test: local lw (its DSL name) is a RAW array \xe2\x80\x94 a builder whose class word @+4 is exactly 1 or 2"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01lw"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list4
+inline vs.compiler-utils/dsl-list6
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist6"]]]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,14 +2,27 @@ vs-record 1
 name vs.analyzer/scope-local
 source src/vs/analyzer.vs
 span sha256:6916d6110fcd5ee621dcc1960d9f2248f339360d1e3cb719c39ffe46665806ec 174
-module fn fn.wasm sha256:40036b755a78b1d7c9840b622273fc700f1fe588f24fbee1419f37def0376ece 690 kind=1
+module fn fn.wasm sha256:8e12037ca5de550b3822ec51f081c4de24ee703606b65be96bedf3112a9b0dcc 712 kind=1
+module meta meta.wasm sha256:94cd1c58b8026ae587c545ab6b03c0ef0e6b84f7fcc2f7bdf4f4620f97789220 679 kind=0
 leaf fn 0 "vs.analyzer-scope/sc-lookup"
 leaf fn 1 "vs.analyzer-scope/bind-scope"
 leaf fn 2 "local"
-leaf fn 3 "values-equal"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/scope-local" ["scope" "name"] [1 :let "l" [2 :call "vs.analyzer-scope/sc-lookup" [3 :var "scope"] [4 :var "name"]] [5 :if [6 :any "no-axiom nil?"] [7 :const nil] [8 :if [9 :any "no-axiom ="] [10 :var "l"] [11 :const nil]]]]]
-cost none :callee 2
+leaf fn 3 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/scope-local"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01scope-local"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01scope"
+leaf meta 10 "\x01name"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t0] [:any :ambiguous]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

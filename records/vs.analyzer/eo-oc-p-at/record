@@ -2,15 +2,30 @@ vs-record 1
 name vs.analyzer/eo-oc-p-at
 source src/vs/analyzer.vs
 span sha256:80b1a24a457a5b5617b2e90a7edab72c9b7f4d26e830749aea1207d1d4129bde 301
-module fn fn.wasm sha256:60f1cfef4f0c2b23ef3b2a567a7225de2abab898ee08b80edf4449a479ce6ae6 1190 kind=1
+module fn fn.wasm sha256:505e2a4ad13f296a8de3a0ee7db39f6b1bfd333e3d952297a7e7fd3f0ec65f92 2672 kind=1
+module meta meta.wasm sha256:a6840be40192756e96582a11b1059467f712baf2f7a1c9bc3081b630e67a380d 670 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "values-equal"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/eo-oc-p-at"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-oc-p-at"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01P"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-bare-sym-name
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
 typed 0 any,any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-oc-p-at" ["x" "P"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["k" [4 :const 1]] ["at" [5 :const -1]]] [6 :if [7 :any "no-axiom <"] [8 :if [9 :any "no-axiom ="] [10 :if [11 :any "no-axiom <"] [12 :recur [13 :any "no-axiom +"] [14 :any "no-axiom -"]] [15 :const -2]] [16 :recur [17 :any "no-axiom +"] [18 :var "at"]]] [19 :var "at"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

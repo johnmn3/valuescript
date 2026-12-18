@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-print-reduced
 source src/vs/core.vs
-span sha256:351e1db2e7bf89f7091df22dbbe5ef521d4383ef850518182119aabde1fd76ea 240
+span sha256:d8def1e4792588c33d3d7351a30b9ce5b9d8f3d8f2a2f2c4239fef7140d63890 280
 module fn fn.wasm sha256:eacc41c923cc60f976f6d80529abb5040701189c795353e75844504cfc410eba 600 kind=1
+module meta meta.wasm sha256:53a52a6257af255cef6bdfc3fa63ee330342f06cbe0d5e45b72b7545d869b0cb 670 kind=0
 leaf fn 0 "#object[clojure.lang.Reduced 0x"
 leaf fn 1 "vs.core/rt-addr"
 leaf fn 2 "vs.core/prog-h-fmt-hex32"
@@ -10,9 +11,20 @@ leaf fn 3 "vs.core/rt-scat"
 leaf fn 4 " {:status :ready, :val "
 leaf fn 5 "vs.core/prog-h-print1"
 leaf fn 6 "}]"
+leaf meta 0 "vs.core/prog-h-print-reduced"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-print-reduced"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/frame-slot-offset"]]] [:any [:no-summary "vs.core/rt-scat"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-print-reduced" ["x"] [1 :any "no-axiom vs.core/rt-scat"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -3,11 +3,23 @@ name vs.jit-wasm/uni-self-slot
 source src/vs/jit_wasm.vs
 span sha256:53560a0efafe8ab3f4399df45a84d5c33ed2f0a5162683269aef31e25292fba6 73
 module fn fn.wasm sha256:556c88fd1eb3b994f1b0bef088d508732f5e941f2d678f0b5b53a25ba735e760 539 kind=1
+module meta meta.wasm sha256:4dd8880cfd9c980a12c39175026a5fa9ca399e7128056c672df8ff08f1d6a917 665 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "_selfSlot"
+leaf meta 0 "vs.jit-wasm/uni-self-slot"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01uni-self-slot"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "_selfSlot"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/uni-self-slot" ["mb"] [1 :if [2 :any "no-axiom nil?"] [3 :const 0] [4 :any "op interop-prop"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

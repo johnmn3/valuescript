@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-ea-wake-all!
 source src/vs/core.vs
-span sha256:c74593642f54e6c8682f04ba4c6e3402c7eaede082ed99734edc890bfaf2ad63 455
-module fn fn.wasm sha256:62db6e40d50850af638810a87ab67a3b3d69ed2a0a9e9cadda528b824369c2ca 1438 kind=1
+span sha256:a938a776e614aef65480290dfaf443ff3ab3b26f0cba23e420f20d1c2117c75e 495
+module fn fn.wasm sha256:6b278419079d976f8e2555aa2eee503d62b472764c72b0f649e1ddfed30998bd 2752 kind=1
+module meta meta.wasm sha256:e78c70dd89e036b32cd196082d31542c3ac370fd85bf8d6ad3230db2948fe364 652 kind=0
 leaf fn 0 " vs-arr-parked"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -11,20 +12,34 @@ leaf fn 4 "vs.core/rt-atom-new"
 leaf fn 5 "vs.core/rt-var-put-absent!"
 leaf fn 6 "js/kr.runtime_deref"
 leaf fn 7 "vs.core/rt-vcount"
-leaf fn 8 "values-equal"
-leaf fn 9 "vs.core/rt-nil"
-leaf fn 10 "js/kr.runtime_cas_BANG"
-leaf fn 11 "vs.core/rt-seqat"
-leaf fn 12 "pc"
-leaf fn 13 "vs.core/rt-atom-meta-get"
-leaf fn 14 "vs.core/prog-h-ea-take!"
-leaf fn 15 "vs.core/prog-h-ea-skipped+!"
-leaf fn 16 "vs.core/prog-h-ea-relin!"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "vs.core/rt-nil"
+leaf fn 11 "js/kr.runtime_cas_BANG"
+leaf fn 12 "vs.core/rt-seqat"
+leaf fn 13 "pc"
+leaf fn 14 "vs.core/rt-atom-meta-get"
+leaf fn 15 "vs.core/prog-h-ea-take!"
+leaf fn 16 "vs.core/num-gt"
+leaf fn 17 "vs.core/num-sub"
+leaf fn 18 "vs.core/prog-h-ea-skipped+!"
+leaf fn 19 "vs.core/prog-h-ea-relin!"
+leaf fn 20 "vs.core/num-lt"
+leaf meta 0 "vs.core/prog-h-ea-wake-all!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-ea-wake-all!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ea-parked
 inline vs.core/prog-h-ea-wake1
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-nil"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-ea-wake-all!" [] [1 :let "pa" [2 :any "no-axiom vs.core/prog-h-ea-parked"] [3 :loop [] [4 :let "q" [5 :any "op call"] [6 :let "n" [7 :any "no-axiom vs.core/rt-vcount"] [8 :if [9 :any "no-axiom ="] [10 :any "no-axiom vs.core/rt-nil"] [11 :if [12 :any "no-axiom ="] [13 :let "_" [14 :loop [["j" [15 :const 0]]] [16 :if [17 :any "no-axiom <"] [18 :let "_'1" [19 :any "no-axiom vs.core/prog-h-ea-wake1"] [20 :recur [21 :any "no-axiom +"]]] [22 :any "no-axiom vs.core/rt-nil"]]] [23 :recur]] [24 :recur]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

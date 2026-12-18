@@ -2,19 +2,34 @@ vs-record 1
 name vs.analyzer/ty-unify-any-fn!
 source src/vs/analyzer.vs
 span sha256:542729402793805aa10ebddd2bb59f023be4ed3b61dcae019723a90beeb475d0 265
-module fn fn.wasm sha256:e0553fd5c4d0b083186ac655ac0740b220f80e37a5c93eef5827e7a33c813dc0 731 kind=1
+module fn fn.wasm sha256:72d66307d6594b8299c1de49166037785323c60917b1a97a08bca2f92e3b1128 877 kind=1
+module meta meta.wasm sha256:399f3711a8ca81471eeb46a1bf101368847173a792a67300d96fe59c79e9940d 683 kind=0
 leaf fn 0 "nth"
 leaf fn 1 ":multimethod"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 ":any"
 leaf fn 4 ":call-any"
 leaf fn 5 "vs.core/rt-vec-lit"
-leaf fn 6 "count"
-leaf fn 7 "vs.analyzer/ty-unify!"
+leaf fn 6 "vs.core/rt-count-raw"
+leaf fn 7 "vs.core/char-count"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.analyzer/ty-unify!"
+leaf meta 0 "vs.analyzer/ty-unify-any-fn!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-unify-any-fn!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01an"
+leaf meta 10 "\x01f"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-any
 type 1 [:fn [[:none :none] :nil]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-unify-any-fn!" ["an" "f"] [1 :let "res" [2 :if [3 :any "no-axiom ="] [4 :var "an"] [5 :call "vs.analyzer/ty-any" [6 :const :other]]] [7 :loop [["i" [8 :const 1]]] [9 :if [10 :any "no-axiom <"] [11 :let "_" [12 :call "vs.analyzer/ty-unify!" [13 :any "dom nth"] [14 :var "res"]] [15 :recur [16 :any "no-axiom +"]]] [17 :const nil]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

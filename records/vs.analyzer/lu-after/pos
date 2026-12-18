@@ -1,14 +1,14 @@
 == fn
 vs-pos 1 relative
-b0+15 2 2 19 2 36
-b0+23 2 2 11 2 37 vs.analyzer/lu-sym
-b0+35 2 2 3 3 124
-b0+37 2 3 65 3 80 vs.analyzer/lu-sym
-b0+47 2 3 50 3 115 vs.analyzer/accumulator-2
-b0+49 2 3 94 3 113 vs.analyzer/accumulator-2
-b0+65 2 3 81 3 114
-b0+69 2 3 50 3 115 vs.analyzer/accumulator-2
-b0+87 2 3 35 3 119 vs.analyzer/lu-drops-onto
-b0+403 2 3 16 3 122
-b0+409 2 3 5 3 123
-b0+413 0 0 0 0 0
+b0+31 2 2 19 2 36
+b0+39 2 2 11 2 37 vs.analyzer/lu-sym
+b0+51 2 2 3 3 160
+b0+53 2 3 89 3 104 vs.analyzer/lu-sym
+b0+63 2 3 74 3 151 vs.analyzer/accumulator-2
+b0+65 2 3 130 3 149 vs.analyzer/accumulator-2
+b0+81 2 3 105 3 150
+b0+85 2 3 74 3 151 vs.analyzer/accumulator-2
+b0+103 2 3 59 3 155 vs.analyzer/lu-drops-onto
+b0+612 2 3 28 3 158
+b0+618 2 3 5 3 159
+b0+622 0 0 0 0 0

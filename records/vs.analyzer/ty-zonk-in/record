@@ -3,10 +3,23 @@ name vs.analyzer/ty-zonk-in
 source src/vs/analyzer.vs
 span sha256:6b21518e55553621708d1ddf42b30a4f110db819a498564efbc715b352114d89 67
 module fn fn.wasm sha256:15ec791834445640a5ad924454223930c78a6f7b2646c4e2bcea0a0df63e5469 515 kind=1
+module meta meta.wasm sha256:12046e66cc2382fbd3f31bb2fe6a1d879626d3e0b56eb92458c64c100f5c43d9 672 kind=0
 leaf fn 0 "vs.analyzer/ty-zk"
+leaf meta 0 "vs.analyzer/ty-zonk-in"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-zonk-in"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sub"
+leaf meta 10 "\x01t"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Conj t10 t1 t11] [:Conj t12 t1 t13] [:Conj t14 t1 t15] [:Conj t2 t3 t4] [:Conj t5 t6 t7] [:Conj t8 t1 t9] [:Counted t14] [:Counted t1] [:Counted t3] [:Get t0 t1 [:or :nil t1]] [:Join [:tuple :string] t4 t2] [:Join [:tuple] t11 t10] [:Join [:tuple] t13 t12] [:Join [:tuple] t15 t14] [:Join [:tuple] t7 t5] [:Join [:tuple] t9 t8] [:Join [:vec t16] [:vec t3] [:tuple]] [:Seqable t1 t1] [:Seqable t14 t3] [:Seqable t3 t6] [:Seqable t5 t16]] [:fn [[t0 t1] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-zonk-in" ["sub" "t"] [1 :let "z" [2 :call "vs.analyzer/ty-zk" [3 :var "sub"] [4 :var "t"]] [5 :if [6 :any "no-axiom nil?"] [7 :var "t"] [8 :var "z"]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

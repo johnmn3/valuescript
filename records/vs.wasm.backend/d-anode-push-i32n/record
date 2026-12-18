@@ -2,18 +2,37 @@ vs-record 1
 name vs.wasm.backend/d-anode-push-i32n
 source src/vs/wasm/backend.vs
 span sha256:1089252f2f13d180a6f3f2f4f3702286ca8fe80cd9f86515f40d69577e5d1bd5 209
-module fn fn.wasm sha256:4c59a5caa4c328398e6fa897439ac719878a5edc44755c942aadc22cb5c97890 671 kind=1
+module fn fn.wasm sha256:4c8b74fdd15121127b9dba501ba2cec54e2673d4e57196367b885ea345437d18 623 kind=1
+module meta meta.wasm sha256:f788070c780ab32932559b5a3221e7b525241f184737f60d457777be1a2624a3 827 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/fn-ctor-fi"
-leaf fn 2 "vs.wasm.backend/d-host-operand-c"
-leaf fn 3 "vs.compiler-utils/dsl-list1"
-leaf fn 4 "vs.wasm.backend/callee"
-leaf fn 5 "vs.compiler-utils/dsl-list*"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "vs.wasm.backend/d-host-operand-c"
+leaf fn 4 "vs.core/rt-flist1"
+leaf fn 5 "vs.wasm.backend/callee"
+leaf fn 6 "vs.compiler-utils/dsl-list*"
+leaf meta 0 "vs.wasm.backend/d-anode-push-i32n"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-anode-push-i32n"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-anode-push-i32n: the operand through k.uz (fncbase+3), NIL/0 -> 0"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01node"
+leaf meta 13 "\x01env"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list1
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-anode-push-i32n" ["cx" "node" "env"] [1 :call "vs.wasm.backend/call-fi" [2 :var "cx"] [3 :any "no-axiom +"] [4 :call "vs.compiler-utils/dsl-list1" [5 :call "vs.wasm.backend/d-host-operand-c" [6 :var "cx"] [7 :var "node"] [8 :var "env"] [9 :const :false]]]]]
-cost none :any 3
-layout value
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

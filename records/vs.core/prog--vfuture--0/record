@@ -2,22 +2,34 @@ vs-record 1
 name vs.core/prog--vfuture--0
 source src/vs/core.vs
 span sha256:5ba39e24c5fc5166a3c9f03f711baabc2cb7dfb0b0a591dd382b0c8ca89ceac5 416
-module fn fn.wasm sha256:6b2d4f43e5db04f1a3895a5dc5eb24bca7d5c72f34083fe020b462a0c08d2ea3 881 kind=1
+module fn fn.wasm sha256:03bdb6953ea439b049136ef87d92ee5ef170b29c7a292eea6537e340cc134c59 973 kind=1
+module meta meta.wasm sha256:a75ec6369f0de8a34d3cdb7afbb9e877c3522e5c834debdf77e686b986eecae4 646 kind=0
 leaf fn 0 "vs.core/prog-h-mesh-active?"
 leaf fn 1 "vs.core/prog-h-signal-new"
-leaf fn 2 "vs.core/rt-map0"
-leaf fn 3 "\x02:vs-type"
-leaf fn 4 "java.util.concurrent.FutureTask"
-leaf fn 5 "vs.core/rt-passoc"
-leaf fn 6 "\x02:cell"
-leaf fn 7 "vs.core/rt-nil"
-leaf fn 8 "vs.core/rt-volatile-new"
-leaf fn 9 "\x02:thunk"
-leaf fn 10 "\x02:slot"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.core/rt-map0"
+leaf fn 4 "\x02:vs-type"
+leaf fn 5 "java.util.concurrent.FutureTask"
+leaf fn 6 "vs.core/rt-passoc"
+leaf fn 7 "\x02:cell"
+leaf fn 8 "vs.core/rt-nil"
+leaf fn 9 "vs.core/rt-volatile-new"
+leaf fn 10 "\x02:thunk"
+leaf fn 11 "\x02:slot"
+leaf meta 0 "vs.core/prog--vfuture--0"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--vfuture--0"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-vfuture-new
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-passoc"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--vfuture--0" [] [1 :if [2 :any "no-axiom vs.core/prog-h-mesh-active?"] [3 :let "g" [4 :any "no-axiom vs.core/prog-h-signal-new"] [5 :if [6 :any "no-axiom <"] [7 :any "no-axiom vs.core/prog-h-vfuture-new"] [8 :any "no-axiom vs.core/prog-h-vfuture-new"]]] [9 :any "no-axiom vs.core/prog-h-vfuture-new"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

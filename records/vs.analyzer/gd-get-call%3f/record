@@ -2,17 +2,31 @@ vs-record 1
 name vs.analyzer/gd-get-call?
 source src/vs/analyzer.vs
 span sha256:300a5503fd8d55bff006c26eb804bd4f1c02ab2c1f76eca556e678cefa95dbdf 179
-module fn fn.wasm sha256:5221d0df65f258d2f7f1d78ed9126519c054b5b59d36f88eaa62ccb0fba01d75 1132 kind=1
+module fn fn.wasm sha256:74abc62d98ccd0363d85b03d04e9c38aa04ff8676696e03b539cd2cb3b922c69 946 kind=1
+module meta meta.wasm sha256:45be15e7a020719cbe1b825c9ab0f6950c2a0b4efefe74424552f936d08144b7 709 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "get"
 leaf fn 3 "vs.analyzer/sbv-core-fn-head?"
 leaf fn 4 "vs.analyzer/java-lowering?"
-leaf fn 5 "vs.analyzer-scope/nsc-lang?"
+leaf meta 0 "vs.analyzer/gd-get-call?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01gd-get-call?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01head"
+leaf meta 10 "\x01form"
+leaf meta 11 "\x01scope"
+leaf meta 12 "\x01ns"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/gd-site?
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 [:or :nil t2] [:or :nil t3]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/gd-get-call?" ["head" "form" "scope" "ns"] [1 :if [2 :let "or__0" [3 :any "no-axiom ="] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom ="]]] [8 :if [9 :call "vs.analyzer/sbv-core-fn-head?" [10 :var "head"] [11 :const :other] [12 :var "scope"] [13 :var "ns"]] [14 :call "vs.analyzer/gd-site?" [15 :var "ns"]] [16 :const :false]] [17 :const :false]]]
-cost none :any 3
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t2]] :boolean]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

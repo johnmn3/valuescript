@@ -2,19 +2,36 @@ vs-record 1
 name vs.macros/-f1-sts
 source src/vs/macros.vs
 span sha256:519bc30fe94eace44a107e18b7df51443d1ff6bd534f911e77024b6f1996d98d 98
-module fn fn.wasm sha256:2c69f5326da83c7e02b912012bd88ce8eade6d707a4fc7f3f4f2024dfc4c9367 1027 kind=1
+module fn fn.wasm sha256:f10164afb905be9c5e185afb8a705919066dc7cb6f73af2c3b09364174c88418 1638 kind=1
+module meta meta.wasm sha256:ff87778fcb6d04da73f8f5ad43deceb43d031ca58c52a704f861ccad5921251c 708 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
-leaf fn 1 "vs.macros/-fnth"
-leaf fn 2 "vs.kernel-collections/reader_accum_new"
-leaf fn 3 "vs.form-runtime/isVector"
-leaf fn 4 "vs.form-runtime/isList"
-leaf fn 5 "vs.kernel-collections/reader_accum_push"
-leaf fn 6 "vs.form-runtime/makeVector"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "vs.kernel-collections/reader_accum_new"
+leaf fn 4 "vs.form-runtime/isVector"
+leaf fn 5 "vs.form-runtime/isList"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.kernel-collections/reader_accum_push"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.form-runtime/makeVector"
+leaf meta 0 "vs.macros/-f1-sts"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-f1-sts"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01cx"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc0
 inline vs.macros/-make-vector
 type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "undefined"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-f1-sts" ["cx"] [1 :if [2 :any "no-axiom >"] [3 :call "vs.macros/-fnth" [4 :var "cx"] [5 :const 6]] [6 :call "vs.macros/-make-vector" [7 :call "vs.macros/-acc0"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

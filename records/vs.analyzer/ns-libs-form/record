@@ -1,24 +1,38 @@
 vs-record 1
 name vs.analyzer/ns-libs-form
 source src/vs/analyzer.vs
-span sha256:e9955ce42aa4769c06a365ef4a5aa3e038244ca8924e00efde36e88b104ac5f1 345
-module fn fn.wasm sha256:1b7d9d91263d65aa8d9901bfe6e7ec05afb3cb8de93cc41e5c3debc3a9229175 881 kind=1
+span sha256:7de7293032357994858f5a17f2bd82b6bbf6bb5f7328ed2fbcb9b031e91c9239 357
+module fn fn.wasm sha256:947e13e47e445edb891ff6f6ecd84504faa683f3b6ce6431ea58911f7fdcebb0 1025 kind=1
+module meta meta.wasm sha256:5045ce04f0b6f13d05a56bd43a6c89247bba75165d6518382852aa9c336c628e 666 kind=0
 leaf fn 0 "prog-h-ns-load-libs!"
 leaf fn 1 "vs.core"
 leaf fn 2 "vs.reader-host/sym"
 leaf fn 3 ""
-leaf fn 4 "count"
-leaf fn 5 "values-equal"
-leaf fn 6 " "
-leaf fn 7 "nth"
-leaf fn 8 "str"
-leaf fn 9 "vs.analyzer/reader-accum-new"
-leaf fn 10 "vs.analyzer/reader-accum-push"
-leaf fn 11 "vs.analyzer/make-list"
+leaf fn 4 "vs.core/rt-count-raw"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 " "
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "nth"
+leaf fn 10 "str"
+leaf fn 11 "vs.analyzer/reader-accum-new"
+leaf fn 12 "vs.analyzer/reader-accum-push"
+leaf fn 13 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/ns-libs-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ns-libs-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01names"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-2
 type 1 [:all [t0] [[:Counted t0] [:Seqable t0 :string]] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ns-libs-form" ["names"] [1 :call "vs.analyzer/make-list" [2 :call "vs.analyzer/accumulator-2" [3 :call "vs.reader-host/sym" [4 :const :other] [5 :const :other]] [6 :loop [["i" [7 :const 0]] ["out" [8 :const :other]]] [9 :if [10 :any "no-axiom <"] [11 :recur [12 :any "no-axiom +"] [13 :any "no-axiom str"]] [14 :var "out"]]]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

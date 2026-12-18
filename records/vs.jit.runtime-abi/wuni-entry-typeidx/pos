@@ -1,11 +1,20 @@
 == fn
 vs-pos 1 relative
-b0+9 2 2 9 2 21
-b0+43 2 2 3 2 87 cond
-b0+45 2 2 22 2 48 vs.jit.runtime-abi/wuni-arity-typeidx
-b0+815 2 2 3 2 87 cond
-b0+816 2 2 49 2 60
-b0+906 2 2 3 2 87 cond
-b0+911 2 2 63 2 74
-b0+1001 2 2 3 2 87 cond
-b0+1011 0 0 0 0 0
+b0+108 2 2 9 2 21
+b0+114 2 2 3 2 87 cond
+b0+116 2 2 22 2 48 vs.jit.runtime-abi/wuni-arity-typeidx
+b0+214 2 2 3 2 87 cond
+b0+215 2 2 49 2 60
+b0+221 2 2 3 2 87 cond
+b0+226 2 2 63 2 74
+b0+232 2 2 3 2 87 cond
+b0+242 0 0 0 0 0
+b0+245 2 2 9 2 21
+b0+335 2 2 3 2 87 cond
+b0+337 2 2 22 2 48 vs.jit.runtime-abi/wuni-arity-typeidx
+b0+3163 2 2 3 2 87 cond
+b0+3164 2 2 49 2 60
+b0+3511 2 2 3 2 87 cond
+b0+3516 2 2 63 2 74
+b0+3863 2 2 3 2 87 cond
+b0+3873 0 0 0 0 0

@@ -2,50 +2,73 @@ vs-record 1
 name vs.wasm.backend/d-host-operand-c
 source src/vs/wasm/backend.vs
 span sha256:f6205b7ffdefc564b6ea7fdd89ffe9b8334b4bedb7609b0607a04e470edb6ff8 974
-module fn fn.wasm sha256:5fb38fb4697914b673ef397ceef78d621ee91b9bb6331374614dd92aea946ab9 3002 kind=1
+module fn fn.wasm sha256:05157486e354219cdc2489f5d9ce59378d0d6a0042df6482d734e68e21e9c64a 4963 kind=1
+module meta meta.wasm sha256:601f6883a7c1e7c424e0c5df6b1638693568005efe559a365c79cfda2dbe231e 1051 kind=0
 leaf fn 0 "vs.jit-wasm/w6-string-literal?"
 leaf fn 1 "vs.jit-wasm/-w1istr"
-leaf fn 2 "vs.wasm.backend/gap-mode"
-leaf fn 3 "lookup-value"
-leaf fn 4 "deref"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.jit.runtime-abi/uni-frame-env-mode"
-leaf fn 7 "UNI-GAP"
-leaf fn 8 "w1-emit-interned: no slab leaf"
-leaf fn 9 "println"
-leaf fn 10 "vs.jit-wasm/emit-gap"
-leaf fn 11 "\x02:dsl-gap"
-leaf fn 12 "vs.core/rt-kvmap-own"
-leaf fn 13 "throw-error"
-leaf fn 14 "vs.wasm.backend/__vs-session-exec?"
-leaf fn 15 "true?"
-leaf fn 16 "vs.wasm.backend/__vs-lit-intern"
-leaf fn 17 "vs.wasm.backend/d-emit-typed"
-leaf fn 18 "vs.compiler-utils/pair-form"
-leaf fn 19 "vs.compiler-utils/pair-mt"
-leaf fn 20 "vs.wasm.backend/host-type"
-leaf fn 21 "vs.wasm.backend/host-type-f64"
-leaf fn 22 "vs.compiler-utils/form-nth"
-leaf fn 23 "vs.jit-wasm/boolbox-abi"
-leaf fn 24 "vs.jit-wasm/w5-nilbool-kind"
-leaf fn 25 "vs.jit-wasm/boxnil-fi"
-leaf fn 26 "vs.jit-wasm/boxbool-fi"
-leaf fn 27 "vs.compiler-utils/dsl-list1"
-leaf fn 28 "vs.wasm.backend/callee"
-leaf fn 29 "vs.compiler-utils/dsl-list*"
-leaf fn 30 "vs.jit-wasm/wh-fi-box-i32"
-leaf fn 31 "vs.jit-wasm/uni-flag"
-leaf fn 32 "vs.wasm.backend/box-num-runtime-form"
-leaf fn 33 "vs.jit-wasm/wh-fi-box-f64"
-leaf fn 34 "w6-emit-host-operand: a non-offset, non-scalar operand"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.wasm.backend/gap-mode"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 9 "UNI-GAP"
+leaf fn 10 "w1-emit-interned: no slab leaf"
+leaf fn 11 "println"
+leaf fn 12 "vs.jit-wasm/emit-gap"
+leaf fn 13 "\x02:dsl-gap"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "throw-error"
+leaf fn 16 "vs.wasm.backend/__vs-session-exec?"
+leaf fn 17 "true?"
+leaf fn 18 "vs.wasm.backend/__vs-lit-intern"
+leaf fn 19 "vs.wasm.backend/d-emit-typed"
+leaf fn 20 "vs.form-runtime/formNth"
+leaf fn 21 "vs.wasm.backend/host-type"
+leaf fn 22 "vs.wasm.backend/host-type-f64"
+leaf fn 23 "vs.compiler-utils/form-nth"
+leaf fn 24 "vs.jit-wasm/boolbox-abi"
+leaf fn 25 "vs.jit-wasm/w5-nilbool-kind"
+leaf fn 26 "vs.core/num-gt"
+leaf fn 27 "vs.jit-wasm/boxnil-fi"
+leaf fn 28 "vs.jit-wasm/boxbool-fi"
+leaf fn 29 "vs.core/rt-flist1"
+leaf fn 30 "vs.wasm.backend/callee"
+leaf fn 31 "vs.compiler-utils/dsl-list*"
+leaf fn 32 "vs.jit-wasm/wh-fi-box-i32"
+leaf fn 33 "vs.jit-wasm/uni-flag"
+leaf fn 34 "vs.wasm.backend/box-num-runtime-form"
+leaf fn 35 "vs.jit-wasm/wh-fi-box-f64"
+leaf fn 36 "w6-emit-host-operand: a non-offset, non-scalar operand"
+leaf meta 0 "vs.wasm.backend/d-host-operand-c"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-host-operand-c"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w6-emit-host-operand-c: node's value as a slab offset -> its form. A raw nil / boolean (jw/w5-nilbool-kind) boxes as\x0a   nil / a boolean when canon? and the frame imported the boxers; canon? false keeps box_i32 for an operand whose box is\x0a   unboxed straight back (lane p667)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01node"
+leaf meta 13 "\x01env"
+leaf meta 14 "\x01canon?"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/pair-form
+inline vs.compiler-utils/pair-mt
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/canon-box-form
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-interned
 inline vs.wasm.backend/gap!
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:or :boolean :nil]] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-host-operand-c" ["cx" "node" "env" "canon?"] [1 :if [2 :call "vs.jit-wasm/w6-string-literal?" [3 :var "node"]] [4 :call "vs.wasm.backend/d-interned" [5 :var "node"]] [6 :let "r" [7 :call "vs.wasm.backend/d-emit-typed" [8 :var "cx"] [9 :var "node"] [10 :var "env"]] [11 :let "form" [12 :call "vs.compiler-utils/pair-form" [13 :var "r"]] [14 :let "mt" [15 :call "vs.compiler-utils/pair-mt" [16 :var "r"]] [17 :if [18 :any "no-axiom ="] [19 :var "form"] [20 :if [21 :any "no-axiom ="] [22 :var "form"] [23 :if [24 :any "no-axiom ="] [25 :let "k" [26 :if [27 :let "and__0" [28 :var "canon?"] [29 :if [30 :var "and__0"] [31 :call "vs.jit-wasm/boolbox-abi" [32 :call "vs.wasm.backend/cx-mb" [33 :var "cx"]]] [34 :var "and__0"]]] [35 :call "vs.jit-wasm/w5-nilbool-kind" [36 :var "node"] [37 :var "env"]] [38 :const 0]] [39 :if [40 :any "no-axiom >"] [41 :call "vs.wasm.backend/canon-box-form" [42 :var "cx"] [43 :var "form"] [44 :var "k"]] [45 :call "vs.wasm.backend/call-fi" [46 :var "cx"] [47 :call "vs.jit-wasm/wh-fi-box-i32"] [48 :call "vs.compiler-utils/dsl-list1" [49 :var "form"]]]]] [50 :if [51 :any "no-axiom ="] [52 :if [53 :call "vs.jit-wasm/uni-flag" [54 :call "vs.wasm.backend/cx-mb" [55 :var "cx"]]] [56 :call "vs.wasm.backend/box-num-runtime-form" [57 :var "cx"] [58 :var "form"]] [59 :call "vs.wasm.backend/call-fi" [60 :var "cx"] [61 :call "vs.jit-wasm/wh-fi-box-f64"] [62 :call "vs.compiler-utils/dsl-list1" [63 :var "form"]]]] [64 :call "vs.wasm.backend/gap!" [65 :const :other]]]]]]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] [:or :boolean :nil]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

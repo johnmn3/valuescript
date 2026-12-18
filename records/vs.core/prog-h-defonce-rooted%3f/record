@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-defonce-rooted?
 source src/vs/core.vs
-span sha256:ad17761ed54536e719c233e6e6faaec3cf2187d3e0e104676fddb093448d6698 272
-module fn fn.wasm sha256:54cd05b69cda9a4613e1a611154aceb0cd94c863c3d523d72b31a3e7ac04ceaf 969 kind=1
+span sha256:0541b95cfcd607ab7d1143b2f271ed2926308a4508038f3333a42556bb151612 312
+module fn fn.wasm sha256:8de79ae4d0bfa2d5b6d71d6b38eefbbc5cdd0ba498ee0e51f71857fb7b102f68 1355 kind=1
+module meta meta.wasm sha256:003f1eabb183cb72800ab11869d7c7dc23442c5ecf4c21195d8996e39a70fcf9 674 kind=0
 leaf fn 0 "vs.core/rt-var-row?"
 leaf fn 1 "vs.core/rt-var-root"
 leaf fn 2 "vs.core/rt-nil?"
@@ -10,11 +11,23 @@ leaf fn 3 "vs.core/prog-h-unbound?"
 leaf fn 4 "vs.core/rt-fn?"
 leaf fn 5 "vs.core/rt-var-flags"
 leaf fn 6 "vs.core/prog--bit-and--2"
-leaf fn 7 "values-equal"
-leaf fn 8 "vs.core/prog-h-has-root?"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "vs.core/prog-h-has-root?"
+leaf meta 0 "vs.core/prog-h-defonce-rooted?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-defonce-rooted?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-defonce-rooted?" ["v"] [1 :if [2 :any "no-axiom vs.core/rt-var-row?"] [3 :let "r" [4 :any "no-axiom vs.core/rt-var-root"] [5 :if [6 :any "no-axiom vs.core/rt-nil?"] [7 :const :false] [8 :if [9 :any "no-axiom vs.core/prog-h-unbound?"] [10 :const :false] [11 :if [12 :any "no-axiom vs.core/rt-fn?"] [13 :any "no-axiom ="] [14 :const :true]]]]] [15 :any "no-axiom vs.core/prog-h-has-root?"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

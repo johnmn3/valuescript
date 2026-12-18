@@ -2,33 +2,34 @@ vs-record 1
 name vs.wasm.backend/invoke-defns
 source src/vs/wasm/backend.vs
 span sha256:e62434becd46d51a277981e7d26fcf9735f37d7d964a3226a9db3f350be9558a 4105
-module fn fn.wasm sha256:baf1b55b8e896d6a6b4f6325883864ece84144338942d6fc3ee847f9f9ce9fae 4160 kind=1
-leaf fn 0 "less-or-equal"
-leaf fn 1 "vs.wasm.backend/__vs-session-exec?"
-leaf fn 2 "true?"
-leaf fn 3 "vs.compiler-utils/acc"
-leaf fn 4 "\x01c"
-leaf fn 5 "vs.compiler-utils/acc+"
-leaf fn 6 "\x02:-"
-leaf fn 7 "\x02:i32"
-leaf fn 8 "\x01b"
-leaf fn 9 "l"
+module fn fn.wasm sha256:fb84301594d1336fb3bf390b9f634cab2302da36321431c50367a2d274c29130 7342 kind=1
+module meta meta.wasm sha256:46f22578628ebd87d977aed08290b007ac3d666c58ec686cce4f4f475abf41b6 3061 kind=0
+leaf fn 0 "vs.wasm.backend/__vs-session-exec?"
+leaf fn 1 "true?"
+leaf fn 2 "vs.kernel-collections/reader_accum_new"
+leaf fn 3 "\x01c"
+leaf fn 4 "vs.kernel-collections/reader_accum_push"
+leaf fn 5 "\x02:-"
+leaf fn 6 "\x02:i32"
+leaf fn 7 "\x01b"
+leaf fn 8 "l"
+leaf fn 9 "vs.core/rt-lng-bits"
 leaf fn 10 "str"
 leaf fn 11 "vs.reader-host/sym"
 leaf fn 12 "\x01wasm\x00i32-load"
 leaf fn 13 "\x02:offset"
-leaf fn 14 "vs.compiler-utils/dsl-list4"
-leaf fn 15 "values-equal"
-leaf fn 16 "greater-than"
-leaf fn 17 "\x01wasm\x00do"
-leaf fn 18 "\x01wasm\x00when"
-leaf fn 19 "\x01wasm\x00not="
-leaf fn 20 "vs.compiler-utils/dsl-list3"
-leaf fn 21 "\x01wasm\x00unreachable"
-leaf fn 22 "vs.compiler-utils/dsl-list1"
-leaf fn 23 "\x01entry"
-leaf fn 24 "vs.compiler-utils/acc-list"
-leaf fn 25 "vs.compiler-utils/dsl-list*"
+leaf fn 14 "vs.core/rt-flist4"
+leaf fn 15 "\x01wasm\x00not="
+leaf fn 16 "vs.core/rt-flist3"
+leaf fn 17 "\x01wasm\x00unreachable"
+leaf fn 18 "vs.core/rt-flist1"
+leaf fn 19 "\x01wasm\x00when"
+leaf fn 20 "vs.form-runtime/makeList"
+leaf fn 21 "vs.form-runtime/formCount"
+leaf fn 22 "\x01entry"
+leaf fn 23 "vs.form-runtime/formNth"
+leaf fn 24 "vs.core/num-lt"
+leaf fn 25 "\x01wasm\x00do"
 leaf fn 26 "vs.wasm.backend/packed-body"
 leaf fn 27 "\x01wasm\x00defn"
 leaf fn 28 "\x01invoke-d0"
@@ -43,17 +44,43 @@ leaf fn 36 "identity"
 leaf fn 37 "invoke.d1"
 leaf fn 38 "invoke.d2"
 leaf fn 39 "invoke.d3"
-leaf fn 40 "vs.compiler-utils/acc-vec"
-leaf fn 41 "vs.core/rt-lng-bits"
-leaf fn 42 "vs.core/num-double"
+leaf fn 40 "vs.form-runtime/makeVector"
+leaf fn 41 "vs.core/num-le"
+leaf fn 42 "vs.core/num-sub"
+leaf fn 43 "vs.core/num-gt"
+leaf fn 44 "vs.core/num-equals"
+leaf fn 45 "vs.core/num-double"
+leaf meta 0 "vs.wasm.backend/invoke-defns"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01invoke-defns"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "THE ROW'S ENTRIES (model-migration U2.3 (2); dynamic-link-abi.md \xc2\xa74.1, \xc2\xa710a): under THE SESSION's exec\x0a   (`__vs-session-exec?`, program-runtime: ses_open's flag, the dev image's compile) a fn def's module of arity <= 8 also\x0a   exports the closure ABI's invoke.d0-d3 \xe2\x80\x94 `invoke.d<k>(cid, blk, a0 \xe2\x80\xa6 ak-1) -> i32` \xe2\x80\x94 so the loader can give the record\x0a   a row and its def's fn value (cid = the row) publishes through the Var: at arity <= 3 invoke.d<arity> calls $entry with\x0a   the args; at 4 \xe2\x80\xa6 8 invoke.d1 is the PACKED entry (packed-body, D0-32: the row the image's own 4-8-param fns use);\x0a   the other entries trap (`unreachable`: an arity the fn has not; the arity error is the program runtime's, not this\x0a   module's). Outside the session no module changes, so the records tree's bytes never move. Each entry's form is built\x0a   by two-argument pushes. m: the module's accumulator -> m\x0a   THE SESSION'S CLOSURES (Act 3 U2.4 Lane E, 2026-10-31; at every arity <= 8 since EVE-IN-LANDING-PLAN D6 \xe2\x80\x94 past 3 the\x0a   entries were `unreachable` and a closure of two captures and two params trapped the image; invoke.d1 at 4 \xe2\x80\xa6 8 serves\x0a   the closure of arity - 1 captures and the packed call, packed-body): invoke.d<k> for every k <= arity serves a CLO\x0a   block holding c = arity - k captures \xe2\x80\x94 a fn def's own value (the loader's clo0(R), no capture) at k = arity, and a\x0a   LIFTED closure (program-runtime clolift: its captures prepended to its params) at its argc, minted with its row by\x0a   d-emit-mkclo below. The block's capture count (+16) is checked against c (`unreachable` when it differs: an arity\x0a   error, never a capture read as an argument), then its captures (+24 + 4i, the 'clo ' block of closures.vs) are passed\x0a   first, then the k args. This is what THE LINK's chain arm does for a program closure (boot.vs THE LINK: PROGRAM\x0a   CLOSURES, `call member(caps\xe2\x80\xa6, args\xe2\x80\xa6)`): a row's entries are its chain. MEASURED before (probe a63ab7aa, m7 request\x0a   17): `(let [y 2 f (fn [x] (* x y))] (f 5))`'s lifted closure (params y x) exported invoke.d1 `unreachable` and\x0a   invoke.d2 `entry(a0 a1)`. The bytes are encode.vs invoke-bodies!'s and runtime_abi.vs invoke-bodies' (composed, Act 1\x0a   combined-cut list: Lane E's capture entries at arity <= 3 and Lane F's packed invoke.d1 at 4 \xe2\x80\xa6 8, disjoint arities)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01m"
+leaf meta 12 "\x01arity"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/acc
+inline vs.compiler-utils/acc+
+inline vs.compiler-utils/acc-list
+inline vs.compiler-utils/acc-vec
+inline vs.compiler-utils/dsl-list*
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list4
 inline vs.wasm.backend/invoke-export
 inline vs.wasm.backend/invoke-sym
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2] [[:Arith :sub t1 :long t2]] [:fn [[t0 t1] [:any [:no-summary "vs.compiler-utils/acc+"]]]]]
+type 1 [:all [t0 t1 t2] [[:Arith :sub t1 :long t2]] [:fn [[t0 t1] [:any [:no-summary "vs.kernel-collections/reader_accum_push"]]]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/invoke-defns" ["m" "arity"] [1 :if [2 :let "and__0" [3 :any "no-axiom <="] [4 :if [5 :var "and__0"] [6 :any "no-axiom true?"] [7 :var "and__0"]]] [8 :loop [["k" [9 :const 0]] ["m'1" [10 :var "m"]]] [11 :if [12 :any "no-axiom >"] [13 :var "m'1"] [14 :let "ps" [15 :loop [["i" [16 :const 0]] ["v" [17 :call "vs.compiler-utils/acc+" [18 :call "vs.compiler-utils/acc+" [19 :call "vs.compiler-utils/acc+" [20 :call "vs.compiler-utils/acc+" [21 :call "vs.compiler-utils/acc+" [22 :call "vs.compiler-utils/acc+" [23 :call "vs.compiler-utils/acc"] [24 :any "op quote"]] [25 :const :kw]] [26 :const :kw]] [27 :any "op quote"]] [28 :const :kw]] [29 :const :kw]]]] [30 :if [31 :any "no-axiom <"] [32 :recur [33 :any "no-axiom inc"] [34 :call "vs.compiler-utils/acc+" [35 :call "vs.compiler-utils/acc+" [36 :call "vs.compiler-utils/acc+" [37 :var "v"] [38 :call "vs.wasm.backend/lsym" [39 :var "i"]]] [40 :const :kw]] [41 :const :kw]]] [42 :var "v"]]] [43 :let "c" [44 :any "no-axiom -"] [45 :let "capc" [46 :call "vs.compiler-utils/dsl-list4" [47 :any "op quote"] [48 :any "op quote"] [49 :const :kw] [50 :const 16]] [51 :let "body" [52 :if [53 :let "and__0'1" [54 :any "no-axiom <="] [55 :if [56 :var "and__0'1"] [57 :any "no-axiom not"] [58 :var "and__0'1"]]] [59 :call "vs.compiler-utils/dsl-list3" [60 :any "op quote"] [61 :call "vs.compiler-utils/dsl-list3" [62 :any "op quote"] [63 :if [64 :any "no-axiom ="] [65 :var "capc"] [66 :call "vs.compiler-utils/dsl-list3" [67 :any "op quote"] [68 :var "capc"] [69 :var "c"]]] [70 :call "vs.compiler-utils/dsl-list1" [71 :any "op quote"]]] [72 :call "vs.compiler-utils/dsl-list*" [73 :any "op quote"] [74 :call "vs.compiler-utils/acc-list" [75 :loop [["i'1" [76 :const 0]] ["a" [77 :call "vs.compiler-utils/acc"]]] [78 :if [79 :any "no-axiom <"] [80 :recur [81 :any "no-axiom inc"] [82 :call "vs.compiler-utils/acc+" [83 :var "a"] [84 :call "vs.compiler-utils/dsl-list4" [85 :any "op quote"] [86 :any "op quote"] [87 :const :kw] [88 :any "no-axiom +"]]]] [89 :loop [["j" [90 :const 0]] ["a'1" [91 :var "a"]]] [92 :if [93 :any "no-axiom <"] [94 :recur [95 :any "no-axiom inc"] [96 :call "vs.compiler-utils/acc+" [97 :var "a'1"] [98 :call "vs.wasm.backend/lsym" [99 :var "j"]]]] [100 :var "a'1"]]]]]]]] [101 :if [102 :let "and__0'2" [103 :any "no-axiom ="] [104 :if [105 :var "and__0'2"] [106 :any "no-axiom >"] [107 :var "and__0'2"]]] [108 :call "vs.wasm.backend/packed-body" [109 :var "arity"]] [110 :call "vs.compiler-utils/dsl-list1" [111 :any "op quote"]]]] [112 :recur [113 :any "no-axiom inc"] [114 :call "vs.compiler-utils/acc+" [115 :var "m'1"] [116 :call "vs.compiler-utils/acc-list" [117 :call "vs.compiler-utils/acc+" [118 :call "vs.compiler-utils/acc+" [119 :call "vs.compiler-utils/acc+" [120 :call "vs.compiler-utils/acc+" [121 :call "vs.compiler-utils/acc+" [122 :call "vs.compiler-utils/acc"] [123 :any "op quote"]] [124 :call "vs.wasm.backend/invoke-sym" [125 :var "k"]]] [126 :call "vs.wasm.backend/invoke-export" [127 :var "k"]]] [128 :call "vs.compiler-utils/acc-vec" [129 :var "ps"]]] [130 :var "body"]]]]]]]]]]] [131 :var "m"]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

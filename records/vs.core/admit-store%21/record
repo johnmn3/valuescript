@@ -1,0 +1,74 @@
+vs-record 1
+name vs.core/admit-store!
+source src/vs/core.vs
+span sha256:f0ea95310feee53fa429247a2ac999db975db4489c712bc2098a2ea4ad36a0b5 1489
+module fn fn.wasm sha256:484364cd13bb482b5a7d118023837bf1ac67c1c1da38a5cf2c01d379417025db 4262 kind=1
+module meta meta.wasm sha256:4f453bd2079a757ca620d28eae96fbb2e7ae139e14263c13d7969aefb138b6a2 684 kind=0
+leaf fn 0 "vs.core/prog-h-caps-row"
+leaf fn 1 "vs.core/rt-var-text"
+leaf fn 2 "vs.core/rt-ssub-r"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "vs.core/rt-nil"
+leaf fn 5 "vs.core/prog--vec--1"
+leaf fn 6 "vs.cap/*ceiling*"
+leaf fn 7 "vs.core/rt-var-find"
+leaf fn 8 "vs.cap/top"
+leaf fn 9 "identical?"
+leaf fn 10 "vs.core/prog--count--1"
+leaf fn 11 "vs.core/num-equals"
+leaf fn 12 "vs.core/num-gt"
+leaf fn 13 "vs.core/prog--assoc--3"
+leaf fn 14 "make-fn-value"
+leaf fn 15 "\x02:vs/caps"
+leaf fn 16 "vs.core/prog--set--1"
+leaf fn 17 "vs.core/prog--alter-meta!--4"
+leaf fn 18 "an unknown row"
+leaf fn 19 "vs.core/rt-lng-bits"
+leaf fn 20 "vs.core/num-lt"
+leaf fn 21 "vs.core/prog--nth--2"
+leaf fn 22 "vs.core/prog--contains?--2"
+leaf fn 23 "identity"
+leaf fn 24 "CAP REFUSED: "
+leaf fn 25 " stores into "
+leaf fn 26 " a value reaching "
+leaf fn 27 " outside the ceiling in force"
+leaf fn 28 "str"
+leaf fn 29 "\x02:vs/refused"
+leaf fn 30 "\x02:capability"
+leaf fn 31 "\x02:where"
+leaf fn 32 "vs.core/rt-kvmap-own"
+leaf fn 33 "vs.core/prog--ex-info--2"
+leaf fn 34 "throw-error"
+leaf fn 35 " a value of unknown row; its published row #{"
+leaf fn 36 ""
+leaf fn 37 " "
+leaf fn 38 "vs.core/prog--pr-str--1"
+leaf fn 39 "}"
+leaf fn 40 " widens "
+leaf fn 41 " by "
+leaf fn 42 "; its published row #{"
+leaf fn 43 "vs.core/rt-scat"
+leaf meta 0 "vs.core/admit-store!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01admit-store!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "\x01row"
+leaf meta 11 "\x01where"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline vs.core/prog-h-caps-ceiling
+inline vs.core/prog-h-caps-join
+inline vs.core/prog-h-caps-open?
+inline vs.core/prog-h-caps-outside
+inline vs.core/prog-h-caps-refuse
+type 1 [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-seq-from"]] :string] [:any :call-any]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

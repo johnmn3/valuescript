@@ -1,46 +1,63 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-test-node
 source src/vs/jit_wasm.vs
-span sha256:5e642c03cb70d9830b1e0f58fe77ce15e24e1d7154d0889643b6ae7e3ea195f2 3421
-module fn fn.wasm sha256:aed875293839abfdbdf0376a865affbe0e11bf09908ba23e0a4005d9914f3f38 3452 kind=1
+span sha256:97adc99285a87c7002581aa5e51bdea69cc0b62c72fb51a26a680bd74b788607 3615
+module fn fn.wasm sha256:0328bbb3d45bdc9ccbc88267e2f471bbd5ee4928fb89e2d2eee39627525ac689 3939 kind=1
+module meta meta.wasm sha256:ae11d22ff668341da8c0d12184ecff29e4d4ec50d37d3fda1cbe45f97f5cf65b 702 kind=0
 leaf fn 0 "vs.jit-wasm/w5-rung-test?"
 leaf fn 1 "vs.jit-wasm/w5-emit-rung-test"
 leaf fn 2 "\x02:ok"
 leaf fn 3 "vs.jit-wasm/w5-heapclass-test-fusible?"
 leaf fn 4 "vs.jit-wasm/w5-emit-heapclass-pred-x"
-leaf fn 5 "values-equal"
+leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "args"
 leaf fn 7 "vs.jit-wasm/ir-get"
 leaf fn 8 "vs.jit-wasm/ir-count"
-leaf fn 9 "vs.jit-wasm/-u5-core-name"
-leaf fn 10 "="
-leaf fn 11 "not="
-leaf fn 12 "vs.jit-wasm/host-abi"
-leaf fn 13 "vs.jit-wasm/host-call-abi"
-leaf fn 14 "vs.jit-wasm/uni-flag"
-leaf fn 15 "vs.jit-wasm/w5-typename-eq?"
-leaf fn 16 "vs.jit-wasm/w5-emit-typename-eq"
-leaf fn 17 "vs.jit-wasm/w5-eq-test-fusible?"
-leaf fn 18 "vs.jit-wasm/-wcnm"
-leaf fn 19 "strict-equal?"
-leaf fn 20 "vs.jit-wasm/-wcoff"
-leaf fn 21 "vs.jit-wasm/wasm-intern-str"
-leaf fn 22 "vs.jit-wasm/w5-emit-eq-typekey"
-leaf fn 23 "vs.jit-wasm/w5-int-edge-test?"
-leaf fn 24 "vs.jit-wasm/w5-emit-int-edge-test"
-leaf fn 25 "vs.jit-wasm/w5-eqk-box-test?"
-leaf fn 26 "vs.jit-wasm/w5-emit-eqk-box-test"
-leaf fn 27 "vs.jit-wasm/w5-ident-test?"
-leaf fn 28 "vs.jit-wasm/w5-emit-ident-test"
-leaf fn 29 "vs.jit-wasm/w5-same-test?"
-leaf fn 30 "vs.jit-wasm/w5-emit-same-test"
-leaf fn 31 "vs.jit-wasm/w5-emit-test-generic"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.jit-wasm/-u5-core-name"
+leaf fn 11 "="
+leaf fn 12 "not="
+leaf fn 13 "vs.jit-wasm/host-abi"
+leaf fn 14 "vs.jit-wasm/host-call-abi"
+leaf fn 15 "vs.jit-wasm/uni-flag"
+leaf fn 16 "vs.jit-wasm/w5-typename-eq?"
+leaf fn 17 "vs.jit-wasm/w5-emit-typename-eq"
+leaf fn 18 "vs.jit-wasm/w5-eq-test-fusible?"
+leaf fn 19 "vs.jit-wasm/-wcnm"
+leaf fn 20 "strict-equal?"
+leaf fn 21 "vs.jit-wasm/-wcoff"
+leaf fn 22 "vs.jit-wasm/wasm-intern-str"
+leaf fn 23 "vs.jit-wasm/w5-emit-eq-typekey"
+leaf fn 24 "vs.jit-wasm/w5-int-edge-test?"
+leaf fn 25 "vs.jit-wasm/w5-emit-int-edge-test"
+leaf fn 26 "vs.jit-wasm/w5-eqk-box-test?"
+leaf fn 27 "vs.jit-wasm/w5-emit-eqk-box-test"
+leaf fn 28 "vs.jit-wasm/w5-ordk-box-test?"
+leaf fn 29 "vs.jit-wasm/w5-emit-ordk-box-test"
+leaf fn 30 "vs.jit-wasm/w5-ident-test?"
+leaf fn 31 "vs.jit-wasm/w5-emit-ident-test"
+leaf fn 32 "vs.jit-wasm/w5-same-test?"
+leaf fn 33 "vs.jit-wasm/w5-emit-same-test"
+leaf fn 34 "vs.jit-wasm/w5-emit-test-generic"
+leaf meta 0 "vs.jit-wasm/w5-emit-test-node"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-emit-test-node"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01test"
+leaf meta 11 "\x01env"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-core-name
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-eq-test-name-off
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit.wasm-builder/i32-const"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-emit-test-node" ["mb" "test" "env"] [1 :if [2 :call "vs.jit-wasm/w5-rung-test?" [3 :var "test"] [4 :var "env"]] [5 :let "_" [6 :call "vs.jit-wasm/w5-emit-rung-test" [7 :var "mb"] [8 :var "test"] [9 :var "env"]] [10 :const :kw]] [11 :if [12 :call "vs.jit-wasm/w5-heapclass-test-fusible?" [13 :var "mb"] [14 :var "test"] [15 :var "env"]] [16 :let "_'1" [17 :call "vs.jit-wasm/w5-emit-heapclass-pred-x" [18 :var "mb"] [19 :var "test"] [20 :var "env"] [21 :const :true]] [22 :const :kw]] [23 :if [24 :let "and__0" [25 :any "no-axiom ="] [26 :if [27 :var "and__0"] [28 :let "and__1" [29 :any "no-axiom ="] [30 :if [31 :var "and__1"] [32 :let "and__2" [33 :let "nm" [34 :call "vs.jit-wasm/call-core-name" [35 :var "test"]] [36 :let "or__0" [37 :any "no-axiom ="] [38 :if [39 :var "or__0"] [40 :var "or__0"] [41 :any "no-axiom ="]]]] [42 :if [43 :var "and__2"] [44 :let "and__3" [45 :let "or__0'1" [46 :call "vs.jit-wasm/host-abi" [47 :var "mb"]] [48 :if [49 :var "or__0'1"] [50 :var "or__0'1"] [51 :let "or__1" [52 :call "vs.jit-wasm/host-call-abi" [53 :var "mb"]] [54 :if [55 :var "or__1"] [56 :var "or__1"] [57 :call "vs.jit-wasm/uni-flag" [58 :var "mb"]]]]]] [59 :if [60 :var "and__3"] [61 :call "vs.jit-wasm/w5-typename-eq?" [62 :var "test"] [63 :var "env"]] [64 :var "and__3"]]] [65 :var "and__2"]]] [66 :var "and__1"]]] [67 :var "and__0"]]] [68 :let "_'2" [69 :call "vs.jit-wasm/w5-emit-typename-eq" [70 :var "mb"] [71 :var "test"] [72 :var "env"] [73 :any "no-axiom ="]] [74 :const :kw]] [75 :if [76 :call "vs.jit-wasm/w5-eq-test-fusible?" [77 :var "mb"] [78 :var "test"] [79 :var "env"]] [80 :let "negate" [81 :let "and__0'1" [82 :any "no-axiom not"] [83 :if [84 :var "and__0'1"] [85 :any "no-axiom ="] [86 :var "and__0'1"]]] [87 :let "_'3" [88 :call "vs.jit-wasm/w5-emit-eq-typekey" [89 :var "mb"] [90 :var "test"] [91 :var "env"] [92 :var "negate"] [93 :call "vs.jit-wasm/w5-eq-test-name-off" [94 :var "test"] [95 :var "negate"]] [96 :const :true]] [97 :const :kw]]] [98 :if [99 :call "vs.jit-wasm/w5-int-edge-test?" [100 :var "mb"] [101 :var "test"] [102 :var "env"]] [103 :let "_'4" [104 :call "vs.jit-wasm/w5-emit-int-edge-test" [105 :var "mb"] [106 :var "test"] [107 :var "env"]] [108 :const :kw]] [109 :if [110 :call "vs.jit-wasm/w5-eqk-box-test?" [111 :var "mb"] [112 :var "test"] [113 :var "env"]] [114 :let "_'5" [115 :call "vs.jit-wasm/w5-emit-eqk-box-test" [116 :var "mb"] [117 :var "test"] [118 :var "env"]] [119 :const :kw]] [120 :if [121 :call "vs.jit-wasm/w5-ident-test?" [122 :var "mb"] [123 :var "test"] [124 :var "env"]] [125 :let "_'6" [126 :call "vs.jit-wasm/w5-emit-ident-test" [127 :var "mb"] [128 :var "test"] [129 :var "env"]] [130 :const :kw]] [131 :if [132 :call "vs.jit-wasm/w5-same-test?" [133 :var "mb"] [134 :var "test"] [135 :var "env"]] [136 :let "_'7" [137 :call "vs.jit-wasm/w5-emit-same-test" [138 :var "mb"] [139 :var "test"] [140 :var "env"]] [141 :const :kw]] [142 :call "vs.jit-wasm/w5-emit-test-generic" [143 :var "mb"] [144 :var "test"] [145 :var "env"]]]]]]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

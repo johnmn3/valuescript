@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/-agg-promote-form
 source src/vs/macros.vs
 span sha256:1efa25f1477019e1f82fc80fe9518c6f0214c15cea2bb978bc488fe23e6787ca 75
-module fn fn.wasm sha256:5ad1753fc50ff094fa0780eebe1482e0272537b051082733a48736c4b869429c 1062 kind=1
+module fn fn.wasm sha256:5241b71383040fb48f6f1236b8cb4eda5a0c393cc1a8e18183c8992b686120a0 1599 kind=1
+module meta meta.wasm sha256:186032c9b0efb5493c2745a1ba163ffd9ec3b4b3c4509c091e6d07faea608477 729 kind=0
 leaf fn 0 "to-persistent!"
 leaf fn 1 "vs.ThreadUnsafePscr"
 leaf fn 2 "vs.reader-host/sym"
@@ -11,13 +12,28 @@ leaf fn 4 "vs.kernel-collections/reader_accum_push"
 leaf fn 5 "vs.form-runtime/isVector"
 leaf fn 6 "vs.form-runtime/isList"
 leaf fn 7 "vs.form-runtime/formCount"
-leaf fn 8 "vs.macros/-fnth"
-leaf fn 9 "vs.form-runtime/makeList"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.macros/-fnth"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "vs.form-runtime/makeList"
+leaf meta 0 "vs.macros/-agg-promote-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-agg-promote-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01tab"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-agg-pscr
 inline vs.macros/-list2
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-agg-promote-form" ["tab"] [1 :call "vs.macros/-list2" [2 :call "vs.macros/-agg-pscr" [3 :const :other]] [4 :var "tab"]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

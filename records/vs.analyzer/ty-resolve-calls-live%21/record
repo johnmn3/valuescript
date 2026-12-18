@@ -2,23 +2,38 @@ vs-record 1
 name vs.analyzer/ty-resolve-calls-live!
 source src/vs/analyzer.vs
 span sha256:dee1f707dafe1c2757d8332b0cdf7b74c53715ebac5d92bc11b7cc745e9d35db 520
-module fn fn.wasm sha256:2e3b8b39dd39bec3a587867b19820617fb608a8f14a8249b2cd41a3e978f13f6 1265 kind=1
+module fn fn.wasm sha256:c14a6cb87c8bd56e2b7cdaccb013809e1b516604e83600b1e1322e81c74b275a 1325 kind=1
+module meta meta.wasm sha256:dcfe9b1bf0b54d7cf1d010b05509c22faa8603882b58c0dcdb01f47579194be6 685 kind=0
 leaf fn 0 "vs.analyzer/ty-solve-plain!"
 leaf fn 1 "vs.analyzer/ty-preds"
 leaf fn 2 "lookup-value"
 leaf fn 3 "deref"
-leaf fn 4 "count"
-leaf fn 5 "nth"
-leaf fn 6 ":Call"
-leaf fn 7 "values-equal"
-leaf fn 8 "vs.analyzer/ty-ss"
-leaf fn 9 "get"
-leaf fn 10 "assoc"
-leaf fn 11 "reset!"
-leaf fn 12 "vs.analyzer/ty-resolve-call!"
+leaf fn 4 "vs.core/rt-count-raw"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "nth"
+leaf fn 8 ":Call"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "vs.analyzer/ty-ss"
+leaf fn 11 "get"
+leaf fn 12 "assoc"
+leaf fn 13 "vs.core/num-add"
+leaf fn 14 "reset!"
+leaf fn 15 "vs.analyzer/ty-resolve-call!"
+leaf meta 0 "vs.analyzer/ty-resolve-calls-live!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-resolve-calls-live!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mono"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [[:Get t0 :nil :nil]] [:fn [[t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-resolve-calls-live!" ["mono"] [1 :let "_" [2 :call "vs.analyzer/ty-solve-plain!"] [3 :loop [["i" [4 :const 0]]] [5 :let "ps" [6 :any "dom deref"] [7 :if [8 :any "no-axiom <"] [9 :let "_'1" [10 :let "p" [11 :any "dom nth"] [12 :if [13 :any "no-axiom ="] [14 :let "st" [15 :any "dom deref"] [16 :if [17 :any "no-axiom nil?"] [18 :let "_'2" [19 :any "dom reset!"] [20 :call "vs.analyzer/ty-resolve-call!" [21 :var "mono"] [22 :var "p"]]] [23 :const nil]]] [24 :const nil]]] [25 :recur [26 :any "no-axiom +"]]] [27 :const nil]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,28 +2,44 @@ vs-record 1
 name vs.macros/-agg-splice-spine-ok?
 source src/vs/macros.vs
 span sha256:7a732f51ceae0072e52d7eb506b56afde805befe403c007b9e32148c00e1db56 1065
-module fn fn.wasm sha256:6872e2b0457a2dfa59baae59fc38a578e8a7895aa795d1edbccf5c23c5cbc7e2 7029 kind=1
+module fn fn.wasm sha256:4df665b6a2a00ac9441e60724491f69f1c143a12c68336a67bdbfefb0e050fbe 8553 kind=1
+module meta meta.wasm sha256:6b131cb225e799c6a5450fe3e54deba36da708fb3d8e650d31c58301acb5955d 738 kind=0
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.form-runtime/formCount"
-leaf fn 2 "vs.macros/-fnth"
-leaf fn 3 "defn"
-leaf fn 4 "vs.macros/-strict-eq"
-leaf fn 5 "defn-"
-leaf fn 6 "vs.core/rt-reader-meta-form"
-leaf fn 7 ""
-leaf fn 8 "values-equal"
-leaf fn 9 "vs.form-runtime/isVector"
-leaf fn 10 "def"
-leaf fn 11 "fn"
-leaf fn 12 "fn*"
+leaf fn 2 "vs.core/num-gt"
+leaf fn 3 "vs.macros/-fnth"
+leaf fn 4 "defn"
+leaf fn 5 "vs.macros/-strict-eq"
+leaf fn 6 "defn-"
+leaf fn 7 "vs.core/rt-reader-meta-form"
+leaf fn 8 ""
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-equals"
+leaf fn 11 "vs.form-runtime/isVector"
+leaf fn 12 "def"
+leaf fn 13 "fn"
+leaf fn 14 "fn*"
+leaf meta 0 "vs.macros/-agg-splice-spine-ok?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-agg-splice-spine-ok?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-agg-head
 inline vs.macros/-agg-sym-meta
 inline vs.macros/-docstring-form?
 inline vs.macros/-truthy?
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/isVector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-agg-splice-spine-ok?" ["form"] [1 :let "hn" [2 :call "vs.macros/-agg-head" [3 :var "form"]] [4 :let "n" [5 :call "vs.form-runtime/formCount" [6 :var "form"]] [7 :if [8 :let "or__0" [9 :call "vs.macros/-val-eq" [10 :var "hn"] [11 :const :other]] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :call "vs.macros/-val-eq" [16 :var "hn"] [17 :const :other]]]] [18 :let "and__0" [19 :any "no-axiom reader-symbol?"] [20 :if [21 :var "and__0"] [22 :let "and__1" [23 :any "no-axiom not"] [24 :if [25 :var "and__1"] [26 :let "or__0'1" [27 :let "and__0'1" [28 :any "no-axiom ="] [29 :if [30 :var "and__0'1"] [31 :call "vs.form-runtime/isVector" [32 :call "vs.macros/-fnth" [33 :var "form"] [34 :const 2]]] [35 :var "and__0'1"]]] [36 :if [37 :var "or__0'1"] [38 :var "or__0'1"] [39 :let "and__0'2" [40 :any "no-axiom ="] [41 :if [42 :var "and__0'2"] [43 :let "and__1'1" [44 :call "vs.macros/-docstring-form?" [45 :call "vs.macros/-fnth" [46 :var "form"] [47 :const 2]]] [48 :if [49 :var "and__1'1"] [50 :call "vs.form-runtime/isVector" [51 :call "vs.macros/-fnth" [52 :var "form"] [53 :const 3]]] [54 :var "and__1'1"]]] [55 :var "and__0'2"]]]]] [56 :var "and__1"]]] [57 :var "and__0"]]] [58 :if [59 :call "vs.macros/-val-eq" [60 :var "hn"] [61 :const :other]] [62 :let "and__0'3" [63 :any "no-axiom ="] [64 :if [65 :var "and__0'3"] [66 :let "and__1'2" [67 :any "no-axiom reader-symbol?"] [68 :if [69 :var "and__1'2"] [70 :let "and__2" [71 :any "no-axiom not"] [72 :if [73 :var "and__2"] [74 :let "and__3" [75 :call "vs.form-runtime/isList" [76 :call "vs.macros/-fnth" [77 :var "form"] [78 :const 2]]] [79 :if [80 :var "and__3"] [81 :let "and__4" [82 :let "or__0'2" [83 :call "vs.macros/-val-eq" [84 :call "vs.macros/-agg-head" [85 :call "vs.macros/-fnth" [86 :var "form"] [87 :const 2]]] [88 :const :other]] [89 :if [90 :var "or__0'2"] [91 :var "or__0'2"] [92 :call "vs.macros/-val-eq" [93 :call "vs.macros/-agg-head" [94 :call "vs.macros/-fnth" [95 :var "form"] [96 :const 2]]] [97 :const :other]]]] [98 :if [99 :var "and__4"] [100 :let "init" [101 :call "vs.macros/-fnth" [102 :var "form"] [103 :const 2]] [104 :let "m" [105 :call "vs.form-runtime/formCount" [106 :var "init"]] [107 :let "or__0'3" [108 :let "and__0'4" [109 :any "no-axiom ="] [110 :if [111 :var "and__0'4"] [112 :call "vs.form-runtime/isVector" [113 :call "vs.macros/-fnth" [114 :var "init"] [115 :const 1]]] [116 :var "and__0'4"]]] [117 :if [118 :var "or__0'3"] [119 :var "or__0'3"] [120 :let "and__0'5" [121 :any "no-axiom ="] [122 :if [123 :var "and__0'5"] [124 :let "and__1'3" [125 :any "no-axiom reader-symbol?"] [126 :if [127 :var "and__1'3"] [128 :call "vs.form-runtime/isVector" [129 :call "vs.macros/-fnth" [130 :var "init"] [131 :const 2]]] [132 :var "and__1'3"]]] [133 :var "and__0'5"]]]]]]] [134 :var "and__4"]]] [135 :var "and__3"]]] [136 :var "and__2"]]] [137 :var "and__1'2"]]] [138 :var "and__0'3"]]] [139 :const :false]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

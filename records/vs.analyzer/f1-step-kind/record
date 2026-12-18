@@ -2,9 +2,10 @@ vs-record 1
 name vs.analyzer/f1-step-kind
 source src/vs/analyzer.vs
 span sha256:ad63abd539dd95d4889a2515cb6e46407d6e1ede5e3bb516974ee9ff515c5f7b 333
-module fn fn.wasm sha256:17aad9429e75844fc968b68813fb863bf8dd0e179d152d67a106a733334e2b9b 1486 kind=1
+module fn fn.wasm sha256:97158262886776e70671cc470cd7bc416020173263c3d5627b8d548db9268da1 1508 kind=1
+module meta meta.wasm sha256:087de551d24d4a61e911f9cc90a5e91fb6cb9c35d8ebeea9257034fb863204d9 706 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
 leaf fn 3 ""
 leaf fn 4 "map"
@@ -12,9 +13,23 @@ leaf fn 5 "filter"
 leaf fn 6 "remove"
 leaf fn 7 "keep"
 leaf fn 8 "vs.analyzer/f1-core-head?"
+leaf meta 0 "vs.analyzer/f1-step-kind"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f1-step-kind"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "\x01len"
+leaf meta 11 "\x01locals"
+leaf meta 12 "\x01ns"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] [:or :nil :string]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f1-step-kind" ["c" "len" "locals" "ns"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :any "no-axiom ="] [5 :const :false]] [6 :let "h" [7 :any "no-axiom form-nth"] [8 :let "nm" [9 :if [10 :any "no-axiom reader-symbol?"] [11 :any "no-axiom reader-symbol-name"] [12 :const :other]] [13 :if [14 :if [15 :let "or__0" [16 :any "no-axiom ="] [17 :if [18 :var "or__0"] [19 :var "or__0"] [20 :let "or__1" [21 :any "no-axiom ="] [22 :if [23 :var "or__1"] [24 :var "or__1"] [25 :let "or__2" [26 :any "no-axiom ="] [27 :if [28 :var "or__2"] [29 :var "or__2"] [30 :any "no-axiom ="]]]]]]] [31 :call "vs.analyzer/f1-core-head?" [32 :var "h"] [33 :var "nm"] [34 :var "locals"] [35 :var "ns"]] [36 :const :false]] [37 :var "nm"] [38 :const nil]]]] [39 :const nil]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

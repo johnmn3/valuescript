@@ -1,10 +1,16 @@
-=
+clojure.core/merge
+list
 vs.core/-c2-get3
+vs.core/num-equals
 vs.core/prog--string?--1
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
 vs.core/rt-map?
 vs.core/rt-nil
 vs.core/rt-nil?
+vs.core/rt-ns-of
 vs.core/rt-set?
 vs.core/rt-sorted?
 vs.core/rt-str-find
+vs.core/rt-var-of-fn
 vs.macros/defn-core

@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-str-object
 source src/vs/core.vs
-span sha256:a0a882c1ddbf56b24c503aebdc69811aeffe88c83a373d7cde764c6a43bd563b 453
+span sha256:40884a589342182dd2ee7171f7dc723b6782d599942947ef58ca1fa6182d5e40 549
 module fn fn.wasm sha256:f34e14f1166214644e976b313defa5d558f9d1dda2da55fd0dbc197e1459128a 1876 kind=1
+module meta meta.wasm sha256:49051f24f2da54fea76acd643a3c60fa6064da1384409d891d309b86c9f17c91 664 kind=0
 leaf fn 0 "vs.core/rt-sorted?"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "\x02:vs-type"
@@ -16,10 +17,21 @@ leaf fn 9 "vs.core/rt-var-find"
 leaf fn 10 "vs.core/rt-nil?"
 leaf fn 11 " vs-str-throwable"
 leaf fn 12 "vs.core/rt-call1"
+leaf meta 0 "vs.core/prog-h-str-object"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-str-object"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--string?--1
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-nil"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-str-object" ["x"] [1 :if [2 :any "no-axiom vs.core/rt-sorted?"] [3 :any "no-axiom vs.core/rt-nil"] [4 :if [5 :any "no-axiom vs.core/prog--string?--1"] [6 :let "h" [7 :any "no-axiom vs.core/rt-var-find"] [8 :if [9 :any "no-axiom vs.core/rt-nil?"] [10 :let "h2" [11 :any "no-axiom vs.core/rt-var-find"] [12 :if [13 :any "no-axiom vs.core/rt-nil?"] [14 :any "no-axiom vs.core/rt-nil"] [15 :any "no-axiom vs.core/rt-call1"]]] [16 :let "r" [17 :any "no-axiom vs.core/rt-call1"] [18 :if [19 :any "no-axiom vs.core/prog--string?--1"] [20 :var "r"] [21 :any "no-axiom vs.core/rt-nil"]]]]] [22 :any "no-axiom vs.core/rt-nil"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -3,11 +3,26 @@ name vs.core/prog--alter--4
 source src/vs/core.vs
 span sha256:0494c2791a55e09b5011a02f96e02ca5eaae430924e744268793323174f5025e 56
 module fn fn.wasm sha256:b796d28bacc38c5b0df742b4ddae59aebfa6a66fee4b04a1e3317d5724309cf5 385 kind=1
+module meta meta.wasm sha256:b405e62d363b2e207a767aacd7a65d089fe94819e77487cc9fea90e1d4bdcc4d 694 kind=0
 leaf fn 0 "vs.core/rt-vec-lit"
 leaf fn 1 "vs.core/prog-h-alter"
+leaf meta 0 "vs.core/prog--alter--4"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--alter--4"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01r"
+leaf meta 10 "\x01f"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01b"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:any [:no-summary "vs.core/rt-hof-at"]] t1 t2] [:any [:no-summary "vs.core/rt-nil"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--alter--4" ["r" "f" "a" "b"] [1 :any "no-axiom vs.core/prog-h-alter"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

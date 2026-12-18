@@ -1,10 +1,13 @@
-<
+clojure.core/merge
+list
 not
 vs.core/-c2-get3
 vs.core/flat-map-find
 vs.core/flat-map?
+vs.core/num-lt
 vs.core/prog--str--2
 vs.core/prog-h-class-name
+vs.core/prog-h-def-meta!
 vs.core/prog-h-iface-method
 vs.core/prog-h-pred-vec?
 vs.core/prog-h-rec-mat
@@ -12,11 +15,13 @@ vs.core/prog-h-throwable
 vs.core/rt-call2
 vs.core/rt-coll-map-has?
 vs.core/rt-idx
+vs.core/rt-kvmap-own
 vs.core/rt-map-entry
 vs.core/rt-map-find
 vs.core/rt-map?
 vs.core/rt-nil
 vs.core/rt-nil?
+vs.core/rt-ns-of
 vs.core/rt-num?
 vs.core/rt-rec-struct?
 vs.core/rt-seqat
@@ -25,4 +30,5 @@ vs.core/rt-seqn
 vs.core/rt-set?
 vs.core/rt-sorted?
 vs.core/rt-stored-key
+vs.core/rt-var-of-fn
 vs.macros/defn-core

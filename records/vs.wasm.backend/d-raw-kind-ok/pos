@@ -1,43 +1,76 @@
 == fn
 vs-pos 1 relative
-b0+9 2 5 5 5 16
-b0+100 2 4 3 12 30 cond
-b0+102 2 5 17 5 82
-b0+104 2 5 44 5 62 vs.wasm.backend/d-raw-kind2
-b0+138 2 5 63 5 81 vs.wasm.backend/d-raw-kind=
-b0+162 2 5 17 5 82
-b0+166 2 4 3 12 30 cond
-b0+167 2 6 5 6 16
-b0+258 2 4 3 12 30 cond
-b0+260 2 6 17 8 153
-b0+262 2 6 44 6 62 vs.wasm.backend/d-raw-kind=
-b0+286 2 7 31 8 152
-b0+288 2 7 59 7 77 vs.wasm.backend/d-raw-kind2
-b0+322 2 8 45 8 151
-b0+324 2 8 67 8 147
-b0+326 2 8 103 8 146
-b0+334 2 8 67 8 147
-b0+338 2 8 45 8 151
-b0+344 2 7 31 8 152
-b0+348 2 6 17 8 153
-b0+352 2 4 3 12 30 cond
-b0+353 2 9 5 9 16
-b0+444 2 4 3 12 30 cond
-b0+446 2 9 17 11 147
-b0+448 2 9 44 9 109
-b0+450 2 9 71 9 89 vs.wasm.backend/d-raw-kind=
-b0+474 2 9 90 9 108 vs.wasm.backend/d-raw-kind=
-b0+498 2 9 44 9 109
-b0+502 2 10 31 11 146
-b0+504 2 10 59 10 77 vs.wasm.backend/d-raw-kind=
-b0+528 2 11 45 11 145
-b0+530 2 11 67 11 141
-b0+532 2 11 104 11 140
-b0+540 2 11 67 11 141
-b0+544 2 11 45 11 145
-b0+550 2 10 31 11 146
-b0+554 2 9 17 11 147
-b0+558 2 4 3 12 30 cond
-b0+559 2 12 11 12 29 vs.wasm.backend/d-raw-kind=
-b0+583 2 4 3 12 30 cond
-b0+586 0 0 0 0 0
+b0+113 2 5 5 5 16
+b0+121 2 4 3 12 30 cond
+b0+123 2 5 44 5 62 vs.wasm.backend/d-raw-kind2
+b0+165 2 5 17 5 82 vs.compiler-utils/dsl-list3
+b0+167 2 5 63 5 81 vs.wasm.backend/d-raw-kind=
+b0+195 2 5 17 5 82 vs.compiler-utils/dsl-list3
+b0+207 2 4 3 12 30 cond
+b0+208 2 6 5 6 16
+b0+216 2 4 3 12 30 cond
+b0+218 2 6 44 6 62 vs.wasm.backend/d-raw-kind=
+b0+246 2 6 17 8 153 vs.compiler-utils/dsl-list3
+b0+248 2 7 59 7 77 vs.wasm.backend/d-raw-kind2
+b0+290 2 7 31 8 152 vs.compiler-utils/dsl-list3
+b0+292 2 8 103 8 146 vs.compiler-utils/dsl-list2
+b0+300 2 8 67 8 147 vs.compiler-utils/dsl-list2
+b0+310 2 8 45 8 151 vs.compiler-utils/dsl-list3
+b0+322 2 7 31 8 152 vs.compiler-utils/dsl-list3
+b0+334 2 6 17 8 153 vs.compiler-utils/dsl-list3
+b0+346 2 4 3 12 30 cond
+b0+347 2 9 5 9 16
+b0+355 2 4 3 12 30 cond
+b0+357 2 9 71 9 89 vs.wasm.backend/d-raw-kind=
+b0+385 2 9 44 9 109 vs.compiler-utils/dsl-list3
+b0+388 2 9 90 9 108 vs.wasm.backend/d-raw-kind=
+b0+418 2 9 44 9 109 vs.compiler-utils/dsl-list3
+b0+433 2 9 17 11 147 vs.compiler-utils/dsl-list3
+b0+436 2 10 59 10 77 vs.wasm.backend/d-raw-kind=
+b0+466 2 10 31 11 146 vs.compiler-utils/dsl-list3
+b0+469 2 11 104 11 140 vs.compiler-utils/dsl-list2
+b0+477 2 11 67 11 141 vs.compiler-utils/dsl-list2
+b0+489 2 11 45 11 145 vs.compiler-utils/dsl-list3
+b0+503 2 10 31 11 146 vs.compiler-utils/dsl-list3
+b0+518 2 9 17 11 147 vs.compiler-utils/dsl-list3
+b0+533 2 4 3 12 30 cond
+b0+534 2 12 11 12 29 vs.wasm.backend/d-raw-kind=
+b0+564 2 4 3 12 30 cond
+b0+567 0 0 0 0 0
+b0+568 2 5 5 5 16
+b0+950 2 4 3 12 30 cond
+b0+952 2 5 44 5 62 vs.wasm.backend/d-raw-kind2
+b0+994 2 5 17 5 82 vs.compiler-utils/dsl-list3
+b0+996 2 5 63 5 81 vs.wasm.backend/d-raw-kind=
+b0+1024 2 5 17 5 82 vs.compiler-utils/dsl-list3
+b0+1036 2 4 3 12 30 cond
+b0+1037 2 6 5 6 16
+b0+1419 2 4 3 12 30 cond
+b0+1421 2 6 44 6 62 vs.wasm.backend/d-raw-kind=
+b0+1449 2 6 17 8 153 vs.compiler-utils/dsl-list3
+b0+1451 2 7 59 7 77 vs.wasm.backend/d-raw-kind2
+b0+1493 2 7 31 8 152 vs.compiler-utils/dsl-list3
+b0+1495 2 8 103 8 146 vs.compiler-utils/dsl-list2
+b0+1503 2 8 67 8 147 vs.compiler-utils/dsl-list2
+b0+1513 2 8 45 8 151 vs.compiler-utils/dsl-list3
+b0+1525 2 7 31 8 152 vs.compiler-utils/dsl-list3
+b0+1537 2 6 17 8 153 vs.compiler-utils/dsl-list3
+b0+1549 2 4 3 12 30 cond
+b0+1550 2 9 5 9 16
+b0+1932 2 4 3 12 30 cond
+b0+1934 2 9 71 9 89 vs.wasm.backend/d-raw-kind=
+b0+1962 2 9 44 9 109 vs.compiler-utils/dsl-list3
+b0+1964 2 9 90 9 108 vs.wasm.backend/d-raw-kind=
+b0+1992 2 9 44 9 109 vs.compiler-utils/dsl-list3
+b0+2004 2 9 17 11 147 vs.compiler-utils/dsl-list3
+b0+2006 2 10 59 10 77 vs.wasm.backend/d-raw-kind=
+b0+2034 2 10 31 11 146 vs.compiler-utils/dsl-list3
+b0+2036 2 11 104 11 140 vs.compiler-utils/dsl-list2
+b0+2044 2 11 67 11 141 vs.compiler-utils/dsl-list2
+b0+2054 2 11 45 11 145 vs.compiler-utils/dsl-list3
+b0+2066 2 10 31 11 146 vs.compiler-utils/dsl-list3
+b0+2078 2 9 17 11 147 vs.compiler-utils/dsl-list3
+b0+2090 2 4 3 12 30 cond
+b0+2091 2 12 11 12 29 vs.wasm.backend/d-raw-kind=
+b0+2119 2 4 3 12 30 cond
+b0+2122 0 0 0 0 0

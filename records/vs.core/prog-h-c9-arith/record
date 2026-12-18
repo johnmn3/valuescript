@@ -1,12 +1,13 @@
 vs-record 1
 name vs.core/prog-h-c9-arith
 source src/vs/core.vs
-span sha256:0ad5bd18c4e52aa5e301bec3faf8ebbf8a1231fcd7ff334952c53c7aad485d92 312
-module fn fn.wasm sha256:8692ec7eff1a17706781cd107cf88c04d609abc3d11456024cb0f76d5e964f20 5787 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.core/rt-num?"
-leaf fn 2 "vs.core/rt-nkind"
-leaf fn 3 "vs.core/rt-lng-bits"
+span sha256:d18f363a681871dfc6362ddf99a22867c237dfca7c9ec21bba7424d23401cb54 328
+module fn fn.wasm sha256:942a375ae1626d8b2c2f05ee7502e2ba4bb00031145a86a45bcc6d0824fcc9ce 6383 kind=1
+module meta meta.wasm sha256:70d80077f0ec054c93f9a3845a746ce78a8ae14884a3f3e7a99d75f00c22783a 687 kind=0
+leaf fn 0 "vs.core/rt-num?"
+leaf fn 1 "vs.core/rt-nkind"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "vs.core/prog-h-c9-lim52"
 leaf fn 5 "lookup-value"
 leaf fn 6 "vs.core/num-lt"
@@ -21,13 +22,26 @@ leaf fn 14 "throw-error"
 leaf fn 15 "vs.core/num-mul"
 leaf fn 16 "vs.core/num-add"
 leaf fn 17 "vs.core/num-double"
+leaf meta 0 "vs.core/prog-h-c9-arith"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-c9-arith"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01code"
+leaf meta 10 "\x01a"
+leaf meta 11 "\x01x"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-c9-small?
 inline vs.core/prog-h-fold-deopt!
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t1 t2 t4] [:Arith :mul t1 t2 t5] [:Join t5 t4 t3]] [:fn [[t0 t1 t2] t3]]]
 typed 0 any,long,long>any fn$t0
 typed 1 any,double,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-c9-arith" ["code" "a" "x"] [1 :let "b" [2 :if [3 :any "no-axiom ="] [4 :const 31] [5 :const 62]] [6 :if [7 :any "no-axiom vs.core/prog-h-c9-small?"] [8 :if [9 :any "no-axiom vs.core/prog-h-c9-small?"] [10 :let "r" [11 :if [12 :any "no-axiom ="] [13 :op "*" ["raw" "raw"] [14 :var "a"] [15 :var "x"]] [16 :op "+" ["raw" "raw"] [17 :var "a"] [18 :var "x"]]] [19 :if [20 :any "no-axiom vs.core/prog-h-c9-small?"] [21 :var "r"] [22 :any "no-axiom vs.core/prog-h-fold-deopt!"]]] [23 :any "no-axiom vs.core/prog-h-fold-deopt!"]] [24 :any "no-axiom vs.core/prog-h-fold-deopt!"]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

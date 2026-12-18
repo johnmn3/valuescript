@@ -3,13 +3,29 @@ name vs.core/reset!
 source src/vs/core.vs
 span sha256:6b953606a4186fd3bdbf3b2cc4fa0835ebe4b21c6b79f47a77168c2bfe47b5c0 289
 module fn fn.wasm sha256:c8d1118d7a6f9b9549991d6efdbb3fed3fd2a44c2890a43e5bc3a9609d8685b2 520 kind=1
+module meta meta.wasm sha256:94f1d607e65fb6e000bdd3df4e6195f461802a0199afeb740f455eea14bd3d7c 880 kind=0
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "vs.core/prog--reset!--2"
 leaf fn 2 "reset!"
 leaf fn 3 "vs.core/prog-h-iatom-reset"
+leaf meta 0 "vs.core/reset!"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01reset!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Atomic replace: the program rows' `reset!` (the validator first, the kernel\x0a   write, the retire of the version replaced, the watches with (key atom old\x0a   new)). Returns val."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01atm"
+leaf meta 12 "\x01val"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-put-absent!"]] [:any [:no-summary "vs.core/rt-vconj"]]] [:any [:no-summary "vs.core/rt-vconj"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/reset!" ["atm" "val"] [1 :if [2 :any "no-axiom vs.core/-atom?"] [3 :any "no-axiom vs.core/prog--reset!--2"] [4 :any "no-axiom vs.core/prog-h-iatom-reset"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

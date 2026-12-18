@@ -2,14 +2,32 @@ vs-record 1
 name vs.cost.infer/all-distinct?
 source src/vs/cost/infer.vs
 span sha256:e8b4cf09c710580bf2a6eddd3ffcc1947e8d6815943f580ca53a194b55bd46f1 327
-module fn fn.wasm sha256:36cfa6c8e94be8c097303e478ec43a2c19358641b943bcd96670a4f2d22d1496 763 kind=1
+module fn fn.wasm sha256:c1ff2a31c8ef4225ca8be30d60ace0c92ab4b6df448fdb22b4fe4d561f750b01 853 kind=1
+module meta meta.wasm sha256:91bb4651ac6e0e231181a9cf2a8c1e4f91e1e4f3dedc74b93e4f2959c23255b4 857 kind=0
 leaf fn 0 "vec"
-leaf fn 1 "count"
-leaf fn 2 "nth"
-leaf fn 3 "values-equal"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "nth"
+leaf fn 5 "vs.core/num-equals"
+leaf meta 0 "vs.cost.infer/all-distinct?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01all-distinct?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "are the items of xs pairwise different (apply distinct? \xe2\x80\xa6, without distinct? as a value)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01xs"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/all-distinct?" ["xs"] [1 :let "v" [2 :any "no-axiom vec"] [3 :let "n" [4 :any "no-axiom count"] [5 :loop [["i" [6 :const 0]] ["j" [7 :const 1]]] [8 :if [9 :any "no-axiom >="] [10 :const :true] [11 :if [12 :any "no-axiom >="] [13 :recur [14 :any "no-axiom inc"] [15 :any "no-axiom +"]] [16 :if [17 :any "no-axiom ="] [18 :const :false] [19 :recur [20 :var "i"] [21 :any "no-axiom inc"]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

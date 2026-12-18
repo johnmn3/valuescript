@@ -1,17 +1,18 @@
 vs-record 1
 name vs.core/prog--pop!--1
 source src/vs/core.vs
-span sha256:7683e5f2e6b91f8c7a2a021b83a71869fcaa289a63e8ab4fffc855f5aeec8b36 811
-module fn fn.wasm sha256:306f24b2b01c7e48821b0c3421a136e9971177a0a42321581984537d4c243675 1646 kind=1
+span sha256:a0cfc1df439ed7cac09f970533d4fc5896776c046768ad815708feabbec2537b 891
+module fn fn.wasm sha256:eba4eb6eeb596977de9734bfbd0892e542328aa12a923abe572b7b220bcf37b1 1797 kind=1
+module meta meta.wasm sha256:616d383d05ecbc11739981d08b0c962dbdcbd4c63f865fd5d8db5818852e8bf0 656 kind=0
 leaf fn 0 "vs.core/rt-acc?"
 leaf fn 1 "vs.core/rt-arr-kind"
 leaf fn 2 "vs.core/num-long"
-leaf fn 3 "vs.core/num-equals"
-leaf fn 4 "java.lang.IllegalAccessError"
-leaf fn 5 "Transient used after persistent! call"
-leaf fn 6 "vs.core/prog-h-throwable"
-leaf fn 7 "throw-error"
-leaf fn 8 "vs.core/rt-seqn"
+leaf fn 3 "java.lang.IllegalAccessError"
+leaf fn 4 "Transient used after persistent! call"
+leaf fn 5 "vs.core/prog-h-throwable"
+leaf fn 6 "throw-error"
+leaf fn 7 "vs.core/rt-seqn"
+leaf fn 8 "vs.core/num-lt"
 leaf fn 9 "java.lang.IllegalStateException"
 leaf fn 10 "Can't pop empty vector"
 leaf fn 11 "vs.core/rt-store!"
@@ -25,11 +26,22 @@ leaf fn 18 "class "
 leaf fn 19 "vs.core/prog-h-class-name"
 leaf fn 20 "vs.core/rt-scat"
 leaf fn 21 " cannot be cast to class clojure.lang.ITransientVector"
+leaf meta 0 "vs.core/prog--pop!--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--pop!--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-tr-done
 inline vs.core/prog-h-tr-spent?
 type 1 [:fn [[[:any :call-any]] [:any :call-any]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--pop!--1" ["t"] [1 :let "_" [2 :if [3 :if [4 :any "no-axiom vs.core/rt-acc?"] [5 :any "no-axiom vs.core/prog-h-tr-spent?"] [6 :const :false]] [7 :any "no-axiom vs.core/prog-h-tr-done"] [8 :const nil]] [9 :if [10 :any "no-axiom vs.core/rt-acc?"] [11 :if [12 :any "no-axiom <"] [13 :any "op throw"] [14 :let "_'1" [15 :any "no-axiom vs.core/rt-store!"] [16 :let "_'2" [17 :any "no-axiom vs.core/rt-acc-pop!"] [18 :var "t"]]]] [19 :if [20 :any "no-axiom vs.core/rt-persisted?"] [21 :any "no-axiom vs.core/prog-h-tr-done"] [22 :if [23 :any "no-axiom vs.core/rt-nil?"] [24 :any "op throw"] [25 :any "op throw"]]]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -3,6 +3,7 @@ name vs.core/prog--array--5
 source src/vs/core.vs
 span sha256:e536b7483049a5969db7c46dc6e027697807bb995d33df4360ac79ed1a196689 76
 module fn fn.wasm sha256:ea6333373edf19093391a079445bf2aec5271bc6c20fecf73dec902c7aa07233 747 kind=1
+module meta meta.wasm sha256:26477c181790bb2afa174872bbf4671dc84e5475ccb1999a624eb1274c283d13 706 kind=0
 leaf fn 0 "vs.core/rt-vec0"
 leaf fn 1 "vs.core/rt-vconj-lin"
 leaf fn 2 "vs.core/rt-vcount"
@@ -18,11 +19,26 @@ leaf fn 11 "pc"
 leaf fn 12 "n"
 leaf fn 13 "vs.core/rt-seqn"
 leaf fn 14 "vs.core/rt-atom-meta-set!"
+leaf meta 0 "vs.core/prog--array--5"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--array--5"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "\x01c"
+leaf meta 12 "\x01d"
+leaf meta 13 "\x01e"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--vector--5
 inline vs.core/prog-h-ea-of
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.core/rt-atom-new"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--array--5" ["a" "b" "c" "d" "e"] [1 :any "no-axiom vs.core/prog-h-ea-of"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

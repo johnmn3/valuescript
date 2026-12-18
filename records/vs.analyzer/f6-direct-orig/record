@@ -3,15 +3,29 @@ name vs.analyzer/f6-direct-orig
 source src/vs/analyzer.vs
 span sha256:3afecb0193784be85a5ac0623306f38eedf77367c0464f5d05d5139adf945056 309
 module fn fn.wasm sha256:a43e7d0df767f52581eba3b1608bad90189bd1b881c82d1c78ae595fbae4af8e 751 kind=1
+module meta meta.wasm sha256:0bdb165ec5d0d8f51b575662bce183e8657c902e7a02655eec3e9d1ed11f5f58 693 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/accumulator-3"
 leaf fn 2 "vs.analyzer/make-list"
 leaf fn 3 "vs.analyzer/accumulator-4"
+leaf meta 0 "vs.analyzer/f6-direct-orig"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-direct-orig"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01site"
+leaf meta 10 "\x01n"
+leaf meta 11 "\x01s"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-direct-l3
 inline vs.analyzer/f6-direct-l4
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-direct-orig" ["site" "n" "s"] [1 :let "coll" [2 :any "no-axiom form-nth"] [3 :let "input" [4 :any "no-axiom form-nth"] [5 :call "vs.analyzer/f6-direct-l4" [6 :any "no-axiom form-nth"] [7 :any "no-axiom form-nth"] [8 :any "no-axiom form-nth"] [9 :call "vs.analyzer/f6-direct-l3" [10 :any "no-axiom form-nth"] [11 :any "no-axiom form-nth"] [12 :call "vs.analyzer/f6-direct-l3" [13 :any "no-axiom form-nth"] [14 :var "n"] [15 :var "s"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

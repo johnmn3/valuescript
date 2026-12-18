@@ -1,14 +1,26 @@
 vs-record 1
 name vs.core/prog-h-println
 source src/vs/core.vs
-span sha256:aef1edf741b6e263d2a9be1ce34eee55ae0219cffdf9f5e1aa3471475244a020 53
+span sha256:f04bdb2b3300c339df02dcd29e35ea56caaa91e0f2f2f80babe2c4a7b862754a 69
 module fn fn.wasm sha256:e1ae39190c2ff5c392cd32ff6fb6a8f6a24ca6e7e04feb4229a53ce27de7911c 381 kind=1
+module meta meta.wasm sha256:58c2fd4464b2681b9979a9b11679d20a816afdde9207aac6e91b7d34f432e67d 658 kind=0
 leaf fn 0 "\x0a"
 leaf fn 1 "vs.core/rt-scat"
 leaf fn 2 "vs.core/rt-write"
+leaf meta 0 "vs.core/prog-h-println"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-println"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-write"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-println" ["s"] [1 :any "no-axiom vs.core/rt-write"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

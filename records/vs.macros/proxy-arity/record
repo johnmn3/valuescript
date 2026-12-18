@@ -2,17 +2,36 @@ vs-record 1
 name vs.macros/proxy-arity
 source src/vs/macros.vs
 span sha256:078eae482f0550044382e317e7f1c17a63bf249e0a065566e44d846765584c8e 146
-module fn fn.wasm sha256:0cfe4241b08c5297c7cecd96cd069dd0231949206f4882d63f4c0af8704b70ff 1884 kind=1
+module fn fn.wasm sha256:b237d1bb85f6e6915973bf4f9c45286daaf58a0c3b48cb9995b88d19bd705c05 3849 kind=1
+module meta meta.wasm sha256:acd2edca3abb76fc12b30771a89a0a94cbb1056198be53e1e41d0dc32ec7e04b 689 kind=0
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.kernel-collections/reader_accum_push"
 leaf fn 2 "this"
 leaf fn 3 "vs.reader-host/sym"
 leaf fn 4 "vs.form-runtime/formCount"
-leaf fn 5 "vs.macros/-fnth"
-leaf fn 6 "vs.form-runtime/isVector"
-leaf fn 7 "vs.form-runtime/isList"
-leaf fn 8 "vs.form-runtime/makeVector"
-leaf fn 9 "vs.form-runtime/makeList"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.macros/-fnth"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.form-runtime/isVector"
+leaf fn 9 "vs.form-runtime/isList"
+leaf fn 10 "vs.form-runtime/makeVector"
+leaf fn 11 "vs.form-runtime/makeList"
+leaf meta 0 "vs.macros/proxy-arity"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01proxy-arity"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "\x01params"
+leaf meta 11 "\x01body"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-into
 inline vs.macros/-acc-push
 inline vs.macros/-acc1
@@ -20,8 +39,5 @@ inline vs.macros/-make-list
 inline vs.macros/-make-vector
 inline vs.macros/-sym
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/proxy-arity" ["nm" "params" "body"] [1 :call "vs.macros/-make-list" [2 :call "vs.macros/-acc-into" [3 :call "vs.macros/-acc-push" [4 :call "vs.macros/-acc1" [5 :var "nm"]] [6 :call "vs.macros/-make-vector" [7 :call "vs.macros/-acc-into" [8 :call "vs.macros/-acc1" [9 :call "vs.macros/-sym" [10 :const :other]]] [11 :var "params"]]]] [12 :var "body"]]]]
-cost none :callee 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

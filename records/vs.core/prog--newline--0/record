@@ -1,14 +1,25 @@
 vs-record 1
 name vs.core/prog--newline--0
 source src/vs/core.vs
-span sha256:6a89ea6afcb39cd18fbd9c7fa25685edd02be90d435011b0722c858595fdc4b1 51
+span sha256:58a2f653ffce5a0566b248ab0b7c7a6ad72b56638378305387f630615131c63d 67
 module fn fn.wasm sha256:2f7edbf8d1e76a757e1b1d1d6d9f7a132c0ddaca0b5e6dbf982e696f9badbce0 379 kind=1
+module meta meta.wasm sha256:7e28b0d4be2c8e7502e2df4d07a4128ef355f291e38aca097850574f5bb0b527 646 kind=0
 leaf fn 0 "\x0a"
 leaf fn 1 "vs.core/rt-write"
 leaf fn 2 "vs.core/rt-nil"
+leaf meta 0 "vs.core/prog--newline--0"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--newline--0"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-nil"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--newline--0" [] [1 :let "_" [2 :any "no-axiom vs.core/rt-write"] [3 :any "no-axiom vs.core/rt-nil"]]]
-cost none :any 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

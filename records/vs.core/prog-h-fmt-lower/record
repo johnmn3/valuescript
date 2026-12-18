@@ -1,12 +1,24 @@
 vs-record 1
 name vs.core/prog-h-fmt-lower
 source src/vs/core.vs
-span sha256:800b2ecb33f91182073a3fdaaf7efa55d5cf5c2bd84f21af4da9ff02d0f998a1 57
-module fn fn.wasm sha256:443fd17c4b0647029aec478035fb341ab8c607b837fa5132885e5ebe4a8dbb7d 356 kind=1
-leaf fn 0 "clojure.string/lower-case"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "clojure.string/lower-case"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-fmt-lower" ["s"] [1 :call "clojure.string/lower-case" [2 :var "s"]]]
-cost none :callee 1
+span sha256:2327ef75b110607aa02fd1c3149a6a5a067bd2b25b43a9c5114449bbe44e7fd3 47
+module fn fn.wasm sha256:7d902893dc54581d519b45f07fe70ca064ddaed3bb1d7446cf94f1d62976d426 354 kind=1
+module meta meta.wasm sha256:87451b0cc9a1695df345ead14d7e396a66ac5a3e6dc80c60845b651d940e7388 662 kind=0
+leaf fn 0 "vs.core/char-lower-case"
+leaf meta 0 "vs.core/prog-h-fmt-lower"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-fmt-lower"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-str-all"]]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

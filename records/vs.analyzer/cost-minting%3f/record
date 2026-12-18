@@ -3,14 +3,25 @@ name vs.analyzer/cost-minting?
 source src/vs/analyzer.vs
 span sha256:9b7dfcc25687445291e8ec73dfd0abaf990bf9ffccd5f50dcf77c17eab5e6087 102
 module fn fn.wasm sha256:53c74d1414ac20c0cfde061b6de73b4374d192deeb743b90468bcc96b2b9f007 628 kind=1
+module meta meta.wasm sha256:8111b3ba5f1c8426a61612110a91c35173d03267f0b2569a9fdd2d86f9a53846 648 kind=0
 leaf fn 0 "vs.analyzer/ty-armed"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.wasm.backend/__vs-session-exec?"
 leaf fn 4 "true?"
+leaf meta 0 "vs.analyzer/cost-minting?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cost-minting?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cost-minting?" [] [1 :if [2 :any "dom deref"] [3 :any "no-axiom not"] [4 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

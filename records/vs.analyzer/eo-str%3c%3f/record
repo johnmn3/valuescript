@@ -2,15 +2,30 @@ vs-record 1
 name vs.analyzer/eo-str<?
 source src/vs/analyzer.vs
 span sha256:fe9d0212acb9052026cce5e738af4de17455f831c93fb8983391a5fb4bc9dd57 316
-module fn fn.wasm sha256:0dfdeb0d4d6d094e6127410933d014ee7e5675adebb155de46c725fd444effd3 853 kind=1
+module fn fn.wasm sha256:25d76dad1eb97fa0e94c2ee3646e87c5d075619092bec6bd5e892f42bc25c69a 1648 kind=1
+module meta meta.wasm sha256:492b5b7a0d02179ece0b615eb73a8e2a3ff3f26533c975668eb8fc70cf841024 666 kind=0
 leaf fn 0 "vs.reader/make-reader"
-leaf fn 1 "vs.reader/cursor-peek-byte"
-leaf fn 2 "less-than"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.reader/cursor-peek-byte"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.core/num-sub"
+leaf meta 0 "vs.analyzer/eo-str<?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-str<?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-byte
 inline vs.analyzer/eo-bytes
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-str<?" ["a" "b"] [1 :let "ra" [2 :call "vs.analyzer/eo-bytes" [3 :var "a"]] [4 :let "rb" [5 :call "vs.analyzer/eo-bytes" [6 :var "b"]] [7 :loop [["i" [8 :const 0]]] [9 :let "x" [10 :call "vs.analyzer/eo-byte" [11 :var "ra"] [12 :var "i"]] [13 :let "y" [14 :call "vs.analyzer/eo-byte" [15 :var "rb"] [16 :var "i"]] [17 :if [18 :any "no-axiom <"] [19 :any "no-axiom not"] [20 :if [21 :any "no-axiom <"] [22 :const :false] [23 :if [24 :any "no-axiom <"] [25 :const :true] [26 :if [27 :any "no-axiom <"] [28 :const :false] [29 :recur [30 :any "no-axiom +"]]]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

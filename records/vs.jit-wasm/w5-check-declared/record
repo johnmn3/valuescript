@@ -1,14 +1,28 @@
 vs-record 1
 name vs.jit-wasm/w5-check-declared
 source src/vs/jit_wasm.vs
-span sha256:2b9893514bda89d0d25fa5eba5e6050cd59a4627ee6be4e093cb99c1e998d4f2 116
-module fn fn.wasm sha256:d19f7b25f1f1f62b89a5a7682eb20110f0f5b7c44143bed25804ebc6f341cd41 512 kind=1
+span sha256:a815e9a6d7b8d9ca9c489c68910166d1be58a808260ca8f661a52ad9950fee17 128
+module fn fn.wasm sha256:6e1f8d6cb3834c91e011a0143d5c1ec66190327601b7c9dfed19aa037d73af88 573 kind=1
+module meta meta.wasm sha256:877de49c7f08a910a25bc2870712eede5acaee2c4a1a81086b1e25250fc9c3d8 691 kind=0
 leaf fn 0 "vs.jit-wasm/w7i-max-bind-slot"
 leaf fn 1 "vs.jit-wasm/w5-pairs-max-slot"
-leaf fn 2 "vs.jit-wasm/emit-gap"
+leaf fn 2 "vs.core/num-gt"
+leaf fn 3 "vs.jit-wasm/emit-gap"
+leaf meta 0 "vs.jit-wasm/w5-check-declared"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-check-declared"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01body"
+leaf meta 10 "\x01pairs"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t2]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-check-declared" ["body" "pairs"] [1 :if [2 :any "no-axiom >"] [3 :call "vs.jit-wasm/emit-gap"] [4 :var "pairs"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

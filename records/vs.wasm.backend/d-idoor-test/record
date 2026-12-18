@@ -2,32 +2,53 @@ vs-record 1
 name vs.wasm.backend/d-idoor-test
 source src/vs/wasm/backend.vs
 span sha256:4652c0f66a801f5479aa7146acf31193ffc6849d492347e18b6de87a9f165d55 1172
-module fn fn.wasm sha256:d1efb9d1ea6892c9ac01030b8d5f23773d0255dad6de15ee013682141b40936a 994 kind=1
+module fn fn.wasm sha256:42faeaf14682bb0076f6805a280aadab491e29582f68a266310deac0603c81dc 1056 kind=1
+module meta meta.wasm sha256:a39e9ade0e15800b6d32f6ba182df726ff430aad819a06eccef6480f64cca7c6 858 kind=0
 leaf fn 0 "vs.jit-wasm/-ir-slab-unbox-node"
 leaf fn 1 "vs.compiler-utils/form-nth"
-leaf fn 2 "vs.jit-wasm/local-windex"
-leaf fn 3 "l"
-leaf fn 4 "str"
-leaf fn 5 "vs.reader-host/sym"
-leaf fn 6 "\x01wasm\x00if"
-leaf fn 7 "\x02:-"
-leaf fn 8 "\x02:i32"
-leaf fn 9 "vs.wasm.backend/d-acc-test"
-leaf fn 10 "\x01wasm\x00<u"
-leaf fn 11 "\x01wasm\x00-"
-leaf fn 12 "\x01wasm\x00i32-load"
-leaf fn 13 "\x02:offset"
-leaf fn 14 "vs.compiler-utils/dsl-list4"
-leaf fn 15 "vs.compiler-utils/dsl-list3"
-leaf fn 16 "vs.compiler-utils/dsl-list6"
-leaf fn 17 "vs.wasm.backend/d-raw-ix-ok"
+leaf fn 2 "args"
+leaf fn 3 "vs.jit-wasm/ir-get"
+leaf fn 4 "vs.jit-wasm/local-windex"
+leaf fn 5 "l"
+leaf fn 6 "str"
+leaf fn 7 "vs.reader-host/sym"
+leaf fn 8 "vs.wasm.backend/d-acc-test"
+leaf fn 9 "\x01wasm\x00i32-load"
+leaf fn 10 "\x02:offset"
+leaf fn 11 "vs.core/rt-flist4"
+leaf fn 12 "\x01wasm\x00-"
+leaf fn 13 "vs.core/rt-flist3"
+leaf fn 14 "\x01wasm\x00<u"
+leaf fn 15 "\x01wasm\x00if"
+leaf fn 16 "\x02:-"
+leaf fn 17 "\x02:i32"
+leaf fn 18 "vs.core/rt-flist6"
+leaf fn 19 "vs.wasm.backend/d-raw-ix-ok"
+leaf meta 0 "vs.wasm.backend/d-idoor-test"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-idoor-test"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-idoor-test: one candidate's guard \xe2\x80\x94 L a raw array of kind 2 or 3 whose length bounds the literal k"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01init0"
+leaf meta 13 "\x01env"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list6
+inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-raw-kind2
 inline vs.wasm.backend/d-raw-test
 inline vs.wasm.backend/lsym
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-summary "vs.jit-wasm/w5-lb-env"]]] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-idoor-test" ["cx" "init0" "env"] [1 :let "init" [2 :call "vs.jit-wasm/-ir-slab-unbox-node" [3 :var "init0"]] [4 :let "lw" [5 :call "vs.wasm.backend/lsym" [6 :call "vs.jit-wasm/local-windex" [7 :call "vs.wasm.backend/cx-mb" [8 :var "cx"]] [9 :call "vs.jit-wasm/call-arg" [10 :var "init"] [11 :const 0]]]] [12 :let "ix" [13 :call "vs.jit-wasm/call-arg" [14 :var "init"] [15 :const 1]] [16 :call "vs.compiler-utils/dsl-list6" [17 :any "op quote"] [18 :const :kw] [19 :const :kw] [20 :call "vs.wasm.backend/d-raw-test" [21 :var "lw"]] [22 :call "vs.compiler-utils/dsl-list6" [23 :any "op quote"] [24 :const :kw] [25 :const :kw] [26 :call "vs.wasm.backend/d-raw-ix-ok" [27 :var "cx"] [28 :var "ix"] [29 :var "env"] [30 :const 1] [31 :const -1] [32 :var "lw"]] [33 :call "vs.wasm.backend/d-raw-kind2" [34 :var "lw"] [35 :const 2]] [36 :const 0]] [37 :const 0]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.core/rt-flist6"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -3,10 +3,11 @@ name vs.jit.runtime-abi/uni-frame-mode
 source src/vs/jit/runtime_abi.vs
 span sha256:573ff762c7e76596c6f63289a25d2e2fccd62766d0cbdc33893a04c385df056f 29
 module value value.wasm sha256:5556ef33ae7900d76a4a065c82e0515843baefd8a5285608e0fdb123ad0be3ee 337 kind=2
+module meta meta.wasm sha256:b690b27f74af0ea837a2a855c3e8448210d790c3b79659a8e2a3e3f5daeb9daf 423 kind=0
 leaf value 0 "atom"
+leaf meta 0 "vs.jit.runtime-abi/uni-frame-mode"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom :long]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.runtime-abi/uni-frame-mode" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

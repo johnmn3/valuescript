@@ -2,12 +2,27 @@ vs-record 1
 name vs.analyzer/ty-gz-asc
 source src/vs/analyzer.vs
 span sha256:67fe1b164b247aad56f5de6c7de91446bf71a8137e102bcce82a69db16900be6 158
-module fn fn.wasm sha256:86ef782dfcbc72eebfb3c709bd609953ea455f0f65c1a4fcf6dbe6eb5028127a 737 kind=1
-leaf fn 0 "get"
-leaf fn 1 "conj"
+module fn fn.wasm sha256:9fb87bd71fb424b7a76bdc39c9f8caeae3ac270f5015e2c30661f48923184c32 1840 kind=1
+module meta meta.wasm sha256:69e36d4b36096a6b9a011b3d07a32749938ef3fba9e37b4e4a8bdad95178ca14 669 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "get"
+leaf fn 2 "conj"
+leaf fn 3 "vs.core/num-lt"
+leaf meta 0 "vs.analyzer/ty-gz-asc"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-gz-asc"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "\x01pl"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Get t1 :long t2]] [:fn [[t0 t1] [:vec :long]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-gz-asc" ["n" "pl"] [1 :loop [["i" [2 :const 0]] ["a" [3 :op "vector" []]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :if [9 :any "no-axiom nil?"] [10 :var "a"] [11 :op "conj" ["any" "raw"] [12 :var "a"] [13 :var "i"]]]] [14 :var "a"]]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

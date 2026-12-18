@@ -1,40 +1,73 @@
 vs-record 1
 name vs.analyzer/tc-loop-site
 source src/vs/analyzer.vs
-span sha256:88aff351e154029d861b61e31eaaaefd227d03a9602cd63a84fd537bdb142f20 1505
-module fn fn.wasm sha256:bcc61ab102dd5ade80305d3ab5c3115f73e38799e3b9ba3b4349db505741f956 3582 kind=1
-leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.analyzer/tc-find"
-leaf fn 4 "vs.macros/add-binding-locals"
-leaf fn 5 "set!"
-leaf fn 6 "vs.analyzer/zh-mentions?"
-leaf fn 7 "vs.analyzer/tc-ok?"
-leaf fn 8 "vs.analyzer/tc-served?"
-leaf fn 9 "__tcb"
-leaf fn 10 "str"
-leaf fn 11 "vs.reader-host/sym"
-leaf fn 12 "__tcn"
-leaf fn 13 "vs.analyzer/accumulator-1"
-leaf fn 14 "vs.core/rt-vec-lit"
-leaf fn 15 "vs.analyzer/tc-rw"
-leaf fn 16 "vs.analyzer/reader-accum-push"
-leaf fn 17 "vs.analyzer/make-list"
-leaf fn 18 "vs.analyzer/tc-rest"
-leaf fn 19 "let"
-leaf fn 20 "clojure.core"
-leaf fn 21 "long"
-leaf fn 22 "rt-text-ascii-base"
-leaf fn 23 "vs.core"
-leaf fn 24 "vs.analyzer/accumulator-2"
-leaf fn 25 "vs.analyzer/make-vector"
-leaf fn 26 "if"
-leaf fn 27 "<"
-leaf fn 28 "vs.analyzer/accumulator-3"
-leaf fn 29 "rt-text-count"
-leaf fn 30 "vs.analyzer/accumulator-4"
+span sha256:01d12a918d8d4508633381bf4f20fb61815d21fdcb5fc7b3676c53f47adb2743 1565
+module fn fn.wasm sha256:0ed5975ddd115c1aa8d59e0632e1daf873004869140b144ecb18e3bf3bada930 5454 kind=1
+module meta meta.wasm sha256:b72aafd419faffa69cebb3d5493ae7d370d736c80663f7c78cd9709196d80927 692 kind=0
+leaf fn 0 "vs.analyzer/shape-off-keys"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "VS_SHAPE_OFF"
+leaf fn 4 "System/getenv"
+leaf fn 5 "vs.analyzer/shape-off-parse"
+leaf fn 6 "reset!"
+leaf fn 7 "vs.core/rt-count-raw"
+leaf fn 8 "vs.core/char-count"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "nth"
+leaf fn 11 "tc"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "form-count"
+leaf fn 14 "vs.core/num-gt"
+leaf fn 15 "js-nth"
+leaf fn 16 "vs.core/num-bnot"
+leaf fn 17 "vs.analyzer/tc-find"
+leaf fn 18 "vs.macros/add-binding-locals"
+leaf fn 19 "vs.core/num-lt"
+leaf fn 20 "set!"
+leaf fn 21 "vs.analyzer/zh-mentions?"
+leaf fn 22 "vs.analyzer/tc-ok?"
+leaf fn 23 "vs.analyzer/tc-served?"
+leaf fn 24 "__tcb"
+leaf fn 25 "str"
+leaf fn 26 "vs.reader-host/sym"
+leaf fn 27 "__tcn"
+leaf fn 28 "vs.analyzer/accumulator-1"
+leaf fn 29 "vs.core/rt-vec-lit"
+leaf fn 30 "vs.analyzer/tc-rw"
+leaf fn 31 "vs.analyzer/reader-accum-push"
+leaf fn 32 "vs.analyzer/make-list"
+leaf fn 33 "vs.analyzer/tc-rest"
+leaf fn 34 "let"
+leaf fn 35 "clojure.core"
+leaf fn 36 "long"
+leaf fn 37 "rt-text-ascii-base"
+leaf fn 38 "vs.core"
+leaf fn 39 "vs.analyzer/accumulator-2"
+leaf fn 40 "vs.analyzer/make-vector"
+leaf fn 41 "if"
+leaf fn 42 "<"
+leaf fn 43 "vs.analyzer/accumulator-3"
+leaf fn 44 "rt-text-count"
+leaf fn 45 "vs.analyzer/accumulator-4"
+leaf meta 0 "vs.analyzer/tc-loop-site"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01tc-loop-site"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01locals"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-local?
+inline vs.analyzer/shape-off?
 inline vs.analyzer/tc-kids-ok?
 inline vs.analyzer/tc-rw-onto
 inline vs.analyzer/zh-l
@@ -44,9 +77,6 @@ inline vs.analyzer/zh-sp-l4
 inline vs.analyzer/zh-sp-u
 inline vs.analyzer/zh-sp-vsq
 inline vs.analyzer/zh-sym
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/tc-loop-site" ["f" "locals" "ns"] [1 :let "bv" [2 :if [3 :any "no-axiom >"] [4 :any "no-axiom form-nth"] [5 :const nil]] [6 :if [7 :if [8 :any "no-axiom nil?"] [9 :const :false] [10 :if [11 :any "no-axiom form-vector?"] [12 :any "no-axiom ="] [13 :const :false]]] [14 :let "s" [15 :call "vs.analyzer/tc-find" [16 :var "f"]] [17 :let "l2" [18 :if [19 :any "no-axiom nil?"] [20 :var "locals"] [21 :call "vs.macros/add-binding-locals" [22 :var "bv"] [23 :var "locals"]]] [24 :if [25 :if [26 :any "no-axiom nil?"] [27 :const :false] [28 :if [29 :call "vs.analyzer/f1-local?" [30 :var "locals"] [31 :var "s"]] [32 :if [33 :call "vs.analyzer/zh-mentions?" [34 :var "f"] [35 :const :other]] [36 :const :false] [37 :if [38 :call "vs.analyzer/tc-kids-ok?" [39 :var "f"] [40 :const 1] [41 :var "s"] [42 :var "l2"] [43 :var "ns"]] [44 :call "vs.analyzer/tc-served?" [45 :var "f"] [46 :var "s"] [47 :var "l2"] [48 :var "ns"]] [49 :const :false]]] [50 :const :false]]] [51 :let "b" [52 :call "vs.analyzer/zh-sp-u" [53 :any "str of other than a text and a raw number"]] [54 :let "n" [55 :call "vs.analyzer/zh-sp-u" [56 :any "str of other than a text and a raw number"]] [57 :let "lf" [58 :call "vs.macros/add-binding-locals" [59 :var "n"] [60 :call "vs.macros/add-binding-locals" [61 :var "b"] [62 :var "locals"]]] [63 :let "fast" [64 :call "vs.analyzer/tc-rest" [65 :call "vs.analyzer/zh-l" [66 :call "vs.analyzer/tc-rw-onto" [67 :call "vs.analyzer/accumulator-1" [68 :any "no-axiom form-nth"]] [69 :var "f"] [70 :const 1] [71 :op "vector" ["any" "any" "any"] [72 :var "s"] [73 :var "b"] [74 :var "n"]] [75 :var "l2"] [76 :var "ns"]]] [77 :var "lf"] [78 :var "ns"]] [79 :call "vs.analyzer/zh-sp-l3" [80 :call "vs.analyzer/zh-sym" [81 :const :other]] [82 :call "vs.analyzer/make-vector" [83 :call "vs.analyzer/accumulator-2" [84 :var "b"] [85 :call "vs.analyzer/zh-sp-l2" [86 :call "vs.analyzer/zh-sym" [87 :const :other]] [88 :call "vs.analyzer/zh-sp-l2" [89 :call "vs.analyzer/zh-sp-vsq" [90 :const :other]] [91 :call "vs.analyzer/zh-sp-u" [92 :var "s"]]]]]] [93 :call "vs.analyzer/zh-sp-l4" [94 :call "vs.analyzer/zh-sp-u" [95 :const :other]] [96 :call "vs.analyzer/zh-sp-l3" [97 :call "vs.analyzer/zh-sym" [98 :const :other]] [99 :const 0] [100 :var "b"]] [101 :call "vs.analyzer/zh-sp-l3" [102 :call "vs.analyzer/zh-sym" [103 :const :other]] [104 :call "vs.analyzer/make-vector" [105 :call "vs.analyzer/accumulator-2" [106 :var "n"] [107 :call "vs.analyzer/zh-sp-l2" [108 :call "vs.analyzer/zh-sym" [109 :const :other]] [110 :call "vs.analyzer/zh-sp-l2" [111 :call "vs.analyzer/zh-sp-vsq" [112 :const :other]] [113 :call "vs.analyzer/zh-sp-u" [114 :var "s"]]]]]] [115 :var "fast"]] [116 :call "vs.analyzer/tc-rest" [117 :var "f"] [118 :var "locals"] [119 :var "ns"]]]]]]]] [120 :const nil]]]] [121 :const nil]]]]
-cost none :any 3
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

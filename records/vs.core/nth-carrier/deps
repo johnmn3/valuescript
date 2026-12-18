@@ -1,8 +1,14 @@
--
->
+clojure.core/merge
+list
 nil?
 vs.core/carrier-first
 vs.core/carrier-head
 vs.core/carrier-rest
 vs.core/coll-nth-oob
+vs.core/num-gt
+vs.core/num-sub
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

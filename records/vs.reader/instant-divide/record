@@ -2,15 +2,35 @@ vs-record 1
 name vs.reader/instant-divide
 source src/vs/reader.vs
 span sha256:c2876cc7770bbe54f04823df5bbc4aeaff85178f0deb97ab6ac9b1b30a4f2066 211
-module fn fn.wasm sha256:71d00e7c69671fafe4b38e32460c8777e6c14a29a59a02b727f33c242771dc5e 1089 kind=1
+module fn fn.wasm sha256:69fd31bbcad6dd37437e4a71543ce00baffd1129b33f2c7861c892a7dbec6f3a 2302 kind=1
+module meta meta.wasm sha256:1bf7bcd75921e4066a5b7bfa0497fa164d8d8214e64368dcc95cfa357d564f64 733 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-double"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/num-sub"
+leaf fn 3 "vs.core/num-bnot"
+leaf fn 4 "vs.core/num-ge"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-double"
+leaf meta 0 "vs.reader/instant-divide"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01instant-divide"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.reader/instant-unsigned-divide
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :mul :long t1 t2] [:Arith :sub :long t0 t3] [:Arith :sub :long t1 t4] [:Arith :sub t0 t2 t5] [:Join :long t4 t6] [:Join t3 t0 :long] [:Join t6 :long :long]] [:fn [[t0 t1] :long]]]
 typed 0 long,long>long fn$t0
 typed 1 double,double>long fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/instant-divide" ["a" "b"] [1 :let "t" [2 :call "vs.reader/instant-unsigned-divide" [3 :if [4 :any "no-axiom <"] [5 :any "no-axiom -"] [6 :var "a"]] [7 :var "b"]] [8 :let "q" [9 :if [10 :any "no-axiom <"] [11 :any "no-axiom -"] [12 :var "t"]] [13 :if [14 :any "no-axiom <"] [15 :any "no-axiom -"] [16 :var "q"]]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

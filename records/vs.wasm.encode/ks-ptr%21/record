@@ -2,23 +2,44 @@ vs-record 1
 name vs.wasm.encode/ks-ptr!
 source src/vs/wasm/encode.vs
 span sha256:fed3b537935c4c8bfce37db20ac7bf9672a613f223c2f428303c17a494f6f131 396
-module fn fn.wasm sha256:7a3403c2951ef1f66f43e79f089983b09a4961cb71f39a8c484a7e673e53494d 1005 kind=1
-leaf fn 0 "vs.compiler-utils/form-nth"
+module fn fn.wasm sha256:99d8fabe97c8246560fe5ac32b962bdb82458d5218577fb9fff0af95d5a9ecb1 1034 kind=1
+module meta meta.wasm sha256:769c54738c3db7e635497e93010b2a20bb07967095d9ef394e1d5ca704cb397b 895 kind=0
+leaf fn 0 "vs.form-runtime/formNth"
 leaf fn 1 "\x02:i32"
 leaf fn 2 "vs.wasm.encode/enc!"
 leaf fn 3 "\x02:offset"
 leaf fn 4 "vs.wasm.encode/mem-opt"
-leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-sleb"
-leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.core/num-double"
+leaf fn 5 "vs.compiler-utils/form-nth"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-double"
+leaf meta 0 "vs.wasm.encode/ks-ptr!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ks-ptr!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "a K1 shim's address: the pointer, the :offset folded in with i32.add (transpile.vs ks-ptr-str)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01st"
+leaf meta 12 "\x01form"
+leaf meta 13 "\x01n"
+leaf meta 14 "\x01labels"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "\x02:private"
+leaf meta 17 "zipmap"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/form-nth
 inline vs.wasm.encode/b!
 inline vs.wasm.encode/st-mb
-type 1 [:all [t0] [] [:fn [[t0 :string :long [:any [:no-summary "vs.compiler-utils/form-conj"]]] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
+type 1 [:all [t0] [] [:fn [[t0 :string :long [:any [:no-summary "vs.form-runtime/makeList"]]] [:or :keyword :nil]]]]
 typed 0 any,any,long,any>any fn$t0
 typed 1 any,any,double,any>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/ks-ptr!" ["st" "form" "n" "labels"] [1 :let "_" [2 :call "vs.wasm.encode/enc!" [3 :var "st"] [4 :call "vs.compiler-utils/form-nth" [5 :var "form"] [6 :const 1]] [7 :const :kw] [8 :var "labels"]] [9 :let "o" [10 :call "vs.wasm.encode/mem-opt" [11 :var "form"] [12 :var "n"] [13 :const :kw]] [14 :if [15 :any "no-axiom not"] [16 :let "_'1" [17 :call "vs.wasm.encode/b!" [18 :var "st"] [19 :const 65]] [20 :let "_'2" [21 :call "vs.jit.wasm-builder/wasm-buffer-sleb" [22 :call "vs.wasm.encode/st-mb" [23 :var "st"]] [24 :var "o"]] [25 :call "vs.wasm.encode/b!" [26 :var "st"] [27 :const 106]]]] [28 :const nil]]]]]
-cost none :callee 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

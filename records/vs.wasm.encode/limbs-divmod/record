@@ -1,17 +1,45 @@
 vs-record 1
 name vs.wasm.encode/limbs-divmod
 source src/vs/wasm/encode.vs
-span sha256:553317fc4c1fa379cb8795aeb17f79abe0b25de5172d32ac1cb5ccdd9b733e65 360
-module fn fn.wasm sha256:3969bf3796c050e9202c435318de8def0e2c67e253500de6bb01e5f6a5b71495 878 kind=1
-leaf fn 0 "vs.compiler-utils/form-count"
-leaf fn 1 "vs.compiler-utils/acc"
-leaf fn 2 "vs.compiler-utils/acc-list"
-leaf fn 3 "vs.compiler-utils/dsl-list2"
-leaf fn 4 "vs.compiler-utils/form-nth"
-leaf fn 5 "vs.compiler-utils/acc+"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/limbs-divmod" ["ls"] [1 :let "n" [2 :call "vs.compiler-utils/form-count" [3 :var "ls"]] [4 :loop [["i" [5 :const 0]] ["r" [6 :const 0]] ["ac" [7 :call "vs.compiler-utils/acc"]]] [8 :if [9 :any "no-axiom >="] [10 :call "vs.compiler-utils/dsl-list2" [11 :call "vs.compiler-utils/acc-list" [12 :var "ac"]] [13 :var "r"]] [14 :let "x" [15 :any "no-axiom +"] [16 :let "q" [17 :any "no-axiom bit-or"] [18 :recur [19 :any "no-axiom inc"] [20 :any "no-axiom -"] [21 :call "vs.compiler-utils/acc+" [22 :var "ac"] [23 :var "q"]]]]]]]]]
-cost none :callee 2
+span sha256:4ae495af9ed85fe8dca334a91325f3e8ca07fd8d63c43dffdd156664e878e48b 352
+module fn fn.wasm sha256:8bd6267a0eac0cca4ade4f7d9d59d7c043104ef50af73cb4b64af420afd6f8d6 1570 kind=1
+module meta meta.wasm sha256:443f659335f2cf1b320763c7a2bf56d4debff64c838e56137434afb48948dc7f 836 kind=0
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.kernel-collections/reader_accum_new"
+leaf fn 2 "vs.form-runtime/makeList"
+leaf fn 3 "vs.core/rt-flist2"
+leaf fn 4 "vs.core/num-mul"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.form-runtime/formNth"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "vs.core/num-quot"
+leaf fn 9 "vs.core/num-sub"
+leaf fn 10 "vs.kernel-collections/reader_accum_push"
+leaf fn 11 "vs.core/num-ge"
+leaf meta 0 "vs.wasm.encode/limbs-divmod"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01limbs-divmod"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the limbs of a magnitude divided by 128 -> (quotient-limbs remainder)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ls"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/acc
+inline vs.compiler-utils/acc+
+inline vs.compiler-utils/acc-list
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/form-count
+inline vs.compiler-utils/form-nth
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

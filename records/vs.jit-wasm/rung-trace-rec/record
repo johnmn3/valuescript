@@ -3,10 +3,11 @@ name vs.jit-wasm/rung-trace-rec
 source src/vs/jit_wasm.vs
 span sha256:6c41ce29c24969a3acbd410e1a64023c5d535dcceca3f1df682a8ec4e798b8a2 30
 module value value.wasm sha256:2fcaa0517db3479732852ced74992f1a7cc3af23ce379f024cb22029e5b622ec 335 kind=2
+module meta meta.wasm sha256:35f10e449ab669fc63ad2bdda92002b2973e36545c35935eb4d961efe0348566 416 kind=0
 leaf value 0 "atom"
+leaf meta 0 "vs.jit-wasm/rung-trace-rec"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom [:tuple]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/rung-trace-rec" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

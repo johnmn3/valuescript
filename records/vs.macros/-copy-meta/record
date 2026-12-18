@@ -3,17 +3,32 @@ name vs.macros/-copy-meta
 source src/vs/macros.vs
 span sha256:11f8d18c60448d252ff53cad5fb85bedaf28f89254d11f54e68e81fbe8fcaa02 109
 module fn fn.wasm sha256:0feeac75d3037b9d163424a5c2edf0a64b8140b4428ed65c70c8c0246eff67f5 1177 kind=1
+module meta meta.wasm sha256:f1f76571b1273d10cbbae6d4d27524bc60ce913c1255d4816ab660cf4d7a0587 730 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "js/Array.isArray"
 leaf fn 2 "_meta"
 leaf fn 3 "vs.core/num-double"
 leaf fn 4 "aget"
 leaf fn 5 "aset"
+leaf meta 0 "vs.macros/-copy-meta"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-copy-meta"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01out"
+leaf meta 10 "\x01form"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-js-get
 inline vs.macros/-obj-set
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] t0]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-copy-meta" ["out" "form"] [1 :if [2 :any "op call"] [3 :call "vs.macros/-obj-set" [4 :var "out"] [5 :const :other] [6 :call "vs.macros/-js-get" [7 :var "form"] [8 :const :other]]] [9 :var "out"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

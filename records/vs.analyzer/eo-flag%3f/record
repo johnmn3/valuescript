@@ -2,18 +2,31 @@ vs-record 1
 name vs.analyzer/eo-flag?
 source src/vs/analyzer.vs
 span sha256:c3c7507b67d0371b4b2db1b2ca05dac2048c2372f70dcaa903c793e0ea9bb96e 55
-module fn fn.wasm sha256:f173a67e0e09c96243aebb1cf47494d243e50e0108f55f5752325592212edbdf 776 kind=1
+module fn fn.wasm sha256:50313adf6b1941da9d4384a98425bad9812cc3363b5219d399b204a6933b01a4 1305 kind=1
+module meta meta.wasm sha256:1ed27c15ff09a9b301cb9a04572a43aa2e202d9fae657727529469c5b07338b9 666 kind=0
 leaf fn 0 "vs.analyzer/eo-rf"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "nth"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-bnot"
 leaf fn 5 "vs.core/rt-lng-bits"
+leaf meta 0 "vs.analyzer/eo-flag?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-flag?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01r"
+leaf meta 10 "\x01b"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-has?
 type 1 [:fn [[:long :long] :boolean]]
 typed 0 long,long>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-flag?" ["r" "b"] [1 :call "vs.analyzer/eo-has?" [2 :any "dom nth"] [3 :var "b"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

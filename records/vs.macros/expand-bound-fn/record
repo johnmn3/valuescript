@@ -3,10 +3,25 @@ name vs.macros/expand-bound-fn
 source src/vs/macros.vs
 span sha256:55a48a4e143bb74768355c22282ec682dac575fbbe32709dab92a493465b975e 52
 module fn fn.wasm sha256:c3266df015b10ff86707b472ceead3471409fc4bba9bb83349f39c5aba2bc2a8 354 kind=1
+module meta meta.wasm sha256:c36d5a4aa366fbc9025b2f6a454dddd0627532c5f2a6021e427c822b1e2edb3e 735 kind=0
 leaf fn 0 "vs.macros/bound-fn-core"
+leaf meta 0 "vs.macros/expand-bound-fn"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-of-fnv"
+leaf meta 4 "\x02:ns"
+leaf meta 5 "vs.macros"
+leaf meta 6 "vs.core/rt-ns-of"
+leaf meta 7 "\x02:name"
+leaf meta 8 "\x01expand-bound-fn"
+leaf meta 9 "vs.core/rt-kvmap-own"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01&"
+leaf meta 12 "\x01rest"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[& t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/expand-bound-fn" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

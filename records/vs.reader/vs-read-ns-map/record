@@ -2,27 +2,42 @@ vs-record 1
 name vs.reader/vs-read-ns-map
 source src/vs/reader.vs
 span sha256:0eb38ffcefe6b85c35905fbb39ec17578b5da46fa24e308774b15ec103a0cbb5 708
-module fn fn.wasm sha256:be5cacfee708f80170adf8dd9bb4c20ac961cdaa47129e9d1ad535284d716dd8 1888 kind=1
+module fn fn.wasm sha256:b5fce3c83fe3f87b9f73eabe862f24d4871f3dfba4cee21e1aedb99f3db880f5 2300 kind=1
+module meta meta.wasm sha256:80d3598a470aef65d9b784773e1f8a2cb850da56bec5017276a4caa2b67206de 667 kind=0
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 "vs.reader/cursor-peek-byte"
-leaf fn 2 "values-equal"
-leaf fn 3 "#:: (an auto-resolved namespaced map) is not supported"
-leaf fn 4 "vs.reader/reader-error!"
-leaf fn 5 "vs.reader/vs-read-ns-map-name"
-leaf fn 6 "vs.reader/vs-skip-whitespace"
-leaf fn 7 "Namespaced map must specify a map"
-leaf fn 8 "}"
-leaf fn 9 "vs.reader/vs-read-until"
-leaf fn 10 "vs.reader/__vs-makeMap"
-leaf fn 11 "form-count"
-leaf fn 12 "vs.reader/reader-accum-new"
-leaf fn 13 "js-nth"
-leaf fn 14 "vs.reader/ns-map-key"
-leaf fn 15 "vs.reader/reader-accum-push"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.reader/reader-error!"
+leaf fn 4 "lookup-value"
+leaf fn 5 "#:: (an auto-resolved namespaced map) is not supported"
+leaf fn 6 "vs.reader/vs-read-ns-map-name"
+leaf fn 7 "vs.reader/vs-skip-whitespace"
+leaf fn 8 "Namespaced map must specify a map"
+leaf fn 9 "}"
+leaf fn 10 "vs.reader/vs-read-until"
+leaf fn 11 "vs.reader/__vs-makeMap"
+leaf fn 12 "form-count"
+leaf fn 13 "vs.reader/reader-accum-new"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.reader/reader-accum-push"
+leaf fn 17 "js-nth"
+leaf fn 18 "vs.reader/ns-map-key"
+leaf meta 0 "vs.reader/vs-read-ns-map"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-read-ns-map"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01reader"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.reader/vs-read-map
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader/reader-error!"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/vs-read-ns-map" ["reader"] [1 :let "_" [2 :call "vs.reader/cursor-advance-byte" [3 :var "reader"]] [4 :if [5 :any "no-axiom ="] [6 :call "vs.reader/reader-error!" [7 :var "reader"] [8 :const :other]] [9 :let "nsname" [10 :call "vs.reader/vs-read-ns-map-name" [11 :var "reader"]] [12 :let "_'1" [13 :call "vs.reader/vs-skip-whitespace" [14 :var "reader"]] [15 :if [16 :any "no-axiom not"] [17 :call "vs.reader/reader-error!" [18 :var "reader"] [19 :const :other]] [20 :let "m" [21 :call "vs.reader/vs-read-map" [22 :var "reader"]] [23 :let "n" [24 :any "no-axiom form-count"] [25 :call "vs.reader/__vs-makeMap" [26 :var "reader"] [27 :loop [["i" [28 :const 0]] ["a" [29 :call "vs.reader/reader-accum-new"]]] [30 :if [31 :any "no-axiom <"] [32 :recur [33 :any "no-axiom +"] [34 :call "vs.reader/reader-accum-push" [35 :call "vs.reader/reader-accum-push" [36 :var "a"] [37 :call "vs.reader/ns-map-key" [38 :any "no-axiom form-nth"] [39 :var "nsname"]]] [40 :any "no-axiom form-nth"]]] [41 :var "a"]]]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

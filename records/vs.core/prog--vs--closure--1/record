@@ -1,12 +1,24 @@
 vs-record 1
 name vs.core/prog--vs--closure--1
 source src/vs/core.vs
-span sha256:c3e60cca6abefa7d57e2e9733146a141324136c5a43ce0953f84f7a4f211770d 46
+span sha256:65221bfb1274c1620f2c14d0ce1c25fa8a2b07379ca96c47c41908ce6aea45e6 54
 module fn fn.wasm sha256:9fca3ab27e124fbff95b64b5261f2fe1b08675a1e964e74616905aa0653ee11c 349 kind=1
+module meta meta.wasm sha256:f0cfe644b46ca0070198a27a3b8f970dc51deb23af2b3755121d003aa05f7141 670 kind=0
 leaf fn 0 "vs.core/rt-clo-mk0"
+leaf meta 0 "vs.core/prog--vs--closure--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--vs--closure--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-clo-mk0"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--vs--closure--1" ["c"] [1 :any "no-axiom vs.core/rt-clo-mk0"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

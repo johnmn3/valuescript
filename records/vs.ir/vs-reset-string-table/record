@@ -3,10 +3,21 @@ name vs.ir/vs-reset-string-table
 source src/vs/ir.vs
 span sha256:5806b670231f9f5c727152877b9b85d3fa88425ac176ee85e1ba4b1346551530 55
 module fn fn.wasm sha256:b97fc8f86c11e624ed6da0f049e676bb8302b8a7b3c3c3b3b5f6111ef5f8a4c2 356 kind=1
+module meta meta.wasm sha256:fc1069e41b6685d0868deb4147e6c19901bacea69dd7689a579b541bfac572b1 652 kind=0
 leaf fn 0 "vs.ir/__vs-stringTableReset"
+leaf meta 0 "vs.ir/vs-reset-string-table"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.ir"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-reset-string-table"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.ir/__vs-stringTableReset"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.ir/vs-reset-string-table" [] [1 :call "vs.ir/__vs-stringTableReset"]]
-cost none :callee 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

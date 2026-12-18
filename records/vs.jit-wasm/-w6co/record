@@ -2,19 +2,31 @@ vs-record 1
 name vs.jit-wasm/-w6co
 source src/vs/jit_wasm.vs
 span sha256:484a2ff7adc3d5b51a094cd6dde0c738f2433ba450dbdc423e2c43951f63d072 37
-module fn fn.wasm sha256:617ffd33ab4e6a3c09070c3c97fef90657b5ce8c89934d2599f7d11ef886a4b0 1024 kind=1
+module fn fn.wasm sha256:a072a67cbf321b0611f607ea42424b1ff4ac5f3d2dbf977226fbc7fd59c1dd00 1059 kind=1
+module meta meta.wasm sha256:d8542f93b1dafe4b61e548da58fd6633e7afc5a4c74e65904f10d41e345e841b 651 kind=0
 leaf fn 0 "classId"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.ir/vs-lookup-string"
-leaf fn 3 "subs"
+leaf fn 3 "vs.core/byte-subs"
 leaf fn 4 "js/"
-leaf fn 5 "values-equal"
+leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "Heap"
 leaf fn 7 "vs.jit-wasm/wasm-intern-str"
+leaf meta 0 "vs.jit-wasm/-w6co"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-w6co"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-w6co-slab
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/wasm-intern-str"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/-w6co" ["node"] [1 :call "vs.jit-wasm/-w6co-slab" [2 :var "node"]]]
-cost none :callee 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

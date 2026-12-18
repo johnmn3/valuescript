@@ -2,14 +2,29 @@ vs-record 1
 name vs.cost.infer/s-starts?
 source src/vs/cost/infer.vs
 span sha256:01d83bf000679d858abb6eba4d3d808c94d739f3a57bf25d911dd0add3aba257 81
-module fn fn.wasm sha256:9cfac4d51fd344745da4094c5028f341d1d16dfeacbb08a8642c7b352e6bd2c5 509 kind=1
-leaf fn 0 "count"
-leaf fn 1 "less-or-equal"
-leaf fn 2 "subs"
-leaf fn 3 "values-equal"
-type 1 [:all [t0] [[:Counted t0]] [:fn [[:string t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/s-starts?" ["s" "p"] [1 :let "and__0" [2 :any "no-axiom <="] [3 :if [4 :var "and__0"] [5 :any "no-axiom ="] [6 :var "and__0"]]]]
-cost none :any 2
+module fn fn.wasm sha256:f336757e652fca6405ead1f73e3c9355c4b5beb12ad619182fa3e709d94e377b 709 kind=1
+module meta meta.wasm sha256:b8bac8d946d61c6e69a71b74f59c7eaa1dc61b0c0001aefc8f1234df131443f0 731 kind=0
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-text-subs3"
+leaf fn 3 "vs.core/num-equals"
+leaf meta 0 "vs.cost.infer/s-starts?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01s-starts?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01p"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1] [[:Counted t0] [:Counted t1]] [:fn [[t0 t1] :boolean]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

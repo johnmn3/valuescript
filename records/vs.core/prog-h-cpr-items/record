@@ -1,23 +1,40 @@
 vs-record 1
 name vs.core/prog-h-cpr-items
 source src/vs/core.vs
-span sha256:97c7754e45c97bf2acb40b9b010a71e5e35f41913be76006edc51c0b98f7910f 566
-module fn fn.wasm sha256:5b749cbf93a0c69d624f22380c03a239b076d1af7a50c1fbb067971c5f0770ce 1253 kind=1
+span sha256:515521775c695784e79bce6382e8cea9f24b0488fde799dfaabb89a477503959 646
+module fn fn.wasm sha256:595f6b34fcb8e14d49793ee054df3bf8c384b452bb3d6f4d82ea53f70f4fcf80 2038 kind=1
+module meta meta.wasm sha256:356eb32c311cdb0aa87ff2e1f7cf30e4933395066d554abe394c239b8ec6786c 721 kind=0
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 ""
 leaf fn 2 "vs.core/rt-nil?"
-leaf fn 3 "vs.core/rt-int"
-leaf fn 4 "greater-or-equal"
-leaf fn 5 "vs.core/rt-scat"
-leaf fn 6 "..."
-leaf fn 7 "vs.core/prog--first"
-leaf fn 8 "vs.core/-c2-nth2"
-leaf fn 9 "vs.core/prog-h-cpr"
-leaf fn 10 " "
-leaf fn 11 "vs.core/prog--next"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/rt-int"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "vs.core/rt-scat"
+leaf fn 7 "..."
+leaf fn 8 "vs.core/prog--first"
+leaf fn 9 "vs.core/-c2-nth2"
+leaf fn 10 "vs.core/prog-h-cpr"
+leaf fn 11 " "
+leaf fn 12 "vs.core/prog--next"
+leaf meta 0 "vs.core/prog-h-cpr-items"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-cpr-items"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s0"
+leaf meta 10 "\x01st"
+leaf meta 11 "\x01d"
+leaf meta 12 "\x01sep"
+leaf meta 13 "\x01entries?"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/frame-slot-offset"]] [:tuple [:any [:no-summary "vs.core/rt-nil"]] [:any [:no-summary "vs.core/rt-nil"]] :boolean :boolean] :long :string [:or :boolean :nil]] [:any [:no-summary "vs.core/rt-scat"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-cpr-items" ["s0" "st" "d" "sep" "entries?"] [1 :let "pl" [2 :any "no-axiom vs.core/rt-seqat"] [3 :loop [["s" [4 :var "s0"]] ["i" [5 :const 0]] ["acc" [6 :const :other]]] [7 :if [8 :any "no-axiom vs.core/rt-nil?"] [9 :var "acc"] [10 :if [11 :if [12 :any "no-axiom vs.core/rt-nil?"] [13 :const :false] [14 :any "no-axiom >="]] [15 :any "no-axiom vs.core/rt-scat"] [16 :let "e" [17 :any "no-axiom vs.core/prog--first"] [18 :let "p" [19 :if [20 :var "entries?"] [21 :any "no-axiom vs.core/rt-scat"] [22 :any "no-axiom vs.core/prog-h-cpr"]] [23 :recur [24 :any "no-axiom vs.core/prog--next"] [25 :any "no-axiom +"] [26 :any "no-axiom vs.core/rt-scat"]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

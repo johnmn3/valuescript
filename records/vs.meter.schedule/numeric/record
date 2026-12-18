@@ -3,6 +3,7 @@ name vs.meter.schedule/numeric
 source src/vs/meter/schedule.vs
 span sha256:7a8d9bf8136d965c6ba4f3668dc8512ef91650604a68f6f86ca2e5d81b704976 2685
 module value value.wasm sha256:873a7713578257d94b017d524a072d7cfd069fb186559844a1293e5f30e41023 4118 kind=2
+module meta meta.wasm sha256:8e367c598a4e3ace838e920c1008e09a7c9a24d48eab43f6bd1bfcba862c7724 623 kind=0
 leaf value 0 "i32.const"
 leaf value 1 "vs.core/rt-vec-lit"
 leaf value 2 "i64.const"
@@ -136,9 +137,18 @@ leaf value 129 "i32.extend16_s"
 leaf value 130 "i64.extend8_s"
 leaf value 131 "i64.extend16_s"
 leaf value 132 "i64.extend32_s"
+leaf meta 0 "vs.meter.schedule/numeric"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.meter.schedule"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01numeric"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 [:tuple [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.meter.schedule/numeric" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

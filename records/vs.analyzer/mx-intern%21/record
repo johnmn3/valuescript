@@ -1,23 +1,37 @@
 vs-record 1
 name vs.analyzer/mx-intern!
 source src/vs/analyzer.vs
-span sha256:5205723d93e04bd4de6c9fbee6b598c1ba3347820a66db8be6b75edb5ee7ffdc 443
-module fn fn.wasm sha256:17cfb42c39ac9aa8b412664716288d648e5e9e5cefab16c031a689646fad4a95 1605 kind=1
+span sha256:8eba134e4cc910ca148986a5867fdf10b59ac3e4cc2d81e4ad1ae6c73deaa626 479
+module fn fn.wasm sha256:473bb92e72d73627e5e1eaafc3359a45e6ea9a0fc05dcc937106f0dfb80d2e2e 3830 kind=1
+module meta meta.wasm sha256:a65c61177efca69fea08f53613bbade847edaab724b24330b5b32bc10923eb2c 662 kind=0
 leaf fn 0 "vs.analyzer/mx-interned-names"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "form-count"
-leaf fn 4 "js-nth"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.analyzer/reader-accum-new"
-leaf fn 7 "vs.analyzer/reader-accum-push"
-leaf fn 8 "vs.analyzer/make-list"
-leaf fn 9 "reset!"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "form-count"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "js-nth"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "vs.analyzer/reader-accum-new"
+leaf fn 9 "vs.analyzer/reader-accum-push"
+leaf fn 10 "vs.analyzer/make-list"
+leaf fn 11 "reset!"
+leaf meta 0 "vs.analyzer/mx-intern!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mx-intern!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01qname"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/mx-acc-from
 inline vs.analyzer/mx-interned?
 type 1 [:all [t0] [] [:fn [[t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/mx-intern!" ["qname"] [1 :if [2 :call "vs.analyzer/mx-interned?" [3 :var "qname"]] [4 :const nil] [5 :let "_" [6 :any "dom reset!"] [7 :const nil]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

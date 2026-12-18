@@ -1,12 +1,12 @@
 == fn
 vs-pos 1 relative
-b0+23 2 2 13 2 36 vs.macros/-agg-local?
-b0+552 2 2 8 2 37
-b0+633 2 2 3 3 48 and
-b0+719 2 2 43 2 72 vs.macros/-agg-in-strs?
-b0+1248 2 2 38 2 73
-b0+1329 2 2 3 3 48 and
-b0+1415 2 3 13 3 46 vs.macros/-agg-defs-name?
-b0+2149 2 3 8 3 47
-b0+2230 2 2 3 3 48 and
-b0+2238 0 0 0 0 0
+b0+39 2 2 13 2 36 vs.macros/-agg-local?
+b0+1376 2 2 8 2 37
+b0+1457 2 2 3 3 48 and
+b0+1543 2 2 43 2 72 vs.macros/-agg-in-strs?
+b0+2880 2 2 38 2 73
+b0+2961 2 2 3 3 48 and
+b0+3047 2 3 13 3 46 vs.macros/-agg-defs-name?
+b0+4616 2 3 8 3 47
+b0+4697 2 2 3 3 48 and
+b0+4705 0 0 0 0 0

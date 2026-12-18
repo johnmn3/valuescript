@@ -2,36 +2,63 @@ vs-record 1
 name vs.wasm.backend/d-door-f64
 source src/vs/wasm/backend.vs
 span sha256:317aaedb0135a92571711ec390c407f7f51d0bfb44a86ccc88d0b6e9951e6923 978
-module fn fn.wasm sha256:f237f2799d1f5c624daad8c5da3bbef1deffd1472310077814b9d5f1405d0077 1962 kind=1
+module fn fn.wasm sha256:f5dc7fddde1251a3b6abb39ad3b8258e9109fb863f03579c715ed13c8e0cd0da 4570 kind=1
+module meta meta.wasm sha256:07b16de3d6ea4cff37edd2be4b003bd9478cbbfeec0ccf8bbb24e6d81f2333ec 809 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-door-leaf"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.jit-wasm/w5-rung-mt"
-leaf fn 4 "vs.wasm.backend/d-emit-rung"
-leaf fn 5 "\x01wasm\x00f64-convert-i64"
-leaf fn 6 "vs.compiler-utils/dsl-list2"
-leaf fn 7 "\x01wasm\x00f64-load"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.jit-wasm/w5-rung-mt"
+leaf fn 5 "vs.wasm.backend/d-emit-rung"
+leaf fn 6 "\x01wasm\x00f64-convert-i64"
+leaf fn 7 "vs.core/rt-flist2"
 leaf fn 8 "vs.jit-wasm/local-windex"
 leaf fn 9 "l"
 leaf fn 10 "str"
 leaf fn 11 "vs.reader-host/sym"
-leaf fn 12 "\x02:offset"
-leaf fn 13 "vs.compiler-utils/dsl-list4"
-leaf fn 14 "\x01wasm\x00+"
-leaf fn 15 "\x01wasm\x00i32-load"
-leaf fn 16 "\x01wasm\x00shl"
-leaf fn 17 "vs.wasm.backend/d-raw-idx"
-leaf fn 18 "vs.compiler-utils/dsl-list3"
-leaf fn 19 "vs.jit-wasm/w5-door-op"
-leaf fn 20 "\x01wasm\x00-"
-leaf fn 21 "\x01wasm\x00*"
-leaf fn 22 "vs.wasm.backend/d-door-f64"
+leaf fn 12 "\x01wasm\x00f64-load"
+leaf fn 13 "\x02:offset"
+leaf fn 14 "vs.core/rt-flist4"
+leaf fn 15 "args"
+leaf fn 16 "vs.jit-wasm/ir-get"
+leaf fn 17 "\x01wasm\x00i32-load"
+leaf fn 18 "vs.wasm.backend/d-raw-idx"
+leaf fn 19 "\x01wasm\x00shl"
+leaf fn 20 "vs.core/rt-flist3"
+leaf fn 21 "\x01wasm\x00+"
+leaf fn 22 "vs.jit-wasm/ir-count"
+leaf fn 23 "vs.jit-wasm/w5-door-op"
+leaf fn 24 "\x01wasm\x00-"
+leaf fn 25 "\x01wasm\x00*"
+leaf fn 26 "vs.wasm.backend/d-door-f64"
+leaf fn 27 "vs.core/num-lt"
+leaf meta 0 "vs.wasm.backend/d-door-f64"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-door-f64"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-door-f64: the tree's value, an f64 form, under the guard"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01node"
+leaf meta 13 "\x01env"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list4
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-raw-addr
 inline vs.wasm.backend/lsym
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-door-f64" ["cx" "node" "env"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "k" [5 :call "vs.jit-wasm/w5-door-leaf" [6 :var "mb"] [7 :var "node"] [8 :var "env"]] [9 :if [10 :any "no-axiom ="] [11 :if [12 :any "no-axiom ="] [13 :call "vs.wasm.backend/d-emit-rung" [14 :var "cx"] [15 :var "node"] [16 :var "env"] [17 :const 243]] [18 :call "vs.compiler-utils/dsl-list2" [19 :any "op quote"] [20 :call "vs.wasm.backend/d-emit-rung" [21 :var "cx"] [22 :var "node"] [23 :var "env"] [24 :const 242]]]] [25 :if [26 :any "no-axiom ="] [27 :call "vs.compiler-utils/dsl-list4" [28 :any "op quote"] [29 :call "vs.wasm.backend/lsym" [30 :call "vs.jit-wasm/local-windex" [31 :var "mb"] [32 :var "node"]]] [33 :const :kw] [34 :const 16]] [35 :if [36 :any "no-axiom ="] [37 :call "vs.compiler-utils/dsl-list4" [38 :any "op quote"] [39 :call "vs.wasm.backend/d-raw-addr" [40 :var "cx"] [41 :call "vs.jit-wasm/call-arg" [42 :var "node"] [43 :const 1]] [44 :var "env"] [45 :const 5] [46 :const -1] [47 :call "vs.wasm.backend/lsym" [48 :call "vs.jit-wasm/local-windex" [49 :var "mb"] [50 :call "vs.jit-wasm/call-arg" [51 :var "node"] [52 :const 0]]]]] [53 :const :kw] [54 :const 24]] [55 :let "n" [56 :call "vs.jit-wasm/ir-call-argc" [57 :var "node"]] [58 :let "op" [59 :call "vs.jit-wasm/w5-door-op" [60 :var "node"] [61 :var "env"]] [62 :let "h" [63 :if [64 :any "no-axiom ="] [65 :any "op quote"] [66 :if [67 :any "no-axiom ="] [68 :any "op quote"] [69 :any "op quote"]]] [70 :loop [["i" [71 :const 1]] ["acc" [72 :call "vs.wasm.backend/d-door-f64" [73 :var "cx"] [74 :call "vs.jit-wasm/call-arg" [75 :var "node"] [76 :const 0]] [77 :var "env"]]]] [78 :if [79 :any "no-axiom <"] [80 :recur [81 :any "no-axiom inc"] [82 :call "vs.compiler-utils/dsl-list3" [83 :var "h"] [84 :var "acc"] [85 :call "vs.wasm.backend/d-door-f64" [86 :var "cx"] [87 :call "vs.jit-wasm/call-arg" [88 :var "node"] [89 :var "i"]] [90 :var "env"]]]] [91 :var "acc"]]]]]]]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

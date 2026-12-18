@@ -1,27 +1,43 @@
 vs-record 1
 name vs.core/get-slab-census
 source src/vs/core.vs
-span sha256:730c9ce72a7cd172fcd928a139c686e8368fcf08f1d3c2bbab14ba9acc37331c 1313
-module fn fn.wasm sha256:3e3d26c0559f8c758018efc3bb820ff3d89a2752b62188bd30ba17dafb2a2a80 1719 kind=1
+span sha256:b6adc1a42ec92c600ce6be78de70dd4b110e9b1fcfe458b4e0896fac26adf73a 1433
+module fn fn.wasm sha256:df25d327b4db014e6e67d93cf3f36f55699b471792c4a0461b065897228f0132 1184 kind=1
+module meta meta.wasm sha256:7e8d5288aae17d7548526b846054a568a567dbc5ffeac2b776e51686187d56e3 997 kind=0
 leaf fn 0 "vs.core/rt-kstat-classes"
 leaf fn 1 "vs.core/rt-kstat-c15"
 leaf fn 2 "vs.core/rt-accnew"
-leaf fn 3 "vs.core/rt-kstat-at"
-leaf fn 4 "values-equal"
-leaf fn 5 "\x02:cls"
-leaf fn 6 "\x02:blockSize"
-leaf fn 7 "vs.core/rt-class-block-size"
-leaf fn 8 "\x02:totalBlocks"
-leaf fn 9 "\x02:freeBlocks"
-leaf fn 10 "\x02:usedBlocks"
-leaf fn 11 "\x02:pages"
-leaf fn 12 "vs.core/rt-kvmap-own"
-leaf fn 13 "vs.core/rt-accpush"
-leaf fn 14 "vs.core/rt-accvec"
-leaf fn 15 "vs.core/rt-kstat-free"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/rt-kstat-at"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "\x02:cls"
+leaf fn 7 "\x02:blockSize"
+leaf fn 8 "vs.core/rt-class-block-size"
+leaf fn 9 "\x02:totalBlocks"
+leaf fn 10 "\x02:freeBlocks"
+leaf fn 11 "vs.core/num-sub"
+leaf fn 12 "\x02:usedBlocks"
+leaf fn 13 "\x02:pages"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "vs.core/rt-accpush"
+leaf fn 16 "vs.core/rt-accvec"
+leaf fn 17 "vs.core/rt-kstat-free"
+leaf meta 0 "vs.core/get-slab-census"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01get-slab-census"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Per-class block counts + allocator state: the 16 VSv1 rows\x0a   [{:cls :blockSize :totalBlocks :freeBlocks :usedBlocks :pages} \xe2\x80\xa6]\x0a   over the kernel census (rt-kstat-classes; class 15's totals from\x0a   rt-kstat-c15's descriptor counts, counted as used, as VSv1's\x0a   slabCensus counted the coalescing class)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-accvec"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/get-slab-census" [] [1 :let "s" [2 :any "no-axiom vs.core/rt-kstat-classes"] [3 :let "a15" [4 :any "no-axiom vs.core/rt-kstat-c15"] [5 :let "b" [6 :any "no-axiom vs.core/rt-accnew"] [7 :let "rows" [8 :loop [["c" [9 :const 0]]] [10 :if [11 :any "no-axiom <"] [12 :let "used" [13 :any "no-axiom vs.core/rt-kstat-at"] [14 :let "pages" [15 :any "no-axiom vs.core/rt-kstat-at"] [16 :let "total" [17 :if [18 :any "no-axiom ="] [19 :any "no-axiom +"] [20 :any "no-axiom vs.core/rt-kstat-at"]] [21 :let "used*" [22 :if [23 :any "no-axiom ="] [24 :var "total"] [25 :var "used"]] [26 :let "_" [27 :any "no-axiom vs.core/rt-accpush"] [28 :recur [29 :any "no-axiom +"]]]]]]] [30 :any "no-axiom vs.core/rt-accvec"]]] [31 :let "_'1" [32 :any "no-axiom vs.core/rt-kstat-free"] [33 :let "_'2" [34 :any "no-axiom vs.core/rt-kstat-free"] [35 :var "rows"]]]]]]]]
-cost none :any 2
-layout value
+layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,19 +2,34 @@ vs-record 1
 name vs.jit-wasm/w5-emit-arith
 source src/vs/jit_wasm.vs
 span sha256:587e489f169e5705594a5b92f40f039e98a056cf542e0513d368451e6c27a1db 356
-module fn fn.wasm sha256:553f5b8e2464fb2c3f95fb92e95a1edee8abfed521d70acc8340021e5429e228 1050 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "+"
-leaf fn 2 "vs.jit.wasm-builder/i32-add"
-leaf fn 3 "-"
-leaf fn 4 "vs.jit.wasm-builder/i32-sub"
-leaf fn 5 "vs.jit.wasm-builder/i32-mul"
-leaf fn 6 "vs.jit.wasm-builder/f64-add"
-leaf fn 7 "vs.jit.wasm-builder/f64-sub"
-leaf fn 8 "vs.jit.wasm-builder/f64-mul"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit.wasm-builder/i32-add"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-emit-arith" ["mb" "mt" "name"] [1 :if [2 :any "no-axiom ="] [3 :if [4 :any "no-axiom ="] [5 :call "vs.jit.wasm-builder/i32-add" [6 :var "mb"]] [7 :if [8 :any "no-axiom ="] [9 :call "vs.jit.wasm-builder/i32-sub" [10 :var "mb"]] [11 :call "vs.jit.wasm-builder/i32-mul" [12 :var "mb"]]]] [13 :if [14 :any "no-axiom ="] [15 :call "vs.jit.wasm-builder/f64-add" [16 :var "mb"]] [17 :if [18 :any "no-axiom ="] [19 :call "vs.jit.wasm-builder/f64-sub" [20 :var "mb"]] [21 :call "vs.jit.wasm-builder/f64-mul" [22 :var "mb"]]]]]]
-cost none :any 2
+module fn fn.wasm sha256:f744aca0d57e0c5d70875a1c9f2e5b94f456da847a09823c02f0c7ea2d0fe3bd 2982 kind=1
+module meta meta.wasm sha256:f217394e608d4b418ae0fd246c782287722b406c385bfab846cb67a934bc32a3 693 kind=0
+leaf fn 0 "+"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.jit.wasm-builder/i32-add"
+leaf fn 4 "-"
+leaf fn 5 "vs.jit.wasm-builder/i32-sub"
+leaf fn 6 "vs.jit.wasm-builder/i32-mul"
+leaf fn 7 "vs.jit.wasm-builder/f64-add"
+leaf fn 8 "vs.jit.wasm-builder/f64-sub"
+leaf fn 9 "vs.jit.wasm-builder/f64-mul"
+leaf meta 0 "vs.jit-wasm/w5-emit-arith"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-emit-arith"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01mt"
+leaf meta 11 "\x01name"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :keyword]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

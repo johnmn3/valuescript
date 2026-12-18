@@ -1,4 +1,10 @@
 alength
+clojure.core/merge
+list
 vs.core/interleave-cons-of-args
 vs.core/interleave-lazy-cursors
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

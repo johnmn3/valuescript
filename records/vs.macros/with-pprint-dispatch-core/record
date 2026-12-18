@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/with-pprint-dispatch-core
 source src/vs/macros.vs
 span sha256:5ad0808cea5522a47e7007638e97597d06962eba208452833b870dd2a4ffc760 136
-module fn fn.wasm sha256:7219b5ccec4ba9d902f6509265a79c3fde55e1ae9efb901e54ad00665cb8842c 1738 kind=1
+module fn fn.wasm sha256:4ccda8c3bdeabca72e2aa735f2885a10c47951059f74ba028964c20115729c4a 3227 kind=1
+module meta meta.wasm sha256:b23a70d8741523e77ca39e0d799b10322fe1f5620ecd45edcfbfb66edaf31653 699 kind=0
 leaf fn 0 "let"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "pprint_dispatch__"
@@ -12,9 +13,26 @@ leaf fn 5 "vs.kernel-collections/reader_accum_push"
 leaf fn 6 "vs.form-runtime/isVector"
 leaf fn 7 "vs.form-runtime/isList"
 leaf fn 8 "vs.form-runtime/formCount"
-leaf fn 9 "vs.macros/-fnth"
-leaf fn 10 "vs.form-runtime/makeVector"
-leaf fn 11 "vs.form-runtime/makeList"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.macros/-fnth"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "vs.form-runtime/makeVector"
+leaf fn 13 "vs.form-runtime/makeList"
+leaf meta 0 "vs.macros/with-pprint-dispatch-core"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01with-pprint-dispatch-core"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01body"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-into
 inline vs.macros/-acc2
 inline vs.macros/-make-list
@@ -22,8 +40,5 @@ inline vs.macros/-sym
 inline vs.macros/-vec2
 inline vs.macros/tmp-sym
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/with-pprint-dispatch-core" ["f" "body"] [1 :call "vs.macros/-make-list" [2 :call "vs.macros/-acc-into" [3 :call "vs.macros/-acc2" [4 :call "vs.macros/-sym" [5 :const :other]] [6 :call "vs.macros/-vec2" [7 :call "vs.macros/tmp-sym" [8 :const :other] [9 :const 0]] [10 :var "f"]]] [11 :var "body"]]]]
-cost none :callee 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

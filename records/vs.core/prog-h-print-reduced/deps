@@ -1,6 +1,12 @@
+clojure.core/merge
+list
 vs.core/frame-slot-offset
+vs.core/prog-h-def-meta!
 vs.core/prog-h-fmt-hex32
 vs.core/prog-h-print1
 vs.core/rt-addr
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
 vs.core/rt-scat
+vs.core/rt-var-of-fn
 vs.macros/defn-core

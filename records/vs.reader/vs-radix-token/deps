@@ -1,6 +1,13 @@
-<
+clojure.core/merge
+list
 str
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-lng-bits
+vs.core/rt-ns-of
 vs.core/rt-radix-token
+vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.reader/bigint-literal
 vs.reader/vs-dec-fits-long?

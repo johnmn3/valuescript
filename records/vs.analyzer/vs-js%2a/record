@@ -3,12 +3,27 @@ name vs.analyzer/vs-js*
 source src/vs/analyzer.vs
 span sha256:4bb24006af531b686b7d33931a71a3250200540999ada36cf05ac0574167b528 138
 module fn fn.wasm sha256:3f980e8a9e6093b5fc61e3fab460c1f76d1489a23aaecfa835198fd498342e19 559 kind=1
+module meta meta.wasm sha256:ec0f6f8515618456bcaeb786a644ee33e4b6f1d9a154042e4652026961010962 697 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/analyze-tail"
 leaf fn 2 "vs.analyzer/form-vec"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil :string] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "make-js-star-node"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-js*" ["form" "scope" "ns" "opts"] [1 :any "no-axiom make-js-star-node"]]
-cost none :any 1
+leaf meta 0 "vs.analyzer/vs-js*"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-js*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01opts"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "make-js-star-node"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

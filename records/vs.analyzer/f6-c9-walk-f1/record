@@ -2,25 +2,39 @@ vs-record 1
 name vs.analyzer/f6-c9-walk-f1
 source src/vs/analyzer.vs
 span sha256:08336c56991a0512abf1061bb23c22527308890d870ca3663770b1bac04e4065 563
-module fn fn.wasm sha256:a89eaad1329a7e8aea13ceb1f096ea1d6a182565c8779cbe181b5c153e078667 1636 kind=1
+module fn fn.wasm sha256:b2bc2d08ec2528254bb019f5b2b0a2f780dc40c7a11028ea8640b3c16425221b 2279 kind=1
+module meta meta.wasm sha256:5e5ea8d6153f4eb67a2e862938a80594470b2781dea5e0adf867b1d6dbfd772a 680 kind=0
 leaf fn 0 "vs.analyzer/f1-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "values-equal"
-leaf fn 4 "VS_F1"
-leaf fn 5 "System/getenv"
-leaf fn 6 "0"
-leaf fn 7 "reset!"
-leaf fn 8 "vs.analyzer/c9-inner"
-leaf fn 9 "vs.analyzer/par-inner"
-leaf fn 10 "vs.analyzer/f1-sites"
-leaf fn 11 "vs.analyzer/f1-helpers"
-leaf fn 12 "js-nth"
-leaf fn 13 "vs.analyzer/f1-walk"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "VS_F1"
+leaf fn 6 "System/getenv"
+leaf fn 7 "0"
+leaf fn 8 "reset!"
+leaf fn 9 "vs.analyzer/c9-inner"
+leaf fn 10 "vs.analyzer/par-inner"
+leaf fn 11 "vs.analyzer/f1-sites"
+leaf fn 12 "vs.analyzer/f1-helpers"
+leaf fn 13 "js-nth"
+leaf fn 14 "vs.analyzer/f1-walk"
+leaf meta 0 "vs.analyzer/f6-c9-walk-f1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-c9-walk-f1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01cx"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-on?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-c9-walk-f1" ["form" "cx"] [1 :if [2 :any "no-axiom not"] [3 :const nil] [4 :let "o-c9" [5 :any "dom deref"] [6 :let "o-par" [7 :any "dom deref"] [8 :let "o-sites" [9 :any "dom deref"] [10 :let "o-h" [11 :any "dom deref"] [12 :let "_" [13 :any "dom reset!"] [14 :let "_'1" [15 :any "dom reset!"] [16 :let "_'2" [17 :any "dom reset!"] [18 :let "_'3" [19 :any "dom reset!"] [20 :let "w" [21 :call "vs.analyzer/f1-walk" [22 :var "form"] [23 :any "no-axiom form-nth"] [24 :any "no-axiom form-nth"] [25 :const nil]] [26 :let "hs" [27 :any "dom deref"] [28 :let "_'4" [29 :any "dom reset!"] [30 :let "_'5" [31 :any "dom reset!"] [32 :let "_'6" [33 :any "dom reset!"] [34 :let "_'7" [35 :any "dom reset!"] [36 :if [37 :any "no-axiom nil?"] [38 :const nil] [39 :if [40 :any "no-axiom nil?"] [41 :var "w"] [42 :const nil]]]]]]]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,27 +1,42 @@
 vs-record 1
 name vs.core/prog-h-interleave
 source src/vs/core.vs
-span sha256:a1a3b7db5c199403d7b2d0e470243055704a449c340730adf7fadc669c75e559 594
-module fn fn.wasm sha256:507cd52b1109c31d6d6c537a7cf8f5dc9107048ba6aa277a40b19e992516e60c 427 kind=1
-module clo-8009962c8a0f3d84 clo-8009962c8a0f3d84.wasm sha256:a68c07e10b688e1f607c661bd9f678695512f81c7a47ff4ecbb0649b63089c7c 1542 kind=1 cid=clo-8009962c8a0f3d84 capc=1 argc=0
-leaf fn 0 "clo-8009962c8a0f3d84"
+span sha256:9aca3286ce9b966ec530209787224add24fdb6ed65e12121b9aae918eed57ebd 650
+module fn fn.wasm sha256:8dcca290f18c1dec7437137a7ba5240442c1874bd56639e09bad62cc68944f47 427 kind=1
+module clo-31ddf3cb147267be clo-31ddf3cb147267be.wasm sha256:4682be39c6018055122ad98e37d181a6b209731361bf1223c17b1c3ab41c938e 2224 kind=1 cid=clo-31ddf3cb147267be capc=1 argc=0
+module meta meta.wasm sha256:311f3e60f2ac63a7c1495ff537392ee46ca96d61ec892524d5190964d0f10ca4 665 kind=0
+leaf fn 0 "clo-31ddf3cb147267be"
 leaf fn 1 "vs.core/lazy-seq*"
-leaf clo-8009962c8a0f3d84 0 "vs.core/rt-vcount"
-leaf clo-8009962c8a0f3d84 1 "vs.core/rt-vec0"
-leaf clo-8009962c8a0f3d84 2 "vs.core/rt-seqat"
-leaf clo-8009962c8a0f3d84 3 "vs.core/prog--seq"
-leaf clo-8009962c8a0f3d84 4 "vs.core/rt-nil?"
-leaf clo-8009962c8a0f3d84 5 "vs.core/rt-nil"
-leaf clo-8009962c8a0f3d84 6 "vs.core/rt-vconj"
-leaf clo-8009962c8a0f3d84 7 "vs.core/prog--rest"
-leaf clo-8009962c8a0f3d84 8 "vs.core/prog-h-interleave"
-leaf clo-8009962c8a0f3d84 9 "vs.core/prog--first"
-leaf clo-8009962c8a0f3d84 10 "vs.core/frame-create"
+leaf clo-31ddf3cb147267be 0 "vs.core/rt-vcount"
+leaf clo-31ddf3cb147267be 1 "vs.core/rt-vec0"
+leaf clo-31ddf3cb147267be 2 "vs.core/rt-lng-bits"
+leaf clo-31ddf3cb147267be 3 "vs.core/num-lt"
+leaf clo-31ddf3cb147267be 4 "vs.core/rt-seqat"
+leaf clo-31ddf3cb147267be 5 "vs.core/prog--seq"
+leaf clo-31ddf3cb147267be 6 "vs.core/rt-nil?"
+leaf clo-31ddf3cb147267be 7 "vs.core/rt-nil"
+leaf clo-31ddf3cb147267be 8 "vs.core/rt-vconj"
+leaf clo-31ddf3cb147267be 9 "vs.core/num-sub"
+leaf clo-31ddf3cb147267be 10 "vs.core/prog--rest"
+leaf clo-31ddf3cb147267be 11 "vs.core/prog-h-interleave"
+leaf clo-31ddf3cb147267be 12 "vs.core/prog--first"
+leaf clo-31ddf3cb147267be 13 "vs.core/frame-create"
+leaf meta 0 "vs.core/prog-h-interleave"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-interleave"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01cs"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-cell
 inline vs.core/prog-h-interleave-rests
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-accvec"]]] [:any [:no-summary "vs.core/frame-create"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-interleave" ["cs"] [1 :any "no-axiom vs.core/lazy-seq*"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

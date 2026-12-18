@@ -2,30 +2,43 @@ vs-record 1
 name vs.jit-wasm/w9-arrmap?
 source src/vs/jit_wasm.vs
 span sha256:ad8a1e568572471c4e57eee2cdfbcf21b69f668a819026a729b234294f291a35 1619
-module fn fn.wasm sha256:02eff5a8d6eaa8597e440fe49fb03231e8311db977cf3e4fae269394f6225aee 5868 kind=1
+module fn fn.wasm sha256:9d5e656c05a52a0fba8483fde6742ffbd2b0466692493d1cd0ed4120e255d091 8370 kind=1
+module meta meta.wasm sha256:8fb41b0ecab5f0ab78217f7952bb881089213e0c46ca5f2b44a13c4d446179ca 661 kind=0
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.jit-wasm/ir-node-shape-index"
-leaf fn 4 "greater-or-equal"
-leaf fn 5 "vs.jit-wasm/-u5-symref-name-slab"
-leaf fn 6 ""
-leaf fn 7 "vs.jit-wasm/w7i-tail-after-slash"
-leaf fn 8 "map-array"
-leaf fn 9 "args"
-leaf fn 10 "vs.jit-wasm/-ir-slab-unbox-form"
-leaf fn 11 "params"
-leaf fn 12 "slot"
-leaf fn 13 "body"
-leaf fn 14 "less-than"
-leaf fn 15 "vs.jit-wasm/w9-scan-args"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "vs.jit-wasm/-u5-symref-name-slab"
+leaf fn 7 ""
+leaf fn 8 "vs.jit-wasm/w7i-tail-after-slash"
+leaf fn 9 "map-array"
+leaf fn 10 "args"
+leaf fn 11 "vs.jit-wasm/-ir-slab-unbox-form"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "vs.jit-wasm/w9-sole-param-slot"
+leaf fn 14 "body"
+leaf fn 15 "slot"
+leaf fn 16 "vs.jit-wasm/w9-scan-args"
+leaf meta 0 "vs.jit-wasm/w9-arrmap?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w9-arrmap?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-wsrn
 inline vs.jit-wasm/ir-count
+inline vs.jit-wasm/ir-nth
 inline vs.jit-wasm/ir-type-key
-inline vs.jit-wasm/w9-sole-param-slot
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w9-arrmap?" ["node"] [1 :let "g" [2 :call "vs.jit-wasm/ir-get" [3 :var "node"] [4 :const :other]] [5 :if [6 :any "no-axiom ="] [7 :let "cn" [8 :call "vs.jit-wasm/-wsrn" [9 :var "g"]] [10 :if [11 :any "no-axiom ="] [12 :const :false] [13 :if [14 :any "no-axiom ="] [15 :let "args" [16 :call "vs.jit-wasm/ir-get" [17 :var "node"] [18 :const :other]] [19 :if [20 :any "no-axiom ="] [21 :let "lam" [22 :call "vs.jit-wasm/ir-nth" [23 :var "args"] [24 :const 1]] [25 :if [26 :any "no-axiom ="] [27 :let "pslot" [28 :call "vs.jit-wasm/w9-sole-param-slot" [29 :var "lam"]] [30 :if [31 :any "no-axiom <"] [32 :const :false] [33 :let "body" [34 :call "vs.jit-wasm/ir-get" [35 :var "lam"] [36 :const :other]] [37 :if [38 :any "no-axiom ="] [39 :let "cfn" [40 :call "vs.jit-wasm/ir-get" [41 :var "body"] [42 :const :other]] [43 :let "ctk" [44 :call "vs.jit-wasm/ir-type-key" [45 :var "cfn"]] [46 :let "ok" [47 :if [48 :any "no-axiom ="] [49 :any "no-axiom <"] [50 :if [51 :any "no-axiom ="] [52 :if [53 :any "no-axiom ="] [54 :const :false] [55 :const :true]] [56 :const :false]]] [57 :if [58 :var "ok"] [59 :let "ba" [60 :call "vs.jit-wasm/ir-get" [61 :var "body"] [62 :const :other]] [63 :let "k" [64 :call "vs.jit-wasm/ir-count" [65 :var "ba"]] [66 :if [67 :any "no-axiom <"] [68 :const :false] [69 :any "no-axiom >="]]]] [70 :const :false]]]]] [71 :const :false]]]]] [72 :const :false]]] [73 :const :false]]] [74 :const :false]]]] [75 :const :false]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

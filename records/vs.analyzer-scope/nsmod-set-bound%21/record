@@ -3,9 +3,22 @@ name vs.analyzer-scope/nsmod-set-bound!
 source src/vs/analyzer_scope.vs
 span sha256:2313f98ddbc94b9e989938ee06984ef2d956df827dc6d986e6c7e7976bfa5b84 69
 module fn fn.wasm sha256:8172c3c81acf9f07cdf0a3a66fca7aafbeec738d5587401dee526b1ca02c1ea0 441 kind=1
+module meta meta.wasm sha256:fbd5d9518f6191c9cde22080d8cd8d915a3bf60e1c32b562ee4d18f857c84ecb 694 kind=0
+leaf meta 0 "vs.analyzer-scope/nsmod-set-bound!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01nsmod-set-bound!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "\x01s"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/nsmod-set-bound!" ["m" "s"] [1 :let "_" [2 :call "vs.analyzer-scope/frame-set-slot-string" [3 :var "m"] [4 :const 10] [5 :var "s"]] [6 :const nil]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

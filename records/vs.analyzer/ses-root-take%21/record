@@ -1,0 +1,28 @@
+vs-record 1
+name vs.analyzer/ses-root-take!
+source src/vs/analyzer.vs
+span sha256:d9ac11d83555f034a9e01163ea425e2fee7583c646ad698ad3e1f287924feeca 183
+module fn fn.wasm sha256:13f34e076f6247e206ac570ca7fe322cd05a1a308e22cda095bdc158515fb787 628 kind=1
+module meta meta.wasm sha256:7959d7731a0b6c7d5af69a6a9d1be47dfc11704cd074b59471c62a4eb07392d6 667 kind=0
+leaf fn 0 "vs.analyzer/ses-root-def"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "reset!"
+leaf fn 4 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/ses-root-take!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ses-root-take!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

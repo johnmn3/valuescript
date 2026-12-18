@@ -1,10 +1,13 @@
--
-=
->
+clojure.core/merge
+list
 vs.core/num-double
+vs.core/num-equals
 vs.core/num-float?
+vs.core/num-gt
 vs.core/num-int?
+vs.core/num-sub
 vs.core/prog--str--1
+vs.core/prog-h-def-meta!
 vs.core/prog-h-fmt-char
 vs.core/prog-h-fmt-conversion
 vs.core/prog-h-fmt-datetime
@@ -19,7 +22,10 @@ vs.core/prog-h-fmt-mismatch
 vs.core/prog-h-fmt-sp
 vs.core/prog-h-fmt-text
 vs.core/rt-bool?
+vs.core/rt-kvmap-own
 vs.core/rt-nil?
 vs.core/rt-nkind
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core

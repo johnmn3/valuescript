@@ -1,0 +1,35 @@
+vs-record 1
+name vs.analyzer/pl-source-counted?
+source src/vs/analyzer.vs
+span sha256:ca868e9fe4249cebd5241e7ab2c8c59ea4b712c47da6b3841ff0356536be29a4 255
+module fn fn.wasm sha256:2f039fb35b53a27f2f9ff08e5d85b2139e9b96f7235871fa1a967e1875dd5ad0 1360 kind=1
+module meta meta.wasm sha256:dd62c4086979d871c8e23e3725c56138a60f8d0e2182d8df476c12cdd0fe5534 704 kind=0
+leaf fn 0 "vs.analyzer/pl-source-head"
+leaf fn 1 ":vec"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 ":set"
+leaf fn 4 ":sorted-set"
+leaf fn 5 ":map"
+leaf fn 6 ":sorted-map"
+leaf fn 7 ":tuple"
+leaf fn 8 ":named"
+leaf fn 9 ":range"
+leaf meta 0 "vs.analyzer/pl-source-counted?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pl-source-counted?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01locals"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :boolean]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

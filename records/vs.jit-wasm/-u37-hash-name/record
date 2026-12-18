@@ -2,15 +2,32 @@ vs-record 1
 name vs.jit-wasm/-u37-hash-name
 source src/vs/jit_wasm.vs
 span sha256:d7e88d280db884f385da22d58ea43b7928ec359cc8153181f12e910b90ec800d 375
-module fn fn.wasm sha256:5ec56e1cdeeaeddd0a7f689985f5bbe6b7700afcccc2fc03f949e498a456a5dd 1398 kind=1
-leaf fn 0 "vs.jit-wasm/-cid-byte"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.jit-wasm/-cid-leaf"
+module fn fn.wasm sha256:936313ac57ee7979a73c403bf8171f3592b5b697ac525e5fe4f2c11270f5b60a 5027 kind=1
+module meta meta.wasm sha256:90da4791edd9de31633b512641e6e4420c49bbda63b2f842d36fc6cdaa64c717 682 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.jit-wasm/-cid-byte"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.jit-wasm/-cid-leaf"
+leaf fn 4 "vs.core/num-int"
+leaf fn 5 "vs.core/num-bnot"
+leaf fn 6 "vs.core/num-lt"
+leaf meta 0 "vs.jit-wasm/-u37-hash-name"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-u37-hash-name"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01hash"
+leaf meta 10 "\x01id"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-cid-i32
 inline vs.jit-wasm/-cid-leaf?
-type 1 [:all [t0 t1] [[:Join t0 :nil t1]] [:fn [[t0 [:or :long :nil]] t0]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/-u37-hash-name" ["hash" "id"] [1 :if [2 :any "no-axiom <"] [3 :call "vs.jit-wasm/-cid-i32" [4 :var "hash"] [5 :var "id"]] [6 :if [7 :call "vs.jit-wasm/-cid-leaf?" [8 :var "id"]] [9 :call "vs.jit-wasm/-cid-leaf" [10 :var "hash"] [11 :var "id"]] [12 :call "vs.jit-wasm/-cid-i32" [13 :var "hash"] [14 :call "vs.jit-wasm/frame-slot-int" [15 :var "id"] [16 :const -6]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2] [[:Join t0 :nil t2]] [:fn [[t0 [:or :nil t1]] t0]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

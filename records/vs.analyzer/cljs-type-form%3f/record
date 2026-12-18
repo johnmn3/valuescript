@@ -2,14 +2,27 @@ vs-record 1
 name vs.analyzer/cljs-type-form?
 source src/vs/analyzer.vs
 span sha256:942d3cdb4d2c101e7c139bff5c9b64defbaf37cd018c222eba5c781f39ccd28e 114
-module fn fn.wasm sha256:3d0b75d9e34b9cce94f22a229043f53bd6ed8ce57e389d0e03d058cb69cfc29c 644 kind=1
+module fn fn.wasm sha256:8f58e6b9816b3b2069e7aa09443196c97f57a3b9f614f33ac6a9cf3bbc5b5452 676 kind=1
+module meta meta.wasm sha256:3505d17e983f5c95d97cb984fbdb8379d703a64f30e4164c7fa50bf3e685a4e0 684 kind=0
 leaf fn 0 "vs.analyzer/cljs-mutable-fields"
 leaf fn 1 "form-count"
-leaf fn 2 "greater-than"
+leaf fn 2 "vs.core/num-gt"
 leaf fn 3 "vs.analyzer/cljs-type-part"
+leaf meta 0 "vs.analyzer/cljs-type-form?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cljs-type-form?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cljs-type-form?" ["form" "ns"] [1 :let "or__0" [2 :any "no-axiom >"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :call "vs.analyzer/cljs-type-part" [7 :var "form"] [8 :const 3] [9 :var "ns"] [10 :const 3]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

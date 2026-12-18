@@ -1,0 +1,36 @@
+== fn
+vs-pos 1 relative
+b0+43 2 2 12 2 28 vs.macros/-f1-t
+b0+65 2 2 3 12 35
+b0+67 2 2 32 2 46 vs.macros/-f1-t
+b0+89 2 2 3 12 35
+b0+91 2 2 50 2 64 vs.macros/-f1-t
+b0+113 2 2 3 12 35
+b0+115 2 3 103 3 116 vs.macros/-acc1
+b0+125 2 3 92 3 122 vs.macros/-acc-push
+b0+135 2 3 81 4 102 vs.macros/-acc-push
+b0+145 2 3 70 4 109 vs.macros/-acc-push
+b0+155 2 3 59 4 113 vs.macros/-acc-push
+b0+165 2 3 48 4 117 vs.macros/-acc-push
+b0+175 2 3 37 4 121 vs.macros/-acc-push
+b0+185 2 3 26 4 124 vs.macros/-acc-push
+b0+195 2 3 12 4 125 vs.macros/-make-vector
+b0+1068 2 2 3 12 35
+b0+1070 2 5 14 5 41
+b0+1088 2 2 3 12 35
+b0+1090 2 6 9 6 20
+b0+1227 2 6 5 12 34
+b0+1234 2 8 70 8 119
+b0+1242 2 8 63 8 120 vs.macros/-acc1
+b0+1254 2 8 52 9 105 vs.macros/-acc-push
+b0+1256 2 9 70 9 81 vs.macros/-sym
+b0+1266 2 9 62 9 104 vs.macros/-list3
+b0+1268 2 9 82 9 98 vs.macros/-vec3
+b0+2163 2 9 62 9 104 vs.macros/-list3
+b0+3060 2 8 52 9 105 vs.macros/-acc-push
+b0+3070 2 8 41 10 59 vs.macros/-acc-push
+b0+3080 2 8 30 11 45 vs.macros/-acc-push
+b0+3090 2 8 19 12 32 vs.macros/-acc-push
+b0+3102 2 8 7 12 33 vs.macros/-make-list
+b0+3975 2 6 5 12 34
+b0+3976 0 0 0 0 0

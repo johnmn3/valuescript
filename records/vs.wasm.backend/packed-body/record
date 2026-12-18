@@ -2,35 +2,60 @@ vs-record 1
 name vs.wasm.backend/packed-body
 source src/vs/wasm/backend.vs
 span sha256:38d5f0d45d478b30875860af7591aa71ae02fa3683e517e323190d7093b56802 1758
-module fn fn.wasm sha256:b761f82046c40e8dbfacab35f47e9622d357b5885cee6f85703deffab9e8abc7 1683 kind=1
-leaf fn 0 "\x01wasm\x00="
-leaf fn 1 "\x01wasm\x00i32-load"
-leaf fn 2 "l"
-leaf fn 3 "str"
-leaf fn 4 "vs.reader-host/sym"
-leaf fn 5 "vs.compiler-utils/dsl-list2"
-leaf fn 6 "vs.wasm.backend/int-form"
-leaf fn 7 "vs.compiler-utils/dsl-list3"
-leaf fn 8 "vs.compiler-utils/acc"
-leaf fn 9 "vs.compiler-utils/acc+"
+module fn fn.wasm sha256:a7a561929487ac04d407422ae4e2b0bddebe78e35d22246aca80380673e52d8e 3478 kind=1
+module meta meta.wasm sha256:0381ba2d701142deef9392e9daed7ecf86223e4737e74d8988fa35c348f3faaf 1405 kind=0
+leaf fn 0 "l"
+leaf fn 1 "str"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "\x01wasm\x00i32-load"
+leaf fn 4 "vs.core/rt-flist2"
+leaf fn 5 "vs.wasm.backend/int-form"
+leaf fn 6 "\x01wasm\x00="
+leaf fn 7 "vs.core/rt-flist3"
+leaf fn 8 "vs.kernel-collections/reader_accum_new"
+leaf fn 9 "vs.kernel-collections/reader_accum_push"
 leaf fn 10 "\x02:offset"
-leaf fn 11 "vs.compiler-utils/acc-list"
+leaf fn 11 "vs.form-runtime/makeList"
 leaf fn 12 "\x01entry"
-leaf fn 13 "\x01wasm\x00if"
-leaf fn 14 "\x01wasm\x00bit-and"
-leaf fn 15 "\x01wasm\x00unreachable"
-leaf fn 16 "vs.compiler-utils/dsl-list1"
-leaf fn 17 "\x01b"
-leaf fn 18 "vs.compiler-utils/dsl-list4"
-leaf fn 19 "vs.core/rt-lng-bits"
-leaf fn 20 "vs.core/num-double"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "\x01wasm\x00if"
+leaf fn 15 "\x01wasm\x00bit-and"
+leaf fn 16 "\x01wasm\x00unreachable"
+leaf fn 17 "vs.core/rt-flist1"
+leaf fn 18 "\x01b"
+leaf fn 19 "vs.core/rt-flist4"
+leaf fn 20 "vs.core/num-lt"
+leaf fn 21 "vs.core/num-sub"
+leaf fn 22 "vs.core/num-double"
+leaf meta 0 "vs.wasm.backend/packed-body"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01packed-body"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "invoke.d1's body for a fn of four to eight params (vs.wasm.encode/invoke-packed-body! writes these bytes, and says who\x0a   calls it): the CLO block b's capture count (+16) arity - 1 \xe2\x80\x94 THE SESSION'S CLOSURE called with one argument\x0a   (EVE-IN-LANDING-PLAN D6) \xe2\x80\x94 calls $entry with its captures (+24 + 4i), then a0; else a0 a pack of exactly arity args\x0a   (model-migration D0-32: program-runtime $calln's 'pak ' block, typekey @+0, count @+16, applied through clo-invoke1 \xe2\x80\x94\x0a   boot.vs $lk_rowfill's packed entry, register #59) calls $entry with them; anything else is an arity the fn has not\x0a   (`unreachable`, as the other entries)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01arity"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/acc
+inline vs.compiler-utils/acc+
+inline vs.compiler-utils/acc-list
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list4
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/packed-arg
-type 1 [:all [t0 t1] [[:Arith :sub t0 :long t1]] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/acc-list"]]]]]
+type 1 [:all [t0 t1] [[:Arith :sub t0 :long t1]] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 typed 0 long>any fn$t0
 typed 1 double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/packed-body" ["arity"] [1 :let "stamp" [2 :call "vs.compiler-utils/dsl-list3" [3 :any "op quote"] [4 :call "vs.compiler-utils/dsl-list2" [5 :any "op quote"] [6 :call "vs.wasm.backend/lsym" [7 :const 0]]] [8 :call "vs.wasm.backend/int-form" [9 :const 543908208]]] [10 :let "cnt" [11 :call "vs.compiler-utils/dsl-list3" [12 :any "op quote"] [13 :call "vs.compiler-utils/acc-list" [14 :call "vs.compiler-utils/acc+" [15 :call "vs.compiler-utils/acc+" [16 :call "vs.compiler-utils/acc+" [17 :call "vs.compiler-utils/acc+" [18 :call "vs.compiler-utils/acc"] [19 :any "op quote"]] [20 :call "vs.wasm.backend/lsym" [21 :const 0]]] [22 :const :kw]] [23 :const 16]]] [24 :var "arity"]] [25 :let "call" [26 :loop [["j" [27 :const 0]] ["a" [28 :call "vs.compiler-utils/acc+" [29 :call "vs.compiler-utils/acc"] [30 :any "op quote"]]]] [31 :if [32 :any "no-axiom <"] [33 :recur [34 :any "no-axiom inc"] [35 :call "vs.compiler-utils/acc+" [36 :var "a"] [37 :call "vs.wasm.backend/packed-arg" [38 :var "j"]]]] [39 :var "a"]]] [40 :let "packed" [41 :call "vs.compiler-utils/acc-list" [42 :call "vs.compiler-utils/acc+" [43 :call "vs.compiler-utils/acc+" [44 :call "vs.compiler-utils/acc+" [45 :call "vs.compiler-utils/acc+" [46 :call "vs.compiler-utils/acc"] [47 :any "op quote"]] [48 :call "vs.compiler-utils/dsl-list3" [49 :any "op quote"] [50 :var "stamp"] [51 :var "cnt"]]] [52 :call "vs.compiler-utils/acc-list" [53 :var "call"]]] [54 :call "vs.compiler-utils/dsl-list1" [55 :any "op quote"]]]] [56 :let "caps" [57 :call "vs.compiler-utils/dsl-list3" [58 :any "op quote"] [59 :call "vs.compiler-utils/dsl-list4" [60 :any "op quote"] [61 :any "op quote"] [62 :const :kw] [63 :const 16]] [64 :any "no-axiom -"]] [65 :let "ccall" [66 :loop [["i" [67 :const 0]] ["a'1" [68 :call "vs.compiler-utils/acc+" [69 :call "vs.compiler-utils/acc"] [70 :any "op quote"]]]] [71 :if [72 :any "no-axiom <"] [73 :recur [74 :any "no-axiom inc"] [75 :call "vs.compiler-utils/acc+" [76 :var "a'1"] [77 :call "vs.compiler-utils/dsl-list4" [78 :any "op quote"] [79 :any "op quote"] [80 :const :kw] [81 :any "no-axiom +"]]]] [82 :call "vs.compiler-utils/acc+" [83 :var "a'1"] [84 :call "vs.wasm.backend/lsym" [85 :const 0]]]]] [86 :call "vs.compiler-utils/acc-list" [87 :call "vs.compiler-utils/acc+" [88 :call "vs.compiler-utils/acc+" [89 :call "vs.compiler-utils/acc+" [90 :call "vs.compiler-utils/acc+" [91 :call "vs.compiler-utils/acc"] [92 :any "op quote"]] [93 :var "caps"]] [94 :call "vs.compiler-utils/acc-list" [95 :var "ccall"]]] [96 :var "packed"]]]]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,4 +1,8 @@
+clojure.core/merge
+vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.meter.schedule/VS_METER_EXHAUSTED
 vs.meter.schedule/VS_METER_STACK_EXHAUSTED
 vs.meter.schedule/s0-v1

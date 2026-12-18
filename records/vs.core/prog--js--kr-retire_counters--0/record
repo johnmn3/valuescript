@@ -1,14 +1,25 @@
 vs-record 1
 name vs.core/prog--js--kr-retire_counters--0
 source src/vs/core.vs
-span sha256:df7066909eb9462a7095497c11e4c04f9d9763ac63d4a1104a9a13e494d64bce 312
+span sha256:e1f8f7145ec4bbcd634f0cab748f320ef2757bedef0b3016050e9626a7eef08c 408
 module fn fn.wasm sha256:a771c83e2337ab9b148a3c252c069dbd351b8931e2627b27ddeb0e3dff7312c1 542 kind=1
+module meta meta.wasm sha256:9d6a7ef0021595750cffde9de5144712df3b5f9f065398ae784358f1a6dc22d5 676 kind=0
 leaf fn 0 "vs.core/rt-kstat-epoch"
 leaf fn 1 "vs.core/rt-kstat-at"
 leaf fn 2 "vs.core/rt-kstat-free"
+leaf meta 0 "vs.core/prog--js--kr-retire_counters--0"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--js--kr-retire_counters--0"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:tuple [:any [:no-summary "vs.core/rt-kstat-at"]] [:any [:no-summary "vs.core/rt-kstat-at"]] [:any [:no-summary "vs.core/rt-kstat-at"]] [:any [:no-summary "vs.core/rt-kstat-at"]] [:any [:no-summary "vs.core/rt-kstat-at"]] [:any [:no-summary "vs.core/rt-kstat-at"]] [:any [:no-summary "vs.core/rt-kstat-at"]] [:any [:no-summary "vs.core/rt-kstat-at"]] [:any [:no-summary "vs.core/rt-kstat-at"]] [:any [:no-summary "vs.core/rt-kstat-at"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--js--kr-retire_counters--0" [] [1 :let "s" [2 :any "no-axiom vs.core/rt-kstat-epoch"] [3 :let "v" [4 :any "vector-items"] [5 :let "_" [6 :any "no-axiom vs.core/rt-kstat-free"] [7 :var "v"]]]]]
-cost none :any 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog--seqable?--1
 source src/vs/core.vs
-span sha256:44b9bd2f1eb53bb974c0ebe558f45697171c6fb6bf323cffe4f65e6c0fb3aec5 322
+span sha256:66157abd58bb2326f8c8aeda8e2450f48117545aeb52af71890c9a4538d16ec8 354
 module fn fn.wasm sha256:90693fe45f10aa8799585bed1ceb357328200ca00402307a908c23ec04c79946 2361 kind=1
+module meta meta.wasm sha256:b8f61a43132cb86cc380b791fde7cba55c36902b2519e3a2f498aba9f6bfe33e 664 kind=0
 leaf fn 0 "clojure.lang.Seqable"
 leaf fn 1 "vs.core/prog-h-implements?"
 leaf fn 2 "vs.core/rt-nil?"
@@ -20,11 +21,22 @@ leaf fn 13 "vs.core/rt-map?"
 leaf fn 14 "vs.core/prog-h-host-unseqable?"
 leaf fn 15 "vs.core/flat-map?"
 leaf fn 16 "vs.core/rt-rec-struct?"
+leaf meta 0 "vs.core/prog--seqable?--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--seqable?--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-pred-seq?
 inline vs.core/prog-h-pred-vec?
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-rec-struct?"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--seqable?--1" ["x"] [1 :if [2 :any "no-axiom vs.core/prog-h-implements?"] [3 :const :true] [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :const :true] [7 :if [8 :any "no-axiom vs.core/rt-str?"] [9 :const :true] [10 :if [11 :any "no-axiom vs.core/prog-h-pred-vec?"] [12 :const :true] [13 :if [14 :any "no-axiom vs.core/prog-h-pred-seq?"] [15 :const :true] [16 :if [17 :op "rt-map?" ["any"] [18 :var "x"]] [19 :if [20 :any "no-axiom vs.core/prog-h-host-unseqable?"] [21 :const :false] [22 :const :true]] [23 :if [24 :any "no-axiom vs.core/flat-map?"] [25 :const :true] [26 :any "no-axiom vs.core/rt-rec-struct?"]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

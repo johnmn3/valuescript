@@ -1,23 +1,37 @@
 vs-record 1
 name vs.core/prog-h-rec-text
 source src/vs/core.vs
-span sha256:b97c0698681288c234b7b09a1a9671588cc9c8746a9ece31bfe4b23c1a120f7f 424
-module fn fn.wasm sha256:f06b2b84c85a868675a2077aea1483eb6d4e0af93af29b3a33bb9e0430bb6006 922 kind=1
+span sha256:d3eba7a5f8f290a8e13fbe14bf42e72d219021449a93facc3df321bd665130b5 496
+module fn fn.wasm sha256:e717d6e0b0c42cfaa60a75ce2cd398b562a4c7ed114b0215994e02d2c70fd783 931 kind=1
+module meta meta.wasm sha256:a80ad6fd6fd2ae38ab65df63f71c9a694c1f5c9d5a456b260a9096b22c8bd1a7 673 kind=0
 leaf fn 0 "vs.core/prog-h-rec-entries"
 leaf fn 1 ""
-leaf fn 2 "vs.core/rt-vec-in?"
-leaf fn 3 "vs.core/-c2-nth2"
-leaf fn 4 ", "
-leaf fn 5 "vs.core/rt-scat"
-leaf fn 6 "vs.core/vs-pr-str"
-leaf fn 7 " "
-leaf fn 8 "#"
-leaf fn 9 "vs.core/prog-h-rec-class"
-leaf fn 10 "{"
-leaf fn 11 "}"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-vec-in?"
+leaf fn 4 "vs.core/-c2-nth2"
+leaf fn 5 ", "
+leaf fn 6 "vs.core/rt-scat"
+leaf fn 7 "vs.core/vs-pr-str"
+leaf fn 8 " "
+leaf fn 9 "#"
+leaf fn 10 "vs.core/prog-h-rec-class"
+leaf fn 11 "{"
+leaf fn 12 "}"
+leaf meta 0 "vs.core/prog-h-rec-text"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-rec-text"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01fs"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :recursive-type] [:any :recursive-type]] [:any [:no-summary "vs.core/rt-scat"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-rec-text" ["x" "fs"] [1 :let "es" [2 :any "no-axiom vs.core/prog-h-rec-entries"] [3 :loop [["i" [4 :const 0]] ["acc" [5 :const :other]]] [6 :if [7 :any "no-axiom vs.core/rt-vec-in?"] [8 :let "e" [9 :any "no-axiom vs.core/-c2-nth2"] [10 :recur [11 :any "no-axiom +"] [12 :any "no-axiom vs.core/rt-scat"]]] [13 :any "no-axiom vs.core/rt-scat"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -3,11 +3,25 @@ name vs.wasm.encode/kwv
 source src/vs/wasm/encode.vs
 span sha256:98bb463876f2128c0574b657d970526d236182be95c9ba6a9cb131b3b5c7011a 67
 module fn fn.wasm sha256:1747a627f2954a1bcbafe2435f657c0a100bc56e21d7bb99c47004ab8f454b4c 464 kind=1
+module meta meta.wasm sha256:e2c952a35885b9194e0854ad382467037868c381fec895261a8167e5416b1105 709 kind=0
 leaf fn 0 "vs.core/rt-kwblk?"
 leaf fn 1 "vs.core/rt-kw-text"
+leaf meta 0 "vs.wasm.encode/kwv"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01kwv"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-kw-text"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/kwv" ["t"] [1 :if [2 :any "no-axiom vs.core/rt-kwblk?"] [3 :any "no-axiom vs.core/rt-kw-text"] [4 :var "t"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

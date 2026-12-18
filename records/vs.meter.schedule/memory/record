@@ -3,6 +3,7 @@ name vs.meter.schedule/memory
 source src/vs/meter/schedule.vs
 span sha256:3a76c97a9377445b8c93baf104cfa4bb724b06839316b6e19ddd4ee4cffbaf7d 553
 module value value.wasm sha256:caff280ddaf995b709d22a1921e251b35c4a0db15c2e86099ba9b27d1e9aa893 1057 kind=2
+module meta meta.wasm sha256:6a97aa93bbe920c14c5843cc1cb965d7d395f658b3b014ef896c03f599d6190c 621 kind=0
 leaf value 0 "i32.load"
 leaf value 1 "vs.core/rt-vec-lit"
 leaf value 2 "i64.load"
@@ -29,9 +30,18 @@ leaf value 22 "i64.store16"
 leaf value 23 "i64.store32"
 leaf value 24 "memory.size"
 leaf value 25 "memory.grow"
+leaf meta 0 "vs.meter.schedule/memory"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.meter.schedule"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01memory"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 [:tuple [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string] [:tuple :long :string]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.meter.schedule/memory" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

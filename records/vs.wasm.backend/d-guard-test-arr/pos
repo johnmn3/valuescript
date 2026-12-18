@@ -2,10 +2,9 @@
 vs-pos 1 relative
 b0+11 2 4 12 4 20 vs.wasm.backend/lsym
 b0+27 2 4 3 5 125
-b0+29 2 5 5 5 124
-b0+35 2 5 36 5 51
-b0+41 2 5 52 5 121
-b0+43 2 5 74 5 116
-b0+57 2 5 52 5 121
-b0+63 2 5 5 5 124
-b0+71 0 0 0 0 0
+b0+29 2 5 36 5 51
+b0+35 2 5 5 5 124 vs.compiler-utils/dsl-list6
+b0+37 2 5 74 5 116 vs.compiler-utils/dsl-list4
+b0+51 2 5 52 5 121 vs.compiler-utils/dsl-list3
+b0+63 2 5 5 5 124 vs.compiler-utils/dsl-list6
+b0+83 0 0 0 0 0

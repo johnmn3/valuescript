@@ -1,30 +1,45 @@
 vs-record 1
 name vs.analyzer/mx-definline
 source src/vs/analyzer.vs
-span sha256:a3f295a676baf2df14f9757905518815f284be6ea644d5112a68bd75d25b5b2f 978
-module fn fn.wasm sha256:3c789ac24316f70da9a7fad11ad096a01fd477bce39ae23380c6ee6c14f155cf 2205 kind=1
+span sha256:4c0f07259462aeda67768a19660fb1144319f8eae96df41d82d1e1793b7d120c 1026
+module fn fn.wasm sha256:1e4a3e675e006e87bc00a93ab6eddd80018943bbb3e4654a0dd01b44b1cfa865 2772 kind=1
+module meta meta.wasm sha256:7168f13c61577b5a0424f4318c5596f33e3a85de00ab6c28021140afe9d6ea7a 678 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "less-than"
-leaf fn 2 "js-nth"
-leaf fn 3 "definline requires a param vector and an expression"
-leaf fn 4 "vs.reader/reader-error!"
-leaf fn 5 "vs.analyzer/sq-normalize"
-leaf fn 6 "vs.analyzer/mx-dl-fold"
-leaf fn 7 "definline "
-leaf fn 8 ": its template must be a syntax-quote"
-leaf fn 9 " over its params \xe2\x80\x94 the compiler evaluates no template (THE MACRO EVALUATOR is deleted, U2.5)"
-leaf fn 10 "str"
-leaf fn 11 "defn"
-leaf fn 12 "vs.analyzer/reader-symbol"
-leaf fn 13 "vs.analyzer/reader-accum-new"
-leaf fn 14 "vs.analyzer/reader-accum-push"
-leaf fn 15 "vs.analyzer/make-list"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.core/num-ge"
+leaf fn 5 "definline requires a param vector and an expression"
+leaf fn 6 "vs.reader/reader-error!"
+leaf fn 7 "vs.analyzer/sq-normalize"
+leaf fn 8 "vs.analyzer/mx-dl-fold"
+leaf fn 9 "definline "
+leaf fn 10 ": its template must be a syntax-quote"
+leaf fn 11 " over its params \xe2\x80\x94 the compiler evaluates no template (THE MACRO EVALUATOR is deleted, U2.5)"
+leaf fn 12 "str"
+leaf fn 13 "defn"
+leaf fn 14 "vs.analyzer/reader-symbol"
+leaf fn 15 "vs.analyzer/reader-accum-new"
+leaf fn 16 "vs.analyzer/reader-accum-push"
+leaf fn 17 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/mx-definline"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mx-definline"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/mx-acc-onto
 inline vs.analyzer/vs-compile-error!
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.reader/reader-error!"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/mx-definline" ["form" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "i" [4 :loop [["i'1" [5 :const 2]]] [6 :if [7 :let "and__0" [8 :any "no-axiom <"] [9 :if [10 :var "and__0"] [11 :any "no-axiom not"] [12 :var "and__0"]]] [13 :recur [14 :any "no-axiom +"]] [15 :var "i'1"]]] [16 :if [17 :any "no-axiom >="] [18 :call "vs.analyzer/vs-compile-error!" [19 :const :other]] [20 :let "args" [21 :any "no-axiom form-nth"] [22 :let "body" [23 :call "vs.analyzer/mx-dl-fold" [24 :call "vs.analyzer/sq-normalize" [25 :any "no-axiom form-nth"] [26 :var "ns"]] [27 :var "args"]] [28 :if [29 :any "no-axiom nil?"] [30 :call "vs.analyzer/vs-compile-error!" [31 :any "no-axiom str"]] [32 :call "vs.analyzer/make-list" [33 :call "vs.analyzer/reader-accum-push" [34 :call "vs.analyzer/reader-accum-push" [35 :call "vs.analyzer/mx-acc-onto" [36 :call "vs.analyzer/accumulator-1" [37 :call "vs.analyzer/reader-symbol" [38 :const :other]]] [39 :var "form"] [40 :const 1] [41 :var "i"]] [42 :var "args"]] [43 :any "no-axiom form-nth"]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,47 +1,67 @@
 vs-record 1
 name vs.analyzer/esc-inline
 source src/vs/analyzer.vs
-span sha256:46cb79e84f1f49b870a71563b90ca43ccbbf0cd0b4f0205db3b2b19ffd094a07 1530
-module fn fn.wasm sha256:270b1faafdb81766be94e052c32ab906dd61e65b7a6075efbb604771c67e2da2 7007 kind=1
+span sha256:e054714657d8c1caf4bd15d201c0b39ed132299890efd78e25141761ba9aa092 1590
+module fn fn.wasm sha256:553590d0ecb5cb7f8cb9b18b0ddef8b1292fb75ae1aef9b44646447b3151c465 16851 kind=1
+module meta meta.wasm sha256:99fbf9fb005f1ff5c8de138e52623497a3f8463b4bfda08e31af5e3b4d873354 730 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "greater-than"
+leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
 leaf fn 3 "clojure.core"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "vs.core"
 leaf fn 6 "cljs.core"
 leaf fn 7 "vs.analyzer-scope/nsc-name"
 leaf fn 8 "vs.analyzer/esc-trace-on"
 leaf fn 9 "lookup-value"
 leaf fn 10 "deref"
-leaf fn 11 "VS_ESC_TRACE"
-leaf fn 12 "System/getenv"
-leaf fn 13 "1"
-leaf fn 14 "reset!"
-leaf fn 15 "inline: qualified head not read "
-leaf fn 16 "/"
-leaf fn 17 "str"
-leaf fn 18 "VS_ESC_TRACE "
-leaf fn 19 "println"
-leaf fn 20 "quote"
-leaf fn 21 "syntax-quote"
-leaf fn 22 "vs.analyzer/lu-macro?"
-leaf fn 23 "identity"
-leaf fn 24 "vs.analyzer/esc-inline-call"
-leaf fn 25 "vs.analyzer/reader-accum-new"
-leaf fn 26 "vs.analyzer/esc-inline"
-leaf fn 27 "vs.analyzer/reader-accum-push"
-leaf fn 28 "vs.analyzer/make-list"
-leaf fn 29 "vs.analyzer/make-vector"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "VS_ESC_TRACE"
+leaf fn 13 "System/getenv"
+leaf fn 14 "1"
+leaf fn 15 "reset!"
+leaf fn 16 "inline: qualified head not read "
+leaf fn 17 "/"
+leaf fn 18 "str"
+leaf fn 19 "VS_ESC_TRACE "
+leaf fn 20 "println"
+leaf fn 21 "quote"
+leaf fn 22 "syntax-quote"
+leaf fn 23 "vs.analyzer/lu-macro?"
+leaf fn 24 "vs.core/num-lt"
+leaf fn 25 "identity"
+leaf fn 26 "vs.analyzer/esc-inline-call"
+leaf fn 27 "vs.analyzer/reader-accum-new"
+leaf fn 28 "vs.analyzer/esc-inline"
+leaf fn 29 "vs.analyzer/reader-accum-push"
+leaf fn 30 "vs.analyzer/make-list"
+leaf fn 31 "vs.analyzer/make-vector"
+leaf fn 32 "vs.core/num-add"
+leaf meta 0 "vs.analyzer/esc-inline"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01esc-inline"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01c"
+leaf meta 11 "\x01lets"
+leaf meta 12 "\x01scope"
+leaf meta 13 "\x01ns"
+leaf meta 14 "\x01depth"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/esc-l
 inline vs.analyzer/esc-sym-is?
 inline vs.analyzer/esc-trace!
 inline vs.analyzer/esc-trace?
 inline vs.analyzer/special-form-name?
 inline vs.analyzer/ua-hn
-type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:any [:no-summary "form-nth"]] [:or :nil t1] [:or :nil t2] :none] [:any [:no-summary "form-nth"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/esc-inline" ["x" "c" "lets" "scope" "ns" "depth"] [1 :if [2 :any "no-axiom form-list?"] [3 :let "n" [4 :any "no-axiom form-count"] [5 :let "h0" [6 :call "vs.analyzer/ua-hn" [7 :var "x"]] [8 :let "hs" [9 :if [10 :any "no-axiom >"] [11 :any "no-axiom form-nth"] [12 :const nil]] [13 :let "hn" [14 :if [15 :any "no-axiom nil?"] [16 :if [17 :if [18 :any "no-axiom reader-symbol?"] [19 :any "no-axiom ="] [20 :const :false]] [21 :any "no-axiom reader-symbol-name"] [22 :let "_" [23 :if [24 :if [25 :any "no-axiom reader-symbol?"] [26 :if [27 :call "vs.analyzer/esc-trace?"] [28 :any "no-axiom not"] [29 :const :false]] [30 :const :false]] [31 :call "vs.analyzer/esc-trace!" [32 :any "no-axiom str"]] [33 :const nil]] [34 :const nil]]] [35 :var "h0"]] [36 :if [37 :if [38 :any "no-axiom ="] [39 :const :true] [40 :any "no-axiom ="]] [41 :var "x"] [42 :let "cand" [43 :if [44 :if [45 :any "no-axiom nil?"] [46 :const :false] [47 :if [48 :any "no-axiom <"] [49 :if [50 :call "vs.analyzer/special-form-name?" [51 :var "hn"]] [52 :const :false] [53 :any "no-axiom not"]] [54 :const :false]]] [55 :loop [["j" [56 :const 1]]] [57 :if [58 :any "no-axiom <"] [59 :if [60 :call "vs.analyzer/esc-sym-is?" [61 :any "no-axiom form-nth"] [62 :var "c"]] [63 :const :true] [64 :recur [65 :any "no-axiom +"]]] [66 :const :false]]] [67 :const :false]] [68 :let "il" [69 :if [70 :var "cand"] [71 :call "vs.analyzer/esc-inline-call" [72 :var "x"] [73 :var "hn"] [74 :var "c"] [75 :var "lets"] [76 :var "scope"] [77 :var "ns"]] [78 :const nil]] [79 :if [80 :any "no-axiom nil?"] [81 :call "vs.analyzer/esc-l" [82 :loop [["j'1" [83 :const 0]] ["a" [84 :call "vs.analyzer/reader-accum-new"]]] [85 :if [86 :any "no-axiom <"] [87 :recur [88 :any "no-axiom +"] [89 :call "vs.analyzer/reader-accum-push" [90 :var "a"] [91 :call "vs.analyzer/esc-inline" [92 :any "no-axiom form-nth"] [93 :var "c"] [94 :var "lets"] [95 :var "scope"] [96 :var "ns"] [97 :var "depth"]]]] [98 :var "a"]]]] [99 :call "vs.analyzer/esc-inline" [100 :var "il"] [101 :var "c"] [102 :var "lets"] [103 :var "scope"] [104 :var "ns"] [105 :any "no-axiom +"]]]]]]]]]] [106 :if [107 :any "no-axiom form-vector?"] [108 :let "n'1" [109 :any "no-axiom form-count"] [110 :call "vs.analyzer/make-vector" [111 :loop [["j'2" [112 :const 0]] ["a'1" [113 :call "vs.analyzer/reader-accum-new"]]] [114 :if [115 :any "no-axiom <"] [116 :recur [117 :any "no-axiom +"] [118 :call "vs.analyzer/reader-accum-push" [119 :var "a'1"] [120 :call "vs.analyzer/esc-inline" [121 :any "no-axiom form-nth"] [122 :var "c"] [123 :var "lets"] [124 :var "scope"] [125 :var "ns"] [126 :var "depth"]]]] [127 :var "a'1"]]]]] [128 :var "x"]]]]
-cost none :any 2
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] :none] [:any [:no-summary "form-nth"]]]]]
 layout value collection
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

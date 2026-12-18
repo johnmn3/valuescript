@@ -3,10 +3,25 @@ name vs.compiler-utils/dsl-list1
 source src/vs/compiler_utils.vs
 span sha256:f973500903c744b126906156bfbf66cf476720b078f438e82b41448d7a695861 641
 module fn fn.wasm sha256:50207d4ed861b1f1fb71a569fdaa08bdfca23ac579340d57c505f45430ab973d 348 kind=1
+module meta meta.wasm sha256:b6869b6bffb837794285997d7b22f01350180fc4e859f6c364baf80405477b8f 1308 kind=0
 leaf fn 0 "vs.core/rt-flist1"
+leaf meta 0 "vs.compiler-utils/dsl-list1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.compiler-utils"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01dsl-list1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the list form (a) \xe2\x80\x94 `list`; dsl-list0 \xe2\x80\xa6 dsl-list6 are the fixed-arity siblings (a variadic or a\x0a   multi-arity member host-calls at every call site, macros.vs's note on its own -list1 \xe2\x80\xa6 -list6; called from a program it\x0a   trips, MEASURED), and a wider form is dsl-list* or form-concat. Each is the kernel's rt-flist<n>: the list FORM the\x0a   accumulator's seal answers, made at its size in one call \xe2\x80\x94 through the accumulator a form left its 32-B handle behind\x0a   and took a 64-B block for one or two elements (MEASURED: 110 handles in the last 661 allocations of a tiny defn's frame)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist1"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.compiler-utils/dsl-list1" ["a"] [1 :any "no-axiom vs.core/rt-flist1"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

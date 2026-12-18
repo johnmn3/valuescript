@@ -2,14 +2,27 @@ vs-record 1
 name vs.analyzer/eo-lat?
 source src/vs/analyzer.vs
 span sha256:639ebed19d0296c12df810674a81106d2f08df3ea2806e767ff6788eac3918ab 77
-module fn fn.wasm sha256:6882bde73e06d91b54ae44c14aa72c0a5f5d14929850c5ce320400ce1eece1a2 746 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.core/rt-lng-bits"
+module fn fn.wasm sha256:2f8b5eb39af9d7be1d671e0167c2ed7eb99d3202eb95eeb13f143a6bcbc7c44c 1171 kind=1
+module meta meta.wasm sha256:85c618f50c366af16fc57f565d8b8b561333d5bae1829b461d46c4ee8eec4730 666 kind=0
+leaf fn 0 "vs.core/num-lt"
+leaf fn 1 "vs.core/num-bnot"
+leaf meta 0 "vs.analyzer/eo-lat?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-lat?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01lat"
+leaf meta 10 "\x01j"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-has?
 type 1 [:fn [[:long :long] :boolean]]
 typed 0 long,long>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-lat?" ["lat" "j"] [1 :if [2 :any "no-axiom <"] [3 :call "vs.analyzer/eo-has?" [4 :var "lat"] [5 :any "no-axiom bit-shift-left"]] [6 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

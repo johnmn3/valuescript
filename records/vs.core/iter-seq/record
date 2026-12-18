@@ -1,9 +1,10 @@
 vs-record 1
 name vs.core/iter-seq
 source src/vs/core.vs
-span sha256:22bca00736988f79d82ed730f0f747aef5c9f7f8f8711ee27084818b005b1f4b 463
+span sha256:45a21975d8f1a37d7d70f9922f32771af1c5423a850c1a9f2ec794d9f5d1e96f 495
 module fn fn.wasm sha256:99b8112853880280b505d92c48c71efc99ba67db6adac56aa01b3d5313233bf4 429 kind=1
 module clo-d841b25712c7415c clo-d841b25712c7415c.wasm sha256:18d108373a247fb5e2211aa3dc3cf93163217f7e1760b15c55f3db3f840f8fca 879 kind=1 cid=clo-d841b25712c7415c capc=1 argc=0
+module meta meta.wasm sha256:ffc9bf1198f19b4afde4a875ccfd7947a1b6abd2b376c3871f273b7d44ee4db5 647 kind=0
 leaf fn 0 "clo-d841b25712c7415c"
 leaf fn 1 "vs.core/vs-lazy-seq"
 leaf clo-d841b25712c7415c 0 "\x02:next"
@@ -15,10 +16,21 @@ leaf clo-d841b25712c7415c 5 "vs.core/js-truthy"
 leaf clo-d841b25712c7415c 6 "\x02:value"
 leaf clo-d841b25712c7415c 7 "vs.core/iter-seq"
 leaf clo-d841b25712c7415c 8 "vs.core/frame-create"
+leaf meta 0 "vs.core/iter-seq"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01iter-seq"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01it"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-cell
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/frame-create"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/iter-seq" ["it"] [1 :any "no-axiom vs.core/vs-lazy-seq"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

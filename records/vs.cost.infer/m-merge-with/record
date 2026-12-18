@@ -3,19 +3,35 @@ name vs.cost.infer/m-merge-with
 source src/vs/cost/infer.vs
 span sha256:45e32a9fdb98532b6a2c59daca2df5031a2e17388a1ba7a7d5bce978d6e783b8 121
 module fn fn.wasm sha256:1f921fc03c35eb76f93c605c9ac4f7dfe16a2c4f97c9ab5ad4a74155c2f428b8 625 kind=1
-module clo-0ac9b3286b72f4e2 clo-0ac9b3286b72f4e2.wasm sha256:d56f821a8aee0430298f5110995b85fcafbb3e219c787328a8151156d38f7634 604 kind=1 cid=clo-0ac9b3286b72f4e2 capc=1 argc=2
+module clo-0ac9b3286b72f4e2 clo-0ac9b3286b72f4e2.wasm sha256:cc5377ee1d504463cb0238fa7ed672642ba6ca531b87ecd8370e997d3f6407ab 679 kind=1 cid=clo-0ac9b3286b72f4e2 capc=1 argc=2
+module meta meta.wasm sha256:68772170b6ba9649e108f5e34024572b9fb1e94554ba4d056da5558c7ba62679 749 kind=0
 leaf fn 0 "clo-0ac9b3286b72f4e2"
 leaf fn 1 "vs.core/rt-kvmap-own"
 leaf fn 2 "reduce"
 leaf clo-0ac9b3286b72f4e2 0 "nth"
 leaf clo-0ac9b3286b72f4e2 1 "\x02:vs.cost.infer/absent"
 leaf clo-0ac9b3286b72f4e2 2 "get"
-leaf clo-0ac9b3286b72f4e2 3 "values-not-equal"
+leaf clo-0ac9b3286b72f4e2 3 "identical?"
 leaf clo-0ac9b3286b72f4e2 4 "assoc"
+leaf meta 0 "vs.cost.infer/m-merge-with"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01m-merge-with"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01a"
+leaf meta 11 "\x01b"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/m-has?
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join t0 :nil t3] [:Seqable t2 t4] [:Seqable t4 t5]] [:fn [[[:fn [[[:any [:no-summary "vs.core/rt-kvmap-own"]] :nil] t0]] [:or :nil t1] t2] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/m-merge-with" ["f" "a" "b"] [1 :any "no-axiom reduce"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

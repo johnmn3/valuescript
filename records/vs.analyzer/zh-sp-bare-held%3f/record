@@ -2,18 +2,33 @@ vs-record 1
 name vs.analyzer/zh-sp-bare-held?
 source src/vs/analyzer.vs
 span sha256:1bcebeb630f66096fb1e1553004fabdfd30fcf67f8fa99545d20bdea6cabbc16 340
-module fn fn.wasm sha256:6cf71f9b08493b5a3301e9c09dd8d97d36b5a60f3e5280cf52954da1c5d83202 1434 kind=1
+module fn fn.wasm sha256:504d157c892998067ae164c67bcc15f66b66f24da52031a0311dc56ae50e47d2 1563 kind=1
+module meta meta.wasm sha256:04be796b6b08ef43e6e299c1494d7b22381f246f2df8488420f3d2a213db4900 700 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "range"
-leaf fn 3 "values-equal"
-leaf fn 4 "vec"
-leaf fn 5 "vector"
-leaf fn 6 "list"
-leaf fn 7 "vs.analyzer/f1-core-head?"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "range"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vec"
+leaf fn 6 "vector"
+leaf fn 7 "list"
+leaf fn 8 "vs.analyzer/f1-core-head?"
+leaf meta 0 "vs.analyzer/zh-sp-bare-held?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01zh-sp-bare-held?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01locals"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/zh-sp-bare-held?" ["x" "locals" "ns"] [1 :if [2 :any "no-axiom form-list?"] [3 :if [4 :any "no-axiom >"] [5 :let "h" [6 :any "no-axiom form-nth"] [7 :let "hn" [8 :if [9 :any "no-axiom reader-symbol?"] [10 :any "no-axiom reader-symbol-name"] [11 :const nil]] [12 :if [13 :let "or__0" [14 :any "no-axiom ="] [15 :if [16 :var "or__0"] [17 :var "or__0"] [18 :let "or__1" [19 :any "no-axiom ="] [20 :if [21 :var "or__1"] [22 :var "or__1"] [23 :let "or__2" [24 :any "no-axiom ="] [25 :if [26 :var "or__2"] [27 :var "or__2"] [28 :any "no-axiom ="]]]]]]] [29 :call "vs.analyzer/f1-core-head?" [30 :var "h"] [31 :var "hn"] [32 :var "locals"] [33 :var "ns"]] [34 :const :false]]]] [35 :const :false]] [36 :any "no-axiom not"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

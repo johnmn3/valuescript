@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-ea-relin!
 source src/vs/core.vs
-span sha256:189f03b9a6d0c7c6b7e6675368ed0322fd689c0a87828b7dbe029cca0eedd3e7 563
-module fn fn.wasm sha256:00765a798c726ef9edcd1b49450b9744d60d1528ff3d24a9d214b11383cfeeaa 1924 kind=1
+span sha256:d08dcca234c6c3be66c4eb51363951b607bde7c2d4bbb39d811c16cebf991ace 659
+module fn fn.wasm sha256:bad64b33565c28a4fc3eb1e8ff98c8f8f45b155b7a6b5dfe8a382fa04e3fe0d1 3186 kind=1
+module meta meta.wasm sha256:d65fff95928885f9df51744bbd2a07f554a3aefe9bd3fc7d490bbeb747fef223 662 kind=0
 leaf fn 0 "vs.core/rt-epoch-pin"
 leaf fn 1 "vs.core/rt-atom-peek"
 leaf fn 2 "vs.core/rt-map?"
@@ -12,22 +13,36 @@ leaf fn 5 "vs.core/rt-acc-sized"
 leaf fn 6 "\x02:vs--ea-b"
 leaf fn 7 "vs.core/rt-nil"
 leaf fn 8 "vs.core/-c2-get3"
-leaf fn 9 "vs.core/rt-coll-map-has?"
-leaf fn 10 "vs.core/rt-accpush"
-leaf fn 11 "vs.core/rt-str?"
-leaf fn 12 "vs.core/rt-aget1"
-leaf fn 13 "vs.core/rt-arr-kind!"
-leaf fn 14 "js/kr.runtime_cas_BANG"
-leaf fn 15 "values-equal"
-leaf fn 16 "vs.core/rt-map0"
-leaf fn 17 "vs.core/rt-atom-retire!"
-leaf fn 18 "vs.core/rt-epoch-unpin"
-leaf fn 19 "vs.core/prog-h-ea-skipped+!"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/rt-coll-map-has?"
+leaf fn 11 "vs.core/rt-accpush"
+leaf fn 12 "vs.core/rt-str?"
+leaf fn 13 "vs.core/rt-aget1"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "vs.core/rt-arr-kind!"
+leaf fn 16 "js/kr.runtime_cas_BANG"
+leaf fn 17 "vs.core/num-equals"
+leaf fn 18 "vs.core/rt-map0"
+leaf fn 19 "vs.core/rt-atom-retire!"
+leaf fn 20 "vs.core/num-ge"
+leaf fn 21 "vs.core/rt-epoch-unpin"
+leaf fn 22 "vs.core/prog-h-ea-skipped+!"
+leaf meta 0 "vs.core/prog-h-ea-relin!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-ea-relin!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01h"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ea-fill!
 inline vs.core/prog-h-ea-n
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-nil"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-ea-relin!" ["h"] [1 :let "e" [2 :any "no-axiom vs.core/rt-epoch-pin"] [3 :let "old" [4 :any "no-axiom vs.core/rt-atom-peek"] [5 :if [6 :op "rt-map?" ["any"] [7 :var "old"]] [8 :let "n" [9 :any "no-axiom vs.core/prog-h-ea-n"] [10 :let "nb" [11 :any "no-axiom vs.core/rt-acc-sized"] [12 :let "strs" [13 :any "no-axiom vs.core/prog-h-ea-fill!"] [14 :let "_" [15 :any "no-axiom vs.core/rt-arr-kind!"] [16 :if [17 :any "no-axiom ="] [18 :let "_'1" [19 :if [20 :any "no-axiom not"] [21 :any "no-axiom vs.core/rt-atom-retire!"] [22 :const nil]] [23 :let "_'2" [24 :if [25 :any "no-axiom >="] [26 :any "no-axiom vs.core/rt-epoch-unpin"] [27 :const nil]] [28 :any "no-axiom vs.core/rt-nil"]]] [29 :let "_'3" [30 :if [31 :any "no-axiom >="] [32 :any "no-axiom vs.core/rt-epoch-unpin"] [33 :const nil]] [34 :any "no-axiom vs.core/prog-h-ea-skipped+!"]]]]]]] [35 :let "_'4" [36 :if [37 :any "no-axiom >="] [38 :any "no-axiom vs.core/rt-epoch-unpin"] [39 :const nil]] [40 :any "no-axiom vs.core/rt-nil"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

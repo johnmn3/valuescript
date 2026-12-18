@@ -3,6 +3,7 @@ name vs.core/thread-pool-config
 source src/vs/core.vs
 span sha256:77677a9ced32a92c48a04c16b19ecd74db8ad6ba549aa447f33c1a7facf1eb98 77
 module fn fn.wasm sha256:3106a8db52986344b3596af4ae11fb3b8adaf668c18ebd78e2d3b4527489bd13 746 kind=1
+module meta meta.wasm sha256:e359603b8ca72448c3e1283328b1780dc11d3af5ba4fedb6187a30c1e1aab23e 650 kind=0
 leaf fn 0 "vs.base.thread/pool-config"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -11,10 +12,20 @@ leaf fn 4 " vs-pool-config"
 leaf fn 5 "vs.core/rt-atom-new"
 leaf fn 6 "vs.core/rt-var-put-absent!"
 leaf fn 7 "js/kr.runtime_deref"
+leaf meta 0 "vs.core/thread-pool-config"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01thread-pool-config"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-pool-config-place
 type 1 [:fn [[] [:any :call-any]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/thread-pool-config" [] [1 :any "op call"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

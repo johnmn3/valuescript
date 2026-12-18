@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/vs-analyze-macro-call
 source src/vs/analyzer.vs
-span sha256:636579c9708d3197b6026b32120213e226dca080a0dd06f819cd2f4b2e0f5afd 5583
-module fn fn.wasm sha256:59e024264974428698fc22294769b0667b74ec0963a46e55ccfdd9fdd3363a3d 6892 kind=1
+span sha256:481463607417735785f40d3fcd74bfb27ee0cca1cdaea2a24452d6a8203347d5 5655
+module fn fn.wasm sha256:94ff6b97b4324f06f40a593956264e188fdad546c57fd743b28a42c70ab47f2b 7623 kind=1
+module meta meta.wasm sha256:91890c9813f14a13de61e8f35ee64be92513ae14af00d4d67839e96c271dd342 727 kind=0
 leaf fn 0 "vs.analyzer/macro-head-name"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/mx-macro-for-head"
@@ -17,38 +18,55 @@ leaf fn 10 "vs.analyzer/rt-macro-edge"
 leaf fn 11 "vs.macros/expand-by-name"
 leaf fn 12 "vs.analyzer/ns-macro-get"
 leaf fn 13 "vs.analyzer-scope/nsc-resolve-refer"
-leaf fn 14 "/"
-leaf fn 15 "vs.analyzer/__vs-nsReferMacro"
-leaf fn 16 "vs.analyzer/__vs-applyMacro"
-leaf fn 17 "vs.macros/builtin-macro-name?"
-leaf fn 18 "vs.macros/builtin-macro-form?"
-leaf fn 19 "defn"
-leaf fn 20 "values-equal"
-leaf fn 21 "defn-"
-leaf fn 22 "declare"
-leaf fn 23 "defmulti"
-leaf fn 24 "vs.analyzer/vs-analyze-expansion"
-leaf fn 25 "defrecord"
-leaf fn 26 "form-count"
-leaf fn 27 "greater-than"
-leaf fn 28 "--vs-record/"
-leaf fn 29 "str"
-leaf fn 30 "vs.analyzer-scope/nsc-add-def!"
-leaf fn 31 "with-redefs"
-leaf fn 32 "var"
-leaf fn 33 "vs.analyzer/reader-symbol"
-leaf fn 34 "vs.analyzer/accumulator-2"
-leaf fn 35 "vs.analyzer/make-list"
-leaf fn 36 "vs.analyzer/mark-redef-vars!"
-leaf fn 37 "case"
+leaf fn 14 "vs.core/num-sub"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "/"
+leaf fn 17 "vs.core/num-gt"
+leaf fn 18 "vs.analyzer/__vs-nsReferMacro"
+leaf fn 19 "vs.analyzer/__vs-applyMacro"
+leaf fn 20 "vs.macros/builtin-macro-name?"
+leaf fn 21 "vs.macros/builtin-macro-form?"
+leaf fn 22 "defn"
+leaf fn 23 "vs.core/num-equals"
+leaf fn 24 "defn-"
+leaf fn 25 "declare"
+leaf fn 26 "defmulti"
+leaf fn 27 "vs.analyzer/vs-analyze-expansion"
+leaf fn 28 "defrecord"
+leaf fn 29 "form-count"
+leaf fn 30 "--vs-record/"
+leaf fn 31 "str"
+leaf fn 32 "vs.analyzer-scope/nsc-add-def!"
+leaf fn 33 "with-redefs"
+leaf fn 34 "vs.core/rt-lng-bits"
+leaf fn 35 "var"
+leaf fn 36 "vs.analyzer/reader-symbol"
+leaf fn 37 "vs.analyzer/accumulator-2"
+leaf fn 38 "vs.analyzer/make-list"
+leaf fn 39 "vs.analyzer/mark-redef-vars!"
+leaf fn 40 "case"
+leaf meta 0 "vs.analyzer/vs-analyze-macro-call"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-analyze-macro-call"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01opts"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/apply-macro
 inline vs.analyzer/def-meta-macro?
 inline vs.analyzer/local-head?
 inline vs.analyzer/lookup-macro
 inline vs.analyzer/ns-refer-macro
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join [:or :nil t1] :boolean t4] [:Join [:or :nil t2] :nil t5] [:Join [:or :nil t3] :nil [:or :nil t6]]] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:or :nil t3]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-analyze-macro-call" ["form" "scope" "ns" "opts"] [1 :let "head-name" [2 :call "vs.analyzer/macro-head-name" [3 :var "form"]] [4 :let "um" [5 :if [6 :var "head-name"] [7 :call "vs.analyzer/mx-macro-for-head" [8 :any "no-axiom form-nth"] [9 :var "ns"]] [10 :const nil]] [11 :let "cq" [12 :if [13 :var "um"] [14 :const nil] [15 :call "vs.analyzer/carried-macro-qname" [16 :any "no-axiom form-nth"] [17 :var "ns"] [18 :var "scope"]]] [19 :if [20 :let "and__0" [21 :var "um"] [22 :if [23 :var "and__0"] [24 :any "no-axiom not"] [25 :var "and__0"]]] [26 :call "vs.analyzer/vs-analyze" [27 :call "vs.analyzer/rt-loc-macro" [28 :call "vs.analyzer/mx-expand" [29 :var "um"] [30 :call "vs.analyzer/auto-kw-normalize" [31 :var "form"] [32 :var "ns"]] [33 :var "scope"] [34 :var "ns"]] [35 :var "form"] [36 :var "head-name"]] [37 :var "scope"] [38 :var "ns"] [39 :var "opts"]] [40 :if [41 :any "no-axiom not"] [42 :call "vs.analyzer/vs-analyze" [43 :call "vs.analyzer/rt-loc-macro" [44 :call "vs.analyzer/apply-macro" [45 :var "cq"] [46 :var "form"]] [47 :var "form"] [48 :var "cq"]] [49 :var "scope"] [50 :var "ns"] [51 :var "opts"]] [52 :if [53 :any "no-axiom nil?"] [54 :const nil] [55 :let "m1" [56 :call "vs.analyzer/ns-macro-get" [57 :var "ns"] [58 :var "head-name"]] [59 :let "user-fn" [60 :if [61 :var "m1"] [62 :var "m1"] [63 :call "vs.analyzer/ns-refer-macro" [64 :var "ns"] [65 :var "head-name"]]] [66 :if [67 :var "user-fn"] [68 :if [69 :call "vs.analyzer/local-head?" [70 :var "head-name"] [71 :var "scope"]] [72 :const nil] [73 :call "vs.analyzer/vs-analyze" [74 :call "vs.analyzer/rt-loc-macro" [75 :call "vs.analyzer/__vs-applyMacro" [76 :var "user-fn"] [77 :call "vs.analyzer/auto-kw-normalize" [78 :var "form"] [79 :var "ns"]]] [80 :var "form"] [81 :var "head-name"]] [82 :var "scope"] [83 :var "ns"] [84 :var "opts"]]] [85 :let "bn" [86 :call "vs.analyzer/lookup-macro" [87 :var "head-name"]] [88 :if [89 :var "bn"] [90 :if [91 :let "and__0'1" [92 :call "vs.macros/builtin-macro-form?" [93 :var "bn"] [94 :var "form"]] [95 :if [96 :var "and__0'1"] [97 :any "no-axiom not"] [98 :var "and__0'1"]]] [99 :if [100 :call "vs.analyzer/def-meta-macro?" [101 :var "bn"]] [102 :call "vs.analyzer/vs-analyze-expansion" [103 :var "bn"] [104 :var "form"] [105 :var "scope"] [106 :var "ns"] [107 :var "opts"] [108 :var "head-name"]] [109 :let "_" [110 :if [111 :let "and__0'2" [112 :any "no-axiom ="] [113 :if [114 :var "and__0'2"] [115 :let "and__1" [116 :any "no-axiom >"] [117 :if [118 :var "and__1"] [119 :any "no-axiom reader-symbol?"] [120 :var "and__1"]]] [121 :var "and__0'2"]]] [122 :call "vs.analyzer-scope/nsc-add-def!" [123 :var "ns"] [124 :any "str of other than a text and a raw number"]] [125 :const nil]] [126 :let "_'1" [127 :if [128 :let "and__0'3" [129 :any "no-axiom ="] [130 :if [131 :var "and__0'3"] [132 :let "and__1'1" [133 :any "no-axiom >"] [134 :if [135 :var "and__1'1"] [136 :any "no-axiom form-vector?"] [137 :var "and__1'1"]]] [138 :var "and__0'3"]]] [139 :let "b" [140 :any "no-axiom form-nth"] [141 :let "n" [142 :any "no-axiom form-count"] [143 :loop [["i" [144 :const 0]]] [145 :if [146 :any "no-axiom <"] [147 :let "_'2" [148 :if [149 :any "no-axiom reader-symbol?"] [150 :call "vs.analyzer/mark-redef-vars!" [151 :var "ns"] [152 :call "vs.analyzer/make-list" [153 :call "vs.analyzer/accumulator-2" [154 :call "vs.analyzer/reader-symbol" [155 :const :other]] [156 :any "no-axiom form-nth"]]]] [157 :const nil]] [158 :recur [159 :any "no-axiom +"]]] [160 :const nil]]]]] [161 :const nil]] [162 :call "vs.analyzer/vs-analyze" [163 :call "vs.analyzer/rt-loc-macro" [164 :call "vs.analyzer/apply-macro" [165 :var "bn"] [166 :if [167 :any "no-axiom ="] [168 :call "vs.analyzer/auto-kw-normalize" [169 :var "form"] [170 :var "ns"]] [171 :var "form"]]] [172 :var "form"] [173 :var "head-name"]] [174 :var "scope"] [175 :var "ns"] [176 :var "opts"]]]]] [177 :const nil]] [178 :const nil]]]]]]]]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil t0] :boolean t3] [:Join [:or :nil t1] :nil t4] [:Join [:or :nil t2] :nil [:or :nil t5]]] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0] [:or :nil t1]] [:or :nil t2]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

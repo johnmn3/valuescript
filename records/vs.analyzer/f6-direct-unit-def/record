@@ -2,19 +2,34 @@ vs-record 1
 name vs.analyzer/f6-direct-unit-def
 source src/vs/analyzer.vs
 span sha256:c7a2149b8df02874809febfed5d97af5dc7dce6efe44588cbdc87822493f84c4 484
-module fn fn.wasm sha256:b89247caf4115bafd5126b70076c9201436e987c134e30613a57dd0185e86010 2687 kind=1
+module fn fn.wasm sha256:43149bdf17f4844f4d655d3afb14f7bd8a0ea07c472c558baacd8678eaec868d 3528 kind=1
+module meta meta.wasm sha256:9cc32a790ce1fcc52e16ab883b9fd6c1861e5bb956ec94a22341e1e4be4e3fc8 687 kind=0
 leaf fn 0 "js-nth"
-leaf fn 1 "form-count"
-leaf fn 2 "values-equal"
-leaf fn 3 "str"
-leaf fn 4 "\x02:dynamic"
-leaf fn 5 "\x02:macro"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "form-count"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "str"
+leaf fn 6 "\x02:dynamic"
+leaf fn 7 "\x02:macro"
+leaf meta 0 "vs.analyzer/f6-direct-unit-def"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-direct-unit-def"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01cx"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-direct-bound?
 inline vs.analyzer/f6-direct-def-ent
 inline vs.analyzer/f6-direct-flag?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "form-nth"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-direct-unit-def" ["x" "cx"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :if [4 :any "no-axiom nil?"] [5 :if [6 :call "vs.analyzer/f6-direct-bound?" [7 :any "no-axiom form-nth"] [8 :any "no-axiom reader-symbol-name"]] [9 :const nil] [10 :let "e" [11 :call "vs.analyzer/f6-direct-def-ent" [12 :any "no-axiom form-nth"] [13 :any "str of other than a text and a raw number"]] [14 :if [15 :any "no-axiom nil?"] [16 :const nil] [17 :if [18 :let "or__0" [19 :call "vs.analyzer/f6-direct-flag?" [20 :any "no-axiom form-nth"] [21 :const :kw]] [22 :if [23 :var "or__0"] [24 :var "or__0"] [25 :call "vs.analyzer/f6-direct-flag?" [26 :any "no-axiom form-nth"] [27 :const :kw]]]] [28 :const nil] [29 :any "no-axiom form-nth"]]]]] [30 :const nil]] [31 :const nil]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

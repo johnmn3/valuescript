@@ -1,7 +1,8 @@
-=
+clojure.core/merge
 deref
 form-count
 form-nth
+list
 nil?
 not
 reset!
@@ -10,6 +11,7 @@ vs.analyzer/accumulator-3
 vs.analyzer/accumulator-4
 vs.analyzer/f1-core-head?
 vs.analyzer/make-vector
+vs.analyzer/shape-off?
 vs.analyzer/zh-empty-lit?
 vs.analyzer/zh-fallback-reduce
 vs.analyzer/zh-fresh-call?
@@ -21,6 +23,11 @@ vs.analyzer/zh-site-vars
 vs.analyzer/zh-step
 vs.analyzer/zh-sym
 vs.analyzer/zh-walk
+vs.core/num-equals
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/or-core
 vs.reader-host/sym

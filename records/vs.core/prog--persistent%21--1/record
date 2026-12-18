@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog--persistent!--1
 source src/vs/core.vs
-span sha256:615cd4b2a286ac5741e7b848d312c746b97916ef15ca9f959797bfed9437ad2d 830
+span sha256:5161a91fb19f982e60bd583bc05569e1b4667077e9a10ea975e7fef032cfd8ac 910
 module fn fn.wasm sha256:319b9de83774c80e1681ba083e6a9ed06f854e13540ffe23e838fef2e4f8bbdf 1523 kind=1
+module meta meta.wasm sha256:c3e9d2821490ff40e832c9d632cdc50cef06e55a30d3df8ead74de97db840c1d 670 kind=0
 leaf fn 0 "vs.core/rt-acc?"
 leaf fn 1 "vs.core/rt-arr-kind"
 leaf fn 2 "vs.core/num-long"
@@ -20,11 +21,22 @@ leaf fn 13 "vs.core/rt-nil"
 leaf fn 14 "vs.core/rt-root-with-meta"
 leaf fn 15 "vs.core/rt-persisted?"
 leaf fn 16 "vs.core/prog-h-tr-check"
+leaf meta 0 "vs.core/prog--persistent!--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--persistent!--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-tr-done
 inline vs.core/prog-h-tr-spent?
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-accvec"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--persistent!--1" ["t"] [1 :if [2 :any "no-axiom vs.core/rt-acc?"] [3 :if [4 :any "no-axiom vs.core/prog-h-tr-spent?"] [5 :any "no-axiom vs.core/prog-h-tr-done"] [6 :let "v" [7 :any "no-axiom vs.core/rt-accvec"] [8 :let "_" [9 :any "no-axiom vs.core/rt-arr-kind!"] [10 :var "v"]]]] [11 :if [12 :any "no-axiom vs.core/rt-transient?"] [13 :let "p" [14 :any "no-axiom vs.core/rt-transient-persist"] [15 :if [16 :any "no-axiom vs.core/rt-nil?"] [17 :var "p"] [18 :any "no-axiom vs.core/rt-root-with-meta"]]] [19 :if [20 :any "no-axiom vs.core/rt-persisted?"] [21 :any "no-axiom vs.core/prog-h-tr-done"] [22 :any "no-axiom vs.core/prog-h-tr-check"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

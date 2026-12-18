@@ -1,8 +1,14 @@
+clojure.core/merge
 form-nth
+list
 nil?
 not
 vs.analyzer/zh-is?
 vs.analyzer/zh-kids-mention?
 vs.analyzer/zh-kids-read-ok?
 vs.analyzer/zh-lin
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

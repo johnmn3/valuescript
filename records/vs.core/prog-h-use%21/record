@@ -1,11 +1,12 @@
 vs-record 1
 name vs.core/prog-h-use!
 source src/vs/core.vs
-span sha256:030b66d1a29058125a1487fd1e050b9382457f5e95e6012acd8dbe58fa95b11d 1007
-module fn fn.wasm sha256:b4b08653bd0c62ab71dc27ffd5a73d443091cfdd1aab911760d819b714479791 1171 kind=1
-module clo-e7b859f804b9e4cb clo-e7b859f804b9e4cb.wasm sha256:e7b624b55368e500b0cbfca02e06d1cb24d45c1524f28fde4cd37b7a0b4b8325 608 kind=1 cid=clo-e7b859f804b9e4cb capc=0 argc=3
-module clo-428d601382d5855b clo-428d601382d5855b.wasm sha256:f07033be3e0cdff817b44a8e7d117ff2cfbb794bb10aaba525d28f3df3f324e7 777 kind=1 cid=clo-428d601382d5855b capc=1 argc=1
-module clo-2dda9e76e5dabba1 clo-2dda9e76e5dabba1.wasm sha256:55638ba2f9d08e767c6df337b8175df772af04a4239e5bb75af9371197963f4d 1007 kind=1 cid=clo-2dda9e76e5dabba1 capc=4 argc=1
+span sha256:4cbbd47e3a709f9084517ee13b0c69298accbb50e1b37aca3e397e3bbf66022a 1119
+module fn fn.wasm sha256:3338b17e045723deccbb3130c50112d3889080e2a9f4d687c4921d299d70e8ad 1171 kind=1
+module clo-cc86b6dfa9e827b2 clo-cc86b6dfa9e827b2.wasm sha256:d77a4fd5637f01ccebeda8e9c3e8cfac3926dd7b7d164fa53a0b4cda912de2df 1811 kind=1 cid=clo-cc86b6dfa9e827b2 capc=0 argc=3
+module clo-4ec61e23bc4b08cd clo-4ec61e23bc4b08cd.wasm sha256:c8b529e14d1bb388bd20d5855357d965c4f03f75127fb4f9831bd6aed13dd5c2 799 kind=1 cid=clo-4ec61e23bc4b08cd capc=1 argc=1
+module clo-d0a573874ac9dcc0 clo-d0a573874ac9dcc0.wasm sha256:480b08545b085b67fcc8e56602b779417acf21fba53c8c682ad9f8364003088d 2494 kind=1 cid=clo-d0a573874ac9dcc0 capc=4 argc=1
+module meta meta.wasm sha256:1eca31a663d82998a1b10f95f8a2750e71289d09666c19a207ade6bc8b97cf9b 706 kind=0
 leaf fn 0 "vs.core/prog-h-ns-db"
 leaf fn 1 "nss"
 leaf fn 2 "vs.core/rt-map0"
@@ -20,28 +21,46 @@ leaf fn 10 "vs.core/rt-state-fcount"
 leaf fn 11 " "
 leaf fn 12 "vs.core/rt-cs-split"
 leaf fn 13 "vs.core/rt-vcount"
-leaf fn 14 "clo-e7b859f804b9e4cb"
+leaf fn 14 "clo-cc86b6dfa9e827b2"
 leaf fn 15 "vector"
-leaf fn 16 "clo-428d601382d5855b"
+leaf fn 16 "clo-4ec61e23bc4b08cd"
 leaf fn 17 "refers"
-leaf fn 18 "clo-2dda9e76e5dabba1"
+leaf fn 18 "clo-d0a573874ac9dcc0"
 leaf fn 19 "vs.core/prog-h-ns-assoc-in!"
-leaf clo-e7b859f804b9e4cb 0 "vs.core/rt-seqat"
-leaf clo-e7b859f804b9e4cb 1 "values-equal"
-leaf clo-428d601382d5855b 0 "nth"
-leaf clo-428d601382d5855b 1 "vs.core/rt-seqat"
-leaf clo-428d601382d5855b 2 ""
-leaf clo-428d601382d5855b 3 "values-equal"
-leaf clo-2dda9e76e5dabba1 0 "vs.core/rt-seqat"
-leaf clo-2dda9e76e5dabba1 1 "vs.core/prog--name--1"
-leaf clo-2dda9e76e5dabba1 2 "vs.core/prog--contains?--2"
-leaf clo-2dda9e76e5dabba1 3 "/"
-leaf clo-2dda9e76e5dabba1 4 "vs.core/rt-scat"
-leaf clo-2dda9e76e5dabba1 5 "vs.core/rt-passoc"
+leaf clo-cc86b6dfa9e827b2 0 "vs.core/rt-lng-bits"
+leaf clo-cc86b6dfa9e827b2 1 "vs.core/rt-seqat"
+leaf clo-cc86b6dfa9e827b2 2 "vs.core/num-equals"
+leaf clo-cc86b6dfa9e827b2 3 "vs.core/num-lt"
+leaf clo-4ec61e23bc4b08cd 0 "nth"
+leaf clo-4ec61e23bc4b08cd 1 "vs.core/rt-seqat"
+leaf clo-4ec61e23bc4b08cd 2 ""
+leaf clo-4ec61e23bc4b08cd 3 "vs.core/num-equals"
+leaf clo-d0a573874ac9dcc0 0 "vs.core/rt-lng-bits"
+leaf clo-d0a573874ac9dcc0 1 "vs.core/rt-seqat"
+leaf clo-d0a573874ac9dcc0 2 "vs.core/prog--name--1"
+leaf clo-d0a573874ac9dcc0 3 "vs.core/prog--contains?--2"
+leaf clo-d0a573874ac9dcc0 4 "/"
+leaf clo-d0a573874ac9dcc0 5 "vs.core/rt-scat"
+leaf clo-d0a573874ac9dcc0 6 "vs.core/rt-passoc"
+leaf clo-d0a573874ac9dcc0 7 "vs.core/num-lt"
+leaf meta 0 "vs.core/prog-h-use!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-use!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01cur"
+leaf meta 10 "\x01target"
+leaf meta 11 "\x01onlys"
+leaf meta 12 "\x01excludes"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ns-get
 type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "vs.core/rt-struct-shape"]] [:any [:no-summary "vs.core/rt-struct-shape"]] t0 t1] [:any [:no-summary "vs.core/rt-nil"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-use!" ["cur" "target" "onlys" "excludes"] [1 :let "im" [2 :any "no-axiom vs.core/prog-h-ns-get"] [3 :let "it" [4 :any "no-axiom vs.core/rt-items"] [5 :let "n" [6 :any "no-axiom vs.core/rt-state-fcount"] [7 :let "os" [8 :any "no-axiom vs.core/rt-cs-split"] [9 :let "on" [10 :any "no-axiom vs.core/rt-vcount"] [11 :let "xs" [12 :any "no-axiom vs.core/rt-cs-split"] [13 :let "xn" [14 :any "no-axiom vs.core/rt-vcount"] [15 :let "in-text?" [16 :fn []] [17 :let "keep?" [18 :fn []] [19 :let "_" [20 :any "no-axiom vs.core/prog-h-ns-assoc-in!"] [21 :any "no-axiom vs.core/rt-nil"]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

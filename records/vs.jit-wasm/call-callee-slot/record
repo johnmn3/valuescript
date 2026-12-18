@@ -2,16 +2,29 @@ vs-record 1
 name vs.jit-wasm/call-callee-slot
 source src/vs/jit_wasm.vs
 span sha256:45302e5ff24bf0570a2b998fbd99f75a58547ba4e00653d929b461d72cbdf49a 266
-module fn fn.wasm sha256:a4d6323bc183b07d3ffcd572d0ad0295f61ca2e4f904dff3d827ec6887a367cc 635 kind=1
+module fn fn.wasm sha256:e7208114486666231e5aae9e4b39b58b1eebda9e34c40e299be2e700f5d316b2 671 kind=1
+module meta meta.wasm sha256:1d7980b5bcb6af7aa9f3c885d1d3d5bc5c40abfcbe2651f78c036a3e716fe09f 686 kind=0
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "slot"
 leaf fn 4 "_slotRemap"
 leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-map-get-or"
-type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-map-get-or"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/call-callee-slot" ["mb" "node"] [1 :let "f" [2 :call "vs.jit-wasm/ir-get" [3 :var "node"] [4 :const :other]] [5 :if [6 :any "no-axiom ="] [7 :let "slot" [8 :call "vs.jit-wasm/ir-get" [9 :var "f"] [10 :const :other]] [11 :let "r" [12 :any "op interop-prop"] [13 :call "vs.jit.wasm-builder/wasm-buffer-map-get-or" [14 :var "r"] [15 :var "slot"] [16 :var "slot"]]]] [17 :const 0]]]]
-cost none :callee 2
+leaf meta 0 "vs.jit-wasm/call-callee-slot"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01call-callee-slot"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01node"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

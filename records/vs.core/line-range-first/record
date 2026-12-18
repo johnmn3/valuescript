@@ -1,21 +1,36 @@
 vs-record 1
 name vs.core/line-range-first
 source src/vs/core.vs
-span sha256:b4d3f2902ddeae60bd2245090a087b4f342a8d9c3f7a42ce897a008980891b6e 231
-module fn fn.wasm sha256:40c01002ebeeedec53c230280ce7cc7279a0aa116881b46bb29fb5ea6574324a 1198 kind=1
+span sha256:40a42cf9db788d7a1da8bd713e3bfad0e3e8a23db560dfc7b58ce3535c1ab98d 271
+module fn fn.wasm sha256:62a444ff0445b395c8c57ff9ada91e01256a05ce7e84712505d250a929155236 1507 kind=1
+module meta meta.wasm sha256:2fb390be81a634a7f0b870a07c275a4cb33d88c7a18da37dcd69bbb502bb4c16 663 kind=0
 leaf fn 0 "vs.core/rt-struct-get"
-leaf fn 1 "\x0a"
-leaf fn 2 "vs.core/rt-str-find"
-leaf fn 3 "vs.core/rt-nil?"
-leaf fn 4 "vs.core/rt-str-byte-at"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.core/rt-ssub"
-leaf fn 7 "vs.core/rt-nil"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "\x0a"
+leaf fn 3 "vs.core/rt-str-find"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "vs.core/rt-str-byte-at"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "vs.core/rt-ssub"
+leaf fn 10 "vs.core/rt-nil"
+leaf meta 0 "vs.core/line-range-first"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01line-range-first"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01lr"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/line-range-eol
 inline vs.core/line-range-line
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-ssub"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/line-range-first" ["lr"] [1 :let "leaf" [2 :any "no-axiom vs.core/rt-struct-get"] [3 :let "lo" [4 :any "no-axiom vs.core/rt-struct-get"] [5 :let "hi" [6 :any "no-axiom vs.core/rt-struct-get"] [7 :if [8 :any "no-axiom <"] [9 :any "no-axiom vs.core/line-range-line"] [10 :any "no-axiom vs.core/rt-nil"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,11 +1,12 @@
 vs-record 1
 name vs.analyzer/vs-let-core
 source src/vs/analyzer.vs
-span sha256:c375bbcff7e09b2ea667ae73a47d2bcca5c6dd046582c7ad8c681ededecb1da9 1311
-module fn fn.wasm sha256:4b63ab920f7f4db2b8df64a6ac0305afdd95006f00d86a44fcac0562f8073717 3199 kind=1
+span sha256:34dbf4d3b7794da440d3d3fe4538448b29365730a7ffe8067fe81738e8c955c3 1335
+module fn fn.wasm sha256:2ac19ea9d2a420cd85177723f2214a82999c2719ea7743f97d4a3e4a7da106c6 4049 kind=1
+module meta meta.wasm sha256:4b2132aaebbcad346fbaebd6516984f7957eebdd40a5327d18b6f935a621711f 708 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "js-length"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-bnot"
 leaf fn 3 "vs.analyzer/sbv-let-hit?"
 leaf fn 4 "vs.analyzer/sbv-let-form"
 leaf fn 5 "vs.analyzer/lu-let-form"
@@ -22,14 +23,32 @@ leaf fn 15 "reset!"
 leaf fn 16 "let"
 leaf fn 17 "vs.analyzer/vs-let-bind0!"
 leaf fn 18 "vs.analyzer/make-form-vector"
-leaf fn 19 "vs.analyzer/vs-child-opts"
-leaf fn 20 "vs.analyzer/vs-analyze"
-leaf fn 21 "vs.analyzer/vs-analyze-stmts"
+leaf fn 19 "vs.core/num-sub"
+leaf fn 20 "vs.core/rt-lng-bits"
+leaf fn 21 "vs.core/num-equals"
+leaf fn 22 "vs.analyzer/vs-child-opts"
+leaf fn 23 "vs.analyzer/vs-analyze"
+leaf fn 24 "vs.core/num-lt"
+leaf fn 25 "vs.analyzer/vs-analyze-stmts"
+leaf meta 0 "vs.analyzer/vs-let-core"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-let-core"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01nsc"
+leaf meta 12 "\x01opts"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-body
 inline vs.analyzer/vs-let-bind!
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[:nil [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-let-node"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-let-core" ["form" "scope" "nsc" "opts"] [1 :let "bindings" [2 :any "no-axiom polymorphic-nth"] [3 :let "sf" [4 :if [5 :let "and__0" [6 :any "no-axiom form-vector?"] [7 :if [8 :var "and__0"] [9 :let "and__1" [10 :any "no-axiom ="] [11 :if [12 :var "and__1"] [13 :call "vs.analyzer/sbv-let-hit?" [14 :var "bindings"]] [15 :var "and__1"]]] [16 :var "and__0"]]] [17 :call "vs.analyzer/sbv-let-form" [18 :var "form"]] [19 :const nil]] [20 :let "lf" [21 :if [22 :let "and__0'1" [23 :any "no-axiom nil?"] [24 :if [25 :var "and__0'1"] [26 :let "and__1'1" [27 :any "no-axiom form-vector?"] [28 :if [29 :var "and__1'1"] [30 :any "no-axiom ="] [31 :var "and__1'1"]]] [32 :var "and__0'1"]]] [33 :call "vs.analyzer/lu-let-form" [34 :var "form"] [35 :var "nsc"] [36 :var "scope"]] [37 :const nil]] [38 :if [39 :any "no-axiom not"] [40 :let "_" [41 :call "vs.analyzer/pass-fire!" [42 :const :other]] [43 :call "vs.analyzer/vs-let-core" [44 :var "sf"] [45 :var "scope"] [46 :var "nsc"] [47 :var "opts"]]] [48 :if [49 :any "no-axiom not"] [50 :let "_'1" [51 :call "vs.analyzer/pass-fire!" [52 :const :other]] [53 :call "vs.analyzer/vs-let-core" [54 :var "lf"] [55 :var "scope"] [56 :var "nsc"] [57 :var "opts"]]] [58 :if [59 :let "and__0'2" [60 :any "no-axiom form-vector?"] [61 :if [62 :var "and__0'2"] [63 :any "no-axiom ="] [64 :var "and__0'2"]]] [65 :let "letscope" [66 :call "vs.analyzer/scope-child" [67 :var "scope"]] [68 :let "acc" [69 :call "vs.analyzer/reader-accum-new"] [70 :let "_'2" [71 :call "vs.analyzer/vs-let-bind!" [72 :var "bindings"] [73 :var "letscope"] [74 :var "nsc"] [75 :var "opts"] [76 :var "acc"] [77 :const :other]] [78 :call "vs.analyzer/make-let-node" [79 :call "vs.analyzer/make-form-vector" [80 :var "acc"]] [81 :call "vs.analyzer/vs-body" [82 :var "form"] [83 :var "letscope"] [84 :var "nsc"] [85 :var "opts"] [86 :const 2] [87 :const :true]]]]]] [88 :const nil]]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t0] :boolean t2] [:Join [:or :nil t1] :nil t3]] [:fn [[:nil [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-let-node"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

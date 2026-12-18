@@ -3,16 +3,28 @@ name vs.analyzer/zh-sp-seq
 source src/vs/analyzer.vs
 span sha256:0d91dcc5b1b05236d5b3580214ca0309bd13ac9988b42a723554c82ba63607aa 48
 module fn fn.wasm sha256:dd2672a7aeb4b25d62c62f6a8bd1d7c5c2525eca1e7d330f9ad9436e12955eda 456 kind=1
+module meta meta.wasm sha256:f2507216e5ebb91380ace88196e39cb32bebb0be69ace794dce542fc81456907 656 kind=0
 leaf fn 0 "seq"
 leaf fn 1 "clojure.core"
 leaf fn 2 "vs.reader-host/sym"
 leaf fn 3 "vs.analyzer/accumulator-2"
 leaf fn 4 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/zh-sp-seq"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01zh-sp-seq"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/zh-sp-l2
 inline vs.analyzer/zh-sym
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/zh-sp-seq" ["s"] [1 :call "vs.analyzer/zh-sp-l2" [2 :call "vs.analyzer/zh-sym" [3 :const :other]] [4 :var "s"]]]
-cost none :callee 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

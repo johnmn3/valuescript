@@ -1,5 +1,6 @@
-=
+clojure.core/merge
 js/kr.runtime_cas_BANG
+list
 nil?
 quote-not-object?
 vs.core/frame-create
@@ -9,13 +10,18 @@ vs.core/frame-slot-int
 vs.core/frame-slot-offset
 vs.core/lazy-run
 vs.core/lazy-unpin
+vs.core/num-equals
 vs.core/prog--vector?--1
+vs.core/prog-h-def-meta!
 vs.core/prog-h-throwable
 vs.core/rt-atom-peek
 vs.core/rt-epoch-pin
+vs.core/rt-kvmap-own
 vs.core/rt-lazy?
+vs.core/rt-ns-of
 vs.core/rt-seqat
 vs.core/rt-thread-id
+vs.core/rt-var-of-fn
 vs.jit-wasm/ir-type-key
 vs.macros/cond-core
 vs.macros/defn-core

@@ -1,5 +1,11 @@
-=
+clojure.core/merge
+list
 vs.analyzer/f1-arg-purity
 vs.analyzer/f1-fn-literal?
 vs.analyzer/f1-purity
+vs.core/num-equals
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

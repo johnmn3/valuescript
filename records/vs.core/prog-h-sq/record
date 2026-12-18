@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-sq
 source src/vs/core.vs
-span sha256:858071b5b88fe5bafd0e024f4095eb2b0545ca2fb6aa60900a5761b8e050b7a8 393
-module fn fn.wasm sha256:ec09843dcb6411ca24af0f798cb1894f55fe66ab97eb7517af52412af92835ea 1689 kind=1
+span sha256:96bf9f637375c2913bc3e35a5ef2d8f0c27b4b396a425ebc708fb9a9ca001924 449
+module fn fn.wasm sha256:a54fdb93c1165f8e1a060d47b65b70ec96a29e4d9da50b98992a69069bdc53ac 2075 kind=1
+module meta meta.wasm sha256:c969e525b9566922d28effb680cc3caffb29d800155c8062653ced76be7509f1 662 kind=0
 leaf fn 0 "vs.core/prog-h-sq0"
 leaf fn 1 "vs.core/rt-sym?"
 leaf fn 2 "vs.core/rt-map?"
@@ -17,20 +18,33 @@ leaf fn 10 "\x02:line"
 leaf fn 11 "vs.core/prog--dissoc--2"
 leaf fn 12 "\x02:column"
 leaf fn 13 "vs.core/rt-count"
-leaf fn 14 "values-equal"
-leaf fn 15 "clojure.core"
-leaf fn 16 "with-meta"
-leaf fn 17 "vs.core/rt-mksym2"
-leaf fn 18 "vs.core/prog-h-sq"
-leaf fn 19 "vs.core/rt-accnew"
-leaf fn 20 "vs.core/rt-accpush"
-leaf fn 21 "vs.core/rt-acclist"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/num-equals"
+leaf fn 16 "clojure.core"
+leaf fn 17 "with-meta"
+leaf fn 18 "vs.core/rt-mksym2"
+leaf fn 19 "vs.core/prog-h-sq"
+leaf fn 20 "vs.core/rt-accnew"
+leaf fn 21 "vs.core/rt-accpush"
+leaf fn 22 "vs.core/rt-acclist"
+leaf meta 0 "vs.core/prog-h-sq"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-sq"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01env"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--vector?--1
 inline vs.core/prog-h-l3
 inline vs.core/prog-h-sq-c
 type 1 [:all [t0] [] [:fn [[[:any :recursive-type] t0] [:any [:no-summary "vs.core/rt-acclist"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-sq" ["x" "env"] [1 :let "r" [2 :any "no-axiom vs.core/prog-h-sq0"] [3 :let "m" [4 :if [5 :if [6 :any "no-axiom vs.core/rt-sym?"] [7 :const :true] [8 :if [9 :op "rt-map?" ["any"] [10 :var "x"]] [11 :const :true] [12 :if [13 :any "no-axiom vs.core/prog--vector?--1"] [14 :const :true] [15 :any "no-axiom vs.core/rt-klist?"]]]] [16 :any "no-axiom vs.core/prog--meta--1"] [17 :any "no-axiom vs.core/rt-nil"]] [18 :let "m2" [19 :if [20 :any "no-axiom vs.core/rt-nil?"] [21 :var "m"] [22 :any "no-axiom vs.core/prog--dissoc--2"]] [23 :if [24 :if [25 :any "no-axiom vs.core/rt-nil?"] [26 :const :true] [27 :any "no-axiom ="]] [28 :var "r"] [29 :any "no-axiom vs.core/prog-h-l3"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

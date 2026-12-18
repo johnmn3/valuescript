@@ -1,16 +1,35 @@
 vs-record 1
 name vs.reader/vs-dec-fits-long?
 source src/vs/reader.vs
-span sha256:ae56e5466c3607bc14e212fbcf5d044ceaccf3d1eb3d8c77d3f5c98f2ea1d647 511
-module fn fn.wasm sha256:e82c9ad24cd1e7a107b8dd79c47e9d0b662aaef6f2c9aa5a88d9da16b3d84897 1081 kind=1
-leaf fn 0 "count"
-leaf fn 1 "9223372036854775808"
-leaf fn 2 "9223372036854775807"
-leaf fn 3 "subs"
-leaf fn 4 "vs.reader/vs-parse-radix"
-type 1 [:all [t0] [] [:fn [[:string [:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/vs-dec-fits-long?" ["dec" "neg"] [1 :let "n" [2 :any "no-axiom count"] [3 :if [4 :any "no-axiom <"] [5 :const :true] [6 :if [7 :any "no-axiom >"] [8 :const :false] [9 :let "lim" [10 :if [11 :var "neg"] [12 :const :other] [13 :const :other]] [14 :loop [["i" [15 :const 0]]] [16 :if [17 :any "no-axiom <"] [18 :let "a" [19 :any "no-axiom bit-or"] [20 :let "b" [21 :any "no-axiom bit-or"] [22 :if [23 :any "no-axiom <"] [24 :const :true] [25 :if [26 :any "no-axiom >"] [27 :const :false] [28 :recur [29 :any "no-axiom +"]]]]]] [30 :const :true]]]]]]]]
-cost none :any 2
+span sha256:1ca560d1d93d79b2c7a304ac0cde9c967d9c0436472551f85a40d44757252591 485
+module fn fn.wasm sha256:7e7c279f2f5626aa981598c00aab1e86fc3d4a0b83f7fba37c8c53a3ecb00257 1278 kind=1
+module meta meta.wasm sha256:428cceaff954b604512ee4bf8286776fc397edbf4305f2d17f4aa36165907455 684 kind=0
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "9223372036854775808"
+leaf fn 3 "9223372036854775807"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/rt-text-subs3"
+leaf fn 6 "vs.reader/vs-parse-radix"
+leaf fn 7 "vs.core/num-long"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.core/num-gt"
+leaf meta 0 "vs.reader/vs-dec-fits-long?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-dec-fits-long?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01dec"
+leaf meta 10 "\x01neg"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline vs.reader/vs-parse-digits
+type 1 [:all [t0 t1] [[:Counted t0]] [:fn [[t0 [:or :nil t1]] :boolean]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

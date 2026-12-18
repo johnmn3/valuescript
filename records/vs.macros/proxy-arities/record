@@ -2,16 +2,31 @@ vs-record 1
 name vs.macros/proxy-arities
 source src/vs/macros.vs
 span sha256:ddd69538cd1b6dda6bc5dc9d14d42a7c462c4d913d4fca56e5b905822b06a7d6 251
-module fn fn.wasm sha256:3120915e2254f8902eb79657b21381dea7b3b045cc46f2a74bbe4543a0d07ae3 726 kind=1
+module fn fn.wasm sha256:c1ba4027253873ae798efce6d93845c520e6fda213728548a8a983c19065f6f8 2145 kind=1
+module meta meta.wasm sha256:2324f43b389cbbc43acc1d5401aa5376dd5a76253824964099fbb18868313c15 674 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
-leaf fn 1 "vs.macros/-fnth"
-leaf fn 2 "vs.macros/-tail-of"
-leaf fn 3 "vs.macros/proxy-arity"
-leaf fn 4 "vs.kernel-collections/reader_accum_push"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "vs.macros/-tail-of"
+leaf fn 4 "vs.macros/proxy-arity"
+leaf fn 5 "vs.kernel-collections/reader_accum_push"
+leaf fn 6 "vs.core/num-lt"
+leaf meta 0 "vs.macros/proxy-arities"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01proxy-arities"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01acc"
+leaf meta 10 "\x01m"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-push
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.kernel-collections/reader_accum_push"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/proxy-arities" ["acc" "m"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "m"]] [4 :loop [["j" [5 :const 1]] ["acc'1" [6 :var "acc"]]] [7 :if [8 :any "no-axiom <"] [9 :let "c" [10 :call "vs.macros/-fnth" [11 :var "m"] [12 :var "j"]] [13 :recur [14 :any "no-axiom +"] [15 :call "vs.macros/-acc-push" [16 :var "acc'1"] [17 :call "vs.macros/proxy-arity" [18 :call "vs.macros/-fnth" [19 :var "m"] [20 :const 0]] [21 :call "vs.macros/-fnth" [22 :var "c"] [23 :const 0]] [24 :call "vs.macros/-tail-of" [25 :var "c"] [26 :const 1]]]]]] [27 :var "acc'1"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

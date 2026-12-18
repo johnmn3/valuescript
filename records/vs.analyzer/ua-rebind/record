@@ -1,26 +1,43 @@
 vs-record 1
 name vs.analyzer/ua-rebind
 source src/vs/analyzer.vs
-span sha256:01489ab3571e2bf57fbb91d84ec63d9714a3efd22465c4e0f3bb5c12ae84bf1f 627
-module fn fn.wasm sha256:0b15163889d9845a317ccad134e6809217aefa44f174e061adb6d8a2044a772b 1268 kind=1
+span sha256:e5d6e855927234cf85fda3cb84f56ed322cc21eaa68ab9622b345b374748a86c 747
+module fn fn.wasm sha256:d6780cdde95a4bd6e6c34a6450038791d371206d11b63fe2972711349e2d7159 1512 kind=1
+module meta meta.wasm sha256:295649875a8c1563bef45aece1aa61b02a091041963a0d0cf495a01691402562 700 kind=0
 leaf fn 0 "t--vs-ua"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "js-length"
-leaf fn 3 "values-equal"
+leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "js-nth"
 leaf fn 5 "vs.analyzer/reader-accum-push"
-leaf fn 6 "nth"
-leaf fn 7 "clojure.core"
-leaf fn 8 "vs.analyzer/accumulator-3"
-leaf fn 9 "vs.analyzer/make-list"
-leaf fn 10 "identity"
-leaf fn 11 "let"
-leaf fn 12 "vs.analyzer/reader-symbol"
-leaf fn 13 "vs.analyzer/make-vector"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "nth"
+leaf fn 9 "clojure.core"
+leaf fn 10 "vs.analyzer/accumulator-3"
+leaf fn 11 "vs.analyzer/make-list"
+leaf fn 12 "identity"
+leaf fn 13 "let"
+leaf fn 14 "vs.analyzer/reader-symbol"
+leaf fn 15 "vs.analyzer/make-vector"
+leaf meta 0 "vs.analyzer/ua-rebind"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ua-rebind"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01pre"
+leaf meta 10 "\x01mods"
+leaf meta 11 "\x01v"
+leaf meta 12 "\x01rest"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ua-sym
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ua-rebind" ["pre" "mods" "v" "rest"] [1 :let "t" [2 :call "vs.analyzer/ua-sym" [3 :const :other]] [4 :let "bs" [5 :if [6 :any "no-axiom ="] [7 :call "vs.analyzer/reader-accum-push" [8 :call "vs.analyzer/reader-accum-push" [9 :var "pre"] [10 :call "vs.analyzer/ua-sym" [11 :any "no-axiom js-nth"]]] [12 :var "v"]] [13 :loop [["i" [14 :const 0]] ["a" [15 :call "vs.analyzer/reader-accum-push" [16 :call "vs.analyzer/reader-accum-push" [17 :var "pre"] [18 :var "t"]] [19 :var "v"]]]] [20 :if [21 :any "no-axiom <"] [22 :recur [23 :any "no-axiom +"] [24 :call "vs.analyzer/reader-accum-push" [25 :call "vs.analyzer/reader-accum-push" [26 :var "a"] [27 :call "vs.analyzer/ua-sym" [28 :any "no-axiom js-nth"]]] [29 :call "vs.analyzer/make-list" [30 :call "vs.analyzer/accumulator-3" [31 :call "vs.reader-host/sym" [32 :const :other] [33 :const :other]] [34 :var "t"] [35 :var "i"]]]]] [36 :var "a"]]]] [37 :call "vs.analyzer/make-list" [38 :call "vs.analyzer/accumulator-3" [39 :call "vs.analyzer/reader-symbol" [40 :const :other]] [41 :call "vs.analyzer/make-vector" [42 :var "bs"]] [43 :var "rest"]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

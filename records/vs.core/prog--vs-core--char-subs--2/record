@@ -1,17 +1,30 @@
 vs-record 1
 name vs.core/prog--vs-core--char-subs--2
 source src/vs/core.vs
-span sha256:22c2b7e1e8b7a86205e0ddf1354ec1c012d46838c8128c25ab825c8e970f3387 148
+span sha256:de661e8bbdb637d2cc00b2ed9bd9b7a80b8bc4e609da6126f757f8a0eb0fccba 172
 module fn fn.wasm sha256:1e006e2013e804e1fa9015862bce0d258e7a408aaf0c647a4cd5d3f8da222702 583 kind=1
+module meta meta.wasm sha256:b5a3eb623efca1a487a6e9860fbc2334fa1b94dde67bafcd202c421ec766c6b7 696 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "vs.core/rt-nil"
 leaf fn 3 "vs.core/prog-h-throwable"
 leaf fn 4 "throw-error"
 leaf fn 5 "vs.core/rt-text-subs2"
+leaf meta 0 "vs.core/prog--vs-core--char-subs--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--vs-core--char-subs--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01b"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-text-subs2"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--vs-core--char-subs--2" ["s" "b"] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :any "op throw"] [4 :any "no-axiom vs.core/rt-text-subs2"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

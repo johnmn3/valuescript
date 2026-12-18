@@ -1,22 +1,39 @@
 vs-record 1
 name vs.core/flat-map-index-g
 source src/vs/core.vs
-span sha256:f11711cdfe583bf0dfd7e420758048538b2c2b01cfb2682e7d53edcddb7d3a7b 515
-module fn fn.wasm sha256:89a042218c2235c69045ea6dc599299a293b2fd45cac6f3b1c4134cc0f6adf1c 2019 kind=1
+span sha256:42e70ed33ab95a5a9ee6e13095da33fb5a5594e5823e56e03516e95b2d1cb61a 547
+module fn fn.wasm sha256:530fddb881fea9db8659b7f110cb08bec8c1cf69024c201234f7527873ce4270 2700 kind=1
+module meta meta.wasm sha256:17a661ed35f03fcddd684748a5d9ab43c87e906f4d09b0ef674a7843d5c55327 674 kind=0
 leaf fn 0 "vs.core/rt-raw?"
 leaf fn 1 "vs.core/rt-str?"
 leaf fn 2 "vs.core/rt-sym?"
 leaf fn 3 "vs.core/rt-kw?"
 leaf fn 4 "vs.core/rt-seqat"
 leaf fn 5 "vs.core/rt-strlen"
-leaf fn 6 "mmap/i32"
-leaf fn 7 "vs.core/flat-key-cmp"
-leaf fn 8 "values-equal"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "vs.core/num-bnot"
+leaf fn 10 "mmap/i32"
+leaf fn 11 "vs.core/flat-key-cmp"
+leaf fn 12 "vs.core/num-equals"
+leaf meta 0 "vs.core/flat-map-index-g"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01flat-map-index-g"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01g"
+leaf meta 10 "\x01k"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--string?--1
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
 typed 0 any,any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/flat-map-index-g" ["g" "k"] [1 :if [2 :any "no-axiom vs.core/prog--string?--1"] [3 :let "n" [4 :any "no-axiom vs.core/rt-seqat"] [5 :let "ko" [6 :any "no-axiom vs.core/rt-seqat"] [7 :let "kb" [8 :any "no-axiom vs.core/rt-seqat"] [9 :let "kl" [10 :any "no-axiom vs.core/rt-strlen"] [11 :loop [["lo" [12 :const 0]] ["hi" [13 :var "n"]]] [14 :if [15 :any "no-axiom <"] [16 :let "mid" [17 :any "no-axiom unsigned-bit-shift-right"] [18 :let "a" [19 :call "mmap/i32" [20 :any "no-axiom +"]] [21 :let "c" [22 :any "no-axiom vs.core/flat-key-cmp"] [23 :if [24 :any "no-axiom ="] [25 :var "mid"] [26 :if [27 :any "no-axiom <"] [28 :recur [29 :any "no-axiom +"] [30 :var "hi"]] [31 :recur [32 :var "lo"] [33 :var "mid"]]]]]]] [34 :const -1]]]]]]] [35 :const -1]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/vs-analyze-defmacro
 source src/vs/analyzer.vs
-span sha256:c21fdb895c29eb81d7b8102ab1ae415b2abbbc2f06437976779beb67f73912b3 1688
-module fn fn.wasm sha256:8c5e380a52614b53a17fa6fa153462a80431ad5bb4d762cea85d641763bd0e90 1646 kind=1
+span sha256:f5a9ec10b33b255b8621f2ce73b60ff307b5c2950a5e4439827e5638e111fe7e 1748
+module fn fn.wasm sha256:cc3b0e6caf8a4f4bcb9e4115bdfe6a88f17e5c25f2b4da05f3d558dbe1c269f7 1570 kind=1
+module meta meta.wasm sha256:678513bbc677cc1c22391b38549176ef241fe443a1e44aad0bca6321bada34f5 723 kind=0
 leaf fn 0 "vs.analyzer/ses-saw-defmacro"
 leaf fn 1 "lookup-value"
 leaf fn 2 "reset!"
@@ -10,29 +11,42 @@ leaf fn 3 "vs.analyzer/def-meta-kind"
 leaf fn 4 "deref"
 leaf fn 5 "vs.analyzer/def-meta-form"
 leaf fn 6 "vs.analyzer-scope/nsc-name"
-leaf fn 7 "vs.analyzer-scope/nsc-lang?"
-leaf fn 8 "defn"
-leaf fn 9 "merge"
-leaf fn 10 "clojure.core"
-leaf fn 11 "vs.reader-host/sym"
-leaf fn 12 "vs.analyzer/defn-meta-form"
-leaf fn 13 "macro"
-leaf fn 14 "vs.analyzer/accumulator-2"
-leaf fn 15 "vs.analyzer/reader-map"
-leaf fn 16 "vs.analyzer/accumulator-3"
-leaf fn 17 "vs.analyzer/make-list"
-leaf fn 18 "do"
-leaf fn 19 "vs.analyzer/reader-symbol"
-leaf fn 20 "vs.analyzer/mx-defmacro!"
-leaf fn 21 "js-nth"
-leaf fn 22 "var"
-leaf fn 23 "vs.analyzer/accumulator-4"
-leaf fn 24 "vs.analyzer/vs-analyze"
+leaf fn 7 "defn"
+leaf fn 8 "merge"
+leaf fn 9 "clojure.core"
+leaf fn 10 "vs.reader-host/sym"
+leaf fn 11 "vs.analyzer/defn-meta-form"
+leaf fn 12 "macro"
+leaf fn 13 "vs.analyzer/accumulator-2"
+leaf fn 14 "vs.analyzer/reader-map"
+leaf fn 15 "vs.analyzer/accumulator-3"
+leaf fn 16 "vs.analyzer/make-list"
+leaf fn 17 "do"
+leaf fn 18 "vs.analyzer/reader-symbol"
+leaf fn 19 "vs.analyzer/mx-defmacro!"
+leaf fn 20 "js-nth"
+leaf fn 21 "var"
+leaf fn 22 "vs.analyzer/accumulator-4"
+leaf fn 23 "vs.analyzer/vs-analyze"
+leaf meta 0 "vs.analyzer/vs-analyze-defmacro"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-analyze-defmacro"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01opts"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/kw-map-form
 inline vs.analyzer/user-def-meta?
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil :string] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-analyze-defmacro" ["form" "scope" "ns" "opts"] [1 :let "_m" [2 :any "dom reset!"] [3 :let "pk" [4 :any "dom deref"] [5 :let "pf" [6 :any "dom deref"] [7 :let "k" [8 :if [9 :call "vs.analyzer/user-def-meta?" [10 :var "ns"]] [11 :const :other] [12 :const nil]] [13 :let "_" [14 :any "dom reset!"] [15 :let "_'1" [16 :any "dom reset!"] [17 :let "r" [18 :call "vs.analyzer/vs-analyze" [19 :call "vs.analyzer/make-list" [20 :call "vs.analyzer/accumulator-4" [21 :call "vs.analyzer/reader-symbol" [22 :const :other]] [23 :call "vs.analyzer/mx-defmacro!" [24 :var "form"] [25 :var "ns"]] [26 :any "no-axiom form-nth"] [27 :call "vs.analyzer/make-list" [28 :call "vs.analyzer/accumulator-2" [29 :call "vs.analyzer/reader-symbol" [30 :const :other]] [31 :any "no-axiom form-nth"]]]]] [32 :var "scope"] [33 :var "ns"] [34 :var "opts"]] [35 :let "_'2" [36 :any "dom reset!"] [37 :let "_'3" [38 :any "dom reset!"] [39 :var "r"]]]]]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

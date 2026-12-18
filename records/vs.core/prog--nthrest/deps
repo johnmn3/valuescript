@@ -1,9 +1,15 @@
--
->
+clojure.core/merge
+list
+vs.core/num-gt
+vs.core/num-sub
 vs.core/prog--rest
 vs.core/prog--seq
 vs.core/prog--take--2
+vs.core/prog-h-def-meta!
 vs.core/prog-h-throwable
 vs.core/rt-idx
+vs.core/rt-kvmap-own
 vs.core/rt-nil?
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

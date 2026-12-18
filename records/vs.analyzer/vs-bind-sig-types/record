@@ -1,25 +1,39 @@
 vs-record 1
 name vs.analyzer/vs-bind-sig-types
 source src/vs/analyzer.vs
-span sha256:756a9e60e5481233c80f008ab2598e7398d9c02b1b9d173061a042b6bc69946b 534
-module fn fn.wasm sha256:aeddde81da8a915b2a137860b337c43ca1971bdbf4166316ea7048a37931d3f1 2644 kind=1
+span sha256:27e9c77d1048f7b5d0ec3a064a52e47614cbd8f0526e4ebab60697c2ccbcb54c 582
+module fn fn.wasm sha256:c87d1ad500a29e17ff424ccaef6909e39fac02610dffe17dc74dadfec6f9a103 4404 kind=1
+module meta meta.wasm sha256:cff44f1f9ac559c78cbb066052398b6416653ab9dfcb69798113b6aced39443e 674 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/js-number?"
 leaf fn 2 "js-array?"
-leaf fn 3 "js-nth"
-leaf fn 4 "->"
-leaf fn 5 "values-equal"
-leaf fn 6 "identity"
-leaf fn 7 "vs.analyzer/reader-accum-new"
-leaf fn 8 "vs.analyzer/vs-bind-type-name"
-leaf fn 9 "vs.analyzer/reader-accum-push"
-leaf fn 10 "none"
-leaf fn 11 "void"
-leaf fn 12 "vs.analyzer/accumulator-2"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "js-nth"
+leaf fn 6 "->"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "identity"
+leaf fn 9 "vs.analyzer/reader-accum-new"
+leaf fn 10 "vs.analyzer/vs-bind-type-name"
+leaf fn 11 "vs.analyzer/reader-accum-push"
+leaf fn 12 "none"
+leaf fn 13 "void"
+leaf fn 14 "vs.analyzer/accumulator-2"
+leaf meta 0 "vs.analyzer/vs-bind-sig-types"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-bind-sig-types"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sig"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-bind-sig-arity
 type 1 [:all [t0 t1] [[:Join t0 :long t1]] [:fn [[t0] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-bind-sig-types" ["sig"] [1 :let "n" [2 :if [3 :any "no-axiom form-vector?"] [4 :any "no-axiom form-count"] [5 :const 0]] [6 :let "k" [7 :call "vs.analyzer/vs-bind-sig-arity" [8 :var "sig"]] [9 :loop [["i" [10 :const 0]] ["ps" [11 :call "vs.analyzer/reader-accum-new"]] ["rs" [12 :call "vs.analyzer/reader-accum-new"]]] [13 :if [14 :any "no-axiom <"] [15 :let "t" [16 :call "vs.analyzer/vs-bind-type-name" [17 :any "no-axiom form-nth"]] [18 :if [19 :any "no-axiom ="] [20 :recur [21 :any "no-axiom +"] [22 :var "ps"] [23 :var "rs"]] [24 :if [25 :any "no-axiom <"] [26 :recur [27 :any "no-axiom +"] [28 :call "vs.analyzer/reader-accum-push" [29 :var "ps"] [30 :var "t"]] [31 :var "rs"]] [32 :if [33 :let "or__0" [34 :any "no-axiom ="] [35 :if [36 :var "or__0"] [37 :var "or__0"] [38 :any "no-axiom ="]]] [39 :recur [40 :any "no-axiom +"] [41 :var "ps"] [42 :var "rs"]] [43 :recur [44 :any "no-axiom +"] [45 :var "ps"] [46 :call "vs.analyzer/reader-accum-push" [47 :var "rs"] [48 :var "t"]]]]]]] [49 :call "vs.analyzer/accumulator-2" [50 :var "ps"] [51 :var "rs"]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

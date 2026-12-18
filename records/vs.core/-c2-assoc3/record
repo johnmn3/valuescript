@@ -3,10 +3,24 @@ name vs.core/-c2-assoc3
 source src/vs/core.vs
 span sha256:e7f6e8edaaa2420169f6935d331d72470d0463c4230f5d3a7d0993b3c75b5eea 56
 module fn fn.wasm sha256:a206296a78b10bfe357a7547397717d3d41e496cae835c61cfda0121ba34a2b5 357 kind=1
+module meta meta.wasm sha256:01acbfbed41ca2a72042ae04c15520376e167086ed1ff789be9fb385be47e90a 677 kind=0
 leaf fn 0 "vs.core/prog--assoc--3"
+leaf meta 0 "vs.core/-c2-assoc3"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-c2-assoc3"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "\x01k"
+leaf meta 11 "\x01v"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :recursive-type] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seqat"]]] [:any [:no-summary "vs.core/rt-passoc"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/-c2-assoc3" ["coll" "k" "v"] [1 :any "no-axiom vs.core/prog--assoc--3"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

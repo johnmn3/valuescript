@@ -2,27 +2,44 @@ vs-record 1
 name vs.reader/vs-read-until
 source src/vs/reader.vs
 span sha256:c416abc0efd589cc3bce06856a681fe796d4b2e12780eb78dac5cf6c58025155 903
-module fn fn.wasm sha256:0594bb93053295f545be20b3bd4ed0fac13d7d54490e17c84e041977bb74cf8d 1772 kind=1
+module fn fn.wasm sha256:7ce43af5b7824bdb24b8aee6eb29a78d58e27ecf32f75907c051634bcaa54484 2559 kind=1
+module meta meta.wasm sha256:02bc644e5680dfa69d504b14ceb13b65220ff21e17f0175ac058d5297e7e39a8 682 kind=0
 leaf fn 0 "charCodeAt"
-leaf fn 1 "vs.reader/reader-accum-new"
-leaf fn 2 "vs.reader/vs-skip-whitespace"
-leaf fn 3 "vs.reader/cursor-at-end?"
-leaf fn 4 "vs.reader/eof-error!"
-leaf fn 5 "vs.reader/cursor-peek-byte"
-leaf fn 6 "values-equal"
-leaf fn 7 "vs.reader/cursor-advance-byte"
-leaf fn 8 "vs.reader/vs-read-form"
-leaf fn 9 "vs.reader/eof-sentinel?"
-leaf fn 10 "vs.reader/skip-sentinel?"
-leaf fn 11 "vs.reader/splice-marker?"
-leaf fn 12 "vs.reader/splice-unwrap"
-leaf fn 13 "form-count"
-leaf fn 14 "js-nth"
-leaf fn 15 "vs.reader/reader-accum-push"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.reader/reader-accum-new"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.reader/vs-skip-whitespace"
+leaf fn 5 "vs.reader/cursor-at-end?"
+leaf fn 6 "vs.reader/eof-error!"
+leaf fn 7 "vs.reader/cursor-peek-byte"
+leaf fn 8 "vs.core/num-sub"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "vs.reader/cursor-advance-byte"
+leaf fn 11 "vs.reader/vs-read-form"
+leaf fn 12 "vs.reader/eof-sentinel?"
+leaf fn 13 "vs.reader/skip-sentinel?"
+leaf fn 14 "vs.reader/splice-marker?"
+leaf fn 15 "vs.reader/splice-unwrap"
+leaf fn 16 "form-count"
+leaf fn 17 "vs.core/num-lt"
+leaf fn 18 "vs.reader/reader-accum-push"
+leaf fn 19 "js-nth"
+leaf meta 0 "vs.reader/vs-read-until"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-read-until"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01reader"
+leaf meta 10 "\x01closer"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0 :string] [:any [:no-summary "vs.reader/eof-error!"]]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/vs-read-until" ["reader" "closer"] [1 :let "cb" [2 :any "op interop"] [3 :loop [["items" [4 :call "vs.reader/reader-accum-new"]]] [5 :let "_" [6 :call "vs.reader/vs-skip-whitespace" [7 :var "reader"]] [8 :if [9 :call "vs.reader/cursor-at-end?" [10 :var "reader"]] [11 :call "vs.reader/eof-error!" [12 :var "reader"] [13 :var "closer"]] [14 :if [15 :any "no-axiom ="] [16 :let "_'1" [17 :call "vs.reader/cursor-advance-byte" [18 :var "reader"]] [19 :var "items"]] [20 :let "form" [21 :call "vs.reader/vs-read-form" [22 :var "reader"]] [23 :if [24 :call "vs.reader/eof-sentinel?" [25 :var "form"]] [26 :recur [27 :var "items"]] [28 :if [29 :call "vs.reader/skip-sentinel?" [30 :var "form"]] [31 :recur [32 :var "items"]] [33 :if [34 :call "vs.reader/splice-marker?" [35 :var "form"]] [36 :recur [37 :let "inner" [38 :call "vs.reader/splice-unwrap" [39 :var "form"]] [40 :loop [["i" [41 :const 0]] ["acc" [42 :var "items"]]] [43 :if [44 :any "no-axiom <"] [45 :recur [46 :any "no-axiom +"] [47 :call "vs.reader/reader-accum-push" [48 :var "acc"] [49 :any "no-axiom form-nth"]]] [50 :var "acc"]]]]] [51 :recur [52 :call "vs.reader/reader-accum-push" [53 :var "items"] [54 :var "form"]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -3,14 +3,24 @@ name vs.cost.infer/preds
 source src/vs/cost/infer.vs
 span sha256:80f4e1c28c4d2c472a20615819aac40219d1930a4c73df669eaced94544b08a0 84
 module value value.wasm sha256:526bb321ca85c339c60ee2078b507268478f45c033a1465fc7929b8455308add 428 kind=2
+module meta meta.wasm sha256:1f9440e293decc0c6d35dd315933e27a99688bfea611ff52d460a56c695a7c66 611 kind=0
 leaf value 0 "clojure.core/vector?"
 leaf value 1 "vs.core/rt-map?"
 leaf value 2 "vector?"
 leaf value 3 "rt-map?"
 leaf value 4 "zipmap"
+leaf meta 0 "vs.cost.infer/preds"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01preds"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 [:map :string :string]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/preds" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

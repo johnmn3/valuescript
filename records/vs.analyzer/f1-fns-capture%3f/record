@@ -2,24 +2,41 @@ vs-record 1
 name vs.analyzer/f1-fns-capture?
 source src/vs/analyzer.vs
 span sha256:b4fbe1bbad3d65efa2af898a70e3c509342a0261e81df3e2268f515ec63d7568 668
-module fn fn.wasm sha256:5ce8072a014120263cc31285d23032ce01e00deeb7d66fdfebfeb91c28978107 1185 kind=1
-module clo-d4e0d61b385b7090 clo-d4e0d61b385b7090.wasm sha256:2c63e37a42465f2ea7d2d36644a70e784dc545fe2a8172c29907347c9c1f5512 1137 kind=1 cid=clo-d4e0d61b385b7090 capc=0 argc=1
+module fn fn.wasm sha256:57e559f107128a9027f8a0792bf7ebcb5f3297beb6a37799a882276c28f43611 1439 kind=1
+module clo-2c02dca58f89f79a clo-2c02dca58f89f79a.wasm sha256:60e1bdb6f2223afc5d862fe48151c70fe917c73d05a80292495f09101ceb5c47 1266 kind=1 cid=clo-2c02dca58f89f79a capc=0 argc=1
 module clo-d13b1ac9db74177a clo-d13b1ac9db74177a.wasm sha256:4e481a125844cbcdb92ff5fe4881e492cbacc6d5661d7a34ae6633189e9b0f92 499 kind=1 cid=clo-d13b1ac9db74177a capc=2 argc=1
-leaf fn 0 "clo-d4e0d61b385b7090"
+module meta meta.wasm sha256:390b8987f4881ac20b7f3e9f69218be6d485ea2055d2703b5d3c1ba99efe0655 699 kind=0
+leaf fn 0 "clo-2c02dca58f89f79a"
 leaf fn 1 "identity"
 leaf fn 2 "clo-d13b1ac9db74177a"
 leaf fn 3 "form-count"
 leaf fn 4 "vs.analyzer/f1-mentions-local?"
-leaf fn 5 "js-nth"
-leaf clo-d4e0d61b385b7090 0 "form-count"
-leaf clo-d4e0d61b385b7090 1 "js-nth"
-leaf clo-d4e0d61b385b7090 2 "fn"
-leaf clo-d4e0d61b385b7090 3 "values-equal"
-leaf clo-d4e0d61b385b7090 4 "fn*"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "js-nth"
+leaf clo-2c02dca58f89f79a 0 "form-count"
+leaf clo-2c02dca58f89f79a 1 "vs.core/num-gt"
+leaf clo-2c02dca58f89f79a 2 "js-nth"
+leaf clo-2c02dca58f89f79a 3 "fn"
+leaf clo-2c02dca58f89f79a 4 "vs.core/num-equals"
+leaf clo-2c02dca58f89f79a 5 "fn*"
 leaf clo-d13b1ac9db74177a 0 "vs.analyzer/f1-mentions-local?"
+leaf meta 0 "vs.analyzer/f1-fns-capture?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f1-fns-capture?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01fns"
+leaf meta 11 "\x01locals"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f1-fns-capture?" ["f" "fns" "locals"] [1 :let "lit?" [2 :fn []] [3 :let "cap?" [4 :fn []] [5 :let "n" [6 :any "no-axiom form-count"] [7 :if [8 :let "g" [9 :var "f"] [10 :if [11 :any "lcall"] [12 :call "vs.analyzer/f1-mentions-local?" [13 :var "g"] [14 :var "locals"]] [15 :const :false]]] [16 :const :true] [17 :loop [["i" [18 :const 0]]] [19 :if [20 :any "no-axiom <"] [21 :if [22 :let "g'1" [23 :any "no-axiom form-nth"] [24 :if [25 :any "lcall"] [26 :call "vs.analyzer/f1-mentions-local?" [27 :var "g'1"] [28 :var "locals"]] [29 :const :false]]] [30 :const :true] [31 :recur [32 :any "no-axiom +"]]] [33 :const :false]]]]]]]]
-cost none :any 6
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

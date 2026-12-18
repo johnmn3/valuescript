@@ -1,19 +1,33 @@
 vs-record 1
 name vs.core/prog-h-promise-val
 source src/vs/core.vs
-span sha256:b914937aecd72a6102951c12ea58af782d670c217b224e79a085828b901856cc 142
-module fn fn.wasm sha256:870f626c94a7ce42215754558cfcc445de7ba44b44096f883da7c72503fc1b3e 953 kind=1
+span sha256:38e3a4fa706321febb7c34cadb90d4f5f24ef403949627e5c46424619689e556 158
+module fn fn.wasm sha256:5f2658a9ef155833c35c7a744b571942e9122f0ee5c065b8c5b00af4ce41ad8a 1271 kind=1
+module meta meta.wasm sha256:b6966f39214080ee813be018f98f346c9c497e1c2426917ee25dfaf98956dbfb 679 kind=0
 leaf fn 0 "vs.core/rt-vfn?"
 leaf fn 1 "vs.core/rt-clo?"
 leaf fn 2 "vs.core/prog-h-promise-cap"
 leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "js/kr.runtime_deref"
 leaf fn 5 "vs.core/rt-seqat"
-leaf fn 6 "values-equal"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-equals"
+leaf meta 0 "vs.core/prog-h-promise-val"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-promise-val"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "\x01tv"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-promise-cell
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-seqat"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-promise-val" ["p" "tv"] [1 :let "s" [2 :any "op call"] [3 :if [4 :any "no-axiom ="] [5 :var "tv"] [6 :any "no-axiom vs.core/rt-seqat"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

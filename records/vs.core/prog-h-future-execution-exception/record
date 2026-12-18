@@ -1,16 +1,28 @@
 vs-record 1
 name vs.core/prog-h-future-execution-exception
 source src/vs/core.vs
-span sha256:5b0e20c9fca16fa2b636dbda390f9f398ba1e7f5a5c2e3b247ccb07cb9955141 152
+span sha256:702080580cd02a531e4a873e1ba5a21bdbd856136a35e8c2f164c6d0a1f07fac 160
 module fn fn.wasm sha256:bb7493839eadc74105c363f76134afb87e2736f8355968a3e9fec58c6a87f008 483 kind=1
+module meta meta.wasm sha256:0a26a3babf4cd3ae0711c1cd079fae81aeda8b34b05407653fe5a2455eae8daa 696 kind=0
 leaf fn 0 "java.util.concurrent.ExecutionException"
 leaf fn 1 "vs.core/prog-h-exc-tostring"
 leaf fn 2 "vs.core/prog-h-throwable"
 leaf fn 3 "\x02:cause"
 leaf fn 4 "vs.core/rt-passoc"
+leaf meta 0 "vs.core/prog-h-future-execution-exception"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-future-execution-exception"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-passoc"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-future-execution-exception" ["t"] [1 :any "no-axiom vs.core/rt-passoc"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

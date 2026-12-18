@@ -1,20 +1,33 @@
 vs-record 1
 name vs.core/prog-h-vw
 source src/vs/core.vs
-span sha256:87f642dd51f43fa1ad4f8a7e5b5db56c143fd457ff562524a49f3ea791ebf355 111
-module fn fn.wasm sha256:4b8fc6ba61a265a6b29f77a1a58edd5805219897edd3f7e47b899441d234a3ca 622 kind=1
+span sha256:342103f4e2dc68219c858333bd0c1490d5a781446bc942230062d7036ea4fbd6 135
+module fn fn.wasm sha256:6e7333ef81440a3af46664639dddff5aa475c0d1790ba2082e6c4143ff0abe83 940 kind=1
+module meta meta.wasm sha256:52f8d1bcd0d3c77a431f3c86ad800cf01e4b429f566375d931d85c55bfadeb20 648 kind=0
 leaf fn 0 "vs.core/rt-var-flags"
 leaf fn 1 "vs.core/prog--bit-and--2"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.core/rt-nil"
-leaf fn 4 " vw "
-leaf fn 5 "vs.core/rt-var-name"
-leaf fn 6 "vs.core/rt-scat"
-leaf fn 7 "vs.core/rt-var-find"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.core/rt-nil"
+leaf fn 5 " vw "
+leaf fn 6 "vs.core/rt-var-name"
+leaf fn 7 "vs.core/rt-scat"
+leaf fn 8 "vs.core/rt-var-find"
+leaf meta 0 "vs.core/prog-h-vw"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-vw"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-vw-key
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-nil"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-vw" ["v"] [1 :if [2 :any "no-axiom ="] [3 :any "no-axiom vs.core/rt-nil"] [4 :any "no-axiom vs.core/rt-var-find"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,14 +1,28 @@
 vs-record 1
 name vs.analyzer/gd-bind
 source src/vs/analyzer.vs
-span sha256:2a5b4576866844b525b54916ae192de223bd3e4e3dd68ad2817568cbe9bae3d5 111
+span sha256:1a4470d6473239d0c8a31941b1538ed19c419218d9108da0b9e42a12f9e499cc 147
 module fn fn.wasm sha256:28b56115b9ba08c447e3e65e0f5e2ade4b4e539266fd0d087f70f156f82cefcc 687 kind=1
+module meta meta.wasm sha256:167570498c47115a90a5f29d3cd37ef0636c78c567244c084199d0bc76aba66c 679 kind=0
 leaf fn 0 "vs.analyzer/reader-symbol"
 leaf fn 1 "vs.analyzer/reader-accum-push"
+leaf meta 0 "vs.analyzer/gd-bind"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01gd-bind"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01acc"
+leaf meta 10 "\x01x"
+leaf meta 11 "\x01nm"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/gd-lit?
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/gd-bind" ["acc" "x" "nm"] [1 :if [2 :call "vs.analyzer/gd-lit?" [3 :var "x"]] [4 :var "acc"] [5 :call "vs.analyzer/reader-accum-push" [6 :call "vs.analyzer/reader-accum-push" [7 :var "acc"] [8 :call "vs.analyzer/reader-symbol" [9 :var "nm"]]] [10 :var "x"]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

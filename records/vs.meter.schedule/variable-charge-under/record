@@ -3,6 +3,7 @@ name vs.meter.schedule/variable-charge-under
 source src/vs/meter/schedule.vs
 span sha256:6ceef6b3f67470710b63b2976bfb801146b984fa56332130b69e5e5480f2a0b6 561
 module fn fn.wasm sha256:43d1f270af847e1295cc79365e0fe58774fced958604c48567e87b3053d8762b 713 kind=1
+module meta meta.wasm sha256:db2d21808558de3fbfc1532f5dc07a90e9e2e71583f603293d436da21f28e44e 1160 kind=0
 leaf fn 0 "\x02:s1"
 leaf fn 1 "get"
 leaf fn 2 "\x02:s0"
@@ -11,12 +12,28 @@ leaf fn 4 "vs.core/num-mul"
 leaf fn 5 "vs.core/num-add"
 leaf fn 6 "vs.core/rt-lng-bits"
 leaf fn 7 "vs.core/num-double"
+leaf meta 0 "vs.meter.schedule/variable-charge-under"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.meter.schedule"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01variable-charge-under"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "what a variable operator charges under \xcf\x83 sigma for a count of n units: its S0 cost + its S1 rate x n; an operator\x0a   with no S1 row charges its S0 cost. A language namespace's `*` and `+` are the core's raw arithmetic, exact only\x0a   below 2^53, and a count n (memory.fill's bytes reach 2^32) times a \xcf\x83's rate can pass that: so the charge names\x0a   the numeric tower, vs.core/num-*, by name"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sigma"
+leaf meta 12 "\x01k"
+leaf meta 13 "\x01n"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.meter.schedule/cost-under
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :add t4 t5 t3] [:Arith :mul t6 t2 t7] [:Get t0 [:key :s0] t9] [:Get t0 [:key :s1] t10] [:Get t10 t1 [:or :nil t8]] [:Get t8 [:key :per-unit] t6] [:Get t9 t1 t4] [:Join t7 :long t5]] [:fn [[t0 t1 t2] t3]]]
 typed 0 any,any,long>long fn$t0
 typed 1 any,any,double>double fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.meter.schedule/variable-charge-under" ["sigma" "k" "n"] [1 :let "row" [2 :any "dom get"] [3 :op "+" ["raw" "raw"] [4 :call "vs.meter.schedule/cost-under" [5 :var "sigma"] [6 :var "k"]] [7 :if [8 :var "row"] [9 :op "*" ["raw" "raw"] [10 :any "dom get"] [11 :var "n"]] [12 :const 0]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

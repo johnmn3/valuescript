@@ -1,14 +1,26 @@
 vs-record 1
 name vs.core/prog-h-vw-key
 source src/vs/core.vs
-span sha256:8e5b5124170f360184e69c2fc55394b596981cefc2261bc002a5fff699c7d018 57
+span sha256:5de8f577f61033c5621f944876e899524a2f4df5e3c02f0bc3ef78d8330b6f23 73
 module fn fn.wasm sha256:5df1a89cd381345dadf3fbbc537620086f9002a8a7dd97f9e338bf36475d9731 387 kind=1
+module meta meta.wasm sha256:7626d55593d123075b6ab486d8abcf9b8ef2bc6143c2ee5c2d9f201e12348bd2 656 kind=0
 leaf fn 0 " vw "
 leaf fn 1 "vs.core/rt-var-name"
 leaf fn 2 "vs.core/rt-scat"
+leaf meta 0 "vs.core/prog-h-vw-key"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-vw-key"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-scat"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-vw-key" ["v"] [1 :any "no-axiom vs.core/rt-scat"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

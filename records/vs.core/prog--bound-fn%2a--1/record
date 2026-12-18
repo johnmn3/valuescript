@@ -1,20 +1,33 @@
 vs-record 1
 name vs.core/prog--bound-fn*--1
 source src/vs/core.vs
-span sha256:021758c32429f4952f58263a2b7f41eb14e7473578e56f41e7550a81617f9177 65
-module fn fn.wasm sha256:aededc6c00a922e001766184c1498f4e6a7962acb64e3c438ae2c8850a943fec 1148 kind=1
+span sha256:7d3a7f3823ec2aeae84413061ac3c449b3ea41bec398b20c4547536a4a8ae266 73
+module fn fn.wasm sha256:7fb3899778728bd0fd65dda1af8e6950d1b476bf39774a9845aeec7152d89352 1125 kind=1
+module meta meta.wasm sha256:d785a609435469b2f10e739af9085eed8a3a70d2cb3796c12ad749ebfb4a9426 666 kind=0
 leaf fn 0 "vs.core/rt-map0"
 leaf fn 1 "vs.core/rt-bind-stack"
-leaf fn 2 "vs.core/rt-state-acc-has?"
-leaf fn 3 "vs.core/rt-seqat"
-leaf fn 4 "vs.core/rt-var-named"
-leaf fn 5 "vs.core/rt-var-find"
-leaf fn 6 "vs.core/rt-passoc"
-leaf fn 7 "vs.core/rt-bfn-new"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-state-acc-has?"
+leaf fn 4 "vs.core/rt-seqat"
+leaf fn 5 "vs.core/rt-var-named"
+leaf fn 6 "vs.core/rt-var-find"
+leaf fn 7 "vs.core/rt-passoc"
+leaf fn 8 "vs.core/rt-bfn-new"
+leaf meta 0 "vs.core/prog--bound-fn*--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--bound-fn*--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-state-bsnap
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-bfn-new"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--bound-fn*--1" ["f"] [1 :any "no-axiom vs.core/rt-bfn-new"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

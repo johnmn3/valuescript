@@ -1,33 +1,30 @@
 == fn
 vs-pos 1 relative
-b0+11 2 2 7 2 32
-b0+15 2 2 12 2 31 vs.core/prog-h-gen-kind
-b0+471 2 2 7 2 32
-b0+557 2 2 3 7 17
-b0+559 2 3 22 3 45
-b0+631 2 3 5 4 54 vs.core/prog--vector--4
-b0+633 2 3 56 3 76
-b0+705 2 3 46 3 77
-b0+711 2 3 5 4 54 vs.core/prog--vector--4
-b0+713 2 3 88 3 108
-b0+785 2 3 78 3 109
-b0+791 2 3 5 4 54 vs.core/prog--vector--4
-b0+793 2 4 32 4 52
-b0+865 2 4 22 4 53
-b0+871 2 3 5 4 54 vs.core/prog--vector--4
-b0+901 2 2 3 7 17
-b0+902 2 5 9 5 24 vs.core/line-range?
-b0+1547 2 5 5 7 16
-b0+1549 2 6 24 6 43
-b0+1559 2 6 7 6 104 vs.core/prog--vector--4
-b0+1561 2 6 44 6 63
-b0+1571 2 6 7 6 104 vs.core/prog--vector--4
-b0+1573 2 6 64 6 83
-b0+1583 2 6 7 6 104 vs.core/prog--vector--4
-b0+1585 2 6 84 6 103
-b0+1595 2 6 7 6 104 vs.core/prog--vector--4
-b0+1625 2 5 5 7 16
-b0+1626 2 7 7 7 15
-b0+1630 2 5 5 7 16
-b0+1631 2 2 3 7 17
-b0+1632 0 0 0 0 0
+b0+31 2 2 7 2 32
+b0+35 2 2 12 2 31 vs.core/prog-h-gen-kind
+b0+578 2 2 7 2 32
+b0+664 2 2 3 7 25
+b0+666 2 3 22 3 45
+b0+738 2 3 5 4 62 vs.core/prog--vector--4
+b0+740 2 3 64 3 84
+b0+812 2 3 5 4 62 vs.core/prog--vector--4
+b0+989 2 3 104 3 124
+b0+1061 2 3 5 4 62 vs.core/prog--vector--4
+b0+1238 2 4 40 4 60
+b0+1310 2 3 5 4 62 vs.core/prog--vector--4
+b0+1608 2 2 3 7 25
+b0+1609 2 5 9 5 24 vs.core/line-range?
+b0+2339 2 5 5 7 24
+b0+2341 2 6 24 6 51
+b0+2351 2 6 7 6 136 vs.core/prog--vector--4
+b0+2353 2 6 52 6 79
+b0+2363 2 6 7 6 136 vs.core/prog--vector--4
+b0+2365 2 6 80 6 107
+b0+2375 2 6 7 6 136 vs.core/prog--vector--4
+b0+2377 2 6 108 6 135
+b0+2387 2 6 7 6 136 vs.core/prog--vector--4
+b0+2417 2 5 5 7 24
+b0+2418 2 7 7 7 23
+b0+2422 2 5 5 7 24
+b0+2423 2 2 3 7 25
+b0+2424 0 0 0 0 0

@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-ns-get
 source src/vs/core.vs
-span sha256:34161d96f96b5c7e9a229b18ec9d5662bd737e047960d0ffc55ce1f300c85254 109
+span sha256:7f0711a8870c8b7384741732e14fe8dd2422435a6cf7867318536d4b213ef0ab 133
 module fn fn.wasm sha256:3254292498eded57c092b710789c155be971188dd3abd9448ddcbb9b49d10f2a 693 kind=1
+module meta meta.wasm sha256:4b420ddaac221b636c361adc9508f26a0e6bc04b3f9ab73248cb0418ee58d08f 669 kind=0
 leaf fn 0 "vs.core/prog-h-ns-db"
 leaf fn 1 "nss"
 leaf fn 2 "vs.core/rt-map0"
@@ -10,10 +11,22 @@ leaf fn 3 "vs.core/-c2-get3"
 leaf fn 4 "vs.core/rt-nil"
 leaf fn 5 "vs.core/rt-nil?"
 leaf fn 6 "vs.core/rt-map?"
+leaf meta 0 "vs.core/prog-h-ns-get"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-ns-get"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "\x01k"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ns-state
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-struct-shape"]] [:any [:no-summary "vs.core/rt-struct-shape"]]] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-ns-get" ["nm" "k"] [1 :let "m" [2 :any "no-axiom vs.core/-c2-get3"] [3 :if [4 :op "rt-map?" ["any"] [5 :var "m"]] [6 :var "m"] [7 :any "no-axiom vs.core/rt-map0"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

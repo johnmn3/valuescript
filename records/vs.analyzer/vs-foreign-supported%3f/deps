@@ -1,11 +1,10 @@
-+
-<
-=
+clojure.core/merge
 form-count
 form-list?
 form-map?
 form-nth
 form-vector?
+list
 nil?
 not
 reader-symbol-name
@@ -14,6 +13,13 @@ reader-symbol?
 string-starts-with?
 vs.analyzer/form-set?
 vs.analyzer/vs-mem-op
+vs.core/num-add
+vs.core/num-equals
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/or-core

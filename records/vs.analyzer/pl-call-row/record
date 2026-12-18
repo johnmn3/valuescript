@@ -1,0 +1,59 @@
+vs-record 1
+name vs.analyzer/pl-call-row
+source src/vs/analyzer.vs
+span sha256:258601ebf4f96d3295abb12a253664333e37346bc8e3592ae011b36e0824aef2 131
+module fn fn.wasm sha256:7059ec470a5b2942e405b1662abe4bf0bf98e6ecb53d495a2cf00534a461ef87 4556 kind=1
+module meta meta.wasm sha256:b1d20750a3cd16091d1bcbadb51af73589f0cb31d176497461eafe06a8766a99 706 kind=0
+leaf fn 0 "form-count"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "fn"
+leaf fn 4 "vs.analyzer/f1-core-head?"
+leaf fn 5 "fn*"
+leaf fn 6 "pl__e0"
+leaf fn 7 "vs.reader-host/sym"
+leaf fn 8 "pl__e1"
+leaf fn 9 "vs.analyzer/accumulator-2"
+leaf fn 10 "vs.analyzer/accumulator-1"
+leaf fn 11 "vs.analyzer/make-vector"
+leaf fn 12 "vs.analyzer/accumulator-3"
+leaf fn 13 "vs.analyzer/make-list"
+leaf fn 14 "\x02:locals"
+leaf fn 15 "\x02:ns"
+leaf fn 16 "\x02:classes"
+leaf fn 17 "vs.core/rt-kvmap-own"
+leaf fn 18 "vs.analyzer/eo-form-in-env"
+leaf fn 19 "vs.analyzer/eo-lab"
+leaf fn 20 "lookup-value"
+leaf fn 21 "deref"
+leaf fn 22 "vs.core/num-bnot"
+leaf fn 23 "vs.analyzer/eo-lat"
+leaf fn 24 "vs.core/rt-lng-bits"
+leaf fn 25 "vs.core/num-equals"
+leaf fn 26 "vs.analyzer/eo-fuel"
+leaf fn 27 "vs.core/num-lt"
+leaf meta 0 "vs.analyzer/pl-call-row"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pl-call-row"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01g"
+leaf meta 10 "\x01arity"
+leaf meta 11 "\x01locals"
+leaf meta 12 "\x01ns"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline vs.analyzer/f1-fn-literal?
+inline vs.analyzer/pl-call-lit
+inline vs.analyzer/pl-env
+inline vs.analyzer/pl-row-bits
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] :long]]]
+typed 0 any,any,any,any>long fn$t0
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

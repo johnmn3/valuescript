@@ -1,30 +1,43 @@
 vs-record 1
 name vs.jit-wasm/w6nb-call-hit?
 source src/vs/jit_wasm.vs
-span sha256:ac0502a2d0b9705c67c1944ac3243b39c004dcc0664ac63d5d0f17c930d03a6d 659
-module fn fn.wasm sha256:8d9edf585184ff214810bb82131241ea22977d1f31a0a13a100d2d6dce750856 2658 kind=1
+span sha256:56453a0a7f7d30d7c77262d0a2e71ce37be7f9da9b9eda8295947202dac904d8 671
+module fn fn.wasm sha256:c375269b65524f941d1d861637ff9d8f7cdd16febc08ad35670ca2ae8fc7c380 4155 kind=1
+module meta meta.wasm sha256:e10446bb504feeabddedf1558102ee93c0cefda93cb3f0312ca1ed89e6b1930a 669 kind=0
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.jit-wasm/ir-node-shape-index"
-leaf fn 4 "greater-or-equal"
-leaf fn 5 "vs.jit-wasm/symref-name"
-leaf fn 6 "vs.jit-wasm/w6-bool-op-name?"
-leaf fn 7 "vs.jit-wasm/-u5-symref-name-slab"
-leaf fn 8 ""
-leaf fn 9 "vs.jit-wasm/w7i-tail-after-slash"
-leaf fn 10 "vs.jit-wasm/uni-callee-name"
-leaf fn 11 "vs.jit-wasm/w5-rung-opname"
-leaf fn 12 "args"
-leaf fn 13 "vs.jit-wasm/ir-count"
-leaf fn 14 "less-or-equal"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "vs.jit-wasm/symref-name"
+leaf fn 7 "vs.jit-wasm/w6-bool-op-name?"
+leaf fn 8 "vs.jit-wasm/-u5-symref-name-slab"
+leaf fn 9 ""
+leaf fn 10 "vs.jit-wasm/w7i-tail-after-slash"
+leaf fn 11 "vs.jit-wasm/uni-callee-name"
+leaf fn 12 "vs.jit-wasm/w5-rung-opname"
+leaf fn 13 "args"
+leaf fn 14 "vs.jit-wasm/ir-count"
+leaf fn 15 "vs.core/num-le"
+leaf meta 0 "vs.jit-wasm/w6nb-call-hit?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w6nb-call-hit?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-wcnm
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/ir-type-key
 inline vs.jit-wasm/w5-rung-op
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w6nb-call-hit?" ["node"] [1 :let "f" [2 :call "vs.jit-wasm/ir-get" [3 :var "node"] [4 :const :other]] [5 :if [6 :any "no-axiom ="] [7 :let "or__0" [8 :call "vs.jit-wasm/w6-bool-op-name?" [9 :call "vs.jit-wasm/symref-name" [10 :var "f"]]] [11 :if [12 :var "or__0"] [13 :var "or__0"] [14 :let "or__1" [15 :call "vs.jit-wasm/w6-bool-op-name?" [16 :call "vs.jit-wasm/-wcnm" [17 :var "node"]]] [18 :if [19 :var "or__1"] [20 :var "or__1"] [21 :let "op" [22 :call "vs.jit-wasm/w5-rung-op" [23 :var "node"]] [24 :let "argc" [25 :call "vs.jit-wasm/ir-call-argc" [26 :var "node"]] [27 :let "or__0'1" [28 :let "and__0" [29 :any "no-axiom >="] [30 :if [31 :var "and__0"] [32 :let "and__1" [33 :any "no-axiom <="] [34 :if [35 :var "and__1"] [36 :any "no-axiom ="] [37 :var "and__1"]]] [38 :var "and__0"]]] [39 :if [40 :var "or__0'1"] [41 :var "or__0'1"] [42 :let "or__1'1" [43 :let "and__0'1" [44 :any "no-axiom ="] [45 :if [46 :var "and__0'1"] [47 :any "no-axiom ="] [48 :var "and__0'1"]]] [49 :if [50 :var "or__1'1"] [51 :var "or__1'1"] [52 :let "and__0'2" [53 :any "no-axiom >="] [54 :if [55 :var "and__0'2"] [56 :let "and__1'1" [57 :any "no-axiom <="] [58 :if [59 :var "and__1'1"] [60 :any "no-axiom ="] [61 :var "and__1'1"]]] [62 :var "and__0'2"]]]]]]]]]]]]] [63 :const :false]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

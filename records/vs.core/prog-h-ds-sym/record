@@ -1,13 +1,25 @@
 vs-record 1
 name vs.core/prog-h-ds-sym
 source src/vs/core.vs
-span sha256:6dfc42d478dfa281fbbce8481d9630b89d52a027db99171668eb47c7af0e0695 53
+span sha256:caf5b7c8781ca14274af9094d2f7c72b12f89a8b051b4b4273d565f7db12a5d5 61
 module fn fn.wasm sha256:68b50b69528d7fed7e30a76d769675e6f7ad25983737a1c6e708432ef326db71 368 kind=1
+module meta meta.wasm sha256:13c5fa7e626d8fbced82a5f360d6bab9c5a33dfa98d2a2fccc41f8c5417fc6a2 656 kind=0
 leaf fn 0 "clojure.core"
 leaf fn 1 "vs.core/rt-mksym2"
+leaf meta 0 "vs.core/prog-h-ds-sym"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-ds-sym"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-mksym2"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-ds-sym" ["n"] [1 :any "no-axiom vs.core/rt-mksym2"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

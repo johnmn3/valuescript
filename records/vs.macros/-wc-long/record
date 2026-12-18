@@ -3,14 +3,28 @@ name vs.macros/-wc-long
 source src/vs/macros.vs
 span sha256:dc68dcce221454a074174c0f199ad214337646e1f639ddc1c57316d5b1cefb6c 108
 module fn fn.wasm sha256:41bf23180dc30bed7358b1a311b6f7048dad3cfccea3b8e5d1e95f7fd71d36c9 617 kind=1
+module meta meta.wasm sha256:f4fc9aac2547214040faf5c51f409e491b76bfe8ed6ee7f79995691405a28614 709 kind=0
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "l"
 leaf fn 2 "vs.macros/-kw-is?"
 leaf fn 3 "n"
+leaf meta 0 "vs.macros/-wc-long"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-wc-long"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01d"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-wc-kw
 type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "undefined"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-wc-long" ["d"] [1 :if [2 :call "vs.macros/-kw-is?" [3 :call "vs.macros/-wc-kw" [4 :var "d"]] [5 :const :other]] [6 :call "vs.macros/-fnth" [7 :var "d"] [8 :const 1]] [9 :if [10 :call "vs.macros/-kw-is?" [11 :call "vs.macros/-wc-kw" [12 :var "d"]] [13 :const :other]] [14 :call "vs.macros/-fnth" [15 :var "d"] [16 :const 1]] [17 :const nil]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

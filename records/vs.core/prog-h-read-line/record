@@ -1,29 +1,46 @@
 vs-record 1
 name vs.core/prog-h-read-line
 source src/vs/core.vs
-span sha256:214a8f00a4c3a309aeaa56d0c4827dcb6a422d88e0347fa50fa2a2cc35be2e0e 563
-module fn fn.wasm sha256:bbf15cc697301f673d437db973c2fe9e72df8c53a92d7dc139246d85eb7f69d1 2056 kind=1
+span sha256:9ab8da4f6ffd85251a22df29fbe56735e3d9b3fb6ab034b9c46f7f1813e2f427 643
+module fn fn.wasm sha256:95ea949734e17be108f42039cb2f1573bd6054eca258a24383530f85536c6159 2803 kind=1
+module meta meta.wasm sha256:b3a1c6cd2b873c45f9bf5547aa0363db522260fc3f5b1220f478b258a4a58c96 663 kind=0
 leaf fn 0 "vs.core/rt-stream?"
 leaf fn 1 "vs.core/rt-stream-kind"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.core/prog-h-cast-error"
-leaf fn 4 "vs.core/rt-stream-ref"
-leaf fn 5 "vs.core/rt-nil?"
-leaf fn 6 ""
-leaf fn 7 "vs.core/rt-strlen"
-leaf fn 8 "\x0a"
-leaf fn 9 "vs.core/rt-str-find"
-leaf fn 10 "vs.core/prog-h-stdin-more"
-leaf fn 11 "vs.core/rt-nil"
-leaf fn 12 "vs.core/rt-stream-set!"
-leaf fn 13 "vs.core/rt-ssub"
-leaf fn 14 "vs.core/rt-str-byte?"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.core/prog-h-cast-error"
+leaf fn 5 "vs.core/rt-stream-ref"
+leaf fn 6 "vs.core/rt-nil?"
+leaf fn 7 ""
+leaf fn 8 "vs.core/rt-strlen"
+leaf fn 9 "\x0a"
+leaf fn 10 "vs.core/rt-str-find"
+leaf fn 11 "vs.core/prog-h-stdin-more"
+leaf fn 12 "vs.core/num-ge"
+leaf fn 13 "vs.core/rt-nil"
+leaf fn 14 "vs.core/rt-stream-set!"
+leaf fn 15 "vs.core/rt-ssub"
+leaf fn 16 "vs.core/num-add"
+leaf fn 17 "vs.core/num-gt"
+leaf fn 18 "vs.core/num-sub"
+leaf fn 19 "vs.core/rt-str-byte?"
+leaf meta 0 "vs.core/prog-h-read-line"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-read-line"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01r0"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-rd-pos
 inline vs.core/prog-h-rd-text
 inline vs.core/prog-h-reader
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-nil"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-read-line" ["r0"] [1 :let "r" [2 :any "no-axiom vs.core/prog-h-reader"] [3 :let "stdin?" [4 :any "no-axiom ="] [5 :loop [["g" [6 :const 0]]] [7 :let "t" [8 :any "no-axiom vs.core/prog-h-rd-text"] [9 :let "p" [10 :any "no-axiom vs.core/prog-h-rd-pos"] [11 :let "n" [12 :any "no-axiom vs.core/rt-strlen"] [13 :let "i" [14 :any "no-axiom vs.core/rt-str-find"] [15 :if [16 :any "no-axiom vs.core/rt-nil?"] [17 :if [18 :if [19 :var "stdin?"] [20 :any "no-axiom vs.core/prog-h-stdin-more"] [21 :const :false]] [22 :recur [23 :const 0]] [24 :if [25 :any "no-axiom >="] [26 :any "no-axiom vs.core/rt-nil"] [27 :let "_" [28 :any "no-axiom vs.core/rt-stream-set!"] [29 :any "no-axiom vs.core/rt-ssub"]]]] [30 :let "_'1" [31 :any "no-axiom vs.core/rt-stream-set!"] [32 :any "no-axiom vs.core/rt-ssub"]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

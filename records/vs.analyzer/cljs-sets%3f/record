@@ -2,15 +2,31 @@ vs-record 1
 name vs.analyzer/cljs-sets?
 source src/vs/analyzer.vs
 span sha256:168348a41021aa1d21b4cbcb5d6c42537f292773ef5b3c3936ed460a0bf9fe55 699
-module fn fn.wasm sha256:37e8aa46eefb29808e0fc15d1a921607e8394acea7a75373231734e7faa03005 2560 kind=1
+module fn fn.wasm sha256:c9fa998388a5bb26212d20042192f4a399bb4185c14cfdb55b7523d4694af3f6 3122 kind=1
+module meta meta.wasm sha256:0d68004f98b6b764f3fd52854c284527ad7ec2c6110fc1528605e91784d3e233 674 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "values-equal"
-leaf fn 3 "set!"
-leaf fn 4 "vs.analyzer/cljs-sets?"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "set!"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.analyzer/cljs-sets?"
+leaf meta 0 "vs.analyzer/cljs-sets?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cljs-sets?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01nm"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cljs-sets?" ["form" "nm"] [1 :if [2 :any "no-axiom form-list?"] [3 :let "n" [4 :any "no-axiom form-count"] [5 :let "h" [6 :if [7 :any "no-axiom >"] [8 :any "no-axiom form-nth"] [9 :const nil]] [10 :if [11 :let "and__0" [12 :any "no-axiom ="] [13 :if [14 :var "and__0"] [15 :let "and__1" [16 :any "no-axiom reader-symbol?"] [17 :if [18 :var "and__1"] [19 :let "and__2" [20 :any "no-axiom nil?"] [21 :if [22 :var "and__2"] [23 :let "and__3" [24 :any "no-axiom ="] [25 :if [26 :var "and__3"] [27 :let "and__4" [28 :any "no-axiom reader-symbol?"] [29 :if [30 :var "and__4"] [31 :let "and__5" [32 :any "no-axiom nil?"] [33 :if [34 :var "and__5"] [35 :any "no-axiom ="] [36 :var "and__5"]]] [37 :var "and__4"]]] [38 :var "and__3"]]] [39 :var "and__2"]]] [40 :var "and__1"]]] [41 :var "and__0"]]] [42 :const :true] [43 :loop [["i" [44 :const 0]]] [45 :if [46 :any "no-axiom <"] [47 :if [48 :call "vs.analyzer/cljs-sets?" [49 :any "no-axiom form-nth"] [50 :var "nm"]] [51 :const :true] [52 :recur [53 :any "no-axiom +"]]] [54 :const :false]]]]]] [55 :if [56 :any "no-axiom form-vector?"] [57 :let "n'1" [58 :any "no-axiom form-count"] [59 :loop [["i'1" [60 :const 0]]] [61 :if [62 :any "no-axiom <"] [63 :if [64 :call "vs.analyzer/cljs-sets?" [65 :any "no-axiom form-nth"] [66 :var "nm"]] [67 :const :true] [68 :recur [69 :any "no-axiom +"]]] [70 :const :false]]]] [71 :const :false]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

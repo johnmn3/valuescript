@@ -2,16 +2,31 @@ vs-record 1
 name vs.analyzer/f6-fwd-count
 source src/vs/analyzer.vs
 span sha256:c8249093e122e8af071fb7e34336f7c3ca013bd2aa16b3eff60ebcf666769d6a 322
-module fn fn.wasm sha256:1d9c9e3abf4da1a30ce15c162724e6e3f2a67eda1eb4bc036c78fecfcebda89c 1108 kind=1
+module fn fn.wasm sha256:bdfca7596f1f09efcec4ee9ef51f4087cdac0820d9665395b5e74178a78c6695 1368 kind=1
+module meta meta.wasm sha256:237472e12c22270b30c986bd9304ca8deea04e50c76384a272a0ce11fd70b45f 677 kind=0
 leaf fn 0 "vs.analyzer/f6-fwd-table"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "form-count"
-leaf fn 4 "js-nth"
-leaf fn 5 "values-equal"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "js-nth"
+leaf fn 7 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/f6-fwd-count"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-fwd-count"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01q"
+leaf meta 10 "\x01kind"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "form-nth"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-fwd-count" ["q" "kind"] [1 :let "cur" [2 :any "dom deref"] [3 :if [4 :any "no-axiom nil?"] [5 :const 0] [6 :let "n" [7 :any "no-axiom form-count"] [8 :loop [["i" [9 :const 0]]] [10 :if [11 :any "no-axiom <"] [12 :let "e" [13 :any "no-axiom form-nth"] [14 :if [15 :let "and__0" [16 :any "no-axiom ="] [17 :if [18 :var "and__0"] [19 :any "no-axiom ="] [20 :var "and__0"]]] [21 :any "no-axiom form-nth"] [22 :recur [23 :any "no-axiom +"]]]] [24 :const 0]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

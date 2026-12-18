@@ -1,7 +1,13 @@
-*
->=
-inc
+clojure.core/merge
+list
 nil?
+vs.core/num-ge
+vs.core/num-inc
+vs.core/num-mul
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.wasm.encode/mem-align
 vs.wasm.encode/mem-opt

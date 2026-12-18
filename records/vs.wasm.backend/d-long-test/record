@@ -2,42 +2,59 @@ vs-record 1
 name vs.wasm.backend/d-long-test
 source src/vs/wasm/backend.vs
 span sha256:e02fe21c707aae9232c01138a955e5f02d14d0c8a6826db5dd62707d42180846 2757
-module fn fn.wasm sha256:8fd970c42d8f8e023be93ba3f921ea7749682baa903457bb674122a83fc2c68d 2819 kind=1
+module fn fn.wasm sha256:c762d41f545fc3b8b6568251814b82c878a10d78b78bfdde7ebc2206ba881b61 1879 kind=1
+module meta meta.wasm sha256:f1c3cc9e3e01e4d6d968a128656be323d3dfd1512a338f064a1e4d2ff7fbf752 1009 kind=0
 leaf fn 0 "\x01wasm\x00f64-load"
 leaf fn 1 "\x02:offset"
-leaf fn 2 "vs.compiler-utils/dsl-list4"
-leaf fn 3 "\x01wasm\x00if"
-leaf fn 4 "\x02:-"
-leaf fn 5 "\x02:i32"
-leaf fn 6 "\x01wasm\x00zero?"
-leaf fn 7 "vs.compiler-utils/dsl-list2"
+leaf fn 2 "vs.core/rt-flist4"
+leaf fn 3 "\x01wasm\x00zero?"
+leaf fn 4 "vs.core/rt-flist2"
+leaf fn 5 "\x01wasm\x00bit-xor"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/rt-flist3"
 leaf fn 8 "\x01wasm\x00<u"
-leaf fn 9 "greater-or-equal"
-leaf fn 10 "less-than"
-leaf fn 11 "values-equal"
-leaf fn 12 "\x01wasm\x00bit-xor"
-leaf fn 13 "vs.compiler-utils/dsl-list3"
-leaf fn 14 "\x01wasm\x00>=u"
-leaf fn 15 "\x01wasm\x00*"
-leaf fn 16 "\x01wasm\x00memory-size"
-leaf fn 17 "vs.compiler-utils/dsl-list1"
-leaf fn 18 "\x01wasm\x00="
-leaf fn 19 "\x01wasm\x00i32-load"
-leaf fn 20 "\x01wasm\x00not="
-leaf fn 21 "\x01wasm\x00bit-and"
-leaf fn 22 "\x01wasm\x00f64-trunc"
-leaf fn 23 "\x01wasm\x00f64-const"
-leaf fn 24 "0"
-leaf fn 25 "\x01wasm\x00>="
-leaf fn 26 "-9223372036854775808"
-leaf fn 27 "\x01wasm\x00<"
-leaf fn 28 "9223372036854775808"
-leaf fn 29 "vs.compiler-utils/dsl-list6"
+leaf fn 9 "\x01wasm\x00memory-size"
+leaf fn 10 "vs.core/rt-flist1"
+leaf fn 11 "\x01wasm\x00*"
+leaf fn 12 "\x01wasm\x00>=u"
+leaf fn 13 "\x01wasm\x00i32-load"
+leaf fn 14 "\x01wasm\x00="
+leaf fn 15 "\x01wasm\x00not="
+leaf fn 16 "\x01wasm\x00f64-trunc"
+leaf fn 17 "\x01wasm\x00f64-const"
+leaf fn 18 "0"
+leaf fn 19 "\x01wasm\x00bit-and"
+leaf fn 20 "-9223372036854775808"
+leaf fn 21 "\x01wasm\x00>="
+leaf fn 22 "9223372036854775808"
+leaf fn 23 "\x01wasm\x00<"
+leaf fn 24 "\x01wasm\x00if"
+leaf fn 25 "\x02:-"
+leaf fn 26 "\x02:i32"
+leaf fn 27 "vs.core/rt-flist6"
+leaf meta 0 "vs.wasm.backend/d-long-test"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-long-test"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-long-test: THE LONG TEST (U2 step 3) \xe2\x80\x94 i32 1 when the handle in local t is a Long in any representation (eve_core.vs\x0a   ec_nkind = 0: a raw scalar, an INT32 box, a LONG box by its mark, an unmarked FLOAT64 integral, not 0.0, in range), else 0;\x0a   the loads run only inside the slab"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01t"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list4
+inline vs.compiler-utils/dsl-list6
 inline vs.wasm.backend/int-form
 inline vs.wasm.backend/slab-end
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-long-test" ["t"] [1 :let "f" [2 :call "vs.compiler-utils/dsl-list4" [3 :any "op quote"] [4 :var "t"] [5 :const :kw] [6 :const 16]] [7 :call "vs.compiler-utils/dsl-list6" [8 :any "op quote"] [9 :const :kw] [10 :const :kw] [11 :call "vs.compiler-utils/dsl-list2" [12 :any "op quote"] [13 :var "t"]] [14 :const 0] [15 :call "vs.compiler-utils/dsl-list6" [16 :any "op quote"] [17 :const :kw] [18 :const :kw] [19 :call "vs.compiler-utils/dsl-list3" [20 :any "op quote"] [21 :var "t"] [22 :call "vs.wasm.backend/int-form" [23 :const 65536]]] [24 :const 1] [25 :call "vs.compiler-utils/dsl-list6" [26 :any "op quote"] [27 :const :kw] [28 :const :kw] [29 :call "vs.compiler-utils/dsl-list3" [30 :any "op quote"] [31 :var "t"] [32 :call "vs.wasm.backend/slab-end"]] [33 :const 0] [34 :call "vs.compiler-utils/dsl-list6" [35 :any "op quote"] [36 :const :kw] [37 :const :kw] [38 :call "vs.compiler-utils/dsl-list3" [39 :any "op quote"] [40 :call "vs.compiler-utils/dsl-list2" [41 :any "op quote"] [42 :var "t"]] [43 :const -791621423]] [44 :const 1] [45 :call "vs.compiler-utils/dsl-list6" [46 :any "op quote"] [47 :const :kw] [48 :const :kw] [49 :call "vs.compiler-utils/dsl-list3" [50 :any "op quote"] [51 :call "vs.compiler-utils/dsl-list2" [52 :any "op quote"] [53 :var "t"]] [54 :const -151587082]] [55 :const 0] [56 :call "vs.compiler-utils/dsl-list6" [57 :any "op quote"] [58 :const :kw] [59 :const :kw] [60 :call "vs.compiler-utils/dsl-list3" [61 :any "op quote"] [62 :call "vs.compiler-utils/dsl-list4" [63 :any "op quote"] [64 :var "t"] [65 :const :kw] [66 :const 8]] [67 :call "vs.wasm.backend/int-form" [68 :const 843141205]]] [69 :call "vs.compiler-utils/dsl-list3" [70 :any "op quote"] [71 :call "vs.compiler-utils/dsl-list4" [72 :any "op quote"] [73 :var "t"] [74 :const :kw] [75 :const 12]] [76 :call "vs.wasm.backend/int-form" [77 :const 543649388]]] [78 :call "vs.compiler-utils/dsl-list3" [79 :any "op quote"] [80 :call "vs.compiler-utils/dsl-list3" [81 :any "op quote"] [82 :call "vs.compiler-utils/dsl-list3" [83 :any "op quote"] [84 :var "f"] [85 :call "vs.compiler-utils/dsl-list2" [86 :any "op quote"] [87 :var "f"]]] [88 :call "vs.compiler-utils/dsl-list3" [89 :any "op quote"] [90 :var "f"] [91 :call "vs.compiler-utils/dsl-list2" [92 :any "op quote"] [93 :const :other]]]] [94 :call "vs.compiler-utils/dsl-list3" [95 :any "op quote"] [96 :call "vs.compiler-utils/dsl-list3" [97 :any "op quote"] [98 :var "f"] [99 :call "vs.compiler-utils/dsl-list2" [100 :any "op quote"] [101 :const :other]]] [102 :call "vs.compiler-utils/dsl-list3" [103 :any "op quote"] [104 :var "f"] [105 :call "vs.compiler-utils/dsl-list2" [106 :any "op quote"] [107 :const :other]]]]]]]]]]]]]
-cost none :any 3
-layout value
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist6"]]]]]
+layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

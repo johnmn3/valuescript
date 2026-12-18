@@ -1,7 +1,7 @@
-+
-<
+clojure.core/merge
 form-count
 form-nth
+list
 nil?
 str
 vs.analyzer/accumulator-2
@@ -16,6 +16,12 @@ vs.analyzer/vs-foreign-body
 vs.analyzer/vs-wit-core-fn
 vs.analyzer/wit-name
 vs.analyzer/wit-params
+vs.core/num-add
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/when-core
 vs.reader-host/sym

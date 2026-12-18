@@ -1,23 +1,39 @@
 vs-record 1
 name vs.core/flat-map-items
 source src/vs/core.vs
-span sha256:203d0d2a17a0a70d808a6f5dee6ed40fd07db2e3f0b49933b359aa4c6eba2599 238
-module fn fn.wasm sha256:1aae07a5488761d103f659cccf981ca37d680dfd9b79088ea5e4810ce85795f7 1633 kind=1
+span sha256:43b48b05926e5221703de5e3b915e61eb0532eea06277070bb0a51e6b08ebc9f 270
+module fn fn.wasm sha256:098b3306823d5bde0f349a8c694b86f55faa5c3560ad89825dbb4a6aa4c30ab7 2794 kind=1
+module meta meta.wasm sha256:f478c5ebbadb6e65f7502c958b97dd5de072e266ddedd8784b0794bb766b7ab5 659 kind=0
 leaf fn 0 "vs.core/flat-map-geom"
 leaf fn 1 "vs.core/rt-seqat"
 leaf fn 2 "vs.core/rt-accnew"
-leaf fn 3 "mmap/i32"
-leaf fn 4 "vs.core/rt-struct-get"
-leaf fn 5 "vs.core/rt-ssub"
-leaf fn 6 "vs.core/flat-map-row-g"
-leaf fn 7 "vs.core/rt-map-entry"
-leaf fn 8 "vs.core/rt-accpush"
-leaf fn 9 "vs.core/rt-accvec"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "mmap/i32"
+leaf fn 6 "vs.core/num-sub"
+leaf fn 7 "vs.core/rt-struct-get"
+leaf fn 8 "vs.core/rt-ssub"
+leaf fn 9 "vs.core/flat-map-row-g"
+leaf fn 10 "vs.core/rt-map-entry"
+leaf fn 11 "vs.core/rt-accpush"
+leaf fn 12 "vs.core/rt-accvec"
+leaf fn 13 "vs.core/num-lt"
+leaf meta 0 "vs.core/flat-map-items"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01flat-map-items"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01fm"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/flat-map-entry-g
 inline vs.core/flat-map-ord
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-accvec"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/flat-map-items" ["fm"] [1 :let "g" [2 :any "no-axiom vs.core/flat-map-geom"] [3 :let "n" [4 :any "no-axiom vs.core/rt-seqat"] [5 :loop [["j" [6 :const 0]] ["o" [7 :any "no-axiom vs.core/rt-accnew"]]] [8 :if [9 :any "no-axiom <"] [10 :recur [11 :any "no-axiom +"] [12 :any "no-axiom vs.core/rt-accpush"]] [13 :any "no-axiom vs.core/rt-accvec"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

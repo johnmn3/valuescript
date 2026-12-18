@@ -1,17 +1,28 @@
 vs-record 1
 name vs.core/prog--vs--at-exit--0
 source src/vs/core.vs
-span sha256:16b2950c21435d64d11ec7a39d5a3e66b1d28daf35931f980481b95acee86f0b 176
+span sha256:71bbc9026c337f46a07e2aea26667f54ad54ac808f97a5bce21146464bff2235 232
 module fn fn.wasm sha256:257bcd7ae55777477d08be1bb37b6d49c773a9e23e0b955af260fb8b00142615 577 kind=1
+module meta meta.wasm sha256:43afa2ae13c8b70048ddccd09ab69df95c5af85dc0cb19ce6c5c873604e2c211 654 kind=0
 leaf fn 0 " vs-at-exit"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
 leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "vs.core/rt-var-set!"
 leaf fn 5 "vs.core/rt-call0"
+leaf meta 0 "vs.core/prog--vs--at-exit--0"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--vs--at-exit--0"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-nil"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--vs--at-exit--0" [] [1 :let "f" [2 :any "no-axiom vs.core/rt-var-find"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :any "no-axiom vs.core/rt-nil"] [6 :let "_" [7 :any "no-axiom vs.core/rt-var-set!"] [8 :let "_'1" [9 :any "no-axiom vs.core/rt-call0"] [10 :any "no-axiom vs.core/rt-nil"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

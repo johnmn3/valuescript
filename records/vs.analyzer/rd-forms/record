@@ -3,10 +3,11 @@ name vs.analyzer/rd-forms
 source src/vs/analyzer.vs
 span sha256:60e0ee50608d945fa235a4c4c6dcbfd201aca97fa3d536bd65c4d090b9f3e247 24
 module value value.wasm sha256:2fcaa0517db3479732852ced74992f1a7cc3af23ce379f024cb22029e5b622ec 335 kind=2
+module meta meta.wasm sha256:f5858d1b1c059b2ea9798d953334abf85d95b4f0570e4dc7e1472219059f9c7e 410 kind=0
 leaf value 0 "atom"
+leaf meta 0 "vs.analyzer/rd-forms"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom [:tuple]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/rd-forms" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

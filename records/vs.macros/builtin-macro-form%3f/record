@@ -2,14 +2,28 @@ vs-record 1
 name vs.macros/builtin-macro-form?
 source src/vs/macros.vs
 span sha256:21b70ddf00fded2eab6707f32b55301b684aad862bf3731abd3ef8f051f2216c 186
-module fn fn.wasm sha256:ac424413f106737ac8077801b90925bb1f49e6a1216be9802aaee61f7679450c 1526 kind=1
+module fn fn.wasm sha256:53068189f5c8539a14a03e1a036bab1b7c8292f924d833e80f749d74dd71ac9d 1351 kind=1
+module meta meta.wasm sha256:7b6c79c2a7ac4a1b823e37e299c4d38615f9cdc71fd5067cafdb56fd570fd694 690 kind=0
 leaf fn 0 "vs.macros/-cmp-name?"
 leaf fn 1 "vs.form-runtime/formCount"
-leaf fn 2 "vs.macros/-strict-eq"
+leaf fn 2 "vs.core/num-sub"
+leaf fn 3 "vs.macros/-strict-eq"
+leaf meta 0 "vs.macros/builtin-macro-form?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01builtin-macro-form?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01name"
+leaf meta 10 "\x01form"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/builtin-macro-form?" ["name" "form"] [1 :if [2 :call "vs.macros/-cmp-name?" [3 :var "name"]] [4 :let "n" [5 :any "no-axiom -"] [6 :if [7 :call "vs.macros/-val-eq" [8 :var "n"] [9 :const 2]] [10 :const :false] [11 :if [12 :call "vs.macros/-val-eq" [13 :var "n"] [14 :const 0]] [15 :const :false] [16 :const :true]]]] [17 :const :true]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -3,12 +3,24 @@ name vs.jit.wasm-builder/wasm-buffer-uleb5-ph
 source src/vs/jit/wasm_builder.vs
 span sha256:51f7d3215707373321d50b360adf08518101ddf534e391ac9bb25a57d76fda92 195
 module fn fn.wasm sha256:b8eab34ae2212df5848b6c4a5fdfc6a183897e7c1ae8ba77aea28b6b79f927d6 477 kind=1
+module meta meta.wasm sha256:f3927e86bc41211b5f8e7bfaacaedd4943b99e48965e2706f03bf8a9bb5ce1c4 695 kind=0
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 leaf fn 1 "vs.core/rt-drop-own"
 leaf fn 2 "\x02:ok"
+leaf meta 0 "vs.jit.wasm-builder/wasm-buffer-uleb5-ph"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-builder"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wasm-buffer-uleb5-ph"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :keyword]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-builder/wasm-buffer-uleb5-ph" ["mb"] [1 :let "_" [2 :any "no-axiom vs.core/rt-drop-own"] [3 :let "_'1" [4 :any "no-axiom vs.core/rt-drop-own"] [5 :let "_'2" [6 :any "no-axiom vs.core/rt-drop-own"] [7 :let "_'3" [8 :any "no-axiom vs.core/rt-drop-own"] [9 :let "_'4" [10 :any "no-axiom vs.core/rt-drop-own"] [11 :const :kw]]]]]]]
-cost none :any 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

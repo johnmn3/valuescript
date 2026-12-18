@@ -1,30 +1,44 @@
 vs-record 1
 name vs.core/prog-h-hof-lzapply
 source src/vs/core.vs
-span sha256:94a276fbe403b46898db5cef5acabb137064da44fe4d5b0b25569c18231ce283 1118
-module fn fn.wasm sha256:c54583c3f58b5939da07f2a2b02fdd70c6121ed5b8aa692fe29c781e3159ee29 2192 kind=1
+span sha256:46b9729a04ac756fa01584776058bb5d330ce1ae6c3fd9363809976bce71a2bf 1246
+module fn fn.wasm sha256:adecfb356416dd92205f084b6b264e6d0b951d02d252ebc2ca74fb83ad5963b0 2495 kind=1
+module meta meta.wasm sha256:4eed9082b6786a765e213459d17e7cfab7ac732806611e00d1d8898f7c7e4579 679 kind=0
 leaf fn 0 "vs.core/rt-clo-name"
 leaf fn 1 "vs.core/rt-str?"
 leaf fn 2 "concat"
-leaf fn 3 "values-equal"
+leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "vs.core/prog-h-lzapplycat"
 leaf fn 5 "vs.core/rt-fn?"
 leaf fn 6 "vs.core/rt-clo?"
 leaf fn 7 "vs.core/rt-vfn?"
 leaf fn 8 "vs.core/rt-cons?"
 leaf fn 9 "vs.core/prog-h-hof-lzapply-afn"
-leaf fn 10 "vs.core/rt-nil"
-leaf fn 11 "vs.core/prog-h-hof-apply-eager"
-leaf fn 12 "vs.core/prog--seq"
-leaf fn 13 "vs.core/rt-call1"
-leaf fn 14 "vs.core/rt-nil?"
-leaf fn 15 "vs.core/prog--first"
-leaf fn 16 "vs.core/prog--next"
-leaf fn 17 "vs.core/rt-call2"
-leaf fn 18 "vs.core/rt-call3"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "vs.core/rt-nil"
+leaf fn 12 "vs.core/prog-h-hof-apply-eager"
+leaf fn 13 "vs.core/prog--seq"
+leaf fn 14 "vs.core/rt-call1"
+leaf fn 15 "vs.core/rt-nil?"
+leaf fn 16 "vs.core/prog--first"
+leaf fn 17 "vs.core/prog--next"
+leaf fn 18 "vs.core/rt-call2"
+leaf fn 19 "vs.core/rt-call3"
+leaf meta 0 "vs.core/prog-h-hof-lzapply"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-hof-lzapply"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01xs"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-get"]] [:any :call-any]] [:any [:no-summary "vs.core/frame-create"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-hof-lzapply" ["f" "xs"] [1 :let "nm" [2 :any "no-axiom vs.core/rt-clo-name"] [3 :if [4 :if [5 :any "no-axiom vs.core/rt-str?"] [6 :any "no-axiom ="] [7 :const :false]] [8 :any "no-axiom vs.core/prog-h-lzapplycat"] [9 :if [10 :if [11 :any "no-axiom vs.core/rt-fn?"] [12 :if [13 :any "no-axiom vs.core/rt-clo?"] [14 :const :false] [15 :if [16 :any "no-axiom vs.core/rt-vfn?"] [17 :const :false] [18 :any "no-axiom vs.core/rt-cons?"]]] [19 :const :false]] [20 :any "no-axiom vs.core/prog-h-hof-lzapply-afn"] [21 :let "nf" [22 :if [23 :any "no-axiom vs.core/rt-vfn?"] [24 :any "no-axiom vs.core/frame-slot-int"] [25 :const 3]] [26 :let "g" [27 :if [28 :any "no-axiom <"] [29 :any "no-axiom vs.core/frame-slot-offset"] [30 :var "f"]] [31 :if [32 :any "no-axiom <"] [33 :any "no-axiom vs.core/prog-h-hof-apply-eager"] [34 :if [35 :any "no-axiom ="] [36 :any "no-axiom vs.core/rt-call1"] [37 :let "s1" [38 :if [39 :any "no-axiom <"] [40 :any "no-axiom vs.core/prog--seq"] [41 :any "no-axiom vs.core/rt-nil"]] [42 :if [43 :any "no-axiom vs.core/rt-nil?"] [44 :any "no-axiom vs.core/prog-h-hof-apply-eager"] [45 :if [46 :any "no-axiom ="] [47 :any "no-axiom vs.core/rt-call2"] [48 :let "s2" [49 :any "no-axiom vs.core/prog--next"] [50 :if [51 :any "no-axiom vs.core/rt-nil?"] [52 :any "no-axiom vs.core/prog-h-hof-apply-eager"] [53 :any "no-axiom vs.core/rt-call3"]]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,8 +1,7 @@
--
-=
->
+clojure.core/merge
 form-count
 form-nth
+list
 not
 reader-symbol-name
 str
@@ -10,4 +9,12 @@ vs.analyzer/local-head?
 vs.analyzer/lu-macro?
 vs.analyzer/rv-index
 vs.analyzer/rv-usym?
+vs.analyzer/shape-off?
+vs.core/num-equals
+vs.core/num-gt
+vs.core/num-sub
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

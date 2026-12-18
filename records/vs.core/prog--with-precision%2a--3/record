@@ -1,29 +1,44 @@
 vs-record 1
 name vs.core/prog--with-precision*--3
 source src/vs/core.vs
-span sha256:b3207642eaad14a343f50343aaaff60337e89badc782af9e98d17ee00eea857d 170
-module fn fn.wasm sha256:7aebcffb4949cdb0f9efcd076fa8b10899d95a6f0e21261070524768b1aadb12 1554 kind=1
+span sha256:a14e99ae284c1f8f08bab25aa8c960ed2766c7676ad4d0961bd5eee16580621a 210
+module fn fn.wasm sha256:a0600af97c074900345d0b622ccd52fc54bd712f78a7b56766d56e3befacc804 4665 kind=1
+module meta meta.wasm sha256:a1ac443db4c9560aa46c4bfe5925f62b5e796338ac209eddcc8758af913807fd 702 kind=0
 leaf fn 0 "UP"
-leaf fn 1 "values-equal"
-leaf fn 2 "DOWN"
-leaf fn 3 "CEILING"
-leaf fn 4 "FLOOR"
-leaf fn 5 "HALF_UP"
-leaf fn 6 "HALF_DOWN"
-leaf fn 7 "HALF_EVEN"
-leaf fn 8 "UNNECESSARY"
-leaf fn 9 "No enum constant java.math.RoundingMode."
-leaf fn 10 "vs.core/prog--str--2"
-leaf fn 11 "throw-error"
-leaf fn 12 "vs.core/num-mc-set"
-leaf fn 13 "vs.core/rt-try0"
-leaf fn 14 "vs.core/num-mc-restore"
-leaf fn 15 "vs.core/rt-thrown?"
-leaf fn 16 "vs.core/rt-rethrow"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "DOWN"
+leaf fn 4 "CEILING"
+leaf fn 5 "FLOOR"
+leaf fn 6 "HALF_UP"
+leaf fn 7 "HALF_DOWN"
+leaf fn 8 "HALF_EVEN"
+leaf fn 9 "UNNECESSARY"
+leaf fn 10 "No enum constant java.math.RoundingMode."
+leaf fn 11 "vs.core/prog--str--2"
+leaf fn 12 "throw-error"
+leaf fn 13 "vs.core/num-mc-set"
+leaf fn 14 "vs.core/rt-try0"
+leaf fn 15 "vs.core/num-mc-restore"
+leaf fn 16 "vs.core/rt-thrown?"
+leaf fn 17 "vs.core/rt-rethrow"
+leaf meta 0 "vs.core/prog--with-precision*--3"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--with-precision*--3"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "\x01m"
+leaf meta 11 "\x01f"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/num-rmode
 type 1 [:all [t0 t1] [] [:fn [[t0 [:any :call-any] t1] [:any [:no-summary "vs.core/rt-rethrow"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--with-precision*--3" ["p" "m" "f"] [1 :let "old" [2 :any "no-axiom vs.core/num-mc-set"] [3 :let "r" [4 :any "no-axiom vs.core/rt-try0"] [5 :let "_" [6 :any "no-axiom vs.core/num-mc-restore"] [7 :if [8 :any "no-axiom vs.core/rt-thrown?"] [9 :any "no-axiom vs.core/rt-rethrow"] [10 :var "r"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

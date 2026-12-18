@@ -2,17 +2,30 @@ vs-record 1
 name vs.jit-wasm/w7i-rd-pre-self
 source src/vs/jit_wasm.vs
 span sha256:56cccd0035fc092d4aad2b8982463ad46766343a59089e6f5262bcfc274242fc 38
-module fn fn.wasm sha256:55ea545d8b89857697a840fcb63eb229e5bd129f99eb6995f1773c5f25dd6b05 1291 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit-wasm/-ACCB-TK"
-leaf fn 2 "lookup-value"
-leaf fn 3 "greater-or-equal"
+module fn fn.wasm sha256:eb078bb51c73c4be879bd50978210798e53aafb9a5500cc1746c57a7f65c4139 2341 kind=1
+module meta meta.wasm sha256:d7aa2312b8f2d39593183eadb13681cbad74e27b4e4e00c1850622b0a0c857cc 668 kind=0
+leaf fn 0 "vs.jit-wasm/-ACCB-TK"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/num-ge"
 leaf fn 4 "vs.jit-wasm/emit-gap"
-leaf fn 5 "nth"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "nth"
+leaf meta 0 "vs.jit-wasm/w7i-rd-pre-self"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w7i-rd-pre-self"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01r"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vnth
 type 1 [:all [t0 t1] [[:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w7i-rd-pre-self" ["r"] [1 :call "vs.jit-wasm/-vnth" [2 :var "r"] [3 :const 2]]]
-cost none :callee 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-ns-db-with
 source src/vs/core.vs
-span sha256:377f568518f29371ddb4fec2292427ddefb309db4ba0121bd49ce91d2bffafb4 299
+span sha256:f47d3894af413cbf457cf4cfa537de63bf912ff55c464856be9a65c902bbd191 379
 module fn fn.wasm sha256:ce778c5ccee3635fe84fe571c2e3704f4a6cc6bfb3c29d010f053a913a9e72a2 785 kind=1
+module meta meta.wasm sha256:dba3f5b4d6e8ed54d9c68d9b2a365bfef9c6ed5c72e69cb2946bd47bdfcfcb63 690 kind=0
 leaf fn 0 "nss"
 leaf fn 1 "vs.core/rt-map0"
 leaf fn 2 "vs.core/-c2-get3"
@@ -12,9 +13,22 @@ leaf fn 5 "vs.core/rt-passoc"
 leaf fn 6 "order"
 leaf fn 7 "vs.core/rt-vec0"
 leaf fn 8 "vs.core/rt-vconj"
+leaf meta 0 "vs.core/prog-h-ns-db-with"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-ns-db-with"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01db"
+leaf meta 10 "\x01nm"
+leaf meta 11 "\x01f"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-struct-shape"]] [:fn [[[:any [:no-summary "vs.core/rt-map0"]]] t0]]] [:any [:no-summary "vs.core/rt-passoc"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-ns-db-with" ["db" "nm" "f"] [1 :let "nss" [2 :any "no-axiom vs.core/-c2-get3"] [3 :let "st" [4 :any "no-axiom vs.core/-c2-get3"] [5 :let "db2" [6 :any "no-axiom vs.core/rt-passoc"] [7 :if [8 :any "no-axiom vs.core/rt-nil?"] [9 :any "no-axiom vs.core/rt-passoc"] [10 :var "db2"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

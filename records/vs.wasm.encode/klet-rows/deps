@@ -1,6 +1,6 @@
-+
-=
->=
+clojure.core/identical?
+clojure.core/merge
+list
 vs.compiler-utils/acc
 vs.compiler-utils/acc+
 vs.compiler-utils/acc-list
@@ -8,4 +8,10 @@ vs.compiler-utils/dsl-list3
 vs.compiler-utils/form-count
 vs.compiler-utils/form-nth
 vs.compiler-utils/form-nth-or
+vs.core/num-add
+vs.core/num-ge
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

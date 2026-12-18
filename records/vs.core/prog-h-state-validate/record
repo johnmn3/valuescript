@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-state-validate
 source src/vs/core.vs
-span sha256:b3bd343d56e68e13b251d602dd26cd2da84ad6757e98349820a7cd1b701b2b11 336
+span sha256:9acc949dcd857744f850d289a764ee02849e1cf0d6724589ffb54a51d879fa32 376
 module fn fn.wasm sha256:00aa9a3f693b1bb122b3b717d7b40628a4db2e6ad6ff8d3f5b007cbf7896add6 1252 kind=1
+module meta meta.wasm sha256:3a9be327fd64584d45d672ac8f552d559514d06a0c10e41f2340b25a773ef62f 684 kind=0
 leaf fn 0 "validator"
 leaf fn 1 "vs.core/rt-atom-meta-get"
 leaf fn 2 "vs.core/rt-nil?"
@@ -18,10 +19,22 @@ leaf fn 11 "java.lang.IllegalStateException"
 leaf fn 12 "Validator rejected reference state"
 leaf fn 13 "vs.core/prog-h-throwable"
 leaf fn 14 "throw-error"
+leaf meta 0 "vs.core/prog-h-state-validate"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-state-validate"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01v"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-state-pure?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-atom-meta-get"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-state-validate" ["a" "v"] [1 :let "f" [2 :any "no-axiom vs.core/rt-atom-meta-get"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :var "f"] [6 :let "_" [7 :if [8 :any "no-axiom vs.core/prog-h-state-pure?"] [9 :var "f"] [10 :any "no-axiom vs.core/rt-atom-mark!"]] [11 :if [12 :any "no-axiom vs.core/rt-truthy?"] [13 :var "f"] [14 :any "op throw"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

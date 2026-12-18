@@ -2,15 +2,29 @@ vs-record 1
 name vs.reader/reader-wrap-core
 source src/vs/reader.vs
 span sha256:e5b67e49e39650ed87e0dd0afe928d14972ce86f436434b743518625e4321f1b 145
-module fn fn.wasm sha256:eb48ee85a38b927626914fb2804aa79a433c44c1b73576cb3e40b35c9766169a 482 kind=1
-leaf fn 0 "vs.reader/reader-accum-new"
-leaf fn 1 "clojure.core"
-leaf fn 2 "vs.reader/reader-symbol"
-leaf fn 3 "vs.reader/reader-accum-push"
-leaf fn 4 "vs.reader/make-list"
+module fn fn.wasm sha256:dae57a7b4fd25110897d28bb644b6c95cb370f2aaca6eab8d7088702ea0ed0ae 548 kind=1
+module meta meta.wasm sha256:92c3696ef35f15a9624f41a6b44afbdbf49dc1ec023e081ed635d11371115e39 682 kind=0
+leaf fn 0 "vs.reader/make-list"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.reader/reader-accum-push"
+leaf fn 3 "vs.reader/reader-accum-new"
+leaf fn 4 "vs.reader/reader-symbol"
+leaf fn 5 "clojure.core"
+leaf meta 0 "vs.reader/reader-wrap-core"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01reader-wrap-core"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "\x01form"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.reader/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/reader-wrap-core" ["nm" "form"] [1 :call "vs.reader/make-list" [2 :call "vs.reader/reader-accum-push" [3 :call "vs.reader/reader-accum-push" [4 :call "vs.reader/reader-accum-new"] [5 :call "vs.reader/reader-symbol" [6 :var "nm"] [7 :const :other]]] [8 :var "form"]]]]
-cost none :callee 4
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

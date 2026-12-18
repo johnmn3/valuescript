@@ -2,19 +2,37 @@ vs-record 1
 name vs.analyzer/wm-section
 source src/vs/analyzer.vs
 span sha256:17a755050f05381fbcbab98e20060a98574f230f38bdfd61c578e45b7cb1d1b8 342
-module fn fn.wasm sha256:ba1120cc175b816147de59b5d011aac9152283f495ecbf236a68ee661759adf7 1423 kind=1
+module fn fn.wasm sha256:fab97fdcc2e2be3b265a59af39c7dbfcaf50435e1061f7e95a76afb40d7bac51 3917 kind=1
+module meta meta.wasm sha256:0bc292c8143da0047b3f5b1fb593675783a571f21a8dc08de29cb9968784b61b 673 kind=0
 leaf fn 0 "vs.reader/cursor-peek-byte"
-leaf fn 1 "vs.analyzer/accumulator-2"
-leaf fn 2 "js-nth"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "vs.core/num-double"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-mul"
+leaf fn 5 "vs.analyzer/accumulator-2"
+leaf fn 6 "vs.core/num-sub"
+leaf fn 7 "js-nth"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "vs.core/num-gt"
+leaf fn 10 "vs.core/num-double"
+leaf meta 0 "vs.analyzer/wm-section"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wm-section"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01rd"
+leaf meta 10 "\x01sid"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/wm-leb
 type 1 [:all [t0 t1 t2] [[:Arith :sub [:any [:no-summary "vs.reader/cursor-peek-byte"]] t1 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/wm-section" ["rd" "sid"] [1 :loop [["p" [2 :const 8]]] [3 :let "id" [4 :call "vs.reader/cursor-peek-byte" [5 :var "rd"] [6 :var "p"]] [7 :if [8 :any "no-axiom <"] [9 :const nil] [10 :let "r" [11 :call "vs.analyzer/wm-leb" [12 :var "rd"] [13 :any "no-axiom +"]] [14 :let "q" [15 :any "no-axiom form-nth"] [16 :let "e" [17 :any "no-axiom +"] [18 :if [19 :any "no-axiom ="] [20 :call "vs.analyzer/accumulator-2" [21 :var "q"] [22 :var "e"]] [23 :if [24 :any "no-axiom >"] [25 :recur [26 :var "e"]] [27 :const nil]]]]]]]]]]
-cost none :callee 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

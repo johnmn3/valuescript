@@ -3,10 +3,23 @@ name vs.macros/arr-push
 source src/vs/macros.vs
 span sha256:0cc37445c4d2b9926da5f69e33ce10eb922457c1fae967db6560f6cfda38757e 40
 module fn fn.wasm sha256:f05a0aeda6b7e355345baaf5d86550b1018fe3e36b6c5be05331e758af85705c 353 kind=1
+module meta meta.wasm sha256:af515eef7771ca439527e8d6054a874842adc4c4a2e2460207adde4a3a2625ed 662 kind=0
 leaf fn 0 "vs.macros/-form-conj"
+leaf meta 0 "vs.macros/arr-push"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01arr-push"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01x"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/arr-push" ["a" "x"] [1 :call "vs.macros/-form-conj" [2 :var "a"] [3 :var "x"]]]
-cost none :callee 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

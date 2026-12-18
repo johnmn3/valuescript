@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/f6-pa-cap!
 source src/vs/analyzer.vs
-span sha256:ad6ab85867bc63f37ede66a78b763bbe80cf29871c7884895d0adf321ac560e7 1353
-module fn fn.wasm sha256:d6e48eb6866d2172632f60c6bd1da9c89431b42dcfd29c18b7d0443696a00fa6 2169 kind=1
+span sha256:f89494056213e17414284b23c38da488672b4722e14dc84a71fadc07193c58a3 1461
+module fn fn.wasm sha256:a555b07dc32425bed9c20ba796fb286db3210cb97255f493b427ffa80f2add3a 2815 kind=1
+module meta meta.wasm sha256:9a8b96018895660f65ee4b1cc5314cc0f08bdac5aa30dadba3b94ec0e66c73f5 672 kind=0
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "/"
 leaf fn 2 "__f6cap"
@@ -12,21 +13,35 @@ leaf fn 5 "lookup-value"
 leaf fn 6 "deref"
 leaf fn 7 "vs.analyzer/reader-accum-new"
 leaf fn 8 "vs.analyzer/make-vector"
-leaf fn 9 "form-count"
-leaf fn 10 "js-nth"
-leaf fn 11 "values-equal"
-leaf fn 12 "vs.analyzer/reader-accum-push"
-leaf fn 13 "reset!"
-leaf fn 14 "vs.analyzer/f1-helpers"
-leaf fn 15 "do"
-leaf fn 16 "vs.analyzer/reader-symbol"
-leaf fn 17 "identity"
-leaf fn 18 "vs.macros/f6-cap-defn"
-leaf fn 19 "vs.analyzer/make-list"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "form-count"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "js-nth"
+leaf fn 13 "vs.core/num-equals"
+leaf fn 14 "vs.analyzer/reader-accum-push"
+leaf fn 15 "reset!"
+leaf fn 16 "vs.analyzer/f1-helpers"
+leaf fn 17 "do"
+leaf fn 18 "vs.analyzer/reader-symbol"
+leaf fn 19 "identity"
+leaf fn 20 "vs.macros/f6-cap-defn"
+leaf fn 21 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/f6-pa-cap!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-pa-cap!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01rf"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-acc-from
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-pa-cap!" ["rf" "ns"] [1 :let "capname" [2 :any "no-axiom str"] [3 :let "seen" [4 :if [5 :any "no-axiom nil?"] [6 :call "vs.analyzer/make-vector" [7 :call "vs.analyzer/reader-accum-new"]] [8 :any "dom deref"]] [9 :let "has" [10 :loop [["j" [11 :const 0]]] [12 :if [13 :any "no-axiom <"] [14 :if [15 :any "no-axiom ="] [16 :const :true] [17 :recur [18 :any "no-axiom +"]]] [19 :const :false]]] [20 :if [21 :var "has"] [22 :const nil] [23 :let "_" [24 :any "dom reset!"] [25 :let "_'1" [26 :let "cur" [27 :any "dom deref"] [28 :let "a" [29 :if [30 :any "no-axiom nil?"] [31 :call "vs.analyzer/reader-accum-push" [32 :call "vs.analyzer/reader-accum-new"] [33 :call "vs.analyzer/reader-symbol" [34 :const :other]]] [35 :call "vs.analyzer/f1-acc-from" [36 :var "cur"] [37 :const 0] [38 :any "no-axiom form-count"]]] [39 :any "dom reset!"]]] [40 :const nil]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

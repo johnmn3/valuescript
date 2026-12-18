@@ -2,15 +2,32 @@ vs-record 1
 name vs.jit-wasm/w5-emit-rel-pass
 source src/vs/jit_wasm.vs
 span sha256:f25bec1385634edc7297e7042cb8d61a91d53024fb4c826022c0d2fb0c2e85a8 230
-module fn fn.wasm sha256:e1114038bfb4836ff729d1ebc45d268592e29aff31068bef12ada6fb369f433c 626 kind=1
+module fn fn.wasm sha256:3ceca249d8711e8c0e55802516c82dfdd5480843ffe6c5a16a4f05cbb6bfb360 694 kind=1
+module meta meta.wasm sha256:676ea533c212a1cca16f716bfe961d0ed76f498e6392242d5c36c99da6e66c43 700 kind=0
 leaf fn 0 "vs.jit-wasm/windex"
 leaf fn 1 "vs.jit.wasm-builder/local-get"
 leaf fn 2 "vs.jit-wasm/w5-env-get"
-leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 3 "vs.core/num-le"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf meta 0 "vs.jit-wasm/w5-emit-rel-pass"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-emit-rel-pass"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01env"
+leaf meta 11 "\x01slot"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-hold-fi
-type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[t0 [:or :nil t1] t2] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-call"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-emit-rel-pass" ["mb" "env" "slot"] [1 :let "_" [2 :call "vs.jit.wasm-builder/local-get" [3 :var "mb"] [4 :call "vs.jit-wasm/windex" [5 :var "mb"] [6 :var "slot"]]] [7 :call "vs.jit.wasm-builder/wasm-buffer-call" [8 :var "mb"] [9 :any "no-axiom +"]]]]
-cost none :callee 4
+type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[t0 [:or :nil t1] t2] :keyword]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

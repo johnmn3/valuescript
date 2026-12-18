@@ -2,16 +2,29 @@ vs-record 1
 name vs.jit-wasm/w7i-pure-cap?
 source src/vs/jit_wasm.vs
 span sha256:52c938854e4319cbf600316850daf074b065278782adacf95a5d871e090864be 443
-module fn fn.wasm sha256:22d7f7070e6158b88b55dcb0c10dded1594f44c83aad39ad0db6f90bded1ef21 1118 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:523e60cd21c2e9aba9cc4fdaf9d5d9a537ee500cb056212d7a865a0dc0b5fb03 1422 kind=1
+module meta meta.wasm sha256:e5711530e1d26dc94799378687c1f734da0910b5fc88ff3f4f1c917b9c5c28e1 664 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "kind"
 leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "target"
-leaf fn 4 "vs.jit-wasm/w7i-pure-cap?"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "target"
+leaf fn 5 "vs.jit-wasm/w7i-pure-cap?"
+leaf meta 0 "vs.jit-wasm/w7i-pure-cap?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w7i-pure-cap?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-interop-kind
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w7i-pure-cap?" ["n"] [1 :let "tk" [2 :call "vs.jit-wasm/ir-type-key" [3 :var "n"]] [4 :if [5 :any "no-axiom ="] [6 :const :true] [7 :if [8 :let "or__0" [9 :any "no-axiom ="] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :let "or__1" [14 :any "no-axiom ="] [15 :if [16 :var "or__1"] [17 :var "or__1"] [18 :any "no-axiom ="]]]]] [19 :const :true] [20 :if [21 :any "no-axiom ="] [22 :if [23 :any "no-axiom ="] [24 :call "vs.jit-wasm/w7i-pure-cap?" [25 :call "vs.jit-wasm/ir-get" [26 :var "n"] [27 :const :other]]] [28 :const :false]] [29 :const :false]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

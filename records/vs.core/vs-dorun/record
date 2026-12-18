@@ -3,12 +3,24 @@ name vs.core/vs-dorun
 source src/vs/core.vs
 span sha256:ae3a66cdda8b7c2f568ead2b70c715ddb37fc418badb35fd6643cd3df8581c52 745
 module fn fn.wasm sha256:9b397719c9475957c838d7c29c2fb3261578e7ce87a3fb2cd3a9f083193e5d09 764 kind=1
+module meta meta.wasm sha256:845d8671dbb33c31263dd2d2c1818934adcae5a784ead2bcbde217e402ffa46c 649 kind=0
 leaf fn 0 "vs.core/vs-seq"
 leaf fn 1 "vs.core/cons-rest"
+leaf meta 0 "vs.core/vs-dorun"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-dorun"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/vs-next
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/vs-dorun" ["coll"] [1 :loop [["s" [2 :any "no-axiom vs.core/vs-seq"]]] [3 :if [4 :any "no-axiom nil?"] [5 :const nil] [6 :recur [7 :any "no-axiom vs.core/vs-next"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

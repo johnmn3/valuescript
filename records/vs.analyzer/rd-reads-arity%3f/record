@@ -2,20 +2,37 @@ vs-record 1
 name vs.analyzer/rd-reads-arity?
 source src/vs/analyzer.vs
 span sha256:05856e1413ba001fc432b3483e6384fa2c2ca9c3e44b0656c29b1808654f73af 160
-module fn fn.wasm sha256:73bd5bca61d59c0b19696d1e52f598d00c043b6b94b03eb3efffe6563a2a5d7f 1246 kind=1
+module fn fn.wasm sha256:55f6e1929ec50824cf165cceba2e72908c400b5ae63603f8fea19dca5dcf68d1 3370 kind=1
+module meta meta.wasm sha256:fcd2a64291e716be9f905abf526e6e80acd2ecbe4a0e6347db73a4d77ea49851 706 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/rd-binds"
-leaf fn 2 "values-equal"
-leaf fn 3 "form-count"
-leaf fn 4 "vs.analyzer/rd-reads?"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-double"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "form-count"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.analyzer/rd-reads?"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "vs.core/num-double"
+leaf meta 0 "vs.analyzer/rd-reads-arity?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rd-reads-arity?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01nm"
+leaf meta 11 "\x01sh"
+leaf meta 12 "\x01i"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/rd-reads-kids?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0 :boolean :long] :boolean]]]
 typed 0 any,any,any,long>any fn$t0
 typed 1 any,any,any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/rd-reads-arity?" ["x" "nm" "sh" "i"] [1 :let "b" [2 :call "vs.analyzer/rd-binds" [3 :any "no-axiom form-nth"] [4 :var "nm"]] [5 :if [6 :any "no-axiom ="] [7 :const :true] [8 :call "vs.analyzer/rd-reads-kids?" [9 :var "x"] [10 :var "nm"] [11 :if [12 :any "no-axiom ="] [13 :const :true] [14 :var "sh"]] [15 :any "no-axiom +"]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

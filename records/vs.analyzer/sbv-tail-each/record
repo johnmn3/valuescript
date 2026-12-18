@@ -1,25 +1,44 @@
 vs-record 1
 name vs.analyzer/sbv-tail-each
 source src/vs/analyzer.vs
-span sha256:a885e50b0ab80346f1697465eb502a98aec1ee8ffbf8252f2e0aa19d76f7b405 433
-module fn fn.wasm sha256:933f69b38355b46fc8624adc87bb9f3eddce987c7b945876aa79540c9ebaf46a 1832 kind=1
+span sha256:2f65c55c058825b06af8209617d7baa223605f8a87731d6d5519b1bd03679657 481
+module fn fn.wasm sha256:907b3cbd1fccd693898bd0b98272cdcff5bcdc54114b91d357682ba1042d2361 2439 kind=1
+module meta meta.wasm sha256:b230a4f9a2ee0282c8c68ea3a17bf1988f076f036fc42caa342bbff479985ea8 780 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-new"
-leaf fn 1 "form-count"
-leaf fn 2 "greater-or-equal"
-leaf fn 3 "less-than"
-leaf fn 4 "values-equal"
-leaf fn 5 "js-nth"
-leaf fn 6 "vs.analyzer/sbv-tail"
-leaf fn 7 "vs.analyzer/reader-accum-push"
-leaf fn 8 "vs.analyzer/make-list"
-leaf fn 9 "vs.analyzer/accumulator-1"
-leaf fn 10 "vs.core/rt-lng-bits"
-leaf fn 11 "vs.core/num-double"
-type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "form-nth"]] :long :long :long t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "form-count"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.core/num-ge"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "vs.core/num-bnot"
+leaf fn 7 "js-nth"
+leaf fn 8 "vs.analyzer/sbv-tail"
+leaf fn 9 "vs.analyzer/reader-accum-push"
+leaf fn 10 "vs.analyzer/make-list"
+leaf fn 11 "vs.analyzer/accumulator-1"
+leaf fn 12 "vs.core/num-double"
+leaf meta 0 "vs.analyzer/sbv-tail-each"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sbv-tail-each"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01from"
+leaf meta 11 "\x01step"
+leaf meta 12 "\x01stop"
+leaf meta 13 "\x01plan"
+leaf meta 14 "\x01scope"
+leaf meta 15 "\x01nsc"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] :long :long :long t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
 typed 0 any,long,long,any,any,any,any>any fn$t0
 typed 1 any,double,double,any,any,any,any>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/sbv-tail-each" ["x" "from" "step" "stop" "plan" "scope" "nsc"] [1 :loop [["i" [2 :const 0]] ["a" [3 :call "vs.analyzer/reader-accum-new"]]] [4 :if [5 :any "no-axiom <"] [6 :if [7 :let "and__0" [8 :any "no-axiom >="] [9 :if [10 :var "and__0"] [11 :let "and__1" [12 :any "no-axiom <"] [13 :if [14 :var "and__1"] [15 :any "no-axiom ="] [16 :var "and__1"]]] [17 :var "and__0"]]] [18 :let "r" [19 :call "vs.analyzer/sbv-tail" [20 :any "no-axiom form-nth"] [21 :var "plan"] [22 :var "scope"] [23 :var "nsc"]] [24 :if [25 :any "no-axiom nil?"] [26 :const nil] [27 :recur [28 :any "no-axiom +"] [29 :call "vs.analyzer/reader-accum-push" [30 :var "a"] [31 :any "no-axiom js-nth"]]]]] [32 :recur [33 :any "no-axiom +"] [34 :call "vs.analyzer/reader-accum-push" [35 :var "a"] [36 :any "no-axiom form-nth"]]]] [37 :call "vs.analyzer/accumulator-1" [38 :call "vs.analyzer/make-list" [39 :var "a"]]]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

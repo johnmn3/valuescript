@@ -1,16 +1,36 @@
 vs-record 1
 name vs.analyzer/cvw-sub-from
 source src/vs/analyzer.vs
-span sha256:1d1018f538b5d64a59e83d62621fd8dc77798882fec421a21365bfad3c6a5002 264
-module fn fn.wasm sha256:da3b79e6c9e4ae608b3b55c11638b68080254b3051da78fd937e941b9dd410e4 871 kind=1
+span sha256:deeb921734f8b58477e9d1777a3ab03a945f32caa5ce377fa3fbb1eec4f0584d 288
+module fn fn.wasm sha256:a0012487a8d8defcc9f10d896243cf77bb8e12b195a20e982549dc390d32186a 2022 kind=1
+module meta meta.wasm sha256:a7e21d356bab20ee76e792b8711fa5d35c6dc5c804daa8dc84c0617c920240bd 773 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/cvw-sub"
-leaf fn 4 "vs.analyzer/reader-accum-push"
-type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[[:any [:no-summary "form-nth"]] :long t0 t1 t2 [:or :nil t3] [:or :nil t4]] [:any [:no-summary "vs.analyzer/reader-accum-new"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cvw-sub-from" ["f" "from" "r" "sh" "temps" "scope" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 0]] ["a" [5 :call "vs.analyzer/reader-accum-new"]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :any "no-axiom +"] [10 :call "vs.analyzer/reader-accum-push" [11 :var "a"] [12 :if [13 :any "no-axiom <"] [14 :any "no-axiom form-nth"] [15 :call "vs.analyzer/cvw-sub" [16 :any "no-axiom form-nth"] [17 :var "r"] [18 :var "sh"] [19 :var "temps"] [20 :var "scope"] [21 :var "ns"]]]]] [22 :var "a"]]]]]
-cost none :any 2
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/cvw-sub"
+leaf fn 6 "vs.analyzer/reader-accum-push"
+leaf meta 0 "vs.analyzer/cvw-sub-from"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cvw-sub-from"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01from"
+leaf meta 11 "\x01r"
+leaf meta 12 "\x01sh"
+leaf meta 13 "\x01temps"
+leaf meta 14 "\x01scope"
+leaf meta 15 "\x01ns"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[[:any [:no-summary "form-nth"]] :long t0 t1 t2 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t3]] [:any [:no-summary "vs.analyzer/reader-accum-new"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,0 +1,32 @@
+vs-record 1
+name vs.jit.wasm-builder/meta-func-noted!
+source src/vs/jit/wasm_builder.vs
+span sha256:2d2ecd274cb691e7669be368e0863c69bf66cad9eb27d4fabf9cf71eeb98ec5e 74
+module fn fn.wasm sha256:28b4e0f368377f8510ddb0c5afa57ed7b6402ac854033658a12b0d7733ddeaac 1062 kind=1
+module meta meta.wasm sha256:b17690a3869af46b5b7a060e22ed94479766db95a4e0f23bdaa3645b108340e0 687 kind=0
+leaf fn 0 "vs.jit.wasm-builder/meta-pending"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "nth"
+leaf fn 4 "identical?"
+leaf fn 5 "assoc"
+leaf fn 6 "reset!"
+leaf meta 0 "vs.jit.wasm-builder/meta-func-noted!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-builder"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01meta-func-noted!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+inline vs.jit.wasm-builder/meta-armed
+inline vs.jit.wasm-builder/meta-set!
+type 1 [:all [t0] [] [:fn [[t0] :nil]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,21 +2,36 @@ vs-record 1
 name vs.analyzer/ses-file-work?
 source src/vs/analyzer.vs
 span sha256:ff6426f0741dafdffc144364dd596dae810b978d049e14561047a410fe0e1b20 430
-module fn fn.wasm sha256:6d3832389b77c0fdbf1c84485732e0717ff9bdfbfbfe7bdda532f1eb11408dc2 1361 kind=1
+module fn fn.wasm sha256:4a9fad7ac6448544c47a92fad1b339f0c384d481c874cd162741e897740a77f6 1501 kind=1
+module meta meta.wasm sha256:2a05b3e12bdcfe6844e4738225e2a24eab6ab9398bf2427cb4b9a2554ee79ab2 684 kind=0
 leaf fn 0 "vs.analyzer/ses-file-defs"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "count"
-leaf fn 4 "vs.analyzer/ses-io-form?"
-leaf fn 5 "nth"
-leaf fn 6 "vs.analyzer/rd-reads?"
-leaf fn 7 "identity"
-leaf fn 8 "js-nth"
-leaf fn 9 "conj"
-leaf fn 10 "reset!"
+leaf fn 3 "vs.core/rt-count-raw"
+leaf fn 4 "vs.core/char-count"
+leaf fn 5 "vs.analyzer/ses-io-form?"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "nth"
+leaf fn 8 "vs.analyzer/rd-reads?"
+leaf fn 9 "identity"
+leaf fn 10 "js-nth"
+leaf fn 11 "conj"
+leaf fn 12 "reset!"
+leaf meta 0 "vs.analyzer/ses-file-work?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ses-file-work?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01init"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "form-nth"]]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ses-file-work?" ["form" "init"] [1 :let "v" [2 :any "dom deref"] [3 :let "n" [4 :any "no-axiom count"] [5 :let "w" [6 :if [7 :call "vs.analyzer/ses-io-form?" [8 :var "init"]] [9 :const :true] [10 :loop [["i" [11 :const 0]]] [12 :if [13 :any "no-axiom <"] [14 :if [15 :call "vs.analyzer/rd-reads?" [16 :var "init"] [17 :any "dom nth"] [18 :const :false]] [19 :const :true] [20 :recur [21 :any "no-axiom +"]]] [22 :const :false]]]] [23 :if [24 :var "w"] [25 :let "_" [26 :if [27 :any "no-axiom reader-symbol?"] [28 :any "dom reset!"] [29 :const nil]] [30 :const :true]] [31 :const :false]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

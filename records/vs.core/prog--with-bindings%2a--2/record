@@ -1,10 +1,11 @@
 vs-record 1
 name vs.core/prog--with-bindings*--2
 source src/vs/core.vs
-span sha256:3e341c2ee909410ba7279924a57f12a1cfbaac61331126cf54b58a83eb7ea337 149
+span sha256:07de70886751890cb6f1b9ee33fade4608bcc8d563fb96412e2f22a31981b879 181
 module fn fn.wasm sha256:0c35e3da6fc9c7264b5233705c0840b7550a6ce21f95d2855454fdd5fed3f49e 508 kind=1
 module clo-ee2983d5dcad2f34 clo-ee2983d5dcad2f34.wasm sha256:8f1a229bcd2537b880ab779375e78b2b9d9c5687b293b5a1cfb439331c6c1c80 347 kind=1 cid=clo-ee2983d5dcad2f34 capc=1 argc=0
 module clo-d52fcbc267d4a9c4 clo-d52fcbc267d4a9c4.wasm sha256:c0dc8525be097bc56a6a1bd467c3e0d897898758216bf25417d3f741964dde47 384 kind=1 cid=clo-d52fcbc267d4a9c4 capc=0 argc=0
+module meta meta.wasm sha256:44b9d6cd7e8370d0c756439b52b9c5a6827a38e58bd6cc249e80591703513481 688 kind=0
 leaf fn 0 "vs.core/rt-bind-push"
 leaf fn 1 "clo-ee2983d5dcad2f34"
 leaf fn 2 "vs.core/rt-nil"
@@ -13,9 +14,21 @@ leaf fn 4 "vs.core/prog--try-runtime"
 leaf clo-ee2983d5dcad2f34 0 "vs.core/rt-call0"
 leaf clo-d52fcbc267d4a9c4 0 "vs.core/prog-h-tbox-drop!"
 leaf clo-d52fcbc267d4a9c4 1 "vs.core/rt-bind-pop"
+leaf meta 0 "vs.core/prog--with-bindings*--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--with-bindings*--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "\x01f"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-map0"]] [:fn [[] [:any [:no-summary "vs.core/rt-vec0"]]]]] [:any [:no-summary "vs.core/rt-rethrow"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--with-bindings*--2" ["m" "f"] [1 :let "_" [2 :any "no-axiom vs.core/rt-bind-push"] [3 :any "no-axiom vs.core/prog--try-runtime"]]]
-cost none :any 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,16 +1,37 @@
 vs-record 1
 name vs.ir/-ir-hb-w
 source src/vs/ir.vs
-span sha256:0b8ad0e489d7218f32bd1b36b33d62504c3cbf8749cea4da4bb8b2d9f2ca7c77 440
-module fn fn.wasm sha256:d36d0385c940980b3d2ff1cdf05b423c12ee1b7743e5ba653ace8f01152bb609 1261 kind=1
-leaf fn 0 "vs.ir/-ir-hb-byte"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-double"
+span sha256:757353470c27bb6c397c7b638412d30ec11fcaf1786191267ec16da699a4c5d2 462
+module fn fn.wasm sha256:01bf19dd33a8176e4f233aabf238b949d2a24c0a2d9ba8fcc1aa893534d78e50 2994 kind=1
+module meta meta.wasm sha256:3774148a3ecb86be9d1ba0310464b96b3e5a432b08b3e1f35249e17fa0181af0 783 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.ir/-ir-hb-byte"
+leaf fn 2 "vs.core/num-bnot"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "vs.core/num-double"
+leaf meta 0 "vs.ir/-ir-hb-w"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.ir"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-ir-hb-w"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "big-endian word j of the 64-byte block at `base`."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01buf"
+leaf meta 12 "\x01n"
+leaf meta 13 "\x01base"
+leaf meta 14 "\x01j"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline vs.ir/-ir-i32
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t1 :long t2] [:Arith :add t2 :long t3] [:Arith :mul :long t4 :long] [:Arith :mul :long t5 :long] [:Arith :sub :long t2 t4] [:Arith :sub :long t3 t5]] [:fn [[t0 :long t1 :long] :long]]]
 typed 0 any,long,long,long>long fn$t0
 typed 1 any,long,double,long>long fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.ir/-ir-hb-w" ["buf" "n" "base" "j"] [1 :let "p" [2 :any "no-axiom +"] [3 :any "no-axiom bit-or"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

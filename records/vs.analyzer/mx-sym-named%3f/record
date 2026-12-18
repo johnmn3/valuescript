@@ -2,11 +2,24 @@ vs-record 1
 name vs.analyzer/mx-sym-named?
 source src/vs/analyzer.vs
 span sha256:37c9edd960e6dcbb93ee43d051c8fcd9db26f0f14104fa6f18355e0d0fcac9d8 110
-module fn fn.wasm sha256:e0e3e4b1a19791b831fdfba6369b65ce5d2935b5a240d979977a3e1fe978e857 721 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:0a27b8ccc7b376c1718f1e09fbf53bdcfd09a0d42fd08049a1daa45799e86648 743 kind=1
+module meta meta.wasm sha256:a49191b05bbc8b01fab4cf136a90a011fd18fd06ae7fd00b8934a13ea10421bc 677 kind=0
+leaf fn 0 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/mx-sym-named?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mx-sym-named?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01nm"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/mx-sym-named?" ["x" "nm"] [1 :let "and__0" [2 :any "no-axiom reader-symbol?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom nil?"] [7 :if [8 :var "and__1"] [9 :any "no-axiom ="] [10 :var "and__1"]]] [11 :var "and__0"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

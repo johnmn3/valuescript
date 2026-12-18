@@ -2,13 +2,28 @@ vs-record 1
 name vs.core/prog-h-xf-par-safe?
 source src/vs/core.vs
 span sha256:e0de908edcb462efc60e9da4285bc2f564f316e8822c27526b3092326f1a7851 327
-module fn fn.wasm sha256:f1f75157c4991e85437c725e655d61d891b48292b9aa74fa3e6f1945df8a2469 396 kind=1
+module fn fn.wasm sha256:4689475bcf5175241cfac2a171f42766638ed50630591a01fdb0986ce818f0f2 394 kind=1
+module meta meta.wasm sha256:0cb76f3e49c49120e1e955c6b541482be443266d464644cb3e73fc70fc87e33e 969 kind=0
 leaf fn 0 "vs.core/prog-h-xf-recipe"
 leaf fn 1 "\x02:stateless"
-leaf fn 2 "values-equal"
+leaf fn 2 "identical?"
+leaf meta 0 "vs.core/prog-h-xf-par-safe?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-xf-par-safe?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "The recipe column's stateless row (F6c-3): true iff every stage of xf is\x0a  :stateless. This was the boolean the column grew from \xe2\x80\x94 its callers\x0a  (par-xf-apply's classifier, L06 C17) keep their exact answers by reading the\x0a  column through this row."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01xf"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-xf-par-safe?" ["xf"] [1 :any "no-axiom ="]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,17 +2,33 @@ vs-record 1
 name vs.analyzer/zh-site-or-spine
 source src/vs/analyzer.vs
 span sha256:3bfc77751dafccf39cbbddb4c0fb27787b3c4b621582325fc64562f89650f39d 280
-module fn fn.wasm sha256:32c0ac640095e7ecf89a1aa62dcee06292aeb10b2c3c8ed0dfab725478d05bbb 1255 kind=1
+module fn fn.wasm sha256:b6683eee39d38365e3457f306a321839d1520cd7c5d39ca4923404dacf517155 3208 kind=1
+module meta meta.wasm sha256:d1e47c8f6ee7d68c152bb487445df38d015828dd862f115c490f113df2f29d92 713 kind=0
 leaf fn 0 "vs.analyzer/zh-site"
 leaf fn 1 "reduce"
-leaf fn 2 "values-equal"
-leaf fn 3 "count"
-leaf fn 4 "last"
-leaf fn 5 "vs.analyzer/zh-sp-site"
-leaf fn 6 "vs.analyzer/rm-site"
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/zh-site-or-spine" ["f" "locals" "ns" "hn"] [1 :let "s" [2 :call "vs.analyzer/zh-site" [3 :var "f"] [4 :var "locals"] [5 :var "ns"]] [6 :if [7 :any "no-axiom not"] [8 :var "s"] [9 :let "sp" [10 :if [11 :let "or__0" [12 :any "no-axiom ="] [13 :if [14 :var "or__0"] [15 :var "or__0"] [16 :let "or__1" [17 :any "no-axiom ="] [18 :if [19 :var "or__1"] [20 :var "or__1"] [21 :any "no-axiom ="]]]]] [22 :call "vs.analyzer/zh-sp-site" [23 :var "f"] [24 :var "locals"] [25 :var "ns"]] [26 :const nil]] [27 :if [28 :any "no-axiom nil?"] [29 :if [30 :any "no-axiom ="] [31 :call "vs.analyzer/rm-site" [32 :var "f"] [33 :var "locals"] [34 :var "ns"]] [35 :const nil]] [36 :var "sp"]]]]]]
-cost none :callee 2
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "count"
+leaf fn 5 "last"
+leaf fn 6 "vs.analyzer/zh-sp-site"
+leaf fn 7 "vs.analyzer/rm-site"
+leaf meta 0 "vs.analyzer/zh-site-or-spine"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01zh-site-or-spine"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01locals"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01hn"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

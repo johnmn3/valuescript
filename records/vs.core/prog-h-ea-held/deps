@@ -1,6 +1,12 @@
+clojure.core/merge
 js/kr.runtime_deref
+list
+vs.core/prog-h-def-meta!
 vs.core/rt-atom-mark!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
 vs.core/rt-str?
+vs.core/rt-var-of-fn
 vs.core/rt-win-fresh?
 vs.core/rt-win-open
 vs.core/rt-win-q1

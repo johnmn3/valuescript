@@ -2,15 +2,28 @@ vs-record 1
 name vs.analyzer/rd-em-map?
 source src/vs/analyzer.vs
 span sha256:dc9246df1087990ca9cf60064a93c89effed2678cb55ada7bcdd1d857bea7818 187
-module fn fn.wasm sha256:86d86ac47a9e1bcd3549db09fba932edf5fa4583caea29eea0b4e301c7cd3a23 1041 kind=1
+module fn fn.wasm sha256:9730c379a0df579fd32b7ef892f79b8c59caf5413bff534c9f18c830f01c6e37 1063 kind=1
+module meta meta.wasm sha256:0a3bdb4809c25756dafcd0d96052cc079e9c0fa53a8683cf63a510a21af95946 671 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
 leaf fn 3 "vs.analyzer/f1-qname"
 leaf fn 4 "clojure.core/map"
+leaf meta 0 "vs.analyzer/rd-em-map?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rd-em-map?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/rd-em-map?" ["x" "ns"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :any "no-axiom ="] [5 :const :false]] [6 :if [7 :any "no-axiom reader-symbol?"] [8 :any "no-axiom ="] [9 :const :false]] [10 :const :false]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,16 +2,30 @@ vs-record 1
 name vs.analyzer/f6u-def-ent
 source src/vs/analyzer.vs
 span sha256:4bc3422aeeaf012ef7da8a372e75b9b7e8cc352aa9e99d057239fd0d448388fb 328
-module fn fn.wasm sha256:68e5363aad7b65f551f744371e528ed63888403aecfbee32087f21f6214cd009 942 kind=1
+module fn fn.wasm sha256:19b70842a2c643a70cb478b41b0f2b7e35e8a419f04beec665ed1d0757dd6016 2235 kind=1
+module meta meta.wasm sha256:b8f9bfb004ec4c9634e3c9539de9215ec91792348464dfcb5bfa38e012a450d7 664 kind=0
 leaf fn 0 "vs.analyzer/agg-defs"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "form-count"
-leaf fn 4 "js-nth"
-leaf fn 5 "values-equal"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "form-count"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "js-nth"
+leaf fn 7 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/f6u-def-ent"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6u-def-ent"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01qname"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "form-nth"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6u-def-ent" ["qname"] [1 :let "defs" [2 :any "dom deref"] [3 :if [4 :any "no-axiom nil?"] [5 :const nil] [6 :loop [["i" [7 :const 0]]] [8 :if [9 :any "no-axiom <"] [10 :let "e" [11 :any "no-axiom form-nth"] [12 :if [13 :any "no-axiom ="] [14 :var "e"] [15 :recur [16 :any "no-axiom +"]]]] [17 :const nil]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

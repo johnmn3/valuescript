@@ -2,34 +2,53 @@ vs-record 1
 name vs.macros/binding-core
 source src/vs/macros.vs
 span sha256:905b5624d59a793815c1a03a14c69e0472f7ec7ca50e23a8ac6114351983dec7 1204
-module fn fn.wasm sha256:922eabc5afdefa343578a9af843eb123ab33a1dde524e100f11666c40d2a5203 5443 kind=1
+module fn fn.wasm sha256:a1a7b98fc0a525b4de5d6d640ef47ac2bf41f445ec8a3c3aaceffda0acbf61ad 11696 kind=1
+module meta meta.wasm sha256:a5b75281cd7f6b2cbe00edcd2f78c0e710322717d709568df53618c4c6965732 680 kind=0
 leaf fn 0 "vs.form-runtime/isVector"
 leaf fn 1 "vs.form-runtime/formCount"
-leaf fn 2 "vs.macros/-even?"
+leaf fn 2 "vs.core/num-bnot"
 leaf fn 3 "java.lang.IllegalArgumentException"
 leaf fn 4 "binding requires a vector of even number of forms"
 leaf fn 5 "vs.core/prog-h-throwable"
 leaf fn 6 "throw-error"
 leaf fn 7 "vs.kernel-collections/reader_accum_new"
 leaf fn 8 "vs.form-runtime/isList"
-leaf fn 9 "vs.macros/-fnth"
-leaf fn 10 "vs.kernel-collections/reader_accum_push"
-leaf fn 11 "vs.form-runtime/makeVector"
-leaf fn 12 "var"
-leaf fn 13 "vs.reader-host/sym"
-leaf fn 14 "vs.form-runtime/makeList"
-leaf fn 15 "vs.macros/-form-conj2"
-leaf fn 16 "do"
-leaf fn 17 "push-thread-bindings"
-leaf fn 18 "hash-map"
-leaf fn 19 "clojure.core"
-leaf fn 20 "try"
-leaf fn 21 "vs.macros/one-or-do"
-leaf fn 22 "finally"
-leaf fn 23 "pop-thread-bindings"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "vs.macros/-fnth"
+leaf fn 12 "vs.kernel-collections/reader_accum_push"
+leaf fn 13 "vs.form-runtime/makeVector"
+leaf fn 14 "var"
+leaf fn 15 "vs.reader-host/sym"
+leaf fn 16 "vs.form-runtime/makeList"
+leaf fn 17 "vs.macros/-form-conj2"
+leaf fn 18 "do"
+leaf fn 19 "push-thread-bindings"
+leaf fn 20 "hash-map"
+leaf fn 21 "clojure.core"
+leaf fn 22 "try"
+leaf fn 23 "vs.macros/one-or-do"
+leaf fn 24 "finally"
+leaf fn 25 "pop-thread-bindings"
+leaf meta 0 "vs.macros/binding-core"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01binding-core"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bindings"
+leaf meta 10 "\x01body"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-into
 inline vs.macros/-acc1
 inline vs.macros/-core-sym
+inline vs.macros/-even?
 inline vs.macros/-list1
 inline vs.macros/-list2
 inline vs.macros/-list3
@@ -38,8 +57,5 @@ inline vs.macros/-sym
 inline vs.macros/-throw-err
 inline vs.macros/-vec0
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/binding-core" ["bindings" "body"] [1 :if [2 :any "no-axiom not"] [3 :call "vs.macros/-throw-err" [4 :const :other]] [5 :let "n" [6 :call "vs.form-runtime/formCount" [7 :var "bindings"]] [8 :let "pairs" [9 :loop [["i" [10 :const 0]] ["acc" [11 :call "vs.macros/-vec0"]]] [12 :if [13 :any "no-axiom <"] [14 :recur [15 :any "no-axiom +"] [16 :call "vs.macros/-form-conj2" [17 :var "acc"] [18 :call "vs.macros/-list2" [19 :call "vs.macros/-sym" [20 :const :other]] [21 :call "vs.macros/-fnth" [22 :var "bindings"] [23 :var "i"]]] [24 :call "vs.macros/-fnth" [25 :var "bindings"] [26 :any "no-axiom +"]]]] [27 :var "acc"]]] [28 :call "vs.macros/-list3" [29 :call "vs.macros/-sym" [30 :const :other]] [31 :call "vs.macros/-list2" [32 :call "vs.macros/-sym" [33 :const :other]] [34 :call "vs.macros/-make-list" [35 :call "vs.macros/-acc-into" [36 :call "vs.macros/-acc1" [37 :call "vs.macros/-core-sym" [38 :const :other]]] [39 :var "pairs"]]]] [40 :call "vs.macros/-list3" [41 :call "vs.macros/-sym" [42 :const :other]] [43 :call "vs.macros/one-or-do" [44 :var "body"]] [45 :call "vs.macros/-list2" [46 :call "vs.macros/-sym" [47 :const :other]] [48 :call "vs.macros/-list1" [49 :call "vs.macros/-sym" [50 :const :other]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

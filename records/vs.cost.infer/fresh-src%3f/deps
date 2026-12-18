@@ -1,8 +1,14 @@
-=
+clojure.core/merge
 clojure.core/nth
 conj
 get
+list
+vs.core/num-equals
 vs.core/num-integer?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.cost.infer/in?
 vs.cost.infer/m-has?
 vs.cost.infer/scalar

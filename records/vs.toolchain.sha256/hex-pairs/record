@@ -2,16 +2,29 @@ vs-record 1
 name vs.toolchain.sha256/hex-pairs
 source src/vs/toolchain/sha256.vs
 span sha256:aadb6e8449c4cfc0f7b624ab18bfe619758bd979bf9ce7526e7cf28c561568d4 466
-module value value.wasm sha256:401c47583aff5945d636b49d10cb5eb6d49e830c023dc2dea67f0889c7aa5760 728 kind=2
+module value value.wasm sha256:1ef944403f3f7ad47e201b6bb8a45d7c0b20526fc0911b0697c3256846b49409 964 kind=2
+module meta meta.wasm sha256:e9ba6ae90660098f457ffb5a060fee57d478326a2160696d4d8ce354d7585f44 631 kind=0
 leaf value 0 "make-array"
 leaf value 1 "vs.toolchain.sha256/hex-digits"
 leaf value 2 "lookup-value"
-leaf value 3 "subs"
-leaf value 4 "str"
-leaf value 5 "aset"
+leaf value 3 "vs.core/rt-lng-bits"
+leaf value 4 "vs.core/rt-text-subs3"
+leaf value 5 "str"
+leaf value 6 "vs.core/rt-store!"
+leaf value 7 "vs.core/rt-acc-set"
+leaf value 8 "aset"
+leaf meta 0 "vs.toolchain.sha256/hex-pairs"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.toolchain.sha256"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01hex-pairs"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 [:any [:no-summary "make-array"]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.toolchain.sha256/hex-pairs" [] [1 :any "no typed core"]]
-cost none :any 1
-layout none
+layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

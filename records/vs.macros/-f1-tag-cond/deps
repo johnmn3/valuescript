@@ -1,0 +1,17 @@
+clojure.core/merge
+list
+nil?
+reader-keyword?
+vs.core/num-add
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.form-runtime/formCount
+vs.macros/-f1-reduced-in?
+vs.macros/-f1-tag-tail
+vs.macros/-fnth
+vs.macros/-list4
+vs.macros/-sym
+vs.macros/defn-core

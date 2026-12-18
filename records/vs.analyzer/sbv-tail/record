@@ -2,36 +2,54 @@ vs-record 1
 name vs.analyzer/sbv-tail
 source src/vs/analyzer.vs
 span sha256:905934af76f2d74d8cacbb5b1b0865992f35f8a08ed0011b9e4060d0d67eb761 1392
-module fn fn.wasm sha256:cd80b890bc3e5976a5b0cf10bce20c8a731258e5c02edb2eb3eb772163a3d636 4647 kind=1
+module fn fn.wasm sha256:2bf7e08c8eb2f34aa63424d2227663e7142507601e69ee28749905bba2686878 5049 kind=1
+module meta meta.wasm sha256:21822248b916dd43242f761662ad228e986e2e5ab63c2c3fb8ca64a40d2cfe01 699 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "clojure.core"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.analyzer/local-head?"
-leaf fn 5 "vs.analyzer/mx-macro-for-head"
-leaf fn 6 "vs.analyzer/carried-macro-qname"
-leaf fn 7 "recur"
-leaf fn 8 "vs.analyzer/iife-sym-in?"
-leaf fn 9 "vs.analyzer/accumulator-1"
-leaf fn 10 "vs.analyzer/sbv-recur"
-leaf fn 11 "loop"
-leaf fn 12 "loop*"
-leaf fn 13 "fn"
-leaf fn 14 "fn*"
-leaf fn 15 "quote"
-leaf fn 16 "vs.analyzer/sbv-last-head?"
-leaf fn 17 "vs.analyzer/sbv-tail-each"
-leaf fn 18 "if"
-leaf fn 19 "if-not"
-leaf fn 20 "if-let"
-leaf fn 21 "if-some"
-leaf fn 22 "cond"
-leaf fn 23 "case"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "clojure.core"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.analyzer/local-head?"
+leaf fn 6 "vs.analyzer/mx-macro-for-head"
+leaf fn 7 "vs.analyzer/carried-macro-qname"
+leaf fn 8 "recur"
+leaf fn 9 "vs.analyzer/iife-sym-in?"
+leaf fn 10 "vs.analyzer/accumulator-1"
+leaf fn 11 "vs.analyzer/sbv-recur"
+leaf fn 12 "loop"
+leaf fn 13 "loop*"
+leaf fn 14 "fn"
+leaf fn 15 "fn*"
+leaf fn 16 "quote"
+leaf fn 17 "vs.analyzer/sbv-last-head?"
+leaf fn 18 "vs.core/num-sub"
+leaf fn 19 "vs.analyzer/sbv-tail-each"
+leaf fn 20 "if"
+leaf fn 21 "if-not"
+leaf fn 22 "if-let"
+leaf fn 23 "if-some"
+leaf fn 24 "cond"
+leaf fn 25 "case"
+leaf fn 26 "vs.core/num-bnot"
+leaf meta 0 "vs.analyzer/sbv-tail"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sbv-tail"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01plan"
+leaf meta 11 "\x01scope"
+leaf meta 12 "\x01nsc"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/sbv-if-head?
 inline vs.analyzer/sbv-own-recur-head?
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:or :nil t1] [:or :nil t2]] [:or :nil t3]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/sbv-tail" ["x" "plan" "scope" "nsc"] [1 :if [2 :any "no-axiom form-list?"] [3 :let "n" [4 :any "no-axiom form-count"] [5 :let "h" [6 :if [7 :any "no-axiom >"] [8 :any "no-axiom form-nth"] [9 :const nil]] [10 :let "nm" [11 :if [12 :let "and__0" [13 :any "no-axiom reader-symbol?"] [14 :if [15 :var "and__0"] [16 :let "and__1" [17 :let "or__0" [18 :any "no-axiom nil?"] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :any "no-axiom ="]]] [23 :if [24 :var "and__1"] [25 :any "no-axiom not"] [26 :var "and__1"]]] [27 :var "and__0"]]] [28 :any "no-axiom reader-symbol-name"] [29 :const nil]] [30 :let "um" [31 :if [32 :any "no-axiom reader-symbol?"] [33 :let "or__0'1" [34 :any "no-axiom not"] [35 :if [36 :var "or__0'1"] [37 :var "or__0'1"] [38 :any "no-axiom not"]]] [39 :const :false]] [40 :if [41 :var "um"] [42 :const nil] [43 :if [44 :any "no-axiom nil?"] [45 :if [46 :call "vs.analyzer/iife-sym-in?" [47 :var "x"] [48 :const :other]] [49 :const nil] [50 :call "vs.analyzer/accumulator-1" [51 :var "x"]]] [52 :if [53 :any "no-axiom ="] [54 :call "vs.analyzer/sbv-recur" [55 :var "x"] [56 :var "plan"]] [57 :if [58 :call "vs.analyzer/sbv-own-recur-head?" [59 :var "nm"]] [60 :call "vs.analyzer/accumulator-1" [61 :var "x"]] [62 :if [63 :call "vs.analyzer/sbv-last-head?" [64 :var "nm"]] [65 :if [66 :any "no-axiom >"] [67 :call "vs.analyzer/sbv-tail-each" [68 :var "x"] [69 :any "no-axiom -"] [70 :const 1] [71 :var "n"] [72 :var "plan"] [73 :var "scope"] [74 :var "nsc"]] [75 :call "vs.analyzer/accumulator-1" [76 :var "x"]]] [77 :if [78 :call "vs.analyzer/sbv-if-head?" [79 :var "nm"]] [80 :call "vs.analyzer/sbv-tail-each" [81 :var "x"] [82 :const 2] [83 :const 1] [84 :const 4] [85 :var "plan"] [86 :var "scope"] [87 :var "nsc"]] [88 :if [89 :any "no-axiom ="] [90 :call "vs.analyzer/sbv-tail-each" [91 :var "x"] [92 :const 2] [93 :const 2] [94 :var "n"] [95 :var "plan"] [96 :var "scope"] [97 :var "nsc"]] [98 :if [99 :any "no-axiom ="] [100 :let "r" [101 :call "vs.analyzer/sbv-tail-each" [102 :var "x"] [103 :const 3] [104 :const 2] [105 :if [106 :any "no-axiom ="] [107 :var "n"] [108 :any "no-axiom -"]] [109 :var "plan"] [110 :var "scope"] [111 :var "nsc"]] [112 :if [113 :let "or__0'2" [114 :any "no-axiom nil?"] [115 :if [116 :var "or__0'2"] [117 :var "or__0'2"] [118 :any "no-axiom ="]]] [119 :var "r"] [120 :call "vs.analyzer/sbv-tail-each" [121 :any "no-axiom js-nth"] [122 :any "no-axiom -"] [123 :const 1] [124 :var "n"] [125 :var "plan"] [126 :var "scope"] [127 :var "nsc"]]]] [128 :if [129 :call "vs.analyzer/iife-sym-in?" [130 :var "x"] [131 :const :other]] [132 :const nil] [133 :call "vs.analyzer/accumulator-1" [134 :var "x"]]]]]]]]]]]]]]] [135 :call "vs.analyzer/accumulator-1" [136 :var "x"]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1]] [:or :nil t2]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

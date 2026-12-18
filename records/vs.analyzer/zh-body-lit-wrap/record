@@ -1,24 +1,38 @@
 vs-record 1
 name vs.analyzer/zh-body-lit-wrap
 source src/vs/analyzer.vs
-span sha256:2ed7a7c45299d8e8787fdd968e89431f15301451de84f96e34a7997e9549632e 1011
-module fn fn.wasm sha256:4bbdfe2ac181c38474682d80a7ad53a54299ddf85be48b48b9c5e975baff0165 3054 kind=1
+span sha256:712c2b56780a380614947c19d6032261fbb72e1745f1987f8b74ab39fbf58cfc 1107
+module fn fn.wasm sha256:701a8847ffd60733e608a3b56b8020fe353661bd70326526939e88c6b2d37ac8 3316 kind=1
+module meta meta.wasm sha256:e60a471a3a9563e690b43c87d88c539bc332b3938eaf3a59215056a634c32712 670 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "js-nth"
 leaf fn 3 "vs.analyzer/reader-accum-push"
-leaf fn 4 "greater-than"
-leaf fn 5 "vs.analyzer/zh-body-lit-wrap"
-leaf fn 6 "values-equal"
-leaf fn 7 "vs.analyzer/zh-has?"
-leaf fn 8 "do"
-leaf fn 9 "vs.reader-host/sym"
-leaf fn 10 "vs.analyzer/accumulator-2"
-leaf fn 11 "vs.analyzer/make-list"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/num-gt"
+leaf fn 7 "vs.analyzer/zh-body-lit-wrap"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "vs.analyzer/zh-has?"
+leaf fn 10 "do"
+leaf fn 11 "vs.reader-host/sym"
+leaf fn 12 "vs.analyzer/accumulator-2"
+leaf fn 13 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/zh-body-lit-wrap"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01zh-body-lit-wrap"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/zh-l
 type 1 [:fn [[[:any [:no-summary "form-nth"]]] [:any [:no-summary "vs.analyzer/make-list"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/zh-body-lit-wrap" ["f"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 1]] ["out" [5 :call "vs.analyzer/reader-accum-push" [6 :call "vs.analyzer/reader-accum-new"] [7 :any "no-axiom form-nth"]]] ["seen-params" [8 :const :false]] ["wrapped" [9 :const :false]]] [10 :if [11 :any "no-axiom <"] [12 :let "x" [13 :any "no-axiom form-nth"] [14 :if [15 :let "and__0" [16 :any "no-axiom not"] [17 :if [18 :var "and__0"] [19 :any "no-axiom form-vector?"] [20 :var "and__0"]]] [21 :recur [22 :any "no-axiom +"] [23 :call "vs.analyzer/reader-accum-push" [24 :var "out"] [25 :var "x"]] [26 :const :true] [27 :var "wrapped"]] [28 :if [29 :let "and__0'1" [30 :any "no-axiom not"] [31 :if [32 :var "and__0'1"] [33 :let "and__1" [34 :any "no-axiom form-list?"] [35 :if [36 :var "and__1"] [37 :let "and__2" [38 :any "no-axiom >"] [39 :if [40 :var "and__2"] [41 :any "no-axiom form-vector?"] [42 :var "and__2"]]] [43 :var "and__1"]]] [44 :var "and__0'1"]]] [45 :let "w" [46 :call "vs.analyzer/zh-body-lit-wrap" [47 :var "x"]] [48 :recur [49 :any "no-axiom +"] [50 :call "vs.analyzer/reader-accum-push" [51 :var "out"] [52 :var "w"]] [53 :const :false] [54 :let "or__0" [55 :var "wrapped"] [56 :if [57 :var "or__0"] [58 :var "or__0"] [59 :any "no-axiom not"]]]]] [60 :if [61 :any "no-axiom not"] [62 :recur [63 :any "no-axiom +"] [64 :call "vs.analyzer/reader-accum-push" [65 :var "out"] [66 :var "x"]] [67 :const :false] [68 :var "wrapped"]] [69 :if [70 :let "and__0'2" [71 :let "or__0'1" [72 :any "no-axiom form-vector?"] [73 :if [74 :var "or__0'1"] [75 :var "or__0'1"] [76 :any "no-axiom form-map?"]]] [77 :if [78 :var "and__0'2"] [79 :call "vs.analyzer/zh-has?" [80 :var "x"]] [81 :var "and__0'2"]]] [82 :recur [83 :any "no-axiom +"] [84 :call "vs.analyzer/reader-accum-push" [85 :var "out"] [86 :call "vs.analyzer/zh-l" [87 :call "vs.analyzer/accumulator-2" [88 :call "vs.reader-host/sym" [89 :const :other] [90 :const nil]] [91 :var "x"]]]] [92 :const :true] [93 :const :true]] [94 :recur [95 :any "no-axiom +"] [96 :call "vs.analyzer/reader-accum-push" [97 :var "out"] [98 :var "x"]] [99 :const :true] [100 :var "wrapped"]]]]]]] [101 :if [102 :var "wrapped"] [103 :call "vs.analyzer/make-list" [104 :var "out"]] [105 :var "f"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,6 +1,12 @@
+clojure.core/merge
+list
 nil?
 nth
 ref-instance?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.ir/__vs-mkRef
 vs.ir/__vs-posInt
 vs.macros/cond-core

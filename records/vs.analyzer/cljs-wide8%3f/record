@@ -1,22 +1,36 @@
 vs-record 1
 name vs.analyzer/cljs-wide8?
 source src/vs/analyzer.vs
-span sha256:67033c7fb359189f552ad1feddfc22933078d54d6fa3a6d5080b2de18bed7845 356
-module fn fn.wasm sha256:2e9fc57e7118b1fa3d3d6371338e9899381060571e6ce5d0af2507a61b57b8f4 2186 kind=1
+span sha256:5881e3a997fbc3c8a40696f1445de6e5fb91b656b5394d0a705e7f65652bb7fb 368
+module fn fn.wasm sha256:54d8d16ccb7b8b3e5ca16e0551d5ae070067f7ad646b09cd714cbb27a30308e3 2558 kind=1
+module meta meta.wasm sha256:50e159eca7f860f63d201c72452aad2fd7bee69d60c7f99e5bdc65dd4ac10ded 679 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "less-than"
+leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.analyzer/cljs-scope-in-fn?"
 leaf fn 3 "js-nth"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.analyzer/cljs-params-variadic?"
-leaf fn 6 "vs.analyzer/reader-accum-new"
-leaf fn 7 "vs.analyzer/reader-accum-push"
-leaf fn 8 "vs.analyzer/make-list"
-leaf fn 9 "vs.analyzer/cljs-has-recur?"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.analyzer/cljs-params-variadic?"
+leaf fn 7 "vs.analyzer/reader-accum-new"
+leaf fn 8 "vs.analyzer/reader-accum-push"
+leaf fn 9 "vs.analyzer/make-list"
+leaf fn 10 "vs.analyzer/cljs-has-recur?"
+leaf meta 0 "vs.analyzer/cljs-wide8?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cljs-wide8?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/form-slice
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cljs-wide8?" ["form" "scope"] [1 :if [2 :let "or__0" [3 :any "no-axiom <"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :call "vs.analyzer/cljs-scope-in-fn?" [8 :var "scope"]]]] [9 :const :false] [10 :let "idx" [11 :if [12 :any "no-axiom reader-symbol?"] [13 :const 2] [14 :const 1]] [15 :let "pv" [16 :any "no-axiom form-nth"] [17 :let "and__0" [18 :any "no-axiom form-vector?"] [19 :if [20 :var "and__0"] [21 :let "and__1" [22 :any "no-axiom ="] [23 :if [24 :var "and__1"] [25 :let "and__2" [26 :any "no-axiom not"] [27 :if [28 :var "and__2"] [29 :any "no-axiom not"] [30 :var "and__2"]]] [31 :var "and__1"]]] [32 :var "and__0"]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

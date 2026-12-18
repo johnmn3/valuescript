@@ -1,103 +1,204 @@
 == fn
 vs-pos 1 relative
-b0+9 2 3 5 3 12
-b0+99 2 2 3 28 14 cond
-b0+101 2 3 13 3 33 vs.core/prog-h-doc-chunk-0
-b0+115 2 2 3 28 14 cond
-b0+116 2 4 5 4 12
+b0+108 2 3 5 3 12
+b0+114 2 2 3 28 14 cond
+b0+116 2 3 13 3 33 vs.core/prog-h-doc-chunk-0
+b0+130 2 2 3 28 14 cond
+b0+131 2 4 5 4 12
+b0+137 2 2 3 28 14 cond
+b0+139 2 4 13 4 33 vs.core/prog-h-doc-chunk-1
+b0+153 2 2 3 28 14 cond
+b0+154 2 5 5 5 12
+b0+160 2 2 3 28 14 cond
+b0+162 2 5 13 5 33 vs.core/prog-h-doc-chunk-2
+b0+176 2 2 3 28 14 cond
+b0+177 2 6 5 6 12
+b0+183 2 2 3 28 14 cond
+b0+185 2 6 13 6 33 vs.core/prog-h-doc-chunk-3
+b0+199 2 2 3 28 14 cond
+b0+200 2 7 5 7 12
 b0+206 2 2 3 28 14 cond
-b0+208 2 4 13 4 33 vs.core/prog-h-doc-chunk-1
+b0+208 2 7 13 7 33 vs.core/prog-h-doc-chunk-4
 b0+222 2 2 3 28 14 cond
-b0+223 2 5 5 5 12
-b0+313 2 2 3 28 14 cond
-b0+315 2 5 13 5 33 vs.core/prog-h-doc-chunk-2
-b0+329 2 2 3 28 14 cond
-b0+330 2 6 5 6 12
-b0+420 2 2 3 28 14 cond
-b0+422 2 6 13 6 33 vs.core/prog-h-doc-chunk-3
-b0+436 2 2 3 28 14 cond
-b0+437 2 7 5 7 12
-b0+527 2 2 3 28 14 cond
-b0+529 2 7 13 7 33 vs.core/prog-h-doc-chunk-4
-b0+543 2 2 3 28 14 cond
-b0+544 2 8 5 8 12
-b0+634 2 2 3 28 14 cond
-b0+636 2 8 13 8 33 vs.core/prog-h-doc-chunk-5
-b0+644 2 2 3 28 14 cond
-b0+645 2 9 5 9 12
-b0+735 2 2 3 28 14 cond
-b0+737 2 9 13 9 33 vs.core/prog-h-doc-chunk-6
-b0+751 2 2 3 28 14 cond
-b0+752 2 10 5 10 12
-b0+842 2 2 3 28 14 cond
-b0+844 2 10 13 10 33 vs.core/prog-h-doc-chunk-7
-b0+858 2 2 3 28 14 cond
-b0+859 2 11 5 11 12
-b0+949 2 2 3 28 14 cond
-b0+951 2 11 13 11 33 vs.core/prog-h-doc-chunk-8
-b0+965 2 2 3 28 14 cond
-b0+966 2 12 5 12 12
-b0+1056 2 2 3 28 14 cond
-b0+1058 2 12 13 12 33 vs.core/prog-h-doc-chunk-9
-b0+1072 2 2 3 28 14 cond
-b0+1073 2 13 5 13 13
-b0+1163 2 2 3 28 14 cond
-b0+1165 2 13 14 13 35 vs.core/prog-h-doc-chunk-10
-b0+1179 2 2 3 28 14 cond
-b0+1180 2 14 5 14 13
-b0+1270 2 2 3 28 14 cond
-b0+1272 2 14 14 14 35 vs.core/prog-h-doc-chunk-11
-b0+1286 2 2 3 28 14 cond
-b0+1287 2 15 5 15 13
-b0+1377 2 2 3 28 14 cond
-b0+1379 2 15 14 15 35 vs.core/prog-h-doc-chunk-12
-b0+1393 2 2 3 28 14 cond
-b0+1394 2 16 5 16 13
-b0+1484 2 2 3 28 14 cond
-b0+1486 2 16 14 16 35 vs.core/prog-h-doc-chunk-13
-b0+1500 2 2 3 28 14 cond
-b0+1501 2 17 5 17 13
-b0+1591 2 2 3 28 14 cond
-b0+1593 2 17 14 17 35 vs.core/prog-h-doc-chunk-14
-b0+1607 2 2 3 28 14 cond
-b0+1608 2 18 5 18 13
-b0+1698 2 2 3 28 14 cond
-b0+1700 2 18 14 18 35 vs.core/prog-h-doc-chunk-15
-b0+1714 2 2 3 28 14 cond
-b0+1715 2 19 5 19 13
-b0+1805 2 2 3 28 14 cond
-b0+1807 2 19 14 19 35 vs.core/prog-h-doc-chunk-16
-b0+1821 2 2 3 28 14 cond
-b0+1822 2 20 5 20 13
-b0+1912 2 2 3 28 14 cond
-b0+1914 2 20 14 20 35 vs.core/prog-h-doc-chunk-17
-b0+1928 2 2 3 28 14 cond
-b0+1929 2 21 5 21 13
-b0+2019 2 2 3 28 14 cond
-b0+2021 2 21 14 21 35 vs.core/prog-h-doc-chunk-18
-b0+2035 2 2 3 28 14 cond
-b0+2036 2 22 5 22 13
-b0+2126 2 2 3 28 14 cond
-b0+2128 2 22 14 22 35 vs.core/prog-h-doc-chunk-19
-b0+2142 2 2 3 28 14 cond
-b0+2143 2 23 5 23 13
-b0+2233 2 2 3 28 14 cond
-b0+2235 2 23 14 23 35 vs.core/prog-h-doc-chunk-20
-b0+2249 2 2 3 28 14 cond
-b0+2250 2 24 5 24 13
-b0+2340 2 2 3 28 14 cond
-b0+2342 2 24 14 24 35 vs.core/prog-h-doc-chunk-21
-b0+2356 2 2 3 28 14 cond
-b0+2357 2 25 5 25 13
-b0+2447 2 2 3 28 14 cond
-b0+2449 2 25 14 25 35 vs.core/prog-h-doc-chunk-22
-b0+2463 2 2 3 28 14 cond
-b0+2464 2 26 5 26 13
-b0+2554 2 2 3 28 14 cond
-b0+2556 2 26 14 26 35 vs.core/prog-h-doc-chunk-23
-b0+2570 2 2 3 28 14 cond
-b0+2571 2 27 5 27 13
-b0+2661 2 2 3 28 14 cond
-b0+2663 2 27 14 27 35 vs.core/prog-h-doc-chunk-24
-b0+2677 2 2 3 28 14 cond
-b0+2705 0 0 0 0 0
+b0+223 2 8 5 8 12
+b0+229 2 2 3 28 14 cond
+b0+231 2 8 13 8 33 vs.core/prog-h-doc-chunk-5
+b0+239 2 2 3 28 14 cond
+b0+240 2 9 5 9 12
+b0+246 2 2 3 28 14 cond
+b0+248 2 9 13 9 33 vs.core/prog-h-doc-chunk-6
+b0+262 2 2 3 28 14 cond
+b0+263 2 10 5 10 12
+b0+269 2 2 3 28 14 cond
+b0+271 2 10 13 10 33 vs.core/prog-h-doc-chunk-7
+b0+285 2 2 3 28 14 cond
+b0+286 2 11 5 11 12
+b0+292 2 2 3 28 14 cond
+b0+294 2 11 13 11 33 vs.core/prog-h-doc-chunk-8
+b0+308 2 2 3 28 14 cond
+b0+309 2 12 5 12 12
+b0+315 2 2 3 28 14 cond
+b0+317 2 12 13 12 33 vs.core/prog-h-doc-chunk-9
+b0+331 2 2 3 28 14 cond
+b0+332 2 13 5 13 13
+b0+338 2 2 3 28 14 cond
+b0+340 2 13 14 13 35 vs.core/prog-h-doc-chunk-10
+b0+354 2 2 3 28 14 cond
+b0+355 2 14 5 14 13
+b0+361 2 2 3 28 14 cond
+b0+363 2 14 14 14 35 vs.core/prog-h-doc-chunk-11
+b0+377 2 2 3 28 14 cond
+b0+378 2 15 5 15 13
+b0+384 2 2 3 28 14 cond
+b0+386 2 15 14 15 35 vs.core/prog-h-doc-chunk-12
+b0+400 2 2 3 28 14 cond
+b0+401 2 16 5 16 13
+b0+407 2 2 3 28 14 cond
+b0+409 2 16 14 16 35 vs.core/prog-h-doc-chunk-13
+b0+423 2 2 3 28 14 cond
+b0+424 2 17 5 17 13
+b0+430 2 2 3 28 14 cond
+b0+432 2 17 14 17 35 vs.core/prog-h-doc-chunk-14
+b0+446 2 2 3 28 14 cond
+b0+447 2 18 5 18 13
+b0+453 2 2 3 28 14 cond
+b0+455 2 18 14 18 35 vs.core/prog-h-doc-chunk-15
+b0+469 2 2 3 28 14 cond
+b0+470 2 19 5 19 13
+b0+476 2 2 3 28 14 cond
+b0+478 2 19 14 19 35 vs.core/prog-h-doc-chunk-16
+b0+492 2 2 3 28 14 cond
+b0+493 2 20 5 20 13
+b0+499 2 2 3 28 14 cond
+b0+501 2 20 14 20 35 vs.core/prog-h-doc-chunk-17
+b0+515 2 2 3 28 14 cond
+b0+516 2 21 5 21 13
+b0+522 2 2 3 28 14 cond
+b0+524 2 21 14 21 35 vs.core/prog-h-doc-chunk-18
+b0+538 2 2 3 28 14 cond
+b0+539 2 22 5 22 13
+b0+545 2 2 3 28 14 cond
+b0+547 2 22 14 22 35 vs.core/prog-h-doc-chunk-19
+b0+561 2 2 3 28 14 cond
+b0+562 2 23 5 23 13
+b0+568 2 2 3 28 14 cond
+b0+570 2 23 14 23 35 vs.core/prog-h-doc-chunk-20
+b0+584 2 2 3 28 14 cond
+b0+585 2 24 5 24 13
+b0+591 2 2 3 28 14 cond
+b0+593 2 24 14 24 35 vs.core/prog-h-doc-chunk-21
+b0+607 2 2 3 28 14 cond
+b0+608 2 25 5 25 13
+b0+614 2 2 3 28 14 cond
+b0+616 2 25 14 25 35 vs.core/prog-h-doc-chunk-22
+b0+630 2 2 3 28 14 cond
+b0+631 2 26 5 26 13
+b0+637 2 2 3 28 14 cond
+b0+639 2 26 14 26 35 vs.core/prog-h-doc-chunk-23
+b0+653 2 2 3 28 14 cond
+b0+654 2 27 5 27 13
+b0+660 2 2 3 28 14 cond
+b0+662 2 27 14 27 35 vs.core/prog-h-doc-chunk-24
+b0+676 2 2 3 28 14 cond
+b0+704 0 0 0 0 0
+b0+705 2 3 5 3 12
+b0+1052 2 2 3 28 14 cond
+b0+1054 2 3 13 3 33 vs.core/prog-h-doc-chunk-0
+b0+1068 2 2 3 28 14 cond
+b0+1069 2 4 5 4 12
+b0+1416 2 2 3 28 14 cond
+b0+1418 2 4 13 4 33 vs.core/prog-h-doc-chunk-1
+b0+1432 2 2 3 28 14 cond
+b0+1433 2 5 5 5 12
+b0+1780 2 2 3 28 14 cond
+b0+1782 2 5 13 5 33 vs.core/prog-h-doc-chunk-2
+b0+1796 2 2 3 28 14 cond
+b0+1797 2 6 5 6 12
+b0+2144 2 2 3 28 14 cond
+b0+2146 2 6 13 6 33 vs.core/prog-h-doc-chunk-3
+b0+2160 2 2 3 28 14 cond
+b0+2161 2 7 5 7 12
+b0+2508 2 2 3 28 14 cond
+b0+2510 2 7 13 7 33 vs.core/prog-h-doc-chunk-4
+b0+2524 2 2 3 28 14 cond
+b0+2525 2 8 5 8 12
+b0+2872 2 2 3 28 14 cond
+b0+2874 2 8 13 8 33 vs.core/prog-h-doc-chunk-5
+b0+2882 2 2 3 28 14 cond
+b0+2883 2 9 5 9 12
+b0+3230 2 2 3 28 14 cond
+b0+3232 2 9 13 9 33 vs.core/prog-h-doc-chunk-6
+b0+3246 2 2 3 28 14 cond
+b0+3247 2 10 5 10 12
+b0+3594 2 2 3 28 14 cond
+b0+3596 2 10 13 10 33 vs.core/prog-h-doc-chunk-7
+b0+3610 2 2 3 28 14 cond
+b0+3611 2 11 5 11 12
+b0+3958 2 2 3 28 14 cond
+b0+3960 2 11 13 11 33 vs.core/prog-h-doc-chunk-8
+b0+3974 2 2 3 28 14 cond
+b0+3975 2 12 5 12 12
+b0+4322 2 2 3 28 14 cond
+b0+4324 2 12 13 12 33 vs.core/prog-h-doc-chunk-9
+b0+4338 2 2 3 28 14 cond
+b0+4339 2 13 5 13 13
+b0+4686 2 2 3 28 14 cond
+b0+4688 2 13 14 13 35 vs.core/prog-h-doc-chunk-10
+b0+4702 2 2 3 28 14 cond
+b0+4703 2 14 5 14 13
+b0+5050 2 2 3 28 14 cond
+b0+5052 2 14 14 14 35 vs.core/prog-h-doc-chunk-11
+b0+5066 2 2 3 28 14 cond
+b0+5067 2 15 5 15 13
+b0+5414 2 2 3 28 14 cond
+b0+5416 2 15 14 15 35 vs.core/prog-h-doc-chunk-12
+b0+5430 2 2 3 28 14 cond
+b0+5431 2 16 5 16 13
+b0+5778 2 2 3 28 14 cond
+b0+5780 2 16 14 16 35 vs.core/prog-h-doc-chunk-13
+b0+5794 2 2 3 28 14 cond
+b0+5795 2 17 5 17 13
+b0+6142 2 2 3 28 14 cond
+b0+6144 2 17 14 17 35 vs.core/prog-h-doc-chunk-14
+b0+6158 2 2 3 28 14 cond
+b0+6159 2 18 5 18 13
+b0+6506 2 2 3 28 14 cond
+b0+6508 2 18 14 18 35 vs.core/prog-h-doc-chunk-15
+b0+6522 2 2 3 28 14 cond
+b0+6523 2 19 5 19 13
+b0+6870 2 2 3 28 14 cond
+b0+6872 2 19 14 19 35 vs.core/prog-h-doc-chunk-16
+b0+6886 2 2 3 28 14 cond
+b0+6887 2 20 5 20 13
+b0+7234 2 2 3 28 14 cond
+b0+7236 2 20 14 20 35 vs.core/prog-h-doc-chunk-17
+b0+7250 2 2 3 28 14 cond
+b0+7251 2 21 5 21 13
+b0+7598 2 2 3 28 14 cond
+b0+7600 2 21 14 21 35 vs.core/prog-h-doc-chunk-18
+b0+7614 2 2 3 28 14 cond
+b0+7615 2 22 5 22 13
+b0+7962 2 2 3 28 14 cond
+b0+7964 2 22 14 22 35 vs.core/prog-h-doc-chunk-19
+b0+7978 2 2 3 28 14 cond
+b0+7979 2 23 5 23 13
+b0+8326 2 2 3 28 14 cond
+b0+8328 2 23 14 23 35 vs.core/prog-h-doc-chunk-20
+b0+8342 2 2 3 28 14 cond
+b0+8343 2 24 5 24 13
+b0+8690 2 2 3 28 14 cond
+b0+8692 2 24 14 24 35 vs.core/prog-h-doc-chunk-21
+b0+8706 2 2 3 28 14 cond
+b0+8707 2 25 5 25 13
+b0+9054 2 2 3 28 14 cond
+b0+9056 2 25 14 25 35 vs.core/prog-h-doc-chunk-22
+b0+9070 2 2 3 28 14 cond
+b0+9071 2 26 5 26 13
+b0+9418 2 2 3 28 14 cond
+b0+9420 2 26 14 26 35 vs.core/prog-h-doc-chunk-23
+b0+9434 2 2 3 28 14 cond
+b0+9435 2 27 5 27 13
+b0+9782 2 2 3 28 14 cond
+b0+9784 2 27 14 27 35 vs.core/prog-h-doc-chunk-24
+b0+9798 2 2 3 28 14 cond
+b0+9826 0 0 0 0 0

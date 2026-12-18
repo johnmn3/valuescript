@@ -2,16 +2,34 @@ vs-record 1
 name vs.compiler-utils/form-repeat
 source src/vs/compiler_utils.vs
 span sha256:c984e97e825375f05ee90ed140ae0f9bd71c0dea7b3b1975320ba9564ebcab88 144
-module fn fn.wasm sha256:224a6010b20be6fcbf3aadab1583ac126b70de58c3ee470c81c02f6ee520a1c3 606 kind=1
+module fn fn.wasm sha256:6146a231b70d17ba19d6dbb2355dc3bb85b9cae970163878ddcebb28e12ae15f 1322 kind=1
+module meta meta.wasm sha256:9e622bf5ce2106cda62a08f6e34da9c9c0ef24390b2e3bcd7da8b86410c5399e 774 kind=0
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.kernel-collections/reader_accum_push"
 leaf fn 2 "vs.form-runtime/makeList"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf meta 0 "vs.compiler-utils/form-repeat"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.compiler-utils"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01form-repeat"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the list form of n x's \xe2\x80\x94 `(repeat n x)`"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01n"
+leaf meta 12 "\x01x"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.compiler-utils/acc
 inline vs.compiler-utils/acc+
 inline vs.compiler-utils/acc-list
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.compiler-utils/form-repeat" ["n" "x"] [1 :loop [["i" [2 :const 0]] ["a" [3 :call "vs.compiler-utils/acc"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom inc"] [8 :call "vs.compiler-utils/acc+" [9 :var "a"] [10 :var "x"]]] [11 :call "vs.compiler-utils/acc-list" [12 :var "a"]]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

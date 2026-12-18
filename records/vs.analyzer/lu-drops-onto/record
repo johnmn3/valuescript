@@ -1,21 +1,36 @@
 vs-record 1
 name vs.analyzer/lu-drops-onto
 source src/vs/analyzer.vs
-span sha256:8d06970f3f8ebfbd9228c727225940e2b955d4cb247e334ca278f80e23b0ca7e 246
-module fn fn.wasm sha256:82e65ebd2fa97bf7a58bbb7dfa79e74ba57f49f8d5d125e5734916bd0f2f64aa 839 kind=1
+span sha256:1fb440cd68162ef49b2ad5f04d4745fbd410262b2b1698abc7161c42066fd2b8 270
+module fn fn.wasm sha256:603a07dc5e2c4dfb1619b1c853b84a14368ba3b00b9ae7085a5666c23cd87d4a 1689 kind=1
+module meta meta.wasm sha256:9229faf88823ceecaa02c8f408ac6127453ab4d86c6708c7ee77c56b66d4a25e 677 kind=0
 leaf fn 0 "js-length"
-leaf fn 1 "rt-drop-own"
-leaf fn 2 "vs.core"
-leaf fn 3 "vs.reader-host/sym"
-leaf fn 4 "js-nth"
-leaf fn 5 "vs.analyzer/reader-accum-new"
-leaf fn 6 "vs.analyzer/reader-accum-push"
-leaf fn 7 "vs.analyzer/make-list"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "rt-drop-own"
+leaf fn 4 "vs.core"
+leaf fn 5 "vs.reader-host/sym"
+leaf fn 6 "js-nth"
+leaf fn 7 "vs.analyzer/reader-accum-new"
+leaf fn 8 "vs.analyzer/reader-accum-push"
+leaf fn 9 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/lu-drops-onto"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lu-drops-onto"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01xs"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/lu-sym
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/lu-drops-onto" ["a" "xs"] [1 :let "n" [2 :any "no-axiom js-length"] [3 :loop [["i" [4 :const 0]] ["a'1" [5 :var "a"]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :any "no-axiom +"] [10 :call "vs.analyzer/reader-accum-push" [11 :var "a'1"] [12 :call "vs.analyzer/make-list" [13 :call "vs.analyzer/accumulator-2" [14 :call "vs.reader-host/sym" [15 :const :other] [16 :const :other]] [17 :call "vs.analyzer/lu-sym" [18 :any "no-axiom js-nth"]]]]]] [19 :var "a'1"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

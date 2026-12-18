@@ -2,26 +2,43 @@ vs-record 1
 name vs.jit-wasm/w5-field?
 source src/vs/jit_wasm.vs
 span sha256:a6a83c916c2fe3f9541b19809e56d902621e94f88ae08236ab6743ab4a6d6075 719
-module fn fn.wasm sha256:dce9315d255ff2708ea084bcad875462af202dba9a11fc3be00c878dd592ee57 5266 kind=1
+module fn fn.wasm sha256:770e6013229231a30ad9804be501acc45673137bbf503f7d6a2b48bd6fc21bba 6772 kind=1
+module meta meta.wasm sha256:18f35337817cca63272bd5ea9bb8a8567f6f2c9dd20303894c9c1a64fd7c55d3 686 kind=0
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
-leaf fn 1 "vs.jit-wasm/uni-callee-name"
-leaf fn 2 "args"
-leaf fn 3 "vs.jit-wasm/ir-get"
-leaf fn 4 "vs.jit-wasm/ir-count"
-leaf fn 5 "vs.core/rt-field"
-leaf fn 6 "values-equal"
-leaf fn 7 "kind"
-leaf fn 8 "value"
-leaf fn 9 "greater-or-equal"
-leaf fn 10 "less-or-equal"
-leaf fn 11 "vs.jit-wasm/-wcoff"
-leaf fn 12 "vs.core/rt-field2"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.jit-wasm/uni-callee-name"
+leaf fn 3 "args"
+leaf fn 4 "vs.jit-wasm/ir-get"
+leaf fn 5 "vs.jit-wasm/ir-count"
+leaf fn 6 "vs.core/rt-field"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "kind"
+leaf fn 10 "value"
+leaf fn 11 "vs.core/num-ge"
+leaf fn 12 "vs.core/num-le"
+leaf fn 13 "vs.core/num-bnot"
+leaf fn 14 "vs.jit-wasm/-wcoff"
+leaf fn 15 "vs.core/rt-field2"
+leaf meta 0 "vs.jit-wasm/w5-field?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-field?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01node"
+leaf meta 11 "\x01env"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-field-code-ok?
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] t2] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-field?" ["mb" "node" "env"] [1 :if [2 :any "no-axiom <"] [3 :const :false] [4 :let "nm" [5 :call "vs.jit-wasm/uni-callee-name" [6 :var "node"]] [7 :let "n" [8 :call "vs.jit-wasm/ir-call-argc" [9 :var "node"]] [10 :if [11 :any "no-axiom ="] [12 :let "and__0" [13 :any "no-axiom ="] [14 :if [15 :var "and__0"] [16 :let "and__1" [17 :any "no-axiom ="] [18 :if [19 :var "and__1"] [20 :let "and__2" [21 :call "vs.jit-wasm/w5-field-code-ok?" [22 :call "vs.jit-wasm/call-arg" [23 :var "node"] [24 :const 2]]] [25 :if [26 :var "and__2"] [27 :let "and__3" [28 :any "no-axiom ="] [29 :if [30 :var "and__3"] [31 :any "no-axiom >="] [32 :var "and__3"]]] [33 :var "and__2"]]] [34 :var "and__1"]]] [35 :var "and__0"]]] [36 :if [37 :any "no-axiom ="] [38 :let "and__0'1" [39 :any "no-axiom ="] [40 :if [41 :var "and__0'1"] [42 :let "and__1'1" [43 :any "no-axiom ="] [44 :if [45 :var "and__1'1"] [46 :let "and__2'1" [47 :call "vs.jit-wasm/w5-field-code-ok?" [48 :call "vs.jit-wasm/call-arg" [49 :var "node"] [50 :const 2]]] [51 :if [52 :var "and__2'1"] [53 :let "and__3'1" [54 :any "no-axiom ="] [55 :if [56 :var "and__3'1"] [57 :let "and__4" [58 :call "vs.jit-wasm/w5-field-code-ok?" [59 :call "vs.jit-wasm/call-arg" [60 :var "node"] [61 :const 4]]] [62 :if [63 :var "and__4"] [64 :let "and__5" [65 :any "no-axiom ="] [66 :if [67 :var "and__5"] [68 :any "no-axiom >="] [69 :var "and__5"]]] [70 :var "and__4"]]] [71 :var "and__3'1"]]] [72 :var "and__2'1"]]] [73 :var "and__1'1"]]] [74 :var "and__0'1"]]] [75 :const :false]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

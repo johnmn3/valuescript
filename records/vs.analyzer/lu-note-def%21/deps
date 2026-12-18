@@ -1,4 +1,6 @@
+clojure.core/merge
 form-list?
+list
 str
 vs.analyzer/fn-form?
 vs.analyzer/lu-add-fresh!
@@ -6,5 +8,9 @@ vs.analyzer/lu-fn-fresh?
 vs.analyzer/lu-fresh-name?
 vs.analyzer/lu-note-noret!
 vs.analyzer/lu-tails-unshadowed?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core

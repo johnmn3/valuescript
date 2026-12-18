@@ -1,33 +1,52 @@
 vs-record 1
 name vs.analyzer/top-try-load-form
 source src/vs/analyzer.vs
-span sha256:cd561c94fcbb7ecb9b6c3813ec6e2db1d0bf631bfc9485660a51fb296718a5ae 1577
-module fn fn.wasm sha256:4b16ad54f81a66358778839f8ece56dc2029d91fef7142345c433a49a57fff9d 8759 kind=1
+span sha256:130e066a55f38ff3440487aad83409ab7e188d706600b5b8a24cffbb40453205 1649
+module fn fn.wasm sha256:77639593e444f974a06a775c8acbe111085cb07f8bfcaf38c91db7780bcfcec2 12816 kind=1
+module meta meta.wasm sha256:405b088599391a2eb88396d298d3946621461f22f55f3556a3096d7264d61d2c 704 kind=0
 leaf fn 0 "vs.analyzer-scope/sc-parent"
 leaf fn 1 "form-count"
-leaf fn 2 "js-nth"
-leaf fn 3 "greater-than"
-leaf fn 4 "catch"
-leaf fn 5 "values-equal"
-leaf fn 6 "finally"
-leaf fn 7 "vs.analyzer/ns-op-name"
-leaf fn 8 "require"
-leaf fn 9 "use"
-leaf fn 10 "identity"
-leaf fn 11 "vs.analyzer/ns-op-lib-names"
-leaf fn 12 "count"
-leaf fn 13 "nth"
-leaf fn 14 "vs.analyzer/ns-loaded?"
-leaf fn 15 "vs.analyzer/reader-accum-new"
-leaf fn 16 "do"
-leaf fn 17 "vs.analyzer/reader-symbol"
-leaf fn 18 "vs.analyzer/reader-accum-push"
-leaf fn 19 "vs.analyzer/make-list"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-ge"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.core/num-gt"
+leaf fn 6 "catch"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "finally"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "vs.analyzer/ns-op-name"
+leaf fn 11 "require"
+leaf fn 12 "use"
+leaf fn 13 "identity"
+leaf fn 14 "vs.core/num-add"
+leaf fn 15 "vs.analyzer/ns-op-lib-names"
+leaf fn 16 "vs.core/rt-count-raw"
+leaf fn 17 "vs.core/char-count"
+leaf fn 18 "nth"
+leaf fn 19 "vs.analyzer/ns-loaded?"
+leaf fn 20 "vs.analyzer/reader-accum-new"
+leaf fn 21 "do"
+leaf fn 22 "vs.analyzer/reader-symbol"
+leaf fn 23 "vs.analyzer/reader-accum-push"
+leaf fn 24 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/top-try-load-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01top-try-load-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/top-try-head?
 inline vs.analyzer/top-try-ns-op?
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/top-try-load-form" ["form" "scope" "ns"] [1 :if [2 :any "no-axiom not"] [3 :const nil] [4 :let "n" [5 :any "no-axiom form-count"] [6 :let "k" [7 :loop [["i" [8 :const 1]]] [9 :if [10 :any "no-axiom >="] [11 :var "n"] [12 :if [13 :let "or__0" [14 :call "vs.analyzer/top-try-head?" [15 :any "no-axiom form-nth"] [16 :const :other]] [17 :if [18 :var "or__0"] [19 :var "or__0"] [20 :call "vs.analyzer/top-try-head?" [21 :any "no-axiom form-nth"] [22 :const :other]]]] [23 :var "i"] [24 :recur [25 :any "no-axiom +"]]]]] [26 :let "c" [27 :if [28 :any "no-axiom <"] [29 :any "no-axiom form-nth"] [30 :const nil]] [31 :let "body-ok" [32 :let "and__0" [33 :any "no-axiom >"] [34 :if [35 :var "and__0"] [36 :loop [["i'1" [37 :const 1]]] [38 :if [39 :any "no-axiom >="] [40 :const :true] [41 :if [42 :call "vs.analyzer/top-try-ns-op?" [43 :any "no-axiom form-nth"] [44 :var "scope"] [45 :var "ns"]] [46 :recur [47 :any "no-axiom +"]] [48 :const :false]]]] [49 :var "and__0"]]] [50 :let "catch-ok" [51 :let "and__0'1" [52 :any "no-axiom not"] [53 :if [54 :var "and__0'1"] [55 :let "and__1" [56 :call "vs.analyzer/top-try-head?" [57 :var "c"] [58 :const :other]] [59 :if [60 :var "and__1"] [61 :let "and__2" [62 :any "no-axiom >"] [63 :if [64 :var "and__2"] [65 :let "and__3" [66 :loop [["i'2" [67 :any "no-axiom +"]]] [68 :if [69 :any "no-axiom >="] [70 :const :true] [71 :if [72 :call "vs.analyzer/top-try-head?" [73 :any "no-axiom form-nth"] [74 :const :other]] [75 :recur [76 :any "no-axiom +"]] [77 :const :false]]]] [78 :if [79 :var "and__3"] [80 :loop [["i'3" [81 :const 3]]] [82 :if [83 :any "no-axiom >="] [84 :const :true] [85 :if [86 :call "vs.analyzer/top-try-ns-op?" [87 :any "no-axiom form-nth"] [88 :var "scope"] [89 :var "ns"]] [90 :recur [91 :any "no-axiom +"]] [92 :const :false]]]] [93 :var "and__3"]]] [94 :var "and__2"]]] [95 :var "and__1"]]] [96 :var "and__0'1"]]] [97 :if [98 :let "and__0'2" [99 :var "body-ok"] [100 :if [101 :var "and__0'2"] [102 :var "catch-ok"] [103 :var "and__0'2"]]] [104 :let "present" [105 :loop [["i'4" [106 :const 1]]] [107 :if [108 :any "no-axiom >="] [109 :const :true] [110 :let "libs" [111 :call "vs.analyzer/ns-op-lib-names" [112 :any "no-axiom form-nth"]] [113 :let "ok" [114 :loop [["j" [115 :const 0]]] [116 :if [117 :any "no-axiom >="] [118 :const :true] [119 :if [120 :call "vs.analyzer/ns-loaded?" [121 :any "dom nth"]] [122 :recur [123 :any "no-axiom +"]] [124 :const :false]]]] [125 :if [126 :var "ok"] [127 :recur [128 :any "no-axiom +"]] [129 :const :false]]]]]] [130 :let "a" [131 :call "vs.analyzer/reader-accum-push" [132 :call "vs.analyzer/reader-accum-new"] [133 :call "vs.analyzer/reader-symbol" [134 :const :other]]] [135 :let "a'1" [136 :if [137 :var "present"] [138 :loop [["i'5" [139 :const 1]] ["a'2" [140 :var "a"]]] [141 :if [142 :any "no-axiom >="] [143 :var "a'2"] [144 :recur [145 :any "no-axiom +"] [146 :call "vs.analyzer/reader-accum-push" [147 :var "a'2"] [148 :any "no-axiom form-nth"]]]]] [149 :loop [["i'6" [150 :const 3]] ["a'3" [151 :var "a"]]] [152 :if [153 :any "no-axiom >="] [154 :var "a'3"] [155 :recur [156 :any "no-axiom +"] [157 :call "vs.analyzer/reader-accum-push" [158 :var "a'3"] [159 :any "no-axiom form-nth"]]]]]] [160 :call "vs.analyzer/make-list" [161 :var "a'1"]]]]] [162 :const nil]]]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

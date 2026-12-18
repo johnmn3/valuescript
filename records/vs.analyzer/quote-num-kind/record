@@ -1,14 +1,26 @@
 vs-record 1
 name vs.analyzer/quote-num-kind
 source src/vs/analyzer.vs
-span sha256:6fbf2204ba1ce740f2716d6ab48247094dbb2c1b1cc48a102ebf73c93a29e96e 182
-module fn fn.wasm sha256:5e5dea20786904968d9eabf0db38c3375c60b7c4f2d4699952b8c843fd406c76 702 kind=1
-leaf fn 0 "vs.analyzer/text-chars-ns?"
-leaf fn 1 "vs.analyzer/cljs-lowering?"
-leaf fn 2 "vs.core/rt-litkind"
+span sha256:17b1f18197564259e43fdf8a4cad6dfd934b6fa25b6424b20459b17aa0f5486b 150
+module fn fn.wasm sha256:6a6003950c40f9e06eaaa03632458dac527db2ccee42092cb890ef1ccd81e330 475 kind=1
+module meta meta.wasm sha256:a823ef28c1f8f7ad4df9e47de1e515d18cb282f8bced18cf3083ba9360eb39f2 679 kind=0
+leaf fn 0 "vs.analyzer/cljs-lowering?"
+leaf fn 1 "vs.core/rt-litkind"
+leaf meta 0 "vs.analyzer/quote-num-kind"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01quote-num-kind"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-litkind"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/quote-num-kind" ["x" "ns"] [1 :if [2 :let "and__0" [3 :call "vs.analyzer/text-chars-ns?" [4 :var "ns"]] [5 :if [6 :var "and__0"] [7 :any "no-axiom not"] [8 :var "and__0"]]] [9 :any "no-axiom vs.core/rt-litkind"] [10 :const 0]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,15 +2,27 @@ vs-record 1
 name vs.analyzer/sbv-if-head?
 source src/vs/analyzer.vs
 span sha256:d51a20db4280f6b023b15b670f87a79255eb857155d27727d387d770da0d68f5 92
-module fn fn.wasm sha256:7021a6f554f457d6661c98dae07b5b5c7fccb5ab22ec411e43a7616525b5fca6 688 kind=1
+module fn fn.wasm sha256:92964cb01a06caad5c5a39776f1cdcd45cec1501e0254d22c7916e1c709b1833 724 kind=1
+module meta meta.wasm sha256:f107fd0be2d6f5b5614c63e760b96a5dd0fdf152ec3896a8782c9f6ba7e04230 663 kind=0
 leaf fn 0 "if"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "if-not"
 leaf fn 3 "if-let"
 leaf fn 4 "if-some"
+leaf meta 0 "vs.analyzer/sbv-if-head?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sbv-if-head?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/sbv-if-head?" ["nm"] [1 :let "or__0" [2 :any "no-axiom ="] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom ="] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :let "or__2" [12 :any "no-axiom ="] [13 :if [14 :var "or__2"] [15 :var "or__2"] [16 :any "no-axiom ="]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,16 +1,28 @@
 vs-record 1
 name vs.core/as-host-array
 source src/vs/core.vs
-span sha256:a9465e7a355bac1dee639d1fb5bf642be223ef5c3dd6b7843f1996a3829ec2ae 790
-module fn fn.wasm sha256:c01a8f53eafa7986ca9f68ea2362984c18d74c155c9be362b65c4ed23ab94927 1005 kind=1
+span sha256:94c262d65445769f0af364c6376ab91b90459a76428f00338baf4c38310185a7 798
+module fn fn.wasm sha256:a9afc9b7004c7eafad44b28c3572b0c75879302869b144ddefe3ceb6d20b6e60 1027 kind=1
+module meta meta.wasm sha256:8b3cbd553802df6f4b4b99eeb34498f4993ee8307af4b38d37a46da27d526d7c 656 kind=0
 leaf fn 0 "js/Array.isArray"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.core/line-view?"
 leaf fn 3 "vs.core/prog-h-tuple?"
 leaf fn 4 "vs.core/cons-cell"
+leaf meta 0 "vs.core/as-host-array"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01as-host-array"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/cons-cell"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/as-host-array" ["x"] [1 :if [2 :any "op call"] [3 :var "x"] [4 :if [5 :any "no-axiom ="] [6 :var "x"] [7 :if [8 :any "no-axiom vs.core/line-view?"] [9 :var "x"] [10 :if [11 :any "no-axiom vs.core/prog-h-tuple?"] [12 :var "x"] [13 :any "no-axiom vs.core/cons-cell"]]]]]]
-cost none :any 2
 layout value collection
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -3,6 +3,7 @@ name vs.cost.infer/q
 source src/vs/cost/infer.vs
 span sha256:f0c9e4dbe577a4990043a283c85f7cc1cc37ecede6914a8e547a5606ebcbc234 91
 module fn fn.wasm sha256:b496e3321a4931758045fa1ab74a59db8f2a5d345ef9c77c7bf94d82f660d53d 1489 kind=1
+module meta meta.wasm sha256:6c2eef7e43db2d79f69d6e33f20cfe04d7f29131bc8e2f18815e7568721fd344 703 kind=0
 leaf fn 0 "vs.core/rt-vec-lit"
 leaf fn 1 "vs.core/num-integer?"
 leaf fn 2 "vs.cost.infer/gcd"
@@ -20,10 +21,23 @@ leaf fn 13 "ex-info"
 leaf fn 14 "throw-error"
 leaf fn 15 "first"
 leaf fn 16 "second"
+leaf meta 0 "vs.cost.infer/q"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01q"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/rat
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :quot :long t0 t2] [:Arith :quot [:any [:no-summary "second"]] [:or :nil t3] t4] [:Arith :quot [:or :nil t3] [:or :nil t3] t5] [:Arith :quot t0 t0 t6] [:Arith :rem [:or :nil t3] [:any [:no-summary "second"]] t7] [:Arith :rem t0 :long t8] [:Join [:tuple :long :long] t9 t1] [:Join [:tuple t6 t2] [:tuple t5 t4] t9] [:Seqable t0 t3]] [:fn [[[:or :nil t0]] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/q" ["x"] [1 :if [2 :any "no-axiom nil?"] [3 :op "vector" ["any" "any"] [4 :const 0] [5 :const 1]] [6 :if [7 :any "no-axiom vs.core/num-integer?"] [8 :call "vs.cost.infer/rat" [9 :var "x"] [10 :const 1]] [11 :call "vs.cost.infer/rat" [12 :any "no-axiom first"] [13 :any "no-axiom second"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

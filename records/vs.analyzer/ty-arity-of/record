@@ -2,24 +2,38 @@ vs-record 1
 name vs.analyzer/ty-arity-of
 source src/vs/analyzer.vs
 span sha256:38ad80906b50c6bbf36a0eeb4f9bc12224f11b91293624d326b94cfed596ccfa 786
-module fn fn.wasm sha256:d4241d6ff9235a7aa8ebf31de0fed1a8c2b8acff22c51d98e406b96857a1a043 3632 kind=1
+module fn fn.wasm sha256:46a8c9927c4927a300919e2837e92c6870bbe0bb581071b3ecc7da01e05d61e3 3994 kind=1
+module meta meta.wasm sha256:1d9364a7ff1a94db33d36d8aaa7806d4b802c4ac5d34b4809a84d0557b45548b 662 kind=0
 leaf fn 0 "vector?"
-leaf fn 1 "count"
-leaf fn 2 "values-equal"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
 leaf fn 3 "nth"
 leaf fn 4 "vs.analyzer/ty-term-of"
-leaf fn 5 "&"
-leaf fn 6 "$bad"
-leaf fn 7 "vs.core/rt-vec-lit"
-leaf fn 8 "conj"
-leaf fn 9 "vs.core/rt-supersede"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "&"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "$bad"
+leaf fn 9 "vs.core/rt-vec-lit"
+leaf fn 10 "conj"
+leaf fn 11 "vs.core/rt-supersede"
+leaf meta 0 "vs.analyzer/ty-arity-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-arity-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01raw"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-bad
 inline vs.analyzer/ty-bad?
 inline vs.analyzer/ty-take
 inline vs.analyzer/ty-terms-of
-type 1 [:fn [[:string] [:any :loop-widen]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-arity-of" ["raw"] [1 :if [2 :any "no-axiom vector?"] [3 :if [4 :any "no-axiom ="] [5 :let "ps" [6 :any "dom nth"] [7 :let "r" [8 :call "vs.analyzer/ty-term-of" [9 :any "dom nth"]] [10 :if [11 :any "no-axiom vector?"] [12 :let "n" [13 :any "no-axiom count"] [14 :let "amp" [15 :loop [["i" [16 :const 0]]] [17 :if [18 :any "no-axiom <"] [19 :if [20 :any "no-axiom ="] [21 :var "i"] [22 :recur [23 :any "no-axiom +"]]] [24 :const -1]]] [25 :if [26 :call "vs.analyzer/ty-bad?" [27 :var "r"]] [28 :call "vs.analyzer/ty-bad"] [29 :if [30 :any "no-axiom ="] [31 :let "ts" [32 :call "vs.analyzer/ty-terms-of" [33 :var "ps"]] [34 :if [35 :call "vs.analyzer/ty-bad?" [36 :var "ts"]] [37 :call "vs.analyzer/ty-bad"] [38 :op "vector" ["any" "any" "any"] [39 :var "ts"] [40 :const nil] [41 :var "r"]]]] [42 :if [43 :any "no-axiom ="] [44 :let "ts'1" [45 :call "vs.analyzer/ty-terms-of" [46 :call "vs.analyzer/ty-take" [47 :var "ps"] [48 :var "amp"]]] [49 :let "rt" [50 :call "vs.analyzer/ty-term-of" [51 :any "dom nth"]] [52 :if [53 :let "or__0" [54 :call "vs.analyzer/ty-bad?" [55 :var "ts'1"]] [56 :if [57 :var "or__0"] [58 :var "or__0"] [59 :call "vs.analyzer/ty-bad?" [60 :var "rt"]]]] [61 :call "vs.analyzer/ty-bad"] [62 :op "vector" ["any" "any" "any"] [63 :var "ts'1"] [64 :var "rt"] [65 :var "r"]]]]] [66 :call "vs.analyzer/ty-bad"]]]]]] [67 :call "vs.analyzer/ty-bad"]]]] [68 :call "vs.analyzer/ty-bad"]] [69 :call "vs.analyzer/ty-bad"]]]
-cost none :any 2
+type 1 [:fn [[[:any [:no-instance :Seqable "[:tuple]"]]] [:vec [:any [:no-instance :Seqable "[:tuple]"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

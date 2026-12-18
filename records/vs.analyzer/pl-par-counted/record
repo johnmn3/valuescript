@@ -1,0 +1,41 @@
+vs-record 1
+name vs.analyzer/pl-par-counted
+source src/vs/analyzer.vs
+span sha256:582b7c321c7f095f3e2268d9692668b943ce31d32c7e6047e9ff0df950aeacad 152
+module fn fn.wasm sha256:04cf613280abb1ca53dd9ac88e8932be8e379ab8b1ee1601347cf1bf7ad3c4d2 668 kind=1
+module meta meta.wasm sha256:52a2547b82ba99ed649b7b53c4b740266626fbe5dfdf5cbff4f48ac7c4baf6ee 680 kind=0
+leaf fn 0 "if"
+leaf fn 1 "vs.reader-host/sym"
+leaf fn 2 "prog-h-fold-counted?"
+leaf fn 3 "vs.core"
+leaf fn 4 "vs.analyzer/accumulator-2"
+leaf fn 5 "vs.analyzer/make-list"
+leaf fn 6 "<"
+leaf fn 7 "count"
+leaf fn 8 "clojure.core"
+leaf fn 9 "vs.analyzer/accumulator-3"
+leaf fn 10 "vs.analyzer/accumulator-4"
+leaf meta 0 "vs.analyzer/pl-par-counted"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pl-par-counted"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ps"
+leaf meta 10 "\x01mn"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline vs.analyzer/par-c
+inline vs.analyzer/par-l2
+inline vs.analyzer/par-l3
+inline vs.analyzer/par-l4
+inline vs.analyzer/par-s
+inline vs.analyzer/par-v
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+layout none
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

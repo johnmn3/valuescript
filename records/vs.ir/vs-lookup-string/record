@@ -2,13 +2,26 @@ vs-record 1
 name vs.ir/vs-lookup-string
 source src/vs/ir.vs
 span sha256:6968f2d99c38ece5bacd6a0d7ce4735985dbd8b3f9b0e63ea9bb5805cb1ff4ec 131
-module fn fn.wasm sha256:0b22544a5ccb2687a52a0f180a43d4e96b3b2433e795b8be56b275217561f92d 617 kind=1
+module fn fn.wasm sha256:aec8ccf35d2e5e7a3a94936791dc3bbd92dc58e22a9eda6c4ad2450fcfcb80f6 671 kind=1
+module meta meta.wasm sha256:080b7f9b0316ca157a930797ddd8cb11b32f4224e58d73fcc92641c8cee85ec2 659 kind=0
 leaf fn 0 "vs.ir/string-local-get"
-leaf fn 1 "vs.ir/string-slab-get"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.ir/string-slab-get"
+leaf meta 0 "vs.ir/vs-lookup-string"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.ir"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-lookup-string"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01id"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.ir/defined?
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.ir/string-local-get"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.ir/vs-lookup-string" ["id"] [1 :let "local" [2 :call "vs.ir/string-local-get" [3 :var "id"]] [4 :if [5 :call "vs.ir/defined?" [6 :var "local"]] [7 :var "local"] [8 :call "vs.ir/string-slab-get" [9 :var "id"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

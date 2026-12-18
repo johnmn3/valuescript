@@ -1,0 +1,54 @@
+vs-record 1
+name vs.analyzer/pl-site-with?
+source src/vs/analyzer.vs
+span sha256:5dbd8ffc84b5e9bc06dac34bdffa2bee32eab1328bf8c987242f64889105b643 285
+module fn fn.wasm sha256:2a5a0c2d67d56e14c12d7b4f1bbdbb2ed420adeeb9253df289e4756c241f8a0e 4496 kind=1
+module meta meta.wasm sha256:8741bbf5559d2c589e91d5cb9201262819c2fb13c21c9c1bdc64b0e0eaac0d10 723 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "form-count"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.analyzer/pl-off"
+leaf fn 6 "lookup-value"
+leaf fn 7 "deref"
+leaf fn 8 "vs.analyzer/reader-accum-new"
+leaf fn 9 "vs.analyzer/reader-accum-push"
+leaf fn 10 "vs.analyzer/make-list"
+leaf fn 11 "vs.core/num-gt"
+leaf fn 12 "->>"
+leaf fn 13 "vs.analyzer/f1-core-head?"
+leaf fn 14 "vs.analyzer/f1-xthread-form?"
+leaf fn 15 "vs.analyzer/f1-thread-last-expand"
+leaf fn 16 "vs.analyzer/f1-site"
+leaf fn 17 "vs.analyzer/f1-reduce2"
+leaf fn 18 "vs.analyzer/f1-transduce3"
+leaf fn 19 "vs.analyzer/f1-into2"
+leaf fn 20 "vs.analyzer/f1-sink"
+leaf fn 21 "vs.analyzer/f1-into-form"
+leaf fn 22 "reset!"
+leaf meta 0 "vs.analyzer/pl-site-with?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pl-site-with?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01g"
+leaf meta 10 "\x01nm"
+leaf meta 11 "\x01chain"
+leaf meta 12 "\x01locals"
+leaf meta 13 "\x01ns"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline vs.analyzer/f1-any-thread-form?
+inline vs.analyzer/pl-arg-of?
+inline vs.analyzer/pl-subst-arg
+inline vs.analyzer/pl-top-site?
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t3]] :boolean]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,20 +1,28 @@
 vs-record 1
 name vs.cost.infer/dom-kinds
 source src/vs/cost/infer.vs
-span sha256:1bf43145707510bf5e6075a0468ee1bd7d2a340f1b32c4bcfaed4db18f3a4121 112
-module value value.wasm sha256:48cafb913478edb2bf130774ea994b944b4571a74a4fbb357f21e4031d4aebd7 469 kind=2
+span sha256:d04815a864734b7b026ae1fb5a56db4eeaba97ba9bdb9cac3b0ab43878de0d48 89
+module value value.wasm sha256:cd63e77f81a7ecb42f99e83ec46d3e934a93deb947d9f21d3db3436f76a187bb 432 kind=2
+module meta meta.wasm sha256:350153a0060ac876578c51f99f98f94e38ec3ae31b624ddcb7542bd6521c89cb 619 kind=0
 leaf value 0 "map"
 leaf value 1 "vector"
-leaf value 2 "record"
-leaf value 3 "text"
-leaf value 4 "list"
-leaf value 5 "longs"
-leaf value 6 "atom/map"
-leaf value 7 "atom/vector"
-leaf value 8 "atom/record"
-type 1 [:tuple :string :string :string :string :string :string :string :string :string]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/dom-kinds" [] [1 :any "no typed core"]]
-cost none :any 1
+leaf value 2 "text"
+leaf value 3 "list"
+leaf value 4 "longs"
+leaf value 5 "atom/map"
+leaf value 6 "atom/vector"
+leaf meta 0 "vs.cost.infer/dom-kinds"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01dom-kinds"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+type 1 [:tuple :string :string :string :string :string :string :string]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

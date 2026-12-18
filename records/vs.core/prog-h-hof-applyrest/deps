@@ -1,7 +1,13 @@
-=
+clojure.core/merge
+list
+vs.core/num-equals
 vs.core/prog--binary--&
 vs.core/prog--distinct?--&
 vs.core/prog--format--&
+vs.core/prog-h-def-meta!
 vs.core/rt-accvec
 vs.core/rt-calln
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

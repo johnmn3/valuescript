@@ -1,6 +1,7 @@
-=
 System/getenv
+clojure.core/merge
 form-nth
+list
 nil?
 not
 reader-symbol-name
@@ -20,6 +21,11 @@ vs.analyzer/f6u-transient-init?
 vs.analyzer/make-vector
 vs.analyzer/reader-accum-new
 vs.analyzer/reader-symbol
+vs.core/num-equals
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/f6-combiner-op
 vs.macros/f6-hint

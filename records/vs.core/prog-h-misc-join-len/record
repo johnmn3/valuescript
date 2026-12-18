@@ -1,14 +1,28 @@
 vs-record 1
 name vs.core/prog-h-misc-join-len
 source src/vs/core.vs
-span sha256:49cc7308bbf94802ff71665e955f0bbf4677dea7ece31cc60fe8ebedc87a26ec 129
-module fn fn.wasm sha256:46ca07eb406095a05c9a13ba34d79c5f3400a64996f94d09bdca62e58ae5402c 721 kind=1
-leaf fn 0 "vs.core/rt-vec-in?"
-leaf fn 1 "vs.core/rt-seqat"
-leaf fn 2 "vs.core/rt-strlen"
+span sha256:dd29556aecbbd231a0f1caac151ec932b4bbefdd6b494ebbc1de480aa3507a1c 153
+module fn fn.wasm sha256:c9697e7b877e43d147680773697fcacd91f265aae66ea555686e942a331e3663 1262 kind=1
+module meta meta.wasm sha256:97999ef0a88480525db35714d0acd0587dd398773ea826d566b9788ff147634e 670 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/rt-vec-in?"
+leaf fn 2 "vs.core/rt-seqat"
+leaf fn 3 "vs.core/rt-strlen"
+leaf fn 4 "vs.core/num-add"
+leaf meta 0 "vs.core/prog-h-misc-join-len"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-misc-join-len"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-strlen"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-misc-join-len" ["v"] [1 :loop [["i" [2 :const 0]] ["t" [3 :const 0]]] [4 :if [5 :any "no-axiom vs.core/rt-vec-in?"] [6 :recur [7 :any "no-axiom +"] [8 :any "no-axiom +"]] [9 :var "t"]]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

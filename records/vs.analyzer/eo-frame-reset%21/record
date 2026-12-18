@@ -3,6 +3,7 @@ name vs.analyzer/eo-frame-reset!
 source src/vs/analyzer.vs
 span sha256:43434561816c5bb4d90df713c3a7506e65f4528c07fee5b32b5ca8d04efd0d17 366
 module fn fn.wasm sha256:1181eedb14531f7d96f7916b974ccd21d78c3dd73c5a0caa1419bd1ce4cc1d9f 1012 kind=1
+module meta meta.wasm sha256:6118878204c798133d820a420bb3af5644070d272ca6d8f5a3244fe53e81294f 652 kind=0
 leaf fn 0 "vs.analyzer/eo-rk"
 leaf fn 1 "lookup-value"
 leaf fn 2 "reset!"
@@ -22,9 +23,19 @@ leaf fn 15 "vs.analyzer/eo-lat"
 leaf fn 16 "vs.analyzer/eo-binds"
 leaf fn 17 "vs.analyzer/eo-loops"
 leaf fn 18 "vs.analyzer/eo-depth"
+leaf meta 0 "vs.analyzer/eo-frame-reset!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-frame-reset!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :nil]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-frame-reset!" [] [1 :let "_" [2 :any "dom reset!"] [3 :let "_'1" [4 :any "dom reset!"] [5 :let "_'2" [6 :any "dom reset!"] [7 :let "_'3" [8 :any "dom reset!"] [9 :let "_'4" [10 :any "dom reset!"] [11 :let "_'5" [12 :any "dom reset!"] [13 :let "_'6" [14 :any "dom reset!"] [15 :let "_'7" [16 :any "dom reset!"] [17 :let "_'8" [18 :any "dom reset!"] [19 :let "_'9" [20 :any "dom reset!"] [21 :let "_'10" [22 :any "dom reset!"] [23 :let "_'11" [24 :any "dom reset!"] [25 :let "_'12" [26 :any "dom reset!"] [27 :let "_'13" [28 :any "dom reset!"] [29 :let "_'14" [30 :any "dom reset!"] [31 :let "_'15" [32 :any "dom reset!"] [33 :let "_'16" [34 :any "dom reset!"] [35 :const nil]]]]]]]]]]]]]]]]]]]
-cost none :any 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

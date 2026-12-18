@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog--reduce-kv
 source src/vs/core.vs
-span sha256:ddf2bc91a1baea24b2f91a3e705f766cc3ec3d10c4b75a7932aef73c3229db9c 1978
-module fn fn.wasm sha256:fa31c4cc6d28c31dadd337a7eefac4b758d74bcbf43beea2a09d88119bd158ab 4554 kind=1
+span sha256:cc0f3760b2a52be499579cee05cf3ca24e1c84290ad58518d12478e57ce9e549 2090
+module fn fn.wasm sha256:3f9d125a3079fc65914f65200fa34f55c28d5d2e17a2f622034bf3343eace0dc 12134 kind=1
+module meta meta.wasm sha256:bfeefdfe7555fc5fb6f55b2f8b000c56c615a1cf19591d163c0ee37a03ffcd06 687 kind=0
 leaf fn 0 "clojure.lang.IKVReduce"
 leaf fn 1 "kvreduce"
 leaf fn 2 "vs.core/prog-h-iface-method"
@@ -16,31 +17,45 @@ leaf fn 9 "vs.core/rt-seqview?"
 leaf fn 10 "vs.core/rt-items"
 leaf fn 11 "vs.core/rt-lix"
 leaf fn 12 "vs.core/rt-hof-len"
-leaf fn 13 "vs.core/rt-hof-at"
-leaf fn 14 "vs.core/rt-call3"
-leaf fn 15 "vs.core/rt-num?"
-leaf fn 16 "vs.core/rt-kroot?"
-leaf fn 17 "vs.core/num-long"
-leaf fn 18 "vs.core/num-equals"
-leaf fn 19 "vs.core/rt-map?"
-leaf fn 20 "vs.core/rt-set?"
-leaf fn 21 "vs.core/rt-typed-kind"
-leaf fn 22 "values-equal"
-leaf fn 23 "vs.core/rt-count"
-leaf fn 24 "vs.core/rt-map-reduce-kv"
-leaf fn 25 "vs.core/flat-map?"
-leaf fn 26 "vs.core/flat-map-reduce-kv"
-leaf fn 27 "vs.core/prog--seq"
-leaf fn 28 "vs.core/prog--first"
-leaf fn 29 "vs.core/rt-nil"
-leaf fn 30 "vs.core/prog--nth--3"
-leaf fn 31 "vs.core/prog--next"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "vs.core/rt-hof-at"
+leaf fn 15 "vs.core/rt-call3"
+leaf fn 16 "vs.core/rt-num?"
+leaf fn 17 "vs.core/rt-kroot?"
+leaf fn 18 "vs.core/num-long"
+leaf fn 19 "vs.core/num-lt"
+leaf fn 20 "vs.core/rt-map?"
+leaf fn 21 "vs.core/rt-set?"
+leaf fn 22 "vs.core/rt-typed-kind"
+leaf fn 23 "vs.core/num-equals"
+leaf fn 24 "vs.core/rt-count"
+leaf fn 25 "vs.core/rt-map-reduce-kv"
+leaf fn 26 "vs.core/flat-map?"
+leaf fn 27 "vs.core/flat-map-reduce-kv"
+leaf fn 28 "vs.core/prog--seq"
+leaf fn 29 "vs.core/prog--first"
+leaf fn 30 "vs.core/rt-nil"
+leaf fn 31 "vs.core/prog--nth--3"
+leaf fn 32 "vs.core/prog--next"
+leaf meta 0 "vs.core/prog--reduce-kv"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--reduce-kv"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01init"
+leaf meta 11 "\x01m"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-kv-map?
 inline vs.core/prog-h-pred-vec?
 inline vs.core/prog-h-reduced?
 type 1 [:fn [[[:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-struct-shape"]] [:any :call-any]] [:any [:no-summary "vs.core/rt-passoc"]]]] [:any :recursive-type] [:any :call-any]] [:any :recursive-type]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--reduce-kv" ["f" "init" "m"] [1 :let "jm--" [2 :any "no-axiom vs.core/prog-h-iface-method"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :if [6 :any "no-axiom vs.core/rt-nil?"] [7 :var "init"] [8 :if [9 :any "no-axiom vs.core/prog-h-pred-vec?"] [10 :let "it" [11 :any "no-axiom vs.core/rt-lix"] [12 :let "n" [13 :any "no-axiom vs.core/rt-hof-len"] [14 :loop [["hi" [15 :const 0]] ["lo" [16 :const 0]] ["acc" [17 :var "init"]]] [18 :if [19 :any "no-axiom <"] [20 :let "r" [21 :any "no-axiom vs.core/rt-call3"] [22 :if [23 :any "no-axiom vs.core/prog-h-reduced?"] [24 :any "no-axiom vs.core/frame-slot-offset"] [25 :recur [26 :if [27 :any "no-axiom <"] [28 :var "hi"] [29 :any "no-axiom +"]] [30 :if [31 :any "no-axiom <"] [32 :any "no-axiom +"] [33 :const 0]] [34 :var "r"]]]] [35 :var "acc"]]]]] [36 :if [37 :any "no-axiom vs.core/prog-h-kv-map?"] [38 :if [39 :any "no-axiom <"] [40 :var "init"] [41 :any "no-axiom vs.core/rt-map-reduce-kv"]] [42 :if [43 :any "no-axiom vs.core/flat-map?"] [44 :any "no-axiom vs.core/flat-map-reduce-kv"] [45 :loop [["s" [46 :any "no-axiom vs.core/prog--seq"]] ["acc'1" [47 :var "init"]]] [48 :if [49 :any "no-axiom vs.core/rt-nil?"] [50 :var "acc'1"] [51 :let "e" [52 :any "no-axiom vs.core/prog--first"] [53 :let "r'1" [54 :any "no-axiom vs.core/rt-call3"] [55 :if [56 :any "no-axiom vs.core/prog-h-reduced?"] [57 :any "no-axiom vs.core/frame-slot-offset"] [58 :recur [59 :any "no-axiom vs.core/prog--next"] [60 :var "r'1"]]]]]]]]]]] [61 :any "no-axiom vs.core/rt-call3"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

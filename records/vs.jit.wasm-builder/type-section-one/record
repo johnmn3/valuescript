@@ -2,20 +2,34 @@ vs-record 1
 name vs.jit.wasm-builder/type-section-one
 source src/vs/jit/wasm_builder.vs
 span sha256:242e08d7c4f7246569ca8390379cabcbf5a6b8f529f62d115e526b1908a975ff 706
-module fn fn.wasm sha256:12818411ff7551a10066d3c84ae9a398dbfb197ab0d72c810001885c27bb8a7b 1108 kind=1
-leaf fn 0 "count"
-leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 2 "vs.core/rt-drop-own"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-bytes"
-leaf fn 5 "\x02:ok"
-leaf fn 6 "vs.core/rt-lng-bits"
+module fn fn.wasm sha256:b9270a65af37d40d99e48b58ce83090307935de660032185611136cd652f825a 1516 kind=1
+module meta meta.wasm sha256:216d676b36d11d5f0924289ea95e6e361a57c5d68a98956ff3cb22b91da08d48 731 kind=0
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 3 "vs.core/rt-drop-own"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-bytes"
+leaf fn 6 "\x02:ok"
+leaf meta 0 "vs.jit.wasm-builder/type-section-one"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-builder"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01type-section-one"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01param-types"
+leaf meta 11 "\x01result-type"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit.wasm-builder/wasm-buffer-byte
 inline vs.jit.wasm-builder/wasm-buffer-uleb
 type 1 [:all [t0 t1] [[:Counted t1]] [:fn [[t0 t1 :long] :keyword]]]
 typed 0 any,any,long>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-builder/type-section-one" ["mb" "param-types" "result-type"] [1 :let "_" [2 :let "pc" [3 :any "no-axiom count"] [4 :let "size" [5 :any "no-axiom +"] [6 :let "_'1" [7 :call "vs.jit.wasm-builder/wasm-buffer-byte" [8 :var "mb"] [9 :const 1]] [10 :let "_'2" [11 :call "vs.jit.wasm-builder/wasm-buffer-byte" [12 :var "mb"] [13 :var "size"]] [14 :let "_'3" [15 :call "vs.jit.wasm-builder/wasm-buffer-byte" [16 :var "mb"] [17 :const 1]] [18 :let "_'4" [19 :call "vs.jit.wasm-builder/wasm-buffer-byte" [20 :var "mb"] [21 :const 96]] [22 :let "_'5" [23 :call "vs.jit.wasm-builder/wasm-buffer-uleb" [24 :var "mb"] [25 :var "pc"]] [26 :let "_'6" [27 :call "vs.jit.wasm-builder/wasm-buffer-bytes" [28 :var "mb"] [29 :var "param-types"]] [30 :let "_'7" [31 :call "vs.jit.wasm-builder/wasm-buffer-byte" [32 :var "mb"] [33 :const 1]] [34 :call "vs.jit.wasm-builder/wasm-buffer-byte" [35 :var "mb"] [36 :var "result-type"]]]]]]]]]]] [37 :const :kw]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

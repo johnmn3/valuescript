@@ -1,26 +1,41 @@
 vs-record 1
 name vs.core/prog--chunk-rest--1
 source src/vs/core.vs
-span sha256:3d2ad6674e769e5e60f74d46f257025f6735514ce242624c205aa4a7b9c00343 264
-module fn fn.wasm sha256:c2d514ba0d8d5f1b43d487ab3f0849aa87d772dce4e018746a8f73d2da7ed4f0 1411 kind=1
+span sha256:ea830b0b8b045923d3e8bb75c54e3c446396ff9303fec7fa5fafc5dcf86e92d0 320
+module fn fn.wasm sha256:bb7aa8b6a2ac1dd0c623d8d9bb2ddcb78c87fdc6a9d59f8abff5a1df5c5c1831 1783 kind=1
+module meta meta.wasm sha256:9023f5aa6316f2166ad13719aa84c225621dc503218e9b250932a0b52d721933 669 kind=0
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-cell?"
 leaf fn 3 "vs.core/rt-lix"
 leaf fn 4 "vs.core/rt-hof-len"
 leaf fn 5 "vs.core/prog-h-lzix"
-leaf fn 6 "vs.core/rt-list0"
-leaf fn 7 "vs.core/rt-cell-rest"
-leaf fn 8 "vs.core/rt-accnew"
-leaf fn 9 "vs.core/rt-cell-first"
-leaf fn 10 "vs.core/rt-accpush"
-leaf fn 11 "identity"
+leaf fn 6 "vs.core/num-gt"
+leaf fn 7 "vs.core/rt-list0"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.core/rt-cell-rest"
+leaf fn 10 "vs.core/rt-accnew"
+leaf fn 11 "vs.core/rt-cell-first"
+leaf fn 12 "vs.core/rt-accpush"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "identity"
+leaf meta 0 "vs.core/prog--chunk-rest--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--chunk-rest--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s0"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-chunk-head
 inline vs.core/prog-h-lzcopy
 inline vs.core/prog-h-lzk
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-list0"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--chunk-rest--1" ["s0"] [1 :let "s" [2 :any "no-axiom vs.core/prog-h-chunk-head"] [3 :let "k" [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :const 0] [7 :any "no-axiom vs.core/prog-h-lzk"]] [8 :if [9 :any "no-axiom vs.core/rt-nil?"] [10 :any "no-axiom vs.core/rt-list0"] [11 :let "t" [12 :if [13 :any "no-axiom <"] [14 :any "no-axiom vs.core/rt-cell-rest"] [15 :any "no-axiom vs.core/prog-h-lzcopy"]] [16 :if [17 :any "no-axiom vs.core/rt-nil?"] [18 :any "no-axiom vs.core/rt-list0"] [19 :var "t"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

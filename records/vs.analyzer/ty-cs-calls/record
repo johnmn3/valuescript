@@ -2,18 +2,32 @@ vs-record 1
 name vs.analyzer/ty-cs-calls
 source src/vs/analyzer.vs
 span sha256:37b57eecd0c3d46fe05859687a53e62f95160cb15863a2879bb01fccc5cf6cb0 500
-module fn fn.wasm sha256:13f3a198e5ec153e481196c474b9c93683b18e888a067b2ea6efad3cdfa89f80 1412 kind=1
+module fn fn.wasm sha256:a06b5b449f9a391045ed94ee08c5fc7a091dd45731244a65bb56b51f184fc763 1540 kind=1
+module meta meta.wasm sha256:11188fc353191877efbac9cc939d8f99cd3c8bdd1855767c39dce7e1584249b8 661 kind=0
 leaf fn 0 "\x02:lz"
 leaf fn 1 "get"
 leaf fn 2 "\x02:preds"
 leaf fn 3 "nth"
-leaf fn 4 "count"
-leaf fn 5 ":Call"
-leaf fn 6 "values-equal"
-leaf fn 7 "conj"
+leaf fn 4 "vs.core/rt-count-raw"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 ":Call"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "conj"
+leaf meta 0 "vs.analyzer/ty-cs-calls"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-cs-calls"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01cs"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Conj t1 t2 t3] [:Counted t4] [:Get t0 [:key :lz] [:or :nil t7]] [:Get t0 [:key :preds] t8] [:Get t5 :long t6] [:Join :nil t9 [:or :nil t5]] [:Join [:tuple] t10 t1] [:Join t3 t1 t10] [:Join t8 t9 t4] [:Seqable t11 t2] [:Seqable t4 t11] [:Seqable t7 t9]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-cs-calls" ["cs"] [1 :let "lz" [2 :any "dom get"] [3 :let "ps" [4 :if [5 :any "no-axiom nil?"] [6 :any "dom get"] [7 :any "dom nth"]] [8 :let "dead" [9 :if [10 :any "no-axiom nil?"] [11 :const nil] [12 :any "dom nth"]] [13 :loop [["i" [14 :const 0]] ["a" [15 :op "vector" []]]] [16 :if [17 :any "no-axiom <"] [18 :let "p" [19 :any "dom nth"] [20 :recur [21 :any "no-axiom +"] [22 :if [23 :if [24 :any "no-axiom ="] [25 :if [26 :any "no-axiom nil?"] [27 :const :true] [28 :any "no-axiom nil?"]] [29 :const :false]] [30 :any "conj-receiver"] [31 :var "a"]]]] [32 :var "a"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

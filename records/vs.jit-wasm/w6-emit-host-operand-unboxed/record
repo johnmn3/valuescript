@@ -2,20 +2,36 @@ vs-record 1
 name vs.jit-wasm/w6-emit-host-operand-unboxed
 source src/vs/jit_wasm.vs
 span sha256:a54fbf49df536770812291fe94f1fb71651f4c0df6c1ea4ffb77b79f893ab343 881
-module fn fn.wasm sha256:7d961e9cde4e98b4c32af66f43082ea4906e225d5ee08cc6f63c167a4bcadef4 854 kind=1
+module fn fn.wasm sha256:49671dcd2d487aa9ad08d4855fd6295c274079e79edd99ffe7cdd42846795723 969 kind=1
+module meta meta.wasm sha256:f0154728133a0075116255d7ed715e8611cd526405b3975e2561f2baf0137611 723 kind=0
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
-leaf fn 1 "vs.jit-wasm/w6-emit-host-operand-c"
-leaf fn 2 "vs.jit-wasm/w5-uni-unbox-int"
-leaf fn 3 "vs.jit.wasm-builder/i32-load"
-leaf fn 4 "vs.jit.wasm-builder/i32-const"
-leaf fn 5 "vs.jit.wasm-builder/i32-eq"
-leaf fn 6 "vs.jit.wasm-builder/if-result-i32"
-leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 1 "vs.core/num-add"
+leaf fn 2 "vs.core/num-ge"
+leaf fn 3 "vs.jit-wasm/w6-emit-host-operand-c"
+leaf fn 4 "vs.jit-wasm/w5-uni-unbox-int"
+leaf fn 5 "vs.jit.wasm-builder/i32-load"
+leaf fn 6 "vs.jit.wasm-builder/i32-const"
+leaf fn 7 "vs.jit.wasm-builder/i32-eq"
+leaf fn 8 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 9 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 10 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf meta 0 "vs.jit-wasm/w6-emit-host-operand-unboxed"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w6-emit-host-operand-unboxed"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01arg"
+leaf meta 11 "\x01env"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-uni-unbox-i32
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t4] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t5]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w6-emit-host-operand-unboxed" ["mb" "arg" "env"] [1 :if [2 :any "no-axiom >="] [3 :let "_" [4 :call "vs.jit-wasm/w6-emit-host-operand-c" [5 :var "mb"] [6 :var "arg"] [7 :var "env"] [8 :const :false]] [9 :call "vs.jit-wasm/w5-uni-unbox-i32" [10 :var "mb"]]] [11 :let "_'1" [12 :call "vs.jit-wasm/w6-emit-host-operand-c" [13 :var "mb"] [14 :var "arg"] [15 :var "env"] [16 :const :false]] [17 :let "_'2" [18 :call "vs.jit.wasm-builder/i32-load" [19 :var "mb"] [20 :const 2] [21 :const 0]] [22 :let "_'3" [23 :call "vs.jit.wasm-builder/i32-const" [24 :var "mb"] [25 :const -791621423]] [26 :let "_'4" [27 :call "vs.jit.wasm-builder/i32-eq" [28 :var "mb"]] [29 :let "_'5" [30 :call "vs.jit.wasm-builder/if-result-i32" [31 :var "mb"]] [32 :let "_'6" [33 :call "vs.jit-wasm/w6-emit-host-operand-c" [34 :var "mb"] [35 :var "arg"] [36 :var "env"] [37 :const :false]] [38 :let "_'7" [39 :call "vs.jit.wasm-builder/i32-load" [40 :var "mb"] [41 :const 2] [42 :const 16]] [43 :let "_'8" [44 :call "vs.jit.wasm-builder/wasm-buffer-else" [45 :var "mb"]] [46 :let "_'9" [47 :call "vs.jit-wasm/w6-emit-host-operand-c" [48 :var "mb"] [49 :var "arg"] [50 :var "env"] [51 :const :false]] [52 :call "vs.jit.wasm-builder/wasm-buffer-end" [53 :var "mb"]]]]]]]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] :keyword]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,18 +1,33 @@
 vs-record 1
 name vs.core/prog-h-pmap-count
 source src/vs/core.vs
-span sha256:77b0e214e8172dc9538f88d1c56770746c84c4dbcdd2723cae5a7e0d133a9dd9 327
-module fn fn.wasm sha256:4c060ddb351ce5889d1c716047221001fb249c5e8541c77fd26fd27f5907a14b 1149 kind=1
+span sha256:3a43ba05cb905a099357c53cfc651631a769896cbd2e0690e79e9b43db0b77c5 351
+module fn fn.wasm sha256:925c9d098e1cb624d8a1a62cc02984dcc6fed064615dac615f850fd41dcd8102 2098 kind=1
+module meta meta.wasm sha256:108eab31ad5d27a7e220a1927e4f48ce7b09c8515e35df83673f7d268944367f 678 kind=0
 leaf fn 0 "vs.core/line-view?"
 leaf fn 1 "vs.core/line-view-count"
-leaf fn 2 "vs.core/rt-vec?"
-leaf fn 3 "vs.core/rt-vcount"
-leaf fn 4 "vs.core/prog--seq"
-leaf fn 5 "vs.core/rt-nil?"
-leaf fn 6 "vs.core/prog--next"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.core/rt-vec?"
+leaf fn 4 "vs.core/rt-vcount"
+leaf fn 5 "vs.core/prog--seq"
+leaf fn 6 "vs.core/rt-nil?"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/prog--next"
+leaf meta 0 "vs.core/prog-h-pmap-count"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-pmap-count"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "\x01lim"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any] :long] [:any [:no-summary "vs.core/rt-seqat"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-pmap-count" ["c" "lim"] [1 :if [2 :any "no-axiom vs.core/line-view?"] [3 :let "k" [4 :any "no-axiom vs.core/line-view-count"] [5 :if [6 :any "no-axiom <"] [7 :var "k"] [8 :var "lim"]]] [9 :if [10 :any "no-axiom vs.core/rt-vec?"] [11 :let "k'1" [12 :any "no-axiom vs.core/rt-vcount"] [13 :if [14 :any "no-axiom <"] [15 :var "k'1"] [16 :var "lim"]]] [17 :loop [["s" [18 :any "no-axiom vs.core/prog--seq"]] ["k'2" [19 :const 0]]] [20 :if [21 :any "no-axiom vs.core/rt-nil?"] [22 :var "k'2"] [23 :let "k1" [24 :any "no-axiom +"] [25 :if [26 :any "no-axiom <"] [27 :recur [28 :any "no-axiom vs.core/prog--next"] [29 :var "k1"]] [30 :var "k1"]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

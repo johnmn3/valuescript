@@ -2,47 +2,80 @@ vs-record 1
 name vs.wasm.backend/d-emit-spread
 source src/vs/wasm/backend.vs
 span sha256:c11442219c23a3aff97069e0daf9da29d21306118bb6129edaca0f580cb88c9e 2867
-module fn fn.wasm sha256:296cda3a42528889ae31dd0e553f48d201d1fd2e8fc2b044c2e003b7477e9db7 2679 kind=1
-leaf fn 0 "vs.jit-wasm/w5-spread-off"
-leaf fn 1 "vs.compiler-utils/dsl-list0"
-leaf fn 2 "vs.wasm.backend/callee"
-leaf fn 3 "vs.compiler-utils/dsl-list*"
-leaf fn 4 "vs.wasm.backend/d-host-operand-c"
-leaf fn 5 "vs.compiler-utils/dsl-list2"
-leaf fn 6 "vs.wasm.backend/gap-mode"
-leaf fn 7 "lookup-value"
-leaf fn 8 "deref"
-leaf fn 9 "values-equal"
-leaf fn 10 "vs.jit.runtime-abi/uni-frame-env-mode"
-leaf fn 11 "UNI-GAP"
-leaf fn 12 "w5-emit-spread: a call with no static name (the current frame gaps)"
-leaf fn 13 "println"
-leaf fn 14 "vs.jit-wasm/emit-gap"
-leaf fn 15 "\x02:dsl-gap"
-leaf fn 16 "vs.core/rt-kvmap-own"
-leaf fn 17 "throw-error"
-leaf fn 18 "vs.wasm.backend/__vs-session-exec?"
-leaf fn 19 "true?"
-leaf fn 20 "vs.jit-wasm/uni-callee-name"
-leaf fn 21 "vs.jit-wasm/wasm-intern-str"
-leaf fn 22 "make-fn-value "
-leaf fn 23 "subs"
-leaf fn 24 "apply"
-leaf fn 25 "vs.jit-wasm/wu-fi-d2"
-leaf fn 26 "less-than"
-leaf fn 27 "w5-emit-spread: the session's apply route has no name or no u.d2 (the current frame gaps)"
-leaf fn 28 "vs.wasm.backend/__vs-lit-intern"
-leaf fn 29 "vs.compiler-utils/dsl-list1"
-leaf fn 30 "vs.compiler-utils/form-conj"
-leaf fn 31 "vs.wasm.backend/host-type"
-leaf fn 32 "vs.compiler-utils/pair"
+module fn fn.wasm sha256:d41997abefa2f39f48646237724f790de40e08a2395ff0c572339dc565f2e448 7030 kind=1
+module meta meta.wasm sha256:9bfe7b9bb7371865fc78283329bacdabef72f81fa72258af60cfb2f394986cf1 2528 kind=0
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "vs.jit-wasm/w5-spread-off"
+leaf fn 4 "vs.core/rt-flist0"
+leaf fn 5 "vs.wasm.backend/callee"
+leaf fn 6 "vs.compiler-utils/dsl-list*"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.wasm.backend/d-host-operand-c"
+leaf fn 9 "vs.core/rt-flist2"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "vs.wasm.backend/gap-mode"
+leaf fn 12 "lookup-value"
+leaf fn 13 "deref"
+leaf fn 14 "vs.core/num-equals"
+leaf fn 15 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 16 "UNI-GAP"
+leaf fn 17 "w5-emit-spread: a call with no static name (the current frame gaps)"
+leaf fn 18 "println"
+leaf fn 19 "vs.jit-wasm/emit-gap"
+leaf fn 20 "\x02:dsl-gap"
+leaf fn 21 "vs.core/rt-kvmap-own"
+leaf fn 22 "throw-error"
+leaf fn 23 "vs.wasm.backend/__vs-session-exec?"
+leaf fn 24 "true?"
+leaf fn 25 "vs.jit-wasm/uni-callee-name"
+leaf fn 26 "vs.jit-wasm/wasm-intern-str"
+leaf fn 27 "make-fn-value "
+leaf fn 28 "vs.core/rt-text-subs3"
+leaf fn 29 "apply"
+leaf fn 30 "vs.jit-wasm/wu-fi-d2"
+leaf fn 31 "w5-emit-spread: the session's apply route has no name or no u.d2 (the current frame gaps)"
+leaf fn 32 "vs.wasm.backend/__vs-lit-intern"
+leaf fn 33 "vs.core/rt-flist1"
+leaf fn 34 "vs.form-runtime/formCount"
+leaf fn 35 "vs.kernel-collections/reader_accum_new"
+leaf fn 36 "vs.form-runtime/formNth"
+leaf fn 37 "vs.kernel-collections/reader_accum_push"
+leaf fn 38 "vs.form-runtime/makeList"
+leaf fn 39 "vs.wasm.backend/host-type"
+leaf meta 0 "vs.wasm.backend/d-emit-spread"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-emit-spread"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-spread: a call wider than the frame's call-direct slots \xe2\x80\x94 the arguments conj'd in order onto one kernel\x0a   vector (vec_create, then vec_conj_off each), then u.d1 over it with the site's leaf \"S &N\" -> [form mt].\x0a   Under THE SESSION's exec (a record it loads, and dumps for the program's link): `(apply S <the vector>)` \xe2\x80\x94 u.d2 of\x0a   `apply` over S's value read by its CONSTANT name, `(make-fn-value S)` through u.d1, the shape THE LINK reads as a fn\x0a   value by name (boot.vs $lk_dsite rule (2)). The session's runtime once answered the \"S &N\" leaf itself (program-runtime\x0a   $ld_spread, which stripped the suffix and read S's value from the COMPUTED name); a computed name reaching\x0a   prog:lookup-value/L made every mint downstream of its param untrusted, and THE LINK's core walk took the coarse fallback\x0a   \xe2\x80\x94 MEASURED (the macro lane's landing, 2026-11-17): `E 1482 32040 33554433 0` (reason 2, the mint's cid unknown), and with\x0a   $ld_spread's body stubbed `E 6668 259722 0 0`. The name is static here, so it is passed as such.\x0a   The text `make-fn-value` is cut from a constant that names no row (a trailing space; a space never occurs in a name):\x0a   the bare constant keys make-fn-value/1's closure row (THE LINK's rule (3)), so the core's walk took it for a cid a\x0a   closure can carry, made make-fn-value/1 an arm of invoke.d1, and every value a closure is invoked with became a name\x0a   fnval mints \xe2\x80\x94 MEASURED (2026-11-18, the path boot.vs now prints): pm_serve -> pm_ask -> pcall1 -> apply-value-1/2 ->\x0a   leg!not-callable -> pthrow_cast -> pstr1 -> cv_prstr -> clo-invoke1 -> invoke/d1 -> make-fn-value/1 -> fnval -> clo0 ->\x0a   clo-new, `E 1482 32040 33673601 0`. No other constant of the corpus had that text."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01node"
+leaf meta 13 "\x01env"
+leaf meta 14 "\x01vc"
+leaf meta 15 "\x01vj"
+leaf meta 16 "\x01d1"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "list"
+leaf meta 19 "zipmap"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list0
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/pair
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :string :string :string] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-emit-spread" ["cx" "node" "env" "vc" "vj" "d1"] [1 :let "argc" [2 :call "vs.jit-wasm/ir-call-argc" [3 :var "node"]] [4 :let "soff" [5 :call "vs.jit-wasm/w5-spread-off" [6 :var "node"] [7 :var "argc"]] [8 :let "vecf" [9 :loop [["i" [10 :const 0]] ["v" [11 :call "vs.wasm.backend/call-fi" [12 :var "cx"] [13 :var "vc"] [14 :call "vs.compiler-utils/dsl-list0"]]]] [15 :if [16 :any "no-axiom <"] [17 :recur [18 :any "no-axiom inc"] [19 :call "vs.wasm.backend/call-fi" [20 :var "cx"] [21 :var "vj"] [22 :call "vs.compiler-utils/dsl-list2" [23 :var "v"] [24 :call "vs.wasm.backend/d-host-operand" [25 :var "cx"] [26 :call "vs.jit-wasm/call-arg" [27 :var "node"] [28 :var "i"]] [29 :var "env"]]]]] [30 :var "v"]]] [31 :let "_" [32 :if [33 :any "no-axiom <"] [34 :call "vs.wasm.backend/gap!" [35 :const :other]] [36 :const nil]] [37 :if [38 :any "no-axiom true?"] [39 :let "noff" [40 :call "vs.jit-wasm/wasm-intern-str" [41 :call "vs.jit-wasm/uni-callee-name" [42 :var "node"]]] [43 :let "mfv" [44 :call "vs.jit-wasm/wasm-intern-str" [45 :any "no-axiom subs"]] [46 :let "aoff" [47 :call "vs.jit-wasm/wasm-intern-str" [48 :const :other]] [49 :let "d2" [50 :call "vs.jit-wasm/wu-fi-d2"] [51 :let "_'1" [52 :if [53 :let "or__0" [54 :any "no-axiom <"] [55 :if [56 :var "or__0"] [57 :var "or__0"] [58 :let "or__1" [59 :any "no-axiom <"] [60 :if [61 :var "or__1"] [62 :var "or__1"] [63 :let "or__2" [64 :any "no-axiom <"] [65 :if [66 :var "or__2"] [67 :var "or__2"] [68 :any "no-axiom <"]]]]]]] [69 :call "vs.wasm.backend/gap!" [70 :const :other]] [71 :const nil]] [72 :call "vs.compiler-utils/pair" [73 :call "vs.wasm.backend/dcall-form" [74 :var "cx"] [75 :call "vs.compiler-utils/dsl-list2" [76 :call "vs.wasm.backend/dcall-form" [77 :var "cx"] [78 :call "vs.compiler-utils/dsl-list1" [79 :call "vs.wasm.backend/__vs-lit-intern" [80 :var "noff"]]] [81 :var "mfv"] [82 :var "d1"]] [83 :var "vecf"]] [84 :var "aoff"] [85 :var "d2"]] [86 :any "op var"]]]]]]] [87 :call "vs.compiler-utils/pair" [88 :call "vs.wasm.backend/dcall-form" [89 :var "cx"] [90 :call "vs.compiler-utils/dsl-list1" [91 :var "vecf"]] [92 :var "soff"] [93 :var "d1"]] [94 :any "op var"]]]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :string :string :string] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

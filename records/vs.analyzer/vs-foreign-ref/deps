@@ -1,3 +1,5 @@
+clojure.core/merge
+list
 nil?
 not
 str
@@ -11,6 +13,10 @@ vs.analyzer/vs-bound-has?
 vs.analyzer/vs-bound-text
 vs.analyzer/vs-compile-error!
 vs.analyzer/vs-mem-accessor
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core

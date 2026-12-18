@@ -1,28 +1,42 @@
 vs-record 1
 name vs.core/prog-h-ns-own
 source src/vs/core.vs
-span sha256:ff6c7dc5a7c14a908830a79507ad2604474ebebe2bd9addcc77e0f1bed31d6dc 353
-module fn fn.wasm sha256:7926e7a58b1e279cbd061f453104accad027b37e9651057562cfca7f58e013b7 1303 kind=1
+span sha256:02426dc807ca4ebbe77dff4dafe9e6f487b6f71c6f00fd10fe276d0a501b70e5 441
+module fn fn.wasm sha256:066314af4c081f9f470ec3d1dab80e4f0a1b9788dbaf1ed9aeb8e00dbc8a4641 2361 kind=1
+module meta meta.wasm sha256:aadfef6dbdd1e4f63c8a5c15ced5a28c56a56f251b4ee0d964b94b65d917c9f3 669 kind=0
 leaf fn 0 "clojure.core"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.core/prog-h-core-name?"
-leaf fn 3 "vs.core/rt-var-named"
-leaf fn 4 "vs.core/rt-nil"
-leaf fn 5 "vs.core/prog-h-ns-db"
-leaf fn 6 "nss"
-leaf fn 7 "vs.core/rt-map0"
-leaf fn 8 "vs.core/-c2-get3"
-leaf fn 9 "vs.core/rt-nil?"
-leaf fn 10 "interns"
-leaf fn 11 "vs.core/rt-map?"
-leaf fn 12 "vs.core/rt-mksym2"
-leaf fn 13 "/"
-leaf fn 14 "vs.core/rt-scat"
-leaf fn 15 "vs.core/prog-h-doc-find"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/prog-h-core-name?"
+leaf fn 4 "vs.core/rt-var-named"
+leaf fn 5 "vs.core/rt-nil"
+leaf fn 6 "vs.core/prog-h-ns-db"
+leaf fn 7 "nss"
+leaf fn 8 "vs.core/rt-map0"
+leaf fn 9 "vs.core/-c2-get3"
+leaf fn 10 "vs.core/rt-nil?"
+leaf fn 11 "interns"
+leaf fn 12 "vs.core/rt-map?"
+leaf fn 13 "vs.core/rt-mksym2"
+leaf fn 14 "/"
+leaf fn 15 "vs.core/rt-scat"
+leaf fn 16 "vs.core/prog-h-doc-find"
+leaf meta 0 "vs.core/prog-h-ns-own"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-ns-own"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "\x01n"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ns-get
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.core/rt-struct-shape"]] t0] [:any [:no-summary "vs.core/rt-var-named"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-ns-own" ["nm" "n"] [1 :if [2 :any "no-axiom ="] [3 :if [4 :any "no-axiom vs.core/prog-h-core-name?"] [5 :any "no-axiom vs.core/rt-var-named"] [6 :any "no-axiom vs.core/rt-nil"]] [7 :let "v" [8 :any "no-axiom vs.core/-c2-get3"] [9 :if [10 :any "no-axiom vs.core/rt-nil?"] [11 :let "qn" [12 :any "no-axiom vs.core/rt-scat"] [13 :if [14 :any "no-axiom vs.core/rt-nil?"] [15 :any "no-axiom vs.core/rt-nil"] [16 :any "no-axiom vs.core/rt-var-named"]]] [17 :var "v"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

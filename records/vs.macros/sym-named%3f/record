@@ -3,11 +3,24 @@ name vs.macros/sym-named?
 source src/vs/macros.vs
 span sha256:5b57848bd71e6982a0c2b4d942bb02fcb2311c3f380cef3a052a8ed084ebab19 87
 module fn fn.wasm sha256:1b841695a7c7397b26c725f6f554e8dc8cc1d206d919f14e825797f1a71abb7e 855 kind=1
+module meta meta.wasm sha256:d3ddc5f639779c32fbf3c33cb1958eec3a75c84cfc444275712ef6eb7c77fa56 667 kind=0
 leaf fn 0 "vs.macros/-strict-eq"
+leaf meta 0 "vs.macros/sym-named?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sym-named?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01nm"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/sym-named?" ["f" "nm"] [1 :let "and__0" [2 :any "no-axiom reader-symbol?"] [3 :if [4 :var "and__0"] [5 :call "vs.macros/-val-eq" [6 :any "no-axiom reader-symbol-name"] [7 :var "nm"]] [8 :var "and__0"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

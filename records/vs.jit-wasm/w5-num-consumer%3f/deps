@@ -1,6 +1,12 @@
-=
->=
+clojure.core/merge
+list
 not
+vs.core/num-equals
+vs.core/num-ge
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.jit-wasm/call-core-name
 vs.jit-wasm/ir-call-argc
 vs.jit-wasm/w5-ah-numeric-callee?

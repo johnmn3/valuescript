@@ -1,37 +1,54 @@
 vs-record 1
 name vs.analyzer/h8-loop-site
 source src/vs/analyzer.vs
-span sha256:163559989650ff9069e0a13515a3ba10c91634d66a8a55e9a5b718b002099efb 2414
-module fn fn.wasm sha256:b3a21a8db890cb6fd81ffd69e66336057d53aca112798bf1258395d5755aadee 4770 kind=1
+span sha256:9a676b9fdc99d8a1daf99abb0f0b143830521997bf5332f6b5426f89e7586334 2582
+module fn fn.wasm sha256:bac0c95b3a8564c3a7bb854ba01cb62c66c4e4638e18da3e56b06b13d8fa2f09 12667 kind=1
+module meta meta.wasm sha256:b4cdf9a752e6731f6d6fb41c7adc874f9e15d838edc78d7d486f88cd6a0db943 692 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "vs.macros/add-binding-locals"
-leaf fn 3 "vs.analyzer/h8-refused?"
-leaf fn 4 "vs.analyzer/reader-accum-new"
-leaf fn 5 "vs.analyzer/h8-vec-names"
-leaf fn 6 "vs.analyzer/make-vector"
-leaf fn 7 "vs.analyzer/h8-collect"
-leaf fn 8 "values-equal"
-leaf fn 9 "vs.analyzer/reader-accum-push"
-leaf fn 10 "vs.analyzer/accumulator-2"
-leaf fn 11 "vs.analyzer/h8-sub"
-leaf fn 12 "vs.analyzer/make-list"
-leaf fn 13 "__h8"
-leaf fn 14 "str"
-leaf fn 15 "vs.reader-host/sym"
-leaf fn 16 "vs.analyzer/f1-form-locals"
-leaf fn 17 "vs.analyzer/zh-walk"
-leaf fn 18 "clojure.core"
-leaf fn 19 "let"
-leaf fn 20 "vs.analyzer/accumulator-3"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.macros/add-binding-locals"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.analyzer/h8-refused?"
+leaf fn 7 "vs.analyzer/reader-accum-new"
+leaf fn 8 "vs.analyzer/h8-vec-names"
+leaf fn 9 "vs.analyzer/make-vector"
+leaf fn 10 "vs.analyzer/h8-collect"
+leaf fn 11 "vs.core/num-equals"
+leaf fn 12 "vs.analyzer/reader-accum-push"
+leaf fn 13 "vs.analyzer/accumulator-2"
+leaf fn 14 "vs.analyzer/h8-sub"
+leaf fn 15 "vs.analyzer/make-list"
+leaf fn 16 "__h8"
+leaf fn 17 "str"
+leaf fn 18 "vs.reader-host/sym"
+leaf fn 19 "vs.analyzer/f1-form-locals"
+leaf fn 20 "vs.analyzer/zh-walk"
+leaf fn 21 "clojure.core"
+leaf fn 22 "let"
+leaf fn 23 "vs.analyzer/accumulator-3"
+leaf meta 0 "vs.analyzer/h8-loop-site"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01h8-loop-site"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01locals"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/h8-has?
 inline vs.analyzer/h8-local
 inline vs.analyzer/zh-sp-l3
 inline vs.analyzer/zh-sym
 inline vs.analyzer/zh-walk-kids
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] [:or :nil t1]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/h8-loop-site" ["f" "locals" "ns"] [1 :let "bv" [2 :if [3 :any "no-axiom >"] [4 :any "no-axiom form-nth"] [5 :const nil]] [6 :if [7 :if [8 :any "no-axiom nil?"] [9 :const :false] [10 :any "no-axiom form-vector?"]] [11 :let "l2" [12 :call "vs.macros/add-binding-locals" [13 :var "bv"] [14 :var "locals"]] [15 :let "n" [16 :any "no-axiom form-count"] [17 :let "refused" [18 :loop [["i" [19 :const 2]]] [20 :if [21 :any "no-axiom <"] [22 :if [23 :call "vs.analyzer/h8-refused?" [24 :any "no-axiom form-nth"]] [25 :const :true] [26 :recur [27 :any "no-axiom +"]]] [28 :const :false]]] [29 :if [30 :var "refused"] [31 :const nil] [32 :let "vnames" [33 :call "vs.analyzer/make-vector" [34 :loop [["i'1" [35 :const 2]] ["a" [36 :call "vs.analyzer/reader-accum-new"]]] [37 :if [38 :any "no-axiom <"] [39 :recur [40 :any "no-axiom +"] [41 :call "vs.analyzer/h8-vec-names" [42 :any "no-axiom form-nth"] [43 :var "a"]]] [44 :var "a"]]]] [45 :let "cands" [46 :call "vs.analyzer/make-vector" [47 :loop [["i'2" [48 :const 2]] ["a'1" [49 :call "vs.analyzer/reader-accum-new"]]] [50 :if [51 :any "no-axiom <"] [52 :recur [53 :any "no-axiom +"] [54 :call "vs.analyzer/h8-collect" [55 :any "no-axiom form-nth"] [56 :var "a'1"] [57 :var "l2"] [58 :var "ns"]]] [59 :var "a'1"]]]] [60 :let "names" [61 :call "vs.analyzer/make-vector" [62 :let "c" [63 :any "no-axiom form-count"] [64 :loop [["i'3" [65 :const 0]] ["a'2" [66 :call "vs.analyzer/reader-accum-new"]]] [67 :if [68 :any "no-axiom <"] [69 :recur [70 :any "no-axiom +"] [71 :let "nm" [72 :any "no-axiom form-nth"] [73 :if [74 :call "vs.analyzer/h8-has?" [75 :var "vnames"] [76 :var "nm"]] [77 :var "a'2"] [78 :call "vs.analyzer/reader-accum-push" [79 :var "a'2"] [80 :var "nm"]]]]] [81 :var "a'2"]]]]] [82 :if [83 :any "no-axiom ="] [84 :const nil] [85 :let "body" [86 :loop [["i'4" [87 :const 2]] ["a'3" [88 :call "vs.analyzer/accumulator-2" [89 :any "no-axiom form-nth"] [90 :var "bv"]]]] [91 :if [92 :any "no-axiom <"] [93 :recur [94 :any "no-axiom +"] [95 :call "vs.analyzer/reader-accum-push" [96 :var "a'3"] [97 :call "vs.analyzer/h8-sub" [98 :any "no-axiom form-nth"] [99 :var "names"] [100 :var "l2"] [101 :var "ns"]]]] [102 :var "a'3"]]] [103 :let "l2f" [104 :call "vs.analyzer/make-list" [105 :var "body"]] [106 :let "lh" [107 :let "c'1" [108 :any "no-axiom form-count"] [109 :loop [["i'5" [110 :const 0]] ["l" [111 :var "locals"]]] [112 :if [113 :any "no-axiom <"] [114 :recur [115 :any "no-axiom +"] [116 :call "vs.macros/add-binding-locals" [117 :call "vs.analyzer/h8-local" [118 :any "no-axiom form-nth"]] [119 :var "l"]]] [120 :var "l"]]]] [121 :let "kids" [122 :call "vs.analyzer/zh-walk-kids" [123 :var "l2f"] [124 :call "vs.analyzer/f1-form-locals" [125 :var "l2f"] [126 :var "lh"]] [127 :var "ns"]] [128 :let "lp" [129 :if [130 :any "no-axiom nil?"] [131 :var "l2f"] [132 :call "vs.analyzer/make-list" [133 :var "kids"]]] [134 :let "binds" [135 :let "c'2" [136 :any "no-axiom form-count"] [137 :loop [["i'6" [138 :const 0]] ["a'4" [139 :call "vs.analyzer/reader-accum-new"]]] [140 :if [141 :any "no-axiom <"] [142 :recur [143 :any "no-axiom +"] [144 :call "vs.analyzer/reader-accum-push" [145 :call "vs.analyzer/reader-accum-push" [146 :var "a'4"] [147 :call "vs.analyzer/h8-local" [148 :any "no-axiom form-nth"]]] [149 :call "vs.analyzer/zh-sym" [150 :any "no-axiom form-nth"]]]] [151 :var "a'4"]]]] [152 :call "vs.analyzer/zh-sp-l3" [153 :call "vs.analyzer/zh-sym" [154 :const :other]] [155 :call "vs.analyzer/make-vector" [156 :var "binds"]] [157 :var "lp"]]]]]]]]]]]]]]]] [158 :const nil]]]]
-cost none :any 3
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] [:or :nil t1]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

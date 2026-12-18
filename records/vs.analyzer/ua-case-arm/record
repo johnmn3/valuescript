@@ -1,16 +1,32 @@
 vs-record 1
 name vs.analyzer/ua-case-arm
 source src/vs/analyzer.vs
-span sha256:ec8a2ea4a64a8a3226138691fec0dd0eaa320e57ff85d190050b4f811c28cd31 131
+span sha256:6de3da8c13c5a55edb4350482e0568f4852c30d2000dac93df11175f2f1089c9 155
 module fn fn.wasm sha256:e056ebcf0403f94483f0d773cc36f77fc0253629def535d037c6b679179c1cee 535 kind=1
+module meta meta.wasm sha256:efdba8054e34b7ed830554ca5acf4ea0d2563cc6fc33224baeb5028447d89e16 718 kind=0
 leaf fn 0 "do"
 leaf fn 1 "vs.analyzer/reader-symbol"
 leaf fn 2 "vs.analyzer/accumulator-2"
 leaf fn 3 "vs.analyzer/make-list"
 leaf fn 4 "vs.analyzer/ua-block"
-type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "form-nth"]] t0 :nil [:or :nil t1] [:or :nil t2]] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ua-case-arm" ["r" "names" "tv" "scope" "ns"] [1 :call "vs.analyzer/ua-block" [2 :call "vs.analyzer/make-list" [3 :call "vs.analyzer/accumulator-2" [4 :call "vs.analyzer/reader-symbol" [5 :const :other]] [6 :var "r"]]] [7 :const 1] [8 :const 2] [9 :var "names"] [10 :var "tv"] [11 :const :true] [12 :var "scope"] [13 :var "ns"]]]
-cost none :callee 4
+leaf meta 0 "vs.analyzer/ua-case-arm"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ua-case-arm"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01r"
+leaf meta 10 "\x01names"
+leaf meta 11 "\x01tv"
+leaf meta 12 "\x01scope"
+leaf meta 13 "\x01ns"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 :nil [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1]] :nil]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

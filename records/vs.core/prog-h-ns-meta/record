@@ -1,16 +1,28 @@
 vs-record 1
 name vs.core/prog-h-ns-meta
 source src/vs/core.vs
-span sha256:f72b6f3695286cf122d5de40a2783b1e6f8fa608f762deaf8dd2a9e144a178a1 85
+span sha256:51ea07f52f81b68a813a536eaf932ed791f3784e4a64190ab46160b30f07ad3c 101
 module fn fn.wasm sha256:20f1e8429a7984699035789128308faa6b3eb9cf89ea4ba3d7743af2d4d4c9e3 444 kind=1
+module meta meta.wasm sha256:0a5e8ad14f8be81bf8ab026c517c79561f1696e99f8d4073bad534b1e247b0a2 658 kind=0
 leaf fn 0 "vs.core/rt-ns-name"
 leaf fn 1 "vs.core/prog-h-ns-state"
 leaf fn 2 "meta"
 leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "vs.core/-c2-get3"
+leaf meta 0 "vs.core/prog-h-ns-meta"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-ns-meta"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-ns-meta" ["x"] [1 :any "no-axiom vs.core/-c2-get3"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

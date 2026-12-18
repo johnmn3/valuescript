@@ -1,7 +1,7 @@
-+
-<
+clojure.core/merge
 form-count
 form-nth
+list
 reader-symbol-name
 reader-symbol?
 vs.analyzer-scope/meta-get
@@ -9,6 +9,12 @@ vs.analyzer/make-vector
 vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push
 vs.analyzer/reader-symbol-meta
+vs.core/num-add
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core
 vs.macros/or-core

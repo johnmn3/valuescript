@@ -1,32 +1,53 @@
 vs-record 1
 name vs.core/split
 source src/vs/core.vs
-span sha256:10472cc6a02df14d7ac6a89b23794825d58580553ef421e42e0c838ce5e1384c 1962
-module fn fn.wasm sha256:106b661f06345d6ab7b4070ee67460839cdf1b7500552d67b692fbabc1a6ff8b 4039 kind=1
+span sha256:30601ed703f9c3f6d47954ec4da9eb133f0080b182577a9ced1a0c4135bda29f 2074
+module fn fn.wasm sha256:266e95095ef64e5af34ea9d97ef6c8ec75171dcc36294b85eba1857fea83d2ff 9939 kind=1
+module meta meta.wasm sha256:4aa7ac9384a927420afd3fb3864a11d6afe81277ef6f98768b50b51b6cd9b88d 1335 kind=0
 leaf fn 0 "vs.core/file-range?"
 leaf fn 1 "vs.core/file-slices"
 leaf fn 2 "vs.core/line-view?"
 leaf fn 3 "vs.core/line-view-count"
 leaf fn 4 "vs.core/rt-vec0"
-leaf fn 5 "vs.core/rt-num"
-leaf fn 6 "vs.core/rt-nan?"
-leaf fn 7 "vs.core/prog-h-coll-subvec"
-leaf fn 8 "vs.core/rt-vconj"
-leaf fn 9 "vs.core/rt-vcount"
-leaf fn 10 "values-equal"
-leaf fn 11 "vs.core/prog--vector--1"
-leaf fn 12 "vs.core/rt-vec?"
-leaf fn 13 "vs.core/prog-h-gen-kind"
-leaf fn 14 "vs.core/num-long"
-leaf fn 15 "vs.core/prog-h-coll-range"
-leaf fn 16 "vs.core/rt-lng-bits"
-leaf fn 17 "vs.core/num-double"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/rt-num"
+leaf fn 8 "vs.core/rt-nan?"
+leaf fn 9 "vs.core/num-le"
+leaf fn 10 "vs.core/prog-h-coll-subvec"
+leaf fn 11 "vs.core/rt-vconj"
+leaf fn 12 "vs.core/rt-vcount"
+leaf fn 13 "vs.core/num-equals"
+leaf fn 14 "vs.core/prog--vector--1"
+leaf fn 15 "vs.core/rt-vec?"
+leaf fn 16 "vs.core/prog-h-gen-kind"
+leaf fn 17 "vs.core/num-long"
+leaf fn 18 "vs.core/num-mul"
+leaf fn 19 "vs.core/num-add"
+leaf fn 20 "vs.core/prog-h-coll-range"
+leaf fn 21 "vs.core/num-sub"
+leaf fn 22 "vs.core/num-double"
+leaf meta 0 "vs.core/split"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01split"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "F6c-1: a splittable source answers its slices of at most k elements, in order \xe2\x80\x94 a\x0a  vector by subvec; a Long range (the kind-1 generator carrier) arithmetically, each\x0a  slice a range of the same step; a line view by line-aligned subviews sharing the\x0a  parent's cache. An empty source answers one empty slice (the engine still seeds and\x0a  combines once); any other source answers one slice, itself, so a fold over it is the\x0a  W = 1 engine over the whole source. A string is not split: its elements are chars,\x0a  and the line-aligned slices belong to its line view, which is what the fold sites\x0a  hand the engine (F6a-5's seed route)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01coll"
+leaf meta 12 "\x01k"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--min--2
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Arith :add :long t0 t4] [:Arith :add :long t1 :long] [:Arith :add :long t2 t3] [:Arith :add [:any [:no-summary "vs.core/vector-nth2"]] t7 t8] [:Arith :add t5 t0 t6] [:Arith :mul t5 :long t1] [:Arith :mul t9 :long t2] [:Arith :sub :long t5 t10] [:Join :long t0 t13] [:Join :long t11 :nil] [:Join :long t12 t7] [:Join :long t4 :long] [:Join :long t6 t5] [:Join t0 t10 t14] [:Join t0 t13 t12] [:Join t0 t15 t9] [:Join t10 t14 t15] [:Join t4 :long t11] [:Num t7]] [:fn [[[:any [:no-summary "vs.core/rt-var-get"]] t0] [:any [:no-summary "vs.core/rt-vconj-lin"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19] [[:Arith :add :long t0 t3] [:Arith :add :long t1 t2] [:Arith :add [:any [:no-summary "vs.core/vector-nth2"]] t11 t12] [:Arith :add t2 :long t4] [:Arith :add t2 [:any [:no-summary "vs.core/rt-range-n"]] t7] [:Arith :add t2 t5 t6] [:Arith :add t4 [:any [:no-summary "vs.core/rt-range-n"]] t8] [:Arith :add t9 t0 t10] [:Arith :mul t13 :long t5] [:Arith :mul t9 :long t1] [:Arith :sub :long t9 t14] [:Join :long t0 t17] [:Join :long t10 t9] [:Join :long t15 :nil] [:Join :long t16 t11] [:Join :long t3 :long] [:Join t0 t14 t18] [:Join t0 t17 t16] [:Join t0 t19 t13] [:Join t14 t18 t19] [:Join t3 :long t15] [:Num t11]] [:fn [[[:any [:no-summary "vs.core/rt-var-get"]] t0] [:any [:no-summary "vs.core/rt-vconj-lin"]]]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/split" ["coll" "k"] [1 :if [2 :any "no-axiom vs.core/file-range?"] [3 :any "no-axiom vs.core/file-slices"] [4 :if [5 :any "no-axiom vs.core/line-view?"] [6 :let "n" [7 :any "no-axiom vs.core/line-view-count"] [8 :loop [["i" [9 :const 0]] ["acc" [10 :any "no-axiom vs.core/rt-vec0"]]] [11 :if [12 :any "no-axiom <"] [13 :recur [14 :any "no-axiom +"] [15 :any "no-axiom vs.core/rt-vconj"]] [16 :if [17 :any "no-axiom ="] [18 :any "no-axiom vs.core/prog--vector--1"] [19 :var "acc"]]]]] [20 :if [21 :any "no-axiom vs.core/rt-vec?"] [22 :let "n'1" [23 :any "no-axiom vs.core/rt-vcount"] [24 :loop [["i'1" [25 :const 0]] ["acc'1" [26 :any "no-axiom vs.core/rt-vec0"]]] [27 :if [28 :any "no-axiom <"] [29 :recur [30 :any "no-axiom +"] [31 :any "no-axiom vs.core/rt-vconj"]] [32 :if [33 :any "no-axiom ="] [34 :any "no-axiom vs.core/prog--vector--1"] [35 :var "acc'1"]]]]] [36 :if [37 :any "no-axiom ="] [38 :let "a" [39 :op "long" ["raw"] [40 :any "no-axiom vs.core/frame-slot-int"]] [41 :let "st" [42 :op "long" ["raw"] [43 :any "no-axiom vs.core/frame-slot-int"]] [44 :let "n'2" [45 :op "long" ["raw"] [46 :any "no-axiom vs.core/frame-slot-int"]] [47 :loop [["i'2" [48 :const 0]] ["acc'2" [49 :any "no-axiom vs.core/rt-vec0"]]] [50 :if [51 :any "no-axiom <"] [52 :let "c" [53 :any "no-axiom vs.core/prog--min--2"] [54 :let "ai" [55 :any "no-axiom +"] [56 :recur [57 :any "no-axiom +"] [58 :any "no-axiom vs.core/rt-vconj"]]]] [59 :if [60 :any "no-axiom ="] [61 :any "no-axiom vs.core/prog--vector--1"] [62 :var "acc'2"]]]]]]] [63 :any "no-axiom vs.core/prog--vector--1"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

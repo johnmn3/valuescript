@@ -1,0 +1,15 @@
+clojure.core/merge
+conj
+form-count
+form-nth
+list
+str
+vs.core/num-add
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-supersede
+vs.core/rt-var-of-fn
+vs.cost.infer/note-record-type!
+vs.macros/defn-core

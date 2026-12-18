@@ -3,14 +3,26 @@ name vs.jit-wasm/intern-closure-cid
 source src/vs/jit_wasm.vs
 span sha256:6e79411a86ac271b5dd0098c258812f2e17b7716053e82b1894626a1f2185a60 60
 module fn fn.wasm sha256:ec032d6ae56f1eb3ca9df835308ab5f0f066ef1b81f45c3165e0ba3615931503 819 kind=1
+module meta meta.wasm sha256:4d462b06a0a00b50dd47ddc2e932d281872b90c090eed8b1b72f0dd3be4b5b05 677 kind=0
 leaf fn 0 "vs.jit-wasm/frame-create"
 leaf fn 1 "vs.jit-wasm/-u37-hash-flat-node"
 leaf fn 2 "vs.jit-wasm/-cid-hex"
 leaf fn 3 "vs.jit-wasm/wasm-intern-str"
+leaf meta 0 "vs.jit-wasm/intern-closure-cid"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01intern-closure-cid"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-u37-intern-cid-slab
 type 1 [:fn [[[:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]] [:any [:no-summary "vs.jit-wasm/wasm-intern-str"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/intern-closure-cid" ["node"] [1 :call "vs.jit-wasm/-u37-intern-cid-slab" [2 :var "node"]]]
-cost none :callee 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

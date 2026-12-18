@@ -2,18 +2,37 @@ vs-record 1
 name vs.wasm.backend/d-mmap-op-i32
 source src/vs/wasm/backend.vs
 span sha256:a852540c742ce501b95a80481e0bbf91c2e38f7b51dcf3882a90e32e3e85c028 344
-module fn fn.wasm sha256:e4c1f45f26cdca6d5bfa196981d20fdbcd4d8fe7174dde63ae440c99472ed54b 822 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "\x01wasm\x00atomic-load"
-leaf fn 2 "\x02:i32"
-leaf fn 3 "vs.compiler-utils/dsl-list3"
-leaf fn 4 "\x01wasm\x00i32-load"
-leaf fn 5 "vs.compiler-utils/dsl-list2"
-leaf fn 6 "\x01wasm\x00i32-load8-u"
-leaf fn 7 "\x01wasm\x00i32-load16-u"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-mmap-op-i32" ["op" "a"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.compiler-utils/dsl-list3" [4 :any "op quote"] [5 :const :kw] [6 :var "a"]] [7 :if [8 :any "no-axiom ="] [9 :call "vs.compiler-utils/dsl-list2" [10 :any "op quote"] [11 :var "a"]] [12 :if [13 :any "no-axiom ="] [14 :call "vs.compiler-utils/dsl-list2" [15 :any "op quote"] [16 :var "a"]] [17 :call "vs.compiler-utils/dsl-list2" [18 :any "op quote"] [19 :var "a"]]]]]]
-cost none :any 2
+module fn fn.wasm sha256:edfd0ee1c104cbffa08ef40d73416d8f0935e6314c38705d96cd3f03daa63ef6 1783 kind=1
+module meta meta.wasm sha256:7a8a892fe8f8c2ec009b81f45a6a6225352e18d6749ed14401a8d8e2d6042a81 840 kind=0
+leaf fn 0 "\x01wasm\x00atomic-load"
+leaf fn 1 "\x02:i32"
+leaf fn 2 "vs.core/rt-flist3"
+leaf fn 3 "\x01wasm\x00i32-load"
+leaf fn 4 "vs.core/rt-flist2"
+leaf fn 5 "\x01wasm\x00i32-load8-u"
+leaf fn 6 "\x01wasm\x00i32-load16-u"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-equals"
+leaf meta 0 "vs.wasm.backend/d-mmap-op-i32"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-mmap-op-i32"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-mmap-op-i32: a memory load arm's i32 over the i32 address form a (40 load-i32 41 i32 42 u8 43 u16)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01op"
+leaf meta 12 "\x01a"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

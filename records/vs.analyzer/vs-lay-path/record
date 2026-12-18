@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/vs-lay-path
 source src/vs/analyzer.vs
 span sha256:92a1cf88865425fa65701de1610be49fb4b5bb1242217d4be62c207839d00ffd 531
-module fn fn.wasm sha256:45aed990d2d8163a66bc1058563d67a3eb7c57e52a076b80cb569dc9eed228da 1850 kind=1
+module fn fn.wasm sha256:3150d274d39bd32f1ce3007b822f9aa8b1c14be5ac28527fe702c66045002986 2579 kind=1
+module meta meta.wasm sha256:9fb9895d167c70e0b99d6d7008860699240b8983608a08b2ee465d5b5ff3e834 691 kind=0
 leaf fn 0 ""
 leaf fn 1 "vs.analyzer/vs-kw-text"
 leaf fn 2 "vs.analyzer-scope/nsc-resolve-alias"
@@ -11,17 +12,33 @@ leaf fn 4 "vs.analyzer-scope/nsmod-bound"
 leaf fn 5 "|"
 leaf fn 6 "@mem"
 leaf fn 7 "str"
-leaf fn 8 "deflayout "
-leaf fn 9 " \xe2\x80\x94 :memory "
-leaf fn 10 " names no :require-wasm / :require-wit module"
-leaf fn 11 " of this namespace that exports its memory"
-leaf fn 12 "vs.reader/reader-error!"
-leaf fn 13 "vs.analyzer-scope/nsmod-from"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-ge"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "deflayout "
+leaf fn 12 " \xe2\x80\x94 :memory "
+leaf fn 13 " names no :require-wasm / :require-wit module"
+leaf fn 14 " of this namespace that exports its memory"
+leaf fn 15 "vs.reader/reader-error!"
+leaf fn 16 "vs.analyzer-scope/nsmod-from"
+leaf meta 0 "vs.analyzer/vs-lay-path"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-lay-path"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01lname"
+leaf meta 10 "\x01mem"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-bound-has?
 inline vs.analyzer/vs-compile-error!
-type 1 [:all [t0] [] [:fn [[:string [:or :nil :string] t0] [:any [:no-summary "vs.analyzer-scope/nsmod-from"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-lay-path" ["lname" "mem" "ns"] [1 :if [2 :any "no-axiom nil?"] [3 :const :other] [4 :let "a" [5 :call "vs.analyzer/vs-kw-text" [6 :var "mem"]] [7 :let "tns" [8 :call "vs.analyzer-scope/nsc-resolve-alias" [9 :var "ns"] [10 :var "a"]] [11 :let "fm" [12 :if [13 :any "no-axiom nil?"] [14 :const nil] [15 :call "vs.analyzer/vs-foreign-mod" [16 :var "ns"] [17 :var "tns"]]] [18 :let "_" [19 :if [20 :let "or__0" [21 :any "no-axiom nil?"] [22 :if [23 :var "or__0"] [24 :var "or__0"] [25 :any "no-axiom not"]]] [26 :call "vs.analyzer/vs-compile-error!" [27 :any "no-axiom str"]] [28 :const nil]] [29 :call "vs.analyzer-scope/nsmod-from" [30 :var "fm"]]]]]]]]
-cost none :any 2
+type 1 [:all [t0] [] [:fn [[:string [:or :nil :string] t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-string"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

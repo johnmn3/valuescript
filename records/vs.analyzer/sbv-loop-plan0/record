@@ -1,17 +1,31 @@
 vs-record 1
 name vs.analyzer/sbv-loop-plan0
 source src/vs/analyzer.vs
-span sha256:52645a44812d8ae5d64b7779448a925ba182f4138a6daeb76b18e2e881e7866d 326
-module fn fn.wasm sha256:11f32c8cc054e1054b664e7a14f4c5cbf213eb4bc2b8329ab0ed807d7d55fa13 1706 kind=1
+span sha256:0d954833f015bf2c4a3c4916d69093c15c883d8d07c23fab3ebe66abf7826cd0 362
+module fn fn.wasm sha256:40d13debb3d87938cb488655407d452db3876b58f0f40aa619279d1602374dff 2370 kind=1
+module meta meta.wasm sha256:68a4ae3b2806f0836c19807c1d353e6f0dc9bf2374899ea620f62dee6b1b3823 667 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-new"
-leaf fn 1 "form-count"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/sbv-pat?"
-leaf fn 4 "vs.analyzer/reader-accum-push"
-leaf fn 5 "vs.analyzer/make-vector"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "form-count"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/sbv-pat?"
+leaf fn 6 "vs.analyzer/reader-accum-push"
+leaf fn 7 "vs.analyzer/make-vector"
+leaf meta 0 "vs.analyzer/sbv-loop-plan0"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sbv-loop-plan0"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bv"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/sbv-loop-plan0" ["bv"] [1 :loop [["i" [2 :const 0]] ["a" [3 :call "vs.analyzer/reader-accum-new"]] ["hit" [4 :const :false]]] [5 :if [6 :any "no-axiom <"] [7 :let "u" [8 :let "and__0" [9 :call "vs.analyzer/sbv-pat?" [10 :any "no-axiom form-nth"]] [11 :if [12 :var "and__0"] [13 :any "no-axiom form-vector?"] [14 :var "and__0"]]] [15 :recur [16 :any "no-axiom +"] [17 :call "vs.analyzer/reader-accum-push" [18 :var "a"] [19 :if [20 :var "u"] [21 :any "no-axiom form-count"] [22 :const -1]]] [23 :let "or__0" [24 :var "hit"] [25 :if [26 :var "or__0"] [27 :var "or__0"] [28 :var "u"]]]]] [29 :if [30 :var "hit"] [31 :call "vs.analyzer/make-vector" [32 :var "a"]] [33 :const nil]]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,15 +2,32 @@ vs-record 1
 name vs.macros/-agg-defs-index
 source src/vs/macros.vs
 span sha256:6161fc1f67ee1f4bcb6a59cc2ef1d6a3fda8f385afbb0dd873daf38c993f5da5 200
-module fn fn.wasm sha256:b9a8432c33fc826a8b303cc8f0d674384d2d826c54fc3e72f9f075170943b3eb 1042 kind=1
+module fn fn.wasm sha256:78caec62fc8ade33ac2c7d930b3f0c56d882358783c657eb4f9411cbd715822c 1919 kind=1
+module meta meta.wasm sha256:559c58c25fc408bf9b04ffdf3e859bc3bc0831f1f1bc85e045507a85db2d8bb5 742 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
-leaf fn 1 "vs.macros/-fnth"
-leaf fn 2 "vs.macros/-strict-eq"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "vs.macros/-strict-eq"
+leaf fn 4 "vs.core/num-lt"
+leaf meta 0 "vs.macros/-agg-defs-index"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-agg-defs-index"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01defs"
+leaf meta 10 "\x01qname"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
 typed 0 any,any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-agg-defs-index" ["defs" "qname"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "defs"]] [4 :loop [["i" [5 :const 0]]] [6 :if [7 :any "no-axiom <"] [8 :if [9 :call "vs.macros/-val-eq" [10 :call "vs.macros/-fnth" [11 :call "vs.macros/-fnth" [12 :var "defs"] [13 :var "i"]] [14 :const 0]] [15 :var "qname"]] [16 :var "i"] [17 :recur [18 :any "no-axiom +"]]] [19 :const -1]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,0 +1,10 @@
+== fn
+vs-pos 1 relative
+b0+27 2 2 20 2 37 vs.jit-wasm/call-arg
+b0+72 2 2 7 2 38 vs.jit-wasm/w5-lit-i32?
+b0+793 2 2 3 2 83
+b0+798 2 2 58 2 75 vs.jit-wasm/call-arg
+b0+843 2 2 45 2 76 vs.jit-wasm/w5-lit-i32?
+b0+1564 2 2 41 2 82
+b0+1572 2 2 3 2 83
+b0+1573 0 0 0 0 0

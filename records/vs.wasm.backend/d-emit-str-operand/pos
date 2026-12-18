@@ -1,10 +1,10 @@
 == fn
 vs-pos 1 relative
-b0+11 2 4 7 4 28
-b0+97 2 4 3 4 91
-b0+99 2 4 29 4 46 vs.wasm.backend/d-interned
-b0+468 2 4 3 4 91
-b0+469 2 4 61 4 89 vs.wasm.backend/d-emit-as
-b0+601 2 4 47 4 90
-b0+605 2 4 3 4 91
-b0+606 0 0 0 0 0
+b0+27 2 4 7 4 28 vs.jit-wasm/w2-str-lit?
+b0+1332 2 4 3 4 91
+b0+1334 2 4 29 4 46 vs.wasm.backend/d-interned
+b0+2273 2 4 3 4 91
+b0+2274 2 4 61 4 89 vs.wasm.backend/d-emit-as
+b0+2410 2 4 47 4 90 vs.compiler-utils/pair-form
+b0+2422 2 4 3 4 91
+b0+2423 0 0 0 0 0

@@ -3,10 +3,26 @@ name vs.macros/-leg-field-impls*
 source src/vs/macros.vs
 span sha256:2844a079140eb351647a98c8cef504fcc71d57ea83f7802b27bd3826bf3f9264 84
 module fn fn.wasm sha256:b2b4e241c4a53034b6df85e3980e7d16d92bfc4118db6309359ce5b57be2f3a2 381 kind=1
+module meta meta.wasm sha256:2d78668f6e9b7cf95bbc2e8dc529c7f16afb6a401b8a2eaea112b6c44d31d53d 761 kind=0
 leaf fn 0 "vs.macros/-leg-field-impls-l"
+leaf meta 0 "vs.macros/-leg-field-impls*"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-leg-field-impls*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01names"
+leaf meta 10 "\x01mut"
+leaf meta 11 "\x01impls"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-leg-field-impls*" ["names" "mut" "impls"] [1 :call "vs.macros/-leg-field-impls-l" [2 :var "names"] [3 :var "mut"] [4 :var "impls"] [5 :const nil]]]
-cost none :callee 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

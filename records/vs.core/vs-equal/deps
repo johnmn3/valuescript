@@ -1,4 +1,5 @@
-=
+clojure.core/merge
+list
 ref-instance?
 type-byte
 vs.core/coll-equal-rest
@@ -8,6 +9,11 @@ vs.core/equal-seqs
 vs.core/equal-sets
 vs.core/known-collection-type?
 vs.core/map-type?
+vs.core/num-equals
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.core/sequential-type?
 vs.core/strict-equal?
 vs.macros/defn-core

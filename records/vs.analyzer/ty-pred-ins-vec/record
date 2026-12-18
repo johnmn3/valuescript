@@ -2,30 +2,44 @@ vs-record 1
 name vs.analyzer/ty-pred-ins-vec
 source src/vs/analyzer.vs
 span sha256:928db475bdfb4da28886d4650ce74d2b425596fc3fb8432c1379834790a0ce3b 528
-module fn fn.wasm sha256:e48e375ee0e2c7df75c77d9d13c2d71b3e9178029e78c4e4cc48c60ac347d687 2805 kind=1
+module fn fn.wasm sha256:f0f30091f88aa0b1800a2b033118528914a9719da333fa7b5423e22af1bff4b6 3295 kind=1
+module meta meta.wasm sha256:f61e06ded98f61183bfa629d995ad9feb48d62754ce1fb0541b953b678d993d3 668 kind=0
 leaf fn 0 "nth"
 leaf fn 1 ":Call"
-leaf fn 2 "values-equal"
-leaf fn 3 "count"
-leaf fn 4 "vs.analyzer/ty-vvec-into"
-leaf fn 5 "identity"
-leaf fn 6 ":Arith"
-leaf fn 7 ":Join"
-leaf fn 8 ":Get"
-leaf fn 9 ":Assoc"
-leaf fn 10 ":Dissoc"
-leaf fn 11 ":Conj"
-leaf fn 12 ":Seqable"
-leaf fn 13 ":Reducible"
-leaf fn 14 ":Associative"
-leaf fn 15 "vs.core/rt-kvmap-own"
-leaf fn 16 "vs.analyzer/ty-pred-ins-into"
-leaf fn 17 "vs.analyzer/ty-cyc-vec"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/rt-count-raw"
+leaf fn 4 "vs.core/char-count"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.analyzer/ty-vvec-into"
+leaf fn 7 "identity"
+leaf fn 8 ":Arith"
+leaf fn 9 ":Join"
+leaf fn 10 ":Get"
+leaf fn 11 ":Assoc"
+leaf fn 12 ":Dissoc"
+leaf fn 13 ":Conj"
+leaf fn 14 ":Seqable"
+leaf fn 15 ":Reducible"
+leaf fn 16 ":Associative"
+leaf fn 17 "vs.core/rt-kvmap-own"
+leaf fn 18 "vs.analyzer/ty-pred-ins-into"
+leaf fn 19 "vs.analyzer/ty-cyc-vec"
+leaf meta 0 "vs.analyzer/ty-pred-ins-vec"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-pred-ins-vec"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-out-ix
 inline vs.analyzer/ty-vvec-from
 type 1 [:all [t0] [[:Counted t0] [:Seqable t0 :none]] [:fn [[t0] [:tuple]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-pred-ins-vec" ["p"] [1 :let "h" [2 :any "dom nth"] [3 :let "v" [4 :if [5 :any "no-axiom ="] [6 :if [7 :any "no-axiom nil?"] [8 :op "vector" []] [9 :call "vs.analyzer/ty-vvec-from" [10 :any "dom nth"] [11 :const 0] [12 :op "vector" []]]] [13 :let "ix" [14 :call "vs.analyzer/ty-out-ix" [15 :var "h"]] [16 :loop [["i" [17 :if [18 :any "no-axiom ="] [19 :const 2] [20 :const 1]]] ["a" [21 :op "vector" []]]] [22 :if [23 :any "no-axiom <"] [24 :recur [25 :any "no-axiom +"] [26 :if [27 :if [28 :any "no-axiom nil?"] [29 :const :true] [30 :any "no-axiom not"]] [31 :call "vs.analyzer/ty-vvec-into" [32 :any "dom nth"] [33 :var "a"]] [34 :var "a"]]] [35 :var "a"]]]]] [36 :if [37 :any "no-axiom <"] [38 :call "vs.analyzer/ty-cyc-vec" [39 :call "vs.analyzer/ty-pred-ins-into" [40 :var "p"] [41 :op "map" []]]] [42 :var "v"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

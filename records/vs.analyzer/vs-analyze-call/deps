@@ -1,6 +1,6 @@
--
-=
+clojure.core/merge
 deref
+list
 polymorphic-count
 polymorphic-nth
 reader-symbol?
@@ -12,6 +12,12 @@ vs.analyzer/rtail
 vs.analyzer/vs-analyze
 vs.analyzer/vs-analyze-children
 vs.analyzer/vs-child-opts
+vs.core/num-equals
+vs.core/num-sub
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core
 vs.macros/or-core

@@ -3,10 +3,25 @@ name vs.macros/auto-walk-for
 source src/vs/macros.vs
 span sha256:498355d4b9d682d4ac4ebf47cf45cb5e2a19cf7ed2d9b05ee8b68fe8176b1706 736
 module fn fn.wasm sha256:aef4cd2ec93b8b2d1cc1ea8279e70ebca8fc0ab58a609736a8cae61bb82d4118 356 kind=1
+module meta meta.wasm sha256:637fa34833eb7606f0c720210405eda9030e2ecf5ceacadefe07d3ec55579969 742 kind=0
 leaf fn 0 "vs.macros/auto-walk-let"
+leaf meta 0 "vs.macros/auto-walk-for"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01auto-walk-for"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01parallel?"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:interop "undefined"]] :boolean] [:any [:no-summary "vs.form-runtime/makeList"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/auto-walk-for" ["form" "parallel?"] [1 :call "vs.macros/auto-walk-let" [2 :var "form"] [3 :var "parallel?"]]]
-cost none :callee 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

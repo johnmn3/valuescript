@@ -1,16 +1,32 @@
 vs-record 1
 name vs.core/prog-h-vd-run
 source src/vs/core.vs
-span sha256:d611c55684f395d6ab0cf97bef54510817c7538c5ee2ff4f07c2a9909877deca 2795
+span sha256:2646b18b93abe6ff3e6d9ab6ec1a83dc0f6d021320dbca9984170336f4779da9 3291
 module fn fn.wasm sha256:c801689565ac1d4902a86ebe03e6b5059edbdbfe5db363487bc0ec28238fc7c6 3214 kind=1
+module meta meta.wasm sha256:8843465669baa83693eec7e18669ac32f38687a4085c2902af2d3e891259f944 1040 kind=0
 leaf fn 0 "vs.core/rt-addr"
 leaf fn 1 "vs.core/rt-memory-pages"
 leaf fn 2 "vs.core/num-long"
 leaf fn 3 "vs.core/rt-lng-bits"
+leaf meta 0 "vs.core/prog-h-vd-run"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-vd-run"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "v a kernel T_VEC root (the caller tested its root CID and tag), j a leaf ordinal (index >> 5) below\x0a  (count + 31) >> 5 (the tail is the last leaf): how many consecutive leaves from j are served \xe2\x80\x94 every slot on the\x0a  walk to the leaf and every element slot of it local, every element an INT32 box \xe2\x80\x94 up to 1,024 a call."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "\x01j"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
 typed 0 any,any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-vd-run" ["v" "j"] [1 :let "r" [2 :op "long" ["raw"] [3 :any "no-axiom vs.core/rt-addr"]] [4 :let "n" [5 :call "mmap/i32" [6 :op "+" ["box" "box"] [7 :var "r"] [8 :const 257]]] [9 :let "tl" [10 :call "mmap/i32" [11 :op "+" ["box" "box"] [12 :var "r"] [13 :const 265]]] [14 :let "t0" [15 :op "-" ["raw" "raw"] [16 :var "n"] [17 :var "tl"]] [18 :let "sh" [19 :call "mmap/i32" [20 :op "+" ["box" "box"] [21 :var "r"] [22 :const 261]]] [23 :let "mb" [24 :op "*" ["raw" "raw"] [25 :const 65536] [26 :op "long" ["raw"] [27 :any "no-axiom vs.core/rt-memory-pages"]]] [28 :let "i0" [29 :any "no-axiom vs.core/num-shl"] [30 :loop [["q" [31 :if [32 :any "no-axiom vs.core/num-ge"] [33 :op "+" ["raw" "raw"] [34 :var "r"] [35 :const 273]] [36 :op "+" ["raw" "raw"] [37 :var "r"] [38 :const 337]]]] ["s" [39 :if [40 :any "no-axiom vs.core/num-ge"] [41 :const 0] [42 :var "sh"]]] ["lfb" [43 :const 0]] ["k" [44 :const 0]] ["i" [45 :var "i0"]] ["c" [46 :const 0]]] [47 :let "e" [48 :call "mmap/i32" [49 :op "+" ["box" "box"] [50 :var "q"] [51 :const 16]]] [52 :let "b" [53 :op "+" ["raw" "raw"] [54 :const 65536] [55 :op "bit-and" ["raw" "raw"] [56 :op "-" ["raw" "raw"] [57 :var "e"] [58 :const 65536]] [59 :const -1048576]]] [60 :let "z" [61 :if [62 :any "= of other than numbers and chars"] [63 :if [64 :any "= of other than numbers and chars"] [65 :const 1] [66 :const 0]] [67 :const 0]] [68 :if [69 :any "no-axiom vs.core/num-ge"] [70 :if [71 :any "no-axiom vs.core/num-le"] [72 :if [73 :any "no-axiom vs.core/num-le"] [74 :if [75 :any "= of other than numbers and chars"] [76 :if [77 :any "= of other than numbers and chars"] [78 :if [79 :any "= of other than numbers and chars"] [80 :if [81 :op "=" ["raw" "raw"] [82 :var "z"] [83 :const 0]] [84 :if [85 :any "= of other than numbers and chars"] [86 :if [87 :any "no-axiom vs.core/num-ge"] [88 :recur [89 :op "+" ["raw" "raw"] [90 :var "e"] [91 :op "+" ["raw" "raw"] [92 :const 265] [93 :op "*" ["raw" "raw"] [94 :const 64] [95 :op "bit-and" ["raw" "raw"] [96 :any "no-axiom vs.core/num-shr"] [97 :const 31]]]]] [98 :op "-" ["raw" "raw"] [99 :var "s"] [100 :const 5]] [101 :const 0] [102 :const 0] [103 :var "i"] [104 :var "c"]] [105 :recur [106 :op "+" ["raw" "raw"] [107 :var "e"] [108 :const 265]] [109 :const 0] [110 :var "e"] [111 :const 0] [112 :var "i"] [113 :var "c"]]] [114 :if [115 :any "= of other than numbers and chars"] [116 :if [117 :op "<" ["raw" "raw"] [118 :op "+" ["raw" "raw"] [119 :var "k"] [120 :const 1]] [121 :if [122 :any "no-axiom vs.core/num-ge"] [123 :var "tl"] [124 :const 32]]] [125 :recur [126 :op "+" ["raw" "raw"] [127 :var "q"] [128 :const 64]] [129 :const 0] [130 :var "lfb"] [131 :op "+" ["raw" "raw"] [132 :var "k"] [133 :const 1]] [134 :var "i"] [135 :var "c"]] [136 :if [137 :op "<" ["raw" "raw"] [138 :op "+" ["raw" "raw"] [139 :var "i"] [140 :const 32]] [141 :var "n"]] [142 :if [143 :op "<" ["raw" "raw"] [144 :op "+" ["raw" "raw"] [145 :var "c"] [146 :const 1]] [147 :const 1024]] [148 :recur [149 :if [150 :any "no-axiom vs.core/num-ge"] [151 :op "+" ["raw" "raw"] [152 :var "r"] [153 :const 273]] [154 :op "+" ["raw" "raw"] [155 :var "r"] [156 :const 337]]] [157 :if [158 :any "no-axiom vs.core/num-ge"] [159 :const 0] [160 :var "sh"]] [161 :const 0] [162 :const 0] [163 :op "+" ["raw" "raw"] [164 :var "i"] [165 :const 32]] [166 :op "+" ["raw" "raw"] [167 :var "c"] [168 :const 1]]] [169 :op "+" ["raw" "raw"] [170 :var "c"] [171 :const 1]]] [172 :op "+" ["raw" "raw"] [173 :var "c"] [174 :const 1]]]] [175 :var "c"]]] [176 :var "c"]] [177 :var "c"]] [178 :var "c"]] [179 :var "c"]] [180 :var "c"]] [181 :var "c"]] [182 :var "c"]]]]]]]]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

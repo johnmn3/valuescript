@@ -2,15 +2,28 @@ vs-record 1
 name vs.analyzer/f6-direct-simple?
 source src/vs/analyzer.vs
 span sha256:e0d4dfc522795cc931d316f486547ee1ba8bdef952f02ae32ef22aa79e32813c 305
-module fn fn.wasm sha256:bf9b6c8de7e2f74755ee24d722bec96bf29caa5b706f42d00b180204fef894af 1710 kind=1
+module fn fn.wasm sha256:6e81c2bbac764294d50508ebf585af40eaa5d3778d79f4b1f9a7a7e9c4da4940 3600 kind=1
+module meta meta.wasm sha256:63e8f0177393fd23e07558c2282e37279d85ad438c91bb0d198f12fc0562f979 672 kind=0
 leaf fn 0 "vs.analyzer/null-form?"
 leaf fn 1 "vs.analyzer/__vs-isNumberForm"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.analyzer/form-set?"
-leaf fn 4 "form-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.analyzer/form-set?"
+leaf fn 5 "form-count"
+leaf meta 0 "vs.analyzer/f6-direct-simple?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-direct-simple?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-direct-simple?" ["x"] [1 :if [2 :call "vs.analyzer/null-form?" [3 :var "x"]] [4 :const :true] [5 :if [6 :any "no-axiom reader-symbol?"] [7 :const :true] [8 :if [9 :any "no-axiom reader-keyword?"] [10 :const :true] [11 :if [12 :call "vs.analyzer/__vs-isNumberForm" [13 :var "x"]] [14 :const :true] [15 :if [16 :any "no-axiom js-string?"] [17 :const :true] [18 :if [19 :any "no-axiom ="] [20 :const :true] [21 :if [22 :any "no-axiom ="] [23 :const :true] [24 :if [25 :let "or__0" [26 :any "no-axiom form-vector?"] [27 :if [28 :var "or__0"] [29 :var "or__0"] [30 :let "or__1" [31 :any "no-axiom form-map?"] [32 :if [33 :var "or__1"] [34 :var "or__1"] [35 :call "vs.analyzer/form-set?" [36 :var "x"]]]]]] [37 :any "no-axiom ="] [38 :const :false]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,10 +1,10 @@
 == fn
 vs-pos 1 relative
-b0+15 2 2 33 2 43 vs.wasm.backend/cx-mb
-b0+25 2 2 18 2 44
-b0+29 2 2 15 2 47
-b0+63 2 2 3 2 100 vs.wasm.backend/call-fi
-b0+65 2 2 62 2 98
-b0+79 2 2 48 2 99
-b0+83 2 2 3 2 100 vs.wasm.backend/call-fi
-b0+146 0 0 0 0 0
+b0+27 2 2 33 2 43 vs.wasm.backend/cx-mb
+b0+37 2 2 18 2 44
+b0+41 2 2 15 2 47
+b0+49 2 2 3 2 100 vs.wasm.backend/call-fi
+b0+51 2 2 62 2 98
+b0+65 2 2 48 2 99 vs.compiler-utils/dsl-list1
+b0+73 2 2 3 2 100 vs.wasm.backend/call-fi
+b0+89 0 0 0 0 0

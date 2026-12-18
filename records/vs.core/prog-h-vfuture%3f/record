@@ -1,18 +1,30 @@
 vs-record 1
 name vs.core/prog-h-vfuture?
 source src/vs/core.vs
-span sha256:da00002582ace13effcafc5572870df77de55fb873ef929e520c3653fa3bff9e 146
-module fn fn.wasm sha256:25307581caac3505ea9ebc81f2774fa75b08204d466661d8489f0aa76537b56e 698 kind=1
+span sha256:fd1a116f9c9205c1b895489385e988565fe5d7158b0383b67278f9703ed10654 170
+module fn fn.wasm sha256:8f616d89af36899d41f4b676cdf290493d7e6c8b8fa0880fbf95d28e944d1ccc 720 kind=1
+module meta meta.wasm sha256:d8b8502d5938d826ed093d5c0ec75b426a7f0c3a53f7cabb3847dd17acfda562 660 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
 leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "vs.core/-c2-get3"
 leaf fn 5 "java.util.concurrent.FutureTask"
-leaf fn 6 "values-equal"
+leaf fn 6 "vs.core/num-equals"
+leaf meta 0 "vs.core/prog-h-vfuture?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-vfuture?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-vfuture?" ["x"] [1 :if [2 :op "rt-map?" ["any"] [3 :var "x"]] [4 :if [5 :any "no-axiom vs.core/rt-sorted?"] [6 :const :false] [7 :any "no-axiom ="]] [8 :const :false]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

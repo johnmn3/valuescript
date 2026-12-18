@@ -1,5 +1,6 @@
-=
+clojure.core/merge
 js-array?
+list
 nil?
 ref-instance?
 type-byte
@@ -11,10 +12,15 @@ vs.core/consish?
 vs.core/line-view-nth
 vs.core/line-view-nth-d
 vs.core/line-view?
+vs.core/num-equals
+vs.core/prog-h-def-meta!
 vs.core/prog-h-throwable
 vs.core/rt-jstype
+vs.core/rt-kvmap-own
 vs.core/rt-nan?
+vs.core/rt-ns-of
 vs.core/rt-raw?
 vs.core/rt-str?
 vs.core/rt-trunc
+vs.core/rt-var-of-fn
 vs.macros/defn-core

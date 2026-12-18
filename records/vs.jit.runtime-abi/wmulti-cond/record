@@ -2,22 +2,37 @@ vs-record 1
 name vs.jit.runtime-abi/wmulti-cond
 source src/vs/jit/runtime_abi.vs
 span sha256:814172580aa945f40c2e07b816c7346ed11a3c151306fb138760b4637f6c7a2b 563
-module fn fn.wasm sha256:d85107aa708fb1dd6d8f68529e3b6aba0b5c42d650f30aacf1e6d66a00015188 1553 kind=1
+module fn fn.wasm sha256:465d7624ab8a89c9da1899d9cbed70826d921d003bf7200b2254987754e12878 6778 kind=1
+module meta meta.wasm sha256:74583bfd459a1195a1dfd21f8991f8149069012cf144be25a5c2f5dd73ef17a9 689 kind=0
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
-leaf fn 3 "values-equal"
+leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "vs.jit.runtime-abi/body-has-nilbool?"
 leaf fn 5 "vs.jit.runtime-abi/body-has-mapcap?"
 leaf fn 6 "vs.jit.runtime-abi/body-has-reduce?"
 leaf fn 7 "vs.jit.runtime-abi/body-has-mcn?"
 leaf fn 8 "vs.jit.runtime-abi/body-has-predcall?"
 leaf fn 9 "vs.jit-wasm/body-has-paramcall"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "vs.core/num-equals"
+leaf meta 0 "vs.jit.runtime-abi/wmulti-cond"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.runtime-abi"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wmulti-cond"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01fn"
+leaf meta 10 "\x01idx"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit.runtime-abi/arity-count
 inline vs.jit.runtime-abi/arity-nth
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.runtime-abi/wmulti-cond" ["fn" "idx"] [1 :let "n" [2 :call "vs.jit.runtime-abi/arity-count" [3 :var "fn"]] [4 :loop [["i" [5 :const 0]]] [6 :if [7 :any "no-axiom <"] [8 :let "a" [9 :call "vs.jit.runtime-abi/arity-nth" [10 :var "fn"] [11 :var "i"]] [12 :let "hit" [13 :if [14 :any "no-axiom ="] [15 :call "vs.jit.runtime-abi/body-has-nilbool?" [16 :var "a"]] [17 :if [18 :any "no-axiom ="] [19 :call "vs.jit.runtime-abi/body-has-mapcap?" [20 :var "a"]] [21 :if [22 :any "no-axiom ="] [23 :call "vs.jit.runtime-abi/body-has-reduce?" [24 :var "a"]] [25 :if [26 :any "no-axiom ="] [27 :call "vs.jit.runtime-abi/body-has-mcn?" [28 :var "a"]] [29 :if [30 :any "no-axiom ="] [31 :call "vs.jit.runtime-abi/body-has-predcall?" [32 :var "a"]] [33 :call "vs.jit-wasm/body-has-paramcall" [34 :var "a"]]]]]]] [35 :if [36 :var "hit"] [37 :const :true] [38 :recur [39 :any "no-axiom inc"]]]]] [40 :const :false]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] :boolean]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

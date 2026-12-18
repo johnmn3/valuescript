@@ -2,18 +2,31 @@ vs-record 1
 name vs.jit-wasm/w9-pure-cap?
 source src/vs/jit_wasm.vs
 span sha256:7cca7f2e3662623308012f312696a09cc24d1f0d4c32aa5198d3cb5ae8b0c4e3 704
-module fn fn.wasm sha256:0ddbc1c816fce6eaa43849aa734af12af62854cecb723dbf42c04069da6e135e 1611 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit-wasm/ir-node-shape-index"
-leaf fn 2 "greater-or-equal"
+module fn fn.wasm sha256:dad114dbc0a76d5bea90c753235439453bbac7ba42e30bd8c68852a8fb976f9e 3417 kind=1
+module meta meta.wasm sha256:4462242ad697613cabc112459612a4a7071f36b55bccf1d57cb056781384c790 662 kind=0
+leaf fn 0 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 1 "vs.core/num-ge"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "kind"
 leaf fn 4 "vs.jit-wasm/ir-get"
-leaf fn 5 "target"
-leaf fn 6 "vs.jit-wasm/w9-pure-cap?"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "target"
+leaf fn 7 "vs.jit-wasm/w9-pure-cap?"
+leaf meta 0 "vs.jit-wasm/w9-pure-cap?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w9-pure-cap?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-type-key
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w9-pure-cap?" ["n"] [1 :let "tk" [2 :call "vs.jit-wasm/ir-type-key" [3 :var "n"]] [4 :if [5 :any "no-axiom ="] [6 :const :true] [7 :if [8 :any "no-axiom ="] [9 :const :true] [10 :if [11 :any "no-axiom ="] [12 :const :true] [13 :if [14 :any "no-axiom ="] [15 :const :true] [16 :if [17 :any "no-axiom ="] [18 :if [19 :any "no-axiom ="] [20 :call "vs.jit-wasm/w9-pure-cap?" [21 :call "vs.jit-wasm/ir-get" [22 :var "n"] [23 :const :other]]] [24 :const :false]] [25 :const :false]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

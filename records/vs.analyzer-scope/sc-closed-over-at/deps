@@ -1,6 +1,11 @@
-+
-bit-or
+clojure.core/merge
+list
 vs.analyzer-scope/-sf
 vs.analyzer-scope/frame-slot-int
 vs.analyzer-scope/frame-slot-offset
+vs.core/num-int
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

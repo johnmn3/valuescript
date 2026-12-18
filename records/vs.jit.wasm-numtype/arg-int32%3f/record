@@ -2,10 +2,11 @@ vs-record 1
 name vs.jit.wasm-numtype/arg-int32?
 source src/vs/jit/wasm_numtype.vs
 span sha256:41033eead2acbe2d481d0038fe86cfae5e80845841f7e303bf7b1b4da81ed25e 61
-module fn fn.wasm sha256:bd7a0f32a2e8733884b3e52810a78167b2980a486b5c803656dff4df80294ce4 1170 kind=1
+module fn fn.wasm sha256:6b7b17053e3dfed0fe5ac54179f14f6302d50704800d32aa651b1a72f836236a 2373 kind=1
+module meta meta.wasm sha256:c95ffa8f6987e0892549ef780ee38ed331602a8cdc949f2e1bbd889c95e2c7cc 691 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "\x02:literal"
-leaf fn 2 "values-equal"
+leaf fn 2 "identical?"
 leaf fn 3 "vs.jit.wasm-numtype/infer-literal"
 leaf fn 4 "\x02:local-ref"
 leaf fn 5 "vs.jit-wasm/-vnth"
@@ -18,10 +19,22 @@ leaf fn 11 "\x02:call"
 leaf fn 12 "vs.jit.wasm-numtype/infer-call"
 leaf fn 13 "\x02:unknown"
 leaf fn 14 "\x02:int32"
+leaf meta 0 "vs.jit.wasm-numtype/arg-int32?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-numtype"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01arg-int32?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01env"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit.wasm-numtype/infer-type
 type 1 [:fn [[:none [:any [:no-summary "vs.jit-wasm/-vconj"]]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-numtype/arg-int32?" ["node" "env"] [1 :any "no-axiom ="]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

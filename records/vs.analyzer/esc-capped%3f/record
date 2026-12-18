@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/esc-capped?
 source src/vs/analyzer.vs
 span sha256:c05456cf218c13201bdcfc96fcc687a5b9d166ba447b1bc2456b4a1b98cea32a 316
-module fn fn.wasm sha256:2a679fa1c42c62174655f916457f6125f399fa721cb34f89dcf079b88f6ffae4 992 kind=1
+module fn fn.wasm sha256:3549bf40b856112ea98b379b0af2079923995945f33e582e9a09691917ca46f9 1254 kind=1
+module meta meta.wasm sha256:f0a6ecda6295e45335008da7a46575b4b5a8a1025267e516554c0d5a618f6788 674 kind=0
 leaf fn 0 "vs.analyzer/zh-caps-emitted"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -10,12 +11,26 @@ leaf fn 3 "vs.analyzer-scope/nsc-name"
 leaf fn 4 "/"
 leaf fn 5 "__zhcap"
 leaf fn 6 "str"
-leaf fn 7 "form-count"
-leaf fn 8 "js-nth"
-leaf fn 9 "values-equal"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "form-count"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "js-nth"
+leaf fn 11 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/esc-capped?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01esc-capped?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01hn"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[:string t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/esc-capped?" ["hn" "ns"] [1 :let "seen" [2 :any "dom deref"] [3 :let "cn" [4 :any "no-axiom str"] [5 :if [6 :any "no-axiom nil?"] [7 :const :false] [8 :loop [["i" [9 :const 0]]] [10 :if [11 :any "no-axiom <"] [12 :if [13 :any "no-axiom ="] [14 :const :true] [15 :recur [16 :any "no-axiom +"]]] [17 :const :false]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

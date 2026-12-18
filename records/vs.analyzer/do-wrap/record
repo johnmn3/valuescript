@@ -1,17 +1,30 @@
 vs-record 1
 name vs.analyzer/do-wrap
 source src/vs/analyzer.vs
-span sha256:68c9d379a6e035b4aaf89ac5fd6890272c0e05b6405b7969961e438c8af30ee1 231
-module fn fn.wasm sha256:6b40cda26923405038713e183df1c3b4416f07598a6a89a3383892b868f31c15 1465 kind=1
+span sha256:f685a8decf8464524c64e636e1b50aad7c3199e8d89df543cbf07d36e5575ea9 243
+module fn fn.wasm sha256:2bee9eb442d16443e2239475c6c6635379adbab631f137ab6002ff7055e9e7e8 2300 kind=1
+module meta meta.wasm sha256:b663abf6964f88304ee03358072da2a119b5e3ad23d17f2c4bcfa8045d790653 652 kind=0
 leaf fn 0 "vs.analyzer/js-number?"
 leaf fn 1 "form-count"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "js-nth"
 leaf fn 4 "vs.analyzer/form-vec"
+leaf fn 5 "vs.core/num-lt"
+leaf meta 0 "vs.analyzer/do-wrap"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01do-wrap"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-count
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "form-nth"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/do-wrap" ["a"] [1 :if [2 :call "vs.analyzer/js-number?" [3 :var "a"]] [4 :if [5 :any "no-axiom <"] [6 :if [7 :any "no-axiom ="] [8 :any "no-axiom form-nth"] [9 :call "vs.analyzer/make-do-node" [10 :call "vs.analyzer/form-vec" [11 :var "a"]]]] [12 :call "vs.analyzer/make-do-node" [13 :var "a"]]] [14 :if [15 :any "no-axiom ="] [16 :any "no-axiom form-nth"] [17 :call "vs.analyzer/make-do-node" [18 :var "a"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

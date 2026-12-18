@@ -3,6 +3,7 @@ name vs.macros/-cache-get
 source src/vs/macros.vs
 span sha256:26d96f9b98eb3c60d8a2c10955af21dbfc8162a0f69550180274c59556684b33 100
 module fn fn.wasm sha256:cd15855156003c27480795dd33e119dc92dcb9e3e1d6fc5fab060bc98f4a6448 2184 kind=1
+module meta meta.wasm sha256:763ae7ffe94bf4f2b47e11f06e65954f13601224bee86dd562f3c2a63d0e6773 725 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "get"
 leaf fn 2 "vs.core/num-double"
@@ -11,14 +12,28 @@ leaf fn 4 "fn?"
 leaf fn 5 "vs.macros/-strict-eq"
 leaf fn 6 ""
 leaf fn 7 "vs.core/rt-lng-bits"
+leaf meta 0 "vs.macros/-cache-get"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-cache-get"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "\x01k"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-js-fn?
 inline vs.macros/-js-get
 inline vs.macros/-truthy?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0] :long] [:any [:interop "get"]]]]]
 typed 0 any,long>any fn$t0
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-cache-get" ["c" "k"] [1 :if [2 :call "vs.macros/-truthy?" [3 :call "vs.macros/-js-fn?" [4 :call "vs.macros/-js-get" [5 :var "c"] [6 :const :other]]]] [7 :any "op interop"] [8 :any "dom aget"]]]
-cost none :callee 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

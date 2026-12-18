@@ -1,17 +1,30 @@
 vs-record 1
 name vs.analyzer/vs-foreign-body
 source src/vs/analyzer.vs
-span sha256:26ff7e91afeb000553bfd833a00b58e6fc57423b9a8966aeedb6bb5d41913893 171
+span sha256:bbe1f7cb23c715dfe2226d34ccbdefab26e8cd13ccc13d8ad3a8e9d3d623f82c 219
 module fn fn.wasm sha256:a6ad95131ebd137f92f42c8326198219794b27266337ce3deb68cf97eefb142b 584 kind=1
+module meta meta.wasm sha256:1e4a00ee58aaa981734e0603d917487b9d1230e4d7f013ede7883bad041a3ba2 686 kind=0
 leaf fn 0 "do"
 leaf fn 1 "vs.analyzer/reader-symbol"
 leaf fn 2 "wasm$$init!"
 leaf fn 3 "vs.analyzer/accumulator-1"
 leaf fn 4 "vs.analyzer/make-list"
 leaf fn 5 "vs.analyzer/accumulator-3"
+leaf meta 0 "vs.analyzer/vs-foreign-body"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-foreign-body"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01call"
+leaf meta 10 "\x01init"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-foreign-body" ["call" "init"] [1 :if [2 :var "init"] [3 :call "vs.analyzer/make-list" [4 :call "vs.analyzer/accumulator-3" [5 :call "vs.analyzer/reader-symbol" [6 :const :other]] [7 :call "vs.analyzer/make-list" [8 :call "vs.analyzer/accumulator-1" [9 :call "vs.analyzer/reader-symbol" [10 :const :other]]]] [11 :var "call"]]] [12 :var "call"]]]
-cost none :callee 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-cast-error
 source src/vs/core.vs
-span sha256:a97f11e10a32624a18d6e414a7cfafd722a9a417407eeb23d06bcd601333d785 226
+span sha256:d909a08bd97d8bfe23126e640d77bf74a33170076913a5420599bab895643181 250
 module fn fn.wasm sha256:989120b66afd1100f86c6230cccb52dcb23fadb5e49e86da2e04563e79b1209c 1453 kind=1
+module meta meta.wasm sha256:67e333372d1a0d4f6be4eee46156eb24026876ad43ea9e767f313c6532194786 664 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/rt-map0"
@@ -20,11 +21,22 @@ leaf fn 13 "vs.core/rt-str1"
 leaf fn 14 "vs.core/prog-h-str1"
 leaf fn 15 "vs.core/rt-scat"
 leaf fn 16 "java.lang.ClassCastException"
+leaf meta 0 "vs.core/prog-h-cast-error"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-cast-error"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--str--2
 inline vs.core/prog-h-throwable
 type 1 [:all [t0] [] [:fn [[t0] :none]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-cast-error" ["x"] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :any "op throw"] [4 :any "op throw"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

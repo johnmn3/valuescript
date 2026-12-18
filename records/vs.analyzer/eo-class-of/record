@@ -2,28 +2,44 @@ vs-record 1
 name vs.analyzer/eo-class-of
 source src/vs/analyzer.vs
 span sha256:e0f53646a97e42458547b09134582ac70b8465d697c86ebaa63f023ba4c36232 547
-module fn fn.wasm sha256:6e98127bce5b45cb3cba857464331e353119b27aa3a4933b557ce0016ac7486d 2379 kind=1
-leaf fn 0 "count"
-leaf fn 1 "values-equal"
-leaf fn 2 "nth"
-leaf fn 3 "scalar"
-leaf fn 4 ""
-leaf fn 5 "vs.analyzer/eo-rk"
-leaf fn 6 "lookup-value"
-leaf fn 7 "deref"
-leaf fn 8 "vs.analyzer/eo-rm"
-leaf fn 9 "shared"
-leaf fn 10 "vs.analyzer/eo-rf"
-leaf fn 11 "local"
-leaf fn 12 "vs.analyzer/eo-rch"
-leaf fn 13 "read-sink"
+module fn fn.wasm sha256:c5b869670d905747772698f9ccbf3de450d06a76800d9886217278e6f1ae5ace 3615 kind=1
+module meta meta.wasm sha256:0d771635ccecf80b2cf57b108c86eb265e382e7b451f6f74f018e6d3f597db39 660 kind=0
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "nth"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "scalar"
+leaf fn 6 ""
+leaf fn 7 "vs.analyzer/eo-rk"
+leaf fn 8 "lookup-value"
+leaf fn 9 "deref"
+leaf fn 10 "vs.analyzer/eo-rm"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "shared"
+leaf fn 13 "vs.analyzer/eo-rf"
+leaf fn 14 "vs.core/num-bnot"
+leaf fn 15 "local"
+leaf fn 16 "vs.analyzer/eo-rch"
+leaf fn 17 "read-sink"
+leaf meta 0 "vs.analyzer/eo-class-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-class-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-all-scalar?
 inline vs.analyzer/eo-child-flag?
 inline vs.analyzer/eo-has?
 inline vs.analyzer/eo-whole?
 type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 t1] [:Seqable t1 :long]] [:fn [[t0] :string]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-class-of" ["v"] [1 :if [2 :call "vs.analyzer/eo-all-scalar?" [3 :var "v"]] [4 :const :other] [5 :if [6 :any "no-axiom ="] [7 :let "a" [8 :any "dom nth"] [9 :let "r" [10 :any "dom nth"] [11 :if [12 :if [13 :call "vs.analyzer/eo-whole?" [14 :var "a"]] [15 :any "no-axiom ="] [16 :const :false]] [17 :if [18 :any "no-axiom <"] [19 :const :other] [20 :if [21 :call "vs.analyzer/eo-has?" [22 :any "dom nth"] [23 :const 75]] [24 :const :other] [25 :if [26 :call "vs.analyzer/eo-child-flag?" [27 :var "r"] [28 :const 66]] [29 :const :other] [30 :const :other]]]] [31 :const :other]]]] [32 :const :other]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,6 +1,12 @@
-=
+clojure.core/merge
+list
 not
 vs.compiler-utils/pair-form
+vs.core/num-equals
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.jit-wasm/-wcnm
 vs.jit-wasm/call-core-name
 vs.jit-wasm/host-abi
@@ -14,6 +20,7 @@ vs.jit-wasm/w5-eqk-box-test?
 vs.jit-wasm/w5-heapclass-test-fusible?
 vs.jit-wasm/w5-ident-test?
 vs.jit-wasm/w5-int-edge-test?
+vs.jit-wasm/w5-ordk-box-test?
 vs.jit-wasm/w5-rung-test?
 vs.jit-wasm/w5-same-test?
 vs.jit-wasm/w5-typename-eq?
@@ -29,5 +36,6 @@ vs.wasm.backend/d-emit-typename-eq
 vs.wasm.backend/d-eqk-box-test
 vs.wasm.backend/d-ident-test
 vs.wasm.backend/d-int-edge-test
+vs.wasm.backend/d-ordk-box-test
 vs.wasm.backend/d-rung-test
 vs.wasm.backend/d-same-test

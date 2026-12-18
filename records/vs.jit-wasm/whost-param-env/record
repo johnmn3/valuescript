@@ -2,7 +2,8 @@ vs-record 1
 name vs.jit-wasm/whost-param-env
 source src/vs/jit_wasm.vs
 span sha256:898167fda4817ea846b98666d15b0353ef0a2b8bee2f79405ffa698c7c8c99f9 195
-module fn fn.wasm sha256:b692a0c409e17775481d02b592756c1629bf2a5d54eb8ffd881e1b1aec21a6e6 1392 kind=1
+module fn fn.wasm sha256:1c6b6679e5f1a210b4f6051c22c2bae3360d9787ea2fb81f0194670862d49bde 2604 kind=1
+module meta meta.wasm sha256:ca62a3e5a4170afefa3904d14343314a05dfe3ea075fe397e0cc3b8921fe6b80 671 kind=0
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -11,15 +12,28 @@ leaf fn 4 "lookup-value"
 leaf fn 5 "vs.jit-wasm/-ACC-VEC-TK"
 leaf fn 6 "vs.jit-wasm/frame-create"
 leaf fn 7 "vs.jit-wasm/-ACCB-TK"
-leaf fn 8 "slot"
-leaf fn 9 "vs.jit-wasm/w5-env-put"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "slot"
+leaf fn 10 "vs.jit-wasm/w5-env-put"
+leaf fn 11 "vs.core/num-lt"
+leaf meta 0 "vs.jit-wasm/whost-param-env"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01whost-param-env"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/param-count
 inline vs.jit-wasm/param-slot
 inline vs.jit-wasm/w5-env-empty
 inline vs.jit-wasm/w6-mt-host
 type 1 [:all [t0 t1 t2] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2]] [:fn [[[:or :nil t0]] [:or :nil t1]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/whost-param-env" ["node"] [1 :let "n" [2 :call "vs.jit-wasm/param-count" [3 :var "node"]] [4 :loop [["i" [5 :const 0]] ["e" [6 :call "vs.jit-wasm/w5-env-empty"]]] [7 :if [8 :any "no-axiom <"] [9 :recur [10 :any "no-axiom inc"] [11 :call "vs.jit-wasm/w5-env-put" [12 :var "e"] [13 :call "vs.jit-wasm/param-slot" [14 :var "node"] [15 :var "i"]] [16 :call "vs.jit-wasm/w6-mt-host"]]] [17 :var "e"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,4 +1,4 @@
 == fn
 vs-pos 1 relative
-b0+11 2 1 27 1 53 vs.jit-wasm/w5-t1-env-j
-b0+408 0 0 0 0 0
+b0+27 2 1 27 1 53 vs.jit-wasm/w5-t1-env-j
+b0+183 0 0 0 0 0

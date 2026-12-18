@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/zh-sp-def-reduce1
 source src/vs/analyzer.vs
-span sha256:4421926827ef2154958b1f6dc695b8960d1c22730204dfd56e2ca455c35a2491 620
+span sha256:908638d71fb254b6f0be79864b201af69a2c23692d37c8e428256c3947df26eb 656
 module fn fn.wasm sha256:23c58d66890b9690445e5d8962ecc5c2d870e8c3aecad36a7c92062240151801 1251 kind=1
+module meta meta.wasm sha256:7e7f1c58b384edfd9ca64548649ec4bc1ea9dbb6812ec45d91527db794b011d1 656 kind=0
 leaf fn 0 "f"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "s"
@@ -31,6 +32,19 @@ leaf fn 24 "rel"
 leaf fn 25 "reduce"
 leaf fn 26 "vs.analyzer/accumulator-3"
 leaf fn 27 "vs.analyzer/accumulator-1"
+leaf meta 0 "vs.analyzer/zh-sp-def-reduce1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01zh-sp-def-reduce1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/zh-sp-first
 inline vs.analyzer/zh-sp-h
 inline vs.analyzer/zh-sp-l1
@@ -41,8 +55,5 @@ inline vs.analyzer/zh-sp-rest
 inline vs.analyzer/zh-sp-seq
 inline vs.analyzer/zh-sp-u
 type 1 [:fn [[] [:any [:no-summary "vs.analyzer/make-list"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/zh-sp-def-reduce1" [] [1 :let "f" [2 :call "vs.analyzer/zh-sp-u" [3 :const :other]] [4 :let "s" [5 :call "vs.analyzer/zh-sp-u" [6 :const :other]] [7 :let "node" [8 :call "vs.analyzer/zh-sp-u" [9 :const :other]] [10 :let "v" [11 :call "vs.analyzer/zh-sp-u" [12 :const :other]] [13 :let "t" [14 :call "vs.analyzer/zh-sp-u" [15 :const :other]] [16 :call "vs.analyzer/zh-sp-l4" [17 :call "vs.analyzer/zh-sp-u" [18 :const :other]] [19 :call "vs.analyzer/zh-sp-h" [20 :const :other]] [21 :call "vs.analyzer/make-vector" [22 :call "vs.analyzer/accumulator-2" [23 :var "f"] [24 :var "s"]]] [25 :call "vs.analyzer/zh-sp-l3" [26 :call "vs.analyzer/zh-sp-u" [27 :const :other]] [28 :call "vs.analyzer/make-vector" [29 :call "vs.analyzer/accumulator-2" [30 :var "node"] [31 :call "vs.analyzer/zh-sp-seq" [32 :var "s"]]]] [33 :call "vs.analyzer/zh-sp-l4" [34 :call "vs.analyzer/zh-sp-u" [35 :const :other]] [36 :var "node"] [37 :call "vs.analyzer/zh-sp-l3" [38 :call "vs.analyzer/zh-sp-u" [39 :const :other]] [40 :call "vs.analyzer/make-vector" [41 :call "vs.analyzer/accumulator-4" [42 :var "v"] [43 :call "vs.analyzer/zh-sp-first" [44 :var "node"]] [45 :var "t"] [46 :call "vs.analyzer/zh-sp-rest" [47 :var "node"]]]] [48 :call "vs.analyzer/zh-sp-l3" [49 :call "vs.analyzer/zh-sp-u" [50 :const :other]] [51 :call "vs.analyzer/zh-sp-relc" [52 :var "s"]] [53 :call "vs.analyzer/zh-sp-l4" [54 :call "vs.analyzer/zh-sp-h" [55 :const :other]] [56 :var "f"] [57 :var "v"] [58 :var "t"]]]] [59 :call "vs.analyzer/zh-sp-l1" [60 :var "f"]]]]]]]]]]]
-cost none :callee 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

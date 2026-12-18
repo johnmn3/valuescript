@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/assert*
 source src/vs/core.vs
-span sha256:a32681518d63e2e61ce886112dd3206bd208aef767b6c3a300a9b40555a03ffc 189
+span sha256:9245737b53c733ba64ba06994c5b2c06d5675654d3ebb9f5a3b9c477c7480d95 205
 module fn fn.wasm sha256:cfe606f9e2dc2f687eed760825def0ca9e9955f5ddf8b68f883f979244b7e44c 1466 kind=1
+module meta meta.wasm sha256:6fb5101722caeb3775d7c8b1071c11893674c2d165d09755d1eb7646150d5ca2 662 kind=0
 leaf fn 0 "*assert*"
 leaf fn 1 "vs.core/rt-dyn"
 leaf fn 2 "Assert failed: "
@@ -19,11 +20,23 @@ leaf fn 12 "vs.core/rt-passoc"
 leaf fn 13 "\x02:message"
 leaf fn 14 "throw-error"
 leaf fn 15 "vs.core/rt-nil"
+leaf meta 0 "vs.core/assert*"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01assert*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01test"
+leaf meta 10 "\x01message"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--str--2
 inline vs.core/prog-h-throwable
 type 1 [:all [t0] [] [:fn [[[:or :nil t0] [:any :call-any]] [:any [:no-summary "vs.core/rt-nil"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/assert*" ["test" "message"] [1 :if [2 :if [3 :var "test"] [4 :const :false] [5 :any "no-axiom vs.core/rt-dyn"]] [6 :any "op throw"] [7 :any "no-axiom vs.core/rt-nil"]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

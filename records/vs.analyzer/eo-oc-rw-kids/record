@@ -1,17 +1,34 @@
 vs-record 1
 name vs.analyzer/eo-oc-rw-kids
 source src/vs/analyzer.vs
-span sha256:abc364e07ef9736963f829567abc228e473764da394c968e9815e843b08bcec0 77
-module fn fn.wasm sha256:a320117ddb6789d8c153fbb8e77475ac303c5c649ca01639594adf41209fe103 753 kind=1
+span sha256:042ba367a6333f4116361ae72ddf880cac0f17eefa69d22fac1155b09cd04109 89
+module fn fn.wasm sha256:4f2ee3cf7915bb33f394b1832b3fcce0c6e126e47256c69ac9882d7ea6bb24f3 1007 kind=1
+module meta meta.wasm sha256:700912fa18875df3062b1b0fafba5fad7b50c48c504d36c5ac40093d12e0c46f 701 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-new"
-leaf fn 1 "form-count"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/eo-oc-rw"
-leaf fn 4 "vs.analyzer/reader-accum-push"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "form-count"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/eo-oc-rw"
+leaf fn 6 "vs.analyzer/reader-accum-push"
+leaf meta 0 "vs.analyzer/eo-oc-rw-kids"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-oc-rw-kids"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01P"
+leaf meta 11 "\x01O"
+leaf meta 12 "\x01ns"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-oc-rw-from
 type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 :string]] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-oc-rw-kids" ["x" "P" "O" "ns"] [1 :call "vs.analyzer/eo-oc-rw-from" [2 :var "x"] [3 :const 0] [4 :call "vs.analyzer/reader-accum-new"] [5 :var "P"] [6 :var "O"] [7 :var "ns"]]]
-cost none :callee 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

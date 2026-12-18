@@ -2,12 +2,25 @@ vs-record 1
 name vs.reader/vs-read-regex
 source src/vs/reader.vs
 span sha256:1131ba7884834df7eca70767603dff93f31fa0a66776ca42a3bdf06f96ec1832 76
-module fn fn.wasm sha256:9c09149958ade7b61ef7f416e9b777f6769fdc41c713b4ac7838bb845d3155a2 393 kind=1
-leaf fn 0 "vs.reader/vs-read-regex-token"
-leaf fn 1 "vs.reader/regex-literal"
+module fn fn.wasm sha256:a56216939f319283bdbcfaf22e4355674d316e7be49d93af1fe12ec963ab8aed 443 kind=1
+module meta meta.wasm sha256:b500448af0ffcccf4e4c2c3dc9ef1906bc5ea2e4a077145b272e810623298cec 665 kind=0
+leaf fn 0 "vs.reader/regex-literal"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.reader/vs-read-regex-token"
+leaf meta 0 "vs.reader/vs-read-regex"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-read-regex"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01reader"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader/regex-literal"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/vs-read-regex" ["reader"] [1 :call "vs.reader/regex-literal" [2 :call "vs.reader/vs-read-regex-token" [3 :var "reader"]]]]
-cost none :callee 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

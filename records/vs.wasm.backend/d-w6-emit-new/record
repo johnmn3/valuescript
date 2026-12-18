@@ -2,46 +2,78 @@ vs-record 1
 name vs.wasm.backend/d-w6-emit-new
 source src/vs/wasm/backend.vs
 span sha256:71a69fb8545188c164ec7ff52a194207770f5b3f27104890ffa2ca8cf3837f68 789
-module fn fn.wasm sha256:d35772674819eaee9fed923c15cc680030ded4d4e5a724180f2f3ccb70d01285 2183 kind=1
-module clo-f85ba899f9e87c1b clo-f85ba899f9e87c1b.wasm sha256:8a7ffc95097346ac3f6c23e3b57e9a5a2e70e391469a9b2f1a55a7f47edff49f 422 kind=1 cid=clo-f85ba899f9e87c1b capc=3 argc=1
+module fn fn.wasm sha256:46d622d34c20702c758da67a92277e5250eb4b8a09f2ddd8a5a564c7f81aeb91 6309 kind=1
+module clo-f85ba899f9e87c1b clo-f85ba899f9e87c1b.wasm sha256:abf15f27f05fe5bf5b0a31d6b9a50e07101e1f84fa1dd4e1231a2303bdb37849 534 kind=1 cid=clo-f85ba899f9e87c1b capc=3 argc=1
+module meta meta.wasm sha256:233669744cf73e433daec7a1c71aee6c749145ecbc17ac5e0777bff781776ba1 866 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/host-abi"
 leaf fn 2 "vs.wasm.backend/gap-mode"
 leaf fn 3 "lookup-value"
 leaf fn 4 "deref"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.jit.runtime-abi/uni-frame-env-mode"
-leaf fn 7 "UNI-GAP"
-leaf fn 8 "w6-emit-new: not a host-ABI frame (the current frame gaps)"
-leaf fn 9 "println"
-leaf fn 10 "vs.jit-wasm/emit-gap"
-leaf fn 11 "\x02:dsl-gap"
-leaf fn 12 "vs.core/rt-kvmap-own"
-leaf fn 13 "throw-error"
-leaf fn 14 "vs.jit-wasm/-w6co"
-leaf fn 15 "vs.jit-wasm/new-argc"
-leaf fn 16 "\x01wasm\x00unreachable"
-leaf fn 17 "vs.compiler-utils/dsl-list1"
-leaf fn 18 "vs.wasm.backend/host-type"
-leaf fn 19 "vs.compiler-utils/pair"
-leaf fn 20 "w6-emit-new: past 2 ctor args (the current frame gaps)"
-leaf fn 21 "vs.jit-wasm/wh-fi-in0"
-leaf fn 22 "vs.jit-wasm/wh-fi-in1"
-leaf fn 23 "vs.jit-wasm/wh-fi-in2"
-leaf fn 24 "clo-f85ba899f9e87c1b"
-leaf fn 25 "vs.compiler-utils/form-range"
-leaf fn 26 "vs.compiler-utils/form-concat"
-leaf fn 27 "vs.wasm.backend/callee"
-leaf fn 28 "vs.compiler-utils/dsl-list*"
-leaf clo-f85ba899f9e87c1b 0 "vs.jit-wasm/new-arg"
-leaf clo-f85ba899f9e87c1b 1 "vs.wasm.backend/d-host-operand-c"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 8 "UNI-GAP"
+leaf fn 9 "w6-emit-new: not a host-ABI frame (the current frame gaps)"
+leaf fn 10 "println"
+leaf fn 11 "vs.jit-wasm/emit-gap"
+leaf fn 12 "\x02:dsl-gap"
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "throw-error"
+leaf fn 15 "vs.jit-wasm/-w6co"
+leaf fn 16 "args"
+leaf fn 17 "vs.jit-wasm/ir-get"
+leaf fn 18 "vs.jit-wasm/ir-count"
+leaf fn 19 "vs.core/num-lt"
+leaf fn 20 "\x01wasm\x00unreachable"
+leaf fn 21 "vs.core/rt-flist1"
+leaf fn 22 "vs.wasm.backend/host-type"
+leaf fn 23 "vs.core/rt-flist2"
+leaf fn 24 "vs.core/num-gt"
+leaf fn 25 "w6-emit-new: past 2 ctor args (the current frame gaps)"
+leaf fn 26 "vs.jit-wasm/wh-fi-in0"
+leaf fn 27 "vs.jit-wasm/wh-fi-in1"
+leaf fn 28 "vs.jit-wasm/wh-fi-in2"
+leaf fn 29 "clo-f85ba899f9e87c1b"
+leaf fn 30 "vs.kernel-collections/reader_accum_new"
+leaf fn 31 "vs.kernel-collections/reader_accum_push"
+leaf fn 32 "vs.form-runtime/makeList"
+leaf fn 33 "vs.form-runtime/formCount"
+leaf fn 34 "vs.form-runtime/formNth"
+leaf fn 35 "vs.wasm.backend/callee"
+leaf fn 36 "vs.compiler-utils/dsl-list*"
+leaf clo-f85ba899f9e87c1b 0 "args"
+leaf clo-f85ba899f9e87c1b 1 "vs.jit-wasm/ir-get"
+leaf clo-f85ba899f9e87c1b 2 "vs.wasm.backend/d-host-operand-c"
+leaf meta 0 "vs.wasm.backend/d-w6-emit-new"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-w6-emit-new"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w6-emit-new: (new T \xe2\x80\xa6) under a host-ABI frame as h.n<argc> (class, args\xe2\x80\xa6); an unresolvable class is unreachable"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01node"
+leaf meta 13 "\x01env"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/form-concat
+inline vs.compiler-utils/form-range
+inline vs.compiler-utils/pair
+inline vs.jit-wasm/new-arg
+inline vs.jit-wasm/new-argc
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/gap!
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-w6-emit-new" ["cx" "node" "env"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :if [5 :any "no-axiom not"] [6 :call "vs.wasm.backend/gap!" [7 :const :other]] [8 :let "coff" [9 :call "vs.jit-wasm/-w6co" [10 :var "node"]] [11 :let "argc" [12 :call "vs.jit-wasm/new-argc" [13 :var "node"]] [14 :if [15 :any "no-axiom <"] [16 :call "vs.compiler-utils/pair" [17 :call "vs.compiler-utils/dsl-list1" [18 :any "op quote"]] [19 :any "op var"]] [20 :if [21 :any "no-axiom >"] [22 :call "vs.wasm.backend/gap!" [23 :const :other]] [24 :call "vs.compiler-utils/pair" [25 :call "vs.wasm.backend/call-fi" [26 :var "cx"] [27 :if [28 :any "no-axiom ="] [29 :call "vs.jit-wasm/wh-fi-in0"] [30 :if [31 :any "no-axiom ="] [32 :call "vs.jit-wasm/wh-fi-in1"] [33 :call "vs.jit-wasm/wh-fi-in2"]]] [34 :call "vs.compiler-utils/form-concat" [35 :call "vs.compiler-utils/dsl-list1" [36 :var "coff"]] [37 :call "vs.compiler-utils/form-range" [38 :var "argc"] [39 :fn []]]]] [40 :any "op var"]]]]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,23 +2,41 @@ vs-record 1
 name vs.analyzer/esc-cap-calls
 source src/vs/analyzer.vs
 span sha256:510fa79774d784de8ebfb1275a26a1d543abb7d8fa735ded9a807d4a3b78cc2f 1216
-module fn fn.wasm sha256:ea318547901e437d12223898968add3092c5f32180e05cb89faf53b96ad66c76 3417 kind=1
+module fn fn.wasm sha256:d0dd35604bcf1f5689298b80b9c1da02096dab5c8beac91f517859d96a7073b9 4249 kind=1
+module meta meta.wasm sha256:47b382d985a488ba66583ccaa22f8d3763cb8eb246da3b15dc248a237dc8cdce 706 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "vs.analyzer-scope/nsc-name"
-leaf fn 3 "values-equal"
-leaf fn 4 "quote"
-leaf fn 5 "syntax-quote"
-leaf fn 6 "count"
-leaf fn 7 "nth"
-leaf fn 8 "vs.analyzer/esc-cap-callee!"
-leaf fn 9 "vs.analyzer/esc-cap-calls"
-leaf fn 10 "vs.analyzer/form-set?"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer-scope/nsc-name"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "quote"
+leaf fn 6 "syntax-quote"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/rt-count-raw"
+leaf fn 9 "vs.core/char-count"
+leaf fn 10 "nth"
+leaf fn 11 "vs.analyzer/esc-cap-callee!"
+leaf fn 12 "vs.analyzer/esc-cap-calls"
+leaf fn 13 "vs.analyzer/form-set?"
+leaf meta 0 "vs.analyzer/esc-cap-calls"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01esc-cap-calls"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01cs"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01depth"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/esc-bare-name
 inline vs.analyzer/esc-name-in?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any :ambiguous] t0 [:any [:no-instance :Num ":string"]]] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/esc-cap-calls" ["x" "cs" "ns" "depth"] [1 :if [2 :any "no-axiom form-list?"] [3 :let "n" [4 :any "no-axiom form-count"] [5 :let "hs" [6 :if [7 :any "no-axiom <"] [8 :any "no-axiom form-nth"] [9 :const nil]] [10 :let "hn" [11 :if [12 :any "no-axiom reader-symbol?"] [13 :if [14 :any "no-axiom nil?"] [15 :any "no-axiom reader-symbol-name"] [16 :if [17 :any "no-axiom ="] [18 :any "no-axiom reader-symbol-name"] [19 :const nil]]] [20 :const nil]] [21 :if [22 :if [23 :any "no-axiom ="] [24 :const :true] [25 :any "no-axiom ="]] [26 :const nil] [27 :let "_" [28 :if [29 :if [30 :any "no-axiom nil?"] [31 :const :false] [32 :loop [["j" [33 :const 1]]] [34 :if [35 :any "no-axiom <"] [36 :let "a" [37 :call "vs.analyzer/esc-bare-name" [38 :any "no-axiom form-nth"]] [39 :if [40 :if [41 :any "no-axiom nil?"] [42 :const :false] [43 :call "vs.analyzer/esc-name-in?" [44 :var "cs"] [45 :var "a"]]] [46 :const :true] [47 :recur [48 :any "no-axiom +"]]]] [49 :const :false]]]] [50 :call "vs.analyzer/esc-cap-callee!" [51 :var "hn"] [52 :var "ns"] [53 :var "depth"]] [54 :const nil]] [55 :loop [["j'1" [56 :const 0]]] [57 :if [58 :any "no-axiom <"] [59 :let "_'1" [60 :call "vs.analyzer/esc-cap-calls" [61 :any "no-axiom form-nth"] [62 :var "cs"] [63 :var "ns"] [64 :var "depth"]] [65 :recur [66 :any "no-axiom +"]]] [67 :const nil]]]]]]]] [68 :if [69 :let "or__0" [70 :any "no-axiom form-vector?"] [71 :if [72 :var "or__0"] [73 :var "or__0"] [74 :let "or__1" [75 :any "no-axiom form-map?"] [76 :if [77 :var "or__1"] [78 :var "or__1"] [79 :call "vs.analyzer/form-set?" [80 :var "x"]]]]]] [81 :let "n'1" [82 :any "no-axiom form-count"] [83 :loop [["j'2" [84 :const 0]]] [85 :if [86 :any "no-axiom <"] [87 :let "_'2" [88 :call "vs.analyzer/esc-cap-calls" [89 :any "no-axiom form-nth"] [90 :var "cs"] [91 :var "ns"] [92 :var "depth"]] [93 :recur [94 :any "no-axiom +"]]] [95 :const nil]]]] [96 :const nil]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

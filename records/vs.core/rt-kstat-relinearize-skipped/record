@@ -2,7 +2,8 @@ vs-record 1
 name vs.core/rt-kstat-relinearize-skipped
 source src/vs/core.vs
 span sha256:960b1bf0f38182e0c366ada3e6061f5cdb7d22c311b377c74667ced7709c52da 137
-module fn fn.wasm sha256:a01b3021cf674eca8f30f24219436e020b516ab085a443432882511d6bdb63f6 842 kind=1
+module fn fn.wasm sha256:c62972d26ce9dce154137f664a1d71164454e61ce4012efb4ae91e936c6c83d8 800 kind=1
+module meta meta.wasm sha256:47a54bc650352410eed806181b659c8a2f4da7e74ee0985c1bafbb44f7666d00 670 kind=0
 leaf fn 0 " vs-arr-skip-lo"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -10,11 +11,23 @@ leaf fn 3 "vs.core/rt-atom-new"
 leaf fn 4 "vs.core/rt-var-put-absent!"
 leaf fn 5 "js/kr.runtime_deref"
 leaf fn 6 " vs-arr-skip-hi"
+leaf fn 7 "vs.core/num-mul"
+leaf fn 8 "vs.core/num-add"
+leaf meta 0 "vs.core/rt-kstat-relinearize-skipped"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rt-kstat-relinearize-skipped"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ea-skip-hi
 inline vs.core/prog-h-ea-skip-lo
 type 1 [:fn [[] [:any :call-any]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/rt-kstat-relinearize-skipped" [] [1 :any "no-axiom +"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

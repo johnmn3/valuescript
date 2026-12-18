@@ -2,12 +2,28 @@ vs-record 1
 name vs.jit.runtime-abi/wmulti-set-remap
 source src/vs/jit/runtime_abi.vs
 span sha256:e3471a4110894586770c2793188d83c5c84f711cb945abef33840ef52740c99d 162
-module fn fn.wasm sha256:9c6dc4fc83fc004fc6fa8dabce95f46a8a22311a4c65501775c5810a828f96d3 590 kind=1
+module fn fn.wasm sha256:ba94ddbc89ed5f3594b3420493b6b2a1340e3c461d852c3de10e295423ecd7c9 1354 kind=1
+module meta meta.wasm sha256:1346609e329f5ac3ba5a845b55fff6998e8823132548e4e158fdcf722b4ec40e 704 kind=0
 leaf fn 0 "vs.jit-wasm/mb-fn-begin"
-leaf fn 1 "vs.jit-wasm/mb-set-remap"
+leaf fn 1 "vs.core/rt-drop-own"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.jit-wasm/mb-set-remap"
+leaf fn 4 "vs.core/num-le"
+leaf meta 0 "vs.jit.runtime-abi/wmulti-set-remap"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.runtime-abi"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wmulti-set-remap"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01max-slot"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.runtime-abi/wmulti-set-remap" ["mb" "max-slot"] [1 :let "_" [2 :call "vs.jit-wasm/mb-fn-begin" [3 :var "mb"]] [4 :loop [["s" [5 :const 0]]] [6 :if [7 :any "no-axiom <="] [8 :let "_'1" [9 :call "vs.jit-wasm/mb-set-remap" [10 :var "mb"] [11 :var "s"] [12 :any "no-axiom +"]] [13 :recur [14 :any "no-axiom inc"]]] [15 :const nil]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

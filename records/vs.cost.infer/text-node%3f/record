@@ -2,10 +2,11 @@ vs-record 1
 name vs.cost.infer/text-node?
 source src/vs/cost/infer.vs
 span sha256:8787839c6057141b2dd3e7c50f3b7d6efd086e263a691fd5e7f8eb39f48df9c7 577
-module fn fn.wasm sha256:53d70b09609c80be53520ab9b76a0a5f3b3bf0d9707cec4d1e32c108fb9f3e74 1097 kind=1
+module fn fn.wasm sha256:c9e3d92d53f6d1f17dbf232f75e6781ce144a0d11ad9fbf142feaacde1f6392c 2083 kind=1
+module meta meta.wasm sha256:ff87841fa0cbb15ef89eef7b7af407d1be4841c9f469fb9511bdbe8e743fb7ec 1117 kind=0
 leaf fn 0 "first"
 leaf fn 1 "\x02:lit"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "string"
 leaf fn 4 "second"
 leaf fn 5 "\x02:local"
@@ -19,9 +20,25 @@ leaf fn 12 "nth"
 leaf fn 13 "vs.cost.infer/text-node?"
 leaf fn 14 "\x02:call"
 leaf fn 15 "str"
+leaf meta 0 "vs.cost.infer/text-node?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01text-node?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "is core node x a text as the walk reads it: a string literal, a local bound to one (:text in its env entry), a str\x0a   door or str as written (the door answers a text, its miss prog--str--2 one), or a let whose body is one. A local\x0a   unit 1 types :string is not one: a deferred text takes prog--str--2's materialising arm, which no row bounds"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01env"
+leaf meta 12 "\x01x"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Get t0 [:any [:no-summary "second"]] t1] [:Get t1 [:key :text] t2]] [:fn [[t0 :none] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/text-node?" ["env" "x"] [1 :let "case__0" [2 :any "no-axiom first"] [3 :if [4 :any "no-axiom ="] [5 :any "no-axiom ="] [6 :if [7 :any "no-axiom ="] [8 :any "no-axiom true?"] [9 :if [10 :any "no-axiom ="] [11 :let "or__0" [12 :any "no-axiom some?"] [13 :if [14 :var "or__0"] [15 :var "or__0"] [16 :call "vs.cost.infer/text-node?" [17 :var "env"] [18 :any "dom nth"]]]] [19 :if [20 :any "no-axiom ="] [21 :any "no-axiom ="] [22 :const :false]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

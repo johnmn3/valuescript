@@ -1,32 +1,49 @@
 vs-record 1
 name vs.analyzer/f1-tl-rewrite
 source src/vs/analyzer.vs
-span sha256:329c9015893bb6640f15f46006b8d289972248f7617edaa13bab23bb416ecec1 1172
-module fn fn.wasm sha256:d2dfad004b251babac39261a33075cf50a70dc5f93ddf384160c1bea4bfca223 3313 kind=1
+span sha256:d888f1ad883bb19935e57e16500323a60e781eecf6c214e8c7d47056d11261a2 1244
+module fn fn.wasm sha256:91cdb18f34ea31422d08726e764f19dd56925d13d3990729786ee8023225f99c 3824 kind=1
+module meta meta.wasm sha256:2c3da3bb4a7459bb043317c535242173dc4a57a3f63abb2c0b68ffef025d760d 691 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "assoc!"
-leaf fn 3 "values-equal"
-leaf fn 4 "assoc"
-leaf fn 5 "conj!"
-leaf fn 6 "conj"
-leaf fn 7 "dissoc!"
-leaf fn 8 "dissoc"
-leaf fn 9 "disj!"
-leaf fn 10 "disj"
-leaf fn 11 "vs.analyzer/reader-accum-new"
-leaf fn 12 "vs.analyzer/make-vector"
-leaf fn 13 "vs.analyzer/f1-core-head?"
-leaf fn 14 "clojure.core"
-leaf fn 15 "vs.reader-host/sym"
-leaf fn 16 "vs.analyzer/f1-tl-rewrite"
-leaf fn 17 "vs.analyzer/reader-accum-push"
-leaf fn 18 "vs.analyzer/make-list"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "assoc!"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "assoc"
+leaf fn 6 "conj!"
+leaf fn 7 "conj"
+leaf fn 8 "dissoc!"
+leaf fn 9 "dissoc"
+leaf fn 10 "disj!"
+leaf fn 11 "disj"
+leaf fn 12 "vs.analyzer/reader-accum-new"
+leaf fn 13 "vs.analyzer/make-vector"
+leaf fn 14 "vs.analyzer/f1-core-head?"
+leaf fn 15 "vs.core/rt-lng-bits"
+leaf fn 16 "vs.core/num-lt"
+leaf fn 17 "clojure.core"
+leaf fn 18 "vs.reader-host/sym"
+leaf fn 19 "vs.analyzer/f1-tl-rewrite"
+leaf fn 20 "vs.analyzer/reader-accum-push"
+leaf fn 21 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/f1-tl-rewrite"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f1-tl-rewrite"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01acc"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-locals0
 inline vs.analyzer/f1-tl-mut-name
 type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f1-tl-rewrite" ["x" "acc" "ns"] [1 :if [2 :any "no-axiom form-list?"] [3 :let "n" [4 :any "no-axiom form-count"] [5 :let "h" [6 :if [7 :any "no-axiom >"] [8 :any "no-axiom form-nth"] [9 :const nil]] [10 :let "m" [11 :if [12 :if [13 :any "no-axiom nil?"] [14 :const :false] [15 :if [16 :any "no-axiom reader-symbol?"] [17 :any "no-axiom nil?"] [18 :const :false]]] [19 :call "vs.analyzer/f1-tl-mut-name" [20 :any "no-axiom reader-symbol-name"]] [21 :const nil]] [22 :let "hit" [23 :if [24 :any "no-axiom nil?"] [25 :const :false] [26 :if [27 :call "vs.analyzer/f1-core-head?" [28 :var "h"] [29 :any "no-axiom reader-symbol-name"] [30 :call "vs.analyzer/f1-locals0"] [31 :var "ns"]] [32 :if [33 :any "no-axiom reader-symbol?"] [34 :any "no-axiom ="] [35 :const :false]] [36 :const :false]]] [37 :call "vs.analyzer/make-list" [38 :loop [["i" [39 :const 0]] ["a" [40 :call "vs.analyzer/reader-accum-new"]]] [41 :if [42 :any "no-axiom <"] [43 :recur [44 :any "no-axiom +"] [45 :call "vs.analyzer/reader-accum-push" [46 :var "a"] [47 :if [48 :if [49 :var "hit"] [50 :any "no-axiom ="] [51 :const :false]] [52 :call "vs.reader-host/sym" [53 :var "m"] [54 :const :other]] [55 :call "vs.analyzer/f1-tl-rewrite" [56 :any "no-axiom form-nth"] [57 :var "acc"] [58 :var "ns"]]]]] [59 :var "a"]]]]]]]] [60 :if [61 :any "no-axiom form-vector?"] [62 :call "vs.analyzer/make-vector" [63 :loop [["i'1" [64 :const 0]] ["a'1" [65 :call "vs.analyzer/reader-accum-new"]]] [66 :if [67 :any "no-axiom <"] [68 :recur [69 :any "no-axiom +"] [70 :call "vs.analyzer/reader-accum-push" [71 :var "a'1"] [72 :call "vs.analyzer/f1-tl-rewrite" [73 :any "no-axiom form-nth"] [74 :var "acc"] [75 :var "ns"]]]] [76 :var "a'1"]]]] [77 :var "x"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

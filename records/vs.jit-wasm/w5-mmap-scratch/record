@@ -2,11 +2,24 @@ vs-record 1
 name vs.jit-wasm/w5-mmap-scratch
 source src/vs/jit_wasm.vs
 span sha256:f651816837872038538bec6a754795b0f820da94f978fdc7eeb45c5fc8f72805 53
-module fn fn.wasm sha256:b76505f48d9bc27dc1594cd4640ae522b9d696c6a183fb7572c9d0bc7d30d88b 438 kind=1
+module fn fn.wasm sha256:2647bda7c1b161b6ad14460226a982cc34ed799fbc1cca848354c84f17eafb38 402 kind=1
+module meta meta.wasm sha256:421e462653cedf8891655e9b20671d841a4a194c108898b9f0e1d4c302f10bc4 669 kind=0
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
+leaf fn 1 "vs.core/num-add"
+leaf meta 0 "vs.jit-wasm/w5-mmap-scratch"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-mmap-scratch"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "_numboxScratch"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-mmap-scratch" ["mb"] [1 :any "no-axiom +"]]
-cost none :any 1
-layout value
+layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

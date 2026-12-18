@@ -1,10 +1,5 @@
-*
-+
--
-/
-<=
-bit-or
-subs
+clojure.core/merge
+list
 vs.analyzer/__vs-internId
 vs.analyzer/form-vec
 vs.analyzer/long-str-chunk
@@ -13,4 +8,14 @@ vs.analyzer/make-literal-node
 vs.analyzer/make-var-node
 vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push
+vs.core/byte-subs
+vs.core/num-add
+vs.core/num-le
+vs.core/num-mul
+vs.core/num-quot
+vs.core/num-sub
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

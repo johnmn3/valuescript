@@ -1,6 +1,7 @@
-+
+clojure.core/merge
 conj
 deref
+list
 not
 reset!
 string?
@@ -13,7 +14,12 @@ vs.analyzer/ty-def-seq
 vs.analyzer/ty-memo
 vs.analyzer/ty-on?
 vs.analyzer/user-def-meta?
+vs.core/num-add
 vs.core/prog-h-catch?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.cost.infer/record-certificate
 vs.macros/cond-core
 vs.macros/defn-core

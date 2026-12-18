@@ -1,19 +1,33 @@
 vs-record 1
 name vs.core/prog-h-misc-join
 source src/vs/core.vs
-span sha256:35cc1b706f6113be3431885e2eb57a0bb6ef37bda6cf7f05f1a19a4cbd4da56e 337
-module fn fn.wasm sha256:ce59753b359495d897037d2f1c4525d0f7b873f391a55227f3b0c16414663ab3 1225 kind=1
+span sha256:96718409ce85a4dbaaa21838f40d9734150bdb4e5dde172d9fe69ae550e3f388 385
+module fn fn.wasm sha256:0c646e90051a0cba587d6c59ed9af4dc73ed28a5ee476b0d0fb11a9f6c86db21 1734 kind=1
+module meta meta.wasm sha256:378d25af7274c65dfcffc50b07423a08ccd591bded650a5d1445333ee65e37fd 662 kind=0
 leaf fn 0 "vs.core/rt-str?"
-leaf fn 1 "vs.core/rt-vec-in?"
-leaf fn 2 "vs.core/rt-seqat"
-leaf fn 3 "vs.core/rt-strlen"
-leaf fn 4 "vs.core/rt-strleaf"
-leaf fn 5 "vs.core/rt-strput"
-leaf fn 6 "vs.core/rt-strleaf-done"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/rt-vec-in?"
+leaf fn 3 "vs.core/rt-seqat"
+leaf fn 4 "vs.core/rt-strlen"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "vs.core/rt-strleaf"
+leaf fn 7 "vs.core/rt-strput"
+leaf fn 8 "vs.core/rt-strleaf-done"
+leaf meta 0 "vs.core/prog-h-misc-join"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-misc-join"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-misc-join-len
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-strleaf-done"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-misc-join" ["v"] [1 :if [2 :any "no-axiom vs.core/rt-str?"] [3 :var "v"] [4 :let "r" [5 :any "no-axiom vs.core/rt-strleaf"] [6 :loop [["i" [7 :const 0]] ["p" [8 :const 0]]] [9 :if [10 :any "no-axiom vs.core/rt-vec-in?"] [11 :recur [12 :any "no-axiom +"] [13 :any "no-axiom vs.core/rt-strput"]] [14 :any "no-axiom vs.core/rt-strleaf-done"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

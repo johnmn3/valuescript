@@ -2,25 +2,43 @@ vs-record 1
 name vs.analyzer/f6-direct-cap-raw!
 source src/vs/analyzer.vs
 span sha256:fd3dc19e77fbc0715bb653cfa127221f6ad3cf0fe2665ddd5e67b3c4c011b77b 472
-module fn fn.wasm sha256:2d33123a73f6b6499819ab00795a1dfb8ad56f8d8f1f78198cd2ace1672f12f6 1920 kind=1
+module fn fn.wasm sha256:6812c6ac4f62742620b19ed2091655e501ee1c452fb2aa9a5fc06b679c6d7b9d 2566 kind=1
+module meta meta.wasm sha256:5d2816ce933f32e090b15e74602665332fff21ca2eb612bc49b535f72bafae8c 687 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "__f6cap"
 leaf fn 2 "str"
 leaf fn 3 "deref"
-leaf fn 4 "form-count"
-leaf fn 5 "values-equal"
-leaf fn 6 "def"
-leaf fn 7 "vs.reader-host/sym"
-leaf fn 8 "rt-var-get"
-leaf fn 9 "vs.core"
-leaf fn 10 "var"
-leaf fn 11 "vs.analyzer/accumulator-2"
-leaf fn 12 "vs.analyzer/make-list"
-leaf fn 13 "vs.analyzer/accumulator-3"
-leaf fn 14 "vs.analyzer/reader-accum-new"
-leaf fn 15 "vs.analyzer/reader-accum-push"
-leaf fn 16 "vs.analyzer/make-vector"
-leaf fn 17 "reset!"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "form-count"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "def"
+leaf fn 9 "vs.reader-host/sym"
+leaf fn 10 "rt-var-get"
+leaf fn 11 "vs.core"
+leaf fn 12 "var"
+leaf fn 13 "vs.analyzer/accumulator-2"
+leaf fn 14 "vs.analyzer/make-list"
+leaf fn 15 "vs.analyzer/accumulator-3"
+leaf fn 16 "vs.analyzer/reader-accum-new"
+leaf fn 17 "vs.analyzer/reader-accum-push"
+leaf fn 18 "vs.analyzer/make-vector"
+leaf fn 19 "reset!"
+leaf meta 0 "vs.analyzer/f6-direct-cap-raw!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-direct-cap-raw!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "\x01cx"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-direct-bound?
 inline vs.analyzer/f6-direct-core
 inline vs.analyzer/f6-direct-l2
@@ -28,8 +46,5 @@ inline vs.analyzer/f6-direct-l3
 inline vs.analyzer/f6-direct-pushv
 inline vs.analyzer/f6-direct-sym
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-direct-cap-raw!" ["v" "cx"] [1 :let "caps" [2 :any "no-axiom form-nth"] [3 :let "cnames" [4 :any "no-axiom form-nth"] [5 :let "nm" [6 :any "str of other than a text and a raw number"] [7 :if [8 :call "vs.analyzer/f6-direct-bound?" [9 :any "dom deref"] [10 :var "nm"]] [11 :const nil] [12 :let "_" [13 :call "vs.analyzer/f6-direct-pushv" [14 :var "caps"] [15 :call "vs.analyzer/f6-direct-l3" [16 :call "vs.analyzer/f6-direct-sym" [17 :const :other]] [18 :call "vs.analyzer/f6-direct-sym" [19 :var "nm"]] [20 :call "vs.analyzer/f6-direct-l2" [21 :call "vs.analyzer/f6-direct-core" [22 :const :other]] [23 :call "vs.analyzer/f6-direct-l2" [24 :call "vs.analyzer/f6-direct-sym" [25 :const :other]] [26 :var "v"]]]]] [27 :let "_'1" [28 :call "vs.analyzer/f6-direct-pushv" [29 :var "cnames"] [30 :var "nm"]] [31 :const nil]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

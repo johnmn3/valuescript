@@ -1,17 +1,32 @@
 vs-record 1
 name vs.analyzer/ua-loop-binds
 source src/vs/analyzer.vs
-span sha256:365815e05063c71b3d80c30e7f1cb647bae2502afd8b42a5e9f24db9660099c3 259
-module fn fn.wasm sha256:bacf1efcf7358059d13f094320c97a6544c30c601f9e2d4ce630c69150d1009d 837 kind=1
-leaf fn 0 "js-length"
-leaf fn 1 "js-nth"
-leaf fn 2 "vs.reader-host/sym"
-leaf fn 3 "vs.analyzer/reader-accum-push"
-leaf fn 4 "vs.analyzer/make-vector"
+span sha256:e30a3b202e27980bce3ab13977031404bfc46f93bd4f3cc319abe9fdaf4fb3fb 295
+module fn fn.wasm sha256:f600a160f5e24f8da944b12c5a9416cb11071162f9976641d7bb22ed1a34958b 1905 kind=1
+module meta meta.wasm sha256:af6669f56b42d3798a5a3f43fba1d9347a30414d61f0b7a2694ece988f0fb17f 681 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "js-length"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "vs.analyzer/reader-accum-push"
+leaf fn 6 "vs.analyzer/make-vector"
+leaf meta 0 "vs.analyzer/ua-loop-binds"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ua-loop-binds"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01pre"
+leaf meta 10 "\x01mods"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ua-sym
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ua-loop-binds" ["pre" "mods"] [1 :call "vs.analyzer/make-vector" [2 :loop [["i" [3 :const 0]] ["a" [4 :var "pre"]]] [5 :if [6 :any "no-axiom <"] [7 :recur [8 :any "no-axiom +"] [9 :call "vs.analyzer/reader-accum-push" [10 :call "vs.analyzer/reader-accum-push" [11 :var "a"] [12 :call "vs.analyzer/ua-sym" [13 :any "no-axiom js-nth"]]] [14 :call "vs.analyzer/ua-sym" [15 :any "no-axiom js-nth"]]]] [16 :var "a"]]]]]
-cost none :any 6
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

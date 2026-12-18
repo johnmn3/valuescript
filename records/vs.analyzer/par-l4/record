@@ -1,13 +1,28 @@
 vs-record 1
 name vs.analyzer/par-l4
 source src/vs/analyzer.vs
-span sha256:cb6f0c28ce664e0ec30ef4cfd763a112dc9acba67814f8efea54da72f26ece0b 59
+span sha256:422a12b679357b5c201dbd034a053d21dc2e5faa503688fdf6e7e11f7f505503 71
 module fn fn.wasm sha256:db625cc42e498dcb1dab96eee3b8fc7dc0cd31e6e9483683cdecbc587b578dab 393 kind=1
+module meta meta.wasm sha256:cdac59bde51a5937828f2217513b169f2592968c975f2106325fa83de55cfd7a 686 kind=0
 leaf fn 0 "vs.analyzer/accumulator-4"
 leaf fn 1 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/par-l4"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01par-l4"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "\x01c"
+leaf meta 12 "\x01d"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/par-l4" ["a" "b" "c" "d"] [1 :call "vs.analyzer/make-list" [2 :call "vs.analyzer/accumulator-4" [3 :var "a"] [4 :var "b"] [5 :var "c"] [6 :var "d"]]]]
-cost none :callee 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

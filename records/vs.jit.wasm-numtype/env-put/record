@@ -3,10 +3,24 @@ name vs.jit.wasm-numtype/env-put
 source src/vs/jit/wasm_numtype.vs
 span sha256:7b5c7414f9a1b76e034f2fb11b5879cb6253ffc9d0ac917abfd8710288f98365 80
 module fn fn.wasm sha256:47d2eaadf2968b63f09691c3caaf66b668d384b05f57f43d02b0a9740526a0ff 357 kind=1
+module meta meta.wasm sha256:e12a90d40de60bfdacddd370cf7c90572870f139b0d8561b5abb833e97dd333b 697 kind=0
 leaf fn 0 "vs.jit-wasm/-vconj"
+leaf meta 0 "vs.jit.wasm-numtype/env-put"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-numtype"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01env-put"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01env"
+leaf meta 10 "\x01sym"
+leaf meta 11 "\x01ty"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit-wasm/-vconj"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-numtype/env-put" ["env" "sym" "ty"] [1 :call "vs.jit-wasm/-vconj" [2 :call "vs.jit-wasm/-vconj" [3 :var "env"] [4 :var "sym"]] [5 :var "ty"]]]
-cost none :callee 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,16 +2,33 @@ vs-record 1
 name vs.jit.wasm-numtype/emit-as
 source src/vs/jit/wasm_numtype.vs
 span sha256:5fa449f2b03dc576070f546ca64187bbc6241334e3b5e55436baf50091fd98ee 121
-module fn fn.wasm sha256:4ab53cbf689f9ff38a643eedfdca4f3158b4a72fccf5903837f02b9ba2234a3d 750 kind=1
+module fn fn.wasm sha256:5796a68a4703d236e323f1a80c6323a79b186f80cbdfd15e272f88060897f6ca 1473 kind=1
+module meta meta.wasm sha256:3c82b26b5961b8a9c6fc21fc2ba4803c2ff9bc24b8b3f05c1e5c2374944ba03f 715 kind=0
 leaf fn 0 "vs.jit.wasm-numtype/emit-node"
-leaf fn 1 "values-equal"
-leaf fn 2 "\x02:int32"
-leaf fn 3 "\x02:float64"
-leaf fn 4 "vs.jit.wasm-builder/f64-convert-i32-s"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "\x02:int32"
+leaf fn 4 "identical?"
+leaf fn 5 "\x02:float64"
+leaf fn 6 "vs.jit.wasm-builder/f64-convert-i32-s"
+leaf meta 0 "vs.jit.wasm-numtype/emit-as"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-numtype"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01emit-as"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01node"
+leaf meta 11 "\x01target"
+leaf meta 12 "\x01env"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.jit.wasm-numtype/coerce
 type 1 [:all [t0] [] [:fn [[t0 :none :keyword [:any [:no-summary "vs.jit-wasm/-vconj"]]] :keyword]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-numtype/emit-as" ["mb" "node" "target" "env"] [1 :let "produced" [2 :call "vs.jit.wasm-numtype/emit-node" [3 :var "mb"] [4 :var "node"] [5 :var "env"]] [6 :let "_" [7 :call "vs.jit.wasm-numtype/coerce" [8 :var "mb"] [9 :var "produced"] [10 :var "target"]] [11 :var "target"]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

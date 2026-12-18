@@ -2,24 +2,38 @@ vs-record 1
 name vs.analyzer/kw-eq-call?
 source src/vs/analyzer.vs
 span sha256:564eceee714db9434f453afdf12281eb10d7b70d25993a5cbb58933811f5a86c 477
-module fn fn.wasm sha256:85678cdcc20942cd2be733848bc46bee4c415f2df63fcb9f71af586b2372c5c9 2725 kind=1
+module fn fn.wasm sha256:2a4590e39a6cc611dc050a7b1815eb3358bb72225d70567ea6f423120810a115 2537 kind=1
+module meta meta.wasm sha256:12430ac4b96bd9cc3f8ca832e0191a64a508a129a14356654d090ca1de367689 707 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.analyzer-scope/nsc-lang?"
-leaf fn 3 "vs.analyzer/cljs-lowering?"
-leaf fn 4 "="
-leaf fn 5 "not="
-leaf fn 6 "js-nth"
-leaf fn 7 "vs.analyzer-scope/sc-lookup"
-leaf fn 8 "vs.analyzer-scope/bind-scope"
-leaf fn 9 "local"
-leaf fn 10 "vs.analyzer-scope/nsc-resolve"
-leaf fn 11 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "vs.analyzer/cljs-lowering?"
+leaf fn 3 "="
+leaf fn 4 "not="
+leaf fn 5 "js-nth"
+leaf fn 6 "vs.analyzer-scope/sc-lookup"
+leaf fn 7 "vs.analyzer-scope/bind-scope"
+leaf fn 8 "local"
+leaf fn 9 "vs.analyzer-scope/nsc-resolve"
+leaf fn 10 "vs.analyzer-scope/nsc-defs-has?"
+leaf meta 0 "vs.analyzer/kw-eq-call?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01kw-eq-call?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01head"
+leaf meta 10 "\x01form"
+leaf meta 11 "\x01scope"
+leaf meta 12 "\x01ns"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/num-ns?
 inline vs.analyzer/scope-local
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/kw-eq-call?" ["head" "form" "scope" "ns"] [1 :if [2 :let "and__0" [3 :any "no-axiom reader-symbol?"] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom nil?"] [8 :if [9 :var "and__1"] [10 :let "and__2" [11 :any "no-axiom ="] [12 :if [13 :var "and__2"] [14 :call "vs.analyzer/num-ns?" [15 :var "ns"]] [16 :var "and__2"]]] [17 :var "and__1"]]] [18 :var "and__0"]]] [19 :let "nm" [20 :any "no-axiom reader-symbol-name"] [21 :let "and__0'1" [22 :let "or__0" [23 :any "no-axiom ="] [24 :if [25 :var "or__0"] [26 :var "or__0"] [27 :any "no-axiom ="]]] [28 :if [29 :var "and__0'1"] [30 :let "and__1'1" [31 :let "or__0'1" [32 :any "no-axiom reader-keyword?"] [33 :if [34 :var "or__0'1"] [35 :var "or__0'1"] [36 :any "no-axiom reader-keyword?"]]] [37 :if [38 :var "and__1'1"] [39 :let "and__2'1" [40 :any "no-axiom nil?"] [41 :if [42 :var "and__2'1"] [43 :let "and__3" [44 :any "no-axiom nil?"] [45 :if [46 :var "and__3"] [47 :any "no-axiom not"] [48 :var "and__3"]]] [49 :var "and__2'1"]]] [50 :var "and__1'1"]]] [51 :var "and__0'1"]]]] [52 :const :false]]]
-cost none :any 3
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t2] [:or :boolean :nil]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

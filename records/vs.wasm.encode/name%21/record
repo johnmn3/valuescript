@@ -1,34 +1,53 @@
 vs-record 1
 name vs.wasm.encode/name!
 source src/vs/wasm/encode.vs
-span sha256:afe0f1160fe63a885c587a39bcece50bc127be49ceab5801496c99ba27765f2e 1188
-module fn fn.wasm sha256:6fc03cc4f6751451ca6bdcf7f1a12f87a5bda0733ca7dcabf818354164e4dd4d 2010 kind=1
-leaf fn 0 "count"
+span sha256:e7da563299fada2f8aef41b50eba17fa3dc2153080dc9035ce900f37b74fb7a7 1214
+module fn fn.wasm sha256:9b29c042c964c273641c835fda6d828906c1e83e02ea9a52aafd0c9042348cf5 3999 kind=1
+module meta meta.wasm sha256:f9b610860aad9911db6517829f6436bb51e52f639140535efa50215b8914285b 1484 kind=0
+leaf fn 0 "vs.core/byte-count"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-uleb"
-leaf fn 2 "vs.core/rt-str-byte-at"
-leaf fn 3 "greater-or-equal"
-leaf fn 4 "less-or-equal"
-leaf fn 5 "a name character "
-leaf fn 6 "subs"
-leaf fn 7 "pr-str"
-leaf fn 8 "str"
-leaf fn 9 "vs.wasm.backend/gap-mode"
-leaf fn 10 "lookup-value"
-leaf fn 11 "deref"
-leaf fn 12 "values-equal"
-leaf fn 13 "vs.wasm.backend/gap-why?"
-leaf fn 14 "UNI-GAP vs.wasm.encode:"
-leaf fn 15 "println"
-leaf fn 16 "vs.jit-wasm/emit-gap"
-leaf fn 17 "\x02:encode"
-leaf fn 18 "vs.wasm.encode: "
-leaf fn 19 "vs.core/rt-kvmap-own"
-leaf fn 20 "throw-error"
-leaf fn 21 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-str-byte-at"
+leaf fn 4 "vs.core/num-ge"
+leaf fn 5 "vs.core/num-le"
+leaf fn 6 "a name character "
+leaf fn 7 "vs.core/byte-subs"
+leaf fn 8 "pr-str"
+leaf fn 9 "str"
+leaf fn 10 "vs.wasm.backend/gap-mode"
+leaf fn 11 "lookup-value"
+leaf fn 12 "deref"
+leaf fn 13 "vs.core/num-equals"
+leaf fn 14 "vs.wasm.backend/gap-why?"
+leaf fn 15 "UNI-GAP vs.wasm.encode:"
+leaf fn 16 "println"
+leaf fn 17 "vs.jit-wasm/emit-gap"
+leaf fn 18 "\x02:encode"
+leaf fn 19 "vs.wasm.encode: "
+leaf fn 20 "vs.core/rt-kvmap-own"
+leaf fn 21 "throw-error"
+leaf fn 22 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 23 "vs.core/num-lt"
+leaf meta 0 "vs.wasm.encode/name!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01name!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "a name (the module's names are ASCII letters and digits) as wasm writes one, its length and then its bytes \xe2\x80\x94 written\x0a   in place, as wb/wasm-buffer-name writes a byte vector: a member's vector costs ~2 KB of slab an element. Each byte is\x0a   read from the string by the kernel row (vs.core/rt-str-byte-at: a box-table number, no block) and checked a letter or\x0a   a digit; a one-character `subs` a byte (MEASURED: a STRING_LEAF and its staging block each, ~120 a module) is gone.\x0a   Not `.charCodeAt`: a member of a namespace the builder carries makes no interop call \xe2\x80\x94 the chain drops a member whose\x0a   module calls one (toolchain/drophc.vs) for the template's copy, and the template has no copy of this namespace's"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01mb"
+leaf meta 12 "\x01s"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/refuse!
-type 1 [:all [t0] [] [:fn [[t0 :string] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/name!" ["mb" "s"] [1 :let "n" [2 :any "no-axiom count"] [3 :let "_" [4 :call "vs.jit.wasm-builder/wasm-buffer-uleb" [5 :var "mb"] [6 :var "n"]] [7 :loop [["i" [8 :const 0]]] [9 :if [10 :any "no-axiom <"] [11 :let "_'1" [12 :let "b" [13 :any "no-axiom vs.core/rt-str-byte-at"] [14 :let "_'2" [15 :if [16 :any "no-axiom not"] [17 :call "vs.wasm.encode/refuse!" [18 :any "str of other than a text and a raw number"]] [19 :const nil]] [20 :call "vs.jit.wasm-builder/wasm-buffer-byte" [21 :var "mb"] [22 :var "b"]]]] [23 :recur [24 :any "no-axiom inc"]]] [25 :const nil]]]]]]
-cost none :any 2
+type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] :nil]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,16 +1,16 @@
 == fn
 vs-pos 1 relative
-b0+11 2 2 24 2 41 vs.jit-wasm/w5-rung-op
-b0+171 2 2 7 2 42
-b0+175 2 2 3 3 58 or
-b0+264 2 2 43 2 71
-b0+270 2 2 3 3 58 or
-b0+359 2 2 72 2 94 vs.jit-wasm/w5-sc-lit-call?
-b0+727 2 2 3 3 58 or
-b0+816 2 2 95 2 123
-b0+822 2 2 3 3 58 or
-b0+911 2 3 7 3 34 vs.jit-wasm/w5-sc-dbl-edge-call?
-b0+1185 2 2 3 3 58 or
-b0+1274 2 3 35 3 57 vs.jit-wasm/w5-sc-div-call?
-b0+1806 2 2 3 3 58 or
-b0+1811 0 0 0 0 0
+b0+27 2 2 24 2 41 vs.jit-wasm/w5-rung-op
+b0+187 2 2 7 2 42
+b0+191 2 2 3 3 58 or
+b0+280 2 2 43 2 71
+b0+286 2 2 3 3 58 or
+b0+375 2 2 72 2 94 vs.jit-wasm/w5-sc-lit-call?
+b0+1259 2 2 3 3 58 or
+b0+1348 2 2 95 2 123
+b0+1354 2 2 3 3 58 or
+b0+1443 2 3 7 3 34 vs.jit-wasm/w5-sc-dbl-edge-call?
+b0+1717 2 2 3 3 58 or
+b0+1806 2 3 35 3 57 vs.jit-wasm/w5-sc-div-call?
+b0+2677 2 2 3 3 58 or
+b0+2682 0 0 0 0 0

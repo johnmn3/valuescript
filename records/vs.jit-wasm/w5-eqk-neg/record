@@ -2,19 +2,30 @@ vs-record 1
 name vs.jit-wasm/w5-eqk-neg
 source src/vs/jit_wasm.vs
 span sha256:e885923fc3c0b3046361987eebd732ba839a79b1e026f57d07f96406fab67d5f 300
-module fn fn.wasm sha256:c862a8abaa5eca190dff2892990a666ae94d384fa3c2fbe09e164457b59cdff6 903 kind=1
+module fn fn.wasm sha256:21887021c9ee33643a0f5a1522a564ecdb5c54266c601c7a6e40d6cae0e30143 915 kind=1
+module meta meta.wasm sha256:ad07514bc3ce3fbd51f494b76f96539ba051628eda9c1d6539c71b4c515e2618 661 kind=0
 leaf fn 0 "vs.jit-wasm/-u5-core-name"
 leaf fn 1 "vs.jit-wasm/uni-callee-name"
 leaf fn 2 "="
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.core/num-equals"
-leaf fn 5 "not="
-leaf fn 6 "vs.core/num-not-equals"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "not="
+leaf fn 5 "vs.core/num-not-equals"
+leaf meta 0 "vs.jit-wasm/w5-eqk-neg"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-eqk-neg"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01test"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-core-name
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :long]]]
 typed 0 any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-eqk-neg" ["test"] [1 :let "cn" [2 :call "vs.jit-wasm/call-core-name" [3 :var "test"]] [4 :let "fnm" [5 :call "vs.jit-wasm/uni-callee-name" [6 :var "test"]] [7 :if [8 :let "or__0" [9 :any "no-axiom ="] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :any "no-axiom ="]]] [14 :const 0] [15 :if [16 :let "or__0'1" [17 :any "no-axiom ="] [18 :if [19 :var "or__0'1"] [20 :var "or__0'1"] [21 :any "no-axiom ="]]] [22 :const 1] [23 :const -1]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

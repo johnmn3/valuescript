@@ -1,11 +1,12 @@
 vs-record 1
 name vs.analyzer/host-new
 source src/vs/analyzer.vs
-span sha256:b785070b142574d7c17cbdf3401d6306813eaef1b4c503cfdb18fed1a3ae0888 1333
-module fn fn.wasm sha256:bb9c2294e5c747ea10837fcb6101390d387ea42915d4211d984e36072232c113 2090 kind=1
+span sha256:d9ddfc75ba6934136c8a7811e3207fba9e98c9e49506f5184eb733d1c4ff84d8 1357
+module fn fn.wasm sha256:a94855696d32963c67b47b53b24ea9ee1b4ccb658be38e845aca8e9e45ae37b3 2350 kind=1
+module meta meta.wasm sha256:7575d11da9c91861e50b916ef5718a9046a227f716fcca5405868d13cf080655 701 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "js"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.analyzer/java-lowering?"
 leaf fn 4 "Unable to resolve symbol: js/"
 leaf fn 5 ". in this context"
@@ -15,12 +16,28 @@ leaf fn 8 "/"
 leaf fn 9 "vs.analyzer/to-string"
 leaf fn 10 "form-count"
 leaf fn 11 "vs.analyzer/reader-accum-new"
-leaf fn 12 "vs.analyzer/vs-analyze"
-leaf fn 13 "vs.analyzer/reader-accum-push"
-leaf fn 14 "vs.analyzer/form-vec"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil :string] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-new-node"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/host-new" ["form" "scope" "ns" "opts"] [1 :let "_" [2 :if [3 :let "and__0" [4 :any "no-axiom reader-symbol?"] [5 :if [6 :var "and__0"] [7 :let "and__1" [8 :any "no-axiom ="] [9 :if [10 :var "and__1"] [11 :call "vs.analyzer/java-lowering?" [12 :var "ns"]] [13 :var "and__1"]]] [14 :var "and__0"]]] [15 :call "vs.analyzer/vs-compile-error!" [16 :any "no-axiom str"]] [17 :const nil]] [18 :let "classSym" [19 :any "no-axiom form-nth"] [20 :let "className" [21 :if [22 :any "no-axiom reader-symbol?"] [23 :if [24 :any "no-axiom reader-symbol-ns"] [25 :any "no-axiom str"] [26 :any "no-axiom reader-symbol-name"]] [27 :call "vs.analyzer/to-string" [28 :var "classSym"]]] [29 :let "n" [30 :any "no-axiom form-count"] [31 :let "args" [32 :call "vs.analyzer/reader-accum-new"] [33 :loop [["i" [34 :const 2]]] [35 :if [36 :any "no-axiom <"] [37 :let "_'1" [38 :call "vs.analyzer/reader-accum-push" [39 :var "args"] [40 :call "vs.analyzer/vs-analyze" [41 :any "no-axiom form-nth"] [42 :var "scope"] [43 :var "ns"] [44 :var "opts"]]] [45 :recur [46 :any "no-axiom +"]]] [47 :call "vs.analyzer/make-new-node" [48 :var "className"] [49 :call "vs.analyzer/form-vec" [50 :var "args"]]]]]]]]]]]
-cost none :any 4
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/num-lt"
+leaf fn 14 "vs.analyzer/vs-analyze"
+leaf fn 15 "vs.analyzer/reader-accum-push"
+leaf fn 16 "vs.analyzer/form-vec"
+leaf meta 0 "vs.analyzer/host-new"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01host-new"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01opts"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-new-node"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

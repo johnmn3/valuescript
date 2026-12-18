@@ -2,19 +2,36 @@ vs-record 1
 name vs.jit.runtime-abi/wuni-type-section-t
 source src/vs/jit/runtime_abi.vs
 span sha256:cb7a4551b8f121a352799497fb2aa412b2977964236855a71bc050ad3b526e25 1203
-module fn fn.wasm sha256:9a301444447c36fbc790325d7106612fbeb41a3a7c1c562dd0317b4740348556 1883 kind=1
+module fn fn.wasm sha256:1d5d37b0173d7a596e5363dd2016cfd3241bc2428e58eb25c417a3a6419d853a 2298 kind=1
+module meta meta.wasm sha256:b7c9fd7edf18f0cd27fa640458d1c732cbe5febb1b27e85635531f1e0f33f6ff 733 kind=0
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 1 "count"
-leaf fn 2 "nth"
-leaf fn 3 "vs.jit.runtime-abi/typed-ft!"
-leaf fn 4 "vs.jit.runtime-abi/typed-call-ft!"
-leaf fn 5 "\x02:ok"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "nth"
+leaf fn 5 "vs.jit.runtime-abi/typed-ft!"
+leaf fn 6 "vs.jit.runtime-abi/typed-call-ft!"
+leaf fn 7 "\x02:ok"
+leaf meta 0 "vs.jit.runtime-abi/wuni-type-section-t"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.runtime-abi"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wuni-type-section-t"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01wide?"
+leaf meta 11 "\x01ts"
+leaf meta 12 "\x01cs"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.jit.runtime-abi/-wuni-ft-i32n
 inline vs.jit.runtime-abi/typed-call-ft-size
 inline vs.jit.runtime-abi/typed-ft-size
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Counted t2] [:Counted t3] [:Counted t4] [:Counted t5] [:Seqable t2 t6] [:Seqable t3 t7] [:Seqable t4 t8] [:Seqable t5 t9] [:Seqable t6 t4] [:Seqable t7 t5]] [:fn [[t0 [:or :nil t1] t2 t3] :keyword]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.runtime-abi/wuni-type-section-t" ["mb" "wide?" "ts" "cs"] [1 :let "_" [2 :call "vs.jit.wasm-builder/wasm-buffer-byte" [3 :var "mb"] [4 :const 1]] [5 :let "_'1" [6 :call "vs.jit.wasm-builder/wasm-buffer-byte" [7 :var "mb"] [8 :any "no-axiom +"]] [9 :let "_'2" [10 :call "vs.jit.wasm-builder/wasm-buffer-byte" [11 :var "mb"] [12 :any "no-axiom +"]] [13 :let "_'3" [14 :call "vs.jit.runtime-abi/-wuni-ft-i32n" [15 :var "mb"] [16 :const 0]] [17 :let "_'4" [18 :call "vs.jit.runtime-abi/-wuni-ft-i32n" [19 :var "mb"] [20 :const 1]] [21 :let "_'5" [22 :call "vs.jit.wasm-builder/wasm-buffer-byte" [23 :var "mb"] [24 :const 96]] [25 :let "_'6" [26 :call "vs.jit.wasm-builder/wasm-buffer-byte" [27 :var "mb"] [28 :const 1]] [29 :let "_'7" [30 :call "vs.jit.wasm-builder/wasm-buffer-byte" [31 :var "mb"] [32 :const 124]] [33 :let "_'8" [34 :call "vs.jit.wasm-builder/wasm-buffer-byte" [35 :var "mb"] [36 :const 1]] [37 :let "_'9" [38 :call "vs.jit.wasm-builder/wasm-buffer-byte" [39 :var "mb"] [40 :const 127]] [41 :let "_'10" [42 :loop [["k" [43 :const 2]]] [44 :if [45 :any "no-axiom <="] [46 :let "_'11" [47 :call "vs.jit.runtime-abi/-wuni-ft-i32n" [48 :var "mb"] [49 :var "k"]] [50 :recur [51 :any "no-axiom inc"]]] [52 :const nil]]] [53 :let "_'12" [54 :call "vs.jit.runtime-abi/typed-ft!" [55 :var "mb"] [56 :var "ts"]] [57 :let "_'13" [58 :call "vs.jit.runtime-abi/typed-call-ft!" [59 :var "mb"] [60 :var "cs"]] [61 :const :kw]]]]]]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

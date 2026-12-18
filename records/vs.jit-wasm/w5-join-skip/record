@@ -2,14 +2,28 @@ vs-record 1
 name vs.jit-wasm/w5-join-skip
 source src/vs/jit_wasm.vs
 span sha256:1ced36e421ade0be2bf04f53bb7962bac54415a4dd497550f83cbd5d3820b0ae 1306
-module fn fn.wasm sha256:129138ce9af67850d73cc0a7d879b6e1dba83175aa767857a093ccf19d569812 1707 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit-wasm/w5-rung-type?"
-leaf fn 2 "vs.jit-wasm/w6-mt-host"
-leaf fn 3 "vs.jit-wasm/w6-mt-host-f64"
+module fn fn.wasm sha256:6ffd7c3931d2ff135fb527fe464575cf214df19586260e4d11e0a7dee39f6b63 5451 kind=1
+module meta meta.wasm sha256:8a17f758b9d97e8589ffcb7d0ec6253af0276a995a6519f120068a73db2013b5 674 kind=0
+leaf fn 0 "vs.jit-wasm/w5-rung-type?"
+leaf fn 1 "vs.jit-wasm/w6-mt-host"
+leaf fn 2 "vs.jit-wasm/w6-mt-host-f64"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf meta 0 "vs.jit-wasm/w5-join-skip"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-join-skip"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Join t0 :long t3] [:Join t0 t3 t4] [:Join t1 t4 t2]] [:fn [[t0 t1] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-join-skip" ["a" "b"] [1 :if [2 :any "no-axiom ="] [3 :var "b"] [4 :if [5 :any "no-axiom ="] [6 :var "a"] [7 :if [8 :any "no-axiom ="] [9 :var "a"] [10 :if [11 :let "or__0" [12 :call "vs.jit-wasm/w5-rung-type?" [13 :var "a"]] [14 :if [15 :var "or__0"] [16 :var "or__0"] [17 :call "vs.jit-wasm/w5-rung-type?" [18 :var "b"]]]] [19 :call "vs.jit-wasm/w6-mt-host"] [20 :if [21 :let "or__0'1" [22 :any "no-axiom ="] [23 :if [24 :var "or__0'1"] [25 :var "or__0'1"] [26 :any "no-axiom ="]]] [27 :call "vs.jit-wasm/w6-mt-host-f64"] [28 :if [29 :let "and__0" [30 :any "no-axiom ="] [31 :if [32 :var "and__0"] [33 :any "no-axiom ="] [34 :var "and__0"]]] [35 :call "vs.jit-wasm/w6-mt-host-f64"] [36 :if [37 :let "and__0'1" [38 :any "no-axiom ="] [39 :if [40 :var "and__0'1"] [41 :any "no-axiom ="] [42 :var "and__0'1"]]] [43 :call "vs.jit-wasm/w6-mt-host-f64"] [44 :if [45 :let "or__0'2" [46 :any "no-axiom ="] [47 :if [48 :var "or__0'2"] [49 :var "or__0'2"] [50 :any "no-axiom ="]]] [51 :call "vs.jit-wasm/w6-mt-host"] [52 :const 124]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

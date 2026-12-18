@@ -1,9 +1,10 @@
 vs-record 1
 name vs.core/prog-h-pp-formatter
 source src/vs/core.vs
-span sha256:0263fc4b7c335d7419a1799ec66c5e33c0f5853f42f39de8f89f8928ca83556f 177
+span sha256:887cfe8335554739910c9ee7cb8cf598ca919511d15b2f621fd4e49444d97fa2 193
 module fn fn.wasm sha256:f1d9adccba786ef68fad3a056af8484d342caea734caafba04b6d13f80a87119 414 kind=1
-module clo-2f2004e4a5ed75b8 clo-2f2004e4a5ed75b8.wasm sha256:4d942100077d201f5c2c83aee761c595737f0be9e0f81ff361a918e70ee93fd5 947 kind=1 cid=clo-2f2004e4a5ed75b8 capc=1 argc=1
+module clo-2f2004e4a5ed75b8 clo-2f2004e4a5ed75b8.wasm sha256:a66065a0b62df4ea1af7f0bc128ec2bd7a9899e2b81ab7f326c2978a5f232ca7 969 kind=1 cid=clo-2f2004e4a5ed75b8 capc=1 argc=1
+module meta meta.wasm sha256:7eb647f056b716a4c5fb1c7bc07f912d031ddb9e77ae7f7f6ab8b559515e4c60 670 kind=0
 leaf fn 0 "clo-2f2004e4a5ed75b8"
 leaf fn 1 "vs.core/rt-vfn"
 leaf clo-2f2004e4a5ed75b8 0 "vs.core/rt-seqat"
@@ -16,13 +17,24 @@ leaf clo-2f2004e4a5ed75b8 6 "vs.core/rt-strlen"
 leaf clo-2f2004e4a5ed75b8 7 ""
 leaf clo-2f2004e4a5ed75b8 8 "vs.core/prog-h-clf-run"
 leaf clo-2f2004e4a5ed75b8 9 "vs.core/rt-nil?"
-leaf clo-2f2004e4a5ed75b8 10 "values-equal"
+leaf clo-2f2004e4a5ed75b8 10 "vs.core/num-equals"
 leaf clo-2f2004e4a5ed75b8 11 "vs.core/rt-nil"
 leaf clo-2f2004e4a5ed75b8 12 "vs.core/prog-h-pp-to"
+leaf meta 0 "vs.core/prog-h-pp-formatter"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-pp-formatter"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01fmt"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--clojure-pprint--cl-format--&
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]]] [:any [:no-summary "vs.core/rt-vfn"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-pp-formatter" ["fmt"] [1 :any "no-axiom vs.core/rt-vfn"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,27 +1,41 @@
 vs-record 1
 name vs.analyzer/zh-push-var!
 source src/vs/analyzer.vs
-span sha256:552fe118db639ba5131a1915f06dd8133fb770f0d64e766def67d26aa502f58d 425
-module fn fn.wasm sha256:16d6bb42e97dc2503379307e110042df922ce7ba00926bf3aa9806b7845bf0a1 2049 kind=1
+span sha256:5c29f0d0e371bcf8f8033836138ff90695bbc6dab0cbedbbeea9405b9f0f45a0 461
+module fn fn.wasm sha256:51d95a2ec47d2e7b393148066b84d01c51dd16020e35cc92d01d2ef2147e2183 2502 kind=1
+module meta meta.wasm sha256:60332593f0232b45bcec883cce7c633d6c8ce647be3cab2d7100ac067bfb9257 662 kind=0
 leaf fn 0 "__zhcap"
 leaf fn 1 "str"
 leaf fn 2 "zhcap_c_"
 leaf fn 3 "vs.analyzer/zh-site-vars"
 leaf fn 4 "lookup-value"
 leaf fn 5 "deref"
-leaf fn 6 "form-count"
-leaf fn 7 "js-nth"
-leaf fn 8 "values-equal"
-leaf fn 9 "identity"
-leaf fn 10 "vs.analyzer/reader-accum-new"
-leaf fn 11 "vs.analyzer/reader-accum-push"
-leaf fn 12 "vs.analyzer/make-vector"
-leaf fn 13 "reset!"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "form-count"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "js-nth"
+leaf fn 10 "vs.core/num-equals"
+leaf fn 11 "identity"
+leaf fn 12 "vs.analyzer/reader-accum-new"
+leaf fn 13 "vs.analyzer/reader-accum-push"
+leaf fn 14 "vs.analyzer/make-vector"
+leaf fn 15 "reset!"
+leaf meta 0 "vs.analyzer/zh-push-var!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01zh-push-var!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-acc-from
 inline vs.analyzer/zh-cap-sym-name
 type 1 [:all [t0] [] [:fn [[t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/zh-push-var!" ["s"] [1 :let "cn" [2 :call "vs.analyzer/zh-cap-sym-name" [3 :var "s"]] [4 :let "cur" [5 :any "dom deref"] [6 :let "has" [7 :if [8 :any "no-axiom nil?"] [9 :const :false] [10 :loop [["i" [11 :const 0]]] [12 :if [13 :any "no-axiom <"] [14 :if [15 :any "no-axiom ="] [16 :const :true] [17 :recur [18 :any "no-axiom +"]]] [19 :const :false]]]] [20 :if [21 :var "has"] [22 :const nil] [23 :any "dom reset!"]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

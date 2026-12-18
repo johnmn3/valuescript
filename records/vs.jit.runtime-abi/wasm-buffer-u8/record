@@ -3,10 +3,22 @@ name vs.jit.runtime-abi/wasm-buffer-u8
 source src/vs/jit/runtime_abi.vs
 span sha256:e1dd771f25ff963bef5c91d261017595667103386a26afa70527410e35315fbc 73
 module fn fn.wasm sha256:6500d8d5504481fd19c2bd7bb7cc6f9c5c75b7bf80cca965d31f568c4fb6db53 365 kind=1
+module meta meta.wasm sha256:58b143140da242586b7076cd9996b78d43c103a20bbc3987943e91aae28ab2c3 681 kind=0
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-u8"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-u8"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.runtime-abi/wasm-buffer-u8" ["mb"] [1 :call "vs.jit.wasm-builder/wasm-buffer-u8" [2 :var "mb"]]]
-cost none :callee 1
+leaf meta 0 "vs.jit.runtime-abi/wasm-buffer-u8"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.runtime-abi"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wasm-buffer-u8"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit.wasm-builder/frame-create"]]]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

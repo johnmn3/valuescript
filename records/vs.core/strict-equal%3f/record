@@ -1,12 +1,28 @@
 vs-record 1
 name vs.core/strict-equal?
 source src/vs/core.vs
-span sha256:3896afd6aea54ae3af9f545f8a78db841bcd642fe10a14cc9417ab26ea95aa44 827
+span sha256:151f34f4bf6167a3a9df36b357d665352e2ff06f366620d90d88fcfef60a5538 843
 module fn fn.wasm sha256:5e4e66e11076542b710a967d5a0d4263d24f4b7c3bf9c661e5cab8f47d14a99f 1378 kind=1
+module meta meta.wasm sha256:40052190698e638f0f2a321320759c97533b66aa127e034b01949054cc73014b 1282 kind=0
 leaf fn 0 "vs.core/rt-ident?"
+leaf meta 0 "vs.core/strict-equal?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01strict-equal?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "JS `===` over the slab, bounded to the operand classes the core.vs sites use:\x0a   both nil \xe2\x86\x92 true; two blocks \xe2\x86\x92 the same offset; otherwise rt-ident?'s scalar\x0a   domain (numbers by value across INT32/FLOAT64, NaN never; strings by content;\x0a   booleans and nil by word); a block against a scalar, or nil against a value,\x0a   \xe2\x86\x92 false. An exact-number pair (BIGINT / RATIO / BIGDEC on either side) is\x0a   answered by program-runtime's $xnum_eq (1N vs 1 \xe2\x86\x92 true), outside JS ===; no\x0a   core.vs site reaches it except js-falsy? of 0N, where the answer equals JS !0n."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01b"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.core/rt-ident?"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/strict-equal?" ["a" "b"] [1 :if [2 :any "no-axiom nil?"] [3 :if [4 :any "no-axiom nil?"] [5 :const :true] [6 :const :false]] [7 :if [8 :any "no-axiom nil?"] [9 :const :false] [10 :if [11 :any "no-axiom ref-instance?"] [12 :if [13 :any "no-axiom ref-instance?"] [14 :any "no-axiom vs.core/rt-ident?"] [15 :const :false]] [16 :if [17 :any "no-axiom ref-instance?"] [18 :const :false] [19 :any "no-axiom vs.core/rt-ident?"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

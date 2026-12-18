@@ -2,11 +2,25 @@ vs-record 1
 name vs.core/prog-h-i32?
 source src/vs/core.vs
 span sha256:c0d411e7d8468e9083559fff792318b1904c36b9a005eaa628f0668e8f4bfa6c 69
-module fn fn.wasm sha256:bf6fdcc3d04a035f1429f8bf016b6a858cf61351b6a7f6c05ef2b8f081eed521 417 kind=1
-leaf fn 0 "greater-or-equal"
+module fn fn.wasm sha256:710df9fac779791b706eb6997ec5642265d26047c95bc26603d1529660bf3e3d 662 kind=1
+module meta meta.wasm sha256:2f05fb74ca8094b69ed2cdab2ba35f9e16098f5bf454127637cce730ae38cdce 652 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/num-ge"
+leaf meta 0 "vs.core/prog-h-i32?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-i32?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-i32?" ["x"] [1 :if [2 :any "no-axiom <"] [3 :any "no-axiom >="] [4 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

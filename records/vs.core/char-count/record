@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/char-count
 source src/vs/core.vs
-span sha256:3e8917fd0cf92dac9aea7be79c329dec5f0d12859b7e89306c93ef089768b0a5 317
-module fn fn.wasm sha256:c15a87c48065ccc1910bf78ab1fbc7e13e6edfc92eef04f4c04eab50f12c3602 956 kind=1
+span sha256:435ecce26a1a1b5c7f27d0420f991865c711fa0251e655be6381ce9dc2356bfc 360
+module fn fn.wasm sha256:32cc51fdc51928c8075c2a974e80f0acb5cbe9a80078aa4624abb18fa359f9fb 967 kind=1
+module meta meta.wasm sha256:f4e7ef42ac88b25392e7656ec8e64a60d9ebcaa05bf378229c0342d89edb6b85 650 kind=0
 leaf fn 0 "vs.core/rt-text?"
 leaf fn 1 "vs.core/rt-text-count"
 leaf fn 2 "vs.core/rt-bin?"
@@ -12,10 +13,21 @@ leaf fn 5 "vs.core/prog-h-ea-alength"
 leaf fn 6 "vs.core/line-range?"
 leaf fn 7 " vs-line-range-count"
 leaf fn 8 "vs.core/prog-h-struct-call"
-leaf fn 9 "count"
-type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/rt-text-count"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/char-count" ["x"] [1 :if [2 :any "no-axiom vs.core/rt-text?"] [3 :any "no-axiom vs.core/rt-text-count"] [4 :if [5 :any "no-axiom vs.core/rt-bin?"] [6 :any "no-axiom vs.core/rt-bin-len"] [7 :if [8 :any "no-axiom vs.core/prog-h-ea?"] [9 :any "no-axiom vs.core/prog-h-ea-alength"] [10 :if [11 :any "no-axiom vs.core/line-range?"] [12 :any "no-axiom vs.core/prog-h-struct-call"] [13 :any "no-axiom count"]]]]]]
-cost none :any 2
+leaf fn 9 "vs.core/rt-count"
+leaf meta 0 "vs.core/char-count"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01char-count"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-text-count"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

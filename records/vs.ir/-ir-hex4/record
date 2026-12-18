@@ -2,16 +2,32 @@ vs-record 1
 name vs.ir/-ir-hex4
 source src/vs/ir.vs
 span sha256:0bd485aae358e30855ca3444d995f38959b97201d4eb5c0f074aaa01983cb7cd 101
-module fn fn.wasm sha256:90540b55652cfc15fbcc7fee6b4595edef1b79b7d38dc4e44bb3c6c5e8f79e1d 1364 kind=1
+module fn fn.wasm sha256:e4d89e6c22b56d3440309b997e5a66471e5f35d350587e7d569beb370f735df1 3553 kind=1
+module meta meta.wasm sha256:a1000e27099f05ae23905ede7786ec53abc60ae3eadb8597c81ae57e32270e56 678 kind=0
 leaf fn 0 ""
-leaf fn 1 "vs.ir/-ir-hex-digit"
-leaf fn 2 "str"
-leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.ir/-ir-hex-digit"
+leaf fn 3 "str"
+leaf fn 4 "vs.core/num-bnot"
+leaf meta 0 "vs.ir/-ir-hex4"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.ir"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-ir-hex4"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "\x01c"
+leaf meta 12 "\x01d"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.ir/-ir-hex32
 type 1 [:fn [[:long :long :long :long] :string]]
 typed 0 long,long,long,long>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.ir/-ir-hex4" ["a" "b" "c" "d"] [1 :any "str of other than a text and a raw number"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

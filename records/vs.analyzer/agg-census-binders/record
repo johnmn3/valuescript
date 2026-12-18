@@ -1,25 +1,43 @@
 vs-record 1
 name vs.analyzer/agg-census-binders
 source src/vs/analyzer.vs
-span sha256:667b3286dec453e3036c0164ed4b0ad7e6a7434bece43e9506d1e1d3b3ea470a 917
-module fn fn.wasm sha256:7ea19d3c8d33b8630cbc4fde1387dfc1c870ed02edbaf0a53f9f62cf858e14a8 4054 kind=1
+span sha256:e13d6b8bbd767f53f6d8a6a9a8a6c473fd727d6ff6a16fd4f779af2291c08700 941
+module fn fn.wasm sha256:b53529be1da57b08ed48b4048507602dc6b7ce1a886572d9b9618bcc797c089c 9966 kind=1
+module meta meta.wasm sha256:59468c024c07a57bc0aab2495843933cf80bc8e3eb60b169403b9f26bea9937e 732 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "vs.analyzer-scope/nsc-name"
-leaf fn 3 "/"
-leaf fn 4 "str"
-leaf fn 5 "\x02:binder"
-leaf fn 6 "vs.analyzer/accumulator-5"
-leaf fn 7 "vs.analyzer/make-vector"
-leaf fn 8 "vs.analyzer/reader-accum-new"
-leaf fn 9 "vs.analyzer/reader-accum-push"
-leaf fn 10 "values-equal"
-leaf fn 11 "var"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer-scope/nsc-name"
+leaf fn 5 "/"
+leaf fn 6 "str"
+leaf fn 7 "\x02:binder"
+leaf fn 8 "vs.analyzer/accumulator-5"
+leaf fn 9 "vs.analyzer/make-vector"
+leaf fn 10 "vs.analyzer/reader-accum-new"
+leaf fn 11 "vs.analyzer/reader-accum-push"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "var"
+leaf meta 0 "vs.analyzer/agg-census-binders"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01agg-census-binders"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01b"
+leaf meta 10 "\x01ns"
+leaf meta 11 "\x01ridx"
+leaf meta 12 "\x01depth"
+leaf meta 13 "\x01acc"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/agg-census-var-sym
 inline vs.analyzer/agg-vec-append
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 t4] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/agg-census-binders" ["b" "ns" "ridx" "depth" "acc"] [1 :if [2 :any "no-axiom form-vector?"] [3 :let "n" [4 :any "no-axiom form-count"] [5 :loop [["i" [6 :const 0]] ["a" [7 :var "acc"]]] [8 :if [9 :any "no-axiom <"] [10 :recur [11 :any "no-axiom +"] [12 :if [13 :any "no-axiom reader-symbol?"] [14 :call "vs.analyzer/agg-vec-append" [15 :var "a"] [16 :call "vs.analyzer/make-vector" [17 :call "vs.analyzer/accumulator-5" [18 :any "no-axiom str"] [19 :var "ridx"] [20 :var "depth"] [21 :const nil] [22 :const :kw]]]] [23 :var "a"]]] [24 :var "a"]]]] [25 :if [26 :let "or__0" [27 :any "no-axiom form-map?"] [28 :if [29 :var "or__0"] [30 :var "or__0"] [31 :any "no-axiom form-list?"]]] [32 :let "n'1" [33 :any "no-axiom form-count"] [34 :loop [["i'1" [35 :const 0]] ["a'1" [36 :var "acc"]]] [37 :if [38 :any "no-axiom <"] [39 :let "vn" [40 :call "vs.analyzer/agg-census-var-sym" [41 :any "no-axiom form-nth"]] [42 :recur [43 :any "no-axiom +"] [44 :if [45 :any "no-axiom nil?"] [46 :var "a'1"] [47 :call "vs.analyzer/agg-vec-append" [48 :var "a'1"] [49 :call "vs.analyzer/make-vector" [50 :call "vs.analyzer/accumulator-5" [51 :any "no-axiom str"] [52 :var "ridx"] [53 :var "depth"] [54 :const nil] [55 :const :kw]]]]]]] [56 :var "a'1"]]]] [57 :var "acc"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

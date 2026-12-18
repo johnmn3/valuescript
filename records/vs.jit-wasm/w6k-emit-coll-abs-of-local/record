@@ -2,15 +2,29 @@ vs-record 1
 name vs.jit-wasm/w6k-emit-coll-abs-of-local
 source src/vs/jit_wasm.vs
 span sha256:a2e7913e277a48d0164a4c8ded44e1e706062f363d55427ae34cf67d7fe5ad19 172
-module fn fn.wasm sha256:4f839a8d2011f8a8660aa2c5990b9c7dfe8eb6444862530fed95113a7a754b23 573 kind=1
+module fn fn.wasm sha256:70d06a291e2fad01c3ad8bd3fc600d2ff8a4f498654d20ad64ba8c84097ea498 660 kind=1
+module meta meta.wasm sha256:36a2037d5c2b61bd7d397deed076b27023211dcf496a1e24764c6f098bc244f1 706 kind=0
 leaf fn 0 "vs.jit.wasm-builder/local-get"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
-leaf fn 2 "vs.jit.wasm-builder/local-set"
-leaf fn 3 "vs.jit-wasm/w6k-emit-coll-abs-scratch"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "vs.jit.wasm-builder/local-set"
+leaf fn 4 "vs.jit-wasm/w6k-emit-coll-abs-scratch"
+leaf meta 0 "vs.jit-wasm/w6k-emit-coll-abs-of-local"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w6k-emit-coll-abs-of-local"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01slot"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w6k-scratch
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-end"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w6k-emit-coll-abs-of-local" ["mb" "slot"] [1 :let "_" [2 :call "vs.jit.wasm-builder/local-get" [3 :var "mb"] [4 :var "slot"]] [5 :let "_'1" [6 :call "vs.jit.wasm-builder/local-set" [7 :var "mb"] [8 :call "vs.jit-wasm/w6k-scratch" [9 :var "mb"]]] [10 :call "vs.jit-wasm/w6k-emit-coll-abs-scratch" [11 :var "mb"]]]]]
-cost none :callee 2
+type 1 [:all [t0] [] [:fn [[t0 :long] :keyword]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

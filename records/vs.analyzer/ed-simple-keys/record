@@ -1,30 +1,48 @@
 vs-record 1
 name vs.analyzer/ed-simple-keys
 source src/vs/analyzer.vs
-span sha256:56b35b8c837c0aab73665d6dc1e1d9cb9c228214d4b9ee94d08d8c67d431ae73 2039
-module fn fn.wasm sha256:72d176e050f33ad8614b43591e8f8e994f965da0008e304bbd5bb71ce0e4c862 2457 kind=1
+span sha256:8d439a844e4aba568e7b00a3a38c261884d9df659f8ddefab0cba6849446195b 2123
+module fn fn.wasm sha256:75e0de269b64ce87d14673f0384cfa985e3206eca961b9929f43d2bc6a5a9a95 5271 kind=1
+module meta meta.wasm sha256:0c0689c2b29cafa3a1c2661d294f1b25cc092edf638895849574745a253b4fd9 725 kind=0
 leaf fn 0 "js-length"
 leaf fn 1 "vs.core/rt-scope-open-mark"
-leaf fn 2 "js-nth"
-leaf fn 3 "name"
-leaf fn 4 "str"
-leaf fn 5 "vs.reader/keyword-ns"
-leaf fn 6 "keys"
-leaf fn 7 "values-equal"
-leaf fn 8 "get"
-leaf fn 9 "clojure.core"
-leaf fn 10 "vs.reader-host/sym"
-leaf fn 11 "vs.analyzer/accumulator-3"
-leaf fn 12 "vs.analyzer/make-list"
-leaf fn 13 "strs"
-leaf fn 14 "quote"
-leaf fn 15 "vs.analyzer/reader-symbol"
-leaf fn 16 "vs.analyzer/accumulator-2"
-leaf fn 17 "vs.analyzer/accumulator-1"
-leaf fn 18 "vs.analyzer/__vs-jsConcat"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "name"
+leaf fn 6 "str"
+leaf fn 7 "vs.reader/keyword-ns"
+leaf fn 8 "keys"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "get"
+leaf fn 11 "clojure.core"
+leaf fn 12 "vs.reader-host/sym"
+leaf fn 13 "vs.analyzer/accumulator-3"
+leaf fn 14 "vs.analyzer/make-list"
+leaf fn 15 "strs"
+leaf fn 16 "quote"
+leaf fn 17 "vs.analyzer/reader-symbol"
+leaf fn 18 "vs.analyzer/accumulator-2"
+leaf fn 19 "vs.analyzer/accumulator-1"
+leaf fn 20 "vs.analyzer/__vs-jsConcat"
+leaf meta 0 "vs.analyzer/ed-simple-keys"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ed-simple-keys"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01pairs"
+leaf meta 10 "\x01tmp"
+leaf meta 11 "\x01v"
+leaf meta 12 "\x01kind"
+leaf meta 13 "\x01kns"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ed-simple-keys" ["pairs" "tmp" "v" "kind" "kns"] [1 :if [2 :any "no-axiom form-vector?"] [3 :let "n" [4 :any "no-axiom polymorphic-count"] [5 :loop [["j" [6 :const 0]] ["out" [7 :var "pairs"]]] [8 :if [9 :any "no-axiom <"] [10 :let "s" [11 :any "no-axiom polymorphic-nth"] [12 :let "kw?" [13 :any "no-axiom reader-keyword?"] [14 :let "nm" [15 :if [16 :any "no-axiom reader-symbol?"] [17 :any "no-axiom reader-symbol-name"] [18 :if [19 :var "kw?"] [20 :any "op interop-prop"] [21 :any "no-axiom str"]]] [22 :let "key-ns" [23 :if [24 :any "no-axiom reader-symbol?"] [25 :any "no-axiom reader-symbol-ns"] [26 :if [27 :var "kw?"] [28 :call "vs.reader/keyword-ns" [29 :var "s"]] [30 :const nil]]] [31 :let "qns" [32 :if [33 :any "no-axiom nil?"] [34 :var "kns"] [35 :var "key-ns"]] [36 :let "getExpr" [37 :if [38 :any "no-axiom ="] [39 :call "vs.analyzer/make-list" [40 :call "vs.analyzer/accumulator-3" [41 :call "vs.reader-host/sym" [42 :const :other] [43 :const :other]] [44 :var "tmp"] [45 :if [46 :any "no-axiom nil?"] [47 :any "no-axiom reader-keyword"] [48 :any "no-axiom reader-keyword"]]]] [49 :if [50 :any "no-axiom ="] [51 :call "vs.analyzer/make-list" [52 :call "vs.analyzer/accumulator-3" [53 :call "vs.reader-host/sym" [54 :const :other] [55 :const :other]] [56 :var "tmp"] [57 :var "nm"]]] [58 :call "vs.analyzer/make-list" [59 :call "vs.analyzer/accumulator-3" [60 :call "vs.reader-host/sym" [61 :const :other] [62 :const :other]] [63 :var "tmp"] [64 :call "vs.analyzer/make-list" [65 :call "vs.analyzer/accumulator-2" [66 :call "vs.analyzer/reader-symbol" [67 :const :other]] [68 :if [69 :any "no-axiom nil?"] [70 :call "vs.analyzer/reader-symbol" [71 :var "nm"]] [72 :call "vs.reader-host/sym" [73 :var "nm"] [74 :var "qns"]]]]]]]]] [75 :recur [76 :any "no-axiom +"] [77 :call "vs.analyzer/__vs-jsConcat" [78 :var "out"] [79 :call "vs.analyzer/accumulator-1" [80 :call "vs.analyzer/accumulator-2" [81 :call "vs.analyzer/reader-symbol" [82 :var "nm"]] [83 :var "getExpr"]]]]]]]]]]] [84 :var "out"]]]] [85 :var "pairs"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

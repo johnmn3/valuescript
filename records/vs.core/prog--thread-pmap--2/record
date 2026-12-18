@@ -1,43 +1,65 @@
 vs-record 1
 name vs.core/prog--thread-pmap--2
 source src/vs/core.vs
-span sha256:6d85ec53691596ea5b7ebbbee274454bd29de17ff83fa69230d4c61d164ad6a2 1298
-module fn fn.wasm sha256:f7319761c944681511e90f5cb7ca6f1fb75445234e44b2a89a741e830d0de562 2590 kind=1
-module clo-b9b10f1d27e05901 clo-b9b10f1d27e05901.wasm sha256:259eb823ed64b8343888730f31db052cd54f5fdf45297ffb8c2e0f11c5972832 703 kind=1 cid=clo-b9b10f1d27e05901 capc=1 argc=1
+span sha256:f4d9ad8bd98d2a2c5fcfa8f5f3c8d1cbfdebf798d48890ce8da42714c8a36e86 1306
+module fn fn.wasm sha256:ebef4580c4c0261170603a0f434873b467fedc9b7192dc0fc5354fb4c059aa52 2750 kind=1
+module clo-b9b10f1d27e05901 clo-b9b10f1d27e05901.wasm sha256:557455660b195fb09e5033da98c96dd2ebe4660310604bab52e9f8c37080079c 1252 kind=1 cid=clo-b9b10f1d27e05901 capc=1 argc=1
+module meta meta.wasm sha256:3eef77cc065126212aa8394ddc068ef5dbeaaacfa9f92f713e432c3b3ba5ccf5 682 kind=0
 leaf fn 0 "vs.core/line-view?"
 leaf fn 1 "vs.core/line-view-count"
-leaf fn 2 "vs.core/rt-vec?"
-leaf fn 3 "vs.core/rt-vcount"
-leaf fn 4 "vs.core/prog--seq"
-leaf fn 5 "vs.core/rt-nil?"
-leaf fn 6 "vs.core/prog--next"
-leaf fn 7 "identity"
-leaf fn 8 "vs.core/prog--available-processors--0"
-leaf fn 9 "vs.core/rt-num"
-leaf fn 10 "vs.core/rt-nan?"
-leaf fn 11 "values-equal"
-leaf fn 12 "vs.core/prog-h-div0"
-leaf fn 13 "vs.core/rt-trunc-div"
-leaf fn 14 "vs.core/prog-h-quot-finite"
-leaf fn 15 "vs.core/prog-h-pmap-chunks"
-leaf fn 16 "vs.core/prog-h-worker?"
-leaf fn 17 "clo-b9b10f1d27e05901"
-leaf fn 18 "vs.core/prog--mapcat--2"
-leaf fn 19 "vs.core/rt-vec0"
-leaf fn 20 "vs.core/prog-h-lzpmap"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.core/rt-vec?"
+leaf fn 4 "vs.core/rt-vcount"
+leaf fn 5 "vs.core/prog--seq"
+leaf fn 6 "vs.core/rt-nil?"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/prog--next"
+leaf fn 9 "identity"
+leaf fn 10 "vs.core/prog--available-processors--0"
+leaf fn 11 "vs.core/rt-num"
+leaf fn 12 "vs.core/rt-nan?"
+leaf fn 13 "vs.core/num-ge"
+leaf fn 14 "vs.core/num-mul"
+leaf fn 15 "vs.core/num-gt"
+leaf fn 16 "vs.core/num-sub"
+leaf fn 17 "vs.core/num-add"
+leaf fn 18 "vs.core/num-zero?"
+leaf fn 19 "vs.core/prog-h-div0"
+leaf fn 20 "vs.core/rt-trunc-div"
+leaf fn 21 "vs.core/prog-h-quot-finite"
+leaf fn 22 "vs.core/prog-h-pmap-chunks"
+leaf fn 23 "vs.core/prog-h-worker?"
+leaf fn 24 "clo-b9b10f1d27e05901"
+leaf fn 25 "vs.core/prog--mapcat--2"
+leaf fn 26 "vs.core/rt-vec0"
+leaf fn 27 "vs.core/prog-h-lzpmap"
 leaf clo-b9b10f1d27e05901 0 "vs.core/prog-h-par-stat!"
 leaf clo-b9b10f1d27e05901 1 "vs.core/rt-vcount"
 leaf clo-b9b10f1d27e05901 2 "vs.core/rt-vec0"
-leaf clo-b9b10f1d27e05901 3 "vs.core/rt-seqat"
-leaf clo-b9b10f1d27e05901 4 "vs.core/rt-call1"
-leaf clo-b9b10f1d27e05901 5 "vs.core/rt-vconj-lin"
+leaf clo-b9b10f1d27e05901 3 "vs.core/rt-lng-bits"
+leaf clo-b9b10f1d27e05901 4 "vs.core/rt-seqat"
+leaf clo-b9b10f1d27e05901 5 "vs.core/rt-call1"
+leaf clo-b9b10f1d27e05901 6 "vs.core/rt-vconj-lin"
+leaf clo-b9b10f1d27e05901 7 "vs.core/num-lt"
+leaf meta 0 "vs.core/prog--thread-pmap--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--thread-pmap--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01c"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--max--2
 inline vs.core/prog--quot--2
 inline vs.core/prog-h-pmap-count
 inline vs.core/prog-h-pmap-run
 type 1 [:all [t0 t1] [[:Arith :add t0 [:any [:no-summary "vs.core/rt-trunc-div"]] t1]] [:fn [[[:fn [[t0] [:any :recursive-type]]] [:any :call-any]] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--thread-pmap--2" ["f" "c"] [1 :let "k" [2 :any "no-axiom vs.core/prog-h-pmap-count"] [3 :let "w" [4 :any "no-axiom *"] [5 :let "chunk" [6 :if [7 :any "no-axiom >"] [8 :const 1024] [9 :any "no-axiom vs.core/prog--max--2"]] [10 :let "chunks" [11 :any "no-axiom vs.core/prog-h-pmap-chunks"] [12 :if [13 :any "no-axiom vs.core/prog-h-worker?"] [14 :any "no-axiom vs.core/prog--mapcat--2"] [15 :any "no-axiom vs.core/prog-h-lzpmap"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

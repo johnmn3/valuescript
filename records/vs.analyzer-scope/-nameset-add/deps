@@ -1,9 +1,5 @@
-*
-+
--
-<=
-=
->
+clojure.core/merge
+list
 not
 vs.analyzer-scope/-nameset-new
 vs.analyzer-scope/-nameset-probe
@@ -14,5 +10,15 @@ vs.analyzer-scope/frame-set-slot-string
 vs.analyzer-scope/frame-slot-int
 vs.analyzer-scope/frame-slot-offset
 vs.analyzer-scope/frame-slot-string
+vs.core/num-add
+vs.core/num-equals
+vs.core/num-gt
+vs.core/num-le
+vs.core/num-mul
+vs.core/num-sub
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/when-core

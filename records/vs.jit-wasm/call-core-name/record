@@ -3,10 +3,22 @@ name vs.jit-wasm/call-core-name
 source src/vs/jit_wasm.vs
 span sha256:53f92421942ae3cc5e104b2064250a080c2b069c6f1a4c239aeb37abe23fc19b 49
 module fn fn.wasm sha256:30c51fe088fe5dfe2f614854b734939b0e2076546c9a53598f267a5c9cab7108 356 kind=1
+module meta meta.wasm sha256:14832988bc0fa530decde70234e945eb23ffb37a806b31887400349ba0125635 669 kind=0
 leaf fn 0 "vs.jit-wasm/-u5-core-name"
+leaf meta 0 "vs.jit-wasm/call-core-name"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01call-core-name"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/call-core-name" ["node"] [1 :call "vs.jit-wasm/-u5-core-name" [2 :var "node"]]]
-cost none :callee 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

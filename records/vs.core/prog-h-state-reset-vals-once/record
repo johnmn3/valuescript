@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-state-reset-vals-once
 source src/vs/core.vs
-span sha256:8a2a5712421c60505863fc2f28fe213ac8a23e60824589a01e36db91fe2f752a 369
-module fn fn.wasm sha256:8de41ed0861588ce0a9b612805ec18ba8094af6c495c0b38e612ccdccbebe934 1836 kind=1
+span sha256:dbfd2cbca5b801e274c7f7ce36f6e5b3ed1b136bbe1004a1a6e9f6f5b24a9733 393
+module fn fn.wasm sha256:b8339be1a0edab25b7877bee36ee3acb59880a1f69101d44ab3a45641e957d3b 2140 kind=1
+module meta meta.wasm sha256:1fb3382b910b3aa1fd2b092fd921498288d8883debf5166102c937da99855eda 698 kind=0
 leaf fn 0 "validator"
 leaf fn 1 "vs.core/rt-atom-meta-get"
 leaf fn 2 "vs.core/rt-nil?"
@@ -20,20 +21,33 @@ leaf fn 13 "vs.core/prog-h-throwable"
 leaf fn 14 "throw-error"
 leaf fn 15 "vs.core/prog-h-state-take"
 leaf fn 16 "vs.core/rt-atom-cas-id!"
-leaf fn 17 "values-equal"
-leaf fn 18 "vs.core/rt-atom-retire!"
-leaf fn 19 "watches"
-leaf fn 20 "vs.core/rt-map?"
-leaf fn 21 "watch-order"
-leaf fn 22 "vs.core/prog-h-state-notify-w"
-leaf fn 23 "vs.core/rt-vec-lit"
-leaf fn 24 "swap!: CAS retry cap (1000) exhausted"
+leaf fn 17 "vs.core/rt-lng-bits"
+leaf fn 18 "vs.core/num-equals"
+leaf fn 19 "vs.core/rt-atom-retire!"
+leaf fn 20 "watches"
+leaf fn 21 "vs.core/rt-map?"
+leaf fn 22 "watch-order"
+leaf fn 23 "vs.core/prog-h-state-notify-w"
+leaf fn 24 "vs.core/rt-vec-lit"
+leaf fn 25 "swap!: CAS retry cap (1000) exhausted"
+leaf meta 0 "vs.core/prog-h-state-reset-vals-once"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-state-reset-vals-once"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01v"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-state-cap-exhausted
 inline vs.core/prog-h-state-notify
 inline vs.core/prog-h-state-validate
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:tuple [:any :call-any] t1]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-state-reset-vals-once" ["a" "v"] [1 :let "_" [2 :any "no-axiom vs.core/prog-h-state-validate"] [3 :loop [["i" [4 :const 0]]] [5 :let "old" [6 :any "no-axiom vs.core/prog-h-state-take"] [7 :if [8 :any "no-axiom ="] [9 :let "_'1" [10 :any "no-axiom vs.core/rt-atom-mark!"] [11 :let "_'2" [12 :any "no-axiom vs.core/rt-atom-retire!"] [13 :let "_'3" [14 :any "no-axiom vs.core/prog-h-state-notify"] [15 :op "vector" ["any" "any"] [16 :var "old"] [17 :var "v"]]]]] [18 :if [19 :any "no-axiom <"] [20 :recur [21 :any "no-axiom +"]] [22 :any "no-axiom vs.core/prog-h-state-cap-exhausted"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

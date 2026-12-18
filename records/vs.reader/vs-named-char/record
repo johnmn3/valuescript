@@ -2,16 +2,31 @@ vs-record 1
 name vs.reader/vs-named-char
 source src/vs/reader.vs
 span sha256:eaf156a65dbefa303036457b46495549c0c3134741eefd99a6643b07293ccb7b 138
-module fn fn.wasm sha256:3b019509d7ec844714d11a9147e1a92b65ddcb69c94076dacd08dd8acd747535 772 kind=1
+module fn fn.wasm sha256:11e3ebde860ccef6d4fef3389416fd52ac8496d7758b2cd0885bb68878061652 1320 kind=1
+module meta meta.wasm sha256:ee45197d2be13e4f29a950bdbe5e1c748a41211df38b37493a01476f4ee3eb4c 680 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.reader/vs-named-char-match?"
 leaf fn 2 "length"
 leaf fn 3 "vs.reader/cursor-advance-byte"
-leaf fn 4 "vs.core/rt-drop-own"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/rt-drop-own"
+leaf meta 0 "vs.reader/vs-named-char"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-named-char"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01reader"
+leaf meta 10 "\x01name"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.reader/vs-advance-n
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/vs-named-char" ["reader" "name"] [1 :if [2 :call "vs.reader/vs-named-char-match?" [3 :var "reader"] [4 :var "name"]] [5 :let "_" [6 :any "no-axiom vs.core/rt-drop-own"] [7 :const :true]] [8 :const :false]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

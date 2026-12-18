@@ -1,18 +1,32 @@
 vs-record 1
 name vs.reader/vs-read-char-uhex
 source src/vs/reader.vs
-span sha256:912b5f89371908881ca272a26923499899383f96a616594f2fdb856b8d5ac529 348
-module fn fn.wasm sha256:dc2039150e833f62c1afc246881abd23e35f3d3acdc85aa9e0ec1e47839bfd18 970 kind=1
+span sha256:2e279ef15827323e2f09c6392a3c11dfc1cc6c05c883693c7ae727556dbb2f6a 355
+module fn fn.wasm sha256:5485f6729c0fe96caa55b178ec1397df4e6c5dec19f3d1f2a50ccc026d925e09 1064 kind=1
+module meta meta.wasm sha256:cc5207a2bba9073519d14015f0a9fbe11a16dfbcfc21b2367b8089d8dcd671ac 673 kind=0
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 "vs.reader/cursor-pos"
 leaf fn 2 "vs.core/rt-drop-own"
 leaf fn 3 "vs.reader/cursor-slice"
-leaf fn 4 "vs.reader/vs-parse-radix"
-leaf fn 5 "vs.core/rt-char-of-code"
+leaf fn 4 "lookup-value"
+leaf fn 5 "vs.reader/vs-parse-radix"
+leaf fn 6 "vs.core/num-long"
+leaf fn 7 "vs.core/rt-char-of-code"
+leaf meta 0 "vs.reader/vs-read-char-uhex"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-read-char-uhex"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01reader"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.reader/vs-advance-n
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-char-of-code"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/vs-read-char-uhex" ["reader"] [1 :let "_" [2 :call "vs.reader/cursor-advance-byte" [3 :var "reader"]] [4 :let "start" [5 :call "vs.reader/cursor-pos" [6 :var "reader"]] [7 :let "_'1" [8 :any "no-axiom vs.core/rt-drop-own"] [9 :any "no-axiom vs.core/rt-char-of-code"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

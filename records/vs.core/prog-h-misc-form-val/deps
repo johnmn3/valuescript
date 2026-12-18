@@ -1,7 +1,13 @@
+clojure.core/merge
+list
 vs.core/prog--with-meta--2
+vs.core/prog-h-def-meta!
 vs.core/prog-h-misc-form-val0
+vs.core/rt-kvmap-own
 vs.core/rt-nil
 vs.core/rt-nil?
+vs.core/rt-ns-of
 vs.core/rt-raw?
 vs.core/rt-reader-meta-form
+vs.core/rt-var-of-fn
 vs.macros/defn-core

@@ -1,9 +1,8 @@
-+
-<
-=
+clojure.core/merge
 deref
 form-count
 form-nth
+list
 nil?
 reset!
 vs.analyzer/f1-acc-from
@@ -12,4 +11,11 @@ vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push
 vs.analyzer/zh-cap-sym-name
 vs.analyzer/zh-site-vars
+vs.core/num-add
+vs.core/num-equals
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

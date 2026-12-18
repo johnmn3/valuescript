@@ -1,6 +1,12 @@
+clojure.core/merge
+list
 nil?
 not
 vs.analyzer/f1-any-thread-form?
 vs.analyzer/f1-step-kind-x
 vs.analyzer/f1-thread-last-expand
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

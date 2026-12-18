@@ -3,6 +3,7 @@ name vs.analyzer/vs-synth-result-string-fn
 source src/vs/analyzer.vs
 span sha256:a27c6c3c2a71ecb8376dcb4b46d3ba56bdd9c777da93bbfec2b127e365de2802 1656
 module fn fn.wasm sha256:25ed72f9a96c305bf549593cd38784b9e03821b8f0d0660b660d87c5e0b52073 1669 kind=1
+module meta meta.wasm sha256:c40df4b44be0636ee66845b78e919d63239c0373321f9c7faa49eadb7a25b7f5 775 kind=0
 leaf fn 0 "a0"
 leaf fn 1 "_inst"
 leaf fn 2 "_mem"
@@ -39,10 +40,26 @@ leaf fn 32 "="
 leaf fn 33 "let"
 leaf fn 34 "defn"
 leaf fn 35 "vs.analyzer/accumulator-1"
+leaf meta 0 "vs.analyzer/vs-synth-result-string-fn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-synth-result-string-fn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mk-list"
+leaf meta 10 "\x01mk-vec"
+leaf meta 11 "\x01sym-fn"
+leaf meta 12 "\x01f"
+leaf meta 13 "\x01inst-getter"
+leaf meta 14 "\x01wm"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-kw
 type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[[:fn [[[:any [:no-summary "vs.analyzer/reader-accum-push"]]] t0]] [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-push"]]] t1]] [:fn [[:string] t2]] t3 t4 t5] t0]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-synth-result-string-fn" ["mk-list" "mk-vec" "sym-fn" "f" "inst-getter" "wm"] [1 :let "a0" [2 :any "lcall"] [3 :let "inst" [4 :any "lcall"] [5 :let "mem" [6 :any "lcall"] [7 :let "in-ptr" [8 :any "lcall"] [9 :let "in-len" [10 :any "lcall"] [11 :let "out-ptr" [12 :any "lcall"] [13 :let "u" [14 :any "lcall"] [15 :let "disc" [16 :any "lcall"] [17 :let "str-len" [18 :any "lcall"] [19 :let "payload" [20 :any "lcall"] [21 :let "binds" [22 :any "lcall"] [23 :let "err-map" [24 :call "vs.analyzer/vs-kw-map" [25 :var "mk-list"] [26 :var "mk-vec"] [27 :call "vs.analyzer/accumulator-2" [28 :call "vs.analyzer/accumulator-2" [29 :const :other] [30 :call "vs.analyzer/vs-kw" [31 :const :other]]] [32 :call "vs.analyzer/accumulator-2" [33 :const :other] [34 :var "payload"]]]] [35 :let "err-branch" [36 :any "lcall"] [37 :let "if-form" [38 :any "lcall"] [39 :let "body" [40 :any "lcall"] [41 :any "lcall"]]]]]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

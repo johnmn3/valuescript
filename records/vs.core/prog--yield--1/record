@@ -1,25 +1,38 @@
 vs-record 1
 name vs.core/prog--yield--1
 source src/vs/core.vs
-span sha256:2f8c2d2e5a3911815e8abf496e6777d09d55500ca58bc7de2126809f7a24ff8c 794
-module fn fn.wasm sha256:9ff1e4f599eb4eb8578e9519dd6e01594f981910a80d82aa745906c9fbdf3863 952 kind=1
+span sha256:427fb43a278f91086ff1cb3dbea7ce4d16265222fdcb21c7ef2920c5d3ec6361 802
+module fn fn.wasm sha256:5dc326840451f7a7acd39b1d806fc443bf714b24173544acb60f6065281bea57 1256 kind=1
+module meta meta.wasm sha256:3f12c2bf22a5e65a7939163cbc04f143a69491458dfb7235fa6e60e1a1c61a83 658 kind=0
 leaf fn 0 "vs.core/prog-h-mesh-active?"
 leaf fn 1 "vs.core/prog-h-mesh-yield"
 leaf fn 2 " vs-yield-scope"
 leaf fn 3 "vs.core/rt-var-find"
 leaf fn 4 "vs.core/rt-nil?"
 leaf fn 5 "vs.core/prog-h-vfuture-status"
-leaf fn 6 "values-equal"
-leaf fn 7 "\x02:cell"
-leaf fn 8 "vs.core/rt-nil"
-leaf fn 9 "vs.core/-c2-get3"
-leaf fn 10 "vs.core/rt-vec-lit"
-leaf fn 11 "vs.core/rt-atom-write!"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "\x02:cell"
+leaf fn 9 "vs.core/rt-nil"
+leaf fn 10 "vs.core/-c2-get3"
+leaf fn 11 "vs.core/rt-vec-lit"
+leaf fn 12 "vs.core/rt-atom-write!"
+leaf meta 0 "vs.core/prog--yield--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--yield--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-vfuture-settle!
 inline vs.core/prog-h-yield-scope
 type 1 [:all [t0] [] [:fn [[t0] t0]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--yield--1" ["v"] [1 :if [2 :any "no-axiom vs.core/prog-h-mesh-active?"] [3 :let "_" [4 :any "no-axiom vs.core/prog-h-mesh-yield"] [5 :var "v"]] [6 :let "s" [7 :any "no-axiom vs.core/prog-h-yield-scope"] [8 :let "_'1" [9 :if [10 :any "no-axiom vs.core/rt-nil?"] [11 :const nil] [12 :if [13 :any "no-axiom ="] [14 :any "no-axiom vs.core/prog-h-vfuture-settle!"] [15 :const nil]]] [16 :var "v"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

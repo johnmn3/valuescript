@@ -2,25 +2,48 @@ vs-record 1
 name vs.wasm.backend/d-w6-emit-host-operand-unboxed
 source src/vs/wasm/backend.vs
 span sha256:eb3752dea4eaa4000e40cd766558b0edb2fae947ab2171c90044b1b43aedb0ed 662
-module fn fn.wasm sha256:e025d74de0346e1aa0ab6e20cb3a6caa428920993edf6d0e644f9661838c5667 857 kind=1
+module fn fn.wasm sha256:aecdc043915efe27450b81c1a3d1261a7c17d0c5a9980241b015d1c38a01dc5f 958 kind=1
+module meta meta.wasm sha256:e0f676480293dfa29a4eff90f4d4771233beae22b9dc9451036ede626a1cc99f 1004 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
-leaf fn 2 "vs.wasm.backend/d-host-operand-c"
-leaf fn 3 "vs.wasm.backend/unbox-int-form"
-leaf fn 4 "\x01wasm\x00if"
-leaf fn 5 "\x02:-"
-leaf fn 6 "\x02:i32"
-leaf fn 7 "\x01wasm\x00="
-leaf fn 8 "\x01wasm\x00i32-load"
-leaf fn 9 "vs.compiler-utils/dsl-list2"
-leaf fn 10 "vs.compiler-utils/dsl-list3"
-leaf fn 11 "\x02:offset"
-leaf fn 12 "vs.compiler-utils/dsl-list4"
-leaf fn 13 "vs.compiler-utils/dsl-list6"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "vs.core/num-ge"
+leaf fn 4 "vs.wasm.backend/d-host-operand-c"
+leaf fn 5 "vs.wasm.backend/unbox-int-form"
+leaf fn 6 "\x01wasm\x00i32-load"
+leaf fn 7 "vs.core/rt-flist2"
+leaf fn 8 "\x01wasm\x00="
+leaf fn 9 "vs.core/rt-flist3"
+leaf fn 10 "\x02:offset"
+leaf fn 11 "vs.core/rt-flist4"
+leaf fn 12 "\x01wasm\x00if"
+leaf fn 13 "\x02:-"
+leaf fn 14 "\x02:i32"
+leaf fn 15 "vs.core/rt-flist6"
+leaf meta 0 "vs.wasm.backend/d-w6-emit-host-operand-unboxed"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-w6-emit-host-operand-unboxed"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w6-emit-host-operand-unboxed: a host operand with a box_i32-of-offset normalized to its payload \xe2\x80\x94 through the\x0a   derived scratch (w5-uni-unbox-i32) when the frame has it, else the one-arm guard re-emitting the operand"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01arg"
+leaf meta 13 "\x01env"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list4
+inline vs.compiler-utils/dsl-list6
 inline vs.wasm.backend/cx-mb
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-w6-emit-host-operand-unboxed" ["cx" "arg" "env"] [1 :if [2 :any "no-axiom >="] [3 :call "vs.wasm.backend/unbox-int-form" [4 :var "cx"] [5 :call "vs.wasm.backend/d-host-operand-c" [6 :var "cx"] [7 :var "arg"] [8 :var "env"] [9 :const :false]] [10 :const :false]] [11 :call "vs.compiler-utils/dsl-list6" [12 :any "op quote"] [13 :const :kw] [14 :const :kw] [15 :call "vs.compiler-utils/dsl-list3" [16 :any "op quote"] [17 :call "vs.compiler-utils/dsl-list2" [18 :any "op quote"] [19 :call "vs.wasm.backend/d-host-operand-c" [20 :var "cx"] [21 :var "arg"] [22 :var "env"] [23 :const :false]]] [24 :const -791621423]] [25 :call "vs.compiler-utils/dsl-list4" [26 :any "op quote"] [27 :call "vs.wasm.backend/d-host-operand-c" [28 :var "cx"] [29 :var "arg"] [30 :var "env"] [31 :const :false]] [32 :const :kw] [33 :const 16]] [34 :call "vs.wasm.backend/d-host-operand-c" [35 :var "cx"] [36 :var "arg"] [37 :var "env"] [38 :const :false]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

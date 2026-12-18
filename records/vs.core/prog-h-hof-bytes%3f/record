@@ -1,16 +1,28 @@
 vs-record 1
 name vs.core/prog-h-hof-bytes?
 source src/vs/core.vs
-span sha256:582caf91183ecbf26811f469fd55dd2ba48a2d86291ca4da4293eeb9b2bc0a2d 124
-module fn fn.wasm sha256:c112d8ca4d59de5ab39efa58eba73e4fcc0b2e884dab9de5835d4e12009ec5f6 637 kind=1
+span sha256:6780ea423d22dacb5b98ddefdb13651edce53a57e5c6058d1cb74d7095149e3c 148
+module fn fn.wasm sha256:338ca2d339e742d3e4c619d42829accb4b4b9fbe7ceecb2718d471ca2c52911d 659 kind=1
+module meta meta.wasm sha256:1c836c5287afa4a17f018af97d708b33fae07f647350c0d1e62e736643a3d8e3 664 kind=0
 leaf fn 0 "vs.core/rt-clo-name"
 leaf fn 1 "vs.core/rt-raw?"
 leaf fn 2 "vs.core/rt-str?"
 leaf fn 3 "bytes"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
+leaf meta 0 "vs.core/prog-h-hof-bytes?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-hof-bytes?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-hof-bytes?" ["f"] [1 :let "nm" [2 :any "no-axiom vs.core/rt-clo-name"] [3 :if [4 :if [5 :any "no-axiom vs.core/rt-raw?"] [6 :const :false] [7 :any "no-axiom vs.core/rt-str?"]] [8 :any "no-axiom ="] [9 :const :false]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

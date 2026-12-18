@@ -2,14 +2,34 @@ vs-record 1
 name vs.wasm.encode/fn-row
 source src/vs/wasm/encode.vs
 span sha256:bd04e43ce6f59ef14657d79bacbe620ce5a0243e4191a236a5f3ebfc9911df6b 193
-module fn fn.wasm sha256:2e1480b9236e18a82490b824bad9a907098e77a9b5a8dde7bd456fa7aafc3a21 487 kind=1
+module fn fn.wasm sha256:a08785704dac6b1d2ca12a38fdd9746c8bfd0a58f568857db130db0901fed856 614 kind=1
+module meta meta.wasm sha256:9cb54b88c1062becc7743635c01532a7032442aeae149f4e7de6e67dde2ef4c3 846 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.compiler-utils/form-index-of"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.form-runtime/formNth"
+leaf meta 0 "vs.wasm.encode/fn-row"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01fn-row"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the (funcidx params ret) row of a callee symbol, nil when the module has none"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01st"
+leaf meta 12 "\x01sym"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/form-nth
 inline vs.wasm.encode/st-fr
 inline vs.wasm.encode/st-fs
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.compiler-utils/form-nth"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/fn-row" ["st" "sym"] [1 :let "i" [2 :call "vs.compiler-utils/form-index-of" [3 :call "vs.wasm.encode/st-fs" [4 :var "st"]] [5 :var "sym"]] [6 :if [7 :any "no-axiom <"] [8 :const nil] [9 :call "vs.compiler-utils/form-nth" [10 :call "vs.wasm.encode/st-fr" [11 :var "st"]] [12 :var "i"]]]]]
-cost none :callee 3
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/formNth"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

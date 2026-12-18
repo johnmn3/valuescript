@@ -1,38 +1,70 @@
 == fn
 vs-pos 1 relative
-b0+41 2 2 11 2 22 vs.toolchain.meter/uleb
-b0+333 2 2 3 7 15
-b0+335 2 3 5 7 14
-b0+348 2 3 18 3 32
-b0+356 2 3 5 7 14
-b0+358 2 3 37 3 46 vs.toolchain.meter/enc-u
-b0+680 2 3 5 7 14
-b0+739 2 4 11 4 18
-b0+744 2 4 7 7 13
-b0+746 2 5 17 5 32 vs.toolchain.meter/name-end
-b0+1077 2 5 9 6 140
-b0+1079 2 5 36 5 46
-b0+1134 2 5 9 6 140
-b0+1136 2 5 49 5 69
-b0+1138 2 5 61 5 68
-b0+1144 2 5 49 5 69
-b0+1195 2 5 9 6 140
-b0+1197 2 6 18 6 25
-b0+1203 2 5 9 6 140
-b0+1205 2 6 32 6 40
-b0+1295 2 6 28 6 138
-b0+1297 2 6 52 6 74 vs.toolchain.meter/put-range
-b0+1500 2 6 46 6 77
-b0+1508 2 6 41 6 114 vs.toolchain.meter/put
-b0+1510 2 6 101 6 108
-b0+1516 2 6 92 6 109 vs.toolchain.meter/uleb
-b0+1751 2 6 85 6 112 vs.toolchain.meter/moved
-b0+1798 2 6 78 6 113 vs.toolchain.meter/enc-u
-b0+2122 2 6 41 6 114 vs.toolchain.meter/put
-b0+2319 2 6 28 6 138
-b0+2320 2 6 115 6 137 vs.toolchain.meter/put-range
-b0+2551 2 6 28 6 138
-b0+2552 2 5 9 6 140
-b0+2585 2 4 7 7 13
-b0+2597 2 3 5 7 14
-b0+2598 0 0 0 0 0
+b0+236 2 2 11 2 22 vs.toolchain.meter/uleb
+b0+575 2 2 3 7 15
+b0+577 2 3 5 7 14
+b0+590 2 3 18 3 32
+b0+598 2 3 5 7 14
+b0+600 2 3 37 3 46 vs.toolchain.meter/enc-u
+b0+865 2 3 5 7 14
+b0+924 2 4 11 4 18
+b0+1043 2 4 7 7 13
+b0+1045 2 5 17 5 32 vs.toolchain.meter/name-end
+b0+1405 2 5 9 6 140
+b0+1407 2 5 36 5 46
+b0+1415 2 5 9 6 140
+b0+1417 2 5 49 5 69
+b0+1419 2 5 61 5 68
+b0+1429 2 5 49 5 69
+b0+1433 2 5 9 6 140
+b0+1443 2 6 32 6 40
+b0+1790 2 6 28 6 138
+b0+1792 2 6 52 6 74 vs.toolchain.meter/put-range
+b0+2028 2 6 46 6 77
+b0+2036 2 6 41 6 114 vs.toolchain.meter/put
+b0+2038 2 6 101 6 108
+b0+2048 2 6 92 6 109 vs.toolchain.meter/uleb
+b0+2398 2 6 85 6 112 vs.toolchain.meter/moved
+b0+2504 2 6 78 6 113 vs.toolchain.meter/enc-u
+b0+2771 2 6 41 6 114 vs.toolchain.meter/put
+b0+3031 2 6 28 6 138
+b0+3032 2 6 115 6 137 vs.toolchain.meter/put-range
+b0+3268 2 6 28 6 138
+b0+3269 2 5 9 6 140
+b0+3302 2 4 7 7 13
+b0+3314 2 3 5 7 14
+b0+3315 0 0 0 0 0
+b0+3316 2 2 11 2 22 vs.toolchain.meter/uleb
+b0+3659 2 2 3 7 15
+b0+3661 2 3 5 7 14
+b0+3674 2 3 18 3 32
+b0+3682 2 3 5 7 14
+b0+3684 2 3 37 3 46 vs.toolchain.meter/enc-u
+b0+3949 2 3 5 7 14
+b0+4008 2 4 11 4 18
+b0+4127 2 4 7 7 13
+b0+4129 2 5 17 5 32 vs.toolchain.meter/name-end
+b0+4489 2 5 9 6 140
+b0+4491 2 5 36 5 46
+b0+4499 2 5 9 6 140
+b0+4501 2 5 49 5 69
+b0+4503 2 5 61 5 68
+b0+4513 2 5 49 5 69
+b0+4517 2 5 9 6 140
+b0+4527 2 6 32 6 40
+b0+4874 2 6 28 6 138
+b0+4876 2 6 52 6 74 vs.toolchain.meter/put-range
+b0+5112 2 6 46 6 77
+b0+5120 2 6 41 6 114 vs.toolchain.meter/put
+b0+5122 2 6 101 6 108
+b0+5132 2 6 92 6 109 vs.toolchain.meter/uleb
+b0+5482 2 6 85 6 112 vs.toolchain.meter/moved
+b0+5588 2 6 78 6 113 vs.toolchain.meter/enc-u
+b0+5855 2 6 41 6 114 vs.toolchain.meter/put
+b0+6115 2 6 28 6 138
+b0+6116 2 6 115 6 137 vs.toolchain.meter/put-range
+b0+6352 2 6 28 6 138
+b0+6353 2 5 9 6 140
+b0+6386 2 4 7 7 13
+b0+6398 2 3 5 7 14
+b0+6399 0 0 0 0 0

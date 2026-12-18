@@ -3,6 +3,7 @@ name vs.macros/-step-head-name
 source src/vs/macros.vs
 span sha256:d329a6bfb4140d18c541c630638890ffecbf39a5c5886aa98c5fc90fc670ef4a 550
 module fn fn.wasm sha256:1b568bacd597ea93b2cc4d6894ba4e80f3075e3b134059b029dd1b1013c5ce5f 1913 kind=1
+module meta meta.wasm sha256:d1de7408d55c8020e19ebcc36beef7f7ee8951e1794cb0187406ad434c9de6c1 726 kind=0
 leaf fn 0 "cat"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "vs.form-runtime/isList"
@@ -13,11 +14,24 @@ leaf fn 6 "vs.macros/-last-segment"
 leaf fn 7 "vs.macros/-val-eq"
 leaf fn 8 "clojure.core/"
 leaf fn 9 "cljs.core/"
+leaf meta 0 "vs.macros/-step-head-name"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-step-head-name"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-core-head-name
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-step-head-name" ["form"] [1 :if [2 :let "and__0" [3 :any "no-axiom reader-symbol?"] [4 :if [5 :var "and__0"] [6 :call "vs.macros/-val-eq" [7 :any "no-axiom reader-symbol-name"] [8 :const :other]] [9 :var "and__0"]]] [10 :const :other] [11 :if [12 :let "and__0'1" [13 :call "vs.form-runtime/isList" [14 :var "form"]] [15 :if [16 :var "and__0'1"] [17 :any "no-axiom reader-symbol?"] [18 :var "and__0'1"]]] [19 :let "h" [20 :call "vs.macros/-fnth" [21 :var "form"] [22 :const 0]] [23 :let "hns" [24 :any "no-axiom reader-symbol-ns"] [25 :call "vs.macros/-core-head-name" [26 :if [27 :any "no-axiom nil?"] [28 :any "no-axiom reader-symbol-name"] [29 :any "no-axiom str"]]]]] [30 :const nil]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,9 +1,10 @@
 vs-record 1
 name vs.core/prog-h-future-failed
 source src/vs/core.vs
-span sha256:b8f8c87c0acbd8039fcd2e89e1876ecfa061f888ad3551866f8bb3fc1f8e5a11 427
-module fn fn.wasm sha256:9d18f32e2e0949d5f33101cea2b770d03e3bed4445c56b703eeb2d3503f41688 1350 kind=1
+span sha256:46fcdba0d2311d7f249d1a232b52922f30a605d58e314d56c3939354a74a8c35 483
+module fn fn.wasm sha256:a72bc4b7ecdb6cb2444b2a7301fa95c4e715cf6a703d9a571a2b733fb4d55721 1372 kind=1
 module clo-8e848403f841c772 clo-8e848403f841c772.wasm sha256:5979c56ee4afd906c4317ad8526c23fe12e4ffe1f979bdab91b1220fd2bb633b 334 kind=1 cid=clo-8e848403f841c772 capc=1 argc=0
+module meta meta.wasm sha256:d467e3a84bd5c19b25ab1719b37915d71aea39a3f1fa40e7d1c75fa5146f576b 670 kind=0
 leaf fn 0 "java.util.concurrent.ExecutionException"
 leaf fn 1 "vs.core/prog-h-throwable?"
 leaf fn 2 "\x02:vs-type"
@@ -15,7 +16,7 @@ leaf fn 7 ": "
 leaf fn 8 "vs.core/rt-scat"
 leaf fn 9 "vs.core/prog-h-str1"
 leaf fn 10 "clojure.lang.ExceptionInfo"
-leaf fn 11 "values-equal"
+leaf fn 11 "vs.core/num-equals"
 leaf fn 12 " "
 leaf fn 13 "\x02:data"
 leaf fn 14 "vs.core/prog-h-throwable"
@@ -31,10 +32,21 @@ leaf fn 23 "vs.core/rt-vec-lit"
 leaf fn 24 "vs.core/rt-volatile-new"
 leaf fn 25 "\x02:vs-future"
 leaf clo-8e848403f841c772 0 "throw-error"
+leaf meta 0 "vs.core/prog-h-future-failed"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-future-failed"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-exc-tostring
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-passoc"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-future-failed" ["t"] [1 :let "ee" [2 :any "no-axiom vs.core/rt-passoc"] [3 :let "r" [4 :any "no-axiom vs.core/rt-try0"] [5 :any "no-axiom vs.core/rt-passoc"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

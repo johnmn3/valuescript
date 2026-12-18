@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/eo-table-push!
 source src/vs/analyzer.vs
 span sha256:0cdc062dbe8eae0cd6ff342ff121c128891926853cac7224f530e098946584c3 237
-module fn fn.wasm sha256:207a4276a4eac5c70ba0d64a7ea5823a607d89a14f483b257d74f30d80284e85 1219 kind=1
+module fn fn.wasm sha256:ad069178a8473a590dc9cb2a1b51de95b64950bbee4bfbdab21b2ec4f8306bce 1652 kind=1
+module meta meta.wasm sha256:313f6652da90cba29cc418e851c2f9d8d30bbb7f4648548a0324b0b4148905b5 666 kind=0
 leaf fn 0 "vs.analyzer/eo-table"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -10,14 +11,28 @@ leaf fn 3 "conj"
 leaf fn 4 "vs.core/rt-supersede"
 leaf fn 5 "identity"
 leaf fn 6 "nth"
-leaf fn 7 "count"
-leaf fn 8 "values-equal"
-leaf fn 9 "reset!"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.core/rt-count-raw"
+leaf fn 9 "vs.core/char-count"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/num-equals"
+leaf fn 12 "reset!"
+leaf meta 0 "vs.analyzer/eo-table-push!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-table-push!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01e"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-bucket
 inline vs.analyzer/eo-vset
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-table-push!" ["e"] [1 :let "t" [2 :any "dom deref"] [3 :let "t'1" [4 :if [5 :any "no-axiom nil?"] [6 :loop [["i" [7 :const 0]] ["v" [8 :op "vector" []]]] [9 :if [10 :any "no-axiom <"] [11 :recur [12 :any "no-axiom +"] [13 :any "conj-receiver"]] [14 :var "v"]]] [15 :var "t"]] [16 :let "b" [17 :call "vs.analyzer/eo-bucket" [18 :any "dom nth"]] [19 :let "_" [20 :any "dom reset!"] [21 :const nil]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,21 +1,35 @@
 vs-record 1
 name vs.core/prog--ns-publics--1
 source src/vs/core.vs
-span sha256:19b4bc499e03bdc5fc2425d04b71eb8f3dff738472cc231fae8ca0535d433337 367
-module fn fn.wasm sha256:28c17ce34d90a51deb97c373b9ee90ca2115e333f4f4866172f25c06cb52c7d4 933 kind=1
+span sha256:574372f1cdd5d49d0f7ad7fd897f7bd8d7676555ccf933a6eb6ee6f8e5b81647 431
+module fn fn.wasm sha256:9c306c68b84a1d1ae15a8053c370224122066433a456bddbec9b3ef148d0261d 1608 kind=1
+module meta meta.wasm sha256:e6285f365188973c905bd1e5bdb18c73d154b7fa44c6e43d381700d463e23f80 668 kind=0
 leaf fn 0 "vs.core/prog--ns-interns--1"
 leaf fn 1 "vs.core/rt-items"
 leaf fn 2 "vs.core/rt-state-fcount"
-leaf fn 3 "vs.core/rt-seqat"
-leaf fn 4 "vs.core/prog--meta--1"
-leaf fn 5 "\x02:private"
-leaf fn 6 "vs.core/rt-nil"
-leaf fn 7 "vs.core/-c2-get3"
-leaf fn 8 "vs.core/rt-truthy?"
-leaf fn 9 "vs.core/rt-map-dissoc"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/rt-seqat"
+leaf fn 5 "vs.core/prog--meta--1"
+leaf fn 6 "\x02:private"
+leaf fn 7 "vs.core/rt-nil"
+leaf fn 8 "vs.core/-c2-get3"
+leaf fn 9 "vs.core/rt-truthy?"
+leaf fn 10 "vs.core/rt-map-dissoc"
+leaf fn 11 "vs.core/num-lt"
+leaf meta 0 "vs.core/prog--ns-publics--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--ns-publics--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-map0"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--ns-publics--1" ["x"] [1 :let "m" [2 :any "no-axiom vs.core/prog--ns-interns--1"] [3 :let "it" [4 :any "no-axiom vs.core/rt-items"] [5 :let "n" [6 :any "no-axiom vs.core/rt-state-fcount"] [7 :loop [["i" [8 :const 0]] ["r" [9 :var "m"]]] [10 :if [11 :any "no-axiom <"] [12 :let "e" [13 :any "no-axiom vs.core/rt-seqat"] [14 :recur [15 :any "no-axiom +"] [16 :if [17 :any "no-axiom vs.core/rt-truthy?"] [18 :any "no-axiom vs.core/rt-map-dissoc"] [19 :var "r"]]]] [20 :var "r"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

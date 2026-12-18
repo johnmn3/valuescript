@@ -1,27 +1,40 @@
 vs-record 1
 name vs.core/prog--empty--1
 source src/vs/core.vs
-span sha256:1e5e237d135de1c888e1eac6960f00d0c10d42e7de1adecc59b98a82875a2f0d 535
-module fn fn.wasm sha256:ff56ceb88b185b6cb8e60b3d1cf17b7ad756e0301cdedbc4949477272483154a 1101 kind=1
+span sha256:1778240a55c286fad6361b29eadfd7ee988976734d0b28424ff51e361ce13bce 583
+module fn fn.wasm sha256:5658b65793bc148ecd5a931195445794facdc65a3e665b75e1fa4fbda875fd76 1487 kind=1
+module meta meta.wasm sha256:e4ac2f2b3401a7598b92c223f294a72820118d5801236919af42e304ef99cf96 658 kind=0
 leaf fn 0 "clojure.lang.IPersistentCollection"
 leaf fn 1 "empty"
 leaf fn 2 "vs.core/prog-h-iface-method"
 leaf fn 3 "vs.core/rt-nil?"
 leaf fn 4 "vs.core/rt-rec-struct?"
 leaf fn 5 "vs.core/rt-typed-kind"
-leaf fn 6 "values-equal"
-leaf fn 7 "java.lang.UnsupportedOperationException"
-leaf fn 8 "Can't create empty: "
-leaf fn 9 "vs.core/prog-h-class-name"
-leaf fn 10 "vs.core/rt-scat"
-leaf fn 11 "vs.core/prog-h-throwable"
-leaf fn 12 "throw-error"
-leaf fn 13 "vs.core/prog-h-coll-empty"
-leaf fn 14 "vs.core/rt-meta-carry"
-leaf fn 15 "vs.core/rt-call1"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "java.lang.UnsupportedOperationException"
+leaf fn 9 "Can't create empty: "
+leaf fn 10 "vs.core/prog-h-class-name"
+leaf fn 11 "vs.core/rt-scat"
+leaf fn 12 "vs.core/prog-h-throwable"
+leaf fn 13 "throw-error"
+leaf fn 14 "vs.core/prog-h-coll-empty"
+leaf fn 15 "vs.core/rt-meta-carry"
+leaf fn 16 "vs.core/rt-call1"
+leaf meta 0 "vs.core/prog--empty--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--empty--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-meta-carry"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--empty--1" ["x"] [1 :let "jm--" [2 :any "no-axiom vs.core/prog-h-iface-method"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :if [6 :if [7 :any "no-axiom vs.core/rt-rec-struct?"] [8 :const :true] [9 :any "no-axiom ="]] [10 :any "op throw"] [11 :any "no-axiom vs.core/rt-meta-carry"]] [12 :any "no-axiom vs.core/rt-call1"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

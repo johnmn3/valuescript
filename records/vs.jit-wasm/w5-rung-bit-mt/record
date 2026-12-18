@@ -2,26 +2,42 @@ vs-record 1
 name vs.jit-wasm/w5-rung-bit-mt
 source src/vs/jit_wasm.vs
 span sha256:880b3cda91d45acb07d5623fbf5d813ddfbaa82de48c9ad3dd180c3d96acfcec 172
-module fn fn.wasm sha256:8d804a3efd48d8fcd6b7ea469e97a64b49e56c54adcd739431313de5078b1869 1788 kind=1
+module fn fn.wasm sha256:7ac3dae88a973a896f589d213114ac38de0849438bb172b647dd4d49e34ea4bf 6532 kind=1
+module meta meta.wasm sha256:8ce9400fd067d0ff42fcdbf09ab763db7d3de6b7a5079d4614e2824365e2dae8 695 kind=0
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.jit-wasm/w5-rung-mt"
-leaf fn 3 "values-equal"
-leaf fn 4 "less-than"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.jit-wasm/w5-rung-mt"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "vs.jit-wasm/w5-env-get"
 leaf fn 6 "vs.jit-wasm/w5-f3-mask-memo"
 leaf fn 7 "lookup-value"
 leaf fn 8 "deref"
-leaf fn 9 "vs.jit-wasm/w5-f3-read-mask"
-leaf fn 10 "reset!"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 11 "reset!"
+leaf fn 12 "vs.core/num-bnot"
+leaf meta 0 "vs.jit-wasm/w5-rung-bit-mt"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-rung-bit-mt"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01n"
+leaf meta 11 "\x01env"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-f3i?
 inline vs.jit-wasm/w5-rung-bit-door-ok-n
 inline vs.jit-wasm/w5-rung-long-n
 inline vs.jit-wasm/w5-static?
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] :long [:or :nil t1]] :long]]]
 typed 0 any,any,any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-rung-bit-mt" ["node" "n" "env"] [1 :let "r" [2 :call "vs.jit-wasm/w5-rung-long-n" [3 :var "node"] [4 :var "n"] [5 :var "env"]] [6 :if [7 :let "and__0" [8 :any "no-axiom <"] [9 :if [10 :var "and__0"] [11 :let "and__1" [12 :any "no-axiom not"] [13 :if [14 :var "and__1"] [15 :let "and__2" [16 :call "vs.jit-wasm/w5-f3i?"] [17 :if [18 :var "and__2"] [19 :call "vs.jit-wasm/w5-rung-bit-door-ok-n" [20 :var "node"] [21 :var "n"] [22 :var "env"]] [23 :var "and__2"]]] [24 :var "and__1"]]] [25 :var "and__0"]]] [26 :const 242] [27 :var "r"]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

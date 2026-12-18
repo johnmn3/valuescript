@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog--set-validator!--2
 source src/vs/core.vs
-span sha256:5eb01dc728484b3504d5b224aabe0481149cb122f3d00ab83187f1ab5f96bace 495
+span sha256:0b53e3728bb31d8d99dfdb702f7a305b080b36126ef54abcdee328b57d6d4a6f 543
 module fn fn.wasm sha256:71b91d021da204d5d390ff59f3452d20bc11269a5431e770ae00702d830f1e3b 1925 kind=1
+module meta meta.wasm sha256:fe5e4d57b4df41c33a4fc8f22dfdec0517ef14f6becd8024e05da9d4cde97df3 688 kind=0
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "vs.core/prog-h-var-set-validator"
 leaf fn 2 "vs.core/prog-h-iref-check"
@@ -26,11 +27,23 @@ leaf fn 19 "throw-error"
 leaf fn 20 "validator"
 leaf fn 21 "vs.core/prog-h-atom-meta-assoc!"
 leaf fn 22 "vs.core/rt-nil"
+leaf meta 0 "vs.core/prog--set-validator!--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--set-validator!--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01f"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/-atom-or-volatile?
 inline vs.core/prog-h-state-pure?
 type 1 [:fn [[[:any :call-any] [:any :call-any]] [:any [:no-summary "vs.core/rt-nil"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--set-validator!--2" ["a" "f"] [1 :if [2 :any "no-axiom vs.core/rt-var?"] [3 :any "no-axiom vs.core/prog-h-var-set-validator"] [4 :let "_" [5 :any "no-axiom vs.core/prog-h-iref-check"] [6 :let "_'1" [7 :if [8 :any "no-axiom not"] [9 :if [10 :any "no-axiom not"] [11 :any "op throw"] [12 :const nil]] [13 :const nil]] [14 :let "_'2" [15 :any "no-axiom vs.core/prog-h-atom-meta-assoc!"] [16 :any "no-axiom vs.core/rt-nil"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

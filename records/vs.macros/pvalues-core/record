@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/pvalues-core
 source src/vs/macros.vs
 span sha256:38417fc6e7aad60068916f73a5847cdb79ec9d59a5151d624f86366fce2bb31b 252
-module fn fn.wasm sha256:003ebd68e9204a549d95c353e562d815c60211d1643b843d147f19064b3f9e87 2124 kind=1
+module fn fn.wasm sha256:308f02946fb01561355be97511e94e2d1d19ccc95a37463f32de5ffee25877d5 5550 kind=1
+module meta meta.wasm sha256:14133e44aa009f52abca898cb86e7b9a10c5c4ed9dc78d6b9610096ff9969731 662 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "pcalls"
 leaf fn 2 "clojure.core"
@@ -12,9 +13,25 @@ leaf fn 5 "vs.kernel-collections/reader_accum_push"
 leaf fn 6 "fn"
 leaf fn 7 "vs.form-runtime/isVector"
 leaf fn 8 "vs.form-runtime/isList"
-leaf fn 9 "vs.macros/-fnth"
-leaf fn 10 "vs.form-runtime/makeVector"
-leaf fn 11 "vs.form-runtime/makeList"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "vs.macros/-fnth"
+leaf fn 12 "vs.form-runtime/makeVector"
+leaf fn 13 "vs.form-runtime/makeList"
+leaf meta 0 "vs.macros/pvalues-core"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pvalues-core"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01exprs"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-push
 inline vs.macros/-acc1
 inline vs.macros/-core-sym
@@ -23,8 +40,5 @@ inline vs.macros/-make-list
 inline vs.macros/-sym
 inline vs.macros/-vec0
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/pvalues-core" ["exprs"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "exprs"]] [4 :loop [["i" [5 :const 0]] ["acc" [6 :call "vs.macros/-acc1" [7 :call "vs.macros/-core-sym" [8 :const :other]]]]] [9 :if [10 :any "no-axiom <"] [11 :recur [12 :any "no-axiom +"] [13 :call "vs.macros/-acc-push" [14 :var "acc"] [15 :call "vs.macros/-list3" [16 :call "vs.macros/-sym" [17 :const :other]] [18 :call "vs.macros/-vec0"] [19 :call "vs.macros/-fnth" [20 :var "exprs"] [21 :var "i"]]]]] [22 :call "vs.macros/-make-list" [23 :var "acc"]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

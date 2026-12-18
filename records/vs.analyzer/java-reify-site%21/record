@@ -2,14 +2,27 @@ vs-record 1
 name vs.analyzer/java-reify-site!
 source src/vs/analyzer.vs
 span sha256:85974e749757b3ff2ed9b35f871e27d85687388520e87efcb481598260772e35 204
-module fn fn.wasm sha256:0d3f7b41e78e7ef38baa0081cbda62db894d49f62694ccba143da26c027474d4 716 kind=1
+module fn fn.wasm sha256:6259c93b40679ccd85329092b1b354514d3e5464f3ad7756d6cb8a04604c0e60 704 kind=1
+module meta meta.wasm sha256:4cc85d0a42fa07a58f53fc0bbdba1c0f78d34f8351a1bee1324c8c2c0454dc6e 671 kind=0
 leaf fn 0 "--vs-reify/"
-leaf fn 1 "str"
-leaf fn 2 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 3 "vs.analyzer-scope/nsc-add-def!"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "str"
+leaf fn 3 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 4 "vs.analyzer-scope/nsc-add-def!"
+leaf meta 0 "vs.analyzer/java-reify-site!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01java-reify-site!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ns"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :string]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/java-reify-site!" ["ns"] [1 :loop [["k" [2 :const 1]]] [3 :if [4 :call "vs.analyzer-scope/nsc-defs-has?" [5 :var "ns"] [6 :any "str of other than a text and a raw number"]] [7 :recur [8 :any "no-axiom +"]] [9 :let "_" [10 :call "vs.analyzer-scope/nsc-add-def!" [11 :var "ns"] [12 :any "str of other than a text and a raw number"]] [13 :var "k"]]]]]
-cost none :any 6
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

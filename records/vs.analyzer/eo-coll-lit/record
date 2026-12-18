@@ -2,34 +2,52 @@ vs-record 1
 name vs.analyzer/eo-coll-lit
 source src/vs/analyzer.vs
 span sha256:c55817cfe276de12d1e579414870c6f70993f95b62e53f61a637b2467b9de303 891
-module fn fn.wasm sha256:ac5abe17b855482936b2ee801fb50e809c90eb9b22a80e979c97c96cb9c4be09 2386 kind=1
+module fn fn.wasm sha256:3497c8e3013dd00effe58db754a18779c126bdbe08f142ab7ed2ec8bf3ee39b7 3699 kind=1
+module meta meta.wasm sha256:be0d40f63598cea44916377db0572a5949684e431ef834f9c3572981375d4513 674 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/eo-site"
 leaf fn 2 "lookup-value"
 leaf fn 3 "deref"
 leaf fn 4 "vs.analyzer/eo-sites"
-leaf fn 5 "reset!"
-leaf fn 6 "count"
-leaf fn 7 "nth"
-leaf fn 8 "vs.analyzer/eo-root-make!"
-leaf fn 9 "conj"
-leaf fn 10 "vs.analyzer/eo-lab"
-leaf fn 11 "js-nth"
-leaf fn 12 "vs.analyzer/eo-walk"
-leaf fn 13 "vs.analyzer/eo-hold!"
-leaf fn 14 "values-equal"
-leaf fn 15 ""
-leaf fn 16 "vs.analyzer/eo-rk"
-leaf fn 17 "vs.analyzer/eo-key-step"
-leaf fn 18 "vs.analyzer/eo-child-add!"
-leaf fn 19 "vs.core/rt-vec-lit"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "reset!"
+leaf fn 7 "vs.core/char-count"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "nth"
+leaf fn 10 "vs.analyzer/eo-root-make!"
+leaf fn 11 "conj"
+leaf fn 12 "vs.analyzer/eo-lab"
+leaf fn 13 "vs.core/num-bnot"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "js-nth"
+leaf fn 16 "vs.analyzer/eo-walk"
+leaf fn 17 "vs.analyzer/eo-hold!"
+leaf fn 18 "vs.core/rt-count-raw"
+leaf fn 19 "vs.core/num-equals"
+leaf fn 20 ""
+leaf fn 21 "vs.analyzer/eo-rk"
+leaf fn 22 "vs.analyzer/eo-key-step"
+leaf fn 23 "vs.analyzer/eo-child-add!"
+leaf fn 24 "vs.core/rt-vec-lit"
+leaf meta 0 "vs.analyzer/eo-coll-lit"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-coll-lit"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01env"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-frame-cell?
 inline vs.analyzer/eo-label!
 inline vs.analyzer/eo-of
 inline vs.analyzer/eo-site-root!
 type 1 [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any :ambiguous]] [:tuple [:tuple :long :long :string]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-coll-lit" ["f" "env"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "r" [4 :call "vs.analyzer/eo-site-root!" [5 :const 1]] [6 :let "m?" [7 :any "no-axiom form-map?"] [8 :let "_" [9 :if [10 :any "no-axiom <"] [11 :call "vs.analyzer/eo-label!" [12 :const 1]] [13 :const nil]] [14 :let "_'1" [15 :loop [["i" [16 :const 0]]] [17 :if [18 :any "no-axiom <"] [19 :let "v" [20 :call "vs.analyzer/eo-walk" [21 :any "no-axiom form-nth"] [22 :var "env"]] [23 :let "_'2" [24 :call "vs.analyzer/eo-hold!" [25 :var "v"] [26 :var "r"]] [27 :let "_'3" [28 :if [29 :if [30 :var "m?"] [31 :if [32 :any "no-axiom ="] [33 :any "no-axiom reader-keyword?"] [34 :const :false]] [35 :const :false]] [36 :if [37 :if [38 :any "no-axiom ="] [39 :call "vs.analyzer/eo-frame-cell?" [40 :any "dom nth"]] [41 :const :false]] [42 :call "vs.analyzer/eo-child-add!" [43 :var "r"] [44 :call "vs.analyzer/eo-key-step" [45 :any "no-axiom form-nth"]] [46 :any "dom nth"]] [47 :const nil]] [48 :const nil]] [49 :recur [50 :any "no-axiom +"]]]]] [51 :const nil]]] [52 :call "vs.analyzer/eo-of" [53 :var "r"]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

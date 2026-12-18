@@ -2,26 +2,46 @@ vs-record 1
 name vs.analyzer/rvm-clash?
 source src/vs/analyzer.vs
 span sha256:4d5e203c5091537559c9cdee96c468038d7cbf82a1dbe0d9848d29196dd2c42b 753
-module fn fn.wasm sha256:2e0b0636752ba3d3288f8e8c77c506c26df392807170ab087eb81422bd7a45f4 3644 kind=1
+module fn fn.wasm sha256:0af9923803c85bb8e273ec415072dbf607d8b3b8cb0eea9d2ced413a1cc31bae 8115 kind=1
+module meta meta.wasm sha256:d09bc5b6f27472cbc777ac504c7ef2fd851c2d6ad2df082d8d5e60423a4ec10f 775 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "values-equal"
-leaf fn 3 "greater-or-equal"
-leaf fn 4 "vs.analyzer-scope/sc-lookup"
-leaf fn 5 "vs.analyzer/form-mentions?"
-leaf fn 6 "vs.analyzer/rvm-rebinds?"
-leaf fn 7 "vs.analyzer/form-set?"
-leaf fn 8 "vs.analyzer/rvm-clash?"
-leaf fn 9 "vs.core/rt-lng-bits"
-leaf fn 10 "vs.core/num-double"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "vs.analyzer-scope/sc-lookup"
+leaf fn 7 "vs.analyzer/form-mentions?"
+leaf fn 8 "vs.analyzer/rvm-rebinds?"
+leaf fn 9 "vs.analyzer/form-set?"
+leaf fn 10 "vs.analyzer/rvm-clash?"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "vs.core/num-double"
+leaf meta 0 "vs.analyzer/rvm-clash?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rvm-clash?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01params"
+leaf meta 11 "\x01names"
+leaf meta 12 "\x01scope"
+leaf meta 13 "\x01bv"
+leaf meta 14 "\x01j"
+leaf meta 15 "\x01inner0"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/local-head?
 inline vs.analyzer/rv-index
 inline vs.analyzer/rvm-param?
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t4 :long t5]] [:fn [[[:any [:no-summary "form-nth"]] t0 t1 [:or :nil t2] t3 t4 [:any [:no-summary "form-nth"]]] :boolean]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t3 :long t4]] [:fn [[[:any [:no-summary "form-nth"]] t0 t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t2 t3 [:any [:no-summary "form-nth"]]] :boolean]]]
 typed 0 any,any,any,any,any,long,any>any fn$t0
 typed 1 any,any,any,any,any,double,any>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/rvm-clash?" ["x" "params" "names" "scope" "bv" "j" "inner0"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :if [4 :any "no-axiom nil?"] [5 :let "nm" [6 :any "no-axiom reader-symbol-name"] [7 :if [8 :if [9 :call "vs.analyzer/rvm-param?" [10 :var "params"] [11 :var "nm"]] [12 :const :true] [13 :any "no-axiom >="]] [14 :const :false] [15 :if [16 :call "vs.analyzer/local-head?" [17 :var "nm"] [18 :var "scope"]] [19 :const :true] [20 :if [21 :loop [["i" [22 :const 0]]] [23 :if [24 :any "no-axiom <"] [25 :if [26 :call "vs.analyzer/form-mentions?" [27 :any "no-axiom form-nth"] [28 :var "nm"]] [29 :const :true] [30 :recur [31 :any "no-axiom +"]]] [32 :const :false]]] [33 :const :true] [34 :call "vs.analyzer/rvm-rebinds?" [35 :var "inner0"] [36 :var "nm"]]]]]] [37 :const :false]] [38 :if [39 :let "or__0" [40 :any "no-axiom form-list?"] [41 :if [42 :var "or__0"] [43 :var "or__0"] [44 :let "or__1" [45 :any "no-axiom form-vector?"] [46 :if [47 :var "or__1"] [48 :var "or__1"] [49 :let "or__2" [50 :any "no-axiom form-map?"] [51 :if [52 :var "or__2"] [53 :var "or__2"] [54 :call "vs.analyzer/form-set?" [55 :var "x"]]]]]]]] [56 :let "n" [57 :any "no-axiom form-count"] [58 :loop [["i'1" [59 :const 0]]] [60 :if [61 :any "no-axiom <"] [62 :if [63 :call "vs.analyzer/rvm-clash?" [64 :any "no-axiom form-nth"] [65 :var "params"] [66 :var "names"] [67 :var "scope"] [68 :var "bv"] [69 :var "j"] [70 :var "inner0"]] [71 :const :true] [72 :recur [73 :any "no-axiom +"]]] [74 :const :false]]]] [75 :const :false]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

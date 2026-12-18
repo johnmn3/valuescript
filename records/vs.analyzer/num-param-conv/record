@@ -1,19 +1,32 @@
 vs-record 1
 name vs.analyzer/num-param-conv
 source src/vs/analyzer.vs
-span sha256:8aa6f8006104966aa88f3baa3ab35a1fb0bce085b136812652f9de53b7387501 169
-module fn fn.wasm sha256:163f7a212dfece5c82b3eb51c021a6326c1a0c881b2cc156710c9826f2289b90 1184 kind=1
+span sha256:9938108e33e43f196af864e6a6eebf81089ab302078d87d1bdd56f606ff8c11c 181
+module fn fn.wasm sha256:399af6c1a8e1fa6b97583f9c63dffe2ec15f13966023c4562043ea1e73ab9267 1206 kind=1
+module meta meta.wasm sha256:c92244ed839d32461634aab3459339f42a40e96327396218cfd0ee923cb10e42 679 kind=0
 leaf fn 0 "vs.analyzer/num-ns?"
 leaf fn 1 "vs.analyzer/reader-symbol-meta"
 leaf fn 2 "tag"
 leaf fn 3 "vs.analyzer-scope/meta-get"
 leaf fn 4 "long"
-leaf fn 5 "values-equal"
+leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "double"
+leaf meta 0 "vs.analyzer/num-param-conv"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01num-param-conv"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/num-param-hint-conv
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :nil :string]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/num-param-conv" ["p" "ns"] [1 :if [2 :call "vs.analyzer/num-ns?" [3 :var "ns"]] [4 :let "m" [5 :call "vs.analyzer/reader-symbol-meta" [6 :var "p"]] [7 :if [8 :var "m"] [9 :call "vs.analyzer/num-param-hint-conv" [10 :call "vs.analyzer-scope/meta-get" [11 :var "m"] [12 :const :other]]] [13 :const nil]]] [14 :const nil]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

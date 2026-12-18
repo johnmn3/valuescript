@@ -3,10 +3,22 @@ name vs.core/prog--vs-core--num-le--&
 source src/vs/core.vs
 span sha256:a9171700c3c27980e9fa908369bc7369b14f056e45c90933694bc17271490629 51
 module fn fn.wasm sha256:22cbf83028f64003703d00ffd9005714e0f132c685af7f647b99257fa6b000f0 352 kind=1
+module meta meta.wasm sha256:0938e22af51f9e10d392a1e51dfd8236c16d8c9e47ed042b0c1ab00dc775b862 678 kind=0
 leaf fn 0 "vs.core/num-chain"
+leaf meta 0 "vs.core/prog--vs-core--num-le--&"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--vs-core--num-le--&"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--vs-core--num-le--&" ["v"] [1 :any "no-axiom vs.core/num-chain"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

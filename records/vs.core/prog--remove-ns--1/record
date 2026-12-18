@@ -1,9 +1,10 @@
 vs-record 1
 name vs.core/prog--remove-ns--1
 source src/vs/core.vs
-span sha256:dff9ebcbc544f97c58a3d251c7af646926c6a041d9ba360759b0b8b2486fee02 590
-module fn fn.wasm sha256:d03896d3359e8c516d856fe20b9262f40645752e4bae7bcec13b19a5eef37f91 2209 kind=1
+span sha256:1524bf55465956a4f63505f4662fde9a89d02fd5a40ccc33d6388d6c92010d7c 654
+module fn fn.wasm sha256:44014ac83ddc6f46afb901b4132c94a8d53330f94aadebd99e2b4a99ee33472b 2231 kind=1
 module clo-d42285cd426074d7 clo-d42285cd426074d7.wasm sha256:2abce8a6311d41d5ef65b1417a5d763ed8e807a339b4ce7ca359f9d67fa25ce0 499 kind=1 cid=clo-d42285cd426074d7 capc=1 argc=1
+module meta meta.wasm sha256:16ca90f5df3fd9ff91fb48eb55b41f064d9fbe4f05f45c9abee382b3ecc88773 666 kind=0
 leaf fn 0 "vs.core/rt-sym?"
 leaf fn 1 "vs.core/prog--namespace--1"
 leaf fn 2 "vs.core/rt-nil?"
@@ -13,7 +14,7 @@ leaf fn 5 "vs.core/rt-scat"
 leaf fn 6 "vs.core/prog-h-cast-error"
 leaf fn 7 "identity"
 leaf fn 8 "clojure.core"
-leaf fn 9 "values-equal"
+leaf fn 9 "vs.core/num-equals"
 leaf fn 10 "java.lang.IllegalArgumentException"
 leaf fn 11 "Cannot remove clojure.core namespace"
 leaf fn 12 "vs.core/prog-h-throwable"
@@ -43,12 +44,23 @@ leaf clo-d42285cd426074d7 2 "vs.core/-c2-get3"
 leaf clo-d42285cd426074d7 3 "vs.core/rt-map-dissoc"
 leaf clo-d42285cd426074d7 4 "vs.core/rt-passoc"
 leaf clo-d42285cd426074d7 5 "gone"
+leaf meta 0 "vs.core/prog--remove-ns--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--remove-ns--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ns-db-swap!
 inline vs.core/prog-h-ns-known?
 inline vs.core/prog-h-ns-sym
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-ns-of"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--remove-ns--1" ["x"] [1 :let "nm" [2 :any "no-axiom vs.core/prog-h-ns-sym"] [3 :if [4 :any "no-axiom ="] [5 :any "op throw"] [6 :if [7 :any "no-axiom vs.core/prog-h-ns-known?"] [8 :let "_" [9 :any "no-axiom vs.core/prog-h-ns-db-swap!"] [10 :any "no-axiom vs.core/rt-ns-of"]] [11 :any "no-axiom vs.core/rt-nil"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

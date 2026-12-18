@@ -2,17 +2,31 @@ vs-record 1
 name vs.analyzer/rd-binds
 source src/vs/analyzer.vs
 span sha256:ddde9f22c7bea75851d50f89c3958e5ec55c1331bd2ef7100d4f7c2ecd61d417 426
-module fn fn.wasm sha256:00e78bea5edd7d1fc501cfcfe0292ae0f9717d19ed9f7c2c688d88d073952c90 1686 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "form-count"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/rd-binds"
-leaf fn 4 "vs.analyzer/rd-binds-map"
-leaf fn 5 "vs.analyzer/rd-count"
+module fn fn.wasm sha256:c07a41078d283d5341598ea6225f740f08de736ba44be35593c02eb9a446358a 4786 kind=1
+module meta meta.wasm sha256:364d11c55393a00e2dc42a9f12ff8ada324537402b88e79a5afea629a69819b7 667 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "form-count"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/rd-binds"
+leaf fn 6 "vs.analyzer/rd-binds-map"
+leaf fn 7 "vs.analyzer/rd-count"
+leaf meta 0 "vs.analyzer/rd-binds"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rd-binds"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "\x01nm"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "polymorphic-nth"]] t0] :long]]]
-typed 0 any,any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/rd-binds" ["p" "nm"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :if [4 :any "no-axiom ="] [5 :if [6 :any "no-axiom nil?"] [7 :const 1] [8 :const 2]] [9 :const 0]] [10 :if [11 :any "no-axiom form-vector?"] [12 :let "n" [13 :any "no-axiom form-count"] [14 :loop [["i" [15 :const 0]] ["r" [16 :const 0]]] [17 :if [18 :any "no-axiom <"] [19 :let "b" [20 :call "vs.analyzer/rd-binds" [21 :any "no-axiom form-nth"] [22 :var "nm"]] [23 :if [24 :any "no-axiom ="] [25 :const 2] [26 :recur [27 :any "no-axiom +"] [28 :if [29 :any "no-axiom ="] [30 :const 1] [31 :var "r"]]]]] [32 :var "r"]]]] [33 :if [34 :any "no-axiom form-map?"] [35 :call "vs.analyzer/rd-binds-map" [36 :var "p"] [37 :var "nm"]] [38 :if [39 :any "no-axiom <"] [40 :const 2] [41 :const 0]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

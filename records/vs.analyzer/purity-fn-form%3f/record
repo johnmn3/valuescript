@@ -2,16 +2,28 @@ vs-record 1
 name vs.analyzer/purity-fn-form?
 source src/vs/analyzer.vs
 span sha256:3fea4d2bfb643cd333cb88d07639fb360048a398a5c5889f7009a42f9874c158 230
-module fn fn.wasm sha256:58c1670dcac27de62722ce1d806767730b09abcc87719e3f5a88ee1c7c09509e 1214 kind=1
+module fn fn.wasm sha256:5e3494e9bf2671b8f04a7c8ef3d4442bd6a357726ce9a0e4d41f9bfd7b2be5d2 1234 kind=1
+module meta meta.wasm sha256:4e01c1538576a683537f7fddb10bdc65d3d5babb8fa361e7ee3b8936186f856b 675 kind=0
 leaf fn 0 "js-length"
-leaf fn 1 "greater-or-equal"
+leaf fn 1 "vs.core/num-ge"
 leaf fn 2 "js-nth"
 leaf fn 3 "fn"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "fn*"
+leaf meta 0 "vs.analyzer/purity-fn-form?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01purity-fn-form?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01val-form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/purity-fn-form?" ["val-form"] [1 :let "and__0" [2 :any "no-axiom form-list?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom >="] [7 :if [8 :var "and__1"] [9 :let "and__2" [10 :any "no-axiom reader-symbol?"] [11 :if [12 :var "and__2"] [13 :let "h" [14 :any "no-axiom reader-symbol-name"] [15 :let "or__0" [16 :any "no-axiom ="] [17 :if [18 :var "or__0"] [19 :var "or__0"] [20 :any "no-axiom ="]]]] [21 :var "and__2"]]] [22 :var "and__1"]]] [23 :var "and__0"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

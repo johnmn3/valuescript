@@ -1,4 +1,11 @@
-bit-or
+clojure.core/merge
+list
+nil?
+vs.core/num-int
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.jit-wasm/-u37-hash-name
 vs.jit-wasm/ir-get
 vs.macros/defn-core

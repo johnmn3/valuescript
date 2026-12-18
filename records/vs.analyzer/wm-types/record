@@ -1,29 +1,46 @@
 vs-record 1
 name vs.analyzer/wm-types
 source src/vs/analyzer.vs
-span sha256:a82863c96dddc9bc7e555b1226201199252ad1ea86898bb4062584481f7e46f9 606
-module fn fn.wasm sha256:328adfe2d88d232a8a02cd0052653c8b3ca04912d3aa3e6111efb51f384862ec 5019 kind=1
+span sha256:403e3ea3ec147a6eb45841c9755814a045e7d35e03648e5d6d0b68db1b62de98 642
+module fn fn.wasm sha256:e46c990972dfb2d44c148c7421642e23d53138906fb4500b9b203d2468af3123 12008 kind=1
+module meta meta.wasm sha256:7ba3b84496547009d7fa30f7e414b3ad91cca11e5c230005c7383fa43de1ef13 654 kind=0
 leaf fn 0 "vs.reader/make-reader"
 leaf fn 1 "vs.analyzer/wm-section"
 leaf fn 2 "vs.analyzer/reader-accum-new"
 leaf fn 3 "vs.analyzer/wm-count"
 leaf fn 4 "js-nth"
 leaf fn 5 "vs.reader/cursor-peek-byte"
-leaf fn 6 "vs.analyzer/accumulator-2"
-leaf fn 7 "values-equal"
-leaf fn 8 "i32"
-leaf fn 9 "i64"
-leaf fn 10 "f32"
-leaf fn 11 "f64"
-leaf fn 12 "?"
-leaf fn 13 "vs.analyzer/reader-accum-push"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-mul"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "vs.analyzer/accumulator-2"
+leaf fn 11 "vs.core/num-sub"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "i32"
+leaf fn 14 "i64"
+leaf fn 15 "f32"
+leaf fn 16 "f64"
+leaf fn 17 "?"
+leaf fn 18 "vs.analyzer/reader-accum-push"
+leaf meta 0 "vs.analyzer/wm-types"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wm-types"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/wm-cursor
 inline vs.analyzer/wm-first
 inline vs.analyzer/wm-leb
 inline vs.analyzer/wm-valtypes
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/reader-accum-new"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/wm-types" ["s"] [1 :let "rd" [2 :call "vs.analyzer/wm-cursor" [3 :var "s"]] [4 :let "sec" [5 :call "vs.analyzer/wm-section" [6 :var "rd"] [7 :const 1]] [8 :if [9 :any "no-axiom nil?"] [10 :call "vs.analyzer/reader-accum-new"] [11 :let "n" [12 :call "vs.analyzer/wm-count" [13 :var "rd"] [14 :const 1]] [15 :loop [["i" [16 :const 0]] ["p" [17 :call "vs.analyzer/wm-first" [18 :var "rd"] [19 :var "sec"]]] ["acc" [20 :call "vs.analyzer/reader-accum-new"]]] [21 :if [22 :any "no-axiom <"] [23 :let "rp" [24 :call "vs.analyzer/wm-leb" [25 :var "rd"] [26 :any "no-axiom +"]] [27 :let "ps" [28 :call "vs.analyzer/wm-valtypes" [29 :var "rd"] [30 :any "no-axiom form-nth"] [31 :any "no-axiom form-nth"]] [32 :let "rr" [33 :call "vs.analyzer/wm-leb" [34 :var "rd"] [35 :any "no-axiom form-nth"]] [36 :let "rs" [37 :call "vs.analyzer/wm-valtypes" [38 :var "rd"] [39 :any "no-axiom form-nth"] [40 :any "no-axiom form-nth"]] [41 :recur [42 :any "no-axiom +"] [43 :any "no-axiom form-nth"] [44 :call "vs.analyzer/reader-accum-push" [45 :var "acc"] [46 :call "vs.analyzer/accumulator-2" [47 :any "no-axiom form-nth"] [48 :any "no-axiom form-nth"]]]]]]]] [49 :var "acc"]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

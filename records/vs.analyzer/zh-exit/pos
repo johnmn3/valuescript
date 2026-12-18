@@ -1,25 +1,25 @@
 == fn
 vs-pos 1 relative
-b0+11 2 3 5 3 29
-b0+99 2 2 3 9 36 cond
-b0+106 2 4 5 4 17 vs.analyzer/zh-is?
-b0+520 2 2 3 9 36 cond
-b0+522 2 4 39 4 61 vs.analyzer/zh-sym
-b0+530 2 4 24 4 64
-b0+536 2 4 18 4 65 vs.analyzer/zh-l
-b0+544 2 2 3 9 36 cond
-b0+545 2 5 10 5 28
-b0+553 2 5 5 5 29
-b0+714 2 2 3 9 36 cond
-b0+719 2 6 32 6 46 vs.analyzer/zh-sym
-b0+727 2 7 60 7 86
-b0+737 2 8 81 8 103 vs.analyzer/zh-sym
-b0+745 2 8 104 8 130
-b0+755 2 8 66 8 131
-b0+759 2 8 60 8 132 vs.analyzer/zh-l
-b0+767 2 7 45 8 133
-b0+771 2 7 32 8 134
-b0+775 2 6 17 9 34
-b0+781 2 6 11 9 35 vs.analyzer/zh-l
-b0+789 2 2 3 9 36 cond
-b0+792 0 0 0 0 0
+b0+27 2 3 5 3 29
+b0+115 2 2 3 9 36 cond
+b0+122 2 4 5 4 17 vs.analyzer/zh-is?
+b0+536 2 2 3 9 36 cond
+b0+538 2 4 39 4 61 vs.analyzer/zh-sym
+b0+546 2 4 24 4 64
+b0+552 2 4 18 4 65 vs.analyzer/zh-l
+b0+560 2 2 3 9 36 cond
+b0+561 2 5 10 5 28
+b0+569 2 5 5 5 29
+b0+730 2 2 3 9 36 cond
+b0+735 2 6 32 6 46 vs.analyzer/zh-sym
+b0+743 2 7 72 7 98
+b0+753 2 8 81 8 103 vs.analyzer/zh-sym
+b0+761 2 8 104 8 130
+b0+771 2 8 66 8 131
+b0+775 2 8 60 8 132 vs.analyzer/zh-l
+b0+783 2 7 57 8 133
+b0+787 2 7 32 8 134
+b0+791 2 6 17 9 34
+b0+797 2 6 11 9 35 vs.analyzer/zh-l
+b0+805 2 2 3 9 36 cond
+b0+808 0 0 0 0 0

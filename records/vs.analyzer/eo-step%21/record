@@ -2,15 +2,27 @@ vs-record 1
 name vs.analyzer/eo-step!
 source src/vs/analyzer.vs
 span sha256:e30dfb0bfeccc43466dc29de3e1cfe290cf92c3f08ca61eca3a3ec35b438eeab 151
-module fn fn.wasm sha256:fd359a1b99b2a80894fd54ba8ec79f2a041c88fa57c55e37b0861e6f6b0b8750 518 kind=1
+module fn fn.wasm sha256:0c255c0903c768067bf4f0f3b59c66626d5ba768380cc9ac238634b03cf19cc2 501 kind=1
+module meta meta.wasm sha256:9d852179b429140bd8afcc31b0f4fb14af4c433c272b568e8eb6491fa74192da 638 kind=0
 leaf fn 0 "vs.analyzer/eo-fuel"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "reset!"
-leaf fn 4 "less-than"
+leaf fn 3 "vs.core/num-sub"
+leaf fn 4 "reset!"
+leaf fn 5 "vs.core/num-lt"
+leaf meta 0 "vs.analyzer/eo-step!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-step!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-step!" [] [1 :let "k" [2 :any "dom deref"] [3 :let "_" [4 :any "dom reset!"] [5 :any "no-axiom <"]]]]
-cost none :any 2
-layout value
+layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

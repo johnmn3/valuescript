@@ -2,16 +2,35 @@ vs-record 1
 name vs.jit-wasm/w5-emit-arr-v
 source src/vs/jit_wasm.vs
 span sha256:975957a52034a918794da07bd03322ade4ace978c520143f4440dd2339e33a73 146
-module fn fn.wasm sha256:41489a7d801649fe9de44d1a1930e3bdc6fabe1d4ebb5f4b7a7ac1ed05b2fce5 835 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit-wasm/numbox-scratch"
+module fn fn.wasm sha256:a27951adf655149efdb098e1d94cdbda958736e9b3792cadb1f4469a3c97b82e 1838 kind=1
+module meta meta.wasm sha256:a42e681ea357eeb24fe8635fca1b3b48b527603d4c6f3a3644b9b51e4f958472 718 kind=0
+leaf fn 0 "vs.jit-wasm/numbox-scratch"
+leaf fn 1 "vs.core/num-add"
 leaf fn 2 "vs.jit.wasm-builder/local-get"
 leaf fn 3 "vs.jit-wasm/w5-emit-rung"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-equals"
+leaf meta 0 "vs.jit-wasm/w5-emit-arr-v"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-emit-arr-v"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01v"
+leaf meta 11 "\x01env"
+leaf meta 12 "\x01six"
+leaf meta 13 "\x01et"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-arr-vheld?
 inline vs.jit-wasm/w5-arr-vs
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t4] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t5]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] [:or :nil t1] [:or :boolean :nil] :long] [:any [:no-summary "vs.jit.wasm-builder/local-get"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-emit-arr-v" ["mb" "v" "env" "six" "et"] [1 :if [2 :call "vs.jit-wasm/w5-arr-vheld?" [3 :var "six"] [4 :var "et"]] [5 :call "vs.jit.wasm-builder/local-get" [6 :var "mb"] [7 :call "vs.jit-wasm/w5-arr-vs" [8 :var "mb"] [9 :var "et"]]] [10 :call "vs.jit-wasm/w5-emit-rung" [11 :var "mb"] [12 :var "v"] [13 :var "env"] [14 :var "et"]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] [:or :nil t1] [:or :boolean :nil] :long] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+typed 0 any,any,any,any,long>any fn$t0
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

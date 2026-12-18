@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/tag-sym-resolves?
 source src/vs/analyzer.vs
-span sha256:ca083e4d6ffe9db0e4b188491fc79b8808fddf77572d7b359c62588ae2edb7f2 860
-module fn fn.wasm sha256:8071e49d4732e4e94cb62b2a9a88ab25c03aa81ff500916116ddc3c9f415a953 2978 kind=1
+span sha256:62c3f3cce04a2398ee2266561dcdc5917999c4702d6fcb5a26b17ae27d84152e 884
+module fn fn.wasm sha256:52e8155d45792b54909ef9d21b36be7fee03d5b01d230f277242563b62194a34 3000 kind=1
+module meta meta.wasm sha256:503fc5d5c08acfcf7b57dbdf0685cfea046855775cd4ceba8b690b527a702887 687 kind=0
 leaf fn 0 "vs.analyzer/cljs-spelled"
 leaf fn 1 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 2 "vs.analyzer-scope/nsc-resolve-refer"
@@ -16,10 +17,22 @@ leaf fn 9 "vs.analyzer/java-class-symbol"
 leaf fn 10 "vs.analyzer-scope/nsc-resolve-alias"
 leaf fn 11 "vs.analyzer-scope/nsc-registered"
 leaf fn 12 "clojure.core"
-leaf fn 13 "values-equal"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/nsc-defs-has?"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/tag-sym-resolves?" ["ns" "sym"] [1 :let "nm" [2 :any "no-axiom reader-symbol-name"] [3 :let "sns" [4 :any "no-axiom reader-symbol-ns"] [5 :if [6 :any "no-axiom nil?"] [7 :let "or__0" [8 :call "vs.analyzer-scope/nsc-defs-has?" [9 :var "ns"] [10 :call "vs.analyzer/cljs-spelled" [11 :var "ns"] [12 :var "nm"]]] [13 :if [14 :var "or__0"] [15 :var "or__0"] [16 :let "or__1" [17 :any "no-axiom not"] [18 :if [19 :var "or__1"] [20 :var "or__1"] [21 :let "or__2" [22 :any "no-axiom not"] [23 :if [24 :var "or__2"] [25 :var "or__2"] [26 :let "or__3" [27 :any "no-axiom not"] [28 :if [29 :var "or__3"] [30 :var "or__3"] [31 :let "or__4" [32 :any "no-axiom not"] [33 :if [34 :var "or__4"] [35 :var "or__4"] [36 :let "or__5" [37 :let "and__0" [38 :call "vs.analyzer/core-var?" [39 :var "nm"]] [40 :if [41 :var "and__0"] [42 :let "and__1" [43 :any "no-axiom not"] [44 :if [45 :var "and__1"] [46 :call "vs.analyzer-scope/nsc-core-referred?" [47 :var "ns"] [48 :var "nm"]] [49 :var "and__1"]]] [50 :var "and__0"]]] [51 :if [52 :var "or__5"] [53 :var "or__5"] [54 :any "no-axiom not"]]]]]]]]]]]]] [55 :let "t" [56 :call "vs.analyzer-scope/nsc-resolve-alias" [57 :var "ns"] [58 :var "sns"]] [59 :let "tns" [60 :if [61 :var "t"] [62 :var "t"] [63 :var "sns"]] [64 :let "c" [65 :call "vs.analyzer-scope/nsc-registered" [66 :var "tns"]] [67 :let "or__0'1" [68 :let "and__0'1" [69 :any "no-axiom ="] [70 :if [71 :var "and__0'1"] [72 :call "vs.analyzer/core-var?" [73 :var "nm"]] [74 :var "and__0'1"]]] [75 :if [76 :var "or__0'1"] [77 :var "or__0'1"] [78 :let "and__0'2" [79 :var "c"] [80 :if [81 :var "and__0'2"] [82 :call "vs.analyzer-scope/nsc-defs-has?" [83 :var "c"] [84 :var "nm"]] [85 :var "and__0'2"]]]]]]]]]]]]
-cost none :any 2
+leaf fn 13 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/tag-sym-resolves?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01tag-sym-resolves?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ns"
+leaf meta 10 "\x01sym"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

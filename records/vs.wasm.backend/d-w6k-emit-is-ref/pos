@@ -4,7 +4,7 @@ b0+11 2 2 39 2 49 vs.wasm.backend/cx-mb
 b0+21 2 2 24 2 50
 b0+25 2 2 12 2 105 vs.wasm.backend/call-fi
 b0+27 2 2 65 2 103
-b0+37 2 2 51 2 104
-b0+41 2 2 12 2 105 vs.wasm.backend/call-fi
-b0+57 2 2 3 2 116
-b0+67 0 0 0 0 0
+b0+37 2 2 51 2 104 vs.compiler-utils/dsl-list1
+b0+45 2 2 12 2 105 vs.wasm.backend/call-fi
+b0+61 2 2 3 2 116 vs.compiler-utils/pair
+b0+79 0 0 0 0 0

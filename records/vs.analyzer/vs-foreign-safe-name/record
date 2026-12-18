@@ -1,21 +1,35 @@
 vs-record 1
 name vs.analyzer/vs-foreign-safe-name
 source src/vs/analyzer.vs
-span sha256:a2a03a5633e86a47d571c3244ce10e139e543a204a7c34f126976f75fb465180 467
-module fn fn.wasm sha256:4e6f2551c9f446f0c265fdad79141d698053238ba7fbcceff823d2faa97c6039 2404 kind=1
+span sha256:5f8e3706ee5b98ad4d5277dabf4466eda462c0673d52d48f89ce87e3dd650e1c 480
+module fn fn.wasm sha256:41bd393d36b7f59ff0bde38834ebd7f8a4a5a025775bf163c4adb03f14f07d89 5000 kind=1
+module meta meta.wasm sha256:bc638727404866535b3412ec661c31e27a2146c0cf465da172c8e0a88b46cbf8 679 kind=0
 leaf fn 0 "vs.reader/make-reader"
 leaf fn 1 ""
-leaf fn 2 "vs.reader/cursor-peek-byte"
-leaf fn 3 "greater-or-equal"
-leaf fn 4 "less-or-equal"
-leaf fn 5 "values-equal"
-leaf fn 6 "subs"
-leaf fn 7 "_"
-leaf fn 8 "str"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.reader/cursor-peek-byte"
+leaf fn 4 "vs.core/num-ge"
+leaf fn 5 "vs.core/num-le"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.core/byte-subs"
+leaf fn 8 "_"
+leaf fn 9 "str"
+leaf fn 10 "vs.core/num-lt"
+leaf meta 0 "vs.analyzer/vs-foreign-safe-name"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-foreign-safe-name"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/wm-cursor
-type 1 [:fn [[:string] :string]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-foreign-safe-name" ["nm"] [1 :let "rd" [2 :call "vs.analyzer/wm-cursor" [3 :var "nm"]] [4 :let "n" [5 :any "no-axiom string-length"] [6 :loop [["i" [7 :const 0]] ["out" [8 :const :other]]] [9 :if [10 :any "no-axiom <"] [11 :let "b" [12 :call "vs.reader/cursor-peek-byte" [13 :var "rd"] [14 :var "i"]] [15 :let "ok" [16 :let "or__0" [17 :let "and__0" [18 :any "no-axiom >="] [19 :if [20 :var "and__0"] [21 :any "no-axiom <="] [22 :var "and__0"]]] [23 :if [24 :var "or__0"] [25 :var "or__0"] [26 :let "or__1" [27 :let "and__0'1" [28 :any "no-axiom >="] [29 :if [30 :var "and__0'1"] [31 :any "no-axiom <="] [32 :var "and__0'1"]]] [33 :if [34 :var "or__1"] [35 :var "or__1"] [36 :let "or__2" [37 :let "and__0'2" [38 :any "no-axiom >="] [39 :if [40 :var "and__0'2"] [41 :any "no-axiom <="] [42 :var "and__0'2"]]] [43 :if [44 :var "or__2"] [45 :var "or__2"] [46 :let "or__3" [47 :any "no-axiom ="] [48 :if [49 :var "or__3"] [50 :var "or__3"] [51 :let "or__4" [52 :any "no-axiom ="] [53 :if [54 :var "or__4"] [55 :var "or__4"] [56 :let "or__5" [57 :any "no-axiom ="] [58 :if [59 :var "or__5"] [60 :var "or__5"] [61 :let "or__6" [62 :any "no-axiom ="] [63 :if [64 :var "or__6"] [65 :var "or__6"] [66 :let "or__7" [67 :any "no-axiom ="] [68 :if [69 :var "or__7"] [70 :var "or__7"] [71 :let "or__8" [72 :any "no-axiom ="] [73 :if [74 :var "or__8"] [75 :var "or__8"] [76 :let "or__9" [77 :any "no-axiom ="] [78 :if [79 :var "or__9"] [80 :var "or__9"] [81 :let "or__10" [82 :any "no-axiom ="] [83 :if [84 :var "or__10"] [85 :var "or__10"] [86 :any "no-axiom ="]]]]]]]]]]]]]]]]]]]]]]] [87 :recur [88 :any "no-axiom +"] [89 :any "str of other than a text and a raw number"]]]] [90 :var "out"]]]]]]
-cost none :callee 2
+type 1 [:all [t0] [] [:fn [[t0] :string]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,9 +1,10 @@
 vs-record 1
 name vs.core/prog--reset-meta!--2
 source src/vs/core.vs
-span sha256:8b8efb07acbd36d850e0d108e8903d3d55062cc4164d554641ae5ca26b5d6d24 541
+span sha256:1ce3b731131e6b24c0137ff290151cce01aa71e6788aa614a170a5fc6444a4f2 613
 module fn fn.wasm sha256:3ccb6d1bc18583f3d8d03c317e3ee9140aff081d7e3cf2d01cff28df41600fd3 1675 kind=1
 module clo-99cdabc55abe6359 clo-99cdabc55abe6359.wasm sha256:e4cde201e91a10c84f510ba26b95e720273573bb57742448cdaf37570ac37cdc 362 kind=1 cid=clo-99cdabc55abe6359 capc=1 argc=1
+module meta meta.wasm sha256:f8de574f96a9d0a50443a2e7bd21a26ecf0a22b813140db4aef18a09aa91a9b8 682 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-map?"
 leaf fn 2 "java.lang.ClassCastException"
@@ -27,10 +28,22 @@ leaf fn 19 "vs.core/rt-nil"
 leaf fn 20 " cannot be cast to class clojure.lang.IReference"
 leaf clo-99cdabc55abe6359 0 "meta"
 leaf clo-99cdabc55abe6359 1 "vs.core/rt-passoc"
+leaf meta 0 "vs.core/prog--reset-meta!--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--reset-meta!--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01r"
+leaf meta 10 "\x01m"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-iref-refuse
 type 1 [:fn [[[:any :call-any] [:any :call-any]] [:any [:no-summary "vs.core/rt-var-meta!"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--reset-meta!--2" ["r" "m"] [1 :if [2 :if [3 :any "no-axiom vs.core/rt-nil?"] [4 :const :false] [5 :any "no-axiom not"]] [6 :any "op throw"] [7 :if [8 :any "no-axiom vs.core/rt-var?"] [9 :any "no-axiom vs.core/rt-var-meta!"] [10 :if [11 :any "no-axiom vs.core/-atom?"] [12 :let "_" [13 :any "no-axiom vs.core/prog-h-atom-meta-assoc!"] [14 :var "m"]] [15 :if [16 :any "no-axiom vs.core/rt-ns?"] [17 :let "_'1" [18 :any "no-axiom vs.core/prog-h-ns-update!"] [19 :var "m"]] [20 :any "no-axiom vs.core/prog-h-iref-refuse"]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

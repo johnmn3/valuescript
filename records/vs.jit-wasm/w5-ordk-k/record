@@ -1,0 +1,34 @@
+vs-record 1
+name vs.jit-wasm/w5-ordk-k
+source src/vs/jit_wasm.vs
+span sha256:c1b5d79afe3db53fba9f49cace021681d9c2d21ce835167451193ac9ec3d455d 163
+module fn fn.wasm sha256:2247369a8e022ab46023915ffa33c630bdf3586676a7dfcddb7fbf4a78db4c9b 2070 kind=1
+module meta meta.wasm sha256:ddcbc6ec2f4eb3c0e72e35392b4d14d21336206a1d29773b88065b17a71e4897 659 kind=0
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "kind"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "value"
+leaf fn 6 "vs.core/num-ge"
+leaf fn 7 "vs.core/num-le"
+leaf meta 0 "vs.jit-wasm/w5-ordk-k"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-ordk-k"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01test"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/w5-lit-i32?
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :long]]]
+typed 0 any>long fn$t0
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

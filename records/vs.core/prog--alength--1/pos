@@ -1,9 +1,9 @@
 == fn
 vs-pos 1 relative
-b0+9 2 1 32 1 46 vs.core/prog-h-ea?
-b0+197 2 1 28 1 81
-b0+199 2 1 47 1 68 vs.core/prog-h-ea-alength
-b0+207 2 1 28 1 81
-b0+208 2 1 69 1 80
-b0+214 2 1 28 1 81
-b0+215 0 0 0 0 0
+b0+25 2 1 32 1 46 vs.core/prog-h-ea?
+b0+213 2 1 28 1 81
+b0+215 2 1 47 1 68 vs.core/prog-h-ea-alength
+b0+223 2 1 28 1 81
+b0+224 2 1 69 1 80
+b0+230 2 1 28 1 81
+b0+231 0 0 0 0 0

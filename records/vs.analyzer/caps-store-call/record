@@ -1,0 +1,59 @@
+vs-record 1
+name vs.analyzer/caps-store-call
+source src/vs/analyzer.vs
+span sha256:3b0b8175a788636541369841a6f99509c93a17c94486e0c61fd101035c379a7a 2337
+module fn fn.wasm sha256:e7727984aa1da44562082734e5c43ba21fa88483b151e89be96eabb677488924 4078 kind=1
+module meta meta.wasm sha256:c9811a4e45a963329121e2e77814fc73862535ec47b680aaf767a69e355d58b2 695 kind=0
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/caps-binders"
+leaf fn 3 "alter-var-root"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "var-set"
+leaf fn 6 "vs.core/num-gt"
+leaf fn 7 "caps__v"
+leaf fn 8 "vs.reader-host/sym"
+leaf fn 9 "vs.analyzer/reader-accum-new"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "conj"
+leaf fn 13 "vs.core/rt-supersede"
+leaf fn 14 "vs.core/rt-setof-own"
+leaf fn 15 "vs.core/rt-count-raw"
+leaf fn 16 "vs.core/char-count"
+leaf fn 17 "nth"
+leaf fn 18 "vs.analyzer/caps-value-row"
+leaf fn 19 "vec"
+leaf fn 20 "vs.core/rt-set-assoc"
+leaf fn 21 "vs.analyzer/reader-accum-push"
+leaf fn 22 "vs.analyzer/make-list"
+leaf fn 23 "let"
+leaf fn 24 "vs.analyzer/make-vector"
+leaf fn 25 "admit-store!"
+leaf fn 26 "vs.core"
+leaf fn 27 "hash-set"
+leaf fn 28 "vs.analyzer/accumulator-4"
+leaf fn 29 "intern"
+leaf fn 30 "caps-intern"
+leaf meta 0 "vs.analyzer/caps-store-call"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01caps-store-call"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01ns"
+leaf meta 11 "\x01top"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline vs.analyzer/caps-row-form
+inline vs.analyzer/caps-set-into
+inline vs.analyzer/caps-sym
+type 1 [:all [t0 t1] [] [:fn [[t0 t1 [:any [:no-summary "form-nth"]]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

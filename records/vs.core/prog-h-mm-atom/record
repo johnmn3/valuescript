@@ -1,12 +1,24 @@
 vs-record 1
 name vs.core/prog-h-mm-atom
 source src/vs/core.vs
-span sha256:f21d64569f75e93f247f175fc62f98fc41e29e59b89bc24b599382a5e3a3911c 46
+span sha256:1ee9298d4304b297a16cb8557d1f603bd9bf9e59fae4f9d346d4b6218d20c349 54
 module fn fn.wasm sha256:4b0293b302e0a5b4c0ed172dc8ebab300fde329c8f8e5d9937db6e8a954b8cc0 353 kind=1
+module meta meta.wasm sha256:ee83a52ffe0c29c0210870e036569900406816070d9117f11709fd7d3237d8dd 659 kind=0
 leaf fn 0 "vs.core/rt-mfn-methods"
+leaf meta 0 "vs.core/prog-h-mm-atom"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-mm-atom"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mf"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-mfn-methods"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-mm-atom" ["mf"] [1 :any "no-axiom vs.core/rt-mfn-methods"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

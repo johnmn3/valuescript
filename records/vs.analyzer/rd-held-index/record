@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/rd-held-index
 source src/vs/analyzer.vs
 span sha256:e6f207242423bed86897bbd38e82c7267e1b4fa413eeea14656d012c62bd9182 585
-module fn fn.wasm sha256:9c2452a1c72a0688815b5c7bcf83d6acf3537a1080e7f44a95eee7764821532b 2169 kind=1
+module fn fn.wasm sha256:f595e15d01058a9af47387a3edeb75bac555f434708397c6d25b4febc8c584db 2982 kind=1
+module meta meta.wasm sha256:0d2cbde95ee9d343d86500dfca4587d37629bfa37009533b12e4256d92c206da 696 kind=0
 leaf fn 0 "vs.analyzer/rd-walk-held"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -10,25 +11,39 @@ leaf fn 3 "vs.analyzer/auto-walk-busy"
 leaf fn 4 "__f6cap"
 leaf fn 5 "str"
 leaf fn 6 "vs.analyzer/rd-count"
-leaf fn 7 "less-than"
-leaf fn 8 "form-count"
-leaf fn 9 "js-nth"
-leaf fn 10 "values-equal"
-leaf fn 11 "lines"
-leaf fn 12 "site emission: "
-leaf fn 13 " stays deferred (arm A' reads its root raw and forces it before its fallback)"
-leaf fn 14 "vs.analyzer/rd-trace-mode"
-leaf fn 15 "VS_ROW_TRACE"
-leaf fn 16 "System/getenv"
-leaf fn 17 "1"
-leaf fn 18 "reset!"
-leaf fn 19 "VS_ROW_TRACE "
-leaf fn 20 "println"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "form-count"
+leaf fn 10 "js-nth"
+leaf fn 11 "vs.core/num-equals"
+leaf fn 12 "lines"
+leaf fn 13 "site emission: "
+leaf fn 14 " stays deferred (arm A' reads its root raw and forces it before its fallback)"
+leaf fn 15 "vs.analyzer/rd-trace-mode"
+leaf fn 16 "VS_ROW_TRACE"
+leaf fn 17 "System/getenv"
+leaf fn 18 "1"
+leaf fn 19 "reset!"
+leaf fn 20 "VS_ROW_TRACE "
+leaf fn 21 "println"
+leaf meta 0 "vs.analyzer/rd-held-index"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rd-held-index"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01vars"
+leaf meta 11 "\x01nsn"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/rd-trace!
 type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 t1] :long]]]
 typed 0 any,any,any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/rd-held-index" ["form" "vars" "nsn"] [1 :let "h" [2 :any "dom deref"] [3 :if [4 :if [5 :any "no-axiom nil?"] [6 :const :false] [7 :if [8 :any "dom deref"] [9 :any "no-axiom <"] [10 :const :false]]] [11 :loop [["i" [12 :const 0]]] [13 :if [14 :any "no-axiom <"] [15 :let "e" [16 :any "no-axiom form-nth"] [17 :if [18 :if [19 :any "no-axiom ="] [20 :if [21 :any "no-axiom ="] [22 :any "no-axiom ="] [23 :const :false]] [24 :const :false]] [25 :let "_" [26 :call "vs.analyzer/rd-trace!" [27 :any "no-axiom str"]] [28 :var "i"]] [29 :recur [30 :any "no-axiom +"]]]] [31 :const -1]]] [32 :const -1]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,18 +1,32 @@
 vs-record 1
 name vs.analyzer/cljs-for-groups
 source src/vs/analyzer.vs
-span sha256:9bcdba807f6c10a258c8f5025eb087b8abe6ba6b215a6a8cb728be9c6ac83170 522
-module fn fn.wasm sha256:9ae2cbc0925f41bf9f3756160bd378b83b74fe0f046fe67449d7d250e7622b2c 1295 kind=1
+span sha256:ccad05195ec2e340f91e6571c400c48fad4c5f77c288a7ee4059c8c3eb62269b 570
+module fn fn.wasm sha256:a6181d9fac23506d23d90553000b926a60f735b3b6417a4458b45c04218558f4 1725 kind=1
+module meta meta.wasm sha256:55b4a43e6e3c776075ba35b38f22a3e95cba811601d5e370285ca93b3f2f648e 669 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-new"
-leaf fn 1 "form-count"
-leaf fn 2 "js-nth"
-leaf fn 3 "name"
-leaf fn 4 "vs.analyzer/reader-accum-push"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "form-count"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "name"
+leaf fn 6 "vs.analyzer/reader-accum-push"
+leaf meta 0 "vs.analyzer/cljs-for-groups"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cljs-for-groups"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bv"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/accumulator-3
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/reader-accum-new"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cljs-for-groups" ["bv"] [1 :let "groups" [2 :call "vs.analyzer/reader-accum-new"] [3 :loop [["i" [4 :const 0]] ["cur" [5 :const nil]]] [6 :if [7 :any "no-axiom <"] [8 :let "x" [9 :any "no-axiom form-nth"] [10 :if [11 :any "no-axiom reader-keyword?"] [12 :let "_" [13 :if [14 :any "no-axiom nil?"] [15 :const nil] [16 :call "vs.analyzer/reader-accum-push" [17 :any "no-axiom js-nth"] [18 :call "vs.analyzer/accumulator-2" [19 :any "no-axiom name"] [20 :any "no-axiom form-nth"]]]] [21 :recur [22 :any "no-axiom +"] [23 :var "cur"]]] [24 :let "g" [25 :call "vs.analyzer/accumulator-3" [26 :var "x"] [27 :any "no-axiom form-nth"] [28 :call "vs.analyzer/reader-accum-new"]] [29 :let "_'1" [30 :call "vs.analyzer/reader-accum-push" [31 :var "groups"] [32 :var "g"]] [33 :recur [34 :any "no-axiom +"] [35 :var "g"]]]]]] [36 :var "groups"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

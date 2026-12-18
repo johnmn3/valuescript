@@ -1,22 +1,41 @@
 == fn
 vs-pos 1 relative
-b0+27 2 2 12 2 22
-b0+35 2 2 3 5 31
-b0+37 2 3 13 3 24
-b0+47 2 3 9 3 49 or
-b0+136 2 3 25 3 36
-b0+146 2 3 9 3 49 or
-b0+235 2 3 37 3 48
-b0+246 2 3 9 3 49 or
-b0+328 2 3 5 5 30
-b0+330 2 4 12 4 25
-b0+338 2 4 7 4 62 vs.toolchain.meter/put
-b0+340 2 4 49 4 56
-b0+374 2 4 40 4 57 vs.toolchain.meter/uleb
-b0+609 2 4 33 4 60 vs.toolchain.meter/moved
-b0+656 2 4 26 4 61 vs.toolchain.meter/enc-u
-b0+980 2 4 7 4 62 vs.toolchain.meter/put
-b0+1177 2 3 5 5 30
-b0+1178 2 5 7 5 29 vs.toolchain.meter/put-range
-b0+1409 2 3 5 5 30
-b0+1410 0 0 0 0 0
+b0+380 2 2 12 2 22
+b0+388 2 2 3 5 31
+b0+390 2 3 13 3 24
+b0+737 2 3 9 3 49 or
+b0+746 2 3 25 3 36
+b0+1093 2 3 9 3 49 or
+b0+1102 2 3 37 3 48
+b0+1450 2 3 9 3 49 or
+b0+1452 2 3 5 5 30
+b0+1454 2 4 12 4 25
+b0+1462 2 4 7 4 62 vs.toolchain.meter/put
+b0+1464 2 4 40 4 57 vs.toolchain.meter/uleb
+b0+1811 2 4 33 4 60 vs.toolchain.meter/moved
+b0+1917 2 4 26 4 61 vs.toolchain.meter/enc-u
+b0+2179 2 4 7 4 62 vs.toolchain.meter/put
+b0+2434 2 3 5 5 30
+b0+2435 2 5 7 5 29 vs.toolchain.meter/put-range
+b0+2579 2 3 5 5 30
+b0+2580 0 0 0 0 0
+b0+2581 2 2 12 2 22
+b0+2589 2 2 3 5 31
+b0+2591 2 3 13 3 24
+b0+2938 2 3 9 3 49 or
+b0+2947 2 3 25 3 36
+b0+3294 2 3 9 3 49 or
+b0+3303 2 3 37 3 48
+b0+3651 2 3 9 3 49 or
+b0+3653 2 3 5 5 30
+b0+3655 2 4 12 4 25
+b0+3663 2 4 7 4 62 vs.toolchain.meter/put
+b0+3665 2 4 49 4 56
+b0+3675 2 4 40 4 57 vs.toolchain.meter/uleb
+b0+4020 2 4 33 4 60 vs.toolchain.meter/moved
+b0+4126 2 4 26 4 61 vs.toolchain.meter/enc-u
+b0+4388 2 4 7 4 62 vs.toolchain.meter/put
+b0+4643 2 3 5 5 30
+b0+4644 2 5 7 5 29 vs.toolchain.meter/put-range
+b0+4875 2 3 5 5 30
+b0+4876 0 0 0 0 0

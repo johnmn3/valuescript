@@ -2,13 +2,29 @@ vs-record 1
 name vs.wasm.backend/f64-toint32-form
 source src/vs/wasm/backend.vs
 span sha256:5528e31c3dbd4a9446d5179a05f1ab71e0729ad341d571dbca7bfbec2c96b608 197
-module fn fn.wasm sha256:bec11348773fa5dcb52fc3f3274b304d6a4f8e3e9d4a8ca8c6d460ee375ab01f 421 kind=1
-leaf fn 0 "\x01wasm\x00i32-wrap-i64"
-leaf fn 1 "\x01wasm\x00i64-trunc-sat-f64-s"
-leaf fn 2 "vs.compiler-utils/dsl-list2"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/f64-toint32-form" ["v"] [1 :call "vs.compiler-utils/dsl-list2" [2 :any "op quote"] [3 :call "vs.compiler-utils/dsl-list2" [4 :any "op quote"] [5 :var "v"]]]]
-cost none :any 2
+module fn fn.wasm sha256:d72ece664d1b3fbe1592671aab072a53d3bfda2cdd645e41ef4b6fc46ec93893 417 kind=1
+module meta meta.wasm sha256:88c6528d8aaaac41c8796ea34577f54e5160c9158a21dab4909f80f33586ab7a 811 kind=0
+leaf fn 0 "\x01wasm\x00i64-trunc-sat-f64-s"
+leaf fn 1 "vs.core/rt-flist2"
+leaf fn 2 "\x01wasm\x00i32-wrap-i64"
+leaf meta 0 "vs.wasm.backend/f64-toint32-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f64-toint32-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-f64-toint32: ToInt32 of the f64 v \xe2\x80\x94 i64.trunc_sat_f64_s, then i32.wrap_i64"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list2
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

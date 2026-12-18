@@ -2,23 +2,37 @@ vs-record 1
 name vs.jit-wasm/w3-call-w5-intrinsic?
 source src/vs/jit_wasm.vs
 span sha256:fb2ce4219dba5b8a80c3b91046a198aa64ff1411b0c660afaf2a1371f9c89017 638
-module fn fn.wasm sha256:72d02a42d96c2f01f63fa2ad48756fa6682430e780cb86cd38997071c96e9460 2521 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit-wasm/w5-compare?"
-leaf fn 2 "/"
-leaf fn 3 "vs.jit-wasm/w5-bitwise?"
-leaf fn 4 "greater-or-equal"
-leaf fn 5 "vs.jit-wasm/w5-arith?"
-leaf fn 6 "inc"
-leaf fn 7 "dec"
-leaf fn 8 "-"
-leaf fn 9 "to-int32"
-leaf fn 10 "int-max"
-leaf fn 11 "js-nan?"
-leaf fn 12 "quote-finite?"
+module fn fn.wasm sha256:4eed1e4e8a49d1d77b67e4291b2d9fe5bf1254091050f82e19c4711a52a6b6d7 4911 kind=1
+module meta meta.wasm sha256:4d033c0bc40e95823cf359ed92284f2bf3ac0d3195c284df9a4467f239016154 698 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "vs.jit-wasm/w5-compare?"
+leaf fn 3 "/"
+leaf fn 4 "vs.jit-wasm/w5-bitwise?"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "vs.jit-wasm/w5-arith?"
+leaf fn 7 "inc"
+leaf fn 8 "dec"
+leaf fn 9 "-"
+leaf fn 10 "to-int32"
+leaf fn 11 "int-max"
+leaf fn 12 "js-nan?"
+leaf fn 13 "quote-finite?"
+leaf meta 0 "vs.jit-wasm/w3-call-w5-intrinsic?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w3-call-w5-intrinsic?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01name"
+leaf meta 10 "\x01argc"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w3-call-w5-intrinsic?" ["name" "argc"] [1 :let "or__0" [2 :let "and__0" [3 :any "no-axiom ="] [4 :if [5 :var "and__0"] [6 :call "vs.jit-wasm/w5-compare?" [7 :var "name"]] [8 :var "and__0"]]] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :let "or__1" [13 :let "and__0'1" [14 :any "no-axiom ="] [15 :if [16 :var "and__0'1"] [17 :any "no-axiom ="] [18 :var "and__0'1"]]] [19 :if [20 :var "or__1"] [21 :var "or__1"] [22 :let "or__2" [23 :let "and__0'2" [24 :any "no-axiom ="] [25 :if [26 :var "and__0'2"] [27 :call "vs.jit-wasm/w5-bitwise?" [28 :var "name"]] [29 :var "and__0'2"]]] [30 :if [31 :var "or__2"] [32 :var "or__2"] [33 :let "or__3" [34 :let "and__0'3" [35 :any "no-axiom >="] [36 :if [37 :var "and__0'3"] [38 :call "vs.jit-wasm/w5-arith?" [39 :var "name"]] [40 :var "and__0'3"]]] [41 :if [42 :var "or__3"] [43 :var "or__3"] [44 :let "or__4" [45 :let "and__0'4" [46 :any "no-axiom ="] [47 :if [48 :var "and__0'4"] [49 :let "or__0'1" [50 :any "no-axiom ="] [51 :if [52 :var "or__0'1"] [53 :var "or__0'1"] [54 :any "no-axiom ="]]] [55 :var "and__0'4"]]] [56 :if [57 :var "or__4"] [58 :var "or__4"] [59 :let "or__5" [60 :let "and__0'5" [61 :any "no-axiom ="] [62 :if [63 :var "and__0'5"] [64 :any "no-axiom ="] [65 :var "and__0'5"]]] [66 :if [67 :var "or__5"] [68 :var "or__5"] [69 :let "or__6" [70 :let "and__0'6" [71 :any "no-axiom ="] [72 :if [73 :var "and__0'6"] [74 :any "no-axiom ="] [75 :var "and__0'6"]]] [76 :if [77 :var "or__6"] [78 :var "or__6"] [79 :let "or__7" [80 :let "and__0'7" [81 :any "no-axiom ="] [82 :if [83 :var "and__0'7"] [84 :any "no-axiom ="] [85 :var "and__0'7"]]] [86 :if [87 :var "or__7"] [88 :var "or__7"] [89 :let "or__8" [90 :let "and__0'8" [91 :any "no-axiom ="] [92 :if [93 :var "and__0'8"] [94 :any "no-axiom ="] [95 :var "and__0'8"]]] [96 :if [97 :var "or__8"] [98 :var "or__8"] [99 :let "and__0'9" [100 :any "no-axiom ="] [101 :if [102 :var "and__0'9"] [103 :any "no-axiom ="] [104 :var "and__0'9"]]]]]]]]]]]]]]]]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

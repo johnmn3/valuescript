@@ -1,8 +1,7 @@
-+
-<
-=
+clojure.core/merge
 form-count
 form-nth
+list
 reader-symbol-name
 reader-symbol-ns
 reader-symbol?
@@ -15,6 +14,13 @@ vs.analyzer/reader-accum-push
 vs.analyzer/to-string
 vs.analyzer/vs-analyze
 vs.analyzer/vs-compile-error!
+vs.core/num-add
+vs.core/num-equals
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core
 vs.macros/when-core

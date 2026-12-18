@@ -1,9 +1,7 @@
-+
-<
-=
+clojure.core/merge
 conj
-count
 into
+list
 nil?
 nth
 reduce
@@ -15,5 +13,13 @@ vs.analyzer/ty-in?
 vs.analyzer/ty-print
 vs.analyzer/ty-str-lt
 vs.analyzer/ty-var?
+vs.core/char-count
+vs.core/num-add
+vs.core/num-equals
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core

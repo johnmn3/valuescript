@@ -2,13 +2,32 @@ vs-record 1
 name vs.analyzer-scope/-nameset-has?
 source src/vs/analyzer_scope.vs
 span sha256:1f3519397d7bdee686428c655277370d6d1a1064e2d88e4ad7847c1259f78d52 478
-module fn fn.wasm sha256:808d614581cf35b3e4bc2650e3413a052f2bcc781e004a3bcf6660cf0ba78242 1552 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:abdff0171632e805bbf03f914f364e7f1477d6b8da1ef6dc55fcb244dcd5e485 5283 kind=1
+module meta meta.wasm sha256:a5580bb9dc130f69973c0bb44d7e5ad20478b3d78897ed3e147f76c308a2eaef 1107 kind=0
+leaf fn 0 "vs.core/num-sub"
 leaf fn 1 "vs.analyzer-scope/-name-hash"
+leaf fn 2 "vs.core/num-bnot"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer-scope/-nameset-has?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-nameset-has?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "does hashed name set s (0: empty) hold name k \xe2\x80\x94 one probe chain, not a scan. MEASURED why: the defs set was a flat\x0a   list copied whole on every add and scanned by content on every lookup, and the analyzer asks it for most symbols it\x0a   resolves, so a resident session's analysis of a form grew with the defs before it (3.5 -> 14 ms per tiny defn over\x0a   2,000 forms)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01s"
+leaf meta 12 "\x01k"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.analyzer-scope/-nameset-probe
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/-nameset-has?" ["s" "k"] [1 :if [2 :any "no-axiom ="] [3 :const :false] [4 :any "no-axiom not"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

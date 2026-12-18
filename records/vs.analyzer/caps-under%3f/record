@@ -1,0 +1,27 @@
+vs-record 1
+name vs.analyzer/caps-under?
+source src/vs/analyzer.vs
+span sha256:6ced6d1a2dc21fed4beadf2edaf0fb0902f8ff3eebd155cf452b10bacafa1cb0 105
+module fn fn.wasm sha256:179a4e5950da4d60abea2896566e7f3f177ba9ff1a89da1e00b67c6e534b4ffd 651 kind=1
+module meta meta.wasm sha256:342ed70de4956b96e4caf27febee256ba9aa84193df92c53cf1c9cf4f99c895e 677 kind=0
+leaf fn 0 "/"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "str"
+leaf meta 0 "vs.analyzer/caps-under?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01caps-under?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "\x01prefix"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0 :string] [:any [:no-summary "string-starts-with?"]]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

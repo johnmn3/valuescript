@@ -1,18 +1,32 @@
 vs-record 1
 name vs.analyzer/ksr-defn-parts
 source src/vs/analyzer.vs
-span sha256:a55b1dfc81baeffe9ee1873b94964665a091dcb2567e4ff5ff235042e34501d6 391
-module fn fn.wasm sha256:3610d7c371581e074bfdf687c23ac7de1452c16acbcb67435e9cd12c9c380eb6 1344 kind=1
+span sha256:5d79e906bbac30b69ba373f497362d4393c0687640c89029df8401e43213a395 415
+module fn fn.wasm sha256:8994530e33ade50bdce9fddf70bc2c6470dbf91ae2c62cc91868bf5d7955f247 1791 kind=1
+module meta meta.wasm sha256:00ce614ae266678f183e5b609eaf957cc9b36cf4772ba543bb7ab6b00c5a9294 669 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
-leaf fn 2 "vs.analyzer/reader-accum-new"
-leaf fn 3 "vs.analyzer/reader-accum-push"
-leaf fn 4 "vs.analyzer/make-vector"
-leaf fn 5 "vs.analyzer/accumulator-3"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.analyzer/reader-accum-new"
+leaf fn 5 "vs.analyzer/reader-accum-push"
+leaf fn 6 "vs.analyzer/make-vector"
+leaf fn 7 "vs.analyzer/accumulator-3"
+leaf meta 0 "vs.analyzer/ksr-defn-parts"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ksr-defn-parts"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-acc-from
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ksr-defn-parts" ["form"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "nm" [4 :any "no-axiom form-nth"] [5 :loop [["i" [6 :const 2]]] [7 :if [8 :any "no-axiom <"] [9 :let "x" [10 :any "no-axiom form-nth"] [11 :if [12 :any "no-axiom form-vector?"] [13 :call "vs.analyzer/make-vector" [14 :call "vs.analyzer/accumulator-3" [15 :var "nm"] [16 :var "x"] [17 :call "vs.analyzer/make-vector" [18 :call "vs.analyzer/f1-acc-from" [19 :var "form"] [20 :any "no-axiom +"] [21 :var "n"]]]]] [22 :if [23 :let "or__0" [24 :any "no-axiom js-string?"] [25 :if [26 :var "or__0"] [27 :var "or__0"] [28 :any "no-axiom form-map?"]]] [29 :recur [30 :any "no-axiom +"]] [31 :const nil]]]] [32 :const nil]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

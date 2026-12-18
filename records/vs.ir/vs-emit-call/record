@@ -3,14 +3,26 @@ name vs.ir/vs-emit-call
 source src/vs/ir.vs
 span sha256:d7ca69b01c292cfc10b7218c8ee6b78ebf670682a697fda7009b63dd51f2108a 142
 module fn fn.wasm sha256:f434cf8c62cd0db30b6205e6c75cae9ee9c98bf5508439b4077b3a91ae8c7a94 598 kind=1
+module meta meta.wasm sha256:5a4a924e15a93a53317e12185772466065f973392a562ab9b528eb7f7a656a18 657 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "fn"
 leaf fn 2 "vs.ir/vs-emit-ir-inner"
 leaf fn 3 "args"
 leaf fn 4 "vs.ir/vs-emit-children"
+leaf meta 0 "vs.ir/vs-emit-call"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.ir"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-emit-call"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01analyzed"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "form-nth"]]] [:any [:no-summary "vs.ir/ir-call-create"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.ir/vs-emit-call" ["analyzed"] [1 :call "vs.ir/ir-call-create" [2 :call "vs.ir/vs-emit-ir-inner" [3 :any "op interop-prop"]] [4 :call "vs.ir/vs-emit-children" [5 :any "op interop-prop"]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,4 +1,10 @@
+clojure.core/merge
+list
 vs.core/flat-map-key
 vs.core/flat-map-row-g
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
 vs.core/rt-map-entry
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

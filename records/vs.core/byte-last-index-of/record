@@ -3,15 +3,28 @@ name vs.core/byte-last-index-of
 source src/vs/core.vs
 span sha256:1ddb18ed68f9f9c3b248c3534ddbafa166d250a25097f7984b8504a6b36c294b 73
 module fn fn.wasm sha256:e95d623243752fc042f926e0346ca51eab2b385e7fb7f54b016573dffa468dcb 736 kind=1
+module meta meta.wasm sha256:34983ea91dc39aceeb3139d953407b1dfea96d293399cefe7d9e87508d5564a3 678 kind=0
 leaf fn 0 "vs.core/rt-str?"
 leaf fn 1 "vs.core/rt-str-find-last"
 leaf fn 2 "vs.core/rt-char?"
 leaf fn 3 "str"
 leaf fn 4 "vs.core/prog-h-cast-error"
+leaf meta 0 "vs.core/byte-last-index-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01byte-last-index-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01x"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--clojure-string--last-index-of
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-str-find-last"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/byte-last-index-of" ["s" "x"] [1 :any "no-axiom vs.core/prog--clojure-string--last-index-of"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

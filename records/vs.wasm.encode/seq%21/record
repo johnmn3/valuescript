@@ -2,13 +2,38 @@ vs-record 1
 name vs.wasm.encode/seq!
 source src/vs/wasm/encode.vs
 span sha256:8eadfce69b2b7c7a9f0b9adbd4360f6eb1820c8bf47374e725f1bd2522483b5d 309
-module fn fn.wasm sha256:89378482beb4dbe3da3a2c6f34f24bcb9b64b42ce4710b6fce368daa89a004bd 650 kind=1
-leaf fn 0 "vs.compiler-utils/form-count"
-leaf fn 1 "vs.compiler-utils/form-nth"
-leaf fn 2 "vs.wasm.encode/enc!"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Join :keyword t1 :string] [:Join :nil [:or :nil t1] t2] [:Join :nil t2 t3] [:Join [:or :nil :string] t5 t4] [:Join [:or :nil t1] :nil [:or :nil :string]] [:Join [:or :nil t1] [:or :nil :string] [:any [:no-summary "vs.compiler-utils/form-nth"]]] [:Join [:or :nil t1] t5 t6] [:Join t1 :nil t7] [:Join t1 [:or :nil t1] [:or :nil t1]] [:Join t1 t7 t5] [:Join t4 [:or :nil :string] [:or :nil :string]]] [:fn [[t0 :string :long [:or :nil t1] [:any [:no-summary "vs.compiler-utils/form-conj"]]] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/seq!" ["st" "form" "start" "hint" "labels"] [1 :let "n" [2 :call "vs.compiler-utils/form-count" [3 :var "form"]] [4 :loop [["i" [5 :var "start"]]] [6 :if [7 :any "no-axiom <"] [8 :let "_" [9 :call "vs.wasm.encode/enc!" [10 :var "st"] [11 :call "vs.compiler-utils/form-nth" [12 :var "form"] [13 :var "i"]] [14 :var "hint"] [15 :var "labels"]] [16 :recur [17 :any "no-axiom inc"]]] [18 :const nil]]]]]
-cost none :callee 2
+module fn fn.wasm sha256:bb4448e9f1b2f9d8e2ca10f1b7d92aca01d2cb6fa62488e61ca8aa41ee5f40ae 1367 kind=1
+module meta meta.wasm sha256:2ec55400b72326ba2f52475f85cf8db89238075fa1c9634f0ed4124e72294aec 949 kind=0
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.form-runtime/formNth"
+leaf fn 3 "vs.wasm.encode/enc!"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.core/num-inc"
+leaf meta 0 "vs.wasm.encode/seq!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01seq!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "form's elements from index start, one after another, as vs-to-wat writes a block's or a loop's body: each as it is,\x0a   nothing dropped"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01st"
+leaf meta 12 "\x01form"
+leaf meta 13 "\x01start"
+leaf meta 14 "\x01hint"
+leaf meta 15 "\x01labels"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "\x02:private"
+leaf meta 18 "zipmap"
+leaf meta 19 "list"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/form-count
+inline vs.compiler-utils/form-nth
+type 1 [:all [t0] [] [:fn [[t0 :string :long [:any [:no-summary "vs.form-runtime/formNth"]] [:any [:no-summary "vs.form-runtime/makeList"]]] :nil]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

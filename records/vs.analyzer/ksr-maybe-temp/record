@@ -1,23 +1,37 @@
 vs-record 1
 name vs.analyzer/ksr-maybe-temp
 source src/vs/analyzer.vs
-span sha256:c20bc787c121273f77afaee2fe6693b25b9331900ed634cb5103b63881437ad9 289
-module fn fn.wasm sha256:8e125d6f948c66cf3a5c0df826b755d6d590f80a989307edf0322ebc365d9f38 1288 kind=1
+span sha256:e9fe506b924514a2c6dc7761842dfd642edccef3522fb73e7e27739fee301de1 337
+module fn fn.wasm sha256:f7d17913804ddb8b48dcc7a84884a3b73e0871395c82ca7eee2b0ada2c8aa8e9 1201 kind=1
+module meta meta.wasm sha256:88fdbcf9e36acce9598c80d4d8ecc4eeb35f5700c5e29556f7eba477a1256a42 688 kind=0
 leaf fn 0 "vs.analyzer/form-set?"
 leaf fn 1 "vs.analyzer/ksr-temps"
 leaf fn 2 "lookup-value"
 leaf fn 3 "deref"
-leaf fn 4 "reset!"
-leaf fn 5 "ksr$t"
-leaf fn 6 "str"
-leaf fn 7 "vs.analyzer/reader-symbol"
-leaf fn 8 "vs.analyzer/reader-accum-push"
-leaf fn 9 "vs.analyzer/accumulator-2"
-leaf fn 10 "vs.analyzer/make-vector"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "reset!"
+leaf fn 6 "ksr$t"
+leaf fn 7 "str"
+leaf fn 8 "vs.analyzer/reader-symbol"
+leaf fn 9 "vs.analyzer/reader-accum-push"
+leaf fn 10 "vs.analyzer/accumulator-2"
+leaf fn 11 "vs.analyzer/make-vector"
+leaf meta 0 "vs.analyzer/ksr-maybe-temp"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ksr-maybe-temp"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bindings"
+leaf meta 10 "\x01form"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ksr-temp!
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ksr-maybe-temp" ["bindings" "form"] [1 :if [2 :let "or__0" [3 :any "no-axiom form-list?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "or__1" [8 :any "no-axiom form-vector?"] [9 :if [10 :var "or__1"] [11 :var "or__1"] [12 :let "or__2" [13 :any "no-axiom form-map?"] [14 :if [15 :var "or__2"] [16 :var "or__2"] [17 :call "vs.analyzer/form-set?" [18 :var "form"]]]]]]]] [19 :let "t" [20 :call "vs.analyzer/ksr-temp!"] [21 :call "vs.analyzer/make-vector" [22 :call "vs.analyzer/accumulator-2" [23 :call "vs.analyzer/reader-accum-push" [24 :call "vs.analyzer/reader-accum-push" [25 :var "bindings"] [26 :var "t"]] [27 :var "form"]] [28 :var "t"]]]] [29 :call "vs.analyzer/make-vector" [30 :call "vs.analyzer/accumulator-2" [31 :var "bindings"] [32 :var "form"]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

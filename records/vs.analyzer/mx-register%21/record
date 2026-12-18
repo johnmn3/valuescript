@@ -1,29 +1,46 @@
 vs-record 1
 name vs.analyzer/mx-register!
 source src/vs/analyzer.vs
-span sha256:897fb74db34f0e68a360a17d93abeb6a0c266a7ad0e1c57295d7a48f62feb51a 377
-module fn fn.wasm sha256:1c3dd2659547971e7757299bf17e07e21bed63432d06bf5f6ce1ee832f8f925d 2678 kind=1
-leaf fn 0 "/"
-leaf fn 1 "syntax-quote"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.analyzer/mx-special-macro?"
-leaf fn 4 "lookup-value"
-leaf fn 5 "reset!"
-leaf fn 6 "vs.analyzer/mx-table"
-leaf fn 7 "deref"
-leaf fn 8 "vs.analyzer/reader-accum-new"
-leaf fn 9 "form-count"
-leaf fn 10 "js-nth"
-leaf fn 11 "vs.analyzer/reader-accum-push"
-leaf fn 12 "identity"
-leaf fn 13 "vs.analyzer/make-list"
+span sha256:4dd0666e267cff1103b4c8751aa53222fd472696032abe5b87f01af1de0bf8ea 413
+module fn fn.wasm sha256:339e53524033cac04db58f6b2de39ee739516bc4087e844f8268b1e4af1c54cf 2989 kind=1
+module meta meta.wasm sha256:9114d6d8ac44bb339ce89119d6863f85fb5f457351e56cc4c9b5060ed5520eaa 684 kind=0
+leaf fn 0 "vs.core/num-sub"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "/"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "syntax-quote"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.analyzer/mx-special-macro?"
+leaf fn 7 "lookup-value"
+leaf fn 8 "reset!"
+leaf fn 9 "vs.analyzer/mx-table"
+leaf fn 10 "deref"
+leaf fn 11 "vs.analyzer/reader-accum-new"
+leaf fn 12 "form-count"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "js-nth"
+leaf fn 15 "vs.analyzer/reader-accum-push"
+leaf fn 16 "identity"
+leaf fn 17 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/mx-register!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mx-register!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01qname"
+leaf meta 10 "\x01arities"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/mx-acc-from
 inline vs.analyzer/mx-args2
 inline vs.analyzer/special-form-name?
 inline vs.analyzer/str-last-slash
 type 1 [:all [t0] [] [:fn [[:string t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/mx-register!" ["qname" "arities"] [1 :let "_" [2 :if [3 :call "vs.analyzer/special-form-name?" [4 :any "no-axiom substring-from"]] [5 :any "dom reset!"] [6 :const nil]] [7 :let "cur" [8 :any "dom deref"] [9 :let "a" [10 :if [11 :any "no-axiom nil?"] [12 :call "vs.analyzer/reader-accum-new"] [13 :call "vs.analyzer/mx-acc-from" [14 :var "cur"] [15 :const 0] [16 :any "no-axiom form-count"]]] [17 :let "_'1" [18 :any "dom reset!"] [19 :const nil]]]]]]
-cost none :any 4
 layout value collection
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

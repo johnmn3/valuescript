@@ -1,12 +1,13 @@
 vs-record 1
 name vs.analyzer/java-sync-form
 source src/vs/analyzer.vs
-span sha256:c2acb5ed4401e58d9af701b77bbf2658b1e3b938b077fd00cff75c5e1c1fe7d7 854
-module fn fn.wasm sha256:94a2d8b82edc2c90f78adc017548a4f2d42fc89079e281e23da99bc29cc7c25f 2763 kind=1
+span sha256:e7a3d26f0854204a365185998eab906f0774683f30cbefe9afd7b0553949a6be 1022
+module fn fn.wasm sha256:16a9addab13c6fe167b9611aa9ceaf3c7b4aa664b9427cf0740c14f242c96191 3797 kind=1
+module meta meta.wasm sha256:43d12bce82f9e08f55ccd106111e477ed059341dc928095d8b896e4950713a86 684 kind=0
 leaf fn 0 "locking"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "form-count"
-leaf fn 3 "greater-than"
+leaf fn 3 "vs.core/num-gt"
 leaf fn 4 "let"
 leaf fn 5 "vs.analyzer/reader-symbol"
 leaf fn 6 "lockee__"
@@ -15,17 +16,31 @@ leaf fn 8 "vs.analyzer/reader-accum-new"
 leaf fn 9 "vs.analyzer/reader-accum-push"
 leaf fn 10 "vs.analyzer/make-vector"
 leaf fn 11 "try"
-leaf fn 12 "finally"
-leaf fn 13 "vs.analyzer/make-list"
-leaf fn 14 "if"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/num-lt"
+leaf fn 14 "finally"
+leaf fn 15 "vs.analyzer/make-list"
+leaf fn 16 "if"
+leaf meta 0 "vs.analyzer/java-sync-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01java-sync-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01head"
+leaf meta 10 "\x01form"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/form-slice
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/java-sync-form" ["head" "form"] [1 :if [2 :let "and__0" [3 :any "no-axiom ="] [4 :if [5 :var "and__0"] [6 :any "no-axiom >"] [7 :var "and__0"]]] [8 :call "vs.analyzer/make-list" [9 :call "vs.analyzer/accumulator-3" [10 :call "vs.analyzer/reader-symbol" [11 :const :other]] [12 :call "vs.analyzer/make-vector" [13 :call "vs.analyzer/accumulator-2" [14 :call "vs.analyzer/reader-symbol" [15 :const :other]] [16 :any "no-axiom form-nth"]]] [17 :call "vs.analyzer/make-list" [18 :call "vs.analyzer/__vs-jsConcat" [19 :call "vs.analyzer/accumulator-1" [20 :call "vs.analyzer/reader-symbol" [21 :const :other]]] [22 :call "vs.analyzer/__vs-jsConcat" [23 :call "vs.analyzer/form-slice" [24 :var "form"] [25 :const 2]] [26 :call "vs.analyzer/accumulator-1" [27 :call "vs.analyzer/make-list" [28 :call "vs.analyzer/accumulator-2" [29 :call "vs.analyzer/reader-symbol" [30 :const :other]] [31 :const :false]]]]]]]]] [32 :call "vs.analyzer/make-list" [33 :call "vs.analyzer/accumulator-3" [34 :call "vs.analyzer/reader-symbol" [35 :const :other]] [36 :call "vs.analyzer/make-vector" [37 :call "vs.analyzer/accumulator-2" [38 :call "vs.analyzer/reader-symbol" [39 :const :other]] [40 :any "no-axiom form-nth"]]] [41 :call "vs.analyzer/make-list" [42 :call "vs.analyzer/accumulator-3" [43 :call "vs.analyzer/reader-symbol" [44 :const :other]] [45 :const :false] [46 :const :false]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

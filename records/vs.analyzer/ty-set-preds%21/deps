@@ -1,3 +1,5 @@
+clojure.core/merge
+list
 reset!
 vs.analyzer/ty-gz-pre
 vs.analyzer/ty-lo2
@@ -6,4 +8,8 @@ vs.analyzer/ty-quiet
 vs.analyzer/ty-seen
 vs.analyzer/ty-settled
 vs.analyzer/ty-ss
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

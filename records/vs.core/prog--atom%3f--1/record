@@ -1,15 +1,27 @@
 vs-record 1
 name vs.core/prog--atom?--1
 source src/vs/core.vs
-span sha256:288e0548aad689f4cb79e6a15af0786d89ec4a53055d4321a5a8d59ee5b0396a 85
+span sha256:8e96932db01dec961c8cdd3177912d864d4bdff336585d3173325fea17d4d8ed 101
 module fn fn.wasm sha256:2905494fa8e6a90d819db4736970f045cd93db2fda9f02d50364840c9048da8c 520 kind=1
+module meta meta.wasm sha256:994f6a576cab468783895d2bf6ddca4bdbafaa3e09c62cdb212c05e785be11c9 658 kind=0
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"
 leaf fn 2 "vs.core/rt-atom-meta-get"
 leaf fn 3 "vs.core/rt-nil?"
+leaf meta 0 "vs.core/prog--atom?--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--atom?--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-nil?"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--atom?--1" ["x"] [1 :if [2 :any "no-axiom vs.core/-atom?"] [3 :any "no-axiom vs.core/rt-nil?"] [4 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

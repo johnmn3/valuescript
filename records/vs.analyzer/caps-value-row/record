@@ -1,0 +1,48 @@
+vs-record 1
+name vs.analyzer/caps-value-row
+source src/vs/analyzer.vs
+span sha256:77f3e68e90b77e531f7ba67e308e736d483a387261d86a2be2733df86a81d627 796
+module fn fn.wasm sha256:154c6f22ff2c83c0152012799af8508e9648a93ccd361bdd46e2581e04b759b6 2843 kind=1
+module meta meta.wasm sha256:5fc2e3d592c668e46d0ca4153411b52a4853e0ad3e43e2b8f3288b3b635ac8d7 696 kind=0
+leaf fn 0 "vs.analyzer/caps-binders"
+leaf fn 1 "vs.analyzer/caps-value-syms"
+leaf fn 2 "vs.core/rt-setof-own"
+leaf fn 3 "vs.core/rt-count-raw"
+leaf fn 4 "vs.core/char-count"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "nth"
+leaf fn 7 "contains?"
+leaf fn 8 "/"
+leaf fn 9 "str"
+leaf fn 10 "vs.analyzer-scope/nsc-name"
+leaf fn 11 "vs.analyzer/eo-entries-of"
+leaf fn 12 "vs.analyzer/caps-row-of"
+leaf fn 13 "caps"
+leaf fn 14 "keyword"
+leaf fn 15 "get"
+leaf fn 16 "vec"
+leaf fn 17 "vs.core/rt-set-assoc"
+leaf fn 18 "identity"
+leaf fn 19 "vs.analyzer/caps-label-of"
+leaf fn 20 "vs.analyzer/caps-csv-names"
+leaf fn 21 "vs.core/rt-drop-own"
+leaf meta 0 "vs.analyzer/caps-value-row"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01caps-value-row"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01ns"
+leaf meta 11 "\x01locals"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline vs.analyzer/caps-set-into
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 t1] [:any [:no-summary "vs.core/rt-setof-own"]]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,14 +2,36 @@ vs-record 1
 name vs.analyzer/lu-use-from
 source src/vs/analyzer.vs
 span sha256:59fc6602284592999ffbc3e3beded0d2b3fe6f2aaaa9c9b97834a5bee4ddf62f 168
-module fn fn.wasm sha256:721ea6f0a4fd1a49963940915da3936e4f7f22097c84105e501c39305af96a85 797 kind=1
+module fn fn.wasm sha256:42b8cc37438adfa4da66243c94daa69587d19ffd679ef688ee9b2ea045817f19 1713 kind=1
+module meta meta.wasm sha256:c9c55277eb04d3a9887d9b12e20bcb5e4efe5db2a0a8a0b7f14cf2a518cea7cb 726 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "vs.analyzer/lu-use"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/lu-use"
+leaf fn 5 "vs.core/num-gt"
+leaf fn 6 "vs.core/num-add"
+leaf meta 0 "vs.analyzer/lu-use-from"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lu-use-from"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01i"
+leaf meta 11 "\x01x"
+leaf meta 12 "\x01ns"
+leaf meta 13 "\x01scope"
+leaf meta 14 "\x01lp"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/lu-max
-type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "form-nth"]] :long t0 [:or :nil t1] [:or :nil t2] :nil] :long]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/lu-use-from" ["f" "i" "x" "ns" "scope" "lp"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["j" [4 :var "i"]] ["u" [5 :const 0]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :any "no-axiom +"] [10 :call "vs.analyzer/lu-max" [11 :var "u"] [12 :call "vs.analyzer/lu-use" [13 :any "no-axiom form-nth"] [14 :var "x"] [15 :var "ns"] [16 :var "scope"] [17 :const :false] [18 :var "lp"]]]] [19 :var "u"]]]]]
-cost none :any 2
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] :long t0 [:or :nil t1] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] :nil] :long]]]
+typed 0 any,any,any,any,any,any>long fn$t0
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

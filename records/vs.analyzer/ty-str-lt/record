@@ -2,15 +2,29 @@ vs-record 1
 name vs.analyzer/ty-str-lt
 source src/vs/analyzer.vs
 span sha256:d927a7979a198f9eef7cecef9bd3804b8428ec1cb86cff448a38b2404d2835e3 353
-module fn fn.wasm sha256:cf329b2081d09a6544113690b60cf03b185824f6ce3645b7ceb8efbfccdfbbdd 842 kind=1
-leaf fn 0 "count"
-leaf fn 1 "vs.core/rt-scope-open-mark"
-leaf fn 2 "charCodeAt"
-leaf fn 3 "less-than"
+module fn fn.wasm sha256:3a5dd4e7a1b0417155a7d50209f9b7b4453510cf568e05d72856ff35e90ec5f0 1264 kind=1
+module meta meta.wasm sha256:3f45365b849ca873488bb493b78beeeacacf8f4dffb46b61a7fb16b9a460d3c0 668 kind=0
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-scope-open-mark"
+leaf fn 3 "charCodeAt"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf meta 0 "vs.analyzer/ty-str-lt"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-str-lt"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [[:Counted t0] [:Counted t1]] [:fn [[t0 t1] :boolean]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-str-lt" ["a" "b"] [1 :let "na" [2 :any "no-axiom count"] [3 :let "nb" [4 :any "no-axiom count"] [5 :let "n" [6 :if [7 :any "no-axiom <"] [8 :var "na"] [9 :var "nb"]] [10 :loop [["i" [11 :const 0]]] [12 :if [13 :any "no-axiom <"] [14 :let "ca" [15 :any "op interop"] [16 :let "cb" [17 :any "op interop"] [18 :if [19 :any "no-axiom <"] [20 :const :true] [21 :if [22 :any "no-axiom >"] [23 :const :false] [24 :recur [25 :any "no-axiom +"]]]]]] [26 :any "no-axiom <"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

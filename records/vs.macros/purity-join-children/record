@@ -2,18 +2,36 @@ vs-record 1
 name vs.macros/purity-join-children
 source src/vs/macros.vs
 span sha256:6a852089bd2514949685a1bf48e1e8a9956c8edce9c1b281161a810d2a99823d 292
-module fn fn.wasm sha256:5b23594be9fe9e94b49975c350e14208bbc9928c869150b382a92ed47e770551 1135 kind=1
+module fn fn.wasm sha256:50d0ab8c49f53e5fc65402d2f13d23c2c26ea3830e08b712f0e205b97b5a8ec4 2785 kind=1
+module meta meta.wasm sha256:d18c574a236b2421f6f04ad310d88ebe8b8742e22debb12efc5c961368c8976a 722 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "pure"
-leaf fn 2 "vs.macros/-fnth"
-leaf fn 3 "vs.macros/purity-infer"
-leaf fn 4 "vs.macros/purity-join"
-leaf fn 5 "impure"
-leaf fn 6 "vs.macros/-strict-eq"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.macros/-fnth"
+leaf fn 4 "vs.macros/purity-infer"
+leaf fn 5 "vs.macros/purity-join"
+leaf fn 6 "impure"
+leaf fn 7 "vs.macros/-strict-eq"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.core/num-add"
+leaf meta 0 "vs.macros/purity-join-children"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01purity-join-children"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01i"
+leaf meta 11 "\x01locals"
+leaf meta 12 "\x01cache"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[[:any [:interop "undefined"]] :long [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] [:or :nil :string]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/purity-join-children" ["form" "i" "locals" "cache"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "form"]] [4 :loop [["j" [5 :var "i"]] ["v" [6 :const :other]]] [7 :if [8 :any "no-axiom <"] [9 :let "v2" [10 :call "vs.macros/purity-join" [11 :var "v"] [12 :call "vs.macros/purity-infer" [13 :call "vs.macros/-fnth" [14 :var "form"] [15 :var "j"]] [16 :var "locals"] [17 :var "cache"]]] [18 :if [19 :call "vs.macros/-val-eq" [20 :var "v2"] [21 :const :other]] [22 :const :other] [23 :recur [24 :any "no-axiom +"] [25 :var "v2"]]]] [26 :var "v"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,21 +2,34 @@ vs-record 1
 name vs.jit-wasm/w4-fixed-native?
 source src/vs/jit_wasm.vs
 span sha256:97c3bcbb0c5fd94f5f6eb5cbd6ee6b7bf29e31589525ea203cfe7602bcf59054 774
-module fn fn.wasm sha256:8056400eda3df356a81772c4b623e6852fd018f4860d7ce97085de6c76100bf6 1558 kind=1
+module fn fn.wasm sha256:45355b0c26ff9199d10e59fed245cb7f820bec326655221ac563b0e83b9a4783 2043 kind=1
+module meta meta.wasm sha256:682a61dc616d53a7bcc9d65378363bd4e8674ce2911e5138449d1cf024ca5909 673 kind=0
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/closed-count"
-leaf fn 3 "values-equal"
-leaf fn 4 "variadic"
-leaf fn 5 "vs.jit-wasm/body-has-coll"
-leaf fn 6 "vs.jit-wasm/body-has-value-self-ref"
-leaf fn 7 "vs.jit-wasm/self-call-arity-ok"
-leaf fn 8 "vs.jit-wasm/w4-params-dense?"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "variadic"
+leaf fn 6 "vs.jit-wasm/body-has-coll"
+leaf fn 7 "vs.jit-wasm/body-has-value-self-ref"
+leaf fn 8 "vs.jit-wasm/self-call-arity-ok"
+leaf fn 9 "vs.jit-wasm/w4-params-dense?"
+leaf meta 0 "vs.jit-wasm/w4-fixed-native?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w4-fixed-native?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-params-nil?
 inline vs.jit-wasm/ir-variadic?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w4-fixed-native?" ["node"] [1 :let "and__0" [2 :any "no-axiom not"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom ="] [7 :if [8 :var "and__1"] [9 :let "and__2" [10 :any "no-axiom not"] [11 :if [12 :var "and__2"] [13 :let "and__3" [14 :any "no-axiom not"] [15 :if [16 :var "and__3"] [17 :let "and__4" [18 :any "no-axiom not"] [19 :if [20 :var "and__4"] [21 :let "and__5" [22 :call "vs.jit-wasm/self-call-arity-ok" [23 :var "node"]] [24 :if [25 :var "and__5"] [26 :call "vs.jit-wasm/w4-params-dense?" [27 :var "node"]] [28 :var "and__5"]]] [29 :var "and__4"]]] [30 :var "and__3"]]] [31 :var "and__2"]]] [32 :var "and__1"]]] [33 :var "and__0"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

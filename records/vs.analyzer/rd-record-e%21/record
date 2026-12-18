@@ -1,22 +1,38 @@
 vs-record 1
 name vs.analyzer/rd-record-e!
 source src/vs/analyzer.vs
-span sha256:622dc6c8369c36fe0d4d8d08f0a025778ba106fa563ec494301ea44674be2745 504
-module fn fn.wasm sha256:0410b00997b56653476d5f84dd3eaa911ad10faf09bd1fa1f560f4dc8f452e51 1274 kind=1
+span sha256:6e830224ed81bb7dff9b0a81cb74ef1abc97874b067c6be9182a07234db2f111 552
+module fn fn.wasm sha256:0e35114cf35101ab4d1a89da9b01a924a8297afab83c7de2f7021da57ae5a94b 2790 kind=1
+module meta meta.wasm sha256:a26e33f46bf843012f8d203f2ad9dd33e5c9581bd7f5352deb9ead26006f0f97 693 kind=0
 leaf fn 0 "vs.analyzer/rd-vars"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.analyzer/reader-accum-new"
 leaf fn 4 "vs.analyzer/make-vector"
 leaf fn 5 "form-count"
-leaf fn 6 "js-nth"
-leaf fn 7 "values-equal"
-leaf fn 8 "vs.analyzer/reader-accum-push"
-leaf fn 9 "reset!"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "js-nth"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "vs.analyzer/reader-accum-push"
+leaf fn 11 "reset!"
+leaf meta 0 "vs.analyzer/rd-record-e!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rd-record-e!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "\x01nsn"
+leaf meta 11 "\x01entry"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/rd-vars-vec
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/rd-record-e!" ["nm" "nsn" "entry"] [1 :let "old" [2 :call "vs.analyzer/rd-vars-vec"] [3 :let "n" [4 :any "no-axiom form-count"] [5 :let "_" [6 :any "dom reset!"] [7 :const nil]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

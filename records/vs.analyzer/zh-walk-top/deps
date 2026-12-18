@@ -1,3 +1,5 @@
+clojure.core/merge
+list
 nil?
 reset!
 vs.analyzer/f1-locals0
@@ -6,4 +8,8 @@ vs.analyzer/zh-n
 vs.analyzer/zh-site-vars
 vs.analyzer/zh-top
 vs.analyzer/zh-walk
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

@@ -1,20 +1,33 @@
 vs-record 1
 name vs.core/num-chain
 source src/vs/core.vs
-span sha256:4043760f96613fdcffbe68adea69619d362754826fba8308cd6d059ae595b1b7 185
-module fn fn.wasm sha256:9b39493abec52627a68a5b5147c460052860951404d941540cf8b9c246a40745 1168 kind=1
+span sha256:b06d4d5a899d955a0b2eb213e723f5b0d65a6e3542df1c0a1508b9629e411246 209
+module fn fn.wasm sha256:5b64baf014fdd3340c17b90460c86c828e244bef086f62bd7a15bc935d8eb022 4864 kind=1
+module meta meta.wasm sha256:5f3f107ec7d86e6002ea8a6e2644a3fdd27979b052a138451cb2d49a207a2592 660 kind=0
 leaf fn 0 "vs.core/rt-vcount"
-leaf fn 1 "vs.core/rt-seqat"
-leaf fn 2 "values-equal"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/rt-seqat"
 leaf fn 3 "vs.core/num-lt"
 leaf fn 4 "vs.core/num-gt"
 leaf fn 5 "vs.core/num-le"
 leaf fn 6 "vs.core/num-ge"
 leaf fn 7 "vs.core/num-equals"
+leaf meta 0 "vs.core/num-chain"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01num-chain"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "\x01k"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/num-cmp2
 type 1 [:all [t0 t1] [[:Counted t0]] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/num-chain" ["v" "k"] [1 :let "n" [2 :any "no-axiom vs.core/rt-vcount"] [3 :loop [["i" [4 :const 1]]] [5 :if [6 :any "no-axiom <"] [7 :if [8 :any "no-axiom vs.core/num-cmp2"] [9 :recur [10 :any "no-axiom +"]] [11 :const :false]] [12 :const :true]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

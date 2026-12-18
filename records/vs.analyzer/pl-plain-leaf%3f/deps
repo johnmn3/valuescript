@@ -1,0 +1,12 @@
+clojure.core/merge
+list
+reader-keyword?
+reader-symbol?
+vs.analyzer/__vs-isNumberForm
+vs.analyzer/f1-fn-lit-form?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core
+vs.macros/or-core

@@ -2,15 +2,27 @@ vs-record 1
 name vs.jit-wasm/interop-target-is-runtime
 source src/vs/jit_wasm.vs
 span sha256:10cca428b9a920bcfe74ed62d63415dfb2306ca27ea7e242734d06af288fc5f0 83
-module fn fn.wasm sha256:a212f6b410c4d87468cf7216f94cb8e83638444982a04d4436f0ddda04e16696 424 kind=1
+module fn fn.wasm sha256:ca36a9e4bc44c8e855e75b1e0cc7fa30fc869cf74be4556219243dffbf206533 460 kind=1
+module meta meta.wasm sha256:4fe70ff5f7d82387fd37c32d8830454ed60a83df511409fdebad6b318bb11103 691 kind=0
 leaf fn 0 "target"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/-wsrn"
 leaf fn 3 "js/$"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
+leaf meta 0 "vs.jit-wasm/interop-target-is-runtime"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01interop-target-is-runtime"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/interop-target-is-runtime" ["node"] [1 :any "no-axiom ="]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

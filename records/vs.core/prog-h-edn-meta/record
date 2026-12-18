@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-edn-meta
 source src/vs/core.vs
-span sha256:5338a13d8756a5a3f2c858ed90ba69d244226dd7deafec79c57123fd2fa8c6ae 866
+span sha256:118a0cc0bf5174e300c3ffd5b865301cddc8b366a3627949ce938f9a83fc2808 954
 module fn fn.wasm sha256:78ac61606f47747edfd42940cf9185049b52806eb5d4e2f249de8a109df9b4e8 2291 kind=1
+module meta meta.wasm sha256:088219449499ba88c500b8eff166fbbd46bcfc6d60f75d6b14094b9394a5b33c 687 kind=0
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-edn-read"
 leaf fn 2 "vs.core/prog--nth--3"
@@ -28,12 +29,25 @@ leaf fn 21 "vs.core/prog--with-meta--2"
 leaf fn 22 "vs.core/rt-vec0"
 leaf fn 23 "vs.core/rt-vconj-lin"
 leaf fn 24 "Metadata can only be applied to IMetas"
+leaf meta 0 "vs.core/prog-h-edn-meta"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-edn-meta"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "\x01i"
+leaf meta 11 "\x01opts"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--string?--1
 inline vs.core/prog--vector--3
 inline vs.core/prog-h-throwable
 type 1 [:all [t0 t1 t2 t3] [[:Get t1 [:key :default] t2] [:Get t1 [:key :readers] t3]] [:fn [[t0 :nil t1] [:any [:no-summary "vs.core/rt-vconj-lin"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-edn-meta" ["v" "i" "opts"] [1 :let "r" [2 :any "no-axiom vs.core/prog-h-edn-read"] [3 :let "m0" [4 :any "no-axiom vs.core/prog--nth--3"] [5 :let "m" [6 :if [7 :any "no-axiom vs.core/rt-kw?"] [8 :any "no-axiom vs.core/prog--assoc--3"] [9 :if [10 :if [11 :any "no-axiom vs.core/rt-sym?"] [12 :const :true] [13 :any "no-axiom vs.core/prog--string?--1"]] [14 :any "no-axiom vs.core/prog--assoc--3"] [15 :if [16 :if [17 :op "rt-map?" ["any"] [18 :var "m0"]] [19 :any "no-axiom not"] [20 :const :false]] [21 :var "m0"] [22 :any "op throw"]]]] [23 :let "r2" [24 :any "no-axiom vs.core/prog-h-edn-read"] [25 :let "x" [26 :any "no-axiom vs.core/prog--nth--3"] [27 :if [28 :if [29 :any "no-axiom vs.core/prog--coll?--1"] [30 :const :true] [31 :any "no-axiom vs.core/rt-sym?"]] [32 :any "no-axiom vs.core/prog--vector--3"] [33 :any "op throw"]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

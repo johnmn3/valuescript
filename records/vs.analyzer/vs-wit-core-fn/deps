@@ -1,6 +1,5 @@
-+
-<
->
+clojure.core/merge
+list
 str
 vs.analyzer/accumulator-2
 vs.analyzer/accumulator-3
@@ -11,5 +10,12 @@ vs.analyzer/reader-accum-new
 vs.analyzer/reader-symbol
 vs.analyzer/vs-foreign-body
 vs.analyzer/vs-foreign-leaf
+vs.core/num-add
+vs.core/num-gt
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/when-core

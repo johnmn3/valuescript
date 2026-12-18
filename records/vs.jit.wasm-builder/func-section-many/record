@@ -1,23 +1,53 @@
 vs-record 1
 name vs.jit.wasm-builder/func-section-many
 source src/vs/jit/wasm_builder.vs
-span sha256:27aad5dcfa55552a32cbf5160579b8c0c118d69d90ed47540c1dc38c2c575c1c 1095
-module fn fn.wasm sha256:50d7606d79c4d2aca92a43b57bc9f8e49d702ee57697bb856498f1280e1f323b 2749 kind=1
-leaf fn 0 "count"
-leaf fn 1 "vs.jit.wasm-builder/uleb-size"
-leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-put-byte"
-leaf fn 3 "vs.core/rt-drop-own"
-leaf fn 4 "values-equal"
-leaf fn 5 "nth"
-leaf fn 6 "\x02:ok"
-leaf fn 7 "vs.jit.wasm-builder/patch-uleb5"
+span sha256:7842e3f41d87fc0cbd35a32aecb026496f180e3df47407894d13fcea0295890b 1243
+module fn fn.wasm sha256:0891a82a1f6be7540a1f007a9f9eb08b0869e062444e06100a21ea4a3a79b14d 4327 kind=1
+module meta meta.wasm sha256:20e4290ab84da06b6b2c672564bf6b709054196e238b2baf79ecefcfbd88cc40 709 kind=0
+leaf fn 0 "vs.jit.wasm-builder/meta-pending"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "nth"
+leaf fn 4 "identical?"
+leaf fn 5 "assoc"
+leaf fn 6 "reset!"
+leaf fn 7 "vs.core/rt-drop-own"
+leaf fn 8 "vs.core/rt-count-raw"
+leaf fn 9 "vs.core/char-count"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "conj"
+leaf fn 12 "identity"
+leaf fn 13 "vs.jit.wasm-builder/uleb-size"
+leaf fn 14 "vs.core/num-add"
+leaf fn 15 "vs.jit.wasm-builder/wasm-buffer-put-byte"
+leaf fn 16 "vs.core/num-le"
+leaf fn 17 "vs.core/num-bnot"
+leaf fn 18 "\x02:ok"
+leaf fn 19 "vs.core/num-sub"
+leaf fn 20 "vs.jit.wasm-builder/patch-uleb5"
+leaf meta 0 "vs.jit.wasm-builder/func-section-many"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-builder"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01func-section-many"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01typeidxs0"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline vs.jit.wasm-builder/meta-append
+inline vs.jit.wasm-builder/meta-armed
+inline vs.jit.wasm-builder/meta-func-noted!
+inline vs.jit.wasm-builder/meta-typeidx
 inline vs.jit.wasm-builder/wasm-buffer-byte
 inline vs.jit.wasm-builder/wasm-buffer-length
 inline vs.jit.wasm-builder/wasm-buffer-uleb
 inline vs.jit.wasm-builder/wasm-buffer-uleb5-ph
-type 1 [:all [t0 t1 t2] [[:Counted t1] [:Join t2 :long :long] [:Seqable t1 t2]] [:fn [[t0 t1] :keyword]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-builder/func-section-many" ["mb" "typeidxs"] [1 :let "n" [2 :any "no-axiom count"] [3 :let "content" [4 :any "no-axiom +"] [5 :let "_" [6 :call "vs.jit.wasm-builder/wasm-buffer-byte" [7 :var "mb"] [8 :const 3]] [9 :if [10 :any "no-axiom <="] [11 :let "_'1" [12 :call "vs.jit.wasm-builder/wasm-buffer-byte" [13 :var "mb"] [14 :var "content"]] [15 :let "_'2" [16 :call "vs.jit.wasm-builder/wasm-buffer-uleb" [17 :var "mb"] [18 :var "n"]] [19 :let "_'3" [20 :loop [["i" [21 :const 0]]] [22 :if [23 :any "no-axiom <"] [24 :let "_'4" [25 :call "vs.jit.wasm-builder/wasm-buffer-uleb" [26 :var "mb"] [27 :any "dom nth"]] [28 :recur [29 :any "no-axiom inc"]]] [30 :const nil]]] [31 :const :kw]]]] [32 :let "size-pos" [33 :call "vs.jit.wasm-builder/wasm-buffer-length" [34 :var "mb"]] [35 :let "_'5" [36 :call "vs.jit.wasm-builder/wasm-buffer-uleb5-ph" [37 :var "mb"]] [38 :let "content-start" [39 :call "vs.jit.wasm-builder/wasm-buffer-length" [40 :var "mb"]] [41 :let "_'6" [42 :call "vs.jit.wasm-builder/wasm-buffer-uleb" [43 :var "mb"] [44 :var "n"]] [45 :let "_'7" [46 :loop [["i'1" [47 :const 0]]] [48 :if [49 :any "no-axiom <"] [50 :let "_'8" [51 :call "vs.jit.wasm-builder/wasm-buffer-uleb" [52 :var "mb"] [53 :any "dom nth"]] [54 :recur [55 :any "no-axiom inc"]]] [56 :const nil]]] [57 :let "_'9" [58 :call "vs.jit.wasm-builder/patch-uleb5" [59 :var "mb"] [60 :var "size-pos"] [61 :any "no-axiom -"]] [62 :const :kw]]]]]]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj t2 [:any :ambiguous] t5] [:Conj t2 t3 t4] [:Counted t1] [:Counted t6] [:Join [:tuple] t4 t2] [:Join t1 t5 t6] [:Seqable t1 t3] [:Seqable t6 :long]] [:fn [[t0 t1] :keyword]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

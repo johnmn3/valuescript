@@ -1,14 +1,24 @@
 vs-record 1
 name vs.analyzer/num-ns?
 source src/vs/analyzer.vs
-span sha256:5ab3e2c8413843bc63e4ff8b7606866a596e6a784885ff712a3498ba688c4fe9 71
-module fn fn.wasm sha256:0b3fc948a585b26b5a24c8c218b000ce5d292f4e2957f5f3f8e2cb09d66641eb 666 kind=1
-leaf fn 0 "vs.analyzer-scope/nsc-lang?"
-leaf fn 1 "vs.analyzer/cljs-lowering?"
-inline vs.analyzer/text-chars-ns?
-type 1 [:all [t0] [] [:fn [[t0] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/num-ns?" ["ns"] [1 :let "and__0" [2 :call "vs.analyzer/text-chars-ns?" [3 :var "ns"]] [4 :if [5 :var "and__0"] [6 :any "no-axiom not"] [7 :var "and__0"]]]]
-cost none :callee 2
+span sha256:12e15a7072b8506d043f3d62d41708170276561436592f9b447763389a63b7b9 45
+module fn fn.wasm sha256:0720632c87e973671800887ffa82deb1b489ab3bf340d94f90b414a85d2f4536 452 kind=1
+module meta meta.wasm sha256:ccf29d0f68dfe4bd54040d1252d1c09ec99fd4a3810c9b4249e7b1a71aa3ddaa 653 kind=0
+leaf fn 0 "vs.analyzer/cljs-lowering?"
+leaf meta 0 "vs.analyzer/num-ns?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01num-ns?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ns"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

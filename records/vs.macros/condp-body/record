@@ -2,11 +2,12 @@ vs-record 1
 name vs.macros/condp-body
 source src/vs/macros.vs
 span sha256:5a9d77b339a1f1d15b0736879aa1c79d67d1405a0dc5872e64d385dd18947728 609
-module fn fn.wasm sha256:244d851625858461eb666c177cf20597180bd1acb91ecc00f65de9cbbb2f3887 5632 kind=1
+module fn fn.wasm sha256:2a5d17487a144511f45e9903b64fca7fc65945c04e110f4d9fd7a8a3784f313d 16770 kind=1
+module meta meta.wasm sha256:95e15c0c407a9087eee117fa4f9a979b7ec9d3963d8929973ae3e8bb3e3df1e3 713 kind=0
 leaf fn 0 "vs.macros/no-match-throw"
-leaf fn 1 "vs.macros/-strict-eq"
-leaf fn 2 "vs.macros/-fnth"
-leaf fn 3 "less-than"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.macros/-strict-eq"
+leaf fn 3 "vs.macros/-fnth"
 leaf fn 4 ">>"
 leaf fn 5 "vs.macros/kw-named?"
 leaf fn 6 "condp_p__"
@@ -18,12 +19,33 @@ leaf fn 11 "vs.kernel-collections/reader_accum_push"
 leaf fn 12 "vs.form-runtime/isVector"
 leaf fn 13 "vs.form-runtime/isList"
 leaf fn 14 "vs.form-runtime/formCount"
-leaf fn 15 "vs.form-runtime/makeList"
-leaf fn 16 "vs.form-runtime/makeVector"
-leaf fn 17 "if"
-leaf fn 18 "vs.macros/condp-body"
-leaf fn 19 "vs.core/rt-lng-bits"
-leaf fn 20 "vs.core/num-double"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.form-runtime/makeList"
+leaf fn 17 "vs.form-runtime/makeVector"
+leaf fn 18 "if"
+leaf fn 19 "vs.macros/condp-body"
+leaf fn 20 "vs.core/num-ge"
+leaf fn 21 "vs.core/num-sub"
+leaf fn 22 "vs.core/num-add"
+leaf fn 23 "vs.core/num-double"
+leaf meta 0 "vs.macros/condp-body"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01condp-body"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01pred"
+leaf meta 10 "\x01tmp"
+leaf meta 11 "\x01clauses"
+leaf meta 12 "\x01i"
+leaf meta 13 "\x01n"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list2
 inline vs.macros/-list3
 inline vs.macros/-list4
@@ -34,8 +56,5 @@ inline vs.macros/tmp-sym
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :sub t3 :long t4]] [:fn [[t0 t1 t2 [:or :nil :string] t3] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 typed 0 any,any,any,any,long>any fn$t0
 typed 1 any,any,any,any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/condp-body" ["pred" "tmp" "clauses" "i" "n"] [1 :if [2 :any "no-axiom >="] [3 :call "vs.macros/no-match-throw" [4 :var "tmp"]] [5 :if [6 :call "vs.macros/-val-eq" [7 :var "i"] [8 :any "no-axiom -"]] [9 :call "vs.macros/-fnth" [10 :var "clauses"] [11 :var "i"]] [12 :if [13 :let "and__0" [14 :any "no-axiom <"] [15 :if [16 :var "and__0"] [17 :call "vs.macros/kw-named?" [18 :call "vs.macros/-fnth" [19 :var "clauses"] [20 :any "no-axiom +"]] [21 :const :other]] [22 :var "and__0"]]] [23 :let "p" [24 :call "vs.macros/tmp-sym" [25 :const :other] [26 :var "i"]] [27 :call "vs.macros/-list3" [28 :call "vs.macros/-sym" [29 :const :other]] [30 :call "vs.macros/-vec2" [31 :var "p"] [32 :call "vs.macros/-list3" [33 :var "pred"] [34 :call "vs.macros/-fnth" [35 :var "clauses"] [36 :var "i"]] [37 :var "tmp"]]] [38 :call "vs.macros/-list4" [39 :call "vs.macros/-sym" [40 :const :other]] [41 :var "p"] [42 :call "vs.macros/-list2" [43 :call "vs.macros/-fnth" [44 :var "clauses"] [45 :any "no-axiom +"]] [46 :var "p"]] [47 :call "vs.macros/condp-body" [48 :var "pred"] [49 :var "tmp"] [50 :var "clauses"] [51 :any "no-axiom +"] [52 :var "n"]]]]] [53 :call "vs.macros/-list4" [54 :call "vs.macros/-sym" [55 :const :other]] [56 :call "vs.macros/-list3" [57 :var "pred"] [58 :call "vs.macros/-fnth" [59 :var "clauses"] [60 :var "i"]] [61 :var "tmp"]] [62 :call "vs.macros/-fnth" [63 :var "clauses"] [64 :any "no-axiom +"]] [65 :call "vs.macros/condp-body" [66 :var "pred"] [67 :var "tmp"] [68 :var "clauses"] [69 :any "no-axiom +"] [70 :var "n"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

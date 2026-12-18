@@ -2,23 +2,35 @@ vs-record 1
 name vs.core/task-next-id!
 source src/vs/core.vs
 span sha256:efdb2f8e162e08bf8dad7340939fd642d8a215b5f360f64dcd97ea86a79d48ec 116
-module fn fn.wasm sha256:0983408562e364485ffa7d82112bb38ae099a1064910084c75f7542726d023b5 1114 kind=1
+module fn fn.wasm sha256:85a1a26b5ba4440238f356a3fb8b0585817f2c895c09c7c598dc34d9b6925062 982 kind=1
+module meta meta.wasm sha256:fcdd124cc4aa106521d6fe47192fa8620fd91f4863d6b7d77066235728a4d1e9 640 kind=0
 leaf fn 0 " vs-task-seq"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
 leaf fn 3 "vs.core/rt-atom-new"
 leaf fn 4 "vs.core/rt-var-put-absent!"
 leaf fn 5 "vs.core/deref"
-leaf fn 6 "vs.core/-atom?"
-leaf fn 7 "vs.core/prog--reset!--2"
-leaf fn 8 "reset!"
-leaf fn 9 "vs.core/prog-h-iatom-reset"
-leaf fn 10 "vs.core/task-arm-exit!"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "vs.core/-atom?"
+leaf fn 8 "vs.core/prog--reset!--2"
+leaf fn 9 "reset!"
+leaf fn 10 "vs.core/prog-h-iatom-reset"
+leaf fn 11 "vs.core/task-arm-exit!"
+leaf meta 0 "vs.core/task-next-id!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01task-next-id!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/reset!
 inline vs.core/task-seq
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-vconj"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/task-next-id!" [] [1 :let "id" [2 :any "no-axiom +"] [3 :let "_" [4 :any "no-axiom vs.core/reset!"] [5 :let "_'1" [6 :any "no-axiom vs.core/task-arm-exit!"] [7 :var "id"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

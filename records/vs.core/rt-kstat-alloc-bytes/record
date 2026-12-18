@@ -1,16 +1,30 @@
 vs-record 1
 name vs.core/rt-kstat-alloc-bytes
 source src/vs/core.vs
-span sha256:ff5c3ce73889a3dc712384a0e00773027748475df30ab604aa4b5611802a8afc 321
-module fn fn.wasm sha256:4b47f1c4bd79f5f4b83cb06bb76c0631bfff734c3aa0304a16e1da373637112f 827 kind=1
+span sha256:ad592311777f6c9bb1ec304c70be7719af1862f0bc2330728869661eba497711 377
+module fn fn.wasm sha256:a83982a1bf323cfac9628edce809868dbbe5ea64a716da5b2f70e123e5e5c940 798 kind=1
+module meta meta.wasm sha256:62d07f1cc2dc398f6107e594857c21e608af9c313d1352487ee83376909d5951 654 kind=0
 leaf fn 0 "vs.core/rt-kstat-classes"
 leaf fn 1 "vs.core/rt-kstat-c15"
-leaf fn 2 "vs.core/rt-kstat-at"
-leaf fn 3 "vs.core/rt-class-block-size"
-leaf fn 4 "vs.core/rt-kstat-free"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-kstat-at"
+leaf fn 4 "vs.core/rt-class-block-size"
+leaf fn 5 "vs.core/num-mul"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "vs.core/rt-kstat-free"
+leaf meta 0 "vs.core/rt-kstat-alloc-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rt-kstat-alloc-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-kstat-at"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/rt-kstat-alloc-bytes" [] [1 :let "s" [2 :any "no-axiom vs.core/rt-kstat-classes"] [3 :let "a15" [4 :any "no-axiom vs.core/rt-kstat-c15"] [5 :let "t" [6 :loop [["c" [7 :const 0]] ["acc" [8 :const 0]]] [9 :if [10 :any "no-axiom <"] [11 :recur [12 :any "no-axiom +"] [13 :any "no-axiom +"]] [14 :any "no-axiom +"]]] [15 :let "_" [16 :any "no-axiom vs.core/rt-kstat-free"] [17 :let "_'1" [18 :any "no-axiom vs.core/rt-kstat-free"] [19 :var "t"]]]]]]]
-cost none :any 2
-layout value
+layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

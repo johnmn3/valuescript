@@ -3,6 +3,7 @@ name vs.analyzer/ty-ground
 source src/vs/analyzer.vs
 span sha256:2428e36a426a34f5eddb7433798680f4a440efc42ea1025d8af1b15309139283 166
 module value value.wasm sha256:3941ca73c7fcc4601d045cb626ef72c977fd178a63edaa64e46a13e516396ccf 577 kind=2
+module meta meta.wasm sha256:c1c49c323b5ed0b686036c7ead227bd47144e36ad481c5fe3bb144a967956870 411 kind=0
 leaf value 0 ":nil"
 leaf value 1 ":boolean"
 leaf value 2 ":long"
@@ -19,9 +20,9 @@ leaf value 12 ":var"
 leaf value 13 ":uuid"
 leaf value 14 ":inst"
 leaf value 15 ":none"
+leaf meta 0 "vs.analyzer/ty-ground"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:tuple :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string :string]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-ground" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

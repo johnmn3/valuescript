@@ -1,15 +1,27 @@
 vs-record 1
 name vs.analyzer/cljs-letfn-cell
 source src/vs/analyzer.vs
-span sha256:3f99f297d885eacd3bf88cdb5715ef62e4baba78f6b3946e7ddb5e9fcae8e01c 100
+span sha256:2b30b0bdd5101e1049dc96950833782910cf9063e0d87fa4ecc119fe5e13b7c2 112
 module fn fn.wasm sha256:6a5335bcefed2360de29e685231f8662166a93b36cfc61ae014f2a1e1009d362 512 kind=1
+module meta meta.wasm sha256:90c5d62029de82c5a9f238f99bae01022d33ccfa4f01168a3290e9bed512cad4 671 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "--vs-lf"
 leaf fn 2 "str"
 leaf fn 3 "vs.analyzer/reader-symbol"
+leaf meta 0 "vs.analyzer/cljs-letfn-cell"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cljs-letfn-cell"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01spec"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/reader-symbol"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cljs-letfn-cell" ["spec"] [1 :call "vs.analyzer/reader-symbol" [2 :any "str of other than a text and a raw number"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

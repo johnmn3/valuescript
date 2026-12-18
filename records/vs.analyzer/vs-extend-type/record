@@ -1,9 +1,10 @@
 vs-record 1
 name vs.analyzer/vs-extend-type
 source src/vs/analyzer.vs
-span sha256:6cdc25b1878380abcf44e5e5524ab86d6ff36a3d4cbc2de86e4f2667971dcf2e 871
+span sha256:999d7a66aaecc0f4d3a338ad650ca21c1ada7d169f83cebb0722bdb43a9ccf41 907
 module fn fn.wasm sha256:4a6ab398f29a8273148caebe75407f43adc2da8dcbc17b2eda2b0125b510ec92 1372 kind=1
 module clo-654cd90d180e75d5 clo-654cd90d180e75d5.wasm sha256:80606317cc5d4185b13852092d75f72a715b44497d1bcbe9c612a6c380e5ccc4 365 kind=1 cid=clo-654cd90d180e75d5 capc=2 argc=1
+module meta meta.wasm sha256:8d47f40021a9bae51a53d44090d10140e670448c1c6d45fa881c8c3074d5c1c9 713 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/view-methods"
 leaf fn 2 "lookup-value"
@@ -21,10 +22,24 @@ leaf fn 13 "clo-654cd90d180e75d5"
 leaf fn 14 "vs.macros/expand-extend-type-leg*"
 leaf fn 15 "vs.analyzer/vs-analyze"
 leaf clo-654cd90d180e75d5 0 "vs.analyzer/core-protocol-sym?"
+leaf meta 0 "vs.analyzer/vs-extend-type"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-extend-type"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01opts"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/rvm-note!
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil :string] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-extend-type" ["form" "scope" "ns" "opts"] [1 :let "_" [2 :let "t" [3 :any "no-axiom js-nth"] [4 :if [5 :any "no-axiom reader-symbol?"] [6 :call "vs.analyzer/rvm-note!" [7 :any "op var"] [8 :call "vs.analyzer/make-list" [9 :call "vs.analyzer/accumulator-3" [10 :any "no-axiom reader-symbol-name"] [11 :call "vs.analyzer-scope/nsc-name" [12 :var "ns"]] [13 :call "vs.analyzer/make-list" [14 :call "vs.analyzer/reader-accum-new"]]]]] [15 :const nil]]] [16 :call "vs.analyzer/vs-analyze" [17 :call "vs.macros/expand-extend-type-leg*" [18 :call "vs.analyzer/leg-type-key" [19 :any "no-axiom js-nth"] [20 :var "ns"]] [21 :var "form"] [22 :fn []]] [23 :var "scope"] [24 :var "ns"] [25 :var "opts"]]]]
-cost none :any 3
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

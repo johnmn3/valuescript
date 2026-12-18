@@ -1,0 +1,29 @@
+vs-record 1
+name vs.jit.wasm-builder/meta-append
+source src/vs/jit/wasm_builder.vs
+span sha256:e50f9983c540b9fd096bf469866309c9b951b2037c7dc8de814686a3fc3a1ff0 126
+module fn fn.wasm sha256:c38d35d7ac4046185b783bdf6e14c5a0f4e882e8f1a3ca655fd4697929ab5e0a 712 kind=1
+module meta meta.wasm sha256:2e22d263edb56175e5da84c4027577588f1bd9c048fdaa844ab763c0955fd486 689 kind=0
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "nth"
+leaf fn 4 "conj"
+leaf meta 0 "vs.jit.wasm-builder/meta-append"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-builder"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01meta-append"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01xs"
+leaf meta 10 "\x01x"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj t3 t1 t2] [:Conj t3 t4 t5] [:Counted t0] [:Join [:tuple] t5 t3] [:Seqable t0 t4]] [:fn [[t0 t1] t2]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

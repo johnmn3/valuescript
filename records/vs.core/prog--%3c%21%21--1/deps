@@ -1,9 +1,12 @@
-<
+clojure.core/merge
 js/kr.runtime_deref
+list
 vs.core/-atom-or-volatile?
+vs.core/num-lt
 vs.core/prog--swap-vals!--2
 vs.core/prog--vfuture--0
 vs.core/prog--vfuture-resolve--2
+vs.core/prog-h-def-meta!
 vs.core/prog-h-future-deref
 vs.core/prog-h-mesh-active?
 vs.core/prog-h-stream-cell
@@ -15,7 +18,10 @@ vs.core/prog-h-stream-state
 vs.core/prog-h-stream-takers
 vs.core/prog-h-throwable
 vs.core/rt-atom-peek
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
 vs.core/rt-seqat
+vs.core/rt-var-of-fn
 vs.core/rt-vconj
 vs.core/rt-vcount
 vs.macros/defn-core

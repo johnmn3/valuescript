@@ -1,20 +1,36 @@
 vs-record 1
 name vs.core/prog-h-xv-pull
 source src/vs/core.vs
-span sha256:5d9ed54f74716ad593aac51a26e23b4f667b9c41402c0fc883ebb47ec6680039 573
-module fn fn.wasm sha256:7110a1836a800e6237dd24019ddd4d93d899e104a3cc9a7914fa56efacb170d8 1122 kind=1
+span sha256:cb9bc436eee4bcd907e6c7228cbfc8370233e312e02656d1822b5ca3db0cce67 629
+module fn fn.wasm sha256:164a188e733856af161118551e7dec301c70c2f381700e0a832f837f19bac670 1380 kind=1
+module meta meta.wasm sha256:df03be37757577628f60e6c99d83256da067778cf31546440c07320a4f27b79c 702 kind=0
 leaf fn 0 "vs.core/rt-hof-at"
-leaf fn 1 "vs.core/rt-acc-set"
-leaf fn 2 "vs.core/prog-h-xv-resume"
-leaf fn 3 "vs.core/rt-hof-len"
-leaf fn 4 "greater-or-equal"
-leaf fn 5 "vs.core/rt-nil?"
-leaf fn 6 "vs.core/prog-h-fxpull"
-leaf fn 7 "vs.core/prog-h-lzxfpull"
-leaf fn 8 "vs.core/prog-h-xv-pullix"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/rt-acc-set"
+leaf fn 3 "vs.core/prog-h-xv-resume"
+leaf fn 4 "vs.core/rt-hof-len"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "vs.core/rt-nil?"
+leaf fn 7 "vs.core/prog-h-fxpull"
+leaf fn 8 "vs.core/prog-h-lzxfpull"
+leaf fn 9 "vs.core/prog-h-xv-pullix"
+leaf meta 0 "vs.core/prog-h-xv-pull"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-xv-pull"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01st"
+leaf meta 10 "\x01x"
+leaf meta 11 "\x01items"
+leaf meta 12 "\x01want"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] :long] [:any [:no-summary "vs.core/rt-hof-at"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-xv-pull" ["st" "x" "items" "want"] [1 :let "r" [2 :any "no-axiom vs.core/rt-hof-at"] [3 :let "n" [4 :any "no-axiom vs.core/rt-hof-at"] [5 :let "_" [6 :if [7 :any "no-axiom <"] [8 :any "no-axiom vs.core/rt-acc-set"] [9 :const nil]] [10 :if [11 :if [12 :any "no-axiom <"] [13 :const :false] [14 :any "no-axiom vs.core/prog-h-xv-resume"]] [15 :const :false] [16 :if [17 :if [18 :any "no-axiom <"] [19 :const :false] [20 :any "no-axiom >="]] [21 :var "x"] [22 :if [23 :any "no-axiom vs.core/rt-nil?"] [24 :if [25 :any "no-axiom <"] [26 :any "no-axiom vs.core/prog-h-fxpull"] [27 :any "no-axiom vs.core/prog-h-lzxfpull"]] [28 :any "no-axiom vs.core/prog-h-xv-pullix"]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

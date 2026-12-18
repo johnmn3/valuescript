@@ -1,23 +1,36 @@
 vs-record 1
 name vs.core/prog-h-fmt-bad-index
 source src/vs/core.vs
-span sha256:d5751ecd994b6703f94d8db02cb33636a0f964b2d838a4dde5da864f15614e7f 377
-module fn fn.wasm sha256:8cf70e0830fcd95045f39f206b683e56e15e42eb6691559a86765d9ae3257054 756 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "Format argument index: (not representable as int)"
-leaf fn 2 "Illegal format argument index = "
-leaf fn 3 "vs.core/rt-str1"
-leaf fn 4 "vs.core/rt-scat"
-leaf fn 5 "java.util."
-leaf fn 6 "IllegalFormatArgumentIndexException"
-leaf fn 7 "vs.core/prog-h-throwable"
-leaf fn 8 "\x02:index"
-leaf fn 9 "vs.core/rt-passoc"
-leaf fn 10 "throw-error"
+span sha256:10bccdcbb14f7fc9afa11219f94d034225e8a892cc9993ca9cf9f31003837984 401
+module fn fn.wasm sha256:5d2edfb7eadb477ee42d18e8a209e22d2a44edb9a1d952843a1b83d80ddce48c 1215 kind=1
+module meta meta.wasm sha256:cc9e12a636b489bd0f4b12931b45b491cfb0824199e435f7ca3fbb008197ab94 670 kind=0
+leaf fn 0 "Format argument index: (not representable as int)"
+leaf fn 1 "Illegal format argument index = "
+leaf fn 2 "vs.core/rt-str1"
+leaf fn 3 "vs.core/rt-scat"
+leaf fn 4 "java.util."
+leaf fn 5 "IllegalFormatArgumentIndexException"
+leaf fn 6 "vs.core/prog-h-throwable"
+leaf fn 7 "\x02:index"
+leaf fn 8 "vs.core/rt-passoc"
+leaf fn 9 "throw-error"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/num-equals"
+leaf meta 0 "vs.core/prog-h-fmt-bad-index"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-fmt-bad-index"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01i"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-fmt-ex
 type 1 [:all [t0] [] [:fn [[t0] :none]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-fmt-bad-index" ["i"] [1 :any "op throw"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

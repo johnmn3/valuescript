@@ -2,15 +2,30 @@ vs-record 1
 name vs.jit-wasm/wclo-ho-ptypes
 source src/vs/jit_wasm.vs
 span sha256:26d49017dbfc243ecee9b785e0ef4f1fab0db9333055bcd0ce409f681d5a03f5 261
-module fn fn.wasm sha256:1b81ac63fa8746642b9182df777595966465fdf2125c93414222a361a1401ef3 888 kind=1
+module fn fn.wasm sha256:33c0cd4bf98ea08aece9a9116f69ddc29d0b2bc6482940264d8cf4d2e0988379 3388 kind=1
+module meta meta.wasm sha256:aac8090c6101e6c6c3d86886eb751a96327f03dcca20bba61a39238663ed889c 684 kind=0
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.jit-wasm/-vconj"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.jit-wasm/-vconj"
+leaf fn 5 "vs.core/num-lt"
+leaf meta 0 "vs.jit-wasm/wclo-ho-ptypes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wclo-ho-ptypes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01argc"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t2] :long t3]] [:fn [[[:or :nil t0] t1] [:or :nil t2]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/wclo-ho-ptypes" ["node" "argc"] [1 :loop [["i" [2 :const 0]] ["v" [3 :op "vector" []]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom inc"] [8 :call "vs.jit-wasm/-vconj" [9 :var "v"] [10 :if [11 :any "no-axiom ="] [12 :const 127] [13 :const 124]]]] [14 :var "v"]]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

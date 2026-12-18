@@ -1,13 +1,14 @@
 vs-record 1
 name vs.core/line-range-shape
 source src/vs/core.vs
-span sha256:67c6bbf0bf64aec38f384e8eff3516d1750ec756871b6531f6f698ed63e8cd6a 938
-module fn fn.wasm sha256:f74e9971cffee74c0bb47d5caf09da6f8dbeca4494c4a615647c11abe1769176 3217 kind=1
+span sha256:a92859d129e6d55ad1f52a68d8033aca80ffc4eaeea253c709e63511036ffefe 1034
+module fn fn.wasm sha256:57a968dfa144ac54f5c5a26180293998cecca5df9d89f1a85152a98da4086250 4085 kind=1
 module clo-2de6996fdafe8f65 clo-2de6996fdafe8f65.wasm sha256:152107ac6f523463af131f9dbe585b70c7cdb6174100b5d3ba295b157930b864 355 kind=1 cid=clo-2de6996fdafe8f65 capc=0 argc=1
 module clo-17232f3f29205594 clo-17232f3f29205594.wasm sha256:2b60d65102f89424b9d9e978e96c1403fbd5a71c748426ba47537295840f2b2f 355 kind=1 cid=clo-17232f3f29205594 capc=0 argc=1
 module clo-b3c9f22a00d8a488 clo-b3c9f22a00d8a488.wasm sha256:7d29750084e2802a1b97a9f39583c357a2e0606c02ea2422ffa937c31d2fe0c7 355 kind=1 cid=clo-b3c9f22a00d8a488 capc=0 argc=1
 module clo-2ce4729a5fbc9f44 clo-2ce4729a5fbc9f44.wasm sha256:5d08409d78ed1270d2af7c6a9a6f651e9f47d735a07c982f7a5a07ea656ad1a8 360 kind=1 cid=clo-2ce4729a5fbc9f44 capc=0 argc=3
-module clo-1a5d0dd7e32281b0 clo-1a5d0dd7e32281b0.wasm sha256:3d053398bf3ec66ed2bcf3d801462862a35f9cd422ae008b6a2198e92f6f6806 378 kind=1 cid=clo-1a5d0dd7e32281b0 capc=1 argc=1
+module clo-5579e46361d7f166 clo-5579e46361d7f166.wasm sha256:b7a9cc0949fd8327500742742e69d0ffd2b8857434d8bc5e054656496fad6c56 414 kind=1 cid=clo-5579e46361d7f166 capc=1 argc=1
+module meta meta.wasm sha256:36425f40e9148fa173c55d736fa6e4af565cf6594eb85569060e555f0043c978 646 kind=0
 leaf fn 0 " vs-line-range-shape"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -26,48 +27,60 @@ leaf fn 14 " vs-line-range-lay"
 leaf fn 15 "vs.core/rt-count"
 leaf fn 16 "|"
 leaf fn 17 "vs.core/rt-scat"
-leaf fn 18 "vs.core/-c2-nth2"
-leaf fn 19 ":"
-leaf fn 20 "vs.core/rt-text?"
-leaf fn 21 "vs.core/rt-num?"
-leaf fn 22 "vs.core/rt-str1"
-leaf fn 23 "vs.core/deferred-text?"
-leaf fn 24 "vs.core/materialise-text!"
-leaf fn 25 "vs.core/prog-h-str1"
-leaf fn 26 "vs.core/rt-str-hash32"
-leaf fn 27 "vs-lay-"
-leaf fn 28 "vs.core/rt-scat-int"
-leaf fn 29 "vs.core/rt-nil"
-leaf fn 30 "vs.core/rt-kw?"
-leaf fn 31 "vs.core/rt-sym?"
-leaf fn 32 "vs.core/prog--namespace--1"
-leaf fn 33 "vs.core/prog--name--1"
-leaf fn 34 "vs.core/prog--keyword--2"
-leaf fn 35 "vs.core/rt-str?"
-leaf fn 36 "vs.core/rt-kw-of"
-leaf fn 37 " vs-line-range-first"
-leaf fn 38 "clo-2de6996fdafe8f65"
-leaf fn 39 " vs-line-range-lines"
-leaf fn 40 "clo-17232f3f29205594"
-leaf fn 41 " vs-line-range-count"
-leaf fn 42 "clo-b3c9f22a00d8a488"
-leaf fn 43 " vs-line-range-reduce"
-leaf fn 44 "clo-2ce4729a5fbc9f44"
-leaf fn 45 " vs-line-range?"
-leaf fn 46 "clo-1a5d0dd7e32281b0"
+leaf fn 18 "vs.core/rt-lng-bits"
+leaf fn 19 "vs.core/-c2-nth2"
+leaf fn 20 ":"
+leaf fn 21 "vs.core/rt-text?"
+leaf fn 22 "vs.core/rt-num?"
+leaf fn 23 "vs.core/rt-str1"
+leaf fn 24 "vs.core/deferred-text?"
+leaf fn 25 "vs.core/materialise-text!"
+leaf fn 26 "vs.core/prog-h-str1"
+leaf fn 27 "vs.core/num-lt"
+leaf fn 28 "vs.core/rt-str-hash32"
+leaf fn 29 "vs-lay-"
+leaf fn 30 "vs.core/rt-scat-int"
+leaf fn 31 "vs.core/rt-nil"
+leaf fn 32 "vs.core/rt-kw?"
+leaf fn 33 "vs.core/rt-sym?"
+leaf fn 34 "vs.core/prog--namespace--1"
+leaf fn 35 "vs.core/prog--name--1"
+leaf fn 36 "vs.core/prog--keyword--2"
+leaf fn 37 "vs.core/rt-str?"
+leaf fn 38 "vs.core/rt-kw-of"
+leaf fn 39 " vs-line-range-first"
+leaf fn 40 "clo-2de6996fdafe8f65"
+leaf fn 41 " vs-line-range-lines"
+leaf fn 42 "clo-17232f3f29205594"
+leaf fn 43 " vs-line-range-count"
+leaf fn 44 "clo-b3c9f22a00d8a488"
+leaf fn 45 " vs-line-range-reduce"
+leaf fn 46 "clo-2ce4729a5fbc9f44"
+leaf fn 47 " vs-line-range?"
+leaf fn 48 "clo-5579e46361d7f166"
 leaf clo-2de6996fdafe8f65 0 "vs.core/line-range-first"
 leaf clo-17232f3f29205594 0 "vs.core/line-range-lines"
 leaf clo-b3c9f22a00d8a488 0 "vs.core/line-range-count"
 leaf clo-2ce4729a5fbc9f44 0 "vs.core/line-range-reduce"
-leaf clo-1a5d0dd7e32281b0 0 "vs.core/rt-struct-shape"
-leaf clo-1a5d0dd7e32281b0 1 "values-equal"
+leaf clo-5579e46361d7f166 0 "vs.core/rt-struct-shape"
+leaf clo-5579e46361d7f166 1 "vs.core/num-equals"
+leaf meta 0 "vs.core/line-range-shape"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01line-range-shape"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/line-range-qname
 inline vs.core/prog--keyword--1
 inline vs.core/prog--str--2
 inline vs.core/prog-h-shape-sig
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-shape-register"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/line-range-shape" [] [1 :let "id" [2 :any "no-axiom vs.core/rt-var-find"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :let "q" [6 :any "no-axiom vs.core/line-range-qname"] [7 :let "names" [8 :op "vector" ["any" "any" "any" "any"] [9 :const :other] [10 :const :other] [11 :const :other] [12 :const :other]] [13 :let "types" [14 :op "vector" ["any" "any" "any" "any"] [15 :const 4] [16 :const 1] [17 :const 1] [18 :const 1]] [19 :let "sh" [20 :any "no-axiom vs.core/prog-h-type-shape!"] [21 :let "_" [22 :any "no-axiom vs.core/rt-var-set!"] [23 :let "_'1" [24 :any "no-axiom vs.core/rt-var-set!"] [25 :let "_'2" [26 :any "no-axiom vs.core/rt-var-set!"] [27 :let "_'3" [28 :any "no-axiom vs.core/rt-var-set!"] [29 :let "_'4" [30 :any "no-axiom vs.core/rt-var-set!"] [31 :let "_'5" [32 :any "no-axiom vs.core/rt-var-set!"] [33 :let "_'6" [34 :any "no-axiom vs.core/rt-var-set!"] [35 :let "_'7" [36 :any "no-axiom vs.core/rt-var-set!"] [37 :var "sh"]]]]]]]]]]]]] [38 :var "id"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

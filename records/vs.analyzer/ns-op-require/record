@@ -2,27 +2,44 @@ vs-record 1
 name vs.analyzer/ns-op-require
 source src/vs/analyzer.vs
 span sha256:68cfb55029b38427be5981d7e3b5260b0f477d1b0edde12baf24c6bcd8ca0eab 644
-module fn fn.wasm sha256:c36fce7ed853c208e92e655e6e1c8dfe92d4650d3c4ab1f1a6f27a05fa54c965 1622 kind=1
+module fn fn.wasm sha256:90217f650d6c4b1be47f498fc2dd39acd8e4e15dbcf94d19aae2cc829ea25330 1876 kind=1
+module meta meta.wasm sha256:4a6d31333fe8a36bd384565ec7c6a714feac67899edd413a10fd8f039465da48 708 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer-scope/nsc-register!"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer-scope/quoted-form"
-leaf fn 4 ": a spec computed at run time needs the REPL (vs compile --repl)"
-leaf fn 5 "str"
-leaf fn 6 "throw"
-leaf fn 7 "vs.analyzer/reader-symbol"
-leaf fn 8 "prog-h-throwable"
-leaf fn 9 "vs.core"
-leaf fn 10 "vs.reader-host/sym"
-leaf fn 11 "vs.analyzer/reader-accum-new"
-leaf fn 12 "vs.analyzer/reader-accum-push"
-leaf fn 13 "java.lang.UnsupportedOperationException"
-leaf fn 14 "vs.analyzer/make-list"
-leaf fn 15 "vs.analyzer/ns-op-spec"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-ge"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer-scope/quoted-form"
+leaf fn 6 ": a spec computed at run time needs the REPL (vs compile --repl)"
+leaf fn 7 "str"
+leaf fn 8 "throw"
+leaf fn 9 "vs.analyzer/reader-symbol"
+leaf fn 10 "prog-h-throwable"
+leaf fn 11 "vs.core"
+leaf fn 12 "vs.reader-host/sym"
+leaf fn 13 "vs.analyzer/reader-accum-new"
+leaf fn 14 "vs.analyzer/reader-accum-push"
+leaf fn 15 "java.lang.UnsupportedOperationException"
+leaf fn 16 "vs.analyzer/make-list"
+leaf fn 17 "vs.analyzer/ns-op-spec"
+leaf meta 0 "vs.analyzer/ns-op-require"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ns-op-require"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01op"
+leaf meta 10 "\x01form"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01top?"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ns-op-throw
 type 1 [:all [t0 t1 t2] [] [:fn [[:string t0 t1 [:or :nil t2]] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ns-op-require" ["op" "form" "ns" "top?"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "_" [4 :if [5 :var "top?"] [6 :call "vs.analyzer-scope/nsc-register!" [7 :var "ns"]] [8 :const nil]] [9 :loop [["i" [10 :const 1]]] [11 :if [12 :any "no-axiom >="] [13 :const nil] [14 :let "f" [15 :any "no-axiom form-nth"] [16 :if [17 :any "no-axiom reader-keyword?"] [18 :recur [19 :any "no-axiom +"]] [20 :let "x" [21 :call "vs.analyzer-scope/quoted-form" [22 :var "f"]] [23 :let "r" [24 :if [25 :any "no-axiom nil?"] [26 :call "vs.analyzer/ns-op-throw" [27 :const :other] [28 :any "str of other than a text and a raw number"]] [29 :call "vs.analyzer/ns-op-spec" [30 :var "op"] [31 :var "x"] [32 :var "ns"] [33 :var "top?"]]] [34 :if [35 :any "no-axiom nil?"] [36 :recur [37 :any "no-axiom +"]] [38 :var "r"]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

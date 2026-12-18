@@ -1,0 +1,41 @@
+vs-record 1
+name vs.analyzer/pl-source-head
+source src/vs/analyzer.vs
+span sha256:266d88d0bceebffa78915fb0bb666a7ae818510724812e28cd0ab6ee93c37b26 121
+module fn fn.wasm sha256:e5793c7e3f5c8368e3f88d60d1ebdd8c55bf11163d8176be8d0cbf7471fc8c0b 2453 kind=1
+module meta meta.wasm sha256:2110ea8c82d07e07b4501ab451722b7d5b2682f91c0f7bc3f7382b227f8ee918 696 kind=0
+leaf fn 0 "form-count"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 6 "vs.analyzer-scope/nsc-name"
+leaf fn 7 "/"
+leaf fn 8 "str"
+leaf fn 9 "vs.analyzer/ty-summary"
+leaf fn 10 "vs.analyzer/ty-read"
+leaf fn 11 "vector?"
+leaf fn 12 "nth"
+leaf fn 13 ":all"
+leaf meta 0 "vs.analyzer/pl-source-head"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pl-source-head"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01locals"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline vs.analyzer/pl-type-head
+inline vs.analyzer/pl-var-name
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any :ambiguous]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

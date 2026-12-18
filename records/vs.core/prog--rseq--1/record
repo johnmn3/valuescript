@@ -1,9 +1,10 @@
 vs-record 1
 name vs.core/prog--rseq--1
 source src/vs/core.vs
-span sha256:c9d5829651db73c8cbc672c909ce1ff96b4aab898ebd90b511b828189fd10678 754
-module fn fn.wasm sha256:724abffc6a521c6d7b59a0669ee9493ca7533fd219da8d19045f6480b5ead8c3 1566 kind=1
-module clo-f38c56e84553d771 clo-f38c56e84553d771.wasm sha256:66a79846b32f85b9d2de0e9929b3ce38bbb10b5b84e7e7bc9cc2465ac98d7afb 942 kind=1 cid=clo-f38c56e84553d771 capc=1 argc=0
+span sha256:1f29730e4b9c0896dca6c9eee9d7058fc1186454be05e2916aa1df695b1a0ce7 802
+module fn fn.wasm sha256:5fba13055cc42d5089d03770bc634fa492ac7946f099f4e65a19154551080a23 1870 kind=1
+module clo-f38c56e84553d771 clo-f38c56e84553d771.wasm sha256:46e6115dbd9b5de47d91e9de0855e07201cbe38e3bfd2793e7620faf0789bd83 1611 kind=1 cid=clo-f38c56e84553d771 capc=1 argc=0
+module meta meta.wasm sha256:da1da4de420484b26595d2ffae098d77ab2ac1856dc356fee32d598e7544067e 656 kind=0
 leaf fn 0 "clojure.lang.Reversible"
 leaf fn 1 "rseq"
 leaf fn 2 "vs.core/prog-h-iface-method"
@@ -16,30 +17,45 @@ leaf fn 8 "vs.core/prog--vec--1"
 leaf fn 9 "vs.core/rt-vec?"
 leaf fn 10 "vs.core/rt-sorted?"
 leaf fn 11 "vs.core/rt-count"
-leaf fn 12 "values-equal"
-leaf fn 13 "vs.core/rt-nil"
-leaf fn 14 "clo-f38c56e84553d771"
-leaf fn 15 "clojure.lang.APersistentVector$RSeq"
-leaf fn 16 "vs.core/lazy-seq-named"
-leaf fn 17 "java.lang.ClassCastException"
-leaf fn 18 "rseq: not a vector or a sorted collection"
-leaf fn 19 "vs.core/prog-h-throwable"
-leaf fn 20 "throw-error"
-leaf fn 21 "vs.core/rt-call1"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/num-equals"
+leaf fn 14 "vs.core/rt-nil"
+leaf fn 15 "clo-f38c56e84553d771"
+leaf fn 16 "clojure.lang.APersistentVector$RSeq"
+leaf fn 17 "vs.core/lazy-seq-named"
+leaf fn 18 "java.lang.ClassCastException"
+leaf fn 19 "rseq: not a vector or a sorted collection"
+leaf fn 20 "vs.core/prog-h-throwable"
+leaf fn 21 "throw-error"
+leaf fn 22 "vs.core/rt-call1"
 leaf clo-f38c56e84553d771 0 "vs.core/rt-items"
 leaf clo-f38c56e84553d771 1 "vs.core/rt-lix"
 leaf clo-f38c56e84553d771 2 "vs.core/rt-seqkind"
-leaf clo-f38c56e84553d771 3 "values-equal"
-leaf clo-f38c56e84553d771 4 "vs.core/rt-seqn"
-leaf clo-f38c56e84553d771 5 "vs.core/rt-list0"
-leaf clo-f38c56e84553d771 6 "vs.core/rt-accnew"
-leaf clo-f38c56e84553d771 7 "vs.core/rt-seq-from"
-leaf clo-f38c56e84553d771 8 "vs.core/rt-seqat"
-leaf clo-f38c56e84553d771 9 "vs.core/rt-accpush"
+leaf clo-f38c56e84553d771 3 "vs.core/rt-lng-bits"
+leaf clo-f38c56e84553d771 4 "vs.core/num-equals"
+leaf clo-f38c56e84553d771 5 "vs.core/rt-seqn"
+leaf clo-f38c56e84553d771 6 "vs.core/rt-list0"
+leaf clo-f38c56e84553d771 7 "vs.core/rt-accnew"
+leaf clo-f38c56e84553d771 8 "vs.core/num-sub"
+leaf clo-f38c56e84553d771 9 "vs.core/num-lt"
+leaf clo-f38c56e84553d771 10 "vs.core/rt-seq-from"
+leaf clo-f38c56e84553d771 11 "vs.core/rt-seqat"
+leaf clo-f38c56e84553d771 12 "vs.core/rt-accpush"
+leaf meta 0 "vs.core/prog--rseq--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--rseq--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-reversed
 type 1 [:fn [[[:any :recursive-type]] [:any [:no-summary "vs.core/rt-nil"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--rseq--1" ["c"] [1 :let "jm--" [2 :any "no-axiom vs.core/prog-h-iface-method"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :if [6 :any "no-axiom vs.core/line-view?"] [7 :call "vs.core/prog--rseq--1" [8 :any "no-axiom vs.core/line-view-vec"]] [9 :if [10 :any "no-axiom vs.core/prog-h-tuple?"] [11 :call "vs.core/prog--rseq--1" [12 :any "no-axiom vs.core/prog--vec--1"]] [13 :if [14 :if [15 :any "no-axiom vs.core/rt-vec?"] [16 :const :true] [17 :any "no-axiom vs.core/rt-sorted?"]] [18 :if [19 :any "no-axiom ="] [20 :any "no-axiom vs.core/rt-nil"] [21 :any "no-axiom vs.core/lazy-seq-named"]] [22 :any "op throw"]]]] [23 :any "no-axiom vs.core/rt-call1"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

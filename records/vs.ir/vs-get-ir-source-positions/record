@@ -3,10 +3,21 @@ name vs.ir/vs-get-ir-source-positions
 source src/vs/ir.vs
 span sha256:5445654ab0f5dc9724548cd40c8143996d7043cc88a71497e727ce935d76a0e9 56
 module fn fn.wasm sha256:24e5a670593125c515ccc8a004020fe5c4e1998db666a285dcc0c6d3b6141d6e 352 kind=1
+module meta meta.wasm sha256:77dc2ce416dee288c7a1bfc705cea143c5af78834ca2d9ea7e0138d6199c0ca1 662 kind=0
 leaf fn 0 "vs.ir/__vs-srcPositions"
+leaf meta 0 "vs.ir/vs-get-ir-source-positions"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.ir"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-get-ir-source-positions"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.ir/__vs-srcPositions"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.ir/vs-get-ir-source-positions" [] [1 :call "vs.ir/__vs-srcPositions"]]
-cost none :callee 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

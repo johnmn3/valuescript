@@ -1,27 +1,39 @@
 vs-record 1
 name vs.analyzer/lit-meta-wrap
 source src/vs/analyzer.vs
-span sha256:2302fc4444abfa2a86299695ffbf7e7d0e505e521d5469375d067b3225e02179 1169
-module fn fn.wasm sha256:fff72d807ba900e3f1c0c0777525b7d40bb8f574f93d8bee5f3c0259cc9fbfca 2079 kind=1
+span sha256:d2a72939af473387e4b4195b6ce554489cdcc0b5d61a659703f5a5805959fc36 1205
+module fn fn.wasm sha256:010c07676be8d466d7b57576faba29b99e273d86cf7c0834ad19285513035b8f 2003 kind=1
+module meta meta.wasm sha256:4924e6175e7f35bc9eb1878a63064589b46fc945002c81b0714ac7721db6c405 680 kind=0
 leaf fn 0 "vs.analyzer/form-set?"
 leaf fn 1 "vs.analyzer-scope/nsc-name"
-leaf fn 2 "vs.analyzer-scope/nsc-lang?"
-leaf fn 3 "vs.analyzer/reader-form-meta-form"
-leaf fn 4 "vs.analyzer/lit-meta-skip"
-leaf fn 5 "lookup-value"
-leaf fn 6 "deref"
-leaf fn 7 "reset!"
-leaf fn 8 "vs.analyzer/lit-typed-form"
-leaf fn 9 "with-meta"
-leaf fn 10 "clojure.core"
-leaf fn 11 "vs.reader-host/sym"
-leaf fn 12 "vs.analyzer/literal-meta-form"
-leaf fn 13 "vs.analyzer/accumulator-3"
-leaf fn 14 "vs.analyzer/make-list"
+leaf fn 2 "vs.analyzer/reader-form-meta-form"
+leaf fn 3 "vs.analyzer/lit-meta-skip"
+leaf fn 4 "lookup-value"
+leaf fn 5 "deref"
+leaf fn 6 "reset!"
+leaf fn 7 "vs.analyzer/lit-typed-form"
+leaf fn 8 "with-meta"
+leaf fn 9 "clojure.core"
+leaf fn 10 "vs.reader-host/sym"
+leaf fn 11 "vs.analyzer/literal-meta-form"
+leaf fn 12 "vs.analyzer/accumulator-3"
+leaf fn 13 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/lit-meta-wrap"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lit-meta-wrap"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/user-def-meta?
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/lit-meta-wrap" ["form" "ns"] [1 :if [2 :let "and__0" [3 :let "or__0" [4 :any "no-axiom form-vector?"] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :let "or__1" [9 :any "no-axiom form-map?"] [10 :if [11 :var "or__1"] [12 :var "or__1"] [13 :call "vs.analyzer/form-set?" [14 :var "form"]]]]]] [15 :if [16 :var "and__0"] [17 :call "vs.analyzer/user-def-meta?" [18 :var "ns"]] [19 :var "and__0"]]] [20 :let "m" [21 :call "vs.analyzer/reader-form-meta-form" [22 :var "form"]] [23 :if [24 :any "no-axiom nil?"] [25 :const nil] [26 :if [27 :any "dom deref"] [28 :let "_" [29 :any "dom reset!"] [30 :const nil]] [31 :let "tf" [32 :if [33 :any "no-axiom form-vector?"] [34 :call "vs.analyzer/lit-typed-form" [35 :var "form"] [36 :var "ns"]] [37 :const nil]] [38 :if [39 :any "no-axiom nil?"] [40 :let "_'1" [41 :any "dom reset!"] [42 :call "vs.analyzer/make-list" [43 :call "vs.analyzer/accumulator-3" [44 :call "vs.reader-host/sym" [45 :const :other] [46 :const :other]] [47 :var "form"] [48 :call "vs.analyzer/literal-meta-form" [49 :var "m"] [50 :var "ns"]]]]] [51 :call "vs.analyzer/make-list" [52 :call "vs.analyzer/accumulator-3" [53 :call "vs.reader-host/sym" [54 :const :other] [55 :const :other]] [56 :var "tf"] [57 :call "vs.analyzer/literal-meta-form" [58 :var "m"] [59 :var "ns"]]]]]]]]] [60 :const nil]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

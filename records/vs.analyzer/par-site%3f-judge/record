@@ -1,36 +1,54 @@
 vs-record 1
 name vs.analyzer/par-site?-judge
 source src/vs/analyzer.vs
-span sha256:772403a4a3079cbc3794cd3646a72acdf7cab43b099185959dda425a89b122df 504
-module fn fn.wasm sha256:24d86b8531b2dbdbbf2c856518bf6a6ecc195fa524e067dd4ea98a2c3f58df9c 2910 kind=1
+span sha256:96ab4aacbed3bf6d9e0c720620f50bfd2e600a68a296e3866899fcfff2d8e93f 578
+module fn fn.wasm sha256:6cabce650e3b36ee0d856407586ae21d913cb82fca36ce5a16a56a111e475840 4284 kind=1
+module meta meta.wasm sha256:b0c5572c594f1106c95b43a9290a2d379feb44a7129b844275187c80d38c5e2b 701 kind=0
 leaf fn 0 "vs.analyzer/par-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "values-equal"
-leaf fn 4 "VS_PAR"
-leaf fn 5 "System/getenv"
-leaf fn 6 "0"
-leaf fn 7 "reset!"
-leaf fn 8 "vs.analyzer/par-inner"
-leaf fn 9 "js-nth"
-leaf fn 10 "form-count"
-leaf fn 11 "take-while"
-leaf fn 12 "take"
-leaf fn 13 "take-nth"
-leaf fn 14 "map-indexed"
-leaf fn 15 "vs.analyzer/par-wide"
-leaf fn 16 "fn"
-leaf fn 17 "vs.analyzer/f1-core-head?"
-leaf fn 18 "fn*"
-leaf fn 19 "vs.analyzer/f1-purity"
-leaf fn 20 "pure"
-leaf fn 21 "vs.analyzer/f1-arg-purity"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "VS_PAR"
+leaf fn 6 "System/getenv"
+leaf fn 7 "0"
+leaf fn 8 "reset!"
+leaf fn 9 "vs.analyzer/par-inner"
+leaf fn 10 "js-nth"
+leaf fn 11 "form-count"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "take-while"
+leaf fn 14 "take"
+leaf fn 15 "take-nth"
+leaf fn 16 "map-indexed"
+leaf fn 17 "vs.analyzer/pl-par-refuses?"
+leaf fn 18 "vs.analyzer/par-wide"
+leaf fn 19 "vs.core/num-gt"
+leaf fn 20 "fn"
+leaf fn 21 "vs.analyzer/f1-core-head?"
+leaf fn 22 "fn*"
+leaf fn 23 "vs.analyzer/f1-purity"
+leaf fn 24 "pure"
+leaf fn 25 "vs.analyzer/f1-arg-purity"
+leaf meta 0 "vs.analyzer/par-site?-judge"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01par-site?-judge"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01site"
+leaf meta 10 "\x01locals"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-step-pure?
 inline vs.analyzer/par-kinds-split?
 inline vs.analyzer/par-on?
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/par-site?-judge" ["site" "locals" "ns"] [1 :if [2 :if [3 :if [4 :call "vs.analyzer/par-on?"] [5 :any "no-axiom not"] [6 :const :false]] [7 :call "vs.analyzer/par-kinds-split?" [8 :any "no-axiom form-nth"]] [9 :const :false]] [10 :let "fns" [11 :any "no-axiom form-nth"] [12 :let "m" [13 :any "no-axiom form-count"] [14 :if [15 :any "no-axiom <"] [16 :const :false] [17 :let "old" [18 :any "dom deref"] [19 :let "_" [20 :any "dom reset!"] [21 :let "r" [22 :loop [["i" [23 :const 0]]] [24 :if [25 :any "no-axiom <"] [26 :if [27 :call "vs.analyzer/f1-step-pure?" [28 :any "no-axiom form-nth"] [29 :var "locals"] [30 :var "ns"]] [31 :recur [32 :any "no-axiom +"]] [33 :const :false]] [34 :const :true]]] [35 :let "_'1" [36 :any "dom reset!"] [37 :var "r"]]]]]]]] [38 :const :false]]]
-cost none :callee 4
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] :boolean]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

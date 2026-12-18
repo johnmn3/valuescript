@@ -2,16 +2,31 @@ vs-record 1
 name vs.analyzer/fn-arity-amp
 source src/vs/analyzer.vs
 span sha256:4cdbb0e09a5744850c39d9d507b707d9f551ed980b110d607414960e87ea2c83 75
-module fn fn.wasm sha256:9c55d09dd521b875ad4d562c862d80e61f1fe3a39a16ac3a68e98ec87af16e54 1295 kind=1
+module fn fn.wasm sha256:0c5783cf7ee5edb973ed8a0635f17ed4dd58cb578f319d9d1d0b3bf4aeeeada4 1526 kind=1
+module meta meta.wasm sha256:e2cc3fa4d39f14e26488e9b0de0ee743c2e5bb9dbd91193c49acfa892803bfcb 677 kind=0
 leaf fn 0 "js-nth"
-leaf fn 1 "form-count"
-leaf fn 2 "&"
-leaf fn 3 "values-equal"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "form-count"
+leaf fn 3 "vs.core/num-ge"
+leaf fn 4 "&"
+leaf fn 5 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/fn-arity-amp"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01fn-arity-amp"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01i"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/fn-params-amp
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
 typed 0 any,any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/fn-arity-amp" ["form" "i"] [1 :call "vs.analyzer/fn-params-amp" [2 :any "no-axiom form-nth"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

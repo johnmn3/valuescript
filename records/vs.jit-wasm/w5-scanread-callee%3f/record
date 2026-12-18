@@ -2,14 +2,26 @@ vs-record 1
 name vs.jit-wasm/w5-scanread-callee?
 source src/vs/jit_wasm.vs
 span sha256:2e2367147a17cab4ecf0b3a6bc1b1d1766ac9adfba3a0db6e561827982d0ccd2 120
-module fn fn.wasm sha256:b87c6861428ae820dc8783882dcdfcc053f5d0c38db54b1a69fb3cb1329ce9a1 607 kind=1
+module fn fn.wasm sha256:20cf6193efea524875495bfab5795eee6f494185c341f3fcbe5442ce838e9cd3 643 kind=1
+module meta meta.wasm sha256:1348cfbf3ee992cbc5c3b1a212c1daf0c5c7bc6cd134b2be9fdb807f3d069a4e 679 kind=0
 leaf fn 0 "ns-defs-has?"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "ns-resolve-alias"
 leaf fn 3 "ns-resolve-refer"
+leaf meta 0 "vs.jit-wasm/w5-scanread-callee?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-scanread-callee?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01name"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-scanread-callee?" ["name"] [1 :let "or__0" [2 :any "no-axiom ="] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom ="] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :any "no-axiom ="]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

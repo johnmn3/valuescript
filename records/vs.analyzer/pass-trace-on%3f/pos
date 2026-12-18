@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
-b0+11 2 1 29 1 53
-b0+21 2 1 25 1 72 or
-b0+110 2 1 54 1 71 vs.analyzer/pass-trace-env?
-b0+345 2 1 25 1 72 or
-b0+346 0 0 0 0 0
+b0+27 2 1 29 1 53
+b0+37 2 1 25 1 72 or
+b0+126 2 1 54 1 71 vs.analyzer/pass-trace-env?
+b0+957 2 1 25 1 72 or
+b0+958 0 0 0 0 0

@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog--find-keyword--1
 source src/vs/core.vs
-span sha256:9dc343bacda3147f0ed92cede5deefe6686ceefe12a48020cc3d7a115a702259 183
+span sha256:1a92ac874c1af964c18b268b77050998b037a534750bdb23b0f0dc378988edae 215
 module fn fn.wasm sha256:4a89e8148b47997dbfaddbd930bf464f92d504b37fae4ff9135486862e5bb611 839 kind=1
+module meta meta.wasm sha256:c2eafd1dea9361d5ffc81d87e55a02363def6397e251f1f2dc3151e361268727 672 kind=0
 leaf fn 0 "vs.core/rt-kw?"
 leaf fn 1 "vs.core/rt-sym?"
 leaf fn 2 "vs.core/prog--namespace--1"
@@ -12,10 +13,21 @@ leaf fn 5 ":"
 leaf fn 6 "vs.core/rt-scat"
 leaf fn 7 "vs.core/rt-kw-find"
 leaf fn 8 "/"
+leaf meta 0 "vs.core/prog--find-keyword--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--find-keyword--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--find-keyword--2
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-kw-find"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--find-keyword--1" ["x"] [1 :if [2 :any "no-axiom vs.core/rt-kw?"] [3 :var "x"] [4 :if [5 :any "no-axiom vs.core/rt-sym?"] [6 :any "no-axiom vs.core/prog--find-keyword--2"] [7 :any "no-axiom vs.core/rt-kw-find"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

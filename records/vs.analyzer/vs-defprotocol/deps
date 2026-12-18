@@ -1,4 +1,6 @@
+clojure.core/merge
 js-nth
+list
 not
 reader-symbol-name
 reader-symbol?
@@ -10,6 +12,10 @@ vs.analyzer/rvm-note!
 vs.analyzer/rvm-proto-names
 vs.analyzer/view-protos
 vs.analyzer/vs-analyze
+vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/expand-defprotocol-leg

@@ -1,17 +1,29 @@
 vs-record 1
 name vs.core/prog-h-worker-handle?
 source src/vs/core.vs
-span sha256:6dc76bdb85e424670d4993e0be8ab83e08aab369c5b4cf2e3ef7700df411de13 117
-module fn fn.wasm sha256:3e31838ffc405fd61a23a74ea49a2e06f823a325a92b3d29455629f189d0bd8c 570 kind=1
+span sha256:819899b2d14213aa0b2054189fd127961d0d0479608435af3245423d0b4dca1c 133
+module fn fn.wasm sha256:1aee165f223c1f7dd9b536ab63d8b967c6259078a4019867f19263f47a6a6f31 593 kind=1
+module meta meta.wasm sha256:d1eca9a80f6d69925b3ff2899298f0ba694a3bd2f9bccb63b21c0dee179ec17a 672 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "vs.core/rt-nil"
 leaf fn 3 "vs.core/-c2-get3"
 leaf fn 4 "vs.thread/WorkerHandle"
-leaf fn 5 "values-equal"
+leaf fn 5 "vs.core/num-equals"
+leaf meta 0 "vs.core/prog-h-worker-handle?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-worker-handle?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-worker-handle?" ["x"] [1 :if [2 :op "rt-map?" ["any"] [3 :var "x"]] [4 :any "no-axiom ="] [5 :const :false]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

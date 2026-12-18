@@ -2,19 +2,46 @@ vs-record 1
 name vs.wasm.backend/d-emit-jstype-host-leg
 source src/vs/wasm/backend.vs
 span sha256:0c41191b1d908fc11a0adfc34884c706d3d65768fb14feb1c6aa0017c82f8847 255
-module fn fn.wasm sha256:c13e0d5a403597cbece8ff1fc3663fe2bb0003ebe59ac6f87a5f0ecd97bc80e9 646 kind=1
-leaf fn 0 "vs.wasm.backend/d-host-operand-c"
-leaf fn 1 "vs.compiler-utils/dsl-list1"
-leaf fn 2 "vs.jit-wasm/-wcoff"
-leaf fn 3 "vs.jit-wasm/wu-fi-d1"
-leaf fn 4 "vs.compiler-utils/form-conj"
-leaf fn 5 "vs.wasm.backend/callee"
-leaf fn 6 "vs.compiler-utils/dsl-list*"
+module fn fn.wasm sha256:25a7f32a0a0df1916df68436fc9592b55a69ece812c578dfe2eb47d6eb5ce0d0 1599 kind=1
+module meta meta.wasm sha256:d96f78c152db3bc3b09c4eab9e6769bc28b3e2c2aa8647e83ec9c0b43567af33 865 kind=0
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.wasm.backend/d-host-operand-c"
+leaf fn 3 "vs.core/rt-flist1"
+leaf fn 4 "vs.jit-wasm/-wcoff"
+leaf fn 5 "vs.jit-wasm/wu-fi-d1"
+leaf fn 6 "vs.form-runtime/formCount"
+leaf fn 7 "vs.kernel-collections/reader_accum_new"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.form-runtime/formNth"
+leaf fn 10 "vs.kernel-collections/reader_accum_push"
+leaf fn 11 "vs.form-runtime/makeList"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "vs.wasm.backend/callee"
+leaf fn 14 "vs.compiler-utils/dsl-list*"
+leaf meta 0 "vs.wasm.backend/d-emit-jstype-host-leg"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-emit-jstype-host-leg"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-jstype-host-leg: the host answer u.d1(x, the callee's name) -> its form (a boxed offset)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01node"
+leaf meta 13 "\x01env"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list1
+inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-emit-jstype-host-leg" ["cx" "node" "env"] [1 :call "vs.wasm.backend/dcall-form" [2 :var "cx"] [3 :call "vs.compiler-utils/dsl-list1" [4 :call "vs.wasm.backend/d-host-operand" [5 :var "cx"] [6 :call "vs.jit-wasm/call-arg" [7 :var "node"] [8 :const 0]] [9 :var "env"]]] [10 :call "vs.jit-wasm/-wcoff" [11 :var "node"]] [12 :call "vs.jit-wasm/wu-fi-d1"]]]
-cost none :callee 6
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

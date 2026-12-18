@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-proxy-check
 source src/vs/core.vs
-span sha256:fe939b17e4000483343782795130974da6f9640debaf6e16776d6e8f7c280b52 310
+span sha256:7cc81882bf2bfe78b2e47d28de646397a1476ef4c0f3b9f9bce01e9a1779ff31 342
 module fn fn.wasm sha256:5a3d2287f633b0b7799ffc059c1f19439adbcb0b758dd060ee445c49a8599ea6 803 kind=1
+module meta meta.wasm sha256:9939171a8317c6a36c63e202d5fb25a71ad98a288d5cf24bbb3dbc625a53b089 666 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/rt-map0"
@@ -16,10 +17,21 @@ leaf fn 9 "vs.core/prog-h-class-name"
 leaf fn 10 "vs.core/rt-scat"
 leaf fn 11 " cannot be cast to class clojure.lang.IProxy"
 leaf fn 12 "java.lang.ClassCastException"
+leaf meta 0 "vs.core/prog-h-proxy-check"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-proxy-check"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-throwable
 type 1 [:fn [[[:any :call-any]] :none]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-proxy-check" ["p"] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :any "op throw"] [4 :any "op throw"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

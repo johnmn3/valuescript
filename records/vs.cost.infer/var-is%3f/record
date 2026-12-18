@@ -2,13 +2,31 @@ vs-record 1
 name vs.cost.infer/var-is?
 source src/vs/cost/infer.vs
 span sha256:1c493b672b8996a4360fd0b0a6471329f2aa7707e2eb221baacc9396cee26aea 54
-module fn fn.wasm sha256:2f0cf7a0bd0ecc31f554ea96f20f126cde14f89dd5f6f09e05a87539e43527f3 533 kind=1
+module fn fn.wasm sha256:4d08605b43dcb1ebe3b235a37cd4b093703a201b2d39a74775585aed8033aadf 571 kind=1
+module meta meta.wasm sha256:1b2bab7517dc14533bca3fe25fbb076b626c56d63671b7524bf17ff1aa095220 762 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "\x02:var"
-leaf fn 2 "values-equal"
+leaf fn 2 "identical?"
+leaf fn 3 "vs.core/num-equals"
+leaf meta 0 "vs.cost.infer/var-is?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01var-is?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01_"
+leaf meta 10 "\x01k"
+leaf meta 11 "\x01a"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x01nm"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Seqable t0 t2]] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/var-is?" ["p__0" "nm"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "_" [4 :any "no-axiom clojure.core/nth"] [5 :let "k" [6 :any "no-axiom clojure.core/nth"] [7 :let "a" [8 :any "no-axiom clojure.core/nth"] [9 :let "and__0" [10 :any "no-axiom ="] [11 :if [12 :var "and__0"] [13 :any "no-axiom ="] [14 :var "and__0"]]]]]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

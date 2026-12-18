@@ -1,38 +1,38 @@
 == fn
 vs-pos 1 relative
-b0+39 2 2 14 2 28 vs.jit.wasm-numtype/call-fn
-b0+49 2 2 3 37 23
-b0+51 2 3 14 3 30 vs.jit.wasm-numtype/call-args
-b0+61 2 2 3 37 23
-b0+63 2 7 7 7 28 vs.jit.wasm-numtype/ordered-compare?
-b0+445 2 4 5 37 22 cond
-b0+447 2 8 11 8 49 vs.jit.wasm-numtype/args-all-pred?
-b0+770 2 8 7 8 66
-b0+778 2 4 5 37 22 cond
-b0+779 2 11 7 11 23 vs.jit.wasm-numtype/bitwise-op?
-b0+1357 2 4 5 37 22 cond
-b0+1359 2 12 11 12 47 vs.jit.wasm-numtype/args-all-pred?
-b0+2196 2 12 7 12 64
-b0+2204 2 4 5 37 22 cond
-b0+2205 2 16 7 16 21
-b0+2293 2 4 5 37 22 cond
-b0+2295 2 17 11 17 49 vs.jit.wasm-numtype/args-all-pred?
-b0+2618 2 17 7 17 68
-b0+2626 2 4 5 37 22 cond
-b0+2627 2 21 7 21 24 vs.jit.wasm-numtype/arith-binop?
-b0+2911 2 4 5 37 22 cond
-b0+2913 2 23 14 23 52 vs.jit.wasm-numtype/args-all-pred?
-b0+3156 2 23 9 23 53
-b0+3317 2 22 7 25 63 cond
-b0+3322 2 24 9 24 53 vs.jit.wasm-numtype/args-all-pred?
-b0+4447 2 22 7 25 63 cond
-b0+4456 2 4 5 37 22 cond
-b0+4457 2 28 7 28 24 vs.jit.wasm-numtype/unary-arith?
-b0+4643 2 4 5 37 22 cond
-b0+4645 2 30 14 30 52 vs.jit.wasm-numtype/args-all-pred?
-b0+4888 2 30 9 30 53
-b0+5049 2 29 7 32 63 cond
-b0+5054 2 31 9 31 53 vs.jit.wasm-numtype/args-all-pred?
-b0+6179 2 29 7 32 63 cond
-b0+6188 2 4 5 37 22 cond
-b0+6196 0 0 0 0 0
+b0+55 2 2 14 2 28 vs.jit.wasm-numtype/call-fn
+b0+65 2 2 3 37 23
+b0+67 2 3 14 3 30 vs.jit.wasm-numtype/call-args
+b0+77 2 2 3 37 23
+b0+79 2 7 7 7 28 vs.jit.wasm-numtype/ordered-compare?
+b0+461 2 4 5 37 22 cond
+b0+463 2 8 11 8 49 vs.jit.wasm-numtype/args-all-pred?
+b0+846 2 8 7 8 66
+b0+854 2 4 5 37 22 cond
+b0+855 2 11 7 11 23 vs.jit.wasm-numtype/bitwise-op?
+b0+1433 2 4 5 37 22 cond
+b0+1435 2 12 11 12 47 vs.jit.wasm-numtype/args-all-pred?
+b0+3537 2 12 7 12 64
+b0+3545 2 4 5 37 22 cond
+b0+3546 2 16 7 16 21
+b0+3875 2 4 5 37 22 cond
+b0+3877 2 17 11 17 49 vs.jit.wasm-numtype/args-all-pred?
+b0+4260 2 17 7 17 68
+b0+4268 2 4 5 37 22 cond
+b0+4269 2 21 7 21 24 vs.jit.wasm-numtype/arith-binop?
+b0+4553 2 4 5 37 22 cond
+b0+4555 2 23 14 23 52 vs.jit.wasm-numtype/args-all-pred?
+b0+4858 2 23 9 23 53
+b0+5019 2 22 7 25 63 cond
+b0+5024 2 24 9 24 53 vs.jit.wasm-numtype/args-all-pred?
+b0+6209 2 22 7 25 63 cond
+b0+6218 2 4 5 37 22 cond
+b0+6219 2 28 7 28 24 vs.jit.wasm-numtype/unary-arith?
+b0+6405 2 4 5 37 22 cond
+b0+6407 2 30 14 30 52 vs.jit.wasm-numtype/args-all-pred?
+b0+6710 2 30 9 30 53
+b0+6871 2 29 7 32 63 cond
+b0+6876 2 31 9 31 53 vs.jit.wasm-numtype/args-all-pred?
+b0+8061 2 29 7 32 63 cond
+b0+8070 2 4 5 37 22 cond
+b0+8078 0 0 0 0 0

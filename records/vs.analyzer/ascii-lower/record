@@ -1,17 +1,31 @@
 vs-record 1
 name vs.analyzer/ascii-lower
 source src/vs/analyzer.vs
-span sha256:cae405d8c1cd5d1845b981f1dd6b7425f3397a49c9294a544275e0dc0e4fe377 374
-module fn fn.wasm sha256:68cab0002eead3d4d8d381cd871b9c3f222c083c63543fe80f41a993665fc217 1095 kind=1
+span sha256:816de788dc9f8ab0d6715d4c78d1763e2bfd3b3a76cd749d432ff5f496734ff4 413
+module fn fn.wasm sha256:3e7e151ab9a724ec0917565b6b96c7c0f496875734ae387bc0c6b021be284f0d 1958 kind=1
+module meta meta.wasm sha256:49ef0c30a098061316ab135aae52287ac2895aed1356b3ac5c8a4a3b1167e9ac 660 kind=0
 leaf fn 0 "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 leaf fn 1 "abcdefghijklmnopqrstuvwxyz"
 leaf fn 2 ""
-leaf fn 3 "subs"
-leaf fn 4 "values-equal"
-leaf fn 5 "str"
-type 1 [:fn [[:string] :string]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ascii-lower" ["s"] [1 :let "n" [2 :any "no-axiom string-length"] [3 :let "up" [4 :const :other] [5 :let "lo" [6 :const :other] [7 :loop [["i" [8 :const 0]] ["out" [9 :const :other]]] [10 :if [11 :any "no-axiom <"] [12 :let "c" [13 :any "no-axiom subs"] [14 :let "k" [15 :loop [["j" [16 :const 0]]] [17 :if [18 :any "no-axiom <"] [19 :if [20 :any "no-axiom ="] [21 :var "j"] [22 :recur [23 :any "no-axiom +"]]] [24 :const -1]]] [25 :recur [26 :any "no-axiom +"] [27 :any "str of other than a text and a raw number"]]]] [28 :var "out"]]]]]]]
-cost none :any 2
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/byte-subs"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "str"
+leaf fn 7 "vs.core/num-lt"
+leaf meta 0 "vs.analyzer/ascii-lower"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ascii-lower"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0] :string]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

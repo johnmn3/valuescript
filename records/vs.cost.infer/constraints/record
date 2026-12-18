@@ -2,11 +2,12 @@ vs-record 1
 name vs.cost.infer/constraints
 source src/vs/cost/infer.vs
 span sha256:168d78fc7c950e085616ea0e3148bb579a1b163101e75e9cf94162acccb86cea 1383
-module fn fn.wasm sha256:3b91271486c5ec24c406937a0f09ddecf9805951abcb322d6aec03f9fb606dab 1773 kind=1
+module fn fn.wasm sha256:31442f89945fabc5835edbd962bc5de1c1ae354304ecf30fddb91ff5c6dc8dc2 1906 kind=1
 module clo-3889f11496883aef clo-3889f11496883aef.wasm sha256:3d9ea64a17798c4cc29fdabda1e5777573f38d2f233b6c7ffdc841c8880ffaaa 612 kind=1 cid=clo-3889f11496883aef capc=3 argc=1
 module clo-f1945024e1fa776d clo-f1945024e1fa776d.wasm sha256:f0c3cde9d453aa83690d01c983234038fd31f53645449cbed2a9a5ccb2135a1b 348 kind=1 cid=clo-f1945024e1fa776d capc=0 argc=1
 module clo-1c8be7ed9e826544 clo-1c8be7ed9e826544.wasm sha256:b22b30f3b7ca9a131a8ebe9a8051d7e2e59e3903bdb58dc977c08a22d071d712 348 kind=1 cid=clo-1c8be7ed9e826544 capc=0 argc=1
 module clo-b0270718b183105b clo-b0270718b183105b.wasm sha256:efb31fc60f7258519e2fb804560392bfc9248479c17f930b190241a79cd19607 348 kind=1 cid=clo-b0270718b183105b capc=0 argc=1
+module meta meta.wasm sha256:6ca7b8708f3b757605b4c25667d75dccd4ba405a012417f83b3b7351373d9e54 1495 kind=0
 leaf fn 0 "vs.cost.axioms/rows"
 leaf fn 1 "lookup-value"
 leaf fn 2 "identity"
@@ -20,20 +21,22 @@ leaf fn 9 "vs.cost.infer/pass"
 leaf fn 10 "\x02:none"
 leaf fn 11 "get"
 leaf fn 12 "clo-3889f11496883aef"
-leaf fn 13 "count"
-leaf fn 14 "conj"
-leaf fn 15 "vs.core/rt-supersede"
-leaf fn 16 "vs.cost.infer/v-keep"
-leaf fn 17 "\x02:resources"
-leaf fn 18 "blocks"
-leaf fn 19 "clo-f1945024e1fa776d"
-leaf fn 20 "vs.cost.infer/v-map"
-leaf fn 21 "vs.cost.infer/v-cat"
-leaf fn 22 "\x02:vars"
-leaf fn 23 "clo-1c8be7ed9e826544"
-leaf fn 24 "vs.cost.infer/v-mapcat"
-leaf fn 25 "\x02:rows"
-leaf fn 26 "clo-b0270718b183105b"
+leaf fn 13 "vs.core/rt-count-raw"
+leaf fn 14 "vs.core/char-count"
+leaf fn 15 "vs.core/rt-lng-bits"
+leaf fn 16 "conj"
+leaf fn 17 "vs.core/rt-supersede"
+leaf fn 18 "vs.cost.infer/v-keep"
+leaf fn 19 "\x02:resources"
+leaf fn 20 "blocks"
+leaf fn 21 "clo-f1945024e1fa776d"
+leaf fn 22 "vs.cost.infer/v-map"
+leaf fn 23 "vs.cost.infer/v-cat"
+leaf fn 24 "\x02:vars"
+leaf fn 25 "clo-1c8be7ed9e826544"
+leaf fn 26 "vs.cost.infer/v-mapcat"
+leaf fn 27 "\x02:rows"
+leaf fn 28 "clo-b0270718b183105b"
 leaf clo-3889f11496883aef 0 "vs.cost.infer/pass"
 leaf clo-3889f11496883aef 1 "\x02:none"
 leaf clo-3889f11496883aef 2 "get"
@@ -45,10 +48,27 @@ leaf clo-1c8be7ed9e826544 0 "\x02:vars"
 leaf clo-1c8be7ed9e826544 1 "get"
 leaf clo-b0270718b183105b 0 "\x02:rows"
 leaf clo-b0270718b183105b 1 "get"
+leaf meta 0 "vs.cost.infer/constraints"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01constraints"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the linear program of a definition's CIR: {:resources [\"blocks\" \xe2\x80\xa6] :vars [\"c.1\" \xe2\x80\xa6 \"p.1\" \xe2\x80\xa6] :rows [{:rule :R7\x0a   :node 1 :lhs \"p.1\" :rhs [\xe2\x80\xa6]} \xe2\x80\xa6]}, or {:none reason :node n} when the rules give no blocks bound \xe2\x80\x94 reason one of\x0a   :any :recursion :no-axiom :loop :size :callee :overflow. `table` nil is vs.cost.axioms/rows; `callees` maps a\x0a   callee's qualified name to {\"blocks\" lf \"c15\" lf \"sigma\" lf \"kept\" lf}, each over $0 $1 \xe2\x80\xa6, its parameters by\x0a   position. c15 and sigma are each listed when their pass bounds them: a loop the rules do not count (R9) and a self\x0a   call bound no \xcf\x83, since a trip and a call each cost \xcf\x83. `dom` the stated domain, {param kind} (nil: none): a test it\x0a   decides runs one arm (tv)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cir"
+leaf meta 12 "\x01table"
+leaf meta 13 "\x01callees"
+leaf meta 14 "\x01dom"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/v-from
-type 1 [:all [t0 t1 t2 t3 t4] [[:Seqable t0 t4]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/constraints" ["cir" "table" "callees" "dom"] [1 :let "table'1" [2 :let "or__0" [3 :var "table"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "op var"]]] [8 :let "cd" [9 :any "map-items"] [10 :let "bl" [11 :call "vs.cost.infer/pass" [12 :any "dom nth"] [13 :var "cir"] [14 :var "table'1"] [15 :var "cd"]] [16 :let "more" [17 :if [18 :any "dom get"] [19 :op "vector" []] [20 :call "vs.cost.infer/v-keep" [21 :fn []] [22 :call "vs.cost.infer/v-from" [23 :any "op var"] [24 :const 1]]]] [25 :if [26 :any "dom get"] [27 :var "bl"] [28 :any "map-items"]]]]]]]
-cost none :any 7
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join t1 [:map [:any :union-width] [:any :union-width]] t4] [:Seqable t0 t5]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

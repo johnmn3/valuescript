@@ -1,24 +1,39 @@
 vs-record 1
 name vs.core/prog-h-hof-xfdone
 source src/vs/core.vs
-span sha256:3d0a8d27fb32f38273eaac543f105ff1585cd1d85dcab8a5f2d731cffcdbcd03 481
-module fn fn.wasm sha256:4bd11d7ff8a3dc015177c7acc8b91305201896caa40e765ccdbb013caa5878ad 2105 kind=1
+span sha256:9f7528f363a5774ac66d5a8e3fc132b302c3f8f496cc0374a14e3cae440f32fa 545
+module fn fn.wasm sha256:13bcf6ad228b400d441d0b6c103612b14d789fb48b4227fe8a498568c744546f 9869 kind=1
+module meta meta.wasm sha256:2ddc11f6fa41e00580ba19ae4924dee72f3cfa0ebb5b952feecf87d6efb86f47 679 kind=0
 leaf fn 0 "vs.core/rt-hof-len"
-leaf fn 1 "vs.core/rt-seqat"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.core/rt-nil"
-leaf fn 4 "vs.core/rt-nil?"
-leaf fn 5 "vs.core/rt-accvec"
-leaf fn 6 "vs.core/rt-acc-set"
-leaf fn 7 "vs.core/prog-h-hof-xfstep"
-leaf fn 8 "vs.core/rt-num?"
-leaf fn 9 "vs.core/rt-kroot?"
-leaf fn 10 "vs.core/num-long"
-leaf fn 11 "vs.core/num-equals"
+leaf fn 1 "vs.core/num-sub"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-seqat"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.core/rt-nil"
+leaf fn 6 "vs.core/rt-nil?"
+leaf fn 7 "vs.core/rt-accvec"
+leaf fn 8 "vs.core/rt-acc-set"
+leaf fn 9 "vs.core/prog-h-hof-xfstep"
+leaf fn 10 "vs.core/rt-num?"
+leaf fn 11 "vs.core/rt-kroot?"
+leaf fn 12 "vs.core/num-long"
+leaf fn 13 "vs.core/num-lt"
+leaf meta 0 "vs.core/prog-h-hof-xfdone"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-hof-xfdone"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01r"
+leaf meta 10 "\x01acc0"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--unreduced--1
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]]] [:any [:no-summary "vs.core/rt-hof-at"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-hof-xfdone" ["r" "acc0"] [1 :let "m" [2 :any "no-axiom -"] [3 :loop [["i" [4 :const 0]] ["acc" [5 :var "acc0"]]] [6 :if [7 :any "no-axiom <"] [8 :let "b" [9 :any "no-axiom *"] [10 :let "kd" [11 :any "no-axiom vs.core/rt-seqat"] [12 :let "ch" [13 :if [14 :if [15 :any "no-axiom ="] [16 :const :true] [17 :any "no-axiom ="]] [18 :any "no-axiom vs.core/rt-seqat"] [19 :any "no-axiom vs.core/rt-nil"]] [20 :if [21 :any "no-axiom vs.core/rt-nil?"] [22 :recur [23 :any "no-axiom +"] [24 :var "acc"]] [25 :let "v" [26 :any "no-axiom vs.core/rt-accvec"] [27 :let "_" [28 :any "no-axiom vs.core/rt-acc-set"] [29 :recur [30 :any "no-axiom +"] [31 :any "no-axiom vs.core/prog--unreduced--1"]]]]]]]] [32 :var "acc"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

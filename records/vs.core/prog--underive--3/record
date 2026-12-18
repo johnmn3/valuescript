@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog--underive--3
 source src/vs/core.vs
-span sha256:f25fc170bab7b8105481db908a9337e296e88dd370c082371c6b19d1ae0c4bc7 854
+span sha256:da0b2bc330edb46d28885f73b873b931912168e3cbac4d769b91819cc682c741 950
 module fn fn.wasm sha256:b82a101cf327beddf1dde13aefce334d2651d7a36e8c248a2be690c6c95a1470 2596 kind=1
+module meta meta.wasm sha256:f170db379ceeeaa9084e6a52386e48abdefef060b03ae05941b7e1fd1abe31a6 695 kind=0
 leaf fn 0 "\x02:parents"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/-c2-get3"
@@ -35,11 +36,24 @@ leaf fn 28 "vs.core/prog--first"
 leaf fn 29 "vs.core/prog--nth--2"
 leaf fn 30 "vs.core/prog--next"
 leaf fn 31 "vs.core/prog--derive--3"
+leaf meta 0 "vs.core/prog--underive--3"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--underive--3"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01h"
+leaf meta 10 "\x01tag"
+leaf meta 11 "\x01parent"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--disj--2
 inline vs.core/prog--make-hierarchy--0
 type 1 [:all [t0] [] [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-struct-shape"]] t0] [:any [:no-summary "vs.core/rt-passoc"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--underive--3" ["h" "tag" "parent"] [1 :let "pm" [2 :any "no-axiom vs.core/-c2-get3"] [3 :let "_" [4 :if [5 :op "rt-map?" ["any"] [6 :var "pm"]] [7 :any "no-axiom vs.core/rt-nil"] [8 :any "op throw"]] [9 :let "cp0" [10 :any "no-axiom vs.core/-c2-get3"] [11 :let "cp" [12 :if [13 :any "no-axiom vs.core/rt-nil?"] [14 :any "no-axiom vs.core/rt-setof"] [15 :any "no-axiom vs.core/prog--disj--2"]] [16 :let "np" [17 :if [18 :any "no-axiom vs.core/rt-nil?"] [19 :any "no-axiom vs.core/prog--dissoc--2"] [20 :any "no-axiom vs.core/prog--assoc--3"]] [21 :if [22 :if [23 :any "no-axiom vs.core/rt-nil?"] [24 :const :false] [25 :any "no-axiom vs.core/prog--contains?--2"]] [26 :loop [["es" [27 :any "no-axiom vs.core/prog--seq"]] ["r" [28 :any "no-axiom vs.core/prog--make-hierarchy--0"]]] [29 :if [30 :any "no-axiom vs.core/rt-nil?"] [31 :var "r"] [32 :let "e" [33 :any "no-axiom vs.core/prog--first"] [34 :let "k" [35 :any "no-axiom vs.core/prog--nth--2"] [36 :recur [37 :any "no-axiom vs.core/prog--next"] [38 :loop [["ps" [39 :any "no-axiom vs.core/prog--seq"]] ["r2" [40 :var "r"]]] [41 :if [42 :any "no-axiom vs.core/rt-nil?"] [43 :var "r2"] [44 :recur [45 :any "no-axiom vs.core/prog--next"] [46 :any "no-axiom vs.core/prog--derive--3"]]]]]]]]] [47 :var "h"]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

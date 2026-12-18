@@ -1,25 +1,43 @@
 vs-record 1
 name vs.core/prog-h-xf-recipe
 source src/vs/core.vs
-span sha256:a7281259b0e1e1bd06ee1fa6b146a980a68682fce208b418f0a3d53c093e497c 890
-module fn fn.wasm sha256:704e3de29049dc0b5bfa55dd7365c67aff5ab7840fb76e913b3a3a0a39b10b98 1906 kind=1
+span sha256:d1b0d5e40c721fb4d7d84b3ad3b4147f2896e614db93a3b0cf257b494913ec45 914
+module fn fn.wasm sha256:e7fffbed705b55898f2e6f0056f182739216efffdac61025e79e7f56b18ba064 8500 kind=1
+module meta meta.wasm sha256:8cdc7169ad67931eea571223eb20e911e9c75bedda40bca24fe70f0de36c24c3 1237 kind=0
 leaf fn 0 "vs.core/rt-xf?"
 leaf fn 1 "vs.core/rt-xf-kind"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.core/rt-xf-arg"
-leaf fn 4 "vs.core/rt-accnew"
-leaf fn 5 "vs.core/rt-accpush"
-leaf fn 6 "vs.core/rt-xf-new"
-leaf fn 7 "vs.core/rt-seqn"
-leaf fn 8 "\x02:stateless"
-leaf fn 9 "vs.core/rt-seqat"
-leaf fn 10 "\x02:split-merge"
-leaf fn 11 "\x02:sequential"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.core/rt-xf-arg"
+leaf fn 5 "vs.core/rt-accnew"
+leaf fn 6 "vs.core/rt-accpush"
+leaf fn 7 "vs.core/rt-xf-new"
+leaf fn 8 "vs.core/rt-seqn"
+leaf fn 9 "\x02:stateless"
+leaf fn 10 "vs.core/rt-seqat"
+leaf fn 11 "\x02:split-merge"
+leaf fn 12 "\x02:sequential"
+leaf fn 13 "identical?"
+leaf fn 14 "vs.core/num-lt"
+leaf meta 0 "vs.core/prog-h-xf-recipe"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-xf-recipe"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "A transducer's recipe: the worst recipe over its stage list \xe2\x80\x94 any :sequential\x0a  stage makes the whole :sequential; else any :split-merge stage makes it\x0a  :split-merge; else :stateless. A fn transducer is one stage of kind 19 and\x0a  reads :sequential. The engine (F6c-4) and par-xf-apply (F6c-5) read this\x0a  column for stage legality, together with F6a-4's compile-time veto (the\x0a  column says how a stage may split; the veto says a fold may not split at all\x0a  when an early-stop stage is present outside a :per-chunk site)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01xf"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-hof-stages
 inline vs.core/prog-h-xf-kind-recipe
 type 1 [:all [t0] [] [:fn [[t0] :keyword]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-xf-recipe" ["xf"] [1 :let "sg" [2 :any "no-axiom vs.core/prog-h-hof-stages"] [3 :let "n" [4 :any "no-axiom vs.core/rt-seqn"] [5 :loop [["j" [6 :const 0]] ["r" [7 :const :kw]]] [8 :if [9 :any "no-axiom <"] [10 :let "kr" [11 :any "no-axiom vs.core/prog-h-xf-kind-recipe"] [12 :if [13 :any "no-axiom ="] [14 :const :kw] [15 :recur [16 :any "no-axiom +"] [17 :if [18 :any "no-axiom ="] [19 :const :kw] [20 :var "r"]]]]] [21 :var "r"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

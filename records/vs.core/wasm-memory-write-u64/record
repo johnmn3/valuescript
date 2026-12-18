@@ -2,24 +2,39 @@ vs-record 1
 name vs.core/wasm-memory-write-u64
 source src/vs/core.vs
 span sha256:de080106572e6f53c7eca4d815272b69f2490e48e155581163ad1b5cf4d9fa79 225
-module fn fn.wasm sha256:cc81f5404f38214b44e4c644c51fd7e1aaa1473bf60c3ba10f536db842d40c0d 1174 kind=1
+module fn fn.wasm sha256:a11280100a541bc9057552dfde892d3eca68429a20489e6e237fc6b02c5b5b44 1373 kind=1
+module meta meta.wasm sha256:0962bb10357e70be86a3c90f395d250dce9199b70f7b35a67bb4dc65ecdfb2a4 697 kind=0
 leaf fn 0 "vs.core/wasm-mem-base"
-leaf fn 1 "vs.core/rt-bigint?"
-leaf fn 2 "vs.core/num-mulp"
-leaf fn 3 "vs.core/num-mod"
-leaf fn 4 "vs.core/num-quot"
-leaf fn 5 "vs.core/num-lt"
-leaf fn 6 "vs.core/num-subp"
-leaf fn 7 "vs.core/num-long"
-leaf fn 8 "mmap/i64!"
-leaf fn 9 "vs.core/rt-lng-bits"
-leaf fn 10 "vs.core/num-double"
+leaf fn 1 "vs.core/num-add"
+leaf fn 2 "vs.core/rt-bigint?"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-mulp"
+leaf fn 5 "vs.core/num-mod"
+leaf fn 6 "vs.core/num-quot"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.core/num-subp"
+leaf fn 9 "vs.core/num-long"
+leaf fn 10 "mmap/i64!"
+leaf fn 11 "vs.core/num-double"
+leaf meta 0 "vs.core/wasm-memory-write-u64"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wasm-memory-write-u64"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mem"
+leaf meta 10 "\x01off"
+leaf meta 11 "\x01v"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/wasm-mem-bits64
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add [:any :call-any] t0 t2] [:Arith :mod t1 :long t3] [:Arith :sub t3 :long t4] [:Join :long t1 t5] [:Join t3 t4 t6]] [:fn [[[:any :recursive-type] t0 t1] :long]]]
 typed 0 any,long,long>long fn$t0
 typed 1 any,double,double>long fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/wasm-memory-write-u64" ["mem" "off" "v"] [1 :let "_" [2 :call "mmap/i64!" [3 :any "no-axiom +"] [4 :any "no-axiom vs.core/wasm-mem-bits64"]] [5 :const 8]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

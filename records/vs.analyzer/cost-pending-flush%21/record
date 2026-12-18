@@ -2,37 +2,54 @@ vs-record 1
 name vs.analyzer/cost-pending-flush!
 source src/vs/analyzer.vs
 span sha256:65a4c156cf6a722a6ee7b18fb034f88fd905463fa1ce8999e9dcd9855d4141f1 663
-module fn fn.wasm sha256:e06d1bf750d37b8d162037d4b3f304ec794207b0a0d67819db10502c006d20d1 1682 kind=1
+module fn fn.wasm sha256:98f6374654e467ab90bee36de44a99fa6c0bdb1f6a77dd46798147048b96c0c6 1923 kind=1
 module clo-918b61c880a689be clo-918b61c880a689be.wasm sha256:e331589c90cfb5b48e1a2721eaa76b5658f74d9d32488f40bfeeca5f8b4ede8c 380 kind=1 cid=clo-918b61c880a689be capc=3 argc=0
 module clo-1b84f2f2e5b9a992 clo-1b84f2f2e5b9a992.wasm sha256:0b425a37548925b0f912723a6d6fbe39c34567a8a1b02e7b328993f398311593 510 kind=1 cid=clo-1b84f2f2e5b9a992 capc=0 argc=1
+module meta meta.wasm sha256:93a1eecf1fffce0774c39556713cabe1b22ceb6dcda03d30e19d55594f8b8f9e 693 kind=0
 leaf fn 0 "vs.analyzer/cost-pending"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "identity"
 leaf fn 4 "vs.analyzer/cost-root-names"
 leaf fn 5 "reset!"
-leaf fn 6 "count"
-leaf fn 7 "nth"
-leaf fn 8 "values-equal"
-leaf fn 9 "clo-918b61c880a689be"
-leaf fn 10 "clo-1b84f2f2e5b9a992"
-leaf fn 11 "try-runtime"
-leaf fn 12 "vs.cost.infer/record-certificate"
-leaf fn 13 "some?"
-leaf fn 14 "vs.cost.infer/cert-rows"
-leaf fn 15 "vs.analyzer/cost-cert-rows"
-leaf fn 16 "conj"
-leaf fn 17 "vs.core/rt-drop-own"
+leaf fn 6 "vs.core/char-count"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "nth"
+leaf fn 9 "vs.core/rt-count-raw"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/num-equals"
+leaf fn 12 "clo-918b61c880a689be"
+leaf fn 13 "clo-1b84f2f2e5b9a992"
+leaf fn 14 "try-runtime"
+leaf fn 15 "vs.cost.infer/record-certificate"
+leaf fn 16 "some?"
+leaf fn 17 "vs.cost.infer/cert-rows"
+leaf fn 18 "vs.analyzer/cost-cert-rows"
+leaf fn 19 "conj"
+leaf fn 20 "vs.core/num-add"
+leaf fn 21 "vs.core/rt-drop-own"
 leaf clo-918b61c880a689be 0 "nth"
 leaf clo-918b61c880a689be 1 "vs.analyzer/cost-core-of"
 leaf clo-1b84f2f2e5b9a992 0 "java.lang.Throwable"
 leaf clo-1b84f2f2e5b9a992 1 "vs.core/prog-h-catch?"
 leaf clo-1b84f2f2e5b9a992 2 "throw-error"
+leaf meta 0 "vs.analyzer/cost-pending-flush!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cost-pending-flush!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01nsc"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/cost-note-cert!
 inline vs.analyzer/ty-in?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cost-pending-flush!" ["node" "nsc"] [1 :let "ps" [2 :any "dom deref"] [3 :let "nm" [4 :call "vs.analyzer/cost-root-names" [5 :var "node"] [6 :var "nsc"]] [7 :let "lu__retf1626803473_0" [8 :let "_" [9 :any "dom reset!"] [10 :let "_'1" [11 :loop [["i" [12 :const 0]]] [13 :if [14 :any "no-axiom <"] [15 :let "_'2" [16 :let "q" [17 :any "dom nth"] [18 :if [19 :call "vs.analyzer/ty-in?" [20 :var "nm"] [21 :var "q"]] [22 :call "vs.analyzer/cost-note-cert!" [23 :var "q"] [24 :call "vs.cost.infer/record-certificate" [25 :var "q"] [26 :any "op try"]]] [27 :const nil]]] [28 :recur [29 :any "no-axiom +"]]] [30 :const nil]]] [31 :const nil]]] [32 :let "_'3" [33 :any "no-axiom vs.core/rt-drop-own"] [34 :var "lu__retf1626803473_0"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

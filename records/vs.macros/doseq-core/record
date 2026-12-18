@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/doseq-core
 source src/vs/macros.vs
 span sha256:61009e057229433d6b1da035043a7fac9717c8e8554955eb05b7f116628ad67d 226
-module fn fn.wasm sha256:45d427bc166b0a765d022d032916d72d2aa9419a51a72cdbfe959dca43a76381 1424 kind=1
+module fn fn.wasm sha256:de515f748da06721550997ed90acd11a24368b1450d38fadf4ef6b3db8bedac2 1961 kind=1
+module meta meta.wasm sha256:51affd251d2f62e9f38381348d5280728c697cf55a2e0cd649003b5b845fe46f 676 kind=0
 leaf fn 0 "vs.form-runtime/isVector"
 leaf fn 1 "java.lang.IllegalArgumentException"
 leaf fn 2 "doseq requires a vector of bindings"
@@ -16,14 +17,28 @@ leaf fn 9 "vs.kernel-collections/reader_accum_new"
 leaf fn 10 "vs.kernel-collections/reader_accum_push"
 leaf fn 11 "vs.form-runtime/isList"
 leaf fn 12 "vs.form-runtime/formCount"
-leaf fn 13 "vs.macros/-fnth"
-leaf fn 14 "vs.form-runtime/makeList"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "vs.macros/-fnth"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.form-runtime/makeList"
+leaf meta 0 "vs.macros/doseq-core"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01doseq-core"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bindings"
+leaf meta 10 "\x01body"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list3
 inline vs.macros/-sym
 inline vs.macros/-throw-err
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/doseq-core" ["bindings" "body"] [1 :if [2 :any "no-axiom not"] [3 :call "vs.macros/-throw-err" [4 :const :other]] [5 :call "vs.macros/-list3" [6 :call "vs.macros/-sym" [7 :const :other]] [8 :call "vs.macros/build-for-loops" [9 :var "bindings"] [10 :const 0] [11 :call "vs.macros/one-or-do" [12 :var "body"]] [13 :const 0]] [14 :const nil]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

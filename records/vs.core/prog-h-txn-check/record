@@ -1,17 +1,28 @@
 vs-record 1
 name vs.core/prog-h-txn-check
 source src/vs/core.vs
-span sha256:a05f6ff5f55f035f6961e881f4fe2bca4491404ff51fc314ce5886bda18e66bd 156
+span sha256:ef10f97bc146f0ffc0a2ae9cd5c7c91ea896fe8976eae95c21e5aaebea6697d4 172
 module fn fn.wasm sha256:44431e611329c54957a5c0367dc7af6e8e80335b38f25eeef1d59993e536bfe1 585 kind=1
+module meta meta.wasm sha256:deec165725e6da9893f543c7d11b4e08250eea79d02f0ba1e89051e0e9030c81 646 kind=0
 leaf fn 0 "vs.core/rt-txn"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "java.lang.IllegalStateException"
 leaf fn 3 "No transaction running"
 leaf fn 4 "vs.core/prog-h-throwable"
 leaf fn 5 "throw-error"
+leaf meta 0 "vs.core/prog-h-txn-check"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-txn-check"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-txn"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-txn-check" [] [1 :let "t" [2 :any "no-axiom vs.core/rt-txn"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :any "op throw"] [6 :var "t"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

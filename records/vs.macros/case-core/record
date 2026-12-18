@@ -2,30 +2,47 @@ vs-record 1
 name vs.macros/case-core
 source src/vs/macros.vs
 span sha256:8fdb960f4c9cd7af373bbeb755d9f685a891185cbebefcd734e5a40f8e07b780 359
-module fn fn.wasm sha256:cb04af37de45c2e9ba2f898d1f47c7f6d239043bde7b6d44cbe988ff1cf28c9a 2116 kind=1
+module fn fn.wasm sha256:2c067be5b164e772e760b1009043fd4cf39230c01d1dace5dc9827163ced1126 2948 kind=1
+module meta meta.wasm sha256:527931ebe7394f6a2eecbe8eea6dfea00cd4b18834e45ac580019f6c5f362aed 670 kind=0
 leaf fn 0 "case__"
 leaf fn 1 "str"
 leaf fn 2 "vs.reader-host/sym"
 leaf fn 3 "vs.form-runtime/formCount"
-leaf fn 4 "vs.macros/-even?"
-leaf fn 5 "vs.macros/-fnth"
-leaf fn 6 "vs.macros/no-match-throw"
-leaf fn 7 "vs.macros/case-check-dupes"
-leaf fn 8 "let"
-leaf fn 9 "vs.kernel-collections/reader_accum_new"
-leaf fn 10 "vs.kernel-collections/reader_accum_push"
-leaf fn 11 "vs.form-runtime/isVector"
-leaf fn 12 "vs.form-runtime/isList"
-leaf fn 13 "vs.form-runtime/makeVector"
-leaf fn 14 "vs.macros/case-chain"
-leaf fn 15 "vs.form-runtime/makeList"
+leaf fn 4 "vs.core/num-bnot"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "vs.macros/-fnth"
+leaf fn 7 "vs.macros/no-match-throw"
+leaf fn 8 "vs.macros/case-check-dupes"
+leaf fn 9 "let"
+leaf fn 10 "vs.kernel-collections/reader_accum_new"
+leaf fn 11 "vs.kernel-collections/reader_accum_push"
+leaf fn 12 "vs.form-runtime/isVector"
+leaf fn 13 "vs.form-runtime/isList"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.form-runtime/makeVector"
+leaf fn 17 "vs.macros/case-chain"
+leaf fn 18 "vs.form-runtime/makeList"
+leaf meta 0 "vs.macros/case-core"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01case-core"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01e"
+leaf meta 10 "\x01clauses"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline vs.macros/-even?
 inline vs.macros/-list3
 inline vs.macros/-sym
 inline vs.macros/-vec2
 inline vs.macros/tmp-sym
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/case-core" ["e" "clauses"] [1 :let "tmp" [2 :call "vs.macros/tmp-sym" [3 :const :other] [4 :const 0]] [5 :let "n" [6 :call "vs.form-runtime/formCount" [7 :var "clauses"]] [8 :let "odd" [9 :any "no-axiom not"] [10 :let "np" [11 :if [12 :var "odd"] [13 :any "no-axiom -"] [14 :var "n"]] [15 :let "dflt" [16 :if [17 :var "odd"] [18 :call "vs.macros/-fnth" [19 :var "clauses"] [20 :any "no-axiom -"]] [21 :call "vs.macros/no-match-throw" [22 :var "tmp"]]] [23 :let "_" [24 :call "vs.macros/case-check-dupes" [25 :var "clauses"] [26 :var "np"]] [27 :call "vs.macros/-list3" [28 :call "vs.macros/-sym" [29 :const :other]] [30 :call "vs.macros/-vec2" [31 :var "tmp"] [32 :var "e"]] [33 :call "vs.macros/case-chain" [34 :var "clauses"] [35 :const 0] [36 :var "np"] [37 :var "dflt"] [38 :var "tmp"]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

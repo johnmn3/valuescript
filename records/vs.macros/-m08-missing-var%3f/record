@@ -3,6 +3,7 @@ name vs.macros/-m08-missing-var?
 source src/vs/macros.vs
 span sha256:6f1536fefe1c5ea602b7c3252872c76169c583d661d3cc1255f167a4f18731ba 571
 module fn fn.wasm sha256:3bd641d9630275190e9a0390931d279e2fe3437d422096432cbe47a2aefb4f13 6753 kind=1
+module meta meta.wasm sha256:4b630684dc70336bc50a129ecea36e7fe7e9c9f943374fddce4915cb5db76579 728 kind=0
 leaf fn 0 "decimal?"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "denominator"
@@ -20,10 +21,23 @@ leaf fn 13 "sleep"
 leaf fn 14 "Thread/sleep"
 leaf fn 15 "file-seq"
 leaf fn 16 "resource"
+leaf meta 0 "vs.macros/-m08-missing-var?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-m08-missing-var?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-m08-missing-var?" ["nm"] [1 :if [2 :call "vs.macros/-val-eq" [3 :var "nm"] [4 :const :other]] [5 :const :true] [6 :if [7 :call "vs.macros/-val-eq" [8 :var "nm"] [9 :const :other]] [10 :const :true] [11 :if [12 :call "vs.macros/-val-eq" [13 :var "nm"] [14 :const :other]] [15 :const :true] [16 :if [17 :call "vs.macros/-val-eq" [18 :var "nm"] [19 :const :other]] [20 :const :true] [21 :if [22 :call "vs.macros/-val-eq" [23 :var "nm"] [24 :const :other]] [25 :const :true] [26 :if [27 :call "vs.macros/-val-eq" [28 :var "nm"] [29 :const :other]] [30 :const :true] [31 :if [32 :call "vs.macros/-val-eq" [33 :var "nm"] [34 :const :other]] [35 :const :true] [36 :if [37 :call "vs.macros/-val-eq" [38 :var "nm"] [39 :const :other]] [40 :const :true] [41 :if [42 :call "vs.macros/-val-eq" [43 :var "nm"] [44 :const :other]] [45 :const :true] [46 :if [47 :call "vs.macros/-val-eq" [48 :var "nm"] [49 :const :other]] [50 :const :true] [51 :if [52 :call "vs.macros/-val-eq" [53 :var "nm"] [54 :const :other]] [55 :const :true] [56 :if [57 :call "vs.macros/-val-eq" [58 :var "nm"] [59 :const :other]] [60 :const :true] [61 :if [62 :call "vs.macros/-val-eq" [63 :var "nm"] [64 :const :other]] [65 :const :true] [66 :if [67 :call "vs.macros/-val-eq" [68 :var "nm"] [69 :const :other]] [70 :const :true] [71 :if [72 :call "vs.macros/-val-eq" [73 :var "nm"] [74 :const :other]] [75 :const :true] [76 :if [77 :call "vs.macros/-val-eq" [78 :var "nm"] [79 :const :other]] [80 :const :true] [81 :const :false]]]]]]]]]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

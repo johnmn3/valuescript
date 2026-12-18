@@ -1,22 +1,44 @@
 vs-record 1
 name vs.reader/inst-zone
 source src/vs/reader.vs
-span sha256:6250bb38f476319caa2b9355f3c76f320cc5d109f0dbb791408544dbc161c3b1 488
-module fn fn.wasm sha256:368d8d8d91fe682c779df38b9e5b196e249c727c6dd651b9378c1a94d5eb2341 2866 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.core/rt-vec-lit"
-leaf fn 2 "subs"
-leaf fn 3 "Z"
-leaf fn 4 "+"
-leaf fn 5 "-"
-leaf fn 6 "vs.reader/instant-digits?"
-leaf fn 7 ":"
-leaf fn 8 "vs.reader/vs-parse-radix"
-leaf fn 9 "vs.core/rt-lng-bits"
-type 1 [:fn [[:string :long :long] [:or :nil [:tuple :long :long :long] [:tuple :long [:any [:interop "charCodeAt"]] [:any [:interop "charCodeAt"]]]]]]
-typed 0 any,long,long>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/inst-zone" ["s" "n" "p"] [1 :if [2 :any "no-axiom ="] [3 :op "vector" ["any" "any" "any"] [4 :const 0] [5 :const 0] [6 :const 0]] [7 :if [8 :let "and__0" [9 :any "no-axiom ="] [10 :if [11 :var "and__0"] [12 :any "no-axiom ="] [13 :var "and__0"]]] [14 :op "vector" ["any" "any" "any"] [15 :const 0] [16 :const 0] [17 :const 0]] [18 :if [19 :let "and__0'1" [20 :any "no-axiom ="] [21 :if [22 :var "and__0'1"] [23 :let "and__1" [24 :let "or__0" [25 :any "no-axiom ="] [26 :if [27 :var "or__0"] [28 :var "or__0"] [29 :any "no-axiom ="]]] [30 :if [31 :var "and__1"] [32 :let "and__2" [33 :call "vs.reader/instant-digits?" [34 :var "s"] [35 :any "no-axiom +"] [36 :any "no-axiom +"]] [37 :if [38 :var "and__2"] [39 :let "and__3" [40 :any "no-axiom ="] [41 :if [42 :var "and__3"] [43 :call "vs.reader/instant-digits?" [44 :var "s"] [45 :any "no-axiom +"] [46 :any "no-axiom +"]] [47 :var "and__3"]]] [48 :var "and__2"]]] [49 :var "and__1"]]] [50 :var "and__0'1"]]] [51 :any "vector-items"] [52 :const nil]]]]]
-cost none :any 2
+span sha256:217e8ce6f033917d1d3d5524ea8844999ea645dd6514f0fa3f9a69557c7a975c 575
+module fn fn.wasm sha256:83ed4bdd308b3bd0e6033bcd517110e07b243c6475ea503db955af8c620ad52f 3517 kind=1
+module meta meta.wasm sha256:28e52e8a724f62469a579062451f9037ef083adc42aaa56ed75d8509b158e4e5 735 kind=0
+leaf fn 0 "vs.core/rt-vec-lit"
+leaf fn 1 "vs.core/byte-subs"
+leaf fn 2 "Z"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "+"
+leaf fn 6 "-"
+leaf fn 7 "vs.reader/instant-digits?"
+leaf fn 8 ":"
+leaf fn 9 "identity"
+leaf fn 10 "vs.reader/vs-parse-radix"
+leaf fn 11 "vs.core/num-long"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "vs.core/num-double"
+leaf meta 0 "vs.reader/inst-zone"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01inst-zone"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01n"
+leaf meta 11 "\x01p"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline vs.reader/vs-parse-digits
+type 1 [:all [t0 t1 t2 t3] [[:Arith :add t2 :long t3]] [:fn [[t0 t1 t2] [:or :nil [:tuple :long :long :long]]]]]
+typed 0 any,any,long>any fn$t0
+typed 1 any,any,double>any fn$t1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

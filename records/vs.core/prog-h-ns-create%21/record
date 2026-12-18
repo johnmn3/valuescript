@@ -1,10 +1,11 @@
 vs-record 1
 name vs.core/prog-h-ns-create!
 source src/vs/core.vs
-span sha256:8e617d40ccb1cc694e53f1e3c289887c32cf43d8dc28d509234d6dd1cb439959 270
+span sha256:af127320256a429bafee81a8a0f428d4526550b3b7f7e0fcf88710a8ec7fbd36 302
 module fn fn.wasm sha256:5238021de00675b999dbca20dc5d363b8b4343faeed8cf0fb7baf413ac3a4cef 820 kind=1
 module clo-4136aa03db4c3776 clo-4136aa03db4c3776.wasm sha256:4db682cbbdfd1fe2ae3ea971aff3824230afbfb36b97f12221309c1e5b91f7f1 1047 kind=1 cid=clo-4136aa03db4c3776 capc=1 argc=1
 module clo-8922efcb6ede3c8d clo-8922efcb6ede3c8d.wasm sha256:ddf51f5417b267635f14c1cb516ef7a7aa3a7e10f64c4d49baccefb07e2039c3 313 kind=1 cid=clo-8922efcb6ede3c8d capc=0 argc=1
+module meta meta.wasm sha256:da4db09670d612dfd2810dfae38af3edf053d292a037a14a952b328431f35104 665 kind=0
 leaf fn 0 "clo-4136aa03db4c3776"
 leaf fn 1 "vs.core/rt-map0"
 leaf fn 2 "nss"
@@ -32,11 +33,22 @@ leaf clo-4136aa03db4c3776 9 "vs.core/rt-nil?"
 leaf clo-4136aa03db4c3776 10 "order"
 leaf clo-4136aa03db4c3776 11 "vs.core/rt-vec0"
 leaf clo-4136aa03db4c3776 12 "vs.core/rt-vconj"
+leaf meta 0 "vs.core/prog-h-ns-create!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-ns-create!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ns-db-swap!
 inline vs.core/prog-h-ns-db-with
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-struct-shape"]]] [:any [:no-summary "vs.core/rt-ns-of"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-ns-create!" ["nm"] [1 :let "_" [2 :any "no-axiom vs.core/prog-h-ns-db-swap!"] [3 :any "no-axiom vs.core/rt-ns-of"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

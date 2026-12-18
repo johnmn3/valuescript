@@ -2,28 +2,48 @@ vs-record 1
 name vs.wasm.encode/op!
 source src/vs/wasm/encode.vs
 span sha256:2d06b0c0907c1ef21bfca8685828183c15f8d094ba6ba3037f39bef923c79d54 187
-module fn fn.wasm sha256:5d7a6e8114ee754ada56bc35c1dcb5995b53bd5f2799bbdb920ba00ed1b48060 1069 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "no instruction for this op at type "
-leaf fn 2 "str"
-leaf fn 3 "vs.wasm.backend/gap-mode"
-leaf fn 4 "lookup-value"
-leaf fn 5 "deref"
-leaf fn 6 "vs.wasm.backend/gap-why?"
-leaf fn 7 "UNI-GAP vs.wasm.encode:"
-leaf fn 8 "println"
-leaf fn 9 "vs.jit-wasm/emit-gap"
-leaf fn 10 "\x02:encode"
-leaf fn 11 "vs.wasm.encode: "
-leaf fn 12 "vs.core/rt-kvmap-own"
-leaf fn 13 "throw-error"
-leaf fn 14 "vs.compiler-utils/form-nth"
-leaf fn 15 "vs.jit.wasm-builder/wasm-buffer-byte"
+module fn fn.wasm sha256:219d9b22ced36a6260119d247e1aacacefe6452f39a0681840741382fbd83e7b 2296 kind=1
+module meta meta.wasm sha256:9a70b47b16fe499e742db856867922ca8694b9a438d04e837b0705d2853635b7 829 kind=0
+leaf fn 0 "no instruction for this op at type "
+leaf fn 1 "str"
+leaf fn 2 "vs.wasm.backend/gap-mode"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.wasm.backend/gap-why?"
+leaf fn 8 "UNI-GAP vs.wasm.encode:"
+leaf fn 9 "println"
+leaf fn 10 "vs.jit-wasm/emit-gap"
+leaf fn 11 "\x02:encode"
+leaf fn 12 "vs.wasm.encode: "
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "throw-error"
+leaf fn 15 "vs.compiler-utils/form-nth"
+leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf meta 0 "vs.wasm.encode/op!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01op!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the opcode op at type t, refused when the type has none"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01st"
+leaf meta 12 "\x01op"
+leaf meta 13 "\x01t"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/refuse!
 inline vs.wasm.encode/st-mb
-type 1 [:all [t0 t1] [] [:fn [[t0 t1 :string] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/op!" ["st" "op" "t"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.wasm.encode/refuse!" [4 :any "str of other than a text and a raw number"]] [5 :call "vs.jit.wasm-builder/wasm-buffer-byte" [6 :call "vs.wasm.encode/st-mb" [7 :var "st"]] [8 :var "op"]]]]
-cost none :any 2
+type 1 [:all [t0] [] [:fn [[t0 :long :string] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+typed 0 any,long,any>any fn$t0
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

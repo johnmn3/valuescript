@@ -1,33 +1,46 @@
 vs-record 1
 name vs.core/prog-h-future-deref
 source src/vs/core.vs
-span sha256:8e4038e3aba2ae3a1a95a69cc0fe5dfa0c8718614b732a5699510a483ff694d0 795
-module fn fn.wasm sha256:eeebf2a8a2b53f4ff6ecbbf5925f08d537de747bf4c9fc27b962c7ddc20d1467 1843 kind=1
+span sha256:c73d73a8da17be4627b3afd4528b78ad40fbf9d18c762ecd0eabc409f8162a42 803
+module fn fn.wasm sha256:fd1110c7e55bf3b63d21ac9a604107eaac03f7ea3e82fc3433ea7d74ae29115a 2918 kind=1
+module meta meta.wasm sha256:6a0b2cae181fbbea47ba1cce42e21bf0a55d24dda4431716651e6e13c0013c20 669 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
 leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "vs.core/-c2-get3"
 leaf fn 5 "java.util.concurrent.FutureTask"
-leaf fn 6 "values-equal"
+leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "\x02:slot"
 leaf fn 8 "vs.core/rt-nil?"
 leaf fn 9 "vs.core/prog-h-vfuture-status"
-leaf fn 10 "vs.core/prog-h-vfuture-read"
-leaf fn 11 "java.lang.IllegalStateException"
-leaf fn 12 "deref: reentrant deref of a future being forced on this thread"
-leaf fn 13 "vs.core/prog-h-throwable"
-leaf fn 14 "throw-error"
-leaf fn 15 "vs.core/prog-h-vfuture-force"
-leaf fn 16 "vs.core/prog-h-vfuture-deref-slot"
-leaf fn 17 "vs.core/prog-h-future-failed?"
-leaf fn 18 "vs.core/prog-h-delay-force"
-leaf fn 19 "js/kr.runtime_deref"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/prog-h-vfuture-read"
+leaf fn 12 "java.lang.IllegalStateException"
+leaf fn 13 "deref: reentrant deref of a future being forced on this thread"
+leaf fn 14 "vs.core/prog-h-throwable"
+leaf fn 15 "throw-error"
+leaf fn 16 "vs.core/prog-h-vfuture-force"
+leaf fn 17 "vs.core/prog-h-vfuture-deref-slot"
+leaf fn 18 "vs.core/prog-h-future-failed?"
+leaf fn 19 "vs.core/prog-h-delay-force"
+leaf fn 20 "js/kr.runtime_deref"
+leaf meta 0 "vs.core/prog-h-future-deref"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-future-deref"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01vf"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-vfuture-slot
 inline vs.core/prog-h-vfuture?
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-call0"]]] [:any :call-any]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-future-deref" ["vf"] [1 :if [2 :any "no-axiom vs.core/prog-h-vfuture?"] [3 :let "slot" [4 :any "no-axiom vs.core/prog-h-vfuture-slot"] [5 :if [6 :any "no-axiom vs.core/rt-nil?"] [7 :let "st" [8 :any "no-axiom vs.core/prog-h-vfuture-status"] [9 :if [10 :let "or__0" [11 :any "no-axiom ="] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :let "or__1" [16 :any "no-axiom ="] [17 :if [18 :var "or__1"] [19 :var "or__1"] [20 :any "no-axiom ="]]]]] [21 :any "no-axiom vs.core/prog-h-vfuture-read"] [22 :if [23 :any "no-axiom ="] [24 :any "op throw"] [25 :let "_" [26 :any "no-axiom vs.core/prog-h-vfuture-force"] [27 :any "no-axiom vs.core/prog-h-vfuture-read"]]]]] [28 :any "no-axiom vs.core/prog-h-vfuture-deref-slot"]]] [29 :if [30 :any "no-axiom vs.core/prog-h-future-failed?"] [31 :any "no-axiom vs.core/prog-h-delay-force"] [32 :any "op call"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

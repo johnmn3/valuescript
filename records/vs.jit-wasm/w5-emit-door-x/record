@@ -3,6 +3,7 @@ name vs.jit-wasm/w5-emit-door-x
 source src/vs/jit_wasm.vs
 span sha256:67c21620260f15cd7b9700a020659645e8ee97b8ae04bb90dac01a53b755b0b9 182
 module fn fn.wasm sha256:f1aeba079ab60d9cc6faff3f2496130bf50f90aae7bab0631fad1d7a2b92d874 782 kind=1
+module meta meta.wasm sha256:9f031cb72b0c028be35b8eb2fa86c88468e682d230a3c635fa26391253fca749 718 kind=0
 leaf fn 0 "vs.jit-wasm/w5-door-typed"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -12,11 +13,26 @@ leaf fn 5 "vs.jit-wasm/w6-mt-host"
 leaf fn 6 "vs.jit-wasm/w5-emit-as-boxed"
 leaf fn 7 "vs.jit.wasm-builder/local-set"
 leaf fn 8 "nth"
+leaf meta 0 "vs.jit-wasm/w5-emit-door-x"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-emit-door-x"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01x"
+leaf meta 11 "\x01env"
+leaf meta 12 "\x01vt"
+leaf meta 13 "\x01t"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-door-begin!
 inline vs.jit-wasm/w5-door-end!
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Conj [:or :nil t1] :long t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t8] [:Seqable t2 t6] [:Seqable t6 t7]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] :long [:any [:interop "_numboxScratch"]]] [:or :nil t2]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-emit-door-x" ["mb" "x" "env" "vt" "t"] [1 :let "old" [2 :call "vs.jit-wasm/w5-door-begin!" [3 :var "x"] [4 :var "vt"]] [5 :let "_" [6 :call "vs.jit-wasm/w5-emit-as-boxed" [7 :var "mb"] [8 :var "x"] [9 :var "env"] [10 :call "vs.jit-wasm/w6-mt-host"]] [11 :let "_'1" [12 :call "vs.jit.wasm-builder/local-set" [13 :var "mb"] [14 :var "t"]] [15 :call "vs.jit-wasm/w5-door-end!" [16 :var "old"]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t1] :long t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t7] [:Seqable t2 :long]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] :long [:any [:interop "_numboxScratch"]]] [:or :nil t2]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,26 +1,43 @@
 vs-record 1
 name vs.analyzer/sq-gensym
 source src/vs/analyzer.vs
-span sha256:01411158badf4dd4558e403ac52106466e6cedf8adf3b71bf85dec525ad1d70f 455
-module fn fn.wasm sha256:6ad3e20118ab75397cff39c0f56d39901ab5b374a4cc8e04f2d09d121018cfbc 1383 kind=1
+span sha256:deb0d2213c4adf8038493893b818519621f74fb5c1a05e25ec05d2b82d390ec2 492
+module fn fn.wasm sha256:eff198f7001addb3ec1c0f7bc6914bcc591185cfda9cd70590d433a2d686a827 2910 kind=1
+module meta meta.wasm sha256:91fc1493f1cd0a31d4f6789475d73448ce656ebaf44a08d984cc963e41e779de 669 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "values-equal"
-leaf fn 3 "subs"
-leaf fn 4 "__"
-leaf fn 5 "vs.analyzer/mx-gensym-n"
-leaf fn 6 "lookup-value"
-leaf fn 7 "deref"
-leaf fn 8 "reset!"
-leaf fn 9 "vs.analyzer/mx-gensym-tag"
-leaf fn 10 "str"
-leaf fn 11 "__auto__"
-leaf fn 12 "vs.reader-host/sym"
-leaf fn 13 "vs.analyzer/reader-accum-push"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "vs.core/byte-subs"
+leaf fn 7 "__"
+leaf fn 8 "vs.analyzer/mx-gensym-n"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "reset!"
+leaf fn 13 "vs.analyzer/mx-gensym-tag"
+leaf fn 14 "str"
+leaf fn 15 "__auto__"
+leaf fn 16 "vs.reader-host/sym"
+leaf fn 17 "vs.analyzer/reader-accum-push"
+leaf meta 0 "vs.analyzer/sq-gensym"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sq-gensym"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "\x01gs"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/mx-next-n
-type 1 [:all [t0] [] [:fn [[:string t0] [:any [:no-summary "vs.reader-host/sym"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/sq-gensym" ["n" "gs"] [1 :let "k" [2 :any "no-axiom form-count"] [3 :let "hit" [4 :loop [["i" [5 :const 0]]] [6 :if [7 :any "no-axiom <"] [8 :if [9 :any "no-axiom ="] [10 :any "no-axiom form-nth"] [11 :recur [12 :any "no-axiom +"]]] [13 :const nil]]] [14 :if [15 :any "no-axiom nil?"] [16 :let "s" [17 :call "vs.reader-host/sym" [18 :any "no-axiom str"] [19 :const nil]] [20 :let "_" [21 :call "vs.analyzer/reader-accum-push" [22 :call "vs.analyzer/reader-accum-push" [23 :var "gs"] [24 :var "n"]] [25 :var "s"]] [26 :var "s"]]] [27 :var "hit"]]]]]
-cost none :any 2
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.reader-host/sym"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

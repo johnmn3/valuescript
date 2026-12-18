@@ -2,23 +2,39 @@ vs-record 1
 name vs.analyzer/ty-fn-cs
 source src/vs/analyzer.vs
 span sha256:7ee2bce9765f7a72fcaddcaba70c20b31b512cc06f6c722949d231ebb36d2a47 226
-module fn fn.wasm sha256:54c2c529fac1aa7e75b088e45d097493001fae1b093fd7cb942c0d29c5de8944 1109 kind=1
+module fn fn.wasm sha256:4f6d8d858a8a4bfc4853ebe2763a57f8525a18a0f3e7ec178c9408dad1c07553 1811 kind=1
+module meta meta.wasm sha256:6d36ab702749e1334badaf85a69d94ba443b81b847c04fcce82df5cf23b2b5e8 685 kind=0
 leaf fn 0 "vs.analyzer/ty-fn-arities"
-leaf fn 1 "count"
-leaf fn 2 "values-equal"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
 leaf fn 3 "vs.analyzer/ty-exact-mode"
 leaf fn 4 "lookup-value"
 leaf fn 5 "deref"
-leaf fn 6 "VS_TYPES_EXACT"
-leaf fn 7 "System/getenv"
-leaf fn 8 "1"
-leaf fn 9 "reset!"
-leaf fn 10 "vs.analyzer/ty-fn-cs-one"
-leaf fn 11 "vs.analyzer/ty-fn-cs-all"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "VS_TYPES_EXACT"
+leaf fn 9 "System/getenv"
+leaf fn 10 "1"
+leaf fn 11 "reset!"
+leaf fn 12 "vs.analyzer/ty-fn-cs-one"
+leaf fn 13 "vs.analyzer/ty-fn-cs-all"
+leaf meta 0 "vs.analyzer/ty-fn-cs"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-fn-cs"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01name"
+leaf meta 10 "\x01n"
+leaf meta 11 "\x01proto"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-exact?
 type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t3] [:Join [:vec [:any [:no-summary "vs.analyzer/__vs-anodeViewOf"]]] [:tuple t1] t3] [:Seqable t3 t4]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-fn-cs" ["name" "n" "proto"] [1 :let "ars" [2 :call "vs.analyzer/ty-fn-arities" [3 :var "n"]] [4 :if [5 :if [6 :any "no-axiom ="] [7 :any "no-axiom not"] [8 :const :false]] [9 :call "vs.analyzer/ty-fn-cs-one" [10 :var "name"] [11 :var "n"] [12 :var "proto"] [13 :var "ars"]] [14 :call "vs.analyzer/ty-fn-cs-all" [15 :var "name"] [16 :var "n"] [17 :var "proto"] [18 :var "ars"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,10 +2,11 @@ vs-record 1
 name vs.jit-wasm/w9e-wasm-buffer-native-walk
 source src/vs/jit_wasm.vs
 span sha256:fd5e9a2e2c231bdbdbee3098ee4617fa936619d02efadb354a04bce2c2724e1c 549
-module fn fn.wasm sha256:a530cea3c495c4cd4b229cd579c7add73118535616e0336eb437d4feae1e4e38 2061 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit-wasm/ir-node-shape-index"
-leaf fn 2 "greater-or-equal"
+module fn fn.wasm sha256:31eda99193b773bc4bed4911150638c30cb0ff4a0b8110f6d2b98d67f3a20f79 3771 kind=1
+module meta meta.wasm sha256:abd868c65e613f9741d7091d4b13efd1a9d01ec64837fd225125cbf756c4a04b 692 kind=0
+leaf fn 0 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 1 "vs.core/num-ge"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.jit-wasm/w9e-wasm-buffer-forbidden?"
 leaf fn 4 "fn"
 leaf fn 5 "vs.jit-wasm/ir-get"
@@ -16,13 +17,27 @@ leaf fn 9 "wasm-buffer-put-byte"
 leaf fn 10 "wasm-buffer-length"
 leaf fn 11 "wasm-buffer-patch-byte"
 leaf fn 12 "vs.jit-wasm/w9e-wasm-buffer-intrinsic?"
-leaf fn 13 "vs.jit-wasm/w9e-wasm-buffer-native-fields"
+leaf fn 13 "vs.core/num-lt"
+leaf fn 14 "vs.jit-wasm/w9e-wasm-buffer-native-fields"
+leaf fn 15 "vs.core/rt-lng-bits"
+leaf meta 0 "vs.jit-wasm/w9e-wasm-buffer-native-walk"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w9e-wasm-buffer-native-walk"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-type-key
 inline vs.jit-wasm/w9e-wasm-buffer-bridge?
 inline vs.jit-wasm/w9e-wasm-buffer-callee-bare
 type 1 [:fn [[[:any [:no-summary "vs.jit-wasm/frame-slot-int"]]] :long]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w9e-wasm-buffer-native-walk" ["n"] [1 :let "tk" [2 :call "vs.jit-wasm/ir-type-key" [3 :var "n"]] [4 :if [5 :any "no-axiom ="] [6 :const 0] [7 :if [8 :call "vs.jit-wasm/w9e-wasm-buffer-forbidden?" [9 :var "tk"]] [10 :const -1] [11 :let "self" [12 :if [13 :any "no-axiom ="] [14 :let "bare" [15 :call "vs.jit-wasm/w9e-wasm-buffer-callee-bare" [16 :var "n"]] [17 :if [18 :call "vs.jit-wasm/w9e-wasm-buffer-bridge?" [19 :var "bare"]] [20 :const 1] [21 :if [22 :call "vs.jit-wasm/w9e-wasm-buffer-intrinsic?" [23 :var "bare"]] [24 :const 0] [25 :const -1]]]] [26 :const 0]] [27 :if [28 :any "no-axiom <"] [29 :const -1] [30 :call "vs.jit-wasm/w9e-wasm-buffer-native-fields" [31 :var "n"] [32 :var "tk"] [33 :var "self"]]]]]]]]
-cost none :callee 2
+typed 0 any>long fn$t0
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

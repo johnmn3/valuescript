@@ -2,20 +2,35 @@ vs-record 1
 name vs.analyzer/vs-lay-overlap
 source src/vs/analyzer.vs
 span sha256:ad3e5fe89d1187e321292084832c283374922dd1b800124651e8fb081144782e 562
-module fn fn.wasm sha256:dd7f3ffc26d20adf5ba788c6dc6d8192eacd897127d744c1ba6f146737f3b027 1557 kind=1
+module fn fn.wasm sha256:b8e676c69809167413e31616402e526373ec4993155a8e13b094f4e0f227e533 1802 kind=1
+module meta meta.wasm sha256:b1478af261a71c6985fd8c38adb5bc8e88cc010cd52898c2443ce84db3bbdc27 687 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "less-than"
-leaf fn 3 "deflayout "
-leaf fn 4 " \xe2\x80\x94 fields :"
-leaf fn 5 " and :"
-leaf fn 6 " overlap"
-leaf fn 7 "str"
-leaf fn 8 "vs.reader/reader-error!"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "deflayout "
+leaf fn 6 " \xe2\x80\x94 fields :"
+leaf fn 7 " and :"
+leaf fn 8 " overlap"
+leaf fn 9 "str"
+leaf fn 10 "vs.reader/reader-error!"
+leaf meta 0 "vs.analyzer/vs-lay-overlap"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-lay-overlap"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01lname"
+leaf meta 10 "\x01fields"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-compile-error!
 type 1 [:all [t0] [] [:fn [[:string t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-lay-overlap" ["lname" "fields"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 0]]] [5 :if [6 :any "no-axiom <"] [7 :let "_" [8 :let "a" [9 :any "no-axiom form-nth"] [10 :loop [["j" [11 :any "no-axiom +"]]] [12 :if [13 :any "no-axiom <"] [14 :let "_'1" [15 :let "b" [16 :any "no-axiom form-nth"] [17 :if [18 :let "and__0" [19 :any "no-axiom <"] [20 :if [21 :var "and__0"] [22 :any "no-axiom <"] [23 :var "and__0"]]] [24 :call "vs.analyzer/vs-compile-error!" [25 :any "no-axiom str"]] [26 :const nil]]] [27 :recur [28 :any "no-axiom +"]]] [29 :const nil]]]] [30 :recur [31 :any "no-axiom +"]]] [32 :const nil]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

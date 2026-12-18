@@ -2,9 +2,10 @@ vs-record 1
 name vs.macros/with-precision-core
 source src/vs/macros.vs
 span sha256:aecf95f81463beba76cb16059b5f1d47a1c3814de23c620c357cbb7298dd71cd 691
-module fn fn.wasm sha256:72bc1f6243fd4832409710c5adf31eb4e9dadb7c165caf394dbf57224678156d 3587 kind=1
+module fn fn.wasm sha256:ea30175c03a2897ea3e241e2b2345e555d3447dc596a13034697c400b0f65534 5074 kind=1
+module meta meta.wasm sha256:e72aee4cb0186320b870318ed90a4d10d59d535990b57749c655d2afa4e46031 695 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
-leaf fn 1 "greater-or-equal"
+leaf fn 1 "vs.core/num-ge"
 leaf fn 2 "vs.macros/-fnth"
 leaf fn 3 "name"
 leaf fn 4 "rounding"
@@ -19,10 +20,27 @@ leaf fn 12 "fn"
 leaf fn 13 "vs.kernel-collections/reader_accum_new"
 leaf fn 14 "vs.form-runtime/isVector"
 leaf fn 15 "vs.form-runtime/isList"
-leaf fn 16 "vs.kernel-collections/reader_accum_push"
-leaf fn 17 "vs.form-runtime/makeVector"
-leaf fn 18 "vs.macros/one-or-do"
-leaf fn 19 "vs.form-runtime/makeList"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "vs.kernel-collections/reader_accum_push"
+leaf fn 18 "vs.core/num-lt"
+leaf fn 19 "vs.form-runtime/makeVector"
+leaf fn 20 "vs.macros/one-or-do"
+leaf fn 21 "vs.form-runtime/makeList"
+leaf meta 0 "vs.macros/with-precision-core"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01with-precision-core"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01precision"
+leaf meta 10 "\x01rest"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list3
 inline vs.macros/-list4
 inline vs.macros/-sym
@@ -30,8 +48,5 @@ inline vs.macros/-truthy?
 inline vs.macros/-val-eq
 inline vs.macros/-vec0
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/with-precision-core" ["precision" "rest"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "rest"]] [4 :let "tagged?" [5 :let "and__0" [6 :any "no-axiom >="] [7 :if [8 :var "and__0"] [9 :let "and__1" [10 :any "no-axiom reader-keyword?"] [11 :if [12 :var "and__1"] [13 :call "vs.macros/-val-eq" [14 :any "op interop-prop"] [15 :const :other]] [16 :var "and__1"]]] [17 :var "and__0"]]] [18 :let "rounding" [19 :if [20 :var "tagged?"] [21 :let "r" [22 :call "vs.macros/-fnth" [23 :var "rest"] [24 :const 1]] [25 :if [26 :any "no-axiom reader-symbol?"] [27 :any "no-axiom reader-symbol-name"] [28 :any "no-axiom str"]]] [29 :const nil]] [30 :let "body" [31 :if [32 :var "tagged?"] [33 :call "vs.macros/-tail-of" [34 :var "rest"] [35 :const 2]] [36 :var "rest"]] [37 :call "vs.macros/-list4" [38 :call "vs.macros/-sym" [39 :const :other]] [40 :var "precision"] [41 :if [42 :call "vs.macros/-truthy?" [43 :var "rounding"]] [44 :var "rounding"] [45 :const :other]] [46 :call "vs.macros/-list3" [47 :call "vs.macros/-sym" [48 :const :other]] [49 :call "vs.macros/-vec0"] [50 :call "vs.macros/one-or-do" [51 :var "body"]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

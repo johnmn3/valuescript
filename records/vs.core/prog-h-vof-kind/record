@@ -1,10 +1,11 @@
 vs-record 1
 name vs.core/prog-h-vof-kind
 source src/vs/core.vs
-span sha256:6f1140a8ac4e3ee2c8bd2dd990baeedfdd338587c6f8af06f782e20331063cdd 284
-module fn fn.wasm sha256:77d4bd917a6a75878e8d720a609685feb5766e98befaef26d816b2b90bc49743 1473 kind=1
+span sha256:a1248725309b59ba6b878a38a52d367a10fb41e972a1bb1555fb65284fa65438 292
+module fn fn.wasm sha256:165d435be59acb4eb7bf998fbdc1e0e2ab0dec74a84b313616995d8f2f6ae0ce 3399 kind=1
+module meta meta.wasm sha256:c06862ae0a9b50eaec2da158033cf074a3ee629caa057e0d05fade4bd3205ab9 660 kind=0
 leaf fn 0 "\x02:byte"
-leaf fn 1 "values-equal"
+leaf fn 1 "identical?"
 leaf fn 2 "\x02:short"
 leaf fn 3 "\x02:int"
 leaf fn 4 "\x02:long"
@@ -21,11 +22,22 @@ leaf fn 14 "java.lang.IllegalArgumentException"
 leaf fn 15 "vs.core/rt-passoc"
 leaf fn 16 "\x02:message"
 leaf fn 17 "throw-error"
+leaf meta 0 "vs.core/prog-h-vof-kind"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-vof-kind"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-throwable
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-ssub"]]] :long]]
 typed 0 any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-vof-kind" ["t"] [1 :if [2 :any "no-axiom ="] [3 :const 1] [4 :if [5 :any "no-axiom ="] [6 :const 2] [7 :if [8 :any "no-axiom ="] [9 :const 3] [10 :if [11 :any "no-axiom ="] [12 :const 4] [13 :if [14 :any "no-axiom ="] [15 :const 5] [16 :if [17 :any "no-axiom ="] [18 :const 6] [19 :if [20 :any "no-axiom ="] [21 :const 7] [22 :if [23 :any "no-axiom ="] [24 :const 8] [25 :any "op throw"]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

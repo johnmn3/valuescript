@@ -1,16 +1,31 @@
 vs-record 1
 name vs.analyzer/h8-vec-names
 source src/vs/analyzer.vs
-span sha256:ea665d1b2bd752124c7e4cf50a170785776dcc1530edd5213bf2d484b2677f9f 528
-module fn fn.wasm sha256:dac7ff9324b4d2d1b3fd370ca853cf6e011fff596072c7b3addf8f4f74ba3b77 1707 kind=1
+span sha256:7a6d9236ee2497950973f0cbd15eda5af746004c49f3cc7a2b2fb9954fde700c 540
+module fn fn.wasm sha256:26ccd52591dbc080b165a44729ef2f17cdeac89d5420088f751f1353bc38fa8b 3840 kind=1
+module meta meta.wasm sha256:0baf1a17277fb92ca68777a9a110226af9267335d970765739c7d11eca9c74c3 676 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "vs.analyzer/reader-accum-push"
-leaf fn 3 "vs.analyzer/h8-vec-names"
-leaf fn 4 "vs.analyzer/form-set?"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/reader-accum-push"
+leaf fn 5 "vs.analyzer/h8-vec-names"
+leaf fn 6 "vs.analyzer/form-set?"
+leaf meta 0 "vs.analyzer/h8-vec-names"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01h8-vec-names"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01acc"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/h8-vec-names" ["x" "acc"] [1 :if [2 :any "no-axiom form-vector?"] [3 :let "n" [4 :any "no-axiom form-count"] [5 :loop [["i" [6 :const 0]] ["a" [7 :var "acc"]]] [8 :if [9 :any "no-axiom <"] [10 :recur [11 :any "no-axiom +"] [12 :let "e" [13 :any "no-axiom form-nth"] [14 :if [15 :any "no-axiom reader-symbol?"] [16 :call "vs.analyzer/reader-accum-push" [17 :var "a"] [18 :any "no-axiom reader-symbol-name"]] [19 :call "vs.analyzer/h8-vec-names" [20 :var "e"] [21 :var "a"]]]]] [22 :var "a"]]]] [23 :if [24 :let "or__0" [25 :any "no-axiom form-list?"] [26 :if [27 :var "or__0"] [28 :var "or__0"] [29 :let "or__1" [30 :any "no-axiom form-map?"] [31 :if [32 :var "or__1"] [33 :var "or__1"] [34 :call "vs.analyzer/form-set?" [35 :var "x"]]]]]] [36 :let "n'1" [37 :any "no-axiom form-count"] [38 :loop [["i'1" [39 :const 0]] ["a'1" [40 :var "acc"]]] [41 :if [42 :any "no-axiom <"] [43 :recur [44 :any "no-axiom +"] [45 :call "vs.analyzer/h8-vec-names" [46 :any "no-axiom form-nth"] [47 :var "a'1"]]] [48 :var "a'1"]]]] [49 :var "acc"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

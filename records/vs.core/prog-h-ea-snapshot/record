@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-ea-snapshot
 source src/vs/core.vs
-span sha256:1de0db6b093debaac4e27e2460505527e29267b117dd1c7d69f81b0c19bc1e08 366
-module fn fn.wasm sha256:6002ce2927fae628c989fc4c66fc44e558b866bf8fa5991408d0d6684708cc02 1665 kind=1
+span sha256:4bc3ec9a7f08a48d866a50d7198690665db1f13da5b0058e81d23742e253c828 454
+module fn fn.wasm sha256:e70956d8278bbe4f928970ad0e957f94dcb200cb9b4b3483a2efc9a6fc9d992b 2552 kind=1
+module meta meta.wasm sha256:19b5c6227bacdb122048e354a4cbbdc526a569315c263cec7b7d750540ede568 666 kind=0
 leaf fn 0 "vs.core/rt-epoch-pin"
 leaf fn 1 "vs.core/rt-atom-peek"
 leaf fn 2 "n"
@@ -14,17 +15,31 @@ leaf fn 7 "vs.core/rt-arr-kind!"
 leaf fn 8 "\x02:vs--ea-b"
 leaf fn 9 "vs.core/rt-nil"
 leaf fn 10 "vs.core/-c2-get3"
-leaf fn 11 "vs.core/rt-coll-map-has?"
-leaf fn 12 "vs.core/rt-accpush"
-leaf fn 13 "vs.core/rt-str?"
-leaf fn 14 "vs.core/rt-aget1"
-leaf fn 15 "vs.core/rt-atom-mark!"
-leaf fn 16 "vs.core/rt-epoch-unpin"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/rt-coll-map-has?"
+leaf fn 13 "vs.core/rt-accpush"
+leaf fn 14 "vs.core/rt-str?"
+leaf fn 15 "vs.core/rt-aget1"
+leaf fn 16 "vs.core/num-lt"
+leaf fn 17 "vs.core/rt-atom-mark!"
+leaf fn 18 "vs.core/num-ge"
+leaf fn 19 "vs.core/rt-epoch-unpin"
+leaf meta 0 "vs.core/prog-h-ea-snapshot"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-ea-snapshot"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01h"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ea-fill!
 inline vs.core/prog-h-ea-n
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-acc-sized"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-ea-snapshot" ["h"] [1 :let "e" [2 :any "no-axiom vs.core/rt-epoch-pin"] [3 :let "root" [4 :any "no-axiom vs.core/rt-atom-peek"] [5 :let "n" [6 :any "no-axiom vs.core/prog-h-ea-n"] [7 :let "b" [8 :if [9 :op "rt-map?" ["any"] [10 :var "root"]] [11 :any "no-axiom vs.core/rt-acc-sized"] [12 :any "no-axiom vs.core/rt-arr-kind!"]] [13 :let "_" [14 :if [15 :if [16 :op "rt-map?" ["any"] [17 :var "root"]] [18 :any "no-axiom vs.core/prog-h-ea-fill!"] [19 :const :false]] [20 :any "no-axiom vs.core/rt-atom-mark!"] [21 :const nil]] [22 :let "_'1" [23 :any "no-axiom vs.core/rt-arr-kind!"] [24 :let "_'2" [25 :if [26 :any "no-axiom >="] [27 :any "no-axiom vs.core/rt-epoch-unpin"] [28 :const nil]] [29 :var "b"]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

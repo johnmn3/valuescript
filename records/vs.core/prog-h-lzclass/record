@@ -2,15 +2,28 @@ vs-record 1
 name vs.core/prog-h-lzclass
 source src/vs/core.vs
 span sha256:08796fc938e604eb47babd751595c3e3f06a1cbfbbd780f5438925ab29abe772 384
-module fn fn.wasm sha256:e10dd16f2bab2934a163fbe4894d9ddac14744609ee97ee01184b37fc0d779ed 1929 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "clojure.lang.PersistentVector$ChunkedSeq"
-leaf fn 2 "clojure.lang.Cons"
+module fn fn.wasm sha256:9e2531627980a460138dc9063fd1e387c9564fd31df5590c868f290a89f8d29a 2058 kind=1
+module meta meta.wasm sha256:07062fbc40e4daaf9aef706688e145068a94df49b630e9a951b3a2aa8e6a9911 658 kind=0
+leaf fn 0 "vs.core/num-equals"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "clojure.lang.PersistentVector$ChunkedSeq"
+leaf fn 3 "clojure.lang.Cons"
+leaf meta 0 "vs.core/prog-h-lzclass"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-lzclass"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-cell?
 inline vs.core/lazy-seq?
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/frame-slot-offset"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-lzclass" ["x"] [1 :if [2 :any "no-axiom vs.core/lazy-seq?"] [3 :if [4 :any "no-axiom >"] [5 :any "no-axiom vs.core/frame-slot-offset"] [6 :const nil]] [7 :if [8 :any "no-axiom vs.core/lazy-cell?"] [9 :if [10 :any "no-axiom ="] [11 :any "no-axiom vs.core/frame-slot-offset"] [12 :if [13 :any "no-axiom ="] [14 :const :other] [15 :if [16 :let "and__0" [17 :any "no-axiom ="] [18 :if [19 :var "and__0"] [20 :any "no-axiom ="] [21 :var "and__0"]]] [22 :const :other] [23 :const nil]]]] [24 :const nil]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

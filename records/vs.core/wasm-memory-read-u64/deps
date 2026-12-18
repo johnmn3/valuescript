@@ -1,7 +1,13 @@
-+
+clojure.core/merge
+list
 mmap/i64
+vs.core/num-add
 vs.core/num-addp
 vs.core/num-neg?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of
 vs.core/wasm-mem-base
 vs.core/wasm-mem-two64
 vs.macros/defn-core

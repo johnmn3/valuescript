@@ -2,25 +2,44 @@ vs-record 1
 name vs.jit-wasm/w5-t1-frame-env
 source src/vs/jit_wasm.vs
 span sha256:126997b8f90331113cd9b9f856b33b0eb93c88af2a9dc1bfbc2a7a49660e2c1f 229
-module fn fn.wasm sha256:15eb7bb791c97e12b2ff4c798eb66526dc40366a500c4b4a8ee3ce6d987e4f6d 1361 kind=1
+module fn fn.wasm sha256:045d2ac120ad3d2f5e06bb2f94103091209818477871bd6ce95594bc33cda1ad 1702 kind=1
+module meta meta.wasm sha256:8a3e498860598f0734faf360fbfa1c741f25bc137ca7b28025255a03b9f81041 683 kind=0
 leaf fn 0 "vs.jit-wasm/w5-f3-mask-memo"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "vs.jit-wasm/w5-f3-read-mask"
-leaf fn 4 "reset!"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.jit-wasm/w5-env-get"
-leaf fn 7 "vs.jit-wasm/w5-guard-count"
-leaf fn 8 "vs.jit-wasm/w5-ah-k"
-leaf fn 9 "vs.jit-wasm/w5-body-scan16?"
-leaf fn 10 "vs.jit-wasm/w5-env-put"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 5 "reset!"
+leaf fn 6 "vs.core/num-bnot"
+leaf fn 7 "vs.jit-wasm/w5-env-get"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "vs.jit-wasm/w5-guard-count"
+leaf fn 11 "vs.jit-wasm/w5-ah-k"
+leaf fn 12 "vs.core/num-le"
+leaf fn 13 "vs.core/num-sub"
+leaf fn 14 "vs.jit-wasm/w5-body-scan16?"
+leaf fn 15 "vs.core/num-add"
+leaf fn 16 "vs.jit-wasm/w5-env-put"
+leaf meta 0 "vs.jit-wasm/w5-t1-frame-env"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-t1-frame-env"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01env"
+leaf meta 10 "\x01fn"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-rung-frame?
 inline vs.jit-wasm/w5-sc-k
 inline vs.jit-wasm/w5-t1-frame-key
 inline vs.jit-wasm/w5-t1?
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t0] :long t2] [:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/frame-create"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-t1-frame-env" ["env" "fn"] [1 :if [2 :let "and__0" [3 :call "vs.jit-wasm/w5-t1?"] [4 :if [5 :var "and__0"] [6 :call "vs.jit-wasm/w5-rung-frame?" [7 :var "env"]] [8 :var "and__0"]]] [9 :call "vs.jit-wasm/w5-env-put" [10 :var "env"] [11 :call "vs.jit-wasm/w5-t1-frame-key"] [12 :any "no-axiom -"]] [13 :var "env"]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

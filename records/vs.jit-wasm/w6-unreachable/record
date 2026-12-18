@@ -3,11 +3,23 @@ name vs.jit-wasm/w6-unreachable
 source src/vs/jit_wasm.vs
 span sha256:fbc5a0f700748eb756273c73acb6652d8c9b6be61be6ffe27a2160b85d0d7fa3 134
 module fn fn.wasm sha256:22b2d0b70f5a83b7221bc4fff7461b6e6fa9a8ebf30a83d57ebd372c0a2c50a7 384 kind=1
+module meta meta.wasm sha256:56d4069deaa463b5b5cda70ec1308362e9fa92b9e05cbd6cd7c2c7f8a68aefeb 667 kind=0
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 1 "\x02:ok"
+leaf meta 0 "vs.jit-wasm/w6-unreachable"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w6-unreachable"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :keyword]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w6-unreachable" ["mb"] [1 :let "_" [2 :call "vs.jit.wasm-builder/wasm-buffer-byte" [3 :var "mb"] [4 :const 0]] [5 :const :kw]]]
-cost none :callee 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

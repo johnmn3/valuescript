@@ -2,24 +2,41 @@ vs-record 1
 name vs.jit-wasm/w5-emit-corename-arm
 source src/vs/jit_wasm.vs
 span sha256:a5247d426fcd18e237b45cdebc64538bf0ff247e6998db5924940b8ee8a4f2ea 351
-module fn fn.wasm sha256:d2066a6a730161b6948bde8ec32e38ddde066358fa6091cd891211b3bf548629 1010 kind=1
+module fn fn.wasm sha256:ca4e16858789be5fa6f3f7fc09619d9f4cea5f448a691ca308fe693c593e9447 982 kind=1
+module meta meta.wasm sha256:f776b55d6006c3c562ea1b2dfda2de6926a16814b296bc92fdec120ba813fba3 740 kind=0
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w6-emit-host-operand-c"
 leaf fn 3 "core-id?"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "jit-core-id?"
-leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.core/num-double"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-double"
+leaf meta 0 "vs.jit-wasm/w5-emit-corename-arm"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-emit-corename-arm"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01node"
+leaf meta 11 "\x01env"
+leaf meta 12 "\x01name"
+leaf meta 13 "\x01cnbase"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w6-emit-host-operand
 inline vs.jit-wasm/w6-mt-host
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :string [:any [:interop "_coreNameFi"]]] :long]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:any [:no-summary "vs.core/byte-subs"]] [:any [:interop "_coreNameFi"]]] :long]]]
 typed 0 any,any,any,any,long>long fn$t0
 typed 1 any,any,any,any,double>long fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-emit-corename-arm" ["mb" "node" "env" "name" "cnbase"] [1 :let "_" [2 :call "vs.jit-wasm/w6-emit-host-operand" [3 :var "mb"] [4 :call "vs.jit-wasm/call-arg" [5 :var "node"] [6 :const 0]] [7 :var "env"]] [8 :let "_'1" [9 :call "vs.jit.wasm-builder/wasm-buffer-call" [10 :var "mb"] [11 :if [12 :let "or__0" [13 :any "no-axiom ="] [14 :if [15 :var "or__0"] [16 :var "or__0"] [17 :any "no-axiom ="]]] [18 :any "no-axiom +"] [19 :var "cnbase"]]] [20 :call "vs.jit-wasm/w6-mt-host"]]]]
-cost none :callee 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

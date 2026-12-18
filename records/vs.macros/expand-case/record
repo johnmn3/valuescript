@@ -3,10 +3,26 @@ name vs.macros/expand-case
 source src/vs/macros.vs
 span sha256:e82fa2b76c72cd202ef0d331b3c2d7d056ca042c5af0e452d972b1f42141695d 54
 module fn fn.wasm sha256:e14e5ded5a315862da03e9e810024ec4863d234bcd30f63db221938cbf358313 352 kind=1
+module meta meta.wasm sha256:31b6799e9f48e38593006c014e63fc2565518660efad0245b9389a4f58bec5d1 742 kind=0
 leaf fn 0 "vs.macros/case-core"
+leaf meta 0 "vs.macros/expand-case"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-of-fnv"
+leaf meta 4 "\x02:ns"
+leaf meta 5 "vs.macros"
+leaf meta 6 "vs.core/rt-ns-of"
+leaf meta 7 "\x02:name"
+leaf meta 8 "\x01expand-case"
+leaf meta 9 "vs.core/rt-kvmap-own"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01e"
+leaf meta 12 "\x01&"
+leaf meta 13 "\x01clauses"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 & t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/expand-case" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

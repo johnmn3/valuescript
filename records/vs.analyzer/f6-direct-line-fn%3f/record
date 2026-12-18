@@ -1,23 +1,38 @@
 vs-record 1
 name vs.analyzer/f6-direct-line-fn?
 source src/vs/analyzer.vs
-span sha256:95da2e6a158004c4a678e1601c30ff63a9cf6a6efd8e04efa6f33e1a045818f1 1698
-module fn fn.wasm sha256:9d2a0ec0ef6c9eccd2c11ae3c421e688d81f65a4b16899ed15fa56edb67c1dfd 3994 kind=1
+span sha256:c473d5d6f50ac704fa72f50d652fbe45094a108024e0fc2b33812e80e1662658 1710
+module fn fn.wasm sha256:80edbc0bb1798afec12d88ff4662764db1b97804cf00beff1a9123dcbba3ca76 6053 kind=1
+module meta meta.wasm sha256:2fc4d3d068bf2677abf76d929d107c3428c9d162031a5ee88ee9b648adb99760 677 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "greater-than"
+leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
 leaf fn 3 ""
 leaf fn 4 "defn"
-leaf fn 5 "values-equal"
+leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "defn-"
-leaf fn 7 "&"
-leaf fn 8 "vs.analyzer/f6-apar-uses"
-leaf fn 9 "vs.analyzer/accumulator-1"
-leaf fn 10 "vs.analyzer/make-vector"
-leaf fn 11 "vs.analyzer/f6-direct-seqpos?"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "&"
+leaf fn 10 "vs.analyzer/f6-apar-uses"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "vs.analyzer/accumulator-1"
+leaf fn 13 "vs.analyzer/make-vector"
+leaf fn 14 "vs.analyzer/f6-direct-seqpos?"
+leaf meta 0 "vs.analyzer/f6-direct-line-fn?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-direct-line-fn?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-direct-line-fn?" ["form"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :any "no-axiom >"] [5 :const :false]] [6 :let "h" [7 :any "no-axiom form-nth"] [8 :let "hn" [9 :if [10 :any "no-axiom reader-symbol?"] [11 :if [12 :any "no-axiom nil?"] [13 :any "no-axiom reader-symbol-name"] [14 :const :other]] [15 :const :other]] [16 :if [17 :let "or__0" [18 :any "no-axiom ="] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :any "no-axiom ="]]] [23 :let "n" [24 :any "no-axiom form-count"] [25 :let "i" [26 :loop [["k" [27 :const 2]]] [28 :if [29 :any "no-axiom <"] [30 :let "a" [31 :any "no-axiom form-nth"] [32 :if [33 :let "or__0'1" [34 :any "no-axiom form-map?"] [35 :if [36 :var "or__0'1"] [37 :var "or__0'1"] [38 :if [39 :any "no-axiom js-string?"] [40 :any "no-axiom not"] [41 :const :false]]]] [42 :recur [43 :any "no-axiom +"]] [44 :var "k"]]] [45 :var "k"]]] [46 :if [47 :if [48 :any "no-axiom <"] [49 :any "no-axiom form-vector?"] [50 :const :false]] [51 :let "ps" [52 :any "no-axiom form-nth"] [53 :if [54 :if [55 :any "no-axiom ="] [56 :any "no-axiom reader-symbol?"] [57 :const :false]] [58 :let "p" [59 :any "no-axiom form-nth"] [60 :let "nm" [61 :any "no-axiom reader-symbol-name"] [62 :if [63 :if [64 :any "no-axiom nil?"] [65 :any "no-axiom not"] [66 :const :false]] [67 :let "uses" [68 :loop [["k'1" [69 :any "no-axiom +"]] ["s" [70 :const 0]]] [71 :if [72 :any "no-axiom <"] [73 :let "u" [74 :call "vs.analyzer/f6-apar-uses" [75 :any "no-axiom form-nth"] [76 :var "nm"]] [77 :if [78 :any "no-axiom <"] [79 :const -1] [80 :recur [81 :any "no-axiom +"] [82 :any "no-axiom +"]]]] [83 :var "s"]]] [84 :let "locals" [85 :call "vs.analyzer/make-vector" [86 :call "vs.analyzer/accumulator-1" [87 :var "nm"]]] [88 :if [89 :any "no-axiom ="] [90 :loop [["k'2" [91 :any "no-axiom +"]]] [92 :if [93 :any "no-axiom <"] [94 :if [95 :call "vs.analyzer/f6-direct-seqpos?" [96 :any "no-axiom form-nth"] [97 :var "nm"] [98 :var "locals"]] [99 :const :true] [100 :recur [101 :any "no-axiom +"]]] [102 :const :false]]] [103 :const :false]]]] [104 :const :false]]]] [105 :const :false]]] [106 :const :false]]]] [107 :const :false]]]] [108 :const :false]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

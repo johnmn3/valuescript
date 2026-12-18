@@ -1,7 +1,13 @@
+clojure.core/merge
+list
 vs.core/prog--apply--3
 vs.core/prog--meta--1
 vs.core/prog--subvec--3
 vs.core/prog--with-meta--2
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
 vs.core/rt-seqat
+vs.core/rt-var-of-fn
 vs.core/rt-vcount
 vs.macros/defn-core

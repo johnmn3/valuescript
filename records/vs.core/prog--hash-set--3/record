@@ -1,15 +1,29 @@
 vs-record 1
 name vs.core/prog--hash-set--3
 source src/vs/core.vs
-span sha256:56a0ce5660956faa7a8802d820e71a80d47f5c47bb4e73ad2a8ece090e4e534e 67
+span sha256:0d0f755e431611995437f0281f01aaed3925b5afe9648480d3aeab2b2d54ab06 75
 module fn fn.wasm sha256:c12d8bc78871a2d4bfcf52ff0c880d9358ca7dfad3a616c47179c3ce17430da1 414 kind=1
+module meta meta.wasm sha256:fb3f3ba7d0349bb20ea3234638add7525711f7e5455f0449fcb6c74293f6e481 688 kind=0
 leaf fn 0 "vs.core/rt-vec0"
 leaf fn 1 "vs.core/rt-vconj-lin"
 leaf fn 2 "vs.core/rt-setof"
+leaf meta 0 "vs.core/prog--hash-set--3"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--hash-set--3"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "\x01c"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--vector--3
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-setof"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--hash-set--3" ["a" "b" "c"] [1 :any "no-axiom vs.core/rt-setof"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

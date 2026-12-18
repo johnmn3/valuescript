@@ -3,9 +3,10 @@ name vs.jit.wasm-builder/-WBCH-TK
 source src/vs/jit/wasm_builder.vs
 span sha256:243dd8c7942e13bf713ee76456459e9598288b9c03019c289291213dbc6b058a 25
 module value value.wasm sha256:d203645da1336f1e4db2c7923d1dd0d893afe2ca6341a10e1ef1943955889e39 322 kind=2
+module meta meta.wasm sha256:8cbd190591fccaad0b8162ab5d3db6ed042011679cfeeaefdcef0a47af500691 418 kind=0
+leaf meta 0 "vs.jit.wasm-builder/-WBCH-TK"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 :long
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-builder/-WBCH-TK" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

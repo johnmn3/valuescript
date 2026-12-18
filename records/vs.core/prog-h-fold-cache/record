@@ -1,13 +1,14 @@
 vs-record 1
 name vs.core/prog-h-fold-cache
 source src/vs/core.vs
-span sha256:53dbebfe499a73d855ad9fe333c1a35e095ec489c592e9ce1aa797a47851dcbf 48
+span sha256:316bc0ce6208311425382e92dceac7edcf971fb06cdf32153e4093522e1136fd 56
 module value value.wasm sha256:989ea7629dd8dc6d732ea6a43c42d881d9a999e4fb85c05bc97bd0425fd56a7f 374 kind=2
+module meta meta.wasm sha256:a18d540124353be11de8576f8a7640ec80a0d73938c7e006d574e28a725bf109 415 kind=0
 leaf value 0 "vs.core/rt-nil"
 leaf value 1 "vs.core/prog--atom--1"
+leaf meta 0 "vs.core/prog-h-fold-cache"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:any [:no-summary "vs.core/rt-atom-new"]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-fold-cache" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

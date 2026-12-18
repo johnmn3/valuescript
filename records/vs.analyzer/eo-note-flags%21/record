@@ -1,17 +1,31 @@
 vs-record 1
 name vs.analyzer/eo-note-flags!
 source src/vs/analyzer.vs
-span sha256:4d864b2ff0804e0f075a2bbfe5d5659906ceb725a5e9a12c7672bfc5371ad5fc 447
+span sha256:b5d0656916778e16ea5dfb74222fcfa32c522d7542825cf549d173e9ab10cb5e 471
 module fn fn.wasm sha256:246403dfd3b91748f3b6455ba515ba863a67aea05521f50faff2ce6e0ee65315 1052 kind=1
+module meta meta.wasm sha256:7c6bd3bb9fe269e0455559226663a0e3ca092204b898f16df251e634403afd1d 701 kind=0
 leaf fn 0 "vs.core/rt-vec-lit"
 leaf fn 1 "vs.analyzer/eo-table-push!"
 leaf fn 2 "vs.analyzer/reader-symbol-meta-form"
 leaf fn 3 "vs.analyzer/eo-meta-mark"
 leaf fn 4 "vs.analyzer/f1-meta-rebind?"
 leaf fn 5 "dyn"
+leaf meta 0 "vs.analyzer/eo-note-flags!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-note-flags!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01q"
+leaf meta 10 "\x01name-sym"
+leaf meta 11 "\x01dmeta"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-note-flags!" ["q" "name-sym" "dmeta"] [1 :let "_" [2 :call "vs.analyzer/eo-table-push!" [3 :op "vector" ["any" "any"] [4 :var "q"] [5 :const -1]]] [6 :let "_'1" [7 :let "mk" [8 :call "vs.analyzer/eo-meta-mark" [9 :call "vs.analyzer/reader-symbol-meta-form" [10 :var "name-sym"]]] [11 :let "mk'1" [12 :if [13 :any "no-axiom nil?"] [14 :call "vs.analyzer/eo-meta-mark" [15 :var "dmeta"]] [16 :var "mk"]] [17 :if [18 :any "no-axiom nil?"] [19 :const nil] [20 :call "vs.analyzer/eo-table-push!" [21 :op "vector" ["any" "any" "any"] [22 :var "q"] [23 :const -2] [24 :var "mk'1"]]]]]] [25 :if [26 :let "or__0" [27 :call "vs.analyzer/f1-meta-rebind?" [28 :call "vs.analyzer/reader-symbol-meta-form" [29 :var "name-sym"]]] [30 :if [31 :var "or__0"] [32 :var "or__0"] [33 :call "vs.analyzer/f1-meta-rebind?" [34 :var "dmeta"]]]] [35 :call "vs.analyzer/eo-table-push!" [36 :op "vector" ["any" "any" "any"] [37 :var "q"] [38 :const -2] [39 :const :other]]] [40 :const nil]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

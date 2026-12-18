@@ -2,25 +2,43 @@ vs-record 1
 name vs.jit-wasm/w5-valsym-scan
 source src/vs/jit_wasm.vs
 span sha256:3d3c9a0855ad8ccdd42114b74ca7598eecd76383d418b548f791cead78b59ea3 3867
-module fn fn.wasm sha256:3fadb7bcad3fa47331179e1b14cb4dca72041439d2db8c5e5efe62d9c37925e1 6764 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:878def4f63bb606242dd28eab506dc9a8da6aa3fcf2e660c8b71c315d5aa4ba8 15091 kind=1
+module meta meta.wasm sha256:81f8f005af8a31b05a6e9a4772cfd5afa00a84f0891b71d71d42bf801590f377 669 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "bindings"
 leaf fn 2 "vs.jit-wasm/ir-get"
 leaf fn 3 "vs.jit-wasm/ir-count"
-leaf fn 4 "vs.jit-wasm/w5-valsym-scan"
-leaf fn 5 "body"
-leaf fn 6 "test"
-leaf fn 7 "then"
-leaf fn 8 "else"
-leaf fn 9 "forms"
-leaf fn 10 "args"
-leaf fn 11 "vs.jit-wasm/-ir-node-block?"
-leaf fn 12 "vs.jit-wasm/-ir-slab-get"
-leaf fn 13 "items"
-leaf fn 14 "keys"
-leaf fn 15 "vals"
-leaf fn 16 "target"
-leaf fn 17 "val"
+leaf fn 4 "vs.core/num-bnot"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.jit-wasm/w5-valsym-scan"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "body"
+leaf fn 9 "test"
+leaf fn 10 "then"
+leaf fn 11 "else"
+leaf fn 12 "forms"
+leaf fn 13 "args"
+leaf fn 14 "vs.jit-wasm/-ir-node-block?"
+leaf fn 15 "vs.jit-wasm/-ir-slab-get"
+leaf fn 16 "items"
+leaf fn 17 "keys"
+leaf fn 18 "vals"
+leaf fn 19 "target"
+leaf fn 20 "val"
+leaf meta 0 "vs.jit-wasm/w5-valsym-scan"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-valsym-scan"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/bind-init
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/forms-count
@@ -47,8 +65,5 @@ inline vs.jit-wasm/recur-argc
 inline vs.jit-wasm/set-item
 inline vs.jit-wasm/vec-item
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-valsym-scan" ["node"] [1 :let "tn" [2 :call "vs.jit-wasm/ir-type-key" [3 :var "node"]] [4 :if [5 :any "no-axiom ="] [6 :const :true] [7 :if [8 :any "no-axiom ="] [9 :let "nb" [10 :call "vs.jit-wasm/nbinds" [11 :var "node"]] [12 :if [13 :loop [["i" [14 :const 0]]] [15 :if [16 :any "no-axiom <"] [17 :if [18 :call "vs.jit-wasm/w5-valsym-scan" [19 :call "vs.jit-wasm/bind-init" [20 :var "node"] [21 :var "i"]]] [22 :const :true] [23 :recur [24 :any "no-axiom inc"]]] [25 :const :false]]] [26 :const :true] [27 :call "vs.jit-wasm/w5-valsym-scan" [28 :call "vs.jit-wasm/ir-body" [29 :var "node"]]]]] [30 :if [31 :any "no-axiom ="] [32 :let "nb'1" [33 :call "vs.jit-wasm/nbinds" [34 :var "node"]] [35 :if [36 :loop [["i'1" [37 :const 0]]] [38 :if [39 :any "no-axiom <"] [40 :if [41 :call "vs.jit-wasm/w5-valsym-scan" [42 :call "vs.jit-wasm/bind-init" [43 :var "node"] [44 :var "i'1"]]] [45 :const :true] [46 :recur [47 :any "no-axiom inc"]]] [48 :const :false]]] [49 :const :true] [50 :call "vs.jit-wasm/w5-valsym-scan" [51 :call "vs.jit-wasm/ir-body" [52 :var "node"]]]]] [53 :if [54 :any "no-axiom ="] [55 :let "or__0" [56 :call "vs.jit-wasm/w5-valsym-scan" [57 :call "vs.jit-wasm/ir-if-test" [58 :var "node"]]] [59 :if [60 :var "or__0"] [61 :var "or__0"] [62 :let "or__1" [63 :call "vs.jit-wasm/w5-valsym-scan" [64 :call "vs.jit-wasm/ir-if-then" [65 :var "node"]]] [66 :if [67 :var "or__1"] [68 :var "or__1"] [69 :call "vs.jit-wasm/w5-valsym-scan" [70 :call "vs.jit-wasm/ir-if-else" [71 :var "node"]]]]]]] [72 :if [73 :any "no-axiom ="] [74 :let "n" [75 :call "vs.jit-wasm/forms-count" [76 :var "node"]] [77 :loop [["i'2" [78 :const 0]]] [79 :if [80 :any "no-axiom <"] [81 :if [82 :call "vs.jit-wasm/w5-valsym-scan" [83 :call "vs.jit-wasm/forms-nth" [84 :var "node"] [85 :var "i'2"]]] [86 :const :true] [87 :recur [88 :any "no-axiom inc"]]] [89 :const :false]]]] [90 :if [91 :any "no-axiom ="] [92 :let "n'1" [93 :call "vs.jit-wasm/ir-call-argc" [94 :var "node"]] [95 :loop [["i'3" [96 :const 0]]] [97 :if [98 :any "no-axiom <"] [99 :if [100 :call "vs.jit-wasm/w5-valsym-scan" [101 :call "vs.jit-wasm/call-arg" [102 :var "node"] [103 :var "i'3"]]] [104 :const :true] [105 :recur [106 :any "no-axiom inc"]]] [107 :const :false]]]] [108 :if [109 :any "no-axiom ="] [110 :let "n'2" [111 :call "vs.jit-wasm/recur-argc" [112 :var "node"]] [113 :loop [["i'4" [114 :const 0]]] [115 :if [116 :any "no-axiom <"] [117 :if [118 :call "vs.jit-wasm/w5-valsym-scan" [119 :call "vs.jit-wasm/recur-arg" [120 :var "node"] [121 :var "i'4"]]] [122 :const :true] [123 :recur [124 :any "no-axiom inc"]]] [125 :const :false]]]] [126 :if [127 :any "no-axiom ="] [128 :let "n'3" [129 :call "vs.jit-wasm/ir-vec-count" [130 :var "node"]] [131 :loop [["i'5" [132 :const 0]]] [133 :if [134 :any "no-axiom <"] [135 :if [136 :call "vs.jit-wasm/w5-valsym-scan" [137 :call "vs.jit-wasm/vec-item" [138 :var "node"] [139 :var "i'5"]]] [140 :const :true] [141 :recur [142 :any "no-axiom inc"]]] [143 :const :false]]]] [144 :if [145 :any "no-axiom ="] [146 :let "n'4" [147 :call "vs.jit-wasm/ir-set-count" [148 :var "node"]] [149 :loop [["i'6" [150 :const 0]]] [151 :if [152 :any "no-axiom <"] [153 :if [154 :call "vs.jit-wasm/w5-valsym-scan" [155 :call "vs.jit-wasm/set-item" [156 :var "node"] [157 :var "i'6"]]] [158 :const :true] [159 :recur [160 :any "no-axiom inc"]]] [161 :const :false]]]] [162 :if [163 :any "no-axiom ="] [164 :let "n'5" [165 :call "vs.jit-wasm/map-count" [166 :var "node"]] [167 :loop [["i'7" [168 :const 0]]] [169 :if [170 :any "no-axiom <"] [171 :if [172 :let "or__0'1" [173 :call "vs.jit-wasm/w5-valsym-scan" [174 :call "vs.jit-wasm/map-key" [175 :var "node"] [176 :var "i'7"]]] [177 :if [178 :var "or__0'1"] [179 :var "or__0'1"] [180 :call "vs.jit-wasm/w5-valsym-scan" [181 :call "vs.jit-wasm/map-val" [182 :var "node"] [183 :var "i'7"]]]]] [184 :const :true] [185 :recur [186 :any "no-axiom inc"]]] [187 :const :false]]]] [188 :if [189 :any "no-axiom ="] [190 :if [191 :call "vs.jit-wasm/w5-valsym-scan" [192 :call "vs.jit-wasm/ir-interop-target" [193 :var "node"]]] [194 :const :true] [195 :let "n'6" [196 :call "vs.jit-wasm/interop-argc" [197 :var "node"]] [198 :loop [["i'8" [199 :const 0]]] [200 :if [201 :any "no-axiom <"] [202 :if [203 :call "vs.jit-wasm/w5-valsym-scan" [204 :call "vs.jit-wasm/interop-arg" [205 :var "node"] [206 :var "i'8"]]] [207 :const :true] [208 :recur [209 :any "no-axiom inc"]]] [210 :const :false]]]]] [211 :if [212 :any "no-axiom ="] [213 :let "n'7" [214 :call "vs.jit-wasm/new-argc" [215 :var "node"]] [216 :loop [["i'9" [217 :const 0]]] [218 :if [219 :any "no-axiom <"] [220 :if [221 :call "vs.jit-wasm/w5-valsym-scan" [222 :call "vs.jit-wasm/new-arg" [223 :var "node"] [224 :var "i'9"]]] [225 :const :true] [226 :recur [227 :any "no-axiom inc"]]] [228 :const :false]]]] [229 :if [230 :any "no-axiom ="] [231 :call "vs.jit-wasm/w5-valsym-scan" [232 :call "vs.jit-wasm/ir-set-bang-val" [233 :var "node"]]] [234 :const :false]]]]]]]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

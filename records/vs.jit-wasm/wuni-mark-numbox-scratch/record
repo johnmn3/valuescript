@@ -2,7 +2,8 @@ vs-record 1
 name vs.jit-wasm/wuni-mark-numbox-scratch
 source src/vs/jit_wasm.vs
 span sha256:197987a8c27b747e2d0825b29e83112b926d815c6c8f0ee3f68f0f9114becd81 722
-module fn fn.wasm sha256:ae775831cd3df504582d80b5d0d1658ddcbade6d0067d761982ced586df39b63 1564 kind=1
+module fn fn.wasm sha256:076ba9e3d2eb68ea5a05395a9ec877ca29407d55601b9cb55e9e67fe35aa9e7a 1775 kind=1
+module meta meta.wasm sha256:33110a825066e4f0b60eca68de0b6864316d0870468c0e9dcc657ba6ad2f570f 700 kind=0
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -12,16 +13,30 @@ leaf fn 5 "vs.jit-wasm/w4-body-local-bytes"
 leaf fn 6 "vs.jit-wasm/scanread-scratch-count"
 leaf fn 7 "vs.jit-wasm/mark-refslot-nilnorm"
 leaf fn 8 "vs.core/rt-drop-own"
-leaf fn 9 "values-equal"
-leaf fn 10 "vs.jit-wasm/-ACCB-TK"
-leaf fn 11 "lookup-value"
-leaf fn 12 "count"
-leaf fn 13 "vs.jit-wasm/mark-numbox-scratch"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-equals"
+leaf fn 11 "vs.jit-wasm/-ACCB-TK"
+leaf fn 12 "lookup-value"
+leaf fn 13 "vs.core/char-count"
+leaf fn 14 "vs.core/num-add"
+leaf fn 15 "vs.jit-wasm/mark-numbox-scratch"
+leaf meta 0 "vs.jit-wasm/wuni-mark-numbox-scratch"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wuni-mark-numbox-scratch"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01fn"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/param-count
 type 1 [:all [t0 t1 t2] [[:Join :long t1 t2]] [:fn [[t0 [:or :nil t1]] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/wuni-mark-numbox-scratch" ["mb" "fn"] [1 :let "n" [2 :call "vs.jit-wasm/param-count" [3 :var "fn"]] [4 :let "pairs" [5 :call "vs.jit-wasm/-w39-body-pairs" [6 :var "mb"] [7 :var "fn"] [8 :call "vs.jit-wasm/wuni-param-env" [9 :var "mb"] [10 :var "fn"]]] [11 :let "raw" [12 :call "vs.jit-wasm/w4-body-local-bytes" [13 :var "pairs"] [14 :var "n"]] [15 :let "scr" [16 :call "vs.jit-wasm/scanread-scratch-count" [17 :var "fn"]] [18 :let "_" [19 :any "no-axiom vs.core/rt-drop-own"] [20 :call "vs.jit-wasm/mark-numbox-scratch" [21 :var "mb"] [22 :any "no-axiom +"]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,11 +1,10 @@
-+
-<
-=
+clojure.core/merge
 form-count
 form-list?
 form-nth
 js-length
 js-nth
+list
 not
 reader-symbol-name
 reader-symbol?
@@ -18,6 +17,13 @@ vs.analyzer/make-list
 vs.analyzer/make-vector
 vs.analyzer/reader-accum-new
 vs.analyzer/reader-symbol
+vs.core/num-add
+vs.core/num-equals
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core
 vs.reader-host/sym

@@ -2,20 +2,39 @@ vs-record 1
 name vs.wasm.backend/d-emit-idx
 source src/vs/wasm/backend.vs
 span sha256:ab56cbcbcdb6e38b840709a2c27114d96ded55a36d6b4df20f709841c2416dd7 277
-module fn fn.wasm sha256:d9f7d9d4db411dabd5f7e61457aea69993d2786632d396ed2550b431f1a85992 969 kind=1
+module fn fn.wasm sha256:70b39a6948f87e57282adee11980b649fdd4e8b73d5ce017aaff19b57d6da1e3 1275 kind=1
+module meta meta.wasm sha256:929f5c4dcb38e0a1a51d9ecc0fd8ea6c4deeaffabace3c88cc9648ff5c460c1c 809 kind=0
 leaf fn 0 "vs.jit-wasm/w5-value-mt"
-leaf fn 1 "values-equal"
-leaf fn 2 "\x01wasm\x00i32-trunc-f64-s"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.jit-wasm/w5-rung-type?"
 leaf fn 4 "vs.wasm.backend/d-emit-rung"
-leaf fn 5 "vs.compiler-utils/pair"
+leaf fn 5 "vs.core/rt-flist2"
 leaf fn 6 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 7 "vs.compiler-utils/pair-form"
-leaf fn 8 "vs.compiler-utils/dsl-list2"
+leaf fn 7 "vs.form-runtime/formNth"
+leaf fn 8 "\x01wasm\x00i32-trunc-f64-s"
+leaf meta 0 "vs.wasm.backend/d-emit-idx"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-emit-idx"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-idx: an index operand as an i32 (an f64 index truncated)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01node"
+leaf meta 13 "\x01env"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/pair-form
 inline vs.wasm.backend/d-emit-as
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-emit-idx" ["cx" "node" "env"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.compiler-utils/dsl-list2" [4 :any "op quote"] [5 :call "vs.compiler-utils/pair-form" [6 :call "vs.wasm.backend/d-emit-as" [7 :var "cx"] [8 :var "node"] [9 :var "env"] [10 :const 124]]]] [11 :call "vs.compiler-utils/pair-form" [12 :call "vs.wasm.backend/d-emit-as" [13 :var "cx"] [14 :var "node"] [15 :var "env"] [16 :const 127]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,14 +2,31 @@ vs-record 1
 name vs.macros/-agg-epochs-lookup
 source src/vs/macros.vs
 span sha256:7e4c6b3f519a423a32c441c26b57987c9a9cf65a54dc693c5b045dc6c7ce3351 290
-module fn fn.wasm sha256:f5366a0315222fe1a307d62508757195af63a39aed9c61b8a1039a1b88adc25a 1160 kind=1
+module fn fn.wasm sha256:1cfeabfed3e53a0afd9463085cf1494ee532ce0e328d6d7606b01663c0211bec 2064 kind=1
+module meta meta.wasm sha256:88212bd6badf8f29ba559b01b3762d9dbc2b3c2f776ec044d65f718d74910710 746 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
-leaf fn 1 "vs.macros/-fnth"
-leaf fn 2 "vs.macros/-strict-eq"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "vs.macros/-strict-eq"
+leaf fn 4 "vs.core/num-lt"
+leaf meta 0 "vs.macros/-agg-epochs-lookup"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-agg-epochs-lookup"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01epochs"
+leaf meta 10 "\x01q"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:interop "undefined"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-agg-epochs-lookup" ["epochs" "q"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :let "n" [5 :call "vs.form-runtime/formCount" [6 :var "epochs"]] [7 :loop [["i" [8 :const 0]]] [9 :if [10 :any "no-axiom <"] [11 :if [12 :call "vs.macros/-val-eq" [13 :call "vs.macros/-fnth" [14 :call "vs.macros/-fnth" [15 :var "epochs"] [16 :var "i"]] [17 :const 0]] [18 :var "q"]] [19 :call "vs.macros/-fnth" [20 :call "vs.macros/-fnth" [21 :var "epochs"] [22 :var "i"]] [23 :const 1]] [24 :recur [25 :any "no-axiom +"]]] [26 :const nil]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

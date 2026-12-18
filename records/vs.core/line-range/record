@@ -1,17 +1,32 @@
 vs-record 1
 name vs.core/line-range
 source src/vs/core.vs
-span sha256:56a283ed338e7a6e257c3bcc897985b255fcfad542aa94556c7aa017aeb843f4 305
+span sha256:3407aadd9099ecc5d471bfba5af6421e5f367af96465d9844d98808b27e0ebf5 361
 module fn fn.wasm sha256:4a5d95b9bc583e05aecbb3e318b627a0936fc8839c47e6dcc370b749a6d20993 571 kind=1
+module meta meta.wasm sha256:96cf722da3284bf784795d9af27a960366abc8b42973fbc47afaaaef255d8e57 693 kind=0
 leaf fn 0 "vs.core/line-range-shape"
 leaf fn 1 " vs-line-range-word"
 leaf fn 2 "vs.core/rt-var-find"
 leaf fn 3 " vs-line-range-lay"
 leaf fn 4 "vs.core/rt-struct-alloc-t"
 leaf fn 5 "vs.core/rt-struct-set-mut"
+leaf meta 0 "vs.core/line-range"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01line-range"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01leaf"
+leaf meta 10 "\x01lo"
+leaf meta 11 "\x01hi"
+leaf meta 12 "\x01lim"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/line-range" ["leaf" "lo" "hi" "lim"] [1 :let "sh" [2 :any "no-axiom vs.core/line-range-shape"] [3 :let "s" [4 :any "no-axiom vs.core/rt-struct-alloc-t"] [5 :let "_" [6 :any "no-axiom vs.core/rt-struct-set-mut"] [7 :let "_'1" [8 :any "no-axiom vs.core/rt-struct-set-mut"] [9 :let "_'2" [10 :any "no-axiom vs.core/rt-struct-set-mut"] [11 :let "_'3" [12 :any "no-axiom vs.core/rt-struct-set-mut"] [13 :var "s"]]]]]]]]
-cost none :any 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

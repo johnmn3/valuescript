@@ -3,6 +3,7 @@ name vs.analyzer/ns-add-def
 source src/vs/analyzer.vs
 span sha256:8abc96b7d9797f9fa74d8917a643dd4c9d7422072671d32d71513ec43c55bfa1 873
 module fn fn.wasm sha256:b2475f4e0304a5a0a7d6d99044bef90965f1beb72a42f7709aa21a8770efa53d 728 kind=1
+module meta meta.wasm sha256:93f7979f23935e04ef288ce193a7f8782864026a3c9d6414082243010ba270f9 677 kind=0
 leaf fn 0 "vs.analyzer/check-reserved-name"
 leaf fn 1 "--vs-m0use/"
 leaf fn 2 "str"
@@ -12,9 +13,21 @@ leaf fn 5 " in this context"
 leaf fn 6 "vs.analyzer-scope/sc-throw!"
 leaf fn 7 "vs.analyzer-scope/nsc-add-def!"
 leaf fn 8 "vs.analyzer/note-def"
+leaf meta 0 "vs.analyzer/ns-add-def"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ns-add-def"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nsCtx"
+leaf meta 10 "\x01name"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0 :string] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ns-add-def" ["nsCtx" "name"] [1 :let "_" [2 :call "vs.analyzer/check-reserved-name" [3 :var "nsCtx"] [4 :var "name"]] [5 :let "_'1" [6 :if [7 :call "vs.analyzer-scope/nsc-defs-has?" [8 :var "nsCtx"] [9 :any "str of other than a text and a raw number"]] [10 :call "vs.analyzer-scope/sc-throw!" [11 :any "no-axiom str"]] [12 :const nil]] [13 :let "_'2" [14 :call "vs.analyzer-scope/nsc-add-def!" [15 :var "nsCtx"] [16 :var "name"]] [17 :let "_'3" [18 :call "vs.analyzer/note-def" [19 :var "nsCtx"] [20 :var "name"]] [21 :const nil]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

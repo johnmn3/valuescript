@@ -2,18 +2,37 @@ vs-record 1
 name vs.wasm.encode/od-put-uleb
 source src/vs/wasm/encode.vs
 span sha256:5ae41ead6624fdcad1aa29c71d0694c45d137909551e174f57f89fe20800f27d 158
-module fn fn.wasm sha256:29a0bb425d3b0b442a7b0274faf060fc6a7a29e1f867414a407b80efbaf881bf 901 kind=1
+module fn fn.wasm sha256:2a2f621c0425c5827d0b9d0eddad769725c9e946021679e2153b339ea73d222b 1686 kind=1
+module meta meta.wasm sha256:c9dd8c120bfa7e0f1e7f4aea1f1a356ce1dfc0b10dabea71f3bdb69e1b68e2cd 751 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.wasm.encode/od-byte-state"
 leaf fn 2 "lookup-value"
 leaf fn 3 "deref"
 leaf fn 4 "second"
-leaf fn 5 "aget"
-leaf fn 6 "vs.wasm.encode/__vs-rt-strput"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "aget"
+leaf fn 7 "vs.wasm.encode/__vs-rt-strput"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.core/num-bnot"
+leaf meta 0 "vs.wasm.encode/od-put-uleb"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01od-put-uleb"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01buf"
+leaf meta 10 "\x01p"
+leaf meta 11 "\x01n"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/od-put8
 type 1 [:all [t0 t1 t2] [[:Join t2 :long :long]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.wasm.encode/__vs-rt-strput"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/od-put-uleb" ["buf" "p" "n"] [1 :loop [["n'1" [2 :var "n"]] ["p'1" [3 :var "p"]]] [4 :if [5 :any "no-axiom <"] [6 :call "vs.wasm.encode/od-put8" [7 :var "buf"] [8 :var "p'1"] [9 :var "n'1"]] [10 :recur [11 :any "no-axiom unsigned-bit-shift-right"] [12 :call "vs.wasm.encode/od-put8" [13 :var "buf"] [14 :var "p'1"] [15 :any "no-axiom +"]]]]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

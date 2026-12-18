@@ -2,32 +2,46 @@ vs-record 1
 name vs.jit-wasm/w7i-wu-mcn
 source src/vs/jit_wasm.vs
 span sha256:d6b477f8b84692174fecbcfb5c206294910dcc3f7c2913c00658a434589f0d2b 1498
-module fn fn.wasm sha256:b4cb5a5fc1d66bb82df9a6c2c55e7522e56c17c74582e40f937c6dfd06417b18 3328 kind=1
+module fn fn.wasm sha256:1c20558e70cef640405bcbd0f7e54d3c5043d25ae63d8cdd3cca7415b716afab 4770 kind=1
+module meta meta.wasm sha256:b1a3966683c498a6b837135be02b509e3431ce2854427e8491f79fb598ad52f8 661 kind=0
 leaf fn 0 "kind"
 leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.jit-wasm/-w6noff"
-leaf fn 4 "map"
-leaf fn 5 "vs.jit-wasm/wasm-intern-str"
-leaf fn 6 "vs.jit-wasm/-ir-node-block?"
-leaf fn 7 "args"
-leaf fn 8 "vs.jit-wasm/-ir-slab-get"
-leaf fn 9 "vs.jit-wasm/ir-count"
-leaf fn 10 "params"
-leaf fn 11 "slot"
-leaf fn 12 "body"
-leaf fn 13 "fn"
-leaf fn 14 "vs.jit-wasm/-wsrn"
-leaf fn 15 ""
-leaf fn 16 "vs.jit-wasm/w7i-scan-elempos"
-leaf fn 17 "vs.jit-wasm/w7i-scan-caps"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.jit-wasm/-w6noff"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "map"
+leaf fn 7 "vs.jit-wasm/wasm-intern-str"
+leaf fn 8 "vs.jit-wasm/-ir-node-block?"
+leaf fn 9 "args"
+leaf fn 10 "vs.jit-wasm/-ir-slab-get"
+leaf fn 11 "vs.jit-wasm/ir-count"
+leaf fn 12 "params"
+leaf fn 13 "slot"
+leaf fn 14 "body"
+leaf fn 15 "fn"
+leaf fn 16 "vs.jit-wasm/-wsrn"
+leaf fn 17 ""
+leaf fn 18 "vs.jit-wasm/w7i-scan-elempos"
+leaf fn 19 "vs.jit-wasm/w7i-scan-caps"
+leaf meta 0 "vs.jit-wasm/w7i-wu-mcn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w7i-wu-mcn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-ir-args
 inline vs.jit-wasm/ir-interop-kind
 inline vs.jit-wasm/w7i-method-is?
 inline vs.jit-wasm/w7i-sole-param-slot
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:or :nil [:tuple [:any :ambiguous] :long [:or :nil [:tuple]]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w7i-wu-mcn" ["node"] [1 :if [2 :any "no-axiom not"] [3 :const nil] [4 :if [5 :any "no-axiom not"] [6 :const nil] [7 :let "a" [8 :call "vs.jit-wasm/-ir-args" [9 :var "node"]] [10 :if [11 :if [12 :any "no-axiom nil?"] [13 :const :true] [14 :any "no-axiom not"]] [15 :const nil] [16 :let "fn-" [17 :call "vs.jit-wasm/ir-nth" [18 :var "a"] [19 :const 0]] [20 :if [21 :any "no-axiom not"] [22 :const nil] [23 :let "pslot" [24 :call "vs.jit-wasm/w7i-sole-param-slot" [25 :var "fn-"]] [26 :if [27 :any "no-axiom nil?"] [28 :const nil] [29 :let "body" [30 :call "vs.jit-wasm/ir-get" [31 :var "fn-"] [32 :const :other]] [33 :if [34 :any "no-axiom not"] [35 :const nil] [36 :let "gfn" [37 :call "vs.jit-wasm/ir-get" [38 :var "body"] [39 :const :other]] [40 :if [41 :any "no-axiom not"] [42 :const nil] [43 :let "gname" [44 :call "vs.jit-wasm/-wsrn" [45 :var "gfn"]] [46 :let "ba" [47 :call "vs.jit-wasm/ir-get" [48 :var "body"] [49 :const :other]] [50 :let "k" [51 :if [52 :any "no-axiom nil?"] [53 :const 0] [54 :call "vs.jit-wasm/ir-count" [55 :var "ba"]]] [56 :if [57 :any "no-axiom ="] [58 :const nil] [59 :if [60 :any "no-axiom <"] [61 :const nil] [62 :let "elem-pos" [63 :call "vs.jit-wasm/w7i-scan-elempos" [64 :var "ba"] [65 :var "k"] [66 :const 0] [67 :var "pslot"] [68 :const -1]] [69 :if [70 :any "no-axiom <"] [71 :const nil] [72 :if [73 :let "and__0" [74 :any "no-axiom ="] [75 :if [76 :var "and__0"] [77 :any "no-axiom ="] [78 :var "and__0"]]] [79 :const nil] [80 :any "vector-items"]]]]]]]]]]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

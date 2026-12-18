@@ -1,7 +1,13 @@
-=
->=
-inc
+clojure.core/merge
+list
 not
+vs.core/num-equals
+vs.core/num-ge
+vs.core/num-inc
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.jit-wasm/-ACC-VEC-TK
 vs.jit-wasm/-acc-cap-for
 vs.jit-wasm/-acc-data-copy

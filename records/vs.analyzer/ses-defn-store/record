@@ -1,30 +1,48 @@
 vs-record 1
 name vs.analyzer/ses-defn-store
 source src/vs/analyzer.vs
-span sha256:7353548120840d38a54b81be7428040553829974c07203be31a9817b1eceadd5 667
-module fn fn.wasm sha256:bae16ae7f9c4da97ced7c3d0ffb8876ca0690d2df2786e044e1f6fe70d8023c6 1869 kind=1
+span sha256:1b78a720975c1c15d60d2dd7ee3585b937b212f9d6366f541410af0da3fdcb40 703
+module fn fn.wasm sha256:46f0480648acd77e3015e3421a0fa25b30fbdfb46ce695fc786feb9d8544ec56 2236 kind=1
+module meta meta.wasm sha256:186186685c82a023ed2e7853aa72b5084cfb9dd335acdc11a195dc0da01d6c9a 707 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "defn"
-leaf fn 3 "values-equal"
-leaf fn 4 "defn-"
-leaf fn 5 "vs.analyzer-scope/nsc-name"
-leaf fn 6 "clojure.core"
-leaf fn 7 "vs.reader-host/sym"
-leaf fn 8 "vs.analyzer/reader-accum-new"
-leaf fn 9 "vs.analyzer/reader-accum-push"
-leaf fn 10 "vs.analyzer/make-list"
-leaf fn 11 "rt-var-set!"
-leaf fn 12 "vs.core"
-leaf fn 13 "/"
-leaf fn 14 "str"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "defn"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "defn-"
+leaf fn 6 "vs.analyzer-scope/nsc-name"
+leaf fn 7 "clojure.core"
+leaf fn 8 "vs.reader-host/sym"
+leaf fn 9 "vs.analyzer/reader-accum-new"
+leaf fn 10 "vs.analyzer/reader-accum-push"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "vs.analyzer/make-list"
+leaf fn 14 "rt-var-set!"
+leaf fn 15 "vs.core"
+leaf fn 16 "/"
+leaf fn 17 "str"
+leaf meta 0 "vs.analyzer/ses-defn-store"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ses-defn-store"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01h"
+leaf meta 11 "\x01hn"
+leaf meta 12 "\x01ns"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/mx-acc-onto
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ses-defn-store" ["form" "h" "hn" "ns"] [1 :let "nm" [2 :if [3 :any "no-axiom >"] [4 :any "no-axiom form-nth"] [5 :const nil]] [6 :if [7 :let "and__0" [8 :any "no-axiom nil?"] [9 :if [10 :var "and__0"] [11 :let "and__1" [12 :let "or__0" [13 :any "no-axiom ="] [14 :if [15 :var "or__0"] [16 :var "or__0"] [17 :any "no-axiom ="]]] [18 :if [19 :var "and__1"] [20 :let "and__2" [21 :any "no-axiom reader-symbol?"] [22 :if [23 :var "and__2"] [24 :any "no-axiom nil?"] [25 :var "and__2"]]] [26 :var "and__1"]]] [27 :var "and__0"]]] [28 :let "nsn" [29 :call "vs.analyzer-scope/nsc-name" [30 :var "ns"]] [31 :let "n" [32 :any "no-axiom reader-symbol-name"] [33 :call "vs.analyzer/make-list" [34 :call "vs.analyzer/accumulator-2" [35 :call "vs.analyzer/make-list" [36 :call "vs.analyzer/mx-acc-onto" [37 :call "vs.analyzer/accumulator-1" [38 :call "vs.reader-host/sym" [39 :var "hn"] [40 :const :other]]] [41 :var "form"] [42 :const 1] [43 :any "no-axiom form-count"]]] [44 :call "vs.analyzer/make-list" [45 :call "vs.analyzer/accumulator-3" [46 :call "vs.reader-host/sym" [47 :const :other] [48 :const :other]] [49 :any "no-axiom str"] [50 :call "vs.reader-host/sym" [51 :var "n"] [52 :var "nsn"]]]]]]]] [53 :const nil]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,35 +2,57 @@ vs-record 1
 name vs.analyzer/eo-oc-helper
 source src/vs/analyzer.vs
 span sha256:3703455e1d0252fa7d89e87e61f3e3f5198874285591a9be26ad315b298403ea 475
-module fn fn.wasm sha256:0fd59f8d0b356be8575e13c0d3e47459da22e30746be05f229566f39c2166c0c 2800 kind=1
+module fn fn.wasm sha256:a0dd81fea855de2793c8c7123e02153b71860c71157c94526b0331111cc8a8f9 7249 kind=1
+module meta meta.wasm sha256:5620369e575b147d7eadbc4a77ede4587abd5c178b9d2b4ac3461b95f20d090e 769 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "/"
 leaf fn 2 "s"
 leaf fn 3 "v"
 leaf fn 4 "str"
 leaf fn 5 "form-count"
-leaf fn 6 "vs.analyzer/eo-oc-bad"
-leaf fn 7 "lookup-value"
-leaf fn 8 "deref"
-leaf fn 9 "count"
-leaf fn 10 "nth"
-leaf fn 11 "*"
-leaf fn 12 "values-equal"
-leaf fn 13 "conj"
-leaf fn 14 "reset!"
-leaf fn 15 "vs.analyzer/eo-oc-memo"
-leaf fn 16 "vs.analyzer/eo-oc-parts"
-leaf fn 17 "vs.analyzer/eo-oc-check"
-leaf fn 18 "vs.core/rt-lng-bits"
-leaf fn 19 "vs.core/num-double"
+leaf fn 6 "vs.core/num-sub"
+leaf fn 7 "vs.analyzer/eo-oc-bad"
+leaf fn 8 "lookup-value"
+leaf fn 9 "deref"
+leaf fn 10 "vs.core/rt-count-raw"
+leaf fn 11 "vs.core/char-count"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "nth"
+leaf fn 14 "*"
+leaf fn 15 "vs.core/num-equals"
+leaf fn 16 "conj"
+leaf fn 17 "reset!"
+leaf fn 18 "vs.analyzer/eo-oc-memo"
+leaf fn 19 "vs.analyzer/eo-oc-parts"
+leaf fn 20 "vs.analyzer/eo-oc-check"
+leaf fn 21 "vs.core/num-lt"
+leaf fn 22 "vs.core/num-add"
+leaf fn 23 "vs.core/num-double"
+leaf meta 0 "vs.analyzer/eo-oc-helper"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-oc-helper"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01at"
+leaf meta 11 "\x01P"
+leaf meta 12 "\x01stmt"
+leaf meta 13 "\x01K"
+leaf meta 14 "\x01ns"
+leaf meta 15 "\x01depth"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-bare-sym-name
 inline vs.analyzer/eo-oc-bad!
 inline vs.analyzer/eo-vhas?
 type 1 [:all [t0 t1 t2] [[:Counted t0] [:Seqable t0 t2]] [:fn [[[:any [:no-summary "form-nth"]] :string [:any [:no-summary "form-nth"]] [:or :boolean :nil] t0 [:or :nil t1] :none] :nil]]]
 typed 0 any,any,any,any,any,any,long>any fn$t0
 typed 1 any,any,any,any,any,any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-oc-helper" ["x" "at" "P" "stmt" "K" "ns" "depth"] [1 :let "h" [2 :any "no-axiom form-nth"] [3 :let "q" [4 :any "no-axiom str"] [5 :let "argc" [6 :any "no-axiom -"] [7 :if [8 :any "no-axiom <"] [9 :call "vs.analyzer/eo-oc-bad!" [10 :const :other]] [11 :if [12 :call "vs.analyzer/eo-vhas?" [13 :any "dom deref"] [14 :var "q"]] [15 :const nil] [16 :let "pp" [17 :call "vs.analyzer/eo-oc-parts" [18 :var "h"] [19 :var "at"] [20 :var "argc"] [21 :var "ns"]] [22 :let "_" [23 :any "dom reset!"] [24 :if [25 :any "no-axiom nil?"] [26 :call "vs.analyzer/eo-oc-bad!" [27 :const :other]] [28 :call "vs.analyzer/eo-oc-check" [29 :any "dom nth"] [30 :any "dom nth"] [31 :var "stmt"] [32 :var "K"] [33 :var "ns"] [34 :any "no-axiom +"]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

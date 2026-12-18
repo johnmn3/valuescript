@@ -2,14 +2,27 @@ vs-record 1
 name vs.jit-wasm/w6-string-literal?
 source src/vs/jit_wasm.vs
 span sha256:e5f47582fda297cd41c53b5b7a3f092782803330c990b617df618a2efdc73830 140
-module fn fn.wasm sha256:4f079343904ea4f97626da331a781c03e12ba23a53bac1b561bcca372fa9b600 747 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:ab9dcabfd5ec7aa66a6ba8a9a2d0099ca4d4139f51595abf0e893e4f9588cb50 1661 kind=1
+module meta meta.wasm sha256:cbae1c228b6a4deda3ada8543e448c05a67fc0968ae2fc07d14a7a9844430543 677 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "kind"
 leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf meta 0 "vs.jit-wasm/w6-string-literal?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w6-string-literal?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-lit-kind
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w6-string-literal?" ["node"] [1 :let "and__0" [2 :any "no-axiom ="] [3 :if [4 :var "and__0"] [5 :let "k" [6 :call "vs.jit-wasm/ir-lit-kind" [7 :var "node"]] [8 :let "or__0" [9 :any "no-axiom ="] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :let "or__1" [14 :any "no-axiom ="] [15 :if [16 :var "or__1"] [17 :var "or__1"] [18 :any "no-axiom ="]]]]]] [19 :var "and__0"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

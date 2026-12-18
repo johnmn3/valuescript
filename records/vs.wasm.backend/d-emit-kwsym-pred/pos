@@ -3,23 +3,19 @@ vs-pos 1 relative
 b0+11 2 4 13 4 44 vs.wasm.backend/d-host-operand
 b0+25 2 4 3 10 107
 b0+27 2 5 5 10 106
-b0+31 2 6 19 10 105
-b0+33 2 6 46 6 113
-b0+35 2 6 68 6 101
-b0+43 2 6 46 6 113
-b0+55 2 7 25 10 104
-b0+57 2 8 31 9 107
-b0+59 2 8 59 8 127
-b0+61 2 8 81 8 114
-b0+69 2 8 59 8 127
-b0+81 2 9 37 9 106
-b0+83 2 9 59 9 103
-b0+97 2 9 37 9 106
-b0+105 2 8 31 9 107
-b0+109 2 10 31 10 103
-b0+111 2 10 53 10 100
-b0+125 2 10 31 10 103
-b0+133 2 7 25 10 104
-b0+137 2 6 19 10 105
-b0+141 2 5 5 10 106
-b0+145 0 0 0 0 0
+b0+31 2 6 68 6 101 vs.compiler-utils/dsl-list2
+b0+39 2 6 46 6 113 vs.compiler-utils/dsl-list3
+b0+57 2 6 19 10 105 vs.compiler-utils/dsl-list3
+b0+59 2 8 81 8 114 vs.compiler-utils/dsl-list2
+b0+67 2 8 59 8 127 vs.compiler-utils/dsl-list3
+b0+85 2 8 31 9 107 vs.compiler-utils/dsl-list3
+b0+87 2 9 59 9 103 vs.compiler-utils/dsl-list4
+b0+101 2 9 37 9 106 vs.compiler-utils/dsl-list3
+b0+115 2 8 31 9 107 vs.compiler-utils/dsl-list3
+b0+127 2 7 25 10 104 vs.compiler-utils/dsl-list3
+b0+129 2 10 53 10 100 vs.compiler-utils/dsl-list4
+b0+143 2 10 31 10 103 vs.compiler-utils/dsl-list3
+b0+157 2 7 25 10 104 vs.compiler-utils/dsl-list3
+b0+169 2 6 19 10 105 vs.compiler-utils/dsl-list3
+b0+181 2 5 5 10 106
+b0+185 0 0 0 0 0

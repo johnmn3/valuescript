@@ -3,15 +3,26 @@ name vs.meter.schedule/s3-v1
 source src/vs/meter/schedule.vs
 span sha256:32a042c964284dfcf3ed0b6293142a800404d42abaa4425abc4ca861351a7ac8 117
 module value value.wasm sha256:41bcff747f6c9cbcbf27b1499a4c44568caf42e62810d7544e0574c799fbc631 500 kind=2
+module meta meta.wasm sha256:5bccf21b5b2e9f26378200b7c5414c80bba31184a29e1dc71b85c72c5a59505e 653 kind=0
 leaf value 0 "\x02:wasi_snapshot_preview1"
 leaf value 1 "vs.meter.schedule/wasi-v1"
 leaf value 2 "lookup-value"
 leaf value 3 "\x02:vs.host"
 leaf value 4 "vs.meter.schedule/host-v1"
 leaf value 5 "vs.core/rt-kvmap-own"
+leaf meta 0 "vs.meter.schedule/s3-v1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.meter.schedule"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01s3-v1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "S3 v1: the host imports, every row :uncalibrated"
+leaf meta 10 "zipmap"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:any [:no-summary "vs.core/rt-kvmap-own"]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.meter.schedule/s3-v1" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

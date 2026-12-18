@@ -1,33 +1,47 @@
 vs-record 1
 name vs.analyzer/esc-unh8
 source src/vs/analyzer.vs
-span sha256:74649304157b7614f359ee405a32eeb0de32b04751b27b95cbb55016376253ed 1345
-module fn fn.wasm sha256:1f8a20b97434d8310b64dda0ead77cf484cc49f06bc9a2b69c172a4f3ae70c11 4038 kind=1
+span sha256:c68e3972571171d84d6205afa8e33bbcc707bc4373ab851eb4b2d6e5182a599f 1453
+module fn fn.wasm sha256:be8b5a6f86880308ed5de76259d320ccf8c7df707b40d6f4da84d3985dbf2b78 5236 kind=1
+module meta meta.wasm sha256:911748ecac66bc41a66d8116ba8659dd44ea61c3782bcbcdd52c5d138d1ddeac 654 kind=0
 leaf fn 0 "vs.analyzer/esc-h8-wrap?"
 leaf fn 1 "js-nth"
 leaf fn 2 "form-count"
 leaf fn 3 "vs.analyzer/reader-accum-new"
-leaf fn 4 "vs.analyzer/esc-subst"
-leaf fn 5 "vs.analyzer/esc-unh8"
-leaf fn 6 "vs.analyzer/reader-accum-push"
-leaf fn 7 "values-equal"
-leaf fn 8 "do"
-leaf fn 9 "vs.analyzer/reader-symbol"
-leaf fn 10 "vs.analyzer/accumulator-1"
-leaf fn 11 "js-length"
-leaf fn 12 "vs.analyzer/make-list"
-leaf fn 13 "greater-than"
-leaf fn 14 "clojure.core"
-leaf fn 15 "vs.core"
-leaf fn 16 "cljs.core"
-leaf fn 17 "quote"
-leaf fn 18 "syntax-quote"
-leaf fn 19 "vs.analyzer/make-vector"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.analyzer/esc-subst"
+leaf fn 7 "vs.analyzer/esc-unh8"
+leaf fn 8 "vs.analyzer/reader-accum-push"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "do"
+leaf fn 11 "vs.analyzer/reader-symbol"
+leaf fn 12 "vs.analyzer/accumulator-1"
+leaf fn 13 "js-length"
+leaf fn 14 "vs.analyzer/make-list"
+leaf fn 15 "vs.core/num-gt"
+leaf fn 16 "clojure.core"
+leaf fn 17 "vs.core"
+leaf fn 18 "cljs.core"
+leaf fn 19 "quote"
+leaf fn 20 "syntax-quote"
+leaf fn 21 "vs.analyzer/make-vector"
+leaf meta 0 "vs.analyzer/esc-unh8"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01esc-unh8"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/esc-l
 inline vs.analyzer/ua-hn
 type 1 [:fn [[[:any [:no-summary "form-nth"]]] [:any [:no-summary "vs.analyzer/make-list"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/esc-unh8" ["x"] [1 :if [2 :call "vs.analyzer/esc-h8-wrap?" [3 :var "x"]] [4 :let "bv" [5 :any "no-axiom form-nth"] [6 :let "nb" [7 :any "no-axiom form-count"] [8 :let "n" [9 :any "no-axiom form-count"] [10 :let "fs" [11 :loop [["j" [12 :const 2]] ["a" [13 :call "vs.analyzer/reader-accum-new"]]] [14 :if [15 :any "no-axiom <"] [16 :recur [17 :any "no-axiom +"] [18 :call "vs.analyzer/reader-accum-push" [19 :var "a"] [20 :call "vs.analyzer/esc-unh8" [21 :loop [["i" [22 :const 0]] ["f" [23 :any "no-axiom form-nth"]]] [24 :if [25 :any "no-axiom <"] [26 :recur [27 :any "no-axiom +"] [28 :call "vs.analyzer/esc-subst" [29 :var "f"] [30 :any "no-axiom reader-symbol-name"] [31 :any "no-axiom form-nth"]]] [32 :var "f"]]]]]] [33 :var "a"]]] [34 :if [35 :any "no-axiom ="] [36 :any "no-axiom js-nth"] [37 :call "vs.analyzer/esc-l" [38 :loop [["j'1" [39 :const 0]] ["a'1" [40 :call "vs.analyzer/accumulator-1" [41 :call "vs.analyzer/reader-symbol" [42 :const :other]]]]] [43 :if [44 :any "no-axiom <"] [45 :recur [46 :any "no-axiom +"] [47 :call "vs.analyzer/reader-accum-push" [48 :var "a'1"] [49 :any "no-axiom js-nth"]]] [50 :var "a'1"]]]]]]]]] [51 :if [52 :any "no-axiom form-list?"] [53 :let "hn" [54 :call "vs.analyzer/ua-hn" [55 :var "x"]] [56 :let "n'1" [57 :any "no-axiom form-count"] [58 :if [59 :if [60 :any "no-axiom ="] [61 :const :true] [62 :any "no-axiom ="]] [63 :var "x"] [64 :call "vs.analyzer/esc-l" [65 :loop [["j'2" [66 :const 0]] ["a'2" [67 :call "vs.analyzer/reader-accum-new"]]] [68 :if [69 :any "no-axiom <"] [70 :recur [71 :any "no-axiom +"] [72 :call "vs.analyzer/reader-accum-push" [73 :var "a'2"] [74 :call "vs.analyzer/esc-unh8" [75 :any "no-axiom form-nth"]]]] [76 :var "a'2"]]]]]]] [77 :if [78 :any "no-axiom form-vector?"] [79 :let "n'2" [80 :any "no-axiom form-count"] [81 :call "vs.analyzer/make-vector" [82 :loop [["j'3" [83 :const 0]] ["a'3" [84 :call "vs.analyzer/reader-accum-new"]]] [85 :if [86 :any "no-axiom <"] [87 :recur [88 :any "no-axiom +"] [89 :call "vs.analyzer/reader-accum-push" [90 :var "a'3"] [91 :call "vs.analyzer/esc-unh8" [92 :any "no-axiom form-nth"]]]] [93 :var "a'3"]]]]] [94 :var "x"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

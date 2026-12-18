@@ -1,18 +1,32 @@
 vs-record 1
 name vs.analyzer/cljs-mutable-fields
 source src/vs/analyzer.vs
-span sha256:35bb1efa873233933f36a3389d799953d2b25c8bb3b3f39b4a77d118c5b10a51 556
-module fn fn.wasm sha256:3d26eda993e162a49d90522dc4306ca7e56ba1f72ba2c5b730c009ff531dca51 1447 kind=1
+span sha256:99adcc500266002a75ab8b07f350e4367249b9df75e6045a1c61b36313d3b777 592
+module fn fn.wasm sha256:a2fa5bd1a8c679843e43dfd696bea3cebfc68a34b15bc974914c17d799fa570b 1894 kind=1
+module meta meta.wasm sha256:5e14a872cef4e73c15875e1e4714aecf8bcff1ffc2d02600af10e85a690fe679 679 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/reader-accum-new"
-leaf fn 3 "vs.analyzer/cljs-sets?"
-leaf fn 4 "identity"
-leaf fn 5 "vs.analyzer/reader-accum-push"
-leaf fn 6 "vs.analyzer/make-vector"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.analyzer/cljs-sets?"
+leaf fn 6 "identity"
+leaf fn 7 "vs.analyzer/reader-accum-push"
+leaf fn 8 "vs.analyzer/make-vector"
+leaf meta 0 "vs.analyzer/cljs-mutable-fields"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cljs-mutable-fields"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cljs-mutable-fields" ["form"] [1 :let "fields" [2 :any "no-axiom form-nth"] [3 :let "n" [4 :any "no-axiom form-count"] [5 :let "m" [6 :any "no-axiom form-count"] [7 :loop [["i" [8 :const 0]] ["acc" [9 :call "vs.analyzer/reader-accum-new"]]] [10 :if [11 :any "no-axiom <"] [12 :let "f" [13 :any "no-axiom form-nth"] [14 :let "set?" [15 :let "and__0" [16 :any "no-axiom reader-symbol?"] [17 :if [18 :var "and__0"] [19 :loop [["k" [20 :const 3]]] [21 :if [22 :any "no-axiom <"] [23 :if [24 :call "vs.analyzer/cljs-sets?" [25 :any "no-axiom form-nth"] [26 :any "no-axiom reader-symbol-name"]] [27 :const :true] [28 :recur [29 :any "no-axiom +"]]] [30 :const :false]]] [31 :var "and__0"]]] [32 :recur [33 :any "no-axiom +"] [34 :if [35 :var "set?"] [36 :call "vs.analyzer/reader-accum-push" [37 :var "acc"] [38 :any "no-axiom reader-symbol-name"]] [39 :var "acc"]]]]] [40 :call "vs.analyzer/make-vector" [41 :var "acc"]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

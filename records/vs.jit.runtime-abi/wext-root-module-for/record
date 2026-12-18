@@ -2,22 +2,37 @@ vs-record 1
 name vs.jit.runtime-abi/wext-root-module-for
 source src/vs/jit/runtime_abi.vs
 span sha256:45aa346d49491c47d6b66dbb3800d4396111a23d55de9207862a01aedf34b512 367
-module fn fn.wasm sha256:ba5444e12e3bab454fef6af84dfd14ef5334b887ba44911987166c3be6b37e0c 961 kind=1
+module fn fn.wasm sha256:34d65820260790fb8cc8772c637d47e01ee8b65b279d68355d34010705ed4c62 1028 kind=1
+module meta meta.wasm sha256:6a59f23283b0f8c20f8aa46d5f0ee204548083fcc439bc378b577249c2ebe52d 708 kind=0
 leaf fn 0 "vs.core/rt-vec-lit"
 leaf fn 1 "vs.jit.runtime-abi/wext-frame-open-x"
 leaf fn 2 "vs.jit-wasm/wext-root-local-bytes"
 leaf fn 3 "vs.jit-wasm/w5-code-begin-wide"
 leaf fn 4 "vs.jit-wasm/wext-root-env"
-leaf fn 5 "vs.jit-wasm/w5-hold-env"
-leaf fn 6 "vs.jit-wasm/w6-mt-host"
-leaf fn 7 "vs.jit-wasm/w5-emit-as"
-leaf fn 8 "vs.jit-wasm/code-end-wide"
-leaf fn 9 "\x02:emitted"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.jit-wasm/w5-hold-env"
+leaf fn 7 "vs.jit-wasm/w6-mt-host"
+leaf fn 8 "vs.jit-wasm/w5-emit-as"
+leaf fn 9 "vs.jit-wasm/code-end-wide"
+leaf fn 10 "vs.core/rt-drop-own"
+leaf fn 11 "\x02:emitted"
+leaf meta 0 "vs.jit.runtime-abi/wext-root-module-for"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.runtime-abi"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wext-root-module-for"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01node"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit.runtime-abi/wext-frame-open
 inline vs.jit.runtime-abi/wext-hold-fi
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] :keyword]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.runtime-abi/wext-root-module-for" ["mb" "node"] [1 :let "_" [2 :call "vs.jit.runtime-abi/wext-frame-open" [3 :var "mb"] [4 :const :true] [5 :const 0]] [6 :let "_'1" [7 :let "positions" [8 :call "vs.jit-wasm/w5-code-begin-wide" [9 :var "mb"] [10 :call "vs.jit-wasm/wext-root-local-bytes" [11 :var "node"]]] [12 :let "_'2" [13 :call "vs.jit-wasm/w5-emit-as" [14 :var "mb"] [15 :var "node"] [16 :call "vs.jit-wasm/w5-hold-env" [17 :call "vs.jit-wasm/wext-root-env" [18 :var "node"]] [19 :call "vs.jit.runtime-abi/wext-hold-fi" [20 :const :true] [21 :const :false]]] [22 :call "vs.jit-wasm/w6-mt-host"]] [23 :call "vs.jit-wasm/code-end-wide" [24 :var "mb"] [25 :var "positions"]]]] [26 :const :kw]]]]
-cost none :callee 2
+type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1]] :keyword]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

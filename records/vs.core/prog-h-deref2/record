@@ -3,6 +3,7 @@ name vs.core/prog-h-deref2
 source src/vs/core.vs
 span sha256:22d462de97884f52e490633f6e7c48935676d7978c02625a5a39c5b315f94097 89
 module fn fn.wasm sha256:d0c31a86acec0028fa2bea6494576f8828e0556bb87c2650fbca0bf24c6130b8 1099 kind=1
+module meta meta.wasm sha256:b5af3f613b1ebe614af9f4b7c09cd6757c00ce531a04b306ecf425025e57eb7f 656 kind=0
 leaf fn 0 "vs.core/deref"
 leaf fn 1 "vs.core/prog-h-vfuture?"
 leaf fn 2 "vs.core/-atom-or-volatile?"
@@ -10,10 +11,21 @@ leaf fn 3 "vs.core/rt-var?"
 leaf fn 4 "vs.core/prog-h-delay?"
 leaf fn 5 "vs.core/prog-h-reduced?"
 leaf fn 6 "vs.core/prog-h-promise?"
+leaf meta 0 "vs.core/prog-h-deref2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-deref2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-derefable?
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-atom-new"]]] [:any :call-any]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-deref2" ["x"] [1 :let "v" [2 :any "no-axiom vs.core/deref"] [3 :if [4 :any "no-axiom vs.core/prog-h-derefable?"] [5 :any "no-axiom vs.core/deref"] [6 :var "v"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,16 +2,33 @@ vs-record 1
 name vs.analyzer/vs-wit-check-exports
 source src/vs/analyzer.vs
 span sha256:f1c382e086ea4a67bbf3165012c3e15edc49ddf7c7fd10b8d87046f01fef8a87 340
-module fn fn.wasm sha256:9b9de66b3fe991c39187b174e334eed0c00a8cb341d69f477961b99dbbbaf39b 892 kind=1
+module fn fn.wasm sha256:6e8650d867769d6daf59cec805bc69ad03258588ce48871fef49a81d2d5d62dc 1146 kind=1
+module meta meta.wasm sha256:529053c9495ebd0144f5e09681d02371c7f475c61c481c11fbe6da9d7329033e 729 kind=0
 leaf fn 0 "vs.analyzer/wit-functions"
 leaf fn 1 "form-count"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/wit-name"
-leaf fn 4 "vs.analyzer/vs-wit-export-name"
-leaf fn 5 "vs.analyzer/vs-wit-missing!"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/wit-name"
+leaf fn 6 "vs.analyzer/vs-wit-export-name"
+leaf fn 7 "vs.analyzer/vs-wit-missing!"
+leaf meta 0 "vs.analyzer/vs-wit-check-exports"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-wit-check-exports"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01iface"
+leaf meta 10 "\x01exports"
+leaf meta 11 "\x01mns"
+leaf meta 12 "\x01path"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1 :string :string] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-wit-check-exports" ["iface" "exports" "mns" "path"] [1 :let "fns" [2 :call "vs.analyzer/wit-functions" [3 :var "iface"]] [4 :let "n" [5 :any "no-axiom form-count"] [6 :loop [["i" [7 :const 0]]] [8 :if [9 :any "no-axiom <"] [10 :let "_" [11 :let "nm" [12 :call "vs.analyzer/wit-name" [13 :any "no-axiom form-nth"]] [14 :if [15 :any "no-axiom nil?"] [16 :call "vs.analyzer/vs-wit-missing!" [17 :var "nm"] [18 :var "exports"] [19 :var "mns"] [20 :var "path"]] [21 :const nil]]] [22 :recur [23 :any "no-axiom +"]]] [24 :const nil]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

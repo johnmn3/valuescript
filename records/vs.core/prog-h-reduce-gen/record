@@ -2,27 +2,43 @@ vs-record 1
 name vs.core/prog-h-reduce-gen
 source src/vs/core.vs
 span sha256:c5edec3b2835e080182ee5902fe02f9af62d3de308588dd663a48154b8e13046 787
-module fn fn.wasm sha256:3a51806e98c06ccc01f8df44e050af73353f9e20b2431528c3e59526754b5e91 3689 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:52d85b3d126dea6e721d897dda4e3424cb37fb357e525e7a91b0268bc6fc51a5 3826 kind=1
+module meta meta.wasm sha256:2fa8389b9760b83e1ba6919644ed22d73f294db2eb67f0ef0ca9f40a72d7c176 708 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.core/prog-h-reduce-range"
 leaf fn 2 "vs.core/num-long"
-leaf fn 3 "vs.core/rt-call2"
-leaf fn 4 "vs.core/prog-h-reduced?"
-leaf fn 5 "vs.core/rt-call1"
-leaf fn 6 "vs.core/prog-h-reduce-window"
-leaf fn 7 "vs.core/prog-h-reduce-xview"
-leaf fn 8 "vs.core/prog-h-reduce-educ"
-leaf fn 9 "vs.core/prog-h-reduce-lines"
-leaf fn 10 "vs.core/prog-h-reduce-linechunk"
-leaf fn 11 "vs.core/prog--next"
-leaf fn 12 "vs.core/rt-nil?"
-leaf fn 13 "vs.core/prog--first"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/rt-call2"
+leaf fn 5 "vs.core/prog-h-reduced?"
+leaf fn 6 "vs.core/rt-call1"
+leaf fn 7 "vs.core/prog-h-reduce-window"
+leaf fn 8 "vs.core/prog-h-reduce-xview"
+leaf fn 9 "vs.core/prog-h-reduce-educ"
+leaf fn 10 "vs.core/prog-h-reduce-lines"
+leaf fn 11 "vs.core/prog-h-reduce-linechunk"
+leaf fn 12 "vs.core/prog--next"
+leaf fn 13 "vs.core/rt-nil?"
+leaf fn 14 "vs.core/prog--first"
+leaf meta 0 "vs.core/prog-h-reduce-gen"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-reduce-gen"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01init"
+leaf meta 11 "\x01c"
+leaf meta 12 "\x01seeded"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-reduce-count
 inline vs.core/prog-h-reduce-cycle
 inline vs.core/prog-h-reduce-iterate
 type 1 [:fn [[[:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]]] [:any [:no-summary "vs.core/rt-hof-at"]]]] [:any [:no-summary "vs.core/rt-nil"]] [:any :call-any] :boolean] [:any [:no-summary "vs.core/rt-call0"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-reduce-gen" ["f" "init" "c" "seeded"] [1 :let "g" [2 :any "no-axiom vs.core/frame-slot-int"] [3 :if [4 :any "no-axiom ="] [5 :any "no-axiom vs.core/prog-h-reduce-range"] [6 :if [7 :any "no-axiom ="] [8 :any "no-axiom vs.core/prog-h-reduce-count"] [9 :if [10 :any "no-axiom ="] [11 :any "no-axiom vs.core/prog-h-reduce-iterate"] [12 :if [13 :any "no-axiom ="] [14 :any "no-axiom vs.core/prog-h-reduce-window"] [15 :if [16 :any "no-axiom ="] [17 :any "no-axiom vs.core/prog-h-reduce-xview"] [18 :if [19 :any "no-axiom ="] [20 :any "no-axiom vs.core/prog-h-reduce-educ"] [21 :if [22 :any "no-axiom ="] [23 :any "no-axiom vs.core/prog-h-reduce-lines"] [24 :if [25 :any "no-axiom ="] [26 :any "no-axiom vs.core/prog-h-reduce-linechunk"] [27 :any "no-axiom vs.core/prog-h-reduce-cycle"]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

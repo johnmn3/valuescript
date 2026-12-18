@@ -2,15 +2,12 @@
 vs-pos 1 relative
 b0+11 2 4 11 4 21 vs.wasm.backend/w6k-s
 b0+43 2 4 3 9 84
-b0+45 2 5 5 9 83
-b0+51 2 5 36 5 64
-b0+59 2 5 5 9 83
-b0+63 2 7 11 9 82
-b0+69 2 7 42 7 66 vs.wasm.backend/d-w6k-emit-handle-p
-b0+525 2 7 11 9 82
-b0+529 2 9 17 9 81
-b0+535 2 9 48 9 75
-b0+541 2 9 17 9 81
-b0+551 2 7 11 9 82
-b0+555 2 5 5 9 83
-b0+559 0 0 0 0 0
+b0+45 2 5 36 5 64 vs.compiler-utils/dsl-list2
+b0+53 2 5 5 9 83 vs.compiler-utils/dsl-list6
+b0+55 2 7 42 7 66
+b0+61 2 7 11 9 82 vs.compiler-utils/dsl-list6
+b0+63 2 9 48 9 75 vs.wasm.backend/d-w6k-emit-coll-root-p
+b0+157 2 9 17 9 81 vs.compiler-utils/dsl-list6
+b0+177 2 7 11 9 82 vs.compiler-utils/dsl-list6
+b0+197 2 5 5 9 83 vs.compiler-utils/dsl-list6
+b0+217 0 0 0 0 0

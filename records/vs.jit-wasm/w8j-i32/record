@@ -2,14 +2,28 @@ vs-record 1
 name vs.jit-wasm/w8j-i32
 source src/vs/jit_wasm.vs
 span sha256:afafb4e9fb531f750a22bd3b9418024f15fc7352e547f617cc6bfed697d73a07 54
-module fn fn.wasm sha256:dec6a533fd759aa22df8184ee9a6b5063d8ac5157479c970f3f7190bd8eed790 614 kind=1
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-double"
+module fn fn.wasm sha256:9bd29c9e3a2f96c385de29f7491d3ea85471cdde488a5e7118a0966bb5b1c066 579 kind=1
+module meta meta.wasm sha256:8910398f9f01a25a12778f815768fea1e9861e1fc815eed03a9e3009fe053974 668 kind=0
+leaf fn 0 "vs.core/num-sub"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-double"
+leaf meta 0 "vs.jit-wasm/w8j-i32"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w8j-i32"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ctx"
+leaf meta 10 "\x01off"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Arith :sub t1 :long t2]] [:fn [[t0 t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]]]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w8j-i32" ["ctx" "off"] [1 :call "vs.jit-wasm/frame-slot-int" [2 :any "no-axiom -"] [3 :const 0]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

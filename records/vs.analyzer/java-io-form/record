@@ -1,33 +1,51 @@
 vs-record 1
 name vs.analyzer/java-io-form
 source src/vs/analyzer.vs
-span sha256:db7576a126dfea51054bd07cc49481e108919b7958b196256f8f8b6d2e154143 1578
-module fn fn.wasm sha256:cb3e13934b86e61c6f383a156f350d6d3e44b25cd8404f37556817de4d7b0f43 3774 kind=1
+span sha256:88f390f54fb12953dac37ff76c9dbf27cea101d26ebc4a1ed0f019d69c8cc105 1746
+module fn fn.wasm sha256:3e1a73983a52fcf406203dc876d655c2b0572ff63eac8068e887e082abb56b3d 4840 kind=1
+module meta meta.wasm sha256:42833929aabe4868acb488a546ef278f03448eb11022662a673e864b92d500f2 680 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "java-io-f__"
 leaf fn 2 "vs.analyzer/reader-symbol"
 leaf fn 3 "java-io-c__"
 leaf fn 4 "slurp"
-leaf fn 5 "values-equal"
+leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "-slurp"
 leaf fn 7 "-spit"
 leaf fn 8 "vs.interop"
 leaf fn 9 "vs.reader-host/sym"
-leaf fn 10 "let"
-leaf fn 11 "js-nth"
-leaf fn 12 "vs.analyzer/reader-accum-new"
-leaf fn 13 "vs.analyzer/reader-accum-push"
-leaf fn 14 "vs.analyzer/make-vector"
-leaf fn 15 "if"
-leaf fn 16 "string?"
-leaf fn 17 "vs.analyzer/make-list"
-leaf fn 18 "vs.analyzer/rd-slurp-arm"
-leaf fn 19 "lookup-value"
-leaf fn 20 "deref"
-leaf fn 21 "reset!"
-leaf fn 22 "prog--slurp--1"
-leaf fn 23 "vs.core"
-leaf fn 24 "hash-map"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "let"
+leaf fn 12 "js-nth"
+leaf fn 13 "vs.analyzer/reader-accum-new"
+leaf fn 14 "vs.analyzer/reader-accum-push"
+leaf fn 15 "vs.analyzer/make-vector"
+leaf fn 16 "if"
+leaf fn 17 "string?"
+leaf fn 18 "vs.analyzer/make-list"
+leaf fn 19 "vs.analyzer/rd-slurp-arm"
+leaf fn 20 "lookup-value"
+leaf fn 21 "deref"
+leaf fn 22 "reset!"
+leaf fn 23 "prog--slurp--1"
+leaf fn 24 "vs.core"
+leaf fn 25 "hash-map"
+leaf fn 26 "vs.core/num-lt"
+leaf meta 0 "vs.analyzer/java-io-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01java-io-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01head"
+leaf meta 10 "\x01form"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/accumulator-2
@@ -36,8 +54,5 @@ inline vs.analyzer/accumulator-4
 inline vs.analyzer/form-slice
 inline vs.analyzer/rd-slurp-head
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/java-io-form" ["head" "form"] [1 :let "nm" [2 :any "no-axiom reader-symbol-name"] [3 :let "n" [4 :any "no-axiom form-count"] [5 :let "f" [6 :call "vs.analyzer/reader-symbol" [7 :const :other]] [8 :let "c" [9 :call "vs.analyzer/reader-symbol" [10 :const :other]] [11 :let "target" [12 :call "vs.reader-host/sym" [13 :if [14 :any "no-axiom ="] [15 :const :other] [16 :const :other]] [17 :const :other]] [18 :let "lead" [19 :if [20 :any "no-axiom ="] [21 :const 2] [22 :const 3]] [23 :if [24 :any "no-axiom ="] [25 :call "vs.analyzer/make-list" [26 :call "vs.analyzer/accumulator-3" [27 :call "vs.analyzer/reader-symbol" [28 :const :other]] [29 :call "vs.analyzer/make-vector" [30 :if [31 :any "no-axiom ="] [32 :call "vs.analyzer/accumulator-2" [33 :var "f"] [34 :any "no-axiom form-nth"]] [35 :call "vs.analyzer/accumulator-4" [36 :var "f"] [37 :any "no-axiom form-nth"] [38 :var "c"] [39 :any "no-axiom form-nth"]]]] [40 :call "vs.analyzer/make-list" [41 :call "vs.analyzer/accumulator-4" [42 :call "vs.analyzer/reader-symbol" [43 :const :other]] [44 :call "vs.analyzer/make-list" [45 :call "vs.analyzer/accumulator-2" [46 :call "vs.analyzer/reader-symbol" [47 :const :other]] [48 :var "f"]]] [49 :call "vs.analyzer/make-list" [50 :if [51 :any "no-axiom ="] [52 :call "vs.analyzer/accumulator-2" [53 :call "vs.analyzer/rd-slurp-head" [54 :var "head"]] [55 :var "f"]] [56 :call "vs.analyzer/accumulator-3" [57 :var "head"] [58 :var "f"] [59 :var "c"]]]] [60 :call "vs.analyzer/make-list" [61 :if [62 :any "no-axiom ="] [63 :call "vs.analyzer/accumulator-2" [64 :var "target"] [65 :var "f"]] [66 :call "vs.analyzer/accumulator-3" [67 :var "target"] [68 :var "f"] [69 :var "c"]]]]]]]] [70 :call "vs.analyzer/make-list" [71 :call "vs.analyzer/__vs-jsConcat" [72 :if [73 :any "no-axiom ="] [74 :call "vs.analyzer/accumulator-2" [75 :var "target"] [76 :any "no-axiom form-nth"]] [77 :call "vs.analyzer/accumulator-3" [78 :var "target"] [79 :any "no-axiom form-nth"] [80 :any "no-axiom form-nth"]]] [81 :call "vs.analyzer/accumulator-1" [82 :call "vs.analyzer/make-list" [83 :call "vs.analyzer/__vs-jsConcat" [84 :call "vs.analyzer/accumulator-1" [85 :call "vs.analyzer/reader-symbol" [86 :const :other]]] [87 :call "vs.analyzer/form-slice" [88 :var "form"] [89 :var "lead"]]]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

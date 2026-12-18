@@ -1,44 +1,63 @@
 vs-record 1
 name vs.macros/auto-walk-list
 source src/vs/macros.vs
-span sha256:758eaea0cd3afa60877346609a2522a2c893ee9304a5970f8eca3d9eecb2a4a5 2072
-module fn fn.wasm sha256:db361f562794ec883037f5165499074a7e648b6f4b30e3a36d8d237d67357e14 9541 kind=1
+span sha256:180226c7d7992110ebf598a8f2c263146dff52217a11800fa3a771970eb16cba 2123
+module fn fn.wasm sha256:57187ab672d2f55d77a733fc3f75c568f7818eb3b97c86b256f488593af0a56b 12980 kind=1
+module meta meta.wasm sha256:c86af3671481eac60265b606d745f78d573245ccb4944950ad5c3983bb10a069 685 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "quote"
 leaf fn 3 "vs.macros/-strict-eq"
 leaf fn 4 "no-fuse"
 leaf fn 5 "syntax-quote"
-leaf fn 6 "->>"
-leaf fn 7 "auto>>"
-leaf fn 8 "vs.reader-host/sym"
-leaf fn 9 "vs.macros/auto-walk-form"
-leaf fn 10 "vs.kernel-collections/reader_accum_new"
-leaf fn 11 "vs.kernel-collections/reader_accum_push"
-leaf fn 12 "vs.macros/-auto-walk-range"
-leaf fn 13 "vs.form-runtime/isVector"
-leaf fn 14 "vs.form-runtime/isList"
-leaf fn 15 "vs.form-runtime/makeList"
-leaf fn 16 "->"
-leaf fn 17 "auto>"
-leaf fn 18 "defn"
-leaf fn 19 "defn-"
-leaf fn 20 "vs.macros/auto-walk-defn"
-leaf fn 21 "def"
-leaf fn 22 "vs.macros/auto-walk-def"
-leaf fn 23 "fn"
-leaf fn 24 "fn*"
-leaf fn 25 "vs.macros/auto-walk-fn"
-leaf fn 26 "let"
-leaf fn 27 "loop"
-leaf fn 28 "binding"
-leaf fn 29 "vs.macros/auto-walk-let"
-leaf fn 30 "dotimes"
-leaf fn 31 "vs.macros/auto-walk-dotimes"
-leaf fn 32 "for"
-leaf fn 33 "vs.macros/auto-walk-for"
-leaf fn 34 "doseq"
-leaf fn 35 "vs.macros/auto-walk-doseq"
+leaf fn 6 "pipeline-explain"
+leaf fn 7 "->>"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "auto>>"
+leaf fn 10 "vs.reader-host/sym"
+leaf fn 11 "vs.macros/auto-walk-form"
+leaf fn 12 "vs.kernel-collections/reader_accum_new"
+leaf fn 13 "vs.kernel-collections/reader_accum_push"
+leaf fn 14 "vs.macros/-auto-walk-range"
+leaf fn 15 "vs.core/rt-lng-bits"
+leaf fn 16 "vs.form-runtime/isVector"
+leaf fn 17 "vs.form-runtime/isList"
+leaf fn 18 "vs.form-runtime/makeList"
+leaf fn 19 "->"
+leaf fn 20 "auto>"
+leaf fn 21 "defn"
+leaf fn 22 "defn-"
+leaf fn 23 "vs.macros/auto-walk-defn"
+leaf fn 24 "def"
+leaf fn 25 "vs.macros/auto-walk-def"
+leaf fn 26 "fn"
+leaf fn 27 "fn*"
+leaf fn 28 "vs.macros/auto-walk-fn"
+leaf fn 29 "let"
+leaf fn 30 "loop"
+leaf fn 31 "binding"
+leaf fn 32 "vs.macros/auto-walk-let"
+leaf fn 33 "dotimes"
+leaf fn 34 "vs.macros/auto-walk-dotimes"
+leaf fn 35 "for"
+leaf fn 36 "vs.macros/auto-walk-for"
+leaf fn 37 "doseq"
+leaf fn 38 "vs.macros/auto-walk-doseq"
+leaf meta 0 "vs.macros/auto-walk-list"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01auto-walk-list"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01parallel?"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-into
 inline vs.macros/-acc1
 inline vs.macros/-acc2
@@ -46,8 +65,5 @@ inline vs.macros/-make-list
 inline vs.macros/-sym
 inline vs.macros/-val-eq
 type 1 [:fn [[[:any [:interop "undefined"]] :boolean] [:any [:interop "undefined"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/auto-walk-list" ["form" "parallel?"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "form"]] [4 :let "head" [5 :call "vs.macros/-fnth" [6 :var "form"] [7 :const 0]] [8 :let "head-name" [9 :if [10 :any "no-axiom reader-symbol?"] [11 :any "no-axiom reader-symbol-name"] [12 :const nil]] [13 :if [14 :let "or__0" [15 :call "vs.macros/-val-eq" [16 :var "head-name"] [17 :const :other]] [18 :if [19 :var "or__0"] [20 :var "or__0"] [21 :let "or__1" [22 :call "vs.macros/-val-eq" [23 :var "head-name"] [24 :const :other]] [25 :if [26 :var "or__1"] [27 :var "or__1"] [28 :call "vs.macros/-val-eq" [29 :var "head-name"] [30 :const :other]]]]]] [31 :var "form"] [32 :if [33 :call "vs.macros/-val-eq" [34 :var "head-name"] [35 :const :other]] [36 :if [37 :any "no-axiom <"] [38 :var "form"] [39 :call "vs.macros/-make-list" [40 :call "vs.macros/-acc-into" [41 :call "vs.macros/-acc2" [42 :call "vs.macros/-sym" [43 :const :other]] [44 :call "vs.macros/auto-walk-form" [45 :call "vs.macros/-fnth" [46 :var "form"] [47 :const 1]] [48 :var "parallel?"]]] [49 :call "vs.macros/-auto-walk-range" [50 :var "form"] [51 :const 2] [52 :var "n"] [53 :var "parallel?"]]]]] [54 :if [55 :call "vs.macros/-val-eq" [56 :var "head-name"] [57 :const :other]] [58 :if [59 :any "no-axiom <"] [60 :var "form"] [61 :call "vs.macros/-make-list" [62 :call "vs.macros/-acc-into" [63 :call "vs.macros/-acc2" [64 :call "vs.macros/-sym" [65 :const :other]] [66 :call "vs.macros/auto-walk-form" [67 :call "vs.macros/-fnth" [68 :var "form"] [69 :const 1]] [70 :var "parallel?"]]] [71 :call "vs.macros/-auto-walk-range" [72 :var "form"] [73 :const 2] [74 :var "n"] [75 :var "parallel?"]]]]] [76 :if [77 :let "or__0'1" [78 :call "vs.macros/-val-eq" [79 :var "head-name"] [80 :const :other]] [81 :if [82 :var "or__0'1"] [83 :var "or__0'1"] [84 :call "vs.macros/-val-eq" [85 :var "head-name"] [86 :const :other]]]] [87 :call "vs.macros/auto-walk-defn" [88 :var "form"] [89 :var "parallel?"]] [90 :if [91 :call "vs.macros/-val-eq" [92 :var "head-name"] [93 :const :other]] [94 :call "vs.macros/auto-walk-def" [95 :var "form"] [96 :var "parallel?"]] [97 :if [98 :let "or__0'2" [99 :call "vs.macros/-val-eq" [100 :var "head-name"] [101 :const :other]] [102 :if [103 :var "or__0'2"] [104 :var "or__0'2"] [105 :call "vs.macros/-val-eq" [106 :var "head-name"] [107 :const :other]]]] [108 :call "vs.macros/auto-walk-fn" [109 :var "form"] [110 :var "parallel?"]] [111 :if [112 :let "or__0'3" [113 :call "vs.macros/-val-eq" [114 :var "head-name"] [115 :const :other]] [116 :if [117 :var "or__0'3"] [118 :var "or__0'3"] [119 :let "or__1'1" [120 :call "vs.macros/-val-eq" [121 :var "head-name"] [122 :const :other]] [123 :if [124 :var "or__1'1"] [125 :var "or__1'1"] [126 :call "vs.macros/-val-eq" [127 :var "head-name"] [128 :const :other]]]]]] [129 :call "vs.macros/auto-walk-let" [130 :var "form"] [131 :var "parallel?"]] [132 :if [133 :call "vs.macros/-val-eq" [134 :var "head-name"] [135 :const :other]] [136 :call "vs.macros/auto-walk-dotimes" [137 :var "form"] [138 :var "parallel?"]] [139 :if [140 :call "vs.macros/-val-eq" [141 :var "head-name"] [142 :const :other]] [143 :call "vs.macros/auto-walk-for" [144 :var "form"] [145 :var "parallel?"]] [146 :if [147 :call "vs.macros/-val-eq" [148 :var "head-name"] [149 :const :other]] [150 :call "vs.macros/auto-walk-doseq" [151 :var "form"] [152 :var "parallel?"]] [153 :call "vs.macros/-make-list" [154 :call "vs.macros/-acc-into" [155 :call "vs.macros/-acc1" [156 :var "head"]] [157 :call "vs.macros/-auto-walk-range" [158 :var "form"] [159 :const 1] [160 :var "n"] [161 :var "parallel?"]]]]]]]]]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

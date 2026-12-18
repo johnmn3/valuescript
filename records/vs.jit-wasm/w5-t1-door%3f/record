@@ -2,12 +2,25 @@ vs-record 1
 name vs.jit-wasm/w5-t1-door?
 source src/vs/jit_wasm.vs
 span sha256:1b3af01dbd38b8cc89bd795457706ead744b96dc66ecf3a75c58f049ee938aee 60
-module fn fn.wasm sha256:6882995a85c0cb61a77c4b104cc365b99c7a666fa03738416b204cbff0a29cc6 387 kind=1
+module fn fn.wasm sha256:28d39e11d069ca1fb686d5509a555380e0a1217c6352ec694c2348f33b6002c7 415 kind=1
+module meta meta.wasm sha256:a587e4288b672d5ab4c8011e3dfb7e0b895644abf8b45fffce5b6ae8774fbbc8 677 kind=0
 leaf fn 0 "vs.jit-wasm/w5-t1-door-j"
-leaf fn 1 "greater-or-equal"
+leaf fn 1 "vs.core/num-ge"
+leaf meta 0 "vs.jit-wasm/w5-t1-door?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-t1-door?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01env"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-t1-door?" ["node" "env"] [1 :any "no-axiom >="]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

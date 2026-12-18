@@ -1,12 +1,28 @@
 vs-record 1
 name vs.core/vs-register-shape
 source src/vs/core.vs
-span sha256:37d1e1ab88a36e0750903eecd62d63ae2942f380826fc8d64b040b5466e65008 143
+span sha256:95ded6ff1b3e3cbad00e0c078a19cc0c475f95c9d80b44de3f9e3cb60ce42187 151
 module fn fn.wasm sha256:4cf450bdd9243b12e383a1a60866812f6787ea3885e5c7c17178eafd1622622e 355 kind=1
+module meta meta.wasm sha256:7e84dd41fb8a63d4d71a79fc29a1678aa214733f895dda366eb7f07f20278382 797 kind=0
 leaf fn 0 "vs.core/register-shape"
+leaf meta 0 "vs.core/vs-register-shape"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-register-shape"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Register or reuse a slab-struct shape (keys + field types)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01keys"
+leaf meta 12 "\x01field-types"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/register-shape"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/vs-register-shape" ["keys" "field-types"] [1 :any "no-axiom vs.core/register-shape"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

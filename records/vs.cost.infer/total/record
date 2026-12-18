@@ -3,31 +3,45 @@ name vs.cost.infer/total
 source src/vs/cost/infer.vs
 span sha256:745e315455b5c5c60d934483f39d33197446a97b00d803d051972997f2b188fe 82
 module fn fn.wasm sha256:ed6960b92924e3400bff969ef1fb753b9a38777cd517589d309a6c4c4f670a36 452 kind=1
-module clo-b30e0026623a5fcb clo-b30e0026623a5fcb.wasm sha256:32103fd3e0e7e0b5a14bc6f4c58dfa4a6fd8d0b87a1352eb86f272ac99cc5f74 1026 kind=1 cid=clo-b30e0026623a5fcb capc=1 argc=2
+module clo-b30e0026623a5fcb clo-b30e0026623a5fcb.wasm sha256:cfe0493bace02176f385fba2bbd0df0c22324f6fd9e30cb4483c3915e13d3c02 1753 kind=1 cid=clo-b30e0026623a5fcb capc=1 argc=2
+module meta meta.wasm sha256:65f70c896c9b064f3b767c7773fe963c2cc9b2c2cf05b9eaf7b2c43fe15ab89f 729 kind=0
 leaf fn 0 "clo-b30e0026623a5fcb"
 leaf fn 1 "vs.cost.infer/zero"
 leaf fn 2 "lookup-value"
 leaf fn 3 "reduce"
 leaf clo-b30e0026623a5fcb 0 "nth"
 leaf clo-b30e0026623a5fcb 1 "\x02:var"
-leaf clo-b30e0026623a5fcb 2 "values-equal"
+leaf clo-b30e0026623a5fcb 2 "vs.core/num-equals"
 leaf clo-b30e0026623a5fcb 3 "vs.cost.infer/zero"
 leaf clo-b30e0026623a5fcb 4 "lookup-value"
 leaf clo-b30e0026623a5fcb 5 "get"
 leaf clo-b30e0026623a5fcb 6 "\x02:lf"
 leaf clo-b30e0026623a5fcb 7 "\x02:mul"
-leaf clo-b30e0026623a5fcb 8 "\x02:const"
-leaf clo-b30e0026623a5fcb 9 "vs.cost.infer/lf*"
-leaf clo-b30e0026623a5fcb 10 "java.lang.IllegalArgumentException"
-leaf clo-b30e0026623a5fcb 11 "No matching clause: "
-leaf clo-b30e0026623a5fcb 12 "str"
-leaf clo-b30e0026623a5fcb 13 "vs.core/prog-h-throwable"
-leaf clo-b30e0026623a5fcb 14 "throw-error"
-leaf clo-b30e0026623a5fcb 15 "vs.cost.infer/lf+"
+leaf clo-b30e0026623a5fcb 8 "vs.cost.infer/lf-x"
+leaf clo-b30e0026623a5fcb 9 "java.lang.IllegalArgumentException"
+leaf clo-b30e0026623a5fcb 10 "No matching clause: "
+leaf clo-b30e0026623a5fcb 11 "str"
+leaf clo-b30e0026623a5fcb 12 "vs.core/prog-h-throwable"
+leaf clo-b30e0026623a5fcb 13 "throw-error"
+leaf clo-b30e0026623a5fcb 14 "vs.cost.infer/lf+"
+leaf meta 0 "vs.cost.infer/total"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01total"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sol"
+leaf meta 10 "\x01terms"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/value
 type 1 [:all [t0 t1 t2 t3] [[:Get t0 :nil [:named {:coef [:any [:no-summary "vs.core/rt-kvmap-own"]] :const [:tuple :long :long]}]] [:Seqable t1 t2] [:Seqable t2 t3]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/total" ["sol" "terms"] [1 :any "no-axiom reduce"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

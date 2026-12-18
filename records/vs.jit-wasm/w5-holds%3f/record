@@ -2,20 +2,21 @@ vs-record 1
 name vs.jit-wasm/w5-holds?
 source src/vs/jit_wasm.vs
 span sha256:dca44bc981d0c5c24b6872a710979da5f16574b3e10561492a020c342005d3ab 2996
-module fn fn.wasm sha256:d4abb25984904337009b1162e2197411a8b3aec9c9f371851a8ba1c6af715dc7 7476 kind=1
+module fn fn.wasm sha256:bf8a201783da72068453faafcf6004e70ff7365ae9a9831b1767e3b17e807d08 11427 kind=1
 module clo-df1ad76f8e2e9441 clo-df1ad76f8e2e9441.wasm sha256:ddf51f5417b267635f14c1cb516ef7a7aa3a7e10f64c4d49baccefb07e2039c3 313 kind=1 cid=clo-df1ad76f8e2e9441 capc=0 argc=1
-module clo-c0c627b4f3330edc clo-c0c627b4f3330edc.wasm sha256:4a34caea1823406b32c33cd5c15bfd988e67c46c019d6d695bad5829f0c41a3f 587 kind=1 cid=clo-c0c627b4f3330edc capc=4 argc=1
+module clo-dabd8b3757830b2c clo-dabd8b3757830b2c.wasm sha256:dc8ed5cd87d399664aa6ac29f77f66127a7cece33d8112afc598f5432206783e 976 kind=1 cid=clo-dabd8b3757830b2c capc=4 argc=1
 module clo-e74bbed7586eadce clo-e74bbed7586eadce.wasm sha256:6319c1fa36d7d4757125b0014de6565a901880bb85ad21ac0428b2f40a5ea641 462 kind=1 cid=clo-e74bbed7586eadce capc=1 argc=1
 module clo-e323bfbae6b3364b clo-e323bfbae6b3364b.wasm sha256:ab64c131f43cc7abe7fe641f70e2fdeb1eff596196e57f9f6e33b1d3e876bfeb 372 kind=1 cid=clo-e323bfbae6b3364b capc=1 argc=1
-module clo-6da90e27d476ba45 clo-6da90e27d476ba45.wasm sha256:116244e4efb981882239aecc77ebf7e66a331e3159752c16432fcaaa2650144c 993 kind=1 cid=clo-6da90e27d476ba45 capc=3 argc=1
-module clo-7def8113ae39fbb2 clo-7def8113ae39fbb2.wasm sha256:f8a33c2c0687611543be81849e7dd2c135ff30e3902556e0bff7e9a5f0e61d08 470 kind=1 cid=clo-7def8113ae39fbb2 capc=2 argc=1
+module clo-18243cde91ffcf62 clo-18243cde91ffcf62.wasm sha256:d393ec45a95117aaadb2176c4dcd59d5c0be28ab2638c3aa32d581931ac966e6 2151 kind=1 cid=clo-18243cde91ffcf62 capc=3 argc=1
+module clo-f405d9b940b3a094 clo-f405d9b940b3a094.wasm sha256:d220fbe8bb61dcb27de00bf770b6178c2e1105ece33eab6d67b36dfb18e0d668 862 kind=1 cid=clo-f405d9b940b3a094 capc=2 argc=1
 module clo-042b8864686844cd clo-042b8864686844cd.wasm sha256:8d54a68e61f968879f6a7cf465f095788126e9fad5ae2665d1f09cf9966310c4 450 kind=1 cid=clo-042b8864686844cd capc=0 argc=1
 module clo-12f2269ee588039b clo-12f2269ee588039b.wasm sha256:6446815009d71b6187ef45a66538ade6d2882b4104a9e8b5cf8dcd26f82ebe0e 372 kind=1 cid=clo-12f2269ee588039b capc=1 argc=1
-module clo-0a53dd77299fcc3a clo-0a53dd77299fcc3a.wasm sha256:114bfb85e8a17a02a081a0cb6f00d84ea559097051b79060ce38bbc19b60e0ef 439 kind=1 cid=clo-0a53dd77299fcc3a capc=1 argc=1
+module clo-0a53dd77299fcc3a clo-0a53dd77299fcc3a.wasm sha256:7e6f80cb796495e44d5705c3e8bfcf0f7bcf285d9ac9cd53dda950c5e6b2581f 542 kind=1 cid=clo-0a53dd77299fcc3a capc=1 argc=1
 module clo-afb152e8fff2a67b clo-afb152e8fff2a67b.wasm sha256:6446815009d71b6187ef45a66538ade6d2882b4104a9e8b5cf8dcd26f82ebe0e 372 kind=1 cid=clo-afb152e8fff2a67b capc=1 argc=1
 module clo-d8e4dd46b6005094 clo-d8e4dd46b6005094.wasm sha256:a22e867896c50fef7e4c01c035ff85181316667c21f162716c8782fc6c32a86a 356 kind=1 cid=clo-d8e4dd46b6005094 capc=1 argc=1
-module clo-4ec59ad103b5b39e clo-4ec59ad103b5b39e.wasm sha256:16789d14e511ea3a660adbbc5e44be097bde9314aa798d1622e6a5f444d13957 357 kind=1 cid=clo-4ec59ad103b5b39e capc=1 argc=1
-leaf fn 0 "values-equal"
+module clo-4ec59ad103b5b39e clo-4ec59ad103b5b39e.wasm sha256:747d0b4aa8865609a64500425bf3392945b53028bd54453e3abd90c9d4e1beb5 395 kind=1 cid=clo-4ec59ad103b5b39e capc=1 argc=1
+module meta meta.wasm sha256:28b0a2df47aab8750886b998b77cd8288a51b170322e5f715d007fd487d31117 684 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "test"
 leaf fn 2 "vs.jit-wasm/ir-get"
 leaf fn 3 "vs.jit-wasm/w5-holds?"
@@ -25,52 +26,81 @@ leaf fn 6 "forms"
 leaf fn 7 "vs.jit-wasm/ir-count"
 leaf fn 8 "identity"
 leaf fn 9 "clo-df1ad76f8e2e9441"
-leaf fn 10 "clo-c0c627b4f3330edc"
-leaf fn 11 "args"
-leaf fn 12 "vs.jit-wasm/uni-callee-name"
-leaf fn 13 "aget"
-leaf fn 14 "clojure.core/aget"
-leaf fn 15 "vs.core/aget"
-leaf fn 16 "clo-e74bbed7586eadce"
-leaf fn 17 "clo-e323bfbae6b3364b"
-leaf fn 18 "vs.jit-wasm/-u5-core-name"
-leaf fn 19 "vs.jit-wasm/w5-ah-numeric-callee?"
-leaf fn 20 "greater-or-equal"
-leaf fn 21 "+"
-leaf fn 22 "*"
-leaf fn 23 "clo-6da90e27d476ba45"
-leaf fn 24 "fn"
-leaf fn 25 "clo-12f2269ee588039b"
-leaf fn 26 "clo-0a53dd77299fcc3a"
-leaf fn 27 "clo-afb152e8fff2a67b"
-leaf fn 28 "bindings"
-leaf fn 29 "body"
-leaf fn 30 "clo-d8e4dd46b6005094"
-leaf fn 31 "vs.jit-wasm/w5-ci?"
-leaf fn 32 "clo-4ec59ad103b5b39e"
-leaf fn 33 "vs.jit-wasm/-ir-node-block?"
-leaf fn 34 "vs.jit-wasm/-ir-slab-get"
-leaf fn 35 "vs.jit-wasm/w5-holds-kids?"
-leaf clo-c0c627b4f3330edc 0 "forms"
-leaf clo-c0c627b4f3330edc 1 "vs.jit-wasm/ir-get"
-leaf clo-c0c627b4f3330edc 2 "vs.jit-wasm/w5-holds?"
+leaf fn 10 "clo-dabd8b3757830b2c"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "args"
+leaf fn 14 "vs.jit-wasm/uni-callee-name"
+leaf fn 15 "aget"
+leaf fn 16 "clojure.core/aget"
+leaf fn 17 "vs.core/aget"
+leaf fn 18 "clo-e74bbed7586eadce"
+leaf fn 19 "clo-e323bfbae6b3364b"
+leaf fn 20 "vs.jit-wasm/-u5-core-name"
+leaf fn 21 "vs.jit-wasm/w5-ah-numeric-callee?"
+leaf fn 22 "vs.core/num-ge"
+leaf fn 23 "+"
+leaf fn 24 "*"
+leaf fn 25 "clo-18243cde91ffcf62"
+leaf fn 26 "fn"
+leaf fn 27 "clo-12f2269ee588039b"
+leaf fn 28 "clo-0a53dd77299fcc3a"
+leaf fn 29 "clo-afb152e8fff2a67b"
+leaf fn 30 "bindings"
+leaf fn 31 "vs.core/num-bnot"
+leaf fn 32 "body"
+leaf fn 33 "clo-d8e4dd46b6005094"
+leaf fn 34 "vs.jit-wasm/w5-ci?"
+leaf fn 35 "clo-4ec59ad103b5b39e"
+leaf fn 36 "vs.jit-wasm/-ir-node-block?"
+leaf fn 37 "vs.jit-wasm/-ir-slab-get"
+leaf fn 38 "vs.jit-wasm/w5-holds-kids?"
+leaf clo-dabd8b3757830b2c 0 "forms"
+leaf clo-dabd8b3757830b2c 1 "vs.jit-wasm/ir-get"
+leaf clo-dabd8b3757830b2c 2 "vs.jit-wasm/w5-holds?"
+leaf clo-dabd8b3757830b2c 3 "vs.core/num-sub"
+leaf clo-dabd8b3757830b2c 4 "vs.core/num-lt"
 leaf clo-e74bbed7586eadce 0 "args"
 leaf clo-e74bbed7586eadce 1 "vs.jit-wasm/ir-get"
 leaf clo-e323bfbae6b3364b 0 "vs.jit-wasm/w5-holds?"
-leaf clo-6da90e27d476ba45 0 "args"
-leaf clo-6da90e27d476ba45 1 "vs.jit-wasm/ir-get"
-leaf clo-6da90e27d476ba45 2 "clo-7def8113ae39fbb2"
-leaf clo-6da90e27d476ba45 3 "clo-042b8864686844cd"
-leaf clo-6da90e27d476ba45 4 "vs.jit-wasm/w5-holds?"
-leaf clo-7def8113ae39fbb2 0 "args"
-leaf clo-7def8113ae39fbb2 1 "vs.jit-wasm/ir-get"
+leaf clo-18243cde91ffcf62 0 "args"
+leaf clo-18243cde91ffcf62 1 "vs.jit-wasm/ir-get"
+leaf clo-18243cde91ffcf62 2 "clo-f405d9b940b3a094"
+leaf clo-18243cde91ffcf62 3 "clo-042b8864686844cd"
+leaf clo-18243cde91ffcf62 4 "vs.core/rt-lng-bits"
+leaf clo-18243cde91ffcf62 5 "vs.jit-wasm/w5-holds?"
+leaf clo-18243cde91ffcf62 6 "vs.core/num-add"
+leaf clo-18243cde91ffcf62 7 "vs.core/num-sub"
+leaf clo-18243cde91ffcf62 8 "vs.core/num-lt"
+leaf clo-f405d9b940b3a094 0 "args"
+leaf clo-f405d9b940b3a094 1 "vs.jit-wasm/ir-get"
+leaf clo-f405d9b940b3a094 2 "vs.core/rt-lng-bits"
+leaf clo-f405d9b940b3a094 3 "vs.core/num-add"
 leaf clo-042b8864686844cd 0 "vs.jit-wasm/w5-rel-free?"
 leaf clo-12f2269ee588039b 0 "vs.jit-wasm/w5-holds?"
 leaf clo-0a53dd77299fcc3a 0 "bindings"
 leaf clo-0a53dd77299fcc3a 1 "vs.jit-wasm/ir-get"
+leaf clo-0a53dd77299fcc3a 2 "vs.core/num-mul"
+leaf clo-0a53dd77299fcc3a 3 "vs.core/num-add"
 leaf clo-afb152e8fff2a67b 0 "vs.jit-wasm/w5-holds?"
 leaf clo-d8e4dd46b6005094 0 "vs.jit-wasm/w5-holds?"
 leaf clo-4ec59ad103b5b39e 0 "vs.jit-wasm/w5-recur-arg"
+leaf meta 0 "vs.jit-wasm/w5-holds?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-holds?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01c"
+leaf meta 11 "\x01lh"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/bind-init
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/forms-count
@@ -86,8 +116,5 @@ inline vs.jit-wasm/w5-aget-name?
 inline vs.jit-wasm/w5-any-n?
 inline vs.jit-wasm/w5-num-consumer?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0] :boolean :boolean] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-holds?" ["node" "c" "lh"] [1 :if [2 :any "no-axiom nil?"] [3 :const :false] [4 :let "tn" [5 :call "vs.jit-wasm/ir-type-key" [6 :var "node"]] [7 :if [8 :let "or__0" [9 :any "no-axiom ="] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :any "no-axiom ="]]] [14 :const :false] [15 :if [16 :any "no-axiom ="] [17 :let "or__0'1" [18 :call "vs.jit-wasm/w5-holds?" [19 :call "vs.jit-wasm/ir-if-test" [20 :var "node"]] [21 :const :true] [22 :var "lh"]] [23 :if [24 :var "or__0'1"] [25 :var "or__0'1"] [26 :let "or__1" [27 :call "vs.jit-wasm/w5-holds?" [28 :call "vs.jit-wasm/ir-if-then" [29 :var "node"]] [30 :var "c"] [31 :var "lh"]] [32 :if [33 :var "or__1"] [34 :var "or__1"] [35 :call "vs.jit-wasm/w5-holds?" [36 :call "vs.jit-wasm/ir-if-else" [37 :var "node"]] [38 :var "c"] [39 :var "lh"]]]]]] [40 :if [41 :any "no-axiom ="] [42 :let "n" [43 :call "vs.jit-wasm/forms-count" [44 :var "node"]] [45 :call "vs.jit-wasm/w5-any-n?" [46 :fn []] [47 :fn []] [48 :var "n"]]] [49 :if [50 :any "no-axiom ="] [51 :let "n'1" [52 :call "vs.jit-wasm/ir-call-argc" [53 :var "node"]] [54 :if [55 :call "vs.jit-wasm/w5-aget-name?" [56 :call "vs.jit-wasm/uni-callee-name" [57 :var "node"]]] [58 :let "or__0'2" [59 :any "no-axiom not"] [60 :if [61 :var "or__0'2"] [62 :var "or__0'2"] [63 :call "vs.jit-wasm/w5-any-n?" [64 :fn []] [65 :fn []] [66 :var "n'1"]]]] [67 :if [68 :call "vs.jit-wasm/w5-num-consumer?" [69 :var "node"]] [70 :call "vs.jit-wasm/w5-any-n?" [71 :fn []] [72 :fn []] [73 :var "n'1"]] [74 :let "or__0'3" [75 :call "vs.jit-wasm/w5-holds?" [76 :call "vs.jit-wasm/ir-get" [77 :var "node"] [78 :const :other]] [79 :const :false] [80 :var "lh"]] [81 :if [82 :var "or__0'3"] [83 :var "or__0'3"] [84 :call "vs.jit-wasm/w5-any-n?" [85 :fn []] [86 :fn []] [87 :var "n'1"]]]]]]] [88 :if [89 :any "no-axiom ="] [90 :let "or__0'4" [91 :call "vs.jit-wasm/w5-any-n?" [92 :fn []] [93 :fn []] [94 :call "vs.jit-wasm/nbinds" [95 :var "node"]]] [96 :if [97 :var "or__0'4"] [98 :var "or__0'4"] [99 :call "vs.jit-wasm/w5-holds?" [100 :call "vs.jit-wasm/ir-body" [101 :var "node"]] [102 :var "c"] [103 :var "lh"]]]] [104 :if [105 :any "no-axiom ="] [106 :let "or__0'5" [107 :call "vs.jit-wasm/w5-any-n?" [108 :fn []] [109 :fn []] [110 :call "vs.jit-wasm/nbinds" [111 :var "node"]]] [112 :if [113 :var "or__0'5"] [114 :var "or__0'5"] [115 :let "and__0" [116 :any "no-axiom not"] [117 :if [118 :var "and__0"] [119 :call "vs.jit-wasm/w5-holds?" [120 :call "vs.jit-wasm/ir-body" [121 :var "node"]] [122 :var "c"] [123 :var "lh"]] [124 :var "and__0"]]]]] [125 :if [126 :any "no-axiom ="] [127 :call "vs.jit-wasm/w5-any-n?" [128 :fn []] [129 :fn []] [130 :call "vs.jit-wasm/recur-argc" [131 :var "node"]]] [132 :if [133 :let "or__0'6" [134 :any "no-axiom ="] [135 :if [136 :var "or__0'6"] [137 :var "or__0'6"] [138 :let "or__1'1" [139 :any "no-axiom ="] [140 :if [141 :var "or__1'1"] [142 :var "or__1'1"] [143 :let "or__2" [144 :any "no-axiom ="] [145 :if [146 :var "or__2"] [147 :var "or__2"] [148 :any "no-axiom ="]]]]]]] [149 :const :false] [150 :if [151 :any "no-axiom ="] [152 :let "or__0'7" [153 :any "no-axiom not"] [154 :if [155 :var "or__0'7"] [156 :var "or__0'7"] [157 :call "vs.jit-wasm/w5-holds-kids?" [158 :var "node"] [159 :var "tn"] [160 :var "lh"]]]] [161 :call "vs.jit-wasm/w5-holds-kids?" [162 :var "node"] [163 :var "tn"] [164 :var "lh"]]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

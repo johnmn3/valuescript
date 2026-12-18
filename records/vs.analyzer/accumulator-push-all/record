@@ -1,15 +1,30 @@
 vs-record 1
 name vs.analyzer/accumulator-push-all
 source src/vs/analyzer.vs
-span sha256:4935e82e7d9716bf6a7a7c8b8d340dde8aa8071f71eed295142141473e227b41 200
-module fn fn.wasm sha256:92d83c1f25e2b4b3ed427afb30ba56038436bfbdf2f3f4ade79311d36ebd5a7a 824 kind=1
+span sha256:ac474abb0ce6f0cf38c6bfbcdb4aebb9190b041cbaca3b96aa9a7c4bd1cb2bc0 212
+module fn fn.wasm sha256:913ec3c5c99b5ab0b12840fe671e0b007658a4fcc4406418529a070bfe899543 1773 kind=1
+module meta meta.wasm sha256:7b0c0c6fcd0087f3e3f3c4781d1ffc31831d62183912da1052b4e0ec8586b919 696 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "vs.analyzer/reader-accum-push"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/reader-accum-push"
+leaf meta 0 "vs.analyzer/accumulator-push-all"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01accumulator-push-all"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01acc"
+leaf meta 10 "\x01items"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-count
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/accumulator-push-all" ["acc" "items"] [1 :let "n" [2 :call "vs.analyzer/accumulator-count" [3 :var "items"]] [4 :loop [["i" [5 :const 0]] ["out" [6 :var "acc"]]] [7 :if [8 :any "no-axiom <"] [9 :recur [10 :any "no-axiom +"] [11 :call "vs.analyzer/reader-accum-push" [12 :var "out"] [13 :any "no-axiom form-nth"]]] [14 :var "out"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

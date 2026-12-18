@@ -2,23 +2,42 @@ vs-record 1
 name vs.cost.infer/int-key?
 source src/vs/cost/infer.vs
 span sha256:c07d9fa6a9ab2658e8232b6a220b9b52e6bb0196da21739aaf8ebc9cf7e3af21 514
-module fn fn.wasm sha256:4891c98c7c76e433944e3e19b4ac113a526d8c919509760b786d87878492642e 1962 kind=1
+module fn fn.wasm sha256:bed62dc5adda767d9a4f7f37d13fb8ba02b539f7effc2712b2e42a10c2a5db12 2326 kind=1
+module meta meta.wasm sha256:627e0ea83dcefe00a7e3fd56b872b4f4b5b7a428cc5afe1b9388e24fd18981c6 972 kind=0
 leaf fn 0 "\x02:lit"
 leaf fn 1 "first"
-leaf fn 2 "values-equal"
+leaf fn 2 "identical?"
 leaf fn 3 "int"
 leaf fn 4 "second"
-leaf fn 5 "nth"
-leaf fn 6 "vs.core/num-integer?"
-leaf fn 7 "less-or-equal"
-leaf fn 8 "\x02:call"
-leaf fn 9 "vs.core/num-rem"
-leaf fn 10 "count"
-leaf fn 11 "values-not-equal"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "nth"
+leaf fn 7 "vs.core/num-integer?"
+leaf fn 8 "vs.core/num-le"
+leaf fn 9 "\x02:call"
+leaf fn 10 "vs.core/num-rem"
+leaf fn 11 "vs.core/rt-count-raw"
+leaf fn 12 "vs.core/char-count"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "vs.core/num-not-equals"
+leaf meta 0 "vs.cost.infer/int-key?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01int-key?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "is core node x an integer that fits 32 bits, which the get door's integer arm takes (program_runtime.vs pm_get_door,\x0a   ksw_iv: a raw scalar or an INT32 box): a literal, or a rem by a nonzero literal of at most 2^31"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/i32-lit?
 type 1 [:all [t0 t1 t2 t3] [[:Counted t1] [:Seqable t0 t1] [:Seqable t1 t2] [:Seqable t2 t3]] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/int-key?" ["x"] [1 :let "or__0" [2 :call "vs.cost.infer/i32-lit?" [3 :var "x"]] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "and__0" [8 :any "no-axiom ="] [9 :if [10 :var "and__0"] [11 :let "and__1" [12 :any "no-axiom ="] [13 :if [14 :var "and__1"] [15 :let "and__2" [16 :any "no-axiom ="] [17 :if [18 :var "and__2"] [19 :let "y" [20 :any "dom nth"] [21 :let "and__0'1" [22 :any "no-axiom ="] [23 :if [24 :var "and__0'1"] [25 :let "and__1'1" [26 :any "no-axiom ="] [27 :if [28 :var "and__1'1"] [29 :let "and__2'1" [30 :any "no-axiom vs.core/num-integer?"] [31 :if [32 :var "and__2'1"] [33 :let "and__3" [34 :any "no-axiom not="] [35 :if [36 :var "and__3"] [37 :let "cmp__0" [38 :any "dom nth"] [39 :let "and__0'2" [40 :any "no-axiom <="] [41 :if [42 :var "and__0'2"] [43 :any "no-axiom <="] [44 :var "and__0'2"]]]] [45 :var "and__3"]]] [46 :var "and__2'1"]]] [47 :var "and__1'1"]]] [48 :var "and__0'1"]]]] [49 :var "and__2"]]] [50 :var "and__1"]]] [51 :var "and__0"]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,22 +1,42 @@
 vs-record 1
 name vs.analyzer/rvm-if-arm
 source src/vs/analyzer.vs
-span sha256:c4ccbcb973772ad08db0499f500cc039d3be4d39eea75065b77bb0f50383e374 254
-module fn fn.wasm sha256:9772b90b4cd887a502a8911dca9f67a4bc6fec2394647475346ae2af1798489c 866 kind=1
+span sha256:897357fd1e084242cc86fc42da765b161170d9ab1396c33904f24a1e59d6ddaf 278
+module fn fn.wasm sha256:f2937393c7eb37a18a3938564fd08412bfb57b455ba30647f34485f57b727464 1028 kind=1
+module meta meta.wasm sha256:864cd115d1f534794339bf91ac044591d71c4c3ab1bbb98ea0771fbddef16da3 769 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/accumulator-2"
-leaf fn 3 "vwa--"
-leaf fn 4 "--"
-leaf fn 5 "str"
-leaf fn 6 "vs.reader-host/sym"
-leaf fn 7 "vs.analyzer/reader-accum-push"
-leaf fn 8 "vs.analyzer/make-list"
-leaf fn 9 "vs.analyzer/rv-sub"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vwa--"
+leaf fn 6 "--"
+leaf fn 7 "str"
+leaf fn 8 "vs.reader-host/sym"
+leaf fn 9 "vs.analyzer/reader-accum-push"
+leaf fn 10 "vs.analyzer/make-list"
+leaf fn 11 "vs.analyzer/rv-sub"
+leaf meta 0 "vs.analyzer/rvm-if-arm"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rvm-if-arm"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01x"
+leaf meta 11 "\x01r"
+leaf meta 12 "\x01names"
+leaf meta 13 "\x01temps"
+leaf meta 14 "\x01scope"
+leaf meta 15 "\x01ns"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/rvm-arg
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any [:no-summary "form-nth"]] :string t0 t1 [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/rvm-if-arm" ["f" "x" "r" "names" "temps" "scope" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :call "vs.analyzer/rv-sub" [4 :call "vs.analyzer/make-list" [5 :loop [["i" [6 :const 2]] ["a" [7 :call "vs.analyzer/accumulator-2" [8 :any "no-axiom form-nth"] [9 :var "x"]]]] [10 :if [11 :any "no-axiom <"] [12 :recur [13 :any "no-axiom +"] [14 :call "vs.analyzer/reader-accum-push" [15 :var "a"] [16 :call "vs.analyzer/rvm-arg" [17 :var "r"] [18 :any "no-axiom -"]]]] [19 :var "a"]]]] [20 :var "r"] [21 :var "names"] [22 :var "temps"] [23 :var "scope"] [24 :var "ns"]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:any [:no-summary "form-nth"]] :string t0 t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

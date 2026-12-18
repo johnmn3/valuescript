@@ -3,6 +3,7 @@ name vs.analyzer/vs-wit-lower-defn
 source src/vs/analyzer.vs
 span sha256:0459cf6264a1cb71dac9d261149498603320726f9a4e64986f06d2b4b27d6e34 113
 module fn fn.wasm sha256:19531c72fdf1c1a27e411ee93f26867c164b791d53a0d49173b4dba6ffe150d4 1145 kind=1
+module meta meta.wasm sha256:7f641763f6256e8a931861beec2e53c1fefbce7f7c35177aa7d8aa22e306e1d1 687 kind=0
 leaf fn 0 "vs.analyzer/vs-foreign-supported?"
 leaf fn 1 "vs.analyzer/vs-foreign-lower"
 leaf fn 2 "js-nth"
@@ -19,10 +20,22 @@ leaf fn 12 "vs.analyzer/accumulator-3"
 leaf fn 13 "vs.analyzer/make-list"
 leaf fn 14 "vs.analyzer/accumulator-2"
 leaf fn 15 "vs.analyzer/accumulator-4"
+leaf meta 0 "vs.analyzer/vs-wit-lower-defn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-wit-lower-defn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01path"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-wit-stub
 type 1 [:fn [[[:any [:no-summary "form-nth"]] :string] [:any [:no-summary "vs.analyzer/make-list"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-wit-lower-defn" ["f" "path"] [1 :if [2 :call "vs.analyzer/vs-foreign-supported?" [3 :var "f"]] [4 :call "vs.analyzer/vs-foreign-lower" [5 :var "f"] [6 :var "path"]] [7 :call "vs.analyzer/vs-wit-stub" [8 :var "f"] [9 :var "path"]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

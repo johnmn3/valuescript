@@ -3,16 +3,21 @@ name vs.jit.wasm-builder/ty-f64
 source src/vs/jit/wasm_builder.vs
 span sha256:8b4d266aaaa1dd4dc19a421ce7e60a2beeeab93b2e82b667beadb4a5acf63106 21
 module fn fn.wasm sha256:2ee1df4b36ee1d4be2b89d02eb6ba54c52c7e6f32ff83701205c6bbaf0509914 338 kind=1
+module meta meta.wasm sha256:f977879eb17bfbc4021d76900786f42fc910126d4de2dd72929310ea497f9033 650 kind=0
+leaf meta 0 "vs.jit.wasm-builder/ty-f64"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-builder"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-f64"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :long]]
 typed 0 >long fn$t0
-cost v1 resources=blocks,c15,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-builder/ty-f64" [] [1 :const 124]]
-cost lp c.1 0
-cost lp b.1 0
-cost lp s.1 136
-cost bound blocks 0
-cost bound c15 0
-cost bound sigma 136
-cost kept blocks 0
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

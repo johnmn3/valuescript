@@ -1,26 +1,42 @@
 vs-record 1
 name vs.cost.infer/value
 source src/vs/cost/infer.vs
-span sha256:1206c0566c0cae2320bb0f0d5b5c8281b9b712ab88fef761946ea03eaad79cd8 117
-module fn fn.wasm sha256:76c6bd643e268ee1f5993c2edb2f145fc9e69279f74210eb840d2ddc80ecb1f8 997 kind=1
+span sha256:816bc1081f9b1683320c19120032f0b6c5608681f00c04d40560679e9e24b1fe 109
+module fn fn.wasm sha256:14ef6b86e0e7dd26f3a067e2fb8726ccf60eb155aa0a1a63e5f76beaaf71f523 1724 kind=1
+module meta meta.wasm sha256:828197a5c758b8840b839ffaeeb3ef4a5b6bb1763fab513edc4bd414ef2d301b 759 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "\x02:var"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.cost.infer/zero"
 leaf fn 4 "lookup-value"
 leaf fn 5 "get"
 leaf fn 6 "\x02:lf"
 leaf fn 7 "\x02:mul"
-leaf fn 8 "\x02:const"
-leaf fn 9 "vs.cost.infer/lf*"
-leaf fn 10 "java.lang.IllegalArgumentException"
-leaf fn 11 "No matching clause: "
-leaf fn 12 "str"
-leaf fn 13 "vs.core/prog-h-throwable"
-leaf fn 14 "throw-error"
+leaf fn 8 "vs.cost.infer/lf-x"
+leaf fn 9 "java.lang.IllegalArgumentException"
+leaf fn 10 "No matching clause: "
+leaf fn 11 "str"
+leaf fn 12 "vs.core/prog-h-throwable"
+leaf fn 13 "throw-error"
+leaf meta 0 "vs.cost.infer/value"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01value"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sol"
+leaf meta 10 "\x01k"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01b"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Get t0 :nil [:named {:coef [:any [:no-summary "vs.core/rt-kvmap-own"]] :const [:tuple :long :long]}]] [:Seqable t1 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/value" ["sol" "p__1"] [1 :let "vec__0" [2 :var "p__1"] [3 :let "k" [4 :any "no-axiom clojure.core/nth"] [5 :let "a" [6 :any "no-axiom clojure.core/nth"] [7 :let "b" [8 :any "no-axiom clojure.core/nth"] [9 :let "case__0" [10 :var "k"] [11 :if [12 :any "no-axiom ="] [13 :any "dom get"] [14 :if [15 :any "no-axiom ="] [16 :var "a"] [17 :if [18 :any "no-axiom ="] [19 :call "vs.cost.infer/lf*" [20 :any "dom get"] [21 :var "b"]] [22 :any "op throw"]]]]]]]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

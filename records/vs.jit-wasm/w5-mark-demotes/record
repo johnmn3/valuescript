@@ -2,21 +2,37 @@ vs-record 1
 name vs.jit-wasm/w5-mark-demotes
 source src/vs/jit_wasm.vs
 span sha256:ca73581c6cc3dc362fbba07e286a389ab052d86678d3b16f456b4b62519d1c71 156
-module fn fn.wasm sha256:4868234e69771c15cac15880dbd2ef6d987f9ec72eaf6e2d2dbfa17c1c44214e 2143 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:8e06963be866a365d1a70df720b6ec11f3cb732004c0efca2cd285fe096cc30b 4127 kind=1
+module meta meta.wasm sha256:792865238f4aaf887f80cf515a023379cf7e569fa7bf0c9788bf3868cfd6ddc6 686 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.jit-wasm/-ACCB-TK"
 leaf fn 2 "lookup-value"
-leaf fn 3 "count"
-leaf fn 4 "greater-or-equal"
-leaf fn 5 "vs.jit-wasm/emit-gap"
-leaf fn 6 "nth"
-leaf fn 7 "vs.jit-wasm/w5-env-put"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.core/char-count"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/num-ge"
+leaf fn 7 "vs.jit-wasm/emit-gap"
+leaf fn 8 "nth"
+leaf fn 9 "vs.core/num-sub"
+leaf fn 10 "vs.jit-wasm/w5-env-put"
+leaf meta 0 "vs.jit-wasm/w5-mark-demotes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-mark-demotes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01env"
+leaf meta 10 "\x01slots"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/w5-demote-marker
 type 1 [:all [t0 t1 t2 t3 t4] [[:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t3] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t4]] [:fn [[t0 [:or :nil t1]] [:or :nil t2]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-mark-demotes" ["env" "slots"] [1 :loop [["i" [2 :const 0]] ["e" [3 :var "env"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom inc"] [8 :call "vs.jit-wasm/w5-env-put" [9 :var "e"] [10 :call "vs.jit-wasm/w5-demote-marker" [11 :call "vs.jit-wasm/-vnth" [12 :var "slots"] [13 :var "i"]]] [14 :const 1]]] [15 :var "e"]]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

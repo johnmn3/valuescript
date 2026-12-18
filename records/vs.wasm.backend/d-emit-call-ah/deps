@@ -1,4 +1,5 @@
-=
+clojure.core/merge
+list
 vs.compiler-utils/dsl-list*
 vs.compiler-utils/dsl-list3
 vs.compiler-utils/form-conj
@@ -6,6 +7,12 @@ vs.compiler-utils/form-range
 vs.compiler-utils/pair
 vs.compiler-utils/pair-form
 vs.compiler-utils/pair-mt
+vs.core/num-equals
+vs.core/prog-h-def-meta!
+vs.core/rt-drop-own
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.jit-wasm/-vcount
 vs.jit-wasm/-vnth
 vs.jit-wasm/w5-ah-locals

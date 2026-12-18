@@ -2,19 +2,35 @@ vs-record 1
 name vs.reader/ratio-integral
 source src/vs/reader.vs
 span sha256:af0e4fbcea412eb3534edbc21389700399a64692d6082d11203ca94a3a3d4479 233
-module fn fn.wasm sha256:84c4db33c09e851660f7d2527142fd9c9a696d9bc6882e913c5c7cdff03c7f7a 956 kind=1
+module fn fn.wasm sha256:a91cf4099be9541b3921bf30e5c7469623a5c1084187aa86039bfe318420f4d6 1130 kind=1
+module meta meta.wasm sha256:d71fe4e29980978ae46f32776f88204c2575788790b6b7db9e908fe28f0a221b 721 kind=0
 leaf fn 0 "vs.core/rt-ratio?"
 leaf fn 1 "vs.core/rt-xnum?"
 leaf fn 2 "str"
-leaf fn 3 "count"
-leaf fn 4 "subs"
-leaf fn 5 "N"
-leaf fn 6 "values-equal"
-leaf fn 7 "vs.core/rt-int-token"
-leaf fn 8 "vs.reader/inst-long"
-type 1 [:fn [[:long] [:any [:no-summary "vs.core/rt-int-token"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/ratio-integral" ["r"] [1 :if [2 :any "no-axiom vs.core/rt-ratio?"] [3 :var "r"] [4 :if [5 :any "no-axiom vs.core/rt-xnum?"] [6 :let "t" [7 :any "no-axiom str"] [8 :let "n" [9 :any "no-axiom count"] [10 :any "no-axiom vs.core/rt-int-token"]]] [11 :call "vs.reader/inst-long" [12 :var "r"]]]]]
-cost none :any 2
+leaf fn 3 "vs.core/rt-count-raw"
+leaf fn 4 "vs.core/char-count"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/rt-text-subs3"
+leaf fn 7 "N"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "vs.core/rt-int-token"
+leaf fn 10 "vs.reader/inst-long"
+leaf meta 0 "vs.reader/ratio-integral"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ratio-integral"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01r"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-int-token"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

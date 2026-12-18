@@ -2,14 +2,30 @@ vs-record 1
 name vs.analyzer-scope/nsc-missing-public
 source src/vs/analyzer_scope.vs
 span sha256:2a2524d5554d6ffc50f9f1dd6e44cca6c668961266783ed324f0ef60dbba8d99 369
-module fn fn.wasm sha256:ac406eeaf746de70872440016dfa8131f600159b9b99f14d812aaf4f49a4dfd5 1305 kind=1
+module fn fn.wasm sha256:009eca7b14b5f3a1f2cb6c9bc154053d6fc9a07715d4324ab2cf5399df94cfa0 1827 kind=1
+module meta meta.wasm sha256:13f0d91f185ce4268d4c9041d4fd4473b0e7cfce857a7e6012613e280a1fd400 703 kind=0
 leaf fn 0 "vs.analyzer-scope/carried-publics"
-leaf fn 1 "values-equal"
-leaf fn 2 "count"
-leaf fn 3 "nth"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.core/rt-count-raw"
+leaf fn 5 "vs.core/char-count"
+leaf fn 6 "nth"
+leaf meta 0 "vs.analyzer-scope/nsc-missing-public"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01nsc-missing-public"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "\x01names"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/frame-slot-string"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/nsc-missing-public" ["nm" "names"] [1 :let "cp" [2 :call "vs.analyzer-scope/carried-publics" [3 :var "nm"]] [4 :let "n" [5 :if [6 :let "or__0" [7 :any "no-axiom ="] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :any "no-axiom nil?"]]] [12 :const 0] [13 :call "vs.analyzer-scope/frame-count" [14 :var "names"]]] [15 :loop [["i" [16 :const 0]]] [17 :if [18 :any "no-axiom <"] [19 :let "s" [20 :call "vs.analyzer-scope/frame-slot-string" [21 :var "names"] [22 :var "i"]] [23 :if [24 :loop [["j" [25 :const 0]]] [26 :if [27 :any "no-axiom <"] [28 :if [29 :any "no-axiom ="] [30 :const :true] [31 :recur [32 :any "no-axiom +"]]] [33 :const :false]]] [34 :recur [35 :any "no-axiom +"]] [36 :var "s"]]] [37 :const nil]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

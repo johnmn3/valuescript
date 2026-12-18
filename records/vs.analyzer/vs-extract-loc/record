@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/vs-extract-loc
 source src/vs/analyzer.vs
-span sha256:73e2adbbb4b9e5cd5d0feb31b292a886ddaffa8743e636eb053deb9e03c7c669 435
+span sha256:fe878c9549721bf3ce1c44f372170a218067ae229cec82167a6c1314701c28c5 459
 module fn fn.wasm sha256:773f16a0c5d53b59799a31ce7256d21db934a2150b448a1b3318373f3467f128 1731 kind=1
+module meta meta.wasm sha256:912ce81299c53dce59eedb3533a0125c4beb5816abdec7842478248dea03e6d2 669 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "_meta"
 leaf fn 2 "\x02:line"
@@ -16,9 +17,20 @@ leaf fn 9 "endCol"
 leaf fn 10 "\x02:endCol"
 leaf fn 11 "vs.analyzer/host-js-obj"
 leaf fn 12 "meta"
+leaf meta 0 "vs.analyzer/vs-extract-loc"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-extract-loc"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.analyzer/host-js-obj"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-extract-loc" ["form"] [1 :if [2 :let "and__0" [3 :var "form"] [4 :if [5 :var "and__0"] [6 :any "no-axiom object-or-form?"] [7 :var "and__0"]]] [8 :let "m" [9 :any "op interop-prop"] [10 :if [11 :let "and__0'1" [12 :var "m"] [13 :if [14 :var "and__0'1"] [15 :any "no-axiom not"] [16 :var "and__0'1"]]] [17 :call "vs.analyzer/host-js-obj" [18 :const :other] [19 :any "dom get"] [20 :const :other] [21 :any "dom get"] [22 :const :other] [23 :any "dom get"] [24 :const :other] [25 :any "dom get"]] [26 :let "sm" [27 :any "op interop-prop"] [28 :if [29 :let "and__0'2" [30 :var "sm"] [31 :if [32 :var "and__0'2"] [33 :any "no-axiom not"] [34 :var "and__0'2"]]] [35 :call "vs.analyzer/host-js-obj" [36 :const :other] [37 :any "dom get"] [38 :const :other] [39 :any "dom get"]] [40 :const nil]]]]] [41 :const nil]]]
-cost none :any 6
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

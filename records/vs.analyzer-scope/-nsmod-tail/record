@@ -3,9 +3,26 @@ name vs.analyzer-scope/-nsmod-tail
 source src/vs/analyzer_scope.vs
 span sha256:038e5b002e7e41678304a9a3e62c59ed39d0165e45473b15e4d9e043ca2e48ab 331
 module fn fn.wasm sha256:3017e872771dc3e0ab72fe51ecb47fca097f81899a09dec8fee2d77fb8613751 1194 kind=1
+module meta meta.wasm sha256:c4c3ef77fc074faec516f62be0ae29be402492a44519ae15a6700d855f02db64 753 kind=0
+leaf meta 0 "vs.analyzer-scope/-nsmod-tail"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-nsmod-tail"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "\x01version"
+leaf meta 11 "\x01pin"
+leaf meta 12 "\x01refers"
+leaf meta 13 "\x01bind"
+leaf meta 14 "\x01memory"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Join :long t4 t6] [:Join :long t5 t7]] [:fn [[t0 t1 t2 t3 [:or :nil t4] [:or :nil t5]] t0]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/-nsmod-tail" ["m" "version" "pin" "refers" "bind" "memory"] [1 :let "_" [2 :call "vs.analyzer-scope/frame-set-slot-string" [3 :var "m"] [4 :const 8] [5 :var "version"]] [6 :let "_'1" [7 :call "vs.analyzer-scope/frame-set-slot-int" [8 :var "m"] [9 :const 9] [10 :var "pin"]] [11 :let "_'2" [12 :call "vs.analyzer-scope/frame-set-slot-offset" [13 :var "m"] [14 :const 10] [15 :var "refers"]] [16 :let "_'3" [17 :call "vs.analyzer-scope/frame-set-slot-offset" [18 :var "m"] [19 :const 11] [20 :if [21 :any "no-axiom nil?"] [22 :const 0] [23 :var "bind"]]] [24 :let "_'4" [25 :call "vs.analyzer-scope/frame-set-slot-offset" [26 :var "m"] [27 :const 12] [28 :if [29 :any "no-axiom nil?"] [30 :const 0] [31 :var "memory"]]] [32 :var "m"]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

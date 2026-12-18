@@ -2,9 +2,10 @@ vs-record 1
 name vs.analyzer/ns-op-alias!
 source src/vs/analyzer.vs
 span sha256:1cf62becc622396b494f60a1cba6a9f0399cbdca6d4550170437ded5b5fa7f9a 384
-module fn fn.wasm sha256:d7237f60c9de4387567e64ae33cd1136865989f46ee1476c21f5dab7af14a9d4 1373 kind=1
+module fn fn.wasm sha256:1586e1e3e694dc2a79b1a4510f9be9386139bd55ab085f8f1b5bfe9f3ce226c8 1395 kind=1
+module meta meta.wasm sha256:a61ee61fe422afcd1cecaa008ad28f1987d7bc0e5d8ff5945778ba906ca156da 703 kind=0
 leaf fn 0 "vs.analyzer-scope/nsc-resolve-alias"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "Alias "
 leaf fn 3 " already exists in namespace "
 leaf fn 4 "vs.analyzer-scope/nsc-name"
@@ -20,10 +21,24 @@ leaf fn 13 "vs.analyzer/reader-accum-push"
 leaf fn 14 "java.lang.IllegalStateException"
 leaf fn 15 "vs.analyzer/make-list"
 leaf fn 16 "vs.analyzer-scope/nsc-add-alias!"
+leaf meta 0 "vs.analyzer/ns-op-alias!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ns-op-alias!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ns"
+leaf meta 10 "\x01a"
+leaf meta 11 "\x01nm"
+leaf meta 12 "\x01top?"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ns-op-throw
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 :string t1 [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ns-op-alias!" ["ns" "a" "nm" "top?"] [1 :let "cur" [2 :call "vs.analyzer-scope/nsc-resolve-alias" [3 :var "ns"] [4 :var "a"]] [5 :if [6 :let "and__0" [7 :any "no-axiom not"] [8 :if [9 :var "and__0"] [10 :any "no-axiom not"] [11 :var "and__0"]]] [12 :call "vs.analyzer/ns-op-throw" [13 :const :other] [14 :any "no-axiom str"]] [15 :let "_" [16 :if [17 :var "top?"] [18 :call "vs.analyzer-scope/nsc-add-alias!" [19 :var "ns"] [20 :var "a"] [21 :var "nm"]] [22 :const nil]] [23 :const nil]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,20 +1,35 @@
 vs-record 1
 name vs.core/prog--nthrest
 source src/vs/core.vs
-span sha256:455d33469593cb25e6965ad4dc6bbc9e627848b6599b22a302e98a0306cb3c2d 414
-module fn fn.wasm sha256:ae33d6de241fe05844c9fb7056aec80b8a1d3b44c6604a0ab0fb66585c3d80bf 1141 kind=1
+span sha256:3655ee3cab68532020c71572248c6e3576af347383d0d187f88d22533f2883f6 454
+module fn fn.wasm sha256:73974d03aafc96d93c7902821d40ea5b6ca94255a5e5011caa4babc7f575f940 2013 kind=1
+module meta meta.wasm sha256:929c07f1c3be98969eb4c525eb180197b8b943105f4672a079ee15ccf0a3e1af 668 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "nthrest: n must be a number, got nil"
 leaf fn 3 "vs.core/prog-h-throwable"
 leaf fn 4 "throw-error"
 leaf fn 5 "vs.core/rt-idx"
-leaf fn 6 "vs.core/prog--seq"
-leaf fn 7 "vs.core/prog--take--2"
-leaf fn 8 "vs.core/prog--rest"
+leaf fn 6 "vs.core/num-gt"
+leaf fn 7 "vs.core/prog--seq"
+leaf fn 8 "vs.core/prog--take--2"
+leaf fn 9 "vs.core/num-sub"
+leaf fn 10 "vs.core/prog--rest"
+leaf meta 0 "vs.core/prog--nthrest"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--nthrest"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "\x01n"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-passoc"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--nthrest" ["c" "n"] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :any "op throw"] [4 :if [5 :any "no-axiom >"] [6 :loop [["i" [7 :any "no-axiom vs.core/rt-idx"]] ["xs" [8 :var "c"]]] [9 :if [10 :any "no-axiom >"] [11 :let "s" [12 :any "no-axiom vs.core/prog--seq"] [13 :if [14 :any "no-axiom vs.core/rt-nil?"] [15 :if [16 :any "no-axiom vs.core/rt-nil?"] [17 :any "no-axiom vs.core/prog--take--2"] [18 :var "xs"]] [19 :recur [20 :any "no-axiom -"] [21 :any "no-axiom vs.core/prog--rest"]]]] [22 :var "xs"]]] [23 :var "c"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

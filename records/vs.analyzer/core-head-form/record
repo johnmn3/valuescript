@@ -2,25 +2,40 @@ vs-record 1
 name vs.analyzer/core-head-form
 source src/vs/analyzer.vs
 span sha256:5651b039f8edbd5ecead75e3897b61439190ee0ba22fddda1a5f814e81487311 437
-module fn fn.wasm sha256:95046023bd76b1628062a5ba3b70c90f4491b7577213b40d5a70d364b24987d2 2623 kind=1
+module fn fn.wasm sha256:cff20a27851432c38a011efd775cdf1659d6ae1caaa8976b06d91553cb9a3c20 2647 kind=1
+module meta meta.wasm sha256:80b8773ab82b3f6a2619b5f68268462649910a2f351f3c74acbb24101e25be1f 713 kind=0
 leaf fn 0 "vs.analyzer/cljs-bare-head"
 leaf fn 1 "js-nth"
 leaf fn 2 "syntax-quote"
-leaf fn 3 "values-equal"
+leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "vs.analyzer/special-head-replaced?"
 leaf fn 5 "vs.analyzer/vs-dispatch-special"
 leaf fn 6 "locking"
 leaf fn 7 "monitor-enter"
 leaf fn 8 "monitor-exit"
 leaf fn 9 "form-count"
-leaf fn 10 "greater-than"
+leaf fn 10 "vs.core/num-gt"
 leaf fn 11 "vs.analyzer/java-sync-form"
 leaf fn 12 "vs.analyzer/vs-analyze"
+leaf meta 0 "vs.analyzer/core-head-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01core-head-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01opts"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/core-sync-name?
 inline vs.analyzer/special-form-name?
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil :string] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/core-head-form" ["form" "scope" "ns" "opts"] [1 :let "bf" [2 :call "vs.analyzer/cljs-bare-head" [3 :var "form"]] [4 :let "nm" [5 :any "no-axiom reader-symbol-name"] [6 :if [7 :let "and__0" [8 :call "vs.analyzer/special-form-name?" [9 :var "nm"]] [10 :if [11 :var "and__0"] [12 :call "vs.analyzer/special-head-replaced?" [13 :var "nm"] [14 :any "no-axiom form-nth"] [15 :var "ns"]] [16 :var "and__0"]]] [17 :call "vs.analyzer/vs-dispatch-special" [18 :var "nm"] [19 :var "bf"] [20 :var "scope"] [21 :var "ns"] [22 :var "opts"]] [23 :if [24 :let "and__0'1" [25 :call "vs.analyzer/core-sync-name?" [26 :var "nm"]] [27 :if [28 :var "and__0'1"] [29 :any "no-axiom >"] [30 :var "and__0'1"]]] [31 :call "vs.analyzer/vs-analyze" [32 :call "vs.analyzer/java-sync-form" [33 :any "no-axiom form-nth"] [34 :var "bf"]] [35 :var "scope"] [36 :var "ns"] [37 :var "opts"]] [38 :call "vs.analyzer/vs-analyze" [39 :var "bf"] [40 :var "scope"] [41 :var "ns"] [42 :var "opts"]]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
 layout value collection
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

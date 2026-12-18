@@ -1,5 +1,11 @@
-+
-bit-and
 char
+clojure.core/merge
+list
 str
+vs.core/num-add
+vs.core/num-band
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

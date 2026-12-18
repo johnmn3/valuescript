@@ -1,21 +1,22 @@
 vs-record 1
 name vs.core/prog-h-assoc!
 source src/vs/core.vs
-span sha256:9c3e8686d8ea6730479cd5abecdde20e07fca78ec6a43aac303cf319b4c68b42 521
-module fn fn.wasm sha256:40b767b13929bbdd7ea1ea2ba7e64f917967640391a5534951b42261563bea2e 1722 kind=1
+span sha256:385db467e5b34a3002b3cfea572af4b32c175435dff36fa6cefa83fa06e0e1e2 601
+module fn fn.wasm sha256:9878c007384da4086629dff7259a452730df7b9516cfcaf6e3d0b3fb0bb49ca1 1852 kind=1
+module meta meta.wasm sha256:38301b26400d03f041f5b945bb94586315ea683a3df7c6c58bbe486743aa4c42 680 kind=0
 leaf fn 0 "vs.core/rt-acc?"
 leaf fn 1 "vs.core/rt-arr-kind"
 leaf fn 2 "vs.core/num-long"
-leaf fn 3 "vs.core/num-equals"
-leaf fn 4 "java.lang.IllegalAccessError"
-leaf fn 5 "Transient used after persistent! call"
-leaf fn 6 "vs.core/prog-h-throwable"
-leaf fn 7 "throw-error"
-leaf fn 8 "vs.core/rt-int"
-leaf fn 9 "vs.core/rt-seqn"
-leaf fn 10 "vs.core/rt-store!"
+leaf fn 3 "java.lang.IllegalAccessError"
+leaf fn 4 "Transient used after persistent! call"
+leaf fn 5 "vs.core/prog-h-throwable"
+leaf fn 6 "throw-error"
+leaf fn 7 "vs.core/rt-int"
+leaf fn 8 "vs.core/rt-seqn"
+leaf fn 9 "vs.core/rt-store!"
+leaf fn 10 "vs.core/num-lt"
 leaf fn 11 "vs.core/rt-acc-set"
-leaf fn 12 "values-equal"
+leaf fn 12 "vs.core/num-equals"
 leaf fn 13 "vs.core/rt-accpush"
 leaf fn 14 "java.lang.IndexOutOfBoundsException"
 leaf fn 15 "assoc!: index out of bounds"
@@ -24,11 +25,24 @@ leaf fn 17 "vs.core/rt-transient-assoc"
 leaf fn 18 "vs.core/rt-persisted?"
 leaf fn 19 "vs.core/prog-h-tr-check"
 leaf fn 20 "vs.core/prog--assoc--3"
+leaf meta 0 "vs.core/prog-h-assoc!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-assoc!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "\x01k"
+leaf meta 11 "\x01v"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-tr-done
 inline vs.core/prog-h-tr-spent?
 type 1 [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seqat"]]] [:any :call-any]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-assoc!" ["t" "k" "v"] [1 :let "_" [2 :if [3 :if [4 :any "no-axiom vs.core/rt-acc?"] [5 :any "no-axiom vs.core/prog-h-tr-spent?"] [6 :const :false]] [7 :any "no-axiom vs.core/prog-h-tr-done"] [8 :const nil]] [9 :if [10 :any "no-axiom vs.core/rt-acc?"] [11 :let "i" [12 :any "no-axiom vs.core/rt-int"] [13 :let "n" [14 :any "no-axiom vs.core/rt-seqn"] [15 :let "_'1" [16 :any "no-axiom vs.core/rt-store!"] [17 :if [18 :any "no-axiom <"] [19 :let "_'2" [20 :any "no-axiom vs.core/rt-acc-set"] [21 :var "t"]] [22 :if [23 :any "no-axiom ="] [24 :any "no-axiom vs.core/rt-accpush"] [25 :any "op throw"]]]]]] [26 :if [27 :any "no-axiom vs.core/rt-transient?"] [28 :any "no-axiom vs.core/rt-transient-assoc"] [29 :if [30 :any "no-axiom vs.core/rt-persisted?"] [31 :any "no-axiom vs.core/prog-h-tr-done"] [32 :any "no-axiom vs.core/prog--assoc--3"]]]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

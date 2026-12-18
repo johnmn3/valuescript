@@ -2,12 +2,25 @@ vs-record 1
 name vs.jit-wasm/-ir-slab-list?
 source src/vs/jit_wasm.vs
 span sha256:52a6ed19dd33f4c82ca682064782303ae283cfd5d0bc9b21fe38e53aed2babe0 103
-module fn fn.wasm sha256:59552793e2715a0b15738b36787a049c8ee2b17ee3c4e7bb54d8685fbc5b5380 682 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:a143d58fb9d859b13812084a707f97764598850f85f5528789f343adfedc43a6 1184 kind=1
+module meta meta.wasm sha256:ab2f6ec827d07b84196b7116deed1910202b0b98359bdcbf315fd0e30860406a 666 kind=0
+leaf fn 0 "vs.core/num-equals"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf meta 0 "vs.jit-wasm/-ir-slab-list?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-ir-slab-list?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-ir-slab-type-key
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/-ir-slab-list?" ["x"] [1 :if [2 :any "no-axiom nil?"] [3 :const :false] [4 :if [5 :any "no-axiom ="] [6 :const :false] [7 :any "no-axiom ="]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

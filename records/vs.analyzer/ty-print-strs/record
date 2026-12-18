@@ -2,16 +2,35 @@ vs-record 1
 name vs.analyzer/ty-print-strs
 source src/vs/analyzer.vs
 span sha256:ad2c1dfe9ade44cfa972beffb91ce26d140e4d18854493086a9d6db1ed7b2858 209
-module fn fn.wasm sha256:ed7cc710c5fe5f40a353e082fee7fdb8ce46a572ea3b67983422ea9752abb1de 652 kind=1
+module fn fn.wasm sha256:0571a44f69d49186650f4a1417f2744755de625870558137f34f687a63499c8f 1122 kind=1
+module meta meta.wasm sha256:c907feeaab300e3c9bede7b0beece576cc4b7a9561ef3a0102e91f6889e9052f 710 kind=0
 leaf fn 0 ""
-leaf fn 1 "count"
-leaf fn 2 " "
-leaf fn 3 "nth"
-leaf fn 4 "vs.analyzer/ty-print"
-leaf fn 5 "str"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 " "
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "nth"
+leaf fn 6 "vs.analyzer/ty-print"
+leaf fn 7 "str"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.core/num-add"
+leaf meta 0 "vs.analyzer/ty-print-strs"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-print-strs"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ts"
+leaf meta 10 "\x01from"
+leaf meta 11 "\x01ren"
+leaf meta 12 "\x01qmark"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[:string :long :nil [:or :boolean :nil]] :string]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-print-strs" ["ts" "from" "ren" "qmark"] [1 :loop [["i" [2 :var "from"]] ["s" [3 :const :other]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :any "no-axiom str"]] [9 :var "s"]]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

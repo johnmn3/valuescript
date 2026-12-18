@@ -1,8 +1,14 @@
-+
-<
->
+clojure.core/merge
+list
 nil?
 str
+vs.core/num-add
+vs.core/num-gt
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.form-runtime/formCount
 vs.macros/-fnth
 vs.macros/-val-eq

@@ -1,24 +1,39 @@
 vs-record 1
 name vs.core/prog--binary--3
 source src/vs/core.vs
-span sha256:b4cfe94971957cbac616f5306f93514a648630c0873405ac9ad8136b487ea038 129
-module fn fn.wasm sha256:dc4ffc96c977f2869b8272de5dba3dd9b75b00f313b8c2d68a74ebc3c27d22ff 1835 kind=1
+span sha256:afce936c88de485dafd3da55e4ec8ea632a7e25a3961598557cbfdb69c2cc7a3 153
+module fn fn.wasm sha256:45503ea70dc5446a74974772d05d9cad7824d8735c57b1f4afb197f397212659 2667 kind=1
+module meta meta.wasm sha256:e5bd4d62762f4793f5680a771c04538dc1186dbfe9fbc8c9ace957140d66b6ee 684 kind=0
 leaf fn 0 "vs.core/rt-bin?"
 leaf fn 1 "vs.core/rt-bin-str"
 leaf fn 2 "vs.core/rt-num?"
 leaf fn 3 "vs.core/rt-byte"
 leaf fn 4 "vs.core/rt-arr-kind"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.core/prog-h-arr-bytes-str"
-leaf fn 7 "vs.core/prog--sequential?--1"
-leaf fn 8 "vs.core/prog-h-arr-from"
-leaf fn 9 ""
-leaf fn 10 "vs.core/rt-bytes"
-leaf fn 11 "vs.core/rt-bin-of"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.core/prog-h-arr-bytes-str"
+leaf fn 8 "vs.core/prog--sequential?--1"
+leaf fn 9 "vs.core/prog-h-arr-from"
+leaf fn 10 ""
+leaf fn 11 "vs.core/rt-bytes"
+leaf fn 12 "vs.core/rt-bin-of"
+leaf meta 0 "vs.core/prog--binary--3"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--binary--3"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "\x01c"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-bin-piece
 type 1 [:fn [[[:any :call-any] [:any :call-any] [:any :call-any]] [:any [:no-summary "vs.core/rt-bin-of"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--binary--3" ["a" "b" "c"] [1 :any "no-axiom vs.core/rt-bin-of"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

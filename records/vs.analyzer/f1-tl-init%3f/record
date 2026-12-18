@@ -2,16 +2,30 @@ vs-record 1
 name vs.analyzer/f1-tl-init?
 source src/vs/analyzer.vs
 span sha256:1c2a3ec4d5f6e703245cfc35760297f82c635e47c6ec2f5ee00e3f84fec0a388 283
-module fn fn.wasm sha256:0848d1a68ec2d8ddfba8a15b11cf00be7ca7e1c8b80073b813e6933e346e8849 1406 kind=1
+module fn fn.wasm sha256:2385f56620d4510cf7e898c290bbb7622423a94dda7fa726294d74f9582c10a5 1428 kind=1
+module meta meta.wasm sha256:2c2d4325575ac5534c7332cde0a01018c9adb73d9f88ea08f5c2d1ae5a67a297 690 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
 leaf fn 3 "transient"
 leaf fn 4 "vs.analyzer/f1-core-head?"
 leaf fn 5 "vs.analyzer/form-set?"
+leaf meta 0 "vs.analyzer/f1-tl-init?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f1-tl-init?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01i"
+leaf meta 10 "\x01locals"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f1-tl-init?" ["i" "locals" "ns"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :any "no-axiom ="] [5 :const :false]] [6 :if [7 :call "vs.analyzer/f1-core-head?" [8 :any "no-axiom form-nth"] [9 :const :other] [10 :var "locals"] [11 :var "ns"]] [12 :let "e" [13 :any "no-axiom form-nth"] [14 :if [15 :let "or__0" [16 :any "no-axiom form-map?"] [17 :if [18 :var "or__0"] [19 :var "or__0"] [20 :let "or__1" [21 :any "no-axiom form-vector?"] [22 :if [23 :var "or__1"] [24 :var "or__1"] [25 :call "vs.analyzer/form-set?" [26 :var "e"]]]]]] [27 :any "no-axiom ="] [28 :const :false]]] [29 :const :false]] [30 :const :false]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

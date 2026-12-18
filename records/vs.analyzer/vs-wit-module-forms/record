@@ -1,11 +1,12 @@
 vs-record 1
 name vs.analyzer/vs-wit-module-forms
 source src/vs/analyzer.vs
-span sha256:33d957d114db242577395d97ed3e7ab05256b3860d64b2ab4848061e9387d4ef 2765
-module fn fn.wasm sha256:87ccf18e24901507828b6c8253d0ae918da83389036beb7a9d8b7fe7d8dfd8ba 4955 kind=1
+span sha256:639cbdc0eb61cd368a906776e5d1ec0d7c6675bccd1004d34359266d7d2e8624 2777
+module fn fn.wasm sha256:11393ff8919c04da6d48ba00a933d10582b8de7d52649c09f74e72252fe04253 6135 kind=1
 module clo-131aefd9a8912a34 clo-131aefd9a8912a34.wasm sha256:d1f8f619686df3f69e5c0e463e79fa20abd6610353a488bf76a49dbd78fa5d29 367 kind=1 cid=clo-131aefd9a8912a34 capc=3 argc=1
-module clo-1656ece9a4da0c1c clo-1656ece9a4da0c1c.wasm sha256:c90354b6a57813686c123b2724957ce3721a204dc18e8d7ac35307c4cfdc2f77 1409 kind=1 cid=clo-1656ece9a4da0c1c capc=3 argc=1
+module clo-1656ece9a4da0c1c clo-1656ece9a4da0c1c.wasm sha256:5119c6b60e9c2963d99a3dc409950a2ebff52d11b0d5491b35c22ebb7ce267cd 2008 kind=1 cid=clo-1656ece9a4da0c1c capc=3 argc=1
 module clo-e2b5f4a8e1a8a1f9 clo-e2b5f4a8e1a8a1f9.wasm sha256:6ba68ce17925a79b7d2364e6c611b148e19348d3b1211219fd513de2e3227392 361 kind=1 cid=clo-e2b5f4a8e1a8a1f9 capc=2 argc=1
+module meta meta.wasm sha256:2a97e9fa7b24616e099f2c47238c53ee472d160b0f9b7d59bc2bfabf3cfebbc4 677 kind=0
 leaf fn 0 "vs.analyzer-scope/nsmod-ns"
 leaf fn 1 "identity"
 leaf fn 2 "vs.analyzer-scope/nsmod-from"
@@ -41,36 +42,54 @@ leaf fn 31 "vs.analyzer/wit-functions"
 leaf fn 32 "clo-131aefd9a8912a34"
 leaf fn 33 "clo-1656ece9a4da0c1c"
 leaf fn 34 "clo-e2b5f4a8e1a8a1f9"
-leaf fn 35 "js-nth"
-leaf fn 36 "cabi_realloc"
-leaf fn 37 "values-equal"
-leaf fn 38 "vs.analyzer/vs-wit-ops-form"
-leaf fn 39 "vs.analyzer/accumulator-push"
-leaf fn 40 "|"
-leaf fn 41 "vs.analyzer/vs-foreign-supported?"
-leaf fn 42 "vs.analyzer/vs-foreign-lower"
-leaf fn 43 "throw"
-leaf fn 44 "vs.analyzer/reader-symbol"
-leaf fn 45 "ex-info"
-leaf fn 46 ": this WIT signature marshals strings or"
-leaf fn 47 " lists through "
-leaf fn 48 "'s memory (W6), which the wasm leg does not do"
-leaf fn 49 "vs.reader-host/makeMap"
-leaf fn 50 "vs.analyzer/accumulator-3"
-leaf fn 51 "vs.analyzer/make-list"
-leaf fn 52 "vs.analyzer/accumulator-2"
-leaf fn 53 "vs.analyzer/accumulator-4"
-leaf fn 54 "wasm$"
-leaf fn 55 "vs.analyzer/wit-name"
-leaf fn 56 "vs.analyzer/vs-wit-export-name"
-leaf fn 57 "vs.analyzer/vs-wit-missing!"
-leaf fn 58 "vs.analyzer/vs-wit-binding"
-leaf fn 59 "vs.analyzer/vs-foreign-tail"
+leaf fn 35 "vs.core/rt-lng-bits"
+leaf fn 36 "vs.core/num-lt"
+leaf fn 37 "js-nth"
+leaf fn 38 "cabi_realloc"
+leaf fn 39 "vs.core/num-equals"
+leaf fn 40 "vs.analyzer/vs-wit-ops-form"
+leaf fn 41 "vs.analyzer/accumulator-push"
+leaf fn 42 "|"
+leaf fn 43 "vs.analyzer/vs-foreign-supported?"
+leaf fn 44 "vs.analyzer/vs-foreign-lower"
+leaf fn 45 "throw"
+leaf fn 46 "vs.analyzer/reader-symbol"
+leaf fn 47 "ex-info"
+leaf fn 48 ": this WIT signature marshals strings or"
+leaf fn 49 " lists through "
+leaf fn 50 "'s memory (W6), which the wasm leg does not do"
+leaf fn 51 "vs.reader-host/makeMap"
+leaf fn 52 "vs.analyzer/accumulator-3"
+leaf fn 53 "vs.analyzer/make-list"
+leaf fn 54 "vs.analyzer/accumulator-2"
+leaf fn 55 "vs.analyzer/accumulator-4"
+leaf fn 56 "wasm$"
+leaf fn 57 "vs.analyzer/wit-name"
+leaf fn 58 "vs.analyzer/vs-wit-export-name"
+leaf fn 59 "vs.analyzer/vs-wit-missing!"
+leaf fn 60 "vs.analyzer/vs-wit-binding"
+leaf fn 61 "vs.analyzer/vs-foreign-tail"
 leaf clo-131aefd9a8912a34 0 "vs.analyzer/vs-wit-export-name"
 leaf clo-1656ece9a4da0c1c 0 "form-count"
-leaf clo-1656ece9a4da0c1c 1 "js-nth"
-leaf clo-1656ece9a4da0c1c 2 "values-equal"
+leaf clo-1656ece9a4da0c1c 1 "vs.core/rt-lng-bits"
+leaf clo-1656ece9a4da0c1c 2 "vs.core/num-lt"
+leaf clo-1656ece9a4da0c1c 3 "js-nth"
+leaf clo-1656ece9a4da0c1c 4 "vs.core/num-equals"
 leaf clo-e2b5f4a8e1a8a1f9 0 "vs.analyzer/vs-wit-fn-data"
+leaf meta 0 "vs.analyzer/vs-wit-module-forms"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-wit-module-forms"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01wm"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-compile-error!
 inline vs.analyzer/vs-foreign-bytes
 inline vs.analyzer/vs-foreign-rename
@@ -78,8 +97,5 @@ inline vs.analyzer/vs-wit-lower-defn
 inline vs.analyzer/wm-export-of
 inline vs.analyzer/wm-sig
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-wit-module-forms" ["wm"] [1 :let "mns" [2 :call "vs.analyzer-scope/nsmod-ns" [3 :var "wm"]] [4 :let "path" [5 :call "vs.analyzer-scope/nsmod-from" [6 :var "wm"]] [7 :let "wit-path" [8 :call "vs.analyzer-scope/nsmod-wit" [9 :var "wm"]] [10 :let "s" [11 :call "vs.analyzer/vs-foreign-bytes" [12 :const :other] [13 :var "wm"] [14 :var "path"]] [15 :let "why" [16 :call "vs.analyzer/wm-refusal" [17 :var "s"]] [18 :let "_" [19 :if [20 :var "why"] [21 :call "vs.analyzer/vs-compile-error!" [22 :any "no-axiom str"]] [23 :const nil]] [24 :let "ast" [25 :call "vs.analyzer/vs-wit-parse" [26 :call "vs.analyzer/vs-wit-read-file" [27 :var "wit-path"] [28 :var "mns"]] [29 :var "wit-path"]] [30 :let "iface" [31 :call "vs.analyzer/vs-pick-interface" [32 :var "ast"] [33 :var "wm"]] [34 :let "_'1" [35 :if [36 :any "no-axiom nil?"] [37 :call "vs.analyzer/vs-compile-error!" [38 :any "no-axiom str"]] [39 :const nil]] [40 :let "types" [41 :call "vs.analyzer/wm-types" [42 :var "s"]] [43 :let "ftypes" [44 :call "vs.analyzer/wm-ftypes" [45 :var "s"]] [46 :let "exports" [47 :call "vs.analyzer/wm-exports" [48 :var "s"]] [49 :let "pkg" [50 :call "vs.analyzer/wit-package" [51 :var "ast"]] [52 :let "forms" [53 :call "vs.analyzer/reader-accum-new"] [54 :let "init" [55 :call "vs.analyzer/vs-foreign-init" [56 :var "path"] [57 :var "exports"] [58 :var "forms"]] [59 :let "raw" [60 :call "vs.analyzer/vs-wit-companion-forms" [61 :var "iface"]] [62 :let "nraw" [63 :any "no-axiom form-count"] [64 :let "fns" [65 :call "vs.analyzer/wit-functions" [66 :var "iface"]] [67 :let "nf" [68 :any "no-axiom form-count"] [69 :let "ex-of" [70 :fn []] [71 :let "sig-of" [72 :fn []] [73 :let "fdata" [74 :fn []] [75 :let "_'2" [76 :call "vs.analyzer/accumulator-push" [77 :var "forms"] [78 :call "vs.analyzer/vs-wit-ops-form" [79 :var "path"] [80 :any "no-axiom not"]]] [81 :loop [["i" [82 :const 0]] ["bound" [83 :const :other]]] [84 :if [85 :any "no-axiom <"] [86 :let "f" [87 :any "no-axiom form-nth"] [88 :let "_'3" [89 :call "vs.analyzer/accumulator-push" [90 :var "forms"] [91 :call "vs.analyzer/vs-foreign-rename" [92 :call "vs.analyzer/vs-wit-lower-defn" [93 :var "f"] [94 :var "path"]]]] [95 :recur [96 :any "no-axiom +"] [97 :any "no-axiom str"]]]] [98 :loop [["j" [99 :const 0]] ["bound'1" [100 :var "bound"]]] [101 :if [102 :any "no-axiom <"] [103 :let "f'1" [104 :any "no-axiom form-nth"] [105 :let "_'4" [106 :if [107 :any "no-axiom nil?"] [108 :call "vs.analyzer/vs-wit-missing!" [109 :call "vs.analyzer/wit-name" [110 :var "f'1"]] [111 :var "exports"] [112 :var "mns"] [113 :var "path"]] [114 :const nil]] [115 :let "_'5" [116 :call "vs.analyzer/accumulator-push" [117 :var "forms"] [118 :call "vs.analyzer/vs-wit-binding" [119 :var "path"] [120 :var "f'1"] [121 :var "ex-of"] [122 :var "sig-of"] [123 :var "fdata"] [124 :var "init"]]] [125 :recur [126 :any "no-axiom +"] [127 :any "no-axiom str"]]]]] [128 :call "vs.analyzer/accumulator-2" [129 :var "forms"] [130 :call "vs.analyzer/vs-foreign-tail" [131 :var "bound'1"] [132 :var "path"] [133 :var "exports"] [134 :var "forms"]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

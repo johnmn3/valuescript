@@ -2,29 +2,42 @@ vs-record 1
 name vs.macros/f6-walk-top
 source src/vs/macros.vs
 span sha256:14e7bb29007cc00540575e6abb9955bc144020983accbaa8024037c36ec6ac18 384
-module fn fn.wasm sha256:171308791d02c5d754fa57838405f15a8d14cedf1387a7487fde160490b95e3c 3245 kind=1
+module fn fn.wasm sha256:7ae1d41d80681af969af83cbaeaa1f11de434457c3255aa12f11cfef0db4f68d 3888 kind=1
+module meta meta.wasm sha256:4e5b81336d76f386f236514dd66b941f980e9457ae96233b853e9bf441f5a2eb 659 kind=0
 leaf fn 0 "vs.macros/f6-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "values-equal"
-leaf fn 4 "VS_F6"
-leaf fn 5 "System/getenv"
-leaf fn 6 "0"
-leaf fn 7 "reset!"
-leaf fn 8 "vs.form-runtime/isList"
-leaf fn 9 "vs.macros/-fnth"
-leaf fn 10 "rt-reduce"
-leaf fn 11 "vs.macros/-strict-eq"
-leaf fn 12 "clojure.core"
-leaf fn 13 "vs.reader-host/sym"
-leaf fn 14 "vs.core"
-leaf fn 15 "vs.macros/f6-classify"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "VS_F6"
+leaf fn 6 "System/getenv"
+leaf fn 7 "0"
+leaf fn 8 "reset!"
+leaf fn 9 "vs.form-runtime/isList"
+leaf fn 10 "vs.macros/-fnth"
+leaf fn 11 "rt-reduce"
+leaf fn 12 "vs.macros/-strict-eq"
+leaf fn 13 "clojure.core"
+leaf fn 14 "vs.reader-host/sym"
+leaf fn 15 "vs.core"
+leaf fn 16 "vs.macros/f6-classify"
+leaf meta 0 "vs.macros/f6-walk-top"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-walk-top"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 inline vs.macros/f6-on?
 inline vs.macros/f6-sym-named?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/f6-walk-top" ["form"] [1 :if [2 :any "no-axiom not"] [3 :var "form"] [4 :if [5 :any "no-axiom not"] [6 :var "form"] [7 :let "h" [8 :call "vs.macros/-fnth" [9 :var "form"] [10 :const 0]] [11 :if [12 :let "or__0" [13 :call "vs.macros/f6-sym-named?" [14 :var "h"] [15 :const :other]] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :let "and__0" [20 :any "no-axiom reader-symbol?"] [21 :if [22 :var "and__0"] [23 :let "and__1" [24 :call "vs.macros/-val-eq" [25 :any "no-axiom reader-symbol-ns"] [26 :const :other]] [27 :if [28 :var "and__1"] [29 :call "vs.macros/-val-eq" [30 :any "no-axiom reader-symbol-name"] [31 :const :other]] [32 :var "and__1"]]] [33 :var "and__0"]]]]] [34 :call "vs.macros/f6-classify" [35 :var "form"]] [36 :var "form"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

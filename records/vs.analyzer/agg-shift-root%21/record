@@ -2,18 +2,32 @@ vs-record 1
 name vs.analyzer/agg-shift-root!
 source src/vs/analyzer.vs
 span sha256:bcae3975fa62665c6b40f91c589e5565e578f76061e3b751e0d02d64bc281335 597
-module fn fn.wasm sha256:4f021f36bd17158ee3c5f505a37cb3efe9761c25930e5897080ab6cbbe90c8c1 2056 kind=1
+module fn fn.wasm sha256:abc067480574d7fc0eac79373da27ac35eccc0828ba92f959477c9ca2d4f378e 2185 kind=1
+module meta meta.wasm sha256:703f646305f025800a616f286cb39fc848d7ffc6310713198daf4151046bcb48 684 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 ""
-leaf fn 3 "def"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 6 "vs.analyzer/agg-shift-note!"
-leaf fn 7 "ns"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 ""
+leaf fn 4 "def"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 7 "vs.analyzer/agg-shift-note!"
+leaf fn 8 "ns"
+leaf meta 0 "vs.analyzer/agg-shift-root!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01agg-shift-root!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/agg-shift-root!" ["form" "ns"] [1 :if [2 :any "no-axiom form-list?"] [3 :let "n" [4 :any "no-axiom form-count"] [5 :let "h" [6 :if [7 :any "no-axiom >"] [8 :any "no-axiom form-nth"] [9 :const nil]] [10 :let "hn" [11 :if [12 :if [13 :any "no-axiom nil?"] [14 :const :false] [15 :any "no-axiom reader-symbol?"]] [16 :if [17 :any "no-axiom nil?"] [18 :any "no-axiom reader-symbol-name"] [19 :const :other]] [20 :const :other]] [21 :if [22 :if [23 :any "no-axiom ="] [24 :if [25 :any "no-axiom ="] [26 :any "no-axiom reader-symbol?"] [27 :const :false]] [28 :const :false]] [29 :if [30 :call "vs.analyzer-scope/nsc-defs-has?" [31 :var "ns"] [32 :any "no-axiom reader-symbol-name"]] [33 :const nil] [34 :call "vs.analyzer/agg-shift-note!" [35 :var "ns"] [36 :any "no-axiom reader-symbol-name"]]] [37 :if [38 :any "no-axiom ="] [39 :call "vs.analyzer/agg-shift-note!" [40 :var "ns"] [41 :const :other]] [42 :const nil]]]]]] [43 :const nil]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

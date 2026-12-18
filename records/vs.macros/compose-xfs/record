@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/compose-xfs
 source src/vs/macros.vs
 span sha256:5de593f19531fe35f6a8ab583de06b238e01eb4c55927527cd3d9c8f2cad5eb1 148
-module fn fn.wasm sha256:1a3bcd4fc2cb169e393fa8ed9450c83a801c64d220a0203bdc79c47943fd3887 1656 kind=1
+module fn fn.wasm sha256:0e1bf18e82ff530925840e7f030ee1dddd012cb70dfffeab3127dd94678904b0 2669 kind=1
+module meta meta.wasm sha256:afe8a30fb93c43da80ec51cde6b822982259edd95d14aa71ebbb5cae90ca7281 658 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "vs.macros/-fnth"
@@ -10,17 +11,30 @@ leaf fn 3 "comp"
 leaf fn 4 "vs.reader-host/sym"
 leaf fn 5 "vs.kernel-collections/reader_accum_new"
 leaf fn 6 "vs.kernel-collections/reader_accum_push"
-leaf fn 7 "vs.form-runtime/isVector"
-leaf fn 8 "vs.form-runtime/isList"
-leaf fn 9 "vs.form-runtime/makeList"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.form-runtime/isVector"
+leaf fn 10 "vs.form-runtime/isList"
+leaf fn 11 "vs.form-runtime/makeList"
+leaf meta 0 "vs.macros/compose-xfs"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01compose-xfs"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01grp"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-into
 inline vs.macros/-acc1
 inline vs.macros/-make-list
 inline vs.macros/-sym
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "undefined"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/compose-xfs" ["grp"] [1 :if [2 :call "vs.macros/-val-eq" [3 :call "vs.form-runtime/formCount" [4 :var "grp"]] [5 :const 1]] [6 :call "vs.macros/-fnth" [7 :var "grp"] [8 :const 0]] [9 :call "vs.macros/-make-list" [10 :call "vs.macros/-acc-into" [11 :call "vs.macros/-acc1" [12 :call "vs.macros/-sym" [13 :const :other]]] [14 :var "grp"]]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

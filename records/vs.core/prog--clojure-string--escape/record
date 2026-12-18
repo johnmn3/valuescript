@@ -1,25 +1,40 @@
 vs-record 1
 name vs.core/prog--clojure-string--escape
 source src/vs/core.vs
-span sha256:56607d4b0fcb86412e31f6c9957b8dcb5beb8a134852bedfaf91bbc9dfe2558d 726
-module fn fn.wasm sha256:786cccce814c04fd63b337127282e6b1d0803c2ca118cd6860ff0af1875cfd69 1349 kind=1
+span sha256:c24aba23dda6fb7eeaaa6b8f01c2102f66694668bccb93436a19a33cc43f96a8 806
+module fn fn.wasm sha256:68f0d9c1d7afdb56ae3696be4346b4804457e7723d5873378b082db3d35c3be9 1431 kind=1
+module meta meta.wasm sha256:fe4a4885a758279c43540c65a91de6e323735f9b1e1f6a277c062b27c2372667 701 kind=0
 leaf fn 0 "vs.core/rt-str?"
 leaf fn 1 "vs.core/rt-strlen"
 leaf fn 2 ""
-leaf fn 3 "vs.core/rt-ssub"
-leaf fn 4 "vs.core/rt-first-char"
-leaf fn 5 "vs.core/rt-call1"
-leaf fn 6 "vs.core/rt-nil?"
-leaf fn 7 "vs.core/rt-str1"
-leaf fn 8 "vs.core/rt-scat"
-leaf fn 9 "java.lang.NullPointerException"
-leaf fn 10 "Cannot invoke \"java.lang.CharSequence.length()\" because \"s\" is null"
-leaf fn 11 "vs.core/prog-h-throwable"
-leaf fn 12 "throw-error"
-leaf fn 13 "vs.core/prog-h-cast-error"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/rt-ssub"
+leaf fn 6 "vs.core/rt-first-char"
+leaf fn 7 "vs.core/rt-call1"
+leaf fn 8 "vs.core/rt-nil?"
+leaf fn 9 "vs.core/rt-str1"
+leaf fn 10 "vs.core/rt-scat"
+leaf fn 11 "java.lang.NullPointerException"
+leaf fn 12 "Cannot invoke \"java.lang.CharSequence.length()\" because \"s\" is null"
+leaf fn 13 "vs.core/prog-h-throwable"
+leaf fn 14 "throw-error"
+leaf fn 15 "vs.core/prog-h-cast-error"
+leaf meta 0 "vs.core/prog--clojure-string--escape"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--clojure-string--escape"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01cmap"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-scat"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--clojure-string--escape" ["s" "cmap"] [1 :if [2 :any "no-axiom vs.core/rt-str?"] [3 :let "n" [4 :any "no-axiom vs.core/rt-strlen"] [5 :loop [["i" [6 :const 0]] ["out" [7 :const :other]]] [8 :if [9 :any "no-axiom <"] [10 :let "c" [11 :any "no-axiom vs.core/rt-first-char"] [12 :let "r" [13 :any "no-axiom vs.core/rt-call1"] [14 :recur [15 :any "no-axiom +"] [16 :any "no-axiom vs.core/rt-scat"]]]] [17 :var "out"]]]] [18 :if [19 :any "no-axiom vs.core/rt-nil?"] [20 :any "op throw"] [21 :any "no-axiom vs.core/prog-h-cast-error"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

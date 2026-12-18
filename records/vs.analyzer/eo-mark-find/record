@@ -2,19 +2,34 @@ vs-record 1
 name vs.analyzer/eo-mark-find
 source src/vs/analyzer.vs
 span sha256:a5206e1a46e6ed105016dcd91bdccf86f5a022ca077d179b92988175ec410a14 488
-module fn fn.wasm sha256:5b67f41efec079abd0e67c62273bb91a009517c989960dbc54a739ba0cb7e050 1368 kind=1
+module fn fn.wasm sha256:a11287ea2d1eb2f79901333f580fe3d410de4e181990ea4617081506a7d27f23 3989 kind=1
+module meta meta.wasm sha256:77d0c0e7beb0c35ed105d2b5917461c8ff5aa1801f0656ba94cf14e6e811afa1 662 kind=0
 leaf fn 0 "vs.analyzer/eo-table"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "nth"
-leaf fn 4 "count"
-leaf fn 5 "values-equal"
-leaf fn 6 "pure"
-leaf fn 7 "impure"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "nth"
+leaf fn 5 "vs.core/rt-count-raw"
+leaf fn 6 "vs.core/char-count"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "pure"
+leaf fn 10 "impure"
+leaf meta 0 "vs.analyzer/eo-mark-find"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-mark-find"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01q"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-bucket
 type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-mark-find" ["q"] [1 :let "t" [2 :any "dom deref"] [3 :if [4 :any "no-axiom nil?"] [5 :const nil] [6 :let "b" [7 :any "dom nth"] [8 :loop [["i" [9 :any "no-axiom -"]]] [10 :if [11 :any "no-axiom <"] [12 :const nil] [13 :let "e" [14 :any "dom nth"] [15 :if [16 :any "no-axiom ="] [17 :if [18 :any "no-axiom ="] [19 :const nil] [20 :if [21 :if [22 :any "no-axiom ="] [23 :let "or__0" [24 :any "no-axiom ="] [25 :if [26 :var "or__0"] [27 :var "or__0"] [28 :any "no-axiom ="]]] [29 :const :false]] [30 :any "dom nth"] [31 :recur [32 :any "no-axiom -"]]]] [33 :recur [34 :any "no-axiom -"]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

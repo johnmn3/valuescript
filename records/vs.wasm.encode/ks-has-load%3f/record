@@ -2,17 +2,40 @@ vs-record 1
 name vs.wasm.encode/ks-has-load?
 source src/vs/wasm/encode.vs
 span sha256:34680a37462a1d4e26442cc1119566718ec34075aa30a1ebbe56f5e8a0c3aec2 553
-module fn fn.wasm sha256:27610a236a83f3b45134b3a4030a4808e163aa8bf358db45a5f6299d4202208c 1294 kind=1
-leaf fn 0 "vs.compiler-utils/dsl-form?"
-leaf fn 1 "vs.compiler-utils/vec-form?"
-leaf fn 2 "vs.compiler-utils/form-count"
-leaf fn 3 "greater-than"
-leaf fn 4 "vs.compiler-utils/form-nth"
-leaf fn 5 "vs.wasm.encode/load-opcode"
-leaf fn 6 "vs.wasm.encode/ks-has-load?"
-type 1 [:fn [[[:any [:no-summary "vs.compiler-utils/form-nth"]]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/ks-has-load?" ["form"] [1 :if [2 :let "or__0" [3 :call "vs.compiler-utils/dsl-form?" [4 :var "form"]] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :call "vs.compiler-utils/vec-form?" [9 :var "form"]]]] [10 :let "n" [11 :call "vs.compiler-utils/form-count" [12 :var "form"]] [13 :if [14 :let "and__0" [15 :call "vs.compiler-utils/dsl-form?" [16 :var "form"]] [17 :if [18 :var "and__0"] [19 :let "and__1" [20 :any "no-axiom >"] [21 :if [22 :var "and__1"] [23 :any "no-axiom >"] [24 :var "and__1"]]] [25 :var "and__0"]]] [26 :const :true] [27 :loop [["i" [28 :const 0]]] [29 :if [30 :any "no-axiom <"] [31 :if [32 :call "vs.wasm.encode/ks-has-load?" [33 :call "vs.compiler-utils/form-nth" [34 :var "form"] [35 :var "i"]]] [36 :const :true] [37 :recur [38 :any "no-axiom inc"]]] [39 :const :false]]]]] [40 :const :false]]]
-cost none :callee 3
+module fn fn.wasm sha256:c32356513188cc7211b6d85efd0e1a74c404a301c47e1394ba6b06d07433724c 2043 kind=1
+module meta meta.wasm sha256:f34d1c9edd88ec2afcfda026786fdd7dbda5ddc2e25b867c412ca90938058f14 991 kind=0
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vector?"
+leaf fn 2 "vs.form-runtime/isVector"
+leaf fn 3 "vs.form-runtime/formCount"
+leaf fn 4 "vs.core/num-gt"
+leaf fn 5 "vs.form-runtime/formNth"
+leaf fn 6 "vs.wasm.encode/load-opcode"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.wasm.encode/ks-has-load?"
+leaf fn 9 "vs.core/num-lt"
+leaf meta 0 "vs.wasm.encode/ks-has-load?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ks-has-load?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "form holds a load (its lists and vectors walked): a K1 fn that does declares `__ksp` after its own locals, as\x0a   transpile.vs emit :fn declares `$__ksp` once a lowered load registers it (THE PORT'S INLINE TEST, enc-form!)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01form"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-form?
+inline vs.compiler-utils/form-count
+inline vs.compiler-utils/form-nth
+inline vs.compiler-utils/vec-form?
+type 1 [:fn [[[:any [:no-summary "vs.form-runtime/formNth"]]] :boolean]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

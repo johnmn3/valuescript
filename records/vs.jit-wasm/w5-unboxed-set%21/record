@@ -2,19 +2,31 @@ vs-record 1
 name vs.jit-wasm/w5-unboxed-set!
 source src/vs/jit_wasm.vs
 span sha256:1c7fcc776927419eed0cf5ffb2d33b02883eff71536f4c677314e4a7a9275dcb 238
-module fn fn.wasm sha256:96a77a2ecaa58b894718035b78be944d4b92c9266a8936ca0a18aa68a76a1108 1072 kind=1
+module fn fn.wasm sha256:a6eb14e57760a7f1d2238c91de8b8a4e52b110a21075dde9c3ffbe147515b23c 1090 kind=1
+module meta meta.wasm sha256:a8ea0c95206784fbb7cb719c74e3e9c23a7918a4c610c890f46d16cb63c6383a 670 kind=0
 leaf fn 0 "vs.jit-wasm/w5-unboxed-fn"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "some?"
-leaf fn 4 "greater-than"
+leaf fn 4 "vs.core/num-gt"
 leaf fn 5 "vs.jit-wasm/-u5-strget"
 leaf fn 6 "vs.jit-wasm/w5-unboxed-def"
 leaf fn 7 "vs.analyzer/ty-unboxed?"
 leaf fn 8 "reset!"
+leaf meta 0 "vs.jit-wasm/w5-unboxed-set!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-unboxed-set!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nid"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-unboxed-set!" ["nid"] [1 :let "f" [2 :any "dom deref"] [3 :let "q" [4 :if [5 :let "and__0" [6 :any "no-axiom some?"] [7 :if [8 :var "and__0"] [9 :any "no-axiom >"] [10 :var "and__0"]]] [11 :call "vs.jit-wasm/-u5-strget" [12 :var "nid"]] [13 :const nil]] [14 :let "_" [15 :any "dom reset!"] [16 :const nil]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

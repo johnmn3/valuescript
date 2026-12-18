@@ -2,16 +2,30 @@ vs-record 1
 name vs.analyzer-scope/sc-closed-over-add!
 source src/vs/analyzer_scope.vs
 span sha256:d55c6d4ad6055c984c4b47c02d639b935127da60fe44804bc6314d3a32523f0f 139
-module fn fn.wasm sha256:1474051650a91afb6638a46d8d965c5838cbd9021eebbf5aa18690ca4deec07f 722 kind=1
+module fn fn.wasm sha256:b15b70258cc3c22c5f1645c30d646af5ab893939d8cd34ddebc3841173d1c945 814 kind=1
+module meta meta.wasm sha256:4a9f3d349809c76f6f5e696240e76538b36588e291e27b6e579eb6c9f7796b22 703 kind=0
 leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
-leaf fn 1 "sc: not a Scope (no SFRAME)"
-leaf fn 2 "ex-info"
-leaf fn 3 "throw-error"
-leaf fn 4 "vs.analyzer-scope/-slotset-add"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "sc: not a Scope (no SFRAME)"
+leaf fn 3 "ex-info"
+leaf fn 4 "throw-error"
+leaf fn 5 "vs.analyzer-scope/-slotset-add"
+leaf meta 0 "vs.analyzer-scope/sc-closed-over-add!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sc-closed-over-add!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01slot"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer-scope/-sf
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/sc-closed-over-add!" ["s" "slot"] [1 :let "a" [2 :call "vs.analyzer-scope/-sf" [3 :var "s"]] [4 :let "_" [5 :call "vs.analyzer-scope/frame-set-slot-offset" [6 :var "a"] [7 :const 5] [8 :call "vs.analyzer-scope/-slotset-add" [9 :call "vs.analyzer-scope/frame-slot-offset" [10 :var "a"] [11 :const 5]] [12 :var "slot"]]] [13 :const nil]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,12 +2,26 @@ vs-record 1
 name vs.jit-wasm/w5-init-mt
 source src/vs/jit_wasm.vs
 span sha256:d5e657ddc874634e4349e388f06c0e4024b730aa7102b8d97fdb1a4222653834 104
-module fn fn.wasm sha256:00e53b681ecbec679d0efaa816b97740f6bcf5e4e1d68d7f00104370ecb65b5a 450 kind=1
+module fn fn.wasm sha256:a8ddd9910d93eeecf1f694f4a2c8283fcf9231e090ea1af6a579066d1590d014 544 kind=1
+module meta meta.wasm sha256:6961cbd534270c143fd76d3a88edbab2deb33ef19bd023eb82faffdc39f27f7e 675 kind=0
 leaf fn 0 "vs.jit-wasm/w5-rung-mt"
-leaf fn 1 "vs.jit-wasm/w5-value-mt"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.jit-wasm/w5-value-mt"
+leaf meta 0 "vs.jit-wasm/w5-init-mt"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-init-mt"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01init"
+leaf meta 10 "\x01env"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Conj [:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t1] [:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t2]] [:fn [[[:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t0]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-init-mt" ["init" "env"] [1 :let "r" [2 :call "vs.jit-wasm/w5-rung-mt" [3 :var "init"] [4 :var "env"]] [5 :if [6 :any "no-axiom <"] [7 :call "vs.jit-wasm/w5-value-mt" [8 :var "init"] [9 :var "env"]] [10 :var "r"]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

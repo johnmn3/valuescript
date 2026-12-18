@@ -2,13 +2,27 @@ vs-record 1
 name vs.analyzer/eo-split
 source src/vs/analyzer.vs
 span sha256:e06e06e1291ea95e651bc78bb3045ed73e5661c99089241e8b3414cb6fe78141 320
-module fn fn.wasm sha256:8947ca8ab597d38ed27768781abbd6aac911bd56d639feb9174b09968e13f018 1020 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "subs"
-leaf fn 2 "conj"
-type 1 [:all [t0] [] [:fn [[:string t0] [:vec :string]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-split" ["s" "sep"] [1 :let "n" [2 :any "no-axiom string-length"] [3 :loop [["i" [4 :const 0]] ["from" [5 :const 0]] ["out" [6 :op "vector" []]]] [7 :if [8 :any "no-axiom ="] [9 :op "conj" ["any" "any"] [10 :var "out"] [11 :any "no-axiom subs"]] [12 :if [13 :any "no-axiom ="] [14 :recur [15 :any "no-axiom +"] [16 :any "no-axiom +"] [17 :op "conj" ["any" "any"] [18 :var "out"] [19 :any "no-axiom subs"]]] [20 :recur [21 :any "no-axiom +"] [22 :var "from"] [23 :var "out"]]]]]]]
-cost none :any 2
+module fn fn.wasm sha256:dd4ef72220014ac3c987f981340f04af4db32060f7c0c1b66988479acf16e5e4 2370 kind=1
+module meta meta.wasm sha256:469bc0e2d926bfd014055d3ba321b9624fee7b0d9b037477d67ba4088705a5ff 668 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "vs.core/rt-text-subs3"
+leaf fn 3 "conj"
+leaf meta 0 "vs.analyzer/eo-split"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-split"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01sep"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:vec [:any [:no-summary "vs.core/rt-text-subs3"]]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

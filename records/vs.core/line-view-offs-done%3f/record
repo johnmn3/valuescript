@@ -1,16 +1,31 @@
 vs-record 1
 name vs.core/line-view-offs-done?
 source src/vs/core.vs
-span sha256:34e4ed57e46fc39a333be67d6616a7001419348fa67839dd8b9f1c141154af64 137
-module fn fn.wasm sha256:bc617cae443d36651b797a264bdd5cc39599ff58d34b08f1eb3b91d929eaa724 662 kind=1
+span sha256:dd8b366ac5c42d28b82a7e3cdf5776d586fce525d27615850ba0ed3202d566f7 145
+module fn fn.wasm sha256:0b84ef2fe812e9a162e1481135b0d94b84a7e9d9977ccec8c49411a4aef06bef 710 kind=1
+module meta meta.wasm sha256:895e9ff0e6e81f38f52c28e35c69aef8aa7cc3bec56f2d12dcd6dcc96ce0ad35 688 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-vcount"
-leaf fn 2 "vs.core/rt-seqat"
-leaf fn 3 "values-equal"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.core/num-sub"
+leaf fn 4 "vs.core/rt-seqat"
+leaf fn 5 "vs.core/num-equals"
+leaf meta 0 "vs.core/line-view-offs-done?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01line-view-offs-done?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01offs"
+leaf meta 10 "\x01rlim"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/line-view-offs-count
 type 1 [:all [t0 t1] [[:Counted t0]] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/line-view-offs-done?" ["offs" "rlim"] [1 :let "n" [2 :any "no-axiom vs.core/line-view-offs-count"] [3 :if [4 :any "no-axiom <"] [5 :any "no-axiom ="] [6 :const :false]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,23 +1,39 @@
 vs-record 1
 name vs.core/line-range-lines
 source src/vs/core.vs
-span sha256:18f92f7f08f67c638e725f446178f06d3bd8358d1313e6b74c4b6582628b2697 359
-module fn fn.wasm sha256:b4a88c41633c745f4a77aea3cf8ed37e898d18034edd6d269b8860ed6c5d7e1a 1374 kind=1
+span sha256:a8de2fad9b1296410ff85206f6089389c25208096de8a0ddd87513db3b9fd2c0 415
+module fn fn.wasm sha256:a09d85d3c319faaf5ceeb338217fcdc02d136a270c6c9e38ec9bcc17b3325837 1679 kind=1
+module meta meta.wasm sha256:2fb62a995cc1a3777f64e99655242a8cc792c72a86c5d5981b004e31133d9eaf 663 kind=0
 leaf fn 0 "vs.core/rt-struct-get"
 leaf fn 1 "vs.core/rt-accnew"
-leaf fn 2 "\x0a"
-leaf fn 3 "vs.core/rt-str-find"
-leaf fn 4 "vs.core/rt-nil?"
-leaf fn 5 "vs.core/rt-str-byte-at"
-leaf fn 6 "values-equal"
-leaf fn 7 "vs.core/rt-ssub"
-leaf fn 8 "vs.core/rt-accpush"
-leaf fn 9 "vs.core/rt-accvec"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "\x0a"
+leaf fn 4 "vs.core/rt-str-find"
+leaf fn 5 "vs.core/rt-nil?"
+leaf fn 6 "vs.core/num-sub"
+leaf fn 7 "vs.core/rt-str-byte-at"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "vs.core/rt-ssub"
+leaf fn 11 "vs.core/rt-accpush"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "vs.core/rt-accvec"
+leaf meta 0 "vs.core/line-range-lines"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01line-range-lines"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01lr"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/line-range-eol
 inline vs.core/line-range-line
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-accvec"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/line-range-lines" ["lr"] [1 :let "leaf" [2 :any "no-axiom vs.core/rt-struct-get"] [3 :let "hi" [4 :any "no-axiom vs.core/rt-struct-get"] [5 :let "lim" [6 :any "no-axiom vs.core/rt-struct-get"] [7 :let "o" [8 :any "no-axiom vs.core/rt-accnew"] [9 :loop [["p" [10 :any "no-axiom vs.core/rt-struct-get"]]] [11 :if [12 :any "no-axiom <"] [13 :let "le" [14 :any "no-axiom vs.core/line-range-eol"] [15 :let "_" [16 :any "no-axiom vs.core/rt-accpush"] [17 :recur [18 :any "no-axiom +"]]]] [19 :any "no-axiom vs.core/rt-accvec"]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

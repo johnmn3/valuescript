@@ -1,36 +1,54 @@
 vs-record 1
 name vs.core/prog-h-hof-apply-eager
 source src/vs/core.vs
-span sha256:3fedf6c2d3f6e94697ad31d402ff50e932185693ea2adb822589cdf6be9fed31 744
-module fn fn.wasm sha256:1df5fac6d1c90d383c5134507cbebdcfac201aaf605be9365e3e20799c3c98de 2842 kind=1
+span sha256:fdf822eb29a57b503601c7168842eaf8e635bfd2777fadf73c9b225a96f0b041 856
+module fn fn.wasm sha256:f621135b558f73b9cdad0a648b811003354cd4992a197da297f933317f5bb12e 4806 kind=1
+module meta meta.wasm sha256:a51f6423459b80d6fc22e96a00e1f46d4b8bc4b8452d7a5ddfc56e7afb6aac1a 715 kind=0
 leaf fn 0 "vs.core/rt-items"
 leaf fn 1 "vs.core/rt-lix"
 leaf fn 2 "vs.core/rt-hof-len"
 leaf fn 3 "vs.core/rt-vfn?"
 leaf fn 4 "vs.core/rt-accnew"
 leaf fn 5 "vs.core/rt-accpush"
-leaf fn 6 "vs.core/rt-hof-at"
-leaf fn 7 "vs.core/rt-vfn-call"
-leaf fn 8 "vs.core/rt-clo-name"
-leaf fn 9 "vs.core/rt-raw?"
-leaf fn 10 "vs.core/rt-str?"
-leaf fn 11 "bytes"
-leaf fn 12 "values-equal"
-leaf fn 13 "vs.core/rt-seqkind"
-leaf fn 14 "vs.core/rt-bytes-all"
-leaf fn 15 "vs.core/rt-bytes"
-leaf fn 16 "vs.core/prog-h-hof-applycoll"
-leaf fn 17 "vs.core/rt-nil?"
-leaf fn 18 "vs.core/prog-h-hof-spreadkind"
-leaf fn 19 "greater-than"
-leaf fn 20 "vs.core/prog-h-hof-spread"
-leaf fn 21 "vs.core/prog-h-hof-applyn"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/rt-hof-at"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.core/rt-vfn-call"
+leaf fn 10 "vs.core/rt-clo-name"
+leaf fn 11 "vs.core/rt-raw?"
+leaf fn 12 "vs.core/rt-str?"
+leaf fn 13 "bytes"
+leaf fn 14 "vs.core/num-equals"
+leaf fn 15 "vs.core/rt-seqkind"
+leaf fn 16 "vs.core/rt-bytes-all"
+leaf fn 17 "vs.core/rt-bytes"
+leaf fn 18 "vs.core/prog-h-hof-applycoll"
+leaf fn 19 "vs.core/rt-nil?"
+leaf fn 20 "vs.core/prog-h-hof-spreadkind"
+leaf fn 21 "vs.core/num-add"
+leaf fn 22 "vs.core/num-gt"
+leaf fn 23 "vs.core/prog-h-hof-spread"
+leaf fn 24 "vs.core/prog-h-hof-applyn"
+leaf meta 0 "vs.core/prog-h-hof-apply-eager"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-hof-apply-eager"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01pre"
+leaf meta 11 "\x01c"
+leaf meta 12 "\x01pre?"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-hof-bytes?
 inline vs.core/prog-h-hof-pushn
 inline vs.core/prog-h-hof-spread?
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-get"]] [:any [:no-summary "vs.core/rt-nil"]] [:any :call-any] [:or :boolean :nil]] [:any [:no-summary "vs.core/rt-vfn-call"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-hof-apply-eager" ["f" "pre" "c" "pre?"] [1 :let "it" [2 :any "no-axiom vs.core/rt-lix"] [3 :let "n" [4 :any "no-axiom vs.core/rt-hof-len"] [5 :if [6 :any "no-axiom vs.core/rt-vfn?"] [7 :let "o" [8 :any "no-axiom vs.core/rt-accnew"] [9 :let "_" [10 :if [11 :var "pre?"] [12 :any "no-axiom vs.core/rt-accpush"] [13 :var "o"]] [14 :any "no-axiom vs.core/rt-vfn-call"]]] [15 :if [16 :any "no-axiom vs.core/prog-h-hof-bytes?"] [17 :let "b" [18 :any "no-axiom vs.core/rt-bytes-all"] [19 :if [20 :var "pre?"] [21 :any "no-axiom vs.core/rt-bytes"] [22 :var "b"]]] [23 :let "w" [24 :any "no-axiom vs.core/prog-h-hof-applycoll"] [25 :if [26 :any "no-axiom vs.core/rt-nil?"] [27 :let "k" [28 :any "no-axiom vs.core/prog-h-hof-spreadkind"] [29 :if [30 :any "no-axiom vs.core/prog-h-hof-spread?"] [31 :any "no-axiom vs.core/prog-h-hof-spread"] [32 :any "no-axiom vs.core/prog-h-hof-applyn"]]] [33 :var "w"]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/-agg-extract-3
 source src/vs/macros.vs
 span sha256:b2b2cb22c96647f802ae903441239b72bedb08e8256dcfa2b9e8332dd8c43c0a 1492
-module fn fn.wasm sha256:cc235a890e0c9209b7839c84c695684984c100f344b46bfbffe38a92ad4de292 2855 kind=1
+module fn fn.wasm sha256:1af342952747c87cc9fa9a36d53938eebb992a58c194d9023bc691380815e80a 3874 kind=1
+module meta meta.wasm sha256:199e9cfaf9ffbd4f385a51c61d401af05c18807faf5c907a01036873151fa930 802 kind=0
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/isVector"
 leaf fn 2 "vs.kernel-collections/reader_accum_new"
@@ -10,21 +11,41 @@ leaf fn 3 "vs.kernel-collections/reader_accum_push"
 leaf fn 4 "vs.macros/-agg-entry-inis"
 leaf fn 5 "vs.form-runtime/isList"
 leaf fn 6 "vs.form-runtime/formCount"
-leaf fn 7 "vs.form-runtime/makeVector"
-leaf fn 8 "vs.macros/-agg-assoc-val"
-leaf fn 9 "vs.macros/-agg-value-fields"
-leaf fn 10 "step-shape"
-leaf fn 11 "vs.reader-host/keyword"
-leaf fn 12 "ini-shape"
-leaf fn 13 "values-equal"
-leaf fn 14 "vs.macros/-agg-extract-inis"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.form-runtime/makeVector"
+leaf fn 10 "vs.macros/-agg-assoc-val"
+leaf fn 11 "vs.macros/-agg-value-fields"
+leaf fn 12 "step-shape"
+leaf fn 13 "vs.reader-host/keyword"
+leaf fn 14 "ini-shape"
+leaf fn 15 "vs.core/num-equals"
+leaf fn 16 "vs.macros/-agg-extract-inis"
+leaf meta 0 "vs.macros/-agg-extract-3"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-agg-extract-3"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01split"
+leaf meta 10 "\x01acc"
+leaf meta 11 "\x01rowp"
+leaf meta 12 "\x01bang?"
+leaf meta 13 "\x01merge?"
+leaf meta 14 "\x01ux"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "\x02:private"
+leaf meta 17 "zipmap"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-push
 inline vs.macros/-acc1
 inline vs.macros/-kw
 inline vs.macros/-make-vector
 type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 t2 [:or :nil t3] [:or :nil t4] t5] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-agg-extract-3" ["split" "acc" "rowp" "bang?" "merge?" "ux"] [1 :let "updf" [2 :call "vs.macros/-fnth" [3 :var "ux"] [4 :const 0]] [5 :let "nf" [6 :call "vs.macros/-fnth" [7 :var "ux"] [8 :const 1]] [9 :let "ops" [10 :call "vs.macros/-fnth" [11 :var "ux"] [12 :const 2]] [13 :let "key" [14 :if [15 :call "vs.form-runtime/isVector" [16 :var "rowp"]] [17 :call "vs.macros/-fnth" [18 :var "rowp"] [19 :const 0]] [20 :var "rowp"]] [21 :let "val" [22 :if [23 :call "vs.form-runtime/isVector" [24 :var "rowp"]] [25 :call "vs.macros/-fnth" [26 :var "rowp"] [27 :const 1]] [28 :var "rowp"]] [29 :if [30 :var "merge?"] [31 :call "vs.macros/-make-vector" [32 :call "vs.macros/-acc-push" [33 :call "vs.macros/-acc-push" [34 :call "vs.macros/-acc-push" [35 :call "vs.macros/-acc-push" [36 :call "vs.macros/-acc-push" [37 :call "vs.macros/-acc1" [38 :var "key"]] [39 :var "val"]] [40 :var "updf"]] [41 :var "val"]] [42 :var "ops"]] [43 :call "vs.macros/-agg-entry-inis" [44 :var "nf"]]]] [45 :let "iniv" [46 :call "vs.macros/-agg-assoc-val" [47 :call "vs.macros/-fnth" [48 :var "split"] [49 :const 2]] [50 :var "acc"] [51 :var "bang?"]] [52 :let "inif" [53 :if [54 :any "no-axiom nil?"] [55 :const nil] [56 :call "vs.macros/-agg-value-fields" [57 :var "iniv"]]] [58 :if [59 :any "no-axiom nil?"] [60 :call "vs.macros/-kw" [61 :const :other]] [62 :if [63 :any "no-axiom nil?"] [64 :call "vs.macros/-kw" [65 :const :other]] [66 :if [67 :any "no-axiom not"] [68 :call "vs.macros/-kw" [69 :const :other]] [70 :let "inis" [71 :call "vs.macros/-agg-extract-inis" [72 :var "inif"] [73 :var "nf"]] [74 :if [75 :any "no-axiom nil?"] [76 :call "vs.macros/-kw" [77 :const :other]] [78 :call "vs.macros/-make-vector" [79 :call "vs.macros/-acc-push" [80 :call "vs.macros/-acc-push" [81 :call "vs.macros/-acc-push" [82 :call "vs.macros/-acc-push" [83 :call "vs.macros/-acc-push" [84 :call "vs.macros/-acc1" [85 :var "key"]] [86 :var "val"]] [87 :var "updf"]] [88 :var "inif"]] [89 :var "ops"]] [90 :var "inis"]]]]]]]]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

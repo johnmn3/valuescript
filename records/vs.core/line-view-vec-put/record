@@ -1,15 +1,30 @@
 vs-record 1
 name vs.core/line-view-vec-put
 source src/vs/core.vs
-span sha256:6ee3e29035d0e0cd94f1accb5d3e8b1903e48cf1522e0235586a7864982ac78f 145
-module fn fn.wasm sha256:46a047894ffce7f5db9f9ce5c4f7740cd237e892d9d6b2716c2b763368a07de8 597 kind=1
+span sha256:efeaa544f534ad9f24eab0a23cdbe75146e194f5d0af31ffbe06e5b6eefe97ed 169
+module fn fn.wasm sha256:e0932b56de18e8934397c217be611b58395607c2c09d8aecc5a34a8298fc6168 1017 kind=1
+module meta meta.wasm sha256:c791a4ed1092cd11012167daf557944264713e229632436e4406e511969ea52e 690 kind=0
 leaf fn 0 "vs.core/rt-vcount"
-leaf fn 1 "vs.core/rt-nil"
-leaf fn 2 "vs.core/rt-vconj"
-leaf fn 3 "vs.core/prog--assoc--3"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/rt-nil"
+leaf fn 3 "vs.core/rt-vconj"
+leaf fn 4 "vs.core/prog--assoc--3"
+leaf meta 0 "vs.core/line-view-vec-put"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01line-view-vec-put"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01vec"
+leaf meta 10 "\x01i"
+leaf meta 11 "\x01s"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seqat"]]] [:any [:no-summary "vs.core/rt-passoc"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/line-view-vec-put" ["vec" "i" "s"] [1 :loop [["v" [2 :var "vec"]]] [3 :if [4 :any "no-axiom <"] [5 :recur [6 :any "no-axiom vs.core/rt-vconj"]] [7 :any "no-axiom vs.core/prog--assoc--3"]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

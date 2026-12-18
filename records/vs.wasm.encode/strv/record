@@ -2,14 +2,32 @@ vs-record 1
 name vs.wasm.encode/strv
 source src/vs/wasm/encode.vs
 span sha256:a1f17ae0e3700880863eed9163384da99d5f42d16e28ebf5878434c18a016af7 194
-module fn fn.wasm sha256:1ba8667aa6688b78f2d7a7c727023bf7db239226bc129775974b2d867f787a0c 575 kind=1
+module fn fn.wasm sha256:5193d1d50b878aef5c4ac894922058fe8444088ee875761f65859fd467fe306e 706 kind=1
+module meta meta.wasm sha256:9abadcd4e900e343755f63a514eea114347c1fcae1a043b55a0b5503a4958a7d 848 kind=0
 leaf fn 0 ""
-leaf fn 1 "count"
-leaf fn 2 "nth"
-leaf fn 3 "str"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "nth"
+leaf fn 5 "str"
+leaf meta 0 "vs.wasm.encode/strv"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01strv"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the str of core vector v's parts (a call of str with four or more arguments throws in THE SESSION)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [[:Counted t0] [:Seqable t0 :string]] [:fn [[t0] :string]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/strv" ["v"] [1 :loop [["i" [2 :const 0]] ["o" [3 :const :other]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom inc"] [8 :any "str of other than a text and a raw number"]] [9 :var "o"]]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

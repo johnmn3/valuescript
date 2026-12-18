@@ -1,6 +1,13 @@
-+
+clojure.core/merge
+list
+vs.core/num-add
 vs.core/prog--bit-shift-left--2
 vs.core/prog--bit-shift-right--2
 vs.core/prog--bit-xor--2
+vs.core/prog-h-def-meta!
 vs.core/prog-h-fmt-i32
+vs.core/rt-kvmap-own
+vs.core/rt-lng-bits
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

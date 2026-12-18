@@ -2,17 +2,32 @@ vs-record 1
 name vs.analyzer/auto-walk-has?
 source src/vs/analyzer.vs
 span sha256:bd9412f4f31c4af4d4a8532fe4bd60990d447cd2ba0faad20b8a4b4781c0e396 773
-module fn fn.wasm sha256:91ae7ec25391a54b34b23c51e2098fc94e559ef487b4fd3875a7fd4e8061651f 2538 kind=1
+module fn fn.wasm sha256:76ad251176ab84fb0e7f0ffaa25bec81ed2f13e9f7ef8f0809bc05d8ff14e9f4 3293 kind=1
+module meta meta.wasm sha256:b7de5d18060e2dce84448103c8408608bc5f56698cca846f2a8f5557906c6af6 669 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "vs.analyzer/auto-walk-has?"
-leaf fn 3 "->>"
-leaf fn 4 "values-equal"
-leaf fn 5 "->"
-leaf fn 6 "vs.analyzer/auto-walk-skip-head?"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.analyzer/auto-walk-has?"
+leaf fn 6 "->>"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "->"
+leaf fn 9 "vs.analyzer/auto-walk-skip-head?"
+leaf meta 0 "vs.analyzer/auto-walk-has?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01auto-walk-has?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "form-nth"]]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/auto-walk-has?" ["form"] [1 :if [2 :any "no-axiom form-list?"] [3 :let "n" [4 :any "no-axiom form-count"] [5 :let "h" [6 :if [7 :any "no-axiom >"] [8 :any "no-axiom form-nth"] [9 :const nil]] [10 :let "hn" [11 :if [12 :if [13 :any "no-axiom nil?"] [14 :const :false] [15 :any "no-axiom reader-symbol?"]] [16 :if [17 :any "no-axiom nil?"] [18 :any "no-axiom reader-symbol-name"] [19 :const nil]] [20 :const nil]] [21 :if [22 :any "no-axiom nil?"] [23 :loop [["i" [24 :const 0]]] [25 :if [26 :any "no-axiom <"] [27 :if [28 :call "vs.analyzer/auto-walk-has?" [29 :any "no-axiom form-nth"]] [30 :const :true] [31 :recur [32 :any "no-axiom +"]]] [33 :const :false]]] [34 :if [35 :let "or__0" [36 :any "no-axiom ="] [37 :if [38 :var "or__0"] [39 :var "or__0"] [40 :any "no-axiom ="]]] [41 :const :true] [42 :if [43 :call "vs.analyzer/auto-walk-skip-head?" [44 :var "hn"]] [45 :const :false] [46 :loop [["i'1" [47 :const 1]]] [48 :if [49 :any "no-axiom <"] [50 :if [51 :call "vs.analyzer/auto-walk-has?" [52 :any "no-axiom form-nth"]] [53 :const :true] [54 :recur [55 :any "no-axiom +"]]] [56 :const :false]]]]]]]]] [57 :if [58 :any "no-axiom form-vector?"] [59 :let "n'1" [60 :any "no-axiom form-count"] [61 :loop [["i'2" [62 :const 0]]] [63 :if [64 :any "no-axiom <"] [65 :if [66 :call "vs.analyzer/auto-walk-has?" [67 :any "no-axiom form-nth"]] [68 :const :true] [69 :recur [70 :any "no-axiom +"]]] [71 :const :false]]]] [72 :const :false]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

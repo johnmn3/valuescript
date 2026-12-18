@@ -1,16 +1,29 @@
 vs-record 1
 name vs.core/rt-window-parts
 source src/vs/core.vs
-span sha256:9b5706cf642f87b77e57a55288e3369caa4d7e2253c4ecf6e13cc0f8e7645fd1 200
-module fn fn.wasm sha256:6dded0ac113807cfa50b97778f778549e65b0a86ba0a0db3f3f898b3addec990 1319 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.core/num-long"
-leaf fn 2 "vs.core/rt-vec?"
-leaf fn 3 "vs.core/rt-vcount"
+span sha256:576604af6fcedb2834376d031f6253afc85a77d0212c41aba9c38ec0f79367e4 232
+module fn fn.wasm sha256:d7ba8eeeaba14f1c56748eb60331444379e27a2b238d59d1a168cabb291ba0cb 1448 kind=1
+module meta meta.wasm sha256:f86cadfdeca657e2b43b64349d592d1f36fe89e5252124582bb0c00fb97777b7 660 kind=0
+leaf fn 0 "vs.core/num-equals"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "vs.core/num-long"
+leaf fn 3 "vs.core/rt-vec?"
+leaf fn 4 "vs.core/rt-vcount"
+leaf meta 0 "vs.core/rt-window-parts"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rt-window-parts"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-gen-kind
 type 1 [:all [t0 t1 t2] [[:Counted t0] [:Join [:tuple [:any [:no-summary "vs.core/frame-slot-offset"]] :long :long] t2 t1] [:Join [:tuple t0 :long :long] :boolean t2]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/rt-window-parts" ["c"] [1 :if [2 :any "no-axiom ="] [3 :any "vector-items"] [4 :if [5 :any "no-axiom vs.core/rt-vec?"] [6 :any "vector-items"] [7 :const :false]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

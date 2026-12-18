@@ -3,12 +3,28 @@ name vs.wasm.backend/pred-box-fi
 source src/vs/wasm/backend.vs
 span sha256:82744b1806eef0834ea3ebc1690726f6a71d7a06df35603b21d1fec68d8de297 248
 module fn fn.wasm sha256:a504628399f04da719eb076b50fc02a8e11461c173a7f282c71f73963948a901 400 kind=1
+module meta meta.wasm sha256:2e9d0cebf1fc9b8f68087b72d6e7c47d9309cc6227d12323b8e9d88be289aa1b 956 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/boxbool-fi"
+leaf meta 0 "vs.wasm.backend/pred-box-fi"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pred-box-fi"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the box-bool funcidx the predicate arms box their raw 0/1 through: the frame's own r.bb (boxbool-fi \xe2\x80\x94 a uni / wmulti\x0a   / wxc frame marks it, a wext frame's is the default 24; lane p667)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/cx-mb
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit-wasm/boxbool-fi"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/pred-box-fi" ["cx"] [1 :call "vs.jit-wasm/boxbool-fi" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]]]]
-cost none :callee 2
+type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "_boxBoolFi"]]]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

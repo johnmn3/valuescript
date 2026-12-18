@@ -3,6 +3,7 @@ name vs.jit-wasm/wext-root-env
 source src/vs/jit_wasm.vs
 span sha256:8ad305c626579aa617c5c4b65c27b3b40a4272531224daa98355031d8a493158 100
 module fn fn.wasm sha256:cfb938f79ce1484605cb76d4daee80a5e30d3345453d0949e4ebbb853b668e05 994 kind=1
+module meta meta.wasm sha256:00628d874f878d08482e89d2e8a0e7085764f0d75bf119aafa8c666645d25885 667 kind=0
 leaf fn 0 "vs.jit-wasm/-ACC-CAP0"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.jit-wasm/-ACC-VEC-TK"
@@ -10,11 +11,22 @@ leaf fn 3 "vs.jit-wasm/frame-create"
 leaf fn 4 "vs.jit-wasm/-ACCB-TK"
 leaf fn 5 "vs.jit-wasm/w5-env-put"
 leaf fn 6 "vs.jit-wasm/w5-demote-env"
+leaf meta 0 "vs.jit-wasm/wext-root-env"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wext-root-env"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-env-empty
 inline vs.jit-wasm/w5-host-frame-key
 type 1 [:all [t0 t1 t2 t3 t4] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t4]] [:fn [[[:or :nil t0]] [:or :nil t1]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/wext-root-env" ["node"] [1 :call "vs.jit-wasm/w5-demote-env" [2 :call "vs.jit-wasm/w5-env-put" [3 :call "vs.jit-wasm/w5-env-empty"] [4 :call "vs.jit-wasm/w5-host-frame-key"] [5 :const 1]] [6 :var "node"]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

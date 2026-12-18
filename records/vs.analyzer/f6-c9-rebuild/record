@@ -1,15 +1,30 @@
 vs-record 1
 name vs.analyzer/f6-c9-rebuild
 source src/vs/analyzer.vs
-span sha256:daff1637277127b9bac2b0be83501d680a3c726b0341f93d2647305b447f2839 237
-module fn fn.wasm sha256:f1b3aa8079f352d74a65ef55c342fa91148b9a04800affacf9df0c340f775e3d 772 kind=1
+span sha256:4024481cb212ec99e416a6c46db1d74fc37f139529ca00f2156e97acdffbe5fe 249
+module fn fn.wasm sha256:6b4375b7b241f5ca205d5b11c3606187d09eeb960e0f5f0df44336cec6cd31e4 1532 kind=1
+module meta meta.wasm sha256:df40a85ffde7e165223bfc1b20fd7ce8301dd23c98b697f41e7c914f8c720366 681 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "vs.analyzer/accumulator-3"
-leaf fn 3 "vs.analyzer/make-list"
+leaf fn 1 "vs.core/num-sub"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/accumulator-3"
+leaf fn 5 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/f6-c9-rebuild"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-c9-rebuild"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01stages"
+leaf meta 10 "\x01b"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-c9-rebuild" ["stages" "b"] [1 :loop [["i" [2 :any "no-axiom -"]] ["acc" [3 :var "b"]]] [4 :if [5 :any "no-axiom <"] [6 :var "acc"] [7 :let "st" [8 :any "no-axiom form-nth"] [9 :recur [10 :any "no-axiom -"] [11 :call "vs.analyzer/make-list" [12 :call "vs.analyzer/accumulator-3" [13 :any "no-axiom form-nth"] [14 :any "no-axiom form-nth"] [15 :var "acc"]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

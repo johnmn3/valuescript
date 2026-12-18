@@ -1,27 +1,43 @@
 vs-record 1
 name vs.analyzer/rv-ctor
 source src/vs/analyzer.vs
-span sha256:61bd71c9aba1371a18d5217ec0bcc51b72ab9bc8220886c1d1aad789ed2b70fa 1043
-module fn fn.wasm sha256:bcac78f19618682310c89cf772ca3b2d05951fe6fd652e1ee13f563820b5c277 3936 kind=1
+span sha256:ec404e85af12029b7a9bf7efd763e1b523e165de8586b60eb3274c374edeeb48 1056
+module fn fn.wasm sha256:84a73d5761994ac074fc292bc473c9c5b04f34b666fba6414760bfa72f5db492 4416 kind=1
+module meta meta.wasm sha256:b430d712a24e6f081516b7acc24972cc6249abdbccaa99f9d533adf02195038b 665 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "greater-than"
+leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
 leaf fn 3 "new"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "."
-leaf fn 6 "subs"
-leaf fn 7 "vs.analyzer-scope/nsc-name"
-leaf fn 8 "vs.analyzer/view-types"
-leaf fn 9 "lookup-value"
-leaf fn 10 "deref"
-leaf fn 11 "identity"
-leaf fn 12 "vw--"
-leaf fn 13 "vs.core/rt-vec-lit"
+leaf fn 6 "vs.core/num-sub"
+leaf fn 7 "vs.core/byte-subs"
+leaf fn 8 "vs.analyzer-scope/nsc-name"
+leaf fn 9 "vs.analyzer/view-types"
+leaf fn 10 "lookup-value"
+leaf fn 11 "deref"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "identity"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vw--"
+leaf fn 16 "vs.core/rt-vec-lit"
+leaf meta 0 "vs.analyzer/rv-ctor"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rv-ctor"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/rv-usym?
 inline vs.analyzer/view-type-fields
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/rv-ctor" ["f" "ns"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :any "no-axiom >"] [5 :const :false]] [6 :let "h" [7 :any "no-axiom form-nth"] [8 :if [9 :call "vs.analyzer/rv-usym?" [10 :var "h"]] [11 :let "hn" [12 :any "no-axiom reader-symbol-name"] [13 :let "ln" [14 :any "no-axiom string-length"] [15 :let "tn" [16 :if [17 :any "no-axiom ="] [18 :let "t" [19 :any "no-axiom form-nth"] [20 :if [21 :call "vs.analyzer/rv-usym?" [22 :var "t"]] [23 :any "no-axiom reader-symbol-name"] [24 :const nil]]] [25 :if [26 :if [27 :any "no-axiom >"] [28 :any "no-axiom string-ends-with?"] [29 :const :false]] [30 :any "no-axiom subs"] [31 :const nil]]] [32 :let "from" [33 :if [34 :any "no-axiom ="] [35 :const 2] [36 :const 1]] [37 :if [38 :any "no-axiom nil?"] [39 :const nil] [40 :let "names" [41 :call "vs.analyzer/view-type-fields" [42 :var "tn"] [43 :call "vs.analyzer-scope/nsc-name" [44 :var "ns"]]] [45 :if [46 :any "no-axiom nil?"] [47 :const nil] [48 :if [49 :if [50 :any "no-axiom >"] [51 :any "no-axiom ="] [52 :const :false]] [53 :let "a0" [54 :any "no-axiom form-nth"] [55 :if [56 :if [57 :call "vs.analyzer/rv-usym?" [58 :var "a0"]] [59 :any "no-axiom string-starts-with?"] [60 :const :false]] [61 :const nil] [62 :op "vector" ["any" "any"] [63 :var "names"] [64 :var "from"]]]] [65 :const nil]]]]]]]]] [66 :const nil]]] [67 :const nil]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

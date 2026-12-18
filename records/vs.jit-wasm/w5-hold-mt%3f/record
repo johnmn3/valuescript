@@ -2,11 +2,24 @@ vs-record 1
 name vs.jit-wasm/w5-hold-mt?
 source src/vs/jit_wasm.vs
 span sha256:7a44b7951def563b287704a909d0dee99bea78583d63ab326d484906201d67c9 52
-module fn fn.wasm sha256:e7855b9b65dbdb9e50bb467c55ff5372c315eba33ba5e620600a59ae57af2e2c 453 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:3c54a2a3282dc9336e3f674c63cd4185b8f1c14c9e6d99db6c07844e3cee94ea 1110 kind=1
+module meta meta.wasm sha256:e53ef92773f63fd89590713471efa45b419b34a2149e21a0ae276035112f3295 661 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-equals"
+leaf meta 0 "vs.jit-wasm/w5-hold-mt?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-hold-mt?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mt"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-hold-mt?" ["mt"] [1 :let "or__0" [2 :any "no-axiom ="] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :any "no-axiom ="]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

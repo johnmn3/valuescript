@@ -2,18 +2,33 @@ vs-record 1
 name vs.analyzer/zh-lin-if
 source src/vs/analyzer.vs
 span sha256:eeb2c6244f0e67805bc0439e7428a310cc4160f2c24b42a2f3a019c0a2e9c94a 323
-module fn fn.wasm sha256:298e91f227494155a5cde0a86473d73fdfb72b8a74d8197e6829fd7edb86b3c3 1270 kind=1
+module fn fn.wasm sha256:5308c1753ae2afd972d15e2461da72ee37d89500cb9534902f869b1b5e0bb356 1292 kind=1
+module meta meta.wasm sha256:4e345683b73fb38cc5d26e994dbad2fb9fa007a13ef002a1f1b332475d9b83b0 698 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
 leaf fn 3 "vs.analyzer/zh-read-ok?"
 leaf fn 4 "vs.analyzer/zh-lin"
 leaf fn 5 "vs.analyzer/accumulator-4"
 leaf fn 6 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/zh-lin-if"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01zh-lin-if"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01a"
+leaf meta 11 "\x01locals"
+leaf meta 12 "\x01ns"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/zh-l
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/zh-lin-if" ["x" "a" "locals" "ns"] [1 :if [2 :if [3 :any "no-axiom ="] [4 :call "vs.analyzer/zh-read-ok?" [5 :any "no-axiom form-nth"] [6 :var "a"] [7 :var "locals"] [8 :var "ns"]] [9 :const :false]] [10 :let "b1" [11 :call "vs.analyzer/zh-lin" [12 :any "no-axiom form-nth"] [13 :var "a"] [14 :var "locals"] [15 :var "ns"]] [16 :let "b2" [17 :if [18 :any "no-axiom nil?"] [19 :const nil] [20 :call "vs.analyzer/zh-lin" [21 :any "no-axiom form-nth"] [22 :var "a"] [23 :var "locals"] [24 :var "ns"]]] [25 :if [26 :any "no-axiom nil?"] [27 :const nil] [28 :call "vs.analyzer/zh-l" [29 :call "vs.analyzer/accumulator-4" [30 :any "no-axiom form-nth"] [31 :any "no-axiom form-nth"] [32 :var "b1"] [33 :var "b2"]]]]]] [34 :const nil]]]
-cost none :any 3
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

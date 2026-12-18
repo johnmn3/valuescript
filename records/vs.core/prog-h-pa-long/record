@@ -1,22 +1,36 @@
 vs-record 1
 name vs.core/prog-h-pa-long
 source src/vs/core.vs
-span sha256:040a44dbad19ff891d603f2f66a67407ab254868e905067fa483e94381b07110 344
-module fn fn.wasm sha256:982f0e7989779ceb0daba6608c4072b916ee8b260d5bb6ea19b0ef8f0c35aa70 1199 kind=1
+span sha256:5dce9cb6c9d097db55c85e1090fb7dab6ab8ae1d045e069d0df669169f7e24b4 392
+module fn fn.wasm sha256:fd0b16fcbc773a9752fb4bfcbc0be7deab61933cc2650ed1efd973f34bd8aca1 1907 kind=1
+module meta meta.wasm sha256:9ac7bcded3d54d0e557d51c6d41ac2e1b136df0a822e850023c7e2c8dee263d1 658 kind=0
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/rt-bigint?"
 leaf fn 2 "vs.core/rt-nan?"
-leaf fn 3 "greater-than"
-leaf fn 4 "java.lang.IllegalArgumentException"
-leaf fn 5 "Value out of range for long: "
-leaf fn 6 "vs.core/rt-str1"
-leaf fn 7 "vs.core/rt-scat"
-leaf fn 8 "vs.core/prog-h-throwable"
-leaf fn 9 "throw-error"
-leaf fn 10 "vs.core/rt-trunc"
+leaf fn 3 "java.lang.IllegalArgumentException"
+leaf fn 4 "Value out of range for long: "
+leaf fn 5 "vs.core/rt-str1"
+leaf fn 6 "vs.core/rt-scat"
+leaf fn 7 "vs.core/prog-h-throwable"
+leaf fn 8 "throw-error"
+leaf fn 9 "vs.core/rt-trunc"
+leaf fn 10 "vs.core/rt-dbl-bits"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "vs.core/num-gt"
+leaf meta 0 "vs.core/prog-h-pa-long"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-pa-long"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-trunc"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-pa-long" ["n"] [1 :if [2 :if [3 :any "no-axiom vs.core/rt-num?"] [4 :if [5 :any "no-axiom vs.core/rt-bigint?"] [6 :const :false] [7 :const :true]] [8 :const :false]] [9 :if [10 :any "no-axiom vs.core/rt-nan?"] [11 :const 0] [12 :if [13 :if [14 :any "no-axiom <"] [15 :const :true] [16 :any "no-axiom >"]] [17 :any "op throw"] [18 :any "no-axiom vs.core/rt-trunc"]]] [19 :var "n"]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

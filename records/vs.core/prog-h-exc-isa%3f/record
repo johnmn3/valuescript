@@ -1,17 +1,31 @@
 vs-record 1
 name vs.core/prog-h-exc-isa?
 source src/vs/core.vs
-span sha256:afe8a49c7ec631aba61d38b1aa254d37ef9a8aaf87de9c126b3602e85f1c61f5 242
-module fn fn.wasm sha256:efab68310f3a0f385145f5f17f7f6e683096636909b077fe05700aea71f5d78b 880 kind=1
+span sha256:0d6b98a8f9e858d642dcfb826aa0dfd21de6afe1c577b53a8ddc144220d4ffe7 250
+module fn fn.wasm sha256:c9f00cf66006fcef76af238e37ecd0be8446a2562784e94d6f3068de75ec151f 1990 kind=1
+module meta meta.wasm sha256:2da7ec7b09f114b8e99a2d5a3825499588b26018f798e4ca1cf947696e6437a4 675 kind=0
 leaf fn 0 "clojure.lang.IExceptionInfo"
-leaf fn 1 "values-equal"
-leaf fn 2 "clojure.lang.ExceptionInfo"
-leaf fn 3 "vs.core/prog-h-exc-isa?"
-leaf fn 4 "vs.core/rt-nil?"
-leaf fn 5 "vs.core/prog-h-exc-super"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "clojure.lang.ExceptionInfo"
+leaf fn 4 "vs.core/prog-h-exc-isa?"
+leaf fn 5 "vs.core/rt-nil?"
+leaf fn 6 "vs.core/prog-h-exc-super"
+leaf meta 0 "vs.core/prog-h-exc-isa?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-exc-isa?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01cls"
+leaf meta 10 "\x01c0"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[:string t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-exc-isa?" ["cls" "c0"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.core/prog-h-exc-isa?" [4 :const :other] [5 :var "c0"]] [6 :loop [["c" [7 :var "c0"]]] [8 :if [9 :any "no-axiom vs.core/rt-nil?"] [10 :const :false] [11 :if [12 :any "no-axiom ="] [13 :const :true] [14 :recur [15 :any "no-axiom vs.core/prog-h-exc-super"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

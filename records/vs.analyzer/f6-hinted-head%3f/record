@@ -2,16 +2,28 @@ vs-record 1
 name vs.analyzer/f6-hinted-head?
 source src/vs/analyzer.vs
 span sha256:3de59ab2c2f68dee203224f4c6fbb9608cc408cf18b8212d42f485db1042dcaa 169
-module fn fn.wasm sha256:64d0bfac366f577f778b79ad5000cfedff6c9669d99e4461d632206dd3d3a098 1081 kind=1
+module fn fn.wasm sha256:a5c1dcf03f0fa14e46b235319d5f6459013b5498c0414064077537f24a5c2d24 1103 kind=1
+module meta meta.wasm sha256:4ca69472aef40c817f8137f24a582e78be15e93f8e2663c716d84fb2067b803e 668 kind=0
 leaf fn 0 "reduce"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "clojure.core"
 leaf fn 3 "cljs.core"
 leaf fn 4 "cohost.core"
+leaf meta 0 "vs.analyzer/f6-hinted-head?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-hinted-head?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01h"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-core-ns-name?
 type 1 [:all [t0] [] [:fn [[t0] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-hinted-head?" ["h"] [1 :let "and__0" [2 :any "no-axiom reader-symbol?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom ="] [7 :if [8 :var "and__1"] [9 :let "n" [10 :any "no-axiom reader-symbol-ns"] [11 :let "or__0" [12 :any "no-axiom nil?"] [13 :if [14 :var "or__0"] [15 :var "or__0"] [16 :call "vs.analyzer/f1-core-ns-name?" [17 :var "n"]]]]] [18 :var "and__1"]]] [19 :var "and__0"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,20 +1,33 @@
 vs-record 1
 name vs.core/fr-open-stamped
 source src/vs/core.vs
-span sha256:1b2d5ce799181d4b41fece6e9a01931ae8b1b199a517a0b3b559c359027a51de 526
-module fn fn.wasm sha256:a3e369ff99f17add4d15b9d7c6228ae10d021b385ea9dd8ea2bffafa930cae35 929 kind=1
+span sha256:a3509005db9f67b12b14c14100a6efbeee90701edc06ff878c329c5e5944ee52 638
+module fn fn.wasm sha256:1dd3eda1c285f27a237173468237a9ebe0d17a6f7a8a1e4d5102adaf43d9a2ba 1247 kind=1
+module meta meta.wasm sha256:2066217509c9d80a1542fc6cf750864c5091a0091af1703a473c8c1dd08a6afc 664 kind=0
 leaf fn 0 "vs.core/rt-struct-get"
 leaf fn 1 "wasi/open"
 leaf fn 2 "vs.core/rt-nil?"
 leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "vs.core/fr-throw!"
 leaf fn 5 "wasi/fd-filetype"
-leaf fn 6 "values-equal"
-leaf fn 7 "vs.core/file-stamp-of-fd"
-leaf fn 8 "wasi/close"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "vs.core/file-stamp-of-fd"
+leaf fn 9 "wasi/close"
+leaf meta 0 "vs.core/fr-open-stamped"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01fr-open-stamped"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01range"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-get"]]] [:any [:no-summary "wasi/open"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/fr-open-stamped" ["range"] [1 :let "path" [2 :any "no-axiom vs.core/rt-struct-get"] [3 :let "fd" [4 :call "wasi/open" [5 :var "path"]] [6 :if [7 :any "no-axiom vs.core/rt-nil?"] [8 :any "no-axiom vs.core/fr-throw!"] [9 :if [10 :any "no-axiom ="] [11 :let "st" [12 :any "no-axiom vs.core/file-stamp-of-fd"] [13 :if [14 :any "no-axiom ="] [15 :var "fd"] [16 :let "_" [17 :call "wasi/close" [18 :var "fd"]] [19 :any "no-axiom vs.core/fr-throw!"]]]] [20 :let "_'1" [21 :call "wasi/close" [22 :var "fd"]] [23 :any "no-axiom vs.core/fr-throw!"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

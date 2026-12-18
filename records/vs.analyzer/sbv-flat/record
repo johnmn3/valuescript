@@ -1,21 +1,39 @@
 vs-record 1
 name vs.analyzer/sbv-flat
 source src/vs/analyzer.vs
-span sha256:32882c37c9f077076ff06b718c627834a8d91e3d6553b03c893918ba29aa9bb6 736
-module fn fn.wasm sha256:94d64700203a097e316c96246f5b664a814884f942c19096782c8a164ba4f378 1883 kind=1
+span sha256:d6268657a38965972e71b2f66ae17ed24c3c96b53cd76bd5a8a33dcdc497fb87 784
+module fn fn.wasm sha256:4a3e34e0a6cff129f4657d7c18379b9c767c280af9fa4ea11157ace931ced291 5192 kind=1
+module meta meta.wasm sha256:709ddbe1f945a32c9628baa1e92102cea2c98ce2cdb32064e071fdd3b8772f84 716 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "_"
-leaf fn 3 "str"
-leaf fn 4 "vs.reader-host/sym"
-leaf fn 5 "less-than"
-leaf fn 6 "vs.analyzer/sbv-pat?"
-leaf fn 7 "vs.analyzer/sbv-flat"
-leaf fn 8 "vs.analyzer/reader-accum-push"
-leaf fn 9 "vs.analyzer/accumulator-2"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "_"
+leaf fn 6 "str"
+leaf fn 7 "vs.reader-host/sym"
+leaf fn 8 "vs.analyzer/sbv-pat?"
+leaf fn 9 "vs.analyzer/sbv-flat"
+leaf fn 10 "vs.analyzer/reader-accum-push"
+leaf fn 11 "vs.analyzer/accumulator-2"
+leaf meta 0 "vs.analyzer/sbv-flat"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sbv-flat"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01pat"
+leaf meta 10 "\x01lit"
+leaf meta 11 "\x01pre"
+leaf meta 12 "\x01temps"
+leaf meta 13 "\x01binds"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] :string [:any [:no-summary "vs.analyzer/reader-accum-push"]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/sbv-flat" ["pat" "lit" "pre" "temps" "binds"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "m" [4 :any "no-axiom form-count"] [5 :let "top" [6 :if [7 :any "no-axiom >"] [8 :var "n"] [9 :var "m"]] [10 :loop [["i" [11 :const 0]] ["t" [12 :var "temps"]] ["b" [13 :var "binds"]]] [14 :if [15 :any "no-axiom <"] [16 :let "p" [17 :if [18 :any "no-axiom <"] [19 :any "no-axiom form-nth"] [20 :const nil]] [21 :let "e" [22 :if [23 :any "no-axiom <"] [24 :any "no-axiom form-nth"] [25 :const nil]] [26 :let "g" [27 :call "vs.reader-host/sym" [28 :any "no-axiom str"] [29 :const nil]] [30 :if [31 :let "and__0" [32 :any "no-axiom <"] [33 :if [34 :var "and__0"] [35 :let "and__1" [36 :any "no-axiom <"] [37 :if [38 :var "and__1"] [39 :let "and__2" [40 :call "vs.analyzer/sbv-pat?" [41 :var "p"]] [42 :if [43 :var "and__2"] [44 :any "no-axiom form-vector?"] [45 :var "and__2"]]] [46 :var "and__1"]]] [47 :var "and__0"]]] [48 :let "r" [49 :call "vs.analyzer/sbv-flat" [50 :var "p"] [51 :var "e"] [52 :any "no-axiom str"] [53 :var "t"] [54 :var "b"]] [55 :recur [56 :any "no-axiom +"] [57 :any "no-axiom js-nth"] [58 :any "no-axiom js-nth"]]] [59 :recur [60 :any "no-axiom +"] [61 :if [62 :any "no-axiom <"] [63 :call "vs.analyzer/reader-accum-push" [64 :call "vs.analyzer/reader-accum-push" [65 :var "t"] [66 :var "g"]] [67 :var "e"]] [68 :var "t"]] [69 :if [70 :any "no-axiom <"] [71 :call "vs.analyzer/reader-accum-push" [72 :call "vs.analyzer/reader-accum-push" [73 :var "b"] [74 :var "p"]] [75 :if [76 :any "no-axiom <"] [77 :var "g"] [78 :const nil]]] [79 :var "b"]]]]]]] [80 :call "vs.analyzer/accumulator-2" [81 :var "t"] [82 :var "b"]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

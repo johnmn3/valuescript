@@ -3,12 +3,26 @@ name vs.macros/-wc-atom?
 source src/vs/macros.vs
 span sha256:0899c82ba59638f8165aeb3e15eff19e2bf21a4d510c4608b072db1994d76392 180
 module fn fn.wasm sha256:09c61c10d71f05426d80f82bf6e19530856f46839611c6b2b8e451b3ed009c4e 829 kind=1
+module meta meta.wasm sha256:ad9531c1a4234548512e97eca43dd142895c4b0252c59223421fff9541071750 711 kind=0
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.form-runtime/isVector"
 leaf fn 2 "vs.reader-host/isSet"
+leaf meta 0 "vs.macros/-wc-atom?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-wc-atom?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-wc-atom?" ["x"] [1 :if [2 :call "vs.form-runtime/isList" [3 :var "x"]] [4 :const :false] [5 :if [6 :call "vs.form-runtime/isVector" [7 :var "x"]] [8 :const :false] [9 :if [10 :any "no-axiom form-map?"] [11 :const :false] [12 :if [13 :call "vs.reader-host/isSet" [14 :var "x"]] [15 :const :false] [16 :const :true]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

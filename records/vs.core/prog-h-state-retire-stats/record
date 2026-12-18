@@ -1,14 +1,28 @@
 vs-record 1
 name vs.core/prog-h-state-retire-stats
 source src/vs/core.vs
-span sha256:99b9422da4d9f0524c96b5bde1d10c1df49f273e4e4612cb9fe43e6cc148719f 249
+span sha256:7b1194048686440f051120d1a8e8076e22dd465cf682e155a2e3b6a7a147b00d 313
 module fn fn.wasm sha256:413b9d2481ce03963041cd5d828d0d5de4e622f7fcb403702db9787c2392159b 499 kind=1
+module meta meta.wasm sha256:6af22187c1be8f2ba7890a22255c110231273b19dca256361b99a8254fc75e32 711 kind=0
 leaf fn 0 "vs.core/rt-kstat-retire"
 leaf fn 1 "vs.core/rt-kstat-at"
 leaf fn 2 "vs.core/rt-kstat-free"
+leaf meta 0 "vs.core/prog-h-state-retire-stats"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-state-retire-stats"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01old"
+leaf meta 10 "\x01new"
+leaf meta 11 "\x01keep"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:tuple [:any [:no-summary "vs.core/rt-kstat-at"]] [:any [:no-summary "vs.core/rt-kstat-at"]] [:any [:no-summary "vs.core/rt-kstat-at"]] [:any [:no-summary "vs.core/rt-kstat-at"]] [:any [:no-summary "vs.core/rt-kstat-at"]] [:any [:no-summary "vs.core/rt-kstat-at"]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-state-retire-stats" ["old" "new" "keep"] [1 :let "s" [2 :any "no-axiom vs.core/rt-kstat-retire"] [3 :let "v" [4 :any "vector-items"] [5 :let "_" [6 :any "no-axiom vs.core/rt-kstat-free"] [7 :var "v"]]]]]
-cost none :any 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

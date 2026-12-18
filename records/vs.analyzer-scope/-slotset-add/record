@@ -2,15 +2,32 @@ vs-record 1
 name vs.analyzer-scope/-slotset-add
 source src/vs/analyzer_scope.vs
 span sha256:35233333926c0fc7649199955a01619f9cd8d7f51015c7899a9c942ae32b8135 329
-module fn fn.wasm sha256:0da7e2fdc87a7fc3cdc449a51ff5c2da304140fadd06add62a4fe9c5799af356 1933 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.analyzer-scope/-FORM-SET-TK"
-leaf fn 2 "lookup-value"
-leaf fn 3 "vs.analyzer-scope/frame-create"
+module fn fn.wasm sha256:95734999eae7260b61e11bb6e51001f5a0be440f72e7837bb01b839ae36b0787 4328 kind=1
+module meta meta.wasm sha256:862d484b256bd1bdf8e06a0f5ec7b71894ce998d2435f1ac366be66860bd80af 689 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-ge"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.analyzer-scope/-FORM-SET-TK"
+leaf fn 4 "lookup-value"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "vs.analyzer-scope/frame-create"
+leaf fn 7 "vs.core/num-lt"
+leaf meta 0 "vs.analyzer-scope/-slotset-add"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-slotset-add"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01slot"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer-scope/-slotset-has?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/frame-create"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/-slotset-add" ["s" "slot"] [1 :if [2 :call "vs.analyzer-scope/-slotset-has?" [3 :var "s"] [4 :var "slot"]] [5 :var "s"] [6 :let "n" [7 :if [8 :any "no-axiom ="] [9 :const 0] [10 :call "vs.analyzer-scope/frame-count" [11 :var "s"]]] [12 :let "ns" [13 :call "vs.analyzer-scope/frame-create" [14 :any "op var"] [15 :any "no-axiom +"]] [16 :let "_" [17 :loop [["i" [18 :const 0]]] [19 :if [20 :any "no-axiom <"] [21 :let "_'1" [22 :call "vs.analyzer-scope/frame-set-slot-int" [23 :var "ns"] [24 :var "i"] [25 :call "vs.analyzer-scope/frame-slot-int" [26 :var "s"] [27 :var "i"]]] [28 :recur [29 :any "no-axiom +"]]] [30 :const nil]]] [31 :let "_'2" [32 :call "vs.analyzer-scope/frame-set-slot-int" [33 :var "ns"] [34 :var "n"] [35 :var "slot"]] [36 :var "ns"]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

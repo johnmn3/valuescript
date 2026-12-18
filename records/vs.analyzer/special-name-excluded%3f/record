@@ -2,15 +2,28 @@ vs-record 1
 name vs.analyzer/special-name-excluded?
 source src/vs/analyzer.vs
 span sha256:68e5461a92a7b98673cb06597740d719cc2b1b15e3ae8e9cb0a535fdad0e420c 164
-module fn fn.wasm sha256:19a40bf3ec29f4f245ee83984b61e30d3ced3684fedbf03ec7e341519d8b845a 2049 kind=1
+module fn fn.wasm sha256:92b7c6a8989f3d621a8cab697cb8d7ceafa46a2b77316f89ba128085db674b45 2071 kind=1
+module meta meta.wasm sha256:4b2921c0db1267064737a075f8f836d8f49767b567791ab0ecda4e8164890f2e 696 kind=0
 leaf fn 0 "syntax-quote"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.analyzer/head-never-shadowed?"
 leaf fn 3 "vs.analyzer-scope/nsc-excluded?"
+leaf meta 0 "vs.analyzer/special-name-excluded?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01special-name-excluded?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ns"
+leaf meta 10 "\x01nm"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/special-form-name?
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/nsc-excluded?"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/special-name-excluded?" ["ns" "nm"] [1 :let "and__0" [2 :any "no-axiom not"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :call "vs.analyzer/special-form-name?" [7 :var "nm"]] [8 :if [9 :var "and__1"] [10 :let "and__2" [11 :any "no-axiom not"] [12 :if [13 :var "and__2"] [14 :call "vs.analyzer-scope/nsc-excluded?" [15 :var "ns"] [16 :var "nm"]] [17 :var "and__2"]]] [18 :var "and__1"]]] [19 :var "and__0"]]]]
-cost none :any 2
+type 1 [:all [t0] [] [:fn [[t0 :string] [:or :boolean :nil]]]]
 layout value collection
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

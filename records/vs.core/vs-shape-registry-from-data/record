@@ -1,12 +1,27 @@
 vs-record 1
 name vs.core/vs-shape-registry-from-data
 source src/vs/core.vs
-span sha256:f70f98795446561debbbfa0d1dbaeb847c22dd1c1e40b17a0533c219c8a7ed13 144
+span sha256:e398cb0743f0f49a6b73693ab60fd1451b8fc8696420738d15bba0a36c01dab8 152
 module fn fn.wasm sha256:f0ca0d366ebe096c63d4ed64e091bac3e2b288895191a6ca554234fd363cf789 363 kind=1
+module meta meta.wasm sha256:074665d805492977dca95998b108cdc8f7287fcbf4a2c633910f420b8b9a86ae 800 kind=0
 leaf fn 0 "vs.core/shape-registry-from-data"
+leaf meta 0 "vs.core/vs-shape-registry-from-data"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-shape-registry-from-data"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Rebuild the shape registry from a snapshot. Preserves shape ids."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01data"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/shape-registry-from-data"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/vs-shape-registry-from-data" ["data"] [1 :any "no-axiom vs.core/shape-registry-from-data"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

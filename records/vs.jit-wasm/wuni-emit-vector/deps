@@ -1,7 +1,13 @@
-<
->
->=
-inc
+clojure.core/merge
+list
+vs.core/num-ge
+vs.core/num-gt
+vs.core/num-inc
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.jit-wasm/ir-vec-count
 vs.jit-wasm/vec-item
 vs.jit-wasm/w5-emit-vlit

@@ -1,9 +1,10 @@
-=
 aget
 alength
+clojure.core/merge
 ex-info
 hash-map
 js/Array.isArray
+list
 nil?
 ref-instance?
 type-byte
@@ -11,5 +12,10 @@ vs.core/-hostless-wall
 vs.core/__vs-strConcat
 vs.core/coll-hex-byte
 vs.core/js-typeof
+vs.core/num-equals
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.core/tag-list
 vs.macros/defn-core

@@ -1,9 +1,10 @@
 vs-record 1
 name vs.core/prog-h-fileseq-step
 source src/vs/core.vs
-span sha256:96341cd33098a44b87278cdfe3323bf294198d588792761cbaf41afde54fea4c 261
+span sha256:a58579b0f74b773647b85502d38a1a739d79116cca59a3762bb874f18375133e 277
 module fn fn.wasm sha256:43ee7d7176f44817be3a240376d6ece5a4788215368997c6e762e454687e43f4 894 kind=1
 module clo-49733a9e48aa9dc2 clo-49733a9e48aa9dc2.wasm sha256:ba021c2c83a2411e8e695dd9c871fbcc32e9fb1730def73b9e68724f1c83bb67 462 kind=1 cid=clo-49733a9e48aa9dc2 capc=2 argc=0
+module meta meta.wasm sha256:a6c79757242ecbfe7ef05d56440d07731055fce31c675eca70ca85478a6cd1dd 674 kind=0
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "identity"
 leaf fn 2 "vs.core/rt-nil?"
@@ -16,10 +17,21 @@ leaf clo-49733a9e48aa9dc2 0 "vs.core/prog-h-fileseq-children"
 leaf clo-49733a9e48aa9dc2 1 "vs.core/prog--rest"
 leaf clo-49733a9e48aa9dc2 2 "vs.core/prog--concat--2"
 leaf clo-49733a9e48aa9dc2 3 "vs.core/prog-h-fileseq-step"
+leaf meta 0 "vs.core/prog-h-fileseq-step"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-fileseq-step"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01pending"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-cell
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-nil"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-fileseq-step" ["pending"] [1 :let "s" [2 :any "no-axiom vs.core/prog--seq"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :any "no-axiom vs.core/rt-nil"] [6 :let "p" [7 :any "no-axiom vs.core/prog--first"] [8 :any "no-axiom vs.core/lazy-cell"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

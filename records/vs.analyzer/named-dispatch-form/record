@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/named-dispatch-form
 source src/vs/analyzer.vs
-span sha256:c014f7aa7af7c0536406fcc8126ff6b1bb08c4e5fb8e33a71a8a6efea51b7f58 1630
-module fn fn.wasm sha256:429a1ab0d0177d090094358d2499858c1e7568f2ba7ff727b1825f0837269e4e 1653 kind=1
+span sha256:cfaf15983e712dbbfdeddcfd2e13e1250c39812b859558134d3a7ceeeebeac59 1918
+module fn fn.wasm sha256:37b8f76873f88499a6b61949711d4db0d8092b94f6ef91b8bbb4268eeeda8aad 1907 kind=1
+module meta meta.wasm sha256:5101d6fc5c55cbdfd24eca75708dfda85b381d26bb391055c76c9e0cd47c3e0b 679 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "fn"
@@ -11,24 +12,37 @@ leaf fn 4 "vs.analyzer/accumulator-1"
 leaf fn 5 "vs.analyzer/form-slice"
 leaf fn 6 "vs.analyzer/__vs-jsConcat"
 leaf fn 7 "vs.analyzer/make-list"
-leaf fn 8 "vs.analyzer/form-mentions?"
-leaf fn 9 "--vs-self"
-leaf fn 10 "str"
-leaf fn 11 "args--vs-self"
-leaf fn 12 "vs.analyzer/reader-accum-new"
-leaf fn 13 "vs.analyzer/make-vector"
-leaf fn 14 "let"
-leaf fn 15 "volatile!"
-leaf fn 16 "vs.analyzer/accumulator-2"
-leaf fn 17 "&"
-leaf fn 18 "apply"
-leaf fn 19 "deref"
-leaf fn 20 "vs.analyzer/accumulator-3"
-leaf fn 21 "vs.analyzer/accumulator-4"
-leaf fn 22 "vreset!"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "vs.analyzer/form-mentions?"
+leaf fn 11 "--vs-self"
+leaf fn 12 "str"
+leaf fn 13 "args--vs-self"
+leaf fn 14 "vs.analyzer/reader-accum-new"
+leaf fn 15 "vs.analyzer/make-vector"
+leaf fn 16 "let"
+leaf fn 17 "volatile!"
+leaf fn 18 "vs.analyzer/accumulator-2"
+leaf fn 19 "&"
+leaf fn 20 "apply"
+leaf fn 21 "deref"
+leaf fn 22 "vs.analyzer/accumulator-3"
+leaf fn 23 "vs.analyzer/accumulator-4"
+leaf fn 24 "vreset!"
+leaf meta 0 "vs.analyzer/named-dispatch-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01named-dispatch-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/named-dispatch-form" ["form"] [1 :let "nm" [2 :any "no-axiom reader-symbol-name"] [3 :let "n" [4 :any "no-axiom form-count"] [5 :let "anon" [6 :call "vs.analyzer/make-list" [7 :call "vs.analyzer/__vs-jsConcat" [8 :call "vs.analyzer/accumulator-1" [9 :call "vs.analyzer/reader-symbol" [10 :const :other]]] [11 :call "vs.analyzer/form-slice" [12 :var "form"] [13 :const 2]]]] [14 :if [15 :any "no-axiom not"] [16 :var "anon"] [17 :let "cell" [18 :call "vs.analyzer/reader-symbol" [19 :any "str of other than a text and a raw number"]] [20 :let "args" [21 :call "vs.analyzer/reader-symbol" [22 :const :other]] [23 :call "vs.analyzer/make-list" [24 :call "vs.analyzer/accumulator-1" [25 :call "vs.analyzer/make-list" [26 :call "vs.analyzer/accumulator-3" [27 :call "vs.analyzer/reader-symbol" [28 :const :other]] [29 :call "vs.analyzer/make-vector" [30 :call "vs.analyzer/reader-accum-new"]] [31 :call "vs.analyzer/make-list" [32 :call "vs.analyzer/accumulator-3" [33 :call "vs.analyzer/reader-symbol" [34 :const :other]] [35 :call "vs.analyzer/make-vector" [36 :call "vs.analyzer/accumulator-4" [37 :var "cell"] [38 :call "vs.analyzer/make-list" [39 :call "vs.analyzer/accumulator-2" [40 :call "vs.analyzer/reader-symbol" [41 :const :other]] [42 :const :false]]] [43 :any "no-axiom form-nth"] [44 :call "vs.analyzer/make-list" [45 :call "vs.analyzer/accumulator-3" [46 :call "vs.analyzer/reader-symbol" [47 :const :other]] [48 :call "vs.analyzer/make-vector" [49 :call "vs.analyzer/accumulator-2" [50 :call "vs.analyzer/reader-symbol" [51 :const :other]] [52 :var "args"]]] [53 :call "vs.analyzer/make-list" [54 :call "vs.analyzer/accumulator-3" [55 :call "vs.analyzer/reader-symbol" [56 :const :other]] [57 :call "vs.analyzer/make-list" [58 :call "vs.analyzer/accumulator-2" [59 :call "vs.analyzer/reader-symbol" [60 :const :other]] [61 :var "cell"]]] [62 :var "args"]]]]]]] [63 :call "vs.analyzer/make-list" [64 :call "vs.analyzer/accumulator-3" [65 :call "vs.analyzer/reader-symbol" [66 :const :other]] [67 :var "cell"] [68 :var "anon"]]]]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

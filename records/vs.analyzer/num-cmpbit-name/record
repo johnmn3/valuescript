@@ -2,12 +2,13 @@ vs-record 1
 name vs.analyzer/num-cmpbit-name
 source src/vs/analyzer.vs
 span sha256:1453177f6f267f19e1fc7fa70db961bc143eab62a14584df88e273a86b1ea7e2 846
-module fn fn.wasm sha256:94fc0e88910a650ad2e7e245cfb6d304b5e6be73c5b2d4e0cabbb5db9f429f36 2687 kind=1
+module fn fn.wasm sha256:6e2cd5e373fa4108c7a02681c90767fa482f5f2a0721ce7f69e45d3a26724e9d 9135 kind=1
+module meta meta.wasm sha256:7dd864cf56dcfe18570ae700dd94ad344cf20dcadf6184e29fd9061b2e8265db 669 kind=0
 leaf fn 0 "<"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.core/num-lt"
-leaf fn 3 "="
-leaf fn 4 "vs.core/num-equals"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "="
 leaf fn 5 "not="
 leaf fn 6 "vs.core/num-not-equals"
 leaf fn 7 ">"
@@ -40,9 +41,20 @@ leaf fn 33 "bit-flip"
 leaf fn 34 "vs.core/num-bflip"
 leaf fn 35 "bit-test"
 leaf fn 36 "vs.core/num-btest"
+leaf meta 0 "vs.analyzer/num-cmpbit-name"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01num-cmpbit-name"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:or :nil :string]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/num-cmpbit-name" ["nm"] [1 :if [2 :any "no-axiom ="] [3 :const :other] [4 :if [5 :any "no-axiom ="] [6 :const :other] [7 :if [8 :any "no-axiom ="] [9 :const :other] [10 :if [11 :any "no-axiom ="] [12 :const :other] [13 :if [14 :any "no-axiom ="] [15 :const :other] [16 :if [17 :any "no-axiom ="] [18 :const :other] [19 :if [20 :any "no-axiom ="] [21 :const :other] [22 :if [23 :any "no-axiom ="] [24 :const :other] [25 :if [26 :any "no-axiom ="] [27 :const :other] [28 :if [29 :any "no-axiom ="] [30 :const :other] [31 :if [32 :any "no-axiom ="] [33 :const :other] [34 :if [35 :any "no-axiom ="] [36 :const :other] [37 :if [38 :any "no-axiom ="] [39 :const :other] [40 :if [41 :any "no-axiom ="] [42 :const :other] [43 :if [44 :any "no-axiom ="] [45 :const :other] [46 :if [47 :any "no-axiom ="] [48 :const :other] [49 :if [50 :any "no-axiom ="] [51 :const :other] [52 :if [53 :any "no-axiom ="] [54 :const :other] [55 :const nil]]]]]]]]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,12 +2,26 @@ vs-record 1
 name vs.jit-wasm/w5-eq-arm-fi
 source src/vs/jit_wasm.vs
 span sha256:427d581f94b31d963da6e1074cb0622f652933329b7304542e3b95cfc4d025c1 101
-module fn fn.wasm sha256:d80851c25486809b79b42dc5f60ff06c02b627f3e9871f89bfe6ba14acb0bd92 500 kind=1
+module fn fn.wasm sha256:8b1abf481ae09065b2d8c19574bd34ee52e3c53a641cf704bfa382ce2f16f9b3 543 kind=1
+module meta meta.wasm sha256:b3a155ebd6ffac6e070680571c53632fdbfec0b9758e1278ac683d2b9ee9892e 664 kind=0
 leaf fn 0 "vs.jit-wasm/w5-env-get"
+leaf fn 1 "vs.core/num-le"
+leaf fn 2 "vs.core/num-sub"
+leaf meta 0 "vs.jit-wasm/w5-eq-arm-fi"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-eq-arm-fi"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01env"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-eq-arm-key
 type 1 [:all [t0 t1] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-eq-arm-fi" ["env"] [1 :let "v" [2 :call "vs.jit-wasm/w5-env-get" [3 :var "env"] [4 :call "vs.jit-wasm/w5-eq-arm-key"]] [5 :if [6 :any "no-axiom <="] [7 :any "no-axiom -"] [8 :const -1]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

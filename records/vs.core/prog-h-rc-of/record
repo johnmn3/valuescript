@@ -1,17 +1,30 @@
 vs-record 1
 name vs.core/prog-h-rc-of
 source src/vs/core.vs
-span sha256:413c14bd485e25ce385a56a9d8bd5069acb5f5c465d624af7044c5efee1a75e3 156
+span sha256:9e5513c7e12f5940a94c1564f451b96c820b0d18040d420fd0a6ee02acc64941 188
 module fn fn.wasm sha256:cc7d2bd66c91f132221557ff9401886953e3b3002a6f5bc36f9e0e0bd20e9356 471 kind=1
+module meta meta.wasm sha256:7d01a839be354c6cd8716f081369438da3d95aaf9d73971871b71829a9f5f7d2 676 kind=0
 leaf fn 0 "vs.core/rt-map0"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "clojure.lang.ReaderConditional"
 leaf fn 3 "vs.core/rt-passoc"
 leaf fn 4 "\x02:form"
 leaf fn 5 "\x02:splicing?"
+leaf meta 0 "vs.core/prog-h-rc-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-rc-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01splicing"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-passoc"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-rc-of" ["form" "splicing"] [1 :any "no-axiom vs.core/rt-passoc"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

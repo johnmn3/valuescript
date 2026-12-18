@@ -2,14 +2,15 @@ vs-record 1
 name vs.analyzer/ty-fire!
 source src/vs/analyzer.vs
 span sha256:1e6cda3c5c5ae4d63770c5be507b80e52620e8b098e56ef7674c61874f5640ad 227
-module fn fn.wasm sha256:aa677691a35033adc611aace65c1081b7aa93cf1a802d1db96e71c16fbaa247e 2003 kind=1
+module fn fn.wasm sha256:bf23dc0f7427843739536fffb2996f43560fd8eadf685059f8c9c14cb3e54245 2025 kind=1
+module meta meta.wasm sha256:1623190c66996321fb39e5b57cbc40c702f1f9579c4574e31517818752c3241f 655 kind=0
 leaf fn 0 "vs.analyzer/ty-sub"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.analyzer/ty-zk"
 leaf fn 4 "nth"
 leaf fn 5 ":Num"
-leaf fn 6 "values-equal"
+leaf fn 6 "vs.core/num-equals"
 leaf fn 7 ":Counted"
 leaf fn 8 ":Arith"
 leaf fn 9 ":Join"
@@ -23,11 +24,22 @@ leaf fn 16 ":Associative"
 leaf fn 17 ":Call"
 leaf fn 18 "vs.analyzer/ty-fire-out"
 leaf fn 19 "vs.analyzer/ty-unify!"
+leaf meta 0 "vs.analyzer/ty-fire!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-fire!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p0"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-out-ix
 inline vs.analyzer/ty-zonk
 type 1 [:fn [[:none] [:any :ambiguous]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-fire!" ["p0"] [1 :let "p" [2 :call "vs.analyzer/ty-zonk" [3 :var "p0"]] [4 :let "h" [5 :any "dom nth"] [6 :if [7 :let "or__0" [8 :any "no-axiom ="] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :any "no-axiom ="]]] [13 :const nil] [14 :call "vs.analyzer/ty-unify!" [15 :any "dom nth"] [16 :call "vs.analyzer/ty-fire-out" [17 :var "p"]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

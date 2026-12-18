@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/f6-seed-form
 source src/vs/macros.vs
 span sha256:49dfab60a78dee179c7df1bb03a2d8870d7ebe29ceb56178e89b0c16f986323a 619
-module fn fn.wasm sha256:b97c45ef71f51aa87598cd01580abcb92a2f197ea1c2cfdd6931d41030ce9641 4832 kind=1
+module fn fn.wasm sha256:2ae0f5eae74593f46bdadae217f57066e2c0e0910b5410c329a30ef0a9b38abf 7273 kind=1
+module meta meta.wasm sha256:ca69914b4e24ab4ffd01253b273a00219bc92e8c641163c4337e0e0af05df64e 659 kind=0
 leaf fn 0 "add"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "mul"
@@ -16,18 +17,31 @@ leaf fn 9 "vs.kernel-collections/reader_accum_push"
 leaf fn 10 "vs.form-runtime/isVector"
 leaf fn 11 "vs.form-runtime/isList"
 leaf fn 12 "vs.form-runtime/formCount"
-leaf fn 13 "vs.macros/-fnth"
-leaf fn 14 "vs.form-runtime/makeList"
-leaf fn 15 "max"
-leaf fn 16 "conj"
-leaf fn 17 "vs.form-runtime/makeVector"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "vs.macros/-fnth"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.form-runtime/makeList"
+leaf fn 17 "max"
+leaf fn 18 "conj"
+leaf fn 19 "vs.form-runtime/makeVector"
+leaf meta 0 "vs.macros/f6-seed-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-seed-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01op"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list3
 inline vs.macros/-sym
 inline vs.macros/-val-eq
 inline vs.macros/-vec0
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/f6-seed-form" ["op"] [1 :if [2 :call "vs.macros/-val-eq" [3 :var "op"] [4 :const :other]] [5 :const 0] [6 :if [7 :call "vs.macros/-val-eq" [8 :var "op"] [9 :const :other]] [10 :const 1] [11 :if [12 :call "vs.macros/-val-eq" [13 :var "op"] [14 :const :other]] [15 :call "vs.macros/-list3" [16 :call "vs.macros/-sym" [17 :const :other]] [18 :call "vs.macros/-list3" [19 :call "vs.macros/-sym" [20 :const :other]] [21 :call "vs.macros/-f6-two62"] [22 :const 1]] [23 :call "vs.macros/-f6-two62"]] [24 :if [25 :call "vs.macros/-val-eq" [26 :var "op"] [27 :const :other]] [28 :call "vs.macros/-list3" [29 :call "vs.macros/-sym" [30 :const :other]] [31 :call "vs.macros/-list3" [32 :call "vs.macros/-sym" [33 :const :other]] [34 :const 0] [35 :call "vs.macros/-f6-two62"]] [36 :call "vs.macros/-f6-two62"]] [37 :if [38 :call "vs.macros/-val-eq" [39 :var "op"] [40 :const :other]] [41 :call "vs.macros/-vec0"] [42 :const nil]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,27 +2,41 @@ vs-record 1
 name vs.analyzer-scope/host-served-arity?
 source src/vs/analyzer_scope.vs
 span sha256:36e34542c6f4b713e2f31fd0f2b6046557a171e182f15285c9fa021c61641c0d 622
-module fn fn.wasm sha256:61116976a042fe9dadae7ea8a3ac3c81b7ab8b7afbd49c7a26e2926faa2397dc 4019 kind=1
+module fn fn.wasm sha256:f93c8094c47f0ff2f2a86d09191338bb5dcc7f5a3cf3a2d24325e77074773473 9843 kind=1
+module meta meta.wasm sha256:559b862f53c9a486bb79f250a608468ba4c1c37aef9e1fbbf2b44b8585711932 698 kind=0
 leaf fn 0 "toLowerCase"
-leaf fn 1 "values-equal"
-leaf fn 2 "charCodeAt"
-leaf fn 3 "indexOf"
-leaf fn 4 "includes"
-leaf fn 5 "startsWith"
-leaf fn 6 "charAt"
-leaf fn 7 "endsWith"
-leaf fn 8 "lastIndexOf"
-leaf fn 9 "substring"
-leaf fn 10 "slice"
-leaf fn 11 "replace"
-leaf fn 12 "count"
-leaf fn 13 "nth"
-leaf fn 14 "get"
-leaf fn 15 "push"
-leaf fn 16 "pop"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "charCodeAt"
+leaf fn 4 "indexOf"
+leaf fn 5 "includes"
+leaf fn 6 "startsWith"
+leaf fn 7 "charAt"
+leaf fn 8 "endsWith"
+leaf fn 9 "lastIndexOf"
+leaf fn 10 "substring"
+leaf fn 11 "slice"
+leaf fn 12 "replace"
+leaf fn 13 "count"
+leaf fn 14 "nth"
+leaf fn 15 "get"
+leaf fn 16 "push"
+leaf fn 17 "pop"
+leaf meta 0 "vs.analyzer-scope/host-served-arity?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01host-served-arity?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "\x01k"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/host-served-arity?" ["m" "k"] [1 :let "or__0" [2 :let "and__0" [3 :any "no-axiom ="] [4 :if [5 :var "and__0"] [6 :any "no-axiom ="] [7 :var "and__0"]]] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :let "or__1" [12 :let "and__0'1" [13 :any "no-axiom ="] [14 :if [15 :var "and__0'1"] [16 :any "no-axiom ="] [17 :var "and__0'1"]]] [18 :if [19 :var "or__1"] [20 :var "or__1"] [21 :let "or__2" [22 :let "and__0'2" [23 :any "no-axiom ="] [24 :if [25 :var "and__0'2"] [26 :any "no-axiom ="] [27 :var "and__0'2"]]] [28 :if [29 :var "or__2"] [30 :var "or__2"] [31 :let "or__3" [32 :let "and__0'3" [33 :any "no-axiom ="] [34 :if [35 :var "and__0'3"] [36 :any "no-axiom ="] [37 :var "and__0'3"]]] [38 :if [39 :var "or__3"] [40 :var "or__3"] [41 :let "or__4" [42 :let "and__0'4" [43 :any "no-axiom ="] [44 :if [45 :var "and__0'4"] [46 :any "no-axiom ="] [47 :var "and__0'4"]]] [48 :if [49 :var "or__4"] [50 :var "or__4"] [51 :let "or__5" [52 :let "and__0'5" [53 :any "no-axiom ="] [54 :if [55 :var "and__0'5"] [56 :any "no-axiom ="] [57 :var "and__0'5"]]] [58 :if [59 :var "or__5"] [60 :var "or__5"] [61 :let "or__6" [62 :let "and__0'6" [63 :any "no-axiom ="] [64 :if [65 :var "and__0'6"] [66 :any "no-axiom ="] [67 :var "and__0'6"]]] [68 :if [69 :var "or__6"] [70 :var "or__6"] [71 :let "or__7" [72 :let "and__0'7" [73 :any "no-axiom ="] [74 :if [75 :var "and__0'7"] [76 :any "no-axiom ="] [77 :var "and__0'7"]]] [78 :if [79 :var "or__7"] [80 :var "or__7"] [81 :let "or__8" [82 :let "and__0'8" [83 :any "no-axiom ="] [84 :if [85 :var "and__0'8"] [86 :any "no-axiom ="] [87 :var "and__0'8"]]] [88 :if [89 :var "or__8"] [90 :var "or__8"] [91 :let "or__9" [92 :let "and__0'9" [93 :any "no-axiom ="] [94 :if [95 :var "and__0'9"] [96 :any "no-axiom ="] [97 :var "and__0'9"]]] [98 :if [99 :var "or__9"] [100 :var "or__9"] [101 :let "or__10" [102 :let "and__0'10" [103 :any "no-axiom ="] [104 :if [105 :var "and__0'10"] [106 :any "no-axiom ="] [107 :var "and__0'10"]]] [108 :if [109 :var "or__10"] [110 :var "or__10"] [111 :let "or__11" [112 :let "and__0'11" [113 :any "no-axiom ="] [114 :if [115 :var "and__0'11"] [116 :any "no-axiom ="] [117 :var "and__0'11"]]] [118 :if [119 :var "or__11"] [120 :var "or__11"] [121 :let "or__12" [122 :let "and__0'12" [123 :any "no-axiom ="] [124 :if [125 :var "and__0'12"] [126 :any "no-axiom ="] [127 :var "and__0'12"]]] [128 :if [129 :var "or__12"] [130 :var "or__12"] [131 :let "or__13" [132 :let "and__0'13" [133 :any "no-axiom ="] [134 :if [135 :var "and__0'13"] [136 :any "no-axiom ="] [137 :var "and__0'13"]]] [138 :if [139 :var "or__13"] [140 :var "or__13"] [141 :let "or__14" [142 :let "and__0'14" [143 :any "no-axiom ="] [144 :if [145 :var "and__0'14"] [146 :any "no-axiom ="] [147 :var "and__0'14"]]] [148 :if [149 :var "or__14"] [150 :var "or__14"] [151 :let "or__15" [152 :let "and__0'15" [153 :any "no-axiom ="] [154 :if [155 :var "and__0'15"] [156 :any "no-axiom ="] [157 :var "and__0'15"]]] [158 :if [159 :var "or__15"] [160 :var "or__15"] [161 :let "or__16" [162 :let "and__0'16" [163 :any "no-axiom ="] [164 :if [165 :var "and__0'16"] [166 :any "no-axiom ="] [167 :var "and__0'16"]]] [168 :if [169 :var "or__16"] [170 :var "or__16"] [171 :let "or__17" [172 :any "no-axiom ="] [173 :if [174 :var "or__17"] [175 :var "or__17"] [176 :any "no-axiom ="]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,6 +1,12 @@
+clojure.core/merge
 js/kr.runtime_deref
+list
 vs.core/lazy-cas!
 vs.core/line-view-offs-done?
 vs.core/line-view-offs-grow
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
 vs.core/rt-seqat
+vs.core/rt-var-of-fn
 vs.macros/defn-core

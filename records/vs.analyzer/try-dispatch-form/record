@@ -1,26 +1,46 @@
 vs-record 1
 name vs.analyzer/try-dispatch-form
 source src/vs/analyzer.vs
-span sha256:013f79198e006781a712682ac5aec266204c56d542b4f3b71d1b56409af9a5f4 1512
-module fn fn.wasm sha256:53c423cedcc969b2a9c970f7083fa001a0e2657a292415bdf224bdebfbdeef1a 4191 kind=1
+span sha256:c9fc48c71c84d873491cd82a641d23ec20e3c2506e43dfaeef5bc563f08e3c9d 1728
+module fn fn.wasm sha256:899adb664461baade6863d5ff16262b781215de43301c161e0f17b79edd83241 5205 kind=1
+module meta meta.wasm sha256:6270ebdea200416d39ad8389371a4b0ace742bdbf40ab1ba3e6fc2cbfc33f58b 704 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "e__vsx"
 leaf fn 2 "vs.analyzer/reader-symbol"
 leaf fn 3 "js-nth"
 leaf fn 4 "vs.analyzer/reader-accum-new"
 leaf fn 5 "vs.analyzer/reader-accum-push"
-leaf fn 6 "greater-than"
-leaf fn 7 "catch"
-leaf fn 8 "values-equal"
-leaf fn 9 "finally"
-leaf fn 10 "vs.analyzer/catch-test-form"
-leaf fn 11 "vs.analyzer/catch-binding"
-leaf fn 12 "let*"
-leaf fn 13 "vs.analyzer/make-vector"
-leaf fn 14 "vs.analyzer/make-list"
-leaf fn 15 "throw"
-leaf fn 16 "if"
-leaf fn 17 "default"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.core/num-gt"
+leaf fn 9 "catch"
+leaf fn 10 "vs.core/num-equals"
+leaf fn 11 "finally"
+leaf fn 12 "vs.analyzer/catch-test-form"
+leaf fn 13 "vs.analyzer/catch-binding"
+leaf fn 14 "let*"
+leaf fn 15 "vs.analyzer/make-vector"
+leaf fn 16 "vs.analyzer/make-list"
+leaf fn 17 "vs.core/num-sub"
+leaf fn 18 "throw"
+leaf fn 19 "if"
+leaf fn 20 "default"
+leaf meta 0 "vs.analyzer/try-dispatch-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01try-dispatch-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/accumulator-2
@@ -28,9 +48,6 @@ inline vs.analyzer/accumulator-4
 inline vs.analyzer/accumulator-count
 inline vs.analyzer/form-slice
 inline vs.analyzer/try-op
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/try-dispatch-form" ["form" "scope" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "ev" [4 :call "vs.analyzer/reader-symbol" [5 :const :other]] [6 :loop [["i" [7 :const 1]] ["body" [8 :call "vs.analyzer/accumulator-1" [9 :any "no-axiom form-nth"]]] ["tests" [10 :call "vs.analyzer/reader-accum-new"]] ["handlers" [11 :call "vs.analyzer/reader-accum-new"]] ["fin" [12 :const nil]]] [13 :if [14 :any "no-axiom <"] [15 :let "f" [16 :any "no-axiom form-nth"] [17 :let "op" [18 :call "vs.analyzer/try-op" [19 :var "f"]] [20 :if [21 :any "no-axiom ="] [22 :recur [23 :any "no-axiom +"] [24 :var "body"] [25 :var "tests"] [26 :var "handlers"] [27 :var "f"]] [28 :if [29 :any "no-axiom ="] [30 :let "test" [31 :call "vs.analyzer/catch-test-form" [32 :var "f"] [33 :var "ev"] [34 :var "scope"] [35 :var "ns"]] [36 :let "bind" [37 :call "vs.analyzer/catch-binding" [38 :var "f"]] [39 :recur [40 :any "no-axiom +"] [41 :var "body"] [42 :call "vs.analyzer/reader-accum-push" [43 :var "tests"] [44 :var "test"]] [45 :call "vs.analyzer/reader-accum-push" [46 :var "handlers"] [47 :call "vs.analyzer/make-list" [48 :call "vs.analyzer/__vs-jsConcat" [49 :call "vs.analyzer/accumulator-2" [50 :call "vs.analyzer/reader-symbol" [51 :const :other]] [52 :call "vs.analyzer/make-vector" [53 :call "vs.analyzer/accumulator-2" [54 :var "bind"] [55 :var "ev"]]]] [56 :call "vs.analyzer/form-slice" [57 :var "f"] [58 :const 3]]]]] [59 :var "fin"]]]] [60 :recur [61 :any "no-axiom +"] [62 :call "vs.analyzer/reader-accum-push" [63 :var "body"] [64 :var "f"]] [65 :var "tests"] [66 :var "handlers"] [67 :var "fin"]]]]]] [68 :let "dispatch" [69 :loop [["j" [70 :any "no-axiom -"]] ["acc" [71 :call "vs.analyzer/make-list" [72 :call "vs.analyzer/accumulator-2" [73 :call "vs.analyzer/reader-symbol" [74 :const :other]] [75 :var "ev"]]]]] [76 :if [77 :any "no-axiom <"] [78 :var "acc"] [79 :recur [80 :any "no-axiom -"] [81 :call "vs.analyzer/make-list" [82 :call "vs.analyzer/accumulator-4" [83 :call "vs.analyzer/reader-symbol" [84 :const :other]] [85 :any "no-axiom form-nth"] [86 :any "no-axiom form-nth"] [87 :var "acc"]]]]]] [88 :let "all" [89 :call "vs.analyzer/reader-accum-push" [90 :var "body"] [91 :call "vs.analyzer/make-list" [92 :call "vs.analyzer/accumulator-4" [93 :call "vs.analyzer/reader-symbol" [94 :const :other]] [95 :any "no-axiom reader-keyword"] [96 :var "ev"] [97 :var "dispatch"]]]] [98 :call "vs.analyzer/make-list" [99 :if [100 :any "no-axiom nil?"] [101 :var "all"] [102 :call "vs.analyzer/reader-accum-push" [103 :var "all"] [104 :var "fin"]]]]]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

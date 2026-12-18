@@ -1,6 +1,7 @@
-+
+clojure.core/merge
 deref
 form-count
+list
 nil?
 reset!
 substring-from
@@ -13,4 +14,9 @@ vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push
 vs.analyzer/special-form-name?
 vs.analyzer/str-last-slash
+vs.core/num-add
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

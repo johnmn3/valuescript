@@ -2,16 +2,47 @@ vs-record 1
 name vs.wasm.backend/d-mmap-vals-raw
 source src/vs/wasm/backend.vs
 span sha256:54c696daf37317a807eeb7c52d88fce1e52bba34e9d3ae3b3f15e8d787b28213 1097
-module fn fn.wasm sha256:73544f2270d837a364070967aaf6162e0963269a8758902ab6b95700f44f902a 905 kind=1
-leaf fn 0 "vs.compiler-utils/acc"
-leaf fn 1 "vs.wasm.backend/d-emit-rung"
-leaf fn 2 "\x01wasm\x00i32-wrap-i64"
-leaf fn 3 "vs.compiler-utils/dsl-list2"
-leaf fn 4 "vs.compiler-utils/acc+"
-leaf fn 5 "vs.compiler-utils/acc-list"
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :long [:or :boolean :nil]] [:any [:no-summary "vs.compiler-utils/acc-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-mmap-vals-raw" ["cx" "node" "env" "from" "wide"] [1 :let "n" [2 :call "vs.jit-wasm/ir-call-argc" [3 :var "node"]] [4 :loop [["i" [5 :var "from"]] ["a" [6 :call "vs.compiler-utils/acc"]]] [7 :if [8 :any "no-axiom <"] [9 :let "x" [10 :call "vs.wasm.backend/d-emit-rung" [11 :var "cx"] [12 :call "vs.jit-wasm/call-arg" [13 :var "node"] [14 :var "i"]] [15 :var "env"] [16 :const 242]] [17 :recur [18 :any "no-axiom inc"] [19 :call "vs.compiler-utils/acc+" [20 :var "a"] [21 :if [22 :var "wide"] [23 :var "x"] [24 :call "vs.compiler-utils/dsl-list2" [25 :any "op quote"] [26 :var "x"]]]]]] [27 :call "vs.compiler-utils/acc-list" [28 :var "a"]]]]]]
-cost none :callee 2
+module fn fn.wasm sha256:8b873fd08b8fcfae9bf9eab4032186b3209d7962fcf65e7dc1f0ea25b91afee1 2647 kind=1
+module meta meta.wasm sha256:c2d6fb6df866d7b8bc786ad8f8fffb7c70bacffbb87e13bb854c555a2d80485a 1572 kind=0
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "vs.kernel-collections/reader_accum_new"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.wasm.backend/d-emit-rung"
+leaf fn 6 "\x01wasm\x00i32-wrap-i64"
+leaf fn 7 "vs.core/rt-flist2"
+leaf fn 8 "vs.kernel-collections/reader_accum_push"
+leaf fn 9 "vs.form-runtime/makeList"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "vs.core/num-inc"
+leaf meta 0 "vs.wasm.backend/d-mmap-vals-raw"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-mmap-vals-raw"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-mmap-vals-raw: the value operands from argument `from` on, raw (each long wrapped unless wide), as a list form. A loop,\x0a   not a closure, as d-emit-recur's args are: a member's closure captures at most four values, and this one's (cx node env\x0a   from wide) would capture five \xe2\x80\x94 the builder then packs them through vs.core/__vs-eveVectorRaw, a retired primitive\x0a   whose throw stub raises the frame's own gap tag. MEASURED (L20, unit 6's VS_UNI_FRAME=why trace and a program\x0a   calling this member: RUN-TRIP vs.core/__vs-eveVectorRaw): every memory arm in a rung frame gapped the UNI frame\x0a   silently, so the link framed the defn with wext \xe2\x80\x94 `mmap/load-i32` 165 ns and a box where the byte frame takes 3-12 ns,\x0a   and the store arms' gap behind the wext mistyping (unit 3)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01node"
+leaf meta 13 "\x01env"
+leaf meta 14 "\x01from"
+leaf meta 15 "\x01wide"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "list"
+leaf meta 18 "zipmap"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/acc
+inline vs.compiler-utils/acc+
+inline vs.compiler-utils/acc-list
+inline vs.compiler-utils/dsl-list2
+inline vs.jit-wasm/call-arg
+inline vs.jit-wasm/ir-call-argc
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :long [:or :boolean :nil]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,5 +1,6 @@
--
+clojure.core/merge
 deref
+list
 nil?
 vs.analyzer/accumulator-5
 vs.analyzer/agg-census
@@ -9,4 +10,9 @@ vs.analyzer/agg-mark-epochs
 vs.analyzer/agg-root-count
 vs.analyzer/make-vector
 vs.analyzer/reader-accum-new
+vs.core/num-sub
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

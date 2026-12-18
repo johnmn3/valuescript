@@ -1,6 +1,6 @@
-+
-<
+clojure.core/merge
 form-nth
+list
 nil?
 reader-symbol-name
 reader-symbol-ns
@@ -8,4 +8,10 @@ reader-symbol?
 vs.analyzer/f1-local?
 vs.analyzer/zh-binds?
 vs.analyzer/zh-empty-lit?
+vs.core/num-add
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

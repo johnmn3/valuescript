@@ -1,25 +1,40 @@
 vs-record 1
 name vs.analyzer/agg-shift-note!
 source src/vs/analyzer.vs
-span sha256:48a24c430b9eeb78375f012ff96107dde6a4b9c39883d76b43bd1e02c6ec5d6d 636
-module fn fn.wasm sha256:18b537f4cad8d2a98b78f4f019d58c199a8f99252e1cfd0ecdc18640ad0f569b 1360 kind=1
+span sha256:9a0f5562c6fba34368780ee4f950043c6f0aaf658e6d75c58d25beb31e251dc7 696
+module fn fn.wasm sha256:7668b613e5ccaa81c482d60f400ffb8c3e70e7c8a08fb462ba1638a7dcaaff49 1614 kind=1
+module meta meta.wasm sha256:8c44b74d6032a598bbd1648c4d53295cde2347308bf0146507c8027d39b69ae4 682 kind=0
 leaf fn 0 "vs.analyzer/agg-shifts"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.analyzer/agg-defs"
 leaf fn 4 "form-count"
 leaf fn 5 "vs.analyzer/reader-accum-new"
-leaf fn 6 "js-nth"
-leaf fn 7 "vs.analyzer/reader-accum-push"
-leaf fn 8 "vs.analyzer-scope/nsc-name"
-leaf fn 9 "/"
-leaf fn 10 "str"
-leaf fn 11 "vs.analyzer/accumulator-2"
-leaf fn 12 "vs.analyzer/make-vector"
-leaf fn 13 "reset!"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "js-nth"
+leaf fn 9 "vs.analyzer/reader-accum-push"
+leaf fn 10 "vs.analyzer-scope/nsc-name"
+leaf fn 11 "/"
+leaf fn 12 "str"
+leaf fn 13 "vs.analyzer/accumulator-2"
+leaf fn 14 "vs.analyzer/make-vector"
+leaf fn 15 "reset!"
+leaf meta 0 "vs.analyzer/agg-shift-note!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01agg-shift-note!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ns"
+leaf meta 10 "\x01nm"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0 :string] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/agg-shift-note!" ["ns" "nm"] [1 :let "cur" [2 :any "dom deref"] [3 :let "d" [4 :any "dom deref"] [5 :let "n" [6 :if [7 :any "no-axiom nil?"] [8 :const 0] [9 :any "no-axiom form-count"]] [10 :let "_" [11 :any "dom reset!"] [12 :const nil]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

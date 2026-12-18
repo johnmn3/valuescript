@@ -2,17 +2,36 @@ vs-record 1
 name vs.cost.infer/core-size
 source src/vs/cost/infer.vs
 span sha256:a4f7292f9730ae1e1dccdb501586b2f790785ff1f32ea760562ffed7ce531db5 244
-module fn fn.wasm sha256:2d0acc1d3928b3a165b506088fd2d847805b0d69cec6b1ee015213b1df393a44 877 kind=1
+module fn fn.wasm sha256:fa4d04f624741146e064d77d2642fc2a1dfe1a5eef580ce1d199743f0c0d6c83 1423 kind=1
+module meta meta.wasm sha256:3b95073a4ac43e0b31a83e8a70b90baa4e1acfb89832463cb4f5de4510c0a8d6 819 kind=0
 leaf fn 0 "vector?"
-leaf fn 1 "count"
-leaf fn 2 "first"
-leaf fn 3 "keyword?"
-leaf fn 4 "nth"
-leaf fn 5 "vs.cost.infer/core-size"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "first"
+leaf fn 4 "keyword?"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "nth"
+leaf fn 7 "vs.cost.infer/core-size"
+leaf fn 8 "vs.core/num-add"
+leaf meta 0 "vs.cost.infer/core-size"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01core-size"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the core nodes of x: every vector headed by a keyword, nested"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[:none] :long]]
 typed 0 any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/core-size" ["x"] [1 :if [2 :any "no-axiom vector?"] [3 :let "n" [4 :any "no-axiom count"] [5 :loop [["k" [6 :const 0]] ["t" [7 :if [8 :any "no-axiom keyword?"] [9 :const 1] [10 :const 0]]]] [11 :if [12 :any "no-axiom <"] [13 :recur [14 :any "no-axiom inc"] [15 :any "no-axiom +"]] [16 :var "t"]]]] [17 :const 0]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

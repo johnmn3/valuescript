@@ -2,12 +2,25 @@ vs-record 1
 name vs.jit-wasm/-u37-form-block?
 source src/vs/jit_wasm.vs
 span sha256:49ae482ac5c79cd75c5408a4d52576085a81eaafb5f610a38ad2ce33daf00ade 322
-module fn fn.wasm sha256:fe53dfc4c09835c259ae571e7eac844bbee3dd4ec99f0fabfc53e6195d9fe7f5 1015 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:15d74c234a78744cb361ad8dd8253ef14c49a4d46e80270def3df810714ec36e 1848 kind=1
+module meta meta.wasm sha256:64a673bf4dc8da821bee060f71ce123d340857d76d77b366d3c2b9a0b282373f 670 kind=0
+leaf fn 0 "vs.core/num-equals"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf meta 0 "vs.jit-wasm/-u37-form-block?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-u37-form-block?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-ir-slab-type-key
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/-u37-form-block?" ["c"] [1 :if [2 :any "no-axiom nil?"] [3 :const :false] [4 :if [5 :any "no-axiom ="] [6 :const :false] [7 :let "tk" [8 :call "vs.jit-wasm/-ir-slab-type-key" [9 :var "c"]] [10 :let "or__0" [11 :any "no-axiom ="] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :let "or__1" [16 :any "no-axiom ="] [17 :if [18 :var "or__1"] [19 :var "or__1"] [20 :let "or__2" [21 :any "no-axiom ="] [22 :if [23 :var "or__2"] [24 :var "or__2"] [25 :any "no-axiom ="]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

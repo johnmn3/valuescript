@@ -3,12 +3,24 @@ name vs.jit-wasm/forms-count
 source src/vs/jit_wasm.vs
 span sha256:db0f5eb0541adf8a4c4c36b76cfbe0b4eff6be3a22f2948b9511d6001000e623 86
 module fn fn.wasm sha256:43a58bfb360a5f855ff9b35c86809765990f7bbdd7dae101339fd01504bf44e5 559 kind=1
+module meta meta.wasm sha256:f33b3344c746710b12b6fd40a0b16d6fe08b2e272ed33571e7ae5846266862b1 663 kind=0
 leaf fn 0 "forms"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
+leaf meta 0 "vs.jit-wasm/forms-count"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01forms-count"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/frame-count"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/forms-count" ["node"] [1 :let "f" [2 :call "vs.jit-wasm/ir-get" [3 :var "node"] [4 :const :other]] [5 :if [6 :any "no-axiom nil?"] [7 :const 0] [8 :call "vs.jit-wasm/ir-count" [9 :var "f"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

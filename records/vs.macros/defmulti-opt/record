@@ -2,17 +2,32 @@ vs-record 1
 name vs.macros/defmulti-opt
 source src/vs/macros.vs
 span sha256:f1e16d815d9a6d3c0d11d7dfb90d0a3b2edfac8578521efda878e6ded9f0155a 378
-module fn fn.wasm sha256:96679254b83873e3d542073032a38d3cb12785ab06f379bd0a4afce4c43e82dd 1750 kind=1
+module fn fn.wasm sha256:6a815956e018048bbf8d7fabf37edd06806cb821e490ea12a5b23881edc1901f 2906 kind=1
+module meta meta.wasm sha256:010d877d146dcde4944dafafc615dd085946256143498e66ca6c4c881ff0d316 670 kind=0
 leaf fn 0 "vs.macros/-fnth"
-leaf fn 1 "vs.form-runtime/formCount"
-leaf fn 2 "vs.core/rt-scope-open-mark"
-leaf fn 3 "name"
-leaf fn 4 "vs.macros/-strict-eq"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.form-runtime/formCount"
+leaf fn 3 "vs.core/rt-scope-open-mark"
+leaf fn 4 "name"
+leaf fn 5 "vs.macros/-strict-eq"
+leaf fn 6 "vs.core/num-lt"
+leaf meta 0 "vs.macros/defmulti-opt"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01defmulti-opt"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01k"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-docstring-form?
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:interop "undefined"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/defmulti-opt" ["a" "k"] [1 :let "i1" [2 :if [3 :call "vs.macros/-docstring-form?" [4 :call "vs.macros/-fnth" [5 :var "a"] [6 :const 1]]] [7 :const 2] [8 :const 1]] [9 :let "i2" [10 :if [11 :any "no-axiom form-map?"] [12 :any "no-axiom +"] [13 :var "i1"]] [14 :let "n" [15 :call "vs.form-runtime/formCount" [16 :var "a"]] [17 :loop [["i" [18 :any "no-axiom +"]] ["found" [19 :const nil]]] [20 :if [21 :any "no-axiom <"] [22 :let "x" [23 :call "vs.macros/-fnth" [24 :var "a"] [25 :var "i"]] [26 :recur [27 :any "no-axiom +"] [28 :if [29 :let "and__0" [30 :any "no-axiom reader-keyword?"] [31 :if [32 :var "and__0"] [33 :call "vs.macros/-val-eq" [34 :any "op interop-prop"] [35 :var "k"]] [36 :var "and__0"]]] [37 :call "vs.macros/-fnth" [38 :var "a"] [39 :any "no-axiom +"]] [40 :var "found"]]]] [41 :var "found"]]]]]]]
-cost none :callee 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,15 +2,31 @@ vs-record 1
 name vs.analyzer/vs-opt-get
 source src/vs/analyzer.vs
 span sha256:3cbb68b03f8428731c010f21f632226a66a09ec13da07d46b25e145d2ce6384e 441
-module fn fn.wasm sha256:fdb4b62a53208e2194c2d91ca7a5034552cefd9e719e481ec779b397ff83ff14 1902 kind=1
+module fn fn.wasm sha256:6d69a94b9688d7125aa6c1bdd7930881ab715438926093ff58031ac1d21419f3 4988 kind=1
+module meta meta.wasm sha256:6e98ae0e820883986a61f03648b55b6c2248d38833720bed091182b5c3a9f897 689 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "less-than"
+leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/vs-kw-text"
-leaf fn 4 "values-equal"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.analyzer/vs-kw-text"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.core/num-add"
+leaf meta 0 "vs.analyzer/vs-opt-get"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-opt-get"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01start"
+leaf meta 11 "\x01k"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t3 :long t4] [:Join t1 t4 t3]] [:fn [[t0 t1 t2] [:any [:no-summary "form-nth"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-opt-get" ["form" "start" "k"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "m" [4 :if [5 :let "and__0" [6 :any "no-axiom <"] [7 :if [8 :var "and__0"] [9 :any "no-axiom form-map?"] [10 :var "and__0"]]] [11 :any "no-axiom form-nth"] [12 :const nil]] [13 :if [14 :var "m"] [15 :let "mn" [16 :any "no-axiom form-count"] [17 :loop [["i" [18 :const 0]]] [19 :if [20 :any "no-axiom <"] [21 :if [22 :any "no-axiom ="] [23 :any "no-axiom form-nth"] [24 :recur [25 :any "no-axiom +"]]] [26 :const nil]]]] [27 :loop [["i'1" [28 :var "start"]]] [29 :if [30 :any "no-axiom <"] [31 :if [32 :any "no-axiom ="] [33 :any "no-axiom form-nth"] [34 :recur [35 :any "no-axiom +"]]] [36 :const nil]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

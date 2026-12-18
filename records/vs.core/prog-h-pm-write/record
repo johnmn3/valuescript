@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-pm-write
 source src/vs/core.vs
-span sha256:e8becf882ef7f8bc2dcebfaa3b1506696d4ef021c36d22501d6c3ae752a52aef 407
+span sha256:d8f2a08b58ed7e2bca5ec4dd084af8c6b37c2d547245a14f344a43ac3c6451b3 447
 module fn fn.wasm sha256:8918123f836f57d0006696f6a01ebe1b98be62507e32dee363df378d636212e9 900 kind=1
+module meta meta.wasm sha256:418bb245f184b2e2eff682a94ee45ed64b6337a83104c53f3a5140b4a988b3fb 672 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "Cannot invoke \"java.io.Writer.write(String)\" because \"w\" is null"
@@ -14,9 +15,21 @@ leaf fn 7 "java.lang.IllegalArgumentException"
 leaf fn 8 "print-method: the writer is no java.io.Writer"
 leaf fn 9 "vs.core/rt-call2"
 leaf fn 10 "vs.core/rt-nil"
+leaf meta 0 "vs.core/prog-h-pm-write"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-pm-write"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01w"
+leaf meta 10 "\x01s"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-nil"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-pm-write" ["w" "s"] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :any "op throw"] [4 :let "h" [5 :any "no-axiom vs.core/rt-var-find"] [6 :if [7 :any "no-axiom vs.core/rt-nil?"] [8 :any "op throw"] [9 :let "_" [10 :any "no-axiom vs.core/rt-call2"] [11 :any "no-axiom vs.core/rt-nil"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

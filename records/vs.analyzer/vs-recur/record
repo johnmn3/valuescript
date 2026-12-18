@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/vs-recur
 source src/vs/analyzer.vs
 span sha256:6efdcc83feb6f9bbd89f53493a6b99f11f912aa90f756d0928451916a65e4aa1 1296
-module fn fn.wasm sha256:050154dada250de5cf4d1c294256cc98e529405bc625caeae26936eb3cdcff88 2241 kind=1
+module fn fn.wasm sha256:7d2b246660df964e833c759175926d25130b2f4dad2fb45f5b8e82917c0dd05f 2200 kind=1
+module meta meta.wasm sha256:0bb7434d2e459ba1556ea7fb6af3ac8031012d921af433b0d495ecdb6e1f35ac 702 kind=0
 leaf fn 0 "vs.analyzer/recur-refusal"
 leaf fn 1 "vs.analyzer/rtail"
 leaf fn 2 "lookup-value"
@@ -10,19 +11,34 @@ leaf fn 3 "deref"
 leaf fn 4 "Can only recur from tail position"
 leaf fn 5 "vs.analyzer/recur-arity"
 leaf fn 6 "form-count"
-leaf fn 7 "values-equal"
-leaf fn 8 "Mismatched argument count to recur, expected: "
-leaf fn 9 " args, got: "
-leaf fn 10 "str"
-leaf fn 11 "vs.analyzer/vs-compile-error!"
-leaf fn 12 "reset!"
-leaf fn 13 "vs.analyzer/vs-analyze-children"
-leaf fn 14 "java.lang.UnsupportedOperationException"
-leaf fn 15 "vs.analyzer/ns-op-throw"
-leaf fn 16 "vs.analyzer/vs-analyze"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil :string] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-recur-node"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-recur" ["form" "scope" "nsc" "opts"] [1 :let "m" [2 :call "vs.analyzer/recur-refusal" [3 :var "scope"]] [4 :let "m2" [5 :if [6 :any "no-axiom nil?"] [7 :if [8 :any "dom deref"] [9 :const nil] [10 :const :other]] [11 :var "m"]] [12 :let "_ac" [13 :if [14 :let "and__0" [15 :any "no-axiom nil?"] [16 :if [17 :var "and__0"] [18 :let "and__1" [19 :any "no-axiom not"] [20 :if [21 :var "and__1"] [22 :any "no-axiom not"] [23 :var "and__1"]]] [24 :var "and__0"]]] [25 :call "vs.analyzer/vs-compile-error!" [26 :any "no-axiom str"]] [27 :const nil]] [28 :if [29 :any "no-axiom nil?"] [30 :let "t" [31 :any "dom deref"] [32 :let "_" [33 :any "dom reset!"] [34 :let "node" [35 :call "vs.analyzer/make-recur-node" [36 :call "vs.analyzer/vs-analyze-children" [37 :var "form"] [38 :var "scope"] [39 :var "nsc"] [40 :var "opts"] [41 :const 1] [42 :const :true]]] [43 :let "_'1" [44 :any "dom reset!"] [45 :var "node"]]]]] [46 :call "vs.analyzer/vs-analyze" [47 :call "vs.analyzer/ns-op-throw" [48 :const :other] [49 :var "m2"]] [50 :var "scope"] [51 :var "nsc"] [52 :var "opts"]]]]]]]
-cost none :callee 2
+leaf fn 7 "vs.core/num-sub"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "Mismatched argument count to recur, expected: "
+leaf fn 10 " args, got: "
+leaf fn 11 "str"
+leaf fn 12 "vs.analyzer/vs-compile-error!"
+leaf fn 13 "reset!"
+leaf fn 14 "vs.analyzer/vs-analyze-children"
+leaf fn 15 "java.lang.UnsupportedOperationException"
+leaf fn 16 "vs.analyzer/ns-op-throw"
+leaf fn 17 "vs.analyzer/vs-analyze"
+leaf meta 0 "vs.analyzer/vs-recur"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-recur"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01nsc"
+leaf meta 12 "\x01opts"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-recur-node"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

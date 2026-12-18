@@ -2,17 +2,29 @@ vs-record 1
 name vs.analyzer/ty-var?
 source src/vs/analyzer.vs
 span sha256:1e7e65289b5565ef6f74f1f51208d66b2266d2e9ca603c97f4bb9a3e8bfaf42f 561
-module fn fn.wasm sha256:39563e11d184e739836967afd2a6d0517b4169a4d1552415fcf24e8344a5c268 986 kind=1
+module fn fn.wasm sha256:325051362d8e73551039e6f9b60da8a9c593dd61de412b7251c0cc549282903c 1457 kind=1
+module meta meta.wasm sha256:daf8223c5f05bbe9dba13c3395810fb4cca14d454ed57193beee4d36cbf5dc05 652 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "string?"
-leaf fn 2 "count"
-leaf fn 3 "charCodeAt"
-leaf fn 4 "values-equal"
-leaf fn 5 "less-or-equal"
+leaf fn 2 "vs.core/rt-count-raw"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "charCodeAt"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf meta 0 "vs.analyzer/ty-var?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-var?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] :boolean]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-var?" ["x"] [1 :if [2 :any "no-axiom string?"] [3 :if [4 :any "no-axiom <"] [5 :if [6 :any "no-axiom ="] [7 :let "n" [8 :any "no-axiom count"] [9 :loop [["i" [10 :const 1]]] [11 :if [12 :any "no-axiom <"] [13 :let "c" [14 :any "op interop"] [15 :if [16 :if [17 :any "no-axiom <="] [18 :any "no-axiom <="] [19 :const :false]] [20 :recur [21 :any "no-axiom +"]] [22 :const :false]]] [23 :const :true]]]] [24 :const :false]] [25 :const :false]] [26 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

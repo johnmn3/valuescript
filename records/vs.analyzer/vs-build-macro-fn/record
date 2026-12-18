@@ -1,40 +1,57 @@
 vs-record 1
 name vs.analyzer/vs-build-macro-fn
 source src/vs/analyzer.vs
-span sha256:fae4f8a64b12479a5af4dcc4ad59c361836f568e614436ea164f3d9aa0fa2cd9 2586
-module fn fn.wasm sha256:a3d27cbd6ebc17b20fd51df9e119695c2721aad0e23a59ce25d2dec35bc18aca 2957 kind=1
-module clo-0eb5a0cacc998e53 clo-0eb5a0cacc998e53.wasm sha256:0f64c67410773701af2d133ff6954aa24483f509243cece101fe2747db52adda 1831 kind=1 cid=clo-0eb5a0cacc998e53 capc=1 argc=1
+span sha256:c3c31a3c5042740c50da59937f4b5a1917b63ec11e5b61e8d7455ea326e33f9a 2598
+module fn fn.wasm sha256:dc2a52e1d4ce3d19912b585e389923d20039ffca9dc30029cc494a0a09a72274 3533 kind=1
+module clo-e90a6a6a27477eca clo-e90a6a6a27477eca.wasm sha256:4fce8c458986866ff19f698b35a8d1300754e135e8c3b8fc17e9504dd61f699f 2221 kind=1 cid=clo-e90a6a6a27477eca capc=1 argc=1
+module meta meta.wasm sha256:aa80dbc63bb98fef1558382c49bf22e2d2e25f5101c9b0949f9e3fa8e5d2028b 675 kind=0
 leaf fn 0 "js-length"
 leaf fn 1 "js-nth"
-leaf fn 2 "form-count"
-leaf fn 3 "greater-than"
-leaf fn 4 "vs.analyzer/reader-accum-new"
-leaf fn 5 "identity"
-leaf fn 6 "vs.analyzer/form-slice"
-leaf fn 7 "vs.analyzer/single-arity-shape"
-leaf fn 8 "vs.analyzer/accumulator-push"
-leaf fn 9 "clo-0eb5a0cacc998e53"
-leaf fn 10 "make-variadic-fn"
-leaf fn 11 "values-equal"
-leaf fn 12 "vs.analyzer/vs-build-single-arity"
-leaf fn 13 "\x02:expander"
-leaf fn 14 "get"
-leaf clo-0eb5a0cacc998e53 0 "count"
-leaf clo-0eb5a0cacc998e53 1 "vs.analyzer/reader-accum-new"
-leaf clo-0eb5a0cacc998e53 2 "nth"
-leaf clo-0eb5a0cacc998e53 3 "vs.analyzer/accumulator-push"
-leaf clo-0eb5a0cacc998e53 4 "vs.analyzer/form-slice"
-leaf clo-0eb5a0cacc998e53 5 "js-length"
-leaf clo-0eb5a0cacc998e53 6 "js-nth"
-leaf clo-0eb5a0cacc998e53 7 "vs.analyzer/arity-shape-rest-param"
-leaf clo-0eb5a0cacc998e53 8 "vs.analyzer/arity-shape-fixed-count"
-leaf clo-0eb5a0cacc998e53 9 "greater-or-equal"
-leaf clo-0eb5a0cacc998e53 10 "values-equal"
-leaf clo-0eb5a0cacc998e53 11 "vs.analyzer/expand-with-shape"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "form-count"
+leaf fn 4 "vs.core/num-gt"
+leaf fn 5 "vs.analyzer/reader-accum-new"
+leaf fn 6 "identity"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.analyzer/form-slice"
+leaf fn 9 "vs.analyzer/single-arity-shape"
+leaf fn 10 "vs.analyzer/accumulator-push"
+leaf fn 11 "clo-e90a6a6a27477eca"
+leaf fn 12 "make-variadic-fn"
+leaf fn 13 "vs.core/num-equals"
+leaf fn 14 "vs.analyzer/vs-build-single-arity"
+leaf fn 15 "\x02:expander"
+leaf fn 16 "get"
+leaf clo-e90a6a6a27477eca 0 "vs.core/rt-count-raw"
+leaf clo-e90a6a6a27477eca 1 "vs.core/char-count"
+leaf clo-e90a6a6a27477eca 2 "vs.analyzer/reader-accum-new"
+leaf clo-e90a6a6a27477eca 3 "vs.core/rt-lng-bits"
+leaf clo-e90a6a6a27477eca 4 "nth"
+leaf clo-e90a6a6a27477eca 5 "vs.analyzer/accumulator-push"
+leaf clo-e90a6a6a27477eca 6 "vs.analyzer/form-slice"
+leaf clo-e90a6a6a27477eca 7 "js-length"
+leaf clo-e90a6a6a27477eca 8 "vs.core/num-ge"
+leaf clo-e90a6a6a27477eca 9 "js-nth"
+leaf clo-e90a6a6a27477eca 10 "vs.analyzer/arity-shape-rest-param"
+leaf clo-e90a6a6a27477eca 11 "vs.analyzer/arity-shape-fixed-count"
+leaf clo-e90a6a6a27477eca 12 "vs.core/num-equals"
+leaf clo-e90a6a6a27477eca 13 "vs.core/num-sub"
+leaf clo-e90a6a6a27477eca 14 "vs.analyzer/expand-with-shape"
+leaf meta 0 "vs.analyzer/vs-build-macro-fn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-build-macro-fn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-from-args
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-build-macro-fn" ["form"] [1 :let "n" [2 :any "no-axiom js-length"] [3 :let "i1" [4 :if [5 :any "no-axiom js-string?"] [6 :const 3] [7 :const 2]] [8 :let "idx" [9 :if [10 :any "no-axiom form-map?"] [11 :any "no-axiom +"] [12 :var "i1"]] [13 :let "first-f" [14 :any "no-axiom js-nth"] [15 :if [16 :let "and__0" [17 :any "no-axiom form-list?"] [18 :if [19 :var "and__0"] [20 :let "and__1" [21 :any "no-axiom >"] [22 :if [23 :var "and__1"] [24 :any "no-axiom form-vector?"] [25 :var "and__1"]]] [26 :var "and__0"]]] [27 :let "arities" [28 :call "vs.analyzer/reader-accum-new"] [29 :let "_" [30 :loop [["a" [31 :var "idx"]]] [32 :if [33 :any "no-axiom <"] [34 :let "_'1" [35 :let "ar" [36 :any "no-axiom js-nth"] [37 :if [38 :let "and__0'1" [39 :any "no-axiom form-list?"] [40 :if [41 :var "and__0'1"] [42 :any "no-axiom form-vector?"] [43 :var "and__0'1"]]] [44 :let "built" [45 :call "vs.analyzer/single-arity-shape" [46 :any "no-axiom form-nth"] [47 :call "vs.analyzer/form-slice" [48 :var "ar"] [49 :const 1]]] [50 :if [51 :var "built"] [52 :call "vs.analyzer/accumulator-push" [53 :var "arities"] [54 :var "built"]] [55 :const nil]]] [56 :const nil]]] [57 :recur [58 :any "no-axiom +"]]] [59 :const nil]]] [60 :let "multi" [61 :fn []] [62 :if [63 :any "no-axiom ="] [64 :const nil] [65 :var "multi"]]]]] [66 :if [67 :any "no-axiom not"] [68 :const nil] [69 :let "built'1" [70 :call "vs.analyzer/vs-build-single-arity" [71 :var "first-f"] [72 :call "vs.analyzer/form-slice" [73 :var "form"] [74 :any "no-axiom +"]]] [75 :if [76 :any "no-axiom nil?"] [77 :const nil] [78 :any "dom get"]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

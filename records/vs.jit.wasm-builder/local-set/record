@@ -2,15 +2,30 @@ vs-record 1
 name vs.jit.wasm-builder/local-set
 source src/vs/jit/wasm_builder.vs
 span sha256:0e2652e43d7e6a68a0268735d02a605dcc349f4e3fd502a54737d7d5056ddcbd 88
-module fn fn.wasm sha256:ec1a9c15ed780162b9fd709fbeb56a0db3ab7fb16e24d10b69aaa2d11f05d82f 792 kind=1
+module fn fn.wasm sha256:7f464a7bca8f7acb02590dd63a29599b1ef5885db88ece66c3b71e093957fb86 1329 kind=1
+module meta meta.wasm sha256:b57564a40b89ddd84e0a9bfa375d9978f040b9128dc6be3dd4ff2b7368a52fa2 688 kind=0
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 leaf fn 1 "vs.core/rt-drop-own"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "\x02:ok"
+leaf fn 4 "vs.core/num-bnot"
+leaf meta 0 "vs.jit.wasm-builder/local-set"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-builder"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01local-set"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01slot"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit.wasm-builder/wasm-buffer-uleb
-type 1 [:all [t0 t1] [[:Join t1 :long :long]] [:fn [[t0 t1] :keyword]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-builder/local-set" ["mb" "slot"] [1 :let "_" [2 :any "no-axiom vs.core/rt-drop-own"] [3 :let "_'1" [4 :call "vs.jit.wasm-builder/wasm-buffer-uleb" [5 :var "mb"] [6 :var "slot"]] [7 :const :kw]]]]
-cost none :any 2
+type 1 [:all [t0] [] [:fn [[t0 :long] :keyword]]]
+typed 0 any,long>any fn$t0
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

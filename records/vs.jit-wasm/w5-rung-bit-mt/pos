@@ -1,15 +1,26 @@
 == fn
 vs-pos 1 relative
-b0+15 2 2 11 2 38 vs.jit-wasm/w5-rung-long-n
-b0+259 2 2 3 3 99
-b0+261 2 3 14 3 21
-b0+273 2 3 9 3 90 and
-b0+359 2 3 27 3 43 vs.jit-wasm/w5-static?
-b0+378 2 3 22 3 44
-b0+459 2 3 9 3 90 and
-b0+545 2 3 45 3 54 vs.jit-wasm/w5-f3i?
-b0+779 2 3 9 3 90 and
-b0+865 2 3 55 3 89 vs.jit-wasm/w5-rung-bit-door-ok-n
-b0+1098 2 3 9 3 90 and
-b0+1190 2 3 5 3 98
-b0+1199 0 0 0 0 0
+b0+126 2 2 3 3 99
+b0+690 2 3 14 3 21
+b0+696 2 3 9 3 90 and
+b0+702 2 3 27 3 43 vs.jit-wasm/w5-static?
+b0+1058 2 3 22 3 44
+b0+1059 2 3 9 3 90 and
+b0+1065 2 3 45 3 54 vs.jit-wasm/w5-f3i?
+b0+1380 2 3 9 3 90 and
+b0+1386 2 3 55 3 89 vs.jit-wasm/w5-rung-bit-door-ok-n
+b0+1935 2 3 9 3 90 and
+b0+2033 2 3 5 3 98
+b0+2075 0 0 0 0 0
+b0+2076 2 2 3 3 99
+b0+3577 2 3 14 3 21
+b0+3583 2 3 9 3 90 and
+b0+3589 2 3 27 3 43 vs.jit-wasm/w5-static?
+b0+3945 2 3 22 3 44
+b0+3946 2 3 9 3 90 and
+b0+3952 2 3 45 3 54 vs.jit-wasm/w5-f3i?
+b0+4267 2 3 9 3 90 and
+b0+4273 2 3 55 3 89 vs.jit-wasm/w5-rung-bit-door-ok-n
+b0+5746 2 3 9 3 90 and
+b0+5844 2 3 5 3 98
+b0+5886 0 0 0 0 0

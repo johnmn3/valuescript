@@ -1,3 +1,5 @@
+clojure.core/merge
+list
 nil?
 nth
 str
@@ -9,6 +11,10 @@ vs.analyzer/zh-sp-l4
 vs.analyzer/zh-sp-u
 vs.analyzer/zh-sp-vsq
 vs.analyzer/zh-sym
+vs.core/prog-h-def-meta!
 vs.core/rt-ch-code
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.reader-host/sym

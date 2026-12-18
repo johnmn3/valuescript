@@ -2,16 +2,29 @@ vs-record 1
 name vs.analyzer/eo-frame-cell?
 source src/vs/analyzer.vs
 span sha256:e0066c47ae2baddcf48fb18c2a0d1afbca95bad9a8ea119d95aea60efada65a4 187
-module fn fn.wasm sha256:4048af36dca51f1364dfdd5216fdd3b581ea92bc49f1c23aacb49304e52492fa 662 kind=1
+module fn fn.wasm sha256:1c842e0c7bdb210bfcfb96e55bdc21e22f9c2b331a45d2b4bb3cfb4497eae4ce 1305 kind=1
+module meta meta.wasm sha256:662022824beded0a2e03cebadf56c2540c1062dce6ad53eb5adf24a7491194c2 666 kind=0
 leaf fn 0 "nth"
-leaf fn 1 "values-equal"
-leaf fn 2 ""
-leaf fn 3 "vs.analyzer/eo-rk"
-leaf fn 4 "lookup-value"
-leaf fn 5 "deref"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 ""
+leaf fn 4 "vs.analyzer/eo-rk"
+leaf fn 5 "lookup-value"
+leaf fn 6 "deref"
+leaf meta 0 "vs.analyzer/eo-frame-cell?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-frame-cell?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [[:Seqable t0 :long]] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-frame-cell?" ["a"] [1 :if [2 :any "no-axiom ="] [3 :if [4 :any "no-axiom ="] [5 :any "no-axiom ="] [6 :const :false]] [7 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

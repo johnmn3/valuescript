@@ -1,11 +1,9 @@
 == fn
 vs-pos 1 relative
-b0+9 2 4 3 6 19
-b0+15 2 4 34 4 49
-b0+21 2 5 17 5 110
-b0+23 2 5 40 5 107
-b0+25 2 5 62 5 104
-b0+39 2 5 40 5 107
-b0+47 2 5 17 5 110
-b0+55 2 4 3 6 19
-b0+63 0 0 0 0 0
+b0+11 2 4 34 4 49
+b0+17 2 4 3 6 19 vs.compiler-utils/dsl-list6
+b0+19 2 5 62 5 104 vs.compiler-utils/dsl-list4
+b0+33 2 5 40 5 107 vs.compiler-utils/dsl-list3
+b0+47 2 5 17 5 110 vs.compiler-utils/dsl-list3
+b0+61 2 4 3 6 19 vs.compiler-utils/dsl-list6
+b0+81 0 0 0 0 0

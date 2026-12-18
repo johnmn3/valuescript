@@ -1,86 +1,86 @@
 == fn
 vs-pos 1 relative
-b0+11 2 2 10 2 29
-b0+17 2 2 7 2 32
-b0+51 2 2 3 13 23
-b0+58 2 4 14 4 36
-b0+64 2 4 5 13 22
-b0+66 2 4 39 4 58 vs.jit-wasm/ir-call-argc
-b0+227 2 4 5 13 22
-b0+229 2 6 9 6 34
-b0+317 2 5 7 13 21 cond
-b0+319 2 7 16 7 23
-b0+329 2 7 11 8 84 and
-b0+415 2 7 40 7 57 vs.jit-wasm/call-arg
-b0+460 2 7 27 7 58
-b0+476 2 7 40 7 57 vs.jit-wasm/call-arg
-b0+521 2 7 27 7 58
-b0+533 2 7 40 7 57 vs.jit-wasm/call-arg
-b0+578 2 7 27 7 58
-b0+585 2 7 40 7 57 vs.jit-wasm/call-arg
-b0+630 2 7 27 7 58
-b0+635 2 7 24 7 70
-b0+649 2 7 11 8 84 and
-b0+735 2 7 90 7 107 vs.jit-wasm/call-arg
-b0+780 2 7 71 7 108 vs.jit-wasm/w5-field-code-ok?
-b0+1445 2 7 11 8 84 and
-b0+1531 2 8 32 8 49 vs.jit-wasm/call-arg
-b0+1576 2 8 19 8 50
-b0+1592 2 8 32 8 49 vs.jit-wasm/call-arg
-b0+1637 2 8 19 8 50
-b0+1649 2 8 32 8 49 vs.jit-wasm/call-arg
-b0+1694 2 8 19 8 50
-b0+1701 2 8 32 8 49 vs.jit-wasm/call-arg
-b0+1746 2 8 19 8 50
-b0+1751 2 8 16 8 62
-b0+1765 2 7 11 8 84 and
-b0+1851 2 8 67 8 80
-b0+1857 2 8 63 8 83
-b0+1865 2 7 11 8 84 and
-b0+1881 2 5 7 13 21 cond
-b0+1882 2 9 9 9 35
-b0+1970 2 5 7 13 21 cond
-b0+1972 2 10 16 10 23
-b0+1982 2 10 11 12 84 and
-b0+2068 2 10 40 10 57 vs.jit-wasm/call-arg
-b0+2113 2 10 27 10 58
-b0+2129 2 10 40 10 57 vs.jit-wasm/call-arg
-b0+2174 2 10 27 10 58
-b0+2186 2 10 40 10 57 vs.jit-wasm/call-arg
-b0+2231 2 10 27 10 58
-b0+2238 2 10 40 10 57 vs.jit-wasm/call-arg
-b0+2283 2 10 27 10 58
-b0+2288 2 10 24 10 70
-b0+2302 2 10 11 12 84 and
-b0+2388 2 10 90 10 107 vs.jit-wasm/call-arg
-b0+2433 2 10 71 10 108 vs.jit-wasm/w5-field-code-ok?
-b0+3098 2 10 11 12 84 and
-b0+3184 2 11 32 11 49 vs.jit-wasm/call-arg
-b0+3229 2 11 19 11 50
-b0+3245 2 11 32 11 49 vs.jit-wasm/call-arg
-b0+3290 2 11 19 11 50
-b0+3302 2 11 32 11 49 vs.jit-wasm/call-arg
-b0+3347 2 11 19 11 50
-b0+3354 2 11 32 11 49 vs.jit-wasm/call-arg
-b0+3399 2 11 19 11 50
-b0+3404 2 11 16 11 62
-b0+3418 2 10 11 12 84 and
-b0+3504 2 11 82 11 99 vs.jit-wasm/call-arg
-b0+3549 2 11 63 11 100 vs.jit-wasm/w5-field-code-ok?
-b0+4214 2 10 11 12 84 and
-b0+4300 2 12 32 12 49 vs.jit-wasm/call-arg
-b0+4345 2 12 19 12 50
-b0+4361 2 12 32 12 49 vs.jit-wasm/call-arg
-b0+4406 2 12 19 12 50
-b0+4418 2 12 32 12 49 vs.jit-wasm/call-arg
-b0+4463 2 12 19 12 50
-b0+4470 2 12 32 12 49 vs.jit-wasm/call-arg
-b0+4515 2 12 19 12 50
-b0+4520 2 12 16 12 62
-b0+4534 2 10 11 12 84 and
-b0+4620 2 12 67 12 80
-b0+4626 2 12 63 12 83
-b0+4634 2 10 11 12 84 and
-b0+4658 2 5 7 13 21 cond
-b0+4665 2 2 3 13 23
-b0+4666 0 0 0 0 0
+b0+39 2 2 10 2 29
+b0+45 2 2 7 2 32
+b0+133 2 2 3 13 23
+b0+140 2 4 14 4 36
+b0+146 2 4 5 13 22
+b0+148 2 4 39 4 58 vs.jit-wasm/ir-call-argc
+b0+309 2 4 5 13 22
+b0+311 2 6 9 6 34
+b0+399 2 5 7 13 21 cond
+b0+401 2 7 16 7 23
+b0+748 2 7 11 8 84 and
+b0+754 2 7 40 7 57 vs.jit-wasm/call-arg
+b0+799 2 7 27 7 58
+b0+815 2 7 40 7 57 vs.jit-wasm/call-arg
+b0+860 2 7 27 7 58
+b0+872 2 7 40 7 57 vs.jit-wasm/call-arg
+b0+917 2 7 27 7 58
+b0+924 2 7 40 7 57 vs.jit-wasm/call-arg
+b0+969 2 7 27 7 58
+b0+974 2 7 24 7 70
+b0+988 2 7 11 8 84 and
+b0+1074 2 7 90 7 107 vs.jit-wasm/call-arg
+b0+1119 2 7 71 7 108 vs.jit-wasm/w5-field-code-ok?
+b0+2062 2 7 11 8 84 and
+b0+2148 2 8 32 8 49 vs.jit-wasm/call-arg
+b0+2193 2 8 19 8 50
+b0+2209 2 8 32 8 49 vs.jit-wasm/call-arg
+b0+2254 2 8 19 8 50
+b0+2266 2 8 32 8 49 vs.jit-wasm/call-arg
+b0+2311 2 8 19 8 50
+b0+2318 2 8 32 8 49 vs.jit-wasm/call-arg
+b0+2363 2 8 19 8 50
+b0+2368 2 8 16 8 62
+b0+2382 2 7 11 8 84 and
+b0+2468 2 8 67 8 80
+b0+2474 2 8 63 8 83
+b0+2482 2 7 11 8 84 and
+b0+2500 2 5 7 13 21 cond
+b0+2501 2 9 9 9 35
+b0+2589 2 5 7 13 21 cond
+b0+2591 2 10 16 10 23
+b0+2938 2 10 11 12 84 and
+b0+2944 2 10 40 10 57 vs.jit-wasm/call-arg
+b0+2989 2 10 27 10 58
+b0+3005 2 10 40 10 57 vs.jit-wasm/call-arg
+b0+3050 2 10 27 10 58
+b0+3062 2 10 40 10 57 vs.jit-wasm/call-arg
+b0+3107 2 10 27 10 58
+b0+3114 2 10 40 10 57 vs.jit-wasm/call-arg
+b0+3159 2 10 27 10 58
+b0+3164 2 10 24 10 70
+b0+3178 2 10 11 12 84 and
+b0+3264 2 10 90 10 107 vs.jit-wasm/call-arg
+b0+3309 2 10 71 10 108 vs.jit-wasm/w5-field-code-ok?
+b0+4252 2 10 11 12 84 and
+b0+4338 2 11 32 11 49 vs.jit-wasm/call-arg
+b0+4383 2 11 19 11 50
+b0+4399 2 11 32 11 49 vs.jit-wasm/call-arg
+b0+4444 2 11 19 11 50
+b0+4456 2 11 32 11 49 vs.jit-wasm/call-arg
+b0+4501 2 11 19 11 50
+b0+4508 2 11 32 11 49 vs.jit-wasm/call-arg
+b0+4553 2 11 19 11 50
+b0+4558 2 11 16 11 62
+b0+4572 2 10 11 12 84 and
+b0+4658 2 11 82 11 99 vs.jit-wasm/call-arg
+b0+4703 2 11 63 11 100 vs.jit-wasm/w5-field-code-ok?
+b0+5646 2 10 11 12 84 and
+b0+5732 2 12 32 12 49 vs.jit-wasm/call-arg
+b0+5777 2 12 19 12 50
+b0+5793 2 12 32 12 49 vs.jit-wasm/call-arg
+b0+5838 2 12 19 12 50
+b0+5850 2 12 32 12 49 vs.jit-wasm/call-arg
+b0+5895 2 12 19 12 50
+b0+5902 2 12 32 12 49 vs.jit-wasm/call-arg
+b0+5947 2 12 19 12 50
+b0+5952 2 12 16 12 62
+b0+5966 2 10 11 12 84 and
+b0+6052 2 12 67 12 80
+b0+6058 2 12 63 12 83
+b0+6066 2 10 11 12 84 and
+b0+6092 2 5 7 13 21 cond
+b0+6099 2 2 3 13 23
+b0+6100 0 0 0 0 0

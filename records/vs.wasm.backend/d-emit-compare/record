@@ -2,19 +2,38 @@ vs-record 1
 name vs.wasm.backend/d-emit-compare
 source src/vs/wasm/backend.vs
 span sha256:d7b22ac1a1ab13bed69c281c5819ef96735e6ae1572d009f628f36acc9982b87 379
-module fn fn.wasm sha256:8c84c3e277220955bf1d0e9738ad626b5514239d0babb6fff8784d1bc2208482 740 kind=1
+module fn fn.wasm sha256:34d6668c1fa072a467ca40b801cbf206150eaca526b05a36efabde3a01452715 1952 kind=1
+module meta meta.wasm sha256:e87a3ae672b4e94e2f110d19ea2066dd4f8a29184ef343b6103c7bbe6c4d67b2 983 kind=0
 leaf fn 0 "<"
-leaf fn 1 "values-equal"
-leaf fn 2 "\x01wasm\x00<"
-leaf fn 3 ">"
-leaf fn 4 "\x01wasm\x00>"
-leaf fn 5 "<="
-leaf fn 6 "\x01wasm\x00<="
-leaf fn 7 "\x01wasm\x00>="
-leaf fn 8 "vs.compiler-utils/dsl-list3"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-emit-compare" ["name" "a" "b"] [1 :call "vs.compiler-utils/dsl-list3" [2 :if [3 :any "no-axiom ="] [4 :any "op quote"] [5 :if [6 :any "no-axiom ="] [7 :any "op quote"] [8 :if [9 :any "no-axiom ="] [10 :any "op quote"] [11 :any "op quote"]]]] [12 :var "a"] [13 :var "b"]]]
-cost none :any 3
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "\x01wasm\x00<"
+leaf fn 4 ">"
+leaf fn 5 "\x01wasm\x00>"
+leaf fn 6 "<="
+leaf fn 7 "\x01wasm\x00<="
+leaf fn 8 "\x01wasm\x00>="
+leaf fn 9 "vs.core/rt-flist3"
+leaf meta 0 "vs.wasm.backend/d-emit-compare"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-emit-compare"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-compare: the numeric compare `name` (< > <= >=) over the operand forms a b \xe2\x80\x94 i32.lt_s \xe2\x80\xa6 at i32 operands,\x0a   f64.lt \xe2\x80\xa6 at f64 (the DSL head is type-generic: the operands' type picks the instruction, as mt picks it there)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01name"
+leaf meta 12 "\x01a"
+leaf meta 13 "\x01b"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list3
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

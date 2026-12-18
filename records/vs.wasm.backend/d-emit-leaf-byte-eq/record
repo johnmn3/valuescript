@@ -2,34 +2,57 @@ vs-record 1
 name vs.wasm.backend/d-emit-leaf-byte-eq
 source src/vs/wasm/backend.vs
 span sha256:a2ff8dded362ec637eeecfd6cef45ec58a360187e095bbbe3d3e178ef976f5b0 1353
-module fn fn.wasm sha256:ab666bff51f9572d469853bae6783d1e3c4377c0c97b1cc0a89a9b76f0464cb3 1076 kind=1
+module fn fn.wasm sha256:5756886899a38b221e2ba92fc2d270028273e38bcdfdaca91114580c70ea9c17 1114 kind=1
+module meta meta.wasm sha256:98bdec7e6e3b47c0c12dd99508d75fb700975cfa0886687344621a66d06fcf29 991 kind=0
 leaf fn 0 "l"
 leaf fn 1 "str"
 leaf fn 2 "vs.reader-host/sym"
-leaf fn 3 "\x01wasm\x00do"
-leaf fn 4 "\x01wasm\x00set!"
-leaf fn 5 "vs.compiler-utils/dsl-list3"
-leaf fn 6 "\x01wasm\x00block"
-leaf fn 7 "\x01lbe-done"
-leaf fn 8 "\x01wasm\x00br-if"
-leaf fn 9 "\x01wasm\x00not="
-leaf fn 10 "\x01wasm\x00i32-load"
-leaf fn 11 "\x02:offset"
-leaf fn 12 "vs.compiler-utils/dsl-list4"
-leaf fn 13 "\x01wasm\x00loop"
-leaf fn 14 "\x01lbe-scan"
-leaf fn 15 "\x01wasm\x00when"
-leaf fn 16 "\x01wasm\x00>="
-leaf fn 17 "\x01wasm\x00br"
-leaf fn 18 "vs.compiler-utils/dsl-list2"
-leaf fn 19 "\x01wasm\x00i32-load8-u"
-leaf fn 20 "\x01wasm\x00+"
-leaf fn 21 "vs.compiler-utils/dsl-list6"
-leaf fn 22 "vs.compiler-utils/dsl-list5"
+leaf fn 3 "\x01wasm\x00set!"
+leaf fn 4 "vs.core/rt-flist3"
+leaf fn 5 "\x01wasm\x00i32-load"
+leaf fn 6 "\x02:offset"
+leaf fn 7 "vs.core/rt-flist4"
+leaf fn 8 "\x01wasm\x00not="
+leaf fn 9 "\x01wasm\x00br-if"
+leaf fn 10 "\x01lbe-done"
+leaf fn 11 "\x01wasm\x00>="
+leaf fn 12 "\x01wasm\x00br"
+leaf fn 13 "vs.core/rt-flist2"
+leaf fn 14 "\x01wasm\x00when"
+leaf fn 15 "\x01wasm\x00+"
+leaf fn 16 "\x01wasm\x00i32-load8-u"
+leaf fn 17 "\x01lbe-scan"
+leaf fn 18 "\x01wasm\x00loop"
+leaf fn 19 "vs.core/rt-flist6"
+leaf fn 20 "\x01wasm\x00block"
+leaf fn 21 "vs.core/rt-flist5"
+leaf fn 22 "\x01wasm\x00do"
+leaf meta 0 "vs.wasm.backend/d-emit-leaf-byte-eq"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-emit-leaf-byte-eq"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-leaf-byte-eq: byte-compare the STRING_LEAFs held in locals la / lb (len@+16, bytes@+24), the 0/1 verdict\x0a   written to local sout, sj the byte index \xe2\x80\x94 a statement (void blocks, nothing left on the stack)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01la"
+leaf meta 12 "\x01lb"
+leaf meta 13 "\x01sj"
+leaf meta 14 "\x01sout"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list4
+inline vs.compiler-utils/dsl-list5
+inline vs.compiler-utils/dsl-list6
 inline vs.wasm.backend/lsym
-type 1 [:fn [[:string :string :string :string] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-emit-leaf-byte-eq" ["la" "lb" "sj" "sout"] [1 :let "a" [2 :call "vs.wasm.backend/lsym" [3 :var "la"]] [4 :let "b" [5 :call "vs.wasm.backend/lsym" [6 :var "lb"]] [7 :let "j" [8 :call "vs.wasm.backend/lsym" [9 :var "sj"]] [10 :let "o" [11 :call "vs.wasm.backend/lsym" [12 :var "sout"]] [13 :call "vs.compiler-utils/dsl-list3" [14 :any "op quote"] [15 :call "vs.compiler-utils/dsl-list3" [16 :any "op quote"] [17 :var "o"] [18 :const 0]] [19 :call "vs.compiler-utils/dsl-list5" [20 :any "op quote"] [21 :any "op quote"] [22 :call "vs.compiler-utils/dsl-list3" [23 :any "op quote"] [24 :any "op quote"] [25 :call "vs.compiler-utils/dsl-list3" [26 :any "op quote"] [27 :call "vs.compiler-utils/dsl-list4" [28 :any "op quote"] [29 :var "a"] [30 :const :kw] [31 :const 16]] [32 :call "vs.compiler-utils/dsl-list4" [33 :any "op quote"] [34 :var "b"] [35 :const :kw] [36 :const 16]]]] [37 :call "vs.compiler-utils/dsl-list3" [38 :any "op quote"] [39 :var "j"] [40 :const 0]] [41 :call "vs.compiler-utils/dsl-list6" [42 :any "op quote"] [43 :any "op quote"] [44 :call "vs.compiler-utils/dsl-list4" [45 :any "op quote"] [46 :call "vs.compiler-utils/dsl-list3" [47 :any "op quote"] [48 :var "j"] [49 :call "vs.compiler-utils/dsl-list4" [50 :any "op quote"] [51 :var "a"] [52 :const :kw] [53 :const 16]]] [54 :call "vs.compiler-utils/dsl-list3" [55 :any "op quote"] [56 :var "o"] [57 :const 1]] [58 :call "vs.compiler-utils/dsl-list2" [59 :any "op quote"] [60 :any "op quote"]]] [61 :call "vs.compiler-utils/dsl-list3" [62 :any "op quote"] [63 :any "op quote"] [64 :call "vs.compiler-utils/dsl-list3" [65 :any "op quote"] [66 :call "vs.compiler-utils/dsl-list4" [67 :any "op quote"] [68 :call "vs.compiler-utils/dsl-list3" [69 :any "op quote"] [70 :var "a"] [71 :var "j"]] [72 :const :kw] [73 :const 24]] [74 :call "vs.compiler-utils/dsl-list4" [75 :any "op quote"] [76 :call "vs.compiler-utils/dsl-list3" [77 :any "op quote"] [78 :var "b"] [79 :var "j"]] [80 :const :kw] [81 :const 24]]]] [82 :call "vs.compiler-utils/dsl-list3" [83 :any "op quote"] [84 :var "j"] [85 :call "vs.compiler-utils/dsl-list3" [86 :any "op quote"] [87 :var "j"] [88 :const 1]]] [89 :call "vs.compiler-utils/dsl-list2" [90 :any "op quote"] [91 :any "op quote"]]]]]]]]]]
-cost none :callee 2
+type 1 [:fn [[:string :string :string :string] [:any [:no-summary "vs.core/rt-flist3"]]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

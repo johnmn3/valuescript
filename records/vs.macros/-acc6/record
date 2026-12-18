@@ -3,12 +3,31 @@ name vs.macros/-acc6
 source src/vs/macros.vs
 span sha256:71c242cdfff9fa4464e039f5e59e6b5f494aaef09b402ea9991f811b7ba7fc72 89
 module fn fn.wasm sha256:ea0f7c4375299cc0468e243a71fe391a8cf5076debcd8edad7851bbce55f9ad6 448 kind=1
+module meta meta.wasm sha256:d29ebfeba8cb96d9f8ef881fd66b4e06d421cefdb1cce6501ef3f6125695f734 765 kind=0
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.kernel-collections/reader_accum_push"
+leaf meta 0 "vs.macros/-acc6"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-acc6"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "\x01c"
+leaf meta 12 "\x01d"
+leaf meta 13 "\x01e"
+leaf meta 14 "\x01f"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "\x02:private"
+leaf meta 17 "zipmap"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc5
 type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 t2 t3 t4 t5] [:any [:no-summary "vs.kernel-collections/reader_accum_push"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-acc6" ["a" "b" "c" "d" "e" "f"] [1 :call "vs.kernel-collections/reader_accum_push" [2 :call "vs.macros/-acc5" [3 :var "a"] [4 :var "b"] [5 :var "c"] [6 :var "d"] [7 :var "e"]] [8 :var "f"]]]
-cost none :callee 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

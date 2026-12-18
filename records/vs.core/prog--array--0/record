@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog--array--0
 source src/vs/core.vs
-span sha256:a0477f4c7fb1d5d1b87d90736903df95bd07501c1448813de86e44e8e9624971 52
+span sha256:b00b55ec7944846193e42b923c053bb4a89a6bbb49ae5d7ce241281e3fcd0a04 60
 module fn fn.wasm sha256:6770aac3e54313eb19f2a1c75fdaac7e6dcfb710b10c6aa4a456652f3861b1bb 600 kind=1
+module meta meta.wasm sha256:a05a311143f4ca454b5a26f016816464798e53842e1d9be81990d238b0b45aae 642 kind=0
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/rt-arr-kind!"
 leaf fn 2 "vs.core/rt-atom-new"
@@ -14,10 +15,20 @@ leaf fn 7 "pc"
 leaf fn 8 "n"
 leaf fn 9 "vs.core/rt-seqn"
 leaf fn 10 "vs.core/rt-atom-meta-set!"
+leaf meta 0 "vs.core/prog--array--0"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--array--0"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ea-new
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-atom-new"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--array--0" [] [1 :any "no-axiom vs.core/prog-h-ea-new"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

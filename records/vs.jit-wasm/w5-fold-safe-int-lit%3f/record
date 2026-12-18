@@ -2,18 +2,31 @@ vs-record 1
 name vs.jit-wasm/w5-fold-safe-int-lit?
 source src/vs/jit_wasm.vs
 span sha256:dec85fb4f6631aa77e47821000a1c1b52d29754268391365ee7ea74c2d207ce1 199
-module fn fn.wasm sha256:c95d51012d9e66d9128c34827ea4d89be9bfd038e73947bc254e85ddc82a6a2e 819 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:58fce62116f6904ebd3a7883407827c52566903d2d2dba0ef3679504c52b2957 1122 kind=1
+module meta meta.wasm sha256:0e8970c7d97bf1f3d77aea40fe3267cc28e9a48a9d5d839e188697c22a5bc838 683 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "kind"
 leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "value"
-leaf fn 4 "greater-or-equal"
-leaf fn 5 "less-or-equal"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "value"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "vs.core/num-le"
+leaf meta 0 "vs.jit-wasm/w5-fold-safe-int-lit?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-fold-safe-int-lit?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-lit-int
 inline vs.jit-wasm/ir-lit-kind
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-fold-safe-int-lit?" ["node"] [1 :if [2 :any "no-axiom ="] [3 :if [4 :any "no-axiom ="] [5 :let "v" [6 :call "vs.jit-wasm/ir-lit-int" [7 :var "node"]] [8 :let "and__0" [9 :any "no-axiom >="] [10 :if [11 :var "and__0"] [12 :any "no-axiom <="] [13 :var "and__0"]]]] [14 :const :false]] [15 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

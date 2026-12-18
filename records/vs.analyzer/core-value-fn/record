@@ -2,19 +2,32 @@ vs-record 1
 name vs.analyzer/core-value-fn
 source src/vs/analyzer.vs
 span sha256:095d69e3a651ed0c035c2e55b9e346c3667bb9b458327b0cafde87396cc021d5 227
-module fn fn.wasm sha256:20f039d508df96707222d90796098b2372af3bf0e8c42e2e6f432f6bf0ecf156 892 kind=1
+module fn fn.wasm sha256:264d8590d92a172f8ac3f06e4c60d23d9315652c70dc4154b555a27016dd5e9b 2436 kind=1
+module meta meta.wasm sha256:fc26e134f8a9dc76959a56e9d144d974e8cf00c7f133d756939cc5479785b152 665 kind=0
 leaf fn 0 "print-method"
-leaf fn 1 "values-equal"
-leaf fn 2 "print-method-mfn"
-leaf fn 3 "print-dup"
-leaf fn 4 "print-dup-mfn"
-leaf fn 5 "default-data-readers"
-leaf fn 6 "default-data-readers-map"
-leaf fn 7 "Inst"
-leaf fn 8 "inst-protocol"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "print-method-mfn"
+leaf fn 4 "print-dup"
+leaf fn 5 "print-dup-mfn"
+leaf fn 6 "default-data-readers"
+leaf fn 7 "default-data-readers-map"
+leaf fn 8 "Inst"
+leaf fn 9 "inst-protocol"
+leaf meta 0 "vs.analyzer/core-value-fn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01core-value-fn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:or :nil :string]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/core-value-fn" ["nm"] [1 :if [2 :any "no-axiom ="] [3 :const :other] [4 :if [5 :any "no-axiom ="] [6 :const :other] [7 :if [8 :any "no-axiom ="] [9 :const :other] [10 :if [11 :any "no-axiom ="] [12 :const :other] [13 :const nil]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

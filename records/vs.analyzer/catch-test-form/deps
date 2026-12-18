@@ -1,6 +1,7 @@
->
+clojure.core/merge
 form-count
 form-nth
+list
 nil?
 not
 reader-symbol?
@@ -13,6 +14,11 @@ vs.analyzer/make-list
 vs.analyzer/try-default-catch?
 vs.analyzer/try-show
 vs.analyzer/vs-compile-error!
+vs.core/num-gt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core
 vs.reader-host/sym

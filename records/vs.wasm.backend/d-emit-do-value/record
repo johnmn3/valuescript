@@ -2,25 +2,56 @@ vs-record 1
 name vs.wasm.backend/d-emit-do-value
 source src/vs/wasm/backend.vs
 span sha256:16fdde144c37960728d51ac969ed4df3677dbd89011371a4377ecec6a2253ec2 415
-module fn fn.wasm sha256:4ab21079bf0bd10199b41be9214da070e6baf3818ece539f5127301a1333202a 1131 kind=1
-module clo-ebfd656133fd7001 clo-ebfd656133fd7001.wasm sha256:31ef152cd6f47dd51ba763cd80ec42df65941e8d1c29edb773d991b731fbf56a 395 kind=1 cid=clo-ebfd656133fd7001 capc=3 argc=1
-leaf fn 0 "vs.jit-wasm/forms-count"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.compiler-utils/pair"
-leaf fn 3 "clo-ebfd656133fd7001"
-leaf fn 4 "vs.compiler-utils/form-range"
-leaf fn 5 "vs.jit-wasm/forms-nth"
-leaf fn 6 "vs.wasm.backend/d-emit-typed"
-leaf fn 7 "\x01wasm\x00do"
-leaf fn 8 "vs.compiler-utils/pair-form"
-leaf fn 9 "vs.compiler-utils/form-conj"
-leaf fn 10 "vs.compiler-utils/dsl-list*"
-leaf fn 11 "vs.compiler-utils/pair-mt"
-leaf clo-ebfd656133fd7001 0 "vs.jit-wasm/forms-nth"
-leaf clo-ebfd656133fd7001 1 "vs.wasm.backend/d-emit-stmt"
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-emit-do-value" ["cx" "node" "env"] [1 :let "n" [2 :call "vs.jit-wasm/forms-count" [3 :var "node"]] [4 :if [5 :any "no-axiom ="] [6 :call "vs.compiler-utils/pair" [7 :const 0] [8 :const 127]] [9 :let "stmts" [10 :call "vs.compiler-utils/form-range" [11 :any "no-axiom -"] [12 :fn []]] [13 :let "tail" [14 :call "vs.wasm.backend/d-emit-typed" [15 :var "cx"] [16 :call "vs.jit-wasm/forms-nth" [17 :var "node"] [18 :any "no-axiom -"]] [19 :var "env"]] [20 :if [21 :any "no-axiom ="] [22 :var "tail"] [23 :call "vs.compiler-utils/pair" [24 :call "vs.compiler-utils/dsl-list*" [25 :any "op quote"] [26 :call "vs.compiler-utils/form-conj" [27 :var "stmts"] [28 :call "vs.compiler-utils/pair-form" [29 :var "tail"]]]] [30 :call "vs.compiler-utils/pair-mt" [31 :var "tail"]]]]]]]]]
-cost none :callee 2
+module fn fn.wasm sha256:46b25bb907a97a961dc62477734eaed01d1b1f11b3713690f5f8c2bea2257bc1 4065 kind=1
+module clo-ebfd656133fd7001 clo-ebfd656133fd7001.wasm sha256:6d5db87c1b27d8fbdd0660c72dbd73377e47bc6cb40054d2436ce677786c0c34 506 kind=1 cid=clo-ebfd656133fd7001 capc=3 argc=1
+module meta meta.wasm sha256:f71c3d46d8ed0a107125e1a9985deda0a21b7ae8b29474d6987e163e0e80ec35 771 kind=0
+leaf fn 0 "forms"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.jit-wasm/ir-count"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.core/rt-flist2"
+leaf fn 6 "vs.core/num-sub"
+leaf fn 7 "clo-ebfd656133fd7001"
+leaf fn 8 "vs.kernel-collections/reader_accum_new"
+leaf fn 9 "vs.kernel-collections/reader_accum_push"
+leaf fn 10 "vs.form-runtime/makeList"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "vs.wasm.backend/d-emit-typed"
+leaf fn 13 "vs.form-runtime/formNth"
+leaf fn 14 "vs.form-runtime/formCount"
+leaf fn 15 "\x01wasm\x00do"
+leaf fn 16 "vs.core/rt-drop-own"
+leaf clo-ebfd656133fd7001 0 "forms"
+leaf clo-ebfd656133fd7001 1 "vs.jit-wasm/ir-get"
+leaf clo-ebfd656133fd7001 2 "vs.wasm.backend/d-emit-stmt"
+leaf meta 0 "vs.wasm.backend/d-emit-do-value"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-emit-do-value"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-do-value"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01node"
+leaf meta 13 "\x01env"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list*
+inline vs.compiler-utils/form-conj
+inline vs.compiler-utils/form-range
+inline vs.compiler-utils/pair
+inline vs.compiler-utils/pair-form
+inline vs.compiler-utils/pair-mt
+inline vs.jit-wasm/forms-count
+inline vs.jit-wasm/forms-nth
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

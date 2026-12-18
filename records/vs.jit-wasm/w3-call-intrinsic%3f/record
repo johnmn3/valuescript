@@ -2,17 +2,31 @@ vs-record 1
 name vs.jit-wasm/w3-call-intrinsic?
 source src/vs/jit_wasm.vs
 span sha256:448f439d4fcbedff88d88d32593bff9e1ea2279ef092f09d5e250ed620ed9f2a 212
-module fn fn.wasm sha256:f1f70d8b71ac2d96007d33628dce97acf0c19fdb9f228854910aa50a9b2007dc 1126 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "zero?"
-leaf fn 2 "pos?"
-leaf fn 3 "neg?"
-leaf fn 4 "="
-leaf fn 5 "not="
-leaf fn 6 "vs.jit-wasm/w3-call-w5-intrinsic?"
+module fn fn.wasm sha256:b635596709394438d7b4a5cf84af2509ad7e30909a9d28197aa21f86c42f16f6 1705 kind=1
+module meta meta.wasm sha256:63e7e38aeb00cbd996e3b6eb0db20d311bad99aebef38f405a84369f12064996 692 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "zero?"
+leaf fn 3 "pos?"
+leaf fn 4 "neg?"
+leaf fn 5 "="
+leaf fn 6 "not="
+leaf fn 7 "vs.jit-wasm/w3-call-w5-intrinsic?"
+leaf meta 0 "vs.jit-wasm/w3-call-intrinsic?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w3-call-intrinsic?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01name"
+leaf meta 10 "\x01argc"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w3-call-intrinsic?" ["name" "argc"] [1 :let "or__0" [2 :let "and__0" [3 :any "no-axiom ="] [4 :if [5 :var "and__0"] [6 :let "or__0'1" [7 :any "no-axiom ="] [8 :if [9 :var "or__0'1"] [10 :var "or__0'1"] [11 :let "or__1" [12 :any "no-axiom ="] [13 :if [14 :var "or__1"] [15 :var "or__1"] [16 :any "no-axiom ="]]]]] [17 :var "and__0"]]] [18 :if [19 :var "or__0"] [20 :var "or__0"] [21 :let "or__1'1" [22 :let "and__0'1" [23 :any "no-axiom ="] [24 :if [25 :var "and__0'1"] [26 :let "or__0'2" [27 :any "no-axiom ="] [28 :if [29 :var "or__0'2"] [30 :var "or__0'2"] [31 :any "no-axiom ="]]] [32 :var "and__0'1"]]] [33 :if [34 :var "or__1'1"] [35 :var "or__1'1"] [36 :call "vs.jit-wasm/w3-call-w5-intrinsic?" [37 :var "name"] [38 :var "argc"]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

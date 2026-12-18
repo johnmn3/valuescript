@@ -1,12 +1,23 @@
 vs-record 1
 name vs.analyzer/template-bindings-new
 source src/vs/analyzer.vs
-span sha256:c6465d1f837d5403c63d394c456ad1502c94618edc9bdad6d5b4e6a175f6a4d4 50
+span sha256:4dab5a3a66ce2ff1d54b6b95227af3f6b128ba268b0680d065270387761c30da 62
 module fn fn.wasm sha256:bb52723f07a588db03b7671193f211c21bf73b5f91460c99da58e5fd93fd00ea 357 kind=1
+module meta meta.wasm sha256:668c394b849a589e7b432875f15c201c47b2b026ba2bea358a6dfc7d3463707b 664 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-new"
+leaf meta 0 "vs.analyzer/template-bindings-new"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01template-bindings-new"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.analyzer/reader-accum-new"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/template-bindings-new" [] [1 :call "vs.analyzer/reader-accum-new"]]
-cost none :callee 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

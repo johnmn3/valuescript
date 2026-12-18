@@ -1,20 +1,35 @@
 vs-record 1
 name vs.analyzer/mx-defmacro-arities
 source src/vs/analyzer.vs
-span sha256:0e887c765bf9a97480b54d385477deec2fb9cb72bc947156d88867cbb5acfbce 524
-module fn fn.wasm sha256:6f5e45717adc8532b2945923a72cc4df05f4a9f3c143ab091c78a730a69475cc 1640 kind=1
+span sha256:b4dbdaacbfb93b72f07d7e60345328674802c68088346b94fbc97bdfc2ed3114 560
+module fn fn.wasm sha256:511260763fd760d5cef2f95526f7fad5b456a2509ac454796ddfc7945b7352c8 2159 kind=1
+module meta meta.wasm sha256:128f1e2ac34ef3d52d572d002ce0f5e107a074c57c353a1d676dd23778458972 692 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "greater-than"
+leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/mx-arities-of"
-leaf fn 4 "vs.analyzer/reader-accum-new"
-leaf fn 5 "vs.analyzer/sq-normalize"
-leaf fn 6 "vs.analyzer/reader-accum-push"
-leaf fn 7 "vs.analyzer/make-list"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.analyzer/mx-arities-of"
+leaf fn 5 "vs.analyzer/reader-accum-new"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.analyzer/sq-normalize"
+leaf fn 8 "vs.analyzer/reader-accum-push"
+leaf fn 9 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/mx-defmacro-arities"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mx-defmacro-arities"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/mx-args2
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/mx-defmacro-arities" ["form" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "i1" [4 :if [5 :let "and__0" [6 :any "no-axiom >"] [7 :if [8 :var "and__0"] [9 :any "no-axiom js-string?"] [10 :var "and__0"]]] [11 :const 3] [12 :const 2]] [13 :let "i2" [14 :if [15 :let "and__0'1" [16 :any "no-axiom >"] [17 :if [18 :var "and__0'1"] [19 :any "no-axiom form-map?"] [20 :var "and__0'1"]]] [21 :any "no-axiom +"] [22 :var "i1"]] [23 :let "raw" [24 :call "vs.analyzer/mx-arities-of" [25 :var "form"] [26 :var "i2"]] [27 :call "vs.analyzer/make-list" [28 :loop [["i" [29 :const 0]] ["a" [30 :call "vs.analyzer/reader-accum-new"]]] [31 :if [32 :any "no-axiom <"] [33 :let "ar" [34 :any "no-axiom form-nth"] [35 :recur [36 :any "no-axiom +"] [37 :call "vs.analyzer/reader-accum-push" [38 :var "a"] [39 :call "vs.analyzer/mx-args2" [40 :any "no-axiom form-nth"] [41 :call "vs.analyzer/sq-normalize" [42 :any "no-axiom form-nth"] [43 :var "ns"]]]]]] [44 :var "a"]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

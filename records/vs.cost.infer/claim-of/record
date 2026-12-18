@@ -2,28 +2,43 @@ vs-record 1
 name vs.cost.infer/claim-of
 source src/vs/cost/infer.vs
 span sha256:89d8787839de1787b0ef3b6c1ea5f3e787fabcadb3178e32549b8e0b49b43977 249
-module fn fn.wasm sha256:d58173b5b6aa84a68d9b13be13407a0a433125813e59059f2bf56abe24127920 1361 kind=1
+module fn fn.wasm sha256:77bde506b1b8721580bcfe70b2b23ca3ccd99991a4096b84f8350a2b5d77e396 1496 kind=1
+module meta meta.wasm sha256:25ffe745323f4b53136ca1742b648830b16f8b720bc073c1066b58bd09c280be 717 kind=0
 leaf fn 0 " "
 leaf fn 1 "vs.cost.infer/s-split"
 leaf fn 2 "nth"
-leaf fn 3 "count"
-leaf fn 4 "alloc"
-leaf fn 5 "values-equal"
-leaf fn 6 "sigma"
-leaf fn 7 "vs.cost.infer/claim-kws"
-leaf fn 8 "lookup-value"
-leaf fn 9 "get"
-leaf fn 10 "keyword"
-leaf fn 11 "identity"
-leaf fn 12 "vs.cost.infer/lf-of"
-leaf fn 13 "sink-only"
-leaf fn 14 "\x02:sink-only"
-leaf fn 15 "vs.cost.infer/s-long"
-leaf fn 16 "vs.core/rt-vec-lit"
+leaf fn 3 "vs.core/rt-count-raw"
+leaf fn 4 "vs.core/char-count"
+leaf fn 5 "alloc"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "sigma"
+leaf fn 8 "vs.cost.infer/claim-kws"
+leaf fn 9 "lookup-value"
+leaf fn 10 "get"
+leaf fn 11 "keyword"
+leaf fn 12 "identity"
+leaf fn 13 "vs.cost.infer/lf-of"
+leaf fn 14 "sink-only"
+leaf fn 15 "\x02:sink-only"
+leaf fn 16 "vs.cost.infer/s-long"
+leaf fn 17 "vs.core/rt-vec-lit"
+leaf meta 0 "vs.cost.infer/claim-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01claim-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/kw-of
-type 1 [:fn [[:string] [:vec [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/claim-of" ["s"] [1 :let "ws" [2 :call "vs.cost.infer/s-split" [3 :var "s"] [4 :const :other] [5 :const 2]] [6 :let "k" [7 :any "dom nth"] [8 :let "r" [9 :if [10 :any "no-axiom <"] [11 :any "dom nth"] [12 :const nil]] [13 :if [14 :let "or__0" [15 :any "no-axiom ="] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :any "no-axiom ="]]] [20 :any "vector-items"] [21 :if [22 :any "no-axiom ="] [23 :any "vector-items"] [24 :any "vector-items"]]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1] [[:Counted t0] [:Counted t1] [:Join [:tuple t0] [:vec [:any [:no-summary "vs.core/rt-text-subs3"]]] t1] [:Seqable t1 :string]] [:fn [[t0] [:vec [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

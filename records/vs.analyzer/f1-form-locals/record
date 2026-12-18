@@ -2,25 +2,40 @@ vs-record 1
 name vs.analyzer/f1-form-locals
 source src/vs/analyzer.vs
 span sha256:5702b4a8389171dfab6eca8f60f80946444e46d86a4afeb26223e99489152ac7 2404
-module fn fn.wasm sha256:b477e08d59869e733c14f66b0068601d2cabb36e541cebfa002921b220ceb6ba 4036 kind=1
+module fn fn.wasm sha256:058427eaaa03ab5645d2144c9f6d7163c6681743cc4be688a75d6449acef0832 9163 kind=1
+module meta meta.wasm sha256:ff54600e432f2e703ec8fccca3002d5c843d1f4236e25ea5d4ceca535a69bdde 683 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 ""
-leaf fn 3 "fn"
-leaf fn 4 "values-equal"
-leaf fn 5 "fn*"
-leaf fn 6 "defn"
-leaf fn 7 "defn-"
-leaf fn 8 "letfn"
-leaf fn 9 "vs.macros/add-binding-locals"
-leaf fn 10 "greater-than"
-leaf fn 11 "catch"
-leaf fn 12 "as->"
-leaf fn 13 "areduce"
-leaf fn 14 "amap"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.macros/add-binding-locals"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f1-form-locals" ["f" "locals"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "h" [4 :if [5 :any "no-axiom >"] [6 :any "no-axiom form-nth"] [7 :const nil]] [8 :let "hn" [9 :if [10 :if [11 :any "no-axiom nil?"] [12 :const :false] [13 :any "no-axiom reader-symbol?"]] [14 :any "no-axiom reader-symbol-name"] [15 :const :other]] [16 :if [17 :let "or__0" [18 :any "no-axiom ="] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :let "or__1" [23 :any "no-axiom ="] [24 :if [25 :var "or__1"] [26 :var "or__1"] [27 :let "or__2" [28 :any "no-axiom ="] [29 :if [30 :var "or__2"] [31 :var "or__2"] [32 :let "or__3" [33 :any "no-axiom ="] [34 :if [35 :var "or__3"] [36 :var "or__3"] [37 :any "no-axiom ="]]]]]]]]] [38 :loop [["i" [39 :const 1]] ["l" [40 :var "locals"]]] [41 :if [42 :any "no-axiom <"] [43 :let "x" [44 :any "no-axiom form-nth"] [45 :recur [46 :any "no-axiom +"] [47 :if [48 :any "no-axiom reader-symbol?"] [49 :call "vs.macros/add-binding-locals" [50 :var "x"] [51 :var "l"]] [52 :if [53 :any "no-axiom form-vector?"] [54 :let "m" [55 :any "no-axiom form-count"] [56 :loop [["j" [57 :const 0]] ["l2" [58 :call "vs.macros/add-binding-locals" [59 :var "x"] [60 :var "l"]]]] [61 :if [62 :any "no-axiom <"] [63 :let "y" [64 :any "no-axiom form-nth"] [65 :recur [66 :any "no-axiom +"] [67 :if [68 :if [69 :any "no-axiom form-list?"] [70 :any "no-axiom >"] [71 :const :false]] [72 :call "vs.macros/add-binding-locals" [73 :any "no-axiom form-nth"] [74 :call "vs.macros/add-binding-locals" [75 :any "no-axiom form-nth"] [76 :var "l2"]]] [77 :var "l2"]]]] [78 :var "l2"]]]] [79 :if [80 :if [81 :any "no-axiom form-list?"] [82 :if [83 :any "no-axiom >"] [84 :any "no-axiom form-vector?"] [85 :const :false]] [86 :const :false]] [87 :call "vs.macros/add-binding-locals" [88 :any "no-axiom form-nth"] [89 :var "l"]] [90 :var "l"]]]]]] [91 :var "l"]]] [92 :let "l'1" [93 :loop [["i'1" [94 :const 0]] ["l'2" [95 :var "locals"]]] [96 :if [97 :any "no-axiom <"] [98 :let "x'1" [99 :any "no-axiom form-nth"] [100 :recur [101 :any "no-axiom +"] [102 :if [103 :any "no-axiom form-vector?"] [104 :call "vs.macros/add-binding-locals" [105 :var "x'1"] [106 :var "l'2"]] [107 :var "l'2"]]]] [108 :var "l'2"]]] [109 :if [110 :if [111 :let "or__0'1" [112 :any "no-axiom ="] [113 :if [114 :var "or__0'1"] [115 :var "or__0'1"] [116 :any "no-axiom ="]]] [117 :any "no-axiom >"] [118 :const :false]] [119 :call "vs.macros/add-binding-locals" [120 :any "no-axiom form-nth"] [121 :var "l'1"]] [122 :if [123 :if [124 :let "or__0'2" [125 :any "no-axiom ="] [126 :if [127 :var "or__0'2"] [128 :var "or__0'2"] [129 :any "no-axiom ="]]] [130 :any "no-axiom >"] [131 :const :false]] [132 :call "vs.macros/add-binding-locals" [133 :any "no-axiom form-nth"] [134 :call "vs.macros/add-binding-locals" [135 :any "no-axiom form-nth"] [136 :var "l'1"]]] [137 :var "l'1"]]]]]]]]]
-cost none :any 2
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 ""
+leaf fn 4 "fn"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "fn*"
+leaf fn 7 "defn"
+leaf fn 8 "defn-"
+leaf fn 9 "letfn"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "vs.macros/add-binding-locals"
+leaf fn 13 "catch"
+leaf fn 14 "as->"
+leaf fn 15 "areduce"
+leaf fn 16 "amap"
+leaf meta 0 "vs.analyzer/f1-form-locals"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f1-form-locals"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01locals"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

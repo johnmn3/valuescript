@@ -1,10 +1,11 @@
 vs-record 1
 name vs.analyzer/mark-redef-vars!
 source src/vs/analyzer.vs
-span sha256:9447a56e30e988cad995e98457673c9384ea4bffaa7b86e4c6eeb30f556ddb9e 1051
-module fn fn.wasm sha256:4aa1795ba004d8f9411605b32f33925db18031384c034db2e2be1b401e017b61 3478 kind=1
+span sha256:54a198092dbf7945b9445bf05cdce40faf6508a60adab565f4961efe1224d002 1063
+module fn fn.wasm sha256:af8123a650459d31c915c95935f2f5be45cf20574533cc0f350ffce3ec6206f1 3881 kind=1
+module meta meta.wasm sha256:1e1f6f82f54fb8fd87b689e0d888ad1e7e92f0b7c69f15bd1e15e90f687e54ce 683 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
 leaf fn 3 "var"
 leaf fn 4 "--vs-redef/"
@@ -14,20 +15,35 @@ leaf fn 7 "vs.analyzer/agg-shift-note!"
 leaf fn 8 "vs.analyzer/agg-mark-epoch"
 leaf fn 9 "lookup-value"
 leaf fn 10 "deref"
-leaf fn 11 "reset!"
-leaf fn 12 "vs.analyzer/agg-mark-epochs"
-leaf fn 13 "vs.analyzer-scope/nsc-name"
-leaf fn 14 "/"
-leaf fn 15 "vs.analyzer/accumulator-2"
-leaf fn 16 "vs.analyzer/make-vector"
-leaf fn 17 "vs.analyzer/reader-accum-new"
-leaf fn 18 "vs.analyzer/reader-accum-push"
-leaf fn 19 "vs.analyzer-scope/nsc-add-def!"
-leaf fn 20 "vs.analyzer/mark-redef-vars!"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "reset!"
+leaf fn 13 "vs.analyzer/agg-mark-epochs"
+leaf fn 14 "vs.analyzer-scope/nsc-name"
+leaf fn 15 "/"
+leaf fn 16 "vs.analyzer/accumulator-2"
+leaf fn 17 "vs.analyzer/make-vector"
+leaf fn 18 "vs.analyzer/reader-accum-new"
+leaf fn 19 "vs.core/rt-lng-bits"
+leaf fn 20 "vs.core/num-lt"
+leaf fn 21 "vs.analyzer/reader-accum-push"
+leaf fn 22 "vs.analyzer-scope/nsc-add-def!"
+leaf fn 23 "vs.analyzer/mark-redef-vars!"
+leaf meta 0 "vs.analyzer/mark-redef-vars!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mark-redef-vars!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ns"
+leaf meta 10 "\x01x"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/agg-vec-append
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "form-nth"]]] [:any [:no-summary "vs.analyzer-scope/nsc-add-def!"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/mark-redef-vars!" ["ns" "x"] [1 :if [2 :let "and__0" [3 :any "no-axiom form-list?"] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom ="] [8 :if [9 :var "and__1"] [10 :let "and__2" [11 :any "no-axiom reader-symbol?"] [12 :if [13 :var "and__2"] [14 :let "and__3" [15 :any "no-axiom ="] [16 :if [17 :var "and__3"] [18 :let "and__4" [19 :any "no-axiom reader-symbol?"] [20 :if [21 :var "and__4"] [22 :any "no-axiom nil?"] [23 :var "and__4"]]] [24 :var "and__3"]]] [25 :var "and__2"]]] [26 :var "and__1"]]] [27 :var "and__0"]]] [28 :let "nm" [29 :any "no-axiom reader-symbol-name"] [30 :let "k" [31 :any "str of other than a text and a raw number"] [32 :if [33 :call "vs.analyzer-scope/nsc-defs-has?" [34 :var "ns"] [35 :var "k"]] [36 :const nil] [37 :let "_" [38 :call "vs.analyzer/agg-shift-note!" [39 :var "ns"] [40 :var "nm"]] [41 :let "_'1" [42 :any "dom reset!"] [43 :let "_'2" [44 :any "dom reset!"] [45 :call "vs.analyzer-scope/nsc-add-def!" [46 :var "ns"] [47 :var "k"]]]]]]]] [48 :if [49 :let "or__0" [50 :any "no-axiom form-list?"] [51 :if [52 :var "or__0"] [53 :var "or__0"] [54 :let "or__1" [55 :any "no-axiom form-map?"] [56 :if [57 :var "or__1"] [58 :var "or__1"] [59 :any "no-axiom form-vector?"]]]]] [60 :let "n" [61 :any "no-axiom form-count"] [62 :loop [["i" [63 :const 0]]] [64 :if [65 :any "no-axiom <"] [66 :let "_'3" [67 :call "vs.analyzer/mark-redef-vars!" [68 :var "ns"] [69 :any "no-axiom form-nth"]] [70 :recur [71 :any "no-axiom +"]]] [72 :const nil]]]] [73 :const nil]]]]
-cost none :any 3
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "form-nth"]]] :nil]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

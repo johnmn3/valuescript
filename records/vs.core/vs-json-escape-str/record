@@ -1,32 +1,52 @@
 vs-record 1
 name vs.core/vs-json-escape-str
 source src/vs/core.vs
-span sha256:1826137e75f8c1639508bc781b6e63780f182be4a58e059e1f386465e868276d 2372
-module fn fn.wasm sha256:1092c0b592f3acfd84c927451af6e60f7c463edaf52a047494f0c708c4403a23 2351 kind=1
+span sha256:1923312169ede679f9b3af6c6f18ebbcdf68d37974116888001c74cffffb419d 2492
+module fn fn.wasm sha256:a635e392df4e3f80c07e3a38fe4aac50bb065cf4bcbf293172f42a900f046a92 4693 kind=1
+module meta meta.wasm sha256:c74509756be013266fa491f22d9fc9457d1d7950e2f3da96e02810632a158969 1718 kind=0
 leaf fn 0 "vs.core/rt-strlen"
 leaf fn 1 "vs.core/rt-accnew"
 leaf fn 2 "\""
 leaf fn 3 "vs.core/rt-accpush"
-leaf fn 4 "vs.core/rt-ssub"
-leaf fn 5 "vs.core/rt-seqkind"
-leaf fn 6 "values-equal"
-leaf fn 7 ""
-leaf fn 8 "vs.core/rt-seqn"
-leaf fn 9 "vs.core/rt-str-all"
-leaf fn 10 "vs.core/rt-str-byte-at"
-leaf fn 11 "\\\""
-leaf fn 12 "\\\\"
-leaf fn 13 "\\b"
-leaf fn 14 "\\f"
-leaf fn 15 "\\n"
-leaf fn 16 "\\r"
-leaf fn 17 "\\t"
-leaf fn 18 "\\u00"
-leaf fn 19 "0123456789abcdef"
-leaf fn 20 "vs.core/__vs-strConcat"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/rt-ssub"
+leaf fn 8 "vs.core/rt-seqkind"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 ""
+leaf fn 11 "vs.core/rt-seqn"
+leaf fn 12 "vs.core/rt-str-all"
+leaf fn 13 "vs.core/rt-str-byte-at"
+leaf fn 14 "\\\""
+leaf fn 15 "\\\\"
+leaf fn 16 "\\b"
+leaf fn 17 "\\f"
+leaf fn 18 "\\n"
+leaf fn 19 "\\r"
+leaf fn 20 "\\t"
+leaf fn 21 "vs.core/num-sub"
+leaf fn 22 "\\u00"
+leaf fn 23 "0123456789abcdef"
+leaf fn 24 "vs.core/__vs-strConcat"
+leaf fn 25 "vs.core/num-add"
+leaf meta 0 "vs.core/vs-json-escape-str"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-json-escape-str"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "JSON-escape-and-quote a single string `x`, byte-identical to\x0a   `JSON.stringify(x)`. Linear in x: the runs that need no escape are\x0a   pushed whole, with each escape, into one accumulator (rt-accnew /\x0a   rt-accpush / rt-str-all \xe2\x80\x94 clojure.string/join's builder) and joined\x0a   once. The loop this replaces concatenated the growing result at every\x0a   byte \xe2\x80\x94 O(n\xc2\xb2) bytes copied \xe2\x80\x94 and a 470 KB string (a core's facts,\x0a   printed by a failing `is`) ran the slab out: toolchain_wasm_test\x0a   WALLED (run trap: out of memory in scat under print-scalar, MEASURED).\x0a   It reads the string through the runtime's byte rows (rt-strlen, rt-str-byte-at, rt-ssub), never a host\x0a   method call: a module that calls the interop imports h.c0-2 is drop-hc, and THE LINK then keeps the frozen\x0a   pair's old body in its place (check-artifact-freshness: kept-changed, R4; M0 2026-10-25). A UTF-8 byte at or\x0a   above 0x80 needs no escape, so a multi-byte character passes through inside a run, as JSON.stringify keeps it."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-str-all"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/vs-json-escape-str" ["x"] [1 :let "n" [2 :any "no-axiom vs.core/rt-strlen"] [3 :let "o" [4 :any "no-axiom vs.core/rt-accnew"] [5 :let "_" [6 :any "no-axiom vs.core/rt-accpush"] [7 :loop [["i" [8 :const 0]] ["from" [9 :const 0]]] [10 :if [11 :any "no-axiom >="] [12 :let "_'1" [13 :if [14 :any "no-axiom <"] [15 :any "no-axiom vs.core/rt-accpush"] [16 :const nil]] [17 :let "_'2" [18 :any "no-axiom vs.core/rt-accpush"] [19 :let "k" [20 :any "no-axiom vs.core/rt-seqkind"] [21 :if [22 :any "no-axiom ="] [23 :const :other] [24 :any "no-axiom vs.core/rt-str-all"]]]]] [25 :let "c" [26 :any "no-axiom vs.core/rt-str-byte-at"] [27 :let "piece" [28 :if [29 :any "no-axiom ="] [30 :const :other] [31 :if [32 :any "no-axiom ="] [33 :const :other] [34 :if [35 :any "no-axiom ="] [36 :const :other] [37 :if [38 :any "no-axiom ="] [39 :const :other] [40 :if [41 :any "no-axiom ="] [42 :const :other] [43 :if [44 :any "no-axiom ="] [45 :const :other] [46 :if [47 :any "no-axiom ="] [48 :const :other] [49 :if [50 :any "no-axiom <"] [51 :let "hi" [52 :if [53 :any "no-axiom <"] [54 :const 0] [55 :const 1]] [56 :let "lo" [57 :any "no-axiom -"] [58 :any "no-axiom vs.core/__vs-strConcat"]]] [59 :const nil]]]]]]]]] [60 :if [61 :any "no-axiom nil?"] [62 :recur [63 :any "no-axiom +"] [64 :var "from"]] [65 :let "_'3" [66 :if [67 :any "no-axiom <"] [68 :any "no-axiom vs.core/rt-accpush"] [69 :const nil]] [70 :let "_'4" [71 :any "no-axiom vs.core/rt-accpush"] [72 :recur [73 :any "no-axiom +"] [74 :any "no-axiom +"]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

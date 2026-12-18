@@ -2,10 +2,11 @@ vs-record 1
 name vs.jit.wasm-numtype/infer-if
 source src/vs/jit/wasm_numtype.vs
 span sha256:4caf6f8d2f1784fe8f5a21063630ca1a4dd08b58c6975089d1c22795a3109d20 109
-module fn fn.wasm sha256:2d5e2ae99538551db769272e66de077e0727510aa5134084710f7671c338f340 2000 kind=1
+module fn fn.wasm sha256:332ff95f124f0066ba987b41e1c1e899979b072192bd60e70857b623e1ed700d 4462 kind=1
+module meta meta.wasm sha256:d8ebd346317efc4702bbe7b49612ec1ed160130ac62c66892a66303b8c305860 687 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "\x02:literal"
-leaf fn 2 "values-equal"
+leaf fn 2 "identical?"
 leaf fn 3 "vs.jit.wasm-numtype/infer-literal"
 leaf fn 4 "\x02:local-ref"
 leaf fn 5 "vs.jit-wasm/-vnth"
@@ -17,14 +18,27 @@ leaf fn 10 "vs.jit.wasm-numtype/infer-let"
 leaf fn 11 "\x02:call"
 leaf fn 12 "vs.jit.wasm-numtype/infer-call"
 leaf fn 13 "\x02:unknown"
-leaf fn 14 "\x02:mixed"
+leaf fn 14 "vs.core/num-equals"
+leaf fn 15 "\x02:mixed"
+leaf meta 0 "vs.jit.wasm-numtype/infer-if"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-numtype"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01infer-if"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01env"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit.wasm-numtype/if-else
 inline vs.jit.wasm-numtype/if-then
 inline vs.jit.wasm-numtype/infer-type
 inline vs.jit.wasm-numtype/join2
 type 1 [:fn [[:none [:any [:no-summary "vs.jit-wasm/-vconj"]]] :keyword]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-numtype/infer-if" ["node" "env"] [1 :call "vs.jit.wasm-numtype/join2" [2 :call "vs.jit.wasm-numtype/infer-type" [3 :call "vs.jit.wasm-numtype/if-then" [4 :var "node"]] [5 :var "env"]] [6 :call "vs.jit.wasm-numtype/infer-type" [7 :call "vs.jit.wasm-numtype/if-else" [8 :var "node"]] [9 :var "env"]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

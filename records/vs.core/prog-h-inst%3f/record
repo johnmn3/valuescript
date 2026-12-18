@@ -1,18 +1,30 @@
 vs-record 1
 name vs.core/prog-h-inst?
 source src/vs/core.vs
-span sha256:6a8305aa5279259a11384e4e662333b28073cbc43b4c347d4c811f0257eef74c 126
-module fn fn.wasm sha256:d6704976801d55ab08a3ebdb6bc05a5e5dfd97da835130e4779d39939deea1ed 681 kind=1
+span sha256:950df4429f3aabd379ac34ad95a21fc0558d09a2e08e7225806634cbba0e2186 150
+module fn fn.wasm sha256:b8df26e4e2e725f2ca6237b903ca75686a0c5b615162667a96a9f9417a12b915 703 kind=1
+module meta meta.wasm sha256:716d7c2d1e9020a780f15efa0b23f0cf09d4c275cd8ed646d41ba9982d0a64b1 654 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
 leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "vs.core/-c2-get3"
 leaf fn 5 "java.util.Date"
-leaf fn 6 "values-equal"
+leaf fn 6 "vs.core/num-equals"
+leaf meta 0 "vs.core/prog-h-inst?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-inst?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-inst?" ["x"] [1 :if [2 :op "rt-map?" ["any"] [3 :var "x"]] [4 :if [5 :any "no-axiom vs.core/rt-sorted?"] [6 :const :false] [7 :any "no-axiom ="]] [8 :const :false]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

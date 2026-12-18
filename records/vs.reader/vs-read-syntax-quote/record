@@ -2,19 +2,32 @@ vs-record 1
 name vs.reader/vs-read-syntax-quote
 source src/vs/reader.vs
 span sha256:71fd247048816c0c4170a30bd36e87a37442c756e4df42e97e2f45cf67d222c4 125
-module fn fn.wasm sha256:224501195329a2a70806ab9d69a6f8ecaca2761f426df21af697975205a28e27 681 kind=1
+module fn fn.wasm sha256:3a10c51b9fa9a9d9b250297c80ea1ac80a415a54f08052a6a36a597bccc298d4 747 kind=1
+module meta meta.wasm sha256:49784344ba31db38c882bbc334fd43b29c320a01313a039e1bb3a2d4ee60e7c1 679 kind=0
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 "vs.reader/vs-read-form"
-leaf fn 2 "vs.reader/reader-accum-new"
-leaf fn 3 "syntax-quote"
-leaf fn 4 "clojure.core"
-leaf fn 5 "vs.reader/reader-symbol"
-leaf fn 6 "vs.reader/reader-accum-push"
-leaf fn 7 "vs.reader/make-list"
+leaf fn 2 "vs.reader/make-list"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.reader/reader-accum-push"
+leaf fn 5 "vs.reader/reader-accum-new"
+leaf fn 6 "vs.reader/reader-symbol"
+leaf fn 7 "syntax-quote"
+leaf fn 8 "clojure.core"
+leaf meta 0 "vs.reader/vs-read-syntax-quote"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-read-syntax-quote"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01reader"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.reader/reader-wrap-core
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/vs-read-syntax-quote" ["reader"] [1 :let "_" [2 :call "vs.reader/cursor-advance-byte" [3 :var "reader"]] [4 :call "vs.reader/reader-wrap-core" [5 :const :other] [6 :call "vs.reader/vs-read-form" [7 :var "reader"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

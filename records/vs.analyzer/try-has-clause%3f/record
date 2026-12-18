@@ -2,17 +2,31 @@ vs-record 1
 name vs.analyzer/try-has-clause?
 source src/vs/analyzer.vs
 span sha256:d0f0daece37c8bc382adeb5a8d6ba2f1cc4a9e85f51ab424cf91658967b48ebe 155
-module fn fn.wasm sha256:ae7cba26877249c9b7d0c052e5eb91d9acf18862399e78884fef68f5863c0c0b 1663 kind=1
-leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "greater-than"
-leaf fn 3 "catch"
-leaf fn 4 "values-equal"
-leaf fn 5 "finally"
+module fn fn.wasm sha256:498a9321f74927c5e738acb5edf8892efc47bd666226ee8a3a5d83048c708f12 1925 kind=1
+module meta meta.wasm sha256:4f7698a7dc72ee65d34dde117128ee6f5f77b273e65811e069667b16900df559 671 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "form-count"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.core/num-gt"
+leaf fn 5 "catch"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "finally"
+leaf meta 0 "vs.analyzer/try-has-clause?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01try-has-clause?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/try-op
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/try-has-clause?" ["form"] [1 :loop [["i" [2 :const 1]]] [3 :if [4 :any "no-axiom <"] [5 :if [6 :any "no-axiom nil?"] [7 :recur [8 :any "no-axiom +"]] [9 :const :true]] [10 :const :false]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/compare-core
 source src/vs/macros.vs
 span sha256:7b592de6878ac06270f0fbc94cef90f737e5a2f4371709b235808943ec088150 373
-module fn fn.wasm sha256:e1f95acd4b9177d7e0db4e701f46c87181417c5f2dd1ba471de3a0a051f32553 2859 kind=1
+module fn fn.wasm sha256:110ce8441b68f8e75e27b52b2c658d3b6babd1845923421445b69efee0fa6550 3928 kind=1
+module meta meta.wasm sha256:a75955142f64453bcc8054d487c145737eebe7783d723dfc34b8522664ae8454 676 kind=0
 leaf fn 0 "vs.macros/-tail-of"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "vs.macros/-strict-eq"
@@ -14,19 +15,33 @@ leaf fn 7 "vs.kernel-collections/reader_accum_new"
 leaf fn 8 "vs.kernel-collections/reader_accum_push"
 leaf fn 9 "vs.form-runtime/isVector"
 leaf fn 10 "vs.form-runtime/isList"
-leaf fn 11 "vs.form-runtime/makeList"
-leaf fn 12 "not"
-leaf fn 13 "="
-leaf fn 14 "vs.macros/-list-cons"
-leaf fn 15 "vs.macros/compare-chain"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "vs.form-runtime/makeList"
+leaf fn 14 "not"
+leaf fn 15 "="
+leaf fn 16 "vs.macros/-list-cons"
+leaf fn 17 "vs.macros/compare-chain"
+leaf meta 0 "vs.macros/compare-core"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01compare-core"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01name"
+leaf meta 10 "\x01form"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list2
 inline vs.macros/-list3
 inline vs.macros/-sym
 inline vs.macros/-val-eq
 inline vs.macros/form-tail
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/compare-core" ["name" "form"] [1 :let "xs" [2 :call "vs.macros/form-tail" [3 :var "form"]] [4 :let "n" [5 :call "vs.form-runtime/formCount" [6 :var "xs"]] [7 :if [8 :call "vs.macros/-val-eq" [9 :var "n"] [10 :const 1]] [11 :call "vs.macros/-list3" [12 :call "vs.macros/-sym" [13 :const :other]] [14 :call "vs.macros/-fnth" [15 :var "xs"] [16 :const 0]] [17 :if [18 :call "vs.macros/-val-eq" [19 :var "name"] [20 :const :other]] [21 :const :false] [22 :const :true]]] [23 :if [24 :any "no-axiom <"] [25 :var "form"] [26 :if [27 :call "vs.macros/-val-eq" [28 :var "name"] [29 :const :other]] [30 :call "vs.macros/-list2" [31 :call "vs.macros/-sym" [32 :const :other]] [33 :call "vs.macros/-list-cons" [34 :call "vs.macros/-sym" [35 :const :other]] [36 :var "xs"]]] [37 :call "vs.macros/compare-chain" [38 :call "vs.macros/-fnth" [39 :var "form"] [40 :const 0]] [41 :var "xs"]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

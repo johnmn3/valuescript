@@ -1,28 +1,47 @@
 vs-record 1
 name vs.analyzer/vs-synth-unsupported-stub
 source src/vs/analyzer.vs
-span sha256:a627f51dbc404ea36b16321aa2db65be741d7fd80fe6cb026cb31835ddfbe29d 651
-module fn fn.wasm sha256:a6ce35cb4a1eb8c8b0912e388b0412dec749f050fa28fa768267fec99fb80fef 1085 kind=1
+span sha256:7fe2ece0ca21a456f022bdc404e704018d7d89f68389852e99d805d032075db9 663
+module fn fn.wasm sha256:40776b5db00c0e1463cad5d24f40085657c54eb954787a47e98ef12597554fc1 1245 kind=1
+module meta meta.wasm sha256:d9be4edf3be875ddca223cc840733824e71c5bee8e09d660e70c379b81a1a5ce 769 kind=0
 leaf fn 0 "vs.analyzer/wit-params"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/reader-accum-new"
-leaf fn 3 "a"
-leaf fn 4 "str"
-leaf fn 5 "vs.analyzer/accumulator-push"
-leaf fn 6 "vs.analyzer-scope/nsmod-ns"
-leaf fn 7 "/"
-leaf fn 8 "vs.analyzer/wit-name"
-leaf fn 9 ": unsupported WIT signature shape ("
-leaf fn 10 "vs.analyzer/wit-why"
-leaf fn 11 "). Pending W7 Canonical ABI follow-up."
-leaf fn 12 "defn"
-leaf fn 13 "throw"
-leaf fn 14 "js/Error."
-leaf fn 15 "vs.analyzer/accumulator-2"
-leaf fn 16 "vs.analyzer/accumulator-4"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "a"
+leaf fn 6 "str"
+leaf fn 7 "vs.analyzer/accumulator-push"
+leaf fn 8 "vs.analyzer-scope/nsmod-ns"
+leaf fn 9 "/"
+leaf fn 10 "vs.analyzer/wit-name"
+leaf fn 11 ": unsupported WIT signature shape ("
+leaf fn 12 "vs.analyzer/wit-why"
+leaf fn 13 "). Pending W7 Canonical ABI follow-up."
+leaf fn 14 "defn"
+leaf fn 15 "throw"
+leaf fn 16 "js/Error."
+leaf fn 17 "vs.analyzer/accumulator-2"
+leaf fn 18 "vs.analyzer/accumulator-4"
+leaf meta 0 "vs.analyzer/vs-synth-unsupported-stub"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-synth-unsupported-stub"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mk-list"
+leaf meta 10 "\x01mk-vec"
+leaf meta 11 "\x01sym-fn"
+leaf meta 12 "\x01f"
+leaf meta 13 "\x01shape"
+leaf meta 14 "\x01wm"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[[:fn [[[:any [:no-summary "vs.analyzer/reader-accum-push"]]] t0]] [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-new"]]] t1]] [:fn [[:string] t2]] t3 t4 t5] t0]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-synth-unsupported-stub" ["mk-list" "mk-vec" "sym-fn" "f" "shape" "wm"] [1 :let "nparams" [2 :any "no-axiom form-count"] [3 :let "params" [4 :call "vs.analyzer/reader-accum-new"] [5 :let "_" [6 :loop [["i" [7 :const 0]]] [8 :if [9 :any "no-axiom <"] [10 :let "_'1" [11 :call "vs.analyzer/accumulator-push" [12 :var "params"] [13 :any "lcall"]] [14 :recur [15 :any "no-axiom +"]]] [16 :const nil]]] [17 :let "msg" [18 :any "no-axiom str"] [19 :any "lcall"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

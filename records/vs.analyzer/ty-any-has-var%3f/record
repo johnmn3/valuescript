@@ -2,13 +2,30 @@ vs-record 1
 name vs.analyzer/ty-any-has-var?
 source src/vs/analyzer.vs
 span sha256:90e7244e77ffce954bb3d62c430504e2af40b95ea41da32ace7c3ac3479d1d33 126
-module fn fn.wasm sha256:8e2299e980432a125d960fa69a086a3e4912c502245d85288e20fad5870d7a15 682 kind=1
-leaf fn 0 "count"
-leaf fn 1 "nth"
-leaf fn 2 "vs.analyzer/ty-has-var?"
+module fn fn.wasm sha256:4924a580759c5d532b0bf50f1fe303bd056efede022608497616e24966d82a35 1176 kind=1
+module meta meta.wasm sha256:01c6b10511fb2796190222548b9508923c5cd707fd8d238e20a50fd1bf73352e 683 kind=0
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "nth"
+leaf fn 4 "vs.analyzer/ty-has-var?"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/num-add"
+leaf meta 0 "vs.analyzer/ty-any-has-var?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-any-has-var?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "\x01from"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[:none :long] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-any-has-var?" ["v" "from"] [1 :loop [["i" [2 :var "from"]]] [3 :if [4 :any "no-axiom <"] [5 :if [6 :call "vs.analyzer/ty-has-var?" [7 :any "dom nth"]] [8 :const :true] [9 :recur [10 :any "no-axiom +"]]] [11 :const :false]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

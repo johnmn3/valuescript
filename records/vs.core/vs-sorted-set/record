@@ -3,14 +3,30 @@ name vs.core/vs-sorted-set
 source src/vs/core.vs
 span sha256:cf99153173b0c043a4b8b5bc36c17f4cb74561642b5d95ed73c123a5d49d3b84 80
 module fn fn.wasm sha256:75e43dae882a113f6b4ca8d4b8e88e1872923b071e4690840bb9117d807b0f5c 408 kind=1
+module meta meta.wasm sha256:c0a3ede56d29aa8437cd6576a9fd16e951715aff2a993a74016ecf98453703b5 742 kind=0
 leaf fn 0 "js/$"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:sorted_set_by"
 leaf fn 3 "get"
 leaf fn 4 "apply"
+leaf meta 0 "vs.core/vs-sorted-set"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-of-fnv"
+leaf meta 4 "\x02:ns"
+leaf meta 5 "vs.core"
+leaf meta 6 "vs.core/rt-ns-of"
+leaf meta 7 "\x02:name"
+leaf meta 8 "\x01vs-sorted-set"
+leaf meta 9 "vs.core/rt-kvmap-own"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cmp"
+leaf meta 12 "\x01&"
+leaf meta 13 "\x01items"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 & t1] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/vs-sorted-set" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

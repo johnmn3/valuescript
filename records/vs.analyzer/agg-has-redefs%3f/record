@@ -2,23 +2,38 @@ vs-record 1
 name vs.analyzer/agg-has-redefs?
 source src/vs/analyzer.vs
 span sha256:b97804fbb86d71e2e0d3c7d9f55e731b2887e5d59de5858c84ec4b686db92113 658
-module fn fn.wasm sha256:b51e785f0de151c2418264881318460beaa52b8b7ccff9dde3933676c5c4867b 3379 kind=1
+module fn fn.wasm sha256:f2b5f6ed0d61342e55376785adfeb659f798455fcbc914cf1496b19cd510333c 3941 kind=1
+module meta meta.wasm sha256:e79640a39962e610a4ffc682aa03123a897ac4faa68979dd4dcd4ada7b163be5 668 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 ""
-leaf fn 3 "quote"
-leaf fn 4 "values-equal"
-leaf fn 5 "comment"
-leaf fn 6 "clojure.core"
-leaf fn 7 "syntax-quote"
-leaf fn 8 "with-redefs"
-leaf fn 9 "with-redefs-fn"
-leaf fn 10 "vs.analyzer/agg-has-redefs?"
-leaf fn 11 "vs.analyzer/form-set?"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 ""
+leaf fn 4 "quote"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "comment"
+leaf fn 7 "clojure.core"
+leaf fn 8 "syntax-quote"
+leaf fn 9 "with-redefs"
+leaf fn 10 "with-redefs-fn"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "vs.analyzer/agg-has-redefs?"
+leaf fn 14 "vs.analyzer/form-set?"
+leaf meta 0 "vs.analyzer/agg-has-redefs?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01agg-has-redefs?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/agg-quoted-head?
 type 1 [:fn [[[:any [:no-summary "form-nth"]]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/agg-has-redefs?" ["x"] [1 :if [2 :any "no-axiom form-list?"] [3 :let "n" [4 :any "no-axiom form-count"] [5 :let "h" [6 :if [7 :any "no-axiom >"] [8 :any "no-axiom form-nth"] [9 :const nil]] [10 :let "hn" [11 :if [12 :if [13 :any "no-axiom nil?"] [14 :const :false] [15 :any "no-axiom reader-symbol?"]] [16 :if [17 :any "no-axiom nil?"] [18 :any "no-axiom reader-symbol-name"] [19 :const :other]] [20 :const :other]] [21 :if [22 :call "vs.analyzer/agg-quoted-head?" [23 :var "h"]] [24 :const :false] [25 :if [26 :let "or__0" [27 :any "no-axiom ="] [28 :if [29 :var "or__0"] [30 :var "or__0"] [31 :any "no-axiom ="]]] [32 :const :true] [33 :loop [["i" [34 :const 0]]] [35 :if [36 :any "no-axiom <"] [37 :if [38 :call "vs.analyzer/agg-has-redefs?" [39 :any "no-axiom form-nth"]] [40 :const :true] [41 :recur [42 :any "no-axiom +"]]] [43 :const :false]]]]]]]] [44 :if [45 :let "or__0'1" [46 :any "no-axiom form-vector?"] [47 :if [48 :var "or__0'1"] [49 :var "or__0'1"] [50 :let "or__1" [51 :any "no-axiom form-map?"] [52 :if [53 :var "or__1"] [54 :var "or__1"] [55 :call "vs.analyzer/form-set?" [56 :var "x"]]]]]] [57 :let "n'1" [58 :any "no-axiom form-count"] [59 :loop [["i'1" [60 :const 0]]] [61 :if [62 :any "no-axiom <"] [63 :if [64 :call "vs.analyzer/agg-has-redefs?" [65 :any "no-axiom form-nth"]] [66 :const :true] [67 :recur [68 :any "no-axiom +"]]] [69 :const :false]]]] [70 :const :false]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

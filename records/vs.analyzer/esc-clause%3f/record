@@ -2,20 +2,32 @@ vs-record 1
 name vs.analyzer/esc-clause?
 source src/vs/analyzer.vs
 span sha256:65a71c8e7195ce95076e1a5958fe2709a02327ddcc34606dd21569822125248f 82
-module fn fn.wasm sha256:881e8c80ca0f769604d392c77ce82b9a55c5ce43319a19fcd1c75e2e3aed5f16 1568 kind=1
+module fn fn.wasm sha256:1a6bfb801d2cd7cc4f93ed8262c0823aee032fee5ac8b1d6415457f59ff4f7be 1592 kind=1
+module meta meta.wasm sha256:2371dde31268575af6bb9c62f8f195c85b6683f5a71ef964640d22f1774886ac 660 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "greater-than"
+leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
 leaf fn 3 "clojure.core"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "vs.core"
 leaf fn 6 "cljs.core"
 leaf fn 7 "catch"
 leaf fn 8 "finally"
+leaf meta 0 "vs.analyzer/esc-clause?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01esc-clause?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ua-hn
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/esc-clause?" ["x"] [1 :let "h" [2 :call "vs.analyzer/ua-hn" [3 :var "x"]] [4 :if [5 :any "no-axiom ="] [6 :const :true] [7 :any "no-axiom ="]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

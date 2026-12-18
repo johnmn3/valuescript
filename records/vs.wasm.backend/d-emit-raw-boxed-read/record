@@ -2,43 +2,80 @@ vs-record 1
 name vs.wasm.backend/d-emit-raw-boxed-read
 source src/vs/wasm/backend.vs
 span sha256:06e43380082f8db93fa3427402a936f6bf864e88f9b3c5c1337e778b41820fca 1504
-module fn fn.wasm sha256:69e04cb54069db8ad903ca98a0ece8c984c367be82e8c9e43f36d38cfb8df714 1826 kind=1
+module fn fn.wasm sha256:fe26abb0d4f73b3a7e157c3a52c6aff088ae9968ad23506a491ceab5ba3dcfb6 5010 kind=1
+module meta meta.wasm sha256:bf61898c2a821bd50a567d918e00cf67bed2bbf6cd09b093e04449d3382f13e7 972 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
-leaf fn 1 "vs.jit-wasm/numbox-scratch"
-leaf fn 2 "l"
-leaf fn 3 "str"
-leaf fn 4 "vs.reader-host/sym"
-leaf fn 5 "\x01wasm\x00if"
-leaf fn 6 "\x02:-"
-leaf fn 7 "\x02:i32"
-leaf fn 8 "vs.wasm.backend/d-acc-test"
-leaf fn 9 "\x01wasm\x00<u"
-leaf fn 10 "\x01wasm\x00-"
-leaf fn 11 "\x01wasm\x00i32-load"
-leaf fn 12 "\x02:offset"
-leaf fn 13 "vs.compiler-utils/dsl-list4"
-leaf fn 14 "vs.compiler-utils/dsl-list3"
-leaf fn 15 "vs.compiler-utils/dsl-list6"
-leaf fn 16 "vs.wasm.backend/d-raw-ix-ok"
-leaf fn 17 "\x01wasm\x00bit-or"
-leaf fn 18 "vs.jit-wasm/wh-fi-box-i32"
-leaf fn 19 "\x01wasm\x00i32-wrap-i64"
-leaf fn 20 "\x01wasm\x00i64-load"
-leaf fn 21 "\x01wasm\x00+"
+leaf fn 1 "args"
+leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.jit-wasm/numbox-scratch"
+leaf fn 4 "l"
+leaf fn 5 "str"
+leaf fn 6 "vs.reader-host/sym"
+leaf fn 7 "vs.wasm.backend/d-acc-test"
+leaf fn 8 "\x01wasm\x00i32-load"
+leaf fn 9 "\x02:offset"
+leaf fn 10 "vs.core/rt-flist4"
+leaf fn 11 "\x01wasm\x00-"
+leaf fn 12 "vs.core/rt-flist3"
+leaf fn 13 "\x01wasm\x00<u"
+leaf fn 14 "\x01wasm\x00if"
+leaf fn 15 "\x02:-"
+leaf fn 16 "\x02:i32"
+leaf fn 17 "vs.core/rt-flist6"
+leaf fn 18 "vs.wasm.backend/d-raw-ix-ok"
+leaf fn 19 "\x01wasm\x00bit-or"
+leaf fn 20 "vs.jit-wasm/wh-fi-box-i32"
+leaf fn 21 "vs.wasm.backend/d-raw-idx"
 leaf fn 22 "\x01wasm\x00shl"
-leaf fn 23 "vs.wasm.backend/d-raw-idx"
-leaf fn 24 "vs.compiler-utils/dsl-list2"
-leaf fn 25 "vs.compiler-utils/dsl-list1"
-leaf fn 26 "vs.wasm.backend/callee"
-leaf fn 27 "vs.compiler-utils/dsl-list*"
-leaf fn 28 "\x01wasm\x00do"
-leaf fn 29 "\x01wasm\x00set!"
+leaf fn 23 "\x01wasm\x00+"
+leaf fn 24 "\x01wasm\x00i64-load"
+leaf fn 25 "\x01wasm\x00i32-wrap-i64"
+leaf fn 26 "vs.core/rt-flist2"
+leaf fn 27 "vs.core/rt-flist1"
+leaf fn 28 "vs.wasm.backend/callee"
+leaf fn 29 "vs.compiler-utils/dsl-list*"
 leaf fn 30 "\x01wasm\x00f64-load"
-leaf fn 31 "vs.wasm.backend/d-box-local"
-leaf fn 32 "values-equal"
-leaf fn 33 "vs.jit-wasm/-wcoff"
-leaf fn 34 "vs.jit-wasm/wu-fi-d2"
-leaf fn 35 "vs.compiler-utils/form-conj"
+leaf fn 31 "\x01wasm\x00set!"
+leaf fn 32 "vs.wasm.backend/d-box-local"
+leaf fn 33 "\x01wasm\x00do"
+leaf fn 34 "vs.jit-wasm/-wcoff"
+leaf fn 35 "vs.jit-wasm/wu-fi-d2"
+leaf fn 36 "vs.form-runtime/formCount"
+leaf fn 37 "vs.kernel-collections/reader_accum_new"
+leaf fn 38 "vs.core/rt-lng-bits"
+leaf fn 39 "vs.form-runtime/formNth"
+leaf fn 40 "vs.kernel-collections/reader_accum_push"
+leaf fn 41 "vs.form-runtime/makeList"
+leaf fn 42 "vs.core/num-lt"
+leaf fn 43 "vs.core/num-equals"
+leaf meta 0 "vs.wasm.backend/d-emit-raw-boxed-read"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-emit-raw-boxed-read"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-raw-boxed-read: THE ARRAY READ INLINE's last arm -> a host form: a raw short / int / float / double array's\x0a   element boxed, anything else the row by name"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01node"
+leaf meta 13 "\x01env"
+leaf meta 14 "\x01lw"
+leaf meta 15 "\x01ik"
+leaf meta 16 "\x01li"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "list"
+leaf meta 19 "zipmap"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list4
+inline vs.compiler-utils/dsl-list6
+inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-raw-addr
@@ -46,9 +83,6 @@ inline vs.wasm.backend/d-raw-kind2
 inline vs.wasm.backend/d-raw-test
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/lsym
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-summary "vs.jit-wasm/w5-lb-env"]] [:any [:no-summary "vs.reader-host/sym"]] :long :long] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-emit-raw-boxed-read" ["cx" "node" "env" "lw" "ik" "li"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "ix" [5 :call "vs.jit-wasm/call-arg" [6 :var "node"] [7 :const 1]] [8 :let "nb" [9 :call "vs.wasm.backend/lsym" [10 :call "vs.jit-wasm/numbox-scratch" [11 :var "mb"]]] [12 :call "vs.compiler-utils/dsl-list6" [13 :any "op quote"] [14 :const :kw] [15 :const :kw] [16 :call "vs.compiler-utils/dsl-list6" [17 :any "op quote"] [18 :const :kw] [19 :const :kw] [20 :call "vs.wasm.backend/d-raw-test" [21 :var "lw"]] [22 :call "vs.compiler-utils/dsl-list6" [23 :any "op quote"] [24 :const :kw] [25 :const :kw] [26 :call "vs.wasm.backend/d-raw-ix-ok" [27 :var "cx"] [28 :var "ix"] [29 :var "env"] [30 :var "ik"] [31 :var "li"] [32 :var "lw"]] [33 :call "vs.compiler-utils/dsl-list3" [34 :any "op quote"] [35 :call "vs.wasm.backend/d-raw-kind2" [36 :var "lw"] [37 :const 2]] [38 :call "vs.wasm.backend/d-raw-kind2" [39 :var "lw"] [40 :const 5]]] [41 :const 0]] [42 :const 0]] [43 :call "vs.compiler-utils/dsl-list6" [44 :any "op quote"] [45 :const :kw] [46 :const :kw] [47 :call "vs.wasm.backend/d-raw-kind2" [48 :var "lw"] [49 :const 2]] [50 :call "vs.wasm.backend/call-fi" [51 :var "cx"] [52 :call "vs.jit-wasm/wh-fi-box-i32"] [53 :call "vs.compiler-utils/dsl-list1" [54 :call "vs.compiler-utils/dsl-list2" [55 :any "op quote"] [56 :call "vs.compiler-utils/dsl-list4" [57 :any "op quote"] [58 :call "vs.wasm.backend/d-raw-addr" [59 :var "cx"] [60 :var "ix"] [61 :var "env"] [62 :var "ik"] [63 :var "li"] [64 :var "lw"]] [65 :const :kw] [66 :const 24]]]]] [67 :call "vs.compiler-utils/dsl-list3" [68 :any "op quote"] [69 :call "vs.compiler-utils/dsl-list3" [70 :any "op quote"] [71 :var "nb"] [72 :call "vs.compiler-utils/dsl-list4" [73 :any "op quote"] [74 :call "vs.wasm.backend/d-raw-addr" [75 :var "cx"] [76 :var "ix"] [77 :var "env"] [78 :var "ik"] [79 :var "li"] [80 :var "lw"]] [81 :const :kw] [82 :const 24]]] [83 :call "vs.wasm.backend/d-box-local" [84 :var "cx"] [85 :var "nb"] [86 :const 243]]]] [87 :call "vs.wasm.backend/dcall-form" [88 :var "cx"] [89 :call "vs.compiler-utils/dsl-list2" [90 :var "lw"] [91 :if [92 :any "no-axiom ="] [93 :call "vs.wasm.backend/d-box-local" [94 :var "cx"] [95 :call "vs.wasm.backend/lsym" [96 :var "li"]] [97 :const 242]] [98 :call "vs.wasm.backend/lsym" [99 :var "li"]]]] [100 :call "vs.jit-wasm/-wcoff" [101 :var "node"]] [102 :call "vs.jit-wasm/wu-fi-d2"]]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:any [:no-summary "vs.reader-host/sym"]] :long :long] [:any [:no-summary "vs.core/rt-flist6"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

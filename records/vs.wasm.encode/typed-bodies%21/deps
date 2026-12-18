@@ -1,8 +1,5 @@
-<
-=
->
-count
-inc
+clojure.core/merge
+list
 nth
 str
 vs.compiler-utils/dsl-list5
@@ -10,6 +7,16 @@ vs.compiler-utils/form-concat
 vs.compiler-utils/form-count
 vs.compiler-utils/form-nth
 vs.compiler-utils/form-range
+vs.core/char-count
+vs.core/num-equals
+vs.core/num-gt
+vs.core/num-inc
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-drop-own
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.jit-wasm/w5-emit-typed-instance
 vs.jit-wasm/w5-typed-def-qn
 vs.jit-wasm/w5-typed-note!

@@ -5,6 +5,7 @@ span sha256:5cf2e2b16df534fd41b287b07189894ca6504232e61b4c92fc7db11d7bca15db 289
 module fn fn.wasm sha256:a0c61ea29ce5e7475493089f5459960c455110bd446cf290e776c1f09a261ca1 461 kind=1
 module clo-60c9d7db74b374ca clo-60c9d7db74b374ca.wasm sha256:0b5f67c3c18c6b86dbed4ab21ab6af52acd5e2db405568277dbc8d1827dd1669 362 kind=1 cid=clo-60c9d7db74b374ca capc=4 argc=0
 module clo-d14ca19a4f0ead80 clo-d14ca19a4f0ead80.wasm sha256:03f53f704e6d9898014532cf6533a25da32521b5ecf7334a45ad0826e83f4a58 601 kind=1 cid=clo-d14ca19a4f0ead80 capc=0 argc=1
+module meta meta.wasm sha256:ae621f6a92bf482883d6cbd6e17703715d408b2c6434fb923bee0138d998637e 893 kind=0
 leaf fn 0 "clo-60c9d7db74b374ca"
 leaf fn 1 "clo-d14ca19a4f0ead80"
 leaf fn 2 "try-runtime"
@@ -18,9 +19,27 @@ leaf clo-d14ca19a4f0ead80 5 "\x02:node"
 leaf clo-d14ca19a4f0ead80 6 "second"
 leaf clo-d14ca19a4f0ead80 7 "vs.core/rt-kvmap-own"
 leaf clo-d14ca19a4f0ead80 8 "throw-error"
+leaf meta 0 "vs.cost.infer/pass"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pass"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "one resource's constraints over the definition, solved: {:rows :sol :vars} or {:none reason :node n}"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01res"
+leaf meta 12 "\x01cir"
+leaf meta 13 "\x01table"
+leaf meta 14 "\x01cd"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "\x02:private"
+leaf meta 17 "zipmap"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Get t0 [:key :c] :long] [:Get t0 [:key :c] :nil] [:Get t0 [:key :p] :nil] [:Get t3 [:key :callees] t4] [:Get t3 [:key :dom] t5] [:Seqable t1 t6]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/pass" ["res" "cir" "table" "cd"] [1 :any "op try"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

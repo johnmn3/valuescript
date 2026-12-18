@@ -1,11 +1,12 @@
 vs-record 1
 name vs.core/prog-h-ds-transforms
 source src/vs/core.vs
-span sha256:89586d2075113b624ae037f0184bd54f46a06e83308f07b4acb128379b78935d 868
-module fn fn.wasm sha256:bd47a85b247f769b50f12fa6001f5fe8cbf700c030b231cd4efc101d4a95024b 1437 kind=1
+span sha256:88408305054ab610f3aa7b7c696a75a4c728b5b067bffa27333c049e5260b04f 948
+module fn fn.wasm sha256:ecf356c755066d905fe6bc176fa394b69b00b6e279384ffcbd3edc57d14b3800 1473 kind=1
 module clo-41366bcee676d15f clo-41366bcee676d15f.wasm sha256:7275eebf841b2b1646884d8cb24ce62d6819f8203a57f4e9af67c5454161e62e 1317 kind=1 cid=clo-41366bcee676d15f capc=1 argc=1
 module clo-ec518a0e16e60199 clo-ec518a0e16e60199.wasm sha256:b3b2ebba7e8e9a5a7fe2177d611439e6c9b021805dc360269d8789796734b85b 1132 kind=1 cid=clo-ec518a0e16e60199 capc=1 argc=1
 module clo-cf055d2dd0eabaef clo-cf055d2dd0eabaef.wasm sha256:6a9dfc9ee99d49a2723dc538771b8363c182016c1ae0cf9bd3536f683e3f6049 350 kind=1 cid=clo-cf055d2dd0eabaef capc=0 argc=1
+module meta meta.wasm sha256:24c64a8a69a5cc040a7ff4ce684d848015d4aead2be9076903b20e0a15e67a06 670 kind=0
 leaf fn 0 "vs.core/prog-h-kv"
 leaf fn 1 "vs.core/prog--seq"
 leaf fn 2 "vs.core/rt-map0"
@@ -17,7 +18,7 @@ leaf fn 7 "identity"
 leaf fn 8 "vs.core/prog--name--1"
 leaf fn 9 "vs.core/prog--next"
 leaf fn 10 "keys"
-leaf fn 11 "values-equal"
+leaf fn 11 "vs.core/num-equals"
 leaf fn 12 "clo-41366bcee676d15f"
 leaf fn 13 "vs.core/rt-passoc"
 leaf fn 14 "syms"
@@ -53,13 +54,24 @@ leaf clo-ec518a0e16e60199 11 "vs.core/rt-accnew"
 leaf clo-ec518a0e16e60199 12 "vs.core/rt-accpush"
 leaf clo-ec518a0e16e60199 13 "vs.core/rt-acclist"
 leaf clo-cf055d2dd0eabaef 0 "vs.core/prog-h-str1"
+leaf meta 0 "vs.core/prog-h-ds-transforms"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-ds-transforms"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01b"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--keys--1
 inline vs.core/prog--keyword--2
 inline vs.core/prog--list--2
 inline vs.core/prog--symbol--2
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-map0"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-ds-transforms" ["b"] [1 :loop [["s" [2 :any "no-axiom vs.core/prog--seq"]] ["t" [3 :any "no-axiom vs.core/rt-map0"]]] [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :var "t"] [7 :let "mk" [8 :any "no-axiom vs.core/prog--first"] [9 :if [10 :any "no-axiom vs.core/rt-kw?"] [11 :let "mkns" [12 :any "no-axiom vs.core/prog--namespace--1"] [13 :let "mkn" [14 :any "no-axiom vs.core/prog--name--1"] [15 :recur [16 :any "no-axiom vs.core/prog--next"] [17 :if [18 :any "no-axiom ="] [19 :any "no-axiom vs.core/rt-passoc"] [20 :if [21 :any "no-axiom ="] [22 :any "no-axiom vs.core/rt-passoc"] [23 :if [24 :any "no-axiom ="] [25 :any "no-axiom vs.core/rt-passoc"] [26 :var "t"]]]]]]] [27 :recur [28 :any "no-axiom vs.core/prog--next"] [29 :var "t"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

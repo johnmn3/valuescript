@@ -1,23 +1,37 @@
 vs-record 1
 name vs.analyzer-scope/nsc-onlys-text
 source src/vs/analyzer_scope.vs
-span sha256:900afa17916add22eb97b6d13e88959d6fff0a846ba7ea0f7b874dd6aa25eb06 583
-module fn fn.wasm sha256:4ca3d7ae6ad7787d80f9711c3e685fd508708a5fffc7e7fc512203a6459702f3 1884 kind=1
+span sha256:48eebcef40f6f40b5c75bac236b35acba8a98b0cd741a718895bc953b093f9d6 609
+module fn fn.wasm sha256:2f0f60e5d851bac203910cab14fc981dac1f263be9f00dc00b6927c0ab3cb90a 2488 kind=1
+module meta meta.wasm sha256:e06abac856fc5726bd92c260e1fb53f70d8e8fefb9feb9be613419e3500b9b8e 679 kind=0
 leaf fn 0 "vs.analyzer-scope/ns-context-abs"
-leaf fn 1 "nsc: not an NsContext (no NSCTX)"
-leaf fn 2 "ex-info"
-leaf fn 3 "throw-error"
-leaf fn 4 "values-equal"
-leaf fn 5 ""
-leaf fn 6 "greater-than"
-leaf fn 7 "subs"
-leaf fn 8 "--vs-only/"
-leaf fn 9 " "
-leaf fn 10 "str"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "nsc: not an NsContext (no NSCTX)"
+leaf fn 3 "ex-info"
+leaf fn 4 "throw-error"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 ""
+leaf fn 8 "vs.core/num-gt"
+leaf fn 9 "vs.core/byte-subs"
+leaf fn 10 "--vs-only/"
+leaf fn 11 " "
+leaf fn 12 "str"
+leaf meta 0 "vs.analyzer-scope/nsc-onlys-text"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01nsc-onlys-text"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ns"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer-scope/-nx
 type 1 [:all [t0] [] [:fn [[t0] :string]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/nsc-onlys-text" ["ns"] [1 :let "d" [2 :call "vs.analyzer-scope/frame-slot-offset" [3 :call "vs.analyzer-scope/-nx" [4 :var "ns"]] [5 :const 2]] [6 :let "n" [7 :if [8 :any "no-axiom ="] [9 :const 0] [10 :call "vs.analyzer-scope/frame-count" [11 :var "d"]]] [12 :loop [["i" [13 :const 0]] ["out" [14 :const :other]]] [15 :if [16 :any "no-axiom <"] [17 :let "x" [18 :if [19 :let "or__0" [20 :any "no-axiom ="] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :any "no-axiom ="]]] [25 :const :other] [26 :call "vs.analyzer-scope/frame-slot-string" [27 :var "d"] [28 :var "i"]]] [29 :recur [30 :any "no-axiom +"] [31 :if [32 :let "and__0" [33 :any "no-axiom >"] [34 :if [35 :var "and__0"] [36 :any "no-axiom ="] [37 :var "and__0"]]] [38 :any "no-axiom str"] [39 :var "out"]]]] [40 :var "out"]]]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

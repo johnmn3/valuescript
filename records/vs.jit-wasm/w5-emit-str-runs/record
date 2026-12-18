@@ -1,28 +1,46 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-str-runs
 source src/vs/jit_wasm.vs
-span sha256:93df45d8003151919cea88b77cda281e6e009f348a75962f3dad0452235e9c5e 684
-module fn fn.wasm sha256:d9e770dc07932d5404ba990f0bbe5bef7c71d3e5334ed1b7424ff749407c5493 1332 kind=1
+span sha256:e11cf8fae2a2d5359f10c918baadaaf492cb04b3c3c0048a320ced4ff73fc7f9 708
+module fn fn.wasm sha256:935df2cc4086852fc6ec88c758f682682b50b5dcf381b2c8758f4eaf2b65c9f3 2863 kind=1
+module meta meta.wasm sha256:512abc07dec4e06ea348e0a605e4e66e564b0799f2d01ee863ccc372666aa3ac 742 kind=0
 leaf fn 0 "vs.core/rt-scat"
 leaf fn 1 "vs.jit-wasm/wasm-intern-str"
-leaf fn 2 "vs.jit-wasm/emit-gap"
-leaf fn 3 "args"
-leaf fn 4 "vs.jit-wasm/ir-get"
-leaf fn 5 "vs.jit-wasm/w6-emit-host-operand-c"
-leaf fn 6 "vs.core/rt-drop-own"
-leaf fn 7 "vs.jit-wasm/w5-str-run-fi"
-leaf fn 8 "vs.jit.wasm-builder/i32-const"
-leaf fn 9 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 10 "vs.core/rt-lng-bits"
-leaf fn 11 "vs.core/num-double"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.jit-wasm/emit-gap"
+leaf fn 4 "args"
+leaf fn 5 "vs.jit-wasm/ir-get"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.jit-wasm/w6-emit-host-operand-c"
+leaf fn 8 "vs.core/rt-drop-own"
+leaf fn 9 "vs.jit-wasm/w5-str-run-fi"
+leaf fn 10 "vs.jit.wasm-builder/i32-const"
+leaf fn 11 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 12 "vs.core/num-sub"
+leaf fn 13 "vs.core/num-add"
+leaf fn 14 "vs.core/num-gt"
+leaf meta 0 "vs.jit-wasm/w5-emit-str-runs"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-emit-str-runs"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01node"
+leaf meta 11 "\x01env"
+leaf meta 12 "\x01noff"
+leaf meta 13 "\x01argc"
+leaf meta 14 "\x01w"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-emit-dcall
 inline vs.jit-wasm/w5-emit-str-run
 inline vs.jit-wasm/w6-mt-host
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:any [:no-summary "vs.jit-wasm/wasm-intern-str"]] [:any [:no-summary "vs.jit-wasm/frame-count"]] :long] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-typed 0 any,any,any,any,long,any>any fn$t0
-typed 1 any,any,any,any,double,any>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-emit-str-runs" ["mb" "node" "env" "noff" "argc" "w"] [1 :let "cat" [2 :call "vs.jit-wasm/wasm-intern-str" [3 :const :other]] [4 :if [5 :any "no-axiom <"] [6 :call "vs.jit-wasm/emit-gap"] [7 :let "_" [8 :loop [["i" [9 :const 0]]] [10 :if [11 :any "no-axiom <"] [12 :let "m" [13 :if [14 :any "no-axiom <"] [15 :any "no-axiom -"] [16 :var "w"]] [17 :let "_'1" [18 :any "no-axiom vs.core/rt-drop-own"] [19 :let "_'2" [20 :call "vs.jit-wasm/w5-emit-dcall" [21 :var "mb"] [22 :var "noff"] [23 :call "vs.jit-wasm/w5-str-run-fi" [24 :var "w"] [25 :var "m"]]] [26 :let "_'3" [27 :if [28 :any "no-axiom >"] [29 :call "vs.jit-wasm/w5-emit-dcall" [30 :var "mb"] [31 :var "cat"] [32 :call "vs.jit-wasm/w5-str-run-fi" [33 :var "w"] [34 :const 2]]] [35 :const nil]] [36 :recur [37 :any "no-axiom +"]]]]]] [38 :const nil]]] [39 :call "vs.jit-wasm/w6-mt-host"]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long [:any [:no-summary "vs.jit-wasm/frame-count"]] :long] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,39 +2,63 @@ vs-record 1
 name vs.wasm.encode/module-cx
 source src/vs/wasm/encode.vs
 span sha256:c1cfd193efe046b711d5dff53261e16751727bf95b7462e479cc463e8b486672 719
-module fn fn.wasm sha256:204463d57806595f918c048d9406e05cd89f6aedb082e10deeed36cb50ef32cd 4633 kind=1
+module fn fn.wasm sha256:fc460ec969d756b1ea251400b26838fa74393906c11cf8e59f92f33c34d986d9 6182 kind=1
+module meta meta.wasm sha256:420b35f7433867d9e0729d4579dca710d7989e9c2ce6054b58491b23402647e9 878 kind=0
 leaf fn 0 "nth"
-leaf fn 1 "count"
-leaf fn 2 "\x01wasm\x00global"
-leaf fn 3 "vs.wasm.encode/items-of"
-leaf fn 4 "vs.compiler-utils/form-count"
-leaf fn 5 "vs.form-runtime/formNth"
-leaf fn 6 "values-equal"
-leaf fn 7 "kernel-onedefn: "
-leaf fn 8 "name"
-leaf fn 9 " not in the context"
-leaf fn 10 "str"
-leaf fn 11 "throw-error"
-leaf fn 12 "vs.core/rt-kwblk?"
-leaf fn 13 "vs.core/rt-kw-text"
-leaf fn 14 "\x02:-"
-leaf fn 15 "\x02:i32"
-leaf fn 16 "vs.compiler-utils/dsl-list2"
-leaf fn 17 "conj"
-leaf fn 18 "vs.core/rt-supersede"
-leaf fn 19 "vs.compiler-utils/acc"
-leaf fn 20 "vs.compiler-utils/acc+"
-leaf fn 21 "vs.compiler-utils/acc-list"
-leaf fn 22 "identity"
-leaf fn 23 "vs.compiler-utils/acc-vec"
-leaf fn 24 "vs.core/rt-vec-lit"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "\x01wasm\x00global"
+leaf fn 5 "vs.wasm.encode/items-of"
+leaf fn 6 "vs.form-runtime/formCount"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.form-runtime/formNth"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "kernel-onedefn: "
+leaf fn 11 "name"
+leaf fn 12 " not in the context"
+leaf fn 13 "str"
+leaf fn 14 "throw-error"
+leaf fn 15 "vs.core/rt-kwblk?"
+leaf fn 16 "vs.core/rt-kw-text"
+leaf fn 17 "\x02:-"
+leaf fn 18 "vs.core/num-ge"
+leaf fn 19 "vs.core/num-inc"
+leaf fn 20 "\x02:i32"
+leaf fn 21 "vs.core/rt-flist2"
+leaf fn 22 "conj"
+leaf fn 23 "vs.core/rt-supersede"
+leaf fn 24 "vs.kernel-collections/reader_accum_new"
+leaf fn 25 "vs.kernel-collections/reader_accum_push"
+leaf fn 26 "vs.form-runtime/makeList"
+leaf fn 27 "identity"
+leaf fn 28 "vs.form-runtime/makeVector"
+leaf fn 29 "vs.core/rt-vec-lit"
+leaf meta 0 "vs.wasm.encode/module-cx"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01module-cx"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the encoder's mx: (globals declared-types tables tags tag-params); rt [_ gl tg tb tsigs]"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ctx"
+leaf meta 12 "\x01decl"
+leaf meta 13 "\x01rt"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list2
 inline vs.wasm.encode/global-type
 inline vs.wasm.encode/item
 inline vs.wasm.encode/lst
 inline vs.wasm.encode/vform
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Counted t1] [:Counted t3] [:Counted t4] [:Counted t5] [:Seqable t1 t7] [:Seqable t2 t3] [:Seqable t3 t6] [:Seqable t4 t8] [:Seqable t5 t9] [:Seqable t6 t5] [:Seqable t7 t4]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.compiler-utils/acc-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/module-cx" ["ctx" "decl" "rt"] [1 :let "gl" [2 :any "dom nth"] [3 :let "tg" [4 :any "dom nth"] [5 :let "tb" [6 :any "dom nth"] [7 :let "tsigs" [8 :any "dom nth"] [9 :call "vs.wasm.encode/lst" [10 :any "vector-items"]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Counted t1] [:Counted t3] [:Counted t4] [:Counted t5] [:Seqable t1 t7] [:Seqable t2 t3] [:Seqable t3 t6] [:Seqable t4 t8] [:Seqable t5 t9] [:Seqable t6 t5] [:Seqable t7 t4]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

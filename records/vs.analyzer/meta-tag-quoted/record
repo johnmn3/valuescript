@@ -1,24 +1,38 @@
 vs-record 1
 name vs.analyzer/meta-tag-quoted
 source src/vs/analyzer.vs
-span sha256:c211ea205460b368f1882c1770e22cc84b51537a1fab13f3a7cffd9e1767e000 541
-module fn fn.wasm sha256:2c80ea5ff0b72e01ff9d69b7ce6cf56f46a7c97cc2db0bf9c92b3ae59540a5b7 1400 kind=1
+span sha256:36600676aa87d8073d2149b6c1c720acf1e2db2932ac0c2e2448cf4676f72c51 601
+module fn fn.wasm sha256:8f8b6442747026035c9bb33d02a761e99b866de5191b78e74a98df6308c6ba55 1750 kind=1
+module meta meta.wasm sha256:5dcf13641b4b47fc7c747f19876cbffa74327cc6e374ba34d5f54f0eeeaae0e8 668 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/rt-scope-open-mark"
 leaf fn 2 "vs.analyzer/reader-accum-new"
-leaf fn 3 "js-nth"
-leaf fn 4 "vs.analyzer/reader-accum-push"
-leaf fn 5 "name"
-leaf fn 6 "tag"
-leaf fn 7 "values-equal"
-leaf fn 8 "quote"
-leaf fn 9 "vs.analyzer/reader-symbol"
-leaf fn 10 "vs.analyzer/accumulator-2"
-leaf fn 11 "vs.analyzer/make-list"
-leaf fn 12 "vs.analyzer/reader-map"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "js-nth"
+leaf fn 6 "vs.analyzer/reader-accum-push"
+leaf fn 7 "name"
+leaf fn 8 "tag"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "quote"
+leaf fn 11 "vs.analyzer/reader-symbol"
+leaf fn 12 "vs.analyzer/accumulator-2"
+leaf fn 13 "vs.analyzer/make-list"
+leaf fn 14 "vs.analyzer/reader-map"
+leaf meta 0 "vs.analyzer/meta-tag-quoted"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01meta-tag-quoted"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader-host/makeMap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/meta-tag-quoted" ["m"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 0]] ["acc" [5 :call "vs.analyzer/reader-accum-new"]]] [6 :if [7 :any "no-axiom <"] [8 :let "k" [9 :any "no-axiom form-nth"] [10 :let "v" [11 :any "no-axiom form-nth"] [12 :recur [13 :any "no-axiom +"] [14 :call "vs.analyzer/reader-accum-push" [15 :call "vs.analyzer/reader-accum-push" [16 :var "acc"] [17 :var "k"]] [18 :if [19 :let "and__0" [20 :any "no-axiom reader-keyword?"] [21 :if [22 :var "and__0"] [23 :let "and__1" [24 :any "no-axiom ="] [25 :if [26 :var "and__1"] [27 :any "no-axiom reader-symbol?"] [28 :var "and__1"]]] [29 :var "and__0"]]] [30 :call "vs.analyzer/make-list" [31 :call "vs.analyzer/accumulator-2" [32 :call "vs.analyzer/reader-symbol" [33 :const :other]] [34 :var "v"]]] [35 :var "v"]]]]]] [36 :call "vs.analyzer/reader-map" [37 :var "acc"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

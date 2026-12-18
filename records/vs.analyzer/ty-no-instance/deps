@@ -1,9 +1,7 @@
-+
-<
-=
 assoc
-count
+clojure.core/merge
 get
+list
 nil?
 nth
 str
@@ -11,6 +9,13 @@ vs.analyzer/ty-any
 vs.analyzer/ty-subst
 vs.analyzer/ty-text
 vs.analyzer/ty-vars-walk
+vs.core/char-count
+vs.core/num-add
+vs.core/num-equals
+vs.core/num-lt
+vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
+vs.core/rt-ns-of
 vs.core/rt-supersede
+vs.core/rt-var-of-fn
 vs.macros/defn-core

@@ -2,17 +2,36 @@ vs-record 1
 name vs.wasm.backend/d-emit-arith
 source src/vs/wasm/backend.vs
 span sha256:fe1b3529947a9ee764e4276aefb00e4bae55424a017d5a641ef63ba00a5b51d5 288
-module fn fn.wasm sha256:4daec147f961c71108d331479591e91f529f1c5930cf9e699f16cdd5ce99d600 623 kind=1
+module fn fn.wasm sha256:073fa4d2c69c1dc9d6ca478f89eea007bfdc0038599fa76af085b7bbfd3f9bc6 1483 kind=1
+module meta meta.wasm sha256:114f21a531293bd11de129bb8ea95d292ebb49e927b43032adb15c6df85325a8 914 kind=0
 leaf fn 0 "+"
-leaf fn 1 "values-equal"
-leaf fn 2 "\x01wasm\x00+"
-leaf fn 3 "-"
-leaf fn 4 "\x01wasm\x00-"
-leaf fn 5 "\x01wasm\x00*"
-leaf fn 6 "vs.compiler-utils/dsl-list3"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-emit-arith" ["name" "a" "b"] [1 :call "vs.compiler-utils/dsl-list3" [2 :if [3 :any "no-axiom ="] [4 :any "op quote"] [5 :if [6 :any "no-axiom ="] [7 :any "op quote"] [8 :any "op quote"]]] [9 :var "a"] [10 :var "b"]]]
-cost none :any 3
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "\x01wasm\x00+"
+leaf fn 4 "-"
+leaf fn 5 "\x01wasm\x00-"
+leaf fn 6 "\x01wasm\x00*"
+leaf fn 7 "vs.core/rt-flist3"
+leaf meta 0 "vs.wasm.backend/d-emit-arith"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-emit-arith"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-arith: + - * over the operand forms a b \xe2\x80\x94 i32.add \xe2\x80\xa6 at i32 operands, f64.add \xe2\x80\xa6 at f64 (the operands' type\x0a   picks the instruction, as mt picks it there)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01name"
+leaf meta 12 "\x01a"
+leaf meta 13 "\x01b"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list3
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

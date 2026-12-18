@@ -1,16 +1,28 @@
 vs-record 1
 name vs.core/char-blank?
 source src/vs/core.vs
-span sha256:737b156e09a9d87e4444d0218921950913ecb0f051b2b4f4685a0d5fa6ecdd59 150
-module fn fn.wasm sha256:8d424d883c60d46c24d1c42f3d8b1abaf7f7983cec527b95dd525f03558a1b25 589 kind=1
+span sha256:b2a4b957299ecd11517f9cfc8c23bd8155422a8d89106f2999f153feec24cb30 166
+module fn fn.wasm sha256:53b01d2837b6ad0c8313437d0a4de8d9b3c69eb5aeb74e31ce7b6905b90caf34 611 kind=1
+module meta meta.wasm sha256:dfe609a509564913450c0cdfcadf72b11cf8d9ebe3f89880deb61233350528b7 652 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/prog-h-cs-text"
 leaf fn 2 "vs.core/rt-strlen"
 leaf fn 3 "vs.core/prog-h-cs-ws"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
+leaf meta 0 "vs.core/char-blank?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01char-blank?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/char-blank?" ["s"] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :const :true] [4 :let "t" [5 :any "no-axiom vs.core/prog-h-cs-text"] [6 :let "n" [7 :any "no-axiom vs.core/rt-strlen"] [8 :any "no-axiom ="]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

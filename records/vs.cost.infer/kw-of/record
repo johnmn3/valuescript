@@ -3,13 +3,27 @@ name vs.cost.infer/kw-of
 source src/vs/cost/infer.vs
 span sha256:96783b728a53436007068a94988c54470428c63151ed4e7a3ef93e2713d7e9c7 73
 module fn fn.wasm sha256:73b74002cef3ea5a7307605b6adb3fe5fcfb8072c1de241d99d05950f6144b06 569 kind=1
+module meta meta.wasm sha256:3bdec9de0b2a33e7df95d522223b847aa6a4038dabd017332a8a4851d5486b7d 711 kind=0
 leaf fn 0 "vs.cost.infer/claim-kws"
 leaf fn 1 "lookup-value"
 leaf fn 2 "get"
 leaf fn 3 "keyword"
+leaf meta 0 "vs.cost.infer/kw-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01kw-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[:string] :keyword]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/kw-of" ["s"] [1 :let "k" [2 :any "dom get"] [3 :if [4 :any "no-axiom nil?"] [5 :any "no-axiom keyword"] [6 :var "k"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

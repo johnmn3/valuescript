@@ -1,18 +1,30 @@
 vs-record 1
 name vs.analyzer/f6-c9-lo
 source src/vs/analyzer.vs
-span sha256:1369d7f09ad2ef65cf12338aa2921e4aac7c200a8ee545434a56f8bdab709451 102
+span sha256:af9b8437ff5f61bb0dafac8c55cae4f9cf9d8b0efd61f6eda2179a3912ab1744 114
 module fn fn.wasm sha256:e0f9d5d6faaeecd60199d2b7b4098f2db44df05177bff50ffc6c03f75f9adbf3 488 kind=1
+module meta meta.wasm sha256:a06ad7a075371a631903f43cfceb229cdc37a99b6efaebbb9b546e51f308eec0 654 kind=0
 leaf fn 0 "-"
 leaf fn 1 "clojure.core"
 leaf fn 2 "vs.reader-host/sym"
 leaf fn 3 "bit-shift-left"
 leaf fn 4 "vs.analyzer/accumulator-3"
 leaf fn 5 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/f6-c9-lo"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-c9-lo"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01b"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-c9-hi
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-c9-lo" ["b"] [1 :call "vs.analyzer/make-list" [2 :call "vs.analyzer/accumulator-3" [3 :call "vs.reader-host/sym" [4 :const :other] [5 :const :other]] [6 :const 0] [7 :call "vs.analyzer/f6-c9-hi" [8 :var "b"]]]]]
-cost none :callee 3
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

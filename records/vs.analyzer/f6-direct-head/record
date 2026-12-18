@@ -1,21 +1,33 @@
 vs-record 1
 name vs.analyzer/f6-direct-head
 source src/vs/analyzer.vs
-span sha256:fa406e08c70ae1a6d7a780eb534e78404ffd9e530193dc14d81ff6160bebc48d 495
-module fn fn.wasm sha256:ddf69fb89a2d8d06f4e7a8ad73b7e997cf4a2400c13d88be9ce653bbe3792e2d 1454 kind=1
+span sha256:6a0856eca23ea39296ad06ce52f5f869cb4e8c39977753e2012aa3fe35cb901b 531
+module fn fn.wasm sha256:3bafb3a0062956642538e85de76171bd823c2ff823b1d3b6a52601b9d31bbd79 1478 kind=1
+module meta meta.wasm sha256:195e11bf081d801a1171498c10882bb671d4f4302c7755e964cad2cd9b5150c4 666 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "greater-than"
+leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
 leaf fn 3 "clojure.core"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "cljs.core"
 leaf fn 6 "cohost.core"
 leaf fn 7 "vs.analyzer/accumulator-2"
 leaf fn 8 "vs.analyzer/make-vector"
+leaf meta 0 "vs.analyzer/f6-direct-head"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-direct-head"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-core-ns-name?
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-direct-head" ["x"] [1 :if [2 :let "and__0" [3 :any "no-axiom form-list?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom >"] [7 :var "and__0"]]] [8 :let "h" [9 :any "no-axiom form-nth"] [10 :if [11 :any "no-axiom reader-symbol?"] [12 :call "vs.analyzer/make-vector" [13 :call "vs.analyzer/accumulator-2" [14 :any "no-axiom reader-symbol-name"] [15 :let "n" [16 :any "no-axiom reader-symbol-ns"] [17 :let "or__0" [18 :any "no-axiom nil?"] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :call "vs.analyzer/f1-core-ns-name?" [23 :var "n"]]]]]]] [24 :call "vs.analyzer/make-vector" [25 :call "vs.analyzer/accumulator-2" [26 :const nil] [27 :const :false]]]]] [28 :call "vs.analyzer/make-vector" [29 :call "vs.analyzer/accumulator-2" [30 :const nil] [31 :const :false]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

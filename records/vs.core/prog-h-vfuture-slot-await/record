@@ -2,17 +2,23 @@ vs-record 1
 name vs.core/prog-h-vfuture-slot-await
 source src/vs/core.vs
 span sha256:a939990c0b80916f72cfe4b9ed9144671e767d91760eb6020a16dbdfcdaeba68 53
-module fn fn.wasm sha256:3dac57cd4929474e21a4fef75ad681064c9f2fcb0374b7e46191a386a6f76c84 343 kind=1
+module fn fn.wasm sha256:ae04a7095f6d679d520dc401beb146f0b963cbd4321874b8ad24794a702c01c9 315 kind=1
+module meta meta.wasm sha256:8e73a1d4fe6ed4d75a41c3e3c2d811b6fce7da66056f8cfc7781c1ca1d26177f 704 kind=0
+leaf meta 0 "vs.core/prog-h-vfuture-slot-await"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-vfuture-slot-await"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01slot"
+leaf meta 10 "\x01timeout-ms"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
-typed 0 any,any>long fn$t0
-cost v1 resources=blocks,c15,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-vfuture-slot-await" ["slot" "timeout-ms"] [1 :const -1]]
-cost lp c.1 0
-cost lp b.1 0
-cost lp s.1 136
-cost bound blocks 0
-cost bound c15 0
-cost bound sigma 136
-cost kept blocks 0
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

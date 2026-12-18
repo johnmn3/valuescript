@@ -1,41 +1,57 @@
 vs-record 1
 name vs.reader/vs-read-number
 source src/vs/reader.vs
-span sha256:d27984894c551bdfc63ac45883e41f4480ec271109f6fe935749b8f18c465cde 4704
-module fn fn.wasm sha256:58e1322583a831e373e2caee79bdf30f5083dea37c4b5e332ae52736b3c02194 5402 kind=1
+span sha256:5a4bb2ef988641fe4e0ae63c89d31e84108ae2e27cf27b4b4f27c5ba7d8cfd09 4725
+module fn fn.wasm sha256:205dba5f8970392958d98d0176d4e3036c14ddc093f4da21c281f359d43c8a88 5310 kind=1
+module meta meta.wasm sha256:a716f131e996cbe3443b69fa4c4e5a486584bafedde3e9b9739ad53d45c7c657 667 kind=0
 leaf fn 0 "vs.reader/cursor-peek-byte"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.reader/cursor-advance"
-leaf fn 3 ""
-leaf fn 4 "str"
-leaf fn 5 "vs.reader/cursor-advance-byte"
-leaf fn 6 "vs.reader/vs-scan-hexdigits"
-leaf fn 7 "vs.reader/vs-parse-radix"
-leaf fn 8 "-"
-leaf fn 9 "vs.reader/vs-radix-token"
-leaf fn 10 "vs.reader/cursor-pos"
-leaf fn 11 "greater-or-equal"
-leaf fn 12 "less-or-equal"
-leaf fn 13 "vs.reader/cursor-slice"
-leaf fn 14 "count"
-leaf fn 15 "subs"
-leaf fn 16 "vs.reader/vs-all-digits?"
-leaf fn 17 "vs.reader/vs-scan-radix-digits"
-leaf fn 18 "vs.reader/vs-number-finish"
-leaf fn 19 "0"
-leaf fn 20 "8"
-leaf fn 21 "9"
-leaf fn 22 "Invalid number: "
-leaf fn 23 "vs.reader/reader-error!"
-leaf fn 24 "vs.reader/decimal-to-double"
-leaf fn 25 "vs.core/rt-int-token"
+leaf fn 3 "lookup-value"
+leaf fn 4 ""
+leaf fn 5 "str"
+leaf fn 6 "vs.reader/cursor-advance-byte"
+leaf fn 7 "vs.reader/vs-scan-hexdigits"
+leaf fn 8 "vs.reader/vs-parse-radix"
+leaf fn 9 "-"
+leaf fn 10 "vs.core/num-mul"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-ge"
+leaf fn 13 "vs.reader/vs-radix-token"
+leaf fn 14 "vs.core/num-long"
+leaf fn 15 "vs.reader/cursor-pos"
+leaf fn 16 "vs.core/num-le"
+leaf fn 17 "vs.reader/cursor-slice"
+leaf fn 18 "vs.reader/vs-read-number-radix"
+leaf fn 19 "vs.reader/vs-number-finish"
+leaf fn 20 "vs.core/char-count"
+leaf fn 21 "vs.core/rt-text-subs2"
+leaf fn 22 "vs.core/rt-count-raw"
+leaf fn 23 "vs.core/rt-text-subs3"
+leaf fn 24 "0"
+leaf fn 25 "8"
+leaf fn 26 "9"
+leaf fn 27 "vs.reader/reader-error!"
+leaf fn 28 "Invalid number: "
+leaf fn 29 "vs.reader/decimal-to-double"
+leaf fn 30 "vs.core/rt-int-token"
+leaf meta 0 "vs.reader/vs-read-number"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-read-number"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01reader"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.reader/vs-octal-digits?
 inline vs.reader/vs-octal-token?
-inline vs.reader/vs-read-number-radix
 inline vs.reader/vs-scan-digits
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-radix-token"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/vs-read-number" ["reader"] [1 :let "b0" [2 :call "vs.reader/cursor-peek-byte" [3 :var "reader"]] [4 :let "s-sign" [5 :if [6 :let "or__0" [7 :any "no-axiom ="] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :any "no-axiom ="]]] [12 :call "vs.reader/cursor-advance" [13 :var "reader"]] [14 :const :other]] [15 :let "zero?" [16 :any "no-axiom ="] [17 :let "s-zero" [18 :if [19 :var "zero?"] [20 :any "str of other than a text and a raw number"] [21 :var "s-sign"]] [22 :let "xb" [23 :call "vs.reader/cursor-peek-byte" [24 :var "reader"]] [25 :let "hex?" [26 :let "and__0" [27 :var "zero?"] [28 :if [29 :var "and__0"] [30 :let "or__0'1" [31 :any "no-axiom ="] [32 :if [33 :var "or__0'1"] [34 :var "or__0'1"] [35 :any "no-axiom ="]]] [36 :var "and__0"]]] [37 :if [38 :var "hex?"] [39 :let "_" [40 :call "vs.reader/cursor-advance-byte" [41 :var "reader"]] [42 :let "ds" [43 :call "vs.reader/vs-scan-hexdigits" [44 :var "reader"]] [45 :let "val" [46 :call "vs.reader/vs-parse-radix" [47 :var "ds"] [48 :const 16]] [49 :let "r" [50 :if [51 :any "no-axiom ="] [52 :any "no-axiom *"] [53 :var "val"]] [54 :if [55 :any "no-axiom >="] [56 :call "vs.reader/vs-radix-token" [57 :var "ds"] [58 :const 16] [59 :any "no-axiom ="] [60 :var "val"] [61 :var "r"]] [62 :var "r"]]]]]] [63 :let "s-int" [64 :any "str of other than a text and a raw number"] [65 :let "rb" [66 :call "vs.reader/cursor-peek-byte" [67 :var "reader"]] [68 :if [69 :let "or__0'2" [70 :any "no-axiom ="] [71 :if [72 :var "or__0'2"] [73 :var "or__0'2"] [74 :any "no-axiom ="]]] [75 :call "vs.reader/vs-read-number-radix" [76 :var "reader"] [77 :var "s-sign"] [78 :var "s-int"]] [79 :if [80 :let "or__0'3" [81 :any "no-axiom ="] [82 :if [83 :var "or__0'3"] [84 :var "or__0'3"] [85 :let "or__1" [86 :any "no-axiom ="] [87 :if [88 :var "or__1"] [89 :var "or__1"] [90 :let "or__2" [91 :any "no-axiom ="] [92 :if [93 :var "or__2"] [94 :var "or__2"] [95 :let "or__3" [96 :any "no-axiom ="] [97 :if [98 :var "or__3"] [99 :var "or__3"] [100 :let "or__4" [101 :any "no-axiom ="] [102 :if [103 :var "or__4"] [104 :var "or__4"] [105 :any "no-axiom ="]]]]]]]]]]] [106 :call "vs.reader/vs-number-finish" [107 :var "reader"] [108 :var "s-int"] [109 :const :false]] [110 :let "neg" [111 :any "no-axiom ="] [112 :let "digits" [113 :any "no-axiom subs"] [114 :if [115 :call "vs.reader/vs-octal-token?" [116 :var "digits"]] [117 :if [118 :call "vs.reader/vs-octal-digits?" [119 :var "digits"]] [120 :let "val'1" [121 :call "vs.reader/vs-parse-radix" [122 :var "digits"] [123 :const 8]] [124 :let "r'1" [125 :if [126 :var "neg"] [127 :any "no-axiom *"] [128 :var "val'1"]] [129 :if [130 :any "no-axiom >="] [131 :call "vs.reader/vs-radix-token" [132 :var "digits"] [133 :const 8] [134 :var "neg"] [135 :var "val'1"] [136 :var "r'1"]] [137 :var "r'1"]]]] [138 :call "vs.reader/reader-error!" [139 :var "reader"] [140 :any "str of other than a text and a raw number"]]] [141 :let "v" [142 :call "vs.reader/vs-parse-radix" [143 :var "digits"] [144 :const 10]] [145 :let "val'2" [146 :if [147 :any "no-axiom >="] [148 :call "vs.reader/decimal-to-double" [149 :var "digits"]] [150 :var "v"]] [151 :let "r'2" [152 :if [153 :var "neg"] [154 :any "no-axiom *"] [155 :var "val'2"]] [156 :if [157 :any "no-axiom >="] [158 :any "no-axiom vs.core/rt-int-token"] [159 :var "r'2"]]]]]]]]]]]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

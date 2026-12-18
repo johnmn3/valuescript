@@ -1,67 +1,37 @@
 vs-record 1
 name vs.jit.runtime-abi/def-module-for
 source src/vs/jit/runtime_abi.vs
-span sha256:75f07cf6cf44d827a814325fbc72ac9ac0485ecca3155aabf5c6af89d0fa870e 7403
-module fn fn.wasm sha256:02766b4817ebc6129c6c427d9ab5a733484518aade76738b22370a7ce05ff9f9 5582 kind=1
+span sha256:6c02c9a4f3b271cec35ddadb6294a23dd962ca578edfe7fd253ae6472825c0a7 1617
+module fn fn.wasm sha256:10f5c406212dd03e06971b4b3df4b9ed31994f665178f57df1a6ce5ba372ddf4 1652 kind=1
+module meta meta.wasm sha256:4bf3ecafbb3638b77de4d44e6654469399799996ac088d85ba8394d2c41bb197 696 kind=0
 leaf fn 0 "vs.jit-wasm/def-name-id"
-leaf fn 1 "greater-than"
+leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "_wbSlab"
 leaf fn 3 "vs.jit-wasm/w5-rung-why?"
 leaf fn 4 "vs.jit-wasm/w5-why-def-set-id!"
-leaf fn 5 "vs.jit-wasm/def-init"
-leaf fn 6 "values-equal"
-leaf fn 7 "vs.jit-wasm/w5-frame-def-set!"
-leaf fn 8 "vs.jit-wasm/ir-params-nil?"
-leaf fn 9 "vs.jit-wasm/w5-typed-def-sigs"
-leaf fn 10 "count"
-leaf fn 11 "vs.jit-wasm/emit-gap"
-leaf fn 12 "vs.jit.runtime-abi/wmulti-module-for"
-leaf fn 13 "body"
-leaf fn 14 "vs.jit-wasm/ir-get"
-leaf fn 15 "params"
-leaf fn 16 "vs.jit-wasm/ir-count"
-leaf fn 17 "vs.jit-wasm/closed-count"
-leaf fn 18 "greater-or-equal"
-leaf fn 19 "less-or-equal"
-leaf fn 20 "vs.jit-wasm/closed-at"
-leaf fn 21 "less-than"
-leaf fn 22 "vs.jit-wasm/w4-params-dense?"
-leaf fn 23 "vs.jit.runtime-abi/wretclo-module-for"
-leaf fn 24 "vs.jit.runtime-abi/body-has-arrmap?"
-leaf fn 25 "vs.jit.runtime-abi/body-has-mcn?"
-leaf fn 26 "vs.jit.runtime-abi/body-has-predcall?"
-leaf fn 27 "vs.jit.runtime-abi/body-has-reduce?"
-leaf fn 28 "vs.jit.runtime-abi/body-has-mapcap?"
-leaf fn 29 "vs.jit-wasm/w5-body-has-valuefn"
-leaf fn 30 "vs.jit-wasm/body-has-paramcall"
-leaf fn 31 "vs.jit.runtime-abi/wuni-module-for"
-leaf fn 32 "vs.jit-wasm/body-has-coll"
-leaf fn 33 "vs.jit-wasm/body-has-spread-call"
-leaf fn 34 "vs.jit.runtime-abi/wxc-module-for"
-leaf fn 35 "vs.jit.runtime-abi/wext-module-for"
-leaf fn 36 "vs.jit-wasm/w3-root-host-call?"
-leaf fn 37 "vs.jit.runtime-abi/wext-def-module-for"
-leaf fn 38 "vs.jit.wasm-builder/header"
-leaf fn 39 "vs.core/rt-vec-lit"
-leaf fn 40 "vs.jit.wasm-builder/type-section-many"
-leaf fn 41 "vs.jit.wasm-builder/import-section-begin"
-leaf fn 42 "vs.jit.wasm-builder/import-func"
-leaf fn 43 "vs.jit.wasm-builder/import-section-end"
-leaf fn 44 "vs.jit.wasm-builder/func-section-one"
-leaf fn 45 "vs.jit.wasm-builder/export-func-at"
-leaf fn 46 "vs.jit-wasm/set-def-store-funcidx"
-leaf fn 47 "vs.jit.wasm-builder/code-begin"
-leaf fn 48 "vs.jit-wasm/emit-wat-def"
-leaf fn 49 "vs.jit.wasm-builder/code-end"
-leaf fn 50 "\x02:emitted"
-inline vs.jit.runtime-abi/def-functypes
-inline vs.jit.runtime-abi/def-name-bytes
-inline vs.jit.runtime-abi/def-store-bytes
-inline vs.jit.runtime-abi/ir-body
-inline vs.jit.runtime-abi/param-count
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.runtime-abi/def-module-for" ["mb" "node"] [1 :let "_" [2 :let "nid" [3 :call "vs.jit-wasm/def-name-id" [4 :var "node"]] [5 :if [6 :if [7 :any "no-axiom nil?"] [8 :const :false] [9 :any "no-axiom >"]] [10 :let "_'1" [11 :if [12 :if [13 :any "op interop-prop"] [14 :any "no-axiom >"] [15 :const :false]] [16 :call "vs.jit.runtime-abi/frame-set-slot-offset" [17 :var "mb"] [18 :const 49] [19 :var "nid"]] [20 :const nil]] [21 :if [22 :call "vs.jit-wasm/w5-rung-why?"] [23 :call "vs.jit-wasm/w5-why-def-set-id!" [24 :var "nid"]] [25 :const nil]]] [26 :const nil]]] [27 :let "init" [28 :call "vs.jit-wasm/def-init" [29 :var "node"]] [30 :let "_'2" [31 :call "vs.jit-wasm/w5-frame-def-set!" [32 :call "vs.jit-wasm/def-name-id" [33 :var "node"]] [34 :if [35 :if [36 :var "init"] [37 :any "no-axiom ="] [38 :const :false]] [39 :var "init"] [40 :const nil]]] [41 :if [42 :if [43 :var "init"] [44 :any "no-axiom ="] [45 :const :false]] [46 :if [47 :call "vs.jit-wasm/ir-params-nil?" [48 :var "init"]] [49 :if [50 :any "no-axiom >"] [51 :call "vs.jit-wasm/emit-gap"] [52 :call "vs.jit.runtime-abi/wmulti-module-for" [53 :var "mb"] [54 :var "init"]]] [55 :if [56 :let "inner" [57 :call "vs.jit.runtime-abi/ir-body" [58 :var "init"]] [59 :let "oarity" [60 :call "vs.jit.runtime-abi/param-count" [61 :var "init"]] [62 :let "and__0" [63 :any "no-axiom ="] [64 :if [65 :var "and__0"] [66 :let "and__1" [67 :any "no-axiom ="] [68 :if [69 :var "and__1"] [70 :let "and__2" [71 :any "no-axiom ="] [72 :if [73 :var "and__2"] [74 :let "and__3" [75 :any "no-axiom >="] [76 :if [77 :var "and__3"] [78 :let "and__4" [79 :any "no-axiom <="] [80 :if [81 :var "and__4"] [82 :let "and__5" [83 :any "no-axiom <"] [84 :if [85 :var "and__5"] [86 :let "and__6" [87 :call "vs.jit-wasm/w4-params-dense?" [88 :var "init"]] [89 :if [90 :var "and__6"] [91 :any "no-axiom ="] [92 :var "and__6"]]] [93 :var "and__5"]]] [94 :var "and__4"]]] [95 :var "and__3"]]] [96 :var "and__2"]]] [97 :var "and__1"]]] [98 :var "and__0"]]]]] [99 :call "vs.jit.runtime-abi/wretclo-module-for" [100 :var "mb"] [101 :var "init"]] [102 :if [103 :let "or__0" [104 :call "vs.jit.runtime-abi/body-has-arrmap?" [105 :var "init"]] [106 :if [107 :var "or__0"] [108 :var "or__0"] [109 :let "or__1" [110 :call "vs.jit.runtime-abi/body-has-mcn?" [111 :var "init"]] [112 :if [113 :var "or__1"] [114 :var "or__1"] [115 :let "or__2" [116 :call "vs.jit.runtime-abi/body-has-predcall?" [117 :var "init"]] [118 :if [119 :var "or__2"] [120 :var "or__2"] [121 :let "or__3" [122 :call "vs.jit.runtime-abi/body-has-reduce?" [123 :var "init"]] [124 :if [125 :var "or__3"] [126 :var "or__3"] [127 :let "or__4" [128 :call "vs.jit.runtime-abi/body-has-mapcap?" [129 :var "init"]] [130 :if [131 :var "or__4"] [132 :var "or__4"] [133 :let "or__5" [134 :call "vs.jit-wasm/w5-body-has-valuefn" [135 :var "init"]] [136 :if [137 :var "or__5"] [138 :var "or__5"] [139 :call "vs.jit-wasm/body-has-paramcall" [140 :var "init"]]]]]]]]]]]]]] [141 :call "vs.jit.runtime-abi/wuni-module-for" [142 :var "mb"] [143 :var "init"]] [144 :if [145 :let "or__0'1" [146 :call "vs.jit-wasm/body-has-coll" [147 :var "init"]] [148 :if [149 :var "or__0'1"] [150 :var "or__0'1"] [151 :call "vs.jit-wasm/body-has-spread-call" [152 :var "init"]]]] [153 :call "vs.jit.runtime-abi/wxc-module-for" [154 :var "mb"] [155 :var "init"]] [156 :call "vs.jit.runtime-abi/wext-module-for" [157 :var "mb"] [158 :var "init"]]]]]] [159 :if [160 :call "vs.jit-wasm/w3-root-host-call?" [161 :var "init"]] [162 :call "vs.jit.runtime-abi/wext-def-module-for" [163 :var "mb"] [164 :var "node"]] [165 :let "_'3" [166 :call "vs.jit.wasm-builder/header" [167 :var "mb"]] [168 :let "_'4" [169 :call "vs.jit.wasm-builder/type-section-many" [170 :var "mb"] [171 :call "vs.jit.runtime-abi/def-functypes"]] [172 :let "_'5" [173 :let "ipos" [174 :call "vs.jit.wasm-builder/import-section-begin" [175 :var "mb"] [176 :const 1]] [177 :let "_'6" [178 :call "vs.jit.wasm-builder/import-func" [179 :var "mb"] [180 :call "vs.jit.runtime-abi/def-name-bytes"] [181 :call "vs.jit.runtime-abi/def-store-bytes"] [182 :const 1]] [183 :call "vs.jit.wasm-builder/import-section-end" [184 :var "mb"] [185 :var "ipos"]]]] [186 :let "_'7" [187 :call "vs.jit.wasm-builder/func-section-one" [188 :var "mb"]] [189 :let "_'8" [190 :call "vs.jit.wasm-builder/export-func-at" [191 :var "mb"] [192 :const 1]] [193 :let "_'9" [194 :call "vs.jit-wasm/set-def-store-funcidx" [195 :var "mb"] [196 :const 0]] [197 :let "_'10" [198 :let "positions" [199 :call "vs.jit.wasm-builder/code-begin" [200 :var "mb"] [201 :const 0]] [202 :let "_'11" [203 :call "vs.jit-wasm/emit-wat-def" [204 :var "mb"] [205 :var "node"] [206 :const 0]] [207 :call "vs.jit.wasm-builder/code-end" [208 :var "mb"] [209 :var "positions"]]]] [210 :const :kw]]]]]]]]]]]]]]
-cost none :callee 3
+leaf fn 5 "vs.jit.wasm-builder/meta-disarm!"
+leaf fn 6 "vs.jit-wasm/def-lazy-meta-leaf"
+leaf fn 7 "vs.jit.wasm-builder/meta-arm!"
+leaf fn 8 "vs.jit.runtime-abi/def-module-frame"
+leaf fn 9 "vs.jit.wasm-builder/meta-finish!"
+leaf fn 10 "\x02:ok"
+leaf fn 11 "identical?"
+leaf fn 12 "vs.jit-wasm/emit-gap"
+leaf meta 0 "vs.jit.runtime-abi/def-module-for"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.runtime-abi"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01def-module-for"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01node"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1] [[:Join [:tuple [:or :nil t0] :long [:vec [:any [:no-instance :Seqable "[:tuple]"]]] :nil] :nil :nil] [:Join [:tuple [:or :nil t0] [:any [:arity "vs.core/num-add" 3]] [:vec [:any [:no-instance :Seqable "[:tuple]"]]] :nil] :nil :nil] [:Join [:tuple t0 [:any [:no-instance :Seqable "[:tuple]"]] :long] :nil :nil]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

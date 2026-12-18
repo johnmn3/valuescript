@@ -2,12 +2,25 @@ vs-record 1
 name vs.ir/vs-ir-type-name
 source src/vs/ir.vs
 span sha256:9f7d61c9820aa912d9802c3f31de180c9ff51bbf4c0583236ef0bc3ec7a00c89 113
-module fn fn.wasm sha256:c03825f8e4611a8a019cd7d68ec28d76c1d7c4fa2848e42ae1736549afa646c9 593 kind=1
+module fn fn.wasm sha256:e1eeb6f14d0151db5904146579ab4eeed47a485f92d0bbad32d6d6da5c9e4e9a 643 kind=1
+module meta meta.wasm sha256:e003bb54f539fb6a035a858a553f0b88c5bb806b5b2d9a44813cf9fa58de8096 659 kind=0
 leaf fn 0 "vs.ir/host-type-of"
-leaf fn 1 "vs.ir/__vs-irTypeNameByType"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.ir/__vs-irTypeNameByType"
+leaf meta 0 "vs.ir/vs-ir-type-name"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.ir"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-ir-type-name"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.ir/__vs-irTypeNameByType"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.ir/vs-ir-type-name" ["node"] [1 :if [2 :any "no-axiom ref-instance?"] [3 :call "vs.ir/__vs-irTypeNameByType" [4 :call "vs.ir/host-type-of" [5 :var "node"]]] [6 :const nil]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

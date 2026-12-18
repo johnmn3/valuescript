@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/vs-wit-named-data
 source src/vs/analyzer.vs
-span sha256:93b3e02799e737e25a73574b3e7f8ff39ea7cde3b188b905eb118155ee0a6ea0 1688
-module fn fn.wasm sha256:41a2fa6944c5dd0fc1d8bb198e9989629373aff84847cbdea21565ca685bb1f1 4178 kind=1
+span sha256:060af46f689844b622b884793cfac8edec10250a33eca7c5d620cc5bd42cddf4 1808
+module fn fn.wasm sha256:31efdcccdb510d6d75f5e3171c5f58f381a01934015049bab37d3102f3b8d8be 5175 kind=1
+module meta meta.wasm sha256:d43be2314561f88ceb9cd30e91fb6c006325f83cc4e3bea37c22afd27f72ba85 715 kind=0
 leaf fn 0 "vs.analyzer/wit-kind"
 leaf fn 1 ":require-wit "
 leaf fn 2 " \xe2\x80\x94 the type "
@@ -12,36 +13,52 @@ leaf fn 5 " (a `use`d type or a resource is not supported)"
 leaf fn 6 "str"
 leaf fn 7 "vs.reader/reader-error!"
 leaf fn 8 "record"
-leaf fn 9 "values-equal"
+leaf fn 9 "vs.core/num-equals"
 leaf fn 10 "vs.analyzer/wit-fields"
 leaf fn 11 "form-count"
 leaf fn 12 "vs.analyzer/reader-accum-new"
-leaf fn 13 ":"
-leaf fn 14 "js-nth"
-leaf fn 15 "vs.analyzer/wit-type"
-leaf fn 16 "vs.analyzer/vs-wit-type-data"
-leaf fn 17 "vs.analyzer/accumulator-2"
-leaf fn 18 "vs.analyzer/make-vector"
-leaf fn 19 "vs.analyzer/accumulator-push"
-leaf fn 20 ":record"
-leaf fn 21 "variant"
-leaf fn 22 "vs.analyzer/wit-cases"
-leaf fn 23 ":variant"
-leaf fn 24 "enum"
-leaf fn 25 ":enum"
-leaf fn 26 "vs.analyzer/wit-members"
-leaf fn 27 "flags"
-leaf fn 28 ":flags"
-leaf fn 29 "alias"
-leaf fn 30 "vs.analyzer/wit-target"
-leaf fn 31 " is a "
-leaf fn 32 ", which the Canonical ABI here does not lower"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 ":"
+leaf fn 16 "js-nth"
+leaf fn 17 "vs.analyzer/wit-type"
+leaf fn 18 "vs.analyzer/vs-wit-type-data"
+leaf fn 19 "vs.analyzer/accumulator-2"
+leaf fn 20 "vs.analyzer/make-vector"
+leaf fn 21 "vs.analyzer/accumulator-push"
+leaf fn 22 ":record"
+leaf fn 23 "variant"
+leaf fn 24 "vs.analyzer/wit-cases"
+leaf fn 25 ":variant"
+leaf fn 26 "enum"
+leaf fn 27 ":enum"
+leaf fn 28 "vs.analyzer/wit-members"
+leaf fn 29 "flags"
+leaf fn 30 ":flags"
+leaf fn 31 "alias"
+leaf fn 32 "vs.analyzer/wit-target"
+leaf fn 33 " is a "
+leaf fn 34 ", which the Canonical ABI here does not lower"
+leaf meta 0 "vs.analyzer/vs-wit-named-data"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-wit-named-data"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01d"
+leaf meta 10 "\x01nm"
+leaf meta 11 "\x01iface"
+leaf meta 12 "\x01mns"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-compile-error!
 inline vs.analyzer/vs-kw
 inline vs.analyzer/vs-wit-names-data
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] :string [:or :nil t1] :string] [:any [:no-summary "vs.reader/reader-error!"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-wit-named-data" ["d" "nm" "iface" "mns"] [1 :let "k" [2 :if [3 :any "no-axiom nil?"] [4 :const nil] [5 :call "vs.analyzer/wit-kind" [6 :var "d"]]] [7 :if [8 :any "no-axiom nil?"] [9 :call "vs.analyzer/vs-compile-error!" [10 :any "no-axiom str"]] [11 :if [12 :any "no-axiom ="] [13 :let "fs" [14 :call "vs.analyzer/wit-fields" [15 :var "d"]] [16 :let "n" [17 :any "no-axiom form-count"] [18 :let "acc" [19 :call "vs.analyzer/reader-accum-new"] [20 :let "_" [21 :loop [["i" [22 :const 0]]] [23 :if [24 :any "no-axiom <"] [25 :let "_'1" [26 :call "vs.analyzer/accumulator-push" [27 :var "acc"] [28 :call "vs.analyzer/make-vector" [29 :call "vs.analyzer/accumulator-2" [30 :call "vs.analyzer/vs-kw" [31 :any "str of other than a text and a raw number"]] [32 :call "vs.analyzer/vs-wit-type-data" [33 :call "vs.analyzer/wit-type" [34 :any "no-axiom form-nth"]] [35 :var "iface"] [36 :var "mns"]]]]] [37 :recur [38 :any "no-axiom +"]]] [39 :const nil]]] [40 :call "vs.analyzer/make-vector" [41 :call "vs.analyzer/accumulator-2" [42 :call "vs.analyzer/vs-kw" [43 :const :other]] [44 :call "vs.analyzer/make-vector" [45 :var "acc"]]]]]]]] [46 :if [47 :any "no-axiom ="] [48 :let "cs" [49 :call "vs.analyzer/wit-cases" [50 :var "d"]] [51 :let "n'1" [52 :any "no-axiom form-count"] [53 :let "acc'1" [54 :call "vs.analyzer/reader-accum-new"] [55 :let "_'2" [56 :loop [["i'1" [57 :const 0]]] [58 :if [59 :any "no-axiom <"] [60 :let "_'3" [61 :call "vs.analyzer/accumulator-push" [62 :var "acc'1"] [63 :call "vs.analyzer/make-vector" [64 :call "vs.analyzer/accumulator-2" [65 :call "vs.analyzer/vs-kw" [66 :any "str of other than a text and a raw number"]] [67 :call "vs.analyzer/vs-wit-type-data" [68 :call "vs.analyzer/wit-type" [69 :any "no-axiom form-nth"]] [70 :var "iface"] [71 :var "mns"]]]]] [72 :recur [73 :any "no-axiom +"]]] [74 :const nil]]] [75 :call "vs.analyzer/make-vector" [76 :call "vs.analyzer/accumulator-2" [77 :call "vs.analyzer/vs-kw" [78 :const :other]] [79 :call "vs.analyzer/make-vector" [80 :var "acc'1"]]]]]]]] [81 :if [82 :any "no-axiom ="] [83 :call "vs.analyzer/make-vector" [84 :call "vs.analyzer/accumulator-2" [85 :call "vs.analyzer/vs-kw" [86 :const :other]] [87 :call "vs.analyzer/vs-wit-names-data" [88 :call "vs.analyzer/wit-members" [89 :var "d"]]]]] [90 :if [91 :any "no-axiom ="] [92 :call "vs.analyzer/make-vector" [93 :call "vs.analyzer/accumulator-2" [94 :call "vs.analyzer/vs-kw" [95 :const :other]] [96 :call "vs.analyzer/vs-wit-names-data" [97 :call "vs.analyzer/wit-members" [98 :var "d"]]]]] [99 :if [100 :any "no-axiom ="] [101 :call "vs.analyzer/vs-wit-type-data" [102 :call "vs.analyzer/wit-target" [103 :var "d"]] [104 :var "iface"] [105 :var "mns"]] [106 :call "vs.analyzer/vs-compile-error!" [107 :any "no-axiom str"]]]]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

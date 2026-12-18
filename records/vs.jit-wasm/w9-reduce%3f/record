@@ -2,37 +2,51 @@ vs-record 1
 name vs.jit-wasm/w9-reduce?
 source src/vs/jit_wasm.vs
 span sha256:942b7db0b8445707f179ccbfee14e69c0d1b9b00fe17917b31196d714710d220 2183
-module fn fn.wasm sha256:0704c44cb6cf094e4ff93063ea7be66651e59f7a8ea6de971827542ac298d145 9412 kind=1
+module fn fn.wasm sha256:9f3f25f80b17fa071f5369fa88404ac56cfb77508e0e4924ca02cd4108a952cb 21675 kind=1
+module meta meta.wasm sha256:f9dddde404e2c5a798b74f2db3fa18ede6058385638e2cc44abc1757ad9bc865 661 kind=0
 leaf fn 0 "kind"
 leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "values-equal"
-leaf fn 3 "nameId"
-leaf fn 4 "vs.ir/vs-lookup-string"
-leaf fn 5 ""
-leaf fn 6 "subs"
-leaf fn 7 "."
-leaf fn 8 "reduce"
-leaf fn 9 "vs.jit-wasm/-ir-node-block?"
-leaf fn 10 "args"
-leaf fn 11 "vs.jit-wasm/-ir-slab-get"
-leaf fn 12 "vs.jit-wasm/-ir-slab-unbox-form"
-leaf fn 13 "vs.jit-wasm/ir-node-shape-index"
-leaf fn 14 "greater-or-equal"
-leaf fn 15 "params"
-leaf fn 16 "slot"
-leaf fn 17 "body"
-leaf fn 18 "fn"
-leaf fn 19 "vs.jit-wasm/-u5-symref-name-slab"
-leaf fn 20 "less-than"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "nameId"
+leaf fn 5 "vs.ir/vs-lookup-string"
+leaf fn 6 ""
+leaf fn 7 "vs.core/byte-subs"
+leaf fn 8 "."
+leaf fn 9 "reduce"
+leaf fn 10 "vs.jit-wasm/-ir-node-block?"
+leaf fn 11 "args"
+leaf fn 12 "vs.jit-wasm/-ir-slab-get"
+leaf fn 13 "vs.jit-wasm/-ir-slab-unbox-form"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 16 "vs.core/num-ge"
+leaf fn 17 "params"
+leaf fn 18 "slot"
+leaf fn 19 "body"
+leaf fn 20 "fn"
+leaf fn 21 "vs.jit-wasm/-u5-symref-name-slab"
+leaf meta 0 "vs.jit-wasm/w9-reduce?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w9-reduce?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-ir-args
 inline vs.jit-wasm/-wsrn
 inline vs.jit-wasm/ir-count
+inline vs.jit-wasm/ir-nth
 inline vs.jit-wasm/ir-type-key
 inline vs.jit-wasm/w9-el?
 inline vs.jit-wasm/w9-interop-method
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w9-reduce?" ["node"] [1 :if [2 :any "no-axiom ="] [3 :if [4 :any "no-axiom ="] [5 :let "a" [6 :call "vs.jit-wasm/-ir-args" [7 :var "node"]] [8 :if [9 :any "no-axiom ="] [10 :let "f" [11 :call "vs.jit-wasm/ir-nth" [12 :var "a"] [13 :const 0]] [14 :if [15 :any "no-axiom ="] [16 :let "ps" [17 :call "vs.jit-wasm/ir-get" [18 :var "f"] [19 :const :other]] [20 :if [21 :any "no-axiom ="] [22 :let "acc-slot" [23 :call "vs.jit-wasm/ir-get" [24 :call "vs.jit-wasm/ir-nth" [25 :var "ps"] [26 :const 0]] [27 :const :other]] [28 :let "el-slot" [29 :call "vs.jit-wasm/ir-get" [30 :call "vs.jit-wasm/ir-nth" [31 :var "ps"] [32 :const 1]] [33 :const :other]] [34 :let "body" [35 :call "vs.jit-wasm/ir-get" [36 :var "f"] [37 :const :other]] [38 :if [39 :any "no-axiom ="] [40 :let "rfn" [41 :call "vs.jit-wasm/ir-get" [42 :var "body"] [43 :const :other]] [44 :if [45 :any "no-axiom ="] [46 :if [47 :any "no-axiom ="] [48 :const :false] [49 :let "ba" [50 :call "vs.jit-wasm/ir-get" [51 :var "body"] [52 :const :other]] [53 :if [54 :any "no-axiom ="] [55 :if [56 :call "vs.jit-wasm/w9-el?" [57 :call "vs.jit-wasm/ir-nth" [58 :var "ba"] [59 :const 0]] [60 :var "acc-slot"]] [61 :let "a1" [62 :call "vs.jit-wasm/ir-nth" [63 :var "ba"] [64 :const 1]] [65 :if [66 :any "no-axiom ="] [67 :let "pfn" [68 :call "vs.jit-wasm/ir-get" [69 :var "a1"] [70 :const :other]] [71 :let "pba" [72 :call "vs.jit-wasm/ir-get" [73 :var "a1"] [74 :const :other]] [75 :if [76 :any "no-axiom ="] [77 :if [78 :call "vs.jit-wasm/w9-el?" [79 :call "vs.jit-wasm/ir-nth" [80 :var "pba"] [81 :const 0]] [82 :var "el-slot"]] [83 :let "ptk" [84 :call "vs.jit-wasm/ir-type-key" [85 :var "pfn"]] [86 :if [87 :any "no-axiom ="] [88 :if [89 :any "no-axiom ="] [90 :const :false] [91 :const :true]] [92 :if [93 :any "no-axiom ="] [94 :any "no-axiom <"] [95 :const :false]]]] [96 :const :false]] [97 :const :false]]]] [98 :const :false]]] [99 :const :false]] [100 :const :false]]]] [101 :const :false]]] [102 :const :false]]]]] [103 :const :false]]] [104 :const :false]]] [105 :const :false]]] [106 :const :false]] [107 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

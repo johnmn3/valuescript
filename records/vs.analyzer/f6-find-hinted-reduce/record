@@ -2,22 +2,37 @@ vs-record 1
 name vs.analyzer/f6-find-hinted-reduce
 source src/vs/analyzer.vs
 span sha256:28c6f80abf9b442f10351bbe4c3e751259523bcafdfd5a8ed63e1a2e0204ec71 834
-module fn fn.wasm sha256:efb35c0ec7727ff2a44c46a469ab20969b9ccaccabb00a4fd1383c1b31d0ccc3 3205 kind=1
+module fn fn.wasm sha256:35234a15bb44b9169c68934505cc4bd7397f4f48bee31e45333db83aa5e92366 3765 kind=1
+module meta meta.wasm sha256:2c29ab1147a0e48140ab647f514788c097b7da9d27dfbec06ac23814499c8000 683 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "quote"
-leaf fn 3 "values-equal"
-leaf fn 4 "comment"
-leaf fn 5 "reduce"
-leaf fn 6 "clojure.core"
-leaf fn 7 "cljs.core"
-leaf fn 8 "cohost.core"
-leaf fn 9 "vs.macros/f6-hint"
-leaf fn 10 "vs.analyzer/f6-find-hinted-reduce"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "quote"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "comment"
+leaf fn 6 "reduce"
+leaf fn 7 "clojure.core"
+leaf fn 8 "cljs.core"
+leaf fn 9 "cohost.core"
+leaf fn 10 "vs.macros/f6-hint"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "vs.analyzer/f6-find-hinted-reduce"
+leaf meta 0 "vs.analyzer/f6-find-hinted-reduce"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-find-hinted-reduce"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-hinted-head?
 type 1 [:all [t0 t1 t2] [[:Join t0 :nil t1] [:Join t1 :nil t2]] [:fn [[[:any [:no-summary "form-nth"]]] [:or :nil t0]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-find-hinted-reduce" ["form"] [1 :if [2 :any "no-axiom form-list?"] [3 :let "h" [4 :if [5 :any "no-axiom >"] [6 :any "no-axiom form-nth"] [7 :const nil]] [8 :if [9 :let "and__0" [10 :any "no-axiom reader-symbol?"] [11 :if [12 :var "and__0"] [13 :let "or__0" [14 :any "no-axiom ="] [15 :if [16 :var "or__0"] [17 :var "or__0"] [18 :any "no-axiom ="]]] [19 :var "and__0"]]] [20 :const nil] [21 :if [22 :let "and__0'1" [23 :call "vs.analyzer/f6-hinted-head?" [24 :var "h"]] [25 :if [26 :var "and__0'1"] [27 :let "and__1" [28 :any "no-axiom ="] [29 :if [30 :var "and__1"] [31 :any "no-axiom not"] [32 :var "and__1"]]] [33 :var "and__0'1"]]] [34 :var "form"] [35 :loop [["i" [36 :const 0]]] [37 :if [38 :any "no-axiom <"] [39 :let "r" [40 :call "vs.analyzer/f6-find-hinted-reduce" [41 :any "no-axiom form-nth"]] [42 :if [43 :any "no-axiom nil?"] [44 :recur [45 :any "no-axiom +"]] [46 :var "r"]]] [47 :const nil]]]]]] [48 :if [49 :any "no-axiom form-vector?"] [50 :loop [["i'1" [51 :const 0]]] [52 :if [53 :any "no-axiom <"] [54 :let "r'1" [55 :call "vs.analyzer/f6-find-hinted-reduce" [56 :any "no-axiom form-nth"]] [57 :if [58 :any "no-axiom nil?"] [59 :recur [60 :any "no-axiom +"]] [61 :var "r'1"]]] [62 :const nil]]] [63 :const nil]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

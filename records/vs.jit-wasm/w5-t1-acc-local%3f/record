@@ -2,14 +2,27 @@ vs-record 1
 name vs.jit-wasm/w5-t1-acc-local?
 source src/vs/jit_wasm.vs
 span sha256:699e85cda36c018af49663f9a4a0c7d51632cf088e83e7007be85a60bb5bef06 90
-module fn fn.wasm sha256:d842feb5f8d0d97b541b13cde2d449fd1a153a366f12d83b23444783ae810b7e 541 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:9f720bbd0bfb3bf68e8e842afe96b3bf602a07d4bf37147e19308102c543468a 577 kind=1
+module meta meta.wasm sha256:07f1b5995d0c2b5cf03338608597d8c5a2e4e21cba082d64967bd037b75fac37 682 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "slot"
 leaf fn 2 "vs.jit-wasm/ir-get"
+leaf meta 0 "vs.jit-wasm/w5-t1-acc-local?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-t1-acc-local?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "\x01s"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-local-slot
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-t1-acc-local?" ["n" "s"] [1 :let "and__0" [2 :any "no-axiom ="] [3 :if [4 :var "and__0"] [5 :any "no-axiom ="] [6 :var "and__0"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

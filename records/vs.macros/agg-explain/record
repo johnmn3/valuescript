@@ -2,24 +2,41 @@ vs-record 1
 name vs.macros/agg-explain
 source src/vs/macros.vs
 span sha256:b6c7200addbfc2da41f1086cc2d0f0e2735145c27472424dee49e74c2486c46c 610
-module fn fn.wasm sha256:b8c10393ca8baedc77e84519d1aee7828a3917544867ca63942c30118af790d0 6046 kind=1
+module fn fn.wasm sha256:43ed8bb14022b0133029ae75e3722f2bfc6bf6ec868fc3e2a989310f44c6f1ab 12032 kind=1
+module meta meta.wasm sha256:6ebe82170f7aad8ab30246914ff9b201c79d86055957f208bd6d7a31e869747d 713 kind=0
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.form-runtime/isVector"
 leaf fn 2 "vs.form-runtime/isList"
 leaf fn 3 "vs.form-runtime/formCount"
-leaf fn 4 "vs.macros/-fnth"
-leaf fn 5 "vs.kernel-collections/reader_accum_push"
-leaf fn 6 "vs.form-runtime/makeVector"
-leaf fn 7 "vs.macros/-agg-st7"
-leaf fn 8 "vs.macros/-form-conj"
-leaf fn 9 "vs.macros/-agg-walk"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.macros/-fnth"
+leaf fn 6 "vs.kernel-collections/reader_accum_push"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.form-runtime/makeVector"
+leaf fn 9 "vs.macros/-agg-st7"
+leaf fn 10 "vs.macros/-form-conj"
+leaf fn 11 "vs.macros/-agg-walk"
+leaf meta 0 "vs.macros/agg-explain"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01agg-explain"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01defs"
+leaf meta 11 "\x01qprefix"
+leaf meta 12 "\x01macroheads"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc0
 inline vs.macros/-make-vector
 inline vs.macros/-vec1
 inline vs.macros/-vec4
 type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:interop "undefined"]] t0 t1 t2] [:any [:interop "undefined"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/agg-explain" ["form" "defs" "qprefix" "macroheads"] [1 :let "st" [2 :call "vs.macros/-agg-st7" [3 :const 0] [4 :call "vs.macros/-make-vector" [5 :call "vs.macros/-acc0"]] [6 :call "vs.macros/-make-vector" [7 :call "vs.macros/-acc0"]] [8 :call "vs.macros/-make-vector" [9 :call "vs.macros/-acc0"]] [10 :call "vs.macros/-make-vector" [11 :call "vs.macros/-acc0"]] [12 :call "vs.macros/-make-vector" [13 :call "vs.macros/-acc0"]] [14 :const :false]] [15 :let "r" [16 :call "vs.macros/-agg-walk" [17 :var "form"] [18 :call "vs.macros/-form-conj" [19 :call "vs.macros/-vec4" [20 :var "defs"] [21 :var "qprefix"] [22 :var "macroheads"] [23 :call "vs.macros/-make-vector" [24 :call "vs.macros/-acc0"]]] [25 :call "vs.macros/-form-conj" [26 :call "vs.macros/-form-conj" [27 :call "vs.macros/-form-conj" [28 :call "vs.macros/-form-conj" [29 :call "vs.macros/-vec1" [30 :call "vs.macros/-make-vector" [31 :call "vs.macros/-acc0"]]] [32 :call "vs.macros/-make-vector" [33 :call "vs.macros/-acc0"]]] [34 :call "vs.macros/-make-vector" [35 :call "vs.macros/-acc0"]]] [36 :const 0]] [37 :const -1]]] [38 :call "vs.macros/-make-vector" [39 :call "vs.macros/-acc0"]] [40 :var "st"] [41 :const :false] [42 :const :true]] [43 :call "vs.macros/-fnth" [44 :call "vs.macros/-fnth" [45 :var "r"] [46 :const 1]] [47 :const 3]]]]]
-cost none :callee 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

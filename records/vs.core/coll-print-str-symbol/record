@@ -2,19 +2,33 @@ vs-record 1
 name vs.core/coll-print-str-symbol
 source src/vs/core.vs
 span sha256:c1b746b21009fa67c1e17d0cd52e0ca9297428d8b8ed578ca29b321f5d8ac3ac 331
-module fn fn.wasm sha256:3a98db3d9f6b924c2ddf5cc92ff8f323e8252c408d156ab15446c1ad5b7b792e 1068 kind=1
+module fn fn.wasm sha256:15761a451d7c3023cb6a96363e8392f2d1ac9235f0c0766a4b5430cae841479e 1773 kind=1
+module meta meta.wasm sha256:a6e69c5cf5345697a89f6bf52859142251497746618f9e6de85506ca0ea13860 672 kind=0
 leaf fn 0 "length"
-leaf fn 1 "vs.core/rt-scope-open-mark"
-leaf fn 2 "charCodeAt"
-leaf fn 3 "values-equal"
-leaf fn 4 "slice"
-leaf fn 5 "/"
-leaf fn 6 "vs.core/__vs-strConcat"
-leaf fn 7 "vs.core/vs-json-escape-str"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "vs.core/rt-scope-open-mark"
+leaf fn 3 "charCodeAt"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "slice"
+leaf fn 7 "/"
+leaf fn 8 "vs.core/__vs-strConcat"
+leaf fn 9 "vs.core/vs-json-escape-str"
+leaf meta 0 "vs.core/coll-print-str-symbol"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01coll-print-str-symbol"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "slice"]]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/coll-print-str-symbol" ["x"] [1 :let "n" [2 :any "op interop-prop"] [3 :if [4 :any "no-axiom >"] [5 :let "sep" [6 :loop [["i" [7 :const 1]]] [8 :if [9 :any "no-axiom >="] [10 :const -1] [11 :if [12 :any "no-axiom ="] [13 :var "i"] [14 :recur [15 :any "no-axiom +"]]]]] [16 :if [17 :any "no-axiom ="] [18 :any "op interop"] [19 :any "no-axiom vs.core/__vs-strConcat"]]] [20 :any "no-axiom vs.core/vs-json-escape-str"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,48 +2,65 @@ vs-record 1
 name vs.analyzer/cost-core-of
 source src/vs/analyzer.vs
 span sha256:7c86e58f44f7db0effb0c5c061d29b9b0a3e2cdbccccfb9c5f00036da1322345 472
-module fn fn.wasm sha256:bb7b31007bb94d459ef99ca98c32b08a12f7b4985c282862edee903e9b06919f 2552 kind=1
+module fn fn.wasm sha256:f78db3611603c43e45537e2930e0f960ca13c739e590245cd1648a4d38ee5e6c 3183 kind=1
 module clo-b0d925d18cf94b61 clo-b0d925d18cf94b61.wasm sha256:ddf51f5417b267635f14c1cb516ef7a7aa3a7e10f64c4d49baccefb07e2039c3 313 kind=1 cid=clo-b0d925d18cf94b61 capc=0 argc=1
-module clo-9e6d9b787f8d5eba clo-9e6d9b787f8d5eba.wasm sha256:2c627f09331ef3fc6fcd8869e4c4b3c29c9ad311efe9bf34d7ee76d366fcbc97 733 kind=1 cid=clo-9e6d9b787f8d5eba capc=1 argc=1
+module clo-9e6d9b787f8d5eba clo-9e6d9b787f8d5eba.wasm sha256:cc6f62c10f103a2dda14d28afe2e20b2b9704e4314489524c58996f8fa9965a5 843 kind=1 cid=clo-9e6d9b787f8d5eba capc=1 argc=1
+module meta meta.wasm sha256:9f759b749b6e0ab36c70a15d57da78359c694cd543aed2b2169a8f9fa47ec801 680 kind=0
 leaf fn 0 "vs.analyzer/js-number?"
 leaf fn 1 "vs.analyzer/__vs-anodeViewOf"
 leaf fn 2 "op"
 leaf fn 3 "fn"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "multi"
 leaf fn 6 "variadic"
 leaf fn 7 "params"
 leaf fn 8 "clo-b0d925d18cf94b61"
-leaf fn 9 "form-count"
-leaf fn 10 "js-nth"
-leaf fn 11 "conj"
-leaf fn 12 "vs.core/rt-supersede"
-leaf fn 13 "identity"
-leaf fn 14 "count"
-leaf fn 15 "vs.analyzer/ty-frames"
-leaf fn 16 "lookup-value"
-leaf fn 17 "deref"
-leaf fn 18 "get"
-leaf fn 19 "clo-9e6d9b787f8d5eba"
-leaf fn 20 "\x02:defn"
-leaf fn 21 "body"
-leaf fn 22 "vs.analyzer/cost-core"
-leaf fn 23 "vs.core/rt-drop-own"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "form-count"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "js-nth"
+leaf fn 13 "conj"
+leaf fn 14 "vs.core/rt-supersede"
+leaf fn 15 "identity"
+leaf fn 16 "vs.core/rt-count-raw"
+leaf fn 17 "vs.core/char-count"
+leaf fn 18 "vs.analyzer/ty-frames"
+leaf fn 19 "lookup-value"
+leaf fn 20 "deref"
+leaf fn 21 "get"
+leaf fn 22 "clo-9e6d9b787f8d5eba"
+leaf fn 23 "\x02:defn"
+leaf fn 24 "body"
+leaf fn 25 "vs.analyzer/cost-core"
+leaf fn 26 "vs.core/rt-drop-own"
 leaf clo-9e6d9b787f8d5eba 0 "slot"
 leaf clo-9e6d9b787f8d5eba 1 "identity"
 leaf clo-9e6d9b787f8d5eba 2 "name"
 leaf clo-9e6d9b787f8d5eba 3 "some?"
-leaf clo-9e6d9b787f8d5eba 4 "count"
-leaf clo-9e6d9b787f8d5eba 5 "less-than"
-leaf clo-9e6d9b787f8d5eba 6 "nth"
-leaf clo-9e6d9b787f8d5eba 7 "vs.core/rt-vec-lit"
+leaf clo-9e6d9b787f8d5eba 4 "vs.core/num-le"
+leaf clo-9e6d9b787f8d5eba 5 "vs.core/char-count"
+leaf clo-9e6d9b787f8d5eba 6 "vs.core/num-lt"
+leaf clo-9e6d9b787f8d5eba 7 "nth"
+leaf clo-9e6d9b787f8d5eba 8 "vs.core/rt-vec-lit"
+leaf meta 0 "vs.analyzer/cost-core-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cost-core-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01qn"
+leaf meta 10 "\x01fnnode"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/cost-anode
 inline vs.analyzer/cost-list
 inline vs.analyzer/cost-ty
 inline vs.analyzer/ty-slot-types
 type 1 [:all [t0 t1 t2] [[:Join [:tuple :keyword t0 [:vec [:tuple [:any [:interop "slot"]] [:any [:interop "name"]] :nil]] [:any :ambiguous]] :nil t2]] [:fn [[t0 t1] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cost-core-of" ["qn" "fnnode"] [1 :let "n" [2 :call "vs.analyzer/cost-anode" [3 :var "fnnode"]] [4 :if [5 :if [6 :any "no-axiom ="] [7 :if [8 :any "op interop-prop"] [9 :const :false] [10 :any "no-axiom not"]] [11 :const :false]] [12 :let "ps0" [13 :call "vs.analyzer/cost-list" [14 :any "op interop-prop"] [15 :fn []]] [16 :let "ts" [17 :call "vs.analyzer/ty-slot-types" [18 :var "qn"] [19 :any "no-axiom count"]] [20 :let "lu__retf458971593_0" [21 :any "vector-items"] [22 :let "_" [23 :any "no-axiom vs.core/rt-drop-own"] [24 :var "lu__retf458971593_0"]]]]] [25 :const nil]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,14 +2,33 @@ vs-record 1
 name vs.wasm.encode/number-form?
 source src/vs/wasm/encode.vs
 span sha256:a59d28ed88616e0938847f359f63d3dbf91b1ac5c945cfcbff78bc89fc23942c 360
-module fn fn.wasm sha256:8a968a6480ed895a50b206ce290f1ca4d2494507d45689299981173ad117e53f 1071 kind=1
+module fn fn.wasm sha256:69f45fb53ac28c3ff5acdbdebd4fbd853c1aca2219b989c0cbbd1753a8c940f0 1264 kind=1
+module meta meta.wasm sha256:94b27283a3fc7641747940fdd8c31a8a656bd6546c2d7ceb0b5c6969568b49d1 1004 kind=0
 leaf fn 0 "symbol?"
-leaf fn 1 "vs.compiler-utils/dsl-form?"
-leaf fn 2 "vs.compiler-utils/vec-form?"
-leaf fn 3 "map?"
+leaf fn 1 "vs.form-runtime/isList"
+leaf fn 2 "vector?"
+leaf fn 3 "vs.form-runtime/isVector"
+leaf fn 4 "map?"
+leaf meta 0 "vs.wasm.encode/number-form?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01number-form?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "a literal \xe2\x80\x94 tested by exclusion over the surface's atoms: `number?` crashes in a member, so a form that is no list,\x0a   symbol, vector (or vector form), map, string or keyword (js-string? holds of the last two) and not nil is the number"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-form?
+inline vs.compiler-utils/vec-form?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/number-form?" ["x"] [1 :any "no-axiom not"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

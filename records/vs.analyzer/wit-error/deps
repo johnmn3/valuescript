@@ -1,5 +1,11 @@
+clojure.core/merge
+list
 str
 vs.analyzer/vs-compile-error!
 vs.analyzer/wit-token-col
 vs.analyzer/wit-token-line
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

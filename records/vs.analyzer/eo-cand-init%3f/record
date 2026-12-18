@@ -2,22 +2,36 @@ vs-record 1
 name vs.analyzer/eo-cand-init?
 source src/vs/analyzer.vs
 span sha256:8049ab5c9f0a6938be23d46ad229d54dfbd34dd634427380e8eff2fc0c6ebced 518
-module fn fn.wasm sha256:e1aa68937e578b44b8667b7004b243d0bc88a4c40c4dda674dfd99b9892eb24a 2152 kind=1
-leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "vs.analyzer/eo-oc-cand?"
-leaf fn 3 "less-than"
-leaf fn 4 "assoc"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.analyzer/eo-cand-init?"
-leaf fn 7 "vs.analyzer-scope/nsc-name"
-leaf fn 8 "/"
-leaf fn 9 "str"
-leaf fn 10 "vs.analyzer/eo-fresh-result?"
+module fn fn.wasm sha256:2cef83027d527f34a5c898fac5ae73f738d75247c3fba5d7680e224246d4ec2f 2397 kind=1
+module meta meta.wasm sha256:779780dbfc4c903dc3b828c0e8fd47b1b1d27477bf72adb4e676f430daf10314 680 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "form-count"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/eo-oc-cand?"
+leaf fn 5 "assoc"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.analyzer/eo-cand-init?"
+leaf fn 8 "vs.analyzer-scope/nsc-name"
+leaf fn 9 "/"
+leaf fn 10 "str"
+leaf fn 11 "vs.analyzer/eo-fresh-result?"
+leaf meta 0 "vs.analyzer/eo-cand-init?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-cand-init?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01init"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-bare-sym-name
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-cand-init?" ["init" "ns"] [1 :if [2 :any "no-axiom form-map?"] [3 :loop [["i" [4 :const 1]]] [5 :if [6 :any "no-axiom <"] [7 :if [8 :call "vs.analyzer/eo-oc-cand?" [9 :any "no-axiom form-nth"] [10 :var "ns"]] [11 :const :true] [12 :recur [13 :any "no-axiom +"]]] [14 :const :false]]] [15 :if [16 :if [17 :any "no-axiom form-list?"] [18 :any "no-axiom <"] [19 :const :false]] [20 :let "hn" [21 :call "vs.analyzer/eo-bare-sym-name" [22 :any "no-axiom form-nth"]] [23 :if [24 :any "no-axiom nil?"] [25 :const :false] [26 :if [27 :if [28 :any "no-axiom ="] [29 :any "no-axiom <"] [30 :const :false]] [31 :call "vs.analyzer/eo-cand-init?" [32 :any "no-axiom form-nth"] [33 :var "ns"]] [34 :call "vs.analyzer/eo-fresh-result?" [35 :any "no-axiom str"]]]]] [36 :const :false]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

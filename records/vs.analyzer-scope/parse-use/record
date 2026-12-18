@@ -2,23 +2,38 @@ vs-record 1
 name vs.analyzer-scope/parse-use
 source src/vs/analyzer_scope.vs
 span sha256:057c079fc3da08b78b766a5cd9a35e33dd1de382a08b01f69515b9815fd3c824 565
-module fn fn.wasm sha256:dce11a06f3fb9ec83d582b6a4889326315c0fa6740993fc8673a92634a6116ad 3063 kind=1
+module fn fn.wasm sha256:234b80e2e3791aa6a4a3f2813e8a01420b31b053f13a8a66c2a14b08cde21675 3698 kind=1
+module meta meta.wasm sha256:74eb2bf17843d5028b62f11f4b8f70ea917134018d5b5c8c1136af4df54761b7 687 kind=0
 leaf fn 0 "scope-form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "."
-leaf fn 3 "str"
-leaf fn 4 "vs.analyzer-scope/nsc-refer-ns!"
-leaf fn 5 "greater-than"
-leaf fn 6 "only"
-leaf fn 7 "vs.analyzer-scope/spec-opt"
-leaf fn 8 "vs.analyzer-scope/sc-to-str"
-leaf fn 9 "vs.analyzer-scope/-strlist-append"
-leaf fn 10 "exclude"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "."
+leaf fn 5 "str"
+leaf fn 6 "vs.analyzer-scope/nsc-refer-ns!"
+leaf fn 7 "vs.core/num-gt"
+leaf fn 8 "only"
+leaf fn 9 "vs.analyzer-scope/spec-opt"
+leaf fn 10 "vs.analyzer-scope/sc-to-str"
+leaf fn 11 "vs.analyzer-scope/-strlist-append"
+leaf fn 12 "exclude"
+leaf meta 0 "vs.analyzer-scope/parse-use"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01parse-use"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ctx"
+leaf meta 10 "\x01clause"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer-scope/name-list
 inline vs.analyzer-scope/ns-qual-name
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/parse-use" ["ctx" "clause"] [1 :let "clen" [2 :any "no-axiom scope-form-count"] [3 :loop [["i" [4 :const 1]]] [5 :if [6 :any "no-axiom <"] [7 :let "_" [8 :let "spec" [9 :any "no-axiom form-nth"] [10 :if [11 :any "no-axiom reader-symbol?"] [12 :call "vs.analyzer-scope/nsc-refer-ns!" [13 :var "ctx"] [14 :call "vs.analyzer-scope/ns-qual-name" [15 :var "spec"]] [16 :const 0] [17 :const 0]] [18 :if [19 :let "and__0" [20 :any "no-axiom form-vector?"] [21 :if [22 :var "and__0"] [23 :let "and__1" [24 :any "no-axiom >"] [25 :if [26 :var "and__1"] [27 :any "no-axiom reader-symbol?"] [28 :var "and__1"]]] [29 :var "and__0"]]] [30 :call "vs.analyzer-scope/nsc-refer-ns!" [31 :var "ctx"] [32 :call "vs.analyzer-scope/ns-qual-name" [33 :any "no-axiom form-nth"]] [34 :call "vs.analyzer-scope/name-list" [35 :call "vs.analyzer-scope/spec-opt" [36 :var "spec"] [37 :const :other]]] [38 :call "vs.analyzer-scope/name-list" [39 :call "vs.analyzer-scope/spec-opt" [40 :var "spec"] [41 :const :other]]]] [42 :const nil]]]] [43 :recur [44 :any "no-axiom inc"]]] [45 :const nil]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

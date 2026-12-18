@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog--find-var--1
 source src/vs/core.vs
-span sha256:cb915a9d7896695b98e25dca979f47a43bf834d802a692207917fc4a2d8aef70 432
-module fn fn.wasm sha256:f1ff5586708afa2127e3b894029fe325b121d285ef9d3edd287a1ba7535b9e77 1710 kind=1
+span sha256:44cf1be696e91719f7a8aed2470f32b7357c63e2409b4b6d778f6b00368bceac 528
+module fn fn.wasm sha256:8eb712fd594688757dbaec61ffeaa2a84ca2e37af8b5462c0cde7b9e501d711f 1893 kind=1
+module meta meta.wasm sha256:45ac72466101956bcf186c93f6dcbf066ebfe81e8743d59e0b4e8ef9845feb61 666 kind=0
 leaf fn 0 "vs.core/rt-sym?"
 leaf fn 1 "vs.core/prog-h-cast-error"
 leaf fn 2 "vs.core/prog--namespace--1"
@@ -17,19 +18,34 @@ leaf fn 10 "vs.core/rt-map0"
 leaf fn 11 "vs.core/-c2-get3"
 leaf fn 12 "vs.core/prog--contains?--2"
 leaf fn 13 "clojure.core"
-leaf fn 14 "values-equal"
+leaf fn 14 "vs.core/num-equals"
 leaf fn 15 "user"
 leaf fn 16 "nss"
 leaf fn 17 "vs.core/rt-nil"
 leaf fn 18 "vs.core/rt-ns-find"
 leaf fn 19 "vs.core/prog--name--1"
 leaf fn 20 "vs.core/prog-h-ns-own"
-leaf fn 21 "No such namespace: "
-leaf fn 22 "vs.core/rt-scat"
+leaf fn 21 "vs.core/rt-var?"
+leaf fn 22 "find-var"
+leaf fn 23 "vs.core/admit-var!"
+leaf fn 24 "No such namespace: "
+leaf fn 25 "vs.core/rt-scat"
+leaf meta 0 "vs.core/prog--find-var--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--find-var--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sym"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+inline vs.core/prog-h-caps-admit-found
 inline vs.core/prog-h-ns-known?
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-var-named"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--find-var--1" ["sym"] [1 :let "s" [2 :if [3 :any "no-axiom vs.core/rt-sym?"] [4 :var "sym"] [5 :any "no-axiom vs.core/prog-h-cast-error"]] [6 :let "q" [7 :any "no-axiom vs.core/prog--namespace--1"] [8 :if [9 :any "no-axiom vs.core/rt-nil?"] [10 :any "op throw"] [11 :if [12 :any "no-axiom vs.core/prog-h-ns-known?"] [13 :any "no-axiom vs.core/prog-h-ns-own"] [14 :any "op throw"]]]]]]
-cost none :any 3
+type 1 [:all [t0] [] [:fn [[t0] [:any :call-any]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,30 +1,43 @@
 vs-record 1
 name vs.jit-wasm/closed-at
 source src/vs/jit_wasm.vs
-span sha256:fd0613775b2804b50e9ea6660082591d5bb9123ec8bef7db6c5a40c1865f5e59 931
-module fn fn.wasm sha256:e6a5b3c6ee8c0c3bb688981f8d6f14420b6c3ecacecaf6fab7a9268783e404b1 4717 kind=1
+span sha256:9ef0fe8ef67c0d84be5e29341663acd5f2393fa680bfdc3e7a4a46a4745afe61 880
+module fn fn.wasm sha256:3e9e51c5ad8ad09c8d037e83f1ab6092ecc697385bfa4ee2c8dfda68f644d7fb 15632 kind=1
+module meta meta.wasm sha256:3f3e1f8e877f45aa449f1c3e6b12e46b082eb09ee7612e5158b160d0ff32e889 671 kind=0
 leaf fn 0 "meta"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w9e-none?"
-leaf fn 3 "values-equal"
-leaf fn 4 "closedOver"
-leaf fn 5 "vs.jit-wasm/-ACCB-TK"
-leaf fn 6 "lookup-value"
-leaf fn 7 "count"
-leaf fn 8 "greater-or-equal"
-leaf fn 9 "vs.jit-wasm/emit-gap"
-leaf fn 10 "nth"
-leaf fn 11 "vs.core/rt-lng-bits"
-leaf fn 12 "vs.core/num-double"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "closedOver"
+leaf fn 7 "vs.jit-wasm/-ACCB-TK"
+leaf fn 8 "lookup-value"
+leaf fn 9 "vs.core/char-count"
+leaf fn 10 "vs.core/num-ge"
+leaf fn 11 "vs.jit-wasm/emit-gap"
+leaf fn 12 "nth"
+leaf fn 13 "vs.core/num-int"
+leaf fn 14 "vs.core/num-sub"
+leaf meta 0 "vs.jit-wasm/closed-at"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01closed-at"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01i"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-ir-slab-type-key
 inline vs.jit-wasm/-u37-form-block?
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vnth
-type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t1 :double :long] [:Arith :sub t2 :long t3] [:Join t1 t2 t4] [:Join t4 t3 t2]] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]]]]]
-typed 0 any,long>any fn$t0
-typed 1 any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/closed-at" ["node" "i"] [1 :let "m" [2 :call "vs.jit-wasm/ir-get" [3 :var "node"] [4 :const :other]] [5 :let "n" [6 :if [7 :call "vs.jit-wasm/w9e-none?" [8 :var "m"]] [9 :const 0] [10 :if [11 :any "no-axiom ="] [12 :call "vs.jit-wasm/frame-count" [13 :var "m"]] [14 :const 0]]] [15 :let "c" [16 :loop [["p" [17 :const 0]]] [18 :if [19 :any "no-axiom <"] [20 :if [21 :any "no-axiom ="] [22 :call "vs.jit-wasm/frame-slot-offset" [23 :var "m"] [24 :any "no-axiom bit-or"]] [25 :recur [26 :any "no-axiom +"]]] [27 :const nil]]] [28 :if [29 :call "vs.jit-wasm/w9e-none?" [30 :var "c"]] [31 :const -1] [32 :if [33 :any "no-axiom <"] [34 :const -1] [35 :if [36 :call "vs.jit-wasm/-u37-form-block?" [37 :var "c"]] [38 :if [39 :any "no-axiom <"] [40 :call "vs.jit-wasm/frame-slot-int" [41 :var "c"] [42 :any "no-axiom bit-or"]] [43 :const -1]] [44 :let "cnt" [45 :call "vs.jit-wasm/-vcount" [46 :var "c"]] [47 :loop [["j" [48 :const 0]] ["k" [49 :var "i"]]] [50 :if [51 :any "no-axiom <"] [52 :let "a" [53 :any "no-axiom bit-or"] [54 :let "s" [55 :if [56 :any "no-axiom <"] [57 :var "a"] [58 :if [59 :any "no-axiom ="] [60 :call "vs.jit-wasm/frame-slot-int" [61 :var "a"] [62 :const -2]] [63 :var "a"]]] [64 :if [65 :any "no-axiom <"] [66 :recur [67 :any "no-axiom +"] [68 :var "k"]] [69 :if [70 :any "no-axiom ="] [71 :var "s"] [72 :recur [73 :any "no-axiom +"] [74 :any "no-axiom -"]]]]]] [75 :const -1]]]]]]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :sub t2 :long t3] [:Join t1 t2 t4] [:Join t4 t3 t2]] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

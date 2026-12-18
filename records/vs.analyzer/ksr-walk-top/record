@@ -1,18 +1,43 @@
 vs-record 1
 name vs.analyzer/ksr-walk-top
 source src/vs/analyzer.vs
-span sha256:f985e3d431c4725595db2eac0748fc0dcfd57ae78a254c333418379ecb79a204 162
-module fn fn.wasm sha256:bc5061f7960e41d3d39da2a95eebfe53c8e052981293652d2faf58e85982d2ad 546 kind=1
-leaf fn 0 "vs.analyzer/ksr-sites"
+span sha256:650077afae13d5ff7d2c3ae3de28e426024e6bdfcbedc1dbe7a343b66399b37a 248
+module fn fn.wasm sha256:3356c3f2af483684e5d559717cd01ffc88a96cfa10c66e8cfe76853fa67d3e88 1520 kind=1
+module meta meta.wasm sha256:a132c501c21804ce87d846688a3c52b8fce8fd9b9c962e4307ac02e826e94659 678 kind=0
+leaf fn 0 "vs.analyzer/shape-off-keys"
 leaf fn 1 "lookup-value"
-leaf fn 2 "reset!"
-leaf fn 3 "vs.analyzer/ksr-temps"
-leaf fn 4 "vs.analyzer/reader-accum-new"
-leaf fn 5 "vs.analyzer/make-vector"
-leaf fn 6 "vs.analyzer/ksr-walk"
+leaf fn 2 "deref"
+leaf fn 3 "VS_SHAPE_OFF"
+leaf fn 4 "System/getenv"
+leaf fn 5 "vs.analyzer/shape-off-parse"
+leaf fn 6 "reset!"
+leaf fn 7 "vs.core/rt-count-raw"
+leaf fn 8 "vs.core/char-count"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "nth"
+leaf fn 11 "ksr"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "vs.analyzer/ksr-sites"
+leaf fn 14 "vs.analyzer/ksr-temps"
+leaf fn 15 "vs.analyzer/reader-accum-new"
+leaf fn 16 "vs.analyzer/make-vector"
+leaf fn 17 "vs.analyzer/ksr-walk"
+leaf meta 0 "vs.analyzer/ksr-walk-top"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ksr-walk-top"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline vs.analyzer/shape-off?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0] [:any [:no-summary "form-nth"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ksr-walk-top" ["form" "ns"] [1 :let "_" [2 :any "dom reset!"] [3 :let "_'1" [4 :any "dom reset!"] [5 :call "vs.analyzer/ksr-walk" [6 :var "form"] [7 :var "ns"] [8 :call "vs.analyzer/make-vector" [9 :call "vs.analyzer/reader-accum-new"]] [10 :call "vs.analyzer/make-vector" [11 :call "vs.analyzer/reader-accum-new"]]]]]]
-cost none :any 2
-layout none
+layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

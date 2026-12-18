@@ -1,0 +1,33 @@
+vs-record 1
+name vs.analyzer/pl-nored?
+source src/vs/analyzer.vs
+span sha256:6c89bd721a7a65654589e092acd55e1b5166e44afd0cdcac93a46f43f870be75 279
+module fn fn.wasm sha256:051c30dc7423282db58524d27c20747dfde3e3f5d9ff53e6b620818bca6bc26c 1475 kind=1
+module meta meta.wasm sha256:b74550000dea0ba973d269f01dbbff8f717a89929d97e5609e8416109523a84b 656 kind=0
+leaf fn 0 "clojure.core"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "+"
+leaf fn 3 "*"
+leaf fn 4 "-"
+leaf fn 5 "max"
+leaf fn 6 "min"
+leaf fn 7 "bit-and"
+leaf fn 8 "bit-or"
+leaf fn 9 "bit-xor"
+leaf meta 0 "vs.analyzer/pl-nored?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pl-nored?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01F"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

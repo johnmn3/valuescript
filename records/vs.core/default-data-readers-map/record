@@ -1,9 +1,10 @@
 vs-record 1
 name vs.core/default-data-readers-map
 source src/vs/core.vs
-span sha256:2dfc40d6688e9ad09737e173e4ec48440c00ec949a0be2379c6970a37e8cad27 145
+span sha256:2d66331587f87a6f88dd327628322677de960fccea64bd21b184adb1f65526b5 169
 module fn fn.wasm sha256:9053460c54dfd822dbbd06b1906800be8b7e56beb0a02244b3fcef190bd254d7 481 kind=1
-module clo-8665cc090297851a clo-8665cc090297851a.wasm sha256:075bfe7de697cee991b241316b9ba72c0cb0d54ef538a4568de63318d00ab4e1 998 kind=1 cid=clo-8665cc090297851a capc=0 argc=1
+module clo-8665cc090297851a clo-8665cc090297851a.wasm sha256:4405ce39e7545623c1c813f7ab3079ae5330f0fdf494d6109c42c406afea34b7 1302 kind=1 cid=clo-8665cc090297851a capc=0 argc=1
+module meta meta.wasm sha256:95ef850ea664309560f32058076bb5646e4ad964d1761808d7037e414e2e22bd 662 kind=0
 leaf fn 0 "vs.core/rt-map0"
 leaf fn 1 "inst"
 leaf fn 2 "vs.core/prog--symbol--1"
@@ -14,18 +15,29 @@ leaf clo-8665cc090297851a 1 "vs.core/vs-pr-str"
 leaf clo-8665cc090297851a 2 "vs.core/rt-scat"
 leaf clo-8665cc090297851a 3 "vs.reader/read-string-all"
 leaf clo-8665cc090297851a 4 "vs.core/rt-fc"
-leaf clo-8665cc090297851a 5 "values-equal"
-leaf clo-8665cc090297851a 6 "vs.core/rt-nil"
-leaf clo-8665cc090297851a 7 "vs.core/rt-fnth"
-leaf clo-8665cc090297851a 8 "vs.core/prog-h-misc-form-val0"
-leaf clo-8665cc090297851a 9 "vs.core/rt-raw?"
-leaf clo-8665cc090297851a 10 "vs.core/rt-reader-meta-form"
-leaf clo-8665cc090297851a 11 "vs.core/rt-nil?"
-leaf clo-8665cc090297851a 12 "vs.core/prog--with-meta--2"
+leaf clo-8665cc090297851a 5 "vs.core/rt-lng-bits"
+leaf clo-8665cc090297851a 6 "vs.core/num-equals"
+leaf clo-8665cc090297851a 7 "vs.core/rt-nil"
+leaf clo-8665cc090297851a 8 "vs.core/rt-fnth"
+leaf clo-8665cc090297851a 9 "vs.core/prog-h-misc-form-val0"
+leaf clo-8665cc090297851a 10 "vs.core/rt-raw?"
+leaf clo-8665cc090297851a 11 "vs.core/rt-reader-meta-form"
+leaf clo-8665cc090297851a 12 "vs.core/rt-nil?"
+leaf clo-8665cc090297851a 13 "vs.core/prog--with-meta--2"
+leaf meta 0 "vs.core/default-data-readers-map"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01default-data-readers-map"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-misc-read1
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-passoc"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/default-data-readers-map" [] [1 :any "no-axiom vs.core/rt-passoc"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

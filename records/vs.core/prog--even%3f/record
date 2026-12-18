@@ -1,24 +1,39 @@
 vs-record 1
 name vs.core/prog--even?
 source src/vs/core.vs
-span sha256:4bb86d74e74dd518eb4553d738d3ebbb595b29e3123f41a3e7107983eec547c6 711
-module fn fn.wasm sha256:a698a0f2955ea1138dd4ef3bf03b923f9e9e87c49a949942eeb3253e258f9d61 1486 kind=1
+span sha256:f89df78bd4eab21e097d94deaf6f575f281c95f9f8614986fff733a09f1cb7e2 791
+module fn fn.wasm sha256:ed038897b5aa3e37fa73a31562beedd1f1567f7a07f589fffb173755c5fb6a75 2061 kind=1
+module meta meta.wasm sha256:01e0529c501f3c21da377d3bd074e5787520f24513a5cb032dab64bd6c5b64cf 652 kind=0
 leaf fn 0 "vs.core/num-integer?"
 leaf fn 1 "vs.core/rt-bigint?"
 leaf fn 2 "vs.core/rt-str1"
 leaf fn 3 "vs.core/rt-strlen"
-leaf fn 4 "vs.core/rt-ssub"
-leaf fn 5 "vs.core/rt-char-code"
-leaf fn 6 "vs.core/rt-trunc-div"
-leaf fn 7 "values-equal"
-leaf fn 8 "java.lang.IllegalArgumentException"
-leaf fn 9 "Argument must be an integer: "
-leaf fn 10 "vs.core/rt-scat"
-leaf fn 11 "vs.core/prog-h-throwable"
-leaf fn 12 "throw-error"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "vs.core/rt-ssub"
+leaf fn 6 "vs.core/rt-char-code"
+leaf fn 7 "vs.core/rt-trunc-div"
+leaf fn 8 "vs.core/num-mul"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "java.lang.IllegalArgumentException"
+leaf fn 12 "Argument must be an integer: "
+leaf fn 13 "vs.core/rt-scat"
+leaf fn 14 "vs.core/prog-h-throwable"
+leaf fn 15 "throw-error"
+leaf meta 0 "vs.core/prog--even?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--even?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--even?" ["x"] [1 :if [2 :any "no-axiom vs.core/num-integer?"] [3 :if [4 :any "no-axiom vs.core/rt-bigint?"] [5 :let "s" [6 :any "no-axiom vs.core/rt-str1"] [7 :let "d" [8 :any "no-axiom -"] [9 :if [10 :any "no-axiom ="] [11 :const :true] [12 :const :false]]]] [13 :if [14 :any "no-axiom ="] [15 :const :true] [16 :const :false]]] [17 :any "op throw"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

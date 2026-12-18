@@ -1,23 +1,38 @@
 vs-record 1
 name vs.core/prog-h-reduce-xview
 source src/vs/core.vs
-span sha256:21b72ecac303746a32055ec5abb02713746d0a390bf2af9ab4cd00df10612f20 555
-module fn fn.wasm sha256:d25499d4935c7fa40b95f9f7e93f1d7d752442060eb18919c955a39b3d802a7b 2172 kind=1
+span sha256:1d6e3f6a87219dfb540cbfb963b407ee1ffbf1155769c313052d22974a736834 603
+module fn fn.wasm sha256:bf57ad26dcc1c174e17cb448f27cf25786bfb739c25dea3b1a93fda771b393fc 4236 kind=1
+module meta meta.wasm sha256:e47635fd259eb330d4186371737ee8badde8d34fa625b60229adbba538e5fe2d 712 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-call0"
 leaf fn 2 "vs.core/lazy-force"
 leaf fn 3 "vs.core/rt-hof-at"
 leaf fn 4 "vs.core/rt-hof-len"
-leaf fn 5 "vs.core/prog-h-xv-walk"
-leaf fn 6 "vs.core/rt-num?"
-leaf fn 7 "vs.core/rt-kroot?"
-leaf fn 8 "vs.core/num-long"
-leaf fn 9 "vs.core/num-equals"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/prog-h-xv-walk"
+leaf fn 7 "vs.core/rt-num?"
+leaf fn 8 "vs.core/rt-kroot?"
+leaf fn 9 "vs.core/num-long"
+leaf meta 0 "vs.core/prog-h-reduce-xview"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-reduce-xview"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01init"
+leaf meta 11 "\x01c"
+leaf meta 12 "\x01seeded"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-realize
 inline vs.core/prog-h-reduced?
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/rt-call0"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-reduce-xview" ["f" "init" "c" "seeded"] [1 :loop [["nd" [2 :var "c"]] ["acc" [3 :var "init"]] ["fresh" [4 :any "no-axiom not"]]] [5 :if [6 :any "no-axiom vs.core/rt-nil?"] [7 :if [8 :var "fresh"] [9 :any "no-axiom vs.core/rt-call0"] [10 :var "acc"]] [11 :let "ch" [12 :any "no-axiom vs.core/lazy-realize"] [13 :let "items" [14 :any "no-axiom vs.core/rt-hof-at"] [15 :let "nxt" [16 :any "no-axiom vs.core/rt-hof-at"] [17 :let "m" [18 :any "no-axiom vs.core/rt-hof-len"] [19 :if [20 :any "no-axiom <"] [21 :recur [22 :var "nxt"] [23 :var "acc"] [24 :var "fresh"]] [25 :let "r" [26 :if [27 :var "fresh"] [28 :any "no-axiom vs.core/prog-h-xv-walk"] [29 :any "no-axiom vs.core/prog-h-xv-walk"]] [30 :if [31 :any "no-axiom vs.core/prog-h-reduced?"] [32 :any "no-axiom vs.core/frame-slot-offset"] [33 :recur [34 :var "nxt"] [35 :var "r"] [36 :const :false]]]]]]]]]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-hier-atom
 source src/vs/core.vs
-span sha256:67feb8c21e031a9db89ef0352178a49365f2080da22004ae69dcd20353410312 178
+span sha256:2f48d543e3dc77723d601620e3158acf59ab6986c586cb135a64e195d4416d86 210
 module fn fn.wasm sha256:a49477dd52b33ef79dfaa84e82b49fa6c44328edec77bb4929bb910b615c436d 689 kind=1
+module meta meta.wasm sha256:49218d2b7a834b064084309d87944116f2a9b77bc3a3c4fca56b927cc2a2649e 646 kind=0
 leaf fn 0 " vs-hierarchy-atom"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -13,10 +14,20 @@ leaf fn 6 "\x02:descendants"
 leaf fn 7 "\x02:ancestors"
 leaf fn 8 "vs.core/rt-atom-new"
 leaf fn 9 "vs.core/rt-var-put-absent!"
+leaf meta 0 "vs.core/prog-h-hier-atom"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-hier-atom"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--make-hierarchy--0
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-var-put-absent!"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-hier-atom" [] [1 :let "a" [2 :any "no-axiom vs.core/rt-var-find"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :any "no-axiom vs.core/rt-var-put-absent!"] [6 :var "a"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

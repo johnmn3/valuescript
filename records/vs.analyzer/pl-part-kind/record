@@ -1,0 +1,30 @@
+vs-record 1
+name vs.analyzer/pl-part-kind
+source src/vs/analyzer.vs
+span sha256:c89f3b06db8332494850e0e2366bbc3f8be9b6832258a037933d513275730ea5 58
+module fn fn.wasm sha256:52d5baa326852d1ba5d8654380b3b1ccd86f1d032222473a7b4cee83292dd333 1011 kind=1
+module meta meta.wasm sha256:a4d50a517bb4472fd730225d8ecf3bbcda1f7ef21c9dec1acf1cc153c22020b5 662 kind=0
+leaf fn 0 "vs.analyzer/__vs-isNumberForm"
+leaf fn 1 "vs.core/rt-nkind"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "lit"
+leaf fn 5 "form"
+leaf meta 0 "vs.analyzer/pl-part-kind"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pl-part-kind"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01e"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+inline vs.analyzer/pl-long-lit?
+type 1 [:all [t0] [] [:fn [[t0] :string]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

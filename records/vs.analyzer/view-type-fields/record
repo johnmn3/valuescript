@@ -2,16 +2,32 @@ vs-record 1
 name vs.analyzer/view-type-fields
 source src/vs/analyzer.vs
 span sha256:d96ebadd00a737a29f4fde0a3f591e9d090c03a4ba10bf657afea7a4c725f4f0 317
-module fn fn.wasm sha256:e211c2f92a5fb7a30a14494147b2146ba8fe9239578ab8afa8786cd9aa88c91d 1104 kind=1
+module fn fn.wasm sha256:0c2581c30b31d144b1288cbe816c6bb034a96c86a032f6938e18183b0174aadd 2510 kind=1
+module meta meta.wasm sha256:08a47a1d520208a2e63be371302ee15b0d1ea9fb9cb245691d09f42b4478ea6b 688 kind=0
 leaf fn 0 "vs.analyzer/view-types"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "form-count"
-leaf fn 4 "js-nth"
-leaf fn 5 "values-equal"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "js-nth"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/view-type-fields"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01view-type-fields"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01tname"
+leaf meta 10 "\x01nsn"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "form-nth"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/view-type-fields" ["tname" "nsn"] [1 :let "cur" [2 :any "dom deref"] [3 :if [4 :any "no-axiom nil?"] [5 :const nil] [6 :loop [["i" [7 :any "no-axiom -"]]] [8 :if [9 :any "no-axiom <"] [10 :const nil] [11 :let "e" [12 :any "no-axiom form-nth"] [13 :if [14 :if [15 :any "no-axiom ="] [16 :any "no-axiom ="] [17 :const :false]] [18 :any "no-axiom form-nth"] [19 :recur [20 :any "no-axiom -"]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

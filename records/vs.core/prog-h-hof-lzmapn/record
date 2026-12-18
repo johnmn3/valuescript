@@ -1,36 +1,51 @@
 vs-record 1
 name vs.core/prog-h-hof-lzmapn
 source src/vs/core.vs
-span sha256:f67ba3adea57526a80cc70cb7e0606ca314f6fa879d670e4f9c7c3c343b8e26b 501
-module fn fn.wasm sha256:dda8ca093bd71f24cd70d924d206698b7a7ef403cb421a57ef9a792a59ccc5d9 429 kind=1
-module clo-fbd4b9d3237811f1 clo-fbd4b9d3237811f1.wasm sha256:6cd82db74380c1e2610d024c18f314e0dbb633208339aba92cc9bac59e874e3f 1732 kind=1 cid=clo-fbd4b9d3237811f1 capc=2 argc=0
-leaf fn 0 "clo-fbd4b9d3237811f1"
+span sha256:b7dfd3e8672344e4da8d668502538659d6d62d31d180fcd08b09708e0795486f 581
+module fn fn.wasm sha256:8746a4c257cde8bfb1d8a5dc57344fb0d94773c276edebf3ebef9c8602b43ec6 429 kind=1
+module clo-2d1c3a294986295e clo-2d1c3a294986295e.wasm sha256:8a696ea7965d3abe1b063bbc3590c4b6448f0df903c756c7485a1f82cbd747ae 2968 kind=1 cid=clo-2d1c3a294986295e capc=2 argc=0
+module meta meta.wasm sha256:8bb419f688ef8d087793d23a5d394f3d711c07c0194e5f33e7f4d44201548058 677 kind=0
+leaf fn 0 "clo-2d1c3a294986295e"
 leaf fn 1 "vs.core/lazy-seq*"
-leaf clo-fbd4b9d3237811f1 0 "vs.core/rt-vcount"
-leaf clo-fbd4b9d3237811f1 1 "vs.core/rt-accnew"
-leaf clo-fbd4b9d3237811f1 2 "vs.core/rt-vec0"
-leaf clo-fbd4b9d3237811f1 3 "vs.core/rt-seqat"
-leaf clo-fbd4b9d3237811f1 4 "vs.core/prog--seq"
-leaf clo-fbd4b9d3237811f1 5 "vs.core/rt-nil?"
-leaf clo-fbd4b9d3237811f1 6 "vs.core/rt-nil"
-leaf clo-fbd4b9d3237811f1 7 "vs.core/prog--first"
-leaf clo-fbd4b9d3237811f1 8 "vs.core/rt-accpush"
-leaf clo-fbd4b9d3237811f1 9 "vs.core/prog--rest"
-leaf clo-fbd4b9d3237811f1 10 "vs.core/rt-vconj"
-leaf clo-fbd4b9d3237811f1 11 "vs.core/rt-seq-from"
-leaf clo-fbd4b9d3237811f1 12 "vs.core/rt-var?"
-leaf clo-fbd4b9d3237811f1 13 "vs.core/rt-var-get"
-leaf clo-fbd4b9d3237811f1 14 "vs.core/rt-lazy?"
-leaf clo-fbd4b9d3237811f1 15 "vs.core/prog--cons"
-leaf clo-fbd4b9d3237811f1 16 "vs.core/prog-h-hof-lzapply"
-leaf clo-fbd4b9d3237811f1 17 "vs.core/prog-h-hof-apply-eager"
-leaf clo-fbd4b9d3237811f1 18 "vs.core/prog-h-hof-lzmapn"
-leaf clo-fbd4b9d3237811f1 19 "vs.core/frame-create"
+leaf clo-2d1c3a294986295e 0 "vs.core/rt-vcount"
+leaf clo-2d1c3a294986295e 1 "vs.core/rt-accnew"
+leaf clo-2d1c3a294986295e 2 "vs.core/rt-vec0"
+leaf clo-2d1c3a294986295e 3 "vs.core/rt-lng-bits"
+leaf clo-2d1c3a294986295e 4 "vs.core/rt-seqat"
+leaf clo-2d1c3a294986295e 5 "vs.core/prog--seq"
+leaf clo-2d1c3a294986295e 6 "vs.core/rt-nil?"
+leaf clo-2d1c3a294986295e 7 "vs.core/rt-nil"
+leaf clo-2d1c3a294986295e 8 "vs.core/prog--first"
+leaf clo-2d1c3a294986295e 9 "vs.core/rt-accpush"
+leaf clo-2d1c3a294986295e 10 "vs.core/prog--rest"
+leaf clo-2d1c3a294986295e 11 "vs.core/rt-vconj"
+leaf clo-2d1c3a294986295e 12 "vs.core/rt-seq-from"
+leaf clo-2d1c3a294986295e 13 "vs.core/rt-var?"
+leaf clo-2d1c3a294986295e 14 "vs.core/rt-var-get"
+leaf clo-2d1c3a294986295e 15 "vs.core/rt-lazy?"
+leaf clo-2d1c3a294986295e 16 "vs.core/prog--cons"
+leaf clo-2d1c3a294986295e 17 "vs.core/prog-h-hof-lzapply"
+leaf clo-2d1c3a294986295e 18 "vs.core/prog-h-hof-apply-eager"
+leaf clo-2d1c3a294986295e 19 "vs.core/prog-h-hof-lzmapn"
+leaf clo-2d1c3a294986295e 20 "vs.core/frame-create"
+leaf clo-2d1c3a294986295e 21 "vs.core/num-lt"
+leaf meta 0 "vs.core/prog-h-hof-lzmapn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-hof-lzmapn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01cs"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-cell
 inline vs.core/prog-h-hof-apply
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-vec0"]]] [:any [:no-summary "vs.core/frame-create"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-hof-lzmapn" ["f" "cs"] [1 :any "no-axiom vs.core/lazy-seq*"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,32 +1,40 @@
 == fn
 vs-pos 1 relative
-b0+23 2 2 12 2 25 vs.macros/-f1-flag
-b0+81 2 2 3 5 123
-b0+83 2 2 30 2 42 vs.macros/-f1-sts
-b0+538 2 2 3 5 123
-b0+540 2 2 45 2 76
-b0+546 2 2 3 5 123
-b0+548 2 3 56 3 63 vs.macros/-acc0
-b0+552 2 3 45 3 66 vs.macros/-acc-push
-b0+562 2 3 34 3 69 vs.macros/-acc-push
-b0+572 2 3 23 3 74 vs.macros/-acc-push
-b0+582 2 3 12 3 79 vs.macros/-acc-push
-b0+592 2 2 3 5 123
-b0+594 2 4 12 4 55
-b0+678 2 4 30 4 47 vs.macros/-acc-push
-b0+686 2 4 19 4 51 vs.macros/-acc-push
-b0+696 2 4 12 4 55
-b0+700 2 2 3 5 123
-b0+702 2 5 19 5 121
-b0+754 2 5 40 5 47
-b0+787 2 5 36 5 120
-b0+789 2 5 55 5 62
-b0+795 2 5 87 5 100
-b0+850 2 5 74 5 101 vs.macros/-acc-push
-b0+860 2 5 63 5 116 vs.macros/-acc-push
-b0+862 2 5 102 5 115
-b0+917 2 5 63 5 116 vs.macros/-acc-push
-b0+927 2 5 36 5 120
-b0+961 2 5 19 5 121
-b0+962 2 5 5 5 122 vs.macros/-make-vector
-b0+1359 0 0 0 0 0
+b0+39 2 2 12 2 25 vs.macros/-f1-flag
+b0+151 2 2 3 5 123
+b0+153 2 2 30 2 42 vs.macros/-f1-sts
+b0+1138 2 2 3 5 123
+b0+1140 2 2 45 2 76
+b0+1146 2 2 3 5 123
+b0+1148 2 3 56 3 63 vs.macros/-acc0
+b0+1152 2 3 45 3 66 vs.macros/-acc-push
+b0+1162 2 3 34 3 69 vs.macros/-acc-push
+b0+1172 2 3 23 3 74 vs.macros/-acc-push
+b0+1182 2 3 12 3 79 vs.macros/-acc-push
+b0+1192 2 2 3 5 123
+b0+1194 2 4 12 4 55
+b0+1278 2 4 30 4 47 vs.macros/-acc-push
+b0+1286 2 4 19 4 51 vs.macros/-acc-push
+b0+1296 2 4 12 4 55
+b0+1300 2 2 3 5 123
+b0+1302 2 5 19 5 121
+b0+1611 2 5 40 5 47
+b0+1616 2 5 36 5 120
+b0+1624 2 5 87 5 100
+b0+1663 2 5 74 5 101 vs.macros/-acc-push
+b0+1673 2 5 63 5 116 vs.macros/-acc-push
+b0+1675 2 5 102 5 115
+b0+1714 2 5 63 5 116 vs.macros/-acc-push
+b0+1724 2 5 36 5 120
+b0+1758 2 5 19 5 121
+b0+1814 2 5 40 5 47
+b0+1933 2 5 36 5 120
+b0+1941 2 5 87 5 100
+b0+1980 2 5 74 5 101 vs.macros/-acc-push
+b0+1990 2 5 63 5 116 vs.macros/-acc-push
+b0+1992 2 5 102 5 115
+b0+2031 2 5 63 5 116 vs.macros/-acc-push
+b0+2041 2 5 36 5 120
+b0+2075 2 5 19 5 121
+b0+2077 2 5 5 5 122 vs.macros/-make-vector
+b0+2950 0 0 0 0 0

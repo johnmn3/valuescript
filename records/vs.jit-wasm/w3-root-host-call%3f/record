@@ -2,18 +2,30 @@ vs-record 1
 name vs.jit-wasm/w3-root-host-call?
 source src/vs/jit_wasm.vs
 span sha256:9c307f749b2dc8f6908a3b5deab497163441a8c95f9531f91df7cdf2b5342983 209
-module fn fn.wasm sha256:652170263859ae2119ce89d344bbff09fe6b2928d1233311618c52177a41c338 886 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:f19968dd88e62341acb85f6fe0a551bd24fb93cc578d98fcf5b3854b46571dc3 908 kind=1
+module meta meta.wasm sha256:4e392b8692c0692d9068c3c8e5136d2645d7660d963c0c4140551614c8ae0c3e 677 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.jit-wasm/-u5-core-name"
 leaf fn 2 "args"
 leaf fn 3 "vs.jit-wasm/ir-get"
 leaf fn 4 "vs.jit-wasm/ir-count"
 leaf fn 5 "vs.jit-wasm/w3-call-intrinsic?"
+leaf meta 0 "vs.jit-wasm/w3-root-host-call?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w3-root-host-call?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-core-name
 inline vs.jit-wasm/ir-call-argc
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w3-root-host-call?" ["node"] [1 :let "and__0" [2 :any "no-axiom ="] [3 :if [4 :var "and__0"] [5 :any "no-axiom not"] [6 :var "and__0"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

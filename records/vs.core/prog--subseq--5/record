@@ -1,9 +1,10 @@
 vs-record 1
 name vs.core/prog--subseq--5
 source src/vs/core.vs
-span sha256:f7edfa9b3e296a7f9d08364b2553c23332401d180531755122a2ced200f34c7c 207
-module fn fn.wasm sha256:5183023106b6e03b182e2272574a027c81fa3d61c7622885b416f46cacf4de46 1657 kind=1
+span sha256:aa98e3d6ab0fc17795d855800e35817ef86a906db0b86838779cc6747ede511c 223
+module fn fn.wasm sha256:d053c20afcc8dc9dd9fd8f820dfa538e10ed0bab90748b35233d96e8046319bb 1679 kind=1
 module clo-64d7a39e9ea6f635 clo-64d7a39e9ea6f635.wasm sha256:b9a22338f0862437721b6f14f008175d70cf92b576c9f7464095ee5426bdcbb4 569 kind=1 cid=clo-64d7a39e9ea6f635 capc=3 argc=1
+module meta meta.wasm sha256:f2e363067b358f1e71f81173cd4bc31e7986f23c1fd52f1b39643f072f134d36 713 kind=0
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-sorted-seek"
 leaf fn 2 "vs.core/prog--drop--2"
@@ -22,7 +23,7 @@ leaf fn 14 "vs.core/rt-sorted?"
 leaf fn 15 "\x02:vs-type"
 leaf fn 16 "vs.core/-c2-get3"
 leaf fn 17 "vs.thread/AsyncIterable"
-leaf fn 18 "values-equal"
+leaf fn 18 "vs.core/num-equals"
 leaf fn 19 "vs.core/prog-h-take-while-async-wasm"
 leaf fn 20 "vs.core/prog-h-lztakewhile"
 leaf clo-64d7a39e9ea6f635 0 "vs.core/rt-set?"
@@ -30,13 +31,28 @@ leaf clo-64d7a39e9ea6f635 1 "vs.core/rt-seqat"
 leaf clo-64d7a39e9ea6f635 2 "vs.core/rt-sorted-compare"
 leaf clo-64d7a39e9ea6f635 3 "vs.core/rt-call2"
 leaf clo-64d7a39e9ea6f635 4 "vs.core/rt-truthy?"
+leaf meta 0 "vs.core/prog--subseq--5"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--subseq--5"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sc"
+leaf meta 10 "\x01st"
+leaf meta 11 "\x01sk"
+leaf meta 12 "\x01et"
+leaf meta 13 "\x01ek"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--take-while--2
 inline vs.core/prog-h-sc-from
 inline vs.core/prog-h-sc-head
 inline vs.core/prog-h-sc-in?
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[[:any :call-any] t0 t1 t2 t3] [:any [:no-summary "vs.core/rt-nil"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--subseq--5" ["sc" "st" "sk" "et" "ek"] [1 :let "s" [2 :any "no-axiom vs.core/prog-h-sc-head"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :any "no-axiom vs.core/rt-nil"] [6 :any "no-axiom vs.core/prog--take-while--2"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

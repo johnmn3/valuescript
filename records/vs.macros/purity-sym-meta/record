@@ -3,6 +3,7 @@ name vs.macros/purity-sym-meta
 source src/vs/macros.vs
 span sha256:901985ce9e6c767089365c2668da6135e653cb927704901e27729c7e1a6a4b9d 266
 module fn fn.wasm sha256:b77bc0784e9d9fbe489b386623f6e745647e092411f08e03d3da592fdcefb8f6 3481 kind=1
+module meta meta.wasm sha256:00aa80ab7a9e80ee2ba51e42505b37784b16b10d41214f2cbea5607dc9f76cd1 667 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.reader-host/symMeta"
 leaf fn 2 "vs.macros/-strict-eq"
@@ -11,11 +12,22 @@ leaf fn 4 "pure"
 leaf fn 5 "vs.core/num-double"
 leaf fn 6 "aget"
 leaf fn 7 "impure"
+leaf meta 0 "vs.macros/purity-sym-meta"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01purity-sym-meta"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-js-get
 inline vs.macros/-truthy?
 type 1 [:all [t0] [] [:fn [[t0] [:or :nil :string]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/purity-sym-meta" ["form"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :let "m" [4 :call "vs.reader-host/symMeta" [5 :var "form"]] [6 :if [7 :call "vs.macros/-truthy?" [8 :var "m"]] [9 :if [10 :call "vs.macros/-truthy?" [11 :call "vs.macros/-js-get" [12 :var "m"] [13 :const :other]]] [14 :const :other] [15 :if [16 :call "vs.macros/-truthy?" [17 :call "vs.macros/-js-get" [18 :var "m"] [19 :const :other]]] [20 :const :other] [21 :const nil]]] [22 :const nil]]] [23 :const nil]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,19 +2,36 @@ vs-record 1
 name vs.core/vs-merge-with
 source src/vs/core.vs
 span sha256:b8cc015ad7910ee0039404a8fe020cec76a4c597062b0adc4bf90d62c9817d60 928
-module fn fn.wasm sha256:a14db4f4c3f33e54cc7d6d4a67d636cf66e030ffbd752e721c31840c4b647754 1580 kind=1
+module fn fn.wasm sha256:2b9f936b4e9542d571316865bdfd3ed8ecb129f095037b8d6d54a939204d352f 2713 kind=1
+module meta meta.wasm sha256:d1c93f09184e24c7c83d8cfd6dc8c2c89c40d0a200ce94b79c0bb5f93d1c3e7f 739 kind=0
 leaf fn 0 "alength"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.core/-c2-hash-map0"
-leaf fn 3 "vs.core/rt-scope-open-mark"
-leaf fn 4 "vs.core/rt-kvmap-own"
-leaf fn 5 "vs.core/num-double"
-leaf fn 6 "aget"
-leaf fn 7 "vs.core/prog-h-coll-merge-with"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/-c2-hash-map0"
+leaf fn 4 "vs.core/rt-scope-open-mark"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "vs.core/num-double"
+leaf fn 7 "aget"
+leaf fn 8 "vs.core/prog-h-coll-merge-with"
+leaf meta 0 "vs.core/vs-merge-with"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-of-fnv"
+leaf meta 4 "\x02:ns"
+leaf meta 5 "vs.core"
+leaf meta 6 "vs.core/rt-ns-of"
+leaf meta 7 "\x02:name"
+leaf meta 8 "\x01vs-merge-with"
+leaf meta 9 "vs.core/rt-kvmap-own"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01f"
+leaf meta 12 "\x01&"
+leaf meta 13 "\x01maps"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.core/merge-with-into
 type 1 [:all [t0 t1] [] [:fn [[t0 & t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/vs-merge-with" [] [1 :any "no typed core"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

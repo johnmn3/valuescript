@@ -1,11 +1,12 @@
 vs-record 1
 name vs.core/prog-h-fmt-integral
 source src/vs/core.vs
-span sha256:d55af2618aa76bcc33c793d642cec232a5a59dcdb6478dd66c57897f0614fb3f 795
-module fn fn.wasm sha256:764c9faf4a063bbd462c692597f1a73b193992bc2522791b3812d3ad958d9856 4866 kind=1
-leaf fn 0 "less-than"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.core/prog--bit-and--2"
+span sha256:310cd637c4f444c14a3b7e2ca95f31c63cdd50cc26f47c1ff37d24f55f92ab05 835
+module fn fn.wasm sha256:efa0dedf75db84743cdbb8b8c12ec8def2383a39514fd79f3a6f1b051db3a123 15235 kind=1
+module meta meta.wasm sha256:9a7f0ae73e4349a8835442443282ff4f9902b945c0a4ddbbe736cf4659939f40 704 kind=0
+leaf fn 0 "vs.core/prog--bit-and--2"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "("
 leaf fn 4 "-"
 leaf fn 5 "+"
@@ -13,22 +14,43 @@ leaf fn 6 " "
 leaf fn 7 ""
 leaf fn 8 "0"
 leaf fn 9 "vs.core/rt-floor-div"
-leaf fn 10 "0123456789abcdef"
-leaf fn 11 "vs.core/rt-ssub"
-leaf fn 12 "vs.core/rt-scat"
-leaf fn 13 "vs.core/prog-h-fmt-big-dec"
-leaf fn 14 "vs.core/prog-h-fmt-magnitude"
-leaf fn 15 ")"
-leaf fn 16 "vs.core/prog-h-fmt-justify"
-leaf fn 17 "vs.core/prog-h-fmt-bad-flag"
-leaf fn 18 "vs.core/prog-h-fmt-bits64"
-leaf fn 19 "0X"
-leaf fn 20 "0x"
-leaf fn 21 "vs.core/rt-strlen"
-leaf fn 22 "identity"
-leaf fn 23 "clojure.string/upper-case"
-leaf fn 24 "vs.core/rt-lng-bits"
-leaf fn 25 "vs.core/num-double"
+leaf fn 10 "vs.core/num-mul"
+leaf fn 11 "vs.core/num-sub"
+leaf fn 12 "0123456789abcdef"
+leaf fn 13 "vs.core/num-add"
+leaf fn 14 "vs.core/rt-ssub"
+leaf fn 15 "vs.core/rt-scat"
+leaf fn 16 "vs.core/prog-h-fmt-big-dec"
+leaf fn 17 "vs.core/prog-h-fmt-magnitude"
+leaf fn 18 ")"
+leaf fn 19 "vs.core/prog-h-fmt-justify"
+leaf fn 20 "vs.core/prog-h-fmt-bad-flag"
+leaf fn 21 "vs.core/prog-h-fmt-bits64"
+leaf fn 22 "0X"
+leaf fn 23 "0x"
+leaf fn 24 "vs.core/rt-strlen"
+leaf fn 25 "vs.core/num-lt"
+leaf fn 26 "identity"
+leaf fn 27 "vs.core/char-upper-case"
+leaf fn 28 "vs.core/num-ge"
+leaf fn 29 "vs.core/num-double"
+leaf meta 0 "vs.core/prog-h-fmt-integral"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-fmt-integral"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "\x01x"
+leaf meta 11 "\x01f"
+leaf meta 12 "\x01w"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-fmt-adjw
 inline vs.core/prog-h-fmt-dec
 inline vs.core/prog-h-fmt-has?
@@ -36,11 +58,8 @@ inline vs.core/prog-h-fmt-lead
 inline vs.core/prog-h-fmt-rep
 inline vs.core/prog-h-fmt-trail
 inline vs.core/prog-h-fmt-upper
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :sub t0 :long t4] [:Arith :sub t1 :long t5] [:Arith :sub t1 [:any [:no-summary "vs.core/rt-strlen"]] t6] [:Arith :sub t1 [:any [:no-summary "vs.core/rt-text-count"]] t7] [:Arith :sub t2 [:any [:no-summary "vs.core/rt-strlen"]] t3] [:Join t4 t0 t8] [:Join t5 t1 t2]] [:fn [[t0 :long :long t1] [:any [:no-summary "vs.core/rt-scat"]]]]]
-typed 0 long,long,long,long>any fn$t0
-typed 1 double,long,long,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-fmt-integral" ["c" "x" "f" "w"] [1 :let "neg" [2 :any "no-axiom <"] [3 :if [4 :any "no-axiom ="] [5 :any "no-axiom vs.core/prog-h-fmt-justify"] [6 :let "_" [7 :any "no-axiom vs.core/prog-h-fmt-bad-flag"] [8 :let "ds" [9 :any "no-axiom vs.core/prog-h-fmt-bits64"] [10 :let "pfx" [11 :if [12 :any "no-axiom vs.core/prog-h-fmt-has?"] [13 :if [14 :any "no-axiom ="] [15 :const :other] [16 :if [17 :any "no-axiom vs.core/prog-h-fmt-has?"] [18 :const :other] [19 :const :other]]] [20 :const :other]] [21 :let "zs" [22 :if [23 :any "no-axiom vs.core/prog-h-fmt-has?"] [24 :any "no-axiom vs.core/prog-h-fmt-rep"] [25 :const :other]] [26 :any "no-axiom vs.core/prog-h-fmt-justify"]]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :sub t0 :long t5] [:Arith :sub t2 :long t6] [:Arith :sub t2 [:any [:no-summary "vs.core/rt-strlen"]] t7] [:Arith :sub t2 [:any [:no-summary "vs.core/rt-text-count"]] t8] [:Arith :sub t3 [:any [:no-summary "vs.core/rt-strlen"]] t4] [:Join t5 t0 t9] [:Join t6 t2 t3]] [:fn [[t0 :long t1 t2] [:any [:no-summary "vs.core/rt-scat"]]]]]
+typed 0 long,long,any,long>any fn$t0
+typed 1 double,long,any,double>any fn$t1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

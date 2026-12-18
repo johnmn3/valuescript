@@ -2,13 +2,25 @@ vs-record 1
 name vs.core/prog-h-rand-double
 source src/vs/core.vs
 span sha256:7ebc1ac71158e56aa286aae523b35e0c3b406f093ef4be84a765766dc4dce66a 214
-module fn fn.wasm sha256:d2593242ea76767aff8427e7852a74afe415db52e95b55b999cd82642181ea18 579 kind=1
+module fn fn.wasm sha256:662c8e0988b069b108bcac52524c57a9dc4138d8519b7c0c71ec0f997d85744e 904 kind=1
+module meta meta.wasm sha256:beee076470c0a4a1284580723e9dd9258e964716df75a606077fbac7721df166 650 kind=0
 leaf fn 0 "vs.core/prog-h-rand-next"
 leaf fn 1 "vs.core/prog--unsigned-bit-shift-right--2"
+leaf fn 2 "vs.core/num-double"
+leaf meta 0 "vs.core/prog-h-rand-double"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-rand-double"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :double]]
 typed 0 >double fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-rand-double" [] [1 :let "a" [2 :any "no-axiom vs.core/prog--unsigned-bit-shift-right--2"] [3 :let "b" [4 :any "no-axiom vs.core/prog--unsigned-bit-shift-right--2"] [5 :call "/" [6 :any "no-axiom +"] [7 :const :other]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

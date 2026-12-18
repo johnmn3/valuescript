@@ -2,20 +2,44 @@ vs-record 1
 name vs.wasm.encode/klet-collect
 source src/vs/wasm/encode.vs
 span sha256:3c96d118cbf8c517b0f94f983c4b2dc7b19750f112fd839592ec522f2baa2a3c 736
-module fn fn.wasm sha256:f6379221397ff200aa057159723585940a80df240e0fa6633dc57fc78eb97ff3 1685 kind=1
-leaf fn 0 "vs.compiler-utils/dsl-form?"
-leaf fn 1 "vs.compiler-utils/form-count"
-leaf fn 2 "greater-than"
-leaf fn 3 "vs.compiler-utils/form-nth"
+module fn fn.wasm sha256:f43adccfa805563954fa19a9d29b02f84cb1dfccc3194b478e947734b35e81e0 5817 kind=1
+module meta meta.wasm sha256:02ef8a9938b146d25ad680c31cf209807015abf378a524ed94f5f7ecb7385e18 1002 kind=0
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "vs.core/num-gt"
+leaf fn 3 "vs.form-runtime/formNth"
 leaf fn 4 "\x01wasm\x00let"
-leaf fn 5 "values-equal"
+leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "vs.wasm.encode/klet-rows"
-leaf fn 7 "vs.compiler-utils/acc+"
-leaf fn 8 "vs.wasm.encode/klet-collect"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.kernel-collections/reader_accum_push"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "vs.wasm.encode/klet-collect"
+leaf fn 11 "vs.core/rt-drop-own"
+leaf meta 0 "vs.wasm.encode/klet-collect"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01klet-collect"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the (name type init) rows of every wasm/let in form, appended to the accumulator acc in transpile.vs collect-locals'\x0a   order: a let's own declarations, then its body's (U4.4-S2: a let anywhere in a kernel defn's body)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01form"
+leaf meta 12 "\x01acc"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/acc+
+inline vs.compiler-utils/dsl-form?
+inline vs.compiler-utils/form-count
+inline vs.compiler-utils/form-nth
 inline vs.wasm.encode/head?
-type 1 [:fn [[[:any [:no-summary "vs.compiler-utils/form-nth"]] [:any [:no-summary "vs.compiler-utils/acc+"]]] [:any [:no-summary "vs.compiler-utils/acc+"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/klet-collect" ["form" "acc"] [1 :if [2 :any "no-axiom not"] [3 :var "acc"] [4 :let "n" [5 :call "vs.compiler-utils/form-count" [6 :var "form"]] [7 :if [8 :call "vs.wasm.encode/head?" [9 :var "form"] [10 :any "op quote"]] [11 :let "rows" [12 :call "vs.wasm.encode/klet-rows" [13 :call "vs.compiler-utils/form-nth" [14 :var "form"] [15 :const 1]]] [16 :let "nr" [17 :call "vs.compiler-utils/form-count" [18 :var "rows"]] [19 :let "a" [20 :loop [["i" [21 :const 0]] ["a'1" [22 :var "acc"]]] [23 :if [24 :any "no-axiom <"] [25 :recur [26 :any "no-axiom inc"] [27 :call "vs.compiler-utils/acc+" [28 :var "a'1"] [29 :call "vs.compiler-utils/form-nth" [30 :var "rows"] [31 :var "i"]]]] [32 :var "a'1"]]] [33 :loop [["i'1" [34 :const 2]] ["a'2" [35 :var "a"]]] [36 :if [37 :any "no-axiom <"] [38 :recur [39 :any "no-axiom inc"] [40 :call "vs.wasm.encode/klet-collect" [41 :call "vs.compiler-utils/form-nth" [42 :var "form"] [43 :var "i'1"]] [44 :var "a'2"]]] [45 :var "a'2"]]]]]] [46 :loop [["i'2" [47 :const 1]] ["a'3" [48 :var "acc"]]] [49 :if [50 :any "no-axiom <"] [51 :recur [52 :any "no-axiom inc"] [53 :call "vs.wasm.encode/klet-collect" [54 :call "vs.compiler-utils/form-nth" [55 :var "form"] [56 :var "i'2"]] [57 :var "a'3"]]] [58 :var "a'3"]]]]]]]
-cost none :any 2
+type 1 [:fn [[[:any [:no-summary "vs.form-runtime/formNth"]] [:any [:no-summary "vs.kernel-collections/reader_accum_push"]]] [:any [:no-summary "vs.kernel-collections/reader_accum_push"]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

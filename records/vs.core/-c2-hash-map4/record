@@ -3,11 +3,26 @@ name vs.core/-c2-hash-map4
 source src/vs/core.vs
 span sha256:4d396a2405abbe9eab12ad7ffdab7abc7b9664851b5d0e25a94bebdca80bb217 86
 module fn fn.wasm sha256:f041cd5ecce673e1b02e8a9b77c4fb35de32f05cf3bf351e5807dce65693d030 387 kind=1
+module meta meta.wasm sha256:463a235af42b9cb5b7ed4f0c5e3dfa1f0e951c04c21e2d0db0a05c040250ec44 696 kind=0
 leaf fn 0 "js/Array.of"
 leaf fn 1 "vs.core/__vs-eveHashMapRawArr"
+leaf meta 0 "vs.core/-c2-hash-map4"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-c2-hash-map4"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01k1"
+leaf meta 10 "\x01v1"
+leaf meta 11 "\x01k2"
+leaf meta 12 "\x01v2"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/__vs-eveHashMapRawArr"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/-c2-hash-map4" ["k1" "v1" "k2" "v2"] [1 :any "no-axiom vs.core/__vs-eveHashMapRawArr"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

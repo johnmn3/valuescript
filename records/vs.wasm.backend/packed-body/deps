@@ -1,8 +1,5 @@
-*
-+
--
-<
-inc
+clojure.core/merge
+list
 vs.compiler-utils/acc
 vs.compiler-utils/acc+
 vs.compiler-utils/acc-list
@@ -10,6 +7,15 @@ vs.compiler-utils/dsl-list1
 vs.compiler-utils/dsl-list2
 vs.compiler-utils/dsl-list3
 vs.compiler-utils/dsl-list4
+vs.core/num-add
+vs.core/num-inc
+vs.core/num-lt
+vs.core/num-mul
+vs.core/num-sub
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.wasm.backend/int-form
 vs.wasm.backend/lsym

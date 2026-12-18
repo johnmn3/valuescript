@@ -2,24 +2,42 @@ vs-record 1
 name vs.macros/f6-emit
 source src/vs/macros.vs
 span sha256:6a9fa60f383657b19cc80158f2f7f04ee2229c1522e62b3f26eadc499806b9eb 175
-module fn fn.wasm sha256:1e95484f53f850e856c84f928980835115b01ed71358a35dc15c7405851fd8a7 2068 kind=1
+module fn fn.wasm sha256:b7c74d0a4d8f195f5d0a4dc4e353bc7d8feb19abf172a3ee11da74581358c29a 3557 kind=1
+module meta meta.wasm sha256:22903e4b91f455f0ca88665e6e4e98b9faa14e80ff24809c22c12bb80498d120 703 kind=0
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.kernel-collections/reader_accum_push"
 leaf fn 2 "vs.form-runtime/isVector"
 leaf fn 3 "vs.form-runtime/isList"
 leaf fn 4 "vs.form-runtime/formCount"
-leaf fn 5 "vs.macros/-fnth"
-leaf fn 6 "vs.form-runtime/makeList"
-leaf fn 7 "vs.macros/f6-combiner-form"
-leaf fn 8 "fold"
-leaf fn 9 "vs.reader-host/sym"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.macros/-fnth"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.form-runtime/makeList"
+leaf fn 9 "vs.macros/f6-combiner-form"
+leaf fn 10 "fold"
+leaf fn 11 "vs.reader-host/sym"
+leaf meta 0 "vs.macros/f6-emit"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-emit"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "\x01init"
+leaf meta 11 "\x01rf"
+leaf meta 12 "\x01src"
+leaf meta 13 "\x01xf"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list2
 inline vs.macros/-list3
 inline vs.macros/-list4
 inline vs.macros/-sym
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[[:or :nil t0] t1 t2 t3 [:or :nil t4]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/f6-emit" ["c" "init" "rf" "src" "xf"] [1 :let "step" [2 :if [3 :any "no-axiom nil?"] [4 :var "rf"] [5 :call "vs.macros/-list2" [6 :var "xf"] [7 :var "rf"]]] [8 :let "comb" [9 :call "vs.macros/f6-combiner-form" [10 :var "c"]] [11 :call "vs.macros/-list3" [12 :var "comb"] [13 :var "init"] [14 :call "vs.macros/-list4" [15 :call "vs.macros/-sym" [16 :const :other]] [17 :var "comb"] [18 :var "step"] [19 :var "src"]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

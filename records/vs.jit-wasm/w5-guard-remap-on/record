@@ -1,14 +1,33 @@
 vs-record 1
 name vs.jit-wasm/w5-guard-remap-on
 source src/vs/jit_wasm.vs
-span sha256:e1072f19f79d3d451dd2332e7a6734819f0cc3c6cc6b1011b4c9df6f06612d3b 294
-module fn fn.wasm sha256:e3360e6cff57195f6ecb6b5f7083febc674a8560056de20e4525f6f00240bf76 962 kind=1
+span sha256:e357c1d3a2c1f89c4d3a823cbd91323cd03a4c7c4d42a25cf4bfd992206802f3 268
+module fn fn.wasm sha256:8b79a5174ed95f9d47d7fb5aed38c3eb8d991a9f913dd7116d89d9c9d96bbc05 1566 kind=1
+module meta meta.wasm sha256:1d287da807f13491e677ce81473802271fba4983a656d6297290c3449d5f9bcd 697 kind=0
 leaf fn 0 "_wbSlab"
 leaf fn 1 "vs.jit.wasm-builder/-wasm-buffer-map-new"
-leaf fn 2 "vs.jit-wasm/mb-set-remap"
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t3 :double :long] [:Arith :add t3 t5 t4] [:Arith :add t4 :double :long] [:Join t1 t3 t3] [:Join t2 t5 t5] [:Num t3]] [:fn [[t0 t1 t2] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-guard-remap-on" ["mb" "n" "k"] [1 :if [2 :any "op interop-prop"] [3 :let "_" [4 :call "vs.jit-wasm/frame-set-slot-offset" [5 :var "mb"] [6 :const 39] [7 :call "vs.jit.wasm-builder/-wasm-buffer-map-new" [8 :const 8]]] [9 :loop [["i" [10 :const 0]] ["s" [11 :var "n"]] ["kk" [12 :var "k"]]] [13 :if [14 :any "no-axiom <"] [15 :let "_'1" [16 :call "vs.jit-wasm/mb-set-remap" [17 :var "mb"] [18 :any "no-axiom bit-or"] [19 :any "no-axiom bit-or"]] [20 :recur [21 :any "no-axiom inc"] [22 :any "no-axiom inc"] [23 :var "kk"]]] [24 :const nil]]]] [25 :const nil]]]
-cost none :any 2
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.jit-wasm/mb-set-remap"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.core/num-int"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "vs.core/num-inc"
+leaf meta 0 "vs.jit-wasm/w5-guard-remap-on"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-guard-remap-on"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01n"
+leaf meta 11 "\x01k"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t3 t4 t5] [:Join t1 t3 t3] [:Join t2 t4 t4] [:Num t3]] [:fn [[t0 t1 t2] :nil]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

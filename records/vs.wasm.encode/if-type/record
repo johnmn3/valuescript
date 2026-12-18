@@ -2,35 +2,57 @@ vs-record 1
 name vs.wasm.encode/if-type
 source src/vs/wasm/encode.vs
 span sha256:a2d4305ea8f0509ab34bdb493f307e5447dbc283cb7b46ff4c6a2c24826c7c7c 1071
-module fn fn.wasm sha256:d127c9e9aba17dc08e8bc2e9f3f78b95c07b297a4e0160f5d291d5d61d0bfd5b 5979 kind=1
-leaf fn 0 "vs.compiler-utils/form-count"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.compiler-utils/form-nth"
-leaf fn 3 "symbol?"
-leaf fn 4 "vs.compiler-utils/dsl-form?"
-leaf fn 5 "vs.compiler-utils/vec-form?"
-leaf fn 6 "map?"
-leaf fn 7 "vs.wasm.encode/ftype"
-leaf fn 8 "vs.wasm.encode/no-fall-through?"
-leaf fn 9 "vs.wasm.backend/gap-mode"
-leaf fn 10 "lookup-value"
-leaf fn 11 "deref"
-leaf fn 12 "vs.wasm.backend/gap-why?"
-leaf fn 13 "UNI-GAP vs.wasm.encode:"
-leaf fn 14 "wasm/if: arm types disagree"
-leaf fn 15 "println"
-leaf fn 16 "vs.jit-wasm/emit-gap"
-leaf fn 17 "\x02:encode"
-leaf fn 18 "vs.wasm.encode: "
-leaf fn 19 "str"
-leaf fn 20 "vs.core/rt-kvmap-own"
-leaf fn 21 "throw-error"
+module fn fn.wasm sha256:bfa0a31bef57d39d100d89e00733598e42020caef6f48ddd087584932d38eee0 7284 kind=1
+module meta meta.wasm sha256:1e199ef35d3ba2267eec82c233d6063a810c20ca25bc5d094dfabd2df163af18 1016 kind=0
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.form-runtime/formNth"
+leaf fn 4 "symbol?"
+leaf fn 5 "vs.form-runtime/isList"
+leaf fn 6 "vector?"
+leaf fn 7 "vs.form-runtime/isVector"
+leaf fn 8 "map?"
+leaf fn 9 "vs.wasm.encode/ftype"
+leaf fn 10 "vs.wasm.encode/no-fall-through?"
+leaf fn 11 "vs.wasm.backend/gap-mode"
+leaf fn 12 "lookup-value"
+leaf fn 13 "deref"
+leaf fn 14 "vs.wasm.backend/gap-why?"
+leaf fn 15 "UNI-GAP vs.wasm.encode:"
+leaf fn 16 "wasm/if: arm types disagree"
+leaf fn 17 "println"
+leaf fn 18 "vs.jit-wasm/emit-gap"
+leaf fn 19 "\x02:encode"
+leaf fn 20 "vs.wasm.encode: "
+leaf fn 21 "str"
+leaf fn 22 "vs.core/rt-kvmap-own"
+leaf fn 23 "throw-error"
+leaf meta 0 "vs.wasm.encode/if-type"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01if-type"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "an untyped (wasm/if c a b)'s type as transpile.vs parse-if-inferred gives it: a bare-literal arm takes the other\x0a   arm's type; an arm that never falls through does not type the if when the other does; else the arms' shared type"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01st"
+leaf meta 12 "\x01form"
+leaf meta 13 "\x01hint"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/form-count
+inline vs.compiler-utils/form-nth
 inline vs.wasm.encode/number-form?
 inline vs.wasm.encode/refuse!
 inline vs.wasm.encode/widen
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Join :keyword t1 t2] [:Join :nil [:or :nil t1] t3] [:Join :nil t3 t4] [:Join [:or :nil t1] t5 t6] [:Join t1 :nil t7] [:Join t1 [:or :nil t1] [:or :nil t1]] [:Join t1 t7 t5]] [:fn [[t0 [:any [:no-summary "vs.compiler-utils/form-nth"]] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/if-type" ["st" "form" "hint"] [1 :if [2 :any "no-axiom ="] [3 :const nil] [4 :let "a" [5 :call "vs.compiler-utils/form-nth" [6 :var "form"] [7 :const 2]] [8 :let "b" [9 :call "vs.compiler-utils/form-nth" [10 :var "form"] [11 :const 3]] [12 :let "ta" [13 :if [14 :let "and__0" [15 :call "vs.wasm.encode/number-form?" [16 :var "a"]] [17 :if [18 :var "and__0"] [19 :any "no-axiom not"] [20 :var "and__0"]]] [21 :call "vs.wasm.encode/ftype" [22 :var "st"] [23 :var "a"] [24 :let "or__0" [25 :call "vs.wasm.encode/ftype" [26 :var "st"] [27 :var "b"] [28 :var "hint"]] [29 :if [30 :var "or__0"] [31 :var "or__0"] [32 :var "hint"]]]] [33 :call "vs.wasm.encode/ftype" [34 :var "st"] [35 :var "a"] [36 :var "hint"]]] [37 :let "tb" [38 :if [39 :let "and__0'1" [40 :call "vs.wasm.encode/number-form?" [41 :var "b"]] [42 :if [43 :var "and__0'1"] [44 :any "no-axiom not"] [45 :var "and__0'1"]]] [46 :call "vs.wasm.encode/ftype" [47 :var "st"] [48 :var "b"] [49 :let "or__0'1" [50 :var "ta"] [51 :if [52 :var "or__0'1"] [53 :var "or__0'1"] [54 :var "hint"]]]] [55 :call "vs.wasm.encode/ftype" [56 :var "st"] [57 :var "b"] [58 :var "hint"]]] [59 :let "pa" [60 :call "vs.wasm.encode/no-fall-through?" [61 :var "a"]] [62 :let "pb" [63 :call "vs.wasm.encode/no-fall-through?" [64 :var "b"]] [65 :if [66 :let "and__0'2" [67 :var "pa"] [68 :if [69 :var "and__0'2"] [70 :any "no-axiom not"] [71 :var "and__0'2"]]] [72 :var "tb"] [73 :if [74 :let "and__0'3" [75 :var "pb"] [76 :if [77 :var "and__0'3"] [78 :any "no-axiom not"] [79 :var "and__0'3"]]] [80 :var "ta"] [81 :let "w" [82 :call "vs.wasm.encode/widen" [83 :var "ta"] [84 :var "tb"]] [85 :if [86 :let "and__0'4" [87 :any "no-axiom nil?"] [88 :if [89 :var "and__0'4"] [90 :any "no-axiom not"] [91 :var "and__0'4"]]] [92 :call "vs.wasm.encode/refuse!" [93 :const :other]] [94 :var "w"]]]]]]]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Join :keyword t1 t2] [:Join :nil [:or :nil t1] t3] [:Join :nil t3 t4] [:Join [:or :nil t1] t5 t6] [:Join t1 :nil t7] [:Join t1 [:or :nil t1] [:or :nil t1]] [:Join t1 t7 t5]] [:fn [[t0 [:any [:no-summary "vs.form-runtime/formNth"]] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

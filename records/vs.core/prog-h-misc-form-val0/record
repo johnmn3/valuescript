@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-misc-form-val0
 source src/vs/core.vs
-span sha256:b2af80bd1cc6a7486f8e0697e0d3d9df3b82e3dc009286a9dc8a8235cb9006c3 906
-module fn fn.wasm sha256:a0b3fcdb0633ed8125ea274223db010d86eb9eaaa55dbc7f3d375d08e97f2f5b 2808 kind=1
+span sha256:d70e93cbaac321a7553ff843debbfa2048097654571a3058167c0f82a896b829 970
+module fn fn.wasm sha256:858c33033c16a808c7a6c1e9d2f77b634d6e690280503da3546a86880a65b57e 3024 kind=1
+module meta meta.wasm sha256:4df5ba2f42d644ffa90f000556042c48158886daff219b0e00a9fba2d18da0b6 672 kind=0
 leaf fn 0 "vs.core/rt-raw?"
 leaf fn 1 "vs.core/rt-kwblk?"
 leaf fn 2 "vs.core/rt-kw-text"
@@ -10,28 +11,40 @@ leaf fn 3 "vs.core/prog-h-rd-kw"
 leaf fn 4 "vs.core/rt-form?"
 leaf fn 5 "vs.core/rt-form-tag?"
 leaf fn 6 "vs.core/rt-map0"
-leaf fn 7 "vs.core/rt-form-in?"
-leaf fn 8 "vs.core/rt-fnth"
-leaf fn 9 "vs.core/prog-h-misc-form-val"
-leaf fn 10 "vs.core/prog--contains?--2"
-leaf fn 11 "vs.core/prog-h-dup-key"
-leaf fn 12 "vs.core/rt-passoc"
-leaf fn 13 "vs.core/rt-vec0"
-leaf fn 14 "vs.core/rt-setof"
-leaf fn 15 "vs.core/prog--conj"
-leaf fn 16 "vs.core/rt-accnew"
-leaf fn 17 "vs.core/rt-accpush"
-leaf fn 18 "vs.core/rt-acclist"
-leaf fn 19 "vs.core/rt-accvec"
-leaf fn 20 "vs.core/rt-litkind"
-leaf fn 21 "values-equal"
-leaf fn 22 "vs.core/rt-bigf-bign"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/rt-form-in?"
+leaf fn 9 "vs.core/rt-fnth"
+leaf fn 10 "vs.core/prog-h-misc-form-val"
+leaf fn 11 "vs.core/prog--contains?--2"
+leaf fn 12 "vs.core/prog-h-dup-key"
+leaf fn 13 "vs.core/rt-passoc"
+leaf fn 14 "vs.core/rt-vec0"
+leaf fn 15 "vs.core/rt-setof"
+leaf fn 16 "vs.core/prog--conj"
+leaf fn 17 "vs.core/rt-accnew"
+leaf fn 18 "vs.core/rt-accpush"
+leaf fn 19 "vs.core/rt-acclist"
+leaf fn 20 "vs.core/rt-accvec"
+leaf fn 21 "vs.core/rt-litkind"
+leaf fn 22 "vs.core/num-equals"
+leaf fn 23 "vs.core/rt-bigf-bign"
+leaf meta 0 "vs.core/prog-h-misc-form-val0"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-misc-form-val0"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-misc-form-map
 inline vs.core/prog-h-misc-form-seq
 inline vs.core/prog-h-misc-form-set
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-fnth"]]] [:any :call-any]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-misc-form-val0" ["f"] [1 :if [2 :any "no-axiom vs.core/rt-raw?"] [3 :var "f"] [4 :if [5 :any "no-axiom vs.core/rt-kwblk?"] [6 :any "no-axiom vs.core/prog-h-rd-kw"] [7 :if [8 :any "no-axiom vs.core/rt-form?"] [9 :if [10 :any "no-axiom vs.core/rt-form-tag?"] [11 :any "no-axiom vs.core/prog-h-misc-form-map"] [12 :if [13 :any "no-axiom vs.core/rt-form-tag?"] [14 :any "no-axiom vs.core/prog-h-misc-form-set"] [15 :any "no-axiom vs.core/prog-h-misc-form-seq"]]] [16 :if [17 :any "no-axiom ="] [18 :any "no-axiom vs.core/rt-bigf-bign"] [19 :var "f"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

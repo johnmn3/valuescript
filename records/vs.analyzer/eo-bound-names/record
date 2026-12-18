@@ -2,24 +2,38 @@ vs-record 1
 name vs.analyzer/eo-bound-names
 source src/vs/analyzer.vs
 span sha256:748543bfbde7e939fa4caa8ffe981634f194d7c95f153191eb1370299db5ecae 1513
-module fn fn.wasm sha256:1d1095675e58bda0ae2a264272bd77b76f8b01128c261571942da42fd7116d5e 4960 kind=1
+module fn fn.wasm sha256:1eb01b0f8ff6ecddde57bfbeefd72d886d4ed0052e820d072b14ec53fca75c38 11378 kind=1
+module meta meta.wasm sha256:ba1941804754f02a6fc50b3cfbd4b0a1163713ee67b5fb026d894a595aa894d3 680 kind=0
 leaf fn 0 "vs.analyzer/eo-pattern-names"
-leaf fn 1 "form-count"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/eo-bound-names"
-leaf fn 4 "catch"
-leaf fn 5 "values-equal"
-leaf fn 6 "less-than"
-leaf fn 7 "as->"
-leaf fn 8 "fn"
-leaf fn 9 "fn*"
-leaf fn 10 "letfn"
-leaf fn 11 "identity"
-leaf fn 12 "quote"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "form-count"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/eo-bound-names"
+leaf fn 6 "catch"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "as->"
+leaf fn 9 "fn"
+leaf fn 10 "fn*"
+leaf fn 11 "letfn"
+leaf fn 12 "identity"
+leaf fn 13 "quote"
+leaf meta 0 "vs.analyzer/eo-bound-names"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-bound-names"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01out"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-bare-sym-name
 type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any :ambiguous]] [:any :ambiguous]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-bound-names" ["x" "out"] [1 :if [2 :any "no-axiom form-vector?"] [3 :loop [["i" [4 :const 0]] ["o" [5 :call "vs.analyzer/eo-pattern-names" [6 :var "x"] [7 :var "out"]]]] [8 :if [9 :any "no-axiom <"] [10 :recur [11 :any "no-axiom +"] [12 :let "y" [13 :any "no-axiom form-nth"] [14 :if [15 :any "no-axiom form-list?"] [16 :call "vs.analyzer/eo-bound-names" [17 :var "y"] [18 :var "o"]] [19 :var "o"]]]] [20 :var "o"]]] [21 :if [22 :any "no-axiom form-list?"] [23 :let "n" [24 :any "no-axiom form-count"] [25 :let "hn" [26 :if [27 :any "no-axiom <"] [28 :call "vs.analyzer/eo-bare-sym-name" [29 :any "no-axiom form-nth"]] [30 :const nil]] [31 :let "o'1" [32 :if [33 :any "no-axiom nil?"] [34 :var "out"] [35 :if [36 :if [37 :any "no-axiom ="] [38 :any "no-axiom <"] [39 :const :false]] [40 :call "vs.analyzer/eo-pattern-names" [41 :any "no-axiom form-nth"] [42 :var "out"]] [43 :if [44 :if [45 :any "no-axiom ="] [46 :any "no-axiom <"] [47 :const :false]] [48 :call "vs.analyzer/eo-pattern-names" [49 :any "no-axiom form-nth"] [50 :var "out"]] [51 :if [52 :if [53 :let "or__0" [54 :any "no-axiom ="] [55 :if [56 :var "or__0"] [57 :var "or__0"] [58 :any "no-axiom ="]]] [59 :any "no-axiom <"] [60 :const :false]] [61 :call "vs.analyzer/eo-pattern-names" [62 :any "no-axiom form-nth"] [63 :var "out"]] [64 :if [65 :if [66 :any "no-axiom ="] [67 :if [68 :any "no-axiom <"] [69 :any "no-axiom form-vector?"] [70 :const :false]] [71 :const :false]] [72 :let "v" [73 :any "no-axiom form-nth"] [74 :loop [["i'1" [75 :const 0]] ["o'2" [76 :var "out"]]] [77 :if [78 :any "no-axiom <"] [79 :recur [80 :any "no-axiom +"] [81 :let "y'1" [82 :any "no-axiom form-nth"] [83 :if [84 :if [85 :any "no-axiom form-list?"] [86 :any "no-axiom <"] [87 :const :false]] [88 :call "vs.analyzer/eo-pattern-names" [89 :any "no-axiom form-nth"] [90 :var "o'2"]] [91 :var "o'2"]]]] [92 :var "o'2"]]]] [93 :var "out"]]]]]] [94 :if [95 :any "no-axiom ="] [96 :var "o'1"] [97 :loop [["i'2" [98 :const 0]] ["o'3" [99 :var "o'1"]]] [100 :if [101 :any "no-axiom <"] [102 :recur [103 :any "no-axiom +"] [104 :let "y'2" [105 :any "no-axiom form-nth"] [106 :if [107 :let "or__0'1" [108 :any "no-axiom form-list?"] [109 :if [110 :var "or__0'1"] [111 :var "or__0'1"] [112 :let "or__1" [113 :any "no-axiom form-vector?"] [114 :if [115 :var "or__1"] [116 :var "or__1"] [117 :any "no-axiom form-map?"]]]]] [118 :call "vs.analyzer/eo-bound-names" [119 :var "y'2"] [120 :var "o'3"]] [121 :var "o'3"]]]] [122 :var "o'3"]]]]]]] [123 :if [124 :any "no-axiom form-map?"] [125 :loop [["i'3" [126 :const 0]] ["o'4" [127 :var "out"]]] [128 :if [129 :any "no-axiom <"] [130 :recur [131 :any "no-axiom +"] [132 :let "y'3" [133 :any "no-axiom form-nth"] [134 :if [135 :let "or__0'2" [136 :any "no-axiom form-list?"] [137 :if [138 :var "or__0'2"] [139 :var "or__0'2"] [140 :let "or__1'1" [141 :any "no-axiom form-vector?"] [142 :if [143 :var "or__1'1"] [144 :var "or__1'1"] [145 :any "no-axiom form-map?"]]]]] [146 :call "vs.analyzer/eo-bound-names" [147 :var "y'3"] [148 :var "o'4"]] [149 :var "o'4"]]]] [150 :var "o'4"]]] [151 :var "out"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

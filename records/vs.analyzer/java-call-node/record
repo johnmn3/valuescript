@@ -1,19 +1,42 @@
 vs-record 1
 name vs.analyzer/java-call-node
 source src/vs/analyzer.vs
-span sha256:7495581fbe0a9ad63d0d748037ff08a1d20299f7531aa4fbb88447af4a13b928 362
-module fn fn.wasm sha256:13b72bc74aaf173f3cd9ff9637dccec24d48e24b0614362c3c2949b262301de0 1079 kind=1
+span sha256:dcccebe37e9cba1d6c94eb218ab7e1f4e26a07295c3160b80b4d15126e9adf68 398
+module fn fn.wasm sha256:7f81f312bb331d4df06550942ee7ce6a6aa9db49f960ad172481ad626825e8e7 2005 kind=1
+module meta meta.wasm sha256:d00912977d642e31cd0adea7323a4db3098a44d2269a57739265f24e51589362 786 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "vs.analyzer/reader-accum-push"
-leaf fn 3 "js-nth"
-leaf fn 4 "vs.analyzer/vs-analyze-child"
-leaf fn 5 "vs.analyzer/__vs-internId"
-leaf fn 6 "vs.analyzer-scope/form-vec-from-acc"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "js-nth"
+leaf fn 6 "vs.analyzer/vs-child-opts"
+leaf fn 7 "vs.analyzer/vs-analyze"
+leaf fn 8 "vs.analyzer/__vs-internId"
+leaf fn 9 "vs.analyzer-scope/form-vec-from-acc"
+leaf fn 10 "vs.core/num-add"
+leaf meta 0 "vs.analyzer/java-call-node"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01java-call-node"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01fname"
+leaf meta 10 "\x01lead"
+leaf meta 11 "\x01form"
+leaf meta 12 "\x01start"
+leaf meta 13 "\x01scope"
+leaf meta 14 "\x01ns"
+leaf meta 15 "\x01opts"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/form-vec
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[:string [:any [:no-summary "vs.analyzer/host-throw-error"]] [:or :nil :string] :long [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-call-node"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/java-call-node" ["fname" "lead" "form" "start" "scope" "ns" "opts"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :var "start"]] ["acc" [5 :call "vs.analyzer/reader-accum-push" [6 :call "vs.analyzer/reader-accum-new"] [7 :var "lead"]]]] [8 :if [9 :any "no-axiom <"] [10 :recur [11 :any "no-axiom +"] [12 :call "vs.analyzer/reader-accum-push" [13 :var "acc"] [14 :call "vs.analyzer/vs-analyze-child" [15 :any "no-axiom form-nth"] [16 :var "scope"] [17 :var "ns"] [18 :var "opts"] [19 :var "i"]]]] [20 :call "vs.analyzer/make-call-node" [21 :call "vs.analyzer/make-var-node" [22 :call "vs.analyzer/__vs-internId" [23 :var "fname"]] [24 :var "fname"]] [25 :call "vs.analyzer/form-vec" [26 :var "acc"]]]]]]]
-cost none :any 2
+inline vs.analyzer/vs-analyze-child
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[:string [:any [:no-summary "vs.analyzer/host-throw-error"]] [:or :nil t0] :long [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-call-node"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

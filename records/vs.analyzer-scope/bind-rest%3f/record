@@ -2,11 +2,23 @@ vs-record 1
 name vs.analyzer-scope/bind-rest?
 source src/vs/analyzer_scope.vs
 span sha256:fc478356f3ddfa331643a8f1b77d279539d9855778312fdff3fe19d895e174a3 54
-module fn fn.wasm sha256:bc8bab4220ca29c9cba2c43ff4bbfd3c0c2dc89827a4aabd5de491320f468a35 516 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:4f34cd1397989a93199fb63c48c326ac9d7027fa12e29d46c833d0a12e84acae 538 kind=1
+module meta meta.wasm sha256:8a921f62fa86463791aa133ae44d34494664e68cba398c8685cdb5bc5a2540b3 670 kind=0
+leaf fn 0 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer-scope/bind-rest?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01bind-rest?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01e"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/bind-rest?" ["e"] [1 :any "no-axiom not"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,5 +1,11 @@
+clojure.core/merge
 js/kr.runtime_deref
+list
+vs.core/prog-h-def-meta!
 vs.core/prog-h-ea?
 vs.core/prog-h-throwable
+vs.core/rt-kvmap-own
 vs.core/rt-map?
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

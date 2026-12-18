@@ -2,38 +2,55 @@ vs-record 1
 name vs.analyzer/param-use
 source src/vs/analyzer.vs
 span sha256:224a1a05f0f15a02d973bc8a74e73733a34bf9cc2df7222c1307862b130c4547 1191
-module fn fn.wasm sha256:936c9a6e71a1bd759e7eab2c68481ae662afa36e165aceab1d2c04a965f56c4b 5230 kind=1
+module fn fn.wasm sha256:7c75422f3f977769772aefe14910c0cd3071102a02eec7219f61974c3726e1f7 11134 kind=1
+module meta meta.wasm sha256:40033d1ca79b7ca8d80048c52d8bd553c84c3bfc955d859a92fa3bda3889db4f 674 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "greater-than"
+leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
 leaf fn 3 "fn"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "fn*"
 leaf fn 6 "vs.analyzer/eo-arities-at"
-leaf fn 7 "count"
-leaf fn 8 "nth"
-leaf fn 9 "&"
-leaf fn 10 "\x02:escapes"
-leaf fn 11 "vs.analyzer/eo-ns"
-leaf fn 12 "lookup-value"
-leaf fn 13 "vs.analyzer-scope/nsc-new"
-leaf fn 14 "reset!"
-leaf fn 15 "vs.analyzer/eo-self"
-leaf fn 16 "vs.analyzer/eo-frame-run"
-leaf fn 17 "p"
-leaf fn 18 "str"
-leaf fn 19 "substring-from"
-leaf fn 20 "."
-leaf fn 21 "r:"
-leaf fn 22 "w:"
-leaf fn 23 "\x02:borrowed-read"
+leaf fn 7 "vs.core/rt-count-raw"
+leaf fn 8 "vs.core/char-count"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "nth"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "&"
+leaf fn 13 "\x02:escapes"
+leaf fn 14 "vs.analyzer/eo-ns"
+leaf fn 15 "lookup-value"
+leaf fn 16 "vs.analyzer-scope/nsc-new"
+leaf fn 17 "reset!"
+leaf fn 18 "vs.analyzer/eo-self"
+leaf fn 19 "vs.analyzer/eo-frame-run"
+leaf fn 20 "p"
+leaf fn 21 "str"
+leaf fn 22 "substring-from"
+leaf fn 23 "."
+leaf fn 24 "vs.core/num-bnot"
+leaf fn 25 "r:"
+leaf fn 26 "w:"
+leaf fn 27 "\x02:borrowed-read"
+leaf meta 0 "vs.analyzer/param-use"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01param-use"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01fn-form"
+leaf meta 10 "\x01i"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-amp
 inline vs.analyzer/eo-arities
 inline vs.analyzer/eo-unt?
 inline vs.analyzer/fn-form?
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted t1] [:Join [:tuple [:tuple [:any [:no-summary "form-nth"]] t0 :long]] [:vec [:tuple [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] :long]] t4] [:Join [:tuple] t4 t1] [:Join t2 :nil [:or :nil t3]] [:Seqable t1 t2] [:Seqable t2 t5] [:Seqable t3 [:any [:no-summary "form-nth"]]]] [:fn [[t0 :string] :keyword]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/param-use" ["fn-form" "i"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :call "vs.analyzer/fn-form?" [5 :var "fn-form"]] [6 :const :false]] [7 :let "ars" [8 :call "vs.analyzer/eo-arities" [9 :var "fn-form"]] [10 :let "ar" [11 :loop [["k" [12 :const 0]]] [13 :if [14 :any "no-axiom <"] [15 :let "ps" [16 :any "dom nth"] [17 :let "amp" [18 :call "vs.analyzer/eo-amp" [19 :var "ps"]] [20 :if [21 :any "no-axiom <"] [22 :any "dom nth"] [23 :recur [24 :any "no-axiom +"]]]]] [25 :const nil]]] [26 :if [27 :any "no-axiom nil?"] [28 :const :kw] [29 :let "_" [30 :any "dom reset!"] [31 :let "_'1" [32 :any "dom reset!"] [33 :let "e" [34 :call "vs.analyzer/eo-frame-run" [35 :const nil] [36 :any "dom nth"] [37 :any "dom nth"] [38 :any "dom nth"]] [39 :let "cs" [40 :any "dom nth"] [41 :let "pre" [42 :any "str of other than a text and a raw number"] [43 :let "through" [44 :loop [["k'1" [45 :const 0]]] [46 :if [47 :any "no-axiom <"] [48 :let "t" [49 :any "no-axiom substring-from"] [50 :if [51 :let "or__0" [52 :any "no-axiom ="] [53 :if [54 :var "or__0"] [55 :var "or__0"] [56 :any "no-axiom string-starts-with?"]]] [57 :const :true] [58 :recur [59 :any "no-axiom +"]]]] [60 :const :false]]] [61 :if [62 :if [63 :any "no-axiom ="] [64 :if [65 :var "through"] [66 :const :false] [67 :if [68 :call "vs.analyzer/eo-unt?" [69 :var "e"] [70 :const 2]] [71 :const :false] [72 :any "no-axiom not"]]] [73 :const :false]] [74 :const :kw] [75 :const :kw]]]]]]]]]]] [76 :const :kw]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

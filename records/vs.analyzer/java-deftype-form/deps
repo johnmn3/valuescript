@@ -1,4 +1,6 @@
+clojure.core/merge
 form-nth
+list
 str
 vs.analyzer-scope/nsc-name
 vs.analyzer/__vs-jsConcat
@@ -9,6 +11,10 @@ vs.analyzer/java-merge-overloads
 vs.analyzer/java-type-part
 vs.analyzer/make-list
 vs.analyzer/reader-symbol
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/expand-deftype-leg-k
 vs.macros/expand-java-type-leg

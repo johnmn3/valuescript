@@ -2,20 +2,35 @@ vs-record 1
 name vs.jit-wasm/w5-num-node?
 source src/vs/jit_wasm.vs
 span sha256:9412362b147c73ab075865b15a15baa24d78094c016b798d0a8dbb3094e78909 399
-module fn fn.wasm sha256:cc7ff9de85a75fb22762a9735f7331bac6c09cbaff8b9a47c7c91772c4cb6d23 1273 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:155e0a1d26b48f9c173a1f3304e812e040841a8159a0c6ec3de811ad1fcc5b60 2460 kind=1
+module meta meta.wasm sha256:79a10ee554c55a83601b3240690c27051921b093363cda97b4dd37d289efb172 679 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "kind"
 leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "vs.jit-wasm/w5-num-call?"
-leaf fn 4 "slot"
-leaf fn 5 "greater-or-equal"
-leaf fn 6 "vs.jit-wasm/w5-env-get"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.jit-wasm/w5-num-call?"
+leaf fn 5 "slot"
+leaf fn 6 "vs.core/num-ge"
+leaf fn 7 "vs.core/num-sub"
+leaf fn 8 "vs.jit-wasm/w5-env-get"
+leaf meta 0 "vs.jit-wasm/w5-num-node?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-num-node?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01env"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-lit-kind
 inline vs.jit-wasm/ir-local-slot
 inline vs.jit-wasm/w5-nummark
 type 1 [:all [t0 t1 t2] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t2]] [:fn [[[:or :nil t0] [:or :nil t1]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-num-node?" ["node" "env"] [1 :let "tn" [2 :call "vs.jit-wasm/ir-type-key" [3 :var "node"]] [4 :if [5 :any "no-axiom ="] [6 :let "k" [7 :call "vs.jit-wasm/ir-lit-kind" [8 :var "node"]] [9 :let "or__0" [10 :any "no-axiom ="] [11 :if [12 :var "or__0"] [13 :var "or__0"] [14 :let "or__1" [15 :any "no-axiom ="] [16 :if [17 :var "or__1"] [18 :var "or__1"] [19 :any "no-axiom ="]]]]]] [20 :if [21 :any "no-axiom ="] [22 :call "vs.jit-wasm/w5-num-call?" [23 :var "node"]] [24 :if [25 :any "no-axiom ="] [26 :let "and__0" [27 :any "no-axiom >="] [28 :if [29 :var "and__0"] [30 :any "no-axiom ="] [31 :var "and__0"]]] [32 :const :false]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

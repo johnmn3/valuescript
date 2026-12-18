@@ -1,0 +1,43 @@
+vs-record 1
+name vs.analyzer/pl-sink-kind
+source src/vs/analyzer.vs
+span sha256:0ec61b8a6cf0381c9f58b55e0bbfbfbf8d7ed2b66c3c5e0a16438fa6345db3ab 304
+module fn fn.wasm sha256:0c7f0da44ef51e0de81f779e84887aee189450673d2881d3c20b84d6fabac06e 2825 kind=1
+module meta meta.wasm sha256:d03d4296740537d6f83ba12f5d6c016ae2d225458302126f8add73f23b01dc93 665 kind=0
+leaf fn 0 "vs.analyzer/pl-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "VS_PIPE"
+leaf fn 6 "System/getenv"
+leaf fn 7 "0"
+leaf fn 8 "reset!"
+leaf fn 9 "js-nth"
+leaf fn 10 "transduce"
+leaf fn 11 "vs.analyzer/pl-into-target"
+leaf fn 12 "vector"
+leaf fn 13 "form-count"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "map"
+leaf fn 16 "map-indexed"
+leaf fn 17 "vector-sized"
+leaf meta 0 "vs.analyzer/pl-sink-kind"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pl-sink-kind"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01site"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+inline vs.analyzer/pl-keeps-count?
+inline vs.analyzer/pl-on?
+type 1 [:all [t0] [] [:fn [[t0] [:or :boolean :string]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

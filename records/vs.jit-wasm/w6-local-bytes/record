@@ -2,28 +2,45 @@ vs-record 1
 name vs.jit-wasm/w6-local-bytes
 source src/vs/jit_wasm.vs
 span sha256:61c8b853e2fc15936905bf0f20cd185a9079a685118c1dff4d19cf40662b56fc 388
-module fn fn.wasm sha256:296ec34f47ce3000f9d36ac141835119adaafc8465c05d9d1583bc5747bc55af 4808 kind=1
+module fn fn.wasm sha256:61a8ae6e1896ea3ec2dd5870a18afa981e36e80bc5afdba658e69e2ef2b44842 10619 kind=1
+module meta meta.wasm sha256:95c0fe29f6b8221ab175358420d60a29bcd5aca0ea744ca8670b24cf82f1d6d1 669 kind=0
 leaf fn 0 "vs.jit-wasm/-ACC-CAP0"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.jit-wasm/-ACC-VEC-TK"
 leaf fn 3 "vs.jit-wasm/frame-create"
 leaf fn 4 "vs.jit-wasm/-ACCB-TK"
 leaf fn 5 "vs.jit-wasm/w6-collect-pairs"
-leaf fn 6 "values-equal"
-leaf fn 7 "count"
-leaf fn 8 "greater-or-equal"
-leaf fn 9 "vs.jit-wasm/emit-gap"
-leaf fn 10 "nth"
-leaf fn 11 "vs.jit-wasm/w5-pairs-get"
-leaf fn 12 "vs.jit-wasm/-acc-append"
-leaf fn 13 "conj"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "vs.core/char-count"
+leaf fn 9 "vs.core/num-ge"
+leaf fn 10 "vs.jit-wasm/emit-gap"
+leaf fn 11 "nth"
+leaf fn 12 "vs.core/num-gt"
+leaf fn 13 "vs.core/num-lt"
+leaf fn 14 "vs.jit-wasm/w5-pairs-get"
+leaf fn 15 "vs.jit-wasm/-acc-append"
+leaf fn 16 "vs.core/num-inc"
+leaf fn 17 "conj"
+leaf fn 18 "vs.core/num-le"
+leaf meta 0 "vs.jit-wasm/w6-local-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w6-local-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/w5-env-empty
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w6-local-bytes" ["node"] [1 :let "pairs" [2 :call "vs.jit-wasm/w6-collect-pairs" [3 :var "node"] [4 :call "vs.jit-wasm/w5-env-empty"] [5 :op "vector" []]] [6 :let "np" [7 :call "vs.jit-wasm/-vcount" [8 :var "pairs"]] [9 :if [10 :any "no-axiom ="] [11 :op "vector" []] [12 :let "maxslot" [13 :loop [["i" [14 :const 0]] ["m" [15 :const -1]]] [16 :if [17 :any "no-axiom <"] [18 :recur [19 :any "no-axiom inc"] [20 :let "s" [21 :call "vs.jit-wasm/-vnth" [22 :call "vs.jit-wasm/-vnth" [23 :var "pairs"] [24 :var "i"]] [25 :const 0]] [26 :if [27 :any "no-axiom >"] [28 :var "s"] [29 :var "m"]]]] [30 :var "m"]]] [31 :loop [["s'1" [32 :const 0]] ["v" [33 :op "vector" []]]] [34 :if [35 :any "no-axiom <="] [36 :recur [37 :any "no-axiom inc"] [38 :call "vs.jit-wasm/-vconj" [39 :var "v"] [40 :call "vs.jit-wasm/w5-pairs-get" [41 :var "pairs"] [42 :var "s'1"]]]] [43 :var "v"]]]]]]]]
-cost none :callee 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

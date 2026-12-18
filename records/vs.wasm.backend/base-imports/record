@@ -2,12 +2,13 @@ vs-record 1
 name vs.wasm.backend/base-imports
 source src/vs/wasm/backend.vs
 span sha256:88a5eda7b83c361bc1a3fe0c3c17af2aaf1a9dc534470b4a9f1433b944385a65 507
-module fn fn.wasm sha256:b32667138e8bd1da6c1c86f482f68aab588abdf5811e016f7f3a8cdeae4d8521 1030 kind=1
-leaf fn 0 "vs.compiler-utils/acc"
+module fn fn.wasm sha256:71f300de76ad6d3d5134fe30abf5e2565046250cd1a190f2419e179911afb5f6 1167 kind=1
+module meta meta.wasm sha256:d9c4261d0f989826b56bbfc5e3d1ee63f58a2e561d0b9aa68fde2e62b367a391 817 kind=0
+leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "r"
 leaf fn 2 "bi"
-leaf fn 3 "vs.compiler-utils/dsl-list3"
-leaf fn 4 "vs.compiler-utils/acc+"
+leaf fn 3 "vs.core/rt-flist3"
+leaf fn 4 "vs.kernel-collections/reader_accum_push"
 leaf fn 5 "bf"
 leaf fn 6 "h"
 leaf fn 7 "c0"
@@ -31,10 +32,25 @@ leaf fn 24 "vc"
 leaf fn 25 "vj"
 leaf fn 26 "m1"
 leaf fn 27 "mp"
+leaf meta 0 "vs.wasm.backend/base-imports"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01base-imports"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the frame's 21 fixed imports, funcidx 0-20, on a fresh accumulator"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/acc
 inline vs.wasm.backend/imp+
-type 1 [:fn [[] [:any [:no-summary "vs.compiler-utils/acc+"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/base-imports" [] [1 :call "vs.wasm.backend/imp+" [2 :call "vs.wasm.backend/imp+" [3 :call "vs.wasm.backend/imp+" [4 :call "vs.wasm.backend/imp+" [5 :call "vs.wasm.backend/imp+" [6 :call "vs.wasm.backend/imp+" [7 :call "vs.wasm.backend/imp+" [8 :call "vs.wasm.backend/imp+" [9 :call "vs.wasm.backend/imp+" [10 :call "vs.wasm.backend/imp+" [11 :call "vs.wasm.backend/imp+" [12 :call "vs.wasm.backend/imp+" [13 :call "vs.wasm.backend/imp+" [14 :call "vs.wasm.backend/imp+" [15 :call "vs.wasm.backend/imp+" [16 :call "vs.wasm.backend/imp+" [17 :call "vs.wasm.backend/imp+" [18 :call "vs.wasm.backend/imp+" [19 :call "vs.wasm.backend/imp+" [20 :call "vs.wasm.backend/imp+" [21 :call "vs.wasm.backend/imp+" [22 :call "vs.compiler-utils/acc"] [23 :const :other] [24 :const :other] [25 :const 1]] [26 :const :other] [27 :const :other] [28 :const 2]] [29 :const :other] [30 :const :other] [31 :const 3]] [32 :const :other] [33 :const :other] [34 :const 4]] [35 :const :other] [36 :const :other] [37 :const 5]] [38 :const :other] [39 :const :other] [40 :const 3]] [41 :const :other] [42 :const :other] [43 :const 1]] [44 :const :other] [45 :const :other] [46 :const 3]] [47 :const :other] [48 :const :other] [49 :const 4]] [50 :const :other] [51 :const :other] [52 :const 1]] [53 :const :other] [54 :const :other] [55 :const 3]] [56 :const :other] [57 :const :other] [58 :const 4]] [59 :const :other] [60 :const :other] [61 :const 5]] [62 :const :other] [63 :const :other] [64 :const 6]] [65 :const :other] [66 :const :other] [67 :const 1]] [68 :const :other] [69 :const :other] [70 :const 7]] [71 :const :other] [72 :const :other] [73 :const 8]] [74 :const :other] [75 :const :other] [76 :const 0]] [77 :const :other] [78 :const :other] [79 :const 3]] [80 :const :other] [81 :const :other] [82 :const 3]] [83 :const :other] [84 :const :other] [85 :const 4]]]
-cost none :callee 22
+type 1 [:fn [[] [:any [:no-summary "vs.kernel-collections/reader_accum_push"]]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

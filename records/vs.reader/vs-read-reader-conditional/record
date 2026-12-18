@@ -2,7 +2,8 @@ vs-record 1
 name vs.reader/vs-read-reader-conditional
 source src/vs/reader.vs
 span sha256:db041bd3f9b209476860896465cfeb6752edcfd8c20209f4fb08d1287e79a5ba 409
-module fn fn.wasm sha256:48c64163097d97ab5a38d95466a1643088b4234f5386f0388649a8b807195fef 1014 kind=1
+module fn fn.wasm sha256:4c2b344bca9224d656e731662df3c73328d2cd6b66323f5d2df39444c57d6d40 1050 kind=1
+module meta meta.wasm sha256:5ad14d077e9c9f35adba9f1d364ecedbc7c85c66d63da6df2fd97fad78f34090 691 kind=0
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 "vs.reader/vs-cond-read-splice"
 leaf fn 2 "vs.reader/vs-skip-whitespace"
@@ -11,15 +12,26 @@ leaf fn 4 "vs.reader/rc-mode"
 leaf fn 5 "lookup-value"
 leaf fn 6 "deref"
 leaf fn 7 "throw"
-leaf fn 8 "values-equal"
+leaf fn 8 "vs.core/num-equals"
 leaf fn 9 "preserve"
 leaf fn 10 ")"
 leaf fn 11 "vs.reader/vs-read-until"
 leaf fn 12 "vs.reader/vs-cond-result"
 leaf fn 13 "vs.reader/vs-cond-read-select"
+leaf meta 0 "vs.reader/vs-read-reader-conditional"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-read-reader-conditional"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01reader"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader/reader-error!"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/vs-read-reader-conditional" ["reader"] [1 :let "_" [2 :call "vs.reader/cursor-advance-byte" [3 :var "reader"]] [4 :let "splicing" [5 :call "vs.reader/vs-cond-read-splice" [6 :var "reader"]] [7 :let "_'1" [8 :call "vs.reader/vs-skip-whitespace" [9 :var "reader"]] [10 :let "_'2" [11 :call "vs.reader/vs-cond-require-paren" [12 :var "reader"]] [13 :let "mode" [14 :any "dom deref"] [15 :if [16 :let "or__0" [17 :any "no-axiom ="] [18 :if [19 :var "or__0"] [20 :var "or__0"] [21 :any "no-axiom ="]]] [22 :call "vs.reader/vs-cond-result" [23 :var "reader"] [24 :call "vs.reader/vs-read-until" [25 :var "reader"] [26 :const :other]] [27 :var "splicing"]] [28 :call "vs.reader/vs-cond-read-select" [29 :var "reader"] [30 :var "splicing"]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

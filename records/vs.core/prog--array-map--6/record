@@ -1,15 +1,32 @@
 vs-record 1
 name vs.core/prog--array-map--6
 source src/vs/core.vs
-span sha256:8daec2d47fd950b82269053237cc03808b7e23e6c914d53f51d2e810c17f4ac2 105
+span sha256:9099f40f6154e65ec80dc35428853b5bbeafe36b75a48a9c2629400fc85e46fc 113
 module fn fn.wasm sha256:f4458449ed0d2a749da0a8d575f33471fb57ab0b287998f8f4554f8d789f148b 443 kind=1
+module meta meta.wasm sha256:0819bc64bfe35607daa07a964acf6611e7b50faca273ca7b4db5c7d73e44d262 726 kind=0
 leaf fn 0 "vs.core/rt-vec0"
 leaf fn 1 "vs.core/rt-vconj-lin"
 leaf fn 2 "vs.core/rt-array-zipmap"
+leaf meta 0 "vs.core/prog--array-map--6"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--array-map--6"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "\x01c"
+leaf meta 12 "\x01d"
+leaf meta 13 "\x01e"
+leaf meta 14 "\x01f"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--vector--3
 type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 t2 t3 t4 t5] [:any [:no-summary "vs.core/rt-array-zipmap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--array-map--6" ["a" "b" "c" "d" "e" "f"] [1 :any "no-axiom vs.core/rt-array-zipmap"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

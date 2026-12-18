@@ -2,14 +2,28 @@ vs-record 1
 name vs.analyzer/iife-body-clear?
 source src/vs/analyzer.vs
 span sha256:02f8078551086202394ddca8e9be801d7640abe0d75e868025313c974b23c202 241
-module fn fn.wasm sha256:5ae201816ba916ec44c35cf30a5298825ad69ca0796784feeb87b31a0faf8879 715 kind=1
-leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "recur"
-leaf fn 3 "vs.analyzer/iife-sym-in?"
+module fn fn.wasm sha256:ead6b1fc9245f59b89db1cf91d67a2a30752dbe61c77ef9b10f1f05365a8d995 971 kind=1
+module meta meta.wasm sha256:a5ff204cbe7c53f532a5296d3a17aad635857f377d71e9f33590aab7a5d41a18 671 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "form-count"
+leaf fn 2 "vs.core/num-ge"
+leaf fn 3 "js-nth"
+leaf fn 4 "recur"
+leaf fn 5 "vs.analyzer/iife-sym-in?"
+leaf meta 0 "vs.analyzer/iife-body-clear?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01iife-body-clear?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01fh"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/iife-body-clear?" ["fh"] [1 :loop [["i" [2 :const 2]]] [3 :if [4 :any "no-axiom >="] [5 :const :true] [6 :if [7 :call "vs.analyzer/iife-sym-in?" [8 :any "no-axiom form-nth"] [9 :const :other]] [10 :const :false] [11 :recur [12 :any "no-axiom +"]]]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

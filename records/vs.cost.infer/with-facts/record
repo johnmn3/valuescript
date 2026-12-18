@@ -2,21 +2,22 @@ vs-record 1
 name vs.cost.infer/with-facts
 source src/vs/cost/infer.vs
 span sha256:6996798974f5b60b8c3a0b6cf5c04a48d1a39197c2a3271778e0aa0e9a9e83b9 1062
-module fn fn.wasm sha256:6afccee5ea9aebf6adf3782908c88d94046b2c5a668fe496e2bb3375e1fa789e 1311 kind=1
-module clo-ff93b2ec7f22ddb7 clo-ff93b2ec7f22ddb7.wasm sha256:4a23bd2c4ee17e24a52338e31794e146949d92b73f5fbaad99f0f6e0765cb5f7 371 kind=1 cid=clo-ff93b2ec7f22ddb7 capc=0 argc=1
-module clo-df5cc8a9c1c1b874 clo-df5cc8a9c1c1b874.wasm sha256:ff30a4c23146e45c4877e21ffd9d94f69de84afc547c6bc2fa7b7379b0090818 434 kind=1 cid=clo-df5cc8a9c1c1b874 capc=1 argc=1
-module clo-25acc4ada92052b5 clo-25acc4ada92052b5.wasm sha256:48b690afdc5943f23e82ae408fb7625329b9e710fc78132b780786b0c18f6c0d 1160 kind=1 cid=clo-25acc4ada92052b5 capc=1 argc=1
-module clo-03ca8291c5325872 clo-03ca8291c5325872.wasm sha256:12aa6ba460d2007bf80f6b2cc98dbd257b25e133364d4fa8f2b2a6592c3d59f8 654 kind=1 cid=clo-03ca8291c5325872 capc=1 argc=1
+module fn fn.wasm sha256:6fe1407a03a69118e0fc3538d232da1f4248fa7cdaa0acd1bbe884adfd235666 1311 kind=1
+module clo-75d0689928e3ea5c clo-75d0689928e3ea5c.wasm sha256:e7ac78e0f6ffb0962bafcf80e357c3eb7b01560d61185d031614bb7a65973755 369 kind=1 cid=clo-75d0689928e3ea5c capc=0 argc=1
+module clo-9e7f43aeacddd469 clo-9e7f43aeacddd469.wasm sha256:b369827c1de78e6b87f9fe63525a87869a5ab410dfa88ea05d7b6708c634ae83 434 kind=1 cid=clo-9e7f43aeacddd469 capc=1 argc=1
+module clo-a0b83b43cceea430 clo-a0b83b43cceea430.wasm sha256:0b0a195de7871187b318fa676e1c635bf8292d889747fe67dd403883d61d6cf6 1582 kind=1 cid=clo-a0b83b43cceea430 capc=1 argc=1
+module clo-724b1bb388b25e51 clo-724b1bb388b25e51.wasm sha256:6a74b0ebdc6e2f0374ff840232ffd04e38ef60cf7fab5df98e6b8a691f6abf32 652 kind=1 cid=clo-724b1bb388b25e51 capc=1 argc=1
 module clo-d929ab53ac5ab325 clo-d929ab53ac5ab325.wasm sha256:b7437476f5867687ab1043485d9e7f1441a6f160aa3adf3aca1c855ab0db360e 351 kind=1 cid=clo-d929ab53ac5ab325 capc=0 argc=2
 module clo-7397cee4f19fb8f9 clo-7397cee4f19fb8f9.wasm sha256:581c8ca797cb49ee5549f2c3339ccf59a378afe3ae0f8130950bfa6d31c6a7a0 350 kind=1 cid=clo-7397cee4f19fb8f9 capc=1 argc=1
 module clo-a71547bb6a3a0910 clo-a71547bb6a3a0910.wasm sha256:d5c115bf555d0dd4ae21bcc1bcf3a02889e08eaf55bd0f488962fdf284dfd4ea 336 kind=1 cid=clo-a71547bb6a3a0910 capc=0 argc=1
 module clo-695505882357cf4d clo-695505882357cf4d.wasm sha256:4bc3523dd61f183de0c0f18c16cd4d00b81ce1201c2e728f29d83644c398bc57 358 kind=1 cid=clo-695505882357cf4d capc=1 argc=1
 module clo-cd08a386b3adc6e3 clo-cd08a386b3adc6e3.wasm sha256:712cdfd18b049d42d6be050a34b682159b6fa97b14bf5292459b718fa88ee0f1 358 kind=1 cid=clo-cd08a386b3adc6e3 capc=1 argc=1
-leaf fn 0 "clo-ff93b2ec7f22ddb7"
+module meta meta.wasm sha256:b5a91fc999e5c7c5fed9f71e366918db30e39e32bd86c2c6bad03d71d8da1f73 1049 kind=0
+leaf fn 0 "clo-75d0689928e3ea5c"
 leaf fn 1 "vs.cost.infer/nodes-into"
 leaf fn 2 "vs.cost.infer/v-filter"
 leaf fn 3 "identity"
-leaf fn 4 "clo-df5cc8a9c1c1b874"
+leaf fn 4 "clo-9e7f43aeacddd469"
 leaf fn 5 "any"
 leaf fn 6 "box"
 leaf fn 7 "vs.core/rt-vec-lit"
@@ -40,35 +41,53 @@ leaf fn 24 "vs.cost.infer/v-map"
 leaf fn 25 "\x02:heap"
 leaf fn 26 "clo-cd08a386b3adc6e3"
 leaf fn 27 "vs.cost.infer/v-some"
-leaf clo-ff93b2ec7f22ddb7 0 "\x02:op"
-leaf clo-ff93b2ec7f22ddb7 1 "second"
-leaf clo-ff93b2ec7f22ddb7 2 "values-equal"
-leaf clo-df5cc8a9c1c1b874 0 "clo-25acc4ada92052b5"
-leaf clo-df5cc8a9c1c1b874 1 "vs.cost.infer/v-mapcat"
-leaf clo-25acc4ada92052b5 0 "clo-03ca8291c5325872"
-leaf clo-25acc4ada92052b5 1 "clo-d929ab53ac5ab325"
-leaf clo-25acc4ada92052b5 2 "nth"
-leaf clo-25acc4ada92052b5 3 "vs.cost.infer/v-of"
-leaf clo-25acc4ada92052b5 4 "count"
-leaf clo-25acc4ada92052b5 5 "conj"
-leaf clo-25acc4ada92052b5 6 "vs.core/rt-supersede"
-leaf clo-25acc4ada92052b5 7 "vs.cost.infer/v-keep"
-leaf clo-03ca8291c5325872 0 "nth"
-leaf clo-03ca8291c5325872 1 "vs.cost.infer/in?"
-leaf clo-03ca8291c5325872 2 "\x02:var"
-leaf clo-03ca8291c5325872 3 "second"
-leaf clo-03ca8291c5325872 4 "values-equal"
+leaf clo-75d0689928e3ea5c 0 "\x02:op"
+leaf clo-75d0689928e3ea5c 1 "second"
+leaf clo-75d0689928e3ea5c 2 "identical?"
+leaf clo-9e7f43aeacddd469 0 "clo-a0b83b43cceea430"
+leaf clo-9e7f43aeacddd469 1 "vs.cost.infer/v-mapcat"
+leaf clo-a0b83b43cceea430 0 "clo-724b1bb388b25e51"
+leaf clo-a0b83b43cceea430 1 "clo-d929ab53ac5ab325"
+leaf clo-a0b83b43cceea430 2 "nth"
+leaf clo-a0b83b43cceea430 3 "vs.cost.infer/v-of"
+leaf clo-a0b83b43cceea430 4 "vs.core/rt-count-raw"
+leaf clo-a0b83b43cceea430 5 "vs.core/char-count"
+leaf clo-a0b83b43cceea430 6 "vs.core/rt-lng-bits"
+leaf clo-a0b83b43cceea430 7 "conj"
+leaf clo-a0b83b43cceea430 8 "vs.core/rt-supersede"
+leaf clo-a0b83b43cceea430 9 "vs.cost.infer/v-keep"
+leaf clo-724b1bb388b25e51 0 "nth"
+leaf clo-724b1bb388b25e51 1 "vs.cost.infer/in?"
+leaf clo-724b1bb388b25e51 2 "\x02:var"
+leaf clo-724b1bb388b25e51 3 "second"
+leaf clo-724b1bb388b25e51 4 "identical?"
 leaf clo-d929ab53ac5ab325 0 "vs.core/rt-vec-lit"
 leaf clo-7397cee4f19fb8f9 0 "vs.cost.infer/in?"
 leaf clo-a71547bb6a3a0910 0 "first"
 leaf clo-695505882357cf4d 0 "vs.cost.infer/raw-number?"
 leaf clo-cd08a386b3adc6e3 0 "vs.cost.infer/heap-value?"
+leaf meta 0 "vs.cost.infer/with-facts"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01with-facts"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "ctx with what S1-S6 read: :held (the parameters and every name an op takes as \"any\" or \"box\"), :raws (the names\x0a   some op takes as \"raw\", less those held), :boxed (unless raw-result?, the results that may answer a raw number:\x0a   S6, their box made in the body) and :heap"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ctx"
+leaf meta 12 "\x01body"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/all-nodes
 inline vs.cost.infer/v-from
 inline vs.cost.infer/v-map2
 type 1 [:all [t0 t1 t2] [[:Get t0 [:key :params] t1] [:Seqable t1 t2]] [:fn [[t0 [:any :loop-widen]] [:any [:arity "assoc" 5]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/with-facts" ["ctx" "body"] [1 :let "ops" [2 :call "vs.cost.infer/v-filter" [3 :fn []] [4 :call "vs.cost.infer/all-nodes" [5 :var "body"]]] [6 :let "named" [7 :fn []] [8 :let "held" [9 :call "vs.cost.infer/v-cat" [10 :any "lcall"] [11 :any "dom get"]] [12 :let "c" [13 :any "no-axiom assoc"] [14 :let "rs" [15 :call "vs.cost.infer/results" [16 :var "body"]] [17 :any "no-axiom assoc"]]]]]]]
-cost none :callee 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,21 +2,41 @@ vs-record 1
 name vs.macros/are-core
 source src/vs/macros.vs
 span sha256:12bbaae632cb6ce07854916c5ff0990267405daa3c7bac9f130a0a470a372fbe 509
-module fn fn.wasm sha256:62b8725aff6f669b81e6f9e2e5d48b8756c19976fab5ce5f93093cdc65e0ac4e 2254 kind=1
+module fn fn.wasm sha256:21dec55c5b12c0b1348fccde841cc2ea527357d2e17962c1ca987561e1ef4897 3728 kind=1
+module meta meta.wasm sha256:c49646ee2651755dc21dcce8d33730a7b78d9f12c617f5fc2366312382353396 683 kind=0
 leaf fn 0 "vs.form-runtime/isVector"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "vs.macros/m08-arg-names"
 leaf fn 3 "vs.kernel-collections/reader_accum_new"
 leaf fn 4 "vs.form-runtime/isList"
-leaf fn 5 "vs.macros/-fnth"
-leaf fn 6 "vs.kernel-collections/reader_accum_push"
-leaf fn 7 "vs.form-runtime/makeVector"
-leaf fn 8 "vs.macros/m08-row-at"
-leaf fn 9 "vs.macros/are-row-core"
-leaf fn 10 "vs.macros/-form-conj"
-leaf fn 11 "do"
-leaf fn 12 "vs.reader-host/sym"
-leaf fn 13 "vs.form-runtime/makeList"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.macros/-fnth"
+leaf fn 7 "vs.kernel-collections/reader_accum_push"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.form-runtime/makeVector"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "vs.macros/m08-row-at"
+leaf fn 12 "vs.macros/are-row-core"
+leaf fn 13 "vs.macros/-form-conj"
+leaf fn 14 "do"
+leaf fn 15 "vs.reader-host/sym"
+leaf fn 16 "vs.form-runtime/makeList"
+leaf meta 0 "vs.macros/are-core"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01are-core"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01argv"
+leaf meta 10 "\x01expr"
+leaf meta 11 "\x01args"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-into
 inline vs.macros/-acc1
 inline vs.macros/-make-list
@@ -24,8 +44,5 @@ inline vs.macros/-sym
 inline vs.macros/-vec0
 inline vs.macros/arr-push
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] t2] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/are-core" ["argv" "expr" "args"] [1 :if [2 :any "no-axiom not"] [3 :const nil] [4 :let "n" [5 :call "vs.form-runtime/formCount" [6 :var "argv"]] [7 :let "names" [8 :call "vs.macros/m08-arg-names" [9 :var "argv"]] [10 :let "total" [11 :call "vs.form-runtime/formCount" [12 :var "args"]] [13 :let "tests" [14 :loop [["i" [15 :const 0]] ["acc" [16 :call "vs.macros/-vec0"]]] [17 :if [18 :any "no-axiom <"] [19 :recur [20 :any "no-axiom +"] [21 :call "vs.macros/arr-push" [22 :var "acc"] [23 :call "vs.macros/are-row-core" [24 :var "expr"] [25 :var "names"] [26 :call "vs.macros/m08-row-at" [27 :var "args"] [28 :var "i"] [29 :var "n"]] [30 :var "i"] [31 :var "n"]]]] [32 :var "acc"]]] [33 :call "vs.macros/-make-list" [34 :call "vs.macros/-acc-into" [35 :call "vs.macros/-acc1" [36 :call "vs.macros/-sym" [37 :const :other]]] [38 :var "tests"]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

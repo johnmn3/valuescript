@@ -2,33 +2,49 @@ vs-record 1
 name vs.analyzer-scope/parse-require-wasm
 source src/vs/analyzer_scope.vs
 span sha256:1be24b36b51aae38b3ed95b20e1b9ec7099710ab459cebc00768ba6fef92ebed 1672
-module fn fn.wasm sha256:f599726bacd8991cc9947ce20f1e7d8578a7e52a54fa86914e728a8ce4bea824 3993 kind=1
+module fn fn.wasm sha256:966f645ad2c53b5e975cec452485a05162d01f02334eda256008a68cdf7f565a 4547 kind=1
+module meta meta.wasm sha256:11f9f724338c9958be3a96ac62cff24b6b797f804432510db54fdb1e87b8725e 705 kind=0
 leaf fn 0 "scope-form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "greater-than"
-leaf fn 3 "."
-leaf fn 4 "str"
-leaf fn 5 "vs.core/rt-scope-open-mark"
-leaf fn 6 ":require-wasm "
-leaf fn 7 " \xe2\x80\x94 missing :from \"path.wasm\""
-leaf fn 8 "vs.analyzer-scope/sc-throw!"
-leaf fn 9 ""
-leaf fn 10 "values-equal"
-leaf fn 11 "vs.analyzer-scope/nsc-add-alias!"
-leaf fn 12 "vs.analyzer-scope/nsc-add-wasm-module!"
-leaf fn 13 "name"
-leaf fn 14 "as"
-leaf fn 15 "vs.analyzer-scope/sc-to-str"
-leaf fn 16 "from"
-leaf fn 17 "bind"
-leaf fn 18 "vs.analyzer-scope/sc-or-null"
-leaf fn 19 "memory"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.core/num-gt"
+leaf fn 5 "."
+leaf fn 6 "str"
+leaf fn 7 "vs.core/rt-scope-open-mark"
+leaf fn 8 "vs.core/num-ge"
+leaf fn 9 ":require-wasm "
+leaf fn 10 " \xe2\x80\x94 missing :from \"path.wasm\""
+leaf fn 11 "vs.analyzer-scope/sc-throw!"
+leaf fn 12 ""
+leaf fn 13 "vs.core/num-equals"
+leaf fn 14 "vs.analyzer-scope/nsc-add-alias!"
+leaf fn 15 "vs.analyzer-scope/nsc-add-wasm-module!"
+leaf fn 16 "name"
+leaf fn 17 "as"
+leaf fn 18 "vs.analyzer-scope/sc-to-str"
+leaf fn 19 "from"
+leaf fn 20 "bind"
+leaf fn 21 "vs.analyzer-scope/sc-or-null"
+leaf fn 22 "memory"
+leaf meta 0 "vs.analyzer-scope/parse-require-wasm"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01parse-require-wasm"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ctx"
+leaf meta 10 "\x01clause"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer-scope/-truthy-str?
 inline vs.analyzer-scope/ns-qual-name
 inline vs.analyzer-scope/sym-or-str
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/parse-require-wasm" ["ctx" "clause"] [1 :let "clen" [2 :any "no-axiom scope-form-count"] [3 :loop [["i" [4 :const 1]]] [5 :if [6 :any "no-axiom <"] [7 :let "_" [8 :let "spec" [9 :any "no-axiom form-nth"] [10 :if [11 :let "and__0" [12 :any "no-axiom form-vector?"] [13 :if [14 :var "and__0"] [15 :any "no-axiom >"] [16 :var "and__0"]]] [17 :let "head" [18 :any "no-axiom form-nth"] [19 :if [20 :any "no-axiom reader-symbol?"] [21 :let "ns" [22 :call "vs.analyzer-scope/ns-qual-name" [23 :var "head"]] [24 :let "slen" [25 :any "no-axiom scope-form-count"] [26 :loop [["j" [27 :const 1]] ["alias" [28 :const nil]] ["from" [29 :const nil]] ["bind" [30 :const nil]] ["memory" [31 :const nil]]] [32 :if [33 :any "no-axiom >="] [34 :if [35 :any "no-axiom not"] [36 :call "vs.analyzer-scope/sc-throw!" [37 :any "no-axiom str"]] [38 :let "_'1" [39 :if [40 :call "vs.analyzer-scope/-truthy-str?" [41 :var "alias"]] [42 :call "vs.analyzer-scope/nsc-add-alias!" [43 :var "ctx"] [44 :var "alias"] [45 :var "ns"]] [46 :const nil]] [47 :call "vs.analyzer-scope/nsc-add-wasm-module!" [48 :var "ctx"] [49 :var "ns"] [50 :var "alias"] [51 :var "from"] [52 :var "bind"] [53 :var "memory"]]]] [54 :let "opt" [55 :any "no-axiom form-nth"] [56 :let "v" [57 :any "no-axiom form-nth"] [58 :if [59 :let "and__0'1" [60 :any "no-axiom reader-keyword?"] [61 :if [62 :var "and__0'1"] [63 :any "no-axiom ="] [64 :var "and__0'1"]]] [65 :recur [66 :any "no-axiom +"] [67 :call "vs.analyzer-scope/sym-or-str" [68 :var "v"]] [69 :var "from"] [70 :var "bind"] [71 :var "memory"]] [72 :if [73 :let "and__0'2" [74 :any "no-axiom reader-keyword?"] [75 :if [76 :var "and__0'2"] [77 :any "no-axiom ="] [78 :var "and__0'2"]]] [79 :recur [80 :any "no-axiom +"] [81 :var "alias"] [82 :call "vs.analyzer-scope/sc-to-str" [83 :var "v"]] [84 :var "bind"] [85 :var "memory"]] [86 :if [87 :let "and__0'3" [88 :any "no-axiom reader-keyword?"] [89 :if [90 :var "and__0'3"] [91 :any "no-axiom ="] [92 :var "and__0'3"]]] [93 :recur [94 :any "no-axiom +"] [95 :var "alias"] [96 :var "from"] [97 :call "vs.analyzer-scope/sc-or-null" [98 :var "v"]] [99 :var "memory"]] [100 :if [101 :let "and__0'4" [102 :any "no-axiom reader-keyword?"] [103 :if [104 :var "and__0'4"] [105 :any "no-axiom ="] [106 :var "and__0'4"]]] [107 :recur [108 :any "no-axiom +"] [109 :var "alias"] [110 :var "from"] [111 :var "bind"] [112 :call "vs.analyzer-scope/sc-or-null" [113 :var "v"]]] [114 :recur [115 :any "no-axiom +"] [116 :var "alias"] [117 :var "from"] [118 :var "bind"] [119 :var "memory"]]]]]]]]]]]] [120 :const nil]]] [121 :const nil]]] [122 :recur [123 :any "no-axiom inc"]]] [124 :const nil]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

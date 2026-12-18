@@ -2,12 +2,26 @@ vs-record 1
 name vs.core/prog--*'--2
 source src/vs/core.vs
 span sha256:8200afd9a05feb29d510485978d169f5fba12b80d73d4e2171f11a5a9f982e87 41
-module fn fn.wasm sha256:94385b046c0433762ef1e4d6ffb90898950a094a5e8738d757a29b1743c2506b 461 kind=1
+module fn fn.wasm sha256:e7ea533e3f6d9c91286bb0c000bd57bdfe55d01d434f9444fd7d80e2afc6adb6 378 kind=1
+module meta meta.wasm sha256:ad886f93c8dce8e483995e7ec778fce1cd92d344a7352008bd5abfc7ab8b3d21 664 kind=0
 leaf fn 0 "vs.core/rt-num"
+leaf fn 1 "vs.core/rt-js-mul"
+leaf meta 0 "vs.core/prog--*'--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--*'--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--*--2
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-num"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--*'--2" ["a" "b"] [1 :any "no-axiom vs.core/prog--*--2"]]
-cost none :any 1
-layout value
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-js-mul"]]]]]
+layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

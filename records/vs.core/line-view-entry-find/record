@@ -1,16 +1,34 @@
 vs-record 1
 name vs.core/line-view-entry-find
 source src/vs/core.vs
-span sha256:dbfc747623af3c8de0ea83c38cc2bf0f810481b0971b33c22065d690081997c3 428
-module fn fn.wasm sha256:6f165c27388fc466d4a8671ce83f32be9880b3770d276c6cfb7f1e1897185c44 1024 kind=1
+span sha256:9db464ae570cf8b6fb48e79b32124497314f7d16962de0eed7b1d8a9327a2726 492
+module fn fn.wasm sha256:645ec18a3ee8b346bee224454b14cab9cf3482aca55d758af547a2f510653adf 4583 kind=1
+module meta meta.wasm sha256:194b7a7b1f5f55b5d8b8fea0a860bb1b31852527f3c9f233e2f52ee12ecd768d 726 kind=0
 leaf fn 0 "vs.core/rt-vcount"
-leaf fn 1 "vs.core/rt-seqat"
-leaf fn 2 "vs.core/rt-ident?"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.core/rt-nil"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/rt-seqat"
+leaf fn 3 "vs.core/rt-ident?"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.core/rt-nil"
+leaf fn 6 "vs.core/num-lt"
+leaf meta 0 "vs.core/line-view-entry-find"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01line-view-entry-find"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01es"
+leaf meta 10 "\x01leaf"
+leaf meta 11 "\x01lo"
+leaf meta 12 "\x01hi"
+leaf meta 13 "\x01lim"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t0]] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.core/rt-seqat"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/line-view-entry-find" ["es" "leaf" "lo" "hi" "lim"] [1 :let "n" [2 :any "no-axiom vs.core/rt-vcount"] [3 :loop [["i" [4 :const 0]]] [5 :if [6 :any "no-axiom <"] [7 :let "e" [8 :any "no-axiom vs.core/rt-seqat"] [9 :if [10 :if [11 :any "no-axiom vs.core/rt-ident?"] [12 :if [13 :any "no-axiom ="] [14 :if [15 :any "no-axiom ="] [16 :any "no-axiom ="] [17 :const :false]] [18 :const :false]] [19 :const :false]] [20 :var "e"] [21 :recur [22 :any "no-axiom +"]]]] [23 :any "no-axiom vs.core/rt-nil"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -3,12 +3,22 @@ name vs.cost.axioms/compare-box-why
 source src/vs/cost/axioms.vs
 span sha256:33c2f0c720f2467a38e64bcd4d946ccb090340b37088432ea4512d1772b97a87 578
 module value value.wasm sha256:171251009d2d109badef7295efe8cbeaa0123c27c5617ba59ea5089f210e7b35 876 kind=2
+module meta meta.wasm sha256:3e07075cb6c6ae657aa92080ffc81babed0b84615d0f2abfa5bb4aa04aec9c5c 633 kind=0
 leaf value 0 "src/vs/kernel/wasm/program_runtime.vs:4693-4696, the num-lt num-gt num-le num-ge rows -> :24725 pcmpf: the operands compared in place (the INT32 fast path, else ncmp), the answer :21834 box_bool, one of the two cached BOOL boxes: nothing allocated. "
 leaf value 1 "In a rung frame two rung operands are a fused test, a raw 0/1 (src/vs/jit_wasm.vs:4012 w5-rung-test?), and an operand held raw beside one that is not is boxed for the row's call as jit_wasm.vs:5260 w5-emit-box-local-raw boxes it, 3 blocks at most (2 for a double). So 3 + 3 = 6"
 leaf value 2 "str"
+leaf meta 0 "vs.cost.axioms/compare-box-why"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.axioms"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01compare-box-why"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 :string
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.axioms/compare-box-why" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

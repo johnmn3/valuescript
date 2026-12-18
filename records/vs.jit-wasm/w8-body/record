@@ -3,12 +3,26 @@ name vs.jit-wasm/w8-body
 source src/vs/jit_wasm.vs
 span sha256:9b2d82f35eb1a4ff248ed3a1276716ab6bea67133ee842b1ada341ad8605aeb1 76
 module fn fn.wasm sha256:277cccf289e2fdc947be3801bd18fdd87fc895dd4c8326fd09cbfc82ca221e43 394 kind=1
+module meta meta.wasm sha256:c5d979b8be24a480805bcdb5a673e12825ebcc030282e9447eb9bec7d7502a7a 686 kind=0
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w8-walk"
+leaf meta 0 "vs.jit-wasm/w8-body"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w8-body"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01mode"
+leaf meta 11 "\x01which"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] t1 t2] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w8-body" ["node" "mode" "which"] [1 :call "vs.jit-wasm/w8-walk" [2 :call "vs.jit-wasm/ir-get" [3 :var "node"] [4 :const :other]] [5 :var "mode"] [6 :var "which"]]]
-cost none :callee 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

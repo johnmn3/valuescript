@@ -1,0 +1,15 @@
+clojure.core/merge
+deref
+list
+reset!
+vs.analyzer/f1-any-thread-form?
+vs.analyzer/f1-thread-last-expand
+vs.analyzer/pl-arg-of?
+vs.analyzer/pl-off
+vs.analyzer/pl-subst-arg
+vs.analyzer/pl-top-site?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

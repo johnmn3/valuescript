@@ -2,16 +2,28 @@ vs-record 1
 name vs.reader/vs-hex4?
 source src/vs/reader.vs
 span sha256:27dcd65b28398e327af939cb3b117a14236b586184655ad99bd412a46540102b 321
-module fn fn.wasm sha256:4a1b0a1ea15e3d3a10e386cca40567763b319e996715ccdce4f3e674166f438a 1200 kind=1
-leaf fn 0 "length"
-leaf fn 1 "vs.core/rt-scope-open-mark"
-leaf fn 2 "charCodeAt"
-leaf fn 3 "greater-or-equal"
-leaf fn 4 "less-or-equal"
+module fn fn.wasm sha256:96b42192142f3c25dc674d06e73a3ae45a3c6acc7b6eede7ff5e264cbbdc2025 947 kind=1
+module meta meta.wasm sha256:ad7824fc7f367e7bb88f56254dbab69e0a15dd1fbd56471caeae237666ff7871 650 kind=0
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "length"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "charCodeAt"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf meta 0 "vs.reader/vs-hex4?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-hex4?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/vs-hex4?" ["s"] [1 :if [2 :any "no-axiom <"] [3 :const :false] [4 :loop [["i" [5 :const 0]]] [6 :if [7 :any "no-axiom <"] [8 :let "c" [9 :any "op interop"] [10 :if [11 :let "or__0" [12 :let "and__0" [13 :any "no-axiom >="] [14 :if [15 :var "and__0"] [16 :any "no-axiom <="] [17 :var "and__0"]]] [18 :if [19 :var "or__0"] [20 :var "or__0"] [21 :let "or__1" [22 :let "and__0'1" [23 :any "no-axiom >="] [24 :if [25 :var "and__0'1"] [26 :any "no-axiom <="] [27 :var "and__0'1"]]] [28 :if [29 :var "or__1"] [30 :var "or__1"] [31 :let "and__0'2" [32 :any "no-axiom >="] [33 :if [34 :var "and__0'2"] [35 :any "no-axiom <="] [36 :var "and__0'2"]]]]]]] [37 :recur [38 :any "no-axiom +"]] [39 :const :false]]] [40 :const :true]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

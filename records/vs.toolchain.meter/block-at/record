@@ -2,31 +2,54 @@ vs-record 1
 name vs.toolchain.meter/block-at
 source src/vs/toolchain/meter.vs
 span sha256:598d618ac1bea79c97fe3230f336de3b7cdfa92c8ad50f3252de21a2e62a7cb0 580
-module fn fn.wasm sha256:40e08813973a568553c8a1ca836cef10dca95ca494882f967869a01467349d16 1658 kind=1
-leaf fn 0 "vs.core/rt-vec-lit"
-leaf fn 1 "vs.toolchain.meter/op-key-at"
-leaf fn 2 "vs.meter.schedule/cost"
-leaf fn 3 "vs.toolchain.meter/instr-end"
-leaf fn 4 "\x02:op"
-leaf fn 5 "\x02:at"
-leaf fn 6 "vs.core/rt-kvmap-own"
-leaf fn 7 "vs.toolchain.meter: "
-leaf fn 8 "an operator outside \xcf\x83 v1"
-leaf fn 9 "str"
-leaf fn 10 "\x02:vs.meter/refused"
-leaf fn 11 "\x02:why"
-leaf fn 12 "assoc"
-leaf fn 13 "ex-info"
-leaf fn 14 "throw-error"
-leaf fn 15 "less-than"
-leaf fn 16 "greater-than"
-leaf fn 17 "a body that does not walk to its end"
-leaf fn 18 "nth"
-leaf fn 19 "vs.toolchain.meter/splits?"
+module fn fn.wasm sha256:8d64ad5de80a5289c5270bad472896f65032b2537fe127431e132f745e0f0058 2681 kind=1
+module meta meta.wasm sha256:64cef8d5ee031a5546677626a683b9721e9ce726b0f81e64b877f8ce8006dea4 939 kind=0
+leaf fn 0 "vs.core/num-ge"
+leaf fn 1 "vs.core/rt-vec-lit"
+leaf fn 2 "vs.toolchain.meter/op-key-at"
+leaf fn 3 "vs.meter.schedule/sigma-v1"
+leaf fn 4 "lookup-value"
+leaf fn 5 "\x02:s0"
+leaf fn 6 "get"
+leaf fn 7 "vs.toolchain.meter/instr-end"
+leaf fn 8 "\x02:op"
+leaf fn 9 "\x02:at"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "vs.toolchain.meter: "
+leaf fn 12 "an operator outside \xcf\x83 v1"
+leaf fn 13 "str"
+leaf fn 14 "\x02:vs.meter/refused"
+leaf fn 15 "\x02:why"
+leaf fn 16 "assoc"
+leaf fn 17 "ex-info"
+leaf fn 18 "throw-error"
+leaf fn 19 "vs.core/num-lt"
+leaf fn 20 "vs.core/num-gt"
+leaf fn 21 "a body that does not walk to its end"
+leaf fn 22 "nth"
+leaf fn 23 "vs.toolchain.meter/splits?"
+leaf fn 24 "vs.core/num-add"
+leaf meta 0 "vs.toolchain.meter/block-at"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.toolchain.meter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01block-at"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the metered block of a body starting at p (the body ends at e): [its fee, the offset after its last instruction].\x0a   Its last instruction is the first one that splits (splits?), or the body's last"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01bs"
+leaf meta 12 "\x01p"
+leaf meta 13 "\x01e"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.meter.schedule/cost
 inline vs.toolchain.meter/refuse
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40] [[:Arith :add :long t3 t4] [:Arith :add t10 t20 t21] [:Arith :add t10 t8 t11] [:Arith :add t12 t20 t22] [:Arith :add t12 t8 t5] [:Arith :add t13 t20 t23] [:Arith :add t13 t8 t3] [:Arith :add t14 t20 t24] [:Arith :add t14 t8 t15] [:Arith :add t16 t20 t25] [:Arith :add t16 t8 t17] [:Arith :add t18 t20 t28] [:Arith :add t18 t8 t19] [:Arith :add t5 :long t6] [:Arith :add t7 t20 t26] [:Arith :add t7 t8 :long] [:Arith :add t9 t20 t27] [:Arith :add t9 t8 :long] [:Arith :mul t29 :long t8] [:Arith :mul t30 :long t20] [:Arith :sub t29 :long t30] [:Arith :sub t6 :long t31] [:Join :long t21 t10] [:Join :long t22 t12] [:Join :long t23 t13] [:Join :long t24 t14] [:Join :long t25 t16] [:Join :long t26 t7] [:Join :long t27 t9] [:Join :long t28 t18] [:Join :long t32 t33] [:Join :long t34 t32] [:Join :long t35 t34] [:Join :long t36 t35] [:Join :long t37 t36] [:Join :long t38 t39] [:Join :long t39 t40] [:Join :long t40 t37] [:Join t1 t33 :long] [:Join t4 :long t38] [:Seqable t0 t29]] [:fn [[t0 t1 t2] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.toolchain.meter/block-at" ["bs" "p" "e"] [1 :loop [["q" [2 :var "p"]] ["fee" [3 :const 0]]] [4 :if [5 :any "no-axiom >="] [6 :op "vector" ["raw" "any"] [7 :var "fee"] [8 :var "q"]] [9 :let "k" [10 :call "vs.toolchain.meter/op-key-at" [11 :var "bs"] [12 :var "q"]] [13 :let "c" [14 :call "vs.meter.schedule/cost" [15 :var "k"]] [16 :let "r" [17 :call "vs.toolchain.meter/instr-end" [18 :var "bs"] [19 :var "q"]] [20 :let "_" [21 :if [22 :any "no-axiom nil?"] [23 :call "vs.toolchain.meter/refuse" [24 :const :other] [25 :op "map" ["any" "any" "any" "any"] [26 :const :kw] [27 :var "k"] [28 :const :kw] [29 :var "q"]]] [30 :const nil]] [31 :let "_'1" [32 :if [33 :let "or__0" [34 :any "no-axiom <"] [35 :if [36 :var "or__0"] [37 :var "or__0"] [38 :any "no-axiom >"]]] [39 :call "vs.toolchain.meter/refuse" [40 :const :other] [41 :op "map" ["any" "any"] [42 :const :kw] [43 :var "q"]]] [44 :const nil]] [45 :if [46 :call "vs.toolchain.meter/splits?" [47 :any "dom nth"]] [48 :any "vector-items"] [49 :recur [50 :var "r"] [51 :any "no-axiom +"]]]]]]]]]]]
-cost none :any 5
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42] [[:Arith :add :long t3 t4] [:Arith :add t12 t21 t22] [:Arith :add t12 t8 t10] [:Arith :add t13 t21 t23] [:Arith :add t13 t8 t5] [:Arith :add t14 t21 t24] [:Arith :add t14 t8 t3] [:Arith :add t15 t21 t25] [:Arith :add t15 t8 t16] [:Arith :add t17 t21 t26] [:Arith :add t17 t8 t18] [:Arith :add t19 t21 t29] [:Arith :add t19 t8 t20] [:Arith :add t5 :long t6] [:Arith :add t7 t21 t27] [:Arith :add t7 t8 :long] [:Arith :add t8 t10 t11] [:Arith :add t9 t21 t28] [:Arith :add t9 t8 :long] [:Arith :mul t30 :long t8] [:Arith :mul t31 :long t21] [:Arith :sub t30 :long t31] [:Arith :sub t6 :long t32] [:Join :long t22 t12] [:Join :long t23 t13] [:Join :long t24 t14] [:Join :long t25 t15] [:Join :long t26 t17] [:Join :long t27 t7] [:Join :long t28 t9] [:Join :long t29 t19] [:Join :long t33 t34] [:Join :long t35 t33] [:Join :long t36 t35] [:Join :long t37 t36] [:Join :long t38 t37] [:Join :long t39 t40] [:Join :long t40 t41] [:Join :long t41 t38] [:Join t1 t34 :long] [:Join t11 t30 t42] [:Join t4 :long t39] [:Seqable t0 t30]] [:fn [[t0 t1 t2] [:any :ambiguous]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

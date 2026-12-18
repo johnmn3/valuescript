@@ -1,7 +1,7 @@
 == fn
 vs-pos 1 relative
-b0+11 2 2 11 2 23 vs.analyzer-scope/sc-child
-b0+726 2 2 3 4 7
-b0+728 2 3 5 3 26 vs.analyzer-scope/sc-set-loop!
-b0+964 2 2 3 4 7
-b0+971 0 0 0 0 0
+b0+27 2 2 11 2 23 vs.analyzer-scope/sc-child
+b0+798 2 2 3 4 7
+b0+800 2 3 5 3 26 vs.analyzer-scope/sc-set-loop!
+b0+1092 2 2 3 4 7
+b0+1099 0 0 0 0 0

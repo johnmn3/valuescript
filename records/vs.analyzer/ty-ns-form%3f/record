@@ -2,14 +2,26 @@ vs-record 1
 name vs.analyzer/ty-ns-form?
 source src/vs/analyzer.vs
 span sha256:8207ff5b8036945a74b078f3286193d7e8867f873f4db0c18e0e69815e92249a 185
-module fn fn.wasm sha256:a002289c35ee572adfd35a8a511836e1895f2d483214cc153194d0772937eabc 863 kind=1
+module fn fn.wasm sha256:9b708bd0caa13f0fe9dcc2c79b3520ee8fc19afcea34d0cf9e9aa7bb9d94f5e6 885 kind=1
+module meta meta.wasm sha256:bf156af48179c7d21aea364291587d29b13c3a6c8e49225ca763243ac9ea16d2 660 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "ns"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "in-ns"
+leaf meta 0 "vs.analyzer/ty-ns-form?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-ns-form?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-ns-form?" ["f"] [1 :if [2 :any "no-axiom form-list?"] [3 :let "h" [4 :any "no-axiom form-nth"] [5 :if [6 :any "no-axiom reader-symbol?"] [7 :let "or__0" [8 :any "no-axiom ="] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :any "no-axiom ="]]] [13 :const :false]]] [14 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

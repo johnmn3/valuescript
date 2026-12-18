@@ -2,22 +2,39 @@ vs-record 1
 name vs.analyzer/eo-local-call!
 source src/vs/analyzer.vs
 span sha256:bf1112213975cf9e67ff3b7ed64d8c23eb8b5c41d33b27d333eeb8b5f8255c9a 486
-module fn fn.wasm sha256:5991b3a9499e69c87201e0076f1461b0e1f30fe3e05bd75640840e1edb852a4f 1575 kind=1
+module fn fn.wasm sha256:bfe004025e0e1c3e5879b458111f2fa6c92f9bff2392704b509a9190a8563c7b 3099 kind=1
+module meta meta.wasm sha256:1198199798ffa81774557b45819950cfc3beab05e79ab33d71689b92ef8ab66a 685 kind=0
 leaf fn 0 "vs.analyzer/eo-lab"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "reset!"
-leaf fn 4 "count"
-leaf fn 5 "nth"
-leaf fn 6 "values-equal"
-leaf fn 7 ""
-leaf fn 8 "vs.analyzer/eo-rk"
-leaf fn 9 "vs.analyzer/eo-rn"
-leaf fn 10 "vs.analyzer/eo-lat"
+leaf fn 3 "vs.core/num-bnot"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "reset!"
+leaf fn 6 "vs.core/rt-count-raw"
+leaf fn 7 "vs.core/char-count"
+leaf fn 8 "nth"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 ""
+leaf fn 11 "vs.analyzer/eo-rk"
+leaf fn 12 "vs.analyzer/eo-rn"
+leaf fn 13 "vs.core/num-lt"
+leaf fn 14 "vs.analyzer/eo-lat"
+leaf meta 0 "vs.analyzer/eo-local-call!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-local-call!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01lv"
+leaf meta 10 "\x01direct?"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-label!
 type 1 [:all [t0 t1 t2] [[:Counted t0] [:Seqable t0 t2] [:Seqable t2 :long]] [:fn [[t0 [:or :nil t1]] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-local-call!" ["lv" "direct?"] [1 :let "_" [2 :if [3 :var "direct?"] [4 :call "vs.analyzer/eo-label!" [5 :const 64]] [6 :const nil]] [7 :let "n" [8 :any "no-axiom count"] [9 :loop [["i" [10 :const 0]]] [11 :if [12 :any "no-axiom <"] [13 :let "a" [14 :any "dom nth"] [15 :let "_'1" [16 :if [17 :if [18 :any "no-axiom ="] [19 :if [20 :any "no-axiom ="] [21 :any "no-axiom ="] [22 :const :false]] [23 :const :false]] [24 :let "ix" [25 :any "dom nth"] [26 :if [27 :any "no-axiom <"] [28 :any "dom reset!"] [29 :call "vs.analyzer/eo-label!" [30 :const 64]]]] [31 :call "vs.analyzer/eo-label!" [32 :const 64]]] [33 :recur [34 :any "no-axiom +"]]]] [35 :const nil]]]]]]
-cost none :callee 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

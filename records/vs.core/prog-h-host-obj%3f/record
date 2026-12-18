@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-host-obj?
 source src/vs/core.vs
-span sha256:aea4b27d541ecb05203f4de29953829848733a0818ff67bf64a9ef4d0a9cde62 313
-module fn fn.wasm sha256:fb85194b6c6f9cffb8e2caf98b224c3ffe6efac3f5c8b0ad7c1892fed2ab71f5 1514 kind=1
+span sha256:75dc82eec18590b6ccf1be1b2ced2553b6f9422ab421b6dc75eb49a3322380db 361
+module fn fn.wasm sha256:d858266df5356e2e183a0b79267f398b4e2f6bf767cfd99aa992bd5fa2b78af5 1536 kind=1
+module meta meta.wasm sha256:9c37c8b9c66be5588a18cd1a3fcdf86fae6fb49466da678071d24a94dcd45bc1 662 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "vs.core/rt-set?"
@@ -17,11 +18,22 @@ leaf fn 10 "/"
 leaf fn 11 "vs.core/rt-str-find"
 leaf fn 12 "vs.core/rt-nil?"
 leaf fn 13 "clojure.core/Delay"
-leaf fn 14 "values-equal"
+leaf fn 14 "vs.core/num-equals"
+leaf meta 0 "vs.core/prog-h-host-obj?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-host-obj?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--string?--1
 type 1 [:fn [[[:any :call-any]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-host-obj?" ["x"] [1 :if [2 :op "rt-map?" ["any"] [3 :var "x"]] [4 :if [5 :any "no-axiom vs.core/rt-sorted?"] [6 :const :false] [7 :if [8 :any "no-axiom vs.core/rt-set?"] [9 :const :false] [10 :let "t" [11 :any "no-axiom vs.core/-c2-get3"] [12 :if [13 :any "no-axiom vs.core/prog--string?--1"] [14 :if [15 :any "no-axiom vs.core/rt-nil?"] [16 :const :true] [17 :any "no-axiom ="]] [18 :const :false]]]]] [19 :const :false]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

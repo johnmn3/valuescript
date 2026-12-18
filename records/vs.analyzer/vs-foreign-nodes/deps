@@ -1,5 +1,5 @@
-+
-<
+clojure.core/merge
+list
 vs.analyzer-scope/nsc-wasm-modules
 vs.analyzer-scope/nsc-wit-modules
 vs.analyzer-scope/nsmod-at
@@ -9,5 +9,11 @@ vs.analyzer/reader-accum-new
 vs.analyzer/vs-foreign-analyze
 vs.analyzer/vs-wasm-module-forms
 vs.analyzer/vs-wit-module-forms
+vs.core/num-add
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/when-core

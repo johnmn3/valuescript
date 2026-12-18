@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog--bit-shift-left--2
 source src/vs/core.vs
-span sha256:abe6ebf45fd81f4ed48cc78f1550148ee847636ec78050cd5d6aa1faf2772702 91
-module fn fn.wasm sha256:31c066381e2a3ccf1d3fff2c983d9317fff9352d7a032a2dc08ac2d103bddcf4 1511 kind=1
+span sha256:c10d646f2de11ae96c7f86176e3c4b1297e0301852be58d8dc52a8b06084d437 145
+module fn fn.wasm sha256:6600f25155d1fd865725b622aa74e9c52aa23ad5586cc59c2f53eb54617d7191 2178 kind=1
+module meta meta.wasm sha256:d372800aadf35751abcff22d19a007d3abd1fd76af736da724fd6d4fed8780be 688 kind=0
 leaf fn 0 "vs.core/rt-bigint?"
 leaf fn 1 "java.lang.IllegalArgumentException"
 leaf fn 2 "bit operation not supported for: "
@@ -11,15 +12,28 @@ leaf fn 4 "str"
 leaf fn 5 "vs.core/prog-h-throwable"
 leaf fn 6 "throw-error"
 leaf fn 7 "vs.core/rt-num?"
-leaf fn 8 "vs.core/rt-nil?"
-leaf fn 9 "java.lang.NullPointerException"
-leaf fn 10 "vs.core/rt-nil"
-leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-long"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/rt-nil?"
+leaf fn 11 "java.lang.NullPointerException"
+leaf fn 12 "vs.core/rt-nil"
+leaf fn 13 "vs.core/num-bnot"
+leaf meta 0 "vs.core/prog--bit-shift-left--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--bit-shift-left--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01n"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-bit-num
-type 1 [:fn [[:long :long] :long]]
-typed 0 long,long>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--bit-shift-left--2" ["a" "n"] [1 :any "no-axiom bit-shift-left"]]
-cost none :any 1
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

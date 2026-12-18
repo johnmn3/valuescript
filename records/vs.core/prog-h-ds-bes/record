@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-ds-bes
 source src/vs/core.vs
-span sha256:0b0229ed6275dd4b63f68db56b478ae0bafdf53c440bf09df02e36c046d4f6a0 569
+span sha256:f18e4e86c241eb6b338cec37d018deac98a03d3afb44838d563afd383e897076 649
 module fn fn.wasm sha256:90da5632da3f172a1b1e1a8595f4c4b9085f78f8044c98e13104228b1d6f560c 1136 kind=1
+module meta meta.wasm sha256:491f1f37c9c5a2a22434eaa794f673ab8e89dbc5e8f579658406e8b61882e882 656 kind=0
 leaf fn 0 "vs.core/prog-h-ds-transforms"
 leaf fn 1 "vs.core/prog--seq"
 leaf fn 2 "\x02:as"
@@ -16,9 +17,20 @@ leaf fn 9 "vs.core/prog--next"
 leaf fn 10 "vs.core/-c2-get3"
 leaf fn 11 "vs.core/rt-call1"
 leaf fn 12 "vs.core/rt-passoc"
+leaf meta 0 "vs.core/prog-h-ds-bes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-ds-bes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01b"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] [:any :call-any]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-ds-bes" ["b"] [1 :loop [["ts" [2 :any "no-axiom vs.core/prog--seq"]] ["bes" [3 :any "no-axiom vs.core/rt-map-dissoc"]]] [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :var "bes"] [7 :let "e" [8 :any "no-axiom vs.core/prog--first"] [9 :let "mk" [10 :any "no-axiom vs.core/prog--nth--3"] [11 :let "f" [12 :any "no-axiom vs.core/prog--nth--3"] [13 :recur [14 :any "no-axiom vs.core/prog--next"] [15 :loop [["xs" [16 :any "no-axiom vs.core/prog--seq"]] ["acc" [17 :any "no-axiom vs.core/rt-map-dissoc"]]] [18 :if [19 :any "no-axiom vs.core/rt-nil?"] [20 :var "acc"] [21 :recur [22 :any "no-axiom vs.core/prog--next"] [23 :any "no-axiom vs.core/rt-passoc"]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

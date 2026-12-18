@@ -1,0 +1,41 @@
+vs-record 1
+name vs.analyzer/caps-form-data
+source src/vs/analyzer.vs
+span sha256:cf818990a05f96e131747ee429d75fa42193cb8802042f66b5411336b14ea2de 880
+module fn fn.wasm sha256:207c930f15426f3e7b949aa15cb18bb1737823bd6ca9a0324d98b903e87fd2c3 6851 kind=1
+module meta meta.wasm sha256:45736d709a89d1779671a3bda2017b0e7dadd55e1faf4f01a7e90023bf0dcbfe 666 kind=0
+leaf fn 0 "vs.core/rt-scope-open-mark"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.analyzer/js-number?"
+leaf fn 4 "vs.reader/keyword-ns"
+leaf fn 5 "name"
+leaf fn 6 "keyword"
+leaf fn 7 "vs.analyzer/form-set?"
+leaf fn 8 "vs.core/rt-setof-own"
+leaf fn 9 "form-count"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "js-nth"
+leaf fn 12 "vs.analyzer/caps-form-data"
+leaf fn 13 "vs.core/rt-set-assoc"
+leaf fn 14 "conj"
+leaf fn 15 "vs.core/rt-supersede"
+leaf fn 16 "vs.core/rt-kvmap-own"
+leaf fn 17 "vs.core/rt-passoc"
+leaf meta 0 "vs.analyzer/caps-form-data"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01caps-form-data"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-setof-own"]]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

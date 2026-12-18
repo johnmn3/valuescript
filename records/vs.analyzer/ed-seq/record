@@ -2,17 +2,33 @@ vs-record 1
 name vs.analyzer/ed-seq
 source src/vs/analyzer.vs
 span sha256:5b2ca12c82bfa0981a65d38054a378f1dc5eaee3147cfd6c6fff715c51268b07 122
-module fn fn.wasm sha256:45d28e3213ed241c49ce500e1d62c5e79e7ab827236304686c8d498964d4ddaf 1063 kind=1
+module fn fn.wasm sha256:fee460f72a755f9e07ae0a3929e2f50d16fd2ecf0fff1eebf0593b0474557ac4 1323 kind=1
+module meta meta.wasm sha256:05f68de8e966975daf0aba5190663dfe4f64bee987956ca40bf2fe394df47f92 685 kind=0
 leaf fn 0 "js-length"
-leaf fn 1 "js-nth"
-leaf fn 2 "&"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.analyzer/ed-seq-walk"
-leaf fn 5 "vs.analyzer/ed-seq-nth"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "&"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.analyzer/ed-seq-walk"
+leaf fn 7 "vs.analyzer/ed-seq-nth"
+leaf meta 0 "vs.analyzer/ed-seq"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ed-seq"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01binding"
+leaf meta 10 "\x01expr"
+leaf meta 11 "\x01ctr"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ed-has-amp?
 type 1 [:fn [[:string [:any [:no-summary "vs.analyzer/reader-symbol"]] :string] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ed-seq" ["binding" "expr" "ctr"] [1 :if [2 :call "vs.analyzer/ed-has-amp?" [3 :var "binding"]] [4 :call "vs.analyzer/ed-seq-walk" [5 :var "binding"] [6 :var "expr"] [7 :var "ctr"]] [8 :call "vs.analyzer/ed-seq-nth" [9 :var "binding"] [10 :var "expr"] [11 :var "ctr"]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

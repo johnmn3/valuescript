@@ -2,17 +2,32 @@ vs-record 1
 name vs.analyzer/literal-dup-key
 source src/vs/analyzer.vs
 span sha256:d104dc4b1dac8a600f3b9caa04c78baaffefee5960bf982e0ced65c754f9302e 296
-module fn fn.wasm sha256:56c5002c143dbccac99d487f38d1fcf6a51ff894f7c269c12a75af64b5e3b28a 1196 kind=1
+module fn fn.wasm sha256:8e4e778ef7e1487e2142cf9ce15fa87b313dcd5f8974dcd6695be1731142cf93 3120 kind=1
+module meta meta.wasm sha256:e4cc442779c9116631c07f5c5d694af0400fe8a21efbe31e866c31e2b2d75595 686 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "vs.analyzer/mx="
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-double"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/mx="
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "vs.core/num-double"
+leaf meta 0 "vs.analyzer/literal-dup-key"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01literal-dup-key"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01step"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t2 t1 t3] [:Arith :add t4 t1 t5] [:Join :long t3 t2] [:Join t1 t5 t4]] [:fn [[t0 t1] [:any [:no-summary "form-nth"]]]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/literal-dup-key" ["form" "step"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :var "step"]]] [5 :if [6 :any "no-axiom <"] [7 :let "k" [8 :any "no-axiom form-nth"] [9 :let "hit" [10 :loop [["j" [11 :const 0]]] [12 :if [13 :any "no-axiom <"] [14 :if [15 :call "vs.analyzer/mx=" [16 :any "no-axiom form-nth"] [17 :var "k"]] [18 :const :true] [19 :recur [20 :any "no-axiom +"]]] [21 :const :false]]] [22 :if [23 :var "hit"] [24 :var "k"] [25 :recur [26 :any "no-axiom +"]]]]] [27 :const nil]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

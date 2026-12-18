@@ -2,22 +2,44 @@ vs-record 1
 name vs.analyzer/zh-tail-iflet
 source src/vs/analyzer.vs
 span sha256:142c685f73d31990931aa25ba42cdb4b99c4500d8785c32df760a0123820baec 558
-module fn fn.wasm sha256:04b9780961eea3b3de462afa48c63d1b1cf6aff9cd903448d92ce1d5164d2b26 2316 kind=1
+module fn fn.wasm sha256:aea262a74f43dd995dce46c5cb4a7ffc3b2d55a2e5690084c8aedd6cc46d3f19 4968 kind=1
+module meta meta.wasm sha256:c1836d33192cea488ac86dfcabd7632c8a09a2df79ea0892130751eda98ec988 731 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
 leaf fn 3 "vs.analyzer/reader-accum-new"
 leaf fn 4 "vs.analyzer/make-vector"
 leaf fn 5 "vs.macros/add-binding-locals"
-leaf fn 6 "vs.analyzer/zh-read-ok?"
-leaf fn 7 "vs.analyzer/zh-tail"
-leaf fn 8 "vs.analyzer/accumulator-4"
-leaf fn 9 "vs.analyzer/make-list"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.analyzer/zh-read-ok?"
+leaf fn 9 "vs.analyzer/zh-tail"
+leaf fn 10 "vs.analyzer/accumulator-4"
+leaf fn 11 "vs.analyzer/make-list"
+leaf fn 12 "vs.core/num-double"
+leaf meta 0 "vs.analyzer/zh-tail-iflet"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01zh-tail-iflet"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01a"
+leaf meta 11 "\x01j"
+leaf meta 12 "\x01nb"
+leaf meta 13 "\x01locals"
+leaf meta 14 "\x01ns"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/zh-binds?
 inline vs.analyzer/zh-l
-type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t2 :long t4]] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] t1 t2 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/zh-tail-iflet" ["x" "a" "j" "nb" "locals" "ns"] [1 :let "bv" [2 :if [3 :any "no-axiom ="] [4 :any "no-axiom form-nth"] [5 :const nil]] [6 :if [7 :if [8 :any "no-axiom nil?"] [9 :const :false] [10 :if [11 :any "no-axiom form-vector?"] [12 :any "no-axiom ="] [13 :const :false]]] [14 :if [15 :if [16 :call "vs.analyzer/zh-binds?" [17 :any "no-axiom form-nth"] [18 :var "a"]] [19 :const :false] [20 :call "vs.analyzer/zh-read-ok?" [21 :any "no-axiom form-nth"] [22 :var "a"] [23 :var "locals"] [24 :var "ns"]]] [25 :let "b1" [26 :call "vs.analyzer/zh-tail" [27 :any "no-axiom form-nth"] [28 :var "a"] [29 :var "j"] [30 :var "nb"] [31 :call "vs.macros/add-binding-locals" [32 :any "no-axiom form-nth"] [33 :var "locals"]] [34 :var "ns"]] [35 :let "b2" [36 :if [37 :any "no-axiom nil?"] [38 :const nil] [39 :call "vs.analyzer/zh-tail" [40 :any "no-axiom form-nth"] [41 :var "a"] [42 :var "j"] [43 :var "nb"] [44 :var "locals"] [45 :var "ns"]]] [46 :if [47 :any "no-axiom nil?"] [48 :const nil] [49 :call "vs.analyzer/zh-l" [50 :call "vs.analyzer/accumulator-4" [51 :any "no-axiom form-nth"] [52 :var "bv"] [53 :var "b1"] [54 :var "b2"]]]]]] [55 :const nil]] [56 :const nil]]]]
-cost none :any 3
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t2 :long t4]] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] t1 t2 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+typed 0 any,any,any,long,any,any>any fn$t0
+typed 1 any,any,any,double,any,any>any fn$t1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

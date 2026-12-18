@@ -3,11 +3,23 @@ name vs.core/coll-vals-heap
 source src/vs/core.vs
 span sha256:a5240dbdbf665d983280bc7ca578e094aa889fbbb5c5033f4734e082d64ec145 64
 module fn fn.wasm sha256:b955e176c5fbdee34798e5cefaff332cd3e8b1e0698bfabda9dd1ec42a4c5645 395 kind=1
+module meta meta.wasm sha256:af75d9b6cff9cdf0e6428f8bd8a70343cdd5624dd158985d590147c23c5cd3ad 661 kind=0
 leaf fn 0 "vals"
 leaf fn 1 "vs.core/coll-keys-vals-heap"
+leaf meta 0 "vs.core/coll-vals-heap"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01coll-vals-heap"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/coll-vals-heap" ["coll"] [1 :any "no-axiom vs.core/coll-keys-vals-heap"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

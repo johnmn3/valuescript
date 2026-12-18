@@ -1,5 +1,8 @@
 == fn
 vs-pos 1 relative
-b0+15 2 1 27 1 45 vs.analyzer/par-light-find
-b0+542 2 1 24 1 54
-b0+548 0 0 0 0 0
+b0+110 2 1 27 1 45 vs.analyzer/par-light-find
+b0+1058 2 1 24 1 54
+b0+1064 0 0 0 0 0
+b0+1065 2 1 27 1 45 vs.analyzer/par-light-find
+b0+1755 2 1 24 1 54
+b0+1761 0 0 0 0 0

@@ -1,6 +1,7 @@
-<
+clojure.core/merge
 form-count
 form-list?
+list
 nil?
 str
 vs.analyzer/eo-bound-names
@@ -9,4 +10,9 @@ vs.analyzer/eo-trace!
 vs.analyzer/eo-trace?
 vs.analyzer/eo-walk-form
 vs.analyzer/f1-top-name
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

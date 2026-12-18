@@ -1,17 +1,29 @@
 vs-record 1
 name vs.analyzer/vs-unported-throw
 source src/vs/analyzer.vs
-span sha256:6c1afe4f80f581d6ac31cd95e4a42558c422ad669a988e782f81b6df2b8e2cb1 690
+span sha256:4282bfc0b5624d7bed5546af7f15db0fd6cee1d04fb449ea90d663499ab9d5f8 702
 module fn fn.wasm sha256:7295aa8386043ad3c7fd5d9e3424d455696412dd72275be094507fe7abd14395 845 kind=1
+module meta meta.wasm sha256:f8cfa2f40154c67b5118bb744b6badfe285c7c2cd552ba81b3dfce655f55ca78 675 kind=0
 leaf fn 0 "vs-analyze: unsupported form "
 leaf fn 1 "js-nth"
 leaf fn 2 "?"
 leaf fn 3 " (the analyzer has no rule for this form yet)"
 leaf fn 4 "str"
 leaf fn 5 "vs.analyzer/host-throw-error"
+leaf meta 0 "vs.analyzer/vs-unported-throw"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-unported-throw"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-unported-throw" ["form"] [1 :call "vs.analyzer/host-throw-error" [2 :any "no-axiom str"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

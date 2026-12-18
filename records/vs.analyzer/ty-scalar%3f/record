@@ -2,11 +2,24 @@ vs-record 1
 name vs.analyzer/ty-scalar?
 source src/vs/analyzer.vs
 span sha256:91cc116be968eed383e911ee46268889210adb2bba1dafb259d24ce38d225efe 51
-module fn fn.wasm sha256:fe76a805585c54dc15cdee77850331161f8d678672e2fd3eee7542c997e9eddb 453 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:1d69634155fd5fe74e2e4fe165205e036fc26949cf67c71b1f61c1ec1049868e 1110 kind=1
+module meta meta.wasm sha256:5d11da0ad145d474d7f6bbfa9742e96a3d491a836fda31ea396fc5ac9f8c0a7b 659 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/ty-scalar?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-scalar?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01id"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-scalar?" ["id"] [1 :let "or__0" [2 :any "no-axiom ="] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :any "no-axiom ="]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

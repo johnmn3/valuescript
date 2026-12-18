@@ -1,10 +1,11 @@
 vs-record 1
 name vs.core/prog-h-into-rf
 source src/vs/core.vs
-span sha256:56d1414e32efdaaea4d33eecc4ab818baec4ae43d2887132da7b947fdb73c8ef 176
+span sha256:39ef4d3e98e09bfbf80742a41d61c88e891f869532bd968ad361be4edf17cea8 192
 module fn fn.wasm sha256:0e77a02b584d81e9693e5bea57e2e8989f82945d0515dffde869419ec6de44ae 476 kind=1
 module clo-29ed1e985611a12d clo-29ed1e985611a12d.wasm sha256:a2a2c8a1da7874e10f083e84d4c782a9610dc4a9301634aa0f920e198446f516 516 kind=1 cid=clo-29ed1e985611a12d capc=1 argc=1
 module clo-37613b175edf38f7 clo-37613b175edf38f7.wasm sha256:a99b89eff6ea8a7008c69287e2d88610f440b435e4db5a9ca0fd1f91ef58cc1b 355 kind=1 cid=clo-37613b175edf38f7 capc=0 argc=2
+module meta meta.wasm sha256:a3c1ebb9f55e11538633afb75c912ddaa48c417ac1207e13b023bdd254b2efcb 659 kind=0
 leaf fn 0 "clo-29ed1e985611a12d"
 leaf fn 1 "clo-37613b175edf38f7"
 leaf fn 2 "vs.core/rt-vec-lit"
@@ -13,9 +14,20 @@ leaf clo-29ed1e985611a12d 0 "vs.core/prog--persistent!--1"
 leaf clo-29ed1e985611a12d 1 "vs.core/rt-nil?"
 leaf clo-29ed1e985611a12d 2 "vs.core/prog--with-meta--2"
 leaf clo-37613b175edf38f7 0 "vs.core/prog--conj!--2"
+leaf meta 0 "vs.core/prog-h-into-rf"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-into-rf"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01tm"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-afn"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-into-rf" ["tm"] [1 :any "no-axiom vs.core/rt-afn"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

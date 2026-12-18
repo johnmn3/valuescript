@@ -1,17 +1,31 @@
 vs-record 1
 name vs.core/tuple-get
 source src/vs/core.vs
-span sha256:630b3ac0d989c8166abb2bcd61f6cb38d66557e9376dab9b1ef9241acab24c0f 165
-module fn fn.wasm sha256:fdbaa368091d0c5af7c0c4fed075303a0e51c0870589e7e3b72b0aa5b7b7febe 760 kind=1
+span sha256:2ee762476a34c4d5d45d9832ea17cdf8719162685d10ef9d5984e091518cb70b 197
+module fn fn.wasm sha256:7b36815b47db12f05b70c8911f52e3ac74a53b1485b24271f4ca2f84371a05d4 793 kind=1
+module meta meta.wasm sha256:553e8990183ec7f591ac4122dd0420e8875f33add9f796d94f3961a9d3ac81ac 680 kind=0
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/rt-trunc"
-leaf fn 2 "greater-or-equal"
+leaf fn 2 "vs.core/num-ge"
 leaf fn 3 "vs.core/rt-seqn"
-leaf fn 4 "less-than"
+leaf fn 4 "vs.core/num-lt"
 leaf fn 5 "vs.core/rt-seqat"
+leaf meta 0 "vs.core/tuple-get"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01tuple-get"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "\x01k"
+leaf meta 11 "\x01not-found"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-seqat"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/tuple-get" ["t" "k" "not-found"] [1 :if [2 :any "no-axiom vs.core/rt-num?"] [3 :let "i" [4 :any "no-axiom vs.core/rt-trunc"] [5 :if [6 :let "and__0" [7 :any "no-axiom >="] [8 :if [9 :var "and__0"] [10 :any "no-axiom <"] [11 :var "and__0"]]] [12 :any "no-axiom vs.core/rt-seqat"] [13 :var "not-found"]]] [14 :var "not-found"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

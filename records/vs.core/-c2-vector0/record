@@ -3,15 +3,20 @@ name vs.core/-c2-vector0
 source src/vs/core.vs
 span sha256:33bc6d0d2f26756a0016c195566d49d0d156dc7912eabc45e4bc23272064337a 24
 module fn fn.wasm sha256:a6e43568a818baf3e65aaff770aec6460f2ca7ded2babd78206b1c7bc0ddfad3 321 kind=1
+module meta meta.wasm sha256:8b9669b9fde25f1d7a075e9ccd03c0576b25b1d63049ec75da8c9d8026088f73 636 kind=0
+leaf meta 0 "vs.core/-c2-vector0"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-c2-vector0"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:tuple]]]
-cost v1 resources=blocks,c15,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/-c2-vector0" [] [1 :op "vector" []]]
-cost lp c.1 1
-cost lp b.1 0
-cost lp s.1 136
-cost bound blocks 1
-cost bound c15 0
-cost bound sigma 136
-cost kept blocks 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

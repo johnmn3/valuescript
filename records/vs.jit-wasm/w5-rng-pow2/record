@@ -2,11 +2,26 @@ vs-record 1
 name vs.jit-wasm/w5-rng-pow2
 source src/vs/jit_wasm.vs
 span sha256:a7055d6912afaac11dd10778cec40a0ceff304902e8f1281c4982d4f4884e6fe 158
-module fn fn.wasm sha256:66e5ba765caa7527179689c9cdd0cd20b9d58c1388ede11ac4a33bd25fc2e1b1 591 kind=1
+module fn fn.wasm sha256:d296e5d726cb197bebff964e31dbe901dce0f00e748b83ccb577460b1e6f1a3c 825 kind=1
+module meta meta.wasm sha256:03385b5c9ceabe08076e8ee4e72b6b7ac2ddc94f7aaf93a9e2223ddf9b7a8a77 660 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "vs.core/num-dec"
+leaf meta 0 "vs.jit-wasm/w5-rng-pow2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-rng-pow2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01k"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [[:Join t0 t1 t1] [:Num t1]] [:fn [[t0] :long]]]
 typed 0 any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-rng-pow2" ["k"] [1 :loop [["i" [2 :var "k"]] ["v" [3 :const 1]]] [4 :if [5 :any "no-axiom >"] [6 :recur [7 :any "no-axiom dec"] [8 :any "no-axiom *"]] [9 :var "v"]]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -3,10 +3,11 @@ name vs.analyzer/auto-walk-busy
 source src/vs/analyzer.vs
 span sha256:7a6c4279f8edd6f3d5944214a81d330637f4148c4dd25b3f7fe58511e4b3d7ff 33
 module value value.wasm sha256:ada3040e45cbbaeb997be49ab5af9ce3fbadcf5e0087b070953355d2374de9b9 351 kind=2
+module meta meta.wasm sha256:355adc83273a03b7ccf7a2b0480fb57619a7cf14fd806937c91195f4a85a7663 416 kind=0
 leaf value 0 "atom"
+leaf meta 0 "vs.analyzer/auto-walk-busy"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom :boolean]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/auto-walk-busy" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

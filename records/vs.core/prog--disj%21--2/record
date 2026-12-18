@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog--disj!--2
 source src/vs/core.vs
-span sha256:ec614b30620098990b3461e450057dfa4a559fdf9f5f32bda3fc2396a9ed1ed7 138
+span sha256:e737de65a6ca4d7896361686ad3ac01865be0de3fe6c328a39560b6108b4ae05 162
 module fn fn.wasm sha256:03d141b03750b189c69515e548a33e8728743e8acff95085e5f9161113f54cd6 1511 kind=1
+module meta meta.wasm sha256:741b535ec444b0cbeef11f5efa029d443a9220e95caf162a2dee2684de6acb5a 670 kind=0
 leaf fn 0 "vs.core/rt-transient?"
 leaf fn 1 "vs.core/rt-transient-dissoc"
 leaf fn 2 "vs.core/rt-persisted?"
@@ -24,11 +25,23 @@ leaf fn 17 "disj: not a set: "
 leaf fn 18 "vs.core/rt-jstype"
 leaf fn 19 "vs.core/prog--str--2"
 leaf fn 20 "vs.core/rt-call2"
+leaf meta 0 "vs.core/prog--disj!--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--disj!--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "\x01x"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--disj--2
 inline vs.core/prog-h-tr-done
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-transient-dissoc"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--disj!--2" ["t" "x"] [1 :if [2 :any "no-axiom vs.core/rt-transient?"] [3 :any "no-axiom vs.core/rt-transient-dissoc"] [4 :if [5 :any "no-axiom vs.core/rt-persisted?"] [6 :any "no-axiom vs.core/prog-h-tr-done"] [7 :any "no-axiom vs.core/prog--disj--2"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

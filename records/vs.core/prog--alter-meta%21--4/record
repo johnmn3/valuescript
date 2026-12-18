@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog--alter-meta!--4
 source src/vs/core.vs
-span sha256:6b4f3b4828684eba22eb977a6ccfc491ef3ad5ee012e82051989503a3f0932f2 208
+span sha256:6da2e2c6140d7b4b715d5a26710440cd2a333594afb02b8454a61723a45aed5d 224
 module fn fn.wasm sha256:3f647a60bee4d9dcb8ad824f7da82910d2ef237428b93b40886a2ad2be0be24e 1618 kind=1
+module meta meta.wasm sha256:9772a1b78119a9fd93ffe02f1a8c439962d2786415ebc23757783d36ef1be216 706 kind=0
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "vs.core/prog-h-var-meta-swap!"
 leaf fn 2 "vs.core/-atom?"
@@ -27,10 +28,24 @@ leaf fn 20 "vs.core/rt-scat"
 leaf fn 21 " cannot be cast to class clojure.lang.IReference"
 leaf fn 22 "vs.core/rt-call3"
 leaf fn 23 "vs.core/prog--reset-meta!--2"
+leaf meta 0 "vs.core/prog--alter-meta!--4"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--alter-meta!--4"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01r"
+leaf meta 10 "\x01f"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01b"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ref-meta
 type 1 [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-vslice"]] [:any [:no-summary "vs.core/rt-nil"]]] [:any [:no-summary "vs.core/rt-rethrow"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--alter-meta!--4" ["r" "f" "a" "b"] [1 :if [2 :any "no-axiom vs.core/rt-var?"] [3 :any "no-axiom vs.core/prog-h-var-meta-swap!"] [4 :if [5 :any "no-axiom vs.core/-atom?"] [6 :any "no-axiom vs.core/prog-h-atom-alter-meta!"] [7 :any "no-axiom vs.core/prog--reset-meta!--2"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

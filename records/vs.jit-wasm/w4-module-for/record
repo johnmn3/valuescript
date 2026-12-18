@@ -1,8 +1,9 @@
 vs-record 1
 name vs.jit-wasm/w4-module-for
 source src/vs/jit_wasm.vs
-span sha256:4e2fff1cb66b4cb6946996e9d4fd55b6727778b7d4bd95cbc4ef26461557e833 3384
-module fn fn.wasm sha256:f5c31c9143e09257f64fbf853eb1980b83ea1f5290cef99f669db3a8670e902f 3163 kind=1
+span sha256:d337cb0b2c168247d17bf5448b92b5ff45564aa29859a25c37f2eb6ddd402153 3396
+module fn fn.wasm sha256:68226c7b0036038d42d679fc3184aa20e95124554fa4e6c0d9fb4ec2f79a1474 5211 kind=1
+module meta meta.wasm sha256:2588600e474b2339084fa6a960bbaa9db4b43c3f3302ff49478e0965ab5b2d75 680 kind=0
 leaf fn 0 "vs.jit-wasm/w4-fixed-native?"
 leaf fn 1 "vs.jit-wasm/emit-gap"
 leaf fn 2 "params"
@@ -12,36 +13,50 @@ leaf fn 5 "body"
 leaf fn 6 "vs.jit-wasm/contains-recur"
 leaf fn 7 "vs.jit-wasm/body-uses-self-slot"
 leaf fn 8 "vs.jit-wasm/w5-env-empty"
-leaf fn 9 "slot"
-leaf fn 10 "vs.jit-wasm/w5-env-put"
-leaf fn 11 "vs.jit-wasm/w5-rng-door-env"
-leaf fn 12 "vs.jit-wasm/w5-tail-result-mt"
-leaf fn 13 "vs.jit-wasm/w5-value-mt"
-leaf fn 14 "values-equal"
-leaf fn 15 "selfSlot"
-leaf fn 16 "vs.jit-wasm/-vempty"
-leaf fn 17 "vs.jit-wasm/w5-collect-pairs"
-leaf fn 18 "vs.jit-wasm/w4-body-local-bytes"
-leaf fn 19 "vs.jit-wasm/-vconj"
-leaf fn 20 "vs.jit.wasm-builder/header"
-leaf fn 21 "vs.jit.wasm-builder/type-section-one"
-leaf fn 22 "vs.jit.wasm-builder/func-section-one"
-leaf fn 23 "vs.jit.wasm-builder/export-section-entry"
-leaf fn 24 "vs.jit-wasm/w5-code-begin"
-leaf fn 25 "vs.jit-wasm/w5-loop-open"
-leaf fn 26 "vs.jit-wasm/w5-emit-tail"
-leaf fn 27 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 28 "vs.jit-wasm/w5-emit-as"
-leaf fn 29 "vs.jit.wasm-builder/code-end"
-leaf fn 30 "\x02:emitted"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "slot"
+leaf fn 11 "vs.jit-wasm/w5-env-put"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "vs.jit-wasm/w5-rng-door-env"
+leaf fn 14 "vs.jit-wasm/w5-tail-result-mt"
+leaf fn 15 "vs.jit-wasm/w5-value-mt"
+leaf fn 16 "vs.core/num-equals"
+leaf fn 17 "selfSlot"
+leaf fn 18 "vs.jit-wasm/-vempty"
+leaf fn 19 "vs.jit-wasm/w5-collect-pairs"
+leaf fn 20 "vs.jit-wasm/w4-body-local-bytes"
+leaf fn 21 "vs.jit-wasm/-vconj"
+leaf fn 22 "vs.jit.wasm-builder/header"
+leaf fn 23 "vs.jit.wasm-builder/type-section-one"
+leaf fn 24 "vs.jit.wasm-builder/func-section-one"
+leaf fn 25 "vs.jit.wasm-builder/export-section-entry"
+leaf fn 26 "vs.jit-wasm/w5-code-begin"
+leaf fn 27 "vs.jit-wasm/w5-loop-open"
+leaf fn 28 "vs.jit-wasm/w5-emit-tail"
+leaf fn 29 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 30 "vs.jit-wasm/w5-emit-as"
+leaf fn 31 "vs.jit.wasm-builder/code-end"
+leaf fn 32 "\x02:emitted"
+leaf meta 0 "vs.jit-wasm/w4-module-for"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w4-module-for"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01node"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/ir-self-slot
 inline vs.jit-wasm/param-count
 inline vs.jit-wasm/w4-param-env
 inline vs.jit-wasm/w4-param-slots
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w4-module-for" ["mb" "node"] [1 :if [2 :any "no-axiom not"] [3 :call "vs.jit-wasm/emit-gap"] [4 :let "n" [5 :call "vs.jit-wasm/param-count" [6 :var "node"]] [7 :let "body" [8 :call "vs.jit-wasm/ir-body" [9 :var "node"]] [10 :let "recur?" [11 :call "vs.jit-wasm/contains-recur" [12 :var "node"]] [13 :let "self?" [14 :call "vs.jit-wasm/body-uses-self-slot" [15 :var "node"]] [16 :let "pbyte" [17 :if [18 :let "or__0" [19 :var "self?"] [20 :if [21 :var "or__0"] [22 :var "or__0"] [23 :var "recur?"]]] [24 :const 124] [25 :const 127]] [26 :let "env0" [27 :call "vs.jit-wasm/w5-rng-door-env" [28 :var "node"] [29 :call "vs.jit-wasm/w4-param-env" [30 :var "node"] [31 :var "pbyte"]]] [32 :let "rbyte" [33 :let "r" [34 :if [35 :var "recur?"] [36 :call "vs.jit-wasm/w5-tail-result-mt" [37 :var "body"] [38 :var "env0"]] [39 :call "vs.jit-wasm/w5-value-mt" [40 :var "body"] [41 :var "env0"]]] [42 :if [43 :any "no-axiom ="] [44 :const 127] [45 :var "r"]]] [46 :let "env" [47 :if [48 :var "self?"] [49 :call "vs.jit-wasm/w5-env-put" [50 :var "env0"] [51 :call "vs.jit-wasm/ir-self-slot" [52 :var "node"]] [53 :var "rbyte"]] [54 :var "env0"]] [55 :let "pairs" [56 :call "vs.jit-wasm/w5-collect-pairs" [57 :var "body"] [58 :var "env0"] [59 :call "vs.jit-wasm/-vempty"]] [60 :let "lb" [61 :call "vs.jit-wasm/w4-body-local-bytes" [62 :var "pairs"] [63 :var "n"]] [64 :let "ptypes" [65 :loop [["i" [66 :const 0]] ["v" [67 :op "vector" []]]] [68 :if [69 :any "no-axiom <"] [70 :recur [71 :any "no-axiom inc"] [72 :call "vs.jit-wasm/-vconj" [73 :var "v"] [74 :var "pbyte"]]] [75 :var "v"]]] [76 :let "_" [77 :call "vs.jit.wasm-builder/header" [78 :var "mb"]] [79 :let "_'1" [80 :call "vs.jit.wasm-builder/type-section-one" [81 :var "mb"] [82 :var "ptypes"] [83 :var "rbyte"]] [84 :let "_'2" [85 :call "vs.jit.wasm-builder/func-section-one" [86 :var "mb"]] [87 :let "_'3" [88 :call "vs.jit.wasm-builder/export-section-entry" [89 :var "mb"]] [90 :let "_'4" [91 :let "positions" [92 :call "vs.jit-wasm/w5-code-begin" [93 :var "mb"] [94 :var "lb"]] [95 :let "_'5" [96 :if [97 :var "recur?"] [98 :let "_'6" [99 :call "vs.jit-wasm/w5-loop-open" [100 :var "mb"] [101 :var "rbyte"]] [102 :let "_'7" [103 :call "vs.jit-wasm/w5-emit-tail" [104 :var "mb"] [105 :var "body"] [106 :var "env"] [107 :var "rbyte"] [108 :const 0] [109 :call "vs.jit-wasm/w4-param-slots" [110 :var "n"]]] [111 :call "vs.jit.wasm-builder/wasm-buffer-end" [112 :var "mb"]]]] [113 :call "vs.jit-wasm/w5-emit-as" [114 :var "mb"] [115 :var "body"] [116 :var "env"] [117 :var "rbyte"]]] [118 :call "vs.jit.wasm-builder/code-end" [119 :var "mb"] [120 :var "positions"]]]] [121 :const :kw]]]]]]]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

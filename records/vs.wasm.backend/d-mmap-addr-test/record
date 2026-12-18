@@ -2,29 +2,45 @@ vs-record 1
 name vs.wasm.backend/d-mmap-addr-test
 source src/vs/wasm/backend.vs
 span sha256:e4199990f1ee1a268a18029066fc96b0a0c608a631f4519a8eee46bf2d520cbe 494
-module fn fn.wasm sha256:46cc555a19505440b36b38535f4129386e1901387fb6e6a9dfc3d139b3b9edfc 1560 kind=1
-leaf fn 0 "\x01wasm\x00if"
-leaf fn 1 "\x02:-"
-leaf fn 2 "\x02:i32"
+module fn fn.wasm sha256:b8b412eef6ea13f36c201a5d4014db0389515a2749ae0743950f512ee608ccba 1048 kind=1
+module meta meta.wasm sha256:c8328013b4e91cba3c3383122ec2c9b44ba864cc290b556f3a0dc523b4cadad3 851 kind=0
+leaf fn 0 "\x01wasm\x00bit-xor"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/rt-flist3"
 leaf fn 3 "\x01wasm\x00<u"
-leaf fn 4 "greater-or-equal"
-leaf fn 5 "less-than"
-leaf fn 6 "values-equal"
-leaf fn 7 "\x01wasm\x00bit-xor"
-leaf fn 8 "vs.compiler-utils/dsl-list3"
-leaf fn 9 "\x01wasm\x00not="
-leaf fn 10 "\x01wasm\x00*"
-leaf fn 11 "\x01wasm\x00memory-size"
-leaf fn 12 "vs.compiler-utils/dsl-list1"
-leaf fn 13 "\x01wasm\x00="
-leaf fn 14 "\x01wasm\x00i32-load"
-leaf fn 15 "vs.compiler-utils/dsl-list2"
-leaf fn 16 "vs.compiler-utils/dsl-list6"
+leaf fn 4 "\x01wasm\x00not="
+leaf fn 5 "\x01wasm\x00memory-size"
+leaf fn 6 "vs.core/rt-flist1"
+leaf fn 7 "\x01wasm\x00*"
+leaf fn 8 "\x01wasm\x00i32-load"
+leaf fn 9 "vs.core/rt-flist2"
+leaf fn 10 "\x01wasm\x00="
+leaf fn 11 "\x01wasm\x00if"
+leaf fn 12 "\x02:-"
+leaf fn 13 "\x02:i32"
+leaf fn 14 "vs.core/rt-flist6"
+leaf meta 0 "vs.wasm.backend/d-mmap-addr-test"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-mmap-addr-test"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-mmap-addr-test: the boxed address in local t read in place \xe2\x80\x94 a raw scalar but nil, or an INT32 box inside the slab"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01t"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list6
 inline vs.wasm.backend/int-form
 inline vs.wasm.backend/slab-end
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-mmap-addr-test" ["t"] [1 :call "vs.compiler-utils/dsl-list6" [2 :any "op quote"] [3 :const :kw] [4 :const :kw] [5 :call "vs.compiler-utils/dsl-list3" [6 :any "op quote"] [7 :var "t"] [8 :call "vs.wasm.backend/int-form" [9 :const 65536]]] [10 :call "vs.compiler-utils/dsl-list3" [11 :any "op quote"] [12 :var "t"] [13 :const 0]] [14 :call "vs.compiler-utils/dsl-list6" [15 :any "op quote"] [16 :const :kw] [17 :const :kw] [18 :call "vs.compiler-utils/dsl-list3" [19 :any "op quote"] [20 :var "t"] [21 :call "vs.wasm.backend/slab-end"]] [22 :call "vs.compiler-utils/dsl-list3" [23 :any "op quote"] [24 :call "vs.compiler-utils/dsl-list2" [25 :any "op quote"] [26 :var "t"]] [27 :const -791621423]] [28 :const 0]]]]
-cost none :any 2
-layout value
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist6"]]]]]
+layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

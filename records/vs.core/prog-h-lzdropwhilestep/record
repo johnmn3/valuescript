@@ -1,17 +1,30 @@
 vs-record 1
 name vs.core/prog-h-lzdropwhilestep
 source src/vs/core.vs
-span sha256:2fa77d0db28265a4c5d27c2f4b7945dc2e2b9af58b62a79b8ff16727288780b5 197
+span sha256:2c8d1e0d740cb264eee707588b77d4ce74cabe1711499a86e9c784aa828f9f1d 221
 module fn fn.wasm sha256:cb0ec583cf3b58e38a7cfccb6ac1824fc5e869cacf899e9ff56823bc3097cae9 762 kind=1
+module meta meta.wasm sha256:74051bb33d9f10271bf3ed2b8d33e1a79f9444642ca2e4faa15fbda30c63559c 687 kind=0
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/prog--first"
 leaf fn 3 "vs.core/rt-call1"
 leaf fn 4 "vs.core/rt-truthy?"
 leaf fn 5 "vs.core/prog--rest"
+leaf meta 0 "vs.core/prog-h-lzdropwhilestep"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-lzdropwhilestep"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01x0"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/frame-slot-offset"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-lzdropwhilestep" ["f" "x0"] [1 :loop [["x" [2 :var "x0"]]] [3 :let "s" [4 :any "no-axiom vs.core/prog--seq"] [5 :if [6 :if [7 :any "no-axiom vs.core/rt-nil?"] [8 :const :false] [9 :any "no-axiom vs.core/rt-truthy?"]] [10 :recur [11 :any "no-axiom vs.core/prog--rest"]] [12 :var "s"]]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,34 +2,48 @@ vs-record 1
 name vs.jit-wasm/w9-predcall?
 source src/vs/jit_wasm.vs
 span sha256:5d62e85fb242de853b2ad4d626484cffb7c7e1f8a44d7318d68d9f9a2ea10b8f 1830
-module fn fn.wasm sha256:2dbe2cfb8f0d1277d2de9b8dd83e6770e48f2fdd4e6d8a15307f125dbc8c2922 7400 kind=1
+module fn fn.wasm sha256:897281c38c0a898dd78dc261f211f322061e01103d848ca42d300678b4fdd78f 13639 kind=1
+module meta meta.wasm sha256:3960d2f9c49860db9fe98309be7511fdbd9ea8a8007e21af56802a7a888b9fff 665 kind=0
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.jit-wasm/ir-node-shape-index"
-leaf fn 4 "greater-or-equal"
-leaf fn 5 "args"
-leaf fn 6 "vs.jit-wasm/-ir-slab-unbox-form"
-leaf fn 7 "params"
-leaf fn 8 "slot"
-leaf fn 9 "body"
-leaf fn 10 "vs.jit-wasm/-u5-symref-name-slab"
-leaf fn 11 "="
-leaf fn 12 "kind"
-leaf fn 13 "target"
-leaf fn 14 "nameId"
-leaf fn 15 "vs.ir/vs-lookup-string"
-leaf fn 16 "vs.jit-wasm/w7i-refs-slot?"
-leaf fn 17 "vs.jit-wasm/w9-pure-cap?"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "args"
+leaf fn 7 "vs.jit-wasm/-ir-slab-unbox-form"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.jit-wasm/w9-sole-param-slot"
+leaf fn 10 "body"
+leaf fn 11 "vs.jit-wasm/-u5-symref-name-slab"
+leaf fn 12 "="
+leaf fn 13 "kind"
+leaf fn 14 "target"
+leaf fn 15 "slot"
+leaf fn 16 "nameId"
+leaf fn 17 "vs.ir/vs-lookup-string"
+leaf fn 18 "vs.jit-wasm/w7i-refs-slot?"
+leaf fn 19 "vs.jit-wasm/w9-pure-cap?"
+leaf meta 0 "vs.jit-wasm/w9-predcall?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w9-predcall?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-u5-strget
 inline vs.jit-wasm/-wsrn
 inline vs.jit-wasm/ir-count
+inline vs.jit-wasm/ir-nth
 inline vs.jit-wasm/ir-type-key
 inline vs.jit-wasm/w9-el?
-inline vs.jit-wasm/w9-sole-param-slot
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w9-predcall?" ["node"] [1 :let "g" [2 :call "vs.jit-wasm/ir-get" [3 :var "node"] [4 :const :other]] [5 :if [6 :any "no-axiom ="] [7 :let "args" [8 :call "vs.jit-wasm/ir-get" [9 :var "node"] [10 :const :other]] [11 :if [12 :any "no-axiom ="] [13 :let "pred" [14 :call "vs.jit-wasm/ir-nth" [15 :var "args"] [16 :const 1]] [17 :if [18 :any "no-axiom ="] [19 :let "pslot" [20 :call "vs.jit-wasm/w9-sole-param-slot" [21 :var "pred"]] [22 :if [23 :any "no-axiom <"] [24 :const :false] [25 :let "body" [26 :call "vs.jit-wasm/ir-get" [27 :var "pred"] [28 :const :other]] [29 :if [30 :any "no-axiom ="] [31 :let "bfn" [32 :call "vs.jit-wasm/ir-get" [33 :var "body"] [34 :const :other]] [35 :if [36 :any "no-axiom ="] [37 :if [38 :any "no-axiom ="] [39 :let "bargs" [40 :call "vs.jit-wasm/ir-get" [41 :var "body"] [42 :const :other]] [43 :if [44 :any "no-axiom ="] [45 :let "lhs" [46 :call "vs.jit-wasm/ir-nth" [47 :var "bargs"] [48 :const 0]] [49 :let "cap" [50 :call "vs.jit-wasm/ir-nth" [51 :var "bargs"] [52 :const 1]] [53 :if [54 :any "no-axiom ="] [55 :if [56 :any "no-axiom ="] [57 :if [58 :call "vs.jit-wasm/w9-el?" [59 :call "vs.jit-wasm/ir-get" [60 :var "lhs"] [61 :const :other]] [62 :var "pslot"]] [63 :if [64 :any "no-axiom nil?"] [65 :const :false] [66 :if [67 :call "vs.jit-wasm/w7i-refs-slot?" [68 :var "cap"] [69 :var "pslot"]] [70 :const :false] [71 :call "vs.jit-wasm/w9-pure-cap?" [72 :var "cap"]]]] [73 :const :false]] [74 :const :false]] [75 :const :false]]]] [76 :const :false]]] [77 :const :false]] [78 :const :false]]] [79 :const :false]]]]] [80 :const :false]]] [81 :const :false]]] [82 :const :false]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

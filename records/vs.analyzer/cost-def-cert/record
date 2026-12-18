@@ -1,23 +1,41 @@
 vs-record 1
 name vs.analyzer/cost-def-cert
 source src/vs/analyzer.vs
-span sha256:a2655be665820c55d11b92d2f2dc2b081b910ca1b59ffbf4e3eb994336f0f3f0 803
-module fn fn.wasm sha256:abf3b013808c121d1030082bff5ac96f801cb4eb77c6f71591cad2ac7b7b4eb2 1542 kind=1
+span sha256:6056080f17ccdf32d934f42826e4f22743427d637f1bf22a106e6800db241978 815
+module fn fn.wasm sha256:e4cd8252bcd7531ed91a5abed13d5e8c460eff8f9fb6be299e4c96777d4c8b42 1506 kind=1
+module meta meta.wasm sha256:2d37234a565090973b3223a8e69740ce150c15c47f176e895dc6d2b5fb82b659 751 kind=0
 leaf fn 0 "vs.analyzer/ty-memo"
 leaf fn 1 "lookup-value"
 leaf fn 2 "reset!"
 leaf fn 3 "vs.analyzer/ty-def-seq"
 leaf fn 4 "deref"
-leaf fn 5 "vs.analyzer/reader-symbol-meta-form"
-leaf fn 6 "vs.analyzer/cost-form-claims?"
-leaf fn 7 "vs.analyzer-scope/nsc-meta"
-leaf fn 8 "vs.analyzer/cost-typed-core"
-leaf fn 9 "vs.analyzer/cost-form-text"
-leaf fn 10 "vs.cost.infer/analyzer-certificate"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "vs.analyzer/reader-symbol-meta-form"
+leaf fn 7 "vs.analyzer/cost-form-claims?"
+leaf fn 8 "vs.analyzer-scope/nsc-meta"
+leaf fn 9 "vs.analyzer/cost-typed-core"
+leaf fn 10 "vs.analyzer/cost-form-text"
+leaf fn 11 "vs.cost.infer/analyzer-certificate"
+leaf meta 0 "vs.analyzer/cost-def-cert"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cost-def-cert"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01qualified"
+leaf meta 10 "\x01name-sym"
+leaf meta 11 "\x01dmeta"
+leaf meta 12 "\x01ns"
+leaf meta 13 "\x01dnode"
+leaf meta 14 "\x01init"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/cost-wants-cert?
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:tuple :keyword t0 [:vec [:tuple [:any [:interop "slot"]] [:any [:interop "name"]] :nil]] [:any :ambiguous]] :nil t4] [:Join t4 :nil t5]] [:fn [[t0 t1 [:any [:no-summary "form-nth"]] t2 [:any [:no-summary "form-nth"]] t3] [:any [:no-summary "vs.cost.infer/analyzer-certificate"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cost-def-cert" ["qualified" "name-sym" "dmeta" "ns" "dnode" "init"] [1 :let "_" [2 :any "dom reset!"] [3 :let "_'1" [4 :any "dom reset!"] [5 :if [6 :call "vs.analyzer/cost-wants-cert?" [7 :var "name-sym"] [8 :var "dmeta"] [9 :var "ns"]] [10 :let "mf" [11 :call "vs.analyzer/reader-symbol-meta-form" [12 :var "name-sym"]] [13 :let "nm" [14 :call "vs.analyzer-scope/nsc-meta" [15 :var "ns"]] [16 :call "vs.cost.infer/analyzer-certificate" [17 :var "qualified"] [18 :call "vs.analyzer/cost-typed-core" [19 :var "qualified"] [20 :var "dnode"] [21 :var "init"] [22 :var "ns"]] [23 :if [24 :any "no-axiom nil?"] [25 :const nil] [26 :call "vs.analyzer/cost-form-text" [27 :var "mf"]]] [28 :if [29 :any "no-axiom nil?"] [30 :const nil] [31 :call "vs.analyzer/cost-form-text" [32 :var "dmeta"]]] [33 :if [34 :any "no-axiom nil?"] [35 :const nil] [36 :call "vs.analyzer/cost-form-text" [37 :var "nm"]]]]]] [38 :const nil]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2] [] [:fn [[:string t0 [:any [:no-summary "form-nth"]] t1 [:any [:no-summary "form-nth"]] t2] [:any [:no-instance :Seqable "[:tuple :string [:named {:callees [:any [:no-summary \"vs.core/rt-kvmap-own\"]] :claims [:tuple] :lp [:any [:no-summary \"vs.core/rt-kvmap-own\"]]}]]"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

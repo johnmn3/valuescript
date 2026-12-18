@@ -1,13 +1,26 @@
 vs-record 1
 name vs.core/prog--vs-core--num-read-string--2
 source src/vs/core.vs
-span sha256:2a8dd3aee9c2349a656913a29cfbad7b5ceb7bb77bb0521397a036da6c82949c 145
+span sha256:568c22a4d34c114e9c4298945186fd087ea23a43476409075541bf9cdc5757fe 161
 module fn fn.wasm sha256:f4d9e32fed9f7d6388397d76123265e20d01b23fe00da913ad8c4dc96bd7001f 410 kind=1
+module meta meta.wasm sha256:4fb9beb1cc187895ebc4eb6aa97097077e52cadd72a9d475bde1b02d5d2c6a21 711 kind=0
 leaf fn 0 "vs.core/rt-read-mark"
 leaf fn 1 "vs.core/prog--read-string--2"
+leaf meta 0 "vs.core/prog--vs-core--num-read-string--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--vs-core--num-read-string--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01opts"
+leaf meta 10 "\x01s"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:any :recursive-type] t0] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--vs-core--num-read-string--2" ["opts" "s"] [1 :let "m" [2 :any "no-axiom vs.core/rt-read-mark"] [3 :let "r" [4 :any "no-axiom vs.core/prog--read-string--2"] [5 :let "_" [6 :any "no-axiom vs.core/rt-read-mark"] [7 :var "r"]]]]]
-cost none :any 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

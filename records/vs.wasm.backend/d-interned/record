@@ -2,27 +2,44 @@ vs-record 1
 name vs.wasm.backend/d-interned
 source src/vs/wasm/backend.vs
 span sha256:369781b75be4f46130a23c36d52ed8bbbfccf91b5fe6eef3470484c3f981f453 561
-module fn fn.wasm sha256:8772c377e819aca60aec7dd8d6008bb107f4b2df55ba94bc0c595fa1a92551d7 1085 kind=1
+module fn fn.wasm sha256:d752134f215aa5a5637216327ea017548ef00d29940bbcc989ae6216d51f73e0 1722 kind=1
+module meta meta.wasm sha256:5e38272e3ecb4c403d04b10a9552134de52ef2c88c5cbe962d52ac67b3d580a7 1086 kind=0
 leaf fn 0 "vs.jit-wasm/-w1istr"
-leaf fn 1 "vs.wasm.backend/gap-mode"
-leaf fn 2 "lookup-value"
-leaf fn 3 "deref"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.jit.runtime-abi/uni-frame-env-mode"
-leaf fn 6 "UNI-GAP"
-leaf fn 7 "w1-emit-interned: no slab leaf"
-leaf fn 8 "println"
-leaf fn 9 "vs.jit-wasm/emit-gap"
-leaf fn 10 "\x02:dsl-gap"
-leaf fn 11 "vs.core/rt-kvmap-own"
-leaf fn 12 "throw-error"
-leaf fn 13 "vs.wasm.backend/__vs-session-exec?"
-leaf fn 14 "true?"
-leaf fn 15 "vs.wasm.backend/__vs-lit-intern"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.wasm.backend/gap-mode"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 8 "UNI-GAP"
+leaf fn 9 "w1-emit-interned: no slab leaf"
+leaf fn 10 "println"
+leaf fn 11 "vs.jit-wasm/emit-gap"
+leaf fn 12 "\x02:dsl-gap"
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "throw-error"
+leaf fn 15 "vs.wasm.backend/__vs-session-exec?"
+leaf fn 16 "true?"
+leaf fn 17 "vs.wasm.backend/__vs-lit-intern"
+leaf meta 0 "vs.wasm.backend/d-interned"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-interned"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w1-emit-interned: a string / keyword literal's interned STRING_LEAF offset. Under THE SESSION's exec (no link relocates a\x0a   loaded record's leaves: dynamic-link-abi.md \xc2\xa72) the leaf leg!intern answers for it \xe2\x80\x94 the canonical keyword / char of a\x0a   marked text (UP1 A1, jit_wasm.vs -w1-lit-mark), the string otherwise; elsewhere the marked leaf, as THE LINK reads it"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01node"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/gap!
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-interned" ["node"] [1 :let "off" [2 :call "vs.jit-wasm/-w1istr" [3 :var "node"]] [4 :if [5 :any "no-axiom <"] [6 :call "vs.wasm.backend/gap!" [7 :const :other]] [8 :if [9 :any "no-axiom true?"] [10 :call "vs.wasm.backend/__vs-lit-intern" [11 :var "off"]] [12 :var "off"]]]]]
-cost none :callee 2
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

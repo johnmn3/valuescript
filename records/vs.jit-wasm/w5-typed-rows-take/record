@@ -3,13 +3,24 @@ name vs.jit-wasm/w5-typed-rows-take
 source src/vs/jit_wasm.vs
 span sha256:d5fa541803cc48a39cfa06bc16497627a19d27a9b6fc3e49ca3f8606c4faf183 116
 module fn fn.wasm sha256:4e6fc251377f63c5f72099c01f26cd4e47be041cad00d238ba78b0735d85b255 581 kind=1
+module meta meta.wasm sha256:e7c0474c911797a42ee417d8bd4f4e5110c4eba9ba1c7e9ba929cb67e9218bd7 658 kind=0
 leaf fn 0 "vs.jit-wasm/w5-typed-rows"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "reset!"
+leaf meta 0 "vs.jit-wasm/w5-typed-rows-take"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-typed-rows-take"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any :ambiguous]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-typed-rows-take" [] [1 :let "v" [2 :any "dom deref"] [3 :let "_" [4 :any "dom reset!"] [5 :if [6 :any "no-axiom nil?"] [7 :op "vector" []] [8 :var "v"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

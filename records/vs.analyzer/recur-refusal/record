@@ -3,6 +3,7 @@ name vs.analyzer/recur-refusal
 source src/vs/analyzer.vs
 span sha256:ff13a06f8ea7f8c4874f76ce9d357c00de4635e84be3b6eed375d0b8f1717eb4 1664
 module fn fn.wasm sha256:4312dd626f109dc63be3f3a69da01e7d3dac3c597e664a363f0cb05eb3327365 1243 kind=1
+module meta meta.wasm sha256:686e6fcdfc6b8f34f1aa72c6dfe14adfbbc76d2bf75dd1faf368a8860993ce2a 668 kind=0
 leaf fn 0 "recur outside of loop or fn"
 leaf fn 1 "vs.analyzer/vs-compile-error!"
 leaf fn 2 "vs.analyzer-scope/sc-try?"
@@ -11,9 +12,20 @@ leaf fn 4 "vs.analyzer-scope/sc-try-tail?"
 leaf fn 5 "vs.analyzer-scope/sc-parent"
 leaf fn 6 "vs.analyzer-scope/sc-loop?"
 leaf fn 7 "vs.analyzer-scope/sc-fn?"
+leaf meta 0 "vs.analyzer/recur-refusal"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01recur-refusal"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01scope"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader/reader-error!"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/recur-refusal" ["scope"] [1 :loop [["s" [2 :var "scope"]]] [3 :if [4 :any "no-axiom nil?"] [5 :call "vs.analyzer/vs-compile-error!" [6 :const :other]] [7 :if [8 :call "vs.analyzer-scope/sc-try?" [9 :var "s"]] [10 :call "vs.analyzer/vs-compile-error!" [11 :const :other]] [12 :if [13 :call "vs.analyzer-scope/sc-try-tail?" [14 :var "s"]] [15 :recur [16 :call "vs.analyzer-scope/sc-parent" [17 :var "s"]]] [18 :if [19 :let "or__0" [20 :call "vs.analyzer-scope/sc-loop?" [21 :var "s"]] [22 :if [23 :var "or__0"] [24 :var "or__0"] [25 :call "vs.analyzer-scope/sc-fn?" [26 :var "s"]]]] [27 :const nil] [28 :recur [29 :call "vs.analyzer-scope/sc-parent" [30 :var "s"]]]]]]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

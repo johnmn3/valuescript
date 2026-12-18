@@ -3,11 +3,23 @@ name vs.macros/defn-strip-doc-meta
 source src/vs/macros.vs
 span sha256:f47ab1a95e1186ffc0e19fc765abd047c29fe421c01021c1f16df49b2d8fbd07 169
 module fn fn.wasm sha256:ba882b109efb0bbf2ffefbac6b40a685491462603b74ceced4e6127fb35b46f7 677 kind=1
+module meta meta.wasm sha256:b5568e541a86869d02d8ccdc3543922be0df009afc169de7bf9b8de9f419f304 677 kind=0
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.macros/-tail-of"
+leaf meta 0 "vs.macros/defn-strip-doc-meta"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01defn-strip-doc-meta"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bodies"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/defn-strip-doc-meta" ["bodies"] [1 :let "b1" [2 :if [3 :any "no-axiom analyzer-string?"] [4 :call "vs.macros/-tail-of" [5 :var "bodies"] [6 :const 1]] [7 :var "bodies"]] [8 :if [9 :any "no-axiom form-map?"] [10 :call "vs.macros/-tail-of" [11 :var "b1"] [12 :const 1]] [13 :var "b1"]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

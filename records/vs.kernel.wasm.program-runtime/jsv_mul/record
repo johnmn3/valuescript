@@ -1,0 +1,9 @@
+vs-record 1
+name vs.kernel.wasm.program-runtime/jsv_mul
+source src/vs/kernel/wasm/program_runtime.vs
+span sha256:7e4c07bd40c3a06f39c7696ff45101cedfe9a4c08a7fa065362e4415b5df758c 115
+module kbody k1.body sha256:883d1bfef394f3206250fe665fe82702affbb5ecba9869cd0c69629a44406e6d 16 mode=k1
+link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
+link export "prog:vs.core/rt-js-mul"
+layout kernel
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

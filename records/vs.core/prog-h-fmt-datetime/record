@@ -1,53 +1,70 @@
 vs-record 1
 name vs.core/prog-h-fmt-datetime
 source src/vs/core.vs
-span sha256:79b51359e7053282a7d6b7e529ae8128cfbf55d7ebebad382fdd627975a16a63 631
-module fn fn.wasm sha256:9e92ea09a1f75b52850ed80d61d4ce9bafab661fb0693614a60b981c400025f0 3646 kind=1
+span sha256:6827f98e378966d7ac4ac48025c6e51e4b71b89962fad2b6b573cff92c33e2c3 687
+module fn fn.wasm sha256:2c736cca5d4d90aa1afb13c7af1ce790934a4665f9824ea83155fe3c1252bfba 7053 kind=1
+module meta meta.wasm sha256:69f3ee2e4205ed31aa7df89d5db2e15e85fb68608edeac8196d1d2beeef6356f 705 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "null"
 leaf fn 2 "vs.core/rt-text-count"
-leaf fn 3 "greater-than"
+leaf fn 3 "vs.core/num-gt"
 leaf fn 4 "vs.core/rt-text-subs3"
 leaf fn 5 "vs.core/prog--bit-and--2"
-leaf fn 6 "values-equal"
-leaf fn 7 "clojure.string/upper-case"
-leaf fn 8 "vs.core/prog-h-fmt-justify"
-leaf fn 9 "vs.core/rt-map?"
-leaf fn 10 "\x02:vs-type"
-leaf fn 11 "vs.core/rt-nil"
-leaf fn 12 "vs.core/-c2-get3"
-leaf fn 13 "vs.core/rt-nkind"
-leaf fn 14 "vs.core/prog-h-fmt-utc"
-leaf fn 15 "vs.core/rt-str?"
-leaf fn 16 "java.util.Calendar"
-leaf fn 17 " vs-catch-isa"
-leaf fn 18 "vs.core/rt-var-find"
-leaf fn 19 "vs.core/rt-call2"
-leaf fn 20 "vs.core/prog-h-fmt-cal"
-leaf fn 21 "java.util.Date"
-leaf fn 22 " vs-invoke"
-leaf fn 23 "getTime"
-leaf fn 24 "vs.core/rt-vec0"
-leaf fn 25 "vs.core/rt-vconj"
-leaf fn 26 "vs.core/rt-call3"
-leaf fn 27 "vs.core/prog-h-class-name"
-leaf fn 28 "vs.core/rt-char-of-code"
-leaf fn 29 "vs.core/rt-str1"
-leaf fn 30 " != "
-leaf fn 31 "vs.core/rt-scat"
-leaf fn 32 "java.util."
-leaf fn 33 "IllegalFormatConversionException"
-leaf fn 34 "vs.core/prog-h-throwable"
-leaf fn 35 "\x02:conversion"
-leaf fn 36 "vs.core/rt-passoc"
-leaf fn 37 "\x02:argumentClass"
-leaf fn 38 "vs.core/rt-map0"
-leaf fn 39 "java.lang.Class"
-leaf fn 40 "\x02:name"
-leaf fn 41 "throw-error"
-leaf fn 42 "vs.core/prog-h-fmt-dt1"
-leaf fn 43 "vs.core/rt-lng-bits"
-leaf fn 44 "vs.core/num-double"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "vs.core/char-upper-case"
+leaf fn 9 "vs.core/prog-h-fmt-justify"
+leaf fn 10 "vs.core/rt-map?"
+leaf fn 11 "\x02:vs-type"
+leaf fn 12 "vs.core/rt-nil"
+leaf fn 13 "vs.core/-c2-get3"
+leaf fn 14 "vs.core/rt-nkind"
+leaf fn 15 "vs.core/prog-h-fmt-utc"
+leaf fn 16 "vs.core/rt-str?"
+leaf fn 17 "java.util.Calendar"
+leaf fn 18 " vs-catch-isa"
+leaf fn 19 "vs.core/rt-var-find"
+leaf fn 20 "vs.core/rt-call2"
+leaf fn 21 "vs.core/prog-h-fmt-cal"
+leaf fn 22 "java.util.Date"
+leaf fn 23 " vs-invoke"
+leaf fn 24 "getTime"
+leaf fn 25 "vs.core/rt-vec0"
+leaf fn 26 "vs.core/rt-vconj"
+leaf fn 27 "vs.core/rt-call3"
+leaf fn 28 "vs.core/prog-h-class-name"
+leaf fn 29 "vs.core/rt-char-of-code"
+leaf fn 30 "vs.core/rt-str1"
+leaf fn 31 " != "
+leaf fn 32 "vs.core/rt-scat"
+leaf fn 33 "java.util."
+leaf fn 34 "IllegalFormatConversionException"
+leaf fn 35 "vs.core/prog-h-throwable"
+leaf fn 36 "\x02:conversion"
+leaf fn 37 "vs.core/rt-passoc"
+leaf fn 38 "\x02:argumentClass"
+leaf fn 39 "vs.core/rt-map0"
+leaf fn 40 "java.lang.Class"
+leaf fn 41 "\x02:name"
+leaf fn 42 "throw-error"
+leaf fn 43 "vs.core/prog-h-fmt-dt1"
+leaf meta 0 "vs.core/prog-h-fmt-datetime"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-fmt-datetime"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01dt"
+leaf meta 11 "\x01f"
+leaf meta 12 "\x01w"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/num-int?
 inline vs.core/prog-h-fmt-call
 inline vs.core/prog-h-fmt-conversion
@@ -55,11 +72,6 @@ inline vs.core/prog-h-fmt-has?
 inline vs.core/prog-h-fmt-isa?
 inline vs.core/prog-h-fmt-text
 inline vs.core/prog-h-fmt-upper
-type 1 [:all [t0 t1] [[:Arith :sub t0 [:any [:no-summary "vs.core/rt-text-count"]] t1]] [:fn [[[:any :call-any] :long :long t0] [:any [:no-summary "vs.core/rt-scat"]]]]]
-typed 0 long,long,long,long>any fn$t0
-typed 1 double,long,long,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-fmt-datetime" ["x" "dt" "f" "w"] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :any "no-axiom vs.core/prog-h-fmt-text"] [4 :let "cls" [5 :if [6 :op "rt-map?" ["any"] [7 :var "x"]] [8 :any "no-axiom vs.core/-c2-get3"] [9 :any "no-axiom vs.core/rt-nil"]] [10 :let "t" [11 :if [12 :op "int?" ["raw"] [13 :var "x"]] [14 :any "no-axiom vs.core/prog-h-fmt-utc"] [15 :if [16 :if [17 :any "no-axiom vs.core/rt-str?"] [18 :any "no-axiom vs.core/prog-h-fmt-isa?"] [19 :const :false]] [20 :any "no-axiom vs.core/prog-h-fmt-cal"] [21 :if [22 :if [23 :any "no-axiom vs.core/rt-str?"] [24 :any "no-axiom vs.core/prog-h-fmt-isa?"] [25 :const :false]] [26 :any "no-axiom vs.core/prog-h-fmt-utc"] [27 :any "no-axiom vs.core/prog-h-fmt-conversion"]]]] [28 :let "r" [29 :any "no-axiom vs.core/prog-h-fmt-dt1"] [30 :any "no-axiom vs.core/prog-h-fmt-justify"]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2] [[:Arith :sub t1 [:any [:no-summary "vs.core/rt-text-count"]] t2]] [:fn [[[:any :call-any] :long t0 t1] [:any [:no-summary "vs.core/rt-scat"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog--symbol--2
 source src/vs/core.vs
-span sha256:3b8f983348c956cb97d58647ff5d74767398c42e40ed1a0afb7372104c313012 341
+span sha256:b69e216ca74fb831be0883b4d447da659ad5605028192441251d9e7e22817a50 373
 module fn fn.wasm sha256:9fb65e7230585c0bffe4e20c2144ca5186c3da09da39b7bd297734609d57bcc9 827 kind=1
+module meta meta.wasm sha256:d8fcfd4a97332a59f5556b61a205ca4a7dedbb1cbc3d5c9558abf0cec434cc4e 674 kind=0
 leaf fn 0 "vs.core/rt-str?"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-mksym2"
@@ -10,9 +11,21 @@ leaf fn 3 "java.lang.ClassCastException"
 leaf fn 4 "symbol: the namespace and name are strings"
 leaf fn 5 "vs.core/prog-h-throwable"
 leaf fn 6 "throw-error"
+leaf meta 0 "vs.core/prog--symbol--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--symbol--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ns"
+leaf meta 10 "\x01nm"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-mksym2"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--symbol--2" ["ns" "nm"] [1 :if [2 :if [3 :any "no-axiom vs.core/rt-str?"] [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :const :true] [7 :any "no-axiom vs.core/rt-str?"]] [8 :const :false]] [9 :any "no-axiom vs.core/rt-mksym2"] [10 :any "op throw"]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

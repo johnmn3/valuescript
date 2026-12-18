@@ -1,4 +1,10 @@
+clojure.core/merge
+list
 nil?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.jit-wasm/-ir-slab-get
 vs.jit-wasm/-u5-strget
 vs.jit-wasm/-u5-symref?

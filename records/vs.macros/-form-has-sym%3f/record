@@ -2,18 +2,35 @@ vs-record 1
 name vs.macros/-form-has-sym?
 source src/vs/macros.vs
 span sha256:c2540c7bc1b3d61da35554ed87115fceea782cd713cb17283566b6dfdda77ccb 392
-module fn fn.wasm sha256:e1e5ec25700744870cd6dd7493440e2c68c89c3e2690d532850848b54c16141b 1451 kind=1
+module fn fn.wasm sha256:cf48f5f8579b0598ec7b7b3e630a697015fe559fc3bcd4f05d0eb712909ef207 2026 kind=1
+module meta meta.wasm sha256:d18901b9fbdb4e91ee30f06d54cba96260e3d9dbc0dce0f14774824fd0107202 737 kind=0
 leaf fn 0 "vs.macros/-last-segment"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "vs.form-runtime/isList"
 leaf fn 3 "vs.form-runtime/isVector"
 leaf fn 4 "vs.form-runtime/formCount"
-leaf fn 5 "vs.macros/-fnth"
-leaf fn 6 "vs.macros/-form-has-sym?"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.macros/-fnth"
+leaf fn 7 "vs.macros/-form-has-sym?"
+leaf fn 8 "vs.core/num-lt"
+leaf meta 0 "vs.macros/-form-has-sym?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-form-has-sym?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01nm"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[[:any [:interop "undefined"]] t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-form-has-sym?" ["form" "nm"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :call "vs.macros/-val-eq" [4 :call "vs.macros/-last-segment" [5 :any "no-axiom reader-symbol-name"]] [6 :var "nm"]] [7 :if [8 :let "or__0" [9 :call "vs.form-runtime/isList" [10 :var "form"]] [11 :if [12 :var "or__0"] [13 :var "or__0"] [14 :call "vs.form-runtime/isVector" [15 :var "form"]]]] [16 :let "n" [17 :call "vs.form-runtime/formCount" [18 :var "form"]] [19 :loop [["i" [20 :const 0]]] [21 :if [22 :any "no-axiom <"] [23 :if [24 :call "vs.macros/-form-has-sym?" [25 :call "vs.macros/-fnth" [26 :var "form"] [27 :var "i"]] [28 :var "nm"]] [29 :const :true] [30 :recur [31 :any "no-axiom +"]]] [32 :const :false]]]] [33 :const :false]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

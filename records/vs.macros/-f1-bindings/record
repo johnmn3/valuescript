@@ -1,31 +1,55 @@
 vs-record 1
 name vs.macros/-f1-bindings
 source src/vs/macros.vs
-span sha256:8f1cf6a1c09eadce61594bb186262b1837c74ca2e3c60025587060c6137971df 776
-module fn fn.wasm sha256:92c8d29aedad01dd3f7f2388f0dae13c43a3cbd0e97fb285a2d821c62f8a550a 2719 kind=1
-module clo-109b347aa4477c33 clo-109b347aa4477c33.wasm sha256:6ebbc3e6959b753bbdb0391934749e409d2aab91808be2ef4e0dc0a753c1b0f2 490 kind=1 cid=clo-109b347aa4477c33 capc=2 argc=1
+span sha256:9de6d25881790f44a193257195d370030744caf56eec120b2a95b278615c9cef 746
+module fn fn.wasm sha256:80c8937a79ce1442293db96eb5700b442a55276de1e3082128050f4ad6440f3a 5289 kind=1
+module clo-417718fe1ddbf288 clo-417718fe1ddbf288.wasm sha256:6ebbc3e6959b753bbdb0391934749e409d2aab91808be2ef4e0dc0a753c1b0f2 490 kind=1 cid=clo-417718fe1ddbf288 capc=2 argc=1
+module meta meta.wasm sha256:77efc9ed9c7a56c8ac2c005a15b304eb4f8ccdf3d833315f7b4362f98345e9a6 781 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
-leaf fn 1 "clo-109b347aa4477c33"
+leaf fn 1 "clo-417718fe1ddbf288"
 leaf fn 2 "transduce"
 leaf fn 3 "vs.macros/-strict-eq"
 leaf fn 4 "vs.kernel-collections/reader_accum_new"
-leaf fn 5 "vs.macros/-fnth"
-leaf fn 6 "vs.form-runtime/isVector"
-leaf fn 7 "vs.kernel-collections/reader_accum_push"
-leaf fn 8 "number?"
-leaf fn 9 "vs.macros/-acc-push"
-leaf fn 10 "vs.form-runtime/isList"
-leaf fn 11 "vs.form-runtime/makeVector"
-leaf clo-109b347aa4477c33 0 "number?"
-leaf clo-109b347aa4477c33 1 "vs.kernel-collections/reader_accum_push"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.macros/-fnth"
+leaf fn 7 "vs.form-runtime/isVector"
+leaf fn 8 "vs.kernel-collections/reader_accum_push"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "number?"
+leaf fn 11 "vs.macros/-acc-push"
+leaf fn 12 "identity"
+leaf fn 13 "vs.core/num-sub"
+leaf fn 14 "vs.core/num-gt"
+leaf fn 15 "vs.form-runtime/isList"
+leaf fn 16 "vs.form-runtime/makeVector"
+leaf clo-417718fe1ddbf288 0 "number?"
+leaf clo-417718fe1ddbf288 1 "vs.kernel-collections/reader_accum_push"
+leaf meta 0 "vs.macros/-f1-bindings"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-f1-bindings"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mode"
+leaf meta 10 "\x01tb"
+leaf meta 11 "\x01init-t"
+leaf meta 12 "\x01init"
+leaf meta 13 "\x01src"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline vs.macros/-acc-into
 inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-f1-put
 inline vs.macros/-make-vector
 inline vs.macros/-val-eq
-type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[[:or :nil t0] t1 t2 t3 t4 t5] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-f1-bindings" ["mode" "tb" "init-t" "init" "s-t" "x"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "tb"]] [4 :let "put-init" [5 :fn []] [6 :call "vs.macros/-make-vector" [7 :if [8 :call "vs.macros/-val-eq" [9 :var "mode"] [10 :const :other]] [11 :let "a1" [12 :loop [["j" [13 :const 1]] ["acc" [14 :call "vs.macros/-acc0"]]] [15 :if [16 :any "no-axiom <"] [17 :recur [18 :any "no-axiom +"] [19 :call "vs.macros/-f1-put" [20 :var "tb"] [21 :var "acc"] [22 :var "j"]]] [23 :var "acc"]]] [24 :call "vs.macros/-acc-push" [25 :call "vs.macros/-acc-push" [26 :let "acc'1" [27 :call "vs.macros/-f1-put" [28 :var "tb"] [29 :var "a1"] [30 :const 0]] [31 :if [32 :any "no-axiom number?"] [33 :var "acc'1"] [34 :call "vs.macros/-acc-push" [35 :call "vs.macros/-acc-push" [36 :var "acc'1"] [37 :var "init-t"]] [38 :var "init"]]]] [39 :var "s-t"]] [40 :var "x"]]] [41 :let "a1'1" [42 :let "acc'2" [43 :call "vs.macros/-f1-put" [44 :var "tb"] [45 :call "vs.macros/-acc0"] [46 :const 0]] [47 :if [48 :any "no-axiom number?"] [49 :var "acc'2"] [50 :call "vs.macros/-acc-push" [51 :call "vs.macros/-acc-push" [52 :var "acc'2"] [53 :var "init-t"]] [54 :var "init"]]]] [55 :let "a2" [56 :loop [["j'1" [57 :any "no-axiom -"]] ["acc'3" [58 :var "a1'1"]]] [59 :if [60 :any "no-axiom >"] [61 :recur [62 :any "no-axiom -"] [63 :call "vs.macros/-f1-put" [64 :var "tb"] [65 :var "acc'3"] [66 :var "j'1"]]] [67 :var "acc'3"]]] [68 :call "vs.macros/-acc-push" [69 :call "vs.macros/-acc-push" [70 :var "a2"] [71 :var "s-t"]] [72 :var "x"]]]]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[[:or :nil t0] t1 t2 t3 t4] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,14 +2,26 @@ vs-record 1
 name vs.analyzer/ty-key-lit
 source src/vs/analyzer.vs
 span sha256:18901cef7f12c71fe0b017087e69e0f12ca1093cd5c6e35e4f7a0baa83b6b84b 82
-module fn fn.wasm sha256:5dd9ef6e4f79c0f499180ed6e098ff8aef445ffc6167629ed6b0ddad9a688193 593 kind=1
+module fn fn.wasm sha256:e4559d53ac2bb2a3f033612b0ea86335f05564ba9f199548a57e63447c28906e 615 kind=1
+module meta meta.wasm sha256:6e6f53efc171aa302a20041c1830be99bd5fa6b34359408be4547dcd309e6d7f 658 kind=0
 leaf fn 0 "vector?"
 leaf fn 1 "nth"
 leaf fn 2 ":key"
-leaf fn 3 "values-equal"
+leaf fn 3 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/ty-key-lit"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-key-lit"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01k"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [[:Join t2 :nil t3] [:Join t3 :nil t1] [:Seqable t0 t2]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-key-lit" ["k"] [1 :if [2 :any "no-axiom vector?"] [3 :if [4 :any "no-axiom ="] [5 :any "dom nth"] [6 :const nil]] [7 :const nil]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

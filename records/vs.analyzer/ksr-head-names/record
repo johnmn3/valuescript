@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/ksr-head-names
 source src/vs/analyzer.vs
-span sha256:8927b8ace297927bf9d17ae7cf38edd1d05486d63d5af382a794ca279ceb3823 482
-module value value.wasm sha256:d8d014514422ecd891fb359975c1b3850d0f67d3213adfdac06a4741f55ad882 1151 kind=2
+span sha256:dc4e3b467dbd26daf93e1b3ccfeeae751937a5854b4313c1778423c83c9c7f55 530
+module value value.wasm sha256:9562cf1e8a87797caf91e6ae9f1906841683a490e8b477fed6516a132d06dfec 1289 kind=2
+module meta meta.wasm sha256:b2f51508787ed18de9a884bb65e1995999e9c3e6729463e62fa4133d844e05e3 416 kind=0
 leaf value 0 "vs.analyzer/reader-accum-new"
 leaf value 1 "let"
 leaf value 2 "loop"
@@ -33,14 +34,16 @@ leaf value 26 "defn-"
 leaf value 27 "ns"
 leaf value 28 "declare"
 leaf value 29 "letfn"
-leaf value 30 "count"
-leaf value 31 "nth"
-leaf value 32 "vs.analyzer/reader-symbol"
-leaf value 33 "vs.analyzer/reader-accum-push"
-leaf value 34 "vs.analyzer/make-vector"
+leaf value 30 "vs.core/rt-count-raw"
+leaf value 31 "vs.core/char-count"
+leaf value 32 "vs.core/rt-lng-bits"
+leaf value 33 "nth"
+leaf value 34 "vs.analyzer/reader-symbol"
+leaf value 35 "vs.analyzer/reader-accum-push"
+leaf value 36 "vs.analyzer/make-vector"
+leaf meta 0 "vs.analyzer/ksr-head-names"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:any [:no-summary "vs.analyzer/make-vector"]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ksr-head-names" [] [1 :any "no typed core"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

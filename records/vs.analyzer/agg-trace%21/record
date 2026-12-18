@@ -2,18 +2,32 @@ vs-record 1
 name vs.analyzer/agg-trace!
 source src/vs/analyzer.vs
 span sha256:c2cad04e04ae81b3efd1a9c45e00d78f42fecf086b5250e1fac5f9afcf46b5fc 441
-module fn fn.wasm sha256:43835c1c4fcb3387d5d3218c01151070df96f5bf997f163edde2be4c0c3c36dd 1035 kind=1
+module fn fn.wasm sha256:cf2c1d23b200d6a5c608f9b40ec23584cf8d97bd324e0c1a0b55f72da586028e 1289 kind=1
+module meta meta.wasm sha256:89ad146d5428fd9495e164af0b18c098e20fbfbaf928c309238e7a42acf9cf21 665 kind=0
 leaf fn 0 "VS_F5_TRACE"
 leaf fn 1 "System/getenv"
 leaf fn 2 "form-count"
-leaf fn 3 "js-nth"
-leaf fn 4 "VS_F5_TRACE "
-leaf fn 5 " tier "
-leaf fn 6 "str"
-leaf fn 7 "println"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "js-nth"
+leaf fn 6 "VS_F5_TRACE "
+leaf fn 7 " tier "
+leaf fn 8 "str"
+leaf fn 9 "println"
+leaf meta 0 "vs.analyzer/agg-trace!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01agg-trace!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01verdicts"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/agg-trace!" ["verdicts"] [1 :if [2 :call "System/getenv" [3 :const :other]] [4 :let "n" [5 :any "no-axiom form-count"] [6 :loop [["i" [7 :const 0]]] [8 :if [9 :any "no-axiom <"] [10 :let "v" [11 :any "no-axiom form-nth"] [12 :if [13 :any "no-axiom nil?"] [14 :recur [15 :any "no-axiom +"]] [16 :let "_" [17 :any "no-axiom println"] [18 :recur [19 :any "no-axiom +"]]]]] [20 :const nil]]]] [21 :const nil]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

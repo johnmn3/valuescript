@@ -2,34 +2,53 @@ vs-record 1
 name vs.macros/-agg-extract
 source src/vs/macros.vs
 span sha256:e3536dc1fc89edfddabb724aa6dcd3b55dbec32c49f5656cb43e431d978ff9e8 1026
-module fn fn.wasm sha256:240a70dfc0699bcf18e02604b057b020a3ee52f1c951b3066c1ce607642a211d 2793 kind=1
+module fn fn.wasm sha256:2562fa8da2b5bd9c9ea51eaed1575bf5ce19bbee03541f34df0c4ba48aa1f7c4 3989 kind=1
+module meta meta.wasm sha256:948614ec16a89f3d62eb273c599917064739e49e028d048a4b2203d65c191d7c 770 kind=0
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/formCount"
-leaf fn 2 "values-equal"
-leaf fn 3 "step-shape"
-leaf fn 4 "vs.reader-host/keyword"
-leaf fn 5 "vs.kernel-collections/reader_accum_new"
-leaf fn 6 "vs.kernel-collections/reader_accum_push"
-leaf fn 7 "vs.form-runtime/isVector"
-leaf fn 8 "vs.form-runtime/isList"
-leaf fn 9 "vs.form-runtime/makeVector"
-leaf fn 10 "vs.macros/-agg-hoist-row"
-leaf fn 11 "vs.macros/-agg-row-bindings"
-leaf fn 12 "__agg_k"
-leaf fn 13 "vs.reader-host/sym"
-leaf fn 14 "vs.macros/-agg-subst"
-leaf fn 15 "__agg_v"
-leaf fn 16 "vs.macros/-agg-get-split"
-leaf fn 17 "vs.macros/-agg-fields-reading"
-leaf fn 18 "vs.macros/-agg-extract-2"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "step-shape"
+leaf fn 5 "vs.reader-host/keyword"
+leaf fn 6 "vs.kernel-collections/reader_accum_new"
+leaf fn 7 "vs.kernel-collections/reader_accum_push"
+leaf fn 8 "vs.form-runtime/isVector"
+leaf fn 9 "vs.form-runtime/isList"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "vs.form-runtime/makeVector"
+leaf fn 12 "vs.macros/-agg-hoist-row"
+leaf fn 13 "vs.macros/-agg-row-bindings"
+leaf fn 14 "__agg_k"
+leaf fn 15 "vs.reader-host/sym"
+leaf fn 16 "vs.macros/-agg-subst"
+leaf fn 17 "__agg_v"
+leaf fn 18 "vs.macros/-agg-get-split"
+leaf fn 19 "vs.macros/-agg-fields-reading"
+leaf fn 20 "vs.macros/-agg-extract-2"
+leaf meta 0 "vs.macros/-agg-extract"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-agg-extract"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01parts"
+leaf meta 10 "\x01mode"
+leaf meta 11 "\x01bang?"
+leaf meta 12 "\x01merge?"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.macros/-agg-ksym
 inline vs.macros/-agg-vsym
 inline vs.macros/-kw
 inline vs.macros/-vec2
 inline vs.macros/-vec3
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.reader-host/keyword"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-agg-extract" ["parts" "mode" "bang?" "merge?"] [1 :let "params" [2 :call "vs.macros/-fnth" [3 :var "parts"] [4 :const 1]] [5 :let "body00" [6 :call "vs.macros/-fnth" [7 :var "parts"] [8 :const 2]] [9 :if [10 :any "no-axiom not"] [11 :call "vs.macros/-kw" [12 :const :other]] [13 :let "acc" [14 :call "vs.macros/-fnth" [15 :var "params"] [16 :const 0]] [17 :let "hr" [18 :if [19 :var "merge?"] [20 :call "vs.macros/-vec2" [21 :call "vs.macros/-fnth" [22 :var "params"] [23 :const 1]] [24 :var "body00"]] [25 :call "vs.macros/-agg-hoist-row" [26 :call "vs.macros/-fnth" [27 :var "params"] [28 :const 1]] [29 :var "body00"]]] [30 :let "rowp" [31 :call "vs.macros/-fnth" [32 :var "hr"] [33 :const 0]] [34 :let "body0" [35 :call "vs.macros/-fnth" [36 :var "hr"] [37 :const 1]] [38 :let "binds" [39 :if [40 :any "no-axiom reader-symbol?"] [41 :call "vs.macros/-agg-row-bindings" [42 :var "rowp"]] [43 :const nil]] [44 :if [45 :any "no-axiom nil?"] [46 :call "vs.macros/-kw" [47 :const :other]] [48 :let "body" [49 :call "vs.macros/-agg-subst" [50 :call "vs.macros/-agg-subst" [51 :var "body0"] [52 :call "vs.macros/-fnth" [53 :var "binds"] [54 :const 0]] [55 :call "vs.macros/-agg-ksym"]] [56 :call "vs.macros/-fnth" [57 :var "binds"] [58 :const 1]] [59 :call "vs.macros/-agg-vsym"]] [60 :let "split0" [61 :call "vs.macros/-agg-get-split" [62 :var "body"] [63 :var "acc"]] [64 :let "split" [65 :if [66 :any "no-axiom nil?"] [67 :const nil] [68 :call "vs.macros/-vec3" [69 :call "vs.macros/-fnth" [70 :var "split0"] [71 :const 0]] [72 :call "vs.macros/-agg-fields-reading" [73 :call "vs.macros/-fnth" [74 :var "split0"] [75 :const 1]] [76 :call "vs.macros/-fnth" [77 :var "split0"] [78 :const 0]]] [79 :call "vs.macros/-fnth" [80 :var "split0"] [81 :const 2]]]] [82 :if [83 :any "no-axiom nil?"] [84 :call "vs.macros/-kw" [85 :const :other]] [86 :call "vs.macros/-agg-extract-2" [87 :var "split"] [88 :var "acc"] [89 :var "rowp"] [90 :var "mode"] [91 :var "bang?"] [92 :var "merge?"]]]]]]]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

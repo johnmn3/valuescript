@@ -2,10 +2,11 @@ vs-record 1
 name vs.cost.infer/holds?
 source src/vs/cost/infer.vs
 span sha256:f7a896319eed3fe6b3b6e494576e6bff8909654f48f501a65235643fb56c5d44 659
-module fn fn.wasm sha256:6933e62000a1a981d0741da8c27d3f5520b0ab79dc7b887f9e9e2bdec1892354 1250 kind=1
+module fn fn.wasm sha256:125653a34c061c185b7a35fcbb7a0b84d436a1225b6ccc5f70336db78cf770c2 1995 kind=1
+module meta meta.wasm sha256:453180cfa98467982050728938fc010e80ffda35462dea86b6df21cb638c634e 1158 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "\x02:no-alloc"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "some?"
 leaf fn 4 "vs.cost.infer/zero"
 leaf fn 5 "lookup-value"
@@ -14,10 +15,25 @@ leaf fn 7 "\x02:alloc"
 leaf fn 8 "\x02:sink-only"
 leaf fn 9 "\x02:unboxed"
 leaf fn 10 "\x02:balanced"
+leaf meta 0 "vs.cost.infer/holds?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01holds?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "true when a blocks bound (nil: none) satisfies the claim: :no-alloc a zero bound, [:alloc lf] a bound under lf term\x0a   by term, :sink-only any bound. :unboxed and :balanced are not statements about the blocks bound (the checker proves\x0a   them from the CIR and the kept line), so they hold here; a :sigma claim is a statement about the \xcf\x83 bound, never the\x0a   blocks bound, so it holds of no blocks bound (`unproved` reads the \xcf\x83 bound)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01claim"
+leaf meta 12 "\x01bound"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/lf-zero?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get t1 [:key :coef] t2] [:Get t1 [:key :const] t3] [:Seqable t0 t7] [:Seqable t2 t4] [:Seqable t3 t5] [:Seqable t4 t6]] [:fn [[t0 t1] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/holds?" ["claim" "bound"] [1 :let "vec__0" [2 :var "claim"] [3 :let "k" [4 :any "no-axiom clojure.core/nth"] [5 :let "x" [6 :any "no-axiom clojure.core/nth"] [7 :let "case__0" [8 :var "k"] [9 :if [10 :any "no-axiom ="] [11 :call "vs.cost.infer/lf-zero?" [12 :var "bound"]] [13 :if [14 :any "no-axiom ="] [15 :let "and__0" [16 :any "no-axiom some?"] [17 :if [18 :var "and__0"] [19 :call "vs.cost.infer/lf<=" [20 :var "bound"] [21 :var "x"]] [22 :var "and__0"]]] [23 :if [24 :any "no-axiom ="] [25 :any "no-axiom some?"] [26 :if [27 :let "or__0" [28 :any "no-axiom ="] [29 :if [30 :var "or__0"] [31 :var "or__0"] [32 :any "no-axiom ="]]] [33 :const :true] [34 :const :false]]]]]]]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

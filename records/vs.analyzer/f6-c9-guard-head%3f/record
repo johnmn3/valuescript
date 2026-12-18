@@ -2,12 +2,13 @@ vs-record 1
 name vs.analyzer/f6-c9-guard-head?
 source src/vs/analyzer.vs
 span sha256:04d919b0df5af40768a4891ae4b8c179b0879f8ba4bf49ea59625d7e047a65b3 384
-module fn fn.wasm sha256:bfb2c554270e41a83037e3b30238c80f37878e14e5fd0bed5ce0485004ef97c3 1840 kind=1
+module fn fn.wasm sha256:912e8afa514d73c3259929b7b4e7628537e86d6534f160df02cb4aaa14b10e83 1864 kind=1
+module meta meta.wasm sha256:4c540f8bb046b2e6078e45109f4efa9b2c77906e49ad258db369e2cdb39e8379 672 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "greater-than"
+leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
 leaf fn 3 "map"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "filter"
 leaf fn 6 "remove"
 leaf fn 7 "keep"
@@ -16,9 +17,20 @@ leaf fn 9 "mapcat"
 leaf fn 10 "take-while"
 leaf fn 11 "take"
 leaf fn 12 "take-nth"
+leaf meta 0 "vs.analyzer/f6-c9-guard-head?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-c9-guard-head?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-c9-guard-head?" ["c"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :any "no-axiom >"] [5 :const :false]] [6 :let "h" [7 :any "no-axiom form-nth"] [8 :if [9 :any "no-axiom reader-symbol?"] [10 :let "nm" [11 :any "no-axiom reader-symbol-name"] [12 :let "or__0" [13 :any "no-axiom ="] [14 :if [15 :var "or__0"] [16 :var "or__0"] [17 :let "or__1" [18 :any "no-axiom ="] [19 :if [20 :var "or__1"] [21 :var "or__1"] [22 :let "or__2" [23 :any "no-axiom ="] [24 :if [25 :var "or__2"] [26 :var "or__2"] [27 :let "or__3" [28 :any "no-axiom ="] [29 :if [30 :var "or__3"] [31 :var "or__3"] [32 :let "or__4" [33 :any "no-axiom ="] [34 :if [35 :var "or__4"] [36 :var "or__4"] [37 :let "or__5" [38 :any "no-axiom ="] [39 :if [40 :var "or__5"] [41 :var "or__5"] [42 :let "or__6" [43 :any "no-axiom ="] [44 :if [45 :var "or__6"] [46 :var "or__6"] [47 :let "or__7" [48 :any "no-axiom ="] [49 :if [50 :var "or__7"] [51 :var "or__7"] [52 :any "no-axiom ="]]]]]]]]]]]]]]]]]] [53 :const :false]]] [54 :const :false]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

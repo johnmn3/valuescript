@@ -2,17 +2,34 @@ vs-record 1
 name vs.jit-wasm/wext-sc-local-bytes
 source src/vs/jit_wasm.vs
 span sha256:38160cdbe48c1edc63739a091d1a2a54b0a2d7fddc74918e1cceebd9cedf5445 166
-module fn fn.wasm sha256:629e188035c9dff33caf688ad9e15d44fd90cc52a57d8b07781d39a1c3a4c3bb 4334 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit-wasm/-ACCB-TK"
-leaf fn 2 "lookup-value"
+module fn fn.wasm sha256:80e79914edb31a45937e4baa2a9c48c03dad6e052c5e5a8a0528954c6157c1ac 14538 kind=1
+module meta meta.wasm sha256:a859c6d55bad98f4ebf867de39eaa4dbfd6aefc2672ff8298c51398ad365352a 689 kind=0
+leaf fn 0 "vs.jit-wasm/-ACCB-TK"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.jit-wasm/-acc-append"
-leaf fn 4 "vs.jit-wasm/frame-create"
-leaf fn 5 "conj"
+leaf fn 4 "vs.core/num-inc"
+leaf fn 5 "vs.jit-wasm/frame-create"
+leaf fn 6 "conj"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-gt"
+leaf fn 9 "vs.core/num-lt"
+leaf meta 0 "vs.jit-wasm/wext-sc-local-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wext-sc-local-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01lb"
+leaf meta 10 "\x01k"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vconj
 type 1 [:all [t0 t1 t2] [[:Conj [:or :nil t0] :long t2]] [:fn [[[:or :nil t0] t1] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/wext-sc-local-bytes" ["lb" "k"] [1 :if [2 :any "no-axiom >"] [3 :loop [["i" [4 :const 0]] ["v" [5 :call "vs.jit-wasm/-vconj" [6 :call "vs.jit-wasm/-vconj" [7 :call "vs.jit-wasm/-vconj" [8 :var "lb"] [9 :const 124]] [10 :const 127]] [11 :const 126]]]] [12 :if [13 :any "no-axiom <"] [14 :recur [15 :any "no-axiom inc"] [16 :call "vs.jit-wasm/-vconj" [17 :var "v"] [18 :const 127]]] [19 :var "v"]]] [20 :var "lb"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

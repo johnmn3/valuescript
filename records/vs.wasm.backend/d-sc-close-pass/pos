@@ -2,8 +2,7 @@
 vs-pos 1 relative
 b0+11 2 4 15 4 38
 b0+17 2 4 3 4 66 vs.wasm.backend/call-fi
-b0+19 2 4 39 4 65
-b0+21 2 4 55 4 64 vs.wasm.backend/lsym
-b0+37 2 4 39 4 65
-b0+41 2 4 3 4 66 vs.wasm.backend/call-fi
-b0+57 0 0 0 0 0
+b0+19 2 4 55 4 64 vs.wasm.backend/lsym
+b0+35 2 4 39 4 65 vs.compiler-utils/dsl-list2
+b0+45 2 4 3 4 66 vs.wasm.backend/call-fi
+b0+61 0 0 0 0 0

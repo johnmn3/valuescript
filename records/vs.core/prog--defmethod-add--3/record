@@ -1,9 +1,10 @@
 vs-record 1
 name vs.core/prog--defmethod-add--3
 source src/vs/core.vs
-span sha256:6873ce048cbf2714aad6cb7a8415fb8f44a563558a5f9928fafa922f9377eb44 239
-module fn fn.wasm sha256:92638c187e769040cd85dc8697e1aece19d7fce4945ec4df1307650952a403ba 1513 kind=1
+span sha256:84193d3e70f0ec8e85979dce92f0f1689187c959850ff1f91898b946e0d49ecf 247
+module fn fn.wasm sha256:7510cd8d4c3f97dcf3fa85b0a9e1539699288a3885892ae8152a0608f748cf11 1535 kind=1
 module clo-cb104adc4e10fb03 clo-cb104adc4e10fb03.wasm sha256:95e095dec5b04c530578a04e88a6b79ca2a32d0ca47bac495bd61e02f0286c65 356 kind=1 cid=clo-cb104adc4e10fb03 capc=0 argc=3
+module meta meta.wasm sha256:e936cdd17f30544fbc7db834836f400d81545f4ccc65334113d7147eecdb7f22 699 kind=0
 leaf fn 0 "vs.core/rt-mfn?"
 leaf fn 1 "vs.core/prog-h-mm-atom"
 leaf fn 2 "clo-cb104adc4e10fb03"
@@ -12,7 +13,7 @@ leaf fn 4 "vs.core/rt-clo-name"
 leaf fn 5 "vs.core/rt-raw?"
 leaf fn 6 "vs.core/rt-str?"
 leaf fn 7 "update"
-leaf fn 8 "values-equal"
+leaf fn 8 "vs.core/num-equals"
 leaf fn 9 "update-in"
 leaf fn 10 "vs.core/prog-h-state-commit-loop!"
 leaf fn 11 "vs.core/prog-h-state-swap-loop!"
@@ -21,10 +22,23 @@ leaf fn 13 "defmethod: not a multimethod"
 leaf fn 14 "vs.core/prog-h-throwable"
 leaf fn 15 "throw-error"
 leaf clo-cb104adc4e10fb03 0 "vs.core/prog-h-mm-add"
+leaf meta 0 "vs.core/prog--defmethod-add--3"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--defmethod-add--3"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mf"
+leaf meta 10 "\x01v"
+leaf meta 11 "\x01f"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--swap!--4
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.core/rt-vslice"]] [:any [:no-summary "vs.core/rt-nil"]]] t0]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--defmethod-add--3" ["mf" "v" "f"] [1 :if [2 :any "no-axiom vs.core/rt-mfn?"] [3 :let "_" [4 :any "no-axiom vs.core/prog--swap!--4"] [5 :var "mf"]] [6 :any "op throw"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

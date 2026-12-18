@@ -1,14 +1,28 @@
 vs-record 1
 name vs.analyzer-scope/form-vec-from-acc
 source src/vs/analyzer_scope.vs
-span sha256:11d3dc14507baaa2f46227368fc0f0daf8bc36b7eaa15101b4e3cd1dd7e61dba 247
-module fn fn.wasm sha256:22596de1041db39e668e8d90e23126a98584ab357d06f892e48b82b55d0eff5a 1014 kind=1
+span sha256:94798c074a29c17a11e84b3f0afc717419d14cf30903b70b78aeef80b42b4640 265
+module fn fn.wasm sha256:0157cad50e8f6fd73e77f668e1f57ab6f7285e054091ebd72867e3117e6a2c17 1254 kind=1
+module meta meta.wasm sha256:5253ce7f334aab15e6ba8e4238ba0c5efcc5bfb4785fee3b59aa5223e583ffb4 686 kind=0
 leaf fn 0 "scope-form-count"
 leaf fn 1 "vs.analyzer-scope/frame-create-form"
-leaf fn 2 "js-nth"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf meta 0 "vs.analyzer-scope/form-vec-from-acc"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01form-vec-from-acc"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01acc"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.analyzer-scope/frame-create-form"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/form-vec-from-acc" ["acc"] [1 :let "n" [2 :if [3 :any "no-axiom nil?"] [4 :const 0] [5 :any "no-axiom scope-form-count"]] [6 :let "b" [7 :call "vs.analyzer-scope/frame-create-form" [8 :const 1986356000] [9 :var "n"]] [10 :let "_" [11 :loop [["i" [12 :const 0]]] [13 :if [14 :any "no-axiom <"] [15 :let "_'1" [16 :call "vs.analyzer-scope/frame-set-slot-offset" [17 :var "b"] [18 :var "i"] [19 :any "no-axiom form-nth"]] [20 :recur [21 :any "no-axiom +"]]] [22 :const nil]]] [23 :var "b"]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

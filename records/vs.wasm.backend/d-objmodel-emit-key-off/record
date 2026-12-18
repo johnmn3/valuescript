@@ -2,14 +2,34 @@ vs-record 1
 name vs.wasm.backend/d-objmodel-emit-key-off
 source src/vs/wasm/backend.vs
 span sha256:b6d1d1a2c6c9ef1526495bc52982d0d8eb9de586598a087bd7278c35c3f949b6 178
-module fn fn.wasm sha256:4d68f1d2791e07e983475540d00c36081ec3e0a22200338d3ea20cf71d62eb10 535 kind=1
-leaf fn 0 "vs.compiler-utils/form-nth"
-leaf fn 1 "vs.jit-wasm/objmodel-arm-fi"
-leaf fn 2 "vs.wasm.backend/d-w6k-emit-key-off"
+module fn fn.wasm sha256:6cfbd2a3e8a938f89d881a1c9c3580bdf4c4f30b6dfd74e91cf3955bc93f88ef 578 kind=1
+module meta meta.wasm sha256:c27708850257e496d6ca0bcde546a66ebf831d0426c0f2d2039f2bce543dd807 819 kind=0
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.compiler-utils/form-nth"
+leaf fn 3 "vs.jit-wasm/objmodel-arm-fi"
+leaf fn 4 "vs.wasm.backend/d-w6k-emit-key-off"
+leaf meta 0 "vs.wasm.backend/d-objmodel-emit-key-off"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-objmodel-emit-key-off"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "objmodel-emit-key-off: the map-key leaf of arg 1"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01node"
+leaf meta 13 "\x01env"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/cx-mb
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-objmodel-emit-key-off" ["cx" "node" "env"] [1 :call "vs.wasm.backend/d-w6k-emit-key-off" [2 :var "cx"] [3 :call "vs.jit-wasm/call-arg" [4 :var "node"] [5 :const 1]] [6 :var "env"] [7 :call "vs.jit-wasm/objmodel-arm-fi" [8 :call "vs.wasm.backend/cx-mb" [9 :var "cx"]]]]]
-cost none :callee 3
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

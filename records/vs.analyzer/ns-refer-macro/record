@@ -2,14 +2,30 @@ vs-record 1
 name vs.analyzer/ns-refer-macro
 source src/vs/analyzer.vs
 span sha256:6c3ab5b4382191855ffaacf3af91d29a87f51432997f77838587876f92a1da70 277
-module fn fn.wasm sha256:f9b15b58b2f1c29d9fa12e7478145c0a48340efb5352acb33e60c7ff024c9c74 1042 kind=1
+module fn fn.wasm sha256:6c2d68b9856fc22eb03ef20bae49cd29fc6130b08b8292d7ac5f4966107b8269 1259 kind=1
+module meta meta.wasm sha256:47111dbac76038f28ed00c3e1937c76aa0c422523ee5265b0d6e6412037360a1 687 kind=0
 leaf fn 0 "vs.analyzer-scope/nsc-resolve-refer"
-leaf fn 1 "/"
-leaf fn 2 "vs.analyzer/__vs-nsReferMacro"
+leaf fn 1 "vs.core/num-sub"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "/"
+leaf fn 4 "vs.core/num-gt"
+leaf fn 5 "vs.analyzer/__vs-nsReferMacro"
+leaf meta 0 "vs.analyzer/ns-refer-macro"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ns-refer-macro"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ns"
+leaf meta 10 "\x01head-name"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/str-last-slash
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.analyzer/__vs-nsReferMacro"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ns-refer-macro" ["ns" "head-name"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :let "qualified" [5 :call "vs.analyzer-scope/nsc-resolve-refer" [6 :var "ns"] [7 :var "head-name"]] [8 :if [9 :any "no-axiom nil?"] [10 :const nil] [11 :if [12 :any "no-axiom >"] [13 :call "vs.analyzer/__vs-nsReferMacro" [14 :var "ns"] [15 :var "head-name"]] [16 :const nil]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

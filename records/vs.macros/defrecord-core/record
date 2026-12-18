@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/defrecord-core
 source src/vs/macros.vs
 span sha256:e88b081700478ea8f3f8508cc436ddee7bb64f88fabfa95d76ce2030d5701d4e 2547
-module fn fn.wasm sha256:3a1c94d295da2ce5113af906ad22a7886e7a37988d1711ed0321373ac2cd7cc2 10379 kind=1
+module fn fn.wasm sha256:384c14315a749e5cf4dd0be1caec789036eff52154cba812bbc492080b36b000 22327 kind=1
+module meta meta.wasm sha256:9459362f36a78d5dc5a9e1dd4c71fb76f544ac4a8a20f6eeb6c077b3add64a24 697 kind=0
 leaf fn 0 "java.lang.IllegalArgumentException"
 leaf fn 1 "defrecord requires a symbol name"
 leaf fn 2 "vs.core/prog-h-throwable"
@@ -17,27 +18,45 @@ leaf fn 10 "vs.reader-host/sym"
 leaf fn 11 "m__"
 leaf fn 12 "vs.kernel-collections/reader_accum_new"
 leaf fn 13 "vs.form-runtime/isList"
-leaf fn 14 "vs.macros/-fnth"
-leaf fn 15 "vs.kernel-collections/reader_accum_push"
-leaf fn 16 "vs.form-runtime/makeVector"
-leaf fn 17 "get"
-leaf fn 18 "clojure.core"
-leaf fn 19 "vs.reader-host/keyword"
-leaf fn 20 "vs.form-runtime/makeList"
-leaf fn 21 "vs.macros/-form-conj"
-leaf fn 22 "do"
-leaf fn 23 "deftype"
-leaf fn 24 "vs.macros/-form-into"
-leaf fn 25 "rt-var-set!"
-leaf fn 26 "vs.core"
-leaf fn 27 "rt-scat"
-leaf fn 28 "prog-h-type-key"
-leaf fn 29 " vs-record "
-leaf fn 30 "prog-h-pr-install!"
-leaf fn 31 "defn"
-leaf fn 32 "map->"
-leaf fn 33 "merge"
-leaf fn 34 "dissoc"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 "vs.macros/-fnth"
+leaf fn 17 "vs.kernel-collections/reader_accum_push"
+leaf fn 18 "vs.form-runtime/makeVector"
+leaf fn 19 "get"
+leaf fn 20 "clojure.core"
+leaf fn 21 "vs.reader-host/keyword"
+leaf fn 22 "vs.form-runtime/makeList"
+leaf fn 23 "vs.macros/-form-conj"
+leaf fn 24 "do"
+leaf fn 25 "deftype"
+leaf fn 26 "vs.macros/-form-into"
+leaf fn 27 "rt-var-set!"
+leaf fn 28 "vs.core"
+leaf fn 29 "rt-scat"
+leaf fn 30 "prog-h-type-key"
+leaf fn 31 " vs-record "
+leaf fn 32 "prog-h-pr-install!"
+leaf fn 33 "defn"
+leaf fn 34 "map->"
+leaf fn 35 "merge"
+leaf fn 36 "dissoc"
+leaf meta 0 "vs.macros/defrecord-core"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01defrecord-core"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01name"
+leaf meta 10 "\x01fields"
+leaf meta 11 "\x01rest"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-into
 inline vs.macros/-acc1
 inline vs.macros/-acc2
@@ -56,8 +75,5 @@ inline vs.macros/-vec3
 inline vs.macros/arr-push
 inline vs.macros/tmp-sym
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/defrecord-core" ["name" "fields" "rest"] [1 :if [2 :any "no-axiom not"] [3 :call "vs.macros/-throw-err" [4 :const :other]] [5 :if [6 :any "no-axiom not"] [7 :call "vs.macros/-throw-err" [8 :const :other]] [9 :let "type-name" [10 :any "no-axiom reader-symbol-name"] [11 :let "fsyms" [12 :call "vs.macros/field-syms" [13 :var "fields"]] [14 :let "nf" [15 :call "vs.form-runtime/formCount" [16 :var "fsyms"]] [17 :let "ctor" [18 :call "vs.macros/-sym" [19 :any "str of other than a text and a raw number"]] [20 :let "msym" [21 :call "vs.macros/tmp-sym" [22 :const :other] [23 :const 0]] [24 :let "map-args" [25 :loop [["i" [26 :const 0]] ["acc" [27 :call "vs.macros/-vec0"]]] [28 :if [29 :any "no-axiom <"] [30 :recur [31 :any "no-axiom +"] [32 :call "vs.macros/arr-push" [33 :var "acc"] [34 :call "vs.macros/-list3" [35 :call "vs.macros/-core-sym" [36 :const :other]] [37 :var "msym"] [38 :call "vs.macros/-kw" [39 :any "no-axiom reader-symbol-name"]]]]] [40 :var "acc"]]] [41 :let "fkws" [42 :loop [["i'1" [43 :const 0]] ["acc'1" [44 :call "vs.macros/-vec0"]]] [45 :if [46 :any "no-axiom <"] [47 :recur [48 :any "no-axiom +"] [49 :call "vs.macros/arr-push" [50 :var "acc'1"] [51 :call "vs.macros/-kw" [52 :any "no-axiom reader-symbol-name"]]]] [53 :var "acc'1"]]] [54 :call "vs.macros/-list4" [55 :call "vs.macros/-sym" [56 :const :other]] [57 :call "vs.macros/-make-list" [58 :call "vs.macros/-form-into" [59 :call "vs.macros/-vec3" [60 :call "vs.macros/-core-sym" [61 :const :other]] [62 :var "name"] [63 :var "fields"]] [64 :var "rest"]]] [65 :call "vs.macros/-list3" [66 :call "vs.macros/-sym" [67 :const :other]] [68 :call "vs.macros/-list3" [69 :call "vs.reader-host/sym" [70 :const :other] [71 :const :other]] [72 :call "vs.macros/-list3" [73 :call "vs.reader-host/sym" [74 :const :other] [75 :const :other]] [76 :const :other] [77 :call "vs.macros/-list2" [78 :call "vs.reader-host/sym" [79 :const :other] [80 :const :other]] [81 :call "vs.macros/-sym" [82 :var "type-name"]]]] [83 :var "fkws"]] [84 :call "vs.macros/-list1" [85 :call "vs.reader-host/sym" [86 :const :other] [87 :const :other]]]] [88 :call "vs.macros/-list4" [89 :call "vs.macros/-sym" [90 :const :other]] [91 :call "vs.macros/-sym" [92 :any "str of other than a text and a raw number"]] [93 :call "vs.macros/-vec1" [94 :var "msym"]] [95 :call "vs.macros/-list3" [96 :call "vs.reader-host/sym" [97 :const :other] [98 :const :other]] [99 :call "vs.macros/-make-list" [100 :call "vs.macros/-acc-into" [101 :call "vs.macros/-acc1" [102 :var "ctor"]] [103 :var "map-args"]]] [104 :call "vs.macros/-make-list" [105 :call "vs.macros/-acc-into" [106 :call "vs.macros/-acc2" [107 :call "vs.reader-host/sym" [108 :const :other] [109 :const :other]] [110 :var "msym"]] [111 :var "fkws"]]]]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

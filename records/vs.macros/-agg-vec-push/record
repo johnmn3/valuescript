@@ -2,20 +2,37 @@ vs-record 1
 name vs.macros/-agg-vec-push
 source src/vs/macros.vs
 span sha256:2c4c13635c12485fc764685bf1e0373edcaf20c703d3f35dab69ec1baab7cc1c 74
-module fn fn.wasm sha256:dae6d620bf5b05e2528d9bbb83683ce68d57b6be1fa01b7db67777c346f90deb 1186 kind=1
+module fn fn.wasm sha256:69df9b6327fb475205df3143eb4ff491141aae6f5dd36dbe70673e052dd9ad15 2199 kind=1
+module meta meta.wasm sha256:ee4594246a0a14396adfd1136f5e5507d3e9912e3e52e620734b386f2e8d5d2e 731 kind=0
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.form-runtime/formCount"
-leaf fn 2 "vs.macros/-fnth"
-leaf fn 3 "vs.kernel-collections/reader_accum_push"
-leaf fn 4 "vs.form-runtime/isVector"
-leaf fn 5 "vs.form-runtime/isList"
-leaf fn 6 "vs.form-runtime/makeVector"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.macros/-fnth"
+leaf fn 4 "vs.kernel-collections/reader_accum_push"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.form-runtime/isVector"
+leaf fn 7 "vs.form-runtime/isList"
+leaf fn 8 "vs.form-runtime/makeVector"
+leaf meta 0 "vs.macros/-agg-vec-push"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-agg-vec-push"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "\x01x"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-from
 inline vs.macros/-acc-push
 inline vs.macros/-make-vector
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-agg-vec-push" ["v" "x"] [1 :call "vs.macros/-make-vector" [2 :call "vs.macros/-acc-push" [3 :call "vs.macros/-acc-from" [4 :var "v"] [5 :const 0]] [6 :var "x"]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

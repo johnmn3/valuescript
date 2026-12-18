@@ -1,3 +1,5 @@
+clojure.core/merge
+list
 vs.analyzer/accumulator-1
 vs.analyzer/accumulator-2
 vs.analyzer/accumulator-3
@@ -8,4 +10,8 @@ vs.analyzer/accumulator-concat
 vs.analyzer/vs-kw
 vs.analyzer/vs-kw-map
 vs.analyzer/wit-name
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

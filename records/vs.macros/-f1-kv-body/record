@@ -1,0 +1,78 @@
+vs-record 1
+name vs.macros/-f1-kv-body
+source src/vs/macros.vs
+span sha256:aa271b5becdfae17a3549e432cb9081d0c07f1d480d21ce742a4d77f13c71cd9 2025
+module fn fn.wasm sha256:32edafe785c23b4090c80084df22deed7ff4444a19434107bd560e10d391bddb 44122 kind=1
+module clo-d97224d28667e28e clo-d97224d28667e28e.wasm sha256:34165ab49bb1c01631a9e639fa13587ce8f62b38248c7254b3b7723fcb14d837 403 kind=1 cid=clo-d97224d28667e28e capc=2 argc=2
+module meta meta.wasm sha256:3a36cf6aa758cc9e7a06daa92c13417d068dc254ef5bebefa87b2f2c5b7cdc63 758 kind=0
+leaf fn 0 "vs.macros/-fnth"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.macros/-f1-kv-apply"
+leaf fn 5 "vs.kernel-collections/reader_accum_new"
+leaf fn 6 "vs.kernel-collections/reader_accum_push"
+leaf fn 7 "vs.form-runtime/isVector"
+leaf fn 8 "vs.form-runtime/isList"
+leaf fn 9 "vs.form-runtime/makeVector"
+leaf fn 10 "vs.macros/-f1-apply"
+leaf fn 11 "ky"
+leaf fn 12 "__f"
+leaf fn 13 "_"
+leaf fn 14 "str"
+leaf fn 15 "vs.reader-host/sym"
+leaf fn 16 "clo-d97224d28667e28e"
+leaf fn 17 "map"
+leaf fn 18 "vs.macros/-strict-eq"
+leaf fn 19 "vs.macros/-f1-kv-body"
+leaf fn 20 "let"
+leaf fn 21 "vs.form-runtime/makeList"
+leaf fn 22 "keep"
+leaf fn 23 "if"
+leaf fn 24 "nil?"
+leaf fn 25 "clojure.core"
+leaf fn 26 "filter"
+leaf fn 27 "remove"
+leaf fn 28 "take-while"
+leaf fn 29 "reduced"
+leaf fn 30 "vs.macros/-f1-beta"
+leaf fn 31 "vs.macros/-f1-kv-call"
+leaf fn 32 "push"
+leaf fn 33 "rt-accpush"
+leaf fn 34 "vs.core"
+leaf fn 35 "sink"
+leaf fn 36 "tag"
+leaf fn 37 "vs.core/num-add"
+leaf clo-d97224d28667e28e 0 "vs.core/num-add"
+leaf clo-d97224d28667e28e 1 "vs.macros/-f1-kv-body"
+leaf meta 0 "vs.macros/-f1-kv-body"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-f1-kv-body"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01kc"
+leaf meta 10 "\x01j"
+leaf meta 11 "\x01entry?"
+leaf meta 12 "\x01y"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.macros/-core-sym
+inline vs.macros/-f1-tj
+inline vs.macros/-list2
+inline vs.macros/-list3
+inline vs.macros/-list4
+inline vs.macros/-sym
+inline vs.macros/-val-eq
+inline vs.macros/-vec1
+inline vs.macros/-vec2
+type 1 [:all [t0 t1] [] [:fn [[t0 :string [:or :boolean :nil] [:any [:no-summary "vs.reader-host/sym"]]] [:or :nil t1]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

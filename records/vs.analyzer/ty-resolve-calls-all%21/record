@@ -2,15 +2,16 @@ vs-record 1
 name vs.analyzer/ty-resolve-calls-all!
 source src/vs/analyzer.vs
 span sha256:44c939a5d6d6c9da5e456155ba885a25cd0b6256cb958347ff6c206287e226c8 471
-module fn fn.wasm sha256:5ebe187cfe7bbd523607ce9f6b44002a4ce8dd7ec91c158334953399ace48a31 1796 kind=1
-module clo-d0c8b5c8ff3b289f clo-d0c8b5c8ff3b289f.wasm sha256:d4b71ba42ab4dbfda985e6906c962d3ce3eec54aa5aa8f523adff8e682e92ec1 477 kind=1 cid=clo-d0c8b5c8ff3b289f capc=0 argc=2
-module clo-efd45f3565a4448b clo-efd45f3565a4448b.wasm sha256:fe28f3327998870149e2c51b43929f34ed0001988ed911c3846c8a9d14178f49 477 kind=1 cid=clo-efd45f3565a4448b capc=0 argc=2
+module fn fn.wasm sha256:22a2a892f459643872bc0880685323b3caf6e47bf400824f5f4191143750e531 1989 kind=1
+module clo-bbecb33dca0f5e21 clo-bbecb33dca0f5e21.wasm sha256:400a9c42f25c630938920676a24063eee83de68c9a33b0ecc0688526afdc53b0 515 kind=1 cid=clo-bbecb33dca0f5e21 capc=0 argc=2
+module clo-19237d2653109c55 clo-19237d2653109c55.wasm sha256:333ccfb91e7ed8030dcc2197e1048f0a55845e151a346066f18cc7e4ed17ffa8 515 kind=1 cid=clo-19237d2653109c55 capc=0 argc=2
+module meta meta.wasm sha256:413057bd32d53acb36ab6a482e6b6ae8065025bdd80cf6339aed8cb0c4f1ef56 683 kind=0
 leaf fn 0 "vs.analyzer/ty-pend"
-leaf fn 1 "clo-d0c8b5c8ff3b289f"
+leaf fn 1 "clo-bbecb33dca0f5e21"
 leaf fn 2 "reduce"
-leaf fn 3 "count"
-leaf fn 4 "less-than"
-leaf fn 5 "clo-efd45f3565a4448b"
+leaf fn 3 "vs.core/rt-count-raw"
+leaf fn 4 "vs.core/char-count"
+leaf fn 5 "clo-19237d2653109c55"
 leaf fn 6 "vs.analyzer/ty-preds"
 leaf fn 7 "lookup-value"
 leaf fn 8 "reset!"
@@ -23,21 +24,33 @@ leaf fn 14 "vs.analyzer/ty-gz-pre"
 leaf fn 15 "vs.core/rt-kvec?"
 leaf fn 16 "seq"
 leaf fn 17 "first"
-leaf fn 18 "nth"
-leaf fn 19 "vs.analyzer/ty-resolve-call!"
-leaf fn 20 "next"
-leaf clo-d0c8b5c8ff3b289f 0 "nth"
-leaf clo-d0c8b5c8ff3b289f 1 ":Call"
-leaf clo-d0c8b5c8ff3b289f 2 "values-equal"
-leaf clo-d0c8b5c8ff3b289f 3 "conj"
-leaf clo-efd45f3565a4448b 0 "nth"
-leaf clo-efd45f3565a4448b 1 ":Call"
-leaf clo-efd45f3565a4448b 2 "values-equal"
-leaf clo-efd45f3565a4448b 3 "conj"
+leaf fn 18 "vs.core/rt-lng-bits"
+leaf fn 19 "nth"
+leaf fn 20 "vs.analyzer/ty-resolve-call!"
+leaf fn 21 "next"
+leaf clo-bbecb33dca0f5e21 0 "nth"
+leaf clo-bbecb33dca0f5e21 1 ":Call"
+leaf clo-bbecb33dca0f5e21 2 "vs.core/num-equals"
+leaf clo-bbecb33dca0f5e21 3 "conj"
+leaf clo-19237d2653109c55 0 "nth"
+leaf clo-19237d2653109c55 1 ":Call"
+leaf clo-19237d2653109c55 2 "vs.core/num-equals"
+leaf clo-19237d2653109c55 3 "conj"
+leaf meta 0 "vs.analyzer/ty-resolve-calls-all!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-resolve-calls-all!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mono"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-set-preds!
 type 1 [:all [t0] [[:Get t0 :nil :nil]] [:fn [[t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-resolve-calls-all!" ["mono"] [1 :loop [["guard" [2 :const 0]]] [3 :let "ps" [4 :call "vs.analyzer/ty-pend"] [5 :let "calls" [6 :any "no-axiom reduce"] [7 :if [8 :if [9 :any "no-axiom <"] [10 :any "no-axiom <"] [11 :const :false]] [12 :let "_" [13 :call "vs.analyzer/ty-set-preds!" [14 :any "no-axiom reduce"]] [15 :let "_'1" [16 :let "_'2" [17 :loop [["doseq__0" [18 :let "doseq-c__0" [19 :var "calls"] [20 :if [21 :any "no-axiom vs.core/rt-kvec?"] [22 :if [23 :any "no-axiom clojure.core/<"] [24 :var "doseq-c__0"] [25 :const nil]] [26 :any "no-axiom clojure.core/seq"]]]] ["doseq-i__0" [27 :if [28 :any "no-axiom vs.core/rt-kvec?"] [29 :const 0] [30 :const -1]]] ["doseq-n__0" [31 :if [32 :any "no-axiom clojure.core/<"] [33 :const 0] [34 :any "no-axiom clojure.core/count"]]]] [35 :if [36 :var "doseq__0"] [37 :let "c" [38 :if [39 :any "no-axiom clojure.core/<"] [40 :any "no-axiom clojure.core/first"] [41 :any "no-axiom clojure.core/nth"]] [42 :let "_'3" [43 :call "vs.analyzer/ty-resolve-call!" [44 :var "mono"] [45 :var "c"]] [46 :recur [47 :if [48 :any "no-axiom clojure.core/<"] [49 :any "no-axiom clojure.core/next"] [50 :if [51 :any "no-axiom clojure.core/<"] [52 :var "doseq__0"] [53 :const nil]]] [54 :if [55 :any "no-axiom clojure.core/<"] [56 :const -1] [57 :any "no-axiom clojure.core/+"]] [58 :var "doseq-n__0"]]]] [59 :const nil]]] [60 :const nil]] [61 :recur [62 :any "no-axiom +"]]]] [63 :const nil]]]]]]
-cost none :callee 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

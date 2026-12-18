@@ -2,19 +2,33 @@ vs-record 1
 name vs.analyzer/sd-str-call?
 source src/vs/analyzer.vs
 span sha256:bba25537ddb6ecd419cdb2870cfacc62b3a852566eef51549f9b1f2f9a2a9a8a 359
-module fn fn.wasm sha256:4196fdfd5abed08876c284905b3b09d445415cb9170a405b7e536ff060affd27 1466 kind=1
+module fn fn.wasm sha256:a26a40572abd6b0625453b3b69fee7a99450f919c0cceeb60421af7d910c1a58 1280 kind=1
+module meta meta.wasm sha256:249f9e3bbce3070c0693eac5ef8ff77c17091a716adf739a921ac4fc30da92d6 709 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "str"
 leaf fn 3 "vs.analyzer/sbv-core-fn-head?"
 leaf fn 4 "vs.analyzer/java-lowering?"
-leaf fn 5 "vs.analyzer-scope/nsc-lang?"
-leaf fn 6 "--vs-java"
-leaf fn 7 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 5 "--vs-java"
+leaf fn 6 "vs.analyzer-scope/nsc-defs-has?"
+leaf meta 0 "vs.analyzer/sd-str-call?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sd-str-call?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01head"
+leaf meta 10 "\x01form"
+leaf meta 11 "\x01scope"
+leaf meta 12 "\x01ns"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/gd-site?
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 [:or :nil t2] [:or :nil t3]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/sd-str-call?" ["head" "form" "scope" "ns"] [1 :if [2 :any "no-axiom ="] [3 :if [4 :call "vs.analyzer/sbv-core-fn-head?" [5 :var "head"] [6 :const :other] [7 :var "scope"] [8 :var "ns"]] [9 :if [10 :call "vs.analyzer/gd-site?" [11 :var "ns"]] [12 :if [13 :call "vs.analyzer-scope/nsc-defs-has?" [14 :var "ns"] [15 :const :other]] [16 :const :false] [17 :if [18 :any "no-axiom nil?"] [19 :any "no-axiom not"] [20 :const :true]]] [21 :const :false]] [22 :const :false]] [23 :const :false]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t2]] :boolean]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

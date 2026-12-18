@@ -1,15 +1,26 @@
 vs-record 1
 name vs.core/prog--clojure-repl--pst--0
 source src/vs/core.vs
-span sha256:f10b188da05b476ed1ba482a20efc4b66486f9310a97545d93a7406790d8b62f 88
+span sha256:f625d6e69aba802c5f12fce3c162da7b9f82004b1afea1e4288da8e7343c0d15 104
 module fn fn.wasm sha256:40fc955a3d6979eb3f1c7c4b53bafe847a5ec3a531762f167666fd66f16c4edf 421 kind=1
+module meta meta.wasm sha256:c6a23c32e30aec38736e2df99e12d66e84fbf8459f3041a4ccac5324d62635fb 666 kind=0
 leaf fn 0 "*e"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/rt-dyn"
 leaf fn 3 "vs.core/prog--clojure-repl--pst--1"
+leaf meta 0 "vs.core/prog--clojure-repl--pst--0"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--clojure-repl--pst--0"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-nil"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--clojure-repl--pst--0" [] [1 :any "no-axiom vs.core/prog--clojure-repl--pst--1"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

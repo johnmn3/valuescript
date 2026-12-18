@@ -1,28 +1,44 @@
 vs-record 1
 name vs.core/child-ref-sha
 source src/vs/core.vs
-span sha256:a1d22118d351f9c11b070859c063a1ac48d143e7dbdd362f5cc746f9a127578e 126
-module fn fn.wasm sha256:04ce43cc9f27f3eb7c5cc3bef518cee92d76d6d66150b5cec59ee0531c4ea2d6 1169 kind=1
+span sha256:befbc6a629c776772aa5dee5c6efba764beddda5de19882ef29641d9c3316e0b 134
+module fn fn.wasm sha256:5d187368d5bc087ed7abcfcd791146371bdb575fe5fed47509dd95e4013121e0 1132 kind=1
+module meta meta.wasm sha256:104087968f56f686a741368e16980dd9210aebb1e9f646b4d8e66f64da76bf33 668 kind=0
 leaf fn 0 "vs.core/rt-extcid-core"
-leaf fn 1 "vs.core/rt-kstat-slot"
-leaf fn 2 "vs.core/rt-kstat-at"
-leaf fn 3 "vs.core/rt-kstat-free"
-leaf fn 4 "vs.core/rt-map0"
-leaf fn 5 "\x02:vs-type"
-leaf fn 6 "java.lang.IllegalArgumentException"
-leaf fn 7 "vs.core/rt-passoc"
-leaf fn 8 "\x02:message"
-leaf fn 9 "child-sha: the vector has no trie child (a vector of 32 or fewer elements is one tail)"
-leaf fn 10 "throw-error"
-leaf fn 11 "vs.core/prog-h-kstat-bytes"
-leaf fn 12 "vs.core/rt-lng-bits"
-leaf fn 13 "vs.core/num-double"
+leaf fn 1 "vs.core/num-add"
+leaf fn 2 "vs.core/rt-kstat-slot"
+leaf fn 3 "vs.core/rt-kstat-at"
+leaf fn 4 "vs.core/rt-kstat-free"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/rt-map0"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "java.lang.IllegalArgumentException"
+leaf fn 9 "vs.core/rt-passoc"
+leaf fn 10 "\x02:message"
+leaf fn 11 "child-sha: the vector has no trie child (a vector of 32 or fewer elements is one tail)"
+leaf fn 12 "throw-error"
+leaf fn 13 "vs.core/num-mul"
+leaf fn 14 "vs.core/prog-h-kstat-bytes"
+leaf fn 15 "vs.core/rt-lng-bits"
+leaf fn 16 "vs.core/num-double"
+leaf meta 0 "vs.core/child-ref-sha"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01child-ref-sha"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "\x01i"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-child-ref
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add :long t2 t3] [:Arith :mul [:any [:no-summary "vs.core/rt-extcid-core"]] t1 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-accvec"]]]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/child-ref-sha" ["v" "i"] [1 :let "s" [2 :any "no-axiom vs.core/prog-h-child-ref"] [3 :let "r" [4 :any "no-axiom vs.core/prog-h-kstat-bytes"] [5 :let "_" [6 :any "no-axiom vs.core/rt-kstat-free"] [7 :var "r"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

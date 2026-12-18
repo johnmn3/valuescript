@@ -1,48 +1,48 @@
 == fn
 vs-pos 1 relative
-b0+11 2 4 12 4 22 vs.wasm.backend/cx-mb
-b0+21 2 4 3 13 147
-b0+23 2 5 14 5 30
-b0+29 2 5 9 5 31
-b0+190 2 5 5 13 146
-b0+192 2 6 7 6 74 vs.wasm.backend/gap!
-b0+415 2 5 5 13 146
-b0+416 2 7 18 7 33
-b0+422 2 7 7 13 145
-b0+424 2 7 39 7 57
-b0+430 2 7 7 13 145
-b0+432 2 9 11 9 21
-b0+466 2 8 9 13 144 cond
-b0+468 2 9 31 9 63
-b0+474 2 9 22 9 74
-b0+484 2 8 9 13 144 cond
-b0+485 2 10 11 10 21
-b0+519 2 8 9 13 144 cond
-b0+521 2 10 22 10 85 vs.wasm.backend/gap!
-b0+744 2 8 9 13 144 cond
-b0+745 2 12 38 12 48
-b0+835 2 12 32 12 111 cond
-b0+837 2 12 49 12 63
-b0+841 2 12 32 12 111 cond
-b0+842 2 12 64 12 74
-b0+932 2 12 32 12 111 cond
-b0+934 2 12 75 12 89
-b0+938 2 12 32 12 111 cond
-b0+939 2 12 96 12 110
-b0+943 2 12 32 12 111 cond
-b0+945 2 12 20 13 132 vs.wasm.backend/call-fi
-b0+947 2 13 37 13 56
-b0+953 2 13 57 13 130
-b0+955 2 13 77 13 129
-b0+965 2 13 57 13 130
-b0+969 2 13 21 13 131
-b0+973 2 12 20 13 132 vs.wasm.backend/call-fi
-b0+989 2 12 11 13 143
-b0+999 2 8 9 13 144 cond
-b0+1001 2 5 5 13 146
-b0+1002 0 0 0 0 0
+b0+37 2 4 12 4 22 vs.wasm.backend/cx-mb
+b0+47 2 4 3 13 147
+b0+49 2 5 14 5 30
+b0+55 2 5 9 5 31
+b0+216 2 5 5 13 146
+b0+218 2 6 7 6 74 vs.wasm.backend/gap!
+b0+955 2 5 5 13 146
+b0+956 2 7 18 7 33
+b0+962 2 7 7 13 145
+b0+964 2 7 39 7 57 vs.jit-wasm/new-argc
+b0+1125 2 7 7 13 145
+b0+1127 2 9 11 9 21
+b0+1217 2 8 9 13 144 cond
+b0+1219 2 9 31 9 63 vs.compiler-utils/dsl-list1
+b0+1225 2 9 22 9 74 vs.compiler-utils/pair
+b0+1243 2 8 9 13 144 cond
+b0+1244 2 10 11 10 21
+b0+1334 2 8 9 13 144 cond
+b0+1336 2 10 22 10 85 vs.wasm.backend/gap!
+b0+2073 2 8 9 13 144 cond
+b0+2074 2 12 38 12 48
+b0+2421 2 12 32 12 111 cond
+b0+2423 2 12 49 12 63
+b0+2427 2 12 32 12 111 cond
+b0+2428 2 12 64 12 74
+b0+2775 2 12 32 12 111 cond
+b0+2777 2 12 75 12 89
+b0+2781 2 12 32 12 111 cond
+b0+2782 2 12 96 12 110
+b0+2786 2 12 32 12 111 cond
+b0+2788 2 12 20 13 132 vs.wasm.backend/call-fi
+b0+2790 2 13 37 13 56 vs.compiler-utils/dsl-list1
+b0+2796 2 13 21 13 131 vs.compiler-utils/form-concat
+b0+2798 2 13 77 13 129
+b0+2808 2 13 57 13 130 vs.compiler-utils/form-range
+b0+3489 2 13 21 13 131 vs.compiler-utils/form-concat
+b0+4863 2 12 20 13 132 vs.wasm.backend/call-fi
+b0+4879 2 12 11 13 143 vs.compiler-utils/pair
+b0+4897 2 8 9 13 144 cond
+b0+4899 2 5 5 13 146
+b0+4900 0 0 0 0 0
 == clo-f85ba899f9e87c1b
 vs-pos 1 relative
-b0+11 2 13 104 13 123
-b0+19 2 13 85 13 128 vs.wasm.backend/d-host-operand
-b0+35 0 0 0 0 0
+b0+11 2 13 104 13 123 vs.jit-wasm/new-arg
+b0+120 2 13 85 13 128 vs.wasm.backend/d-host-operand
+b0+136 0 0 0 0 0

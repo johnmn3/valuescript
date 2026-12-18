@@ -1,9 +1,16 @@
 == fn
 vs-pos 1 relative
-b0+11 2 2 3 3 51
-b0+58 2 3 9 3 22 vs.core/lazy-seq?
-b0+358 2 3 5 3 50
-b0+360 2 3 30 3 46 vs.core/lazy-realize
-b0+436 2 3 5 3 50
-b0+468 2 2 3 3 51
-b0+469 0 0 0 0 0
+b0+110 2 2 3 3 51
+b0+157 2 3 9 3 22 vs.core/lazy-seq?
+b0+457 2 3 5 3 50
+b0+459 2 3 30 3 46 vs.core/lazy-realize
+b0+535 2 3 5 3 50
+b0+567 2 2 3 3 51
+b0+568 0 0 0 0 0
+b0+569 2 2 3 3 51
+b0+616 2 3 9 3 22 vs.core/lazy-seq?
+b0+916 2 3 5 3 50
+b0+918 2 3 30 3 46 vs.core/lazy-realize
+b0+994 2 3 5 3 50
+b0+1026 2 2 3 3 51
+b0+1027 0 0 0 0 0

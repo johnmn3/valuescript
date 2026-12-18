@@ -1,5 +1,5 @@
-=
-count
+clojure.core/merge
+list
 nth
 vs.compiler-utils/dsl-list*
 vs.compiler-utils/dsl-list2
@@ -9,6 +9,13 @@ vs.compiler-utils/form-concat
 vs.compiler-utils/form-conj
 vs.compiler-utils/form-range
 vs.compiler-utils/pair
+vs.core/char-count
+vs.core/num-equals
+vs.core/prog-h-def-meta!
+vs.core/rt-drop-own
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.jit-wasm/call-arg
 vs.jit-wasm/uni-callee-name
 vs.jit-wasm/w5-door-site!

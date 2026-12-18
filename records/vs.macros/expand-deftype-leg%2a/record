@@ -3,13 +3,28 @@ name vs.macros/expand-deftype-leg*
 source src/vs/macros.vs
 span sha256:eec2983131f040a67fe3f846ae6f8f852695b6c796201a119741f26abb2203fd 136
 module fn fn.wasm sha256:6649154539c379fe2bbc5173846f5f0cad6e7dcf0fa3a6116889eb45e3c43bd7 427 kind=1
+module meta meta.wasm sha256:78412efe1e397d3882a6556def2c835847b2c94f7227b92d777321708ac62bda 721 kind=0
 leaf fn 0 "cell"
 leaf fn 1 "vs.cljs"
 leaf fn 2 "vs.reader-host/sym"
 leaf fn 3 "vs.macros/expand-deftype-leg-k*"
+leaf meta 0 "vs.macros/expand-deftype-leg*"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01expand-deftype-leg*"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01qname"
+leaf meta 10 "\x01tname"
+leaf meta 11 "\x01form"
+leaf meta 12 "\x01mut"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Join t0 :string :string]] [:fn [[t0 :string t1 t2] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/expand-deftype-leg*" ["qname" "tname" "form" "mut"] [1 :call "vs.macros/expand-deftype-leg-k*" [2 :var "qname"] [3 :var "tname"] [4 :var "form"] [5 :var "mut"] [6 :const 2] [7 :call "vs.reader-host/sym" [8 :const :other] [9 :const :other]]]]
-cost none :callee 7
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,19 +2,38 @@ vs-record 1
 name vs.analyzer/ty-gz-scheme
 source src/vs/analyzer.vs
 span sha256:f8a0ff0369b5b144318b62b157034908d2ea8cc43fc284b6dde2b291f2aba027 842
-module fn fn.wasm sha256:ea827c0eb896fb9073841a3c336b2f2c9376a0649084ff1a6255254eca1fef4e 1594 kind=1
-leaf fn 0 "count"
-leaf fn 1 "nth"
-leaf fn 2 "conj"
-leaf fn 3 "vs.core/rt-supersede"
-leaf fn 4 "get"
-leaf fn 5 "values-equal"
-leaf fn 6 "assoc"
-leaf fn 7 "vs.core/rt-vec-lit"
-leaf fn 8 ":all"
+module fn fn.wasm sha256:f15076f350c5a0dac2da5fdfbb5848111b272b498a6586b60da151fdc7ca4504 4394 kind=1
+module meta meta.wasm sha256:7f088d580a7832658ff9bc72ebac86578d516ed5e93b5ac548987fbde3e42e51 737 kind=0
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "nth"
+leaf fn 4 "conj"
+leaf fn 5 "vs.core/rt-supersede"
+leaf fn 6 "get"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "assoc"
+leaf fn 9 "vs.core/rt-vec-lit"
+leaf fn 10 ":all"
+leaf meta 0 "vs.analyzer/ty-gz-scheme"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-gz-scheme"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ps0"
+leaf meta 10 "\x01vss"
+leaf meta 11 "\x01kept"
+leaf meta 12 "\x01vl"
+leaf meta 13 "\x01bvars"
+leaf meta 14 "\x01body"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Conj t7 t8 t9] [:Counted t10] [:Counted t2] [:Join [:tuple] t9 t7] [:Join t5 [:tuple :string [:any [:no-instance :Seqable "[:tuple t0 t1]"]] t7 t5] t6] [:Seqable t0 t8] [:Seqable t1 t10] [:Seqable t10 t11] [:Seqable t2 :long]] [:fn [[t0 t1 t2 t3 t4 t5] t6]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-gz-scheme" ["ps0" "vss" "kept" "vl" "bvars" "body"] [1 :let "keep" [2 :loop [["k" [3 :const 0]] ["a" [4 :op "vector" []]]] [5 :if [6 :any "no-axiom <"] [7 :recur [8 :any "no-axiom +"] [9 :any "conj-receiver"]] [10 :var "a"]]] [11 :let "qv" [12 :loop [["k'1" [13 :const 0]] ["seen" [14 :var "vl"]] ["q" [15 :var "bvars"]]] [16 :if [17 :any "no-axiom <"] [18 :let "vs" [19 :any "dom nth"] [20 :let "st" [21 :loop [["j" [22 :const 0]] ["sn" [23 :var "seen"]] ["qq" [24 :var "q"]]] [25 :if [26 :any "no-axiom <"] [27 :let "v" [28 :any "dom nth"] [29 :if [30 :any "no-axiom ="] [31 :recur [32 :any "no-axiom +"] [33 :var "sn"] [34 :var "qq"]] [35 :if [36 :any "no-axiom ="] [37 :recur [38 :any "no-axiom +"] [39 :var "sn"] [40 :var "qq"]] [41 :recur [42 :any "no-axiom +"] [43 :any "no-axiom assoc"] [44 :any "conj-receiver"]]]]] [45 :op "vector" ["any" "any"] [46 :var "sn"] [47 :var "qq"]]]] [48 :recur [49 :any "no-axiom +"] [50 :any "dom nth"] [51 :any "dom nth"]]]] [52 :var "q"]]] [53 :if [54 :any "no-axiom ="] [55 :var "body"] [56 :op "vector" ["any" "any" "any" "any"] [57 :const :other] [58 :var "qv"] [59 :var "keep"] [60 :var "body"]]]]]]
-cost none :any 6
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

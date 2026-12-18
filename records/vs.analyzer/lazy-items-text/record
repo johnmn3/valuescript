@@ -1,0 +1,33 @@
+vs-record 1
+name vs.analyzer/lazy-items-text
+source src/vs/analyzer.vs
+span sha256:762b4252d7a1af4ee658aacfdb9950d995b9be15958bd26012dc0527e083df8f 275
+module fn fn.wasm sha256:fd1d2a05084f604b560fa81245b53c36bbf7a8d549191c44326c60ae2048a408 1879 kind=1
+module meta meta.wasm sha256:5d03683697932a8138cc9d85dab71b221587814d95ed46283f474bc507ac2f49 712 kind=0
+leaf fn 0 "form-count"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/lazy-const-text"
+leaf fn 5 "str"
+leaf fn 6 " "
+leaf meta 0 "vs.analyzer/lazy-items-text"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lazy-items-text"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "\x01open"
+leaf meta 11 "\x01close"
+leaf meta 12 "\x01q?"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0 :string :string [:or :boolean :nil]] [:or :nil :string]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

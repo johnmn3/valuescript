@@ -3,6 +3,7 @@ name vs.analyzer/ty-set-preds!
 source src/vs/analyzer.vs
 span sha256:77747f8d863b51167e3bde53fe841e98201322f66e1ac1a4908a769b18c1f58f 181
 module fn fn.wasm sha256:3167b464ff4d2d400513bc601ef963d44b7f2893d3faac0ff787e2b24e82a942 644 kind=1
+module meta meta.wasm sha256:8dd0a934f3e56a912cca73f69f7f3f4f5539f45252c00ecc5cf54092bc4f4b0d 668 kind=0
 leaf fn 0 "vs.analyzer/ty-preds"
 leaf fn 1 "lookup-value"
 leaf fn 2 "reset!"
@@ -12,9 +13,20 @@ leaf fn 5 "vs.analyzer/ty-seen"
 leaf fn 6 "vs.analyzer/ty-quiet"
 leaf fn 7 "vs.analyzer/ty-settled"
 leaf fn 8 "vs.analyzer/ty-gz-pre"
+leaf meta 0 "vs.analyzer/ty-set-preds!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-set-preds!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01preds"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:tuple]] :nil]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-set-preds!" ["preds"] [1 :let "_" [2 :any "dom reset!"] [3 :let "_'1" [4 :any "dom reset!"] [5 :let "_'2" [6 :any "dom reset!"] [7 :let "_'3" [8 :any "dom reset!"] [9 :let "_'4" [10 :any "dom reset!"] [11 :let "_'5" [12 :any "dom reset!"] [13 :any "dom reset!"]]]]]]]]
-cost none :any 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

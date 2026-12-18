@@ -1,13 +1,25 @@
 vs-record 1
 name vs.core/prog--partition-by--1
 source src/vs/core.vs
-span sha256:74777f2a22e2e603fa2c2ec213cdef95a75bdd265352c6d3ae0bf775383340ea 66
+span sha256:485a9bcfb00a153b0649529897a230d6cb9520e1860dea38088a26716e16f09a 74
 module fn fn.wasm sha256:af73d1784868bbf461d292f6152cf8877b5f17adb1cb5675879e962a1164023b 384 kind=1
+module meta meta.wasm sha256:8a8fc9485412faeac0a4cd1b3c96b13dfb15f7df84bba467332af8d3c852ecc3 672 kind=0
 leaf fn 0 "vs.core/rt-xf-new"
 leaf fn 1 "vs.core/prog-h-xf-face"
+leaf meta 0 "vs.core/prog--partition-by--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--partition-by--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-xf-callable"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--partition-by--1" ["f"] [1 :any "no-axiom vs.core/prog-h-xf-face"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

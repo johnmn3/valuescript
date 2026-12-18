@@ -1,5 +1,8 @@
+clojure.core/merge
+list
 vs.core/prog--str--2
 vs.core/prog-h-aset-coerce
+vs.core/prog-h-def-meta!
 vs.core/prog-h-ea-aset
 vs.core/prog-h-ea?
 vs.core/prog-h-throwable
@@ -8,6 +11,9 @@ vs.core/rt-acc?
 vs.core/rt-aset-door
 vs.core/rt-idx
 vs.core/rt-jstype
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
 vs.core/rt-same?
 vs.core/rt-store!
+vs.core/rt-var-of-fn
 vs.macros/defn-core

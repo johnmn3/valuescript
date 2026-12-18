@@ -2,31 +2,47 @@ vs-record 1
 name vs.analyzer/try-refusal
 source src/vs/analyzer.vs
 span sha256:e9a74ad131af536b0a20f62bbca022c8240b150cfe2615c379270c49b4402ef5 1176
-module fn fn.wasm sha256:a4b7586abcf7d937bc313b896baf5ce4c63a5fca753ce9f0ab734ac184698c16 5824 kind=1
+module fn fn.wasm sha256:3863992c7ae02eb5efd1f5773cdb9b3fc8fc5659d918984bbdcce29eb0eee8aa 6260 kind=1
+module meta meta.wasm sha256:e937bfd5ab0cb9801096f9f9840c52165e56daa3ba7d8852486d7b0cf0458a51 692 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "greater-than"
-leaf fn 3 "catch"
-leaf fn 4 "values-equal"
-leaf fn 5 "finally"
-leaf fn 6 "finally clause must be last in try expression"
-leaf fn 7 "vs.analyzer/try-default-catch?"
-leaf fn 8 "vs.analyzer/catch-class-name"
-leaf fn 9 "vs.analyzer/catch-predicate?"
-leaf fn 10 "Unable to resolve classname: "
-leaf fn 11 "null"
-leaf fn 12 "/"
-leaf fn 13 "str"
-leaf fn 14 ":"
-leaf fn 15 "name"
-leaf fn 16 "Bad binding form, expected symbol, got: "
-leaf fn 17 "Can't bind qualified name:"
-leaf fn 18 "Only catch or finally clause can follow catch in try expression"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.core/num-gt"
+leaf fn 5 "catch"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "finally"
+leaf fn 8 "finally clause must be last in try expression"
+leaf fn 9 "vs.analyzer/try-default-catch?"
+leaf fn 10 "vs.analyzer/catch-class-name"
+leaf fn 11 "vs.analyzer/catch-predicate?"
+leaf fn 12 "Unable to resolve classname: "
+leaf fn 13 "null"
+leaf fn 14 "/"
+leaf fn 15 "str"
+leaf fn 16 ":"
+leaf fn 17 "name"
+leaf fn 18 "Bad binding form, expected symbol, got: "
+leaf fn 19 "Can't bind qualified name:"
+leaf fn 20 "Only catch or finally clause can follow catch in try expression"
+leaf meta 0 "vs.analyzer/try-refusal"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01try-refusal"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/try-op
 inline vs.analyzer/try-show
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:or :nil :string]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/try-refusal" ["form" "scope" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 1]] ["caught" [5 :const :false]] ["fin" [6 :const :false]]] [7 :if [8 :any "no-axiom <"] [9 :let "f" [10 :any "no-axiom form-nth"] [11 :let "op" [12 :call "vs.analyzer/try-op" [13 :var "f"]] [14 :if [15 :var "fin"] [16 :const :other] [17 :if [18 :any "no-axiom ="] [19 :recur [20 :any "no-axiom +"] [21 :var "caught"] [22 :const :true]] [23 :if [24 :any "no-axiom ="] [25 :let "t" [26 :if [27 :any "no-axiom >"] [28 :any "no-axiom form-nth"] [29 :const nil]] [30 :let "b" [31 :if [32 :any "no-axiom >"] [33 :any "no-axiom form-nth"] [34 :const nil]] [35 :if [36 :any "no-axiom not"] [37 :any "str of other than a text and a raw number"] [38 :if [39 :any "no-axiom not"] [40 :any "str of other than a text and a raw number"] [41 :if [42 :any "no-axiom not"] [43 :any "str of other than a text and a raw number"] [44 :recur [45 :any "no-axiom +"] [46 :const :true] [47 :var "fin"]]]]]]] [48 :if [49 :var "caught"] [50 :const :other] [51 :recur [52 :any "no-axiom +"] [53 :var "caught"] [54 :var "fin"]]]]]]]] [55 :const nil]]]]]
-cost none :any 2
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t1] [:or :nil :string]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

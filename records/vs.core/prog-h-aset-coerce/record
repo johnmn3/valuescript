@@ -1,14 +1,28 @@
 vs-record 1
 name vs.core/prog-h-aset-coerce
 source src/vs/core.vs
-span sha256:0081fc6ab3c7b8a08bf2f9d7d2df8ce4be6545f93afd4995bf23c62597512b7a 121
-module fn fn.wasm sha256:de96aa19a8600471facac35d5ec63c0238ed7d7d0d2b917dca95cf7ece072606 562 kind=1
+span sha256:72bca341598c41f1c90140c804d53a558d309422ce053956bc3595ec5ef0c82f 129
+module fn fn.wasm sha256:70821a711cbeb411ebacd36e3727b0ec23549d5aefbf04a3bf2215db09b7c31c 659 kind=1
+module meta meta.wasm sha256:a497fa419d299a0ed6cc9f32b0aa511ecf4bcc51b64716f8debb8b2967c3b02c 678 kind=0
 leaf fn 0 "vs.core/rt-arr-kind"
-leaf fn 1 "less-than"
-leaf fn 2 "vs.core/prog-h-arr-coerce"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.core/prog-h-arr-coerce"
+leaf meta 0 "vs.core/prog-h-aset-coerce"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-aset-coerce"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01v"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/num-ubyte"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-aset-coerce" ["a" "v"] [1 :let "k" [2 :any "no-axiom vs.core/rt-arr-kind"] [3 :if [4 :if [5 :any "no-axiom >"] [6 :any "no-axiom <"] [7 :const :false]] [8 :any "no-axiom vs.core/prog-h-arr-coerce"] [9 :var "v"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

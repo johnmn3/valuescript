@@ -1,11 +1,12 @@
 vs-record 1
 name vs.analyzer/cljs-letfn-form
 source src/vs/analyzer.vs
-span sha256:58f7616edc1ccc48cc24d477e0dcd28c00d90100bf3d659212fb24e2d07eb161 371
-module fn fn.wasm sha256:ff15bc680322c0ea5a3699700d20c9cfc62c5ebdcd0962bf47e3c13a4b63f78e 2020 kind=1
+span sha256:17b7a9e84c2073a8574fcfb38ca93cd08b5c07364cac82b7c6430fefcb4d2f88 419
+module fn fn.wasm sha256:dfd40b15dd7b9ce824318c3f1f608addecd802e0989b2de96ae002b382484c81 2666 kind=1
+module meta meta.wasm sha256:b6f4d1bf73fe1724cf28477d3a11fd19f116612d3988f80a8165285f2641ca21 671 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.analyzer/cljs-letfn-fn"
 leaf fn 4 "vs.analyzer/reader-accum-new"
 leaf fn 5 "vs.analyzer/reader-accum-push"
@@ -13,13 +14,26 @@ leaf fn 6 "vs.analyzer/make-vector"
 leaf fn 7 "vs.analyzer/cljs-letfn-bindings"
 leaf fn 8 "let*"
 leaf fn 9 "vs.analyzer/reader-symbol"
-leaf fn 10 "vs.analyzer/make-list"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/cljs-letfn-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cljs-letfn-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/form-slice
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cljs-letfn-form" ["form"] [1 :let "specs" [2 :any "no-axiom form-nth"] [3 :let "bvec" [4 :if [5 :any "no-axiom ="] [6 :call "vs.analyzer/make-vector" [7 :call "vs.analyzer/accumulator-2" [8 :any "no-axiom form-nth"] [9 :call "vs.analyzer/cljs-letfn-fn" [10 :any "no-axiom form-nth"]]]] [11 :call "vs.analyzer/make-vector" [12 :call "vs.analyzer/cljs-letfn-bindings" [13 :var "specs"]]]] [14 :call "vs.analyzer/make-list" [15 :call "vs.analyzer/__vs-jsConcat" [16 :call "vs.analyzer/accumulator-2" [17 :call "vs.analyzer/reader-symbol" [18 :const :other]] [19 :var "bvec"]] [20 :call "vs.analyzer/form-slice" [21 :var "form"] [22 :const 2]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,8 +1,14 @@
 == fn
 vs-pos 1 relative
-b0+15 2 1 44 1 62 vs.jit-wasm/w5-guard-on?
-b0+34 2 1 39 1 105 and
-b0+120 2 1 78 1 98 vs.jit-wasm/w5-guard-dmask
-b0+208 2 1 63 1 104 vs.jit-wasm/w5-guard-has?
-b0+608 2 1 39 1 105 and
-b0+612 0 0 0 0 0
+b0+116 2 1 44 1 62 vs.jit-wasm/w5-guard-on?
+b0+472 2 1 39 1 105 and
+b0+478 2 1 78 1 98 vs.jit-wasm/w5-guard-dmask
+b0+599 2 1 63 1 104 vs.jit-wasm/w5-guard-has?
+b0+858 2 1 39 1 105 and
+b0+862 0 0 0 0 0
+b0+865 2 1 44 1 62 vs.jit-wasm/w5-guard-on?
+b0+1221 2 1 39 1 105 and
+b0+1227 2 1 78 1 98 vs.jit-wasm/w5-guard-dmask
+b0+1348 2 1 63 1 104 vs.jit-wasm/w5-guard-has?
+b0+2215 2 1 39 1 105 and
+b0+2221 0 0 0 0 0

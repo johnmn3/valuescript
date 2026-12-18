@@ -2,18 +2,30 @@ vs-record 1
 name vs.analyzer/ns-loaded?
 source src/vs/analyzer.vs
 span sha256:57fbee54b1f2de197c0b6825f600ce7ac2f0b7f26f52309e620c1d8d96deee4d 278
-module fn fn.wasm sha256:5bfcf3c0820a66dd64cbb4810cf0e8483915a73bf2fe8c3d903215e915cd4020 1400 kind=1
+module fn fn.wasm sha256:e5da8f8772c686dfa72c8aa701fccb5af90febd405351189f2c3fe3d6141486c 1422 kind=1
+module meta meta.wasm sha256:2ce67f3f0f792061886715ee68d2b2c03f4a4e49da81fc5b4c5f62eb1b5afeca 659 kind=0
 leaf fn 0 "clojure.core"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "user"
 leaf fn 3 "vs.analyzer-scope/carried-publics"
 leaf fn 4 "vs."
 leaf fn 5 "java."
 leaf fn 6 "javax."
 leaf fn 7 "vs.analyzer-scope/nsc-registered"
+leaf meta 0 "vs.analyzer/ns-loaded?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ns-loaded?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ns-loaded?" ["nm"] [1 :let "or__0" [2 :any "no-axiom ="] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom ="] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :let "or__2" [12 :any "no-axiom not"] [13 :if [14 :var "or__2"] [15 :var "or__2"] [16 :let "or__3" [17 :any "no-axiom string-starts-with?"] [18 :if [19 :var "or__3"] [20 :var "or__3"] [21 :let "or__4" [22 :any "no-axiom string-starts-with?"] [23 :if [24 :var "or__4"] [25 :var "or__4"] [26 :let "or__5" [27 :any "no-axiom string-starts-with?"] [28 :if [29 :var "or__5"] [30 :var "or__5"] [31 :any "no-axiom not"]]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,16 +1,30 @@
 vs-record 1
 name vs.core/prog--println--3
 source src/vs/core.vs
-span sha256:7a0f2af31d5356567ce20e43f8163e2ce0ac217ea64b645117ae1dc90722aad5 87
+span sha256:46b4206c4dd12c81c8b414d3bcacde1d2d5a90ef4c93053f5e7f278c4631844a 103
 module fn fn.wasm sha256:6e630644809cb8c5c319183ededbf7e7824d106c670b38b33653e2d1c545f3ea 463 kind=1
+module meta meta.wasm sha256:7cdd69462ca08d5bb86cc21220e8d59f7f4048e0cc509bb3ca0011ec6dd297e4 686 kind=0
 leaf fn 0 "vs.core/rt-vec-lit"
 leaf fn 1 "vs.core/prog-h-pr-join"
 leaf fn 2 "\x0a"
 leaf fn 3 "vs.core/rt-scat"
 leaf fn 4 "vs.core/rt-write"
+leaf meta 0 "vs.core/prog--println--3"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--println--3"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "\x01c"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-write"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--println--3" ["a" "b" "c"] [1 :any "no-axiom vs.core/rt-write"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,17 +1,30 @@
 vs-record 1
 name vs.jit-wasm/w5-t1-remap-off
 source src/vs/jit_wasm.vs
-span sha256:cc31e77afd8bef33dfde63fa0a6b0e3ed2b8c80f09633992d419829bb3fd47a2 182
-module fn fn.wasm sha256:306656c0b82189febf9bbf2adcc3ecd45f28da15443e701c2e300c5c3932e096 902 kind=1
+span sha256:51e1c69be5ffb7183f7c0c731b61e94a84513e40ca1a5760d16529e807f3315c 156
+module fn fn.wasm sha256:6d3d18d42829f79bc43bb2a2c7affd40f56429b02ee56315413b804a24e3a5b8 1120 kind=1
+module meta meta.wasm sha256:8e8a5c4a4a301e9aa50599477fcc0221cbce7bc967efd3cec522b205056a1598 695 kind=0
 leaf fn 0 "_wbSlab"
-leaf fn 1 "vs.jit-wasm/mb-set-remap"
+leaf fn 1 "vs.core/num-int"
 leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-double"
-type 1 [:all [t0 t1 t2] [[:Arith :add t1 :double :long] [:Arith :add t2 :double :long]] [:fn [[t0 t1 t2] :nil]]]
-typed 0 any,long,long>any fn$t0
-typed 1 any,double,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-t1-remap-off" ["mb" "s" "tok"] [1 :let "_" [2 :if [3 :any "no-axiom <"] [4 :if [5 :any "op interop-prop"] [6 :call "vs.jit-wasm/frame-set-slot-offset" [7 :var "mb"] [8 :const 39] [9 :const nil]] [10 :const nil]] [11 :call "vs.jit-wasm/mb-set-remap" [12 :var "mb"] [13 :any "no-axiom bit-or"] [14 :any "no-axiom bit-or"]]] [15 :const nil]]]
-cost none :any 3
+leaf fn 3 "vs.jit-wasm/mb-set-remap"
+leaf fn 4 "vs.core/num-lt"
+leaf meta 0 "vs.jit-wasm/w5-t1-remap-off"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-t1-remap-off"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01s"
+leaf meta 11 "\x01tok"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :nil]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,15 +2,31 @@ vs-record 1
 name vs.jit.wasm-builder/patch-uleb5
 source src/vs/jit/wasm_builder.vs
 span sha256:e1e7255301968041145b7ddac9f0a11b1d246d954c4dd50eb7f5f82cb0fc8ada 500
-module fn fn.wasm sha256:e5a9ac2c43e36cddab381fdfce59cbbdebee14a1e56c65a90cb4b7aee2290318 1302 kind=1
-leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-patch-byte"
-leaf fn 1 "vs.core/rt-drop-own"
-leaf fn 2 "\x02:ok"
-leaf fn 3 "vs.core/rt-lng-bits"
+module fn fn.wasm sha256:fa3bf9d22a342cb74d243060c99122f7ac18b365be12161c5b5bca64fba69517 2441 kind=1
+module meta meta.wasm sha256:f3c9967b579bf93d669668b2bb6692f430ee9397e258a50b87cd693771b5d8e1 703 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-patch-byte"
+leaf fn 2 "vs.core/rt-drop-own"
+leaf fn 3 "\x02:ok"
+leaf fn 4 "vs.core/num-bnot"
+leaf fn 5 "vs.core/num-add"
+leaf meta 0 "vs.jit.wasm-builder/patch-uleb5"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-builder"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01patch-uleb5"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01pos"
+leaf meta 11 "\x01n"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0 :long :long] :keyword]]]
 typed 0 any,long,long>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-builder/patch-uleb5" ["mb" "pos" "n"] [1 :let "_" [2 :any "no-axiom vs.core/rt-drop-own"] [3 :let "_'1" [4 :any "no-axiom vs.core/rt-drop-own"] [5 :let "_'2" [6 :any "no-axiom vs.core/rt-drop-own"] [7 :let "_'3" [8 :any "no-axiom vs.core/rt-drop-own"] [9 :let "_'4" [10 :any "no-axiom vs.core/rt-drop-own"] [11 :const :kw]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

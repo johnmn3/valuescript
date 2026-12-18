@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-fmt-missing-arg
 source src/vs/core.vs
-span sha256:bc0091a2c91bda19a5d63a56a9390a789bbf8331bd29f182eade9a13750b305b 199
+span sha256:049abe05a35668b6e03950381a9619cbe33c3bdac274050d468af685758ee188 223
 module fn fn.wasm sha256:3185b349817cc5ef83741de0db0cba1dc219112036ca3ddc040a8b1e39e53c5e 560 kind=1
+module meta meta.wasm sha256:0f74d96603d38d882c431002e6ac84f676f2f177a8e482323d33b1fed6d76978 677 kind=0
 leaf fn 0 "Format specifier '"
 leaf fn 1 "vs.core/rt-scat"
 leaf fn 2 "'"
@@ -12,10 +13,21 @@ leaf fn 5 "vs.core/prog-h-throwable"
 leaf fn 6 "\x02:formatSpecifier"
 leaf fn 7 "vs.core/rt-passoc"
 leaf fn 8 "throw-error"
+leaf meta 0 "vs.core/prog-h-fmt-missing-arg"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-fmt-missing-arg"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01spec"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-fmt-ex
 type 1 [:all [t0] [] [:fn [[t0] :none]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-fmt-missing-arg" ["spec"] [1 :any "op throw"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

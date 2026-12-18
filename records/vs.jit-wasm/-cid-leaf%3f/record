@@ -2,11 +2,23 @@ vs-record 1
 name vs.jit-wasm/-cid-leaf?
 source src/vs/jit_wasm.vs
 span sha256:10327211e8ea564224d60a5ec6eaf1f2db6705456aa82ecbfd4565078f50bcd5 298
-module fn fn.wasm sha256:71343f68b982bc2d7ee36c43543ec60b7c22a32ebe5a290159b3096f5db3c92b 643 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:7a269f3ca8a45de8f12a4376be7a4c664799f3678883be80a634d9fd326235f8 679 kind=1
+module meta meta.wasm sha256:4959c7c114db6ae848c3bb22eba5659e369f73f578295ccc8f52a7c02830d41c 658 kind=0
+leaf fn 0 "vs.core/num-equals"
+leaf meta 0 "vs.jit-wasm/-cid-leaf?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-cid-leaf?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/-cid-leaf?" ["x"] [1 :let "tw" [2 :call "vs.jit-wasm/frame-slot-int" [3 :var "x"] [4 :const -6]] [5 :let "or__0" [6 :any "no-axiom ="] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :let "or__1" [11 :any "no-axiom ="] [12 :if [13 :var "or__1"] [14 :var "or__1"] [15 :any "no-axiom ="]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

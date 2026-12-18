@@ -2,28 +2,42 @@ vs-record 1
 name vs.jit-wasm/w5-emit-guard-test
 source src/vs/jit_wasm.vs
 span sha256:206004b6b01e3a2401978ff1a10d63954ae15e7ff861245ffb2031d640607e35 615
-module fn fn.wasm sha256:44f81a40c06568953147a349772c5bfe0bd4f325a35b7adcbb2baf6992d5c79d 6095 kind=1
-leaf fn 0 "greater-or-equal"
-leaf fn 1 "less-than"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.jit-wasm/w5-emit-guard-test-one"
-leaf fn 4 "vs.jit-wasm/w5-emit-guard-test-str"
-leaf fn 5 "vs.jit-wasm/w5-emit-acc-test"
-leaf fn 6 "vs.jit.wasm-builder/if-result-i32"
-leaf fn 7 "vs.jit.wasm-builder/local-get"
-leaf fn 8 "vs.jit.wasm-builder/i32-load"
-leaf fn 9 "vs.jit.wasm-builder/i32-const"
-leaf fn 10 "vs.jit.wasm-builder/i32-eq"
-leaf fn 11 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 12 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 13 "vs.jit.wasm-builder/i32-and"
-leaf fn 14 "vs.core/rt-lng-bits"
+module fn fn.wasm sha256:f64f59e78aaa37866c4e6b5ddf06fe92058600e397db5905742ada974765a94f 6433 kind=1
+module meta meta.wasm sha256:167cf6fc04d70a84d172a82affe4245d51d6e2c337f0a3a31df2154266680b0e 738 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.jit-wasm/w5-emit-guard-test-one"
+leaf fn 2 "vs.jit-wasm/w5-emit-guard-test-str"
+leaf fn 3 "vs.jit-wasm/w5-emit-acc-test"
+leaf fn 4 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 5 "vs.jit.wasm-builder/local-get"
+leaf fn 6 "vs.jit.wasm-builder/i32-load"
+leaf fn 7 "vs.jit.wasm-builder/i32-const"
+leaf fn 8 "vs.jit.wasm-builder/i32-eq"
+leaf fn 9 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 10 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 11 "vs.jit.wasm-builder/i32-and"
+leaf fn 12 "vs.core/num-bnot"
+leaf meta 0 "vs.jit-wasm/w5-emit-guard-test"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-emit-guard-test"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01mask"
+leaf meta 11 "\x01smask"
+leaf meta 12 "\x01amask"
+leaf meta 13 "\x01dmask"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-emit-guard-test-arr
 inline vs.jit-wasm/w5-guard-has?
 type 1 [:all [t0] [] [:fn [[t0 :long :long :long :long] :nil]]]
 typed 0 any,long,long,long,long>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-emit-guard-test" ["mb" "mask" "smask" "amask" "dmask"] [1 :loop [["p" [2 :const 0]] ["first?" [3 :const :true]]] [4 :if [5 :any "no-axiom <"] [6 :if [7 :let "or__0" [8 :call "vs.jit-wasm/w5-guard-has?" [9 :var "mask"] [10 :var "p"]] [11 :if [12 :var "or__0"] [13 :var "or__0"] [14 :let "or__1" [15 :call "vs.jit-wasm/w5-guard-has?" [16 :var "smask"] [17 :var "p"]] [18 :if [19 :var "or__1"] [20 :var "or__1"] [21 :let "or__2" [22 :call "vs.jit-wasm/w5-guard-has?" [23 :var "amask"] [24 :var "p"]] [25 :if [26 :var "or__2"] [27 :var "or__2"] [28 :call "vs.jit-wasm/w5-guard-has?" [29 :var "dmask"] [30 :var "p"]]]]]]]] [31 :let "_" [32 :if [33 :call "vs.jit-wasm/w5-guard-has?" [34 :var "mask"] [35 :var "p"]] [36 :call "vs.jit-wasm/w5-emit-guard-test-one" [37 :var "mb"] [38 :var "p"]] [39 :if [40 :call "vs.jit-wasm/w5-guard-has?" [41 :var "smask"] [42 :var "p"]] [43 :call "vs.jit-wasm/w5-emit-guard-test-str" [44 :var "mb"] [45 :var "p"]] [46 :if [47 :call "vs.jit-wasm/w5-guard-has?" [48 :var "amask"] [49 :var "p"]] [50 :call "vs.jit-wasm/w5-emit-guard-test-arr" [51 :var "mb"] [52 :var "p"] [53 :const 1]] [54 :call "vs.jit-wasm/w5-emit-guard-test-arr" [55 :var "mb"] [56 :var "p"] [57 :const 2]]]]] [58 :let "_'1" [59 :if [60 :any "no-axiom not"] [61 :call "vs.jit.wasm-builder/i32-and" [62 :var "mb"]] [63 :const nil]] [64 :recur [65 :any "no-axiom inc"] [66 :const :false]]]] [67 :recur [68 :any "no-axiom inc"] [69 :var "first?"]]] [70 :const nil]]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,9 +1,12 @@
+clojure.core/merge
+list
 vs.core/deref
 vs.core/num-equals
 vs.core/num-long
 vs.core/prog--contains?--2
 vs.core/prog--nth--2
 vs.core/prog--str--4
+vs.core/prog-h-def-meta!
 vs.core/prog-h-hof-applyv
 vs.core/prog-h-mm-best
 vs.core/prog-h-throwable
@@ -12,10 +15,13 @@ vs.core/rt-call1
 vs.core/rt-call2
 vs.core/rt-count
 vs.core/rt-fn?
+vs.core/rt-kvmap-own
 vs.core/rt-lazy?
+vs.core/rt-ns-of
 vs.core/rt-seqat
 vs.core/rt-seqkind
 vs.core/rt-seqn
 vs.core/rt-truthy?
+vs.core/rt-var-of-fn
 vs.core/vs-pr-str
 vs.macros/defn-core

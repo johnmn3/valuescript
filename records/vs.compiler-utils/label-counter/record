@@ -3,10 +3,11 @@ name vs.compiler-utils/label-counter
 source src/vs/compiler_utils.vs
 span sha256:bbf9ddd1eff1d58b0076abb0ab9eb288f2e6a0aab2a0aaf21979c3d5cfe26b2d 28
 module value value.wasm sha256:5556ef33ae7900d76a4a065c82e0515843baefd8a5285608e0fdb123ad0be3ee 337 kind=2
+module meta meta.wasm sha256:305094bb4b4318d335f900cc3912852e5cb035ea4a3b4d8e21f5cdb16ac49bac 421 kind=0
 leaf value 0 "atom"
+leaf meta 0 "vs.compiler-utils/label-counter"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom :long]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.compiler-utils/label-counter" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

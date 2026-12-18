@@ -3,13 +3,27 @@ name vs.core/prog--interleave--3
 source src/vs/core.vs
 span sha256:168a2b205584319b973f43c2b4493e38d487a29b73563ca75882fe12dc66900e 78
 module fn fn.wasm sha256:01ec4321d8c770f860bbfc6f5db64264e6209865598411495e2ebbcef5a0cda0 423 kind=1
+module meta meta.wasm sha256:de61c08276f831dc79551271262fc29b4f4265c03e50370e92edb5c5473f925e 692 kind=0
 leaf fn 0 "vs.core/rt-vec0"
 leaf fn 1 "vs.core/rt-vconj-lin"
 leaf fn 2 "vs.core/prog-h-interleave"
+leaf meta 0 "vs.core/prog--interleave--3"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--interleave--3"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "\x01c"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--vector--3
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/frame-create"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--interleave--3" ["a" "b" "c"] [1 :any "no-axiom vs.core/prog-h-interleave"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

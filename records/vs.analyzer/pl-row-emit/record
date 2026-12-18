@@ -1,0 +1,65 @@
+vs-record 1
+name vs.analyzer/pl-row-emit
+source src/vs/analyzer.vs
+span sha256:d8020daf9df391cfb22653b938407fea30618be19ec21138b9678dde7e804075 807
+module fn fn.wasm sha256:d8e3e24b42a0e3bd95c1ecb1aa591b04e5c5f647e841935879a22f0c7e05f83b 3174 kind=1
+module meta meta.wasm sha256:71aba08bc2d10d614db6335ea9d24731355a5624eb55c52be37cd1763a1ec685 719 kind=0
+leaf fn 0 "vs.analyzer/pl-thread"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/pl-chunk"
+leaf fn 4 "vs.analyzer/pl-srcsink"
+leaf fn 5 "vs.analyzer/pl-letsrc"
+leaf fn 6 "js-nth"
+leaf fn 7 "vs.analyzer/pl-holds?"
+leaf fn 8 "reset!"
+leaf fn 9 "vs.analyzer/par-site?-judge"
+leaf fn 10 "par"
+leaf fn 11 "vs.analyzer/pass-fire!"
+leaf fn 12 "vs.analyzer/par-emit"
+leaf fn 13 "vs.analyzer/f1-emit"
+leaf fn 14 "reduce"
+leaf fn 15 "vs.core/num-equals"
+leaf fn 16 "form-count"
+leaf fn 17 "vs.core/num-gt"
+leaf fn 18 "->>"
+leaf fn 19 "vs.analyzer/f1-core-head?"
+leaf fn 20 "vs.analyzer/f1-xthread-form?"
+leaf fn 21 "vs.analyzer/f1-step-kind-x"
+leaf fn 22 "identity"
+leaf fn 23 "vs.analyzer/pl-off"
+leaf fn 24 "vs.analyzer/f1-sites"
+leaf fn 25 "vs.analyzer/accumulator-2"
+leaf fn 26 "vs.analyzer/make-vector"
+leaf fn 27 "vs.analyzer/pl-ir"
+leaf fn 28 "vs.analyzer/pl-rows-n"
+leaf fn 29 "vs.core/num-add"
+leaf fn 30 "vs.analyzer/pl-rows"
+leaf fn 31 " "
+leaf fn 32 "vs.analyzer/pl-edn"
+leaf fn 33 "str"
+leaf fn 34 "vs.analyzer/reader-accum-push"
+leaf meta 0 "vs.analyzer/pl-row-emit"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pl-row-emit"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01site"
+leaf meta 10 "\x01f"
+leaf meta 11 "\x01locals"
+leaf meta 12 "\x01ns"
+leaf meta 13 "\x01top"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline vs.analyzer/par-or-emit
+inline vs.analyzer/pl-chain-threaded?
+inline vs.analyzer/pl-row-push!
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.analyzer/make-vector"]] [:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0] :string] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

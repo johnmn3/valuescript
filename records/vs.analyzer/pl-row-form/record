@@ -1,0 +1,40 @@
+vs-record 1
+name vs.analyzer/pl-row-form
+source src/vs/analyzer.vs
+span sha256:d4707588623c24d6753b7c3468c3df8929023936c704b0e2d30497bbc91043c5 281
+module fn fn.wasm sha256:401f0db238aff42837e4cd2fb9eda0aab664a4ad31b3a40d18622e7b9c431cd0 1823 kind=1
+module meta meta.wasm sha256:2d8d520ecadccfecdbd302ce748bfcafb866c093dca99fe3fa683ff63369a0cb 662 kind=0
+leaf fn 0 "vs.analyzer/reader-accum-new"
+leaf fn 1 "alloc"
+leaf fn 2 "read-cell"
+leaf fn 3 "write-cell"
+leaf fn 4 "throw"
+leaf fn 5 "io"
+leaf fn 6 "spawn"
+leaf fn 7 "any"
+leaf fn 8 "vs.reader-host/keyword"
+leaf fn 9 "vs.analyzer/reader-accum-push"
+leaf fn 10 "vs.analyzer/make-vector"
+leaf fn 11 "vs.core/num-bnot"
+leaf meta 0 "vs.analyzer/pl-row-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pl-row-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01row"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+inline vs.analyzer/eo-has?
+inline vs.analyzer/eo-label-bit
+inline vs.analyzer/eo-label-name
+inline vs.analyzer/pl-k
+type 1 [:fn [[:long] [:any [:no-summary "vs.analyzer/make-vector"]]]]
+typed 0 long>any fn$t0
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,23 +2,36 @@ vs-record 1
 name vs.analyzer/zh-sp-comb
 source src/vs/analyzer.vs
 span sha256:b1f2952d28851c4e491eca0c68ed7c882c22f1209bfa0d7db45c42628bfead05 318
-module fn fn.wasm sha256:7ab1501f424f5ff0d9a09782ce1db4fcca501c8fa34e39c3adde4810f5b73455 1441 kind=1
+module fn fn.wasm sha256:798033ff81b81905cfa73a4efbade86cd6aae798a87aa5bab0d83d2331ae0f23 5097 kind=1
+module meta meta.wasm sha256:8453e7604e29c58d1a7c28fb682a95cebddea416056b736baaf4ce52bcaa22b6 659 kind=0
 leaf fn 0 "take"
-leaf fn 1 "values-equal"
-leaf fn 2 "take-while"
-leaf fn 3 "drop"
-leaf fn 4 "filter"
-leaf fn 5 "map"
-leaf fn 6 "mapcat"
-leaf fn 7 "mc"
-leaf fn 8 "partition"
-leaf fn 9 "part"
-leaf fn 10 "interleave"
-leaf fn 11 "concat"
-leaf fn 12 "distinct"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "take-while"
+leaf fn 4 "drop"
+leaf fn 5 "filter"
+leaf fn 6 "map"
+leaf fn 7 "mapcat"
+leaf fn 8 "mc"
+leaf fn 9 "partition"
+leaf fn 10 "part"
+leaf fn 11 "interleave"
+leaf fn 12 "concat"
+leaf fn 13 "distinct"
+leaf meta 0 "vs.analyzer/zh-sp-comb"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01zh-sp-comb"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01hn"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:or :nil :string]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/zh-sp-comb" ["hn"] [1 :if [2 :any "no-axiom ="] [3 :const :other] [4 :if [5 :any "no-axiom ="] [6 :const :other] [7 :if [8 :any "no-axiom ="] [9 :const :other] [10 :if [11 :any "no-axiom ="] [12 :const :other] [13 :if [14 :any "no-axiom ="] [15 :const :other] [16 :if [17 :any "no-axiom ="] [18 :const :other] [19 :if [20 :any "no-axiom ="] [21 :const :other] [22 :if [23 :any "no-axiom ="] [24 :const :other] [25 :if [26 :any "no-axiom ="] [27 :const :other] [28 :if [29 :any "no-axiom ="] [30 :const :other] [31 :const nil]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

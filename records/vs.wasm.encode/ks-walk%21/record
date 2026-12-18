@@ -2,41 +2,64 @@ vs-record 1
 name vs.wasm.encode/ks-walk!
 source src/vs/wasm/encode.vs
 span sha256:0d4973e0deab3beec6132fa429b79ba0bbd7cadc131a2f8c63ea8991c6295b9b 1250
-module fn fn.wasm sha256:576c7c39322f24327da7b613258be1a263cf68b1edfbcfb7d3bd5f2579d6abf1 3286 kind=1
-leaf fn 0 "vs.compiler-utils/dsl-form?"
-leaf fn 1 "vs.compiler-utils/form-count"
-leaf fn 2 "vs.compiler-utils/form-nth-or"
-leaf fn 3 "vs.wasm.encode/load-opcode"
-leaf fn 4 "\x01wasm\x00i32-store"
-leaf fn 5 "values-equal"
-leaf fn 6 "\x01wasm\x00f64-store"
-leaf fn 7 "\x01wasm\x00i32-store8"
-leaf fn 8 "\x01wasm\x00i32-store16"
-leaf fn 9 "\x01wasm\x00i64-store"
-leaf fn 10 "\x01wasm\x00i64-store32"
-leaf fn 11 "\x01wasm\x00f32-store"
-leaf fn 12 "\x01wasm\x00i64-store8"
-leaf fn 13 "\x01wasm\x00i64-store16"
-leaf fn 14 "deref"
-leaf fn 15 "greater-than"
-leaf fn 16 "nth"
-leaf fn 17 "__ksp"
-leaf fn 18 "\x02:i32"
-leaf fn 19 "vs.core/rt-vec-lit"
-leaf fn 20 "conj"
-leaf fn 21 "reset!"
-leaf fn 22 "count"
-leaf fn 23 "str"
-leaf fn 24 "__ksv"
-leaf fn 25 "vs.wasm.encode/mem-type"
-leaf fn 26 "vs.compiler-utils/form-nth"
-leaf fn 27 "\x01wasm\x00let"
-leaf fn 28 "vs.wasm.encode/ks-walk!"
+module fn fn.wasm sha256:1decf2bd27f0a5cc0f8f1aa1b29479463c697df3775608568248c75a4a7dee11 4789 kind=1
+module meta meta.wasm sha256:3b09a9049d3aa14b85272b017d5a71a4b761770bd21e7acd975142037f1ddcd1 1155 kind=0
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.form-runtime/formNth"
+leaf fn 4 "vs.wasm.encode/load-opcode"
+leaf fn 5 "\x01wasm\x00i32-store"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "\x01wasm\x00f64-store"
+leaf fn 8 "\x01wasm\x00i32-store8"
+leaf fn 9 "\x01wasm\x00i32-store16"
+leaf fn 10 "\x01wasm\x00i64-store"
+leaf fn 11 "\x01wasm\x00i64-store32"
+leaf fn 12 "\x01wasm\x00f32-store"
+leaf fn 13 "\x01wasm\x00i64-store8"
+leaf fn 14 "\x01wasm\x00i64-store16"
+leaf fn 15 "deref"
+leaf fn 16 "vs.core/num-gt"
+leaf fn 17 "nth"
+leaf fn 18 "__ksp"
+leaf fn 19 "\x02:i32"
+leaf fn 20 "vs.core/rt-vec-lit"
+leaf fn 21 "conj"
+leaf fn 22 "reset!"
+leaf fn 23 "vs.core/rt-count-raw"
+leaf fn 24 "vs.core/char-count"
+leaf fn 25 "vs.core/rt-lng-bits"
+leaf fn 26 "str"
+leaf fn 27 "__ksv"
+leaf fn 28 "vs.wasm.encode/mem-type"
+leaf fn 29 "\x01wasm\x00let"
+leaf fn 30 "vs.wasm.encode/ks-walk!"
+leaf meta 0 "vs.wasm.encode/ks-walk!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ks-walk!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "K1 INLINE's temporaries in transpile.vs's registration order (emit :mem-load / :mem-store, the body pre-order): a\x0a   lowered load registers `__ksp` once; a lowered store `__ksp<k>` and `__ksv<k>`, k the count registered so far,\x0a   before its operands'. a: a cell holding [rows ((name type) \xe2\x80\xa6) \xc2\xb7 stores ((p v) \xe2\x80\xa6) \xc2\xb7 __ksp registered?], this call's\x0a   own (one defn, one thread)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01form"
+leaf meta 12 "\x01a"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-form?
+inline vs.compiler-utils/form-count
+inline vs.compiler-utils/form-nth
+inline vs.compiler-utils/form-nth-or
 inline vs.wasm.encode/head?
 inline vs.wasm.encode/store-opcode
-type 1 [:fn [[[:any [:no-summary "vs.compiler-utils/form-nth"]] [:atom [:tuple [:any [:no-instance :Seqable "[:tuple t0 t1 :boolean]"]] [:any [:no-instance :Seqable "[:tuple [:any [:no-instance :Seqable \"[:tuple t0 t1 :boolean]\"]] t0 :boolean]"]] :boolean]]] :nil]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/ks-walk!" ["form" "a"] [1 :if [2 :call "vs.compiler-utils/dsl-form?" [3 :var "form"]] [4 :let "n" [5 :call "vs.compiler-utils/form-count" [6 :var "form"]] [7 :let "h" [8 :call "vs.compiler-utils/form-nth-or" [9 :var "form"] [10 :const 0] [11 :const nil]] [12 :let "lo" [13 :call "vs.wasm.encode/load-opcode" [14 :var "h"]] [15 :let "so" [16 :call "vs.wasm.encode/store-opcode" [17 :var "h"]] [18 :let "s" [19 :any "dom deref"] [20 :let "_" [21 :if [22 :let "and__0" [23 :any "no-axiom >"] [24 :if [25 :var "and__0"] [26 :any "no-axiom not"] [27 :var "and__0"]]] [28 :any "dom reset!"] [29 :if [30 :any "no-axiom >"] [31 :let "k" [32 :any "no-axiom count"] [33 :let "p" [34 :any "str of other than a text and a raw number"] [35 :let "v" [36 :any "str of other than a text and a raw number"] [37 :any "dom reset!"]]]] [38 :const nil]]] [39 :let "_'1" [40 :if [41 :call "vs.wasm.encode/head?" [42 :var "form"] [43 :any "op quote"]] [44 :let "dv" [45 :call "vs.compiler-utils/form-nth" [46 :var "form"] [47 :const 1]] [48 :let "nd" [49 :call "vs.compiler-utils/form-count" [50 :var "dv"]] [51 :loop [["i" [52 :const 0]]] [53 :if [54 :any "no-axiom <"] [55 :let "_'2" [56 :call "vs.wasm.encode/ks-walk!" [57 :call "vs.compiler-utils/form-nth" [58 :var "dv"] [59 :var "i"]] [60 :var "a"]] [61 :recur [62 :any "no-axiom inc"]]] [63 :const nil]]]]] [64 :const nil]] [65 :loop [["i'1" [66 :if [67 :call "vs.wasm.encode/head?" [68 :var "form"] [69 :any "op quote"]] [70 :const 2] [71 :const 1]]]] [72 :if [73 :any "no-axiom <"] [74 :let "_'3" [75 :call "vs.wasm.encode/ks-walk!" [76 :call "vs.compiler-utils/form-nth" [77 :var "form"] [78 :var "i'1"]] [79 :var "a"]] [80 :recur [81 :any "no-axiom inc"]]] [82 :const nil]]]]]]]]]] [83 :const nil]]]
-cost none :callee 2
+type 1 [:fn [[[:any [:no-summary "vs.form-runtime/formNth"]] [:atom [:tuple [:any [:no-instance :Seqable "[:tuple t0 t1 :boolean]"]] [:any [:no-instance :Seqable "[:tuple [:any [:no-instance :Seqable \"[:tuple t0 t1 :boolean]\"]] t0 :boolean]"]] :boolean]]] :nil]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

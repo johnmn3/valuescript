@@ -2,39 +2,59 @@ vs-record 1
 name vs.wasm.encode/cmp!
 source src/vs/wasm/encode.vs
 span sha256:1e5f372a415b554fc53f923a357075688cffcce03100e18ff00114adc248ad97 546
-module fn fn.wasm sha256:3cd9787a6df93b749a1eaf99c220c79fc1e92fb0ba61089f375b1a3ffaf7bb7a 4104 kind=1
-leaf fn 0 "vs.compiler-utils/form-nth"
+module fn fn.wasm sha256:9997c353842847d68f68b0b89f896aae4ce391caa55a6837c8b8309d51aa9179 5332 kind=1
+module meta meta.wasm sha256:637cb10ad710de9ed43a038660ec6443e2d7813c8a96a166a25fc9298c2eaae6 744 kind=0
+leaf fn 0 "vs.form-runtime/formNth"
 leaf fn 1 "symbol?"
-leaf fn 2 "vs.compiler-utils/dsl-form?"
-leaf fn 3 "vs.compiler-utils/vec-form?"
-leaf fn 4 "map?"
-leaf fn 5 "vs.wasm.encode/ftype"
-leaf fn 6 "vs.wasm.encode/enc!"
-leaf fn 7 "values-equal"
-leaf fn 8 ": operand types disagree"
-leaf fn 9 "str"
-leaf fn 10 "vs.wasm.backend/gap-mode"
-leaf fn 11 "lookup-value"
-leaf fn 12 "deref"
-leaf fn 13 "vs.wasm.backend/gap-why?"
-leaf fn 14 "UNI-GAP vs.wasm.encode:"
-leaf fn 15 "println"
-leaf fn 16 "vs.jit-wasm/emit-gap"
-leaf fn 17 "\x02:encode"
-leaf fn 18 "vs.wasm.encode: "
-leaf fn 19 "vs.core/rt-kvmap-own"
-leaf fn 20 "throw-error"
-leaf fn 21 "vs.wasm.encode/cmp-opcode"
-leaf fn 22 "no instruction for this op at type "
-leaf fn 23 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 24 "\x02:i32"
+leaf fn 2 "vs.form-runtime/isList"
+leaf fn 3 "vector?"
+leaf fn 4 "vs.form-runtime/isVector"
+leaf fn 5 "map?"
+leaf fn 6 "vs.wasm.encode/ftype"
+leaf fn 7 "vs.wasm.encode/enc!"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 ": operand types disagree"
+leaf fn 10 "str"
+leaf fn 11 "vs.wasm.backend/gap-mode"
+leaf fn 12 "lookup-value"
+leaf fn 13 "deref"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.wasm.backend/gap-why?"
+leaf fn 16 "UNI-GAP vs.wasm.encode:"
+leaf fn 17 "println"
+leaf fn 18 "vs.jit-wasm/emit-gap"
+leaf fn 19 "\x02:encode"
+leaf fn 20 "vs.wasm.encode: "
+leaf fn 21 "vs.core/rt-kvmap-own"
+leaf fn 22 "throw-error"
+leaf fn 23 "vs.wasm.encode/cmp-opcode"
+leaf fn 24 "no instruction for this op at type "
+leaf fn 25 "vs.compiler-utils/form-nth"
+leaf fn 26 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 27 "\x02:i32"
+leaf meta 0 "vs.wasm.encode/cmp!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cmp!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01st"
+leaf meta 10 "\x01form"
+leaf meta 11 "\x01labels"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/form-nth
 inline vs.wasm.encode/number-form?
 inline vs.wasm.encode/op!
 inline vs.wasm.encode/refuse!
 inline vs.wasm.encode/widen
-type 1 [:all [t0] [] [:fn [[t0 :string [:any [:no-summary "vs.compiler-utils/form-conj"]]] :keyword]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/cmp!" ["st" "form" "labels"] [1 :let "a" [2 :call "vs.compiler-utils/form-nth" [3 :var "form"] [4 :const 1]] [5 :let "b" [6 :call "vs.compiler-utils/form-nth" [7 :var "form"] [8 :const 2]] [9 :let "t" [10 :if [11 :let "and__0" [12 :call "vs.wasm.encode/number-form?" [13 :var "a"]] [14 :if [15 :var "and__0"] [16 :any "no-axiom not"] [17 :var "and__0"]]] [18 :let "tb" [19 :call "vs.wasm.encode/ftype" [20 :var "st"] [21 :var "b"] [22 :const nil]] [23 :let "_" [24 :call "vs.wasm.encode/enc!" [25 :var "st"] [26 :var "a"] [27 :var "tb"] [28 :var "labels"]] [29 :call "vs.wasm.encode/widen" [30 :var "tb"] [31 :call "vs.wasm.encode/enc!" [32 :var "st"] [33 :var "b"] [34 :const nil] [35 :var "labels"]]]]] [36 :let "ta" [37 :call "vs.wasm.encode/enc!" [38 :var "st"] [39 :var "a"] [40 :const nil] [41 :var "labels"]] [42 :call "vs.wasm.encode/widen" [43 :var "ta"] [44 :call "vs.wasm.encode/enc!" [45 :var "st"] [46 :var "b"] [47 :var "ta"] [48 :var "labels"]]]]] [49 :let "_'1" [50 :if [51 :any "no-axiom nil?"] [52 :call "vs.wasm.encode/refuse!" [53 :any "str of other than a text and a raw number"]] [54 :const nil]] [55 :let "_'2" [56 :call "vs.wasm.encode/op!" [57 :var "st"] [58 :call "vs.wasm.encode/cmp-opcode" [59 :call "vs.compiler-utils/form-nth" [60 :var "form"] [61 :const 0]] [62 :var "t"]] [63 :var "t"]] [64 :const :kw]]]]]]]
-cost none :callee 2
+type 1 [:all [t0] [] [:fn [[t0 :string [:any [:no-summary "vs.form-runtime/makeList"]]] :keyword]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

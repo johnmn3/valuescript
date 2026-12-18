@@ -1,13 +1,37 @@
 vs-record 1
 name vs.jit.wasm-builder/func-section-one
 source src/vs/jit/wasm_builder.vs
-span sha256:a0e12d23e8caaca6c9cdfc06b69aa1e3eee84f59c1823a841ebe9bbc249613f3 75
-module fn fn.wasm sha256:1c027c33bafa7291614f65ee7507b62df0ce4c4084d5255c3845c0a4b8618a15 412 kind=1
-leaf fn 0 "vs.core/rt-vec-lit"
-leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-bytes"
+span sha256:9533186e8d10ff6e5b100fd9c6ef328693556c7e7be0a7aade745fd4a7ef6fb9 201
+module fn fn.wasm sha256:0c0064860a9126748fc0633d9781fe0073d5094c8d0c0ae584ee78a099c67b1a 2055 kind=1
+module meta meta.wasm sha256:9851553028617ef42542970b95e3ec62e48b64e7eeb14ba20cfbe80d5e65644c 687 kind=0
+leaf fn 0 "vs.jit.wasm-builder/meta-pending"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "nth"
+leaf fn 4 "identical?"
+leaf fn 5 "vs.core/rt-vec-lit"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-bytes"
+leaf fn 7 "assoc"
+leaf fn 8 "reset!"
+leaf fn 9 "vs.core/rt-drop-own"
+leaf fn 10 "identity"
+leaf meta 0 "vs.jit.wasm-builder/func-section-one"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-builder"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01func-section-one"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+inline vs.jit.wasm-builder/meta-armed
+inline vs.jit.wasm-builder/meta-func-noted!
+inline vs.jit.wasm-builder/meta-typeidx
 type 1 [:all [t0] [] [:fn [[t0] :keyword]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-builder/func-section-one" ["mb"] [1 :call "vs.jit.wasm-builder/wasm-buffer-bytes" [2 :var "mb"] [3 :op "vector" ["any" "any" "any" "any"] [4 :const 3] [5 :const 2] [6 :const 1] [7 :const 0]]]]
-cost none :no-axiom 3
-layout none
+layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,11 +1,12 @@
 vs-record 1
 name vs.core/prog-h-pr-install!
 source src/vs/core.vs
-span sha256:1c6243e513d68133a84702c269135d59b9a8733cc2b300d92aa906582109a5f6 498
+span sha256:f5c375a1eb3e720aece31b532d62018e4094d31842a738b6c1e6266f1491ecb6 554
 module fn fn.wasm sha256:79a753d1c0fc61cd31ee551562aa9565b6578d3ad92a9c34d80706d3e4abf250 716 kind=1
 module clo-b62cb3b71f8c0d4e clo-b62cb3b71f8c0d4e.wasm sha256:32aab1da90efe6c95bd2b5a32715f44da49ad4d8643702082365d59efa941ab7 355 kind=1 cid=clo-b62cb3b71f8c0d4e capc=0 argc=1
-module clo-5273dffe4b2b3584 clo-5273dffe4b2b3584.wasm sha256:d89ff7d642c7dc7137b71b8397fd7902d27e14b0ed0ab2406c333702f6948fca 968 kind=1 cid=clo-5273dffe4b2b3584 capc=0 argc=1
+module clo-5273dffe4b2b3584 clo-5273dffe4b2b3584.wasm sha256:21140e5bc5e4184f601b75ffa982a614ca669004e2ae1903e42a57a1a771fea7 1004 kind=1 cid=clo-5273dffe4b2b3584 capc=0 argc=1
 module clo-e670864565fae023 clo-e670864565fae023.wasm sha256:ffe7b8ed52efe7cdd461a257e79c9f4c1467cefaf36c8d5ad30d16088506cf06 401 kind=1 cid=clo-e670864565fae023 capc=0 argc=2
+module meta meta.wasm sha256:d7ab582626037526ebd2ed2c59a1370cd69ef860d8d4bc8b3c3fc72b09ef49f6 650 kind=0
 leaf fn 0 " vs-pr-object"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -28,16 +29,26 @@ leaf clo-5273dffe4b2b3584 7 ": "
 leaf clo-5273dffe4b2b3584 8 "vs.core/rt-scat"
 leaf clo-5273dffe4b2b3584 9 "vs.core/rt-str1"
 leaf clo-5273dffe4b2b3584 10 "clojure.lang.ExceptionInfo"
-leaf clo-5273dffe4b2b3584 11 "values-equal"
+leaf clo-5273dffe4b2b3584 11 "vs.core/num-equals"
 leaf clo-5273dffe4b2b3584 12 " "
 leaf clo-5273dffe4b2b3584 13 "\x02:data"
 leaf clo-5273dffe4b2b3584 14 "vs.core/vs-pr-str"
 leaf clo-e670864565fae023 0 "vs.core/prog-h-rec-class"
 leaf clo-e670864565fae023 1 "vs.core/prog-h-rec-entries"
+leaf meta 0 "vs.core/prog-h-pr-install!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-pr-install!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-throwable-str
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-var-set!"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-pr-install!" [] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :let "_" [4 :any "no-axiom vs.core/rt-var-set!"] [5 :let "_'1" [6 :any "no-axiom vs.core/rt-var-set!"] [7 :any "no-axiom vs.core/rt-var-set!"]]] [8 :any "no-axiom vs.core/rt-nil"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

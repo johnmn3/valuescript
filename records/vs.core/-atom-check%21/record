@@ -3,15 +3,31 @@ name vs.core/-atom-check!
 source src/vs/core.vs
 span sha256:9baf3dff34bcfebb40f521270bf616acb742879e80683204ce9a102f8a515beb 283
 module fn fn.wasm sha256:760b5c300044e8d5b37126dcc03601f45116c7be0309d8ead98b38056e15cba8 577 kind=1
+module meta meta.wasm sha256:1d10f6e57b9f6862d85a30611f7c00e9f626150fda1f95836c32dce599c9610a 852 kind=0
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "java.lang.ClassCastException"
 leaf fn 2 ": not an atom"
 leaf fn 3 "vs.core/__vs-strConcat"
 leaf fn 4 "vs.core/prog-h-throwable"
 leaf fn 5 "throw-error"
+leaf meta 0 "vs.core/-atom-check!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-atom-check!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "x, or a named throw when x is not an ATOM block (a value the kernel\x0a   exports would read as garbage \xe2\x80\x94 never a silent wrong answer)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "\x01who"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] t0]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/-atom-check!" ["x" "who"] [1 :if [2 :any "no-axiom vs.core/-atom?"] [3 :var "x"] [4 :any "op throw"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

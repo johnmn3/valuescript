@@ -1,12 +1,13 @@
 vs-record 1
 name vs.analyzer/zh-sp-pipe
 source src/vs/analyzer.vs
-span sha256:13ed2d1f68758edbd9d93acf1c20d330ae5fa91eb533679d39d818db80751098 2283
-module fn fn.wasm sha256:67e3770484b56bf1153687fe43d0923976b1815a782b4742f963e5bd4d200d88 10805 kind=1
+span sha256:9de16edc3774a210c5ce7818edc47e6e8c76c22a7b8d825b784d7ef6962d2678 2367
+module fn fn.wasm sha256:51333077d6dcf59088c264067975d7cc124dfd89bd9aecc8db34fd1e09dd206c 11092 kind=1
+module meta meta.wasm sha256:572a0472938e5add927dd7c1be8c7d7e1e7ad667dd55143e5f673de2e0f2f53b 688 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "take"
-leaf fn 3 "values-equal"
+leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "take-while"
 leaf fn 5 "drop"
 leaf fn 6 "filter"
@@ -20,30 +21,49 @@ leaf fn 13 "concat"
 leaf fn 14 "distinct"
 leaf fn 15 "vs.analyzer/f1-core-head?"
 leaf fn 16 "vs.analyzer/reader-accum-new"
-leaf fn 17 "vs.analyzer/zh-sp-pipe"
-leaf fn 18 "vs.analyzer/zh-sp-fresh?"
-leaf fn 19 "vs.analyzer/zh-push-var!"
-leaf fn 20 "vs.analyzer/reader-accum-push"
-leaf fn 21 "rel"
-leaf fn 22 "vs.analyzer/zh-sp-emit!"
-leaf fn 23 "vs.core/rt-drop-own"
-leaf fn 24 "reduce1"
-leaf fn 25 "reduce"
-leaf fn 26 "vs.analyzer/zh-top"
-leaf fn 27 "lookup-value"
-leaf fn 28 "deref"
-leaf fn 29 "__zhsp-"
-leaf fn 30 "str"
-leaf fn 31 "vs.reader-host/sym"
-leaf fn 32 "vs.analyzer/make-vector"
-leaf fn 33 "vs.analyzer/accumulator-2"
-leaf fn 34 "vs.analyzer/make-list"
-leaf fn 35 "vs.analyzer/zh-walk"
-leaf fn 36 "vs.analyzer/accumulator-4"
-leaf fn 37 "hash-set"
-leaf fn 38 "clojure.core"
-leaf fn 39 "vs.analyzer/accumulator-1"
-leaf fn 40 "vs.analyzer/accumulator-3"
+leaf fn 17 "vs.core/rt-lng-bits"
+leaf fn 18 "vs.core/num-lt"
+leaf fn 19 "vs.analyzer/zh-sp-pipe"
+leaf fn 20 "vs.analyzer/zh-sp-fresh?"
+leaf fn 21 "vs.analyzer/zh-push-var!"
+leaf fn 22 "vs.analyzer/reader-accum-push"
+leaf fn 23 "rel"
+leaf fn 24 "vs.analyzer/zh-sp-emit!"
+leaf fn 25 "vs.core/rt-drop-own"
+leaf fn 26 "reduce1"
+leaf fn 27 "reduce"
+leaf fn 28 "vs.analyzer/zh-top"
+leaf fn 29 "lookup-value"
+leaf fn 30 "deref"
+leaf fn 31 "__zhsp-"
+leaf fn 32 "str"
+leaf fn 33 "vs.reader-host/sym"
+leaf fn 34 "vs.analyzer/make-vector"
+leaf fn 35 "vs.analyzer/accumulator-2"
+leaf fn 36 "vs.analyzer/make-list"
+leaf fn 37 "vs.core/num-dec"
+leaf fn 38 "vs.analyzer/zh-walk"
+leaf fn 39 "vs.analyzer/accumulator-4"
+leaf fn 40 "hash-set"
+leaf fn 41 "clojure.core"
+leaf fn 42 "vs.analyzer/accumulator-1"
+leaf fn 43 "vs.analyzer/accumulator-3"
+leaf meta 0 "vs.analyzer/zh-sp-pipe"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01zh-sp-pipe"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01locals"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/zh-sp-comb
 inline vs.analyzer/zh-sp-comb-multi?
 inline vs.analyzer/zh-sp-h
@@ -56,9 +76,6 @@ inline vs.analyzer/zh-sp-pipe-or-src
 inline vs.analyzer/zh-sp-use!
 inline vs.analyzer/zh-sp-walked
 inline vs.analyzer/zh-sym
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] [:or :nil t1]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/zh-sp-pipe" ["x" "locals" "ns"] [1 :if [2 :any "no-axiom form-list?"] [3 :let "h" [4 :any "no-axiom form-nth"] [5 :let "hn" [6 :if [7 :any "no-axiom reader-symbol?"] [8 :any "no-axiom reader-symbol-name"] [9 :const nil]] [10 :let "n" [11 :any "no-axiom form-count"] [12 :let "kind" [13 :if [14 :any "no-axiom nil?"] [15 :const nil] [16 :call "vs.analyzer/zh-sp-comb" [17 :var "hn"]]] [18 :if [19 :if [20 :any "no-axiom nil?"] [21 :const :true] [22 :any "no-axiom not"]] [23 :const nil] [24 :if [25 :call "vs.analyzer/zh-sp-comb-multi?" [26 :var "hn"]] [27 :let "srcs" [28 :loop [["i" [29 :const 1]] ["acc" [30 :call "vs.analyzer/reader-accum-new"]]] [31 :if [32 :any "no-axiom <"] [33 :let "s2" [34 :call "vs.analyzer/zh-sp-pipe-or-src" [35 :any "no-axiom form-nth"] [36 :var "locals"] [37 :var "ns"]] [38 :if [39 :any "no-axiom nil?"] [40 :const nil] [41 :recur [42 :any "no-axiom +"] [43 :call "vs.analyzer/reader-accum-push" [44 :var "acc"] [45 :var "s2"]]]]] [46 :var "acc"]]] [47 :if [48 :any "no-axiom nil?"] [49 :const nil] [50 :let "_" [51 :any "no-axiom vs.core/rt-drop-own"] [52 :let "_'1" [53 :call "vs.analyzer/zh-push-var!" [54 :var "h"]] [55 :call "vs.analyzer/zh-sp-l2" [56 :call "vs.analyzer/zh-sp-h" [57 :var "kind"]] [58 :call "vs.analyzer/make-vector" [59 :var "srcs"]]]]]]] [60 :if [61 :any "no-axiom ="] [62 :if [63 :let "or__0" [64 :any "no-axiom ="] [65 :if [66 :var "or__0"] [67 :var "or__0"] [68 :any "no-axiom ="]]] [69 :let "src" [70 :call "vs.analyzer/zh-sp-pipe-or-src" [71 :any "no-axiom form-nth"] [72 :var "locals"] [73 :var "ns"]] [74 :if [75 :any "no-axiom nil?"] [76 :const nil] [77 :let "_'2" [78 :any "no-axiom vs.core/rt-drop-own"] [79 :let "_'3" [80 :call "vs.analyzer/zh-push-var!" [81 :var "h"]] [82 :if [83 :any "no-axiom ="] [84 :call "vs.analyzer/zh-sp-l6" [85 :call "vs.analyzer/zh-sp-h" [86 :const :other]] [87 :call "vs.analyzer/zh-sp-walked" [88 :any "no-axiom form-nth"] [89 :var "locals"] [90 :var "ns"]] [91 :call "vs.analyzer/zh-sp-walked" [92 :any "no-axiom form-nth"] [93 :var "locals"] [94 :var "ns"]] [95 :const 0] [96 :call "vs.analyzer/make-vector" [97 :call "vs.analyzer/reader-accum-new"]] [98 :var "src"]] [99 :call "vs.analyzer/zh-sp-l6" [100 :call "vs.analyzer/zh-sp-h" [101 :const :other]] [102 :call "vs.analyzer/zh-sp-walked" [103 :any "no-axiom form-nth"] [104 :var "locals"] [105 :var "ns"]] [106 :call "vs.analyzer/zh-sp-walked" [107 :any "no-axiom form-nth"] [108 :var "locals"] [109 :var "ns"]] [110 :const 0] [111 :call "vs.analyzer/make-vector" [112 :call "vs.analyzer/reader-accum-new"]] [113 :var "src"]]]]]]] [114 :const nil]] [115 :if [116 :any "no-axiom ="] [117 :if [118 :any "no-axiom ="] [119 :let "src'1" [120 :call "vs.analyzer/zh-sp-pipe-or-src" [121 :any "no-axiom form-nth"] [122 :var "locals"] [123 :var "ns"]] [124 :if [125 :any "no-axiom nil?"] [126 :const nil] [127 :let "_'4" [128 :any "no-axiom vs.core/rt-drop-own"] [129 :let "_'5" [130 :call "vs.analyzer/zh-push-var!" [131 :var "h"]] [132 :call "vs.analyzer/zh-sp-l3" [133 :call "vs.analyzer/zh-sp-h" [134 :const :other]] [135 :call "vs.analyzer/zh-sp-l1" [136 :call "vs.analyzer/zh-sym" [137 :const :other]]] [138 :var "src'1"]]]]]] [139 :const nil]] [140 :if [141 :any "no-axiom ="] [142 :let "src'2" [143 :call "vs.analyzer/zh-sp-pipe-or-src" [144 :any "no-axiom form-nth"] [145 :var "locals"] [146 :var "ns"]] [147 :if [148 :any "no-axiom nil?"] [149 :const nil] [150 :let "_'6" [151 :any "no-axiom vs.core/rt-drop-own"] [152 :let "_'7" [153 :call "vs.analyzer/zh-push-var!" [154 :var "h"]] [155 :if [156 :any "no-axiom ="] [157 :call "vs.analyzer/zh-sp-l4" [158 :call "vs.analyzer/zh-sp-h" [159 :const :other]] [160 :call "vs.analyzer/zh-sp-walked" [161 :any "no-axiom form-nth"] [162 :var "locals"] [163 :var "ns"]] [164 :var "src'2"] [165 :const nil]] [166 :call "vs.analyzer/zh-sp-l3" [167 :call "vs.analyzer/zh-sp-h" [168 :var "kind"]] [169 :call "vs.analyzer/zh-sp-walked" [170 :any "no-axiom form-nth"] [171 :var "locals"] [172 :var "ns"]] [173 :var "src'2"]]]]]]] [174 :const nil]]]]]]]]]] [175 :const nil]]]
-cost none :any 2
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] [:or :nil t1]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

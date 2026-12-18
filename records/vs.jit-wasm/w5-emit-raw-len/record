@@ -2,12 +2,27 @@ vs-record 1
 name vs.jit-wasm/w5-emit-raw-len
 source src/vs/jit_wasm.vs
 span sha256:bb4b3bb00f0f34a5f073b6ca0f959584b23afdc8bb81bce242ca9cccb3f7bc5c 106
-module fn fn.wasm sha256:9d8159351a88b6de3835bd66e13761f81de0202af6782efc06a3a9dc8cc431d2 411 kind=1
+module fn fn.wasm sha256:5473b821ca5026635bd9ca1ba5b36eaba158a8013732fe0183bee537089f0058 494 kind=1
+module meta meta.wasm sha256:ba74869f3f947b104f1e8a91c3cf6a3cd42efc21274301db73df02c749e7d3cf 682 kind=0
 leaf fn 0 "vs.jit.wasm-builder/local-get"
 leaf fn 1 "vs.jit.wasm-builder/i32-load"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/i32-load"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-emit-raw-len" ["mb" "lw"] [1 :let "_" [2 :call "vs.jit.wasm-builder/local-get" [3 :var "mb"] [4 :var "lw"]] [5 :call "vs.jit.wasm-builder/i32-load" [6 :var "mb"] [7 :const 2] [8 :const 8]]]]
-cost none :callee 2
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf meta 0 "vs.jit-wasm/w5-emit-raw-len"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-emit-raw-len"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01lw"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0 :long] :keyword]]]
+typed 0 any,long>any fn$t0
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

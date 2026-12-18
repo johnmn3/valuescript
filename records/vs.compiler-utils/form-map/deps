@@ -1,8 +1,14 @@
-<
-inc
+clojure.core/merge
+list
 vs.compiler-utils/acc
 vs.compiler-utils/acc+
 vs.compiler-utils/acc-list
 vs.compiler-utils/form-count
 vs.compiler-utils/form-nth
+vs.core/num-inc
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

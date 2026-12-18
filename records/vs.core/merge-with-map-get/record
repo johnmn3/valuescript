@@ -1,16 +1,29 @@
 vs-record 1
 name vs.core/merge-with-map-get
 source src/vs/core.vs
-span sha256:f70af8068d627e5263d34baeffb000d156ae94170b38a93f7e884e716afe80b0 353
-module fn fn.wasm sha256:3dc6af7e87b9807e3b6550b20158e897c25160ce3a1e593b244d07a85a3aff6e 1966 kind=1
-leaf fn 0 "values-equal"
+span sha256:4e81f3783d9251d5b09cee0555f9c85427efe2ef25a6e601e1048744a479359a 361
+module fn fn.wasm sha256:4e998483844e38fe8b4e3d96d255fed823d361b0c0d9bccd3a284cf5ad5538df 1988 kind=1
+module meta meta.wasm sha256:b2b82a1e673e45fd21ad63068b00f0a431b62ac779485a70c46b406c64192140 678 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.core/__vs-amGetArm"
 leaf fn 2 "vs.core/prog-h-tuple?"
 leaf fn 3 "vs.core/rt-hm-get3"
 leaf fn 4 "vs.core/hash-map-get-arm"
+leaf meta 0 "vs.core/merge-with-map-get"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01merge-with-map-get"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "\x01k"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/merge-with-map-get" ["m" "k"] [1 :if [2 :any "no-axiom ="] [3 :any "no-axiom vs.core/__vs-amGetArm"] [4 :if [5 :any "no-axiom vs.core/prog-h-tuple?"] [6 :any "no-axiom vs.core/rt-hm-get3"] [7 :any "no-axiom vs.core/hash-map-get-arm"]]]]
-cost none :any 2
 layout value collection
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

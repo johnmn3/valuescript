@@ -2,22 +2,38 @@ vs-record 1
 name vs.jit-wasm/w5-rung-bound-let?
 source src/vs/jit_wasm.vs
 span sha256:9f581fa1b9b3fa2299f3d7e3077bd78246b66d86530d49db8dc7b36ff99a5cae 375
-module fn fn.wasm sha256:51a4375aa80c6568097f7b696446c86cf4df3e9856971e4a4f0ca73b14e02c34 1308 kind=1
+module fn fn.wasm sha256:79e0aa200689cc8efe8703025027c01a90da39d5de14eb89d2178d148c0a9267 7249 kind=1
+module meta meta.wasm sha256:5f7024af3489049d88007e92f093c9e4f1b26b373f7d379dc3f74a76cf24bd34 691 kind=0
 leaf fn 0 "bindings"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
-leaf fn 3 "slot"
-leaf fn 4 "vs.jit-wasm/w5-rung-mt"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.jit-wasm/w5-demote-type"
-leaf fn 7 "vs.jit-wasm/w5-env-put"
+leaf fn 3 "vs.core/num-bnot"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "slot"
+leaf fn 6 "vs.jit-wasm/w5-rung-mt"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "vs.jit-wasm/w5-demote-type"
+leaf fn 9 "vs.jit-wasm/w5-env-put"
+leaf fn 10 "vs.core/num-lt"
+leaf meta 0 "vs.jit-wasm/w5-rung-bound-let?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-rung-bound-let?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01env"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/bind-init
 inline vs.jit-wasm/ir-bind-slot
 inline vs.jit-wasm/nbinds
 inline vs.jit-wasm/w5-rung-type?
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-rung-bound-let?" ["node" "env"] [1 :let "nb" [2 :call "vs.jit-wasm/nbinds" [3 :var "node"]] [4 :loop [["i" [5 :const 0]] ["e" [6 :var "env"]]] [7 :if [8 :any "no-axiom <"] [9 :let "slot" [10 :call "vs.jit-wasm/ir-bind-slot" [11 :var "node"] [12 :var "i"]] [13 :let "init" [14 :call "vs.jit-wasm/bind-init" [15 :var "node"] [16 :var "i"]] [17 :let "r" [18 :call "vs.jit-wasm/w5-rung-mt" [19 :var "init"] [20 :var "e"]] [21 :if [22 :let "and__0" [23 :call "vs.jit-wasm/w5-rung-type?" [24 :var "r"]] [25 :if [26 :var "and__0"] [27 :any "no-axiom ="] [28 :var "and__0"]]] [29 :recur [30 :any "no-axiom inc"] [31 :call "vs.jit-wasm/w5-env-put" [32 :var "e"] [33 :var "slot"] [34 :var "r"]]] [35 :const :false]]]]] [36 :const :true]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

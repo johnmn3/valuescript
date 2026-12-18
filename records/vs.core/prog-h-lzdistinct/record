@@ -1,9 +1,10 @@
 vs-record 1
 name vs.core/prog-h-lzdistinct
 source src/vs/core.vs
-span sha256:b5483a12cc5dedd134cd411acb46e5f3b9aef59269c8030998ebe1cedf2d7c18 364
+span sha256:567ba242435219d84be7dc7672147bd2c559498f9287ca621038a1e5e64b263d 396
 module fn fn.wasm sha256:224a88996feadc59c3be9b7213ac66064a1ef57c4072d0723030bd0801ae35be 415 kind=1
 module clo-b72b0808f1e0a499 clo-b72b0808f1e0a499.wasm sha256:12fadbb391e291de234792556fd57de2617cfbd2b2e7d91a3424dc53648cca01 1084 kind=1 cid=clo-b72b0808f1e0a499 capc=2 argc=0
+module meta meta.wasm sha256:3abcd6ae59291658b2b2a30500ab888f9bd2c7705b85cd4032e4af802b1bf95b 679 kind=0
 leaf fn 0 "clo-b72b0808f1e0a499"
 leaf fn 1 "vs.core/lazy-seq*"
 leaf clo-b72b0808f1e0a499 0 "vs.core/prog--seq"
@@ -15,10 +16,22 @@ leaf clo-b72b0808f1e0a499 5 "vs.core/prog--rest"
 leaf clo-b72b0808f1e0a499 6 "vs.core/rt-map-assoc"
 leaf clo-b72b0808f1e0a499 7 "vs.core/prog-h-lzdistinct"
 leaf clo-b72b0808f1e0a499 8 "vs.core/frame-create"
+leaf meta 0 "vs.core/prog-h-lzdistinct"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-lzdistinct"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01seen"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-cell
 type 1 [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-map-assoc"]]] [:any [:no-summary "vs.core/frame-create"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-lzdistinct" ["x" "seen"] [1 :any "no-axiom vs.core/lazy-seq*"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

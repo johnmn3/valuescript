@@ -2,16 +2,33 @@ vs-record 1
 name vs.jit-wasm/w5-emit-rel-neutral
 source src/vs/jit_wasm.vs
 span sha256:ddfc4136d996d9a0cdf48a3eb20781ad2c2d531b203b90e0e8e10198088b33b8 306
-module fn fn.wasm sha256:2949e33211e0e09d5deeb1fc3fcd9ad788714b5f86c243c04aae80d145264fe8 690 kind=1
+module fn fn.wasm sha256:fec5a16a32adad8573fa7c5881ccb7ed89ca5f46bd857a015ab9b0274bd5f38c 758 kind=1
+module meta meta.wasm sha256:38762342747d529caf29139c8ed4038243d68cf1f824e61b41a9d63adc43507f 706 kind=0
 leaf fn 0 "vs.jit-wasm/windex"
 leaf fn 1 "vs.jit.wasm-builder/local-get"
 leaf fn 2 "vs.jit-wasm/w5-env-get"
-leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-drop"
+leaf fn 3 "vs.core/num-le"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "vs.core/num-add"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-drop"
+leaf meta 0 "vs.jit-wasm/w5-emit-rel-neutral"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-emit-rel-neutral"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01env"
+leaf meta 11 "\x01slot"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-hold-fi
-type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[t0 [:or :nil t1] t2] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-drop"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-emit-rel-neutral" ["mb" "env" "slot"] [1 :let "_" [2 :call "vs.jit.wasm-builder/local-get" [3 :var "mb"] [4 :call "vs.jit-wasm/windex" [5 :var "mb"] [6 :var "slot"]]] [7 :let "_'1" [8 :call "vs.jit.wasm-builder/local-get" [9 :var "mb"] [10 :call "vs.jit-wasm/windex" [11 :var "mb"] [12 :var "slot"]]] [13 :let "_'2" [14 :call "vs.jit.wasm-builder/wasm-buffer-call" [15 :var "mb"] [16 :any "no-axiom +"]] [17 :call "vs.jit.wasm-builder/wasm-buffer-drop" [18 :var "mb"]]]]]]
-cost none :callee 4
+type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[t0 [:or :nil t1] t2] :keyword]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

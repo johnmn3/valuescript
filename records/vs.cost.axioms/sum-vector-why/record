@@ -1,0 +1,25 @@
+vs-record 1
+name vs.cost.axioms/sum-vector-why
+source src/vs/cost/axioms.vs
+span sha256:bac25091578eee0759d698ff6d1723c370d431222f4765044a628f23a159be29 1633
+module value value.wasm sha256:648b83710f35732ed9f2d867b991848bfc89e386bc4f127762a8418472e6db2c 1977 kind=2
+module meta meta.wasm sha256:356113cf09ef2fb97ecac64ac186875a5d6d436f15f89661ac9679e7c33e8e98 631 kind=0
+leaf value 0 "vs.cost.axioms/sum-site-why"
+leaf value 1 "lookup-value"
+leaf value 2 ". A kernel vector: under two slices of the floor (core.vs prog-h-vsum-floor, 32,768) or on one processor, prog-h-vd-sum-range in place, nothing allocated but the answer; from 65,536 elements with a second processor, the fold over ranges of the parent (prog-h-fold-site over prog-h-vd-los, at most n/32768 + 1 slices), each worker's blocks its own instance's (vs.memstat/lap! counts the calling instance's, src/vs/kernel/wasm/alloc.vs:489 per-instance tracking). Anything else - a Double, a partial past 2^62, a seed no small Long - is the rerun: the spine's vector arm (count, nth, a + an element in a handle), C9's prog-h-c9-site-e (its slice fn and env, deopting at the first such element) then F1's loop by index (f6-c9-walk-f1, prog-h-c9-loop-src? true). An element: at most 3 below 65,536 (MEASURED: the answer's box and the rerun's handles, C9's over Longs whose partial passes 2^62 the most), and past 65,535 one more, the index's box (the rerun's index is no raw long, as scope/builder's seeding read): 4. Once: the answer's box, a raw ACC boxed for the call (box-around), the slice fn, its env and the fold's join: 9 (MEASURED). Class 15: none (no builder on any arm). Outside the kind: a subvector or any other Indexed, whose count and nth are its own. MEASURED (pair 69b9c0351eaaff28, .work/st/st16.vs and st17.vs, 2026-12-17): one more trip at 0 to 140,000 elements, Longs, Doubles and Longs of 2^61, ACC raw, a literal and a parameter (a Long or a Double), at most 9 + 4n; at 140,000 the most 481,010 (C9, Longs of 2^61) and 354,779 (the spine, Doubles); class 15: 0"
+leaf value 3 "str"
+leaf meta 0 "vs.cost.axioms/sum-vector-why"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.axioms"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sum-vector-why"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
+type 1 :string
+layout none
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

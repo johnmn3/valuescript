@@ -1,16 +1,30 @@
 vs-record 1
 name vs.analyzer/ksr-entry-chain
 source src/vs/analyzer.vs
-span sha256:ad0202a009a11cb908838b1a6bdeaf3f288a49883fa5b6a6d3c6868c5d27c50e 259
-module fn fn.wasm sha256:fb3cbb916604e14201e044dc1aba837242e42fede2d99255b283fdf011c7958d 926 kind=1
+span sha256:cf1f8976034f007bc96207bf554e16f895e357056138b4ae2394438374d4f734 295
+module fn fn.wasm sha256:14675ebe77179e4f72aea146306f7e8733ef70535c4250a4fce8c27a35ed336d 1336 kind=1
+module meta meta.wasm sha256:3ef3184cd3abedb3d88fc6bd847129e4beeaec43aa29016afb6e8b00f2950d9b 672 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-new"
-leaf fn 1 "form-count"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/reader-accum-push"
-leaf fn 4 "vs.analyzer/make-vector"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "form-count"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/reader-accum-push"
+leaf fn 6 "vs.analyzer/make-vector"
+leaf meta 0 "vs.analyzer/ksr-entry-chain"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ksr-entry-chain"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01slots"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ksr-entry-chain" ["slots"] [1 :call "vs.analyzer/make-vector" [2 :loop [["i" [3 :const 0]] ["a" [4 :call "vs.analyzer/reader-accum-new"]]] [5 :if [6 :any "no-axiom <"] [7 :recur [8 :any "no-axiom +"] [9 :call "vs.analyzer/reader-accum-push" [10 :var "a"] [11 :any "no-axiom form-nth"]]] [12 :var "a"]]]]]
-cost none :callee 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

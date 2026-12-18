@@ -1,12 +1,23 @@
 vs-record 1
 name vs.core/prog--js--kr-ks_sync--0
 source src/vs/core.vs
-span sha256:0016657366e97bbef6b5ee9382ef7328d6a150e3e14d16f385d72eeda7e10270 46
+span sha256:db6306bf9b0f0fa2574076d75ed936b7fe509c1e81f4071ae7d12dad01d3f815 54
 module fn fn.wasm sha256:ece1c3a852b685afc8a93c9f607237219db73828451faf13469f86e13f33a2ae 347 kind=1
+module meta meta.wasm sha256:db399e887f8b42b12a71d6fa68ed0645bfe29c5bd1582409addc698d9444b027 660 kind=0
 leaf fn 0 "vs.core/rt-ks-sync"
+leaf meta 0 "vs.core/prog--js--kr-ks_sync--0"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--js--kr-ks_sync--0"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-ks-sync"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--js--kr-ks_sync--0" [] [1 :any "no-axiom vs.core/rt-ks-sync"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

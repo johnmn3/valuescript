@@ -2,15 +2,30 @@ vs-record 1
 name vs.analyzer/eo-captures!
 source src/vs/analyzer.vs
 span sha256:ae3cd2249d82676b1ba78d09e6dcdc0945edac9b43137a2a569221966d00fd8c 209
-module fn fn.wasm sha256:3bbec0e70fc3a082cb329331320e5631b8793c636f7e7f1709e373476d678d5e 716 kind=1
-leaf fn 0 "count"
-leaf fn 1 "nth"
-leaf fn 2 "vs.analyzer/lu-mentions?"
-leaf fn 3 "vs.analyzer/eo-fate!"
+module fn fn.wasm sha256:353fbab7fcdcbceb60753d6c74613bd215e8321cff970ac05be206276a15291d 842 kind=1
+module meta meta.wasm sha256:03cec149e5df296ec6a17fbfe32fe1daf08352e11411c72ff0cf22ad16775f6f 676 kind=0
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "nth"
+leaf fn 4 "vs.analyzer/lu-mentions?"
+leaf fn 5 "vs.analyzer/eo-fate!"
+leaf meta 0 "vs.analyzer/eo-captures!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-captures!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01env"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-escape!
 type 1 [:all [t0 t1 t2] [[:Counted t0] [:Counted t1] [:Seqable t0 t1] [:Seqable t1 t2] [:Seqable t2 :long]] [:fn [[[:any [:no-summary "form-nth"]] t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-captures!" ["x" "env"] [1 :let "n" [2 :any "no-axiom count"] [3 :loop [["i" [4 :const 0]]] [5 :if [6 :any "no-axiom <"] [7 :let "_" [8 :if [9 :call "vs.analyzer/lu-mentions?" [10 :var "x"] [11 :any "dom nth"]] [12 :call "vs.analyzer/eo-escape!" [13 :any "dom nth"]] [14 :const nil]] [15 :recur [16 :any "no-axiom +"]]] [17 :const nil]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

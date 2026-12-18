@@ -1,8 +1,14 @@
+clojure.core/merge
+list
 nil?
 reader-keyword?
 reader-symbol-name
 reader-symbol?
 str
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/-core-sym
 vs.macros/-defmulti-def
 vs.macros/-list2

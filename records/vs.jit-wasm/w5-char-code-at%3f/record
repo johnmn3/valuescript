@@ -2,26 +2,39 @@ vs-record 1
 name vs.jit-wasm/w5-char-code-at?
 source src/vs/jit_wasm.vs
 span sha256:b3616223db88d1d729782a3182221888d65e251c8746588f44fc0af72dbd3283 366
-module fn fn.wasm sha256:f84e475a40c451d7a4232a5f78c369accbb1e1007cae7c0f13093acfe1427364 1494 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:1128f2a6e3994253de07f08ab3a06fe92e8b8de6e1888ce482a8cdd086f6f98a 2055 kind=1
+module meta meta.wasm sha256:a1d905e04d05f56c7daf7f065d63b87cfa560a3b90e98f378a47ec63f5cd369c 673 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "kind"
 leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "vs.jit-wasm/-ir-node-block?"
-leaf fn 4 "args"
-leaf fn 5 "vs.jit-wasm/-ir-slab-get"
-leaf fn 6 "vs.jit-wasm/ir-count"
-leaf fn 7 "target"
-leaf fn 8 "vs.jit-wasm/w6-call-pure?"
-leaf fn 9 "nameId"
-leaf fn 10 "vs.jit-wasm/-u5-strget"
-leaf fn 11 "vs.jit-wasm/-u5-strip-dot"
-leaf fn 12 "charCodeAt"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.jit-wasm/-ir-node-block?"
+leaf fn 5 "args"
+leaf fn 6 "vs.jit-wasm/-ir-slab-get"
+leaf fn 7 "vs.jit-wasm/ir-count"
+leaf fn 8 "target"
+leaf fn 9 "vs.jit-wasm/w6-call-pure?"
+leaf fn 10 "nameId"
+leaf fn 11 "vs.jit-wasm/-u5-strget"
+leaf fn 12 "vs.jit-wasm/-u5-strip-dot"
+leaf fn 13 "charCodeAt"
+leaf meta 0 "vs.jit-wasm/w5-char-code-at?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-char-code-at?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/interop-argc
 inline vs.jit-wasm/ir-interop-kind
 inline vs.jit-wasm/ir-interop-target
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-char-code-at?" ["node"] [1 :if [2 :any "no-axiom ="] [3 :if [4 :any "no-axiom ="] [5 :if [6 :any "no-axiom ="] [7 :if [8 :call "vs.jit-wasm/w6-call-pure?" [9 :call "vs.jit-wasm/ir-interop-target" [10 :var "node"]]] [11 :let "nm" [12 :call "vs.jit-wasm/-u5-strget" [13 :call "vs.jit-wasm/ir-get" [14 :var "node"] [15 :const :other]]] [16 :if [17 :any "no-axiom nil?"] [18 :const :false] [19 :any "no-axiom ="]]] [20 :const :false]] [21 :const :false]] [22 :const :false]] [23 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

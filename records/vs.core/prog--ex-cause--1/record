@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog--ex-cause--1
 source src/vs/core.vs
-span sha256:125ac5817ad4d55e134c761d72a63dda7a738e7010c653be6f8b2b2837f4e6b2 95
+span sha256:281da8313b16510ae68ed980439b422727158d788b9e00ce94d1ba5df218fe53 111
 module fn fn.wasm sha256:22fc70b62060e9adef3e732c625d5a0202447cfd4efcd49c03d3b47ce4c3bd6a 778 kind=1
+module meta meta.wasm sha256:24eb77d2eaa496bd778bc2483dd876dbedda4c710b31de6f1221a29fdf504818 664 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "vs.core/rt-nil"
@@ -10,10 +11,21 @@ leaf fn 3 "vs.core/-c2-get3"
 leaf fn 4 "vs.core/rt-raw?"
 leaf fn 5 "vs.core/rt-str?"
 leaf fn 6 "\x02:cause"
+leaf meta 0 "vs.core/prog--ex-cause--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--ex-cause--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01e"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-throwable?
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--ex-cause--1" ["e"] [1 :if [2 :any "no-axiom vs.core/prog-h-throwable?"] [3 :any "no-axiom vs.core/-c2-get3"] [4 :any "no-axiom vs.core/rt-nil"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

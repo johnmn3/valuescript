@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-has-root?
 source src/vs/core.vs
-span sha256:7e1d3a0632e67c36278d1e2518f2ccba456b098461180c8d9b696421efb29adc 265
-module fn fn.wasm sha256:db0df944c4eb069a1337120b0696b159d8a035640bad581d4651a66f57aa8392 1392 kind=1
+span sha256:2b41f2666c79a0ea319ac0a36f6c3f48c27af5b1586575a0e7560f53856ce350 313
+module fn fn.wasm sha256:89af71422055e9250b7c9878276c8964036b26baf4a1310cd29bb08f5a3b37c5 1698 kind=1
+module meta meta.wasm sha256:273e438ca88ce6357cb58638040d8c6b016c9a171affa3d8a5f1d491b1e96e15 662 kind=0
 leaf fn 0 "vs.core/rt-var-row?"
 leaf fn 1 "vs.core/rt-var-root"
 leaf fn 2 "vs.core/rt-map?"
@@ -11,7 +12,7 @@ leaf fn 4 "\x02:vs-type"
 leaf fn 5 "vs.core/rt-nil"
 leaf fn 6 "vs.core/-c2-get3"
 leaf fn 7 "clojure.lang.Var$Unbound"
-leaf fn 8 "values-equal"
+leaf fn 8 "vs.core/num-equals"
 leaf fn 9 "vs.core/prog-h-var-local?"
 leaf fn 10 "vs.core/rt-var-name"
 leaf fn 11 "/"
@@ -19,10 +20,22 @@ leaf fn 12 "vs.core/rt-str-find"
 leaf fn 13 "vs.core/rt-nil?"
 leaf fn 14 "vs.core/rt-var-flags"
 leaf fn 15 "vs.core/prog--bit-and--2"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf meta 0 "vs.core/prog-h-has-root?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-has-root?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-unbound?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-has-root?" ["v"] [1 :if [2 :any "no-axiom vs.core/rt-var-row?"] [3 :any "no-axiom not"] [4 :if [5 :any "no-axiom vs.core/prog-h-var-local?"] [6 :const :false] [7 :if [8 :any "no-axiom vs.core/rt-nil?"] [9 :const :true] [10 :any "no-axiom not"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -3,12 +3,23 @@ name vs.core/prog--js--kr-par_spawned--0
 source src/vs/core.vs
 span sha256:2fe6fe69e41e3ad104431023cfe197784a5a6a9d2bb97800c88340e3cf0acb26 95
 module fn fn.wasm sha256:ac889f628ccbf20538ffd58f178e33be4caa574c60ad9e95fcf8bffdf60c43da 416 kind=1
+module meta meta.wasm sha256:89b65e1ba56975543855ca8c7cde1cfc7cb8d93ed6cb05b605b0014bcd25a1ca 668 kind=0
 leaf fn 0 "vs.core/prog-h-par-place"
 leaf fn 1 "js/kr.runtime_deref"
 leaf fn 2 "vs.core/prog--nth--2"
+leaf meta 0 "vs.core/prog--js--kr-par_spawned--0"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--js--kr-par_spawned--0"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/vector-nth2"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--js--kr-par_spawned--0" [] [1 :any "no-axiom vs.core/prog--nth--2"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

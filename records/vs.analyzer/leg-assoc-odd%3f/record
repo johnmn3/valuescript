@@ -2,14 +2,28 @@ vs-record 1
 name vs.analyzer/leg-assoc-odd?
 source src/vs/analyzer.vs
 span sha256:aed0a2679fa67ccf8ceff7b8e20bdd553ad63c5ff5bc3ea0054980ba7e1dbdb1 1103
-module fn fn.wasm sha256:f37c1a9392af3fe7671c4a54cdefec91561cb937a958c6daef0e86d6602e293e 774 kind=1
+module fn fn.wasm sha256:b1b00ded640cb58c0d9e966241f8c7d5474840aa8dbb2ce812e4299ed15400c9 925 kind=1
+module meta meta.wasm sha256:7b463af502be5dbee4f2d257aca2e2880458a8fddece13298c56f15ed87653e6 682 kind=0
 leaf fn 0 "assoc"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "form-count"
-leaf fn 3 "greater-or-equal"
+leaf fn 3 "vs.core/num-bnot"
+leaf fn 4 "vs.core/num-ge"
+leaf meta 0 "vs.analyzer/leg-assoc-odd?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01leg-assoc-odd?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "\x01form"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/leg-assoc-odd?" ["nm" "form"] [1 :let "and__0" [2 :any "no-axiom ="] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom ="] [7 :if [8 :var "and__1"] [9 :any "no-axiom >="] [10 :var "and__1"]]] [11 :var "and__0"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,31 +2,46 @@ vs-record 1
 name vs.reader/vs-read-anon-fn
 source src/vs/reader.vs
 span sha256:3f21fa0a5119d2ebbc6ed7d13df0cc781d2dfffdf0dd9df1041c15ccf432c930 2444
-module fn fn.wasm sha256:8cf1f760714607bb828912d34b7117449590bf2cb509084a1396329ad97c2871 1444 kind=1
+module fn fn.wasm sha256:11f46f05d23ae097611c7dfcff5f475644c3fb0dba961983826a0e2ade88834b 2157 kind=1
+module meta meta.wasm sha256:c30cf164165ffe5bf55bd3a54a9f0083fd94ed7fad579f1757c6b8711389e49a 669 kind=0
 leaf fn 0 "vs.reader/cursor-advance-byte"
-leaf fn 1 ")"
-leaf fn 2 "vs.reader/vs-read-until"
-leaf fn 3 "vs.reader/make-list"
-leaf fn 4 "vs.reader/__vs-toJsForm"
-leaf fn 5 "vs.reader/vs-check-arg-literals"
-leaf fn 6 "vs.reader/vs-find-max-arg"
-leaf fn 7 "vs.reader/reader-accum-new"
-leaf fn 8 "%"
-leaf fn 9 "str"
+leaf fn 1 "vs.reader/make-list"
+leaf fn 2 "lookup-value"
+leaf fn 3 ")"
+leaf fn 4 "vs.reader/vs-read-until"
+leaf fn 5 "vs.reader/__vs-toJsForm"
+leaf fn 6 "vs.reader/vs-check-arg-literals"
+leaf fn 7 "vs.reader/vs-find-max-arg"
+leaf fn 8 "vs.reader/reader-accum-new"
+leaf fn 9 "vs.reader/reader-accum-push"
 leaf fn 10 "vs.reader/reader-symbol"
-leaf fn 11 "vs.reader/reader-accum-push"
-leaf fn 12 "vs.reader/vs-has-rest-arg?"
-leaf fn 13 "&"
-leaf fn 14 "%&"
+leaf fn 11 "%"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "str"
+leaf fn 14 "vs.core/num-le"
 leaf fn 15 "vs.reader/make-vector"
-leaf fn 16 "vs.reader/vs-has-bare-percent?"
-leaf fn 17 "let"
-leaf fn 18 "%1"
-leaf fn 19 "fn"
+leaf fn 16 "vs.reader/vs-has-rest-arg?"
+leaf fn 17 "&"
+leaf fn 18 "%&"
+leaf fn 19 "vs.reader/vs-has-bare-percent?"
+leaf fn 20 "let"
+leaf fn 21 "%1"
+leaf fn 22 "fn"
+leaf meta 0 "vs.reader/vs-read-anon-fn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-read-anon-fn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01reader"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.reader/vs-read-list
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/vs-read-anon-fn" ["reader"] [1 :let "body" [2 :call "vs.reader/__vs-toJsForm" [3 :call "vs.reader/vs-read-list" [4 :var "reader"]]] [5 :let "_" [6 :call "vs.reader/vs-check-arg-literals" [7 :var "body"]] [8 :let "max-arg" [9 :call "vs.reader/vs-find-max-arg" [10 :var "body"]] [11 :let "fixed" [12 :loop [["i" [13 :const 1]] ["arr" [14 :call "vs.reader/reader-accum-new"]]] [15 :if [16 :any "no-axiom <="] [17 :recur [18 :any "no-axiom +"] [19 :call "vs.reader/reader-accum-push" [20 :var "arr"] [21 :call "vs.reader/reader-symbol" [22 :op "str" ["any" "raw"] [23 :const :other] [24 :var "i"]] [25 :const nil]]]] [26 :var "arr"]]] [27 :let "args" [28 :call "vs.reader/make-vector" [29 :if [30 :call "vs.reader/vs-has-rest-arg?" [31 :var "body"]] [32 :call "vs.reader/reader-accum-push" [33 :call "vs.reader/reader-accum-push" [34 :var "fixed"] [35 :call "vs.reader/reader-symbol" [36 :const :other] [37 :const nil]]] [38 :call "vs.reader/reader-symbol" [39 :const :other] [40 :const nil]]] [41 :var "fixed"]]] [42 :let "body2" [43 :if [44 :call "vs.reader/vs-has-bare-percent?" [45 :var "body"]] [46 :call "vs.reader/make-list" [47 :call "vs.reader/reader-accum-push" [48 :call "vs.reader/reader-accum-push" [49 :call "vs.reader/reader-accum-push" [50 :call "vs.reader/reader-accum-new"] [51 :call "vs.reader/reader-symbol" [52 :const :other] [53 :const nil]]] [54 :call "vs.reader/make-vector" [55 :call "vs.reader/reader-accum-push" [56 :call "vs.reader/reader-accum-push" [57 :call "vs.reader/reader-accum-new"] [58 :call "vs.reader/reader-symbol" [59 :const :other] [60 :const nil]]] [61 :call "vs.reader/reader-symbol" [62 :const :other] [63 :const nil]]]]] [64 :var "body"]]] [65 :var "body"]] [66 :call "vs.reader/make-list" [67 :call "vs.reader/reader-accum-push" [68 :call "vs.reader/reader-accum-push" [69 :call "vs.reader/reader-accum-push" [70 :call "vs.reader/reader-accum-new"] [71 :call "vs.reader/reader-symbol" [72 :const :other] [73 :const nil]]] [74 :var "args"]] [75 :var "body2"]]]]]]]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

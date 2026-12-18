@@ -2,14 +2,29 @@ vs-record 1
 name vs.analyzer/template-bindings-has?
 source src/vs/analyzer.vs
 span sha256:c059129ae67d6ff8ca73c3557f820b2a81236e3686ef17422f5237d37825af53 78
-module fn fn.wasm sha256:0a4efe7f4cf62b38fb7a3b3ede396c07ad3f1c5471b67a9ee4145482b23bc739 1022 kind=1
+module fn fn.wasm sha256:b11c51f791dbc65342df8cb0f4494ea6133d97e775bcf6d06a27859ebb184cd7 2424 kind=1
+module meta meta.wasm sha256:5b996e60bc15dc77dbf8fe0febf41fed9c655656232802c0d57279ffb25c6de2 694 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "values-equal"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/template-bindings-has?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01template-bindings-has?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01b"
+leaf meta 10 "\x01k"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/template-bindings-index
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/template-bindings-has?" ["b" "k"] [1 :any "no-axiom not"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

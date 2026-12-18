@@ -3,10 +3,26 @@ name vs.core/vreset!
 source src/vs/core.vs
 span sha256:0cb163c9c8209cd9b5094e8930e12ecc2b4073912d74aabd7016cb0a66cc660a 114
 module fn fn.wasm sha256:28d1a95d970173f23edac259ad61882e707aa2c302c9fa2b1311fc9928520bd1 357 kind=1
+module meta meta.wasm sha256:3643f9db1725c932f39845ac49201bc0e4a469e6c3efc1086b17cf30883627f2 760 kind=0
 leaf fn 0 "vs.core/prog--vreset!--2"
+leaf meta 0 "vs.core/vreset!"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vreset!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "In-place replace on a Volatile; returns the new value."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01vol"
+leaf meta 12 "\x01val"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-put-absent!"]] [:any [:no-summary "vs.core/rt-vconj"]]] [:any [:no-summary "vs.core/rt-vconj"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/vreset!" ["vol" "val"] [1 :any "no-axiom vs.core/prog--vreset!--2"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

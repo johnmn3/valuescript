@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/vs-foreign-bytes
 source src/vs/analyzer.vs
-span sha256:af5ee279717274552064c6d60ab756f7f89a73d3d737d64eebf315de7bb2e030 290
+span sha256:dada2e93b68cdd921a50d8067d3767a7b1dd72c556897ce2d2d6ffeba7f5ca3e 302
 module fn fn.wasm sha256:4aca013c2fbf51623eca8c7ae7373604751ec9bec2ae501aa549609159e7be15 717 kind=1
+module meta meta.wasm sha256:5e8e3fa5f7ed2411b5f81ecb8a5278a5a80fd31b70dadeacd67ed525f0f091da 701 kind=0
 leaf fn 0 "vs.analyzer/rt-slurp"
 leaf fn 1 " "
 leaf fn 2 "vs.analyzer-scope/nsmod-ns"
@@ -10,10 +11,23 @@ leaf fn 3 " \xe2\x80\x94 cannot read \""
 leaf fn 4 "\" (looked from the source's directory and the working directory)"
 leaf fn 5 "str"
 leaf fn 6 "vs.reader/reader-error!"
+leaf meta 0 "vs.analyzer/vs-foreign-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-foreign-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01what"
+leaf meta 10 "\x01wm"
+leaf meta 11 "\x01path"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-compile-error!
 type 1 [:all [t0] [] [:fn [[:string t0 :string] [:any [:no-summary "vs.reader/reader-error!"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-foreign-bytes" ["what" "wm" "path"] [1 :let "s" [2 :call "vs.analyzer/rt-slurp" [3 :var "path"]] [4 :if [5 :any "no-axiom nil?"] [6 :call "vs.analyzer/vs-compile-error!" [7 :any "no-axiom str"]] [8 :var "s"]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

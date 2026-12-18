@@ -1,21 +1,35 @@
 vs-record 1
 name vs.core/prog-h-fmt-parse
 source src/vs/core.vs
-span sha256:bf68c0368eb32c1e9a464d74bdf38b02390c6ded223b3063dc2448ccc88d4b6f 469
-module fn fn.wasm sha256:4091ba5e710f673c55baefe4d55e3abadc30b7bafe8d0f85ce0f88bf93f1162e 1061 kind=1
+span sha256:542f43442fb3083159ad40cd904fccd39e4170dfd6c9625232fc5e9fa91caf23 525
+module fn fn.wasm sha256:63340937893f9be335d477c33632f8591e14f24c5668a5384d905a87063a6a9e 1171 kind=1
+module meta meta.wasm sha256:92df44c7109429a340dbf2e0a2e039b49e5025ee0f96f0c91dde8db6be3eb713 662 kind=0
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/rt-strlen"
-leaf fn 2 "%"
-leaf fn 3 "vs.core/rt-str-find"
-leaf fn 4 "vs.core/rt-nil?"
-leaf fn 5 "vs.core/rt-accpush"
-leaf fn 6 "vs.core/prog-h-fmt-parse1"
-leaf fn 7 "vs.core/rt-seqat"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "%"
+leaf fn 4 "vs.core/rt-str-find"
+leaf fn 5 "vs.core/rt-nil?"
+leaf fn 6 "vs.core/rt-accpush"
+leaf fn 7 "vs.core/num-gt"
+leaf fn 8 "vs.core/prog-h-fmt-parse1"
+leaf fn 9 "vs.core/rt-seqat"
+leaf meta 0 "vs.core/prog-h-fmt-parse"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-fmt-parse"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-fmt-mk
 inline vs.core/prog-h-fmt-sp
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-accnew"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-fmt-parse" ["s"] [1 :let "o" [2 :any "no-axiom vs.core/rt-accnew"] [3 :let "n" [4 :any "no-axiom vs.core/rt-strlen"] [5 :loop [["i" [6 :const 0]]] [7 :if [8 :any "no-axiom <"] [9 :let "k" [10 :any "no-axiom vs.core/rt-str-find"] [11 :if [12 :any "no-axiom vs.core/rt-nil?"] [13 :let "_" [14 :any "no-axiom vs.core/rt-accpush"] [15 :var "o"]] [16 :let "_'1" [17 :if [18 :any "no-axiom >"] [19 :any "no-axiom vs.core/rt-accpush"] [20 :var "o"]] [21 :let "sp" [22 :any "no-axiom vs.core/prog-h-fmt-parse1"] [23 :let "_'2" [24 :any "no-axiom vs.core/rt-accpush"] [25 :recur [26 :any "no-axiom vs.core/prog-h-fmt-sp"]]]]]]] [27 :var "o"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

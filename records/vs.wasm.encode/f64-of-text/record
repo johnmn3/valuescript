@@ -1,24 +1,43 @@
 vs-record 1
 name vs.wasm.encode/f64-of-text
 source src/vs/wasm/encode.vs
-span sha256:2b47decefbadf698f388273c35500eed7304435a4c619b95e66aa338affe4de6 677
-module fn fn.wasm sha256:734c545656daa4fe9e73e3b96463bd2d1f9829f434b2d4c574db7899cd8acbbf 1806 kind=1
+span sha256:8c6fb19243cd7320cc52c96f7828aeae2964af631b77a5a20f26e8c02a77ccc7 729
+module fn fn.wasm sha256:39ec2c1e65c554cae55092980d8accbad9c43453cb6e3e8275f6123b58b0afe6 4947 kind=1
+module meta meta.wasm sha256:5d10ce0c50acf937bd29a86edc84fd95ce59e0b39a9e86c2a748a9d02f4ceae0 908 kind=0
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-pow2"
 leaf fn 1 "nan"
-leaf fn 2 "values-equal"
-leaf fn 3 "inf"
-leaf fn 4 "-inf"
-leaf fn 5 "count"
-leaf fn 6 "greater-than"
-leaf fn 7 "subs"
-leaf fn 8 "-"
-leaf fn 9 "vs.wasm.encode/f64-of-text"
-leaf fn 10 "vs.core/rt-str-byte-at"
-leaf fn 11 "vs.wasm.encode/hexf-of-text"
-leaf fn 12 "vs.reader/vs-parse-float"
-type 1 [:fn [[:string] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-pow2"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/f64-of-text" ["v"] [1 :if [2 :any "no-axiom not"] [3 :var "v"] [4 :let "inf" [5 :call "vs.jit.wasm-builder/wasm-buffer-pow2" [6 :const 1024]] [7 :if [8 :any "no-axiom ="] [9 :any "no-axiom -"] [10 :if [11 :any "no-axiom ="] [12 :var "inf"] [13 :if [14 :any "no-axiom ="] [15 :any "no-axiom *"] [16 :if [17 :let "and__0" [18 :any "no-axiom >"] [19 :if [20 :var "and__0"] [21 :any "no-axiom ="] [22 :var "and__0"]]] [23 :any "no-axiom *"] [24 :if [25 :let "and__0'1" [26 :any "no-axiom >"] [27 :if [28 :var "and__0'1"] [29 :any "no-axiom ="] [30 :var "and__0'1"]]] [31 :call "vs.wasm.encode/hexf-of-text" [32 :var "v"]] [33 :call "vs.reader/vs-parse-float" [34 :var "v"]]]]]]]]]]
-cost none :any 2
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "inf"
+leaf fn 6 "-inf"
+leaf fn 7 "vs.core/num-double"
+leaf fn 8 "vs.core/byte-count"
+leaf fn 9 "vs.core/num-gt"
+leaf fn 10 "vs.core/byte-subs"
+leaf fn 11 "-"
+leaf fn 12 "vs.wasm.encode/f64-of-text"
+leaf fn 13 "vs.core/rt-str-byte-at"
+leaf fn 14 "vs.wasm.encode/hexf-of-text"
+leaf fn 15 "vs.reader/vs-parse-float"
+leaf meta 0 "vs.wasm.encode/f64-of-text"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f64-of-text"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the double wabt reads an f64.const's text as: nan, inf, -inf, or a decimal (vs.reader/vs-parse-float, correctly\x0a   rounded); a number is itself"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+type 1 [:fn [[[:any :call-any]] [:any :call-any]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

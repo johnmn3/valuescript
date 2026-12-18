@@ -1,4 +1,6 @@
+clojure.core/merge
 deref
+list
 str
 vs.analyzer/agg-note-def!
 vs.analyzer/f1-note-def!
@@ -6,4 +8,8 @@ vs.analyzer/zh-helper-has?
 vs.analyzer/zh-push-helper!
 vs.analyzer/zh-sp-helper-def
 vs.analyzer/zh-top
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

@@ -3,10 +3,24 @@ name vs.wasm.encode/st-ln
 source src/vs/wasm/encode.vs
 span sha256:c5e9a00a33f979d7bdc6959be38aa3b898e92442b186ee6e353272dcd42b834b 37
 module fn fn.wasm sha256:470120cb4a76d8921f580f53fe51b32a2306ce663390b215bdadc3787baaf6f4 368 kind=1
+module meta meta.wasm sha256:7c31b4a784bbd714a4e4c8fe4fdd3827bec3f5d2c15b6d7e144e948812da1353 714 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/form-nth"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/st-ln" ["st"] [1 :call "vs.compiler-utils/form-nth" [2 :var "st"] [3 :const 2]]]
-cost none :callee 1
+leaf meta 0 "vs.wasm.encode/st-ln"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01st-ln"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01st"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/formNth"]]]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

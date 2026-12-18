@@ -1,13 +1,28 @@
 vs-record 1
 name vs.jit-wasm/-u37-hash-intern-field
 source src/vs/jit_wasm.vs
-span sha256:6ff765c769b230c8ff87ac3ac330c9dbd6294e2c5746a266ffd7ce93e4687fe9 100
-module fn fn.wasm sha256:f1473fc8b70dae3378e76139a9281272318b1aded166fb951f2be8c6ffe604dd 460 kind=1
+span sha256:b9e81d60fac5eedab3bfa8d1b51458442545107e235d33df22ce68ac09814555 123
+module fn fn.wasm sha256:368c51fd2fbb0efb9f845d13b9c6a1340743fd1cefa839585a10aa9896b22031 597 kind=1
+module meta meta.wasm sha256:62ccba6f2a5ee56b907c3cb80b64118dd46b89ba69ae6348851dccfd093f75ac 716 kind=0
 leaf fn 0 "vs.jit-wasm/ir-get"
-leaf fn 1 "vs.jit-wasm/-u37-hash-name"
+leaf fn 1 "vs.core/num-int"
+leaf fn 2 "vs.jit-wasm/-u37-hash-name"
+leaf meta 0 "vs.jit-wasm/-u37-hash-intern-field"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-u37-hash-intern-field"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01hash"
+leaf meta 10 "\x01node"
+leaf meta 11 "\x01fname"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [[:Join t0 :nil t3]] [:fn [[t0 [:or :nil t1] t2] t0]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/-u37-hash-intern-field" ["hash" "node" "fname"] [1 :call "vs.jit-wasm/-u37-hash-name" [2 :var "hash"] [3 :any "no-axiom bit-or"]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

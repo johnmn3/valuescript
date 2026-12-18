@@ -2,15 +2,29 @@ vs-record 1
 name vs.jit-wasm/w5-rng-band
 source src/vs/jit_wasm.vs
 span sha256:81862ae79b84f18fee3cf162818864b5ee6ca6cd01a787734fc9d41574764941 248
-module fn fn.wasm sha256:9b0263acacdd6243a1aa5c06c9ece27f178f341edc575bc6c9343055a7bfe3aa 1239 kind=1
+module fn fn.wasm sha256:bfb4d801c14e29a40d027d91983773660f295024d13d516da7898bee0c1cd7d1 1300 kind=1
+module meta meta.wasm sha256:36ea0971a07bafdd297f1e43eee07c63735bef87e525cb855ff718d09ad3d47d 672 kind=0
 leaf fn 0 "nth"
-leaf fn 1 "greater-or-equal"
-leaf fn 2 "identity"
-leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 1 "vs.core/num-ge"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "identity"
+leaf fn 4 "vs.core/rt-vec-lit"
+leaf meta 0 "vs.jit-wasm/w5-rng-band"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-rng-band"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-rng-min
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Join [:tuple :long t3] t6 t7] [:Join [:tuple :long t4] :nil t6] [:Join [:tuple :long t5] t7 t2] [:Join t3 t4 t5] [:Seqable [:or :nil t0] t3] [:Seqable [:or :nil t1] t4] [:Seqable t0 t8] [:Seqable t1 t9]] [:fn [[[:or :nil t0] [:or :nil t1]] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-rng-band" ["a" "b"] [1 :let "pa" [2 :if [3 :any "no-axiom nil?"] [4 :const :false] [5 :any "no-axiom >="]] [6 :let "pb" [7 :if [8 :any "no-axiom nil?"] [9 :const :false] [10 :any "no-axiom >="]] [11 :if [12 :let "and__0" [13 :var "pa"] [14 :if [15 :var "and__0"] [16 :var "pb"] [17 :var "and__0"]]] [18 :any "vector-items"] [19 :if [20 :var "pa"] [21 :any "vector-items"] [22 :if [23 :var "pb"] [24 :any "vector-items"] [25 :const nil]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

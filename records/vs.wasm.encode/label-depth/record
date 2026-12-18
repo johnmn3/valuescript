@@ -2,28 +2,51 @@ vs-record 1
 name vs.wasm.encode/label-depth
 source src/vs/wasm/encode.vs
 span sha256:6060649af2e34bf0d6f759f7df78b361af16ee1365776a2a8a4e7fd8d5035b26 342
-module fn fn.wasm sha256:39ee2efb9cea7b35869ce49df96fea019323f89ef71baa4efcb2dd159c4bc2d9 1288 kind=1
-leaf fn 0 "vs.compiler-utils/form-count"
-leaf fn 1 "label "
-leaf fn 2 " is not in scope"
-leaf fn 3 "str"
-leaf fn 4 "vs.wasm.backend/gap-mode"
-leaf fn 5 "lookup-value"
-leaf fn 6 "deref"
-leaf fn 7 "values-equal"
-leaf fn 8 "vs.wasm.backend/gap-why?"
-leaf fn 9 "UNI-GAP vs.wasm.encode:"
-leaf fn 10 "println"
-leaf fn 11 "vs.jit-wasm/emit-gap"
-leaf fn 12 "\x02:encode"
-leaf fn 13 "vs.wasm.encode: "
-leaf fn 14 "vs.core/rt-kvmap-own"
-leaf fn 15 "throw-error"
-leaf fn 16 "vs.compiler-utils/form-nth"
+module fn fn.wasm sha256:5b4a699d6a70cc291dea8ac910a400292b358d5221846739a8bb65fe0833b391 2766 kind=1
+module meta meta.wasm sha256:820e3271164373216f6eba976737af35752a0258566921a323a72ed9e7aa7414 872 kind=0
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.core/num-sub"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "label "
+leaf fn 4 " is not in scope"
+leaf fn 5 "str"
+leaf fn 6 "vs.wasm.backend/gap-mode"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-equals"
+leaf fn 11 "vs.wasm.backend/gap-why?"
+leaf fn 12 "UNI-GAP vs.wasm.encode:"
+leaf fn 13 "println"
+leaf fn 14 "vs.jit-wasm/emit-gap"
+leaf fn 15 "\x02:encode"
+leaf fn 16 "vs.wasm.encode: "
+leaf fn 17 "vs.core/rt-kvmap-own"
+leaf fn 18 "throw-error"
+leaf fn 19 "vs.form-runtime/formNth"
+leaf fn 20 "vs.core/num-dec"
+leaf meta 0 "vs.wasm.encode/label-depth"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01label-depth"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the br depth of label lbl: its distance from the end of the enclosing labels, innermost 0"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01labels"
+leaf meta 12 "\x01lbl"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/form-count
+inline vs.compiler-utils/form-nth
 inline vs.wasm.encode/refuse!
 type 1 [:all [t0] [] [:fn [[t0 :string] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/label-depth" ["labels" "lbl"] [1 :let "top" [2 :any "no-axiom -"] [3 :loop [["i" [4 :var "top"]]] [5 :if [6 :any "no-axiom <"] [7 :call "vs.wasm.encode/refuse!" [8 :any "no-axiom str"]] [9 :if [10 :any "no-axiom ="] [11 :any "no-axiom -"] [12 :recur [13 :any "no-axiom dec"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

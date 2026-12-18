@@ -4,6 +4,7 @@ source src/vs/cost/infer.vs
 span sha256:ac39c096ce7cd11ad2b82b30f77b8a6801b4a3e9fa7d0b0398d6e376df9eed37 231
 module fn fn.wasm sha256:e55de6eaf19db06bcb7cbd187f1ae416dd8034af29ec64fba067d64ab9948215 2460 kind=1
 module clo-b26aabf51e50363c clo-b26aabf51e50363c.wasm sha256:61c7acee1085d5378f5f3f29ee337d22c66da27eba9ec5118bc636f124541821 352 kind=1 cid=clo-b26aabf51e50363c capc=0 argc=2
+module meta meta.wasm sha256:fdd813ed579c1c34d95b129c0ca4d1ff9154f1af2f4d77a7a964ce849d5e27da 719 kind=0
 leaf fn 0 "clo-b26aabf51e50363c"
 leaf fn 1 "\x02:no-alloc"
 leaf fn 2 "get"
@@ -28,10 +29,23 @@ leaf fn 20 "\x02:balanced"
 leaf fn 21 "\x02:sigma"
 leaf fn 22 "reduce"
 leaf clo-b26aabf51e50363c 0 "vs.cost.infer/v-cat"
+leaf meta 0 "vs.cost.infer/claims-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01claims-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/claim-flag
 type 1 [:all [t0] [[:Get t0 :keyword :keyword]] [:fn [[t0] [:tuple]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/claims-of" ["m"] [1 :any "no-axiom reduce"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

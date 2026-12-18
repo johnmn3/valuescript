@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-iatom-reset
 source src/vs/core.vs
-span sha256:9f990b42b4de9bc903f6eca72140e11ecdf371cf29a309dc9779bb0185ed0fed 100
+span sha256:304c75f9404bb7cdec85b304ebc9eabdbdbdd395a5d74723bd74bcc225983888 108
 module fn fn.wasm sha256:421cb5e1176d6a971927e60849e43e932ad66be83aae42f671b9d16621074c84 905 kind=1
+module meta meta.wasm sha256:c6400bdc9488edba286f8c8ae9a84947d66778fd14bbbce45de7993d93723167 692 kind=0
 leaf fn 0 "clojure.lang.IAtom"
 leaf fn 1 "reset"
 leaf fn 2 "vs.core/prog-h-iface-method"
@@ -14,10 +15,23 @@ leaf fn 7 "vs.core/rt-scat"
 leaf fn 8 "vs.core/prog-h-throwable"
 leaf fn 9 "throw-error"
 leaf fn 10 "vs.core/rt-call2"
+leaf meta 0 "vs.core/prog-h-iatom-reset"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-iatom-reset"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01v"
+leaf meta 11 "\x01who"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-iatom
 type 1 [:all [t0 t1 t2 t3] [[:Join :string t2 t3]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-call2"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-iatom-reset" ["a" "v" "who"] [1 :any "no-axiom vs.core/rt-call2"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

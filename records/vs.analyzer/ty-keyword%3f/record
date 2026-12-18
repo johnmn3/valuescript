@@ -2,15 +2,28 @@ vs-record 1
 name vs.analyzer/ty-keyword?
 source src/vs/analyzer.vs
 span sha256:31cc6830f4338a6f3249510a36b987708a88abf59881556a60f7bb50fd9a62f6 103
-module fn fn.wasm sha256:2b5e086a1c71680b3e6c9a780d2070868757a540a24c352657f75e9edafd1d20 556 kind=1
+module fn fn.wasm sha256:001ed629634508c32ff61deba8760e62bd772d85aa1f08b334af9f721f6dd8b0 708 kind=1
+module meta meta.wasm sha256:628f7c63796c8d4fec51440666c874f97efe3c03a33e71bf6ffd5876eb34451b 660 kind=0
 leaf fn 0 "string?"
-leaf fn 1 "count"
-leaf fn 2 "subs"
-leaf fn 3 ":"
-leaf fn 4 "values-equal"
-type 1 [:fn [[:string] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-keyword?" ["x"] [1 :if [2 :any "no-axiom string?"] [3 :if [4 :any "no-axiom <"] [5 :any "no-axiom ="] [6 :const :false]] [7 :const :false]]]
-cost none :any 2
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-text-subs3"
+leaf fn 4 ":"
+leaf fn 5 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/ty-keyword?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-keyword?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] :boolean]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

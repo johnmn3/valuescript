@@ -2,23 +2,39 @@ vs-record 1
 name vs.jit.runtime-abi/wmulti-max-slot
 source src/vs/jit/runtime_abi.vs
 span sha256:53301fd5cde65854eedabe07534dff208fad2d2907dbcea3d77ecaff9eacb2d7 889
-module fn fn.wasm sha256:43e45a2f6d1855111fdc2c2608ac1299ed1cac3f274448eba218d95cce470bb9 1458 kind=1
+module fn fn.wasm sha256:2cb6997c9ec41a8bbd3e079179bf9037bb9f3f82f02b271feef19e915ca1e3cf 3001 kind=1
+module meta meta.wasm sha256:6d17d6cb07c78e108b1761ca45a0a4d2ccf00bc1f3df20a97519206ff9fdac79 683 kind=0
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
-leaf fn 3 "params"
-leaf fn 4 "vs.jit-wasm/-wuni-param-env-compute"
-leaf fn 5 "vs.jit-wasm/-vempty"
-leaf fn 6 "vs.jit-wasm/w5-collect-pairs"
-leaf fn 7 "vs.jit-wasm/-vcount"
-leaf fn 8 "vs.jit-wasm/-vnth"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "params"
+leaf fn 5 "vs.jit-wasm/-wuni-param-env-compute"
+leaf fn 6 "vs.jit-wasm/-vempty"
+leaf fn 7 "vs.jit-wasm/w5-collect-pairs"
+leaf fn 8 "vs.core/num-sub"
+leaf fn 9 "vs.jit-wasm/-vcount"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "vs.jit-wasm/-vnth"
+leaf fn 12 "vs.core/num-gt"
+leaf meta 0 "vs.jit.runtime-abi/wmulti-max-slot"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.runtime-abi"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wmulti-max-slot"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01fn"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit.runtime-abi/arity-count
 inline vs.jit.runtime-abi/arity-nth
 inline vs.jit.runtime-abi/ir-body
 inline vs.jit.runtime-abi/param-count
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit-wasm/ir-count"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.runtime-abi/wmulti-max-slot" ["fn"] [1 :let "n" [2 :call "vs.jit.runtime-abi/arity-count" [3 :var "fn"]] [4 :loop [["i" [5 :const 0]] ["m" [6 :const -1]]] [7 :if [8 :any "no-axiom <"] [9 :let "arity" [10 :call "vs.jit.runtime-abi/arity-nth" [11 :var "fn"] [12 :var "i"]] [13 :let "pc" [14 :call "vs.jit.runtime-abi/param-count" [15 :var "arity"]] [16 :let "pairs" [17 :call "vs.jit-wasm/w5-collect-pairs" [18 :call "vs.jit.runtime-abi/ir-body" [19 :var "arity"]] [20 :call "vs.jit-wasm/-wuni-param-env-compute" [21 :var "arity"]] [22 :call "vs.jit-wasm/-vempty"]] [23 :let "am" [24 :loop [["j" [25 :const 0]] ["mm" [26 :any "no-axiom -"]]] [27 :if [28 :any "no-axiom <"] [29 :recur [30 :any "no-axiom inc"] [31 :let "s" [32 :call "vs.jit-wasm/-vnth" [33 :call "vs.jit-wasm/-vnth" [34 :var "pairs"] [35 :var "j"]] [36 :const 0]] [37 :if [38 :any "no-axiom >"] [39 :var "s"] [40 :var "mm"]]]] [41 :var "mm"]]] [42 :recur [43 :any "no-axiom inc"] [44 :if [45 :any "no-axiom >"] [46 :var "am"] [47 :var "m"]]]]]]] [48 :var "m"]]]]]
-cost none :callee 2
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/frame-count"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,8 +1,6 @@
-+
-<
-=
-count
+clojure.core/merge
 deref
+list
 nth
 vs.analyzer/eo-all-scalar?
 vs.analyzer/eo-alt-text
@@ -11,5 +9,13 @@ vs.analyzer/eo-fuel
 vs.analyzer/eo-rk
 vs.analyzer/eo-rooted?
 vs.analyzer/eo-whole?
+vs.core/char-count
+vs.core/num-add
+vs.core/num-equals
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core

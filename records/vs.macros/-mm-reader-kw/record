@@ -3,6 +3,7 @@ name vs.macros/-mm-reader-kw
 source src/vs/macros.vs
 span sha256:b73cc8e6e7a465108a1aef1208108d08deb9cc0747e32eb283767dd23cc7cc28 1165
 module fn fn.wasm sha256:6e265624867289a134e5e23b7d88ceb66a9df83dcea5e4f1f99c72a0210efb34 4560 kind=1
+module meta meta.wasm sha256:2385ebaf0c54f81b2363410375415d6908cb6c7cf8540d376ea55f525841b0c7 719 kind=0
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "vs.macros/-strict-eq"
@@ -10,10 +11,23 @@ leaf fn 3 "vs.macros/-fnth"
 leaf fn 4 "fn"
 leaf fn 5 "vs.form-runtime/isVector"
 leaf fn 6 "&"
+leaf meta 0 "vs.macros/-mm-reader-kw"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-mm-reader-kw"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01d"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "undefined"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-mm-reader-kw" ["d"] [1 :if [2 :any "no-axiom reader-keyword?"] [3 :var "d"] [4 :if [5 :if [6 :call "vs.form-runtime/isList" [7 :var "d"]] [8 :call "vs.macros/-val-eq" [9 :call "vs.form-runtime/formCount" [10 :var "d"]] [11 :const 3]] [12 :const :false]] [13 :let "h" [14 :call "vs.macros/-fnth" [15 :var "d"] [16 :const 0]] [17 :let "pv" [18 :call "vs.macros/-fnth" [19 :var "d"] [20 :const 1]] [21 :let "b" [22 :call "vs.macros/-fnth" [23 :var "d"] [24 :const 2]] [25 :if [26 :if [27 :any "no-axiom reader-symbol?"] [28 :if [29 :any "no-axiom nil?"] [30 :call "vs.macros/-val-eq" [31 :any "no-axiom reader-symbol-name"] [32 :const :other]] [33 :const :false]] [34 :const :false]] [35 :if [36 :if [37 :call "vs.form-runtime/isVector" [38 :var "pv"]] [39 :call "vs.macros/-val-eq" [40 :call "vs.form-runtime/formCount" [41 :var "pv"]] [42 :const 1]] [43 :const :false]] [44 :let "p" [45 :call "vs.macros/-fnth" [46 :var "pv"] [47 :const 0]] [48 :if [49 :if [50 :any "no-axiom reader-symbol?"] [51 :if [52 :any "no-axiom nil?"] [53 :any "no-axiom not"] [54 :const :false]] [55 :const :false]] [56 :if [57 :if [58 :call "vs.form-runtime/isList" [59 :var "b"]] [60 :call "vs.macros/-val-eq" [61 :call "vs.form-runtime/formCount" [62 :var "b"]] [63 :const 2]] [64 :const :false]] [65 :let "k" [66 :call "vs.macros/-fnth" [67 :var "b"] [68 :const 0]] [69 :let "a" [70 :call "vs.macros/-fnth" [71 :var "b"] [72 :const 1]] [73 :if [74 :if [75 :any "no-axiom reader-keyword?"] [76 :if [77 :any "no-axiom reader-symbol?"] [78 :if [79 :any "no-axiom nil?"] [80 :call "vs.macros/-val-eq" [81 :any "no-axiom reader-symbol-name"] [82 :any "no-axiom reader-symbol-name"]] [83 :const :false]] [84 :const :false]] [85 :const :false]] [86 :var "k"] [87 :const nil]]]] [88 :const nil]] [89 :const nil]]] [90 :const nil]] [91 :const nil]]]]] [92 :const nil]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

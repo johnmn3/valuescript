@@ -1,9 +1,10 @@
 vs-record 1
 name vs.core/prog-h-field-get
 source src/vs/core.vs
-span sha256:555a46dafaf59134be03a198ed72952cf4a036dc6a4ec7fb19e6dc7162edcdbc 119
-module fn fn.wasm sha256:fa8a3071a640d8913b56804f6e73df68f72cc6d4e166479605aa2f560cfc9189 2602 kind=1
-leaf fn 0 "values-equal"
+span sha256:2a85015b182d7a33c7ce912b1de081acfb3c2b20039a6fe498ac727be6a6f8ef 127
+module fn fn.wasm sha256:61430f5be426b9f0e9663a676c78e9127555b205ac8fcf2ec764213477ce8c00 2624 kind=1
+module meta meta.wasm sha256:7193b5c22aaad496bfb66bf1af3766c35efd74e3c840e5c502ffaa70892f4dcb 677 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.core/__vs-amContains"
 leaf fn 2 "vs.core/__vs-amGetArm"
 leaf fn 3 "vs.core/rt-nil"
@@ -14,11 +15,23 @@ leaf fn 7 "vs-field-cell"
 leaf fn 8 "vs.core/rt-atom-meta-get"
 leaf fn 9 "vs.core/rt-nil?"
 leaf fn 10 "vs.core/rt-atom-peek"
+leaf meta 0 "vs.core/prog-h-field-get"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-field-get"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01inst"
+leaf meta 10 "\x01k"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-field-cell?
 inline vs.core/prog-h-raw-get
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-atom-peek"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-field-get" ["inst" "k"] [1 :let "v" [2 :any "no-axiom vs.core/prog-h-raw-get"] [3 :if [4 :any "no-axiom vs.core/prog-h-field-cell?"] [5 :any "no-axiom vs.core/rt-atom-peek"] [6 :var "v"]]]]
-cost none :any 2
 layout value collection
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

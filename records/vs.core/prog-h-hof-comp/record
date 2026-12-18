@@ -1,27 +1,42 @@
 vs-record 1
 name vs.core/prog-h-hof-comp
 source src/vs/core.vs
-span sha256:d80402c01d408f7384b59a713b17b4d04b63a2ea54480a5e25c720b2dfff094f 255
-module fn fn.wasm sha256:fba3e6f3ac8b4a16482263821df88c6413c997aa67daabf6c8fd9eca9b53c2ce 2015 kind=1
+span sha256:7de353edfd1b5b9dcabefa2c0e17fd103ecd20abd50052e25a985d457314b70b 287
+module fn fn.wasm sha256:a44b43dbab9c39fb980bdfe2d6e9eac6423678725cf7c489168af02f99757593 3578 kind=1
+module meta meta.wasm sha256:20074b5063c5be14c868eba2ce5cfeb34328653cf65c7c75ea515d7a61bf541d 672 kind=0
 leaf fn 0 "vs.core/rt-xf?"
 leaf fn 1 "vs.core/rt-accnew"
 leaf fn 2 "vs.core/rt-xf-kind"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.core/rt-xf-arg"
-leaf fn 5 "vs.core/rt-accpush"
-leaf fn 6 "vs.core/rt-xf-new"
-leaf fn 7 "vs.core/rt-nil?"
-leaf fn 8 "vs.core/rt-items"
-leaf fn 9 "vs.core/rt-lix"
-leaf fn 10 "vs.core/rt-hof-len"
-leaf fn 11 "vs.core/rt-hof-at"
-leaf fn 12 "vs.core/prog-h-xf-face"
-leaf fn 13 "vs.core/prog-h-hof-compfn"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.core/rt-xf-arg"
+leaf fn 6 "vs.core/rt-accpush"
+leaf fn 7 "vs.core/rt-xf-new"
+leaf fn 8 "vs.core/rt-nil?"
+leaf fn 9 "vs.core/rt-items"
+leaf fn 10 "vs.core/rt-lix"
+leaf fn 11 "vs.core/rt-hof-len"
+leaf fn 12 "vs.core/rt-hof-at"
+leaf fn 13 "vs.core/num-lt"
+leaf fn 14 "vs.core/prog-h-xf-face"
+leaf fn 15 "vs.core/prog-h-hof-compfn"
+leaf meta 0 "vs.core/prog-h-hof-comp"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-hof-comp"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-hof-cat
 inline vs.core/prog-h-hof-stages
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.core/rt-hof-at"]]] [:any [:no-summary "vs.core/rt-xf-callable"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-hof-comp" ["a" "b"] [1 :if [2 :if [3 :any "no-axiom vs.core/rt-xf?"] [4 :const :true] [5 :any "no-axiom vs.core/rt-xf?"]] [6 :let "h" [7 :any "no-axiom vs.core/rt-accnew"] [8 :let "_" [9 :any "no-axiom vs.core/prog-h-hof-cat"] [10 :let "_'1" [11 :any "no-axiom vs.core/prog-h-hof-cat"] [12 :any "no-axiom vs.core/prog-h-xf-face"]]]] [13 :any "no-axiom vs.core/prog-h-hof-compfn"]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

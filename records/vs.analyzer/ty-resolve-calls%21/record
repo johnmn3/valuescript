@@ -2,21 +2,34 @@ vs-record 1
 name vs.analyzer/ty-resolve-calls!
 source src/vs/analyzer.vs
 span sha256:eb519fa1957ca0304fff7a28157d8d30ff1639858956818fe7c3df18dde69b1e 193
-module fn fn.wasm sha256:8a645f392c451be579af85e9498542e22b770af4275fd628c86c9fda0a6105cc 869 kind=1
+module fn fn.wasm sha256:000fb4707d0886853a7c5d3d3fc032a0c00fe5a1d6cf7c3d86bb9e4d22a37025 1526 kind=1
+module meta meta.wasm sha256:cd98cd4f6ac209b5c09e8c506bf2968e4c57ef0f26a5a4766712bf0e47f300ef 675 kind=0
 leaf fn 0 "vs.analyzer/ty-exact-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "values-equal"
-leaf fn 4 "VS_TYPES_EXACT"
-leaf fn 5 "System/getenv"
-leaf fn 6 "1"
-leaf fn 7 "reset!"
-leaf fn 8 "vs.analyzer/ty-resolve-calls-all!"
-leaf fn 9 "vs.analyzer/ty-resolve-calls-live!"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "VS_TYPES_EXACT"
+leaf fn 6 "System/getenv"
+leaf fn 7 "1"
+leaf fn 8 "reset!"
+leaf fn 9 "vs.analyzer/ty-resolve-calls-all!"
+leaf fn 10 "vs.analyzer/ty-resolve-calls-live!"
+leaf meta 0 "vs.analyzer/ty-resolve-calls!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-resolve-calls!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mono"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-exact?
 type 1 [:all [t0] [[:Get t0 :nil :nil]] [:fn [[t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-resolve-calls!" ["mono"] [1 :if [2 :call "vs.analyzer/ty-exact?"] [3 :call "vs.analyzer/ty-resolve-calls-all!" [4 :var "mono"]] [5 :call "vs.analyzer/ty-resolve-calls-live!" [6 :var "mono"]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

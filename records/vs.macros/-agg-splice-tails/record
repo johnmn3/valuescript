@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/-agg-splice-tails
 source src/vs/macros.vs
 span sha256:dfe22e1bf43986c939f199a84fae6b9ada4acd03318b26764028aecfbcb7843a 762
-module fn fn.wasm sha256:5bb3df68440e3a8f8225fcec089c3794f290a5e0da7f920dbd53019a10e28891 3786 kind=1
+module fn fn.wasm sha256:855d32ea25278d7718f7a873002552b6e85fac63350deffb4e926b9703636b6e 5849 kind=1
+module meta meta.wasm sha256:991e66690eaa2eb4b39a87deca2fed17043859fd21a1642ea32ffccd1e88af41 773 kind=0
 leaf fn 0 "vs.form-runtime/isVector"
 leaf fn 1 "let"
 leaf fn 2 "vs.reader-host/sym"
@@ -11,11 +12,34 @@ leaf fn 4 "vs.kernel-collections/reader_accum_new"
 leaf fn 5 "vs.kernel-collections/reader_accum_push"
 leaf fn 6 "vs.form-runtime/isList"
 leaf fn 7 "vs.form-runtime/formCount"
-leaf fn 8 "vs.form-runtime/makeVector"
-leaf fn 9 "vs.form-runtime/makeList"
-leaf fn 10 "if"
-leaf fn 11 "vs.macros/-strict-eq"
-leaf fn 12 "vs.macros/-agg-splice-tails"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "vs.form-runtime/makeVector"
+leaf fn 11 "vs.form-runtime/makeList"
+leaf fn 12 "vs.core/num-gt"
+leaf fn 13 "if"
+leaf fn 14 "vs.macros/-strict-eq"
+leaf fn 15 "vs.macros/-agg-splice-tails"
+leaf fn 16 "vs.core/num-sub"
+leaf meta 0 "vs.macros/-agg-splice-tails"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-agg-splice-tails"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01b"
+leaf meta 10 "\x01ksym"
+leaf meta 11 "\x01vsym"
+leaf meta 12 "\x01step"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-acc4
@@ -27,8 +51,5 @@ inline vs.macros/-make-vector
 inline vs.macros/-sym
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:interop "undefined"]] t0 t1 t2] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-agg-splice-tails" ["b" "ksym" "vsym" "step"] [1 :if [2 :call "vs.form-runtime/isVector" [3 :var "b"]] [4 :call "vs.macros/-list3" [5 :call "vs.macros/-sym" [6 :const :other]] [7 :call "vs.macros/-make-vector" [8 :call "vs.macros/-acc4" [9 :var "ksym"] [10 :call "vs.macros/-fnth" [11 :var "b"] [12 :const 0]] [13 :var "vsym"] [14 :call "vs.macros/-fnth" [15 :var "b"] [16 :const 1]]]] [17 :var "step"]] [18 :let "n" [19 :call "vs.form-runtime/formCount" [20 :var "b"]] [21 :if [22 :call "vs.macros/-val-eq" [23 :call "vs.macros/-agg-head" [24 :var "b"]] [25 :const :other]] [26 :call "vs.macros/-list4" [27 :call "vs.macros/-fnth" [28 :var "b"] [29 :const 0]] [30 :call "vs.macros/-fnth" [31 :var "b"] [32 :const 1]] [33 :call "vs.macros/-agg-splice-tails" [34 :call "vs.macros/-fnth" [35 :var "b"] [36 :const 2]] [37 :var "ksym"] [38 :var "vsym"] [39 :var "step"]] [40 :call "vs.macros/-agg-splice-tails" [41 :call "vs.macros/-fnth" [42 :var "b"] [43 :const 3]] [44 :var "ksym"] [45 :var "vsym"] [46 :var "step"]]] [47 :call "vs.macros/-make-list" [48 :loop [["i" [49 :const 0]] ["a" [50 :call "vs.macros/-acc0"]]] [51 :if [52 :any "no-axiom <"] [53 :recur [54 :any "no-axiom +"] [55 :call "vs.macros/-acc-push" [56 :var "a"] [57 :call "vs.macros/-fnth" [58 :var "b"] [59 :var "i"]]]] [60 :call "vs.macros/-acc-push" [61 :var "a"] [62 :call "vs.macros/-agg-splice-tails" [63 :call "vs.macros/-fnth" [64 :var "b"] [65 :any "no-axiom -"]] [66 :var "ksym"] [67 :var "vsym"] [68 :var "step"]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

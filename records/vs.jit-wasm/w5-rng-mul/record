@@ -2,18 +2,35 @@ vs-record 1
 name vs.jit-wasm/w5-rng-mul
 source src/vs/jit_wasm.vs
 span sha256:9a6d3738d009d6666e4ab08f4b071916f01dbbff605c3d12eb11b14a6b373aac 344
-module fn fn.wasm sha256:196bc83d259d6ebc722c8612fc4589ae964396047ca65e2a85fe5dc4aa9c17d7 2475 kind=1
+module fn fn.wasm sha256:3a6bd08908eef98727262f4d43e680e52c7a5bc654211b4c61d1729a071251b2 2467 kind=1
+module meta meta.wasm sha256:48ce7bc4164e293aabe9680db0ac1f4fecf0317fd1664d5163a181315061a296 670 kind=0
 leaf fn 0 "nth"
-leaf fn 1 "greater-or-equal"
-leaf fn 2 "less-or-equal"
-leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-ge"
+leaf fn 3 "vs.core/num-le"
+leaf fn 4 "vs.core/num-mul"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/num-gt"
+leaf fn 7 "vs.core/rt-vec-lit"
+leaf meta 0 "vs.jit-wasm/w5-rng-mul"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-rng-mul"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-rng-max
 inline vs.jit-wasm/w5-rng-min
 inline vs.jit-wasm/w5-rng-mk
 inline vs.jit-wasm/w5-rng-within?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :mul t3 t4 t5] [:Join [:tuple t5 t5] :nil t6] [:Join t6 :nil t2] [:Seqable [:or :nil t0] t3] [:Seqable [:or :nil t1] t4] [:Seqable t0 t7] [:Seqable t1 t8]] [:fn [[[:or :nil t0] [:or :nil t1]] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-rng-mul" ["a" "b"] [1 :if [2 :let "and__0" [3 :call "vs.jit-wasm/w5-rng-within?" [4 :var "a"] [5 :const :other]] [6 :if [7 :var "and__0"] [8 :call "vs.jit-wasm/w5-rng-within?" [9 :var "b"] [10 :const :other]] [11 :var "and__0"]]] [12 :let "p1" [13 :any "no-axiom *"] [14 :let "p2" [15 :any "no-axiom *"] [16 :let "p3" [17 :any "no-axiom *"] [18 :let "p4" [19 :any "no-axiom *"] [20 :call "vs.jit-wasm/w5-rng-mk" [21 :call "vs.jit-wasm/w5-rng-min" [22 :call "vs.jit-wasm/w5-rng-min" [23 :var "p1"] [24 :var "p2"]] [25 :call "vs.jit-wasm/w5-rng-min" [26 :var "p3"] [27 :var "p4"]]] [28 :call "vs.jit-wasm/w5-rng-max" [29 :call "vs.jit-wasm/w5-rng-max" [30 :var "p1"] [31 :var "p2"]] [32 :call "vs.jit-wasm/w5-rng-max" [33 :var "p3"] [34 :var "p4"]]]]]]]] [35 :const nil]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

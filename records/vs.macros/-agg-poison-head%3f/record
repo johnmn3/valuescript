@@ -3,6 +3,7 @@ name vs.macros/-agg-poison-head?
 source src/vs/macros.vs
 span sha256:5f9f71a9ba67f4d512fe65d6df7780019ef8a60a281c81521c4fb6a2458eb614 697
 module fn fn.wasm sha256:9c90f375e0d975673f8af5f905a185be0e4dbae92995337ce6bac6a6547d80e6 9414 kind=1
+module meta meta.wasm sha256:33d68fd991e89cffa7a6cf280d7ccbf87786ac33dd0983dea76e86667f9ce0a0 743 kind=0
 leaf fn 0 "with-redefs"
 leaf fn 1 "vs.macros/-strict-eq"
 leaf fn 2 "with-redefs-fn"
@@ -26,10 +27,24 @@ leaf fn 19 "defn-"
 leaf fn 20 "defmacro"
 leaf fn 21 "defonce"
 leaf fn 22 "declare"
+leaf meta 0 "vs.macros/-agg-poison-head?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-agg-poison-head?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01hn"
+leaf meta 10 "\x01top?"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-agg-poison-head?" ["hn" "top?"] [1 :if [2 :any "no-axiom nil?"] [3 :const :false] [4 :if [5 :let "or__0" [6 :call "vs.macros/-val-eq" [7 :var "hn"] [8 :const :other]] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :let "or__1" [13 :call "vs.macros/-val-eq" [14 :var "hn"] [15 :const :other]] [16 :if [17 :var "or__1"] [18 :var "or__1"] [19 :let "or__2" [20 :call "vs.macros/-val-eq" [21 :var "hn"] [22 :const :other]] [23 :if [24 :var "or__2"] [25 :var "or__2"] [26 :let "or__3" [27 :call "vs.macros/-val-eq" [28 :var "hn"] [29 :const :other]] [30 :if [31 :var "or__3"] [32 :var "or__3"] [33 :let "or__4" [34 :call "vs.macros/-val-eq" [35 :var "hn"] [36 :const :other]] [37 :if [38 :var "or__4"] [39 :var "or__4"] [40 :let "or__5" [41 :call "vs.macros/-val-eq" [42 :var "hn"] [43 :const :other]] [44 :if [45 :var "or__5"] [46 :var "or__5"] [47 :let "or__6" [48 :call "vs.macros/-val-eq" [49 :var "hn"] [50 :const :other]] [51 :if [52 :var "or__6"] [53 :var "or__6"] [54 :let "or__7" [55 :call "vs.macros/-val-eq" [56 :var "hn"] [57 :const :other]] [58 :if [59 :var "or__7"] [60 :var "or__7"] [61 :let "or__8" [62 :call "vs.macros/-val-eq" [63 :var "hn"] [64 :const :other]] [65 :if [66 :var "or__8"] [67 :var "or__8"] [68 :let "or__9" [69 :call "vs.macros/-val-eq" [70 :var "hn"] [71 :const :other]] [72 :if [73 :var "or__9"] [74 :var "or__9"] [75 :let "or__10" [76 :call "vs.macros/-val-eq" [77 :var "hn"] [78 :const :other]] [79 :if [80 :var "or__10"] [81 :var "or__10"] [82 :let "or__11" [83 :call "vs.macros/-val-eq" [84 :var "hn"] [85 :const :other]] [86 :if [87 :var "or__11"] [88 :var "or__11"] [89 :let "or__12" [90 :call "vs.macros/-val-eq" [91 :var "hn"] [92 :const :other]] [93 :if [94 :var "or__12"] [95 :var "or__12"] [96 :let "or__13" [97 :call "vs.macros/-val-eq" [98 :var "hn"] [99 :const :other]] [100 :if [101 :var "or__13"] [102 :var "or__13"] [103 :let "or__14" [104 :call "vs.macros/-val-eq" [105 :var "hn"] [106 :const :other]] [107 :if [108 :var "or__14"] [109 :var "or__14"] [110 :call "vs.macros/-val-eq" [111 :var "hn"] [112 :const :other]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]] [113 :const :true] [114 :if [115 :let "or__0'1" [116 :call "vs.macros/-val-eq" [117 :var "hn"] [118 :const :other]] [119 :if [120 :var "or__0'1"] [121 :var "or__0'1"] [122 :let "or__1'1" [123 :call "vs.macros/-val-eq" [124 :var "hn"] [125 :const :other]] [126 :if [127 :var "or__1'1"] [128 :var "or__1'1"] [129 :let "or__2'1" [130 :call "vs.macros/-val-eq" [131 :var "hn"] [132 :const :other]] [133 :if [134 :var "or__2'1"] [135 :var "or__2'1"] [136 :let "or__3'1" [137 :call "vs.macros/-val-eq" [138 :var "hn"] [139 :const :other]] [140 :if [141 :var "or__3'1"] [142 :var "or__3'1"] [143 :let "or__4'1" [144 :call "vs.macros/-val-eq" [145 :var "hn"] [146 :const :other]] [147 :if [148 :var "or__4'1"] [149 :var "or__4'1"] [150 :call "vs.macros/-val-eq" [151 :var "hn"] [152 :const :other]]]]]]]]]]]] [153 :any "no-axiom not"] [154 :const :false]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

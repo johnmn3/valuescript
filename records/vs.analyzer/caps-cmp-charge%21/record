@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/caps-cmp-charge!
 source src/vs/analyzer.vs
 span sha256:49144aba02470ce1f3ee5451f2ac8fd779cbd8c67f1da8f6964d50989a7b3593 829
-module fn fn.wasm sha256:9ea352be5e1ce56b7c2ae2ec3d4a6c0b5772b03a14b9a4635d356809a8954405 3073 kind=1
+module fn fn.wasm sha256:d62cc39a38c9a32a990bac6dba6c8fa968d646f4850da59e6b932e296c1b4251 3371 kind=1
+module meta meta.wasm sha256:915effdbdac62a6ee18087bbf919a65e0749f31e77bcfbf77e2e2e4af14adc0d 684 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/eo-ns"
 leaf fn 2 "lookup-value"
@@ -12,23 +13,37 @@ leaf fn 5 ""
 leaf fn 6 "\x0a"
 leaf fn 7 "str"
 leaf fn 8 "\x0aclojure.core/sorted-map-by"
-leaf fn 9 "values-equal"
+leaf fn 9 "vs.core/num-equals"
 leaf fn 10 "\x0aclojure.core/sorted-set-by"
 leaf fn 11 "\x0avs.core/rt-sorted-by"
 leaf fn 12 "form-count"
-leaf fn 13 "greater-than"
-leaf fn 14 "count"
-leaf fn 15 "nth"
-leaf fn 16 "identity"
-leaf fn 17 "vs.analyzer/eo-self"
-leaf fn 18 "vs.analyzer/eo-kind-find"
-leaf fn 19 "vs.analyzer/eo-sum-find"
-leaf fn 20 "vs.analyzer/caps-entry-add!"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "vs.core/num-gt"
+leaf fn 15 "vs.core/rt-count-raw"
+leaf fn 16 "vs.core/char-count"
+leaf fn 17 "nth"
+leaf fn 18 "identity"
+leaf fn 19 "vs.analyzer/eo-self"
+leaf fn 20 "vs.analyzer/eo-kind-find"
+leaf fn 21 "vs.analyzer/eo-sum-find"
+leaf fn 22 "vs.analyzer/caps-entry-add!"
+leaf meta 0 "vs.analyzer/caps-cmp-charge!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01caps-cmp-charge!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01env"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/caps-key
 inline vs.analyzer/eo-env-get
 type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t1] [:Join :nil t2 t3] [:Join t3 :nil [:or :nil t4]] [:Seqable t1 t2]] [:fn [[t0 t1] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/caps-cmp-charge!" ["f" "env"] [1 :let "q" [2 :call "vs.analyzer/f1-qname" [3 :any "no-axiom form-nth"] [4 :any "dom deref"]] [5 :let "k" [6 :if [7 :any "no-axiom nil?"] [8 :const :other] [9 :call "vs.analyzer/caps-key" [10 :var "q"]]] [11 :let "at" [12 :if [13 :any "no-axiom ="] [14 :const 1] [15 :if [16 :any "no-axiom ="] [17 :const 1] [18 :if [19 :any "no-axiom ="] [20 :const 2] [21 :const 0]]]] [22 :let "x" [23 :if [24 :if [25 :any "no-axiom >"] [26 :any "no-axiom >"] [27 :const :false]] [28 :any "no-axiom form-nth"] [29 :const nil]] [30 :if [31 :if [32 :any "no-axiom nil?"] [33 :const :false] [34 :any "no-axiom reader-symbol?"]] [35 :let "lv" [36 :if [37 :any "no-axiom nil?"] [38 :call "vs.analyzer/eo-env-get" [39 :var "env"] [40 :any "no-axiom reader-symbol-name"]] [41 :const nil]] [42 :let "cq" [43 :if [44 :any "no-axiom nil?"] [45 :call "vs.analyzer/f1-qname" [46 :var "x"] [47 :any "dom deref"]] [48 :const nil]] [49 :let "e" [50 :if [51 :any "no-axiom nil?"] [52 :const nil] [53 :if [54 :any "no-axiom ="] [55 :const nil] [56 :if [57 :any "no-axiom not"] [58 :const nil] [59 :call "vs.analyzer/eo-sum-find" [60 :var "cq"] [61 :const 2]]]]] [62 :if [63 :any "no-axiom nil?"] [64 :const nil] [65 :call "vs.analyzer/caps-entry-add!" [66 :var "e"]]]]]] [67 :const nil]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

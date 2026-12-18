@@ -1,15 +1,28 @@
 vs-record 1
 name vs.core/async-iter-result
 source src/vs/core.vs
-span sha256:eadd5b4154f4f9e43f7abf596024cc92b0355aa60be48cb7e06aeb431eca630f 318
+span sha256:c1258145b346d850c8cdad8400bf5c49c4fecb6283c96843ad5b6ac5cfc92c26 342
 module fn fn.wasm sha256:ea68da511774d1122953cb0759b1f9d8a6b0593980c5f3f7691b466fcdbe18d6 408 kind=1
+module meta meta.wasm sha256:65343f4396333f0924d2b7470baacdfd8da23f8e31bc2e3eead61abc28b7b7cb 679 kind=0
 leaf fn 0 "vs.core/rt-map0"
 leaf fn 1 "\x02:done"
 leaf fn 2 "vs.core/rt-passoc"
 leaf fn 3 "\x02:value"
+leaf meta 0 "vs.core/async-iter-result"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01async-iter-result"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01done"
+leaf meta 10 "\x01v"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-passoc"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/async-iter-result" ["done" "v"] [1 :any "no-axiom vs.core/rt-passoc"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

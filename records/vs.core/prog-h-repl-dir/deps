@@ -1,6 +1,12 @@
+clojure.core/merge
+list
 vs.core/prog--clojure-repl--dir-fn--1
 vs.core/prog--run!--2
+vs.core/prog-h-def-meta!
 vs.core/prog-h-println
 vs.core/prog-h-str1
+vs.core/rt-kvmap-own
 vs.core/rt-nil
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

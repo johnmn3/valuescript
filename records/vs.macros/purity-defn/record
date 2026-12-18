@@ -2,22 +2,37 @@ vs-record 1
 name vs.macros/purity-defn
 source src/vs/macros.vs
 span sha256:59a114d9ee4f9f59355d286b0277e66f0a86f221f3cd9818e382459f57279314 458
-module fn fn.wasm sha256:2b22c8889d85a778342caba3f40b241053d93b19c3bf2f7c8df4876c46758ac2 2235 kind=1
+module fn fn.wasm sha256:f2bfe1173f91591e739645ece861b24b7571725b79709f43fbdf2c084748f715 3211 kind=1
+module meta meta.wasm sha256:0f108fc5b82959ef174d9fa904a73f33978455de8f62066d7acbcbfe5f40ba45 692 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
-leaf fn 1 "less-than"
-leaf fn 2 "vs.macros/-fnth"
-leaf fn 3 "vs.form-runtime/isVector"
-leaf fn 4 "vs.macros/add-binding-locals"
-leaf fn 5 "pure"
-leaf fn 6 "vs.macros/purity-infer"
-leaf fn 7 "vs.macros/purity-join"
-leaf fn 8 "impure"
-leaf fn 9 "vs.macros/-strict-eq"
-leaf fn 10 "unknown"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.macros/-fnth"
+leaf fn 4 "vs.form-runtime/isVector"
+leaf fn 5 "vs.macros/add-binding-locals"
+leaf fn 6 "pure"
+leaf fn 7 "vs.macros/purity-infer"
+leaf fn 8 "vs.macros/purity-join"
+leaf fn 9 "impure"
+leaf fn 10 "vs.macros/-strict-eq"
+leaf fn 11 "unknown"
+leaf meta 0 "vs.macros/purity-defn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01purity-defn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01locals"
+leaf meta 11 "\x01cache"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/purity-join-children
 type 1 [:all [t0] [] [:fn [[[:any [:interop "undefined"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] [:or :nil :string]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/purity-defn" ["form" "locals" "cache"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "form"]] [4 :let "i1" [5 :if [6 :any "no-axiom <"] [7 :const 2] [8 :const 1]] [9 :let "i2" [10 :if [11 :let "and__0" [12 :any "no-axiom <"] [13 :if [14 :var "and__0"] [15 :any "no-axiom analyzer-string?"] [16 :var "and__0"]]] [17 :any "no-axiom +"] [18 :var "i1"]] [19 :let "i3" [20 :if [21 :let "and__0'1" [22 :any "no-axiom <"] [23 :if [24 :var "and__0'1"] [25 :any "no-axiom form-map?"] [26 :var "and__0'1"]]] [27 :any "no-axiom +"] [28 :var "i2"]] [29 :if [30 :let "and__0'2" [31 :any "no-axiom <"] [32 :if [33 :var "and__0'2"] [34 :call "vs.form-runtime/isVector" [35 :call "vs.macros/-fnth" [36 :var "form"] [37 :var "i3"]]] [38 :var "and__0'2"]]] [39 :let "nl" [40 :call "vs.macros/add-binding-locals" [41 :call "vs.macros/-fnth" [42 :var "form"] [43 :var "i3"]] [44 :var "locals"]] [45 :call "vs.macros/purity-join-children" [46 :var "form"] [47 :any "no-axiom +"] [48 :var "nl"] [49 :var "cache"]]] [50 :const :other]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

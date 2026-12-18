@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/gd-nth-form
 source src/vs/analyzer.vs
-span sha256:2f066ca63b7fa472712da56a8f63d96e26a692be1b0febf85b13bd13b28c07bf 821
+span sha256:30d74e6ed467cb10e49c1064b33631fc7d0606e12c4b33a7ac44ca10920a4967 905
 module fn fn.wasm sha256:49b01eee7c5f79bea5eb38b001fceb97022365af48cbebb285d54fbe7ef6b9c1 3052 kind=1
+module meta meta.wasm sha256:3d2916bb4c1136995eddd17490f648231445785d57f16d00108947cfe77575f0 672 kind=0
 leaf fn 0 "vs.analyzer/mx-next-n"
 leaf fn 1 "v__gd"
 leaf fn 2 "str"
@@ -23,13 +24,25 @@ leaf fn 16 "let"
 leaf fn 17 "vs.analyzer/make-vector"
 leaf fn 18 "vs.analyzer/reader-accum-new"
 leaf fn 19 "vs.analyzer/reader-accum-push"
+leaf meta 0 "vs.analyzer/gd-nth-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01gd-nth-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "\x01i"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/gd-bind
 inline vs.analyzer/gd-let
 inline vs.analyzer/gd-opd
 inline vs.analyzer/gd-plain?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/gd-nth-form" ["v" "i"] [1 :let "direct?" [2 :if [3 :call "vs.analyzer/gd-plain?" [4 :var "v"]] [5 :call "vs.analyzer/gd-plain?" [6 :var "i"]] [7 :const :false]] [8 :let "n" [9 :call "vs.analyzer/mx-next-n"] [10 :let "vn" [11 :any "str of other than a text and a raw number"] [12 :let "in" [13 :any "str of other than a text and a raw number"] [14 :let "vo" [15 :call "vs.analyzer/gd-opd" [16 :var "v"] [17 :var "vn"] [18 :var "direct?"]] [19 :let "io" [20 :call "vs.analyzer/gd-opd" [21 :var "i"] [22 :var "in"] [23 :var "direct?"]] [24 :let "r" [25 :call "vs.analyzer/reader-symbol" [26 :any "str of other than a text and a raw number"]] [27 :let "body" [28 :call "vs.analyzer/gd-let" [29 :call "vs.analyzer/accumulator-2" [30 :var "r"] [31 :call "vs.analyzer/make-list" [32 :call "vs.analyzer/accumulator-3" [33 :call "vs.reader-host/sym" [34 :const :other] [35 :const :other]] [36 :var "vo"] [37 :var "io"]]]] [38 :call "vs.analyzer/make-list" [39 :call "vs.analyzer/accumulator-4" [40 :call "vs.analyzer/reader-symbol" [41 :const :other]] [42 :call "vs.analyzer/make-list" [43 :call "vs.analyzer/accumulator-3" [44 :call "vs.reader-host/sym" [45 :const :other] [46 :const :other]] [47 :var "r"] [48 :var "vo"]]] [49 :call "vs.analyzer/make-list" [50 :call "vs.analyzer/accumulator-3" [51 :call "vs.reader-host/sym" [52 :const :other] [53 :const :other]] [54 :var "vo"] [55 :var "io"]]] [56 :var "r"]]]] [57 :if [58 :var "direct?"] [59 :var "body"] [60 :call "vs.analyzer/gd-let" [61 :call "vs.analyzer/gd-bind" [62 :call "vs.analyzer/gd-bind" [63 :call "vs.analyzer/reader-accum-new"] [64 :var "v"] [65 :var "vn"]] [66 :var "i"] [67 :var "in"]] [68 :var "body"]]]]]]]]]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

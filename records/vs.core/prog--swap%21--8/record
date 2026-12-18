@@ -3,15 +3,34 @@ name vs.core/prog--swap!--8
 source src/vs/core.vs
 span sha256:65697d38f841d9782fa3d49db29bf94d38930750cd85fc8d528a9be5d4986233 78
 module fn fn.wasm sha256:3e3a981d5586b153473c08d906c353f2fafca6313219425ed38f3effb37b3fd4 665 kind=1
+module meta meta.wasm sha256:1dc62d132195be25ef723f057e40b9c59e1937ba73a929523c27e805954c50ef 772 kind=0
 leaf fn 0 "vs.core/rt-vec-lit"
 leaf fn 1 "vs.core/rt-known-swap-fn?"
 leaf fn 2 "vs.core/rt-nil"
 leaf fn 3 "vs.core/prog-h-state-commit-loop!"
 leaf fn 4 "vs.core/prog-h-state-swap-loop!"
+leaf meta 0 "vs.core/prog--swap!--8"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--swap!--8"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01f"
+leaf meta 11 "\x01x"
+leaf meta 12 "\x01y"
+leaf meta 13 "\x01z"
+leaf meta 14 "\x01p"
+leaf meta 15 "\x01q"
+leaf meta 16 "\x01r"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-state-swapn
 type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[[:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seqat"]] t0 t1 t2 t3 t4 t5] [:any [:no-summary "vs.core/rt-rethrow"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--swap!--8" ["a" "f" "x" "y" "z" "p" "q" "r"] [1 :any "no-axiom vs.core/prog-h-state-swapn"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

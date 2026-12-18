@@ -1,34 +1,48 @@
 vs-record 1
 name vs.jit-wasm/w6-emit-uni-map
 source src/vs/jit_wasm.vs
-span sha256:d08020ed245918f278a4ad1a92f150b94d3cbe8ffaf2279fa77f80801644486b 2379
-module fn fn.wasm sha256:c604d84c669c41f6d7a46081a2f9e625462afede8e11d1d24c8d369a2ff64fbf 1621 kind=1
+span sha256:d0970d93ade12f6ee3a13c71c5eff96083b764f820ded3fa42ab4cc8f121d778 2391
+module fn fn.wasm sha256:dcc5d43d130a2bf6bbed397ee5978af4ec6be90bf8f500412542228c5f31cf11 2549 kind=1
+module meta meta.wasm sha256:6c05ce623e6d997d729a42f3646d21c4f7bc57f51524d48e1fc6bea480049376 698 kind=0
 leaf fn 0 "vs.jit-wasm/uni-map-kind"
 leaf fn 1 "target"
 leaf fn 2 "vs.jit-wasm/ir-get"
 leaf fn 3 "vs.jit-wasm/w6-emit-host-operand-c"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.jit-wasm/uni-map-g-off"
-leaf fn 6 "vs.jit.wasm-builder/i32-const"
-leaf fn 7 "vs.jit-wasm/uni-map-cap"
-leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 9 "vs.jit-wasm/uni-map-self-slot"
-leaf fn 10 "vs.jit-wasm/uni-self-name-off"
-leaf fn 11 "less-than"
-leaf fn 12 "greater-or-equal"
-leaf fn 13 "vs.jit-wasm/uni-self-slot"
-leaf fn 14 "vs.jit-wasm/emit-gap"
-leaf fn 15 "vs.jit-wasm/uni-map-field-off"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.jit-wasm/uni-map-g-off"
+leaf fn 7 "vs.jit.wasm-builder/i32-const"
+leaf fn 8 "vs.jit-wasm/uni-map-cap"
+leaf fn 9 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 10 "vs.core/num-ge"
+leaf fn 11 "vs.jit-wasm/uni-map-self-slot"
+leaf fn 12 "vs.jit-wasm/uni-self-name-off"
+leaf fn 13 "vs.core/num-lt"
+leaf fn 14 "vs.jit-wasm/uni-self-slot"
+leaf fn 15 "vs.jit-wasm/emit-gap"
+leaf fn 16 "vs.jit-wasm/uni-map-field-off"
+leaf meta 0 "vs.jit-wasm/w6-emit-uni-map"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w6-emit-uni-map"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01node"
+leaf meta 11 "\x01env"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-interop-target
 inline vs.jit-wasm/w6-emit-host-operand
 inline vs.jit-wasm/w6-mt-host
 inline vs.jit-wasm/wu-fi-map1
 inline vs.jit-wasm/wu-fi-mapcap
 inline vs.jit-wasm/wu-fi-mapprop
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] :long]]]
-typed 0 any,any,any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w6-emit-uni-map" ["mb" "node" "env"] [1 :let "k" [2 :call "vs.jit-wasm/uni-map-kind" [3 :var "node"]] [4 :let "_" [5 :call "vs.jit-wasm/w6-emit-host-operand" [6 :var "mb"] [7 :call "vs.jit-wasm/ir-interop-target" [8 :var "node"]] [9 :var "env"]] [10 :let "_'1" [11 :if [12 :any "no-axiom ="] [13 :let "_'2" [14 :call "vs.jit.wasm-builder/i32-const" [15 :var "mb"] [16 :call "vs.jit-wasm/uni-map-g-off" [17 :var "node"]]] [18 :let "_'3" [19 :call "vs.jit-wasm/w6-emit-host-operand" [20 :var "mb"] [21 :call "vs.jit-wasm/uni-map-cap" [22 :var "node"]] [23 :var "env"]] [24 :call "vs.jit.wasm-builder/wasm-buffer-call" [25 :var "mb"] [26 :call "vs.jit-wasm/wu-fi-mapcap"]]]] [27 :let "_'4" [28 :let "goff" [29 :call "vs.jit-wasm/uni-map-g-off" [30 :var "node"]] [31 :if [32 :any "no-axiom >="] [33 :call "vs.jit.wasm-builder/i32-const" [34 :var "mb"] [35 :var "goff"]] [36 :let "sslot" [37 :call "vs.jit-wasm/uni-map-self-slot" [38 :var "node"]] [39 :let "soff" [40 :call "vs.jit-wasm/uni-self-name-off" [41 :var "mb"]] [42 :if [43 :let "and__0" [44 :any "no-axiom <"] [45 :if [46 :var "and__0"] [47 :let "and__1" [48 :any "no-axiom >="] [49 :if [50 :var "and__1"] [51 :let "or__0" [52 :any "no-axiom ="] [53 :if [54 :var "or__0"] [55 :var "or__0"] [56 :any "no-axiom ="]]] [57 :var "and__1"]]] [58 :var "and__0"]]] [59 :call "vs.jit.wasm-builder/i32-const" [60 :var "mb"] [61 :var "soff"]] [62 :call "vs.jit-wasm/emit-gap"]]]]]] [63 :if [64 :any "no-axiom ="] [65 :let "_'5" [66 :call "vs.jit.wasm-builder/i32-const" [67 :var "mb"] [68 :call "vs.jit-wasm/uni-map-field-off" [69 :var "node"]]] [70 :call "vs.jit.wasm-builder/wasm-buffer-call" [71 :var "mb"] [72 :call "vs.jit-wasm/wu-fi-mapprop"]]] [73 :call "vs.jit.wasm-builder/wasm-buffer-call" [74 :var "mb"] [75 :call "vs.jit-wasm/wu-fi-map1"]]]]] [76 :call "vs.jit-wasm/w6-mt-host"]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] :long]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

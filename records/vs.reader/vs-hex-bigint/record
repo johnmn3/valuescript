@@ -1,22 +1,40 @@
 vs-record 1
 name vs.reader/vs-hex-bigint
 source src/vs/reader.vs
-span sha256:dd630985083e62b4bf1cd155894fea980ab00c7a0659701aa91fc4a5f7c4d7f8 238
-module fn fn.wasm sha256:e52642cc7a769e404eee26aa52ceac6a48767def414ebe3c877da5a6de3b46bd 1341 kind=1
-leaf fn 0 "subs"
+span sha256:9810274f49165d4df8469f80c7a848d64c819f8ae166b0dbb43fe4d085af0989 251
+module fn fn.wasm sha256:47cc8f73da1bcc0501793465ae4bbb97941667a31248429595d2b8de9f6b1578 1580 kind=1
+module meta meta.wasm sha256:c7ff565dda836b0f5bb0a023d07c8b81c59018d71ba753332573f625fed3bf97 662 kind=0
+leaf fn 0 "vs.core/byte-subs"
 leaf fn 1 "-"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "+"
-leaf fn 4 "count"
-leaf fn 5 "0"
-leaf fn 6 "vs.reader/vs-parse-radix"
-leaf fn 7 "vs.reader/vs-dec-muladd"
-leaf fn 8 "str"
-leaf fn 9 "vs.reader/bigint-literal"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/rt-text-subs2"
+leaf fn 6 "vs.core/rt-count-raw"
+leaf fn 7 "vs.core/char-count"
+leaf fn 8 "0"
+leaf fn 9 "vs.core/rt-text-subs3"
+leaf fn 10 "vs.reader/vs-parse-radix"
+leaf fn 11 "vs.core/num-long"
+leaf fn 12 "vs.reader/vs-dec-muladd"
+leaf fn 13 "vs.reader/bigint-literal"
+leaf fn 14 "lookup-value"
+leaf fn 15 "str"
+leaf meta 0 "vs.reader/vs-hex-bigint"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-hex-bigint"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01tok"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.reader/vs-radix-decimal
-type 1 [:fn [[:string] [:any [:no-summary "vs.reader/bigint-literal"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/vs-hex-bigint" ["tok"] [1 :let "c0" [2 :any "no-axiom subs"] [3 :let "neg" [4 :any "no-axiom ="] [5 :let "i" [6 :if [7 :let "or__0" [8 :var "neg"] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :any "no-axiom ="]]] [13 :const 3] [14 :const 2]] [15 :let "dec" [16 :call "vs.reader/vs-radix-decimal" [17 :any "no-axiom subs"] [18 :const 16]] [19 :call "vs.reader/bigint-literal" [20 :if [21 :let "and__0" [22 :var "neg"] [23 :if [24 :var "and__0"] [25 :any "no-axiom not"] [26 :var "and__0"]]] [27 :any "str of other than a text and a raw number"] [28 :var "dec"]]]]]]]]
-cost none :any 2
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader/bigint-literal"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

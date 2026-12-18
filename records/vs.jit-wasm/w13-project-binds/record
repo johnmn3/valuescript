@@ -2,29 +2,45 @@ vs-record 1
 name vs.jit-wasm/w13-project-binds
 source src/vs/jit_wasm.vs
 span sha256:19504939fd9d478d7efbbdb077bf34cb5abcd8a61ef28c76f303e4906090a41f 217
-module fn fn.wasm sha256:db211e4a036edb178d1cece7084c58efe6ba63a3e6b1d945ae58f1860361579b 2486 kind=1
+module fn fn.wasm sha256:ae57e3ae011c76ef28d57dcf2f2de753d40287147c7f70b6638f03243d6b9cb2 5501 kind=1
+module meta meta.wasm sha256:ee1f7240b7866141caa642c389f9a554cf435bd0039ce84f5bd40c0269309cb2 675 kind=0
 leaf fn 0 "bindings"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
-leaf fn 3 "vs.jit-wasm/-ACC-CAP0"
-leaf fn 4 "lookup-value"
-leaf fn 5 "vs.jit-wasm/-ACC-VEC-TK"
-leaf fn 6 "vs.jit-wasm/frame-create"
-leaf fn 7 "vs.jit-wasm/-ACCB-TK"
-leaf fn 8 "slot"
-leaf fn 9 "vs.jit-wasm/w13-project"
-leaf fn 10 "vs.jit-wasm/-v2"
-leaf fn 11 "values-equal"
-leaf fn 12 "vs.jit-wasm/-acc-append"
-leaf fn 13 "conj"
+leaf fn 3 "vs.core/num-bnot"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.jit-wasm/-ACC-CAP0"
+leaf fn 6 "lookup-value"
+leaf fn 7 "vs.jit-wasm/-ACC-VEC-TK"
+leaf fn 8 "vs.jit-wasm/frame-create"
+leaf fn 9 "vs.jit-wasm/-ACCB-TK"
+leaf fn 10 "slot"
+leaf fn 11 "vs.jit-wasm/w13-project"
+leaf fn 12 "vs.jit-wasm/-v2"
+leaf fn 13 "vs.core/num-equals"
+leaf fn 14 "vs.jit-wasm/-acc-append"
+leaf fn 15 "vs.core/num-inc"
+leaf fn 16 "conj"
+leaf fn 17 "vs.core/num-lt"
+leaf meta 0 "vs.jit-wasm/w13-project-binds"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w13-project-binds"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/-vempty
 inline vs.jit-wasm/bind-init
 inline vs.jit-wasm/ir-bind-slot
 inline vs.jit-wasm/nbinds
 type 1 [:all [t0 t1 t2] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-create"]] t2]] [:fn [[[:or :nil t0]] [:or :nil t1]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w13-project-binds" ["node"] [1 :let "k" [2 :call "vs.jit-wasm/nbinds" [3 :var "node"]] [4 :loop [["i" [5 :const 0]] ["acc" [6 :call "vs.jit-wasm/-vempty"]]] [7 :if [8 :any "no-axiom <"] [9 :recur [10 :any "no-axiom inc"] [11 :call "vs.jit-wasm/-vconj" [12 :var "acc"] [13 :call "vs.jit-wasm/-v2" [14 :call "vs.jit-wasm/ir-bind-slot" [15 :var "node"] [16 :var "i"]] [17 :call "vs.jit-wasm/w13-project" [18 :call "vs.jit-wasm/bind-init" [19 :var "node"] [20 :var "i"]]]]]] [21 :var "acc"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,17 +1,30 @@
 vs-record 1
 name vs.core/prog-h-await-timeout-ms
 source src/vs/core.vs
-span sha256:65db0b5fe204301914f74174526b102c7df059e401b16655c9928879eb3ad7a4 192
-module fn fn.wasm sha256:248893316e0c6e6174ea7e194239b60c0d04d14f6da03678c6da7ed80f00162f 647 kind=1
+span sha256:48b0108ed9d3d82872d0797547ab392450e3645adc3d89ae7eef30b29ec564af 208
+module fn fn.wasm sha256:163ff12e041523db5addf69f28be98dfbf0af83f5bb2446db1d03cebd0e04472 739 kind=1
+module meta meta.wasm sha256:de403cacbd601408e4db4525d615758528fb990fc1b530170c94ceec87df138a 677 kind=0
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/rt-trunc"
-leaf fn 2 "java.lang.ClassCastException"
-leaf fn 3 "deref: ms must be a number"
-leaf fn 4 "vs.core/prog-h-throwable"
-leaf fn 5 "throw-error"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "java.lang.ClassCastException"
+leaf fn 4 "deref: ms must be a number"
+leaf fn 5 "vs.core/prog-h-throwable"
+leaf fn 6 "throw-error"
+leaf meta 0 "vs.core/prog-h-await-timeout-ms"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-await-timeout-ms"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ms"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-trunc"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-await-timeout-ms" ["ms"] [1 :if [2 :any "no-axiom vs.core/rt-num?"] [3 :let "t" [4 :any "no-axiom vs.core/rt-trunc"] [5 :if [6 :any "no-axiom <"] [7 :const -1] [8 :var "t"]]] [9 :any "op throw"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

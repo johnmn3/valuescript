@@ -2,21 +2,39 @@ vs-record 1
 name vs.jit-wasm/w5-cx-positions
 source src/vs/jit_wasm.vs
 span sha256:8faf3f9717d2f269ea5b1a4e7ff2e68ee7f0ade3e014966098a49560fce022cc 149
-module fn fn.wasm sha256:80c8891c8d66aa667a09bfe0a0ddc4302e9a6936012a1c6900b8d61f384b6bad 2312 kind=1
+module fn fn.wasm sha256:193948828dda878fa08077b1444da5b8c3a53dcf0395fae2d43a46a2988e0dc7 6718 kind=1
+module meta meta.wasm sha256:b28e389b6685307186ea6fd6c7621b2a24dd609e87076fec490d2c20b4396d3e 709 kind=0
 leaf fn 0 "vs.jit-wasm/-ACC-CAP0"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.jit-wasm/-ACC-VEC-TK"
 leaf fn 3 "vs.jit-wasm/frame-create"
 leaf fn 4 "vs.jit-wasm/-ACCB-TK"
-leaf fn 5 "vs.jit-wasm/w5-hold-loop-slot?"
-leaf fn 6 "values-equal"
-leaf fn 7 "vs.jit-wasm/-acc-append"
-leaf fn 8 "conj"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.jit-wasm/w5-hold-loop-slot?"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "vs.jit-wasm/-acc-append"
+leaf fn 9 "vs.core/num-inc"
+leaf fn 10 "conj"
+leaf fn 11 "vs.core/num-lt"
+leaf meta 0 "vs.jit-wasm/w5-cx-positions"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-cx-positions"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01hf"
+leaf meta 10 "\x01fl"
+leaf meta 11 "\x01mts"
+leaf meta 12 "\x01nb"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/-vempty
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t4] :long t5] [:Seqable [:or :nil t1] t6] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] t3] [:or :nil t4]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-cx-positions" ["hf" "fl" "mts" "nb"] [1 :loop [["i" [2 :const 0]] ["v" [3 :call "vs.jit-wasm/-vempty"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom inc"] [8 :if [9 :call "vs.jit-wasm/w5-hold-loop-slot?" [10 :var "hf"] [11 :var "fl"] [12 :var "mts"] [13 :var "i"]] [14 :call "vs.jit-wasm/-vconj" [15 :var "v"] [16 :var "i"]] [17 :var "v"]]] [18 :var "v"]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

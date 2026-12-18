@@ -1,9 +1,10 @@
-=
+clojure.core/merge
 form-count
 form-list?
 form-map?
 form-nth
 form-vector?
+list
 nil?
 not
 reader-symbol?
@@ -18,6 +19,11 @@ vs.analyzer/mx-dl-param?
 vs.analyzer/mx-dl-spread
 vs.analyzer/mx-sym-named?
 vs.analyzer/reader-map
+vs.core/num-equals
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core

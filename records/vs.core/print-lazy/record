@@ -2,8 +2,9 @@ vs-record 1
 name vs.core/print-lazy
 source src/vs/core.vs
 span sha256:a860a94b8d458721737f56193b4a85a69c17db5e1d8eec126a1365ea150f84c5 423
-module fn fn.wasm sha256:95bac3f60c0448a17810d72e616761f5f2afe33ad4ef915d60f6cb2f516515a5 2207 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:58c8bbeaf2374a230910d7396836cdb000c4229462a0bf255706f201fda304ce 4035 kind=1
+module meta meta.wasm sha256:96abc358c3ad6c04ce8502741a2055612271ddd132f0b408a6c657b74030d373 650 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.core/lazy-force"
 leaf fn 2 ""
 leaf fn 3 "("
@@ -12,11 +13,22 @@ leaf fn 5 "vs.core/__vs-strConcat"
 leaf fn 6 "vs.core/vs-pr-str"
 leaf fn 7 " "
 leaf fn 8 "vs.core/print-seq-items"
+leaf meta 0 "vs.core/print-lazy"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01print-lazy"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/carrier-head
 inline vs.core/lazy-cell?
 type 1 [:all [t0 t1] [[:Get [:or :nil t0] [:key :off] t1]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/__vs-strConcat"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/print-lazy" ["x"] [1 :loop [["s" [2 :any "no-axiom vs.core/carrier-head"]] ["acc" [3 :const :other]] ["sep" [4 :const :other]]] [5 :if [6 :any "no-axiom nil?"] [7 :any "no-axiom vs.core/__vs-strConcat"] [8 :if [9 :any "no-axiom vs.core/lazy-cell?"] [10 :recur [11 :any "no-axiom vs.core/carrier-head"] [12 :any "no-axiom vs.core/__vs-strConcat"] [13 :const :other]] [14 :any "no-axiom vs.core/__vs-strConcat"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

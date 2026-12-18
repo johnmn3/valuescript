@@ -3,13 +3,29 @@ name vs.macros/-f1-put
 source src/vs/macros.vs
 span sha256:0301a353930ca7bb95e1492ad2c2ae1c21a8b3bdc3ce590b27d49c9cc3fbe0c3 141
 module fn fn.wasm sha256:fc13d36f9df410b08c0557a4a5d6cf36c2a12f3cf577f5fc5d5f2a16733967e1 563 kind=1
+module meta meta.wasm sha256:ab9b2026b55736de9a1f095d44c71e5219478779d0630f74e8f5dcc57ecba4e3 734 kind=0
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/isVector"
 leaf fn 2 "vs.kernel-collections/reader_accum_push"
+leaf meta 0 "vs.macros/-f1-put"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-f1-put"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01tb"
+leaf meta 10 "\x01acc"
+leaf meta 11 "\x01j"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-push
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.kernel-collections/reader_accum_push"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-f1-put" ["tb" "acc" "j"] [1 :let "p" [2 :call "vs.macros/-fnth" [3 :var "tb"] [4 :var "j"]] [5 :if [6 :call "vs.form-runtime/isVector" [7 :var "p"]] [8 :call "vs.macros/-acc-push" [9 :call "vs.macros/-acc-push" [10 :var "acc"] [11 :call "vs.macros/-fnth" [12 :var "p"] [13 :const 0]]] [14 :call "vs.macros/-fnth" [15 :var "p"] [16 :const 1]]] [17 :var "acc"]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

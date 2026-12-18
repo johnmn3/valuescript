@@ -2,20 +2,32 @@ vs-record 1
 name vs.analyzer/pass-trace-on?
 source src/vs/analyzer.vs
 span sha256:68eedcc24e28e0862af261ed6ff30c69e8df89ac04da342bfd0a879baa187e54 72
-module fn fn.wasm sha256:41e5a70b7e4ea9cbe407f5e39a838e3f16d514db1322506f9040d7f4272ee56e 833 kind=1
+module fn fn.wasm sha256:13a0572f7a41836dd24779f43060d79451fa010ce3b0484fc4f1d13a1b1f8cf7 1490 kind=1
+module meta meta.wasm sha256:238fccf20bbf75bc633bb2653d923bd870f5236065c65b8fcd169c0e4b7e5f89 650 kind=0
 leaf fn 0 "vs.analyzer/pass-trace-armed"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.analyzer/pass-trace-env-seen"
-leaf fn 4 "values-equal"
-leaf fn 5 "VS_PASS_TRACE"
-leaf fn 6 "System/getenv"
-leaf fn 7 "1"
-leaf fn 8 "reset!"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "VS_PASS_TRACE"
+leaf fn 7 "System/getenv"
+leaf fn 8 "1"
+leaf fn 9 "reset!"
+leaf meta 0 "vs.analyzer/pass-trace-on?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pass-trace-on?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/pass-trace-env?
 type 1 [:fn [[] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/pass-trace-on?" [] [1 :let "or__0" [2 :any "dom deref"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :call "vs.analyzer/pass-trace-env?"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

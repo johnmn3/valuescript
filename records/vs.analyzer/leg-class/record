@@ -2,21 +2,35 @@ vs-record 1
 name vs.analyzer/leg-class
 source src/vs/analyzer.vs
 span sha256:f29f3fd3458a33ccc5651659c8793a0ec3cab24bc69fcc660bcc5eca786d584d 308
-module fn fn.wasm sha256:9743d775a2ee6d9de2e677294f98e02afdf58973bf9940e0e097531bf56b0e65 1526 kind=1
+module fn fn.wasm sha256:5c8bb30b4c3e4f5be474487789f7b2481a5061b05ddfbd4f23de199e672ac06e 1548 kind=1
+module meta meta.wasm sha256:24a0b063212dd79d947bd04c46206c91bc443e3353bf21e33526073af4d1cc31 683 kind=0
 leaf fn 0 "--vs-new"
 leaf fn 1 "str"
 leaf fn 2 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 3 "js"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "Error"
 leaf fn 6 "TypeError"
 leaf fn 7 "RangeError"
 leaf fn 8 "Date"
 leaf fn 9 "URL"
 leaf fn 10 "js/"
+leaf meta 0 "vs.analyzer/leg-class"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01leg-class"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sns"
+leaf meta 10 "\x01c"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 :string t1] [:or :nil :string]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/leg-class" ["sns" "c" "ns"] [1 :if [2 :let "and__0" [3 :any "no-axiom nil?"] [4 :if [5 :var "and__0"] [6 :call "vs.analyzer-scope/nsc-defs-has?" [7 :var "ns"] [8 :any "str of other than a text and a raw number"]] [9 :var "and__0"]]] [10 :var "c"] [11 :if [12 :let "and__0'1" [13 :any "no-axiom ="] [14 :if [15 :var "and__0'1"] [16 :let "or__0" [17 :any "no-axiom ="] [18 :if [19 :var "or__0"] [20 :var "or__0"] [21 :let "or__1" [22 :any "no-axiom ="] [23 :if [24 :var "or__1"] [25 :var "or__1"] [26 :let "or__2" [27 :any "no-axiom ="] [28 :if [29 :var "or__2"] [30 :var "or__2"] [31 :let "or__3" [32 :any "no-axiom ="] [33 :if [34 :var "or__3"] [35 :var "or__3"] [36 :any "no-axiom ="]]]]]]]]] [37 :var "and__0'1"]]] [38 :any "str of other than a text and a raw number"] [39 :const nil]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

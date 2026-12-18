@@ -2,7 +2,8 @@ vs-record 1
 name vs.core/coll-peek-rest
 source src/vs/core.vs
 span sha256:cab08431b63ddfa48261322b372eb6928fc7b66bc63c94994b5fe3183324c14d 891
-module fn fn.wasm sha256:5122b47787790ee5485569bd5b456eb2d6d1c520d01487f99e4836a5a1d79fa5 4994 kind=1
+module fn fn.wasm sha256:504f506c7fea4d53968dd5772d9c12f64868a0258ba7e07486fde37f8394356b 5321 kind=1
+module meta meta.wasm sha256:70baf1cbc1c484cd351822cc131c169e389f19b37a58763eb7f104bd8b49e818 661 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "js/Array.isArray"
 leaf fn 2 "_type"
@@ -10,7 +11,7 @@ leaf fn 3 "vs.core/num-double"
 leaf fn 4 "aget"
 leaf fn 5 "alength"
 leaf fn 6 "js-map"
-leaf fn 7 "values-equal"
+leaf fn 7 "vs.core/num-equals"
 leaf fn 8 "sorted-map"
 leaf fn 9 "js-set"
 leaf fn 10 "sorted-set"
@@ -22,18 +23,31 @@ leaf fn 15 "vs.core/__vs-strConcat"
 leaf fn 16 "vs.core/prog-h-throwable"
 leaf fn 17 "throw-error"
 leaf fn 18 "list"
-leaf fn 19 "peek: unsupported collection type 0x"
-leaf fn 20 "vs.core/coll-hex-byte"
-leaf fn 21 "vs.core/js-typeof"
-leaf fn 22 "number"
-leaf fn 23 "string"
-leaf fn 24 "boolean"
-leaf fn 25 "object"
+leaf fn 19 "vs.core/rt-lng-bits"
+leaf fn 20 "vs.core/num-sub"
+leaf fn 21 "peek: unsupported collection type 0x"
+leaf fn 22 "vs.core/coll-hex-byte"
+leaf fn 23 "vs.core/js-typeof"
+leaf fn 24 "number"
+leaf fn 25 "string"
+leaf fn 26 "boolean"
+leaf fn 27 "object"
+leaf meta 0 "vs.core/coll-peek-rest"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01coll-peek-rest"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/coll-jsmap-tagged?
 inline vs.core/coll-jsset-tagged?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/coll-peek-rest" ["coll"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :if [5 :any "op call"] [6 :let "tag" [7 :any "dom aget"] [8 :let "c" [9 :any "no-axiom alength"] [10 :if [11 :if [12 :any "no-axiom vs.core/coll-jsmap-tagged?"] [13 :const :true] [14 :any "no-axiom vs.core/coll-jsset-tagged?"]] [15 :any "op throw"] [16 :if [17 :any "no-axiom ="] [18 :if [19 :any "no-axiom ="] [20 :const nil] [21 :any "dom aget"]] [22 :if [23 :any "no-axiom ="] [24 :const nil] [25 :any "dom aget"]]]]]] [26 :if [27 :any "no-axiom ref-instance?"] [28 :any "op throw"] [29 :any "op throw"]]]]]
-cost none :any 2
 layout value collection
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

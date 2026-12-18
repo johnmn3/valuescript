@@ -2,16 +2,31 @@ vs-record 1
 name vs.jit-wasm/w5-emit-rung-field-read
 source src/vs/jit_wasm.vs
 span sha256:48d2b676e2802358a97f9bb90810e636b4accdcfa754844afb3223325468df2f 154
-module fn fn.wasm sha256:93c767cbff67298ad7bb7d66fd7cc6abaa586333cc2e8b6753268b75180938a9 621 kind=1
+module fn fn.wasm sha256:ff385744c19d2599b3badc33d0c91b803e946974e8c07475328e60fbbd52271b 1074 kind=1
+module meta meta.wasm sha256:b0486bae070af190d6b339a5cb41c3b6f8ceaaf31a442aaed4c3c6bf205035ae 710 kind=0
 leaf fn 0 "vs.jit.wasm-builder/local-get"
-leaf fn 1 "vs.jit.wasm-builder/i32-load"
-leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.jit.wasm-builder/i32-load"
+leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 4 "vs.core/num-bnot"
+leaf meta 0 "vs.jit-wasm/w5-emit-rung-field-read"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-emit-rung-field-read"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01t"
+leaf meta 11 "\x01ak"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0 t1] [] [:fn [[t0 t1 :long] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
-typed 0 any,any,long>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-emit-rung-field-read" ["mb" "t" "ak"] [1 :let "_" [2 :call "vs.jit.wasm-builder/local-get" [3 :var "mb"] [4 :var "t"]] [5 :let "_'1" [6 :call "vs.jit.wasm-builder/i32-load" [7 :var "mb"] [8 :const 2] [9 :any "no-axiom bit-shift-right"]] [10 :call "vs.jit-wasm/w5-op" [11 :var "mb"] [12 :const 172]]]]]
-cost none :callee 2
+type 1 [:all [t0] [] [:fn [[t0 :long :long] :keyword]]]
+typed 0 any,long,long>any fn$t0
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

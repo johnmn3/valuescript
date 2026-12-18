@@ -2,27 +2,40 @@ vs-record 1
 name vs.analyzer/eo-alt-text
 source src/vs/analyzer.vs
 span sha256:774cbb73bfa01d8a5a34e865dd010a5bff56ee09079df00d0cda6f124aa95286 659
-module fn fn.wasm sha256:c817b1d759226ce91095975616207e63a81bc8a1587e040396a6af910feb2079 1641 kind=1
+module fn fn.wasm sha256:5f138db6526b742c024f14739737b7743a79a4047722f2f6f40d2ea25f8c3766 3235 kind=1
+module meta meta.wasm sha256:d261fba690793cfec0ac52c70fa5b687f4a55e48937d207eeadc8a1cbf349943 660 kind=0
 leaf fn 0 "nth"
-leaf fn 1 "values-equal"
-leaf fn 2 "scalar"
-leaf fn 3 "shared"
-leaf fn 4 "vs.analyzer/eo-rk"
-leaf fn 5 "lookup-value"
-leaf fn 6 "deref"
-leaf fn 7 "reuse:"
-leaf fn 8 "vs.analyzer/eo-rn"
-leaf fn 9 "str"
-leaf fn 10 "?"
-leaf fn 11 "alias:"
-leaf fn 12 ""
-leaf fn 13 "."
-leaf fn 14 "vs.analyzer/eo-rm"
-leaf fn 15 "less-than"
-leaf fn 16 "fresh"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "scalar"
+leaf fn 4 "shared"
+leaf fn 5 "vs.analyzer/eo-rk"
+leaf fn 6 "lookup-value"
+leaf fn 7 "deref"
+leaf fn 8 "reuse:"
+leaf fn 9 "vs.analyzer/eo-rn"
+leaf fn 10 "str"
+leaf fn 11 "?"
+leaf fn 12 "alias:"
+leaf fn 13 ""
+leaf fn 14 "."
+leaf fn 15 "vs.analyzer/eo-rm"
+leaf fn 16 "vs.core/num-lt"
+leaf fn 17 "fresh"
+leaf meta 0 "vs.analyzer/eo-alt-text"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-alt-text"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [[:Seqable t0 :long]] [:fn [[t0] :string]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-alt-text" ["a"] [1 :let "t" [2 :any "dom nth"] [3 :let "r" [4 :any "dom nth"] [5 :let "p" [6 :any "dom nth"] [7 :if [8 :any "no-axiom ="] [9 :const :other] [10 :if [11 :any "no-axiom ="] [12 :const :other] [13 :let "k" [14 :any "dom nth"] [15 :if [16 :any "no-axiom ="] [17 :if [18 :any "no-axiom ="] [19 :any "str of other than a text and a raw number"] [20 :if [21 :any "no-axiom ="] [22 :const :other] [23 :any "no-axiom str"]]] [24 :if [25 :any "no-axiom ="] [26 :if [27 :if [28 :if [29 :any "no-axiom ="] [30 :const :true] [31 :any "no-axiom ="]] [32 :any "no-axiom <"] [33 :const :false]] [34 :const :other] [35 :const :other]] [36 :const :other]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

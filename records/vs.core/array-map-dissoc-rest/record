@@ -1,19 +1,35 @@
 vs-record 1
 name vs.core/array-map-dissoc-rest
 source src/vs/core.vs
-span sha256:1a1ca49836d2a44553f7cf34233864741f7a5dd639911d9276b4ee7a8672b45d 139
-module fn fn.wasm sha256:9f52bff704aa999cbac8421562ac4326604b8ebefa28f9e97cfe5ceb3ad330e5 1207 kind=1
+span sha256:4eba0eefdfe5242018dd43e8eb058839880ef7808c93bfaeda0f2663224601cd 147
+module fn fn.wasm sha256:cdb7779b26390dd34b97ce79cb5ce2691f04c9840bd099f67934b4c8e2692c84 1748 kind=1
+module meta meta.wasm sha256:9e2b9347177476aa4e90994110db9b07efc4c047999a92bdca80227537316ed4 697 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "alength"
-leaf fn 2 "vs.core/num-double"
-leaf fn 3 "aget"
-leaf fn 4 "vs.core/am-dissoc-arm"
-leaf fn 5 "vs.core/array-map-dissoc-rest"
-leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-ge"
+leaf fn 3 "vs.core/num-double"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "aget"
+leaf fn 6 "vs.core/am-dissoc-arm"
+leaf fn 7 "vs.core/array-map-dissoc-rest"
+leaf fn 8 "vs.core/num-add"
+leaf meta 0 "vs.core/array-map-dissoc-rest"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01array-map-dissoc-rest"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "\x01ks"
+leaf meta 11 "\x01i"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.core/am-dissoc-arm"]] t0 :long] [:any [:no-summary "vs.core/am-dissoc-arm"]]]]]
 typed 0 any,any,long>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/array-map-dissoc-rest" ["m" "ks" "i"] [1 :if [2 :any "no-axiom >="] [3 :var "m"] [4 :call "vs.core/array-map-dissoc-rest" [5 :any "no-axiom vs.core/am-dissoc-arm"] [6 :var "ks"] [7 :any "no-axiom +"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,13 +2,25 @@ vs-record 1
 name vs.jit.wasm-numtype/unary-arith?
 source src/vs/jit/wasm_numtype.vs
 span sha256:d1c065bbb8edb910f7493cd943add12e83f482d68bd4a1f3c9b6c11bcab371b4 55
-module fn fn.wasm sha256:77c6f3aa81dcd891a1e5087d43189ed4cea466fc1db2736ffd7534f93f30c726 467 kind=1
+module fn fn.wasm sha256:70433b77d9b91345342d09dbf57b81073de357c79b999e61051e61a1260286e2 457 kind=1
+module meta meta.wasm sha256:9d707ed0670b3d325667c3b2b742e82d6b7a1561f5cf9020257aa0d95140d8c9 679 kind=0
 leaf fn 0 "\x02:inc"
-leaf fn 1 "values-equal"
+leaf fn 1 "identical?"
 leaf fn 2 "\x02:dec"
+leaf meta 0 "vs.jit.wasm-numtype/unary-arith?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-numtype"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01unary-arith?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01fk"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-numtype/unary-arith?" ["fk"] [1 :let "or__0" [2 :any "no-axiom ="] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :any "no-axiom ="]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

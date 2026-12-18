@@ -1,49 +1,72 @@
 vs-record 1
 name vs.analyzer/f6-lin-site
 source src/vs/analyzer.vs
-span sha256:3ace6aca5f50f4ca282d1d91b7449ee1bc0066305a97b9511448ffb4c034cdf8 1262
-module fn fn.wasm sha256:ef446b30c3b35c63992a8826a984cef932791d128cbbf05b4db00f646bb08c2f 5775 kind=1
-leaf fn 0 "form-count"
-leaf fn 1 "values-equal"
-leaf fn 2 "js-nth"
-leaf fn 3 " c9-off"
-leaf fn 4 "reduce-kv"
-leaf fn 5 "vs.analyzer/f1-core-head?"
-leaf fn 6 "--vs-redef/"
-leaf fn 7 "str"
-leaf fn 8 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 9 "reduce"
-leaf fn 10 "vs.analyzer/f6-row-fn-parts"
-leaf fn 11 "vs.analyzer/rd-count"
-leaf fn 12 "vs.macros/f6-reduced-scan"
-leaf fn 13 "vs.analyzer/f6-direct-extend-fn"
-leaf fn 14 "vs.analyzer/accumulator-6"
-leaf fn 15 "vs.analyzer/make-vector"
-leaf fn 16 "vs.analyzer/f6-lin-tail"
-leaf fn 17 "LIN: "
-leaf fn 18 "'s accumulator "
-leaf fn 19 " is written in place"
-leaf fn 20 "vs.analyzer/rd-trace-mode"
-leaf fn 21 "lookup-value"
-leaf fn 22 "deref"
-leaf fn 23 "VS_ROW_TRACE"
-leaf fn 24 "System/getenv"
-leaf fn 25 "1"
-leaf fn 26 "reset!"
-leaf fn 27 "VS_ROW_TRACE "
-leaf fn 28 "println"
-leaf fn 29 "vs.analyzer/accumulator-3"
-leaf fn 30 "vs.analyzer/make-list"
-leaf fn 31 "vs.analyzer/f6-lin-emit"
+span sha256:95ec078e28776622ff903549ea4a0dce3779047937f20d025e0d9d530a4e2de5 1302
+module fn fn.wasm sha256:376ae93d67f1d23333886ed2b337ccaf935ae24e4d01b07cdad310933b554d93 7754 kind=1
+module meta meta.wasm sha256:9d1a52b06551a2b8c985a445d32550c9cf49d1810878e4c4b3d91df4cffddff3 673 kind=0
+leaf fn 0 "vs.analyzer/shape-off-keys"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "VS_SHAPE_OFF"
+leaf fn 4 "System/getenv"
+leaf fn 5 "vs.analyzer/shape-off-parse"
+leaf fn 6 "reset!"
+leaf fn 7 "vs.core/rt-count-raw"
+leaf fn 8 "vs.core/char-count"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "nth"
+leaf fn 11 "f6-lin"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "form-count"
+leaf fn 14 "js-nth"
+leaf fn 15 "vs.core/num-lt"
+leaf fn 16 " c9-off"
+leaf fn 17 "reduce-kv"
+leaf fn 18 "vs.analyzer/f1-core-head?"
+leaf fn 19 "--vs-redef/"
+leaf fn 20 "str"
+leaf fn 21 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 22 "reduce"
+leaf fn 23 "vs.analyzer/f6-row-fn-parts"
+leaf fn 24 "vs.analyzer/rd-count"
+leaf fn 25 "vs.macros/f6-reduced-scan"
+leaf fn 26 "vs.analyzer/f6-direct-extend-fn"
+leaf fn 27 "vs.analyzer/accumulator-6"
+leaf fn 28 "vs.analyzer/make-vector"
+leaf fn 29 "vs.analyzer/f6-lin-tail"
+leaf fn 30 "LIN: "
+leaf fn 31 "'s accumulator "
+leaf fn 32 " is written in place"
+leaf fn 33 "vs.analyzer/rd-trace-mode"
+leaf fn 34 "VS_ROW_TRACE"
+leaf fn 35 "1"
+leaf fn 36 "VS_ROW_TRACE "
+leaf fn 37 "println"
+leaf fn 38 "vs.analyzer/accumulator-3"
+leaf fn 39 "vs.analyzer/make-list"
+leaf fn 40 "vs.analyzer/f6-lin-emit"
+leaf meta 0 "vs.analyzer/f6-lin-site"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-lin-site"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01cx"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-local?
 inline vs.analyzer/f6-c9-core?
 inline vs.analyzer/f6-direct-cx
 inline vs.analyzer/f6-direct-l3
 inline vs.analyzer/f6-lin-acc?
 inline vs.analyzer/rd-trace!
+inline vs.analyzer/shape-off?
 type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer/make-vector"]]] [:any [:no-summary "vs.analyzer/make-list"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-lin-site" ["x" "cx"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :if [5 :any "no-axiom ="] [6 :any "no-axiom not"] [7 :const :false]] [8 :const :false]] [9 :let "kv" [10 :call "vs.analyzer/f6-c9-core?" [11 :any "no-axiom form-nth"] [12 :const :other] [13 :var "cx"]] [14 :if [15 :if [16 :var "kv"] [17 :const :true] [18 :call "vs.analyzer/f6-c9-core?" [19 :any "no-axiom form-nth"] [20 :const :other] [21 :var "cx"]]] [22 :let "f" [23 :any "no-axiom form-nth"] [24 :let "p" [25 :call "vs.analyzer/f6-row-fn-parts" [26 :var "f"]] [27 :let "ps" [28 :if [29 :any "no-axiom nil?"] [30 :const nil] [31 :any "no-axiom form-nth"]] [32 :if [33 :if [34 :any "no-axiom nil?"] [35 :const :false] [36 :if [37 :any "no-axiom ="] [38 :any "no-axiom reader-symbol?"] [39 :const :false]]] [40 :let "acc" [41 :any "no-axiom reader-symbol-name"] [42 :if [43 :if [44 :any "no-axiom nil?"] [45 :if [46 :any "no-axiom ="] [47 :any "no-axiom not"] [48 :const :false]] [49 :const :false]] [50 :let "cx2" [51 :call "vs.analyzer/f6-direct-cx" [52 :call "vs.analyzer/f6-direct-extend-fn" [53 :var "f"] [54 :any "no-axiom form-nth"]] [55 :var "cx"]] [56 :let "t" [57 :call "vs.analyzer/f6-lin-tail" [58 :any "no-axiom form-nth"] [59 :var "acc"] [60 :var "cx2"]] [61 :if [62 :if [63 :any "no-axiom nil?"] [64 :const :true] [65 :call "vs.analyzer/f6-lin-acc?" [66 :var "t"] [67 :var "acc"]]] [68 :const nil] [69 :let "_" [70 :call "vs.analyzer/rd-trace!" [71 :any "no-axiom str"]] [72 :call "vs.analyzer/f6-lin-emit" [73 :var "x"] [74 :call "vs.analyzer/f6-direct-l3" [75 :any "no-axiom form-nth"] [76 :var "ps"] [77 :var "t"]] [78 :var "cx"]]]]]] [79 :const nil]]] [80 :const nil]]]]] [81 :const nil]]] [82 :const nil]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

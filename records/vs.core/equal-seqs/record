@@ -2,22 +2,43 @@ vs-record 1
 name vs.core/equal-seqs
 source src/vs/core.vs
 span sha256:03e4acd1102ad48f718eaac941114a62ee556ccc2179e9a564e0c2a35b90adbc 771
-module fn fn.wasm sha256:1190860ee9ba8fb0d2d2659bcc44bf7a1d71540f8e4f2f2caf5b48d257b8e9cd 4050 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.core/vector-count"
-leaf fn 2 "vs.core/list-count"
-leaf fn 3 "values-not-equal"
-leaf fn 4 "vs.core/__vs-listSeqArm"
-leaf fn 5 "vs.core/rt-scope-open-mark"
+module fn fn.wasm sha256:574f812f5d9959e87bf17a78f9caae0bfd1a53683d19352f4e37a1afb110d51e 8760 kind=1
+module meta meta.wasm sha256:cf7f228b8006b8bd7ece17926f563fdf508572527a74f3f00a48cb16718a7939 1080 kind=0
+leaf fn 0 "vs.core/vector-count"
+leaf fn 1 "vs.core/list-count"
+leaf fn 2 "vs.core/num-not-equals"
+leaf fn 3 "vs.core/__vs-listSeqArm"
+leaf fn 4 "vs.core/rt-scope-open-mark"
+leaf fn 5 "vs.core/num-ge"
 leaf fn 6 "vs.core/vector-nth-arm"
 leaf fn 7 "vs.core/num-double"
 leaf fn 8 "aget"
 leaf fn 9 "vs.core/vs-equal"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-equals"
+leaf meta 0 "vs.core/equal-seqs"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01equal-seqs"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Positional (order-dependent) equality over two sequential Refs.\x0a   Handles vec/list in any combination \xe2\x80\x94 Clojure `=` treats a vector\x0a   and a list of the same elements as equal. Equal counts, then\x0a   element-wise recursive `vs-equal`. Lists materialize their element\x0a   array once via `__vs-listSeqArm`; vecs index via `vector-nth-arm`."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01b"
+leaf meta 13 "\x01tba"
+leaf meta 14 "\x01tbb"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.core/seq-count
 inline vs.core/seq-nth
 type 1 [:fn [[[:any [:no-summary "vs.core/vector-nth-arm"]] [:any [:no-summary "vs.core/vector-nth-arm"]] [:any [:no-summary "type-byte"]] [:any [:no-summary "type-byte"]]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/equal-seqs" ["a" "b" "tba" "tbb"] [1 :let "ca" [2 :any "no-axiom vs.core/seq-count"] [3 :if [4 :any "no-axiom not="] [5 :const :false] [6 :let "la" [7 :if [8 :any "no-axiom ="] [9 :const nil] [10 :any "no-axiom vs.core/__vs-listSeqArm"]] [11 :let "lb" [12 :if [13 :any "no-axiom ="] [14 :const nil] [15 :any "no-axiom vs.core/__vs-listSeqArm"]] [16 :loop [["i" [17 :const 0]] ["ok" [18 :const :true]]] [19 :if [20 :any "no-axiom >="] [21 :var "ok"] [22 :if [23 :any "no-axiom vs.core/vs-equal"] [24 :recur [25 :any "no-axiom +"] [26 :var "ok"]] [27 :recur [28 :var "ca"] [29 :const :false]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

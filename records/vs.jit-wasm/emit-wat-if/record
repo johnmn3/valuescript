@@ -3,6 +3,7 @@ name vs.jit-wasm/emit-wat-if
 source src/vs/jit_wasm.vs
 span sha256:b91adb9fc14c217543af5760a78b18827b0b7bb9e61efbc389d8f501c2ed7374 285
 module fn fn.wasm sha256:19c9d46a0e8ab07bd70e73b52a851c425da14ea429e3b49ecdbd59ee263cf9ec 608 kind=1
+module meta meta.wasm sha256:fcb2e5056e3362d9bccf30a6b366faba896461fc4e509d481964218bdb60e1da 690 kind=0
 leaf fn 0 "test"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/emit-ir-node"
@@ -12,12 +13,25 @@ leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-else"
 leaf fn 6 "else"
 leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-end"
 leaf fn 8 "\x02:emitted"
+leaf meta 0 "vs.jit-wasm/emit-wat-if"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01emit-wat-if"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01node"
+leaf meta 11 "\x01pos"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-if-else
 inline vs.jit-wasm/ir-if-test
 inline vs.jit-wasm/ir-if-then
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1] :nil] :keyword]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/emit-wat-if" ["mb" "node" "pos"] [1 :let "_" [2 :call "vs.jit-wasm/emit-ir-node" [3 :var "mb"] [4 :call "vs.jit-wasm/ir-if-test" [5 :var "node"]]] [6 :let "_'1" [7 :call "vs.jit.wasm-builder/if-result-i32" [8 :var "mb"]] [9 :let "_'2" [10 :call "vs.jit-wasm/emit-ir-node" [11 :var "mb"] [12 :call "vs.jit-wasm/ir-if-then" [13 :var "node"]]] [14 :let "_'3" [15 :call "vs.jit.wasm-builder/wasm-buffer-else" [16 :var "mb"]] [17 :let "_'4" [18 :call "vs.jit-wasm/emit-ir-node" [19 :var "mb"] [20 :call "vs.jit-wasm/ir-if-else" [21 :var "node"]]] [22 :let "_'5" [23 :call "vs.jit.wasm-builder/wasm-buffer-end" [24 :var "mb"]] [25 :const :kw]]]]]]]]
-cost none :callee 4
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

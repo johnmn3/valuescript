@@ -1,22 +1,35 @@
 vs-record 1
 name vs.core/prog--binary-ubyte--2
 source src/vs/core.vs
-span sha256:a73bdd7ef335580babff1d3f5fed911ed265e32e88aacc2818a22d522afed3fd 98
-module fn fn.wasm sha256:10a6718ba70a1c41f5f5f03338e87370682e2bfd11ef87fe6860c4f7d0f8069e 827 kind=1
+span sha256:a53cf59674e02b19e7d39b6417bc2aa83cb2f13b87b87b5dcae25d551d2ee137 106
+module fn fn.wasm sha256:714ad6e7e820a09db517ae037bebda16bd5c4c5efbe369e588e9d43353dbf888 1219 kind=1
+module meta meta.wasm sha256:bc72fd9f4fab2763f6cd4584281358a95a454b7f6c7d26e259134d0e4b4c701b 684 kind=0
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/rt-bin-len"
-leaf fn 2 "less-than"
+leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "vs.core/rt-bin-ubyte"
 leaf fn 4 "java.lang.IndexOutOfBoundsException"
 leaf fn 5 "nth: index out of bounds: "
 leaf fn 6 "vs.core/__vs-strConcat"
 leaf fn 7 "vs.core/prog-h-throwable"
 leaf fn 8 "throw-error"
+leaf meta 0 "vs.core/prog--binary-ubyte--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--binary-ubyte--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01b"
+leaf meta 10 "\x01i"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/coll-nth-oob
 inline vs.core/prog-h-bin-in?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-bin-ubyte"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--binary-ubyte--2" ["b" "i"] [1 :if [2 :any "no-axiom vs.core/prog-h-bin-in?"] [3 :any "no-axiom vs.core/rt-bin-ubyte"] [4 :any "no-axiom vs.core/coll-nth-oob"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

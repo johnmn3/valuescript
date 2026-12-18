@@ -1,18 +1,29 @@
 vs-record 1
 name vs.core/prog-h-state-aset-fn
 source src/vs/core.vs
-span sha256:97c5f22e4227aeef7327b33d099a3d78586d43d6791c14fdb19581f7aec25439 170
+span sha256:69817b22acf855f200154ce61815524d1c7956433426721bec7f24a812820a58 194
 module fn fn.wasm sha256:72fc2bb0859d20ce15c890589d74441ef41064776505ed8f2399a2bb9b850860 589 kind=1
 module clo-f23dd0d1fdfd4afe clo-f23dd0d1fdfd4afe.wasm sha256:887ac29782f09707f13a761710d677a603ff84f1e9d71442bf9c78caa147a562 363 kind=1 cid=clo-f23dd0d1fdfd4afe capc=0 argc=2
+module meta meta.wasm sha256:7ee53a32a54831b7413445a951ca46fec5b3e43d0f3aa6539fc408ac04c05d47 654 kind=0
 leaf fn 0 " vs-try-aset"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
 leaf fn 3 "clo-f23dd0d1fdfd4afe"
 leaf fn 4 "vs.core/rt-var-put-absent!"
 leaf clo-f23dd0d1fdfd4afe 0 "vs.core/prog-h-state-aset-body"
+leaf meta 0 "vs.core/prog-h-state-aset-fn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-state-aset-fn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-var-put-absent!"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-state-aset-fn" [] [1 :let "c" [2 :any "no-axiom vs.core/rt-var-find"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :any "no-axiom vs.core/rt-var-put-absent!"] [6 :var "c"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

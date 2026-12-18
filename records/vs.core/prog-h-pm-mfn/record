@@ -1,15 +1,16 @@
 vs-record 1
 name vs.core/prog-h-pm-mfn
 source src/vs/core.vs
-span sha256:fca05f3674d406325d1f8b13b1def7f63588f25be05e85123e206abc923f6a10 1048
-module fn fn.wasm sha256:a9a02550ab71d15ed203093de0a2cefc04685485b0c09b4f1021b15ebba2d392 899 kind=1
-module clo-f176a425491344e1 clo-f176a425491344e1.wasm sha256:2e256ab68a87320022a3a8c42f4b0a5fd50c1c50057b8dc7524689ba15e7c8f4 577 kind=1 cid=clo-f176a425491344e1 capc=0 argc=2
+span sha256:1dbc77cbf0ed9570e32410b92d72e7034be43ddf330002bf38709bd9ae5c4a01 1152
+module fn fn.wasm sha256:11844b9a3e80461dc77eef97333f3911a110e34e0e905a68324cfaf8a8b83a21 899 kind=1
+module clo-8f92489e2d3d8b08 clo-8f92489e2d3d8b08.wasm sha256:f566e97e683d700f12aec5db769a5996a3f4cee9ed61681539c5817c32365691 816 kind=1 cid=clo-8f92489e2d3d8b08 capc=0 argc=2
 module clo-19f3219a38af21de clo-19f3219a38af21de.wasm sha256:9aa1062b76e68bb66e96383a4ab6dcfab263793438333c2469ab692733160c29 418 kind=1 cid=clo-19f3219a38af21de capc=1 argc=2
 module clo-517541c0b653aa69 clo-517541c0b653aa69.wasm sha256:efaa2a544c8fc30bc3dde74c39b0ec868dc7e6969d161b9e5e524080491cea70 982 kind=1 cid=clo-517541c0b653aa69 capc=0 argc=2
+module meta meta.wasm sha256:1380a170bd6a5195fef1a9b4f81ab78417cc1fcbb296f8737062d56440e90c46 671 kind=0
 leaf fn 0 "vs.core/rt-var-find"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 " vs-pm-cpr"
-leaf fn 3 "clo-f176a425491344e1"
+leaf fn 3 "clo-8f92489e2d3d8b08"
 leaf fn 4 "vs.core/rt-var-set!"
 leaf fn 5 "clo-19f3219a38af21de"
 leaf fn 6 "vs.core/rt-map0"
@@ -21,12 +22,12 @@ leaf fn 11 "vs.core/prog-h-mm-state0"
 leaf fn 12 "vs.core/rt-atom-new"
 leaf fn 13 "vs.core/rt-mfn-new"
 leaf fn 14 "vs.core/rt-var-put-absent!"
-leaf clo-f176a425491344e1 0 "vs.core/prog-h-pm-key"
-leaf clo-f176a425491344e1 1 "\x02:default"
-leaf clo-f176a425491344e1 2 "values-equal"
-leaf clo-f176a425491344e1 3 "vs.core/rt-nil"
-leaf clo-f176a425491344e1 4 "vs.core/-c2-get3"
-leaf clo-f176a425491344e1 5 "vs.core/prog-h-pm-call"
+leaf clo-8f92489e2d3d8b08 0 "vs.core/prog-h-pm-key"
+leaf clo-8f92489e2d3d8b08 1 "\x02:default"
+leaf clo-8f92489e2d3d8b08 2 "identical?"
+leaf clo-8f92489e2d3d8b08 3 "vs.core/rt-nil"
+leaf clo-8f92489e2d3d8b08 4 "vs.core/-c2-get3"
+leaf clo-8f92489e2d3d8b08 5 "vs.core/prog-h-pm-call"
 leaf clo-19f3219a38af21de 0 "vs.core/rt-var-find"
 leaf clo-19f3219a38af21de 1 "vs.core/prog-h-mm-methods"
 leaf clo-19f3219a38af21de 2 "vs.core/prog-h-pm-key"
@@ -43,10 +44,22 @@ leaf clo-517541c0b653aa69 9 "java.lang.IllegalArgumentException"
 leaf clo-517541c0b653aa69 10 "print-method: the writer is no java.io.Writer"
 leaf clo-517541c0b653aa69 11 "vs.core/rt-call2"
 leaf clo-517541c0b653aa69 12 "vs.core/rt-nil"
+leaf meta 0 "vs.core/prog-h-pm-mfn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-pm-mfn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01key"
+leaf meta 10 "\x01nm"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-pm-write
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-var-put-absent!"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-pm-mfn" ["key" "nm"] [1 :let "m" [2 :any "no-axiom vs.core/rt-var-find"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :let "_" [6 :any "no-axiom vs.core/rt-var-set!"] [7 :let "m2" [8 :any "no-axiom vs.core/rt-mfn-new"] [9 :any "no-axiom vs.core/rt-var-put-absent!"]]] [10 :var "m"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

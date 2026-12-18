@@ -1,15 +1,29 @@
 vs-record 1
 name vs.core/line-view-peek
 source src/vs/core.vs
-span sha256:b89e4338f2a0ea13254ef9f0b1cfe3c232243b0fc488a09d236b2e85f7545e0c 120
-module fn fn.wasm sha256:9fc9c41ab2a17e8734cbeef05fff342fb23bf8888002165af35182a5254665c9 616 kind=1
+span sha256:5a788a9f4ad75abf86de5aaa18fc2f6ff87ff2df408526d5f036703cee9f03eb 136
+module fn fn.wasm sha256:d311446ec4f07659c802f02d690ec2470b58a21a1dedeb45447802b55f0bad2e 884 kind=1
+module meta meta.wasm sha256:d4989145d96829775eaedd9981c7ff8a5d4e2e1f49b81a2e68cae693ab6afa08 658 kind=0
 leaf fn 0 "vs.core/line-view-count"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.core/rt-nil"
-leaf fn 3 "vs.core/line-view-nth-d"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/rt-nil"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "vs.core/line-view-nth-d"
+leaf meta 0 "vs.core/line-view-peek"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01line-view-peek"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :recursive-type]] [:any [:no-summary "vs.core/rt-nil"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/line-view-peek" ["v"] [1 :let "n" [2 :any "no-axiom vs.core/line-view-count"] [3 :if [4 :any "no-axiom ="] [5 :any "no-axiom vs.core/rt-nil"] [6 :any "no-axiom vs.core/line-view-nth-d"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,25 +2,44 @@ vs-record 1
 name vs.analyzer/ksr-state-step
 source src/vs/analyzer.vs
 span sha256:27679e7b19715e4c4e5ce0215ac3c08aec6fb48f0aab1f86829e55a313d24163 800
-module fn fn.wasm sha256:e18cb93f3947f33c676fcd36af52388646452ea8da69320082e81c6a5ce2b39f 2468 kind=1
+module fn fn.wasm sha256:0e3de09172d08ba9d519a005761bf16e8af5e6c0fe6b14896648f465327cc32a 3589 kind=1
+module meta meta.wasm sha256:56fd16ee6e89a138dfaaf825ed4ecf9d99c88fbd305ba6fedc257b136d527337 718 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 ""
-leaf fn 3 "assoc"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.analyzer/reader-accum-new"
-leaf fn 6 "vs.analyzer/reader-accum-push"
-leaf fn 7 "vs.analyzer/ksr-apply-assoc"
-leaf fn 8 "update"
-leaf fn 9 "vs.analyzer/ksr-apply-update"
-leaf fn 10 "assoc-in"
-leaf fn 11 "vs.analyzer/ksr-apply-assoc-in"
-leaf fn 12 "update-in"
-leaf fn 13 "vs.analyzer/ksr-apply-update-in"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 ""
+leaf fn 4 "assoc"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.core/num-ge"
+leaf fn 7 "vs.analyzer/reader-accum-new"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "vs.analyzer/reader-accum-push"
+leaf fn 11 "vs.analyzer/ksr-apply-assoc"
+leaf fn 12 "update"
+leaf fn 13 "vs.analyzer/ksr-apply-update"
+leaf fn 14 "assoc-in"
+leaf fn 15 "vs.analyzer/ksr-apply-assoc-in"
+leaf fn 16 "update-in"
+leaf fn 17 "vs.analyzer/ksr-apply-update-in"
+leaf meta 0 "vs.analyzer/ksr-state-step"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ksr-state-step"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01step"
+leaf meta 10 "\x01ctx"
+leaf meta 11 "\x01chain"
+leaf meta 12 "\x01bindings"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-acc-from
 type 1 [:all [t0 t1] [[:Join :nil [:or :nil t0] t1]] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]]] [:or :nil t0]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ksr-state-step" ["step" "ctx" "chain" "bindings"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :const nil] [4 :if [5 :any "no-axiom form-list?"] [6 :let "n" [7 :any "no-axiom form-count"] [8 :let "h" [9 :if [10 :any "no-axiom >"] [11 :any "no-axiom form-nth"] [12 :const nil]] [13 :let "hn" [14 :if [15 :any "no-axiom reader-symbol?"] [16 :any "no-axiom reader-symbol-name"] [17 :const :other]] [18 :if [19 :any "no-axiom ="] [20 :if [21 :any "no-axiom >="] [22 :call "vs.analyzer/ksr-apply-assoc" [23 :call "vs.analyzer/f1-acc-from" [24 :var "step"] [25 :const 1] [26 :var "n"]] [27 :var "ctx"] [28 :var "chain"] [29 :var "bindings"]] [30 :const nil]] [31 :if [32 :any "no-axiom ="] [33 :if [34 :any "no-axiom >="] [35 :call "vs.analyzer/ksr-apply-update" [36 :any "no-axiom form-nth"] [37 :any "no-axiom form-nth"] [38 :call "vs.analyzer/f1-acc-from" [39 :var "step"] [40 :const 3] [41 :var "n"]] [42 :var "ctx"] [43 :var "chain"] [44 :var "bindings"]] [45 :const nil]] [46 :if [47 :any "no-axiom ="] [48 :if [49 :any "no-axiom >="] [50 :call "vs.analyzer/ksr-apply-assoc-in" [51 :any "no-axiom form-nth"] [52 :any "no-axiom form-nth"] [53 :var "ctx"] [54 :var "chain"] [55 :var "bindings"]] [56 :const nil]] [57 :if [58 :any "no-axiom ="] [59 :if [60 :any "no-axiom >="] [61 :call "vs.analyzer/ksr-apply-update-in" [62 :any "no-axiom form-nth"] [63 :any "no-axiom form-nth"] [64 :call "vs.analyzer/f1-acc-from" [65 :var "step"] [66 :const 3] [67 :var "n"]] [68 :var "ctx"] [69 :var "chain"] [70 :var "bindings"]] [71 :const nil]] [72 :const nil]]]]]]]] [73 :const nil]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

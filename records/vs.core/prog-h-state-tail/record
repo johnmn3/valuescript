@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-state-tail
 source src/vs/core.vs
-span sha256:8dbf320d98d3835b6cef8e15ea42a6c86d4c5403bb1356eaf83b98c3b2304044 930
-module fn fn.wasm sha256:63182099eb31a46e3221af4e06888c965a4a8973794864d251a1487585edf8b3 1118 kind=1
+span sha256:3835f9a1491a9477504c45e624f9bf9b8c92ff5aaf221cd45aaed771d02a9033 1010
+module fn fn.wasm sha256:18e05e53c36a5f8651761389bc111c2ecc1ae8cd287156fbbdedbac6742f5af2 1854 kind=1
+module meta meta.wasm sha256:81e11a840c6b506d03ddd66a8bbfae45e857370ce400fa6ad65ca94b4cde5237 717 kind=0
 leaf fn 0 "watches"
 leaf fn 1 "vs.core/rt-atom-meta-get"
 leaf fn 2 "vs.core/rt-map?"
@@ -13,9 +14,25 @@ leaf fn 6 "vs.core/rt-epoch-unpin"
 leaf fn 7 "vs.core/rt-rethrow"
 leaf fn 8 "vs.core/rt-atom-peek"
 leaf fn 9 "vs.core/rt-atom-mark!"
+leaf fn 10 "vs.core/num-ge"
+leaf meta 0 "vs.core/prog-h-state-tail"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-state-tail"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01e"
+leaf meta 10 "\x01a"
+leaf meta 11 "\x01old"
+leaf meta 12 "\x01nv"
+leaf meta 13 "\x01own"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-epoch-pin"]] [:any [:no-summary "vs.core/rt-var-put-absent!"]] [:any [:no-summary "vs.core/rt-atom-peek"]] [:any [:no-summary "vs.core/rt-rethrow"]] [:or :boolean :nil]] [:any [:no-summary "vs.core/rt-rethrow"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-state-tail" ["e" "a" "old" "nv" "own"] [1 :let "w" [2 :any "no-axiom vs.core/rt-atom-meta-get"] [3 :if [4 :op "rt-map?" ["any"] [5 :var "w"]] [6 :let "r" [7 :any "no-axiom vs.core/rt-try3"] [8 :if [9 :any "no-axiom vs.core/rt-thrown?"] [10 :let "_" [11 :if [12 :any "no-axiom >="] [13 :any "no-axiom vs.core/rt-epoch-unpin"] [14 :const nil]] [15 :any "no-axiom vs.core/rt-rethrow"]] [16 :let "_'1" [17 :if [18 :any "no-axiom not"] [19 :any "no-axiom vs.core/rt-atom-mark!"] [20 :const nil]] [21 :let "_'2" [22 :if [23 :any "no-axiom >="] [24 :any "no-axiom vs.core/rt-epoch-unpin"] [25 :const nil]] [26 :var "nv"]]]]] [27 :let "_'3" [28 :if [29 :any "no-axiom >="] [30 :any "no-axiom vs.core/rt-epoch-unpin"] [31 :const nil]] [32 :var "nv"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

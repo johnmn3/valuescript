@@ -1,0 +1,39 @@
+vs-record 1
+name vs.analyzer/lazy-meta-pairs
+source src/vs/analyzer.vs
+span sha256:a09075c9c780d53bf38df2da90a9bc08ef8604d509cb473f823e44652863bb62 673
+module fn fn.wasm sha256:199be025202045bef56cde1805f9f6fba23b469327d158c56e2fe95bb3fb974f 4233 kind=1
+module meta meta.wasm sha256:7f21fcb2d1712d10a5348c4948ac435911809643de7a8883927c4d53f3d539e6 697 kind=0
+leaf fn 0 "form-count"
+leaf fn 1 "vs.core/rt-scope-open-mark"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/lazy-const-text"
+leaf fn 6 "name"
+leaf fn 7 "tag"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "/"
+leaf fn 10 "str"
+leaf fn 11 ":dynamic"
+leaf fn 12 "vs.analyzer/reader-accum-push"
+leaf meta 0 "vs.analyzer/lazy-meta-pairs"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lazy-meta-pairs"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "\x01acc"
+leaf meta 11 "\x01tag?"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline vs.analyzer/lazy-sym-text
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

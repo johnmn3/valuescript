@@ -2,24 +2,40 @@ vs-record 1
 name vs.analyzer/agg-defn-expansion?
 source src/vs/analyzer.vs
 span sha256:c7966fe67e32cf2f346ba99db20c03de5a1731ffc77934c8998db9dd204e76f7 1185
-module fn fn.wasm sha256:8e5e34d11b6984b2104a084b2c581cc1d008b8d575df1b94f0c236a0b181b3b6 4203 kind=1
+module fn fn.wasm sha256:a6155f18139a24f64c1051beee2dd4dbe9e08ba598b6b54209ea73561f7a5246 5174 kind=1
+module meta meta.wasm sha256:4b9b34920f1e91e6445a6b6391bdab605e1dfc9353a70592536248244252e74f 694 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "defn"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "defn-"
 leaf fn 4 "def"
 leaf fn 5 "form-count"
-leaf fn 6 "greater-than"
+leaf fn 6 "vs.core/num-gt"
 leaf fn 7 "fn"
 leaf fn 8 ""
-leaf fn 9 " "
-leaf fn 10 "str"
-leaf fn 11 "vs.analyzer/agg-defn-do-tail"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 " "
+leaf fn 12 "str"
+leaf fn 13 "vs.core/num-add"
+leaf fn 14 "vs.analyzer/agg-defn-do-tail"
+leaf meta 0 "vs.analyzer/agg-defn-expansion?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01agg-defn-expansion?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01oldf"
+leaf meta 10 "\x01form"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/agg-defn-tail-from
 inline vs.analyzer/agg-tail-str
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/agg-defn-expansion?" ["oldf" "form"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :any "no-axiom form-list?"] [5 :const :false]] [6 :let "oh" [7 :any "no-axiom form-nth"] [8 :let "h" [9 :any "no-axiom form-nth"] [10 :if [11 :if [12 :any "no-axiom reader-symbol?"] [13 :if [14 :let "or__0" [15 :any "no-axiom ="] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :any "no-axiom ="]]] [20 :if [21 :any "no-axiom reader-symbol?"] [22 :if [23 :any "no-axiom ="] [24 :any "no-axiom ="] [25 :const :false]] [26 :const :false]] [27 :const :false]] [28 :const :false]] [29 :let "fx" [30 :any "no-axiom form-nth"] [31 :if [32 :if [33 :any "no-axiom form-list?"] [34 :any "no-axiom >"] [35 :const :false]] [36 :let "fh" [37 :any "no-axiom form-nth"] [38 :let "fnm" [39 :any "no-axiom form-nth"] [40 :if [41 :if [42 :any "no-axiom reader-symbol?"] [43 :any "no-axiom ="] [44 :const :false]] [45 :if [46 :if [47 :any "no-axiom reader-symbol?"] [48 :any "no-axiom ="] [49 :const :false]] [50 :let "ft" [51 :call "vs.analyzer/agg-tail-str" [52 :var "fx"] [53 :const 2]] [54 :let "from" [55 :call "vs.analyzer/agg-defn-tail-from" [56 :var "oldf"]] [57 :if [58 :any "no-axiom ="] [59 :const :true] [60 :let "dt" [61 :call "vs.analyzer/agg-defn-do-tail" [62 :var "oldf"] [63 :var "from"]] [64 :if [65 :any "no-axiom nil?"] [66 :const :false] [67 :any "no-axiom ="]]]]]] [68 :const :false]] [69 :const :false]]]] [70 :const :false]]] [71 :const :false]]]] [72 :const :false]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

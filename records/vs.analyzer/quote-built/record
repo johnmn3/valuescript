@@ -1,28 +1,43 @@
 vs-record 1
 name vs.analyzer/quote-built
 source src/vs/analyzer.vs
-span sha256:04731ff415ce249b6e08f9441a57b31eacd2613ff3b6fa986c81f3715ca78a25 517
-module fn fn.wasm sha256:1cc9e42b1d7c864a39871715eadc8c5f79b8ef1ee42613de70c4944d0c05b01b 2400 kind=1
+span sha256:0d9ed7dc0e8ae5e7a5d70512855070b07d07d34ce65b34732b5643de11c64c9f 577
+module fn fn.wasm sha256:bcad7f4fdb02cfbf49dc6a0424dd80d454d28882fd871456caf1b5a1b3c3b7c8 3340 kind=1
+module meta meta.wasm sha256:7a8f173a6bb210d748ef6dd766b62ad55ef429bfdaf7def6eca931433677c679 660 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "form-count"
-leaf fn 2 "js-nth"
-leaf fn 3 "quote"
-leaf fn 4 "vs.reader-host/sym"
-leaf fn 5 "vs.analyzer/accumulator-2"
-leaf fn 6 "vs.analyzer/make-list"
-leaf fn 7 "vs.analyzer/reader-accum-push"
-leaf fn 8 "vs.analyzer/make-vector"
-leaf fn 9 "hash-map"
-leaf fn 10 "array-map"
-leaf fn 11 "clojure.core"
-leaf fn 12 "vs.analyzer/accumulator-1"
-leaf fn 13 "vs.analyzer/form-set?"
-leaf fn 14 "hash-set"
-leaf fn 15 "list"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "quote"
+leaf fn 6 "vs.reader-host/sym"
+leaf fn 7 "vs.analyzer/accumulator-2"
+leaf fn 8 "vs.analyzer/make-list"
+leaf fn 9 "vs.analyzer/reader-accum-push"
+leaf fn 10 "vs.analyzer/make-vector"
+leaf fn 11 "vs.core/num-gt"
+leaf fn 12 "hash-map"
+leaf fn 13 "array-map"
+leaf fn 14 "clojure.core"
+leaf fn 15 "vs.analyzer/accumulator-1"
+leaf fn 16 "vs.analyzer/form-set?"
+leaf fn 17 "hash-set"
+leaf fn 18 "list"
+leaf meta 0 "vs.analyzer/quote-built"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01quote-built"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/quote-els
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/quote-built" ["x"] [1 :if [2 :any "no-axiom form-vector?"] [3 :call "vs.analyzer/make-vector" [4 :call "vs.analyzer/quote-els" [5 :var "x"] [6 :call "vs.analyzer/reader-accum-new"]]] [7 :if [8 :any "no-axiom form-map?"] [9 :call "vs.analyzer/make-list" [10 :call "vs.analyzer/quote-els" [11 :var "x"] [12 :call "vs.analyzer/accumulator-1" [13 :call "vs.reader-host/sym" [14 :if [15 :any "no-axiom >"] [16 :const :other] [17 :const :other]] [18 :const :other]]]]] [19 :if [20 :call "vs.analyzer/form-set?" [21 :var "x"]] [22 :call "vs.analyzer/make-list" [23 :call "vs.analyzer/quote-els" [24 :var "x"] [25 :call "vs.analyzer/accumulator-1" [26 :call "vs.reader-host/sym" [27 :const :other] [28 :const :other]]]]] [29 :call "vs.analyzer/make-list" [30 :call "vs.analyzer/quote-els" [31 :var "x"] [32 :call "vs.analyzer/accumulator-1" [33 :call "vs.reader-host/sym" [34 :const :other] [35 :const :other]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

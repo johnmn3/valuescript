@@ -3,13 +3,27 @@ name vs.core/prog--mapcat--3
 source src/vs/core.vs
 span sha256:b53f788c0e5d628afd4a043010121d1eb9854d3e25645590f106a1bb8eedc196 71
 module fn fn.wasm sha256:5a192068461a5942955ad434cbf51d5672f081d4144489b394fadffd0c2b653a 429 kind=1
+module meta meta.wasm sha256:7e844085c2aca935984730fb754b80dbda1183e75130e4d1cfc9df9ea72d33ff 684 kind=0
 leaf fn 0 "vs.core/prog-h-jview"
 leaf fn 1 "vs.core/prog-h-hof-lzmap2"
 leaf fn 2 "vs.core/prog-h-lzapplycat"
+leaf meta 0 "vs.core/prog--mapcat--3"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--mapcat--3"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01a"
+leaf meta 11 "\x01b"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--map--3
 type 1 [:all [t0] [] [:fn [[t0 [:any :call-any] [:any :call-any]] [:any [:no-summary "vs.core/frame-create"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--mapcat--3" ["f" "a" "b"] [1 :any "no-axiom vs.core/prog-h-lzapplycat"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

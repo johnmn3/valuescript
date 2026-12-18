@@ -2,20 +2,34 @@ vs-record 1
 name vs.analyzer/special-head-replaced?
 source src/vs/analyzer.vs
 span sha256:4bed046d11460e8db05834261300c517a764f53aafaed41865af972224b94ef1 326
-module fn fn.wasm sha256:a8a39c68098acbd5ec79777198bbbb0bd2cb8af44dcca25577f0a3e484affbf2 3256 kind=1
+module fn fn.wasm sha256:b333ffffb7ca5dec41549852ac5faa300656699a44466a2973f7078fcf15003f 3278 kind=1
+module meta meta.wasm sha256:643f25bda4231e801052926f73c5943fd05b30ca2f01bca2533116bc9daf123f 711 kind=0
 leaf fn 0 "vs.analyzer/head-never-shadowed?"
 leaf fn 1 "syntax-quote"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.analyzer-scope/nsc-excluded?"
 leaf fn 4 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 5 "vs.analyzer/mx-macro-for-head"
 leaf fn 6 "vs.analyzer/mx-special-macro?"
 leaf fn 7 "lookup-value"
 leaf fn 8 "deref"
+leaf meta 0 "vs.analyzer/special-head-replaced?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01special-head-replaced?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "\x01head"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/special-name-excluded?
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/special-head-replaced?" ["nm" "head" "ns"] [1 :let "and__0" [2 :any "no-axiom not"] [3 :if [4 :var "and__0"] [5 :let "or__0" [6 :let "and__0'1" [7 :call "vs.analyzer/special-name-excluded?" [8 :var "ns"] [9 :var "nm"]] [10 :if [11 :var "and__0'1"] [12 :let "or__0'1" [13 :call "vs.analyzer-scope/nsc-defs-has?" [14 :var "ns"] [15 :var "nm"]] [16 :if [17 :var "or__0'1"] [18 :var "or__0'1"] [19 :any "no-axiom not"]]] [20 :var "and__0'1"]]] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :let "and__0'2" [25 :any "dom deref"] [26 :if [27 :var "and__0'2"] [28 :let "and__1" [29 :any "no-axiom not"] [30 :if [31 :var "and__1"] [32 :any "no-axiom not"] [33 :var "and__1"]]] [34 :var "and__0'2"]]]]] [35 :var "and__0"]]]]
-cost none :any 2
+type 1 [:all [t0 t1] [] [:fn [[:string t0 [:or :nil t1]] [:or :boolean :nil]]]]
 layout value collection
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

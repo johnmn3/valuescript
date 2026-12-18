@@ -1,17 +1,32 @@
 vs-record 1
 name vs.analyzer/vs-bound-text
 source src/vs/analyzer.vs
-span sha256:2c12ca56c3974aa0e76f257d25cdb2b6ace6aedfc9ebb60be0207b69d1b38773 237
-module fn fn.wasm sha256:d4533f6da5b93130a63a4b2462b1be0c0f7179b94be17254b9c726ff79ea7004 796 kind=1
+span sha256:d27bda0ce7e5d8b1f16583854e33b013c18d4171bf82502df619e2b2e77f531f 250
+module fn fn.wasm sha256:e7b717b8d4b1d1df7234bca66c3fdf8135f6a8009090e851697a41c135c52ee1 1610 kind=1
+module meta meta.wasm sha256:298bc2cb7153d34e0fb882020e53ca7349d9dbff3b0eef75eb309e07cd2f03c7 664 kind=0
 leaf fn 0 ""
-leaf fn 1 "subs"
-leaf fn 2 "|"
-leaf fn 3 "values-equal"
-leaf fn 4 " "
-leaf fn 5 "str"
-type 1 [:fn [[:string] :string]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-bound-text" ["b"] [1 :let "n" [2 :any "no-axiom string-length"] [3 :loop [["i" [4 :const 1]] ["out" [5 :const :other]]] [6 :if [7 :any "no-axiom >="] [8 :var "out"] [9 :let "c" [10 :any "no-axiom subs"] [11 :recur [12 :any "no-axiom +"] [13 :if [14 :any "no-axiom ="] [15 :if [16 :any "no-axiom <"] [17 :any "str of other than a text and a raw number"] [18 :var "out"]] [19 :any "str of other than a text and a raw number"]]]]]]]]
-cost none :any 2
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/byte-subs"
+leaf fn 3 "|"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 " "
+leaf fn 6 "str"
+leaf fn 7 "vs.core/num-ge"
+leaf fn 8 "vs.core/num-lt"
+leaf meta 0 "vs.analyzer/vs-bound-text"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-bound-text"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01b"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0] :string]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

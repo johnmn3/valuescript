@@ -1,31 +1,44 @@
 vs-record 1
 name vs.core/prog-h-class-key
 source src/vs/core.vs
-span sha256:862815314588c9db13dfb0d0f856487488762ff3aea6247deab6a2bd78a776f9 485
-module fn fn.wasm sha256:1c664f4de3d2d548e95224dbdc81c5a602be084aae444e8e0aeb3219948fea77 2155 kind=1
+span sha256:7ca51858560adc8bd707d97135b2707de769f7dfb09021b823568efcc107b0dc 589
+module fn fn.wasm sha256:c140a9b0ba79249ac30e78f0a3c31a6374e5b178150d9336aee530bb6365fc39 1915 kind=1
+module meta meta.wasm sha256:1e73ee9402b839117a5e5c826992ce5ca052dbb0b518c6b5b3da6debf374b00e 662 kind=0
 leaf fn 0 "."
 leaf fn 1 "vs.core/rt-str-find-last"
 leaf fn 2 "vs.core/rt-nil?"
-leaf fn 3 "vs.core/rt-strlen"
-leaf fn 4 "vs.core/rt-ssub"
-leaf fn 5 "vs.core/prog-h-builtin-key"
-leaf fn 6 "clojure.string/lower-case"
-leaf fn 7 "java"
-leaf fn 8 "vs.core/rt-str-find"
-leaf fn 9 "clojure.lang"
-leaf fn 10 ""
-leaf fn 11 "vs.core/rt-strlen-gt?"
-leaf fn 12 "vs.core/rt-str-byte?"
-leaf fn 13 "vs.core/rt-scat"
-leaf fn 14 "-"
-leaf fn 15 "values-equal"
-leaf fn 16 "vs.core/rt-ssub-r"
-leaf fn 17 "/"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "vs.core/rt-strlen"
+leaf fn 5 "vs.core/rt-ssub"
+leaf fn 6 "vs.core/prog-h-builtin-key"
+leaf fn 7 "vs.core/char-lower-case"
+leaf fn 8 "java"
+leaf fn 9 "vs.core/rt-str-find"
+leaf fn 10 "clojure.lang"
+leaf fn 11 ""
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/rt-strlen-gt?"
+leaf fn 14 "vs.core/rt-str-byte?"
+leaf fn 15 "vs.core/rt-scat"
+leaf fn 16 "-"
+leaf fn 17 "vs.core/rt-ssub-r"
+leaf fn 18 "/"
+leaf meta 0 "vs.core/prog-h-class-key"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-class-key"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-demunge-ns
 inline vs.core/prog-h-fmt-lower
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "clojure.string/lower-case"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-class-key" ["n"] [1 :let "k" [2 :any "no-axiom vs.core/rt-str-find-last"] [3 :let "s" [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :var "n"] [7 :any "no-axiom vs.core/rt-ssub"]] [8 :let "b" [9 :any "no-axiom vs.core/prog-h-builtin-key"] [10 :if [11 :any "no-axiom vs.core/rt-nil?"] [12 :if [13 :any "no-axiom vs.core/rt-nil?"] [14 :any "no-axiom vs.core/prog-h-fmt-lower"] [15 :let "pkg" [16 :any "no-axiom vs.core/rt-ssub"] [17 :if [18 :if [19 :any "no-axiom vs.core/rt-nil?"] [20 :any "no-axiom not"] [21 :const :true]] [22 :any "no-axiom vs.core/prog-h-fmt-lower"] [23 :any "no-axiom vs.core/rt-scat"]]]] [24 :var "b"]]]]]]
-cost none :any 2
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-str-all"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

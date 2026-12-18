@@ -1,14 +1,26 @@
 vs-record 1
 name vs.core/prog-h-struct-keys
 source src/vs/core.vs
-span sha256:36887fc0499c0050b0895673b70894edb166040e3b562cd355399e4ac76aa182 58
+span sha256:1d2239bd0759b6d44023d7fcd5e0a0d02d175358586a020a1a21ddfe3935969d 66
 module fn fn.wasm sha256:417f08e10144c23e6d58c82760688c39f25ea1519459b123484f4f85d7e1d40c 386 kind=1
+module meta meta.wasm sha256:2dfea4a1292ee7ff6c08784ff1d81ade71c70c0e42c9d62f41da0da3fe9cea61 666 kind=0
 leaf fn 0 "\x02:keys"
 leaf fn 1 "vs.core/rt-vec0"
 leaf fn 2 "vs.core/-c2-get3"
+leaf meta 0 "vs.core/prog-h-struct-keys"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-struct-keys"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-struct-keys" ["s"] [1 :any "no-axiom vs.core/-c2-get3"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

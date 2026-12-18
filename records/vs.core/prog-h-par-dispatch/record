@@ -1,39 +1,55 @@
 vs-record 1
 name vs.core/prog-h-par-dispatch
 source src/vs/core.vs
-span sha256:20a098e0653ddb5b2811857b1fc935f0eeb560e41747afcac9f511c64adf1f3f 3755
-module fn fn.wasm sha256:7ea2b8192a9f5a564e1926f4697518bbabe7fdc6788abf6af085195c1cc585a8 1982 kind=1
+span sha256:9cdc4552d0e40fe1cdf368eb74cace599caa970d1d7810e8750915dd76bb4c35 3819
+module fn fn.wasm sha256:c1640d116e80c98873512ab8716b0bc8bc9b49b8887258aadd890ed05daa4b10 3864 kind=1
 module clo-5416c60e283e3ffa clo-5416c60e283e3ffa.wasm sha256:239f5cd3fdaa9ab92b61112a1c34f89e333bd56ed07914611eb661a18fc497ec 353 kind=1 cid=clo-5416c60e283e3ffa capc=2 argc=0
 module clo-14150aa2a4bb8ca1 clo-14150aa2a4bb8ca1.wasm sha256:7298b74c437668a0e0f11a09935625f61d40ad196a2faea51026da022c940696 389 kind=1 cid=clo-14150aa2a4bb8ca1 capc=2 argc=0
 module clo-099c6e3cb2a8c1c7 clo-099c6e3cb2a8c1c7.wasm sha256:0d5f30590807cd7a1727cec5365e9129c9ba6df5c42b6e2e00a11ac6b09a64ae 459 kind=1 cid=clo-099c6e3cb2a8c1c7 capc=2 argc=1
+module meta meta.wasm sha256:c813906dbdc7bc3052a2fefbb3080b0e4d499d730c1ac19ed1a1db9d40e7e4b8 681 kind=0
 leaf fn 0 "vs.core/rt-vec0"
 leaf fn 1 "vs.core/prog--take--2"
 leaf fn 2 "vs.core/prog--vec--1"
 leaf fn 3 "vs.core/rt-vcount"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.core/prog--nth--2"
-leaf fn 6 "identity"
-leaf fn 7 "vs.core/prog-h-par-stat!"
-leaf fn 8 "clo-5416c60e283e3ffa"
-leaf fn 9 "vs.core/prog-h-convey"
-leaf fn 10 "vs.core/prog-h-future-spawn"
-leaf fn 11 "vs.core/rt-vconj"
-leaf fn 12 "vs.core/rt-nil"
-leaf fn 13 "vs.core/prog--atom--1"
-leaf fn 14 "clo-14150aa2a4bb8ca1"
-leaf fn 15 "clo-099c6e3cb2a8c1c7"
-leaf fn 16 "try-runtime"
-leaf fn 17 "vs.core/rt-ident?"
-leaf fn 18 "vs.core/deref"
-leaf fn 19 "throw-error"
-leaf fn 20 "vs.core/prog--drop--2"
-leaf fn 21 "vs.core/prog--into"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/prog--nth--2"
+leaf fn 8 "identity"
+leaf fn 9 "vs.core/prog-h-par-stat!"
+leaf fn 10 "clo-5416c60e283e3ffa"
+leaf fn 11 "vs.core/prog-h-convey"
+leaf fn 12 "vs.core/prog-h-future-spawn"
+leaf fn 13 "vs.core/rt-vconj"
+leaf fn 14 "vs.core/rt-nil"
+leaf fn 15 "vs.core/prog--atom--1"
+leaf fn 16 "clo-14150aa2a4bb8ca1"
+leaf fn 17 "clo-099c6e3cb2a8c1c7"
+leaf fn 18 "try-runtime"
+leaf fn 19 "vs.core/rt-ident?"
+leaf fn 20 "vs.core/num-add"
+leaf fn 21 "vs.core/deref"
+leaf fn 22 "throw-error"
+leaf fn 23 "vs.core/prog--drop--2"
+leaf fn 24 "vs.core/prog--into"
 leaf clo-14150aa2a4bb8ca1 0 "vs.core/prog--nth--2"
 leaf clo-14150aa2a4bb8ca1 1 "vs.core/prog-h-future-join"
 leaf clo-099c6e3cb2a8c1c7 0 "vs.core/prog--reset!--2"
+leaf meta 0 "vs.core/prog-h-par-dispatch"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-par-dispatch"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01cs"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:fn [[[:any [:no-summary "vs.core/vector-nth2"]]] [:any [:no-summary "vs.core/rt-vec0"]]]] t0] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-par-dispatch" ["f" "cs"] [1 :loop [["bs" [2 :var "cs"]] ["acc" [3 :any "no-axiom vs.core/rt-vec0"]]] [4 :let "batch" [5 :any "no-axiom vs.core/prog--vec--1"] [6 :let "k" [7 :any "no-axiom vs.core/rt-vcount"] [8 :if [9 :any "no-axiom ="] [10 :var "acc"] [11 :let "futs" [12 :loop [["i" [13 :const 0]] ["fs" [14 :any "no-axiom vs.core/rt-vec0"]]] [15 :if [16 :any "no-axiom <"] [17 :let "b" [18 :any "no-axiom vs.core/prog--nth--2"] [19 :recur [20 :any "no-axiom +"] [21 :any "no-axiom vs.core/rt-vconj"]]] [22 :var "fs"]]] [23 :let "parts" [24 :let "box" [25 :any "no-axiom vs.core/prog--atom--1"] [26 :loop [["i'1" [27 :const 0]] ["ps" [28 :any "no-axiom vs.core/rt-vec0"]] ["bad" [29 :const :false]]] [30 :if [31 :any "no-axiom <"] [32 :let "r" [33 :any "op try"] [34 :if [35 :any "no-axiom vs.core/rt-ident?"] [36 :recur [37 :any "no-axiom +"] [38 :var "ps"] [39 :const :true]] [40 :recur [41 :any "no-axiom +"] [42 :any "no-axiom vs.core/rt-vconj"] [43 :var "bad"]]]] [44 :if [45 :var "bad"] [46 :any "op throw"] [47 :var "ps"]]]]] [48 :recur [49 :any "no-axiom vs.core/prog--drop--2"] [50 :any "no-axiom vs.core/prog--into"]]]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

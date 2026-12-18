@@ -1,25 +1,41 @@
 vs-record 1
 name vs.core/prog-h-xf-run
 source src/vs/core.vs
-span sha256:21e66f16851d45c29a43c85cde12d70d997badc42458ab568fcca92fef770153 395
-module fn fn.wasm sha256:c6901d8d153455d3d11d5052c197ac212f3227f09f304e9fa959109987935873 1258 kind=1
+span sha256:3c0beb85a5012c2cf0a45cbb93576ddf119df6088fffbd8566f17201ea0e79f4 443
+module fn fn.wasm sha256:998055ff5650909edbcca095e4048ec0a7f4fe383b378ed7b6879bea4523b04f 2580 kind=1
+module meta meta.wasm sha256:da22a611478d6411dd1ea92dc964e5831eaee55219d3d232437cbfb34ce9ee7f 669 kind=0
 leaf fn 0 "vs.core/rt-xf?"
 leaf fn 1 "vs.core/rt-xf-kind"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.core/rt-xf-arg"
-leaf fn 4 "vs.core/rt-accnew"
-leaf fn 5 "vs.core/rt-accpush"
-leaf fn 6 "vs.core/rt-xf-new"
-leaf fn 7 "vs.core/rt-seqn"
-leaf fn 8 "vs.core/prog-h-xf-fnstage-before"
-leaf fn 9 "vs.core/prog-h-hof-xfprep"
-leaf fn 10 "vs.core/rt-seqat"
-leaf fn 11 "vs.core/prog-h-xf-segfn"
-leaf fn 12 "vs.core/rt-call1"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.core/rt-xf-arg"
+leaf fn 5 "vs.core/rt-accnew"
+leaf fn 6 "vs.core/rt-accpush"
+leaf fn 7 "vs.core/rt-xf-new"
+leaf fn 8 "vs.core/rt-seqn"
+leaf fn 9 "vs.core/prog-h-xf-fnstage-before"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "vs.core/prog-h-hof-xfprep"
+leaf fn 12 "vs.core/rt-seqat"
+leaf fn 13 "vs.core/num-add"
+leaf fn 14 "vs.core/prog-h-xf-segfn"
+leaf fn 15 "vs.core/rt-call1"
+leaf meta 0 "vs.core/prog-h-xf-run"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-xf-run"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01d"
+leaf meta 10 "\x01rf"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-hof-stages
 type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "vs.core/frame-slot-offset"]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-accpush"]]]]] [:any [:no-summary "vs.core/rt-hof-at"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-xf-run" ["d" "rf"] [1 :let "sg" [2 :any "no-axiom vs.core/prog-h-hof-stages"] [3 :loop [["j" [4 :any "no-axiom vs.core/rt-seqn"]] ["f" [5 :var "rf"]]] [6 :let "i" [7 :any "no-axiom vs.core/prog-h-xf-fnstage-before"] [8 :if [9 :any "no-axiom <"] [10 :any "no-axiom vs.core/rt-accpush"] [11 :recur [12 :var "i"] [13 :any "no-axiom vs.core/rt-call1"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

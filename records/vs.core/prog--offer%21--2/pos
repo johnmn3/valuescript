@@ -1,25 +1,25 @@
 == fn
 vs-pos 1 relative
-b0+235 2 4 44 4 66 vs.core/prog-h-stream-cell
-b0+247 2 4 23 4 104 vs.core/prog--swap-vals!--2
-b0+249 2 4 67 4 103
-b0+253 2 4 23 4 104 vs.core/prog--swap-vals!--2
-b0+279 2 4 13 4 109
-b0+291 2 4 3 10 71
-b0+293 2 5 9 5 36 vs.core/prog-h-stream-closed?
-b0+389 2 5 5 10 70
-b0+396 2 7 16 7 42 vs.core/prog-h-stream-takers
-b0+408 2 7 7 10 69
-b0+410 2 8 16 8 30
-b0+416 2 8 13 8 33
-b0+504 2 8 9 10 68
-b0+511 2 10 41 10 58
-b0+525 2 10 15 10 61
-b0+531 2 10 11 10 67
-b0+536 2 8 9 10 68
-b0+537 2 5 5 10 70
-b0+538 0 0 0 0 0
+b0+251 2 4 52 4 74 vs.core/prog-h-stream-cell
+b0+263 2 4 31 4 112 vs.core/prog--swap-vals!--2
+b0+265 2 4 75 4 111
+b0+269 2 4 31 4 112 vs.core/prog--swap-vals!--2
+b0+295 2 4 13 4 117
+b0+307 2 4 3 10 79
+b0+309 2 5 9 5 36 vs.core/prog-h-stream-closed?
+b0+405 2 5 5 10 78
+b0+412 2 7 16 7 42 vs.core/prog-h-stream-takers
+b0+424 2 7 7 10 77
+b0+426 2 8 16 8 38
+b0+432 2 8 13 8 41
+b0+777 2 8 9 10 76
+b0+784 2 10 41 10 66
+b0+798 2 10 15 10 69
+b0+804 2 10 11 10 75
+b0+809 2 8 9 10 76
+b0+810 2 5 5 10 78
+b0+811 0 0 0 0 0
 == clo-375c09620f9a5429
 vs-pos 1 relative
-b0+11 2 4 75 4 102 vs.core/prog-h-stream-pop-taker
-b0+289 0 0 0 0 0
+b0+27 2 4 83 4 110 vs.core/prog-h-stream-pop-taker
+b0+562 0 0 0 0 0

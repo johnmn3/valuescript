@@ -2,21 +2,33 @@ vs-record 1
 name vs.reader/vs-parse-radix
 source src/vs/reader.vs
 span sha256:7d73db7c7efc4635f7585ce071cf9a3e39aba3a73a770dd3be2e96195bdc6f2a 478
-module fn fn.wasm sha256:46e007410b34d21eeb81b4f9c0a7f195ba37456dda7f8a71edcc34280700a73c 1369 kind=1
+module fn fn.wasm sha256:89a9b76efeb6d276898656160a015b5325b7d1e0997b1f444c4afd1e686e5eae 2614 kind=1
+module meta meta.wasm sha256:13fa4df3285a2b10f221b89543928787bae829fe97f1de84aeeb4d1568ab2c22 678 kind=0
 leaf fn 0 "toLowerCase"
 leaf fn 1 "vs.core/rt-scope-open-mark"
-leaf fn 2 "length"
-leaf fn 3 "charCodeAt"
-leaf fn 4 "greater-or-equal"
-leaf fn 5 "less-or-equal"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-double"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "length"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "charCodeAt"
+leaf fn 6 "vs.core/num-double"
+leaf meta 0 "vs.reader/vs-parse-radix"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-parse-radix"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01radix"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t3 [:any [:interop "charCodeAt"]] t4] [:Arith :mul t2 t1 t3] [:Join :double t4 t2]] [:fn [[t0 t1] t2]]]
 typed 0 any,long>long fn$t0
 typed 1 any,double>double fn$t1
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/vs-parse-radix" ["s" "radix"] [1 :let "ls" [2 :any "op interop"] [3 :loop [["i" [4 :const 0]] ["acc" [5 :const :other]]] [6 :if [7 :any "no-axiom <"] [8 :let "c" [9 :any "op interop"] [10 :let "d" [11 :if [12 :let "and__0" [13 :any "no-axiom >="] [14 :if [15 :var "and__0"] [16 :any "no-axiom <="] [17 :var "and__0"]]] [18 :any "no-axiom -"] [19 :if [20 :let "and__0'1" [21 :any "no-axiom >="] [22 :if [23 :var "and__0'1"] [24 :any "no-axiom <="] [25 :var "and__0'1"]]] [26 :any "no-axiom +"] [27 :const 999]]] [28 :if [29 :any "no-axiom <"] [30 :recur [31 :any "no-axiom +"] [32 :any "no-axiom +"]] [33 :var "acc"]]]] [34 :var "acc"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

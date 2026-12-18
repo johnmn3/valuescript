@@ -2,19 +2,35 @@ vs-record 1
 name vs.analyzer/tc-code
 source src/vs/analyzer.vs
 span sha256:8ef686c71876e165907667264aedc6e6b6d38e5121942cbcf7e1fb4405edf2b1 212
-module fn fn.wasm sha256:f57bc9ae7dc71f80171b3bb3ee02ebf8a422c655a7a849b79ac06f4f10e0067c 2728 kind=1
+module fn fn.wasm sha256:24aeef2d6af25d2d1fa388f43b930cdcfcaa7e51922a36badc64605a44f4b33d 2944 kind=1
+module meta meta.wasm sha256:d9e0fd5fe43cc544799921f17783059b0acda3d6c12abd977d15e7022df6f173 694 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "int"
-leaf fn 3 "vs.analyzer/f1-core-head?"
-leaf fn 4 "long"
-leaf fn 5 "values-equal"
-leaf fn 6 ".charAt"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "int"
+leaf fn 4 "vs.analyzer/f1-core-head?"
+leaf fn 5 "long"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 ".charAt"
+leaf meta 0 "vs.analyzer/tc-code"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01tc-code"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01s"
+leaf meta 11 "\x01locals"
+leaf meta 12 "\x01ns"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/tc-chat?
 inline vs.analyzer/zh-core?
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] [:or :nil [:tuple [:any [:no-summary "form-nth"]]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/tc-code" ["x" "s" "locals" "ns"] [1 :if [2 :if [3 :let "or__0" [4 :call "vs.analyzer/zh-core?" [5 :var "x"] [6 :const :other] [7 :var "locals"] [8 :var "ns"]] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :call "vs.analyzer/zh-core?" [13 :var "x"] [14 :const :other] [15 :var "locals"] [16 :var "ns"]]]] [17 :any "no-axiom ="] [18 :const :false]] [19 :if [20 :call "vs.analyzer/tc-chat?" [21 :any "no-axiom form-nth"] [22 :var "s"]] [23 :any "vector-items"] [24 :const nil]] [25 :const nil]]]
-cost none :callee 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

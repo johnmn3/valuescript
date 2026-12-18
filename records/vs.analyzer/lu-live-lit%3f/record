@@ -2,13 +2,27 @@ vs-record 1
 name vs.analyzer/lu-live-lit?
 source src/vs/analyzer.vs
 span sha256:5ca5adebda41dd75de935a676f27c2130ace749b8bddd38213353a5ba0ac88cf 234
-module fn fn.wasm sha256:e0959c70b1f72ddc51fa461e1f2c7ab8694aa01cf27e109c9e3bd9e18ae53bb4 972 kind=1
+module fn fn.wasm sha256:ac478313fe9932347fcd55a2098637bef01e7ae599833bdbe24b7333eefa99e7 1232 kind=1
+module meta meta.wasm sha256:d8842e06e126cc46b35986cbc4e8ac4ed4f026c1ed3a88726f1119709d40b76a 662 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "values-equal"
-leaf fn 2 "js-nth"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf meta 0 "vs.analyzer/lu-live-lit?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lu-live-lit?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/lu-live-lit?" ["f"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :if [4 :any "no-axiom ="] [5 :const :true] [6 :loop [["i" [7 :const 0]]] [8 :if [9 :any "no-axiom <"] [10 :let "e" [11 :any "no-axiom form-nth"] [12 :if [13 :let "or__0" [14 :any "no-axiom reader-symbol?"] [15 :if [16 :var "or__0"] [17 :var "or__0"] [18 :any "no-axiom form-list?"]]] [19 :const :true] [20 :recur [21 :any "no-axiom +"]]]] [22 :const :false]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,21 +2,36 @@ vs-record 1
 name vs.jit-wasm/w5-demote-type
 source src/vs/jit_wasm.vs
 span sha256:926c4ab0558b80a7b123020606be968ee843ab1f644b1c33c7ec6bf6d2e7407f 272
-module fn fn.wasm sha256:b9f2b9d9f2bd221d5f9959cddd580583600c086960e6dd873d7304e867581ee7 1486 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit-wasm/w5-env-get"
-leaf fn 2 "vs.jit-wasm/w6-mt-host-f64"
-leaf fn 3 "vs.jit-wasm/w5-rung-type?"
-leaf fn 4 "vs.jit-wasm/w6-mt-host"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-double"
+module fn fn.wasm sha256:0e8a3e766c93ac37356c25e7f52b27f0bd105622168281b5084d58d9523fdad7 2674 kind=1
+module meta meta.wasm sha256:4e232027228b5c1301330f0ce303eb3e12912cb882213b010895165a1cfbfe33 695 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "vs.core/num-sub"
+leaf fn 3 "vs.jit-wasm/w5-env-get"
+leaf fn 4 "vs.jit-wasm/w6-mt-host-f64"
+leaf fn 5 "vs.jit-wasm/w5-rung-type?"
+leaf fn 6 "vs.jit-wasm/w6-mt-host"
+leaf fn 7 "vs.core/num-double"
+leaf meta 0 "vs.jit-wasm/w5-demote-type"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-demote-type"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01env"
+leaf meta 10 "\x01slot"
+leaf meta 11 "\x01t"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-demote?
 inline vs.jit-wasm/w5-rung-undemote?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :sub :long t1 t4] [:Counted [:or :nil t0]] [:Join :long t2 t5] [:Join :long t5 t3] [:Seqable [:or :nil t0] t6]] [:fn [[[:or :nil t0] t1 t2] t3]]]
 typed 0 any,long,any>any fn$t0
 typed 1 any,double,any>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-demote-type" ["env" "slot" "t"] [1 :if [2 :let "and__0" [3 :any "no-axiom ="] [4 :if [5 :var "and__0"] [6 :call "vs.jit-wasm/w5-demote?" [7 :var "env"] [8 :var "slot"]] [9 :var "and__0"]]] [10 :call "vs.jit-wasm/w6-mt-host-f64"] [11 :if [12 :let "and__0'1" [13 :call "vs.jit-wasm/w5-rung-type?" [14 :var "t"]] [15 :if [16 :var "and__0'1"] [17 :let "and__1" [18 :call "vs.jit-wasm/w5-demote?" [19 :var "env"] [20 :var "slot"]] [21 :if [22 :var "and__1"] [23 :any "no-axiom not"] [24 :var "and__1"]]] [25 :var "and__0'1"]]] [26 :call "vs.jit-wasm/w6-mt-host"] [27 :var "t"]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

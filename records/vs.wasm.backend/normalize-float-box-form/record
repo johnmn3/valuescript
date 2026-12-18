@@ -2,42 +2,63 @@ vs-record 1
 name vs.wasm.backend/normalize-float-box-form
 source src/vs/wasm/backend.vs
 span sha256:c4a6844c6a8bc5cdebf5260c722fe084eb31bcfdb60a1a8e2dca821f66446aff 699
-module fn fn.wasm sha256:09c5803fc899ed16697ce62926374efa6be04d2f0779796c5d74d9adaa72a0e7 1604 kind=1
+module fn fn.wasm sha256:3f9a27f59b1bd6994783b7c84247ab1a5f592a14b89cb53a1a2451469b7e83b5 1272 kind=1
+module meta meta.wasm sha256:e7919a93bb172bc842e5bc1e025002ef9ea30f607b3f1e0771ae50e8e393c05d 1009 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
-leaf fn 2 "l"
-leaf fn 3 "str"
-leaf fn 4 "vs.reader-host/sym"
-leaf fn 5 "\x01wasm\x00if"
-leaf fn 6 "\x02:-"
-leaf fn 7 "\x02:i32"
-leaf fn 8 "\x01wasm\x00>=u"
-leaf fn 9 "\x01wasm\x00local-tee"
-leaf fn 10 "vs.compiler-utils/dsl-list3"
-leaf fn 11 "\x01wasm\x00*"
-leaf fn 12 "\x01wasm\x00memory-size"
-leaf fn 13 "vs.compiler-utils/dsl-list1"
-leaf fn 14 "greater-or-equal"
-leaf fn 15 "less-than"
-leaf fn 16 "values-equal"
-leaf fn 17 "\x01wasm\x00bit-xor"
-leaf fn 18 "\x01wasm\x00="
-leaf fn 19 "\x01wasm\x00i32-load"
-leaf fn 20 "vs.compiler-utils/dsl-list2"
-leaf fn 21 "vs.jit-wasm/wh-fi-box-f64"
-leaf fn 22 "\x01wasm\x00f64-convert-i32"
-leaf fn 23 "\x02:offset"
-leaf fn 24 "vs.compiler-utils/dsl-list4"
-leaf fn 25 "vs.wasm.backend/callee"
-leaf fn 26 "vs.compiler-utils/dsl-list*"
-leaf fn 27 "vs.compiler-utils/dsl-list6"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "l"
+leaf fn 4 "str"
+leaf fn 5 "vs.reader-host/sym"
+leaf fn 6 "\x01wasm\x00local-tee"
+leaf fn 7 "vs.core/rt-flist3"
+leaf fn 8 "\x01wasm\x00memory-size"
+leaf fn 9 "vs.core/rt-flist1"
+leaf fn 10 "\x01wasm\x00bit-xor"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "\x01wasm\x00*"
+leaf fn 13 "\x01wasm\x00>=u"
+leaf fn 14 "\x01wasm\x00i32-load"
+leaf fn 15 "vs.core/rt-flist2"
+leaf fn 16 "\x01wasm\x00="
+leaf fn 17 "vs.jit-wasm/wh-fi-box-f64"
+leaf fn 18 "\x02:offset"
+leaf fn 19 "vs.core/rt-flist4"
+leaf fn 20 "\x01wasm\x00f64-convert-i32"
+leaf fn 21 "vs.wasm.backend/callee"
+leaf fn 22 "vs.compiler-utils/dsl-list*"
+leaf fn 23 "\x01wasm\x00if"
+leaf fn 24 "\x02:-"
+leaf fn 25 "\x02:i32"
+leaf fn 26 "vs.core/rt-flist6"
+leaf meta 0 "vs.wasm.backend/normalize-float-box-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01normalize-float-box-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-normalize-float-box over the form v (sim-fixes-2 F8): an INT32 box widens to a FLOAT box (payload -> f64 ->\x0a   box_f64); a FLOAT box, a handle, or any other value that is not a number passes unchanged"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01v"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.compiler-utils/dsl-list4
+inline vs.compiler-utils/dsl-list6
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/slab-end
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/normalize-float-box-form" ["cx" "v"] [1 :let "ls" [2 :call "vs.wasm.backend/lsym" [3 :any "no-axiom +"]] [4 :call "vs.compiler-utils/dsl-list6" [5 :any "op quote"] [6 :const :kw] [7 :const :kw] [8 :call "vs.compiler-utils/dsl-list3" [9 :any "op quote"] [10 :call "vs.compiler-utils/dsl-list3" [11 :any "op quote"] [12 :var "ls"] [13 :var "v"]] [14 :call "vs.wasm.backend/slab-end"]] [15 :var "ls"] [16 :call "vs.compiler-utils/dsl-list6" [17 :any "op quote"] [18 :const :kw] [19 :const :kw] [20 :call "vs.compiler-utils/dsl-list3" [21 :any "op quote"] [22 :call "vs.compiler-utils/dsl-list2" [23 :any "op quote"] [24 :var "ls"]] [25 :const -791621423]] [26 :call "vs.wasm.backend/call-fi" [27 :var "cx"] [28 :call "vs.jit-wasm/wh-fi-box-f64"] [29 :call "vs.compiler-utils/dsl-list1" [30 :call "vs.compiler-utils/dsl-list2" [31 :any "op quote"] [32 :call "vs.compiler-utils/dsl-list4" [33 :any "op quote"] [34 :var "ls"] [35 :const :kw] [36 :const 16]]]]] [37 :var "ls"]]]]]
-cost none :any 3
-layout value
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-flist6"]]]]]
+layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

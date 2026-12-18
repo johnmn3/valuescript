@@ -2,15 +2,34 @@ vs-record 1
 name vs.cost.infer/s-before?
 source src/vs/cost/infer.vs
 span sha256:95a4746319665e48132ec08cae44b290d5aea1dd8d86b8667ff4bcdb453f1711 701
-module fn fn.wasm sha256:634acffce3759384919537356692a55bffa73e013a17c77e730abf8a407ed643 1154 kind=1
-leaf fn 0 "count"
-leaf fn 1 "less-than"
-leaf fn 2 "subs"
-leaf fn 3 "vs.core/char-code-at-0"
+module fn fn.wasm sha256:da793ccd708fcffe420d92ae6126283854f12cb13c4ee66afcbe338d5926d69e 1382 kind=1
+module meta meta.wasm sha256:fa0e9464d218c16a5bb9445a93abea678550085693c84b0aeb3ab13fb0ef22e7 1216 kind=0
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-text-subs3"
+leaf fn 4 "vs.core/char-code-at-0"
+leaf fn 5 "vs.core/num-lt"
+leaf meta 0 "vs.cost.infer/s-before?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01s-before?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "does string a sort before string b, as compare orders strings: code by code, a prefix first. Not compare by name:\x0a   the pair's bare sort is prog--sort, a lazy seq (core.vs prog--sort--1), and core's seq of a lazy seq trips\x0a   seq-chain (MEASURED, pair P4 of ts/unit-7, 2026-12-14, from a program: `(vs.core/vs-seq (map (fn [x] x) [1 2]))`\x0a   RUN-TRIP vs.core/seq-chain; that member code reducing prog--sort's answer reaches it is read, not run)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01b"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/s-code
-type 1 [:fn [[:string :string] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/s-before?" ["a" "b"] [1 :let "na" [2 :any "no-axiom count"] [3 :let "nb" [4 :any "no-axiom count"] [5 :loop [["i" [6 :const 0]]] [7 :if [8 :any "no-axiom >="] [9 :any "no-axiom <"] [10 :if [11 :any "no-axiom >="] [12 :const :false] [13 :let "x" [14 :call "vs.cost.infer/s-code" [15 :var "a"] [16 :var "i"]] [17 :let "y" [18 :call "vs.cost.infer/s-code" [19 :var "b"] [20 :var "i"]] [21 :if [22 :any "no-axiom <"] [23 :const :true] [24 :if [25 :any "no-axiom <"] [26 :const :false] [27 :recur [28 :any "no-axiom inc"]]]]]]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1] [[:Counted t0] [:Counted t1]] [:fn [[t0 t1] :boolean]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

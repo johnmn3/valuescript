@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-state-cas-once
 source src/vs/core.vs
-span sha256:e61edaf44fa749de9aee27e7af8c8964f203b0f8d3975e414f46dd2eb83911f1 286
-module fn fn.wasm sha256:ff4da279f560fd26d6eb5a0fcb6822a716c09a65457726cb499ca9270a31fcbc 1707 kind=1
+span sha256:42040018e5f0452a80a35329faca0ca46e680cc234845962f2215c93cde36fcc 326
+module fn fn.wasm sha256:ba5ad9fb82cb8bb0186ca6234433836ed5745d89b6455dfd5057b0f9ce279e5c 2011 kind=1
+module meta meta.wasm sha256:00f99ca076834a064f2d346da557b9e78cea4baf44b3f14bcde03417f8d0d2d7 700 kind=0
 leaf fn 0 "validator"
 leaf fn 1 "vs.core/rt-atom-meta-get"
 leaf fn 2 "vs.core/rt-nil?"
@@ -19,18 +20,32 @@ leaf fn 12 "Validator rejected reference state"
 leaf fn 13 "vs.core/prog-h-throwable"
 leaf fn 14 "throw-error"
 leaf fn 15 "vs.core/rt-atom-cas-id!"
-leaf fn 16 "values-equal"
-leaf fn 17 "vs.core/rt-atom-retire!"
-leaf fn 18 "watches"
-leaf fn 19 "vs.core/rt-map?"
-leaf fn 20 "watch-order"
-leaf fn 21 "vs.core/prog-h-state-notify-w"
-leaf fn 22 "vs.core/rt-atom-peek"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "vs.core/num-equals"
+leaf fn 18 "vs.core/rt-atom-retire!"
+leaf fn 19 "watches"
+leaf fn 20 "vs.core/rt-map?"
+leaf fn 21 "watch-order"
+leaf fn 22 "vs.core/prog-h-state-notify-w"
+leaf fn 23 "vs.core/rt-atom-peek"
+leaf meta 0 "vs.core/prog-h-state-cas-once"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-state-cas-once"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01old"
+leaf meta 11 "\x01new"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-state-notify
 inline vs.core/prog-h-state-validate
 type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.core/rt-atom-peek"]] t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-state-cas-once" ["a" "old" "new"] [1 :let "_" [2 :any "no-axiom vs.core/prog-h-state-validate"] [3 :if [4 :any "no-axiom ="] [5 :let "_'1" [6 :any "no-axiom vs.core/rt-atom-retire!"] [7 :let "_'2" [8 :any "no-axiom vs.core/rt-atom-mark!"] [9 :let "_'3" [10 :any "no-axiom vs.core/prog-h-state-notify"] [11 :let "_'4" [12 :any "no-axiom vs.core/rt-atom-mark!"] [13 :const :true]]]]] [14 :const :false]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

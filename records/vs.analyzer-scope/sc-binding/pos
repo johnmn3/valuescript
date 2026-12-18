@@ -1,9 +1,16 @@
 == fn
 vs-pos 1 relative
-b0+11 2 2 44 2 51 vs.analyzer-scope/-sf
-b0+73 2 2 25 2 54
-b0+143 2 2 11 2 60 vs.analyzer-scope/-map-get-off
-b0+975 2 2 3 3 24
-b0+977 2 3 9 3 16
-b0+1067 2 3 5 3 23
-b0+1077 0 0 0 0 0
+b0+116 2 2 44 2 51 vs.analyzer-scope/-sf
+b0+234 2 2 25 2 54
+b0+304 2 2 11 2 60 vs.analyzer-scope/-map-get-off
+b0+1706 2 2 3 3 24
+b0+1708 2 3 9 3 16
+b0+2055 2 3 5 3 23
+b0+2065 0 0 0 0 0
+b0+2066 2 2 44 2 51 vs.analyzer-scope/-sf
+b0+2184 2 2 25 2 54
+b0+2254 2 2 11 2 60 vs.analyzer-scope/-map-get-off
+b0+3398 2 2 3 3 24
+b0+3400 2 3 9 3 16
+b0+3747 2 3 5 3 23
+b0+3757 0 0 0 0 0

@@ -2,13 +2,26 @@ vs-record 1
 name vs.jit-wasm/-u5-irget-field-for
 source src/vs/jit_wasm.vs
 span sha256:109891be1fbaa38f2e64b7dad3ff825befb1d9d0997b0031fe724049d2884889 517
-module fn fn.wasm sha256:544109b7348abb42c43b0173c0aa3fd2df3b411cb57850ba387996b4893b104b 474 kind=1
+module fn fn.wasm sha256:4756c108b7576286cc77d3eadd6545e63c1c152abac576ee31381db8424d9618 978 kind=1
+module meta meta.wasm sha256:bceb17d69245fa97d5c98d30f33cce47328db0bb52ef83f6726cd51392ddb860 676 kind=0
 leaf fn 0 "internId"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf meta 0 "vs.jit-wasm/-u5-irget-field-for"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-u5-irget-field-for"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
 typed 0 any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/-u5-irget-field-for" ["s"] [1 :if [2 :any "no-axiom ="] [3 :const 24] [4 :const -1]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

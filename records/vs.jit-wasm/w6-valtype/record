@@ -2,13 +2,26 @@ vs-record 1
 name vs.jit-wasm/w6-valtype
 source src/vs/jit_wasm.vs
 span sha256:404235c2dcd4449557cda02330f6521595a68a248ae2a93bb7e31f498385f8bc 226
-module fn fn.wasm sha256:289255d10d1b8de7a4145528db09f3d90580d703fa11aed9640fb2d040858e56 744 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:e7600f7632076cd7b5c5e4cc5487ae02729cd65e1ccfbfdb9c741ee04df72238 1985 kind=1
+module meta meta.wasm sha256:a407d87a5822a9ad42d47e53d1f77406451cf7ad3d4f38c50a2d48f5d5975b9c 658 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-equals"
+leaf meta 0 "vs.jit-wasm/w6-valtype"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w6-valtype"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01b"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w6-mt-host
 inline vs.jit-wasm/w6-mt-host-f64
 type 1 [:all [t0 t1 t2 t3] [[:Join :long t0 t2] [:Join :long t2 t3] [:Join :long t3 t1]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w6-valtype" ["b"] [1 :if [2 :let "or__0" [3 :any "no-axiom ="] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom ="]]] [8 :const 127] [9 :if [10 :any "no-axiom ="] [11 :const 126] [12 :if [13 :any "no-axiom ="] [14 :const 124] [15 :var "b"]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

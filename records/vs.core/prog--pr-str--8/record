@@ -3,10 +3,29 @@ name vs.core/prog--pr-str--8
 source src/vs/core.vs
 span sha256:b39979e32214611eb6202296721f018d42eb7d2524a1c27c3aeffe68e969d72a 81
 module fn fn.wasm sha256:ad3bd31d83f6e08c1179d8f4e48c4f9edf8ed9e8f7efaf7ffbb0eb15b485286c 428 kind=1
+module meta meta.wasm sha256:7e1625aaa27c05a6117b54724c50a6c94a961d7adaddeeb454bebed88fb20b1a 774 kind=0
 leaf fn 0 "vs.core/prog-h-pr-join"
+leaf meta 0 "vs.core/prog--pr-str--8"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--pr-str--8"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "\x01c"
+leaf meta 12 "\x01d"
+leaf meta 13 "\x01e"
+leaf meta 14 "\x01f"
+leaf meta 15 "\x01g"
+leaf meta 16 "\x01h"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [] [:fn [[t0 t1 t2 t3 t4 t5 t6 t7] [:any [:no-summary "vs.core/rt-str1"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--pr-str--8" ["a" "b" "c" "d" "e" "f" "g" "h"] [1 :any "no-axiom vs.core/prog-h-pr-join"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

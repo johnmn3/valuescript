@@ -2,9 +2,10 @@ vs-record 1
 name vs.macros/io-core
 source src/vs/macros.vs
 span sha256:56b5b24f5a6aa75b8081bd8d49f05e4a6f9eaf8845a71565da2614a6d24f1683 500
-module fn fn.wasm sha256:46a982951699a704ded9e1c0a1f299f490a37c0ca4f926c3a7f69e15f23c8c8d 3236 kind=1
+module fn fn.wasm sha256:c94d8877f891c38af36e2168ee9ffa9c2703c7950a4f2a3771642702c3dc4429 5203 kind=1
+module meta meta.wasm sha256:17257922402d6cf19a0dd3a5ed559bdffc9a0a76788ce343a3c239700457c88e 651 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
-leaf fn 1 "greater-than"
+leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "vs.macros/-fnth"
 leaf fn 3 "vs.macros/-tail-of"
 leaf fn 4 "do"
@@ -16,9 +17,25 @@ leaf fn 9 "vs.kernel-collections/reader_accum_new"
 leaf fn 10 "vs.kernel-collections/reader_accum_push"
 leaf fn 11 "vs.form-runtime/isVector"
 leaf fn 12 "vs.form-runtime/isList"
-leaf fn 13 "vs.form-runtime/makeList"
-leaf fn 14 "vs.macros/-strict-eq"
-leaf fn 15 "vs.form-runtime/makeVector"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "vs.form-runtime/makeList"
+leaf fn 16 "vs.macros/-strict-eq"
+leaf fn 17 "vs.form-runtime/makeVector"
+leaf meta 0 "vs.macros/io-core"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01io-core"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01args"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-into
 inline vs.macros/-acc2
 inline vs.macros/-list2
@@ -27,8 +44,5 @@ inline vs.macros/-sym
 inline vs.macros/-val-eq
 inline vs.macros/-vec1
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/io-core" ["args"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "args"]] [4 :let "m?" [5 :let "and__0" [6 :any "no-axiom >"] [7 :if [8 :var "and__0"] [9 :let "and__1" [10 :any "no-axiom analyzer-string?"] [11 :if [12 :var "and__1"] [13 :any "no-axiom not"] [14 :var "and__1"]]] [15 :var "and__0"]]] [16 :let "body" [17 :if [18 :var "m?"] [19 :call "vs.macros/-tail-of" [20 :var "args"] [21 :const 1]] [22 :var "args"]] [23 :call "vs.macros/-make-list" [24 :call "vs.macros/-acc-into" [25 :call "vs.macros/-acc2" [26 :call "vs.macros/-sym" [27 :const :other]] [28 :call "vs.macros/-list2" [29 :call "vs.reader-host/sym" [30 :const :other] [31 :const :other]] [32 :if [33 :var "m?"] [34 :call "vs.macros/-fnth" [35 :var "args"] [36 :const 0]] [37 :const :other]]]] [38 :if [39 :call "vs.macros/-val-eq" [40 :call "vs.form-runtime/formCount" [41 :var "body"]] [42 :const 0]] [43 :call "vs.macros/-vec1" [44 :const nil]] [45 :var "body"]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

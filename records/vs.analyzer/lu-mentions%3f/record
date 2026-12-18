@@ -2,17 +2,32 @@ vs-record 1
 name vs.analyzer/lu-mentions?
 source src/vs/analyzer.vs
 span sha256:83b8ff971f6c46b635bb0e6f8a26646332a7eb31f2b3ff92c2022e8acabf0710 243
-module fn fn.wasm sha256:c6c11a74b4bf8f7d477fb90c3155a28a33cc1e5b079a6b3e24897910a440ebb7 1767 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:22f2bd3285b01bdc7ff64a6fbd9af6da9a6dd98325cd832a14b160e4365a3b72 2027 kind=1
+module meta meta.wasm sha256:e38d1823a4f77deb4f80484bcb32623c7f45f5f27df5610addfeb1fbe6faa6f8 674 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.analyzer/form-set?"
 leaf fn 2 "form-count"
-leaf fn 3 "js-nth"
-leaf fn 4 "vs.analyzer/lu-mentions?"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "js-nth"
+leaf fn 6 "vs.analyzer/lu-mentions?"
+leaf meta 0 "vs.analyzer/lu-mentions?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lu-mentions?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01x"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/lu-coll?
 inline vs.analyzer/lu-x?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/lu-mentions?" ["f" "x"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :call "vs.analyzer/lu-x?" [4 :var "f"] [5 :var "x"]] [6 :if [7 :let "or__0" [8 :any "no-axiom form-list?"] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :call "vs.analyzer/lu-coll?" [13 :var "f"]]]] [14 :let "n" [15 :any "no-axiom form-count"] [16 :loop [["i" [17 :const 0]]] [18 :if [19 :any "no-axiom <"] [20 :if [21 :call "vs.analyzer/lu-mentions?" [22 :any "no-axiom form-nth"] [23 :var "x"]] [24 :const :true] [25 :recur [26 :any "no-axiom +"]]] [27 :const :false]]]] [28 :const :false]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

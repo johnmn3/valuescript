@@ -1,6 +1,12 @@
+clojure.core/merge
+list
 vs.core/-c2-get3
+vs.core/prog-h-def-meta!
 vs.core/prog-h-throwable
 vs.core/prog-h-waitable-set?
+vs.core/rt-kvmap-own
 vs.core/rt-nil
+vs.core/rt-ns-of
 vs.core/rt-scat
+vs.core/rt-var-of-fn
 vs.macros/defn-core

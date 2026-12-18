@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-tuple-shape
 source src/vs/core.vs
-span sha256:e2cb44a0f14f1249afdce67c91d5a57859ad7b1fdf651cf2cf93ef0925a8ee95 512
-module fn fn.wasm sha256:0f997313ec83ca5a7c80965ba59ddfd41a8504cc96d306e0f9f1f0ac2d2c3ef1 4430 kind=1
+span sha256:22692eb3302ce746a89df3bac071a79080496c4144d24a18b599c36684692adb 568
+module fn fn.wasm sha256:7511076cc57dcbcc4de24250e66dc78d05107e2db427760ab853c093e7f86099 9695 kind=1
+module meta meta.wasm sha256:838c75b9886fb5b150fb7a1d2f1a96a7f7a302eba3b716df7ee8dfcbfee6849d 678 kind=0
 leaf fn 0 "/"
 leaf fn 1 "vs.core/rt-text?"
 leaf fn 2 "vs.core/rt-num?"
@@ -17,16 +18,30 @@ leaf fn 10 "vs.core/rt-var-find"
 leaf fn 11 "vs.core/rt-nil?"
 leaf fn 12 "vs.core/rt-vec0"
 leaf fn 13 "f"
-leaf fn 14 "vs.core/rt-vconj"
-leaf fn 15 "c"
-leaf fn 16 "vs.tuple/n"
-leaf fn 17 "vs.core/prog-h-type-shape!"
-leaf fn 18 "vs.core/rt-var-set!"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/rt-vconj"
+leaf fn 16 "c"
+leaf fn 17 "vs.tuple/n"
+leaf fn 18 "vs.core/prog-h-type-shape!"
+leaf fn 19 "vs.core/rt-var-set!"
+leaf fn 20 "vs.core/num-lt"
+leaf meta 0 "vs.core/prog-h-tuple-shape"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-tuple-shape"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "\x01c"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--str--2
 inline vs.core/prog--str--3
 type 1 [:fn [[[:any :call-any] [:any :call-any]] [:any [:no-summary "vs.core/rt-shape-register"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-tuple-shape" ["n" "c"] [1 :let "key" [2 :any "no-axiom vs.core/prog--str--3"] [3 :let "id" [4 :any "no-axiom vs.core/rt-var-find"] [5 :if [6 :any "no-axiom vs.core/rt-nil?"] [7 :let "names" [8 :loop [["i" [9 :const 0]] ["acc" [10 :any "no-axiom vs.core/rt-vec0"]]] [11 :if [12 :any "no-axiom <"] [13 :recur [14 :any "no-axiom +"] [15 :any "no-axiom vs.core/rt-vconj"]] [16 :var "acc"]]] [17 :let "types" [18 :loop [["i'1" [19 :const 0]] ["acc'1" [20 :any "no-axiom vs.core/rt-vec0"]]] [21 :if [22 :any "no-axiom <"] [23 :recur [24 :any "no-axiom +"] [25 :any "no-axiom vs.core/rt-vconj"]] [26 :var "acc'1"]]] [27 :let "sh" [28 :any "no-axiom vs.core/prog-h-type-shape!"] [29 :let "_" [30 :any "no-axiom vs.core/rt-var-set!"] [31 :var "sh"]]]]] [32 :var "id"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,19 +1,35 @@
 vs-record 1
 name vs.jit-wasm/w5-typed-calls-set!
 source src/vs/jit_wasm.vs
-span sha256:653a6b50f18075927a67f43f417145708a5e490f8d1db2417cdc0459f5359029 189
-module fn fn.wasm sha256:b3153269cf920c2b1b5a8553cb3331774284f17f6f7e20b46db8cb30e21caa7b 830 kind=1
+span sha256:b85af266ca57e0cc14603dc339eab83f7858cbac655074c688f411bf20577db6 218
+module fn fn.wasm sha256:ee63f5d7f5770fa6e227726beddee0c09beb7e6b5d125225b23e6ecebb67337b 1015 kind=1
+module meta meta.wasm sha256:d53fd081d8a7473e262ed138d9882cef80eac3732434c0ec13f0aff3809f0312 723 kind=0
 leaf fn 0 "vs.jit-wasm/w5-typed-calls"
 leaf fn 1 "lookup-value"
 leaf fn 2 "some?"
-leaf fn 3 "count"
-leaf fn 4 "greater-than"
+leaf fn 3 "vs.core/rt-count-raw"
+leaf fn 4 "vs.core/char-count"
 leaf fn 5 "vs.core/rt-vec-lit"
 leaf fn 6 "reset!"
 leaf fn 7 "vs.jit-wasm/w5-door-typed"
+leaf fn 8 "vs.jit-wasm/w5-typed-self"
+leaf meta 0 "vs.jit-wasm/w5-typed-calls-set!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-typed-calls-set!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01fi0"
+leaf meta 11 "\x01sigs"
+leaf meta 12 "\x01caller"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [[:Counted t2] [:Join [:tuple t0 t1 t2 t3] :nil :nil]] [:fn [[t0 t1 t2 t3] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-typed-calls-set!" ["mb" "fi0" "sigs" "caller"] [1 :let "_" [2 :any "dom reset!"] [3 :let "_'1" [4 :any "dom reset!"] [5 :const nil]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,18 +2,31 @@ vs-record 1
 name vs.analyzer/eo-label-name
 source src/vs/analyzer.vs
 span sha256:a700d7087e4331222fe0912f654d900acea4dd8001b97afd1a3bd3792ab275dc 155
-module fn fn.wasm sha256:776b5cf6cbb2c86bad37a30e0ffa032106397dd0d13c2e60038b5ed2c2b1267f 998 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "alloc"
-leaf fn 2 "read-cell"
-leaf fn 3 "write-cell"
-leaf fn 4 "throw"
-leaf fn 5 "io"
-leaf fn 6 "spawn"
-leaf fn 7 "any"
+module fn fn.wasm sha256:f0fb4ba3464d3217918464d39a132d052b9e559c396884a98e88e2f3c9d9800d 2760 kind=1
+module meta meta.wasm sha256:1a32ce5190c0abc4940f5f642fe771b879ff1b664ec9484baf21f5b42f104a76 664 kind=0
+leaf fn 0 "alloc"
+leaf fn 1 "read-cell"
+leaf fn 2 "write-cell"
+leaf fn 3 "throw"
+leaf fn 4 "io"
+leaf fn 5 "spawn"
+leaf fn 6 "any"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/eo-label-name"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-label-name"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01i"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :string]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-label-name" ["i"] [1 :if [2 :any "no-axiom ="] [3 :const :other] [4 :if [5 :any "no-axiom ="] [6 :const :other] [7 :if [8 :any "no-axiom ="] [9 :const :other] [10 :if [11 :any "no-axiom ="] [12 :const :other] [13 :if [14 :any "no-axiom ="] [15 :const :other] [16 :if [17 :any "no-axiom ="] [18 :const :other] [19 :const :other]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,0 +1,30 @@
+vs-record 1
+name vs.jit-wasm/w5-typed-self-set!
+source src/vs/jit_wasm.vs
+span sha256:3ad167d84efd5f62ef246daf33efa3aae87807a9055b4d08309c95aedacdfe2f 96
+module fn fn.wasm sha256:412913036d259b37458bee5ea41bfa8497997a2522970d606a96f98f14c5664e 550 kind=1
+module meta meta.wasm sha256:913e16f43ae6c42ae5f4aa44fe2f65dde16f046e55af618accecd7ae41377996 702 kind=0
+leaf fn 0 "vs.jit-wasm/w5-typed-self"
+leaf fn 1 "lookup-value"
+leaf fn 2 "some?"
+leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 4 "reset!"
+leaf meta 0 "vs.jit-wasm/w5-typed-self-set!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-typed-self-set!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01sig"
+leaf meta 11 "\x01fi"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2] [[:Join [:tuple t0 t1 t2] :nil :nil]] [:fn [[[:or :nil t0] t1 t2] :nil]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

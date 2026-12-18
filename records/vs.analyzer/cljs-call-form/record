@@ -1,41 +1,62 @@
 vs-record 1
 name vs.analyzer/cljs-call-form
 source src/vs/analyzer.vs
-span sha256:80915c8443b414a3557a3c94f18435953ae799fe03619116bad56ae381a43a43 2352
-module fn fn.wasm sha256:143a687621707d0e94f830d8fb6a3f4cf0f74daf2c40268c0b238dd1d9f9f480 13094 kind=1
+span sha256:ea846f265ff809b4ac0e09db8240d4fe2c0d7fed87c9aca370ff25d6d48f848e 2486
+module fn fn.wasm sha256:497be0012f4602afcc805e480886d1a1ed954a37741f1a8995e8621117feecaf 16930 kind=1
+module meta meta.wasm sha256:00244ae57961d4a62184110c739ec5e08e001b8c3695a23588071812c25d69ea 713 kind=0
 leaf fn 0 "js"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.analyzer/cljs-js-ns?"
 leaf fn 3 "."
 leaf fn 4 "str"
 leaf fn 5 "vs.analyzer/cljs-goog-global?"
 leaf fn 6 "form-count"
-leaf fn 7 "greater-than"
-leaf fn 8 "subs"
-leaf fn 9 "conj"
-leaf fn 10 "construct"
-leaf fn 11 "vs.cljs"
-leaf fn 12 "vs.reader-host/sym"
-leaf fn 13 "count"
-leaf fn 14 "global"
-leaf fn 15 "nth"
-leaf fn 16 "vs.analyzer/reader-accum-new"
-leaf fn 17 "vs.analyzer/reader-accum-push"
-leaf fn 18 "vs.analyzer/make-list"
-leaf fn 19 "get-prop"
-leaf fn 20 "js-nth"
-leaf fn 21 "vs.core/rt-drop-own"
-leaf fn 22 "call-global"
-leaf fn 23 "invoke"
-leaf fn 24 "less-than"
-leaf fn 25 ".-"
-leaf fn 26 ".."
-leaf fn 27 "--vs-field/"
-leaf fn 28 "vs.analyzer-scope/nsc-defs-has?"
-leaf fn 29 "goog."
-leaf fn 30 "vs.analyzer-scope/sc-lookup"
-leaf fn 31 "vs.analyzer-scope/bind-scope"
-leaf fn 32 "local"
+leaf fn 7 "vs.core/num-gt"
+leaf fn 8 "vs.core/num-sub"
+leaf fn 9 "vs.core/byte-subs"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "conj"
+leaf fn 12 "construct"
+leaf fn 13 "vs.cljs"
+leaf fn 14 "vs.reader-host/sym"
+leaf fn 15 "vs.core/rt-count-raw"
+leaf fn 16 "vs.core/char-count"
+leaf fn 17 "global"
+leaf fn 18 "nth"
+leaf fn 19 "vs.analyzer/reader-accum-new"
+leaf fn 20 "vs.analyzer/reader-accum-push"
+leaf fn 21 "vs.analyzer/make-list"
+leaf fn 22 "get-prop"
+leaf fn 23 "vs.core/num-lt"
+leaf fn 24 "js-nth"
+leaf fn 25 "vs.core/rt-drop-own"
+leaf fn 26 "call-global"
+leaf fn 27 "invoke"
+leaf fn 28 ".-"
+leaf fn 29 ".."
+leaf fn 30 "--vs-field/"
+leaf fn 31 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 32 "goog."
+leaf fn 33 "vs.analyzer-scope/sc-lookup"
+leaf fn 34 "vs.analyzer-scope/bind-scope"
+leaf fn 35 "local"
+leaf meta 0 "vs.analyzer/cljs-call-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cljs-call-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01head"
+leaf meta 10 "\x01form"
+leaf meta 11 "\x01scope"
+leaf meta 12 "\x01ns"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/accumulator-3
@@ -44,9 +65,6 @@ inline vs.analyzer/cljs-path-form
 inline vs.analyzer/cljs-sym
 inline vs.analyzer/form-slice
 inline vs.analyzer/scope-local
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 [:or :nil t1] t2 t3] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cljs-call-form" ["head" "form" "scope" "ns"] [1 :let "hns" [2 :any "no-axiom reader-symbol-ns"] [3 :let "hn" [4 :any "no-axiom reader-symbol-name"] [5 :let "jp" [6 :if [7 :any "no-axiom ="] [8 :var "hn"] [9 :if [10 :let "and__0" [11 :var "hns"] [12 :if [13 :var "and__0"] [14 :call "vs.analyzer/cljs-js-ns?" [15 :var "ns"] [16 :var "hns"]] [17 :var "and__0"]]] [18 :any "no-axiom str"] [19 :if [20 :let "and__0'1" [21 :var "hns"] [22 :if [23 :var "and__0'1"] [24 :call "vs.analyzer/cljs-goog-global?" [25 :var "hns"] [26 :var "hn"]] [27 :var "and__0'1"]]] [28 :any "no-axiom substring-from"] [29 :const nil]]]] [30 :let "n" [31 :any "no-axiom form-count"] [32 :if [33 :var "jp"] [34 :if [35 :let "and__0'2" [36 :any "no-axiom >"] [37 :if [38 :var "and__0'2"] [39 :any "no-axiom string-ends-with?"] [40 :var "and__0'2"]]] [41 :let "segs" [42 :call "vs.analyzer/cljs-dots" [43 :any "no-axiom subs"]] [44 :let "lu__retf181615011_0" [45 :call "vs.analyzer/make-list" [46 :call "vs.analyzer/__vs-jsConcat" [47 :call "vs.analyzer/accumulator-2" [48 :call "vs.analyzer/cljs-sym" [49 :const :other]] [50 :call "vs.analyzer/cljs-path-form" [51 :var "segs"] [52 :any "no-axiom count"]]] [53 :call "vs.analyzer/form-slice" [54 :var "form"] [55 :const 1]]]] [56 :let "_" [57 :any "no-axiom vs.core/rt-drop-own"] [58 :var "lu__retf181615011_0"]]]] [59 :let "segs'1" [60 :call "vs.analyzer/cljs-dots" [61 :var "jp"]] [62 :let "k" [63 :any "no-axiom count"] [64 :let "lu__retf181615011_2" [65 :if [66 :any "no-axiom ="] [67 :call "vs.analyzer/make-list" [68 :call "vs.analyzer/__vs-jsConcat" [69 :call "vs.analyzer/accumulator-2" [70 :call "vs.analyzer/cljs-sym" [71 :const :other]] [72 :var "jp"]] [73 :call "vs.analyzer/form-slice" [74 :var "form"] [75 :const 1]]]] [76 :call "vs.analyzer/make-list" [77 :call "vs.analyzer/__vs-jsConcat" [78 :call "vs.analyzer/accumulator-3" [79 :call "vs.analyzer/cljs-sym" [80 :const :other]] [81 :call "vs.analyzer/cljs-path-form" [82 :var "segs'1"] [83 :any "no-axiom -"]] [84 :any "dom nth"]] [85 :call "vs.analyzer/form-slice" [86 :var "form"] [87 :const 1]]]]] [88 :let "_'1" [89 :any "no-axiom vs.core/rt-drop-own"] [90 :var "lu__retf181615011_2"]]]]]] [91 :if [92 :let "or__0" [93 :any "no-axiom not"] [94 :if [95 :var "or__0"] [96 :var "or__0"] [97 :any "no-axiom <"]]] [98 :const nil] [99 :if [100 :let "and__0'3" [101 :any "no-axiom string-starts-with?"] [102 :if [103 :var "and__0'3"] [104 :any "no-axiom >"] [105 :var "and__0'3"]]] [106 :call "vs.analyzer/make-list" [107 :call "vs.analyzer/accumulator-3" [108 :call "vs.analyzer/cljs-sym" [109 :const :other]] [110 :any "no-axiom form-nth"] [111 :any "no-axiom substring-from"]]] [112 :if [113 :let "and__0'4" [114 :any "no-axiom string-starts-with?"] [115 :if [116 :var "and__0'4"] [117 :let "and__1" [118 :any "no-axiom >"] [119 :if [120 :var "and__1"] [121 :any "no-axiom not"] [122 :var "and__1"]]] [123 :var "and__0'4"]]] [124 :if [125 :let "and__0'5" [126 :any "no-axiom ="] [127 :if [128 :var "and__0'5"] [129 :call "vs.analyzer-scope/nsc-defs-has?" [130 :var "ns"] [131 :any "str of other than a text and a raw number"]] [132 :var "and__0'5"]]] [133 :call "vs.analyzer/make-list" [134 :call "vs.analyzer/accumulator-3" [135 :call "vs.analyzer/cljs-sym" [136 :const :other]] [137 :any "no-axiom form-nth"] [138 :any "no-axiom substring-from"]]] [139 :call "vs.analyzer/make-list" [140 :call "vs.analyzer/__vs-jsConcat" [141 :call "vs.analyzer/accumulator-3" [142 :call "vs.analyzer/cljs-sym" [143 :const :other]] [144 :any "no-axiom form-nth"] [145 :any "no-axiom substring-from"]] [146 :call "vs.analyzer/form-slice" [147 :var "form"] [148 :const 2]]]]] [149 :if [150 :let "and__0'6" [151 :any "no-axiom string-starts-with?"] [152 :if [153 :var "and__0'6"] [154 :any "no-axiom nil?"] [155 :var "and__0'6"]]] [156 :if [157 :any "no-axiom string-ends-with?"] [158 :call "vs.analyzer/make-list" [159 :call "vs.analyzer/__vs-jsConcat" [160 :call "vs.analyzer/accumulator-2" [161 :call "vs.analyzer/cljs-sym" [162 :const :other]] [163 :call "vs.analyzer/make-list" [164 :call "vs.analyzer/accumulator-2" [165 :call "vs.analyzer/cljs-sym" [166 :const :other]] [167 :any "no-axiom subs"]]]] [168 :call "vs.analyzer/form-slice" [169 :var "form"] [170 :const 1]]]] [171 :call "vs.analyzer/make-list" [172 :call "vs.analyzer/__vs-jsConcat" [173 :call "vs.analyzer/accumulator-2" [174 :call "vs.analyzer/cljs-sym" [175 :const :other]] [176 :var "hn"]] [177 :call "vs.analyzer/form-slice" [178 :var "form"] [179 :const 1]]]]] [180 :const nil]]]]]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t2] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

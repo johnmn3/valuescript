@@ -1,13 +1,24 @@
 vs-record 1
 name vs.jit-wasm/uni-set-off
 source src/vs/jit_wasm.vs
-span sha256:1795c925640e3a2166f03c647003166471ce0d23cd2a5af950e7e5f04617a891 45
+span sha256:58a18fbaf06fa00e3d1615fb8bd5a93acec757864ff68c32b8338ff7ea8cef87 57
 module fn fn.wasm sha256:e091fdee27e2dfb8ed6a3facdd725974f699825322664c27a941881b376a1965 367 kind=1
+module meta meta.wasm sha256:9877bf017b597ebc1c5e09b214ad704c9550e8f9075c21f986b8fec0a493b0f6 644 kind=0
 leaf fn 0 "set"
 leaf fn 1 "vs.jit-wasm/wasm-intern-str"
+leaf meta 0 "vs.jit-wasm/uni-set-off"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01uni-set-off"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.jit-wasm/wasm-intern-str"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/uni-set-off" [] [1 :call "vs.jit-wasm/wasm-intern-str" [2 :const :other]]]
-cost none :callee 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

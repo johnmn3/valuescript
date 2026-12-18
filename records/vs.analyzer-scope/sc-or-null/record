@@ -2,12 +2,25 @@ vs-record 1
 name vs.analyzer-scope/sc-or-null
 source src/vs/analyzer_scope.vs
 span sha256:2377003cbf9ff36728f93bfd22a0b9f07ba73c98b7877cd1ddb47dab570da7cf 150
-module fn fn.wasm sha256:5b58d8745b8cfb0008db78a7e61bcc5458f9d7344af0270136a378db56ff2e49 975 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 ""
+module fn fn.wasm sha256:570d734b7945a4fa0ed38525da3357fe7975bebb13951719c53283327e96d279 2117 kind=1
+module meta meta.wasm sha256:cac6de8cbf9a1709a8db39a5a1b2ed608a36f7ff44c52cb5e895e0730e665734 670 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 ""
+leaf meta 0 "vs.analyzer-scope/sc-or-null"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sc-or-null"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join :nil t0 t2] [:Join :nil t2 t3] [:Join :nil t3 t4] [:Join :nil t4 t5] [:Join :nil t5 t1]] [:fn [[[:or :nil t0]] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/sc-or-null" ["x"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :if [5 :any "no-axiom ="] [6 :const nil] [7 :if [8 :any "no-axiom ="] [9 :const nil] [10 :if [11 :any "no-axiom ="] [12 :const nil] [13 :if [14 :any "no-axiom not"] [15 :const nil] [16 :var "x"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

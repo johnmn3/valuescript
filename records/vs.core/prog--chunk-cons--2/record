@@ -1,19 +1,35 @@
 vs-record 1
 name vs.core/prog--chunk-cons--2
 source src/vs/core.vs
-span sha256:4464ca1aaabefe4b0d29c7a9edd57ed214ec3727d7b52f7533f304c5f7c3c941 330
-module fn fn.wasm sha256:df54e6cbe6c6773630d677998c8ff91c69e2934bffa8c17fca11ce4ec8b57ae4 1334 kind=1
+span sha256:863bcd28e705ea6c1a430c8d82c456489750c20190233ba3cd2f2d34ca31d64d 378
+module fn fn.wasm sha256:e6e9d6297321aac36d819de1a3cd5c9d851d06a483c1e2f32fc3db6881b93d83 2680 kind=1
+module meta meta.wasm sha256:f03829327959e94681c3a0a6b0f5c7455cb4411dbbc89000f558e45c46507fb3 681 kind=0
 leaf fn 0 "vs.core/rt-items"
 leaf fn 1 "vs.core/rt-lix"
 leaf fn 2 "vs.core/rt-hof-len"
-leaf fn 3 "vs.core/rt-accnew"
-leaf fn 4 "vs.core/rt-hof-at"
-leaf fn 5 "vs.core/rt-accpush"
-leaf fn 6 "vs.core/frame-create"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.core/rt-accnew"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/rt-hof-at"
+leaf fn 7 "vs.core/rt-accpush"
+leaf fn 8 "vs.core/num-sub"
+leaf fn 9 "vs.core/frame-create"
+leaf meta 0 "vs.core/prog--chunk-cons--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--chunk-cons--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ch"
+leaf meta 10 "\x01r"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-lzchunk
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/frame-create"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--chunk-cons--2" ["ch" "r"] [1 :let "it" [2 :any "no-axiom vs.core/rt-lix"] [3 :let "n" [4 :any "no-axiom vs.core/rt-hof-len"] [5 :if [6 :any "no-axiom <"] [7 :var "r"] [8 :let "o" [9 :any "no-axiom vs.core/rt-accnew"] [10 :loop [["j" [11 :const 0]]] [12 :if [13 :any "no-axiom <"] [14 :let "_" [15 :any "no-axiom vs.core/rt-accpush"] [16 :recur [17 :any "no-axiom +"]]] [18 :any "no-axiom vs.core/prog-h-lzchunk"]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

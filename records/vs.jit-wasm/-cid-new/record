@@ -3,10 +3,21 @@ name vs.jit-wasm/-cid-new
 source src/vs/jit_wasm.vs
 span sha256:74304fa0658584449432f1c8315856710ac9c8d6fcb4a04b29d7d96fab4d6f45 365
 module fn fn.wasm sha256:7accd189509671c0bbd3596587b9eb8b2c98242bc05cd10009143127be83bd58 709 kind=1
+module meta meta.wasm sha256:f0e64952385b1652e0c6e6a8b66356e729db3743289d35b2e14d1fcb36a03c37 638 kind=0
 leaf fn 0 "vs.jit-wasm/frame-create"
+leaf meta 0 "vs.jit-wasm/-cid-new"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-cid-new"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.jit-wasm/frame-create"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/-cid-new" [] [1 :let "st" [2 :call "vs.jit-wasm/frame-create" [3 :const 1128875057] [4 :const 4]] [5 :let "_" [6 :call "vs.jit-wasm/frame-set-slot-int" [7 :var "st"] [8 :const 0] [9 :const 8997]] [10 :let "_'1" [11 :call "vs.jit-wasm/frame-set-slot-int" [12 :var "st"] [13 :const 1] [14 :const 33826]] [15 :let "_'2" [16 :call "vs.jit-wasm/frame-set-slot-int" [17 :var "st"] [18 :const 2] [19 :const 40164]] [20 :let "_'3" [21 :call "vs.jit-wasm/frame-set-slot-int" [22 :var "st"] [23 :const 3] [24 :const 52210]] [25 :var "st"]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

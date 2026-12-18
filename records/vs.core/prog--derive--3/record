@@ -1,13 +1,14 @@
 vs-record 1
 name vs.core/prog--derive--3
 source src/vs/core.vs
-span sha256:3c7cb2e8bff6a51c5aa129a4879b8996b0486fe0db808e7d25da922fcefa99ac 1373
-module fn fn.wasm sha256:e7af279cc2734e15091c8016aa0b69ed199646d98d3fb2f5b7dfa81df60e0273 4012 kind=1
+span sha256:bda83f9df0f562112e073ffdff0cf4c083612bf1ebdc9a99b9709ed0fffae798 1477
+module fn fn.wasm sha256:e8f8aacb6195790e19d310dfcae81c04804f85881dc04b8bf56b48af7a3d9656 4034 kind=1
+module meta meta.wasm sha256:307952bf3fe47a3dab94891861b889efed304af54167698fb4377119e65bad98 691 kind=0
 leaf fn 0 "clojure.lang.IPersistentCollection"
 leaf fn 1 "equiv"
 leaf fn 2 "vs.core/prog-h-iface-method"
 leaf fn 3 "vs.core/rt-nil?"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "vs.core/rt-call2"
 leaf fn 6 "vs.core/rt-truthy?"
 leaf fn 7 "java.lang.AssertionError"
@@ -48,6 +49,22 @@ leaf fn 41 "vs.core/prog--cons"
 leaf fn 42 "vs.core/prog--first"
 leaf fn 43 "vs.core/prog--rest"
 leaf fn 44 "vs.core/prog-h-hier-union"
+leaf meta 0 "vs.core/prog--derive--3"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--derive--3"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01h"
+leaf meta 10 "\x01tag"
+leaf meta 11 "\x01parent"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--=
 inline vs.core/prog--print-str--2
 inline vs.core/prog--print-str--3
@@ -58,8 +75,5 @@ inline vs.core/prog-h-hier-set
 inline vs.core/prog-h-hier-tf
 inline vs.core/prog-h-named?
 type 1 [:fn [[[:any :call-any] [:any :call-any] [:any [:no-summary "vs.core/rt-struct-shape"]]] [:any :call-any]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--derive--3" ["h" "tag" "parent"] [1 :let "_" [2 :if [3 :any "no-axiom vs.core/prog--="] [4 :any "no-axiom vs.core/prog-h-assert-fail"] [5 :any "no-axiom vs.core/rt-nil"]] [6 :let "_'1" [7 :if [8 :if [9 :any "no-axiom vs.core/prog-h-hier-class?"] [10 :const :true] [11 :any "no-axiom vs.core/prog-h-named?"]] [12 :any "no-axiom vs.core/rt-nil"] [13 :any "no-axiom vs.core/prog-h-assert-fail"]] [14 :let "_'2" [15 :if [16 :any "no-axiom vs.core/prog-h-named?"] [17 :any "no-axiom vs.core/rt-nil"] [18 :any "no-axiom vs.core/prog-h-assert-fail"]] [19 :let "tp" [20 :any "no-axiom vs.core/-c2-get3"] [21 :let "td" [22 :any "no-axiom vs.core/-c2-get3"] [23 :let "ta" [24 :any "no-axiom vs.core/-c2-get3"] [25 :if [26 :any "no-axiom vs.core/prog-h-hier-has?"] [27 :var "h"] [28 :let "_'3" [29 :if [30 :any "no-axiom vs.core/prog-h-hier-has?"] [31 :any "op throw"] [32 :any "no-axiom vs.core/rt-nil"]] [33 :let "_'4" [34 :if [35 :any "no-axiom vs.core/prog-h-hier-has?"] [36 :any "op throw"] [37 :any "no-axiom vs.core/rt-nil"]] [38 :any "no-axiom vs.core/rt-passoc"]]]]]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

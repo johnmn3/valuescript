@@ -2,19 +2,32 @@ vs-record 1
 name vs.jit-wasm/uni-reduce-pre-slot
 source src/vs/jit_wasm.vs
 span sha256:703d457047cf3626f4f2ffdd174a40fa69d7aa6d602967056909bd83a2966a98 133
-module fn fn.wasm sha256:f8587f1f8a56b2f62c747b0ac25c86e8338abd2ba78753592f9c7e45d071a6f5 2402 kind=1
+module fn fn.wasm sha256:c043be16b15b7d19edf1d6433efe03f57b4a4ed80733780cae260e39e35ca9db 3003 kind=1
+module meta meta.wasm sha256:917b67d3b75246e2c3e60105ddd740310963cf8fb8625c04e04c17dad3ff3758 679 kind=0
 leaf fn 0 "vs.jit-wasm/w7i-wu-reduce"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.jit-wasm/-ACCB-TK"
-leaf fn 3 "lookup-value"
-leaf fn 4 "greater-or-equal"
-leaf fn 5 "vs.jit-wasm/emit-gap"
-leaf fn 6 "nth"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.jit-wasm/-ACCB-TK"
+leaf fn 4 "lookup-value"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "vs.jit-wasm/emit-gap"
+leaf fn 7 "nth"
+leaf meta 0 "vs.jit-wasm/uni-reduce-pre-slot"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01uni-reduce-pre-slot"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w7i-rd-pre-self
 inline vs.jit-wasm/w7i-rd-pre-slot
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/uni-reduce-pre-slot" ["node"] [1 :let "r" [2 :call "vs.jit-wasm/w7i-wu-reduce" [3 :var "node"]] [4 :if [5 :any "no-axiom nil?"] [6 :const 0] [7 :if [8 :call "vs.jit-wasm/w7i-rd-pre-self" [9 :var "r"]] [10 :call "vs.jit-wasm/w7i-rd-pre-slot" [11 :var "r"]] [12 :const 0]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

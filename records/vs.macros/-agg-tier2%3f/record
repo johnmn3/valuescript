@@ -2,17 +2,33 @@ vs-record 1
 name vs.macros/-agg-tier2?
 source src/vs/macros.vs
 span sha256:9bff7959acf906bbdd61f72ce9d61d720cdfc168911407aaf7ca3e1a14819df8 323
-module fn fn.wasm sha256:ea2fd184ee37caca4524d531fc5f083c369ade6e3a8de389c418c951b76c6b2a 1179 kind=1
+module fn fn.wasm sha256:4dbcda3c14dfa26d15f43b12fa6b7c24f2b75804f7532d042109dbde3c0bdf7a 1197 kind=1
+module meta meta.wasm sha256:ce55d61ead53d0e7ebde6509405b6e4bf477388ecd218851ac91774e0e41b159 748 kind=0
 leaf fn 0 "p1"
 leaf fn 1 "vs.macros/-kw-is?"
 leaf fn 2 "vs.macros/-fnth"
-leaf fn 3 "greater-than"
+leaf fn 3 "vs.core/num-gt"
 leaf fn 4 "vs.macros/-agg-add-ok?"
+leaf meta 0 "vs.macros/-agg-tier2?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-agg-tier2?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01detail"
+leaf meta 10 "\x01kind"
+leaf meta 11 "\x01sd"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.macros/-agg-key-lowers?
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] :long]]]
 typed 0 any,any,any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-agg-tier2?" ["detail" "kind" "sd"] [1 :if [2 :if [3 :call "vs.macros/-kw-is?" [4 :var "kind"] [5 :const :other]] [6 :if [7 :any "no-axiom not"] [8 :if [9 :call "vs.macros/-agg-add-ok?" [10 :call "vs.macros/-fnth" [11 :var "detail"] [12 :const 8]] [13 :call "vs.macros/-fnth" [14 :var "detail"] [15 :const 9]]] [16 :if [17 :any "no-axiom not"] [18 :call "vs.macros/-agg-key-lowers?" [19 :var "sd"]] [20 :const :false]] [21 :const :false]] [22 :const :false]] [23 :const :false]] [24 :const 2] [25 :const 1]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

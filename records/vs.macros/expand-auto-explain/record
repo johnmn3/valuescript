@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/expand-auto-explain
 source src/vs/macros.vs
 span sha256:9cc7de46df64b87dc8408040827f74f302e7511753c296a3ce80456c6a2e41cc 968
-module fn fn.wasm sha256:332c8249fdb72a262c04da015c2435e5bc61c6df94779331178c248fc654a1c7 5318 kind=1
+module fn fn.wasm sha256:638541b3e823d1c9833cf424b1c47d387d5c35cb8bef9a7a2478748093aa42dd 7283 kind=1
+module meta meta.wasm sha256:d38f357f6df6c1d776a0bea5a7fb5c70a187b9c64c0fdd4bcf2610333b073e51 672 kind=0
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "vs.macros/-last-segment"
@@ -19,18 +20,34 @@ leaf fn 12 "vs.kernel-collections/reader_accum_new"
 leaf fn 13 "vs.kernel-collections/reader_accum_push"
 leaf fn 14 "vs.form-runtime/isVector"
 leaf fn 15 "vs.form-runtime/formCount"
-leaf fn 16 "vs.form-runtime/makeList"
-leaf fn 17 "vs.reader-host/isSet"
-leaf fn 18 "vs.macros/-explain-meta"
-leaf fn 19 "unknown"
-leaf fn 20 "vs.form-runtime/makeVector"
-leaf fn 21 "with-meta"
-leaf fn 22 "clojure.core"
-leaf fn 23 "dispatch"
-leaf fn 24 "vs"
-leaf fn 25 "vs.reader-host/keyword"
-leaf fn 26 "warning"
-leaf fn 27 "vs.macros/-make-map"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "vs.core/num-lt"
+leaf fn 18 "vs.form-runtime/makeList"
+leaf fn 19 "vs.reader-host/isSet"
+leaf fn 20 "vs.macros/-explain-meta"
+leaf fn 21 "unknown"
+leaf fn 22 "vs.form-runtime/makeVector"
+leaf fn 23 "with-meta"
+leaf fn 24 "clojure.core"
+leaf fn 25 "dispatch"
+leaf fn 26 "vs"
+leaf fn 27 "vs.reader-host/keyword"
+leaf fn 28 "warning"
+leaf fn 29 "vs.macros/-make-map"
+leaf meta 0 "vs.macros/expand-auto-explain"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01expand-auto-explain"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01e"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-form-head-name
 inline vs.macros/-kw
 inline vs.macros/-list2
@@ -41,8 +58,5 @@ inline vs.macros/-val-eq
 inline vs.macros/-vec2
 inline vs.macros/-vec4
 type 1 [:fn [[[:any [:interop "undefined"]]] [:any [:no-summary "vs.form-runtime/makeList"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/expand-auto-explain" ["e"] [1 :let "head" [2 :call "vs.macros/-form-head-name" [3 :var "e"]] [4 :let "ctx" [5 :call "vs.macros/-explain-ctx" [6 :var "e"]] [7 :let "cf" [8 :if [9 :any "no-axiom nil?"] [10 :const nil] [11 :call "vs.macros/-explain-cf" [12 :var "e"] [13 :var "ctx"]]] [14 :let "rewritten" [15 :if [16 :any "no-axiom not"] [17 :var "cf"] [18 :if [19 :let "and__0" [20 :call "vs.macros/-truthy?" [21 :var "head"]] [22 :if [23 :var "and__0"] [24 :let "and__1" [25 :call "vs.macros/builtin-macro-name?" [26 :var "head"]] [27 :if [28 :var "and__1"] [29 :call "vs.macros/builtin-macro-form?" [30 :var "head"] [31 :var "e"]] [32 :var "and__1"]]] [33 :var "and__0"]]] [34 :call "vs.macros/expand-by-name" [35 :var "head"] [36 :var "e"]] [37 :var "e"]]] [38 :let "q" [39 :call "vs.macros/-list2" [40 :call "vs.macros/-sym" [41 :const :other]] [42 :var "rewritten"]] [43 :if [44 :let "or__0" [45 :call "vs.form-runtime/isList" [46 :var "rewritten"]] [47 :if [48 :var "or__0"] [49 :var "or__0"] [50 :let "or__1" [51 :call "vs.form-runtime/isVector" [52 :var "rewritten"]] [53 :if [54 :var "or__1"] [55 :var "or__1"] [56 :let "or__2" [57 :any "no-axiom form-map?"] [58 :if [59 :var "or__2"] [60 :var "or__2"] [61 :call "vs.reader-host/isSet" [62 :var "rewritten"]]]]]]]] [63 :let "dm0" [64 :call "vs.macros/-explain-meta" [65 :var "e"]] [66 :let "dm" [67 :if [68 :let "and__0'1" [69 :call "vs.macros/-val-eq" [70 :call "vs.macros/-fnth" [71 :var "dm0"] [72 :const 0]] [73 :const :other]] [74 :if [75 :var "and__0'1"] [76 :any "no-axiom not"] [77 :var "and__0'1"]]] [78 :call "vs.macros/-vec2" [79 :var "ctx"] [80 :const nil]] [81 :var "dm0"]] [82 :call "vs.macros/-list3" [83 :call "vs.reader-host/sym" [84 :const :other] [85 :const :other]] [86 :var "q"] [87 :call "vs.macros/-make-map" [88 :call "vs.macros/-vec4" [89 :call "vs.reader-host/keyword" [90 :const :other] [91 :const :other]] [92 :call "vs.macros/-kw" [93 :call "vs.macros/-fnth" [94 :var "dm"] [95 :const 0]]] [96 :call "vs.reader-host/keyword" [97 :const :other] [98 :const :other]] [99 :call "vs.macros/-fnth" [100 :var "dm"] [101 :const 1]]]]]]] [102 :var "q"]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,13 +1,26 @@
 vs-record 1
 name vs.core/prog-h-edn-at
 source src/vs/core.vs
-span sha256:0758b9faf0f72c2f4f2c5e8f5c21aee47def17da66ccf95358a4f01f1040fe03 68
+span sha256:779025a14af35cd641f68dcef64786a4ef9cba0c67f88442883b9ac2480776fe 84
 module fn fn.wasm sha256:368c3a067e7c18cf5edf4feb7396f28ae22d4633d51269b1977f4691e91372c3 473 kind=1
+module meta meta.wasm sha256:68d237dbac592133d09b7a5f989cd3218b09d7561632006acf503f3509211eb6 668 kind=0
 leaf fn 0 "vs.core/rt-vec-in?"
 leaf fn 1 "vs.core/rt-seqat"
+leaf meta 0 "vs.core/prog-h-edn-at"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-edn-at"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "\x01i"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-seqat"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-edn-at" ["v" "i"] [1 :if [2 :any "no-axiom vs.core/rt-vec-in?"] [3 :any "no-axiom vs.core/rt-seqat"] [4 :const -1]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -3,6 +3,7 @@ name vs.macros/auto-walk-form
 source src/vs/macros.vs
 span sha256:9ccd6b84858ff0f9c6de68f207016570df6839c7268eaf342f433b0409a3064d 361
 module fn fn.wasm sha256:1c82968c83dab3d994af4d94e4b97b155a25ae262e0a382ae280425504c00e2c 2279 kind=1
+module meta meta.wasm sha256:f6046eab7650b40480fc4ca75bbe0611307a69074d7912795e5ba72570a75c8d 685 kind=0
 leaf fn 0 "vs.macros/-defined?"
 leaf fn 1 "fn?"
 leaf fn 2 "vs.form-runtime/isNumberForm"
@@ -13,11 +14,23 @@ leaf fn 6 "vs.macros/-auto-walk-range"
 leaf fn 7 "vs.macros/-re-tag"
 leaf fn 8 "vs.form-runtime/isList"
 leaf fn 9 "vs.macros/auto-walk-list"
+leaf meta 0 "vs.macros/auto-walk-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01auto-walk-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01parallel?"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-js-obj?
 inline vs.macros/-val-eq
 type 1 [:fn [[[:any [:interop "undefined"]] :boolean] [:any [:interop "undefined"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/auto-walk-form" ["form" "parallel?"] [1 :if [2 :let "or__0" [3 :any "no-axiom not"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :call "vs.macros/-val-eq" [8 :call "vs.form-runtime/formCount" [9 :var "form"]] [10 :const 0]]]] [11 :var "form"] [12 :if [13 :call "vs.form-runtime/isVector" [14 :var "form"]] [15 :call "vs.macros/-re-tag" [16 :var "form"] [17 :call "vs.macros/-auto-walk-range" [18 :var "form"] [19 :const 0] [20 :call "vs.form-runtime/formCount" [21 :var "form"]] [22 :var "parallel?"]]] [23 :if [24 :call "vs.form-runtime/isList" [25 :var "form"]] [26 :call "vs.macros/auto-walk-list" [27 :var "form"] [28 :var "parallel?"]] [29 :var "form"]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,24 +2,43 @@ vs-record 1
 name vs.macros/-agg-stage-pure?
 source src/vs/macros.vs
 span sha256:914cda9bbfc902262ab2a27fca780ec738a1af588d35f7a29144ac72a0c9a081 736
-module fn fn.wasm sha256:4f191b37b4f8d26b4ef53bf6dfbc25d506bafa75358a99ed759055c521041729 5400 kind=1
+module fn fn.wasm sha256:59d1f6d7b09faef11383c1f618807630a24b11bb1780fa92d967cfaa61c522b9 8747 kind=1
+module meta meta.wasm sha256:0d99ff9214f17df14622abd87117f3717bad2aa5b4ad724f3e6c9dcc3bc746ed 776 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
-leaf fn 1 "vs.macros/-fnth"
-leaf fn 2 "vs.macros/-strict-eq"
-leaf fn 3 "str"
-leaf fn 4 "identity"
-leaf fn 5 "clojure.core"
-leaf fn 6 "cljs.core"
-leaf fn 7 "/"
-leaf fn 8 "vs.macros/-agg-pure-roster"
-leaf fn 9 "pure"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "vs.macros/-strict-eq"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "str"
+leaf fn 6 "identity"
+leaf fn 7 "clojure.core"
+leaf fn 8 "cljs.core"
+leaf fn 9 "/"
+leaf fn 10 "vs.macros/-agg-pure-roster"
+leaf fn 11 "pure"
+leaf meta 0 "vs.macros/-agg-stage-pure?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-agg-stage-pure?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01g"
+leaf meta 10 "\x01locals"
+leaf meta 11 "\x01defs"
+leaf meta 12 "\x01qprefix"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.macros/-agg-defs-find
 inline vs.macros/-agg-in-strs?
 inline vs.macros/-agg-local?
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2 :string] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-agg-stage-pure?" ["g" "locals" "defs" "qprefix"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :let "nm" [4 :any "no-axiom reader-symbol-name"] [5 :let "ns" [6 :any "no-axiom reader-symbol-ns"] [7 :if [8 :call "vs.macros/-agg-local?" [9 :var "locals"] [10 :var "nm"]] [11 :const :false] [12 :let "ent" [13 :if [14 :any "no-axiom nil?"] [15 :call "vs.macros/-agg-defs-find" [16 :var "defs"] [17 :any "str of other than a text and a raw number"]] [18 :if [19 :let "or__0" [20 :call "vs.macros/-val-eq" [21 :var "ns"] [22 :const :other]] [23 :if [24 :var "or__0"] [25 :var "or__0"] [26 :call "vs.macros/-val-eq" [27 :var "ns"] [28 :const :other]]]] [29 :const nil] [30 :call "vs.macros/-agg-defs-find" [31 :var "defs"] [32 :any "no-axiom str"]]]] [33 :if [34 :any "no-axiom nil?"] [35 :if [36 :let "or__0'1" [37 :any "no-axiom nil?"] [38 :if [39 :var "or__0'1"] [40 :var "or__0'1"] [41 :let "or__1" [42 :call "vs.macros/-val-eq" [43 :var "ns"] [44 :const :other]] [45 :if [46 :var "or__1"] [47 :var "or__1"] [48 :call "vs.macros/-val-eq" [49 :var "ns"] [50 :const :other]]]]]] [51 :call "vs.macros/-agg-in-strs?" [52 :call "vs.macros/-agg-pure-roster"] [53 :var "nm"]] [54 :const :false]] [55 :call "vs.macros/-val-eq" [56 :call "vs.macros/-fnth" [57 :var "ent"] [58 :const 3]] [59 :const :other]]]]]]] [60 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

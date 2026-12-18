@@ -2,13 +2,31 @@ vs-record 1
 name vs.wasm.encode/fnth-or
 source src/vs/wasm/encode.vs
 span sha256:697c51f87744d73f876b2d310769d71099dded3b3da818b3fb0d03779880c206 71
-module fn fn.wasm sha256:9af13c5997d99e1856a38593a589266c5488f46b2c3a746aa4bfd0d495d8588c 484 kind=1
-leaf fn 0 "vs.compiler-utils/form-count"
-leaf fn 1 "vs.form-runtime/formNth"
+module fn fn.wasm sha256:095200d75a1fc1b72221ac0c2fda74b730c3b1409c1c211a8c70a0f865b5422b 728 kind=1
+module meta meta.wasm sha256:a17f75e0fae1ca4ad6a01d514084eba86a60d344d41b03e0d93273945008cc45 744 kind=0
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.form-runtime/formNth"
+leaf meta 0 "vs.wasm.encode/fnth-or"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01fnth-or"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01i"
+leaf meta 11 "\x01dflt"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/form-count
 inline vs.wasm.encode/fnth
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.form-runtime/formNth"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/fnth-or" ["f" "i" "dflt"] [1 :if [2 :any "no-axiom <"] [3 :call "vs.wasm.encode/fnth" [4 :var "f"] [5 :var "i"]] [6 :var "dflt"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

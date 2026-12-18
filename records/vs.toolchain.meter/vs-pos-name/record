@@ -3,10 +3,20 @@ name vs.toolchain.meter/vs-pos-name
 source src/vs/toolchain/meter.vs
 span sha256:483bb9b02550769a58c66a00578b16ea24eab24ae3002937e60c188e146e77ba 52
 module value value.wasm sha256:4ca4137656df3779584d3111993e91e08e574438f2f63cd46a54963d353147bf 376 kind=2
+module meta meta.wasm sha256:2ea29aecb8c2e3470257900c9a51feff3afb8a24bfac14c3f8649493cb8236e2 633 kind=0
 leaf value 0 "vs.core/rt-vec-lit"
+leaf meta 0 "vs.toolchain.meter/vs-pos-name"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.toolchain.meter"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-pos-name"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 [:tuple :long :long :long :long :long :long]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.toolchain.meter/vs-pos-name" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

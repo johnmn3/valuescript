@@ -2,14 +2,26 @@ vs-record 1
 name vs.core/carrier-head
 source src/vs/core.vs
 span sha256:1c678422eb02d37979820ead76bd79c99e30c179a00076ae9e770e391af3786d 88
-module fn fn.wasm sha256:94c53d212621c57eb0d639b654936c3654ad916652afd9bd702996330c814cc0 837 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:6bfb3c3f7a9fde8f3eb326265116fd45fa35f20598de51262dc61dafd7de7376 1402 kind=1
+module meta meta.wasm sha256:87af35ee94781d77bec4376bbe34e64e8585d5d75a9df69a04d5c40cdfc4c4e3 654 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.core/lazy-force"
+leaf meta 0 "vs.core/carrier-head"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01carrier-head"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-realize
 inline vs.core/lazy-seq?
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/frame-slot-offset"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/carrier-head" ["x"] [1 :loop [["c" [2 :var "x"]]] [3 :if [4 :any "no-axiom vs.core/lazy-seq?"] [5 :recur [6 :any "no-axiom vs.core/lazy-realize"]] [7 :var "c"]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

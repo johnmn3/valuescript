@@ -2,14 +2,27 @@ vs-record 1
 name vs.jit-wasm/w5-demote-marker
 source src/vs/jit_wasm.vs
 span sha256:e2784b2537f82f539c43006a18b8eeaf964c39c0a3cb253bd17a74132a062349 45
-module fn fn.wasm sha256:65a04468e3634b9c7fdfd415acb8d8a234c7fc0b10e187b324f5acc5674e0035 539 kind=1
-leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.core/num-double"
+module fn fn.wasm sha256:c5b11937c651c4a4f416f021e3fb273dbcf7846c71fed5f7c214f51f4934e985 504 kind=1
+module meta meta.wasm sha256:c7a5a91185fe14d0fb2d8e1be2f1807b31d8cbd7d27bcbd0a1e351466944f90f 673 kind=0
+leaf fn 0 "vs.core/num-sub"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-double"
+leaf meta 0 "vs.jit-wasm/w5-demote-marker"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-demote-marker"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01slot"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [[:Arith :sub :long t0 t1]] [:fn [[t0] t1]]]
 typed 0 long>long fn$t0
 typed 1 double>double fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-demote-marker" ["slot"] [1 :any "no-axiom -"]]
-cost none :any 1
-layout value
+layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

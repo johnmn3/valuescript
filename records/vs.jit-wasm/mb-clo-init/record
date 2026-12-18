@@ -3,11 +3,23 @@ name vs.jit-wasm/mb-clo-init
 source src/vs/jit_wasm.vs
 span sha256:9ec202fbdce6250e66ef68824603b2a390c0cba5b55d6db5f81f0d92eb296976 286
 module fn fn.wasm sha256:7e6d86d175196cdaf77159673b30328936c15c8b0c1e00237e14701a6a91b740 919 kind=1
+module meta meta.wasm sha256:8b280e5af6670e13e1de5db6e5a63027bc254d3a0fbf2b4da08efd36a0e3a88c 661 kind=0
 leaf fn 0 "_wbSlab"
 leaf fn 1 "vs.jit.wasm-builder/-wasm-buffer-map-new"
+leaf meta 0 "vs.jit-wasm/mb-clo-init"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mb-clo-init"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/mb-clo-init" ["mb"] [1 :let "_" [2 :if [3 :any "op interop-prop"] [4 :let "_'1" [5 :call "vs.jit-wasm/frame-set-slot-offset" [6 :var "mb"] [7 :const 38] [8 :call "vs.jit.wasm-builder/-wasm-buffer-map-new" [9 :const 4]]] [10 :let "_'2" [11 :call "vs.jit-wasm/frame-set-slot-offset" [12 :var "mb"] [13 :const 5] [14 :call "vs.jit.wasm-builder/-wasm-buffer-map-new" [15 :const 4]]] [16 :let "_'3" [17 :call "vs.jit-wasm/frame-set-slot-offset" [18 :var "mb"] [19 :const 39] [20 :const nil]] [21 :call "vs.jit-wasm/frame-set-slot-offset" [22 :var "mb"] [23 :const 17] [24 :const nil]]]]] [25 :const nil]] [26 :const nil]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

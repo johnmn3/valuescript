@@ -3,6 +3,7 @@ name vs.analyzer/vs-quote
 source src/vs/analyzer.vs
 span sha256:4d2a5d9c0e8bd99ccf6162d468e989fb244fa2335b3f0e2509049171d68b99b7 547
 module fn fn.wasm sha256:77ea96313d65e53a8b8f8c11cd10f82a85006c740a002648f74050ae2b04b8d2 1711 kind=1
+module meta meta.wasm sha256:4126576d43c8943a709875caff623e84b8603bb6bbdd2d867a5f624b27afdd7e 701 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/quote-meta-wrap"
 leaf fn 2 "vs.analyzer/vs-analyze"
@@ -12,9 +13,23 @@ leaf fn 5 "vs.analyzer/vs-analyze-literal"
 leaf fn 6 "vs.analyzer/form-set?"
 leaf fn 7 "vs.analyzer/quote-built-num?"
 leaf fn 8 "vs.analyzer/quote-built"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil :string] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "make-quote-node"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-quote" ["form" "scope" "ns" "opts"] [1 :let "raw" [2 :any "no-axiom form-nth"] [3 :let "qm" [4 :call "vs.analyzer/quote-meta-wrap" [5 :var "raw"] [6 :var "ns"]] [7 :if [8 :var "qm"] [9 :call "vs.analyzer/vs-analyze" [10 :var "qm"] [11 :var "scope"] [12 :var "ns"] [13 :var "opts"]] [14 :let "datum" [15 :call "vs.analyzer/auto-kw-normalize" [16 :call "vs.analyzer/sq-normalize" [17 :var "raw"] [18 :var "ns"]] [19 :var "ns"]] [20 :let "lit" [21 :call "vs.analyzer/vs-analyze-literal" [22 :var "datum"] [23 :var "scope"] [24 :var "ns"] [25 :var "opts"]] [26 :if [27 :any "no-axiom not"] [28 :var "lit"] [29 :if [30 :if [31 :let "or__0" [32 :any "no-axiom form-list?"] [33 :if [34 :var "or__0"] [35 :var "or__0"] [36 :let "or__1" [37 :any "no-axiom form-vector?"] [38 :if [39 :var "or__1"] [40 :var "or__1"] [41 :let "or__2" [42 :any "no-axiom form-map?"] [43 :if [44 :var "or__2"] [45 :var "or__2"] [46 :call "vs.analyzer/form-set?" [47 :var "datum"]]]]]]]] [48 :call "vs.analyzer/quote-built-num?" [49 :var "datum"] [50 :var "ns"]] [51 :const :false]] [52 :call "vs.analyzer/vs-analyze" [53 :call "vs.analyzer/quote-built" [54 :var "datum"]] [55 :var "scope"] [56 :var "ns"] [57 :var "opts"]] [58 :any "no-axiom make-quote-node"]]]]]]]]]
-cost none :any 2
+leaf meta 0 "vs.analyzer/vs-quote"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-quote"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01opts"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "make-quote-node"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

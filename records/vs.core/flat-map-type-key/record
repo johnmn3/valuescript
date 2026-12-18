@@ -1,23 +1,37 @@
 vs-record 1
 name vs.core/flat-map-type-key
 source src/vs/core.vs
-span sha256:6c4b9e12b4bd790453039ab3bc26160e73d6f8c23fcc1c658348ff3be0eb1b1e 253
-module fn fn.wasm sha256:c4605f448cbfd2c44c45dc806c580df9e9c5e07ce36fe14306c361cc6fbbe8e8 2263 kind=1
-leaf fn 0 "mmap/u16"
-leaf fn 1 "values-equal"
-leaf fn 2 "mmap/i32"
-leaf fn 3 "mmap/u8"
-leaf fn 4 "vs.core/rt-ssub"
-leaf fn 5 "vs.core/rt-nil"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-double"
+span sha256:505a6137135f31327a5793b961d2f1ba6b4bcb0c18bc5206644ddb86fc4909b0 269
+module fn fn.wasm sha256:f0ad5022685c180f0851f22dc15364164c6e45076447a188f5c7d93011180e5c 2673 kind=1
+module meta meta.wasm sha256:e980fd78e215cac6eeb61141fa3cac165d45408c138654d87eecdd4afdf43365 680 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/rt-ssub"
+leaf fn 2 "vs.core/rt-nil"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "mmap/u16"
+leaf fn 5 "mmap/i32"
+leaf fn 6 "mmap/u8"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.core/num-double"
+leaf meta 0 "vs.core/flat-map-type-key"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01flat-map-type-key"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01chunk"
+leaf meta 10 "\x01b"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/flat-varint-at
 inline vs.core/flat-varint-len
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t1 :long t5] [:Arith :add t1 [:any [:no-summary "mmap/i32"]] t2] [:Arith :add t2 :long t3] [:Arith :add t3 :long t4]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-ssub"]]]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/flat-map-type-key" ["chunk" "b"] [1 :if [2 :any "no-axiom ="] [3 :let "tt" [4 :call "mmap/i32" [5 :any "no-axiom +"]] [6 :let "kl" [7 :any "no-axiom vs.core/flat-varint-at"] [8 :let "k0" [9 :any "no-axiom +"] [10 :any "no-axiom vs.core/rt-ssub"]]]] [11 :any "no-axiom vs.core/rt-nil"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,5 +1,11 @@
+clojure.core/merge
 form-nth
+list
 vs.analyzer/reader-accum-new
 vs.analyzer/sq-expand
 vs.analyzer/vs-analyze
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

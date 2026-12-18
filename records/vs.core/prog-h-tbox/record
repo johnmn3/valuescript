@@ -1,31 +1,44 @@
 vs-record 1
 name vs.core/prog-h-tbox
 source src/vs/core.vs
-span sha256:7d4deb0d3480c49f282781713659784ae3a60df3cd4d597613336e00a1019790 543
-module fn fn.wasm sha256:1e2f5a6d1e47ac1ba5f496469ba3f26bd13014064b170ca2702c1acd42dc6567 1072 kind=1
+span sha256:aa90fd7be96414a52edf76f70e6746da549cd46dc5ce3a4faede40f73b037c8d 623
+module fn fn.wasm sha256:0a9b1c9639c4af06968ea3b88fc0c4eb433be57ba07c14abd667e910adc20d30 1164 kind=1
+module meta meta.wasm sha256:dfc6ca189951daa28432acdb57aa71e926d3aca855d18f093b52a390dcd18bca 652 kind=0
 leaf fn 0 "vs.core/prog-h-bind-frame"
-leaf fn 1 "vs.core/rt-nil"
-leaf fn 2 "vs.core/rt-bind-fid"
-leaf fn 3 "vs.core/rt-var-name"
-leaf fn 4 " vs-tbox "
-leaf fn 5 "vs.core/prog-h-str1"
-leaf fn 6 "vs.core/rt-scat"
-leaf fn 7 "/"
-leaf fn 8 "vs.core/rt-var-find"
-leaf fn 9 "vs.core/rt-nil?"
-leaf fn 10 "\x02:vs-type"
-leaf fn 11 "clojure.lang.Var$TBox"
-leaf fn 12 "\x02:var"
-leaf fn 13 "vs.core/rt-kvmap-own"
-leaf fn 14 " vs-tbox-keys "
-leaf fn 15 "vs.core/rt-var-set!"
-leaf fn 16 "vs.core/prog--conj"
-leaf fn 17 " vs-tbox?"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/rt-nil"
+leaf fn 3 "vs.core/rt-bind-fid"
+leaf fn 4 "vs.core/rt-var-name"
+leaf fn 5 " vs-tbox "
+leaf fn 6 "vs.core/prog-h-str1"
+leaf fn 7 "vs.core/rt-scat"
+leaf fn 8 "/"
+leaf fn 9 "vs.core/rt-var-find"
+leaf fn 10 "vs.core/rt-nil?"
+leaf fn 11 "\x02:vs-type"
+leaf fn 12 "clojure.lang.Var$TBox"
+leaf fn 13 "\x02:var"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 " vs-tbox-keys "
+leaf fn 16 "vs.core/rt-var-set!"
+leaf fn 17 "vs.core/prog--conj"
+leaf fn 18 " vs-tbox?"
+leaf meta 0 "vs.core/prog-h-tbox"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-tbox"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-tbox-key
 inline vs.core/prog-h-tbox-keys-key
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-nil"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-tbox" ["v"] [1 :let "j" [2 :any "no-axiom vs.core/prog-h-bind-frame"] [3 :if [4 :any "no-axiom <"] [5 :any "no-axiom vs.core/rt-nil"] [6 :let "fid" [7 :any "no-axiom vs.core/rt-bind-fid"] [8 :let "k" [9 :any "no-axiom vs.core/prog-h-tbox-key"] [10 :let "b" [11 :any "no-axiom vs.core/rt-var-find"] [12 :if [13 :any "no-axiom vs.core/rt-nil?"] [14 :let "b1" [15 :op "map" ["any" "any" "any" "any"] [16 :const :kw] [17 :const :other] [18 :const :kw] [19 :var "v"]] [20 :let "kk" [21 :any "no-axiom vs.core/prog-h-tbox-keys-key"] [22 :let "ks" [23 :any "no-axiom vs.core/rt-var-find"] [24 :let "_" [25 :any "no-axiom vs.core/rt-var-set!"] [26 :let "_'1" [27 :any "no-axiom vs.core/rt-var-set!"] [28 :let "_'2" [29 :any "no-axiom vs.core/rt-var-set!"] [30 :var "b1"]]]]]]] [31 :var "b"]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,23 +1,38 @@
 vs-record 1
 name vs.core/prog--sorted-map-by--&
 source src/vs/core.vs
-span sha256:7eef411b6778160f45a4ca3a29eac5a8f3c12c269a237baaef12ded175d7c917 307
-module fn fn.wasm sha256:03e2c3deb04c942fdd272a22e3620acfd30b8734d9718123a5f5b8f5b897c65b 1198 kind=1
+span sha256:5eda25b7f0d6a58257b99da437409fc9bc57395bf4aeb7fdfd5eac6bbf84ed2c 371
+module fn fn.wasm sha256:acfaac8f95a34f51ee09f0fef5c7f5bb5ec683d6e80e8e11f78569b7dd282a14 1677 kind=1
+module meta meta.wasm sha256:6601b64d08a5791092245917fa4fb7834a8931423cf69174671b94891ae76436 674 kind=0
 leaf fn 0 "vs.core/rt-vcount"
-leaf fn 1 "vs.core/prog--even?"
-leaf fn 2 "vs.core/rt-sorted-map0"
-leaf fn 3 "vs.core/rt-seqat"
-leaf fn 4 "vs.core/rt-sorted-by"
-leaf fn 5 "vs.core/rt-passoc"
-leaf fn 6 "java.lang.IllegalArgumentException"
-leaf fn 7 "No value supplied for key: "
-leaf fn 8 "vs.core/prog--str--2"
-leaf fn 9 "vs.core/prog-h-throwable"
-leaf fn 10 "throw-error"
+leaf fn 1 "vs.core/num-sub"
+leaf fn 2 "vs.core/prog--even?"
+leaf fn 3 "vs.core/rt-sorted-map0"
+leaf fn 4 "vs.core/rt-seqat"
+leaf fn 5 "vs.core/rt-sorted-by"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/rt-passoc"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "java.lang.IllegalArgumentException"
+leaf fn 10 "No value supplied for key: "
+leaf fn 11 "vs.core/prog--str--2"
+leaf fn 12 "vs.core/prog-h-throwable"
+leaf fn 13 "throw-error"
+leaf meta 0 "vs.core/prog--sorted-map-by--&"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--sorted-map-by--&"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-coll-sorted-odd
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/rt-sorted-by"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--sorted-map-by--&" ["v"] [1 :let "n" [2 :any "no-axiom vs.core/rt-vcount"] [3 :if [4 :any "no-axiom vs.core/prog--even?"] [5 :loop [["i" [6 :const 1]] ["m" [7 :any "no-axiom vs.core/rt-sorted-by"]]] [8 :if [9 :any "no-axiom <"] [10 :recur [11 :any "no-axiom +"] [12 :any "no-axiom vs.core/rt-passoc"]] [13 :var "m"]]] [14 :any "no-axiom vs.core/prog-h-coll-sorted-odd"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,16 +2,28 @@ vs-record 1
 name vs.analyzer/lu-sup-op?
 source src/vs/analyzer.vs
 span sha256:92cc4292b4a967a0080571d6351dcf80426ea140d30376a7f76c4b5d18ef0230 93
-module fn fn.wasm sha256:42d7eb977f470c7ede2ac648c4456e64dd2f86902a7e16ccdb2f14b3649949ba 793 kind=1
+module fn fn.wasm sha256:f6bc5c97d710bed0ff21429e168e9dd89a552b45b8da31b8279cd89347d4695e 829 kind=1
+module meta meta.wasm sha256:af767613a5b5bcd920b7f871314e17528f954a281af09c32ad5b6e6cad559923 658 kind=0
 leaf fn 0 "assoc"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "conj"
 leaf fn 3 "dissoc"
 leaf fn 4 "disj"
 leaf fn 5 "pop"
+leaf meta 0 "vs.analyzer/lu-sup-op?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lu-sup-op?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/lu-sup-op?" ["n"] [1 :let "or__0" [2 :any "no-axiom ="] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom ="] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :let "or__2" [12 :any "no-axiom ="] [13 :if [14 :var "or__2"] [15 :var "or__2"] [16 :let "or__3" [17 :any "no-axiom ="] [18 :if [19 :var "or__3"] [20 :var "or__3"] [21 :any "no-axiom ="]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

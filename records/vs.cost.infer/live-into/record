@@ -2,13 +2,14 @@ vs-record 1
 name vs.cost.infer/live-into
 source src/vs/cost/infer.vs
 span sha256:f7a279ab2ede5d5f0a3b398206ccc6f516293fab414a244c46cdba88e4ea9be2 192
-module fn fn.wasm sha256:9c3821ae4eb718f1671f694facce801793d7e1bf2488b3e584a285d2de6eb486 918 kind=1
+module fn fn.wasm sha256:97ebf0edbf9d347c9ff0ad253006e6a7598e560c2635a15fa655324eff008933 1398 kind=1
 module clo-c28225810718fa5e clo-c28225810718fa5e.wasm sha256:b1ff8db7475575a832fe472389b45557450f1b47bd02d7a42f8bfbef4fe9780d 358 kind=1 cid=clo-c28225810718fa5e capc=1 argc=2
+module meta meta.wasm sha256:dd420bd0b01a54837d5bef9aed2cc47e2634164283a56693760221f341146301 878 kind=0
 leaf fn 0 "clo-c28225810718fa5e"
 leaf fn 1 "conj"
 leaf fn 2 "\x02:if"
 leaf fn 3 "second"
-leaf fn 4 "values-equal"
+leaf fn 4 "identical?"
 leaf fn 5 "nth"
 leaf fn 6 "vs.cost.infer/tv"
 leaf fn 7 "\x02:true"
@@ -16,10 +17,27 @@ leaf fn 8 "\x02:false"
 leaf fn 9 "vs.cost.infer/kids"
 leaf fn 10 "reduce"
 leaf clo-c28225810718fa5e 0 "vs.cost.infer/live-into"
+leaf meta 0 "vs.cost.infer/live-into"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01live-into"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "acc and n's nodes in all-nodes' order, less those of an arm a decided test never runs (arms)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ctx"
+leaf meta 12 "\x01acc"
+leaf meta 13 "\x01n"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/arms
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Get t0 [:key :axioms] t6] [:Get t0 [:key :dom] t1] [:Get t1 :none t2] [:Get t3 [:key :false-of] [:or :nil t4]] [:Get t3 [:key :true-of] [:or :nil t5]] [:Get t6 [:tuple :none :none] t3] [:Join t2 [:or :nil :string] :string] [:Join t4 [:tuple] t7] [:Join t5 [:tuple] t8] [:Seqable t7 t9] [:Seqable t8 t10]] [:fn [[t0 :none [:any :union-width]] :none]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/live-into" ["ctx" "acc" "n"] [1 :any "no-axiom reduce"]]
-cost none :any 1
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Get t0 [:key :axioms] t6] [:Get t0 [:key :dom] t1] [:Get t1 :none t2] [:Get t3 [:key :false-of] [:or :nil t4]] [:Get t3 [:key :true-of] [:or :nil t5]] [:Get t6 [:tuple :none :none] t3] [:Join t4 [:tuple] t7] [:Join t5 [:tuple] t8] [:Seqable t7 t9] [:Seqable t8 t10]] [:fn [[t0 :none [:any :union-width]] :none]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

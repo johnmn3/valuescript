@@ -1,24 +1,24 @@
 == fn
 vs-pos 1 relative
-b0+23 2 2 15 2 46
-b0+29 2 2 3 6 103
-b0+31 2 3 56 3 73
-b0+63 2 3 41 3 110 vs.analyzer/accumulator-3
-b0+65 2 3 74 3 91
-b0+97 2 3 41 3 110 vs.analyzer/accumulator-3
-b0+99 2 3 92 3 109
-b0+131 2 3 41 3 110 vs.analyzer/accumulator-3
-b0+155 2 3 26 4 85 vs.analyzer/__vs-jsConcat
-b0+157 2 4 53 4 81
-b0+173 2 4 41 4 84 vs.analyzer/form-slice
-b0+590 2 3 26 4 85 vs.analyzer/__vs-jsConcat
-b0+1124 2 3 15 4 86
-b0+1128 2 2 3 6 103
-b0+1130 2 5 40 5 63
-b0+1140 2 5 5 6 102
-b0+1142 2 5 74 5 97
-b0+1152 2 5 5 6 102
-b0+1154 2 6 46 6 74
-b0+1170 2 6 75 6 101
-b0+1176 2 5 5 6 102
-b0+1180 0 0 0 0 0
+b0+39 2 2 15 2 46
+b0+45 2 2 3 6 103
+b0+47 2 3 68 3 85
+b0+79 2 3 53 3 122 vs.analyzer/accumulator-3
+b0+81 2 3 86 3 103
+b0+113 2 3 53 3 122 vs.analyzer/accumulator-3
+b0+115 2 3 104 3 121
+b0+147 2 3 53 3 122 vs.analyzer/accumulator-3
+b0+171 2 3 38 4 85 vs.analyzer/__vs-jsConcat
+b0+173 2 4 53 4 81
+b0+189 2 4 41 4 84 vs.analyzer/form-slice
+b0+799 2 3 38 4 85 vs.analyzer/__vs-jsConcat
+b0+1719 2 3 15 4 86
+b0+1723 2 2 3 6 103
+b0+1725 2 5 40 5 63
+b0+1735 2 5 5 6 102
+b0+1737 2 5 74 5 97
+b0+1747 2 5 5 6 102
+b0+1749 2 6 46 6 74
+b0+1765 2 6 75 6 101
+b0+1771 2 5 5 6 102
+b0+1775 0 0 0 0 0

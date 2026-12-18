@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/mx-defmacro-arity
 source src/vs/analyzer.vs
-span sha256:faf1b05111fdbeb72f7ed53fd3ebb74245f038c78ce41e4c95a4794e221ac624 513
-module fn fn.wasm sha256:526be367c00b8b11d08e67a8256890421761f519ac1c0e2f204a524c228a8f6f 1188 kind=1
+span sha256:8dabaf5fbafdce2d734866fb193e8b347030edb44dbb9dfe047b46eaf9a49cd4 537
+module fn fn.wasm sha256:4bb24ce6a0db6c6273a7e8b85fe6ec7081f94b1fd71dad1c4c89379e0b7b12bf 1635 kind=1
+module meta meta.wasm sha256:3018151b4e6fa1a123f5185235524ae2b23267e16ac65c2a657f5e74ef3d9004 672 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "&form"
 leaf fn 2 "vs.reader-host/sym"
@@ -10,14 +11,27 @@ leaf fn 3 "&env"
 leaf fn 4 "vs.analyzer/reader-accum-new"
 leaf fn 5 "vs.analyzer/reader-accum-push"
 leaf fn 6 "form-count"
-leaf fn 7 "vs.analyzer/make-vector"
-leaf fn 8 "vs.analyzer/make-list"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.analyzer/make-vector"
+leaf fn 10 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/mx-defmacro-arity"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mx-defmacro-arity"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01d"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/mx-acc-onto
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/mx-defmacro-arity" ["d"] [1 :let "ps" [2 :any "no-axiom form-nth"] [3 :call "vs.analyzer/make-list" [4 :call "vs.analyzer/mx-acc-onto" [5 :call "vs.analyzer/accumulator-1" [6 :call "vs.analyzer/make-vector" [7 :call "vs.analyzer/mx-acc-onto" [8 :call "vs.analyzer/accumulator-2" [9 :call "vs.reader-host/sym" [10 :const :other] [11 :const nil]] [12 :call "vs.reader-host/sym" [13 :const :other] [14 :const nil]]] [15 :var "ps"] [16 :const 0] [17 :any "no-axiom form-count"]]]] [18 :var "d"] [19 :const 1] [20 :any "no-axiom form-count"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

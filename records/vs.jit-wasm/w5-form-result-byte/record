@@ -3,16 +3,28 @@ name vs.jit-wasm/w5-form-result-byte
 source src/vs/jit_wasm.vs
 span sha256:9df1cb5c91f883a44bc66bfd3bc4e89340543045d9ed31d57abb71eb3c9d4376 67
 module fn fn.wasm sha256:24bf14be5dabebc4ce62cc45ce06a38d1ab3d8a11fa07245ed91efad19509a6f 951 kind=1
+module meta meta.wasm sha256:27b6bd5f9ecbc3c7149ddab5a20883c825048153f34f76aed9636940edfbe6cf 679 kind=0
 leaf fn 0 "vs.jit-wasm/-ACC-CAP0"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.jit-wasm/-ACC-VEC-TK"
 leaf fn 3 "vs.jit-wasm/frame-create"
 leaf fn 4 "vs.jit-wasm/-ACCB-TK"
 leaf fn 5 "vs.jit-wasm/w5-value-mt"
+leaf meta 0 "vs.jit-wasm/w5-form-result-byte"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-form-result-byte"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-env-empty
 type 1 [:fn [[[:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-form-result-byte" ["node"] [1 :call "vs.jit-wasm/w5-value-mt" [2 :var "node"] [3 :call "vs.jit-wasm/w5-env-empty"]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

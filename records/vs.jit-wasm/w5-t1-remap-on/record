@@ -1,19 +1,30 @@
 vs-record 1
 name vs.jit-wasm/w5-t1-remap-on
 source src/vs/jit_wasm.vs
-span sha256:75eb3804c105cba6568a584b915020cc82d8310a0aa25d39dd7eebc0a4624096 304
-module fn fn.wasm sha256:eea504dbdd6af044947a3f57294d0e9f2706d149e7fde86144a66c7eb901950b 839 kind=1
+span sha256:3690154769027df71642973f1660485a60a9f1f2b8c1a145e6df87eac97c1cc7 278
+module fn fn.wasm sha256:276739918711cbb925a88878cdfd6d58ab0a1ad0c7c44812d407a8629331a0a4 609 kind=1
+module meta meta.wasm sha256:53155f9339e9964103e0a8720e6fc06f2d0c2a090d254d0bb09b1b7b31a57bcd 695 kind=0
 leaf fn 0 "_slotRemap"
 leaf fn 1 "vs.jit-wasm/windex"
-leaf fn 2 "vs.jit-wasm/mb-set-remap"
-leaf fn 3 "vs.jit.wasm-builder/-wasm-buffer-absent?"
-leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "vs.core/num-double"
-type 1 [:all [t0 t1 t2] [[:Arith :add t1 :double :long] [:Arith :add t2 :double :long]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-map-get-or"]]]]]
-typed 0 any,long,long>any fn$t0
-typed 1 any,double,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-t1-remap-on" ["mb" "s" "carry"] [1 :let "m0" [2 :any "op interop-prop"] [3 :let "old" [4 :call "vs.jit-wasm/windex" [5 :var "mb"] [6 :var "s"]] [7 :let "_" [8 :call "vs.jit-wasm/mb-set-remap" [9 :var "mb"] [10 :any "no-axiom bit-or"] [11 :any "no-axiom bit-or"]] [12 :if [13 :call "vs.jit.wasm-builder/-wasm-buffer-absent?" [14 :var "m0"]] [15 :const -1] [16 :var "old"]]]]]]
-cost none :any 2
+leaf fn 2 "vs.core/num-int"
+leaf fn 3 "vs.jit-wasm/mb-set-remap"
+leaf fn 4 "vs.jit.wasm-builder/-wasm-buffer-absent?"
+leaf meta 0 "vs.jit-wasm/w5-t1-remap-on"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-t1-remap-on"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01s"
+leaf meta 11 "\x01carry"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

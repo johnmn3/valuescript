@@ -3,13 +3,25 @@ name vs.analyzer/eo-arity-text
 source src/vs/analyzer.vs
 span sha256:9a6f34b81565e27867ce702728b218e73d8b8d792b00519c6b74b911cfd9b8d7 62
 module fn fn.wasm sha256:7f082c6783fe13f3836cef142837191cce1682f52d9a7185fc4e2d841b3449dd 463 kind=1
+module meta meta.wasm sha256:9a2e417d63958d6a2a8381f0ff1bcb2d85156fb4c525744fc0a847f585bef740 664 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "+"
 leaf fn 2 ""
 leaf fn 3 "str"
+leaf meta 0 "vs.analyzer/eo-arity-text"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-arity-text"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01e"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [[:Seqable t0 :string]] [:fn [[t0] :string]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-arity-text" ["e"] [1 :any "str of other than a text and a raw number"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

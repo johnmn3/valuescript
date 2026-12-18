@@ -1,10 +1,11 @@
 vs-record 1
 name vs.core/prog-h-struct-get
 source src/vs/core.vs
-span sha256:3942f8bfebd014c5ada2657d4a272c09c7c4fada039f2e9aaf405b1de1c0f072 305
-module fn fn.wasm sha256:a21ca05ec711d9cba513061dc4c4a7608067f14f9d1db9a8723888f30bfa4c93 1290 kind=1
+span sha256:f8a325fd581acd6fc5f0cf0faf360f51f3c6c4a67feb3050f2e3ac61d074e41e 337
+module fn fn.wasm sha256:73e060ff9b8398cf4f94f72314a5f38d3eec36d85fb090d7fa95e44faa58bd8c 1621 kind=1
+module meta meta.wasm sha256:5ced431b55c70b9e6823f27fc0d26389d9190e2e43f779453d3475e338ce66a2 696 kind=0
 leaf fn 0 "\x02:vs-type"
-leaf fn 1 "values-equal"
+leaf fn 1 "identical?"
 leaf fn 2 "vs.core/prog-h-struct-entry"
 leaf fn 3 "vs.core/rt-nil?"
 leaf fn 4 "vs.core/rt-nil"
@@ -15,12 +16,26 @@ leaf fn 8 "vs.core/rt-str?"
 leaf fn 9 "vs.core/rt-kw?"
 leaf fn 10 "vs.core/prog--name--1"
 leaf fn 11 "vs.core/rt-struct-index"
-leaf fn 12 "vs.core/rt-struct-get"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "vs.core/rt-struct-get"
+leaf meta 0 "vs.core/prog-h-struct-get"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-struct-get"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01k"
+leaf meta 11 "\x01not-found"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-struct-key
 inline vs.core/prog-h-struct-type
 type 1 [:all [t0 t1] [] [:fn [[[:any :recursive-type] t0 t1] [:any [:no-summary "vs.core/rt-nil"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-struct-get" ["s" "k" "not-found"] [1 :if [2 :any "no-axiom ="] [3 :any "no-axiom vs.core/prog-h-struct-type"] [4 :let "kn" [5 :if [6 :any "no-axiom vs.core/rt-rec-struct?"] [7 :any "no-axiom vs.core/prog-h-rec-key"] [8 :any "no-axiom vs.core/prog-h-struct-key"]] [9 :if [10 :any "no-axiom vs.core/rt-nil?"] [11 :var "not-found"] [12 :let "i" [13 :any "no-axiom vs.core/rt-struct-index"] [14 :if [15 :any "no-axiom <"] [16 :var "not-found"] [17 :any "no-axiom vs.core/rt-struct-get"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

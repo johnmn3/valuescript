@@ -1,17 +1,30 @@
 vs-record 1
 name vs.core/prog-h-lin-map?
 source src/vs/core.vs
-span sha256:88a60be926eedb563dfdf212b58b5cd04d3f2535f701e3ec45986b5591137098 183
-module fn fn.wasm sha256:c9ddca78c9f920406dce3dd9b5b832e2bb2b03f9bb5456b8a7cc5631aeecf5d8 961 kind=1
+span sha256:76f7ce16d3a5d62c9c77734ac12758925d3adb603e3e72aff0c94a7742cf19b2 215
+module fn fn.wasm sha256:17443bdaae442021f79f0d6e9617bf8dc8bfa1a70edbea87253e8faa46080153 1265 kind=1
+module meta meta.wasm sha256:18f60b98f8e504735b927a3b97c004bfb16364c249c5b0d7b551c1a0c856ce53 660 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-set?"
 leaf fn 2 "vs.core/rt-transient?"
 leaf fn 3 "vs.core/rt-typed-kind"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.core/prog-h-host-obj?"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.core/prog-h-host-obj?"
+leaf meta 0 "vs.core/prog-h-lin-map?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-lin-map?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-lin-map?" ["a"] [1 :if [2 :op "rt-map?" ["any"] [3 :var "a"]] [4 :if [5 :any "no-axiom vs.core/rt-set?"] [6 :const :false] [7 :if [8 :any "no-axiom vs.core/rt-transient?"] [9 :const :false] [10 :if [11 :any "no-axiom ="] [12 :if [13 :any "no-axiom vs.core/prog-h-host-obj?"] [14 :const :false] [15 :const :true]] [16 :const :false]]]] [17 :const :false]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

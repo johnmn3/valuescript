@@ -2,14 +2,30 @@ vs-record 1
 name vs.macros/-last-segment
 source src/vs/macros.vs
 span sha256:fd76b8e65fd634af3da1b50e430bbd8e1d5a9ab4ce76fd2145ac17a544568260 92
-module fn fn.wasm sha256:d1ab5fe3cedf2b7a35c95e31b875aa35c17224519c6fc5801dbb6d20712e3efd 509 kind=1
+module fn fn.wasm sha256:b311b911bfacfdb251a82b1c008c58d97b3468b64793e45b8a47aacdc322924b 551 kind=1
+module meta meta.wasm sha256:d16c4d470587890db351e1df260878ddcc4038b4e15c55c223f2487244a2a1cc 719 kind=0
 leaf fn 0 "lastIndexOf"
 leaf fn 1 "/"
-leaf fn 2 "slice"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "slice"
+leaf fn 4 "vs.core/num-add"
+leaf meta 0 "vs.macros/-last-segment"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-last-segment"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "slice"]]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-last-segment" ["n"] [1 :let "i" [2 :any "op interop"] [3 :if [4 :any "no-axiom <"] [5 :var "n"] [6 :any "op interop"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

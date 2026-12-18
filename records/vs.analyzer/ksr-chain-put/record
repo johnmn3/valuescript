@@ -1,17 +1,33 @@
 vs-record 1
 name vs.analyzer/ksr-chain-put
 source src/vs/analyzer.vs
-span sha256:a5d9dc574c9048b0604486362a98cb848b166584ccf3ceb6d94452b610154402 267
-module fn fn.wasm sha256:e104b8a557eb784f40efc58aa072cd1a93cb7ea4327452558edbc77ab923702a 903 kind=1
+span sha256:acf6142956ce1a50aec12367e368da61ee767ee3e5c8b07b6fd576ea27a2a23e 303
+module fn fn.wasm sha256:0647772b6a584f5ce129fa4536194efeb77cb407586e336dbf22cd58f68058d6 1939 kind=1
+module meta meta.wasm sha256:d5e532b62cdcaf224100bc2d3da29e7acec1b234ac7ee3ef531de3ed6d709eaa 694 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-new"
-leaf fn 1 "form-count"
-leaf fn 2 "values-equal"
-leaf fn 3 "js-nth"
-leaf fn 4 "vs.analyzer/reader-accum-push"
-leaf fn 5 "vs.analyzer/make-vector"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "form-count"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/reader-accum-push"
+leaf fn 6 "vs.analyzer/make-vector"
+leaf fn 7 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/ksr-chain-put"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ksr-chain-put"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01chain"
+leaf meta 10 "\x01idx"
+leaf meta 11 "\x01v"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ksr-chain-put" ["chain" "idx" "v"] [1 :call "vs.analyzer/make-vector" [2 :loop [["i" [3 :const 0]] ["a" [4 :call "vs.analyzer/reader-accum-new"]]] [5 :if [6 :any "no-axiom <"] [7 :recur [8 :any "no-axiom +"] [9 :call "vs.analyzer/reader-accum-push" [10 :var "a"] [11 :if [12 :any "no-axiom ="] [13 :var "v"] [14 :any "no-axiom form-nth"]]]] [15 :var "a"]]]]]
-cost none :callee 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,35 +1,51 @@
 vs-record 1
 name vs.core/prog-h-xfseqn
 source src/vs/core.vs
-span sha256:a872fc2bec92cd680d7481c2478eb436c985b562c5da72d659b1198cd330845b 821
-module fn fn.wasm sha256:f5fc711bd67c10e8d3d25cac1edbb314e6091068cca3e4f7581301beaefbdbd1 1772 kind=1
+span sha256:233ad4552bb01711708f902e5ee9ea5f511584f90b63b4f5ca6b50be8831ac62 941
+module fn fn.wasm sha256:c7852723d57d00131359dd1a08e1ff6cf062c2651243bc6ed7f21c166bb858e5 3159 kind=1
 module clo-8922efcb6ede3c8d clo-8922efcb6ede3c8d.wasm sha256:ddf51f5417b267635f14c1cb516ef7a7aa3a7e10f64c4d49baccefb07e2039c3 313 kind=1 cid=clo-8922efcb6ede3c8d capc=0 argc=1
+module meta meta.wasm sha256:af92306387f181841f206af493367b40a2f4cf9fed50db471fe9289ada0613d1 670 kind=0
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-xf-kind"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.core/rt-accnew"
-leaf fn 4 "vs.core/rt-seqn"
-leaf fn 5 "clo-8922efcb6ede3c8d"
-leaf fn 6 "vs.core/rt-xf-new"
-leaf fn 7 "vs.core/rt-accpush"
-leaf fn 8 "vs.core/rt-xf-arg"
-leaf fn 9 "vs.core/prog-h-hof-lzmapn"
-leaf fn 10 "vs.core/prog--sequence--2"
-leaf fn 11 "vs.core/rt-vcount"
-leaf fn 12 "vs.core/prog--seq"
-leaf fn 13 "vs.core/rt-nil?"
-leaf fn 14 "vs.core/rt-list0"
-leaf fn 15 "clojure.lang.ArityException"
-leaf fn 16 "Wrong number of args ("
-leaf fn 17 ") passed to: clojure.core/"
-leaf fn 18 "vs.core/prog-h-xfname"
-leaf fn 19 "/fn"
-leaf fn 20 "str"
-leaf fn 21 "vs.core/prog-h-throwable"
-leaf fn 22 "throw-error"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.core/rt-accnew"
+leaf fn 5 "vs.core/rt-seqn"
+leaf fn 6 "clo-8922efcb6ede3c8d"
+leaf fn 7 "vs.core/rt-xf-new"
+leaf fn 8 "vs.core/rt-accpush"
+leaf fn 9 "vs.core/rt-xf-arg"
+leaf fn 10 "vs.core/prog-h-hof-lzmapn"
+leaf fn 11 "vs.core/prog--sequence--2"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "vs.core/rt-vcount"
+leaf fn 14 "vs.core/prog--seq"
+leaf fn 15 "vs.core/rt-nil?"
+leaf fn 16 "vs.core/rt-list0"
+leaf fn 17 "clojure.lang.ArityException"
+leaf fn 18 "Wrong number of args ("
+leaf fn 19 "vs.core/num-add"
+leaf fn 20 ") passed to: clojure.core/"
+leaf fn 21 "vs.core/prog-h-xfname"
+leaf fn 22 "/fn"
+leaf fn 23 "str"
+leaf fn 24 "vs.core/prog-h-throwable"
+leaf fn 25 "throw-error"
+leaf meta 0 "vs.core/prog-h-xfseqn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-xfseqn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sg"
+leaf meta 10 "\x01cs"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.core/rt-vec0"]]] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-xfseqn" ["sg" "cs"] [1 :let "d" [2 :any "no-axiom vs.core/rt-seqat"] [3 :let "kd" [4 :any "no-axiom vs.core/rt-xf-kind"] [5 :if [6 :if [7 :any "no-axiom ="] [8 :const :true] [9 :any "no-axiom ="]] [10 :let "h" [11 :any "no-axiom vs.core/rt-accnew"] [12 :let "m" [13 :any "no-axiom vs.core/rt-seqn"] [14 :let "_" [15 :if [16 :any "no-axiom ="] [17 :any "no-axiom vs.core/rt-accpush"] [18 :var "h"]] [19 :loop [["j" [20 :const 1]]] [21 :if [22 :any "no-axiom <"] [23 :let "_'1" [24 :any "no-axiom vs.core/rt-accpush"] [25 :recur [26 :any "no-axiom +"]]] [27 :any "no-axiom vs.core/prog--sequence--2"]]]]]] [28 :loop [["j'1" [29 :const 0]]] [30 :if [31 :any "no-axiom <"] [32 :if [33 :any "no-axiom vs.core/rt-nil?"] [34 :any "no-axiom vs.core/rt-list0"] [35 :recur [36 :any "no-axiom +"]]] [37 :any "op throw"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

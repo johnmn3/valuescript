@@ -1,7 +1,8 @@
-<
+clojure.core/merge
 form-count
 form-list?
 form-nth
+list
 nil?
 reader-symbol-name
 reader-symbol-ns
@@ -12,5 +13,10 @@ vs.analyzer/eo-fresh-result?
 vs.analyzer/eo-on?
 vs.analyzer/f1-local?
 vs.analyzer/f1-qname
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/or-core

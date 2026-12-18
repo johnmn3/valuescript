@@ -1,22 +1,39 @@
 vs-record 1
 name vs.jit.wasm-builder/wasm-buffer-set-add
 source src/vs/jit/wasm_builder.vs
-span sha256:3d891cb36d91e37d82783649515522abe44dbf6ef97283eb835657a9b2029c2e 955
-module fn fn.wasm sha256:9a33a86d757f7d36386338272b00204bd3e35bc6bea50a0abb31f23a9060efae 3607 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit.wasm-builder/-WBST-TK"
-leaf fn 2 "lookup-value"
-leaf fn 3 "vs.jit.wasm-builder/frame-create"
-leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "vs.core/num-double"
+span sha256:959c8246caa756d7e9eff085351e38af1a40d1dd5b67497fa01f2fc372710921 890
+module fn fn.wasm sha256:8349d445e28f4ea623c2dd80a00efabb7914c9197ea47291d36040cf6670edc9 8324 kind=1
+module meta meta.wasm sha256:709514b3228bbabbdbbb734dacd14ae2cab97df6c3ba8a73458cd5953475a708 718 kind=0
+leaf fn 0 "vs.core/num-int"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.jit.wasm-builder/-WBST-TK"
+leaf fn 4 "lookup-value"
+leaf fn 5 "vs.jit.wasm-builder/frame-create"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "vs.core/num-gt"
+leaf fn 9 "vs.core/num-mul"
+leaf fn 10 "vs.core/num-le"
+leaf meta 0 "vs.jit.wasm-builder/wasm-buffer-set-add"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-builder"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wasm-buffer-set-add"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01si"
+leaf meta 11 "\x01k"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit.wasm-builder/-wasm-buffer-absent?
 inline vs.jit.wasm-builder/-wasm-buffer-set-new
 inline vs.jit.wasm-builder/wasm-buffer-set-has
-type 1 [:all [t0 t1 t2] [[:Arith :add t1 :double :long]] [:fn [[t0 t1 t2] :nil]]]
-typed 0 any,long,any>any fn$t0
-typed 1 any,double,any>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-builder/wasm-buffer-set-add" ["mb" "si" "k"] [1 :let "s0" [2 :call "vs.jit.wasm-builder/frame-slot-offset" [3 :var "mb"] [4 :any "no-axiom bit-or"]] [5 :let "s" [6 :if [7 :call "vs.jit.wasm-builder/-wasm-buffer-absent?" [8 :var "s0"]] [9 :let "s'1" [10 :call "vs.jit.wasm-builder/-wasm-buffer-set-new" [11 :const 4]] [12 :let "_" [13 :call "vs.jit.wasm-builder/frame-set-slot-offset" [14 :var "mb"] [15 :any "no-axiom bit-or"] [16 :var "s'1"]] [17 :var "s'1"]]] [18 :var "s0"]] [19 :let "_'1" [20 :if [21 :any "no-axiom not"] [22 :let "n" [23 :call "vs.jit.wasm-builder/frame-slot-int" [24 :var "s"] [25 :const 0]] [26 :let "cap" [27 :call "vs.jit.wasm-builder/frame-count" [28 :var "s"]] [29 :let "s2" [30 :if [31 :any "no-axiom >"] [32 :let "ns" [33 :call "vs.jit.wasm-builder/-wasm-buffer-set-new" [34 :any "no-axiom *"]] [35 :let "_'2" [36 :loop [["t" [37 :const 0]]] [38 :if [39 :any "no-axiom <="] [40 :let "_'3" [41 :call "vs.jit.wasm-builder/frame-set-slot-int" [42 :var "ns"] [43 :any "no-axiom bit-or"] [44 :call "vs.jit.wasm-builder/frame-slot-int" [45 :var "s"] [46 :any "no-axiom bit-or"]]] [47 :recur [48 :any "no-axiom inc"]]] [49 :const nil]]] [50 :let "_'4" [51 :call "vs.jit.wasm-builder/frame-set-slot-offset" [52 :var "mb"] [53 :any "no-axiom bit-or"] [54 :var "ns"]] [55 :var "ns"]]]] [56 :var "s"]] [57 :let "_'5" [58 :call "vs.jit.wasm-builder/frame-set-slot-int" [59 :var "s2"] [60 :any "no-axiom +"] [61 :var "k"]] [62 :call "vs.jit.wasm-builder/frame-set-slot-int" [63 :var "s2"] [64 :const 0] [65 :any "no-axiom +"]]]]]] [66 :const nil]] [67 :const nil]]]]]
-cost none :any 4
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :nil]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

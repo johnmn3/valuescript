@@ -2,39 +2,54 @@ vs-record 1
 name vs.core/coll-keys-vals-heap
 source src/vs/core.vs
 span sha256:54df97562e6679f613bd8ee5f5ae95a3a9ee0c6692c5bddb649eb085de591b04 1128
-module fn fn.wasm sha256:062a1f2c309c3e7e3422a62757cf4b27427fb585141134dbc258843ca62dc398 4007 kind=1
+module fn fn.wasm sha256:ae131353effb05219dda81db0d0ac735ed152482072d96efb685af3d731f2b1e 9683 kind=1
+module meta meta.wasm sha256:6f04f6301062499b6fce978407d714855ad6440fb0a5e6ec04049e8b589c15d1 699 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "js/Array.isArray"
 leaf fn 2 "alength"
-leaf fn 3 "values-equal"
-leaf fn 4 "_type"
-leaf fn 5 "vs.core/num-double"
-leaf fn 6 "aget"
-leaf fn 7 "js-map"
-leaf fn 8 "sorted-map"
-leaf fn 9 "java.lang.UnsupportedOperationException"
-leaf fn 10 ": hostless wall \xe2\x80\x94 "
-leaf fn 11 "vs.core/__vs-strConcat"
-leaf fn 12 "a js-map-tagged JS array's column is extracted into a freshly minted list-tagged JS array, a JS-heap rep"
-leaf fn 13 "vs.core/prog-h-throwable"
-leaf fn 14 "throw-error"
-leaf fn 15 "vs.core/js-typeof"
-leaf fn 16 "undefined"
-leaf fn 17 "a JS array of pairs extracts its column into a freshly minted list-tagged JS array, a JS-heap rep"
-leaf fn 18 "number"
-leaf fn 19 "string"
-leaf fn 20 "boolean"
-leaf fn 21 "object"
-leaf fn 22 "a plain JS object enumerates through Object.keys/values, and a deftype through its backing-map offset"
-leaf fn 23 "java.lang.IllegalArgumentException"
-leaf fn 24 "Don't know how to create ISeq from: "
-leaf fn 25 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "_type"
+leaf fn 6 "vs.core/num-double"
+leaf fn 7 "aget"
+leaf fn 8 "js-map"
+leaf fn 9 "sorted-map"
+leaf fn 10 "java.lang.UnsupportedOperationException"
+leaf fn 11 ": hostless wall \xe2\x80\x94 "
+leaf fn 12 "vs.core/__vs-strConcat"
+leaf fn 13 "a js-map-tagged JS array's column is extracted into a freshly minted list-tagged JS array, a JS-heap rep"
+leaf fn 14 "vs.core/prog-h-throwable"
+leaf fn 15 "throw-error"
+leaf fn 16 "vs.core/num-ge"
+leaf fn 17 "vs.core/js-typeof"
+leaf fn 18 "undefined"
+leaf fn 19 "a JS array of pairs extracts its column into a freshly minted list-tagged JS array, a JS-heap rep"
+leaf fn 20 "number"
+leaf fn 21 "string"
+leaf fn 22 "boolean"
+leaf fn 23 "object"
+leaf fn 24 "a plain JS object enumerates through Object.keys/values, and a deftype through its backing-map offset"
+leaf fn 25 "java.lang.IllegalArgumentException"
+leaf fn 26 "Don't know how to create ISeq from: "
+leaf meta 0 "vs.core/coll-keys-vals-heap"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01coll-keys-vals-heap"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "\x01col"
+leaf meta 11 "\x01who"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/-hostless-wall
 inline vs.core/coll-jsmap-tagged?
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] :long t1] :nil]]]
 typed 0 any,long,any>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/coll-keys-vals-heap" ["coll" "col" "who"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :if [5 :any "op call"] [6 :if [7 :any "no-axiom ="] [8 :const nil] [9 :if [10 :any "no-axiom vs.core/coll-jsmap-tagged?"] [11 :any "no-axiom vs.core/-hostless-wall"] [12 :loop [["i" [13 :const 0]]] [14 :if [15 :any "no-axiom >="] [16 :const nil] [17 :let "e" [18 :any "dom aget"] [19 :if [20 :if [21 :any "op call"] [22 :if [23 :any "no-axiom ="] [24 :const :false] [25 :const :true]] [26 :const :false]] [27 :any "no-axiom vs.core/-hostless-wall"] [28 :recur [29 :any "no-axiom +"]]]]]]]] [30 :if [31 :any "no-axiom ="] [32 :any "no-axiom vs.core/-hostless-wall"] [33 :any "op throw"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

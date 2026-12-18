@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/vs-set-host!
 source src/vs/analyzer.vs
-span sha256:072c4ce8a8c937338cee4d28c7e9a3f2bfcfae8dc06aa658ad5b1f85a836a722 483
+span sha256:01123bb6583eef3eb98eb83e1a581f727f048140ce439be632bbbc6878f7fd40 531
 module fn fn.wasm sha256:43408b5b2cedfc49407a30547b3afe63aee5b0abae80fad45272f50a68151806 1046 kind=1
+module meta meta.wasm sha256:c327182d86d0c5479358dc5dac0fcbe7020a52de22a47b111d082e390d28ba61 709 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/scope-local"
 leaf fn 2 "var-set"
@@ -13,9 +14,23 @@ leaf fn 6 "vs.analyzer/make-list"
 leaf fn 7 "vs.analyzer/accumulator-3"
 leaf fn 8 "vs.analyzer/vs-analyze"
 leaf fn 9 "vs.analyzer/vs-set-host-place!"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil :string] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-set-bang-node"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-set-host!" ["form" "scope" "ns" "opts"] [1 :let "target" [2 :any "no-axiom form-nth"] [3 :if [4 :let "and__0" [5 :any "no-axiom reader-symbol?"] [6 :if [7 :var "and__0"] [8 :any "no-axiom nil?"] [9 :var "and__0"]]] [10 :call "vs.analyzer/vs-analyze" [11 :call "vs.analyzer/make-list" [12 :call "vs.analyzer/accumulator-3" [13 :call "vs.analyzer/reader-symbol" [14 :const :other]] [15 :call "vs.analyzer/make-list" [16 :call "vs.analyzer/accumulator-2" [17 :call "vs.analyzer/reader-symbol" [18 :const :other]] [19 :var "target"]]] [20 :any "no-axiom form-nth"]]] [21 :var "scope"] [22 :var "ns"] [23 :var "opts"]] [24 :call "vs.analyzer/vs-set-host-place!" [25 :var "form"] [26 :var "scope"] [27 :var "ns"] [28 :var "opts"]]]]]
-cost none :any 2
+leaf meta 0 "vs.analyzer/vs-set-host!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-set-host!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01opts"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-set-bang-node"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

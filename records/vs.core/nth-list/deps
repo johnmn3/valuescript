@@ -1,9 +1,15 @@
-<
->=
 aget
 alength
+clojure.core/merge
+list
 nil?
 vs.core/__vs-listSeqArm
 vs.core/coll-nth-oob
+vs.core/num-ge
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/or-core

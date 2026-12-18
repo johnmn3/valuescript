@@ -2,19 +2,32 @@ vs-record 1
 name vs.analyzer/ty-pend-view
 source src/vs/analyzer.vs
 span sha256:6dc6945ebc31f7daa9875fc83444615c3d922f53e78b4a5a73684ada40b0ae3d 371
-module fn fn.wasm sha256:442f979900da6e7eb0473ecd0675bcf1ff4bd15350bf7b68908e4c2b5b112df5 1149 kind=1
+module fn fn.wasm sha256:d23926277746684396f47ac5c4a4c2c688951a1159d4cbeed5c6d30683ca41d2 1276 kind=1
+module meta meta.wasm sha256:e979631bf688d39891aed0fdcbe346b6a1094a124246ccfbe601fb0dd98224cb 646 kind=0
 leaf fn 0 "vs.analyzer/ty-ss"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.analyzer/ty-preds"
 leaf fn 4 "nth"
-leaf fn 5 "less-than"
-leaf fn 6 "count"
-leaf fn 7 "get"
-leaf fn 8 "conj"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/rt-count-raw"
+leaf fn 7 "vs.core/char-count"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "get"
+leaf fn 10 "conj"
+leaf meta 0 "vs.analyzer/ty-pend-view"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-pend-view"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:vec [:any [:no-instance :Seqable "[:tuple]"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-pend-view" [] [1 :let "st" [2 :any "dom deref"] [3 :let "ps" [4 :any "dom deref"] [5 :if [6 :if [7 :any "no-axiom nil?"] [8 :const :false] [9 :any "no-axiom <"]] [10 :let "dead" [11 :any "dom nth"] [12 :loop [["i" [13 :const 0]] ["acc" [14 :op "vector" []]]] [15 :if [16 :any "no-axiom <"] [17 :recur [18 :any "no-axiom +"] [19 :if [20 :any "no-axiom nil?"] [21 :op "conj" ["any" "any"] [22 :var "acc"] [23 :any "dom nth"]] [24 :var "acc"]]] [25 :var "acc"]]]] [26 :var "ps"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

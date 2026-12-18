@@ -1,17 +1,31 @@
 vs-record 1
 name vs.analyzer/lit-hints-of
 source src/vs/analyzer.vs
-span sha256:6025956e797e357c53e9afd7322eab18f8c0347d82e4a07754dad44beecbd27f 255
-module fn fn.wasm sha256:030320f9bb131e9f7993d20430f248ee5c8fc663e8be3caa4ea94cba280d1a04 788 kind=1
+span sha256:7a30ed5dee4b17d2806802cb7ef4f9b908308c8a1baab1a53595e67ba6cc4772 291
+module fn fn.wasm sha256:7d4a2e87750325b32e34896a852073bfcca5adc92f5487904fae2f37a903ffe2 1042 kind=1
+module meta meta.wasm sha256:ea0fd5ce8314f264f0bf0f5b26e8fb673c23a133d08d1b99060f1206b6777db4 666 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/lit-hint-of-code"
-leaf fn 4 "vs.analyzer/reader-accum-push"
-leaf fn 5 "vs.analyzer/make-vector"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/lit-hint-of-code"
+leaf fn 6 "vs.analyzer/reader-accum-push"
+leaf fn 7 "vs.analyzer/make-vector"
+leaf meta 0 "vs.analyzer/lit-hints-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lit-hints-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01codes"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/lit-hints-of" ["codes"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 0]] ["acc" [5 :call "vs.analyzer/reader-accum-new"]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :any "no-axiom +"] [10 :call "vs.analyzer/reader-accum-push" [11 :var "acc"] [12 :call "vs.analyzer/lit-hint-of-code" [13 :any "no-axiom form-nth"]]]] [14 :call "vs.analyzer/make-vector" [15 :var "acc"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

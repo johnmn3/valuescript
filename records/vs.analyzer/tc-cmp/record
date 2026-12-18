@@ -2,19 +2,35 @@ vs-record 1
 name vs.analyzer/tc-cmp
 source src/vs/analyzer.vs
 span sha256:43249a9ea7b021009d7d9ec5dbc3c81b105833c7ef41566476091ef9bdeab592 317
-module fn fn.wasm sha256:14525b5f815482680b74f816472c19849ac7cd2e0adc4c6f7995696a4d68b8c6 3777 kind=1
+module fn fn.wasm sha256:52681c73f7efe26c2bb6db424a4f512249a008feea9b6ac70b6664e443d64f49 3906 kind=1
+module meta meta.wasm sha256:5e6116e89bd4d9346e56566113abddc2e229f1de1224cc381d886531f5e3461e 692 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "="
-leaf fn 3 "vs.analyzer/f1-core-head?"
-leaf fn 4 "values-equal"
-leaf fn 5 ".charAt"
-leaf fn 6 "vs.core/rt-char?"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "="
+leaf fn 4 "vs.analyzer/f1-core-head?"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 ".charAt"
+leaf fn 7 "vs.core/rt-char?"
+leaf meta 0 "vs.analyzer/tc-cmp"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01tc-cmp"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01s"
+leaf meta 11 "\x01locals"
+leaf meta 12 "\x01ns"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/tc-chat?
 inline vs.analyzer/zh-core?
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] [:or :nil [:tuple [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/tc-cmp" ["x" "s" "locals" "ns"] [1 :if [2 :if [3 :call "vs.analyzer/zh-core?" [4 :var "x"] [5 :const :other] [6 :var "locals"] [7 :var "ns"]] [8 :any "no-axiom ="] [9 :const :false]] [10 :let "a" [11 :any "no-axiom form-nth"] [12 :let "b" [13 :any "no-axiom form-nth"] [14 :if [15 :if [16 :call "vs.analyzer/tc-chat?" [17 :var "a"] [18 :var "s"]] [19 :any "no-axiom vs.core/rt-char?"] [20 :const :false]] [21 :any "vector-items"] [22 :if [23 :if [24 :call "vs.analyzer/tc-chat?" [25 :var "b"] [26 :var "s"]] [27 :any "no-axiom vs.core/rt-char?"] [28 :const :false]] [29 :any "vector-items"] [30 :const nil]]]]] [31 :const nil]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

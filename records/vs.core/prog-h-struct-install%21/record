@@ -1,11 +1,12 @@
 vs-record 1
 name vs.core/prog-h-struct-install!
 source src/vs/core.vs
-span sha256:655d357821fe6b1f834e07d65ddb28ff84162c0deb43faf0efa3efeabdec8d46 320
+span sha256:2db23c452cca5d829fee2c62c1b3e7ac914237f89c3c5ed3e15aad34f36e80be 368
 module fn fn.wasm sha256:2043dfa8619a2fddb65242648874774169b39cfc35d1957c177e359bdc50ad90 718 kind=1
-module clo-9e0f3103de4ff1ad clo-9e0f3103de4ff1ad.wasm sha256:54a55262520796d4a89c41f2c4ae811bba1d352b2bc96759f69e1ce7c64ffa3c 1290 kind=1 cid=clo-9e0f3103de4ff1ad capc=0 argc=3
+module clo-9e0f3103de4ff1ad clo-9e0f3103de4ff1ad.wasm sha256:fd70bdbab9e20abe8617b119f42e4c2bcc282d5b7693f8ef656edfc0c2dad1d5 1621 kind=1 cid=clo-9e0f3103de4ff1ad capc=0 argc=3
 module clo-1d446712ed2cd006 clo-1d446712ed2cd006.wasm sha256:5ed5d194c1f7e4be3be95aa9241f332db61df4151a85040bf11f7d2c8c9379e5 531 kind=1 cid=clo-1d446712ed2cd006 capc=0 argc=1
 module clo-a07a8a3fe3a3205a clo-a07a8a3fe3a3205a.wasm sha256:a780f156cc33a48a20a4e9778f7fb2abfbfbeb97b4d59f41f0d31c594c79e755 933 kind=1 cid=clo-a07a8a3fe3a3205a capc=0 argc=1
+module meta meta.wasm sha256:772a5bfb4e2f293f96f920c1ee174795be21d3276f5b72d06b5f9835d60c8012 658 kind=0
 leaf fn 0 " vs-struct-get"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -17,7 +18,7 @@ leaf fn 7 " vs-struct-print"
 leaf fn 8 "clo-a07a8a3fe3a3205a"
 leaf fn 9 "vs.core/rt-nil"
 leaf clo-9e0f3103de4ff1ad 0 "\x02:vs-type"
-leaf clo-9e0f3103de4ff1ad 1 "values-equal"
+leaf clo-9e0f3103de4ff1ad 1 "identical?"
 leaf clo-9e0f3103de4ff1ad 2 "vs.core/prog-h-struct-entry"
 leaf clo-9e0f3103de4ff1ad 3 "vs.core/rt-nil?"
 leaf clo-9e0f3103de4ff1ad 4 "vs.core/rt-nil"
@@ -28,7 +29,8 @@ leaf clo-9e0f3103de4ff1ad 8 "vs.core/rt-str?"
 leaf clo-9e0f3103de4ff1ad 9 "vs.core/rt-kw?"
 leaf clo-9e0f3103de4ff1ad 10 "vs.core/prog--name--1"
 leaf clo-9e0f3103de4ff1ad 11 "vs.core/rt-struct-index"
-leaf clo-9e0f3103de4ff1ad 12 "vs.core/rt-struct-get"
+leaf clo-9e0f3103de4ff1ad 12 "vs.core/num-lt"
+leaf clo-9e0f3103de4ff1ad 13 "vs.core/rt-struct-get"
 leaf clo-1d446712ed2cd006 0 "vs.core/prog-h-struct-entry"
 leaf clo-1d446712ed2cd006 1 "vs.core/rt-nil?"
 leaf clo-1d446712ed2cd006 2 "vs.core/rt-nil"
@@ -42,12 +44,22 @@ leaf clo-a07a8a3fe3a3205a 5 "vs.core/rt-nil?"
 leaf clo-a07a8a3fe3a3205a 6 "()"
 leaf clo-a07a8a3fe3a3205a 7 "vs.core/prog-h-struct-map"
 leaf clo-a07a8a3fe3a3205a 8 "#object[struct]"
+leaf meta 0 "vs.core/prog-h-struct-install!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-struct-install!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-struct-get
 inline vs.core/prog-h-struct-print
 inline vs.core/prog-h-struct-type
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-var-set!"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-struct-install!" [] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :let "_" [4 :any "no-axiom vs.core/rt-var-set!"] [5 :let "_'1" [6 :any "no-axiom vs.core/rt-var-set!"] [7 :any "no-axiom vs.core/rt-var-set!"]]] [8 :any "no-axiom vs.core/rt-nil"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

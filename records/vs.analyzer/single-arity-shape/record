@@ -1,20 +1,36 @@
 vs-record 1
 name vs.analyzer/single-arity-shape
 source src/vs/analyzer.vs
-span sha256:857f39128415eae081026ca2f7cd45bc0ac95c981c54fa791ea0aaba19a157fd 992
-module fn fn.wasm sha256:ec3d704814ffeb8dd2697f0237096994efefa95e489a956dce01b85e1960b217 2412 kind=1
+span sha256:382f5c8f2be736435e2d4bf0aab5071d35dd251d5aafa9d425ca4ca3cf77cdec 1004
+module fn fn.wasm sha256:fc16fe1ee8d3a3ff94767341b8c7b3251e0187a9de53fbb0f72fc059786a1aef 2897 kind=1
+module meta meta.wasm sha256:9680735cd82f4a35052a388575d9ec220672af2a257e09c8dcfcb3d433d5e438 700 kind=0
 leaf fn 0 "js-length"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "form-count"
 leaf fn 3 "vs.analyzer/reader-accum-new"
-leaf fn 4 "js-nth"
-leaf fn 5 "&"
-leaf fn 6 "vs.analyzer/accumulator-push"
-leaf fn 7 "macro-shape"
-leaf fn 8 "vs.analyzer/accumulator-5"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "js-nth"
+leaf fn 7 "&"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.analyzer/accumulator-push"
+leaf fn 10 "macro-shape"
+leaf fn 11 "vs.analyzer/accumulator-5"
+leaf meta 0 "vs.analyzer/single-arity-shape"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01single-arity-shape"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01params"
+leaf meta 10 "\x01body-forms"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/single-arity-shape" ["params" "body-forms"] [1 :if [2 :let "or__0" [3 :any "no-axiom not"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom ="]]] [8 :const nil] [9 :let "np" [10 :any "no-axiom form-count"] [11 :let "param-names" [12 :call "vs.analyzer/reader-accum-new"] [13 :let "rest-param" [14 :loop [["i" [15 :const 0]]] [16 :if [17 :any "no-axiom >="] [18 :const nil] [19 :let "p" [20 :any "no-axiom form-nth"] [21 :if [22 :let "and__0" [23 :any "no-axiom reader-symbol?"] [24 :if [25 :var "and__0"] [26 :any "no-axiom ="] [27 :var "and__0"]]] [28 :let "nxt" [29 :if [30 :any "no-axiom <"] [31 :any "no-axiom form-nth"] [32 :const nil]] [33 :if [34 :let "and__0'1" [35 :var "nxt"] [36 :if [37 :var "and__0'1"] [38 :any "no-axiom reader-symbol?"] [39 :var "and__0'1"]]] [40 :any "no-axiom reader-symbol-name"] [41 :const nil]]] [42 :let "_" [43 :if [44 :any "no-axiom reader-symbol?"] [45 :call "vs.analyzer/accumulator-push" [46 :var "param-names"] [47 :any "no-axiom reader-symbol-name"]] [48 :const nil]] [49 :recur [50 :any "no-axiom +"]]]]]]] [51 :let "body" [52 :if [53 :any "no-axiom ="] [54 :any "no-axiom js-nth"] [55 :const nil]] [56 :if [57 :any "no-axiom nil?"] [58 :const nil] [59 :call "vs.analyzer/accumulator-5" [60 :const :other] [61 :var "param-names"] [62 :any "no-axiom js-length"] [63 :var "rest-param"] [64 :var "body"]]]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,12 +1,28 @@
 vs-record 1
 name vs.core/vs-satisfies?
 source src/vs/core.vs
-span sha256:1f5d09102c1d4ff717a9fa250ea5dbd1ce04987dfe2c97f8ad68cdde17e1f06b 149
+span sha256:505086b23d8a54d3fee86dc3aa8bbb8856b25050c15158831a35a698a501dd22 157
 module fn fn.wasm sha256:f839a0caa7d4cc31b79ce52c8c0245304586e1657296d6189b47fdde8bc1f230 350 kind=1
+module meta meta.wasm sha256:1e5e6eaabb1075c2583c29500e503c15d5f14f2c73b440c2c9124c9cbd226860 810 kind=0
 leaf fn 0 "vs.core/satisfies"
+leaf meta 0 "vs.core/vs-satisfies?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-satisfies?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "True iff the protocol has an implementation for `x`'s type\x0a   (or a `'default'` impl)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01protocol"
+leaf meta 12 "\x01x"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/satisfies"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/vs-satisfies?" ["protocol" "x"] [1 :any "no-axiom vs.core/satisfies"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

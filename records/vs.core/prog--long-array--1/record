@@ -3,10 +3,22 @@ name vs.core/prog--long-array--1
 source src/vs/core.vs
 span sha256:44e26f26d96442bfae5bc396cfdd100bbbecfe0026432e6894ab5504c08248fa 49
 module fn fn.wasm sha256:aac023d7bc6e928d1e0a83122a9fe8b16a0ba22b3ee20277906e37353e54ffc3 355 kind=1
+module meta meta.wasm sha256:6c7a01bc1fd7e05a15f0c5378f15d268cbe75c8b5e4cbb7ca9a127cc6c815aec 668 kind=0
 leaf fn 0 "vs.core/prog-h-arr-1"
+leaf meta 0 "vs.core/prog--long-array--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--long-array--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-arr-kind!"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--long-array--1" ["n"] [1 :any "no-axiom vs.core/prog-h-arr-1"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

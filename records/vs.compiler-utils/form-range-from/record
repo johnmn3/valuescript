@@ -2,16 +2,36 @@ vs-record 1
 name vs.compiler-utils/form-range-from
 source src/vs/compiler_utils.vs
 span sha256:935165456f9e3cb0ff52d637e4613396d05f24575a44605d7d37aa3989e91466 191
-module fn fn.wasm sha256:18e325ad722716c87121143ae37955c2b55422cf284b1ee52c94bb79a985d3ab 729 kind=1
+module fn fn.wasm sha256:2084f3dbba53c41519d1246080de5edf6754abfee0493f694f9b6181d7091349 1123 kind=1
+module meta meta.wasm sha256:b611782b99da7588f17113e9981c6e0fed146f844fa26e37df1164536c01cb66 828 kind=0
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
-leaf fn 1 "vs.kernel-collections/reader_accum_push"
-leaf fn 2 "vs.form-runtime/makeList"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.kernel-collections/reader_accum_push"
+leaf fn 3 "vs.form-runtime/makeList"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.core/num-inc"
+leaf meta 0 "vs.compiler-utils/form-range-from"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.compiler-utils"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01form-range-from"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the list form ((f a) (f (+ a 1)) \xe2\x80\xa6 (f (- b 1))) \xe2\x80\x94 `(map f (range a b))`"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01a"
+leaf meta 12 "\x01b"
+leaf meta 13 "\x01f"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.compiler-utils/acc
 inline vs.compiler-utils/acc+
 inline vs.compiler-utils/acc-list
 type 1 [:all [t0 t1 t2 t3] [[:Join t0 t2 t2] [:Num t2]] [:fn [[t0 t1 [:fn [[t2] t3]]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.compiler-utils/form-range-from" ["a" "b" "f"] [1 :loop [["i" [2 :var "a"]] ["ac" [3 :call "vs.compiler-utils/acc"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom inc"] [8 :call "vs.compiler-utils/acc+" [9 :var "ac"] [10 :any "lcall"]]] [11 :call "vs.compiler-utils/acc-list" [12 :var "ac"]]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

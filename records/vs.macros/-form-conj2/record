@@ -2,20 +2,38 @@ vs-record 1
 name vs.macros/-form-conj2
 source src/vs/macros.vs
 span sha256:8c66ab369c9fec00e6295a0ded164c85f5877204d402c1f7312f004f00a92888 86
-module fn fn.wasm sha256:c40cd10fdf2e2e4b2c9bf7d09b35d9cdb183ae2ef7676d38d112bd9991b57116 1196 kind=1
+module fn fn.wasm sha256:4eeba9874c20a1e00557e7c5e4b8963745380f11f6bc24b602b406e3ea55167b 2209 kind=1
+module meta meta.wasm sha256:47b4376fe6f18bc8a257984ed99e4a66bd7e2f3af11e0ffd7c549bf09a8a649a 739 kind=0
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.form-runtime/formCount"
-leaf fn 2 "vs.macros/-fnth"
-leaf fn 3 "vs.kernel-collections/reader_accum_push"
-leaf fn 4 "vs.form-runtime/isVector"
-leaf fn 5 "vs.form-runtime/isList"
-leaf fn 6 "vs.form-runtime/makeVector"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.macros/-fnth"
+leaf fn 4 "vs.kernel-collections/reader_accum_push"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.form-runtime/isVector"
+leaf fn 7 "vs.form-runtime/isList"
+leaf fn 8 "vs.form-runtime/makeVector"
+leaf meta 0 "vs.macros/-form-conj2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-form-conj2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01a"
+leaf meta 11 "\x01b"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-from
 inline vs.macros/-acc-push
 inline vs.macros/-make-vector
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-form-conj2" ["f" "a" "b"] [1 :call "vs.macros/-make-vector" [2 :call "vs.macros/-acc-push" [3 :call "vs.macros/-acc-push" [4 :call "vs.macros/-acc-from" [5 :var "f"] [6 :const 0]] [7 :var "a"]] [8 :var "b"]]]]
-cost none :callee 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

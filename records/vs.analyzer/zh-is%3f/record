@@ -2,11 +2,24 @@ vs-record 1
 name vs.analyzer/zh-is?
 source src/vs/analyzer.vs
 span sha256:2cd9860c4ca9bdb1a5a8b85e6589c7dc20e677bc9e46b0a42c400c5f04df7e26 119
-module fn fn.wasm sha256:104f1a411c32cfbfd2898a82aa7602b7ada788d63c15bd94948e54c9c79b6a57 715 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:a309f54e9c1248f99c75605bcfaa07b4db6f689b7d9be71a2dcccc412e8562e0 737 kind=1
+module meta meta.wasm sha256:422dd390fcce03ae165ec6a71e3724d3e20e370f218828b9bdd9361301e7a224 662 kind=0
+leaf fn 0 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/zh-is?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01zh-is?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01a"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/zh-is?" ["x" "a"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :if [4 :any "no-axiom nil?"] [5 :any "no-axiom ="] [6 :const :false]] [7 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

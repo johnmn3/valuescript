@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/task-host-pending?
 source src/vs/core.vs
-span sha256:fe1e262eac927ee4b96edaf71e6a6a645965f9785c99e54649f9c24064abc5c0 143
+span sha256:45cbc8a24963c9b38f3e6c8f51e1b153743f04fccd183bc8f9081547e9db2bc4 175
 module fn fn.wasm sha256:8fcba03c93d0353a594e1f0f192453e9a3dcb5339136b6ce9ea77580be622889 816 kind=1
+module meta meta.wasm sha256:5b9e5a9976aebdd1d11a2ff06518323660e1e36f4f31f44e6c537f541e3b3250 650 kind=0
 leaf fn 0 " vs-task-host"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -14,10 +15,20 @@ leaf fn 7 "\x02:pending?"
 leaf fn 8 "vs.core/-c2-get3"
 leaf fn 9 "vs.core/rt-call0"
 leaf fn 10 "vs.core/rt-truthy?"
+leaf meta 0 "vs.core/task-host-pending?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01task-host-pending?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/task-host
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-truthy?"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/task-host-pending?" [] [1 :let "h" [2 :any "no-axiom vs.core/deref"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :const :false] [6 :any "no-axiom vs.core/rt-truthy?"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

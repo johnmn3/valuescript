@@ -1,5 +1,6 @@
-=
+clojure.core/merge
 form-nth
+list
 nil?
 not
 reader-symbol?
@@ -9,4 +10,9 @@ vs.analyzer-scope/nsc-new
 vs.analyzer-scope/nsc-register!
 vs.analyzer-scope/nsc-registered
 vs.analyzer-scope/quoted-form
+vs.core/num-equals
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

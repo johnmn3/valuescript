@@ -2,22 +2,35 @@ vs-record 1
 name vs.jit-wasm/wclo-apply-typeidxs
 source src/vs/jit_wasm.vs
 span sha256:0bb776aad7914efb6b593464117560a870384814564803524d5d1c762c9bfec5 421
-module fn fn.wasm sha256:17048ea4a655b779404f3b01b00e214836271c3a2e91661cad62b2a91c153e6e 1230 kind=1
+module fn fn.wasm sha256:e2272cdb245847130c500d2132ba490fc238286372dfc780c3808759f43aaf37 2815 kind=1
+module meta meta.wasm sha256:2083a0241d5852ba6f2db36608d692907a7f38e5d1e515b523d9bb5ff1d6da9c 710 kind=0
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "values-equal"
-leaf fn 3 "params"
-leaf fn 4 "vs.jit-wasm/ir-count"
-leaf fn 5 "vs.jit-wasm/-vconj"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-double"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "params"
+leaf fn 5 "vs.jit-wasm/ir-count"
+leaf fn 6 "vs.jit-wasm/-vconj"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "vs.core/num-lt"
+leaf meta 0 "vs.jit-wasm/wclo-apply-typeidxs"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wclo-apply-typeidxs"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01argc"
+leaf meta 11 "\x01maxar"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/param-count
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t2 :long t3]] [:fn [[[:or :nil t0] t1 t2] [:any [:no-summary "vs.jit-wasm/frame-create"]]]]]
-typed 0 any,any,long>any fn$t0
-typed 1 any,any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/wclo-apply-typeidxs" ["node" "argc" "maxar"] [1 :let "tfns" [2 :loop [["i" [3 :const 0]] ["v" [4 :op "vector" []]]] [5 :if [6 :any "no-axiom <"] [7 :let "arg" [8 :call "vs.jit-wasm/call-arg" [9 :var "node"] [10 :var "i"]] [11 :if [12 :any "no-axiom ="] [13 :recur [14 :any "no-axiom inc"] [15 :call "vs.jit-wasm/-vconj" [16 :var "v"] [17 :call "vs.jit-wasm/param-count" [18 :var "arg"]]]] [19 :recur [20 :any "no-axiom inc"] [21 :var "v"]]]] [22 :var "v"]]] [23 :call "vs.jit-wasm/-vconj" [24 :call "vs.jit-wasm/-vconj" [25 :var "tfns"] [26 :any "no-axiom +"]] [27 :const 0]]]]
-cost none :any 6
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

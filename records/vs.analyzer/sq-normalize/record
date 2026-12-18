@@ -1,11 +1,12 @@
 vs-record 1
 name vs.analyzer/sq-normalize
 source src/vs/analyzer.vs
-span sha256:380a61268fda28034cb253661d73b15e8f0926f7c6b3d49e6d13faccbe51c2dc 359
-module fn fn.wasm sha256:3dcfdc3d7470abffa580e6bf7c6b29c41f5113c87049a89f4b942f1bb859193e 2233 kind=1
+span sha256:59d8c48d29da1759f165c7f47f56b3b59ff8ebdd08c026d5601f9f0a2b3fdc95 395
+module fn fn.wasm sha256:3ab437ffc01a1e5369b37de84d46fe4aa19f0763f53ed0727526d2841069b63b 2255 kind=1
+module meta meta.wasm sha256:1fb147f4949d3a3fb1297fde67214235957df9a38a6a75a4f79a44b845581794 675 kind=0
 leaf fn 0 "vs.analyzer/sq-has?"
 leaf fn 1 "form-count"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "js-nth"
 leaf fn 4 "syntax-quote"
 leaf fn 5 "clojure.core"
@@ -16,11 +17,23 @@ leaf fn 9 "vs.analyzer/make-list"
 leaf fn 10 "vs.analyzer/make-vector"
 leaf fn 11 "vs.reader-host/makeMap"
 leaf fn 12 "vs.reader-host/makeSet"
+leaf meta 0 "vs.analyzer/sq-normalize"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sq-normalize"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/reader-map
 inline vs.analyzer/sq-nested?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0] [:any [:no-summary "form-nth"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/sq-normalize" ["x" "ns"] [1 :if [2 :any "no-axiom not"] [3 :var "x"] [4 :if [5 :call "vs.analyzer/sq-nested?" [6 :var "x"]] [7 :call "vs.analyzer/sq-expand" [8 :any "no-axiom form-nth"] [9 :const nil] [10 :var "ns"] [11 :call "vs.analyzer/reader-accum-new"]] [12 :if [13 :any "no-axiom form-list?"] [14 :call "vs.analyzer/make-list" [15 :call "vs.analyzer/sq-normalize-acc" [16 :var "x"] [17 :var "ns"]]] [18 :if [19 :any "no-axiom form-vector?"] [20 :call "vs.analyzer/make-vector" [21 :call "vs.analyzer/sq-normalize-acc" [22 :var "x"] [23 :var "ns"]]] [24 :if [25 :any "no-axiom form-map?"] [26 :call "vs.analyzer/reader-map" [27 :call "vs.analyzer/sq-normalize-acc" [28 :var "x"] [29 :var "ns"]]] [30 :call "vs.reader-host/makeSet" [31 :call "vs.analyzer/sq-normalize-acc" [32 :var "x"] [33 :var "ns"]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

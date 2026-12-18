@@ -1,16 +1,28 @@
 vs-record 1
 name vs.core/prog-h-quot-finite
 source src/vs/core.vs
-span sha256:e3bb0fe2563113fe7cac8724d36af493afb59e0db99183093bfd219a1cc5dc92 132
+span sha256:c8b61b2131c4cb03bd45306bfc69c30be26209924979a53d6e677e9f498f8762 140
 module fn fn.wasm sha256:5faf1860f2eeaf7e32cab0344a3333f14bea0a6d7890c1da19e86540ae60a964 552 kind=1
+module meta meta.wasm sha256:635b00e00793bf275a83663b7ad9db8de1c915c364350c13ac6cc31e485eb003 666 kind=0
 leaf fn 0 "vs.core/rt-finite?"
 leaf fn 1 "java.lang.NumberFormatException"
 leaf fn 2 "Infinite or NaN"
 leaf fn 3 "vs.core/prog-h-throwable"
 leaf fn 4 "throw-error"
+leaf meta 0 "vs.core/prog-h-quot-finite"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-quot-finite"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01q"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] t0]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-quot-finite" ["q"] [1 :if [2 :any "no-axiom vs.core/rt-finite?"] [3 :var "q"] [4 :any "op throw"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

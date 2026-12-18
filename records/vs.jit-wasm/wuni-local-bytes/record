@@ -2,21 +2,37 @@ vs-record 1
 name vs.jit-wasm/wuni-local-bytes
 source src/vs/jit_wasm.vs
 span sha256:6932e7589f54dc0f34cfa2081aba4cc48a9c0f017cd598be4db2cec174967663 307
-module fn fn.wasm sha256:10a5f57249bec951251b58e938b59570725781a29accf7d84595ee6c4df44b5d 941 kind=1
+module fn fn.wasm sha256:328231dcf8f0152a7ccd41026c7420ca62dc0c6bc68789291e39352eb2009db6 1338 kind=1
+module meta meta.wasm sha256:a691ce3272e687a465ea826d60506ad09c7268b55963f1c3bf752f2ae9d1cb01 684 kind=0
 leaf fn 0 "vs.jit-wasm/wuni-param-env"
 leaf fn 1 "vs.jit-wasm/-w39-body-pairs"
 leaf fn 2 "vs.jit-wasm/w5-env-get"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.jit-wasm/w5-guard-count"
-leaf fn 5 "vs.jit-wasm/w5-ah-k"
-leaf fn 6 "greater-or-equal"
-leaf fn 7 "vs.jit-wasm/-wuni-local-bytes-from"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.jit-wasm/w5-guard-count"
+leaf fn 6 "vs.jit-wasm/w5-ah-k"
+leaf fn 7 "vs.core/num-le"
+leaf fn 8 "vs.core/num-sub"
+leaf fn 9 "vs.core/num-ge"
+leaf fn 10 "vs.jit-wasm/-wuni-local-bytes-from"
+leaf meta 0 "vs.jit-wasm/wuni-local-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wuni-local-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01fn"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-rung-frame?
 inline vs.jit-wasm/w5-sc-k
 inline vs.jit-wasm/w5-t1-off
 type 1 [:all [t0 t1 t2] [[:Join :long t1 t2]] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/frame-create"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/wuni-local-bytes" ["mb" "fn"] [1 :let "env" [2 :call "vs.jit-wasm/wuni-param-env" [3 :var "mb"] [4 :var "fn"]] [5 :call "vs.jit-wasm/-wuni-local-bytes-from" [6 :var "fn"] [7 :call "vs.jit-wasm/-w39-body-pairs" [8 :var "mb"] [9 :var "fn"] [10 :var "env"]] [11 :call "vs.jit-wasm/w5-rung-frame?" [12 :var "env"]] [13 :call "vs.jit-wasm/w5-guard-count" [14 :var "env"]] [15 :call "vs.jit-wasm/w5-ah-k" [16 :var "env"]] [17 :call "vs.jit-wasm/w5-sc-k" [18 :var "env"]] [19 :any "no-axiom >="]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

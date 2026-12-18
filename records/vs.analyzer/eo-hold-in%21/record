@@ -2,17 +2,32 @@ vs-record 1
 name vs.analyzer/eo-hold-in!
 source src/vs/analyzer.vs
 span sha256:d4f5c472e4d4e9d6115cade6f326c5d79f0953d2da43dad6a51949c146504c54 316
-module fn fn.wasm sha256:045f5451c904e12424f30537a1305c733779ff996969159bed66efa1c6fb9021 910 kind=1
-leaf fn 0 "count"
-leaf fn 1 "nth"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.analyzer/eo-hold!"
-leaf fn 4 "vs.analyzer/eo-fate!"
+module fn fn.wasm sha256:d6f897b804635282359a66c5b0ec5bb69e4b2d7fef96f1f18c3d4714043c9511 1825 kind=1
+module meta meta.wasm sha256:e2c3622a59edb236301db69f92f0929ffe93902cd7a9b22441a0bb21bb3f571b 674 kind=0
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "nth"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.analyzer/eo-hold!"
+leaf fn 6 "vs.analyzer/eo-fate!"
+leaf meta 0 "vs.analyzer/eo-hold-in!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-hold-in!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "\x01res"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-escape!
 inline vs.analyzer/eo-rooted?
 type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t0] [:Counted t1] [:Seqable t0 t2] [:Seqable t1 t3] [:Seqable t2 :long] [:Seqable t3 t4]] [:fn [[t0 t1] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-hold-in!" ["v" "res"] [1 :let "n" [2 :any "no-axiom count"] [3 :loop [["i" [4 :const 0]]] [5 :if [6 :any "no-axiom <"] [7 :let "a" [8 :any "dom nth"] [9 :let "_" [10 :if [11 :call "vs.analyzer/eo-rooted?" [12 :var "a"]] [13 :call "vs.analyzer/eo-hold!" [14 :var "v"] [15 :any "dom nth"]] [16 :if [17 :any "no-axiom ="] [18 :call "vs.analyzer/eo-escape!" [19 :var "v"]] [20 :const nil]]] [21 :recur [22 :any "no-axiom +"]]]] [23 :const nil]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

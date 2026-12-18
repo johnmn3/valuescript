@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/vs-js-obj
 source src/vs/core.vs
-span sha256:55228181d4f0808eaf1e6e899fbaf5469ed7103e9477a446150460943711fbca 958
+span sha256:fcdbc3ca03f01b1e49985e8b069116fc2f74372d3fad3f8a3d8e58d8861bee48 982
 module fn fn.wasm sha256:198e06125fee2e032d63ce8375b2cef415d22f9c19d6cb172ff81f7274924615 848 kind=1
+module meta meta.wasm sha256:f220619e30b2c0a3b76fcadb140ce3635c39143840b9038d9587656441241853 718 kind=0
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/prog--js-obj--0"
 leaf fn 2 "vs.core/rt-nil?"
@@ -10,9 +11,23 @@ leaf fn 3 "vs.core/prog--next"
 leaf fn 4 "vs.core/prog-h-coll-jsobj-odd"
 leaf fn 5 "vs.core/prog--first"
 leaf fn 6 "vs.core/rt-passoc"
+leaf meta 0 "vs.core/vs-js-obj"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-of-fnv"
+leaf meta 4 "\x02:ns"
+leaf meta 5 "vs.core"
+leaf meta 6 "vs.core/rt-ns-of"
+leaf meta 7 "\x02:name"
+leaf meta 8 "\x01vs-js-obj"
+leaf meta 9 "vs.core/rt-kvmap-own"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01&"
+leaf meta 12 "\x01kvs"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[& t0] [:any [:no-summary "vs.core/rt-zipmap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/vs-js-obj" [] [1 :any "no typed core"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,12 +1,13 @@
 vs-record 1
 name vs.core/prog--completing--2
 source src/vs/core.vs
-span sha256:9e9719974bb501bf421fe07d266756deeed9974d9326ab65f42314777a5d6682 177
+span sha256:7006223561a6070d851c3cd8df62b298ec486bd435df620cd930ca264361e551 217
 module fn fn.wasm sha256:399d1c422ed38934420bdb39f58e2b5c45b9e6eb949fd9ad239ea4db3cec3df3 643 kind=1
 module clo-d058ef96b8339421 clo-d058ef96b8339421.wasm sha256:8f1a229bcd2537b880ab779375e78b2b9d9c5687b293b5a1cfb439331c6c1c80 347 kind=1 cid=clo-d058ef96b8339421 capc=1 argc=0
 module clo-0a38f92b4db25ab5 clo-0a38f92b4db25ab5.wasm sha256:ddf51f5417b267635f14c1cb516ef7a7aa3a7e10f64c4d49baccefb07e2039c3 313 kind=1 cid=clo-0a38f92b4db25ab5 capc=0 argc=1
 module clo-ad03564c7e15d10d clo-ad03564c7e15d10d.wasm sha256:5ab89eb571a94cefe7964e47eae4a548341758cc085397882a0a8166cf80d651 349 kind=1 cid=clo-ad03564c7e15d10d capc=1 argc=1
 module clo-862c05eee527c703 clo-862c05eee527c703.wasm sha256:123d10dc8b20cf90f81c66e57b71ae9cab3efc65dfe242aedfbc105a2c207067 351 kind=1 cid=clo-862c05eee527c703 capc=1 argc=2
+module meta meta.wasm sha256:5c1fd8ba66775cc5bee3789328bc2be9b65cae6e135fa131d46650c68d5046cf 681 kind=0
 leaf fn 0 "clo-d058ef96b8339421"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "clo-0a38f92b4db25ab5"
@@ -16,9 +17,21 @@ leaf fn 5 "vs.core/rt-afn"
 leaf clo-d058ef96b8339421 0 "vs.core/rt-call0"
 leaf clo-ad03564c7e15d10d 0 "vs.core/rt-call1"
 leaf clo-862c05eee527c703 0 "vs.core/rt-call2"
+leaf meta 0 "vs.core/prog--completing--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--completing--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01cf"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-afn"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--completing--2" ["f" "cf"] [1 :any "no-axiom vs.core/rt-afn"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

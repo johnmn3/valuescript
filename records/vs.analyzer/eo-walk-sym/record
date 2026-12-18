@@ -2,17 +2,29 @@ vs-record 1
 name vs.analyzer/eo-walk-sym
 source src/vs/analyzer.vs
 span sha256:87084190e0beb936c4752d86fcb046069871a0c539ebe223dc0f040e63d7dc3e 117
-module fn fn.wasm sha256:3ffca365fbd72f0f23e444ab93da2fdf97dea2db87a29978b7652bcf05780baa 616 kind=1
+module fn fn.wasm sha256:b52851d37b5db234cf84159dbe524135457c36bb2058619b2c2c25221344902c 533 kind=1
+module meta meta.wasm sha256:9e9c37bebec08768c5f5afabe926b3423091f8acf8d9fdce09cfa7a38abdb3bd 644 kind=0
 leaf fn 0 "vs.analyzer/eo-walk-n"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "reset!"
-leaf fn 4 "eo__p"
-leaf fn 5 "str"
-leaf fn 6 "vs.reader-host/sym"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "reset!"
+leaf fn 5 "eo__p"
+leaf fn 6 "str"
+leaf fn 7 "vs.reader-host/sym"
+leaf meta 0 "vs.analyzer/eo-walk-sym"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-walk-sym"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.reader-host/sym"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-walk-sym" [] [1 :let "k" [2 :any "no-axiom +"] [3 :let "_" [4 :any "dom reset!"] [5 :call "vs.reader-host/sym" [6 :any "str of other than a text and a raw number"] [7 :const nil]]]]]
-cost none :any 2
-layout value
+layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

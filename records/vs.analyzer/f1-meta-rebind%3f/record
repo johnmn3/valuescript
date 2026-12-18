@@ -2,18 +2,32 @@ vs-record 1
 name vs.analyzer/f1-meta-rebind?
 source src/vs/analyzer.vs
 span sha256:7de941d897b96dea1514122b665a920f6a2bacf63f912ea23e028fa73d567b4b 608
-module fn fn.wasm sha256:becfb85d9a99326bd25f0cc398e4623a5d5a26c929b42bdf7124726118483bfb 2077 kind=1
+module fn fn.wasm sha256:3ab99101b95e96f107349193f216625aca763e65b3288180afc13bb960ec2891 2622 kind=1
+module meta meta.wasm sha256:5c5f9f610384ebf896025cb455d6f66bb466928b6cd99cb55386d0a540a4b041 669 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
-leaf fn 1 "form-count"
-leaf fn 2 "js-nth"
-leaf fn 3 "name"
-leaf fn 4 "dynamic"
-leaf fn 5 "values-equal"
-leaf fn 6 "redef"
-leaf fn 7 "vs.analyzer/f1-meta-rebind?"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "form-count"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "name"
+leaf fn 6 "dynamic"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "redef"
+leaf fn 9 "vs.analyzer/f1-meta-rebind?"
+leaf meta 0 "vs.analyzer/f1-meta-rebind?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f1-meta-rebind?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mf"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f1-meta-rebind?" ["mf"] [1 :if [2 :any "no-axiom nil?"] [3 :const :false] [4 :if [5 :any "no-axiom form-map?"] [6 :loop [["i" [7 :const 0]]] [8 :if [9 :any "no-axiom <"] [10 :let "k" [11 :any "no-axiom form-nth"] [12 :if [13 :if [14 :any "no-axiom reader-keyword?"] [15 :let "or__0" [16 :any "no-axiom ="] [17 :if [18 :var "or__0"] [19 :var "or__0"] [20 :any "no-axiom ="]]] [21 :const :false]] [22 :let "v" [23 :any "no-axiom form-nth"] [24 :if [25 :any "no-axiom nil?"] [26 :recur [27 :any "no-axiom +"]] [28 :if [29 :any "no-axiom ="] [30 :recur [31 :any "no-axiom +"]] [32 :const :true]]]] [33 :recur [34 :any "no-axiom +"]]]] [35 :const :false]]] [36 :if [37 :any "no-axiom form-list?"] [38 :loop [["i'1" [39 :const 0]]] [40 :if [41 :any "no-axiom <"] [42 :if [43 :call "vs.analyzer/f1-meta-rebind?" [44 :any "no-axiom form-nth"]] [45 :const :true] [46 :recur [47 :any "no-axiom +"]]] [48 :const :false]]] [49 :const :false]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

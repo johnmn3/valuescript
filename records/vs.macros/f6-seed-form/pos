@@ -1,35 +1,35 @@
 == fn
 vs-pos 1 relative
-b0+31 2 2 9 2 27 vs.macros/-val-eq
-b0+409 2 2 3 10 19 cond
-b0+416 2 3 9 3 27 vs.macros/-val-eq
-b0+794 2 2 3 10 19 cond
-b0+801 2 7 9 7 27 vs.macros/-val-eq
-b0+1179 2 2 3 10 19 cond
-b0+1181 2 7 36 7 46 vs.macros/-sym
-b0+1191 2 7 28 7 93 vs.macros/-list3
-b0+1193 2 7 55 7 65 vs.macros/-sym
-b0+1203 2 7 47 7 80 vs.macros/-list3
-b0+1205 2 7 66 7 77
-b0+1209 2 7 47 7 80 vs.macros/-list3
-b0+1632 2 7 28 7 93 vs.macros/-list3
-b0+1634 2 7 81 7 92
-b0+1638 2 7 28 7 93 vs.macros/-list3
-b0+2059 2 2 3 10 19 cond
-b0+2060 2 8 9 8 27 vs.macros/-val-eq
-b0+2438 2 2 3 10 19 cond
-b0+2440 2 8 36 8 46 vs.macros/-sym
-b0+2450 2 8 28 8 93 vs.macros/-list3
-b0+2452 2 8 55 8 65 vs.macros/-sym
-b0+2462 2 8 47 8 80 vs.macros/-list3
-b0+2464 2 8 68 8 79
-b0+2468 2 8 47 8 80 vs.macros/-list3
-b0+2891 2 8 28 8 93 vs.macros/-list3
-b0+2893 2 8 81 8 92
-b0+2897 2 8 28 8 93 vs.macros/-list3
-b0+3318 2 2 3 10 19 cond
-b0+3319 2 9 9 9 28 vs.macros/-val-eq
-b0+3697 2 2 3 10 19 cond
-b0+3699 2 9 29 9 36 vs.macros/-vec0
-b0+4100 2 2 3 10 19 cond
-b0+4110 0 0 0 0 0
+b0+47 2 2 9 2 27 vs.macros/-val-eq
+b0+425 2 2 3 10 19 cond
+b0+432 2 3 9 3 27 vs.macros/-val-eq
+b0+810 2 2 3 10 19 cond
+b0+817 2 7 9 7 27 vs.macros/-val-eq
+b0+1195 2 2 3 10 19 cond
+b0+1197 2 7 36 7 46 vs.macros/-sym
+b0+1207 2 7 28 7 93 vs.macros/-list3
+b0+1209 2 7 55 7 65 vs.macros/-sym
+b0+1219 2 7 47 7 80 vs.macros/-list3
+b0+1221 2 7 66 7 77
+b0+1225 2 7 47 7 80 vs.macros/-list3
+b0+2124 2 7 28 7 93 vs.macros/-list3
+b0+2126 2 7 81 7 92
+b0+2130 2 7 28 7 93 vs.macros/-list3
+b0+3027 2 2 3 10 19 cond
+b0+3028 2 8 9 8 27 vs.macros/-val-eq
+b0+3406 2 2 3 10 19 cond
+b0+3408 2 8 36 8 46 vs.macros/-sym
+b0+3418 2 8 28 8 93 vs.macros/-list3
+b0+3420 2 8 55 8 65 vs.macros/-sym
+b0+3430 2 8 47 8 80 vs.macros/-list3
+b0+3432 2 8 68 8 79
+b0+3436 2 8 47 8 80 vs.macros/-list3
+b0+4335 2 8 28 8 93 vs.macros/-list3
+b0+4337 2 8 81 8 92
+b0+4341 2 8 28 8 93 vs.macros/-list3
+b0+5238 2 2 3 10 19 cond
+b0+5239 2 9 9 9 28 vs.macros/-val-eq
+b0+5617 2 2 3 10 19 cond
+b0+5619 2 9 29 9 36 vs.macros/-vec0
+b0+6496 2 2 3 10 19 cond
+b0+6506 0 0 0 0 0

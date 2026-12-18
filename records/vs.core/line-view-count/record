@@ -1,21 +1,36 @@
 vs-record 1
 name vs.core/line-view-count
 source src/vs/core.vs
-span sha256:9284dacd230fe31d0b2a51b44127defd2a94b3213634dd966cf7d5fa2f851474 403
-module fn fn.wasm sha256:c362e20a04263dcdb8203410a7ffcc9e52ec2d0446ee8366a007c416a986f7c9 1196 kind=1
+span sha256:2c926097afc3c24108057403978e9ca6ce7c3f5b94a7d09024ea882187a7b7c6 435
+module fn fn.wasm sha256:8876a508234009020e1f3b968b4ba24ce45256bf42f6c202eac17789898714e1 1220 kind=1
+module meta meta.wasm sha256:fdfd16c4b93835aa07ea4a97e217c522b66f5c0b7895ad8946a4c0140916c366 660 kind=0
 leaf fn 0 "vs.core/line-view-entry"
 leaf fn 1 "vs.core/rt-struct-get"
 leaf fn 2 "vs.core/rt-seqat"
 leaf fn 3 "js/kr.runtime_deref"
 leaf fn 4 "vs.core/rt-nil?"
 leaf fn 5 "vs.core/rt-vcount"
-leaf fn 6 "less-or-equal"
-leaf fn 7 "vs.core/line-view-grow-once!"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/num-sub"
+leaf fn 8 "vs.core/num-le"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/line-view-grow-once!"
+leaf meta 0 "vs.core/line-view-count"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01line-view-count"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/line-view-first-past
 inline vs.core/line-view-offs-count
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-seqat"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/line-view-count" ["v"] [1 :let "e" [2 :any "no-axiom vs.core/line-view-entry"] [3 :let "vlim" [4 :any "no-axiom vs.core/rt-struct-get"] [5 :let "base" [6 :any "no-axiom vs.core/rt-seqat"] [7 :loop [] [8 :let "offs" [9 :any "op call"] [10 :let "n" [11 :any "no-axiom vs.core/line-view-offs-count"] [12 :if [13 :if [14 :any "no-axiom <"] [15 :any "no-axiom <="] [16 :const :false]] [17 :any "no-axiom -"] [18 :let "_" [19 :any "no-axiom vs.core/line-view-grow-once!"] [20 :recur]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

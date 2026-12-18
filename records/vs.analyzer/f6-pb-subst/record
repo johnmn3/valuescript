@@ -3,6 +3,7 @@ name vs.analyzer/f6-pb-subst
 source src/vs/analyzer.vs
 span sha256:ec1994b79629efc9e20dd4830b54222e8fd16873472730768ad8a3ddd523167e 434
 module fn fn.wasm sha256:3dd96b06dfb9fd5260bc41da96747a0c1acda5269890c9e80d55909bbd3dd530 2192 kind=1
+module meta meta.wasm sha256:849ea210cc318ec858ebe9a78c7f6ee517fb112c2b4c35e4f13affb914e0484a 675 kind=0
 leaf fn 0 "vs.macros/f6-on?"
 leaf fn 1 "vs.analyzer/f6-find-reduce"
 leaf fn 2 "vs.analyzer/f6-find-hinted-reduce"
@@ -12,11 +13,23 @@ leaf fn 5 "vs.macros/f6-site-rf"
 leaf fn 6 "vs.macros/f6-walk-top"
 leaf fn 7 "atom"
 leaf fn 8 "vs.analyzer/f6-subst-go"
+leaf meta 0 "vs.analyzer/f6-pb-subst"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-pb-subst"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01w"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-pb-hinted
 inline vs.analyzer/f6-subst-first
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "form-nth"]]] [:any [:no-summary "form-nth"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-pb-subst" ["form" "w"] [1 :if [2 :any "no-axiom not"] [3 :var "w"] [4 :let "node" [5 :call "vs.analyzer/f6-find-reduce" [6 :var "w"]] [7 :if [8 :any "no-axiom nil?"] [9 :call "vs.analyzer/f6-pb-hinted" [10 :var "w"]] [11 :if [12 :let "and__0" [13 :any "no-axiom identical?"] [14 :if [15 :var "and__0"] [16 :any "no-axiom not"] [17 :var "and__0"]]] [18 :call "vs.analyzer/f6-pb-hinted" [19 :var "w"]] [20 :let "out" [21 :call "vs.macros/f6-walk-top" [22 :var "node"]] [23 :if [24 :any "no-axiom identical?"] [25 :call "vs.analyzer/f6-pb-hinted" [26 :var "w"]] [27 :call "vs.analyzer/f6-pb-hinted" [28 :call "vs.analyzer/f6-subst-first" [29 :var "w"] [30 :var "node"] [31 :var "out"]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

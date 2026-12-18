@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog--seq-to-map-for-destructuring--1
 source src/vs/core.vs
-span sha256:cba4a0e90bdfd2f00ec7dd207edf6a8d5ec0a3e047fe68972cd50610fe7c8ce8 178
+span sha256:8da06ab3dd6d556ee9e40c0ec9fb0c35985b9f51ba3b939e1f7514e061f68fcc 202
 module fn fn.wasm sha256:4a3c755ce207f261874295f7ec9334bd6048725947f210c100a645e2a59a4e02 1364 kind=1
+module meta meta.wasm sha256:bd65996731ef25f09c020ce4733addcff5b01d8d68cac802eec7bc34fbe1a9cd 704 kind=0
 leaf fn 0 "vs.core/prog--next"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/prog--seq"
@@ -18,10 +19,21 @@ leaf fn 11 "java.lang.IllegalArgumentException"
 leaf fn 12 "vs.core/rt-passoc"
 leaf fn 13 "\x02:message"
 leaf fn 14 "throw-error"
+leaf meta 0 "vs.core/prog--seq-to-map-for-destructuring--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--seq-to-map-for-destructuring--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-assoc-pairs
 type 1 [:fn [[[:any [:no-summary "vs.core/frame-slot-offset"]]] [:any [:no-summary "vs.core/rt-map0"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--seq-to-map-for-destructuring--1" ["s"] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :any "no-axiom vs.core/rt-map0"] [6 :any "no-axiom vs.core/prog--first"]] [7 :any "no-axiom vs.core/prog-h-assoc-pairs"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

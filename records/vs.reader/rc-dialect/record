@@ -3,10 +3,11 @@ name vs.reader/rc-dialect
 source src/vs/reader.vs
 span sha256:c598335f5272a251a83e93fee24a905f52d0d608583e8baade6dba5af94cd4a8 27
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
+module meta meta.wasm sha256:57524f4d26a2956bbb922a71ffd1323fd99414ad976676263c9715128c8720c5 410 kind=0
 leaf value 0 "atom"
+leaf meta 0 "vs.reader/rc-dialect"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom :nil]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/rc-dialect" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

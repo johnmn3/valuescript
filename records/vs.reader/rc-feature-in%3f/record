@@ -2,13 +2,28 @@ vs-record 1
 name vs.reader/rc-feature-in?
 source src/vs/reader.vs
 span sha256:0dc76e8493c3336ea5faf2e57b61ccb4676c43ff2d33448cc50e1e38f243ccf2 149
-module fn fn.wasm sha256:121de7fb86065dd826b6ac8ec7803d50400acd9a12b3916ea7a35db98aeda056 755 kind=1
-leaf fn 0 "count"
-leaf fn 1 "nth"
-leaf fn 2 "values-equal"
+module fn fn.wasm sha256:20804dc164feb63efbfdec16ee1337f45f4acf7ac065ae5cefeaea4246ca7a42 1682 kind=1
+module meta meta.wasm sha256:0b9e2b8030e44d6604b8c6cf4cb0e2171c366f68a5e52b9e9217d831193252fa 676 kind=0
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "nth"
+leaf fn 4 "vs.core/num-equals"
+leaf meta 0 "vs.reader/rc-feature-in?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rc-feature-in?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01fs"
+leaf meta 10 "\x01nm"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Counted t0] [:Seqable [:or :nil t0] t2]] [:fn [[[:or :nil t0] t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/rc-feature-in?" ["fs" "nm"] [1 :let "n" [2 :if [3 :any "no-axiom nil?"] [4 :const 0] [5 :any "no-axiom count"]] [6 :loop [["i" [7 :const 0]]] [8 :if [9 :any "no-axiom <"] [10 :if [11 :any "no-axiom ="] [12 :const :true] [13 :recur [14 :any "no-axiom +"]]] [15 :const :false]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

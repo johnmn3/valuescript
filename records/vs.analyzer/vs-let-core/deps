@@ -1,6 +1,6 @@
-=
-bit-and
+clojure.core/merge
 form-vector?
+list
 nil?
 not
 polymorphic-count
@@ -15,5 +15,11 @@ vs.analyzer/sbv-let-hit?
 vs.analyzer/scope-child
 vs.analyzer/vs-body
 vs.analyzer/vs-let-bind!
+vs.core/num-band
+vs.core/num-equals
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core

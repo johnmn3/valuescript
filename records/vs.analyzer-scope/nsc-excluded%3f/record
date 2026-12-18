@@ -3,12 +3,25 @@ name vs.analyzer-scope/nsc-excluded?
 source src/vs/analyzer_scope.vs
 span sha256:142fb1ea9023747966770d2c842d87f5549e2ae69a8ca28745f7d3675fc13ccf 72
 module fn fn.wasm sha256:3b5e0387fb68de3bc99f98ba1cd3b3a59525e753cd690eb7feccfecde59fe98e 398 kind=1
+module meta meta.wasm sha256:825b8b18d7987e1850b89b35a4948b98ee58c85b4171cf2c3fca3e718684f14a 690 kind=0
 leaf fn 0 "--vs-exclude/"
 leaf fn 1 "str"
 leaf fn 2 "vs.analyzer-scope/nsc-defs-has?"
+leaf meta 0 "vs.analyzer-scope/nsc-excluded?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01nsc-excluded?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ns"
+leaf meta 10 "\x01nm"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0 :string] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/nsc-excluded?" ["ns" "nm"] [1 :call "vs.analyzer-scope/nsc-defs-has?" [2 :var "ns"] [3 :any "str of other than a text and a raw number"]]]
-cost none :any 3
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

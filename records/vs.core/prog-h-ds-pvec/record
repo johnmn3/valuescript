@@ -1,9 +1,10 @@
 vs-record 1
 name vs.core/prog-h-ds-pvec
 source src/vs/core.vs
-span sha256:025a53799db15527ffa0141e8d3e2d9150cb9c91ef79e396ee850e969a289cc7 1572
-module fn fn.wasm sha256:d4868b03d718e2a3bcfb4aad672b2671285dd5e40bda9567fe3f481bde840c7d 3354 kind=1
-module clo-59c5ed91bd92dfd5 clo-59c5ed91bd92dfd5.wasm sha256:5de4d3dcf2b64bfff7142c31dc7e287362adb69f620259c04364505322c3234f 403 kind=1 cid=clo-59c5ed91bd92dfd5 capc=0 argc=1
+span sha256:309db8db8cbdb4108e7cc6c8fbebbd7696400eb2882ba9354a04cb97893432df 1660
+module fn fn.wasm sha256:c8e71a705f3f433d25b72c91d0ee2a8f60ee17bc2b64db08c9cbb7153d60e123 6074 kind=1
+module clo-59c5ed91bd92dfd5 clo-59c5ed91bd92dfd5.wasm sha256:cd3df1f09eb7173efef8d83b6c0407e6c7f859bf2713dd2745d90412bf8160d6 439 kind=1 cid=clo-59c5ed91bd92dfd5 capc=0 argc=1
+module meta meta.wasm sha256:1b4bd8cf323fc46edd97f5118ada59296e7ad719ff9f536a646268f37c981910 687 kind=0
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vec__"
 leaf fn 2 "vs.core/rt-str1"
@@ -31,24 +32,42 @@ leaf fn 23 "vs.core/rt-acclist"
 leaf fn 24 "vs.core/prog--seq"
 leaf fn 25 "vs.core/prog--first"
 leaf fn 26 "&"
-leaf fn 27 "values-equal"
+leaf fn 27 "vs.core/num-equals"
 leaf fn 28 "vs.core/prog--next"
 leaf fn 29 "vs.core/prog-h-ds-pb"
 leaf fn 30 "\x02:as"
-leaf fn 31 "vs.core/rt-map0"
-leaf fn 32 "\x02:vs-type"
-leaf fn 33 "java.lang.Exception"
-leaf fn 34 "vs.core/rt-passoc"
-leaf fn 35 "\x02:message"
-leaf fn 36 "Unsupported binding form, only :as can follow & parameter"
-leaf fn 37 "throw-error"
-leaf fn 38 "first"
-leaf fn 39 "next"
-leaf fn 40 "nth"
+leaf fn 31 "identical?"
+leaf fn 32 "vs.core/rt-map0"
+leaf fn 33 "\x02:vs-type"
+leaf fn 34 "java.lang.Exception"
+leaf fn 35 "vs.core/rt-passoc"
+leaf fn 36 "\x02:message"
+leaf fn 37 "Unsupported binding form, only :as can follow & parameter"
+leaf fn 38 "throw-error"
+leaf fn 39 "first"
+leaf fn 40 "next"
+leaf fn 41 "nth"
+leaf fn 42 "vs.core/rt-lng-bits"
 leaf clo-59c5ed91bd92dfd5 0 "vs.core/rt-nil"
 leaf clo-59c5ed91bd92dfd5 1 "&"
 leaf clo-59c5ed91bd92dfd5 2 "vs.core/rt-mksym2"
-leaf clo-59c5ed91bd92dfd5 3 "values-equal"
+leaf clo-59c5ed91bd92dfd5 3 "vs.core/num-equals"
+leaf meta 0 "vs.core/prog-h-ds-pvec"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-ds-pvec"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bvec"
+leaf meta 10 "\x01b"
+leaf meta 11 "\x01val"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--gensym--1
 inline vs.core/prog--list--2
 inline vs.core/prog--list--4
@@ -58,8 +77,5 @@ inline vs.core/prog-h-ds-amp?
 inline vs.core/prog-h-ds-sym
 inline vs.core/prog-h-throwable
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-vconj"]] :nil [:any [:no-summary "vs.core/rt-mksym2"]]] [:any [:no-summary "vs.core/rt-vconj"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-ds-pvec" ["bvec" "b" "val"] [1 :let "gvec" [2 :any "no-axiom vs.core/prog--gensym--1"] [3 :let "gseq" [4 :any "no-axiom vs.core/prog--gensym--1"] [5 :let "gfirst" [6 :any "no-axiom vs.core/prog--gensym--1"] [7 :let "has-rest" [8 :any "no-axiom vs.core/rt-truthy?"] [9 :let "r0" [10 :any "no-axiom vs.core/rt-vconj"] [11 :loop [["ret" [12 :if [13 :var "has-rest"] [14 :any "no-axiom vs.core/rt-vconj"] [15 :var "r0"]]] ["n" [16 :const 0]] ["bs" [17 :any "no-axiom vs.core/prog--seq"]] ["seen-rest" [18 :const :false]]] [19 :if [20 :any "no-axiom vs.core/rt-nil?"] [21 :var "ret"] [22 :let "firstb" [23 :any "no-axiom vs.core/prog--first"] [24 :if [25 :any "no-axiom vs.core/prog-h-ds-amp?"] [26 :recur [27 :any "no-axiom vs.core/prog-h-ds-pb"] [28 :var "n"] [29 :any "no-axiom vs.core/prog--nnext"] [30 :const :true]] [31 :if [32 :any "no-axiom ="] [33 :any "no-axiom vs.core/prog-h-ds-pb"] [34 :if [35 :var "seen-rest"] [36 :any "op throw"] [37 :recur [38 :any "no-axiom vs.core/prog-h-ds-pb"] [39 :any "no-axiom +"] [40 :any "no-axiom vs.core/prog--next"] [41 :var "seen-rest"]]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

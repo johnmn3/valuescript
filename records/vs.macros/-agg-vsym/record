@@ -3,12 +3,25 @@ name vs.macros/-agg-vsym
 source src/vs/macros.vs
 span sha256:6b1b19f1fd858deb551113e99ed63355252b3304d14e2e8172f2ff7d237d9fc2 39
 module fn fn.wasm sha256:469f48869a43cacbaaab76bb07ef861dd854d68544ea3faa95ccf100e5f5d2e3 380 kind=1
+module meta meta.wasm sha256:a42707cd7d2a496146516df30dc1c1a3b6b48ce8819b6c9efa4ed74a0f58887c 695 kind=0
 leaf fn 0 "__agg_v"
 leaf fn 1 "vs.reader-host/sym"
+leaf meta 0 "vs.macros/-agg-vsym"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-agg-vsym"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "\x02:private"
+leaf meta 11 "zipmap"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-sym
 type 1 [:fn [[] [:any [:no-summary "vs.reader-host/sym"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-agg-vsym" [] [1 :call "vs.macros/-sym" [2 :const :other]]]
-cost none :callee 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

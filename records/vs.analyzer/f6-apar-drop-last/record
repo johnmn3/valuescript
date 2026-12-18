@@ -1,16 +1,31 @@
 vs-record 1
 name vs.analyzer/f6-apar-drop-last
 source src/vs/analyzer.vs
-span sha256:9fc96e3037ffa91d04196cdd2864c1833fd1bd748769477a7da941ef0cf4c8ed 325
-module fn fn.wasm sha256:8f292ccf9753319204583d540facb450dd5c88427934b62cfc643090a7628883 746 kind=1
+span sha256:49c5ed94e364ce117a2d5eee66d8a9c32352386f771c41a8899835cce3ff3d51 361
+module fn fn.wasm sha256:e4ff23ecbbfc0ca6562bbef2138dbf0dc118e2b97bea7e73c7e6fdfa2a38d66f 1025 kind=1
+module meta meta.wasm sha256:702317aac2de0220417bf52c4c8c9ddb3ac155659fe78a2fef5f164f5978860a 672 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-new"
-leaf fn 1 "form-count"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/reader-accum-push"
-leaf fn 4 "vs.analyzer/make-list"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "form-count"
+leaf fn 3 "vs.core/num-sub"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "js-nth"
+leaf fn 6 "vs.analyzer/reader-accum-push"
+leaf fn 7 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/f6-apar-drop-last"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-apar-drop-last"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-apar-drop-last" ["x"] [1 :call "vs.analyzer/make-list" [2 :loop [["i" [3 :const 0]] ["a" [4 :call "vs.analyzer/reader-accum-new"]]] [5 :if [6 :any "no-axiom <"] [7 :recur [8 :any "no-axiom +"] [9 :call "vs.analyzer/reader-accum-push" [10 :var "a"] [11 :any "no-axiom form-nth"]]] [12 :var "a"]]]]]
-cost none :callee 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

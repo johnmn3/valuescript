@@ -1,13 +1,30 @@
 vs-record 1
 name vs.core/prog--bytes--6
 source src/vs/core.vs
-span sha256:2851415514f0a5fee9a1c1535b497a8d7d59ab6d233ebfff75ddc402a037175e 75
+span sha256:88a31a6bc7bff77d26c611ef277fb911b8cc98cc424577526aca0112b2df9e38 83
 module fn fn.wasm sha256:84a76f2c152390e6211eee351773815910f7d3fdc452170f53fccef4f0280f6e 373 kind=1
+module meta meta.wasm sha256:81627f2e22582cb4ab22d1189e9c74317734ead4edfddc8f1d8decce643b1761 718 kind=0
 leaf fn 0 "vs.core/rt-bytes"
+leaf meta 0 "vs.core/prog--bytes--6"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--bytes--6"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "\x01c"
+leaf meta 12 "\x01d"
+leaf meta 13 "\x01e"
+leaf meta 14 "\x01f"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--bytes--5
 type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 t2 t3 t4 t5] [:any [:no-summary "vs.core/rt-bytes"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--bytes--6" ["a" "b" "c" "d" "e" "f"] [1 :any "no-axiom vs.core/rt-bytes"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

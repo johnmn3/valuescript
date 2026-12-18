@@ -1,26 +1,41 @@
 vs-record 1
 name vs.analyzer/vs-expand-syntax-quote
 source src/vs/analyzer.vs
-span sha256:c49891d5c458b9af0c74619da66d51ede8bdd04ebd3ca644b49dcb6a247f50d0 1594
-module fn fn.wasm sha256:48355baef81f9b0f5ec79acb82621726f589fc3c6a739d3f89238a74a6608985 4268 kind=1
+span sha256:6618aa6947c560bef714d85f2986f93e389378639e0b31b0c68d443c825f0921 1618
+module fn fn.wasm sha256:c7c77484fc4d7f29fc583bdb9c1a0d341c0b5a80084e3c3b867e34b856c4650d 4528 kind=1
+module meta meta.wasm sha256:b9a8b2d282e93be7d2a506e1eb4c3b53dc821ce9632e47b66d358c529a46b18f 704 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "form-count"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "js-nth"
 leaf fn 4 "unquote"
 leaf fn 5 "vs.analyzer/template-bindings-has?"
 leaf fn 6 "vs.analyzer/template-bindings-get"
 leaf fn 7 "vs.analyzer/reader-accum-new"
-leaf fn 8 "unquote-splicing"
-leaf fn 9 "js-array?"
-leaf fn 10 "vs.analyzer/accumulator-push-all"
-leaf fn 11 "vs.analyzer/accumulator-push"
-leaf fn 12 "vs.analyzer/vs-expand-syntax-quote"
-leaf fn 13 "_type"
-leaf fn 14 "vs.analyzer/set-property"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "unquote-splicing"
+leaf fn 11 "js-array?"
+leaf fn 12 "vs.analyzer/accumulator-push-all"
+leaf fn 13 "vs.analyzer/accumulator-push"
+leaf fn 14 "vs.analyzer/vs-expand-syntax-quote"
+leaf fn 15 "_type"
+leaf fn 16 "vs.analyzer/set-property"
+leaf meta 0 "vs.analyzer/vs-expand-syntax-quote"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-expand-syntax-quote"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01bindings"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0]] [:any [:no-summary "form-nth"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-expand-syntax-quote" ["form" "bindings"] [1 :if [2 :let "or__0" [3 :any "no-axiom nil?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom not"]]] [8 :var "form"] [9 :if [10 :any "no-axiom reader-symbol?"] [11 :var "form"] [12 :if [13 :let "or__0'1" [14 :any "no-axiom form-list?"] [15 :if [16 :var "or__0'1"] [17 :var "or__0'1"] [18 :any "no-axiom form-vector?"]]] [19 :if [20 :let "and__0" [21 :any "no-axiom form-list?"] [22 :if [23 :var "and__0"] [24 :let "and__1" [25 :any "no-axiom ="] [26 :if [27 :var "and__1"] [28 :let "and__2" [29 :any "no-axiom reader-symbol?"] [30 :if [31 :var "and__2"] [32 :any "no-axiom ="] [33 :var "and__2"]]] [34 :var "and__1"]]] [35 :var "and__0"]]] [36 :let "inner" [37 :any "no-axiom form-nth"] [38 :if [39 :let "and__0'1" [40 :any "no-axiom reader-symbol?"] [41 :if [42 :var "and__0'1"] [43 :call "vs.analyzer/template-bindings-has?" [44 :var "bindings"] [45 :any "no-axiom reader-symbol-name"]] [46 :var "and__0'1"]]] [47 :call "vs.analyzer/template-bindings-get" [48 :var "bindings"] [49 :any "no-axiom reader-symbol-name"]] [50 :var "inner"]]] [51 :let "result" [52 :call "vs.analyzer/reader-accum-new"] [53 :let "n" [54 :any "no-axiom form-count"] [55 :let "_" [56 :loop [["i" [57 :const 0]]] [58 :if [59 :any "no-axiom <"] [60 :let "_'1" [61 :let "item" [62 :any "no-axiom form-nth"] [63 :if [64 :let "and__0'2" [65 :any "no-axiom form-list?"] [66 :if [67 :var "and__0'2"] [68 :let "and__1'1" [69 :any "no-axiom ="] [70 :if [71 :var "and__1'1"] [72 :let "and__2'1" [73 :any "no-axiom reader-symbol?"] [74 :if [75 :var "and__2'1"] [76 :any "no-axiom ="] [77 :var "and__2'1"]]] [78 :var "and__1'1"]]] [79 :var "and__0'2"]]] [80 :let "inner'1" [81 :any "no-axiom form-nth"] [82 :let "val" [83 :if [84 :let "and__0'3" [85 :any "no-axiom reader-symbol?"] [86 :if [87 :var "and__0'3"] [88 :call "vs.analyzer/template-bindings-has?" [89 :var "bindings"] [90 :any "no-axiom reader-symbol-name"]] [91 :var "and__0'3"]]] [92 :call "vs.analyzer/template-bindings-get" [93 :var "bindings"] [94 :any "no-axiom reader-symbol-name"]] [95 :var "inner'1"]] [96 :if [97 :any "no-axiom js-array?"] [98 :call "vs.analyzer/accumulator-push-all" [99 :var "result"] [100 :var "val"]] [101 :call "vs.analyzer/accumulator-push" [102 :var "result"] [103 :var "val"]]]]] [104 :call "vs.analyzer/accumulator-push" [105 :var "result"] [106 :call "vs.analyzer/vs-expand-syntax-quote" [107 :var "item"] [108 :var "bindings"]]]]] [109 :recur [110 :any "no-axiom +"]]] [111 :const nil]]] [112 :let "_'2" [113 :call "vs.analyzer/set-property" [114 :var "result"] [115 :const :other] [116 :any "op interop-prop"]] [117 :var "result"]]]]]] [118 :var "form"]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

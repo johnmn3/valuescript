@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-rec-extmap
 source src/vs/core.vs
-span sha256:e627c50dd52d03b802b6ffb865f4d4f98fffa9b5ef1963bae17331bb15ad70d4 420
-module fn fn.wasm sha256:fc81b7f335bb36cbabe5c76a2b9872dc3034353d8198e66d0e18b25b4adc2c33 3125 kind=1
+span sha256:4b8c949c044035d00191e9a0ffe60ceb29483450bf406c1e3531891fec372067 468
+module fn fn.wasm sha256:bfdfba22eb06176ae9f8a4c7917836882f7e880a65360d49823d45ad5c979d72 3011 kind=1
+module meta meta.wasm sha256:28eaf9e62273c21cc8ab5a8b08c864eadc601a8f6dbafcb47cfa35dbd29f3079 664 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "vs.core/rt-nil"
@@ -18,17 +19,29 @@ leaf fn 11 "vs.core/rt-var-find"
 leaf fn 12 "vs.core/rt-nil?"
 leaf fn 13 "vs.core/prog--seq"
 leaf fn 14 "vs.core/rt-map0"
-leaf fn 15 "values-equal"
-leaf fn 16 "vs.core/prog--first"
-leaf fn 17 "vs.core/-c2-nth2"
+leaf fn 15 "vs.core/prog--first"
+leaf fn 16 "vs.core/-c2-nth2"
+leaf fn 17 "vs.core/rt-lng-bits"
 leaf fn 18 "vs.core/rt-vec-in?"
-leaf fn 19 "vs.core/prog--next"
-leaf fn 20 "vs.core/rt-passoc"
+leaf fn 19 "vs.core/num-equals"
+leaf fn 20 "vs.core/prog--next"
+leaf fn 21 "vs.core/rt-passoc"
+leaf meta 0 "vs.core/prog-h-rec-extmap"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-rec-extmap"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01r"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-rec-field?
 inline vs.core/prog-h-rec-fields
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-nil"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-rec-extmap" ["r"] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :any "no-axiom vs.core/rt-nil"] [4 :loop [["s" [5 :any "no-axiom vs.core/prog--seq"]] ["o" [6 :any "no-axiom vs.core/rt-map0"]] ["n" [7 :const 0]]] [8 :if [9 :any "no-axiom vs.core/rt-nil?"] [10 :if [11 :any "no-axiom ="] [12 :any "no-axiom vs.core/rt-nil"] [13 :var "o"]] [14 :let "en" [15 :any "no-axiom vs.core/prog--first"] [16 :let "k" [17 :any "no-axiom vs.core/-c2-nth2"] [18 :if [19 :any "no-axiom vs.core/prog-h-rec-field?"] [20 :recur [21 :any "no-axiom vs.core/prog--next"] [22 :var "o"] [23 :var "n"]] [24 :recur [25 :any "no-axiom vs.core/prog--next"] [26 :any "no-axiom vs.core/rt-passoc"] [27 :any "no-axiom +"]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

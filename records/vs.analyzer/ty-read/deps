@@ -1,4 +1,6 @@
-=
+clojure.core/identical?
+clojure.core/merge
+list
 nil?
 string?
 vs.analyzer/ty-bad?
@@ -6,4 +8,8 @@ vs.analyzer/ty-parse
 vs.analyzer/ty-term-of
 vs.analyzer/ty-tok
 vs.core/prog-h-catch?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

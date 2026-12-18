@@ -2,16 +2,31 @@ vs-record 1
 name vs.core/wasm-memory-write-u16
 source src/vs/core.vs
 span sha256:83ea11f767a97e7d9dbf96f3a91f2b7e63c59eb7b0871ab6ca6b26bd1945776c 141
-module fn fn.wasm sha256:45a7a6559ffcc2c9b1d6b54a80c34086223ba27f0b09b31cf96c9dcd8f8c2f92 636 kind=1
+module fn fn.wasm sha256:feaa9424c46646a2bb05b5627a4bdcfe6b279a54e961c94d8837f7016281626e 880 kind=1
+module meta meta.wasm sha256:0c3ab2715ae75b3f59403d9f27e837c729d89f95a43b51fdf803a8dda9d02d20 697 kind=0
 leaf fn 0 "vs.core/wasm-mem-base"
-leaf fn 1 "mmap/u16!"
+leaf fn 1 "vs.core/num-add"
 leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-double"
+leaf fn 3 "mmap/u16!"
+leaf fn 4 "vs.core/num-double"
+leaf meta 0 "vs.core/wasm-memory-write-u16"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wasm-memory-write-u16"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mem"
+leaf meta 10 "\x01off"
+leaf meta 11 "\x01v"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Arith :add [:any :call-any] t0 t2]] [:fn [[[:any :recursive-type] t0 t1] :long]]]
 typed 0 any,long,any>long fn$t0
 typed 1 any,double,any>long fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/wasm-memory-write-u16" ["mem" "off" "v"] [1 :let "_" [2 :call "mmap/u16!" [3 :any "no-axiom +"] [4 :var "v"]] [5 :const 2]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

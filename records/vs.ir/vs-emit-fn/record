@@ -2,8 +2,9 @@ vs-record 1
 name vs.ir/vs-emit-fn
 source src/vs/ir.vs
 span sha256:ae5e43d51ab3f3d56ec3649881d5cb543de7317cff34f82d4bfa4d3145c0764a 233
-module fn fn.wasm sha256:9277822b685395324c3a3821d733c2cbbfb18e7475035134fede51466fbc6d76 1066 kind=1
+module fn fn.wasm sha256:1ed3c0cad09e7e6aefadd84b9b2de361af65bab19cd4a721faa1717a020d915b 1346 kind=1
 module clo-35d77a35cf4cd2d3 clo-35d77a35cf4cd2d3.wasm sha256:7137cbcdddedc82c1001b2cbc4b8d286d5a235a025a05f7b73cdf142cabee696 356 kind=1 cid=clo-35d77a35cf4cd2d3 capc=1 argc=1
+module meta meta.wasm sha256:f2175560bb1f356cf0ffd668e2535d17c5b6e2294b96f9f07f8f431ef14e1620 653 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "multi"
 leaf fn 2 "selfSlot"
@@ -11,16 +12,30 @@ leaf fn 3 "identity"
 leaf fn 4 "arities"
 leaf fn 5 "clo-35d77a35cf4cd2d3"
 leaf fn 6 "vs.ir/reader-accum-new"
-leaf fn 7 "form-count"
-leaf fn 8 "js-nth"
-leaf fn 9 "vs.ir/reader-accum-push"
-leaf fn 10 "vs.ir/ir-fn-multi"
-leaf fn 11 "vs.ir/vs-emit-single-fn"
+leaf fn 7 "lookup-value"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "form-count"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "vs.ir/reader-accum-push"
+leaf fn 12 "js-nth"
+leaf fn 13 "vs.ir/ir-fn-multi"
+leaf fn 14 "vs.ir/vs-emit-single-fn"
 leaf clo-35d77a35cf4cd2d3 0 "vs.ir/vs-emit-single-fn"
+leaf meta 0 "vs.ir/vs-emit-fn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.ir"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-emit-fn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01analyzed"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.ir/map-form
 type 1 [:fn [[[:any [:no-summary "form-nth"]]] [:any [:no-summary "vs.ir/__vs-irFnCreate"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.ir/vs-emit-fn" ["analyzed"] [1 :if [2 :any "op interop-prop"] [3 :let "ss" [4 :any "op interop-prop"] [5 :call "vs.ir/ir-fn-multi" [6 :call "vs.ir/map-form" [7 :any "op interop-prop"] [8 :fn []]] [9 :var "ss"]]] [10 :call "vs.ir/vs-emit-single-fn" [11 :var "analyzed"] [12 :const nil]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

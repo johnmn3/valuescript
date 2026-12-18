@@ -2,15 +2,31 @@ vs-record 1
 name vs.analyzer/ty-gz-reach
 source src/vs/analyzer.vs
 span sha256:f6334cf6deeb9a6d109eb35c7ebeeacd4cfffa109999caaf0a456432b699144e 330
-module fn fn.wasm sha256:05adb0e32462d67a3ad0af303093697191ec52f5c2eb13189aa624b8ec32731e 861 kind=1
+module fn fn.wasm sha256:5a6579bbd1a905cd173a3ea7f66efea25585e69b591ad0c8f264d9512a93f790 999 kind=1
+module meta meta.wasm sha256:bb7752bf59dcdbb2f9ed6010495896a6d9368e9273015b5947ffa673c752dfba 688 kind=0
 leaf fn 0 "nth"
-leaf fn 1 "count"
-leaf fn 2 "get"
-leaf fn 3 "conj"
-leaf fn 4 "assoc"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "get"
+leaf fn 5 "conj"
+leaf fn 6 "assoc"
+leaf meta 0 "vs.analyzer/ty-gz-reach"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-gz-reach"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01st"
+leaf meta 10 "\x01vs"
+leaf meta 11 "\x01lvl"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Assoc t4 t6 t2 t7] [:Conj t3 t6 t8] [:Counted t1] [:Get t4 t6 t9] [:Join t10 t3 t3] [:Join t11 t4 t4] [:Join t5 t7 t11] [:Join t5 t8 t10] [:Seqable t0 t5] [:Seqable t1 t6]] [:fn [[t0 t1 t2] [:tuple t3 t4 t5]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-gz-reach" ["st" "vs" "lvl"] [1 :loop [["j" [2 :const 0]] ["q" [3 :any "dom nth"]] ["vl" [4 :any "dom nth"]]] [5 :if [6 :any "no-axiom <"] [7 :let "v" [8 :any "dom nth"] [9 :if [10 :any "no-axiom nil?"] [11 :recur [12 :any "no-axiom +"] [13 :any "conj-receiver"] [14 :any "no-axiom assoc"]] [15 :recur [16 :any "no-axiom +"] [17 :var "q"] [18 :var "vl"]]]] [19 :any "vector-items"]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

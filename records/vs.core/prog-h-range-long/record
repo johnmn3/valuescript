@@ -1,26 +1,40 @@
 vs-record 1
 name vs.core/prog-h-range-long
 source src/vs/core.vs
-span sha256:36fafbc5261f51f78eeb071c43d5dd45e1164769e3cd7840cc9f0ec412acef7f 366
-module fn fn.wasm sha256:600d818576ac9d4ca49f23a18b09f905e510a287d0c6cb193524c998cfe0be38 1426 kind=1
+span sha256:1b80181b2ef59c400c5bd5d1723763cdff2aab91ae1c32829802491f2794bb5d 406
+module fn fn.wasm sha256:72cfd683aa227565e77ba1477fe2fcfe5af8b9854148b6ef1360ba22122809f7 2063 kind=1
+module meta meta.wasm sha256:83bd276ef32c5b3fc2be3f2397654c0e57b4f917c604894d9f6218e6356a5d23 664 kind=0
 leaf fn 0 "vs.core/rt-nkind"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.core/rt-str1"
-leaf fn 3 "vs.core/rt-str-byte?"
-leaf fn 4 "vs.core/rt-ssub-r"
-leaf fn 5 "vs.core/rt-strlen"
-leaf fn 6 "9223372036854775808"
-leaf fn 7 "9223372036854775807"
-leaf fn 8 "vs.core/prog-h-fmt-digits-le?"
-leaf fn 9 "vs.core/rt-char?"
-leaf fn 10 "vs.core/rt-ch-code"
-leaf fn 11 "vs.core/rt-str?"
-leaf fn 12 "vs.core/rt-char-code"
-leaf fn 13 "vs.core/num-long"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/rt-str1"
+leaf fn 4 "vs.core/rt-str-byte?"
+leaf fn 5 "vs.core/rt-ssub-r"
+leaf fn 6 "vs.core/rt-strlen"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "9223372036854775808"
+leaf fn 9 "9223372036854775807"
+leaf fn 10 "vs.core/prog-h-fmt-digits-le?"
+leaf fn 11 "vs.core/rt-char?"
+leaf fn 12 "vs.core/rt-ch-code"
+leaf fn 13 "vs.core/rt-str?"
+leaf fn 14 "vs.core/rt-char-code"
+leaf fn 15 "vs.core/num-long"
+leaf meta 0 "vs.core/prog-h-range-long"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-range-long"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--long--1
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-ch-code"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-range-long" ["x"] [1 :if [2 :any "no-axiom ="] [3 :let "s" [4 :any "no-axiom vs.core/rt-str1"] [5 :let "neg" [6 :any "no-axiom vs.core/rt-str-byte?"] [7 :let "d" [8 :if [9 :var "neg"] [10 :any "no-axiom vs.core/rt-ssub-r"] [11 :var "s"]] [12 :let "n" [13 :any "no-axiom vs.core/rt-strlen"] [14 :if [15 :if [16 :any "no-axiom <"] [17 :const :true] [18 :if [19 :any "no-axiom ="] [20 :any "no-axiom vs.core/prog-h-fmt-digits-le?"] [21 :const :false]]] [22 :any "no-axiom vs.core/prog--long--1"] [23 :var "x"]]]]]] [24 :var "x"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

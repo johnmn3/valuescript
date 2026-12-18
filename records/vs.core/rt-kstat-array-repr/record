@@ -1,13 +1,14 @@
 vs-record 1
 name vs.core/rt-kstat-array-repr
 source src/vs/core.vs
-span sha256:6dd1f9a96662c9951eb1546457e8d0f8ad95a204d5be94000e659082aaaf0704 237
-module fn fn.wasm sha256:cfff58530d61de914490867b101c5238ed9bdc034565c601463ac673e69a6e37 1004 kind=1
+span sha256:c1b1f1b837aca24ddcd7015fad631663e7ff51600a1aa8077a125668a7f54489 245
+module fn fn.wasm sha256:8aa27d2b22efa57e9ca7077d1cb3928e44a9bd80a0845ca481424eb4a72a1872 1026 kind=1
+module meta meta.wasm sha256:5c56a69f402c6b727926d5909e21d8872e5f6ff9760e88cd6d754c152a9b1973 668 kind=0
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"
 leaf fn 2 "vs.core/rt-atom-meta-get"
 leaf fn 3 "array"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "js/kr.runtime_deref"
 leaf fn 6 "vs.core/rt-map?"
 leaf fn 7 "\x02:persistent"
@@ -19,11 +20,22 @@ leaf fn 12 "vs.core/rt-passoc"
 leaf fn 13 "\x02:message"
 leaf fn 14 "rt-kstat-array-repr: not an eventually-linear array"
 leaf fn 15 "throw-error"
+leaf meta 0 "vs.core/rt-kstat-array-repr"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rt-kstat-array-repr"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ea?
 inline vs.core/prog-h-throwable
 type 1 [:all [t0] [] [:fn [[t0] :keyword]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/rt-kstat-array-repr" ["a"] [1 :if [2 :any "no-axiom vs.core/prog-h-ea?"] [3 :if [4 :op "rt-map?" ["any"] [5 :any "op call"]] [6 :const :kw] [7 :const :kw]] [8 :any "op throw"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

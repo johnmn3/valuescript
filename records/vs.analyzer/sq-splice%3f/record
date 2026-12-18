@@ -2,16 +2,28 @@ vs-record 1
 name vs.analyzer/sq-splice?
 source src/vs/analyzer.vs
 span sha256:6b0016542029e607b07f1926debea045c7396fa356915e2de8eaf2a6a88560bc 55
-module fn fn.wasm sha256:89400f55133d9135aa8b41b1208bdf978b18e674f36029381fbf174b30d6c0dc 1293 kind=1
+module fn fn.wasm sha256:afd144da19e131e32cbe0ea3d59accc67db212d3541f9f37548342bbf5d8e2b2 1315 kind=1
+module meta meta.wasm sha256:3476a4e8b8ec5803bedabb47d32282b5fccee425e22b33f7940458bfc8911cf9 658 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
 leaf fn 3 "unquote-splicing"
 leaf fn 4 "clojure.core"
+leaf meta 0 "vs.analyzer/sq-splice?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sq-splice?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/sq-marker?
 type 1 [:all [t0] [] [:fn [[t0] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/sq-splice?" ["x"] [1 :call "vs.analyzer/sq-marker?" [2 :var "x"] [3 :const :other]]]
-cost none :callee 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

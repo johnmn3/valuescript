@@ -2,32 +2,48 @@ vs-record 1
 name vs.analyzer/eo-parse-entry
 source src/vs/analyzer.vs
 span sha256:44f7c58ce17fcebff5b6e4f7f3e5dff226a26a5eedfd0ae440ce7d9f979516cb 1629
-module fn fn.wasm sha256:853a9252b25f89d82ba5f4b36b8189bb0f9f363c81e26d8ca6deca2ce458bea0 5189 kind=1
+module fn fn.wasm sha256:6a535db1ca3a29edf67a0a7794bc405c211434717ccfc96ee9bdb9049c0ff532 6577 kind=1
+module meta meta.wasm sha256:1d182715afa393faea5ea9582e34fe13b84e8cc60cd240c8233f588e51fbb40d 670 kind=0
 leaf fn 0 "nth"
-leaf fn 1 "values-equal"
-leaf fn 2 "subs"
-leaf fn 3 "conj"
-leaf fn 4 " "
-leaf fn 5 "+"
-leaf fn 6 "vs.analyzer/eo-int"
-leaf fn 7 "count"
-leaf fn 8 "r:"
-leaf fn 9 "w:"
-leaf fn 10 "vs.analyzer/eo-sorted-add"
-leaf fn 11 "latent="
-leaf fn 12 ","
-leaf fn 13 "less-than"
-leaf fn 14 "-"
-leaf fn 15 "b"
-leaf fn 16 "c"
-leaf fn 17 "vs.core/rt-supersede"
-leaf fn 18 "identity"
-leaf fn 19 "vs.analyzer/eo-labels-bits"
-leaf fn 20 "shared"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/rt-text-subs3"
+leaf fn 4 "conj"
+leaf fn 5 " "
+leaf fn 6 "+"
+leaf fn 7 "vs.core/num-sub"
+leaf fn 8 "vs.analyzer/eo-int"
+leaf fn 9 "vs.core/rt-count-raw"
+leaf fn 10 "vs.core/char-count"
+leaf fn 11 "r:"
+leaf fn 12 "w:"
+leaf fn 13 "vs.analyzer/eo-sorted-add"
+leaf fn 14 "latent="
+leaf fn 15 ","
+leaf fn 16 "vs.core/num-lt"
+leaf fn 17 "vs.core/num-bnot"
+leaf fn 18 "-"
+leaf fn 19 "b"
+leaf fn 20 "c"
+leaf fn 21 "vs.core/rt-supersede"
+leaf fn 22 "identity"
+leaf fn 23 "vs.analyzer/eo-labels-bits"
+leaf fn 24 "shared"
+leaf meta 0 "vs.analyzer/eo-parse-entry"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-parse-entry"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01lines"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-split
-type 1 [:all [t0 t1] [[:Seqable t0 :string]] [:fn [[t0] [:tuple :nil :long [:or :nil t1] :long [:any :loop-widen] :long [:vec :long] :string]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-parse-entry" ["lines"] [1 :let "et" [2 :call "vs.analyzer/eo-split" [3 :any "dom nth"] [4 :const :other]] [5 :let "ot" [6 :call "vs.analyzer/eo-split" [7 :any "dom nth"] [8 :const :other]] [9 :let "at" [10 :any "dom nth"] [11 :let "rest?" [12 :any "no-axiom string-ends-with?"] [13 :let "nfix" [14 :call "vs.analyzer/eo-int" [15 :if [16 :var "rest?"] [17 :any "no-axiom subs"] [18 :var "at"]]] [19 :let "cells" [20 :loop [["i" [21 :const 3]] ["out" [22 :op "vector" []]]] [23 :if [24 :any "no-axiom <"] [25 :let "t" [26 :any "dom nth"] [27 :recur [28 :any "no-axiom +"] [29 :if [30 :let "or__0" [31 :any "no-axiom string-starts-with?"] [32 :if [33 :var "or__0"] [34 :var "or__0"] [35 :any "no-axiom string-starts-with?"]]] [36 :call "vs.analyzer/eo-sorted-add" [37 :var "out"] [38 :var "t"]] [39 :var "out"]]]] [40 :var "out"]]] [41 :let "lat" [42 :loop [["i'1" [43 :const 3]] ["b" [44 :const 0]]] [45 :if [46 :any "no-axiom <"] [47 :let "t'1" [48 :any "dom nth"] [49 :recur [50 :any "no-axiom +"] [51 :if [52 :any "no-axiom string-starts-with?"] [53 :let "xs" [54 :call "vs.analyzer/eo-split" [55 :any "no-axiom substring-from"] [56 :const :other]] [57 :loop [["k" [58 :const 0]] ["b'1" [59 :var "b"]]] [60 :if [61 :any "no-axiom <"] [62 :let "x" [63 :call "vs.analyzer/eo-int" [64 :any "dom nth"]] [65 :recur [66 :any "no-axiom +"] [67 :if [68 :if [69 :any "no-axiom <"] [70 :const :false] [71 :any "no-axiom <"]] [72 :any "no-axiom bit-or"] [73 :var "b'1"]]]] [74 :var "b'1"]]]] [75 :var "b"]]]] [76 :var "b"]]] [77 :let "mt" [78 :any "dom nth"] [79 :let "modes" [80 :if [81 :any "no-axiom ="] [82 :op "vector" []] [83 :let "xs'1" [84 :call "vs.analyzer/eo-split" [85 :var "mt"] [86 :const :other]] [87 :loop [["k'1" [88 :const 0]] ["m" [89 :op "vector" []]]] [90 :if [91 :any "no-axiom <"] [92 :recur [93 :any "no-axiom +"] [94 :op "conj" ["any" "any"] [95 :var "m"] [96 :let "x'1" [97 :any "dom nth"] [98 :if [99 :any "no-axiom ="] [100 :const 0] [101 :if [102 :any "no-axiom ="] [103 :const 1] [104 :const 2]]]]]] [105 :var "m"]]]]] [106 :any "vector-items"]]]]]]]]]]]
-cost none :any 3
+type 1 [:all [t0 t1 t2] [[:Seqable t0 t2]] [:fn [[t0] [:tuple :nil :long [:or :nil t1] :long [:any :loop-widen] :long [:vec :long] [:any [:no-summary "vs.core/rt-text-subs3"]]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

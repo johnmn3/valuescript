@@ -1,5 +1,5 @@
 == fn
 vs-pos 1 relative
-b0+15 2 1 36 1 49 vs.macros/-acc3
-b0+37 2 1 22 1 50 vs.macros/-make-vector
-b0+434 0 0 0 0 0
+b0+31 2 1 36 1 49 vs.macros/-acc3
+b0+53 2 1 22 1 50 vs.macros/-make-vector
+b0+926 0 0 0 0 0

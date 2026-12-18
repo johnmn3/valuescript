@@ -2,21 +2,46 @@ vs-record 1
 name vs.wasm.backend/d-emit-conjslab-hostleg
 source src/vs/wasm/backend.vs
 span sha256:e904b9f44697626aca7e421c68e817a572e4967498244f175e853adbee858871 214
-module fn fn.wasm sha256:236a8d46ddc06a70d20c64957fa5c66dff7967e7f78df8490209cada0601fd6b 628 kind=1
+module fn fn.wasm sha256:4b351b027226fa5799ec74d3c12db2e11b6d3653636438e587c0aa6df3cb6103 1542 kind=1
+module meta meta.wasm sha256:449e3c24fb90aab1f29539a113c03c6397a4c5f2fcb840100b506b1bb1c3a173 860 kind=0
 leaf fn 0 "l"
 leaf fn 1 "str"
 leaf fn 2 "vs.reader-host/sym"
-leaf fn 3 "vs.compiler-utils/dsl-list2"
+leaf fn 3 "vs.core/rt-flist2"
 leaf fn 4 "vs.jit-wasm/-wcoff"
 leaf fn 5 "vs.jit-wasm/wu-fi-d2"
-leaf fn 6 "vs.compiler-utils/form-conj"
-leaf fn 7 "vs.wasm.backend/callee"
-leaf fn 8 "vs.compiler-utils/dsl-list*"
+leaf fn 6 "vs.form-runtime/formCount"
+leaf fn 7 "vs.kernel-collections/reader_accum_new"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.form-runtime/formNth"
+leaf fn 10 "vs.kernel-collections/reader_accum_push"
+leaf fn 11 "vs.form-runtime/makeList"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "vs.wasm.backend/callee"
+leaf fn 14 "vs.compiler-utils/dsl-list*"
+leaf meta 0 "vs.wasm.backend/d-emit-conjslab-hostleg"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-emit-conjslab-hostleg"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-conjslab-hostleg: u.d2(coll, vals, name) over the held locals"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01node"
+leaf meta 13 "\x01scoll"
+leaf meta 14 "\x01svals"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "zipmap"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list2
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1] [] [:fn [[t0 t1 :string :string] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-emit-conjslab-hostleg" ["cx" "node" "scoll" "svals"] [1 :call "vs.wasm.backend/dcall-form" [2 :var "cx"] [3 :call "vs.compiler-utils/dsl-list2" [4 :call "vs.wasm.backend/lsym" [5 :var "scoll"]] [6 :call "vs.wasm.backend/lsym" [7 :var "svals"]]] [8 :call "vs.jit-wasm/-wcoff" [9 :var "node"]] [10 :call "vs.jit-wasm/wu-fi-d2"]]]
-cost none :callee 4
-layout none
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1] :string :string] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

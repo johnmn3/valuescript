@@ -1,39 +1,47 @@
 vs-record 1
 name vs.analyzer/sbv-loop-form
 source src/vs/analyzer.vs
-span sha256:49d87d2d39d70bb6bd2042bab9bb4b10ab527365139f2b9994236cfaf82a6f90 2297
-module fn fn.wasm sha256:a9c2a1c247b1f7c5070bd3a8326a9b3ea3df73f7c89c1613431d7fc0d24ef350 3969 kind=1
+span sha256:b3354181b14800650a5ae722632f722ab74946d03365a7bf78fb7e4a46f639ba 2609
+module fn fn.wasm sha256:604181dc69e4e6bc651f6dd14f081ee5ce127809d4c0f9275e3c11cf2918fca5 5139 kind=1
+module meta meta.wasm sha256:32345111a6dfac82ad8866a381e9c1cf306617da6c3f46633a81b7956be3eb39 697 kind=0
 leaf fn 0 "js-nth"
-leaf fn 1 "vs.analyzer/sbv-mode"
-leaf fn 2 "lookup-value"
-leaf fn 3 "deref"
-leaf fn 4 "values-equal"
-leaf fn 5 "VS_SBV"
-leaf fn 6 "System/getenv"
-leaf fn 7 "0"
-leaf fn 8 "reset!"
-leaf fn 9 "vs.analyzer/sbv-loop-plan0"
-leaf fn 10 "form-count"
-leaf fn 11 "less-than"
-leaf fn 12 "vs.analyzer/sbv-tail"
-leaf fn 13 "vs.analyzer/mx-next-n"
-leaf fn 14 "vs.analyzer/reader-accum-new"
-leaf fn 15 "sbv__"
-leaf fn 16 "_"
-leaf fn 17 "str"
-leaf fn 18 "vs.reader-host/sym"
-leaf fn 19 "vs.analyzer/reader-accum-push"
-leaf fn 20 "vs.analyzer/accumulator-3"
-leaf fn 21 "let"
-leaf fn 22 "vs.analyzer/make-vector"
-leaf fn 23 "loop*"
-leaf fn 24 "vs.analyzer/accumulator-2"
-leaf fn 25 "vs.analyzer/mx-acc-onto"
-leaf fn 26 "vs.analyzer/make-list"
-inline vs.analyzer/sbv-loop-plan
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/sbv-loop-form" ["form" "scope" "nsc"] [1 :let "bv" [2 :any "no-axiom form-nth"] [3 :let "plan" [4 :call "vs.analyzer/sbv-loop-plan" [5 :var "bv"]] [6 :let "nf" [7 :any "no-axiom form-count"] [8 :let "lastr" [9 :if [10 :let "or__0" [11 :any "no-axiom nil?"] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :any "no-axiom <"]]] [16 :const nil] [17 :call "vs.analyzer/sbv-tail" [18 :any "no-axiom form-nth"] [19 :var "plan"] [20 :var "scope"] [21 :var "nsc"]]] [22 :if [23 :any "no-axiom nil?"] [24 :const nil] [25 :let "k" [26 :call "vs.analyzer/mx-next-n"] [27 :loop [["i" [28 :const 0]] ["q" [29 :const 0]] ["outer" [30 :call "vs.analyzer/reader-accum-new"]] ["lb" [31 :call "vs.analyzer/reader-accum-new"]] ["inner" [32 :call "vs.analyzer/reader-accum-new"]]] [33 :if [34 :any "no-axiom <"] [35 :let "b" [36 :any "no-axiom form-nth"] [37 :let "v" [38 :any "no-axiom form-nth"] [39 :let "w" [40 :any "no-axiom form-nth"] [41 :let "pre" [42 :any "no-axiom str"] [43 :if [44 :any "no-axiom <"] [45 :let "g" [46 :if [47 :any "no-axiom reader-symbol?"] [48 :var "b"] [49 :call "vs.reader-host/sym" [50 :var "pre"] [51 :const nil]]] [52 :let "o" [53 :call "vs.analyzer/reader-accum-push" [54 :call "vs.analyzer/reader-accum-push" [55 :var "outer"] [56 :var "g"]] [57 :var "v"]] [58 :recur [59 :any "no-axiom +"] [60 :any "no-axiom +"] [61 :if [62 :any "no-axiom reader-symbol?"] [63 :var "o"] [64 :call "vs.analyzer/reader-accum-push" [65 :call "vs.analyzer/reader-accum-push" [66 :var "o"] [67 :var "b"]] [68 :var "g"]]] [69 :call "vs.analyzer/reader-accum-push" [70 :call "vs.analyzer/reader-accum-push" [71 :var "lb"] [72 :var "g"]] [73 :var "g"]] [74 :call "vs.analyzer/reader-accum-push" [75 :call "vs.analyzer/reader-accum-push" [76 :var "inner"] [77 :var "b"]] [78 :var "g"]]]]] [79 :let "m" [80 :any "no-axiom form-count"] [81 :let "o1" [82 :loop [["j" [83 :const 0]] ["o'1" [84 :var "outer"]]] [85 :if [86 :any "no-axiom <"] [87 :recur [88 :any "no-axiom +"] [89 :call "vs.analyzer/reader-accum-push" [90 :call "vs.analyzer/reader-accum-push" [91 :var "o'1"] [92 :call "vs.reader-host/sym" [93 :any "no-axiom str"] [94 :const nil]]] [95 :if [96 :any "no-axiom <"] [97 :any "no-axiom form-nth"] [98 :const nil]]]] [99 :var "o'1"]]] [100 :let "r" [101 :loop [["j'1" [102 :const 0]] ["o'2" [103 :var "o1"]] ["l" [104 :var "lb"]] ["n2" [105 :var "inner"]]] [106 :if [107 :any "no-axiom <"] [108 :let "s" [109 :call "vs.reader-host/sym" [110 :any "no-axiom str"] [111 :const nil]] [112 :let "p" [113 :any "no-axiom form-nth"] [114 :recur [115 :any "no-axiom +"] [116 :call "vs.analyzer/reader-accum-push" [117 :call "vs.analyzer/reader-accum-push" [118 :var "o'2"] [119 :var "p"]] [120 :var "s"]] [121 :call "vs.analyzer/reader-accum-push" [122 :call "vs.analyzer/reader-accum-push" [123 :var "l"] [124 :var "s"]] [125 :var "s"]] [126 :call "vs.analyzer/reader-accum-push" [127 :call "vs.analyzer/reader-accum-push" [128 :var "n2"] [129 :var "p"]] [130 :var "s"]]]]] [131 :call "vs.analyzer/accumulator-3" [132 :var "o'2"] [133 :var "l"] [134 :var "n2"]]]] [135 :recur [136 :any "no-axiom +"] [137 :any "no-axiom +"] [138 :any "no-axiom js-nth"] [139 :any "no-axiom js-nth"] [140 :any "no-axiom js-nth"]]]]]]]]]] [141 :call "vs.analyzer/make-list" [142 :call "vs.analyzer/accumulator-3" [143 :call "vs.reader-host/sym" [144 :const :other] [145 :const nil]] [146 :call "vs.analyzer/make-vector" [147 :var "outer"]] [148 :call "vs.analyzer/make-list" [149 :call "vs.analyzer/accumulator-3" [150 :call "vs.reader-host/sym" [151 :const :other] [152 :const nil]] [153 :call "vs.analyzer/make-vector" [154 :var "lb"]] [155 :call "vs.analyzer/make-list" [156 :call "vs.analyzer/reader-accum-push" [157 :call "vs.analyzer/mx-acc-onto" [158 :call "vs.analyzer/accumulator-2" [159 :call "vs.reader-host/sym" [160 :const :other] [161 :const nil]] [162 :call "vs.analyzer/make-vector" [163 :var "inner"]]] [164 :var "form"] [165 :const 2] [166 :any "no-axiom -"]] [167 :any "no-axiom js-nth"]]]]]]]]]]]]]]]]
-cost none :any 2
+leaf fn 1 "vs.analyzer/sbv-loop-plan"
+leaf fn 2 "form-count"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "vs.analyzer/sbv-tail"
+leaf fn 6 "vs.analyzer/mx-next-n"
+leaf fn 7 "vs.analyzer/reader-accum-new"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "sbv__"
+leaf fn 10 "_"
+leaf fn 11 "str"
+leaf fn 12 "vs.reader-host/sym"
+leaf fn 13 "vs.analyzer/reader-accum-push"
+leaf fn 14 "vs.core/num-gt"
+leaf fn 15 "vs.analyzer/accumulator-3"
+leaf fn 16 "let"
+leaf fn 17 "vs.analyzer/make-vector"
+leaf fn 18 "loop*"
+leaf fn 19 "vs.analyzer/accumulator-2"
+leaf fn 20 "vs.analyzer/mx-acc-onto"
+leaf fn 21 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/sbv-loop-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sbv-loop-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01nsc"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

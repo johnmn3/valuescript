@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-uuid-read
 source src/vs/core.vs
-span sha256:5c0d0e365a3206818576ed36a8e4573c16e350ff9ad98a2043a7e64215873481 332
+span sha256:561a1b9a386df396273febb60f6f6540504dcc6fc2519ec40a0cea9a8c60ca34 348
 module fn fn.wasm sha256:0b5fa4bf89d1a3efc1a15906f08ea34d92b72d11f3e8b29ef4f2811e1db16891 1264 kind=1
+module meta meta.wasm sha256:ad6a31fece246b0ab9fbace1569a69c02c791219570b9829a8e86d91ec5ff7e8 665 kind=0
 leaf fn 0 "vs.core/rt-raw?"
 leaf fn 1 "vs.core/rt-str?"
 leaf fn 2 "vs.core/rt-sym?"
@@ -16,10 +17,21 @@ leaf fn 9 "vs.core/prog-h-throwable"
 leaf fn 10 "throw-error"
 leaf fn 11 "java.lang.RuntimeException"
 leaf fn 12 "#uuid data not a string"
+leaf meta 0 "vs.core/prog-h-uuid-read"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-uuid-read"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--string?--1
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-nil"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-uuid-read" ["form"] [1 :if [2 :any "no-axiom vs.core/prog--string?--1"] [3 :let "u" [4 :any "no-axiom vs.core/prog--parse-uuid--1"] [5 :if [6 :any "no-axiom vs.core/rt-nil?"] [7 :any "op throw"] [8 :var "u"]]] [9 :any "op throw"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

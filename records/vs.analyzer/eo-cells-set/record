@@ -2,19 +2,33 @@ vs-record 1
 name vs.analyzer/eo-cells-set
 source src/vs/analyzer.vs
 span sha256:04f91ef321a229ff1e1abaece09f2b016d22152b1182fd6b7d2601960c1e24eb 251
-module fn fn.wasm sha256:2eead72fd5c0ad041c6d807eac22fdef04776fdea58c52b51da7ebba98323cd8 851 kind=1
+module fn fn.wasm sha256:110c4b2652639201eee675c30c0c2345c72bb0ffe6e337fa2077acc3af8a4127 989 kind=1
+module meta meta.wasm sha256:ab15bd7c826f10da840ffd1ff22df077cdda8d9b3f02e78fdf0026fc9a1e2a9b 666 kind=0
 leaf fn 0 "vs.core/rt-setof-own"
-leaf fn 1 "count"
-leaf fn 2 "nth"
-leaf fn 3 "r:"
-leaf fn 4 "\x02:r"
-leaf fn 5 "\x02:w"
-leaf fn 6 "vs.analyzer/eo-target-data"
-leaf fn 7 "vector"
-leaf fn 8 "vs.core/rt-set-assoc"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "nth"
+leaf fn 5 "r:"
+leaf fn 6 "\x02:r"
+leaf fn 7 "\x02:w"
+leaf fn 8 "vs.analyzer/eo-target-data"
+leaf fn 9 "vector"
+leaf fn 10 "vs.core/rt-set-assoc"
+leaf meta 0 "vs.analyzer/eo-cells-set"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-cells-set"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01cells"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [[:Counted t0] [:Seqable t0 :string]] [:fn [[t0] [:any [:no-summary "vs.core/rt-setof-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-cells-set" ["cells"] [1 :loop [["i" [2 :const 0]] ["s" [3 :any "no-axiom vs.core/rt-setof-own"]]] [4 :if [5 :any "no-axiom <"] [6 :let "c" [7 :any "dom nth"] [8 :recur [9 :any "no-axiom +"] [10 :any "no-axiom vs.core/rt-set-assoc"]]] [11 :var "s"]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

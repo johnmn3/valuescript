@@ -2,24 +2,41 @@ vs-record 1
 name vs.core/set-disj-deep
 source src/vs/core.vs
 span sha256:7c4fc73c577a6ef89ec630fb6e14e72ded6d2c181e483771a6fa815617f54e09 130
-module fn fn.wasm sha256:63ce1fff97f94e5aa582c11144280a866ffb827c81c246022a87381d11cb3cb3 2561 kind=1
+module fn fn.wasm sha256:e261987c9fb88858460591b4dc6c4b21e5ded3a806134c4880a92e5e86b411e2 5577 kind=1
+module meta meta.wasm sha256:da64cc022cf309693e4011734c1f90966623b87a670478277e55a66e2a57a7ba 682 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "alength"
-leaf fn 2 "vs.core/num-double"
-leaf fn 3 "aget"
-leaf fn 4 "vs.core/__vs-setSeqArm"
-leaf fn 5 "vs.core/rt-acc-sized"
-leaf fn 6 "vs.core/vs-equal"
-leaf fn 7 "vs.core/rt-accpush"
-leaf fn 8 "vs.core/rt-setof-own"
-leaf fn 9 "vs.core/conj-slab-arm"
-leaf fn 10 "vs.core/set-disj-deep"
-leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-ge"
+leaf fn 3 "vs.core/num-double"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "aget"
+leaf fn 6 "vs.core/__vs-setSeqArm"
+leaf fn 7 "vs.core/rt-acc-sized"
+leaf fn 8 "vs.core/vs-equal"
+leaf fn 9 "vs.core/rt-accpush"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "vs.core/rt-setof-own"
+leaf fn 12 "vs.core/conj-slab-arm"
+leaf fn 13 "vs.core/set-disj-deep"
+leaf fn 14 "vs.core/num-add"
+leaf meta 0 "vs.core/set-disj-deep"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01set-disj-deep"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01st"
+leaf meta 10 "\x01ks"
+leaf meta 11 "\x01i"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/set-disj-deep-one
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.core/conj-slab-arm"]] t0 :long] [:any [:no-summary "vs.core/conj-slab-arm"]]]]]
 typed 0 any,any,long>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/set-disj-deep" ["st" "ks" "i"] [1 :if [2 :any "no-axiom >="] [3 :var "st"] [4 :call "vs.core/set-disj-deep" [5 :any "no-axiom vs.core/set-disj-deep-one"] [6 :var "ks"] [7 :any "no-axiom +"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

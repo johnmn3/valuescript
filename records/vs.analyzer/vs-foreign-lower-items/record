@@ -1,16 +1,33 @@
 vs-record 1
 name vs.analyzer/vs-foreign-lower-items
 source src/vs/analyzer.vs
-span sha256:424d130fff4f05838517aa78d310dad59637d870b775c99bd92fe639a316437a 233
-module fn fn.wasm sha256:78db6a0b32cb85209f03bc75178be298f6f7aa678d74a08a57dc577edfe33f78 801 kind=1
+span sha256:2d7d849ae1641926a394490326a028f97205c16c893b911e2617595a140f984f 257
+module fn fn.wasm sha256:2b44d2097fa940fec06457981d14cb9efb04c3cbec530ddeb306700bbe016535 1528 kind=1
+module meta meta.wasm sha256:23716d6cd6752b032c59c31c1731b16bfe370deb23ee5df102c0e7466b1cc22f 713 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/vs-foreign-lower"
-leaf fn 4 "vs.analyzer/reader-accum-push"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/vs-foreign-lower"
+leaf fn 6 "vs.analyzer/reader-accum-push"
+leaf fn 7 "vs.core/num-add"
+leaf meta 0 "vs.analyzer/vs-foreign-lower-items"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-foreign-lower-items"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01start"
+leaf meta 11 "\x01path"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] :long :string] [:or :nil t0]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-foreign-lower-items" ["x" "start" "path"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :var "start"]] ["acc" [5 :call "vs.analyzer/reader-accum-new"]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :any "no-axiom +"] [10 :call "vs.analyzer/reader-accum-push" [11 :var "acc"] [12 :call "vs.analyzer/vs-foreign-lower" [13 :any "no-axiom form-nth"] [14 :var "path"]]]] [15 :var "acc"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

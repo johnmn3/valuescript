@@ -1,0 +1,41 @@
+vs-record 1
+name vs.macros/-f1-binder-head?
+source src/vs/macros.vs
+span sha256:e0c78a3fc570151e6e0b44036fc2ca83b6d78cc5b17a948217845e9fd53936ea 462
+module fn fn.wasm sha256:4522091d946d36cacae040c0ebd3334cca54ece03bfbec8489ed46c20cb8b31b 6225 kind=1
+module meta meta.wasm sha256:46c07926d86628673a3d338392c1946faf6b47791b1c95e65b8f5d8de302681c 725 kind=0
+leaf fn 0 "fn"
+leaf fn 1 "vs.macros/-strict-eq"
+leaf fn 2 "fn*"
+leaf fn 3 "let"
+leaf fn 4 "loop"
+leaf fn 5 "letfn"
+leaf fn 6 "binding"
+leaf fn 7 "for"
+leaf fn 8 "doseq"
+leaf fn 9 "dotimes"
+leaf fn 10 "if-let"
+leaf fn 11 "when-let"
+leaf fn 12 "if-some"
+leaf fn 13 "when-some"
+leaf fn 14 "quote"
+leaf meta 0 "vs.macros/-f1-binder-head?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-f1-binder-head?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01h"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline vs.macros/-val-eq
+type 1 [:all [t0] [] [:fn [[t0] [:or :boolean :nil]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

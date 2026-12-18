@@ -1,17 +1,30 @@
 vs-record 1
 name vs.core/prog--compare--2
 source src/vs/core.vs
-span sha256:a0eeaecb6d335eeaff927d7b22f0a9efbc35aabf1f375aeccd8878f3b6f11e62 269
+span sha256:fc87c5d35ae2b163b1a471da67163b9906f80dd4f7495307fe8212440533707a 293
 module fn fn.wasm sha256:64d06ef69f5406e6945401e9854a93d9972b3b854ccde412f10cf87972bfd021 584 kind=1
+module meta meta.wasm sha256:a84577273a365ad1a09157fa76108e98521beed28719521f356d926981bfe65b 674 kind=0
 leaf fn 0 "java.lang.Comparable"
 leaf fn 1 "compareTo"
 leaf fn 2 "vs.core/prog-h-iface-method"
 leaf fn 3 "vs.core/rt-nil?"
 leaf fn 4 "vs.core/rt-compare"
 leaf fn 5 "vs.core/rt-call2"
+leaf meta 0 "vs.core/prog--compare--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--compare--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-compare"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--compare--2" ["a" "b"] [1 :let "jm--" [2 :any "no-axiom vs.core/prog-h-iface-method"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :any "no-axiom vs.core/rt-compare"] [6 :any "no-axiom vs.core/rt-call2"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

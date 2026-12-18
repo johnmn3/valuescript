@@ -1,15 +1,28 @@
 vs-record 1
 name vs.core/prog--fnil--2
 source src/vs/core.vs
-span sha256:878324375298609ad948766374877f100de301694c2852ecfcecd56b2672fc8a 83
+span sha256:d3e734b0542617c8e8a6aa8574f534d94baaf7584a40ba7915a7080c7886bc11 91
 module fn fn.wasm sha256:043894daf19f0a38117b31effee703de6ce4f2389c7e4cd15bc7e98c4069f6a5 416 kind=1
 module clo-e8f8cce2574d3012 clo-e8f8cce2574d3012.wasm sha256:9dc22cb4318665b99e5c557df3a7277d8ba61d991155e12d686dd865ca47e248 367 kind=1 cid=clo-e8f8cce2574d3012 capc=2 argc=1
+module meta meta.wasm sha256:de76730dd379e9f88d9a1d6dbe60a414f414e1c4412c8c3dba4292a367e22316 668 kind=0
 leaf fn 0 "clo-e8f8cce2574d3012"
 leaf fn 1 "vs.core/rt-vfn"
 leaf clo-e8f8cce2574d3012 0 "vs.core/prog-h-fnil-call"
+leaf meta 0 "vs.core/prog--fnil--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--fnil--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01x"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] t0] [:any [:no-summary "vs.core/rt-vfn"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--fnil--2" ["f" "x"] [1 :any "no-axiom vs.core/rt-vfn"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

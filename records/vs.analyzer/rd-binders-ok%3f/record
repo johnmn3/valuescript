@@ -3,6 +3,7 @@ name vs.analyzer/rd-binders-ok?
 source src/vs/analyzer.vs
 span sha256:ae0ff3add34031dd4151f05f6cb2764f87a3053fa228fca40e8ff0feeb2a78cc 102
 module fn fn.wasm sha256:aac95072af6426284af7447d83cca7a834a16af83512ba4ba2de778fca9d6525 1098 kind=1
+module meta meta.wasm sha256:d62c3c5b880624dc66ba371f74bcb927500edb14841b8362ca4ff5b174b43037 667 kind=0
 leaf fn 0 "fn"
 leaf fn 1 "defn"
 leaf fn 2 "defn-"
@@ -14,10 +15,21 @@ leaf fn 7 "vs.analyzer-scope/nsc-excluded?"
 leaf fn 8 "vs.analyzer-scope/nsc-resolve-refer"
 leaf fn 9 "vs.reader-host/sym"
 leaf fn 10 "vs.analyzer/mx-macro-for-head"
+leaf meta 0 "vs.analyzer/rd-binders-ok?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rd-binders-ok?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ns"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/rd-name-ok?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/rd-binders-ok?" ["ns"] [1 :if [2 :call "vs.analyzer/rd-ok4?" [3 :var "ns"] [4 :const :other] [5 :const :other] [6 :const :other] [7 :const :other]] [8 :call "vs.analyzer/rd-name-ok?" [9 :var "ns"] [10 :const :other]] [11 :const :false]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

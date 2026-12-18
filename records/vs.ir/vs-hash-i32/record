@@ -2,11 +2,26 @@ vs-record 1
 name vs.ir/vs-hash-i32
 source src/vs/ir.vs
 span sha256:abeff9ecc8e8275eed5c933dcb0ddfee3958c04e985e83550193d1c0d5cb2495 322
-module fn fn.wasm sha256:e7045908274e83b4df6a2642eb656168b26daa4f5162d7b020cb2a15b19047f2 769 kind=1
-leaf fn 0 "vs.ir/ir-hashbuf-u8"
+module fn fn.wasm sha256:bc8d3b3a0a623feec52662c517c2c369a72029131015db416d3d232e2cac8e07 1411 kind=1
+module meta meta.wasm sha256:3889e2919ef44a4a65ead93c579c39bd9f1c992007efbcd5a3813120d65c70c0 663 kind=0
+leaf fn 0 "vs.core/num-bnot"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.ir/ir-hashbuf-u8"
+leaf meta 0 "vs.ir/vs-hash-i32"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.ir"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-hash-i32"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01hash"
+leaf meta 10 "\x01v"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [[:Join t0 :long :long]] [:fn [[:char [:or :nil t0]] :string]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.ir/vs-hash-i32" ["hash" "v"] [1 :let "x" [2 :let "or__0" [3 :var "v"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :const 0]]] [8 :call "vs.ir/ir-hashbuf-u8" [9 :call "vs.ir/ir-hashbuf-u8" [10 :call "vs.ir/ir-hashbuf-u8" [11 :call "vs.ir/ir-hashbuf-u8" [12 :var "hash"] [13 :any "no-axiom bit-and"]] [14 :any "no-axiom bit-and"]] [15 :any "no-axiom bit-and"]] [16 :any "no-axiom bit-and"]]]]
-cost none :any 13
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

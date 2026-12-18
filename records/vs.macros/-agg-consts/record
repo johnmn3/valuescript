@@ -2,21 +2,37 @@ vs-record 1
 name vs.macros/-agg-consts
 source src/vs/macros.vs
 span sha256:c583d4968f110c90077b2401bcf941fb9ff76c275c72859400a8e5955436e6d8 711
-module fn fn.wasm sha256:5405fbd51924a49d74650ecd2af91fe59100a3d2e771a9c0bb940c55d66376d5 1499 kind=1
+module fn fn.wasm sha256:8ef802cd579540a521a936931ddbba4eca40b2176978a19ee70ba0119860f99e 2757 kind=1
+module meta meta.wasm sha256:e3dc10a956735c0e358428b644e348f93f5cff66bb3a6887b79115d3f444cea2 720 kind=0
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "vs.kernel-collections/reader_accum_new"
-leaf fn 3 "vs.macros/-finite-num?"
-leaf fn 4 "vs.kernel-collections/reader_accum_push"
-leaf fn 5 "vs.form-runtime/isVector"
-leaf fn 6 "vs.form-runtime/isList"
-leaf fn 7 "vs.form-runtime/makeVector"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.macros/-finite-num?"
+leaf fn 5 "vs.kernel-collections/reader_accum_push"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.form-runtime/isVector"
+leaf fn 8 "vs.form-runtime/isList"
+leaf fn 9 "vs.form-runtime/makeVector"
+leaf meta 0 "vs.macros/-agg-consts"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-agg-consts"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01detail"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-make-vector
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-agg-consts" ["detail"] [1 :let "ops" [2 :call "vs.macros/-fnth" [3 :var "detail"] [4 :const 8]] [5 :let "inis" [6 :call "vs.macros/-fnth" [7 :var "detail"] [8 :const 9]] [9 :let "n" [10 :call "vs.form-runtime/formCount" [11 :var "ops"]] [12 :call "vs.macros/-make-vector" [13 :loop [["i" [14 :const 0]] ["a" [15 :call "vs.macros/-acc0"]]] [16 :if [17 :any "no-axiom <"] [18 :recur [19 :any "no-axiom +"] [20 :call "vs.macros/-acc-push" [21 :call "vs.macros/-acc-push" [22 :var "a"] [23 :let "o" [24 :call "vs.macros/-fnth" [25 :call "vs.macros/-fnth" [26 :var "ops"] [27 :var "i"]] [28 :const 1]] [29 :if [30 :call "vs.macros/-finite-num?" [31 :var "o"]] [32 :var "o"] [33 :const 0]]]] [34 :let "v" [35 :call "vs.macros/-fnth" [36 :var "inis"] [37 :var "i"]] [38 :if [39 :call "vs.macros/-finite-num?" [40 :var "v"]] [41 :var "v"] [42 :const 0]]]]] [43 :var "a"]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

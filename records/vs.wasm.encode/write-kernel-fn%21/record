@@ -2,14 +2,44 @@ vs-record 1
 name vs.wasm.encode/write-kernel-fn!
 source src/vs/wasm/encode.vs
 span sha256:853785053fa222b6585b5533ccd57aea04687254aaf6bcb256cbc2a18f319836 409
-module fn fn.wasm sha256:92ccfca8816650ad37f06d41b35ac3b00f5201fb5444ff686a98f9c389c448c4 496 kind=1
-leaf fn 0 "vs.compiler-utils/dsl-list0"
-leaf fn 1 "vs.compiler-utils/dsl-list4"
-leaf fn 2 "vs.compiler-utils/dsl-list*"
-leaf fn 3 "vs.wasm.encode/write-kernel-fn-mx!"
+module fn fn.wasm sha256:899238c8fb9e48bf71b481814385ef65ed2a6ffca83dc7063067d193753ab44f 1424 kind=1
+module meta meta.wasm sha256:253010efbc7002ba92e848c00ec33bec656da3a91922309ab50006d25340f7c9 1031 kind=0
+leaf fn 0 "vs.core/rt-flist0"
+leaf fn 1 "vs.core/rt-flist4"
+leaf fn 2 "vs.form-runtime/formCount"
+leaf fn 3 "vs.kernel-collections/reader_accum_new"
+leaf fn 4 "vs.kernel-collections/reader_accum_push"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.form-runtime/formNth"
+leaf fn 7 "vs.form-runtime/makeList"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.wasm.encode/write-kernel-fn-mx!"
+leaf meta 0 "vs.wasm.encode/write-kernel-fn!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01write-kernel-fn!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the code entry body of a kernel defn (the locals, the instructions, end) into mb -> :emitted; ks? the module's K1\x0a   flag (`--keystream`), off for a defn whose opts say {:raw-memory true}"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01mb"
+leaf meta 12 "\x01fs"
+leaf meta 13 "\x01fr"
+leaf meta 14 "\x01tags"
+leaf meta 15 "\x01tagps"
+leaf meta 16 "\x01ks?"
+leaf meta 17 "\x01defn-form"
+leaf meta 18 "vs.core/rt-vec-lit"
+leaf meta 19 "list"
+leaf meta 20 "zipmap"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list*
+inline vs.compiler-utils/dsl-list0
+inline vs.compiler-utils/dsl-list4
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [] [:fn [[t0 t1 t2 t3 t4 [:or :nil t5] t6] :keyword]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/write-kernel-fn!" ["mb" "fs" "fr" "tags" "tagps" "ks?" "defn-form"] [1 :call "vs.wasm.encode/write-kernel-fn-mx!" [2 :var "mb"] [3 :var "fs"] [4 :var "fr"] [5 :var "ks?"] [6 :call "vs.compiler-utils/dsl-list*" [7 :call "vs.compiler-utils/dsl-list0"] [8 :call "vs.compiler-utils/dsl-list4" [9 :call "vs.compiler-utils/dsl-list0"] [10 :call "vs.compiler-utils/dsl-list0"] [11 :var "tags"] [12 :var "tagps"]]] [13 :var "defn-form"]]]
-cost none :callee 7
-layout none
+layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

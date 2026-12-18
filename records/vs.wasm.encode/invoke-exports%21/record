@@ -1,31 +1,50 @@
 vs-record 1
 name vs.wasm.encode/invoke-exports!
 source src/vs/wasm/encode.vs
-span sha256:f6cf7b9507fd4fa3590a0e70eb67481d7e02e38b2ddac065eff4e4185f9e31fa 1468
-module fn fn.wasm sha256:d52186952beb8ab58e537a716c3c0c3d8d689b6995a16baac5275a612a7c12a7 1558 kind=1
-leaf fn 0 "vs.wasm.backend/gap-mode"
-leaf fn 1 "lookup-value"
-leaf fn 2 "deref"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.wasm.backend/gap-why?"
-leaf fn 5 "UNI-GAP vs.wasm.encode:"
-leaf fn 6 "an entry past funcidx 123 with the row's entries"
-leaf fn 7 "println"
-leaf fn 8 "vs.jit-wasm/emit-gap"
-leaf fn 9 "\x02:encode"
-leaf fn 10 "vs.wasm.encode: "
-leaf fn 11 "str"
-leaf fn 12 "vs.core/rt-kvmap-own"
-leaf fn 13 "throw-error"
-leaf fn 14 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 15 "vs.core/rt-lng-bits"
-leaf fn 16 "vs.core/num-double"
+span sha256:aa028ec81eb958614ec2e00aabed67ac3381f76a9793165a13028ab2e7a35ea0 1663
+module fn fn.wasm sha256:cb66aa11d30690003518745b9f64a25a0a705c45cd5a4c51b4b031d8001002f7 3462 kind=1
+module meta meta.wasm sha256:951a4ebbc32e96cfe262754c9aecb87fcb50d63deca586a7fbbe1ef4a268ea90 900 kind=0
+leaf fn 0 "vs.jit.wasm-builder/meta-export-bytes"
+leaf fn 1 "vs.wasm.backend/gap-mode"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.wasm.backend/gap-why?"
+leaf fn 7 "UNI-GAP vs.wasm.encode:"
+leaf fn 8 "an entry past funcidx 123 with the row's entries"
+leaf fn 9 "println"
+leaf fn 10 "vs.jit-wasm/emit-gap"
+leaf fn 11 "\x02:encode"
+leaf fn 12 "vs.wasm.encode: "
+leaf fn 13 "str"
+leaf fn 14 "vs.core/rt-kvmap-own"
+leaf fn 15 "throw-error"
+leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-bytes"
+leaf fn 18 "vs.core/num-ge"
+leaf fn 19 "vs.core/num-add"
+leaf meta 0 "vs.wasm.encode/invoke-exports!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01invoke-exports!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the export section: \"$entry\" at efi, \"invoke.d0\" \xe2\x80\xa6 \"invoke.d3\" at efi+1 \xe2\x80\xa6 efi+4 (one-byte indices: efi < 124)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01mb"
+leaf meta 12 "\x01efi"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/refuse!
-type 1 [:all [t0 t1 t2] [[:Arith :add t1 :long t2]] [:fn [[t0 t1] :nil]]]
+type 1 [:all [t0] [] [:fn [[t0 :long] [:or :keyword :nil]]]]
 typed 0 any,long>any fn$t0
-typed 1 any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/invoke-exports!" ["mb" "efi"] [1 :let "_" [2 :if [3 :any "no-axiom >="] [4 :call "vs.wasm.encode/refuse!" [5 :const :other]] [6 :const nil]] [7 :let "_'1" [8 :call "vs.jit.wasm-builder/wasm-buffer-byte" [9 :var "mb"] [10 :const 7]] [11 :let "_'2" [12 :call "vs.jit.wasm-builder/wasm-buffer-byte" [13 :var "mb"] [14 :const 58]] [15 :let "_'3" [16 :call "vs.jit.wasm-builder/wasm-buffer-byte" [17 :var "mb"] [18 :const 5]] [19 :let "_'4" [20 :call "vs.jit.wasm-builder/wasm-buffer-byte" [21 :var "mb"] [22 :const 6]] [23 :let "_'5" [24 :call "vs.jit.wasm-builder/wasm-buffer-byte" [25 :var "mb"] [26 :const 36]] [27 :let "_'6" [28 :call "vs.jit.wasm-builder/wasm-buffer-byte" [29 :var "mb"] [30 :const 101]] [31 :let "_'7" [32 :call "vs.jit.wasm-builder/wasm-buffer-byte" [33 :var "mb"] [34 :const 110]] [35 :let "_'8" [36 :call "vs.jit.wasm-builder/wasm-buffer-byte" [37 :var "mb"] [38 :const 116]] [39 :let "_'9" [40 :call "vs.jit.wasm-builder/wasm-buffer-byte" [41 :var "mb"] [42 :const 114]] [43 :let "_'10" [44 :call "vs.jit.wasm-builder/wasm-buffer-byte" [45 :var "mb"] [46 :const 121]] [47 :let "_'11" [48 :call "vs.jit.wasm-builder/wasm-buffer-byte" [49 :var "mb"] [50 :const 0]] [51 :let "_'12" [52 :call "vs.jit.wasm-builder/wasm-buffer-byte" [53 :var "mb"] [54 :var "efi"]] [55 :loop [["k" [56 :const 0]]] [57 :if [58 :any "no-axiom <="] [59 :let "_'13" [60 :call "vs.jit.wasm-builder/wasm-buffer-byte" [61 :var "mb"] [62 :const 9]] [63 :let "_'14" [64 :call "vs.jit.wasm-builder/wasm-buffer-byte" [65 :var "mb"] [66 :const 105]] [67 :let "_'15" [68 :call "vs.jit.wasm-builder/wasm-buffer-byte" [69 :var "mb"] [70 :const 110]] [71 :let "_'16" [72 :call "vs.jit.wasm-builder/wasm-buffer-byte" [73 :var "mb"] [74 :const 118]] [75 :let "_'17" [76 :call "vs.jit.wasm-builder/wasm-buffer-byte" [77 :var "mb"] [78 :const 111]] [79 :let "_'18" [80 :call "vs.jit.wasm-builder/wasm-buffer-byte" [81 :var "mb"] [82 :const 107]] [83 :let "_'19" [84 :call "vs.jit.wasm-builder/wasm-buffer-byte" [85 :var "mb"] [86 :const 101]] [87 :let "_'20" [88 :call "vs.jit.wasm-builder/wasm-buffer-byte" [89 :var "mb"] [90 :const 46]] [91 :let "_'21" [92 :call "vs.jit.wasm-builder/wasm-buffer-byte" [93 :var "mb"] [94 :const 100]] [95 :let "_'22" [96 :call "vs.jit.wasm-builder/wasm-buffer-byte" [97 :var "mb"] [98 :any "no-axiom +"]] [99 :let "_'23" [100 :call "vs.jit.wasm-builder/wasm-buffer-byte" [101 :var "mb"] [102 :const 0]] [103 :let "_'24" [104 :call "vs.jit.wasm-builder/wasm-buffer-byte" [105 :var "mb"] [106 :any "no-axiom +"]] [107 :recur [108 :any "no-axiom inc"]]]]]]]]]]]]]] [109 :const nil]]]]]]]]]]]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

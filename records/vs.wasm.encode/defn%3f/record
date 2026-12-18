@@ -2,17 +2,32 @@ vs-record 1
 name vs.wasm.encode/defn?
 source src/vs/wasm/encode.vs
 span sha256:9a441dcddd84ad3c15e904f0b77301a6c94207b9c193a1743c3a11584abf9de4 76
-module fn fn.wasm sha256:307e6683b7fe9c57bccf49b5cc68692edc67f42152dc234ede81ed259fdaddf9 751 kind=1
-leaf fn 0 "vs.compiler-utils/dsl-form?"
-leaf fn 1 "vs.compiler-utils/form-count"
-leaf fn 2 "vs.form-runtime/formNth"
-leaf fn 3 "\x01wasm\x00defn"
-leaf fn 4 "values-equal"
-leaf fn 5 "\x01wasm\x00defn-"
+module fn fn.wasm sha256:b74630478f20cf53b40547c899c9ce602791c9b83b9cbd5f109234d78e363148 832 kind=1
+module meta meta.wasm sha256:40db6235b8629569dae94f0e72211378c90acbfa968c3cbefe03cbaf2b699e09 713 kind=0
+leaf fn 0 "vs.form-runtime/isList"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.form-runtime/formNth"
+leaf fn 4 "\x01wasm\x00defn"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "\x01wasm\x00defn-"
+leaf meta 0 "vs.wasm.encode/defn?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01defn?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/head
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/defn?" ["x"] [1 :let "h" [2 :call "vs.wasm.encode/head" [3 :var "x"]] [4 :let "or__0" [5 :any "no-axiom ="] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :any "no-axiom ="]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

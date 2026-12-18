@@ -1,33 +1,49 @@
 vs-record 1
 name vs.core/fr-tail-of-text
 source src/vs/core.vs
-span sha256:e0f31461a20bb2a3f8f58e72ba4eedf5a34d817bc3b5e89ba8af59cefabfacc7 180
-module fn fn.wasm sha256:15ae12cfbc0341d41324f40de72affd464fda9ee964f7476089175bb467496ab 2454 kind=1
+span sha256:22c9b7474ba908eef01be0a59851fde3ed8b00d4c6e2b54c3c80c93587f3e604 188
+module fn fn.wasm sha256:d97a96837a052b4d1498c087c807d6bb4174f151c0c3817e4dcb866ee9883d79 5571 kind=1
+module meta meta.wasm sha256:3d53dc99f9df165d9ba2a6628b5d80e54d33b92e660e7e676d373c2f5aa25e12 678 kind=0
 leaf fn 0 "vs.core/rt-num"
 leaf fn 1 "vs.core/rt-nan?"
-leaf fn 2 "vs.core/num-long"
-leaf fn 3 "vs.core/num-equals"
-leaf fn 4 "vs.core/prog-h-tuple?"
-leaf fn 5 " vs-line-range?"
-leaf fn 6 "vs.core/rt-var-find"
-leaf fn 7 "vs.core/rt-nil?"
-leaf fn 8 "vs.core/rt-call1"
-leaf fn 9 "vs.core/rt-truthy?"
-leaf fn 10 "vs.core/rt-struct-get"
-leaf fn 11 "vs.core/rt-ssub"
-leaf fn 12 "vs.core/rt-strlen"
-leaf fn 13 "vs.core/rt-str-byte-at"
-leaf fn 14 "values-equal"
-leaf fn 15 "vs.core/rt-lng-bits"
-leaf fn 16 "vs.core/num-double"
+leaf fn 2 "vs.core/num-le"
+leaf fn 3 "vs.core/num-sub"
+leaf fn 4 "vs.core/num-long"
+leaf fn 5 "vs.core/prog-h-tuple?"
+leaf fn 6 " vs-line-range?"
+leaf fn 7 "vs.core/rt-var-find"
+leaf fn 8 "vs.core/rt-nil?"
+leaf fn 9 "vs.core/rt-call1"
+leaf fn 10 "vs.core/rt-truthy?"
+leaf fn 11 "vs.core/rt-struct-get"
+leaf fn 12 "vs.core/rt-ssub"
+leaf fn 13 "vs.core/rt-strlen"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "vs.core/rt-str-byte-at"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "vs.core/num-equals"
+leaf fn 18 "vs.core/num-add"
+leaf fn 19 "vs.core/num-double"
+leaf meta 0 "vs.core/fr-tail-of-text"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01fr-tail-of-text"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01text"
+leaf meta 10 "\x01size"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/bw-view
 inline vs.core/line-range-lim
 inline vs.core/prog--min--2
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t3 [:any [:no-summary "vs.core/rt-strlen"]] t2] [:Arith :sub t1 t4 t3] [:Join :long t5 t6] [:Join t1 :long t5] [:Join t1 t6 t4]] [:fn [[t0 t1] t2]]]
 typed 0 any,long>long fn$t0
 typed 1 any,double>double fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/fr-tail-of-text" ["text" "size"] [1 :let "n" [2 :any "no-axiom vs.core/prog--min--2"] [3 :let "start" [4 :any "no-axiom -"] [5 :let "w" [6 :any "no-axiom vs.core/bw-view"] [7 :any "no-axiom +"]]]]]
-cost none :any 2
 layout value collection
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

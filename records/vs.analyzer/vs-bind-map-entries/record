@@ -1,24 +1,38 @@
 vs-record 1
 name vs.analyzer/vs-bind-map-entries
 source src/vs/analyzer.vs
-span sha256:b7c1360611d65c919b78220e4c93d23194cbe6e3df89cbac1c1c6b4af15e9d70 849
-module fn fn.wasm sha256:edda7020ce6a59ce0d1c04b5c91d346665241d608c77202600a389dc41ec1f18 2216 kind=1
+span sha256:37afcfd3d0c1ac0afbeb3a1847d4e5c2c765baa063dc3546078871603cde5085 885
+module fn fn.wasm sha256:df2b155bf6580e26089ed49a2b86f67b2e925a4e0d11508d5b11571dd6e59f1d 4193 kind=1
+module meta meta.wasm sha256:4ac7fee3e314127ac47f41addb8c75a7422092531be3322bfb0ef2ae0fd51134 683 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "js-array?"
 leaf fn 2 "vs.analyzer/accumulator-count"
 leaf fn 3 "bind-entry"
-leaf fn 4 "js-nth"
-leaf fn 5 "vs.analyzer/accumulator-3"
-leaf fn 6 "vs.analyzer/accumulator-push"
-leaf fn 7 "vs.analyzer/obj-keys"
-leaf fn 8 "_type"
-leaf fn 9 "values-equal"
-leaf fn 10 "_meta"
-leaf fn 11 "vs.analyzer/reader-symbol"
-leaf fn 12 "vs.analyzer/__vs-objGet"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "js-nth"
+leaf fn 6 "vs.analyzer/accumulator-3"
+leaf fn 7 "vs.analyzer/accumulator-push"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.analyzer/obj-keys"
+leaf fn 10 "_type"
+leaf fn 11 "vs.core/num-equals"
+leaf fn 12 "_meta"
+leaf fn 13 "vs.analyzer/reader-symbol"
+leaf fn 14 "vs.analyzer/__vs-objGet"
+leaf meta 0 "vs.analyzer/vs-bind-map-entries"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-bind-map-entries"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bind-map"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.analyzer/reader-accum-new"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-bind-map-entries" ["bind-map"] [1 :let "out" [2 :call "vs.analyzer/reader-accum-new"] [3 :if [4 :let "or__0" [5 :any "no-axiom not"] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :any "no-axiom not"]]] [10 :var "out"] [11 :if [12 :any "no-axiom js-array?"] [13 :let "n" [14 :call "vs.analyzer/accumulator-count" [15 :var "bind-map"]] [16 :loop [["i" [17 :const 0]]] [18 :if [19 :any "no-axiom <"] [20 :let "_" [21 :call "vs.analyzer/accumulator-push" [22 :var "out"] [23 :call "vs.analyzer/accumulator-3" [24 :const :other] [25 :any "no-axiom js-nth"] [26 :any "no-axiom js-nth"]]] [27 :recur [28 :any "no-axiom +"]]] [29 :var "out"]]]] [30 :let "ks" [31 :call "vs.analyzer/obj-keys" [32 :var "bind-map"]] [33 :let "n'1" [34 :call "vs.analyzer/accumulator-count" [35 :var "ks"]] [36 :loop [["i'1" [37 :const 0]]] [38 :if [39 :any "no-axiom <"] [40 :let "k" [41 :any "no-axiom js-nth"] [42 :let "_'1" [43 :if [44 :let "and__0" [45 :any "no-axiom not"] [46 :if [47 :var "and__0"] [48 :any "no-axiom not"] [49 :var "and__0"]]] [50 :call "vs.analyzer/accumulator-push" [51 :var "out"] [52 :call "vs.analyzer/accumulator-3" [53 :const :other] [54 :call "vs.analyzer/reader-symbol" [55 :var "k"]] [56 :call "vs.analyzer/__vs-objGet" [57 :var "bind-map"] [58 :var "k"]]]] [59 :const nil]] [60 :recur [61 :any "no-axiom +"]]]] [62 :var "out"]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

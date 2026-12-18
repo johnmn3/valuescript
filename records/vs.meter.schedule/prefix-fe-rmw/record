@@ -2,18 +2,30 @@ vs-record 1
 name vs.meter.schedule/prefix-fe-rmw
 source src/vs/meter/schedule.vs
 span sha256:c9cccab3481cb3ff4918e7f3c497c3c4de3f3b3b9a883a917ec0710c8d732661 313
-module value value.wasm sha256:38a068b6a00a035bf5188323d3f98e47c3b584e50178556ef3ee4ac39dd1d67e 938 kind=2
+module value value.wasm sha256:eb0354e172bdfcd479ea17e8a3b8e301db66cc49409d69543a935117d98573a0 1122 kind=2
+module meta meta.wasm sha256:76abe5611777968a2b4564eeff0f90889bae511880e8620738bbef66d22645c7 635 kind=0
 leaf value 0 "vs.meter.schedule/rmw-ops"
 leaf value 1 "lookup-value"
-leaf value 2 "count"
-leaf value 3 "vs.meter.schedule/rmw-shapes"
-leaf value 4 "nth"
-leaf value 5 "str"
-leaf value 6 "conj"
-leaf value 7 "vs.core/rt-supersede"
+leaf value 2 "vs.core/rt-count-raw"
+leaf value 3 "vs.core/char-count"
+leaf value 4 "vs.meter.schedule/rmw-shapes"
+leaf value 5 "vs.core/rt-lng-bits"
+leaf value 6 "nth"
+leaf value 7 "str"
+leaf value 8 "conj"
+leaf value 9 "vs.core/rt-supersede"
+leaf meta 0 "vs.meter.schedule/prefix-fe-rmw"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.meter.schedule"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prefix-fe-rmw"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 [:vec [:tuple :long :string]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.meter.schedule/prefix-fe-rmw" [] [1 :any "no typed core"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

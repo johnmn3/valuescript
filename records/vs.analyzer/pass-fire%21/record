@@ -2,28 +2,41 @@ vs-record 1
 name vs.analyzer/pass-fire!
 source src/vs/analyzer.vs
 span sha256:a22804bbcf4fc0b4c77920ab3a786c364ef77679bcac20d7f0b3a244cdea44a4 276
-module fn fn.wasm sha256:0add586be95ad248497966eada565b399809dcc90fa36b77a69dfddcd43e0a08 1583 kind=1
+module fn fn.wasm sha256:fbae27c1b8c9f07477ec37fa06b926d8babfb5330c56ce15e20693edfb94f847 2822 kind=1
+module meta meta.wasm sha256:b32460b759798500e5a809eca7cee8604e4a280ba52987e2eb2638d3689d8259 661 kind=0
 leaf fn 0 "vs.analyzer/pass-trace-armed"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.analyzer/pass-trace-env-seen"
-leaf fn 4 "values-equal"
-leaf fn 5 "VS_PASS_TRACE"
-leaf fn 6 "System/getenv"
-leaf fn 7 "1"
-leaf fn 8 "reset!"
-leaf fn 9 "vs.analyzer/f1-walk-q"
-leaf fn 10 " "
-leaf fn 11 "str"
-leaf fn 12 "vs.analyzer/pass-trace-rec"
-leaf fn 13 "conj"
-leaf fn 14 "VS_PASS_TRACE "
-leaf fn 15 "println"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "VS_PASS_TRACE"
+leaf fn 7 "System/getenv"
+leaf fn 8 "1"
+leaf fn 9 "reset!"
+leaf fn 10 "vs.analyzer/f1-walk-q"
+leaf fn 11 " "
+leaf fn 12 "str"
+leaf fn 13 "vs.analyzer/pass-trace-rec"
+leaf fn 14 "conj"
+leaf fn 15 "VS_PASS_TRACE "
+leaf fn 16 "println"
+leaf meta 0 "vs.analyzer/pass-fire!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pass-fire!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01pass"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/pass-trace-env?
 inline vs.analyzer/pass-trace-on?
 type 1 [:fn [[:string] :nil]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/pass-fire!" ["pass"] [1 :if [2 :call "vs.analyzer/pass-trace-on?"] [3 :let "q" [4 :any "dom deref"] [5 :let "s" [6 :if [7 :any "no-axiom nil?"] [8 :var "pass"] [9 :any "no-axiom str"]] [10 :let "_" [11 :any "dom reset!"] [12 :let "_'1" [13 :if [14 :call "vs.analyzer/pass-trace-env?"] [15 :any "no-axiom println"] [16 :const nil]] [17 :const nil]]]]] [18 :const nil]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

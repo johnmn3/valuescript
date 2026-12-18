@@ -3,13 +3,25 @@ name vs.analyzer/ty-ground?
 source src/vs/analyzer.vs
 span sha256:2ad4af38bfd7ab766cda502d6b3fa2b8a6ec63c072c976ddd4202cc5f53c09f2 47
 module fn fn.wasm sha256:aa0af77855b01e4eb06ec7ea34105b61b350790a9c3b739298cedfabdde128a2 412 kind=1
+module meta meta.wasm sha256:9a31ed8afa87fc74b311c75910e7e8dd792aee32625fea73347afdb647d9fdc4 658 kind=0
 leaf fn 0 "vs.analyzer/ty-sub"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.analyzer/ty-gr?"
+leaf meta 0 "vs.analyzer/ty-ground?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-ground?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[:none] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-ground?" ["t"] [1 :call "vs.analyzer/ty-gr?" [2 :any "dom deref"] [3 :var "t"]]]
-cost none :any 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,24 +2,41 @@ vs-record 1
 name vs.analyzer/eo-apply-all
 source src/vs/analyzer.vs
 span sha256:c58f7d1577effb3971a55ecf550290514e78c0f928c06bd8d047036cbf4090a7 402
-module fn fn.wasm sha256:856d4e8ed3dbdf297ad810b4fce254f6c8eef02768b81bfe58b0050ca2276af0 1119 kind=1
+module fn fn.wasm sha256:77055a6a4762c9c07f35dad732677c7a25a169fa27cf46e2b3bcd3befe99b0f4 2167 kind=1
+module meta meta.wasm sha256:d7092c43dfe77c4f5dcd235bd6693bf6973da8173956dcb76080dcedb08a6ec1 677 kind=0
 leaf fn 0 "vs.analyzer/eo-none"
 leaf fn 1 "lookup-value"
-leaf fn 2 "count"
-leaf fn 3 "nth"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.analyzer/eo-lab"
-leaf fn 6 "deref"
-leaf fn 7 "reset!"
-leaf fn 8 "conj"
-leaf fn 9 "vs.core/rt-supersede"
-leaf fn 10 "vs.analyzer/eo-apply-vals"
-leaf fn 11 "vs.analyzer/eo-join"
+leaf fn 2 "vs.core/rt-count-raw"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "nth"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.analyzer/eo-lab"
+leaf fn 8 "deref"
+leaf fn 9 "vs.core/num-bnot"
+leaf fn 10 "reset!"
+leaf fn 11 "conj"
+leaf fn 12 "vs.core/rt-supersede"
+leaf fn 13 "vs.core/num-lt"
+leaf fn 14 "vs.analyzer/eo-apply-vals"
+leaf fn 15 "vs.analyzer/eo-join"
+leaf meta 0 "vs.analyzer/eo-apply-all"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-apply-all"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01es"
+leaf meta 10 "\x01all"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-label!
 inline vs.analyzer/eo-repeat
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24] [[:Conj t3 [:tuple t4 t4 t4] t5] [:Conj t6 t1 t7] [:Counted t0] [:Counted t10] [:Counted t11] [:Counted t12] [:Counted t3] [:Counted t6] [:Counted t8] [:Counted t9] [:Join [:tuple [:tuple :long :long :string]] t14 t15] [:Join [:tuple [:tuple :long :long :string]] t15 t16] [:Join [:tuple] t16 t10] [:Join [:tuple] t3 t2] [:Join [:tuple] t7 t6] [:Join t11 [:tuple [:tuple :long :long :string]] t12] [:Join t11 [:vec [:tuple :long :long :string]] t14] [:Join t2 t13 t3] [:Join t3 t5 t13] [:Join t8 [:tuple [:tuple :long :long :string]] t9] [:Join t9 [:vec [:tuple :long :long :string]] t11] [:Seqable t0 t17] [:Seqable t10 t23] [:Seqable t11 t20] [:Seqable t12 t21] [:Seqable t17 :long] [:Seqable t18 :long] [:Seqable t19 :long] [:Seqable t20 :long] [:Seqable t21 :long] [:Seqable t22 t24] [:Seqable t23 t4] [:Seqable t3 t22] [:Seqable t6 t8] [:Seqable t8 t18] [:Seqable t9 t19]] [:fn [[t0 t1] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-apply-all" ["es" "all"] [1 :loop [["i" [2 :const 0]] ["out" [3 :any "op var"]]] [4 :if [5 :any "no-axiom <"] [6 :let "e" [7 :any "dom nth"] [8 :let "_" [9 :if [10 :any "no-axiom ="] [11 :const nil] [12 :call "vs.analyzer/eo-label!" [13 :const 64]]] [14 :recur [15 :any "no-axiom +"] [16 :call "vs.analyzer/eo-join" [17 :var "out"] [18 :call "vs.analyzer/eo-apply-vals" [19 :var "e"] [20 :call "vs.analyzer/eo-repeat" [21 :var "all"] [22 :any "dom nth"]]]]]]] [23 :var "out"]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

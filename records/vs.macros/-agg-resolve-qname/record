@@ -2,21 +2,38 @@ vs-record 1
 name vs.macros/-agg-resolve-qname
 source src/vs/macros.vs
 span sha256:4cc87ad821d5979c757b5067865f2ec55a2c4b67696ed66a941181fcdaac5340 736
-module fn fn.wasm sha256:f7db927ef798a8d6d9fe9da8adbe423a3202f95547726078aa1f48e2457c2503 2665 kind=1
+module fn fn.wasm sha256:3400d9dcaa22864ad599248a6059c8046dcf27ed931a03e4e626dbb04e9fe4b8 4831 kind=1
+module meta meta.wasm sha256:682cd0dc3ff7c71c9df9c780685fbff4964bf949868d44114503333ba53196fc 763 kind=0
 leaf fn 0 "/"
 leaf fn 1 "str"
 leaf fn 2 "vs.form-runtime/formCount"
-leaf fn 3 "vs.macros/-fnth"
-leaf fn 4 "vs.macros/-strict-eq"
-leaf fn 5 "count"
-leaf fn 6 "greater-than"
-leaf fn 7 "subs"
-leaf fn 8 "values-equal"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.macros/-fnth"
+leaf fn 5 "vs.macros/-strict-eq"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/rt-count-raw"
+leaf fn 8 "vs.core/char-count"
+leaf fn 9 "vs.core/rt-text-subs2"
+leaf meta 0 "vs.macros/-agg-resolve-qname"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-agg-resolve-qname"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01rf"
+leaf meta 10 "\x01defs"
+leaf meta 11 "\x01qprefix"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.macros/-agg-defs-name?
 inline vs.macros/-val-eq
-type 1 [:all [t0 t1] [] [:fn [[t0 t1 :string] [:or :nil :string]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-agg-resolve-qname" ["rf" "defs" "qprefix"] [1 :let "nm" [2 :any "no-axiom reader-symbol-name"] [3 :let "ns" [4 :any "no-axiom reader-symbol-ns"] [5 :if [6 :any "no-axiom not"] [7 :any "no-axiom str"] [8 :if [9 :call "vs.macros/-agg-defs-name?" [10 :var "defs"] [11 :var "qprefix"] [12 :var "nm"]] [13 :any "str of other than a text and a raw number"] [14 :let "suffix" [15 :any "str of other than a text and a raw number"] [16 :let "sl" [17 :any "no-axiom count"] [18 :let "n" [19 :call "vs.form-runtime/formCount" [20 :var "defs"]] [21 :loop [["i" [22 :const 0]] ["found" [23 :const nil]] ["cnt" [24 :const 0]]] [25 :if [26 :any "no-axiom <"] [27 :let "q" [28 :call "vs.macros/-fnth" [29 :call "vs.macros/-fnth" [30 :var "defs"] [31 :var "i"]] [32 :const 0]] [33 :if [34 :let "and__0" [35 :any "no-axiom >"] [36 :if [37 :var "and__0"] [38 :call "vs.macros/-val-eq" [39 :any "no-axiom subs"] [40 :var "suffix"]] [41 :var "and__0"]]] [42 :recur [43 :any "no-axiom +"] [44 :var "q"] [45 :any "no-axiom +"]] [46 :recur [47 :any "no-axiom +"] [48 :var "found"] [49 :var "cnt"]]]] [50 :if [51 :any "no-axiom ="] [52 :var "found"] [53 :const nil]]]]]]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1] [] [:fn [[t0 t1 :string] [:any [:interop "undefined"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

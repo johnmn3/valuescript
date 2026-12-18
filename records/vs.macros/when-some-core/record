@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/when-some-core
 source src/vs/macros.vs
 span sha256:31845e5390b53afd88f0bd0218a8560d0f6f7e1a2234029dce5281370d5016cf 370
-module fn fn.wasm sha256:417ee8c193b60c5c7aa28404a68562468ca8cbfbfc78422c9458dd5310c8836b 3309 kind=1
+module fn fn.wasm sha256:dfedbc92b59c3a0b4d3c981a4bd96ddf93e3a8a89b65e0918ccd2474d9b1290f 5750 kind=1
+module meta meta.wasm sha256:afc9678f745cd4ca60bf364da81133fadf1b3a0c0bb73c37161c0bebeb96eb0f 684 kind=0
 leaf fn 0 "vs.form-runtime/isVector"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "vs.macros/-strict-eq"
@@ -18,8 +19,25 @@ leaf fn 11 "vs.macros/-fnth"
 leaf fn 12 "vs.kernel-collections/reader_accum_new"
 leaf fn 13 "vs.kernel-collections/reader_accum_push"
 leaf fn 14 "vs.form-runtime/isList"
-leaf fn 15 "vs.form-runtime/makeList"
-leaf fn 16 "do"
+leaf fn 15 "vs.core/rt-lng-bits"
+leaf fn 16 "vs.core/num-lt"
+leaf fn 17 "vs.form-runtime/makeList"
+leaf fn 18 "do"
+leaf meta 0 "vs.macros/when-some-core"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01when-some-core"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bindings"
+leaf meta 10 "\x01body"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-into
 inline vs.macros/-acc1
 inline vs.macros/-list2
@@ -29,8 +47,5 @@ inline vs.macros/-sym
 inline vs.macros/-throw-err
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/when-some-core" ["bindings" "body"] [1 :if [2 :any "no-axiom not"] [3 :call "vs.macros/-throw-err" [4 :const :other]] [5 :call "vs.macros/-list3" [6 :call "vs.macros/-sym" [7 :const :other]] [8 :var "bindings"] [9 :call "vs.macros/-list3" [10 :call "vs.macros/-sym" [11 :const :other]] [12 :call "vs.macros/-list2" [13 :call "vs.macros/-sym" [14 :const :other]] [15 :call "vs.macros/-fnth" [16 :var "bindings"] [17 :const 0]]] [18 :call "vs.macros/-make-list" [19 :call "vs.macros/-acc-into" [20 :call "vs.macros/-acc1" [21 :call "vs.macros/-sym" [22 :const :other]]] [23 :var "body"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

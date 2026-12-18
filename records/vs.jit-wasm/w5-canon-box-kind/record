@@ -2,17 +2,32 @@ vs-record 1
 name vs.jit-wasm/w5-canon-box-kind
 source src/vs/jit_wasm.vs
 span sha256:b193886e04f6054892391cebe19a234d023eeb0f84d700f7bfc07813d0272091 219
-module fn fn.wasm sha256:38f1f484fe31275ea433072dec497539f8bd0dcb6d213b9808e7b6bd1fc87f24 852 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:a68931094f7576ffbc1c1b367feb8d63e582b8577cdb88fcd932c01ddd52d4b9 2566 kind=1
+module meta meta.wasm sha256:c0c0bfdf45803d70c917007e61fd2a43a996cbffc1f36aa5ba863639750aab0b 703 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "kind"
 leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "vs.jit-wasm/boxnil-fi"
-leaf fn 4 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 5 "vs.jit-wasm/boxbool-fi"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.jit-wasm/boxnil-fi"
+leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 6 "vs.jit-wasm/boxbool-fi"
+leaf meta 0 "vs.jit-wasm/w5-canon-box-kind"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-canon-box-kind"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01node"
+leaf meta 11 "\x01kind"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-nil-literal?
-type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] [:or :nil t1] t2] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-call"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-canon-box-kind" ["mb" "node" "kind"] [1 :if [2 :if [3 :any "no-axiom ="] [4 :call "vs.jit-wasm/w5-nil-literal?" [5 :var "node"]] [6 :any "no-axiom ="]] [7 :call "vs.jit.wasm-builder/wasm-buffer-call" [8 :var "mb"] [9 :call "vs.jit-wasm/boxnil-fi" [10 :var "mb"]]] [11 :call "vs.jit.wasm-builder/wasm-buffer-call" [12 :var "mb"] [13 :call "vs.jit-wasm/boxbool-fi" [14 :var "mb"]]]]]
-cost none :any 3
+type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] [:or :nil t1] t2] :keyword]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,28 +1,38 @@
 vs-record 1
 name vs.analyzer/vs-analyze-children
 source src/vs/analyzer.vs
-span sha256:e2221efe90045ce29e6139d86c842e73c013f5b125bb5e9b41a9823b42c39e26 404
-module fn fn.wasm sha256:ecdd980d3173289be7e0497a8ef29ce3ae49a7860974d188e26b12a0f087956b 1752 kind=1
+span sha256:a71d4f31d11e703c537e866cb2fb40c93ec8c94a829b8f0d5f17a26be1b1367c 428
+module fn fn.wasm sha256:bbc7b76dc37ab203bf0ac65f6d38f83d96db983cdf9b018727c622a6a4504fd8 1746 kind=1
+module meta meta.wasm sha256:eda6a1ad5a177f5d1a15ab7b5baf0ef460b3dfb184af2cf0dcc6444c7e7dd5d7 765 kind=0
 leaf fn 0 "js-length"
 leaf fn 1 "vs.analyzer/reader-accum-new"
-leaf fn 2 "vs.analyzer/vs-child-opts"
-leaf fn 3 "js-nth"
-leaf fn 4 "vs.analyzer/f1-walk-q"
-leaf fn 5 "lookup-value"
-leaf fn 6 "deref"
-leaf fn 7 "vs.analyzer-scope/sc-parent"
-leaf fn 8 "vs.analyzer/f1-top-name"
-leaf fn 9 "vs.analyzer/vs-analyze-root"
-leaf fn 10 "vs.analyzer-scope/nsc-name"
-leaf fn 11 "/"
-leaf fn 12 "str"
-leaf fn 13 "reset!"
-leaf fn 14 "vs.analyzer/reader-accum-push"
-leaf fn 15 "vs.analyzer/form-vec"
-inline vs.analyzer/vs-analyze
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil :string] [:or :nil t0] [:or :nil t1] [:or :nil t2] :long [:or :boolean :nil]] [:any [:no-summary "vs.analyzer-scope/form-vec-from-acc"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-analyze-children" ["coll" "scope" "ns" "opts" "startidx" "usechildopts"] [1 :let "n" [2 :any "no-axiom polymorphic-count"] [3 :let "acc" [4 :call "vs.analyzer/reader-accum-new"] [5 :loop [["i" [6 :var "startidx"]]] [7 :if [8 :any "no-axiom <"] [9 :let "co" [10 :if [11 :var "usechildopts"] [12 :call "vs.analyzer/vs-child-opts" [13 :var "opts"] [14 :var "i"]] [15 :var "opts"]] [16 :let "child" [17 :call "vs.analyzer/vs-analyze" [18 :any "no-axiom polymorphic-nth"] [19 :var "scope"] [20 :var "ns"] [21 :var "co"]] [22 :let "_" [23 :call "vs.analyzer/reader-accum-push" [24 :var "acc"] [25 :var "child"]] [26 :recur [27 :any "no-axiom +"]]]]] [28 :call "vs.analyzer/form-vec" [29 :var "acc"]]]]]]]
-cost none :any 2
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.analyzer/vs-child-opts"
+leaf fn 5 "js-nth"
+leaf fn 6 "vs.analyzer/vs-analyze"
+leaf fn 7 "vs.analyzer/reader-accum-push"
+leaf fn 8 "vs.analyzer/form-vec"
+leaf fn 9 "vs.core/num-add"
+leaf meta 0 "vs.analyzer/vs-analyze-children"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-analyze-children"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01opts"
+leaf meta 13 "\x01startidx"
+leaf meta 14 "\x01usechildopts"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil t1] :boolean t4] [:Join [:or :nil t2] :nil t5]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2] :long [:or :boolean :nil]] [:or :nil t3]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

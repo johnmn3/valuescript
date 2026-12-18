@@ -2,23 +2,37 @@ vs-record 1
 name vs.core/prog-h-tup-key
 source src/vs/core.vs
 span sha256:edc052a672332c4c21ee00c7aa9be12053fa494a6b4ff20ca069b2491756d701 456
-module fn fn.wasm sha256:8329ca5a84fd7b66ed12f33f7f440f1a0fb8d09a7c070909d8d0603755c4d1be 1697 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 " vs-tuple-shape-1/1"
-leaf fn 2 " vs-tuple-shape-2/1"
-leaf fn 3 " vs-tuple-shape-3/1"
-leaf fn 4 " vs-tuple-shape-4/1"
-leaf fn 5 " vs-tuple-shape-5/1"
-leaf fn 6 " vs-tuple-shape-6/1"
-leaf fn 7 " vs-tuple-shape-1/5"
-leaf fn 8 " vs-tuple-shape-2/5"
-leaf fn 9 " vs-tuple-shape-3/5"
-leaf fn 10 " vs-tuple-shape-4/5"
-leaf fn 11 " vs-tuple-shape-5/5"
-leaf fn 12 " vs-tuple-shape-6/5"
+module fn fn.wasm sha256:dc1a24b97b8289849a5927aa76eccfa53496dfd18bf9ba2ab28870c7c041415a 4886 kind=1
+module meta meta.wasm sha256:f6409a4511af5bb350bb18b099ecdffd09dde7df825b1329e94dab25ee284b9b 670 kind=0
+leaf fn 0 " vs-tuple-shape-1/1"
+leaf fn 1 " vs-tuple-shape-2/1"
+leaf fn 2 " vs-tuple-shape-3/1"
+leaf fn 3 " vs-tuple-shape-4/1"
+leaf fn 4 " vs-tuple-shape-5/1"
+leaf fn 5 " vs-tuple-shape-6/1"
+leaf fn 6 " vs-tuple-shape-1/5"
+leaf fn 7 " vs-tuple-shape-2/5"
+leaf fn 8 " vs-tuple-shape-3/5"
+leaf fn 9 " vs-tuple-shape-4/5"
+leaf fn 10 " vs-tuple-shape-5/5"
+leaf fn 11 " vs-tuple-shape-6/5"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/num-equals"
+leaf meta 0 "vs.core/prog-h-tup-key"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-tup-key"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "\x01c"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :string]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-tup-key" ["n" "c"] [1 :if [2 :any "no-axiom ="] [3 :if [4 :any "no-axiom ="] [5 :const :other] [6 :if [7 :any "no-axiom ="] [8 :const :other] [9 :if [10 :any "no-axiom ="] [11 :const :other] [12 :if [13 :any "no-axiom ="] [14 :const :other] [15 :if [16 :any "no-axiom ="] [17 :const :other] [18 :const :other]]]]]] [19 :if [20 :any "no-axiom ="] [21 :const :other] [22 :if [23 :any "no-axiom ="] [24 :const :other] [25 :if [26 :any "no-axiom ="] [27 :const :other] [28 :if [29 :any "no-axiom ="] [30 :const :other] [31 :if [32 :any "no-axiom ="] [33 :const :other] [34 :const :other]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

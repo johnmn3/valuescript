@@ -2,20 +2,32 @@ vs-record 1
 name vs.core/prog--clear-agent-errors--1
 source src/vs/core.vs
 span sha256:2ae39eb035ab356caa9ebc4e29c9c177aa6203a02d602ee387275fd9f0a91536 107
-module fn fn.wasm sha256:972ad04cf353fe7e1968b0ece7e7c0273b66f7a408009b03833bb18e14afd2dd 845 kind=1
+module fn fn.wasm sha256:916a3783630bb1e185f98a0ead34e08e0e9cb12605e4c310f0b55a7087158b7c 867 kind=1
+module meta meta.wasm sha256:183e44df3c0e1a7f053e282b69e7432984a94a95adf3899990fa6e5b5f2d206e 684 kind=0
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"
 leaf fn 2 "vs.core/rt-atom-meta-get"
 leaf fn 3 "vs.core/rt-nil?"
 leaf fn 4 "agent"
-leaf fn 5 "values-equal"
+leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "vs.core/prog-h-cast-error"
 leaf fn 7 "js/kr.runtime_deref"
 leaf fn 8 "vs.core/prog-h-agent-restart"
+leaf meta 0 "vs.core/prog--clear-agent-errors--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--clear-agent-errors--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-agent-cast
 type 1 [:fn [[[:any :call-any]] [:any :call-any]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--clear-agent-errors--1" ["a"] [1 :any "no-axiom vs.core/prog-h-agent-restart"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

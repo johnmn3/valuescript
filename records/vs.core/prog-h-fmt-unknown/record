@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-fmt-unknown
 source src/vs/core.vs
-span sha256:f40bd681928a43c77c602aa1be8ee1d27936c946210b5d03b5067fb1cb639579 159
+span sha256:8355a4500255486eaa2ba3acbfbcde96fef7b247d3c1e355cca15a8f8b813e0d 183
 module fn fn.wasm sha256:f4e1e2b7cf15fd24e27a0e8387ccb29f1f132967629b81476fa17e42abca5b18 553 kind=1
+module meta meta.wasm sha256:aa9f7d587184784264828518b6548dcea65642961a6ce04e4e5b2b48143954f5 666 kind=0
 leaf fn 0 "Conversion = '"
 leaf fn 1 "vs.core/rt-scat"
 leaf fn 2 "'"
@@ -12,10 +13,21 @@ leaf fn 5 "vs.core/prog-h-throwable"
 leaf fn 6 "\x02:conversion"
 leaf fn 7 "vs.core/rt-passoc"
 leaf fn 8 "throw-error"
+leaf meta 0 "vs.core/prog-h-fmt-unknown"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-fmt-unknown"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-fmt-ex
 type 1 [:all [t0] [] [:fn [[t0] :none]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-fmt-unknown" ["s"] [1 :any "op throw"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

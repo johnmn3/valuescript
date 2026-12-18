@@ -1,12 +1,24 @@
 vs-record 1
 name vs.core/num-incx
 source src/vs/core.vs
-span sha256:115eeb2287b071063cedc9c336fca7d640ae8c475644361678d14be1c1904440 34
+span sha256:c0e2216c5471bb1675a368abcf07c8cb72ac8e67f3bcd6e3f8084832ad127ec2 42
 module fn fn.wasm sha256:8262afa45bd829384a4bbee0a21ece5972d6b888f5b6fceee8ec942c0a46782f 367 kind=1
+module meta meta.wasm sha256:8fb74da0b1864eec92679cce40a04ba8e477ae60528aba6087f50d8b19b28da0 646 kind=0
 leaf fn 0 "vs.core/num-addx"
+leaf meta 0 "vs.core/num-incx"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01num-incx"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/num-addx"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/num-incx" ["a"] [1 :any "no-axiom vs.core/num-addx"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

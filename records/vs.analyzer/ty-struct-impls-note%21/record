@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/ty-struct-impls-note!
 source src/vs/analyzer.vs
-span sha256:8a95c7a23f3e0ea8e83c580996fdfd1ff55a55c9cde06baf2800952f5fdf0fe8 285
+span sha256:0bbd9a2d282aa7a8ef32b06e1b80de2cef3525942c12f89cd7bd7094f46c7357 333
 module fn fn.wasm sha256:8a469b8f6770f83de4def17b8273fa5efaa45682de0ed4890d822c2ffd9dfed7 918 kind=1
+module meta meta.wasm sha256:f3b6fd3100b035c5e4c42c7983f3cf07a2c439bb155b0fd57af5f5e490c64c98 696 kind=0
 leaf fn 0 "vs.analyzer/ty-struct-impls"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -14,9 +15,21 @@ leaf fn 7 "vs.analyzer/accumulator-2"
 leaf fn 8 "vs.analyzer/make-list"
 leaf fn 9 "vs.analyzer/reader-accum-push"
 leaf fn 10 "reset!"
+leaf meta 0 "vs.analyzer/ty-struct-impls-note!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-struct-impls-note!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01qn"
+leaf meta 10 "\x01form"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-struct-impls-note!" ["qn" "form"] [1 :let "cur" [2 :any "dom deref"] [3 :let "a0" [4 :if [5 :any "no-axiom nil?"] [6 :call "vs.analyzer/reader-accum-new"] [7 :call "vs.analyzer/mx-acc-from" [8 :var "cur"] [9 :const 0] [10 :any "no-axiom form-count"]]] [11 :let "_" [12 :any "dom reset!"] [13 :const nil]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

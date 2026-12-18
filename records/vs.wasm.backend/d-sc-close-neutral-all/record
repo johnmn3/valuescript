@@ -2,28 +2,57 @@ vs-record 1
 name vs.wasm.backend/d-sc-close-neutral-all
 source src/vs/wasm/backend.vs
 span sha256:7f34887ff57ddc60f67f972f9384b1dc4af4bf3b025c5bae9bc620e5a2a4d005 434
-module fn fn.wasm sha256:63fcb846269c4e089514da9eb5979be4e603195e5c10acea72da791b59ed2447 1104 kind=1
+module fn fn.wasm sha256:039017a031c25b9792f05958dedfd90a2ebd69457420d9eba5783ca34fde687c 3237 kind=1
+module meta meta.wasm sha256:f0c793e54e72a77eb07141fe16d79bc48c6845bb7c831232f59727b83ff12f5d 928 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-sc-base"
-leaf fn 2 "\x01wasm\x00drop"
-leaf fn 3 "vs.jit-wasm/w5-sc-fi-close"
-leaf fn 4 "l"
-leaf fn 5 "str"
-leaf fn 6 "vs.reader-host/sym"
-leaf fn 7 "vs.compiler-utils/dsl-list2"
-leaf fn 8 "vs.wasm.backend/callee"
-leaf fn 9 "vs.compiler-utils/dsl-list*"
-leaf fn 10 "vs.compiler-utils/form-conj"
-leaf fn 11 "vs.core/rt-lng-bits"
-leaf fn 12 "vs.core/num-double"
+leaf fn 2 "vs.jit-wasm/w5-sc-fi-close"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "l"
+leaf fn 6 "str"
+leaf fn 7 "vs.reader-host/sym"
+leaf fn 8 "vs.core/rt-flist2"
+leaf fn 9 "vs.wasm.backend/callee"
+leaf fn 10 "vs.compiler-utils/dsl-list*"
+leaf fn 11 "\x01wasm\x00drop"
+leaf fn 12 "vs.form-runtime/formCount"
+leaf fn 13 "vs.kernel-collections/reader_accum_new"
+leaf fn 14 "vs.form-runtime/formNth"
+leaf fn 15 "vs.kernel-collections/reader_accum_push"
+leaf fn 16 "vs.form-runtime/makeList"
+leaf fn 17 "vs.core/num-lt"
+leaf fn 18 "vs.core/num-sub"
+leaf fn 19 "vs.core/num-ge"
+leaf fn 20 "vs.core/num-double"
+leaf meta 0 "vs.wasm.backend/d-sc-close-neutral-all"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-sc-close-neutral-all"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "jw/w5-emit-sc-close-neutral-all: the stack-neutral closes of depths from-1 down to to \xe2\x80\x94 r.sc (0, s) \xc2\xb7 drop \xe2\x80\x94 appended to acc"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01env"
+leaf meta 13 "\x01from"
+leaf meta 14 "\x01to"
+leaf meta 15 "\x01acc"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "list"
+leaf meta 18 "zipmap"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/form-conj
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add [:any [:no-summary "vs.jit-wasm/w5-sc-base"]] t5 :string] [:Arith :sub t2 :long t7] [:Arith :sub t5 :long t6] [:Join t7 t6 t5]] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.compiler-utils/form-conj"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :add [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5 :string] [:Arith :sub t2 :long t7] [:Arith :sub t5 :long t6] [:Counted [:or :nil t1]] [:Join t7 t6 t5] [:Seqable [:or :nil t1] t8]] [:fn [[t0 [:or :nil t1] t2 t3 t4] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 typed 0 any,any,long,any,any>any fn$t0
 typed 1 any,any,double,any,any>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-sc-close-neutral-all" ["cx" "env" "from" "to" "acc"] [1 :let "b" [2 :call "vs.jit-wasm/w5-sc-base" [3 :call "vs.wasm.backend/cx-mb" [4 :var "cx"]] [5 :var "env"]] [6 :loop [["k" [7 :any "no-axiom -"]] ["acc'1" [8 :var "acc"]]] [9 :if [10 :any "no-axiom >="] [11 :recur [12 :any "no-axiom -"] [13 :call "vs.compiler-utils/form-conj" [14 :var "acc'1"] [15 :call "vs.compiler-utils/dsl-list2" [16 :any "op quote"] [17 :call "vs.wasm.backend/call-fi" [18 :var "cx"] [19 :call "vs.jit-wasm/w5-sc-fi-close" [20 :var "env"]] [21 :call "vs.compiler-utils/dsl-list2" [22 :const 0] [23 :call "vs.wasm.backend/lsym" [24 :any "no-axiom +"]]]]]]] [25 :var "acc'1"]]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

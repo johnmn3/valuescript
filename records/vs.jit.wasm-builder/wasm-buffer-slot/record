@@ -2,15 +2,28 @@ vs-record 1
 name vs.jit.wasm-builder/wasm-buffer-slot
 source src/vs/jit/wasm_builder.vs
 span sha256:9ada2c1488a9afc5b751f5107b93a6219c2f2578f5d9213a7db13d47d1b6e644 200
-module fn fn.wasm sha256:b5e0d936204079b9baa67423321669834372cdb06c651f9364bb241ef5e3fd7f 718 kind=1
+module fn fn.wasm sha256:aa2a0b27293f41f50b0535e5df2700aea6195d75ce6c194c5cf5b6f7eecf4856 1286 kind=1
+module meta meta.wasm sha256:778ef01aa0616a597bd3a65e75c3ddb0f352f4a967904c75b19d5467f3de41dd 689 kind=0
 leaf fn 0 "vs.jit.wasm-builder/wbuf-slot-names"
 leaf fn 1 "lookup-value"
-leaf fn 2 "nth"
-leaf fn 3 "values-equal"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "nth"
+leaf fn 4 "vs.core/num-equals"
+leaf meta 0 "vs.jit.wasm-builder/wasm-buffer-slot"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-builder"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wasm-buffer-slot"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01name"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
 typed 0 any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-builder/wasm-buffer-slot" ["name"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :if [6 :any "no-axiom ="] [7 :any "no-axiom +"] [8 :recur [9 :any "no-axiom inc"]]] [10 :const -1]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

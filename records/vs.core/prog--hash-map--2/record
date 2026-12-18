@@ -1,15 +1,28 @@
 vs-record 1
 name vs.core/prog--hash-map--2
 source src/vs/core.vs
-span sha256:81a1226e392fe6e2faa92f5c88da856a80ca978597b882f7ade3ee97497b1ec1 87
+span sha256:b075d4b43855d6c7ad5ea0526a2f346ee9169e9ddc4198b90b558f8eac201236 95
 module fn fn.wasm sha256:b20b225211a3a67d320343977635f51b3002f26466a85e1408de4b75ca646095 418 kind=1
+module meta meta.wasm sha256:2c3c7d6edfaf71ff1041762ba9b1f2f210443e8b5bb4cb9d41a29057fa4f928d 676 kind=0
 leaf fn 0 "vs.core/rt-vec0"
 leaf fn 1 "vs.core/rt-vconj-lin"
 leaf fn 2 "vs.core/rt-hash-zipmap"
+leaf meta 0 "vs.core/prog--hash-map--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--hash-map--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--vector--1
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-hash-zipmap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--hash-map--2" ["a" "b"] [1 :any "no-axiom vs.core/rt-hash-zipmap"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

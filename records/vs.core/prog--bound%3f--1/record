@@ -1,16 +1,28 @@
 vs-record 1
 name vs.core/prog--bound?--1
 source src/vs/core.vs
-span sha256:bc1a8b2e65d1f2f1928d7f7ac39fe9170c6885fa661aed4615b950a9a9a5f649 97
+span sha256:c4ef950864f8eab53984e786405b58935f6bb85f7f3404e8f21b555a2730354c 105
 module fn fn.wasm sha256:d2ddd20ce8dca4f9a56ae1f4668a6418d343d5f2078ad3efe2d3a17e0720f230 643 kind=1
+module meta meta.wasm sha256:49d9c7462f807fa665f0f9c45991c17b9e49096cc54ee50a14ee7f7162c0429f 660 kind=0
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "vs.core/prog-h-cast-error"
 leaf fn 2 "vs.core/rt-thread-bound?"
 leaf fn 3 "vs.core/prog-h-has-root?"
+leaf meta 0 "vs.core/prog--bound?--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--bound?--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-var-check
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--bound?--1" ["v"] [1 :if [2 :any "no-axiom vs.core/rt-thread-bound?"] [3 :const :true] [4 :any "no-axiom vs.core/prog-h-has-root?"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

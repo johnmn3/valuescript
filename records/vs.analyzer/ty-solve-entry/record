@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/ty-solve-entry
 source src/vs/analyzer.vs
 span sha256:e3e64dfab9a1d4825e737853edf5787e5a010e67b5ca17897071b9818f15bd27 587
-module fn fn.wasm sha256:ff4d1c0c2725b289744bbbe2eaac805329c6e5ca811b0944180a4818e56c3d69 2249 kind=1
+module fn fn.wasm sha256:ed2a7a37817d64f4b35d09e871df80c0680a1bb46e0c87d59b31ae1100e1d45a 3407 kind=1
+module meta meta.wasm sha256:23ea3732ef87c84e6b5f32f8de1c3d4f8ee8ab9601dc8a65c642e429471022dd 667 kind=0
 leaf fn 0 "vs.core/rt-kvmap-own"
 leaf fn 1 "vs.analyzer/ty-sub"
 leaf fn 2 "lookup-value"
@@ -19,28 +20,41 @@ leaf fn 12 "vs.analyzer/ty-ctr"
 leaf fn 13 "deref"
 leaf fn 14 "vs.analyzer/ty-cs-force"
 leaf fn 15 "vs.analyzer/ty-exact-mode"
-leaf fn 16 "values-equal"
-leaf fn 17 "VS_TYPES_EXACT"
-leaf fn 18 "System/getenv"
-leaf fn 19 "1"
-leaf fn 20 "vs.analyzer/ty-cs-inst"
-leaf fn 21 "\x02:ty"
-leaf fn 22 "get"
-leaf fn 23 "\x02:preds"
-leaf fn 24 "\x02:slots"
-leaf fn 25 "nth"
-leaf fn 26 "vs.analyzer/ty-resolve-calls-all!"
-leaf fn 27 "vs.analyzer/ty-resolve-calls-live!"
-leaf fn 28 "vs.analyzer/ty-generalize"
-leaf fn 29 "vs.analyzer/ty-scheme-out"
-leaf fn 30 "vs.core/rt-drop-own"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "vs.core/num-equals"
+leaf fn 18 "VS_TYPES_EXACT"
+leaf fn 19 "System/getenv"
+leaf fn 20 "1"
+leaf fn 21 "vs.analyzer/ty-cs-inst"
+leaf fn 22 "\x02:ty"
+leaf fn 23 "get"
+leaf fn 24 "\x02:preds"
+leaf fn 25 "\x02:slots"
+leaf fn 26 "nth"
+leaf fn 27 "vs.analyzer/ty-resolve-calls-all!"
+leaf fn 28 "vs.analyzer/ty-resolve-calls-live!"
+leaf fn 29 "vs.analyzer/ty-generalize"
+leaf fn 30 "vs.analyzer/ty-scheme-out"
+leaf fn 31 "vs.core/num-sub"
+leaf fn 32 "vs.core/rt-drop-own"
+leaf meta 0 "vs.analyzer/ty-solve-entry"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-solve-entry"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01cs"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-cs-take
 inline vs.analyzer/ty-resolve-calls!
 inline vs.analyzer/ty-set-preds!
 inline vs.analyzer/ty-set-state!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33] [[:Conj t1 t2 t3] [:Conj t10 t11 t12] [:Conj t13 [:or :nil t14] t15] [:Conj t16 [:or :nil t14] t17] [:Conj t18 [:or :nil t14] t19] [:Conj t20 [:or :nil t14] t21] [:Conj t22 [:or :nil t14] t23] [:Conj t24 [:or :nil t14] t25] [:Conj t26 [:or :nil t14] t27] [:Conj t28 [:or :nil t14] t29] [:Conj t4 t5 t6] [:Conj t7 t8 t9] [:Counted [:or :nil t14]] [:Counted t18] [:Counted t26] [:Counted t2] [:Counted t5] [:Get [:or :nil t14] [:or :nil t14] [:or :nil t14]] [:Get t0 [:key :lz] [:or :nil t31]] [:Get t14 :long t30] [:Join [:tuple :string] t3 t1] [:Join [:tuple :string] t6 t4] [:Join [:tuple] t12 t10] [:Join [:tuple] t15 t13] [:Join [:tuple] t17 t16] [:Join [:tuple] t19 t18] [:Join [:tuple] t21 t20] [:Join [:tuple] t23 t22] [:Join [:tuple] t25 t24] [:Join [:tuple] t27 t26] [:Join [:tuple] t29 t28] [:Join [:tuple] t9 t7] [:Join [:vec t32] [:vec t2] [:tuple]] [:Join [:vec t33] [:vec t5] [:tuple]] [:Seqable [:or :nil t14] [:or :nil t14]] [:Seqable t10 t33] [:Seqable t18 t2] [:Seqable t2 t8] [:Seqable t26 t5] [:Seqable t31 [:or :nil t14]] [:Seqable t5 t11] [:Seqable t7 t32]] [:fn [[t0] [:tuple [:any [:no-instance :Seqable "[:tuple :string [:or :nil [:tuple :string [:any [:no-instance :Seqable \"[:tuple t0 t1]\"]] [:any [:no-instance :Seqable \"[:tuple t0 t1]\"]] :string]]]"]] [:tuple] [:any [:no-instance :Seqable "[:tuple :string [:or :nil [:tuple :string [:any [:no-instance :Seqable \"[:tuple t0 t1]\"]] [:any [:no-instance :Seqable \"[:tuple t0 t1]\"]] :string]]]"]] :nil :long]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-solve-entry" ["cs"] [1 :let "_" [2 :call "vs.analyzer/ty-set-state!" [3 :op "map" []] [4 :op "vector" []]] [5 :let "_'1" [6 :any "dom reset!"] [7 :let "c0" [8 :any "dom deref"] [9 :let "inst" [10 :call "vs.analyzer/ty-cs-take" [11 :var "cs"]] [12 :let "lu__retf965539581_0" [13 :let "_'2" [14 :call "vs.analyzer/ty-set-preds!" [15 :any "dom nth"]] [16 :let "_'3" [17 :call "vs.analyzer/ty-resolve-calls!" [18 :op "map" []]] [19 :let "out" [20 :call "vs.analyzer/ty-scheme-out" [21 :call "vs.analyzer/ty-generalize" [22 :any "dom nth"] [23 :const :true]]] [24 :let "deps" [25 :any "dom deref"] [26 :let "lu__retf965539581_2" [27 :let "_'4" [28 :any "dom reset!"] [29 :any "vector-items"]] [30 :let "_'5" [31 :any "no-axiom vs.core/rt-drop-own"] [32 :var "lu__retf965539581_2"]]]]]]] [33 :let "_'6" [34 :any "no-axiom vs.core/rt-drop-own"] [35 :var "lu__retf965539581_0"]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

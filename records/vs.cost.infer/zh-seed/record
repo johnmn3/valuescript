@@ -2,23 +2,41 @@ vs-record 1
 name vs.cost.infer/zh-seed
 source src/vs/cost/infer.vs
 span sha256:352c78b08898a534899c64f009842b18e281344dd52dfa526fa1e0f49e487715 394
-module fn fn.wasm sha256:5658939f8351ff495018b61111bb0a3ac928853e9c0c9c55a2631634a908ea6c 1698 kind=1
+module fn fn.wasm sha256:98c18d8c38c06d349d0ae7f7f41161455367d178db83313a1202b6f9403ac41d 2001 kind=1
+module meta meta.wasm sha256:b440ccef1b4818f491f10fd365e94dfd9f34c147c4a2ceefb6621f37cba670b2 862 kind=0
 leaf fn 0 "\x02:call"
 leaf fn 1 "first"
-leaf fn 2 "values-equal"
+leaf fn 2 "identical?"
 leaf fn 3 "clojure.core/transient"
 leaf fn 4 "second"
-leaf fn 5 "nth"
-leaf fn 6 "count"
-leaf fn 7 "\x02:local"
-leaf fn 8 "\x02:vector"
-leaf fn 9 "vs.core/rt-kvmap-own"
-leaf fn 10 "\x02:lit"
-leaf fn 11 "null"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "nth"
+leaf fn 7 "vs.core/rt-count-raw"
+leaf fn 8 "vs.core/char-count"
+leaf fn 9 "\x02:local"
+leaf fn 10 "\x02:vector"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "\x02:lit"
+leaf fn 13 "null"
+leaf meta 0 "vs.cost.infer/zh-seed"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01zh-seed"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "x when the loop init is (clojure.core/transient x) of an empty vector or map literal or a local, else nil"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01init"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/empty-map?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted t2] [:Counted t3] [:Join [:or :nil t5] :nil t4] [:Join t4 :nil t1] [:Seqable [:or :nil t5] t3] [:Seqable [:or :nil t6] t7] [:Seqable t0 t2] [:Seqable t2 t5] [:Seqable t3 t6]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/zh-seed" ["init"] [1 :if [2 :let "and__0" [3 :any "no-axiom ="] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom ="] [8 :if [9 :var "and__1"] [10 :any "no-axiom ="] [11 :var "and__1"]]] [12 :var "and__0"]]] [13 :let "x" [14 :any "no-axiom first"] [15 :if [16 :let "or__0" [17 :any "no-axiom ="] [18 :if [19 :var "or__0"] [20 :var "or__0"] [21 :let "or__1" [22 :let "and__0'1" [23 :any "no-axiom ="] [24 :if [25 :var "and__0'1"] [26 :any "no-axiom ="] [27 :var "and__0'1"]]] [28 :if [29 :var "or__1"] [30 :var "or__1"] [31 :call "vs.cost.infer/empty-map?" [32 :var "x"]]]]]] [33 :var "x"] [34 :const nil]]] [35 :const nil]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,16 +1,31 @@
 vs-record 1
 name vs.wasm.encode/lit-type
 source src/vs/wasm/encode.vs
-span sha256:c150eacd14de594eb58052977c14756346decce4dc21ed2b6303f0146db7bd04 160
-module fn fn.wasm sha256:e3e0d3964af28716a58be831306aa8becc4c8fe06e513aa1ac0909b9b1a83e4c 768 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "\x02:i32"
-leaf fn 2 "\x02:f64"
-leaf fn 3 "vs.core/rt-lng-bits"
-type 1 [:all [t0 t1] [[:Join :keyword t0 t1]] [:fn [[:long [:or :nil t0]] t1]]]
-typed 0 long,any>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/lit-type" ["n" "hint"] [1 :if [2 :any "no-axiom nil?"] [3 :if [4 :any "no-axiom ="] [5 :const :kw] [6 :const :kw]] [7 :var "hint"]]]
-cost none :any 2
+span sha256:c742816610f05d3ff453be67b9b09e673494bb3114cbb572639a5ff5b4bad578 197
+module fn fn.wasm sha256:93c741d6bc6153a4deaf361e5faab19236f98038ce732d321d912e1aa42fdb42 886 kind=1
+module meta meta.wasm sha256:1ff284ea2ef4f6a3117690626a48b11b5c769e0168892971b1615ff3c8cca858 734 kind=0
+leaf fn 0 "vs.core/num-integer?"
+leaf fn 1 "vs.core/num-ge"
+leaf fn 2 "vs.core/num-le"
+leaf fn 3 "\x02:i32"
+leaf fn 4 "\x02:f64"
+leaf meta 0 "vs.wasm.encode/lit-type"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lit-type"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "\x01hint"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2] [[:Join :keyword t1 t2]] [:fn [[t0 [:or :nil t1]] t2]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

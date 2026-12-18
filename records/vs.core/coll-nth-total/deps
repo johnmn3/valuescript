@@ -1,11 +1,10 @@
-<
-=
->=
 aget
 alength
+clojure.core/merge
 ex-info
 hash-map
 js/Array.isArray
+list
 nil?
 ref-instance?
 type-byte
@@ -19,6 +18,13 @@ vs.core/line-view-nth
 vs.core/line-view-nth-d
 vs.core/line-view?
 vs.core/nth-carrier
+vs.core/num-equals
+vs.core/num-ge
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
 vs.core/rt-nan?
+vs.core/rt-ns-of
 vs.core/rt-trunc
+vs.core/rt-var-of-fn
 vs.macros/defn-core

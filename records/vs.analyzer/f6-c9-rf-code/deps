@@ -1,7 +1,8 @@
-=
+clojure.core/merge
 form-count
 form-list?
 form-nth
+list
 nil?
 not
 reader-symbol-name
@@ -10,5 +11,10 @@ vs.analyzer/f6-c9-core?
 vs.analyzer/f6-c9-mw-code
 vs.analyzer/f6-c9-sym-code
 vs.analyzer/f6-row-fn-parts
+vs.core/num-equals
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core

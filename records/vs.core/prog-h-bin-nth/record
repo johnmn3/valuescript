@@ -1,22 +1,36 @@
 vs-record 1
 name vs.core/prog-h-bin-nth
 source src/vs/core.vs
-span sha256:1ba24836f908fe3f827e9e266788f4aded198a67f52242dd73f8d1c9dca6c834 136
-module fn fn.wasm sha256:e750eac232688b4206300a2435476530612f5aa4ab43b30653ee0da3dfd65f55 954 kind=1
+span sha256:0efddb4ffa3745e272c72a4a0b7df8b73cb63b621aa6277052ef96d8c474cf35 144
+module fn fn.wasm sha256:5d06e059c14746b3d9b61cb6594b7fcb03234706350109a0c81cff282a74fd4a 1462 kind=1
+module meta meta.wasm sha256:294ffce30a9bc9deeded0dd3963538131841357e95c3c4a0e68a72c6eaf9d0b9 670 kind=0
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/rt-bin-len"
-leaf fn 2 "less-than"
+leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "vs.core/rt-bin-ubyte"
-leaf fn 4 "java.lang.IndexOutOfBoundsException"
-leaf fn 5 "nth: index out of bounds: "
-leaf fn 6 "vs.core/__vs-strConcat"
-leaf fn 7 "vs.core/prog-h-throwable"
-leaf fn 8 "throw-error"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "java.lang.IndexOutOfBoundsException"
+leaf fn 6 "nth: index out of bounds: "
+leaf fn 7 "vs.core/__vs-strConcat"
+leaf fn 8 "vs.core/prog-h-throwable"
+leaf fn 9 "throw-error"
+leaf meta 0 "vs.core/prog-h-bin-nth"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-bin-nth"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01b"
+leaf meta 10 "\x01i"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/coll-nth-oob
 inline vs.core/prog-h-bin-in?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-bin-ubyte"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-bin-nth" ["b" "i"] [1 :if [2 :any "no-axiom vs.core/prog-h-bin-in?"] [3 :let "u" [4 :any "no-axiom vs.core/rt-bin-ubyte"] [5 :if [6 :any "no-axiom <"] [7 :var "u"] [8 :any "no-axiom -"]]] [9 :any "no-axiom vs.core/coll-nth-oob"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

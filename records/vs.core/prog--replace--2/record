@@ -1,9 +1,10 @@
 vs-record 1
 name vs.core/prog--replace--2
 source src/vs/core.vs
-span sha256:4bce6394d48d7bb3f52c0d5ed6d442ea1763742d88e7c7edf769f73b793cc857 343
-module fn fn.wasm sha256:569edd6e8d2084321196d7b393713b04c2cbe8d692b426d5e3f6790341a4cfce 3214 kind=1
+span sha256:e0a5349e2c81836ab4070cefdbef74d38b5e33eedf6d1689cf7069027ce844bc 351
+module fn fn.wasm sha256:929adf3b2897920d5906339c586bf1428da4874466bdd3f3c1d033263a999eb8 7644 kind=1
 module clo-a565ef0055484966 clo-a565ef0055484966.wasm sha256:7c547dfe325bab0644301e7e10d1c59f352d50ad6659e989c6a959b7e88cbc1f 1106 kind=1 cid=clo-a565ef0055484966 capc=1 argc=1
+module meta meta.wasm sha256:0ff28f5fe41271fe59cf03f1c0bd844509cdbc3cdc39e853822c2b55f03345c3 675 kind=0
 leaf fn 0 "vs.core/line-view?"
 leaf fn 1 "vs.core/prog-h-tuple?"
 leaf fn 2 "vs.core/rt-kvec?"
@@ -14,33 +15,35 @@ leaf fn 6 "vs.core/rt-cell?"
 leaf fn 7 "vs.core/rt-items"
 leaf fn 8 "vs.core/rt-lix"
 leaf fn 9 "vs.core/rt-seqkind"
-leaf fn 10 "values-equal"
-leaf fn 11 "vs.core/rt-seqn"
-leaf fn 12 "vs.core/prog--nth--2"
-leaf fn 13 "vs.core/prog--find--2"
-leaf fn 14 "vs.core/rt-nil?"
-leaf fn 15 "clojure.lang.IMapEntry"
-leaf fn 16 "val"
-leaf fn 17 "vs.core/prog-h-iface-method"
-leaf fn 18 "java.lang.NullPointerException"
-leaf fn 19 "val: nil is not a map entry"
-leaf fn 20 "vs.core/prog-h-throwable"
-leaf fn 21 "throw-error"
-leaf fn 22 "vs.core/rt-map-entry?"
-leaf fn 23 "vs.core/rt-nil"
-leaf fn 24 "vs.core/prog--nth--3"
-leaf fn 25 "vs.core/prog-h-entry-cce"
-leaf fn 26 "vs.core/rt-call1"
-leaf fn 27 "vs.core/prog--assoc--3"
-leaf fn 28 "clo-a565ef0055484966"
-leaf fn 29 "vs.core/rt-map?"
-leaf fn 30 "vs.core/rt-sorted?"
-leaf fn 31 "\x02:vs-type"
-leaf fn 32 "vs.core/-c2-get3"
-leaf fn 33 "vs.thread/AsyncIterable"
-leaf fn 34 "vs.core/prog-h-map-async-wasm"
-leaf fn 35 "vs.core/prog-h-jview"
-leaf fn 36 "vs.core/prog-h-lzhof"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/num-equals"
+leaf fn 12 "vs.core/rt-seqn"
+leaf fn 13 "vs.core/prog--nth--2"
+leaf fn 14 "vs.core/prog--find--2"
+leaf fn 15 "vs.core/rt-nil?"
+leaf fn 16 "clojure.lang.IMapEntry"
+leaf fn 17 "val"
+leaf fn 18 "vs.core/prog-h-iface-method"
+leaf fn 19 "java.lang.NullPointerException"
+leaf fn 20 "val: nil is not a map entry"
+leaf fn 21 "vs.core/prog-h-throwable"
+leaf fn 22 "throw-error"
+leaf fn 23 "vs.core/rt-map-entry?"
+leaf fn 24 "vs.core/rt-nil"
+leaf fn 25 "vs.core/prog--nth--3"
+leaf fn 26 "vs.core/prog-h-entry-cce"
+leaf fn 27 "vs.core/rt-call1"
+leaf fn 28 "vs.core/prog--assoc--3"
+leaf fn 29 "vs.core/num-lt"
+leaf fn 30 "clo-a565ef0055484966"
+leaf fn 31 "vs.core/rt-map?"
+leaf fn 32 "vs.core/rt-sorted?"
+leaf fn 33 "\x02:vs-type"
+leaf fn 34 "vs.core/-c2-get3"
+leaf fn 35 "vs.thread/AsyncIterable"
+leaf fn 36 "vs.core/prog-h-map-async-wasm"
+leaf fn 37 "vs.core/prog-h-jview"
+leaf fn 38 "vs.core/prog-h-lzhof"
 leaf clo-a565ef0055484966 0 "vs.core/prog--find--2"
 leaf clo-a565ef0055484966 1 "vs.core/rt-nil?"
 leaf clo-a565ef0055484966 2 "clojure.lang.IMapEntry"
@@ -55,14 +58,26 @@ leaf clo-a565ef0055484966 10 "vs.core/rt-nil"
 leaf clo-a565ef0055484966 11 "vs.core/prog--nth--3"
 leaf clo-a565ef0055484966 12 "vs.core/prog-h-entry-cce"
 leaf clo-a565ef0055484966 13 "vs.core/rt-call1"
+leaf meta 0 "vs.core/prog--replace--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--replace--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sm"
+leaf meta 10 "\x01c"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--map
 inline vs.core/prog--val--1
 inline vs.core/prog-h-coll-count
 inline vs.core/prog-h-pred-vec?
 inline vs.core/prog-h-replace1
 type 1 [:fn [[[:any :call-any] [:any :call-any]] [:any :recursive-type]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--replace--2" ["sm" "c"] [1 :if [2 :any "no-axiom vs.core/prog-h-pred-vec?"] [3 :let "n" [4 :any "no-axiom vs.core/prog-h-coll-count"] [5 :loop [["i" [6 :const 0]] ["v" [7 :var "c"]]] [8 :if [9 :any "no-axiom <"] [10 :let "e" [11 :any "no-axiom vs.core/prog--find--2"] [12 :recur [13 :any "no-axiom +"] [14 :if [15 :any "no-axiom vs.core/rt-nil?"] [16 :var "v"] [17 :any "no-axiom vs.core/prog--assoc--3"]]]] [18 :var "v"]]]] [19 :any "no-axiom vs.core/prog--map"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

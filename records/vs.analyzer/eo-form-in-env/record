@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/eo-form-in-env
 source src/vs/analyzer.vs
 span sha256:44c76e782537121e185f9013fa337d956b378fcb912f079da2acdacabdf7bc8f 414
-module fn fn.wasm sha256:548eb2c5cbe830f9cd53cc7c5dfd5d99d28caa00fae0b97566e2ef75f8ebb967 1557 kind=1
+module fn fn.wasm sha256:5fc3eedea2b641f7e2ca736616230ca12ee48c37012a0dc5be2b7f292843b1c3 1871 kind=1
+module meta meta.wasm sha256:6aa26a2163597a8a31635c607988ab13f7ef76b87ccf4b4183b0874e28d11c8c 683 kind=0
 leaf fn 0 "vs.analyzer/eo-env-frame!"
 leaf fn 1 "\x02:ns"
 leaf fn 2 "get"
@@ -13,21 +14,36 @@ leaf fn 6 "vs.analyzer/eo-ns"
 leaf fn 7 "vs.analyzer-scope/nsc-new"
 leaf fn 8 "vs.analyzer/eo-self"
 leaf fn 9 "form-count"
-leaf fn 10 "js-nth"
-leaf fn 11 "fn"
-leaf fn 12 "vs.analyzer/eo-core?"
-leaf fn 13 "fn*"
-leaf fn 14 "vs.analyzer/eo-lab"
-leaf fn 15 "deref"
-leaf fn 16 "vs.core/rt-drop-own"
-leaf fn 17 "vs.analyzer/eo-inline-fn"
-leaf fn 18 "vs.analyzer/eo-walk"
-leaf fn 19 "vs.analyzer/eo-settle!"
+leaf fn 10 "vs.core/num-gt"
+leaf fn 11 "js-nth"
+leaf fn 12 "fn"
+leaf fn 13 "vs.analyzer/eo-core?"
+leaf fn 14 "fn*"
+leaf fn 15 "vs.analyzer/eo-lab"
+leaf fn 16 "deref"
+leaf fn 17 "vs.core/num-bnot"
+leaf fn 18 "vs.core/rt-lng-bits"
+leaf fn 19 "vs.core/rt-drop-own"
+leaf fn 20 "vs.analyzer/eo-inline-fn"
+leaf fn 21 "vs.analyzer/eo-walk"
+leaf fn 22 "vs.analyzer/eo-settle!"
+leaf meta 0 "vs.analyzer/eo-form-in-env"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-form-in-env"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01env"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-fn-lit?
 inline vs.analyzer/eo-label!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Counted t1] [:Get t0 [:key :classes] [:or :nil t2]] [:Get t0 [:key :locals] [:or :nil t5]] [:Get t0 [:key :ns] [:or :nil t6]] [:Get t2 t3 t4] [:Join :nil t4 [:or :nil t7]] [:Join [:tuple] t8 t1] [:Join t5 [:vec [:any [:no-summary "form-nth"]]] t8] [:Seqable t1 t3]] [:fn [[[:any [:no-summary "form-nth"]] t0] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-form-in-env" ["form" "env"] [1 :let "e" [2 :call "vs.analyzer/eo-env-frame!" [3 :var "env"]] [4 :let "ns" [5 :any "dom get"] [6 :let "_" [7 :any "dom reset!"] [8 :let "_'1" [9 :any "dom reset!"] [10 :let "_'2" [11 :any "dom reset!"] [12 :let "res" [13 :if [14 :call "vs.analyzer/eo-fn-lit?" [15 :var "form"] [16 :var "e"]] [17 :let "_'3" [18 :any "no-axiom vs.core/rt-drop-own"] [19 :call "vs.analyzer/eo-inline-fn" [20 :var "form"] [21 :const nil] [22 :const nil] [23 :var "e"]]] [24 :call "vs.analyzer/eo-walk" [25 :var "form"] [26 :var "e"]]] [27 :let "_'4" [28 :call "vs.analyzer/eo-settle!"] [29 :var "res"]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

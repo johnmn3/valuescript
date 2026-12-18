@@ -1,0 +1,30 @@
+vs-record 1
+name vs.analyzer/pl-keeps-count?
+source src/vs/analyzer.vs
+span sha256:e65b1c616003471a9d46348cdf7f3a6f6ab3be6a5ed73e29876d8336beed5a46 180
+module fn fn.wasm sha256:c3c0bdd947a5014b92e8e4443ec23e576946608c92bc66b14223ad1d7b857ff4 1084 kind=1
+module meta meta.wasm sha256:60259ef7c253c354538a81fb8dbe3a5f76bb8a8c00eafe5843181a7a654515da 669 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "form-count"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "map"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "map-indexed"
+leaf meta 0 "vs.analyzer/pl-keeps-count?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pl-keeps-count?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ks"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

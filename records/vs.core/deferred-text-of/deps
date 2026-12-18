@@ -1,7 +1,13 @@
+clojure.core/merge
+list
 vs.core/deferred-text
 vs.core/file-range-of
 vs.core/prog--atom--1
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
 vs.core/rt-nil
 vs.core/rt-nil?
+vs.core/rt-ns-of
 vs.core/rt-struct-get
+vs.core/rt-var-of-fn
 vs.macros/defn-core

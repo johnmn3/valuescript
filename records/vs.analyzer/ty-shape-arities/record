@@ -1,27 +1,41 @@
 vs-record 1
 name vs.analyzer/ty-shape-arities
 source src/vs/analyzer.vs
-span sha256:e4a46949111add57adb0e685e2300d2755bfc3ad91837e4f3afbeec1cbc391ca 498
-module fn fn.wasm sha256:474234b59e8e3c6ff76c2d530830df155c6b8fa2690ccf51a24ebf887ca479b4 1298 kind=1
+span sha256:cd846a6301f17c930ee88aa665fa2b5b5afade3d28d42613d5517ba6ed01e2f0 510
+module fn fn.wasm sha256:36da9d40cf39c17200d45cdaaf47d446b61c6b7a7c6ab943a709a214d4ae31a2 1552 kind=1
+module meta meta.wasm sha256:4d7f1227b7a259cfbb82a8bc7c15be22b841066dafd6454c9cba1a8a0195cf37 672 kind=0
 leaf fn 0 ""
 leaf fn 1 "vs.core/rt-scope-open-mark"
-leaf fn 2 "form-count"
-leaf fn 3 "js-nth"
-leaf fn 4 "vs.analyzer/js-number?"
-leaf fn 5 "vs.analyzer/__vs-anodeViewOf"
-leaf fn 6 " arity["
-leaf fn 7 "params"
-leaf fn 8 "vs.analyzer/ty-shape-bindings"
-leaf fn 9 "variadic"
-leaf fn 10 " &"
-leaf fn 11 " => "
-leaf fn 12 "body"
-leaf fn 13 "vs.analyzer/ty-anode-shape"
-leaf fn 14 "]"
-leaf fn 15 "str"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "form-count"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "js-nth"
+leaf fn 6 "vs.analyzer/js-number?"
+leaf fn 7 "vs.analyzer/__vs-anodeViewOf"
+leaf fn 8 " arity["
+leaf fn 9 "params"
+leaf fn 10 "vs.analyzer/ty-shape-bindings"
+leaf fn 11 "variadic"
+leaf fn 12 " &"
+leaf fn 13 " => "
+leaf fn 14 "body"
+leaf fn 15 "vs.analyzer/ty-anode-shape"
+leaf fn 16 "]"
+leaf fn 17 "str"
+leaf meta 0 "vs.analyzer/ty-shape-arities"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-shape-arities"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ars"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :string]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-shape-arities" ["ars"] [1 :if [2 :any "no-axiom nil?"] [3 :const :other] [4 :loop [["i" [5 :const 0]] ["acc" [6 :const :other]]] [7 :if [8 :any "no-axiom <"] [9 :let "a0" [10 :any "no-axiom form-nth"] [11 :let "a" [12 :if [13 :call "vs.analyzer/js-number?" [14 :var "a0"]] [15 :call "vs.analyzer/__vs-anodeViewOf" [16 :var "a0"]] [17 :var "a0"]] [18 :recur [19 :any "no-axiom +"] [20 :any "no-axiom str"]]]] [21 :var "acc"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

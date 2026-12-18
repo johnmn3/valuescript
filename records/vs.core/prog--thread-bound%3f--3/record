@@ -3,14 +3,28 @@ name vs.core/prog--thread-bound?--3
 source src/vs/core.vs
 span sha256:f8bd4c80b2d6018852639b8925a73170451d6379281651a9ab661415b4fada24 104
 module fn fn.wasm sha256:456f26b8268666cd6d78f2276bc21b180cc4a9375f1538edad35a8cd35c3ab6b 899 kind=1
+module meta meta.wasm sha256:ae72678533a40cabf80e4249db0c63d3ad91e7804513b63fabb53aa1128664f7 698 kind=0
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "vs.core/prog-h-cast-error"
 leaf fn 2 "vs.core/rt-thread-bound?"
+leaf meta 0 "vs.core/prog--thread-bound?--3"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--thread-bound?--3"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "\x01c"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--thread-bound?--1
 inline vs.core/prog--thread-bound?--2
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-thread-bound?"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--thread-bound?--3" ["a" "b" "c"] [1 :if [2 :any "no-axiom vs.core/prog--thread-bound?--2"] [3 :any "no-axiom vs.core/prog--thread-bound?--1"] [4 :const :false]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

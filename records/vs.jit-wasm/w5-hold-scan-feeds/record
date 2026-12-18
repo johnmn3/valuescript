@@ -2,25 +2,46 @@ vs-record 1
 name vs.jit-wasm/w5-hold-scan-feeds
 source src/vs/jit_wasm.vs
 span sha256:90faca06852bd051fcb5d559084556cbf6cb08afb9376a6a594dd71ff598dc92 753
-module fn fn.wasm sha256:15be18575ed9fbd51f008679c392228a301fd901ec9ba99d42b11c71a9dbd899 3426 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit-wasm/ir-node-shape-index"
-leaf fn 2 "greater-or-equal"
-leaf fn 3 "vs.jit-wasm/-ACCB-TK"
-leaf fn 4 "lookup-value"
-leaf fn 5 "vs.jit-wasm/emit-gap"
-leaf fn 6 "nth"
-leaf fn 7 "vs.jit-wasm/w5-recur-arg"
-leaf fn 8 "vs.jit-wasm/w5-hold-scalar-node?"
-leaf fn 9 "vs.jit-wasm/w5-hold-flags-clear"
-leaf fn 10 "else"
-leaf fn 11 "vs.jit-wasm/ir-get"
-leaf fn 12 "then"
-leaf fn 13 "vs.jit-wasm/w5-hold-scan-feeds"
-leaf fn 14 "forms"
-leaf fn 15 "vs.jit-wasm/ir-count"
-leaf fn 16 "body"
-leaf fn 17 "vs.jit-wasm/w5-let-env"
+module fn fn.wasm sha256:5edcd3cb37e771a979d4cc4c90b725e5b5f5e68897f92d3cc1cd863b424b7035 8041 kind=1
+module meta meta.wasm sha256:133d82cddc6e373476b7281489ba05881475156262dd8ceb7c2cc998ef306ac7 724 kind=0
+leaf fn 0 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 1 "vs.core/num-ge"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.jit-wasm/-ACCB-TK"
+leaf fn 5 "lookup-value"
+leaf fn 6 "vs.jit-wasm/emit-gap"
+leaf fn 7 "nth"
+leaf fn 8 "vs.jit-wasm/w5-recur-arg"
+leaf fn 9 "vs.jit-wasm/w5-hold-scalar-node?"
+leaf fn 10 "vs.jit-wasm/w5-hold-flags-clear"
+leaf fn 11 "else"
+leaf fn 12 "vs.jit-wasm/ir-get"
+leaf fn 13 "then"
+leaf fn 14 "vs.jit-wasm/w5-hold-scan-feeds"
+leaf fn 15 "forms"
+leaf fn 16 "vs.jit-wasm/ir-count"
+leaf fn 17 "vs.core/num-sub"
+leaf fn 18 "body"
+leaf fn 19 "vs.jit-wasm/w5-let-env"
+leaf fn 20 "vs.core/num-lt"
+leaf meta 0 "vs.jit-wasm/w5-hold-scan-feeds"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-hold-scan-feeds"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01bcount"
+leaf meta 11 "\x01env"
+leaf meta 12 "\x01flags"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/forms-count
 inline vs.jit-wasm/forms-nth
@@ -29,8 +50,5 @@ inline vs.jit-wasm/ir-if-else
 inline vs.jit-wasm/ir-if-then
 inline vs.jit-wasm/ir-type-key
 type 1 [:all [t0 t1 t2 t3 t4] [[:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t4]] [:fn [[[:or :nil t0] t1 [:or :nil t2] [:any :ambiguous]] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-hold-scan-feeds" ["node" "bcount" "env" "flags"] [1 :let "tn" [2 :call "vs.jit-wasm/ir-type-key" [3 :var "node"]] [4 :if [5 :any "no-axiom ="] [6 :loop [["i" [7 :const 0]] ["f" [8 :var "flags"]]] [9 :if [10 :any "no-axiom <"] [11 :recur [12 :any "no-axiom inc"] [13 :if [14 :any "no-axiom ="] [15 :if [16 :call "vs.jit-wasm/w5-hold-scalar-node?" [17 :call "vs.jit-wasm/w5-recur-arg" [18 :var "node"] [19 :var "i"]] [20 :var "env"]] [21 :var "f"] [22 :call "vs.jit-wasm/w5-hold-flags-clear" [23 :var "f"] [24 :var "i"] [25 :var "bcount"]]] [26 :var "f"]]] [27 :var "f"]]] [28 :if [29 :any "no-axiom ="] [30 :call "vs.jit-wasm/w5-hold-scan-feeds" [31 :call "vs.jit-wasm/ir-if-else" [32 :var "node"]] [33 :var "bcount"] [34 :var "env"] [35 :call "vs.jit-wasm/w5-hold-scan-feeds" [36 :call "vs.jit-wasm/ir-if-then" [37 :var "node"]] [38 :var "bcount"] [39 :var "env"] [40 :var "flags"]]] [41 :if [42 :any "no-axiom ="] [43 :let "n" [44 :call "vs.jit-wasm/forms-count" [45 :var "node"]] [46 :if [47 :any "no-axiom ="] [48 :var "flags"] [49 :call "vs.jit-wasm/w5-hold-scan-feeds" [50 :call "vs.jit-wasm/forms-nth" [51 :var "node"] [52 :any "no-axiom -"]] [53 :var "bcount"] [54 :var "env"] [55 :var "flags"]]]] [56 :if [57 :any "no-axiom ="] [58 :call "vs.jit-wasm/w5-hold-scan-feeds" [59 :call "vs.jit-wasm/ir-body" [60 :var "node"]] [61 :var "bcount"] [62 :call "vs.jit-wasm/w5-let-env" [63 :var "node"] [64 :var "env"]] [65 :var "flags"]] [66 :var "flags"]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

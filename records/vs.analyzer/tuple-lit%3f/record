@@ -1,25 +1,48 @@
 vs-record 1
 name vs.analyzer/tuple-lit?
 source src/vs/analyzer.vs
-span sha256:ba31cce90a600d3762f85575a28b7f13fde88fce5ba496eaac63610093b17cf5 474
-module fn fn.wasm sha256:72457b2d8a8eec2074049157a70561fd16ecfab726713b80fe2ad24c90922d31 2010 kind=1
+span sha256:840e3719f562390f991c4574c3610cf6c2a790f1be9f473e0711d27642fd45d4 520
+module fn fn.wasm sha256:ec860ec1fb7acbe56d0b977580a37120272e15cb1fec59f314b931486f80c8c4 3812 kind=1
+module meta meta.wasm sha256:001549a83d7d55e48b60180fa14bdb856f9e13007889eed2a38fd68600b8347d 674 kind=0
 leaf fn 0 "VS_TUPLE"
 leaf fn 1 "System/getenv"
 leaf fn 2 "lit"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.analyzer/tuple-force-skip"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.analyzer/shape-off-keys"
 leaf fn 5 "lookup-value"
 leaf fn 6 "deref"
-leaf fn 7 "vs.analyzer/user-def-meta?"
-leaf fn 8 "vs.analyzer/reader-form-meta-form"
-leaf fn 9 "form-count"
-leaf fn 10 "less-than"
-leaf fn 11 "less-or-equal"
-leaf fn 12 "js-nth"
-leaf fn 13 "vs.analyzer/tuple-elt-kind"
+leaf fn 7 "VS_SHAPE_OFF"
+leaf fn 8 "vs.analyzer/shape-off-parse"
+leaf fn 9 "reset!"
+leaf fn 10 "vs.core/rt-count-raw"
+leaf fn 11 "vs.core/char-count"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "nth"
+leaf fn 14 "tuple"
+leaf fn 15 "vs.analyzer/tuple-force-skip"
+leaf fn 16 "vs.analyzer/user-def-meta?"
+leaf fn 17 "vs.analyzer/reader-form-meta-form"
+leaf fn 18 "form-count"
+leaf fn 19 "vs.core/num-lt"
+leaf fn 20 "vs.core/num-le"
+leaf fn 21 "js-nth"
+leaf fn 22 "vs.analyzer/tuple-elt-kind"
+leaf meta 0 "vs.analyzer/tuple-lit?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01tuple-lit?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+inline vs.analyzer/shape-off?
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/tuple-lit?" ["form" "ns"] [1 :let "and__0" [2 :any "no-axiom ="] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom not"] [7 :if [8 :var "and__1"] [9 :let "and__2" [10 :call "vs.analyzer/user-def-meta?" [11 :var "ns"]] [12 :if [13 :var "and__2"] [14 :let "and__3" [15 :any "no-axiom nil?"] [16 :if [17 :var "and__3"] [18 :let "and__4" [19 :any "no-axiom <"] [20 :if [21 :var "and__4"] [22 :let "and__5" [23 :any "no-axiom <="] [24 :if [25 :var "and__5"] [26 :let "n" [27 :any "no-axiom form-count"] [28 :loop [["i" [29 :const 0]] ["num" [30 :const :false]]] [31 :if [32 :any "no-axiom <"] [33 :let "k" [34 :call "vs.analyzer/tuple-elt-kind" [35 :any "no-axiom form-nth"]] [36 :if [37 :any "no-axiom ="] [38 :const :false] [39 :recur [40 :any "no-axiom +"] [41 :if [42 :var "num"] [43 :const :true] [44 :any "no-axiom ="]]]]] [45 :var "num"]]]] [46 :var "and__5"]]] [47 :var "and__4"]]] [48 :var "and__3"]]] [49 :var "and__2"]]] [50 :var "and__1"]]] [51 :var "and__0"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

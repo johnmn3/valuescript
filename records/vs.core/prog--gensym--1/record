@@ -1,16 +1,28 @@
 vs-record 1
 name vs.core/prog--gensym--1
 source src/vs/core.vs
-span sha256:71985ce4874a71ca9e73f7a5ef04ef9a3144701e74817b224a7793053780cc36 91
+span sha256:278eca8304cd7c2295a2cc29faf2c2fd63259f085f045648947aec5556845c5f 123
 module fn fn.wasm sha256:81ec1e5d88c5a7bdc07949d986441cbfed7c1e299279e4804e5b59a03382b421 459 kind=1
+module meta meta.wasm sha256:82b8ddf9fc5b2a91c98053f7a256d2b75114d4061722c24e3b1d7486795e761b 660 kind=0
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/rt-str1"
 leaf fn 2 "vs.core/prog-h-gensym-label"
 leaf fn 3 "vs.core/rt-scat"
 leaf fn 4 "vs.core/rt-mksym2"
+leaf meta 0 "vs.core/prog--gensym--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--gensym--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-mksym2"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--gensym--1" ["p"] [1 :any "no-axiom vs.core/rt-mksym2"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

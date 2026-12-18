@@ -2,31 +2,37 @@ vs-record 1
 name vs.wasm.encode/typed-bodies!
 source src/vs/wasm/encode.vs
 span sha256:c228d59c8da0f53b009df7228b72015561606341a9f07e7bb0241de30c8688e7 1595
-module fn fn.wasm sha256:2704e9e84658b59e67ca6ef19c13e01a5301f58e0c5a96f25094926832e41295 1542 kind=1
-module clo-bf2f5870a94ad5df clo-bf2f5870a94ad5df.wasm sha256:bfa8b8e3ddc454ca9c06503bc8a4cc414abfb2747ebc1ec465458d578b35a222 1444 kind=1 cid=clo-bf2f5870a94ad5df capc=1 argc=1
-module clo-a79053f934713081 clo-a79053f934713081.wasm sha256:2ccebde1f4c21fcd3f121f0ba3be8218635651e015eb4c74c3d918b4dc8bf4dd 613 kind=1 cid=clo-a79053f934713081 capc=1 argc=1
-leaf fn 0 "vs.compiler-utils/form-nth"
-leaf fn 1 "count"
-leaf fn 2 "vs.compiler-utils/form-count"
-leaf fn 3 "clo-bf2f5870a94ad5df"
-leaf fn 4 "vs.compiler-utils/form-range"
-leaf fn 5 "nth"
-leaf fn 6 "identity"
-leaf fn 7 "values-equal"
-leaf fn 8 "vs.jit-wasm/w5-emit-typed-instance"
-leaf fn 9 "clo-a79053f934713081"
-leaf fn 10 "vs.compiler-utils/form-concat"
-leaf fn 11 "vs.compiler-utils/dsl-list5"
-leaf fn 12 "vs.wasm.encode/typed-raw-body!"
-leaf fn 13 "vs.jit-wasm/w5-typed-def-qn"
-leaf fn 14 "fn$t"
-leaf fn 15 "str"
-leaf fn 16 "vs.jit-wasm/w5-typed-note!"
-leaf fn 17 "vs.jit.runtime-abi/typed-bodies-close"
-leaf fn 18 "\x02:ok"
-leaf clo-bf2f5870a94ad5df 0 "vs.compiler-utils/form-nth"
+module fn fn.wasm sha256:e4c7ec7b5e94b87da00b7f496ed74473139b38e0cbe4255d8e21b2bcfea8201b 8852 kind=1
+module clo-bf2f5870a94ad5df clo-bf2f5870a94ad5df.wasm sha256:712f7a260ea7709c3fca1ba1488dd579bcac0acf316f1f3f41899b5d4938fdfe 2959 kind=1 cid=clo-bf2f5870a94ad5df capc=1 argc=1
+module clo-a79053f934713081 clo-a79053f934713081.wasm sha256:39f1904a6606b7a5a5c6551dbc9c7b304e440fa69abcbb56ef0eac98c1d374ff 649 kind=1 cid=clo-a79053f934713081 capc=1 argc=1
+module meta meta.wasm sha256:2b78accc4e0ab359e35785d1f295f20e0b120b3ca5c7735756cfb52f5147813b 1433 kind=0
+leaf fn 0 "vs.form-runtime/formNth"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.form-runtime/formCount"
+leaf fn 4 "clo-bf2f5870a94ad5df"
+leaf fn 5 "vs.kernel-collections/reader_accum_new"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.kernel-collections/reader_accum_push"
+leaf fn 8 "vs.form-runtime/makeList"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "nth"
+leaf fn 11 "identity"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "vs.jit-wasm/w5-emit-typed-instance"
+leaf fn 14 "clo-a79053f934713081"
+leaf fn 15 "vs.core/rt-flist5"
+leaf fn 16 "vs.wasm.encode/typed-raw-body!"
+leaf fn 17 "vs.jit-wasm/w5-typed-def-qn"
+leaf fn 18 "fn$t"
+leaf fn 19 "str"
+leaf fn 20 "vs.jit-wasm/w5-typed-note!"
+leaf fn 21 "vs.jit.runtime-abi/typed-bodies-close"
+leaf fn 22 "vs.core/rt-drop-own"
+leaf fn 23 "\x02:ok"
+leaf clo-bf2f5870a94ad5df 0 "vs.form-runtime/formNth"
 leaf clo-bf2f5870a94ad5df 1 "\x02:i32"
-leaf clo-bf2f5870a94ad5df 2 "values-equal"
+leaf clo-bf2f5870a94ad5df 2 "identical?"
 leaf clo-bf2f5870a94ad5df 3 "\x02:f64"
 leaf clo-bf2f5870a94ad5df 4 "\x02:i64"
 leaf clo-bf2f5870a94ad5df 5 "\x02:f32"
@@ -36,26 +42,54 @@ leaf clo-bf2f5870a94ad5df 8 "str"
 leaf clo-bf2f5870a94ad5df 9 "vs.wasm.backend/gap-mode"
 leaf clo-bf2f5870a94ad5df 10 "lookup-value"
 leaf clo-bf2f5870a94ad5df 11 "deref"
-leaf clo-bf2f5870a94ad5df 12 "vs.wasm.backend/gap-why?"
-leaf clo-bf2f5870a94ad5df 13 "UNI-GAP vs.wasm.encode:"
-leaf clo-bf2f5870a94ad5df 14 "println"
-leaf clo-bf2f5870a94ad5df 15 "vs.jit-wasm/emit-gap"
-leaf clo-bf2f5870a94ad5df 16 "\x02:encode"
-leaf clo-bf2f5870a94ad5df 17 "vs.wasm.encode: "
-leaf clo-bf2f5870a94ad5df 18 "vs.core/rt-kvmap-own"
-leaf clo-bf2f5870a94ad5df 19 "throw-error"
+leaf clo-bf2f5870a94ad5df 12 "vs.core/rt-lng-bits"
+leaf clo-bf2f5870a94ad5df 13 "vs.core/num-equals"
+leaf clo-bf2f5870a94ad5df 14 "vs.wasm.backend/gap-why?"
+leaf clo-bf2f5870a94ad5df 15 "UNI-GAP vs.wasm.encode:"
+leaf clo-bf2f5870a94ad5df 16 "println"
+leaf clo-bf2f5870a94ad5df 17 "vs.jit-wasm/emit-gap"
+leaf clo-bf2f5870a94ad5df 18 "\x02:encode"
+leaf clo-bf2f5870a94ad5df 19 "vs.wasm.encode: "
+leaf clo-bf2f5870a94ad5df 20 "vs.core/rt-kvmap-own"
+leaf clo-bf2f5870a94ad5df 21 "throw-error"
 leaf clo-a79053f934713081 0 "nth"
 leaf clo-a79053f934713081 1 "long"
-leaf clo-a79053f934713081 2 "values-equal"
+leaf clo-a79053f934713081 2 "vs.core/num-equals"
 leaf clo-a79053f934713081 3 "\x02:i64"
 leaf clo-a79053f934713081 4 "double"
 leaf clo-a79053f934713081 5 "\x02:f64"
 leaf clo-a79053f934713081 6 "\x02:i32"
+leaf meta 0 "vs.wasm.encode/typed-bodies!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01typed-bodies!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "THE INSTANCES' code entries after the frame's own nown (runtime_abi.vs typed-bodies): per signature THE RAW INSTANCE when\x0a   raws has its [body tag] (typed-raw-body!, the instance's local types its params' valtypes then $entry's declared dt), else\x0a   the boxing adapter over $entry (funcidx efi); each noted as the record's typed row, then the section closed. tp: (nown ts\x0a   raws), one list \xe2\x80\x94 six operands at most (a seventh is packed through the rest ABI, whose cons is a HOST stub in the\x0a   linked builder: MEASURED, pair 6, every form's stage 4 stopped X 4 0 769 vs.core/cons-cell)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01st"
+leaf meta 12 "\x01dt"
+leaf meta 13 "\x01arity"
+leaf meta 14 "\x01positions"
+leaf meta 15 "\x01efi"
+leaf meta 16 "\x01tp"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "\x02:private"
+leaf meta 19 "zipmap"
+leaf meta 20 "list"
+leaf meta 21 "merge"
+leaf meta 22 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list5
+inline vs.compiler-utils/form-concat
+inline vs.compiler-utils/form-count
+inline vs.compiler-utils/form-nth
+inline vs.compiler-utils/form-range
 inline vs.wasm.encode/typed-param-kw
 inline vs.wasm.encode/vt-byte
-type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 t2 t3 t4 t5] :keyword]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/typed-bodies!" ["st" "dt" "arity" "positions" "efi" "tp"] [1 :let "_" [2 :if [3 :any "no-axiom >"] [4 :let "nown" [5 :call "vs.compiler-utils/form-nth" [6 :var "tp"] [7 :const 0]] [8 :let "ts" [9 :call "vs.compiler-utils/form-nth" [10 :var "tp"] [11 :const 1]] [12 :let "raws" [13 :call "vs.compiler-utils/form-nth" [14 :var "tp"] [15 :const 2]] [16 :let "mb" [17 :call "vs.compiler-utils/form-nth" [18 :var "st"] [19 :const 0]] [20 :let "lbytes" [21 :call "vs.compiler-utils/form-range" [22 :call "vs.compiler-utils/form-count" [23 :var "dt"]] [24 :fn []]] [25 :let "_'1" [26 :loop [["k" [27 :const 0]]] [28 :if [29 :any "no-axiom <"] [30 :let "_'2" [31 :let "sig" [32 :any "dom nth"] [33 :let "raw" [34 :if [35 :any "no-axiom <"] [36 :any "dom nth"] [37 :const 0]] [38 :let "_'3" [39 :if [40 :any "no-axiom ="] [41 :call "vs.jit-wasm/w5-emit-typed-instance" [42 :var "mb"] [43 :var "sig"] [44 :var "efi"]] [45 :call "vs.wasm.encode/typed-raw-body!" [46 :call "vs.compiler-utils/dsl-list5" [47 :var "mb"] [48 :call "vs.compiler-utils/form-concat" [49 :call "vs.compiler-utils/form-range" [50 :var "arity"] [51 :fn []]] [52 :var "dt"]] [53 :call "vs.compiler-utils/form-nth" [54 :var "st"] [55 :const 2]] [56 :call "vs.compiler-utils/form-nth" [57 :var "st"] [58 :const 3]] [59 :call "vs.compiler-utils/form-nth" [60 :var "st"] [61 :const 4]]] [62 :var "lbytes"] [63 :var "raw"] [64 :var "sig"]]] [65 :call "vs.jit-wasm/w5-typed-note!" [66 :call "vs.jit-wasm/w5-typed-def-qn"] [67 :var "k"] [68 :var "sig"] [69 :op "str" ["any" "raw"] [70 :const :other] [71 :var "k"]]]]]] [72 :recur [73 :any "no-axiom inc"]]] [74 :const nil]]] [75 :call "vs.jit.runtime-abi/typed-bodies-close" [76 :var "mb"] [77 :var "positions"] [78 :var "nown"] [79 :any "no-axiom count"]]]]]]]] [80 :const nil]] [81 :const :kw]]]
-cost none :any 3
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Seqable [:or :nil t3] t5]] [:fn [[t0 t1 t2 [:or :nil t3] :long t4] :keyword]]]
+typed 0 any,any,any,any,long,any>any fn$t0
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

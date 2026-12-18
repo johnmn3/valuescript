@@ -2,19 +2,38 @@ vs-record 1
 name vs.jit-wasm/w5-rngs-rescue
 source src/vs/jit_wasm.vs
 span sha256:eb052e0e122d75fb732666fd3be8958159759640caa97a0538d7916a35f7c971 278
-module fn fn.wasm sha256:c7a8125b3a3df70e9d90d7ea0c808d99feb2cb2285271694fadd78841687d95e 2024 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit-wasm/-ACCB-TK"
-leaf fn 2 "lookup-value"
-leaf fn 3 "greater-or-equal"
-leaf fn 4 "vs.jit-wasm/emit-gap"
-leaf fn 5 "nth"
-leaf fn 6 "vs.jit-wasm/w5-rng-acc-attempt"
-leaf fn 7 "vs.jit-wasm/w5-rngs-put"
+module fn fn.wasm sha256:fb85cca43c8f7e0bfc4925c25953e622dbd9841db23d171fee0f5520e43ca1dc 6147 kind=1
+module meta meta.wasm sha256:749c2b0d28c9d62bbdfbb8854133541530bdde56d3078267bb1693e24db8e030 739 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "vs.jit-wasm/-ACCB-TK"
+leaf fn 3 "lookup-value"
+leaf fn 4 "vs.core/num-ge"
+leaf fn 5 "vs.jit-wasm/emit-gap"
+leaf fn 6 "nth"
+leaf fn 7 "vs.jit-wasm/w5-rng-acc-attempt"
+leaf fn 8 "vs.jit-wasm/w5-rngs-put"
+leaf fn 9 "vs.core/num-lt"
+leaf meta 0 "vs.jit-wasm/w5-rngs-rescue"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-rngs-rescue"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01env"
+leaf meta 11 "\x01slots"
+leaf meta 12 "\x01cur"
+leaf meta 13 "\x01nb"
+leaf meta 14 "\x01ec"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vnth
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Counted [:or :nil t1]] [:Counted [:or :nil t5]] [:Counted [:or :nil t6]] [:Join [:or :nil t6] [:vec [:any [:no-summary "vs.jit-wasm/emit-gap"]]] t8] [:Join t3 t8 t7] [:Join t7 [:or :nil t6] [:or :nil t6]] [:Seqable [:or :nil t1] t9] [:Seqable [:or :nil t2] t10] [:Seqable [:or :nil t5] t11] [:Seqable [:or :nil t6] t12]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] t3 t4 [:or :nil t5]] [:or :nil t6]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-rngs-rescue" ["node" "env" "slots" "cur" "nb" "ec"] [1 :loop [["j" [2 :const 0]] ["out" [3 :var "cur"]]] [4 :if [5 :any "no-axiom <"] [6 :if [7 :any "no-axiom nil?"] [8 :let "a" [9 :call "vs.jit-wasm/w5-rng-acc-attempt" [10 :var "node"] [11 :var "env"] [12 :var "slots"] [13 :var "out"] [14 :var "j"] [15 :var "ec"]] [16 :recur [17 :any "no-axiom inc"] [18 :if [19 :any "no-axiom nil?"] [20 :var "out"] [21 :call "vs.jit-wasm/w5-rngs-put" [22 :var "out"] [23 :var "j"] [24 :var "a"]]]]] [25 :recur [26 :any "no-axiom inc"] [27 :var "out"]]] [28 :var "out"]]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

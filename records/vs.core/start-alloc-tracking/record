@@ -1,13 +1,27 @@
 vs-record 1
 name vs.core/start-alloc-tracking
 source src/vs/core.vs
-span sha256:8ae452effd02be4bac2e8b21c0211e0e4d58791e35be0706abe6939f80cd3d8c 169
+span sha256:fe6022ed32ee9d1f5b1fbbdd983a48875db5c735966bd83913928f5b05c74fc5 185
 module fn fn.wasm sha256:2910e5e1e5008e7a892c7d6fea4820273c8ea3bff5ce5d1112f30c6bcc583fde 382 kind=1
+module meta meta.wasm sha256:b3d285334a3d6ac946bb84f6257f2efbe96b87dfc9ab1da1aa60e956a47d9232 800 kind=0
 leaf fn 0 "vs.core/rt-alloc-track-start"
 leaf fn 1 "vs.core/rt-nil"
+leaf meta 0 "vs.core/start-alloc-tracking"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01start-alloc-tracking"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Arm per-class alloc/free counters for this instance (stop with\x0a   stop-alloc-tracking). Answers nil."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-nil"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/start-alloc-tracking" [] [1 :let "_" [2 :any "no-axiom vs.core/rt-alloc-track-start"] [3 :any "no-axiom vs.core/rt-nil"]]]
-cost none :any 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

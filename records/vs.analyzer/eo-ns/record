@@ -3,10 +3,11 @@ name vs.analyzer/eo-ns
 source src/vs/analyzer.vs
 span sha256:1abf38b1c767da2e70a0a703eff09facebbdfc900326a5ebb460e4e3493da23c 22
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
+module meta meta.wasm sha256:32fd00029478f7300631f43fcffecb2af763b3ae804a7428b4fd281220a4a250 407 kind=0
 leaf value 0 "atom"
+leaf meta 0 "vs.analyzer/eo-ns"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom :nil]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-ns" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

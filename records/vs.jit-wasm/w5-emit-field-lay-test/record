@@ -2,15 +2,33 @@ vs-record 1
 name vs.jit-wasm/w5-emit-field-lay-test
 source src/vs/jit_wasm.vs
 span sha256:dd66a318ff1ca07ce3cc7d67b0c018ee3a201ef27eb560e8b0e6cf76a3d9bed5 205
-module fn fn.wasm sha256:f41a5c0897a46da8a5881fb79b6ccd56e8e01b5e13c5ca7810a6d4add32099ee 527 kind=1
+module fn fn.wasm sha256:f462cb43d97255f58aa07bde90f4f3dd44e5bd73e3d355cce9e52c6506ea917b 619 kind=1
+module meta meta.wasm sha256:992f8e008437da27ec69e120130c6102d0b551641f4c3ee67abacfd998ae1c55 738 kind=0
 leaf fn 0 "vs.jit.wasm-builder/local-get"
 leaf fn 1 "vs.jit.wasm-builder/i32-load"
 leaf fn 2 "vs.jit-wasm/w6-mt-host"
 leaf fn 3 "vs.jit-wasm/w5-emit-as-boxed"
 leaf fn 4 "vs.jit.wasm-builder/i32-eq"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:any [:interop "_numboxScratch"]] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]] [:any [:no-summary "vs.jit.wasm-builder/i32-eq"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-emit-field-lay-test" ["mb" "node" "env" "t" "lay"] [1 :let "_" [2 :call "vs.jit.wasm-builder/local-get" [3 :var "mb"] [4 :var "t"]] [5 :let "_'1" [6 :call "vs.jit.wasm-builder/i32-load" [7 :var "mb"] [8 :const 2] [9 :const 8]] [10 :let "_'2" [11 :call "vs.jit-wasm/w5-emit-as-boxed" [12 :var "mb"] [13 :var "lay"] [14 :var "env"] [15 :call "vs.jit-wasm/w6-mt-host"]] [16 :call "vs.jit.wasm-builder/i32-eq" [17 :var "mb"]]]]]]
-cost none :callee 2
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf meta 0 "vs.jit-wasm/w5-emit-field-lay-test"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-emit-field-lay-test"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01node"
+leaf meta 11 "\x01env"
+leaf meta 12 "\x01t"
+leaf meta 13 "\x01lay"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]] :keyword]]]
+typed 0 any,any,any,long,any>any fn$t0
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

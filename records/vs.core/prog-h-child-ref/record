@@ -1,27 +1,43 @@
 vs-record 1
 name vs.core/prog-h-child-ref
 source src/vs/core.vs
-span sha256:f104b03c7632726cccd423b2c2ef662af4b06799441d2005718decd79acaf1b6 409
-module fn fn.wasm sha256:fd466803a534adbcecfa58917d6e5dff84fe125b731c45ae6d38fc440aa85799 1110 kind=1
+span sha256:29388b902319b6a1b1bc8a98c88dbd70d8159395f617ba20a704907d37a488fd 457
+module fn fn.wasm sha256:0002ec91144773264cc0601c00804614c500e8191287c6039aa76c852fcc4c8a 1073 kind=1
+module meta meta.wasm sha256:d7e41acbf653c8f39b47f1f981fa4d5b2ac907baf9975d6ae90de86615f6972d 674 kind=0
 leaf fn 0 "vs.core/rt-extcid-core"
-leaf fn 1 "vs.core/rt-kstat-slot"
-leaf fn 2 "vs.core/rt-kstat-at"
-leaf fn 3 "vs.core/rt-kstat-free"
-leaf fn 4 "vs.core/rt-map0"
-leaf fn 5 "\x02:vs-type"
-leaf fn 6 "java.lang.IllegalArgumentException"
-leaf fn 7 "vs.core/rt-passoc"
-leaf fn 8 "\x02:message"
-leaf fn 9 "child-sha: the vector has no trie child (a vector of 32 or fewer elements is one tail)"
-leaf fn 10 "throw-error"
-leaf fn 11 "vs.core/rt-lng-bits"
-leaf fn 12 "vs.core/num-double"
+leaf fn 1 "vs.core/num-add"
+leaf fn 2 "vs.core/rt-kstat-slot"
+leaf fn 3 "vs.core/rt-kstat-at"
+leaf fn 4 "vs.core/rt-kstat-free"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/rt-map0"
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "java.lang.IllegalArgumentException"
+leaf fn 9 "vs.core/rt-passoc"
+leaf fn 10 "\x02:message"
+leaf fn 11 "child-sha: the vector has no trie child (a vector of 32 or fewer elements is one tail)"
+leaf fn 12 "throw-error"
+leaf fn 13 "vs.core/num-mul"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/num-double"
+leaf meta 0 "vs.core/prog-h-child-ref"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-child-ref"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "\x01i"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-throwable
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add :long t2 t3] [:Arith :mul [:any [:no-summary "vs.core/rt-extcid-core"]] t1 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kstat-slot"]]]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-child-ref" ["v" "i"] [1 :let "t" [2 :any "no-axiom vs.core/rt-kstat-slot"] [3 :let "node" [4 :any "no-axiom vs.core/rt-kstat-at"] [5 :let "_" [6 :any "no-axiom vs.core/rt-kstat-free"] [7 :if [8 :any "no-axiom <"] [9 :any "op throw"] [10 :any "no-axiom vs.core/rt-kstat-slot"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

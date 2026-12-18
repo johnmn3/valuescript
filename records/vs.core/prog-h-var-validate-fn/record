@@ -1,9 +1,10 @@
 vs-record 1
 name vs.core/prog-h-var-validate-fn
 source src/vs/core.vs
-span sha256:31b4b93015c376b4f5444a6640bb8e2971a720bf0acdbd62265e4c2a88137846 187
+span sha256:22eb7255c5b346ac5d2dfd3dde26e5b6fcc1f556c9755120b6eacfd1bdfb21db 211
 module fn fn.wasm sha256:d3f201bc6980cf9d139f92c4f4997fe19daf4744da7d574d10c5abe11aff817d 597 kind=1
-module clo-de2d06951bda6570 clo-de2d06951bda6570.wasm sha256:b45b37288f39f425e7c28923b18b9710f669dc8fce8968ee2b434017c03d57fd 1179 kind=1 cid=clo-de2d06951bda6570 capc=0 argc=2
+module clo-de2d06951bda6570 clo-de2d06951bda6570.wasm sha256:649b6928f74bf02a52c7806226f8712ab83b46a78609401d82cdb2103667e221 1497 kind=1 cid=clo-de2d06951bda6570 capc=0 argc=2
+module meta meta.wasm sha256:674bc0217c7ed8c33ab761da5265651b019ddf10322a9c17b7bd439e4ca9cfbd 658 kind=0
 leaf fn 0 " vs-try-var-validate"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -11,26 +12,37 @@ leaf fn 3 "clo-de2d06951bda6570"
 leaf fn 4 "vs.core/rt-var-put-absent!"
 leaf clo-de2d06951bda6570 0 "vs.core/rt-var-flags"
 leaf clo-de2d06951bda6570 1 "vs.core/prog--bit-and--2"
-leaf clo-de2d06951bda6570 2 "values-equal"
-leaf clo-de2d06951bda6570 3 "vs.core/rt-nil"
-leaf clo-de2d06951bda6570 4 " vw "
-leaf clo-de2d06951bda6570 5 "vs.core/rt-var-name"
-leaf clo-de2d06951bda6570 6 "vs.core/rt-scat"
-leaf clo-de2d06951bda6570 7 "vs.core/rt-var-find"
-leaf clo-de2d06951bda6570 8 "vs.core/rt-nil?"
-leaf clo-de2d06951bda6570 9 "vs.core/rt-map0"
-leaf clo-de2d06951bda6570 10 "validator"
-leaf clo-de2d06951bda6570 11 "vs.core/-c2-get3"
-leaf clo-de2d06951bda6570 12 "vs.core/rt-call1"
-leaf clo-de2d06951bda6570 13 "vs.core/rt-truthy?"
-leaf clo-de2d06951bda6570 14 "java.lang.IllegalStateException"
-leaf clo-de2d06951bda6570 15 "Invalid reference state"
-leaf clo-de2d06951bda6570 16 "vs.core/prog-h-throwable"
-leaf clo-de2d06951bda6570 17 "throw-error"
+leaf clo-de2d06951bda6570 2 "vs.core/rt-lng-bits"
+leaf clo-de2d06951bda6570 3 "vs.core/num-equals"
+leaf clo-de2d06951bda6570 4 "vs.core/rt-nil"
+leaf clo-de2d06951bda6570 5 " vw "
+leaf clo-de2d06951bda6570 6 "vs.core/rt-var-name"
+leaf clo-de2d06951bda6570 7 "vs.core/rt-scat"
+leaf clo-de2d06951bda6570 8 "vs.core/rt-var-find"
+leaf clo-de2d06951bda6570 9 "vs.core/rt-nil?"
+leaf clo-de2d06951bda6570 10 "vs.core/rt-map0"
+leaf clo-de2d06951bda6570 11 "validator"
+leaf clo-de2d06951bda6570 12 "vs.core/-c2-get3"
+leaf clo-de2d06951bda6570 13 "vs.core/rt-call1"
+leaf clo-de2d06951bda6570 14 "vs.core/rt-truthy?"
+leaf clo-de2d06951bda6570 15 "java.lang.IllegalStateException"
+leaf clo-de2d06951bda6570 16 "Invalid reference state"
+leaf clo-de2d06951bda6570 17 "vs.core/prog-h-throwable"
+leaf clo-de2d06951bda6570 18 "throw-error"
+leaf meta 0 "vs.core/prog-h-var-validate-fn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-var-validate-fn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-var-validate
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-var-put-absent!"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-var-validate-fn" [] [1 :let "c" [2 :any "no-axiom vs.core/rt-var-find"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :any "no-axiom vs.core/rt-var-put-absent!"] [6 :var "c"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

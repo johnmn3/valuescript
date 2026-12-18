@@ -2,19 +2,34 @@ vs-record 1
 name vs.analyzer/esc-h8-wrap?
 source src/vs/analyzer.vs
 span sha256:4028860d802569555263a5f53d19b73b8b3bc56fcb64af680200b51f177313bd 1033
-module fn fn.wasm sha256:2b0c4f66ebce1577a36150be09b237faf306ab9aa516324ec7233fc98600194b 2695 kind=1
+module fn fn.wasm sha256:09cacbd288963760fb182ce6c9dc6ddd00b4b61b89e76967786cf5d357c235e6 3423 kind=1
+module meta meta.wasm sha256:4412dea30f53d4da50da8897409d33cdb32a5e57afcba64d6016c7e4f0d36ec7 662 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "greater-than"
+leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
 leaf fn 3 "let"
-leaf fn 4 "values-equal"
-leaf fn 5 "clojure.core"
-leaf fn 6 "__h8"
-leaf fn 7 "str"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "clojure.core"
+leaf fn 9 "__h8"
+leaf fn 10 "str"
+leaf meta 0 "vs.analyzer/esc-h8-wrap?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01esc-h8-wrap?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/esc-even?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/esc-h8-wrap?" ["x"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :any "no-axiom >"] [5 :const :false]] [6 :let "h" [7 :any "no-axiom form-nth"] [8 :let "bv" [9 :any "no-axiom form-nth"] [10 :if [11 :if [12 :any "no-axiom reader-symbol?"] [13 :any "no-axiom ="] [14 :const :false]] [15 :if [16 :if [17 :any "no-axiom form-vector?"] [18 :any "no-axiom >"] [19 :const :false]] [20 :if [21 :call "vs.analyzer/esc-even?" [22 :any "no-axiom form-count"]] [23 :loop [["i" [24 :const 0]]] [25 :if [26 :any "no-axiom <"] [27 :let "s" [28 :any "no-axiom form-nth"] [29 :let "v" [30 :any "no-axiom form-nth"] [31 :if [32 :if [33 :any "no-axiom reader-symbol?"] [34 :if [35 :any "no-axiom nil?"] [36 :if [37 :any "no-axiom reader-symbol?"] [38 :if [39 :any "no-axiom ="] [40 :any "no-axiom ="] [41 :const :false]] [42 :const :false]] [43 :const :false]] [44 :const :false]] [45 :recur [46 :any "no-axiom +"]] [47 :const :false]]]] [48 :const :true]]] [49 :const :false]] [50 :const :false]] [51 :const :false]]]] [52 :const :false]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,19 +2,36 @@ vs-record 1
 name vs.macros/-f1-mc-last?
 source src/vs/macros.vs
 span sha256:a98a44ff12fa7bf80156c9f3d9dd7869e56ddc290b202b10afacf130e4e51057 179
-module fn fn.wasm sha256:7b29a438578c88f9683a1bb73e2a408e4a3000f1713ad06d8cd0e2f99d8419f6 1131 kind=1
+module fn fn.wasm sha256:c0058dd6222ddded7ceb848db02d4948d81e73b1a9a2a416d35e140e7ee81cb3 4003 kind=1
+module meta meta.wasm sha256:3d8616c014c4c8432eb6e032a71494c05beeb225350c70ac72469d84dede9f0b 733 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
-leaf fn 1 "vs.macros/-fnth"
-leaf fn 2 "mapcat"
-leaf fn 3 "vs.macros/-strict-eq"
-leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "vs.core/num-double"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "mapcat"
+leaf fn 4 "vs.macros/-strict-eq"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/num-add"
+leaf fn 7 "vs.core/num-double"
+leaf meta 0 "vs.macros/-f1-mc-last?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-f1-mc-last?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01kinds"
+leaf meta 10 "\x01j"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t1 :long t4] [:Arith :add t2 :long t3] [:Join t4 t3 t2]] [:fn [[t0 t1] :boolean]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-f1-mc-last?" ["kinds" "j"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "kinds"]] [4 :loop [["i" [5 :any "no-axiom +"]]] [6 :if [7 :any "no-axiom <"] [8 :if [9 :call "vs.macros/-val-eq" [10 :call "vs.macros/-fnth" [11 :var "kinds"] [12 :var "i"]] [13 :const :other]] [14 :const :false] [15 :recur [16 :any "no-axiom +"]]] [17 :const :true]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

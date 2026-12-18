@@ -2,25 +2,37 @@ vs-record 1
 name vs.reader/vs-read-deref
 source src/vs/reader.vs
 span sha256:7c7ce88f9fd62e5101164915309148d0c2f9a4c363092dd83a17b1e7d544345a 467
-module fn fn.wasm sha256:3624645714bc11c24f9d2b5f908e3588d51414a6fc4d1091af014c275f0f97a0 1301 kind=1
+module fn fn.wasm sha256:0476f88eb97af7d3365543664a3f90086fb0b8ee4e8a0e6f1894001e4f4e660c 1391 kind=1
+module meta meta.wasm sha256:2f122761f9e04f70ab7f1327ce60fcccb5e7debe3e057edd329b751e5cd9f23a 665 kind=0
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 "vs.reader/rc-mode"
 leaf fn 2 "lookup-value"
 leaf fn 3 "deref"
 leaf fn 4 "vs.reader/cursor-peek-byte"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.reader/reader-accum-new"
-leaf fn 7 "prog-h-deref2"
-leaf fn 8 "vs.core"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.reader/make-list"
+leaf fn 7 "vs.reader/reader-accum-push"
+leaf fn 8 "vs.reader/reader-accum-new"
 leaf fn 9 "vs.reader/reader-symbol"
-leaf fn 10 "vs.reader/reader-accum-push"
-leaf fn 11 "vs.reader/vs-read-form"
-leaf fn 12 "vs.reader/make-list"
+leaf fn 10 "prog-h-deref2"
+leaf fn 11 "vs.core"
+leaf fn 12 "vs.reader/vs-read-form"
 leaf fn 13 "clojure.core"
+leaf meta 0 "vs.reader/vs-read-deref"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-read-deref"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01reader"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.reader/reader-wrap-core
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/vs-read-deref" ["reader"] [1 :let "_" [2 :call "vs.reader/cursor-advance-byte" [3 :var "reader"]] [4 :if [5 :any "no-axiom nil?"] [6 :if [7 :any "no-axiom ="] [8 :let "_'1" [9 :call "vs.reader/cursor-advance-byte" [10 :var "reader"]] [11 :call "vs.reader/make-list" [12 :call "vs.reader/reader-accum-push" [13 :call "vs.reader/reader-accum-push" [14 :call "vs.reader/reader-accum-new"] [15 :call "vs.reader/reader-symbol" [16 :const :other] [17 :const :other]]] [18 :call "vs.reader/vs-read-form" [19 :var "reader"]]]]] [20 :any "no-axiom reader-wrap-symbol"]] [21 :call "vs.reader/reader-wrap-core" [22 :const :other] [23 :call "vs.reader/vs-read-form" [24 :var "reader"]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

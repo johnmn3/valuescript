@@ -1,34 +1,48 @@
 vs-record 1
 name vs.core/prog-h-c9-one-slice?
 source src/vs/core.vs
-span sha256:b4c46980f03e022ee6cce4880a2986a9c5b6a8fd575d6a8361f7774c764e2db0 262
-module fn fn.wasm sha256:aa795f252e2470003686366d6251d4ce682e132163b57b15cb84406218c8c88d 2307 kind=1
+span sha256:0864a05733417df8b5db291d097c1c5bb7a566e5af198f699d2cc4e63356b336 278
+module fn fn.wasm sha256:a5276e7782b77e219a8c2ab38c0fc31aa6e3fb551d0a9feec031c8a3b20a0094 2369 kind=1
+module meta meta.wasm sha256:df6f071a4581aaef9fe6e2e6a98a4c1f735543cd8a80e83b5fb5bf08c9ae21ba 673 kind=0
 leaf fn 0 "vs.core/num-long"
-leaf fn 1 "vs.core/num-equals"
-leaf fn 2 "vs.core/prog-h-tuple?"
-leaf fn 3 " vs-file-range?"
-leaf fn 4 "vs.core/rt-var-find"
-leaf fn 5 "vs.core/rt-nil?"
-leaf fn 6 "vs.core/rt-call1"
-leaf fn 7 "vs.core/rt-truthy?"
-leaf fn 8 "vs.core/line-view?"
-leaf fn 9 "vs.core/rt-vec?"
-leaf fn 10 "vs.core/rt-vcount"
-leaf fn 11 "vs.core/prog--available-processors--0"
-leaf fn 12 "vs.core/prog-h-fold-floor"
-leaf fn 13 "lookup-value"
-leaf fn 14 "vs.core/rt-num"
-leaf fn 15 "values-equal"
-leaf fn 16 "vs.core/prog-h-div0"
-leaf fn 17 "vs.core/rt-trunc-div"
-leaf fn 18 "vs.core/prog-h-quot-finite"
-leaf fn 19 "vs.core/rt-nan?"
-leaf fn 20 "less-than"
+leaf fn 1 "vs.core/prog-h-tuple?"
+leaf fn 2 " vs-file-range?"
+leaf fn 3 "vs.core/rt-var-find"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 "vs.core/rt-call1"
+leaf fn 6 "vs.core/rt-truthy?"
+leaf fn 7 "vs.core/line-view?"
+leaf fn 8 "vs.core/rt-vec?"
+leaf fn 9 "vs.core/rt-vcount"
+leaf fn 10 "vs.core/prog--available-processors--0"
+leaf fn 11 "vs.core/prog-h-fold-floor"
+leaf fn 12 "lookup-value"
+leaf fn 13 "vs.core/num-dec"
+leaf fn 14 "vs.core/num-add"
+leaf fn 15 "vs.core/rt-num"
+leaf fn 16 "vs.core/num-zero?"
+leaf fn 17 "vs.core/prog-h-div0"
+leaf fn 18 "vs.core/rt-trunc-div"
+leaf fn 19 "vs.core/prog-h-quot-finite"
+leaf fn 20 "vs.core/rt-nan?"
+leaf fn 21 "vs.core/num-ge"
+leaf fn 22 "vs.core/num-lt"
+leaf meta 0 "vs.core/prog-h-c9-one-slice?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-c9-one-slice?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01coll"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/file-range?
 inline vs.core/prog-h-fold-k
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-c9-one-slice?" ["coll"] [1 :if [2 :any "no-axiom vs.core/file-range?"] [3 :const :false] [4 :if [5 :any "no-axiom vs.core/line-view?"] [6 :const :false] [7 :if [8 :any "no-axiom vs.core/rt-vec?"] [9 :let "cnt" [10 :any "no-axiom vs.core/rt-vcount"] [11 :any "no-axiom not"]] [12 :const :false]]]]]
-cost none :any 2
 layout value collection
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

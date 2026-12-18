@@ -3,14 +3,26 @@ name vs.jit-wasm/interop-argc
 source src/vs/jit_wasm.vs
 span sha256:9730d3c03c3d2fae1cc3c9867f94d3ed80bdf83ace788922d848ea5cd0070e51 81
 module fn fn.wasm sha256:2709777a5bbc6d7b02fa387b7e7fa0066d22eb7bb656a95685b1a4a6d85b1523 691 kind=1
+module meta meta.wasm sha256:ddb53dbbeba1c0dbcb48d22c1d72ccb0f3aedff6bef171552aa692e3355a20c2 665 kind=0
 leaf fn 0 "vs.jit-wasm/-ir-node-block?"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/-ir-slab-get"
 leaf fn 3 "vs.jit-wasm/ir-count"
+leaf meta 0 "vs.jit-wasm/interop-argc"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01interop-argc"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-ir-args
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/frame-count"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/interop-argc" ["node"] [1 :let "a" [2 :call "vs.jit-wasm/-ir-args" [3 :var "node"]] [4 :if [5 :any "no-axiom nil?"] [6 :const 0] [7 :call "vs.jit-wasm/ir-count" [8 :var "a"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

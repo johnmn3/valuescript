@@ -2,12 +2,32 @@ vs-record 1
 name vs.wasm.encode/st-tagps
 source src/vs/wasm/encode.vs
 span sha256:2bc8905dbd86398c73affca5549aa55e679cc27d4d7fc0db7719aa65199a4e66 97
-module fn fn.wasm sha256:6bc4b38a675af4d6c4e6b064070a1781e633574e9efdcb276ce97824302ee678 401 kind=1
-leaf fn 0 "vs.compiler-utils/dsl-list0"
-leaf fn 1 "vs.compiler-utils/form-nth-or"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/form-nth-or"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/st-tagps" ["st"] [1 :call "vs.compiler-utils/form-nth-or" [2 :var "st"] [3 :const 7] [4 :call "vs.compiler-utils/dsl-list0"]]]
-cost none :callee 4
-layout none
+module fn fn.wasm sha256:2148f866ca5489c4b95dc54bbdca5c2fba5f975a0c75feb43fa979f362425732 572 kind=1
+module meta meta.wasm sha256:4f491e2e5c67070b91cb6af9ad0872ada795e97645d92a82bb49b86ccb13f47e 795 kind=0
+leaf fn 0 "vs.core/rt-flist0"
+leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.form-runtime/formNth"
+leaf meta 0 "vs.wasm.encode/st-tagps"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01st-tagps"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "each tag's param types, at its index"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01st"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list0
+inline vs.compiler-utils/form-nth-or
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/formNth"]]]]]
+layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

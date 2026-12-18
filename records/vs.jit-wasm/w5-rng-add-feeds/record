@@ -2,24 +2,45 @@ vs-record 1
 name vs.jit-wasm/w5-rng-add-feeds
 source src/vs/jit_wasm.vs
 span sha256:afaa826cdd0c096b4a83a5d5385cc21df71cc78a65a4febffde2f0ba5c8f2b79 746
-module fn fn.wasm sha256:ffc698c8a0e62cd2f85d73604937f503ff2208a44a1d9ace29f32b5db3975319 2943 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit-wasm/-ACCB-TK"
-leaf fn 2 "lookup-value"
-leaf fn 3 "greater-or-equal"
+module fn fn.wasm sha256:958cde170fd2b972d139c4babad179c8a91466711e248a1a025e483942dbcb41 7002 kind=1
+module meta meta.wasm sha256:c5961985d6c88a4017e479b719925aa18a07dd68a1a1f10dccfbc2e75a426f11 714 kind=0
+leaf fn 0 "vs.jit-wasm/-ACCB-TK"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/num-ge"
 leaf fn 4 "vs.jit-wasm/emit-gap"
-leaf fn 5 "nth"
-leaf fn 6 "vs.jit-wasm/w5-recur-arg"
-leaf fn 7 "vs.jit-wasm/w5-rng-add-feed"
-leaf fn 8 "then"
-leaf fn 9 "vs.jit-wasm/ir-get"
-leaf fn 10 "vs.jit-wasm/w5-rng-add-feeds"
-leaf fn 11 "else"
-leaf fn 12 "vs.jit-wasm/w5-rng-union"
-leaf fn 13 "forms"
-leaf fn 14 "vs.jit-wasm/ir-count"
-leaf fn 15 "body"
-leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "nth"
+leaf fn 7 "vs.jit-wasm/w5-recur-arg"
+leaf fn 8 "vs.jit-wasm/w5-rng-add-feed"
+leaf fn 9 "then"
+leaf fn 10 "vs.jit-wasm/ir-get"
+leaf fn 11 "vs.jit-wasm/w5-rng-add-feeds"
+leaf fn 12 "else"
+leaf fn 13 "vs.jit-wasm/w5-rng-union"
+leaf fn 14 "forms"
+leaf fn 15 "vs.jit-wasm/ir-count"
+leaf fn 16 "vs.core/num-sub"
+leaf fn 17 "body"
+leaf fn 18 "vs.core/num-lt"
+leaf fn 19 "vs.core/num-int"
+leaf meta 0 "vs.jit-wasm/w5-rng-add-feeds"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-rng-add-feeds"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01slots"
+leaf meta 11 "\x01j"
+leaf meta 12 "\x01ec"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/forms-count
 inline vs.jit-wasm/forms-nth
@@ -28,8 +49,5 @@ inline vs.jit-wasm/ir-if-else
 inline vs.jit-wasm/ir-if-then
 type 1 [:all [t0 t1 t2 t3 t4] [[:Counted [:or :nil t2]] [:Seqable [:or :nil t1] t3] [:Seqable [:or :nil t2] t4]] [:fn [[[:or :nil t0] [:or :nil t1] :long [:or :nil t2]] [:any :ambiguous]]]]
 typed 0 any,any,long,any>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-rng-add-feeds" ["node" "slots" "j" "ec"] [1 :let "tn" [2 :call "vs.jit-wasm/ir-type-key" [3 :var "node"]] [4 :let "slot" [5 :call "vs.jit-wasm/-vnth" [6 :var "slots"] [7 :var "j"]] [8 :if [9 :any "no-axiom ="] [10 :call "vs.jit-wasm/w5-rng-add-feed" [11 :call "vs.jit-wasm/w5-recur-arg" [12 :var "node"] [13 :var "j"]] [14 :var "slot"] [15 :var "ec"]] [16 :if [17 :any "no-axiom ="] [18 :let "a" [19 :call "vs.jit-wasm/w5-rng-add-feeds" [20 :call "vs.jit-wasm/ir-if-then" [21 :var "node"]] [22 :var "slots"] [23 :var "j"] [24 :var "ec"]] [25 :let "b" [26 :call "vs.jit-wasm/w5-rng-add-feeds" [27 :call "vs.jit-wasm/ir-if-else" [28 :var "node"]] [29 :var "slots"] [30 :var "j"] [31 :var "ec"]] [32 :if [33 :let "or__0" [34 :any "no-axiom ="] [35 :if [36 :var "or__0"] [37 :var "or__0"] [38 :any "no-axiom ="]]] [39 :const :false] [40 :if [41 :any "no-axiom ="] [42 :var "b"] [43 :if [44 :any "no-axiom ="] [45 :var "a"] [46 :call "vs.jit-wasm/w5-rng-union" [47 :var "a"] [48 :var "b"]]]]]]] [49 :if [50 :any "no-axiom ="] [51 :let "n" [52 :call "vs.jit-wasm/forms-count" [53 :var "node"]] [54 :if [55 :any "no-axiom ="] [56 :const 0] [57 :call "vs.jit-wasm/w5-rng-add-feeds" [58 :call "vs.jit-wasm/forms-nth" [59 :var "node"] [60 :any "no-axiom -"]] [61 :var "slots"] [62 :var "j"] [63 :var "ec"]]]] [64 :if [65 :any "no-axiom ="] [66 :call "vs.jit-wasm/w5-rng-add-feeds" [67 :call "vs.jit-wasm/ir-body" [68 :var "node"]] [69 :var "slots"] [70 :var "j"] [71 :var "ec"]] [72 :const 0]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

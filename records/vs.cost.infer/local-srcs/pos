@@ -11,28 +11,28 @@ b0+47 0 0 0 0 0
 vs-pos 1 relative
 b0+47 2 5 28 5 44 vs.cost.infer/conj-at
 b0+71 0 0 0 0 0
-== clo-206790136f2b0ac2
+== clo-9bf6d1d92ebb15c2
 vs-pos 1 relative
-b0+87 2 7 15 11 19 case
-b0+181 2 8 22 8 35
-b0+185 2 8 29 8 34
-b0+193 2 8 22 8 35
-b0+195 2 7 15 11 19 case
-b0+286 2 9 23 10 107
-b0+288 2 9 35 9 51
-b0+298 2 10 41 10 94
-b0+304 2 10 95 10 105 vs.cost.infer/recurs
-b0+312 2 10 31 10 106
-b0+316 2 9 23 10 107
-b0+320 2 7 15 11 19 case
-b0+325 0 0 0 0 0
+b0+103 2 7 15 11 19 case
+b0+438 2 8 22 8 35
+b0+442 2 8 29 8 34
+b0+450 2 8 22 8 35
+b0+452 2 7 15 11 19 case
+b0+784 2 9 23 10 107
+b0+786 2 9 35 9 51
+b0+796 2 10 41 10 94
+b0+802 2 10 95 10 105 vs.cost.infer/recurs
+b0+810 2 10 31 10 106
+b0+814 2 9 23 10 107
+b0+818 2 7 15 11 19 case
+b0+823 0 0 0 0 0
 == clo-1f17510cc22f031d
 vs-pos 1 relative
-b0+19 2 10 57 10 77
-b0+23 2 10 49 10 93 vs.cost.infer/v-map2
-b0+25 2 10 80 10 92 vs.cost.infer/v-from
-b0+234 2 10 49 10 93 vs.cost.infer/v-map2
-b0+587 0 0 0 0 0
+b0+35 2 10 57 10 77
+b0+39 2 10 49 10 93 vs.cost.infer/v-map2
+b0+41 2 10 80 10 92 vs.cost.infer/v-from
+b0+303 2 10 49 10 93 vs.cost.infer/v-map2
+b0+945 0 0 0 0 0
 == clo-cc7e51b9ff06f121
 vs-pos 1 relative
 b0+31 2 10 70 10 76

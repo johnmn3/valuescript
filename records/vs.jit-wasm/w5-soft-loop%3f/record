@@ -2,29 +2,35 @@ vs-record 1
 name vs.jit-wasm/w5-soft-loop?
 source src/vs/jit_wasm.vs
 span sha256:fa8482307cbc0689894c471eeae5d82b9b534ade84ea99202f92c429a7e09b01 1002
-module fn fn.wasm sha256:f5133a714923f372a4d85de66958a5b1f57245a6ff1f73a5974c6a4e1c60a19d 2924 kind=1
-module clo-279ff0c149911a5e clo-279ff0c149911a5e.wasm sha256:114bfb85e8a17a02a081a0cb6f00d84ea559097051b79060ce38bbc19b60e0ef 439 kind=1 cid=clo-279ff0c149911a5e capc=1 argc=1
+module fn fn.wasm sha256:deb560182272f17a16da4f02efb32497359a7cbc78ec7ed421b3632771e63047 6493 kind=1
+module clo-279ff0c149911a5e clo-279ff0c149911a5e.wasm sha256:7e6f80cb796495e44d5705c3e8bfcf0f7bcf285d9ac9cd53dda950c5e6b2581f 542 kind=1 cid=clo-279ff0c149911a5e capc=1 argc=1
 module clo-5174cc2e32656b84 clo-5174cc2e32656b84.wasm sha256:f01283f1f058d26d66ac96662b9dce44518cb8f18727aa91152b1c06ef839fc7 387 kind=1 cid=clo-5174cc2e32656b84 capc=2 argc=1
 module clo-21f8fd8fe175ab7a clo-21f8fd8fe175ab7a.wasm sha256:b26b5fab3e8e0cda313c49ea018c725a32cfe9bd86f16d6c7edd349112ae09b9 386 kind=1 cid=clo-21f8fd8fe175ab7a capc=2 argc=1
-module clo-b7574879b08e86b6 clo-b7574879b08e86b6.wasm sha256:18af14b1f3327a267f091170f2b5dc7e508318d61f464e98fa6ffdde3c86d022 983 kind=1 cid=clo-b7574879b08e86b6 capc=0 argc=1
+module clo-b7574879b08e86b6 clo-b7574879b08e86b6.wasm sha256:51f3cc5e40020a23856871e944ad190d772a0a5312d502bac062527bccb5fed1 1548 kind=1 cid=clo-b7574879b08e86b6 capc=0 argc=1
 module clo-bd4c5d9a03480dcd clo-bd4c5d9a03480dcd.wasm sha256:9166acece766ff68c980551ebf2c0bdc9c4716240ed5370bcfa8031d56a06657 416 kind=1 cid=clo-bd4c5d9a03480dcd capc=1 argc=1
+module meta meta.wasm sha256:7171abb88c300b7775a8aaa70007aef3eadef0e06571a7c2794fc0a6c0a80b37 667 kind=0
 leaf fn 0 "identity"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.jit-wasm/w5-ci?"
-leaf fn 3 "clo-279ff0c149911a5e"
-leaf fn 4 "vs.jit-wasm/w5-soft-loop?"
-leaf fn 5 "make-fn-value"
-leaf fn 6 "bindings"
-leaf fn 7 "vs.jit-wasm/ir-get"
-leaf fn 8 "vs.jit-wasm/ir-count"
-leaf fn 9 "body"
-leaf fn 10 "clo-5174cc2e32656b84"
-leaf fn 11 "vs.jit-wasm/w7i-node-ref-count"
-leaf fn 12 "clo-21f8fd8fe175ab7a"
-leaf fn 13 "clo-b7574879b08e86b6"
-leaf fn 14 "vs.jit-wasm/w7i-seq-ref-count"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.jit-wasm/w5-ci?"
+leaf fn 4 "clo-279ff0c149911a5e"
+leaf fn 5 "vs.jit-wasm/w5-soft-loop?"
+leaf fn 6 "make-fn-value"
+leaf fn 7 "bindings"
+leaf fn 8 "vs.jit-wasm/ir-get"
+leaf fn 9 "vs.jit-wasm/ir-count"
+leaf fn 10 "vs.core/num-bnot"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "body"
+leaf fn 13 "clo-5174cc2e32656b84"
+leaf fn 14 "vs.jit-wasm/w7i-node-ref-count"
+leaf fn 15 "clo-21f8fd8fe175ab7a"
+leaf fn 16 "clo-b7574879b08e86b6"
+leaf fn 17 "vs.jit-wasm/w7i-seq-ref-count"
 leaf clo-279ff0c149911a5e 0 "bindings"
 leaf clo-279ff0c149911a5e 1 "vs.jit-wasm/ir-get"
+leaf clo-279ff0c149911a5e 2 "vs.core/num-mul"
+leaf clo-279ff0c149911a5e 3 "vs.core/num-add"
 leaf clo-5174cc2e32656b84 0 "vs.jit-wasm/w7i-node-ref"
 leaf clo-5174cc2e32656b84 1 "vs.jit-wasm/ir-get"
 leaf clo-21f8fd8fe175ab7a 0 "vs.jit-wasm/w7i-seq-ref"
@@ -33,13 +39,26 @@ leaf clo-b7574879b08e86b6 0 "clo-bd4c5d9a03480dcd"
 leaf clo-b7574879b08e86b6 1 "vs.jit-wasm/w5-soft-loop?"
 leaf clo-b7574879b08e86b6 2 "make-fn-value"
 leaf clo-b7574879b08e86b6 3 "vs.jit-wasm/ir-count"
+leaf clo-b7574879b08e86b6 4 "vs.core/rt-lng-bits"
+leaf clo-b7574879b08e86b6 5 "vs.core/num-lt"
+leaf meta 0 "vs.jit-wasm/w5-soft-loop?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-soft-loop?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/bind-init
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/nbinds
 inline vs.jit-wasm/w5-any-n?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-soft-loop?" ["node"] [1 :if [2 :any "no-axiom nil?"] [3 :const :false] [4 :let "tn" [5 :call "vs.jit-wasm/ir-type-key" [6 :var "node"]] [7 :if [8 :let "or__0" [9 :any "no-axiom ="] [10 :if [11 :var "or__0"] [12 :var "or__0"] [13 :let "or__1" [14 :any "no-axiom ="] [15 :if [16 :var "or__1"] [17 :var "or__1"] [18 :let "or__2" [19 :any "no-axiom ="] [20 :if [21 :var "or__2"] [22 :var "or__2"] [23 :any "no-axiom ="]]]]]]] [24 :const :false] [25 :if [26 :any "no-axiom ="] [27 :any "no-axiom not"] [28 :if [29 :any "no-axiom ="] [30 :let "or__0'1" [31 :call "vs.jit-wasm/w5-any-n?" [32 :fn []] [33 :any "self as a value"] [34 :call "vs.jit-wasm/nbinds" [35 :var "node"]]] [36 :if [37 :var "or__0'1"] [38 :var "or__0'1"] [39 :call "vs.jit-wasm/w5-soft-loop?" [40 :call "vs.jit-wasm/ir-body" [41 :var "node"]]]]] [42 :if [43 :any "no-axiom ="] [44 :const :true] [45 :let "or__0'2" [46 :call "vs.jit-wasm/w5-any-n?" [47 :fn []] [48 :any "self as a value"] [49 :call "vs.jit-wasm/w7i-node-ref-count" [50 :var "tn"]]] [51 :if [52 :var "or__0'2"] [53 :var "or__0'2"] [54 :call "vs.jit-wasm/w5-any-n?" [55 :fn []] [56 :fn []] [57 :call "vs.jit-wasm/w7i-seq-ref-count" [58 :var "tn"]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

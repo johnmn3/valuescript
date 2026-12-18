@@ -2,15 +2,26 @@ vs-record 1
 name vs.analyzer/cost-metering?
 source src/vs/analyzer.vs
 span sha256:8e6b3e267ce57124d750765b961eea68bba957d8323bc99e585691594fd4d892 63
-module fn fn.wasm sha256:a1cdc3effd35831d882b4a7e1f0022e1904baf4eab876e2b64f8c93c8bfeda62 433 kind=1
+module fn fn.wasm sha256:fd0cf6d4d0aac3d8e781f2d358275ceb9e94accbdf7f8a2d55b02a3467010374 588 kind=1
+module meta meta.wasm sha256:5c486b7b10fbdb9df69fef8da9280cd37c6b54c7520c7aacb0d2a66f48f8fe8b 650 kind=0
 leaf fn 0 "vs.analyzer/cost-sigma-names"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "count"
-leaf fn 4 "greater-than"
+leaf fn 3 "vs.core/rt-count-raw"
+leaf fn 4 "vs.core/char-count"
+leaf meta 0 "vs.analyzer/cost-metering?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cost-metering?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cost-metering?" [] [1 :any "no-axiom >"]]
-cost none :any 1
-layout none
+layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,8 +2,9 @@ vs-record 1
 name vs.jit-wasm/w5-tail-result-mt
 source src/vs/jit_wasm.vs
 span sha256:e5921befbcbd0b640489ee7169168cf3dea4f83518b761a515472e40d89da9d1 1418
-module fn fn.wasm sha256:5dc9b087b32d619bb843319ce2bf91b450b609b480313485d7a30f564274334b 1869 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:fde7cb99341bd2f431127bb7118b10c1d30bc922d4467ee565681f533ca2fd9b 2486 kind=1
+module meta meta.wasm sha256:fa72d459b5ca92344b6a47b36ef1fd04b7838e2b3d6ae0ba11aeeecfbaea6d36 689 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "then"
 leaf fn 2 "vs.jit-wasm/ir-get"
 leaf fn 3 "vs.jit-wasm/w5-tail-result-mt"
@@ -11,13 +12,30 @@ leaf fn 4 "else"
 leaf fn 5 "vs.jit-wasm/w5-join-skip"
 leaf fn 6 "forms"
 leaf fn 7 "vs.jit-wasm/ir-count"
-leaf fn 8 "body"
-leaf fn 9 "vs.jit-wasm/w5-let-env"
-leaf fn 10 "vs.jit-wasm/w5-host-frame?"
-leaf fn 11 "vs.jit-wasm/w5-env-get"
-leaf fn 12 "vs.jit-wasm/w6-mt-host"
-leaf fn 13 "vs.jit-wasm/w5-value-mt"
-leaf fn 14 "vs.jit-wasm/w13-expr-mt"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-sub"
+leaf fn 10 "body"
+leaf fn 11 "vs.jit-wasm/w5-let-env"
+leaf fn 12 "vs.jit-wasm/w5-host-frame?"
+leaf fn 13 "vs.jit-wasm/w5-env-get"
+leaf fn 14 "vs.jit-wasm/w6-mt-host"
+leaf fn 15 "vs.jit-wasm/w5-value-mt"
+leaf fn 16 "vs.jit-wasm/w13-expr-mt"
+leaf meta 0 "vs.jit-wasm/w5-tail-result-mt"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-tail-result-mt"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01env"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/expr-machine-type
 inline vs.jit-wasm/forms-count
 inline vs.jit-wasm/forms-nth
@@ -27,8 +45,5 @@ inline vs.jit-wasm/ir-if-then
 inline vs.jit-wasm/w5-env-vec
 inline vs.jit-wasm/w5-uni-env?
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-tail-result-mt" ["node" "env"] [1 :let "tn" [2 :call "vs.jit-wasm/ir-type-key" [3 :var "node"]] [4 :if [5 :any "no-axiom ="] [6 :const -1] [7 :if [8 :any "no-axiom ="] [9 :call "vs.jit-wasm/w5-join-skip" [10 :call "vs.jit-wasm/w5-tail-result-mt" [11 :call "vs.jit-wasm/ir-if-then" [12 :var "node"]] [13 :var "env"]] [14 :call "vs.jit-wasm/w5-tail-result-mt" [15 :call "vs.jit-wasm/ir-if-else" [16 :var "node"]] [17 :var "env"]]] [18 :if [19 :any "no-axiom ="] [20 :let "n" [21 :call "vs.jit-wasm/forms-count" [22 :var "node"]] [23 :if [24 :any "no-axiom ="] [25 :const 127] [26 :call "vs.jit-wasm/w5-tail-result-mt" [27 :call "vs.jit-wasm/forms-nth" [28 :var "node"] [29 :any "no-axiom -"]] [30 :var "env"]]]] [31 :if [32 :any "no-axiom ="] [33 :call "vs.jit-wasm/w5-tail-result-mt" [34 :call "vs.jit-wasm/ir-body" [35 :var "node"]] [36 :call "vs.jit-wasm/w5-let-env" [37 :var "node"] [38 :var "env"]]] [39 :if [40 :let "or__0" [41 :call "vs.jit-wasm/w5-host-frame?" [42 :var "env"]] [43 :if [44 :var "or__0"] [45 :var "or__0"] [46 :call "vs.jit-wasm/w5-uni-env?" [47 :var "env"]]]] [48 :call "vs.jit-wasm/w5-value-mt" [49 :var "node"] [50 :var "env"]] [51 :let "m" [52 :call "vs.jit-wasm/expr-machine-type" [53 :var "node"] [54 :call "vs.jit-wasm/w5-env-vec" [55 :var "env"]]] [56 :if [57 :any "no-axiom ="] [58 :const 127] [59 :var "m"]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

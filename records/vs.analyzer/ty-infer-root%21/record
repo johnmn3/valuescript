@@ -2,32 +2,46 @@ vs-record 1
 name vs.analyzer/ty-infer-root!
 source src/vs/analyzer.vs
 span sha256:1c8e787fc402c1dff70d4fbc39a3e865c5e228406134a3d378731bd7ebf913ac 359
-module fn fn.wasm sha256:458db9843315688524144b3f6fa56353a8036c106a648656d199ff9e951f7fc5 1191 kind=1
+module fn fn.wasm sha256:723fea4b1899e73bf0e95b9c78235b3002fb8aaf2512a5b47a9785a51ea8a2e8 1834 kind=1
 module clo-2a2b8466354ac2e1 clo-2a2b8466354ac2e1.wasm sha256:202574ac34f48fb8a0161b866ff543623e82d47c0e152ebd3fb0cd879389a993 487 kind=1 cid=clo-2a2b8466354ac2e1 capc=2 argc=0
 module clo-020332f5887270d9 clo-020332f5887270d9.wasm sha256:7d335a163cab10ce5aee901be7e6f8caa2047af3610a20f80dc150ac92245d44 496 kind=1 cid=clo-020332f5887270d9 capc=0 argc=1
+module meta meta.wasm sha256:eb9a549f709b133e1c207e2c703364dbf5ad58b7d2b58976c573d4a350a22fff 683 kind=0
 leaf fn 0 "vs.analyzer/ty-armed"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.analyzer/ty-mode"
-leaf fn 4 "values-equal"
-leaf fn 5 "VS_TYPES"
-leaf fn 6 "System/getenv"
-leaf fn 7 "0"
-leaf fn 8 "reset!"
-leaf fn 9 "clo-2a2b8466354ac2e1"
-leaf fn 10 "clo-020332f5887270d9"
-leaf fn 11 "try-runtime"
-leaf fn 12 "vs.analyzer/cost-pending-flush!"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "VS_TYPES"
+leaf fn 7 "System/getenv"
+leaf fn 8 "0"
+leaf fn 9 "reset!"
+leaf fn 10 "clo-2a2b8466354ac2e1"
+leaf fn 11 "clo-020332f5887270d9"
+leaf fn 12 "try-runtime"
+leaf fn 13 "vs.analyzer/cost-pending-flush!"
 leaf clo-2a2b8466354ac2e1 0 "vs.analyzer/ty-infer-root-now!"
 leaf clo-2a2b8466354ac2e1 1 "vs.core/rt-lng-bits"
 leaf clo-020332f5887270d9 0 "java.lang.Throwable"
 leaf clo-020332f5887270d9 1 "vs.core/prog-h-catch?"
 leaf clo-020332f5887270d9 2 "throw-error"
+leaf meta 0 "vs.analyzer/ty-infer-root!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-infer-root!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01nsc"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-on?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0] :long]]]
 typed 0 any,any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-infer-root!" ["node" "nsc"] [1 :if [2 :call "vs.analyzer/ty-on?"] [3 :let "c" [4 :any "op try"] [5 :let "_" [6 :call "vs.analyzer/cost-pending-flush!" [7 :var "node"] [8 :var "nsc"]] [9 :var "c"]]] [10 :const 0]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

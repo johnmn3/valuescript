@@ -2,12 +2,25 @@ vs-record 1
 name vs.core/prog-h-gen-kind
 source src/vs/core.vs
 span sha256:25c1aa4bbb640833a7f6df9712750c0854e08d7b30433aa8fd93fd5ea7263743 97
-module fn fn.wasm sha256:1ca8a7fe1f3f4f145130588569873e02ea4299a5c47f0d738e1fdff3e585e098 811 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:d6a7497b2e47fb00330095a0f636f3f60264d8736bfb57199dd97d5b6c425ac9 940 kind=1
+module meta meta.wasm sha256:585cc04e951ef2b260ef02d89bc5ad007715fc787b899d579d5944fddab82f7a 660 kind=0
+leaf fn 0 "vs.core/num-equals"
+leaf fn 1 "vs.core/num-gt"
+leaf meta 0 "vs.core/prog-h-gen-kind"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-gen-kind"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-seq?
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/frame-slot-int"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-gen-kind" ["c"] [1 :if [2 :any "no-axiom vs.core/lazy-seq?"] [3 :if [4 :any "no-axiom >"] [5 :any "no-axiom vs.core/frame-slot-int"] [6 :const 0]] [7 :const 0]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

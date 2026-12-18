@@ -2,16 +2,31 @@ vs-record 1
 name vs.analyzer/f1-verdict-find
 source src/vs/analyzer.vs
 span sha256:e987176e458d39b5307d97b91da8bd2c4bec9e95f378f352e49db6a5d2ee09e1 310
-module fn fn.wasm sha256:ccdb1f0a946c43ff88c4bf4e98c715c7525bb2dfe4abfa35115eea152f1d6906 979 kind=1
+module fn fn.wasm sha256:f6a8d42dc87c06d9914e1128a783e519b90aa05c9e2f6246055fcee6f5ec4d50 2259 kind=1
+module meta meta.wasm sha256:cbc7ae81e11eb1af75f4650310bf2f847d83d772d67b0f41cbc7381e84c4fb36 668 kind=0
 leaf fn 0 "vs.analyzer/f1-verdicts"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "form-count"
-leaf fn 4 "js-nth"
-leaf fn 5 "values-equal"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "js-nth"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/f1-verdict-find"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f1-verdict-find"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01q"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "form-nth"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f1-verdict-find" ["q"] [1 :let "cur" [2 :any "dom deref"] [3 :if [4 :any "no-axiom nil?"] [5 :const nil] [6 :loop [["i" [7 :any "no-axiom -"]]] [8 :if [9 :any "no-axiom <"] [10 :const nil] [11 :let "e" [12 :any "no-axiom form-nth"] [13 :if [14 :any "no-axiom ="] [15 :any "no-axiom form-nth"] [16 :recur [17 :any "no-axiom -"]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

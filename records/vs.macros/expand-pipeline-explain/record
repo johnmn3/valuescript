@@ -1,0 +1,46 @@
+vs-record 1
+name vs.macros/expand-pipeline-explain
+source src/vs/macros.vs
+span sha256:7bda1865e2a23fd5466538d338f45198af9d1330d2afa2370e9a88b79830b361 176
+module fn fn.wasm sha256:6d14500764d3ed93b189b113363edd6378f64be467bc7c6df2147e8273476926 3539 kind=1
+module meta meta.wasm sha256:d9794e59af8647aaae0dd8941f4fd644dbe964800ef5ca0f268ca6399b607a8b 680 kind=0
+leaf fn 0 "quote"
+leaf fn 1 "vs.reader-host/sym"
+leaf fn 2 "pipeline"
+leaf fn 3 "vs"
+leaf fn 4 "vs.reader-host/keyword"
+leaf fn 5 "refused"
+leaf fn 6 "not-walked"
+leaf fn 7 "vs.kernel-collections/reader_accum_new"
+leaf fn 8 "vs.kernel-collections/reader_accum_push"
+leaf fn 9 "vs.form-runtime/isVector"
+leaf fn 10 "vs.form-runtime/isList"
+leaf fn 11 "vs.form-runtime/formCount"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.macros/-fnth"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "vs.form-runtime/makeVector"
+leaf fn 16 "vs.macros/-make-map"
+leaf fn 17 "vs.form-runtime/makeList"
+leaf meta 0 "vs.macros/expand-pipeline-explain"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01expand-pipeline-explain"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01e"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+inline vs.macros/-kw
+inline vs.macros/-list2
+inline vs.macros/-sym
+inline vs.macros/-vec1
+inline vs.macros/-vec4
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

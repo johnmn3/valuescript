@@ -2,10 +2,11 @@ vs-record 1
 name vs.cost.infer/num-or-char?
 source src/vs/cost/infer.vs
 span sha256:7816e97e01f227e3e9eb94c81c3257de4b6a17331fd7eda21f38a0721e881fe0 1064
-module fn fn.wasm sha256:1b7b0ba1a3bfb69a297a87034e7007aedb5d8d289e4ed2ad0a0f114e7aa1302b 2367 kind=1
+module fn fn.wasm sha256:859b479423061db5ddb06e1367e2981405718b043a0db82b43ac4d3ec3c5a9d9 4212 kind=1
+module meta meta.wasm sha256:912a61a21d1afebf666d5e0e3d8784ac4facf557210500acfd7710990ba9f67b 1197 kind=0
 leaf fn 0 "first"
 leaf fn 1 "\x02:lit"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "int"
 leaf fn 4 "char"
 leaf fn 5 "vs.core/rt-vec-lit"
@@ -20,23 +21,40 @@ leaf fn 13 "vs.cost.infer/num-or-char?"
 leaf fn 14 "\x02:if"
 leaf fn 15 "vs.cost.infer/ctv"
 leaf fn 16 "\x02:true"
-leaf fn 17 "\x02:false"
-leaf fn 18 "\x02:call"
-leaf fn 19 "vs.cost.infer/num-ops"
-leaf fn 20 "lookup-value"
-leaf fn 21 "\x02:vs.cost.infer/absent"
-leaf fn 22 "get"
-leaf fn 23 "values-not-equal"
+leaf fn 17 "identical?"
+leaf fn 18 "\x02:false"
+leaf fn 19 "\x02:call"
+leaf fn 20 "vs.cost.infer/num-ops"
+leaf fn 21 "lookup-value"
+leaf fn 22 "\x02:vs.cost.infer/absent"
+leaf fn 23 "get"
 leaf fn 24 "vs.core/prog-h-text-miss!"
 leaf fn 25 "vs.core/rt-ch-code"
-leaf fn 26 "count"
-leaf fn 27 "text"
-leaf fn 28 "vs.cost.infer/kind-of"
+leaf fn 26 "vs.core/rt-count-raw"
+leaf fn 27 "vs.core/char-count"
+leaf fn 28 "text"
+leaf fn 29 "vs.cost.infer/kind-of"
+leaf meta 0 "vs.cost.infer/num-or-char?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01num-or-char?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "can core node x answer only a number or a char, never a deftype instance, whose = runs its own equiv\x0a   (program_runtime.vs:28240 fa5eq: jdt_p, the jequiv hook): an int or char literal; a local unit 1 types :long or\x0a   :double; a num op (num-ops: long, int? and u8 among them) or rt-ch-code; a text's nth; prog-h-text-miss!, which\x0a   never returns; a let whose body is one; an if each arm of which it runs (ctv) is one"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01env"
+leaf meta 12 "\x01x"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/m-has?
 inline vs.cost.infer/num-type?
-type 1 [:all [t0 t1 t2] [[:Get t0 [:any [:no-summary "second"]] t1] [:Get t1 [:key :dom] t2] [:Join t2 [:or :nil :string] :string]] [:fn [[t0 :none] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/num-or-char?" ["env" "x"] [1 :let "case__0" [2 :any "no-axiom first"] [3 :if [4 :any "no-axiom ="] [5 :call "vs.cost.infer/in?" [6 :op "vector" ["any" "any"] [7 :const :other] [8 :const :other]] [9 :any "no-axiom second"]] [10 :if [11 :any "no-axiom ="] [12 :call "vs.cost.infer/num-type?" [13 :any "dom nth"]] [14 :if [15 :any "no-axiom ="] [16 :call "vs.cost.infer/num-or-char?" [17 :var "env"] [18 :any "dom nth"]] [19 :if [20 :any "no-axiom ="] [21 :let "t" [22 :call "vs.cost.infer/ctv" [23 :var "env"] [24 :any "dom nth"]] [25 :if [26 :any "no-axiom ="] [27 :call "vs.cost.infer/num-or-char?" [28 :var "env"] [29 :any "dom nth"]] [30 :if [31 :any "no-axiom ="] [32 :call "vs.cost.infer/num-or-char?" [33 :var "env"] [34 :any "dom nth"]] [35 :let "and__0" [36 :call "vs.cost.infer/num-or-char?" [37 :var "env"] [38 :any "dom nth"]] [39 :if [40 :var "and__0"] [41 :call "vs.cost.infer/num-or-char?" [42 :var "env"] [43 :any "dom nth"]] [44 :var "and__0"]]]]]] [45 :if [46 :any "no-axiom ="] [47 :let "or__0" [48 :call "vs.cost.infer/m-has?" [49 :any "op var"] [50 :any "no-axiom second"]] [51 :if [52 :var "or__0"] [53 :var "or__0"] [54 :let "or__1" [55 :any "no-axiom ="] [56 :if [57 :var "or__1"] [58 :var "or__1"] [59 :let "or__2" [60 :any "no-axiom ="] [61 :if [62 :var "or__2"] [63 :var "or__2"] [64 :let "and__0'1" [65 :any "no-axiom ="] [66 :if [67 :var "and__0'1"] [68 :let "and__1" [69 :any "no-axiom ="] [70 :if [71 :var "and__1"] [72 :any "no-axiom ="] [73 :var "and__1"]]] [74 :var "and__0'1"]]]]]]]]] [75 :const :false]]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2] [[:Get t0 [:any [:no-summary "second"]] t1] [:Get t1 [:key :dom] t2]] [:fn [[t0 :none] [:or :boolean :nil]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

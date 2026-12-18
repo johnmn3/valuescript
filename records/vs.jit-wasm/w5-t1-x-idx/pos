@@ -1,24 +1,24 @@
 == fn
 vs-pos 1 relative
-b0+11 2 2 12 2 29 vs.jit-wasm/w5-rung-op
-b0+171 2 2 3 8 11
-b0+173 2 3 18 3 26
-b0+183 2 3 14 3 36 or
-b0+272 2 3 27 3 35
-b0+282 2 3 14 3 36 or
-b0+283 2 3 9 3 63 and
-b0+369 2 3 40 3 59 vs.jit-wasm/ir-call-argc
-b0+530 2 3 37 3 62
-b0+538 2 3 9 3 63 and
-b0+622 2 3 5 8 10
-b0+624 2 5 27 5 44 vs.jit-wasm/call-arg
-b0+669 2 5 9 5 47 vs.jit-wasm/w5-t1-acc-local?
-b0+917 2 4 7 7 18 cond
-b0+922 2 6 14 6 22
-b0+932 2 6 9 6 62 and
-b0+1018 2 6 41 6 58 vs.jit-wasm/call-arg
-b0+1063 2 6 23 6 61 vs.jit-wasm/w5-t1-acc-local?
-b0+1231 2 6 9 6 62 and
-b0+1315 2 4 7 7 18 cond
-b0+1324 2 3 5 8 10
-b0+1328 0 0 0 0 0
+b0+27 2 2 12 2 29 vs.jit-wasm/w5-rung-op
+b0+187 2 2 3 8 11
+b0+189 2 3 18 3 26
+b0+536 2 3 14 3 36 or
+b0+545 2 3 27 3 35
+b0+892 2 3 14 3 36 or
+b0+893 2 3 9 3 63 and
+b0+899 2 3 40 3 59 vs.jit-wasm/ir-call-argc
+b0+1060 2 3 37 3 62
+b0+1405 2 3 9 3 63 and
+b0+1409 2 3 5 8 10
+b0+1411 2 5 27 5 44 vs.jit-wasm/call-arg
+b0+1456 2 5 9 5 47 vs.jit-wasm/w5-t1-acc-local?
+b0+1704 2 4 7 7 18 cond
+b0+1709 2 6 14 6 22
+b0+2056 2 6 9 6 62 and
+b0+2062 2 6 41 6 58 vs.jit-wasm/call-arg
+b0+2107 2 6 23 6 61 vs.jit-wasm/w5-t1-acc-local?
+b0+2275 2 6 9 6 62 and
+b0+2361 2 4 7 7 18 cond
+b0+2370 2 3 5 8 10
+b0+2374 0 0 0 0 0

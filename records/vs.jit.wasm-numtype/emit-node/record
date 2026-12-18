@@ -2,20 +2,34 @@ vs-record 1
 name vs.jit.wasm-numtype/emit-node
 source src/vs/jit/wasm_numtype.vs
 span sha256:810efc76540548835788dbc1268151bf7311c511a9b6dda5e1ed3edc2920951a 253
-module fn fn.wasm sha256:0a84ff70d6e31107326f72cc88cd7c7397515f6e970077d7e422ba191f15504c 838 kind=1
+module fn fn.wasm sha256:0b4594037d72f8ba8857792d8bb2e851f7e38d702aaa51406c7c2e41aa2a7efd 1559 kind=1
+module meta meta.wasm sha256:51172d01c042315913c00432567201e239d657dd1886c6528c1d74e1950f5845 702 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "\x02:literal"
-leaf fn 2 "values-equal"
+leaf fn 2 "identical?"
 leaf fn 3 "vs.jit.wasm-numtype/emit-literal"
 leaf fn 4 "\x02:call"
 leaf fn 5 "vs.jit.wasm-numtype/emit-call-typed"
 leaf fn 6 "\x02:if"
 leaf fn 7 "vs.jit.wasm-numtype/emit-if-typed"
 leaf fn 8 "\x02:unknown"
+leaf meta 0 "vs.jit.wasm-numtype/emit-node"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-numtype"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01emit-node"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01node"
+leaf meta 11 "\x01env"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit.wasm-numtype/node-tag
 type 1 [:all [t0] [] [:fn [[t0 :none [:any [:no-summary "vs.jit-wasm/-vconj"]]] :keyword]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-numtype/emit-node" ["mb" "node" "env"] [1 :let "tag" [2 :call "vs.jit.wasm-numtype/node-tag" [3 :var "node"]] [4 :if [5 :any "no-axiom ="] [6 :call "vs.jit.wasm-numtype/emit-literal" [7 :var "mb"] [8 :var "node"]] [9 :if [10 :any "no-axiom ="] [11 :call "vs.jit.wasm-numtype/emit-call-typed" [12 :var "mb"] [13 :var "node"] [14 :var "env"]] [15 :if [16 :any "no-axiom ="] [17 :call "vs.jit.wasm-numtype/emit-if-typed" [18 :var "mb"] [19 :var "node"] [20 :var "env"]] [21 :const :kw]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

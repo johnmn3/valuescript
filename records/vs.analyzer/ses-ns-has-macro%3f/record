@@ -2,17 +2,31 @@ vs-record 1
 name vs.analyzer/ses-ns-has-macro?
 source src/vs/analyzer.vs
 span sha256:c9d7398be4585a0ac6a9db69d57d485fc6595fd9501c9863d33dcc514f214365 268
-module fn fn.wasm sha256:a66143e1838b01d949c428ef05c905194092c3658f952c75dfe9a1ed1ad49ee7 1148 kind=1
+module fn fn.wasm sha256:7d157c1c95710cc07dfe9b4c88fe786bc084e781d325138126846128ce16f8c0 1400 kind=1
+module meta meta.wasm sha256:0b1aca77f81a7899f7807599aa8c317e46837b7765f02d620cb593146f7b279c 674 kind=0
 leaf fn 0 "vs.analyzer/mx-table"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "/"
 leaf fn 4 "str"
 leaf fn 5 "form-count"
-leaf fn 6 "js-nth"
+leaf fn 6 "vs.core/num-sub"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "js-nth"
+leaf meta 0 "vs.analyzer/ses-ns-has-macro?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ses-ns-has-macro?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nsn"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[:string] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ses-ns-has-macro?" ["nsn"] [1 :let "cur" [2 :any "dom deref"] [3 :let "pre" [4 :any "str of other than a text and a raw number"] [5 :if [6 :any "no-axiom nil?"] [7 :const :false] [8 :loop [["i" [9 :any "no-axiom -"]]] [10 :if [11 :any "no-axiom <"] [12 :const :false] [13 :if [14 :any "no-axiom string-starts-with?"] [15 :const :true] [16 :recur [17 :any "no-axiom -"]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

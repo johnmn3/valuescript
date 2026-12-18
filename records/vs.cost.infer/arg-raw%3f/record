@@ -2,18 +2,35 @@ vs-record 1
 name vs.cost.infer/arg-raw?
 source src/vs/cost/infer.vs
 span sha256:5d53774fa422fe102d6df5e358dc5a34ad7cd4eaaaf898c44a13e7f5440a94b3 756
-module fn fn.wasm sha256:b33b2c59750b1d9ee552f3939958d8c6dac364561652db98fc83bfa2513ed0a2 790 kind=1
+module fn fn.wasm sha256:497e9306d5bdfc6368b34af68e451a607c9271ed206a369ad601f4c0915334c2 1270 kind=1
+module meta meta.wasm sha256:9f7211ba594447d6e73c419b5c53cc52338079924701e3dc2b42e8d69f421a75 1322 kind=0
 leaf fn 0 "second"
 leaf fn 1 "\x02:const"
-leaf fn 2 "values-equal"
+leaf fn 2 "identical?"
 leaf fn 3 "vs.cost.infer/raw-number?"
 leaf fn 4 "\x02:var"
 leaf fn 5 "\x02:src"
 leaf fn 6 "get"
 leaf fn 7 "vs.cost.infer/fresh-src?"
+leaf meta 0 "vs.cost.infer/arg-raw?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01arg-raw?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "S7: may call argument x be a number in raw flight, which the call boxes on its way into the callee's generic entry: a\x0a   constant past the permanent boxes, or a local no op holds whose sources are fresh numbers (raw-result?'s test; a\x0a   parameter is its own box, already made). MEASURED before (2026-12-16, pair pmt4 8f583ced2c4e2f53): (defn down3 [n]\x0a   (if (< n 1) 0 (let [m (dec n)] (down3 m)))) was certified bound 0 and read 0 blocks at n = 1,000 and 68,899 at\x0a   100,000 \xe2\x80\x94 class 3 34,464, a box of each m past 65,535, all freed; class 5 34,435"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ctx"
+leaf meta 12 "\x01x"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Get t0 [:key :axioms] t4] [:Get t0 [:key :held] t5] [:Get t0 [:key :src] t1] [:Get t1 :nil :keyword] [:Get t2 [:key :answers] t3] [:Get t4 [:tuple :nil :nil] t2] [:Seqable t5 t6]] [:fn [[t0 [:any [:no-instance :Seqable ":keyword"]]] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/arg-raw?" ["ctx" "x"] [1 :let "k" [2 :any "no-axiom second"] [3 :if [4 :any "no-axiom ="] [5 :call "vs.cost.infer/raw-number?" [6 :var "ctx"] [7 :var "x"]] [8 :if [9 :any "no-axiom ="] [10 :if [11 :call "vs.cost.infer/raw-number?" [12 :var "ctx"] [13 :var "x"]] [14 :call "vs.cost.infer/fresh-src?" [15 :var "ctx"] [16 :any "dom get"] [17 :op "vector" []] [18 :var "x"]] [19 :const :false]] [20 :const :false]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

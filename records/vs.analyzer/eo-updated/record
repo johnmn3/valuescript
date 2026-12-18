@@ -2,23 +2,38 @@ vs-record 1
 name vs.analyzer/eo-updated
 source src/vs/analyzer.vs
 span sha256:dc684cd134342947eb34433c2eb2fe3be10d2470ea15597dcbeb3050300d8350 562
-module fn fn.wasm sha256:019877ba0e974df6088da40d6e5cd7a7516f24016936f77e0dd13ac540528dc8 4200 kind=1
-leaf fn 0 "count"
-leaf fn 1 "nth"
-leaf fn 2 "values-equal"
-leaf fn 3 ""
-leaf fn 4 "vs.core/rt-vec-lit"
-leaf fn 5 "conj"
-leaf fn 6 "vs.analyzer/eo-flag!"
-leaf fn 7 "vs.analyzer/eo-rk"
-leaf fn 8 "lookup-value"
-leaf fn 9 "deref"
-leaf fn 10 "vs.analyzer/eo-rph-add!"
+module fn fn.wasm sha256:b8539efadbd81c90ec86cd716ac5900fa464abf0af4a1f80de766ca80a9fc667 15216 kind=1
+module meta meta.wasm sha256:a5baae6a6d7e772133e1d6df7b795cc2971f9d4c9c4768ae4726b17782f950bf 670 kind=0
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "nth"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 ""
+leaf fn 6 "vs.core/rt-vec-lit"
+leaf fn 7 "conj"
+leaf fn 8 "vs.analyzer/eo-flag!"
+leaf fn 9 "vs.analyzer/eo-rk"
+leaf fn 10 "lookup-value"
+leaf fn 11 "deref"
+leaf fn 12 "vs.analyzer/eo-rph-add!"
+leaf meta 0 "vs.analyzer/eo-updated"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-updated"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "\x01x"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-alt-add
 inline vs.analyzer/eo-whole?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Conj t2 [:tuple :long :long :string] t3] [:Conj t2 [:tuple :long t1 :string] t4] [:Counted t0] [:Counted t2] [:Join [:tuple] t9 t2] [:Join t2 t3 t5] [:Join t2 t4 t6] [:Join t5 t6 t7] [:Join t5 t8 t9] [:Join t6 t7 t8] [:Seqable t0 t10] [:Seqable t10 :long] [:Seqable t11 t12] [:Seqable t2 t11]] [:fn [[t0 t1] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-updated" ["v" "x"] [1 :let "n" [2 :any "no-axiom count"] [3 :loop [["i" [4 :const 0]] ["o" [5 :op "vector" []]]] [6 :if [7 :any "no-axiom <"] [8 :let "a" [9 :any "dom nth"] [10 :let "t" [11 :any "dom nth"] [12 :let "r" [13 :any "dom nth"] [14 :recur [15 :any "no-axiom +"] [16 :if [17 :any "no-axiom ="] [18 :call "vs.analyzer/eo-alt-add" [19 :var "o"] [20 :const 5] [21 :const -1] [22 :const :other]] [23 :if [24 :any "no-axiom ="] [25 :call "vs.analyzer/eo-alt-add" [26 :var "o"] [27 :const 3] [28 :var "x"] [29 :const :other]] [30 :if [31 :call "vs.analyzer/eo-whole?" [32 :var "a"]] [33 :let "_" [34 :call "vs.analyzer/eo-flag!" [35 :var "r"] [36 :const 6]] [37 :if [38 :any "no-axiom ="] [39 :call "vs.analyzer/eo-alt-add" [40 :var "o"] [41 :const 3] [42 :var "r"] [43 :const :other]] [44 :call "vs.analyzer/eo-alt-add" [45 :var "o"] [46 :const 4] [47 :var "r"] [48 :const :other]]]] [49 :let "_'1" [50 :call "vs.analyzer/eo-rph-add!" [51 :var "r"] [52 :var "x"]] [53 :call "vs.analyzer/eo-alt-add" [54 :var "o"] [55 :const 3] [56 :var "x"] [57 :const :other]]]]]]]]]] [58 :var "o"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

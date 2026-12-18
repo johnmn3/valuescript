@@ -1,26 +1,46 @@
 vs-record 1
 name vs.cost.infer/pure?
 source src/vs/cost/infer.vs
-span sha256:4fc5a7f761dc42451158e5df01ea82ae19cbe76299a147a844dff4d383da7f0f 281
-module fn fn.wasm sha256:6140a75a9c882de24ed507167ea2dd431cc57ccdcf5976fb00d032d0168e5072 434 kind=1
-module clo-e6d1f354c192a2ea clo-e6d1f354c192a2ea.wasm sha256:28d506a4dd230f2d6f198bbf9a365f7ec63deb6058685e8f0aa69515e0eb08df 1000 kind=1 cid=clo-e6d1f354c192a2ea capc=1 argc=1
-leaf fn 0 "clo-e6d1f354c192a2ea"
+span sha256:70f4c5d6958ded366afab7532f6a4042cc65325ad6cbf1001053c82e28da1e73 299
+module fn fn.wasm sha256:795cacbc1c7777cff3d2202d916c368e24c0aaa13b280fb73b08140cb02afcfd 434 kind=1
+module clo-36dd034e312ace63 clo-36dd034e312ace63.wasm sha256:108c527294ee49100444fe1870b076a720e26c2bc5914f0223b2dd99bc7408c1 2174 kind=1 cid=clo-36dd034e312ace63 capc=1 argc=1
+module meta meta.wasm sha256:1b5b3471cb67fcfca82859b07142822a9414a5aecc8cc0629efc0ce8c4f3d18e 726 kind=0
+leaf fn 0 "clo-36dd034e312ace63"
 leaf fn 1 "vs.cost.infer/v-every?"
-leaf clo-e6d1f354c192a2ea 0 "nth"
-leaf clo-e6d1f354c192a2ea 1 "\x02:any"
-leaf clo-e6d1f354c192a2ea 2 "values-equal"
-leaf clo-e6d1f354c192a2ea 3 "\x02:op"
-leaf clo-e6d1f354c192a2ea 4 "\x02:axioms"
-leaf clo-e6d1f354c192a2ea 5 "get"
-leaf clo-e6d1f354c192a2ea 6 "vs.core/rt-vec-lit"
-leaf clo-e6d1f354c192a2ea 7 "some?"
-leaf clo-e6d1f354c192a2ea 8 "\x02:call"
-leaf clo-e6d1f354c192a2ea 9 "\x02:self"
-leaf clo-e6d1f354c192a2ea 10 "\x02:callees"
-leaf clo-e6d1f354c192a2ea 11 "kept"
+leaf clo-36dd034e312ace63 0 "nth"
+leaf clo-36dd034e312ace63 1 "\x02:any"
+leaf clo-36dd034e312ace63 2 "vs.core/num-equals"
+leaf clo-36dd034e312ace63 3 "\x02:op"
+leaf clo-36dd034e312ace63 4 "\x02:axioms"
+leaf clo-36dd034e312ace63 5 "get"
+leaf clo-36dd034e312ace63 6 "vs.core/rt-vec-lit"
+leaf clo-36dd034e312ace63 7 "some?"
+leaf clo-36dd034e312ace63 8 "\x02:call"
+leaf clo-36dd034e312ace63 9 "\x02:self"
+leaf clo-36dd034e312ace63 10 "@"
+leaf clo-36dd034e312ace63 11 "vs.core/rt-count-raw"
+leaf clo-36dd034e312ace63 12 "vs.core/char-count"
+leaf clo-36dd034e312ace63 13 "vs.core/rt-text-subs3"
+leaf clo-36dd034e312ace63 14 "\x02:callees"
+leaf clo-36dd034e312ace63 15 "kept"
+leaf meta 0 "vs.cost.infer/pure?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pure?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ctx"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline vs.cost.infer/s-starts?
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Get t0 [:key :axioms] t5] [:Get t0 [:key :callees] t2] [:Get t0 [:key :self] t7] [:Get t2 :nil t3] [:Get t3 :string t4] [:Get t5 [:tuple :nil :nil] t6] [:Seqable t1 t8] [:Seqable t8 t9]] [:fn [[t0 t1] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/pure?" ["ctx" "ns"] [1 :call "vs.cost.infer/v-every?" [2 :fn []] [3 :var "ns"]]]
-cost none :callee 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

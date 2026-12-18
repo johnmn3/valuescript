@@ -3,22 +3,21 @@ name vs.jit.runtime-abi/ra-ls
 source src/vs/jit/runtime_abi.vs
 span sha256:546d20ee9eb0311dc095068b82269ca9e52ac904d5eedfe2ebd01f47b007b36d 27
 module fn fn.wasm sha256:d0f937f05edc8191e864cf6bc15916f1ecdb8a899bb0d47b38c054cd914bd660 357 kind=1
+module meta meta.wasm sha256:1befad1ec18f99fac87d1543e033c65cb74f306d0f002203867f37d06f6afe61 646 kind=0
 leaf fn 0 "vs.core/rt-vec-lit"
+leaf meta 0 "vs.jit.runtime-abi/ra-ls"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.runtime-abi"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ra-ls"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:tuple :long :long]]]
-cost v1 resources=blocks,c15,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.runtime-abi/ra-ls" [] [1 :op "vector" ["any" "any"] [2 :const 108] [3 :const 115]]]
-cost lp c.1 5/2
-cost lp c.2 0
-cost lp c.3 0
-cost lp b.1 0
-cost lp b.2 0
-cost lp b.3 0
-cost lp s.1 152
-cost lp s.2 8
-cost lp s.3 8
-cost bound blocks 5/2
-cost bound c15 0
-cost bound sigma 152
-cost kept blocks 2
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

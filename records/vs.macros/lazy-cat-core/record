@@ -2,28 +2,42 @@ vs-record 1
 name vs.macros/lazy-cat-core
 source src/vs/macros.vs
 span sha256:f9a5236a9d13c8d415bb9669d3c8862e03cfc8f10650654b616947eba8a151c2 266
-module fn fn.wasm sha256:bf70dd3dc5b651f0b7d5f9efd4b1e23719a79f4a2c6763d77c75fafe8b74e459 2561 kind=1
+module fn fn.wasm sha256:6eba5b9fce1ef12d0837130dc46a3ae55b5eb656972fd357cff851aa34459431 6928 kind=1
+module meta meta.wasm sha256:05433f4391eed8171741af691392f0a36634d4ebbd54527432b43c0bee7dee23 664 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"
 leaf fn 2 "vs.form-runtime/isVector"
 leaf fn 3 "vs.form-runtime/isList"
-leaf fn 4 "vs.macros/-fnth"
-leaf fn 5 "vs.kernel-collections/reader_accum_push"
-leaf fn 6 "vs.form-runtime/makeVector"
-leaf fn 7 "lazy-seq"
-leaf fn 8 "vs.reader-host/sym"
-leaf fn 9 "vs.form-runtime/makeList"
-leaf fn 10 "vs.macros/arr-push"
-leaf fn 11 "concat"
-leaf fn 12 "vs.macros/-form-into"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.macros/-fnth"
+leaf fn 7 "vs.kernel-collections/reader_accum_push"
+leaf fn 8 "vs.form-runtime/makeVector"
+leaf fn 9 "lazy-seq"
+leaf fn 10 "vs.reader-host/sym"
+leaf fn 11 "vs.form-runtime/makeList"
+leaf fn 12 "vs.macros/arr-push"
+leaf fn 13 "concat"
+leaf fn 14 "vs.macros/-form-into"
+leaf meta 0 "vs.macros/lazy-cat-core"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lazy-cat-core"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01colls"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-list2
 inline vs.macros/-make-list
 inline vs.macros/-sym
 inline vs.macros/-vec0
 inline vs.macros/-vec1
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/lazy-cat-core" ["colls"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "colls"]] [4 :loop [["i" [5 :const 0]] ["acc" [6 :call "vs.macros/-vec0"]]] [7 :if [8 :any "no-axiom <"] [9 :recur [10 :any "no-axiom +"] [11 :call "vs.macros/arr-push" [12 :var "acc"] [13 :call "vs.macros/-list2" [14 :call "vs.macros/-sym" [15 :const :other]] [16 :call "vs.macros/-fnth" [17 :var "colls"] [18 :var "i"]]]]] [19 :call "vs.macros/-make-list" [20 :call "vs.macros/-form-into" [21 :call "vs.macros/-vec1" [22 :call "vs.macros/-sym" [23 :const :other]]] [24 :var "acc"]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,14 +2,26 @@ vs-record 1
 name vs.analyzer/ty-solve-all!
 source src/vs/analyzer.vs
 span sha256:851253b44dd1dba504ec7123c9516d489bbe3898738f136e8f6eaa72523ce1c2 323
-module fn fn.wasm sha256:6e1da203282a1e9b6f8d58873813716337015286ee0286a0e77e77108ef1aae3 651 kind=1
+module fn fn.wasm sha256:b0041602c94089503aa0a232f5052bfd07be7d812724fa9e8c6c7bf633827b9b 780 kind=1
+module meta meta.wasm sha256:e0ad8b2b01589ec160fe598a9b70c0d297030b489d565baae387016bd95422f1 648 kind=0
 leaf fn 0 "vs.analyzer/ty-solve-plain!"
 leaf fn 1 "vs.analyzer/ty-cycle-vars"
-leaf fn 2 "count"
-leaf fn 3 "vs.analyzer/ty-iterate!"
+leaf fn 2 "vs.core/rt-count-raw"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "vs.analyzer/ty-iterate!"
+leaf meta 0 "vs.analyzer/ty-solve-all!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-solve-all!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-solve-all!" [] [1 :loop [["n" [2 :const 0]]] [3 :let "_" [4 :call "vs.analyzer/ty-solve-plain!"] [5 :if [6 :any "no-axiom <"] [7 :let "cv" [8 :call "vs.analyzer/ty-cycle-vars"] [9 :if [10 :any "no-axiom <"] [11 :if [12 :call "vs.analyzer/ty-iterate!" [13 :var "cv"]] [14 :recur [15 :any "no-axiom +"]] [16 :const :true]] [17 :const :true]]] [18 :const :false]]]]]
-cost none :callee 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

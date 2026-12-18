@@ -3,6 +3,7 @@ name vs.cost.infer/text-ops
 source src/vs/cost/infer.vs
 span sha256:c8c346a43152f1e708062a94afcdea3b6824af2d592f5120d65960794bcdd4c4 268
 module value value.wasm sha256:6bc38d6ad9a397c406c3c2442346c9c121c0b0ed201e14081a5dc51d862f1c94 553 kind=2
+module meta meta.wasm sha256:286195929381ddb1cab84b036d61dd7f00e928e31870a2fa921f1eb55c416be3 617 kind=0
 leaf value 0 "vs.core/rt-text-ascii-base"
 leaf value 1 "vs.core/rt-text-count"
 leaf value 2 "vs.core/prog-h-text-miss!"
@@ -11,9 +12,18 @@ leaf value 4 "vs.core/rt-vec-lit"
 leaf value 5 "count-text"
 leaf value 6 "text-miss"
 leaf value 7 "zipmap"
+leaf meta 0 "vs.cost.infer/text-ops"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01text-ops"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:private"
+leaf meta 9 "zipmap"
+leaf meta 10 "merge"
+leaf meta 11 "vs.core/prog-h-def-meta!"
 type 1 [:map :string [:tuple :string :long]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/text-ops" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

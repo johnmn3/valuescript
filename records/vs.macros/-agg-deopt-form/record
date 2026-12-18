@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/-agg-deopt-form
 source src/vs/macros.vs
 span sha256:ad178176cc0ffc82696057d5f7d8d2717f00f5d8a8ddf70d35c13246a83a3838 677
-module fn fn.wasm sha256:b60da5a1ce6e85ec58e4ef95b5875738f61afc5768fc698e3ff5347f6c1294bf 5158 kind=1
+module fn fn.wasm sha256:5e660f689025fa33b26dd6c935832be61dfa66101eafcdf83de051b1cb7e628d 9714 kind=1
+module meta meta.wasm sha256:f7f8a0481fae05b320f6703285a229705cf2cfd705a94a412dd9c1429c679241 810 kind=0
 leaf fn 0 "p__agg"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "let"
@@ -13,14 +14,37 @@ leaf fn 6 "vs.kernel-collections/reader_accum_push"
 leaf fn 7 "vs.form-runtime/isVector"
 leaf fn 8 "vs.form-runtime/isList"
 leaf fn 9 "vs.form-runtime/formCount"
-leaf fn 10 "vs.macros/-fnth"
-leaf fn 11 "vs.form-runtime/makeList"
-leaf fn 12 "vs.form-runtime/makeVector"
-leaf fn 13 "no-fuse"
-leaf fn 14 "persistent!"
-leaf fn 15 "reduce"
-leaf fn 16 "transient"
-leaf fn 17 "vs.macros/-agg-chain-form"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.macros/-fnth"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "vs.form-runtime/makeList"
+leaf fn 14 "vs.form-runtime/makeVector"
+leaf fn 15 "no-fuse"
+leaf fn 16 "persistent!"
+leaf fn 17 "reduce"
+leaf fn 18 "transient"
+leaf fn 19 "vs.macros/-agg-chain-form"
+leaf meta 0 "vs.macros/-agg-deopt-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-agg-deopt-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01site"
+leaf meta 10 "\x01kinds"
+leaf meta 11 "\x01fns"
+leaf meta 12 "\x01tab"
+leaf meta 13 "\x01wrapped"
+leaf meta 14 "\x01remaining"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "\x02:private"
+leaf meta 17 "zipmap"
+leaf meta 18 "list"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
 inline vs.macros/-agg-promote-form
 inline vs.macros/-list2
 inline vs.macros/-list3
@@ -28,8 +52,5 @@ inline vs.macros/-list4
 inline vs.macros/-sym
 inline vs.macros/-vec2
 type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 t2 t3 [:or :nil t4] t5] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-agg-deopt-form" ["site" "kinds" "fns" "tab" "wrapped" "remaining"] [1 :let "p" [2 :call "vs.macros/-sym" [3 :const :other]] [4 :call "vs.macros/-list3" [5 :call "vs.macros/-sym" [6 :const :other]] [7 :call "vs.macros/-vec2" [8 :var "p"] [9 :call "vs.macros/-agg-promote-form" [10 :var "tab"]]] [11 :call "vs.macros/-list2" [12 :call "vs.macros/-sym" [13 :const :other]] [14 :if [15 :var "wrapped"] [16 :call "vs.macros/-list2" [17 :call "vs.macros/-sym" [18 :const :other]] [19 :call "vs.macros/-list4" [20 :call "vs.macros/-sym" [21 :const :other]] [22 :call "vs.macros/-fnth" [23 :var "site"] [24 :const 1]] [25 :call "vs.macros/-list2" [26 :call "vs.macros/-sym" [27 :const :other]] [28 :var "p"]] [29 :call "vs.macros/-agg-chain-form" [30 :var "kinds"] [31 :var "fns"] [32 :var "remaining"]]]] [33 :call "vs.macros/-list4" [34 :call "vs.macros/-sym" [35 :const :other]] [36 :call "vs.macros/-fnth" [37 :var "site"] [38 :const 1]] [39 :call "vs.macros/-list2" [40 :call "vs.macros/-sym" [41 :const :other]] [42 :var "p"]] [43 :call "vs.macros/-agg-chain-form" [44 :var "kinds"] [45 :var "fns"] [46 :var "remaining"]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

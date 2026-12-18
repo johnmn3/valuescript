@@ -1,27 +1,41 @@
 vs-record 1
 name vs.core/prog-h-map-conj-seq
 source src/vs/core.vs
-span sha256:d2848f710a0b9cf176f341b69c6524b6af48a152f6df979d2d86fda63ba7349a 539
-module fn fn.wasm sha256:3b766a77eb3f159ca1857b6a79f524142647e00b9c8da0e2a74e827275365728 1343 kind=1
+span sha256:fe760f0c581618a25eac37d1feafa28dd3fb496452814d49cc59fccb86f9ab24 635
+module fn fn.wasm sha256:f6e3a4fc04581a32e422b8c910690d6439a4638f99bead3b27a6f2b4ed89cde3 3788 kind=1
+module meta meta.wasm sha256:63e233072546a3c91945cf7cc5c8dc43e7856b8e3b3e36fd2912edfefc2a9b3e 680 kind=0
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/prog--first"
 leaf fn 3 "vs.core/rt-seqkind"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.core/rt-seqn"
-leaf fn 6 "vs.core/prog--next"
-leaf fn 7 "vs.core/rt-seqat"
-leaf fn 8 "vs.core/rt-map-assoc"
-leaf fn 9 "java.lang.ClassCastException"
-leaf fn 10 "class "
-leaf fn 11 "vs.core/prog-h-class-name"
-leaf fn 12 "vs.core/rt-scat"
-leaf fn 13 " cannot be cast to class java.util.Map$Entry"
-leaf fn 14 "vs.core/prog-h-throwable"
-leaf fn 15 "throw-error"
-type 1 [:fn [[[:any :recursive-type] [:any :call-any]] [:any :recursive-type]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-map-conj-seq" ["m" "x"] [1 :loop [["s" [2 :any "no-axiom vs.core/prog--seq"]] ["r" [3 :var "m"]]] [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :var "r"] [7 :let "e" [8 :any "no-axiom vs.core/prog--first"] [9 :if [10 :if [11 :let "or__0" [12 :any "no-axiom ="] [13 :if [14 :var "or__0"] [15 :var "or__0"] [16 :any "no-axiom ="]]] [17 :any "no-axiom ="] [18 :const :false]] [19 :recur [20 :any "no-axiom vs.core/prog--next"] [21 :any "no-axiom vs.core/rt-map-assoc"]] [22 :any "op throw"]]]]]]
-cost none :any 2
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.core/rt-seqn"
+leaf fn 7 "vs.core/prog--next"
+leaf fn 8 "vs.core/rt-seqat"
+leaf fn 9 "vs.core/rt-map-assoc"
+leaf fn 10 "java.lang.ClassCastException"
+leaf fn 11 "class "
+leaf fn 12 "vs.core/prog-h-class-name"
+leaf fn 13 "vs.core/rt-scat"
+leaf fn 14 " cannot be cast to class java.util.Map$Entry"
+leaf fn 15 "vs.core/prog-h-throwable"
+leaf fn 16 "throw-error"
+leaf meta 0 "vs.core/prog-h-map-conj-seq"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-map-conj-seq"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "\x01x"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-kvmap-own"]] [:any :call-any]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

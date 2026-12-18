@@ -2,14 +2,35 @@ vs-record 1
 name vs.cost.infer/v-from
 source src/vs/cost/infer.vs
 span sha256:2f313ac309cccc68d3dbec0ae7c442ca0a7ac0498db38da9bffaea45e9e8bb2d 156
-module fn fn.wasm sha256:ed76e319c9f1cda13ff263941aef077dac07c63705ae11dc173de61c1a75405e 644 kind=1
-leaf fn 0 "count"
-leaf fn 1 "nth"
-leaf fn 2 "conj"
-leaf fn 3 "vs.core/rt-supersede"
+module fn fn.wasm sha256:189b3165f46823bd275999f9f7f434cce1492393f1eaa37a078ebdb977f80b5b 1242 kind=1
+module meta meta.wasm sha256:74d95b61f6911f2eec7a01f3fc1709d329f0ceba17b26bcab28e06124ab6d033 801 kind=0
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "nth"
+leaf fn 4 "conj"
+leaf fn 5 "vs.core/rt-supersede"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/num-inc"
+leaf meta 0 "vs.cost.infer/v-from"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01v-from"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the items of vector v from index k on"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01v"
+leaf meta 12 "\x01k"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Conj t2 t3 t4] [:Counted t0] [:Join [:tuple] t4 t2] [:Join t1 :long :long] [:Seqable t0 t3]] [:fn [[t0 t1] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/v-from" ["v" "k"] [1 :let "n" [2 :any "no-axiom count"] [3 :loop [["i" [4 :var "k"]] ["out" [5 :op "vector" []]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :any "no-axiom inc"] [10 :any "conj-receiver"]] [11 :var "out"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

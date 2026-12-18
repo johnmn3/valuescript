@@ -2,15 +2,30 @@ vs-record 1
 name vs.jit-wasm/lit-float
 source src/vs/jit_wasm.vs
 span sha256:5321e698a09dc761dfbfd6e798802074688719d59a614ccc34f11bd7b0d784ec 761
-module fn fn.wasm sha256:05a376a2e14328ef35592fdaef1c9132da9146a4e42462fe8cf45dcf6a488599 2964 kind=1
+module fn fn.wasm sha256:379950e88c6d758d1812fcd8f36d9574976c36358131129b39cbc638b30e44c3 3329 kind=1
+module meta meta.wasm sha256:06d6c6784b5813e7315d3007155cd6fea6bc210bff6b54946d1627ce7d942d7c 659 kind=0
 leaf fn 0 "value"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "valueHi"
-leaf fn 3 "values-equal"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.core/num-bnot"
+leaf fn 5 "vs.core/num-double"
+leaf fn 6 "vs.core/num-equals"
+leaf meta 0 "vs.jit-wasm/lit-float"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lit-float"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w9e-pow2
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/lit-float" ["node"] [1 :let "lo0" [2 :call "vs.jit-wasm/ir-get" [3 :var "node"] [4 :const :other]] [5 :let "hi0" [6 :call "vs.jit-wasm/ir-get" [7 :var "node"] [8 :const :other]] [9 :let "lo" [10 :if [11 :any "no-axiom nil?"] [12 :const 0] [13 :var "lo0"]] [14 :let "hi" [15 :if [16 :any "no-axiom nil?"] [17 :const 0] [18 :var "hi0"]] [19 :let "sign" [20 :if [21 :any "no-axiom <"] [22 :const :other] [23 :const :other]] [24 :let "exp" [25 :any "no-axiom bit-and"] [26 :let "mhi" [27 :any "no-axiom bit-and"] [28 :let "lou" [29 :if [30 :any "no-axiom <"] [31 :any "no-axiom +"] [32 :var "lo"]] [33 :let "mant" [34 :any "no-axiom +"] [35 :if [36 :any "no-axiom ="] [37 :if [38 :any "no-axiom ="] [39 :any "no-axiom *"] [40 :any "no-axiom -"]] [41 :if [42 :any "no-axiom ="] [43 :any "no-axiom *"] [44 :any "no-axiom *"]]]]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

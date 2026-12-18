@@ -3,13 +3,25 @@ name vs.reader/vs-read-map
 source src/vs/reader.vs
 span sha256:1822f424baa9edf16932288cec57f217ffda549bc60b6ef3aa89df387fbebaf5 109
 module fn fn.wasm sha256:308c5fb872f8d8f72db0fd60cee80b750cb3d2721614c4add867a7eb65e30f42 538 kind=1
+module meta meta.wasm sha256:88aac33cb76b688afb1db1c399109b71cac3d360f36253ec411dc3360efd89ab 661 kind=0
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 "}"
 leaf fn 2 "vs.reader/vs-read-until"
 leaf fn 3 "vs.reader/__vs-makeMap"
+leaf meta 0 "vs.reader/vs-read-map"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-read-map"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01reader"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader/__vs-makeMap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/vs-read-map" ["reader"] [1 :let "_" [2 :call "vs.reader/cursor-advance-byte" [3 :var "reader"]] [4 :call "vs.reader/__vs-makeMap" [5 :var "reader"] [6 :call "vs.reader/vs-read-until" [7 :var "reader"] [8 :const :other]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

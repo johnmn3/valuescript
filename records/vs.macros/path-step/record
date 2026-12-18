@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/path-step
 source src/vs/macros.vs
 span sha256:73bfb9d1f4e5da25db4cf73d7c0aa157150995eb680023b895bbdbb255cbe5f1 498
-module fn fn.wasm sha256:223b339258e1d439a13870f2cd82fc87eb721d5efb6886f5c1c8d6a5c68e54d5 4399 kind=1
+module fn fn.wasm sha256:1e51132e661e2f2bec75b27acac1d22dec46d63ee8457cbb711e6a781c43ba3e 7316 kind=1
+module meta meta.wasm sha256:c2f66b5e0b5f8a32cf13da4c69fffa52c12492a7111e20b672517c1cec761e3c 683 kind=0
 leaf fn 0 "vs.form-runtime/isNumberForm"
 leaf fn 1 "get"
 leaf fn 2 "clojure.core"
@@ -12,14 +13,32 @@ leaf fn 5 "vs.kernel-collections/reader_accum_push"
 leaf fn 6 "vs.form-runtime/isVector"
 leaf fn 7 "vs.form-runtime/isList"
 leaf fn 8 "vs.form-runtime/formCount"
-leaf fn 9 "vs.macros/-fnth"
-leaf fn 10 "vs.form-runtime/makeList"
-leaf fn 11 "vs.macros/-strict-eq"
-leaf fn 12 "vs.macros/fn-form?"
-leaf fn 13 "vs.macros/-list-snoc"
-leaf fn 14 "vs.form-runtime/makeVector"
-leaf fn 15 "vs.macros/-tail-of"
-leaf fn 16 "vs.macros/-form-into"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.macros/-fnth"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "vs.form-runtime/makeList"
+leaf fn 13 "vs.macros/-strict-eq"
+leaf fn 14 "vs.macros/fn-form?"
+leaf fn 15 "vs.macros/-list-snoc"
+leaf fn 16 "vs.form-runtime/makeVector"
+leaf fn 17 "vs.macros/-tail-of"
+leaf fn 18 "vs.macros/-form-into"
+leaf meta 0 "vs.macros/path-step"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01path-step"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01x"
+leaf meta 11 "\x01last?"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-core-sym
 inline vs.macros/-list2
 inline vs.macros/-list3
@@ -28,8 +47,5 @@ inline vs.macros/-nil-or-bool?
 inline vs.macros/-vec2
 inline vs.macros/form-tail
 type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] t1 [:or :nil t2]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/path-step" ["form" "x" "last?"] [1 :if [2 :call "vs.form-runtime/isNumberForm" [3 :var "form"]] [4 :call "vs.macros/-list3" [5 :call "vs.macros/-core-sym" [6 :const :other]] [7 :var "x"] [8 :var "form"]] [9 :if [10 :any "no-axiom reader-symbol?"] [11 :call "vs.macros/-list2" [12 :var "form"] [13 :var "x"]] [14 :if [15 :let "or__0" [16 :any "no-axiom analyzer-string?"] [17 :if [18 :var "or__0"] [19 :var "or__0"] [20 :call "vs.macros/-nil-or-bool?" [21 :var "form"]]]] [22 :call "vs.macros/-list3" [23 :call "vs.macros/-core-sym" [24 :const :other]] [25 :var "x"] [26 :var "form"]] [27 :if [28 :let "and__0" [29 :call "vs.form-runtime/isList" [30 :var "form"]] [31 :if [32 :var "and__0"] [33 :any "no-axiom not"] [34 :var "and__0"]]] [35 :if [36 :var "last?"] [37 :call "vs.macros/-list-snoc" [38 :var "form"] [39 :var "x"]] [40 :call "vs.macros/-make-list" [41 :call "vs.macros/-form-into" [42 :call "vs.macros/-vec2" [43 :call "vs.macros/-fnth" [44 :var "form"] [45 :const 0]] [46 :var "x"]] [47 :call "vs.macros/form-tail" [48 :var "form"]]]]] [49 :call "vs.macros/-list2" [50 :var "form"] [51 :var "x"]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

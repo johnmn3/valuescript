@@ -2,18 +2,31 @@ vs-record 1
 name vs.analyzer/esc-fresh
 source src/vs/analyzer.vs
 span sha256:534bde347778bcbba6cfbe494a291eaf7e19cd5b72fe6333d23823e977635319 108
-module fn fn.wasm sha256:c28aa1251dac9dfe730f3bb3aa1e2323ed07a3694156cd607b760d552dc2d4ed 580 kind=1
+module fn fn.wasm sha256:0700fbc02ae88db5b4782e1ce792fc89788fa2f89e9c7db2192a4a613429e96d 542 kind=1
+module meta meta.wasm sha256:5d14174a465f86b873d23ddad921094fbc1295bf79779fe0572da3df05ccc42d 659 kind=0
 leaf fn 0 "vs.analyzer/esc-n"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "reset!"
-leaf fn 4 "--vs-esc"
-leaf fn 5 "str"
-leaf fn 6 "vs.reader-host/sym"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "reset!"
+leaf fn 5 "--vs-esc"
+leaf fn 6 "str"
+leaf fn 7 "vs.reader-host/sym"
+leaf meta 0 "vs.analyzer/esc-fresh"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01esc-fresh"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01stem"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ua-sym
 type 1 [:fn [[:string] [:any [:no-summary "vs.reader-host/sym"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/esc-fresh" ["stem"] [1 :let "_" [2 :any "dom reset!"] [3 :call "vs.analyzer/ua-sym" [4 :any "no-axiom str"]]]]
-cost none :any 2
-layout value
+layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

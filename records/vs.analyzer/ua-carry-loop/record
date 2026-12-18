@@ -1,52 +1,72 @@
 vs-record 1
 name vs.analyzer/ua-carry-loop
 source src/vs/analyzer.vs
-span sha256:636ee26519a7eab8e11c382c5ba0b232d39f2a61c27d566b145a7d0cc4548f89 1463
-module fn fn.wasm sha256:1f8eda8e29c711b90eedf0da6eb89c3a790fadbf3b7acb19ca83b1c6e26edd25 4972 kind=1
+span sha256:cfe94538c8c0c4a97ebe5b0533b1af9ffffd393818de6ad9ac2632995acf4fb6 1523
+module fn fn.wasm sha256:3194ffb9f888f05f8b8578c56d5290c633652107e02baa8fa5b1564795a2ed79 8670 kind=1
+module meta meta.wasm sha256:f2fa28773fb44259bab77b7a19d4a698bc6937aaa8c37e39b797f63e82d25812 722 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "values-equal"
-leaf fn 3 "js-length"
-leaf fn 4 "vs.analyzer/reader-accum-new"
-leaf fn 5 "vs.analyzer/ua-writes?"
-leaf fn 6 "vs.analyzer/reader-accum-push"
-leaf fn 7 "vs.analyzer/form-mentions?"
-leaf fn 8 "refuse "
-leaf fn 9 "r7"
-leaf fn 10 "str"
-leaf fn 11 "vs.analyzer/esc-trace-on"
-leaf fn 12 "lookup-value"
-leaf fn 13 "deref"
-leaf fn 14 "VS_ESC_TRACE"
-leaf fn 15 "System/getenv"
-leaf fn 16 "1"
-leaf fn 17 "reset!"
-leaf fn 18 "VS_ESC_TRACE "
-leaf fn 19 "println"
-leaf fn 20 "vs.analyzer/ua-bad"
-leaf fn 21 "vs.analyzer/ua-read"
-leaf fn 22 "carried loop, writes "
-leaf fn 23 ", the frame's value"
-leaf fn 24 ", a statement"
-leaf fn 25 "loop"
-leaf fn 26 "vs.analyzer/reader-symbol"
-leaf fn 27 "vs.reader-host/sym"
-leaf fn 28 "vs.analyzer/make-vector"
-leaf fn 29 "vs.analyzer/ua-ltail"
-leaf fn 30 "vs.analyzer/ua-block"
-leaf fn 31 "vs.analyzer/accumulator-3"
-leaf fn 32 "vs.analyzer/make-list"
-leaf fn 33 "vs.analyzer/esc-zh-loop"
-leaf fn 34 "r8"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.core/num-sub"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "js-length"
+leaf fn 7 "vs.analyzer/reader-accum-new"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.analyzer/ua-writes?"
+leaf fn 10 "vs.analyzer/reader-accum-push"
+leaf fn 11 "vs.analyzer/form-mentions?"
+leaf fn 12 "refuse "
+leaf fn 13 "r7"
+leaf fn 14 "str"
+leaf fn 15 "vs.analyzer/esc-trace-on"
+leaf fn 16 "lookup-value"
+leaf fn 17 "deref"
+leaf fn 18 "VS_ESC_TRACE"
+leaf fn 19 "System/getenv"
+leaf fn 20 "1"
+leaf fn 21 "reset!"
+leaf fn 22 "VS_ESC_TRACE "
+leaf fn 23 "println"
+leaf fn 24 "vs.analyzer/ua-bad"
+leaf fn 25 "vs.analyzer/ua-read"
+leaf fn 26 "carried loop, writes "
+leaf fn 27 ", the frame's value"
+leaf fn 28 ", a statement"
+leaf fn 29 "loop"
+leaf fn 30 "vs.analyzer/reader-symbol"
+leaf fn 31 "vs.reader-host/sym"
+leaf fn 32 "vs.analyzer/make-vector"
+leaf fn 33 "vs.analyzer/ua-ltail"
+leaf fn 34 "vs.analyzer/ua-block"
+leaf fn 35 "vs.analyzer/accumulator-3"
+leaf fn 36 "vs.analyzer/make-list"
+leaf fn 37 "vs.analyzer/esc-zh-loop"
+leaf fn 38 "r8"
+leaf meta 0 "vs.analyzer/ua-carry-loop"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ua-carry-loop"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01names"
+leaf meta 11 "\x01tv"
+leaf meta 12 "\x01scope"
+leaf meta 13 "\x01ns"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/esc-even?
 inline vs.analyzer/esc-trace!
 inline vs.analyzer/ua-loop-binds
 inline vs.analyzer/ua-mentions?
 inline vs.analyzer/ua-mods
 inline vs.analyzer/ua-refuse!
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Join :nil [:or :nil t1] t4] [:Join :nil t4 t5] [:Join [:or :nil t1] :nil t7] [:Join t4 :nil t6]] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] t0 [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ua-carry-loop" ["x" "names" "tv" "scope" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "bv" [4 :if [5 :any "no-axiom >"] [6 :any "no-axiom form-nth"] [7 :const nil]] [8 :if [9 :if [10 :any "no-axiom >"] [11 :if [12 :any "no-axiom form-vector?"] [13 :call "vs.analyzer/esc-even?" [14 :any "no-axiom form-count"]] [15 :const :false]] [16 :const :false]] [17 :let "nb" [18 :any "no-axiom form-count"] [19 :let "mods" [20 :call "vs.analyzer/ua-mods" [21 :var "x"] [22 :const 2] [23 :var "n"] [24 :var "names"]] [25 :let "pre" [26 :loop [["j" [27 :const 0]] ["a" [28 :call "vs.analyzer/reader-accum-new"]]] [29 :if [30 :any "no-axiom <"] [31 :let "_" [32 :if [33 :call "vs.analyzer/ua-mentions?" [34 :any "no-axiom form-nth"] [35 :var "names"]] [36 :call "vs.analyzer/ua-refuse!" [37 :const :other]] [38 :const nil]] [39 :recur [40 :any "no-axiom +"] [41 :call "vs.analyzer/reader-accum-push" [42 :call "vs.analyzer/reader-accum-push" [43 :var "a"] [44 :any "no-axiom form-nth"]] [45 :call "vs.analyzer/ua-read" [46 :any "no-axiom form-nth"] [47 :var "names"] [48 :var "scope"] [49 :var "ns"]]]]] [50 :var "a"]]] [51 :let "_'1" [52 :call "vs.analyzer/esc-trace!" [53 :any "no-axiom str"]] [54 :call "vs.analyzer/esc-zh-loop" [55 :call "vs.analyzer/make-list" [56 :call "vs.analyzer/accumulator-3" [57 :call "vs.analyzer/reader-symbol" [58 :const :other]] [59 :call "vs.analyzer/ua-loop-binds" [60 :var "pre"] [61 :var "mods"]] [62 :call "vs.analyzer/ua-block" [63 :var "x"] [64 :const 2] [65 :any "no-axiom -"] [66 :var "names"] [67 :call "vs.analyzer/ua-ltail" [68 :any "no-axiom form-nth"] [69 :var "names"] [70 :var "mods"] [71 :var "tv"] [72 :var "scope"] [73 :var "ns"]] [74 :const :true] [75 :var "scope"] [76 :var "ns"]]]] [77 :var "mods"] [78 :var "scope"] [79 :var "ns"]]]]]] [80 :let "_'2" [81 :call "vs.analyzer/ua-refuse!" [82 :const :other]] [83 :var "x"]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join :nil [:or :nil t1] t3] [:Join :nil t3 t4] [:Join [:or :nil t1] :nil t6] [:Join t3 :nil t5]] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] t0 [:or :nil t1] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

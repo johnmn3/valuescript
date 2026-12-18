@@ -1,17 +1,18 @@
 vs-record 1
 name vs.core/prog-h-fxpull
 source src/vs/core.vs
-span sha256:8fe3a029ab50bf71b96b8bf8a9b38d82413c3d3ba2b65abb4e8f4fc48bac79a6 493
-module fn fn.wasm sha256:d2f79a3d141e5d782e98eebe47795164b0d7946551a3353b54bbbf3bda466118 3045 kind=1
+span sha256:e58c39ddd1e915afaedf1d844e8e45ef388ab5a81e2c66a7f834bc4800853e92 589
+module fn fn.wasm sha256:4e7bbcaea3254de6f78f3c0f730ea887298807d27a602c3e88a09c79b3d395cc 4319 kind=1
+module meta meta.wasm sha256:a77fb873875a82d254416f1456a4c5525f7acdc94196687abc5d161a3ce5a0a5 711 kind=0
 leaf fn 0 "vs.core/rt-hof-len"
-leaf fn 1 "vs.core/rt-lzv"
-leaf fn 2 "vs.core/rt-nil?"
-leaf fn 3 "vs.core/rt-cell?"
-leaf fn 4 "vs.core/prog-h-lzitems"
-leaf fn 5 "vs.core/rt-lix"
-leaf fn 6 "vs.core/rt-seqkind"
-leaf fn 7 "vs.core/num-long"
-leaf fn 8 "vs.core/num-equals"
+leaf fn 1 "vs.core/num-ge"
+leaf fn 2 "vs.core/rt-lzv"
+leaf fn 3 "vs.core/rt-nil?"
+leaf fn 4 "vs.core/rt-cell?"
+leaf fn 5 "vs.core/prog-h-lzitems"
+leaf fn 6 "vs.core/rt-lix"
+leaf fn 7 "vs.core/rt-seqkind"
+leaf fn 8 "vs.core/num-long"
 leaf fn 9 "vs.core/prog-h-lzix"
 leaf fn 10 "vs.core/rt-nil"
 leaf fn 11 "vs.core/rt-call1"
@@ -21,11 +22,27 @@ leaf fn 14 "vs.core/rt-call2"
 leaf fn 15 "vs.core/rt-num?"
 leaf fn 16 "vs.core/rt-kroot?"
 leaf fn 17 "vs.core/rt-cell-rest"
+leaf fn 18 "vs.core/num-lt"
+leaf meta 0 "vs.core/prog-h-fxpull"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-fxpull"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01rf"
+leaf meta 10 "\x01m"
+leaf meta 11 "\x01x0"
+leaf meta 12 "\x01out"
+leaf meta 13 "\x01want"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-lzstep
 inline vs.core/prog-h-reduced?
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] :long] [:any :recursive-type]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-fxpull" ["rf" "m" "x0" "out" "want"] [1 :loop [["x" [2 :var "x0"]]] [3 :if [4 :any "no-axiom >="] [5 :var "x"] [6 :let "s" [7 :any "no-axiom vs.core/prog-h-lzstep"] [8 :if [9 :any "no-axiom vs.core/rt-nil?"] [10 :let "_" [11 :any "no-axiom vs.core/rt-call1"] [12 :const :false]] [13 :if [14 :any "no-axiom vs.core/prog-h-reduced?"] [15 :let "_'1" [16 :any "no-axiom vs.core/rt-call1"] [17 :const :false]] [18 :recur [19 :any "no-axiom vs.core/rt-cell-rest"]]]]]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

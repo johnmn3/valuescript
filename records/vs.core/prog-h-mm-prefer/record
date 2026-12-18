@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog-h-mm-prefer
 source src/vs/core.vs
-span sha256:b44b9301b85df6b4126d5d99a2d0207ceb26448df3125a06eaa4ba7350f41fe3 475
+span sha256:262c1dc12a092c8a658a000a46a451b3ed7651b47d75721dd3c679f0d972e03b 507
 module fn fn.wasm sha256:a19aee46889467af8c4a666562f170f1bfb6a82184370d71b870a39bc1440201 962 kind=1
+module meta meta.wasm sha256:0e0cda97c548314c30820698aac76538fe7123b0937b4a46f33e834d913187a6 686 kind=0
 leaf fn 0 "vs.core/prog--nth--2"
 leaf fn 1 "vs.core/prog-h-mm-prefers?"
 leaf fn 2 "Preference conflict in multimethod '"
@@ -21,10 +22,23 @@ leaf fn 14 "vs.core/rt-setof"
 leaf fn 15 "vs.core/-c2-get3"
 leaf fn 16 "vs.core/rt-set-assoc"
 leaf fn 17 "vs.core/prog--assoc--3"
+leaf meta 0 "vs.core/prog-h-mm-prefer"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-mm-prefer"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "\x01x"
+leaf meta 11 "\x01y"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-throwable
 type 1 [:fn [[[:any :recursive-type] [:any [:no-summary "vs.core/rt-struct-shape"]] [:any [:no-summary "vs.core/rt-struct-shape"]]] [:any [:no-summary "vs.core/rt-passoc"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-mm-prefer" ["s" "x" "y"] [1 :let "pt" [2 :any "no-axiom vs.core/prog--nth--2"] [3 :if [4 :any "no-axiom vs.core/prog-h-mm-prefers?"] [5 :any "op throw"] [6 :any "no-axiom vs.core/prog--assoc--3"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

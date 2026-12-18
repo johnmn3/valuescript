@@ -1,23 +1,38 @@
 vs-record 1
 name vs.analyzer/ksr-all-syms
 source src/vs/analyzer.vs
-span sha256:7d4808e86adbbe81902e09b3f35ecc7434f3c60d053ddfe684c1625d7b3153d4 767
-module fn fn.wasm sha256:49e11f3f1f65931123218d488c4d84ffb2a68905a4f47f0734df1900c0c942dc 2446 kind=1
+span sha256:3422a648497f4dfc4bb0bcd2b3745aa15a81ae040ac91b3cc526100e231a5484 851
+module fn fn.wasm sha256:a1875ac3324ca846074d3e7bf15802ef49142f5488a52efdecef756648743da0 3006 kind=1
+module meta meta.wasm sha256:8c7b7ba64e23095bec44e33c7cac9da53609cfb70537bf65ccbcbf2702055d78 665 kind=0
 leaf fn 0 "vs.analyzer/accumulator-1"
 leaf fn 1 "vs.analyzer/make-vector"
 leaf fn 2 "vs.analyzer/form-set?"
 leaf fn 3 "form-count"
-leaf fn 4 "js-nth"
-leaf fn 5 "quote"
-leaf fn 6 "values-equal"
-leaf fn 7 "syntax-quote"
-leaf fn 8 "vs.analyzer/reader-accum-new"
-leaf fn 9 "vs.analyzer/ksr-all-syms"
-leaf fn 10 "vs.analyzer/reader-accum-push"
+leaf fn 4 "vs.core/num-gt"
+leaf fn 5 "js-nth"
+leaf fn 6 "quote"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "syntax-quote"
+leaf fn 9 "vs.analyzer/reader-accum-new"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "vs.analyzer/ksr-all-syms"
+leaf fn 13 "vs.analyzer/reader-accum-push"
+leaf meta 0 "vs.analyzer/ksr-all-syms"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ksr-all-syms"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ksr-acc-cat
 type 1 [:fn [[[:any [:no-summary "form-nth"]]] [:any [:no-summary "vs.analyzer/make-vector"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ksr-all-syms" ["form"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :call "vs.analyzer/make-vector" [4 :call "vs.analyzer/accumulator-1" [5 :var "form"]]] [6 :if [7 :let "or__0" [8 :any "no-axiom form-list?"] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :let "or__1" [13 :any "no-axiom form-vector?"] [14 :if [15 :var "or__1"] [16 :var "or__1"] [17 :let "or__2" [18 :any "no-axiom form-map?"] [19 :if [20 :var "or__2"] [21 :var "or__2"] [22 :call "vs.analyzer/form-set?" [23 :var "form"]]]]]]]] [24 :if [25 :if [26 :any "no-axiom form-list?"] [27 :if [28 :any "no-axiom >"] [29 :let "h" [30 :any "no-axiom form-nth"] [31 :if [32 :any "no-axiom reader-symbol?"] [33 :let "hn" [34 :any "no-axiom reader-symbol-name"] [35 :let "or__0'1" [36 :any "no-axiom ="] [37 :if [38 :var "or__0'1"] [39 :var "or__0'1"] [40 :any "no-axiom ="]]]] [41 :const :false]]] [42 :const :false]] [43 :const :false]] [44 :call "vs.analyzer/make-vector" [45 :call "vs.analyzer/reader-accum-new"]] [46 :call "vs.analyzer/make-vector" [47 :loop [["i" [48 :const 0]] ["a" [49 :call "vs.analyzer/reader-accum-new"]]] [50 :if [51 :any "no-axiom <"] [52 :recur [53 :any "no-axiom +"] [54 :call "vs.analyzer/ksr-acc-cat" [55 :var "a"] [56 :call "vs.analyzer/ksr-all-syms" [57 :any "no-axiom form-nth"]]]] [58 :var "a"]]]]] [59 :call "vs.analyzer/make-vector" [60 :call "vs.analyzer/reader-accum-new"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

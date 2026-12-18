@@ -2,15 +2,33 @@ vs-record 1
 name vs.macros/-agg-closure-names?
 source src/vs/macros.vs
 span sha256:ee2370656f48f418b54a5fa6f4a86a72f05c78421d185310c727f469a2bd7261 273
-module fn fn.wasm sha256:78b56f5ffaad0c254da1890c32fd52b1a8b8ebab5eda50a1227ff45faf679d1e 1359 kind=1
+module fn fn.wasm sha256:064b8371af758b27746a35d1ec72779e30c9f6b2b090d4ba712a5e7dcce23420 2630 kind=1
+module meta meta.wasm sha256:049f761477fc545509aae17ec8dd1698a258f351bd6db72b5ac8e25c2df4f373 767 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
-leaf fn 1 "vs.macros/-fnth"
-leaf fn 2 "str"
-leaf fn 3 "vs.macros/-strict-eq"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "str"
+leaf fn 4 "vs.macros/-strict-eq"
+leaf fn 5 "vs.core/num-lt"
+leaf meta 0 "vs.macros/-agg-closure-names?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-agg-closure-names?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01closure"
+leaf meta 10 "\x01qprefix"
+leaf meta 11 "\x01q"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 type 1 [:all [t0 t1] [] [:fn [[t0 :string [:or :nil t1]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-agg-closure-names?" ["closure" "qprefix" "q"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "closure"]] [4 :loop [["i" [5 :const 0]]] [6 :if [7 :any "no-axiom <"] [8 :let "nm" [9 :any "no-axiom str"] [10 :if [11 :let "or__0" [12 :call "vs.macros/-val-eq" [13 :var "q"] [14 :any "str of other than a text and a raw number"]] [15 :if [16 :var "or__0"] [17 :var "or__0"] [18 :call "vs.macros/-val-eq" [19 :var "q"] [20 :var "nm"]]]] [21 :const :true] [22 :recur [23 :any "no-axiom +"]]]] [24 :const :false]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

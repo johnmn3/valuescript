@@ -3,13 +3,30 @@ name vs.core/compare-and-set!
 source src/vs/core.vs
 span sha256:047adbe88b90fe943756e903f04a2f08e5afb514e3d4f643c00fb0c1d1a8b7e2 520
 module fn fn.wasm sha256:2ab5c8a7f1f665ed398bf89172123e98af73d825a98c38f4b69c9890921ad730 543 kind=1
+module meta meta.wasm sha256:c494d6150a4f1daa1acbcab4fc7fa736cbc6c57f032ef835934abd369a8935e3 1085 kind=0
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "vs.core/prog--compare-and-set!--3"
 leaf fn 2 "compare-and-set!"
 leaf fn 3 "vs.core/prog-h-iatom-cas"
+leaf meta 0 "vs.core/compare-and-set!"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01compare-and-set!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Atomically sets the value of atom to newval if and only if the current\x0a   value of the atom is identical to oldval. Returns true if the set\x0a   happened, else false. The program rows compare-and-set protocol\x0a   (prog--compare-and-set!--3): one compare-and-swap against the version\x0a   it compared, the validator first, the watches on the win."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01atm"
+leaf meta 12 "\x01oldval"
+leaf meta 13 "\x01newval"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-struct-get"]] [:any [:no-summary "vs.core/rt-nil"]] [:any [:no-summary "vs.core/rt-ssub"]]] [:any [:no-summary "vs.core/rt-rethrow"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/compare-and-set!" ["atm" "oldval" "newval"] [1 :if [2 :any "no-axiom vs.core/-atom?"] [3 :any "no-axiom vs.core/prog--compare-and-set!--3"] [4 :any "no-axiom vs.core/prog-h-iatom-cas"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

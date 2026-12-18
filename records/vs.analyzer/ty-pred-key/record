@@ -2,24 +2,40 @@ vs-record 1
 name vs.analyzer/ty-pred-key
 source src/vs/analyzer.vs
 span sha256:a69a285d0ef52b47599bb1043c18dd6bb16656554b21a0c841e298a58249185b 580
-module fn fn.wasm sha256:c7cc599765ed9455736215471fd574d3c043581dba3a5a35fa2311c94adbe323 1367 kind=1
+module fn fn.wasm sha256:b9056b29ee7c49bac4bd8f1109b40b8f02a52e1cebfdf16d2f61e8a3b9b839f7 1520 kind=1
+module meta meta.wasm sha256:3038b147c061320f7cd0a469d8742eb0a3b94f53c3ff76b005112fc47aa4e26e 690 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "vs.analyzer/ty-pred-head?"
 leaf fn 2 ":Arith"
-leaf fn 3 "values-equal"
+leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "vs.core/rt-vec-lit"
-leaf fn 5 "count"
-leaf fn 6 "vs.analyzer/ty-print"
-leaf fn 7 "conj"
-leaf fn 8 "vs.core/rt-supersede"
-leaf fn 9 "["
-leaf fn 10 "str"
-leaf fn 11 " "
-leaf fn 12 "]"
-leaf fn 13 "identity"
+leaf fn 5 "vs.core/rt-count-raw"
+leaf fn 6 "vs.core/char-count"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.analyzer/ty-print"
+leaf fn 9 "conj"
+leaf fn 10 "vs.core/rt-supersede"
+leaf fn 11 "["
+leaf fn 12 "str"
+leaf fn 13 " "
+leaf fn 14 "]"
+leaf fn 15 "identity"
+leaf meta 0 "vs.analyzer/ty-pred-key"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-pred-key"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "\x01ren"
+leaf meta 11 "\x01qmark"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[:string :nil [:or :boolean :nil]] [:tuple :string [:or :nil [:vec :string]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-pred-key" ["p" "ren" "qmark"] [1 :let "h" [2 :any "dom nth"] [3 :if [4 :call "vs.analyzer/ty-pred-head?" [5 :var "h"]] [6 :let "arith" [7 :any "no-axiom ="] [8 :let "pieces" [9 :loop [["i" [10 :const 1]] ["acc" [11 :op "vector" ["any"] [12 :var "h"]]]] [13 :if [14 :any "no-axiom <"] [15 :recur [16 :any "no-axiom +"] [17 :any "conj-receiver"]] [18 :var "acc"]]] [19 :any "vector-items"]]] [20 :any "vector-items"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

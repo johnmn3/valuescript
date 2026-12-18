@@ -3,13 +3,25 @@ name vs.jit-wasm/-body-has-predcall-slab
 source src/vs/jit_wasm.vs
 span sha256:762b37358ee92c3b50758f5df79fdb87692a8b252ad4095d052b09a0515b1df8 54
 module fn fn.wasm sha256:e90899fc7c781b0482041b8cc7a5c485183fe22b4a181902bf2324643862d6f9 394 kind=1
+module meta meta.wasm sha256:9f89f0819801e90dbbfeaa97bc31f2b47d8584f3c0ac793a1e2524fcd4142151 687 kind=0
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w9-walk"
+leaf meta 0 "vs.jit-wasm/-body-has-predcall-slab"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-body-has-predcall-slab"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w9-body
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/-body-has-predcall-slab" ["node"] [1 :call "vs.jit-wasm/w9-body" [2 :var "node"] [3 :const 3]]]
-cost none :callee 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

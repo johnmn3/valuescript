@@ -1,6 +1,12 @@
+clojure.core/merge
+list
 vs.core/-c2-get3
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
 vs.core/rt-map?
 vs.core/rt-nil
+vs.core/rt-ns-of
 vs.core/rt-raw?
 vs.core/rt-str?
+vs.core/rt-var-of-fn
 vs.macros/defn-core

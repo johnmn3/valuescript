@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/java-deftype-form
 source src/vs/analyzer.vs
-span sha256:41ba5a6d639bfd9694fc971f31ccbfb47bf2ce1f40bbcfc46e3a48989b62b3da 751
-module fn fn.wasm sha256:c65a734dacf9d6ebbf4d4991c8e88fe1bae2096b9e0fef707f758aad317bd124 2128 kind=1
+span sha256:468b022f1cb825b13efe9eef7cea5670a818fa7a2ca974e941e3aaabcf1a8286 787
+module fn fn.wasm sha256:92b5da16fc5f02f7c3e58af75b704f5fb745b74f80edc9835bc0e27c4cdb36f2 2803 kind=1
+module meta meta.wasm sha256:183559f958218292b198fbfaad37b3d4e8ea67fef6e19bb04741cd28f6dfbe58 722 kind=0
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "--vs-record/"
 leaf fn 2 "str"
@@ -12,21 +13,37 @@ leaf fn 5 "vs.analyzer/reader-accum-new"
 leaf fn 6 "vs.analyzer/reader-accum-push"
 leaf fn 7 "vs.analyzer/java-type-part"
 leaf fn 8 "form-count"
-leaf fn 9 "vs.analyzer/make-list"
-leaf fn 10 "do"
-leaf fn 11 "vs.analyzer/reader-symbol"
-leaf fn 12 "/"
-leaf fn 13 "vs.macros/expand-deftype-leg-k"
-leaf fn 14 "."
-leaf fn 15 "vs.analyzer/java-merge-overloads"
-leaf fn 16 "vs.macros/expand-java-type-leg"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "vs.analyzer/make-list"
+leaf fn 12 "do"
+leaf fn 13 "vs.analyzer/reader-symbol"
+leaf fn 14 "/"
+leaf fn 15 "vs.macros/expand-deftype-leg-k"
+leaf fn 16 "."
+leaf fn 17 "vs.analyzer/java-merge-overloads"
+leaf fn 18 "vs.macros/expand-java-type-leg"
+leaf meta 0 "vs.analyzer/java-deftype-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01java-deftype-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01type-name"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01mut"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/deftype-kind
 inline vs.analyzer/form-slice
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 :string t1 t2] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/java-deftype-form" ["form" "type-name" "ns" "mut"] [1 :let "nsn" [2 :call "vs.analyzer-scope/nsc-name" [3 :var "ns"]] [4 :let "kind" [5 :call "vs.analyzer/deftype-kind" [6 :var "ns"] [7 :var "type-name"]] [8 :let "pform" [9 :call "vs.analyzer/make-list" [10 :call "vs.analyzer/__vs-jsConcat" [11 :call "vs.analyzer/accumulator-3" [12 :any "no-axiom form-nth"] [13 :any "no-axiom form-nth"] [14 :any "no-axiom form-nth"]] [15 :call "vs.analyzer/form-slice" [16 :call "vs.analyzer/java-type-part" [17 :var "form"] [18 :const 3] [19 :var "ns"] [20 :const 0]] [21 :const 0]]]] [22 :call "vs.analyzer/make-list" [23 :call "vs.analyzer/accumulator-3" [24 :call "vs.analyzer/reader-symbol" [25 :const :other]] [26 :call "vs.macros/expand-deftype-leg-k" [27 :any "no-axiom str"] [28 :var "type-name"] [29 :var "pform"] [30 :var "mut"] [31 :var "kind"]] [32 :call "vs.macros/expand-java-type-leg" [33 :any "no-axiom str"] [34 :call "vs.analyzer/java-type-part" [35 :var "form"] [36 :const 3] [37 :var "ns"] [38 :const 1]] [39 :any "no-axiom form-nth"] [40 :call "vs.analyzer/java-merge-overloads" [41 :call "vs.analyzer/java-type-part" [42 :var "form"] [43 :const 3] [44 :var "ns"] [45 :const 2]]] [46 :var "mut"]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

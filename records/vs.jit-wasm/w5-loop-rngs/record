@@ -2,36 +2,57 @@ vs-record 1
 name vs.jit-wasm/w5-loop-rngs
 source src/vs/jit_wasm.vs
 span sha256:4c1efbb340814b659f0428f6190ce7579279f8535b8e406df516a27c195c2bfa 1712
-module fn fn.wasm sha256:48e8dec8e135d8e50d8e469edaac17890038287163cde575ea34eed2931079d1 5747 kind=1
+module fn fn.wasm sha256:c18fa123de216c38c5813c790c0170dd608ed7b1967601a5e074968bfd4dacf8 13537 kind=1
+module meta meta.wasm sha256:2819026d23d769e6463b84842a7e4162ebb89af35527c2e2596f3b96d6239856 679 kind=0
 leaf fn 0 "vs.jit-wasm/w5-f3-mask-memo"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "vs.jit-wasm/w5-f3-read-mask"
-leaf fn 4 "reset!"
-leaf fn 5 "values-equal"
-leaf fn 6 "bindings"
-leaf fn 7 "vs.jit-wasm/ir-get"
-leaf fn 8 "vs.jit-wasm/ir-count"
-leaf fn 9 "vs.jit-wasm/w5-loop-slots"
-leaf fn 10 "vs.jit-wasm/w5-loop-mts"
-leaf fn 11 "vs.jit-wasm/w5-loop-env"
-leaf fn 12 "vs.jit-wasm/w5-rng-env"
-leaf fn 13 "conj"
-leaf fn 14 "vs.core/rt-supersede"
-leaf fn 15 "body"
-leaf fn 16 "vs.jit-wasm/w5-rngs-env"
-leaf fn 17 "vs.jit-wasm/w5-collect-recur-rngs"
-leaf fn 18 "vs.jit-wasm/w5-rngs-join"
-leaf fn 19 "vs.jit-wasm/w5-rngs-same?"
-leaf fn 20 "vs.core/rt-vec-lit"
-leaf fn 21 "nth"
-leaf fn 22 "vs.jit-wasm/w5-rngs-widen"
-leaf fn 23 "vs.jit-wasm/-ACCB-TK"
-leaf fn 24 "greater-or-equal"
-leaf fn 25 "vs.jit-wasm/emit-gap"
-leaf fn 26 "less-or-equal"
-leaf fn 27 "identity"
-leaf fn 28 "vs.jit-wasm/w5-rngs-rescue"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 5 "reset!"
+leaf fn 6 "vs.core/num-bnot"
+leaf fn 7 "bindings"
+leaf fn 8 "vs.jit-wasm/ir-get"
+leaf fn 9 "vs.jit-wasm/ir-count"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.jit-wasm/w5-loop-slots"
+leaf fn 12 "vs.jit-wasm/w5-loop-mts"
+leaf fn 13 "vs.jit-wasm/w5-loop-env"
+leaf fn 14 "vs.jit-wasm/w5-rng-env"
+leaf fn 15 "conj"
+leaf fn 16 "vs.core/rt-supersede"
+leaf fn 17 "vs.core/num-mul"
+leaf fn 18 "vs.core/num-add"
+leaf fn 19 "body"
+leaf fn 20 "vs.jit-wasm/w5-rngs-env"
+leaf fn 21 "vs.jit-wasm/w5-collect-recur-rngs"
+leaf fn 22 "vs.jit-wasm/w5-rngs-join"
+leaf fn 23 "vs.jit-wasm/w5-rngs-same?"
+leaf fn 24 "vs.core/rt-vec-lit"
+leaf fn 25 "vs.core/num-ge"
+leaf fn 26 "nth"
+leaf fn 27 "vs.jit-wasm/w5-rngs-widen"
+leaf fn 28 "vs.core/num-equals"
+leaf fn 29 "vs.jit-wasm/-ACCB-TK"
+leaf fn 30 "vs.jit-wasm/emit-gap"
+leaf fn 31 "vs.core/num-le"
+leaf fn 32 "identity"
+leaf fn 33 "vs.jit-wasm/w5-rngs-rescue"
+leaf meta 0 "vs.jit-wasm/w5-loop-rngs"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-loop-rngs"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01env"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/bind-init
 inline vs.jit-wasm/ir-body
@@ -40,8 +61,5 @@ inline vs.jit-wasm/w5-f3r?
 inline vs.jit-wasm/w5-rng-subset?
 inline vs.jit-wasm/w5-rngs-fill
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3] [:Counted [:or :nil t1]] [:Counted [:or :nil t2]] [:Seqable [:or :nil t1] t4] [:Seqable [:or :nil t2] t5]] [:fn [[[:or :nil t0] [:or :nil t1]] [:or :nil t2]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-loop-rngs" ["node" "env"] [1 :if [2 :call "vs.jit-wasm/w5-f3r?"] [3 :let "nb" [4 :call "vs.jit-wasm/nbinds" [5 :var "node"]] [6 :let "slots" [7 :call "vs.jit-wasm/w5-loop-slots" [8 :var "node"]] [9 :let "base" [10 :call "vs.jit-wasm/w5-loop-env" [11 :var "node"] [12 :var "env"] [13 :call "vs.jit-wasm/w5-loop-mts" [14 :var "node"] [15 :var "env"]]] [16 :let "seeds" [17 :loop [["j" [18 :const 0]] ["v" [19 :op "vector" []]]] [20 :if [21 :any "no-axiom <"] [22 :recur [23 :any "no-axiom inc"] [24 :any "conj-receiver"]] [25 :var "v"]]] [26 :let "cap" [27 :any "no-axiom +"] [28 :let "run" [29 :loop [["k" [30 :const 0]] ["cur" [31 :var "seeds"]]] [32 :let "acc" [33 :call "vs.jit-wasm/w5-collect-recur-rngs" [34 :call "vs.jit-wasm/ir-body" [35 :var "node"]] [36 :var "nb"] [37 :call "vs.jit-wasm/w5-rngs-env" [38 :var "slots"] [39 :var "cur"] [40 :var "base"]] [41 :var "slots"] [42 :var "cur"] [43 :call "vs.jit-wasm/w5-rngs-fill" [44 :var "nb"]]] [45 :let "new" [46 :call "vs.jit-wasm/w5-rngs-join" [47 :var "cur"] [48 :var "acc"] [49 :var "nb"]] [50 :if [51 :call "vs.jit-wasm/w5-rngs-same?" [52 :var "new"] [53 :var "cur"] [54 :var "nb"]] [55 :op "vector" ["any" "any" "any"] [56 :var "cur"] [57 :var "new"] [58 :const :true]] [59 :if [60 :any "no-axiom >="] [61 :op "vector" ["any" "any" "any"] [62 :var "cur"] [63 :var "new"] [64 :const :false]] [65 :recur [66 :any "no-axiom inc"] [67 :var "new"]]]]]]] [68 :let "cur'1" [69 :any "dom nth"] [70 :let "new'1" [71 :any "dom nth"] [72 :let "fin" [73 :if [74 :any "dom nth"] [75 :var "cur'1"] [76 :let "wid" [77 :call "vs.jit-wasm/w5-rngs-widen" [78 :var "cur'1"] [79 :var "new'1"] [80 :var "nb"]] [81 :let "acc2" [82 :call "vs.jit-wasm/w5-collect-recur-rngs" [83 :call "vs.jit-wasm/ir-body" [84 :var "node"]] [85 :var "nb"] [86 :call "vs.jit-wasm/w5-rngs-env" [87 :var "slots"] [88 :var "wid"] [89 :var "base"]] [90 :var "slots"] [91 :var "wid"] [92 :call "vs.jit-wasm/w5-rngs-fill" [93 :var "nb"]]] [94 :loop [["j'1" [95 :const 0]] ["out" [96 :op "vector" []]]] [97 :if [98 :any "no-axiom <"] [99 :let "a" [100 :call "vs.jit-wasm/-vnth" [101 :var "acc2"] [102 :var "j'1"]] [103 :let "w" [104 :call "vs.jit-wasm/-vnth" [105 :var "wid"] [106 :var "j'1"]] [107 :recur [108 :any "no-axiom inc"] [109 :op "conj" ["any" "any"] [110 :var "out"] [111 :if [112 :any "no-axiom ="] [113 :const nil] [114 :if [115 :any "no-axiom ="] [116 :var "w"] [117 :if [118 :call "vs.jit-wasm/w5-rng-subset?" [119 :var "a"] [120 :var "w"]] [121 :var "w"] [122 :const nil]]]]]]]] [123 :var "out"]]]]]] [124 :call "vs.jit-wasm/w5-rngs-rescue" [125 :var "node"] [126 :var "env"] [127 :var "slots"] [128 :var "fin"] [129 :var "nb"] [130 :call "vs.jit-wasm/w5-rngs-env" [131 :var "slots"] [132 :var "fin"] [133 :var "base"]]]]]]]]]]]] [134 :loop [["j'2" [135 :const 0]] ["v'1" [136 :op "vector" []]]] [137 :if [138 :any "no-axiom <"] [139 :recur [140 :any "no-axiom inc"] [141 :op "conj" ["any" "any"] [142 :var "v'1"] [143 :const nil]]] [144 :var "v'1"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

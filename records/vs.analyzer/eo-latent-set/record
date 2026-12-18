@@ -2,16 +2,28 @@ vs-record 1
 name vs.analyzer/eo-latent-set
 source src/vs/analyzer.vs
 span sha256:310aaa5fdd6fd845de2102849b6bb418b455d4bcf61b403d7b9ddd235d915307 131
-module fn fn.wasm sha256:28eba9582c57569c9c59a33d83fbcb454db2b1e0b171f2c7f5ed11bf0b7195b4 923 kind=1
+module fn fn.wasm sha256:da3cc34896e0eb4de69dbb3411dd892f93e6a676794d6a35660c17e2e7d93387 1582 kind=1
+module meta meta.wasm sha256:dbfb369ea2ad18e09abe0e6bc3120f149a4209881a2a7e89f4afd87e8720b9c4 667 kind=0
 leaf fn 0 "vs.core/rt-setof-own"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/rt-set-assoc"
-leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-bnot"
+leaf meta 0 "vs.analyzer/eo-latent-set"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-latent-set"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bits"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-lat?
 type 1 [:fn [[:long] [:any [:no-summary "vs.core/rt-setof-own"]]]]
 typed 0 long>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-latent-set" ["bits"] [1 :loop [["i" [2 :const 0]] ["s" [3 :any "no-axiom vs.core/rt-setof-own"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :if [9 :call "vs.analyzer/eo-lat?" [10 :var "bits"] [11 :var "i"]] [12 :any "no-axiom vs.core/rt-set-assoc"] [13 :var "s"]]] [14 :var "s"]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

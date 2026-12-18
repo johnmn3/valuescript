@@ -1,17 +1,31 @@
 vs-record 1
 name vs.analyzer/underscores-to-dashes
 source src/vs/analyzer.vs
-span sha256:6fdbda82af74465eeed948df050c411502249ed3d3b322f1292e3898c7dfbdcd 201
-module fn fn.wasm sha256:028d6db6a9de38093aaf1f6bb6daa741dc3c3b1d668da48a688a8ddc46f2c91c 747 kind=1
+span sha256:a85947498e4435cf1e1d91d7fb531d0e36569c5d376a9b2c9728e4f82cdc0c99 214
+module fn fn.wasm sha256:9a54cdd1c6d4116b69976967941cbdbb973e936529fe5d65cad127374cd04851 1430 kind=1
+module meta meta.wasm sha256:8a0a19c9cc4cd83b16f9eaa858bb19a0650a3b9bf7c42b84ba4b91f5d4ebffa7 680 kind=0
 leaf fn 0 ""
-leaf fn 1 "subs"
-leaf fn 2 "_"
-leaf fn 3 "values-equal"
-leaf fn 4 "-"
-leaf fn 5 "str"
-type 1 [:fn [[:string] :string]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/underscores-to-dashes" ["s"] [1 :let "n" [2 :any "no-axiom string-length"] [3 :loop [["i" [4 :const 0]] ["out" [5 :const :other]]] [6 :if [7 :any "no-axiom <"] [8 :let "c" [9 :any "no-axiom subs"] [10 :recur [11 :any "no-axiom +"] [12 :any "str of other than a text and a raw number"]]] [13 :var "out"]]]]]
-cost none :any 2
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/byte-subs"
+leaf fn 3 "_"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "-"
+leaf fn 6 "str"
+leaf fn 7 "vs.core/num-lt"
+leaf meta 0 "vs.analyzer/underscores-to-dashes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01underscores-to-dashes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0] :string]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,19 +1,33 @@
 vs-record 1
 name vs.analyzer/stmt-swap-head?
 source src/vs/analyzer.vs
-span sha256:01f1575e23cb83c960d3fff54723e01c96a4893502bae1324cd9e657a73da3ea 433
-module fn fn.wasm sha256:cfa71f2a2171c084622d62765bf3561e1d37ca628c169107c251b9137139cca3 1296 kind=1
+span sha256:b8949b8ca9b2af17272770b374c399b4637a7139b2b205ebb9e5fec6ae0f7617 445
+module fn fn.wasm sha256:d2a928e00c070a59b932866912b50a82040d97cadc781e067fbb5e6bdb28d24e 1318 kind=1
+module meta meta.wasm sha256:738bbd8af27af7e6ee725e84187ddc0b9948030dc37e81d99a63a9aafb9704b4 700 kind=0
 leaf fn 0 "swap!"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "clojure.core"
 leaf fn 3 "vs.core"
 leaf fn 4 "cljs.core"
 leaf fn 5 "vs.analyzer/local-head?"
 leaf fn 6 "vs.analyzer-scope/nsc-resolve"
 leaf fn 7 "vs.analyzer/core-var?"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] t2] [:any [:no-summary "vs.analyzer/core-var?"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/stmt-swap-head?" ["head" "scope" "ns"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :if [4 :any "no-axiom ="] [5 :let "sNs" [6 :any "no-axiom reader-symbol-ns"] [7 :if [8 :var "sNs"] [9 :if [10 :any "no-axiom ="] [11 :const :true] [12 :if [13 :any "no-axiom ="] [14 :const :true] [15 :any "no-axiom ="]]] [16 :if [17 :call "vs.analyzer/local-head?" [18 :const :other] [19 :var "scope"]] [20 :const :false] [21 :if [22 :call "vs.analyzer-scope/nsc-resolve" [23 :var "ns"] [24 :const :other]] [25 :const :false] [26 :call "vs.analyzer/core-var?" [27 :const :other]]]]]] [28 :const :false]] [29 :const :false]]]
-cost none :any 2
+leaf meta 0 "vs.analyzer/stmt-swap-head?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01stmt-swap-head?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01head"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t1] [:any [:no-summary "vs.analyzer/core-var?"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,16 +2,28 @@ vs-record 1
 name vs.analyzer/sbv-own-recur-head?
 source src/vs/analyzer.vs
 span sha256:7cdc4b5fb9d0491b8ec8e5d74c013635943aa0c229b84449921185e7ea394f02 107
-module fn fn.wasm sha256:2a9d54d757ffc0027b79a692aca060ceca69a7d9977be99d579575d0f02b41c6 790 kind=1
+module fn fn.wasm sha256:f2d54ddf2169d95917f75d9f1145176f8d2cf660d32486e50df715a9de08345f 826 kind=1
+module meta meta.wasm sha256:3cf1f24cc3c8e2780992cad4a41435956eeb5cd93fe7603d168b110a1001c99d 677 kind=0
 leaf fn 0 "loop"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "loop*"
 leaf fn 3 "fn"
 leaf fn 4 "fn*"
 leaf fn 5 "quote"
+leaf meta 0 "vs.analyzer/sbv-own-recur-head?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sbv-own-recur-head?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/sbv-own-recur-head?" ["nm"] [1 :let "or__0" [2 :any "no-axiom ="] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom ="] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :let "or__2" [12 :any "no-axiom ="] [13 :if [14 :var "or__2"] [15 :var "or__2"] [16 :let "or__3" [17 :any "no-axiom ="] [18 :if [19 :var "or__3"] [20 :var "or__3"] [21 :any "no-axiom ="]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

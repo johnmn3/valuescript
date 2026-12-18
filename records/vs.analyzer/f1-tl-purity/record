@@ -2,9 +2,10 @@ vs-record 1
 name vs.analyzer/f1-tl-purity
 source src/vs/analyzer.vs
 span sha256:89a670b0273fcf806ff4caf6322c000928b3825f506b1bfb560c058610994b2f 729
-module fn fn.wasm sha256:615fcc519774dd7a6695b7a4e53f80a91a0632b98294786abf2bf982bd905701 3849 kind=1
+module fn fn.wasm sha256:4ac8365daeb051779423cdcdb89a5ee10f5f852158664f0a19b46f75fccf3f54 3871 kind=1
+module meta meta.wasm sha256:ee438ca4fe8a0bf6536e85861a3a3846c1f9d866afa09e4cca710edd65a3a6af 692 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
 leaf fn 3 "reduce"
 leaf fn 4 "vs.analyzer/f1-core-head?"
@@ -15,11 +16,24 @@ leaf fn 8 "vs.analyzer/f1-tl-rf"
 leaf fn 9 "vs.macros/purity-join"
 leaf fn 10 "vs.analyzer/f1-purity"
 leaf fn 11 "transduce"
+leaf meta 0 "vs.analyzer/f1-tl-purity"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f1-tl-purity"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01locals"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-join
 inline vs.analyzer/f1-tl-init?
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] [:any [:no-summary "vs.macros/purity-join"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f1-tl-purity" ["x" "locals" "ns"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :if [5 :any "no-axiom ="] [6 :call "vs.analyzer/f1-core-head?" [7 :any "no-axiom form-nth"] [8 :const :other] [9 :var "locals"] [10 :var "ns"]] [11 :const :false]] [12 :const :false]] [13 :if [14 :call "vs.analyzer/f1-tl-init?" [15 :any "no-axiom form-nth"] [16 :var "locals"] [17 :var "ns"]] [18 :call "vs.analyzer/f1-join" [19 :call "vs.analyzer/f1-tl-coll-purity" [20 :any "no-axiom form-nth"] [21 :var "locals"] [22 :var "ns"]] [23 :call "vs.analyzer/f1-tl-rf" [24 :any "no-axiom form-nth"] [25 :var "locals"] [26 :var "ns"]]] [27 :call "vs.analyzer/f1-purity" [28 :var "x"] [29 :var "locals"] [30 :var "ns"]]] [31 :if [32 :if [33 :any "no-axiom form-list?"] [34 :if [35 :any "no-axiom ="] [36 :call "vs.analyzer/f1-core-head?" [37 :any "no-axiom form-nth"] [38 :const :other] [39 :var "locals"] [40 :var "ns"]] [41 :const :false]] [42 :const :false]] [43 :if [44 :call "vs.analyzer/f1-tl-init?" [45 :any "no-axiom form-nth"] [46 :var "locals"] [47 :var "ns"]] [48 :call "vs.analyzer/f1-join" [49 :call "vs.analyzer/f1-join" [50 :call "vs.analyzer/f1-purity" [51 :any "no-axiom form-nth"] [52 :var "locals"] [53 :var "ns"]] [54 :call "vs.analyzer/f1-tl-coll-purity" [55 :any "no-axiom form-nth"] [56 :var "locals"] [57 :var "ns"]]] [58 :call "vs.analyzer/f1-tl-rf" [59 :any "no-axiom form-nth"] [60 :var "locals"] [61 :var "ns"]]] [62 :call "vs.analyzer/f1-purity" [63 :var "x"] [64 :var "locals"] [65 :var "ns"]]] [66 :call "vs.analyzer/f1-purity" [67 :var "x"] [68 :var "locals"] [69 :var "ns"]]]]]
-cost none :any 3
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] [:any :ambiguous]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

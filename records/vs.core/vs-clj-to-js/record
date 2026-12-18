@@ -1,12 +1,27 @@
 vs-record 1
 name vs.core/vs-clj-to-js
 source src/vs/core.vs
-span sha256:723d95f5f3d13b4befe8b4c2c1785816a835b0fb4c7bd6c0b8579db11dae74de 351
+span sha256:54391ca487b4c4e90a5955a2f6f5400a0514006e9417fdd0159460f5b7d5379a 359
 module fn fn.wasm sha256:4b03df230bfb6db4f94cf3197b8d9049287945e41fe08412858cf5b5f105e43b 348 kind=1
+module meta meta.wasm sha256:0f3ab19267d419f3249726631317e24ef34a027ab68a368075c4c797ae4ac95e 1011 kind=0
 leaf fn 0 "vs.core/clj-to-js"
+leaf meta 0 "vs.core/vs-clj-to-js"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-clj-to-js"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Strip Eve refs into JS plain values. HAMT/ArrayMap \xe2\x86\x92 object\x0a   (keyword keys lose the `:` prefix), Vec/List \xe2\x86\x92 array, Set \xe2\x86\x92 Set,\x0a   Cons/LazySeq \xe2\x86\x92 array (eager realize). Recurses on values.\x0a   `__fn:cid` markers resolve through `_fnCacheResolve` so live\x0a   functions survive cross-worker round-trips."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/clj-to-js"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/vs-clj-to-js" ["x"] [1 :any "no-axiom vs.core/clj-to-js"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

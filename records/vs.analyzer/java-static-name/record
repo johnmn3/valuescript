@@ -2,7 +2,8 @@ vs-record 1
 name vs.analyzer/java-static-name
 source src/vs/analyzer.vs
 span sha256:b0ab91396d6854119b9df1bd28cedbad0dfa8c76cf816bde1bdae9604212368a 483
-module fn fn.wasm sha256:2b8c2e62630eb88c683bc4ef054ebb4c537668861bc28875a4ce7a0df4f143ba 1745 kind=1
+module fn fn.wasm sha256:d450d220b748ebb214102466dc5404a62876fcf0b2045b011893d20bf49f53c2 1767 kind=1
+module meta meta.wasm sha256:9ce2a95dce43ee13eb73931183dc5c6963aed191e4c106243a8a5ffa4b17cf87 695 kind=0
 leaf fn 0 "/"
 leaf fn 1 "vs.analyzer-scope/nsc-name"
 leaf fn 2 "vs."
@@ -11,13 +12,26 @@ leaf fn 4 "vs.analyzer-scope/java-arm?"
 leaf fn 5 "vs.analyzer-scope/nsc-import-get"
 leaf fn 6 "vs.analyzer-scope/java-implicit-import"
 leaf fn 7 "java.lang.Class"
-leaf fn 8 "values-equal"
+leaf fn 8 "vs.core/num-equals"
 leaf fn 9 "forName"
 leaf fn 10 "vs.interop/for-name"
+leaf meta 0 "vs.analyzer/java-static-name"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01java-static-name"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ns"
+leaf meta 10 "\x01c"
+leaf meta 11 "\x01m"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/java-lowering?
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "string-concat-3"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/java-static-name" ["ns" "c" "m"] [1 :let "plain" [2 :any "no-axiom string-concat-3"] [3 :if [4 :let "or__0" [5 :any "no-axiom not"] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :call "vs.analyzer-scope/java-arm?" [10 :var "plain"]]]] [11 :var "plain"] [12 :let "imp" [13 :call "vs.analyzer-scope/nsc-import-get" [14 :var "ns"] [15 :var "c"]] [16 :let "fq" [17 :if [18 :var "imp"] [19 :var "imp"] [20 :call "vs.analyzer-scope/java-implicit-import" [21 :var "c"]]] [22 :let "cls" [23 :if [24 :var "fq"] [25 :var "fq"] [26 :var "c"]] [27 :if [28 :let "and__0" [29 :any "no-axiom ="] [30 :if [31 :var "and__0"] [32 :any "no-axiom ="] [33 :var "and__0"]]] [34 :const :other] [35 :if [36 :any "no-axiom nil?"] [37 :var "plain"] [38 :any "no-axiom string-concat-3"]]]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1] [] [:fn [[t0 :string t1] [:any [:no-summary "string-concat-3"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

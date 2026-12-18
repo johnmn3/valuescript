@@ -1,28 +1,43 @@
 vs-record 1
 name vs.core/prog--aset--3
 source src/vs/core.vs
-span sha256:e1b52568cd01e5990be67f0812ff6879e52b74ab55c3edccdb9701b832b6aaf0 471
-module fn fn.wasm sha256:1b012f82190a9d23116bf01a2c1ba745e2deb894f58453730d701ee78602ab89 1142 kind=1
+span sha256:67a172c081bbd3bfa4486f32c08b363cf6d692c13bf95719b4712478cf8963a6 527
+module fn fn.wasm sha256:953934c4391144893f4fdd13499127f838a2d0eafa4469530ebd4730aaa85199 1239 kind=1
+module meta meta.wasm sha256:458130950b5445fd4b92f165e4300ac24ae6e51c01ae1c1e305000fb168fcf86 680 kind=0
 leaf fn 0 "vs.core/rt-aset-door"
 leaf fn 1 "vs.core/rt-acc?"
 leaf fn 2 "vs.core/rt-store!"
 leaf fn 3 "vs.core/rt-idx"
 leaf fn 4 "vs.core/rt-arr-kind"
-leaf fn 5 "less-than"
-leaf fn 6 "vs.core/prog-h-arr-coerce"
-leaf fn 7 "vs.core/rt-acc-set"
-leaf fn 8 "vs.core/prog-h-ea?"
-leaf fn 9 "vs.core/prog-h-ea-aset"
-leaf fn 10 "java.lang.IllegalArgumentException"
-leaf fn 11 "aset: not an array: "
-leaf fn 12 "vs.core/rt-jstype"
-leaf fn 13 "vs.core/prog--str--2"
-leaf fn 14 "vs.core/prog-h-throwable"
-leaf fn 15 "throw-error"
+leaf fn 5 "vs.core/num-gt"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/prog-h-arr-coerce"
+leaf fn 8 "vs.core/rt-acc-set"
+leaf fn 9 "vs.core/prog-h-ea?"
+leaf fn 10 "vs.core/prog-h-ea-aset"
+leaf fn 11 "java.lang.IllegalArgumentException"
+leaf fn 12 "aset: not an array: "
+leaf fn 13 "vs.core/rt-jstype"
+leaf fn 14 "vs.core/prog--str--2"
+leaf fn 15 "vs.core/prog-h-throwable"
+leaf fn 16 "throw-error"
+leaf meta 0 "vs.core/prog--aset--3"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--aset--3"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01i"
+leaf meta 11 "\x01v"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-aset-coerce
 type 1 [:all [t0 t1] [] [:fn [[t0 t1 [:any :call-any]] [:any [:no-summary "vs.core/rt-acc-set"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--aset--3" ["a" "i" "v"] [1 :let "r" [2 :any "no-axiom vs.core/rt-aset-door"] [3 :if [4 :any "no-axiom vs.core/rt-same?"] [5 :if [6 :any "no-axiom vs.core/rt-acc?"] [7 :let "_" [8 :any "no-axiom vs.core/rt-store!"] [9 :any "no-axiom vs.core/rt-acc-set"]] [10 :if [11 :any "no-axiom vs.core/prog-h-ea?"] [12 :any "no-axiom vs.core/prog-h-ea-aset"] [13 :any "op throw"]]] [14 :var "r"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

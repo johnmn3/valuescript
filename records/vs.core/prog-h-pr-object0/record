@@ -1,33 +1,46 @@
 vs-record 1
 name vs.core/prog-h-pr-object0
 source src/vs/core.vs
-span sha256:3e8846ed61f67a7b640e9c94cf86670a25493ab889b5cdf086abb989206da1d4 821
-module fn fn.wasm sha256:5f66005532e79affcccd5bfffbdd4b8f9a5750f64b6e385bd0a2c2eb770be79f 1824 kind=1
+span sha256:985a82e4b5913be0245b797278211e62b76f38ac8202881367a9ec811b992a5c 925
+module fn fn.wasm sha256:b60ed9670f88d5a8d00dcb5e9efca0e4500c4e1efda63e3e08a3973f48c2f7d7 2128 kind=1
+module meta meta.wasm sha256:0b931448cf4c4db0e5910a46aae949d689a08b132c4d24fa083a07af2a6be0f5 664 kind=0
 leaf fn 0 "vs.core/rt-sorted?"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "\x02:vs-type"
 leaf fn 3 "vs.core/-c2-get3"
 leaf fn 4 "vs.core/rt-nil?"
 leaf fn 5 "vs.core/rt-typed-kind"
-leaf fn 6 "values-equal"
-leaf fn 7 "vs.core/prog-h-any-cell?"
-leaf fn 8 "vs.core/prog-h-uncell"
-leaf fn 9 "vs.core/vs-pr-str"
-leaf fn 10 "vs.core/rt-map?"
-leaf fn 11 "java.util.Date"
-leaf fn 12 "vs.core/prog-h-inst-text"
-leaf fn 13 "vs.core/prog-h-uuid?"
-leaf fn 14 "#uuid "
-leaf fn 15 "\x02:uuid"
-leaf fn 16 "vs.core/rt-scat"
-leaf fn 17 "vs.core/prog-h-pr-reader-obj"
-leaf fn 18 " vs-pr-object"
-leaf fn 19 "vs.core/rt-var-find"
-leaf fn 20 "vs.core/rt-call1"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "vs.core/prog-h-any-cell?"
+leaf fn 9 "vs.core/prog-h-uncell"
+leaf fn 10 "vs.core/vs-pr-str"
+leaf fn 11 "vs.core/rt-map?"
+leaf fn 12 "java.util.Date"
+leaf fn 13 "vs.core/prog-h-inst-text"
+leaf fn 14 "vs.core/prog-h-uuid?"
+leaf fn 15 "#uuid "
+leaf fn 16 "\x02:uuid"
+leaf fn 17 "vs.core/rt-scat"
+leaf fn 18 "vs.core/prog-h-pr-reader-obj"
+leaf fn 19 " vs-pr-object"
+leaf fn 20 "vs.core/rt-var-find"
+leaf fn 21 "vs.core/rt-call1"
+leaf meta 0 "vs.core/prog-h-pr-object0"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-pr-object0"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-inst?
 type 1 [:all [t0] [] [:fn [[[:any :call-any]] [:or :nil t0]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-pr-object0" ["x"] [1 :if [2 :any "no-axiom vs.core/rt-sorted?"] [3 :any "no-axiom vs.core/rt-nil"] [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :any "no-axiom vs.core/rt-nil"] [7 :if [8 :if [9 :any "no-axiom ="] [10 :any "no-axiom vs.core/prog-h-any-cell?"] [11 :const :false]] [12 :any "no-axiom vs.core/vs-pr-str"] [13 :if [14 :any "no-axiom vs.core/prog-h-inst?"] [15 :any "no-axiom vs.core/prog-h-inst-text"] [16 :if [17 :any "no-axiom vs.core/prog-h-uuid?"] [18 :any "no-axiom vs.core/rt-scat"] [19 :let "rp" [20 :any "no-axiom vs.core/prog-h-pr-reader-obj"] [21 :if [22 :any "no-axiom vs.core/rt-nil?"] [23 :let "h" [24 :any "no-axiom vs.core/rt-var-find"] [25 :if [26 :any "no-axiom vs.core/rt-nil?"] [27 :any "no-axiom vs.core/rt-nil"] [28 :any "no-axiom vs.core/rt-call1"]]] [29 :var "rp"]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

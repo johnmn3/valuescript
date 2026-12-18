@@ -2,32 +2,48 @@ vs-record 1
 name vs.analyzer/cost-binds
 source src/vs/analyzer.vs
 span sha256:10836e40dd70b7c115fc4c0eb626aff1f61cd5d749dc96c4e557c5025a06bc70 138
-module fn fn.wasm sha256:13c1aee40cc360be5f7c20acd45e93156a1b28b2fe4fef1d31a3df4107465c28 1090 kind=1
-module clo-a969717318db9f1f clo-a969717318db9f1f.wasm sha256:856ed79de32a1878cbb7b01022998fcf8c86487e3ed810977dc408e4bde713d2 926 kind=1 cid=clo-a969717318db9f1f capc=1 argc=1
+module fn fn.wasm sha256:72e4e6a2ee352de1dffdce40ad6847ec73dafb3af7f9ccab6bba34270cb2d442 1344 kind=1
+module clo-a969717318db9f1f clo-a969717318db9f1f.wasm sha256:feca07b69939a2ab3d5e100ad8c800c022e08015b4f0ba6abed57e8cb3ae27ab 1036 kind=1 cid=clo-a969717318db9f1f capc=1 argc=1
+module meta meta.wasm sha256:a368d5979a3492d2c1920e4a7c068c5a284d08b9408e374c9d215aa496259818 673 kind=0
 leaf fn 0 "clo-a969717318db9f1f"
-leaf fn 1 "form-count"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/js-number?"
-leaf fn 4 "vs.analyzer/__vs-anodeViewOf"
-leaf fn 5 "conj"
-leaf fn 6 "vs.core/rt-supersede"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "form-count"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/js-number?"
+leaf fn 6 "vs.analyzer/__vs-anodeViewOf"
+leaf fn 7 "conj"
+leaf fn 8 "vs.core/rt-supersede"
 leaf clo-a969717318db9f1f 0 "slot"
 leaf clo-a969717318db9f1f 1 "identity"
 leaf clo-a969717318db9f1f 2 "name"
 leaf clo-a969717318db9f1f 3 "some?"
-leaf clo-a969717318db9f1f 4 "count"
-leaf clo-a969717318db9f1f 5 "less-than"
-leaf clo-a969717318db9f1f 6 "nth"
-leaf clo-a969717318db9f1f 7 "init"
-leaf clo-a969717318db9f1f 8 "vs.analyzer/js-number?"
-leaf clo-a969717318db9f1f 9 "vs.analyzer/__vs-anodeViewOf"
-leaf clo-a969717318db9f1f 10 "vs.analyzer/cost-core"
+leaf clo-a969717318db9f1f 4 "vs.core/num-le"
+leaf clo-a969717318db9f1f 5 "vs.core/char-count"
+leaf clo-a969717318db9f1f 6 "vs.core/num-lt"
+leaf clo-a969717318db9f1f 7 "nth"
+leaf clo-a969717318db9f1f 8 "init"
+leaf clo-a969717318db9f1f 9 "vs.analyzer/js-number?"
+leaf clo-a969717318db9f1f 10 "vs.analyzer/__vs-anodeViewOf"
+leaf clo-a969717318db9f1f 11 "vs.analyzer/cost-core"
+leaf meta 0 "vs.analyzer/cost-binds"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cost-binds"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ts"
+leaf meta 10 "\x01arr"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/cost-anode
 inline vs.analyzer/cost-list
 inline vs.analyzer/cost-ty
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35] [[:Conj t10 t4 t11] [:Conj t12 [:tuple [:any [:interop "slot"]] [:any [:interop "name"]] t13 t4] t14] [:Conj t3 t4 t5] [:Conj t6 t4 t7] [:Conj t8 t4 t9] [:Counted t0] [:Counted t15] [:Join [:tuple :keyword :string :nil] t24 t4] [:Join [:tuple :keyword [:any [:interop "name"]] t29] t31 t23] [:Join [:tuple :keyword [:any [:interop "slot"]] [:any [:interop "name"]] :nil] t33 t24] [:Join [:tuple :keyword [:any [:interop "slot"]] t29] [:tuple :keyword :string] t30] [:Join [:tuple :keyword [:any [:no-summary "vs.ir/__vs-litKind"]] [:any [:interop "value"]]] t34 t33] [:Join [:tuple :keyword [:vec [:tuple [:any [:interop "slot"]] [:any [:interop "name"]] :nil]] t4] [:tuple :keyword [:tuple]] t17] [:Join [:tuple :keyword t2 t4] t26 t35] [:Join [:tuple :keyword t2 t4] t35 t34] [:Join [:tuple :keyword t27] t28 t25] [:Join [:tuple :keyword t29] t30 t31] [:Join [:tuple :keyword t32] t19 t28] [:Join [:tuple :keyword t4 t4 t4] t25 t26] [:Join [:tuple] t10 t29] [:Join [:tuple] t11 t10] [:Join [:tuple] t12 t2] [:Join [:tuple] t14 t12] [:Join [:tuple] t3 t27] [:Join [:tuple] t5 t3] [:Join [:tuple] t6 t32] [:Join [:tuple] t7 t6] [:Join [:tuple] t8 t15] [:Join [:tuple] t9 t8] [:Join t16 :nil t13] [:Join t17 t18 t19] [:Join t20 t21 t18] [:Join t22 [:tuple :keyword t15] t20] [:Join t23 [:tuple :keyword [:any [:interop "op"]]] t21] [:Seqable [:or :nil t0] t16] [:Seqable t15 t22]] [:fn [[[:or :nil t0] [:or :nil t1]] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cost-binds" ["ts" "arr"] [1 :call "vs.analyzer/cost-list" [2 :var "arr"] [3 :fn []]]]
-cost none :callee 1
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35] [[:Conj t10 t4 t11] [:Conj t12 [:tuple [:any [:interop "slot"]] [:any [:interop "name"]] t13 t4] t14] [:Conj t3 t4 t5] [:Conj t6 t4 t7] [:Conj t8 t4 t9] [:Counted t0] [:Counted t15] [:Join [:tuple :keyword :string :nil] t24 t4] [:Join [:tuple :keyword [:any [:interop "name"]] t29] t31 t23] [:Join [:tuple :keyword [:any [:interop "slot"]] [:any [:interop "name"]] :nil] t33 t24] [:Join [:tuple :keyword [:any [:interop "slot"]] t29] [:tuple :keyword :string] t30] [:Join [:tuple :keyword [:vec [:tuple [:any [:interop "slot"]] [:any [:interop "name"]] :nil]] t4] [:tuple :keyword [:tuple]] t17] [:Join [:tuple :keyword t2 t4] t26 t34] [:Join [:tuple :keyword t2 t4] t34 t35] [:Join [:tuple :keyword t27] t28 t25] [:Join [:tuple :keyword t29] t30 t31] [:Join [:tuple :keyword t32] t19 t28] [:Join [:tuple :keyword t4 t4 t4] t25 t26] [:Join [:tuple] t10 t29] [:Join [:tuple] t11 t10] [:Join [:tuple] t12 t2] [:Join [:tuple] t14 t12] [:Join [:tuple] t3 t27] [:Join [:tuple] t5 t3] [:Join [:tuple] t6 t32] [:Join [:tuple] t7 t6] [:Join [:tuple] t8 t15] [:Join [:tuple] t9 t8] [:Join [:vec [:any [:no-summary "vs.ir/__vs-litKind"]]] t35 t33] [:Join t16 :nil t13] [:Join t17 t18 t19] [:Join t20 t21 t18] [:Join t22 [:tuple :keyword t15] t20] [:Join t23 [:vec [:any [:interop "name"]]] t21] [:Seqable [:or :nil t0] t16] [:Seqable t15 t22]] [:fn [[[:or :nil t0] [:or :nil t1]] t2]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

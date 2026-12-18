@@ -2,37 +2,52 @@ vs-record 1
 name vs.analyzer/ty-cyc-kinds
 source src/vs/analyzer.vs
 span sha256:8e206c9dbd4a82969cfe84822543ef798658464ae74addba9e8a1ed898fee7fd 761
-module fn fn.wasm sha256:d066c6f888588598d66b55a2e735ed51768f9e317c39c490a295b856d9922d7e 3477 kind=1
+module fn fn.wasm sha256:3b9cbbbd59251f879824b18f77a11c384a0789baef8ec96294f4361f1c2ba4c1 3641 kind=1
+module meta meta.wasm sha256:07cc38297895ef8f85a9ec24b64022228403a9237adee5105e3a26a29ac449f4 677 kind=0
 leaf fn 0 "vs.core/rt-kvmap-own"
-leaf fn 1 "count"
-leaf fn 2 "nth"
-leaf fn 3 ":Arith"
-leaf fn 4 "values-equal"
-leaf fn 5 ":Join"
-leaf fn 6 ":Get"
-leaf fn 7 ":Assoc"
-leaf fn 8 ":Dissoc"
-leaf fn 9 ":Conj"
-leaf fn 10 ":Seqable"
-leaf fn 11 ":Reducible"
-leaf fn 12 ":Associative"
-leaf fn 13 ":Call"
-leaf fn 14 "string?"
-leaf fn 15 "get"
-leaf fn 16 "some?"
-leaf fn 17 "conj"
-leaf fn 18 "vs.core/rt-supersede"
-leaf fn 19 "vector?"
-leaf fn 20 ":or"
-leaf fn 21 ":nil"
-leaf fn 22 "vs.analyzer/ty-tv?"
-leaf fn 23 "assoc"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "nth"
+leaf fn 5 ":Arith"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 ":Join"
+leaf fn 8 ":Get"
+leaf fn 9 ":Assoc"
+leaf fn 10 ":Dissoc"
+leaf fn 11 ":Conj"
+leaf fn 12 ":Seqable"
+leaf fn 13 ":Reducible"
+leaf fn 14 ":Associative"
+leaf fn 15 ":Call"
+leaf fn 16 "string?"
+leaf fn 17 "get"
+leaf fn 18 "some?"
+leaf fn 19 "conj"
+leaf fn 20 "vs.core/rt-supersede"
+leaf fn 21 "vector?"
+leaf fn 22 ":or"
+leaf fn 23 ":nil"
+leaf fn 24 "vs.analyzer/ty-tv?"
+leaf fn 25 "assoc"
+leaf meta 0 "vs.analyzer/ty-cyc-kinds"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-cyc-kinds"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ms"
+leaf meta 10 "\x01cvs"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-nil-or-other
 inline vs.analyzer/ty-nil-or?
 inline vs.analyzer/ty-out-ix
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted t0] [:Counted t2] [:Counted t3] [:Get t1 t2 t4] [:Get t1 t3 t5] [:Join :nil t6 t2] [:Seqable t0 t7] [:Seqable t2 t3] [:Seqable t7 t6]] [:fn [[t0 t1] [:or :nil [:vec :long]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-cyc-kinds" ["ms" "cvs"] [1 :loop [["i" [2 :const 0]] ["ks" [3 :op "vector" []]] ["sv" [4 :op "map" []]]] [5 :if [6 :any "no-axiom <"] [7 :let "z" [8 :any "dom nth"] [9 :let "ix" [10 :call "vs.analyzer/ty-out-ix" [11 :any "dom nth"]] [12 :let "o" [13 :if [14 :any "no-axiom nil?"] [15 :const nil] [16 :any "dom nth"]] [17 :if [18 :if [19 :any "no-axiom string?"] [20 :any "no-axiom some?"] [21 :const :false]] [22 :recur [23 :any "no-axiom +"] [24 :op "conj" ["any" "box"] [25 :var "ks"] [26 :const 0]] [27 :var "sv"]] [28 :if [29 :if [30 :call "vs.analyzer/ty-nil-or?" [31 :var "o"]] [32 :call "vs.analyzer/ty-tv?" [33 :call "vs.analyzer/ty-nil-or-other" [34 :var "o"]]] [35 :const :false]] [36 :let "t" [37 :call "vs.analyzer/ty-nil-or-other" [38 :var "o"]] [39 :if [40 :if [41 :any "no-axiom nil?"] [42 :any "no-axiom nil?"] [43 :const :false]] [44 :recur [45 :any "no-axiom +"] [46 :op "conj" ["any" "box"] [47 :var "ks"] [48 :const 1]] [49 :any "no-axiom assoc"]] [50 :const nil]]] [51 :const nil]]]]]] [52 :var "ks"]]]]
-cost none :any 6
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

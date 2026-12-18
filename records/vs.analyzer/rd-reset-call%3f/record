@@ -2,18 +2,32 @@ vs-record 1
 name vs.analyzer/rd-reset-call?
 source src/vs/analyzer.vs
 span sha256:95ba809a2f8b9ebfd3a3403459ba07055752104ea4a0668e5810bf96bd599149 83
-module fn fn.wasm sha256:1de615d91344dc60707ff27b8b32ab32162031723c6ed24a731240eda1e75e71 1358 kind=1
+module fn fn.wasm sha256:b7759050a5112da30e48c2dd852f13f4dbe4eb3a25aa66fac3806e219c79869b 1172 kind=1
+module meta meta.wasm sha256:5e6c87c913c244a599417348c994b2fc6842ba94bd743d51a22a82b83b16e2ae 713 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "reset!"
 leaf fn 3 "vs.analyzer/sbv-core-fn-head?"
 leaf fn 4 "vs.analyzer/java-lowering?"
-leaf fn 5 "vs.analyzer-scope/nsc-lang?"
-leaf fn 6 "vs.analyzer-scope/nsc-defs-has?"
+leaf fn 5 "vs.analyzer-scope/nsc-defs-has?"
+leaf meta 0 "vs.analyzer/rd-reset-call?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rd-reset-call?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01head"
+leaf meta 10 "\x01form"
+leaf meta 11 "\x01scope"
+leaf meta 12 "\x01ns"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/td-head?
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 [:or :nil t2] [:or :nil t3]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/rd-reset-call?" ["head" "form" "scope" "ns"] [1 :call "vs.analyzer/td-head?" [2 :var "head"] [3 :const :other] [4 :var "form"] [5 :const 3] [6 :var "scope"] [7 :var "ns"]]]
-cost none :callee 1
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t2]] :boolean]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

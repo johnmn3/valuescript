@@ -1,21 +1,39 @@
 vs-record 1
 name vs.core/flat-map-find
 source src/vs/core.vs
-span sha256:29e94660b5d3e2f286c7b48af24394229f9666599fc62a0fae2cca136e6629be 143
-module fn fn.wasm sha256:a18b95a0dbe50e4d1e8c51c78e4b93cb94252a6e073874e7d0d9577f216a7183 1317 kind=1
+span sha256:c1baa7d82b95e0bbded1299066c31eceec6b20b8e7eedfec886c7c6e929848c1 151
+module fn fn.wasm sha256:5d52d1c458d0226ea691471b4ea1759eff958ed6456aa127a4e452624690d1b8 1218 kind=1
+module meta meta.wasm sha256:045235ee0bf5481681b2b2e8f1b7b1cf2657ae9ffe596f817824fe7518e7e1d0 669 kind=0
 leaf fn 0 "vs.core/flat-map-geom"
 leaf fn 1 "vs.core/flat-map-index-g"
-leaf fn 2 "vs.core/rt-nil"
-leaf fn 3 "vs.core/rt-seqat"
-leaf fn 4 "mmap/i32"
-leaf fn 5 "vs.core/rt-struct-get"
-leaf fn 6 "vs.core/rt-ssub"
-leaf fn 7 "vs.core/flat-map-row-g"
-leaf fn 8 "vs.core/rt-map-entry"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.core/rt-nil"
+leaf fn 4 "vs.core/rt-seqat"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "vs.core/num-mul"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "mmap/i32"
+leaf fn 9 "vs.core/rt-struct-get"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/rt-ssub"
+leaf fn 12 "vs.core/flat-map-row-g"
+leaf fn 13 "vs.core/rt-map-entry"
+leaf meta 0 "vs.core/flat-map-find"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01flat-map-find"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01fm"
+leaf meta 10 "\x01k"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/flat-map-entry-g
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-nil"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/flat-map-find" ["fm" "k"] [1 :let "g" [2 :any "no-axiom vs.core/flat-map-geom"] [3 :let "i" [4 :any "no-axiom vs.core/flat-map-index-g"] [5 :if [6 :any "no-axiom <"] [7 :any "no-axiom vs.core/rt-nil"] [8 :any "no-axiom vs.core/flat-map-entry-g"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

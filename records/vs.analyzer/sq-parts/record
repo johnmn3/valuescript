@@ -1,24 +1,41 @@
 vs-record 1
 name vs.analyzer/sq-parts
 source src/vs/analyzer.vs
-span sha256:87852e8458b9fddd615889b9b7cc28d50c2a343918e58142ddde804419b3ae14 526
-module fn fn.wasm sha256:130cac057978f7b369a31ab0a361502c6bb4407791ee7d5ac68c6ed0a9c1f0d5 1888 kind=1
+span sha256:bde9c679b604ab63ff604063342019e5b46b73c3f39a3c311ca97e2f8a4ad1f1 562
+module fn fn.wasm sha256:1e559c7d2cb42b9289d1a28001c976ae87587986b4461e7d8ec01673137cac48 2148 kind=1
+module meta meta.wasm sha256:c488d191bb7b26fd9f733374e76633f5aac7227dca906787da6d3ea324c6d626 696 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
-leaf fn 2 "js-nth"
-leaf fn 3 "values-equal"
-leaf fn 4 "unquote-splicing"
-leaf fn 5 "clojure.core"
-leaf fn 6 "list"
-leaf fn 7 "vs.reader-host/sym"
-leaf fn 8 "vs.analyzer/sq-expand"
-leaf fn 9 "vs.analyzer/reader-accum-push"
-leaf fn 10 "vs.analyzer/make-list"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "unquote-splicing"
+leaf fn 7 "clojure.core"
+leaf fn 8 "list"
+leaf fn 9 "vs.reader-host/sym"
+leaf fn 10 "vs.analyzer/sq-expand"
+leaf fn 11 "vs.analyzer/reader-accum-push"
+leaf fn 12 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/sq-parts"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sq-parts"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01gs"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/sq-splice?
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 t1 [:any [:no-summary "vs.analyzer/reader-accum-new"]]] [:any [:no-summary "vs.analyzer/reader-accum-new"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/sq-parts" ["f" "scope" "ns" "gs"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 0]] ["a" [5 :call "vs.analyzer/reader-accum-new"]]] [6 :if [7 :any "no-axiom <"] [8 :let "x" [9 :any "no-axiom form-nth"] [10 :recur [11 :any "no-axiom +"] [12 :call "vs.analyzer/reader-accum-push" [13 :var "a"] [14 :if [15 :call "vs.analyzer/sq-splice?" [16 :var "x"]] [17 :any "no-axiom form-nth"] [18 :call "vs.analyzer/make-list" [19 :call "vs.analyzer/accumulator-2" [20 :call "vs.reader-host/sym" [21 :const :other] [22 :const :other]] [23 :call "vs.analyzer/sq-expand" [24 :var "x"] [25 :var "scope"] [26 :var "ns"] [27 :var "gs"]]]]]]]] [28 :var "a"]]]]]
-cost none :any 2
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t0 [:any [:no-summary "vs.analyzer/reader-accum-new"]]] [:any [:no-summary "vs.analyzer/reader-accum-new"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

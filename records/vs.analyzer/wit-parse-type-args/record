@@ -1,24 +1,39 @@
 vs-record 1
 name vs.analyzer/wit-parse-type-args
 source src/vs/analyzer.vs
-span sha256:cdd5ac5aefea836c82ea5f31006f613905e25f1da3898abff839abb94f172e00 497
-module fn fn.wasm sha256:692544d100bd5338d45499cf8515f6f5302a88b48460ef2138eaf17826d9ff83 2050 kind=1
+span sha256:fe9d6df7dee745b04fac977991105acb274212907a97c75f130086d877b1821f 521
+module fn fn.wasm sha256:cd9460c45fca04c37970438435b92d5dd8b4bac332893466b868b9ef4a66825c 2022 kind=1
+module meta meta.wasm sha256:257b243f2098cb3f9cb707fd3b9d06476ec2d9a222bc07b71a89cb32c53c3bfe 707 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "punct"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 ">"
 leaf fn 4 "vs.analyzer/reader-accum-new"
 leaf fn 5 "vs.analyzer/reader-accum-push"
 leaf fn 6 "vs.analyzer/wit-parse-type-or-underscore"
 leaf fn 7 ","
+leaf fn 8 "vs.core/num-add"
+leaf meta 0 "vs.analyzer/wit-parse-type-args"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wit-parse-type-args"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01toks"
+leaf meta 10 "\x01pos"
+leaf meta 11 "\x01fnm"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/wit-at?
 inline vs.analyzer/wit-parse-node
 inline vs.analyzer/wit-parse-pos
 inline vs.analyzer/wit-parse-result
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "form-nth"]] :string] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/wit-parse-type-args" ["toks" "pos" "fnm"] [1 :if [2 :call "vs.analyzer/wit-at?" [3 :var "toks"] [4 :var "pos"] [5 :const :other] [6 :const :other]] [7 :call "vs.analyzer/wit-parse-result" [8 :call "vs.analyzer/reader-accum-new"] [9 :var "pos"]] [10 :let "p0" [11 :call "vs.analyzer/wit-parse-type-or-underscore" [12 :var "toks"] [13 :var "pos"] [14 :var "fnm"]] [15 :loop [["pos'1" [16 :call "vs.analyzer/wit-parse-pos" [17 :var "p0"]]] ["args" [18 :call "vs.analyzer/accumulator-1" [19 :call "vs.analyzer/wit-parse-node" [20 :var "p0"]]]]] [21 :if [22 :call "vs.analyzer/wit-at?" [23 :var "toks"] [24 :var "pos'1"] [25 :const :other] [26 :const :other]] [27 :let "p" [28 :call "vs.analyzer/wit-parse-type-or-underscore" [29 :var "toks"] [30 :any "no-axiom +"] [31 :var "fnm"]] [32 :recur [33 :call "vs.analyzer/wit-parse-pos" [34 :var "p"]] [35 :call "vs.analyzer/reader-accum-push" [36 :var "args"] [37 :call "vs.analyzer/wit-parse-node" [38 :var "p"]]]]] [39 :call "vs.analyzer/wit-parse-result" [40 :var "args"] [41 :var "pos'1"]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

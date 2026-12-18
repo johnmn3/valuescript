@@ -2,19 +2,34 @@ vs-record 1
 name vs.jit-wasm/w4-body-local-bytes
 source src/vs/jit_wasm.vs
 span sha256:64ca999b5c570cc1361afbbdc8d4f34ed52c653b85de788b028f578d87376ee2 390
-module fn fn.wasm sha256:6267af6a3f7317ab1d25e56dd4eeb4fd8fc23b35b9db0fadc822b50eeb0a8612 1247 kind=1
+module fn fn.wasm sha256:d70f53a5d62603a4089485c5c523675c5724874d7a45acfb6da09a48637689ac 4137 kind=1
+module meta meta.wasm sha256:47771ca3166d3d2a0411d7792d50b4e77d04aff207f245511de83fbe337531c0 692 kind=0
 leaf fn 0 "vs.jit-wasm/-vcount"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.jit-wasm/-vnth"
-leaf fn 3 "vs.jit-wasm/w5-pairs-get"
-leaf fn 4 "vs.jit-wasm/-vconj"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-double"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.jit-wasm/-vnth"
+leaf fn 4 "vs.core/num-gt"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.jit-wasm/w5-pairs-get"
+leaf fn 7 "vs.jit-wasm/-vconj"
+leaf fn 8 "vs.core/num-le"
+leaf fn 9 "vs.core/num-sub"
+leaf fn 10 "vs.core/num-inc"
+leaf meta 0 "vs.jit-wasm/w4-body-local-bytes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w4-body-local-bytes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01pairs"
+leaf meta 10 "\x01n"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :sub t1 :long t2] [:Counted [:or :nil t0]] [:Join t1 t3 t3] [:Num t3] [:Seqable [:or :nil t0] t4]] [:fn [[[:or :nil t0] t1] [:any :ambiguous]]]]
-typed 0 any,long>any fn$t0
-typed 1 any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w4-body-local-bytes" ["pairs" "n"] [1 :let "np" [2 :call "vs.jit-wasm/-vcount" [3 :var "pairs"]] [4 :if [5 :any "no-axiom ="] [6 :op "vector" []] [7 :let "maxslot" [8 :loop [["i" [9 :const 0]] ["m" [10 :any "no-axiom -"]]] [11 :if [12 :any "no-axiom <"] [13 :recur [14 :any "no-axiom inc"] [15 :let "s" [16 :call "vs.jit-wasm/-vnth" [17 :call "vs.jit-wasm/-vnth" [18 :var "pairs"] [19 :var "i"]] [20 :const 0]] [21 :if [22 :any "no-axiom >"] [23 :var "s"] [24 :var "m"]]]] [25 :var "m"]]] [26 :loop [["s'1" [27 :var "n"]] ["v" [28 :op "vector" []]]] [29 :if [30 :any "no-axiom <="] [31 :recur [32 :any "no-axiom inc"] [33 :call "vs.jit-wasm/-vconj" [34 :var "v"] [35 :call "vs.jit-wasm/w5-pairs-get" [36 :var "pairs"] [37 :var "s'1"]]]] [38 :var "v"]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

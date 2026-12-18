@@ -2,16 +2,31 @@ vs-record 1
 name vs.analyzer/f6-find-reduce
 source src/vs/analyzer.vs
 span sha256:69068b2176b76348dfafd0a9860f444133bc8cd8288b29797962a5d5fcaaf33c 707
-module fn fn.wasm sha256:ce7f29a6608c1e49b38f7179196c9ecc68087d8b85c144ddd7ad992f363ebae2 2067 kind=1
+module fn fn.wasm sha256:546076b09e5e21339f588e5cd125fd157ddd48d0a35727cfc38216d93b2e1d43 2627 kind=1
+module meta meta.wasm sha256:0fd6762f7f2e16b340de9267ab22aeb50f764c11f17c490050807376fb14bec0 669 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "rt-reduce"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.core"
-leaf fn 5 "vs.analyzer/f6-find-reduce"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "rt-reduce"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.core"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.analyzer/f6-find-reduce"
+leaf meta 0 "vs.analyzer/f6-find-reduce"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-find-reduce"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Join t0 :nil t1] [:Join t1 :nil t2]] [:fn [[[:any [:no-summary "form-nth"]]] [:or :nil t0]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-find-reduce" ["form"] [1 :if [2 :any "no-axiom form-list?"] [3 :let "h" [4 :if [5 :any "no-axiom >"] [6 :any "no-axiom form-nth"] [7 :const nil]] [8 :if [9 :let "and__0" [10 :any "no-axiom reader-symbol?"] [11 :if [12 :var "and__0"] [13 :let "or__0" [14 :any "no-axiom ="] [15 :if [16 :var "or__0"] [17 :var "or__0"] [18 :let "and__0'1" [19 :any "no-axiom ="] [20 :if [21 :var "and__0'1"] [22 :any "no-axiom ="] [23 :var "and__0'1"]]]]] [24 :var "and__0"]]] [25 :var "form"] [26 :loop [["i" [27 :const 0]]] [28 :if [29 :any "no-axiom <"] [30 :let "r" [31 :call "vs.analyzer/f6-find-reduce" [32 :any "no-axiom form-nth"]] [33 :if [34 :any "no-axiom nil?"] [35 :recur [36 :any "no-axiom +"]] [37 :var "r"]]] [38 :const nil]]]]] [39 :if [40 :any "no-axiom form-vector?"] [41 :loop [["i'1" [42 :const 0]]] [43 :if [44 :any "no-axiom <"] [45 :let "r'1" [46 :call "vs.analyzer/f6-find-reduce" [47 :any "no-axiom form-nth"]] [48 :if [49 :any "no-axiom nil?"] [50 :recur [51 :any "no-axiom +"]] [52 :var "r'1"]]] [53 :const nil]]] [54 :const nil]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

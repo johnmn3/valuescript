@@ -2,21 +2,36 @@ vs-record 1
 name vs.jit-wasm/w5-aset-stmt-vt
 source src/vs/jit_wasm.vs
 span sha256:7c065c52326f482e4915a203e3c9822c86cfb70f850c4ea16aeb92a80772727e 365
-module fn fn.wasm sha256:949808818c894bb3bf1a51b6787033c94294d3366a736be92da5f6d45ebc1cdd 1299 kind=1
+module fn fn.wasm sha256:24ee49c588ae66d7a06bbb1b8de6738b2f8985d55a7657c88c44edec2865f936 2902 kind=1
+module meta meta.wasm sha256:188eb9e999378ba322145f2163e7c6fee818ea0f6ae5b87a0bd0cfbe03e75af2 698 kind=0
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-env-get"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.jit-wasm/w5-rung-mt"
-leaf fn 5 "vs.jit-wasm/w5-door-tree?"
-leaf fn 6 "vs.jit-wasm/w5-value-mt"
-leaf fn 7 "vs.jit-wasm/w5-nilbool-kind"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.jit-wasm/w5-rung-mt"
+leaf fn 6 "vs.jit-wasm/w5-door-tree?"
+leaf fn 7 "vs.jit-wasm/w5-value-mt"
+leaf fn 8 "vs.jit-wasm/w5-nilbool-kind"
+leaf meta 0 "vs.jit-wasm/w5-aset-stmt-vt"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-aset-stmt-vt"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01node"
+leaf meta 11 "\x01env"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-rung-frame?
 inline vs.jit-wasm/w5-rung-type?
 type 1 [:all [t0 t1 t2 t3 t4] [[:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t4]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-aset-stmt-vt" ["mb" "node" "env"] [1 :let "v" [2 :call "vs.jit-wasm/call-arg" [3 :var "node"] [4 :const 2]] [5 :if [6 :call "vs.jit-wasm/w5-rung-frame?" [7 :var "env"]] [8 :let "c" [9 :call "vs.jit-wasm/w5-rung-mt" [10 :var "v"] [11 :var "env"]] [12 :if [13 :call "vs.jit-wasm/w5-rung-type?" [14 :var "c"]] [15 :var "c"] [16 :if [17 :call "vs.jit-wasm/w5-door-tree?" [18 :var "mb"] [19 :var "v"] [20 :var "env"] [21 :const 0]] [22 :const 244] [23 :const -1]]]] [24 :let "mt" [25 :call "vs.jit-wasm/w5-value-mt" [26 :var "v"] [27 :var "env"]] [28 :if [29 :any "no-axiom ="] [30 :const 124] [31 :if [32 :any "no-axiom ="] [33 :if [34 :any "no-axiom ="] [35 :const 127] [36 :const -1]] [37 :const -1]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

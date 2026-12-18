@@ -2,7 +2,8 @@ vs-record 1
 name vs.macros/-agg-open-call
 source src/vs/macros.vs
 span sha256:4d9610964b5fedc7837baad68844b10f53ed7777ea583bccdd332a923137cfbf 590
-module fn fn.wasm sha256:bca02cf51ae767055335bb56953e675889bf680a01cb5d2ce70e0ce184947fa4 1651 kind=1
+module fn fn.wasm sha256:c026a0b75968a176aa52b0f19efc64131cf8e6721ac761fcdef54dadb4bc557d 2664 kind=1
+module meta meta.wasm sha256:f43460cec09d620261ea38afa0170b0decbb4aaa3f455e2c5e384a27cf954123 740 kind=0
 leaf fn 0 "open!"
 leaf fn 1 "vs.ThreadUnsafePscr"
 leaf fn 2 "vs.reader-host/sym"
@@ -14,16 +15,32 @@ leaf fn 7 "vs.core"
 leaf fn 8 "vs.form-runtime/isVector"
 leaf fn 9 "vs.form-runtime/isList"
 leaf fn 10 "vs.form-runtime/formCount"
-leaf fn 11 "vs.form-runtime/makeList"
-leaf fn 12 "vs.macros/-agg-mode-word"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "vs.form-runtime/makeList"
+leaf fn 14 "vs.macros/-agg-mode-word"
+leaf meta 0 "vs.macros/-agg-open-call"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-agg-open-call"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01detail"
+leaf meta 10 "\x01tab"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-push
 inline vs.macros/-acc1
 inline vs.macros/-agg-pscr
 inline vs.macros/-list3
 inline vs.macros/-make-list
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-agg-open-call" ["detail" "tab"] [1 :call "vs.macros/-make-list" [2 :call "vs.macros/-acc-push" [3 :call "vs.macros/-acc-push" [4 :call "vs.macros/-acc-push" [5 :call "vs.macros/-acc-push" [6 :call "vs.macros/-acc-push" [7 :call "vs.macros/-acc1" [8 :call "vs.macros/-agg-pscr" [9 :const :other]]] [10 :call "vs.macros/-fnth" [11 :var "detail"] [12 :const 7]]] [13 :call "vs.macros/-list3" [14 :call "vs.reader-host/sym" [15 :const :other] [16 :const :other]] [17 :call "vs.macros/-fnth" [18 :var "detail"] [19 :const 7]] [20 :const 5]]] [21 :const 2]] [22 :call "vs.macros/-agg-mode-word" [23 :var "detail"] [24 :const 0]]] [25 :call "vs.macros/-agg-mode-word" [26 :var "detail"] [27 :const 1]]]]]
-cost none :callee 8
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

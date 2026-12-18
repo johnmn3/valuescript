@@ -2,25 +2,50 @@ vs-record 1
 name vs.wasm.backend/d-emit-strfn-concat
 source src/vs/wasm/backend.vs
 span sha256:1cc1e8b0a7dc5a97dffcad2431803d51d97a4b7cda40d08c64fbdae59d153065 469
-module fn fn.wasm sha256:a15f555b68fcd4dfc16acf11c18a1042dff718798c5f41ec2b8516d1650f3204 1335 kind=1
+module fn fn.wasm sha256:e54a5a4834e73d694b0f56377748075af06a393468c64319414bafcbab6931aa 1851 kind=1
+module meta meta.wasm sha256:e726fecf31e704edb67c1929de91fefa4397c7c300281bfd1b1c86aa70c73a27 945 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/str-fi"
-leaf fn 2 "vs.wasm.backend/d-host-operand-c"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.wasm.backend/d-emit-strfn-concat"
-leaf fn 5 "vs.compiler-utils/dsl-list2"
-leaf fn 6 "vs.wasm.backend/callee"
-leaf fn 7 "vs.compiler-utils/dsl-list*"
-leaf fn 8 "vs.core/rt-lng-bits"
-leaf fn 9 "vs.core/num-double"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "args"
+leaf fn 4 "vs.jit-wasm/ir-get"
+leaf fn 5 "vs.wasm.backend/d-host-operand-c"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.wasm.backend/d-emit-strfn-concat"
+leaf fn 8 "vs.core/rt-flist2"
+leaf fn 9 "vs.wasm.backend/callee"
+leaf fn 10 "vs.compiler-utils/dsl-list*"
+leaf fn 11 "vs.core/num-sub"
+leaf fn 12 "vs.core/num-equals"
+leaf fn 13 "vs.core/num-double"
+leaf meta 0 "vs.wasm.backend/d-emit-strfn-concat"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-emit-strfn-concat"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-strfn-concat: the right fold of runtime_str_flat (r.scf, str-fi+3) over args i..argc-1, each a slab\x0a   string offset -> its form (a slab offset)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01node"
+leaf meta 13 "\x01env"
+leaf meta 14 "\x01i"
+leaf meta 15 "\x01argc"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "list"
+leaf meta 18 "zipmap"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list2
+inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :long [:any [:no-summary "vs.jit-wasm/ir-call-argc"]]] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :long [:any [:no-summary "vs.jit-wasm/frame-count"]]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 typed 0 any,any,any,any,long>any fn$t0
 typed 1 any,any,any,any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-emit-strfn-concat" ["cx" "node" "env" "i" "argc"] [1 :call "vs.wasm.backend/call-fi" [2 :var "cx"] [3 :any "no-axiom +"] [4 :call "vs.compiler-utils/dsl-list2" [5 :call "vs.wasm.backend/d-host-operand" [6 :var "cx"] [7 :call "vs.jit-wasm/call-arg" [8 :var "node"] [9 :var "i"]] [10 :var "env"]] [11 :if [12 :any "no-axiom ="] [13 :call "vs.wasm.backend/d-host-operand" [14 :var "cx"] [15 :call "vs.jit-wasm/call-arg" [16 :var "node"] [17 :any "no-axiom +"]] [18 :var "env"]] [19 :call "vs.wasm.backend/d-emit-strfn-concat" [20 :var "cx"] [21 :var "node"] [22 :var "env"] [23 :any "no-axiom +"] [24 :var "argc"]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

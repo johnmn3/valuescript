@@ -1,26 +1,54 @@
 vs-record 1
 name vs.wasm.encode/kparam-rows
 source src/vs/wasm/encode.vs
-span sha256:454dabf3e3e1d89d83ff0ce9db16f668ecba21888a4a6161e5726014acbc12ba 336
-module fn fn.wasm sha256:9fd31943f6edb36e953a6ce28bb5675f74f3ae129c496a883157c70c865074c7 864 kind=1
-module clo-572ad76c377350b7 clo-572ad76c377350b7.wasm sha256:c741e7c470432770301363cda668ea7fcb5555ee6c37881e107b7fd43b87896f 575 kind=1 cid=clo-572ad76c377350b7 capc=1 argc=1
-module clo-9a8cd6f798144138 clo-9a8cd6f798144138.wasm sha256:4c557092de92a45f67032c30d59973c29c307276750f91e41fbe2a283ca0f785 371 kind=1 cid=clo-9a8cd6f798144138 capc=0 argc=1
-leaf fn 0 "vs.compiler-utils/form-count"
-leaf fn 1 "greater-than"
-leaf fn 2 "vs.compiler-utils/form-nth"
+span sha256:0f5919352f028cfe97ccb1e5eae39eb996df9a79e4f97122a855630cd561c373 328
+module fn fn.wasm sha256:6491ea406250710a1ee7023ba1da45dbd02bc776290727b33fa342056abee1b7 2386 kind=1
+module clo-ec50452b965f6bfd clo-ec50452b965f6bfd.wasm sha256:47e26adffddae01357a34514cb585b8cb0f034414391eca7a90dec21ff3b4b9c 721 kind=1 cid=clo-ec50452b965f6bfd capc=1 argc=1
+module clo-9a8cd6f798144138 clo-9a8cd6f798144138.wasm sha256:0f57e4e2e392b47ce221d61e273b655083912eb4030dea322dbe0c11505c7063 361 kind=1 cid=clo-9a8cd6f798144138 capc=0 argc=1
+module meta meta.wasm sha256:bb7031b8afb44135670c8f7d11285317aa7808e7ae4238227df1611a26b4bb05 815 kind=0
+leaf fn 0 "vs.form-runtime/formCount"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "vs.form-runtime/formNth"
 leaf fn 3 "\x02:-"
-leaf fn 4 "values-equal"
-leaf fn 5 "clo-572ad76c377350b7"
-leaf fn 6 "vs.compiler-utils/form-range"
-leaf fn 7 "clo-9a8cd6f798144138"
-leaf fn 8 "vs.compiler-utils/form-map"
-leaf clo-572ad76c377350b7 0 "vs.compiler-utils/form-nth"
-leaf clo-572ad76c377350b7 1 "vs.compiler-utils/dsl-list2"
+leaf fn 4 "identical?"
+leaf fn 5 "vs.core/num-quot"
+leaf fn 6 "clo-ec50452b965f6bfd"
+leaf fn 7 "vs.kernel-collections/reader_accum_new"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.kernel-collections/reader_accum_push"
+leaf fn 10 "vs.form-runtime/makeList"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "clo-9a8cd6f798144138"
+leaf clo-ec50452b965f6bfd 0 "vs.core/rt-lng-bits"
+leaf clo-ec50452b965f6bfd 1 "vs.form-runtime/formNth"
+leaf clo-ec50452b965f6bfd 2 "vs.core/rt-flist2"
+leaf clo-ec50452b965f6bfd 3 "vs.core/num-mul"
+leaf clo-ec50452b965f6bfd 4 "vs.core/num-add"
 leaf clo-9a8cd6f798144138 0 "\x02:i32"
-leaf clo-9a8cd6f798144138 1 "vs.compiler-utils/dsl-list2"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/form-range"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/kparam-rows" ["pv"] [1 :let "n" [2 :call "vs.compiler-utils/form-count" [3 :var "pv"]] [4 :if [5 :let "and__0" [6 :any "no-axiom >"] [7 :if [8 :var "and__0"] [9 :any "no-axiom ="] [10 :var "and__0"]]] [11 :call "vs.compiler-utils/form-range" [12 :any "no-axiom bit-or"] [13 :fn []]] [14 :call "vs.compiler-utils/form-map" [15 :fn []] [16 :var "pv"]]]]]
-cost none :callee 2
+leaf clo-9a8cd6f798144138 1 "vs.core/rt-flist2"
+leaf meta 0 "vs.wasm.encode/kparam-rows"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01kparam-rows"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "a params vector as the list form ((name type) \xe2\x80\xa6)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01pv"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/form-count
+inline vs.compiler-utils/form-map
+inline vs.compiler-utils/form-nth
+inline vs.compiler-utils/form-range
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

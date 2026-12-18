@@ -1,9 +1,10 @@
 vs-record 1
 name vs.core/prog--drop--2
 source src/vs/core.vs
-span sha256:b82067613cea0c60278d2edcba5b5648bf2d23c67a62354472596938a1171edd 362
-module fn fn.wasm sha256:3a68857f871e28cc85be210b9ea365b2e23036180dea2cc10616b521365e5ead 3382 kind=1
-module clo-8fb0be657789a91a clo-8fb0be657789a91a.wasm sha256:aaeb783bce84d13cc469de3d4b6966b3fd4bbdc9e516abc25c2971b4f8456964 726 kind=1 cid=clo-8fb0be657789a91a capc=2 argc=0
+span sha256:1258c8786b14b6ac1183ef7afb00e7a0556d00205062750af39963de77b5cfa7 386
+module fn fn.wasm sha256:e8a54ba8ad6ca885bcec273374bde611af1fcadc3b4d9e8eaf3d626d747d18a5 3363 kind=1
+module clo-8fb0be657789a91a clo-8fb0be657789a91a.wasm sha256:d9bee3a4929adb7ccedb714f4567c09b49ac5b5376c64a9f91e8e53dd3ae64d5 1333 kind=1 cid=clo-8fb0be657789a91a capc=2 argc=0
+module meta meta.wasm sha256:a88e841fe3325b4c8f0e9255256711c0c4a07e4f522145270b78b8fc8fd70da3 669 kind=0
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/num-float?"
 leaf fn 2 "vs.core/num-int?"
@@ -14,27 +15,42 @@ leaf fn 6 "\x02:vs-type"
 leaf fn 7 "vs.core/rt-nil"
 leaf fn 8 "vs.core/-c2-get3"
 leaf fn 9 "vs.thread/AsyncIterable"
-leaf fn 10 "values-equal"
-leaf fn 11 "vs.core/rt-floor-div"
-leaf fn 12 "vs.core/rt-idx"
-leaf fn 13 "vs.core/prog-h-drop-async-wasm"
-leaf fn 14 "vs.core/rt-kvec?"
-leaf fn 15 "vs.core/rt-vecform?"
-leaf fn 16 "greater-than"
-leaf fn 17 "vs.core/prog-h-idrop-count"
-leaf fn 18 "identity"
-leaf fn 19 "clo-8fb0be657789a91a"
-leaf fn 20 "vs.core/lazy-seq*"
+leaf fn 10 "vs.core/num-equals"
+leaf fn 11 "vs.core/num-gt"
+leaf fn 12 "vs.core/num-sub"
+leaf fn 13 "vs.core/rt-floor-div"
+leaf fn 14 "vs.core/rt-idx"
+leaf fn 15 "vs.core/prog-h-drop-async-wasm"
+leaf fn 16 "vs.core/rt-kvec?"
+leaf fn 17 "vs.core/rt-vecform?"
+leaf fn 18 "vs.core/prog-h-idrop-count"
+leaf fn 19 "identity"
+leaf fn 20 "clo-8fb0be657789a91a"
+leaf fn 21 "vs.core/lazy-seq*"
 leaf clo-8fb0be657789a91a 0 "vs.core/prog--seq"
 leaf clo-8fb0be657789a91a 1 "vs.core/rt-nil?"
 leaf clo-8fb0be657789a91a 2 "vs.core/prog--rest"
+leaf clo-8fb0be657789a91a 3 "vs.core/rt-lng-bits"
+leaf clo-8fb0be657789a91a 4 "vs.core/num-lt"
+leaf meta 0 "vs.core/prog--drop--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--drop--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n0"
+leaf meta 10 "\x01c"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-async-iterable?
 inline vs.core/prog-h-count-num
 inline vs.core/prog-h-lzcount
 inline vs.core/prog-h-lzdropstep
 type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/rt-passoc"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--drop--2" ["n0" "c"] [1 :let "n" [2 :any "no-axiom vs.core/prog-h-count-num"] [3 :if [4 :any "no-axiom vs.core/prog-h-async-iterable?"] [5 :any "no-axiom vs.core/prog-h-drop-async-wasm"] [6 :if [7 :if [8 :if [9 :any "no-axiom vs.core/rt-kvec?"] [10 :const :true] [11 :any "no-axiom vs.core/rt-vecform?"]] [12 :if [13 :any "no-axiom vs.core/rt-num?"] [14 :any "no-axiom >"] [15 :const :false]] [16 :const :false]] [17 :any "no-axiom vs.core/prog-h-idrop-count"] [18 :let "m" [19 :any "no-axiom vs.core/prog-h-lzcount"] [20 :any "no-axiom vs.core/lazy-seq*"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

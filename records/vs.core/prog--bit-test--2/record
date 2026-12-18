@@ -2,7 +2,8 @@ vs-record 1
 name vs.core/prog--bit-test--2
 source src/vs/core.vs
 span sha256:a485d1b058b497ee304ea1ba4bb897c5e14f34066963555a340af9d349fec4bf 99
-module fn fn.wasm sha256:0895be5f2df6244fefaeadfdec560abff7a8a06549527ebf1ff6b460a74fc70c 1645 kind=1
+module fn fn.wasm sha256:fc7d94b42f5d2e07b80dac34bfee9e8a6ae99a6845fe308984a1c5d96c9a8d92 3475 kind=1
+module meta meta.wasm sha256:a74be925a67699799777f3ddf6210d616952f1b158fe91b717f352cdbd302158 676 kind=0
 leaf fn 0 "vs.core/rt-bigint?"
 leaf fn 1 "java.lang.IllegalArgumentException"
 leaf fn 2 "bit operation not supported for: "
@@ -11,17 +12,29 @@ leaf fn 4 "str"
 leaf fn 5 "vs.core/prog-h-throwable"
 leaf fn 6 "throw-error"
 leaf fn 7 "vs.core/rt-num?"
-leaf fn 8 "vs.core/rt-nil?"
-leaf fn 9 "java.lang.NullPointerException"
-leaf fn 10 "vs.core/rt-nil"
-leaf fn 11 "values-equal"
-leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/rt-nil?"
+leaf fn 10 "java.lang.NullPointerException"
+leaf fn 11 "vs.core/rt-nil"
+leaf fn 12 "vs.core/num-bnot"
+leaf fn 13 "vs.core/num-long"
+leaf meta 0 "vs.core/prog--bit-test--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--bit-test--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01n"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-bit-num
 inline vs.core/prog-h-bit-of
-type 1 [:fn [[:long :long] :boolean]]
-typed 0 long,long>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--bit-test--2" ["x" "n"] [1 :if [2 :any "no-axiom ="] [3 :const :false] [4 :const :true]]]
-cost none :any 2
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

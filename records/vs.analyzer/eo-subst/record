@@ -1,28 +1,46 @@
 vs-record 1
 name vs.analyzer/eo-subst
 source src/vs/analyzer.vs
-span sha256:9ee0798f3bb7d52fbec10e1ce28d4ff3ff7e958dfa1644b53fb454c6a6c53f5b 923
-module fn fn.wasm sha256:4cd5f6e7fcb01ff677f0f33f32c073e2a2e947a92e31a40084badd2c9a9186cb 4035 kind=1
-leaf fn 0 "count"
-leaf fn 1 "nth"
-leaf fn 2 "values-equal"
-leaf fn 3 "identity"
-leaf fn 4 "form-count"
-leaf fn 5 "js-nth"
-leaf fn 6 "quote"
-leaf fn 7 "vs.analyzer/reader-accum-new"
-leaf fn 8 "vs.analyzer/eo-subst"
-leaf fn 9 "\x02:refuse"
-leaf fn 10 "vs.analyzer/reader-accum-push"
-leaf fn 11 "vs.analyzer/make-list"
-leaf fn 12 "vs.analyzer/make-vector"
-leaf fn 13 "vs.analyzer/form-set?"
-leaf fn 14 "vs.analyzer/eo-sym-names"
+span sha256:43d81456f9aee8421fa85ebd4a2df5c3a30239039a0e5ab29a7febd78dde91ab 995
+module fn fn.wasm sha256:85c5bfab2be10cd0b5980da8f03ee905be49f338267947ce79367288ce7e7a65 5315 kind=1
+module meta meta.wasm sha256:8af177c7417b52faa5e234f767de435dfae125771dc7f5ffec8854456ba01da6 680 kind=0
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "nth"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "identity"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "form-count"
+leaf fn 8 "js-nth"
+leaf fn 9 "quote"
+leaf fn 10 "vs.analyzer/reader-accum-new"
+leaf fn 11 "vs.analyzer/eo-subst"
+leaf fn 12 "\x02:refuse"
+leaf fn 13 "identical?"
+leaf fn 14 "vs.analyzer/reader-accum-push"
+leaf fn 15 "vs.analyzer/make-list"
+leaf fn 16 "vs.analyzer/make-vector"
+leaf fn 17 "vs.analyzer/form-set?"
+leaf fn 18 "vs.analyzer/eo-sym-names"
+leaf meta 0 "vs.analyzer/eo-subst"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-subst"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01ps"
+leaf meta 11 "\x01fs"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-any-in?
 inline vs.analyzer/eo-bare-sym-name
 type 1 [:all [t0 t1 t2 t3] [[:Counted t0] [:Seqable t0 t2] [:Seqable t1 t3]] [:fn [[[:any [:no-summary "form-nth"]] t0 t1] [:any [:no-summary "form-nth"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-subst" ["x" "ps" "fs"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :let "nm" [4 :call "vs.analyzer/eo-bare-sym-name" [5 :var "x"]] [6 :let "i" [7 :if [8 :any "no-axiom nil?"] [9 :const -1] [10 :loop [["k" [11 :const 0]]] [12 :if [13 :any "no-axiom <"] [14 :if [15 :any "no-axiom ="] [16 :var "k"] [17 :recur [18 :any "no-axiom +"]]] [19 :const -1]]]] [20 :if [21 :any "no-axiom <"] [22 :var "x"] [23 :any "dom nth"]]]] [24 :if [25 :any "no-axiom form-list?"] [26 :if [27 :if [28 :any "no-axiom <"] [29 :any "no-axiom ="] [30 :const :false]] [31 :var "x"] [32 :loop [["i'1" [33 :const 0]] ["a" [34 :call "vs.analyzer/reader-accum-new"]]] [35 :if [36 :any "no-axiom <"] [37 :let "y" [38 :call "vs.analyzer/eo-subst" [39 :any "no-axiom form-nth"] [40 :var "ps"] [41 :var "fs"]] [42 :if [43 :any "no-axiom ="] [44 :const :kw] [45 :recur [46 :any "no-axiom +"] [47 :call "vs.analyzer/reader-accum-push" [48 :var "a"] [49 :var "y"]]]]] [50 :call "vs.analyzer/make-list" [51 :var "a"]]]]] [52 :if [53 :any "no-axiom form-vector?"] [54 :loop [["i'2" [55 :const 0]] ["a'1" [56 :call "vs.analyzer/reader-accum-new"]]] [57 :if [58 :any "no-axiom <"] [59 :let "y'1" [60 :call "vs.analyzer/eo-subst" [61 :any "no-axiom form-nth"] [62 :var "ps"] [63 :var "fs"]] [64 :if [65 :any "no-axiom ="] [66 :const :kw] [67 :recur [68 :any "no-axiom +"] [69 :call "vs.analyzer/reader-accum-push" [70 :var "a'1"] [71 :var "y'1"]]]]] [72 :call "vs.analyzer/make-vector" [73 :var "a'1"]]]] [74 :if [75 :let "or__0" [76 :any "no-axiom form-map?"] [77 :if [78 :var "or__0"] [79 :var "or__0"] [80 :call "vs.analyzer/form-set?" [81 :var "x"]]]] [82 :if [83 :call "vs.analyzer/eo-any-in?" [84 :call "vs.analyzer/eo-sym-names" [85 :var "x"] [86 :op "vector" []]] [87 :var "ps"]] [88 :const :kw] [89 :var "x"]] [90 :var "x"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

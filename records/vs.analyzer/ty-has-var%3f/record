@@ -2,25 +2,39 @@ vs-record 1
 name vs.analyzer/ty-has-var?
 source src/vs/analyzer.vs
 span sha256:22ef1d64b1a32de6eb7fe6259c9954289e8fdf01aa0c7647dd9c44e523b533c9 910
-module fn fn.wasm sha256:c5763195f1535f537dd61663d0acbe9d98edf33759c49a6955e773dce2449e6f 3458 kind=1
+module fn fn.wasm sha256:f7d907186e40ac09dfe632714c4233e415c810ba1f81edca4e2594670a4d1ed6 3892 kind=1
+module meta meta.wasm sha256:a1141377f29f20abbf64100a3617645cde68ad3f2efd3d0790e3aa2a8be91308 660 kind=0
 leaf fn 0 "string?"
 leaf fn 1 "vs.analyzer/ty-var?"
 leaf fn 2 "vector?"
 leaf fn 3 "nth"
 leaf fn 4 ":named"
-leaf fn 5 "values-equal"
-leaf fn 6 "count"
-leaf fn 7 "vs.analyzer/ty-has-var?"
-leaf fn 8 ":fn"
-leaf fn 9 ":any"
-leaf fn 10 ":struct"
-leaf fn 11 ":key"
-leaf fn 12 ":Call"
-leaf fn 13 ":Arith"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.core/rt-count-raw"
+leaf fn 7 "vs.core/char-count"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.analyzer/ty-has-var?"
+leaf fn 10 ":fn"
+leaf fn 11 ":any"
+leaf fn 12 ":struct"
+leaf fn 13 ":key"
+leaf fn 14 ":Call"
+leaf fn 15 ":Arith"
+leaf meta 0 "vs.analyzer/ty-has-var?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-has-var?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-any-has-var?
 type 1 [:fn [[:none] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-has-var?" ["t"] [1 :if [2 :any "no-axiom string?"] [3 :call "vs.analyzer/ty-var?" [4 :var "t"]] [5 :if [6 :any "no-axiom vector?"] [7 :let "h" [8 :any "dom nth"] [9 :if [10 :any "no-axiom ="] [11 :let "ps" [12 :any "dom nth"] [13 :loop [["i" [14 :const 0]]] [15 :if [16 :any "no-axiom <"] [17 :if [18 :call "vs.analyzer/ty-has-var?" [19 :any "dom nth"]] [20 :const :true] [21 :recur [22 :any "no-axiom +"]]] [23 :const :false]]]] [24 :if [25 :any "no-axiom ="] [26 :loop [["i'1" [27 :const 1]]] [28 :if [29 :any "no-axiom <"] [30 :let "ar" [31 :any "dom nth"] [32 :if [33 :call "vs.analyzer/ty-any-has-var?" [34 :any "dom nth"] [35 :const 0]] [36 :const :true] [37 :if [38 :if [39 :any "no-axiom nil?"] [40 :const :false] [41 :call "vs.analyzer/ty-has-var?" [42 :any "dom nth"]]] [43 :const :true] [44 :if [45 :call "vs.analyzer/ty-has-var?" [46 :any "dom nth"]] [47 :const :true] [48 :recur [49 :any "no-axiom +"]]]]]] [50 :const :false]]] [51 :if [52 :any "no-axiom ="] [53 :const :false] [54 :if [55 :any "no-axiom ="] [56 :const :false] [57 :if [58 :any "no-axiom ="] [59 :const :false] [60 :if [61 :any "no-axiom ="] [62 :if [63 :if [64 :any "no-axiom nil?"] [65 :const :false] [66 :call "vs.analyzer/ty-any-has-var?" [67 :any "dom nth"] [68 :const 0]]] [69 :const :true] [70 :call "vs.analyzer/ty-has-var?" [71 :any "dom nth"]]] [72 :if [73 :any "no-axiom ="] [74 :call "vs.analyzer/ty-any-has-var?" [75 :var "t"] [76 :const 2]] [77 :call "vs.analyzer/ty-any-has-var?" [78 :var "t"] [79 :const 1]]]]]]]]]] [80 :const :false]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

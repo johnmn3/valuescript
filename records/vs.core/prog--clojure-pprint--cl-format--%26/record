@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog--clojure-pprint--cl-format--&
 source src/vs/core.vs
-span sha256:defeb9f3bf306e54bd7a8894aac26c44c59313dc5c559b408757e74eae987506 211
-module fn fn.wasm sha256:e71885d2b04cf1275471d34d3e1d67fe40e87f9745bb2e1a1c128fe950e2c225 863 kind=1
+span sha256:2424fc4956022f46c6478d57a6de2d241b55404a476dc90e2fb9ddd95afd5633 259
+module fn fn.wasm sha256:177e0019a2d95804d9f6b84a404d18eb1032a530492c593be0274d2758b767f1 885 kind=1
+module meta meta.wasm sha256:49e024dbb1a0c104984808ceee6cda94a671948d083f942f2f65df4107097663 698 kind=0
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-vcount"
 leaf fn 2 "vs.core/rt-vslice"
@@ -11,13 +12,24 @@ leaf fn 4 "vs.core/prog--vec--1"
 leaf fn 5 ""
 leaf fn 6 "vs.core/prog-h-clf-run"
 leaf fn 7 "vs.core/rt-nil?"
-leaf fn 8 "values-equal"
+leaf fn 8 "vs.core/num-equals"
 leaf fn 9 "vs.core/rt-nil"
 leaf fn 10 "vs.core/prog-h-pp-to"
+leaf meta 0 "vs.core/prog--clojure-pprint--cl-format--&"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--clojure-pprint--cl-format--&"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-clf
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/rt-seqat"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--clojure-pprint--cl-format--&" ["v"] [1 :let "w" [2 :any "no-axiom vs.core/rt-seqat"] [3 :let "s" [4 :any "no-axiom vs.core/prog-h-clf"] [5 :if [6 :any "no-axiom vs.core/rt-nil?"] [7 :var "s"] [8 :any "no-axiom vs.core/prog-h-pp-to"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

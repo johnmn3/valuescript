@@ -1,15 +1,35 @@
 vs-record 1
 name vs.analyzer/tc-rw-onto
 source src/vs/analyzer.vs
-span sha256:64ba5326596faf21037f00358e7a0a7fe2742fc4f8e1e3c144234b69e661c3dd 191
-module fn fn.wasm sha256:580af13d79812af4da7612ac417895e30d37f25bd0b0577e3f015c5fcf08475a 758 kind=1
+span sha256:d22802b2aa1e0a0c92c569ad65d368993a26c53c7f24bc9e78a3a1cd3398119c 203
+module fn fn.wasm sha256:cd239db6c724ee38dc529d042e25136b2cb3c62e4d3277925af311abbca8e9f5 1569 kind=1
+module meta meta.wasm sha256:1852a69e31d870c88e337454602039ebfacd91eb048134a4a0ca6ce614410fbb 730 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "vs.analyzer/tc-rw"
-leaf fn 3 "vs.analyzer/reader-accum-push"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/tc-rw"
+leaf fn 5 "vs.analyzer/reader-accum-push"
+leaf fn 6 "vs.core/num-add"
+leaf meta 0 "vs.analyzer/tc-rw-onto"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01tc-rw-onto"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01acc"
+leaf meta 10 "\x01x"
+leaf meta 11 "\x01from"
+leaf meta 12 "\x01cx"
+leaf meta 13 "\x01locals"
+leaf meta 14 "\x01ns"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [[:Seqable t1 :string]] [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-new"]] [:or :nil t0] :long t1 t2 [:or :nil t3]] [:any [:no-summary "vs.analyzer/reader-accum-new"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/tc-rw-onto" ["acc" "x" "from" "cx" "locals" "ns"] [1 :let "c" [2 :any "no-axiom form-count"] [3 :loop [["q" [4 :var "from"]] ["acc'1" [5 :var "acc"]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :any "no-axiom +"] [10 :call "vs.analyzer/reader-accum-push" [11 :var "acc'1"] [12 :call "vs.analyzer/tc-rw" [13 :any "no-axiom form-nth"] [14 :var "cx"] [15 :var "locals"] [16 :var "ns"]]]] [17 :var "acc'1"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

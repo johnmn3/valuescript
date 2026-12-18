@@ -1,0 +1,29 @@
+vs-record 1
+name vs.analyzer/caps-fn-head?
+source src/vs/analyzer.vs
+span sha256:8cdceee1e6017061bc7b698b089b875a11ddde63ef59024570e971adf0da85b9 208
+module fn fn.wasm sha256:d4dfd125599d8f81bc4f4c73ac9db32a54031fa31745b8f4cd1dc396e5b39dfd 1083 kind=1
+module meta meta.wasm sha256:d51eb5b4367f04fbab706a2d4cf26d1c2927cd48c5117f19dddd9db9d74ab826 664 kind=0
+leaf fn 0 "form-count"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "fn"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "fn*"
+leaf meta 0 "vs.analyzer/caps-fn-head?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01caps-fn-head?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,13 +2,25 @@ vs-record 1
 name vs.analyzer/num-param-hint-conv
 source src/vs/analyzer.vs
 span sha256:a03244a888aa14e749f31de1703b80f778ec6a95b7251a42019b5c394f45c27c 186
-module fn fn.wasm sha256:6846d2a83eb131b0920100eaf4dfc9af3137480e94b034f45091739a4a8a5bc4 880 kind=1
+module fn fn.wasm sha256:e48c7d746dfb360e8a2c2f4d993a69fb337ebbce6b0b9b17221c3e16110a9e35 902 kind=1
+module meta meta.wasm sha256:34ca9e10c11b8ad94dda9ff9a6558de31b851148736bbe0585feab8c59309d1f 676 kind=0
 leaf fn 0 "long"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "double"
+leaf meta 0 "vs.analyzer/num-param-hint-conv"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01num-param-hint-conv"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [[:Join t0 :nil t1]] [:fn [[t0] [:or :nil :string]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/num-param-hint-conv" ["t"] [1 :let "nm" [2 :if [3 :any "no-axiom reader-symbol?"] [4 :any "no-axiom reader-symbol-name"] [5 :if [6 :any "no-axiom js-string?"] [7 :var "t"] [8 :const nil]]] [9 :if [10 :any "no-axiom ="] [11 :const :other] [12 :if [13 :any "no-axiom ="] [14 :const :other] [15 :const nil]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

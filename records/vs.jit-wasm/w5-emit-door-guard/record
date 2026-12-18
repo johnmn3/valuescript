@@ -2,25 +2,41 @@ vs-record 1
 name vs.jit-wasm/w5-emit-door-guard
 source src/vs/jit_wasm.vs
 span sha256:76f1eae4e068fa66844d1e72aba270324f7cd27302d46f1052ab8ab185dbb30c 831
-module fn fn.wasm sha256:708bbd2b1ac35854b24dcb2e90140799ae2c352915e9bb970beb92013c40cb4a 1426 kind=1
+module fn fn.wasm sha256:5fadc9a26c57ebff8153658f4c2676fbc67832031be67581c52c94ed39a1a4cf 2892 kind=1
+module meta meta.wasm sha256:0013e4538a78bc990e32955591cccb7c414e731f4cf2b514a3a045b3865342ba 704 kind=0
 leaf fn 0 "vs.jit-wasm/w5-door-leaf"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.jit.wasm-builder/if-result-i32"
-leaf fn 3 "vs.jit-wasm/local-windex"
-leaf fn 4 "vs.jit-wasm/w5-emit-door-dbl?"
-leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 6 "vs.jit.wasm-builder/i32-const"
-leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf fn 8 "vs.jit-wasm/w5-emit-door-arr?"
-leaf fn 9 "args"
-leaf fn 10 "vs.jit-wasm/ir-get"
-leaf fn 11 "vs.jit-wasm/ir-count"
-leaf fn 12 "vs.jit-wasm/w5-emit-door-guard"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 4 "vs.jit-wasm/local-windex"
+leaf fn 5 "vs.jit-wasm/w5-emit-door-dbl?"
+leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 7 "vs.jit.wasm-builder/i32-const"
+leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 9 "vs.jit-wasm/w5-emit-door-arr?"
+leaf fn 10 "args"
+leaf fn 11 "vs.jit-wasm/ir-get"
+leaf fn 12 "vs.jit-wasm/ir-count"
+leaf fn 13 "vs.jit-wasm/w5-emit-door-guard"
+leaf fn 14 "vs.core/num-lt"
+leaf meta 0 "vs.jit-wasm/w5-emit-door-guard"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-emit-door-guard"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01node"
+leaf meta 11 "\x01env"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-end"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-emit-door-guard" ["mb" "node" "env"] [1 :let "k" [2 :call "vs.jit-wasm/w5-door-leaf" [3 :var "mb"] [4 :var "node"] [5 :var "env"]] [6 :if [7 :any "no-axiom ="] [8 :const nil] [9 :if [10 :any "no-axiom ="] [11 :let "_" [12 :call "vs.jit.wasm-builder/if-result-i32" [13 :var "mb"]] [14 :let "_'1" [15 :call "vs.jit-wasm/w5-emit-door-dbl?" [16 :var "mb"] [17 :call "vs.jit-wasm/local-windex" [18 :var "mb"] [19 :var "node"]]] [20 :let "_'2" [21 :call "vs.jit.wasm-builder/wasm-buffer-else" [22 :var "mb"]] [23 :let "_'3" [24 :call "vs.jit.wasm-builder/i32-const" [25 :var "mb"] [26 :const 0]] [27 :call "vs.jit.wasm-builder/wasm-buffer-end" [28 :var "mb"]]]]]] [29 :if [30 :any "no-axiom ="] [31 :let "_'4" [32 :call "vs.jit.wasm-builder/if-result-i32" [33 :var "mb"]] [34 :let "_'5" [35 :call "vs.jit-wasm/w5-emit-door-arr?" [36 :var "mb"] [37 :var "node"] [38 :var "env"]] [39 :let "_'6" [40 :call "vs.jit.wasm-builder/wasm-buffer-else" [41 :var "mb"]] [42 :let "_'7" [43 :call "vs.jit.wasm-builder/i32-const" [44 :var "mb"] [45 :const 0]] [46 :call "vs.jit.wasm-builder/wasm-buffer-end" [47 :var "mb"]]]]]] [48 :let "n" [49 :call "vs.jit-wasm/ir-call-argc" [50 :var "node"]] [51 :loop [["i" [52 :const 0]]] [53 :if [54 :any "no-axiom <"] [55 :let "_'8" [56 :call "vs.jit-wasm/w5-emit-door-guard" [57 :var "mb"] [58 :call "vs.jit-wasm/call-arg" [59 :var "node"] [60 :var "i"]] [61 :var "env"]] [62 :recur [63 :any "no-axiom inc"]]] [64 :const nil]]]]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] [:or :keyword :nil]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

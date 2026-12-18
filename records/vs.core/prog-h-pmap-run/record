@@ -1,16 +1,31 @@
 vs-record 1
 name vs.core/prog-h-pmap-run
 source src/vs/core.vs
-span sha256:8526a26c2077892509d7a432c6240bbaf406cbd48becaec96011d3c8c9ccb9ad 183
-module fn fn.wasm sha256:ca434cef50377cc9232a070e3e0dc2d5c8e635c62d3600d60e0ca597f31b38ff 664 kind=1
+span sha256:f107c26b0bbcfb653ade0acd9434fdd7dc0ba6cf5730bb868aba95dc40fa6f84 223
+module fn fn.wasm sha256:2fd23a640b12e919a35ff9b21eb7ee3b477bb2619d9b6426afdcc6fd9796122f 1213 kind=1
+module meta meta.wasm sha256:d6fc259ce652e97cbca4ad75aa13a8d9cf0e9709150ef858927bfa7e2ac23d46 672 kind=0
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/rt-vec0"
-leaf fn 2 "vs.core/rt-seqat"
-leaf fn 3 "vs.core/rt-call1"
-leaf fn 4 "vs.core/rt-vconj-lin"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-seqat"
+leaf fn 4 "vs.core/rt-call1"
+leaf fn 5 "vs.core/rt-vconj-lin"
+leaf fn 6 "vs.core/num-lt"
+leaf meta 0 "vs.core/prog-h-pmap-run"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-pmap-run"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01b"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [[:Counted t1]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-vec0"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-pmap-run" ["f" "b"] [1 :let "n" [2 :any "no-axiom vs.core/rt-vcount"] [3 :loop [["i" [4 :const 0]] ["v" [5 :any "no-axiom vs.core/rt-vec0"]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :any "no-axiom +"] [10 :any "no-axiom vs.core/rt-vconj-lin"]] [11 :var "v"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

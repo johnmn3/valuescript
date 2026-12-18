@@ -1,0 +1,50 @@
+vs-record 1
+name vs.analyzer/pl-cursor
+source src/vs/analyzer.vs
+span sha256:2456bfbef14be63da002cc62cb41b972838ab624a9ba6b2e890cb05d7fd0f169 229
+module fn fn.wasm sha256:6248e81b77fed6db430dfc1f59f5c2f296835fdc1eb20783c46d185b039ccdca 3208 kind=1
+module meta meta.wasm sha256:65a8fc1aa5958854a7276113bd5e198a914fe99fa3d1c4968ba173a67582d974 699 kind=0
+leaf fn 0 "vs.analyzer/pl-mode"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "VS_PIPE"
+leaf fn 6 "System/getenv"
+leaf fn 7 "0"
+leaf fn 8 "reset!"
+leaf fn 9 "vs.analyzer/pl-range-parts"
+leaf fn 10 "form-count"
+leaf fn 11 "js-nth"
+leaf fn 12 "iterate"
+leaf fn 13 "vs.analyzer/f1-core-head?"
+leaf fn 14 "vs.analyzer/accumulator-2"
+leaf fn 15 "vs.analyzer/make-vector"
+leaf fn 16 "vs.core/num-lt"
+leaf fn 17 "mapcat"
+leaf fn 18 "gen"
+leaf fn 19 "dispatch"
+leaf fn 20 "range"
+leaf meta 0 "vs.analyzer/pl-cursor"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01pl-cursor"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01ks"
+leaf meta 11 "\x01locals"
+leaf meta 12 "\x01ns"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline vs.analyzer/pl-gen-parts
+inline vs.analyzer/pl-has-kind?
+inline vs.analyzer/pl-on?
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] :string]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

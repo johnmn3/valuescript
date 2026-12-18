@@ -2,21 +2,22 @@ vs-record 1
 name vs.analyzer/eo-purity
 source src/vs/analyzer.vs
 span sha256:237b5ccd22f03ebaade0ef0cd809d874e1b9c3d9f94662915ddea9c44cd3e238 561
-module fn fn.wasm sha256:278b71a7bbf1f92f0a3e6eb254b15b813b20b9a3b5dcb155aebfab86a0797dea 2637 kind=1
+module fn fn.wasm sha256:bac107b262e531f0db80a03b1558f63706a432cd9d58b8636800d1faccf722b5 2036 kind=1
+module meta meta.wasm sha256:e44b2b4fd2a3f8c7b3d4d4ad8cd22ee7491b33e8083478469d612789dd849e1c 661 kind=0
 leaf fn 0 "\x02:labels"
 leaf fn 1 "get"
-leaf fn 2 "values-equal"
-leaf fn 3 "alloc"
-leaf fn 4 "read-cell"
-leaf fn 5 "write-cell"
-leaf fn 6 "throw"
-leaf fn 7 "io"
-leaf fn 8 "spawn"
-leaf fn 9 "any"
-leaf fn 10 "keyword"
-leaf fn 11 "contains?"
-leaf fn 12 "unknown"
-leaf fn 13 "count"
+leaf fn 2 "alloc"
+leaf fn 3 "read-cell"
+leaf fn 4 "write-cell"
+leaf fn 5 "throw"
+leaf fn 6 "io"
+leaf fn 7 "spawn"
+leaf fn 8 "any"
+leaf fn 9 "keyword"
+leaf fn 10 "contains?"
+leaf fn 11 "unknown"
+leaf fn 12 "vs.core/rt-count-raw"
+leaf fn 13 "vs.core/char-count"
 leaf fn 14 "impure"
 leaf fn 15 "\x02:write-cell"
 leaf fn 16 "\x02:throw"
@@ -26,10 +27,21 @@ leaf fn 19 "\x02:any"
 leaf fn 20 "\x02:read-cell"
 leaf fn 21 "\x02:latent"
 leaf fn 22 "pure"
+leaf meta 0 "vs.analyzer/eo-purity"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-purity"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01effect"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-label-name
 type 1 [:all [t0 t1 t2 t3] [[:Counted t1] [:Counted t2] [:Get t0 [:key :labels] t3] [:Get t0 [:key :latent] t1] [:Join :nil t3 t2]] [:fn [[[:or :nil t0]] :string]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-purity" ["effect"] [1 :let "ls" [2 :if [3 :any "no-axiom nil?"] [4 :const nil] [5 :any "dom get"]] [6 :let "known" [7 :loop [["i" [8 :const 0]] ["k" [9 :const 0]]] [10 :if [11 :any "no-axiom <"] [12 :recur [13 :any "no-axiom +"] [14 :if [15 :any "no-axiom contains?"] [16 :any "no-axiom +"] [17 :var "k"]]] [18 :var "k"]]] [19 :if [20 :any "no-axiom nil?"] [21 :const :other] [22 :if [23 :any "no-axiom <"] [24 :const :other] [25 :if [26 :let "or__0" [27 :any "no-axiom contains?"] [28 :if [29 :var "or__0"] [30 :var "or__0"] [31 :let "or__1" [32 :any "no-axiom contains?"] [33 :if [34 :var "or__1"] [35 :var "or__1"] [36 :let "or__2" [37 :any "no-axiom contains?"] [38 :if [39 :var "or__2"] [40 :var "or__2"] [41 :any "no-axiom contains?"]]]]]]] [42 :const :other] [43 :if [44 :let "or__0'1" [45 :any "no-axiom contains?"] [46 :if [47 :var "or__0'1"] [48 :var "or__0'1"] [49 :any "no-axiom contains?"]]] [50 :const :other] [51 :if [52 :any "no-axiom <"] [53 :const :other] [54 :const :other]]]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

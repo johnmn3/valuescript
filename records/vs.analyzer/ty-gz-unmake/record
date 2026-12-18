@@ -2,18 +2,36 @@ vs-record 1
 name vs.analyzer/ty-gz-unmake
 source src/vs/analyzer.vs
 span sha256:8b9f261606963329e9df065d92e291ca03cdc7d79a7032771d9fb4278c3a640a 900
-module fn fn.wasm sha256:cf742db6a2bd17a7238a7326c32bfa16e3c13af8e71a98797305bfcbdc281fb2 1765 kind=1
+module fn fn.wasm sha256:32cb62a3362a71c56db2ac4801bb443d4fea5608f3bee3c001c98fd6aeeb42f7 1987 kind=1
+module meta meta.wasm sha256:f05698481ccc9eba4152a601ed869749f25e0bdb00e8f2eb43c6f27d52de988c 690 kind=0
 leaf fn 0 "nth"
-leaf fn 1 "count"
-leaf fn 2 "get"
-leaf fn 3 "assoc"
-leaf fn 4 "vs.core/rt-vec-lit"
-leaf fn 5 "conj"
-leaf fn 6 "identity"
-leaf fn 7 "dissoc"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "get"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/num-sub"
+leaf fn 7 "assoc"
+leaf fn 8 "vs.core/rt-vec-lit"
+leaf fn 9 "conj"
+leaf fn 10 "identity"
+leaf fn 11 "dissoc"
+leaf meta 0 "vs.analyzer/ty-gz-unmake"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-gz-unmake"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01st"
+leaf meta 10 "\x01ov"
+leaf meta 11 "\x01wat"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28] [[:Arith :sub t6 :long t7] [:Assoc t5 t11 t7 t12] [:Assoc t8 t9 :boolean t10] [:Conj t13 t9 t14] [:Counted t15] [:Counted t1] [:Dissoc t5 t11 t16] [:Get t2 t11 [:or :nil t15]] [:Get t5 t11 [:or :nil t6]] [:Get t8 t9 t17] [:Join [:tuple t3 t4] [:tuple t8 t13] t28] [:Join t18 t8 t8] [:Join t19 t13 t13] [:Join t20 t12 t21] [:Join t21 t16 t5] [:Join t22 t23 t3] [:Join t24 t23 t4] [:Join t25 t3 t26] [:Join t25 t4 t27] [:Join t25 t5 t20] [:Join t26 t3 t22] [:Join t27 t4 t24] [:Join t3 t10 t18] [:Join t4 t14 t19] [:Seqable t0 t25] [:Seqable t1 t11] [:Seqable t15 t9] [:Seqable t28 t23]] [:fn [[t0 t1 t2] [:tuple t3 t4 t5]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-gz-unmake" ["st" "ov" "wat"] [1 :loop [["j" [2 :const 0]] ["dead" [3 :any "dom nth"]] ["q" [4 :any "dom nth"]] ["prod" [5 :any "dom nth"]]] [6 :if [7 :any "no-axiom <"] [8 :let "v" [9 :any "dom nth"] [10 :let "c0" [11 :any "dom get"] [12 :if [13 :any "no-axiom nil?"] [14 :recur [15 :any "no-axiom +"] [16 :var "dead"] [17 :var "q"] [18 :var "prod"]] [19 :if [20 :any "no-axiom <"] [21 :recur [22 :any "no-axiom +"] [23 :var "dead"] [24 :var "q"] [25 :any "no-axiom assoc"]] [26 :let "ws" [27 :any "dom get"] [28 :let "dq" [29 :if [30 :any "no-axiom nil?"] [31 :op "vector" ["any" "any"] [32 :var "dead"] [33 :var "q"]] [34 :loop [["i" [35 :const 0]] ["d" [36 :var "dead"]] ["qq" [37 :var "q"]]] [38 :if [39 :any "no-axiom <"] [40 :let "k2" [41 :any "dom nth"] [42 :if [43 :any "no-axiom nil?"] [44 :recur [45 :any "no-axiom +"] [46 :any "no-axiom assoc"] [47 :any "conj-receiver"]] [48 :recur [49 :any "no-axiom +"] [50 :var "d"] [51 :var "qq"]]]] [52 :op "vector" ["any" "any"] [53 :var "d"] [54 :var "qq"]]]]] [55 :recur [56 :any "no-axiom +"] [57 :any "dom nth"] [58 :any "dom nth"] [59 :any "no-axiom dissoc"]]]]]]]] [60 :op "vector" ["any" "any" "any"] [61 :var "dead"] [62 :var "q"] [63 :var "prod"]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

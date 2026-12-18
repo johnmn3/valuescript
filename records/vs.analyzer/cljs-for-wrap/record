@@ -1,28 +1,44 @@
 vs-record 1
 name vs.analyzer/cljs-for-wrap
 source src/vs/analyzer.vs
-span sha256:ef2da5eff1a360ffd4778a05b01fdbb20a08bc8c4e640ed2c9a77b4e75ad799e 437
-module fn fn.wasm sha256:07f994492a95d8ae0be087b90692071a0c6cfe3d1bd0f001341185ea85f35362 1381 kind=1
+span sha256:f35aadeed0cf5d121c67916bcf72d347766c9b839ff89da1c38aa90972ce1732 497
+module fn fn.wasm sha256:aaa8d9e127bc856224c0a9b3e78b52bef4e63eb261db0f5c38f88ef90ca65e5c 2212 kind=1
+module meta meta.wasm sha256:dad56db146a8a994d1766ca576feeacbd7ceb73e61a5c5466397f70afcedb31e 695 kind=0
 leaf fn 0 "js-length"
-leaf fn 1 "js-nth"
-leaf fn 2 "vs.analyzer/cljs-for-wrap"
-leaf fn 3 "let"
-leaf fn 4 "values-equal"
-leaf fn 5 "cljs.core"
-leaf fn 6 "vs.reader-host/sym"
-leaf fn 7 "vs.analyzer/reader-accum-new"
-leaf fn 8 "vs.analyzer/reader-accum-push"
-leaf fn 9 "vs.analyzer/make-list"
-leaf fn 10 "when"
-leaf fn 11 "if"
-leaf fn 12 "vs.analyzer/reader-symbol"
-leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-ge"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.analyzer/cljs-for-wrap"
+leaf fn 5 "let"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "cljs.core"
+leaf fn 8 "vs.reader-host/sym"
+leaf fn 9 "vs.analyzer/reader-accum-new"
+leaf fn 10 "vs.analyzer/reader-accum-push"
+leaf fn 11 "vs.analyzer/make-list"
+leaf fn 12 "when"
+leaf fn 13 "if"
+leaf fn 14 "vs.analyzer/reader-symbol"
+leaf fn 15 "vs.core/num-add"
+leaf meta 0 "vs.analyzer/cljs-for-wrap"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cljs-for-wrap"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mods"
+leaf meta 10 "\x01j"
+leaf meta 11 "\x01inner"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/accumulator-4
 type 1 [:all [t0 t1] [] [:fn [[t0 :long t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 typed 0 any,long,any>any fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cljs-for-wrap" ["mods" "j" "inner"] [1 :if [2 :any "no-axiom >="] [3 :var "inner"] [4 :let "m" [5 :any "no-axiom js-nth"] [6 :let "k" [7 :any "no-axiom js-nth"] [8 :let "more" [9 :call "vs.analyzer/cljs-for-wrap" [10 :var "mods"] [11 :any "no-axiom +"] [12 :var "inner"]] [13 :if [14 :any "no-axiom ="] [15 :call "vs.analyzer/make-list" [16 :call "vs.analyzer/accumulator-3" [17 :call "vs.reader-host/sym" [18 :const :other] [19 :const :other]] [20 :any "no-axiom js-nth"] [21 :var "more"]]] [22 :if [23 :any "no-axiom ="] [24 :call "vs.analyzer/make-list" [25 :call "vs.analyzer/accumulator-4" [26 :call "vs.analyzer/reader-symbol" [27 :const :other]] [28 :any "no-axiom js-nth"] [29 :var "more"] [30 :call "vs.analyzer/make-list" [31 :call "vs.analyzer/reader-accum-new"]]]] [32 :var "more"]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

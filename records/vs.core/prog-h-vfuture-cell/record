@@ -1,14 +1,26 @@
 vs-record 1
 name vs.core/prog-h-vfuture-cell
 source src/vs/core.vs
-span sha256:d1ff1ca0affaad814ca2c161fdb39dd90ae7412bc6b05a6655ac0da6bbc95eca 60
+span sha256:0aa51f951b3eb14ca256e4fedf74d411fcdcfed27466263e3b035bb92c0c9a66 68
 module fn fn.wasm sha256:20d662ff3b8b09397d297c11f3aa6d5782fa847c75fe265e5473e35e35b27142 385 kind=1
+module meta meta.wasm sha256:f9a9a77b6559f9a0e32814b00a2e13dc46f2079d6ba4462294a5a7f10732251b 669 kind=0
 leaf fn 0 "\x02:cell"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/-c2-get3"
+leaf meta 0 "vs.core/prog-h-vfuture-cell"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-vfuture-cell"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01vf"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-vfuture-cell" ["vf"] [1 :any "no-axiom vs.core/-c2-get3"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

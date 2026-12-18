@@ -2,16 +2,32 @@ vs-record 1
 name vs.jit-wasm/w5-mul-k
 source src/vs/jit_wasm.vs
 span sha256:a18ee89ea282c8032b1903cfa6ae037da25838a89136fa50ef54c599a4822c26 90
-module fn fn.wasm sha256:89b3ad7bc92885297113616e1a0494b2688866c24642cdb711dd56c53b5cbbfb 663 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "args"
-leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "value"
+module fn fn.wasm sha256:e293ba8b9042f5021b6845e59213da8890f4363b9d26bfd0adfd0f7224e81a4a 1279 kind=1
+module meta meta.wasm sha256:3f59eed2e3f1d40def558ff6895aa4902b2ad0e87b4acc6ea0df78f729b380d3 682 kind=0
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "value"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-equals"
+leaf meta 0 "vs.jit-wasm/w5-mul-k"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-mul-k"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01i"
+leaf meta 11 "\x01ks"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-lit-int
-type 1 [:all [t0 t1 t2 t3] [[:Arith :add t3 :double :long] [:Join t1 :long t3]] [:fn [[[:or :nil t0] t1 t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-mul-k" ["node" "i" "ks"] [1 :if [2 :any "no-axiom <"] [3 :const 0] [4 :call "vs.jit-wasm/ir-lit-int" [5 :call "vs.jit-wasm/call-arg" [6 :var "node"] [7 :if [8 :any "no-axiom ="] [9 :var "i"] [10 :const 0]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2 t3] [[:Join t1 :long t3]] [:fn [[[:or :nil t0] t1 t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

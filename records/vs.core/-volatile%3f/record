@@ -1,13 +1,25 @@
 vs-record 1
 name vs.core/-volatile?
 source src/vs/core.vs
-span sha256:417bde695572cc2ff92c7ba3d14f4c8c19a9cc9b585f2c4de03125b997908f1c 92
+span sha256:4f5123417e38eae997399c53f36ef152a046f5b6ca6b3f672fd6c753348f8b35 108
 module fn fn.wasm sha256:ba9ded2c21d4bba95fd548ff241df4d24b8128fdf6b1fc2ca7bfabf5fafbe7f2 598 kind=1
+module meta meta.wasm sha256:2d01ce99e2c7812365500111978fbced5f90620d1927664dc20f0866a977c5e2 650 kind=0
 leaf fn 0 "js/kr.runtime_volatile_p"
 leaf fn 1 "vs.core/num-long"
+leaf meta 0 "vs.core/-volatile?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-volatile?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/-volatile?" ["x"] [1 :if [2 :op "=" ["raw" "raw"] [3 :const 1] [4 :op "long" ["raw"] [5 :any "op call"]]] [6 :const :true] [7 :const :false]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,25 +2,41 @@ vs-record 1
 name vs.macros/case-check-dupes
 source src/vs/macros.vs
 span sha256:57aa03cf7da30dbe23ee5383916bf90929e8d772b886528047a19cbb2f3e4cc1 388
-module fn fn.wasm sha256:a6dfd9ba295df8fecda10044c179118fd67f1b6c83a4f83b9383fa5962b63bc2 2304 kind=1
+module fn fn.wasm sha256:a033090aa0ffb9f999a1c5fbad16e56b80d12950d6bc81795c878f0d3c9299ea 10977 kind=1
+module meta meta.wasm sha256:2729b2ce5efa196b10b1a5ec37f6fe49c2fa3e2c3e6fdc2362798f84ec410331 685 kind=0
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.form-runtime/isVector"
 leaf fn 2 "vs.form-runtime/isList"
 leaf fn 3 "vs.form-runtime/formCount"
-leaf fn 4 "vs.macros/-fnth"
-leaf fn 5 "vs.kernel-collections/reader_accum_push"
-leaf fn 6 "vs.form-runtime/makeVector"
-leaf fn 7 "vs.macros/case-const-eq?"
-leaf fn 8 "Duplicate case test constant: "
-leaf fn 9 "vs.macros/case-const-text"
-leaf fn 10 "str"
-leaf fn 11 "vs.reader/reader-error!"
-leaf fn 12 "vs.macros/-form-conj"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.macros/-fnth"
+leaf fn 6 "vs.kernel-collections/reader_accum_push"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.form-runtime/makeVector"
+leaf fn 9 "vs.macros/case-const-eq?"
+leaf fn 10 "vs.reader/reader-error!"
+leaf fn 11 "lookup-value"
+leaf fn 12 "Duplicate case test constant: "
+leaf fn 13 "vs.macros/case-const-text"
+leaf fn 14 "str"
+leaf fn 15 "vs.macros/-form-conj"
+leaf meta 0 "vs.macros/case-check-dupes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01case-check-dupes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01clauses"
+leaf meta 10 "\x01np"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-vec0
 inline vs.macros/case-see
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/case-check-dupes" ["clauses" "np"] [1 :loop [["i" [2 :const 0]] ["seen" [3 :call "vs.macros/-vec0"]]] [4 :if [5 :any "no-axiom <"] [6 :let "t" [7 :call "vs.macros/-fnth" [8 :var "clauses"] [9 :var "i"]] [10 :recur [11 :any "no-axiom +"] [12 :if [13 :call "vs.form-runtime/isList" [14 :var "t"]] [15 :let "m" [16 :call "vs.form-runtime/formCount" [17 :var "t"]] [18 :loop [["j" [19 :const 0]] ["s2" [20 :var "seen"]]] [21 :if [22 :any "no-axiom <"] [23 :recur [24 :any "no-axiom +"] [25 :call "vs.macros/case-see" [26 :var "s2"] [27 :call "vs.macros/-fnth" [28 :var "t"] [29 :var "j"]]]] [30 :var "s2"]]]] [31 :call "vs.macros/case-see" [32 :var "seen"] [33 :var "t"]]]]] [34 :var "seen"]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

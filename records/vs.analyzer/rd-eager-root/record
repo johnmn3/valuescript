@@ -2,31 +2,45 @@ vs-record 1
 name vs.analyzer/rd-eager-root
 source src/vs/analyzer.vs
 span sha256:d81464a19fded2f29795da92468fb611fb606324b389b7f04288e031645b82c4 341
-module fn fn.wasm sha256:38912d01b2430f0ae1b6fe0c6c622d5dc78523510312410357e61911d25bddcc 1510 kind=1
+module fn fn.wasm sha256:5dee1b435db47564a3be3a5ac266a69a0d4b64ee53e5fcc7303429faf696922c 2153 kind=1
+module meta meta.wasm sha256:19934acda8a936e43fe6ac59b0cad89a253b0acf175e05ebfe26d6d17aba962c 680 kind=0
 leaf fn 0 "vs.analyzer/rd-em-has?"
 leaf fn 1 "vs.analyzer/rd-em-shadow?"
 leaf fn 2 "mapv"
 leaf fn 3 "vs.reader-host/sym"
 leaf fn 4 "vs.analyzer/f1-qname"
 leaf fn 5 "clojure.core/mapv"
-leaf fn 6 "values-equal"
+leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "vs.analyzer/rd-trace-mode"
 leaf fn 8 "lookup-value"
 leaf fn 9 "deref"
-leaf fn 10 "VS_ROW_TRACE"
-leaf fn 11 "System/getenv"
-leaf fn 12 "1"
-leaf fn 13 "reset!"
-leaf fn 14 "VS_ROW_TRACE "
-leaf fn 15 "EAGERMAP: a whole-realizing consumer's lazy map reads as mapv"
-leaf fn 16 "str"
-leaf fn 17 "println"
-leaf fn 18 "vs.analyzer/rd-em-walk"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "VS_ROW_TRACE"
+leaf fn 12 "System/getenv"
+leaf fn 13 "1"
+leaf fn 14 "reset!"
+leaf fn 15 "VS_ROW_TRACE "
+leaf fn 16 "EAGERMAP: a whole-realizing consumer's lazy map reads as mapv"
+leaf fn 17 "str"
+leaf fn 18 "println"
+leaf fn 19 "vs.analyzer/rd-em-walk"
+leaf meta 0 "vs.analyzer/rd-eager-root"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rd-eager-root"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-direct-sym
 inline vs.analyzer/rd-trace!
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/rd-eager-root" ["form" "ns"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :call "vs.analyzer/rd-em-has?" [5 :var "form"] [6 :var "ns"]] [7 :const :false]] [8 :if [9 :call "vs.analyzer/rd-em-shadow?" [10 :var "form"]] [11 :const nil] [12 :if [13 :any "no-axiom ="] [14 :let "_" [15 :call "vs.analyzer/rd-trace!" [16 :const :other]] [17 :call "vs.analyzer/rd-em-walk" [18 :var "form"] [19 :var "ns"]]] [20 :const nil]]] [21 :const nil]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

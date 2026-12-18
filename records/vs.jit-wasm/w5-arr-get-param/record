@@ -2,22 +2,36 @@ vs-record 1
 name vs.jit-wasm/w5-arr-get-param
 source src/vs/jit_wasm.vs
 span sha256:1e2ab71c499666b250e9029202153baa4f1c013b7240462653f30143dab6e982 277
-module fn fn.wasm sha256:bc4a665a7311122b4c4880f29389a9f1b8d9c1d1fc3a2363e35ee4e35f3a1fe5 1444 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:01c3085b881da6014693e1e30b3ba4b583d385ae8caddd7c5156c12fa6e5187f 1753 kind=1
+module meta meta.wasm sha256:bc8962014eed91e9860a172c4ac99ed4569365ce754b0a7361c4672df13fb37b 682 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/ir-get"
 leaf fn 3 "vs.jit-wasm/ir-count"
-leaf fn 4 "vs.jit-wasm/uni-callee-name"
-leaf fn 5 "vs.jit-wasm/w5-aget-name?"
-leaf fn 6 "slot"
-leaf fn 7 "greater-or-equal"
-leaf fn 8 "less-than"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.jit-wasm/uni-callee-name"
+leaf fn 6 "vs.jit-wasm/w5-aget-name?"
+leaf fn 7 "slot"
+leaf fn 8 "vs.core/num-ge"
+leaf fn 9 "vs.core/num-lt"
+leaf meta 0 "vs.jit-wasm/w5-arr-get-param"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-arr-get-param"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01n"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-guard-param-local?
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-arr-get-param" ["a" "n"] [1 :if [2 :let "and__0" [3 :any "no-axiom ="] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom ="] [8 :if [9 :var "and__1"] [10 :call "vs.jit-wasm/w5-aget-name?" [11 :call "vs.jit-wasm/uni-callee-name" [12 :var "a"]]] [13 :var "and__1"]]] [14 :var "and__0"]]] [15 :let "p" [16 :call "vs.jit-wasm/call-arg" [17 :var "a"] [18 :const 0]] [19 :if [20 :call "vs.jit-wasm/w5-guard-param-local?" [21 :var "p"] [22 :var "n"]] [23 :var "p"] [24 :const nil]]] [25 :const nil]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

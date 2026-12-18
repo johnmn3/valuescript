@@ -1,22 +1,38 @@
 vs-record 1
 name vs.analyzer/ksr-arm-val
 source src/vs/analyzer.vs
-span sha256:1f26829826643dde7df8077c605bdf611e6a52440e89c0d38a583f3183f9affb 351
-module fn fn.wasm sha256:9901e62d009c71bdc6c4fcd3047ba2335cf8684785574cf372c9af55d7596e25 1455 kind=1
+span sha256:d1f3ed676a5eaa7d16dc279db768c63111e3cc2f8f5ea30e1f73f48f804ad50d 399
+module fn fn.wasm sha256:ffb9c7152afc8abab20386e93d8a7bc57e10a40e93484151b0165b15126d224c 1650 kind=1
+module meta meta.wasm sha256:d40384c33ecb6df2aab24f46c5ca8981a2cafade18dfdff748b2efa64cc89da8 687 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "let"
 leaf fn 4 "vs.analyzer/reader-symbol"
 leaf fn 5 "vs.analyzer/make-vector"
 leaf fn 6 "vs.analyzer/reader-accum-new"
-leaf fn 7 "vs.analyzer/reader-accum-push"
-leaf fn 8 "vs.analyzer/accumulator-3"
-leaf fn 9 "vs.analyzer/make-list"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "vs.analyzer/reader-accum-push"
+leaf fn 10 "vs.analyzer/accumulator-3"
+leaf fn 11 "vs.analyzer/make-list"
+leaf meta 0 "vs.analyzer/ksr-arm-val"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ksr-arm-val"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01r"
+leaf meta 10 "\x01base"
+leaf meta 11 "\x01p"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-acc-from
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "form-nth"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ksr-arm-val" ["r" "base" "p"] [1 :let "rb" [2 :any "no-axiom form-nth"] [3 :let "v" [4 :any "no-axiom form-nth"] [5 :if [6 :any "no-axiom ="] [7 :var "v"] [8 :call "vs.analyzer/make-list" [9 :call "vs.analyzer/accumulator-3" [10 :call "vs.analyzer/reader-symbol" [11 :const :other]] [12 :call "vs.analyzer/make-vector" [13 :call "vs.analyzer/f1-acc-from" [14 :call "vs.analyzer/make-vector" [15 :var "rb"]] [16 :any "no-axiom form-count"] [17 :any "no-axiom form-count"]]] [18 :var "v"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

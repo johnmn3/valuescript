@@ -2,16 +2,30 @@ vs-record 1
 name vs.analyzer/ty-bare
 source src/vs/analyzer.vs
 span sha256:5cfd7b8dd350ce39319327b68c503a7379d9bbe0b17a7d909ad3e80c97b5d27e 132
-module fn fn.wasm sha256:8ed28beb3811b44775c934e18bb2dc60d575ef95f564fea68d80bf7c29bb3728 699 kind=1
+module fn fn.wasm sha256:ef42cd94507f79c3f4bd68d6c9210cbbdecaf5d8e34f92b147c56785b57ed0be 952 kind=1
+module meta meta.wasm sha256:94c83827baad9de78d6c3de1cec14ec5e7fd07b1b5d62cc1de172edc2efebe96 655 kind=0
 leaf fn 0 "string?"
 leaf fn 1 "clojure.core/"
-leaf fn 2 "count"
-leaf fn 3 "subs"
-leaf fn 4 "values-equal"
+leaf fn 2 "vs.core/rt-count-raw"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "vs.core/rt-text-subs3"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.core/rt-text-subs2"
+leaf meta 0 "vs.analyzer/ty-bare"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-bare"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01name"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-starts?
-type 1 [:fn [[:string] :string]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-bare" ["name"] [1 :if [2 :call "vs.analyzer/ty-starts?" [3 :var "name"] [4 :const :other]] [5 :any "no-axiom subs"] [6 :var "name"]]]
-cost none :callee 2
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/rt-text-subs2"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

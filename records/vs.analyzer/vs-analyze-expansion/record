@@ -1,40 +1,48 @@
 vs-record 1
 name vs.analyzer/vs-analyze-expansion
 source src/vs/analyzer.vs
-span sha256:de7d992c524b19043737111a31ed8297f002528b7dca3a6a685debcb84c7ac2b 855
-module fn fn.wasm sha256:8e71e97369b60f84f72eba9fd9a417e27957a8531a24f37d2f99d7138572e07e 2860 kind=1
-leaf fn 0 "declare"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.analyzer-scope/nsc-lang?"
-leaf fn 3 "form-count"
+span sha256:fd655ba65dedcb35709694c97ec84bc1182b1d5ee5c6c71ec5d1270f3f245d1d 743
+module fn fn.wasm sha256:a8617c8a4590699efdde615c3a83d71558ffad6cc9c0629b1ed9000f7e3922ac 4051 kind=1
+module meta meta.wasm sha256:f0227428f78a6a97f44f011fa55635f17cff58ddcf9472463bfa77a0a22c31a4 751 kind=0
+leaf fn 0 "vs.analyzer/def-meta-kind"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "vs.analyzer/def-meta-form"
 leaf fn 4 "vs.analyzer-scope/nsc-name"
-leaf fn 5 "js-nth"
-leaf fn 6 "vs.analyzer/cljs-spelled"
-leaf fn 7 "vs.analyzer/ns-add-def"
-leaf fn 8 "/"
-leaf fn 9 "str"
-leaf fn 10 "vs.analyzer/__vs-internId"
-leaf fn 11 "vs.analyzer/reader-accum-new"
-leaf fn 12 "vs.analyzer/form-vec"
-leaf fn 13 "vs.analyzer/def-meta-kind"
-leaf fn 14 "lookup-value"
-leaf fn 15 "deref"
-leaf fn 16 "vs.analyzer/def-meta-form"
-leaf fn 17 "defn"
-leaf fn 18 "reset!"
-leaf fn 19 "defmulti"
-leaf fn 20 "vs.analyzer/defmulti-meta-form"
-leaf fn 21 "defn-"
-leaf fn 22 "vs.analyzer/defn-meta-form"
-leaf fn 23 "vs.analyzer-scope/nsc-mark-private!"
-leaf fn 24 "vs.analyzer/apply-macro"
-leaf fn 25 "vs.analyzer/rt-loc-macro"
-leaf fn 26 "vs.analyzer/vs-analyze"
+leaf fn 5 "declare"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "defn"
+leaf fn 9 "reset!"
+leaf fn 10 "defmulti"
+leaf fn 11 "vs.analyzer/defmulti-meta-form"
+leaf fn 12 "defn-"
+leaf fn 13 "vs.analyzer/defn-meta-form"
+leaf fn 14 "js-nth"
+leaf fn 15 "vs.analyzer-scope/nsc-mark-private!"
+leaf fn 16 "vs.analyzer/apply-macro"
+leaf fn 17 "vs.analyzer/rt-loc-macro"
+leaf fn 18 "vs.analyzer/vs-analyze"
+leaf meta 0 "vs.analyzer/vs-analyze-expansion"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-analyze-expansion"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bn"
+leaf meta 10 "\x01form"
+leaf meta 11 "\x01scope"
+leaf meta 12 "\x01ns"
+leaf meta 13 "\x01opts"
+leaf meta 14 "\x01hn"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/user-def-meta?
-inline vs.analyzer/vs-declare-lang
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join [:or :nil t2] :boolean t5] [:Join [:or :nil t3] :nil t6] [:Join t4 :nil [:or :nil t0]]] [:fn [[t0 [:any [:no-summary "form-nth"]] [:or :nil t1] [:or :nil t2] [:or :nil t3] t4] [:any [:no-summary "vs.analyzer/make-do-node"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-analyze-expansion" ["bn" "form" "scope" "ns" "opts" "hn"] [1 :if [2 :let "and__0" [3 :any "no-axiom ="] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :var "ns"] [8 :if [9 :var "and__1"] [10 :call "vs.analyzer-scope/nsc-lang?" [11 :var "ns"]] [12 :var "and__1"]]] [13 :var "and__0"]]] [14 :call "vs.analyzer/vs-declare-lang" [15 :var "form"] [16 :var "ns"]] [17 :let "pk" [18 :any "dom deref"] [19 :let "pf" [20 :any "dom deref"] [21 :let "k" [22 :if [23 :call "vs.analyzer/user-def-meta?" [24 :var "ns"]] [25 :if [26 :any "no-axiom ="] [27 :const :other] [28 :const :other]] [29 :const nil]] [30 :let "_" [31 :any "dom reset!"] [32 :let "_'1" [33 :any "dom reset!"] [34 :let "_pm" [35 :if [36 :let "and__0'1" [37 :any "no-axiom ="] [38 :if [39 :var "and__0'1"] [40 :var "ns"] [41 :var "and__0'1"]]] [42 :call "vs.analyzer-scope/nsc-mark-private!" [43 :var "ns"] [44 :any "no-axiom reader-symbol-name"]] [45 :const nil]] [46 :let "r" [47 :call "vs.analyzer/vs-analyze" [48 :call "vs.analyzer/rt-loc-macro" [49 :call "vs.analyzer/apply-macro" [50 :var "bn"] [51 :var "form"]] [52 :var "form"] [53 :var "hn"]] [54 :var "scope"] [55 :var "ns"] [56 :var "opts"]] [57 :let "_'2" [58 :any "dom reset!"] [59 :let "_'3" [60 :any "dom reset!"] [61 :var "r"]]]]]]]]]]]]
-cost none :any 3
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t0] :boolean t3] [:Join [:or :nil t1] :nil t4] [:Join [:or :nil t2] :nil [:or :nil :string]]] [:fn [[[:or :nil :string] [:any [:interop "undefined"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

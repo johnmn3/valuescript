@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/sq-concat
 source src/vs/analyzer.vs
-span sha256:35bab7b2be56e04ee52638299fceb1ff19e4c07b939a32e83e1a408bca501f81 328
-module fn fn.wasm sha256:955379fa4277d6b90902b1e23b7b07b82accf94b591989a61be4d024a9059693 907 kind=1
+span sha256:a41ffa40229ee91b95c217cefc205fa19e8c0d473b9525a6d4f83e412fdc1f2f 364
+module fn fn.wasm sha256:ca5e953a140fe11a6875be1d3263c90a9c89c9b4d63fd957e16c1e1c37232e69 1161 kind=1
+module meta meta.wasm sha256:2a07c9295a5c182886cbbb0aa99b7a3b3808f8a33b2622d995851821cc047773 698 kind=0
 leaf fn 0 "seq"
 leaf fn 1 "clojure.core"
 leaf fn 2 "vs.reader-host/sym"
@@ -12,13 +13,29 @@ leaf fn 5 "vs.analyzer/reader-accum-push"
 leaf fn 6 "vs.analyzer/sq-parts"
 leaf fn 7 "vs.analyzer/make-list"
 leaf fn 8 "form-count"
-leaf fn 9 "js-nth"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "js-nth"
+leaf meta 0 "vs.analyzer/sq-concat"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sq-concat"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01gs"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/mx-acc-onto
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 t1 [:any [:no-summary "vs.analyzer/reader-accum-new"]]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/sq-concat" ["f" "scope" "ns" "gs"] [1 :call "vs.analyzer/make-list" [2 :call "vs.analyzer/accumulator-2" [3 :call "vs.reader-host/sym" [4 :const :other] [5 :const :other]] [6 :call "vs.analyzer/make-list" [7 :call "vs.analyzer/mx-acc-onto" [8 :call "vs.analyzer/accumulator-1" [9 :call "vs.reader-host/sym" [10 :const :other] [11 :const :other]]] [12 :call "vs.analyzer/make-list" [13 :call "vs.analyzer/sq-parts" [14 :var "f"] [15 :var "scope"] [16 :var "ns"] [17 :var "gs"]]] [18 :const 0] [19 :any "no-axiom form-count"]]]]]]
-cost none :callee 3
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t0 [:any [:no-summary "vs.analyzer/reader-accum-new"]]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

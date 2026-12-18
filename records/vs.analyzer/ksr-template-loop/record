@@ -1,28 +1,42 @@
 vs-record 1
 name vs.analyzer/ksr-template-loop
 source src/vs/analyzer.vs
-span sha256:714835289fa22f153eca5ebf35a0a930c615bb42a7d184068072a9aef678f17d 3080
-module fn fn.wasm sha256:4751634416a42cc858e64fc0e216f900b93eb1f91abe4c5666e10df43c8ef8c6 4785 kind=1
+span sha256:8ff3f5fa3fe2c1dd38214c00441e4906411d7580a509cdc8f0361ae499c66aa1 3248
+module fn fn.wasm sha256:83fb4b3b04318e1bc67523d32019c01717eaa5b970114247827348382bf5f334 5866 kind=1
+module meta meta.wasm sha256:ecd9a4757f4ec00fff0dd0553f4b24a2f4955733a9c2f4fd88e3f3de02e353a6 676 kind=0
 leaf fn 0 "vs.analyzer/ksr-template"
 leaf fn 1 "js-nth"
-leaf fn 2 "form-count"
-leaf fn 3 "\x02:twice-defined"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.analyzer/ksr-defn-parts"
-leaf fn 6 "vs.analyzer/reader-accum-new"
-leaf fn 7 "vs.analyzer/make-vector"
-leaf fn 8 "vs.analyzer/accumulator-3"
-leaf fn 9 "vs.analyzer/reader-accum-push"
-leaf fn 10 "name"
-leaf fn 11 "keys"
-leaf fn 12 "as"
-leaf fn 13 "vs.analyzer/accumulator-1"
-leaf fn 14 "vs.analyzer/accumulator-2"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "form-count"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "\x02:twice-defined"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.analyzer/ksr-defn-parts"
+leaf fn 8 "vs.analyzer/reader-accum-new"
+leaf fn 9 "vs.analyzer/make-vector"
+leaf fn 10 "vs.analyzer/accumulator-3"
+leaf fn 11 "vs.analyzer/reader-accum-push"
+leaf fn 12 "name"
+leaf fn 13 "keys"
+leaf fn 14 "as"
+leaf fn 15 "vs.analyzer/accumulator-1"
+leaf fn 16 "vs.analyzer/accumulator-2"
+leaf meta 0 "vs.analyzer/ksr-template-loop"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ksr-template-loop"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01entry"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ksr-acc-cat
 inline vs.analyzer/ksr-vec-has?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ksr-template-loop" ["entry"] [1 :let "t" [2 :call "vs.analyzer/ksr-template" [3 :var "entry"]] [4 :if [5 :any "no-axiom nil?"] [6 :if [7 :any "no-axiom nil?"] [8 :const nil] [9 :let "flags" [10 :any "no-axiom form-nth"] [11 :if [12 :if [13 :any "no-axiom nil?"] [14 :const :false] [15 :call "vs.analyzer/ksr-vec-has?" [16 :var "flags"] [17 :const :kw]]] [18 :const nil] [19 :let "parts" [20 :call "vs.analyzer/ksr-defn-parts" [21 :any "no-axiom form-nth"]] [22 :let "params" [23 :if [24 :any "no-axiom nil?"] [25 :const nil] [26 :any "no-axiom form-nth"]] [27 :let "body" [28 :if [29 :any "no-axiom nil?"] [30 :const nil] [31 :any "no-axiom form-nth"]] [32 :if [33 :if [34 :any "no-axiom nil?"] [35 :const :false] [36 :any "no-axiom ="]] [37 :let "p0" [38 :any "no-axiom form-nth"] [39 :if [40 :any "no-axiom reader-symbol?"] [41 :call "vs.analyzer/make-vector" [42 :call "vs.analyzer/reader-accum-push" [43 :call "vs.analyzer/accumulator-3" [44 :var "p0"] [45 :const nil] [46 :call "vs.analyzer/make-vector" [47 :call "vs.analyzer/reader-accum-new"]]] [48 :var "body"]]] [49 :if [50 :any "no-axiom form-map?"] [51 :let "kl" [52 :loop [["j" [53 :const 0]] ["names" [54 :call "vs.analyzer/reader-accum-new"]] ["as" [55 :const nil]] ["bad" [56 :const :false]]] [57 :if [58 :any "no-axiom <"] [59 :let "k" [60 :any "no-axiom form-nth"] [61 :let "v" [62 :any "no-axiom form-nth"] [63 :if [64 :let "and__0" [65 :any "no-axiom reader-keyword?"] [66 :if [67 :var "and__0"] [68 :any "no-axiom ="] [69 :var "and__0"]]] [70 :recur [71 :any "no-axiom +"] [72 :call "vs.analyzer/ksr-acc-cat" [73 :var "names"] [74 :var "v"]] [75 :var "as"] [76 :var "bad"]] [77 :if [78 :let "and__0'1" [79 :any "no-axiom reader-keyword?"] [80 :if [81 :var "and__0'1"] [82 :any "no-axiom ="] [83 :var "and__0'1"]]] [84 :recur [85 :any "no-axiom +"] [86 :var "names"] [87 :var "v"] [88 :var "bad"]] [89 :recur [90 :any "no-axiom +"] [91 :var "names"] [92 :var "as"] [93 :const :true]]]]]] [94 :call "vs.analyzer/make-vector" [95 :call "vs.analyzer/accumulator-3" [96 :call "vs.analyzer/make-vector" [97 :var "names"]] [98 :var "as"] [99 :var "bad"]]]]] [100 :if [101 :let "or__0" [102 :any "no-axiom form-nth"] [103 :if [104 :var "or__0"] [105 :var "or__0"] [106 :any "no-axiom nil?"]]] [107 :const nil] [108 :let "names'1" [109 :any "no-axiom form-nth"] [110 :call "vs.analyzer/make-vector" [111 :call "vs.analyzer/reader-accum-push" [112 :call "vs.analyzer/accumulator-3" [113 :any "no-axiom form-nth"] [114 :const nil] [115 :call "vs.analyzer/make-vector" [116 :loop [["q" [117 :const 0]] ["a" [118 :call "vs.analyzer/reader-accum-new"]]] [119 :if [120 :any "no-axiom <"] [121 :recur [122 :any "no-axiom +"] [123 :call "vs.analyzer/reader-accum-push" [124 :var "a"] [125 :call "vs.analyzer/make-vector" [126 :call "vs.analyzer/accumulator-2" [127 :any "no-axiom form-nth"] [128 :call "vs.analyzer/make-vector" [129 :call "vs.analyzer/accumulator-1" [130 :any "no-axiom reader-keyword"]]]]]]] [131 :var "a"]]]]] [132 :var "body"]]]]]] [133 :const nil]]]] [134 :const nil]]]]]]]] [135 :var "t"]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

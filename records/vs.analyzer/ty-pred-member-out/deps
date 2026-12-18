@@ -1,5 +1,6 @@
-=
+clojure.core/merge
 conj
+list
 nth
 reduce
 some?
@@ -13,5 +14,10 @@ vs.analyzer/ty-named-put
 vs.analyzer/ty-row-out
 vs.analyzer/ty-rows
 vs.analyzer/ty-vmap
+vs.core/num-equals
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core

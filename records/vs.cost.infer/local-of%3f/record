@@ -1,0 +1,31 @@
+vs-record 1
+name vs.cost.infer/local-of?
+source src/vs/cost/infer.vs
+span sha256:b2ad0d38d81e3f997646eab789618efec958b6b419cd6b72b6ad1c49dd3cf50b 73
+module fn fn.wasm sha256:cfe394853044c20dd1752e3294ff7e08a651c42a170e26f4ca01a638c50000ed 543 kind=1
+module meta meta.wasm sha256:53fc98ddbfb7e03c287bb1f797f79bd0031887d4aa7bbfa3c61185e52457ffa0 734 kind=0
+leaf fn 0 "\x02:local"
+leaf fn 1 "first"
+leaf fn 2 "identical?"
+leaf fn 3 "second"
+leaf fn 4 "vs.core/num-equals"
+leaf meta 0 "vs.cost.infer/local-of?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01local-of?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01slot"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2] [[:Seqable t0 t2]] [:fn [[t0 t1] :boolean]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,6 +1,12 @@
->
-count
+clojure.core/merge
+list
 vs.analyzer/long-str-chunk
 vs.analyzer/long-string-node
 vs.analyzer/make-literal-node
+vs.core/byte-count
+vs.core/num-gt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

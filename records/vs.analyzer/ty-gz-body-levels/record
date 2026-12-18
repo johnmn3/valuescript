@@ -2,15 +2,29 @@ vs-record 1
 name vs.analyzer/ty-gz-body-levels
 source src/vs/analyzer.vs
 span sha256:233822ed41a10ce3261fd628e45f25c3bd18cd932d9cc2fd3702761734a60ab2 227
-module fn fn.wasm sha256:922b5adb39b1eb8581ab9bb25e27d6fe7e91bf12a105a817df7dacb79178cd29 633 kind=1
+module fn fn.wasm sha256:9eecf2740b39a3c9cc6ecfb3b0f2a0c71a5908f47258b9ef13768f90acc83677 771 kind=1
+module meta meta.wasm sha256:a8fde85050d04a4c686a3fb1b6ff658a3f87f4fbc936ada68914585b7061aeb4 676 kind=0
 leaf fn 0 "vs.core/rt-kvmap-own"
-leaf fn 1 "count"
-leaf fn 2 "nth"
-leaf fn 3 "assoc"
-leaf fn 4 "vs.core/rt-supersede"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "nth"
+leaf fn 5 "assoc"
+leaf fn 6 "vs.core/rt-supersede"
+leaf meta 0 "vs.analyzer/ty-gz-body-levels"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-gz-body-levels"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01bvars"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 t1]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-gz-body-levels" ["bvars"] [1 :loop [["i" [2 :const 0]] ["m" [3 :op "map" []]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :any "no-axiom assoc"]] [9 :var "m"]]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

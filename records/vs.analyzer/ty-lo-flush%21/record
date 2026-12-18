@@ -3,6 +3,7 @@ name vs.analyzer/ty-lo-flush!
 source src/vs/analyzer.vs
 span sha256:c0094e5d3f2244ee3d2b292b2dde1a9891c7a56a4620fff8e25d58a00275e614 291
 module fn fn.wasm sha256:fc3a1fc9c8dd133af9686762a6c6084e2e468a9161d931ebe45da446e6f5b55c 877 kind=1
+module meta meta.wasm sha256:c1f4a02e9c0c6367655684ed10d44bef16aa3b05922e94e5a642ffbc5c0fc1ac 646 kind=0
 leaf fn 0 "vs.analyzer/ty-lo2"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -14,9 +15,19 @@ leaf fn 7 "vs.analyzer/ty-int-lt"
 leaf fn 8 "make-fn-value"
 leaf fn 9 "vs.analyzer/ty-msort"
 leaf fn 10 "vs.analyzer/ty-lo-merge"
+leaf meta 0 "vs.analyzer/ty-lo-flush!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-lo-flush!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any :ambiguous]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-lo-flush!" [] [1 :let "bag" [2 :any "dom deref"] [3 :if [4 :any "no-axiom some?"] [5 :let "_" [6 :any "dom reset!"] [7 :let "st" [8 :any "dom deref"] [9 :if [10 :any "no-axiom some?"] [11 :any "dom reset!"] [12 :const nil]]]] [13 :const nil]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,19 +2,36 @@ vs-record 1
 name vs.macros/-f1-mentions?
 source src/vs/macros.vs
 span sha256:c06c5869e85f15a92699b56efb1de3fdbe48b1ffc4a952a9ebca6ce649f19f49 309
-module fn fn.wasm sha256:f8f6b1085db5d59edaf5b15ba4f62b5cc0a2b45a62bc93106ba06da94166b6af 1827 kind=1
+module fn fn.wasm sha256:e8d49d0ecf088ec280aead85d3c455a42a06e31fe1c87dcf662f4b92433a8151 2402 kind=1
+module meta meta.wasm sha256:02d056d6f1aac971da7bed0b74ab23184789a68cb34280874a93a7e95524e112 732 kind=0
 leaf fn 0 "vs.macros/-strict-eq"
 leaf fn 1 "vs.form-runtime/isList"
 leaf fn 2 "vs.form-runtime/isVector"
 leaf fn 3 "vs.reader-host/isSet"
 leaf fn 4 "vs.form-runtime/formCount"
-leaf fn 5 "vs.macros/-fnth"
-leaf fn 6 "vs.macros/-f1-mentions?"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.macros/-fnth"
+leaf fn 7 "vs.macros/-f1-mentions?"
+leaf fn 8 "vs.core/num-lt"
+leaf meta 0 "vs.macros/-f1-mentions?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-f1-mentions?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01nm"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-coll-form?
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[[:any [:interop "undefined"]] t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-f1-mentions?" ["f" "nm"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :let "and__0" [4 :any "no-axiom nil?"] [5 :if [6 :var "and__0"] [7 :call "vs.macros/-val-eq" [8 :any "no-axiom reader-symbol-name"] [9 :var "nm"]] [10 :var "and__0"]]] [11 :if [12 :call "vs.macros/-coll-form?" [13 :var "f"]] [14 :let "n" [15 :call "vs.form-runtime/formCount" [16 :var "f"]] [17 :loop [["i" [18 :const 0]]] [19 :if [20 :any "no-axiom <"] [21 :if [22 :call "vs.macros/-f1-mentions?" [23 :call "vs.macros/-fnth" [24 :var "f"] [25 :var "i"]] [26 :var "nm"]] [27 :const :true] [28 :recur [29 :any "no-axiom +"]]] [30 :const :false]]]] [31 :const :false]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

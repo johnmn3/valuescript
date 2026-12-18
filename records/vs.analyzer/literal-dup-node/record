@@ -2,27 +2,45 @@ vs-record 1
 name vs.analyzer/literal-dup-node
 source src/vs/analyzer.vs
 span sha256:c87a0e0b0bbbf8e4657faaf669cb677b6766915396cf280b087a4436657df10d 312
-module fn fn.wasm sha256:02ed65f609236cda354e1f5bd2978f250b152d91b022d270805eadf0abf93ecf 1902 kind=1
+module fn fn.wasm sha256:69b18a8218bfdbe9b1247e5f6967b82550d75a1da8b39afa59fa66a63f2a5752 4716 kind=1
+module meta meta.wasm sha256:4be6459f0b7933e1742c6f1322dc38bb20d0f3a58b6470f7cc81dc4e042d5687 732 kind=0
 leaf fn 0 "vs.analyzer/cljs-lowering?"
 leaf fn 1 "vs.analyzer/user-def-meta?"
 leaf fn 2 "form-count"
-leaf fn 3 "js-nth"
-leaf fn 4 "vs.analyzer/mx="
-leaf fn 5 "identity"
-leaf fn 6 "java.lang.IllegalArgumentException"
-leaf fn 7 "Duplicate key: "
-leaf fn 8 "vs.analyzer/vs-form-to-string"
-leaf fn 9 "str"
-leaf fn 10 "vs.analyzer/ns-op-throw"
-leaf fn 11 "vs.analyzer/vs-analyze"
-leaf fn 12 "vs.core/rt-lng-bits"
-leaf fn 13 "vs.core/num-double"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "js-nth"
+leaf fn 6 "vs.analyzer/mx="
+leaf fn 7 "identity"
+leaf fn 8 "java.lang.IllegalArgumentException"
+leaf fn 9 "Duplicate key: "
+leaf fn 10 "vs.analyzer/vs-form-to-string"
+leaf fn 11 "str"
+leaf fn 12 "vs.analyzer/ns-op-throw"
+leaf fn 13 "vs.analyzer/vs-analyze"
+leaf fn 14 "vs.core/num-add"
+leaf fn 15 "vs.core/num-double"
+leaf meta 0 "vs.analyzer/literal-dup-node"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01literal-dup-node"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01step"
+leaf meta 11 "\x01scope"
+leaf meta 12 "\x01ns"
+leaf meta 13 "\x01opts"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/literal-dup-key
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil t1] :boolean t4] [:Join [:or :nil t2] :nil t5]] [:fn [[:string :long [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:or :nil t3]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t0] :boolean t3] [:Join [:or :nil t1] :nil t4]] [:fn [[[:any :call-any] :long [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0] [:or :nil t1]] [:or :nil t2]]]]
 typed 0 any,long,any,any,any>any fn$t0
 typed 1 any,double,any,any,any>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/literal-dup-node" ["form" "step" "scope" "ns" "opts"] [1 :let "d" [2 :if [3 :if [4 :call "vs.analyzer/cljs-lowering?" [5 :var "ns"]] [6 :const :true] [7 :any "no-axiom not"]] [8 :const nil] [9 :call "vs.analyzer/literal-dup-key" [10 :var "form"] [11 :var "step"]]] [12 :if [13 :any "no-axiom nil?"] [14 :const nil] [15 :call "vs.analyzer/vs-analyze" [16 :call "vs.analyzer/ns-op-throw" [17 :const :other] [18 :any "str of other than a text and a raw number"]] [19 :var "scope"] [20 :var "ns"] [21 :var "opts"]]]]]
-cost none :callee 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

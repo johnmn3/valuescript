@@ -1,19 +1,33 @@
 vs-record 1
 name vs.core/task-call
 source src/vs/core.vs
-span sha256:e03e649a763546c820523bfdb1987140b21b41451e68f7484947f6e03aefce05 336
-module fn fn.wasm sha256:3c4200400f88c478c1d17a8574e5d85327fc260e0b42aaefef9b06611995dbda 996 kind=1
+span sha256:c60135bd7c2127f5e872f2a9a3e6599b315689fb3a80e6798d4ce4140c1d7279 432
+module fn fn.wasm sha256:5e0b940a271c6e6a02d2eae26378bc86547e476e56c030c3b3e58e70e152d241 2085 kind=1
+module meta meta.wasm sha256:0f520fe90ce3d9122a827491e153a204be7948ce49448d1df638782589208a01 663 kind=0
 leaf fn 0 "vs.core/rt-vcount"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.core/rt-call0"
-leaf fn 3 "vs.core/rt-seqat"
-leaf fn 4 "vs.core/rt-call1"
-leaf fn 5 "vs.core/rt-call2"
-leaf fn 6 "vs.core/rt-call3"
-leaf fn 7 "vs.core/rt-calln"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/rt-call0"
+leaf fn 4 "vs.core/rt-seqat"
+leaf fn 5 "vs.core/rt-call1"
+leaf fn 6 "vs.core/rt-call2"
+leaf fn 7 "vs.core/rt-call3"
+leaf fn 8 "vs.core/rt-calln"
+leaf meta 0 "vs.core/task-call"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01task-call"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01args"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [[:Counted t1]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-call0"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/task-call" ["f" "args"] [1 :let "n" [2 :any "no-axiom vs.core/rt-vcount"] [3 :if [4 :any "no-axiom ="] [5 :any "no-axiom vs.core/rt-call0"] [6 :if [7 :any "no-axiom ="] [8 :any "no-axiom vs.core/rt-call1"] [9 :if [10 :any "no-axiom ="] [11 :any "no-axiom vs.core/rt-call2"] [12 :if [13 :any "no-axiom ="] [14 :any "no-axiom vs.core/rt-call3"] [15 :any "no-axiom vs.core/rt-calln"]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

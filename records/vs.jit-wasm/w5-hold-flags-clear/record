@@ -2,24 +2,41 @@ vs-record 1
 name vs.jit-wasm/w5-hold-flags-clear
 source src/vs/jit_wasm.vs
 span sha256:1989d629446b86c6529b9d14376805f093f85a51521fe090e2b215ef2d0e7dcd 146
-module fn fn.wasm sha256:e89c76962a2c30763772cd5223e267bfb30b899c4f906a52473638c5f6463798 3166 kind=1
+module fn fn.wasm sha256:04f28b3ed7a19102f244af3d294c177ddbd98ed68ce6321bf8555baca39960ee 10095 kind=1
+module meta meta.wasm sha256:b30694ac4be9bce8793848bb1cb778886a03d2c1e4c14874baa32eba0a3f7a41 705 kind=0
 leaf fn 0 "vs.jit-wasm/-ACC-CAP0"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.jit-wasm/-ACC-VEC-TK"
 leaf fn 3 "vs.jit-wasm/frame-create"
 leaf fn 4 "vs.jit-wasm/-ACCB-TK"
-leaf fn 5 "values-equal"
-leaf fn 6 "greater-or-equal"
-leaf fn 7 "vs.jit-wasm/emit-gap"
-leaf fn 8 "nth"
-leaf fn 9 "vs.jit-wasm/-acc-append"
-leaf fn 10 "conj"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-ge"
+leaf fn 8 "vs.jit-wasm/emit-gap"
+leaf fn 9 "nth"
+leaf fn 10 "vs.jit-wasm/-acc-append"
+leaf fn 11 "vs.core/num-inc"
+leaf fn 12 "conj"
+leaf fn 13 "vs.core/num-lt"
+leaf meta 0 "vs.jit-wasm/w5-hold-flags-clear"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-hold-flags-clear"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01flags"
+leaf meta 10 "\x01i"
+leaf meta 11 "\x01nb"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/-vempty
 inline vs.jit-wasm/-vnth
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t3] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Seqable [:or :nil t0] t5]] [:fn [[[:or :nil t0] t1 t2] [:or :nil t3]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-hold-flags-clear" ["flags" "i" "nb"] [1 :loop [["k" [2 :const 0]] ["out" [3 :call "vs.jit-wasm/-vempty"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom inc"] [8 :call "vs.jit-wasm/-vconj" [9 :var "out"] [10 :if [11 :any "no-axiom ="] [12 :const 0] [13 :call "vs.jit-wasm/-vnth" [14 :var "flags"] [15 :var "k"]]]]] [16 :var "out"]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

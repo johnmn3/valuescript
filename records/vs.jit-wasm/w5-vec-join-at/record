@@ -2,27 +2,44 @@ vs-record 1
 name vs.jit-wasm/w5-vec-join-at
 source src/vs/jit_wasm.vs
 span sha256:23427a11e6025596c4ee7096cfc38b0ef4bc05979c607c4b91c23c0f70b83084 186
-module fn fn.wasm sha256:fb932ace2d7102146a2b3840cb330177ef0e715e50ae0bb2119de975766cc99a 4627 kind=1
+module fn fn.wasm sha256:875b6468bd1093f19f9e7d9283e8218029e43b4e2696fe71e71e39cfe30499f4 9608 kind=1
+module meta meta.wasm sha256:461ac179e782c76f77def0901540d5f53120e32d25d86bdb06b26f43f513833d 691 kind=0
 leaf fn 0 "vs.jit-wasm/-ACC-CAP0"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.jit-wasm/-ACC-VEC-TK"
 leaf fn 3 "vs.jit-wasm/frame-create"
 leaf fn 4 "vs.jit-wasm/-ACCB-TK"
-leaf fn 5 "values-equal"
-leaf fn 6 "count"
-leaf fn 7 "greater-or-equal"
-leaf fn 8 "vs.jit-wasm/emit-gap"
-leaf fn 9 "nth"
-leaf fn 10 "vs.jit-wasm/w5-join-skip"
-leaf fn 11 "vs.jit-wasm/-acc-append"
-leaf fn 12 "conj"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.core/char-count"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.core/num-ge"
+leaf fn 10 "vs.jit-wasm/emit-gap"
+leaf fn 11 "nth"
+leaf fn 12 "vs.jit-wasm/w5-join-skip"
+leaf fn 13 "vs.jit-wasm/-acc-append"
+leaf fn 14 "vs.core/num-inc"
+leaf fn 15 "conj"
+leaf meta 0 "vs.jit-wasm/w5-vec-join-at"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-vec-join-at"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "\x01i"
+leaf meta 11 "\x01mt"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vempty
 inline vs.jit-wasm/-vnth
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t3] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t5]] [:fn [[[:or :nil t0] t1 t2] [:or :nil t3]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-vec-join-at" ["v" "i" "mt"] [1 :loop [["k" [2 :const 0]] ["out" [3 :call "vs.jit-wasm/-vempty"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom inc"] [8 :call "vs.jit-wasm/-vconj" [9 :var "out"] [10 :if [11 :any "no-axiom ="] [12 :call "vs.jit-wasm/w5-join-skip" [13 :call "vs.jit-wasm/-vnth" [14 :var "v"] [15 :var "k"]] [16 :var "mt"]] [17 :call "vs.jit-wasm/-vnth" [18 :var "v"] [19 :var "k"]]]]] [20 :var "out"]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

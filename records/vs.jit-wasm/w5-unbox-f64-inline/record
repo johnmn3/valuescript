@@ -3,12 +3,24 @@ name vs.jit-wasm/w5-unbox-f64-inline
 source src/vs/jit_wasm.vs
 span sha256:b95bdacbd568c8e667bcadbccb793261f0f49df43e2db45d5c7a06e40f754a17 293
 module fn fn.wasm sha256:4247ea86f6420777b9ed0f460e047b169e4f5b52adc644de5ce322fbfc73ffbb 479 kind=1
+module meta meta.wasm sha256:a9f015bc6604eea3817a5304c7310ea6985a4bb43a8592e80d87f7f7d360d4ad 677 kind=0
 leaf fn 0 "vs.jit.wasm-builder/i32-const"
 leaf fn 1 "vs.jit.wasm-builder/i32-add"
 leaf fn 2 "vs.jit.wasm-builder/wasm-buffer-byte"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-unbox-f64-inline" ["mb"] [1 :let "_" [2 :call "vs.jit.wasm-builder/i32-const" [3 :var "mb"] [4 :const 16]] [5 :let "_'1" [6 :call "vs.jit.wasm-builder/i32-add" [7 :var "mb"]] [8 :let "_'2" [9 :call "vs.jit.wasm-builder/wasm-buffer-byte" [10 :var "mb"] [11 :const 43]] [12 :let "_'3" [13 :call "vs.jit.wasm-builder/wasm-buffer-byte" [14 :var "mb"] [15 :const 3]] [16 :call "vs.jit.wasm-builder/wasm-buffer-byte" [17 :var "mb"] [18 :const 0]]]]]]]
-cost none :callee 2
+leaf meta 0 "vs.jit-wasm/w5-unbox-f64-inline"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-unbox-f64-inline"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0] :keyword]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

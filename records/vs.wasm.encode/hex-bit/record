@@ -2,15 +2,39 @@ vs-record 1
 name vs.wasm.encode/hex-bit
 source src/vs/wasm/encode.vs
 span sha256:3130697ac6d1a3cb20a9414dac2cf7c32c0cfa5b761ce2c91bf96288ca162432 439
-module fn fn.wasm sha256:0be78feea85d38d6eecc920b8d51cfcb76e19d1c38a8a52c6b07d4feb782d515 1009 kind=1
-leaf fn 0 "vs.core/rt-str-byte-at"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/num-double"
+module fn fn.wasm sha256:227fb56c28add84428b6e4438897279c2c3aa289d2102be851e335455e973198 2438 kind=1
+module meta meta.wasm sha256:8fe7519e8bdf9dd59a04fc271394f5f1e4185b12066f23a69c7ad2759167302d 934 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/rt-str-byte-at"
+leaf fn 2 "vs.core/num-le"
+leaf fn 3 "vs.core/num-sub"
+leaf fn 4 "vs.core/num-bnot"
+leaf fn 5 "vs.core/num-gt"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "vs.core/num-add"
+leaf fn 8 "vs.core/num-double"
+leaf meta 0 "vs.wasm.encode/hex-bit"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01hex-bit"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "bit i of the 64-bit value whose hex text is s (`0x` and n digits, as wabt reads an i64.const: two's complement),\x0a   bit 63 standing for every bit past it"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01s"
+leaf meta 12 "\x01n"
+leaf meta 13 "\x01i"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add :long t3 t4] [:Arith :sub t1 :long t5] [:Arith :sub t5 :long t3] [:Join :long t2 :long]] [:fn [[t0 t1 t2] :long]]]
 typed 0 any,long,any>long fn$t0
 typed 1 any,double,any>long fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/hex-bit" ["s" "n" "i"] [1 :let "i'1" [2 :if [3 :any "no-axiom >"] [4 :const 63] [5 :var "i"]] [6 :let "d" [7 :any "no-axiom -"] [8 :if [9 :any "no-axiom <"] [10 :const 0] [11 :let "c" [12 :any "no-axiom vs.core/rt-str-byte-at"] [13 :let "v" [14 :if [15 :any "no-axiom <="] [16 :any "no-axiom -"] [17 :if [18 :any "no-axiom <="] [19 :any "no-axiom -"] [20 :any "no-axiom -"]]] [21 :any "no-axiom bit-and"]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

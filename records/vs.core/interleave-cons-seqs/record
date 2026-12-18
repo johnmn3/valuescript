@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/interleave-cons-seqs
 source src/vs/core.vs
-span sha256:b8d7f44cc41e26901171ca62836439f52901a46864ffdc1781c9cd677e84352f 239
+span sha256:7682a62d50bb66c50bb9314489111cd9a1c336b6caefa62530ecd211c58e9cb2 255
 module fn fn.wasm sha256:02be9063f0818588be005e70835a3146c237b38bf4c46953853896174170ca7c 1448 kind=1
+module meta meta.wasm sha256:dbfaf4d610ef287dd0f366d2bd926ab2f4c11ed96849d44cb7a095f0866aa2cb 671 kind=0
 leaf fn 0 "vs.core/coll-node-first"
 leaf fn 1 "vs.core/vs-seq"
 leaf fn 2 "vs.core/rt-var?"
@@ -18,10 +19,21 @@ leaf fn 11 "vs.core/coll-node?"
 leaf fn 12 "vs.core/cons-rest"
 leaf fn 13 "vs.core/interleave-cons-seqs"
 leaf fn 14 "vs.core/cons-cell"
+leaf meta 0 "vs.core/interleave-cons-seqs"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01interleave-cons-seqs"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01cs"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/node-seq
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/cons-cell"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/interleave-cons-seqs" ["cs"] [1 :if [2 :any "no-axiom nil?"] [3 :const nil] [4 :any "no-axiom vs.core/cons-cell"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

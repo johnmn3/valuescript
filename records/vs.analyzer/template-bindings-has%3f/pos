@@ -1,6 +1,10 @@
 == fn
 vs-pos 1 relative
-b0+11 2 1 47 1 76 vs.analyzer/template-bindings-index
-b0+507 2 1 41 1 77
-b0+562 2 1 36 1 78
-b0+643 0 0 0 0 0
+b0+116 2 1 47 1 76 vs.analyzer/template-bindings-index
+b0+1047 2 1 41 1 77
+b0+1102 2 1 36 1 78
+b0+1183 0 0 0 0 0
+b0+1184 2 1 47 1 76 vs.analyzer/template-bindings-index
+b0+1857 2 1 41 1 77
+b0+1912 2 1 36 1 78
+b0+1993 0 0 0 0 0

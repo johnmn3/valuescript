@@ -1,10 +1,11 @@
 vs-record 1
 name vs.core/prog-h-lztakenth
 source src/vs/core.vs
-span sha256:813d7d4de7199692fb10c2b85ca421b4b885bd0967e0aa23abe7317b17a27b62 232
+span sha256:f11eaf46e95751e34d490902cac709892c5f2ad425ef3129037c4627e49c016f 248
 module fn fn.wasm sha256:117a6cad4f5c61c80ac7a2fa9cf369c3d669a5b06c46f64be89f6ff069af905c 415 kind=1
 module clo-ba73385d02ce1ddf clo-ba73385d02ce1ddf.wasm sha256:cae61ededa535c807fd58ee4c2e58f3e93699094ccdb35594f5d07ec96986969 930 kind=1 cid=clo-ba73385d02ce1ddf capc=2 argc=0
-module clo-543710f21e3ee9d9 clo-543710f21e3ee9d9.wasm sha256:aaeb783bce84d13cc469de3d4b6966b3fd4bbdc9e516abc25c2971b4f8456964 726 kind=1 cid=clo-543710f21e3ee9d9 capc=2 argc=0
+module clo-543710f21e3ee9d9 clo-543710f21e3ee9d9.wasm sha256:d9bee3a4929adb7ccedb714f4567c09b49ac5b5376c64a9f91e8e53dd3ae64d5 1333 kind=1 cid=clo-543710f21e3ee9d9 capc=2 argc=0
+module meta meta.wasm sha256:e35a1c7934550d02ea31ff774c5f111c368bc3ed877c75a5a942a4639599cc12 674 kind=0
 leaf fn 0 "clo-ba73385d02ce1ddf"
 leaf fn 1 "vs.core/lazy-seq*"
 leaf clo-ba73385d02ce1ddf 0 "vs.core/prog--seq"
@@ -19,11 +20,25 @@ leaf clo-ba73385d02ce1ddf 8 "vs.core/frame-create"
 leaf clo-543710f21e3ee9d9 0 "vs.core/prog--seq"
 leaf clo-543710f21e3ee9d9 1 "vs.core/rt-nil?"
 leaf clo-543710f21e3ee9d9 2 "vs.core/prog--rest"
+leaf clo-543710f21e3ee9d9 3 "vs.core/rt-lng-bits"
+leaf clo-543710f21e3ee9d9 4 "vs.core/num-lt"
+leaf meta 0 "vs.core/prog-h-lztakenth"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-lztakenth"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "\x01x"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-cell
 inline vs.core/prog-h-lzdropstep
 type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/frame-create"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-lztakenth" ["n" "x"] [1 :any "no-axiom vs.core/lazy-seq*"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

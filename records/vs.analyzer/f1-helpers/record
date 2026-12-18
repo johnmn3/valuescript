@@ -3,10 +3,11 @@ name vs.analyzer/f1-helpers
 source src/vs/analyzer.vs
 span sha256:a1fbf99a3770f4d1155ad33e45d2fbf24c3102c8fa2d61930f2442830a29d727 27
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
+module meta meta.wasm sha256:75ecb15512e80633de020d68963ea95ee261720f358b2cdab1e82deafc4ca797 412 kind=0
 leaf value 0 "atom"
+leaf meta 0 "vs.analyzer/f1-helpers"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom :nil]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f1-helpers" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

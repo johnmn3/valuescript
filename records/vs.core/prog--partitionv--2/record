@@ -1,13 +1,26 @@
 vs-record 1
 name vs.core/prog--partitionv--2
 source src/vs/core.vs
-span sha256:b01f6cff612294c522db8702ea72c5a6c5e7e54ce7e19759c5bc33f5cdd2709f 67
+span sha256:b8e29ca66859a3eeb3e21936386d96ea3a49a59388c8d977dba70f23b57c105b 75
 module fn fn.wasm sha256:34b4806e73b79c1b02420e7cf8e0dd664182af8ea15c952a0005487ce822d94e 384 kind=1
+module meta meta.wasm sha256:7f1c7a30c43ddb0bcda5396c07935b7ddd3f34788a8d92116dac06453cb1ae2c 680 kind=0
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-partitionv"
+leaf meta 0 "vs.core/prog--partitionv--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--partitionv--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "\x01c"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/frame-create"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--partitionv--2" ["n" "c"] [1 :any "no-axiom vs.core/prog-h-partitionv"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

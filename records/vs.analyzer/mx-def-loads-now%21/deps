@@ -1,3 +1,5 @@
+clojure.core/merge
+list
 nil?
 reset!
 vs.analyzer/meta-form-macro?
@@ -5,5 +7,9 @@ vs.analyzer/mx-var-flag?
 vs.analyzer/mx-var-of
 vs.analyzer/reader-symbol-meta-form
 vs.analyzer/ses-saw-defmacro
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/or-core

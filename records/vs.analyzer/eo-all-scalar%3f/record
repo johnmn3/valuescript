@@ -2,13 +2,27 @@ vs-record 1
 name vs.analyzer/eo-all-scalar?
 source src/vs/analyzer.vs
 span sha256:f54550e930988e22dd07082a98be35de7432dfcb24cfc9904657766826371b86 152
-module fn fn.wasm sha256:9ce2dee85573c6a7250a3e9dbfb92e9a40a88a8fa6e7c42622946c27cd320174 718 kind=1
-leaf fn 0 "count"
-leaf fn 1 "values-equal"
-leaf fn 2 "nth"
+module fn fn.wasm sha256:09bce964b57e7d94e590f1092a0b6db1bf8c0c82df50cedca3b2428aadbb8a64 1037 kind=1
+module meta meta.wasm sha256:a46d5c339074c67126dacac6610523bab90297d9cf590c64d7e802e46ceddbec 666 kind=0
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "nth"
+leaf fn 4 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/eo-all-scalar?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-all-scalar?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Counted t0] [:Seqable t0 t1] [:Seqable t1 t2]] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-all-scalar?" ["v"] [1 :let "n" [2 :any "no-axiom count"] [3 :if [4 :any "no-axiom ="] [5 :const :false] [6 :loop [["i" [7 :const 0]]] [8 :if [9 :any "no-axiom <"] [10 :if [11 :any "no-axiom ="] [12 :recur [13 :any "no-axiom +"]] [14 :const :false]] [15 :const :true]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

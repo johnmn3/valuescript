@@ -1,11 +1,12 @@
 vs-record 1
 name vs.core/lazy-run
 source src/vs/core.vs
-span sha256:8cfdf758cdd7f0fc37f5cde7a723d7cd34141c9ed43d5b4b7af4f2c49a0503ec 835
-module fn fn.wasm sha256:386eea77dd176bc753182ff5eafa43bcca8fe0f7b83b9daae852c29361e4d2dd 2368 kind=1
+span sha256:6ddd7615637f62c33b3ea2ea95a6f10e31accd514066a78a85595d7a251631f9 859
+module fn fn.wasm sha256:7850ac4a16be846ed7e456aaa010360835d1f8063a956cc4034e10f1d8fe7c22 2390 kind=1
+module meta meta.wasm sha256:064c975902d460031959bd8eb8c3f78349c8e9e709eaa77a0b06168c9f348eb7 670 kind=0
 leaf fn 0 "vs.core/rt-try0"
 leaf fn 1 "vs.core/rt-thrown?"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.core/frame-create"
 leaf fn 4 "vs.core/rt-vec-lit"
 leaf fn 5 "vs.core/lazy-cas!"
@@ -13,10 +14,23 @@ leaf fn 6 "vs.core/rt-rethrow"
 leaf fn 7 "vs.core/rt-lazy?"
 leaf fn 8 "vs.core/prog--vector?--1"
 leaf fn 9 "vs.core/lazy-force"
+leaf meta 0 "vs.core/lazy-run"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lazy-run"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01c"
+leaf meta 11 "\x01f"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-bare?
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.core/frame-set-slot-offset"]] [:any [:no-summary "vs.core/frame-slot-offset"]]] [:any [:no-summary "vs.core/rt-rethrow"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/lazy-run" ["a" "c" "f"] [1 :let "r" [2 :any "no-axiom vs.core/rt-try0"] [3 :if [4 :any "no-axiom vs.core/rt-thrown?"] [5 :let "_" [6 :any "no-axiom vs.core/lazy-cas!"] [7 :any "no-axiom vs.core/rt-rethrow"]] [8 :if [9 :any "no-axiom vs.core/lazy-cas!"] [10 :var "r"] [11 :any "no-axiom vs.core/lazy-force"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

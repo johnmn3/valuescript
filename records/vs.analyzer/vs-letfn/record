@@ -3,15 +3,30 @@ name vs.analyzer/vs-letfn
 source src/vs/analyzer.vs
 span sha256:b0b65cfc1a48b37818a69894702c9cf4fa8dbc379b04e0d8beacee978ac59250 257
 module fn fn.wasm sha256:8ea10ef7a899798c4996edee29f35a9a1b7360693aad7b31c98fc1395d0d63da 745 kind=1
+module meta meta.wasm sha256:1b90f1df588801f69640a39d909f718ff48b46d977f3ed92d139a8f68df4915a 702 kind=0
 leaf fn 0 "vs.analyzer/cljs-lowering?"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/letfn-specs-valid"
 leaf fn 3 "vs.analyzer/cljs-letfn-form"
 leaf fn 4 "vs.analyzer/vs-analyze"
 leaf fn 5 "vs.analyzer/vs-letfn-core"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil :string] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-letfn-node"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-letfn" ["form" "scope" "nsc" "opts"] [1 :if [2 :let "and__0" [3 :call "vs.analyzer/cljs-lowering?" [4 :var "nsc"]] [5 :if [6 :var "and__0"] [7 :call "vs.analyzer/letfn-specs-valid" [8 :any "no-axiom polymorphic-nth"]] [9 :var "and__0"]]] [10 :call "vs.analyzer/vs-analyze" [11 :call "vs.analyzer/cljs-letfn-form" [12 :var "form"]] [13 :var "scope"] [14 :var "nsc"] [15 :var "opts"]] [16 :call "vs.analyzer/vs-letfn-core" [17 :var "form"] [18 :var "scope"] [19 :var "nsc"] [20 :var "opts"]]]]
-cost none :callee 3
+leaf meta 0 "vs.analyzer/vs-letfn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-letfn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01nsc"
+leaf meta 12 "\x01opts"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-letfn-node"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

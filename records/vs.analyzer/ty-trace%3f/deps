@@ -1,6 +1,12 @@
-=
 System/getenv
+clojure.core/merge
 deref
+list
 reset!
 vs.analyzer/ty-trace-mode
+vs.core/num-equals
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

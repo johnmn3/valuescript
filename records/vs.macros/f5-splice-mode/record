@@ -3,10 +3,11 @@ name vs.macros/f5-splice-mode
 source src/vs/macros.vs
 span sha256:6d05e3a7c5baa056217ec9224aa360f207f0c9bab8c0690359d3b8d3259fd418 29
 module value value.wasm sha256:5556ef33ae7900d76a4a065c82e0515843baefd8a5285608e0fdb123ad0be3ee 337 kind=2
+module meta meta.wasm sha256:e014cfd6fc84247e24271ec1ce3881366e4f5138c57c7ea2d8bb88f4853aa70b 414 kind=0
 leaf value 0 "atom"
+leaf meta 0 "vs.macros/f5-splice-mode"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom :long]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/f5-splice-mode" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

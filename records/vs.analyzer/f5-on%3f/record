@@ -2,18 +2,30 @@ vs-record 1
 name vs.analyzer/f5-on?
 source src/vs/analyzer.vs
 span sha256:4e50632974650aead06eec7c1ecc869dc4225b50c5fc9be7824b4a64b265c09e 179
-module fn fn.wasm sha256:9a87c81591aa163eab2c10db4b120b999998e9dd536668e84ddff97cbb6b1a0d 689 kind=1
+module fn fn.wasm sha256:dc85821ab090aee22292790ecdd42ea21c32800afec25ebdf4f856499606b8b3 1373 kind=1
+module meta meta.wasm sha256:8db9eaa5554305a248ee5e941c6ee3624e514f5d0f8354e02105f47c561233b0 634 kind=0
 leaf fn 0 "vs.analyzer/f5-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "values-equal"
-leaf fn 4 "VS_F5"
-leaf fn 5 "System/getenv"
-leaf fn 6 "0"
-leaf fn 7 "reset!"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "VS_F5"
+leaf fn 6 "System/getenv"
+leaf fn 7 "0"
+leaf fn 8 "reset!"
+leaf meta 0 "vs.analyzer/f5-on?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f5-on?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f5-on?" [] [1 :let "m" [2 :any "dom deref"] [3 :if [4 :any "no-axiom ="] [5 :let "on" [6 :if [7 :any "no-axiom ="] [8 :const 0] [9 :const 1]] [10 :let "_" [11 :any "dom reset!"] [12 :any "no-axiom ="]]] [13 :any "no-axiom ="]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,21 +1,38 @@
 vs-record 1
 name vs.analyzer/vs-fn-core
 source src/vs/analyzer.vs
-span sha256:eac1ef7884fa57d3f4dad9d2fd6ab3362ecfc831ae02237ca4b660d6c5819197 1406
-module fn fn.wasm sha256:23bbfde01265a888a37f97d423121ab1b0275f7e0d264d1d04d87281e85d403a 2749 kind=1
+span sha256:90b9a96702520de23c2a476ef1ff350b07765768dae780c53182f97d22fc1fb5 1430
+module fn fn.wasm sha256:eb7c6f3082dd9d6e1d7e0f90a7b595e04967b3558da2ed3727fe0453fe9f7203 3290 kind=1
+module meta meta.wasm sha256:24c71c04377d2c9c744474705ce1fd4613bf4b12ead95e388ae5ffed425df42c 705 kind=0
 leaf fn 0 "js-nth"
-leaf fn 1 "form-count"
-leaf fn 2 "vs.analyzer/__vs-allocSelfSlot"
-leaf fn 3 "vs.analyzer/reader-accum-new"
-leaf fn 4 "vs.analyzer/form-vec"
-leaf fn 5 "vs.analyzer/form-slice"
-leaf fn 6 "vs.analyzer/vs-fn-arity"
-leaf fn 7 "vs.analyzer/reader-accum-push"
-leaf fn 8 "vs.analyzer/__vs-finalizeSingleFn"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "form-count"
+leaf fn 3 "vs.core/num-ge"
+leaf fn 4 "vs.analyzer/__vs-allocSelfSlot"
+leaf fn 5 "vs.analyzer/reader-accum-new"
+leaf fn 6 "vs.analyzer/form-vec"
+leaf fn 7 "vs.analyzer/form-slice"
+leaf fn 8 "vs.analyzer/vs-fn-arity"
+leaf fn 9 "vs.analyzer/reader-accum-push"
+leaf fn 10 "vs.analyzer/__vs-finalizeSingleFn"
+leaf meta 0 "vs.analyzer/vs-fn-core"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-fn-core"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01opts"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-fn-arities-valid?
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil t2] :boolean t4] [:Join [:or :nil t3] :nil t5]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-fn-multi-node"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-fn-core" ["form" "scope" "ns" "opts"] [1 :let "named" [2 :any "no-axiom reader-symbol?"] [3 :let "fn-sym" [4 :if [5 :var "named"] [6 :any "no-axiom form-nth"] [7 :const nil]] [8 :let "fn-name" [9 :if [10 :var "named"] [11 :any "no-axiom reader-symbol-name"] [12 :const nil]] [13 :let "idx" [14 :if [15 :var "named"] [16 :const 2] [17 :const 1]] [18 :let "head" [19 :any "no-axiom form-nth"] [20 :if [21 :any "no-axiom form-list?"] [22 :if [23 :call "vs.analyzer/vs-fn-arities-valid?" [24 :var "form"] [25 :var "idx"]] [26 :let "self-slot" [27 :if [28 :var "fn-name"] [29 :call "vs.analyzer/__vs-allocSelfSlot"] [30 :const nil]] [31 :let "arities" [32 :call "vs.analyzer/reader-accum-new"] [33 :loop [["i" [34 :var "idx"]]] [35 :if [36 :any "no-axiom >="] [37 :call "vs.analyzer/make-fn-multi-node" [38 :var "fn-name"] [39 :call "vs.analyzer/form-vec" [40 :var "arities"]] [41 :var "self-slot"]] [42 :let "arity" [43 :any "no-axiom form-nth"] [44 :let "_" [45 :call "vs.analyzer/reader-accum-push" [46 :var "arities"] [47 :call "vs.analyzer/vs-fn-arity" [48 :any "no-axiom form-nth"] [49 :call "vs.analyzer/form-slice" [50 :var "arity"] [51 :const 1]] [52 :var "scope"] [53 :var "ns"] [54 :var "opts"] [55 :var "fn-sym"] [56 :var "self-slot"]]] [57 :recur [58 :any "no-axiom inc"]]]]]]]] [59 :const nil]] [60 :if [61 :any "no-axiom form-vector?"] [62 :let "self-slot'1" [63 :if [64 :var "fn-name"] [65 :call "vs.analyzer/__vs-allocSelfSlot"] [66 :const nil]] [67 :let "arity'1" [68 :call "vs.analyzer/vs-fn-arity" [69 :var "head"] [70 :call "vs.analyzer/form-slice" [71 :var "form"] [72 :any "no-axiom inc"]] [73 :var "scope"] [74 :var "ns"] [75 :var "opts"] [76 :var "fn-sym"] [77 :var "self-slot'1"]] [78 :call "vs.analyzer/__vs-finalizeSingleFn" [79 :var "arity'1"] [80 :var "fn-name"] [81 :var "self-slot'1"] [82 :var "form"]]]] [83 :const nil]]]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-fn-multi-node"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

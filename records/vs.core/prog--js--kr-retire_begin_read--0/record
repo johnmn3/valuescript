@@ -1,12 +1,23 @@
 vs-record 1
 name vs.core/prog--js--kr-retire_begin_read--0
 source src/vs/core.vs
-span sha256:d1a43ae99084f82185c8fe3c9e6c9b610a3073799b4c47dc1f8940349cbbc544 60
+span sha256:ee898a3537e736341e197a43028f41d241e72d3306018ff76ee67c7bade12e5e 68
 module fn fn.wasm sha256:a6d113e89b3ae180bf7b561e10be732f5d88206e7accc9dae04fb25bd62eec50 351 kind=1
+module meta meta.wasm sha256:0e011253d2f4be990ba6674729610909aea5dedffe7296afe6b2e559a3c0c7d8 680 kind=0
 leaf fn 0 "vs.core/rt-epoch-begin"
+leaf meta 0 "vs.core/prog--js--kr-retire_begin_read--0"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--js--kr-retire_begin_read--0"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-epoch-begin"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--js--kr-retire_begin_read--0" [] [1 :any "no-axiom vs.core/rt-epoch-begin"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

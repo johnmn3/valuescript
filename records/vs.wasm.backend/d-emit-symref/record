@@ -2,41 +2,62 @@ vs-record 1
 name vs.wasm.backend/d-emit-symref
 source src/vs/wasm/backend.vs
 span sha256:cf6f3fe300170abf9fab8f535a14091522a29a4c7be23f8ad08696a0c1ee9b11 961
-module fn fn.wasm sha256:0a9afe51f7b06d16990203b9ae493fc49b9efdb38e89eea7744a4c57d0452e8d 2426 kind=1
+module fn fn.wasm sha256:73f06bf02a6d1041ea1333aa0aec477ea089c8857cd69a0e9611cc2d83d8fa26 4399 kind=1
+module meta meta.wasm sha256:6a5f315310ffe311acab52b885ff36d077014099d134c8664689aa3394166a7e 913 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/symref-const-machine-type"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.jit-wasm/symref-const-i32"
-leaf fn 4 "vs.compiler-utils/pair"
-leaf fn 5 "vs.jit-wasm/symref-fnidx"
-leaf fn 6 "vs.jit-wasm/w5-getvar-fi"
-leaf fn 7 "vs.jit-wasm/uni-flag"
-leaf fn 8 "greater-or-equal"
-leaf fn 9 "vs.jit-wasm/callee-off-sym"
-leaf fn 10 "vs.wasm.backend/gap-mode"
-leaf fn 11 "lookup-value"
-leaf fn 12 "deref"
-leaf fn 13 "vs.jit.runtime-abi/uni-frame-env-mode"
-leaf fn 14 "UNI-GAP"
-leaf fn 15 "w5-emit-typed: symref without an interned name (the current frame gaps)"
-leaf fn 16 "println"
-leaf fn 17 "vs.jit-wasm/emit-gap"
-leaf fn 18 "\x02:dsl-gap"
-leaf fn 19 "vs.core/rt-kvmap-own"
-leaf fn 20 "throw-error"
-leaf fn 21 "vs.compiler-utils/dsl-list1"
-leaf fn 22 "vs.wasm.backend/callee"
-leaf fn 23 "vs.compiler-utils/dsl-list*"
-leaf fn 24 "vs.wasm.backend/host-type"
-leaf fn 25 "vs.jit-wasm/host-call-abi"
-leaf fn 26 "w5-emit-typed: symref in a host-call frame"
-leaf fn 27 "w5-emit-typed: symref without h.V (the current frame gaps)"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.jit-wasm/symref-const-i32"
+leaf fn 5 "vs.core/rt-flist2"
+leaf fn 6 "vs.jit-wasm/symref-fnidx"
+leaf fn 7 "vs.core/num-ge"
+leaf fn 8 "vs.jit-wasm/w5-getvar-fi"
+leaf fn 9 "vs.jit-wasm/uni-flag"
+leaf fn 10 "vs.jit-wasm/callee-off-sym"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "vs.wasm.backend/gap-mode"
+leaf fn 13 "lookup-value"
+leaf fn 14 "deref"
+leaf fn 15 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 16 "UNI-GAP"
+leaf fn 17 "w5-emit-typed: symref without an interned name (the current frame gaps)"
+leaf fn 18 "println"
+leaf fn 19 "vs.jit-wasm/emit-gap"
+leaf fn 20 "\x02:dsl-gap"
+leaf fn 21 "vs.core/rt-kvmap-own"
+leaf fn 22 "throw-error"
+leaf fn 23 "vs.core/rt-flist1"
+leaf fn 24 "vs.wasm.backend/callee"
+leaf fn 25 "vs.compiler-utils/dsl-list*"
+leaf fn 26 "vs.wasm.backend/host-type"
+leaf fn 27 "vs.jit-wasm/host-call-abi"
+leaf fn 28 "w5-emit-typed: symref in a host-call frame"
+leaf fn 29 "w5-emit-typed: symref without h.V (the current frame gaps)"
+leaf meta 0 "vs.wasm.backend/d-emit-symref"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-emit-symref"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-emit-typed's symref arm: a const's i32, a fn's table index, or (the uni frame, h.V imported) the live value\x0a   fetched by its interned name through h.V getvar"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01node"
+leaf meta 13 "\x01env"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list1
+inline vs.compiler-utils/pair
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/gap!
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-emit-symref" ["cx" "node" "env"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "cm" [5 :call "vs.jit-wasm/symref-const-machine-type" [6 :var "mb"] [7 :var "node"]] [8 :if [9 :any "no-axiom ="] [10 :call "vs.compiler-utils/pair" [11 :call "vs.jit-wasm/symref-const-i32" [12 :var "mb"] [13 :var "node"]] [14 :const 127]] [15 :let "fx" [16 :call "vs.jit-wasm/symref-fnidx" [17 :var "mb"] [18 :var "node"]] [19 :if [20 :any "no-axiom >="] [21 :call "vs.compiler-utils/pair" [22 :var "fx"] [23 :const 127]] [24 :let "gfi" [25 :call "vs.jit-wasm/w5-getvar-fi" [26 :var "env"]] [27 :if [28 :let "and__0" [29 :call "vs.jit-wasm/uni-flag" [30 :var "mb"]] [31 :if [32 :var "and__0"] [33 :any "no-axiom >="] [34 :var "and__0"]]] [35 :let "voff" [36 :call "vs.jit-wasm/callee-off-sym" [37 :var "node"]] [38 :let "_" [39 :if [40 :any "no-axiom <"] [41 :call "vs.wasm.backend/gap!" [42 :const :other]] [43 :const nil]] [44 :call "vs.compiler-utils/pair" [45 :call "vs.wasm.backend/call-fi" [46 :var "cx"] [47 :var "gfi"] [48 :call "vs.compiler-utils/dsl-list1" [49 :var "voff"]]] [50 :any "op var"]]]] [51 :if [52 :call "vs.jit-wasm/host-call-abi" [53 :var "mb"]] [54 :call "vs.wasm.backend/gap!" [55 :const :other]] [56 :call "vs.wasm.backend/gap!" [57 :const :other]]]]]]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t3]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

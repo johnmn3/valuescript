@@ -2,15 +2,27 @@ vs-record 1
 name vs.analyzer/vs-scalar-type?
 source src/vs/analyzer.vs
 span sha256:a5a1fd1e9789e89ecb8a78fe2525ee07684c36fa85df0f3d45fb67420000b9a5 79
-module fn fn.wasm sha256:94e2f896f35a1c79cb7af493b1c1c858679637e52e15f5ffa15ba924657631df 679 kind=1
+module fn fn.wasm sha256:d52cd8f42ea9f0ed458d417582642d814a881b5c74875bdbcfcfd39fd946f2da 715 kind=1
+module meta meta.wasm sha256:bfd15a02c73237863bc9014b5784d323a91f422666f6c0a105ca8a7eab40244b 668 kind=0
 leaf fn 0 "i32"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "i64"
 leaf fn 3 "f32"
 leaf fn 4 "f64"
+leaf meta 0 "vs.analyzer/vs-scalar-type?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-scalar-type?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-scalar-type?" ["t"] [1 :let "or__0" [2 :any "no-axiom ="] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom ="] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :let "or__2" [12 :any "no-axiom ="] [13 :if [14 :var "or__2"] [15 :var "or__2"] [16 :any "no-axiom ="]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,14 +1,28 @@
 vs-record 1
 name vs.core/prog--partition--2
 source src/vs/core.vs
-span sha256:789d355d02fb1c53e1d2fb4545147e12af9e23271729fa2f12bc62740c084ddb 112
-module fn fn.wasm sha256:a83685107983739ba5f4497f2d60f395cedd7b90678153fc9c680b11c5977381 472 kind=1
+span sha256:317f5ebe100f1207f3fac5c1b7e7fee573d85911b30a89514270c45f40cf77c6 128
+module fn fn.wasm sha256:411eaad42f210d6490e4ed4f0ed471e19e7e24de437799738851a797dca29f39 566 kind=1
+module meta meta.wasm sha256:43deb5d41fccd25098125b8c4faeea998fa336519978fc346dbf1ab4ea56b5d1 679 kind=0
 leaf fn 0 "vs.core/rt-idx"
-leaf fn 1 "vs.core/rt-trap"
-leaf fn 2 "vs.core/prog-h-lzpartition"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/rt-trap"
+leaf fn 3 "vs.core/prog-h-lzpartition"
+leaf meta 0 "vs.core/prog--partition--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--partition--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nn"
+leaf meta 10 "\x01c"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/rt-trap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--partition--2" ["nn" "c"] [1 :let "n" [2 :any "no-axiom vs.core/rt-idx"] [3 :if [4 :any "no-axiom <"] [5 :any "no-axiom vs.core/rt-trap"] [6 :any "no-axiom vs.core/prog-h-lzpartition"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,12 +2,28 @@ vs-record 1
 name vs.analyzer/lu-acc-bound-before?
 source src/vs/analyzer.vs
 span sha256:4bd2648c86dd09f7047d5d65840c1813264e8929cec91f782e6c33fb2dd36eff 129
-module fn fn.wasm sha256:6dd1547e73c366b6b0745cab4e5199d9b9a2ff9605e4841dd9c82144089a1313 634 kind=1
-leaf fn 0 "js-nth"
-leaf fn 1 "vs.analyzer/lu-mentions?"
+module fn fn.wasm sha256:b917869833b620cc1d49735386030cd22a12bae0ab254101bc38302728557c8e 1807 kind=1
+module meta meta.wasm sha256:da729757ad3a60e18fc14adc058796a5b3409b1bfc664bbeb31bfac96d7ddb8d 704 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/lu-mentions?"
+leaf fn 3 "vs.core/num-lt"
+leaf meta 0 "vs.analyzer/lu-acc-bound-before?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lu-acc-bound-before?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nb"
+leaf meta 10 "\x01i"
+leaf meta 11 "\x01hn"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/lu-acc-bound-before?" ["nb" "i" "hn"] [1 :loop [["j" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :if [6 :call "vs.analyzer/lu-mentions?" [7 :any "no-axiom js-nth"] [8 :var "hn"]] [9 :const :true] [10 :recur [11 :any "no-axiom +"]]] [12 :const :false]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

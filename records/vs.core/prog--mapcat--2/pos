@@ -1,5 +1,5 @@
 == fn
 vs-pos 1 relative
-b0+9 2 1 48 1 63 vs.core/prog--map
-b0+327 2 1 29 1 64
-b0+331 0 0 0 0 0
+b0+25 2 1 48 1 63 vs.core/prog--map
+b0+343 2 1 29 1 64
+b0+347 0 0 0 0 0

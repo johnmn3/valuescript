@@ -2,21 +2,51 @@ vs-record 1
 name vs.wasm.backend/d-eq-emit-host-leg
 source src/vs/wasm/backend.vs
 span sha256:abe238d5b075bb420b3d7af186111bb41a380801c299e034e3dccec2b411d998 428
-module fn fn.wasm sha256:f750fe8c35c9f2d837a383413d1b5646460f0001152344a00c9378aefd07f9df 849 kind=1
-leaf fn 0 "vs.wasm.backend/d-host-operand-c"
-leaf fn 1 "vs.compiler-utils/dsl-list2"
-leaf fn 2 "vs.jit-wasm/wu-fi-d2"
-leaf fn 3 "vs.compiler-utils/form-conj"
-leaf fn 4 "vs.wasm.backend/callee"
-leaf fn 5 "vs.compiler-utils/dsl-list*"
-leaf fn 6 "\x01wasm\x00not="
-leaf fn 7 "\x01wasm\x00i32-load"
-leaf fn 8 "vs.compiler-utils/dsl-list3"
+module fn fn.wasm sha256:2efa7f0203bf2ca94bd5453a96c9ba76f583970dffadb08e5269a3f7812d8ded 1807 kind=1
+module meta meta.wasm sha256:6729017cd7eaca06c51ae9ddfd948d137aff4d12a99b29c59a832511ef9500f5 901 kind=0
+leaf fn 0 "args"
+leaf fn 1 "vs.jit-wasm/ir-get"
+leaf fn 2 "vs.wasm.backend/d-host-operand-c"
+leaf fn 3 "vs.core/rt-flist2"
+leaf fn 4 "vs.jit-wasm/wu-fi-d2"
+leaf fn 5 "vs.form-runtime/formCount"
+leaf fn 6 "vs.kernel-collections/reader_accum_new"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.form-runtime/formNth"
+leaf fn 9 "vs.kernel-collections/reader_accum_push"
+leaf fn 10 "vs.form-runtime/makeList"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "vs.wasm.backend/callee"
+leaf fn 13 "vs.compiler-utils/dsl-list*"
+leaf fn 14 "\x01wasm\x00i32-load"
+leaf fn 15 "\x01wasm\x00not="
+leaf fn 16 "vs.core/rt-flist3"
+leaf meta 0 "vs.wasm.backend/d-eq-emit-host-leg"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-eq-emit-host-leg"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "w5-eq-emit-host-leg: the host `=` (u.d2 over both operands and name-off); raw? reads the BOOL result raw"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01node"
+leaf meta 13 "\x01env"
+leaf meta 14 "\x01name-off"
+leaf meta 15 "\x01raw?"
+leaf meta 16 "vs.core/rt-vec-lit"
+leaf meta 17 "list"
+leaf meta 18 "zipmap"
+leaf meta 19 "merge"
+leaf meta 20 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/dsl-list2
+inline vs.compiler-utils/dsl-list3
+inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/w5-eq-test-name-off"]] [:or :boolean :nil]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-eq-emit-host-leg" ["cx" "node" "env" "name-off" "raw?"] [1 :let "c" [2 :call "vs.wasm.backend/dcall-form" [3 :var "cx"] [4 :call "vs.compiler-utils/dsl-list2" [5 :call "vs.wasm.backend/d-host-operand" [6 :var "cx"] [7 :call "vs.jit-wasm/call-arg" [8 :var "node"] [9 :const 0]] [10 :var "env"]] [11 :call "vs.wasm.backend/d-host-operand" [12 :var "cx"] [13 :call "vs.jit-wasm/call-arg" [14 :var "node"] [15 :const 1]] [16 :var "env"]]] [17 :var "name-off"] [18 :call "vs.jit-wasm/wu-fi-d2"]] [19 :if [20 :var "raw?"] [21 :call "vs.compiler-utils/dsl-list3" [22 :any "op quote"] [23 :call "vs.compiler-utils/dsl-list2" [24 :any "op quote"] [25 :var "c"]] [26 :const -2004318072]] [27 :var "c"]]]]
-cost none :callee 7
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:any [:no-summary "vs.jit-wasm/wasm-intern-str"]] [:or :boolean :nil]] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

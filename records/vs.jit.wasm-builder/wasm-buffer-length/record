@@ -3,10 +3,22 @@ name vs.jit.wasm-builder/wasm-buffer-length
 source src/vs/jit/wasm_builder.vs
 span sha256:173d046c289bb9139e11c8ff07b5ce75fd45e099a29d7e23d664354638d268bb 57
 module fn fn.wasm sha256:32735be800b7857766ce24b80c4c15305088f4f215f0da056cc8e9f667a39a9d 393 kind=1
+module meta meta.wasm sha256:150f6ce8235b4b832876e2333ff12fa939523e06fa9aec49e5fcde8e7307fa39 691 kind=0
+leaf meta 0 "vs.jit.wasm-builder/wasm-buffer-length"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-builder"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wasm-buffer-length"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit.wasm-builder/-wasm-buffer-slab-len
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-builder/wasm-buffer-length" ["mb"] [1 :call "vs.jit.wasm-builder/-wasm-buffer-slab-len" [2 :var "mb"]]]
-cost none :callee 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

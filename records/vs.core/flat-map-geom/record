@@ -1,27 +1,43 @@
 vs-record 1
 name vs.core/flat-map-geom
 source src/vs/core.vs
-span sha256:b8e8bd0a072bdd53ec04a28632f97bde4029425399fd8de2449b6a9f5816988e 864
-module fn fn.wasm sha256:51367505ba7c5d1295251094a9add7b95bf6ef0cb92b254da4ef2a4689e737dc 4541 kind=1
+span sha256:54844eff3a7b36d439d234e8fb4accdbe781306d8c077b1544e838983a9eddfc 968
+module fn fn.wasm sha256:05a8fc5d06caed5f52bd684201b2f5743b207bcc3ac21d8dfecfa2c24802002d 3965 kind=1
+module meta meta.wasm sha256:1dc374d9452de9dda84337b09fee31350009a7ffa39baaf1c35c3451bd9dba77 657 kind=0
 leaf fn 0 "vs.core/rt-struct-get"
 leaf fn 1 "vs.core/rt-blob-off"
-leaf fn 2 "mmap/u16"
-leaf fn 3 "values-equal"
+leaf fn 2 "vs.core/num-add"
+leaf fn 3 "mmap/u16"
 leaf fn 4 "mmap/i32"
-leaf fn 5 "mmap/u8"
-leaf fn 6 "vs.core/flat-map-type-key"
-leaf fn 7 "vs.core/rt-nil?"
-leaf fn 8 "vs.core/rt-nil"
-leaf fn 9 " vs-record "
-leaf fn 10 "vs.core/rt-scat"
-leaf fn 11 "vs.core/rt-var-find"
-leaf fn 12 "vs.core/rt-type-word"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "mmap/u8"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.core/num-bnot"
+leaf fn 9 "vs.core/num-mul"
+leaf fn 10 "vs.core/flat-map-type-key"
+leaf fn 11 "vs.core/rt-nil?"
+leaf fn 12 "vs.core/rt-nil"
+leaf fn 13 " vs-record "
+leaf fn 14 "vs.core/rt-scat"
+leaf fn 15 "vs.core/rt-var-find"
+leaf fn 16 "vs.core/rt-type-word"
+leaf meta 0 "vs.core/flat-map-geom"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01flat-map-geom"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01fm"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/flat-off-at
 inline vs.core/flat-varint-at
 inline vs.core/flat-varint-len
 type 1 [:all [t0] [] [:fn [[t0] [:tuple [:any [:no-summary "vs.core/rt-blob-off"]] [:any [:no-summary "mmap/u8"]] [:any [:no-summary "vs.core/rt-blob-off"]] [:any [:no-summary "vs.core/rt-blob-off"]] [:any [:no-summary "vs.core/rt-blob-off"]] :long [:any [:no-summary "vs.core/rt-blob-off"]] [:any [:no-summary "mmap/u8"]] [:any [:no-summary "vs.core/rt-nil"]] [:any [:no-summary "vs.core/rt-nil"]] [:any [:no-summary "vs.core/rt-nil"]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/flat-map-geom" ["fm"] [1 :let "chunk" [2 :any "no-axiom vs.core/rt-struct-get"] [3 :let "b" [4 :any "no-axiom vs.core/rt-blob-off"] [5 :let "ow" [6 :if [7 :any "no-axiom ="] [8 :const 4] [9 :const 2]] [10 :let "root" [11 :call "mmap/i32" [12 :any "no-axiom +"]] [13 :let "n" [14 :any "no-axiom vs.core/flat-varint-at"] [15 :let "nv" [16 :any "no-axiom vs.core/flat-varint-len"] [17 :let "kc" [18 :any "no-axiom vs.core/flat-off-at"] [19 :let "vc" [20 :any "no-axiom vs.core/flat-off-at"] [21 :let "ko" [22 :any "no-axiom bit-and"] [23 :let "kb" [24 :any "no-axiom +"] [25 :let "vo" [26 :any "no-axiom +"] [27 :let "nc" [28 :if [29 :any "no-axiom <"] [30 :op "u8" ["raw"] [31 :any "no-axiom +"]] [32 :const 0]] [33 :let "tk" [34 :any "no-axiom vs.core/flat-map-type-key"] [35 :if [36 :any "no-axiom vs.core/rt-nil?"] [37 :any "vector-items"] [38 :any "vector-items"]]]]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

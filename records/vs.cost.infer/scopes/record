@@ -2,17 +2,36 @@ vs-record 1
 name vs.cost.infer/scopes
 source src/vs/cost/infer.vs
 span sha256:267e6cb79756dc25b98b835bfe659126aeca9c4c4197db9df19eb7be1c9e37bd 285
-module fn fn.wasm sha256:7daee7f701cb3172532c7ee76b5b4f8f9bdf794da1ecddf7d430f74f1e364cdc 751 kind=1
+module fn fn.wasm sha256:a96dbf9343d03ef824c0e99ab9d622eb2707d495345d615b9bb18dfb2bf5b43d 1307 kind=1
+module meta meta.wasm sha256:89d244f0d4f96c3a3f7ae22945ba6577ec2ac136263f6d3521c6eae12d3cb020 848 kind=0
 leaf fn 0 "vs.cost.infer/v-of"
-leaf fn 1 "count"
-leaf fn 2 "vs.core/rt-vec-lit"
-leaf fn 3 "nth"
-leaf fn 4 "conj"
-leaf fn 5 "vs.core/rt-supersede"
-leaf fn 6 "vs.core/rt-drop-own"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-vec-lit"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "nth"
+leaf fn 6 "conj"
+leaf fn 7 "vs.core/rt-supersede"
+leaf fn 8 "vs.core/rt-drop-own"
+leaf meta 0 "vs.cost.infer/scopes"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01scopes"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "[sh, sh+n1, sh+n1+n2, \xe2\x80\xa6]: (reductions conj sh names), without conj as a value"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01sh"
+leaf meta 12 "\x01names"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj t2 t4 t5] [:Conj t3 [:any [:no-instance :Seqable "[:tuple]"]] t4] [:Join [:tuple t0] t5 t2] [:Join t0 t4 t3] [:Seqable t1 t6]] [:fn [[t0 t1] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/scopes" ["sh" "names"] [1 :let "v" [2 :call "vs.cost.infer/v-of" [3 :var "names"]] [4 :let "n" [5 :any "no-axiom count"] [6 :let "lu__retf815560309_0" [7 :loop [["i" [8 :const 0]] ["out" [9 :op "vector" ["any"] [10 :var "sh"]]] ["cur" [11 :var "sh"]]] [12 :if [13 :any "no-axiom <"] [14 :let "nx" [15 :any "conj-receiver"] [16 :recur [17 :any "no-axiom inc"] [18 :any "conj-receiver"] [19 :var "nx"]]] [20 :var "out"]]] [21 :let "_" [22 :any "no-axiom vs.core/rt-drop-own"] [23 :var "lu__retf815560309_0"]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,18 +2,30 @@ vs-record 1
 name vs.jit-wasm/w5-bitwise?
 source src/vs/jit_wasm.vs
 span sha256:97e96062097ce17f360a7255bf9813c861b82f61f15a67b99d7e5a49310ff24b 288
-module fn fn.wasm sha256:9cdee19f504e14f2edaca1b71b7ea842230e15de00d1ba31320d5ffc8f116ceb 1066 kind=1
+module fn fn.wasm sha256:b05fa7103b20edb855c40968a57f14d277f8db980f8ddb3fb278de80b4c10d37 1102 kind=1
+module meta meta.wasm sha256:825735fb356e60d6fe9220d3513b617f35153a215a4627ee93d1ed26cb6fe43a 663 kind=0
 leaf fn 0 "bit-and"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "bit-or"
 leaf fn 3 "bit-xor"
 leaf fn 4 "bit-shift-left"
 leaf fn 5 "bit-shift-right"
 leaf fn 6 "unsigned-bit-shift-right"
 leaf fn 7 "shift-left-i32"
+leaf meta 0 "vs.jit-wasm/w5-bitwise?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-bitwise?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01name"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-bitwise?" ["name"] [1 :let "or__0" [2 :any "no-axiom ="] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom ="] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :let "or__2" [12 :any "no-axiom ="] [13 :if [14 :var "or__2"] [15 :var "or__2"] [16 :let "or__3" [17 :any "no-axiom ="] [18 :if [19 :var "or__3"] [20 :var "or__3"] [21 :let "or__4" [22 :any "no-axiom ="] [23 :if [24 :var "or__4"] [25 :var "or__4"] [26 :let "or__5" [27 :any "no-axiom ="] [28 :if [29 :var "or__5"] [30 :var "or__5"] [31 :any "no-axiom ="]]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,12 +1,27 @@
 vs-record 1
 name vs.core/prog-h-iterate-nth
 source src/vs/core.vs
-span sha256:8addb5febfa3eea922053cd1ffbe43a140534c57d3d712fa5fb6f5580ec1c51a 162
-module fn fn.wasm sha256:9c4802e4e09d14302581e3702767cc52f76745002e270225bf92b7c78fb48fe1 701 kind=1
+span sha256:1213535ad927ba93bf34e56b28a3ae284c81b586f6cf6f9d6dca50751845f745 170
+module fn fn.wasm sha256:677c6f90e90a940e8cd3ff118d2881658895e4173cbe826f2d36c516b57be56c 1126 kind=1
+module meta meta.wasm sha256:9d0b6e829812a0b17cd229eff24f3f6dfe7c222ea45d5d4030b9e205c427ed65 678 kind=0
 leaf fn 0 "vs.core/rt-call1"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/num-sub"
+leaf meta 0 "vs.core/prog-h-iterate-nth"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-iterate-nth"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "\x01i"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [[:Arith :sub t2 :long t3] [:Join t1 t3 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.core/frame-slot-offset"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-iterate-nth" ["c" "i"] [1 :let "h" [2 :any "no-axiom vs.core/frame-slot-offset"] [3 :loop [["v" [4 :any "no-axiom vs.core/frame-slot-offset"]] ["k" [5 :var "i"]]] [6 :if [7 :any "no-axiom <"] [8 :var "v"] [9 :recur [10 :any "no-axiom vs.core/rt-call1"] [11 :any "no-axiom -"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

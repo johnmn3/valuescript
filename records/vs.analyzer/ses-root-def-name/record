@@ -1,0 +1,32 @@
+vs-record 1
+name vs.analyzer/ses-root-def-name
+source src/vs/analyzer.vs
+span sha256:9383e08c3c8c52ec942f45efb0e8aa9593820910c65c890e2f94d422853ac951 601
+module fn fn.wasm sha256:6247a1041b0f0ed37d374b2932bf2bee250b16348fcac01b4c72a0deffc6c267 2526 kind=1
+module meta meta.wasm sha256:4e1a9ef818cf0940c7cd0aab0eeb52474271ffb3db09ed60bf9ec8f536a6aef9 675 kind=0
+leaf fn 0 "form-count"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 "def"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "defn"
+leaf fn 6 "defn-"
+leaf fn 7 "clojure.core"
+leaf fn 8 "cljs.core"
+leaf meta 0 "vs.analyzer/ses-root-def-name"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ses-root-def-name"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "reader-symbol-name"]]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,4 +1,10 @@
+clojure.core/merge
+list
 vs.compiler-utils/pair-form
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.wasm.backend/d-ah-hook
 vs.wasm.backend/d-emit-typed-node

@@ -1,10 +1,11 @@
 vs-record 1
 name vs.core/par-xf-apply
 source src/vs/core.vs
-span sha256:b993abda1c88a907299ba9c8782dd613da234136b8b014d63dd3549f4ab8b1bb 1437
-module fn fn.wasm sha256:3d77fbc71173692a4957e681d04dabee6484ab6377ef5b260f5b95395ebdece8 3717 kind=1
+span sha256:e784c5833dd533bd4e22b5fb5e629fa73c13adf9d751692bb342c885c08e1f14 1477
+module fn fn.wasm sha256:4ec837f16a6b795de0c207d8b00192c8e94f29270c3c04a6c43f1bedda971b05 7173 kind=1
 module clo-1725d438423700f8 clo-1725d438423700f8.wasm sha256:f1ca260744b26270e049f49e2cc1fa109efc67ca5063d002fd06a6d776fa01a6 388 kind=1 cid=clo-1725d438423700f8 capc=1 argc=1
 module clo-801831cf7af4c2e2 clo-801831cf7af4c2e2.wasm sha256:f1ca260744b26270e049f49e2cc1fa109efc67ca5063d002fd06a6d776fa01a6 388 kind=1 cid=clo-801831cf7af4c2e2 capc=1 argc=1
+module meta meta.wasm sha256:0898b1dea1c841acf010b5f9b4c65ae272a42896e71c407851e84abe8025de4c 667 kind=0
 leaf fn 0 "vs.core/prog--empty?--1"
 leaf fn 1 "vs.core/rt-vec0"
 leaf fn 2 "vs.core/rt-klist?"
@@ -16,7 +17,7 @@ leaf fn 7 "vs.core/rt-nil?"
 leaf fn 8 "vs.core/rt-list0"
 leaf fn 9 "vs.core/prog-h-xf-recipe"
 leaf fn 10 "\x02:sequential"
-leaf fn 11 "values-equal"
+leaf fn 11 "identical?"
 leaf fn 12 "vs.core/prog--sequence--2"
 leaf fn 13 "\x02:stateless"
 leaf fn 14 "clo-1725d438423700f8"
@@ -25,28 +26,44 @@ leaf fn 16 "vs.core/prog--thread-pmap-chunks--2"
 leaf fn 17 "vs.core/prog-h-lzapplycat"
 leaf fn 18 "vs.core/rt-xf?"
 leaf fn 19 "vs.core/rt-xf-kind"
-leaf fn 20 "vs.core/rt-xf-arg"
-leaf fn 21 "vs.core/rt-accnew"
-leaf fn 22 "vs.core/rt-accpush"
-leaf fn 23 "vs.core/rt-xf-new"
-leaf fn 24 "vs.core/rt-seqn"
-leaf fn 25 "vs.core/rt-seqat"
-leaf fn 26 "\x02:split-merge"
-leaf fn 27 "vs.core/rt-nil"
-leaf fn 28 "vs.core/prog-h-hof-comp"
-leaf fn 29 "identity"
-leaf fn 30 "clo-801831cf7af4c2e2"
+leaf fn 20 "vs.core/rt-lng-bits"
+leaf fn 21 "vs.core/num-equals"
+leaf fn 22 "vs.core/rt-xf-arg"
+leaf fn 23 "vs.core/rt-accnew"
+leaf fn 24 "vs.core/rt-accpush"
+leaf fn 25 "vs.core/rt-xf-new"
+leaf fn 26 "vs.core/rt-seqn"
+leaf fn 27 "vs.core/num-lt"
+leaf fn 28 "vs.core/rt-seqat"
+leaf fn 29 "\x02:split-merge"
+leaf fn 30 "vs.core/rt-nil"
+leaf fn 31 "vs.core/prog-h-hof-comp"
+leaf fn 32 "identity"
+leaf fn 33 "vs.core/num-ge"
+leaf fn 34 "clo-801831cf7af4c2e2"
 leaf clo-1725d438423700f8 0 "vs.core/prog--sequence--2"
 leaf clo-1725d438423700f8 1 "vs.core/prog--vec--1"
 leaf clo-801831cf7af4c2e2 0 "vs.core/prog--sequence--2"
 leaf clo-801831cf7af4c2e2 1 "vs.core/prog--vec--1"
+leaf meta 0 "vs.core/par-xf-apply"
+leaf meta 1 "vs.core/rt-var-of"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01par-xf-apply"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01xf"
+leaf meta 10 "\x01coll"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--sequence--1
 inline vs.core/prog-h-hof-stages
 inline vs.core/prog-h-xf-kind-recipe
 inline vs.core/prog-h-xf-span
 type 1 [:fn [[[:any [:no-summary "vs.core/frame-slot-offset"]] [:any :call-any]] [:any :call-any]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/par-xf-apply" ["xf" "coll"] [1 :if [2 :any "no-axiom vs.core/prog--empty?--1"] [3 :any "no-axiom vs.core/prog--sequence--1"] [4 :let "r" [5 :any "no-axiom vs.core/prog-h-xf-recipe"] [6 :if [7 :any "no-axiom ="] [8 :any "no-axiom vs.core/prog--sequence--2"] [9 :if [10 :any "no-axiom ="] [11 :any "no-axiom vs.core/prog-h-lzapplycat"] [12 :let "sg" [13 :any "no-axiom vs.core/prog-h-hof-stages"] [14 :let "n" [15 :any "no-axiom vs.core/rt-seqn"] [16 :let "i" [17 :loop [["j" [18 :const 0]]] [19 :if [20 :if [21 :any "no-axiom <"] [22 :any "no-axiom ="] [23 :const :false]] [24 :recur [25 :any "no-axiom +"]] [26 :var "j"]]] [27 :let "prefix" [28 :any "no-axiom vs.core/prog-h-xf-span"] [29 :let "rest-xf" [30 :any "no-axiom vs.core/prog-h-xf-span"] [31 :let "chunks" [32 :any "no-axiom vs.core/prog-h-fold-apply-chunks"] [33 :let "parts" [34 :if [35 :any "no-axiom vs.core/rt-nil?"] [36 :var "chunks"] [37 :any "no-axiom vs.core/prog--thread-pmap-chunks--2"]] [38 :any "no-axiom vs.core/prog--sequence--2"]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

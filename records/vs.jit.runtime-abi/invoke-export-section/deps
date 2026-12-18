@@ -1,5 +1,11 @@
->
-count
+clojure.core/merge
+list
+vs.core/char-count
+vs.core/num-gt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.jit.runtime-abi/invoke-export-section-own
 vs.jit.runtime-abi/typed-export-section
 vs.macros/defn-core

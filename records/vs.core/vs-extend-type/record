@@ -1,12 +1,29 @@
 vs-record 1
 name vs.core/vs-extend-type
 source src/vs/core.vs
-span sha256:8ff31edbbf38950cfe5255ccbced6c4086fd8c747c576fa0bbc6350dd2752d33 328
+span sha256:95bd1ece3af99874d61501a860281bff9c82e4b1dbe264eb9d762c068c6aa384 336
 module fn fn.wasm sha256:4e1f12559bb117dfd19d139dd3a3670cf3054063ae7f6e590c0e4f66c6f8eb4c 359 kind=1
+module meta meta.wasm sha256:48fa352d8a9c3511010ae3a7e0b394d8b2591fa2293005889d7a01c18a6ef850 985 kind=0
 leaf fn 0 "vs.core/host-extend-type"
+leaf meta 0 "vs.core/vs-extend-type"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-extend-type"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "Register protocol implementations for a type. Type can be a name\x0a   (resolved via `_typeByName`), a type-id byte, a typeDef object,\x0a   or a special key (`'nil'`, `'number'`, `'string'`, `'function'`,\x0a   `'Cons'`, `'LazySeq'`, `'default'`)."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01type"
+leaf meta 12 "\x01protocol"
+leaf meta 13 "\x01impls"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "zipmap"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/host-extend-type"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/vs-extend-type" ["type" "protocol" "impls"] [1 :any "no-axiom vs.core/host-extend-type"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

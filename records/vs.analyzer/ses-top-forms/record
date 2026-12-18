@@ -1,43 +1,60 @@
 vs-record 1
 name vs.analyzer/ses-top-forms
 source src/vs/analyzer.vs
-span sha256:b86ec70e6a61fe467ede550c2bacdcd289ffe527f3ad40d67d617ab27bd04584 852
-module fn fn.wasm sha256:0d15538d6bf08aecb272c7003d77a4fde95687e03831ea2d5bcddfd1e92a8fc0 3459 kind=1
+span sha256:10063f92edcde5d6523407532597ab65e99700c1fdb5bfc21ea3a3f13057b2b0 888
+module fn fn.wasm sha256:781ce718dfee3901933f3c3fedd8ce212a195c39556f8ca144a379176d1ef3f0 3887 kind=1
+module meta meta.wasm sha256:62085428666615faabdcf559610ed71c48ab5f2159c12ae8192e93129e5c4846 696 kind=0
 leaf fn 0 "f"
 leaf fn 1 "vs.analyzer/vs-form-to-string"
 leaf fn 2 "vs.core/rt-str-hash32"
-leaf fn 3 "_"
-leaf fn 4 "str"
-leaf fn 5 "vs.analyzer/mx-gensym-n"
-leaf fn 6 "lookup-value"
-leaf fn 7 "reset!"
-leaf fn 8 "vs.analyzer/mx-gensym-tag"
-leaf fn 9 "r"
-leaf fn 10 "vs.core/prog-h-gensym-form!"
-leaf fn 11 "form-count"
-leaf fn 12 "greater-than"
-leaf fn 13 "js-nth"
-leaf fn 14 "do"
-leaf fn 15 "values-equal"
-leaf fn 16 "clojure.core"
-leaf fn 17 "cljs.core"
-leaf fn 18 "vs.analyzer/reader-accum-new"
-leaf fn 19 "vs.analyzer/reader-accum-push"
-leaf fn 20 "vs.analyzer/make-list"
-leaf fn 21 "defn"
-leaf fn 22 "defn-"
-leaf fn 23 "vs.analyzer/ses-defn-store"
-leaf fn 24 "vs.analyzer/mx-macro-ref-for-head"
-leaf fn 25 "vs.analyzer/auto-kw-normalize"
-leaf fn 26 "vs.analyzer/mx-expand"
-leaf fn 27 "vs.analyzer/rt-loc-macro"
+leaf fn 3 "vs.core/num-bnot"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "_"
+leaf fn 6 "str"
+leaf fn 7 "vs.analyzer/mx-gensym-n"
+leaf fn 8 "lookup-value"
+leaf fn 9 "reset!"
+leaf fn 10 "vs.analyzer/mx-gensym-tag"
+leaf fn 11 "r"
+leaf fn 12 "vs.core/prog-h-gensym-form!"
+leaf fn 13 "form-count"
+leaf fn 14 "vs.core/num-gt"
+leaf fn 15 "js-nth"
+leaf fn 16 "do"
+leaf fn 17 "vs.core/num-equals"
+leaf fn 18 "clojure.core"
+leaf fn 19 "cljs.core"
+leaf fn 20 "vs.analyzer/reader-accum-new"
+leaf fn 21 "vs.core/num-lt"
+leaf fn 22 "vs.analyzer/reader-accum-push"
+leaf fn 23 "vs.analyzer/make-list"
+leaf fn 24 "defn"
+leaf fn 25 "defn-"
+leaf fn 26 "vs.analyzer/ses-defn-store"
+leaf fn 27 "vs.analyzer/mx-macro-ref-for-head"
+leaf fn 28 "vs.analyzer/auto-kw-normalize"
+leaf fn 29 "vs.analyzer/mx-expand"
+leaf fn 30 "vs.analyzer/rt-loc-macro"
+leaf meta 0 "vs.analyzer/ses-top-forms"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ses-top-forms"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/mx-acc-from
 inline vs.analyzer/mx-gensym-form!
 inline vs.analyzer/mx-macro-for-head
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil :string] [:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ses-top-forms" ["form" "scope" "ns"] [1 :let "_" [2 :call "vs.analyzer/mx-gensym-form!" [3 :var "form"]] [4 :if [5 :let "and__0" [6 :any "no-axiom form-list?"] [7 :if [8 :var "and__0"] [9 :let "and__1" [10 :any "no-axiom >"] [11 :if [12 :var "and__1"] [13 :any "no-axiom reader-symbol?"] [14 :var "and__1"]]] [15 :var "and__0"]]] [16 :let "h" [17 :any "no-axiom form-nth"] [18 :let "hn" [19 :any "no-axiom reader-symbol-name"] [20 :let "hs" [21 :any "no-axiom reader-symbol-ns"] [22 :if [23 :let "and__0'1" [24 :any "no-axiom ="] [25 :if [26 :var "and__0'1"] [27 :let "or__0" [28 :any "no-axiom nil?"] [29 :if [30 :var "or__0"] [31 :var "or__0"] [32 :let "or__1" [33 :any "no-axiom ="] [34 :if [35 :var "or__1"] [36 :var "or__1"] [37 :any "no-axiom ="]]]]] [38 :var "and__0'1"]]] [39 :call "vs.analyzer/make-list" [40 :call "vs.analyzer/mx-acc-from" [41 :var "form"] [42 :const 1] [43 :any "no-axiom form-count"]]] [44 :if [45 :let "and__0'2" [46 :any "no-axiom nil?"] [47 :if [48 :var "and__0'2"] [49 :let "or__0'1" [50 :any "no-axiom ="] [51 :if [52 :var "or__0'1"] [53 :var "or__0'1"] [54 :any "no-axiom ="]]] [55 :var "and__0'2"]]] [56 :call "vs.analyzer/ses-defn-store" [57 :var "form"] [58 :var "h"] [59 :var "hn"] [60 :var "ns"]] [61 :if [62 :any "no-axiom not"] [63 :call "vs.analyzer/make-list" [64 :call "vs.analyzer/accumulator-1" [65 :call "vs.analyzer/rt-loc-macro" [66 :call "vs.analyzer/mx-expand" [67 :call "vs.analyzer/mx-macro-for-head" [68 :var "h"] [69 :var "ns"]] [70 :call "vs.analyzer/auto-kw-normalize" [71 :var "form"] [72 :var "ns"]] [73 :var "scope"] [74 :var "ns"]] [75 :var "form"] [76 :var "hn"]]]] [77 :const nil]]]]]]] [78 :const nil]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

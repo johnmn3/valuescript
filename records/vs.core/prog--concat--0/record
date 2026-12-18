@@ -1,15 +1,26 @@
 vs-record 1
 name vs.core/prog--concat--0
 source src/vs/core.vs
-span sha256:ea6f4e76e86f14e68b6c00af29680a29e034a5168c3b3db907ded3060f6ed99b 54
+span sha256:e075e4395e5cec2ee498f2dd87e4771d6916929047c360ee8046696ac2f5b809 62
 module fn fn.wasm sha256:ef48151d12952645bbfc785aebda7b8f3c881bc16cdcea04dd3750da406b75ff 411 kind=1
 module clo-8c7490b8002ef34a clo-8c7490b8002ef34a.wasm sha256:44aeaf39ef2bdd74330a0041bcfddeed7dd8f90479d7cfd385de85454ce987c9 343 kind=1 cid=clo-8c7490b8002ef34a capc=0 argc=0
+module meta meta.wasm sha256:711bfb0ecf99e06ba989ecc0a1a9dd90d69a70d96ff6f4db47e35fa2b6ca08aa 644 kind=0
 leaf fn 0 "clo-8c7490b8002ef34a"
 leaf fn 1 "vs.core/lazy-seq*"
 leaf clo-8c7490b8002ef34a 0 "vs.core/rt-nil"
+leaf meta 0 "vs.core/prog--concat--0"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--concat--0"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/frame-create"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--concat--0" [] [1 :any "no-axiom vs.core/lazy-seq*"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

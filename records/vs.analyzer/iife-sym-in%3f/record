@@ -2,15 +2,30 @@ vs-record 1
 name vs.analyzer/iife-sym-in?
 source src/vs/analyzer.vs
 span sha256:5592ff9ea187aed94e95e8b6a1a140a82e44ed0901f31390c87b3f2e10edd86d 486
-module fn fn.wasm sha256:4ae7348349a9a8979f389c9cfb961a04bf1b802745a967f30b4e5a78b3d28f1e 1620 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "form-count"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/iife-sym-in?"
-leaf fn 4 "vs.analyzer/form-set?"
+module fn fn.wasm sha256:a2d452256e84c56046d8ad1e0dc604d79275fa663b825418a494ac43c2bbc4ac 1880 kind=1
+module meta meta.wasm sha256:2ce329b6cb883b46506fda548e59873d31af175956ffead883a8b1246216a148 675 kind=0
+leaf fn 0 "vs.core/num-equals"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "form-count"
+leaf fn 3 "vs.core/num-ge"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/iife-sym-in?"
+leaf fn 6 "vs.analyzer/form-set?"
+leaf meta 0 "vs.analyzer/iife-sym-in?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01iife-sym-in?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01nm"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/iife-sym-in?" ["x" "nm"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :let "and__0" [4 :any "no-axiom nil?"] [5 :if [6 :var "and__0"] [7 :any "no-axiom ="] [8 :var "and__0"]]] [9 :if [10 :let "or__0" [11 :any "no-axiom form-list?"] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :any "no-axiom form-vector?"]]] [16 :loop [["i" [17 :const 0]]] [18 :if [19 :any "no-axiom >="] [20 :const :false] [21 :if [22 :call "vs.analyzer/iife-sym-in?" [23 :any "no-axiom form-nth"] [24 :var "nm"]] [25 :const :true] [26 :recur [27 :any "no-axiom +"]]]]] [28 :if [29 :let "or__0'1" [30 :any "no-axiom form-map?"] [31 :if [32 :var "or__0'1"] [33 :var "or__0'1"] [34 :call "vs.analyzer/form-set?" [35 :var "x"]]]] [36 :const :true] [37 :const :false]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

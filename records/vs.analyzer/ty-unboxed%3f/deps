@@ -1,4 +1,10 @@
+clojure.core/merge
 deref
+list
 vs.analyzer/ty-name-in?
 vs.analyzer/ty-unboxed-names
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

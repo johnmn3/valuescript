@@ -1,43 +1,61 @@
 vs-record 1
 name vs.analyzer/ns-op-with-load
 source src/vs/analyzer.vs
-span sha256:a64881ec851b919f19e25265bc560a33e86f53cfc3cd92170154e05f5489d5fd 1790
-module fn fn.wasm sha256:0b59e96e3f8c32c6fcaca9c649f6532a86e08027be1221c9a7a95b5454b38251 2670 kind=1
+span sha256:a410e97da4dfd4e804a422160f32f0669f17872cfd6720576d70a0ea8a2118a8 1886
+module fn fn.wasm sha256:01f48d94de2523e97f5394471c6a5a1cbb8d094eeaf9d14d4eeb6d2c7a9c4ea9 6459 kind=1
+module meta meta.wasm sha256:fa4a2d4f9db7762fdda1e57c3dc0e01b7a80d385a04183cebec2d9f608c8b526 713 kind=0
 leaf fn 0 "vs.analyzer/ns-op-form"
 leaf fn 1 "vs.analyzer-scope/sc-parent"
 leaf fn 2 "in-ns"
-leaf fn 3 "values-equal"
-leaf fn 4 "form-count"
-leaf fn 5 "js-nth"
-leaf fn 6 "vs.analyzer-scope/quoted-form"
-leaf fn 7 "vs.analyzer-scope/ns-qual-name"
-leaf fn 8 "do"
-leaf fn 9 "vs.analyzer/reader-symbol"
-leaf fn 10 "vs.analyzer-scope/nsc-registered"
-leaf fn 11 "vs.analyzer/ns-load-form"
-leaf fn 12 "vs.analyzer/reader-accum-new"
-leaf fn 13 "vs.analyzer/reader-accum-push"
-leaf fn 14 "vs.analyzer/make-list"
-leaf fn 15 "require"
-leaf fn 16 "use"
-leaf fn 17 "refer"
-leaf fn 18 "vs.analyzer/ns-op-lib-names"
-leaf fn 19 "count"
-leaf fn 20 "vs.analyzer-scope/nsc-name"
-leaf fn 21 "prog-h-ns-load-libs!"
-leaf fn 22 "vs.core"
-leaf fn 23 "vs.reader-host/sym"
-leaf fn 24 ""
-leaf fn 25 " "
-leaf fn 26 "nth"
-leaf fn 27 "str"
-leaf fn 28 "alias"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "form-count"
+leaf fn 6 "vs.core/num-gt"
+leaf fn 7 "js-nth"
+leaf fn 8 "vs.analyzer-scope/quoted-form"
+leaf fn 9 "vs.analyzer-scope/ns-qual-name"
+leaf fn 10 "do"
+leaf fn 11 "vs.analyzer/reader-symbol"
+leaf fn 12 "vs.analyzer-scope/nsc-registered"
+leaf fn 13 "vs.analyzer/ns-load-form"
+leaf fn 14 "vs.analyzer/reader-accum-new"
+leaf fn 15 "vs.analyzer/reader-accum-push"
+leaf fn 16 "vs.analyzer/make-list"
+leaf fn 17 "require"
+leaf fn 18 "use"
+leaf fn 19 "refer"
+leaf fn 20 "vs.analyzer/ns-op-lib-names"
+leaf fn 21 "vs.core/rt-count-raw"
+leaf fn 22 "vs.core/char-count"
+leaf fn 23 "vs.analyzer-scope/nsc-name"
+leaf fn 24 "prog-h-ns-load-libs!"
+leaf fn 25 "vs.core"
+leaf fn 26 "vs.reader-host/sym"
+leaf fn 27 ""
+leaf fn 28 " "
+leaf fn 29 "nth"
+leaf fn 30 "str"
+leaf fn 31 "alias"
+leaf meta 0 "vs.analyzer/ns-op-with-load"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ns-op-with-load"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01op"
+leaf meta 10 "\x01form"
+leaf meta 11 "\x01scope"
+leaf meta 12 "\x01ns"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/accumulator-4
 inline vs.analyzer/ns-libs-form
 type 1 [:all [t0 t1 t2] [] [:fn [[:string t0 t1 [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ns-op-with-load" ["op" "form" "scope" "ns"] [1 :let "f" [2 :call "vs.analyzer/ns-op-form" [3 :var "op"] [4 :var "form"] [5 :var "scope"] [6 :var "ns"]] [7 :if [8 :any "no-axiom not"] [9 :var "f"] [10 :if [11 :any "no-axiom ="] [12 :let "q1" [13 :if [14 :any "no-axiom >"] [15 :call "vs.analyzer-scope/quoted-form" [16 :any "no-axiom form-nth"]] [17 :const nil]] [18 :if [19 :any "no-axiom reader-symbol?"] [20 :let "nm" [21 :call "vs.analyzer-scope/ns-qual-name" [22 :var "q1"]] [23 :call "vs.analyzer/make-list" [24 :call "vs.analyzer/accumulator-3" [25 :call "vs.analyzer/reader-symbol" [26 :const :other]] [27 :call "vs.analyzer/ns-load-form" [28 :var "nm"] [29 :call "vs.analyzer-scope/nsc-registered" [30 :var "nm"]]] [31 :var "f"]]]] [32 :var "f"]]] [33 :if [34 :let "or__0" [35 :any "no-axiom ="] [36 :if [37 :var "or__0"] [38 :var "or__0"] [39 :let "or__1" [40 :any "no-axiom ="] [41 :if [42 :var "or__1"] [43 :var "or__1"] [44 :any "no-axiom ="]]]]] [45 :let "libs" [46 :if [47 :any "no-axiom ="] [48 :op "vector" []] [49 :call "vs.analyzer/ns-op-lib-names" [50 :var "form"]]] [51 :if [52 :any "no-axiom ="] [53 :call "vs.analyzer/make-list" [54 :call "vs.analyzer/accumulator-3" [55 :call "vs.analyzer/reader-symbol" [56 :const :other]] [57 :var "f"] [58 :call "vs.analyzer/ns-load-form" [59 :call "vs.analyzer-scope/nsc-name" [60 :var "ns"]] [61 :var "ns"]]]] [62 :call "vs.analyzer/make-list" [63 :call "vs.analyzer/accumulator-4" [64 :call "vs.analyzer/reader-symbol" [65 :const :other]] [66 :var "f"] [67 :call "vs.analyzer/ns-load-form" [68 :call "vs.analyzer-scope/nsc-name" [69 :var "ns"]] [70 :var "ns"]] [71 :call "vs.analyzer/ns-libs-form" [72 :var "libs"]]]]]] [73 :if [74 :any "no-axiom ="] [75 :call "vs.analyzer/make-list" [76 :call "vs.analyzer/accumulator-3" [77 :call "vs.analyzer/reader-symbol" [78 :const :other]] [79 :var "f"] [80 :call "vs.analyzer/ns-load-form" [81 :call "vs.analyzer-scope/nsc-name" [82 :var "ns"]] [83 :var "ns"]]]] [84 :var "f"]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

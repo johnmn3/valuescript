@@ -1,5 +1,10 @@
-+
-bit-or
+clojure.core/merge
+list
+vs.core/num-int
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.jit-wasm/mb-set-remap
 vs.jit-wasm/windex
 vs.jit.wasm-builder/-wasm-buffer-absent?

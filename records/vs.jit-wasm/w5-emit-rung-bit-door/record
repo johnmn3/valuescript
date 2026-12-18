@@ -1,32 +1,48 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-rung-bit-door
 source src/vs/jit_wasm.vs
-span sha256:266839e4ac36794458a9f2caab97efa3b8b5d3179154150c67dc8fc970a6810d 688
-module fn fn.wasm sha256:246ca2dfb088f8620ce4aee3fa7710d9367ff977cf8f15975f384b2fa8e74458 1464 kind=1
+span sha256:5bf724f2d33042e2277bc42fe28fa1c59471c78296f07231fcfc024b87a1058f 712
+module fn fn.wasm sha256:aae9c6e0662b6acd5f826046226f5198d4aef3e899285f99a5e707704c65be4b 1267 kind=1
+module meta meta.wasm sha256:59304eabe4489e3b7c967abe819d0724ee63d2edbd11080ecdb089c657500bf4 707 kind=0
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
-leaf fn 1 "vs.core/num-bnot"
-leaf fn 2 "vs.jit-wasm/wasm-intern-str"
-leaf fn 3 "vs.jit-wasm/emit-gap"
-leaf fn 4 "vs.jit-wasm/w6-mt-host"
-leaf fn 5 "vs.jit-wasm/w5-emit-as-boxed"
-leaf fn 6 "vs.jit.wasm-builder/local-set"
-leaf fn 7 "vs.jit-wasm/w5-emit-guard-test-one"
-leaf fn 8 "vs.jit.wasm-builder/if-result"
-leaf fn 9 "vs.jit-wasm/w5-emit-unbox-q"
-leaf fn 10 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 11 "vs.jit.wasm-builder/local-get"
-leaf fn 12 "vs.jit-wasm/wu-fi-d1"
-leaf fn 13 "vs.jit-wasm/w5-emit-dcall"
-leaf fn 14 "vs.jit-wasm/w5-emit-lng-of"
-leaf fn 15 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-sleb"
-leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 1 "vs.core/num-add"
+leaf fn 2 "vs.core/num-bnot"
+leaf fn 3 "vs.jit-wasm/wasm-intern-str"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.jit-wasm/emit-gap"
+leaf fn 6 "vs.jit-wasm/w6-mt-host"
+leaf fn 7 "vs.jit-wasm/w5-emit-as-boxed"
+leaf fn 8 "vs.jit.wasm-builder/local-set"
+leaf fn 9 "vs.jit-wasm/w5-emit-guard-test-one"
+leaf fn 10 "vs.jit.wasm-builder/if-result"
+leaf fn 11 "vs.jit-wasm/w5-emit-unbox-q"
+leaf fn 12 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 13 "vs.jit.wasm-builder/local-get"
+leaf fn 14 "vs.jit-wasm/wu-fi-d1"
+leaf fn 15 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 16 "vs.jit-wasm/w5-emit-lng-of"
+leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 18 "vs.jit.wasm-builder/wasm-buffer-sleb"
+leaf fn 19 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf meta 0 "vs.jit-wasm/w5-emit-rung-bit-door"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-emit-rung-bit-door"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01a"
+leaf meta 11 "\x01env"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-i64-const
 inline vs.jit-wasm/w5-mmap-scratch
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t4] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t5]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-emit-rung-bit-door" ["mb" "a" "env"] [1 :let "t" [2 :call "vs.jit-wasm/w5-mmap-scratch" [3 :var "mb"]] [4 :let "noff" [5 :call "vs.jit-wasm/wasm-intern-str" [6 :const :other]] [7 :if [8 :any "no-axiom <"] [9 :call "vs.jit-wasm/emit-gap"] [10 :let "_" [11 :call "vs.jit-wasm/w5-emit-as-boxed" [12 :var "mb"] [13 :var "a"] [14 :var "env"] [15 :call "vs.jit-wasm/w6-mt-host"]] [16 :let "_'1" [17 :call "vs.jit.wasm-builder/local-set" [18 :var "mb"] [19 :var "t"]] [20 :let "_'2" [21 :call "vs.jit-wasm/w5-emit-guard-test-one" [22 :var "mb"] [23 :var "t"]] [24 :let "_'3" [25 :call "vs.jit.wasm-builder/if-result" [26 :var "mb"] [27 :const 126]] [28 :let "_'4" [29 :call "vs.jit-wasm/w5-emit-unbox-q" [30 :var "mb"] [31 :var "t"]] [32 :let "_'5" [33 :call "vs.jit.wasm-builder/wasm-buffer-else" [34 :var "mb"]] [35 :let "_'6" [36 :call "vs.jit.wasm-builder/local-get" [37 :var "mb"] [38 :var "t"]] [39 :let "_'7" [40 :call "vs.jit-wasm/w5-emit-dcall" [41 :var "mb"] [42 :var "noff"] [43 :call "vs.jit-wasm/wu-fi-d1"]] [44 :let "_'8" [45 :call "vs.jit.wasm-builder/local-set" [46 :var "mb"] [47 :var "t"]] [48 :let "_'9" [49 :call "vs.jit-wasm/w5-emit-lng-of" [50 :var "mb"] [51 :var "t"]] [52 :let "_'10" [53 :call "vs.jit-wasm/w5-i64-const" [54 :var "mb"] [55 :const -1]] [56 :let "_'11" [57 :call "vs.jit-wasm/w5-op" [58 :var "mb"] [59 :const 133]] [60 :call "vs.jit.wasm-builder/wasm-buffer-end" [61 :var "mb"]]]]]]]]]]]]]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,11 +2,26 @@ vs-record 1
 name vs.analyzer-scope/-strlist-has?
 source src/vs/analyzer_scope.vs
 span sha256:ce998001fdaccc1c2f23c086abdfd5ed0f285b839bf06f67731ba63c36993029 167
-module fn fn.wasm sha256:a90ec38ce99d47430ce4e349ce3796c40b5b525937bfe98f20cce5e41022ed5c 856 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:5456e99bf3411ff356299a2c1c4606ae2ea4ae19138fd7c0a44c7ddc27b73dba 2226 kind=1
+module meta meta.wasm sha256:255b9112e2d228efdf58f598efce6785f0487c54448808bf663c992ac000bf54 688 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer-scope/-strlist-has?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-strlist-has?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01l"
+leaf meta 10 "\x01s"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/-strlist-has?" ["l" "s"] [1 :let "n" [2 :if [3 :any "no-axiom ="] [4 :const 0] [5 :call "vs.analyzer-scope/frame-count" [6 :var "l"]]] [7 :loop [["i" [8 :const 0]]] [9 :if [10 :any "no-axiom <"] [11 :if [12 :any "no-axiom ="] [13 :const :true] [14 :recur [15 :any "no-axiom +"]]] [16 :const :false]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

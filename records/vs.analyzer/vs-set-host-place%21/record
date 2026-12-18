@@ -3,15 +3,30 @@ name vs.analyzer/vs-set-host-place!
 source src/vs/analyzer.vs
 span sha256:ddc61dc00ffc7d7880c65980986b441353e6bf7c8d9581bac6674ebe2ca54dd6 1117
 module fn fn.wasm sha256:4f174ffcdcf7381114e4698990c54ddec97af299559fb2ac34c1a803cc21e5e9 1591 kind=1
+module meta meta.wasm sha256:6a60112e5e65b336d33853800d95d9423a05526e0b40022ad14c0ded7f2c0493 721 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/native-field-place?"
 leaf fn 2 "vs.analyzer/native-field-set-form"
 leaf fn 3 "vs.analyzer/vs-analyze"
 leaf fn 4 ".-"
 leaf fn 5 "substring-from"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil :string] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-set-bang-node"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-set-host-place!" ["form" "scope" "ns" "opts"] [1 :let "target" [2 :any "no-axiom form-nth"] [3 :if [4 :call "vs.analyzer/native-field-place?" [5 :var "target"] [6 :var "ns"]] [7 :call "vs.analyzer/vs-analyze" [8 :call "vs.analyzer/native-field-set-form" [9 :var "target"] [10 :any "no-axiom form-nth"]] [11 :var "scope"] [12 :var "ns"] [13 :var "opts"]] [14 :let "val" [15 :call "vs.analyzer/vs-analyze" [16 :any "no-axiom form-nth"] [17 :var "scope"] [18 :var "ns"] [19 :var "opts"]] [20 :if [21 :let "and__0" [22 :any "no-axiom form-list?"] [23 :if [24 :var "and__0"] [25 :let "and__1" [26 :any "no-axiom reader-symbol?"] [27 :if [28 :var "and__1"] [29 :any "no-axiom string-starts-with?"] [30 :var "and__1"]]] [31 :var "and__0"]]] [32 :call "vs.analyzer/make-set-bang-node" [33 :call "vs.analyzer/make-interop-prop-node" [34 :any "no-axiom substring-from"] [35 :call "vs.analyzer/vs-analyze" [36 :any "no-axiom form-nth"] [37 :var "scope"] [38 :var "ns"] [39 :var "opts"]]] [40 :var "val"]] [41 :call "vs.analyzer/make-set-bang-node" [42 :call "vs.analyzer/vs-analyze" [43 :var "target"] [44 :var "scope"] [45 :var "ns"] [46 :var "opts"]] [47 :var "val"]]]]]]]
-cost none :any 2
+leaf meta 0 "vs.analyzer/vs-set-host-place!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-set-host-place!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "\x01opts"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-set-bang-node"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

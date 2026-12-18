@@ -2,9 +2,10 @@ vs-record 1
 name vs.analyzer-scope/in-ns-ctx
 source src/vs/analyzer_scope.vs
 span sha256:8b74c3ddbf7bcb0127665980b7da3ac5a69c70d6275f29246dbe90614cd14ace 308
-module fn fn.wasm sha256:b18efcf1235c37f4e13f895a2d4528e72e47941079dd54b0772d649fe210a20a 3187 kind=1
+module fn fn.wasm sha256:a627e600b4a755a4462bbebb4d144bd396518c3b06d1a29348173c7526c5105a 3950 kind=1
+module meta meta.wasm sha256:bddd79d812d0bec95684d4a7eefbf2541f5b6c42e63a2bbeb70c863d1465d7b6 671 kind=0
 leaf fn 0 "scope-form-count"
-leaf fn 1 "values-equal"
+leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
 leaf fn 3 "quote"
 leaf fn 4 "."
@@ -12,17 +13,32 @@ leaf fn 5 "str"
 leaf fn 6 "vs.analyzer-scope/ns-registry"
 leaf fn 7 "lookup-value"
 leaf fn 8 "deref"
-leaf fn 9 "vs.analyzer-scope/nsc-name"
-leaf fn 10 "vs.analyzer-scope/nsc-new"
-leaf fn 11 "vs.analyzer-scope/-list-append-off"
-leaf fn 12 "reset!"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-sub"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "vs.analyzer-scope/nsc-name"
+leaf fn 13 "vs.analyzer-scope/nsc-new"
+leaf fn 14 "vs.core/num-gt"
+leaf fn 15 "vs.analyzer-scope/-list-append-off"
+leaf fn 16 "reset!"
+leaf meta 0 "vs.analyzer-scope/in-ns-ctx"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01in-ns-ctx"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer-scope/ns-qual-name
 inline vs.analyzer-scope/nsc-register!
 inline vs.analyzer-scope/nsc-registered
 inline vs.analyzer-scope/quoted-form
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer-scope/frame-create"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/in-ns-ctx" ["form"] [1 :let "s" [2 :if [3 :any "no-axiom ="] [4 :call "vs.analyzer-scope/quoted-form" [5 :any "no-axiom form-nth"]] [6 :const nil]] [7 :if [8 :any "no-axiom not"] [9 :const nil] [10 :let "nm" [11 :call "vs.analyzer-scope/ns-qual-name" [12 :var "s"]] [13 :let "c" [14 :call "vs.analyzer-scope/nsc-registered" [15 :var "nm"]] [16 :if [17 :any "no-axiom nil?"] [18 :let "c2" [19 :call "vs.analyzer-scope/nsc-new" [20 :var "nm"]] [21 :let "_" [22 :call "vs.analyzer-scope/nsc-register!" [23 :var "c2"]] [24 :var "c2"]]] [25 :var "c"]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

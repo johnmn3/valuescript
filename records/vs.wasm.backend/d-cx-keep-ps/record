@@ -2,25 +2,52 @@ vs-record 1
 name vs.wasm.backend/d-cx-keep-ps
 source src/vs/wasm/backend.vs
 span sha256:366febdbaba19ae92514ba301f26ad3c01064d819de75aca12b1e433e886013a 324
-module fn fn.wasm sha256:ed3f7455fb33ca2e901d7ec55486605cc6193d40a5ae57ce0c9529e13cd25650 1046 kind=1
+module fn fn.wasm sha256:8e5ca6b45d78d338c4a630c4ac0994ed91a1b2ecc2f01756b2dbc06df5f865ad 4854 kind=1
+module meta meta.wasm sha256:c67b15dc47d937861ebba46d1bfeecbc0d2eb1d3a3a3612b30cf4a9500d1aeef 903 kind=0
 leaf fn 0 "vs.jit-wasm/-vcount"
-leaf fn 1 "vs.jit-wasm/-vnth"
-leaf fn 2 "\x01wasm\x00drop"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.jit-wasm/-vnth"
 leaf fn 3 "vs.jit-wasm/w5-sc-fi-keepset"
 leaf fn 4 "l"
 leaf fn 5 "str"
 leaf fn 6 "vs.reader-host/sym"
 leaf fn 7 "vs.compiler-utils/form-nth"
 leaf fn 8 "vs.jit-wasm/windex"
-leaf fn 9 "vs.compiler-utils/dsl-list3"
+leaf fn 9 "vs.core/rt-flist3"
 leaf fn 10 "vs.wasm.backend/callee"
 leaf fn 11 "vs.compiler-utils/dsl-list*"
-leaf fn 12 "vs.compiler-utils/dsl-list2"
-leaf fn 13 "vs.compiler-utils/form-conj"
+leaf fn 12 "\x01wasm\x00drop"
+leaf fn 13 "vs.core/rt-flist2"
+leaf fn 14 "vs.form-runtime/formCount"
+leaf fn 15 "vs.kernel-collections/reader_accum_new"
+leaf fn 16 "vs.core/num-lt"
+leaf fn 17 "vs.form-runtime/formNth"
+leaf fn 18 "vs.kernel-collections/reader_accum_push"
+leaf fn 19 "vs.form-runtime/makeList"
+leaf meta 0 "vs.wasm.backend/d-cx-keep-ps"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-cx-keep-ps"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "jw/w5-emit-cx-keep-ps: the carried locals at positions ps of slots kept in order, appended to the form list acc"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01env"
+leaf meta 13 "\x01cl"
+leaf meta 14 "\x01slots"
+leaf meta 15 "\x01ps"
+leaf meta 16 "\x01acc"
+leaf meta 17 "vs.core/rt-vec-lit"
+leaf meta 18 "list"
+leaf meta 19 "zipmap"
+leaf meta 20 "merge"
+leaf meta 21 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/form-conj
 inline vs.wasm.backend/d-cx-keep
-type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 :string t2 t3 t4] [:any [:no-summary "vs.compiler-utils/form-conj"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-cx-keep-ps" ["cx" "env" "cl" "slots" "ps" "acc"] [1 :let "n" [2 :call "vs.jit-wasm/-vcount" [3 :var "ps"]] [4 :loop [["j" [5 :const 0]] ["acc'1" [6 :var "acc"]]] [7 :if [8 :any "no-axiom <"] [9 :recur [10 :any "no-axiom inc"] [11 :call "vs.compiler-utils/form-conj" [12 :var "acc'1"] [13 :call "vs.wasm.backend/d-cx-keep" [14 :var "cx"] [15 :var "env"] [16 :var "cl"] [17 :var "j"] [18 :call "vs.jit-wasm/-vnth" [19 :var "slots"] [20 :call "vs.jit-wasm/-vnth" [21 :var "ps"] [22 :var "j"]]]]]] [23 :var "acc'1"]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted [:or :nil t1]] [:Counted [:or :nil t3]] [:Seqable [:or :nil t1] t5] [:Seqable [:or :nil t2] t6] [:Seqable [:or :nil t3] t7]] [:fn [[t0 [:or :nil t1] :string [:or :nil t2] [:or :nil t3] t4] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

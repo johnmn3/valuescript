@@ -1,6 +1,12 @@
-+
+clojure.core/merge
+list
+vs.core/num-add
 vs.core/prog--assoc--3
 vs.core/prog--nth--2
+vs.core/prog-h-def-meta!
 vs.core/prog-h-par-place
 vs.core/prog-h-place-swap!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

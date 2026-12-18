@@ -1,17 +1,32 @@
 vs-record 1
 name vs.core/prog-h-sc-in?
 source src/vs/core.vs
-span sha256:7e3761dd5617089aa798a9ea4d25a4c3f255df600a51ad9a2135804a58388b36 115
+span sha256:3fb4e57d8385b7a5ed72aea36b532e20c54720fa3e50e72c46469682f1b1aab9 139
 module fn fn.wasm sha256:b9a22338f0862437721b6f14f008175d70cf92b576c9f7464095ee5426bdcbb4 569 kind=1
+module meta meta.wasm sha256:3ae0ad03fb7d4f3dca426d388355549b20878a92edfc668808cf42a49470e20b 698 kind=0
 leaf fn 0 "vs.core/rt-set?"
 leaf fn 1 "vs.core/rt-seqat"
 leaf fn 2 "vs.core/rt-sorted-compare"
 leaf fn 3 "vs.core/rt-call2"
 leaf fn 4 "vs.core/rt-truthy?"
+leaf meta 0 "vs.core/prog-h-sc-in?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-sc-in?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sc"
+leaf meta 10 "\x01test"
+leaf meta 11 "\x01key"
+leaf meta 12 "\x01e"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-sc-key
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/rt-truthy?"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-sc-in?" ["sc" "test" "key" "e"] [1 :any "no-axiom vs.core/rt-truthy?"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

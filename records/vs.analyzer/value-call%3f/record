@@ -3,13 +3,27 @@ name vs.analyzer/value-call?
 source src/vs/analyzer.vs
 span sha256:e7ef8f41294655c04d7facc673997295846e4642a2702db51eb9d9e3e4f1615b 223
 module fn fn.wasm sha256:65958fe94fa1ce791597e7c2bf9fbb8e9b2ac8116b8b2a6d9f76814498067594 834 kind=1
+module meta meta.wasm sha256:c12cfd5e59f2766d620917b46de626bb347a3a29aa4ffee88a72765dcf7e1889 692 kind=0
 leaf fn 0 "vs.analyzer/scope-local"
 leaf fn 1 "--vs-value/"
 leaf fn 2 "str"
 leaf fn 3 "vs.analyzer-scope/nsc-defs-has?"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer-scope/nsc-defs-has?"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/value-call?" ["head" "scope" "ns"] [1 :let "and__0" [2 :any "no-axiom nil?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom nil?"] [7 :if [8 :var "and__1"] [9 :call "vs.analyzer-scope/nsc-defs-has?" [10 :var "ns"] [11 :any "str of other than a text and a raw number"]] [12 :var "and__1"]]] [13 :var "and__0"]]]]
-cost none :any 2
+leaf meta 0 "vs.analyzer/value-call?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01value-call?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01head"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t1] :boolean]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

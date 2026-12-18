@@ -2,19 +2,33 @@ vs-record 1
 name vs.jit-wasm/w3-coreop-funcidx
 source src/vs/jit_wasm.vs
 span sha256:f7c83e2a8dd85da797174358550d920d14ee815f29cc403195af977f85bccb49 343
-module fn fn.wasm sha256:55e3231acd439b172e692ffdc78b741afb907e16e8ea6d7651c512c0f3b8cfcb 1801 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "count"
-leaf fn 2 "first"
-leaf fn 3 "nth"
-leaf fn 4 "get"
-leaf fn 5 "conj"
-leaf fn 6 "assoc"
-leaf fn 7 "seq"
+module fn fn.wasm sha256:572db56cd0ad2762ab326d207374d1ea0b4f6bb68ef6d5d33b507d5f0fc0af02 3675 kind=1
+module meta meta.wasm sha256:1b05a749b7047e6a3ceee21bc04e5cf48d0203699c0d298148295d7ce4414fcc 690 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "count"
+leaf fn 3 "first"
+leaf fn 4 "nth"
+leaf fn 5 "get"
+leaf fn 6 "conj"
+leaf fn 7 "assoc"
+leaf fn 8 "seq"
+leaf meta 0 "vs.jit-wasm/w3-coreop-funcidx"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w3-coreop-funcidx"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01name"
+leaf meta 10 "\x01argc"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
 typed 0 any,any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w3-coreop-funcidx" ["name" "argc"] [1 :if [2 :let "and__0" [3 :any "no-axiom ="] [4 :if [5 :var "and__0"] [6 :any "no-axiom ="] [7 :var "and__0"]]] [8 :const 8] [9 :if [10 :let "and__0'1" [11 :any "no-axiom ="] [12 :if [13 :var "and__0'1"] [14 :any "no-axiom ="] [15 :var "and__0'1"]]] [16 :const 9] [17 :if [18 :let "and__0'2" [19 :any "no-axiom ="] [20 :if [21 :var "and__0'2"] [22 :any "no-axiom ="] [23 :var "and__0'2"]]] [24 :const 10] [25 :if [26 :let "and__0'3" [27 :any "no-axiom ="] [28 :if [29 :var "and__0'3"] [30 :any "no-axiom ="] [31 :var "and__0'3"]]] [32 :const 11] [33 :if [34 :let "and__0'4" [35 :any "no-axiom ="] [36 :if [37 :var "and__0'4"] [38 :any "no-axiom ="] [39 :var "and__0'4"]]] [40 :const 12] [41 :if [42 :let "and__0'5" [43 :any "no-axiom ="] [44 :if [45 :var "and__0'5"] [46 :any "no-axiom ="] [47 :var "and__0'5"]]] [48 :const 13] [49 :if [50 :let "and__0'6" [51 :any "no-axiom ="] [52 :if [53 :var "and__0'6"] [54 :any "no-axiom ="] [55 :var "and__0'6"]]] [56 :const 14] [57 :const -1]]]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

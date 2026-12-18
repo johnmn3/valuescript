@@ -2,16 +2,33 @@ vs-record 1
 name vs.analyzer/zh-init-ok?
 source src/vs/analyzer.vs
 span sha256:205653f7c2e91b579d3f390ed9fda211ffb6a1c8fdc8d9cdbbf3f8cbf39b266a 352
-module fn fn.wasm sha256:4a56bb0caf2a9a181de391efba629398f36498dd839445d8adadac4fb436f0ba 1550 kind=1
+module fn fn.wasm sha256:40ed33516091dc12bb91618e103ebc2991dc9072758b6775989bf5bc9277db74 3943 kind=1
+module meta meta.wasm sha256:e6f5ca3d0b6cac7e85db56331285aa8fc817af96fbe403238981e6840d4e5339 705 kind=0
 leaf fn 0 "vs.analyzer/zh-empty-lit?"
 leaf fn 1 "form-count"
-leaf fn 2 "js-nth"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.analyzer/zh-binds?"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.analyzer/zh-binds?"
+leaf meta 0 "vs.analyzer/zh-init-ok?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01zh-init-ok?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01init"
+leaf meta 10 "\x01bv"
+leaf meta 11 "\x01p"
+leaf meta 12 "\x01locals"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-local?
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/zh-init-ok?" ["init" "bv" "p" "locals"] [1 :if [2 :call "vs.analyzer/zh-empty-lit?" [3 :var "init"]] [4 :const :true] [5 :if [6 :if [7 :any "no-axiom reader-symbol?"] [8 :any "no-axiom nil?"] [9 :const :false]] [10 :let "nm" [11 :any "no-axiom reader-symbol-name"] [12 :if [13 :call "vs.analyzer/f1-local?" [14 :var "locals"] [15 :var "nm"]] [16 :loop [["q" [17 :const 0]]] [18 :if [19 :any "no-axiom <"] [20 :if [21 :call "vs.analyzer/zh-binds?" [22 :any "no-axiom form-nth"] [23 :var "nm"]] [24 :const :false] [25 :recur [26 :any "no-axiom +"]]] [27 :const :true]]] [28 :const :false]]] [29 :const :false]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

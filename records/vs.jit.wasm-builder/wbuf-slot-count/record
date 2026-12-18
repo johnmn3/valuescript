@@ -3,9 +3,10 @@ name vs.jit.wasm-builder/wbuf-slot-count
 source src/vs/jit/wasm_builder.vs
 span sha256:f2dc916dffaeab986dab21057ae68ce58bd67d1d915322cb5c895e194849db30 24
 module value value.wasm sha256:a6ed24a15c91159e7a0ceea4974c360968f9caafc2a3941490b2c997419dc2f8 315 kind=2
+module meta meta.wasm sha256:f9d8108dc10b946e53be9b13d7726f742649f29588ddfefdc04619417161304c 425 kind=0
+leaf meta 0 "vs.jit.wasm-builder/wbuf-slot-count"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 :long
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-builder/wbuf-slot-count" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

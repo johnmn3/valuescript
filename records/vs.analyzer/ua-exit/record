@@ -1,49 +1,68 @@
 vs-record 1
 name vs.analyzer/ua-exit
 source src/vs/analyzer.vs
-span sha256:2c543fe013052bd7118931e565b248a02e0b7869769ff18fe15baf3573427687 1277
-module fn fn.wasm sha256:10163e39bd131627020ee6c7a79be4f1f13b4372d5f3f392ca8a3a283e123d2c 6462 kind=1
+span sha256:2fcdd5224f6a1caad38e34a771491301bccbadfa5ca5ce64ad1bc89c22b1c7f8 1337
+module fn fn.wasm sha256:65d09545dbc69278087530bb3a6883fbd0a45d33521c453c6114b813eff0e327 8793 kind=1
+module meta meta.wasm sha256:19d72f61b4f6d33f7257609e48dd433fb2dd52bcb5a7d217fc2860bdb6f6cbaf 697 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "greater-than"
+leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
 leaf fn 3 "clojure.core"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "vs.core"
 leaf fn 6 "cljs.core"
 leaf fn 7 "loop"
 leaf fn 8 "js-length"
-leaf fn 9 "vs.analyzer/form-mentions?"
-leaf fn 10 "vs.analyzer/ua-carry-loop"
-leaf fn 11 "try"
-leaf fn 12 "vs.analyzer/esc-clause?"
-leaf fn 13 "vs.analyzer/esc-trace-on"
-leaf fn 14 "lookup-value"
-leaf fn 15 "deref"
-leaf fn 16 "VS_ESC_TRACE"
-leaf fn 17 "System/getenv"
-leaf fn 18 "1"
-leaf fn 19 "reset!"
-leaf fn 20 "VS_ESC_TRACE "
-leaf fn 21 "try: the frame's value"
-leaf fn 22 "str"
-leaf fn 23 "println"
-leaf fn 24 "vs.analyzer/reader-accum-new"
-leaf fn 25 "vs.analyzer/reader-accum-push"
-leaf fn 26 "vs.analyzer/ua-exit"
-leaf fn 27 "vs.analyzer/ua-block"
-leaf fn 28 "vs.analyzer/mx-acc-onto"
-leaf fn 29 "vs.analyzer/make-list"
-leaf fn 30 "refuse "
-leaf fn 31 "r16 try"
-leaf fn 32 "vs.analyzer/ua-bad"
-leaf fn 33 "vs.analyzer/ua-ltail"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "vs.analyzer/form-mentions?"
+leaf fn 12 "vs.analyzer/ua-carry-loop"
+leaf fn 13 "try"
+leaf fn 14 "vs.analyzer/esc-clause?"
+leaf fn 15 "vs.core/num-add"
+leaf fn 16 "vs.analyzer/esc-trace-on"
+leaf fn 17 "lookup-value"
+leaf fn 18 "deref"
+leaf fn 19 "VS_ESC_TRACE"
+leaf fn 20 "System/getenv"
+leaf fn 21 "1"
+leaf fn 22 "reset!"
+leaf fn 23 "VS_ESC_TRACE "
+leaf fn 24 "try: the frame's value"
+leaf fn 25 "str"
+leaf fn 26 "println"
+leaf fn 27 "vs.analyzer/reader-accum-new"
+leaf fn 28 "vs.analyzer/reader-accum-push"
+leaf fn 29 "vs.core/num-sub"
+leaf fn 30 "vs.analyzer/ua-exit"
+leaf fn 31 "vs.analyzer/ua-block"
+leaf fn 32 "vs.analyzer/mx-acc-onto"
+leaf fn 33 "vs.analyzer/make-list"
+leaf fn 34 "refuse "
+leaf fn 35 "r16 try"
+leaf fn 36 "vs.analyzer/ua-bad"
+leaf fn 37 "vs.analyzer/ua-ltail"
+leaf meta 0 "vs.analyzer/ua-exit"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ua-exit"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01names"
+leaf meta 11 "\x01scope"
+leaf meta 12 "\x01ns"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/esc-trace!
 inline vs.analyzer/ua-hn
 inline vs.analyzer/ua-mentions?
 inline vs.analyzer/ua-refuse!
-type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:or :nil t1] [:or :nil t2]] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ua-exit" ["x" "names" "scope" "ns"] [1 :if [2 :if [3 :any "no-axiom ="] [4 :call "vs.analyzer/ua-mentions?" [5 :var "x"] [6 :var "names"]] [7 :const :false]] [8 :call "vs.analyzer/ua-carry-loop" [9 :var "x"] [10 :var "names"] [11 :const nil] [12 :var "scope"] [13 :var "ns"]] [14 :if [15 :if [16 :any "no-axiom ="] [17 :call "vs.analyzer/ua-mentions?" [18 :var "x"] [19 :var "names"]] [20 :const :false]] [21 :let "n" [22 :any "no-axiom form-count"] [23 :let "c" [24 :loop [["i" [25 :const 1]]] [26 :if [27 :any "no-axiom <"] [28 :if [29 :call "vs.analyzer/esc-clause?" [30 :any "no-axiom form-nth"]] [31 :var "i"] [32 :recur [33 :any "no-axiom +"]]] [34 :var "n"]]] [35 :let "clean" [36 :loop [["i'1" [37 :var "c"]]] [38 :if [39 :any "no-axiom <"] [40 :if [41 :call "vs.analyzer/ua-mentions?" [42 :any "no-axiom form-nth"] [43 :var "names"]] [44 :const :false] [45 :recur [46 :any "no-axiom +"]]] [47 :const :true]]] [48 :if [49 :if [50 :var "clean"] [51 :any "no-axiom >"] [52 :const :false]] [53 :let "_" [54 :call "vs.analyzer/esc-trace!" [55 :const :other]] [56 :call "vs.analyzer/make-list" [57 :call "vs.analyzer/mx-acc-onto" [58 :call "vs.analyzer/reader-accum-push" [59 :call "vs.analyzer/reader-accum-push" [60 :call "vs.analyzer/reader-accum-new"] [61 :any "no-axiom form-nth"]] [62 :call "vs.analyzer/ua-block" [63 :var "x"] [64 :const 1] [65 :any "no-axiom -"] [66 :var "names"] [67 :call "vs.analyzer/ua-exit" [68 :any "no-axiom form-nth"] [69 :var "names"] [70 :var "scope"] [71 :var "ns"]] [72 :const :false] [73 :var "scope"] [74 :var "ns"]]] [75 :var "x"] [76 :var "c"] [77 :var "n"]]]] [78 :let "_'1" [79 :call "vs.analyzer/ua-refuse!" [80 :const :other]] [81 :var "x"]]]]]] [82 :if [83 :call "vs.analyzer/ua-mentions?" [84 :var "x"] [85 :var "names"]] [86 :call "vs.analyzer/ua-ltail" [87 :var "x"] [88 :var "names"] [89 :call "vs.analyzer/reader-accum-new"] [90 :const nil] [91 :var "scope"] [92 :var "ns"]] [93 :var "x"]]]]]
-cost none :any 3
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1]] :nil]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,10 +2,11 @@ vs-record 1
 name vs.cost.infer/ctv
 source src/vs/cost/infer.vs
 span sha256:55cbaa1d947f582774574630c8f46c00ac216de16dafdbac14d2943f20c9b530 764
-module fn fn.wasm sha256:74e302f60ebcda51ac0ebf574abdb724183385213e889057bf725ab8001887a6 2269 kind=1
+module fn fn.wasm sha256:4e8348b005bb18c97394c3c99e642fa6b7bc3b41f58e22792271c32613a2e5a0 3571 kind=1
+module meta meta.wasm sha256:460a45682cf04fb455b3640a1e6cc58f06e0694a586b59456df8e0777b23ffd7 932 kind=0
 leaf fn 0 "first"
 leaf fn 1 "\x02:lit"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "true"
 leaf fn 4 "second"
 leaf fn 5 "\x02:true"
@@ -14,21 +15,39 @@ leaf fn 7 "\x02:false"
 leaf fn 8 "\x02:if"
 leaf fn 9 "nth"
 leaf fn 10 "vs.cost.infer/ctv"
-leaf fn 11 "\x02:call"
-leaf fn 12 "vs.cost.axioms/rows"
-leaf fn 13 "lookup-value"
-leaf fn 14 "vs.cost.infer/preds"
-leaf fn 15 "get"
-leaf fn 16 "any"
-leaf fn 17 "vs.core/rt-vec-lit"
-leaf fn 18 "count"
-leaf fn 19 "vs.cost.infer/kind-of"
-leaf fn 20 "\x02:true-of"
-leaf fn 21 "vs.cost.infer/in?"
-leaf fn 22 "\x02:false-of"
-type 1 [:all [t0 t1 t2] [[:Get t0 [:any [:no-summary "second"]] t1] [:Get t1 [:key :dom] t2] [:Join t2 [:or :nil :string] :string]] [:fn [[t0 :none] [:or :keyword :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/ctv" ["env" "x"] [1 :let "case__0" [2 :any "no-axiom first"] [3 :if [4 :any "no-axiom ="] [5 :if [6 :any "no-axiom ="] [7 :const :kw] [8 :if [9 :any "no-axiom ="] [10 :const :kw] [11 :const nil]]] [12 :if [13 :any "no-axiom ="] [14 :let "t" [15 :call "vs.cost.infer/ctv" [16 :var "env"] [17 :any "dom nth"]] [18 :if [19 :any "no-axiom ="] [20 :call "vs.cost.infer/ctv" [21 :var "env"] [22 :any "dom nth"]] [23 :if [24 :any "no-axiom ="] [25 :call "vs.cost.infer/ctv" [26 :var "env"] [27 :any "dom nth"]] [28 :const nil]]]] [29 :if [30 :any "no-axiom ="] [31 :let "r" [32 :any "dom get"] [33 :let "y" [34 :if [35 :any "no-axiom ="] [36 :call "vs.cost.infer/kind-of" [37 :var "env"] [38 :any "no-axiom first"]] [39 :const nil]] [40 :if [41 :let "or__0" [42 :any "no-axiom nil?"] [43 :if [44 :var "or__0"] [45 :var "or__0"] [46 :any "no-axiom nil?"]]] [47 :const nil] [48 :if [49 :call "vs.cost.infer/in?" [50 :let "or__0'1" [51 :any "dom get"] [52 :if [53 :var "or__0'1"] [54 :var "or__0'1"] [55 :op "vector" []]]] [56 :var "y"]] [57 :const :kw] [58 :if [59 :call "vs.cost.infer/in?" [60 :let "or__0'2" [61 :any "dom get"] [62 :if [63 :var "or__0'2"] [64 :var "or__0'2"] [65 :op "vector" []]]] [66 :var "y"]] [67 :const :kw] [68 :const nil]]]]]] [69 :const nil]]]]]]
-cost none :any 2
+leaf fn 11 "identical?"
+leaf fn 12 "\x02:call"
+leaf fn 13 "vs.cost.axioms/rows"
+leaf fn 14 "lookup-value"
+leaf fn 15 "vs.cost.infer/preds"
+leaf fn 16 "get"
+leaf fn 17 "any"
+leaf fn 18 "vs.core/rt-vec-lit"
+leaf fn 19 "vs.core/rt-count-raw"
+leaf fn 20 "vs.core/char-count"
+leaf fn 21 "vs.cost.infer/kind-of"
+leaf fn 22 "\x02:true-of"
+leaf fn 23 "vs.cost.infer/in?"
+leaf fn 24 "\x02:false-of"
+leaf meta 0 "vs.cost.infer/ctv"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ctv"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the value, :true or :false, of core test x that a stated kind decides (tv's, on the typed core: a type predicate's\x0a   row, vs.cost.axioms :true-of and :false-of), else nil"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01env"
+leaf meta 12 "\x01x"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2] [[:Get t0 [:any [:no-summary "second"]] t1] [:Get t1 [:key :dom] t2]] [:fn [[t0 :none] [:or :keyword :nil]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,36 +1,53 @@
 vs-record 1
 name vs.analyzer/vs-wit-parse
 source src/vs/analyzer.vs
-span sha256:2c083fdb4f8809db08a987d4f8a80731aae03da20bc0d0e3c66fa90cddf7967b 1358
-module fn fn.wasm sha256:1e7984444e2de637d8a75cd3bb7a7ee36a40d47f783714795858308cd87fa6d5 7518 kind=1
+span sha256:cdceb0fd90affcaef90cad89154d19be5df527f34ecc65d2e0af11a6095c9158 1382
+module fn fn.wasm sha256:4164ee4d8c2bd4a027e2526a20aba1b7758f035137c798d0ed9b4e86c0970231 7649 kind=1
+module meta meta.wasm sha256:07dea9b5a12ab8f9e5b8eaa41e9a9c09850240b9416c7c5eb34c6a3a3a56b8a4 683 kind=0
 leaf fn 0 "<wit>"
 leaf fn 1 "vs.analyzer/vs-wit-tokenize"
 leaf fn 2 "js-nth"
 leaf fn 3 "ident"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "package"
 leaf fn 6 "vs.analyzer/wit-parse-package-ref"
 leaf fn 7 "punct"
 leaf fn 8 ";"
-leaf fn 9 "vs.analyzer/reader-accum-new"
-leaf fn 10 "vs.analyzer/reader-accum-push"
-leaf fn 11 "vs.core/rt-drop-own"
-leaf fn 12 "eof"
-leaf fn 13 "ast"
-leaf fn 14 "interface"
-leaf fn 15 "vs.analyzer/wit-parse-interface"
-leaf fn 16 "use"
-leaf fn 17 "world"
-leaf fn 18 "{"
-leaf fn 19 "vs.analyzer/wit-expect"
-leaf fn 20 "vs.analyzer/wit-skip-balanced"
-leaf fn 21 "unexpected \""
-leaf fn 22 "\""
-leaf fn 23 "str"
-leaf fn 24 "WIT parse error at "
-leaf fn 25 ":"
-leaf fn 26 ": "
-leaf fn 27 "vs.reader/reader-error!"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "vs.analyzer/reader-accum-new"
+leaf fn 11 "vs.analyzer/reader-accum-push"
+leaf fn 12 "vs.core/rt-drop-own"
+leaf fn 13 "eof"
+leaf fn 14 "ast"
+leaf fn 15 "interface"
+leaf fn 16 "vs.analyzer/wit-parse-interface"
+leaf fn 17 "use"
+leaf fn 18 "world"
+leaf fn 19 "{"
+leaf fn 20 "vs.analyzer/wit-expect"
+leaf fn 21 "vs.analyzer/wit-skip-balanced"
+leaf fn 22 "unexpected \""
+leaf fn 23 "\""
+leaf fn 24 "str"
+leaf fn 25 "WIT parse error at "
+leaf fn 26 ":"
+leaf fn 27 ": "
+leaf fn 28 "vs.reader/reader-error!"
+leaf meta 0 "vs.analyzer/vs-wit-parse"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-wit-parse"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01src"
+leaf meta 10 "\x01filename"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/wit-at?
 inline vs.analyzer/wit-error
@@ -41,9 +58,6 @@ inline vs.analyzer/wit-parse-pos
 inline vs.analyzer/wit-parse-result
 inline vs.analyzer/wit-token
 inline vs.analyzer/wit-token-text
-type 1 [:all [t0] [[:Join :string t0 :string]] [:fn [[:string [:or :nil t0]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-wit-parse" ["src" "filename"] [1 :let "fnm" [2 :call "vs.analyzer/wit-file-name" [3 :var "filename"]] [4 :let "toks" [5 :call "vs.analyzer/vs-wit-tokenize" [6 :var "src"] [7 :var "filename"]] [8 :let "pkgp" [9 :if [10 :call "vs.analyzer/wit-at?" [11 :var "toks"] [12 :const 0] [13 :const :other] [14 :const :other]] [15 :let "p" [16 :call "vs.analyzer/wit-parse-package-ref" [17 :var "toks"] [18 :const 1]] [19 :let "lu__retf1547368713_0" [20 :call "vs.analyzer/wit-parse-result" [21 :call "vs.analyzer/wit-parse-node" [22 :var "p"]] [23 :call "vs.analyzer/wit-match" [24 :var "toks"] [25 :call "vs.analyzer/wit-parse-pos" [26 :var "p"]] [27 :const :other] [28 :const :other]]] [29 :let "_" [30 :any "no-axiom vs.core/rt-drop-own"] [31 :var "lu__retf1547368713_0"]]]] [32 :call "vs.analyzer/wit-parse-result" [33 :const nil] [34 :const 0]]] [35 :loop [["pos" [36 :call "vs.analyzer/wit-parse-pos" [37 :var "pkgp"]]] ["ifaces" [38 :call "vs.analyzer/reader-accum-new"]]] [39 :if [40 :call "vs.analyzer/wit-at?" [41 :var "toks"] [42 :var "pos"] [43 :const :other] [44 :const nil]] [45 :call "vs.analyzer/accumulator-3" [46 :const :other] [47 :call "vs.analyzer/wit-parse-node" [48 :var "pkgp"]] [49 :var "ifaces"]] [50 :if [51 :call "vs.analyzer/wit-at?" [52 :var "toks"] [53 :var "pos"] [54 :const :other] [55 :const :other]] [56 :let "p'1" [57 :call "vs.analyzer/wit-parse-interface" [58 :var "toks"] [59 :any "no-axiom +"] [60 :var "fnm"]] [61 :recur [62 :call "vs.analyzer/wit-parse-pos" [63 :var "p'1"]] [64 :call "vs.analyzer/reader-accum-push" [65 :var "ifaces"] [66 :call "vs.analyzer/wit-parse-node" [67 :var "p'1"]]]]] [68 :if [69 :call "vs.analyzer/wit-at?" [70 :var "toks"] [71 :var "pos"] [72 :const :other] [73 :const :other]] [74 :let "p2" [75 :loop [["p'2" [76 :any "no-axiom +"]]] [77 :if [78 :let "or__0" [79 :call "vs.analyzer/wit-at?" [80 :var "toks"] [81 :var "p'2"] [82 :const :other] [83 :const nil]] [84 :if [85 :var "or__0"] [86 :var "or__0"] [87 :call "vs.analyzer/wit-at?" [88 :var "toks"] [89 :var "p'2"] [90 :const :other] [91 :const :other]]]] [92 :var "p'2"] [93 :recur [94 :any "no-axiom +"]]]] [95 :recur [96 :call "vs.analyzer/wit-match" [97 :var "toks"] [98 :var "p2"] [99 :const :other] [100 :const :other]] [101 :var "ifaces"]]] [102 :if [103 :call "vs.analyzer/wit-at?" [104 :var "toks"] [105 :var "pos"] [106 :const :other] [107 :const :other]] [108 :let "p1" [109 :call "vs.analyzer/wit-match" [110 :var "toks"] [111 :any "no-axiom +"] [112 :const :other] [113 :const nil]] [114 :let "p2'1" [115 :call "vs.analyzer/wit-expect" [116 :var "toks"] [117 :var "p1"] [118 :const :other] [119 :const :other] [120 :var "fnm"]] [121 :recur [122 :call "vs.analyzer/wit-skip-balanced" [123 :var "toks"] [124 :var "p2'1"]] [125 :var "ifaces"]]]] [126 :let "t" [127 :call "vs.analyzer/wit-token" [128 :var "toks"] [129 :var "pos"]] [130 :call "vs.analyzer/wit-error" [131 :var "fnm"] [132 :var "t"] [133 :any "no-axiom str"]]]]]]]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1] [[:Join :string t1 :string]] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

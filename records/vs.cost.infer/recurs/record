@@ -3,10 +3,26 @@ name vs.cost.infer/recurs
 source src/vs/cost/infer.vs
 span sha256:4e79bafc12bc042c05bb4114864443591c32db513816cc877b4bd97311e36489 176
 module fn fn.wasm sha256:39f063eae779c4a6d17e3e15264b96ad50093ae20b1ab7cd379f6f27d41c1483 358 kind=1
+module meta meta.wasm sha256:439624ee20972931b9d5a9b7cd8566c091f96481165991e03af48defef91cb2a 883 kind=0
 leaf fn 0 "vs.cost.infer/recurs-into"
+leaf meta 0 "vs.cost.infer/recurs"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01recurs"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the :recur nodes under n that belong to the loop n is the body of: n and its nodes depth first, an inner loop's\x0a   kids not walked"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01n"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :loop-widen]] :none]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/recurs" ["n"] [1 :call "vs.cost.infer/recurs-into" [2 :op "vector" []] [3 :var "n"]]]
-cost none :callee 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

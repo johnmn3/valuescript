@@ -1,23 +1,42 @@
 vs-record 1
 name vs.jit.wasm-builder/wasm-buffer-map-put
 source src/vs/jit/wasm_builder.vs
-span sha256:208424e83aa962846c860cf951a87c8e2caf9b5216d0f4d2cbccf652d848da2e 1079
-module fn fn.wasm sha256:93e6ac95b7130498ec61c2cb6f794621b1f6dc9363319632a2add2dc9089db2a 4229 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit.wasm-builder/-WBMP-TK"
-leaf fn 2 "lookup-value"
-leaf fn 3 "vs.jit.wasm-builder/frame-create"
-leaf fn 4 "identity"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-double"
+span sha256:879e9de4ed68d1ca9cee05de9c766950c3b7c89736640dcc53ec8eb50d3f9f14 1014
+module fn fn.wasm sha256:9adc94d6c056a79732ecadd7feea25ba6d93a9e448ccb32dd5dcd09b0c1a7c54 9338 kind=1
+module meta meta.wasm sha256:5277a0c2d3f02ff88e5bffed005e7ebe70982f9f61b414a9d4949217369e3eba 730 kind=0
+leaf fn 0 "vs.core/num-int"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.jit.wasm-builder/-WBMP-TK"
+leaf fn 4 "lookup-value"
+leaf fn 5 "vs.jit.wasm-builder/frame-create"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "identity"
+leaf fn 8 "vs.core/num-ge"
+leaf fn 9 "vs.core/num-mul"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "vs.core/num-gt"
+leaf fn 12 "vs.core/num-le"
+leaf meta 0 "vs.jit.wasm-builder/wasm-buffer-map-put"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-builder"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wasm-buffer-map-put"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01si"
+leaf meta 11 "\x01k"
+leaf meta 12 "\x01v"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.jit.wasm-builder/-wasm-buffer-absent?
 inline vs.jit.wasm-builder/-wasm-buffer-map-new
 inline vs.jit.wasm-builder/wasm-buffer-map-find
-type 1 [:all [t0 t1 t2 t3] [[:Arith :add t1 :double :long]] [:fn [[t0 t1 t2 t3] :nil]]]
-typed 0 any,long,any,any>any fn$t0
-typed 1 any,double,any,any>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-builder/wasm-buffer-map-put" ["mb" "si" "k" "v"] [1 :let "m0" [2 :call "vs.jit.wasm-builder/frame-slot-offset" [3 :var "mb"] [4 :any "no-axiom bit-or"]] [5 :let "m" [6 :if [7 :call "vs.jit.wasm-builder/-wasm-buffer-absent?" [8 :var "m0"]] [9 :let "m'1" [10 :call "vs.jit.wasm-builder/-wasm-buffer-map-new" [11 :const 4]] [12 :let "_" [13 :call "vs.jit.wasm-builder/frame-set-slot-offset" [14 :var "mb"] [15 :any "no-axiom bit-or"] [16 :var "m'1"]] [17 :var "m'1"]]] [18 :var "m0"]] [19 :let "j" [20 :call "vs.jit.wasm-builder/wasm-buffer-map-find" [21 :var "m"] [22 :var "k"]] [23 :let "_'1" [24 :if [25 :any "no-axiom >="] [26 :call "vs.jit.wasm-builder/frame-set-slot-int" [27 :var "m"] [28 :any "no-axiom +"] [29 :var "v"]] [30 :let "n" [31 :call "vs.jit.wasm-builder/frame-slot-int" [32 :var "m"] [33 :const 0]] [34 :let "cap" [35 :call "vs.jit.wasm-builder/frame-count" [36 :var "m"]] [37 :let "m2" [38 :if [39 :any "no-axiom >"] [40 :let "nm" [41 :call "vs.jit.wasm-builder/-wasm-buffer-map-new" [42 :any "no-axiom +"]] [43 :let "_'2" [44 :loop [["t" [45 :const 0]]] [46 :if [47 :any "no-axiom <="] [48 :let "_'3" [49 :call "vs.jit.wasm-builder/frame-set-slot-int" [50 :var "nm"] [51 :any "no-axiom bit-or"] [52 :call "vs.jit.wasm-builder/frame-slot-int" [53 :var "m"] [54 :any "no-axiom bit-or"]]] [55 :recur [56 :any "no-axiom inc"]]] [57 :const nil]]] [58 :let "_'4" [59 :call "vs.jit.wasm-builder/frame-set-slot-offset" [60 :var "mb"] [61 :any "no-axiom bit-or"] [62 :var "nm"]] [63 :var "nm"]]]] [64 :var "m"]] [65 :let "_'5" [66 :call "vs.jit.wasm-builder/frame-set-slot-int" [67 :var "m2"] [68 :any "no-axiom +"] [69 :var "k"]] [70 :let "_'6" [71 :call "vs.jit.wasm-builder/frame-set-slot-int" [72 :var "m2"] [73 :any "no-axiom +"] [74 :var "v"]] [75 :call "vs.jit.wasm-builder/frame-set-slot-int" [76 :var "m2"] [77 :const 0] [78 :any "no-axiom +"]]]]]]]] [79 :const nil]]]]]]
-cost none :any 4
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] :nil]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

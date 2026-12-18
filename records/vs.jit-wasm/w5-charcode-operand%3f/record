@@ -2,31 +2,48 @@ vs-record 1
 name vs.jit-wasm/w5-charcode-operand?
 source src/vs/jit_wasm.vs
 span sha256:9daef991d92cbb1478cd827eb9c59b25c0e7d19e8f6a156bbecef67c84824c12 332
-module fn fn.wasm sha256:df067ef70ec8b0858572fd2659dda484335d1ab7c21cdd7244a43161b8e1e369 2263 kind=1
+module fn fn.wasm sha256:b1326fd94a0665203d6ada9523ab377b21c8f627910024e9a196f1514312e3b2 3385 kind=1
+module meta meta.wasm sha256:96402deffb9f1a949866bcc53caa3a3e51824a5e387200a25a135a8670045f44 708 kind=0
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
-leaf fn 1 "greater-or-equal"
+leaf fn 1 "vs.core/num-ge"
 leaf fn 2 "vs.jit-wasm/w5-f3-mask-memo"
 leaf fn 3 "lookup-value"
 leaf fn 4 "deref"
-leaf fn 5 "vs.jit-wasm/w5-f3-read-mask"
-leaf fn 6 "reset!"
-leaf fn 7 "values-equal"
-leaf fn 8 "vs.jit-wasm/uni-flag"
-leaf fn 9 "vs.jit-wasm/host-abi"
-leaf fn 10 "vs.jit-wasm/w5-env-get"
-leaf fn 11 "vs.jit-wasm/w5-char-code-at?"
-leaf fn 12 "vs.jit-wasm/-w6noff"
-leaf fn 13 "vs.jit-wasm/-ir-node-block?"
-leaf fn 14 "args"
-leaf fn 15 "vs.jit-wasm/-ir-slab-get"
-leaf fn 16 "vs.jit-wasm/w5-value-mt"
-leaf fn 17 "vs.jit-wasm/w5-nilbool-kind"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 7 "reset!"
+leaf fn 8 "vs.core/num-bnot"
+leaf fn 9 "vs.jit-wasm/uni-flag"
+leaf fn 10 "vs.jit-wasm/host-abi"
+leaf fn 11 "vs.jit-wasm/w5-env-get"
+leaf fn 12 "vs.core/rt-lng-bits"
+leaf fn 13 "vs.core/num-equals"
+leaf fn 14 "vs.jit-wasm/w5-char-code-at?"
+leaf fn 15 "vs.jit-wasm/-w6noff"
+leaf fn 16 "vs.jit-wasm/-ir-node-block?"
+leaf fn 17 "args"
+leaf fn 18 "vs.jit-wasm/-ir-slab-get"
+leaf fn 19 "vs.jit-wasm/w5-value-mt"
+leaf fn 20 "vs.jit-wasm/w5-nilbool-kind"
+leaf meta 0 "vs.jit-wasm/w5-charcode-operand?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-charcode-operand?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01node"
+leaf meta 11 "\x01env"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/interop-arg
 inline vs.jit-wasm/w5-f3j?
 inline vs.jit-wasm/w5-rung-frame?
 type 1 [:all [t0 t1 t2 t3 t4] [[:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t4]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-charcode-operand?" ["mb" "node" "env"] [1 :let "and__0" [2 :any "no-axiom >="] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :call "vs.jit-wasm/w5-f3j?"] [7 :if [8 :var "and__1"] [9 :let "and__2" [10 :call "vs.jit-wasm/uni-flag" [11 :var "mb"]] [12 :if [13 :var "and__2"] [14 :let "and__3" [15 :call "vs.jit-wasm/host-abi" [16 :var "mb"]] [17 :if [18 :var "and__3"] [19 :let "and__4" [20 :any "no-axiom not"] [21 :if [22 :var "and__4"] [23 :let "and__5" [24 :call "vs.jit-wasm/w5-char-code-at?" [25 :var "node"]] [26 :if [27 :var "and__5"] [28 :let "and__6" [29 :any "no-axiom >="] [30 :if [31 :var "and__6"] [32 :let "ix" [33 :call "vs.jit-wasm/interop-arg" [34 :var "node"] [35 :const 0]] [36 :let "mt" [37 :call "vs.jit-wasm/w5-value-mt" [38 :var "ix"] [39 :var "env"]] [40 :let "or__0" [41 :any "no-axiom ="] [42 :if [43 :var "or__0"] [44 :var "or__0"] [45 :let "and__0'1" [46 :any "no-axiom ="] [47 :if [48 :var "and__0'1"] [49 :any "no-axiom ="] [50 :var "and__0'1"]]]]]]] [51 :var "and__6"]]] [52 :var "and__5"]]] [53 :var "and__4"]]] [54 :var "and__3"]]] [55 :var "and__2"]]] [56 :var "and__1"]]] [57 :var "and__0"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,5 +1,11 @@
+clojure.core/merge
+list
 vs.core/frame-slot-offset
+vs.core/prog-h-def-meta!
 vs.core/prog-h-reduced?
 vs.core/rt-call1
 vs.core/rt-call2
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

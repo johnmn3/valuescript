@@ -4,6 +4,7 @@ source src/vs/cost/infer.vs
 span sha256:c11dba1c803d558f0a3db4a3bc6f4341490d439f9d97547ac833ca216b244d57 120
 module fn fn.wasm sha256:1452f2b1a736b36f9ba7612d2c26945c1c6ed452283bbc6c46ac550f90339168 746 kind=1
 module clo-39a9f985ecc24486 clo-39a9f985ecc24486.wasm sha256:0f435744f93753f02500e398c17488f07127f95b8880905bfb88bb20f497ee73 604 kind=1 cid=clo-39a9f985ecc24486 capc=1 argc=1
+module meta meta.wasm sha256:e4a87e3d0489aad914b9763789eff554f8d8bd3f837acf3422e806492ea90ce2 721 kind=0
 leaf fn 0 "\x02:const"
 leaf fn 1 "get"
 leaf fn 2 "nth"
@@ -18,10 +19,24 @@ leaf clo-39a9f985ecc24486 2 "get"
 leaf clo-39a9f985ecc24486 3 "vs.core/rt-vec-lit"
 leaf clo-39a9f985ecc24486 4 "vs.core/num-mul"
 leaf clo-39a9f985ecc24486 5 "vs.core/num-le"
+leaf meta 0 "vs.cost.infer/lf<="
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lf<="
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01y"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/r<=
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Get t0 [:key :coef] t3] [:Get t0 [:key :const] t4] [:Get t1 [:key :coef] t2] [:Get t1 [:key :const] t5] [:Get t2 :nil [:tuple :long :long]] [:Seqable t3 t8] [:Seqable t4 t6] [:Seqable t5 t7] [:Seqable t8 t9]] [:fn [[t0 t1] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/lf<=" ["x" "y"] [1 :let "and__0" [2 :call "vs.cost.infer/r<=" [3 :any "dom get"] [4 :any "dom get"]] [5 :if [6 :var "and__0"] [7 :call "vs.cost.infer/v-every?" [8 :fn []] [9 :any "dom get"]] [10 :var "and__0"]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

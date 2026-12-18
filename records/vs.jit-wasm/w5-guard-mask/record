@@ -2,12 +2,26 @@ vs-record 1
 name vs.jit-wasm/w5-guard-mask
 source src/vs/jit_wasm.vs
 span sha256:b4471cbd9c2b9adb8e0ffefdc953b76ea585e36433889ade7dbbd69f58bcdfb1 99
-module fn fn.wasm sha256:4fe86b329e2cddcaa078dbf51958a5f0b7991ff7e39d92bca296b78d71ec98b9 500 kind=1
+module fn fn.wasm sha256:c54f33c2bd71610f4536391afe47b7adb175213d13c963a0e861fa7268122b32 543 kind=1
+module meta meta.wasm sha256:1612509bbdc8cd72a8af10977d37d5374c96826e942f5b2102da7d755fe8ca50 666 kind=0
 leaf fn 0 "vs.jit-wasm/w5-env-get"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/num-sub"
+leaf meta 0 "vs.jit-wasm/w5-guard-mask"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-guard-mask"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01env"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-guard-mask-key
 type 1 [:all [t0 t1] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-guard-mask" ["env"] [1 :let "v" [2 :call "vs.jit-wasm/w5-env-get" [3 :var "env"] [4 :call "vs.jit-wasm/w5-guard-mask-key"]] [5 :if [6 :any "no-axiom <"] [7 :any "no-axiom -"] [8 :const 0]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

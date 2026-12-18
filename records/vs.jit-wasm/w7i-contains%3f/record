@@ -2,18 +2,34 @@ vs-record 1
 name vs.jit-wasm/w7i-contains?
 source src/vs/jit_wasm.vs
 span sha256:4a2a1d9d6c3faaa152be8f6c79f0f1f810c8b83e574d53501660548e7715b70f 1309
-module fn fn.wasm sha256:b5018db2ca18e14c77303550a1f2d269f0385c670a8f89aba7c8124fcbc0a3f0 2362 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit-wasm/w7i-node-ref-count"
-leaf fn 2 "vs.jit-wasm/w7i-node-ref"
-leaf fn 3 "vs.jit-wasm/ir-get"
-leaf fn 4 "vs.jit-wasm/w7i-contains?"
-leaf fn 5 "vs.jit-wasm/w7i-seq-ref-count"
-leaf fn 6 "vs.jit-wasm/w7i-seq-ref"
-leaf fn 7 "vs.jit-wasm/ir-count"
+module fn fn.wasm sha256:8f29fc336f4fae17bb8822f494d001c2227d9c3047fae046f4522e0f31c829f1 9540 kind=1
+module meta meta.wasm sha256:35c2e732c1e5ef5f1a1da489cf33d24dc59d6e9cad31cad9cd04d974547a69df 701 kind=0
+leaf fn 0 "vs.core/num-equals"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.jit-wasm/w7i-node-ref-count"
+leaf fn 3 "vs.jit-wasm/w7i-node-ref"
+leaf fn 4 "vs.jit-wasm/ir-get"
+leaf fn 5 "vs.jit-wasm/w7i-contains?"
+leaf fn 6 "vs.core/num-ge"
+leaf fn 7 "vs.jit-wasm/w7i-seq-ref-count"
+leaf fn 8 "vs.jit-wasm/w7i-seq-ref"
+leaf fn 9 "vs.jit-wasm/ir-count"
+leaf meta 0 "vs.jit-wasm/w7i-contains?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w7i-contains?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "\x01target"
+leaf meta 11 "\x01loop-stop"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] t1 t2] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w7i-contains?" ["n" "target" "loop-stop"] [1 :let "tk" [2 :call "vs.jit-wasm/ir-type-key" [3 :var "n"]] [4 :if [5 :any "no-axiom ="] [6 :const :false] [7 :if [8 :any "no-axiom ="] [9 :const :true] [10 :if [11 :any "no-axiom ="] [12 :const :false] [13 :if [14 :let "and__0" [15 :any "no-axiom not"] [16 :if [17 :var "and__0"] [18 :any "no-axiom ="] [19 :var "and__0"]]] [20 :const :false] [21 :let "nn" [22 :call "vs.jit-wasm/w7i-node-ref-count" [23 :var "tk"]] [24 :let "hit" [25 :loop [["i" [26 :const 0]]] [27 :if [28 :any "no-axiom >="] [29 :const :false] [30 :let "c" [31 :call "vs.jit-wasm/ir-get" [32 :var "n"] [33 :call "vs.jit-wasm/w7i-node-ref" [34 :var "tk"] [35 :var "i"]]] [36 :if [37 :any "no-axiom nil?"] [38 :recur [39 :any "no-axiom inc"]] [40 :if [41 :call "vs.jit-wasm/w7i-contains?" [42 :var "c"] [43 :var "target"] [44 :var "loop-stop"]] [45 :const :true] [46 :recur [47 :any "no-axiom inc"]]]]]]] [48 :if [49 :var "hit"] [50 :const :true] [51 :let "sn" [52 :call "vs.jit-wasm/w7i-seq-ref-count" [53 :var "tk"]] [54 :loop [["i'1" [55 :const 0]]] [56 :if [57 :any "no-axiom >="] [58 :const :false] [59 :let "c'1" [60 :call "vs.jit-wasm/ir-get" [61 :var "n"] [62 :call "vs.jit-wasm/w7i-seq-ref" [63 :var "tk"] [64 :var "i'1"]]] [65 :if [66 :any "no-axiom nil?"] [67 :recur [68 :any "no-axiom inc"]] [69 :let "k" [70 :call "vs.jit-wasm/ir-count" [71 :var "c'1"]] [72 :let "h" [73 :loop [["j" [74 :const 0]]] [75 :if [76 :any "no-axiom >="] [77 :const :false] [78 :if [79 :call "vs.jit-wasm/w7i-contains?" [80 :call "vs.jit-wasm/ir-nth" [81 :var "c'1"] [82 :var "j"]] [83 :var "target"] [84 :var "loop-stop"]] [85 :const :true] [86 :recur [87 :any "no-axiom inc"]]]]] [88 :if [89 :var "h"] [90 :const :true] [91 :recur [92 :any "no-axiom inc"]]]]]]]]]]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

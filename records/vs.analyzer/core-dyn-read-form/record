@@ -1,23 +1,38 @@
 vs-record 1
 name vs.analyzer/core-dyn-read-form
 source src/vs/analyzer.vs
-span sha256:bf24680fb85ea9329e9c4f5f2738b1811221737934e7e44e2d6b921e07f38788 177
-module fn fn.wasm sha256:d1eb910f5d47b3efbd07e5b5b15d538e7376967ea24af09f0fb418742a38e535 731 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "rt-ns-cur"
-leaf fn 2 "vs.core"
-leaf fn 3 "vs.reader-host/sym"
-leaf fn 4 "prog-h-load-ns"
-leaf fn 5 "vs.analyzer/accumulator-1"
-leaf fn 6 "vs.analyzer/make-list"
-leaf fn 7 "vs.analyzer/accumulator-2"
-leaf fn 8 "rt-dyn"
-leaf fn 9 "vs.analyzer/core-dyn-root-form"
-leaf fn 10 "vs.analyzer/accumulator-3"
+span sha256:239e6bda21f2f20c1b86c2233d447e61fe998a0b5ba38a96f52952128c0af20e 189
+module fn fn.wasm sha256:8cac3bfdf35cd02b69a2666e0c31d5af49a67a824220196327be07c8363b1adb 1202 kind=1
+module meta meta.wasm sha256:d4073bcdb2c648a12878fee2f6641705f110002e32280013cc1cbc4dd8a18019 700 kind=0
+leaf fn 0 "rt-ns-cur"
+leaf fn 1 "vs.core"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "prog-h-load-ns"
+leaf fn 4 "vs.analyzer/accumulator-1"
+leaf fn 5 "vs.analyzer/make-list"
+leaf fn 6 "vs.analyzer/accumulator-2"
+leaf fn 7 "rt-dyn"
+leaf fn 8 "vs.analyzer/core-dyn-root-form"
+leaf fn 9 "vs.analyzer/accumulator-3"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer/core-dyn-read-form"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01core-dyn-read-form"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nm"
+leaf meta 10 "\x01k"
+leaf meta 11 "\x01ns"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/core-dyn-ns-form
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/core-dyn-read-form" ["nm" "k" "ns"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.analyzer/core-dyn-ns-form" [4 :var "ns"]] [5 :call "vs.analyzer/make-list" [6 :call "vs.analyzer/accumulator-3" [7 :call "vs.reader-host/sym" [8 :const :other] [9 :const :other]] [10 :var "nm"] [11 :call "vs.analyzer/core-dyn-root-form" [12 :var "k"] [13 :var "ns"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

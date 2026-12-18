@@ -1,5 +1,11 @@
-<
+clojure.core/merge
+list
+vs.core/num-lt
+vs.core/prog-h-def-meta!
 vs.core/prog-h-mesh-active?
 vs.core/prog-h-signal-new
 vs.core/prog-h-vfuture-new
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

@@ -2,12 +2,26 @@ vs-record 1
 name vs.jit-wasm/w5-coll-root-mt
 source src/vs/jit_wasm.vs
 span sha256:e756cedb9a524719dc04639f8ceb4b13cc0c475c93d9d3de4cb446f25e2f34ec 71
-module fn fn.wasm sha256:371d4b254765f57dbdb75eb2994b84adf4e8b7d24e8945311d8d323307f17ad9 441 kind=1
+module fn fn.wasm sha256:60bf9d623970ba9181ec749623df5350c1a9d13b66064293253fc0782867320b 558 kind=1
+module meta meta.wasm sha256:4eb8d75e1d5b31c3dcc51c2c8329e054b0df5b27fced4825ac6fe0ee9a7ed5ef 669 kind=0
 leaf fn 0 "vs.jit-wasm/coll-base"
-leaf fn 1 "vs.jit-wasm/w6-mt-host"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "vs.jit-wasm/w6-mt-host"
+leaf meta 0 "vs.jit-wasm/w5-coll-root-mt"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-coll-root-mt"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-coll-root-mt" ["mb"] [1 :if [2 :any "no-axiom >"] [3 :call "vs.jit-wasm/w6-mt-host"] [4 :const 127]]]
-cost none :any 2
+typed 0 any>long fn$t0
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

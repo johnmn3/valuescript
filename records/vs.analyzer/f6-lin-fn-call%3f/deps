@@ -1,4 +1,6 @@
+clojure.core/merge
 form-nth
+list
 nil?
 not
 reader-symbol-name
@@ -11,6 +13,10 @@ vs.analyzer/f6-direct-bound?
 vs.analyzer/mx-macro-for-head
 vs.analyzer/ns-macro-get
 vs.analyzer/ns-refer-macro
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/builtin-macro-name?
 vs.macros/defn-core
 vs.macros/or-core

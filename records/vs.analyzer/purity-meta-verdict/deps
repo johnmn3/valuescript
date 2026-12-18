@@ -1,6 +1,12 @@
+clojure.core/merge
+list
 reader-symbol-name
 vs.analyzer/map-set
 vs.analyzer/reader-symbol-meta
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core

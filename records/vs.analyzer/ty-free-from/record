@@ -2,13 +2,32 @@ vs-record 1
 name vs.analyzer/ty-free-from
 source src/vs/analyzer.vs
 span sha256:5808ca0ede8ac38de74f7692f0a0d46e9bf6909a528107b7f55bd6d0c3ea55fc 130
-module fn fn.wasm sha256:0fc205655e8b844b6e6ee90ac55a5ba575ceb40b92dd0e173ea93c83d9fb7545 626 kind=1
-leaf fn 0 "count"
-leaf fn 1 "nth"
-leaf fn 2 "vs.analyzer/ty-free-into"
+module fn fn.wasm sha256:6745b2b24dbcaa91ad83a1ef397615fa229daad0f65d44dbe80eeca24e68f620 1170 kind=1
+module meta meta.wasm sha256:207fc199f6cbfbdaf617fc355c88d9780aab8babeac5097a201079856f99bdfc 705 kind=0
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "nth"
+leaf fn 4 "vs.analyzer/ty-free-into"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/num-add"
+leaf meta 0 "vs.analyzer/ty-free-from"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-free-from"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sub"
+leaf meta 10 "\x01v"
+leaf meta 11 "\x01from"
+leaf meta 12 "\x01acc"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Conj t2 t1 t3] [:Counted t1] [:Get t0 t1 [:or :nil t1]] [:Join t2 t10 t11] [:Join t2 t11 t12] [:Join t2 t12 t9] [:Join t2 t4 t2] [:Join t2 t8 t10] [:Join t3 t4 t5] [:Join t4 t2 t8] [:Join t5 t2 t6] [:Join t6 t7 t4] [:Join t9 t2 t7] [:Seqable t1 t1]] [:fn [[t0 t1 :long t2] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-free-from" ["sub" "v" "from" "acc"] [1 :loop [["i" [2 :var "from"]] ["a" [3 :var "acc"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :call "vs.analyzer/ty-free-into" [9 :var "sub"] [10 :any "dom nth"] [11 :var "a"]]] [12 :var "a"]]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

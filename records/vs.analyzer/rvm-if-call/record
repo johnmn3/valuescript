@@ -1,8 +1,9 @@
 vs-record 1
 name vs.analyzer/rvm-if-call
 source src/vs/analyzer.vs
-span sha256:fc25594c7728abe6e6241e347ed23ffed9d677fa784b462846501ab392883d16 795
-module fn fn.wasm sha256:53182b35b339d6c36846965a4c5bed3c03f73ab45c583b432857c156cab1132f 1928 kind=1
+span sha256:0d45da2cc86074aa106c5c693c16c64f3d9db8a0a1f3896c4943e27714c2f4cc 879
+module fn fn.wasm sha256:7c8bef7816953d79737d27c499b8b8800d8e61e8d36356d5cc9a2cd98682e562 2364 kind=1
+module meta meta.wasm sha256:c3f9bc36dd5fbe839089d263858865e7f00a476331256a3de82dcaa7173c0fa6 733 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "vwc--"
@@ -10,21 +11,39 @@ leaf fn 3 "str"
 leaf fn 4 "vs.reader-host/sym"
 leaf fn 5 "vs.analyzer/rv-sub"
 leaf fn 6 "vs.analyzer/accumulator-2"
-leaf fn 7 "vwa--"
-leaf fn 8 "--"
-leaf fn 9 "vs.analyzer/reader-accum-push"
-leaf fn 10 "let"
-leaf fn 11 "vs.analyzer/reader-symbol"
-leaf fn 12 "vs.analyzer/make-vector"
-leaf fn 13 "if"
-leaf fn 14 "vs.analyzer/make-list"
-leaf fn 15 "vs.analyzer/accumulator-4"
-leaf fn 16 "vs.analyzer/accumulator-3"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vwa--"
+leaf fn 10 "--"
+leaf fn 11 "vs.analyzer/reader-accum-push"
+leaf fn 12 "let"
+leaf fn 13 "vs.analyzer/reader-symbol"
+leaf fn 14 "vs.analyzer/make-vector"
+leaf fn 15 "if"
+leaf fn 16 "vs.analyzer/make-list"
+leaf fn 17 "vs.analyzer/accumulator-4"
+leaf fn 18 "vs.analyzer/accumulator-3"
+leaf meta 0 "vs.analyzer/rvm-if-call"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01rvm-if-call"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01r"
+leaf meta 11 "\x01names"
+leaf meta 12 "\x01temps"
+leaf meta 13 "\x01scope"
+leaf meta 14 "\x01ns"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/rvm-arg
 inline vs.analyzer/rvm-if-arm
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] :string t0 t1 [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/rvm-if-call" ["f" "r" "names" "temps" "scope" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "t" [4 :any "no-axiom form-nth"] [5 :let "cs" [6 :call "vs.reader-host/sym" [7 :any "str of other than a text and a raw number"] [8 :const nil]] [9 :let "bv" [10 :loop [["i" [11 :const 2]] ["a" [12 :call "vs.analyzer/accumulator-2" [13 :var "cs"] [14 :call "vs.analyzer/rv-sub" [15 :any "no-axiom form-nth"] [16 :var "r"] [17 :var "names"] [18 :var "temps"] [19 :var "scope"] [20 :var "ns"]]]]] [21 :if [22 :any "no-axiom <"] [23 :recur [24 :any "no-axiom +"] [25 :call "vs.analyzer/reader-accum-push" [26 :call "vs.analyzer/reader-accum-push" [27 :var "a"] [28 :call "vs.analyzer/rvm-arg" [29 :var "r"] [30 :any "no-axiom -"]]] [31 :call "vs.analyzer/rv-sub" [32 :any "no-axiom form-nth"] [33 :var "r"] [34 :var "names"] [35 :var "temps"] [36 :var "scope"] [37 :var "ns"]]]] [38 :var "a"]]] [39 :call "vs.analyzer/make-list" [40 :call "vs.analyzer/accumulator-3" [41 :call "vs.analyzer/reader-symbol" [42 :const :other]] [43 :call "vs.analyzer/make-vector" [44 :var "bv"]] [45 :call "vs.analyzer/make-list" [46 :call "vs.analyzer/accumulator-4" [47 :call "vs.analyzer/reader-symbol" [48 :const :other]] [49 :var "cs"] [50 :call "vs.analyzer/rvm-if-arm" [51 :var "f"] [52 :any "no-axiom form-nth"] [53 :var "r"] [54 :var "names"] [55 :var "temps"] [56 :var "scope"] [57 :var "ns"]] [58 :call "vs.analyzer/rvm-if-arm" [59 :var "f"] [60 :any "no-axiom form-nth"] [61 :var "r"] [62 :var "names"] [63 :var "temps"] [64 :var "scope"] [65 :var "ns"]]]]]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] :string t0 t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

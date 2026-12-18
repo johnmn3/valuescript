@@ -2,17 +2,29 @@ vs-record 1
 name vs.jit-wasm/call-external
 source src/vs/jit_wasm.vs
 span sha256:c5fd4af4715e4b42eb07f4ca3a0015dbfde4d58b1a628e297ac9e6887cee988d 193
-module fn fn.wasm sha256:e5aa4ca4b2996e1b3600bd2d4d27a8ad40350d0c55952fc53b4fd588cb09bb29 783 kind=1
+module fn fn.wasm sha256:2bcfb5c38609849729edd74ef3ad3382d736118ac800ba96ab260adde88ef078 805 kind=1
+module meta meta.wasm sha256:f3bd9e67f845dd42ab7b4031b4fd4ddf36df3b47d475d56853a1e94b5ff95ff9 667 kind=0
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/-wsrn"
 leaf fn 3 ""
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "vs.jit-wasm/w7i-scalar-op?"
 leaf fn 6 "vs.jit-wasm/w7i-tail-after-slash"
+leaf meta 0 "vs.jit-wasm/call-external"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01call-external"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/call-external" ["node"] [1 :let "nm" [2 :call "vs.jit-wasm/-wsrn" [3 :call "vs.jit-wasm/ir-get" [4 :var "node"] [5 :const :other]]] [6 :if [7 :any "no-axiom ="] [8 :const :false] [9 :any "no-axiom not"]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

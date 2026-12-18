@@ -1,16 +1,33 @@
 vs-record 1
 name vs.core/prog-h-pp-block
 source src/vs/core.vs
-span sha256:7695c1b93597c6a9dfc15fc7603fda4f6f84d0ef61cddb57dc0820ce369641d7 389
-module fn fn.wasm sha256:6a869da5ae2d95d3cf0c80d733de9f190200a2d5681eff8282476ca6d7d0faed 805 kind=1
+span sha256:2ec379c6be7b2f4c27e0aef59614205d00575542c554225f6994820d9c9272cd 445
+module fn fn.wasm sha256:a2d5333ca9a7cedbb6b55d3ec189e5a548924fd84ac776522e38a6e49197f7cc 2540 kind=1
+module meta meta.wasm sha256:6eabe3af73896a798bf2177814e3ef5acccc15d0a2b46fd093a8693e5eb83844 706 kind=0
 leaf fn 0 "vs.core/rt-vcount"
-leaf fn 1 "vs.core/rt-seqat"
-leaf fn 2 "vs.core/rt-str?"
-leaf fn 3 "vs.core/rt-scat"
-leaf fn 4 "vs.core/rt-vec-lit"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/rt-seqat"
+leaf fn 3 "vs.core/rt-str?"
+leaf fn 4 "vs.core/rt-scat"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/rt-vec-lit"
+leaf meta 0 "vs.core/prog-h-pp-block"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-pp-block"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01pre"
+leaf meta 10 "\x01suf"
+leaf meta 11 "\x01items"
+leaf meta 12 "\x01sep"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [[:Counted t2]] [:fn [[t0 t1 t2 t3] [:tuple t0 t1 t2 t3 [:any [:no-summary "vs.core/rt-scat"]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-pp-block" ["pre" "suf" "items" "sep"] [1 :let "n" [2 :any "no-axiom vs.core/rt-vcount"] [3 :let "flat" [4 :loop [["i" [5 :const 0]] ["acc" [6 :var "pre"]]] [7 :if [8 :any "no-axiom <"] [9 :let "d" [10 :any "no-axiom vs.core/rt-seqat"] [11 :let "t" [12 :if [13 :any "no-axiom vs.core/rt-str?"] [14 :var "d"] [15 :any "no-axiom vs.core/rt-seqat"]] [16 :recur [17 :any "no-axiom +"] [18 :any "no-axiom vs.core/rt-scat"]]]] [19 :any "no-axiom vs.core/rt-scat"]]] [20 :op "vector" ["any" "any" "any" "any" "any"] [21 :var "pre"] [22 :var "suf"] [23 :var "items"] [24 :var "sep"] [25 :var "flat"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

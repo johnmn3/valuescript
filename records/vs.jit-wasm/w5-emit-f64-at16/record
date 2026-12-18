@@ -2,13 +2,28 @@ vs-record 1
 name vs.jit-wasm/w5-emit-f64-at16
 source src/vs/jit_wasm.vs
 span sha256:21d1ba5f6f3af8fc888da8e3568392d1efed7fb67b67b252106742e4b98fd629 110
-module fn fn.wasm sha256:74dc9d154f29c96624f8c87e354d62bb7018a473d5e4e44a8d0acee695436ea4 437 kind=1
+module fn fn.wasm sha256:b667bd6d703a50d4879de721953abc9afd6dc2d8f86ce7b20b4e4fece6ca89c9 520 kind=1
+module meta meta.wasm sha256:871f23db59c9053fbdb9b7fbab05d96e870999688f3f2f638e1a0751765af76c 683 kind=0
 leaf fn 0 "vs.jit.wasm-builder/local-get"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf meta 0 "vs.jit-wasm/w5-emit-f64-at16"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-emit-f64-at16"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01t"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-emit-f64-at16" ["mb" "t"] [1 :let "_" [2 :call "vs.jit.wasm-builder/local-get" [3 :var "mb"] [4 :var "t"]] [5 :let "_'1" [6 :call "vs.jit-wasm/w5-op" [7 :var "mb"] [8 :const 43]] [9 :let "_'2" [10 :call "vs.jit-wasm/w5-op" [11 :var "mb"] [12 :const 3]] [13 :call "vs.jit-wasm/w5-op" [14 :var "mb"] [15 :const 16]]]]]]
-cost none :callee 2
+type 1 [:all [t0] [] [:fn [[t0 :long] :keyword]]]
+typed 0 any,long>any fn$t0
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

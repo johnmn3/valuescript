@@ -3,12 +3,23 @@ name vs.core/print-method-mfn
 source src/vs/core.vs
 span sha256:e41366c7acd3a995e54a73ddf69c6552e7fc2545efe34a344c5d73a57c646540 76
 module fn fn.wasm sha256:b8851fcafd2434c1fc20c5f46fe4d7c2d227b699234ad4a10e4fe7bc2bef00d4 394 kind=1
+module meta meta.wasm sha256:e782272e7ff9b5cd2cd1136da60d7a2fd3ad1e29be46de8a0bc4127712b2b446 646 kind=0
 leaf fn 0 " vs-print-method"
 leaf fn 1 "print-method"
 leaf fn 2 "vs.core/prog-h-pm-mfn"
+leaf meta 0 "vs.core/print-method-mfn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01print-method-mfn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-var-put-absent!"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/print-method-mfn" [] [1 :any "no-axiom vs.core/prog-h-pm-mfn"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

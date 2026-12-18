@@ -2,17 +2,33 @@ vs-record 1
 name vs.macros/-f1-mc-lit
 source src/vs/macros.vs
 span sha256:3bf9634b7b53605465b4a4490c0a08fb920c09ac7a0c7466f19729f82eb9f6d3 321
-module fn fn.wasm sha256:b9588f7241b6e527c5f5c8956ad68c0c8859e49eaec6abb3c527534ede65c1bf 1161 kind=1
+module fn fn.wasm sha256:fa6609543148f1a58e050d5533f81a7da5f544a356ddd90c4a0da095c022cc58 1468 kind=1
+module meta meta.wasm sha256:9d7d3bd8c513a3c0d0bcbb2989e637a72ce417c66b571891fc83c299b5e9b6bd 729 kind=0
 leaf fn 0 "vs.macros/-f1-beta"
 leaf fn 1 "vs.form-runtime/formCount"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.macros/-fnth"
-leaf fn 4 "vs.form-runtime/isVector"
-leaf fn 5 "greater-than"
-leaf fn 6 "less-or-equal"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.macros/-fnth"
+leaf fn 5 "vs.form-runtime/isVector"
+leaf fn 6 "vs.core/num-gt"
+leaf fn 7 "vs.core/num-le"
+leaf meta 0 "vs.macros/-f1-mc-lit"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-f1-mc-lit"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01g"
+leaf meta 10 "\x01beta?"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:any [:interop "undefined"]] [:or :nil t0]] [:any [:interop "undefined"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-f1-mc-lit" ["g" "beta?"] [1 :if [2 :var "beta?"] [3 :let "ps" [4 :call "vs.macros/-f1-beta" [5 :var "g"] [6 :const 1]] [7 :if [8 :any "no-axiom nil?"] [9 :const nil] [10 :if [11 :any "no-axiom ="] [12 :let "b" [13 :call "vs.macros/-fnth" [14 :var "g"] [15 :const 2]] [16 :let "m" [17 :if [18 :call "vs.form-runtime/isVector" [19 :var "b"]] [20 :call "vs.form-runtime/formCount" [21 :var "b"]] [22 :const 0]] [23 :if [24 :let "and__0" [25 :any "no-axiom >"] [26 :if [27 :var "and__0"] [28 :any "no-axiom <="] [29 :var "and__0"]]] [30 :var "b"] [31 :const nil]]]] [32 :const nil]]]] [33 :const nil]]]
-cost none :callee 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

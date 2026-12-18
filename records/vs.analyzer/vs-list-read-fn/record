@@ -2,17 +2,30 @@ vs-record 1
 name vs.analyzer/vs-list-read-fn
 source src/vs/analyzer.vs
 span sha256:662f79166e233fe414c60630b6cecaea5931faa54f3abc6988387fc77000e800 241
-module fn fn.wasm sha256:3923a145057534468556cfb93389267e0a4754fc0c1b21f69fe778543f8e894d 746 kind=1
+module fn fn.wasm sha256:33ac6ba4bff5227dd3c788584ac89ea7c671d5c186c2b70d7a82fa7d072588c0 1950 kind=1
+module meta meta.wasm sha256:32273e9418f9742716f4f024bb370e1dedb4dd906e1c5cc8690bee9a1091c50f 676 kind=0
 leaf fn 0 "u32"
-leaf fn 1 "values-equal"
-leaf fn 2 "wasm-memory-read-u32-array"
-leaf fn 3 "s32"
-leaf fn 4 "wasm-memory-read-s32-array"
-leaf fn 5 "f64"
-leaf fn 6 "wasm-memory-read-f64-array"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "wasm-memory-read-u32-array"
+leaf fn 4 "s32"
+leaf fn 5 "wasm-memory-read-s32-array"
+leaf fn 6 "f64"
+leaf fn 7 "wasm-memory-read-f64-array"
+leaf meta 0 "vs.analyzer/vs-list-read-fn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-list-read-fn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01prim-name"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :string]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-list-read-fn" ["prim-name"] [1 :if [2 :any "no-axiom ="] [3 :const :other] [4 :if [5 :any "no-axiom ="] [6 :const :other] [7 :if [8 :any "no-axiom ="] [9 :const :other] [10 :const :other]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

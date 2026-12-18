@@ -2,36 +2,51 @@ vs-record 1
 name vs.analyzer/eo-note-arities!
 source src/vs/analyzer.vs
 span sha256:1527d5df23704b585329eaa4e78eb5bee5c25795b2ce1da8325ac201f15a8fb4 426
-module fn fn.wasm sha256:161129e1a9d4586f4b51090744941634892be827fda4bd617e1c4ece180017fd 2025 kind=1
+module fn fn.wasm sha256:3476716ad00c45d577cf14326120de6de2e8dee19791253efeaf748e14e739b7 3290 kind=1
+module meta meta.wasm sha256:fd6753b32c448efeee0cceccba4a5de0d9fcbdb9e8c29769c20e347d4310c598 684 kind=0
 leaf fn 0 "vs.analyzer/eo-infer-arities"
-leaf fn 1 "count"
-leaf fn 2 "nth"
-leaf fn 3 ""
-leaf fn 4 "values-equal"
-leaf fn 5 "shared"
-leaf fn 6 "conj"
-leaf fn 7 "vs.core/rt-supersede"
-leaf fn 8 "identity"
-leaf fn 9 "vs.analyzer/eo-table-push!"
-leaf fn 10 "vs.analyzer/eo-trace-on"
-leaf fn 11 "lookup-value"
-leaf fn 12 "deref"
-leaf fn 13 "VS_OWN_TRACE"
-leaf fn 14 "System/getenv"
-leaf fn 15 "1"
-leaf fn 16 "reset!"
-leaf fn 17 " | "
-leaf fn 18 "vs.analyzer/eo-effect-line"
-leaf fn 19 "vs.analyzer/eo-own-line"
-leaf fn 20 "str"
-leaf fn 21 "VS_OWN_TRACE "
-leaf fn 22 "println"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "nth"
+leaf fn 5 ""
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "shared"
+leaf fn 8 "conj"
+leaf fn 9 "vs.core/rt-supersede"
+leaf fn 10 "identity"
+leaf fn 11 "vs.analyzer/eo-table-push!"
+leaf fn 12 "vs.analyzer/eo-trace-on"
+leaf fn 13 "lookup-value"
+leaf fn 14 "deref"
+leaf fn 15 "VS_OWN_TRACE"
+leaf fn 16 "System/getenv"
+leaf fn 17 "1"
+leaf fn 18 "reset!"
+leaf fn 19 " | "
+leaf fn 20 "vs.analyzer/eo-effect-line"
+leaf fn 21 "vs.analyzer/eo-own-line"
+leaf fn 22 "str"
+leaf fn 23 "VS_OWN_TRACE "
+leaf fn 24 "println"
+leaf meta 0 "vs.analyzer/eo-note-arities!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-note-arities!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01q"
+leaf meta 10 "\x01ars"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-trace!
 inline vs.analyzer/eo-trace?
 inline vs.analyzer/eo-vset
 type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 t1] [:Seqable t1 [:any [:no-summary "form-nth"]]]] [:fn [[:string t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-note-arities!" ["q" "ars"] [1 :let "ents" [2 :call "vs.analyzer/eo-infer-arities" [3 :var "q"] [4 :var "ars"]] [5 :loop [["i" [6 :const 0]]] [7 :if [8 :any "no-axiom <"] [9 :let "e" [10 :any "dom nth"] [11 :let "e2" [12 :if [13 :any "no-axiom ="] [14 :call "vs.analyzer/eo-vset" [15 :var "e"] [16 :const 7] [17 :const :other]] [18 :var "e"]] [19 :let "_" [20 :call "vs.analyzer/eo-table-push!" [21 :var "e2"]] [22 :let "_'1" [23 :if [24 :call "vs.analyzer/eo-trace?"] [25 :call "vs.analyzer/eo-trace!" [26 :any "no-axiom str"]] [27 :const nil]] [28 :recur [29 :any "no-axiom +"]]]]]] [30 :const nil]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

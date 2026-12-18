@@ -1,27 +1,41 @@
 vs-record 1
 name vs.analyzer/eo-defn-parts
 source src/vs/analyzer.vs
-span sha256:2c4f1cd3bda0e54f8b3cbb05ad0255fb4a6ac1ed32478609e7cdc3549ef7da96 756
-module fn fn.wasm sha256:418af0d3f0f845768e503bd1195e418b573d6a81a8f169f2589c2f867765a07b 2597 kind=1
+span sha256:911e7d1552ce14c34e654724168a95482ec6a3e9264a4bc1a040c3a4f293fec1 768
+module fn fn.wasm sha256:d95be6c6f4d29ad3dcc8d1ada4643e456c5fa5d2b39aa4d85f292c25b619e06f 3405 kind=1
+module meta meta.wasm sha256:62cac68b4d363378ffe93b3deb72af16e5c406450ae6b1aac090af87497ed4b1 667 kind=0
 leaf fn 0 "vs.analyzer/f6-row-defn-parts"
 leaf fn 1 "vs.analyzer/f6-row-hn"
 leaf fn 2 "defn"
-leaf fn 3 "values-equal"
+leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "defn-"
 leaf fn 5 "form-count"
-leaf fn 6 "js-nth"
-leaf fn 7 "do"
-leaf fn 8 "vs.reader-host/sym"
-leaf fn 9 "vs.analyzer/accumulator-1"
-leaf fn 10 "vs.analyzer/reader-accum-push"
-leaf fn 11 "vs.analyzer/make-list"
-leaf fn 12 "vs.analyzer/accumulator-2"
-leaf fn 13 "vs.analyzer/make-vector"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "js-nth"
+leaf fn 9 "do"
+leaf fn 10 "vs.reader-host/sym"
+leaf fn 11 "vs.analyzer/accumulator-1"
+leaf fn 12 "vs.analyzer/reader-accum-push"
+leaf fn 13 "vs.analyzer/make-list"
+leaf fn 14 "vs.analyzer/accumulator-2"
+leaf fn 15 "vs.analyzer/make-vector"
+leaf meta 0 "vs.analyzer/eo-defn-parts"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-defn-parts"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/zh-l
 inline vs.analyzer/zh-onto
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-defn-parts" ["form"] [1 :let "p" [2 :call "vs.analyzer/f6-row-defn-parts" [3 :var "form"]] [4 :if [5 :any "no-axiom not"] [6 :var "p"] [7 :if [8 :if [9 :any "no-axiom form-list?"] [10 :let "hn" [11 :call "vs.analyzer/f6-row-hn" [12 :var "form"]] [13 :let "or__0" [14 :any "no-axiom ="] [15 :if [16 :var "or__0"] [17 :var "or__0"] [18 :any "no-axiom ="]]]] [19 :const :false]] [20 :let "n" [21 :any "no-axiom form-count"] [22 :let "i" [23 :loop [["k" [24 :const 2]]] [25 :if [26 :any "no-axiom <"] [27 :let "a" [28 :any "no-axiom form-nth"] [29 :if [30 :let "or__0'1" [31 :any "no-axiom form-map?"] [32 :if [33 :var "or__0'1"] [34 :var "or__0'1"] [35 :if [36 :any "no-axiom js-string?"] [37 :any "no-axiom not"] [38 :const :false]]]] [39 :recur [40 :any "no-axiom +"]] [41 :var "k"]]] [42 :var "k"]]] [43 :if [44 :if [45 :any "no-axiom <"] [46 :any "no-axiom form-vector?"] [47 :const :false]] [48 :call "vs.analyzer/make-vector" [49 :call "vs.analyzer/accumulator-2" [50 :any "no-axiom form-nth"] [51 :call "vs.analyzer/zh-l" [52 :call "vs.analyzer/zh-onto" [53 :call "vs.analyzer/accumulator-1" [54 :call "vs.reader-host/sym" [55 :const :other] [56 :const nil]]] [57 :var "form"] [58 :any "no-axiom +"]]]]] [59 :const nil]]]] [60 :const nil]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

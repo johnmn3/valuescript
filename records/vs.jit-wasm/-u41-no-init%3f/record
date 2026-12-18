@@ -1,14 +1,27 @@
 vs-record 1
 name vs.jit-wasm/-u41-no-init?
 source src/vs/jit_wasm.vs
-span sha256:ca56ff46c0914599681014a1f92b003fec52ddd8a20210969f96fa5e666d35d3 230
-module fn fn.wasm sha256:22352e87f914f412da9fd8d9f1ac299eae7eb02d2a643f4f26af392cfa19f28b 769 kind=1
-leaf fn 0 "values-equal"
+span sha256:249bdbd7aa7b08860fa534a11d59b07f58ffaaced42725aa9f4986003b6891a4 219
+module fn fn.wasm sha256:ff77fbf6fb8cb1e0dd709910af4f36e06d06fd1f2f6dddb2ed1a88dc220fd28c 1084 kind=1
+module meta meta.wasm sha256:0f72c1a978103ab5cc42f3ce46e28b1f7b92b196886bd7d1870c96f9de75c088 664 kind=0
+leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "kind"
 leaf fn 2 "vs.jit-wasm/ir-get"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf meta 0 "vs.jit-wasm/-u41-no-init?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-u41-no-init?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01i"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/-u41-no-init?" ["i"] [1 :if [2 :any "no-axiom nil?"] [3 :const :true] [4 :if [5 :any "no-axiom ="] [6 :any "no-axiom ="] [7 :const :false]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

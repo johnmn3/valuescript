@@ -2,21 +2,36 @@ vs-record 1
 name vs.macros/-str-sort
 source src/vs/macros.vs
 span sha256:e344106326f4132571f262663e9ebcf96e53c41e2304aa7c6c3ae45c43616cec 358
-module fn fn.wasm sha256:37a4d65aed90b1017898a55a1ab439629dad70426912c48e1bdf30eb171954af 1713 kind=1
+module fn fn.wasm sha256:5f3a0fcd9d41b3a629e13fb41e0106dbf79205d6113c22178ffc17fbe962bbd0 3564 kind=1
+module meta meta.wasm sha256:15aac77f859a64a682b06f6883c5b195ef0b281df97c5cfcc3e7d67fa0a51381 715 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.kernel-collections/reader_accum_new"
 leaf fn 2 "vs.form-runtime/isVector"
 leaf fn 3 "vs.form-runtime/isList"
-leaf fn 4 "vs.macros/-fnth"
-leaf fn 5 "vs.kernel-collections/reader_accum_push"
-leaf fn 6 "vs.form-runtime/makeVector"
-leaf fn 7 "less-than"
-leaf fn 8 "greater-than"
-leaf fn 9 "vs.macros/-form-insert"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.macros/-fnth"
+leaf fn 7 "vs.kernel-collections/reader_accum_push"
+leaf fn 8 "vs.form-runtime/makeVector"
+leaf fn 9 "vs.core/num-gt"
+leaf fn 10 "vs.macros/-form-insert"
+leaf meta 0 "vs.macros/-str-sort"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-str-sort"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01names"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-vec0
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeVector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-str-sort" ["names"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "names"]] [4 :loop [["i" [5 :const 0]] ["out" [6 :call "vs.macros/-vec0"]]] [7 :if [8 :any "no-axiom <"] [9 :let "x" [10 :call "vs.macros/-fnth" [11 :var "names"] [12 :var "i"]] [13 :let "m" [14 :call "vs.form-runtime/formCount" [15 :var "out"]] [16 :let "pos" [17 :loop [["j" [18 :const 0]]] [19 :if [20 :let "and__0" [21 :any "no-axiom <"] [22 :if [23 :var "and__0"] [24 :any "no-axiom not"] [25 :var "and__0"]]] [26 :recur [27 :any "no-axiom +"]] [28 :var "j"]]] [29 :recur [30 :any "no-axiom +"] [31 :call "vs.macros/-form-insert" [32 :var "out"] [33 :var "pos"] [34 :var "x"]]]]]] [35 :var "out"]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

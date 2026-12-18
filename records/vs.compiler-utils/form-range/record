@@ -2,16 +2,34 @@ vs-record 1
 name vs.compiler-utils/form-range
 source src/vs/compiler_utils.vs
 span sha256:d8c25b91c5b4259e24439f6094a5b2e6d342f56b0bc94c8ba197cd660972b519 173
-module fn fn.wasm sha256:73bdc59fbc6429366db3708ab808dd6cdba87b664d5b563a6b1a0a48d75f913d 689 kind=1
+module fn fn.wasm sha256:77d560986b73d09f1d2ea658b2084ca4cc5a353e7ff58e65f0919a930cf1ada6 1467 kind=1
+module meta meta.wasm sha256:2076ac26e5f6557ed6a3e8f734e284090d8dfaf47c57c5b739ad3410005a024d 798 kind=0
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
-leaf fn 1 "vs.kernel-collections/reader_accum_push"
-leaf fn 2 "vs.form-runtime/makeList"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.kernel-collections/reader_accum_push"
+leaf fn 3 "vs.form-runtime/makeList"
+leaf fn 4 "vs.core/num-lt"
+leaf meta 0 "vs.compiler-utils/form-range"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.compiler-utils"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01form-range"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the list form ((f 0) (f 1) \xe2\x80\xa6 (f (- n 1))) \xe2\x80\x94 `(map f (range n))`"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01n"
+leaf meta 12 "\x01f"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "zipmap"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.compiler-utils/acc
 inline vs.compiler-utils/acc+
 inline vs.compiler-utils/acc-list
 type 1 [:all [t0 t1] [] [:fn [[t0 [:fn [[:long] t1]]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.compiler-utils/form-range" ["n" "f"] [1 :loop [["i" [2 :const 0]] ["a" [3 :call "vs.compiler-utils/acc"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom inc"] [8 :call "vs.compiler-utils/acc+" [9 :var "a"] [10 :any "lcall"]]] [11 :call "vs.compiler-utils/acc-list" [12 :var "a"]]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

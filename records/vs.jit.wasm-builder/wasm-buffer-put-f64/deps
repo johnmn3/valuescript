@@ -1,7 +1,13 @@
-bit-and
-bit-shift-right
+clojure.core/merge
+list
 nth
+vs.core/num-band
+vs.core/num-shr
+vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.jit.wasm-builder/wasm-buffer-f64-bits
 vs.jit.wasm-builder/wasm-buffer-put-byte
 vs.macros/defn-core

@@ -1,24 +1,43 @@
 vs-record 1
 name vs.analyzer/cvw-recur
 source src/vs/analyzer.vs
-span sha256:73ec217e74e3c7b256109f421423e29a9e206ec41e6b9f80dcec17b9fc58f073 670
-module fn fn.wasm sha256:836214354c9348b92fc4d7dee6a5e4a1506c201b90cf020ec0b3b5a49d3e54ad 2501 kind=1
+span sha256:75a83fd28fa203da89a6eafc5d375365516053a113b595a785d8643436e31452 718
+module fn fn.wasm sha256:3624a6eaa1adf4a5c4ba4cfe48d21cd702279ac4e01c8fdbfdf531073ae7027e 9951 kind=1
+module meta meta.wasm sha256:31d0332d6fd8295a3e5f016d202fb00a2d6bc822b64561f07677dd422026a336 707 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "values-equal"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/cvw-same"
-leaf fn 4 "vs.analyzer/reader-accum-new"
-leaf fn 5 "vs.analyzer/reader-accum-push"
-leaf fn 6 "vs.analyzer/make-list"
-leaf fn 7 "vs.analyzer/accumulator-1"
-leaf fn 8 "vs.core/rt-lng-bits"
-leaf fn 9 "vs.core/num-double"
+leaf fn 1 "vs.core/num-sub"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/cvw-same"
+leaf fn 6 "vs.analyzer/reader-accum-new"
+leaf fn 7 "vs.core/num-lt"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "vs.analyzer/reader-accum-push"
+leaf fn 10 "vs.analyzer/make-list"
+leaf fn 11 "vs.analyzer/accumulator-1"
+leaf fn 12 "vs.core/num-double"
+leaf meta 0 "vs.analyzer/cvw-recur"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cvw-recur"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "\x01q"
+leaf meta 11 "\x01nb"
+leaf meta 12 "\x01sh"
+leaf meta 13 "\x01ns"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/cvw-elem
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t1 :long t5]] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
 typed 0 any,long,any,any,any>any fn$t0
 typed 1 any,double,any,any,any>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cvw-recur" ["x" "q" "nb" "sh" "ns"] [1 :if [2 :any "no-axiom ="] [3 :let "g" [4 :any "no-axiom form-nth"] [5 :let "s2" [6 :call "vs.analyzer/cvw-same" [7 :var "g"] [8 :var "sh"] [9 :var "ns"]] [10 :if [11 :any "no-axiom nil?"] [12 :const nil] [13 :let "w" [14 :any "no-axiom js-nth"] [15 :let "n" [16 :any "no-axiom form-count"] [17 :call "vs.analyzer/accumulator-1" [18 :call "vs.analyzer/make-list" [19 :loop [["i" [20 :const 0]] ["a" [21 :call "vs.analyzer/reader-accum-new"]]] [22 :if [23 :any "no-axiom <"] [24 :recur [25 :any "no-axiom +"] [26 :if [27 :any "no-axiom ="] [28 :loop [["e" [29 :const 0]] ["a2" [30 :var "a"]]] [31 :if [32 :any "no-axiom <"] [33 :recur [34 :any "no-axiom +"] [35 :call "vs.analyzer/reader-accum-push" [36 :var "a2"] [37 :call "vs.analyzer/cvw-elem" [38 :var "g"] [39 :var "s2"] [40 :var "e"]]]] [41 :var "a2"]]] [42 :call "vs.analyzer/reader-accum-push" [43 :var "a"] [44 :any "no-axiom form-nth"]]]] [45 :var "a"]]]]]]]]]] [46 :const nil]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

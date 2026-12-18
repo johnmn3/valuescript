@@ -1,17 +1,33 @@
 vs-record 1
 name vs.analyzer/f6-c9-locals-of
 source src/vs/analyzer.vs
-span sha256:cc95adefee8a3de3028b70030c1ca61b6b0cc332b9791235899e2c606a6c0cb5 398
-module fn fn.wasm sha256:1e623679f9ff589b06ff98c6c615e5d9a1c5b5494d18989d77f71adb80752a1d 1760 kind=1
+span sha256:059158b06479a831f535cf1872abf49b717de2a381371fdf0aaba57f365f7949 410
+module fn fn.wasm sha256:2e98fd25394670e3a34f9d5079fda7001655b93787ebc47b1fba1d0d98e84d5f 3958 kind=1
+module meta meta.wasm sha256:a14e7c6dfbbb20d3d1790dd19d283c116dc2346b70fd827b121bb573c2448be7 699 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.analyzer/reader-accum-push"
-leaf fn 4 "vs.analyzer/f6-c9-locals-of"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.analyzer/reader-accum-push"
+leaf fn 6 "vs.analyzer/f6-c9-locals-of"
+leaf meta 0 "vs.analyzer/f6-c9-locals-of"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-c9-locals-of"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01g"
+leaf meta 10 "\x01locals"
+leaf meta 11 "\x01acc"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-local?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:any [:no-summary "vs.analyzer/reader-accum-push"]]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-c9-locals-of" ["g" "locals" "acc"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :if [4 :if [5 :any "no-axiom nil?"] [6 :call "vs.analyzer/f1-local?" [7 :var "locals"] [8 :any "no-axiom reader-symbol-name"]] [9 :const :false]] [10 :call "vs.analyzer/reader-accum-push" [11 :var "acc"] [12 :any "no-axiom reader-symbol-name"]] [13 :var "acc"]] [14 :if [15 :let "or__0" [16 :any "no-axiom form-list?"] [17 :if [18 :var "or__0"] [19 :var "or__0"] [20 :any "no-axiom form-vector?"]]] [21 :let "n" [22 :any "no-axiom form-count"] [23 :loop [["i" [24 :const 0]] ["a" [25 :var "acc"]]] [26 :if [27 :any "no-axiom <"] [28 :recur [29 :any "no-axiom +"] [30 :call "vs.analyzer/f6-c9-locals-of" [31 :any "no-axiom form-nth"] [32 :var "locals"] [33 :var "a"]]] [34 :var "a"]]]] [35 :var "acc"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

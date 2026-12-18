@@ -2,12 +2,28 @@ vs-record 1
 name vs.analyzer/ty-flat-span
 source src/vs/analyzer.vs
 span sha256:33359ea2e19d6beb3fa5cc0aa783342292b811d20c8e44b2678fcd4adfbd932b 171
-module fn fn.wasm sha256:90c9c51eb0ce08afc0d649dc8fa96f811865d92afdf565ac162e2cc4080e8c0f 651 kind=1
-leaf fn 0 "count"
-leaf fn 1 "nth"
+module fn fn.wasm sha256:8aa664f5dad7104e2805c327bd8c8e3a319740c0f92c23f656bfe9f2384c65c6 853 kind=1
+module meta meta.wasm sha256:1f129936679e1c509f9cff663e602c604f6305fb18a87b03c52fb68e8ef3d132 663 kind=0
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "nth"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/num-gt"
+leaf meta 0 "vs.analyzer/ty-flat-span"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-flat-span"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01fl"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t2 t2 t3] [:Counted t0] [:Join :long t4 t1] [:Join t3 t1 t4] [:Seqable t0 t5] [:Seqable t5 t2]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-flat-span" ["fl"] [1 :loop [["i" [2 :const 0]] ["m" [3 :const 0]]] [4 :if [5 :any "no-axiom <"] [6 :let "e" [7 :any "dom nth"] [8 :let "s" [9 :any "no-axiom +"] [10 :recur [11 :any "no-axiom +"] [12 :if [13 :any "no-axiom >"] [14 :var "s"] [15 :var "m"]]]]] [16 :var "m"]]]]
-cost none :any 5
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

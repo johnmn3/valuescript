@@ -1,5 +1,5 @@
-+
-<
+clojure.core/merge
+list
 not
 reset!
 vs.analyzer/ty-cycles!
@@ -10,5 +10,11 @@ vs.analyzer/ty-solve-all!
 vs.analyzer/ty-solve-plain!
 vs.analyzer/ty-stat-add!
 vs.analyzer/ty-state-sig
+vs.core/num-add
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/when-core

@@ -2,23 +2,38 @@ vs-record 1
 name vs.analyzer/ty-woke!
 source src/vs/analyzer.vs
 span sha256:ca61b239360bdd097f4e40e2e4d5095335370382f63941c333a2bcc69f139317 1436
-module fn fn.wasm sha256:9741d4523f14fb965f5b60116e495bae8b4255ce4f34ea6ae2b312416cf8d4aa 2141 kind=1
+module fn fn.wasm sha256:b556b4fac9196bd6784bc8d3a92df0e39e69da170a221c4541d94fa45fec0e66 2618 kind=1
+module meta meta.wasm sha256:2b7d8807fb03b1c0dd1f25c1c10dc1d61e3f228e7c64c12dabd8d95d501e299d 654 kind=0
 leaf fn 0 "vs.analyzer/ty-ss"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "some?"
 leaf fn 4 "nth"
 leaf fn 5 "get"
-leaf fn 6 "count"
-leaf fn 7 "values-equal"
-leaf fn 8 "vs.core/rt-vec-lit"
-leaf fn 9 "conj"
-leaf fn 10 "vs.analyzer/ty-lo2"
-leaf fn 11 "reset!"
+leaf fn 6 "vs.core/rt-count-raw"
+leaf fn 7 "vs.core/char-count"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "vs.core/rt-vec-lit"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "conj"
+leaf fn 13 "vs.analyzer/ty-lo2"
+leaf fn 14 "reset!"
+leaf meta 0 "vs.analyzer/ty-woke!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-woke!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-lo2-add!
 type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-woke!" ["v"] [1 :let "st" [2 :any "dom deref"] [3 :if [4 :any "no-axiom some?"] [5 :let "ws" [6 :any "dom get"] [7 :if [8 :any "no-axiom some?"] [9 :let "dead" [10 :any "dom nth"] [11 :let "nw" [12 :any "no-axiom count"] [13 :loop [["i" [14 :const 0]] ["lo" [15 :any "dom nth"]] ["lh" [16 :any "dom nth"]] ["ch" [17 :const :false]]] [18 :if [19 :any "no-axiom <"] [20 :let "pos" [21 :any "dom nth"] [22 :if [23 :any "no-axiom some?"] [24 :recur [25 :any "no-axiom +"] [26 :var "lo"] [27 :var "lh"] [28 :var "ch"]] [29 :let "n" [30 :any "no-axiom count"] [31 :if [32 :any "no-axiom ="] [33 :recur [34 :any "no-axiom +"] [35 :op "vector" ["any"] [36 :var "pos"]] [37 :const 0] [38 :const :true]] [39 :if [40 :any "no-axiom <"] [41 :recur [42 :any "no-axiom +"] [43 :any "conj-receiver"] [44 :var "lh"] [45 :const :true]] [46 :if [47 :any "no-axiom ="] [48 :recur [49 :any "no-axiom +"] [50 :var "lo"] [51 :var "lh"] [52 :var "ch"]] [53 :let "_" [54 :call "vs.analyzer/ty-lo2-add!" [55 :var "pos"]] [56 :recur [57 :any "no-axiom +"] [58 :var "lo"] [59 :var "lh"] [60 :var "ch"]]]]]]]]] [61 :if [62 :var "ch"] [63 :any "dom reset!"] [64 :const nil]]]]]] [65 :const nil]]] [66 :const nil]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,3 +1,5 @@
+clojure.core/merge
+list
 not
 polymorphic-nth
 vs.analyzer/cljs-letfn-form
@@ -5,5 +7,9 @@ vs.analyzer/letfn-specs-named
 vs.analyzer/letfn-specs-valid
 vs.analyzer/vs-analyze
 vs.analyzer/vs-letfn-core-1
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core

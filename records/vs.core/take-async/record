@@ -2,15 +2,16 @@ vs-record 1
 name vs.core/take-async
 source src/vs/core.vs
 span sha256:5667d4c589d2702362888dfc3b6332767aaa0541e9270f12630012d6064d4097 283
-module fn fn.wasm sha256:6686e1c2ee6992f83e6fe24f7149a7aa4aa026c348a8d3387ea30b4fa4cb9bb6 1467 kind=1
+module fn fn.wasm sha256:9eb79804a5f8024a52144742d58393d78bfb7ff2120e9457a78ad10dff3aab93 1489 kind=1
 module clo-e5f42aed9bd9ff92 clo-e5f42aed9bd9ff92.wasm sha256:e675e2ece4b64de92bfad31f2a584b7335648de1c950a4cbec812e5b8bcac210 354 kind=1 cid=clo-e5f42aed9bd9ff92 capc=1 argc=0
+module meta meta.wasm sha256:9cfe800b791771730b5347c42e5041a9508d8a1fd23fc29555af636e5eee612f 665 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
 leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "vs.core/-c2-get3"
 leaf fn 5 "vs.thread/AsyncIterable"
-leaf fn 6 "values-equal"
+leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "vs.core/prog-h-take-async-wasm"
 leaf fn 8 "vs.core/prog--seq"
 leaf fn 9 "vs.core/prog-h-aiter-seq"
@@ -25,12 +26,24 @@ leaf fn 17 "\x02:i"
 leaf fn 18 "clo-e5f42aed9bd9ff92"
 leaf fn 19 "vs.core/make-async-iterator"
 leaf clo-e5f42aed9bd9ff92 0 "vs.core/take-async-step"
+leaf meta 0 "vs.core/take-async"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01take-async"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "\x01coll"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/async-iter-source
 inline vs.core/async-st
 inline vs.core/prog-h-async-iterable?
 type 1 [:fn [[:none [:any :call-any]] [:any [:no-summary "vs.core/rt-passoc"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/take-async" ["n" "coll"] [1 :if [2 :any "no-axiom vs.core/prog-h-async-iterable?"] [3 :any "no-axiom vs.core/prog-h-take-async-wasm"] [4 :let "st" [5 :any "no-axiom vs.core/async-st"] [6 :let "_" [7 :any "no-axiom vs.core/async-st-put!"] [8 :let "_'1" [9 :any "no-axiom vs.core/async-st-put!"] [10 :any "no-axiom vs.core/make-async-iterator"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

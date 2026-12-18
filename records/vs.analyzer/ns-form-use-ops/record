@@ -2,23 +2,39 @@ vs-record 1
 name vs.analyzer/ns-form-use-ops
 source src/vs/analyzer.vs
 span sha256:3aeaac4adddce3dcd790ad3851a4073bf2b1bfcd4e49db8246404e34aad83093 1426
-module fn fn.wasm sha256:b4b6854032e73590c6870a830b56949c7f4da1fe4631320b1043c925cb77e61a 2711 kind=1
+module fn fn.wasm sha256:cb7ea41d400936279c42af9a26800be2dcf0a25f68766ca228eaeff26f7eda18 3379 kind=1
+module meta meta.wasm sha256:a6080ade2dceafd714dea02fef9132106f9f546b5ae60649192b6c44f876ab9b 685 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/rt-scope-open-mark"
-leaf fn 2 "js-nth"
-leaf fn 3 "greater-than"
-leaf fn 4 "name"
-leaf fn 5 "use"
-leaf fn 6 "values-equal"
-leaf fn 7 "vs.analyzer/ns-use-op-form"
-leaf fn 8 "conj"
-leaf fn 9 "require"
-leaf fn 10 "refer"
-leaf fn 11 "vs.analyzer-scope/spec-opt"
-leaf fn 12 "all"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-ge"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.core/num-gt"
+leaf fn 6 "name"
+leaf fn 7 "use"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "vs.analyzer/ns-use-op-form"
+leaf fn 11 "conj"
+leaf fn 12 "require"
+leaf fn 13 "refer"
+leaf fn 14 "vs.analyzer-scope/spec-opt"
+leaf fn 15 "all"
+leaf meta 0 "vs.analyzer/ns-form-use-ops"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ns-form-use-ops"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01cur"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ns-form-use-ops" ["form" "cur"] [1 :let "len" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 2]] ["out" [5 :op "vector" []]]] [6 :if [7 :any "no-axiom >="] [8 :var "out"] [9 :let "clause" [10 :any "no-axiom form-nth"] [11 :if [12 :let "and__0" [13 :any "no-axiom form-list?"] [14 :if [15 :var "and__0"] [16 :let "and__1" [17 :any "no-axiom >"] [18 :if [19 :var "and__1"] [20 :any "no-axiom reader-keyword?"] [21 :var "and__1"]]] [22 :var "and__0"]]] [23 :let "hn" [24 :any "op interop-prop"] [25 :let "clen" [26 :any "no-axiom form-count"] [27 :recur [28 :any "no-axiom +"] [29 :if [30 :any "no-axiom ="] [31 :loop [["j" [32 :const 1]] ["out2" [33 :var "out"]]] [34 :if [35 :any "no-axiom <"] [36 :let "op" [37 :call "vs.analyzer/ns-use-op-form" [38 :var "cur"] [39 :any "no-axiom form-nth"]] [40 :recur [41 :any "no-axiom +"] [42 :if [43 :any "no-axiom nil?"] [44 :var "out2"] [45 :any "conj-receiver"]]]] [46 :var "out2"]]] [47 :if [48 :any "no-axiom ="] [49 :loop [["j'1" [50 :const 1]] ["out2'1" [51 :var "out"]]] [52 :if [53 :any "no-axiom <"] [54 :let "spec" [55 :any "no-axiom form-nth"] [56 :let "r" [57 :if [58 :any "no-axiom form-vector?"] [59 :call "vs.analyzer-scope/spec-opt" [60 :var "spec"] [61 :const :other]] [62 :const nil]] [63 :let "op'1" [64 :if [65 :let "and__0'1" [66 :any "no-axiom reader-keyword?"] [67 :if [68 :var "and__0'1"] [69 :any "no-axiom ="] [70 :var "and__0'1"]]] [71 :call "vs.analyzer/ns-use-op-form" [72 :var "cur"] [73 :var "spec"]] [74 :const nil]] [75 :recur [76 :any "no-axiom +"] [77 :if [78 :any "no-axiom nil?"] [79 :var "out2'1"] [80 :any "conj-receiver"]]]]]] [81 :var "out2'1"]]] [82 :var "out"]]]]]] [83 :recur [84 :any "no-axiom +"] [85 :var "out"]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

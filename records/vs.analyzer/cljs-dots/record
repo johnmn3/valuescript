@@ -1,15 +1,28 @@
 vs-record 1
 name vs.analyzer/cljs-dots
 source src/vs/analyzer.vs
-span sha256:d206ad2f83d45aefb7b2a94d901f586bdb47342ce7cba18c9e5188dcf3569bf8 262
-module fn fn.wasm sha256:06d3325f7280cc9527ededc0ae330c03151221f49cb35090cb5559aa2ffc19b3 1027 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "subs"
-leaf fn 2 "conj"
-leaf fn 3 "."
-type 1 [:fn [[:string] [:vec :string]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cljs-dots" ["s"] [1 :let "n" [2 :any "no-axiom string-length"] [3 :loop [["i" [4 :const 0]] ["from" [5 :const 0]] ["out" [6 :op "vector" []]]] [7 :if [8 :any "no-axiom ="] [9 :op "conj" ["any" "any"] [10 :var "out"] [11 :any "no-axiom subs"]] [12 :if [13 :any "no-axiom ="] [14 :recur [15 :any "no-axiom +"] [16 :any "no-axiom +"] [17 :op "conj" ["any" "any"] [18 :var "out"] [19 :any "no-axiom subs"]]] [20 :recur [21 :any "no-axiom +"] [22 :var "from"] [23 :var "out"]]]]]]]
-cost none :any 2
+span sha256:3e7c38a1a94d5fe284c6e4e8e381749ac2c78da971325c8978af6f46384c821e 301
+module fn fn.wasm sha256:1ef44a0dfd8b3b55691cf96ec4110dcfb17642a03f93b6b86cd8890df1bf6065 1236 kind=1
+module meta meta.wasm sha256:6ab8e4b6f5fbd79e41349239b0a5934b35e932202da1d64e0d5914a800a6cd08 656 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "vs.core/byte-subs"
+leaf fn 3 "conj"
+leaf fn 4 "."
+leaf meta 0 "vs.analyzer/cljs-dots"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cljs-dots"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0] [:vec [:any [:no-summary "vs.core/byte-subs"]]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

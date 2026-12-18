@@ -1,10 +1,11 @@
 vs-record 1
 name vs.core/prog-h-ptab-put!
 source src/vs/core.vs
-span sha256:3ba761f04b4a7b35e4123a76b192cb20fa394a7790e0f4911fc679e6f8febbb8 968
+span sha256:e645db37c37414ae4157252a185d02cd98a40e938505519779a2d72bdf792077 1112
 module fn fn.wasm sha256:b3ca1302b54bf16240871f4e50b2da7f432aadbb40fb67ed9b72a82a424348b0 1293 kind=1
 module clo-c0b038e2e6bedadd clo-c0b038e2e6bedadd.wasm sha256:4d2cca594919c0f84ba483ef94e81ed31931356975535171827bc4713b7ed6f7 556 kind=1 cid=clo-c0b038e2e6bedadd capc=3 argc=1
 module clo-ee8e925511d2ae8e clo-ee8e925511d2ae8e.wasm sha256:6d49346cd100e0ef2a43dca7de42cfd09f37fda3db633cdbeb74a91620de4241 358 kind=1 cid=clo-ee8e925511d2ae8e capc=0 argc=2
+module meta meta.wasm sha256:823bfe29d318070302962dacc5fa8d86676cf1ef6a6795721e63274083cb94a4 700 kind=0
 leaf fn 0 "vs.core/prog-h-ptab-of"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-nil"
@@ -27,11 +28,25 @@ leaf clo-c0b038e2e6bedadd 2 "vs.core/rt-map?"
 leaf clo-c0b038e2e6bedadd 3 "vs.core/rt-map0"
 leaf clo-c0b038e2e6bedadd 4 "vs.core/rt-passoc"
 leaf clo-ee8e925511d2ae8e 0 "vs.core/prog-h-dot-method"
+leaf meta 0 "vs.core/prog-h-ptab-put!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-ptab-put!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "\x01mn"
+leaf meta 11 "\x01tk"
+leaf meta 12 "\x01f"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--swap!--2
 inline vs.core/prog-h-map-or0
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:any [:no-summary "vs.core/rt-struct-shape"]] t2] [:any [:no-summary "vs.core/rt-var-set!"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-ptab-put!" ["p" "mn" "tk" "f"] [1 :let "_" [2 :let "t" [3 :any "no-axiom vs.core/prog-h-ptab-of"] [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :any "no-axiom vs.core/rt-nil"] [7 :any "no-axiom vs.core/rt-ptab-put!"]]] [8 :let "_'1" [9 :let "a" [10 :any "no-axiom vs.core/rt-var-find"] [11 :if [12 :any "no-axiom vs.core/rt-nil?"] [13 :any "no-axiom vs.core/rt-var-set!"] [14 :any "no-axiom vs.core/prog--swap!--2"]]] [15 :if [16 :any "no-axiom vs.core/rt-nil?"] [17 :any "no-axiom vs.core/rt-var-set!"] [18 :any "no-axiom vs.core/rt-nil"]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

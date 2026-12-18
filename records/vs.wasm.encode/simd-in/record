@@ -2,15 +2,30 @@ vs-record 1
 name vs.wasm.encode/simd-in
 source src/vs/wasm/encode.vs
 span sha256:56c71b364f02f26713cbfcec4532f9335e31b95d026717857085363c84e81266 115
-module fn fn.wasm sha256:661d42d5a1ec0c24a163de5b17849b4a36204e90984c2f4175720f83a82be0e8 616 kind=1
+module fn fn.wasm sha256:cc86b2bc52849db0e25092122abfd0daf97d3c02a377a810055a2b12f5144434 1456 kind=1
+module meta meta.wasm sha256:3666c5a388a7bceb90e721079cf8d9f123a0749e0794c709c8c468dac1d8b21f 717 kind=0
 leaf fn 0 "\x01wasm\x00i8x16-splat"
-leaf fn 1 "values-equal"
-leaf fn 2 "\x02:i32"
-leaf fn 3 "\x01wasm\x00i8x16-bitmask"
-leaf fn 4 "\x02:v128"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "\x02:i32"
+leaf fn 4 "\x01wasm\x00i8x16-bitmask"
+leaf fn 5 "\x02:v128"
+leaf meta 0 "vs.wasm.encode/simd-in"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01simd-in"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01h"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:or :keyword :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/simd-in" ["h"] [1 :if [2 :any "no-axiom ="] [3 :const :kw] [4 :if [5 :any "no-axiom ="] [6 :const :kw] [7 :const nil]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,20 +2,33 @@ vs-record 1
 name vs.core/prog--take-while--2
 source src/vs/core.vs
 span sha256:2618b5ef00e231e335310c58ae335ad918a05cb22aadcb7be08cb91ab28e0c85 126
-module fn fn.wasm sha256:f610138b7392a428fcfe8864440d8998c7c8aa44e7dbffd5c1bc41c9af366ec1 864 kind=1
+module fn fn.wasm sha256:9baf098122d177c0ba1bc7209277dc4aae8b764b2e23e87e16481c1d11c8b7b0 886 kind=1
+module meta meta.wasm sha256:99f8de8bbd24f7876f8df135c1c2b9c663a6e87b9922388d5dedd12224a23d05 680 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
 leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "vs.core/-c2-get3"
 leaf fn 5 "vs.thread/AsyncIterable"
-leaf fn 6 "values-equal"
+leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "vs.core/prog-h-take-while-async-wasm"
 leaf fn 8 "vs.core/prog-h-lztakewhile"
+leaf meta 0 "vs.core/prog--take-while--2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--take-while--2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01c"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-async-iterable?
 type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/rt-passoc"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--take-while--2" ["f" "c"] [1 :if [2 :any "no-axiom vs.core/prog-h-async-iterable?"] [3 :any "no-axiom vs.core/prog-h-take-while-async-wasm"] [4 :any "no-axiom vs.core/prog-h-lztakewhile"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

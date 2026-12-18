@@ -2,17 +2,30 @@ vs-record 1
 name vs.analyzer/f1-top-name
 source src/vs/analyzer.vs
 span sha256:c24629c91432360c7a12fa8191c21c49997ece86d4c22d1b9168bf228cd351c8 371
-module fn fn.wasm sha256:8f7337e7087ea0619a22962e745501bed4404ebe3bd873891e7e81bc2b3ce76d 1663 kind=1
+module fn fn.wasm sha256:c80d49d5ec390913544fcb53187e96eb09259580780a21b7c0e6dcc56ee2eed6 1792 kind=1
+module meta meta.wasm sha256:c0546d1a703aba70f2d4a99f38dcea8c4656b37dbd5868cb3b2aa707f4c1a34b 663 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 ""
-leaf fn 3 "defn"
-leaf fn 4 "values-equal"
-leaf fn 5 "defn-"
-leaf fn 6 "def"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "js-nth"
+leaf fn 3 ""
+leaf fn 4 "defn"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "defn-"
+leaf fn 7 "def"
+leaf meta 0 "vs.analyzer/f1-top-name"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f1-top-name"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "reader-symbol-name"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f1-top-name" ["form"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :if [5 :any "no-axiom >"] [6 :any "no-axiom reader-symbol?"] [7 :const :false]] [8 :const :false]] [9 :let "h" [10 :any "no-axiom form-nth"] [11 :let "hn" [12 :if [13 :any "no-axiom reader-symbol?"] [14 :if [15 :any "no-axiom nil?"] [16 :any "no-axiom reader-symbol-name"] [17 :const :other]] [18 :const :other]] [19 :if [20 :let "or__0" [21 :any "no-axiom ="] [22 :if [23 :var "or__0"] [24 :var "or__0"] [25 :let "or__1" [26 :any "no-axiom ="] [27 :if [28 :var "or__1"] [29 :var "or__1"] [30 :any "no-axiom ="]]]]] [31 :any "no-axiom reader-symbol-name"] [32 :const nil]]]] [33 :const nil]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

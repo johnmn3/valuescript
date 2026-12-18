@@ -1,18 +1,32 @@
 vs-record 1
 name vs.core/prog-h-cpr-join
 source src/vs/core.vs
-span sha256:4328312fc6f541cb0316c736efdd205ab281342faf932c79073e5b78a1211602 280
-module fn fn.wasm sha256:80d9918c3b768a85ecbd1338381f618b0fb9c1a328998e793fff9bb7c2b63bb6 971 kind=1
+span sha256:af6ee8239daf3a2a6d77e86078ef1db7311a3e05dfb2bc5930a829a9bba435fc 336
+module fn fn.wasm sha256:9f18da319d6e9a819b7819b23e39dd79f16a063853ca73ac23a901825d5994bf 980 kind=1
+module meta meta.wasm sha256:71b159a87d7572e1e52f0b077364777f5ec76d6dd92a3969d17416545c4a5e3f 674 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 ""
 leaf fn 2 "vs.core/rt-vec-in?"
 leaf fn 3 "vs.core/rt-seqat"
 leaf fn 4 "vs.core/prog-h-cpr"
-leaf fn 5 " "
-leaf fn 6 "vs.core/rt-scat"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 " "
+leaf fn 7 "vs.core/rt-scat"
+leaf meta 0 "vs.core/prog-h-cpr-join"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-cpr-join"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01xs"
+leaf meta 10 "\x01st"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-accvec"]] [:tuple [:any [:no-summary "vs.core/rt-nil"]] [:any [:no-summary "vs.core/rt-nil"]] :boolean :boolean]] [:any [:no-summary "vs.core/rt-scat"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-cpr-join" ["xs" "st"] [1 :if [2 :any "no-axiom vs.core/rt-nil?"] [3 :const :other] [4 :loop [["i" [5 :const 1]] ["acc" [6 :if [7 :any "no-axiom vs.core/rt-vec-in?"] [8 :any "no-axiom vs.core/prog-h-cpr"] [9 :const :other]]]] [10 :if [11 :any "no-axiom vs.core/rt-vec-in?"] [12 :recur [13 :any "no-axiom +"] [14 :any "no-axiom vs.core/rt-scat"]] [15 :var "acc"]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

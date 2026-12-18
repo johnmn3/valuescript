@@ -2,13 +2,30 @@ vs-record 1
 name vs.analyzer/eo-args-read
 source src/vs/analyzer.vs
 span sha256:52fce3e5f3ed552564e8120685f0aa8b75a5820280cd59960a11b233c9ad4e26 142
-module fn fn.wasm sha256:ce0965bee131ae77ebc19946f04663baf0b5154a2275d2fe05db422463cfb37f 681 kind=1
+module fn fn.wasm sha256:d79436ced3ff9c5a3db363c95c203c6db2310eae3e78208e90556a36144f9352 1345 kind=1
+module meta meta.wasm sha256:2d1fef5c8e508f1e87ef7698eebc78cd45944a03cf8aed9ce01d46a2da444c02 691 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "vs.analyzer/eo-walk"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/eo-walk"
+leaf fn 5 "vs.core/num-add"
+leaf meta 0 "vs.analyzer/eo-args-read"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-args-read"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01from"
+leaf meta 11 "\x01env"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] :long [:any :ambiguous]] :nil]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-args-read" ["f" "from" "env"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :var "from"]]] [5 :if [6 :any "no-axiom <"] [7 :let "_" [8 :call "vs.analyzer/eo-walk" [9 :any "no-axiom form-nth"] [10 :var "env"]] [11 :recur [12 :any "no-axiom +"]]] [13 :const nil]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

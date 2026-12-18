@@ -1,5 +1,11 @@
+clojure.core/merge
+list
 vs.compiler-utils/dsl-list*
 vs.compiler-utils/dsl-list0
 vs.compiler-utils/dsl-list4
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.wasm.encode/write-kernel-fn-mx!

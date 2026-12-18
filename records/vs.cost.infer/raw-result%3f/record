@@ -2,27 +2,45 @@ vs-record 1
 name vs.cost.infer/raw-result?
 source src/vs/cost/infer.vs
 span sha256:f1081228a37a3ae399c7e1f1704ef0b46cf134ec0d5bbf1fe3c1cff372396df9 1017
-module fn fn.wasm sha256:b12c9e9d760530c69ffad053cdab3d2ec4e31b8995c41c303a4677ad7e864e2a 667 kind=1
-module clo-6b20aa0727758692 clo-6b20aa0727758692.wasm sha256:38a6dca9b3ba9d37b6185e6503f98a9984ae44ddd08e98d81b14cbb863736748 561 kind=1 cid=clo-6b20aa0727758692 capc=1 argc=1
+module fn fn.wasm sha256:a62a9d3457129f511124b19006a703a0ea6bbdf507753ea3207a6ea6d4eaad30 729 kind=1
+module clo-3600d78910aad0af clo-3600d78910aad0af.wasm sha256:50e0ca73070e8fb8d4f3066d79be7d6abdbfab45bc2879d9ddc0e84274e8b598 599 kind=1 cid=clo-3600d78910aad0af capc=1 argc=1
 module clo-6569f7a3bb32b696 clo-6569f7a3bb32b696.wasm sha256:9d4b8129b141da228ad2fecad90ab13098d6ab170395bb8990d674bebb444c1d 387 kind=1 cid=clo-6569f7a3bb32b696 capc=1 argc=1
-leaf fn 0 "clo-6b20aa0727758692"
+module meta meta.wasm sha256:196a3695cf2b02c6dcb2e714a2acd3b57fd92b359ba377560b0334e9cc70513a 1587 kind=0
+leaf fn 0 "clo-3600d78910aad0af"
 leaf fn 1 "vs.cost.infer/results"
 leaf fn 2 "vs.cost.infer/v-remove"
-leaf fn 3 "count"
-leaf fn 4 "less-than"
+leaf fn 3 "vs.core/rt-count-raw"
+leaf fn 4 "vs.core/char-count"
 leaf fn 5 "clo-6569f7a3bb32b696"
 leaf fn 6 "vs.cost.infer/v-every?"
-leaf clo-6b20aa0727758692 0 "nth"
-leaf clo-6b20aa0727758692 1 "\x02:call"
-leaf clo-6b20aa0727758692 2 "values-equal"
-leaf clo-6b20aa0727758692 3 "\x02:self"
-leaf clo-6b20aa0727758692 4 "get"
+leaf clo-3600d78910aad0af 0 "nth"
+leaf clo-3600d78910aad0af 1 "\x02:call"
+leaf clo-3600d78910aad0af 2 "identical?"
+leaf clo-3600d78910aad0af 3 "\x02:self"
+leaf clo-3600d78910aad0af 4 "get"
+leaf clo-3600d78910aad0af 5 "vs.core/num-equals"
 leaf clo-6569f7a3bb32b696 0 "\x02:src"
 leaf clo-6569f7a3bb32b696 1 "get"
 leaf clo-6569f7a3bb32b696 2 "vs.cost.infer/fresh-src?"
+leaf meta 0 "vs.cost.infer/raw-result?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01raw-result?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "whether every value the definition answers is a number made in raw flight: an integer constant, an op whose row\x0a   answers a number, a local all of whose sources are (a let's init; a loop's init and its recurs' args). A local bound\x0a   to a parameter is not, even one some op takes raw (MEASURED, U7 \xc2\xa75 probes 14-15: a let of a parameter answers the\x0a   parameter's own box; a loop counting from a parameter answers a fresh box at 100,000 and, past 2^31, the\x0a   parameter's box, carried in a keep block). A self call answers what the others do. Then the definition answers raw,\x0a   and the box its number is put in on the way back through a fn value is the call shape's, the harness's row\x0a   (vs.cost.pin/call-shape; U7 \xc2\xa72.7, \xc2\xa77 Q10 ruling (ii)), which no rule charges. vs.cost.check's raw? is the same test"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01ctx"
+leaf meta 12 "\x01body"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Get t0 [:key :axioms] t4] [:Get t0 [:key :self] t5] [:Get t0 [:key :src] t1] [:Get t1 :nil :keyword] [:Get t2 [:key :answers] t3] [:Get t4 [:tuple :nil :nil] t2]] [:fn [[t0 :nil] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/raw-result?" ["ctx" "body"] [1 :let "ls" [2 :call "vs.cost.infer/v-remove" [3 :fn []] [4 :call "vs.cost.infer/results" [5 :var "body"]]] [6 :let "and__0" [7 :any "no-axiom <"] [8 :if [9 :var "and__0"] [10 :call "vs.cost.infer/v-every?" [11 :fn []] [12 :var "ls"]] [13 :var "and__0"]]]]]
-cost none :callee 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -3,13 +3,11 @@ vs-pos 1 relative
 b0+11 2 4 13 4 44 vs.wasm.backend/d-host-operand
 b0+25 2 4 3 7 70
 b0+27 2 5 5 7 69
-b0+31 2 6 19 7 68
-b0+33 2 6 47 6 115
-b0+35 2 6 69 6 102
-b0+43 2 6 47 6 115
-b0+55 2 7 25 7 67
-b0+57 2 7 51 7 66 vs.wasm.backend/sym-bytes
-b0+111 2 7 25 7 67
-b0+115 2 6 19 7 68
-b0+119 2 5 5 7 69
-b0+123 0 0 0 0 0
+b0+31 2 6 69 6 102 vs.compiler-utils/dsl-list2
+b0+39 2 6 47 6 115 vs.compiler-utils/dsl-list3
+b0+57 2 6 19 7 68 vs.compiler-utils/dsl-list3
+b0+59 2 7 51 7 66 vs.wasm.backend/sym-bytes
+b0+129 2 7 25 7 67 vs.compiler-utils/dsl-list2
+b0+139 2 6 19 7 68 vs.compiler-utils/dsl-list3
+b0+151 2 5 5 7 69
+b0+155 0 0 0 0 0

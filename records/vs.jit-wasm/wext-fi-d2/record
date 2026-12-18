@@ -2,17 +2,21 @@ vs-record 1
 name vs.jit-wasm/wext-fi-d2
 source src/vs/jit_wasm.vs
 span sha256:a90660b87be16a384568077eab8ea5f24f912c617d3f2522c9febb240720199f 23
-module fn fn.wasm sha256:484494b7380c1bbf819d824207d94e7c0b09f4c21289e1a1d87dcc3c18804114 337 kind=1
+module fn fn.wasm sha256:6023c2b1d6d5e4f55ab1dc92649876937a884de2326111bbbfe3af3cffd56c87 315 kind=1
+module meta meta.wasm sha256:aae67d302199ed78985a5625797cb25d3812f05844b5a082f4625f73a1bf02fb 642 kind=0
+leaf meta 0 "vs.jit-wasm/wext-fi-d2"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wext-fi-d2"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :long]]
-typed 0 >long fn$t0
-cost v1 resources=blocks,c15,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/wext-fi-d2" [] [1 :const 11]]
-cost lp c.1 0
-cost lp b.1 0
-cost lp s.1 136
-cost bound blocks 0
-cost bound c15 0
-cost bound sigma 136
-cost kept blocks 0
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

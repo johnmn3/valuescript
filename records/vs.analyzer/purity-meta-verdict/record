@@ -1,15 +1,28 @@
 vs-record 1
 name vs.analyzer/purity-meta-verdict
 source src/vs/analyzer.vs
-span sha256:258fab2ccf8d638ece23700ad3f15ca6290222ac3c7e594b07fad256ba57c6e7 311
+span sha256:ff97f4b365ca563ddfa373aa4d10c2d9e1c6c2484d603a6afdcc1bc1bc91bc5e 347
 module fn fn.wasm sha256:d3a45ee1e19bdedcc7bcc2bcd2976bfb3171fa7fda59c71313ec811830eec206 896 kind=1
+module meta meta.wasm sha256:6227bb3eeb18863e0d8f684a277654ae27d4ed0e882f88580de853899b4b6f90 699 kind=0
 leaf fn 0 "vs.analyzer/reader-symbol-meta"
 leaf fn 1 "pure"
 leaf fn 2 "vs.analyzer/map-set"
 leaf fn 3 "impure"
+leaf meta 0 "vs.analyzer/purity-meta-verdict"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01purity-meta-verdict"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01cache"
+leaf meta 10 "\x01name-sym"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/purity-meta-verdict" ["cache" "name-sym"] [1 :let "meta" [2 :call "vs.analyzer/reader-symbol-meta" [3 :var "name-sym"]] [4 :if [5 :let "and__0" [6 :var "meta"] [7 :if [8 :var "and__0"] [9 :any "op interop-prop"] [10 :var "and__0"]]] [11 :let "_" [12 :call "vs.analyzer/map-set" [13 :var "cache"] [14 :any "no-axiom reader-symbol-name"] [15 :const :other]] [16 :const :true]] [17 :if [18 :let "and__0'1" [19 :var "meta"] [20 :if [21 :var "and__0'1"] [22 :any "op interop-prop"] [23 :var "and__0'1"]]] [24 :let "_'1" [25 :call "vs.analyzer/map-set" [26 :var "cache"] [27 :any "no-axiom reader-symbol-name"] [28 :const :other]] [29 :const :true]] [30 :const :false]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

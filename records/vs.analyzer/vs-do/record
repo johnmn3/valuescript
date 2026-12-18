@@ -2,16 +2,32 @@ vs-record 1
 name vs.analyzer/vs-do
 source src/vs/analyzer.vs
 span sha256:7a2355da6793287a8c3f8bbd6842c5b609aec05770690425e9ec6d1d5fc25fb7 1058
-module fn fn.wasm sha256:8ef6b1dc89c0281798b4ad972cc45a81217512458f91f28ebd15b2123fa66a59 867 kind=1
+module fn fn.wasm sha256:b6455e020917a88d8fbd10adddd4edef388f2a1a4f37a8986cc3d366bdfef359 996 kind=1
+module meta meta.wasm sha256:73e70280bbb408dce94e5e3466e21481ce43df7aee077b81229126779874ebb7 696 kind=0
 leaf fn 0 "js-length"
-leaf fn 1 "values-equal"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/vs-child-opts"
-leaf fn 4 "vs.analyzer/vs-analyze"
-leaf fn 5 "vs.analyzer/vs-analyze-stmts"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:any [:no-summary "polymorphic-nth"]] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-literal-node"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-do" ["form" "scope" "nsc" "opts"] [1 :let "n" [2 :any "no-axiom polymorphic-count"] [3 :if [4 :any "no-axiom <"] [5 :call "vs.analyzer/make-literal-node" [6 :const nil]] [7 :if [8 :any "no-axiom ="] [9 :call "vs.analyzer/vs-analyze" [10 :any "no-axiom polymorphic-nth"] [11 :var "scope"] [12 :var "nsc"] [13 :call "vs.analyzer/vs-child-opts" [14 :var "opts"] [15 :const 1]]] [16 :call "vs.analyzer/make-do-node" [17 :call "vs.analyzer/vs-analyze-stmts" [18 :var "form"] [19 :var "scope"] [20 :var "nsc"] [21 :var "opts"] [22 :const 1] [23 :const :true]]]]]]]
-cost none :any 2
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/vs-child-opts"
+leaf fn 5 "vs.analyzer/vs-analyze"
+leaf fn 6 "vs.analyzer/vs-analyze-stmts"
+leaf meta 0 "vs.analyzer/vs-do"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-do"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01scope"
+leaf meta 11 "\x01nsc"
+leaf meta 12 "\x01opts"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t0] :boolean t2] [:Join [:or :nil t1] :nil t3]] [:fn [[[:any [:no-summary "polymorphic-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-literal-node"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

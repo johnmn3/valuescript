@@ -2,13 +2,26 @@ vs-record 1
 name vs.analyzer-scope/upper-initial?
 source src/vs/analyzer_scope.vs
 span sha256:521f2514cadc597af4e316692198ab65c3717df1447450c8305e2126b51290eb 133
-module fn fn.wasm sha256:35346a2d774800c0d53ab4964625b4be4e26191ffb72e48ebbb4918f8bdd0a77 680 kind=1
-leaf fn 0 "vs.core/char-code-at-0"
-leaf fn 1 "greater-or-equal"
-leaf fn 2 "less-or-equal"
+module fn fn.wasm sha256:da3ca52bc5e7d21d1273364ef1c5b2010a8cc4ecab03191154c0398444e3fb83 769 kind=1
+module meta meta.wasm sha256:8477e1a6986db7be92236eac1ffa9a5937da8045f20200a1af677bc83f16dfc6 678 kind=0
+leaf fn 0 "vs.core/num-lt"
+leaf fn 1 "vs.core/char-code-at-0"
+leaf fn 2 "vs.core/num-ge"
+leaf fn 3 "vs.core/num-le"
+leaf meta 0 "vs.analyzer-scope/upper-initial?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01upper-initial?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/upper-initial?" ["s"] [1 :if [2 :any "no-axiom <"] [3 :const :false] [4 :let "c" [5 :any "no-axiom vs.core/char-code-at-0"] [6 :let "and__0" [7 :any "no-axiom >="] [8 :if [9 :var "and__0"] [10 :any "no-axiom <="] [11 :var "and__0"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

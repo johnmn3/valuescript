@@ -1,12 +1,26 @@
 vs-record 1
 name vs.core/prog--abs--1
 source src/vs/core.vs
-span sha256:d87e6735f0891c638cd1f08e24c03be38715490d154932d2b06fc0010f535357 65
-module fn fn.wasm sha256:f7bfc85af36e6a06195d97d2555091252021eb5ac18976ee2d44ea6ca1f1adb5 483 kind=1
+span sha256:8d99bf1cb18da8a73c0dd08e988ad8dd7008817b8b12cd8fca5375cb7718f8bf 89
+module fn fn.wasm sha256:1a8c469048329d0047d7a4fdf2b6533f9cfd79026e1ef54017b4ffa650c60d79 526 kind=1
+module meta meta.wasm sha256:b287a0e5b8ffd0970f3103fe74be105a5acb162cba3e6c220cfb0c31675466ef 654 kind=0
 leaf fn 0 "vs.core/rt-num"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:arity "-" 1]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--abs--1" ["x"] [1 :let "n" [2 :any "no-axiom vs.core/rt-num"] [3 :if [4 :any "no-axiom <"] [5 :any "no-axiom -"] [6 :var "n"]]]]
-cost none :any 2
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.core/rt-js-neg"
+leaf meta 0 "vs.core/prog--abs--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--abs--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-js-neg"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

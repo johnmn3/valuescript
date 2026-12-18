@@ -3,13 +3,28 @@ name vs.cost.infer/claim-map
 source src/vs/cost/infer.vs
 span sha256:c7e083849ff5271a06224489c15df276a69864fd93c4b83195b8628ffd8ac95e 170
 module fn fn.wasm sha256:411b2ce81de82faa3eac18691e23a263eb423b08cee70bf4391a4537ca1811e2 696 kind=1
+module meta meta.wasm sha256:0140287cca63193b2f74340abb30c92f33d43285ac02adecbeee46bf5623be63 743 kind=0
 leaf fn 0 "map?"
 leaf fn 1 "keyword?"
 leaf fn 2 "vs.core/rt-kvmap-own"
 leaf fn 3 "assoc"
+leaf meta 0 "vs.cost.infer/claim-map"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01claim-map"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01meta-form"
+leaf meta 10 "\x01dmeta"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/claim-map" ["meta-form" "dmeta"] [1 :if [2 :any "no-axiom map?"] [3 :var "dmeta"] [4 :if [5 :any "no-axiom map?"] [6 :var "meta-form"] [7 :if [8 :any "no-axiom keyword?"] [9 :any "no-axiom assoc"] [10 :op "map" []]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,27 +2,41 @@ vs-record 1
 name vs.analyzer/num-ovf-name
 source src/vs/analyzer.vs
 span sha256:da608f36263a75cd260324b9e42db03b2fc03ec6121d8f07ed01822ea1889ba4 342
-module fn fn.wasm sha256:9ae916917af356a2c98bf2bec0f6b84f69f2208e94cd7fea4d517dfe505eb6ef 1596 kind=1
+module fn fn.wasm sha256:b60d9c256318f892b5c7ba9828c20e6503d7cf8ccb000293c050ea9e50df2df9 3863 kind=1
+module meta meta.wasm sha256:f602347340efeb14f04053e7db22e3cd54c4f90d7f38599a479a693d448f3fd6 675 kind=0
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "vs."
 leaf fn 2 "vs.analyzer/__vs-long-overflow-throw?"
 leaf fn 3 "true?"
 leaf fn 4 "vs.core/num-add"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.core/num-addx"
-leaf fn 7 "vs.core/num-sub"
-leaf fn 8 "vs.core/num-subx"
-leaf fn 9 "vs.core/num-mul"
-leaf fn 10 "vs.core/num-mulx"
-leaf fn 11 "vs.core/num-inc"
-leaf fn 12 "vs.analyzer/num-incx-name"
-leaf fn 13 "lookup-value"
-leaf fn 14 "vs.core/num-dec"
-leaf fn 15 "vs.analyzer/num-decx-name"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.core/num-addx"
+leaf fn 8 "vs.core/num-sub"
+leaf fn 9 "vs.core/num-subx"
+leaf fn 10 "vs.core/num-mul"
+leaf fn 11 "vs.core/num-mulx"
+leaf fn 12 "vs.core/num-inc"
+leaf fn 13 "vs.analyzer/num-incx-name"
+leaf fn 14 "lookup-value"
+leaf fn 15 "vs.core/num-dec"
+leaf fn 16 "vs.analyzer/num-decx-name"
+leaf meta 0 "vs.analyzer/num-ovf-name"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01num-ovf-name"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ns"
+leaf meta 10 "\x01t"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ovf-throw?
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Join :string [:or :nil t1] t3] [:Join :string t3 t4] [:Join :string t4 t7] [:Join :string t5 t6] [:Join :string t7 t5] [:Join t6 [:or :nil t1] t2]] [:fn [[t0 [:or :nil t1]] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/num-ovf-name" ["ns" "t"] [1 :if [2 :if [3 :var "t"] [4 :call "vs.analyzer/ovf-throw?" [5 :var "ns"]] [6 :const :false]] [7 :if [8 :any "no-axiom ="] [9 :const :other] [10 :if [11 :any "no-axiom ="] [12 :const :other] [13 :if [14 :any "no-axiom ="] [15 :const :other] [16 :if [17 :any "no-axiom ="] [18 :any "op var"] [19 :if [20 :any "no-axiom ="] [21 :any "op var"] [22 :var "t"]]]]]] [23 :var "t"]]]
-cost none :callee 4
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.core/rt-text-subs3"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

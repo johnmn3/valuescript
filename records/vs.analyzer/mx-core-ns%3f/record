@@ -2,14 +2,27 @@ vs-record 1
 name vs.analyzer/mx-core-ns?
 source src/vs/analyzer.vs
 span sha256:16d6dae5140582c8c3473abf0f80caed4f3b9a12d6ef943e173d5ed1faa330c2 248
-module fn fn.wasm sha256:0c904e0f797eb740c12de46b6e4cbb331d7fa0c14350c428fa542cfd6ee332c0 692 kind=1
+module fn fn.wasm sha256:05d6d1243d2ad6281f538590c476b138e32f06f175d3efa21f24035e6cc3fc74 714 kind=1
+module meta meta.wasm sha256:b401c6445e6c4f6d3747bd1794fe844dfbc0adab7b1a3b927b3b84bb0cd596db 674 kind=0
 leaf fn 0 "vs.analyzer-scope/nsc-resolve-alias"
 leaf fn 1 "clojure.core"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "cljs.core"
+leaf meta 0 "vs.analyzer/mx-core-ns?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01mx-core-ns?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sn"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/mx-core-ns?" ["sn" "ns"] [1 :let "r" [2 :call "vs.analyzer-scope/nsc-resolve-alias" [3 :var "ns"] [4 :var "sn"]] [5 :let "t" [6 :if [7 :any "no-axiom nil?"] [8 :var "sn"] [9 :var "r"]] [10 :let "or__0" [11 :any "no-axiom ="] [12 :if [13 :var "or__0"] [14 :var "or__0"] [15 :any "no-axiom ="]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

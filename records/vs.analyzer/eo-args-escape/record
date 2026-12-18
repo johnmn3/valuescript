@@ -2,15 +2,32 @@ vs-record 1
 name vs.analyzer/eo-args-escape
 source src/vs/analyzer.vs
 span sha256:d6ce856071472a08463bb106f9973b4a85ca6b5ea544a809ca57e459bdc530e5 161
-module fn fn.wasm sha256:919f504ec81f985738ec829357779c226d6ed3f18b979777b664bee52360fc7b 719 kind=1
+module fn fn.wasm sha256:bb9eb0834e2577225742c39264d7bc932d7a6705d808ac3adefa885e5830fcaf 1397 kind=1
+module meta meta.wasm sha256:7e32fb21089c8131ab16349b46b08ee918297409a1c90f5fe79eb2c9adeb14dc 695 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "vs.analyzer/eo-walk"
-leaf fn 3 "vs.analyzer/eo-fate!"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/eo-walk"
+leaf fn 5 "vs.analyzer/eo-fate!"
+leaf fn 6 "vs.core/num-add"
+leaf meta 0 "vs.analyzer/eo-args-escape"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-args-escape"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01from"
+leaf meta 11 "\x01env"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-escape!
 type 1 [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] :long [:any :ambiguous]] :nil]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-args-escape" ["f" "from" "env"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :var "from"]]] [5 :if [6 :any "no-axiom <"] [7 :let "_" [8 :call "vs.analyzer/eo-escape!" [9 :call "vs.analyzer/eo-walk" [10 :any "no-axiom form-nth"] [11 :var "env"]]] [12 :recur [13 :any "no-axiom +"]]] [14 :const nil]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

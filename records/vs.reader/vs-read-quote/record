@@ -3,12 +3,24 @@ name vs.reader/vs-read-quote
 source src/vs/reader.vs
 span sha256:8e01c4e105d100144071470582f8af5f13add4fed77b0a46765b6b12f8a9d710 113
 module fn fn.wasm sha256:ef7fccbe98be48201085bac307e63ba46f88880f51a92500e52f029674a38398 530 kind=1
+module meta meta.wasm sha256:5827fd4479ae4de4b9cde8c9ada29a72d5805123938e8624c1df9e0434fed3fb 665 kind=0
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 "quote"
 leaf fn 2 "vs.reader/vs-read-form"
+leaf meta 0 "vs.reader/vs-read-quote"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-read-quote"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01reader"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "reader-wrap-symbol"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/vs-read-quote" ["reader"] [1 :let "_" [2 :call "vs.reader/cursor-advance-byte" [3 :var "reader"]] [4 :any "no-axiom reader-wrap-symbol"]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

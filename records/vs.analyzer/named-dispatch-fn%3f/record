@@ -2,14 +2,26 @@ vs-record 1
 name vs.analyzer/named-dispatch-fn?
 source src/vs/analyzer.vs
 span sha256:9b3ee198855e5c3c092f95ab2c9e74767e772c46f9eea47a8fee8d5e1805d646 277
-module fn fn.wasm sha256:35754c7f063ce29c5b5b485186f752bb6f7c43461895d2189e68256b257310a4 1249 kind=1
+module fn fn.wasm sha256:1f15d457fc44141cadf7719d432d1e2cab2758b55d8944fa344b226b44bf0f06 1267 kind=1
+module meta meta.wasm sha256:ac427c90d3eada3da26d525d67708234e6b8d2163e755e46c2a42fccd76a6960 677 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "greater-than"
+leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
 leaf fn 3 "vs.analyzer/cljs-params-variadic?"
+leaf meta 0 "vs.analyzer/named-dispatch-fn?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01named-dispatch-fn?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/named-dispatch-fn?" ["form"] [1 :let "and__0" [2 :any "no-axiom >"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom reader-symbol?"] [7 :if [8 :var "and__1"] [9 :let "head" [10 :any "no-axiom form-nth"] [11 :if [12 :any "no-axiom form-vector?"] [13 :call "vs.analyzer/cljs-params-variadic?" [14 :var "head"]] [15 :let "and__0'1" [16 :any "no-axiom form-list?"] [17 :if [18 :var "and__0'1"] [19 :any "no-axiom >"] [20 :var "and__0'1"]]]]] [21 :var "and__1"]]] [22 :var "and__0"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,9 +1,8 @@
-+
--
-=
 assoc
+clojure.core/merge
 deref
 get
+list
 nil?
 nth
 println
@@ -11,7 +10,6 @@ reduce
 reset!
 some?
 str
-subs
 vs.analyzer/ty-any
 vs.analyzer/ty-ctr
 vs.analyzer/ty-def-last
@@ -38,7 +36,14 @@ vs.analyzer/ty-text
 vs.analyzer/ty-trace?
 vs.analyzer/ty-var-name
 vs.analyzer/ty-ver
+vs.core/num-add
+vs.core/num-equals
+vs.core/num-sub
+vs.core/prog-h-def-meta!
 vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-text-subs3
+vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/when-core

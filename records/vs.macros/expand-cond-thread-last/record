@@ -3,10 +3,26 @@ name vs.macros/expand-cond-thread-last
 source src/vs/macros.vs
 span sha256:d81b23786087f55b7334d037d0c1f5cd35d111dbf9499682c2d5d432b8407cae 82
 module fn fn.wasm sha256:174954807cf1be82e83ef279bb3c1c9a0b060ab9ea4add23ef89e0905f0d567b 378 kind=1
+module meta meta.wasm sha256:3783379b978e3308689aff74100cf44cb0fb4ef95a6f2fd1e8bc968a02a85b7e 766 kind=0
 leaf fn 0 "vs.macros/cond-thread-chain"
+leaf meta 0 "vs.macros/expand-cond-thread-last"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "vs.core/rt-var-of-fnv"
+leaf meta 4 "\x02:ns"
+leaf meta 5 "vs.macros"
+leaf meta 6 "vs.core/rt-ns-of"
+leaf meta 7 "\x02:name"
+leaf meta 8 "\x01expand-cond-thread-last"
+leaf meta 9 "vs.core/rt-kvmap-own"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01x"
+leaf meta 12 "\x01&"
+leaf meta 13 "\x01clauses"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 & t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/expand-cond-thread-last" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

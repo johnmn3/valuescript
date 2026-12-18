@@ -1,7 +1,7 @@
-=
+clojure.core/merge
 form-count
 form-nth
-not
+list
 vs.analyzer/accumulator-2
 vs.analyzer/accumulator-4
 vs.analyzer/f1-core-head?
@@ -9,6 +9,8 @@ vs.analyzer/f1-step-pure?
 vs.analyzer/make-vector
 vs.analyzer/reader-accum-push
 vs.analyzer/rm-by-var
+vs.analyzer/rm-legal?
+vs.analyzer/shape-off?
 vs.analyzer/zh-core?
 vs.analyzer/zh-guard
 vs.analyzer/zh-sp-l3
@@ -17,4 +19,9 @@ vs.analyzer/zh-sp-l5
 vs.analyzer/zh-sp-u
 vs.analyzer/zh-sp-vsq
 vs.analyzer/zh-sym
+vs.core/num-equals
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

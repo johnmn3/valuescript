@@ -1,21 +1,38 @@
 vs-record 1
 name vs.core/line-view-offs-grow
 source src/vs/core.vs
-span sha256:47197e0461ffd536e35103ee5d5cffd4bc7ce517914b27f8a8f5e91cb0efda51 743
-module fn fn.wasm sha256:93dcd7fc44765a9338ce84fb6a0b79230f0405541375a4a26581a0b038bde545 1969 kind=1
+span sha256:53e24b02524b9807960d4c0b19593cb0729b1cca77d69f075661f112ac2ab2df 831
+module fn fn.wasm sha256:e84c14ded981630f95814ae29ddee73d3048dfe57134c40c562f8488b5fafb84 2624 kind=1
+module meta meta.wasm sha256:470550ec829a69b4beea41027d90dd211ad8aa4fb0b974bfeb4b49e69e0e2989 683 kind=0
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-vec0"
 leaf fn 3 "vs.core/rt-vcount"
-leaf fn 4 "values-equal"
-leaf fn 5 "\x0a"
-leaf fn 6 "vs.core/rt-str-find"
-leaf fn 7 "vs.core/rt-vconj"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.core/num-sub"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "\x0a"
+leaf fn 9 "vs.core/rt-str-find"
+leaf fn 10 "vs.core/rt-vconj"
+leaf fn 11 "vs.core/num-add"
+leaf meta 0 "vs.core/line-view-offs-grow"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01line-view-offs-grow"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01e"
+leaf meta 10 "\x01offs"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/line-range-eol
 inline vs.core/line-view-offs-done?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-vec0"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/line-view-offs-grow" ["e" "offs"] [1 :let "leaf" [2 :any "no-axiom vs.core/rt-seqat"] [3 :let "rlo" [4 :any "no-axiom vs.core/rt-seqat"] [5 :let "rhi" [6 :any "no-axiom vs.core/rt-seqat"] [7 :let "rlim" [8 :any "no-axiom vs.core/rt-seqat"] [9 :let "o" [10 :if [11 :any "no-axiom vs.core/rt-nil?"] [12 :any "no-axiom vs.core/rt-vec0"] [13 :var "offs"]] [14 :let "n" [15 :any "no-axiom vs.core/rt-vcount"] [16 :if [17 :any "no-axiom vs.core/line-view-offs-done?"] [18 :var "o"] [19 :let "p" [20 :if [21 :any "no-axiom ="] [22 :var "rlo"] [23 :any "no-axiom vs.core/rt-seqat"]] [24 :loop [["acc" [25 :var "o"]] ["p'1" [26 :var "p"]] ["added" [27 :const 0]] ["fresh" [28 :any "no-axiom ="]]] [29 :if [30 :any "no-axiom <"] [31 :if [32 :any "no-axiom >="] [33 :var "acc"] [34 :let "le" [35 :any "no-axiom vs.core/line-range-eol"] [36 :let "acc2" [37 :if [38 :var "fresh"] [39 :any "no-axiom vs.core/rt-vconj"] [40 :var "acc"]] [41 :if [42 :any "no-axiom <"] [43 :recur [44 :var "acc2"] [45 :any "no-axiom +"] [46 :any "no-axiom +"] [47 :const :true]] [48 :any "no-axiom vs.core/rt-vconj"]]]]] [49 :if [50 :var "fresh"] [51 :any "no-axiom vs.core/rt-vconj"] [52 :var "acc"]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

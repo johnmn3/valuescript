@@ -1,5 +1,13 @@
->
+clojure.core/merge
+list
+vs.core/num-gt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.jit.wasm-builder/meta-export-bytes
 vs.jit.wasm-builder/wasm-buffer-byte
 vs.jit.wasm-builder/wasm-buffer-bytes
 vs.macros/defn-core
 vs.macros/or-core
+vs.macros/when-core

@@ -3,9 +3,10 @@ name vs.jit-wasm/-ACC-VEC-TK
 source src/vs/jit_wasm.vs
 span sha256:239db6f4d89e08a49ebb23c6b395950fa24d1df7c1390745b87af2e434446e31 28
 module value value.wasm sha256:77e2c714ba69521ddbf723ce4c52629c4f93920515158c13bd649af639d6a791 322 kind=2
+module meta meta.wasm sha256:6b90fa39262dbee0ab701afaacc86d3059ce565750385ca97c9ac076a436a3e5 413 kind=0
+leaf meta 0 "vs.jit-wasm/-ACC-VEC-TK"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 :long
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/-ACC-VEC-TK" [] [1 :any "no typed core"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

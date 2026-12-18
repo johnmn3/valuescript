@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/deferred-text-range
 source src/vs/core.vs
-span sha256:1f373f5d3116b13329dacc2470cf0ec747326405654ef420988111402c35e0ed 128
+span sha256:b3a7c6931089f311ae97bd257c27a5b79769cd07d9e28cf45344d2ff3a343dc3 152
 module fn fn.wasm sha256:6e803cacdaea1ef7108b25845d8a534d28a7898938370e0bae4f1aac18e41bba 672 kind=1
+module meta meta.wasm sha256:7cc72d0181f29dc523bb00b10d3e908ff51703bd3ec17d488442593673f95c7d 669 kind=0
 leaf fn 0 "vs.core/rt-struct-get"
 leaf fn 1 "vs.core/prog--nth--2"
 leaf fn 2 "vs.core/file-range-shape"
@@ -11,10 +12,21 @@ leaf fn 4 "vs.core/rt-var-find"
 leaf fn 5 " vs-file-range-lay"
 leaf fn 6 "vs.core/rt-struct-alloc-t"
 leaf fn 7 "vs.core/rt-struct-set-mut"
+leaf meta 0 "vs.core/deferred-text-range"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01deferred-text-range"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01dt"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/file-range
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-get"]]] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/deferred-text-range" ["dt"] [1 :any "no-axiom vs.core/file-range"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

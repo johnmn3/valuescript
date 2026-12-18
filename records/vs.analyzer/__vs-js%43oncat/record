@@ -1,15 +1,30 @@
 vs-record 1
 name vs.analyzer/__vs-jsConcat
 source src/vs/analyzer.vs
-span sha256:85d8f0b602bb3a7fbb5351977726b3d65d25a452ccfb0cbf88cd7fceae045cc8 298
-module fn fn.wasm sha256:41d7bf5918392ac5205143ec9d3f31b1dcd715034b78e76e852316d32698c9db 979 kind=1
+span sha256:657c7e78bf3eca5d510cc2ee86ab4253c717d663de4500a9a2235e08e0ba435a 334
+module fn fn.wasm sha256:8ded982f1d8c32c51af8dd1a6af1df7e5eb07c8785c83b41039925eb2c7db28a 1426 kind=1
+module meta meta.wasm sha256:304e58c8a81981f32a3a59f2adae510a7021c2f216aeee632b7824a2d2b8e987 676 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-new"
-leaf fn 1 "form-count"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/reader-accum-push"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "form-count"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/reader-accum-push"
+leaf meta 0 "vs.analyzer/__vs-jsConcat"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01__vs-jsConcat"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/__vs-jsConcat" ["a" "b"] [1 :loop [["i" [2 :const 0]] ["acc" [3 :call "vs.analyzer/reader-accum-new"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :call "vs.analyzer/reader-accum-push" [9 :var "acc"] [10 :any "no-axiom form-nth"]]] [11 :loop [["j" [12 :const 0]] ["acc2" [13 :var "acc"]]] [14 :if [15 :any "no-axiom <"] [16 :recur [17 :any "no-axiom +"] [18 :call "vs.analyzer/reader-accum-push" [19 :var "acc2"] [20 :any "no-axiom form-nth"]]] [21 :var "acc2"]]]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

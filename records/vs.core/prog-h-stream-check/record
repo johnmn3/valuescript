@@ -2,24 +2,36 @@ vs-record 1
 name vs.core/prog-h-stream-check
 source src/vs/core.vs
 span sha256:e78b77e7f768184342ee7c487345e4e3c7e54a8c737f08751b4743f8f183b85d 135
-module fn fn.wasm sha256:5b15238ea9640849975fcc9b909a2a0d55494d5c88af1ef6bde0066b31c207f4 803 kind=1
+module fn fn.wasm sha256:5f3b6f89f81cba51cd7e107b3d0f6771a74606462dbcebd767421f6cde142861 825 kind=1
+module meta meta.wasm sha256:d3e4028eaba0e9ef9e445d3c502c43a3c836a6a9aabc45f9aef04f094617058a 668 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "vs.core/rt-nil"
 leaf fn 3 "vs.core/-c2-get3"
 leaf fn 4 "vs.thread/Stream"
-leaf fn 5 "values-equal"
+leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "vs.core/rt-map0"
 leaf fn 7 "java.lang.ClassCastException"
 leaf fn 8 "vs.core/rt-passoc"
 leaf fn 9 "\x02:message"
 leaf fn 10 "not a stream"
 leaf fn 11 "throw-error"
+leaf meta 0 "vs.core/prog-h-stream-check"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-stream-check"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-stream?
 inline vs.core/prog-h-throwable
 type 1 [:fn [[[:any :call-any]] [:any :call-any]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-stream-check" ["s"] [1 :if [2 :any "no-axiom vs.core/prog-h-stream?"] [3 :var "s"] [4 :any "op throw"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

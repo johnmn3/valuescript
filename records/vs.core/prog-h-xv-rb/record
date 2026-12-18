@@ -1,11 +1,12 @@
 vs-record 1
 name vs.core/prog-h-xv-rb
 source src/vs/core.vs
-span sha256:f59c18e822a50057df3d44dea8c54c23dab1f5ec651d5ffe2b5238e5ea44cec3 122
+span sha256:65adb995c3fc3d8c119bc073f1b375ffc7f4f2b17430cebc8fc6fd99c0a151c8 154
 module fn fn.wasm sha256:794df622f3b70840b5fbd10932b9cc56e2c3282d62dfbc8af6f0d8ec1ddc82de 510 kind=1
 module clo-8c7490b8002ef34a clo-8c7490b8002ef34a.wasm sha256:44aeaf39ef2bdd74330a0041bcfddeed7dd8f90479d7cfd385de85454ce987c9 343 kind=1 cid=clo-8c7490b8002ef34a capc=0 argc=0
 module clo-d66975333d8dd411 clo-d66975333d8dd411.wasm sha256:ddf51f5417b267635f14c1cb516ef7a7aa3a7e10f64c4d49baccefb07e2039c3 313 kind=1 cid=clo-d66975333d8dd411 capc=0 argc=1
 module clo-beb9c8c780d0eb89 clo-beb9c8c780d0eb89.wasm sha256:7ed6d96928e0f7eafa34be575ab1bdb279921953b226073165fe4636b111adac 389 kind=1 cid=clo-beb9c8c780d0eb89 capc=1 argc=2
+module meta meta.wasm sha256:b413d5e7754a478ae300b668d7890bfef01726cb752f30a5438b083f36fb5683 657 kind=0
 leaf fn 0 "clo-8c7490b8002ef34a"
 leaf fn 1 "clo-d66975333d8dd411"
 leaf fn 2 "clo-beb9c8c780d0eb89"
@@ -14,9 +15,20 @@ leaf fn 4 "vs.core/rt-afn"
 leaf clo-8c7490b8002ef34a 0 "vs.core/rt-nil"
 leaf clo-beb9c8c780d0eb89 0 "vs.core/rt-hof-at"
 leaf clo-beb9c8c780d0eb89 1 "vs.core/rt-accpush"
+leaf meta 0 "vs.core/prog-h-xv-rb"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-xv-rb"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01cell"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-afn"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-xv-rb" ["cell"] [1 :any "no-axiom vs.core/rt-afn"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,14 +2,27 @@ vs-record 1
 name vs.jit-wasm/w5-wide-jsobj?
 source src/vs/jit_wasm.vs
 span sha256:57e93e3d80c55c2b8632919274187c343c3f63b080786a23ee8065e83d9b0df2 78
-module fn fn.wasm sha256:a4532943a70c37381b757a14f212c00f59c7ac3536c7ff887b0b31f92d50a689 506 kind=1
-leaf fn 0 "greater-than"
+module fn fn.wasm sha256:52ca48b5363c5dab70d21e62bda2759c689a59b95b82a0f4f0275c1f0e6913f3 544 kind=1
+module meta meta.wasm sha256:cc8e046213b97dc7938cc14ebc80ce7b03af1e7382d7cfd9cca61376544f478f 684 kind=0
+leaf fn 0 "vs.core/num-gt"
 leaf fn 1 "vs.jit-wasm/-wcnm"
 leaf fn 2 "js-obj"
-leaf fn 3 "values-equal"
+leaf fn 3 "vs.core/num-equals"
+leaf meta 0 "vs.jit-wasm/w5-wide-jsobj?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-wide-jsobj?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01argc"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-wide-jsobj?" ["node" "argc"] [1 :let "and__0" [2 :any "no-axiom >"] [3 :if [4 :var "and__0"] [5 :any "no-axiom ="] [6 :var "and__0"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,6 +1,7 @@
-=
+clojure.core/merge
 deref
 form-nth
+list
 reader-symbol-name
 reset!
 str
@@ -18,5 +19,10 @@ vs.analyzer/ns-add-def
 vs.analyzer/reader-symbol-meta-form
 vs.analyzer/vs-analyze
 vs.analyzer/vs-def-core
+vs.core/num-equals
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/or-core

@@ -3,6 +3,7 @@ name vs.core/prog-h-ns-place
 source src/vs/core.vs
 span sha256:281084687cf5e385d8b09519c7dc9f52bef2d12be249dba5e14f15d80f7ce329 68
 module fn fn.wasm sha256:d4a4f229e5e6f333dc945b27c1ea5e08fcf068b96e942f006086449bed746d87 684 kind=1
+module meta meta.wasm sha256:5c41e5505b00e610a88443a0e0db5776165d1ee8d954b0b6a34c684b9a998956 644 kind=0
 leaf fn 0 "vs.core/rt-map0"
 leaf fn 1 "nss"
 leaf fn 2 "vs.core/rt-passoc"
@@ -14,11 +15,21 @@ leaf fn 7 "vs.core/rt-var-find"
 leaf fn 8 "vs.core/rt-nil?"
 leaf fn 9 "vs.core/rt-atom-new"
 leaf fn 10 "vs.core/rt-var-put-absent!"
+leaf meta 0 "vs.core/prog-h-ns-place"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-ns-place"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ns-db0
 inline vs.core/prog-h-place
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-var-put-absent!"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-ns-place" [] [1 :any "no-axiom vs.core/prog-h-place"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

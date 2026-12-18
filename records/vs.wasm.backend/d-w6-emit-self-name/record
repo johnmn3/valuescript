@@ -2,28 +2,47 @@ vs-record 1
 name vs.wasm.backend/d-w6-emit-self-name
 source src/vs/wasm/backend.vs
 span sha256:0ae2119dc59dcf4d35edad75e3f727968c71e0edd3c2ba77eeb396c9ff391edf 401
-module fn fn.wasm sha256:e4f7a844723fa50fbcf43a39e1584d34d2506058ad1a2868df8e3ceb2782e467 1354 kind=1
+module fn fn.wasm sha256:918ba3335783a3fc7ddbd7aadfa9c7e8c339128ac689ca7859bb3c1f125f4ca2 2257 kind=1
+module meta meta.wasm sha256:f8b086e09b1c1f9361ec424a35d1f0d255dfb70a80ebdb938e07017bdd6899e9 979 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/uni-self-name-off"
-leaf fn 2 "less-than"
-leaf fn 3 "greater-or-equal"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.core/num-ge"
 leaf fn 4 "vs.jit-wasm/uni-self-slot"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.wasm.backend/gap-mode"
-leaf fn 7 "lookup-value"
-leaf fn 8 "deref"
-leaf fn 9 "vs.jit.runtime-abi/uni-frame-env-mode"
-leaf fn 10 "UNI-GAP"
-leaf fn 11 "println"
-leaf fn 12 "vs.jit-wasm/emit-gap"
-leaf fn 13 "\x02:dsl-gap"
-leaf fn 14 "vs.core/rt-kvmap-own"
-leaf fn 15 "throw-error"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.wasm.backend/gap-mode"
+leaf fn 8 "lookup-value"
+leaf fn 9 "deref"
+leaf fn 10 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 11 "UNI-GAP"
+leaf fn 12 "println"
+leaf fn 13 "vs.jit-wasm/emit-gap"
+leaf fn 14 "\x02:dsl-gap"
+leaf fn 15 "vs.core/rt-kvmap-own"
+leaf fn 16 "throw-error"
+leaf meta 0 "vs.wasm.backend/d-w6-emit-self-name"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.backend"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01d-w6-emit-self-name"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the self-recursive trampoline's g: the def's self-name leaf when the captured self-slot is the frame's (or the\x0a   frame's is unknown, 0), else the current frame gaps"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01cx"
+leaf meta 12 "\x01sslot"
+leaf meta 13 "\x01why"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/gap!
-type 1 [:all [t0 t1] [] [:fn [[t0 t1 :string] [:any [:no-summary "vs.jit-wasm/uni-self-name-off"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.backend/d-w6-emit-self-name" ["cx" "sslot" "why"] [1 :let "mb" [2 :call "vs.wasm.backend/cx-mb" [3 :var "cx"]] [4 :let "soff" [5 :call "vs.jit-wasm/uni-self-name-off" [6 :var "mb"]] [7 :if [8 :let "and__0" [9 :any "no-axiom <"] [10 :if [11 :var "and__0"] [12 :let "and__1" [13 :any "no-axiom >="] [14 :if [15 :var "and__1"] [16 :let "or__0" [17 :any "no-axiom ="] [18 :if [19 :var "or__0"] [20 :var "or__0"] [21 :any "no-axiom ="]]] [22 :var "and__1"]]] [23 :var "and__0"]]] [24 :var "soff"] [25 :call "vs.wasm.backend/gap!" [26 :var "why"]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1] [] [:fn [[t0 t1 :string] [:any :ambiguous]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

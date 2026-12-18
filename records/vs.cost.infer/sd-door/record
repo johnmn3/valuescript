@@ -2,20 +2,38 @@ vs-record 1
 name vs.cost.infer/sd-door
 source src/vs/cost/infer.vs
 span sha256:23dd38c0b248568de4d70fc008094d225d5866374a105c4e5c479c002fe59957 536
-module fn fn.wasm sha256:eb2dfc1c9ee58292104d3c3cc6cdea180ce5dca024654793899ce33fb867c990 1265 kind=1
+module fn fn.wasm sha256:d7b8c245c353936ba9b2054e0ebf4be63d854df78ce85e19c2053c379cd964d8 1384 kind=1
+module meta meta.wasm sha256:27d2b0eb0f8f0fea72bcb30beeb2c00d3a9e94fef7141105fe8e3ef788434a7f 874 kind=0
 leaf fn 0 "second"
-leaf fn 1 "count"
-leaf fn 2 "values-equal"
+leaf fn 1 "vs.core/rt-count-raw"
+leaf fn 2 "vs.core/char-count"
 leaf fn 3 "first"
 leaf fn 4 "nth"
 leaf fn 5 "\x02:call"
-leaf fn 6 "vs.core/rt-str2-door"
-leaf fn 7 "\x02:if"
-leaf fn 8 "vs.core/rt-same?"
-leaf fn 9 "str"
+leaf fn 6 "identical?"
+leaf fn 7 "vs.core/rt-str2-door"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "\x02:if"
+leaf fn 10 "vs.core/rt-same?"
+leaf fn 11 "str"
+leaf meta 0 "vs.cost.infer/sd-door"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sd-door"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the as-written (str a b) of a str door, a [:let [[slot name type (rt-str2-door a b)]] (if (rt-same? \xe2\x80\xa6) \xe2\x80\xa6)], else nil"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01n"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Seqable t0 t1] [:Seqable t1 t2]] [:fn [[t0] [:or :nil [:tuple :keyword :string [:any [:no-summary "second"]]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/sd-door" ["n"] [1 :let "bs" [2 :any "no-axiom second"] [3 :if [4 :any "no-axiom ="] [5 :let "init" [6 :any "dom nth"] [7 :let "body" [8 :any "dom nth"] [9 :if [10 :let "and__0" [11 :any "no-axiom ="] [12 :if [13 :var "and__0"] [14 :let "and__1" [15 :any "no-axiom ="] [16 :if [17 :var "and__1"] [18 :let "and__2" [19 :any "no-axiom ="] [20 :if [21 :var "and__2"] [22 :let "and__3" [23 :any "no-axiom ="] [24 :if [25 :var "and__3"] [26 :let "and__4" [27 :any "no-axiom ="] [28 :if [29 :var "and__4"] [30 :any "no-axiom ="] [31 :var "and__4"]]] [32 :var "and__3"]]] [33 :var "and__2"]]] [34 :var "and__1"]]] [35 :var "and__0"]]] [36 :any "vector-items"] [37 :const nil]]]] [38 :const nil]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,17 +2,39 @@ vs-record 1
 name vs.jit-wasm/w5-guard-try
 source src/vs/jit_wasm.vs
 span sha256:51a49d2e895d48571c4a496513f68e186466d61651bcb801df9695a6f60bfcde 488
-module fn fn.wasm sha256:9f1ce8ae5c94e0b8642643e9e21491dfd1b9f3e154e8c8612641a5be1ca45f84 1659 kind=1
-leaf fn 0 "vs.jit-wasm/w5-env-put"
-leaf fn 1 "vs.jit-wasm/w5-f3-mask-memo"
-leaf fn 2 "lookup-value"
-leaf fn 3 "deref"
-leaf fn 4 "vs.jit-wasm/w5-f3-read-mask"
-leaf fn 5 "reset!"
-leaf fn 6 "values-equal"
-leaf fn 7 "vs.jit-wasm/w5-guard-try-env"
-leaf fn 8 "vs.core/rt-lng-bits"
-leaf fn 9 "vs.core/num-double"
+module fn fn.wasm sha256:fedfd979a38d9ef4c2857f8618e152d8820bc2ec7f5144df984862b7604cc623 1437 kind=1
+module meta meta.wasm sha256:8e63414ecc40894f8ae1b34f35dfe6f1e5f883dec3bd61d7d443cf05e2a9259b 738 kind=0
+leaf fn 0 "vs.core/num-sub"
+leaf fn 1 "vs.jit-wasm/w5-env-put"
+leaf fn 2 "vs.jit-wasm/w5-f3-mask-memo"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.jit-wasm/w5-f3-read-mask"
+leaf fn 7 "reset!"
+leaf fn 8 "vs.core/num-bnot"
+leaf fn 9 "vs.jit-wasm/w5-guard-try-env"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/num-double"
+leaf meta 0 "vs.jit-wasm/w5-guard-try"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-guard-try"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01fn"
+leaf meta 10 "\x01e"
+leaf meta 11 "\x01mask"
+leaf meta 12 "\x01smask"
+leaf meta 13 "\x01amask"
+leaf meta 14 "\x01dmask"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-f3e?
 inline vs.jit-wasm/w5-guard-amask-key
 inline vs.jit-wasm/w5-guard-dmask-key
@@ -22,8 +44,5 @@ inline vs.jit-wasm/w5-rung-undemote-key
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :sub :long t2 t6] [:Arith :sub :long t3 t7] [:Arith :sub :long t4 t8] [:Arith :sub :long t5 t9] [:Conj [:or :nil t1] :long t10]] [:fn [[[:or :nil t0] [:or :nil t1] t2 t3 t4 t5] [:any [:no-summary "vs.jit-wasm/frame-create"]]]]]
 typed 0 any,any,long,long,long,long>any fn$t0
 typed 1 any,any,double,double,double,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-guard-try" ["fn" "e" "mask" "smask" "amask" "dmask"] [1 :let "e1" [2 :call "vs.jit-wasm/w5-env-put" [3 :call "vs.jit-wasm/w5-env-put" [4 :call "vs.jit-wasm/w5-env-put" [5 :call "vs.jit-wasm/w5-env-put" [6 :var "e"] [7 :call "vs.jit-wasm/w5-guard-mask-key"] [8 :any "no-axiom -"]] [9 :call "vs.jit-wasm/w5-guard-smask-key"] [10 :any "no-axiom -"]] [11 :call "vs.jit-wasm/w5-guard-amask-key"] [12 :any "no-axiom -"]] [13 :call "vs.jit-wasm/w5-guard-dmask-key"] [14 :any "no-axiom -"]] [15 :let "g" [16 :if [17 :call "vs.jit-wasm/w5-f3e?"] [18 :call "vs.jit-wasm/w5-guard-try-env" [19 :var "fn"] [20 :call "vs.jit-wasm/w5-env-put" [21 :var "e1"] [22 :call "vs.jit-wasm/w5-rung-undemote-key"] [23 :const 1]]] [24 :const nil]] [25 :if [26 :any "no-axiom nil?"] [27 :call "vs.jit-wasm/w5-guard-try-env" [28 :var "fn"] [29 :var "e1"]] [30 :var "g"]]]]]
-cost none :any 8
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

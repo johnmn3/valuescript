@@ -2,22 +2,37 @@ vs-record 1
 name vs.analyzer-scope/sc-local-names
 source src/vs/analyzer_scope.vs
 span sha256:857182c32e47d5234e8faf90ab247f12f1842886998a6d47d7ba375a243d5057 1043
-module fn fn.wasm sha256:558bfecbcefde6ec8fd0f022231faa23432b5108a553cd80bbe557519cbb7719 3267 kind=1
+module fn fn.wasm sha256:48361e2f4e2abdfaacd8b41ec7005b75495248ea5d448e607493e85693668ad0 4666 kind=1
+module meta meta.wasm sha256:59a0db111fe72fcf6e49bb1a78824fb7a0403803488ed20a8cbdffb0d438d48c 678 kind=0
 leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
-leaf fn 1 "sc: not a Scope (no SFRAME)"
-leaf fn 2 "ex-info"
-leaf fn 3 "throw-error"
-leaf fn 4 "values-equal"
-leaf fn 5 "fnself"
-leaf fn 6 "vs.analyzer-scope/-FORM-LIST-TK"
-leaf fn 7 "lookup-value"
-leaf fn 8 "vs.analyzer-scope/frame-create"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "sc: not a Scope (no SFRAME)"
+leaf fn 3 "ex-info"
+leaf fn 4 "throw-error"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "fnself"
+leaf fn 8 "vs.analyzer-scope/-FORM-LIST-TK"
+leaf fn 9 "lookup-value"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "vs.analyzer-scope/frame-create"
+leaf meta 0 "vs.analyzer-scope/sc-local-names"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sc-local-names"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer-scope/-sf
 inline vs.analyzer-scope/-strlist-append
 inline vs.analyzer-scope/-strlist-has?
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer-scope/frame-create"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/sc-local-names" ["s"] [1 :loop [["a" [2 :call "vs.analyzer-scope/-sf" [3 :var "s"]]] ["l" [4 :const 0]]] [5 :let "m" [6 :call "vs.analyzer-scope/frame-slot-offset" [7 :var "a"] [8 :const 4]] [9 :let "n" [10 :if [11 :any "no-axiom ="] [12 :const 0] [13 :call "vs.analyzer-scope/frame-count" [14 :var "m"]]] [15 :let "l2" [16 :loop [["i" [17 :const 0]] ["l'1" [18 :var "l"]]] [19 :if [20 :any "no-axiom <"] [21 :recur [22 :any "no-axiom +"] [23 :let "nm" [24 :call "vs.analyzer-scope/frame-slot-string" [25 :var "m"] [26 :var "i"]] [27 :if [28 :let "or__0" [29 :call "vs.analyzer-scope/-strlist-has?" [30 :var "l'1"] [31 :var "nm"]] [32 :if [33 :var "or__0"] [34 :var "or__0"] [35 :any "no-axiom ="]]] [36 :var "l'1"] [37 :call "vs.analyzer-scope/-strlist-append" [38 :var "l'1"] [39 :var "nm"]]]]] [40 :var "l'1"]]] [41 :let "p" [42 :call "vs.analyzer-scope/frame-slot-offset" [43 :var "a"] [44 :const 0]] [45 :if [46 :any "no-axiom ="] [47 :var "l2"] [48 :recur [49 :var "p"] [50 :var "l2"]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

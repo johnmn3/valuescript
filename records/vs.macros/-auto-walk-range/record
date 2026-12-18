@@ -2,21 +2,41 @@ vs-record 1
 name vs.macros/-auto-walk-range
 source src/vs/macros.vs
 span sha256:8a033a9f3e6ee5539296eec4dc90c25cee2ed429a22a8aba1eff81fcba619835 204
-module fn fn.wasm sha256:ee51222b869c71fe961c7d188a980fd21731a26224063b2047ddadf446d8e00b 1242 kind=1
+module fn fn.wasm sha256:c4d7f09e5c58cc619c546a60497d0b4810a49ca910fdeb5f107b1e98f13950b7 3004 kind=1
+module meta meta.wasm sha256:b8badbc6b7a20782496add45645dcf43ef4b8c7570f20035ba020a3ed01a8088 773 kind=0
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
-leaf fn 1 "vs.macros/-fnth"
-leaf fn 2 "vs.macros/auto-walk-form"
-leaf fn 3 "vs.kernel-collections/reader_accum_push"
-leaf fn 4 "vs.form-runtime/isVector"
-leaf fn 5 "vs.form-runtime/isList"
-leaf fn 6 "vs.form-runtime/formCount"
-leaf fn 7 "vs.form-runtime/makeVector"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.macros/-fnth"
+leaf fn 3 "vs.macros/auto-walk-form"
+leaf fn 4 "vs.kernel-collections/reader_accum_push"
+leaf fn 5 "vs.form-runtime/isVector"
+leaf fn 6 "vs.form-runtime/isList"
+leaf fn 7 "vs.form-runtime/formCount"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.form-runtime/makeVector"
+leaf fn 10 "vs.core/num-add"
+leaf meta 0 "vs.macros/-auto-walk-range"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-auto-walk-range"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "\x01k"
+leaf meta 11 "\x01n"
+leaf meta 12 "\x01parallel?"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-make-vector
 type 1 [:fn [[[:any [:interop "undefined"]] :long [:any [:no-summary "vs.form-runtime/formCount"]] :boolean] [:any [:no-summary "vs.form-runtime/makeVector"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-auto-walk-range" ["form" "k" "n" "parallel?"] [1 :call "vs.macros/-make-vector" [2 :loop [["j" [3 :var "k"]] ["acc" [4 :call "vs.macros/-acc0"]]] [5 :if [6 :any "no-axiom <"] [7 :recur [8 :any "no-axiom +"] [9 :call "vs.macros/-acc-push" [10 :var "acc"] [11 :call "vs.macros/auto-walk-form" [12 :call "vs.macros/-fnth" [13 :var "form"] [14 :var "j"]] [15 :var "parallel?"]]]] [16 :var "acc"]]]]]
-cost none :callee 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

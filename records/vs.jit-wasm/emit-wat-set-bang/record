@@ -1,12 +1,26 @@
 vs-record 1
 name vs.jit-wasm/emit-wat-set-bang
 source src/vs/jit_wasm.vs
-span sha256:747f97c85fd07730f8a094d1652b7c849db633804704cf2fadd4098125c12832 51
+span sha256:c026368b8af8ff5550195aafbfb2d7e47bf4a55fc8b5b9dab7d2f33b1023be4d 63
 module fn fn.wasm sha256:c79877e09500ff2faed8bdb56b63758125336c479afb361b5bd865dc8a53f248 349 kind=1
+module meta meta.wasm sha256:924b32fba2a4f9d56a72732433795e87161529fc87e5ad17ec04c03612d9e2ca 702 kind=0
 leaf fn 0 "vs.jit-wasm/emit-gap"
+leaf meta 0 "vs.jit-wasm/emit-wat-set-bang"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01emit-wat-set-bang"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01node"
+leaf meta 11 "\x01pos"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/emit-wat-set-bang" ["mb" "node" "pos"] [1 :call "vs.jit-wasm/emit-gap"]]
-cost none :callee 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

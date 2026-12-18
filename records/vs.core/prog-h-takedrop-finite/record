@@ -1,31 +1,49 @@
 vs-record 1
 name vs.core/prog-h-takedrop-finite
 source src/vs/core.vs
-span sha256:3f7ec71473a3f68f05e5af01e04e951d991597d6c23ac9eb6441a3f87b0d5c6d 560
-module fn fn.wasm sha256:35df9f0f6a46593b66621f304d3cf40d4d7ab3426239a7973654294327bf8676 1993 kind=1
+span sha256:efe4de344b8052c7f4aefdf29efaa5ecba4cb1c9c5b765799635cb2255199bb2 672
+module fn fn.wasm sha256:6038a64633a08738d2255d11ebf44970af4381fe08ae8c5ad110e08dbc350800 5634 kind=1
+module meta meta.wasm sha256:74b779ca864557880ecfbf5ae3705dfc0d9dbbd4ebe1ed295c0a037d77e2805f 703 kind=0
 leaf fn 0 "vs.core/rt-idx"
 leaf fn 1 "vs.core/rt-lazy?"
-leaf fn 2 "vs.core/rt-lzv"
-leaf fn 3 "vs.core/rt-nil?"
-leaf fn 4 "vs.core/rt-nil"
-leaf fn 5 "vs.core/rt-cell?"
-leaf fn 6 "vs.core/rt-cell-rest"
-leaf fn 7 "vs.core/prog-h-takedrop"
-leaf fn 8 "vs.core/rt-list0"
-leaf fn 9 "vs.core/prog-h-lztake"
-leaf fn 10 "vs.core/rt-accnew"
-leaf fn 11 "vs.core/rt-items"
-leaf fn 12 "vs.core/rt-lix"
-leaf fn 13 "vs.core/rt-seqkind"
-leaf fn 14 "values-equal"
-leaf fn 15 "vs.core/rt-seqn"
-leaf fn 16 "vs.core/rt-seqat"
-leaf fn 17 "vs.core/rt-accpush"
-leaf fn 18 "vs.core/rt-seq-from"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-ge"
+leaf fn 4 "vs.core/rt-lzv"
+leaf fn 5 "vs.core/rt-nil?"
+leaf fn 6 "vs.core/rt-nil"
+leaf fn 7 "vs.core/rt-cell?"
+leaf fn 8 "vs.core/rt-cell-rest"
+leaf fn 9 "vs.core/num-sub"
+leaf fn 10 "vs.core/prog-h-takedrop"
+leaf fn 11 "vs.core/rt-list0"
+leaf fn 12 "vs.core/prog-h-lztake"
+leaf fn 13 "vs.core/rt-accnew"
+leaf fn 14 "vs.core/rt-items"
+leaf fn 15 "vs.core/rt-lix"
+leaf fn 16 "vs.core/rt-seqkind"
+leaf fn 17 "vs.core/num-equals"
+leaf fn 18 "vs.core/rt-seqn"
+leaf fn 19 "vs.core/num-lt"
+leaf fn 20 "vs.core/rt-seqat"
+leaf fn 21 "vs.core/rt-accpush"
+leaf fn 22 "vs.core/rt-seq-from"
+leaf meta 0 "vs.core/prog-h-takedrop-finite"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-takedrop-finite"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nn"
+leaf meta 10 "\x01c"
+leaf meta 11 "\x01drop?"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-lzdrop
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-idx"]] [:any [:no-summary "vs.core/rt-lzv"]] [:or :boolean :nil]] [:any [:no-summary "vs.core/rt-list0"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-takedrop-finite" ["nn" "c" "drop?"] [1 :let "n" [2 :any "no-axiom vs.core/rt-idx"] [3 :if [4 :any "no-axiom vs.core/rt-lazy?"] [5 :if [6 :var "drop?"] [7 :let "o" [8 :any "no-axiom vs.core/prog-h-lzdrop"] [9 :if [10 :any "no-axiom vs.core/rt-nil?"] [11 :any "no-axiom vs.core/rt-list0"] [12 :var "o"]]] [13 :any "no-axiom vs.core/prog-h-lztake"]] [14 :let "o'1" [15 :any "no-axiom vs.core/rt-accnew"] [16 :let "it" [17 :any "no-axiom vs.core/rt-lix"] [18 :let "k" [19 :any "no-axiom vs.core/rt-seqkind"] [20 :let "m" [21 :if [22 :any "no-axiom ="] [23 :const 0] [24 :any "no-axiom vs.core/rt-seqn"]] [25 :let "_" [26 :loop [["i" [27 :const 0]]] [28 :if [29 :any "no-axiom <"] [30 :let "_'1" [31 :if [32 :if [33 :any "no-axiom <"] [34 :any "no-axiom not"] [35 :var "drop?"]] [36 :any "no-axiom vs.core/rt-accpush"] [37 :any "no-axiom vs.core/rt-nil"]] [38 :recur [39 :any "no-axiom +"]]] [40 :any "no-axiom vs.core/rt-nil"]]] [41 :any "no-axiom vs.core/rt-seq-from"]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

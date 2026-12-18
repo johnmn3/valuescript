@@ -2,26 +2,40 @@ vs-record 1
 name vs.analyzer/eo-own-line
 source src/vs/analyzer.vs
 span sha256:668ff745482ec54efbeeefe1f65b856892a9ac0ce649ac82722d7fc8dfe4d12f 389
-module fn fn.wasm sha256:25f8be00ad6d9d372edf3186508b22b4111a153e82a9adba795b68a2676f2fa1 1357 kind=1
+module fn fn.wasm sha256:0ed1bb3df6372dfa5333d1b3de6c851acc8f756bb262c4c27e6fcbdfbd24e489 1904 kind=1
+module meta meta.wasm sha256:707ba5805e026a2533034f460128bb0ebd6c25a02b53da3d514bc3058f16dc76 660 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "own "
 leaf fn 2 "+"
 leaf fn 3 ""
 leaf fn 4 "str"
 leaf fn 5 " "
-leaf fn 6 "count"
-leaf fn 7 "values-equal"
+leaf fn 6 "vs.core/rt-count-raw"
+leaf fn 7 "vs.core/char-count"
 leaf fn 8 "-"
 leaf fn 9 ","
-leaf fn 10 "b"
-leaf fn 11 "c"
-leaf fn 12 "s"
-leaf fn 13 " -> "
-leaf fn 14 "shared"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/num-equals"
+leaf fn 12 "b"
+leaf fn 13 "c"
+leaf fn 14 "s"
+leaf fn 15 " -> "
+leaf fn 16 "shared"
+leaf meta 0 "vs.analyzer/eo-own-line"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01eo-own-line"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01e"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-arity-text
 type 1 [:all [t0] [[:Seqable t0 :string]] [:fn [[t0] :string]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/eo-own-line" ["e"] [1 :let "ms" [2 :any "dom nth"] [3 :any "no-axiom str"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

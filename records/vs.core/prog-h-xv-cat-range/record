@@ -1,24 +1,41 @@
 vs-record 1
 name vs.core/prog-h-xv-cat-range
 source src/vs/core.vs
-span sha256:1b84d489c3901c4cf8be85a76840235ebbe422122d44fad2e4f27c0efeb5c579 511
-module fn fn.wasm sha256:698ead89aba1635d70879c46c7f1155bf7aab47cd637a2c2afd6e74ead64b1d2 2937 kind=1
+span sha256:9322955495486e438886ca632d511cecf4eeb00bdb91415ffdaa536bc00e583d 559
+module fn fn.wasm sha256:df79a4f125260dfcc1e212ac13ee9292ea4784683546d091e9dfeaa009a5f8d0 6614 kind=1
+module meta meta.wasm sha256:d99313153aae766b82d1655d3328a3bc6fd7d05f08916907bf743282ff11f292 732 kind=0
 leaf fn 0 "vs.core/num-long"
-leaf fn 1 "vs.core/prog-h-hof-xfstep"
-leaf fn 2 "vs.core/rt-num?"
-leaf fn 3 "vs.core/rt-nil?"
-leaf fn 4 "vs.core/rt-kroot?"
-leaf fn 5 "vs.core/num-equals"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/prog-h-hof-xfstep"
+leaf fn 3 "vs.core/rt-num?"
+leaf fn 4 "vs.core/rt-nil?"
+leaf fn 5 "vs.core/rt-kroot?"
 leaf fn 6 "vs.core/rt-hof-len"
 leaf fn 7 "vs.core/rt-hof-at"
-leaf fn 8 "greater-or-equal"
+leaf fn 8 "vs.core/num-ge"
 leaf fn 9 "vs.core/rt-acc-set"
+leaf meta 0 "vs.core/prog-h-xv-cat-range"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-xv-cat-range"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01r"
+leaf meta 10 "\x01i"
+leaf meta 11 "\x01acc"
+leaf meta 12 "\x01c"
+leaf meta 13 "\x01k0"
+leaf meta 14 "\x01pc"
+leaf meta 15 "vs.core/rt-vec-lit"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-reduced?
 inline vs.core/prog-h-xv-full?
 inline vs.core/prog-h-xv-park
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] :long [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-seqat"]]] [:any [:no-summary "vs.core/rt-hof-at"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-xv-cat-range" ["r" "i" "acc" "c" "k0" "pc"] [1 :let "a0" [2 :op "long" ["raw"] [3 :any "no-axiom vs.core/frame-slot-int"]] [4 :let "s" [5 :op "long" ["raw"] [6 :any "no-axiom vs.core/frame-slot-int"]] [7 :let "n" [8 :op "long" ["raw"] [9 :any "no-axiom vs.core/frame-slot-int"]] [10 :loop [["k" [11 :op "long" ["raw"] [12 :var "k0"]]] ["x" [13 :any "no-axiom +"]] ["a" [14 :var "acc"]]] [15 :if [16 :any "no-axiom <"] [17 :let "a2" [18 :any "no-axiom vs.core/prog-h-hof-xfstep"] [19 :if [20 :any "no-axiom vs.core/prog-h-reduced?"] [21 :var "a2"] [22 :if [23 :any "no-axiom vs.core/prog-h-xv-full?"] [24 :let "_" [25 :any "no-axiom vs.core/prog-h-xv-park"] [26 :var "a2"]] [27 :recur [28 :any "no-axiom inc"] [29 :any "no-axiom +"] [30 :var "a2"]]]]] [31 :var "a"]]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

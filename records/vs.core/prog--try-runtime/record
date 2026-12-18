@@ -1,9 +1,10 @@
 vs-record 1
 name vs.core/prog--try-runtime
 source src/vs/core.vs
-span sha256:90a5d116136f7609d06349ee8a3204311899b953301982d53457f257dee31e26 467
+span sha256:fea5c4b0bbdd6dacff129b5b61cc6a1a91e9891dc61a2ad3896ff0a4e872e5dd 547
 module fn fn.wasm sha256:f495863b56cbc277591244b9d2b87acde100159129d1d075d2a8d74c2119a4b0 1091 kind=1
 module clo-8138f8e576871ad6 clo-8138f8e576871ad6.wasm sha256:5ab89eb571a94cefe7964e47eae4a548341758cc085397882a0a8166cf80d651 349 kind=1 cid=clo-8138f8e576871ad6 capc=2 argc=0
+module meta meta.wasm sha256:cf2259103be44728bddfea9279fcc4cc6e00d753852eea0805d551941a5f94a8 690 kind=0
 leaf fn 0 "vs.core/rt-try0"
 leaf fn 1 "vs.core/rt-thrown?"
 leaf fn 2 "vs.core/rt-nil?"
@@ -14,9 +15,22 @@ leaf fn 6 "clo-8138f8e576871ad6"
 leaf fn 7 "vs.core/rt-call0"
 leaf fn 8 "vs.core/rt-rethrow"
 leaf clo-8138f8e576871ad6 0 "vs.core/rt-call1"
+leaf meta 0 "vs.core/prog--try-runtime"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--try-runtime"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01b"
+leaf meta 10 "\x01h"
+leaf meta 11 "\x01fin"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:fn [[] [:any [:no-summary "vs.core/rt-call0"]]]] [:any [:no-summary "vs.core/rt-nil"]] [:fn [[] [:any [:no-summary "vs.core/rt-bind-pop"]]]]] [:any [:no-summary "vs.core/rt-rethrow"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--try-runtime" ["b" "h" "fin"] [1 :let "r0" [2 :any "no-axiom vs.core/rt-try0"] [3 :let "r" [4 :if [5 :let "and__0" [6 :any "no-axiom vs.core/rt-thrown?"] [7 :if [8 :var "and__0"] [9 :any "no-axiom not"] [10 :var "and__0"]]] [11 :let "v" [12 :any "no-axiom vs.core/rt-thrown-value"] [13 :let "_" [14 :any "no-axiom vs.core/prog-h-pr-install!"] [15 :any "no-axiom vs.core/rt-try0"]]] [16 :var "r0"]] [17 :let "_'1" [18 :if [19 :any "no-axiom vs.core/rt-nil?"] [20 :var "fin"] [21 :any "no-axiom vs.core/rt-call0"]] [22 :if [23 :any "no-axiom vs.core/rt-thrown?"] [24 :any "no-axiom vs.core/rt-rethrow"] [25 :var "r"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

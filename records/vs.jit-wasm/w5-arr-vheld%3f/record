@@ -2,11 +2,25 @@ vs-record 1
 name vs.jit-wasm/w5-arr-vheld?
 source src/vs/jit_wasm.vs
 span sha256:9222e2746749a88867eb2e694c919281c70942124dd3c908f7bb06372f887bba 50
-module fn fn.wasm sha256:15bf287c426f3fe3670addc9bf3a973433f0682b322116e685e8b9d3b061b9d9 442 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:d69635cac550e2103983f3ff0d5f13d8d4312cdf5a9339e7cbf3a2a69e82188a 844 kind=1
+module meta meta.wasm sha256:0c37b069a772fffaf57b15cdeddb3ef37bd80174133909331620b341a148752d 679 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-equals"
+leaf meta 0 "vs.jit-wasm/w5-arr-vheld?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-arr-vheld?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01six"
+leaf meta 10 "\x01et"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Join t0 :boolean t2]] [:fn [[[:or :nil t0] t1] t2]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-arr-vheld?" ["six" "et"] [1 :let "or__0" [2 :var "six"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :any "no-axiom ="]]]]
-cost none :any 6
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,17 +1,35 @@
 vs-record 1
 name vs.analyzer/par-locals
 source src/vs/analyzer.vs
-span sha256:259d1756ca14179875f9a7036986cf6b8fccf3ce9f6ec9afd612737ce0748cfe 185
-module fn fn.wasm sha256:f573f46268cc152f8962a0db18a76d97d09cd6c03cf9cc54f3cd7edd13b1cb1c 774 kind=1
+span sha256:557ba19e8c9f7f4882a7b73a708f7a4bc91dd18d5910d01c94b1f2e7395b8df2 245
+module fn fn.wasm sha256:36acfd5b1e9acb09ff2a30f5102ea34c8c194095e26b7e47366541d79efac4d5 1028 kind=1
+module meta meta.wasm sha256:a2369d4378b2456f259674fa31f0c65a0522cd74e6c94ac6476b42109c8d99bf 711 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/reader-accum-push"
-leaf fn 4 "vs.analyzer/make-vector"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "js-nth"
+leaf fn 5 "vs.analyzer/reader-accum-push"
+leaf fn 6 "vs.analyzer/make-vector"
+leaf meta 0 "vs.analyzer/par-locals"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01par-locals"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01locals"
+leaf meta 10 "\x01a"
+leaf meta 11 "\x01b"
+leaf meta 12 "\x01c"
+leaf meta 13 "\x01d"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-acc-from
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/par-locals" ["locals" "a" "b" "c" "d"] [1 :call "vs.analyzer/make-vector" [2 :call "vs.analyzer/reader-accum-push" [3 :call "vs.analyzer/reader-accum-push" [4 :call "vs.analyzer/reader-accum-push" [5 :call "vs.analyzer/reader-accum-push" [6 :call "vs.analyzer/f1-acc-from" [7 :var "locals"] [8 :const 0] [9 :any "no-axiom form-count"]] [10 :var "a"]] [11 :var "b"]] [12 :var "c"]] [13 :var "d"]]]]
-cost none :any 9
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

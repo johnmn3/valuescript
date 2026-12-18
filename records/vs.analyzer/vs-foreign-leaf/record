@@ -2,15 +2,31 @@ vs-record 1
 name vs.analyzer/vs-foreign-leaf
 source src/vs/analyzer.vs
 span sha256:62e169077b213e22cdbee2b50b095285b3ccc12d64a1dfbb1b706698c3cbc700 123
-module fn fn.wasm sha256:6002a53f1e99400da3340b88bc892cfd883c8a0b50e0119e77a71db309c03fc4 718 kind=1
-leaf fn 0 "/"
-leaf fn 1 "str"
-leaf fn 2 "wasm:"
-leaf fn 3 "vs.reader-host/sym"
+module fn fn.wasm sha256:dcb92cd25d787a9883c3653556e9570f9d1242c1e39a816ef4abecaf61c8bb93 1449 kind=1
+module meta meta.wasm sha256:d50322418a8658d13bc49206f52c28f1da11858583ed7f877bbd2686849b592c 684 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "/"
+leaf fn 2 "vs.core/num-ge"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "str"
+leaf fn 5 "wasm:"
+leaf fn 6 "vs.reader-host/sym"
+leaf meta 0 "vs.analyzer/vs-foreign-leaf"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-foreign-leaf"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01path"
+leaf meta 10 "\x01nm"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-str-index
 type 1 [:fn [[:string :string] [:any [:no-summary "vs.reader-host/sym"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-foreign-leaf" ["path" "nm"] [1 :call "vs.reader-host/sym" [2 :if [3 :any "no-axiom <"] [4 :var "nm"] [5 :any "str of other than a text and a raw number"]] [6 :any "str of other than a text and a raw number"]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

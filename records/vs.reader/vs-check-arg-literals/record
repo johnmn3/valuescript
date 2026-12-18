@@ -2,12 +2,13 @@ vs-record 1
 name vs.reader/vs-check-arg-literals
 source src/vs/reader.vs
 span sha256:2548bfa1cc961fdaa2e52630475d807731bf8fa2d3168c9173c49939de7998f4 567
-module fn fn.wasm sha256:0e9af357106a8b19860a5096e82691df804d3613711c1548fda48dddc2d8456b 1921 kind=1
-leaf fn 0 "count"
-leaf fn 1 "greater-than"
-leaf fn 2 "subs"
+module fn fn.wasm sha256:5d5fb8af7037e6c9e8df41534e2a5c680acb4e1449763a6f16b0d75821a2d63f 2236 kind=1
+module meta meta.wasm sha256:1a7b5b36d23ad8169dc5fdb033e0885377b76d67b61961e45ae31dcff5e74b04 679 kind=0
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-text-subs3"
 leaf fn 3 "%"
-leaf fn 4 "values-equal"
+leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "vs.reader/vs-arg-literal-ok?"
 leaf fn 6 "java.lang.IllegalStateException"
 leaf fn 7 "arg literal must be %, %& or %integer"
@@ -16,11 +17,24 @@ leaf fn 9 "throw-error"
 leaf fn 10 "vs.reader/vs-anon-fn-form?"
 leaf fn 11 "reader-array?"
 leaf fn 12 "form-count"
-leaf fn 13 "js-nth"
-leaf fn 14 "vs.reader/vs-check-arg-literals"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "js-nth"
+leaf fn 16 "vs.reader/vs-check-arg-literals"
+leaf meta 0 "vs.reader/vs-check-arg-literals"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-check-arg-literals"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "form-nth"]]] :nil]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/vs-check-arg-literals" ["form"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :let "n" [4 :any "no-axiom reader-symbol-name"] [5 :if [6 :let "and__0" [7 :any "no-axiom nil?"] [8 :if [9 :var "and__0"] [10 :let "and__1" [11 :any "no-axiom >"] [12 :if [13 :var "and__1"] [14 :let "and__2" [15 :any "no-axiom ="] [16 :if [17 :var "and__2"] [18 :any "no-axiom not"] [19 :var "and__2"]]] [20 :var "and__1"]]] [21 :var "and__0"]]] [22 :any "op throw"] [23 :const nil]]] [24 :if [25 :call "vs.reader/vs-anon-fn-form?" [26 :var "form"]] [27 :const nil] [28 :if [29 :any "no-axiom reader-array?"] [30 :let "n'1" [31 :any "no-axiom form-count"] [32 :loop [["i" [33 :const 0]]] [34 :if [35 :any "no-axiom <"] [36 :let "_" [37 :call "vs.reader/vs-check-arg-literals" [38 :any "no-axiom form-nth"]] [39 :recur [40 :any "no-axiom inc"]]] [41 :const nil]]]] [42 :const nil]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

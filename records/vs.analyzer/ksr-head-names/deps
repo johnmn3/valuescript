@@ -1,8 +1,10 @@
-+
-<
-count
 nth
 vs.analyzer/make-vector
 vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push
 vs.analyzer/reader-symbol
+vs.core/char-count
+vs.core/num-add
+vs.core/num-lt
+vs.core/prog-h-def-var!
+vs.core/rt-var-of-fn

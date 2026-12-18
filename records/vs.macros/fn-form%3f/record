@@ -3,16 +3,28 @@ name vs.macros/fn-form?
 source src/vs/macros.vs
 span sha256:15021dd1b42ddd02b58f4d57282a76d931221b848714b80cfe0bf3c9d2f86169 223
 module fn fn.wasm sha256:de639d9cb3b488a0b292b572d24594a36144657f78895ddffd546862dd54f30f 1854 kind=1
+module meta meta.wasm sha256:e81276751b9ce4958e5305fc9499b9fb5abef790680ee6bf87216ac5e44c8d03 653 kind=0
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.macros/-fnth"
 leaf fn 2 "fn"
 leaf fn 3 "vs.macros/-strict-eq"
 leaf fn 4 "fn*"
 leaf fn 5 "partial"
+leaf meta 0 "vs.macros/fn-form?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01fn-form?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[t0] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/fn-form?" ["form"] [1 :let "and__0" [2 :call "vs.form-runtime/isList" [3 :var "form"]] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom reader-symbol?"] [8 :if [9 :var "and__1"] [10 :let "n" [11 :any "no-axiom reader-symbol-name"] [12 :let "or__0" [13 :call "vs.macros/-val-eq" [14 :var "n"] [15 :const :other]] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :let "or__1" [20 :call "vs.macros/-val-eq" [21 :var "n"] [22 :const :other]] [23 :if [24 :var "or__1"] [25 :var "or__1"] [26 :call "vs.macros/-val-eq" [27 :var "n"] [28 :const :other]]]]]]] [29 :var "and__1"]]] [30 :var "and__0"]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

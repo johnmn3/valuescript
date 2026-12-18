@@ -2,18 +2,32 @@ vs-record 1
 name vs.analyzer/unresolved-served?
 source src/vs/analyzer.vs
 span sha256:4458d0653bef382be7c4d3810de21c65356d206945b30a95f7c1c3acfcb0a165 296
-module fn fn.wasm sha256:e6b48876176b4d482fed67effdbaa1b84f81dbfe7fb714ec2032307356d5c2ea 1385 kind=1
+module fn fn.wasm sha256:8cd37d5e6c96512b14dd34f43cf7b140c22ce35cf0618d3564de8d0b519c6560 1407 kind=1
+module meta meta.wasm sha256:839d0c0bd9a0bcd7740f7d96400cab645f7273860d339d88c3f3ea8ea248f683 704 kind=0
 leaf fn 0 "__vs"
 leaf fn 1 "frame-create"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "object-assign"
 leaf fn 4 "js-obj"
 leaf fn 5 "*command-line-args*"
 leaf fn 6 "vs.analyzer-scope/nsc-import-get"
 leaf fn 7 "vs.jit-wasm/w5-intrinsic-callee?"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/w5-intrinsic-callee?"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/unresolved-served?" ["ns" "nm" "head?"] [1 :let "or__0" [2 :any "no-axiom string-starts-with?"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "or__1" [7 :any "no-axiom ="] [8 :if [9 :var "or__1"] [10 :var "or__1"] [11 :let "or__2" [12 :any "no-axiom ="] [13 :if [14 :var "or__2"] [15 :var "or__2"] [16 :let "or__3" [17 :any "no-axiom ="] [18 :if [19 :var "or__3"] [20 :var "or__3"] [21 :let "or__4" [22 :any "no-axiom ="] [23 :if [24 :var "or__4"] [25 :var "or__4"] [26 :let "or__5" [27 :any "no-axiom not"] [28 :if [29 :var "or__5"] [30 :var "or__5"] [31 :let "and__0" [32 :var "head?"] [33 :if [34 :var "and__0"] [35 :call "vs.jit-wasm/w5-intrinsic-callee?" [36 :var "nm"]] [37 :var "and__0"]]]]]]]]]]]]]]]]
-cost none :any 2
+leaf meta 0 "vs.analyzer/unresolved-served?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01unresolved-served?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ns"
+leaf meta 10 "\x01nm"
+leaf meta 11 "\x01head?"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any :ambiguous]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

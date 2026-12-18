@@ -2,15 +2,31 @@ vs-record 1
 name vs.analyzer/case-build
 source src/vs/analyzer.vs
 span sha256:a6c6c95e9acd7304e26098de71dd1d1152254ce8130cd955baa033ab287058ea 648
-module fn fn.wasm sha256:24dcc82b8b993ee68cd04a6deda3214aaecf6346d6476393ab1cc217d3afe7b2 953 kind=1
+module fn fn.wasm sha256:ebdc7dd278ad8db2b485691315ad207624a1e0cc8e3d13a473ce5a72e743d4dd 1723 kind=1
+module meta meta.wasm sha256:0156b99048170ab1d64cfe0bf3a2e143ee0ce27e25b92ddb5ecd63c77e2b9182 701 kind=0
 leaf fn 0 "vs.analyzer/accumulator-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "="
-leaf fn 3 "vs.analyzer/__vs-internId"
-leaf fn 4 "vs.analyzer/accumulator-2"
+leaf fn 1 "vs.core/num-sub"
+leaf fn 2 "vs.core/num-ge"
+leaf fn 3 "js-nth"
+leaf fn 4 "="
+leaf fn 5 "vs.analyzer/__vs-internId"
+leaf fn 6 "vs.analyzer/accumulator-2"
+leaf meta 0 "vs.analyzer/case-build"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01case-build"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01expr"
+leaf meta 10 "\x01clauses"
+leaf meta 11 "\x01defaultExpr"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] t2] [:any [:no-summary "vs.analyzer/make-if-node"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/case-build" ["expr" "clauses" "defaultExpr"] [1 :loop [["j" [2 :any "no-axiom -"]] ["result" [3 :var "defaultExpr"]]] [4 :if [5 :any "no-axiom >="] [6 :let "clause" [7 :any "no-axiom form-nth"] [8 :recur [9 :any "no-axiom -"] [10 :call "vs.analyzer/make-if-node" [11 :call "vs.analyzer/make-call-node" [12 :call "vs.analyzer/make-var-node" [13 :call "vs.analyzer/__vs-internId" [14 :const :other]] [15 :const :other]] [16 :call "vs.analyzer/accumulator-2" [17 :var "expr"] [18 :any "no-axiom form-nth"]]] [19 :any "no-axiom form-nth"] [20 :var "result"]]]] [21 :var "result"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

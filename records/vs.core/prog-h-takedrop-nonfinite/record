@@ -1,16 +1,31 @@
 vs-record 1
 name vs.core/prog-h-takedrop-nonfinite
 source src/vs/core.vs
-span sha256:dbc51890a8ebc58990323765637c4d0a246698c6d9d3ed0f9829dc977dad2fdd 202
-module fn fn.wasm sha256:6810767ad32ce6618badf2f7152caf33e13400d084939424cee8d8a19abf10fd 849 kind=1
+span sha256:f84983ee68de312725f038dd3c51edff89fbd8b9fe24ceffeb379497ad2b5dcb 234
+module fn fn.wasm sha256:f4d25498aeba073e6f72425ac294f355469dd3c257d893d6246d8915c8e90737 939 kind=1
+module meta meta.wasm sha256:cba7638d05590dc27f80eaa15a0e066870e0fb1e460eb6270ad2dea6b95bba06 709 kind=0
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-list0"
 leaf fn 3 "vs.core/rt-num"
+leaf fn 4 "vs.core/num-gt"
+leaf meta 0 "vs.core/prog-h-takedrop-nonfinite"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-takedrop-nonfinite"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nn"
+leaf meta 10 "\x01c"
+leaf meta 11 "\x01drop?"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--pos?
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-idx"]] [:any :call-any] [:or :boolean :nil]] [:any [:no-summary "vs.core/rt-list0"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-takedrop-nonfinite" ["nn" "c" "drop?"] [1 :let "s" [2 :any "no-axiom vs.core/prog--seq"] [3 :let "all" [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :any "no-axiom vs.core/rt-list0"] [7 :var "s"]] [8 :if [9 :any "no-axiom vs.core/prog--pos?"] [10 :if [11 :var "drop?"] [12 :any "no-axiom vs.core/rt-list0"] [13 :var "all"]] [14 :if [15 :var "drop?"] [16 :var "all"] [17 :any "no-axiom vs.core/rt-list0"]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

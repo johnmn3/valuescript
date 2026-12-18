@@ -2,39 +2,58 @@ vs-record 1
 name vs.cost.infer/weigh
 source src/vs/cost/infer.vs
 span sha256:73c6d1ee23ddb20d0f3c8eff019573ee6f530e84e7816247461b4be522078923 202
-module fn fn.wasm sha256:95ab85b16f554ae5089fbd572a3b26627254d165fd9f61634f8f32574944524b 979 kind=1
-module clo-f485665ae8bf4360 clo-f485665ae8bf4360.wasm sha256:c3990e0296277d10567a7087e295181710ef86befa461e2770ed14159321960a 908 kind=1 cid=clo-f485665ae8bf4360 capc=1 argc=2
+module fn fn.wasm sha256:9e66a46cb9214661c6ac3bd3b05077a1cfd0370adfc5fd10f3ff334e86bf571d 1348 kind=1
+module clo-3b65c0f1af48af26 clo-3b65c0f1af48af26.wasm sha256:29afc0a1da4ada36e94e0503106b2314699c266017e38ff974b7138b72d59d93 1212 kind=1 cid=clo-3b65c0f1af48af26 capc=1 argc=2
 module clo-a45e01e279300aed clo-a45e01e279300aed.wasm sha256:b7437476f5867687ab1043485d9e7f1441a6f160aa3adf3aca1c855ab0db360e 351 kind=1 cid=clo-a45e01e279300aed capc=0 argc=2
-leaf fn 0 "clo-f485665ae8bf4360"
+module meta meta.wasm sha256:0e05473304a5078bd7aae5df819229b923d0879d3adb5ea195226db3772212f7 743 kind=0
+leaf fn 0 "clo-3b65c0f1af48af26"
 leaf fn 1 "vs.cost.infer/zero"
 leaf fn 2 "lookup-value"
 leaf fn 3 "clo-a45e01e279300aed"
 leaf fn 4 "vs.cost.infer/v-of"
-leaf fn 5 "count"
-leaf fn 6 "nth"
-leaf fn 7 "conj"
-leaf fn 8 "vs.core/rt-supersede"
-leaf fn 9 "reduce"
-leaf clo-f485665ae8bf4360 0 "nth"
-leaf clo-f485665ae8bf4360 1 "first"
-leaf clo-f485665ae8bf4360 2 "values-equal"
-leaf clo-f485665ae8bf4360 3 "vs.cost.infer: no bound: "
-leaf clo-f485665ae8bf4360 4 "\x02:size"
-leaf clo-f485665ae8bf4360 5 "name"
-leaf clo-f485665ae8bf4360 6 "str"
-leaf clo-f485665ae8bf4360 7 "\x02:vs.cost.infer/none"
-leaf clo-f485665ae8bf4360 8 "vs.core/rt-vec-lit"
-leaf clo-f485665ae8bf4360 9 "zipmap"
-leaf clo-f485665ae8bf4360 10 "ex-info"
-leaf clo-f485665ae8bf4360 11 "throw-error"
-leaf clo-f485665ae8bf4360 12 "vs.cost.infer/lf*"
-leaf clo-f485665ae8bf4360 13 "vs.cost.infer/lf+"
+leaf fn 5 "vs.core/rt-count-raw"
+leaf fn 6 "vs.core/char-count"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "nth"
+leaf fn 9 "conj"
+leaf fn 10 "vs.core/rt-supersede"
+leaf fn 11 "reduce"
+leaf clo-3b65c0f1af48af26 0 "nth"
+leaf clo-3b65c0f1af48af26 1 "first"
+leaf clo-3b65c0f1af48af26 2 "vs.core/rt-lng-bits"
+leaf clo-3b65c0f1af48af26 3 "vs.core/num-equals"
+leaf clo-3b65c0f1af48af26 4 "vs.cost.infer: no bound: "
+leaf clo-3b65c0f1af48af26 5 "\x02:size"
+leaf clo-3b65c0f1af48af26 6 "name"
+leaf clo-3b65c0f1af48af26 7 "str"
+leaf clo-3b65c0f1af48af26 8 "\x02:vs.cost.infer/none"
+leaf clo-3b65c0f1af48af26 9 "vs.core/rt-vec-lit"
+leaf clo-3b65c0f1af48af26 10 "zipmap"
+leaf clo-3b65c0f1af48af26 11 "ex-info"
+leaf clo-3b65c0f1af48af26 12 "throw-error"
+leaf clo-3b65c0f1af48af26 13 "vs.cost.infer/lf*"
+leaf clo-3b65c0f1af48af26 14 "vs.cost.infer/lf+"
 leaf clo-a45e01e279300aed 0 "vs.core/rt-vec-lit"
+leaf meta 0 "vs.cost.infer/weigh"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01weigh"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "\x01ws"
+leaf meta 11 "\x01sizes"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "\x02:private"
+leaf meta 14 "zipmap"
+leaf meta 15 "list"
+leaf meta 16 "merge"
+leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/none!
 inline vs.cost.infer/v-map2
 type 1 [:all [t0 t1 t2 t3 t4] [[:Seqable t1 t3] [:Seqable t2 t4]] [:fn [[t0 t1 t2] [:named {:coef [:any [:no-summary "vs.core/rt-kvmap-own"]] :const [:tuple :long :long]}]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/weigh" ["node" "ws" "sizes"] [1 :any "no-axiom reduce"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

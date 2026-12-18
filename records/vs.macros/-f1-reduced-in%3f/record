@@ -1,0 +1,38 @@
+vs-record 1
+name vs.macros/-f1-reduced-in?
+source src/vs/macros.vs
+span sha256:d876d142e4c198459deb6abb2672030f709cbb0ea237ad7e79194587f122f373 378
+module fn fn.wasm sha256:df7e640eb09d93a246cb5775af7e716897030d8a5a02d2ff6851347f7eabc890 2821 kind=1
+module meta meta.wasm sha256:d47bb98a69b43739ba4d13f4c50d96bcad876a621a429e5d64909c848e1b56df 723 kind=0
+leaf fn 0 "reduced"
+leaf fn 1 "vs.macros/-strict-eq"
+leaf fn 2 "clojure.core"
+leaf fn 3 "vs.form-runtime/isList"
+leaf fn 4 "vs.form-runtime/isVector"
+leaf fn 5 "vs.reader-host/isSet"
+leaf fn 6 "vs.form-runtime/formCount"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.macros/-fnth"
+leaf fn 9 "vs.macros/-f1-reduced-in?"
+leaf fn 10 "vs.core/num-lt"
+leaf meta 0 "vs.macros/-f1-reduced-in?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-f1-reduced-in?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
+inline vs.macros/-coll-form?
+inline vs.macros/-val-eq
+type 1 [:fn [[[:any [:interop "undefined"]]] [:or :boolean :nil]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

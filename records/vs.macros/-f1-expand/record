@@ -2,18 +2,38 @@ vs-record 1
 name vs.macros/-f1-expand
 source src/vs/macros.vs
 span sha256:00f18684a1ac05a73d874010ef25f9f0920af89adab4e76c40414ea53e24e72f 485
-module fn fn.wasm sha256:1842111a72ab9cffed0c0150091a0585afb8a98c5c3e5dafade0278654c41c6e 1677 kind=1
+module fn fn.wasm sha256:2b24a10ebc7b63e7f2ff3fb18f25af5faea4d44edbfc184d02a9167a86e5532f 3443 kind=1
+module meta meta.wasm sha256:15ca803b7c95f2a6dbc500d46f4f3198f684e0469b682b03163580ddcafcbb13 728 kind=0
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/formCount"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.macros/-f1-subst"
-leaf fn 4 "do"
-leaf fn 5 "vs.reader-host/sym"
-leaf fn 6 "vs.kernel-collections/reader_accum_new"
-leaf fn 7 "vs.kernel-collections/reader_accum_push"
-leaf fn 8 "vs.form-runtime/isVector"
-leaf fn 9 "vs.form-runtime/isList"
-leaf fn 10 "vs.form-runtime/makeList"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.macros/-f1-subst"
+leaf fn 5 "do"
+leaf fn 6 "vs.reader-host/sym"
+leaf fn 7 "vs.kernel-collections/reader_accum_new"
+leaf fn 8 "vs.kernel-collections/reader_accum_push"
+leaf fn 9 "vs.core/num-lt"
+leaf fn 10 "vs.form-runtime/isVector"
+leaf fn 11 "vs.form-runtime/isList"
+leaf fn 12 "vs.form-runtime/makeList"
+leaf meta 0 "vs.macros/-f1-expand"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-f1-expand"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01tail"
+leaf meta 10 "\x01v"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-into
 inline vs.macros/-acc-push
 inline vs.macros/-acc0
@@ -21,8 +41,5 @@ inline vs.macros/-acc1
 inline vs.macros/-make-list
 inline vs.macros/-sym
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:interop "undefined"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-f1-expand" ["tail" "v"] [1 :let "nm" [2 :any "no-axiom reader-symbol-name"] [3 :let "body" [4 :call "vs.macros/-fnth" [5 :var "tail"] [6 :const 1]] [7 :let "n" [8 :call "vs.form-runtime/formCount" [9 :var "body"]] [10 :if [11 :any "no-axiom ="] [12 :call "vs.macros/-f1-subst" [13 :call "vs.macros/-fnth" [14 :var "body"] [15 :const 0]] [16 :var "nm"] [17 :var "v"]] [18 :call "vs.macros/-make-list" [19 :call "vs.macros/-acc-into" [20 :call "vs.macros/-acc1" [21 :call "vs.macros/-sym" [22 :const :other]]] [23 :loop [["i" [24 :const 0]] ["acc" [25 :call "vs.macros/-acc0"]]] [26 :if [27 :any "no-axiom <"] [28 :recur [29 :any "no-axiom +"] [30 :call "vs.macros/-acc-push" [31 :var "acc"] [32 :call "vs.macros/-f1-subst" [33 :call "vs.macros/-fnth" [34 :var "body"] [35 :var "i"]] [36 :var "nm"] [37 :var "v"]]]] [38 :var "acc"]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

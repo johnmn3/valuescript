@@ -1,0 +1,18 @@
+== fn
+vs-pos 1 relative
+b0+116 2 2 20 2 48 vs.analyzer/f1-fn-literal?
+b0+646 2 2 16 2 73
+b0+651 2 2 51 2 72 vs.analyzer/pl-call-lit
+b0+753 2 2 16 2 73
+b0+754 2 2 3 2 93 vs.analyzer/pl-row-bits
+b0+756 2 2 74 2 92 vs.analyzer/pl-env
+b0+774 2 2 3 2 93 vs.analyzer/pl-row-bits
+b0+1519 0 0 0 0 0
+b0+1520 2 2 20 2 48 vs.analyzer/f1-fn-literal?
+b0+2050 2 2 16 2 73
+b0+2055 2 2 51 2 72 vs.analyzer/pl-call-lit
+b0+2839 2 2 16 2 73
+b0+2840 2 2 3 2 93 vs.analyzer/pl-row-bits
+b0+2842 2 2 74 2 92 vs.analyzer/pl-env
+b0+2860 2 2 3 2 93 vs.analyzer/pl-row-bits
+b0+3605 0 0 0 0 0

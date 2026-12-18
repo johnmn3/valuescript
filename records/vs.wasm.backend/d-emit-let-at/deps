@@ -1,8 +1,5 @@
-+
-<
-=
->
-inc
+clojure.core/merge
+list
 not
 vs.compiler-utils/dsl-list*
 vs.compiler-utils/dsl-list0
@@ -12,6 +9,15 @@ vs.compiler-utils/form-conj
 vs.compiler-utils/pair
 vs.compiler-utils/pair-form
 vs.compiler-utils/pair-mt
+vs.core/num-add
+vs.core/num-equals
+vs.core/num-gt
+vs.core/num-inc
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.jit-wasm/-vconj
 vs.jit-wasm/-vempty
 vs.jit-wasm/bind-init

@@ -1,0 +1,26 @@
+vs-record 1
+name vs.reader/vs-parse-digits
+source src/vs/reader.vs
+span sha256:b2eaa2cc363159d1445c93d93e32820282aff688be944d54ba2a31db2c5b099c 55
+module fn fn.wasm sha256:fd813f456236eed1116272bea6d93c89a87584228c4504140643285f6b28f818 426 kind=1
+module meta meta.wasm sha256:f63f64143e364f38325301fd189f3c3e2f61f1071ef3465ba5e213dbc63e4653 664 kind=0
+leaf fn 0 "vs.reader/vs-parse-radix"
+leaf fn 1 "vs.core/num-long"
+leaf meta 0 "vs.reader/vs-parse-digits"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-parse-digits"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+typed 0 any>long fn$t0
+layout none
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

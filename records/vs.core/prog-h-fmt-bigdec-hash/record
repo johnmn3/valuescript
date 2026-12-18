@@ -1,35 +1,51 @@
 vs-record 1
 name vs.core/prog-h-fmt-bigdec-hash
 source src/vs/core.vs
-span sha256:9fd84f1d7042e721ca044b5e7658f22e8d5a3c316f581f6906387ed8e4e9cf28 489
-module fn fn.wasm sha256:013b334ef8f3db1ad00b476227ec1f5fd15bb7720ff164ada4d724ff460b6c1e 1963 kind=1
+span sha256:916dd0d8208469b1da2e0c2100cbdad81fd18d045f730cc0fba4bbb3067375a6 577
+module fn fn.wasm sha256:13bdea54e9a38ead29619dbcee02251a0db173a9b9ee4f915312a85675f7b13d 2086 kind=1
+module meta meta.wasm sha256:1b050187422c30634250bbc297923eb78020891b840617de386d29667b8873c7 674 kind=0
 leaf fn 0 "vs.core/rt-str1"
 leaf fn 1 "vs.core/prog-h-fmt-e-at"
 leaf fn 2 "vs.core/rt-nil?"
 leaf fn 3 "vs.core/rt-ssub"
-leaf fn 4 "vs.core/rt-ssub-r"
-leaf fn 5 "vs.core/prog-h-fmt-int-of"
-leaf fn 6 "."
-leaf fn 7 "vs.core/rt-str-find"
-leaf fn 8 "vs.core/rt-strlen"
-leaf fn 9 "vs.core/num-mulp"
-leaf fn 10 "vs.core/num-div"
-leaf fn 11 "vs.core/num-mul"
-leaf fn 12 "vs.core/num-bigint"
-leaf fn 13 "vs.core/num-neg?"
-leaf fn 14 "vs.core/num-subp"
-leaf fn 15 "vs.core/prog-h-fmt-mag-hash"
-leaf fn 16 "vs.core/prog--bit-or--2"
-leaf fn 17 "vs.core/rt-lng-bits"
-leaf fn 18 "vs.core/num-double"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.core/rt-ssub-r"
+leaf fn 6 "vs.core/prog-h-fmt-int-of"
+leaf fn 7 "."
+leaf fn 8 "vs.core/rt-str-find"
+leaf fn 9 "vs.core/rt-strlen"
+leaf fn 10 "vs.core/num-sub"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "vs.core/num-gt"
+leaf fn 13 "vs.core/num-mulp"
+leaf fn 14 "vs.core/num-div"
+leaf fn 15 "vs.core/num-mul"
+leaf fn 16 "vs.core/num-bigint"
+leaf fn 17 "vs.core/num-neg?"
+leaf fn 18 "vs.core/num-subp"
+leaf fn 19 "vs.core/prog-h-fmt-mag-hash"
+leaf fn 20 "vs.core/prog--bit-or--2"
+leaf fn 21 "vs.core/rt-lng-bits"
+leaf fn 22 "vs.core/num-double"
+leaf meta 0 "vs.core/prog-h-fmt-bigdec-hash"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-fmt-bigdec-hash"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-fmt-biginteger-hash
 inline vs.core/prog-h-fmt-i32
 inline vs.core/prog-h-fmt-pow10
 type 1 [:all [t0 t1 t2 t3] [[:Arith :div t0 :long t1] [:Arith :mul t0 :long t2] [:Join t1 t2 t3]] [:fn [[t0] :long]]]
 typed 0 long>long fn$t0
 typed 1 double>long fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-fmt-bigdec-hash" ["x"] [1 :let "s" [2 :any "no-axiom vs.core/rt-str1"] [3 :let "e0" [4 :any "no-axiom vs.core/prog-h-fmt-e-at"] [5 :let "m" [6 :if [7 :any "no-axiom vs.core/rt-nil?"] [8 :var "s"] [9 :any "no-axiom vs.core/rt-ssub"]] [10 :let "ex" [11 :if [12 :any "no-axiom vs.core/rt-nil?"] [13 :const 0] [14 :any "no-axiom vs.core/prog-h-fmt-int-of"]] [15 :let "dot" [16 :any "no-axiom vs.core/rt-str-find"] [17 :let "sc" [18 :any "no-axiom -"] [19 :let "u" [20 :any "no-axiom vs.core/num-bigint"] [21 :any "no-axiom vs.core/prog-h-fmt-i32"]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

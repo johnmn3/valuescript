@@ -2,35 +2,51 @@ vs-record 1
 name vs.analyzer/ty-meet-nil
 source src/vs/analyzer.vs
 span sha256:4decca69b8387129169f9789bad60c4a4cc6146f72c1decb9e449333b088ffbd 435
-module fn fn.wasm sha256:d7aa7b5c1dbbe2ad00beaf0fcc416ef81780c9cc75d8ac25dac5eb1a1344ea59 1861 kind=1
-module clo-648be916a9b6221e clo-648be916a9b6221e.wasm sha256:b755c03b1ec6b3bc6eacf871a9db028c3eb831f051cc6541a505b74bacbcfe11 675 kind=1 cid=clo-648be916a9b6221e capc=1 argc=2
+module fn fn.wasm sha256:9c5d554095edcd539d31db113b1faf4adc33d66b6b42a2d4c308eca95cb4f477 2063 kind=1
+module clo-b4e6f1ae982d50ee clo-b4e6f1ae982d50ee.wasm sha256:a840cbe1db1e5b3f0d829e2321ee518f8c3d091fbd514817c8eb447de9b86279 1693 kind=1 cid=clo-b4e6f1ae982d50ee capc=1 argc=2
+module meta meta.wasm sha256:ab96f14723b758da671cbf1fcd248ac1dfe23334c5bae68bae8a7968953fa7f7 676 kind=0
 leaf fn 0 "vs.analyzer/ty-split-nil"
 leaf fn 1 ":nil"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vector?"
 leaf fn 4 "nth"
 leaf fn 5 ":any"
 leaf fn 6 ":boolean"
 leaf fn 7 ":or"
-leaf fn 8 "clo-648be916a9b6221e"
-leaf fn 9 "count"
-leaf fn 10 "conj"
-leaf fn 11 "vs.core/rt-supersede"
-leaf fn 12 "reduce"
-leaf fn 13 "vs.analyzer/ty-ms-plain?"
-leaf fn 14 "vs.core/rt-vec-lit"
-leaf fn 15 "vs.analyzer/ty-mk-or-all"
-leaf fn 16 ":none"
-leaf clo-648be916a9b6221e 0 ":nil"
-leaf clo-648be916a9b6221e 1 "values-equal"
-leaf clo-648be916a9b6221e 2 ":boolean"
-leaf clo-648be916a9b6221e 3 "conj"
+leaf fn 8 "clo-b4e6f1ae982d50ee"
+leaf fn 9 "vs.core/rt-count-raw"
+leaf fn 10 "vs.core/char-count"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "conj"
+leaf fn 13 "vs.core/rt-supersede"
+leaf fn 14 "reduce"
+leaf fn 15 "vs.analyzer/ty-ms-plain?"
+leaf fn 16 "vs.core/rt-vec-lit"
+leaf fn 17 "vs.analyzer/ty-mk-or-all"
+leaf fn 18 ":none"
+leaf clo-b4e6f1ae982d50ee 0 ":nil"
+leaf clo-b4e6f1ae982d50ee 1 "vs.core/rt-lng-bits"
+leaf clo-b4e6f1ae982d50ee 2 "vs.core/num-equals"
+leaf clo-b4e6f1ae982d50ee 3 ":boolean"
+leaf clo-b4e6f1ae982d50ee 4 "conj"
+leaf meta 0 "vs.analyzer/ty-meet-nil"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-meet-nil"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "\x01falsy"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-any?
 inline vs.analyzer/ty-drop
 inline vs.analyzer/ty-mk-or
 type 1 [:all [t0] [] [:fn [[:none [:or :nil t0]] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-meet-nil" ["t" "falsy"] [1 :let "w" [2 :call "vs.analyzer/ty-split-nil" [3 :var "t"]] [4 :if [5 :any "no-axiom ="] [6 :const :other] [7 :if [8 :call "vs.analyzer/ty-any?" [9 :var "w"]] [10 :var "w"] [11 :if [12 :if [13 :var "falsy"] [14 :any "no-axiom ="] [15 :const :false]] [16 :const :other] [17 :if [18 :if [19 :any "no-axiom vector?"] [20 :any "no-axiom ="] [21 :const :false]] [22 :call "vs.analyzer/ty-mk-or" [23 :any "no-axiom reduce"]] [24 :const :other]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

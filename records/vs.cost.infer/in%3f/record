@@ -2,14 +2,31 @@ vs-record 1
 name vs.cost.infer/in?
 source src/vs/cost/infer.vs
 span sha256:5a5cc8bfef1c818c954e49c6bc728e4e7339b81e84c3aa7df87a0115c63fea0f 640
-module fn fn.wasm sha256:405c94f155902c86fd001c4fe652ddffc301ed64f89bd8429791d57fad9942fa 524 kind=1
-module clo-bec4ed49a6356177 clo-bec4ed49a6356177.wasm sha256:bfdd566aee7085a8e2c7de00ed2ca8dd0f8ba7e49410aa406d51bd7bd7776072 345 kind=1 cid=clo-bec4ed49a6356177 capc=1 argc=1
-leaf fn 0 "clo-bec4ed49a6356177"
+module fn fn.wasm sha256:06da69de88039fd32f73690c15790a05504742c1a9b9313a4bacc347ad894330 524 kind=1
+module clo-8db588a2aba7a769 clo-8db588a2aba7a769.wasm sha256:3a3bdde2953bc66bd1e455576acb90a69a5480d459ef1ca98b318ac0955aedc6 381 kind=1 cid=clo-8db588a2aba7a769 capc=1 argc=1
+module meta meta.wasm sha256:8667ecbad10f0bebbc2f8d88403db2ca0db12e6eab51c500e894851dedbdeb70 1328 kind=0
+leaf fn 0 "clo-8db588a2aba7a769"
 leaf fn 1 "vs.cost.infer/v-some"
-leaf clo-bec4ed49a6356177 0 "values-equal"
+leaf clo-8db588a2aba7a769 0 "vs.core/num-equals"
+leaf meta 0 "vs.cost.infer/in?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01in?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "is x an item of xs. Builder code reads this file (the analyzer's certificate hook, vs.analyzer/cost-def-cert), so its\x0a   sets of names are vectors, and nothing here makes a set or calls one: a set literal of items is (hash-set \xe2\x80\xa6), whose\x0a   vs.core/vs-hash-set calls conj-slab-arm, and the pair has no row for it. MEASURED (pair P2 of ts/unit-7, 2026-12-14):\x0a   every certificate the analyzer asked for stopped `X 2 0 1217 vs.core/conj-slab-arm`. A set called as a function takes\x0a   __vs-setGetArm, which is a trap stub in that pair too (read from its names, not run)"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01xs"
+leaf meta 12 "\x01x"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Seqable t0 t2]] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/in?" ["xs" "x"] [1 :if [2 :call "vs.cost.infer/v-some" [3 :fn []] [4 :var "xs"]] [5 :const :true] [6 :const :false]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

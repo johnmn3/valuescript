@@ -2,43 +2,59 @@ vs-record 1
 name vs.jit-wasm/w9e-wu-map
 source src/vs/jit_wasm.vs
 span sha256:c5bb55c1212c13859cbf9c7f4f1782631f24c11f6cee38daacec38139c7a7cd5 1036
-module fn fn.wasm sha256:665c4fc82a4deff4b08237a7ab1d7879132001551e87c3a08936e5c5c9e3090f 5258 kind=1
+module fn fn.wasm sha256:adb58793b7819dc906d59016782213468cc4d28f13d122cbee4d9b76eb6d720d 8963 kind=1
+module meta meta.wasm sha256:971ec8fc97c799319a79a75d3b0d1e0abe863b57e68de150a2ab258d3546321f 661 kind=0
 leaf fn 0 "kind"
 leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.jit-wasm/-w6noff"
-leaf fn 4 "map"
-leaf fn 5 "vs.jit-wasm/wasm-intern-str"
-leaf fn 6 "vs.jit-wasm/-ir-node-block?"
-leaf fn 7 "args"
-leaf fn 8 "vs.jit-wasm/-ir-slab-get"
-leaf fn 9 "vs.jit-wasm/-ir-slab-unbox-form"
-leaf fn 10 "vs.jit-wasm/ir-node-shape-index"
-leaf fn 11 "greater-or-equal"
-leaf fn 12 "vs.jit-wasm/w9e-wu-map-bare-fn"
-leaf fn 13 "params"
-leaf fn 14 "vs.jit-wasm/ir-count"
-leaf fn 15 "slot"
-leaf fn 16 "meta"
-leaf fn 17 "closedOver"
-leaf fn 18 "get"
-leaf fn 19 "vs.jit-wasm/-ACCB-TK"
-leaf fn 20 "lookup-value"
-leaf fn 21 "count"
-leaf fn 22 "vs.jit-wasm/w9e-wu-map-self-rec"
-leaf fn 23 "vs.jit-wasm/w9e-wu-map-capturing"
-leaf fn 24 "vs.jit-wasm/w9e-wu-map-plain"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.jit-wasm/-w6noff"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "map"
+leaf fn 7 "vs.jit-wasm/wasm-intern-str"
+leaf fn 8 "vs.jit-wasm/-ir-node-block?"
+leaf fn 9 "args"
+leaf fn 10 "vs.jit-wasm/-ir-slab-get"
+leaf fn 11 "vs.jit-wasm/-ir-slab-unbox-form"
+leaf fn 12 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 13 "vs.core/num-ge"
+leaf fn 14 "vs.jit-wasm/w9e-wu-map-bare-fn"
+leaf fn 15 "params"
+leaf fn 16 "vs.jit-wasm/ir-count"
+leaf fn 17 "slot"
+leaf fn 18 "meta"
+leaf fn 19 "closedOver"
+leaf fn 20 "get"
+leaf fn 21 "vs.jit-wasm/-ACCB-TK"
+leaf fn 22 "lookup-value"
+leaf fn 23 "vs.core/char-count"
+leaf fn 24 "vs.jit-wasm/w9e-wu-map-self-rec"
+leaf fn 25 "vs.jit-wasm/w9e-wu-map-capturing"
+leaf fn 26 "vs.core/num-gt"
+leaf fn 27 "vs.jit-wasm/w9e-wu-map-plain"
+leaf meta 0 "vs.jit-wasm/w9e-wu-map"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w9e-wu-map"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01node"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-ir-args
 inline vs.jit-wasm/ir-count
 inline vs.jit-wasm/ir-interop-kind
+inline vs.jit-wasm/ir-nth
 inline vs.jit-wasm/ir-type-key
 inline vs.jit-wasm/w7i-method-is?
 inline vs.jit-wasm/w7i-sole-param-slot
 inline vs.jit-wasm/w9e-closed-count-or-neg
 inline vs.jit-wasm/w9e-none?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w9e-wu-map" ["node"] [1 :if [2 :any "no-axiom not"] [3 :const nil] [4 :if [5 :any "no-axiom not"] [6 :const nil] [7 :let "a" [8 :call "vs.jit-wasm/-ir-args" [9 :var "node"]] [10 :if [11 :any "no-axiom not"] [12 :const nil] [13 :let "fn-" [14 :call "vs.jit-wasm/ir-nth" [15 :var "a"] [16 :const 0]] [17 :let "ftk" [18 :call "vs.jit-wasm/ir-type-key" [19 :var "fn-"]] [20 :if [21 :let "or__0" [22 :any "no-axiom ="] [23 :if [24 :var "or__0"] [25 :var "or__0"] [26 :any "no-axiom ="]]] [27 :call "vs.jit-wasm/w9e-wu-map-bare-fn" [28 :var "fn-"]] [29 :if [30 :any "no-axiom not"] [31 :const nil] [32 :let "pslot" [33 :call "vs.jit-wasm/w7i-sole-param-slot" [34 :var "fn-"]] [35 :if [36 :any "no-axiom nil?"] [37 :const nil] [38 :let "nclosed" [39 :call "vs.jit-wasm/w9e-closed-count-or-neg" [40 :var "fn-"]] [41 :if [42 :any "no-axiom ="] [43 :let "r" [44 :call "vs.jit-wasm/w9e-wu-map-self-rec" [45 :var "fn-"] [46 :var "pslot"]] [47 :if [48 :any "no-axiom nil?"] [49 :call "vs.jit-wasm/w9e-wu-map-capturing" [50 :var "fn-"] [51 :var "pslot"]] [52 :var "r"]]] [53 :if [54 :any "no-axiom >"] [55 :call "vs.jit-wasm/w9e-wu-map-capturing" [56 :var "fn-"] [57 :var "pslot"]] [58 :call "vs.jit-wasm/w9e-wu-map-plain" [59 :var "fn-"] [60 :var "pslot"]]]]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,16 +1,29 @@
 vs-record 1
 name vs.core/prog--sorted-map--&
 source src/vs/core.vs
-span sha256:96ba2f3462158730b37e65581d763c077815c75a4e146f036ffd9663fe00891e 150
-module fn fn.wasm sha256:5aaa0fcb5d83ba45d4317b7eade9df2cd28ac629e628cc25a42c0e71fe594eda 664 kind=1
+span sha256:9edca2841240b4343bb4831f35a65ee819a41355f7b01a0835f42c7f3641a307 174
+module fn fn.wasm sha256:fc90622d2ad7d2aa94b691ff90a3a9157f1a0dd791d2bda12623d8c425fb2e2a 628 kind=1
+module meta meta.wasm sha256:ebdcaac5e53aaaebfee3d6e75a9d1f277395b7a0c6dd5a7250cecc402077b86d 668 kind=0
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/prog--even?"
 leaf fn 2 "vs.core/prog-h-coll-sorted-map"
-leaf fn 3 "vs.core/rt-seqat"
-leaf fn 4 "vs.core/prog-h-coll-sorted-odd"
+leaf fn 3 "vs.core/num-sub"
+leaf fn 4 "vs.core/rt-seqat"
+leaf fn 5 "vs.core/prog-h-coll-sorted-odd"
+leaf meta 0 "vs.core/prog--sorted-map--&"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--sorted-map--&"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/rt-sorted-map0"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--sorted-map--&" ["v"] [1 :if [2 :any "no-axiom vs.core/prog--even?"] [3 :any "no-axiom vs.core/prog-h-coll-sorted-map"] [4 :any "no-axiom vs.core/prog-h-coll-sorted-odd"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

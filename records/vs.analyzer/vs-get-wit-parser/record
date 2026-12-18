@@ -4,15 +4,22 @@ source src/vs/analyzer.vs
 span sha256:22e74b021d700ca8fa54fbcb51d1aaf84c5f53886afb6653467bf297d47c7af4 69
 module fn fn.wasm sha256:ea0c13fbd3e453164af0b9b1045d76300c2b7e8146d13f10b16e7922d81d9533 384 kind=1
 module clo-2821994940550333 clo-2821994940550333.wasm sha256:b5a0f725ec1b4fda58acf3ecab2fa71d99f89833c93696a72c97af46bfbd24c6 357 kind=1 cid=clo-2821994940550333 capc=0 argc=2
+module meta meta.wasm sha256:6d526f191ba4fbf739f77b68a7b149b844227fd98628b50277c849bd3404be41 656 kind=0
 leaf fn 0 "clo-2821994940550333"
 leaf clo-2821994940550333 0 "vs.analyzer/vs-wit-parse"
-type 1 [:all [t0] [[:Join :string t0 :string]] [:fn [[] [:fn [[:string [:or :nil t0]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]]]
-cost v1 resources=blocks,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/vs-get-wit-parser" [] [1 :fn []]]
-cost lp c.1 1
-cost lp s.1 136
-cost bound blocks 1
-cost bound sigma 136
-cost kept blocks 1
+leaf meta 0 "vs.analyzer/vs-get-wit-parser"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-get-wit-parser"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
+type 1 [:all [t0 t1] [[:Join :string t1 :string]] [:fn [[] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,12 +2,24 @@ vs-record 1
 name vs.jit.wasm-numtype/in-i32-range?
 source src/vs/jit/wasm_numtype.vs
 span sha256:0b99deb54d4f1819e59d1dc22291a15a2994b43beb89eaeec9f2b758eef1fc33 79
-module fn fn.wasm sha256:2a27dd6b70980a6f8e3dcbdedb3565f2410f3871b7ab12f964980ba2a758ea45 650 kind=1
-leaf fn 0 "less-than"
-leaf fn 1 "greater-than"
+module fn fn.wasm sha256:e581b90d24933033fe6ca3ee891509dda4e98b4da4bfb96a36d083c7ee555015 673 kind=1
+module meta meta.wasm sha256:ba38921be9573ca16e8ef1794349e0ec9484c7cdfa479f102315f4536e22e86a 680 kind=0
+leaf fn 0 "vs.core/num-lt"
+leaf fn 1 "vs.core/num-gt"
+leaf meta 0 "vs.jit.wasm-numtype/in-i32-range?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-numtype"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01in-i32-range?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01n"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-numtype/in-i32-range?" ["n"] [1 :let "and__0" [2 :any "no-axiom not"] [3 :if [4 :var "and__0"] [5 :any "no-axiom not"] [6 :var "and__0"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

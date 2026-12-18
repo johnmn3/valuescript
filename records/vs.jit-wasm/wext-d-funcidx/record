@@ -2,8 +2,24 @@ vs-record 1
 name vs.jit-wasm/wext-d-funcidx
 source src/vs/jit_wasm.vs
 span sha256:ba32d185c7a7f6c416b207de1506f52a37bba34336fdea1927c8cde40e23004e 294
-module fn fn.wasm sha256:7d09ae57a50550cd4b98498dfb44db92127a75c4a1767e285b71c704850c8e5b 1232 kind=1
-leaf fn 0 "values-equal"
+module fn fn.wasm sha256:c40e6e441db1dd55c8ef5dad14e239552cda440852b7a76ec63d738e08e73bca 3778 kind=1
+module meta meta.wasm sha256:bc7351e9971762560a3785296b87d9af2a51ee4e81bf6cfe1e674e592e5d90a2 669 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "vs.core/num-equals"
+leaf meta 0 "vs.jit-wasm/wext-d-funcidx"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wext-d-funcidx"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01argc"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/wext-fi-d0
 inline vs.jit-wasm/wext-fi-d1
 inline vs.jit-wasm/wext-fi-d2
@@ -14,9 +30,5 @@ inline vs.jit-wasm/wext-fi-d6
 inline vs.jit-wasm/wext-fi-d7
 inline vs.jit-wasm/wext-fi-d8
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
-typed 0 any>long fn$t0
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/wext-d-funcidx" ["argc"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.jit-wasm/wext-fi-d0"] [4 :if [5 :any "no-axiom ="] [6 :call "vs.jit-wasm/wext-fi-d1"] [7 :if [8 :any "no-axiom ="] [9 :call "vs.jit-wasm/wext-fi-d2"] [10 :if [11 :any "no-axiom ="] [12 :call "vs.jit-wasm/wext-fi-d3"] [13 :if [14 :any "no-axiom ="] [15 :call "vs.jit-wasm/wext-fi-d4"] [16 :if [17 :any "no-axiom ="] [18 :call "vs.jit-wasm/wext-fi-d5"] [19 :if [20 :any "no-axiom ="] [21 :call "vs.jit-wasm/wext-fi-d6"] [22 :if [23 :any "no-axiom ="] [24 :call "vs.jit-wasm/wext-fi-d7"] [25 :if [26 :any "no-axiom ="] [27 :call "vs.jit-wasm/wext-fi-d8"] [28 :const -1]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

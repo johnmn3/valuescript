@@ -2,16 +2,29 @@ vs-record 1
 name vs.analyzer-scope/sc-try?
 source src/vs/analyzer_scope.vs
 span sha256:426d688d3d15a34af5720b7df7f279122953aae5b00a18f04332246ab697a2b9 51
-module fn fn.wasm sha256:9b9bb84270062b4eda1bd06611d2fdbb7c39a256edca6a111469c605fe148fa3 599 kind=1
+module fn fn.wasm sha256:0df705a25427d84a90fe0e1de230269b6c7565e45543102313c0d86b4df8bee9 697 kind=1
+module meta meta.wasm sha256:1596d1b3868ab31ffadd88c89000d4d37a7a5bb450e50ae54e13e99b33fe8851 664 kind=0
 leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
-leaf fn 1 "sc: not a Scope (no SFRAME)"
-leaf fn 2 "ex-info"
-leaf fn 3 "throw-error"
-leaf fn 4 "values-equal"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "sc: not a Scope (no SFRAME)"
+leaf fn 3 "ex-info"
+leaf fn 4 "throw-error"
+leaf fn 5 "vs.core/num-equals"
+leaf meta 0 "vs.analyzer-scope/sc-try?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01sc-try?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01s"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer-scope/-sf
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/sc-try?" ["s"] [1 :any "no-axiom ="]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

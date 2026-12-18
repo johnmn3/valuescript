@@ -2,9 +2,10 @@ vs-record 1
 name vs.jit-wasm/w5-frame-def-set!
 source src/vs/jit_wasm.vs
 span sha256:849409294fd9fb0271b5f315a7f8f87363c40ecceeb5351d81edb6cce300c346 192
-module fn fn.wasm sha256:bc0a7afe2580b23bb4ddaa3f4667d8b057f8e97d3743845a52d701635909c17b 1684 kind=1
+module fn fn.wasm sha256:c5695584da860712d49dcc1e2ab87d3b192d7c10dd9363d0f3520858e42d71dc 1702 kind=1
+module meta meta.wasm sha256:51daffe87680542dee0209b932ac2b1e2803d291961fab5c98e8d7a507383e21 687 kind=0
 leaf fn 0 "some?"
-leaf fn 1 "greater-than"
+leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "vs.jit-wasm/w5-ty-def-nid"
 leaf fn 3 "lookup-value"
 leaf fn 4 "reset!"
@@ -16,11 +17,23 @@ leaf fn 9 "vs.jit-wasm/w5-unboxed-def"
 leaf fn 10 "vs.analyzer/ty-unboxed?"
 leaf fn 11 "vs.jit-wasm/w5-typed-calls-set!"
 leaf fn 12 "vs.jit-wasm/w5-typed-def-set!"
+leaf meta 0 "vs.jit-wasm/w5-frame-def-set!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-frame-def-set!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nid"
+leaf meta 10 "\x01fn"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-ty-def-set!
 inline vs.jit-wasm/w5-unboxed-set!
-type 1 [:all [t0 t1 t2] [[:Join :long t2 :long] [:Join [:or :nil t0] :long [:or :nil t2]] [:Join [:tuple [:or :nil t1] [:or :nil :string] [:any [:no-summary "vs.analyzer/ty-typed-sigs"]]] :nil :nil]] [:fn [[[:or :nil t0] [:or :nil t1]] :nil]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-frame-def-set!" ["nid" "fn"] [1 :let "_" [2 :any "no-axiom vs.core/rt-drop-own"] [3 :let "_'1" [4 :call "vs.jit-wasm/w5-unboxed-set!" [5 :var "nid"]] [6 :let "_'2" [7 :call "vs.jit-wasm/w5-typed-calls-set!" [8 :const nil] [9 :const 0] [10 :op "vector" []] [11 :const nil]] [12 :call "vs.jit-wasm/w5-typed-def-set!" [13 :var "nid"] [14 :var "fn"]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2] [[:Join :long t2 :long] [:Join [:or :nil t0] :long [:or :nil t2]] [:Join [:tuple [:or :nil t1] [:or :nil :string] [:any :ambiguous]] :nil :nil]] [:fn [[[:or :nil t0] [:or :nil t1]] :nil]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

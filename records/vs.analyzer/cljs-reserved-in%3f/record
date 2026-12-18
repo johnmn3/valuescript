@@ -2,15 +2,28 @@ vs-record 1
 name vs.analyzer/cljs-reserved-in?
 source src/vs/analyzer.vs
 span sha256:a6c1629fab463a6805bfd363351ca0d6748dc622d0d090bff4ec333088a1de0e 177
-module fn fn.wasm sha256:b6796fae30c4a9b1a48e56708a29c88d45250f5446876853938bb864dd4f8adb 2289 kind=1
+module fn fn.wasm sha256:79859febdea08cafb0cbe2f38f162effc7785fceb8023448af604b4b9484c97e 2311 kind=1
+module meta meta.wasm sha256:03b90cd6c774775a8fa5152f935ebae14e28404a8545af79d94daac4580ccee3 687 kind=0
 leaf fn 0 "vs."
 leaf fn 1 "syntax-quote"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.analyzer/reserved-name-message"
+leaf meta 0 "vs.analyzer/cljs-reserved-in?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01cljs-reserved-in?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01nsn"
+leaf meta 10 "\x01nm"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/special-form-name?
 type 1 [:all [t0] [] [:fn [[t0 :string] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/cljs-reserved-in?" ["nsn" "nm"] [1 :let "and__0" [2 :any "no-axiom not"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom not"] [7 :if [8 :var "and__1"] [9 :let "and__2" [10 :any "no-axiom not"] [11 :if [12 :var "and__2"] [13 :any "no-axiom not"] [14 :var "and__2"]]] [15 :var "and__1"]]] [16 :var "and__0"]]]]
-cost none :any 2
 layout value collection
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

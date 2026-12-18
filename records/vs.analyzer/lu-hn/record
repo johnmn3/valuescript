@@ -2,13 +2,25 @@ vs-record 1
 name vs.analyzer/lu-hn
 source src/vs/analyzer.vs
 span sha256:08bbf8d8f5d88476b62844e3d05daf3b629ca63771dd5d9ab340e9998501d91d 187
-module fn fn.wasm sha256:ce44e2a844daeac34764f92e6dc77e8ae4b905b493f4e88058ea64be84fd2382 1086 kind=1
+module fn fn.wasm sha256:d8a59d81a6e08518a2f8e684748632e9e42d65691b1d980d3cb509f0926af13b 1104 kind=1
+module meta meta.wasm sha256:7b8f111b558f3ae94cbe81b57fed6f70544875c4798e8a6885ad50f49823d636 648 kind=0
 leaf fn 0 "form-count"
-leaf fn 1 "greater-than"
+leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
+leaf meta 0 "vs.analyzer/lu-hn"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01lu-hn"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "reader-symbol-name"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/lu-hn" ["f"] [1 :if [2 :let "and__0" [3 :any "no-axiom form-list?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom >"] [7 :var "and__0"]]] [8 :let "h" [9 :any "no-axiom form-nth"] [10 :if [11 :let "and__0'1" [12 :any "no-axiom reader-symbol?"] [13 :if [14 :var "and__0'1"] [15 :any "no-axiom nil?"] [16 :var "and__0'1"]]] [17 :any "no-axiom reader-symbol-name"] [18 :const nil]]] [19 :const nil]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

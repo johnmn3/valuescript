@@ -2,15 +2,31 @@ vs-record 1
 name vs.jit.wasm-builder/i32-load
 source src/vs/jit/wasm_builder.vs
 span sha256:8fe296694a40b44250bc69b49776b6e219c06b38f38bfbb0d469270e643b500d 127
-module fn fn.wasm sha256:c584cefc1239e6477396b1b8309bcbaf967587e3f04852b9040bc39ecb51879b 1145 kind=1
+module fn fn.wasm sha256:af0e7cffec8622cba7b63baba16dd53fa306eb6ccfda0ebdd8f92a537c307b7d 2076 kind=1
+module meta meta.wasm sha256:537c79c5f7f5b59fe09e0fb22dc208bd04f78e654f3227328ce7e72292b431b9 704 kind=0
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-put-byte"
 leaf fn 1 "vs.core/rt-drop-own"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "\x02:ok"
+leaf fn 4 "vs.core/num-bnot"
+leaf meta 0 "vs.jit.wasm-builder/i32-load"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit.wasm-builder"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01i32-load"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01align"
+leaf meta 11 "\x01offset"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit.wasm-builder/wasm-buffer-uleb
-type 1 [:all [t0 t1 t2] [[:Join t1 :long :long] [:Join t2 :long :long]] [:fn [[t0 t1 t2] :keyword]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit.wasm-builder/i32-load" ["mb" "align" "offset"] [1 :let "_" [2 :any "no-axiom vs.core/rt-drop-own"] [3 :let "_'1" [4 :call "vs.jit.wasm-builder/wasm-buffer-uleb" [5 :var "mb"] [6 :var "align"]] [7 :let "_'2" [8 :call "vs.jit.wasm-builder/wasm-buffer-uleb" [9 :var "mb"] [10 :var "offset"]] [11 :const :kw]]]]]
-cost none :any 2
+type 1 [:all [t0] [] [:fn [[t0 :long :long] :keyword]]]
+typed 0 any,long,long>any fn$t0
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

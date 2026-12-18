@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog--ex-info--3
 source src/vs/core.vs
-span sha256:4ab757486f707e9d3f502b518f6909d2d4aa3d2c93b3a3e9c0481acefc32f510 222
+span sha256:a8d8c758fe855a60a7411f9a7948a2de00de5726cd8b63e1c2022c2ae10910a9 270
 module fn fn.wasm sha256:c6857571285de579da7004f3f4495c61d655b350d58c65e0203a326d6d9f61c5 768 kind=1
+module meta meta.wasm sha256:6c667fce3dcbcabdaa3449e460bf058dcb91db580ecec93efa44795e402eee8c 686 kind=0
 leaf fn 0 "vs.core/prog-h-pr-install!"
 leaf fn 1 "vs.core/rt-map0"
 leaf fn 2 "\x02:vs-type"
@@ -13,10 +14,23 @@ leaf fn 6 "\x02:data"
 leaf fn 7 "vs.core/rt-nil?"
 leaf fn 8 "\x02:cause"
 leaf fn 9 "vs.core/rt-typed"
+leaf meta 0 "vs.core/prog--ex-info--3"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--ex-info--3"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01m"
+leaf meta 10 "\x01d"
+leaf meta 11 "\x01c"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-throwable
 type 1 [:fn [[:string [:any [:no-summary "vs.core/rt-passoc"]] [:any [:no-summary "vs.core/rt-nil"]]] [:any [:no-summary "vs.core/rt-typed"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--ex-info--3" ["m" "d" "c"] [1 :let "_" [2 :any "no-axiom vs.core/prog-h-pr-install!"] [3 :let "e" [4 :any "no-axiom vs.core/rt-passoc"] [5 :any "no-axiom vs.core/rt-typed"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

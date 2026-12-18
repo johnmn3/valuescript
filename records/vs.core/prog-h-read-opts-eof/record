@@ -1,14 +1,26 @@
 vs-record 1
 name vs.core/prog-h-read-opts-eof
 source src/vs/core.vs
-span sha256:38dbcb43403a08b4219706954ff161f0ac2e56df7729d097e9d6ef7f327b6f2c 91
+span sha256:8dce96530264cd3408e29335ff4f5a5ec3e5d20fe7ab59d0dcd6bbdd3a01cf88 99
 module fn fn.wasm sha256:555aafda102ecc998cca59336b3309696f0764c8955ad56f2ed97247b8802379 499 kind=1
+module meta meta.wasm sha256:e7f12262236cd4c122082c7bd1db330306aff52cd7a3d5b9013a7ce460a8e8ef 673 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:eof"
 leaf fn 2 "vs.core/prog--contains?--2"
+leaf meta 0 "vs.core/prog-h-read-opts-eof"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-read-opts-eof"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01opts"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :recursive-type]] [:any [:no-summary "vs.core/rt-map-has?"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-read-opts-eof" ["opts"] [1 :if [2 :op "rt-map?" ["any"] [3 :var "opts"]] [4 :any "no-axiom vs.core/prog--contains?--2"] [5 :const :false]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

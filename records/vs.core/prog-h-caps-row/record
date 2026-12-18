@@ -1,0 +1,60 @@
+vs-record 1
+name vs.core/prog-h-caps-row
+source src/vs/core.vs
+span sha256:81f75cd06c2d00aa035b43532a2197b579249a7ef8220bcd7667534d0a505ba8 326
+module fn fn.wasm sha256:9e71f9010c1515056aafddbb882ea28504f3a4b4b222a666e6e9316f5417bf22 3188 kind=1
+module meta meta.wasm sha256:ab4df393188efef804bb79e579eec90f197f6f79c8b2361a80d7b5225ec69655 660 kind=0
+leaf fn 0 "vs.core/prog-h-var-meta"
+leaf fn 1 "vs.core/rt-nil?"
+leaf fn 2 "vs.core/rt-nil"
+leaf fn 3 "\x02:vs/caps"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/rt-text?"
+leaf fn 6 "vs.core/rt-str-char-at"
+leaf fn 7 "clojure.lang.ILookup"
+leaf fn 8 "valAt"
+leaf fn 9 "vs.core/prog-h-iface-method"
+leaf fn 10 "vs.core/-c2-get3"
+leaf fn 11 "vs.core/rt-call2"
+leaf fn 12 "vs.core/rt-var-row?"
+leaf fn 13 "vs.core/rt-var-root"
+leaf fn 14 "vs.core/rt-map?"
+leaf fn 15 "vs.core/rt-sorted?"
+leaf fn 16 "\x02:vs-type"
+leaf fn 17 "clojure.lang.Var$Unbound"
+leaf fn 18 "vs.core/num-equals"
+leaf fn 19 "vs.core/prog-h-var-local?"
+leaf fn 20 "vs.core/rt-var-name"
+leaf fn 21 "/"
+leaf fn 22 "vs.core/rt-str-find"
+leaf fn 23 "vs.core/rt-var-flags"
+leaf fn 24 "vs.core/prog--bit-and--2"
+leaf fn 25 "vs.core/rt-lng-bits"
+leaf fn 26 "vs.core/rt-set?"
+leaf fn 27 "vs.core/prog--vec--1"
+leaf fn 28 "vs.core/prog--keys--1"
+leaf fn 29 "vs.core/prog--count--1"
+leaf fn 30 "vs.core/num-lt"
+leaf fn 31 "vs.core/prog--nth--2"
+leaf fn 32 "vs.core/rt-str?"
+leaf fn 33 "conj"
+leaf meta 0 "vs.core/prog-h-caps-row"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-caps-row"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01v"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
+inline vs.core/prog--get--2
+inline vs.core/prog-h-caps-names
+inline vs.core/prog-h-has-root?
+type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-nil"]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

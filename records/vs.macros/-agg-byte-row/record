@@ -2,21 +2,41 @@ vs-record 1
 name vs.macros/-agg-byte-row
 source src/vs/macros.vs
 span sha256:8fc5045993b2da675fa007934c71e0807a4809ba9b2b197d130f763185f64763 676
-module fn fn.wasm sha256:aaf2a217e4030278f6bc36f669f91949c5cfbff2d488f97adcb994d0c4ad7d88 4096 kind=1
+module fn fn.wasm sha256:1ed9a4e5162b88002444cf0c39152eac3fd1f6f8dc4ba88ad1e614d8f2f1f89f 7290 kind=1
+module meta meta.wasm sha256:c87613814f435df7e2cdfb5bb5c37ca01182aed771de4a3710a316f58f616832 733 kind=0
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "vs.form-runtime/formCount"
-leaf fn 2 "values-equal"
-leaf fn 3 "greater-than"
-leaf fn 4 "tail"
-leaf fn 5 "vs.reader-host/keyword"
-leaf fn 6 "vs.kernel-collections/reader_accum_new"
-leaf fn 7 "vs.kernel-collections/reader_accum_push"
-leaf fn 8 "vs.form-runtime/isVector"
-leaf fn 9 "vs.form-runtime/isList"
-leaf fn 10 "vs.form-runtime/makeVector"
-leaf fn 11 "vs.macros/-wc-norm"
-leaf fn 12 "w"
-leaf fn 13 "vs.macros/-wc-comp"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.core/num-gt"
+leaf fn 5 "tail"
+leaf fn 6 "vs.reader-host/keyword"
+leaf fn 7 "vs.kernel-collections/reader_accum_new"
+leaf fn 8 "vs.kernel-collections/reader_accum_push"
+leaf fn 9 "vs.form-runtime/isVector"
+leaf fn 10 "vs.form-runtime/isList"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "vs.form-runtime/makeVector"
+leaf fn 13 "vs.macros/-wc-norm"
+leaf fn 14 "w"
+leaf fn 15 "vs.macros/-wc-comp"
+leaf meta 0 "vs.macros/-agg-byte-row"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-agg-byte-row"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01rg"
+leaf meta 10 "\x01lb"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc6
 inline vs.macros/-kw
 inline vs.macros/-make-vector
@@ -26,8 +46,5 @@ inline vs.macros/-vec3
 inline vs.macros/-vec4
 inline vs.macros/byterow-on?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-agg-byte-row" ["rg" "lb"] [1 :let "sd" [2 :if [3 :call "vs.macros/byterow-on?"] [4 :call "vs.macros/-fnth" [5 :var "rg"] [6 :const 6]] [7 :const nil]] [8 :let "kinds" [9 :call "vs.macros/-fnth" [10 :var "rg"] [11 :const 1]] [12 :let "k" [13 :call "vs.macros/-fnth" [14 :var "rg"] [15 :const 4]] [16 :if [17 :if [18 :any "no-axiom nil?"] [19 :const :false] [20 :if [21 :any "no-axiom ="] [22 :any "no-axiom >"] [23 :const :false]]] [24 :let "p" [25 :call "vs.macros/-fnth" [26 :var "sd"] [27 :const 0]] [28 :let "r" [29 :call "vs.macros/-wc-norm" [30 :call "vs.macros/-fnth" [31 :var "sd"] [32 :const 1]] [33 :call "vs.macros/-vec1" [34 :call "vs.macros/-kw" [35 :const :other]]] [36 :call "vs.macros/-vec4" [37 :var "k"] [38 :call "vs.macros/-fnth" [39 :var "sd"] [40 :const 4]] [41 :call "vs.macros/-fnth" [42 :var "sd"] [43 :const 5]] [44 :const 0]] [45 :const 0]] [46 :if [47 :any "no-axiom nil?"] [48 :const nil] [49 :call "vs.macros/-wc-comp" [50 :call "vs.macros/-fnth" [51 :var "r"] [52 :const 0]] [53 :call "vs.macros/-vec1" [54 :call "vs.macros/-vec2" [55 :any "no-axiom reader-symbol-name"] [56 :call "vs.macros/-vec3" [57 :call "vs.macros/-kw" [58 :const :other]] [59 :call "vs.macros/-fnth" [60 :var "lb"] [61 :const 2]] [62 :call "vs.macros/-fnth" [63 :var "lb"] [64 :const 3]]]]] [65 :call "vs.macros/-make-vector" [66 :call "vs.macros/-acc6" [67 :var "k"] [68 :call "vs.macros/-fnth" [69 :var "lb"] [70 :const 1]] [71 :call "vs.macros/-fnth" [72 :var "lb"] [73 :const 0]] [74 :call "vs.macros/-fnth" [75 :call "vs.macros/-fnth" [76 :var "rg"] [77 :const 0]] [78 :const 8]] [79 :call "vs.macros/-fnth" [80 :var "rg"] [81 :const 3]] [82 :call "vs.macros/-fnth" [83 :var "lb"] [84 :const 4]]]]]]]] [85 :const nil]]]]]]
-cost none :callee 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

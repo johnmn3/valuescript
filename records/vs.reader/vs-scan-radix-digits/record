@@ -2,16 +2,32 @@ vs-record 1
 name vs.reader/vs-scan-radix-digits
 source src/vs/reader.vs
 span sha256:81026ccd1d105c81be4129eea0746cffc83e4d74f347687d3067ea24e50570d0 907
-module fn fn.wasm sha256:e692196398581c993b7bcd2fb08cc0a341f95876cdc42228c420e9f520e64a46 1586 kind=1
+module fn fn.wasm sha256:26dc12e7476705550ffbd447c5c509ef2df8302685157e107a66ccdd1c342a47 2996 kind=1
+module meta meta.wasm sha256:1c97ed0014f5ff70f5eb14b7fa5070351acfbf53cedfdc18f5ea0c785fd892d3 695 kind=0
 leaf fn 0 "vs.reader/cursor-pos"
 leaf fn 1 "vs.reader/cursor-peek-byte"
-leaf fn 2 "greater-or-equal"
-leaf fn 3 "less-or-equal"
-leaf fn 4 "vs.reader/cursor-advance-byte"
-leaf fn 5 "vs.reader/cursor-slice"
+leaf fn 2 "vs.core/num-ge"
+leaf fn 3 "vs.core/num-le"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.reader/cursor-advance-byte"
+leaf fn 7 "vs.reader/cursor-slice"
+leaf fn 8 "lookup-value"
+leaf meta 0 "vs.reader/vs-scan-radix-digits"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-scan-radix-digits"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01reader"
+leaf meta 10 "\x01radix"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.reader/cursor-slice"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/vs-scan-radix-digits" ["reader" "radix"] [1 :let "start" [2 :call "vs.reader/cursor-pos" [3 :var "reader"]] [4 :let "_" [5 :loop [] [6 :let "b0" [7 :call "vs.reader/cursor-peek-byte" [8 :var "reader"]] [9 :let "d" [10 :if [11 :let "and__0" [12 :any "no-axiom >="] [13 :if [14 :var "and__0"] [15 :any "no-axiom <="] [16 :var "and__0"]]] [17 :any "no-axiom -"] [18 :if [19 :let "and__0'1" [20 :any "no-axiom >="] [21 :if [22 :var "and__0'1"] [23 :any "no-axiom <="] [24 :var "and__0'1"]]] [25 :any "no-axiom -"] [26 :if [27 :let "and__0'2" [28 :any "no-axiom >="] [29 :if [30 :var "and__0'2"] [31 :any "no-axiom <="] [32 :var "and__0'2"]]] [33 :any "no-axiom -"] [34 :const 999]]]] [35 :if [36 :any "no-axiom <"] [37 :let "_'1" [38 :call "vs.reader/cursor-advance-byte" [39 :var "reader"]] [40 :recur]] [41 :const nil]]]]] [42 :call "vs.reader/cursor-slice" [43 :var "reader"] [44 :var "start"] [45 :call "vs.reader/cursor-pos" [46 :var "reader"]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

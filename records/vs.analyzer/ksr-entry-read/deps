@@ -1,7 +1,13 @@
->=
+clojure.core/merge
 form-nth
+list
 vs.analyzer/ksr-entry-chain
 vs.analyzer/ksr-materialize
 vs.analyzer/ksr-path-prefix?
 vs.analyzer/ksr-slot-idx
+vs.core/num-ge
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

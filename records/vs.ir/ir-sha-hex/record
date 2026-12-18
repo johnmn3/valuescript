@@ -3,12 +3,27 @@ name vs.ir/ir-sha-hex
 source src/vs/ir.vs
 span sha256:42b96de2c4d36d28457d4f08467bcb269accb6d9e968ea0718804bed0c78e257 110
 module fn fn.wasm sha256:c7f2da1821c8bfe17105afab60b186b35e82d2928c4cfc7e4bde47781db3da79 422 kind=1
+module meta meta.wasm sha256:d07eb9e0cb072b10d289888749560b37b298b3e989afabd364b925437066bf42 739 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "length"
 leaf fn 2 "vs.ir/-ir-sha256-hex"
+leaf meta 0 "vs.ir/ir-sha-hex"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.ir"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ir-sha-hex"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the buffer's bytes, sha256, lowercase hex."
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01buf"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "zipmap"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :string]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.ir/ir-sha-hex" ["buf"] [1 :call "vs.ir/-ir-sha256-hex" [2 :var "buf"] [3 :any "op interop-prop"]]]
-cost none :any 3
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

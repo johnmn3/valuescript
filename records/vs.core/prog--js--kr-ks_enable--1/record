@@ -1,12 +1,24 @@
 vs-record 1
 name vs.core/prog--js--kr-ks_enable--1
 source src/vs/core.vs
-span sha256:f33f46bdaf12ebfeccc9a38f3d04a602919c1cf553d7fb8645a809f6b0f7f703 65
+span sha256:082153d6a1fe6362335d58905ee3aa8d0fb57529a5815b3a25a12b4e553a646f 73
 module fn fn.wasm sha256:19d09db064ae148973659262c7cd66b52cb9c8d0976e46ed66cf962bbbdd74fc 351 kind=1
+module meta meta.wasm sha256:e6f3d7a9306b72d50c9b3756dc83946211ac9bac61d4e32857c5d1a9c82ed046 686 kind=0
 leaf fn 0 "vs.core/rt-ks-enable"
+leaf meta 0 "vs.core/prog--js--kr-ks_enable--1"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--js--kr-ks_enable--1"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01gak-off"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-ks-enable"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--js--kr-ks_enable--1" ["gak-off"] [1 :any "no-axiom vs.core/rt-ks-enable"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

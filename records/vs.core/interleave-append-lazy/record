@@ -1,9 +1,10 @@
 vs-record 1
 name vs.core/interleave-append-lazy
 source src/vs/core.vs
-span sha256:b58fc59864574ae89bd950dd2e8bcb64c1e4a8fb48c38d8de4455696c62fc40d 542
+span sha256:fe6276290321104710474beec8858866a7c5a0bb1fe2557171873a4eac805f31 558
 module fn fn.wasm sha256:c9d1de70a787155c27d3064828b2267c22484825518f76708759a43292519641 435 kind=1
 module clo-18b9b514495ac1ec clo-18b9b514495ac1ec.wasm sha256:6dc0639861c9dfc1df68c9fcd404614a9bafc4639ab8b120feb5a8c958dcb9ad 2051 kind=1 cid=clo-18b9b514495ac1ec capc=2 argc=0
+module meta meta.wasm sha256:d3905fef5476f327412f3db775a8676e93c5c689869bc6f6d509418342c69e62 686 kind=0
 leaf fn 0 "clo-18b9b514495ac1ec"
 leaf fn 1 "vs.core/lazy-seq*"
 leaf clo-18b9b514495ac1ec 0 "vs.core/vs-seq"
@@ -21,11 +22,23 @@ leaf clo-18b9b514495ac1ec 11 "vs.core/vs-first"
 leaf clo-18b9b514495ac1ec 12 "vs.core/cons-rest"
 leaf clo-18b9b514495ac1ec 13 "vs.core/interleave-append-lazy"
 leaf clo-18b9b514495ac1ec 14 "vs.core/cons-cell"
+leaf meta 0 "vs.core/interleave-append-lazy"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01interleave-append-lazy"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/node-seq
 inline vs.core/vs-lazy-seq
 type 1 [:fn [[[:any :call-any] [:any :call-any]] [:any [:no-summary "vs.core/frame-create"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/interleave-append-lazy" ["a" "b"] [1 :any "no-axiom vs.core/vs-lazy-seq"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

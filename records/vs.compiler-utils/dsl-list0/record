@@ -3,10 +3,24 @@ name vs.compiler-utils/dsl-list0
 source src/vs/compiler_utils.vs
 span sha256:ae7d18c1ccc7d49b27eff14acec6954b4987147dc7ad01cce8916de6f4105ff5 70
 module fn fn.wasm sha256:32606eeab898efc82fdbeb2829628737a4233a8741a413d7e777e1677e35a63a 346 kind=1
+module meta meta.wasm sha256:44b8d473edd05f7d9b9be4d589fe65b50d5e9bdaba454b5ba5598114e33a5a3d 723 kind=0
 leaf fn 0 "vs.core/rt-flist0"
+leaf meta 0 "vs.compiler-utils/dsl-list0"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.compiler-utils"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01dsl-list0"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "the empty list form ()"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "zipmap"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-flist0"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.compiler-utils/dsl-list0" [] [1 :any "no-axiom vs.core/rt-flist0"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

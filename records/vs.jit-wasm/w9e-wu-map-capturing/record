@@ -2,30 +2,46 @@ vs-record 1
 name vs.jit-wasm/w9e-wu-map-capturing
 source src/vs/jit_wasm.vs
 span sha256:c7c9f1fd8107df4ad32f8b2bd16d002703dcd752b110e293ca6ee4627499540e 765
-module fn fn.wasm sha256:431d6d57a2d83e5964f0a81ddf5831db9b431663a3a9d2c1d6ad7231a34fe0ed 3805 kind=1
+module fn fn.wasm sha256:822cab69fff21fe88b99ceaa613139a3e4eb3cb6b8be66730f89d7c3e80ca955 7936 kind=1
+module meta meta.wasm sha256:5c6efe98315a0682611bba1aa1ea7bfcd4ee0ea8af825f78e8cc4cbb55de325c 696 kind=0
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.jit-wasm/ir-node-shape-index"
-leaf fn 4 "greater-or-equal"
-leaf fn 5 "fn"
-leaf fn 6 "vs.jit-wasm/-u5-symref-name-slab"
-leaf fn 7 "args"
-leaf fn 8 ""
-leaf fn 9 "vs.jit-wasm/-ir-slab-unbox-form"
-leaf fn 10 "slot"
-leaf fn 11 "vs.jit-wasm/w7i-refs-slot?"
-leaf fn 12 "vs.jit-wasm/w7i-pure-cap?"
-leaf fn 13 "vs.core/rt-vec-lit"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.jit-wasm/ir-node-shape-index"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "fn"
+leaf fn 7 "vs.jit-wasm/-u5-symref-name-slab"
+leaf fn 8 "args"
+leaf fn 9 ""
+leaf fn 10 "vs.jit-wasm/-ir-slab-unbox-form"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "slot"
+leaf fn 13 "vs.jit-wasm/w7i-refs-slot?"
+leaf fn 14 "vs.jit-wasm/w7i-pure-cap?"
+leaf fn 15 "vs.core/rt-vec-lit"
+leaf meta 0 "vs.jit-wasm/w9e-wu-map-capturing"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w9e-wu-map-capturing"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01fn-"
+leaf meta 10 "\x01pslot"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-wsrn
 inline vs.jit-wasm/ir-count
+inline vs.jit-wasm/ir-nth
 inline vs.jit-wasm/ir-type-key
 inline vs.jit-wasm/w7i-is-el?
 inline vs.jit-wasm/w9e-none?
 inline vs.jit-wasm/w9e-wu-map-obj
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:or :nil [:tuple :long [:any :ambiguous] :nil :nil [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w9e-wu-map-capturing" ["fn-" "pslot"] [1 :let "body" [2 :call "vs.jit-wasm/ir-get" [3 :var "fn-"] [4 :const :other]] [5 :if [6 :any "no-axiom not"] [7 :const nil] [8 :let "gfn" [9 :call "vs.jit-wasm/ir-get" [10 :var "body"] [11 :const :other]] [12 :if [13 :any "no-axiom not"] [14 :const nil] [15 :let "gname" [16 :call "vs.jit-wasm/-wsrn" [17 :var "gfn"]] [18 :let "ba" [19 :call "vs.jit-wasm/ir-get" [20 :var "body"] [21 :const :other]] [22 :if [23 :any "no-axiom ="] [24 :const nil] [25 :if [26 :any "no-axiom not"] [27 :const nil] [28 :let "a0" [29 :call "vs.jit-wasm/ir-nth" [30 :var "ba"] [31 :const 0]] [32 :let "a1" [33 :call "vs.jit-wasm/ir-nth" [34 :var "ba"] [35 :const 1]] [36 :if [37 :call "vs.jit-wasm/w7i-is-el?" [38 :var "a0"] [39 :var "pslot"]] [40 :if [41 :if [42 :call "vs.jit-wasm/w7i-refs-slot?" [43 :var "a1"] [44 :var "pslot"]] [45 :const :false] [46 :call "vs.jit-wasm/w7i-pure-cap?" [47 :var "a1"]]] [48 :call "vs.jit-wasm/w9e-wu-map-obj" [49 :const 3] [50 :var "gname"] [51 :const nil] [52 :const nil] [53 :var "a1"]] [54 :const nil]] [55 :const nil]]]]]]]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

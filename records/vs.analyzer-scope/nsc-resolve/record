@@ -2,19 +2,33 @@ vs-record 1
 name vs.analyzer-scope/nsc-resolve
 source src/vs/analyzer_scope.vs
 span sha256:dd5fe75e21da51189f79bf20155151229bad8499a83f24c3b417b50320d9a598 120
-module fn fn.wasm sha256:19eae31b08af92d2d2f63dc7958702f508985cdc701220f1c0a60350c0d99802 777 kind=1
+module fn fn.wasm sha256:8507c67e769f73ca8e5faa15de73706709c01d01a9401d009a26437c21c4ad9b 869 kind=1
+module meta meta.wasm sha256:836be95c4caecdbdc98a4ca78a0ab1f59e758a1a95b73efd9af8d49a46aa9a24 687 kind=0
 leaf fn 0 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 1 "vs.analyzer-scope/ns-context-abs"
-leaf fn 2 "nsc: not an NsContext (no NSCTX)"
-leaf fn 3 "ex-info"
-leaf fn 4 "throw-error"
-leaf fn 5 "/"
-leaf fn 6 "str"
-leaf fn 7 "vs.analyzer-scope/nsc-resolve-refer"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "nsc: not an NsContext (no NSCTX)"
+leaf fn 4 "ex-info"
+leaf fn 5 "throw-error"
+leaf fn 6 "/"
+leaf fn 7 "str"
+leaf fn 8 "vs.analyzer-scope/nsc-resolve-refer"
+leaf meta 0 "vs.analyzer-scope/nsc-resolve"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer-scope"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01nsc-resolve"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ns"
+leaf meta 10 "\x01sym"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer-scope/nsc-name
 type 1 [:all [t0] [] [:fn [[t0 :string] [:any [:no-summary "vs.analyzer-scope/frame-slot-string"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer-scope/nsc-resolve" ["ns" "sym"] [1 :if [2 :call "vs.analyzer-scope/nsc-defs-has?" [3 :var "ns"] [4 :var "sym"]] [5 :any "no-axiom str"] [6 :call "vs.analyzer-scope/nsc-resolve-refer" [7 :var "ns"] [8 :var "sym"]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

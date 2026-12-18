@@ -1,17 +1,29 @@
 vs-record 1
 name vs.core/prog-h-state-take
 source src/vs/core.vs
-span sha256:2f031cfb3ebd402a38e9ae69c134759bb2b4bb09a57ff0c9c9a2ca9c888c596f 145
+span sha256:8105455a9f7df8138a728a469dcb9b470cbfdbb57e65fe60842d74a07194154c 161
 module fn fn.wasm sha256:aaa35821b07cc476f9c0403c5b8a8b2695b2830ae8d516ade1bf27ad56a02280 668 kind=1
+module meta meta.wasm sha256:3040da45ca6c3fdf44f3eff6d6c36de6d8ff42098834eb4fbc208ffccce15af9 664 kind=0
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "vs.core/-volatile?"
 leaf fn 2 "js/kr.runtime_deref"
 leaf fn 3 "vs.core/rt-atom-peek"
 leaf fn 4 "vs.core/rt-atom-mark!"
+leaf meta 0 "vs.core/prog-h-state-take"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-state-take"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/-atom-or-volatile?
 type 1 [:all [t0] [] [:fn [[t0] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-state-take" ["a"] [1 :let "old" [2 :if [3 :any "no-axiom vs.core/-atom-or-volatile?"] [4 :any "op call"] [5 :any "no-axiom vs.core/rt-atom-peek"]] [6 :let "_" [7 :any "no-axiom vs.core/rt-atom-mark!"] [8 :var "old"]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

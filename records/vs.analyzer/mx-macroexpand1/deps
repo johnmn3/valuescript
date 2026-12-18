@@ -1,8 +1,8 @@
-=
->
+clojure.core/merge
 form-count
 form-list?
 form-nth
+list
 nil?
 not
 reader-symbol-name
@@ -14,6 +14,12 @@ vs.analyzer/mx-core-ns?
 vs.analyzer/mx-defmacro-expansion
 vs.analyzer/mx-expand
 vs.analyzer/mx-macro-for-head
+vs.core/num-equals
+vs.core/num-gt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/builtin-macro-form?
 vs.macros/cond-core

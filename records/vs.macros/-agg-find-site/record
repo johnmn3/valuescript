@@ -2,25 +2,42 @@ vs-record 1
 name vs.macros/-agg-find-site
 source src/vs/macros.vs
 span sha256:c853c69d077e041c441ee3a481da94fc05663339836c45e618b33e8e948d9b5b 782
-module fn fn.wasm sha256:c25f8c3ad77c8831a35a34d447aaa343ce29a4a9ee51bb2c69030635071927a8 3764 kind=1
+module fn fn.wasm sha256:e64271fd010f6bb30aa454c251a6d037d3b3e5c6230451b069da5873d5a57d07 6673 kind=1
+module meta meta.wasm sha256:b710f4d2db5a24d222defa3cc43468b416dd7ae30c7ae89d67134b0a802dff05 721 kind=0
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.form-runtime/formCount"
-leaf fn 2 "vs.macros/-fnth"
-leaf fn 3 "reduce"
-leaf fn 4 "vs.macros/-strict-eq"
-leaf fn 5 "values-equal"
-leaf fn 6 "vs.kernel-collections/reader_accum_new"
-leaf fn 7 "vs.kernel-collections/reader_accum_push"
-leaf fn 8 "vs.form-runtime/isVector"
-leaf fn 9 "vs.form-runtime/makeVector"
-leaf fn 10 "persistent!"
-leaf fn 11 "vs.macros/-agg-find-site"
+leaf fn 2 "vs.core/num-gt"
+leaf fn 3 "vs.macros/-fnth"
+leaf fn 4 "reduce"
+leaf fn 5 "vs.macros/-strict-eq"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-equals"
+leaf fn 8 "vs.kernel-collections/reader_accum_new"
+leaf fn 9 "vs.kernel-collections/reader_accum_push"
+leaf fn 10 "vs.form-runtime/isVector"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "vs.form-runtime/makeVector"
+leaf fn 13 "persistent!"
+leaf fn 14 "vs.macros/-agg-find-site"
+leaf meta 0 "vs.macros/-agg-find-site"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-agg-find-site"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "\x02:private"
+leaf meta 12 "zipmap"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-agg-head-any
 inline vs.macros/-val-eq
 inline vs.macros/-vec2
 type 1 [:all [t0 t1 t2] [[:Join t0 :nil t1] [:Join t1 :nil t2]] [:fn [[[:any [:interop "undefined"]]] [:or :nil t0]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/-agg-find-site" ["f"] [1 :if [2 :call "vs.form-runtime/isList" [3 :var "f"]] [4 :let "h" [5 :call "vs.macros/-agg-head-any" [6 :var "f"]] [7 :let "n" [8 :call "vs.form-runtime/formCount" [9 :var "f"]] [10 :if [11 :let "and__0" [12 :call "vs.macros/-val-eq" [13 :var "h"] [14 :const :other]] [15 :if [16 :var "and__0"] [17 :any "no-axiom ="] [18 :var "and__0"]]] [19 :call "vs.macros/-vec2" [20 :var "f"] [21 :const :false]] [22 :if [23 :let "and__0'1" [24 :call "vs.macros/-val-eq" [25 :var "h"] [26 :const :other]] [27 :if [28 :var "and__0'1"] [29 :any "no-axiom ="] [30 :var "and__0'1"]]] [31 :let "in" [32 :call "vs.macros/-agg-find-site" [33 :call "vs.macros/-fnth" [34 :var "f"] [35 :const 1]]] [36 :if [37 :any "no-axiom nil?"] [38 :const nil] [39 :call "vs.macros/-vec2" [40 :call "vs.macros/-fnth" [41 :var "in"] [42 :const 0]] [43 :const :true]]]] [44 :loop [["i" [45 :const 0]]] [46 :if [47 :any "no-axiom <"] [48 :let "r" [49 :call "vs.macros/-agg-find-site" [50 :call "vs.macros/-fnth" [51 :var "f"] [52 :var "i"]]] [53 :if [54 :any "no-axiom nil?"] [55 :recur [56 :any "no-axiom +"]] [57 :var "r"]]] [58 :const nil]]]]]]] [59 :if [60 :call "vs.form-runtime/isVector" [61 :var "f"]] [62 :let "n'1" [63 :call "vs.form-runtime/formCount" [64 :var "f"]] [65 :loop [["i'1" [66 :const 0]]] [67 :if [68 :any "no-axiom <"] [69 :let "r'1" [70 :call "vs.macros/-agg-find-site" [71 :call "vs.macros/-fnth" [72 :var "f"] [73 :var "i'1"]]] [74 :if [75 :any "no-axiom nil?"] [76 :recur [77 :any "no-axiom +"]] [78 :var "r'1"]]] [79 :const nil]]]] [80 :const nil]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,25 +2,46 @@ vs-record 1
 name vs.cost.infer/s-split
 source src/vs/cost/infer.vs
 span sha256:f60f41892cbc288d34d53355d9a1bb47c702906413b8e5a4e01bbd39ddd62e35 801
-module fn fn.wasm sha256:ef6509fa37639503852a371a8574348a013271a57520ea479ce2ccc558c0c8f9 2669 kind=1
-leaf fn 0 "count"
-leaf fn 1 "subs"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.core/rt-vec-lit"
-leaf fn 4 "less-than"
-leaf fn 5 "conj"
-leaf fn 6 ""
-leaf fn 7 "nth"
-leaf fn 8 "vs.core/rt-supersede"
-leaf fn 9 "vs.core/rt-lng-bits"
-leaf fn 10 "vs.core/num-double"
+module fn fn.wasm sha256:0540c321fceec776a220781e5741c6c8ef2394510857624628ea502cc230703c 5470 kind=1
+module meta meta.wasm sha256:61a53343c66cd7c215a1c2ef61ece913bed7cca364f8e26aaa3b47a6425ad04a 980 kind=0
+leaf fn 0 "vs.core/rt-count-raw"
+leaf fn 1 "vs.core/char-count"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/rt-text-subs3"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "vs.core/rt-vec-lit"
+leaf fn 6 "vs.core/rt-text-subs2"
+leaf fn 7 "conj"
+leaf fn 8 ""
+leaf fn 9 "nth"
+leaf fn 10 "vs.core/rt-supersede"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "vs.core/num-dec"
+leaf fn 13 "vs.core/num-double"
+leaf meta 0 "vs.cost.infer/s-split"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.cost.infer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01s-split"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:doc"
+leaf meta 9 "s cut at each one-character ch, as clojure.string/split cuts at a one-character pattern: at most `limit` parts\x0a   when limit > 0; limit 0, every part, trailing empty parts dropped; no ch in s, [s]"
+leaf meta 10 "\x02:arglists"
+leaf meta 11 "\x01s"
+leaf meta 12 "\x01ch"
+leaf meta 13 "\x01limit"
+leaf meta 14 "vs.core/rt-vec-lit"
+leaf meta 15 "\x02:private"
+leaf meta 16 "zipmap"
+leaf meta 17 "list"
+leaf meta 18 "merge"
+leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.cost.infer/s-index
 inline vs.cost.infer/v-take
-type 1 [:all [t0 t1] [[:Num t1]] [:fn [[:string t0 t1] [:vec :string]]]]
+type 1 [:all [t0 t1 t2 t3] [[:Counted t0] [:Join [:tuple t0] [:vec [:any [:no-summary "vs.core/rt-text-subs3"]]] t3] [:Num t2]] [:fn [[t0 t1 t2] t3]]]
 typed 0 any,any,long>any fn$t0
 typed 1 any,any,double>any fn$t1
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.cost.infer/s-split" ["s" "ch" "limit"] [1 :if [2 :any "no-axiom nil?"] [3 :op "vector" ["any"] [4 :var "s"]] [5 :let "n" [6 :any "no-axiom count"] [7 :let "parts" [8 :loop [["i" [9 :const 0]] ["start" [10 :const 0]] ["out" [11 :op "vector" []]]] [12 :if [13 :let "and__0" [14 :any "no-axiom <"] [15 :if [16 :var "and__0"] [17 :any "no-axiom ="] [18 :var "and__0"]]] [19 :any "conj-receiver"] [20 :if [21 :any "no-axiom >="] [22 :any "conj-receiver"] [23 :if [24 :any "no-axiom ="] [25 :recur [26 :any "no-axiom inc"] [27 :any "no-axiom inc"] [28 :any "conj-receiver"]] [29 :recur [30 :any "no-axiom inc"] [31 :var "start"] [32 :var "out"]]]]]] [33 :if [34 :any "no-axiom <"] [35 :var "parts"] [36 :call "vs.cost.infer/v-take" [37 :var "parts"] [38 :loop [["k" [39 :any "no-axiom count"]]] [40 :if [41 :let "and__0'1" [42 :any "no-axiom <"] [43 :if [44 :var "and__0'1"] [45 :any "no-axiom ="] [46 :var "and__0'1"]]] [47 :recur [48 :any "no-axiom dec"]] [49 :var "k"]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,40 +1,60 @@
 vs-record 1
 name vs.core/prog-h-fmt-check
 source src/vs/core.vs
-span sha256:aeb3ff1731c9211539ec3602415c94a3efb9c414aac820fcdeda9bbe7a39cf54 2131
-module fn fn.wasm sha256:549a9b4155f300de9d99b13e62a9c8e69e8445de8032e9a5dfa64e983fca877e 5694 kind=1
+span sha256:dd26416acb36edcd1d121a2ebc9b6224301b3f6be9f7a18d65aa07515c816f89 2139
+module fn fn.wasm sha256:f7eaadd4951cbf0b1e051d8031150cd6067d89e172464f2415db28a24692a25f 13295 kind=1
+module meta meta.wasm sha256:bbbdec0c0d94822295d40e4c41d83300392eb7616760f7466d3d03afb71a28ee 663 kind=0
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/prog--bit-and--2"
-leaf fn 2 "values-equal"
-leaf fn 3 "vs.core/rt-str1"
-leaf fn 4 "java.util."
-leaf fn 5 "IllegalFormatPrecisionException"
-leaf fn 6 "vs.core/rt-scat"
-leaf fn 7 "vs.core/prog-h-throwable"
-leaf fn 8 "\x02:precision"
-leaf fn 9 "vs.core/rt-passoc"
-leaf fn 10 "throw-error"
-leaf fn 11 "vs.core/prog-h-fmt-dt?"
-leaf fn 12 "vs.core/prog-h-fmt-bad-flag"
-leaf fn 13 "vs.core/prog-h-fmt-spec-str"
-leaf fn 14 "MissingFormatWidthException"
-leaf fn 15 "\x02:formatSpecifier"
-leaf fn 16 "t"
-leaf fn 17 "vs.core/rt-char-of-code"
-leaf fn 18 "Conversion = '"
-leaf fn 19 "'"
-leaf fn 20 "UnknownFormatConversionException"
-leaf fn 21 "\x02:conversion"
-leaf fn 22 "vs.core/prog-h-fmt-flags-str"
-leaf fn 23 "Conversion = "
-leaf fn 24 ", Flags = "
-leaf fn 25 "FormatFlagsConversionMismatchException"
-leaf fn 26 "\x02:flags"
-leaf fn 27 "vs.core/prog-h-fmt-check-numeric"
-leaf fn 28 "Flags = '"
-leaf fn 29 "IllegalFormatFlagsException"
-leaf fn 30 "IllegalFormatWidthException"
-leaf fn 31 "\x02:width"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "vs.core/num-gt"
+leaf fn 6 "vs.core/num-ge"
+leaf fn 7 "vs.core/rt-str1"
+leaf fn 8 "java.util."
+leaf fn 9 "IllegalFormatPrecisionException"
+leaf fn 10 "vs.core/rt-scat"
+leaf fn 11 "vs.core/prog-h-throwable"
+leaf fn 12 "\x02:precision"
+leaf fn 13 "vs.core/rt-passoc"
+leaf fn 14 "throw-error"
+leaf fn 15 "vs.core/prog-h-fmt-dt?"
+leaf fn 16 "vs.core/prog-h-fmt-bad-flag"
+leaf fn 17 "vs.core/num-lt"
+leaf fn 18 "vs.core/prog-h-fmt-spec-str"
+leaf fn 19 "MissingFormatWidthException"
+leaf fn 20 "\x02:formatSpecifier"
+leaf fn 21 "t"
+leaf fn 22 "vs.core/rt-char-of-code"
+leaf fn 23 "Conversion = '"
+leaf fn 24 "'"
+leaf fn 25 "UnknownFormatConversionException"
+leaf fn 26 "\x02:conversion"
+leaf fn 27 "vs.core/prog-h-fmt-flags-str"
+leaf fn 28 "Conversion = "
+leaf fn 29 ", Flags = "
+leaf fn 30 "FormatFlagsConversionMismatchException"
+leaf fn 31 "\x02:flags"
+leaf fn 32 "vs.core/prog-h-fmt-check-numeric"
+leaf fn 33 "Flags = '"
+leaf fn 34 "IllegalFormatFlagsException"
+leaf fn 35 "IllegalFormatWidthException"
+leaf fn 36 "\x02:width"
+leaf meta 0 "vs.core/prog-h-fmt-check"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-fmt-check"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01sp"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-fmt-bad-flags
 inline vs.core/prog-h-fmt-bad-precision
 inline vs.core/prog-h-fmt-bad-width
@@ -45,8 +65,5 @@ inline vs.core/prog-h-fmt-missing-width
 inline vs.core/prog-h-fmt-sp
 inline vs.core/prog-h-fmt-unknown
 type 1 [:all [t0] [] [:fn [[t0] t0]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-fmt-check" ["sp"] [1 :let "f" [2 :any "no-axiom vs.core/prog-h-fmt-sp"] [3 :let "w" [4 :any "no-axiom vs.core/prog-h-fmt-sp"] [5 :let "p" [6 :any "no-axiom vs.core/prog-h-fmt-sp"] [7 :let "c" [8 :any "no-axiom vs.core/prog-h-fmt-sp"] [9 :let "dt" [10 :any "no-axiom vs.core/prog-h-fmt-sp"] [11 :let "cc" [12 :if [13 :any "no-axiom vs.core/prog-h-fmt-has?"] [14 :any "no-axiom -"] [15 :var "c"]] [16 :if [17 :any "no-axiom >"] [18 :if [19 :any "no-axiom >="] [20 :any "no-axiom vs.core/prog-h-fmt-bad-precision"] [21 :if [22 :any "no-axiom vs.core/prog-h-fmt-dt?"] [23 :let "_" [24 :any "no-axiom vs.core/prog-h-fmt-bad-flag"] [25 :if [26 :if [27 :any "no-axiom <"] [28 :any "no-axiom vs.core/prog-h-fmt-has?"] [29 :const :false]] [30 :any "no-axiom vs.core/prog-h-fmt-missing-width"] [31 :var "sp"]]] [32 :any "no-axiom vs.core/prog-h-fmt-unknown"]]] [33 :if [34 :if [35 :any "no-axiom ="] [36 :const :true] [37 :if [38 :any "no-axiom ="] [39 :const :true] [40 :any "no-axiom ="]]] [41 :let "_'1" [42 :if [43 :if [44 :any "no-axiom ="] [45 :const :false] [46 :any "no-axiom vs.core/prog-h-fmt-has?"]] [47 :any "no-axiom vs.core/prog-h-fmt-mismatch"] [48 :var "sp"]] [49 :let "_'2" [50 :if [51 :if [52 :any "no-axiom <"] [53 :any "no-axiom vs.core/prog-h-fmt-has?"] [54 :const :false]] [55 :any "no-axiom vs.core/prog-h-fmt-missing-width"] [56 :var "sp"]] [57 :any "no-axiom vs.core/prog-h-fmt-bad-flag"]]] [58 :if [59 :any "no-axiom ="] [60 :if [61 :any "no-axiom >="] [62 :any "no-axiom vs.core/prog-h-fmt-bad-precision"] [63 :let "_'3" [64 :any "no-axiom vs.core/prog-h-fmt-bad-flag"] [65 :if [66 :if [67 :any "no-axiom <"] [68 :any "no-axiom vs.core/prog-h-fmt-has?"] [69 :const :false]] [70 :any "no-axiom vs.core/prog-h-fmt-missing-width"] [71 :var "sp"]]]] [72 :if [73 :if [74 :any "no-axiom ="] [75 :const :true] [76 :if [77 :any "no-axiom ="] [78 :const :true] [79 :any "no-axiom ="]]] [80 :let "_'4" [81 :any "no-axiom vs.core/prog-h-fmt-check-numeric"] [82 :if [83 :any "no-axiom >="] [84 :any "no-axiom vs.core/prog-h-fmt-bad-precision"] [85 :any "no-axiom vs.core/prog-h-fmt-bad-flag"]]] [86 :if [87 :if [88 :any "no-axiom ="] [89 :const :true] [90 :if [91 :any "no-axiom ="] [92 :const :true] [93 :if [94 :any "no-axiom ="] [95 :const :true] [96 :any "no-axiom ="]]]] [97 :let "_'5" [98 :any "no-axiom vs.core/prog-h-fmt-check-numeric"] [99 :any "no-axiom vs.core/prog-h-fmt-bad-flag"]] [100 :if [101 :any "no-axiom ="] [102 :if [103 :any "no-axiom >="] [104 :any "no-axiom vs.core/prog-h-fmt-bad-precision"] [105 :if [106 :if [107 :any "no-axiom ="] [108 :const :false] [109 :if [110 :any "no-axiom ="] [111 :const :false] [112 :const :true]]] [113 :any "no-axiom vs.core/prog-h-fmt-bad-flags"] [114 :if [115 :if [116 :any "no-axiom <"] [117 :any "no-axiom vs.core/prog-h-fmt-has?"] [118 :const :false]] [119 :any "no-axiom vs.core/prog-h-fmt-missing-width"] [120 :var "sp"]]]] [121 :if [122 :any "no-axiom >="] [123 :any "no-axiom vs.core/prog-h-fmt-bad-precision"] [124 :if [125 :any "no-axiom >="] [126 :any "no-axiom vs.core/prog-h-fmt-bad-width"] [127 :if [128 :any "no-axiom ="] [129 :var "sp"] [130 :any "no-axiom vs.core/prog-h-fmt-bad-flags"]]]]]]]]]]]]]]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,18 +1,31 @@
 vs-record 1
 name vs.core/prog-h-repl-match?
 source src/vs/core.vs
-span sha256:83819821213940a4ff0df4a7bd9054297b2890e92512c8858ae9a6b88f7c348e 136
+span sha256:c1a1daa83f84d034539f3726690bb0ef26180508639240e9d946a95df2da2deb 168
 module fn fn.wasm sha256:29acae0b838f23c7a21bcdfbbceaa69cbac6dbe5887d91dc1683a30d0b851edb 680 kind=1
+module meta meta.wasm sha256:cac3f0ae49f95787669484cdb12eb0f4c896c29dbf8030a1aa1f8ad04891092e 678 kind=0
 leaf fn 0 "vs.core/rt-regex?"
 leaf fn 1 "vs.core/rt-re-find"
 leaf fn 2 "vs.core/rt-truthy?"
 leaf fn 3 "vs.core/prog-h-str1"
 leaf fn 4 "vs.core/rt-str-find"
 leaf fn 5 "vs.core/rt-nil?"
+leaf meta 0 "vs.core/prog-h-repl-match?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-repl-match?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01p"
+leaf meta 10 "\x01s"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--re-find--2
 type 1 [:all [t0] [] [:fn [[[:any :call-any] t0] [:any [:no-summary "vs.core/rt-truthy?"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-repl-match?" ["p" "s"] [1 :if [2 :any "no-axiom vs.core/rt-regex?"] [3 :any "no-axiom vs.core/rt-truthy?"] [4 :any "no-axiom not"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

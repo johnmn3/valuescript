@@ -2,18 +2,30 @@ vs-record 1
 name vs.macros/m08-thrown-head?
 source src/vs/macros.vs
 span sha256:3ecdcc5d4afccde1516796a4cf874bdf3cb6fc2a82ee134926d9accc7943bdf8 313
-module fn fn.wasm sha256:cb0d9f18dfc6728d73524a352e5b4bff2e5c9386eff4e0f3ce255e26a2ab321c 1801 kind=1
+module fn fn.wasm sha256:0541c402a81bde70599098244a901e9aab6a66a3a0e4d9345ae62c22372f8649 1815 kind=1
+module meta meta.wasm sha256:fcb1688b58ab7c28fcd3992b474c48adfeab8c0aa19ce05326200d7448eefeaa 669 kind=0
 leaf fn 0 "vs.form-runtime/isList"
 leaf fn 1 "vs.form-runtime/formCount"
-leaf fn 2 "greater-or-equal"
+leaf fn 2 "vs.core/num-ge"
 leaf fn 3 "vs.macros/-fnth"
 leaf fn 4 "thrown?"
 leaf fn 5 "vs.macros/-strict-eq"
 leaf fn 6 "p"
+leaf meta 0 "vs.macros/m08-thrown-head?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01m08-thrown-head?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-val-eq
 type 1 [:all [t0] [] [:fn [[t0] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.macros/m08-thrown-head?" ["form"] [1 :let "and__0" [2 :call "vs.form-runtime/isList" [3 :var "form"]] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom >="] [8 :if [9 :var "and__1"] [10 :let "and__2" [11 :any "no-axiom reader-symbol?"] [12 :if [13 :var "and__2"] [14 :let "and__3" [15 :call "vs.macros/-val-eq" [16 :any "no-axiom reader-symbol-name"] [17 :const :other]] [18 :if [19 :var "and__3"] [20 :let "hns" [21 :any "no-axiom reader-symbol-ns"] [22 :let "or__0" [23 :any "no-axiom nil?"] [24 :if [25 :var "or__0"] [26 :var "or__0"] [27 :call "vs.macros/-val-eq" [28 :var "hns"] [29 :const :other]]]]] [30 :var "and__3"]]] [31 :var "and__2"]]] [32 :var "and__1"]]] [33 :var "and__0"]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,17 +2,33 @@ vs-record 1
 name vs.jit-wasm/w5-same-types?
 source src/vs/jit_wasm.vs
 span sha256:1a3bc1abd4a6b728dc15c1f126f4ce9862e77bdcd4cd610d3455a2abd4920c3a 117
-module fn fn.wasm sha256:57c9ad557d170d7503afb1204b0570b0ee0ba2f443e4fba3d7c831fce35029d0 2484 kind=1
-leaf fn 0 "values-equal"
-leaf fn 1 "vs.jit-wasm/-ACCB-TK"
-leaf fn 2 "lookup-value"
-leaf fn 3 "greater-or-equal"
-leaf fn 4 "vs.jit-wasm/emit-gap"
-leaf fn 5 "nth"
+module fn fn.wasm sha256:6c753c7db4fb277e93605b04d8aa499a835e9cd6dc61fa15f9bb9d5c49cc6144 7648 kind=1
+module meta meta.wasm sha256:ff2e23cd0f8bbf4da9fa08d20fe07ad94e74632c15ed42f251fa4ef66c687f28 690 kind=0
+leaf fn 0 "vs.jit-wasm/-ACCB-TK"
+leaf fn 1 "lookup-value"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-ge"
+leaf fn 5 "vs.jit-wasm/emit-gap"
+leaf fn 6 "nth"
+leaf fn 7 "vs.core/num-lt"
+leaf meta 0 "vs.jit-wasm/w5-same-types?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01w5-same-types?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01a"
+leaf meta 10 "\x01b"
+leaf meta 11 "\x01n"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vnth
 type 1 [:all [t0 t1 t2 t3 t4] [[:Seqable [:or :nil t0] t3] [:Seqable [:or :nil t1] t4]] [:fn [[[:or :nil t0] [:or :nil t1] t2] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/w5-same-types?" ["a" "b" "n"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :if [6 :any "no-axiom ="] [7 :recur [8 :any "no-axiom inc"]] [9 :const :false]] [10 :const :true]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

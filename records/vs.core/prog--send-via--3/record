@@ -3,10 +3,24 @@ name vs.core/prog--send-via--3
 source src/vs/core.vs
 span sha256:ddbc5429672957a92e410a010ff569470588084125828a71c947e820b4d38b7b 60
 module fn fn.wasm sha256:39b74c714139b8e8d60e53983789cf6f965f4fadd3818624fc59a76a20f5f54d 360 kind=1
+module meta meta.wasm sha256:abd455fc09a6f9b42028dd4a4944f5e60b557729f92a966326953d6e3c754784 689 kind=0
 leaf fn 0 "vs.core/prog-h-agent-send"
+leaf meta 0 "vs.core/prog--send-via--3"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--send-via--3"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01ex"
+leaf meta 10 "\x01a"
+leaf meta 11 "\x01f"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0 [:any :call-any] [:any [:no-summary "vs.core/rt-hof-at"]]] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--send-via--3" ["ex" "a" "f"] [1 :any "no-axiom vs.core/prog-h-agent-send"]]
-cost none :any 1
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

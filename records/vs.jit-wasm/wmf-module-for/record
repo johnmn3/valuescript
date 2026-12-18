@@ -1,37 +1,53 @@
 vs-record 1
 name vs.jit-wasm/wmf-module-for
 source src/vs/jit_wasm.vs
-span sha256:0ad49c09de02f66fb866a53bcfee06f500e9fc4a8521e4c55eee374bad791641 1143
-module fn fn.wasm sha256:823ce557f7af39f8e0b860153315e30118c1a0485b884036405dab0b4202d31f 1996 kind=1
+span sha256:65341a99cb133280fa7f01b7f65763492f858157daf14c7e0a35d825d706199b 1155
+module fn fn.wasm sha256:16ac17bef4250042313cde37c5b6e59ec1ce2be39ee33e8ca820d19c3e37b424 7428 kind=1
+module meta meta.wasm sha256:b35ec94ad1b608da20a846f69960db354ae6508fb66c13d25841deecc19db398 701 kind=0
 leaf fn 0 "vs.jit-wasm/wmf-all-native?"
 leaf fn 1 "vs.jit-wasm/emit-gap"
 leaf fn 2 "vs.jit-wasm/-vcount"
 leaf fn 3 "vs.jit.wasm-builder/header"
 leaf fn 4 "vs.jit-wasm/wmf-functypes"
 leaf fn 5 "vs.jit.wasm-builder/type-section-many"
-leaf fn 6 "vs.jit-wasm/-vconj"
-leaf fn 7 "vs.jit.wasm-builder/func-section-many"
-leaf fn 8 "vs.jit.wasm-builder/export-func-at"
-leaf fn 9 "vs.jit.wasm-builder/code-section-begin"
-leaf fn 10 "vs.jit-wasm/-vnth"
-leaf fn 11 "params"
-leaf fn 12 "vs.jit-wasm/ir-get"
-leaf fn 13 "vs.jit-wasm/ir-count"
-leaf fn 14 "vs.jit-wasm/w5-env-empty"
-leaf fn 15 "slot"
-leaf fn 16 "vs.jit-wasm/w5-env-put"
-leaf fn 17 "body"
-leaf fn 18 "vs.jit.wasm-builder/func-body-begin"
-leaf fn 19 "vs.jit-wasm/w5-emit-as"
-leaf fn 20 "vs.jit.wasm-builder/func-body-end"
-leaf fn 21 "vs.jit.wasm-builder/code-section-end"
-leaf fn 22 "\x02:emitted"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.jit-wasm/-vconj"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "vs.jit.wasm-builder/func-section-many"
+leaf fn 10 "vs.jit.wasm-builder/export-func-at"
+leaf fn 11 "vs.jit.wasm-builder/code-section-begin"
+leaf fn 12 "vs.jit-wasm/-vnth"
+leaf fn 13 "params"
+leaf fn 14 "vs.jit-wasm/ir-get"
+leaf fn 15 "vs.jit-wasm/ir-count"
+leaf fn 16 "vs.jit-wasm/w5-env-empty"
+leaf fn 17 "slot"
+leaf fn 18 "vs.jit-wasm/w5-env-put"
+leaf fn 19 "body"
+leaf fn 20 "vs.jit.wasm-builder/func-body-begin"
+leaf fn 21 "vs.jit-wasm/w5-emit-as"
+leaf fn 22 "vs.jit.wasm-builder/func-body-end"
+leaf fn 23 "vs.jit.wasm-builder/code-section-end"
+leaf fn 24 "\x02:emitted"
+leaf meta 0 "vs.jit-wasm/wmf-module-for"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.jit-wasm"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01wmf-module-for"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01mb"
+leaf meta 10 "\x01fns"
+leaf meta 11 "\x01entry-idx"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/w4-param-env
 inline vs.jit-wasm/wmf-typeidxs
-type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1] t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.jit-wasm/wmf-module-for" ["mb" "fns" "entry-idx"] [1 :if [2 :any "no-axiom not"] [3 :call "vs.jit-wasm/emit-gap"] [4 :let "k" [5 :call "vs.jit-wasm/-vcount" [6 :var "fns"]] [7 :let "_" [8 :call "vs.jit.wasm-builder/header" [9 :var "mb"]] [10 :let "_'1" [11 :call "vs.jit.wasm-builder/type-section-many" [12 :var "mb"] [13 :call "vs.jit-wasm/wmf-functypes" [14 :var "fns"]]] [15 :let "_'2" [16 :call "vs.jit.wasm-builder/func-section-many" [17 :var "mb"] [18 :call "vs.jit-wasm/wmf-typeidxs" [19 :var "k"]]] [20 :let "_'3" [21 :call "vs.jit.wasm-builder/export-func-at" [22 :var "mb"] [23 :var "entry-idx"]] [24 :let "_'4" [25 :let "cs" [26 :call "vs.jit.wasm-builder/code-section-begin" [27 :var "mb"] [28 :var "k"]] [29 :let "_'5" [30 :loop [["i" [31 :const 0]]] [32 :if [33 :any "no-axiom <"] [34 :let "_'6" [35 :let "f" [36 :call "vs.jit-wasm/-vnth" [37 :var "fns"] [38 :var "i"]] [39 :let "env" [40 :call "vs.jit-wasm/w4-param-env" [41 :var "f"] [42 :const 124]] [43 :let "body" [44 :call "vs.jit-wasm/ir-body" [45 :var "f"]] [46 :let "b" [47 :call "vs.jit.wasm-builder/func-body-begin" [48 :var "mb"] [49 :const 0]] [50 :let "_'7" [51 :call "vs.jit-wasm/w5-emit-as" [52 :var "mb"] [53 :var "body"] [54 :var "env"] [55 :const 124]] [56 :call "vs.jit.wasm-builder/func-body-end" [57 :var "mb"] [58 :var "b"]]]]]]] [59 :recur [60 :any "no-axiom inc"]]] [61 :const nil]]] [62 :call "vs.jit.wasm-builder/code-section-end" [63 :var "mb"] [64 :var "cs"]]]] [65 :const :kw]]]]]]]]]
-cost none :any 2
+type 1 [:all [t0 t1 t2] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t2]] [:fn [[[:or :nil t0] [:or :nil t1] :long] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,32 +1,44 @@
 vs-record 1
 name vs.analyzer/quote-meta-wrap
 source src/vs/analyzer.vs
-span sha256:9e677666f7f637c946fac440e2cbdf818a2e002d3f9d46d9a6002ac051ce0754 1499
-module fn fn.wasm sha256:98d6e5d40499b4639e75b02837019db54fe014109159814cd8e5060cfc1ab76e 3924 kind=1
+span sha256:7bab7843a99c53426e4648ff0d96d7ca400ea42107fcb5c76e27ba672627d78d 1655
+module fn fn.wasm sha256:b76ede7a35a67b72bfb22597c98284ace29290251c6faddd650f3cad0d8fd9b8 3762 kind=1
+module meta meta.wasm sha256:018e52adb846a736e2bd8e7a110c3d8b9e1720dc02ed3ee623e973767106b766 685 kind=0
 leaf fn 0 "vs.analyzer/form-set?"
 leaf fn 1 "vs.analyzer-scope/nsc-name"
-leaf fn 2 "vs.analyzer-scope/nsc-lang?"
-leaf fn 3 "vs.analyzer/quote-meta-nested?"
-leaf fn 4 "vs.analyzer/quote-meta-build"
-leaf fn 5 "vs.analyzer/reader-symbol-meta-form"
-leaf fn 6 "vs.analyzer/quote-meta-skip"
-leaf fn 7 "lookup-value"
-leaf fn 8 "deref"
-leaf fn 9 "reset!"
-leaf fn 10 "with-meta"
-leaf fn 11 "clojure.core"
-leaf fn 12 "vs.reader-host/sym"
-leaf fn 13 "quote"
-leaf fn 14 "vs.analyzer/reader-symbol"
-leaf fn 15 "vs.analyzer/accumulator-2"
-leaf fn 16 "vs.analyzer/make-list"
-leaf fn 17 "vs.analyzer/accumulator-3"
-leaf fn 18 "vs.analyzer/reader-form-meta-form"
+leaf fn 2 "vs.analyzer/quote-meta-nested?"
+leaf fn 3 "vs.analyzer/quote-meta-build"
+leaf fn 4 "vs.analyzer/reader-symbol-meta-form"
+leaf fn 5 "vs.analyzer/quote-meta-skip"
+leaf fn 6 "lookup-value"
+leaf fn 7 "deref"
+leaf fn 8 "reset!"
+leaf fn 9 "with-meta"
+leaf fn 10 "clojure.core"
+leaf fn 11 "vs.reader-host/sym"
+leaf fn 12 "quote"
+leaf fn 13 "vs.analyzer/reader-symbol"
+leaf fn 14 "vs.analyzer/accumulator-2"
+leaf fn 15 "vs.analyzer/make-list"
+leaf fn 16 "vs.analyzer/accumulator-3"
+leaf fn 17 "vs.analyzer/reader-form-meta-form"
+leaf meta 0 "vs.analyzer/quote-meta-wrap"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01quote-meta-wrap"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01datum"
+leaf meta 10 "\x01ns"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/quote-meta-coll?
 inline vs.analyzer/user-def-meta?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/quote-meta-wrap" ["datum" "ns"] [1 :if [2 :let "and__0" [3 :call "vs.analyzer/quote-meta-coll?" [4 :var "datum"]] [5 :if [6 :var "and__0"] [7 :let "and__1" [8 :call "vs.analyzer/user-def-meta?" [9 :var "ns"]] [10 :if [11 :var "and__1"] [12 :call "vs.analyzer/quote-meta-nested?" [13 :var "datum"]] [14 :var "and__1"]]] [15 :var "and__0"]]] [16 :call "vs.analyzer/quote-meta-build" [17 :var "datum"]] [18 :if [19 :let "and__0'1" [20 :any "no-axiom reader-symbol?"] [21 :if [22 :var "and__0'1"] [23 :let "and__1'1" [24 :call "vs.analyzer/user-def-meta?" [25 :var "ns"]] [26 :if [27 :var "and__1'1"] [28 :any "no-axiom not"] [29 :var "and__1'1"]]] [30 :var "and__0'1"]]] [31 :if [32 :any "dom deref"] [33 :let "_" [34 :any "dom reset!"] [35 :const nil]] [36 :let "_'1" [37 :any "dom reset!"] [38 :call "vs.analyzer/make-list" [39 :call "vs.analyzer/accumulator-3" [40 :call "vs.reader-host/sym" [41 :const :other] [42 :const :other]] [43 :call "vs.analyzer/make-list" [44 :call "vs.analyzer/accumulator-2" [45 :call "vs.analyzer/reader-symbol" [46 :const :other]] [47 :var "datum"]]] [48 :call "vs.analyzer/make-list" [49 :call "vs.analyzer/accumulator-2" [50 :call "vs.analyzer/reader-symbol" [51 :const :other]] [52 :call "vs.analyzer/reader-symbol-meta-form" [53 :var "datum"]]]]]]]] [54 :if [55 :let "and__0'2" [56 :let "or__0" [57 :any "no-axiom form-vector?"] [58 :if [59 :var "or__0"] [60 :var "or__0"] [61 :let "or__1" [62 :any "no-axiom form-map?"] [63 :if [64 :var "or__1"] [65 :var "or__1"] [66 :let "or__2" [67 :call "vs.analyzer/form-set?" [68 :var "datum"]] [69 :if [70 :var "or__2"] [71 :var "or__2"] [72 :any "no-axiom form-list?"]]]]]]] [73 :if [74 :var "and__0'2"] [75 :call "vs.analyzer/user-def-meta?" [76 :var "ns"]] [77 :var "and__0'2"]]] [78 :let "m" [79 :call "vs.analyzer/reader-form-meta-form" [80 :var "datum"]] [81 :if [82 :any "no-axiom nil?"] [83 :const nil] [84 :if [85 :any "dom deref"] [86 :let "_'2" [87 :any "dom reset!"] [88 :const nil]] [89 :let "_'3" [90 :any "dom reset!"] [91 :call "vs.analyzer/make-list" [92 :call "vs.analyzer/accumulator-3" [93 :call "vs.reader-host/sym" [94 :const :other] [95 :const :other]] [96 :call "vs.analyzer/make-list" [97 :call "vs.analyzer/accumulator-2" [98 :call "vs.analyzer/reader-symbol" [99 :const :other]] [100 :var "datum"]]] [101 :call "vs.analyzer/make-list" [102 :call "vs.analyzer/accumulator-2" [103 :call "vs.analyzer/reader-symbol" [104 :const :other]] [105 :var "m"]]]]]]]]] [106 :const nil]]]]]
-cost none :callee 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

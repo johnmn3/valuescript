@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/ses-root-def
+source src/vs/analyzer.vs
+span sha256:cf8c35e490449f3a0a8b9bbf88a518d6345703d4d5a1b975d20ea8764541b1ce 29
+module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
+module meta meta.wasm sha256:a9035a66260fcd7d0a95db7d33346a5ac5f3af93f0b068bac21c94642cec3f97 414 kind=0
+leaf value 0 "atom"
+leaf meta 0 "vs.analyzer/ses-root-def"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:atom :nil]
+layout none
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

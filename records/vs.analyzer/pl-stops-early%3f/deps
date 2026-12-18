@@ -1,0 +1,9 @@
+clojure.core/merge
+list
+vs.analyzer/f1-fn-lit-form?
+vs.analyzer/pl-mentions-reduced?
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
+vs.macros/defn-core

@@ -2,30 +2,44 @@ vs-record 1
 name vs.reader/vs-read-keyword
 source src/vs/reader.vs
 span sha256:a9eca3ce9751fe3d1bd0933e4168a24ccce75b759087ae5832c9b676da0330b2 646
-module fn fn.wasm sha256:e8b06fb9b72eae416ffe84e0a045336ea854b1972c1c3b73bff99737ed33955e 3741 kind=1
+module fn fn.wasm sha256:22bedf8eac33de8458947c94e69559d313232a4a29d19d122fab1f67a8269754 3930 kind=1
+module meta meta.wasm sha256:6a4087b64b093e4035b366f3aac68557c6b65832e2201872daadde273b785a0a 669 kind=0
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 "vs.reader/cursor-peek-byte"
-leaf fn 2 "values-equal"
+leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.reader/cursor-pos"
 leaf fn 4 "vs.reader/rc-mode"
 leaf fn 5 "lookup-value"
 leaf fn 6 "deref"
 leaf fn 7 "vs.reader/vs-token-end?"
-leaf fn 8 "Unexpected character: '"
-leaf fn 9 "vs.reader/cursor-peek"
-leaf fn 10 "'"
-leaf fn 11 "str"
-leaf fn 12 "vs.reader/reader-error!"
+leaf fn 8 "vs.reader/reader-error!"
+leaf fn 9 "Unexpected character: '"
+leaf fn 10 "vs.reader/cursor-peek"
+leaf fn 11 "'"
+leaf fn 12 "str"
 leaf fn 13 "vs.reader/cursor-slice"
-leaf fn 14 "count"
-leaf fn 15 "subs"
-leaf fn 16 "/"
-leaf fn 17 ":"
+leaf fn 14 "vs.core/rt-count-raw"
+leaf fn 15 "vs.core/char-count"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "vs.core/rt-text-subs3"
+leaf fn 18 "/"
+leaf fn 19 ":"
+leaf meta 0 "vs.reader/vs-read-keyword"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01vs-read-keyword"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01reader"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.reader/vs-read-token
 inline vs.reader/vs-token-slash
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "reader-keyword"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/vs-read-keyword" ["reader"] [1 :let "_" [2 :call "vs.reader/cursor-advance-byte" [3 :var "reader"]] [4 :if [5 :any "no-axiom ="] [6 :let "_'1" [7 :call "vs.reader/cursor-advance-byte" [8 :var "reader"]] [9 :let "token" [10 :call "vs.reader/vs-read-token" [11 :var "reader"]] [12 :let "slash" [13 :call "vs.reader/vs-token-slash" [14 :var "token"]] [15 :if [16 :any "no-axiom >="] [17 :any "no-axiom reader-keyword"] [18 :any "no-axiom reader-keyword"]]]]] [19 :let "token'1" [20 :call "vs.reader/vs-read-token" [21 :var "reader"]] [22 :let "slash'1" [23 :call "vs.reader/vs-token-slash" [24 :var "token'1"]] [25 :if [26 :any "no-axiom >="] [27 :any "no-axiom reader-keyword"] [28 :any "no-axiom reader-keyword"]]]]]]]
-cost none :callee 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

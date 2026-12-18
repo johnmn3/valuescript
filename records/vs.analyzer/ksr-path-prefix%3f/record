@@ -2,13 +2,28 @@ vs-record 1
 name vs.analyzer/ksr-path-prefix?
 source src/vs/analyzer.vs
 span sha256:59834aa923421d50cf1bdf9b514675d17adef81d2e4e7bb1cc22565ad9b98599 440
-module fn fn.wasm sha256:f45bf0a44023badda6c058a208db38844160358d57a26bec6ae06f89f5f12ea8 1432 kind=1
-leaf fn 0 "form-count"
-leaf fn 1 "js-nth"
-leaf fn 2 "vs.analyzer/mx="
+module fn fn.wasm sha256:48f7869487099cec212b00a5e4fdd220eb04f8375b76f508d27f8ec65f1c22e1 2202 kind=1
+module meta meta.wasm sha256:7f8741e39d64279d990dbb09a5bfec42d71d46095fe9a8fa48d8f08e5dc3dbe7 689 kind=0
+leaf fn 0 "vs.core/rt-lng-bits"
+leaf fn 1 "form-count"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "js-nth"
+leaf fn 4 "vs.analyzer/mx="
+leaf meta 0 "vs.analyzer/ksr-path-prefix?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ksr-path-prefix?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01slots"
+leaf meta 10 "\x01path"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ksr-path-prefix?" ["slots" "path"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :let "p" [6 :any "no-axiom form-nth"] [7 :if [8 :if [9 :any "no-axiom <"] [10 :loop [["j" [11 :const 0]]] [12 :if [13 :any "no-axiom <"] [14 :if [15 :call "vs.analyzer/mx=" [16 :any "no-axiom form-nth"] [17 :any "no-axiom form-nth"]] [18 :recur [19 :any "no-axiom +"]] [20 :const :false]] [21 :const :true]]] [22 :const :false]] [23 :const :true] [24 :recur [25 :any "no-axiom +"]]]] [26 :const :false]]]]
-cost none :any 4
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

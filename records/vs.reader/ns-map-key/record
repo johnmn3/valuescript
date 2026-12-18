@@ -2,18 +2,32 @@ vs-record 1
 name vs.reader/ns-map-key
 source src/vs/reader.vs
 span sha256:98e0fca99549a290e3d259e3dc4b59437e527f1cf050d97a1927578ef9eaa18c 425
-module fn fn.wasm sha256:3d6689f7eb5abd3b11ea798ba44318aabe5cb75ac7f4670f264cfd38b0bd3fec 1918 kind=1
+module fn fn.wasm sha256:1ff775ba672dab4f697a7a63f379a4af86b96e0201dcde0bce446ed45845ab15 1994 kind=1
+module meta meta.wasm sha256:f82c2468ca2cb2e44953dd238e5a2ef1ca5e8f8ca2ff7322d1ebf5ebe9847b50 671 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/rt-kw-text"
 leaf fn 2 "vs.core/prog--namespace--1"
 leaf fn 3 "name"
 leaf fn 4 "_"
-leaf fn 5 "values-equal"
+leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "vs.reader/reader-symbol"
+leaf fn 7 "lookup-value"
+leaf meta 0 "vs.reader/ns-map-key"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.reader"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ns-map-key"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01k"
+leaf meta 10 "\x01nsname"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.reader/keyword-ns
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "reader-keyword"]]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.reader/ns-map-key" ["k" "nsname"] [1 :if [2 :let "and__0" [3 :any "no-axiom reader-keyword?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom nil?"] [7 :var "and__0"]]] [8 :any "no-axiom reader-keyword"] [9 :if [10 :let "and__0'1" [11 :any "no-axiom reader-keyword?"] [12 :if [13 :var "and__0'1"] [14 :any "no-axiom ="] [15 :var "and__0'1"]]] [16 :any "no-axiom reader-keyword"] [17 :if [18 :let "and__0'2" [19 :any "no-axiom reader-symbol?"] [20 :if [21 :var "and__0'2"] [22 :any "no-axiom nil?"] [23 :var "and__0'2"]]] [24 :call "vs.reader/reader-symbol" [25 :any "no-axiom reader-symbol-name"] [26 :var "nsname"]] [27 :if [28 :let "and__0'3" [29 :any "no-axiom reader-symbol?"] [30 :if [31 :var "and__0'3"] [32 :any "no-axiom ="] [33 :var "and__0'3"]]] [34 :call "vs.reader/reader-symbol" [35 :any "no-axiom reader-symbol-name"] [36 :const nil]] [37 :var "k"]]]]]]
-cost none :any 3
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

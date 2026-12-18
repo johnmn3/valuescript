@@ -2,52 +2,69 @@ vs-record 1
 name vs.analyzer/ty-vars-walk
 source src/vs/analyzer.vs
 span sha256:9644dc652f8b8267bce733e94b3060d40cfafb8391d0d196a9f2df358fc218a0 2062
-module fn fn.wasm sha256:8afbf95d487b6a39548d55c3396f9c3abc6e3ba2ef4cec08f9f9e1da6cfe3cbe 3557 kind=1
+module fn fn.wasm sha256:b35bb2b020976c458f60f212dc548cef49f2c57907b00f4dae7b405f6095d3c2 7495 kind=1
 module clo-58edf2dbd7fd00fd clo-58edf2dbd7fd00fd.wasm sha256:70b46e1574e354aafd611ce5cf9c429d0790673da8f8f6eefe9f397a05193899 357 kind=1 cid=clo-58edf2dbd7fd00fd capc=0 argc=2
-module clo-299231f68771b9b6 clo-299231f68771b9b6.wasm sha256:c2f486fc521dc12caae2904817c3aff89d7cab3674b9e5faf42b382630b1acc0 1054 kind=1 cid=clo-299231f68771b9b6 capc=0 argc=2
+module clo-e066a8bf426ff9b8 clo-e066a8bf426ff9b8.wasm sha256:7fb7b16ebe287f0cc1fec3c03b438fae71807aeb2b29c325942aafcffbe36e28 1234 kind=1 cid=clo-e066a8bf426ff9b8 capc=0 argc=2
 module clo-a078f6380b1a2cbf clo-a078f6380b1a2cbf.wasm sha256:12624fc89b6d8d111dc4d286d8a3c37dd4e5feb50d41aab930351b814f3befbd 374 kind=1 cid=clo-a078f6380b1a2cbf capc=0 argc=2
 module clo-27a6b0364df7b955 clo-27a6b0364df7b955.wasm sha256:70b46e1574e354aafd611ce5cf9c429d0790673da8f8f6eefe9f397a05193899 357 kind=1 cid=clo-27a6b0364df7b955 capc=0 argc=2
 module clo-619d689605985df9 clo-619d689605985df9.wasm sha256:70b46e1574e354aafd611ce5cf9c429d0790673da8f8f6eefe9f397a05193899 357 kind=1 cid=clo-619d689605985df9 capc=0 argc=2
+module meta meta.wasm sha256:f6533bae09acde8cecb33eda902d914b13ab2fb59a5d8c099760ae1ec7378447 676 kind=0
 leaf fn 0 "string?"
 leaf fn 1 "vs.analyzer/ty-var?"
-leaf fn 2 "count"
-leaf fn 3 "nth"
-leaf fn 4 "values-equal"
-leaf fn 5 "conj"
-leaf fn 6 "vector?"
-leaf fn 7 ":or"
-leaf fn 8 "vs.analyzer/ty-has-var?"
-leaf fn 9 "vs.analyzer/ty-vars-walk"
-leaf fn 10 "clo-58edf2dbd7fd00fd"
-leaf fn 11 "clo-299231f68771b9b6"
-leaf fn 12 "reduce"
-leaf fn 13 ":named"
-leaf fn 14 "clo-a078f6380b1a2cbf"
-leaf fn 15 ":fn"
-leaf fn 16 "clo-27a6b0364df7b955"
-leaf fn 17 ":any"
-leaf fn 18 ":struct"
-leaf fn 19 ":key"
-leaf fn 20 ":Call"
-leaf fn 21 "clo-619d689605985df9"
-leaf fn 22 ":Arith"
+leaf fn 2 "vs.core/rt-count-raw"
+leaf fn 3 "vs.core/char-count"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "nth"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "conj"
+leaf fn 8 "vector?"
+leaf fn 9 ":or"
+leaf fn 10 "vs.analyzer/ty-has-var?"
+leaf fn 11 "vs.analyzer/ty-vars-walk"
+leaf fn 12 "clo-58edf2dbd7fd00fd"
+leaf fn 13 "clo-e066a8bf426ff9b8"
+leaf fn 14 "reduce"
+leaf fn 15 ":named"
+leaf fn 16 "clo-a078f6380b1a2cbf"
+leaf fn 17 ":fn"
+leaf fn 18 "clo-27a6b0364df7b955"
+leaf fn 19 ":any"
+leaf fn 20 ":struct"
+leaf fn 21 ":key"
+leaf fn 22 ":Call"
+leaf fn 23 "clo-619d689605985df9"
+leaf fn 24 ":Arith"
 leaf clo-58edf2dbd7fd00fd 0 "vs.analyzer/ty-vars-walk"
-leaf clo-299231f68771b9b6 0 "count"
-leaf clo-299231f68771b9b6 1 "vs.analyzer/ty-print"
-leaf clo-299231f68771b9b6 2 "nth"
-leaf clo-299231f68771b9b6 3 "vs.analyzer/ty-str-lt"
-leaf clo-299231f68771b9b6 4 "conj"
-leaf clo-299231f68771b9b6 5 "vs.core/rt-supersede"
-leaf clo-299231f68771b9b6 6 "into"
+leaf clo-e066a8bf426ff9b8 0 "vs.core/rt-count-raw"
+leaf clo-e066a8bf426ff9b8 1 "vs.core/char-count"
+leaf clo-e066a8bf426ff9b8 2 "vs.analyzer/ty-print"
+leaf clo-e066a8bf426ff9b8 3 "vs.core/rt-lng-bits"
+leaf clo-e066a8bf426ff9b8 4 "nth"
+leaf clo-e066a8bf426ff9b8 5 "vs.analyzer/ty-str-lt"
+leaf clo-e066a8bf426ff9b8 6 "conj"
+leaf clo-e066a8bf426ff9b8 7 "vs.core/rt-supersede"
+leaf clo-e066a8bf426ff9b8 8 "into"
 leaf clo-a078f6380b1a2cbf 0 "nth"
 leaf clo-a078f6380b1a2cbf 1 "vs.analyzer/ty-vars-walk"
 leaf clo-27a6b0364df7b955 0 "vs.analyzer/ty-vars-walk"
 leaf clo-619d689605985df9 0 "vs.analyzer/ty-vars-walk"
+leaf meta 0 "vs.analyzer/ty-vars-walk"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01ty-vars-walk"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01t"
+leaf meta 10 "\x01acc"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "list"
+leaf meta 13 "merge"
+leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-drop
 inline vs.analyzer/ty-in?
 type 1 [:fn [[[:any [:no-instance :Seqable "[:tuple]"]] [:tuple]] [:tuple]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/ty-vars-walk" ["t" "acc"] [1 :if [2 :any "no-axiom string?"] [3 :if [4 :call "vs.analyzer/ty-var?" [5 :var "t"]] [6 :if [7 :call "vs.analyzer/ty-in?" [8 :var "acc"] [9 :var "t"]] [10 :var "acc"] [11 :any "conj-receiver"]] [12 :var "acc"]] [13 :if [14 :any "no-axiom vector?"] [15 :let "h" [16 :any "dom nth"] [17 :if [18 :any "no-axiom ="] [19 :let "ms" [20 :loop [["i" [21 :const 1]] ["a" [22 :op "vector" []]]] [23 :if [24 :any "no-axiom <"] [25 :recur [26 :any "no-axiom +"] [27 :if [28 :call "vs.analyzer/ty-has-var?" [29 :any "dom nth"]] [30 :any "conj-receiver"] [31 :var "a"]]] [32 :var "a"]]] [33 :if [34 :any "no-axiom ="] [35 :var "acc"] [36 :if [37 :any "no-axiom ="] [38 :call "vs.analyzer/ty-vars-walk" [39 :any "dom nth"] [40 :var "acc"]] [41 :any "no-axiom reduce"]]]] [42 :if [43 :any "no-axiom ="] [44 :any "no-axiom reduce"] [45 :if [46 :any "no-axiom ="] [47 :loop [["i'1" [48 :const 1]] ["a'1" [49 :var "acc"]]] [50 :if [51 :any "no-axiom <"] [52 :let "ar" [53 :any "dom nth"] [54 :let "a2" [55 :any "no-axiom reduce"] [56 :let "a3" [57 :if [58 :any "no-axiom nil?"] [59 :var "a2"] [60 :call "vs.analyzer/ty-vars-walk" [61 :any "dom nth"] [62 :var "a2"]]] [63 :recur [64 :any "no-axiom +"] [65 :call "vs.analyzer/ty-vars-walk" [66 :any "dom nth"] [67 :var "a3"]]]]]] [68 :var "a'1"]]] [69 :if [70 :any "no-axiom ="] [71 :var "acc"] [72 :if [73 :any "no-axiom ="] [74 :var "acc"] [75 :if [76 :any "no-axiom ="] [77 :var "acc"] [78 :if [79 :any "no-axiom ="] [80 :let "a2'1" [81 :any "no-axiom reduce"] [82 :call "vs.analyzer/ty-vars-walk" [83 :any "dom nth"] [84 :var "a2'1"]]] [85 :if [86 :any "no-axiom ="] [87 :loop [["i'2" [88 :const 2]] ["a'2" [89 :var "acc"]]] [90 :if [91 :any "no-axiom <"] [92 :recur [93 :any "no-axiom +"] [94 :call "vs.analyzer/ty-vars-walk" [95 :any "dom nth"] [96 :var "a'2"]]] [97 :var "a'2"]]] [98 :loop [["i'3" [99 :const 1]] ["a'3" [100 :var "acc"]]] [101 :if [102 :any "no-axiom <"] [103 :recur [104 :any "no-axiom +"] [105 :call "vs.analyzer/ty-vars-walk" [106 :any "dom nth"] [107 :var "a'3"]]] [108 :var "a'3"]]]]]]]]]]]] [109 :var "acc"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

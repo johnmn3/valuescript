@@ -2,38 +2,59 @@ vs-record 1
 name vs.wasm.encode/binop!
 source src/vs/wasm/encode.vs
 span sha256:e1efe48beebe721ed2db8d88130e5bc450411eb1cca08110c52293e060bc1dda 587
-module fn fn.wasm sha256:c4a5b512016d31f2165fad27ad3b9e2f222c381200f04e6d6772f2629fef0b05 4089 kind=1
-leaf fn 0 "vs.compiler-utils/form-nth"
+module fn fn.wasm sha256:bfee3553a710055e4389a5bc5a23eb505642447c34ad09281c1ed741e916ea03 5317 kind=1
+module meta meta.wasm sha256:6299ffa94023dfb7569c458f4afc7e52653f50e432da4897a055e22e531a5b22 764 kind=0
+leaf fn 0 "vs.form-runtime/formNth"
 leaf fn 1 "symbol?"
-leaf fn 2 "vs.compiler-utils/dsl-form?"
-leaf fn 3 "vs.compiler-utils/vec-form?"
-leaf fn 4 "map?"
-leaf fn 5 "vs.wasm.encode/ftype"
-leaf fn 6 "vs.wasm.encode/enc!"
-leaf fn 7 "values-equal"
-leaf fn 8 ": operand types disagree"
-leaf fn 9 "str"
-leaf fn 10 "vs.wasm.backend/gap-mode"
-leaf fn 11 "lookup-value"
-leaf fn 12 "deref"
-leaf fn 13 "vs.wasm.backend/gap-why?"
-leaf fn 14 "UNI-GAP vs.wasm.encode:"
-leaf fn 15 "println"
-leaf fn 16 "vs.jit-wasm/emit-gap"
-leaf fn 17 "\x02:encode"
-leaf fn 18 "vs.wasm.encode: "
-leaf fn 19 "vs.core/rt-kvmap-own"
-leaf fn 20 "throw-error"
-leaf fn 21 "vs.wasm.encode/binop-opcode"
-leaf fn 22 "no instruction for this op at type "
-leaf fn 23 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 2 "vs.form-runtime/isList"
+leaf fn 3 "vector?"
+leaf fn 4 "vs.form-runtime/isVector"
+leaf fn 5 "map?"
+leaf fn 6 "vs.wasm.encode/ftype"
+leaf fn 7 "vs.wasm.encode/enc!"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 ": operand types disagree"
+leaf fn 10 "str"
+leaf fn 11 "vs.wasm.backend/gap-mode"
+leaf fn 12 "lookup-value"
+leaf fn 13 "deref"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.wasm.backend/gap-why?"
+leaf fn 16 "UNI-GAP vs.wasm.encode:"
+leaf fn 17 "println"
+leaf fn 18 "vs.jit-wasm/emit-gap"
+leaf fn 19 "\x02:encode"
+leaf fn 20 "vs.wasm.encode: "
+leaf fn 21 "vs.core/rt-kvmap-own"
+leaf fn 22 "throw-error"
+leaf fn 23 "vs.wasm.encode/binop-opcode"
+leaf fn 24 "no instruction for this op at type "
+leaf fn 25 "vs.compiler-utils/form-nth"
+leaf fn 26 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf meta 0 "vs.wasm.encode/binop!"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.wasm.encode"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01binop!"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01st"
+leaf meta 10 "\x01form"
+leaf meta 11 "\x01hint"
+leaf meta 12 "\x01labels"
+leaf meta 13 "vs.core/rt-vec-lit"
+leaf meta 14 "\x02:private"
+leaf meta 15 "zipmap"
+leaf meta 16 "list"
+leaf meta 17 "merge"
+leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.compiler-utils/form-nth
 inline vs.wasm.encode/number-form?
 inline vs.wasm.encode/op!
 inline vs.wasm.encode/refuse!
 inline vs.wasm.encode/widen
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Join :keyword t1 :string] [:Join :nil [:or :nil t1] t2] [:Join :nil t2 t3] [:Join [:or :nil :string] t5 t4] [:Join [:or :nil t1] :nil [:or :nil :string]] [:Join [:or :nil t1] [:or :nil :string] [:any [:no-summary "vs.compiler-utils/form-nth"]]] [:Join [:or :nil t1] t5 t6] [:Join t1 :nil t7] [:Join t1 [:or :nil t1] [:or :nil t1]] [:Join t1 t7 t5] [:Join t4 [:or :nil :string] [:or :nil :string]]] [:fn [[t0 :string [:or :nil t1] [:any [:no-summary "vs.compiler-utils/form-conj"]]] [:or :nil :string]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.wasm.encode/binop!" ["st" "form" "hint" "labels"] [1 :let "a" [2 :call "vs.compiler-utils/form-nth" [3 :var "form"] [4 :const 1]] [5 :let "b" [6 :call "vs.compiler-utils/form-nth" [7 :var "form"] [8 :const 2]] [9 :let "t" [10 :if [11 :let "and__0" [12 :call "vs.wasm.encode/number-form?" [13 :var "a"]] [14 :if [15 :var "and__0"] [16 :any "no-axiom not"] [17 :var "and__0"]]] [18 :let "tb" [19 :call "vs.wasm.encode/ftype" [20 :var "st"] [21 :var "b"] [22 :var "hint"]] [23 :let "_" [24 :call "vs.wasm.encode/enc!" [25 :var "st"] [26 :var "a"] [27 :var "tb"] [28 :var "labels"]] [29 :call "vs.wasm.encode/widen" [30 :var "tb"] [31 :call "vs.wasm.encode/enc!" [32 :var "st"] [33 :var "b"] [34 :var "hint"] [35 :var "labels"]]]]] [36 :let "ta" [37 :call "vs.wasm.encode/enc!" [38 :var "st"] [39 :var "a"] [40 :var "hint"] [41 :var "labels"]] [42 :call "vs.wasm.encode/widen" [43 :var "ta"] [44 :call "vs.wasm.encode/enc!" [45 :var "st"] [46 :var "b"] [47 :var "ta"] [48 :var "labels"]]]]] [49 :let "_'1" [50 :if [51 :any "no-axiom nil?"] [52 :call "vs.wasm.encode/refuse!" [53 :any "str of other than a text and a raw number"]] [54 :const nil]] [55 :let "_'2" [56 :call "vs.wasm.encode/op!" [57 :var "st"] [58 :call "vs.wasm.encode/binop-opcode" [59 :call "vs.compiler-utils/form-nth" [60 :var "form"] [61 :const 0]] [62 :var "t"]] [63 :var "t"]] [64 :var "t"]]]]]]]
-cost none :callee 2
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Join :keyword t1 :string] [:Join :nil [:or :nil t1] t2] [:Join :nil t2 t3] [:Join [:or :nil :string] t3 t6] [:Join [:or :nil :string] t5 t4] [:Join [:or :nil t1] :nil [:or :nil :string]] [:Join [:or :nil t1] [:or :nil :string] [:any [:no-summary "vs.form-runtime/formNth"]]] [:Join [:or :nil t1] t5 t7] [:Join t1 :nil t8] [:Join t1 [:or :nil t1] [:or :nil t1]] [:Join t1 t8 t5] [:Join t4 [:or :nil :string] [:or :nil :string]]] [:fn [[t0 :string [:or :nil t1] [:any [:no-summary "vs.form-runtime/makeList"]]] [:or :nil :string]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

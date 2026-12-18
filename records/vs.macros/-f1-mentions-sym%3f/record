@@ -1,0 +1,37 @@
+vs-record 1
+name vs.macros/-f1-mentions-sym?
+source src/vs/macros.vs
+span sha256:ea4626ef956542daf3252dd2273c4f8715d44903c72a39f79b3e702ed5654431 263
+module fn fn.wasm sha256:d632f0eb958a5d6e286408e791ed0373808c48617249f1090c09071fb1582b23 2547 kind=1
+module meta meta.wasm sha256:28c0bd667c8e42ce6d8a54f2b70387ee5804d7f017fcd9bf6fe559539268de87 739 kind=0
+leaf fn 0 "vs.macros/-strict-eq"
+leaf fn 1 "vs.form-runtime/isList"
+leaf fn 2 "vs.form-runtime/isVector"
+leaf fn 3 "vs.reader-host/isSet"
+leaf fn 4 "vs.form-runtime/formCount"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.macros/-fnth"
+leaf fn 7 "vs.macros/-f1-mentions-sym?"
+leaf fn 8 "vs.core/num-lt"
+leaf meta 0 "vs.macros/-f1-mentions-sym?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.macros"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01-f1-mentions-sym?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01f"
+leaf meta 10 "\x01e"
+leaf meta 11 "vs.core/rt-vec-lit"
+leaf meta 12 "\x02:private"
+leaf meta 13 "zipmap"
+leaf meta 14 "list"
+leaf meta 15 "merge"
+leaf meta 16 "vs.core/prog-h-def-meta!"
+inline vs.macros/-coll-form?
+inline vs.macros/-f1-sym-is?
+type 1 [:all [t0] [] [:fn [[[:any [:interop "undefined"]] t0] [:or :boolean :nil]]]]
+layout value
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

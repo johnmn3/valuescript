@@ -2,21 +2,33 @@ vs-record 1
 name vs.analyzer/f6-fwd-on?
 source src/vs/analyzer.vs
 span sha256:d8b065f680d45222f662c8c28311a3634cf38d6cb12d4a312bd818389c369251 40
-module fn fn.wasm sha256:4c5d0f88af587c02f6eb1ca69d5bd5404faef9317018dd1b190e762aad231cda 814 kind=1
+module fn fn.wasm sha256:be845d1b1e6db2c7d2f5b57bad7589fe0cbef0126d7781297a788696e4d6ac7e 1197 kind=1
+module meta meta.wasm sha256:ac94b4fdc40f3b8b3468b8f6ed865a737edd03b7210cdcca7c9d385a78478ed3 642 kind=0
 leaf fn 0 "vs.analyzer/f6-fwd-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "values-equal"
-leaf fn 4 "VS_F6_FWD"
-leaf fn 5 "System/getenv"
-leaf fn 6 "0"
-leaf fn 7 "why"
-leaf fn 8 "reset!"
-leaf fn 9 "greater-than"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-equals"
+leaf fn 5 "VS_F6_FWD"
+leaf fn 6 "System/getenv"
+leaf fn 7 "0"
+leaf fn 8 "why"
+leaf fn 9 "reset!"
+leaf fn 10 "vs.core/num-gt"
+leaf meta 0 "vs.analyzer/f6-fwd-on?"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01f6-fwd-on?"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "vs.core/rt-vec-lit"
+leaf meta 10 "list"
+leaf meta 11 "merge"
+leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-fwd-read
 type 1 [:fn [[] :boolean]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/f6-fwd-on?" [] [1 :any "no-axiom >"]]
-cost none :any 1
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

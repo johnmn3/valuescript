@@ -1,0 +1,13 @@
+vs-record 1
+name vs.analyzer/pl-off
+source src/vs/analyzer.vs
+span sha256:7febfd3b2190c67b3577cab96373d082312d92a36738a16814bb59bf2e53aaea 23
+module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
+module meta meta.wasm sha256:4f992d5bddde2d6f551439b9279c90973ddb15a3e72fa6c61397c05bb1050ee5 408 kind=0
+leaf value 0 "atom"
+leaf meta 0 "vs.analyzer/pl-off"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:atom :nil]
+layout none
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

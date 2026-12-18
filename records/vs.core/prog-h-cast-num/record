@@ -1,13 +1,25 @@
 vs-record 1
 name vs.core/prog-h-cast-num
 source src/vs/core.vs
-span sha256:709c6348d221d812661965502c74004c853bb328f87e7072064ee4325b79cb89 69
+span sha256:75cb8faa69a24396dd979e5f9c1fbfff11732a86409a507feb46924996abd0b3 77
 module fn fn.wasm sha256:d6e77085a495c35fe570bb9f9de49a8f3eec225c653d8b74db4f8b81cbe4a6c3 469 kind=1
+module meta meta.wasm sha256:703bbd1ed44baac19738d120637705d552f88b5fb649c8deadb99d59c5af4825 660 kind=0
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/prog-h-cast-error"
+leaf meta 0 "vs.core/prog-h-cast-num"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog-h-cast-num"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01x"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] t0]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog-h-cast-num" ["x"] [1 :if [2 :any "no-axiom vs.core/rt-num?"] [3 :var "x"] [4 :any "no-axiom vs.core/prog-h-cast-error"]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

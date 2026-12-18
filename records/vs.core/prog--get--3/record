@@ -1,8 +1,9 @@
 vs-record 1
 name vs.core/prog--get--3
 source src/vs/core.vs
-span sha256:0de454e9c0cbafe99037f50d9c8029532b21eca87748e313dc2c7d0a131595f1 282
+span sha256:1af0c9d03991d73defc4135edc6752d1acf4fe6de155722842c6713492918297 330
 module fn fn.wasm sha256:6e6189f670689ca23c6cb405d233679dc02a4a69d2890c00f0218c904556ceb7 780 kind=1
+module meta meta.wasm sha256:d2bebd162820ad97f7472c7cd51291a3f0565a9dda49887ff0b6fa7e6887b3e1 678 kind=0
 leaf fn 0 "vs.core/rt-get-door"
 leaf fn 1 "vs.core/rt-text?"
 leaf fn 2 "vs.core/rt-str-char-at"
@@ -12,9 +13,22 @@ leaf fn 5 "vs.core/prog-h-iface-method"
 leaf fn 6 "vs.core/rt-nil?"
 leaf fn 7 "vs.core/-c2-get3"
 leaf fn 8 "vs.core/rt-call3"
+leaf meta 0 "vs.core/prog--get--3"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.core"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01prog--get--3"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01c"
+leaf meta 10 "\x01k"
+leaf meta 11 "\x01d"
+leaf meta 12 "vs.core/rt-vec-lit"
+leaf meta 13 "list"
+leaf meta 14 "merge"
+leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Get t0 t1 t4] [:Join t4 t2 t3]] [:fn [[t0 t1 t2] t3]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.core/prog--get--3" ["c" "k" "d"] [1 :let "r" [2 :any "no-axiom vs.core/rt-get-door"] [3 :if [4 :any "no-axiom vs.core/rt-same?"] [5 :if [6 :any "no-axiom vs.core/rt-text?"] [7 :any "no-axiom vs.core/rt-str-char-at"] [8 :let "f" [9 :any "no-axiom vs.core/prog-h-iface-method"] [10 :if [11 :any "no-axiom vs.core/rt-nil?"] [12 :any "no-axiom vs.core/-c2-get3"] [13 :any "no-axiom vs.core/rt-call3"]]]] [14 :var "r"]]]]
-cost none :any 2
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

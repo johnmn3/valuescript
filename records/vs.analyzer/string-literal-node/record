@@ -1,14 +1,27 @@
 vs-record 1
 name vs.analyzer/string-literal-node
 source src/vs/analyzer.vs
-span sha256:63366a24ad02397449fc5c098a0271182ef95bf56ba1ee06606e9758060a270e 155
-module fn fn.wasm sha256:9541b7633e0e4780b141c235df389b26b6af0df635c52a04e7fc5bc6418f9cfe 528 kind=1
-leaf fn 0 "count"
-leaf fn 1 "vs.analyzer/long-string-node"
+span sha256:7a87ad2d145ba81944d22e6467c289277eb00b8fc7ca9aff8024c3a3e98b3e42 168
+module fn fn.wasm sha256:a2146c30a576e7eb72a7eb32c8eb4acad21be1e1eb0cfa101d28743e6e212ac6 635 kind=1
+module meta meta.wasm sha256:6f143553d0092939a2647ce24b58d6590fbd4c54e74d1cc9084a6e6144989ba6 679 kind=0
+leaf fn 0 "vs.core/byte-count"
+leaf fn 1 "vs.core/num-gt"
+leaf fn 2 "vs.analyzer/long-string-node"
+leaf meta 0 "vs.analyzer/string-literal-node"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "\x02:ns"
+leaf meta 3 "vs.analyzer"
+leaf meta 4 "vs.core/rt-ns-of"
+leaf meta 5 "\x02:name"
+leaf meta 6 "\x01string-literal-node"
+leaf meta 7 "vs.core/rt-kvmap-own"
+leaf meta 8 "\x02:arglists"
+leaf meta 9 "\x01form"
+leaf meta 10 "vs.core/rt-vec-lit"
+leaf meta 11 "list"
+leaf meta 12 "merge"
+leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/long-str-chunk
-type 1 [:fn [[:string] [:any [:no-summary "vs.analyzer/make-literal-node"]]]]
-cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
-cost cir [0 :defn "vs.analyzer/string-literal-node" ["form"] [1 :let "n" [2 :any "no-axiom count"] [3 :if [4 :any "no-axiom >"] [5 :call "vs.analyzer/long-string-node" [6 :var "form"] [7 :const 0] [8 :var "n"]] [9 :call "vs.analyzer/make-literal-node" [10 :var "form"]]]]]
-cost none :any 2
+type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.analyzer/make-literal-node"]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

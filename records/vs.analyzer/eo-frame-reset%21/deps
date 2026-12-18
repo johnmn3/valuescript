@@ -1,3 +1,5 @@
+clojure.core/merge
+list
 reset!
 vs.analyzer/eo-binds
 vs.analyzer/eo-capv
@@ -16,4 +18,8 @@ vs.analyzer/eo-rp
 vs.analyzer/eo-rph
 vs.analyzer/eo-site
 vs.analyzer/eo-sites
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core

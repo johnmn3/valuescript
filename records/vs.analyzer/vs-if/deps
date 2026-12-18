@@ -1,6 +1,6 @@
-<
->
+clojure.core/merge
 deref
+list
 polymorphic-count
 polymorphic-nth
 reset!
@@ -10,4 +10,10 @@ vs.analyzer/ns-op-throw
 vs.analyzer/rtail
 vs.analyzer/vs-analyze
 vs.analyzer/vs-child-opts
+vs.core/num-gt
+vs.core/num-lt
+vs.core/prog-h-def-meta!
+vs.core/rt-kvmap-own
+vs.core/rt-ns-of
+vs.core/rt-var-of-fn
 vs.macros/defn-core
