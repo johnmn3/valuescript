@@ -9628,7 +9628,8 @@
      ;; WHY THE RULE WENT OFF (2026-11-17, the macro lane's landing: `E 1482 32040 1 0` named no cause): the first
      ;; caller's reason and context are kept in X+12 (spare) as (why << 24) | (ctx & 0xFFFFFF) — why 1 an unknown text
      ;; (ctx its key's low bits), 2 the mint's cid unknown, 3 a chain called with no args (ctx the calling function), 4 a
-     ;; chain's cid of an untrusted kind (ctx the calling function); reason 2's ctx is X+232, the unknown's origin
+     ;; chain's cid of an untrusted kind (ctx the calling function), 5 the pre-pass's forward-candidate table was full
+     ;; ($lk_aicand; ctx the function whose site did not fit); reason 2's ctx is X+232, the unknown's origin
      ;; (function << 5 | parameter) — and the E receipt's third field prints X+0 | X+12,
      ;; nonzero exactly when the rule is off, as before
      (wasm/defn- lk_mintoff {:return :none :raw-memory true} [L why ctx]
@@ -9854,7 +9855,7 @@
          (wasm/memory-fill (wasm/i32-load x :offset 8) 0 8192)
          (wasm/i32-store x (lk_alloc L (wasm/shl n 2)) :offset 28)
          (wasm/memory-fill (wasm/i32-load x :offset 28) 0 (wasm/shl n 2))
-         (wasm/i32-store x (lk_alloc L 4194304) :offset 56)   ;; 262,144 candidates
+         (wasm/i32-store x (lk_alloc L 16777216) :offset 56)   ;; 1,048,576 candidates ($lk_aicand)
          (wasm/i32-store x 0 :offset 60)
          (wasm/i32-store x (lk_alloc L 3145728) :offset 40)   ;; 262,144 dead arms
          (wasm/i32-store x 0 :offset 44)
@@ -9946,7 +9947,13 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br kl)))))
      ;; the pre-pass's forward candidates: a site in $f passing $f's unwritten param k to $x's param j (any j) — the mint
-     ;; sources are closed over them ($lk_mintsrc). Past 262,144 the rule is off.
+     ;; sources are closed over them ($lk_mintsrc). Past 1,048,576 the rule is off, and says so (why 5, ctx the function
+     ;; whose site did not fit). MEASURED before (2026-12-18 1:47 PM ET, landing #29, the builder linked from the unmarked
+     ;; corpus's eager records: 35,513 functions against the pair before's 25,804): the core's walk read
+     ;; `E 1614 56260 1 0`, the rule off with no reason, and the land refused it with nothing to read. Of the three stores
+     ;; of the flag only this one wrote no reason and could fire: $lk_mintoff always writes one, and the closure slots
+     ;; $lk_mttext tests were read present in the pair's table (5282, 5291). The table held 262,144 then; its count was
+     ;; not printed, so that it was full is read by elimination, not measured.
      (wasm/defn- lk_aicand {:return :none :raw-memory true} [L f x tg vl sp np]
        (wasm/let [j 0 s 0 k 0 c 0 xb 0]
          (wasm/set! xb (wasm/i32-load L :offset 104))
@@ -9960,8 +9967,10 @@
                  (wasm/when (wasm/bit-and (wasm/<u k 32)
                               (wasm/zero? (lk_bit (wasm/i32-load L :offset 900) f k)))
                    (wasm/set! c (wasm/i32-load xb :offset 60))
-                   (wasm/if (wasm/>=u c 262144)
-                     (wasm/i32-store xb 1)
+                   (wasm/if (wasm/>=u c 1048576)
+                     (wasm/when (wasm/zero? (wasm/i32-load xb))
+                       (wasm/i32-store xb 1)
+                       (wasm/i32-store xb (wasm/bit-or (wasm/shl 5 24) (wasm/bit-and f 16777215)) :offset 12))
                      (wasm/do
                        (wasm/i32-store (wasm/+ (wasm/i32-load xb :offset 56) (wasm/shl c 4)) f)
                        (wasm/i32-store (wasm/+ (wasm/i32-load xb :offset 56) (wasm/shl c 4)) k :offset 4)
