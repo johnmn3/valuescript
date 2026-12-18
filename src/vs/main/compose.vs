@@ -682,6 +682,11 @@
                     ;; vendor/cohost/, so served-stream-reached? served the front's compile from eve's whole stream — a
                     ;; 49 MB front whose start tripped form 9133 (ArityException)
                     (and (some (fn [r] (str/starts-with? p (str r "/"))) (clojure-dist-roots ctx)) (core-serves-ns? ctx ns)) acc
+                    ;; nor clojure.test: deftest, is, testing and are are the language's built-in macros (macros.vs M08)
+                    ;; and their runtime the compose's own (vs1_clojure_test.vs). MEASURED before (K6, 2026-12-17): every
+                    ;; test file walled, `E row fails the compile: … clojure.test/assert-expr` — the distribution's
+                    ;; test.clj was composed, and its `is` called the assert-expr multimethod at macro time
+                    (and (= ns "clojure.test") (some (fn [r] (str/starts-with? p (str r "/"))) (clojure-dist-roots ctx))) acc
                     (contains? seen p) acc
                     :else (let [[seen out] (chain-step ctx p [(conj seen p) out])]
                             [seen (conj out p)])))))

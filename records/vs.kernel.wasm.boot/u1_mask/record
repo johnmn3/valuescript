@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.boot/u1_mask
 source src/vs/kernel/wasm/boot.vs
 span sha256:709a417721984374376300b16830a83ce714db86a12661269ebab799131afb78 523
-module kbody k1.body sha256:7b39e9b3f58690ee6a3d5a462581bf2e664fa139f4e0a1c9c5749c3dbbd885c9 96 mode=k1
+module kbody k1.body sha256:1efc6541030eea64e02666e2eecd91108a707a12a3bad3ea85249a77b6998bdc 96 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

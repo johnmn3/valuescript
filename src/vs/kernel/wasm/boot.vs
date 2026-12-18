@@ -4068,8 +4068,9 @@
                        (wasm/when (wasm/bit-and (lk_vhas L pkl) (wasm/zero? (lk_armed at na pkl)))
                          (wasm/set! s d)
                          (wasm/set! d (lk_pkarm L d pkl vc fth fa))
-                         (wasm/set! na (lk_bkrec at na s d pkl))
-                         (wasm/set! narms (wasm/+ narms 1)))
+                         (wasm/when (wasm/not= d s)   ;; K6: an arm $lk_pkarm leaves to the tail's $lk_pkwall writes nothing
+                           (wasm/set! na (lk_bkrec at na s d pkl))
+                           (wasm/set! narms (wasm/+ narms 1))))
                        (wasm/set! j (wasm/+ j 1))
                        (wasm/br pkal)))
                    (wasm/set! j 0)
@@ -4083,8 +4084,9 @@
                                     (wasm/zero? (lk_armed at na pkl)))
                          (wasm/set! s d)
                          (wasm/set! d (lk_pkarm L d pkl vc fth fa))
-                         (wasm/set! na (lk_bkrec at na s d pkl))
-                         (wasm/set! narms (wasm/+ narms 1)))
+                         (wasm/when (wasm/not= d s)   ;; K6: an arm $lk_pkarm leaves to the tail's $lk_pkwall writes nothing
+                           (wasm/set! na (lk_bkrec at na s d pkl))
+                           (wasm/set! narms (wasm/+ narms 1))))
                        (wasm/set! j (wasm/+ j 1))
                        (wasm/br pkbl))))
                  ;; §5.6: (a) and (b) only for a VALUE leaf — a fn value by name carries only a leaf some code
@@ -4170,6 +4172,10 @@
                    (lk_rowpro L d k (wasm/i32-load (wasm/+ (wasm/i32-load L :offset 76) (wasm/shl fi 2)))))
                  (wasm/memory-copy d (wasm/+ bs ll) (wasm/- (wasm/- bl tl) ll))
                  (wasm/set! d (wasm/+ d (wasm/- (wasm/- bl tl) ll)))
+                 ;; K6: a packed call no name's arm above took — its name has no count arm and no one-arg arm ($lk_pkarm
+                 ;; wrote none) — is the arity error at the pack's own count, as that name's arm answered before
+                 (wasm/when (wasm/bit-and (wasm/= k 1) (wasm/not= pka 0))
+                   (wasm/set! d (lk_pkwall d vc fa)))
                  ;; F18b: a value leaf nothing above answers at k ($st_resolve fails) whose declared arity set excludes k — a
                  ;; core fn value called at an arity Clojure does not have — gets the arity error, LAST: it takes only what
                  ;; fell to the trap. A declared k nothing serves still traps
@@ -5150,8 +5156,13 @@
      ;; $lk_pkshape) — else the arity error at the pack's own count ($fa), the answer $calln's tail gave
      ;; before this arm existed. Placed before the name's genuine arms, as a row's packed entry precedes
      ;; its one-param entry ($lk_rowfill) -> the end
+     ;; K6: a name with no count arm and no one-arg arm of its own gets NO packed arm (the answer is $d, unchanged): its arm was
+     ;; only the arity error at the pack's count, which the tail's one $lk_pkwall answers for every such name. MEASURED before
+     ;; (2026-12-17, usermanager's threads module): invoke/d1 was 1,728,747 B, 27,213 of its 28,812 arms that arm alone —
+     ;; 905,148 lines of C in one function, whose native compile was killed out of memory even alone
      (wasm/defn- lk_pkarm {:raw-memory true} [L d k vc fth fa]
-       (wasm/let [m 0 fi 0 j 0 a 0]
+       (wasm/let [m 0 fi 0 j 0 a 0 s0 0 d0 0 nd 0]
+         (wasm/set! s0 d)
          (wasm/i32-store16 d 32)   ;; local.get 0
          (wasm/set! d (lk_put_k L (wasm/+ d 2) k))
          (wasm/i32-store8 d 16)   ;; call leafeq (slot 9)
@@ -5179,6 +5190,7 @@
          (wasm/set! d (wasm/+ d 2))
          (wasm/i32-store16 d 16388)   ;; if: stamped
          (wasm/set! d (wasm/+ d 2))
+         (wasm/set! d0 d)
          (wasm/when (wasm/>= fth 0)
            (wasm/set! m 4)
            (wasm/block sd
@@ -5248,7 +5260,26 @@
              (wasm/i32-store8 d 15)   ;; return
              (wasm/i32-store8 (wasm/+ d 1) 11)   ;; end
              (wasm/set! d (wasm/+ d 2))))
-         ;; the arity error at the pack's own count
+         ;; no count arm: the arm is kept only where a one-arg arm of the name ($st_resolve, a rest arm, a program def at one
+         ;; param) would otherwise take the pack for a value
+         (wasm/when (wasm/= d d0)
+           (wasm/set! nd (st_resolve L k 1))
+           (wasm/when (wasm/< nd 0) (wasm/set! nd (lk_restdef L k 1)))
+           (wasm/when (wasm/< nd 0)
+             (wasm/set! j 0)
+             (wasm/block od
+               (wasm/loop ol
+                 (wasm/br-if od (wasm/>=u j (wasm/i32-load L :offset 352)))
+                 (wasm/set! a (wasm/+ (wasm/i32-load L :offset 348) (wasm/* j 12)))
+                 (wasm/when (wasm/bit-and (lk_leq (wasm/i32-load a) k) (wasm/= (wasm/i32-load a :offset 8) 1))
+                   (wasm/set! nd 0)
+                   (wasm/br od))
+                 (wasm/set! j (wasm/+ j 1))
+                 (wasm/br ol))))
+           (wasm/when (wasm/< nd 0) (wasm/return s0)))
+         (lk_pkfa d vc fa)))
+     ;; the arity error at the pack's own count, then the two ends (stamped, the arm) -> the end
+     (wasm/defn- lk_pkfa {:raw-memory true} [d vc fa]
          (wasm/if (wasm/>= fa 0)
            (wasm/do
              (wasm/set! d (lk_packcount_put d vc))
@@ -5261,7 +5292,37 @@
              (wasm/set! d (wasm/+ d 1))))
          (wasm/i32-store8 d 11)   ;; end: stamped
          (wasm/i32-store8 (wasm/+ d 1) 11)   ;; end: the leaf's arm
-         (wasm/+ d 2)))
+         (wasm/+ d 2))
+     ;; K6: the tail's packed wall at $d: `local.get 0 · i32.const 65536 · i32.ge_u · if · <a0 stamped> · if · the arity error
+     ;; at the pack's count · end · end` — a name (a leaf, never a row or the service arm's 0) whose packed arm $lk_pkarm left
+     ;; out -> the end
+     (wasm/defn- lk_pkwall {:raw-memory true} [d vc fa]
+       (wasm/i32-store16 d 32)   ;; local.get 0
+       (wasm/i32-store8 (wasm/+ d 2) 65)   ;; i32.const 65536
+       (wasm/set! d (put_s (wasm/+ d 3) 65536))
+       (wasm/i32-store8 d 79)   ;; i32.ge_u
+       (wasm/i32-store16 (wasm/+ d 1) 16388)   ;; if
+       (wasm/set! d (wasm/+ d 3))
+       (wasm/i32-store16 d 544)   ;; local.get 2
+       (wasm/i32-store8 (wasm/+ d 2) 65)   ;; i32.const 65536
+       (wasm/set! d (put_s (wasm/+ d 3) 65536))
+       (wasm/i32-store8 d 73)   ;; i32.lt_u
+       (wasm/set! d (wasm/+ d 1))
+       (wasm/i32-store16 d 32516)   ;; if (result i32)
+       (wasm/i32-store16 (wasm/+ d 2) 65)   ;; i32.const 0
+       (wasm/i32-store8 (wasm/+ d 4) 5)   ;; else
+       (wasm/set! d (wasm/+ d 5))
+       (wasm/i32-store16 d 544)   ;; local.get 2
+       (wasm/i32-store8 (wasm/+ d 2) 40)   ;; i32.load at offset 0: the typekey word
+       (wasm/i32-store8 (wasm/+ d 3) 2)
+       (wasm/set! d (put_u (wasm/+ d 4) 0))
+       (wasm/i32-store8 d 65)   ;; i32.const 'pak '
+       (wasm/set! d (put_s (wasm/+ d 1) 543908208))
+       (wasm/i32-store8 d 70)   ;; i32.eq
+       (wasm/i32-store8 (wasm/+ d 1) 11)   ;; end
+       (wasm/set! d (wasm/+ d 2))
+       (wasm/i32-store16 d 16388)   ;; if: stamped
+       (lk_pkfa (wasm/+ d 2) vc fa))
      ;; is there already a row for leaf $k in the arm table $at (of $na rows, key at +8, text-compared)?
      ;; $lk_clofill's packed passes arm a name once, whichever of its sets reaches it first
      (wasm/defn- lk_armed {:raw-memory true} [at na k]
