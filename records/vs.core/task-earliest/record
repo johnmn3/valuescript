@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/task-earliest
 source src/vs/core.vs
 span sha256:b30b990db1563e1fc29d673e1013f633ba3b6b7df11a60d00519d3260c5e73d8 286
-module fn fn.wasm sha256:26d8e520f532d8c830b09765bb28f1966e6d7c8fe571908172c646fc0247bb5c 1275 kind=1
+module fn fn.wasm sha256:2bca0879acd45452bccccb8656ab51112163d3b5ece6722a30cc1dfe2704a3c8 1253 kind=1
 leaf fn 0 " vs-task-timers"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -15,9 +15,8 @@ leaf fn 8 "vs.core/rt-seqat"
 leaf fn 9 "values-equal"
 leaf fn 10 "less-than"
 inline vs.core/task-timers
-typed 0 >long fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.core/task-earliest" [] [1 :let "ts" [2 :any "no-axiom vs.core/deref"] [3 :let "n" [4 :any "no-axiom vs.core/rt-vcount"] [5 :loop [["i" [6 :const 0]] ["best" [7 :const -1]] ["bd" [8 :const 0]]] [9 :if [10 :any "no-axiom <"] [11 :let "d" [12 :any "no-axiom vs.core/rt-seqat"] [13 :if [14 :if [15 :any "no-axiom ="] [16 :const :other] [17 :any "no-axiom <"]] [18 :recur [19 :any "no-axiom +"] [20 :var "i"] [21 :var "d"]] [22 :recur [23 :any "no-axiom +"] [24 :var "best"] [25 :var "bd"]]]] [26 :var "best"]]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

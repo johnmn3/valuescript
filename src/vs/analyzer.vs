@@ -45,7 +45,7 @@
 ;; L21 / EM7: the last-use pass's entry points, at the end of the file
 (declare lu-let-form lu-loop-form lu-note-def! lu-stmt-form lu-literal-form)
 (declare eo-note-def-site! eo-qverdict)   ;; unit 3's section (step 4): vs-def-core notes every def, F1 reads the projection
-(declare accumulator-1 accumulator-2 class-value-node cljs-cell-local cljs-cell-read cljs-core-ns-sym? cljs-local-dotted? cljs-dots cljs-core-var-node cljs-goog-global? cljs-js-ns? cljs-js-symbol cljs-lowering? cljs-sym core-dyn-applies? core-dyn-kind core-dyn-read-form core-value-fn java-dotted-class? java-lowering? native-cell-local native-cell-read ns-op-throw opt-allow-unresolved starts-with unknown-alias? vs-analyze vs-compile-error! vs-foreign-ref form-vec auto-kw-acc reader-map null-form? vs-analyze-child vs-form-to-string vs-analyze-map0 vs-analyze-set0 local-head? lookup-macro ns-macro-get ns-refer-macro apply-macro vs-child-opts cljs-let-defs-form cljs-let-defs? vs-let-core loop-destructure-form simple-bindings accumulator-3 mx-acc-onto cljs-letfn-form letfn-specs-valid vs-letfn-core cljs-set-form native-cell-set-form vs-set-host! scope-local vs-set-host-place! native-field-place? native-field-set-form accumulator-4 accumulator-5 vs-var-of cljs-spelled ns-add-def vs-def-core form-slice purity-fn-form? __vs-jsConcat num-ns? accumulator-push scope-closed-over cljs-multi-variadic-form cljs-multi-variadic? cljs-self-cell-fn? cljs-self-cell-form cljs-wide8-form cljs-wide8? named-dispatch-fn? named-dispatch-form vs-fn-core cljs-params-variadic? sq-expand mark-redef-vars! mx-expand vs-try-core do-wrap try-check! try-dispatch-form host-new java-call-node leg-new vs-foreign-nodes analyze-tail case-build clause-pair cljs-deftype-form cljs-type-form? java-deftype-form java-type-part js-type-key underscores-to-dashes vs-unported-throw leg-new-suffix vs-analyze-list-tail2 cljs-call-form cljs-reify-form cljs-type-part ctor-class-name java-ctor-class java-dot-form java-dot-form? java-import-form? java-definterface-form? java-definterface! java-invoke-node java-io-call? java-io-form kw-eq-call? kw-eq-form java-reify-form java-reify-form? java-served-node java-sync-form java-sync-form? ns-op-name ns-op-with-load qualified-method-head? vs-analyze-children vs-kw-text ed-seq-nth check-reserved-defmacro clj-core-head? cljs-bare-head cljs-core-head? dialect-directive! dialect-directive? dots-form mx-definline sq-nested? mx-core-ns? wit-kind wit-name accumulator-every? wit-fields wit-type wit-members wit-inner wit-error-node wit-ok accumulator-map wit-cases accumulator-some? wit-item wit-items vs-forms-text vs-wit-parse accumulator-count accumulator-find template-bindings-get template-bindings-has? vs-expand-syntax-quote accumulator-push-all check-reserved-name note-def bind-entry-sig vs-foreign-defn wit-item-type wit-form vs-foreign-lower accumulator-concat wit-params vs-deflayout-form vs-lay-overlap arity-shape-body arity-shape-fixed-count arity-shape-rest-param cljs-proto-method cljs-for-expand cljs-for-groups cljs-host-block? cljs-protocol-name cljs-var-name cljs-scope-in-fn? catch-class-name catch-predicate? mx= mx-macroexpand mx-arities-of sq-normalize sq-normalize-acc ns-loaded? opt-allow-unresolved-ns? str-has-dot? __vs-defMeta accumulator-6 accumulator-7 arity-shape-param-names bind-entry-key cljs-class-key cljs-core-name cljs-mutable-fields cljs-reserved-route cljs-special-form cljs-string-route def-init-fn def-meta-form def-meta-kind def-var-meta-form defmulti-meta-form defn-meta-form meta-form-private? dotted-type-key ed-go effective-body expand-destructure fn-form? java-class-symbol java-core-name java-static-name leg-class macro-head-name meta-tag-quoted mx-defmacro! mx-fold-macroexpand mx-macro-for-head mx-var-fn mx-def-loads-now! mx-call-loaded mx-fold-defn-kind mx-fold-defn-named mx-dl-fold mx-next-n note-unresolved note-value-def! ns-load-form ns-op-form num-core-name num-full-name opt-def-name opt-struct-path recur-refusal rest-map-source rtail recur-arity scope-bind scope-bind-catch scope-bind-param scope-bind-rest scope-bind-self scope-child scope-fn-child scope-loop-child sq-has? template-bindings-new template-bindings-put text-chars-ns? text-core-name text-full-name try-has-clause? try-refusal type-def-find user-def-meta? vs-analyze-all vs-foreign-form vs-foreign-mod vs-let-bind0! vs-stmt-form vs-wit-read-file wit-error-type wit-functions wit-inner-type wit-interfaces wit-layout wit-offset wit-ok-type wit-param-specs wit-parse-type-args wit-parse-type-or-underscore wit-payload wit-result wit-result-spec wit-total-size wit-type-or-bare wit-types wit-why unresolved-served? unresolved-message ns-op-lib-names vs-letfn-core-1)
+(declare leg-foreign-class leg-foreign-new accumulator-1 accumulator-2 class-value-node cljs-cell-local cljs-cell-read cljs-core-ns-sym? cljs-local-dotted? cljs-dots cljs-core-var-node cljs-goog-global? cljs-js-ns? cljs-js-symbol cljs-lowering? cljs-sym core-dyn-applies? core-dyn-kind core-dyn-read-form core-value-fn java-dotted-class? java-lowering? native-cell-local native-cell-read ns-op-throw opt-allow-unresolved starts-with unknown-alias? vs-analyze vs-compile-error! vs-foreign-ref form-vec auto-kw-acc reader-map null-form? vs-analyze-child vs-form-to-string vs-analyze-map0 vs-analyze-set0 local-head? lookup-macro ns-macro-get ns-refer-macro apply-macro vs-child-opts cljs-let-defs-form cljs-let-defs? vs-let-core loop-destructure-form simple-bindings accumulator-3 mx-acc-onto cljs-letfn-form letfn-specs-valid vs-letfn-core cljs-set-form native-cell-set-form vs-set-host! scope-local vs-set-host-place! native-field-place? native-field-set-form accumulator-4 accumulator-5 vs-var-of cljs-spelled ns-add-def vs-def-core form-slice purity-fn-form? __vs-jsConcat num-ns? accumulator-push scope-closed-over cljs-multi-variadic-form cljs-multi-variadic? cljs-self-cell-fn? cljs-self-cell-form cljs-wide8-form cljs-wide8? named-dispatch-fn? named-dispatch-form vs-fn-core cljs-params-variadic? sq-expand mark-redef-vars! mx-expand vs-try-core do-wrap try-check! try-dispatch-form host-new java-call-node leg-new vs-foreign-nodes analyze-tail case-build clause-pair cljs-deftype-form cljs-type-form? java-deftype-form java-type-part js-type-key underscores-to-dashes vs-unported-throw leg-new-suffix vs-analyze-list-tail2 cljs-call-form cljs-reify-form cljs-type-part ctor-class-name java-ctor-class java-dot-form java-dot-form? java-import-form? java-definterface-form? java-definterface! java-invoke-node java-io-call? java-io-form kw-eq-call? kw-eq-form java-reify-form java-reify-form? java-served-node java-sync-form java-sync-form? ns-op-name ns-op-with-load qualified-method-head? vs-analyze-children vs-kw-text ed-seq-nth check-reserved-defmacro clj-core-head? cljs-bare-head cljs-core-head? dialect-directive! dialect-directive? dots-form mx-definline sq-nested? mx-core-ns? wit-kind wit-name accumulator-every? wit-fields wit-type wit-members wit-inner wit-error-node wit-ok accumulator-map wit-cases accumulator-some? wit-item wit-items vs-forms-text vs-wit-parse accumulator-count accumulator-find template-bindings-get template-bindings-has? vs-expand-syntax-quote accumulator-push-all check-reserved-name note-def bind-entry-sig vs-foreign-defn wit-item-type wit-form vs-foreign-lower accumulator-concat wit-params vs-deflayout-form vs-lay-overlap arity-shape-body arity-shape-fixed-count arity-shape-rest-param cljs-proto-method cljs-for-expand cljs-for-groups cljs-host-block? cljs-protocol-name cljs-var-name cljs-scope-in-fn? catch-class-name catch-predicate? mx= mx-macroexpand mx-arities-of sq-normalize sq-normalize-acc ns-loaded? opt-allow-unresolved-ns? str-has-dot? __vs-defMeta accumulator-6 accumulator-7 arity-shape-param-names bind-entry-key cljs-class-key cljs-core-name cljs-mutable-fields cljs-reserved-route cljs-special-form cljs-string-route def-init-fn def-meta-form def-meta-kind def-var-meta-form defmulti-meta-form defn-meta-form meta-form-private? dotted-type-key ed-go effective-body expand-destructure fn-form? java-class-symbol java-core-name java-static-name leg-class macro-head-name meta-tag-quoted mx-defmacro! mx-fold-macroexpand mx-macro-for-head mx-var-fn mx-def-loads-now! mx-call-loaded mx-fold-defn-kind mx-fold-defn-named mx-dl-fold mx-next-n note-unresolved note-value-def! ns-load-form ns-op-form num-core-name num-full-name opt-def-name opt-struct-path recur-refusal rest-map-source rtail recur-arity scope-bind scope-bind-catch scope-bind-param scope-bind-rest scope-bind-self scope-child scope-fn-child scope-loop-child sq-has? template-bindings-new template-bindings-put text-chars-ns? text-core-name text-full-name try-has-clause? try-refusal type-def-find user-def-meta? vs-analyze-all vs-foreign-form vs-foreign-mod vs-let-bind0! vs-stmt-form vs-wit-read-file wit-error-type wit-functions wit-inner-type wit-interfaces wit-layout wit-offset wit-ok-type wit-param-specs wit-parse-type-args wit-parse-type-or-underscore wit-payload wit-result wit-result-spec wit-total-size wit-type-or-bare wit-types wit-why unresolved-served? unresolved-message ns-op-lib-names vs-letfn-core-1)
 
 ;; Chain-extension declarations (per-form phase 2, gen2 evidence 2026-10-18): names the
 ;; migration census could not see — it only tracked names with a definition later in the
@@ -3369,11 +3369,15 @@
 (defn vs-new [form scope ns opts]
   (let [classSym (form-nth form 1)
         leg      (if (reader-symbol? classSym) (leg-class (reader-symbol-ns classSym) (reader-symbol-name classSym) ns) nil)
-        jc       (if (and (nil? leg) (reader-symbol? classSym) (nil? (reader-symbol-ns classSym)))
+        fr       (if (and (nil? leg) (reader-symbol? classSym) (nil? (reader-symbol-ns classSym)))
+                   (leg-foreign-class (reader-symbol-name classSym) ns)
+                   nil)
+        jc       (if (and (nil? leg) (nil? fr) (reader-symbol? classSym) (nil? (reader-symbol-ns classSym)))
                    (java-class-symbol ns (reader-symbol-name classSym))
                    nil)]
     (cond
       leg (leg-new leg form 2 scope ns opts)                 ;; a deftype / js/Error (leg-class)
+      fr  (leg-foreign-new fr form 2 scope ns opts)          ;; another namespace's deftype (leg-foreign-class)
       jc  (java-call-node "vs.interop/construct" (vs-analyze jc scope ns opts) form 2 scope ns opts)   ;; a class
       :else (host-new form scope ns opts))))
 (defn host-new [form scope ns opts]
@@ -4727,6 +4731,48 @@
     (and (= sns "js") (or (= c "Error") (= c "TypeError") (= c "RangeError") (= c "Date") (= c "URL")))
       (str "js/" (if (or (= c "TypeError") (= c "RangeError")) "Error" c))
     :else nil))
+;; K6: `T.` / `a.b.T.` / `(new T …)` naming a deftype of ANOTHER namespace this compile has loaded — an :import of it
+;; (`(:import [selmer.node TextNode])`) or its dotted class name — → the class name "<ns>.<T>", else nil. Clojure
+;; compiles the form to that class's constructor; the type's constructor here is its own namespace's T--vs-new
+;; (leg-foreign-new), as a deftype of this ns keeps its own (leg-class, asked first). A type with a Java block registers
+;; its class with vs.interop (java-deftype-form) and one with protocol blocks only registers nothing, so
+;; vs.interop/construct held no :ctor for it. MEASURED before (2026-12-18, usermanager run 42, GET /): selmer.parser's
+;; `(TextNode. (.toString buf))` — selmer.node's `(deftype TextNode [text] INode …)` — answered 500 "No matching ctor
+;; found for class selmer.node.TextNode taking 1 args". The class's package is the namespace's name, or its munged
+;; spelling (a_b for the namespace a-b), as Clojure names the class.
+(defn leg-pkg-ns [pkg]
+  (let [n (string-length pkg)]
+    (loop [i 0 acc ""]
+      (if (>= i n)
+        acc
+        (recur (+ i 1) (str acc (if (= (subs pkg i (+ i 1)) "_") "-" (subs pkg i (+ i 1)))))))))
+(defn leg-foreign-home [pkg t]          ;; the namespace named pkg (or its unmunged spelling) when it defines the type t
+  (let [c (vs.analyzer-scope/nsc-registered pkg)]
+    (if (and c (vs.analyzer-scope/nsc-defs-has? c (str t "--vs-new")))
+      pkg
+      (let [u (leg-pkg-ns pkg)
+            d (if (= u pkg) nil (vs.analyzer-scope/nsc-registered u))]
+        (if (and d (vs.analyzer-scope/nsc-defs-has? d (str t "--vs-new"))) u nil)))))
+(defn leg-foreign-class [c ns]
+  (if (java-lowering? ns)
+    (let [fq (vs.analyzer-scope/class-name-for ns c)
+          i  (if (nil? fq) -1 (vs.analyzer-scope/-last-dot fq))]
+      (if (and (> i 0) (leg-foreign-home (subs fq 0 i) (subs fq (+ i 1)))) fq nil))
+    nil))
+(defn leg-foreign-ctor [head ns]        ;; the head `T.` / `a.b.T.` of such a constructor call → its class name
+  (let [nm (reader-symbol-name head)
+        n  (string-length nm)]
+    (if (and (> n 1) (string-ends-with? nm ".") (not (string-starts-with? nm ".")) (nil? (reader-symbol-ns head)))
+      (leg-foreign-class (subs nm 0 (- n 1)) ns)
+      nil)))
+(defn leg-foreign-new [fq form start scope ns opts]
+  (let [i    (vs.analyzer-scope/-last-dot fq)
+        t    (subs fq (+ i 1))
+        home (leg-foreign-home (subs fq 0 i) t)]
+    (vs-analyze (make-list (__vs-jsConcat (accumulator-1 (vs.reader-host/sym (str t (leg-new-suffix t form start (vs.analyzer-scope/nsc-registered home)))
+                                                                             home))
+                                          (form-slice form start)))
+                scope ns opts)))
 ;; (no method interop here: a member that calls h.c0-2 is dropped by THE LINK's DROP_HC rule and keeps
 ;; the template's body — a new member has none, so it would not exist: MEASURED, a gen-1 with the
 ;; `.endsWith` / `.slice` spelling tripped `X 2 0 1745 vs.analyzer/leg-ctor-name` on every program)
@@ -5394,6 +5440,8 @@
     (and (reader-symbol? head) (= (reader-symbol-ns head) "js") (java-lowering? ns)
          (string-ends-with? (reader-symbol-name head) "."))
       (vs-compile-error! (str "Unable to resolve symbol: js/" (reader-symbol-name head) " in this context"))
+    (and (reader-symbol? head) (leg-foreign-ctor head ns))     ;; (T. a …) of another namespace's deftype: its T--vs-new
+      (leg-foreign-new (leg-foreign-ctor head ns) form 1 scope ns opts)
     (and (reader-symbol? head) (java-ctor-class head ns))      ;; (C. a …) of a class: vs.interop/construct
       (do (vs.analyzer-scope/nsc-add-def! ns "--vs-java")       ;; …and the ns's str reads a Java object's toString
           (java-call-node "vs.interop/construct" (vs-analyze (java-ctor-class head ns) scope ns opts) form 1 scope ns opts))

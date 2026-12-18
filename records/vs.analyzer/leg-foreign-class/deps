@@ -1,0 +1,10 @@
++
+>
+nil?
+subs
+vs.analyzer-scope/-last-dot
+vs.analyzer-scope/class-name-for
+vs.analyzer/java-lowering?
+vs.analyzer/leg-foreign-home
+vs.macros/and-core
+vs.macros/defn-core

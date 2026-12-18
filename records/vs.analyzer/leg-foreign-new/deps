@@ -1,0 +1,14 @@
++
+str
+subs
+vs.analyzer-scope/-last-dot
+vs.analyzer-scope/nsc-registered
+vs.analyzer/__vs-jsConcat
+vs.analyzer/accumulator-1
+vs.analyzer/form-slice
+vs.analyzer/leg-foreign-home
+vs.analyzer/leg-new-suffix
+vs.analyzer/make-list
+vs.analyzer/vs-analyze
+vs.macros/defn-core
+vs.reader-host/sym

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/child-sha
 source src/vs/core.vs
 span sha256:ddc467f71229530a6f65e6127099ebaafc1ec02551488d14898286f49310ce92 678
-module fn fn.wasm sha256:fbf32611482a760065f7b95970eefb7d37a10af87308a4ff9f8238b54c84a0d8 2700 kind=1
+module fn fn.wasm sha256:0c8181449a570e32d59cf7651eb7d90228861ba46ba977a359b51c4b6d11be37 2560 kind=1
 module clo-27cbe8a1537a6bf7 clo-27cbe8a1537a6bf7.wasm sha256:8bdbeac86f1edb8a1e9066f4b9b4c8e4e358a3fcc9d3af6c28332b725311e039 375 kind=1 cid=clo-27cbe8a1537a6bf7 capc=2 argc=1
 leaf fn 0 "vs.core/rt-extcid-core"
 leaf fn 1 "vs.core/rt-kstat-slot"
@@ -35,18 +35,14 @@ leaf fn 27 "vs.core/rt-trunc-div"
 leaf fn 28 "vs.core/prog-h-quot-finite"
 leaf fn 29 "clo-27cbe8a1537a6bf7"
 leaf fn 30 "vs.core/prog-h-place-swap!"
-leaf fn 31 "vs.core/rt-lng-bits"
-leaf fn 32 "vs.core/num-double"
 leaf clo-27cbe8a1537a6bf7 0 "vs.core/rt-map0"
 leaf clo-27cbe8a1537a6bf7 1 "vs.core/rt-passoc"
 inline vs.core/prog--quot--2
 inline vs.core/prog-h-child-cache
 inline vs.core/prog-h-child-ref
 inline vs.core/prog-h-nonzero32?
-typed 0 any,long>any fn$t0
-typed 1 any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.core/child-sha" ["v" "i"] [1 :let "s" [2 :any "no-axiom vs.core/prog-h-child-ref"] [3 :let "stored" [4 :any "no-axiom vs.core/prog-h-kstat-bytes"] [5 :if [6 :any "no-axiom vs.core/prog-h-nonzero32?"] [7 :any "op do"] [8 :let "c" [9 :any "no-axiom vs.core/rt-kstat-at"] [10 :let "own" [11 :any "no-axiom vs.core/prog-h-kstat-bytes"] [12 :let "cache" [13 :any "no-axiom vs.core/prog-h-child-cache"] [14 :any "op do"]]]]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

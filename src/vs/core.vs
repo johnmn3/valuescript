@@ -243,7 +243,7 @@
 (declare prog-h-jnum-str prog-h-kv-entry prog-h-kv-zip prog-h-lift-ns prog-h-lzchunked? prog-h-lzitems)
 (declare prog-h-lzixc prog-h-lzpartpad prog-h-lzrange prog-h-map-conj-seq prog-h-misc-bidx prog-h-misc-form-val)
 (declare prog-h-misc-join prog-h-misc-last-slash prog-h-ns-intern! prog-h-nth-method prog-h-nth-unsupported prog-h-nth-unsupported?)
-(declare prog-h-iface-method prog-h-implements?)
+(declare prog-h-iface-method prog-h-implements? prog-h-reduce3 prog-h-reduce2)
 (declare prog-h-iatom-swap prog-h-iatom-reset prog-h-iatom-cas)
 (declare prog-h-num-cast prog-h-pa-cap prog-h-pa-long prog-h-pcalls-of prog-h-place prog-h-place-swap!)
 (declare prog-h-pm-call prog-h-pp-deep? prog-h-pp-map-entries prog-h-pr-install! prog-h-pr-join prog-h-pr-join0)
@@ -7440,7 +7440,23 @@
                   (if (= g 9)
                     (prog-h-reduce-linechunk f init c seeded)   ;; a LINE CHUNK of a text (prog-h-line-chunk)
                     (prog-h-reduce-cycle f init c seeded)))))))))))
+;; K6: a value that implements clojure.lang.IReduceInit / IReduce (a deftype, or a reify — whose methods ride its
+;; :vs-reify map) is reduced by its own reduce, as clojure.core/reduce sends such a coll to (.reduce coll f init).
+;; MEASURED before (2026-12-18, pair probe42): ring.util.codec/form-decode over its (reify IReduceInit …) answered
+;; {[:vs-type "ring.util.codec/reify__1"] "", [:vs-reify {"reduce" fn}] ""} — the reify's own entries — and
+;; usermanager's POST /user/save threw "class clojure.lang.MapEntry cannot be cast to class clojure.lang.Named"
+(defn prog-h-own-reduce [c iface]
+  (let [m (prog-h-iface-method c iface "reduce")]
+    (if (rt-nil? m)
+      (if (if (rt-map? c) (if (rt-sorted? c) false (if (rt-nil? (-c2-get3 c :vs-type (rt-nil))) false true)) false)
+        (let [r (-c2-get3 c :vs-reify (rt-nil))]
+          (if (rt-map? r) (-c2-get3 r "reduce" (rt-nil)) (rt-nil)))
+        (rt-nil))
+      m)))
 (defn prog--reduce--3 [f init c]
+  (let [own (if (rt-kvec? c) (rt-nil) (prog-h-own-reduce c "clojure.lang.IReduceInit"))]
+  (if (rt-nil? own) (prog-h-reduce3 f init c) (rt-call3 own c f init))))
+(defn prog-h-reduce3 [f init c]
   ;; A KERNEL VEC FIRST (wave 8 paths, vec-reduce-kernel (b)): a kernel VEC root is no java.util shim, no delayed seq,
   ;; no FileRange / LineRange / flat map (structs), no text, no list and no map, so `kv` — its boolean row — sends it
   ;; to the items loop at the end with none of those questions asked; each of them is a generic `=` of two small
@@ -7511,6 +7527,10 @@
           acc)))
     (prog--reduce--3 f init (prog--map m v))))
 (defn prog--reduce--2 [f c]
+  ;; K6: an IReduce coll by its own reduce (prog-h-own-reduce's note)
+  (let [own (if (rt-kvec? c) (rt-nil) (prog-h-own-reduce c "clojure.lang.IReduce"))]
+  (if (rt-nil? own) (prog-h-reduce2 f c) (rt-call2 own c f))))
+(defn prog-h-reduce2 [f c]
   ;; a kernel VEC first (prog--reduce--3's note): `kv` sends it to the items loop with no other question asked
   (let [kv (rt-kvec? c)
         c (if kv c (prog-h-jview c))]

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog--swap-vals!--&
 source src/vs/core.vs
 span sha256:c0158f805a1617cc8995cf90afed3e3c36362f890832f294f771e070c5b40729 138
-module fn fn.wasm sha256:b93783c7bfbbbe45edb36dabd6ff1daa67f25073199cb976006ab126ae79d2de 545 kind=1
+module fn fn.wasm sha256:9f9ae1c0ca44b41e7a314750d5ac003139d8ec87c4266c8d0577334dbcde59bc 518 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-vcount"
 leaf fn 2 "vs.core/rt-vslice"
@@ -12,4 +12,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "vs.core/prog--swap-vals!--&" ["v"] [1 :any "no-axiom vs.core/prog-h-state-swap-loop!"]]
 cost none :any 1
 layout none
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

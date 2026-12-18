@@ -2,15 +2,11 @@ vs-record 1
 name vs.core/wasm-memory-read-s32
 source src/vs/core.vs
 span sha256:1d390217db937a326fa4d32e3766fc835393827fbcff5edfc721b036e9d38bb3 78
-module fn fn.wasm sha256:7ede5dc18a24a5d4b4124729cd03ac2e1c6d30e77accf6425caf98685ac5ecd2 704 kind=1
+module fn fn.wasm sha256:43b70c06b1a7caf9337196a683c1ba3b4f4bfd07a481de0539e096cef44218f9 564 kind=1
 leaf fn 0 "vs.core/wasm-mem-base"
 leaf fn 1 "mmap/i32"
-leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/num-double"
-typed 0 any,long>any fn$t0
-typed 1 any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.core/wasm-memory-read-s32" ["mem" "off"] [1 :call "mmap/i32" [2 :any "no-axiom +"]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

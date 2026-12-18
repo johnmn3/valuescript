@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-xv-pullix
 source src/vs/core.vs
 span sha256:190fbd4e3010d144467a300c55a5f7fec0fc24a0d30d9554aa87288222b12579 766
-module fn fn.wasm sha256:8cb9da46e1b43635d1bf732e523a7d8fdb5f046d3a18c9ab42edf2ef649926aa 2220 kind=1
+module fn fn.wasm sha256:0852eaf97bef4cca98ffe7d6a4e254a56ca1934ac3e4ef91a4fa8891deb59310 2131 kind=1
 leaf fn 0 "vs.core/rt-hof-at"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/rt-hof-len"
@@ -12,11 +12,9 @@ leaf fn 5 "vs.core/rt-nil"
 leaf fn 6 "vs.core/rt-call1"
 leaf fn 7 "vs.core/prog-h-hof-xfdone"
 leaf fn 8 "vs.core/prog-h-xv-step1"
-leaf fn 9 "vs.core/rt-lng-bits"
 inline vs.core/prog-h-xv-pull-lines
-typed 0 any,any,any,long>any fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.core/prog-h-xv-pullix" ["st" "i0" "items" "want"] [1 :let "r" [2 :any "no-axiom vs.core/rt-hof-at"] [3 :let "n" [4 :any "no-axiom vs.core/rt-hof-at"] [5 :let "cur" [6 :any "no-axiom vs.core/rt-hof-at"] [7 :let "k" [8 :any "no-axiom vs.core/rt-hof-at"] [9 :let "cnt" [10 :any "no-axiom vs.core/rt-hof-at"] [11 :let "src" [12 :any "no-axiom vs.core/rt-hof-at"] [13 :if [14 :any "no-axiom ="] [15 :any "no-axiom vs.core/prog-h-xv-pull-lines"] [16 :loop [["i" [17 :var "i0"]]] [18 :if [19 :any "no-axiom >="] [20 :var "i"] [21 :if [22 :any "no-axiom >="] [23 :any "op do"] [24 :if [25 :any "no-axiom vs.core/prog-h-xv-step1"] [26 :const :other] [27 :recur [28 :any "no-axiom +"]]]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

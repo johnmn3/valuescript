@@ -58,6 +58,8 @@ vs.analyzer/java-sync-form?
 vs.analyzer/kw-eq-call?
 vs.analyzer/kw-eq-form
 vs.analyzer/leg-ctor-name
+vs.analyzer/leg-foreign-ctor
+vs.analyzer/leg-foreign-new
 vs.analyzer/leg-nest-form
 vs.analyzer/leg-nest?
 vs.analyzer/leg-new
