@@ -28,6 +28,6 @@ leaf meta 11 "vs.core/rt-vec-lit"
 leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.cost.infer/note-record-type!"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

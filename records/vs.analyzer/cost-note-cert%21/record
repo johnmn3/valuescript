@@ -30,6 +30,6 @@ leaf meta 11 "vs.core/rt-vec-lit"
 leaf meta 12 "list"
 leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
-type 1 [:fn [[:string [:or :nil :string]] :nil]]
+type 1 [:all [t0 t1 t2] [[:Counted t0] [:Counted t1] [:Join [:tuple t0] [:vec [:any [:no-summary "vs.core/rt-text-subs3"]]] t2] [:Seqable t2 t1]] [:fn [[:string [:or :nil t0]] :nil]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -31884,6 +31884,22 @@
        (closures/clo3 c a b d))
      (wasm/defn f1192 {:export "prog:vs.core/rt-clo-mk4"} [c a b d e]
        (closures/clo4 c a b d e))
+     ;; `vs--closure` [cid cap…] — $clolift's self-ref value, served by these arity rows (THE LINK's step (0) and the
+     ;; loader's, as `prog:vs--neg-zero` is): core.vs's five bodies `prog--vs--closure--1..5`, which forwarded here, are
+     ;; deleted. MEASURED before (2026-12-18 2:48 PM ET, landing #29, pair 644d6a9776282bfc linked from the unmarked
+     ;; corpus's records): a core.vs def is a Var with a root, so each of the five was an arm of invoke/d1..d5 and its
+     ;; cid parameter an unknown at the mint — `E 1620 56402 33662305 0`, the mint rule off (reason 2), its path
+     ;; … → invoke/d1 → vs.core/prog--vs--closure--1 → rt-clo-mk0 → clo0 → clo-new — and the land refused the pair.
+     ;; Of the pair's functions with a parameter that forwards into the mint, those five were the only arms (a scan of
+     ;; the pair's disassembly; the pair before's five were no arms). A kernel row is no Var.
+     (wasm/defn f1188a {:export "prog:vs--closure/1"} [c] (f1188 c))
+     (wasm/defn f1189a {:export "prog:vs--closure/2"} [c a] (closures/clo1 c a))
+     (wasm/defn f1190a {:export "prog:vs--closure/3"} [c a b]
+       (closures/clo2 c a b))
+     (wasm/defn f1191a {:export "prog:vs--closure/4"} [c a b d]
+       (closures/clo3 c a b d))
+     (wasm/defn f1192a {:export "prog:vs--closure/5"} [c a b d e]
+       (closures/clo4 c a b d e))
      ;; ── L14 C6 / C18: THE PAGE FAULT'S CATCH SITE ─────────────────────────────────────────────────────────────────────
      ;; A kernel reader that meets a child slot whose page is not resident THROWS the page fault (kernel eve.vs
      ;; eve_slot_child: the boot's tag — the bake merges one tag for every module — carrying a 32-B 'vpm ' marker:

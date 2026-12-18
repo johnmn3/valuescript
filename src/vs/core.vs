@@ -176,7 +176,7 @@
 (declare prog--vary-meta--2 prog--vary-meta--3 prog--vary-meta--4 prog--vary-meta--5 prog--vary-meta--6 prog--vector--0)
 (declare prog--vector--3 prog--vector--4 prog--vector--5 prog--vector--6 prog--vector-of--1 prog--vector?--1)
 (declare prog--vfuture--0 prog--vfuture-resolve--2 prog--vfuture?--1 prog--volatile?--1 prog--vs--apop--1 prog--vs--at-exit--0)
-(declare prog--vs--bigint--1 prog--vs--closure--1 prog--vs--closure--2 prog--vs--closure--3 prog--vs--closure--4 prog--vs--closure--5)
+(declare prog--vs--bigint--1)
 (declare prog--vs--defmulti1--2 prog--vs--form-end--0 prog--vs--listv--1 prog--vs--readq--1 prog--vs--regex--1 prog--vs--run-begin--0)
 (declare prog--vs-core--char-index-of--3 prog--vs-core--char-last-index-of--3 prog--vs-core--char-subs--2 prog--vs-core--char-subs--3 prog--vs-core--num-add--0 prog--vs-core--num-add--1)
 (declare prog--vs-core--num-add--3 prog--vs-core--num-add--4 prog--vs-core--num-addp--0 prog--vs-core--num-addp--1 prog--vs-core--num-addp--3 prog--vs-core--num-addp--4)
@@ -11925,12 +11925,9 @@
     (throw (prog-h-throwable "java.lang.ClassCastException" "defmethod: not a multimethod"))))
 
 ;; `vs--closure` — $clolift's self-ref value `(vs--closure "<cid>" cap…)`: the closure block over the lifted def
-;; `cid` with 0-4 captures (a self-referencing fn used as a value, `(fn walk [x] … (mapv walk x))`)
-(defn prog--vs--closure--1 [c] (vs.core/rt-clo-mk0 c))
-(defn prog--vs--closure--2 [c a] (vs.core/rt-clo-mk1 c a))
-(defn prog--vs--closure--3 [c a b] (vs.core/rt-clo-mk2 c a b))
-(defn prog--vs--closure--4 [c a b d] (vs.core/rt-clo-mk3 c a b d))
-(defn prog--vs--closure--5 [c a b d e] (vs.core/rt-clo-mk4 c a b d e))
+;; `cid` with 0-4 captures (a self-referencing fn used as a value, `(fn walk [x] … (mapv walk x))`) — is the kernel's
+;; arity rows `prog:vs--closure/1..5` (program_runtime.vs, beside rt-clo-mk0..4), not a def here: a def is a Var with
+;; a root, and a root that takes any cid turns the link's mint rule off for the whole core (landing #29)
 
 ;; `try-runtime` [body handler finally] — the runtime of a program's `try` (the TRY rewrite): the body thunk runs under
 ;; the tag a program throw rides (`rt-try0`, the boundary's primitive: it answers a program exception's marker,

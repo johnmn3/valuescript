@@ -1,8 +1,8 @@
 vs-record 1
 name vs.cost.infer/guard-test?
 source src/vs/cost/infer.vs
-span sha256:ba9a8247d1bf43013cf494c7e9a870d0d42bd5b382ff1d0bf3ed129f3e319e23 599
-module fn fn.wasm sha256:3fb2ca7f10a848636c2a3aa54992530ff1a95cece634e31ba84d69845c1f49db 2620 kind=1
+span sha256:45233bd56bd67a614fea7a11ef024ff875f639e6f8dabb78f943c52077cfe1f3 591
+module fn fn.wasm sha256:9eac34994918e54c1a848ee2dbcd89b02b9b427f134f19e3637d24b030addf95 2650 kind=1
 module meta meta.wasm sha256:5dd3f8bdb06324f9759082373d7564a3e507175a2c9647ec674b8123336f7c98 723 kind=0
 leaf fn 0 "first"
 leaf fn 1 "\x02:if"
@@ -18,9 +18,10 @@ leaf fn 10 "clojure.core/identical?"
 leaf fn 11 "vs.core/rt-count-raw"
 leaf fn 12 "vs.core/char-count"
 leaf fn 13 "clojure.core/deref"
-leaf fn 14 "vs.core/rt-var-of"
-leaf fn 15 "\x02:other"
-leaf fn 16 "var"
+leaf fn 14 "vs.cost.infer/var-of-name"
+leaf fn 15 "lookup-value"
+leaf fn 16 "\x02:other"
+leaf fn 17 "var"
 leaf meta 0 "vs.cost.infer/guard-test?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

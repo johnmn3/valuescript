@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/num-negx-name
+source src/vs/analyzer.vs
+span sha256:552937d013528681ca262c30eabfec50c7da52771e95ddc83c8db879ead355e2 51
+module value value.wasm sha256:0ffb128d6332ab76f4e76dfa48cac75780fefe4bc3d467d9edd6fe4489d7b23b 383 kind=2
+module meta meta.wasm sha256:6bf7fefb498efefe5431e72773da96619bd87bf9cfc05be6f04bc874053d96c7 415 kind=0
+leaf value 0 "vs.core/num-negx "
+leaf value 1 "vs.core/rt-text-subs3"
+leaf meta 0 "vs.analyzer/num-negx-name"
+leaf meta 1 "vs.core/rt-var-of-fn"
+leaf meta 2 "vs.core/prog-h-def-var!"
+type 1 [:any [:no-summary "vs.core/rt-text-subs3"]]
+layout none
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

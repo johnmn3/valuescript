@@ -3416,3 +3416,27 @@ changes either way.
   on this branch. It waits behind L2's build (heavy jobs run alone; L2 is the critical path), in the background, with
   a log. No time is quoted (rule 19).
 - **Then.** The one-row program again: no `-longs!` and no `num-addx`. Then `un_alloc_test` and the board.
+
+### L2's first generation at landing #29: every corpus def is a Var with a root, 2026-12-18 (12:42 – 2:48 PM ET)
+
+- **What was not planned for.** The builder of record (`69b9c0351eaaff28`) reads the marker. The corpus no longer carries
+  it, so that builder compiles the corpus as a program: every def takes the eager metadata statement
+  (`(vs.core/prog-h-def-meta! (var f) …)`), which gives its Var a root. The pair it links (the first generation) has
+  35,517 functions against the installed pair's 25,804, and invoke/d1 has 4,856 call targets against 385.
+  THE LAZY DEF ROOT only takes effect from the generation after, minted by this one.
+- **Five runs of the landing, each stopped by its own producer** (commits `57cbe0307bc`, `90733f24166`, `f3aa73a8dbe`
+  and this one):
+  1. the serving table read a def's eager `module meta … kind=0` as the def's kind (156 names without a member);
+  2. the run was mine to lose: started without the two-hour limit and stopped at thirty minutes;
+  3. the walk's forward-candidate table (262,144) filled and turned the mint rule off with no reason: now 1,048,576,
+     and a full table says so (reason 5);
+  4. two bare constants keyed kernel rows (`rt-var-of`, `num-negx/1`): cut;
+  5. `E 1620 56402 33662305 0`, reason 2, through invoke/d1 → `vs.core/prog--vs--closure--1` → `rt-clo-mk0` → `clo0`
+     → `clo-new`. A def that forwards its parameter into the mint cannot be a Var with a root.
+- **The fifth's fix.** `vs--closure` is served by the kernel's arity rows `prog:vs--closure/1..5` (program_runtime.vs),
+  as `vs--neg-zero` is, and core.vs's five `prog--vs--closure--N` bodies are deleted. A scan of pair
+  `644d6a9776282bfc`'s disassembly (a scratch approximation of `$lk_mintsrc`: 55 function parameters forward into the
+  mint) found those five and no other among invoke's call targets; the installed pair has the same five as sources and
+  none as a target. The five were also declared before their defs, so they would have stayed eager in the next
+  generation too.
+- **Not built** when written: this entry's commit is the landing's sixth run.

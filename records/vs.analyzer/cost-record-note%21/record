@@ -64,6 +64,6 @@ inline vs.analyzer/cost-note-cert!
 inline vs.analyzer/cost-record-wanted?
 inline vs.analyzer/ty-on?
 inline vs.analyzer/user-def-meta?
-type 1 [:all [t0 t1 t2] [] [:fn [[:string t0 t1 [:or :nil t2] [:or :nil :string]] :nil]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted t3] [:Counted t4] [:Join [:tuple t3] [:vec [:any [:no-summary "vs.core/rt-text-subs3"]]] t5] [:Seqable t5 t4]] [:fn [[:string t0 t1 [:or :nil t2] [:or :nil t3]] :nil]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

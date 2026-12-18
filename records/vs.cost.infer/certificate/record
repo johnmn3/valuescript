@@ -3,7 +3,7 @@ name vs.cost.infer/certificate
 source src/vs/cost/infer.vs
 span sha256:88b730668ab374f941928b51e2b97130cd12faf31013f0b4625c3439a8f5e4a3 4740
 module fn fn.wasm sha256:3ff755c1e9bd4b9df44e44d16f42bfedffe8a600bab4826c435cac22cff529e0 3861 kind=1
-module clo-996f1270eee98b85 clo-996f1270eee98b85.wasm sha256:f13e3953f251915a087faae10dd9b573070b1c8423acac520cc3fc64eaaab99a 1353 kind=1 cid=clo-996f1270eee98b85 capc=2 argc=1
+module clo-996f1270eee98b85 clo-996f1270eee98b85.wasm sha256:44d3999988bc1b5415f9a8bcc44a5dbbec6e38410f571fde3165cf76fc8e7de5 1069 kind=1 cid=clo-996f1270eee98b85 capc=2 argc=1
 module clo-ad8c7bcbdc7bd5bf clo-ad8c7bcbdc7bd5bf.wasm sha256:637ecf2f08a970b27aaddc2025f221b6b7b97144beaf8a0800ccd047559d14a1 387 kind=1 cid=clo-ad8c7bcbdc7bd5bf capc=0 argc=1
 module clo-148c63c1aace8cc8 clo-148c63c1aace8cc8.wasm sha256:0e5c4907fa108166c50ca485626b1f7b93c398dec5ded0a5a13ff6ad55c5c2c1 960 kind=1 cid=clo-148c63c1aace8cc8 capc=0 argc=1
 module clo-885e777561191ac6 clo-885e777561191ac6.wasm sha256:cf41dc194d61fb7f2013874704cd775c555ae0bab3ed9a1e53cc8f5e4268e883 1235 kind=1 cid=clo-885e777561191ac6 capc=0 argc=1
@@ -107,15 +107,8 @@ leaf clo-996f1270eee98b85 9 "vs.core/rt-drop-own"
 leaf clo-996f1270eee98b85 10 " axioms="
 leaf clo-996f1270eee98b85 11 "\x02:axioms"
 leaf clo-996f1270eee98b85 12 "get"
-leaf clo-996f1270eee98b85 13 "sha256:"
-leaf clo-996f1270eee98b85 14 "vs.cost.axioms/escaped"
-leaf clo-996f1270eee98b85 15 "vs.meter.schedule/canonical"
-leaf clo-996f1270eee98b85 16 "vs.toolchain.sha256/hex"
-leaf clo-996f1270eee98b85 17 "vs.cost.axioms/id"
-leaf clo-996f1270eee98b85 18 "lookup-value"
-leaf clo-996f1270eee98b85 19 "deref"
-leaf clo-996f1270eee98b85 20 "vs.cost.axioms/rows"
-leaf clo-996f1270eee98b85 21 "reset!"
+leaf clo-996f1270eee98b85 13 "vs.cost.axioms/id-of"
+leaf clo-996f1270eee98b85 14 "vs.cost.axioms/axioms-id"
 leaf clo-ad8c7bcbdc7bd5bf 0 "cost dom "
 leaf clo-ad8c7bcbdc7bd5bf 1 "nth"
 leaf clo-ad8c7bcbdc7bd5bf 2 " "
@@ -230,8 +223,6 @@ leaf meta 14 "list"
 leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-inline vs.cost.axioms/axioms-id
-inline vs.cost.axioms/id-of
 inline vs.cost.infer/all-nodes
 inline vs.cost.infer/capped
 inline vs.cost.infer/claim-text

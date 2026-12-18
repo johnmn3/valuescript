@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/num-exact-name
 source src/vs/analyzer.vs
-span sha256:02ab223a5e0dfac149882227d8c67d64b45241c71a69bf5d5accee760a3c6b32 821
-module fn fn.wasm sha256:02702ba888697c684fa31730c84fa0526d7167c417e39bde5b35e39f9f59ee88 2493 kind=1
+span sha256:ed957b9c4dfb8189ca73ec318604642b30be195a0c3e369ea9b1f48d47b042af 816
+module fn fn.wasm sha256:22b14517c2dc8a9ee30447560804fc96a4ff3af656f38ef6596d1c5a19111ead 2506 kind=1
 module meta meta.wasm sha256:5c8c8923c7124cf0976a1afab26555936cc88a3f55ea4bba722947c2d06b3cfe 669 kind=0
 leaf fn 0 "clojure.math/"
 leaf fn 1 "java.lang.Math/"
@@ -26,7 +26,7 @@ leaf fn 18 "decrementExact"
 leaf fn 19 "vs.analyzer/num-decx-name"
 leaf fn 20 "negate-exact"
 leaf fn 21 "negateExact"
-leaf fn 22 "vs.core/num-negx"
+leaf fn 22 "vs.analyzer/num-negx-name"
 leaf fn 23 "toIntExact"
 leaf fn 24 "vs.core/num-intx"
 leaf meta 0 "vs.analyzer/num-exact-name"
