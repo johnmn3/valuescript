@@ -47,8 +47,9 @@ leaf fn 40 "into"
 leaf fn 41 "values-equal"
 leaf fn 42 "less-than"
 type 1 [:all [t0] [[:Get t0 [:key :st] [:atom [:any [:arity "assoc" 5]]]]] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "java.io.BufferedReader/-ready" ["this"] [1 :let "st" [2 :call "java.io.Reader/-st" [3 :var "this"]] [4 :let "s" [5 :call "java.io.BufferedReader/ensure-open" [6 :call "java.io.BufferedReader/spill!" [7 :var "st"]]] [8 :let "s'1" [9 :if [10 :any "no-axiom get"] [11 :let "s'2" [12 :if [13 :let "and__0" [14 :any "no-axiom >="] [15 :if [16 :var "and__0"] [17 :call "java.io.BufferedReader/in-ready?" [18 :any "no-axiom get"]] [19 :var "and__0"]]] [20 :call "java.io.BufferedReader/fill" [21 :var "s"]] [22 :var "s"]] [23 :if [24 :any "no-axiom <"] [25 :any "no-axiom assoc"] [26 :var "s'2"]]] [27 :var "s"]] [28 :any "op do"]]]]]
+pipeline abi modules 139 stream
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "java.io.BufferedReader/-ready" ["this"] [1 :let "st" [2 :call "java.io.Reader/-st" [3 :var "this"]] [4 :let "s" [5 :call "java.io.BufferedReader/ensure-open" [6 :call "java.io.BufferedReader/spill!" [7 :var "st"]]] [8 :let "s'1" [9 :if [10 :any "dom get"] [11 :let "s'2" [12 :if [13 :let "and__0" [14 :any "no-axiom >="] [15 :if [16 :var "and__0"] [17 :call "java.io.BufferedReader/in-ready?" [18 :any "dom get"]] [19 :var "and__0"]]] [20 :call "java.io.BufferedReader/fill" [21 :var "s"]] [22 :var "s"]] [23 :if [24 :any "no-axiom <"] [25 :any "no-axiom assoc"] [26 :var "s'2"]]] [27 :var "s"]] [28 :let "_" [29 :any "dom reset!"] [30 :let "or__0" [31 :any "no-axiom <"] [32 :if [33 :var "or__0"] [34 :var "or__0"] [35 :call "java.io.BufferedReader/in-ready?" [36 :any "dom get"]]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

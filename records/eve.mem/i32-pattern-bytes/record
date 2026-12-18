@@ -33,8 +33,8 @@ leaf fn 6 "aset"
 leaf fn 7 "vs.core/num-mul"
 leaf fn 8 "vs.core/num-lt"
 type 1 [:all [t0 t1] [[:Arith :mul :long t0 t1]] [:fn [[t0 :long] [:array :long]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.mem/i32-pattern-bytes" ["slots" "val"] [1 :let "bs" [2 :any "no-axiom clojure.core/byte-array"] [3 :let "b0" [4 :any "no-axiom vs.core/num-ubyte"] [5 :let "b1" [6 :any "no-axiom vs.core/num-ubyte"] [7 :let "b2" [8 :any "no-axiom vs.core/num-ubyte"] [9 :let "b3" [10 :any "no-axiom vs.core/num-ubyte"] [11 :any "op do"]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.mem/i32-pattern-bytes" ["slots" "val"] [1 :let "bs" [2 :any "no-axiom clojure.core/byte-array"] [3 :let "b0" [4 :any "no-axiom vs.core/num-ubyte"] [5 :let "b1" [6 :any "no-axiom vs.core/num-ubyte"] [7 :let "b2" [8 :any "no-axiom vs.core/num-ubyte"] [9 :let "b3" [10 :any "no-axiom vs.core/num-ubyte"] [11 :let "_" [12 :loop [["i" [13 :const 0]]] [14 :if [15 :op "<" ["raw" "raw"] [16 :var "i"] [17 :var "slots"]] [18 :let "_'1" [19 :let "o" [20 :op "*" ["raw" "raw"] [21 :const 4] [22 :var "i"]] [23 :let "_'2" [24 :any "no-axiom clojure.core/aset"] [25 :let "_'3" [26 :any "no-axiom clojure.core/aset"] [27 :let "_'4" [28 :any "no-axiom clojure.core/aset"] [29 :any "no-axiom clojure.core/aset"]]]]] [30 :recur [31 :op "inc" ["raw"] [32 :var "i"]]]] [33 :const nil]]] [34 :var "bs"]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

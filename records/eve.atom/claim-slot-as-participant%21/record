@@ -30,8 +30,8 @@ leaf fn 4 "clo-1698b8d9df930f9c"
 leaf fn 5 "eve.atom/with-root-write*"
 inline eve.mem/-atomic-rmw?
 type 1 [:all [t0] [] [:fn [[t0] [:any [:open-protocol "eve.mem/IHostAtomics"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "eve.atom/claim-slot-as-participant!" ["root-r"] [1 :let "lock-only?" [2 :any "no-axiom not"] [3 :call "eve.atom/with-root-write*" [4 :var "root-r"] [5 :var "lock-only?"] [6 :any "op var"] [7 :fn []]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

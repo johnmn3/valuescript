@@ -43,8 +43,8 @@ leaf fn 12 "mmap/i32"
 leaf fn 13 "vs.core/num-long"
 inline eve.slab-io/read-bytes
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4]] [:fn [[t0 t1 t2] [:tuple [:any :call-any] [:any :call-any] [:any [:arity "vs.core/num-add" 3]]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.map/read-kv-bytes-at" ["sio" "node-off" "pos"] [1 :loop [["sio'1" [2 :var "sio"]] ["node-off'1" [3 :any "no-axiom vs.core/num-long"]] ["pos'1" [4 :any "no-axiom vs.core/num-long"]]] [5 :let "klen" [6 :call "eve.deftype-proto.alloc/node-i32" [7 :var "sio'1"] [8 :var "node-off'1"] [9 :var "pos'1"]] [10 :let "kb" [11 :call "eve.slab-io/read-bytes" [12 :var "sio'1"] [13 :var "node-off'1"] [14 :op "+" ["box" "box"] [15 :var "pos'1"] [16 :const 4]] [17 :var "klen"]] [18 :let "voff" [19 :op "+" ["raw" "raw" "raw"] [20 :var "pos'1"] [21 :const 4] [22 :var "klen"]] [23 :let "vlen" [24 :call "eve.deftype-proto.alloc/node-i32" [25 :var "sio'1"] [26 :var "node-off'1"] [27 :var "voff"]] [28 :let "vb" [29 :call "eve.slab-io/read-bytes" [30 :var "sio'1"] [31 :var "node-off'1"] [32 :op "+" ["box" "box"] [33 :var "voff"] [34 :const 4]] [35 :var "vlen"]] [36 :any "vector-items"]]]]]]]]
-cost none :any 3
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.map/read-kv-bytes-at" ["sio" "node-off" "pos"] [1 :loop [["sio'1" [2 :var "sio"]] ["node-off'1" [3 :op "long" ["raw"] [4 :var "node-off"]]] ["pos'1" [5 :op "long" ["raw"] [6 :var "pos"]]]] [7 :let "klen" [8 :call "eve.deftype-proto.alloc/node-i32" [9 :var "sio'1"] [10 :var "node-off'1"] [11 :var "pos'1"]] [12 :let "kb" [13 :call "eve.slab-io/read-bytes" [14 :var "sio'1"] [15 :var "node-off'1"] [16 :op "+" ["box" "box"] [17 :var "pos'1"] [18 :const 4]] [19 :var "klen"]] [20 :let "voff" [21 :op "+" ["raw" "raw" "raw"] [22 :var "pos'1"] [23 :const 4] [24 :var "klen"]] [25 :let "vlen" [26 :call "eve.deftype-proto.alloc/node-i32" [27 :var "sio'1"] [28 :var "node-off'1"] [29 :var "voff"]] [30 :let "vb" [31 :call "eve.slab-io/read-bytes" [32 :var "sio'1"] [33 :var "node-off'1"] [34 :op "+" ["box" "box"] [35 :var "voff"] [36 :const 4]] [37 :var "vlen"]] [38 :any "vector-items"]]]]]]]]
+cost none :callee 8
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

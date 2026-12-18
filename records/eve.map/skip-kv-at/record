@@ -32,8 +32,8 @@ leaf fn 1 "eve.deftype-proto.alloc/node-i32"
 leaf fn 2 "vs.core/num-add"
 leaf fn 3 "vs.core/num-long"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:arity "vs.core/num-add" 3]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.map/skip-kv-at" ["sio" "node-off" "pos"] [1 :loop [["sio'1" [2 :var "sio"]] ["node-off'1" [3 :any "no-axiom vs.core/num-long"]] ["pos'1" [4 :any "no-axiom vs.core/num-long"]]] [5 :let "key-len" [6 :call "eve.deftype-proto.alloc/node-i32" [7 :var "sio'1"] [8 :var "node-off'1"] [9 :var "pos'1"]] [10 :let "val-off" [11 :op "+" ["raw" "raw" "raw"] [12 :var "pos'1"] [13 :const 4] [14 :var "key-len"]] [15 :let "val-len" [16 :call "eve.deftype-proto.alloc/node-i32" [17 :var "sio'1"] [18 :var "node-off'1"] [19 :var "val-off"]] [20 :op "+" ["raw" "raw" "raw"] [21 :var "val-off"] [22 :const 4] [23 :var "val-len"]]]]]]]
-cost none :any 3
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.map/skip-kv-at" ["sio" "node-off" "pos"] [1 :loop [["sio'1" [2 :var "sio"]] ["node-off'1" [3 :op "long" ["raw"] [4 :var "node-off"]]] ["pos'1" [5 :op "long" ["raw"] [6 :var "pos"]]]] [7 :let "key-len" [8 :call "eve.deftype-proto.alloc/node-i32" [9 :var "sio'1"] [10 :var "node-off'1"] [11 :var "pos'1"]] [12 :let "val-off" [13 :op "+" ["raw" "raw" "raw"] [14 :var "pos'1"] [15 :const 4] [16 :var "key-len"]] [17 :let "val-len" [18 :call "eve.deftype-proto.alloc/node-i32" [19 :var "sio'1"] [20 :var "node-off'1"] [21 :var "val-off"]] [22 :op "+" ["raw" "raw" "raw"] [23 :var "val-off"] [24 :const 4] [25 :var "val-len"]]]]]]]
+cost none :callee 8
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

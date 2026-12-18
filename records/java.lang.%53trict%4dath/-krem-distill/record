@@ -10,8 +10,8 @@ leaf fn 3 "conj!"
 leaf fn 4 "persistent!"
 leaf fn 5 "vs.core/rt-vec-lit"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :add t3 t4 t5] [:Arith :mul :double t1 t7] [:Arith :mul :double t4 t6] [:Arith :quot t7 :long t4] [:Arith :quot t8 :long t9] [:Arith :sub t1 t6 t8] [:Join t3 t5 t1] [:Seqable t0 t3]] [:fn [[t0 :long] [:tuple t1 t2]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "java.lang.StrictMath/-krem-distill" ["q" "jz"] [1 :loop [["j" [2 :var "jz"]] ["z" [3 :any "no-axiom nth"]] ["iq" [4 :op "vector" []]]] [5 :if [6 :any "no-axiom >"] [7 :let "fw" [8 :any "no-axiom quot"] [9 :recur [10 :any "no-axiom -"] [11 :any "no-axiom +"] [12 :op "conj" ["any" "any"] [13 :var "iq"] [14 :any "no-axiom quot"]]]] [15 :any "vector-items"]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "java.lang.StrictMath/-krem-distill" ["q" "jz"] [1 :loop [["j" [2 :var "jz"]] ["z" [3 :any "dom nth"]] ["iq" [4 :op "vector" []]]] [5 :if [6 :any "no-axiom >"] [7 :let "fw" [8 :any "no-axiom quot"] [9 :recur [10 :any "no-axiom -"] [11 :any "no-axiom +"] [12 :op "conj" ["any" "any"] [13 :var "iq"] [14 :any "no-axiom quot"]]]] [15 :op "vector" ["any" "any"] [16 :var "z"] [17 :var "iq"]]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

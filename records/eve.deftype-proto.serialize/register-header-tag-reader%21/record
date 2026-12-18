@@ -27,8 +27,9 @@ leaf fn 2 "vs.core/rt-reset-door"
 leaf fn 3 "vs.core/rt-same?"
 leaf fn 4 "vs.core/prog--reset!--2"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/prog--reset!--2"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.deftype-proto.serialize/register-header-tag-reader!" ["f"] [1 :let "r__rdf1537782239_0" [2 :any "no-axiom vs.core/rt-reset-door"] [3 :if [4 :any "no-axiom vs.core/rt-same?"] [5 :any "no-axiom vs.core/prog--reset!--2"] [6 :var "r__rdf1537782239_0"]]]]
-cost none :any 2
+pipeline abi modules 419 stream
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.deftype-proto.serialize/register-header-tag-reader!" ["f"] [1 :any "dom reset!"]]
+cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

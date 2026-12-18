@@ -10,8 +10,8 @@ leaf fn 3 "every?"
 leaf fn 4 "vs.core/rt-arr-kind"
 leaf fn 5 "values-equal"
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "java.lang.String/char-array?" ["x"] [1 :let "or__0" [2 :let "and__0" [3 :any "no-axiom vector?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom every?"] [7 :var "and__0"]]] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :any "no-axiom ="]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

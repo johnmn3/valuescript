@@ -42,8 +42,8 @@ leaf fn 14 "mmap/u8"
 inline eve.encoding/bytes=
 inline eve.slab-io/addr
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4]] [:fn [[t0 :long t1 t2] :boolean]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.slab-io/bytes-equal-at?" ["s" "off" "f" "b"] [1 :if [2 :any "no-axiom number?"] [3 :let "a" [4 :call "eve.slab-io/addr" [5 :var "s"] [6 :var "off"] [7 :var "f"]] [8 :let "n" [9 :any "no-axiom alength"] [10 :loop [["i" [11 :const 0]]] [12 :if [13 :any "no-axiom vs.core/num-ge"] [14 :const :other] [15 :if [16 :any "no-axiom vs.core/num-equals"] [17 :recur [18 :op "inc" ["raw"] [19 :var "i"]]] [20 :const :other]]]]]] [21 :call "eve.encoding/bytes=" [22 :call "eve.deftype-proto.alloc/-sio-read-bytes" [23 :var "s"] [24 :var "off"] [25 :var "f"] [26 :any "no-axiom alength"]] [27 :var "b"]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.slab-io/bytes-equal-at?" ["s" "off" "f" "b"] [1 :if [2 :any "no-axiom number?"] [3 :let "a" [4 :call "eve.slab-io/addr" [5 :var "s"] [6 :var "off"] [7 :var "f"]] [8 :let "n" [9 :any "no-axiom alength"] [10 :loop [["i" [11 :const 0]]] [12 :if [13 :any "no-axiom vs.core/num-ge"] [14 :const :true] [15 :if [16 :op "=" ["raw" "raw"] [17 :op "u8" ["raw"] [18 :op "+" ["raw" "raw"] [19 :var "a"] [20 :var "i"]]] [21 :op "bit-and" ["raw" "raw"] [22 :any "dom aget"] [23 :const 255]]] [24 :recur [25 :op "inc" ["raw"] [26 :var "i"]]] [27 :const :false]]]]]] [28 :call "eve.encoding/bytes=" [29 :call "eve.deftype-proto.alloc/-sio-read-bytes" [30 :var "s"] [31 :var "off"] [32 :var "f"] [33 :any "no-axiom alength"]] [34 :var "b"]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

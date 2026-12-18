@@ -41,8 +41,8 @@ leaf fn 16 "vs.core/num-int"
 leaf fn 17 "vs.core/num-equals"
 leaf fn 18 "vs.core/rt-str2-door"
 type 1 [:all [t0] [] [:fn [[t0] :keyword]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.array/subtype->type-kw" ["code"] [1 :let "case__0" [2 :any "no-axiom vs.core/num-int"] [3 :if [4 :any "no-axiom vs.core/num-equals"] [5 :const :other] [6 :if [7 :any "no-axiom vs.core/num-equals"] [8 :const :other] [9 :if [10 :any "no-axiom vs.core/num-equals"] [11 :const :other] [12 :if [13 :any "no-axiom vs.core/num-equals"] [14 :const :other] [15 :if [16 :any "no-axiom vs.core/num-equals"] [17 :const :other] [18 :if [19 :any "no-axiom vs.core/num-equals"] [20 :const :other] [21 :if [22 :any "no-axiom vs.core/num-equals"] [23 :const :other] [24 :if [25 :any "no-axiom vs.core/num-equals"] [26 :const :other] [27 :if [28 :any "no-axiom vs.core/num-equals"] [29 :const :other] [30 :any "op throw"]]]]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.array/subtype->type-kw" ["code"] [1 :let "case__0" [2 :any "no-axiom vs.core/num-int"] [3 :if [4 :op "=" ["raw" "raw"] [5 :var "case__0"] [6 :const 1]] [7 :const :kw] [8 :if [9 :op "=" ["raw" "raw"] [10 :var "case__0"] [11 :const 2]] [12 :const :kw] [13 :if [14 :op "=" ["raw" "raw"] [15 :var "case__0"] [16 :const 3]] [17 :const :kw] [18 :if [19 :op "=" ["raw" "raw"] [20 :var "case__0"] [21 :const 4]] [22 :const :kw] [23 :if [24 :op "=" ["raw" "raw"] [25 :var "case__0"] [26 :const 5]] [27 :const :kw] [28 :if [29 :op "=" ["raw" "raw"] [30 :var "case__0"] [31 :const 6]] [32 :const :kw] [33 :if [34 :op "=" ["raw" "raw"] [35 :var "case__0"] [36 :const 7]] [37 :const :kw] [38 :if [39 :op "=" ["raw" "raw"] [40 :var "case__0"] [41 :const 8]] [42 :const :kw] [43 :if [44 :op "=" ["raw" "raw"] [45 :var "case__0"] [46 :const 9]] [47 :const :kw] [48 :any "op throw"]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

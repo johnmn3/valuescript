@@ -55,8 +55,8 @@ leaf fn 24 "vs.core/num-inc"
 inline eve.deftype-proto.coalesc/desc-store!
 inline eve.slab-io/region-store-i32!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t0 :long :long] [:Arith :add t0 [:any [:arity "vs.core/num-add" 4]] :long] [:Arith :mod t3 t2 t5] [:Arith :mul t2 :long t6] [:Arith :mul t3 :long t7] [:Num t3]] [:fn [[t0 t1 t2 t3 t4 :long] [:any [:open-protocol "eve.mem/IMemRegion"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.deftype-proto.coalesc/mark-rung-allocated!" ["region" "dt-off" "max-desc" "i" "size" "field"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.deftype-proto.coalesc/mark-rung-allocated!" ["region" "dt-off" "max-desc" "i" "size" "field"] [1 :let "_" [2 :call "eve.deftype-proto.coalesc/desc-store!" [3 :var "region"] [4 :var "dt-off"] [5 :var "max-desc"] [6 :var "i"] [7 :any "op var"] [8 :var "size"]] [9 :let "_'1" [10 :call "eve.deftype-proto.coalesc/desc-store!" [11 :var "region"] [12 :var "dt-off"] [13 :var "max-desc"] [14 :var "i"] [15 :any "op var"] [16 :const 0]] [17 :let "_'2" [18 :call "eve.deftype-proto.coalesc/desc-store!" [19 :var "region"] [20 :var "dt-off"] [21 :var "max-desc"] [22 :var "i"] [23 :any "op var"] [24 :op "bit-or" ["box" "box"] [25 :any "op var"] [26 :any "no-axiom vs.core/num-shl"]]] [27 :let "_'3" [28 :call "eve.deftype-proto.coalesc/desc-store!" [29 :var "region"] [30 :var "dt-off"] [31 :var "max-desc"] [32 :var "i"] [33 :any "op var"] [34 :const -1]] [35 :let "_'4" [36 :call "eve.deftype-proto.coalesc/desc-store!" [37 :var "region"] [38 :var "dt-off"] [39 :var "max-desc"] [40 :var "i"] [41 :any "op var"] [42 :const 0]] [43 :let "_'5" [44 :call "eve.deftype-proto.coalesc/desc-store!" [45 :var "region"] [46 :var "dt-off"] [47 :var "max-desc"] [48 :var "i"] [49 :any "op var"] [50 :any "op var"]] [51 :call "eve.slab-io/region-store-i32!" [52 :var "region"] [53 :any "op var"] [54 :any "no-axiom vs.core/num-mod"]]]]]]]]]
+cost none :any 7
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

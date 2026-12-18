@@ -60,8 +60,8 @@ inline eve.deftype-proto.alloc/decode-class-idx
 inline eve.slab-io/bitmap-alloc-cas!
 inline eve.slab-io/region-sub-i32!
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.deftype-proto.alloc/ctx-mark-allocated!" ["ctx" "slab-offset"] [1 :let "ci" [2 :call "eve.deftype-proto.alloc/decode-class-idx" [3 :var "slab-offset"]] [4 :let "bi" [5 :call "eve.deftype-proto.alloc/decode-block-idx" [6 :var "slab-offset"]] [7 :if [8 :op "<" ["raw" "raw"] [9 :var "ci"] [10 :any "op var"]] [11 :any "op do"] [12 :const nil]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.deftype-proto.alloc/ctx-mark-allocated!" ["ctx" "slab-offset"] [1 :let "ci" [2 :call "eve.deftype-proto.alloc/decode-class-idx" [3 :var "slab-offset"]] [4 :let "bi" [5 :call "eve.deftype-proto.alloc/decode-block-idx" [6 :var "slab-offset"]] [7 :if [8 :op "<" ["raw" "raw"] [9 :var "ci"] [10 :any "op var"]] [11 :let "_" [12 :if [13 :any "no-axiom not"] [14 :any "op throw"] [15 :const nil]] [16 :if [17 :call "eve.slab-io/bitmap-alloc-cas!" [18 :any "no-axiom clojure.core/aget"] [19 :any "no-axiom clojure.core/aget"] [20 :var "bi"]] [21 :let "_'1" [22 :call "eve.slab-io/region-sub-i32!" [23 :any "no-axiom clojure.core/aget"] [24 :any "op var"] [25 :const 1]] [26 :const :true]] [27 :const nil]]] [28 :const nil]]]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

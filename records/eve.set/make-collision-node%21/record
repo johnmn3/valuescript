@@ -55,8 +55,8 @@ inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4] [:Counted t2] [:Seqable t2 t5] [:Seqable t5 t6]] [:fn [[t0 t1 t2] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.set/make-collision-node!" ["sio" "vh" "entries"] [1 :let "cnt" [2 :any "count-receiver"] [3 :let "vals-size" [4 :any "no-axiom reduce"] [5 :let "node-off" [6 :call "eve.slab-io/alloc!" [7 :var "sio"] [8 :op "+" ["box" "box"] [9 :any "op var"] [10 :var "vals-size"]]] [11 :any "op do"]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.set/make-collision-node!" ["sio" "vh" "entries"] [1 :let "cnt" [2 :any "count-receiver"] [3 :let "vals-size" [4 :any "no-axiom reduce"] [5 :let "node-off" [6 :call "eve.slab-io/alloc!" [7 :var "sio"] [8 :op "+" ["box" "box"] [9 :any "op var"] [10 :var "vals-size"]]] [11 :let "_" [12 :call "eve.slab-io/write-u8!" [13 :var "sio"] [14 :var "node-off"] [15 :const 0] [16 :any "op var"]] [17 :let "_'1" [18 :call "eve.slab-io/write-u8!" [19 :var "sio"] [20 :var "node-off"] [21 :const 1] [22 :var "cnt"]] [23 :let "_'2" [24 :call "eve.slab-io/write-u16!" [25 :var "sio"] [26 :var "node-off"] [27 :const 2] [28 :const 0]] [29 :let "_'3" [30 :call "eve.slab-io/write-i32!" [31 :var "sio"] [32 :var "node-off"] [33 :const 4] [34 :var "vh"]] [35 :let "_'4" [36 :call "eve.slab-io/write-i32!" [37 :var "sio"] [38 :var "node-off"] [39 :const 8] [40 :const 0]] [41 :let "_'5" [42 :any "no-axiom reduce"] [43 :var "node-off"]]]]]]]]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -56,8 +56,8 @@ inline eve.atom/jlog-region-opts
 inline eve.jlog/magic
 inline eve.process/file-exists?
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Get t2 [:key :jlog-slots] [:or :nil t3]] [:Get t2 [:key :lustre?] t4] [:Join t3 :long t5]] [:fn [[[:or :nil t0] t1 t2] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.atom/jlog-for-recovery" ["root-r" "base-path" "opts"] [1 :let "path" [2 :call "eve.atom/jlog-path" [3 :var "base-path"]] [4 :let "legacy" [5 :let "a__sdf25902498_0" [6 :var "base-path"] [7 :let "b__sdf25902498_0" [8 :const :other] [9 :any "str of other than a text and a raw number"]]] [10 :if [11 :let "and__0" [12 :call "eve.process/file-exists?" [13 :var "path"]] [14 :if [15 :var "and__0"] [16 :any "no-axiom not"] [17 :var "and__0"]]] [18 :call "eve.jlog/open" [19 :var "path"] [20 :any "op var"] [21 :call "eve.atom/jlog-region-opts" [22 :var "opts"]]] [23 :any "op do"]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.atom/jlog-for-recovery" ["root-r" "base-path" "opts"] [1 :let "path" [2 :call "eve.atom/jlog-path" [3 :var "base-path"]] [4 :let "legacy" [5 :let "a__sdf25902498_0" [6 :var "base-path"] [7 :let "b__sdf25902498_0" [8 :const :other] [9 :any "str of other than a text and a raw number"]]] [10 :if [11 :let "and__0" [12 :call "eve.process/file-exists?" [13 :var "path"]] [14 :if [15 :var "and__0"] [16 :any "no-axiom not"] [17 :var "and__0"]]] [18 :call "eve.jlog/open" [19 :var "path"] [20 :any "op var"] [21 :call "eve.atom/jlog-region-opts" [22 :var "opts"]]] [23 :let "_" [24 :if [25 :call "eve.process/file-exists?" [26 :var "legacy"]] [27 :call "eve.atom/legacy-install!" [28 :var "root-r"] [29 :var "legacy"]] [30 :const nil]] [31 :call "eve.jlog/create!" [32 :var "path"] [33 :call "eve.atom/jlog-create-opts" [34 :var "opts"]]]]]]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

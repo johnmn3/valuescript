@@ -69,8 +69,8 @@ inline eve.deftype-proto/parse-protocol-impls
 inline eve.deftype.registry/lookup-type
 inline eve.types/extend-eve-type
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Join t2 [:seq t4] t3] [:Join t3 [:seq t4] t5] [:Join t5 [:seq t4] t6] [:Seqable [:or :nil t4] t7] [:Seqable t6 t4]] [:fn [[t0 t1 t2] [:or :nil [:seq :string]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.deftype.macros/eve-extend-type*" ["env" "type-name" "body"] [1 :let "type-str" [2 :any "no-axiom name"] [3 :let "type-reg" [4 :call "eve.deftype.registry/lookup-type" [5 :var "type-str"]] [6 :let "_" [7 :if [8 :any "no-axiom not"] [9 :any "op throw"] [10 :const nil]] [11 :let "fields" [12 :let "r__gdf353616618_0" [13 :any "no-axiom vs.core/rt-get-door"] [14 :if [15 :any "no-axiom vs.core/rt-same?"] [16 :any "no-axiom vs.core/prog--get--2"] [17 :var "r__gdf353616618_0"]]] [18 :let "field-map" [19 :any "no-axiom into"] [20 :let "has-volatile?" [21 :call "eve.deftype-proto/has-volatile-fields?" [22 :var "fields"]] [23 :let "parsed-protos" [24 :call "eve.deftype-proto/parse-protocol-impls" [25 :var "body"]] [26 :call "eve.types/extend-eve-type" [27 :any "no-axiom vs.core/rt-kvmap-own"]]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.deftype.macros/eve-extend-type*" ["env" "type-name" "body"] [1 :let "type-str" [2 :any "no-axiom name"] [3 :let "type-reg" [4 :call "eve.deftype.registry/lookup-type" [5 :var "type-str"]] [6 :let "_" [7 :if [8 :any "no-axiom not"] [9 :any "op throw"] [10 :const nil]] [11 :let "fields" [12 :any "dom get"] [13 :let "field-map" [14 :any "no-axiom into"] [15 :let "has-volatile?" [16 :call "eve.deftype-proto/has-volatile-fields?" [17 :var "fields"]] [18 :let "parsed-protos" [19 :call "eve.deftype-proto/parse-protocol-impls" [20 :var "body"]] [21 :call "eve.types/extend-eve-type" [22 :any "map-items"]]]]]]]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

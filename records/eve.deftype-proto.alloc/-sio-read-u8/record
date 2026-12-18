@@ -7,8 +7,8 @@ module fn fn.wasm sha256:7d52497a00876058f1d3f8de7ec54e5037f1f9cb08327560597324f
 leaf fn 0 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-read-u8"
 leaf fn 1 "vs.core/rt-ptc-call3"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:open-protocol "eve.deftype-proto.alloc/ISlabIO"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "eve.deftype-proto.alloc/-sio-read-u8" ["this" "a1__" "a2__"] [1 :any "no-axiom vs.core/rt-ptc-call3"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

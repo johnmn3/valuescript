@@ -6,8 +6,17 @@ order 1
 module fn fn.wasm sha256:6aa82fe18d4034db597fc2d4314d2d8c0519b6627a993432864e034ee78f818e 453 kind=1 arity=65
 leaf fn 0 "vs.core/num-long"
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.flat.chunk/fp-cell" ["fp"] [1 :any "no-axiom vs.core/num-long"]]
-cost none :any 1
+cost v1 resources=blocks,c15,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.flat.chunk/fp-cell" ["fp"] [1 :op "long" ["raw"] [2 :var "fp"]]]
+cost lp c.1 0
+cost lp c.2 0
+cost lp b.1 0
+cost lp b.2 0
+cost lp s.1 144
+cost lp s.2 8
+cost bound blocks 0
+cost bound c15 0
+cost bound sigma 144
+cost kept blocks 0
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

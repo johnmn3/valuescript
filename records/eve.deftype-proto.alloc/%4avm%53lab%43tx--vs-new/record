@@ -12,8 +12,8 @@ leaf fn 4 "vs.core/rt-struct-alloc-t"
 leaf fn 5 "vs.core/rt-struct-set-mut"
 leaf fn 6 "vs.core/num-long"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [] [:fn [[t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.deftype-proto.alloc/JvmSlabCtx--vs-new" ["regions" "bitmap-regions" "data-offsets" "bitmap-offsets" "total-blocks" "block-sizes" "file-paths" "bitmap-paths" "max-blocks" "desc-regions" "desc-flags-regions" "desc-pointer-regions" "desc-offsets" "mem-budget" "segment-bytes"] [1 :let "s__" [2 :any "no-axiom vs.core/rt-struct-alloc-t"] [3 :any "op do"]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.deftype-proto.alloc/JvmSlabCtx--vs-new" ["regions" "bitmap-regions" "data-offsets" "bitmap-offsets" "total-blocks" "block-sizes" "file-paths" "bitmap-paths" "max-blocks" "desc-regions" "desc-flags-regions" "desc-pointer-regions" "desc-offsets" "mem-budget" "segment-bytes"] [1 :let "s__" [2 :any "no-axiom vs.core/rt-struct-alloc-t"] [3 :let "_" [4 :any "no-axiom vs.core/rt-struct-set-mut"] [5 :let "_'1" [6 :any "no-axiom vs.core/rt-struct-set-mut"] [7 :let "_'2" [8 :any "no-axiom vs.core/rt-struct-set-mut"] [9 :let "_'3" [10 :any "no-axiom vs.core/rt-struct-set-mut"] [11 :let "_'4" [12 :any "no-axiom vs.core/rt-struct-set-mut"] [13 :let "_'5" [14 :any "no-axiom vs.core/rt-struct-set-mut"] [15 :let "_'6" [16 :any "no-axiom vs.core/rt-struct-set-mut"] [17 :let "_'7" [18 :any "no-axiom vs.core/rt-struct-set-mut"] [19 :let "_'8" [20 :any "no-axiom vs.core/rt-struct-set-mut"] [21 :let "_'9" [22 :any "no-axiom vs.core/rt-struct-set-mut"] [23 :let "_'10" [24 :any "no-axiom vs.core/rt-struct-set-mut"] [25 :let "_'11" [26 :any "no-axiom vs.core/rt-struct-set-mut"] [27 :let "_'12" [28 :any "no-axiom vs.core/rt-struct-set-mut"] [29 :let "_'13" [30 :any "no-axiom vs.core/rt-struct-set-mut"] [31 :let "_'14" [32 :any "no-axiom vs.core/rt-struct-set-mut"] [33 :var "s__"]]]]]]]]]]]]]]]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -5,8 +5,9 @@ span sha256:524c583ea607f154ee646f7e77f69363dbeece0c506f2c8f7be5c64c483076c1 37
 module fn fn.wasm sha256:51b26a7c89a18b9bbbb3472aa6c5e597785d8dfdb76feea330e713de871c01ce 455 kind=1 arity=65
 leaf fn 0 "vs.base.thread/mesh-spawn*"
 type 1 [:all [t0] [] [:fn [[t0] :none]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+pipeline abi modules 140 stream
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.base.thread/mesh-spawn" ["f"] [1 :call "vs.base.thread/mesh-spawn*" [2 :var "f"]]]
 cost none :callee 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

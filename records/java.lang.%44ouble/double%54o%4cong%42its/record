@@ -22,8 +22,9 @@ leaf fn 15 "lookup-value"
 leaf fn 16 "less-than"
 leaf fn 17 "vs.core/rt-lng-bits"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29] [[:Arith :div :long [:or :nil t0] t1] [:Arith :div t2 :double t3] [:Arith :div t2 :long t8] [:Arith :div t4 :double t5] [:Arith :div t6 :double t7] [:Arith :mul t13 :long t14] [:Arith :mul t2 :double t11] [:Arith :mul t2 :long t12] [:Arith :mul t4 :double t9] [:Arith :mul t6 :double t10] [:Arith :sub :long [:or :nil t0] t15] [:Arith :sub t4 :long t13] [:Join [:tuple :long :long] t26 t27] [:Join [:tuple :long :long] t27 t28] [:Join [:tuple :long t14] [:tuple :long t6] t26] [:Join t15 [:or :nil t0] t16] [:Join t16 t10 t17] [:Join t16 t8 t18] [:Join t16 t9 t19] [:Join t17 t7 t22] [:Join t18 t3 t20] [:Join t19 t5 t21] [:Join t20 t12 t25] [:Join t21 t9 t23] [:Join t22 t10 t24] [:Join t23 t5 t4] [:Join t24 t7 t6] [:Join t25 t11 t2] [:Seqable t28 t29]] [:fn [[[:or :nil t0]] [:any [:no-instance :Num ":nil"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+pipeline abi modules 85 stream
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "java.lang.Double/doubleToLongBits" ["d"] [1 :let "vec__0" [2 :call "java.lang.Double/double-limbs" [3 :call "java.lang.Number/number-arg!" [4 :var "d"]]] [5 :let "hi" [6 :any "no-axiom clojure.core/nth"] [7 :let "lo" [8 :any "no-axiom clojure.core/nth"] [9 :call "java.lang.Number/join64" [10 :var "hi"] [11 :var "lo"]]]]]]
 cost none :callee 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

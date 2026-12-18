@@ -33,8 +33,8 @@ leaf fn 8 "\x02:primitive"
 leaf fn 9 "\x02:ref?"
 leaf fn 10 "\x02:pointer?"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Get t0 [:key :pointer?] t1] [:Get t0 [:key :ref?] [:or :nil t2]] [:Get t0 [:key :type-class] t3] [:Join t2 t1 t4]] [:fn [[t0] [:or :keyword :nil]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.deftype-proto.vocab/ref-kind" ["f"] [1 :let "case__0" [2 :let "r__gdf1157466287_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf1157466287_0"]]] [8 :if [9 :any "no-axiom vs.core/num-equals"] [10 :const :other] [11 :if [12 :any "no-axiom vs.core/num-equals"] [13 :const :other] [14 :if [15 :any "no-axiom vs.core/num-equals"] [16 :if [17 :let "or__0" [18 :let "r__gdf1157466287_1" [19 :any "no-axiom vs.core/rt-get-door"] [20 :if [21 :any "no-axiom vs.core/rt-same?"] [22 :any "no-axiom vs.core/prog--get--2"] [23 :var "r__gdf1157466287_1"]]] [24 :if [25 :var "or__0"] [26 :var "or__0"] [27 :let "r__gdf1157466287_2" [28 :any "no-axiom vs.core/rt-get-door"] [29 :if [30 :any "no-axiom vs.core/rt-same?"] [31 :any "no-axiom vs.core/prog--get--2"] [32 :var "r__gdf1157466287_2"]]]]] [33 :const :other] [34 :const nil]] [35 :const nil]]]]]]
-cost none :any 3
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.deftype-proto.vocab/ref-kind" ["f"] [1 :let "case__0" [2 :any "dom get"] [3 :if [4 :any "= of other than numbers and chars"] [5 :const :kw] [6 :if [7 :any "= of other than numbers and chars"] [8 :const :kw] [9 :if [10 :any "= of other than numbers and chars"] [11 :if [12 :let "or__0" [13 :any "dom get"] [14 :if [15 :var "or__0"] [16 :var "or__0"] [17 :any "dom get"]]] [18 :const :kw] [19 :const nil]] [20 :const nil]]]]]]
+cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

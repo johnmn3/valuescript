@@ -35,8 +35,8 @@ leaf fn 8 "lookup-value"
 leaf fn 9 "vs.core/rt-dbl-bits"
 leaf fn 10 "mmap/wait-i32"
 type 1 [:all [t0] [] [:fn [[:string t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.region/file-lock!" ["r" "byte-off"] [1 :loop [["tries" [2 :const 0]]] [3 :if [4 :call "vs.base.region/flock!" [5 :var "r"] [6 :var "byte-off"] [7 :const 4]] [8 :const :other] [9 :if [10 :op ">" ["raw" "raw"] [11 :var "tries"] [12 :const 6000]] [13 :any "op throw"] [14 :any "op do"]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.region/file-lock!" ["r" "byte-off"] [1 :loop [["tries" [2 :const 0]]] [3 :if [4 :call "vs.base.region/flock!" [5 :var "r"] [6 :var "byte-off"] [7 :const 4]] [8 :const :true] [9 :if [10 :op ">" ["raw" "raw"] [11 :var "tries"] [12 :const 6000]] [13 :any "op throw"] [14 :let "_" [15 :call "mmap/wait-i32" [16 :any "op var"] [17 :const 0] [18 :const :other]] [19 :recur [20 :op "inc" ["raw"] [21 :var "tries"]]]]]]]]
 cost none :callee 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

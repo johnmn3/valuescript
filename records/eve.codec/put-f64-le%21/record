@@ -46,8 +46,9 @@ leaf fn 15 "vs.core/rt-acc-set"
 inline eve.codec/put-i64-le!
 inline eve.encoding/double->long-bits
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/num-ubyte"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.codec/put-f64-le!" ["b" "off" "v"] [1 :loop [["b'1" [2 :var "b"]] ["off'1" [3 :any "no-axiom vs.core/num-long"]] ["v'1" [4 :any "no-axiom clojure.core/double"]]] [5 :call "eve.codec/put-i64-le!" [6 :var "b'1"] [7 :var "off'1"] [8 :call "eve.encoding/double->long-bits" [9 :var "v'1"]]]]]
-cost none :any 3
+pipeline abi modules 460 stream
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.codec/put-f64-le!" ["b" "off" "v"] [1 :loop [["b'1" [2 :var "b"]] ["off'1" [3 :op "long" ["raw"] [4 :var "off"]]] ["v'1" [5 :any "no-axiom clojure.core/double"]]] [6 :call "eve.codec/put-i64-le!" [7 :var "b'1"] [8 :var "off'1"] [9 :call "eve.encoding/double->long-bits" [10 :var "v'1"]]]]]
+cost none :any 5
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

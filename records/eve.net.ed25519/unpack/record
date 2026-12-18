@@ -49,8 +49,8 @@ leaf fn 24 "vs.core/rt-vec-lit"
 inline eve.net.ed25519/fsub
 inline eve.net.ed25519/unpack-neg
 type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 t1]] [:fn [[t0] [:or :nil [:tuple [:any [:arity "mapv" 3]] :nil :nil [:any [:arity "mapv" 3]]]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.net.ed25519/unpack" ["p"] [1 :if [2 :any "no-axiom vs.core/num-equals"] [3 :let "p'1" [4 :any "no-axiom vec"] [5 :let "yb" [6 :any "no-axiom assoc"] [7 :if [8 :any "no-axiom vs.core/num-equals"] [9 :let "when_let__0" [10 :call "eve.net.ed25519/unpack-neg" [11 :var "p'1"]] [12 :if [13 :var "when_let__0"] [14 :let "vec__0" [15 :var "when_let__0"] [16 :let "x" [17 :any "no-axiom clojure.core/nth"] [18 :let "y" [19 :any "no-axiom clojure.core/nth"] [20 :let "z" [21 :any "no-axiom clojure.core/nth"] [22 :let "t" [23 :any "no-axiom clojure.core/nth"] [24 :any "vector-items"]]]]]] [25 :const nil]]] [26 :const nil]]]] [27 :const nil]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.net.ed25519/unpack" ["p"] [1 :if [2 :any "= of other than numbers and chars"] [3 :let "p'1" [4 :any "no-axiom vec"] [5 :let "yb" [6 :any "no-axiom assoc"] [7 :if [8 :any "= of other than numbers and chars"] [9 :let "when_let__0" [10 :call "eve.net.ed25519/unpack-neg" [11 :var "p'1"]] [12 :if [13 :var "when_let__0"] [14 :let "vec__0" [15 :var "when_let__0"] [16 :let "x" [17 :any "no-axiom clojure.core/nth"] [18 :let "y" [19 :any "no-axiom clojure.core/nth"] [20 :let "z" [21 :any "no-axiom clojure.core/nth"] [22 :let "t" [23 :any "no-axiom clojure.core/nth"] [24 :any "vector-items"]]]]]] [25 :const nil]]] [26 :const nil]]]] [27 :const nil]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

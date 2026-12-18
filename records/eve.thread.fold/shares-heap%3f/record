@@ -29,8 +29,8 @@ leaf fn 5 "vs.core/prog--get--2"
 leaf fn 6 "identical?"
 inline eve.thread.pool/pool-descriptor
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.thread.fold/shares-heap?" ["p"] [1 :op "identical?" ["any" "any"] [2 :const :other] [3 :let "c__gdf1128198077_0" [4 :call "eve.thread.pool/pool-descriptor" [5 :var "p"]] [6 :let "r__gdf1128198077_0" [7 :any "no-axiom vs.core/rt-get-door"] [8 :if [9 :any "no-axiom vs.core/rt-same?"] [10 :any "no-axiom vs.core/prog--get--2"] [11 :var "r__gdf1128198077_0"]]]]]]
-cost none :callee 4
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.thread.fold/shares-heap?" ["p"] [1 :op "identical?" ["any" "any"] [2 :const :kw] [3 :any "dom get"]]]
+cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

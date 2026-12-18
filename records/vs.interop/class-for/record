@@ -8,8 +8,27 @@ leaf fn 1 "java.lang.Class"
 leaf fn 2 "\x02:name"
 leaf fn 3 "vs.core/rt-kvmap-own"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.interop/class-for" ["fqcn"] [1 :any "no-axiom vs.core/rt-kvmap-own"]]
-cost none :any 1
+pipeline abi modules 2 stream
+cost v1 resources=blocks,c15,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.interop/class-for" ["fqcn"] [1 :op "map" ["any" "any" "any" "any"] [2 :const :kw] [3 :const :other] [4 :const :kw] [5 :var "fqcn"]]]
+cost lp c.1 39/2
+cost lp c.2 0
+cost lp c.3 0
+cost lp c.4 0
+cost lp c.5 0
+cost lp b.1 0
+cost lp b.2 0
+cost lp b.3 0
+cost lp b.4 0
+cost lp b.5 0
+cost lp s.1 168
+cost lp s.2 8
+cost lp s.3 8
+cost lp s.4 8
+cost lp s.5 8
+cost bound blocks 39/2
+cost bound c15 0
+cost bound sigma 168
+cost kept blocks 19
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

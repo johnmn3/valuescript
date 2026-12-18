@@ -24,7 +24,7 @@ leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-2f5af183ff01a7f5"
 type 1 [:all [t0 t1 t2] [] [:fn [[[:fn [[t0 t1] t2]] t0 t1] [:fn [[] t2]]]]]
-cost v1 resources=blocks,sigma axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "eve.thread.task/bind-one" ["bind" "v" "thunk"] [1 :fn []]]
 cost lp c.1 1
 cost lp s.1 136
@@ -32,4 +32,4 @@ cost bound blocks 1
 cost bound sigma 136
 cost kept blocks 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

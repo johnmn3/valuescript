@@ -34,8 +34,9 @@ leaf fn 8 "nth"
 leaf fn 9 "eve.deftype-proto.serialize/default-sio-fn"
 inline eve.deftype-proto.serialize/default-sio
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.deftype-proto.serialize/convert-to-eve" ["sio" "v"] [1 :let "bs" [2 :any "no-axiom deref"] [3 :let "n" [4 :any "count-receiver"] [5 :loop [["i" [6 :const 0]]] [7 :if [8 :op "<" ["raw" "raw"] [9 :var "i"] [10 :var "n"]] [11 :let "vec__0" [12 :let "r__gdf1574351105_1" [13 :any "no-axiom vs.core/rt-nth-door"] [14 :if [15 :any "no-axiom vs.core/rt-same?"] [16 :any "no-axiom vs.core/prog--nth--2"] [17 :var "r__gdf1574351105_1"]]] [18 :let "pred" [19 :any "no-axiom clojure.core/nth"] [20 :let "builder" [21 :any "no-axiom clojure.core/nth"] [22 :if [23 :any "op call"] [24 :any "op call"] [25 :recur [26 :op "inc" ["raw"] [27 :var "i"]]]]]]] [28 :const nil]]]]]]
+pipeline abi modules 412 stream
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.deftype-proto.serialize/convert-to-eve" ["sio" "v"] [1 :let "bs" [2 :any "dom deref"] [3 :let "n" [4 :any "count-receiver"] [5 :loop [["i" [6 :const 0]]] [7 :if [8 :op "<" ["raw" "raw"] [9 :var "i"] [10 :var "n"]] [11 :let "vec__0" [12 :any "dom nth"] [13 :let "pred" [14 :any "no-axiom clojure.core/nth"] [15 :let "builder" [16 :any "no-axiom clojure.core/nth"] [17 :if [18 :any "lcall"] [19 :any "lcall"] [20 :recur [21 :op "inc" ["raw"] [22 :var "i"]]]]]]] [23 :const nil]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

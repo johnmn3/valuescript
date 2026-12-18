@@ -6,8 +6,9 @@ module fn fn.wasm sha256:99e8f870ddb2a17a47132c04ded4e37cf563e6f8ac6d339016105fc
 leaf fn 0 "true?"
 leaf fn 1 "false?"
 type 1 [:all [t0] [] [:fn [[[:fn [[t0 t0] :long]] t0 t0] :long]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "clojure.lang.AFn/compare-by" ["f" "a" "b"] [1 :let "r" [2 :any "op call"] [3 :if [4 :any "no-axiom true?"] [5 :const -1] [6 :if [7 :let "or__0" [8 :any "no-axiom false?"] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :any "no-axiom nil?"]]] [13 :if [14 :any "op call"] [15 :const 1] [16 :const 0]] [17 :any "no-axiom bit-or"]]]]]
+pipeline abi modules 113 stream
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "clojure.lang.AFn/compare-by" ["f" "a" "b"] [1 :let "r" [2 :any "lcall"] [3 :if [4 :any "no-axiom true?"] [5 :const -1] [6 :if [7 :let "or__0" [8 :any "no-axiom false?"] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :any "no-axiom nil?"]]] [13 :if [14 :any "lcall"] [15 :const 1] [16 :const 0]] [17 :any "no-axiom bit-or"]]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

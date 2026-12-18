@@ -35,8 +35,8 @@ leaf fn 11 "some?"
 leaf fn 12 "\x02:timer-done"
 inline eve.thread.cell/-claimable?
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Get t0 [:key :cell] t5] [:Get t0 [:key :state] [:atom t1]] [:Get t1 [:key :state] t2] [:Get t1 [:key :timer-done] t3] [:Get t1 [:key :timer] t4]] [:fn [[t0] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.thread.pool/live?" ["p"] [1 :let "s" [2 :any "no-axiom deref"] [3 :let "case__0" [4 :let "r__gdf2021762422_1" [5 :any "no-axiom vs.core/rt-get-door"] [6 :if [7 :any "no-axiom vs.core/rt-same?"] [8 :any "no-axiom vs.core/prog--get--2"] [9 :var "r__gdf2021762422_1"]]] [10 :if [11 :any "no-axiom vs.core/num-equals"] [12 :const :other] [13 :if [14 :any "no-axiom vs.core/num-equals"] [15 :let "or__0" [16 :call "eve.thread.cell/-claimable?" [17 :let "r__gdf2021762422_2" [18 :any "no-axiom vs.core/rt-get-door"] [19 :if [20 :any "no-axiom vs.core/rt-same?"] [21 :any "no-axiom vs.core/prog--get--2"] [22 :var "r__gdf2021762422_2"]]]] [23 :if [24 :var "or__0"] [25 :var "or__0"] [26 :let "and__0" [27 :any "no-axiom some?"] [28 :if [29 :var "and__0"] [30 :any "no-axiom not"] [31 :var "and__0"]]]]] [32 :const :other]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.thread.pool/live?" ["p"] [1 :let "s" [2 :any "dom deref"] [3 :let "case__0" [4 :any "dom get"] [5 :if [6 :any "= of other than numbers and chars"] [7 :const :true] [8 :if [9 :any "= of other than numbers and chars"] [10 :let "or__0" [11 :call "eve.thread.cell/-claimable?" [12 :any "dom get"]] [13 :if [14 :var "or__0"] [15 :var "or__0"] [16 :let "and__0" [17 :any "no-axiom some?"] [18 :if [19 :var "and__0"] [20 :any "no-axiom not"] [21 :var "and__0"]]]]] [22 :const :false]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

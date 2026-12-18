@@ -36,8 +36,8 @@ leaf fn 9 "vs.core/num-add"
 inline eve.mem/-cas-i32!
 inline eve.mem/-load-i32
 type 1 [:all [t0 t1 t2] [[:Arith :add t1 :long t2]] [:fn [[t0 t1 :long] :boolean]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "eve.mem/imr-bitmap-free!" ["region" "bm-byte-offset" "bit-idx"] [1 :let "word-byte-off" [2 :op "+" ["raw" "raw"] [3 :var "bm-byte-offset"] [4 :op "*" ["raw" "raw"] [5 :any "no-axiom vs.core/num-ushr"] [6 :const 4]]] [7 :let "bit-pos" [8 :op "bit-and" ["raw" "raw"] [9 :var "bit-idx"] [10 :const 31]] [11 :let "clear-mask" [12 :op "bit-xor" ["raw" "raw"] [13 :any "no-axiom vs.core/num-shl"] [14 :const -1]] [15 :let "old-word" [16 :loop [] [17 :let "cur" [18 :call "eve.mem/-load-i32" [19 :var "region"] [20 :var "word-byte-off"]] [21 :let "new-val" [22 :op "bit-and" ["raw" "raw"] [23 :var "cur"] [24 :var "clear-mask"]] [25 :if [26 :any "no-axiom =="] [27 :var "cur"] [28 :recur]]]]] [29 :any "no-axiom not"]]]]]]
 cost none :any 5
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

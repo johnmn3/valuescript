@@ -20,8 +20,9 @@ leaf fn 13 " to "
 leaf fn 14 "str"
 leaf fn 15 "vs.interop/throw!"
 type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :name] t2] [:Get t0 [:key :vs-type] t3] [:Join t2 t0 :string]] [:fn [[t0 [:or :nil t1]] [:or :nil t1]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+pipeline abi modules 1 stream
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.interop/cast" ["c" "x"] [1 :if [2 :let "or__0" [3 :any "no-axiom nil?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :call "vs.interop/instance-of?" [8 :var "c"] [9 :var "x"]]]] [10 :var "x"] [11 :call "vs.interop/throw!" [12 :const :other] [13 :any "no-axiom str"]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

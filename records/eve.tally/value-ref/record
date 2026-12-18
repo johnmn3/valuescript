@@ -52,8 +52,8 @@ inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 inline eve.tally/tag-kind
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t0 :long t3] [:Arith :add t1 :long t5] [:Arith :add t3 :long t4]] [:fn [[t0 :long t1 t2] [:or :nil [:tuple [:any [:no-summary "mmap/load-i32"]] :keyword]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.tally/value-ref" ["sio" "blk" "pos" "len"] [1 :if [2 :let "and__0" [3 :let "or__0" [4 :any "no-axiom =="] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :any "no-axiom =="]]] [9 :if [10 :var "and__0"] [11 :let "and__1" [12 :any "no-axiom =="] [13 :if [14 :var "and__1"] [15 :any "no-axiom =="] [16 :var "and__1"]]] [17 :var "and__0"]]] [18 :let "tag" [19 :call "eve.slab-io/read-u8" [20 :var "sio"] [21 :var "blk"] [22 :op "+" ["box" "box"] [23 :var "pos"] [24 :const 2]]] [25 :let "k" [26 :if [27 :any "no-axiom =="] [28 :if [29 :any "no-axiom =="] [30 :const :other] [31 :const nil]] [32 :call "eve.tally/tag-kind" [33 :var "tag"]]] [34 :if [35 :var "k"] [36 :any "vector-items"] [37 :const nil]]]] [38 :const nil]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.tally/value-ref" ["sio" "blk" "pos" "len"] [1 :if [2 :let "and__0" [3 :let "or__0" [4 :any "no-axiom =="] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :any "no-axiom =="]]] [9 :if [10 :var "and__0"] [11 :let "and__1" [12 :any "no-axiom =="] [13 :if [14 :var "and__1"] [15 :any "no-axiom =="] [16 :var "and__1"]]] [17 :var "and__0"]]] [18 :let "tag" [19 :call "eve.slab-io/read-u8" [20 :var "sio"] [21 :var "blk"] [22 :op "+" ["box" "box"] [23 :var "pos"] [24 :const 2]]] [25 :let "k" [26 :if [27 :any "no-axiom =="] [28 :if [29 :any "no-axiom =="] [30 :const :kw] [31 :const nil]] [32 :call "eve.tally/tag-kind" [33 :var "tag"]]] [34 :if [35 :var "k"] [36 :any "vector-items"] [37 :const nil]]]] [38 :const nil]]]
 cost none :any 4
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

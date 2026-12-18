@@ -47,8 +47,9 @@ leaf fn 18 "vs.core/rt-drop-own"
 inline eve.codec/varint-len
 inline eve.encoding/arraycopy
 type 1 [:all [t0] [] [:fn [[t0] [:array :long]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.codec/bytes->eve-bytes" ["v"] [1 :let "n" [2 :any "no-axiom clojure.core/alength"] [3 :let "k" [4 :call "eve.codec/varint-len" [5 :var "n"]] [6 :let "b" [7 :any "no-axiom clojure.core/byte-array"] [8 :any "op do"]]]]]
+pipeline abi modules 450 stream
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.codec/bytes->eve-bytes" ["v"] [1 :let "n" [2 :any "no-axiom clojure.core/alength"] [3 :let "k" [4 :call "eve.codec/varint-len" [5 :var "n"]] [6 :let "b" [7 :any "no-axiom clojure.core/byte-array"] [8 :let "_" [9 :any "no-axiom clojure.core/aset"] [10 :let "_'1" [11 :any "no-axiom clojure.core/aset"] [12 :let "_'2" [13 :any "no-axiom clojure.core/aset"] [14 :let "_'3" [15 :loop [["n'1" [16 :var "n"]] ["i" [17 :const 3]]] [18 :if [19 :op "<" ["raw" "raw"] [20 :var "n'1"] [21 :const 128]] [22 :any "no-axiom clojure.core/aset"] [23 :let "_'4" [24 :any "no-axiom clojure.core/aset"] [25 :recur [26 :any "no-axiom vs.core/num-ushr"] [27 :op "inc" ["raw"] [28 :var "i"]]]]]] [29 :let "_'5" [30 :any "no-axiom vs.core/rt-drop-own"] [31 :var "b"]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

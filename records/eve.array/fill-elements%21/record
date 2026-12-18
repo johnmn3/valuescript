@@ -53,8 +53,8 @@ leaf fn 23 "vs.core/num-min"
 inline eve.array/subtype->elem-size
 inline eve.slab-io/copy-block!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Arith :add :long t4 t5] [:Arith :add t0 :long t6] [:Arith :add t4 t8 t9] [:Arith :add t6 :long t7] [:Arith :min t4 t10 t8] [:Arith :mul t2 :long t11] [:Arith :sub t11 t4 t10] [:Join :long t9 t4]] [:fn [[t0 :long t1 t2 t3] :nil]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.array/fill-elements!" ["sio" "offset" "subtype" "n" "val"] [1 :if [2 :any "no-axiom vs.core/num-pos?"] [3 :any "op do"] [4 :const nil]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.array/fill-elements!" ["sio" "offset" "subtype" "n" "val"] [1 :if [2 :any "no-axiom vs.core/num-pos?"] [3 :let "_" [4 :call "eve.array/write-element!" [5 :var "sio"] [6 :var "offset"] [7 :const 0] [8 :var "subtype"] [9 :var "val"]] [10 :let "total" [11 :op "*" ["raw" "raw"] [12 :var "n"] [13 :call "eve.array/subtype->elem-size" [14 :var "subtype"]]] [15 :loop [["have" [16 :call "eve.array/subtype->elem-size" [17 :var "subtype"]]]] [18 :if [19 :op "<" ["raw" "raw"] [20 :var "have"] [21 :var "total"]] [22 :let "len" [23 :any "no-axiom vs.core/num-min"] [24 :let "_'1" [25 :call "eve.slab-io/copy-block!" [26 :var "sio"] [27 :var "offset"] [28 :op "+" ["box" "box"] [29 :any "op var"] [30 :var "have"]] [31 :var "offset"] [32 :any "op var"] [33 :var "len"]] [34 :recur [35 :op "+" ["raw" "raw"] [36 :var "have"] [37 :var "len"]]]]] [38 :const nil]]]]] [39 :const nil]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -32,8 +32,8 @@ leaf fn 7 "mmap/store-i32!"
 leaf fn 8 "mmap/i32!"
 inline eve.slab-io/addr
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4]] [:fn [[t0 :long t1 t2] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.slab-io/write-i32!" ["s" "off" "f" "v"] [1 :if [2 :any "no-axiom number?"] [3 :let "a" [4 :call "eve.slab-io/addr" [5 :var "s"] [6 :var "off"] [7 :var "f"]] [8 :any "op do"]] [9 :call "eve.deftype-proto.alloc/-sio-write-i32!" [10 :var "s"] [11 :var "off"] [12 :var "f"] [13 :var "v"]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.slab-io/write-i32!" ["s" "off" "f" "v"] [1 :if [2 :any "no-axiom number?"] [3 :let "a" [4 :call "eve.slab-io/addr" [5 :var "s"] [6 :var "off"] [7 :var "f"]] [8 :let "_" [9 :if [10 :any "no-axiom vs.core/num-zero?"] [11 :call "mmap/store-i32!" [12 :var "a"] [13 :any "no-axiom vs.core/num-uint"]] [14 :call "mmap/i32!" [15 :var "a"] [16 :any "no-axiom vs.core/num-uint"]]] [17 :const nil]]] [18 :call "eve.deftype-proto.alloc/-sio-write-i32!" [19 :var "s"] [20 :var "off"] [21 :var "f"] [22 :var "v"]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

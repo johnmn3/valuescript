@@ -47,8 +47,8 @@ inline eve.hamt-util/popcount32
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Arith :add t1 :long t2]] [:fn [[t0 :long [:atom :long]] :nil]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.set/collect-hamt-offsets" ["sio" "slab-off" "result"] [1 :if [2 :any "no-axiom vs.core/num-not-equals"] [3 :any "op do"] [4 :const nil]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.set/collect-hamt-offsets" ["sio" "slab-off" "result"] [1 :if [2 :any "no-axiom vs.core/num-not-equals"] [3 :let "_" [4 :let "volf629724931_r0" [5 :var "result"] [6 :any "no-axiom clojure.core/vreset!"]] [7 :let "node-type" [8 :call "eve.slab-io/read-u8" [9 :var "sio"] [10 :var "slab-off"] [11 :const 0]] [12 :if [13 :any "no-axiom =="] [14 :let "node-bm" [15 :call "eve.slab-io/read-i32" [16 :var "sio"] [17 :var "slab-off"] [18 :const 8]] [19 :let "child-count" [20 :call "eve.hamt-util/popcount32" [21 :var "node-bm"]] [22 :let "n__0" [23 :var "child-count"] [24 :loop [["i" [25 :const 0]]] [26 :if [27 :op "<" ["raw" "raw"] [28 :var "i"] [29 :var "n__0"]] [30 :let "_'1" [31 :let "child-off" [32 :call "eve.slab-io/read-i32" [33 :var "sio"] [34 :var "slab-off"] [35 :op "+" ["box" "box"] [36 :any "op var"] [37 :op "*" ["box" "box"] [38 :var "i"] [39 :const 4]]]] [40 :call "eve.set/collect-hamt-offsets" [41 :var "sio"] [42 :var "child-off"] [43 :var "result"]]] [44 :recur [45 :op "inc" ["raw"] [46 :var "i"]]]] [47 :const nil]]]]]] [48 :const nil]]]] [49 :const nil]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

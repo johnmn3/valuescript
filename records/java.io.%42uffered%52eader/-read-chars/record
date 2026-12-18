@@ -47,8 +47,9 @@ leaf fn 40 "into"
 leaf fn 41 "java.io.BufferedReader/read1-buffered"
 leaf fn 42 "ready"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add :long t2 :long] [:Arith :add :long t3 :long] [:Arith :min t1 [:any [:arity "assoc" 5]] t2] [:Arith :min t4 [:any [:arity "assoc" 5]] t3] [:Arith :sub t1 :long t4] [:Get t0 [:key :st] [:atom [:any [:arity "assoc" 5]]]]] [:fn [[t0 t1] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "java.io.BufferedReader/-read-chars" ["this" "len"] [1 :let "st" [2 :call "java.io.Reader/-st" [3 :var "this"]] [4 :any "op do"]]]
+pipeline abi modules 139 stream
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "java.io.BufferedReader/-read-chars" ["this" "len"] [1 :let "st" [2 :call "java.io.Reader/-st" [3 :var "this"]] [4 :let "_" [5 :call "java.io.BufferedReader/ensure-open" [6 :call "java.io.BufferedReader/spill!" [7 :var "st"]]] [8 :let "v" [9 :call "java.io.BufferedReader/read1" [10 :var "st"] [11 :var "len"]] [12 :if [13 :any "no-axiom nil?"] [14 :const nil] [15 :loop [["v'1" [16 :var "v"]]] [17 :if [18 :let "and__0" [19 :any "no-axiom <"] [20 :if [21 :var "and__0"] [22 :call "java.io.BufferedReader/in-ready?" [23 :any "dom get"]] [24 :var "and__0"]]] [25 :let "v1" [26 :call "java.io.BufferedReader/read1" [27 :var "st"] [28 :any "no-axiom -"]] [29 :if [30 :any "no-axiom nil?"] [31 :var "v'1"] [32 :recur [33 :any "no-axiom into"]]]] [34 :var "v'1"]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

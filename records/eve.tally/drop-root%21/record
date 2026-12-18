@@ -55,8 +55,8 @@ inline eve.tally/drop!
 inline eve.tally/live?
 inline eve.tally/root-kind
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3] [:Join t1 :nil t4]] [:fn [[t0 :long [:fn [[:long :keyword] t1]]] [:or :keyword :nil]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.tally/drop-root!" ["sio" "ptr" "park!"] [1 :if [2 :call "eve.tally/live?" [3 :var "ptr"]] [4 :any "op do"] [5 :const nil]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.tally/drop-root!" ["sio" "ptr" "park!"] [1 :if [2 :call "eve.tally/live?" [3 :var "ptr"]] [4 :let "_" [5 :call "eve.tally/forget-placed!" [6 :var "sio"] [7 :var "ptr"]] [8 :call "eve.tally/drop!" [9 :var "sio"] [10 :var "ptr"] [11 :call "eve.tally/root-kind" [12 :var "sio"] [13 :var "ptr"]] [14 :var "park!"]]] [15 :const nil]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

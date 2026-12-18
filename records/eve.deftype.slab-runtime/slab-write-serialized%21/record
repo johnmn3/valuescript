@@ -53,8 +53,8 @@ inline eve.slab-io/alloc!
 inline eve.slab-io/write-bytes!
 inline eve.slab-io/write-i32!
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add [:or :nil t0] :long t2] [:Arith :add t2 :long t3]] [:fn [[[:or :nil t0] :long t1 [:or :nil :ratio]] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.deftype.slab-runtime/slab-write-serialized!" ["sio" "slab-off" "field-offset" "val"] [1 :if [2 :any "no-axiom nil?"] [3 :any "op do"] [4 :let "encoded" [5 :call "eve.codec/encode-value" [6 :var "sio"] [7 :var "val"]] [8 :let "byte-len" [9 :any "no-axiom clojure.core/alength"] [10 :let "ser-off" [11 :call "eve.slab-io/alloc!" [12 :var "sio"] [13 :op "+" ["box" "box"] [14 :const 4] [15 :var "byte-len"]]] [16 :any "op do"]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.deftype.slab-runtime/slab-write-serialized!" ["sio" "slab-off" "field-offset" "val"] [1 :if [2 :any "no-axiom nil?"] [3 :let "_" [4 :call "eve.slab-io/write-i32!" [5 :var "sio"] [6 :var "slab-off"] [7 :var "field-offset"] [8 :const -1]] [9 :const -1]] [10 :let "encoded" [11 :call "eve.codec/encode-value" [12 :var "sio"] [13 :var "val"]] [14 :let "byte-len" [15 :any "no-axiom clojure.core/alength"] [16 :let "ser-off" [17 :call "eve.slab-io/alloc!" [18 :var "sio"] [19 :op "+" ["box" "box"] [20 :const 4] [21 :var "byte-len"]]] [22 :let "_'1" [23 :call "eve.slab-io/write-i32!" [24 :var "sio"] [25 :var "ser-off"] [26 :const 0] [27 :var "byte-len"]] [28 :let "_'2" [29 :call "eve.slab-io/write-bytes!" [30 :var "sio"] [31 :var "ser-off"] [32 :const 4] [33 :var "encoded"]] [34 :let "_'3" [35 :call "eve.slab-io/write-i32!" [36 :var "sio"] [37 :var "slab-off"] [38 :var "field-offset"] [39 :var "ser-off"]] [40 :var "ser-off"]]]]]]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

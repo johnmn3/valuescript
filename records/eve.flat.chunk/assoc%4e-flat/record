@@ -79,8 +79,8 @@ inline eve.flat.chunk/handle-off
 inline eve.flat.chunk/repack
 inline eve.flat.chunk/tag-at
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Arith :add t2 :long t3] [:Arith :mul t4 :long t5] [:Arith :quot t6 :long t4] [:Arith :sub :long [:or :nil t1] t7] [:Arith :sub t6 t5 :long] [:Get [:or :nil t1] [:key :data] t8] [:Get [:or :nil t1] [:key :message] [:or :nil :string]] [:Get [:or :nil t1] [:key :vs-type] t9] [:Join :long t10 t11] [:Join :long t11 t12] [:Join :long t12 t2] [:Join :string [:or :nil t1] t13] [:Join t14 :long t10] [:Join t15 t4 t6] [:Join t3 t2 t15] [:Join t7 [:or :nil t1] t14] [:Seqable [:or :nil t1] t16]] [:fn [[t0 [:or :nil t1] :nil] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "eve.flat.chunk/assocN-flat" ["h" "i" "v"] [1 :let "ctx" [2 :call "eve.flat.chunk/handle-ctx" [3 :var "h"]] [4 :let "off" [5 :call "eve.flat.chunk/handle-off" [6 :var "h"]] [7 :let "t" [8 :call "eve.flat.chunk/tag-at" [9 :var "ctx"] [10 :var "off"]] [11 :let "vr" [12 :call "eve.flat.chunk/to-rep" [13 :var "v"]] [14 :let "n" [15 :call "eve.flat.chunk/elem-count" [16 :var "ctx"] [17 :var "off"]] [18 :if [19 :let "or__0" [20 :any "op < on a non-number"] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :any "op > on a non-number"]]] [25 :any "op throw"] [26 :if [27 :any "no-axiom =="] [28 :call "eve.flat.chunk/cons-flat" [29 :var "h"] [30 :var "v"]] [31 :if [32 :any "no-axiom =="] [33 :let "or__0'1" [34 :if [35 :call "eve.flat.chunk/appendable?" [36 :var "ctx"] [37 :var "vr"]] [38 :call "eve.flat.chunk/append-attempt" [39 :fn []]] [40 :const nil]] [41 :if [42 :var "or__0'1"] [43 :var "or__0'1"] [44 :call "eve.flat.chunk/repack" [45 :var "h"] [46 :fn []]]]] [47 :call "eve.flat.chunk/repack" [48 :var "h"] [49 :fn []]]]]]]]]]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -44,8 +44,8 @@ inline eve.jlog/serial-
 inline eve.mem/-cas-i32!
 inline eve.mem/-load-i32
 type 1 [:all [t0 t1 t2 t3] [[:Arith :sub t1 [:any [:open-protocol "eve.mem/IMemRegion"]] t2] [:Get t0 [:key :r] t3]] [:fn [[t0 t1] :nil]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.jlog/advance-anchor!" ["log" "seq"] [1 :let "r" [2 :let "r__gdf2017264469_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf2017264469_0"]]] [8 :loop [] [9 :let "a" [10 :call "eve.mem/-load-i32" [11 :var "r"] [12 :any "op var"]] [13 :if [14 :let "or__0" [15 :any "no-axiom =="] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :any "no-axiom vs.core/num-pos?"]]] [20 :if [21 :any "no-axiom not"] [22 :recur] [23 :const nil]] [24 :const nil]]]]]]
-cost none :any 3
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.jlog/advance-anchor!" ["log" "seq"] [1 :let "r" [2 :any "dom get"] [3 :loop [] [4 :let "a" [5 :call "eve.mem/-load-i32" [6 :var "r"] [7 :any "op var"]] [8 :if [9 :let "or__0" [10 :any "no-axiom =="] [11 :if [12 :var "or__0"] [13 :var "or__0"] [14 :any "no-axiom vs.core/num-pos?"]]] [15 :if [16 :any "no-axiom not"] [17 :recur] [18 :const nil]] [19 :const nil]]]]]]
+cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

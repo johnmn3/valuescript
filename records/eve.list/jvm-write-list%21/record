@@ -7,8 +7,8 @@ module fn fn.wasm sha256:5d4c6c531b6b962c89dd4ddb2a4b2fa5daec6f090bec52631fe1090
 leaf fn 0 "\x02:list"
 leaf fn 1 "eve.codec/write-collection!"
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[[:or :nil t0] t1 t2] t3]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.list/jvm-write-list!" ["sio" "serialize-val" "coll"] [1 :call "eve.codec/write-collection!" [2 :const :other] [3 :var "sio"] [4 :var "coll"]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.list/jvm-write-list!" ["sio" "serialize-val" "coll"] [1 :call "eve.codec/write-collection!" [2 :const :kw] [3 :var "sio"] [4 :var "coll"]]]
 cost none :callee 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -22,8 +22,9 @@ leaf fn 15 "subs"
 leaf fn 16 "cons"
 leaf fn 17 "apply"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28] [[:Arith :add t2 t3 t4] [:Arith :add t5 t6 t7] [:Arith :div t0 :long t8] [:Arith :mul t11 :long t2] [:Arith :mul t12 :long t5] [:Arith :mul t13 t14 t15] [:Arith :mul t16 t14 t17] [:Arith :mul t18 t14 t19] [:Arith :mul t20 t14 t21] [:Arith :mul t9 :long t10] [:Arith :quot t23 t14 t13] [:Arith :quot t24 t14 t18] [:Arith :quot t4 t14 t16] [:Arith :quot t7 t14 t20] [:Arith :quot t8 :long t22] [:Arith :sub t0 t10 t26] [:Arith :sub t22 :long t25] [:Arith :sub t23 t15 t11] [:Arith :sub t24 t19 t12] [:Arith :sub t4 t17 :long] [:Arith :sub t7 t21 :long] [:Join :long t1 t14] [:Join :nil t13 t23] [:Join :nil t16 t3] [:Join :nil t18 t24] [:Join :nil t20 t6] [:Join [:tuple [:any [:no-summary "vs.core/rt-litbits-hi"]] [:any [:no-summary "vs.core/rt-litbits-lo"]]] [:tuple t9 t26] t27] [:Join t25 t22 t9] [:Seqable t27 t28]] [:fn [[t0 t1] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+pipeline abi modules 85 stream
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "java.lang.Number/integral->string" ["n" "radix"] [1 :let "radix'1" [2 :if [3 :let "or__0" [4 :any "no-axiom <"] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :any "no-axiom >"]]] [9 :const 10] [10 :var "radix"]] [11 :let "vec__0" [12 :call "java.lang.Number/split64" [13 :var "n"]] [14 :let "hi" [15 :any "no-axiom clojure.core/nth"] [16 :let "lo" [17 :any "no-axiom clojure.core/nth"] [18 :if [19 :any "no-axiom <"] [20 :let "vec__0'1" [21 :call "java.lang.Number/neg-limbs" [22 :var "hi"] [23 :var "lo"]] [24 :let "mh" [25 :any "no-axiom clojure.core/nth"] [26 :let "ml" [27 :any "no-axiom clojure.core/nth"] [28 :any "str of other than a text and a raw number"]]]] [29 :call "java.lang.Number/limbs->string" [30 :var "hi"] [31 :var "lo"] [32 :var "radix'1"]]]]]]]]
 cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

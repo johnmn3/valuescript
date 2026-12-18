@@ -4,7 +4,8 @@ source src/java/lang/System.vs
 span sha256:14af64d66ee907f86708fd6d5b1cf64713d8a9a14711affeabe1dfee66b82e46 29
 module fn fn.wasm sha256:719928242f6fa25c3ecfec4369274158be5e41bdd5846bca42a20b234b979308 407 kind=1 arity=64
 type 1 [:fn [[] :nil]]
-cost v1 resources=blocks,c15,sigma axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+pipeline abi modules 140 stream
+cost v1 resources=blocks,c15,sigma axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "java.lang.System/runFinalization" [] [1 :const nil]]
 cost lp c.1 0
 cost lp b.1 0
@@ -14,4 +15,4 @@ cost bound c15 0
 cost bound sigma 136
 cost kept blocks 0
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

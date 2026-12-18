@@ -55,8 +55,8 @@ leaf fn 29 "contains?"
 leaf fn 30 "name"
 leaf fn 31 "pr-str"
 type 1 [:fn [[:nil] :string]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.thread.task/canonical" ["x"] [1 :if [2 :any "no-axiom map?"] [3 :any "no-axiom str"] [4 :if [5 :any "no-axiom set?"] [6 :any "no-axiom str"] [7 :if [8 :any "no-axiom vector?"] [9 :any "no-axiom str"] [10 :if [11 :any "no-axiom seq?"] [12 :let "x'1" [13 :if [14 :let "and__0" [15 :any "no-axiom vs.core/num-equals"] [16 :if [17 :var "and__0"] [18 :any "no-axiom vector?"] [19 :var "and__0"]]] [20 :call "eve.thread.task/fn-literal" [21 :var "x"]] [22 :var "x"]] [23 :any "no-axiom str"]] [24 :if [25 :any "no-axiom symbol?"] [26 :if [27 :any "no-axiom contains?"] [28 :any "no-axiom name"] [29 :any "no-axiom str"]] [30 :any "no-axiom pr-str"]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.thread.task/canonical" ["x"] [1 :if [2 :any "no-axiom map?"] [3 :any "no-axiom str"] [4 :if [5 :any "no-axiom set?"] [6 :any "no-axiom str"] [7 :if [8 :any "no-axiom vector?"] [9 :any "no-axiom str"] [10 :if [11 :any "no-axiom seq?"] [12 :let "x'1" [13 :if [14 :let "and__0" [15 :any "= of other than numbers and chars"] [16 :if [17 :var "and__0"] [18 :any "no-axiom vector?"] [19 :var "and__0"]]] [20 :call "eve.thread.task/fn-literal" [21 :var "x"]] [22 :var "x"]] [23 :any "no-axiom str"]] [24 :if [25 :any "no-axiom symbol?"] [26 :if [27 :any "no-axiom contains?"] [28 :any "no-axiom name"] [29 :any "no-axiom str"]] [30 :any "no-axiom pr-str"]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

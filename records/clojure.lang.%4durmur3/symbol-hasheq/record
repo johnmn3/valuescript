@@ -6,8 +6,9 @@ module fn fn.wasm sha256:6c558b0ffccb299a036b7afec30069d11ffc69ffe867222e89ae296
 leaf fn 0 "clojure.lang.Murmur3/hashUnencodedChars"
 leaf fn 1 "java.lang.Object/string-hash"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Counted t0] [:Counted t2] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :vs-type] t3] [:Join [:or :nil [:seq t4]] [:or :nil [:seq t5]] [:or :nil t6]] [:Join [:or :nil [:seq t7]] [:or :nil [:seq t8]] [:or :nil t9]] [:Join [:or :nil t1] :string t2] [:Seqable t0 t4] [:Seqable t2 t7] [:Seqable t6 t5] [:Seqable t9 t8]] [:fn [[[:or :nil t0] [:or :nil t1]] :long]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+pipeline abi modules 107 stream
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "clojure.lang.Murmur3/symbol-hasheq" ["ns" "nm"] [1 :call "clojure.lang.Murmur3/hash-combine" [2 :call "clojure.lang.Murmur3/hashUnencodedChars" [3 :var "nm"]] [4 :if [5 :any "no-axiom nil?"] [6 :const 0] [7 :call "java.lang.Object/string-hash" [8 :var "ns"]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -42,8 +42,8 @@ leaf fn 16 "eve.thread.cell/running-pop!"
 leaf fn 17 "throw-error"
 inline eve.thread.cell/running-push!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Get t0 [:key :attempts] t7] [:Get t0 [:key :claim] t8] [:Get t0 [:key :pool] t9] [:Get t0 [:key :state] t10] [:Get t0 [:key :work] t1] [:Get t1 [:key :args] t2] [:Get t1 [:key :conveyed] t3] [:Get t1 [:key :fargs] t4] [:Get t1 [:key :fn] [:or :nil [:fn [[] [:any :apply-unknown]]]]] [:Get t1 [:key :form] [:or :nil t5]] [:Get t1 [:key :frame] t6] [:Get t1 [:key :hash] :string] [:Get t1 [:key :task] :string] [:Join :nil [:tuple t0 t0] [:or :nil t11]] [:Join :nil [:tuple t0 t0] [:or :nil t12]] [:Num t7] [:Seqable t11 t13] [:Seqable t12 t14] [:Seqable t15 t16] [:Seqable t3 t15]] [:fn [[[:atom t0]] [:or :boolean :nil]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.thread.cell/claim-and-run!" ["e"] [1 :let "when_let__0" [2 :call "eve.thread.cell/claim!" [3 :var "e"]] [4 :if [5 :var "when_let__0"] [6 :let "token" [7 :var "when_let__0"] [8 :any "op do"]] [9 :const nil]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.thread.cell/claim-and-run!" ["e"] [1 :let "when_let__0" [2 :call "eve.thread.cell/claim!" [3 :var "e"]] [4 :if [5 :var "when_let__0"] [6 :let "token" [7 :var "when_let__0"] [8 :let "_" [9 :call "eve.thread.cell/running-push!" [10 :var "e"] [11 :var "token"]] [12 :let "vec__0" [13 :call "eve.thread-host/attempt" [14 :fn []]] [15 :let "ok?" [16 :any "no-axiom clojure.core/nth"] [17 :let "v" [18 :any "no-axiom clojure.core/nth"] [19 :let "_'1" [20 :call "eve.thread.cell/running-pop!"] [21 :if [22 :var "ok?"] [23 :const :true] [24 :any "op throw"]]]]]]]] [25 :const nil]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

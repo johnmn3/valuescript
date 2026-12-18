@@ -30,8 +30,8 @@ leaf fn 5 "mmap/i32"
 leaf fn 6 "mmap/u8!"
 inline eve.slab-io/addr
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3]] [:fn [[t0 :long t1 :long] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.slab-io/write-u8!" ["s" "off" "f" "v"] [1 :if [2 :any "no-axiom number?"] [3 :any "op do"] [4 :call "eve.deftype-proto.alloc/-sio-write-u8!" [5 :var "s"] [6 :var "off"] [7 :var "f"] [8 :var "v"]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.slab-io/write-u8!" ["s" "off" "f" "v"] [1 :if [2 :any "no-axiom number?"] [3 :let "_" [4 :call "mmap/u8!" [5 :call "eve.slab-io/addr" [6 :var "s"] [7 :var "off"] [8 :var "f"]] [9 :op "bit-and" ["box" "box"] [10 :var "v"] [11 :const 255]]] [12 :const nil]] [13 :call "eve.deftype-proto.alloc/-sio-write-u8!" [14 :var "s"] [15 :var "off"] [16 :var "f"] [17 :var "v"]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

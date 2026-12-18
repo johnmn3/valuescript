@@ -39,8 +39,8 @@ inline eve.thread.cell/-threadless?
 inline eve.thread.cell/find-pool
 inline eve.thread.cell/now
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :sub t2 [:any [:no-summary "System/currentTimeMillis"]] t3] [:Get t0 [:key :not-before] [:or :nil t2]] [:Get t0 [:key :pool] t4] [:Join t3 :nil t5] [:Join t5 :nil t1]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.thread.cell/not-yet-due" ["dd"] [1 :let "when_let__0" [2 :let "r__gdf1890881601_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf1890881601_0"]]] [8 :if [9 :var "when_let__0"] [10 :let "nb" [11 :var "when_let__0"] [12 :let "p" [13 :call "eve.thread.cell/find-pool" [14 :let "r__gdf1890881601_1" [15 :any "no-axiom vs.core/rt-get-door"] [16 :if [17 :any "no-axiom vs.core/rt-same?"] [18 :any "no-axiom vs.core/prog--get--2"] [19 :var "r__gdf1890881601_1"]]]] [20 :let "left" [21 :op "-" ["raw" "raw"] [22 :var "nb"] [23 :call "eve.thread.cell/now"]] [24 :if [25 :let "and__0" [26 :any "no-axiom vs.core/num-pos?"] [27 :if [28 :var "and__0"] [29 :let "and__1" [30 :any "no-axiom some?"] [31 :if [32 :var "and__1"] [33 :call "eve.thread.cell/-threadless?" [34 :var "p"]] [35 :var "and__1"]]] [36 :var "and__0"]]] [37 :var "left"] [38 :const nil]]]]] [39 :const nil]]]]
-cost none :any 3
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.thread.cell/not-yet-due" ["dd"] [1 :let "when_let__0" [2 :any "dom get"] [3 :if [4 :var "when_let__0"] [5 :let "nb" [6 :var "when_let__0"] [7 :let "p" [8 :call "eve.thread.cell/find-pool" [9 :any "dom get"]] [10 :let "left" [11 :op "-" ["raw" "raw"] [12 :var "nb"] [13 :call "eve.thread.cell/now"]] [14 :if [15 :let "and__0" [16 :any "no-axiom vs.core/num-pos?"] [17 :if [18 :var "and__0"] [19 :let "and__1" [20 :any "no-axiom some?"] [21 :if [22 :var "and__1"] [23 :call "eve.thread.cell/-threadless?" [24 :var "p"]] [25 :var "and__1"]]] [26 :var "and__0"]]] [27 :var "left"] [28 :const nil]]]]] [29 :const nil]]]]
+cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

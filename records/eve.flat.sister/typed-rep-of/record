@@ -33,8 +33,8 @@ leaf fn 5 "clo-32df52cf4c341931"
 leaf fn 6 "map"
 leaf fn 7 "into"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.flat.sister/typed-rep-of" ["type-key" "fingerprint" "values"] [1 :let "->TypedVal" [2 :call "eve.flat.sister/chunk-var" [3 :any "op quote"]] [4 :let "to-rep" [5 :call "eve.flat.sister/chunk-var" [6 :any "op quote"]] [7 :if [8 :let "and__0" [9 :var "->TypedVal"] [10 :if [11 :var "and__0"] [12 :var "to-rep"] [13 :var "and__0"]]] [14 :any "op call"] [15 :const nil]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.flat.sister/typed-rep-of" ["type-key" "fingerprint" "values"] [1 :let "->TypedVal" [2 :call "eve.flat.sister/chunk-var" [3 :any "op quote"]] [4 :let "to-rep" [5 :call "eve.flat.sister/chunk-var" [6 :any "op quote"]] [7 :if [8 :let "and__0" [9 :var "->TypedVal"] [10 :if [11 :var "and__0"] [12 :var "to-rep"] [13 :var "and__0"]]] [14 :any "lcall"] [15 :const nil]]]]]
 cost none :any 3
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

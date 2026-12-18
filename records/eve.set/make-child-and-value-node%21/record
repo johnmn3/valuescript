@@ -61,8 +61,8 @@ inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t0 :long t5] [:Arith :add t5 :long t6]] [:fn [[t0 t1 t2 t3 t4] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.set/make-child-and-value-node!" ["sio" "data-bm" "node-bm" "child-off" "vb"] [1 :let "vlen" [2 :call "eve.set/bytes-length" [3 :var "vb"]] [4 :let "nsize" [5 :op "+" ["raw" "raw" "raw"] [6 :any "op var"] [7 :const 4] [8 :op "+" ["raw" "raw"] [9 :const 4] [10 :var "vlen"]]] [11 :let "node-off" [12 :call "eve.slab-io/alloc!" [13 :var "sio"] [14 :var "nsize"]] [15 :any "op do"]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.set/make-child-and-value-node!" ["sio" "data-bm" "node-bm" "child-off" "vb"] [1 :let "vlen" [2 :call "eve.set/bytes-length" [3 :var "vb"]] [4 :let "nsize" [5 :op "+" ["raw" "raw" "raw"] [6 :any "op var"] [7 :const 4] [8 :op "+" ["raw" "raw"] [9 :const 4] [10 :var "vlen"]]] [11 :let "node-off" [12 :call "eve.slab-io/alloc!" [13 :var "sio"] [14 :var "nsize"]] [15 :let "_" [16 :call "eve.slab-io/write-u8!" [17 :var "sio"] [18 :var "node-off"] [19 :const 0] [20 :any "op var"]] [21 :let "_'1" [22 :call "eve.slab-io/write-u8!" [23 :var "sio"] [24 :var "node-off"] [25 :const 1] [26 :const 0]] [27 :let "_'2" [28 :call "eve.slab-io/write-u16!" [29 :var "sio"] [30 :var "node-off"] [31 :const 2] [32 :const 0]] [33 :let "_'3" [34 :call "eve.slab-io/write-i32!" [35 :var "sio"] [36 :var "node-off"] [37 :const 4] [38 :var "data-bm"]] [39 :let "_'4" [40 :call "eve.slab-io/write-i32!" [41 :var "sio"] [42 :var "node-off"] [43 :const 8] [44 :var "node-bm"]] [45 :let "_'5" [46 :call "eve.slab-io/write-i32!" [47 :var "sio"] [48 :var "node-off"] [49 :any "op var"] [50 :var "child-off"]] [51 :let "_'6" [52 :call "eve.set/write-value!" [53 :var "sio"] [54 :var "node-off"] [55 :op "+" ["box" "box"] [56 :any "op var"] [57 :const 4]] [58 :var "vb"]] [59 :var "node-off"]]]]]]]]]]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

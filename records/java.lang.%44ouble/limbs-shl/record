@@ -18,8 +18,9 @@ leaf fn 11 "conj!"
 leaf fn 12 "persistent!"
 leaf fn 13 "conj"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18] [[:Arith :add t2 :long t3] [:Arith :add t4 t5 t6] [:Arith :div t6 :long t7] [:Arith :mul [:or :long t10] :double t4] [:Arith :mul t8 :long t9] [:Arith :quot t1 :long :long] [:Arith :quot t7 :long t11] [:Arith :rem t1 :long t12] [:Arith :sub t11 :long t14] [:Arith :sub t2 :long t13] [:Arith :sub t6 t9 t15] [:Join :long t8 t5] [:Join t12 t13 t16] [:Join t14 t11 t8] [:Join t16 t3 t17] [:Join t17 t13 t18] [:Join t18 t3 t2] [:Seqable t0 t10]] [:fn [[t0 t1] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+pipeline abi modules 85 stream
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "java.lang.Double/limbs-shl" ["limbs" "bits"] [1 :let "wl" [2 :any "no-axiom quot"] [3 :let "b" [4 :any "no-axiom rem"] [5 :let "pad" [6 :any "no-axiom into"] [7 :if [8 :any "no-axiom ="] [9 :var "pad"] [10 :let "mul" [11 :call "java.lang.Double/scale2" [12 :const :other] [13 :var "b"]] [14 :loop [["i" [15 :const 0]] ["carry" [16 :const 0]] ["acc" [17 :op "vector" []]]] [18 :if [19 :any "no-axiom <"] [20 :let "t" [21 :any "no-axiom +"] [22 :let "q" [23 :call "java.lang.Number/floor-num" [24 :call "/" [25 :var "t"] [26 :const 65536]]] [27 :recur [28 :any "no-axiom +"] [29 :var "q"] [30 :op "conj" ["any" "any"] [31 :var "acc"] [32 :any "no-axiom -"]]]]] [33 :if [34 :any "no-axiom >"] [35 :op "conj" ["any" "raw"] [36 :var "acc"] [37 :var "carry"]] [38 :var "acc"]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

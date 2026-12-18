@@ -67,8 +67,8 @@ leaf fn 40 "\x02:done"
 leaf fn 41 "\x02:failed"
 inline eve.thread.descriptor/step
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Assoc t0 [:key :state] :string [:map t4 t5]] [:Assoc t0 [:key :state] :string [:map t6 t7]] [:Get t0 [:key :id] :string] [:Get t0 [:key :owner] t8] [:Get t0 [:key :retry] t9] [:Get t0 [:key :state] :string] [:Join [:map t4 t5] [:map t6 t7] t10] [:Join t10 t0 t3]] [:fn [[t0 t1 t2] t3]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.thread.descriptor/adopt" ["d" "dead-owner" "now"] [1 :if [2 :let "and__0" [3 :any "no-axiom contains?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom vs.core/num-equals"] [7 :var "and__0"]]] [8 :if [9 :op "identical?" ["any" "any"] [10 :const :other] [11 :let "r__gdf154262443_2" [12 :any "no-axiom vs.core/rt-get-door"] [13 :if [14 :any "no-axiom vs.core/rt-same?"] [15 :any "no-axiom vs.core/prog--get--2"] [16 :var "r__gdf154262443_2"]]]] [17 :call "eve.thread.descriptor/step" [18 :var "d"] [19 :const :other] [20 :any "op map"]] [21 :call "eve.thread.descriptor/step" [22 :var "d"] [23 :const :other] [24 :any "no-axiom vs.core/rt-kvmap-own"]]] [25 :var "d"]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.thread.descriptor/adopt" ["d" "dead-owner" "now"] [1 :if [2 :let "and__0" [3 :any "no-axiom contains?"] [4 :if [5 :var "and__0"] [6 :any "= of other than numbers and chars"] [7 :var "and__0"]]] [8 :if [9 :op "identical?" ["any" "any"] [10 :const :kw] [11 :any "dom get"]] [12 :call "eve.thread.descriptor/step" [13 :var "d"] [14 :const :kw] [15 :any "op map"]] [16 :call "eve.thread.descriptor/step" [17 :var "d"] [18 :const :kw] [19 :any "map-items"]]] [20 :var "d"]]]
 cost none :any 3
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

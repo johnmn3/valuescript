@@ -67,8 +67,8 @@ inline eve.mem/-add-i32!
 inline eve.mem/-load-i32
 inline eve.mem/-sub-i32!
 type 1 [:all [t0] [] [:fn [[t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.atom/enter-inflight!" ["root-r"] [1 :loop [] [2 :any "op do"]]]
-cost none :any 2
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.atom/enter-inflight!" ["root-r"] [1 :loop [] [2 :let "_" [3 :let "old" [4 :call "eve.mem/-add-i32!" [5 :var "root-r"] [6 :any "op var"] [7 :const 1]] [8 :if [9 :any "no-axiom vs.core/num-neg?"] [10 :call "eve.atom/inflight-corrupt!" [11 :var "root-r"] [12 :const :kw] [13 :var "old"]] [14 :const nil]]] [15 :if [16 :any "no-axiom not"] [17 :let "_'1" [18 :call "eve.mem/-sub-i32!" [19 :var "root-r"] [20 :any "op var"] [21 :const 1]] [22 :let "_'2" [23 :call "eve.atom/wait-hold-clear!" [24 :var "root-r"]] [25 :recur]]] [26 :const nil]]]]]
+cost none :any 6
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

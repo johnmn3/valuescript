@@ -47,8 +47,8 @@ leaf fn 21 "vs.core/rt-vec-lit"
 inline eve.thread.fold/parallel?
 inline eve.thread.fold/registered-key
 type 1 [:all [t0 t1 t2] [[:Seqable t1 t2]] [:fn [[t0 t1] [:tuple :keyword [:or :keyword :nil]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.thread.fold/classify" ["qhead" "form"] [1 :let "k" [2 :call "eve.thread.fold/registered-key" [3 :var "qhead"]] [4 :let "arities" [5 :let "c__gdf464929766_0" [6 :let "r__gdf464929766_1" [7 :any "no-axiom vs.core/rt-get-door"] [8 :if [9 :any "no-axiom vs.core/rt-same?"] [10 :any "no-axiom vs.core/prog--get--2"] [11 :var "r__gdf464929766_1"]]] [12 :let "r__gdf464929766_0" [13 :any "no-axiom vs.core/rt-get-door"] [14 :if [15 :any "no-axiom vs.core/rt-same?"] [16 :any "no-axiom vs.core/prog--get--2"] [17 :var "r__gdf464929766_0"]]]] [18 :let "xf?" [19 :let "and__0" [20 :var "k"] [21 :if [22 :var "and__0"] [23 :if [24 :any "no-axiom symbol?"] [25 :any "no-axiom contains?"] [26 :let "and__0'1" [27 :any "no-axiom seq?"] [28 :if [29 :var "and__0'1"] [30 :any "no-axiom contains?"] [31 :var "and__0'1"]]]] [32 :var "and__0"]]] [33 :if [34 :var "xf?"] [35 :any "vector-items"] [36 :any "vector-items"]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.thread.fold/classify" ["qhead" "form"] [1 :let "k" [2 :call "eve.thread.fold/registered-key" [3 :var "qhead"]] [4 :let "arities" [5 :any "dom get"] [6 :let "xf?" [7 :let "and__0" [8 :var "k"] [9 :if [10 :var "and__0"] [11 :if [12 :any "no-axiom symbol?"] [13 :any "no-axiom contains?"] [14 :let "and__0'1" [15 :any "no-axiom seq?"] [16 :if [17 :var "and__0'1"] [18 :any "no-axiom contains?"] [19 :var "and__0'1"]]]] [20 :var "and__0"]]] [21 :if [22 :var "xf?"] [23 :any "vector-items"] [24 :op "vector" ["any" "any"] [25 :const :kw] [26 :const nil]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

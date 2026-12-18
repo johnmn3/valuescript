@@ -29,8 +29,8 @@ leaf fn 3 "vs.core/num-bnot"
 leaf fn 4 "vs.core/num-inc"
 inline eve.flat-io/u8
 type 1 [:all [t0 t1] [[:Join t1 :long :long]] [:fn [[t0 t1] [:tuple :long :long]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "eve.flat-io/varint" ["c" "i"] [1 :loop [["i'1" [2 :var "i"]] ["sh" [3 :const 0]] ["v" [4 :const 0]]] [5 :let "x" [6 :call "eve.flat-io/u8" [7 :var "c"] [8 :var "i'1"]] [9 :if [10 :op "<" ["raw" "raw"] [11 :var "x"] [12 :const 128]] [13 :any "vector-items"] [14 :recur [15 :op "inc" ["raw"] [16 :var "i'1"]] [17 :op "+" ["raw" "raw"] [18 :var "sh"] [19 :const 7]] [20 :op "bit-or" ["raw" "raw"] [21 :var "v"] [22 :any "no-axiom vs.core/num-shl"]]]]]]]
 cost none :callee 6
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

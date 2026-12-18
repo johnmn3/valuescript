@@ -32,8 +32,8 @@ leaf fn 5 "eve.deftype-proto.alloc/-sio-copy-block!"
 leaf fn 6 "vs.core/num-bnot"
 inline eve.slab-io/addr
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t0 :long t4] [:Arith :add t4 :long t5]] [:fn [[t0 :long t1 :long t2 t3] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.slab-io/copy-block!" ["s" "dst" "df" "src" "sf" "len"] [1 :if [2 :any "no-axiom number?"] [3 :any "op do"] [4 :call "eve.deftype-proto.alloc/-sio-copy-block!" [5 :var "s"] [6 :var "dst"] [7 :var "df"] [8 :var "src"] [9 :var "sf"] [10 :var "len"]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.slab-io/copy-block!" ["s" "dst" "df" "src" "sf" "len"] [1 :if [2 :any "no-axiom number?"] [3 :let "_" [4 :call "mmap/copy!" [5 :call "eve.slab-io/addr" [6 :var "s"] [7 :var "dst"] [8 :var "df"]] [9 :call "eve.slab-io/addr" [10 :var "s"] [11 :var "src"] [12 :var "sf"]] [13 :var "len"]] [14 :const nil]] [15 :call "eve.deftype-proto.alloc/-sio-copy-block!" [16 :var "s"] [17 :var "dst"] [18 :var "df"] [19 :var "src"] [20 :var "sf"] [21 :var "len"]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

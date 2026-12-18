@@ -40,8 +40,8 @@ leaf fn 9 "vs.core/rt-vec-lit"
 leaf fn 10 "vs.core/num-long"
 inline eve.flat-io/varint
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:tuple :nil :nil]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.flat.chunk/map-parts" ["ctx" "off"] [1 :loop [["ctx'1" [2 :var "ctx"]] ["off'1" [3 :any "no-axiom vs.core/num-long"]]] [4 :let "vec__0" [5 :call "eve.flat-io/varint" [6 :any "no-axiom vs.core/rt-field"] [7 :op "inc" ["box"] [8 :var "off'1"]]] [9 :let "s" [10 :any "no-axiom clojure.core/nth"] [11 :let "p" [12 :any "no-axiom clojure.core/nth"] [13 :any "vector-items"]]]]]]
-cost none :any 3
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.flat.chunk/map-parts" ["ctx" "off"] [1 :loop [["ctx'1" [2 :var "ctx"]] ["off'1" [3 :op "long" ["raw"] [4 :var "off"]]]] [5 :let "vec__0" [6 :call "eve.flat-io/varint" [7 :any "no-axiom vs.core/rt-field"] [8 :op "inc" ["box"] [9 :var "off'1"]]] [10 :let "s" [11 :any "no-axiom clojure.core/nth"] [12 :let "p" [13 :any "no-axiom clojure.core/nth"] [14 :op "vector" ["any" "any"] [15 :var "s"] [16 :var "p"]]]]]]]
+cost none :any 7
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

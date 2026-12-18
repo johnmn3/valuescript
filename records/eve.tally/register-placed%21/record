@@ -77,8 +77,8 @@ leaf fn 49 "clo-f71affa6c6a6e7c2"
 leaf fn 50 "vs.core/prog-h-state-swap-stmt2"
 inline eve.deftype-proto.alloc/domain-root
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] :boolean]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.tally/register-placed!" ["sio" "root-off" "blocks" "edges"] [1 :if [2 :any "op var"] [3 :let "root" [4 :call "eve.deftype-proto.alloc/domain-root" [5 :var "sio"]] [6 :any "op do"]] [7 :const :other]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.tally/register-placed!" ["sio" "root-off" "blocks" "edges"] [1 :if [2 :any "op var"] [3 :let "root" [4 :call "eve.deftype-proto.alloc/domain-root" [5 :var "sio"]] [6 :let "_" [7 :any "no-axiom vs.core/prog-h-state-swap-stmt2"] [8 :const :true]]] [9 :const :false]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

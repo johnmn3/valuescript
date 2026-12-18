@@ -43,8 +43,8 @@ inline eve.core/first
 inline eve.core/next
 inline eve.core/seq
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join t3 t2 t6] [:Join t4 [:atom t3] t2]] [:fn [[[:fn [[[:any [:open-protocol "eve.core/ISeqable"]] [:any [:open-protocol "eve.core/ISeqable"]]] [:atom t0]]] t1] [:any [:arity "local" 0]]] [[[:fn [[t2 [:any [:open-protocol "eve.core/ISeqable"]]] [:atom t3]]] t4 t5] t6]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "eve.coll/seq-reduce" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

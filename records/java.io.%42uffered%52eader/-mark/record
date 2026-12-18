@@ -38,8 +38,9 @@ leaf fn 31 "\x02:mk"
 leaf fn 32 "\x02:mslf"
 leaf fn 33 "\x02:slf"
 type 1 [:all [t0 t1] [[:Get t0 [:key :st] [:atom [:any [:arity "assoc" 5]]]]] [:fn [[t0 t1] :nil]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "java.io.BufferedReader/-mark" ["this" "limit"] [1 :any "op do"]]
-cost none :any 1
+pipeline abi modules 139 stream
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "java.io.BufferedReader/-mark" ["this" "limit"] [1 :let "_" [2 :if [3 :any "no-axiom <"] [4 :call "vs.interop/throw!" [5 :const :other] [6 :const :other]] [7 :const nil]] [8 :let "s" [9 :call "java.io.BufferedReader/ensure-open" [10 :call "java.io.BufferedReader/spill!" [11 :call "java.io.Reader/-st" [12 :var "this"]]]] [13 :let "_'1" [14 :any "dom reset!"] [15 :const nil]]]]]
+cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -59,8 +59,9 @@ inline eve.deftype-proto.serialize/ref-realm
 inline eve.deftype-proto.serialize/refuse-reference!
 inline eve.deftype-proto.serialize/shared-domain?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:array :long]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.codec/ref->eve-bytes" ["v"] [1 :any "op do"]]
-cost none :any 1
+pipeline abi modules 451 stream
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.codec/ref->eve-bytes" ["v"] [1 :let "_" [2 :if [3 :call "eve.deftype-proto.serialize/shared-domain?" [4 :any "op var"]] [5 :call "eve.deftype-proto.serialize/refuse-reference!" [6 :var "v"]] [7 :const nil]] [8 :let "h" [9 :call "eve.deftype-proto.serialize/ref->handle!" [10 :var "v"]] [11 :let "b" [12 :call "eve.codec/tagged" [13 :any "op var"] [14 :const 11]] [15 :let "_'1" [16 :call "eve.codec/put-i32-le!" [17 :var "b"] [18 :const 3] [19 :call "eve.deftype-proto.serialize/ref-realm"]] [20 :let "_'2" [21 :call "eve.codec/put-i32-le!" [22 :var "b"] [23 :const 7] [24 :var "h"]] [25 :var "b"]]]]]]]
+cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

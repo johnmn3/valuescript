@@ -8,8 +8,9 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "less-than"
 leaf fn 3 "vs.core/rt-lng-bits"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t3 t1 t4] [:Arith :mul t0 :long t3] [:Join t4 :long t2]] [:fn [[t0 t1] t2]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+pipeline abi modules 88 stream
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "java.lang.Number/join64" ["hi" "lo"] [1 :let "v" [2 :any "no-axiom +"] [3 :if [4 :let "and__0" [5 :any "no-axiom <"] [6 :if [7 :var "and__0"] [8 :any "no-axiom <"] [9 :var "and__0"]]] [10 :var "v"] [11 :any "lng-bits"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

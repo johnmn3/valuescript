@@ -42,8 +42,8 @@ leaf fn 15 "eve.net.bignum/to-bytes-be"
 inline eve.net.bignum/bytes-len
 inline eve.net.bignum/mod-limbs
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Arith :max :long t3 :long] [:Arith :max t4 [:or :nil t5] t6] [:Counted t2] [:Counted t7] [:Join :long t6 t4] [:Join [:or :nil [:seq t3]] [:or :nil [:seq t5]] [:or :nil t8]] [:Join [:vec t3] [:vec [:any [:no-summary "lazy-seq*"]]] t7] [:Seqable t0 t10] [:Seqable t1 t11] [:Seqable t2 t3] [:Seqable t7 t9] [:Seqable t8 t5]] [:fn [[t0 t1 t2] [:vec [:any [:no-summary "lazy-seq*"]]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.net.bignum/modpow" ["base" "exp" "n"] [1 :let "ctx" [2 :call "eve.net.bignum/mont-ctx" [3 :var "n"]] [4 :let "b" [5 :call "eve.net.bignum/mod-limbs" [6 :call "eve.net.bignum/from-bytes-be" [7 :var "base"]] [8 :let "r__gdf1191825952_0" [9 :any "no-axiom vs.core/rt-get-door"] [10 :if [11 :any "no-axiom vs.core/rt-same?"] [12 :any "no-axiom vs.core/prog--get--2"] [13 :var "r__gdf1191825952_0"]]]] [14 :call "eve.net.bignum/to-bytes-be" [15 :call "eve.net.bignum/modpow-limbs" [16 :var "ctx"] [17 :var "b"] [18 :call "eve.net.bignum/from-bytes-be" [19 :var "exp"]]] [20 :call "eve.net.bignum/bytes-len" [21 :var "n"]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.net.bignum/modpow" ["base" "exp" "n"] [1 :let "ctx" [2 :call "eve.net.bignum/mont-ctx" [3 :var "n"]] [4 :let "b" [5 :call "eve.net.bignum/mod-limbs" [6 :call "eve.net.bignum/from-bytes-be" [7 :var "base"]] [8 :any "dom get"]] [9 :call "eve.net.bignum/to-bytes-be" [10 :call "eve.net.bignum/modpow-limbs" [11 :var "ctx"] [12 :var "b"] [13 :call "eve.net.bignum/from-bytes-be" [14 :var "exp"]]] [15 :call "eve.net.bignum/bytes-len" [16 :var "n"]]]]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

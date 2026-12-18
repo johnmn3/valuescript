@@ -24,8 +24,9 @@ leaf fn 16 "put"
 leaf fn 17 "vs.core/rt-vec-lit"
 leaf fn 18 "object-array"
 type 1 [:all [t0 t1 t2] [[:Get t0 [:key :impls] t2]] [:fn [[t0 t1] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.fast-proto/remembered" ["p" "i"] [1 :let "impls" [2 :let "r__gdf737059409_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf737059409_0"]]] [8 :let "e" [9 :if [10 :if [11 :any "no-axiom vs.core/rt-map?"] [12 :let "r__gdf737059409_1" [13 :any "no-axiom vs.core/rt-get-door"] [14 :if [15 :any "no-axiom vs.core/rt-same?"] [16 :any "no-axiom vs.core/prog--get--2"] [17 :var "r__gdf737059409_1"]]] [18 :any "no-axiom vs.core/rt-var?"]] [19 :call "vs.interop/invoke" [20 :any "op var"] [21 :const :other] [22 :var "i"]] [23 :if [24 :any "no-axiom coll?"] [25 :let "r__gdf737059409_2" [26 :any "no-axiom vs.core/rt-get-door"] [27 :if [28 :any "no-axiom vs.core/rt-same?"] [29 :any "no-axiom vs.core/prog--get--2"] [30 :var "r__gdf737059409_2"]]] [31 :call "vs.interop/invoke" [32 :any "op var"] [33 :const :other] [34 :var "i"]]]] [35 :if [36 :let "and__0" [37 :var "e"] [38 :if [39 :var "and__0"] [40 :any "no-axiom identical?"] [41 :var "and__0"]]] [42 :any "no-axiom aget"] [43 :let "m" [44 :call "vs.interop/construct" [45 :const :other]] [46 :any "op do"]]]]]]
-cost none :any 3
+pipeline abi modules 163 stream
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.fast-proto/remembered" ["p" "i"] [1 :let "impls" [2 :any "dom get"] [3 :let "e" [4 :if [5 :if [6 :op "rt-map?" ["any"] [7 :any "op var"]] [8 :any "dom get"] [9 :any "no-axiom vs.core/rt-var?"]] [10 :call "vs.interop/invoke" [11 :any "op var"] [12 :const :other] [13 :var "i"]] [14 :if [15 :any "no-axiom coll?"] [16 :any "dom get"] [17 :call "vs.interop/invoke" [18 :any "op var"] [19 :const :other] [20 :var "i"]]]] [21 :if [22 :let "and__0" [23 :var "e"] [24 :if [25 :var "and__0"] [26 :any "no-axiom identical?"] [27 :var "and__0"]]] [28 :any "dom aget"] [29 :let "m" [30 :call "vs.interop/construct" [31 :const :other]] [32 :let "_" [33 :call "vs.interop/invoke" [34 :any "op var"] [35 :const :other] [36 :var "i"] [37 :any "no-axiom object-array"]] [38 :var "m"]]]]]]]
+cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

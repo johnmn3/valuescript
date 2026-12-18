@@ -32,8 +32,8 @@ leaf fn 7 "eve.deftype.registry/registry"
 leaf fn 8 "some"
 inline eve.deftype-proto.serialize/presented-backing
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :nil]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "eve.deftype.registry/type-key-of" ["value"] [1 :if [2 :any "no-axiom some?"] [3 :let "value'1" [4 :let "or__0" [5 :call "eve.deftype-proto.serialize/presented-backing" [6 :var "value"]] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :var "value"]]] [11 :let "host-type" [12 :call "vs.interop/type-of" [13 :var "value'1"]] [14 :any "no-axiom some"]]] [15 :const nil]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

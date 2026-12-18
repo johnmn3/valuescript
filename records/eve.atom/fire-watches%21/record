@@ -37,8 +37,8 @@ leaf fn 9 "vs.core/rt-vec-lit"
 leaf fn 10 "apply"
 leaf fn 11 "next"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Counted t0] [:Join [:or :nil [:seq t10]] t5 t7] [:Join t0 :nil t8] [:Join t4 :nil t5] [:Join t6 t7 [:or :nil t4]] [:Join t8 [:or :nil [:seq t9]] t6] [:Seqable t0 t9] [:Seqable t4 t10]] [:fn [[t0 t1 t2 t3] :nil]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.atom/fire-watches!" ["watches" "target" "old" "new"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.atom/fire-watches!" ["watches" "target" "old" "new"] [1 :let "_" [2 :loop [["doseq__0" [3 :let "doseq-c__0" [4 :var "watches"] [5 :if [6 :any "no-axiom vs.core/rt-kvec?"] [7 :if [8 :op "<" ["raw" "raw"] [9 :const 0] [10 :any "count-receiver"]] [11 :var "doseq-c__0"] [12 :const nil]] [13 :any "no-axiom clojure.core/seq"]]]] ["doseq-i__0" [14 :if [15 :any "no-axiom vs.core/rt-kvec?"] [16 :const 0] [17 :const -1]]] ["doseq-n__0" [18 :if [19 :op "<" ["raw" "raw"] [20 :var "doseq-i__0"] [21 :const 0]] [22 :const 0] [23 :any "count-receiver"]]]] [24 :if [25 :var "doseq__0"] [26 :let "vec__0" [27 :if [28 :op "<" ["raw" "raw"] [29 :var "doseq-i__0"] [30 :const 0]] [31 :any "no-axiom clojure.core/first"] [32 :any "dom nth"]] [33 :let "k" [34 :any "no-axiom clojure.core/nth"] [35 :let "cb" [36 :any "no-axiom clojure.core/nth"] [37 :let "_'1" [38 :any "lcall"] [39 :recur [40 :if [41 :op "<" ["raw" "raw"] [42 :var "doseq-i__0"] [43 :const 0]] [44 :any "no-axiom clojure.core/next"] [45 :if [46 :op "<" ["raw" "raw"] [47 :op "+" ["raw" "raw"] [48 :var "doseq-i__0"] [49 :const 1]] [50 :var "doseq-n__0"]] [51 :var "doseq__0"] [52 :const nil]]] [53 :if [54 :op "<" ["raw" "raw"] [55 :var "doseq-i__0"] [56 :const 0]] [57 :const -1] [58 :op "+" ["raw" "raw"] [59 :var "doseq-i__0"] [60 :const 1]]] [61 :var "doseq-n__0"]]]]]] [62 :const nil]]] [63 :const nil]]]
+cost none :any 6
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

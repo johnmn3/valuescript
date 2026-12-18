@@ -46,8 +46,8 @@ inline eve.hamt-util/add64
 inline eve.hamt-util/mul64
 inline eve.hamt-util/neg64
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Arith :sub t1 :long t2] [:Conj t3 [:tuple :long t2 :long] t4] [:Conj t5 [:tuple :long t2 :long] t6] [:Conj t7 [:tuple :long t2 :long] t8] [:Join [:vec [:tuple :long t2 :long]] [:tuple] t3] [:Join t4 t3 t5] [:Join t6 t5 t7] [:Join t8 t7 t9] [:Seqable t10 t11] [:Seqable t9 t10]] [:fn [[t0 t1] [:tuple [:tuple [:any [:no-instance :Num ":nil"]] [:any [:no-instance :Num ":nil"]]] [:tuple :long :long]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.hamt-util/xxh3-len-17to128" ["buf" "len"] [1 :let "vec__0" [2 :any "no-axiom reduce"] [3 :let "lo" [4 :any "no-axiom clojure.core/nth"] [5 :let "hi" [6 :any "no-axiom clojure.core/nth"] [7 :let "h-lo" [8 :call "eve.hamt-util/add64" [9 :var "lo"] [10 :var "hi"]] [11 :let "h-hi" [12 :call "eve.hamt-util/add64" [13 :call "eve.hamt-util/add64" [14 :call "eve.hamt-util/mul64" [15 :var "lo"] [16 :any "op var"]] [17 :call "eve.hamt-util/mul64" [18 :var "hi"] [19 :any "op var"]]] [20 :call "eve.hamt-util/mul64" [21 :any "vector-items"] [22 :any "op var"]]] [23 :any "vector-items"]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.hamt-util/xxh3-len-17to128" ["buf" "len"] [1 :let "vec__0" [2 :any "no-axiom reduce"] [3 :let "lo" [4 :any "no-axiom clojure.core/nth"] [5 :let "hi" [6 :any "no-axiom clojure.core/nth"] [7 :let "h-lo" [8 :call "eve.hamt-util/add64" [9 :var "lo"] [10 :var "hi"]] [11 :let "h-hi" [12 :call "eve.hamt-util/add64" [13 :call "eve.hamt-util/add64" [14 :call "eve.hamt-util/mul64" [15 :var "lo"] [16 :any "op var"]] [17 :call "eve.hamt-util/mul64" [18 :var "hi"] [19 :any "op var"]]] [20 :call "eve.hamt-util/mul64" [21 :op "vector" ["any" "any"] [22 :const 0] [23 :var "len"]] [24 :any "op var"]]] [25 :any "vector-items"]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

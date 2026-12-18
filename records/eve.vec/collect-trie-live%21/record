@@ -49,8 +49,8 @@ leaf fn 18 "vs.core/num-zero?"
 inline eve.vec/live-slots
 inline eve.vec/node-get
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t2 :long t3] [:Arith :min :long t4 t5] [:Arith :quot t3 :long t4] [:Arith :sub t1 :none t2] [:Join :long t5 t6]] [:fn [[t0 [:any [:no-summary "vs.core/num-ulong"]] :long :none t1 [:atom [:any [:no-summary "vs.core/num-ulong"]]]] :nil]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.vec/collect-trie-live!" ["sio" "node-off" "sh" "base" "toff" "result"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.vec/collect-trie-live!" ["sio" "node-off" "sh" "base" "toff" "result"] [1 :let "_" [2 :let "volf1244558155_r0" [3 :var "result"] [4 :any "no-axiom clojure.core/vreset!"]] [5 :let "w" [6 :any "no-axiom vs.core/num-shl"] [7 :let "n__0" [8 :call "eve.vec/live-slots" [9 :var "toff"] [10 :var "base"] [11 :var "sh"]] [12 :loop [["i" [13 :const 0]]] [14 :if [15 :op "<" ["raw" "raw"] [16 :var "i"] [17 :var "n__0"]] [18 :let "_'1" [19 :let "c" [20 :call "eve.vec/node-get" [21 :var "sio"] [22 :var "node-off"] [23 :var "i"]] [24 :if [25 :any "no-axiom vs.core/num-zero?"] [26 :if [27 :any "no-axiom vs.core/num-not-equals"] [28 :let "volf1244558155_r1" [29 :var "result"] [30 :any "no-axiom clojure.core/vreset!"]] [31 :const nil]] [32 :call "eve.vec/collect-trie-live!" [33 :var "sio"] [34 :var "c"] [35 :op "-" ["box" "box"] [36 :var "sh"] [37 :any "op var"]] [38 :any "op + on a non-number"] [39 :var "toff"] [40 :var "result"]]]] [41 :recur [42 :op "inc" ["raw"] [43 :var "i"]]]] [44 :const nil]]]]]]]
+cost none :any 4
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -24,8 +24,9 @@ leaf fn 17 "vs.core/rt-win-q2"
 leaf fn 18 "assoc"
 leaf fn 19 "vs.core/prog-h-state-swap-stmt4"
 type 1 [:all [t0 t1 t2] [[:Join [:tuple t0] [:vec [:any :ambiguous]] t1] [:Join t1 [:vec [:any :ambiguous]] t2] [:Seqable t2 [:any :ambiguous]]] [:fn [[t0] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.interop/linearize" ["fqcn"] [1 :let "hit" [2 :any "no-axiom get"] [3 :if [4 :any "no-axiom nil?"] [5 :let "lin" [6 :call "vs.interop/linearize*" [7 :var "fqcn"]] [8 :any "op do"]] [9 :var "hit"]]]]
+pipeline abi modules 2 stream
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.interop/linearize" ["fqcn"] [1 :let "hit" [2 :any "dom get"] [3 :if [4 :any "no-axiom nil?"] [5 :let "lin" [6 :call "vs.interop/linearize*" [7 :var "fqcn"]] [8 :let "_" [9 :any "no-axiom vs.core/prog-h-state-swap-stmt4"] [10 :var "lin"]]] [11 :var "hit"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

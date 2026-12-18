@@ -45,8 +45,8 @@ leaf fn 17 "clo-bc148e538512465e"
 leaf fn 18 "clo-54242db6c326bcca"
 inline eve.thread.pool/lookahead
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Arith :add :long t3 t4] [:Arith :add :long t4 t5] [:Get t0 [:key :kind] t9] [:Get t0 [:key :size] t10] [:Get t6 [:key :conveyed] t7] [:Get t6 [:key :frame] t8] [:Join :long t10 t3] [:Join [:map :keyword t11] t1 t6] [:Seqable t1 [:tuple :keyword t11]] [:Seqable t12 t13] [:Seqable t7 t12]] [:fn [[t0 t1 t2] [:any [:no-summary "lazy-seq*"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.thread.fold/results" ["p" "b" "calls"] [1 :let "n" [2 :call "eve.thread.pool/lookahead" [3 :var "p"]] [4 :let "st" [5 :any "no-axiom atom"] [6 :let "submit-through!" [7 :fn []] [8 :let "step" [9 :fn []] [10 :any "op call"]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.thread.fold/results" ["p" "b" "calls"] [1 :let "n" [2 :call "eve.thread.pool/lookahead" [3 :var "p"]] [4 :let "st" [5 :any "no-axiom atom"] [6 :let "submit-through!" [7 :fn []] [8 :let "step" [9 :fn []] [10 :any "lcall"]]]]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

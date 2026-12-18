@@ -41,8 +41,8 @@ leaf fn 11 "vs.core/num-double"
 leaf fn 12 "vs.core/num-inc"
 inline eve.int32/i32
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t1 t2 t3] [:Join t1 :long :long]] [:fn [[t0 t1 t2] :long]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.crc32/crc32-portable" ["b" "off" "len"] [1 :let "end" [2 :op "+" ["raw" "raw"] [3 :var "off"] [4 :var "len"]] [5 :loop [["c" [6 :const 4294967295]] ["i" [7 :var "off"]]] [8 :if [9 :op "<" ["raw" "raw"] [10 :var "i"] [11 :var "end"]] [12 :recur [13 :op "bit-xor" ["raw" "raw"] [14 :any "no-axiom vs.core/num-ushr"] [15 :let "v__gdf1990121916_0" [16 :any "op var"] [17 :let "i__gdf1990121916_0" [18 :op "bit-and" ["raw" "raw"] [19 :op "bit-xor" ["raw" "raw"] [20 :var "c"] [21 :any "no-axiom clojure.core/aget"]] [22 :const 255]] [23 :let "r__gdf1990121916_0" [24 :any "no-axiom vs.core/rt-nth-door"] [25 :if [26 :any "no-axiom vs.core/rt-same?"] [27 :any "no-axiom vs.core/prog--nth--2"] [28 :var "r__gdf1990121916_0"]]]]]] [29 :op "inc" ["raw"] [30 :var "i"]]] [31 :call "eve.int32/i32" [32 :op "bit-xor" ["box" "box"] [33 :var "c"] [34 :const 4294967295]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.crc32/crc32-portable" ["b" "off" "len"] [1 :let "end" [2 :op "+" ["raw" "raw"] [3 :var "off"] [4 :var "len"]] [5 :loop [["c" [6 :const 4294967295]] ["i" [7 :var "off"]]] [8 :if [9 :op "<" ["raw" "raw"] [10 :var "i"] [11 :var "end"]] [12 :recur [13 :op "bit-xor" ["raw" "raw"] [14 :any "no-axiom vs.core/num-ushr"] [15 :any "dom nth"]] [16 :op "inc" ["raw"] [17 :var "i"]]] [18 :call "eve.int32/i32" [19 :op "bit-xor" ["box" "box"] [20 :var "c"] [21 :const 4294967295]]]]]]]
 cost none :any 14
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

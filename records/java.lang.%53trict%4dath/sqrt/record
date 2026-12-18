@@ -23,8 +23,8 @@ leaf fn 16 "java.lang.ClassCastException"
 leaf fn 17 "java.lang.StrictMath/-sqrt"
 leaf fn 18 "vs.core/rt-dbl"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38] [[:Arith :mul [:or :nil t0] :double t30] [:Arith :mul t1 :double t2] [:Arith :mul t11 :double t12] [:Arith :mul t13 :double t14] [:Arith :mul t15 :double t16] [:Arith :mul t17 :double t18] [:Arith :mul t19 :double t20] [:Arith :mul t21 :double t22] [:Arith :mul t21 :long t29] [:Arith :mul t23 :double t24] [:Arith :mul t25 :double t26] [:Arith :mul t27 :double t28] [:Arith :mul t3 :double t4] [:Arith :mul t5 :double t6] [:Arith :mul t7 :double t8] [:Arith :mul t9 :double t10] [:Join :double t31 t32] [:Join [:or :nil t0] :double t31] [:Join [:or :nil t0] t32 t35] [:Join [:or :nil t0] t35 t36] [:Join [:tuple :long [:or :nil t0]] [:tuple :long t33] t37] [:Join [:tuple :long t34] t37 t38] [:Join t10 t9 t34] [:Join t12 t11 t15] [:Join t14 t13 t9] [:Join t16 t15 t21] [:Join t18 t17 t7] [:Join t2 t1 t3] [:Join t20 t19 t13] [:Join t22 t21 t25] [:Join t24 t23 t17] [:Join t26 t25 t19] [:Join t28 t27 t23] [:Join t29 t21 t27] [:Join t30 [:or :nil t0] t1] [:Join t4 t3 t11] [:Join t6 t5 t33] [:Join t8 t7 t5] [:Seqable t38 :long]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-dbl"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "java.lang.StrictMath/sqrt" ["a"] [1 :call "java.lang.StrictMath/-dbl" [2 :call "java.lang.StrictMath/-sqrt" [3 :call "java.lang.StrictMath/-d" [4 :var "a"]]]]]
 cost none :callee 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

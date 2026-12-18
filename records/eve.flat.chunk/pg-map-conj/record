@@ -35,8 +35,8 @@ leaf fn 8 "clo-449ade7a79ba7c72"
 leaf fn 9 "reduce"
 leaf fn 10 "clo-d0ae977998c3ea1d"
 type 1 [:all [t0 t1 t2 t3] [[:Counted t1] [:Seqable t1 t2] [:Seqable t2 t3]] [:fn [[[:or :nil t0] t1] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.flat.chunk/pg-map-conj" ["h" "o"] [1 :if [2 :let "and__0" [3 :any "no-axiom vector?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom =="] [7 :var "and__0"]]] [8 :call "eve.flat.chunk/assoc-flat" [9 :var "h"] [10 :let "v__gdf314166100_0" [11 :var "o"] [12 :let "i__gdf314166100_0" [13 :const 0] [14 :let "r__gdf314166100_0" [15 :any "no-axiom vs.core/rt-nth-door"] [16 :if [17 :any "no-axiom vs.core/rt-same?"] [18 :any "no-axiom vs.core/prog--nth--2"] [19 :var "r__gdf314166100_0"]]]]] [20 :let "v__gdf314166100_1" [21 :var "o"] [22 :let "i__gdf314166100_1" [23 :const 1] [24 :let "r__gdf314166100_1" [25 :any "no-axiom vs.core/rt-nth-door"] [26 :if [27 :any "no-axiom vs.core/rt-same?"] [28 :any "no-axiom vs.core/prog--nth--2"] [29 :var "r__gdf314166100_1"]]]]]] [30 :if [31 :any "no-axiom map?"] [32 :any "no-axiom reduce"] [33 :any "no-axiom reduce"]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.flat.chunk/pg-map-conj" ["h" "o"] [1 :if [2 :let "and__0" [3 :any "no-axiom vector?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom =="] [7 :var "and__0"]]] [8 :call "eve.flat.chunk/assoc-flat" [9 :var "h"] [10 :any "dom nth"] [11 :any "dom nth"]] [12 :if [13 :any "no-axiom map?"] [14 :any "no-axiom reduce"] [15 :any "no-axiom reduce"]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

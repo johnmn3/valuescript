@@ -35,8 +35,8 @@ leaf fn 7 "lookup-value"
 leaf fn 8 "vs.core/num-mul"
 leaf fn 9 "vs.core/num-add"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :add t3 t2 t4] [:Arith :mul :long t4 t5] [:Arith :mul t1 t6 t3] [:Get t7 [:key :n] t6] [:Get t7 [:key :s] t8] [:Join [:map :keyword t9] t0 t7] [:Seqable t0 [:tuple :keyword t9]]] [:fn [[t0 t1 t2] [:any [:arity "vs.core/num-add" 3]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.jlog/sowner-off" ["p__0" "k" "i"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "n" [9 :let "r__gdf1677628838_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf1677628838_0"]]] [15 :let "s" [16 :let "r__gdf1677628838_1" [17 :any "no-axiom vs.core/rt-get-door"] [18 :if [19 :any "no-axiom vs.core/rt-same?"] [20 :any "no-axiom vs.core/prog--get--2"] [21 :var "r__gdf1677628838_1"]]] [22 :op "+" ["raw" "raw" "raw"] [23 :any "op var"] [24 :op "*" ["raw" "raw" "raw"] [25 :const 4] [26 :var "s"] [27 :var "n"]] [28 :op "*" ["raw" "raw"] [29 :const 4] [30 :op "+" ["raw" "raw"] [31 :op "*" ["raw" "raw"] [32 :var "k"] [33 :var "n"]] [34 :var "i"]]]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.jlog/sowner-off" ["p__0" "k" "i"] [1 :let "map__0" [2 :var "p__0"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "n" [9 :any "dom get"] [10 :let "s" [11 :any "dom get"] [12 :op "+" ["raw" "raw" "raw"] [13 :any "op var"] [14 :op "*" ["raw" "raw" "raw"] [15 :const 4] [16 :var "s"] [17 :var "n"]] [18 :op "*" ["raw" "raw"] [19 :const 4] [20 :op "+" ["raw" "raw"] [21 :op "*" ["raw" "raw"] [22 :var "k"] [23 :var "n"]] [24 :var "i"]]]]]]]]]
 cost none :any 5
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

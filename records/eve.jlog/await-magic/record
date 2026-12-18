@@ -49,8 +49,8 @@ inline eve.mem/-load-i32
 inline eve.process/now-ms
 inline eve.process/sleep-ms!
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:open-protocol "eve.mem/IMemRegion"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.jlog/await-magic" ["r" "path" "timeout-ms"] [1 :let "t0" [2 :call "eve.process/now-ms"] [3 :loop [["i" [4 :const 0]]] [5 :let "m" [6 :call "eve.mem/-load-i32" [7 :var "r"] [8 :any "op var"]] [9 :if [10 :any "no-axiom =="] [11 :var "m"] [12 :if [13 :any "no-axiom not"] [14 :any "op throw"] [15 :if [16 :op ">" ["raw" "raw"] [17 :op "-" ["raw" "raw"] [18 :call "eve.process/now-ms"] [19 :var "t0"]] [20 :var "timeout-ms"]] [21 :any "op throw"] [22 :any "op do"]]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.jlog/await-magic" ["r" "path" "timeout-ms"] [1 :let "t0" [2 :call "eve.process/now-ms"] [3 :loop [["i" [4 :const 0]]] [5 :let "m" [6 :call "eve.mem/-load-i32" [7 :var "r"] [8 :any "op var"]] [9 :if [10 :any "no-axiom =="] [11 :var "m"] [12 :if [13 :any "no-axiom not"] [14 :any "op throw"] [15 :if [16 :op ">" ["raw" "raw"] [17 :op "-" ["raw" "raw"] [18 :call "eve.process/now-ms"] [19 :var "t0"]] [20 :var "timeout-ms"]] [21 :any "op throw"] [22 :let "_" [23 :if [24 :op ">" ["raw" "raw"] [25 :var "i"] [26 :const 100]] [27 :call "eve.process/sleep-ms!" [28 :const 1]] [29 :const nil]] [30 :recur [31 :op "inc" ["raw"] [32 :var "i"]]]]]]]]]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

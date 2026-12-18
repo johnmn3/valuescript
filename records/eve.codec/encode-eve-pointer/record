@@ -45,8 +45,9 @@ inline eve.codec/encode-sab-pointer
 inline eve.deftype-proto.data/-direct-serialize
 inline eve.deftype-proto.data/-sab-tag
 type 1 [:all [t0] [] [:fn [[t0] [:array :long]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.codec/encode-eve-pointer" ["eve-inst"] [1 :let "offset" [2 :call "eve.deftype-proto.data/-direct-serialize" [3 :var "eve-inst"]] [4 :let "tag-kw" [5 :call "eve.deftype-proto.data/-sab-tag" [6 :var "eve-inst"]] [7 :let "fast-tag" [8 :let "c__gdf1683906603_0" [9 :any "no-axiom deref"] [10 :let "k__gdf1683906603_0" [11 :var "tag-kw"] [12 :let "r__gdf1683906603_0" [13 :any "no-axiom vs.core/rt-get-door"] [14 :if [15 :any "no-axiom vs.core/rt-same?"] [16 :any "no-axiom vs.core/prog--get--2"] [17 :var "r__gdf1683906603_0"]]]]] [18 :any "op do"]]]]]
+pipeline abi modules 457 stream
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.codec/encode-eve-pointer" ["eve-inst"] [1 :let "offset" [2 :call "eve.deftype-proto.data/-direct-serialize" [3 :var "eve-inst"]] [4 :let "tag-kw" [5 :call "eve.deftype-proto.data/-sab-tag" [6 :var "eve-inst"]] [7 :let "fast-tag" [8 :any "dom get"] [9 :let "_" [10 :if [11 :any "no-axiom not"] [12 :any "op throw"] [13 :const nil]] [14 :call "eve.codec/encode-sab-pointer" [15 :var "fast-tag"] [16 :var "offset"]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

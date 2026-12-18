@@ -29,8 +29,9 @@ leaf fn 4 "vs.core/rt-get-door"
 leaf fn 5 "vs.core/prog--get--2"
 leaf fn 6 "vs.core/num-int"
 type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.deftype-proto.serialize/get-header-disposer" ["type-id-byte"] [1 :let "c__gdf1193822555_0" [2 :any "no-axiom deref"] [3 :let "k__gdf1193822555_0" [4 :any "no-axiom vs.core/num-int"] [5 :let "r__gdf1193822555_0" [6 :any "no-axiom vs.core/rt-get-door"] [7 :if [8 :any "no-axiom vs.core/rt-same?"] [9 :any "no-axiom vs.core/prog--get--2"] [10 :var "r__gdf1193822555_0"]]]]]]
-cost none :any 2
+pipeline abi modules 407 stream
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.deftype-proto.serialize/get-header-disposer" ["type-id-byte"] [1 :any "dom get"]]
+cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

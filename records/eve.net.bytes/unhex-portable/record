@@ -59,8 +59,8 @@ inline eve.encoding/make-bytes
 inline eve.net.bytes/fresh
 inline eve.net.bytes/hex-digit
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] :none]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.net.bytes/unhex-portable" ["s"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.net.bytes/unhex-portable" ["s"] [1 :let "_" [2 :if [3 :any "no-axiom vs.core/num-odd?"] [4 :any "op throw"] [5 :const nil]] [6 :let "m" [7 :op "quot" ["raw" "raw"] [8 :any "count-receiver"] [9 :const 2]] [10 :let "out" [11 :call "eve.encoding/make-bytes" [12 :var "m"]] [13 :let "_'1" [14 :loop [["i" [15 :const 0]]] [16 :if [17 :op "<" ["raw" "raw"] [18 :var "i"] [19 :var "m"]] [20 :let "_'2" [21 :any "no-axiom clojure.core/aset"] [22 :recur [23 :op "inc" ["raw"] [24 :var "i"]]]] [25 :const nil]]] [26 :call "eve.net.bytes/fresh" [27 :var "out"] [28 :var "m"]]]]]]]
+cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

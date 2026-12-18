@@ -42,8 +42,8 @@ leaf fn 15 "eve.net.bignum/modmul-limbs"
 leaf fn 16 "eve.net.bignum/to-bytes-be"
 inline eve.net.bignum/modmul
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Arith :max :long t3 :long] [:Arith :max t4 [:or :nil t5] t6] [:Counted t7] [:Join :long t6 t4] [:Join [:or :nil [:seq t3]] [:or :nil [:seq t5]] [:or :nil t8]] [:Join [:vec t3] [:vec [:any [:no-summary "lazy-seq*"]]] t7] [:Seqable t0 t10] [:Seqable t1 t11] [:Seqable t2 t3] [:Seqable t7 t9] [:Seqable t8 t5]] [:fn [[t0 t1 t2] [:vec [:any [:no-summary "lazy-seq*"]]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "eve.net.portable-crypto/modmul" ["a" "b" "n"] [1 :call "eve.net.bignum/modmul" [2 :any "no-axiom vec"] [3 :any "no-axiom vec"] [4 :any "no-axiom vec"]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

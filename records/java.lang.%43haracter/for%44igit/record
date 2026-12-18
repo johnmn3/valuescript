@@ -10,8 +10,8 @@ leaf fn 3 "char"
 leaf fn 4 "0123456789abcdefghijklmnopqrstuvwxyz"
 leaf fn 5 "nth"
 type 1 [:all [t0] [] [:fn [[:long t0] :char]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "java.lang.Character/forDigit" ["d" "radix"] [1 :if [2 :let "or__0" [3 :any "no-axiom <"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "or__1" [8 :any "no-axiom >"] [9 :if [10 :var "or__1"] [11 :var "or__1"] [12 :let "or__2" [13 :any "no-axiom <"] [14 :if [15 :var "or__2"] [16 :var "or__2"] [17 :any "no-axiom >="]]]]]]] [18 :any "no-axiom char"] [19 :any "no-axiom nth"]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "java.lang.Character/forDigit" ["d" "radix"] [1 :if [2 :let "or__0" [3 :any "no-axiom <"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :let "or__1" [8 :any "no-axiom >"] [9 :if [10 :var "or__1"] [11 :var "or__1"] [12 :let "or__2" [13 :any "no-axiom <"] [14 :if [15 :var "or__2"] [16 :var "or__2"] [17 :any "no-axiom >="]]]]]]] [18 :any "no-axiom char"] [19 :any "dom nth"]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

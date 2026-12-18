@@ -39,8 +39,9 @@ leaf fn 13 "mmap/cas-i32!"
 leaf fn 14 "vs.core/num-dec"
 leaf fn 15 "vs.core/num-bnot"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "mmap/reserve!"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.host/lock-slot" ["x"] [1 :let "a" [2 :any "no-axiom vs.core/rt-addr"] [3 :let "k" [4 :if [5 :any "no-axiom vs.core/num-zero?"] [6 :const -2147483648] [7 :var "a"]] [8 :loop [["i" [9 :any "no-axiom vs.core/num-ushr"]] ["n" [10 :const 0]]] [11 :any "op do"]]]]]
+pipeline abi modules 163 stream
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.host/lock-slot" ["x"] [1 :let "a" [2 :any "no-axiom vs.core/rt-addr"] [3 :let "k" [4 :if [5 :any "no-axiom vs.core/num-zero?"] [6 :const -2147483648] [7 :var "a"]] [8 :loop [["i" [9 :any "no-axiom vs.core/num-ushr"]] ["n" [10 :const 0]]] [11 :let "_" [12 :if [13 :any "no-axiom vs.core/num-ge"] [14 :any "op throw"] [15 :const nil]] [16 :let "s" [17 :op "+" ["raw" "raw"] [18 :any "op var"] [19 :op "*" ["raw" "raw"] [20 :const 16] [21 :var "i"]]] [22 :let "w" [23 :call "mmap/load-i32" [24 :var "s"]] [25 :if [26 :any "= of other than numbers and chars"] [27 :var "s"] [28 :if [29 :let "and__0" [30 :any "no-axiom vs.core/num-zero?"] [31 :if [32 :var "and__0"] [33 :let "c" [34 :call "mmap/cas-i32!" [35 :var "s"] [36 :const 0] [37 :var "k"]] [38 :let "or__0" [39 :any "no-axiom vs.core/num-zero?"] [40 :if [41 :var "or__0"] [42 :var "or__0"] [43 :any "= of other than numbers and chars"]]]] [44 :var "and__0"]]] [45 :var "s"] [46 :recur [47 :op "bit-and" ["raw" "raw"] [48 :op "inc" ["raw"] [49 :var "i"]] [50 :op "dec" ["raw"] [51 :any "op var"]]] [52 :op "inc" ["raw"] [53 :var "n"]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

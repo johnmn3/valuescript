@@ -66,8 +66,8 @@ inline eve.array/aset!
 inline eve.array/subtype->type-kw
 inline eve.core/count
 type 1 [:all [t0 t1] [] [:fn [[t0 [:fn [[[:or :nil :string] [:any [:open-protocol "eve.array/IEveArray"]]] t1]]] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.array/amap" ["arr" "f"] [1 :let "len" [2 :call "eve.core/count" [3 :var "arr"]] [4 :let "type-kw" [5 :call "eve.array/subtype->type-kw" [6 :call "eve.array/-subtype" [7 :var "arr"]]] [8 :let "result" [9 :call "eve.array/eve-array" [10 :var "type-kw"] [11 :var "len"]] [12 :any "op do"]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.array/amap" ["arr" "f"] [1 :let "len" [2 :call "eve.core/count" [3 :var "arr"]] [4 :let "type-kw" [5 :call "eve.array/subtype->type-kw" [6 :call "eve.array/-subtype" [7 :var "arr"]]] [8 :let "result" [9 :call "eve.array/eve-array" [10 :var "type-kw"] [11 :var "len"]] [12 :let "_" [13 :let "n__0" [14 :var "len"] [15 :loop [["i" [16 :const 0]]] [17 :if [18 :any "op < on a non-number"] [19 :let "_'1" [20 :call "eve.array/aset!" [21 :var "result"] [22 :var "i"] [23 :any "lcall"]] [24 :recur [25 :any "op inc on a non-number"]]] [26 :const nil]]]] [27 :var "result"]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

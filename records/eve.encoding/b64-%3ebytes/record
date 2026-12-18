@@ -35,9 +35,10 @@ leaf fn 13 "vs.core/rt-acc-set"
 leaf fn 14 "aset"
 leaf fn 15 "vs.core/num-lt"
 type 1 [:all [t0] [] [:fn [[t0] [:array :long]]]]
+pipeline abi modules 456 stream
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.encoding/b64->bytes" ["s"] [1 :let "bs" [2 :any "no-axiom vs.core/rt-b64-decode"] [3 :let "n" [4 :any "op interop-prop"] [5 :let "out" [6 :any "no-axiom clojure.core/byte-array"] [7 :any "op do"]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.encoding/b64->bytes" ["s"] [1 :let "bs" [2 :any "no-axiom vs.core/rt-b64-decode"] [3 :let "n" [4 :any "op interop-prop"] [5 :let "out" [6 :any "no-axiom clojure.core/byte-array"] [7 :let "_" [8 :loop [["i" [9 :const 0]]] [10 :if [11 :op "<" ["raw" "raw"] [12 :var "i"] [13 :var "n"]] [14 :let "_'1" [15 :any "no-axiom clojure.core/aset"] [16 :recur [17 :op "inc" ["raw"] [18 :var "i"]]]] [19 :const nil]]] [20 :var "out"]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

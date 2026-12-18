@@ -31,8 +31,9 @@ leaf fn 7 "vs.core/num-add"
 leaf fn 8 "vs.core/num-double"
 leaf fn 9 "vs.core/num-bnot"
 type 1 [:all [t0 t1 t2] [[:Arith :add t1 :long :long]] [:fn [[t0 t1 t2] [:any [:no-summary "int-array"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.encoding/i32s-le" ["b" "off" "n"] [1 :let "out" [2 :any "no-axiom int-array"] [3 :any "op do"]]]
+pipeline abi modules 454 stream
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.encoding/i32s-le" ["b" "off" "n"] [1 :let "out" [2 :any "no-axiom int-array"] [3 :let "_" [4 :let "n__0" [5 :var "n"] [6 :loop [["i" [7 :const 0]]] [8 :if [9 :op "<" ["raw" "raw"] [10 :var "i"] [11 :var "n__0"]] [12 :let "_'1" [13 :let "o" [14 :op "+" ["raw" "raw"] [15 :var "off"] [16 :op "*" ["raw" "raw"] [17 :const 4] [18 :var "i"]]] [19 :let "u" [20 :op "bit-or" ["raw" "raw" "raw" "raw"] [21 :op "bit-and" ["raw" "raw"] [22 :any "no-axiom clojure.core/aget"] [23 :const 255]] [24 :any "no-axiom vs.core/num-shl"] [25 :any "no-axiom vs.core/num-shl"] [26 :any "no-axiom vs.core/num-shl"]] [27 :any "no-axiom clojure.core/aset"]]] [28 :recur [29 :op "inc" ["raw"] [30 :var "i"]]]] [31 :const nil]]]] [32 :var "out"]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

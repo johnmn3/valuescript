@@ -72,8 +72,8 @@ leaf fn 48 "vs.core/rt-ptc-call1"
 leaf fn 49 "eve.deftype-proto.alloc/refresh-jvm-slab-regions!"
 inline eve.deftype-proto.alloc/refresh!
 type 1 [:all [t0 t1 t2] [[:Get t0 [:key :base-path] [:or :nil t1]] [:Get t0 [:key :sio] t2]] [:fn [[t0] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.atom/refresh-slabs!" ["ds"] [1 :let "base-path" [2 :let "r__gdf448433326_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf448433326_0"]]] [8 :let "sio" [9 :let "r__gdf448433326_1" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf448433326_1"]]] [15 :if [16 :var "base-path"] [17 :call "eve.deftype-proto.alloc/refresh!" [18 :var "sio"]] [19 :const nil]]]]]
-cost none :any 3
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.atom/refresh-slabs!" ["ds"] [1 :let "base-path" [2 :any "dom get"] [3 :let "sio" [4 :any "dom get"] [5 :if [6 :var "base-path"] [7 :call "eve.deftype-proto.alloc/refresh!" [8 :var "sio"]] [9 :const nil]]]]]
+cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

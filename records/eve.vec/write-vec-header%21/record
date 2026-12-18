@@ -52,8 +52,8 @@ inline eve.slab-io/alloc!
 inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u8!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t0 :long t6] [:Arith :add t6 :long t7]] [:fn [[t0 t1 t2 t3 t4 t5] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.vec/write-vec-header!" ["sio" "cnt" "shift" "root" "tail" "tail-len"] [1 :let "hdr-off" [2 :call "eve.slab-io/alloc!" [3 :var "sio"] [4 :any "op var"]] [5 :any "op do"]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.vec/write-vec-header!" ["sio" "cnt" "shift" "root" "tail" "tail-len"] [1 :let "hdr-off" [2 :call "eve.slab-io/alloc!" [3 :var "sio"] [4 :any "op var"]] [5 :let "_" [6 :call "eve.slab-io/write-u8!" [7 :var "sio"] [8 :var "hdr-off"] [9 :const 0] [10 :any "op var"]] [11 :let "_'1" [12 :call "eve.slab-io/write-i32!" [13 :var "sio"] [14 :var "hdr-off"] [15 :any "op var"] [16 :var "cnt"]] [17 :let "_'2" [18 :call "eve.slab-io/write-i32!" [19 :var "sio"] [20 :var "hdr-off"] [21 :any "op var"] [22 :var "shift"]] [23 :let "_'3" [24 :call "eve.slab-io/write-i32!" [25 :var "sio"] [26 :var "hdr-off"] [27 :any "op var"] [28 :var "root"]] [29 :let "_'4" [30 :call "eve.slab-io/write-i32!" [31 :var "sio"] [32 :var "hdr-off"] [33 :any "op var"] [34 :var "tail"]] [35 :let "_'5" [36 :call "eve.slab-io/write-i32!" [37 :var "sio"] [38 :var "hdr-off"] [39 :any "op var"] [40 :var "tail-len"]] [41 :var "hdr-off"]]]]]]]]]
 cost none :any 4
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

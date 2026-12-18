@@ -49,8 +49,8 @@ inline eve.atom/heartbeat-stale?
 inline eve.atom/worker-slot-offset
 inline eve.mem/-load-i32
 type 1 [:all [t0 t1 t2] [[:Arith :min t1 [:any [:open-protocol "eve.mem/IMemRegion"]] t2]] [:fn [[t0] [:or :nil t1]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "eve.atom/mmap-min-safe-epoch-loop" ["root-r"] [1 :loop [["i" [2 :const 0]] ["result" [3 :const nil]]] [4 :if [5 :any "no-axiom vs.core/num-ge"] [6 :var "result"] [7 :let "status" [8 :call "eve.mem/-load-i32" [9 :var "root-r"] [10 :call "eve.atom/worker-slot-offset" [11 :var "i"] [12 :any "op var"]]] [13 :let "epoch" [14 :call "eve.mem/-load-i32" [15 :var "root-r"] [16 :call "eve.atom/worker-slot-offset" [17 :var "i"] [18 :any "op var"]]] [19 :if [20 :let "and__0" [21 :any "no-axiom =="] [22 :if [23 :var "and__0"] [24 :let "and__1" [25 :any "no-axiom not"] [26 :if [27 :var "and__1"] [28 :any "no-axiom not"] [29 :var "and__1"]]] [30 :var "and__0"]]] [31 :recur [32 :op "inc" ["raw"] [33 :var "i"]] [34 :if [35 :any "no-axiom nil?"] [36 :var "epoch"] [37 :any "no-axiom vs.core/num-min"]]] [38 :recur [39 :op "inc" ["raw"] [40 :var "i"]] [41 :var "result"]]]]]]]]
 cost none :any 5
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

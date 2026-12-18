@@ -5,8 +5,9 @@ span sha256:b1cd76dd9aabf961942353b981862d8fc8be246b4ea820999c5ba10d8fac411d 42
 module fn fn.wasm sha256:14bfe0c567748a039205f8280e5e217a118fb3fe8c8bddca354206be7a16d74b 437 kind=1 arity=64
 leaf fn 0 "vs.base.thread/mesh-pool-size*"
 type 1 [:fn [[] :long]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+pipeline abi modules 142 stream
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "vs.base.thread/mesh-pool-size" [] [1 :call "vs.base.thread/mesh-pool-size*"]]
 cost none :callee 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

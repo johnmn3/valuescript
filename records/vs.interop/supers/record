@@ -18,8 +18,9 @@ leaf fn 11 "make-fn-value"
 leaf fn 12 "map"
 leaf fn 13 "set"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Get t0 [:key :name] t1] [:Get t0 [:key :vs-type] t2] [:Join [:tuple t1] [:vec [:any :ambiguous]] t3] [:Join t3 [:vec [:any :ambiguous]] t4] [:Seqable t4 [:any :ambiguous]]] [:fn [[t0] [:or :nil [:set [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.interop/supers" ["c"] [1 :if [2 :call "vs.interop/class?*" [3 :var "c"]] [4 :let "ss" [5 :call "vs.interop/supers-of" [6 :any "no-axiom get"]] [7 :if [8 :any "no-axiom empty?"] [9 :const nil] [10 :any "no-axiom set"]]] [11 :const nil]]]
+pipeline abi modules 1 stream
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "vs.interop/supers" ["c"] [1 :if [2 :call "vs.interop/class?*" [3 :var "c"]] [4 :let "ss" [5 :call "vs.interop/supers-of" [6 :any "dom get"]] [7 :if [8 :any "no-axiom empty?"] [9 :const nil] [10 :any "no-axiom set"]]] [11 :const nil]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

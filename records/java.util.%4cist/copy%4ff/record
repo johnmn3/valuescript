@@ -37,8 +37,9 @@ leaf fn 30 "first"
 leaf fn 31 "nth"
 leaf fn 32 "next"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Counted t2] [:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t3] [:Join [:or :nil [:seq t9]] t6 t8] [:Join [:or :nil t0] [:vec t11] t12] [:Join [:or :nil t9] t9 [:or :nil t10]] [:Join [:tuple] t13 t2] [:Join [:vec [:any :apply-unknown]] t12 t14] [:Join [:vec [:any :apply-unknown]] t14 t13] [:Join t2 :nil t4] [:Join t4 [:or :nil [:seq t1]] t7] [:Join t5 :nil t6] [:Join t7 t8 [:or :nil t5]] [:Seqable [:or :nil t0] t11] [:Seqable t2 t1] [:Seqable t5 t9]] [:fn [[[:or :nil t0]] [:vec t1]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "java.util.List/copyOf" ["c"] [1 :any "op do"]]
-cost none :any 1
+pipeline abi modules 107 stream
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "java.util.List/copyOf" ["c"] [1 :let "_" [2 :if [3 :any "no-axiom nil?"] [4 :call "vs.interop/throw!" [5 :const :other] [6 :const nil]] [7 :const nil]] [8 :call "java.util.List/-no-nils" [9 :call "java.util.AbstractCollection/-items" [10 :var "c"]]]]]
+cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

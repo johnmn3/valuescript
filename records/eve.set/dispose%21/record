@@ -47,8 +47,8 @@ inline eve.deftype-proto.data/-root-header-off
 inline eve.slab-io/free!
 inline eve.slab-io/read-i32
 type 1 [:all [t0] [] [:fn [[t0] [:any [:open-protocol "eve.deftype-proto.alloc/ISlabIO"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.set/dispose!" ["hash-set"] [1 :let "sio" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "hash-set"]] [4 :let "header-off" [5 :call "eve.deftype-proto.data/-root-header-off" [6 :var "hash-set"]] [7 :let "root-off" [8 :call "eve.slab-io/read-i32" [9 :var "sio"] [10 :var "header-off"] [11 :any "op var"]] [12 :any "op do"]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.set/dispose!" ["hash-set"] [1 :let "sio" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "hash-set"]] [4 :let "header-off" [5 :call "eve.deftype-proto.data/-root-header-off" [6 :var "hash-set"]] [7 :let "root-off" [8 :call "eve.slab-io/read-i32" [9 :var "sio"] [10 :var "header-off"] [11 :any "op var"]] [12 :let "_" [13 :if [14 :any "no-axiom vs.core/num-not-equals"] [15 :call "eve.set/free-hamt-node!" [16 :var "sio"] [17 :var "root-off"]] [18 :const nil]] [19 :if [20 :any "no-axiom vs.core/num-not-equals"] [21 :call "eve.slab-io/free!" [22 :var "sio"] [23 :var "header-off"]] [24 :const nil]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

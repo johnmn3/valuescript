@@ -48,8 +48,8 @@ leaf fn 23 "mapv"
 inline eve.int32/i32
 inline eve.jlog/get-i32
 type 1 [:all [t0 t1] [[:Get t0 [:key :body] [:or :nil t1]]] [:fn [[t0] [:vec [:tuple :long :long :long]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.jlog/anchor-blocks" ["anchor"] [1 :let "b" [2 :let "r__gdf2048192407_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf2048192407_0"]]] [8 :let "n" [9 :if [10 :var "b"] [11 :any "no-axiom clojure.core/alength"] [12 :const 0]] [13 :let "p" [14 :if [15 :let "and__0" [16 :any "no-axiom vs.core/num-ge"] [17 :if [18 :var "and__0"] [19 :any "no-axiom =="] [20 :var "and__0"]]] [21 :op "+" ["raw" "raw" "raw"] [22 :any "op var"] [23 :const 8] [24 :op "*" ["raw" "raw"] [25 :const 8] [26 :call "eve.jlog/get-i32" [27 :var "b"] [28 :op "+" ["box" "box"] [29 :any "op var"] [30 :const 4]]]]] [31 :any "op var"]] [32 :if [33 :let "and__0'1" [34 :any "no-axiom vs.core/num-ge"] [35 :if [36 :var "and__0'1"] [37 :any "no-axiom =="] [38 :var "and__0'1"]]] [39 :let "k" [40 :any "no-axiom vs.core/num-min"] [41 :any "no-axiom mapv"]] [42 :op "vector" []]]]]]]
-cost none :any 3
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.jlog/anchor-blocks" ["anchor"] [1 :let "b" [2 :any "dom get"] [3 :let "n" [4 :if [5 :var "b"] [6 :any "no-axiom clojure.core/alength"] [7 :const 0]] [8 :let "p" [9 :if [10 :let "and__0" [11 :any "no-axiom vs.core/num-ge"] [12 :if [13 :var "and__0"] [14 :any "no-axiom =="] [15 :var "and__0"]]] [16 :op "+" ["raw" "raw" "raw"] [17 :any "op var"] [18 :const 8] [19 :op "*" ["raw" "raw"] [20 :const 8] [21 :call "eve.jlog/get-i32" [22 :var "b"] [23 :op "+" ["box" "box"] [24 :any "op var"] [25 :const 4]]]]] [26 :any "op var"]] [27 :if [28 :let "and__0'1" [29 :any "no-axiom vs.core/num-ge"] [30 :if [31 :var "and__0'1"] [32 :any "no-axiom =="] [33 :var "and__0'1"]]] [34 :let "k" [35 :any "no-axiom vs.core/num-min"] [36 :any "no-axiom mapv"]] [37 :op "vector" []]]]]]]
+cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

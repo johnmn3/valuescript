@@ -43,8 +43,8 @@ leaf fn 20 "vs.core/num-ubyte"
 leaf fn 21 "vs.core/num-bnot"
 inline eve.flat-io/buf-u8
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Get t0 [:key :b] [:atom t2]] [:Get t0 [:key :b] [:atom t3]] [:Get t0 [:key :b] [:atom t4]] [:Get t0 [:key :b] [:atom t5]] [:Get t0 [:key :p] [:atom :long]] [:Join t1 :long :long]] [:fn [[t0 t1] [:any [:no-summary "vs.core/prog--reset!--2"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.flat-io/buf-varint" ["w" "v"] [1 :loop [["v'1" [2 :var "v"]]] [3 :if [4 :op "<" ["raw" "raw"] [5 :var "v'1"] [6 :const 128]] [7 :call "eve.flat-io/buf-u8" [8 :var "w"] [9 :var "v'1"]] [10 :any "op do"]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.flat-io/buf-varint" ["w" "v"] [1 :loop [["v'1" [2 :var "v"]]] [3 :if [4 :op "<" ["raw" "raw"] [5 :var "v'1"] [6 :const 128]] [7 :call "eve.flat-io/buf-u8" [8 :var "w"] [9 :var "v'1"]] [10 :let "_" [11 :call "eve.flat-io/buf-u8" [12 :var "w"] [13 :op "bit-or" ["box" "box"] [14 :op "bit-and" ["box" "box"] [15 :var "v'1"] [16 :const 127]] [17 :const 128]]] [18 :recur [19 :any "no-axiom vs.core/num-ushr"]]]]]]
 cost none :callee 7
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

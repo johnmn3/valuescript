@@ -54,8 +54,8 @@ leaf fn 29 "vs.core/num-lt"
 leaf fn 30 "next"
 inline eve.slab-io/sync-record!
 type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :block-sizes] t1] [:Get t0 [:key :data-offsets] t2] [:Get t0 [:key :regions] t3]] [:fn [[t0] :nil]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.slab-io/regions-changed!" ["ctx"] [1 :any "op do"]]
-cost none :any 1
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.slab-io/regions-changed!" ["ctx"] [1 :let "_" [2 :let "_'1" [3 :loop [["doseq__0" [4 :let "doseq-c__0" [5 :any "dom deref"] [6 :if [7 :any "no-axiom vs.core/rt-kvec?"] [8 :if [9 :op "<" ["raw" "raw"] [10 :const 0] [11 :any "count-receiver"]] [12 :var "doseq-c__0"] [13 :const nil]] [14 :any "no-axiom clojure.core/seq"]]]] ["doseq-i__0" [15 :if [16 :any "no-axiom vs.core/rt-kvec?"] [17 :const 0] [18 :const -1]]] ["doseq-n__0" [19 :if [20 :op "<" ["raw" "raw"] [21 :var "doseq-i__0"] [22 :const 0]] [23 :const 0] [24 :any "count-receiver"]]]] [25 :if [26 :var "doseq__0"] [27 :let "vec__0" [28 :if [29 :op "<" ["raw" "raw"] [30 :var "doseq-i__0"] [31 :const 0]] [32 :any "no-axiom clojure.core/first"] [33 :any "dom nth"]] [34 :let "c" [35 :any "no-axiom clojure.core/nth"] [36 :let "h" [37 :any "no-axiom clojure.core/nth"] [38 :let "_'2" [39 :if [40 :any "no-axiom identical?"] [41 :call "eve.slab-io/sync-record!" [42 :var "ctx"] [43 :var "h"]] [44 :const nil]] [45 :recur [46 :if [47 :op "<" ["raw" "raw"] [48 :var "doseq-i__0"] [49 :const 0]] [50 :any "no-axiom clojure.core/next"] [51 :if [52 :op "<" ["raw" "raw"] [53 :op "+" ["raw" "raw"] [54 :var "doseq-i__0"] [55 :const 1]] [56 :var "doseq-n__0"]] [57 :var "doseq__0"] [58 :const nil]]] [59 :if [60 :op "<" ["raw" "raw"] [61 :var "doseq-i__0"] [62 :const 0]] [63 :const -1] [64 :op "+" ["raw" "raw"] [65 :var "doseq-i__0"] [66 :const 1]]] [67 :var "doseq-n__0"]]]]]] [68 :const nil]]] [69 :const nil]] [70 :const nil]]]
+cost none :any 5
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

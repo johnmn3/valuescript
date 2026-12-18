@@ -48,8 +48,9 @@ leaf fn 22 "mapcat"
 leaf fn 23 "eve.codec/put-flat-elements!"
 inline eve.codec/put-i32-le!
 type 1 [:fn [[[:or :nil :ratio]] [:array :long]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.codec/flat-map->eve-bytes" ["m"] [1 :let "count" [2 :any "count-receiver"] [3 :let "encoded" [4 :any "no-axiom sort-by"] [5 :let "body" [6 :any "no-axiom reduce"] [7 :let "b" [8 :any "no-axiom clojure.core/byte-array"] [9 :any "op do"]]]]]]
+pipeline abi modules 451 stream
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.codec/flat-map->eve-bytes" ["m"] [1 :let "count" [2 :any "count-receiver"] [3 :let "encoded" [4 :any "no-axiom sort-by"] [5 :let "body" [6 :any "no-axiom reduce"] [7 :let "b" [8 :any "no-axiom clojure.core/byte-array"] [9 :let "_" [10 :any "no-axiom clojure.core/aset"] [11 :let "_'1" [12 :any "no-axiom clojure.core/aset"] [13 :let "_'2" [14 :any "no-axiom clojure.core/aset"] [15 :let "_'3" [16 :call "eve.codec/put-i32-le!" [17 :var "b"] [18 :const 3] [19 :var "count"]] [20 :let "_'4" [21 :call "eve.codec/put-flat-elements!" [22 :var "b"] [23 :const 7] [24 :any "no-axiom mapcat"]] [25 :var "b"]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

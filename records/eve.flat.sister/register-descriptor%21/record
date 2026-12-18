@@ -47,8 +47,8 @@ leaf fn 22 "\x01register-type!"
 leaf fn 23 "eve.flat.sister/chunk-var"
 leaf fn 24 "\x02:fingerprint"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Assoc t0 [:key :record?] :boolean t1] [:Get t0 [:key :fields] t2] [:Get t1 [:key :factory] [:or :nil t3]] [:Get t1 [:key :fingerprint] t4] [:Get t1 [:key :type-key] t5]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.flat.sister/register-descriptor!" ["desc"] [1 :let "ks" [2 :any "no-axiom into"] [3 :let "desc'1" [4 :any "no-axiom assoc"] [5 :any "op do"]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.flat.sister/register-descriptor!" ["desc"] [1 :let "ks" [2 :any "no-axiom into"] [3 :let "desc'1" [4 :any "no-axiom assoc"] [5 :let "_" [6 :any "no-axiom vs.core/prog-h-state-swap-stmt4"] [7 :let "_'1" [8 :any "dom deref"] [9 :let "_'2" [10 :let "when_let__0" [11 :any "dom get"] [12 :if [13 :var "when_let__0"] [14 :let "factory" [15 :var "when_let__0"] [16 :let "when_let__0'1" [17 :call "eve.flat.sister/chunk-var" [18 :any "op quote"]] [19 :if [20 :var "when_let__0'1"] [21 :let "register!" [22 :var "when_let__0'1"] [23 :any "lcall"]] [24 :const nil]]]] [25 :const nil]]] [26 :var "desc'1"]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

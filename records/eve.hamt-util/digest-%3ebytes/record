@@ -37,8 +37,8 @@ leaf fn 10 "aset"
 inline eve.hamt-util/new-bytes
 inline eve.hamt-util/put-byte!
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:array :long]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.hamt-util/digest->bytes" ["p__0"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "hi" [4 :any "no-axiom clojure.core/nth"] [5 :let "lo" [6 :any "no-axiom clojure.core/nth"] [7 :let "out" [8 :call "eve.hamt-util/new-bytes" [9 :const 16]] [10 :let "limbs" [11 :any "vector-items"] [12 :any "op do"]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.hamt-util/digest->bytes" ["p__0"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "hi" [4 :any "no-axiom clojure.core/nth"] [5 :let "lo" [6 :any "no-axiom clojure.core/nth"] [7 :let "out" [8 :call "eve.hamt-util/new-bytes" [9 :const 16]] [10 :let "limbs" [11 :any "vector-items"] [12 :let "_" [13 :let "n__0" [14 :const 4] [15 :loop [["w" [16 :const 0]]] [17 :if [18 :op "<" ["raw" "raw"] [19 :var "w"] [20 :var "n__0"]] [21 :let "_'1" [22 :let "x" [23 :any "dom nth"] [24 :let "_'2" [25 :call "eve.hamt-util/put-byte!" [26 :var "out"] [27 :op "*" ["box" "box"] [28 :var "w"] [29 :const 4]] [30 :any "no-axiom vs.core/num-mod"]] [31 :let "_'3" [32 :call "eve.hamt-util/put-byte!" [33 :var "out"] [34 :op "+" ["box" "box"] [35 :op "*" ["box" "box"] [36 :var "w"] [37 :const 4]] [38 :const 1]] [39 :any "no-axiom vs.core/num-mod"]] [40 :let "_'4" [41 :call "eve.hamt-util/put-byte!" [42 :var "out"] [43 :op "+" ["box" "box"] [44 :op "*" ["box" "box"] [45 :var "w"] [46 :const 4]] [47 :const 2]] [48 :any "no-axiom vs.core/num-mod"]] [49 :call "eve.hamt-util/put-byte!" [50 :var "out"] [51 :op "+" ["box" "box"] [52 :op "*" ["box" "box"] [53 :var "w"] [54 :const 4]] [55 :const 3]] [56 :any "no-axiom vs.core/num-mod"]]]]]] [57 :recur [58 :op "inc" ["raw"] [59 :var "w"]]]] [60 :const nil]]]] [61 :var "out"]]]]]]]]
 cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

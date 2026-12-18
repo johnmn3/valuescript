@@ -49,8 +49,8 @@ leaf fn 23 "vs.core/num-min"
 inline eve.thread-host/driving
 inline eve.thread-host/parallelism
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :min t2 :long t3] [:Get t0 [:key :core] [:or :nil t4]] [:Get t0 [:key :max] [:or :nil t5]] [:Join t3 :long t6] [:Join t4 t6 t1] [:Join t5 :long t2]] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.thread.pool/warm-minimum" ["opts"] [1 :let "or__0" [2 :let "r__gdf1872533930_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf1872533930_0"]]] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :let "ms" [12 :let "c__gdf1872533930_1" [13 :call "eve.thread-host/driving"] [14 :let "r__gdf1872533930_1" [15 :any "no-axiom vs.core/rt-get-door"] [16 :if [17 :any "no-axiom vs.core/rt-same?"] [18 :any "no-axiom vs.core/prog--get--2"] [19 :var "r__gdf1872533930_1"]]]] [20 :if [21 :let "and__0" [22 :var "ms"] [23 :if [24 :var "and__0"] [25 :any "op > on a non-number"] [26 :var "and__0"]]] [27 :any "no-axiom vs.core/num-min"] [28 :const 0]]]]]]
-cost none :any 3
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.thread.pool/warm-minimum" ["opts"] [1 :let "or__0" [2 :any "dom get"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "ms" [7 :any "dom get"] [8 :if [9 :let "and__0" [10 :var "ms"] [11 :if [12 :var "and__0"] [13 :any "op > on a non-number"] [14 :var "and__0"]]] [15 :any "no-axiom vs.core/num-min"] [16 :const 0]]]]]]
+cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

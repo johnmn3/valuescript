@@ -46,8 +46,8 @@ leaf meta 10 "zipmap"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:named {:cat [:named {:arities [:set :keyword] :parallel :boolean}] :dedupe [:named {:arities [:set :long] :parallel :boolean}] :distinct [:named {:arities [:set :long] :parallel :boolean}] :drop [:named {:arities [:set :long] :parallel :boolean}] :drop-while [:named {:arities [:set :long] :parallel :boolean}] :filter [:named {:arities [:set :long] :parallel :boolean}] :halt-when [:named {:arities [:set :long] :parallel :boolean}] :interpose [:named {:arities [:set :long] :parallel :boolean}] :keep [:named {:arities [:set :long] :parallel :boolean}] :keep-indexed [:named {:arities [:set :long] :parallel :boolean}] :map [:named {:arities [:set :long] :parallel :boolean}] :map-indexed [:named {:arities [:set :long] :parallel :boolean}] :mapcat [:named {:arities [:set :long] :parallel :boolean}] :partition-all [:named {:arities [:set :long] :parallel :boolean}] :partition-by [:named {:arities [:set :long] :parallel :boolean}] :random-sample [:named {:arities [:set :long] :parallel :boolean}] :remove [:named {:arities [:set :long] :parallel :boolean}] :replace [:named {:arities [:set :long] :parallel :boolean}] :take [:named {:arities [:set :long] :parallel :boolean}] :take-nth [:named {:arities [:set :long] :parallel :boolean}] :take-while [:named {:arities [:set :long] :parallel :boolean}]}]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "eve.thread.fold/transducers" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

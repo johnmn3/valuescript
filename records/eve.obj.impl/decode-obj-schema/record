@@ -68,8 +68,8 @@ leaf fn 39 "vs.core/num-bnot"
 inline eve.encoding/utf8-string
 inline eve.obj.impl/obj-code->type-kw
 type 1 [:all [t0 t1] [] [:fn [[t0] t1]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.obj.impl/decode-obj-schema" ["bs"] [1 :let "u8" [2 :fn []] [3 :let "n" [4 :any "op call"] [5 :loop [["i" [6 :const 0]] ["pos" [7 :const 1]] ["fm" [8 :op "map" []]]] [9 :if [10 :op "<" ["raw" "raw"] [11 :var "i"] [12 :var "n"]] [13 :let "nlen" [14 :any "op call"] [15 :recur [16 :op "inc" ["raw"] [17 :var "i"]] [18 :op "+" ["raw" "raw" "raw"] [19 :var "pos"] [20 :const 2] [21 :var "nlen"]] [22 :let "t__tdf2138243577_0" [23 :var "fm"] [24 :let "k__tdf2138243577_0" [25 :any "no-axiom keyword"] [26 :let "x__tdf2138243577_0" [27 :call "eve.obj.impl/obj-code->type-kw" [28 :any "op call"]] [29 :op "assoc!" ["any" "any" "any"] [30 :var "t__tdf2138243577_0"] [31 :var "k__tdf2138243577_0"] [32 :var "x__tdf2138243577_0"]]]]]]] [33 :var "fm"]]]]]]
-cost none :any 4
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.obj.impl/decode-obj-schema" ["bs"] [1 :let "u8" [2 :fn []] [3 :let "n" [4 :let "i" [5 :const 0] [6 :op "bit-and" ["raw" "raw"] [7 :op "long" ["raw"] [8 :any "no-axiom clojure.core/aget"]] [9 :const 255]]] [10 :loop [["i'1" [11 :const 0]] ["pos" [12 :const 1]] ["fm" [13 :op "map" []]]] [14 :if [15 :op "<" ["raw" "raw"] [16 :var "i'1"] [17 :var "n"]] [18 :let "nlen" [19 :let "i'2" [20 :var "pos"] [21 :op "bit-and" ["raw" "raw"] [22 :op "long" ["raw"] [23 :any "no-axiom clojure.core/aget"]] [24 :const 255]]] [25 :recur [26 :op "inc" ["raw"] [27 :var "i'1"]] [28 :op "+" ["raw" "raw" "raw"] [29 :var "pos"] [30 :const 2] [31 :var "nlen"]] [32 :let "t__tdf2138243577_0" [33 :var "fm"] [34 :let "k__tdf2138243577_0" [35 :any "no-axiom keyword"] [36 :let "x__tdf2138243577_0" [37 :call "eve.obj.impl/obj-code->type-kw" [38 :let "i'3" [39 :op "+" ["raw" "raw" "raw"] [40 :var "pos"] [41 :const 1] [42 :var "nlen"]] [43 :op "bit-and" ["box" "box"] [44 :op "long" ["box"] [45 :any "no-axiom clojure.core/aget"]] [46 :const 255]]]] [47 :op "assoc!" ["any" "any" "any"] [48 :var "t__tdf2138243577_0"] [49 :var "k__tdf2138243577_0"] [50 :var "x__tdf2138243577_0"]]]]]]] [51 :var "fm"]]]]]]
+cost none :any 8
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -46,8 +46,8 @@ leaf fn 21 "vs.core/rt-same?"
 leaf fn 22 "vs.core/prog--reset!--2"
 inline eve.atom/lookup-or-create-mmap-atom!
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] t0]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.atom/create-atom-domain!" ["domain" "initial-value"] [1 :let "kw-str" [2 :const :other] [3 :let "_a" [4 :call "eve.atom/lookup-or-create-mmap-atom!" [5 :var "domain"] [6 :var "kw-str"] [7 :var "initial-value"]] [8 :any "op do"]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.atom/create-atom-domain!" ["domain" "initial-value"] [1 :let "kw-str" [2 :const :other] [3 :let "_a" [4 :call "eve.atom/lookup-or-create-mmap-atom!" [5 :var "domain"] [6 :var "kw-str"] [7 :var "initial-value"]] [8 :let "_" [9 :any "dom reset!"] [10 :var "domain"]]]]]
 cost none :callee 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

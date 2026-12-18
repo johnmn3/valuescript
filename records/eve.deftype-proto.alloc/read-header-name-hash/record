@@ -26,8 +26,8 @@ leaf fn 1 "eve.slab-io/read-u8"
 leaf fn 2 "vs.core/num-bnot"
 leaf fn 3 "vs.core/rt-lng-bits"
 type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Arith :add t1 :long t2]] [:fn [[t0 :long] [:any [:arity "vs.core/num-bor" 3]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.deftype-proto.alloc/read-header-name-hash" ["sio" "slab-off"] [1 :let "b" [2 :fn []] [3 :op "bit-or" ["raw" "raw" "raw"] [4 :any "op call"] [5 :any "no-axiom vs.core/num-shl"] [6 :any "no-axiom vs.core/num-shl"]]]]
-cost none :any 4
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.deftype-proto.alloc/read-header-name-hash" ["sio" "slab-off"] [1 :let "b" [2 :fn []] [3 :op "bit-or" ["raw" "raw" "raw"] [4 :let "k" [5 :const 1] [6 :call "eve.slab-io/read-u8" [7 :var "sio"] [8 :var "slab-off"] [9 :var "k"]]] [10 :any "no-axiom vs.core/num-shl"] [11 :any "no-axiom vs.core/num-shl"]]]]
+cost none :callee 6
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

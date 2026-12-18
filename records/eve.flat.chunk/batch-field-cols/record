@@ -71,8 +71,8 @@ leaf fn 23 "zipmap"
 leaf fn 24 "vs.core/num-long"
 inline eve.flat.chunk/batch-parts
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.flat.chunk/batch-field-cols" ["ctx" "boff"] [1 :let "pk" [2 :any "vector-items"] [3 :let "hit" [4 :let "c__gdf709052915_1" [5 :any "no-axiom deref"] [6 :let "k__gdf709052915_1" [7 :var "pk"] [8 :let "r__gdf709052915_1" [9 :any "no-axiom vs.core/rt-get-door"] [10 :if [11 :any "no-axiom vs.core/rt-same?"] [12 :any "no-axiom vs.core/prog--get--2"] [13 :var "r__gdf709052915_1"]]]]] [14 :let "or__0" [15 :var "hit"] [16 :if [17 :var "or__0"] [18 :var "or__0"] [19 :let "bp" [20 :call "eve.flat.chunk/batch-parts" [21 :var "ctx"] [22 :var "boff"]] [23 :let "sh" [24 :let "v__gdf709052915_2" [25 :any "no-axiom vs.core/rt-field"] [26 :let "i__gdf709052915_2" [27 :let "r__gdf709052915_3" [28 :any "no-axiom vs.core/rt-get-door"] [29 :if [30 :any "no-axiom vs.core/rt-same?"] [31 :any "no-axiom vs.core/prog--get--2"] [32 :var "r__gdf709052915_3"]]] [33 :let "r__gdf709052915_2" [34 :any "no-axiom vs.core/rt-nth-door"] [35 :if [36 :any "no-axiom vs.core/rt-same?"] [37 :any "no-axiom vs.core/prog--nth--2"] [38 :var "r__gdf709052915_2"]]]]] [39 :let "m" [40 :any "no-axiom zipmap"] [41 :any "op do"]]]]]]]]]
-cost none :any 2
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.flat.chunk/batch-field-cols" ["ctx" "boff"] [1 :let "pk" [2 :op "vector" ["any" "any"] [3 :const :kw] [4 :var "boff"]] [5 :let "hit" [6 :any "dom get"] [7 :let "or__0" [8 :var "hit"] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :let "bp" [13 :call "eve.flat.chunk/batch-parts" [14 :var "ctx"] [15 :var "boff"]] [16 :let "sh" [17 :any "dom nth"] [18 :let "m" [19 :any "no-axiom zipmap"] [20 :let "_" [21 :any "no-axiom vs.core/prog-h-state-swap-stmt4"] [22 :var "m"]]]]]]]]]]
+cost none :any 6
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

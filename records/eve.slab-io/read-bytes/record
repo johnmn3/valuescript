@@ -36,8 +36,8 @@ leaf fn 11 "mmap/i32"
 leaf fn 12 "vs.core/num-lt"
 inline eve.slab-io/addr
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4]] [:fn [[t0 :long t1 t2] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.slab-io/read-bytes" ["s" "off" "f" "len"] [1 :if [2 :any "no-axiom number?"] [3 :let "a" [4 :call "eve.slab-io/addr" [5 :var "s"] [6 :var "off"] [7 :var "f"]] [8 :let "b" [9 :any "no-axiom byte-array"] [10 :any "op do"]]] [11 :call "eve.deftype-proto.alloc/-sio-read-bytes" [12 :var "s"] [13 :var "off"] [14 :var "f"] [15 :var "len"]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.slab-io/read-bytes" ["s" "off" "f" "len"] [1 :if [2 :any "no-axiom number?"] [3 :let "a" [4 :call "eve.slab-io/addr" [5 :var "s"] [6 :var "off"] [7 :var "f"]] [8 :let "b" [9 :any "no-axiom byte-array"] [10 :let "_" [11 :loop [["i" [12 :const 0]]] [13 :if [14 :op "<" ["raw" "raw"] [15 :var "i"] [16 :var "len"]] [17 :let "_'1" [18 :any "dom aset"] [19 :recur [20 :op "inc" ["raw"] [21 :var "i"]]]] [22 :const nil]]] [23 :var "b"]]]] [24 :call "eve.deftype-proto.alloc/-sio-read-bytes" [25 :var "s"] [26 :var "off"] [27 :var "f"] [28 :var "len"]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -16,8 +16,9 @@ leaf fn 9 "greater-or-equal"
 leaf fn 10 "vs.core/rt-str-byte-at"
 leaf fn 11 "values-equal"
 type 1 [:all [t0 t1 t2] [[:Counted t1] [:Get t0 [:key :lcr] [:or :nil t2]] [:Get t0 [:key :tb] t1]] [:fn [[t0] [:any [:no-summary "vs.core/rt-str-find"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "java.io.BufferedReader/lone-cr" ["s"] [1 :let "c" [2 :any "no-axiom get"] [3 :if [4 :any "no-axiom some?"] [5 :var "c"] [6 :let "tb" [7 :any "no-axiom get"] [8 :let "e" [9 :any "no-axiom vs.core/rt-str-find-last"] [10 :if [11 :any "no-axiom nil?"] [12 :any "no-axiom count"] [13 :loop [["i" [14 :any "no-axiom vs.core/rt-str-find"]] ["last" [15 :const -1]]] [16 :if [17 :let "or__0" [18 :any "no-axiom nil?"] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :any "no-axiom >="]]] [23 :var "last"] [24 :recur [25 :any "no-axiom vs.core/rt-str-find"] [26 :if [27 :any "no-axiom ="] [28 :var "last"] [29 :var "i"]]]]]]]]]]]
+pipeline abi modules 139 stream
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "java.io.BufferedReader/lone-cr" ["s"] [1 :let "c" [2 :any "dom get"] [3 :if [4 :any "no-axiom some?"] [5 :var "c"] [6 :let "tb" [7 :any "dom get"] [8 :let "e" [9 :any "no-axiom vs.core/rt-str-find-last"] [10 :if [11 :any "no-axiom nil?"] [12 :any "no-axiom count"] [13 :loop [["i" [14 :any "no-axiom vs.core/rt-str-find"]] ["last" [15 :const -1]]] [16 :if [17 :let "or__0" [18 :any "no-axiom nil?"] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :any "no-axiom >="]]] [23 :var "last"] [24 :recur [25 :any "no-axiom vs.core/rt-str-find"] [26 :if [27 :any "no-axiom ="] [28 :var "last"] [29 :var "i"]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

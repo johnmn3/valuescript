@@ -36,8 +36,9 @@ leaf fn 29 "aset"
 leaf fn 30 "next"
 leaf fn 31 "vs.core/rt-drop-own"
 type 1 [:all [t0 t1 t2] [[:Join t1 [:or :boolean :long :nil] t2] [:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0] :string :string] [:any [:no-summary "make-array"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "java.util.Arrays/copyOfRange" ["a" "from" "to"] [1 :any "op do"]]
-cost none :any 1
+pipeline abi modules 26 stream
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "java.util.Arrays/copyOfRange" ["a" "from" "to"] [1 :let "_" [2 :if [3 :any "no-axiom nil?"] [4 :call "vs.interop/throw!" [5 :const :other] [6 :const nil]] [7 :const nil]] [8 :let "v" [9 :any "no-axiom vec"] [10 :let "_'1" [11 :if [12 :let "or__0" [13 :any "no-axiom <"] [14 :if [15 :var "or__0"] [16 :var "or__0"] [17 :any "no-axiom >"]]] [18 :call "java.util.Arrays/-aioobe" [19 :var "from"]] [20 :const nil]] [21 :let "_'2" [22 :if [23 :any "no-axiom >"] [24 :call "vs.interop/throw!" [25 :const :other] [26 :any "no-axiom str"]] [27 :const nil]] [28 :let "d" [29 :call "java.util.Arrays/-default-of" [30 :var "v"]] [31 :let "r" [32 :any "no-axiom make-array"] [33 :let "_'3" [34 :any "no-axiom vs.core/rt-drop-own"] [35 :var "r"]]]]]]]]]
+cost none :any 3
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

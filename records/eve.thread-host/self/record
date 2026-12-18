@@ -41,8 +41,8 @@ inline eve.thread-host/alloc-addr!
 inline eve.thread-host/register!
 inline vs.base.thread/worker-id
 type 1 [:fn [[] [:any [:no-summary "mmap/add-i32!"]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.thread-host/self" [] [1 :let "or__0" [2 :any "op var"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "wid" [7 :call "vs.base.thread/worker-id"] [8 :let "or__0'1" [9 :let "c__gdf1490183753_0" [10 :any "no-axiom deref"] [11 :let "k__gdf1490183753_0" [12 :var "wid"] [13 :let "r__gdf1490183753_0" [14 :any "no-axiom vs.core/rt-get-door"] [15 :if [16 :any "no-axiom vs.core/rt-same?"] [17 :any "no-axiom vs.core/prog--get--2"] [18 :var "r__gdf1490183753_0"]]]]] [19 :if [20 :var "or__0'1"] [21 :var "or__0'1"] [22 :let "addr" [23 :call "eve.thread-host/alloc-addr!"] [24 :any "op do"]]]]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.thread-host/self" [] [1 :let "or__0" [2 :any "op var"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "wid" [7 :call "vs.base.thread/worker-id"] [8 :let "or__0'1" [9 :any "dom get"] [10 :if [11 :var "or__0'1"] [12 :var "or__0'1"] [13 :let "addr" [14 :call "eve.thread-host/alloc-addr!"] [15 :let "_" [16 :call "eve.thread-host/register!" [17 :var "addr"] [18 :var "addr"]] [19 :let "_'1" [20 :any "no-axiom vs.core/prog-h-state-swap-stmt4"] [21 :var "addr"]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

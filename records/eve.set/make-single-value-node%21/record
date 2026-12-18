@@ -59,8 +59,8 @@ inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4]] [:fn [[t0 t1 t2] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.set/make-single-value-node!" ["sio" "data-bm" "vb"] [1 :let "vlen" [2 :call "eve.set/bytes-length" [3 :var "vb"]] [4 :let "nsize" [5 :op "+" ["raw" "raw"] [6 :any "op var"] [7 :op "+" ["raw" "raw"] [8 :const 4] [9 :var "vlen"]]] [10 :let "node-off" [11 :call "eve.slab-io/alloc!" [12 :var "sio"] [13 :var "nsize"]] [14 :any "op do"]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.set/make-single-value-node!" ["sio" "data-bm" "vb"] [1 :let "vlen" [2 :call "eve.set/bytes-length" [3 :var "vb"]] [4 :let "nsize" [5 :op "+" ["raw" "raw"] [6 :any "op var"] [7 :op "+" ["raw" "raw"] [8 :const 4] [9 :var "vlen"]]] [10 :let "node-off" [11 :call "eve.slab-io/alloc!" [12 :var "sio"] [13 :var "nsize"]] [14 :let "_" [15 :call "eve.slab-io/write-u8!" [16 :var "sio"] [17 :var "node-off"] [18 :const 0] [19 :any "op var"]] [20 :let "_'1" [21 :call "eve.slab-io/write-u8!" [22 :var "sio"] [23 :var "node-off"] [24 :const 1] [25 :const 0]] [26 :let "_'2" [27 :call "eve.slab-io/write-u16!" [28 :var "sio"] [29 :var "node-off"] [30 :const 2] [31 :const 0]] [32 :let "_'3" [33 :call "eve.slab-io/write-i32!" [34 :var "sio"] [35 :var "node-off"] [36 :const 4] [37 :var "data-bm"]] [38 :let "_'4" [39 :call "eve.slab-io/write-i32!" [40 :var "sio"] [41 :var "node-off"] [42 :const 8] [43 :const 0]] [44 :let "_'5" [45 :call "eve.set/write-value!" [46 :var "sio"] [47 :var "node-off"] [48 :any "op var"] [49 :var "vb"]] [50 :var "node-off"]]]]]]]]]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

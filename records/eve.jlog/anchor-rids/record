@@ -48,8 +48,8 @@ leaf fn 23 "into"
 inline eve.int32/i32
 inline eve.jlog/get-i32
 type 1 [:all [t0 t1] [[:Get t0 [:key :body] [:or :nil t1]]] [:fn [[t0] [:any [:arity "into" 3]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.jlog/anchor-rids" ["anchor"] [1 :let "b" [2 :let "r__gdf1135062225_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf1135062225_0"]]] [8 :let "p" [9 :any "op var"] [10 :if [11 :let "and__0" [12 :var "b"] [13 :if [14 :var "and__0"] [15 :let "and__1" [16 :any "no-axiom vs.core/num-ge"] [17 :if [18 :var "and__1"] [19 :any "no-axiom =="] [20 :var "and__1"]]] [21 :var "and__0"]]] [22 :let "n" [23 :call "eve.jlog/get-i32" [24 :var "b"] [25 :op "+" ["box" "box"] [26 :var "p"] [27 :const 4]]] [28 :any "no-axiom into"]] [29 :op "map" []]]]]]
-cost none :any 3
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.jlog/anchor-rids" ["anchor"] [1 :let "b" [2 :any "dom get"] [3 :let "p" [4 :any "op var"] [5 :if [6 :let "and__0" [7 :var "b"] [8 :if [9 :var "and__0"] [10 :let "and__1" [11 :any "no-axiom vs.core/num-ge"] [12 :if [13 :var "and__1"] [14 :any "no-axiom =="] [15 :var "and__1"]]] [16 :var "and__0"]]] [17 :let "n" [18 :call "eve.jlog/get-i32" [19 :var "b"] [20 :op "+" ["box" "box"] [21 :var "p"] [22 :const 4]]] [23 :any "no-axiom into"]] [24 :op "map" []]]]]]
+cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

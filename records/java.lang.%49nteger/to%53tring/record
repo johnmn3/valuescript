@@ -31,8 +31,9 @@ leaf fn.1 10 "vs.core/rt-kvmap-own"
 leaf fn.1 11 "throw-error"
 leaf fn.1 12 "java.lang.Number/integral->string"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37] [[:Arith :add t3 t4 t5] [:Arith :add t6 t7 t8] [:Arith :div [:or :nil t0] :long t9] [:Arith :div [:or :nil t1] :long t10] [:Arith :mul t11 :long t12] [:Arith :mul t13 :long t14] [:Arith :mul t15 :long t3] [:Arith :mul t16 :long t6] [:Arith :mul t17 t18 t19] [:Arith :mul t20 t18 t21] [:Arith :mul t22 t18 t23] [:Arith :mul t24 t18 t25] [:Arith :quot t10 :long t27] [:Arith :quot t28 t18 t17] [:Arith :quot t29 t18 t22] [:Arith :quot t5 t18 t20] [:Arith :quot t8 t18 t24] [:Arith :quot t9 :long t26] [:Arith :sub [:or :nil t0] t12 t32] [:Arith :sub [:or :nil t1] t14 t33] [:Arith :sub t26 :long t30] [:Arith :sub t27 :long t31] [:Arith :sub t28 t19 t15] [:Arith :sub t29 t23 t16] [:Arith :sub t5 t21 :long] [:Arith :sub t8 t25 :long] [:Join :long t2 t18] [:Join :nil t17 t28] [:Join :nil t20 t4] [:Join :nil t22 t29] [:Join :nil t24 t7] [:Join [:tuple [:any [:no-summary "vs.core/rt-litbits-hi"]] [:any [:no-summary "vs.core/rt-litbits-lo"]]] [:tuple t11 t32] t34] [:Join [:tuple [:any [:no-summary "vs.core/rt-litbits-hi"]] [:any [:no-summary "vs.core/rt-litbits-lo"]]] [:tuple t13 t33] t35] [:Join t30 t26 t11] [:Join t31 t27 t13] [:Seqable t34 t36] [:Seqable t35 t37]] [:fn [[[:or :nil t0]] [:any :apply-unknown]] [[[:or :nil t1] t2] [:any :apply-unknown]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+pipeline abi modules 105 stream
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "java.lang.Integer/toString" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

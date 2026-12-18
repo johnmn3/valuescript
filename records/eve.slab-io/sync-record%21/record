@@ -42,8 +42,8 @@ leaf fn 15 "vs.core/num-add"
 leaf fn 16 "mmap/i32!"
 leaf fn 17 "vs.core/num-lt"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t1 :long t2] [:Get t0 [:key :block-sizes] t3] [:Get t0 [:key :data-offsets] t4] [:Get t0 [:key :regions] t5]] [:fn [[t0 t1] t1]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.slab-io/sync-record!" ["ctx" "h"] [1 :let "regions" [2 :if [3 :any "no-axiom vs.core/rt-var?"] [4 :any "no-axiom vs.core/prog-h-var-field-miss!"] [5 :any "no-axiom get"]] [6 :let "data" [7 :if [8 :any "no-axiom vs.core/rt-var?"] [9 :any "no-axiom vs.core/prog-h-var-field-miss!"] [10 :any "no-axiom get"]] [11 :let "sizes" [12 :if [13 :any "no-axiom vs.core/rt-var?"] [14 :any "no-axiom vs.core/prog-h-var-field-miss!"] [15 :any "no-axiom get"]] [16 :any "op do"]]]]]
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.slab-io/sync-record!" ["ctx" "h"] [1 :let "regions" [2 :if [3 :any "no-axiom vs.core/rt-var?"] [4 :any "no-axiom vs.core/prog-h-var-field-miss!"] [5 :any "dom get"]] [6 :let "data" [7 :if [8 :any "no-axiom vs.core/rt-var?"] [9 :any "no-axiom vs.core/prog-h-var-field-miss!"] [10 :any "dom get"]] [11 :let "sizes" [12 :if [13 :any "no-axiom vs.core/rt-var?"] [14 :any "no-axiom vs.core/prog-h-var-field-miss!"] [15 :any "dom get"]] [16 :let "_" [17 :let "n__0" [18 :any "no-axiom vs.core/num-min"] [19 :loop [["c" [20 :const 0]]] [21 :if [22 :op "<" ["raw" "raw"] [23 :var "c"] [24 :var "n__0"]] [25 :let "_'1" [26 :let "r" [27 :any "dom aget"] [28 :if [29 :var "r"] [30 :let "_'2" [31 :call "mmap/i32!" [32 :op "+" ["box" "box"] [33 :var "h"] [34 :op "*" ["box" "box"] [35 :const 8] [36 :var "c"]]] [37 :any "op + on a non-number"]] [38 :call "mmap/i32!" [39 :op "+" ["box" "box" "box"] [40 :var "h"] [41 :op "*" ["box" "box"] [42 :const 8] [43 :var "c"]] [44 :const 4]] [45 :any "dom aget"]]] [46 :const nil]]] [47 :recur [48 :op "inc" ["raw"] [49 :var "c"]]]] [50 :const nil]]]] [51 :var "h"]]]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

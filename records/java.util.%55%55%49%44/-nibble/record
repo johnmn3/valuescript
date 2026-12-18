@@ -14,8 +14,9 @@ leaf fn 7 "lookup-value"
 leaf fn 8 "clojure.string/lower-case"
 leaf fn 9 "clojure.string/index-of"
 type 1 [:all [t0 t1] [[:Get t0 [:key :uuid] t1]] [:fn [[t0 :long] [:any [:no-summary "clojure.string/index-of"]]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+pipeline abi modules 24 stream
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
 cost cir [0 :defn "java.util.UUID/-nibble" ["u" "k"] [1 :call "java.util.UUID/-hex-value" [2 :any "no-axiom subs"]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

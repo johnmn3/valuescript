@@ -51,8 +51,8 @@ leaf fn 23 "throw-error"
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3] [:Get t1 [:key :offset] t4]] [:fn [[t0 :long t1] [:any :call-any]]]]
-cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.flat.sister/read-nested" ["sio" "off" "f"] [1 :let "target" [2 :call "eve.slab-io/read-i32" [3 :var "sio"] [4 :var "off"] [5 :let "r__gdf1766022326_0" [6 :any "no-axiom vs.core/rt-get-door"] [7 :if [8 :any "no-axiom vs.core/rt-same?"] [9 :any "no-axiom vs.core/prog--get--2"] [10 :var "r__gdf1766022326_0"]]]] [11 :if [12 :any "no-axiom vs.core/num-not-equals"] [13 :let "type-id" [14 :call "eve.slab-io/read-u8" [15 :var "sio"] [16 :var "target"] [17 :const 0]] [18 :let "name-hash" [19 :op "bit-or" ["raw" "raw" "raw"] [20 :call "eve.slab-io/read-u8" [21 :var "sio"] [22 :var "target"] [23 :const 1]] [24 :any "no-axiom vs.core/num-shl"] [25 :any "no-axiom vs.core/num-shl"]] [26 :let "ctor" [27 :any "no-axiom get-in"] [28 :any "op do"]]]] [29 :const nil]]]]
-cost none :any 6
+cost v1 resources=blocks axioms=sha256:f4a3342aab64f47b0a7114b9cfe094985572eefe439abb88fb79325c6c349ad5
+cost cir [0 :defn "eve.flat.sister/read-nested" ["sio" "off" "f"] [1 :let "target" [2 :call "eve.slab-io/read-i32" [3 :var "sio"] [4 :var "off"] [5 :any "dom get"]] [6 :if [7 :any "no-axiom vs.core/num-not-equals"] [8 :let "type-id" [9 :call "eve.slab-io/read-u8" [10 :var "sio"] [11 :var "target"] [12 :const 0]] [13 :let "name-hash" [14 :op "bit-or" ["raw" "raw" "raw"] [15 :call "eve.slab-io/read-u8" [16 :var "sio"] [17 :var "target"] [18 :const 1]] [19 :any "no-axiom vs.core/num-shl"] [20 :any "no-axiom vs.core/num-shl"]] [21 :let "ctor" [22 :any "no-axiom get-in"] [23 :let "_" [24 :if [25 :any "no-axiom not"] [26 :any "op throw"] [27 :const nil]] [28 :any "lcall"]]]]] [29 :const nil]]]]
+cost none :any 5
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c
