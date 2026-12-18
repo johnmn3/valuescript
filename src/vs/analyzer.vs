@@ -26481,6 +26481,9 @@
 ;; trailing space; a space never occurs in a name), as ty-prelude's keys are; jit_wasm.vs reads these two.
 (def num-incx-name (subs "vs.core/num-incx " 0 16))
 (def num-decx-name (subs "vs.core/num-decx " 0 16))
+;; negate-exact's row, cut the same way. MEASURED before (2026-12-18 2:11 PM ET, landing #29's link 1b7c0efbdd201d03):
+;; num-exact-name's bare "vs.core/num-negx" gave invoke/d1 an arm for num-negx/1 that the pair before does not have
+(def num-negx-name (subs "vs.core/num-negx " 0 16))
 (defn num-ovf-name [ns t]
   (if (if t (ovf-throw? ns) false)
     (cond (= t "vs.core/num-add") "vs.core/num-addx"
@@ -26513,7 +26516,7 @@
           (or (= cm "multiply-exact") (= jm "multiplyExact")) "vs.core/num-mulx"
           (or (= cm "increment-exact") (= jm "incrementExact")) num-incx-name
           (or (= cm "decrement-exact") (= jm "decrementExact")) num-decx-name
-          (or (= cm "negate-exact") (= jm "negateExact")) "vs.core/num-negx"
+          (or (= cm "negate-exact") (= jm "negateExact")) num-negx-name
           (= jm "toIntExact") "vs.core/num-intx"
           :else nil)))
 (defn num-full-name [ns full]

@@ -1315,13 +1315,19 @@
 ;; (deref (var h)) h-at-load), chained by (if c1 c2 false). Its fast arm is the site; the other arm is the form as
 ;; written through the vars, which runs only after a core fn is redefined. A certificate is of the definitions as
 ;; loaded, as a callee's bound is (R5), so a guarded sum site is read as its fast arm
+;; rt-var-of's name, cut from a constant that names no row (a trailing space, as analyzer.vs num-incx-name is): the bare
+;; text "vs.core/rt-var-of" keys rt-var-of's closure row, and THE LINK's rule (3) writes the row's closure cid for it.
+;; MEASURED before (2026-12-18 2:09 PM ET, landing #29's link 1b7c0efbdd201d03): invoke/d1 had an arm for rt-var-of,
+;; the core's walk reached the mint through it (O 3371 … invoke/d1 → rt-var-of → clo0 → clo-new) and read
+;; `E 1620 56402 33662305 0`, reason 2, and the land refused the pair
+(def ^:private var-of-name (subs "vs.core/rt-var-of " 0 17))
 (defn- guard-test? [t]
   (case (first t)
     :if (and (guard-test? (nth t 1)) (guard-test? (nth t 2)) (= :lit (first (nth t 3))) (= "false" (second (nth t 3))))
     :call (and (= "clojure.core/identical?" (second t)) (= 2 (count (nth t 2)))
                (let [x (first (nth t 2))]
                  (and (= :call (first x)) (= "clojure.core/deref" (second x)) (= 1 (count (nth x 2)))
-                      (= :call (first (first (nth x 2)))) (= "vs.core/rt-var-of" (second (first (nth x 2))))))
+                      (= :call (first (first (nth x 2)))) (= var-of-name (second (first (nth x 2))))))
                (= :other (first (second (nth t 2)))) (= "var" (second (second (nth t 2)))))
     false))
 
