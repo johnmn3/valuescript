@@ -178,7 +178,8 @@ def main():
             for line in head.splitlines():
                 if line.startswith('name '): name = line[5:].strip()
                 elif line.startswith('source '): source = line[7:].strip()
-                elif line.startswith('module '):
+                elif line.startswith('module ') and not line.startswith('module meta '):
+                    # the def's own module names its kind; an eager def's metadata module (kind=0) follows it
                     m = re.search(r'kind=(\d+)', line)
                     if m: kind = int(m.group(1))
             if not name or kind != 1: continue

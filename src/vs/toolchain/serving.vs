@@ -165,7 +165,8 @@
             (let [l (if (and (> (vs.core/byte-count l0) 0) (= (c-at l0 (dec (vs.core/byte-count l0))) 13)) (vs.core/byte-subs l0 0 (dec (vs.core/byte-count l0))) l0)]
               (cond (r/starts? l "name ") [(strip (vs.core/byte-subs l 5)) src kd]
                     (r/starts? l "source ") [nm (strip (vs.core/byte-subs l 7)) kd]
-                    (r/starts? l "module ") [nm src (let [k (kind-of l)] (if (nil? k) kd k))]
+                    ;; the def's own module names its kind; an eager def's metadata module (kind=0) follows it
+                    (and (r/starts? l "module ") (not (r/starts? l "module meta "))) [nm src (let [k (kind-of l)] (if (nil? k) kd k))]
                     :else [nm src kd])))
           [nil nil nil]
           (r/text-lines h)))
