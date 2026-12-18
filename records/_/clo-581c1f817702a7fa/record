@@ -1,7 +1,7 @@
 vs-record 1
 name clo-581c1f817702a7fa
 source src/java/net/URL.vs
-span sha256:862568cd3e6f1338e01d58de8f7a87fa90b1a8897feb8961fbc8ad4200e4b8a7 2114
+span sha256:005b744b68bf79382f7a1564cb495523b9da24441ec805812bba72ce72c8da18 2316
 module clo-581c1f817702a7fa clo-581c1f817702a7fa.wasm sha256:25416557123a19844f2c4156fb0597bb854057fea3d1ae2634ccc3d12f8cfb66 3284 kind=1 cid=clo-581c1f817702a7fa capc=0 argc=4 arity=68
 leaf clo-581c1f817702a7fa 0 "clojure.string/lower-case"
 leaf clo-581c1f817702a7fa 1 ":"

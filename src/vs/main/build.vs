@@ -527,6 +527,34 @@
   [ctx]
   (if (= "throw" (:long-overflow ctx)) ["ovfthrow"] []))
 
+(defn- carried-literal
+  "the text t as a string literal the reader reads back to t"
+  [t]
+  (str "\"" (str/replace (str/replace t "\\" "\\\\") "\"" "\\\"") "\""))
+
+(defn carried-resources
+  "THE CARRIED RESOURCES: the form that carries into the program each resource its libraries name by literal —
+   (io/resource \"<name>\") or (clojure.java.io/resource \"<name>\") in a composed library's source — found as a text
+   file of at most 1 MiB under a VS_CLJ_ROOTS root, as `(java.net.URL/-carry! {name text …})`; nil when none is. A run
+   preopens only the working directory (the run contract), so the program cannot read a root elsewhere on the host, and a
+   JVM reads the same resource out of the dependency's jar (java.net.URL -carried-url answers its jar: URL). MEASURED
+   before (2026-12-17, usermanager run 31, natively): selmer.validator's (slurp (io/resource
+   \"selmer-error-template.html\")) stopped the load at form 2831, \"Cannot open <nil> as a Reader.\" — the template sits in
+   selmer's root under ~/um-deps, outside the run's /."
+  [ctx libs]
+  (let [roots (vec (for [d (fs/colon-fields (env ctx "VS_CLJ_ROOTS")) :when (not= d "")] (fs/strip-one-slash d)))
+        names (when (seq roots)
+                (distinct (mapcat (fn [l] (map second (re-seq #"\((?:clojure\.java\.io|io)/resource\s+\"([^\"\\]+)\"" (or (c/read-source ctx l) ""))))
+                                  libs)))
+        found (keep (fn [n]
+                      (some (fn [r]
+                              (let [p (str r "/" n) t (when (fs/file? p) (fs/read-text p))]
+                                (when (and t (<= (.-length t) 1048576) (not (str/includes? t (str (char 0))))) [n t])))
+                            roots))
+                    names)]
+    (when (seq found)
+      (str "(java.net.URL/-carry! {" (str/join " " (map (fn [[n t]] (str (carried-literal n) " " (carried-literal t))) found)) "})\n"))))
+
 (defn compose
   "compose_argv for `compile` over the file (absolute): the libraries compiled in front of it, in order, and the
    prelude written to TMPDIR — {:libs [path…] :pre <pre.vs path or nil> :sources [path…] :dirs [[host guest]…]
@@ -606,7 +634,8 @@
                           (mapcat (fn [l] [(if dial (str "#vs/dialect \"" (c/read-dialect ctx l) "\"\n") "")
                                            (or (c/read-source ctx l) "") "\n"])
                                   libs))
-             lpieces (concat (when shp [(or (fs/read-text shp) "")]) lib0)
+             carry (carried-resources ctx libs)
+             lpieces (concat (when shp [(or (fs/read-text shp) "")]) (when carry [carry]) lib0)
              pieces (concat lpieces
                             (when (not= data "") [(str data "\n")])
                             (when rstart [(str rstart "\n")])
@@ -616,6 +645,7 @@
                    (str (loop [s s] (if (str/ends-with? s "\n") (recur (.slice s 0 (dec (.-length s)))) s)) "\n"))
              d (str (tmpdir ctx) "/vs1-prelude-" (.slice (sha256-hex pre) 0 16))
              pmap (loop [n 1 out [] ps (concat (when shp [["<eve shapes>" (fs/newlines (or (fs/read-text shp) ""))]])
+                                               (when carry [["<carried resources>" (fs/newlines carry)]])
                                                (when names-test [["src/vs/kernel/wasm/vs1_clojure_test.vs" (fs/newlines (or (c/read-source ctx ctest) ""))]])
                                                (map (fn [l] [(if (str/starts-with? l (str v "/")) (.slice l (inc (.-length v)) (.-length l)) l)
                                                              (inc (fs/newlines (or (c/read-source ctx l) "")))])

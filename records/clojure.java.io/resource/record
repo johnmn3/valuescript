@@ -1,9 +1,9 @@
 vs-record 1
 name clojure.java.io/resource
 source src/clojure/java/io.vs
-span sha256:c895c1ddb303b91aaa37831e69b6789e61fe82831862f43b375b124019891f4c 758
+span sha256:74603f9ceee3e348694a958ce44fefd75a77854d2cfeb48b4419c894496bb351 1076
 module fn fn.wasm sha256:93f37bcdc659ea7d3b4d74065478a65269475cee7916d74d4b57f38259c51c87 471 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:deef7b75f9724f7b3925fc6add495081a8d361be1ea39e6944bed98c3760149a 798 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:f33894617eb85b8a5c4cd704dc05f0f207cb4dd17b02cfd70ea59a60d57dcd7e 3645 kind=1 arity=66
 leaf fn 0 "clojure.java.io/resource"
 leaf fn.1 0 "str"
 leaf fn.1 1 "/"
@@ -13,6 +13,40 @@ leaf fn.1 4 "identity"
 leaf fn.1 5 "clo-0854ca99965e57ad"
 leaf fn.1 6 "clojure.java.io/-classpath"
 leaf fn.1 7 "some"
+leaf fn.1 8 "java.net.URL/-carried"
+leaf fn.1 9 "lookup-value"
+leaf fn.1 10 "deref"
+leaf fn.1 11 "contains?"
+leaf fn.1 12 "file:/vs-carried.jar!/"
+leaf fn.1 13 "jar"
+leaf fn.1 14 "clojure.string/lower-case"
+leaf fn.1 15 ""
+leaf fn.1 16 ":"
+leaf fn.1 17 "clojure.string/index-of"
+leaf fn.1 18 "["
+leaf fn.1 19 "]"
+leaf fn.1 20 "#"
+leaf fn.1 21 "?"
+leaf fn.1 22 "clojure.string/last-index-of"
+leaf fn.1 23 "Invalid port number :"
+leaf fn.1 24 "\x02:vs-type"
+leaf fn.1 25 "java.net.MalformedURLException"
+leaf fn.1 26 "\x02:message"
+leaf fn.1 27 "\x02:cause"
+leaf fn.1 28 "vs.core/rt-kvmap-own"
+leaf fn.1 29 "throw-error"
+leaf fn.1 30 "java.net.URL/-handlers"
+leaf fn.1 31 "unknown protocol: "
+leaf fn.1 32 "java.net.URL"
+leaf fn.1 33 "\x02:protocol"
+leaf fn.1 34 "\x02:host"
+leaf fn.1 35 "\x02:port"
+leaf fn.1 36 "\x02:authority"
+leaf fn.1 37 "values-equal"
+leaf fn.1 38 "\x02:user-info"
+leaf fn.1 39 "\x02:upath"
+leaf fn.1 40 "\x02:query"
+leaf fn.1 41 "\x02:ref"
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "clojure.java.io/resource" [] [1 :any "no typed core"]]
 cost none :any 1

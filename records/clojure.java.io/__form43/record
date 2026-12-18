@@ -1,9 +1,9 @@
 vs-record 1
 name clojure.java.io/__form43
 source src/clojure/java/io.vs
-span sha256:49e10c9d658792ddc8361ce354391dff232674a08653b59f261b6ed36089d71d 285
-module meta meta.wasm sha256:aa0c411f265662a29a12ade0c2570ea60340fc1e06b85c95350a94b8e40288e8 481 kind=0
-leaf meta 0 "clojure.java.io/-slurp"
+span sha256:74603f9ceee3e348694a958ce44fefd75a77854d2cfeb48b4419c894496bb351 1076
+module meta meta.wasm sha256:51f42b86bf0cc557b932bfd666fd8bedc2c9045a824444bae4aa6bba7475a394 483 kind=0
+leaf meta 0 "clojure.java.io/resource"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
 layout value

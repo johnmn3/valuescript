@@ -1,0 +1,17 @@
+vs-record 1
+name clojure.java.io/-guest-dirs
+source src/clojure/java/io.vs
+span sha256:c5fe7283c6d3b205d8ab922adac66b16bf7676aedf11c1a65ad5c88bf45a1900 390
+module fn fn.wasm sha256:e6abcfa5184fcf2d99f26a57eb3de2075435aa97bce6656dc30962e07a121876 984 kind=1 arity=66
+leaf fn 0 "/"
+leaf fn 1 "values-not-equal"
+leaf fn 2 "str"
+leaf fn 3 "clojure.string/starts-with?"
+leaf fn 4 "count"
+leaf fn 5 "subs"
+leaf fn 6 "vs.core/rt-vec-lit"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "clojure.java.io/-guest-dirs" ["pwd" "d"] [1 :let "under" [2 :if [3 :let "and__0" [4 :var "pwd"] [5 :if [6 :var "and__0"] [7 :let "and__1" [8 :any "no-axiom not="] [9 :if [10 :var "and__1"] [11 :call "clojure.string/starts-with?" [12 :var "d"] [13 :any "no-axiom str"]] [14 :var "and__1"]]] [15 :var "and__0"]]] [16 :any "no-axiom subs"] [17 :const nil]] [18 :if [19 :var "under"] [20 :any "vector-items"] [21 :any "vector-items"]]]]
+cost none :any 8
+layout value
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

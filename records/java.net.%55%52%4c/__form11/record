@@ -1,16 +1,10 @@
 vs-record 1
 name java.net.URL/__form11
 source src/java/net/URL.vs
-span sha256:d319d614ae1f27fc19010515a8b147aa7e27fd2af14f4e3fbeeb42e1f7ffdfa6 258
-module meta meta.wasm sha256:f54a9838348184f2a3550793bc62b03d4ab7d50da95a6dfd85f72ad4fb754661 626 kind=0
-leaf meta 0 "java.io.File"
-leaf meta 1 "\x02:methods"
-leaf meta 2 "toURL"
-leaf meta 3 "clo-519039345a974815"
-leaf meta 4 "vs.core/rt-kvmap-own"
-leaf meta 5 "zipmap"
-leaf meta 6 "vs.interop/register-class!"
-inline java.net.URI/-slashify
-inline java.net.URL/-of
+span sha256:eadbe839e0a7ecbb2710dac7e2dfc9fe776cd5e25a441be4d1b6c04bda911aae 129
+module meta meta.wasm sha256:0b38c0d8f58a0e94d1920aade6b233859ad8b1ae5f1115632af7f58fe1983f2e 479 kind=0
+leaf meta 0 "java.net.URL/-carry!"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

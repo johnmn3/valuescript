@@ -1,0 +1,47 @@
+vs-record 1
+name java.net.URL/-carried-url
+source src/java/net/URL.vs
+span sha256:f0ebaaadf6563df23568fe142e7bb6afca06cf70bfa47e20f4ef08aabf1dda4c 214
+module fn fn.wasm sha256:1d541177f1f170d297f6c2dbd10152d2eea15c0437c112168e54b41c81eedeba 3244 kind=1 arity=65
+leaf fn 0 "java.net.URL/-carried"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "contains?"
+leaf fn 4 "file:/vs-carried.jar!/"
+leaf fn 5 "str"
+leaf fn 6 "jar"
+leaf fn 7 "clojure.string/lower-case"
+leaf fn 8 ""
+leaf fn 9 ":"
+leaf fn 10 "clojure.string/index-of"
+leaf fn 11 "["
+leaf fn 12 "clojure.string/starts-with?"
+leaf fn 13 "]"
+leaf fn 14 "#"
+leaf fn 15 "subs"
+leaf fn 16 "?"
+leaf fn 17 "clojure.string/last-index-of"
+leaf fn 18 "Invalid port number :"
+leaf fn 19 "\x02:vs-type"
+leaf fn 20 "java.net.MalformedURLException"
+leaf fn 21 "\x02:message"
+leaf fn 22 "\x02:cause"
+leaf fn 23 "vs.core/rt-kvmap-own"
+leaf fn 24 "throw-error"
+leaf fn 25 "java.net.URL/-handlers"
+leaf fn 26 "unknown protocol: "
+leaf fn 27 "java.net.URL"
+leaf fn 28 "\x02:protocol"
+leaf fn 29 "\x02:host"
+leaf fn 30 "\x02:port"
+leaf fn 31 "\x02:authority"
+leaf fn 32 "values-equal"
+leaf fn 33 "\x02:user-info"
+leaf fn 34 "\x02:upath"
+leaf fn 35 "\x02:query"
+leaf fn 36 "\x02:ref"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.net.URL/-carried-url" ["n"] [1 :if [2 :any "no-axiom contains?"] [3 :call "java.net.URL/-of" [4 :const :other] [5 :const :other] [6 :const -1] [7 :any "no-axiom str"]] [8 :const nil]]]
+cost none :any 2
+layout value
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

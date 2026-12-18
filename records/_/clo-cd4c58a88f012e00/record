@@ -1,7 +1,7 @@
 vs-record 1
 name clo-cd4c58a88f012e00
 source src/clojure/java/io.vs
-span sha256:87e10446a04f77bf2f36461a885a30479572875f327c6df94c2608063fe5d35e 637
+span sha256:96d7e462182b9627a5024e973b3f0e690140ab4f538a60688dc7aa41a44b3b78 919
 module clo-cd4c58a88f012e00 clo-cd4c58a88f012e00.wasm sha256:b60d6e8c53a88343d065d56a5a79eac7cec5b75d7f5ca5ba4b9414462bb6ad5b 449 kind=1 cid=clo-cd4c58a88f012e00 capc=0 argc=1 arity=65
 leaf clo-cd4c58a88f012e00 0 ""
 leaf clo-cd4c58a88f012e00 1 "values-equal"

@@ -1,0 +1,14 @@
+vs-record 1
+name clo-d10d505e8780bd81
+source src/clojure/java/io.vs
+span sha256:96d7e462182b9627a5024e973b3f0e690140ab4f538a60688dc7aa41a44b3b78 919
+module clo-d10d505e8780bd81 clo-d10d505e8780bd81.wasm sha256:6ed52824078b4fdd2765a57eff5bf87c181fb054c169e94ecda3f26cd5c83265 984 kind=1 cid=clo-d10d505e8780bd81 capc=1 argc=1 arity=66
+leaf clo-d10d505e8780bd81 0 "/"
+leaf clo-d10d505e8780bd81 1 "values-not-equal"
+leaf clo-d10d505e8780bd81 2 "str"
+leaf clo-d10d505e8780bd81 3 "clojure.string/starts-with?"
+leaf clo-d10d505e8780bd81 4 "count"
+leaf clo-d10d505e8780bd81 5 "subs"
+leaf clo-d10d505e8780bd81 6 "vs.core/rt-vec-lit"
+layout value
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

@@ -1,8 +1,8 @@
 vs-record 1
-name java.net.URL/__form10
+name java.net.URL/__form14
 source src/java/net/URL.vs
-span sha256:862568cd3e6f1338e01d58de8f7a87fa90b1a8897feb8961fbc8ad4200e4b8a7 2114
-module meta meta.wasm sha256:e1878c1be192428d341ec6835fecfc9de1ab895b992cbf8df93a30ec70f04305 2130 kind=0
+span sha256:005b744b68bf79382f7a1564cb495523b9da24441ec805812bba72ce72c8da18 2316
+module meta meta.wasm sha256:5614a9655e191525ab831ffc2ca40d26de3a105a12e595b440accbad02daca82 2130 kind=0
 leaf meta 0 "java.net.URL"
 leaf meta 1 "\x02:super"
 leaf meta 2 "java.lang.Object"
@@ -49,11 +49,12 @@ leaf meta 42 "clo-ace59c53e86c727e"
 leaf meta 43 "hashCode"
 leaf meta 44 "clo-34da6b8910dffd32"
 leaf meta 45 "openStream"
-leaf meta 46 "clo-18bf9f80dc4061a1"
+leaf meta 46 "clo-1b0adeab6df85375"
 leaf meta 47 "vs.core/rt-kvmap-own"
 leaf meta 48 "vs.interop/register-class!"
+inline java.net.URL/-carried-text
 inline java.net.URL/-external-form
 inline java.net.URL/-of
 inline vs.interop/throw!
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

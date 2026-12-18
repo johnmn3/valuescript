@@ -1,0 +1,15 @@
+vs-record 1
+name clo-f8a18197113ef9e2
+source src/clojure/java/io.vs
+span sha256:96d7e462182b9627a5024e973b3f0e690140ab4f538a60688dc7aa41a44b3b78 919
+module clo-f8a18197113ef9e2 clo-f8a18197113ef9e2.wasm sha256:caa496be361779b2b4fff190d27a7a45bf08d38d570758cd8d551b972757518a 1200 kind=1 cid=clo-f8a18197113ef9e2 capc=1 argc=1 arity=66
+leaf clo-f8a18197113ef9e2 0 "/"
+leaf clo-f8a18197113ef9e2 1 "clojure.string/starts-with?"
+leaf clo-f8a18197113ef9e2 2 "values-not-equal"
+leaf clo-f8a18197113ef9e2 3 "str"
+leaf clo-f8a18197113ef9e2 4 "count"
+leaf clo-f8a18197113ef9e2 5 "subs"
+leaf clo-f8a18197113ef9e2 6 "vs.core/rt-vec-lit"
+leaf clo-f8a18197113ef9e2 7 "cons"
+layout value
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

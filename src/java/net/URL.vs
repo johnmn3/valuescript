@@ -113,6 +113,27 @@
        (if (nil? (get u :query)) "" (str "?" (get u :query)))
        (if (nil? (get u :ref)) "" (str "#" (get u :ref)))))
 
+;; THE CARRIED RESOURCES: a library's resource the program names by literal, carried in by the compile (vs.main.build
+;; carried-resources) — the jar's entry, as the JVM reads a dependency's resource out of its jar. A run preopens only the
+;; working directory at / (the run contract), so a library root elsewhere on the host is not readable from the program;
+;; the compile, which reads the roots, carries the text. Name -> text.
+(def -carried (atom {}))
+
+(defn -carry!
+  "adds the carried resources m (name -> text) to the program's table; nil"
+  [m]
+  (swap! -carried merge m)
+  nil)
+
+(defn -carried-url
+  "the jar: URL of the carried resource n (its entry name after !/), or nil when none is carried"
+  [n]
+  (when (contains? (deref -carried) n) (-of "jar" "" -1 (str "file:/vs-carried.jar!/" n))))
+
+(defn- -carried-text [u]
+  (let [p (or (get u :upath) "") k (s/index-of p "!/")]
+    (when k (get (deref -carried) (subs p (+ k 2))))))
+
 (i/register-class! "java.net.URL"
   {:super "java.lang.Object" :interfaces ["java.io.Serializable"]
    :ctor (fn
@@ -139,10 +160,12 @@
              "equals"         (fn [this o] (= this o))
              "hashCode"       (fn [this] (count (-external-form this)))
              "openStream"     (fn [this]
-                                (if (= "file" (get this :protocol))
-                                  (i/construct "java.io.FileInputStream"
-                                               (java.net.URI/-decode (get this :upath)))
-                                  (i/throw! "java.net.UnknownHostException" (or (get this :host) ""))))}})
+                                (let [t (when (= "jar" (get this :protocol)) (-carried-text this))]
+                                  (cond
+                                    (= "file" (get this :protocol))
+                                    (i/construct "java.io.FileInputStream" (java.net.URI/-decode (get this :upath)))
+                                    (not (nil? t)) (i/construct "java.io.ByteArrayInputStream" t)
+                                    :else (i/throw! "java.net.UnknownHostException" (or (get this :host) "")))))}})
 
 ;; java.io.File.toURL builds a URL, so it is registered here (a second registration of java.io.File; register-class!
 ;; merges): File needs no require of this file, and a program that calls .toURL loads it by the method's name

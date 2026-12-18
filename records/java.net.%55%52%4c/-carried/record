@@ -1,0 +1,14 @@
+vs-record 1
+name java.net.URL/-carried
+source src/java/net/URL.vs
+span sha256:3110b353d0d885307703bfbfd37e7930f29980c3fc49ff5fee67583b6d662b41 24
+module value value.wasm sha256:7eab02fbfb85b49f55d91e4e72dd1e31f91ab0578475075aea245120ac5f1ffe 517 kind=2
+leaf value 0 "java.net.URL/-carried"
+leaf value 1 "vs.core/rt-kvmap-own"
+leaf value 2 "atom"
+leaf value 3 "vs.core/rt-def-set!"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "java.net.URL/-carried" [] [1 :any "no typed core"]]
+cost none :any 1
+layout value
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

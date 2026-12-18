@@ -1,7 +1,7 @@
 vs-record 1
 name clo-0854ca99965e57ad
 source src/clojure/java/io.vs
-span sha256:c895c1ddb303b91aaa37831e69b6789e61fe82831862f43b375b124019891f4c 758
+span sha256:74603f9ceee3e348694a958ce44fefd75a77854d2cfeb48b4419c894496bb351 1076
 module clo-0854ca99965e57ad clo-0854ca99965e57ad.wasm sha256:13c868249a0c750c2c82107abd7f3f43b2c7de35f28295fdbb8aeec3b30853bb 4165 kind=1 cid=clo-0854ca99965e57ad capc=1 argc=1 arity=66
 leaf clo-0854ca99965e57ad 0 "java.io.File"
 leaf clo-0854ca99965e57ad 1 "/"

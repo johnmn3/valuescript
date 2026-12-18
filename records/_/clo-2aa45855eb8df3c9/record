@@ -1,0 +1,11 @@
+vs-record 1
+name clo-2aa45855eb8df3c9
+source src/clojure/java/io.vs
+span sha256:96d7e462182b9627a5024e973b3f0e690140ab4f538a60688dc7aa41a44b3b78 919
+module clo-2aa45855eb8df3c9 clo-2aa45855eb8df3c9.wasm sha256:5f469eaf9d7a3549414e72349924180ff26d52b49b27978bd1e6eaf2881f4cc2 615 kind=1 cid=clo-2aa45855eb8df3c9 capc=0 argc=1 arity=65
+leaf clo-2aa45855eb8df3c9 0 "java.io.File"
+leaf clo-2aa45855eb8df3c9 1 "vs.interop/construct"
+leaf clo-2aa45855eb8df3c9 2 "isFile"
+leaf clo-2aa45855eb8df3c9 3 "vs.interop/invoke"
+layout value
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
