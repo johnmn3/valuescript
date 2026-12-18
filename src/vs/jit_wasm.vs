@@ -12132,7 +12132,14 @@
          (and (not (nil? k))
               (w5-ident-operand? a env) (w5-ident-operand? b env)
               (or (= k :ident) (w5-ident-kw-lit? a) (w5-ident-kw-lit? b))))))
-(defn w5-emit-ident-test [mb test env]
+;; A KEYWORD LITERAL'S SAME WORD (2026-12-18): when an operand is a keyword literal the same word IS that keyword — never
+;; a FLOAT64 box, and a value = and identical to itself wherever its word lies — so the hit answers 1 with no bound and no
+;; typekey read; a different word takes the test as written, as before. MEASURED before (pair 84d843e7bb4b9a9b, the
+;; scoreboard's kw-eq loop disassembled from its native object): a hit read the keyword's global, the memory's page count
+;; and the operand's typekey every iteration — six loads and three compares the engine's C compiler cannot hoist past the
+;; miss arm's call — where the test is one compare of two words.
+(defn w5-ident-kw-hit? [test] (or (w5-ident-kw-lit? (call-arg test 0)) (w5-ident-kw-lit? (call-arg test 1))))
+(defn w5-emit-ident-test-any [mb test env]
   (let [ts (+ (numbox-scratch mb) 1) a (call-arg test 0) b (call-arg test 1)]
     (w5-emit-typed mb a env) (w5-emit-typed mb b env) (vs.jit.wasm-builder/i32-eq mb)
     (vs.jit.wasm-builder/if-result-i32 mb)
@@ -12161,6 +12168,15 @@
     (vs.jit.wasm-builder/wasm-buffer-else mb)
     (w5-emit-test-generic mb test env)
     (vs.jit.wasm-builder/wasm-buffer-end mb)))
+(defn w5-emit-ident-test [mb test env]
+  (if (w5-ident-kw-hit? test)
+    (do (w5-emit-typed mb (call-arg test 0) env) (w5-emit-typed mb (call-arg test 1) env) (vs.jit.wasm-builder/i32-eq mb)
+        (vs.jit.wasm-builder/if-result-i32 mb)
+        (vs.jit.wasm-builder/i32-const mb 1)
+        (vs.jit.wasm-builder/wasm-buffer-else mb)
+        (w5-emit-test-generic mb test env)
+        (vs.jit.wasm-builder/wasm-buffer-end mb))
+    (w5-emit-ident-test-any mb test env)))
 ;; THE DOOR'S SAME WORD (P, 2026-12-10): the analyzer's doors at the call (THE GET DOOR AT THE CALL, THE NTH DOOR AT THE
 ;; CALL, the str, conj! and assoc! doors — analyzer.vs gd-get-form and its kin) test a row's answer against its receiver
 ;; with (vs.core/rt-same? r c), whose row is program_runtime.vs $pm_same: (box_bool (= a b)) — the same word, nothing else

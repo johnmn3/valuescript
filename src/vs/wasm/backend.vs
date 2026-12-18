@@ -4916,16 +4916,20 @@
         a (cu/pair-form (d-emit-typed cx (jw/call-arg test 0) env))
         b (cu/pair-form (d-emit-typed cx (jw/call-arg test 1) env))
         a2 (cu/pair-form (d-emit-typed cx (jw/call-arg test 0) env))]
-    (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/= a b)
-                  (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/<u (cu/dsl-list3 'wasm/local-tee ts a2) (int-form 65536))
-                                1
-                                (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/<u ts (cu/dsl-list3 'wasm/- (slab-end) (int-form 24)))
-                                              (cu/dsl-list6 'wasm/if :- :i32
-                                                            (cu/dsl-list3 'wasm/not= (cu/dsl-list2 'wasm/i32-load ts) -151587082)
-                                                            1
-                                                            (d-emit-test-generic cx test env))
-                                              (d-emit-test-generic cx test env)))
-                  (d-emit-test-generic cx test env))))
+    ;; A KEYWORD LITERAL'S SAME WORD (jw/w5-ident-kw-hit?, 2026-12-18): the same word as a keyword literal is that
+    ;; keyword — the hit answers 1 with no bound and no typekey read
+    (if (jw/w5-ident-kw-hit? test)
+      (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/= a b) 1 (d-emit-test-generic cx test env))
+      (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/= a b)
+                    (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/<u (cu/dsl-list3 'wasm/local-tee ts a2) (int-form 65536))
+                                  1
+                                  (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/<u ts (cu/dsl-list3 'wasm/- (slab-end) (int-form 24)))
+                                                (cu/dsl-list6 'wasm/if :- :i32
+                                                              (cu/dsl-list3 'wasm/not= (cu/dsl-list2 'wasm/i32-load ts) -151587082)
+                                                              1
+                                                              (d-emit-test-generic cx test env))
+                                                (d-emit-test-generic cx test env)))
+                    (d-emit-test-generic cx test env)))))
 
 (defn d-same-test
   "jw/w5-emit-same-test (THE DOOR'S SAME WORD): (vs.core/rt-same? r c) of two pure operands — the two words compared, each

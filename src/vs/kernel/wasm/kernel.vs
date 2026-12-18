@@ -219,7 +219,10 @@
       ;; thread_word.vs THE KEYWORD'S KEY MEMO's word (P, 2026-12-09): one ThreadUnsafe_ global, k 8 of thw_memo; THE BUILD'S
       ;; WORK RECORDS (2026-12-10); THE METER'S WORD (unit 7, 2026-12-14: thw_meter / thw_meter_set). LAST, after
       ;; ed25519.vs, so every existing function and global keeps its index.
-      thw/kkl-body ]))
+      thw/kkl-body
+      ;; tally.vs THE DESCRIPTOR MEMO's entries 4-7 (2026-12-18, EIGHT PAGES): twenty ThreadUnsafe_ globals. LAST, after
+      ;; thread_word.vs's kkl-body, so every existing function and global keeps its index.
+      tl/memo-body-2 ]))
 
 (def module-form
   (apply list (cons 'wasm/module module-body)))

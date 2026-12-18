@@ -15924,11 +15924,20 @@
 ;; a itself → (persistent! a); an exit naming a → (let [a (persistent! a)] exit); any other exit as written. Any other
 ;; mention only reads a. The binding becomes a (transient INIT); a loop whose tails do not all qualify is left as written.
 (declare zh-tail)
-(defn zh-exit [x a]
+;; THE EXIT THAT ONLY READS (2026-12-18; wave8-perf PLAN U5 (b): "an intermediate collection that does not escape is
+;; built as a FLAT value ... never a persistent one"): an exit that names a only as the body may name it while the
+;; builder is live — the first argument of get / count / nth (zh-read-ok?, the rule every argument before a's position
+;; already passes under) — reads the builder and is left as written: no persistent value is built for an answer that
+;; holds none of it. The builder is then a temporary of its scope like any other and is freed with it. MEASURED before
+;; (pair 84d843e7bb4b9a9b, callgrind of the scoreboard's vec-conj, 400,000 conjs, exit (count v)): of 4,514 instructions
+;; a conj, persistent!'s build was 490, the kept vector's publish walk 529 and the vector's share of the final flush
+;; about as much again — a 100,000-element trie made, counted and freed to be asked its count.
+(defn zh-exit [x a locals ns]
   (cond
     (zh-mentions? x "recur") nil
     (zh-is? x a) (zh-l (accumulator-2 (zh-sym "persistent!") x))
     (not (zh-mentions? x a)) x
+    (zh-read-ok? x a locals ns) x
     :else (zh-l (accumulator-3 (zh-sym "let")
                                (make-vector (accumulator-2 (vs.reader-host/sym a nil)
                                                            (zh-l (accumulator-2 (zh-sym "persistent!") (vs.reader-host/sym a nil)))))
@@ -16008,7 +16017,7 @@
     (zh-core? x "do" locals ns) (let [acc (zh-tail-body (accumulator-1 (form-nth x 0)) x 1 a j nb locals ns)]
                                   (if (nil? acc) nil (zh-l acc)))
     (zh-core? x "cond" locals ns) (zh-tail-cond x a j nb locals ns)
-    :else (zh-exit x a)))
+    :else (zh-exit x a locals ns)))
 ;; the loop f with its first owned accumulator in place, nil when it has none that qualifies
 (declare zh-loop-site-at)
 (defn zh-seed-pos [bv locals ns]   ;; the index of the first binding whose init is a fresh call hoistable in front of the loop, else -1
