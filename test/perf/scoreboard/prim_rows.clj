@@ -66,7 +66,12 @@
 ;; kw-eq — REWRITTEN 2026-12-02 (BENCH-VALIDITY.md §3.2): with `k` a constant the JVM folded the compare (0.16 ns = its
 ;; bare loop; 3.4 ns with -XX:-DoEscapeAnalysis) while VS ran it, so the row compared a call to nothing. Now the keyword
 ;; is an argument made at run time, and both sides compare (JVM 1.14 ns).
-(defn ^:balanced kw-eq [n k] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (if (= k :a) (inc acc) acc)) acc)))
+;; REWRITTEN AGAIN 2026-12-18 (BENCH-VALIDITY.md §3.2a): an argument is still the same keyword every iteration, and
+;; JDK 26's C2 takes the compare out of the loop and then the loop with it — the board read JVM 0.000 ns (×7023.8) on
+;; 26.0.1; 0.0003 ns on 26.0.2 against 0.29–1.2 ns on 21.0.13, same box — while VS compares. Now the keyword compared is
+;; carried by the loop and alternates between two keywords made at run time: the compare is needed every iteration on
+;; both sides, a hit and a miss in turn (JVM 1.9 ns on 26.0.2). One test an iteration; the answer is the hits.
+(defn ^:balanced kw-eq [n ka kb] (loop [i 0 k ka acc 0] (if (< i n) (if (= k :a) (recur (inc i) kb (inc acc)) (recur (inc i) ka acc)) acc)))
 
 ;; THE STORED TABLE (coordinator's ruling, 2026-12-02 2:12 PM ET; BENCH-VALIDITY.md §7): a value BUILT AND STORED every
 ;; iteration — a record, a two-key map, a two-element vector — through an atom, the store whose write frees what it
@@ -99,7 +104,8 @@
             s (apply str (map (fn [i] (if (= 0 (rem i 7)) "a" "b")) (range 1000)))
             a (long-array 1000)
             m3 (zipmap [:a :b :c] (map inc (range 3)))   ;; kw-lookup's map, built at run time: {:a 1 :b 2 :c 3}
-            ka (keyword (str "a"))                       ;; kw-eq's keyword, made at run time: :a
+            ka (keyword (str "a"))                       ;; kw-eq's keywords, made at run time: :a and :b
+            kb (keyword (str "b"))
             rr (R. (+ 5 (rem n 7)) 2)                    ;; record-field's record, made at run time
             sa (atom nil)]                               ;; the stored table's atom
            (row "long-add" n #(long-add n))
@@ -132,7 +138,7 @@
            (row "atom-swap" n #(atom-swap n))
            (row "alloc-vec2" n #(alloc-vec2 n))
            (row "alloc-map2" n #(alloc-map2 n))
-           (row "kw-eq" n #(kw-eq n ka))
+           (row "kw-eq" n #(kw-eq n ka kb))
            (srow "stored-record" n #(stored-record n sa))
            (srow "stored-map2" n #(stored-map2 n sa))
            (srow "stored-vec2" n #(stored-vec2 n sa))

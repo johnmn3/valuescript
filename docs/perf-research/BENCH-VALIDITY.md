@@ -127,6 +127,38 @@ Gate (`bench/perfc/q6_gates.clj`, `runs-2026-12-02/q6-gates/`; one process an en
 `(keyword (str "a"))`. Both sides now compare. This one makes VS look better (×132 → ×19–22), because the old row
 charged VS for work the JVM had deleted; the three fixes of §3.1 make it look worse by far more.
 
+### 3.2a kw-eq again: JDK 26 deletes the loop. REWRITTEN 2026-12-18.
+
+On an Apple M5 with JDK 26.0.1 the board read `kw-eq 0.590 ns ×7023.8, JVM 0.000 [0.000–0.000]`. The §3.2 row passes
+the keyword as an argument, but it is still the same keyword on every iteration, so the compare does not depend on the
+loop: JDK 26's C2 moves it out and then removes the loop. Measured on one box (a 4-core Xeon VM, 2026-12-18), the row
+as §3.2 left it, n = 1,000,000, ns an iteration:
+
+| JDK | kw-eq as §3.2 left it |
+|---|---|
+| 21.0.13 | 0.29–1.2 |
+| 26.0.2 (Temurin) | 0.0003 |
+
+So ×7023.8 compared VS's loop with no loop. One row at ×7023.8 among 31 moves the geomean by 7023.8^(1/31) = ×1.33:
+the same board without it reads ×0.49 where it printed ×0.648.
+
+**Fix (prim_rows.clj, the row name kept):** the keyword compared is carried by the loop and alternates between two
+keywords made at run time, `(keyword (str "a"))` and `(keyword (str "b"))`, so the compare is needed on every
+iteration on both sides — a hit and a miss in turn. One test an iteration; the answer is the number of hits.
+
+```clojure
+(defn ^:balanced kw-eq [n ka kb]
+  (loop [i 0 k ka acc 0] (if (< i n) (if (= k :a) (recur (inc i) kb (inc acc)) (recur (inc i) ka acc)) acc)))
+```
+
+The JVM runs it in 1.9 ns an iteration on 26.0.2 and 2.5–5 ns on 21.0.13 (the second under a build's load).
+
+This row makes VS look worse, and that part is real. A keyword test that hits is the same word and costs VS under a
+nanosecond; a test that MISSES took the whole generic compare — `identical?` as a call, `eq_raw` down to the keyword
+arm's byte-by-byte text compare, a boxed boolean decoded: 139 ns a miss on pair 84d843e7bb4b9a9b (a loop of 100,000
+tests that all miss; the JVM 2.3–2.5 ns). The row as §3.2 left it never missed, so the board never showed it. The
+new row on that pair, same box: VS 112 ns an iteration (the old row 1.0 ns), the JVM 1.9 ns.
+
 ### 3.3 The JVM at n = 1,000,000; its JIT tier; escape analysis
 
 - **Tier.** `-XX:+PrintCompilation` at n = 1e6 (its extract: `bench/research@3a213986aca:bench/perfc/runs-2026-12-02/v1/jvm-printcomp-prim_rows.txt`): every row function
