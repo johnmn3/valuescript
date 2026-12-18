@@ -1,13 +1,12 @@
 vs-record 1
 name vs.ir/vs-ir-get
 source src/vs/ir.vs
-span sha256:f62d396a40c84388241391c26035516cf37eac294bf8cf5f6e53168e59454d53 163
-module fn fn.wasm sha256:ca440ccd581a7a4b596d9be5ce7d05d852c85552516c0c2c48c6d91021febdaa 767 kind=1
+span sha256:fd111b5061bc9199d8aa78dbaee740b4d081978dd63b3361de5762fa422b3286 175
+module fn fn.wasm sha256:0e6956b385d20041470c918fa262f109c066d976f2730eb98c248a3a165a1c5e 713 kind=1
 module meta meta.wasm sha256:c9946fb952b819de961bfe26b4536db0e5f66ebdb238d61fa78dc7b9d5175036 663 kind=0
 leaf fn 0 "vs.ir/host-type-of"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.ir/__vs-irTdFind"
-leaf fn 3 "vs.ir/type-def-get"
+leaf fn 1 "vs.ir/__vs-irTdFind"
+leaf fn 2 "vs.ir/type-def-get"
 leaf meta 0 "vs.ir/vs-ir-get"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

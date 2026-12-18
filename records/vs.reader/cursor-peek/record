@@ -1,15 +1,14 @@
 vs-record 1
 name vs.reader/cursor-peek
 source src/vs/reader.vs
-span sha256:06ef58cf70d695cc1abeaf11a1ac834c308272c0e0b8e5fc9731683b06594083 184
-module fn fn.wasm sha256:ea3b275edaa69c18184090fdf071232062efbe9d326055194a1e08f4932c7749 1527 kind=1
+span sha256:9c2ddbc6866f2cf0a832f71665d6af9db710f04354b41b0f5a41a42e43401b8c 194
+module fn fn.wasm sha256:770c0119ae66cd288dd658e01eb2260783b8868b9d0cf15cb92eff63d774dc58 1473 kind=1
 module meta meta.wasm sha256:0bab376e7be214a41de27820fda36ba8d6009f220a3d1540fb5df475fb56451d 675 kind=0
 leaf fn 0 "vs.reader/cursor-peek-byte"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.reader/cursor-pos"
 leaf fn 3 "vs.core/num-add"
 leaf fn 4 "vs.reader/cursor-slice"
-leaf fn 5 "lookup-value"
 leaf meta 0 "vs.reader/cursor-peek"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

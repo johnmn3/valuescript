@@ -2874,7 +2874,10 @@
   (let [mt (cu/pair-mt r)]
     (if (jw/w5-hold-mt? mt)
       (if (jw/w5-ah-cand-kind? node)
-        (let [v (jw/w5-env-get env (int node))]
+        ;; the env's key is the node's address, as w5-ah-mark-env wrote it (vs.core/rt-addr) and jw/w5-ah-hook reads it: a node
+        ;; is no number, and `(int node)` is Clojure's ClassCastException. MEASURED (landing 29 run 8's pair, the scope fix
+        ;; applied): `(println "hi")` died in emit, the backtrace uni-module → d-emit-as → d-emit-typed → d-ah-hook → num-int/1
+        (let [v (jw/w5-env-get env (vs.core/rt-addr node))]
           (if (<= v -2)
             (cu/pair (cu/dsl-list3 'wasm/local-tee (lsym (+ (jw/w5-ah-base (cx-mb cx) env) (- -2 v))) (d-hold-form cx env (cu/pair-form r))) mt)
             r))

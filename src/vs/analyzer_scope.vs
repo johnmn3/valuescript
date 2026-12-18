@@ -904,12 +904,16 @@
 (def -FORM-SET-TK 1936028704) ;; 'set '
 
 ;; resolve — handle or offset → validated abs; a non-scope WALLS loudly.
+;; The two rows answer the frame itself or -1, so the test is `=` against -1 and never an order: a frame is no number,
+;; and `<` on one is Clojure's ClassCastException. MEASURED (landing 29 run 8, the first pair built from the unmarked
+;; text): every compile of a form with a call died in analysis, `X 2 … class java.lang.Object cannot be cast to class
+;; java.lang.Number`, the backtrace vs-analyze → sc-parent → num-lt/2 on the SFRAME this `(< a 0)` was handed.
 (defn -sf [s]
   (let [a (vs.analyzer-scope/scope-frame-abs s)]
-    (if (< a 0) (throw (ex-info "sc: not a Scope (no SFRAME)" nil)) a)))
+    (if (= a -1) (throw (ex-info "sc: not a Scope (no SFRAME)" nil)) a)))
 (defn -nx [ns]
   (let [a (vs.analyzer-scope/ns-context-abs ns)]
-    (if (< a 0) (throw (ex-info "nsc: not an NsContext (no NSCTX)" nil)) a)))
+    (if (= a -1) (throw (ex-info "nsc: not an NsContext (no NSCTX)" nil)) a)))
 
 ;; ── SBIND entry readers ─────────────────────────────────────────────────
 (defn bind-slot [e] (frame-slot-int e 0))

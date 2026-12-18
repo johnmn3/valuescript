@@ -1,18 +1,17 @@
 vs-record 1
 name vs.reader/vs-read-ns-map-name
 source src/vs/reader.vs
-span sha256:b15a7cd59256cc1e9f615495f0c0daebd6f43cf99aac28b82c82aadff22f1f4c 437
-module fn fn.wasm sha256:32c200cd3829aeba90e0f1aa05b6d1537153fc78c8967684850e9872a7f5cbb9 1973 kind=1
+span sha256:d59c0b573ac916ea64878a8ac7823642642c1b1d6faf365721595792a9316947 457
+module fn fn.wasm sha256:d656ccfa85a5953d10819c8ace7b66ea2a578ec44a3c9c1035a51fdc525f848f 1919 kind=1
 module meta meta.wasm sha256:d68190582a4fc34140c210d4d8eb474d19ab6490f307f840a1de062547d74b8b 677 kind=0
 leaf fn 0 "vs.reader/cursor-pos"
 leaf fn 1 "vs.reader/cursor-peek-byte"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "vs.reader/cursor-advance-byte"
-leaf fn 5 "vs.reader/reader-error!"
-leaf fn 6 "lookup-value"
-leaf fn 7 "Namespaced map must specify a namespace"
-leaf fn 8 "vs.reader/cursor-slice"
+leaf fn 5 "Namespaced map must specify a namespace"
+leaf fn 6 "vs.reader/reader-error!"
+leaf fn 7 "vs.reader/cursor-slice"
 leaf meta 0 "vs.reader/vs-read-ns-map-name"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

@@ -1,15 +1,14 @@
 vs-record 1
 name vs.ir/quote-coll-wrap
 source src/vs/ir.vs
-span sha256:ca6c3e5ca983a7a60f84302aaf1d3c9af97e7fb3bb76a8d16c48c1ecd7d20165 182
-module fn fn.wasm sha256:f5a645c05c523c79c7b0266f55da839eb363f7df2666af97da50467203cf724c 516 kind=1
+span sha256:091f8adf3677dd706d08f89dbdcd1e2eef746572228cbd62df311d51dad0d265 212
+module fn fn.wasm sha256:73abc877723572533d593f77c0ef7169c3105e8d53989f56e1ab5268140530cf 450 kind=1
 module meta meta.wasm sha256:76e37454b3e8a11d0da245bdbdcc0a418372f10ece125ee5a05fded509392c6d 674 kind=0
-leaf fn 0 "vs.ir/reader-accum-push"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.ir/reader-accum-new"
-leaf fn 3 "t"
-leaf fn 4 "i"
-leaf fn 5 "vs.reader-host/makeMap"
+leaf fn 0 "vs.ir/reader-accum-new"
+leaf fn 1 "t"
+leaf fn 2 "vs.ir/reader-accum-push"
+leaf fn 3 "i"
+leaf fn 4 "vs.reader-host/makeMap"
 leaf meta 0 "vs.ir/quote-coll-wrap"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

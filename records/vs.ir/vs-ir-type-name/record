@@ -1,12 +1,11 @@
 vs-record 1
 name vs.ir/vs-ir-type-name
 source src/vs/ir.vs
-span sha256:9f7d61c9820aa912d9802c3f31de180c9ff51bbf4c0583236ef0bc3ec7a00c89 113
-module fn fn.wasm sha256:e1eeb6f14d0151db5904146579ab4eeed47a485f92d0bbad32d6d6da5c9e4e9a 643 kind=1
+span sha256:11abc107fc711ec1a66f7058e6179f7e7ba8544ab4aaa75729fd9d251f4dec0a 119
+module fn fn.wasm sha256:c03825f8e4611a8a019cd7d68ec28d76c1d7c4fa2848e42ae1736549afa646c9 593 kind=1
 module meta meta.wasm sha256:e003bb54f539fb6a035a858a553f0b88c5bb806b5b2d9a44813cf9fa58de8096 659 kind=0
 leaf fn 0 "vs.ir/host-type-of"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.ir/__vs-irTypeNameByType"
+leaf fn 1 "vs.ir/__vs-irTypeNameByType"
 leaf meta 0 "vs.ir/vs-ir-type-name"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

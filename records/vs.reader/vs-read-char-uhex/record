@@ -1,17 +1,16 @@
 vs-record 1
 name vs.reader/vs-read-char-uhex
 source src/vs/reader.vs
-span sha256:2e279ef15827323e2f09c6392a3c11dfc1cc6c05c883693c7ae727556dbb2f6a 355
-module fn fn.wasm sha256:5485f6729c0fe96caa55b178ec1397df4e6c5dec19f3d1f2a50ccc026d925e09 1064 kind=1
+span sha256:e9ca1dbe4419c47440881b536de6bd5a9b42ab9de197f4e499fad7ccbb86b51b 365
+module fn fn.wasm sha256:7a009b3becacc4f95c639e5c3f01f30f53903501b0dbfd2deb4295606dafdbde 1014 kind=1
 module meta meta.wasm sha256:cc5207a2bba9073519d14015f0a9fbe11a16dfbcfc21b2367b8089d8dcd671ac 673 kind=0
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 "vs.reader/cursor-pos"
 leaf fn 2 "vs.core/rt-drop-own"
 leaf fn 3 "vs.reader/cursor-slice"
-leaf fn 4 "lookup-value"
-leaf fn 5 "vs.reader/vs-parse-radix"
-leaf fn 6 "vs.core/num-long"
-leaf fn 7 "vs.core/rt-char-of-code"
+leaf fn 4 "vs.reader/vs-parse-radix"
+leaf fn 5 "vs.core/num-long"
+leaf fn 6 "vs.core/rt-char-of-code"
 leaf meta 0 "vs.reader/vs-read-char-uhex"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

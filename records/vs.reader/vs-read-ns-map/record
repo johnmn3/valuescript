@@ -1,28 +1,27 @@
 vs-record 1
 name vs.reader/vs-read-ns-map
 source src/vs/reader.vs
-span sha256:0eb38ffcefe6b85c35905fbb39ec17578b5da46fa24e308774b15ec103a0cbb5 708
-module fn fn.wasm sha256:b5fce3c83fe3f87b9f73eabe862f24d4871f3dfba4cee21e1aedb99f3db880f5 2300 kind=1
+span sha256:ecfc7a8925953543203d7fd9805937736e8119ad9e38a1997275ac4da1643478 758
+module fn fn.wasm sha256:6fe7b18d79cb2a52d7204f42186b3873b00a1de0ccd35e75ef640bf4831aab89 2234 kind=1
 module meta meta.wasm sha256:80d3598a470aef65d9b784773e1f8a2cb850da56bec5017276a4caa2b67206de 667 kind=0
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 "vs.reader/cursor-peek-byte"
 leaf fn 2 "vs.core/num-equals"
-leaf fn 3 "vs.reader/reader-error!"
-leaf fn 4 "lookup-value"
-leaf fn 5 "#:: (an auto-resolved namespaced map) is not supported"
-leaf fn 6 "vs.reader/vs-read-ns-map-name"
-leaf fn 7 "vs.reader/vs-skip-whitespace"
-leaf fn 8 "Namespaced map must specify a map"
-leaf fn 9 "}"
-leaf fn 10 "vs.reader/vs-read-until"
-leaf fn 11 "vs.reader/__vs-makeMap"
-leaf fn 12 "form-count"
-leaf fn 13 "vs.reader/reader-accum-new"
-leaf fn 14 "vs.core/rt-lng-bits"
-leaf fn 15 "vs.core/num-lt"
-leaf fn 16 "vs.reader/reader-accum-push"
-leaf fn 17 "js-nth"
-leaf fn 18 "vs.reader/ns-map-key"
+leaf fn 3 "#:: (an auto-resolved namespaced map) is not supported"
+leaf fn 4 "vs.reader/reader-error!"
+leaf fn 5 "vs.reader/vs-read-ns-map-name"
+leaf fn 6 "vs.reader/vs-skip-whitespace"
+leaf fn 7 "Namespaced map must specify a map"
+leaf fn 8 "}"
+leaf fn 9 "vs.reader/vs-read-until"
+leaf fn 10 "vs.reader/__vs-makeMap"
+leaf fn 11 "form-count"
+leaf fn 12 "vs.reader/reader-accum-new"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "vs.core/num-lt"
+leaf fn 15 "js-nth"
+leaf fn 16 "vs.reader/ns-map-key"
+leaf fn 17 "vs.reader/reader-accum-push"
 leaf meta 0 "vs.reader/vs-read-ns-map"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

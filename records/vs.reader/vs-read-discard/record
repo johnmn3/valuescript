@@ -1,14 +1,13 @@
 vs-record 1
 name vs.reader/vs-read-discard
 source src/vs/reader.vs
-span sha256:caf57a5b682dcb28833bb856d1e2c077a5e67c159f383c79c4362ec6e655f7ee 195
-module fn fn.wasm sha256:12c314f773c40b3f2681516aa900d90ea9e410a8f33970c467c9f86c99552d3a 744 kind=1
+span sha256:e5da236b62f77af3d04eb06644a997d403cb5ccac83cd476dfa2c9df64a4caf0 205
+module fn fn.wasm sha256:f3e616f398b1643e9432e4fd93496ffd5a342ed8f981d5f4c611f1147ae11db8 694 kind=1
 module meta meta.wasm sha256:3d87a1782931ed571dbbcbaf0d716f7a74354487e291df3476b09a3f7db2ae66 669 kind=0
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 "vs.reader/vs-read-form"
 leaf fn 2 "vs.reader/skip-sentinel?"
 leaf fn 3 "vs.reader/skip-sentinel"
-leaf fn 4 "lookup-value"
 leaf meta 0 "vs.reader/vs-read-discard"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

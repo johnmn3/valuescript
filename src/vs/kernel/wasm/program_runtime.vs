@@ -30133,6 +30133,14 @@
              (wasm/bit-or (wasm/shl (wasm/bit-and (wasm/i32-load8-u p :offset 2) 63) 6)
                (wasm/bit-and (wasm/i32-load8-u p :offset 3) 63))))))
      (wasm/defn f1074 {:export "prog:vs.core/rt-count"} [x] (cbox_i32 (kernel/cnt x)))   ;; EM7: no staging block (see $cnt)
+     ;; $cnt itself under a qualified name: the count the ground row `["u.f1" "count" "cnt"]` answers — nil, a lazy
+     ;; carrier, a root, a tuple, a record, a builder handle, a FORM, a string — where rt-count above is the kernel
+     ;; module's root count and answers 0 for anything else. vs.core/char-count's and prog--count--1's last arms call
+     ;; this one. MEASURED (landing 29 run 8's pair, the installed compiler's program linked over its core): (count f) of
+     ;; a list FORM f answered 0 through rt-count, 1 on the installed pair; every form module the new compiler emitted
+     ;; had an empty function section and no local declarations (wasm_builder.vs func-section-many's and
+     ;; jit_wasm.vs w5-emit-local-decls's `count` of the encoder's list forms)
+     (wasm/defn f1074a {:export "prog:vs.core/rt-cnt"} [x] (cnt x))
      ;; a lazy head forced one step (core.vs carrier-head through a carrier; any other value as it is) and a
      ;; CONS cell's two slots (first @+24, the unforced rest @+28)
      (wasm/defn f1075 {:export "prog:vs.core/rt-lzv"} [x] (lzv x))

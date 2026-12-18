@@ -1,16 +1,15 @@
 vs-record 1
 name vs.ir/ir-fn-multi
 source src/vs/ir.vs
-span sha256:46114b31602220c43470482adeff33fdd5ec2f234070e565be4b4d7e6f2ab6b1 313
-module fn fn.wasm sha256:8f43d6e57520acad26210fb01f2270d4b4335dccc276cf1c676d26aa782f4d0f 740 kind=1
+span sha256:cb8a377cc0d9304ebd651db2e6492beb2b65a73836bc637add2b6c804989437f 331
+module fn fn.wasm sha256:357230b35d76311fc2b6afc738addf5a4304c35087601cc2352cf6c00dce3397 682 kind=1
 module meta meta.wasm sha256:7d874044cc7e1477813527c1974ad09f18f2171e7988ed5d83df3d6c52bd8733 676 kind=0
 leaf fn 0 "vs.reader/form-list-of"
 leaf fn 1 "vs.ir/__vs-irFnCreate"
-leaf fn 2 "vs.ir/reader-accum-push"
-leaf fn 3 "lookup-value"
-leaf fn 4 "vs.ir/reader-accum-new"
-leaf fn 5 "selfSlot"
-leaf fn 6 "vs.reader-host/makeMap"
+leaf fn 2 "vs.ir/reader-accum-new"
+leaf fn 3 "selfSlot"
+leaf fn 4 "vs.ir/reader-accum-push"
+leaf fn 5 "vs.reader-host/makeMap"
 leaf meta 0 "vs.ir/ir-fn-multi"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

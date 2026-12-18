@@ -1,20 +1,20 @@
 vs-record 1
 name vs.reader/vs-read-tagged
 source src/vs/reader.vs
-span sha256:ea2e8de7d5ae2c16c1187dbe0f2bdd699e8f3effee3dd32219cb4c4a02a5a0c3 1981
-module fn fn.wasm sha256:9803916a2faf7ef22f88c254f5e564dc5e5687ebb21936188f50c6d8cb948e9b 3656 kind=1
+span sha256:56f902b23a7273652cc2130d85dd54044a057ddb841bb2c0b66f64502d210a52 2161
+module fn fn.wasm sha256:29e374c292d66e20c519f6e5dc7ee1b361d2fd0429b2bc2fb034eb19db2bb740 3496 kind=1
 module meta meta.wasm sha256:1ca75f8d3926c8812c2bba12cc8284bb4be53c8b61bc4f7deb91a6751e2f9533 667 kind=0
 leaf fn 0 "vs.reader/vs-read-tag-token"
 leaf fn 1 "vs.reader/rc-suppress"
 leaf fn 2 "lookup-value"
 leaf fn 3 "deref"
-leaf fn 4 "vs.reader/reader-symbol"
-leaf fn 5 "--tagged"
-leaf fn 6 "vs.reader"
+leaf fn 4 "--tagged"
+leaf fn 5 "vs.reader"
+leaf fn 6 "vs.reader/reader-symbol"
 leaf fn 7 "vs.reader/vs-read-form"
-leaf fn 8 "vs.reader/make-list"
+leaf fn 8 "vs.reader/reader-accum-new"
 leaf fn 9 "vs.reader/reader-accum-push"
-leaf fn 10 "vs.reader/reader-accum-new"
+leaf fn 10 "vs.reader/make-list"
 leaf fn 11 "vs.core/rt-count-raw"
 leaf fn 12 "vs.core/char-count"
 leaf fn 13 "vs.core/rt-lng-bits"

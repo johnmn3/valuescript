@@ -2,20 +2,19 @@ vs-record 1
 name vs.reader/vs-read-unquote
 source src/vs/reader.vs
 span sha256:7cae6ee20df71bacd4f405f7d5c5f389f5ced0f16db56fdbae4a8a883babe011 255
-module fn fn.wasm sha256:e4ac69ee818828e91b487cd5a18d153f8c99f89c1d9211f535c54362dca75581 1184 kind=1
+module fn fn.wasm sha256:1f90bf93034db4b0a600ea1158c128b8669bcbde3eccae6aa156862b8fd2249a 1098 kind=1
 module meta meta.wasm sha256:10a113162aa646aed53325aa2ee5854f81d8e9e40eab0b89e15112c9d9410006 669 kind=0
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 "vs.reader/cursor-peek-byte"
 leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.reader/vs-read-form"
-leaf fn 4 "vs.reader/make-list"
-leaf fn 5 "lookup-value"
-leaf fn 6 "vs.reader/reader-accum-push"
-leaf fn 7 "vs.reader/reader-accum-new"
-leaf fn 8 "vs.reader/reader-symbol"
-leaf fn 9 "unquote-splicing"
-leaf fn 10 "clojure.core"
-leaf fn 11 "unquote"
+leaf fn 4 "vs.reader/reader-accum-new"
+leaf fn 5 "unquote-splicing"
+leaf fn 6 "clojure.core"
+leaf fn 7 "vs.reader/reader-symbol"
+leaf fn 8 "vs.reader/reader-accum-push"
+leaf fn 9 "vs.reader/make-list"
+leaf fn 10 "unquote"
 leaf meta 0 "vs.reader/vs-read-unquote"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

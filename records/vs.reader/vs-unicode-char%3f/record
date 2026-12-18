@@ -1,17 +1,16 @@
 vs-record 1
 name vs.reader/vs-unicode-char?
 source src/vs/reader.vs
-span sha256:64f810967b97a437a94e207b5ccd9923e0eff07f6902d6e78fa4ed6db2b6f298 293
-module fn fn.wasm sha256:531fdeedf7b77ae0b6856d73dc0ce9f2b99be9bd4303c92575e648775771c0e0 1197 kind=1
+span sha256:4914d1a740b7e9435b7a668b156e6a3fa86e8c833ad4a0c929b17b64dff4b5c1 303
+module fn fn.wasm sha256:0ac92a3ea492412b6add9c62b0461ef7497a33511cfdd19c706d52cc7dbee880 1147 kind=1
 module meta meta.wasm sha256:0092ebc93c8fe6958e7cb6d9c300ff87e2b1892602c32bd8a5e2a6128cc0e076 671 kind=0
 leaf fn 0 "vs.reader/cursor-peek-byte"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.core/num-ge"
-leaf fn 3 "vs.reader/cursor-slice"
-leaf fn 4 "lookup-value"
-leaf fn 5 "vs.reader/cursor-pos"
-leaf fn 6 "vs.core/num-add"
-leaf fn 7 "vs.reader/vs-hex4?"
+leaf fn 3 "vs.reader/cursor-pos"
+leaf fn 4 "vs.core/num-add"
+leaf fn 5 "vs.reader/cursor-slice"
+leaf fn 6 "vs.reader/vs-hex4?"
 leaf meta 0 "vs.reader/vs-unicode-char?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

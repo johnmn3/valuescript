@@ -1,8 +1,8 @@
 vs-record 1
 name vs.reader/vs-cond-select
 source src/vs/reader.vs
-span sha256:0bdb7d8479b4ae03c896a9864c64a8f05992239d6d64f14368ab491cc80deed1 360
-module fn fn.wasm sha256:53950b7643a947303754fbc8df9567d1e5dfceaf2fe1fa5eccace3d38d56c97a 2300 kind=1
+span sha256:f599b09bea8dd4eaae919da1707f548c4834925bdc4eba7a75e8cf2caffeaaad 380
+module fn fn.wasm sha256:f4c427ca337a6ec4a11654bcbfd65b1a7fb4b6767284a2b79b4b2b59d99b4043 2238 kind=1
 module meta meta.wasm sha256:079aafb9d1c5af0509e9c72cdb7d38b589fa7cfbfe6f5529dcce0312da719914 714 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "form-count"
@@ -11,10 +11,9 @@ leaf fn 3 "js-nth"
 leaf fn 4 "name"
 leaf fn 5 "vs.reader/rc-feature?"
 leaf fn 6 "vs.reader/splice-wrap"
-leaf fn 7 "lookup-value"
-leaf fn 8 "vs.reader/vs-cond-select"
-leaf fn 9 "vs.reader/skip-sentinel"
-leaf fn 10 "vs.core/num-add"
+leaf fn 7 "vs.reader/vs-cond-select"
+leaf fn 8 "vs.reader/skip-sentinel"
+leaf fn 9 "vs.core/num-add"
 leaf meta 0 "vs.reader/vs-cond-select"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

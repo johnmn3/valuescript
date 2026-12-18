@@ -1,11 +1,10 @@
 vs-record 1
 name vs.reader/vs-parse-float
 source src/vs/reader.vs
-span sha256:6f91ca2b04c3be97b98111da6bbc5eb57f3d4deba5168e5a0bb3b5b8519c51e6 49
-module fn fn.wasm sha256:6a554f0756e7ae8f4045d681123dd31bdc26ca6837330dab16b207e22324259c 408 kind=1
+span sha256:9ef43546cbe9c8c25a43e68b66fe911cdc7b9b960019df430ce2d176bede8f37 59
+module fn fn.wasm sha256:951336402cec205f845f8a0460b93a1c38607017972a8bda548bf1305b81cf2d 358 kind=1
 module meta meta.wasm sha256:eeda678d989ada014b30c4b13116892ca2227021a71e9481d556cbd686333c80 662 kind=0
 leaf fn 0 "vs.reader/decimal-to-double"
-leaf fn 1 "lookup-value"
 leaf meta 0 "vs.reader/vs-parse-float"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

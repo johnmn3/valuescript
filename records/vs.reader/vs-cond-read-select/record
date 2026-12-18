@@ -1,8 +1,8 @@
 vs-record 1
 name vs.reader/vs-cond-read-select
 source src/vs/reader.vs
-span sha256:027c6aab4b11ac54fbe9be840e49c2d915f79c4fbe9c5b29a7645a124c226589 1294
-module fn fn.wasm sha256:bfd26b0b74b3eae4dac5256f403358add4a01a3bf0ea0d304cdfc7646b2b3d86 3016 kind=1
+span sha256:1422bcf4f17374284e366671964d417f92d7d70a746d203f378acb0283362be4 1334
+module fn fn.wasm sha256:1739b733041f0379e34c7f89bc05dd0141226bc60b533d3a282e50c0d3103fda 2972 kind=1
 module meta meta.wasm sha256:d100c8002fca1685564daf72c6d10d2f2c12171da6c28817a282216e47ad88a4 696 kind=0
 leaf fn 0 "vs.reader/rc-suppress"
 leaf fn 1 "lookup-value"
@@ -10,13 +10,13 @@ leaf fn 2 "deref"
 leaf fn 3 "vs.reader/vs-skip-whitespace"
 leaf fn 4 "vs.core/rt-drop-own"
 leaf fn 5 "vs.reader/cursor-at-end?"
-leaf fn 6 "vs.reader/eof-error!"
-leaf fn 7 ")"
+leaf fn 6 ")"
+leaf fn 7 "vs.reader/eof-error!"
 leaf fn 8 "vs.reader/cursor-peek-byte"
 leaf fn 9 "vs.core/num-equals"
 leaf fn 10 "vs.reader/cursor-advance-byte"
-leaf fn 11 "vs.reader/reader-error!"
-leaf fn 12 "read-cond requires an even number of forms."
+leaf fn 11 "read-cond requires an even number of forms."
+leaf fn 12 "vs.reader/reader-error!"
 leaf fn 13 "vs.reader/splice-wrap"
 leaf fn 14 "vs.reader/skip-sentinel"
 leaf fn 15 "vs.reader/vs-read-form"

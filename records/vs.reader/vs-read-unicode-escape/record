@@ -2,24 +2,23 @@ vs-record 1
 name vs.reader/vs-read-unicode-escape
 source src/vs/reader.vs
 span sha256:a9875330e6d7dc50acc36de4ce1e0cd6b346be1c6a41f8da3b7b7e7588d691bb 77
-module fn fn.wasm sha256:203ce4446f7843c37309ac6cd8fa28ecbb7faa83ced18f28fa808a5ec8898a9f 1198 kind=1
+module fn fn.wasm sha256:2f2ebe51371043c1a1efb18d850b57110d72b53d2319c225b00978ac9cf5d358 1144 kind=1
 module meta meta.wasm sha256:3a70f84ecd80afb06e39d588eefaa4bc1bd7c2baf9f3f6eec27339f9aec9cdf8 683 kind=0
 leaf fn 0 "vs.reader/cursor-pos"
 leaf fn 1 "vs.reader/cursor-peek-byte"
 leaf fn 2 "vs.core/num-ge"
-leaf fn 3 "vs.reader/cursor-slice"
-leaf fn 4 "lookup-value"
-leaf fn 5 "vs.core/num-add"
-leaf fn 6 ""
-leaf fn 7 "vs.reader/vs-hex4?"
-leaf fn 8 "vs.reader/vs-advance-n"
-leaf fn 9 "vs.reader/vs-parse-radix"
-leaf fn 10 "vs.core/num-long"
-leaf fn 11 "vs.reader/reader-error!"
-leaf fn 12 "Invalid unicode escape: "
-leaf fn 13 "char"
-leaf fn 14 "u"
-leaf fn 15 "str"
+leaf fn 3 "vs.core/num-add"
+leaf fn 4 "vs.reader/cursor-slice"
+leaf fn 5 ""
+leaf fn 6 "vs.reader/vs-hex4?"
+leaf fn 7 "vs.reader/vs-advance-n"
+leaf fn 8 "vs.reader/vs-parse-radix"
+leaf fn 9 "vs.core/num-long"
+leaf fn 10 "Invalid unicode escape: "
+leaf fn 11 "char"
+leaf fn 12 "u"
+leaf fn 13 "str"
+leaf fn 14 "vs.reader/reader-error!"
 leaf meta 0 "vs.reader/vs-read-unicode-escape"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

@@ -2,17 +2,16 @@ vs-record 1
 name vs.reader/vs-read-syntax-quote
 source src/vs/reader.vs
 span sha256:71fd247048816c0c4170a30bd36e87a37442c756e4df42e97e2f45cf67d222c4 125
-module fn fn.wasm sha256:3a10c51b9fa9a9d9b250297c80ea1ac80a415a54f08052a6a36a597bccc298d4 747 kind=1
+module fn fn.wasm sha256:224501195329a2a70806ab9d69a6f8ecaca2761f426df21af697975205a28e27 681 kind=1
 module meta meta.wasm sha256:49784344ba31db38c882bbc334fd43b29c320a01313a039e1bb3a2d4ee60e7c1 679 kind=0
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 "vs.reader/vs-read-form"
-leaf fn 2 "vs.reader/make-list"
-leaf fn 3 "lookup-value"
-leaf fn 4 "vs.reader/reader-accum-push"
-leaf fn 5 "vs.reader/reader-accum-new"
-leaf fn 6 "vs.reader/reader-symbol"
-leaf fn 7 "syntax-quote"
-leaf fn 8 "clojure.core"
+leaf fn 2 "vs.reader/reader-accum-new"
+leaf fn 3 "syntax-quote"
+leaf fn 4 "clojure.core"
+leaf fn 5 "vs.reader/reader-symbol"
+leaf fn 6 "vs.reader/reader-accum-push"
+leaf fn 7 "vs.reader/make-list"
 leaf meta 0 "vs.reader/vs-read-syntax-quote"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

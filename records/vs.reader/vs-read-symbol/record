@@ -1,8 +1,8 @@
 vs-record 1
 name vs.reader/vs-read-symbol
 source src/vs/reader.vs
-span sha256:47c09e41ab14c3009d3a39d25ca52e2e02185764469e6881ff5b508638300062 623
-module fn fn.wasm sha256:656e1aac72e210c4701c29f8104a5d5de4c7ca5518d1a42518eb0f70204f7afa 3209 kind=1
+span sha256:e376cc3b889666926af11cd450171dc7c49099bde1152b9c4e530aa95d04199d 673
+module fn fn.wasm sha256:2914a958aeab3f12fdcf0a1c78bc9bf696d100f0077613c3294cf686569fb6f5 3153 kind=1
 module meta meta.wasm sha256:d7901aa60787841a26d3fdf5b32fa1b2150b0fb2e9b043c4710537c1116ec4ab 667 kind=0
 leaf fn 0 "vs.reader/cursor-pos"
 leaf fn 1 "vs.reader/rc-mode"
@@ -12,11 +12,11 @@ leaf fn 4 "vs.reader/cursor-peek-byte"
 leaf fn 5 "vs.reader/vs-token-end?"
 leaf fn 6 "vs.reader/cursor-advance-byte"
 leaf fn 7 "vs.core/num-equals"
-leaf fn 8 "vs.reader/reader-error!"
-leaf fn 9 "Unexpected character: '"
-leaf fn 10 "vs.reader/cursor-peek"
-leaf fn 11 "'"
-leaf fn 12 "str"
+leaf fn 8 "Unexpected character: '"
+leaf fn 9 "vs.reader/cursor-peek"
+leaf fn 10 "'"
+leaf fn 11 "str"
+leaf fn 12 "vs.reader/reader-error!"
 leaf fn 13 "vs.reader/cursor-slice"
 leaf fn 14 "nil"
 leaf fn 15 "true"
@@ -37,9 +37,9 @@ leaf fn 29 "vs.core/num-gt"
 leaf fn 30 "length"
 leaf fn 31 "vs.core/num-sub"
 leaf fn 32 "vs.core/num-lt"
-leaf fn 33 "vs.reader/reader-symbol"
-leaf fn 34 "substring"
-leaf fn 35 "vs.core/num-add"
+leaf fn 33 "substring"
+leaf fn 34 "vs.core/num-add"
+leaf fn 35 "vs.reader/reader-symbol"
 leaf meta 0 "vs.reader/vs-read-symbol"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

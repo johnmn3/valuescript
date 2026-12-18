@@ -1,19 +1,18 @@
 vs-record 1
 name vs.ir/emit-bindings-raw
 source src/vs/ir.vs
-span sha256:1e2bfe14df52237b08e5463891f3be208e72b0a20d3d89b188a11c40213079f0 348
-module fn fn.wasm sha256:97d3a055926eefa09f905b76946f26d507306d05b4a9f0165f301dd9424eb9e5 1404 kind=1
+span sha256:ed9bf5002414ef3eb8a0edf0f0bd04db5fb829dde46f62600ac6b8c41e42a6ed 366
+module fn fn.wasm sha256:75d870aade66c0b152870ac78a4093a003b0464d477e8be2f031a530d8e1a2e8 1346 kind=1
 module meta meta.wasm sha256:7d3a98fe0658c8f954413a4659dbe06acf354d9dad5b486258578031156637f1 690 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.ir/reader-accum-new"
-leaf fn 2 "lookup-value"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "form-count"
-leaf fn 5 "vs.core/num-lt"
-leaf fn 6 "vs.ir/reader-accum-push"
-leaf fn 7 "js-nth"
-leaf fn 8 "slot"
-leaf fn 9 "vs.reader/form-list-of"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "form-count"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "js-nth"
+leaf fn 6 "slot"
+leaf fn 7 "vs.ir/reader-accum-push"
+leaf fn 8 "vs.reader/form-list-of"
 leaf meta 0 "vs.ir/emit-bindings-raw"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

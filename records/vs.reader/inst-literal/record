@@ -1,21 +1,20 @@
 vs-record 1
 name vs.reader/inst-literal
 source src/vs/reader.vs
-span sha256:6f79efadbfec8c78489c0eb99500bb2fcf8a963fdad22af710c73b52faaa41bb 336
-module fn fn.wasm sha256:3a883b7bb05aea36e5647669807eef82565239b3973769ec5150d5a4a949b752 1275 kind=1
+span sha256:7f3eb202bc5173803316c343d4548020714f0dcc7e2b5347cf520391bbfcf3aa 386
+module fn fn.wasm sha256:db221cff7f678de05c2490e9087263bd7c8c1bc8b64852383097ed0c5fd79757 1169 kind=1
 module meta meta.wasm sha256:63e00995b1741acb0bb63639d1f93c0d77cd4e536c53f653115b8a091b754427 751 kind=0
-leaf fn 0 "vs.reader/reader-accum-push"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.reader/reader-accum-new"
-leaf fn 3 "vs-type"
-leaf fn 4 "java.util.Date"
-leaf fn 5 "millis"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.reader/__vs-makeMap"
-leaf fn 8 "vs.core/num-mul"
-leaf fn 9 "vs.core/num-add"
-leaf fn 10 "vs.core/num-long"
-leaf fn 11 "vs.core/num-double"
+leaf fn 0 "vs.reader/reader-accum-new"
+leaf fn 1 "vs-type"
+leaf fn 2 "vs.reader/reader-accum-push"
+leaf fn 3 "java.util.Date"
+leaf fn 4 "millis"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.reader/__vs-makeMap"
+leaf fn 7 "vs.core/num-mul"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "vs.core/num-long"
+leaf fn 10 "vs.core/num-double"
 leaf meta 0 "vs.reader/inst-literal"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

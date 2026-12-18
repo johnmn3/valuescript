@@ -1,11 +1,10 @@
 vs-record 1
 name vs.reader/form-list-of
 source src/vs/reader.vs
-span sha256:d5629a71bc058dfefa0b539a1f01cb558d858998c1350eaf992c095ecc5954cd 47
-module fn fn.wasm sha256:84153a030d45b308c3f744b5646d40e67321f67d44f6357450efd65bdf0619c7 400 kind=1
+span sha256:3783324a44620434d6a3f5525a5cbc335aaa5c309ed199ebbff8955547828a7d 57
+module fn fn.wasm sha256:5c572244f38a2183f5f03126feae76069681adcf84667ae62aa9fa1a1b7ae8c3 350 kind=1
 module meta meta.wasm sha256:290a89989107ad65820efa6d07f84c49750730cb5a574e1c9252af2a4ca9590c 662 kind=0
 leaf fn 0 "vs.reader/make-list"
-leaf fn 1 "lookup-value"
 leaf meta 0 "vs.reader/form-list-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

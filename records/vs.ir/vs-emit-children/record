@@ -2,18 +2,17 @@ vs-record 1
 name vs.ir/vs-emit-children
 source src/vs/ir.vs
 span sha256:73f63e661e512e136ed7593f2cac8b7bd59899d401f42f71a748c8b43e1f69e5 90
-module fn fn.wasm sha256:73aaa2a67a785b34c7a3a6ce12c69a1ae0cbb02cdaf7fedefe4cb5d9de10fff5 1107 kind=1
+module fn fn.wasm sha256:89088ccf0e52026ec5d1f69a4ca399db19b9af2b6096ac3f4d02e517edabf0c8 1081 kind=1
 module clo-77877814decb7f00 clo-77877814decb7f00.wasm sha256:53e2728acc8ea313a153815dfa9c6b46cc035305c0cfeffdab1f6798427564d2 353 kind=1 cid=clo-77877814decb7f00 capc=0 argc=1
 module meta meta.wasm sha256:40cd6d174470674d1ed739d41ca8396b7a8a08929f7d751bc885e7a8261f14fd 660 kind=0
 leaf fn 0 "clo-77877814decb7f00"
 leaf fn 1 "vs.ir/reader-accum-new"
-leaf fn 2 "lookup-value"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "form-count"
-leaf fn 5 "vs.core/num-lt"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "form-count"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "js-nth"
 leaf fn 6 "vs.ir/reader-accum-push"
-leaf fn 7 "js-nth"
-leaf fn 8 "vs.ir/ir-refs-vec"
+leaf fn 7 "vs.ir/ir-refs-vec"
 leaf clo-77877814decb7f00 0 "vs.ir/vs-emit-ir-inner"
 leaf meta 0 "vs.ir/vs-emit-children"
 leaf meta 1 "vs.core/rt-var-of-fn"

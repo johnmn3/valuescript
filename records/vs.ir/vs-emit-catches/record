@@ -2,20 +2,19 @@ vs-record 1
 name vs.ir/vs-emit-catches
 source src/vs/ir.vs
 span sha256:9f5e5b1cefb72b7922711a40d11d0aaa0e9135eff83dcbcccd32c3e33efe62f3 215
-module fn fn.wasm sha256:a1ad06fe2d6011324a3dd03e7e3c094b207548f66d1708b4a9b489246feaf928 1715 kind=1
+module fn fn.wasm sha256:70c12bf0b5bb8b06f7ff16a04c8396e1ec8d6b96de4759d4112bc09c07658b93 1681 kind=1
 module clo-6f4a52eed405e83c clo-6f4a52eed405e83c.wasm sha256:c4666fe4d43719bca5b8ec81a0c538bebc4f4bce68c40b49a30641c9d277b8b7 467 kind=1 cid=clo-6f4a52eed405e83c capc=0 argc=1
 module clo-f17aabac1e9274bf clo-f17aabac1e9274bf.wasm sha256:01da575fb89fdfd85b2c45e9410ff86a3f9b20f40ec1eaa835e721e71f3123b5 352 kind=1 cid=clo-f17aabac1e9274bf capc=0 argc=1
 module meta meta.wasm sha256:cbee0d0efaff952a54a43b7dbf3758b916a25dc4ed47da798d36c7b80199c4a3 662 kind=0
 leaf fn 0 "clo-6f4a52eed405e83c"
 leaf fn 1 "vs.ir/reader-accum-new"
-leaf fn 2 "lookup-value"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "form-count"
-leaf fn 5 "vs.core/num-lt"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "form-count"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "js-nth"
 leaf fn 6 "vs.ir/reader-accum-push"
-leaf fn 7 "js-nth"
-leaf fn 8 "clo-f17aabac1e9274bf"
-leaf fn 9 "vs.ir/emit-catches-raw"
+leaf fn 7 "clo-f17aabac1e9274bf"
+leaf fn 8 "vs.ir/emit-catches-raw"
 leaf clo-6f4a52eed405e83c 0 "vs.ir/js-number?"
 leaf clo-6f4a52eed405e83c 1 "vs.ir/__vs-anodeViewOf"
 leaf clo-f17aabac1e9274bf 0 "vs.ir/emit-catch-body"

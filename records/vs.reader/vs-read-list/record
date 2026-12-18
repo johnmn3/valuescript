@@ -1,14 +1,13 @@
 vs-record 1
 name vs.reader/vs-read-list
 source src/vs/reader.vs
-span sha256:ba2eb494b0883ccdb4d58e47f57f562c57fd70ffedceae3998384cb2511d1897 100
-module fn fn.wasm sha256:3cd84cb9cd8701ae1b19fddd60153874f15fb471c700d904b95ece7a9b2ec2fe 583 kind=1
+span sha256:efe5e8369822a7721864be176fc5e0d7a88c5e1c8c33c4fa65ea56a286565c38 110
+module fn fn.wasm sha256:eb016c90cfc4b7023a0a093878a3876b87378011af12d7cc63a063e22eb8b77e 533 kind=1
 module meta meta.wasm sha256:d696cd61a8f12ddc635805fba088a6fac0ce7e994eff4874aceaf9c8429dfd20 663 kind=0
 leaf fn 0 "vs.reader/cursor-advance-byte"
-leaf fn 1 "vs.reader/make-list"
-leaf fn 2 "lookup-value"
-leaf fn 3 ")"
-leaf fn 4 "vs.reader/vs-read-until"
+leaf fn 1 ")"
+leaf fn 2 "vs.reader/vs-read-until"
+leaf fn 3 "vs.reader/make-list"
 leaf meta 0 "vs.reader/vs-read-list"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

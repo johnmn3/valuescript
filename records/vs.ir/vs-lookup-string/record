@@ -1,12 +1,11 @@
 vs-record 1
 name vs.ir/vs-lookup-string
 source src/vs/ir.vs
-span sha256:6968f2d99c38ece5bacd6a0d7ce4735985dbd8b3f9b0e63ea9bb5805cb1ff4ec 131
-module fn fn.wasm sha256:aec8ccf35d2e5e7a3a94936791dc3bbd92dc58e22a9eda6c4ad2450fcfcb80f6 671 kind=1
+span sha256:91fcbe85eef890d2e1ac28f687f2972e7469c8ca5defe185b2b739bffe1ae91f 143
+module fn fn.wasm sha256:0b22544a5ccb2687a52a0f180a43d4e96b3b2433e795b8be56b275217561f92d 617 kind=1
 module meta meta.wasm sha256:080b7f9b0316ca157a930797ddd8cb11b32f4224e58d73fcc92641c8cee85ec2 659 kind=0
 leaf fn 0 "vs.ir/string-local-get"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.ir/string-slab-get"
+leaf fn 1 "vs.ir/string-slab-get"
 leaf meta 0 "vs.ir/vs-lookup-string"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

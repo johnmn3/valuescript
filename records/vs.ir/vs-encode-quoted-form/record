@@ -1,8 +1,8 @@
 vs-record 1
 name vs.ir/vs-encode-quoted-form
 source src/vs/ir.vs
-span sha256:d88cd1ba880789dd2bbc788455e5f82f8c943ff3fbdab6a36d2aa8ad4de9b24b 547
-module fn fn.wasm sha256:c1b8507dc1c25efa2bd010085355a56f44bd7e6aef46c4b54c7cf5da5a47eb44 2361 kind=1
+span sha256:aaf09f576dc25f0b41b5bf495df107c081727c01b589b6f9ef77007aeb08fdb4 553
+module fn fn.wasm sha256:4291605d21790c81644ada8668de5b595b4e8318014d130ccb712ea4d7b0bfa1 2331 kind=1
 module clo-b23fa7ecaf8fb45f clo-b23fa7ecaf8fb45f.wasm sha256:684b23195af1c23890af57f68a87b18da99d4a447f3f8c90b928c2469bfee173 358 kind=1 cid=clo-b23fa7ecaf8fb45f capc=0 argc=1
 module meta meta.wasm sha256:486de49fdfaa8ceb074c2b38a099506cc586ba6f6f58a9783ad0bb7c58196a2e 671 kind=0
 leaf fn 0 "vs.ir/js-number?"
@@ -13,15 +13,14 @@ leaf fn 4 "vs.ir/__vs-qIsTaggedFloat"
 leaf fn 5 "vs.ir/__vs-qFloatMarker"
 leaf fn 6 "quote-array?"
 leaf fn 7 "vs.ir/quote-coll-tag"
-leaf fn 8 "lookup-value"
-leaf fn 9 "clo-b23fa7ecaf8fb45f"
-leaf fn 10 "vs.ir/reader-accum-new"
-leaf fn 11 "vs.core/rt-lng-bits"
-leaf fn 12 "form-count"
-leaf fn 13 "vs.core/num-lt"
+leaf fn 8 "clo-b23fa7ecaf8fb45f"
+leaf fn 9 "vs.ir/reader-accum-new"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "form-count"
+leaf fn 12 "vs.core/num-lt"
+leaf fn 13 "js-nth"
 leaf fn 14 "vs.ir/reader-accum-push"
-leaf fn 15 "js-nth"
-leaf fn 16 "vs.ir/quote-coll-wrap"
+leaf fn 15 "vs.ir/quote-coll-wrap"
 leaf clo-b23fa7ecaf8fb45f 0 "vs.ir/vs-encode-quoted-form"
 leaf meta 0 "vs.ir/vs-encode-quoted-form"
 leaf meta 1 "vs.core/rt-var-of-fn"

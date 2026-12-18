@@ -1,8 +1,8 @@
 vs-record 1
 name vs.reader/vs-read-char-utf8
 source src/vs/reader.vs
-span sha256:1b7e25bad5aad3a6a1c79714b667dccefec0755b5544355e934a0c0a48b86330 295
-module fn fn.wasm sha256:77331c5fdf3f0bfafeccc47ac9919372321d3b42b02634122a5f0ce914309bae 2513 kind=1
+span sha256:cf620281fa910313e244ceb25d4d30a75a890697bc6e8d50d28451a999e042f8 315
+module fn fn.wasm sha256:fbca912a92e4c5c962a629e257004c290a06bcbb6924a9bd65dbe28f2b15749a 2459 kind=1
 module meta meta.wasm sha256:d707bdb91a81f54eaa2114577a672a5b9d89736fc4f4325755e4f12cedef00f4 673 kind=0
 leaf fn 0 "vs.reader/cursor-peek-byte"
 leaf fn 1 "vs.core/num-lt"
@@ -14,8 +14,7 @@ leaf fn 6 "vs.reader/cursor-pos"
 leaf fn 7 "vs.reader/cursor-advance-byte"
 leaf fn 8 "vs.core/rt-drop-own"
 leaf fn 9 "vs.reader/cursor-slice"
-leaf fn 10 "lookup-value"
-leaf fn 11 "vs.reader/cursor-advance"
+leaf fn 10 "vs.reader/cursor-advance"
 leaf meta 0 "vs.reader/vs-read-char-utf8"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

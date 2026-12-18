@@ -1,15 +1,14 @@
 vs-record 1
 name vs.reader/read-form-text
 source src/vs/reader.vs
-span sha256:eee33603cb05be1c993d037eeec295b06bbe7588990316e3d23d2b75f672a6e7 208
-module fn fn.wasm sha256:4efda1d20dee96af505a69c5a00e5ed1a82691a51d0539f81544706889d36b00 785 kind=1
+span sha256:14bd060fde2e5a1e3fc806bc463ba3174ae6fb6e8cc6a67c06a39cc1472bb56d 228
+module fn fn.wasm sha256:9a454da9c98db02a7ba44675936c3b271d7fdc1d3d8f0dc825774e2f1eb3da1f 731 kind=1
 module meta meta.wasm sha256:62178783d67656929721f677c33f77694cc775b0a8e76aa0b7b06fef6c5807dc 666 kind=0
 leaf fn 0 "vs.reader/make-reader"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.reader/vs-read-form"
-leaf fn 3 "vs.reader/skip-sentinel?"
+leaf fn 1 "vs.reader/vs-read-form"
+leaf fn 2 "vs.reader/skip-sentinel?"
+leaf fn 3 "vs.reader/cursor-pos"
 leaf fn 4 "vs.reader/cursor-slice"
-leaf fn 5 "vs.reader/cursor-pos"
 leaf meta 0 "vs.reader/read-form-text"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

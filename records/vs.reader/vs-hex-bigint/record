@@ -1,8 +1,8 @@
 vs-record 1
 name vs.reader/vs-hex-bigint
 source src/vs/reader.vs
-span sha256:9810274f49165d4df8469f80c7a848d64c819f8ae166b0dbb43fe4d085af0989 251
-module fn fn.wasm sha256:47cc8f73da1bcc0501793465ae4bbb97941667a31248429595d2b8de9f6b1578 1580 kind=1
+span sha256:e1dd58c09c0e11a32856ac13f3f64cb35d3d3bd052aead9260f8e2aa72fe4773 261
+module fn fn.wasm sha256:58538bbb9ad42dfe6c292c57cf15dd21602d200714205fea31bef6e356cf5430 1530 kind=1
 module meta meta.wasm sha256:c7ff565dda836b0f5bb0a023d07c8b81c59018d71ba753332573f625fed3bf97 662 kind=0
 leaf fn 0 "vs.core/byte-subs"
 leaf fn 1 "-"
@@ -17,9 +17,8 @@ leaf fn 9 "vs.core/rt-text-subs3"
 leaf fn 10 "vs.reader/vs-parse-radix"
 leaf fn 11 "vs.core/num-long"
 leaf fn 12 "vs.reader/vs-dec-muladd"
-leaf fn 13 "vs.reader/bigint-literal"
-leaf fn 14 "lookup-value"
-leaf fn 15 "str"
+leaf fn 13 "str"
+leaf fn 14 "vs.reader/bigint-literal"
 leaf meta 0 "vs.reader/vs-hex-bigint"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

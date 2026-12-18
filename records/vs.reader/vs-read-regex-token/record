@@ -1,18 +1,17 @@
 vs-record 1
 name vs.reader/vs-read-regex-token
 source src/vs/reader.vs
-span sha256:9de1a8b60d902419b3b85a93b4a65adc22254329ba54fe3e60dae7561baed3df 505
-module fn fn.wasm sha256:21ffaee6e7e3ac0e1c2fb9b164923b7c31c350618bcf07ec9d508bfb24b03410 1555 kind=1
+span sha256:55099ba13837809ce0cefb9d9a13b03008fcbf78402dcc845ec5939c46b9027e 535
+module fn fn.wasm sha256:d9b79d728bca6cd3535b138f8dc4c5997c6db98e58529f51ab2f2bb59a7ecf2f 1497 kind=1
 module meta meta.wasm sha256:df574a149578608360c68755a643734972ff445ce15f595d992bd3992a46fad4 677 kind=0
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 "vs.reader/cursor-pos"
 leaf fn 2 "vs.core/num-lt"
-leaf fn 3 "vs.reader/reader-error!"
-leaf fn 4 "lookup-value"
-leaf fn 5 "EOF while reading regex"
-leaf fn 6 "vs.core/num-equals"
+leaf fn 3 "EOF while reading regex"
+leaf fn 4 "vs.reader/reader-error!"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.core/num-sub"
 leaf fn 7 "vs.reader/cursor-slice"
-leaf fn 8 "vs.core/num-sub"
 leaf meta 0 "vs.reader/vs-read-regex-token"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

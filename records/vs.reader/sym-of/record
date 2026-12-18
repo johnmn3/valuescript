@@ -1,11 +1,10 @@
 vs-record 1
 name vs.reader/sym-of
 source src/vs/reader.vs
-span sha256:fdf8779f5c087e05d3768996c22fa21664f96559ecfc94861502efb6337949c8 45
-module fn fn.wasm sha256:2490225d8afe9c34b4133d0b3f367106f0b5c1f1104272871db9577042a59d76 406 kind=1
+span sha256:0aa2bb4a606b72c9f099a95fb97782e6475cd3858db3bcc32fc1600372b7830b 55
+module fn fn.wasm sha256:9d5cf75369dca4b0d796237587f7a48b8e1dcc8c18d6c02805ee091705a5269c 356 kind=1
 module meta meta.wasm sha256:e1934ba00b4f8cf8d3ab9befeece678fef3260670d769203b50585ecc101208b 660 kind=0
 leaf fn 0 "vs.reader/reader-symbol"
-leaf fn 1 "lookup-value"
 leaf meta 0 "vs.reader/sym-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

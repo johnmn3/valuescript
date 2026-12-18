@@ -1,14 +1,13 @@
 vs-record 1
 name vs.reader/vs-read-vector
 source src/vs/reader.vs
-span sha256:0b5af50057608d26aeff75bb51a59ab383df2de38b0d1472fdc5c87f1b37f0a4 104
-module fn fn.wasm sha256:81fc48db62ccdf67eaab0ac2b30e2cac055bc648adad2ee97e9bc0cf357e292b 585 kind=1
+span sha256:7c45f89a26aa3af320c6dfecc64ab2e6cc4e166e126ee31464bd0e5cd47cd60b 114
+module fn fn.wasm sha256:0d7b557ee81ec2adc19630fc412aed22bcc197c22df86c0e3d1e5905d13008ae 535 kind=1
 module meta meta.wasm sha256:650d7d20b226f4dff56fe4623a568cb8ebe125b67e222803df2057b6b3102475 667 kind=0
 leaf fn 0 "vs.reader/cursor-advance-byte"
-leaf fn 1 "vs.reader/make-vector"
-leaf fn 2 "lookup-value"
-leaf fn 3 "]"
-leaf fn 4 "vs.reader/vs-read-until"
+leaf fn 1 "]"
+leaf fn 2 "vs.reader/vs-read-until"
+leaf fn 3 "vs.reader/make-vector"
 leaf meta 0 "vs.reader/vs-read-vector"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

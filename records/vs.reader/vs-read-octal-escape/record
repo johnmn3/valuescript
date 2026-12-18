@@ -1,8 +1,8 @@
 vs-record 1
 name vs.reader/vs-read-octal-escape
 source src/vs/reader.vs
-span sha256:4e15e5e07633ff37864f1ae4ec51f2259fb9718c657efc0197e865c8f7cc8100 418
-module fn fn.wasm sha256:0c73661afa95788c3599b4d9978147adffccd37ad81c92d1ed19caeae41aa8e1 2947 kind=1
+span sha256:6816691d5d0dd75cab1adff0eef81c83136acf3a618f632531eba33e0d468f5c 428
+module fn fn.wasm sha256:3267d509903efe06f5bc903becee0fcb85d8959e6e688f575ac44f2a0bb3b56d 2889 kind=1
 module meta meta.wasm sha256:b9b6ee770d621e4e557222cdfa0bd31ce90cad5544e35fec053debfa29ad350b 692 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.reader/cursor-peek-byte"
@@ -13,11 +13,10 @@ leaf fn 5 "vs.reader/cursor-advance-byte"
 leaf fn 6 "vs.core/num-mul"
 leaf fn 7 "vs.core/num-add"
 leaf fn 8 "vs.core/num-gt"
-leaf fn 9 "vs.reader/reader-error!"
-leaf fn 10 "lookup-value"
-leaf fn 11 "Octal escape sequence must be in range [0, 377]."
-leaf fn 12 "vs.core/rt-char-of-code"
-leaf fn 13 "vs.core/num-double"
+leaf fn 9 "Octal escape sequence must be in range [0, 377]."
+leaf fn 10 "vs.reader/reader-error!"
+leaf fn 11 "vs.core/rt-char-of-code"
+leaf fn 12 "vs.core/num-double"
 leaf meta 0 "vs.reader/vs-read-octal-escape"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

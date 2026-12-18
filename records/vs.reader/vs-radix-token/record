@@ -1,8 +1,8 @@
 vs-record 1
 name vs.reader/vs-radix-token
 source src/vs/reader.vs
-span sha256:5edae58c44ede6587efc62cfa360e64249ab4616f71af17cef6fc0ab2122ebba 335
-module fn fn.wasm sha256:8494caac490f04f81331cc966494da0d2f04d0031eb088ae0fbb8a13bd349478 2497 kind=1
+span sha256:d9a5106571ffc4f8419447bff20c0c185a644a6c074230e161d9fc7e4ae37ef2 345
+module fn fn.wasm sha256:8980829c50ad2ca76167f01a1af500d2d4a992830f6e1678283da7d0091822e0 2443 kind=1
 module meta meta.wasm sha256:7d4d198b76e3b8c623ce06036890c44240ddd25e25c8be96b190b164ab33d47c 723 kind=0
 leaf fn 0 "vs.core/rt-radix-token"
 leaf fn 1 "vs.core/rt-count-raw"
@@ -14,12 +14,11 @@ leaf fn 6 "vs.reader/vs-parse-radix"
 leaf fn 7 "vs.core/num-long"
 leaf fn 8 "vs.reader/vs-dec-muladd"
 leaf fn 9 "vs.reader/vs-dec-fits-long?"
-leaf fn 10 "vs.reader/bigint-literal"
-leaf fn 11 "lookup-value"
-leaf fn 12 "-"
-leaf fn 13 "str"
-leaf fn 14 "vs.core/num-lt"
-leaf fn 15 "vs.core/num-double"
+leaf fn 10 "-"
+leaf fn 11 "str"
+leaf fn 12 "vs.reader/bigint-literal"
+leaf fn 13 "vs.core/num-lt"
+leaf fn 14 "vs.core/num-double"
 leaf meta 0 "vs.reader/vs-radix-token"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

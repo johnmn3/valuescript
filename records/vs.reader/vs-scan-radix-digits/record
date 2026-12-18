@@ -1,8 +1,8 @@
 vs-record 1
 name vs.reader/vs-scan-radix-digits
 source src/vs/reader.vs
-span sha256:81026ccd1d105c81be4129eea0746cffc83e4d74f347687d3067ea24e50570d0 907
-module fn fn.wasm sha256:26dc12e7476705550ffbd447c5c509ef2df8302685157e107a66ccdd1c342a47 2996 kind=1
+span sha256:198b9395a38024b679fea46efa9e9138af06a03e435887af3cd0607a1bafca03 917
+module fn fn.wasm sha256:575ad0eb1e5a2498ecc9791b26e38343f627a0b82dd02d5ad09d65fd6155625f 2942 kind=1
 module meta meta.wasm sha256:1c97ed0014f5ff70f5eb14b7fa5070351acfbf53cedfdc18f5ea0c785fd892d3 695 kind=0
 leaf fn 0 "vs.reader/cursor-pos"
 leaf fn 1 "vs.reader/cursor-peek-byte"
@@ -12,7 +12,6 @@ leaf fn 4 "vs.core/num-sub"
 leaf fn 5 "vs.core/num-lt"
 leaf fn 6 "vs.reader/cursor-advance-byte"
 leaf fn 7 "vs.reader/cursor-slice"
-leaf fn 8 "lookup-value"
 leaf meta 0 "vs.reader/vs-scan-radix-digits"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

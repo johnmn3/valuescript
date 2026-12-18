@@ -13800,6 +13800,8 @@
 ;; The routed names carry the arity sets of the names they serve (F18b, the `;;@arity` rows above): a wrong count —
 ;; (subs "abc"), (count), ((fn [f] (f "a")) subs) — is Clojure's arity error, a program exception, not a trap stub
 ;; (MEASURED on the slices-3+4 builder 77bce4cf: core_fn_arity_test trapped at run time)
+;; char-count's last arm is rt-cnt, the kernel's $cnt (what the marked `(count x)` here compiled to: the ground row `count`),
+;; never rt-count, the kernel module's root count, which answers 0 for a FORM, a builder handle or a tuple
 ;;@arity vs.core/char-count 1 vs.core/char-subs 2,3 vs.core/char-index-of 2,3 vs.core/char-last-index-of 2,3
 (defn char-count [x]
   (if (vs.core/rt-text? x)
@@ -13807,7 +13809,7 @@
     (if (vs.core/rt-bin? x) (vs.core/rt-bin-len x)   ;; a binary's byte count (B1)
     (if (prog-h-ea? x)
       (prog-h-ea-alength x)   ;; an eventually-linear array's length (L09 C11)
-      (if (line-range? x) (prog-h-struct-call " vs-line-range-count" x) (vs.core/rt-count x))))))   ;; a LineRange's line count (c-speed Unit 1)
+      (if (line-range? x) (prog-h-struct-call " vs-line-range-count" x) (vs.core/rt-cnt x))))))   ;; a LineRange's line count (c-speed Unit 1)
 ;; subs is one body per arity, the names a program link reads for the analyzer's `vs.core/char-subs` (boot.wat
 ;; $st_pfind, step (0b)): the core keeps a single-arity member, so a two-arity defn served (subs s b) and tripped
 ;; (subs s b e) — MEASURED on the first slice-3 builder (ed9b2078): `(subs "abc" 1 2)` RUN-TRIP vs.core/char-subs
@@ -22934,7 +22936,7 @@
 (defn prog--count--1 [x]
   (let [f (prog-h-iface-method x "clojure.lang.Counted" "count")]
     (if (vs.core/rt-nil? f)
-      (let [x (prog-h-jview x)] (if (vs.core/rt-bin? x) (vs.core/rt-bin-len x) (if (prog-h-ea? x) (prog-h-ea-alength x) (if (deferred-text? x) (prog--count--1 (materialise-text! x)) (if (file-range? x) (prog-h-struct-call " vs-file-range-count" x) (if (line-range? x) (prog-h-struct-call " vs-line-range-count" x) (if (line-view? x) (line-view-count x) (vs.core/rt-count x))))))))
+      (let [x (prog-h-jview x)] (if (vs.core/rt-bin? x) (vs.core/rt-bin-len x) (if (prog-h-ea? x) (prog-h-ea-alength x) (if (deferred-text? x) (prog--count--1 (materialise-text! x)) (if (file-range? x) (prog-h-struct-call " vs-file-range-count" x) (if (line-range? x) (prog-h-struct-call " vs-line-range-count" x) (if (line-view? x) (line-view-count x) (vs.core/rt-cnt x))))))))
       (vs.core/rt-call1 f x))))   ;; a Counted deftype: its own count, as RT.count calls .count()
 (defn array [& xs] (prog-h-ea-of (prog--vec--1 xs)))
 

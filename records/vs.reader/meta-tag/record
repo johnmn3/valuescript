@@ -1,14 +1,13 @@
 vs-record 1
 name vs.reader/meta-tag
 source src/vs/reader.vs
-span sha256:a3f9cbecec505294add1fedca16465ceac5f7443e20ec5148efa7851454bcae3 148
-module fn fn.wasm sha256:5a29fd1c33da235063d63701dcc7110337567e9db09773926d3b8e9f44db8011 544 kind=1
+span sha256:38185d21cdd288b267ba8ee3248f2eaafec3487a99d09740bc211174d5fe01ab 178
+module fn fn.wasm sha256:942cd426993df19883257eb60d1e2c1989320f50464380655c3ab5cf79b0b99d 486 kind=1
 module meta meta.wasm sha256:c49e6b4db83b762059e34e235649ea1041b28a6a9c6f600e7a40885744bc89b0 652 kind=0
-leaf fn 0 "vs.reader/reader-accum-push"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.reader/reader-accum-new"
-leaf fn 3 "tag"
-leaf fn 4 "vs.reader/__vs-makeMap"
+leaf fn 0 "vs.reader/reader-accum-new"
+leaf fn 1 "tag"
+leaf fn 2 "vs.reader/reader-accum-push"
+leaf fn 3 "vs.reader/__vs-makeMap"
 leaf meta 0 "vs.reader/meta-tag"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

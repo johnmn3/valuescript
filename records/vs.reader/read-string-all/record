@@ -1,12 +1,11 @@
 vs-record 1
 name vs.reader/read-string-all
 source src/vs/reader.vs
-span sha256:f25ce8bf463bcc79ec6ff805053821bff6e72afd9b48c2f6ea92053ffbf6ba53 80
-module fn fn.wasm sha256:db03ec42443d984b8080ce6703f7043a68d846a4dd7b740f0dca3e1814777e83 439 kind=1
+span sha256:6615a6a8188b9bbadcbb40cb0b718dddf209411181969efba1dc0ebacf8b458b 90
+module fn fn.wasm sha256:03d5f6334d7505cd623f2625dd76f77b2451a2b450eb1ce2c8e8092069927933 389 kind=1
 module meta meta.wasm sha256:73743f3c656bd1ea9bb6d0535a98a39bb2e79a689439c6c6a3bae8dbe2e43ee6 683 kind=0
 leaf fn 0 "vs.reader/make-reader-all"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.reader/vs-read-all"
+leaf fn 1 "vs.reader/vs-read-all"
 leaf meta 0 "vs.reader/read-string-all"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

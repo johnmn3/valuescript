@@ -1,13 +1,12 @@
 vs-record 1
 name vs.reader/instant-error
 source src/vs/reader.vs
-span sha256:6f7fb87d7d8424586e6d26d96448d746bb050660a33fb0eadf30cd2e0c1d12ae 87
-module fn fn.wasm sha256:4298239bc897c737953d34f4e842c0bc388be658f0526e11faab95bfcf522fa2 442 kind=1
+span sha256:4d40345d09fe0917f928cae59411c9c59cf6905ce3fb3551a4c2262b221c4b8c 97
+module fn fn.wasm sha256:6355c7b808dcb9efc778aa845bd315fca93019b9f66c9e5f1efd3d422798e30f 392 kind=1
 module meta meta.wasm sha256:1d5f1bcadfbb16a6933c2aa80f2754a6c7e5d84aff2ea6263d100bc1e112955a 739 kind=0
-leaf fn 0 "vs.reader/reader-error!"
-leaf fn 1 "lookup-value"
-leaf fn 2 "Invalid #inst: "
-leaf fn 3 "str"
+leaf fn 0 "Invalid #inst: "
+leaf fn 1 "str"
+leaf fn 2 "vs.reader/reader-error!"
 leaf meta 0 "vs.reader/instant-error"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

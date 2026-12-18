@@ -1,21 +1,20 @@
 vs-record 1
 name vs.reader/vs-read-all
 source src/vs/reader.vs
-span sha256:1dbac872b4a492735ac2c45fb412305ee182c3e068e39ede80df9b26553d5872 542
-module fn fn.wasm sha256:b75102035ed92b1af709fd7dcf31fc8ed0cefa951f4d7ea1976a5b1d68379216 1432 kind=1
+span sha256:9eb56fc222509e9ac7c1f3f44b318ecd87d57bc2fe666a480f3324700c04897d 582
+module fn fn.wasm sha256:fe2cbade1026fed3cbaf57543c94b02da1514bb3f2c35fd8f8c0cc5e8980cc2c 1370 kind=1
 module meta meta.wasm sha256:f357158152dbd1a4226c8294f21159d4ddcafe4a1f55f40b7c14b1aa719ab060 661 kind=0
 leaf fn 0 "vs.reader/reader-accum-new"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.reader/vs-read-form"
-leaf fn 3 "vs.reader/eof-sentinel?"
-leaf fn 4 "vs.reader/skip-sentinel?"
-leaf fn 5 "vs.reader/splice-marker?"
-leaf fn 6 "vs.reader/splice-unwrap"
-leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "form-count"
-leaf fn 9 "vs.core/num-lt"
+leaf fn 1 "vs.reader/vs-read-form"
+leaf fn 2 "vs.reader/eof-sentinel?"
+leaf fn 3 "vs.reader/skip-sentinel?"
+leaf fn 4 "vs.reader/splice-marker?"
+leaf fn 5 "vs.reader/splice-unwrap"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "form-count"
+leaf fn 8 "vs.core/num-lt"
+leaf fn 9 "js-nth"
 leaf fn 10 "vs.reader/reader-accum-push"
-leaf fn 11 "js-nth"
 leaf meta 0 "vs.reader/vs-read-all"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

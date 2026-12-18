@@ -1,16 +1,15 @@
 vs-record 1
 name vs.ir/vs-emit-single-fn
 source src/vs/ir.vs
-span sha256:d9d1cbd40a2fb53b4c0c1aff267834e773121d8d415d0cf4567e981838ed7c0a 211
-module fn fn.wasm sha256:16914e016d5f7098a575df63d9d4eba916cc2d01ffcbd812695bf2389eb4be1b 545 kind=1
+span sha256:5d74cc82c2f34a7c93e5732b9da96033fb0d62dc071a81927ee1f4bfc74ce226 217
+module fn fn.wasm sha256:91acd00f536d278f2d7414898a85c55d94238858f1e0b8a661d45f3c47639365 495 kind=1
 module meta meta.wasm sha256:94a2fe2ce9c880677b1000ab322515ca52c5c4d2f1689ded7f823fcb7b34afce 693 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.ir/__vs-irFnParams"
 leaf fn 2 "body"
 leaf fn 3 "vs.ir/vs-emit-ir-inner"
 leaf fn 4 "vs.ir/ir-fn-meta"
-leaf fn 5 "lookup-value"
-leaf fn 6 "vs.ir/__vs-irFnCreate"
+leaf fn 5 "vs.ir/__vs-irFnCreate"
 leaf meta 0 "vs.ir/vs-emit-single-fn"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

@@ -1,11 +1,10 @@
 vs-record 1
 name vs.ir/vs-ir-loop-budget
 source src/vs/ir.vs
-span sha256:17bd2c402ec22920cfa2aba7d14a862b511210af136a4cfd10a377543e7b2d40 66
-module fn fn.wasm sha256:6a268e989f945e5d2a81caee215b3abb386ee1dca0f4535ec852fa53db2ad77c 502 kind=1
+span sha256:721893d920b6dcce5136336ed0fb34ad2b52e5c6d286b719c52268f0de823e38 72
+module fn fn.wasm sha256:b668e8d70db3f9b1da270dd9eb86f136a80cd3904e59d59174bd403f8bfc0c9c 452 kind=1
 module meta meta.wasm sha256:29d8cc7d2264fb10e08027e28cf1ff3401a40f1560932a17d4bdb0d2c393be84 663 kind=0
 leaf fn 0 "vs.ir/loop-budget"
-leaf fn 1 "lookup-value"
 leaf meta 0 "vs.ir/vs-ir-loop-budget"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

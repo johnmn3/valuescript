@@ -1989,9 +1989,11 @@ edit below is static reading against the census rows
     `clojure.string/replace` (and the rest) to `vs.core/char-*`. `vs.core` defines those functions and calls the plain
     names inside them, so once its marker drops:
     - `char-count`'s last arm `(count x)` and `prog--count--1`'s last arm would route back to `char-count`: an
-      infinite recursion for any value that is not text. Both now call `rt-count`, the ground row `$cnt`
-      (`program_runtime.vs` `f1074`). That is what the marked `(count x)` compiled to (the emitter's `u.f1` row
-      `["u.f1" "count" "cnt"]`).
+      infinite recursion for any value that is not text. Both call the ground row `$cnt`, what the marked `(count x)`
+      compiled to (the emitter's `u.f1` row `["u.f1" "count" "cnt"]`). **Corrected 2026-12-18 (landing #29, below):**
+      this step first spelled it `rt-count` (`program_runtime.vs` `f1074`), which is not `$cnt`: `f1074` is
+      `(cbox_i32 (kernel/cnt x))`, the kernel module's root count, 0 for anything that is no vector, map or list root.
+      `$cnt` is now exported as `prog:vs.core/rt-cnt` (`f1074a`) and the two arms call that.
     - `char-replace`'s fallback `(clojure.string/replace s m r)` would call itself. The byte row's one export name,
       `prog:clojure.string/replace`, is the name routing now takes away. **Kernel-port edit:** `program_runtime.vs`
       exports the same row again as `prog:vs.core/rt-byte-replace` (`re_byte_replace`), and `char-replace` calls it.
@@ -3453,3 +3455,32 @@ changes either way.
   source under `src/vs` declares a name it does not define. The twelve kernel arms the fourth run's commit left
   untraced (bigl, decf, loopbudget, qcolltag, ratl, rgxl, splu, splw, strget, tagf …) were these declares' Vars.
   Not built when written: the eighth run.
+- **The eighth run** (4:17 – 4:33 PM ET, `ce3685ae4df`): linked `afe6544d38b35b17`, the land's walk passed again, and
+  the speed gate read UNMEASURED again: the pair's compile of the probe answered `X 2 0 1201 class java.lang.Object
+  cannot be cast to class java.lang.Number`. This pair is the first compiler built from the unmarked text that has ever
+  run, so from here its defects were found on the built pair itself, with no rebuild between them (from the run's end to 5:30 PM ET):
+  - **How.** A scratch copy of the landed compiler, patched in place. The kernel's `nr_notnum` made to trap, so
+    wasmtime prints the backtrace of a number refusal. A source fix emulated by redirecting the `call` it changes, so
+    the next defect shows. The copy's self-link digest rewritten (FNV-1a-64 over sections 1, 2, 3 and 10, at the
+    symbol table's +56) so THE LINK accepts it. And for the runtime half alone: a program compiled by the installed
+    compiler (`compile pair w0:N`), linked over the new core (`pairlink`), run by the native engine. A reported hang on
+    a bare `1` was a PHANTOM: a 15 s timeout cutting the native engine's first build of the pair (30 s).
+  - **Defect 1, `analyzer_scope.vs` `-sf` / `-nx`.** `scope-frame-abs` / `ns-context-abs` answer the frame or -1, and
+    the test was `(< a 0)`: an order comparison of a frame, Clojure's ClassCastException. The marked model's inline
+    compare read the address. Now `(= a -1)`. Backtrace: `vs-analyze` → `sc-parent` → `num-lt/2`; 120 sites in 92
+    functions carried the inlined test.
+  - **Defect 2, `wasm/backend.vs` `d-ah-hook`.** The env's key for a held call argument was `(int node)`; a node is no
+    number. `jit_wasm.vs` `w5-ah-mark-env` writes that key with `vs.core/rt-addr` and `w5-ah-hook` reads it so; the
+    backend's copy now does too. Backtrace: `uni-module` → `d-emit-as` → `d-emit-typed` → `d-ah-hook` → `num-int/1`.
+  - **Defect 3, `core.vs` `char-count` / `prog--count--1`** (the correction above). Every form module the new compiler
+    emitted had an empty function section and no local declarations — `wasm_builder.vs` `func-section-many` and
+    `jit_wasm.vs` `w5-emit-local-decls` take `count` of the encoder's list forms — so THE LINK wrote a `_start` that
+    called function 0. MEASURED on the new core: `(count (vs.core/rt-flist1 5))` 0, `(vs.core/rt-fc …)` 1; the
+    installed pair answers 1 and 1.
+  - **With the three emulated on the eighth run's pair** (5:22 – 5:30 PM ET; the source fixes NOT BUILT): `(println
+    "hi")` compiles to the installed pair's 342-byte form module, links, passes `wasm-validate` and prints `hi`; a
+    `defn` and its call print 3; `(reduce + (map inc [1 2 3]))` prints 9; `(:a m)`, `str` and `count` print `1 x1 2`;
+    `toolchain/speed-probe.vs` compiles and its sha256 of a 1 MB file equals `sha256sum`'s. Every program this pair
+    links is 47 MB (the first generation's eager def roots hold the corpus), against the installed pair's 2.3 MB for
+    the speed probe.
+

@@ -2,7 +2,7 @@ vs-record 1
 name vs.reader/vs-read-keyword
 source src/vs/reader.vs
 span sha256:a9eca3ce9751fe3d1bd0933e4168a24ccce75b759087ae5832c9b676da0330b2 646
-module fn fn.wasm sha256:22bedf8eac33de8458947c94e69559d313232a4a29d19d122fab1f67a8269754 3930 kind=1
+module fn fn.wasm sha256:45d1caeb7875bf2fd6a8aca981725eb900cdab316e9cd64ac7bbc1d67d40b88e 3886 kind=1
 module meta meta.wasm sha256:6a4087b64b093e4035b366f3aac68557c6b65832e2201872daadde273b785a0a 669 kind=0
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 "vs.reader/cursor-peek-byte"
@@ -12,11 +12,11 @@ leaf fn 4 "vs.reader/rc-mode"
 leaf fn 5 "lookup-value"
 leaf fn 6 "deref"
 leaf fn 7 "vs.reader/vs-token-end?"
-leaf fn 8 "vs.reader/reader-error!"
-leaf fn 9 "Unexpected character: '"
-leaf fn 10 "vs.reader/cursor-peek"
-leaf fn 11 "'"
-leaf fn 12 "str"
+leaf fn 8 "Unexpected character: '"
+leaf fn 9 "vs.reader/cursor-peek"
+leaf fn 10 "'"
+leaf fn 11 "str"
+leaf fn 12 "vs.reader/reader-error!"
 leaf fn 13 "vs.reader/cursor-slice"
 leaf fn 14 "vs.core/rt-count-raw"
 leaf fn 15 "vs.core/char-count"
