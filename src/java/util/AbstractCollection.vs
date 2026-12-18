@@ -9,7 +9,7 @@
                    calls it (a boolean answer means less-than), a shim answers its compare
      -items        the elements of any collection, in order: a shim collection's toArray, a ValueScript coll's seq
    (java.util.Objects' statics answer through these; it is not required here because its literal Java names `hash`
-   and `compare` are core names — see A6c-REPORT.md.)"
+   and `compare` are core names — see A6c-REPORT.md.)" {:vs/lang true}
   (:require [vs.interop :as i]
             [clojure.string :as cs]
             [java.util.Iterator :as it]))

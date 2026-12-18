@@ -17,7 +17,7 @@
    state traffic saved), because split-lines does not split on a lone \\r. readLine over whole lines with no lone
    \\r is a NATIVE RUN (:ts, arm-ts): vs.core's read-line over a StringReader stream of the buffer. Every
    other method (read, skip, ready, mark, reset, close) first moves the rest of :tb into the code-point buffer
-   (spill!), so each keeps the JDK's algorithm exactly."
+   (spill!), so each keeps the JDK's algorithm exactly." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.io.Reader :as r]
             [java.nio.charset.Charset :as cs]

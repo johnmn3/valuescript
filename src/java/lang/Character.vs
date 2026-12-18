@@ -8,7 +8,7 @@
    the scripts' blocks (Latin Extended, Greek, Cyrillic, Armenian, Hebrew, Arabic, Devanagari, CJK, kana,
    Hangul, the fullwidth forms) for letters; every decimal-digit (Nd) block the JDK's digit() reads for
    digits; the case pairs of Latin-1, Latin Extended-A, Greek, Cyrillic, Armenian and the fullwidth Latin
-   letters for case mapping."
+   letters for case mapping." {:vs/lang true}
   (:require [vs.interop :as i]))
 
 (def MIN_RADIX 2)

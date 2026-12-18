@@ -2,7 +2,7 @@
   "java.lang.Long — the JDK surface Clojure programs call (UP1 A6a; the clinj model, contract
    test/up1-conformance/A6-CONTRACT.md). A ValueScript integer is a java.lang.Long (vs.interop/class-name-of).
    Parsing follows the JDK's grammar and messages exactly (java.lang.Number's exact two-limb parser), and a value
-   is its long exactly (unit N: until then a value past 2^53 was the nearest double, as a literal read)."
+   is its long exactly (unit N: until then a value past 2^53 was the nearest double, as a literal read)." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.lang.Number :as n]
             [java.lang.Double :as dbl]))

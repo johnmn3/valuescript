@@ -11,7 +11,7 @@
    Two statics carry core names, sort and compare, as the contract keeps the literal Java names. They are reached by
    their qualified names only (Arrays/sort → java.util.Arrays/sort): the link binds a bare core name to the core fn,
    never to a library's defn (boot.wat $lk_nameeq, 50e4a5db). So an unqualified sort / compare in THIS file is the
-   core fn too — the statics call one another through the helpers -sort-array / -compare-arrays."
+   core fn too — the statics call one another through the helpers -sort-array / -compare-arrays." {:vs/lang true}
   (:require [vs.interop :as i]
             [clojure.string :as cs]
             [java.util.AbstractCollection :as ac]

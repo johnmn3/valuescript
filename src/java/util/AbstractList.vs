@@ -8,7 +8,7 @@
    toArray, subList and reversed answer snapshots (subList is a new list, not a view); equals compares content
    with any List — a list shim, or a ValueScript vector, list or seq — element by element (Objects.equals).
    Named limit: (count al) / (seq al) / (nth al i) and the other core seq fns see the instance map, not its
-   elements, until core can ask a shim for its items (A6-CONTRACT.md: A6d)."
+   elements, until core can ask a shim for its items (A6-CONTRACT.md: A6d)." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.util.AbstractCollection :as ac]
             [java.util.Iterator :as it]

@@ -1,7 +1,7 @@
 (ns java.util.List
   "java.util.List — the interface and its statics (UP1 A6c; A6-CONTRACT.md §4). List/of and List/copyOf answer the
    JDK's unmodifiable list as ValueScript's own immutable vector (value-equal, seqable, refusing nil elements with
-   NullPointerException as the JDK's does); the mutable lists are java.util.ArrayList / LinkedList."
+   NullPointerException as the JDK's does); the mutable lists are java.util.ArrayList / LinkedList." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.util.AbstractCollection :as ac]))
 

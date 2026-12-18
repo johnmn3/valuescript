@@ -15,7 +15,7 @@
    the numeric tower's vs.core/num-mul · num-add, and (.nextLong (Random. 42)) answered -5025562857975150000, the
    nearest double). nextDouble and nextFloat are doubles, never ratios. Named limits: nextLong(bound) /
    nextLong(origin, bound) are refused; nextBytes and the streams (ints, longs, doubles) are not carried. Once A6a's
-   java.lang.StrictMath lands, -sqrt / -log belong there (one implementation)."
+   java.lang.StrictMath lands, -sqrt / -log belong there (one implementation)." {:vs/lang true}
   (:require [vs.interop :as i]
             [System :as arm]))
 

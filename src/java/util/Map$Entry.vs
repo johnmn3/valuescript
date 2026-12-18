@@ -1,7 +1,7 @@
 (ns java.util.Map$Entry
   "java.util.Map$Entry — the JDK surface (UP1 A6c; A6-CONTRACT.md §4). A map entry is ValueScript's own: the [k v]
    2-vector every map's seq answers (key / val / destructuring read it; .getKey / .getValue on it are the methods
-   of VS's own values, packet A6a). This file carries the interface and its static comparators."
+   of VS's own values, packet A6a). This file carries the interface and its static comparators." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.util.AbstractCollection :as ac]))
 

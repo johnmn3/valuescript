@@ -21,7 +21,7 @@
                                   end is left unconsumed for the next bytes
      (-byte-array bs)             a byte string as the byte[] a Java method answers: a byte array of signed numbers
      (-byte-string x)             a byte[] (a vector or seqable of numbers) or a byte string as a byte string
-     (-code-points s) · (-from-code-points cps)   a string's code points, and back"
+     (-code-points s) · (-from-code-points cps)   a string's code points, and back" {:vs/lang true}
   (:require [vs.interop :as i]
             [clojure.string :as s]
             [java.nio.charset.UnsupportedCharsetException]

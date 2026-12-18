@@ -20,7 +20,7 @@
                        runtime's own raises and ex-info's ExceptionInfo carry too (UP1 A3, the exception model)
 
    This file is the runtime those lower to; it is a library, compiled in front of a program that uses it
-   (vs/scripts/vs-wasm-leg's prelude), so editing it needs no bake.")
+   (vs/scripts/vs-wasm-leg's prelude), so editing it needs no bake." {:vs/lang true})
 
 ;; ── the class registry ───────────────────────────────────────────────────────────────────────────────
 ;; fqcn -> {:super \"<fqcn>\"|nil :interfaces [\"<fqcn>\" …] :methods {\"<javaName>\" (fn [this & args] …)}}

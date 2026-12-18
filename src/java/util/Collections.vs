@@ -15,7 +15,7 @@
    names. They are reached by their qualified names only (Collections/sort → java.util.Collections/sort): the link
    binds a bare core name to the core fn, never to a library's defn (boot.wat $lk_nameeq, 50e4a5db). So an
    unqualified sort / shuffle in THIS file is the core fn too — the statics call one another through the helpers
-   -sort-list / -shuffle-list, and name the core fns qualified (clojure.core/reverse …) for the reader."
+   -sort-list / -shuffle-list, and name the core fns qualified (clojure.core/reverse …) for the reader." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.util.AbstractCollection :as ac]
             [java.util.Iterator :as it]

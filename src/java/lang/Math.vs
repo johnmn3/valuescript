@@ -9,7 +9,7 @@
    one a double; a method the JDK types double answers a double; a non-number is the reflector's
    IllegalArgumentException for an overloaded method, ClassCastException (NullPointerException for nil) for one
    with a single double parameter; the *Exact family's ArithmeticException \"long overflow\" (toIntExact's
-   \"integer overflow\"), floorDiv's \"/ by zero\"."
+   \"integer overflow\"), floorDiv's \"/ by zero\"." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.lang.StrictMath :as sm]
             [java.util.Random]))

@@ -3,7 +3,7 @@
    (Object.) is a fresh instance, equal only to itself (an :id from a counter), as `locking` and
    identity-keyed tables need; its toString is java.lang.Object@<hex hashCode>. Object's getClass / equals /
    hashCode / toString for every other value are vs.interop's (object-method); a class with its own registers it.
-   string-hash (String.hashCode's arithmetic) lives here, the root every class file may require."
+   string-hash (String.hashCode's arithmetic) lives here, the root every class file may require." {:vs/lang true}
   (:require [vs.interop :as i]))
 
 (defn string-hash

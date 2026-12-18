@@ -1,7 +1,7 @@
 (ns java.util.HashMap
   "java.util.HashMap — the JDK surface (UP1 A6c; A6-CONTRACT.md §4): every Map method is java.util.AbstractMap's
    (see there: a mutable map in an atom; keySet / values / entrySet snapshots; insertion-order iteration, not the
-   JDK's hash-bucket order). nil keys and values are allowed, as the JDK's HashMap allows them."
+   JDK's hash-bucket order). nil keys and values are allowed, as the JDK's HashMap allows them." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.util.AbstractMap :as am]))
 

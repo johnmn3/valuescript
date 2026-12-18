@@ -11,7 +11,7 @@
        double);
      · the radix renderer of a two-limb integer (Long.toString / toHexString / Integer.toBinaryString …);
      · the narrowing conversions ((int) (short) (byte) of a long, (long) (int) of a double).
-   The JDK's NumberFormatException messages are part of the surface: rows assert them."
+   The JDK's NumberFormatException messages are part of the surface: rows assert them." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.lang.Character :as c]))
 

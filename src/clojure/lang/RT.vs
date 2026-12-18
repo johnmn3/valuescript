@@ -1,7 +1,7 @@
 (ns clojure.lang.RT
   "clojure.lang.RT — the runtime statics Clojure programs call by name (UP1 A6a; contract
    test/up1-conformance/A6-CONTRACT.md): classForName and classForNameNonLoading answer as Class/forName does.
-   RT's statics named like core fns (count, nth, get, seq, …) are clojure.core's own and are not shadowed here."
+   RT's statics named like core fns (count, nth, get, seq, …) are clojure.core's own and are not shadowed here." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.lang.Class :as c]))
 

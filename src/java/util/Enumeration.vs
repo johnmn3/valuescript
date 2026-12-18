@@ -2,7 +2,7 @@
   "java.util.Enumeration — the JDK surface (UP1 A6c; A6-CONTRACT.md §4): the legacy iterator Hashtable.keys /
    elements, Properties.propertyNames and Collections/enumeration answer, over a snapshot of the elements:
    {:vs-type \"java.util.Enumeration\" :items <vector> :pos <atom>}; nextElement past the end is
-   NoSuchElementException."
+   NoSuchElementException." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.util.Iterator :as it]
             [java.util.NoSuchElementException]))

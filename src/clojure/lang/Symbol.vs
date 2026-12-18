@@ -2,7 +2,7 @@
   "clojure.lang.Symbol — the statics and instance methods of a symbol (UP1 A6a; contract
    test/up1-conformance/A6-CONTRACT.md): Symbol/intern and Symbol/create split \"ns/name\" at the FIRST slash
    (\"/\" alone is a name), as clojure.core/symbol does; getName, getNamespace, toString, compareTo, invoke,
-   meta / withMeta. hashCode / hasheq are clojure.lang.Util's."
+   meta / withMeta. hashCode / hasheq are clojure.lang.Util's." {:vs/lang true}
   (:require [vs.interop :as i]))
 
 (defn split-name

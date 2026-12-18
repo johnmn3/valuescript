@@ -39,7 +39,7 @@
      (map-value-page! addr k)                 map-page!, PRIVATE: a VALUE window — the program adopts the page through its
                                               CID-to-region table and the kernel's header stamps stay in memory, never
                                               in the file (L14 unit 7, C12 values past 2 GiB; vs.tier/window-tier)
-     (tier-counts)                            {:remaps :page-files :rss-file} — the host's disk-tier receipts")
+     (tier-counts)                            {:remaps :page-files :rss-file} — the host's disk-tier receipts" {:vs/lang true})
 
 (def ^:private OP_MAP 1)
 (def ^:private OP_EXTEND 2)

@@ -12,7 +12,7 @@
 
    Named limits: randomUUID draws its 122 bits from java.util.Random seeded by the nanoTime arm — this runtime has
    no WASI random_get arm (a program-runtime arm and a bake would add one), so it is not cryptographically strong;
-   nameUUIDFromBytes (MD5) is not carried."
+   nameUUIDFromBytes (MD5) is not carried." {:vs/lang true}
   (:require [vs.interop :as i]
             [clojure.string :as cs]
             [java.util.Random]))

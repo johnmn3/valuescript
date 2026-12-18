@@ -5,7 +5,7 @@
    holding a binary32 value: round-float rounds to the nearest one, ties to even, exactly.
 
    A double argument where the JDK takes a float passes Clojure's RT.floatCast first, as the compiler emits it:
-   IllegalArgumentException \"Value out of range for float: <x>\" past ±Float.MAX_VALUE."
+   IllegalArgumentException \"Value out of range for float: <x>\" past ±Float.MAX_VALUE." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.lang.Number :as n]
             [java.lang.Double :as d]))

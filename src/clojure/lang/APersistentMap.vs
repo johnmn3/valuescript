@@ -2,7 +2,7 @@
   "clojure.lang.APersistentMap — the clojure.lang and java.util.Map methods of a ValueScript map (UP1 A6a;
    contract test/up1-conformance/A6-CONTRACT.md), registered on the abstract superclass both map classes extend:
    count, size, valAt, get, containsKey, containsValue, entryAt, assoc, without, cons, seq, keySet, values,
-   entrySet, isEmpty, iterator, meta / withMeta, toString, equiv. hashCode / hasheq are clojure.lang.Util's."
+   entrySet, isEmpty, iterator, meta / withMeta, toString, equiv. hashCode / hasheq are clojure.lang.Util's." {:vs/lang true}
   (:require [vs.interop :as i]
             [clojure.lang.PersistentArrayMap]
             [clojure.lang.PersistentHashMap]

@@ -13,7 +13,7 @@
    both): a shift right by 8 is a quot by 256, and each xor is taken
    over the two operands' signed 32-bit forms (java.util.Date's -hash does the same) and brought back unsigned.
 
-   The instance is mutable: {:vs-type \"java.util.zip.CRC32\" :state <atom value>}."
+   The instance is mutable: {:vs-type \"java.util.zip.CRC32\" :state <atom value>}." {:vs/lang true}
   (:require [vs.interop :as i]))
 
 (def -p32 4294967296)

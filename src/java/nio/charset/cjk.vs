@@ -3,7 +3,7 @@
    0201 katakana (Shift_JIS, EUC-JP) and the JIS X 0208 kana rows 4 and 5 with five row-1 marks; any other JIS X
    0208 character (a kanji) is unmappable — `?` on encode, U+FFFD on decode — a documented gap of the shim. Bytes are
    VS byte strings, text VS strings. Charset/-encode and -decode-part dispatch here; the signatures are theirs:
-   (sjis-encode text) -> bytes, (sjis-decode bs eof?) -> [text consumed], likewise eucjp- and iso2022jp-.")
+   (sjis-encode text) -> bytes, (sjis-decode bs eof?) -> [text consumed], likewise eucjp- and iso2022jp-." {:vs/lang true})
 
 (defn- code-points [s] (mapv int (seq s)))
 (defn- from-code-points [cps]

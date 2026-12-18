@@ -2,7 +2,7 @@
   "clojure.lang.PersistentVector — the class of a ValueScript vector (vs.interop/class-name-of), with Clojure
    1.12's supers and the interfaces they extend, so instance? and the method lookup walk them (UP1 A6a;
    contract test/up1-conformance/A6-CONTRACT.md). Its methods are java.lang's / clojure.lang.APersistentVector's;
-   a map entry is a 2-vector here (MapEntry's methods sit on this class too)."
+   a map entry is a 2-vector here (MapEntry's methods sit on this class too)." {:vs/lang true}
   (:require [vs.interop :as i]))
 
 (def EMPTY [])

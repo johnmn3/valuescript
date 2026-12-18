@@ -12,7 +12,7 @@
    keySet / values / entrySet answer SNAPSHOT vectors in iteration order (entries are map entries — vs.core/rt-map-entry,
    the [k v] vector key / val / destructuring read) — not live views: a removal through one does not reach the map.
    Named limit: HashMap iterates in insertion order, not the JDK's hash-bucket order (equal for the small
-   ascending-key maps most code builds; a printed HashMap of other keys may order differently)."
+   ascending-key maps most code builds; a printed HashMap of other keys may order differently)." {:vs/lang true}
   (:require [vs.interop :as i]
             [clojure.string :as cs]
             [java.util.AbstractCollection :as ac]

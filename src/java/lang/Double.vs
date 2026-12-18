@@ -8,7 +8,7 @@
      toString      Double.toString: the shortest digits that round-trip (the runtime's printer finds them), laid
                    out as the JDK lays them out — 1.0, 1.0E10, 1.0E-5, 4.9E-324
      bits          doubleToLongBits / longBitsToDouble on the IEEE-754 fields, every step exact, the bits a long
-                   (unit N: until then the long past 2^53 was its nearest double, as an integer literal read)"
+                   (unit N: until then the long past 2^53 was its nearest double, as an integer literal read)" {:vs/lang true}
   (:require [vs.interop :as i]
             [java.lang.Number :as n]))
 

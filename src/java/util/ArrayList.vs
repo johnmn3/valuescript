@@ -1,6 +1,6 @@
 (ns java.util.ArrayList
   "java.util.ArrayList — the JDK surface (UP1 A6c; A6-CONTRACT.md §4): every List method is java.util.AbstractList's
-   (see there: a mutable list in an atom, the JDK's index messages, snapshots for toArray / subList)."
+   (see there: a mutable list in an atom, the JDK's index messages, snapshots for toArray / subList)." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.util.AbstractList :as al]))
 

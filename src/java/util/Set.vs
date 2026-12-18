@@ -1,7 +1,7 @@
 (ns java.util.Set
   "java.util.Set — the interface and its statics (UP1 A6c; A6-CONTRACT.md §4). Set/of and Set/copyOf answer the JDK's
    unmodifiable set as ValueScript's own immutable set; Set/of refuses a nil (NullPointerException) or a duplicate
-   (IllegalArgumentException \"duplicate element: x\") as the JDK's does."
+   (IllegalArgumentException \"duplicate element: x\") as the JDK's does." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.util.AbstractCollection :as ac]))
 

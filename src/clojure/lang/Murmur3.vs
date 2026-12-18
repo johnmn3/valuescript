@@ -4,7 +4,7 @@
    the wrap to 32 bits (bit-or 0); rotl and the shifts are ValueScript's 32-bit bit operations.
 
    Murmur3.hashOrdered calls Util.hasheq and Util.hasheq calls Murmur3 — a cycle two namespaces cannot spell —
-   so the hash core lives here (hasheq*, hash-combine) and clojure.lang.Util's statics delegate to it."
+   so the hash core lives here (hasheq*, hash-combine) and clojure.lang.Util's statics delegate to it." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.lang.Number :as n]
             [java.lang.Object :as o]

@@ -9,7 +9,7 @@
    regex methods are thin adapters over ValueScript's own regex (re-pattern, clojure.string/split and
    replace, whose replacement strings already read $n as Java's do). getBytes and the byte constructors are
    java.nio.charset.Charset's codec — the one every byte<->text door shares (the A6 single-codec decision): every
-   charset it serves, the JDK's malformed-input replacement, byte[] as a vector of signed numbers."
+   charset it serves, the JDK's malformed-input replacement, byte[] as a vector of signed numbers." {:vs/lang true}
   (:require [vs.interop :as i]
             [java.lang.Object :as o]
             [java.lang.Character :as c]
