@@ -1,10 +1,10 @@
 vs-record 1
 name java.util.regex.Matcher/__form22
 source src/java/util/regex/Matcher.vs
-span sha256:f99ddf41086169d756a861509444072e8e0cbf0f84c25ebdc25aa42e5fea1a40 1501
-module meta meta.wasm sha256:5bdf5cecc6e11282ad024572da760b8dcd44d66efdee6510cf5a65f80eee23c7 502 kind=0
-leaf meta 0 "java.util.regex.Matcher/-expand-replacement"
+span sha256:1194179c74109faf29b65a520df333236064df1da3878a003754bc95d98e7e1d 530
+module meta meta.wasm sha256:b18ae7a306ad6afd783aa600d2f7990e9b12d7fc5ae3a13d61a16c70a59bbad3 492 kind=0
+leaf meta 0 "java.util.regex.Matcher/-anchored"
 leaf meta 1 "make-fn-value"
 leaf meta 2 "vs.core/rt-var-set!"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

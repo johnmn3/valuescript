@@ -17,6 +17,7 @@
   (:require [vs.interop :as i]
             [clojure.string :as s]
             [java.io.File]
+            [java.lang.System]
             [java.net.URL]
             [java.net.URI]
             [java.net.URLEncoder]
@@ -309,10 +310,38 @@
   (let [p (i/invoke (reduce (fn [acc x] (file acc x)) (file f) more) "getParentFile")]
     (if (nil? p) nil (i/invoke p "mkdirs"))))
 
+(declare -slurp)
+
+(defn- -deps-paths
+  "the :paths strings of the deps.edn text t, [\"src\"] when it names none (the Clojure CLI's default)"
+  [t]
+  (let [m (re-find #":paths\s*\[([^\]]*)\]" (or t ""))
+        ps (when m (mapv second (re-seq #"\"([^\"]*)\"" (second m))))]
+    (if (seq ps) ps ["src"])))
+
+(defn- -classpath
+  "the program's classpath, as the Clojure CLI builds it: the working directory's deps.edn :paths (PWD; the guest's / is
+   the host's /), then the library roots the run was given (VS_CLJ_ROOTS, colon-separated)"
+  []
+  (let [pwd (or (java.lang.System/getenv "PWD") "/")
+        deps (str pwd "/deps.edn")
+        own (mapv (fn [p] (if (s/starts-with? p "/") p (str pwd "/" p)))
+                  (-deps-paths (when (i/invoke (i/construct "java.io.File" deps) "isFile") (-slurp deps nil))))
+        roots (remove (fn [r] (= r "")) (s/split (or (java.lang.System/getenv "VS_CLJ_ROOTS") "") #":"))]
+    (into own roots)))
+
 (defn resource
-  "Returns the URL for a named resource — nil: a ValueScript program has no classpath."
-  ([n] nil)
-  ([n loader] nil))
+  "Returns the URL for a named resource: the first classpath directory (-classpath) holding n, as a file: URL; nil when
+   none does. MEASURED before (2026-12-17, usermanager run 30 on cohost.core, natively): resource answered nil for
+   every name, and selmer.validator's (slurp (io/resource \"selmer-error-template.html\")) stopped the program's load at
+   form 2831 with \"Cannot open <nil> as a Reader.\"; selmer's render-file reads every template through it."
+  ([n] (resource n nil))
+  ([n loader]
+   (let [n (if (s/starts-with? (str n) "/") (subs (str n) 1) (str n))]
+     (some (fn [r]
+             (let [f (i/construct "java.io.File" (str r "/" n))]
+               (when (i/invoke f "exists") (as-url f))))
+           (-classpath)))))
 
 ;; ── slurp / spit over any source ─────────────────────────────────────────────────────────────────────────
 (defn -slurp

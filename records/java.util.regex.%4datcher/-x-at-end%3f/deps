@@ -1,0 +1,11 @@
+boolean
+clojure.core/nth
+clojure.string/includes?
+filter
+last
+nth
+re-seq
+seq
+vs.macros/and-core
+vs.macros/defn-core
+vs.macros/or-core

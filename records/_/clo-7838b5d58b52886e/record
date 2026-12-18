@@ -1,0 +1,10 @@
+vs-record 1
+name clo-7838b5d58b52886e
+source src/clojure/java/io.vs
+span sha256:87e10446a04f77bf2f36461a885a30479572875f327c6df94c2608063fe5d35e 637
+module clo-7838b5d58b52886e clo-7838b5d58b52886e.wasm sha256:c124491c00be04278d394e2677499a499659a4be972b0a81e8f579ae28ee15f0 598 kind=1 cid=clo-7838b5d58b52886e capc=1 argc=1 arity=66
+leaf clo-7838b5d58b52886e 0 "/"
+leaf clo-7838b5d58b52886e 1 "clojure.string/starts-with?"
+leaf clo-7838b5d58b52886e 2 "str"
+layout value
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

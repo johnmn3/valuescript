@@ -2,7 +2,7 @@ vs-record 1
 name java.net.URI/build
 source src/java/net/URI.vs
 span sha256:d87c823e88d40b3647cb9a23b79a03a65d185909fb73c685dcb2512a613debad 1166
-module fn fn.wasm sha256:daaffc42cb8884977e3d8003ec321bad39f11d8e950cb974dac63c480e7d0058 3298 kind=1 arity=71 rest=1
+module fn fn.wasm sha256:302658253269fd068c4f7a9a52f612061ce10b315c92231b4d9baed227dd3f33 3419 kind=1 arity=71 rest=1
 leaf fn 0 "nth"
 leaf fn 1 ""
 leaf fn 2 ":"
@@ -27,4 +27,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "java.net.URI/build" ["scheme" "opaque" "authority" "user-info" "host" "port" "path" "query" "fragment"] [1 :any "no-axiom str"]]
 cost none :any 1
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

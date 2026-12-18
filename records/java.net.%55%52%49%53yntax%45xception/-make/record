@@ -2,7 +2,7 @@ vs-record 1
 name java.net.URISyntaxException/-make
 source src/java/net/URISyntaxException.vs
 span sha256:4d008d6d1cf645683c9a6680da4ccf2b71de425e789d74a4e2119d202e265b2f 297
-module fn fn.wasm sha256:55fd3941ba59d0091a27a4745333ca1e2f493a037c15de38e048f9e8ac5772b6 767 kind=1 arity=68
+module fn fn.wasm sha256:d3bd2a7a32239c2936b88feff389b63a0327335702b38b601defabac446e5981 846 kind=1 arity=68
 leaf fn 0 " at index "
 leaf fn 1 "str"
 leaf fn 2 ""
@@ -16,4 +16,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "java.net.URISyntaxException/-make" ["fqcn" "input" "reason" "index"] [1 :any "no-axiom assoc"]]
 cost none :any 1
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

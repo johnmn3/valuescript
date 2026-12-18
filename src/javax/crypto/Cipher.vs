@@ -152,7 +152,10 @@
           (= 47 (.charCodeAt t k)) (recur (inc k) (inc k) (conj out (subs t start k)))
           :else (recur (inc k) start out))))
 
-(defn- -upper [s] (.toUpperCase s))
+(defn -upper
+  "s with its ASCII letters upper-cased: an algorithm name's spelling, read here by its own units (no host string method)"
+  [s]
+  (apply str (map (fn [k] (let [u (.charCodeAt s k)] (char (if (and (>= u 97) (<= u 122)) (- u 32) u)))) (range (count s)))))
 
 (defn getInstance
   "the cipher of the transformation `t`: AES in CBC or ECB mode, PKCS5Padding or NoPadding"

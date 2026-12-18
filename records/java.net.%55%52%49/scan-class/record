@@ -2,7 +2,7 @@ vs-record 1
 name java.net.URI/scan-class
 source src/java/net/URI.vs
 span sha256:6c15fc3373d29e01431acbf16e046dc6831640b752c2b52273af1a804c60e138 663
-module fn fn.wasm sha256:4bf80210e71cb5307ad89801b19561891e13db7a7b4df96b4cd9d9e6c0ffcdaf 5968 kind=1 arity=69
+module fn fn.wasm sha256:478750382382c5f8530f3c11535b19292db26dadd2a840c5b0c3d16d5c740499 6061 kind=1 arity=69
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/rt-map?"
 leaf fn 2 "\x02:vs-type"
@@ -24,4 +24,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "java.net.URI/scan-class" ["s" "k" "n" "ok?" "esc?"] [1 :loop [["p" [2 :var "k"]]] [3 :if [4 :any "no-axiom >="] [5 :var "p"] [6 :let "b" [7 :if [8 :if [9 :any "no-axiom vs.core/rt-map?"] [10 :any "no-axiom clojure.core/get"] [11 :const :other]] [12 :call "vs.interop/invoke" [13 :var "s"] [14 :const :other] [15 :var "p"]] [16 :any "op interop"]] [17 :if [18 :let "and__0" [19 :any "no-axiom <"] [20 :if [21 :var "and__0"] [22 :any "op call"] [23 :var "and__0"]]] [24 :recur [25 :any "no-axiom inc"]] [26 :if [27 :any "no-axiom not"] [28 :var "p"] [29 :if [30 :any "no-axiom ="] [31 :if [32 :let "and__0'1" [33 :any "no-axiom <="] [34 :if [35 :var "and__0'1"] [36 :let "and__1" [37 :call "java.net.URI/hex?" [38 :if [39 :if [40 :any "no-axiom vs.core/rt-map?"] [41 :any "no-axiom clojure.core/get"] [42 :const :other]] [43 :call "vs.interop/invoke" [44 :var "s"] [45 :const :other] [46 :any "no-axiom inc"]] [47 :any "op interop"]]] [48 :if [49 :var "and__1"] [50 :call "java.net.URI/hex?" [51 :if [52 :if [53 :any "no-axiom vs.core/rt-map?"] [54 :any "no-axiom clojure.core/get"] [55 :const :other]] [56 :call "vs.interop/invoke" [57 :var "s"] [58 :const :other] [59 :any "no-axiom +"]] [60 :any "op interop"]]] [61 :var "and__1"]]] [62 :var "and__0'1"]]] [63 :recur [64 :any "no-axiom +"]] [65 :call "java.net.URI/fail" [66 :var "s"] [67 :const :other] [68 :var "p"]]] [69 :let "w" [70 :call "java.net.URI/other-len" [71 :var "s"] [72 :var "p"] [73 :var "n"]] [74 :if [75 :any "no-axiom >"] [76 :recur [77 :any "no-axiom +"]] [78 :var "p"]]]]]]]]]]
 cost none :any 4
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

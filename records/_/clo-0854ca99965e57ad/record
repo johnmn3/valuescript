@@ -1,0 +1,41 @@
+vs-record 1
+name clo-0854ca99965e57ad
+source src/clojure/java/io.vs
+span sha256:c895c1ddb303b91aaa37831e69b6789e61fe82831862f43b375b124019891f4c 758
+module clo-0854ca99965e57ad clo-0854ca99965e57ad.wasm sha256:13c868249a0c750c2c82107abd7f3f43b2c7de35f28295fdbb8aeec3b30853bb 4165 kind=1 cid=clo-0854ca99965e57ad capc=1 argc=1 arity=66
+leaf clo-0854ca99965e57ad 0 "java.io.File"
+leaf clo-0854ca99965e57ad 1 "/"
+leaf clo-0854ca99965e57ad 2 "str"
+leaf clo-0854ca99965e57ad 3 "vs.interop/construct"
+leaf clo-0854ca99965e57ad 4 "exists"
+leaf clo-0854ca99965e57ad 5 "vs.interop/invoke"
+leaf clo-0854ca99965e57ad 6 "string?"
+leaf clo-0854ca99965e57ad 7 "java.net.URL"
+leaf clo-0854ca99965e57ad 8 "map?"
+leaf clo-0854ca99965e57ad 9 "\x02:vs-type"
+leaf clo-0854ca99965e57ad 10 "get"
+leaf clo-0854ca99965e57ad 11 "java.lang.Class"
+leaf clo-0854ca99965e57ad 12 "values-equal"
+leaf clo-0854ca99965e57ad 13 "\x02:name"
+leaf clo-0854ca99965e57ad 14 "vs.interop/class-name-of"
+leaf clo-0854ca99965e57ad 15 "vs.interop/linearize"
+leaf clo-0854ca99965e57ad 16 "empty?"
+leaf clo-0854ca99965e57ad 17 "first"
+leaf clo-0854ca99965e57ad 18 "rest"
+leaf clo-0854ca99965e57ad 19 "toURI"
+leaf clo-0854ca99965e57ad 20 "toURL"
+leaf clo-0854ca99965e57ad 21 "java.net.URI"
+leaf clo-0854ca99965e57ad 22 "No implementation of method: "
+leaf clo-0854ca99965e57ad 23 ":as-url"
+leaf clo-0854ca99965e57ad 24 " of protocol: #'clojure.java.io/"
+leaf clo-0854ca99965e57ad 25 ":as-file"
+leaf clo-0854ca99965e57ad 26 "Coercions"
+leaf clo-0854ca99965e57ad 27 "IOFactory"
+leaf clo-0854ca99965e57ad 28 " found for class: "
+leaf clo-0854ca99965e57ad 29 "java.lang.IllegalArgumentException"
+leaf clo-0854ca99965e57ad 30 "\x02:message"
+leaf clo-0854ca99965e57ad 31 "\x02:cause"
+leaf clo-0854ca99965e57ad 32 "vs.core/rt-kvmap-own"
+leaf clo-0854ca99965e57ad 33 "throw-error"
+layout value
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

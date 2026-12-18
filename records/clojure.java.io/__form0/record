@@ -1,7 +1,7 @@
 vs-record 1
 name clojure.java.io/__form0
 source src/clojure/java/io.vs
-span sha256:8389039f7b160ffa694738189c17c12fb3f8e07807ba1908eb971760e87ff665 2390
+span sha256:89970cc320e83af1a83331cc413a3b425f5492f8bcc9e48a0b09eea6b33bcee5 2421
 module meta meta.wasm sha256:52b2a9d68e94297cde9e9cf745bbd56963b160913a0313804820b89e74751873 39 kind=0
 module meta.1 meta.1.wasm sha256:e8eb843b167118934538d50a1a7121f80e2da8facbda35e46fe8f35f46a23a53 502 kind=0
 leaf meta.1 0 "clojure.java.io"
@@ -9,4 +9,4 @@ leaf meta.1 1 "i vs.interop s clojure.string"
 leaf meta.1 2 ""
 leaf meta.1 3 "vs.core/prog-h-ns-load!"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

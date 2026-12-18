@@ -24,7 +24,7 @@
 (defn getInstance
   "the MAC of the algorithm `alg`: HmacSHA256"
   ([alg]
-   (when-not (= "HMACSHA256" (.toUpperCase (str alg)))
+   (when-not (= "HMACSHA256" (c/-upper (str alg)))
      (i/throw! "java.security.NoSuchAlgorithmException" (str "Algorithm " alg " not available")))
    (i/new-object "javax.crypto.Mac" {:alg "HmacSHA256" :st (atom {:key nil :buf []})}))
   ([alg provider] (getInstance alg)))

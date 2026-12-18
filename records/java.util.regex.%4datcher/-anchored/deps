@@ -1,4 +1,5 @@
 java.util.regex.Matcher/-source
+java.util.regex.Matcher/-x-at-end?
 re-pattern
 str
 vs.macros/defn-core

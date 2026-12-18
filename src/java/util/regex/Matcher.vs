@@ -182,10 +182,22 @@
       (second c)
       (let [t (-group-text c g)] (if (nil? t) -1 (+ (-group-start c g) (count t)))))))
 
+(defn -x-at-end?
+  "is COMMENTS mode on at the end of the regex source s: its last standalone flag group naming x turns x on. Pattern/compile
+   folds a COMMENTS flag into the source as (?x), so the source alone answers"
+  [s]
+  (let [gs (filter (fn [[_ on off]] (or (cs/includes? on "x") (and off (cs/includes? off "x"))))
+                   (re-seq #"\(\?([a-zA-Z]*)(?:-([a-zA-Z]*))?\)" s))]
+    (boolean (and (seq gs) (cs/includes? (nth (last gs) 1) "x")))))
+
 (defn -anchored
-  "the regex re anchored at its text's start (Matcher.lookingAt)"
+  "the regex re anchored at its text's start (Matcher.lookingAt). Under COMMENTS a `#` comment runs to the end of its
+   line, so the group closes on a line of its own there. MEASURED before (2026-12-17, the dev image's session):
+   lookingAt of (?x) a+ # letters threw PatternSyntaxException \"Unclosed group near index 22\" — the comment took the
+   wrapper's ) — where Java's lookingAt matches \"aa\" of \"aaz\""
   [re]
-  (re-pattern (str "^(?:" (-source re) ")")))
+  (let [s (-source re)]
+    (re-pattern (str "^(?:" s (if (-x-at-end? s) "\n)" ")")))))
 
 (defn -expand-replacement
   "Java's appendReplacement grammar over the current match c: $n a group's text (as many digits as name a group),

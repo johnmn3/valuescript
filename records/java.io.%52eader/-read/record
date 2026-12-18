@@ -4,7 +4,7 @@ source src/java/io/Reader.vs
 span sha256:206800cd3266c2d151718f6843f58c61190fc2560780ec8efbd1140c3073959d 360
 module fn fn.wasm sha256:6847e15bbb75f23b3261b397b3b8f2b6efed03b74ddb98047e29ef43862605ed 650 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:d4cd0d323436ce7531eb19b106ae87b0338192305521b7d597d84a19d5738775 508 kind=1 arity=66
-module fn.2 fn.2.wasm sha256:bcae0c65fad1e481ce150e68d73a5a61b2233f1700b755d0a55c0c8c202d244d 2091 kind=1 arity=68
+module fn.2 fn.2.wasm sha256:5714f3997677e598ced8bb78a4b1fbbc373a85cc8b8a0fd41b5dd93abe8a0b7a 2170 kind=1 arity=68
 leaf fn 0 "-readChars"
 leaf fn 1 "vs.interop/invoke"
 leaf fn 2 "first"
@@ -38,4 +38,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "java.io.Reader/-read" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

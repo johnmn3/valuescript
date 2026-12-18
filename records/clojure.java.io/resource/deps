@@ -1,1 +1,10 @@
+clojure.java.io/-classpath
+clojure.java.io/as-url
+clojure.string/starts-with?
+some
+str
+subs
+vs.interop/construct
+vs.interop/invoke
 vs.macros/defn-core
+vs.macros/when-core

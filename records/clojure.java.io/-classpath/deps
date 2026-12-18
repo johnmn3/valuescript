@@ -1,0 +1,15 @@
+=
+clojure.java.io/-deps-paths
+clojure.java.io/-slurp
+clojure.string/split
+clojure.string/starts-with?
+into
+java.lang.System/getenv
+mapv
+remove
+str
+vs.interop/construct
+vs.interop/invoke
+vs.macros/defn-core
+vs.macros/or-core
+vs.macros/when-core

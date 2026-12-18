@@ -1,0 +1,40 @@
+vs-record 1
+name clojure.java.io/-classpath
+source src/clojure/java/io.vs
+span sha256:87e10446a04f77bf2f36461a885a30479572875f327c6df94c2608063fe5d35e 637
+module fn fn.wasm sha256:7da7825345d826a87a8a4e8d2dd153d720bab1b72cf81465b05abb8c3fc5d9a4 1668 kind=1 arity=64
+leaf fn 0 "PWD"
+leaf fn 1 "java.lang.System/getenv"
+leaf fn 2 "/"
+leaf fn 3 "identity"
+leaf fn 4 "/deps.edn"
+leaf fn 5 "str"
+leaf fn 6 "clo-7838b5d58b52886e"
+leaf fn 7 "java.io.File"
+leaf fn 8 "vs.interop/construct"
+leaf fn 9 "isFile"
+leaf fn 10 "vs.interop/invoke"
+leaf fn 11 "clojure.java.io/-slurp"
+leaf fn 12 ":paths\\s*\\[([^\\]]*)\\]"
+leaf fn 13 "vs--regex"
+leaf fn 14 ""
+leaf fn 15 "re-find"
+leaf fn 16 "second"
+leaf fn 17 "lookup-value"
+leaf fn 18 "\\\"([^\\\"]*)\\\""
+leaf fn 19 "re-seq"
+leaf fn 20 "mapv"
+leaf fn 21 "seq"
+leaf fn 22 "src"
+leaf fn 23 "vs.core/rt-vec-lit"
+leaf fn 24 "clo-cd4c58a88f012e00"
+leaf fn 25 "VS_CLJ_ROOTS"
+leaf fn 26 ":"
+leaf fn 27 "clojure.string/split"
+leaf fn 28 "remove"
+leaf fn 29 "into"
+cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost cir [0 :defn "clojure.java.io/-classpath" [] [1 :let "pwd" [2 :let "or__0" [3 :call "java.lang.System/getenv" [4 :const :other]] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :const :other]]] [9 :let "deps" [10 :any "no-axiom str"] [11 :let "own" [12 :any "no-axiom mapv"] [13 :let "roots" [14 :any "no-axiom remove"] [15 :any "no-axiom into"]]]]]]
+cost none :callee 3
+layout value
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

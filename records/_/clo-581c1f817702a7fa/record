@@ -2,7 +2,7 @@ vs-record 1
 name clo-581c1f817702a7fa
 source src/java/net/URL.vs
 span sha256:862568cd3e6f1338e01d58de8f7a87fa90b1a8897feb8961fbc8ad4200e4b8a7 2114
-module clo-581c1f817702a7fa clo-581c1f817702a7fa.wasm sha256:a83123e1b53b550a801a953ecab0f62b5e080b86f1b804b8a8dce0844a516140 3205 kind=1 cid=clo-581c1f817702a7fa capc=0 argc=4 arity=68
+module clo-581c1f817702a7fa clo-581c1f817702a7fa.wasm sha256:25416557123a19844f2c4156fb0597bb854057fea3d1ae2634ccc3d12f8cfb66 3284 kind=1 cid=clo-581c1f817702a7fa capc=0 argc=4 arity=68
 leaf clo-581c1f817702a7fa 0 "clojure.string/lower-case"
 leaf clo-581c1f817702a7fa 1 ":"
 leaf clo-581c1f817702a7fa 2 "clojure.string/index-of"
@@ -36,4 +36,4 @@ leaf clo-581c1f817702a7fa 29 "\x02:upath"
 leaf clo-581c1f817702a7fa 30 "\x02:query"
 leaf clo-581c1f817702a7fa 31 "\x02:ref"
 layout value collection
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

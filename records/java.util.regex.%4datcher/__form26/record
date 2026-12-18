@@ -1,89 +1,10 @@
 vs-record 1
 name java.util.regex.Matcher/__form26
 source src/java/util/regex/Matcher.vs
-span sha256:8343fb2ab95d87235190655cd689223839bdcc85e628fdf81328138453962444 3785
-module meta meta.wasm sha256:9e7e72ab5a3135d44bf22f7be5cde55567282d218bc30b265dda656ac7c5120a 2906 kind=0
-leaf meta 0 "java.util.regex.Matcher"
-leaf meta 1 "\x02:super"
-leaf meta 2 "\x02:interfaces"
-leaf meta 3 "\x02:methods"
-leaf meta 4 "java.lang.Object"
-leaf meta 5 "java.util.regex.MatchResult"
-leaf meta 6 "vs.core/rt-vec-lit"
-leaf meta 7 "find"
-leaf meta 8 "clo-9af8e06488adf104"
-leaf meta 9 "clo-3290e5e1a9fd08da"
-leaf meta 10 "cons"
-leaf meta 11 "make-arity-fn"
-leaf meta 12 "matches"
-leaf meta 13 "clo-1dcd9bd0cbfb152d"
-leaf meta 14 "lookingAt"
-leaf meta 15 "clo-f34ae411c77f9fe2"
-leaf meta 16 "group"
-leaf meta 17 "clo-83394f5fb2ea72fb"
-leaf meta 18 "clo-44f218572ea24f64"
-leaf meta 19 "groupCount"
-leaf meta 20 "clo-f7e4cebbb8e6f38a"
-leaf meta 21 "start"
-leaf meta 22 "clo-506610e426bbda8c"
-leaf meta 23 "clo-0a4d675859586422"
-leaf meta 24 "end"
-leaf meta 25 "clo-1df401426da4f2db"
-leaf meta 26 "clo-e1e832df9e3df7d9"
-leaf meta 27 "hitEnd"
-leaf meta 28 "clo-1021e16af7c3a0f1"
-leaf meta 29 "requireEnd"
-leaf meta 30 "clo-e96a4f9622b37fa4"
-leaf meta 31 "reset"
-leaf meta 32 "clo-f87af34f4706db6e"
-leaf meta 33 "clo-46bf0deff14ee9c7"
-leaf meta 34 "pattern"
-leaf meta 35 "clo-5d6e775539f7d112"
-leaf meta 36 "usePattern"
-leaf meta 37 "clo-c92d23f7b1e81e67"
-leaf meta 38 "region"
-leaf meta 39 "clo-775304c8fe172c44"
-leaf meta 40 "regionStart"
-leaf meta 41 "clo-1e7d0b5c41f02357"
-leaf meta 42 "regionEnd"
-leaf meta 43 "clo-1e38256eca90b380"
-leaf meta 44 "hasTransparentBounds"
-leaf meta 45 "clo-8cd96c7d57d18af2"
-leaf meta 46 "useTransparentBounds"
-leaf meta 47 "clo-c99056f0a7393775"
-leaf meta 48 "hasAnchoringBounds"
-leaf meta 49 "clo-5eeeefb6b4b6d845"
-leaf meta 50 "useAnchoringBounds"
-leaf meta 51 "clo-3394546c1bcb1fb2"
-leaf meta 52 "replaceAll"
-leaf meta 53 "clo-cd026dbb9ec5fb13"
-leaf meta 54 "replaceFirst"
-leaf meta 55 "clo-2a2dd43e92e39663"
-leaf meta 56 "appendReplacement"
-leaf meta 57 "clo-49e0589f4a18d901"
-leaf meta 58 "appendTail"
-leaf meta 59 "clo-4bb2b76b94223bda"
-leaf meta 60 "toMatchResult"
-leaf meta 61 "clo-14f29fa3144821dd"
-leaf meta 62 "toString"
-leaf meta 63 "clo-a0d7fddd5eb2d37b"
-leaf meta 64 "vs.core/rt-kvmap-own"
-leaf meta 65 "zipmap"
-leaf meta 66 "vs.interop/register-class!"
-inline java.util.regex.Matcher/-anchored
-inline java.util.regex.Matcher/-cur
-inline java.util.regex.Matcher/-end
-inline java.util.regex.Matcher/-find!
-inline java.util.regex.Matcher/-fresh
-inline java.util.regex.Matcher/-group-count
-inline java.util.regex.Matcher/-group-text
-inline java.util.regex.Matcher/-replace
-inline java.util.regex.Matcher/-set-match!
-inline java.util.regex.Matcher/-st
-inline java.util.regex.Matcher/-start
-inline java.util.regex.Matcher/-to-string
-inline java.util.regex.Matcher/-whole
-inline vs.interop/new-object
-inline vs.interop/throw!
+span sha256:f3315e0583e3004b89054439e1fa650ef4d740352ced904f3f09eba4b12e2925 214
+module meta meta.wasm sha256:289e228f3062b71d42d0a527f601813fb83d0eb68bfbc4cb957be9973d4f2fbb 491 kind=0
+leaf meta 0 "java.util.regex.Matcher/-replace"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
 layout value
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

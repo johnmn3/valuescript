@@ -3,7 +3,7 @@ name java.io.Writer/-write
 source src/java/io/Writer.vs
 span sha256:5d22a3f882c37fd43164166296383128d84dea80d57f167ac0cefee02e79f360 634
 module fn fn.wasm sha256:d60c2ec95ed7441627933d0b32d27e9bbdd0e007f497f1e3a7d3f0b40d8dc9c7 1136 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:a2100a25437adb7559469628a11b07ac511a1359fc0d943eaf8b528dd9b7d032 2475 kind=1 arity=68
+module fn.1 fn.1.wasm sha256:6fd084875227fb05352f0be01c3896a641e3f871a034b902f4534b1130479304 2554 kind=1 arity=68
 leaf fn 0 "number?"
 leaf fn 1 "char"
 leaf fn 2 "-writeStr"
@@ -45,4 +45,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "java.io.Writer/-write" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
