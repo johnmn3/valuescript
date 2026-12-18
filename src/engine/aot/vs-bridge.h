@@ -204,6 +204,9 @@ static const char *jstrv(jv *o, const char *key) { jv *x = jget(o, key); return 
 
 /* ---- the answers queued for fd 0 ---- */
 static int BRIDGE;
+/* a thread that never serves the bridge: the mesh's workers (vs-embed-native-mesh.c) — the frame cutter and the answer
+ * queue are the main thread's, so a worker's fd 1 and fd 0 are WASI's own */
+static __thread int BRIDGE_MUTE;
 static int UPSTREAM = -1;   /* THE UPSTREAM (bridge_frame): VS_HOST_UPSTREAM=1, read once */
 static sbuf ANS;
 static size_t ANS_AT;

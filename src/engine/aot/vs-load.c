@@ -444,7 +444,7 @@ static int32_t bridge_iovs(vs_inst *I, int32_t iov0, int32_t n, int32_t done_p, 
   return E_SUCCESS;
 }
 static int32_t w_fd_write(vs_inst *I, int32_t fd, int32_t iov, int32_t n, int32_t p) {
-  if (BRIDGE && fd == 1) return bridge_iovs(I, iov, n, p, 0);
+  if (BRIDGE && !BRIDGE_MUTE && fd == 1) return bridge_iovs(I, iov, n, p, 0);
   if (NAMES && fd == 2)   /* the report's "last lines on stderr" (vs-term.h) */
     for (int32_t k = 0; k < n; k++) {
       uint32_t v = (uint32_t) iov + 8u * (uint32_t) k;
@@ -454,8 +454,8 @@ static int32_t w_fd_write(vs_inst *I, int32_t fd, int32_t iov, int32_t n, int32_
   return iovs(I, fd, iov, n, p, io_wr, 1, 0);
 }
 static int32_t w_fd_read(vs_inst *I, int32_t fd, int32_t iov, int32_t n, int32_t p) {
-  if (BRIDGE && fd == 0 && ANS.n == ANS_AT && bridge_busy()) bridge_pump(-1);   /* an op outstanding: its answer */
-  if (BRIDGE && fd == 0 && ANS.n > ANS_AT) return bridge_iovs(I, iov, n, p, 1);
+  if (BRIDGE && !BRIDGE_MUTE && fd == 0 && ANS.n == ANS_AT && bridge_busy()) bridge_pump(-1);   /* an op outstanding: its answer */
+  if (BRIDGE && !BRIDGE_MUTE && fd == 0 && ANS.n > ANS_AT) return bridge_iovs(I, iov, n, p, 1);
   return iovs(I, fd, iov, n, p, io_rd, 0, 0);
 }
 static int32_t w_fd_pread(vs_inst *I, int32_t fd, int32_t iov, int32_t n, int64_t off, int32_t p) {
@@ -660,7 +660,7 @@ static int32_t w_poll_oneoff(vs_inst *I, int32_t in, int32_t out, int32_t nsubs,
     uint8_t tag = I->mem[s + 8];
     if (tag != 0) {
       any_fd = 1;
-      if (BRIDGE && tag == 1 && get32(I, s + 16) == 0) bridge0 = 1;
+      if (BRIDGE && !BRIDGE_MUTE && tag == 1 && get32(I, s + 16) == 0) bridge0 = 1;
       continue;
     }
     uint32_t id; uint64_t to; uint16_t fl;

@@ -765,6 +765,7 @@ static void *mworker(void *arg) {
   int w = (int) (intptr_t) arg, wid = w + 1;
   thr_t *th = m_thr[wid];
   thread_enter(th);
+  BRIDGE_MUTE = 1;   /* the bridge is main's (THE HOST, mesh_main) */
   char who[64], *why = NULL;
   int code = 0;
   snprintf(who, sizeof who, "worker %d: cannot start", wid);
@@ -986,6 +987,17 @@ static int mesh_main(int argc, char **argv) {
   H.argv = (char **) pav;
   for (char **e = environ; *e; e++) genv_set(*e);
   for (int k = 0; k < 3; k++) FD[k] = (wfd) {1, k, 0, 0};
+  /* THE HOST: the vs.host bridge on main's fd 1 / fd 0, as vs-load's --host serves it (vs-bridge.h) — the host `vs run`
+   * gives a program (docs/architecture.md §Host capabilities: native, proc net fetch timer sql). MEASURED before
+   * (2026-12-18 7:15 AM ET, usermanager-example under `vs run`): the mesh announced nothing, and its server's first
+   * op threw `no host serves op family :net` (its database's, `:sql`). VS_MESH_HOST=0 runs it hostless. */
+  if (!getenv("VS_MESH_HOST") || strcmp(getenv("VS_MESH_HOST"), "0")) {
+    BRIDGE = 1;
+    signal(SIGPIPE, SIG_IGN);   /* a write to a closed pipe or socket answers EPIPE, as under vs-load --host */
+    proc_tree_arm();            /* the subreaper of what the proc family starts: THE TREE (vs-bridge.h) */
+    genv_set("VS_HOST=native");
+    genv_set("VS_HOST_OPS=proc,net,fetch,timer,sql");
+  }
   {
     const char *pre = getenv("VS_MESH_PREOPEN");
     if (!pre || !*pre) pre = "/";
@@ -1043,6 +1055,7 @@ static int mesh_main(int argc, char **argv) {
     fprintf(stderr, "vs-embed-native mesh: stats module %.1f inst+ready %.1f thread_init %.1f main_end %.1f exit %.1f ms workers=%d snap-map %.2f ms\n",
             (t_mod - m_t_start) / 1e6, (m_t_inst - m_t_start) / 1e6, (m_t_init - m_t_start) / 1e6,
             (m_t_main_end - m_t_start) / 1e6, (now_ns() - m_t_start) / 1e6, m_nworkers, m_t_snap_ms);
+  if (BRIDGE) proc_signal_kids(SIGINT, SIGKILL);   /* the proc family's children end with the program, as vs-load's */
   fflush(stdout);
   fflush(stderr);
   _exit(m_main_rc);
