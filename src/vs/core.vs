@@ -36,7 +36,7 @@
 ;; implementation at the file's end, but core's doors reach it from line ~1935
 ;; on — declared here, at the head, per the mint session's
 ;; define-or-declare-before-use rule (the E mints' core rows).
-(declare prog-h-var-get-forced)
+(declare prog-h-var-get-forced prog-h-misc-read1)
 (declare file-range? deferred-text? file-range file-range-of file-range-shape
          deferred-text deferred-text-of deferred-text-range materialise-text!
          fr-materialise-lines fr-materialise-text fr-tail-end file-slices
