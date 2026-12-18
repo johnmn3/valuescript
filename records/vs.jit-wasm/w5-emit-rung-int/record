@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-rung-int
 source src/vs/jit_wasm.vs
 span sha256:f0a239bfe94948c0965157fb47715eb1b5a5e5e5099607b98feeaf0e77dd0b5e 677
-module fn fn.wasm sha256:bdaf24a66c380e823b2a8059933e74fa0761917e1e5912421e79741e6698cfa4 999 kind=1
+module fn fn.wasm sha256:2c4885cf4d0f8f6d13fedd0a0376debfc90c33e4340d235eb7aa550f12c22e91 1088 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -11,9 +11,11 @@ leaf fn 4 "vs.jit-wasm/w5-emit-rung-int-long"
 leaf fn 5 "vs.jit-wasm/w5-emit-rung"
 leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 7 "vs.jit-wasm/w5-emit-rung-long-door"
+leaf fn 8 "vs.core/rt-lng-bits"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+typed 0 any,any,any,long>any fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/w5-emit-rung-int" ["mb" "node" "env" "op"] [1 :let "c" [2 :if [3 :any "no-axiom ="] [4 :call "vs.jit-wasm/w5-rung-mt" [5 :call "vs.jit-wasm/call-arg" [6 :var "node"] [7 :const 0]] [8 :var "env"]] [9 :const 242]] [10 :if [11 :any "no-axiom ="] [12 :call "vs.jit-wasm/w5-emit-rung-int-long" [13 :var "mb"] [14 :var "node"] [15 :var "env"] [16 :var "op"]] [17 :if [18 :any "no-axiom ="] [19 :any "op do"] [20 :call "vs.jit-wasm/w5-emit-rung-long-door" [21 :var "mb"] [22 :var "node"] [23 :var "env"]]]]]]
 cost none :any 3

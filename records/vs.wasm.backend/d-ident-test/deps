@@ -5,6 +5,7 @@ vs.compiler-utils/dsl-list6
 vs.compiler-utils/pair-form
 vs.jit-wasm/call-arg
 vs.jit-wasm/numbox-scratch
+vs.jit-wasm/w5-ident-kw-hit?
 vs.macros/defn-core
 vs.wasm.backend/cx-mb
 vs.wasm.backend/d-emit-test-generic

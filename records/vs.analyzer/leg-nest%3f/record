@@ -16,7 +16,7 @@ leaf fn 9 "form-count"
 leaf fn 10 "greater-or-equal"
 inline vs.analyzer/leg-assoc-odd?
 inline vs.analyzer/leg-nest-cut
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] :boolean]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t2] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/leg-nest?" ["head" "form" "scope" "ns"] [1 :let "nm" [2 :any "no-axiom reader-symbol-name"] [3 :let "cut" [4 :call "vs.analyzer/leg-nest-cut" [5 :var "nm"]] [6 :let "and__0" [7 :any "no-axiom not"] [8 :if [9 :var "and__0"] [10 :let "and__1" [11 :any "no-axiom nil?"] [12 :if [13 :var "and__1"] [14 :let "and__2" [15 :any "no-axiom not"] [16 :if [17 :var "and__2"] [18 :let "or__0" [19 :let "and__0'1" [20 :any "no-axiom >"] [21 :if [22 :var "and__0'1"] [23 :any "no-axiom >"] [24 :var "and__0'1"]]] [25 :if [26 :var "or__0"] [27 :var "or__0"] [28 :call "vs.analyzer/leg-assoc-odd?" [29 :var "nm"] [30 :var "form"]]]] [31 :var "and__2"]]] [32 :var "and__1"]]] [33 :var "and__0"]]]]]]
 cost none :any 2

@@ -5,6 +5,7 @@ vs.compiler-utils/dsl-list6
 vs.compiler-utils/fresh-label
 vs.compiler-utils/pair
 vs.compiler-utils/pair-form
+vs.core/rt-drop-own
 vs.jit-wasm/numbox-scratch
 vs.jit-wasm/w5-lb-env
 vs.jit-wasm/w5-lb-rmt

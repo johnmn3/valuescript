@@ -50,7 +50,7 @@ inline vs.analyzer/leg-field-names
 inline vs.analyzer/rvm-note!
 inline vs.analyzer/ty-struct-impls-note!
 inline vs.analyzer/view-type-add!
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
+type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t0] :boolean t2] [:Join [:or :nil t1] :nil t3]] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/vs-deftype" ["form" "scope" "ns" "opts"] [1 :let "name-sym" [2 :any "no-axiom js-nth"] [3 :if [4 :any "no-axiom not"] [5 :const nil] [6 :let "type-name" [7 :any "no-axiom reader-symbol-name"] [8 :let "field-vec" [9 :any "no-axiom js-nth"] [10 :if [11 :any "no-axiom not"] [12 :const nil] [13 :let "n" [14 :any "no-axiom form-count"] [15 :any "op do"]]]]]]]]
 cost none :any 2

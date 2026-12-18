@@ -2,12 +2,16 @@ vs-record 1
 name vs.jit-wasm/recur-arg
 source src/vs/jit_wasm.vs
 span sha256:7913819bee4295c21c49138bdde7ecf8bd9121691a75aee6b288a582539d1d11 52
-module fn fn.wasm sha256:1f589b1118546cc1f3cc2a13bd54bf97fbffebfae20c00728dd9261ffb4a36e6 705 kind=1
+module fn fn.wasm sha256:7d0c10b4c1a7bc4e02f9a3499cee32c0b1613750f7b35d35a1bedc56ae670ba6 845 kind=1
 leaf fn 0 "vs.jit-wasm/-ir-node-block?"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/-ir-slab-get"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-double"
 inline vs.jit-wasm/-ir-args
 type 1 [:all [t0 t1] [[:Arith :add t1 :double :long]] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]]]]]
+typed 0 any,long>any fn$t0
+typed 1 any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/recur-arg" ["node" "i"] [1 :call "vs.jit-wasm/ir-nth" [2 :call "vs.jit-wasm/-ir-args" [3 :var "node"]] [4 :var "i"]]]
 cost none :callee 2
