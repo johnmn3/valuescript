@@ -2666,7 +2666,7 @@
              (wasm/loop gl
                (wasm/set! sz (wasm/shl sz 1))
                (wasm/br-if gl (wasm/>u sg sz)))
-             (wasm/when (wasm/>u sz 4194304) (die 83))
+             (wasm/when (wasm/>u sz 4194304) (die 183))
              (wasm/set! sb (wasm/+ (lk_alloc L (wasm/+ (wasm/shl sz 5) 8)) 8))
              (wasm/memory-copy sb (wasm/i32-load L :offset 800) (wasm/shl (wasm/i32-load L :offset 804) 5))
              (wasm/i32-store (wasm/- sb 8) sz)
@@ -4711,13 +4711,13 @@
          (wasm/i32-store (wasm/- (wasm/i32-load L :offset 800) 8) 262144)
          (wasm/i32-store L (lk_alloc L 32768) :offset 808)   ;; a flag per K-list entry
          (wasm/memory-fill (wasm/i32-load L :offset 808) 0 32768)
-         (wasm/i32-store L (lk_alloc L 262144) :offset 812)   ;; 8,192 rows x 32
-         (wasm/i32-store L 16383 :offset 836)
-         (wasm/i32-store L (lk_alloc L 65536) :offset 832)   ;; 16,384 key slots
-         (wasm/memory-fill (wasm/i32-load L :offset 832) 0 65536)
+         (wasm/i32-store L (lk_alloc L 1048576) :offset 812)   ;; K6: 32,768 rows x 32 (was 8,192)
+         (wasm/i32-store L 65535 :offset 836)   ;; K6: mask for 65,536 key slots (was 16,383)
+         (wasm/i32-store L (lk_alloc L 262144) :offset 832)   ;; K6: 65,536 key slots (was 16,384)
+         (wasm/memory-fill (wasm/i32-load L :offset 832) 0 262144)
          (wasm/i32-store L (lk_alloc L 164) :offset 840)
          (wasm/memory-fill (wasm/i32-load L :offset 840) 0 164)
-         (wasm/i32-store L (lk_alloc L 49152) :offset 844)   ;; 4,096 shaping adapters x 12
+         (wasm/i32-store L (lk_alloc L 393216) :offset 844)   ;; K6: 32,768 shaping adapters x 12 (was 4,096)
          (wasm/i32-store L
            (wasm/if (wasm/i32-load L :offset 860) (wasm/shr-u (wasm/i32-load L :offset 860) 2) 1) :offset 820)
          ;; THE DELTA ($lk_delta): its rows follow the running session's table — <base>, its size in entries (0: the template's)
@@ -4776,8 +4776,8 @@
          (wasm/set! a (lk_rowfind L k))
          (wasm/when a (wasm/return (lk_rowno L a)))
          (wasm/set! r (wasm/i32-load L :offset 816))
-         (wasm/when (wasm/bit-or (wasm/>=u r 8192) (wasm/>=u (wasm/+ (wasm/i32-load L :offset 820) r) 16384))
-           (die 83))
+         (wasm/when (wasm/bit-or (wasm/>=u r 32768) (wasm/>=u (wasm/+ (wasm/i32-load L :offset 820) r) 65536))
+           (die 283))
          (wasm/set! a (wasm/+ (wasm/i32-load L :offset 812) (wasm/shl r 5)))
          (wasm/memory-fill a 0 32)
          (wasm/i32-store a kind)
@@ -4877,7 +4877,7 @@
                  (wasm/set! o (put_s o (wasm/if (wasm/i32-load L :offset 624) (lk_orig L kc) kc)))))   ;; a DELTA: the session's address
              ;; the table's capacity ($lk_dinit's header word): $lk_rewrite grew it before this body if the body could fill it
              (wasm/when (wasm/i32-load L :offset 800)
-               (wasm/when (wasm/>=u (wasm/i32-load L :offset 804) (wasm/i32-load (wasm/- (wasm/i32-load L :offset 800) 8))) (die 83)))
+               (wasm/when (wasm/>=u (wasm/i32-load L :offset 804) (wasm/i32-load (wasm/- (wasm/i32-load L :offset 800) 8))) (die 383)))
              (wasm/set! a (wasm/+ (wasm/i32-load L :offset 800) (wasm/shl (wasm/i32-load L :offset 804) 5)))
              (wasm/i32-store a (wasm/i32-load L :offset 60))   ;; the body's index: $lk_prog appends it next
              (wasm/i32-store a p0 :offset 4)
@@ -6186,7 +6186,7 @@
                    (wasm/return (wasm/i32-load a :offset 8)))
                  (wasm/set! i (wasm/+ i 1))
                  (wasm/br l)))
-             (wasm/when (wasm/>=u (wasm/i32-load L :offset 848) 4096) (die 83))))
+             (wasm/when (wasm/>=u (wasm/i32-load L :offset 848) 32768) (die 483))))
          (wasm/set! b (lk_alloc L (wasm/+ 64 (wasm/* (wasm/+ n (wasm/i32-load L :offset 376)) 12))))
          (wasm/i32-store8 b 0)   ;; no locals
          (wasm/set! d (wasm/+ b 1))
@@ -7277,7 +7277,7 @@
          (wasm/when (wasm/bit-and (wasm/bit-and (wasm/< fa 0) (wasm/bit-or (wasm/< F 0) (wasm/< fth 0)))
                       (wasm/zero? (wasm/bit-and vd ro)))   ;; (1c)'s Var route needs no callee
            (wasm/return (lk_dadapt L 2 1 -1)))
-         (wasm/when (wasm/>=u (wasm/i32-load L :offset 848) 4096) (die 83))
+         (wasm/when (wasm/>=u (wasm/i32-load L :offset 848) 32768) (die 583))
          (wasm/set! b
            (lk_alloc L
              (wasm/+ 96 (wasm/* (wasm/+ N (wasm/select (wasm/i32-load L :offset 376) 0 (wasm/>= F 0))) 20))))   ;; + 32: the Var route
