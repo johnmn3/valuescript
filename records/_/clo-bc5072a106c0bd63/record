@@ -1,7 +1,7 @@
 vs-record 1
 name clo-bc5072a106c0bd63
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:c9cd813630190705d9b466a2abb3404ea1b4002a9bf0548de085d05e251d4cd4 7289
+span sha256:91770262f185b94ee13e759b7a3e198500fcb6de0a9229acf6ec77aaa7816eba 8384
 module clo-bc5072a106c0bd63 clo-bc5072a106c0bd63.wasm sha256:2ebe49aea76043268f69ad06847e4df3be5a87a61563b9569b37caf9a44fd4bf 904 kind=1 cid=clo-bc5072a106c0bd63 capc=0 argc=2 arity=66
 leaf clo-bc5072a106c0bd63 0 "re-matches"
 leaf clo-bc5072a106c0bd63 1 "vs.core/char-count"

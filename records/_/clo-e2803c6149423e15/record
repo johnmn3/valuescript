@@ -1,7 +1,7 @@
 vs-record 1
 name clo-e2803c6149423e15
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:c9cd813630190705d9b466a2abb3404ea1b4002a9bf0548de085d05e251d4cd4 7289
+span sha256:91770262f185b94ee13e759b7a3e198500fcb6de0a9229acf6ec77aaa7816eba 8384
 module clo-e2803c6149423e15 clo-e2803c6149423e15.wasm sha256:d7cfb95c49ab5f462dea92455990052f9c7f162dfa309adb0b0206f6c2e35518 1308 kind=1 cid=clo-e2803c6149423e15 capc=0 argc=1 arity=65
 leaf clo-e2803c6149423e15 0 "\x02:vs-type"
 leaf clo-e2803c6149423e15 1 "vs.core/rt-get-door"

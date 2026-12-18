@@ -1,7 +1,7 @@
 vs-record 1
 name clo-67b1b78a75f5fc88
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:c9cd813630190705d9b466a2abb3404ea1b4002a9bf0548de085d05e251d4cd4 7289
+span sha256:91770262f185b94ee13e759b7a3e198500fcb6de0a9229acf6ec77aaa7816eba 8384
 module clo-67b1b78a75f5fc88 clo-67b1b78a75f5fc88.wasm sha256:e6654db62384609ea02d1b8287a7139e94cb52a24dbc62aaf7e2546bf7e9c0a4 519 kind=1 cid=clo-67b1b78a75f5fc88 capc=0 argc=3 arity=67
 leaf clo-67b1b78a75f5fc88 0 "vs.core/prog-h-jindex-of"
 layout value collection

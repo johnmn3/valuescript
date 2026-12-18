@@ -1,7 +1,7 @@
 vs-record 1
 name clo-a9d581771865d0ce
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:c9cd813630190705d9b466a2abb3404ea1b4002a9bf0548de085d05e251d4cd4 7289
+span sha256:91770262f185b94ee13e759b7a3e198500fcb6de0a9229acf6ec77aaa7816eba 8384
 module clo-a9d581771865d0ce clo-a9d581771865d0ce.wasm sha256:a83984207d7a524b0c216835855f7c03d5bcae47ab719d178620c51c0715ad06 516 kind=1 cid=clo-a9d581771865d0ce capc=0 argc=1 arity=65
 leaf clo-a9d581771865d0ce 0 "clojure.lang/MultiFn"
 leaf clo-a9d581771865d0ce 1 "vs.core/prog-h-type-object"

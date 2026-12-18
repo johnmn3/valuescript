@@ -1,7 +1,7 @@
 vs-record 1
 name clo-2d579383c1df7b01
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:c9cd813630190705d9b466a2abb3404ea1b4002a9bf0548de085d05e251d4cd4 7289
+span sha256:91770262f185b94ee13e759b7a3e198500fcb6de0a9229acf6ec77aaa7816eba 8384
 module clo-2d579383c1df7b01 clo-2d579383c1df7b01.wasm sha256:4f0acae2ba331c1511f6932c803b8e53d6e1a73a2ebecd0b4c33bd6cdf0c917b 1058 kind=1 cid=clo-2d579383c1df7b01 capc=0 argc=2 arity=66
 leaf clo-2d579383c1df7b01 0 "find-ns"
 leaf clo-2d579383c1df7b01 1 "ns-resolve"

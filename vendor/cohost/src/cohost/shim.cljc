@@ -4513,7 +4513,9 @@
              ([a f x y] (if (atom-layer/atom-value? a) (atom-layer/swap-atom! a f x y) (swap! a f x y)))
              ([a f x y args] (if (atom-layer/atom-value? a) (apply atom-layer/swap-atom! a f x y args) (apply swap! a f x y args)))))
 (def ^:private h-vreset! (host-fn 'vreset! nil))
-(def -reset (fn ([mf] (if (matcher? mf) (m-reset mf) (do (swap! (mf-state mf) assoc :methods {} :prefers {}) mf)))
+;; host-mf? (below, with the MultiFn members): a host's own multimethod is reset by the host
+(declare host-mf?)
+(def -reset (fn ([mf] (cond (matcher? mf) (m-reset mf) (host-mf? mf) (host/multifn-op mf :reset []) :else (do (swap! (mf-state mf) assoc :methods {} :prefers {}) mf)))
               ([a x] (cond (atom-layer/atom-value? a) (atom-layer/reset-atom! a x)
                            (matcher? a) (m-reset a x)
                            (h-volatile? a) (h-vreset! a x)

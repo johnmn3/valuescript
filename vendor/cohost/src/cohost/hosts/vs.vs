@@ -460,6 +460,21 @@
    :uuid? (fn [x] (uuid? x))
    :sorted? (fn [x] (sorted? x))
    :multifn? (fn [x] (instance? clojure.lang.MultiFn x))
+   ;; a multimethod is VS's own (defmulti makes the kernel's mfn block, its methods in its one state atom), so the
+   ;; shim's MultiFn members (prefer-method, methods, get-method, remove-method, remove-all-methods, .addMethod …)
+   ;; are VS's fns over it. MEASURED before (`vs run` usermanager, run 36b): clojure.java.data's
+   ;; (prefer-method from-java ::do-not-convert Object) threw a NullPointerException (RUN-TRIP form 3118): the shim
+   ;; swapped its own state atom, which a VS multimethod has none of. :reset (remove-all-methods) is an op the shim's
+   ;; -reset sends a host multifn beside the contract's six (cohost.adapter :multifn-op)
+   :multifn-op (fn [mf op args]
+                 (case op
+                   :add (defmethod-add mf (nth args 0) (nth args 1))
+                   :remove (remove-method mf (nth args 0))
+                   :get (get-method mf (nth args 0))
+                   :table (methods mf)
+                   :prefer (prefer-method mf (nth args 0) (nth args 1))
+                   :prefers (prefers mf)
+                   :reset (remove-all-methods mf)))
    :nano-time (fn [] (System/nanoTime))
    :current-time-millis (fn [] (System/currentTimeMillis))
    :math-ceil (fn [x] (Math/ceil x))

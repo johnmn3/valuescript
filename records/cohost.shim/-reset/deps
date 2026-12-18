@@ -1,8 +1,10 @@
 assoc
+cohost.adapter/multifn-op
 cohost.atom/atom-value?
 cohost.atom/reset-atom!
 cohost.shim/h-volatile?
 cohost.shim/h-vreset!
+cohost.shim/host-mf?
 cohost.shim/m-reset
 cohost.shim/matcher?
 cohost.shim/mf-state

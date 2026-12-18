@@ -1,7 +1,7 @@
 vs-record 1
 name clo-06fceeac4a7ea8c5
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:c9cd813630190705d9b466a2abb3404ea1b4002a9bf0548de085d05e251d4cd4 7289
+span sha256:91770262f185b94ee13e759b7a3e198500fcb6de0a9229acf6ec77aaa7816eba 8384
 module clo-06fceeac4a7ea8c5 clo-06fceeac4a7ea8c5.wasm sha256:096e65a7065a48ecba7ca541aa54b0a7a6d2c5e1d8a2a7010004bb8568b0a692 457 kind=1 cid=clo-06fceeac4a7ea8c5 capc=0 argc=1 arity=65
 leaf clo-06fceeac4a7ea8c5 0 "java.lang.Double/parseDouble"
 layout value
