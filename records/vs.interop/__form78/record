@@ -1,0 +1,10 @@
+vs-record 1
+name vs.interop/__form78
+source src/vs/interop.vs
+span sha256:4a3b5b4f35ac768eac8e077b23acef1b4caa55a05ba98699d5fd12277dd6cd54 349
+module meta meta.wasm sha256:8eb2ba6f8d93b13ad596d2d6cd95214534b3af00f17bde627162057a1f8319b7 481 kind=0
+leaf meta 0 "vs.interop/line-source"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
+layout value
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

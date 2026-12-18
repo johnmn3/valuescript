@@ -29015,6 +29015,10 @@
      (wasm/defn leg_W0 {:export "leg:utility.apply-value-0"} [f]
        (wasm/when (closures/clo-is f) (wasm/return (closures/clo-invoke0 f)))
        (wasm/when (fobjp f) (wasm/return (fobj_call f 0 0 0 0)))
+       ;; a deftype or IFn record instance called with no args: its IFn invoke (vs.interop " vs-jinvoke0"), as leg_W1's
+       ;; and leg_W2's. MEASURED before (`vs run` usermanager, run 37): its Database record (clojure.lang.IFn (invoke [_]
+       ;; datasource)) called as (db) threw "Wrong number of args (0) passed to a fn", the record's map arity
+       (wasm/when (wasm/bit-or (jdt_p f) (jrec_ifn_p f)) (wasm/return (jhook1 (mklit (wasm/i64-const "0x766e696a2d737620") (wasm/i64-const "0x30656b6f") 12) f)))   ;; " vs-jinvoke0"
        (wasm/when (leg_ifnp f) (wasm/return (arity_throw 0)))
        (leg_notfn f))
      (wasm/defn leg_W2 {:export "leg:utility.apply-value-2"} [f a b]
@@ -29038,6 +29042,10 @@
      (wasm/defn f1032 {:export "leg:utility.apply-value-3"} [f a b c]
        (wasm/when (closures/clo-is f) (wasm/return (closures/clo-invoke3 f a b c)))
        (wasm/when (fobjp f) (wasm/return (fobj_call f 3 a b c)))
+       ;; a deftype or IFn record instance on three args: " vs-jinvoke3" answers (fn [c] (invoke f a b c)) for a b, the
+       ;; hooks taking at most three
+       (wasm/when (wasm/bit-or (jdt_p f) (jrec_ifn_p f))
+         (wasm/return (pcall1 (jhook3 (mklit (wasm/i64-const "0x766e696a2d737620") (wasm/i64-const "0x33656b6f") 12) f a b) c)))   ;; " vs-jinvoke3"
        (wasm/when (leg_ifnp f) (wasm/return (arity_throw 3)))
        (leg_notfn f))
      ;; THE VAR-ROUTED CALL (model-migration U2.3, `:redef`; ABI §3): a call of name through its Var — the name's Var value when

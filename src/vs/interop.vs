@@ -813,6 +813,10 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
       (apply m f args))))
 (vs.core/rt-var-set! " vs-jinvoke1" (fn [f a] (if (vs.core/rt-tuple? f) (nth f a) (-jinvoke f [a]))))
 (vs.core/rt-var-set! " vs-jinvoke2" (fn [f a b] (if (vs.core/rt-tuple? f) (nth f a b) (-jinvoke f [a b]))))
+;; the kernel's 0- and 3-arg calls of a deftype or IFn record instance (program-runtime leg_W0, apply-value-3):
+;; " vs-jinvoke3" answers a fn of the third arg, the kernel's hooks taking at most three
+(vs.core/rt-var-set! " vs-jinvoke0" (fn [f] (-jinvoke f [])))
+(vs.core/rt-var-set! " vs-jinvoke3" (fn [f a b] (fn [c] (-jinvoke f [a b c]))))
 ;; core.vs's collection predicates of a deftype instance: does its class implement iface (coll? IPersistentCollection,
 ;; associative? Associative, counted? Counted, seqable? Seqable, ifn? IFn, sequential? Sequential, map? IPersistentMap)
 (vs.core/rt-var-set! " vs-implements?" (fn [x iface] (subclass? iface (class-name-of x))))
