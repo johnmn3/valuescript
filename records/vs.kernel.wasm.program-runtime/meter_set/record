@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/meter_set
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:2ddc25a60a304bb35eb7fb40de2223ff5e9c1c261bb88bf7b67303d72841ab6d 275
-module kbody k1.body sha256:cea5990efdebb958292c900938d3a3cf96524418bc9c82d77824fb1ff2e5bf2f 42 mode=k1
+module kbody k1.body sha256:a86e84f245eb30137872d06f237ce6d0d21f97facfc7dd272cf2e2dfef8efb4b 42 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-meter-set!"
 layout kernel

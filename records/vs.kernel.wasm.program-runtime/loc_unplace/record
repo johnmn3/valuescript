@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/loc_unplace
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:3e1bc8d3d249764da47c8f7588721415385c8e3b59fc43ac22ffade52f354c9d 744
-module kbody k1.body sha256:c793ad16b92171a31cc735df01d3d9970d99dcba663df9fa72fa078623d7ca30 169 mode=k1
+module kbody k1.body sha256:79a90ed0a88883a07cb5f78cc4c06fe24b7b8a6c4b673575316cda5bab3ca278 169 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

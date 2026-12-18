@@ -12121,15 +12121,21 @@
      ;; The list at L+876 (count, then 16 B per relocation: driver offset · length · global · segment), the segment bitmap at
      ;; L+880. Receipt `I <relocations kept> <relocations> <statements> <passive bytes emptied>`.
      (wasm/defn- lk_init_inline {:raw-memory true} [L x d]
-       (wasm/let [pi 0 p 0 e 0 s 0 q 0 d0 0 lst 0 n 0 a 0 g 0 seg 0 ns 0]
+       (wasm/let [pi 0 p 0 e 0 s 0 q 0 d0 0 lst 0 n 0 a 0 g 0 seg 0 ns 0 cap 0]
          (wasm/set! d0 d)
          (wasm/set! pi (wasm/- (wasm/i32-load L :offset 660) (wasm/i32-load L :offset 36)))
          (wasm/set! p (lk_bptr L pi))
          (wasm/set! e (wasm/+ p (lk_blen L pi)))
-         ;; room for the K-list's relocations + 16,384 of the template's (P2.6: + 8,192 was too few — the per-form
+         ;; room for the K-list's relocations + the template's: one per global of the template at most (a relocation
+         ;; sets a global of its own), and never under the 16,384 it was. (P2.6: + 8,192 was too few — the per-form
          ;; builder's init carries 8,341 relocations, the landed builder's 7,827; past the room the parse fell back to
-         ;; `call pl:init`, no relocated leaf's text was known, and the core's walk turned the mint rule off)
-         (wasm/set! lst (lk_alloc L (wasm/+ (wasm/shl (wasm/i32-load L :offset 308) 4) 262160)))
+         ;; `call pl:init`, no relocated leaf's text was known, and the core's walk turned the mint rule off.)
+         ;; MEASURED before (2026-12-18 3:37 PM ET, landing #29, pair 3a17f4faeb4293ff linked from the unmarked corpus's
+         ;; eager records): 27,683 globals and 26,917 data segments against the pair before's 10,447 and 9,682, past
+         ;; the fixed 16,384, so the parse fell back and the land read `E 1559 52918 16790167 0` — reason 1, an
+         ;; unknown text, its key global 12951 (the keyword leaf vs.core/vs-sorted-map passes on)
+         (wasm/set! cap (wasm/+ (wasm/+ (wasm/i32-load L :offset 308) 16384) (wasm/i32-load L :offset 412)))
+         (wasm/set! lst (lk_alloc L (wasm/+ (wasm/shl cap 4) 16)))
          (wasm/block fb
            (wasm/br-if fb
              (wasm/bit-or (wasm/not= (wasm/i32-load p) 41878017)
@@ -12166,7 +12172,7 @@
                    (wasm/br-if fb (wasm/not= (wasm/i32-load8-u q) 36))
                    (wasm/set! g (lk_rdu L (wasm/+ q 1)))
                    (wasm/set! q (wasm/i32-load L :offset 88))
-                   (wasm/br-if fb (wasm/>=u n (wasm/+ (wasm/i32-load L :offset 308) 16384)))
+                   (wasm/br-if fb (wasm/>=u n cap))
                    (wasm/set! a (wasm/+ lst (wasm/+ 16 (wasm/shl n 4))))
                    (wasm/i32-store a (wasm/- d x))
                    (wasm/i32-store a (wasm/- q s) :offset 4)

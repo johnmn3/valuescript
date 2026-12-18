@@ -3439,4 +3439,8 @@ changes either way.
   mint) found those five and no other among invoke's call targets; the installed pair has the same five as sources and
   none as a target. The five were also declared before their defs, so they would have stayed eager in the next
   generation too.
-- **Not built** when written: this entry's commit is the landing's sixth run.
+- **The sixth run** (3:07 – 3:37 PM ET, `7f76e538e39`): linked `3a17f4faeb4293ff`; reason 2 is gone. The land read
+  `E 1559 52918 16790167 0`, reason 1 (an unknown text, global 12951). The link's parse of the template's init keeps
+  room for 16,384 leaf relocations and falls back past it, after which no relocated leaf's text is known. This pair has
+  27,683 globals and 26,917 data segments (the installed pair: 10,447 and 9,682): the eager statements' leaves. The
+  room is now the template's global count (`$lk_init_inline`, boot.vs). Not built when written: the seventh run.

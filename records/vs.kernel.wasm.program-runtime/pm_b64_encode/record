@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_b64_encode
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:fc811ae8ef210e8e40d648369b0ec21186484b2d4ff2d59233d58fc7abc2a8b2 595
-module kbody k1.body sha256:7479051baabea19008676bb9406a0e92b83ca9c54b4ae4f7a401557c999c9ad3 106 mode=k1
+module kbody k1.body sha256:76bd720179e23a2d9ac4e860adfe286f84778eb7c12074f8e8bca2abaa26f835 106 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-b64-encode"
 layout kernel
