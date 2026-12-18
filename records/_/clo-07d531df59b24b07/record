@@ -2,16 +2,8 @@ vs-record 1
 name clo-07d531df59b24b07
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:13d12861ca59f1ead7ca49ad4e102f0b2d25bade4174164b5837d9139f3d8a96 124
-module clo-07d531df59b24b07 clo-07d531df59b24b07.wasm sha256:bfe138dab8402d3640678fdc9012dd626ca778705c676928f234df63d091bb64 785 kind=1 cid=clo-07d531df59b24b07 capc=0 argc=2 arity=66
-leaf clo-07d531df59b24b07 0 "vs.core/rt-win-open"
-leaf clo-07d531df59b24b07 1 "vs.core/rt-win-q1"
-leaf clo-07d531df59b24b07 2 "vs.core/rt-win-q2"
-leaf clo-07d531df59b24b07 3 "\x02:state"
-leaf clo-07d531df59b24b07 4 "vs.core/rt-get-door"
-leaf clo-07d531df59b24b07 5 "vs.core/prog--get--2"
-leaf clo-07d531df59b24b07 6 "assoc"
-leaf clo-07d531df59b24b07 7 "lookup-value"
-leaf clo-07d531df59b24b07 8 "\x02:read-timeout"
-leaf clo-07d531df59b24b07 9 "vs.core/prog-h-state-swap-stmt4"
+module clo-07d531df59b24b07 clo-07d531df59b24b07.wasm sha256:a5e4b0d96a981458afef011e49eb604878690deaa5602253f04372e4e4bd13b2 501 kind=1 cid=clo-07d531df59b24b07 capc=0 argc=2 arity=66
+leaf clo-07d531df59b24b07 0 "\x02:read-timeout"
+leaf clo-07d531df59b24b07 1 "cohost.http/conn-set!"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

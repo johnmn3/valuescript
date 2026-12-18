@@ -1,7 +1,7 @@
 vs-record 1
 name cohost.hosts.vs/__form4
 source vendor/cohost/src/cohost/hosts/vs.vs
-span sha256:05102e9e9898a522e8ce65d4e4ef3a7121c00398337860fb1aa204bbab2fc2a3 1086
+span sha256:90b9c022177f3f00d25a1f1ae5969443b10d3f5f1976eb2bcf92d1e5875b2a64 1351
 module meta meta.wasm sha256:f25a0c37dc00c15cd89c79878f7fcb48841ba0e14c966005d57e9bf717fc1cc0 486 kind=0
 leaf meta 0 "cohost.hosts.vs/shim-member"
 leaf meta 1 "make-fn-value"

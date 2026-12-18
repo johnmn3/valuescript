@@ -1,8 +1,0 @@
-vs-record 1
-name clo-aa07f050a3571c2d
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:09c092af8c56e3b177e36fe02d0675a9e55a333fc5c6a671aeb8bc59cedfe3e2 309
-module clo-aa07f050a3571c2d clo-aa07f050a3571c2d.wasm sha256:62910b48b11c9b2d6356dfb5b59183f6ff82cb720eac91b4b0b3c067bfd979c1 478 kind=1 cid=clo-aa07f050a3571c2d capc=2 argc=0 arity=66
-leaf clo-aa07f050a3571c2d 0 "clo-790355e9937b5782"
-layout value
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

@@ -5242,5 +5242,9 @@
    '-bigIntegerValue -bigIntegerValue '-toBigInteger -toBigInteger '-doubleValue -doubleValue '-longValue -longValue
    '-intValue -intValue '-floatValue -floatValue '-getMethodTable -getMethodTable '-getPreferTable -getPreferTable
    '-addMethod -addMethod '-removeMethod -removeMethod '-preferMethod -preferMethod '-getMethod -getMethod
-   '-isDone -isDone '-isCancelled -isCancelled})
+   '-isDone -isDone '-isCancelled -isCancelled
+   ;; not a JVM member: the host's reflector asks it whether a fn is a stock multimethod (its state is in the
+   ;; metadata, or in mf-states where a host's fns take none), so (.addMethod ^clojure.lang.MultiFn mf dv f) from
+   ;; code outside cohost.core reaches the members above (cohost/hosts/vs.vs shim-member)
+   '-vs-multifn? multifn?*})
 (host/shim-members! members)

@@ -2,11 +2,11 @@ vs-record 1
 name cohost.shim/-isDynamic
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:7c16c9e2fc3925b76838bbb616454b38f92997cce1e919a6a8d0016ec8d7a197 34
-module value value.wasm sha256:6e6967958868f8c210c5ca4051e013a0746c83d77ea7860fe89d1ce366eb0e1e 514 kind=2
+module value value.wasm sha256:d222041db9e96361ddeb4e2d41d56c2f1eabce8c331a72ac5e57f4376c11250d 513 kind=2
 module meta meta.wasm sha256:8dc72e63c203e4f796e0657dfcffdbecad3ff08314a333ff625eaff3e58f11b4 487 kind=0
 leaf value 0 "cohost.shim/-isDynamic"
 leaf value 1 "cohost.adapter/dynamic-var?"
-leaf value 2 "make-fn-value"
+leaf value 2 "lookup-value"
 leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/-isDynamic"
 leaf meta 1 "vs.core/rt-var-of"
@@ -15,4 +15,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.shim/-isDynamic" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

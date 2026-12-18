@@ -3,25 +3,16 @@ name cohost.shim/-getWatches
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:75c0498e32aac5b13e775a56114386c1a7dd4fcddd1b9d87c725076d1987b814 165
 module meta meta.wasm sha256:f88852e618ddab850ba7b4f625770bc8fdd95e1617ab366403438b126a754adc 491 kind=0
-module fn fn.wasm sha256:8699411cf52b49590f2e63147f64dfc7868e55e3344a3edd96f8ec2474c7698a 979 kind=1 arity=65
+module fn fn.wasm sha256:1c74a63a94ceaf164606b0f60525f5e305bca7d0238fa2ae0cfb3c918c7eace9 673 kind=1 arity=65
 leaf meta 0 "cohost.shim/-getWatches"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
-leaf fn 0 "map?"
-leaf fn 1 "\x02:cohost.atom/atom"
-leaf fn 2 "\x02:cohost/kind"
-leaf fn 3 "vs.core/rt-get-door"
-leaf fn 4 "vs.core/prog--get--2"
-leaf fn 5 "identical?"
-leaf fn 6 "\x02:state"
-leaf fn 7 "deref"
-leaf fn 8 "\x02:watches"
-leaf fn 9 "cohost.shim/host-get-watches"
-leaf fn 10 "lookup-value"
-inline cohost.atom/atom-value?
-inline cohost.atom/get-watches-atom
+leaf fn 0 "cohost.atom/atom-value?"
+leaf fn 1 "cohost.atom/get-watches-atom"
+leaf fn 2 "cohost.shim/host-get-watches"
+leaf fn 3 "lookup-value"
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "cohost.shim/-getWatches" ["a"] [1 :if [2 :call "cohost.atom/atom-value?" [3 :var "a"]] [4 :call "cohost.atom/get-watches-atom" [5 :var "a"]] [6 :let "callee__v" [7 :any "op var"] [8 :any "op call"]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

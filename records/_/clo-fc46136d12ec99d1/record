@@ -1,0 +1,9 @@
+vs-record 1
+name clo-fc46136d12ec99d1
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:6c4f71479545246f7f9a9263c2c4b79b15abd90344a54607e04aa263a39f581b 861
+module clo-fc46136d12ec99d1 clo-fc46136d12ec99d1.wasm sha256:b8b490ffa1aaae6b4a2151ebdea1c07907c8132a0b1f0a826c2f048bfa337d7d 613 kind=1 cid=clo-fc46136d12ec99d1 capc=2 argc=0 arity=66
+leaf clo-fc46136d12ec99d1 0 "clo-666e4a431f828dbe"
+leaf clo-fc46136d12ec99d1 1 "cohost.adapter/lazy-seq*"
+layout value
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

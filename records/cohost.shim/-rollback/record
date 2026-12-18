@@ -2,17 +2,16 @@ vs-record 1
 name cohost.shim/-rollback
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:f3311ad382f9ab1bc6552c238adce2cbb9a73e9199720f902c861e9802382bd8 79
-module value value.wasm sha256:3444cc5417e83f51281f0e7e4d422bbca9e8daf73fdda29b9d7d6acc8576aad0 652 kind=2
+module value value.wasm sha256:c103a159b4b193ee1da0401947f8657714f64d2b5167b1397233657939a38a00 621 kind=2
 module meta meta.wasm sha256:c3a70ca0d5e804861877b4ead77a95b7286606ea479d0107c0740d3b2405d8a0 486 kind=0
 leaf value 0 "cohost.shim/-rollback"
 leaf value 1 "rollback"
 leaf value 2 "\x02:cohost.sql/connection"
 leaf value 3 "cohost.sql/rollback!"
-leaf value 4 "make-fn-value"
-leaf value 5 "make-variadic-fn"
-leaf value 6 "vs.core/rt-kvmap-own"
-leaf value 7 "cohost.shim/http-member"
-leaf value 8 "vs.core/rt-def-set!"
+leaf value 4 "lookup-value"
+leaf value 5 "vs.core/rt-kvmap-own"
+leaf value 6 "cohost.shim/http-member"
+leaf value 7 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/-rollback"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -20,4 +19,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.shim/-rollback" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

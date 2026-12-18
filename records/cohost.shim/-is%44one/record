@@ -3,24 +3,14 @@ name cohost.shim/-isDone
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:8cad6a665fb72d96125d96d5d970836099b6b9b49b73c9f974de97a81588f3cd 81
 module meta meta.wasm sha256:e4e72fe5961c2d8a393a3417a05b849421f0f56068d67c716987f09f8d439dfe 487 kind=0
-module fn fn.wasm sha256:f56a2a7833c2f1eb840dbc5d3e25812da412e79af018220f528b7a0b4382ec36 994 kind=1 arity=65
+module fn fn.wasm sha256:b0da5cd586196af3b00fa9f0c494c258591cba5e17a2677b6e954f89f55191b6 597 kind=1 arity=65
 leaf meta 0 "cohost.shim/-isDone"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
-leaf fn 0 "map?"
-leaf fn 1 "\x02:cohost.thread/future"
-leaf fn 2 "\x02:cohost/kind"
-leaf fn 3 "vs.core/rt-get-door"
-leaf fn 4 "vs.core/prog--get--2"
-leaf fn 5 "identical?"
-leaf fn 6 "\x02:pending"
-leaf fn 7 "\x02:state"
-leaf fn 8 "deref"
-leaf fn 9 "\x02:status"
-inline cohost.thread/future-done?
-inline cohost.thread/future-value?
+leaf fn 0 "cohost.thread/future-value?"
+leaf fn 1 "cohost.thread/future-done?"
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "cohost.shim/-isDone" ["x"] [1 :if [2 :call "cohost.thread/future-value?" [3 :var "x"]] [4 :call "cohost.thread/future-done?" [5 :var "x"]] [6 :const :other]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

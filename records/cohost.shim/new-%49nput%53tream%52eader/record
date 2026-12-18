@@ -3,41 +3,15 @@ name cohost.shim/new-InputStreamReader
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:925e11934f8c92a5bc07e9c57d90038c45601c081da167ef72ffbb61be8e23ac 308
 module meta meta.wasm sha256:eb3c2dce02149e85660c0ba94ed84de229aceb2d136dc4c328b1500a4099559b 501 kind=0
-module fn fn.wasm sha256:b21045908bad1072e5a19cf4c05f2f4368e11bed067e4e88e9e45deb75fac383 2983 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:e431e70e41d3f38198453672d5057831430773332c852bee19508703ba21a766 3757 kind=1 arity=66
+module fn fn.wasm sha256:6ef743a8506f885b55768e17927f2c30c8b0b1b04161fafabd41fe37c4711531 635 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:cf01fd72f9b1f2a0fa2ef26d7be5111ccaef7b5de49a9ae97aa99f11a1fd60ea 1523 kind=1 arity=66
 leaf meta 0 "cohost.shim/new-InputStreamReader"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
 leaf fn 0 "\x02:cohost.io/socket-input"
-leaf fn 1 "vs.core/prog-h-vs-type"
-leaf fn 2 "cohost.io/FileValue"
-leaf fn 3 "lookup-value"
-leaf fn 4 "vs.core/prog-h-type-key"
-leaf fn 5 "vs.core/num-equals"
-leaf fn 6 "\x02:cohost.io/file"
-leaf fn 7 "cohost.io/InputStreamValue"
-leaf fn 8 "cohost.io/BufferedInputStreamValue"
-leaf fn 9 "cohost.io/OutputStreamValue"
-leaf fn 10 "cohost.io/BufferedOutputStreamValue"
-leaf fn 11 "cohost.io/ReaderValue"
-leaf fn 12 "cohost.io/BufferedReaderValue"
-leaf fn 13 "cohost.io/WriterValue"
-leaf fn 14 "cohost.io/BufferedWriterValue"
-leaf fn 15 "cohost.io/ServerSocketValue"
-leaf fn 16 "cohost.io/SocketValue"
-leaf fn 17 "\x02:cohost/kind"
-leaf fn 18 "vs.core/rt-get-door"
-leaf fn 19 "vs.core/prog--get--2"
-leaf fn 20 "\x02:kind"
-leaf fn 21 "\x02:closed?"
-leaf fn 22 "\x02:pending"
-leaf fn 23 "zipmap"
-leaf fn 24 "atom"
-leaf fn 25 "cohost.io/ctors"
-leaf fn 26 "\x02:cohost.io/socket-reader"
-leaf fn 27 "vs.core/rt-same?"
-leaf fn 28 "assoc"
-leaf fn 29 "cohost.io/input-stream-reader"
+leaf fn 1 "cohost.io/is?"
+leaf fn 2 "cohost.io/socket-reader"
+leaf fn 3 "cohost.io/input-stream-reader"
 leaf fn.1 0 "cohost.shim/h-upper-case"
 leaf fn.1 1 "lookup-value"
 leaf fn.1 2 "string?"
@@ -56,37 +30,12 @@ leaf fn.1 14 "vs.core/prog--str--2"
 leaf fn.1 15 "cohost.adapter/ex*"
 leaf fn.1 16 "throw-error"
 leaf fn.1 17 "\x02:cohost.io/socket-input"
-leaf fn.1 18 "vs.core/prog-h-vs-type"
-leaf fn.1 19 "cohost.io/FileValue"
-leaf fn.1 20 "vs.core/prog-h-type-key"
-leaf fn.1 21 "vs.core/num-equals"
-leaf fn.1 22 "\x02:cohost.io/file"
-leaf fn.1 23 "cohost.io/InputStreamValue"
-leaf fn.1 24 "cohost.io/BufferedInputStreamValue"
-leaf fn.1 25 "cohost.io/OutputStreamValue"
-leaf fn.1 26 "cohost.io/BufferedOutputStreamValue"
-leaf fn.1 27 "cohost.io/ReaderValue"
-leaf fn.1 28 "cohost.io/BufferedReaderValue"
-leaf fn.1 29 "cohost.io/WriterValue"
-leaf fn.1 30 "cohost.io/BufferedWriterValue"
-leaf fn.1 31 "cohost.io/ServerSocketValue"
-leaf fn.1 32 "cohost.io/SocketValue"
-leaf fn.1 33 "\x02:cohost/kind"
-leaf fn.1 34 "\x02:kind"
-leaf fn.1 35 "\x02:closed?"
-leaf fn.1 36 "\x02:pending"
-leaf fn.1 37 "zipmap"
-leaf fn.1 38 "atom"
-leaf fn.1 39 "cohost.io/ctors"
-leaf fn.1 40 "\x02:cohost.io/socket-reader"
-leaf fn.1 41 "vs.core/rt-same?"
-leaf fn.1 42 "assoc"
-leaf fn.1 43 "cohost.io/input-stream-reader"
-inline cohost.io/is?
-inline cohost.io/socket-reader
+leaf fn.1 18 "cohost.io/is?"
+leaf fn.1 19 "cohost.io/socket-reader"
+leaf fn.1 20 "cohost.io/input-stream-reader"
 inline cohost.shim/utf8-only!
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "cohost.shim/new-InputStreamReader" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

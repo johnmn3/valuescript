@@ -2,11 +2,8 @@ vs-record 1
 name clo-7a459717656775ab
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:d5fb7b3ab01ea7fdcee4470ac96eedfeccb21e06ff67d177bccdf3f7f6d3dd0f 99
-module clo-7a459717656775ab clo-7a459717656775ab.wasm sha256:495ecc22849eaaad662e46790fc2c1f28fe3fb04be02303e7654552eefca482b 511 kind=1 cid=clo-7a459717656775ab capc=0 argc=1 arity=65
-leaf clo-7a459717656775ab 0 "\x02:method"
-leaf clo-7a459717656775ab 1 "GET"
-leaf clo-7a459717656775ab 2 "str"
-leaf clo-7a459717656775ab 3 "\x02:publisher"
-leaf clo-7a459717656775ab 4 "assoc"
+module clo-7a459717656775ab clo-7a459717656775ab.wasm sha256:7953b241b3f81bc700cb27865ae006766c2d3ef2a78bb99da48a5e2a02a93716 479 kind=1 cid=clo-7a459717656775ab capc=0 argc=1 arity=65
+leaf clo-7a459717656775ab 0 "GET"
+leaf clo-7a459717656775ab 1 "cohost.http/rb-method"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

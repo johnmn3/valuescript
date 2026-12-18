@@ -2,11 +2,7 @@ vs-record 1
 name clo-e2d92bee8a1b0b76
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:ad461e1df3a0bba0f693713b232c65223cba8b876f4ed18605469ce6b4e570ea 170
-module clo-e2d92bee8a1b0b76 clo-e2d92bee8a1b0b76.wasm sha256:327786a3d7f2fdb2fc8c0ce2cd6100cb5b2d0c2a7b64679d7a34f9ef71f36d19 593 kind=1 cid=clo-e2d92bee8a1b0b76 capc=0 argc=1 arity=65
-leaf clo-e2d92bee8a1b0b76 0 "\x02:state"
-leaf clo-e2d92bee8a1b0b76 1 "vs.core/rt-get-door"
-leaf clo-e2d92bee8a1b0b76 2 "vs.core/prog--get--2"
-leaf clo-e2d92bee8a1b0b76 3 "deref"
-leaf clo-e2d92bee8a1b0b76 4 "\x02:port"
+module clo-e2d92bee8a1b0b76 clo-e2d92bee8a1b0b76.wasm sha256:6791c0133531d179587241662a44d6d3119306495d6fb90bf2b678d668428406 450 kind=1 cid=clo-e2d92bee8a1b0b76 capc=0 argc=1 arity=65
+leaf clo-e2d92bee8a1b0b76 0 "cohost.io/socket-port"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

@@ -2,13 +2,13 @@ vs-record 1
 name cohost.shim/HttpRequest_BodyPublishers-noBody
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:d317ff83e1f10ccaa7b5287d63db698db9e4c00508d2a9aba92325325079c593 122
-module value value.wasm sha256:939cc667c9e715672a159a9bf2a0f1d9922d3e5e0bef8405afcff9c049113bc8 630 kind=2
+module value value.wasm sha256:dfd196f252ccb883cf8bf8a4aa8864f0ec50daba5944806242bace197e80777e 629 kind=2
 module meta meta.wasm sha256:0b6163de268fa039250c661602c1631ffb40a3f0037eec49af19a56ab323dc41 510 kind=0
 leaf value 0 "cohost.shim/HttpRequest_BodyPublishers-noBody"
 leaf value 1 "\x01java.net.http.HttpRequest$BodyPublishers"
 leaf value 2 "noBody"
 leaf value 3 "cohost.http/publisher-none"
-leaf value 4 "make-fn-value"
+leaf value 4 "lookup-value"
 leaf value 5 "cohost.shim/http-ctor"
 leaf value 6 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/HttpRequest_BodyPublishers-noBody"
@@ -18,4 +18,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.shim/HttpRequest_BodyPublishers-noBody" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

@@ -2,13 +2,13 @@ vs-record 1
 name cohost.shim/-toURI
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:9b722a820c6baa6664a09cd2f6ce04fdb6cc15ec1036564d1295537eee9b3b37 176
-module value value.wasm sha256:2c725e49647690fe21e0e2e274aff35c1713fd91e34c8c88d0e08aa0b9c53889 755 kind=2
+module value value.wasm sha256:2d6f54b3467c778603af44ae9338c879474883f92f1be522d60e8ffa54e03066 754 kind=2
 module meta meta.wasm sha256:89dd6668bc79ae72c9e0cb9f4b3365644e063d7255d1a0688eb431eefdcd124b 483 kind=0
 leaf value 0 "cohost.shim/-toURI"
 leaf value 1 "toURI"
 leaf value 2 "\x02:cohost.http/url"
 leaf value 3 "cohost.http/url->uri"
-leaf value 4 "make-fn-value"
+leaf value 4 "lookup-value"
 leaf value 5 "\x02:cohost.io/file"
 leaf value 6 "clo-dc8379e82ab1daa6"
 leaf value 7 "vs.core/rt-kvmap-own"
@@ -17,9 +17,8 @@ leaf value 9 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/-toURI"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
-inline cohost.io/file-path
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "cohost.shim/-toURI" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

@@ -1,0 +1,12 @@
+vs-record 1
+name clo-69bb6a0d6d867b0f
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:73f7e69d489a593656358a7c602056d13e2c1b849e9fada3fdbe32d01778fb39 342
+module clo-69bb6a0d6d867b0f clo-69bb6a0d6d867b0f.wasm sha256:78aac374e8760c241f7a2ad16d7fa37e89c4250d0983e01b354ab8071e1856f6 1025 kind=1 cid=clo-69bb6a0d6d867b0f capc=1 argc=1 arity=66
+leaf clo-69bb6a0d6d867b0f 0 "cohost.thread/future-value?"
+leaf clo-69bb6a0d6d867b0f 1 "cohost.thread/promise-value?"
+leaf clo-69bb6a0d6d867b0f 2 "cohost.thread/future-done?"
+leaf clo-69bb6a0d6d867b0f 3 "cohost.shim/h-pending?"
+leaf clo-69bb6a0d6d867b0f 4 "lookup-value"
+layout value
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

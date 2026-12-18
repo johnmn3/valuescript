@@ -3,59 +3,30 @@ name cohost.shim/Arrays-sort
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:855e3017534493eb0aa79c3f0c2fcc49fda325b8d8e5b57332bccbd609b71869 849
 module meta meta.wasm sha256:23220bc47202f970b0850c29c74d453ca9ac8e12ea2b6f3450a1adacefae3805 491 kind=0
-module fn fn.wasm sha256:b6dcace1a97b3b31061e27da97b4f226d25032e4ea40f08ddb4da3184cc907c7 1632 kind=1 arity=65
-module fn.1 fn.1.wasm sha256:4a76d3acb246e1b7f470691e2cfe545b9eb80cd586919c8763116596debc4419 3630 kind=1 arity=66
+module fn fn.wasm sha256:83cfa814cf1e10407eb99185ac2cbd52ce0c0e1e4c5d8564c75fa3fa19c8aba2 492 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:507a67e09e66e8863c65147ac8c408a07db9bb73ea064fbd54d6086b083e06ff 1186 kind=1 arity=66
 leaf meta 0 "cohost.shim/Arrays-sort"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
 leaf fn 0 "compare"
 leaf fn 1 "lookup-value"
-leaf fn 2 "cohost.adapter/installed"
-leaf fn 3 "deref"
-leaf fn 4 "\x02:sort-array!"
-leaf fn 5 "\x02:cohost.adapter/absent"
-leaf fn 6 "vs.core/rt-get-door"
-leaf fn 7 "vs.core/prog--get--3"
-leaf fn 8 "identical?"
-leaf fn 9 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
-leaf fn 10 "vs.core/rt-kvmap-own"
-leaf fn 11 "ex-info"
-leaf fn 12 "throw-error"
-leaf fn 13 "contains?"
-leaf fn 14 "cohost: adapter provides no "
-leaf fn 15 "vs.core/rt-str2-door"
-leaf fn 16 "vs.core/prog--str--2"
-leaf fn 17 "\x02:capability"
+leaf fn 2 "cohost.adapter/sort-array!"
 leaf fn.1 0 "cohost.shim/h-sort-host-compare?"
 leaf fn.1 1 "lookup-value"
 leaf fn.1 2 "cohost.shim/stock-compare-fn"
 leaf fn.1 3 "deref"
-leaf fn.1 4 "cohost.adapter/installed"
-leaf fn.1 5 "\x02:interned-var"
-leaf fn.1 6 "\x02:cohost.adapter/absent"
-leaf fn.1 7 "vs.core/rt-get-door"
-leaf fn.1 8 "vs.core/prog--get--3"
+leaf fn.1 4 "\x01cohost.core"
+leaf fn.1 5 "\x01compare"
+leaf fn.1 6 "cohost.adapter/interned-var"
+leaf fn.1 7 "cohost.adapter/var-root"
+leaf fn.1 8 "vreset!"
 leaf fn.1 9 "identical?"
-leaf fn.1 10 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
-leaf fn.1 11 "vs.core/rt-kvmap-own"
-leaf fn.1 12 "ex-info"
-leaf fn.1 13 "throw-error"
-leaf fn.1 14 "contains?"
-leaf fn.1 15 "cohost: adapter provides no "
-leaf fn.1 16 "vs.core/rt-str2-door"
-leaf fn.1 17 "vs.core/prog--str--2"
-leaf fn.1 18 "\x02:capability"
-leaf fn.1 19 "\x01cohost.core"
-leaf fn.1 20 "\x01compare"
-leaf fn.1 21 "\x02:var-get"
-leaf fn.1 22 "vreset!"
-leaf fn.1 23 "compare"
-leaf fn.1 24 "cohost.shim/as-comparator"
-leaf fn.1 25 "\x02:sort-array!"
-inline cohost.adapter/sort-array!
+leaf fn.1 10 "compare"
+leaf fn.1 11 "cohost.shim/as-comparator"
+leaf fn.1 12 "cohost.adapter/sort-array!"
 inline cohost.shim/stock-compare
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "cohost.shim/Arrays-sort" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

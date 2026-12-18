@@ -1,0 +1,9 @@
+vs-record 1
+name clo-9f97c71fcae88de8
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:788e663e836689860fbdf1d9956f5ee762bcb583f7b153b5d2cba570561f194a 1207
+module clo-9f97c71fcae88de8 clo-9f97c71fcae88de8.wasm sha256:703bfe985b4604e278a3baf9aa5b79ed7e5e4009a21738d1b08bb2a59cd60972 919 kind=1 cid=clo-9f97c71fcae88de8 capc=3 argc=2 arity=69
+leaf clo-9f97c71fcae88de8 0 "cohost.adapter/intern!"
+leaf clo-9f97c71fcae88de8 1 "cohost.atom/publish-intern!"
+layout value collection
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

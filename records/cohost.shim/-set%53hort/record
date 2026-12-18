@@ -2,13 +2,13 @@ vs-record 1
 name cohost.shim/-setShort
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:841723d3448658b07280688ce794f4cfed02cb34c0b2c35a9e46581c51146af7 39
-module value value.wasm sha256:04123f79fce60aec448e3d7efa2badcdc2b8e71ff06c8af72a2b9f326c2ae136 622 kind=2
+module value value.wasm sha256:b54dac2e703a0a0f1768ccc86a3a198c075ef3b3a9a2335ed84c818abdbe42c2 621 kind=2
 module meta meta.wasm sha256:8cc07737d022f547322479c366fa42b204cee5ade6fcfd8d3654dd88294a96b9 486 kind=0
 leaf value 0 "cohost.shim/-setShort"
 leaf value 1 "setShort"
 leaf value 2 "\x02:cohost.sql/statement"
 leaf value 3 "cohost.sql/set-param!"
-leaf value 4 "make-fn-value"
+leaf value 4 "lookup-value"
 leaf value 5 "vs.core/rt-kvmap-own"
 leaf value 6 "cohost.shim/http-member"
 leaf value 7 "vs.core/rt-def-set!"
@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.shim/-setShort" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

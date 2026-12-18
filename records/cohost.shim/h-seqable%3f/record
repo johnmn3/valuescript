@@ -2,29 +2,13 @@ vs-record 1
 name cohost.shim/h-seqable?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:575499d1271704db74b6fae16a7c3fc3ab8efa6b4f02d691ff0616c84dc0b3af 50
-module value value.wasm sha256:f13b6e2331e5034c19b2d7c8d80f9229a573ef66a0f369a2ab0ca4220e885dad 2469 kind=2
+module value value.wasm sha256:eaf50ee278a45b2a6a7349692aa096a1fa05d63e5266f9abaabd212c624d965f 659 kind=2
 module meta meta.wasm sha256:2ca910e605e826617ec51a7d1fd41906296659327861879810126146bc07dc90 692 kind=0
 leaf value 0 "cohost.shim/h-seqable?"
-leaf value 1 "cohost.adapter/installed"
-leaf value 2 "lookup-value"
-leaf value 3 "deref"
-leaf value 4 "\x02:resolve-core"
-leaf value 5 "\x02:cohost.adapter/absent"
-leaf value 6 "vs.core/rt-get-door"
-leaf value 7 "vs.core/prog--get--3"
-leaf value 8 "identical?"
-leaf value 9 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
-leaf value 10 "vs.core/rt-kvmap-own"
-leaf value 11 "ex-info"
-leaf value 12 "throw-error"
-leaf value 13 "contains?"
-leaf value 14 "cohost: adapter provides no "
-leaf value 15 "vs.core/rt-str2-door"
-leaf value 16 "vs.core/prog--str--2"
-leaf value 17 "\x02:capability"
-leaf value 18 "\x01seqable?"
-leaf value 19 "\x02:var-get"
-leaf value 20 "vs.core/rt-def-set!"
+leaf value 1 "\x01seqable?"
+leaf value 2 "cohost.adapter/resolve-core"
+leaf value 3 "cohost.adapter/var-root"
+leaf value 4 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/h-seqable?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -42,4 +26,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.shim/h-seqable?" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

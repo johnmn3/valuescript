@@ -2,31 +2,16 @@ vs-record 1
 name cohost.shim/RT-byteCast
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:126b99862b741d8e7a01376e36ba398a5126c2c6d93d7532395087759a19e10a 57
-module value value.wasm sha256:38c7b65e3bf25ec6aba4c29413eb8e1ff659055324f4def95fc5e0bbc15e5292 3980 kind=2
+module value value.wasm sha256:8a59c1290a990192099a9d9998bba834c16718aba379123aa6caf46c834580ed 798 kind=2
 module meta meta.wasm sha256:b4dd0e629d180f65bd51345e89b2c551ffae1e099d24c1f74a32c775c146e409 488 kind=0
 leaf value 0 "cohost.shim/RT-byteCast"
 leaf value 1 "identity"
 leaf value 2 "lookup-value"
-leaf value 3 "cohost.adapter/installed"
-leaf value 4 "deref"
-leaf value 5 "\x02:resolve-core"
-leaf value 6 "\x02:cohost.adapter/absent"
-leaf value 7 "vs.core/rt-get-door"
-leaf value 8 "vs.core/prog--get--3"
-leaf value 9 "identical?"
-leaf value 10 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
-leaf value 11 "vs.core/rt-kvmap-own"
-leaf value 12 "ex-info"
-leaf value 13 "throw-error"
-leaf value 14 "contains?"
-leaf value 15 "cohost: adapter provides no "
-leaf value 16 "vs.core/rt-str2-door"
-leaf value 17 "vs.core/prog--str--2"
-leaf value 18 "\x02:capability"
-leaf value 19 "\x01int"
-leaf value 20 "\x02:var-get"
-leaf value 21 "\x01byte"
-leaf value 22 "vs.core/rt-def-set!"
+leaf value 3 "\x01int"
+leaf value 4 "cohost.adapter/resolve-core"
+leaf value 5 "cohost.adapter/var-root"
+leaf value 6 "\x01byte"
+leaf value 7 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/RT-byteCast"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -35,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.shim/RT-byteCast" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

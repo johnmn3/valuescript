@@ -2,13 +2,13 @@ vs-record 1
 name cohost.shim/-getColumnCount
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:35f54502583829b4e216bdc85493728c6d24c3b1516b7a638f4115597776107c 96
-module value value.wasm sha256:33f9c21c83362f34a7af5b4ff9961f6a7104089d8bab0ecf6de6f66bd8676556 639 kind=2
+module value value.wasm sha256:5d175e0aa61a6588cdfe1f11eee7ba2e86bc55164ff41d828104b8d8f9ac866a 638 kind=2
 module meta meta.wasm sha256:6c701ab5f0124bbd5b799ecc639e3cf0519344f255e88fa7f3d67a7ac62ff1b4 492 kind=0
 leaf value 0 "cohost.shim/-getColumnCount"
 leaf value 1 "getColumnCount"
 leaf value 2 "\x02:cohost.sql/rs-meta"
 leaf value 3 "cohost.sql/meta-column-count"
-leaf value 4 "make-fn-value"
+leaf value 4 "lookup-value"
 leaf value 5 "vs.core/rt-kvmap-own"
 leaf value 6 "cohost.shim/http-member"
 leaf value 7 "vs.core/rt-def-set!"
@@ -19,4 +19,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.shim/-getColumnCount" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

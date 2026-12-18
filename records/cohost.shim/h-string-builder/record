@@ -2,27 +2,12 @@ vs-record 1
 name cohost.shim/h-string-builder
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:87ede5034a4f95ce1bedb18f85b13c9490d20fa7de4304318653f13b06fac071 66
-module value value.wasm sha256:7044ce9e6f05dd3a2c66f37a830eabf36b8f157e36738d73457eb6dd091167dc 1625 kind=2
+module value value.wasm sha256:14f9eab6f51b2c59144d7bc92f2c9797785a2db68e1a5c35434004e0590e2d45 521 kind=2
 module meta meta.wasm sha256:31acef5ef8e11c570b5f774109e1394881d9495f63b3948ac5e4400f5c1052a6 704 kind=0
 leaf value 0 "cohost.shim/h-string-builder"
-leaf value 1 "cohost.adapter/installed"
-leaf value 2 "lookup-value"
-leaf value 3 "deref"
-leaf value 4 "\x02:string-builder"
-leaf value 5 "\x02:cohost.adapter/absent"
-leaf value 6 "vs.core/rt-get-door"
-leaf value 7 "vs.core/prog--get--3"
-leaf value 8 "identical?"
-leaf value 9 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
-leaf value 10 "vs.core/rt-kvmap-own"
-leaf value 11 "ex-info"
-leaf value 12 "throw-error"
-leaf value 13 "contains?"
-leaf value 14 "cohost: adapter provides no "
-leaf value 15 "vs.core/rt-str2-door"
-leaf value 16 "vs.core/prog--str--2"
-leaf value 17 "\x02:capability"
-leaf value 18 "vs.core/rt-def-set!"
+leaf value 1 "\x02:string-builder"
+leaf value 2 "cohost.adapter/capability"
+leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/h-string-builder"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -35,9 +20,8 @@ leaf meta 8 "\x02:private"
 leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
-inline cohost.adapter/capability
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "cohost.shim/h-string-builder" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

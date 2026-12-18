@@ -1,8 +1,0 @@
-vs-record 1
-name clo-4d48051f18f685b0
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:27a5a2d6f9e52684af9e3c969ebb0cedcadab393a2434d647d41593663e500a7 579
-module clo-4d48051f18f685b0 clo-4d48051f18f685b0.wasm sha256:9da8bec9d32eb57ea84bfa57b322f4ac673bb9bb30aecf08c3153a052d02f3a5 646 kind=1 cid=clo-4d48051f18f685b0 capc=1 argc=1 arity=66
-leaf clo-4d48051f18f685b0 0 "vs.interop/instance-of?"
-layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

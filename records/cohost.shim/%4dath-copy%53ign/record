@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/Math-copySign
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:978964629df68fe99d9a02474f1d93657e7ed42be3e61ae6ab7e9daaacdd1b98 69
-module value value.wasm sha256:7bb56b14b8e3df661d85844bec3a7bcc00a840af47de023d66a7b92f41e8899f 1001 kind=2
+module value value.wasm sha256:0ee2d80126974812d0206cda8cb34ac3a38f768eb6d71f976df0b34a91d0b496 856 kind=2
 module meta meta.wasm sha256:edaa9149b886de86b9db4c63a87dabf4f7da78d70e59a610a4b14176a25249ff 490 kind=0
 leaf value 0 "cohost.shim/Math-copySign"
 leaf value 1 "Math/"
@@ -10,16 +10,11 @@ leaf value 2 "copySign"
 leaf value 3 "vs.core/rt-str2-door"
 leaf value 4 "vs.core/prog--str--2"
 leaf value 5 "cohost.shim/unsupported"
-leaf value 6 "cohost.adapter/installed"
-leaf value 7 "lookup-value"
-leaf value 8 "deref"
-leaf value 9 "vs.core/rt-kvmap-own"
-leaf value 10 "\x02:math"
-leaf value 11 "vs.core/rt-get-door"
-leaf value 12 "vs.core/prog--get--3"
-leaf value 13 "\x01copySign"
-leaf value 14 "vs.core/prog--get--2"
-leaf value 15 "vs.core/rt-def-set!"
+leaf value 6 "cohost.adapter/math-fns"
+leaf value 7 "\x01copySign"
+leaf value 8 "vs.core/rt-get-door"
+leaf value 9 "vs.core/prog--get--2"
+leaf value 10 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/Math-copySign"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -29,4 +24,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.shim/Math-copySign" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

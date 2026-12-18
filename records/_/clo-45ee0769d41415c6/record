@@ -1,0 +1,22 @@
+vs-record 1
+name clo-45ee0769d41415c6
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:721b3ab76ed9bb88f554c1b61cb93035fdc2c43e0f73bed8c6b8205220542169 392
+module clo-45ee0769d41415c6 clo-45ee0769d41415c6.wasm sha256:837ed6baca9c42244ae1ac1bf6e7d05330af79040f57da0cd93ac0fbed1b1aa7 1715 kind=1 cid=clo-45ee0769d41415c6 capc=0 argc=1 arity=65
+leaf clo-45ee0769d41415c6 0 "\x01java.lang.NullPointerException"
+leaf clo-45ee0769d41415c6 1 ""
+leaf clo-45ee0769d41415c6 2 "cohost.adapter/ex*"
+leaf clo-45ee0769d41415c6 3 "throw-error"
+leaf clo-45ee0769d41415c6 4 "boolean?"
+leaf clo-45ee0769d41415c6 5 "string?"
+leaf clo-45ee0769d41415c6 6 "cohost.shim/h-char?"
+leaf clo-45ee0769d41415c6 7 "lookup-value"
+leaf clo-45ee0769d41415c6 8 "vs.core/num-integer?"
+leaf clo-45ee0769d41415c6 9 "cohost.shim/java-hash"
+leaf clo-45ee0769d41415c6 10 "str"
+leaf clo-45ee0769d41415c6 11 "cohost.memory/eve-value?"
+leaf clo-45ee0769d41415c6 12 "cohost.memory/eve-backed?"
+leaf clo-45ee0769d41415c6 13 "cohost.memory/hasheq"
+leaf clo-45ee0769d41415c6 14 "hash"
+layout value
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

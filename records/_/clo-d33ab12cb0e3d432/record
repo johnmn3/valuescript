@@ -1,0 +1,15 @@
+vs-record 1
+name clo-d33ab12cb0e3d432
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:09c092af8c56e3b177e36fe02d0675a9e55a333fc5c6a671aeb8bc59cedfe3e2 309
+module clo-d33ab12cb0e3d432 clo-d33ab12cb0e3d432.wasm sha256:7ff86c31d67bd72872d6b1966e5ec62fb8cf2151def51c4530e657a8a1cecfa8 957 kind=1 cid=clo-d33ab12cb0e3d432 capc=1 argc=1 arity=66
+leaf clo-d33ab12cb0e3d432 0 "seq"
+leaf clo-d33ab12cb0e3d432 1 "first"
+leaf clo-d33ab12cb0e3d432 2 "next"
+leaf clo-d33ab12cb0e3d432 3 "identity"
+leaf clo-d33ab12cb0e3d432 4 "clo-12d9e64a63cbc05b"
+leaf clo-d33ab12cb0e3d432 5 "repeatedly"
+leaf clo-d33ab12cb0e3d432 6 "repeat"
+leaf clo-d33ab12cb0e3d432 7 "cohost.adapter/host-array"
+layout value
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

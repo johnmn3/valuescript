@@ -3,7 +3,7 @@ name cohost.shim/shim-value
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:0335e6096c11c56b24149b5fb0d8039ca47aa092947c93b7cc8b325616b067fe 336
 module meta meta.wasm sha256:70109a9802eb55c0691fad067b32ff1d14c50ee219be86347cb5a3c801ec22df 996 kind=0
-module fn fn.wasm sha256:7cce2c5e18ab3caad291a97cfa5cc95f11a221f9e82ca697b954bfa6d5d6b5e7 1862 kind=1 arity=66
+module fn fn.wasm sha256:8d20d1d6c033b1b6e4c82ff9e5ec574730692ee12724efc59aef7d8a87f20bf3 752 kind=1 arity=66
 leaf meta 0 "cohost.shim/shim-value"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,25 +25,9 @@ leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "symbol"
 leaf fn 1 "vs.core/rt-get-door"
 leaf fn 2 "vs.core/prog--get--2"
-leaf fn 3 "cohost.adapter/installed"
-leaf fn 4 "lookup-value"
-leaf fn 5 "deref"
-leaf fn 6 "\x02:var-get"
-leaf fn 7 "\x02:cohost.adapter/absent"
-leaf fn 8 "vs.core/prog--get--3"
-leaf fn 9 "identical?"
-leaf fn 10 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
-leaf fn 11 "vs.core/rt-kvmap-own"
-leaf fn 12 "ex-info"
-leaf fn 13 "throw-error"
-leaf fn 14 "contains?"
-leaf fn 15 "cohost: adapter provides no "
-leaf fn 16 "vs.core/rt-str2-door"
-leaf fn 17 "vs.core/prog--str--2"
-leaf fn 18 "\x02:capability"
-inline cohost.adapter/var-root
+leaf fn 3 "cohost.adapter/var-root"
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "cohost.shim/shim-value" ["vars" "nm"] [1 :let "some__0" [2 :let "c__gdf1026494793_0" [3 :var "vars"] [4 :let "k__gdf1026494793_0" [5 :any "no-axiom symbol"] [6 :let "r__gdf1026494793_0" [7 :any "no-axiom vs.core/rt-get-door"] [8 :if [9 :any "no-axiom vs.core/rt-same?"] [10 :any "no-axiom vs.core/prog--get--2"] [11 :var "r__gdf1026494793_0"]]]]] [12 :if [13 :any "no-axiom nil?"] [14 :const nil] [15 :call "cohost.adapter/var-root" [16 :var "some__0"]]]]]
 cost none :any 5
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

@@ -356,6 +356,7 @@ cohost.shim/-wasNull
 cohost.shim/-withMeta
 cohost.shim/-without
 cohost.shim/-write
+cohost.shim/multifn?*
 vs.core/prog-h-def-var!
 vs.core/rt-kvmap-own
 vs.core/rt-var-of

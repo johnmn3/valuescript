@@ -3,20 +3,13 @@ name cohost.shim/new-ByteArrayOutputStream
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:09056da02508dacafaab6fc1095e7830a55b6a909b93395e74103928755b6d01 63
 module meta meta.wasm sha256:cc8d985df45286181f02d28871734c21b8517703615beed4a4d908c10425a411 505 kind=0
-module fn fn.wasm sha256:6928b91dfc852ed6880483fa63ca53cd12d1a9aba0dd3b0d07c54ed6d4591262 574 kind=1 arity=64
+module fn fn.wasm sha256:0c9b7afe4495b6d15e2936903c6ff0c08f1a20df5c3b55ab86543b785cacdae6 435 kind=1 arity=64
 leaf meta 0 "cohost.shim/new-ByteArrayOutputStream"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
-leaf fn 0 "\x02:cohost.io/byte-output-stream"
-leaf fn 1 "\x02:bytes"
-leaf fn 2 "\x02:closed?"
-leaf fn 3 "\x02:file"
-leaf fn 4 "vs.core/rt-kvmap-own"
-leaf fn 5 "atom"
-leaf fn 6 "cohost.io/value"
-inline cohost.io/byte-output-stream
+leaf fn 0 "cohost.io/byte-output-stream"
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "cohost.shim/new-ByteArrayOutputStream" [] [1 :call "cohost.io/byte-output-stream"]]
 cost none :callee 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

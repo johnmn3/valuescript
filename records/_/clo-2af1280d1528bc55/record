@@ -2,17 +2,13 @@ vs-record 1
 name clo-2af1280d1528bc55
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:52cb1b321b4d008fbd075e05f284ed984ca2c92cbfa109b18bbe4065642c0f7e 6015
-module clo-2af1280d1528bc55 clo-2af1280d1528bc55.wasm sha256:7188bec6a439dd13188b84ad4995dcc071ca669cc8b9bc6c9228983992d98602 1255 kind=1 cid=clo-2af1280d1528bc55 capc=0 argc=1 arity=65
+module clo-2af1280d1528bc55 clo-2af1280d1528bc55.wasm sha256:474d06e8404aaabdc07f596ed72f9c220bc1d027f30487d06f1e2ddebb69ac55 1039 kind=1 cid=clo-2af1280d1528bc55 capc=0 argc=1 arity=65
 leaf clo-2af1280d1528bc55 0 "cohost.shim/h-transient?"
 leaf clo-2af1280d1528bc55 1 "lookup-value"
 leaf clo-2af1280d1528bc55 2 "cohost.shim/h-sorted?"
-leaf clo-2af1280d1528bc55 3 "map?"
-leaf clo-2af1280d1528bc55 4 "\x02:cohost.memory/transient"
-leaf clo-2af1280d1528bc55 5 "\x02:cohost/kind"
-leaf clo-2af1280d1528bc55 6 "vs.core/rt-get-door"
-leaf clo-2af1280d1528bc55 7 "vs.core/prog--get--2"
-leaf clo-2af1280d1528bc55 8 "identical?"
-leaf clo-2af1280d1528bc55 9 "\x02:vector"
-leaf clo-2af1280d1528bc55 10 "\x02:memory/kind"
+leaf clo-2af1280d1528bc55 3 "cohost.memory/transient-value?"
+leaf clo-2af1280d1528bc55 4 "\x02:vector"
+leaf clo-2af1280d1528bc55 5 "cohost.memory/transient-kind"
+leaf clo-2af1280d1528bc55 6 "identical?"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

@@ -2,17 +2,16 @@ vs-record 1
 name cohost.shim/-prepareStatement
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:234d2339663f8a8da22559fa07d5c58a8b6f237b0051744a44381aaf2358bee3 103
-module value value.wasm sha256:26202c606833a7b87ae8764380bb255dbf83e2d59d9f8419db4db2e7711c8c4e 676 kind=2
+module value value.wasm sha256:cccd2ce7fe7a808646b7b95872387995029ef318e83ba73e0bb48c92c64f507a 645 kind=2
 module meta meta.wasm sha256:92ad9820959a458a8180ebf7eb1767774bfd66b5f7dc2c46a120c3f1545a26d8 494 kind=0
 leaf value 0 "cohost.shim/-prepareStatement"
 leaf value 1 "prepareStatement"
 leaf value 2 "\x02:cohost.sql/connection"
 leaf value 3 "cohost.sql/prepare-statement"
-leaf value 4 "make-fn-value"
-leaf value 5 "make-variadic-fn"
-leaf value 6 "vs.core/rt-kvmap-own"
-leaf value 7 "cohost.shim/http-member"
-leaf value 8 "vs.core/rt-def-set!"
+leaf value 4 "lookup-value"
+leaf value 5 "vs.core/rt-kvmap-own"
+leaf value 6 "cohost.shim/http-member"
+leaf value 7 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/-prepareStatement"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -20,4 +19,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.shim/-prepareStatement" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

@@ -38,12 +38,14 @@
 (def ^:private shim-members (atom {}))
 (defn- shim-member [obj nm args]
   (let [t (get obj :vs-type)]
-    ;; a stock multimethod (cohost.shim/new-MultiFn) is a fn whose state rides in its metadata, :cohost.shim/multifn:
-    ;; (.addMethod ^clojure.lang.MultiFn mf dv f) answers the shim's MultiFn members too. MEASURED before (`vs run`
-    ;; usermanager, run 32): clojure.java.data's defnumbers threw "No matching method addMethod found taking 2 args for
-    ;; class clojure.lang.AFunction" (RUN-TRIP form 3108)
+    ;; a stock multimethod (cohost.shim/new-MultiFn) is a fn the shim knows by its own test (-vs-multifn?, the
+    ;; shim's multifn?*): (.addMethod ^clojure.lang.MultiFn mf dv f) answers the shim's MultiFn members too.
+    ;; MEASURED before (`vs run` usermanager, run 32): clojure.java.data's defnumbers threw "No matching method
+    ;; addMethod found taking 2 args for class clojure.lang.AFunction" (RUN-TRIP form 3108); a test of its
+    ;; :cohost.shim/multifn metadata did not answer (run 33, the same stop): under the program's core the multimethod
+    ;; carries none (a probe program, `(keys (meta tm))` nil), its state is in the shim's mf-states
     (if (or (and (string? t) (string/starts-with? t "cohost."))
-            (and (fn? obj) (some? (get (meta obj) :cohost.shim/multifn))))
+            (and (fn? obj) (let [p (get @shim-members '-vs-multifn?)] (and (fn? p) (p obj)))))
       ;; the shim's own table of its methods, by -<nm> (cohost.shim/members, handed over as the shim loads). A
       ;; lookup of -<nm> by name found its Var but not always its definition: VS's session links what linked code
       ;; names, and only the reflector named it (MEASURED before, K6 rec29: cohost.shim/-lookingAt thrown by name)

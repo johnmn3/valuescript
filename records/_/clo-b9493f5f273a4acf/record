@@ -1,0 +1,25 @@
+vs-record 1
+name clo-b9493f5f273a4acf
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:521512e693c6741db402ad8cd5a0138bda521be57dbad1b92d84c1791720b013 4273
+module clo-b9493f5f273a4acf clo-b9493f5f273a4acf.wasm sha256:3bd86db03776a34e7d05cac080fc3a0c9dfcc5e1be3888accd96c1d424bbdd66 1595 kind=1 cid=clo-b9493f5f273a4acf capc=0 argc=1 arity=65
+leaf clo-b9493f5f273a4acf 0 "number?"
+leaf clo-b9493f5f273a4acf 1 "\x04 "
+leaf clo-b9493f5f273a4acf 2 "vs.core/num-equals"
+leaf clo-b9493f5f273a4acf 3 "\x04\x09"
+leaf clo-b9493f5f273a4acf 4 "\x04\x0a"
+leaf clo-b9493f5f273a4acf 5 "\x04\x0d"
+leaf clo-b9493f5f273a4acf 6 "\x04\x0c"
+leaf clo-b9493f5f273a4acf 7 "\x04,"
+leaf clo-b9493f5f273a4acf 8 "\x04\""
+leaf clo-b9493f5f273a4acf 9 "\x04;"
+leaf clo-b9493f5f273a4acf 10 "\x04("
+leaf clo-b9493f5f273a4acf 11 "\x04)"
+leaf clo-b9493f5f273a4acf 12 "\x04["
+leaf clo-b9493f5f273a4acf 13 "\x04]"
+leaf clo-b9493f5f273a4acf 14 "\x04{"
+leaf clo-b9493f5f273a4acf 15 "\x04}"
+leaf clo-b9493f5f273a4acf 16 "set"
+leaf clo-b9493f5f273a4acf 17 "contains?"
+layout value
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

@@ -3,62 +3,29 @@ name cohost.shim/RT-nth
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:e97b4172721d8e2e447e097246695d1b3354960e063a6994771042264be533a5 1963
 module meta meta.wasm sha256:ad92f8671ea8f6d0d68792f84a5af3bbf044dd4d3c15ff47bedc74c1b6736d4d 486 kind=0
-module fn fn.wasm sha256:82b7c44c293588c316745e899c45ae09f0dd32c9ba3acccb5b77017d794a36cc 2523 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:2a4b9961c2e4f1da55b37259cf14c606d5110bdc1d1b33d0c0b3460cb26214e4 1490 kind=1 arity=67
+module fn fn.wasm sha256:2bc17eb8d35707dbb6323c02fbf31e541950dd5cbef340db97045a6f83193fa8 1114 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:c40ef101758d87e161e73dbe3b179a001e75281c11e321b88f9aeabd9d225403 1091 kind=1 arity=67
 leaf meta 0 "cohost.shim/RT-nth"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
 leaf fn 0 "cohost.shim/h-sorted?"
 leaf fn 1 "lookup-value"
-leaf fn 2 "map?"
-leaf fn 3 "\x02:cohost.memory/transient"
-leaf fn 4 "\x02:cohost/kind"
-leaf fn 5 "vs.core/rt-get-door"
-leaf fn 6 "vs.core/prog--get--2"
-leaf fn 7 "identical?"
-leaf fn 8 "cohost.memory/t-nth"
-leaf fn 9 "cohost.memory/hosting"
-leaf fn 10 "deref"
-leaf fn 11 "\x02:value?"
-leaf fn 12 "boolean"
-leaf fn 13 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
-leaf fn 14 "\x02:type"
-leaf fn 15 "\x02:cohost.memory/no-hosting"
-leaf fn 16 "\x02:op"
-leaf fn 17 "\x02:ops"
-leaf fn 18 "vs.core/rt-kvmap-own"
-leaf fn 19 "ex-info"
-leaf fn 20 "throw-error"
-leaf fn 21 "\x02:nth"
-leaf fn 22 "cohost.memory/nth-absent"
-leaf fn 23 "Index "
-leaf fn 24 " out of bounds for length "
-leaf fn 25 "\x02:count"
-leaf fn 26 "str"
-leaf fn 27 "\x02:cohost.memory/index-out-of-bounds"
-leaf fn 28 "zipmap"
-leaf fn 29 "vs.core/rt-nth-door"
-leaf fn 30 "vs.core/prog--nth--2"
+leaf fn 2 "cohost.memory/transient-value?"
+leaf fn 3 "cohost.memory/t-nth"
+leaf fn 4 "cohost.memory/eve-backed?"
+leaf fn 5 "cohost.memory/nth-of"
+leaf fn 6 "vs.core/rt-nth-door"
+leaf fn 7 "vs.core/prog--nth--2"
 leaf fn.1 0 "cohost.shim/h-sorted?"
 leaf fn.1 1 "lookup-value"
-leaf fn.1 2 "map?"
-leaf fn.1 3 "\x02:cohost.memory/transient"
-leaf fn.1 4 "\x02:cohost/kind"
-leaf fn.1 5 "vs.core/rt-get-door"
-leaf fn.1 6 "vs.core/prog--get--2"
-leaf fn.1 7 "identical?"
-leaf fn.1 8 "cohost.memory/t-nth"
-leaf fn.1 9 "cohost.memory/hosting"
-leaf fn.1 10 "deref"
-leaf fn.1 11 "\x02:value?"
-leaf fn.1 12 "boolean"
-leaf fn.1 13 "cohost.memory/nth-of"
-leaf fn.1 14 "nth"
-inline cohost.memory/eve-backed?
-inline cohost.memory/nth-of
+leaf fn.1 2 "cohost.memory/transient-value?"
+leaf fn.1 3 "cohost.memory/t-nth"
+leaf fn.1 4 "cohost.memory/eve-backed?"
+leaf fn.1 5 "cohost.memory/nth-of"
+leaf fn.1 6 "nth"
 inline cohost.shim/transient-value?
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "cohost.shim/RT-nth" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

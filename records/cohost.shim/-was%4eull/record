@@ -2,13 +2,13 @@ vs-record 1
 name cohost.shim/-wasNull
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b3b5a87c068f486e503c8a8eaa7f4cfb200caeac8ceacf82e2eff3f03eb9b322 80
-module value value.wasm sha256:66c52ee5c238150d0c1c3477af5dab72532cbb6aff23c977297c3c587b449d30 623 kind=2
+module value value.wasm sha256:921249264ee49482d66923f16593cf66bb9a2fce46ea49f0ecd21dbb2707916c 622 kind=2
 module meta meta.wasm sha256:9ddd8ef0e9058f79859508e14228b6c76f1b35490e4a953ba432953d7980a0fe 485 kind=0
 leaf value 0 "cohost.shim/-wasNull"
 leaf value 1 "wasNull"
 leaf value 2 "\x02:cohost.sql/result-set"
 leaf value 3 "cohost.sql/rs-was-null?"
-leaf value 4 "make-fn-value"
+leaf value 4 "lookup-value"
 leaf value 5 "vs.core/rt-kvmap-own"
 leaf value 6 "cohost.shim/http-member"
 leaf value 7 "vs.core/rt-def-set!"
@@ -19,4 +19,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.shim/-wasNull" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

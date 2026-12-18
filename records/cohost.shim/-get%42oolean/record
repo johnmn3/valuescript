@@ -2,13 +2,13 @@ vs-record 1
 name cohost.shim/-getBoolean
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:5e963ae78c400497199570868060e9e972816021907de37024d506cc64c5589f 88
-module value value.wasm sha256:f9c153d55b844853d1a27c273b1304c9f31cb0dbf77b6293605f640dc6ce2368 631 kind=2
+module value value.wasm sha256:063b365b7bfe440a517e0216883f52954bdf36276822d4d62dd20b9ab2b23a52 630 kind=2
 module meta meta.wasm sha256:07c5b4ea8b4c60ead1d8bab2fc27081c8bde3e8975e87b9cdb57dc422b703fcc 488 kind=0
 leaf value 0 "cohost.shim/-getBoolean"
 leaf value 1 "getBoolean"
 leaf value 2 "\x02:cohost.sql/result-set"
 leaf value 3 "cohost.sql/rs-get-boolean"
-leaf value 4 "make-fn-value"
+leaf value 4 "lookup-value"
 leaf value 5 "vs.core/rt-kvmap-own"
 leaf value 6 "cohost.shim/http-member"
 leaf value 7 "vs.core/rt-def-set!"
@@ -19,4 +19,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.shim/-getBoolean" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

@@ -1,0 +1,18 @@
+vs-record 1
+name clo-666e4a431f828dbe
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:6c4f71479545246f7f9a9263c2c4b79b15abd90344a54607e04aa263a39f581b 861
+module clo-666e4a431f828dbe clo-666e4a431f828dbe.wasm sha256:39428a5aa2df37c50db29fd9a06edbc1109a9099594d2dbce1b0096804dc7192 853 kind=1 cid=clo-666e4a431f828dbe capc=2 argc=0 arity=66
+leaf clo-666e4a431f828dbe 0 "deref"
+leaf clo-666e4a431f828dbe 1 "seq"
+leaf clo-666e4a431f828dbe 2 "first"
+leaf clo-666e4a431f828dbe 3 "vs.core/rt-win-open"
+leaf clo-666e4a431f828dbe 4 "vs.core/rt-win-q1"
+leaf clo-666e4a431f828dbe 5 "vs.core/rt-win-q2"
+leaf clo-666e4a431f828dbe 6 "subvec"
+leaf clo-666e4a431f828dbe 7 "lookup-value"
+leaf clo-666e4a431f828dbe 8 "vs.core/prog-h-state-swap-stmt3"
+leaf clo-666e4a431f828dbe 9 "clo-fc46136d12ec99d1"
+leaf clo-666e4a431f828dbe 10 "cons"
+layout value
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

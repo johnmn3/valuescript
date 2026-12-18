@@ -2,10 +2,8 @@ vs-record 1
 name clo-013a1bca07b30d73
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:3bb7ce5512caf767868ebfa6e08c7eb7c0fe6712d27e4f6ab8339157586619dd 263
-module clo-013a1bca07b30d73 clo-013a1bca07b30d73.wasm sha256:50d70af266e1e7ad83552105e7061ad3c8392f7c4078d1068d86dca23dbe3013 534 kind=1 cid=clo-013a1bca07b30d73 capc=0 argc=2 arity=66
-leaf clo-013a1bca07b30d73 0 "\x02:opts"
-leaf clo-013a1bca07b30d73 1 "\x02:follow-redirects"
-leaf clo-013a1bca07b30d73 2 "vs.core/rt-vec-lit"
-leaf clo-013a1bca07b30d73 3 "assoc-in"
+module clo-013a1bca07b30d73 clo-013a1bca07b30d73.wasm sha256:60f464f9acdad8e5fcd2a07cfaaf6f4bc4d64ca09c72bd16a6465610ab30053d 514 kind=1 cid=clo-013a1bca07b30d73 capc=0 argc=2 arity=66
+leaf clo-013a1bca07b30d73 0 "\x02:follow-redirects"
+leaf clo-013a1bca07b30d73 1 "cohost.http/client-builder-set"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

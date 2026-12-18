@@ -1,0 +1,15 @@
+vs-record 1
+name clo-3a18acb9b763d1d4
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:27a5a2d6f9e52684af9e3c969ebb0cedcadab393a2434d647d41593663e500a7 579
+module clo-3a18acb9b763d1d4 clo-3a18acb9b763d1d4.wasm sha256:e0583f746ba588b7c96d07a92dac3e610300d5343837bb64c5dff689a5faad81 1350 kind=1 cid=clo-3a18acb9b763d1d4 capc=1 argc=2 arity=67
+leaf clo-3a18acb9b763d1d4 0 "some?"
+leaf clo-3a18acb9b763d1d4 1 "clo-0c37f5a3a4146ada"
+leaf clo-3a18acb9b763d1d4 2 "clo-bfd734ea8946d03e"
+leaf clo-3a18acb9b763d1d4 3 "cohost.adapter/try-all"
+leaf clo-3a18acb9b763d1d4 4 "identity"
+leaf clo-3a18acb9b763d1d4 5 "clo-102c00f72dd132e0"
+leaf clo-3a18acb9b763d1d4 6 "every?"
+leaf clo-3a18acb9b763d1d4 7 "cohost.adapter/host-array"
+layout value collection
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

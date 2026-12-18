@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/Math-log
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:3dfeeed7ac60848ba24178be69ef755fcbbcdab7d9a5482c06991b4124ee9c65 54
-module value value.wasm sha256:8f5ab2766d087c086106a2f809ac321a68562c26f5f1f7017bf0460d48b9fcde 986 kind=2
+module value value.wasm sha256:494b94c943aa2ebbf675e83b8853b7d75fcd82612ac25a3689e63fb0a8858489 841 kind=2
 module meta meta.wasm sha256:99f73e3ab46006895b67a3318136a08d58cef0e418f62a6148e16fe28e4e28a4 485 kind=0
 leaf value 0 "cohost.shim/Math-log"
 leaf value 1 "Math/"
@@ -10,16 +10,11 @@ leaf value 2 "log"
 leaf value 3 "vs.core/rt-str2-door"
 leaf value 4 "vs.core/prog--str--2"
 leaf value 5 "cohost.shim/unsupported"
-leaf value 6 "cohost.adapter/installed"
-leaf value 7 "lookup-value"
-leaf value 8 "deref"
-leaf value 9 "vs.core/rt-kvmap-own"
-leaf value 10 "\x02:math"
-leaf value 11 "vs.core/rt-get-door"
-leaf value 12 "vs.core/prog--get--3"
-leaf value 13 "\x01log"
-leaf value 14 "vs.core/prog--get--2"
-leaf value 15 "vs.core/rt-def-set!"
+leaf value 6 "cohost.adapter/math-fns"
+leaf value 7 "\x01log"
+leaf value 8 "vs.core/rt-get-door"
+leaf value 9 "vs.core/prog--get--2"
+leaf value 10 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/Math-log"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -29,4 +24,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.shim/Math-log" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

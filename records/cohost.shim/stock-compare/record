@@ -3,7 +3,7 @@ name cohost.shim/stock-compare
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:dcac28af3a33b36401ee5da86d487995cd467c84c1e72928453fa8e230b81861 409
 module meta meta.wasm sha256:09230225929e65e2bf121e2662878159b43619f5a8ea79087c97e61d52b88493 786 kind=0
-module fn fn.wasm sha256:c7634cee5b782ea8aed445adbba82a13103e8c21aa8153743d7c75a709875232 2586 kind=1 arity=64
+module fn fn.wasm sha256:82770368e67db86abd8ad611aac8b0aed71a65d91bd0d2182d8f8c2385ae444b 805 kind=1 arity=64
 leaf meta 0 "cohost.shim/stock-compare"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,29 +22,13 @@ leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/stock-compare-fn"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
-leaf fn 3 "cohost.adapter/installed"
-leaf fn 4 "\x02:interned-var"
-leaf fn 5 "\x02:cohost.adapter/absent"
-leaf fn 6 "vs.core/rt-get-door"
-leaf fn 7 "vs.core/prog--get--3"
-leaf fn 8 "identical?"
-leaf fn 9 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
-leaf fn 10 "vs.core/rt-kvmap-own"
-leaf fn 11 "ex-info"
-leaf fn 12 "throw-error"
-leaf fn 13 "contains?"
-leaf fn 14 "cohost: adapter provides no "
-leaf fn 15 "vs.core/rt-str2-door"
-leaf fn 16 "vs.core/prog--str--2"
-leaf fn 17 "\x02:capability"
-leaf fn 18 "\x01cohost.core"
-leaf fn 19 "\x01compare"
-leaf fn 20 "\x02:var-get"
-leaf fn 21 "vreset!"
-inline cohost.adapter/interned-var
-inline cohost.adapter/var-root
+leaf fn 3 "\x01cohost.core"
+leaf fn 4 "\x01compare"
+leaf fn 5 "cohost.adapter/interned-var"
+leaf fn 6 "cohost.adapter/var-root"
+leaf fn 7 "vreset!"
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "cohost.shim/stock-compare" [] [1 :let "or__0" [2 :any "no-axiom deref"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :let "when_let__0" [7 :call "cohost.adapter/interned-var" [8 :any "op quote"] [9 :any "op quote"]] [10 :if [11 :var "when_let__0"] [12 :let "h" [13 :var "when_let__0"] [14 :any "no-axiom vreset!"]] [15 :const nil]]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

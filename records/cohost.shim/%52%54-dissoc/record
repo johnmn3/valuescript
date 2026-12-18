@@ -3,39 +3,25 @@ name cohost.shim/RT-dissoc
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:4dba0a8035b8de199ff53d3a0e41068ba95c1eeba94f6f9a166081fc021f938c 852
 module meta meta.wasm sha256:3d498ac7364d872617133faa1f4825b1ca0868e22232b02528f398fff4ebffe3 489 kind=0
-module fn fn.wasm sha256:f7467c1502a80e1f976eb6a0e35b465721b1d183881c35de4586666a0fcb5412 2613 kind=1 arity=66 rest=1
+module fn fn.wasm sha256:3665c43b01f5e1fa9689163eb2420b4bbc41c2fc1a6cd976e2bae4e9892fde29 1103 kind=1 arity=66 rest=1
 leaf meta 0 "cohost.shim/RT-dissoc"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
 leaf fn 0 "cohost.shim/h-sorted?"
 leaf fn 1 "lookup-value"
-leaf fn 2 "map?"
-leaf fn 3 "\x02:cohost.memory/transient"
-leaf fn 4 "\x02:cohost/kind"
-leaf fn 5 "vs.core/rt-get-door"
-leaf fn 6 "vs.core/prog--get--2"
-leaf fn 7 "identical?"
-leaf fn 8 "\x01java.lang.ClassCastException"
-leaf fn 9 "class "
-leaf fn 10 "\x02:memory/kind"
-leaf fn 11 "\x02:vector"
-leaf fn 12 "vs.core/num-equals"
-leaf fn 13 "\x01clojure.lang.PersistentVector$TransientVector"
-leaf fn 14 "\x02:map"
-leaf fn 15 "\x01clojure.lang.PersistentHashMap$TransientHashMap"
-leaf fn 16 "\x02:set"
-leaf fn 17 "\x01clojure.lang.PersistentHashSet$TransientHashSet"
-leaf fn 18 "\x01clojure.lang.ITransientCollection"
-leaf fn 19 " cannot be cast to class clojure.lang.IPersistentMap"
-leaf fn 20 "str"
-leaf fn 21 "cohost.adapter/ex*"
-leaf fn 22 "throw-error"
-leaf fn 23 "dissoc"
-leaf fn 24 "apply"
-inline cohost.memory/transient-class-token
+leaf fn 2 "cohost.memory/transient-value?"
+leaf fn 3 "\x01java.lang.ClassCastException"
+leaf fn 4 "class "
+leaf fn 5 "cohost.memory/transient-class-token"
+leaf fn 6 " cannot be cast to class clojure.lang.IPersistentMap"
+leaf fn 7 "str"
+leaf fn 8 "cohost.adapter/ex*"
+leaf fn 9 "throw-error"
+leaf fn 10 "dissoc"
+leaf fn 11 "apply"
 inline cohost.shim/transient-value?
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "cohost.shim/RT-dissoc" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

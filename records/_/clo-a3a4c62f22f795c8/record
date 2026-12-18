@@ -2,18 +2,16 @@ vs-record 1
 name clo-a3a4c62f22f795c8
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:510dd67045c597b98aad693746afee41b310700dadd112b15ff2c59af22ba3d7 103
-module clo-a3a4c62f22f795c8 clo-a3a4c62f22f795c8.wasm sha256:4d4173fe46f6bc5274df456e0737a95d29d6d231326ce47c6307d0564b55debd 1169 kind=1 cid=clo-a3a4c62f22f795c8 capc=0 argc=1 arity=65
-leaf clo-a3a4c62f22f795c8 0 "\x02:path"
-leaf clo-a3a4c62f22f795c8 1 "vs.core/rt-get-door"
-leaf clo-a3a4c62f22f795c8 2 "vs.core/prog--get--2"
-leaf clo-a3a4c62f22f795c8 3 "vs.core/rt-count-raw"
-leaf clo-a3a4c62f22f795c8 4 "vs.core/char-count"
-leaf clo-a3a4c62f22f795c8 5 "\x04/"
-leaf clo-a3a4c62f22f795c8 6 "vs.core/rt-lng-bits"
-leaf clo-a3a4c62f22f795c8 7 "vs.core/rt-nth-door"
-leaf clo-a3a4c62f22f795c8 8 "vs.core/prog--nth--2"
-leaf clo-a3a4c62f22f795c8 9 "vs.core/num-equals"
-leaf clo-a3a4c62f22f795c8 10 "/"
-leaf clo-a3a4c62f22f795c8 11 "vs.core/rt-text-subs3"
+module clo-a3a4c62f22f795c8 clo-a3a4c62f22f795c8.wasm sha256:38949d292c6632657197405c6b2456e4165a72b08390229e1d3307e5a4a3f2cc 1104 kind=1 cid=clo-a3a4c62f22f795c8 capc=0 argc=1 arity=65
+leaf clo-a3a4c62f22f795c8 0 "cohost.io/file-path"
+leaf clo-a3a4c62f22f795c8 1 "vs.core/rt-count-raw"
+leaf clo-a3a4c62f22f795c8 2 "vs.core/char-count"
+leaf clo-a3a4c62f22f795c8 3 "\x04/"
+leaf clo-a3a4c62f22f795c8 4 "vs.core/rt-lng-bits"
+leaf clo-a3a4c62f22f795c8 5 "vs.core/rt-nth-door"
+leaf clo-a3a4c62f22f795c8 6 "vs.core/prog--nth--2"
+leaf clo-a3a4c62f22f795c8 7 "vs.core/num-equals"
+leaf clo-a3a4c62f22f795c8 8 "/"
+leaf clo-a3a4c62f22f795c8 9 "vs.core/rt-text-subs3"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

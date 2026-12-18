@@ -2,40 +2,23 @@ vs-record 1
 name cohost.shim/new-Ref
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:32c45d58a952b129174ce346187011f32854e13f417952a685caffa72395d51a 79
-module value value.wasm sha256:774d95e97d56636d4d1b59f73a01a5b5013b46fc54946627183ac2c9a415dee9 2659 kind=2
+module value value.wasm sha256:822584b0d0996a1a52e5737d93cea98707e53d0abd13bc225223b52e5f614455 849 kind=2
 module meta meta.wasm sha256:a3859ae484966bf1cb468c1a8209c75bfc5cdd9328b8a0355e89c331fd20cc00 484 kind=0
 leaf value 0 "cohost.shim/new-Ref"
 leaf value 1 "clo-33e291cd58974e1a"
 leaf value 2 "clo-b1bc1b0f2c90314a"
 leaf value 3 "cons"
 leaf value 4 "make-arity-fn"
-leaf value 5 "cohost.adapter/installed"
-leaf value 6 "lookup-value"
-leaf value 7 "deref"
-leaf value 8 "\x02:resolve-core"
-leaf value 9 "\x02:cohost.adapter/absent"
-leaf value 10 "vs.core/rt-get-door"
-leaf value 11 "vs.core/prog--get--3"
-leaf value 12 "identical?"
-leaf value 13 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
-leaf value 14 "vs.core/rt-kvmap-own"
-leaf value 15 "ex-info"
-leaf value 16 "throw-error"
-leaf value 17 "contains?"
-leaf value 18 "cohost: adapter provides no "
-leaf value 19 "vs.core/rt-str2-door"
-leaf value 20 "vs.core/prog--str--2"
-leaf value 21 "\x02:capability"
-leaf value 22 "\x01ref"
-leaf value 23 "\x02:var-get"
-leaf value 24 "vs.core/rt-def-set!"
+leaf value 5 "\x01ref"
+leaf value 6 "cohost.adapter/resolve-core"
+leaf value 7 "cohost.adapter/var-root"
+leaf value 8 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/new-Ref"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
-inline cohost.adapter/atom*
 inline cohost.shim/host-fn
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "cohost.shim/new-Ref" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

@@ -2,14 +2,10 @@ vs-record 1
 name clo-ffebe36a8472d456
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:f0c1bc69661304cb438784e51001fe47293abaf8c97243867134f3f1ec1d1da8 176
-module clo-ffebe36a8472d456 clo-ffebe36a8472d456.wasm sha256:9fbf03a7a30ded19c01428e5a11412445c3f75dc0655b90d985b1464526f4219 722 kind=1 cid=clo-ffebe36a8472d456 capc=0 argc=1 arity=65
+module clo-ffebe36a8472d456 clo-ffebe36a8472d456.wasm sha256:814e05cb512458d0cee5daa30a56c9964eab64dbeb6c8695a91fee371dc283a9 581 kind=1 cid=clo-ffebe36a8472d456 capc=0 argc=1 arity=65
 leaf clo-ffebe36a8472d456 0 "cohost.shim/Numbers-byte_array"
 leaf clo-ffebe36a8472d456 1 "lookup-value"
-leaf clo-ffebe36a8472d456 2 "\x02:state"
-leaf clo-ffebe36a8472d456 3 "vs.core/rt-get-door"
-leaf clo-ffebe36a8472d456 4 "vs.core/prog--get--2"
-leaf clo-ffebe36a8472d456 5 "deref"
-leaf clo-ffebe36a8472d456 6 "\x02:bytes"
-leaf clo-ffebe36a8472d456 7 "cohost.shim/ints->signed"
+leaf clo-ffebe36a8472d456 2 "cohost.io/output-bytes"
+leaf clo-ffebe36a8472d456 3 "cohost.shim/ints->signed"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

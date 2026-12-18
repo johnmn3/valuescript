@@ -2,33 +2,7 @@ vs-record 1
 name clo-ad746a3cc1a80f5b
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b51fb7dd5eecc5ba999c9504d781382e6b62c5ac4f64120071d8b3959c17ed88 114
-module clo-ad746a3cc1a80f5b clo-ad746a3cc1a80f5b.wasm sha256:30e41201d3b69f7037006c84dd00024b6b0ca1671e0dc6f20655e9317541155c 1370 kind=1 cid=clo-ad746a3cc1a80f5b capc=0 argc=2 arity=66
-leaf clo-ad746a3cc1a80f5b 0 "http"
-leaf clo-ad746a3cc1a80f5b 1 "https"
-leaf clo-ad746a3cc1a80f5b 2 "set"
-leaf clo-ad746a3cc1a80f5b 3 "\x02:scheme"
-leaf clo-ad746a3cc1a80f5b 4 "vs.core/rt-get-door"
-leaf clo-ad746a3cc1a80f5b 5 "vs.core/prog--get--2"
-leaf clo-ad746a3cc1a80f5b 6 "contains?"
-leaf clo-ad746a3cc1a80f5b 7 "\x01java.lang.UnsupportedOperationException"
-leaf clo-ad746a3cc1a80f5b 8 "cohost.http: URL.openConnection for protocol "
-leaf clo-ad746a3cc1a80f5b 9 "vs.core/rt-str2-door"
-leaf clo-ad746a3cc1a80f5b 10 "vs.core/prog--str--2"
-leaf clo-ad746a3cc1a80f5b 11 "cohost.adapter/ex*"
-leaf clo-ad746a3cc1a80f5b 12 "throw-error"
-leaf clo-ad746a3cc1a80f5b 13 "\x02:cohost/kind"
-leaf clo-ad746a3cc1a80f5b 14 "\x02:cohost.http/connection"
-leaf clo-ad746a3cc1a80f5b 15 "\x02:url"
-leaf clo-ad746a3cc1a80f5b 16 "\x02:state"
-leaf clo-ad746a3cc1a80f5b 17 "\x02:method"
-leaf clo-ad746a3cc1a80f5b 18 "\x02:props"
-leaf clo-ad746a3cc1a80f5b 19 "\x02:do-output"
-leaf clo-ad746a3cc1a80f5b 20 "\x02:out"
-leaf clo-ad746a3cc1a80f5b 21 "\x02:response"
-leaf clo-ad746a3cc1a80f5b 22 "\x02:opts"
-leaf clo-ad746a3cc1a80f5b 23 "GET"
-leaf clo-ad746a3cc1a80f5b 24 "vs.core/rt-kvmap-own"
-leaf clo-ad746a3cc1a80f5b 25 "zipmap"
-leaf clo-ad746a3cc1a80f5b 26 "atom"
+module clo-ad746a3cc1a80f5b clo-ad746a3cc1a80f5b.wasm sha256:a91170251d14797d6b2c4f97511995454f9b6f22ca5050f6c3145966846e49af 483 kind=1 cid=clo-ad746a3cc1a80f5b capc=0 argc=2 arity=66
+leaf clo-ad746a3cc1a80f5b 0 "cohost.http/open-connection"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

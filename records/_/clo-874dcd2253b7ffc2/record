@@ -2,9 +2,7 @@ vs-record 1
 name clo-874dcd2253b7ffc2
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:742120bfe9ffd9d615166393d9af8a267916cfdb31d15c37890302f7c99fe898 174
-module clo-874dcd2253b7ffc2 clo-874dcd2253b7ffc2.wasm sha256:4bb74d6e16e2a8a7446b6f3531222b2a6ee72beff83cb74f7043ac68fdb6e8bc 626 kind=1 cid=clo-874dcd2253b7ffc2 capc=1 argc=0 arity=65
-leaf clo-874dcd2253b7ffc2 0 "cohost.thread/capture-hook"
-leaf clo-874dcd2253b7ffc2 1 "lookup-value"
-leaf clo-874dcd2253b7ffc2 2 "deref"
+module clo-874dcd2253b7ffc2 clo-874dcd2253b7ffc2.wasm sha256:4b4e577c7e647fa909cba78849016a4dcfd78287a0e2eb9e56acbcdcc60dce06 491 kind=1 cid=clo-874dcd2253b7ffc2 capc=1 argc=0 arity=65
+leaf clo-874dcd2253b7ffc2 0 "cohost.thread/apply-capture-hook"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

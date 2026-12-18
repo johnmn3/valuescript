@@ -4,8 +4,6 @@ cohost.hosts.vs/shim-members
 deref
 fn?
 list
-meta
-some?
 string?
 symbol
 vs.core/char-starts-with?

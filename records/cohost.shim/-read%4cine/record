@@ -2,21 +2,20 @@ vs-record 1
 name cohost.shim/-readLine
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b3ba7ade392edfc54fa9b82a84f93c799639a589f04118783b308d014baed6c9 178
-module value value.wasm sha256:bba6072766169180965d613bf7460b630237eadfafee10f227d1725bd6f0dae7 755 kind=2
+module value value.wasm sha256:57d8c0fcfc9eb79264b0c1f8153cc493c22dec98b4f894c92afb60c687dfb247 736 kind=2
 module meta meta.wasm sha256:74320dc70e76d1f9f01cb3fa30158dda164dede0c133cf61245b150beb1075f3 486 kind=0
 leaf value 0 "cohost.shim/-readLine"
 leaf value 1 "readLine"
 leaf value 2 "\x02:cohost.http/reader"
 leaf value 3 "cohost.http/read-line!"
-leaf value 4 "make-fn-value"
+leaf value 4 "lookup-value"
 leaf value 5 "vs.core/rt-kvmap-own"
 leaf value 6 "cohost.io/reader-kinds"
-leaf value 7 "lookup-value"
-leaf value 8 "cohost.io/read-line!"
-leaf value 9 "cohost.shim/io-kind-table"
-leaf value 10 "merge"
-leaf value 11 "cohost.shim/http-member"
-leaf value 12 "vs.core/rt-def-set!"
+leaf value 7 "cohost.io/read-line!"
+leaf value 8 "cohost.shim/io-kind-table"
+leaf value 9 "merge"
+leaf value 10 "cohost.shim/http-member"
+leaf value 11 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/-readLine"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -24,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.shim/-readLine" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

@@ -1,0 +1,15 @@
+vs-record 1
+name clo-e164ca24432e3b58
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:937b64ac5a98bb9400ff30ddff78d3307106ad43f22c7e03389745a79dfc2b72 148
+module clo-e164ca24432e3b58 clo-e164ca24432e3b58.wasm sha256:4468403f2a900aecabe9cc47100fa74ef3e84f6ceecfd11481d9ab7a4a334d25 1228 kind=1 cid=clo-e164ca24432e3b58 capc=0 argc=2 arity=66
+leaf clo-e164ca24432e3b58 0 "vs.core/num-le"
+leaf clo-e164ca24432e3b58 1 "vs.core/num-lt"
+leaf clo-e164ca24432e3b58 2 "cohost.shim/radix-digits"
+leaf clo-e164ca24432e3b58 3 "lookup-value"
+leaf clo-e164ca24432e3b58 4 "vs.core/rt-nth-door"
+leaf clo-e164ca24432e3b58 5 "vs.core/rt-same?"
+leaf clo-e164ca24432e3b58 6 "vs.core/prog--nth--2"
+leaf clo-e164ca24432e3b58 7 "cohost.shim/RT-charCast"
+layout value
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

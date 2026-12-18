@@ -2,21 +2,17 @@ vs-record 1
 name cohost.shim/-hashCode
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:721b3ab76ed9bb88f554c1b61cb93035fdc2c43e0f73bed8c6b8205220542169 392
-module value value.wasm sha256:5e82541864d35e5ecfe6570fbe51fe9d63bd4b129fe82b97773eb3731b134c14 868 kind=2
+module value value.wasm sha256:daf0a16ef6536e281b58e1c1da7d6ee0018992cf1e41de54deb4fc0382654b5b 743 kind=2
 module meta meta.wasm sha256:bc25662e0a4c2952385f9b5d986dac794b8dad08160fa1f4fff42ea2fa78b0c7 486 kind=0
 module value.1 value.1.wasm sha256:9cb726b05b33f83181eca004c6e9cc461af35abd2035683ac9a7f82d46fa358a 516 kind=2
 module meta.1 meta.1.wasm sha256:c845cfe3cd5b2ebf01d4ceb7df14b8d0fc703c90e37b753ed7dd29e0bc36da18 694 kind=0
 leaf value 0 "cohost.shim/-hashCode"
-leaf value 1 "clo-c5b7145c458c0e2f"
-leaf value 2 "cohost.adapter/installed"
-leaf value 3 "lookup-value"
-leaf value 4 "deref"
-leaf value 5 "vs.core/rt-kvmap-own"
-leaf value 6 "\x02:java-statics"
-leaf value 7 "vs.core/rt-get-door"
-leaf value 8 "vs.core/prog--get--3"
-leaf value 9 "\x01Object\x00hashCode"
-leaf value 10 "vs.core/rt-def-set!"
+leaf value 1 "clo-45ee0769d41415c6"
+leaf value 2 "cohost.adapter/java-statics"
+leaf value 3 "\x01Object\x00hashCode"
+leaf value 4 "vs.core/rt-get-door"
+leaf value 5 "vs.core/prog--get--3"
+leaf value 6 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/-hashCode"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -42,4 +38,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.shim/-hashCode" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

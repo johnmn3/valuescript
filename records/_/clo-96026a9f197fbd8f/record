@@ -2,25 +2,22 @@ vs-record 1
 name clo-96026a9f197fbd8f
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:52cb1b321b4d008fbd075e05f284ed984ca2c92cbfa109b18bbe4065642c0f7e 6015
-module clo-96026a9f197fbd8f clo-96026a9f197fbd8f.wasm sha256:edec3c45a89acf5c861ddabb992ccd65d4f8deb6f42d7b4dfece663ebb510b5a 2061 kind=1 cid=clo-96026a9f197fbd8f capc=0 argc=1 arity=65
+module clo-96026a9f197fbd8f clo-96026a9f197fbd8f.wasm sha256:60e6efa50ba13829f130428738059ea4929337364554d0b4e74413a3d15fa8eb 1520 kind=1 cid=clo-96026a9f197fbd8f capc=0 argc=1 arity=65
 leaf clo-96026a9f197fbd8f 0 "cohost.shim/h-deref?"
 leaf clo-96026a9f197fbd8f 1 "lookup-value"
-leaf clo-96026a9f197fbd8f 2 "map?"
-leaf clo-96026a9f197fbd8f 3 "\x02:cohost.atom/atom"
-leaf clo-96026a9f197fbd8f 4 "\x02:cohost/kind"
-leaf clo-96026a9f197fbd8f 5 "vs.core/rt-get-door"
-leaf clo-96026a9f197fbd8f 6 "vs.core/prog--get--2"
-leaf clo-96026a9f197fbd8f 7 "identical?"
-leaf clo-96026a9f197fbd8f 8 "\x02:cohost.thread/future"
-leaf clo-96026a9f197fbd8f 9 "\x02:cohost.thread/promise"
-leaf clo-96026a9f197fbd8f 10 "\x02:cohost.thread/agent"
-leaf clo-96026a9f197fbd8f 11 "vs.core/prog-h-vs-type"
-leaf clo-96026a9f197fbd8f 12 "cohost.shim/ProxyValue"
-leaf clo-96026a9f197fbd8f 13 "vs.core/prog-h-type-key"
-leaf clo-96026a9f197fbd8f 14 "vs.core/num-equals"
-leaf clo-96026a9f197fbd8f 15 "\x02:supers"
-leaf clo-96026a9f197fbd8f 16 "set"
-leaf clo-96026a9f197fbd8f 17 "\x01clojure.lang.IDeref"
-leaf clo-96026a9f197fbd8f 18 "contains?"
+leaf clo-96026a9f197fbd8f 2 "cohost.atom/atom-value?"
+leaf clo-96026a9f197fbd8f 3 "cohost.thread/future-value?"
+leaf clo-96026a9f197fbd8f 4 "cohost.thread/promise-value?"
+leaf clo-96026a9f197fbd8f 5 "cohost.thread/agent-value?"
+leaf clo-96026a9f197fbd8f 6 "vs.core/prog-h-vs-type"
+leaf clo-96026a9f197fbd8f 7 "cohost.shim/ProxyValue"
+leaf clo-96026a9f197fbd8f 8 "vs.core/prog-h-type-key"
+leaf clo-96026a9f197fbd8f 9 "vs.core/num-equals"
+leaf clo-96026a9f197fbd8f 10 "\x02:supers"
+leaf clo-96026a9f197fbd8f 11 "vs.core/rt-get-door"
+leaf clo-96026a9f197fbd8f 12 "vs.core/prog--get--2"
+leaf clo-96026a9f197fbd8f 13 "set"
+leaf clo-96026a9f197fbd8f 14 "\x01clojure.lang.IDeref"
+leaf clo-96026a9f197fbd8f 15 "contains?"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

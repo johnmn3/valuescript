@@ -2,13 +2,13 @@ vs-record 1
 name cohost.shim/-getCanonicalPath
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:dd5b76626f189eb557f5ffffd72e32e20715618884731798c979b013aa11d71a 87
-module value value.wasm sha256:a58a896537329376b1cad4b02f35c1562db58d907dc1581221b6de2afb2195b5 630 kind=2
+module value value.wasm sha256:95b7b3b332bbe1c73437aac333b77ff50d45c42c271554c34b87c0dd177fcccc 629 kind=2
 module meta meta.wasm sha256:52ceb0cfa8cac3ebd389920a40c9bb46f64046ea8672794e17132d52dfd4bd0e 494 kind=0
 leaf value 0 "cohost.shim/-getCanonicalPath"
 leaf value 1 "getCanonicalPath"
 leaf value 2 "\x02:cohost.io/file"
 leaf value 3 "cohost.io/file-path"
-leaf value 4 "make-fn-value"
+leaf value 4 "lookup-value"
 leaf value 5 "vs.core/rt-kvmap-own"
 leaf value 6 "cohost.shim/http-member"
 leaf value 7 "vs.core/rt-def-set!"
@@ -19,4 +19,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.shim/-getCanonicalPath" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

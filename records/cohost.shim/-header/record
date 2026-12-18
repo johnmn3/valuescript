@@ -2,13 +2,13 @@ vs-record 1
 name cohost.shim/-header
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:d073978e90a589c06f510af58049e2f99644e0d8529c37c50103edd83dcde1e1 82
-module value value.wasm sha256:635944ba294f6df5c3c52d06e012c2f65804619cbd93361967f86193ce122169 625 kind=2
+module value value.wasm sha256:3632179bf584c1172774f7e45509cee9bee4ba27e277c5587f7ea02d540144bf 624 kind=2
 module meta meta.wasm sha256:4a5ab7250a734aa7e45f368bdcfc4c643854b57d8e6730ef0b4b5c7bc3bffd95 484 kind=0
 leaf value 0 "cohost.shim/-header"
 leaf value 1 "header"
 leaf value 2 "\x02:cohost.http/request-builder"
 leaf value 3 "cohost.http/rb-header"
-leaf value 4 "make-fn-value"
+leaf value 4 "lookup-value"
 leaf value 5 "vs.core/rt-kvmap-own"
 leaf value 6 "cohost.shim/http-member"
 leaf value 7 "vs.core/rt-def-set!"
@@ -19,4 +19,4 @@ cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a
 cost cir [0 :defn "cohost.shim/-header" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

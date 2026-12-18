@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/-isClosed
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b364312aae1cd5be8c79bade7264b45e3a129bdaae9f01d64eac21acc8e4b8aa 435
-module value value.wasm sha256:9e41a70be08acb74bb894e9ca27c0df4749868329bd89d4d67a0bbc1b901c065 978 kind=2
+module value value.wasm sha256:a8f96ea4429c2969804958aceabf2667fac861578bba0ffd29b7caf7f64cdfd2 977 kind=2
 module meta meta.wasm sha256:524df7fbf0d687c50e9a5949af01bbd92b774ed4acfdd22ca46b6d7c188bda41 486 kind=0
 leaf value 0 "cohost.shim/-isClosed"
 leaf value 1 "isClosed"
@@ -12,7 +12,7 @@ leaf value 4 "\x02:cohost.io/socket"
 leaf value 5 "clo-bd6515ce04ec83b3"
 leaf value 6 "\x02:cohost.sql/connection"
 leaf value 7 "cohost.sql/connection-closed?"
-leaf value 8 "make-fn-value"
+leaf value 8 "lookup-value"
 leaf value 9 "\x02:cohost.sql/statement"
 leaf value 10 "cohost.sql/statement-closed?"
 leaf value 11 "\x02:cohost.sql/result-set"
@@ -23,10 +23,8 @@ leaf value 15 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/-isClosed"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"
-inline cohost.io/server-closed?
-inline cohost.io/socket-closed?
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "cohost.shim/-isClosed" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

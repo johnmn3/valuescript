@@ -2,11 +2,8 @@ vs-record 1
 name clo-0a22dbda422d0b53
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:af6c51658590f0523dcf98c2b02728d1dab4799af337446e1a75c730bee13af1 102
-module clo-0a22dbda422d0b53 clo-0a22dbda422d0b53.wasm sha256:a53be675e8aca40f8ea13eafaeb11e44e864882976b1292dccaeb9e824c61b63 523 kind=1 cid=clo-0a22dbda422d0b53 capc=0 argc=2 arity=66
-leaf clo-0a22dbda422d0b53 0 "\x02:method"
-leaf clo-0a22dbda422d0b53 1 "POST"
-leaf clo-0a22dbda422d0b53 2 "str"
-leaf clo-0a22dbda422d0b53 3 "\x02:publisher"
-leaf clo-0a22dbda422d0b53 4 "assoc"
+module clo-0a22dbda422d0b53 clo-0a22dbda422d0b53.wasm sha256:9341450ec03355cf160a88f523596b0a4a8d189f9dcebf2caa5b6a66aada6947 491 kind=1 cid=clo-0a22dbda422d0b53 capc=0 argc=2 arity=66
+leaf clo-0a22dbda422d0b53 0 "POST"
+leaf clo-0a22dbda422d0b53 1 "cohost.http/rb-method"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

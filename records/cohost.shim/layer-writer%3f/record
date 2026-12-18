@@ -3,7 +3,7 @@ name cohost.shim/layer-writer?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:5cf316c6bb7a1026948cc0545f1413bda4c6e9c2cc55b79fb6550adee3a00cfd 124
 module meta meta.wasm sha256:4bc71ff4f7db0976565d609bdfe60e27cb9f439aeca7b588585073cc87d68daa 909 kind=0
-module fn fn.wasm sha256:41269b10eae47e25a139f054dfa103879d5c408dc70a048b75d907610921bebf 2532 kind=1 arity=65
+module fn fn.wasm sha256:b4aa53352b951f87bca0666ac47233dd31c1a0ab92d0ba39656189426b421504 452 kind=1 arity=65
 leaf meta 0 "cohost.shim/layer-writer?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -22,31 +22,9 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-leaf fn 0 "cohost.io/writer-kinds"
-leaf fn 1 "lookup-value"
-leaf fn 2 "vs.core/prog-h-vs-type"
-leaf fn 3 "cohost.io/FileValue"
-leaf fn 4 "vs.core/prog-h-type-key"
-leaf fn 5 "vs.core/num-equals"
-leaf fn 6 "\x02:cohost.io/file"
-leaf fn 7 "cohost.io/InputStreamValue"
-leaf fn 8 "cohost.io/BufferedInputStreamValue"
-leaf fn 9 "cohost.io/OutputStreamValue"
-leaf fn 10 "cohost.io/BufferedOutputStreamValue"
-leaf fn 11 "cohost.io/ReaderValue"
-leaf fn 12 "cohost.io/BufferedReaderValue"
-leaf fn 13 "cohost.io/WriterValue"
-leaf fn 14 "cohost.io/BufferedWriterValue"
-leaf fn 15 "cohost.io/ServerSocketValue"
-leaf fn 16 "cohost.io/SocketValue"
-leaf fn 17 "\x02:cohost/kind"
-leaf fn 18 "vs.core/rt-get-door"
-leaf fn 19 "vs.core/prog--get--2"
-leaf fn 20 "\x02:kind"
-leaf fn 21 "contains?"
-inline cohost.io/writer-value?
+leaf fn 0 "cohost.io/writer-value?"
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "cohost.shim/layer-writer?" ["x"] [1 :call "cohost.io/writer-value?" [2 :var "x"]]]
 cost none :callee 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

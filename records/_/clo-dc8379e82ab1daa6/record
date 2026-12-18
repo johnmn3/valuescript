@@ -2,12 +2,10 @@ vs-record 1
 name clo-dc8379e82ab1daa6
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:9b722a820c6baa6664a09cd2f6ce04fdb6cc15ec1036564d1295537eee9b3b37 176
-module clo-dc8379e82ab1daa6 clo-dc8379e82ab1daa6.wasm sha256:f557c0f0a71230e8ff37d247173c969e2999dae61dfd28bdeecbfc0739f55e9f 645 kind=1 cid=clo-dc8379e82ab1daa6 capc=0 argc=1 arity=65
+module clo-dc8379e82ab1daa6 clo-dc8379e82ab1daa6.wasm sha256:98894e7cbda1ad4e980ca479de38b294da1c4b49cebaa6d18ab2f521c09c8ea9 564 kind=1 cid=clo-dc8379e82ab1daa6 capc=0 argc=1 arity=65
 leaf clo-dc8379e82ab1daa6 0 "cohost.shim/file-url-string"
 leaf clo-dc8379e82ab1daa6 1 "lookup-value"
-leaf clo-dc8379e82ab1daa6 2 "\x02:path"
-leaf clo-dc8379e82ab1daa6 3 "vs.core/rt-get-door"
-leaf clo-dc8379e82ab1daa6 4 "vs.core/prog--get--2"
-leaf clo-dc8379e82ab1daa6 5 "cohost.http/new-uri"
+leaf clo-dc8379e82ab1daa6 2 "cohost.io/file-path"
+leaf clo-dc8379e82ab1daa6 3 "cohost.http/new-uri"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
