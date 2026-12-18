@@ -2052,6 +2052,11 @@
                            {:in :text :in-text reqs :out :file :out-file (str w "/rows") :err :file :err-file (str w "/err")}))
         rows (file/read-file (str w "/rows"))]
     (eprint "eve-mint: session rc " (:exit r) " · " (quot (- (System/currentTimeMillis) t0) 1000) " s · V " (count-tag rows "V ") " · E " (count-tag rows "E "))
+    ;; THE SESSION'S PAGES at its last form, printed whether or not the dump answers (written 2026-12-18, NOT BUILT, NOT
+    ;; TESTED): the P row is `P <id> <first root> <before> <after analyze> <after ir> <after emit>` (boot.vs ses_unit),
+    ;; of the image's 32,768 — the measure docs/procedure.md §1 step 5 names for the eve mint's memory
+    (let [pl (last (filter (fn [l] (mp/starts-with? l "P ")) (text-lines rows)))]
+      (when pl (eprint "eve-mint: the last P row · " pl)))
     (when (> (count-tag rows "E ") 0)
       (doseq [l (take 20 (filter (fn [l] (mp/starts-with? l "E ")) (text-lines rows)))] (eprint l))
       (eprint "eve-mint: REFUSED (E rows)") (System/exit 1))

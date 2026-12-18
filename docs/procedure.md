@@ -85,6 +85,41 @@ a call of the new body, is [price:t-edit] (`toolchain/fast-loop` is its receipt)
      re-minted as its own; the landing refuses unless the check then reads `stale 0 · doubled 0` with the installed
      pair as builder of record, and those records go in the landing commit. Without it (the landing of pair
      3d8cfced, 2026-12-12) every later harvest by the installed pair read its own output diverged.
+   - **The eve mint's memory** (ledger entry, 2026-12-18). The eve mint — a lane's, and THE RE-STAMP's second step,
+     `restamp-run!` in `toolchain/vs-build.vs` — is ONE session on the dev image (`session lazy macros library certs`):
+     a `load` for every source form of the closure's files, then `emit`, then `dump`, then the write, the stamps and
+     the check. The image's memory maximum is 32,768 pages and is not raised (pointers and tags assume 2 GiB).
+     MEASURED 2026-12-17/18 at 97c8a4f76d7 (149 files, 4,409 requests): 28,305 pages after the last load (the `P` row
+     of request 4407), then the session trapped — `out of memory: no memory left in the slab, building a map` — and
+     the dump did not answer (no `D 4409`, no `p.rec`); `eve-mint-par --slices 3` died the same way in each of its
+     three sessions, because a slice's session runs every load (its plan prints `cost 1.000 of the serial` a group).
+     - **Written 2026-12-18, NOT BUILT, NOT TESTED:** `ses_leaf` and its slot's first write in `session`
+       (`src/vs/kernel/wasm/boot.vs`, THE SESSION'S LEAF PAGE, ss+1524). A leaf past 10,216 B took a 1 MB region (16
+       pages) of its own and used only its bytes of it — once a module of that size when a request flattens its
+       records (`ses_flat`), once an installed module (`ses_install`), once a source or a cached span of that size.
+       It now takes its block from the session's current coalescing page and claims a fresh page only when that one
+       refuses, as `kb_alloc` and program-runtime's `alloc_sized` do. No record byte changes; `eve-mint`'s arguments
+       and `restamp-run!`'s call are unchanged. It is a kernel port's edit: a session has it only on a pair whose boot
+       module was assembled from it, so THE RE-STAMP has it only when the landing's own kernel does.
+     - **What it is expected to return, and from what:** in the records tree of 2026-12-12 (c5806b807a5) the eve
+       family held 253 modules past 10,216 B, 7,116,178 bytes together — 4,048 pages as a region each, 109 pages as
+       bytes. The count in the tree of 2026-12-18 was not taken (no session was run for this entry); the next eve
+       mint's `P` row at its last load is the measure.
+     - **NOT established:** what the dump needs before its arena. `ty-close!` (`src/vs/analyzer.vs`) re-solves every
+       definition the session inferred, in the run's scope, and `pair_dump` refuses under 512 free pages; the four
+       sessions above had 4,463 pages left after their loads and did not fit `emit` and that. Whether the pages
+       `ses_leaf` returns cover it under the one model is read from the next run, not from the code.
+     - **NOT written, each with its reason:** (1) dropping a module's builder record once `ses_flat` has copied it,
+       or any other release of a form's compile data in the run's scope — `docs/memory-model.md` names that release
+       as U2.4's and not built, and a drop of a block a record or a pending root still names is reused under it: it
+       cannot be shown safe from the code without a run. (2) A slice that does only its slice's work: under `macros
+       library` a top-level defn's Var store loads with its form, so the loads frame nearly every module and `emit`
+       frames only the roots nothing reached; the loads are the 28,305 pages, and every slice must run all of them.
+       (3) The mint in rounds by closure (`eve-mint-par --max-load`): the closure of `eve/atom.cljc` is 134 of the
+       149 files, 0.910 of the list's bytes, so its round is nearly the whole mint. Rounds that install the earlier
+       rounds' records (`inst`) instead of loading their sources would divide the memory, but nothing shows their
+       records equal a single session's byte for byte (which templates a round sees, an installed type text against
+       an inferred one), and the write's cross-check has no run to stand on.
    - A builder's records are sound only if the four witnesses read as expected on a pair linked from them
      (`atom.broker@399c0d854:docs/build-system/09-build-recipes.md`, Recipe B); a clean records check says the tree is one lineage by
      rule, not that the lineage's builder emits sound code — that is the witnesses' question.

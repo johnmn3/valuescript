@@ -15475,7 +15475,8 @@
      ;; session block ss (4 KB): +0 the header line · +256 the reply line · +1280 an iovec · +1288 nread / the clock ·
      ;; +1400 the scope · +1404 the ns context · +1408 the analysis opts · +1412 the next eval root · +1416 forms · +1420
      ;; errors · +1424 gapped roots · +1428 the `print` posture (U2.4 K2; the macro epoch before U3.1) · +1432 the CID stamp leaf ses_leaf
-     ;; copies · +1440 the symbol a def form defines (ses_defhead) · +1536 a load's file name (at most 1,000 B)
+     ;; copies · +1440 the symbol a def form defines (ses_defhead) · +1524 the current leaf page (ses_leaf) · +1536 a load's
+     ;; file name (at most 1,000 B)
      ;; ses_now — the monotonic clock (WASI clock_time_get, id 1) in ns
      (wasm/defn- ses_now {:return :i64} [ss]
        (wasm/drop (wasi_snapshot_preview1/clock_time_get 1 1 (wasm/+ ss 1288)))
@@ -15553,7 +15554,18 @@
          n))
      ;; an empty STRING_LEAF with room for n bytes, in ONE contiguous block — the compile arm's source-leaf tiers (the bitmap
      ;; classes up to 10,240 B, a coalescing page up to 983,040 B, else consecutive regions); the CID stamp copied from the
-     ;; session's own kernel-minted empty leaf (ss+1432, made once at its start), the length and the index word 0
+     ;; session's own kernel-minted empty leaf (ss+1432, made once at its start), the length and the index word 0.
+     ;; THE SESSION'S LEAF PAGE (ss+1524, written 2026-12-18, NOT BUILT, NOT TESTED): the middle tier takes its block from
+     ;; the session's CURRENT coalescing page and claims a fresh one only when that page refuses the block — $kb_alloc's
+     ;; rule (stg+4060), as program-runtime $alloc_sized keeps its own. Before, EVERY leaf past 10,216 B claimed a 1 MB
+     ;; region (16 pages) of its own and used `need` bytes of it: one a flattened module of that size (ses_flat), one an
+     ;; installed module (ses_install), one a source or a cached span of that size (ses_src, ses_put) — the defect
+     ;; ses_span_ins had on 2026-12-11 (16 pages a definition), here once a large module. MEASURED 2026-12-17/18: the eve
+     ;; mint (149 files, 4,409 requests, `lazy macros library certs`) stood at 28,305 of 32,768 pages after its last load
+     ;; and trapped in its dump, "no memory left in the slab, building a map". The page is an owner-0 class-15 page as
+     ;; before (alloc_coalesc_page 0), nothing frees a region, and a block freed on it is the page's own descriptor
+     ;; (coalesc_free_in_page), so the word stays a valid page for the session's life. No leaf's bytes change: only where
+     ;; its block lies
      (wasm/defn- ses_leaf [stg ss n]
        (wasm/let [need 0 buf 0 page 0 e 0 r 0]
          (wasm/set! need (wasm/+ n 24))
@@ -15561,10 +15573,15 @@
            (wasm/set! buf (alloc_or_die need))
            (wasm/if (wasm/<=u need 983040)
              (wasm/do
-               (wasm/set! page (kernel/alloc_coalesc_page 0))
-               (wasm/when (wasm/< page 0) (die 70))
-               (wasm/set! buf (kernel/coalesc_alloc_in_page page need))
-               (wasm/when (wasm/< buf 0) (die 73)))
+               (wasm/set! page (wasm/i32-load ss :offset 1524))
+               (wasm/set! buf -1)
+               (wasm/when page (wasm/set! buf (kernel/coalesc_alloc_in_page page need)))
+               (wasm/when (wasm/< buf 0)
+                 (wasm/set! page (kernel/alloc_coalesc_page 0))
+                 (wasm/when (wasm/< page 0) (die 70))
+                 (wasm/i32-store ss page :offset 1524)
+                 (wasm/set! buf (kernel/coalesc_alloc_in_page page need))
+                 (wasm/when (wasm/< buf 0) (die 73))))
              (wasm/do
                (wasm/set! page (kernel/claim_region))
                (wasm/when (wasm/< page 0) (die 70))
@@ -17833,6 +17850,7 @@
          (wasm/i32-store stg 0 :offset 4148)   ;; the units posture's flag ($e4_emit, $e4_frames), set below under `units`
          (wasm/i32-store ss 0 :offset 1452)   ;; `exec`: the funcref table's size its host last answered (0: the builder's own)
          (wasm/i32-store ss (kernel/string_create stg 0) :offset 1432)   ;; the CID stamp ses_leaf copies
+         (wasm/i32-store ss 0 :offset 1524)   ;; THE SESSION'S LEAF PAGE (ses_leaf): none yet — ss is unzeroed (rule 12)
          (program/unrarm)   ;; F15: the unresolved-name ledger, armed
          ;; `units` anywhere before the name ("unit" "s\0")
          (wasm/block ud
