@@ -70,16 +70,17 @@
 ;;     name-throwing stubs (TRIP!vs.reader/* in its names file). Dead port-era helpers
 ;;     whose arms never run; declaring keeps exactly that. (inst-literal / tag-reader left
 ;;     this class when they became native .vs defns below — D6-69 item 3.)
-(declare make-reader make-reader-all reader-accum-new reader-accum-push tagFloat decimal-to-double
-  cursor-slice splice-unwrap eof-sentinel reader-error! eof-error! make-list make-vector
-  eof-error-after-hash! reader-symbol skip-sentinel cursor-advance ratio-literal bigint-literal
-  regex-literal float-infinity float-neg-infinity float-nan splice-wrap)
+;; Unit N (N.6 item 2, done here on 2026-12-18): these 24 names are no longer declared. Each is spelled
+;; `vs.reader/<name>` at its 204 sites, the var node the language's declare made, which the link serves. Clojure's
+;; declare makes a Var with no root, and a call of it throws its name. MEASURED before (landing #29's seventh run,
+;; pair ea4e81ec7a801627, the first of this lineage to pass the land's walk): its first compile answered
+;; `X 1 0 1201 vs.reader/cursor-slice`. The six files unit N rewrote on 2026-12-12 did not include this one or ir.vs.
 
 (defn read-string [input opts]
-  (vs-read-form (make-reader input opts)))
+  (vs-read-form (vs.reader/make-reader input opts)))
 
 (defn read-string-all [input opts]
-  (vs-read-all (make-reader-all input opts)))
+  (vs-read-all (vs.reader/make-reader-all input opts)))
 
 ;; read-form-text — the text ONE form's read takes from the start of
 ;; input: leading whitespace, comments and #_ discards, then the form
@@ -88,11 +89,11 @@
 ;; form at a time: they move its position past this text and read the
 ;; form's value from it through read-string-all.
 (defn read-form-text [input]
-  (let [r (make-reader input nil)]
+  (let [r (vs.reader/make-reader input nil)]
     (loop [form (vs-read-form r)]
       (if (skip-sentinel? form)
         (recur (vs-read-form r))
-        (cursor-slice r 0 (cursor-pos r))))))
+        (vs.reader/cursor-slice r 0 (cursor-pos r))))))
 
 ;; ── The read spine (recursive descent) ──────────────────────────
 ;;
@@ -126,18 +127,18 @@
 ;; EOF; drops #_ discards (SKIP); splices #?@ markers; returns the
 ;; materialized list of forms.
 (defn vs-read-all [reader]
-  (loop [forms (reader-accum-new)]
+  (loop [forms (vs.reader/reader-accum-new)]
     (let [form (vs-read-form reader)]
       (cond
         (eof-sentinel? form)    forms
         (skip-sentinel? form)   (recur forms)
         (splice-marker? form)
-        (recur (let [inner (splice-unwrap form)]
+        (recur (let [inner (vs.reader/splice-unwrap form)]
                  (loop [i 0 acc forms]
                    (if (< i (form-count inner))
-                     (recur (+ i 1) (reader-accum-push acc (form-nth inner i)))
+                     (recur (+ i 1) (vs.reader/reader-accum-push acc (form-nth inner i)))
                      acc))))
-        :else                (recur (reader-accum-push forms form))))))
+        :else                (recur (vs.reader/reader-accum-push forms form))))))
 
 ;; vs-read-form — the central char dispatch. Skip whitespace, bail at
 ;; EOF, capture the start loc, dispatch on the next char, then attach
@@ -159,7 +160,7 @@
 (defn vs-read-form [reader]
   (vs-skip-whitespace reader)
   (if (cursor-at-end? reader)
-    (eof-sentinel)
+    (vs.reader/eof-sentinel)
     (let [b     (cursor-peek-byte reader)
           coll  (or (= b 40) (= b 91) (= b 123) (= b 35) (= b 39) (= b 96) (= b 126) (= b 64) (= b 94))
           start (if coll (cursor-loc reader) nil)
@@ -192,7 +193,7 @@
                   ;; "Unexpected character" with the offending char
                   ;; (a STRING peek — cold path).
                   ;;
-                  :else (reader-error! reader
+                  :else (vs.reader/reader-error! reader
                           (str "Unmatched delimiter: " (cursor-peek reader 0))))]
       (if coll (attach-loc reader form start) form))))
 
@@ -211,11 +212,11 @@
 ;; never equals a closer byte, and the at-end guard precedes it anyway).
 (defn vs-read-until [reader closer]
   (let [cb (.charCodeAt closer 0)]
-    (loop [items (reader-accum-new)]
+    (loop [items (vs.reader/reader-accum-new)]
       (do
         (vs-skip-whitespace reader)
         (cond
-          (cursor-at-end? reader)            (eof-error! reader closer)
+          (cursor-at-end? reader)            (vs.reader/eof-error! reader closer)
           (= 0 (- (cursor-peek-byte reader) cb))  (do (cursor-advance-byte reader) items)
           :else
           (let [form (vs-read-form reader)]
@@ -223,20 +224,20 @@
               (eof-sentinel? form)    (recur items)
               (skip-sentinel? form)   (recur items)
               (splice-marker? form)
-              (recur (let [inner (splice-unwrap form)]
+              (recur (let [inner (vs.reader/splice-unwrap form)]
                        (loop [i 0 acc items]
                          (if (< i (form-count inner))
-                           (recur (+ i 1) (reader-accum-push acc (form-nth inner i)))
+                           (recur (+ i 1) (vs.reader/reader-accum-push acc (form-nth inner i)))
                            acc))))
-              :else                (recur (reader-accum-push items form)))))))))
+              :else                (recur (vs.reader/reader-accum-push items form)))))))))
 
 (defn vs-read-list [reader]
   (cursor-advance-byte reader)
-  (make-list (vs-read-until reader ")")))
+  (vs.reader/make-list (vs-read-until reader ")")))
 
 (defn vs-read-vector [reader]
   (cursor-advance-byte reader)
-  (make-vector (vs-read-until reader "]")))
+  (vs.reader/make-vector (vs-read-until reader "]")))
 
 (defn vs-read-map [reader]
   (cursor-advance-byte reader)
@@ -249,7 +250,7 @@
 (defn vs-read-dispatch [reader]
   (cursor-advance-byte reader)
   (if (cursor-at-end? reader)
-    (eof-error-after-hash! reader)
+    (vs.reader/eof-error-after-hash! reader)
     (let [b (cursor-peek-byte reader)]
       (cond
         (= b 123) (do (cursor-advance-byte reader) (__vs-makeSet (vs-read-until reader "}")))  ;; {
@@ -266,10 +267,10 @@
         (= b 58)  (vs-read-ns-map reader)                                                      ;; :
         ;; #= (read-time eval) is refused, never evaluated. Before, it fell to the tag reader: `#=(+ 1 2)` read as
         ;; a tag `=(+` over 1, and only the stray `)` raised an error; `#=foo` read silently as a tagged literal.
-        (= b 61)  (reader-error! reader "#= is not supported (no read-time eval)")             ;; =
+        (= b 61)  (vs.reader/reader-error! reader "#= is not supported (no read-time eval)")             ;; =
         ;; #< — an unreadable object's printed form: Clojure's "Unreadable form" (UP1 finish unit 4; MEASURED before: the
         ;; tag reader read `<foo>` and the core's form read trapped out of bounds, c6418)
-        (= b 60)  (reader-error! reader "Unreadable form")                                     ;; <
+        (= b 60)  (vs.reader/reader-error! reader "Unreadable form")                                     ;; <
         :else     (vs-read-tagged reader)))))
 
 ;; #:ns{…} — a namespaced map (Clojure 1.9's reader, UP1 D5): a keyword or symbol key with no namespace takes ns, one
@@ -285,22 +286,22 @@
           nil
           (do (cursor-advance-byte reader) (recur)))))
     (if (= (cursor-pos reader) start)
-      (reader-error! reader "Namespaced map must specify a namespace")
-      (cursor-slice reader start (cursor-pos reader)))))
+      (vs.reader/reader-error! reader "Namespaced map must specify a namespace")
+      (vs.reader/cursor-slice reader start (cursor-pos reader)))))
 (defn vs-read-ns-map [reader]
   (cursor-advance-byte reader)
   (if (= (cursor-peek-byte reader) 58)
-    (reader-error! reader "#:: (an auto-resolved namespaced map) is not supported")
+    (vs.reader/reader-error! reader "#:: (an auto-resolved namespaced map) is not supported")
     (let [nsname (vs-read-ns-map-name reader)]
       (vs-skip-whitespace reader)
       (if (not (= (cursor-peek-byte reader) 123))
-        (reader-error! reader "Namespaced map must specify a map")
+        (vs.reader/reader-error! reader "Namespaced map must specify a map")
         (let [m (vs-read-map reader)
               n (form-count m)]
           (__vs-makeMap reader
-            (loop [i 0 a (reader-accum-new)]
+            (loop [i 0 a (vs.reader/reader-accum-new)]
               (if (< i n)
-                (recur (+ i 2) (reader-accum-push (reader-accum-push a (ns-map-key (form-nth m i) nsname)) (form-nth m (+ i 1))))
+                (recur (+ i 2) (vs.reader/reader-accum-push (vs.reader/reader-accum-push a (ns-map-key (form-nth m i) nsname)) (form-nth m (+ i 1))))
                 a))))))))
 ;; keyword-ns — a READER keyword's namespace (a string, nil when it has none; nil for anything that is no reader
 ;; keyword). The compiler's own reads go through it, never `(.-ns k)`: the analyzer's var-member guard (UP1, f46ab8b288)
@@ -317,8 +318,8 @@
   (cond
     (and (reader-keyword? k) (nil? (keyword-ns k))) (reader-keyword (.-name k) nsname)
     (and (reader-keyword? k) (= (keyword-ns k) "_")) (reader-keyword (.-name k) nil)
-    (and (reader-symbol? k) (nil? (reader-symbol-ns k))) (reader-symbol (reader-symbol-name k) nsname)
-    (and (reader-symbol? k) (= (reader-symbol-ns k) "_")) (reader-symbol (reader-symbol-name k) nil)
+    (and (reader-symbol? k) (nil? (reader-symbol-ns k))) (vs.reader/reader-symbol (reader-symbol-name k) nsname)
+    (and (reader-symbol? k) (= (reader-symbol-ns k) "_")) (vs.reader/reader-symbol (reader-symbol-name k) nil)
     :else k))
 
 ;; #_form — read and discard forms until a non-SKIP one is consumed,
@@ -328,7 +329,7 @@
   (loop [dropped (vs-read-form reader)]
     (if (skip-sentinel? dropped)
       (recur (vs-read-form reader))
-      (skip-sentinel))))
+      (vs.reader/skip-sentinel))))
 
 ;; #!shebang — skip to end of line, then read the next form.
 (defn vs-read-shebang [reader]
@@ -375,8 +376,8 @@
           nil
           (do (cursor-advance-byte reader) (recur)))))
     (if (= (cursor-pos reader) start)
-      (reader-error! reader (str "Unexpected character: '" (cursor-peek reader 0) "'"))
-      (cursor-slice reader start (cursor-pos reader)))))
+      (vs.reader/reader-error! reader (str "Unexpected character: '" (cursor-peek reader 0) "'"))
+      (vs.reader/cursor-slice reader start (cursor-pos reader)))))
 (defn vs-tag-dotted? [tag]   ;; a record's class name: a '.' past its first char
   (let [n (count tag)] (loop [i 1] (if (< i n) (if (= (subs tag i (+ i 1)) ".") true (recur (+ i 1))) false))))
 ;; RECORD LITERALS (UP1 finish unit 4): #ns.Rec{k v …} / #ns.Rec[v …] read as
@@ -385,19 +386,19 @@
 ;; other tag but #inst reads (vs.reader/--tagged "tag" form), which those rows give to *data-readers*, the default data
 ;; readers (#uuid), then *default-data-reader-fn* — Clojure's LispReader.TaggedReader order (c5083)
 (defn vs-tag-form [head tag form]
-  (make-list (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-new) head) tag) form)))
+  (vs.reader/make-list (vs.reader/reader-accum-push (vs.reader/reader-accum-push (vs.reader/reader-accum-push (vs.reader/reader-accum-new) head) tag) form)))
 (defn vs-read-tagged [reader]
   (let [tag (vs-read-tag-token reader)]
     (cond
       (deref rc-suppress)   ;; an unselected #? branch: no tag is applied, #vs/dialect included
-        (vs-tag-form (reader-symbol "--tagged" "vs.reader") tag (vs-read-form reader))
+        (vs-tag-form (vs.reader/reader-symbol "--tagged" "vs.reader") tag (vs-read-form reader))
       (and (vs-tag-dotted? tag) (let [b (cursor-peek-byte reader)] (or (= b 123) (= b 91))))
-        (vs-tag-form (reader-symbol "prog-h-record-lit" "vs.core") tag
-                     (make-list (reader-accum-push (reader-accum-push (reader-accum-new) (reader-symbol "quote" nil)) (vs-read-form reader))))
+        (vs-tag-form (vs.reader/reader-symbol "prog-h-record-lit" "vs.core") tag
+                     (vs.reader/make-list (vs.reader/reader-accum-push (vs.reader/reader-accum-push (vs.reader/reader-accum-new) (vs.reader/reader-symbol "quote" nil)) (vs-read-form reader))))
       (and (not (nil? (deref rc-mode))) (not (= tag "inst")) (not (= tag "js")) (not (= tag "vs/dialect")))
-        (vs-tag-form (reader-symbol "--tagged" "vs.reader") tag (vs-read-form reader))
+        (vs-tag-form (vs.reader/reader-symbol "--tagged" "vs.reader") tag (vs-read-form reader))
       (and (= tag "js") (= (deref rc-dialect) "cljs"))        ;; the CLJS dialect only: elsewhere #js stays refused
-        (make-list (reader-accum-push (reader-accum-push (reader-accum-new) (reader-symbol "js-literal" "vs.cljs"))
+        (vs.reader/make-list (vs.reader/reader-accum-push (vs.reader/reader-accum-push (vs.reader/reader-accum-new) (vs.reader/reader-symbol "js-literal" "vs.cljs"))
                                       (vs-read-form reader)))
       (= tag "vs/dialect")
         (let [d (vs-read-form reader)]
@@ -406,7 +407,7 @@
           ;; 426737fe): the launcher wrote #vs/dialect "vs" over cohost's files and the read took their :clj arms —
           ;; `Unable to resolve symbol: frame-bindings`, `clojure.lang.RT/baseLoader` in cohost.io
           (reset! rc-dialect (if (= d "cljs") "cljs" (if (= d "vs") "vs" "clj")))
-          (make-list (reader-accum-push (reader-accum-push (reader-accum-new) (reader-symbol "--vs-dialect" nil)) d)))
+          (vs.reader/make-list (vs.reader/reader-accum-push (vs.reader/reader-accum-push (vs.reader/reader-accum-new) (vs.reader/reader-symbol "--vs-dialect" nil)) d)))
       ;; #inst: Clojure's instant, a java.util.Date (vs-read-inst, UP1 D5)
       (= tag "inst") (vs-read-inst reader (vs-read-form reader))
       :else (vs-apply-tag reader tag (vs-read-form reader)))))
@@ -440,7 +441,7 @@
 ;; expands the syntax-quote where Clojure's reader does (analyzer.vs, SYNTAX-QUOTE). MEASURED before (builder f87257fc):
 ;; all three read bare, '[~'c] held the symbol unquote, and (defn syntax-quote …) was refused as a special form's name.
 (defn reader-wrap-core [nm form]
-  (make-list (reader-accum-push (reader-accum-push (reader-accum-new) (reader-symbol nm "clojure.core")) form)))
+  (vs.reader/make-list (vs.reader/reader-accum-push (vs.reader/reader-accum-push (vs.reader/reader-accum-new) (vs.reader/reader-symbol nm "clojure.core")) form)))
 
 (defn vs-read-syntax-quote [reader]
   (cursor-advance-byte reader)
@@ -465,7 +466,7 @@
   (if (nil? (deref rc-mode))
     (if (= (cursor-peek-byte reader) 64)
       (do (cursor-advance-byte reader)
-          (make-list (reader-accum-push (reader-accum-push (reader-accum-new) (reader-symbol "prog-h-deref2" "vs.core"))
+          (vs.reader/make-list (vs.reader/reader-accum-push (vs.reader/reader-accum-push (vs.reader/reader-accum-new) (vs.reader/reader-symbol "prog-h-deref2" "vs.core"))
                                         (vs-read-form reader))))
       (reader-wrap-symbol "deref" (vs-read-form reader)))
     (reader-wrap-core "deref" (vs-read-form reader))))
@@ -542,8 +543,8 @@
           nil                                        ;; EOF or terminator
           (do (cursor-advance-byte reader) (recur)))))
     (if (= (cursor-pos reader) start)
-      (reader-error! reader (str "Unexpected character: '" (cursor-peek reader 0) "'"))
-      (cursor-slice reader start (cursor-pos reader)))))
+      (vs.reader/reader-error! reader (str "Unexpected character: '" (cursor-peek reader 0) "'"))
+      (vs.reader/cursor-slice reader start (cursor-pos reader)))))
 
 ;; ── Numbers — scan and convert in .vs; BigInt/ratio via primitives.
 (defn vs-scan-digits [reader]
@@ -553,7 +554,7 @@
         (if (and (>= b 48) (<= b 57))
           (do (cursor-advance-byte reader) (recur))
           nil)))
-    (cursor-slice reader start (cursor-pos reader))))
+    (vs.reader/cursor-slice reader start (cursor-pos reader))))
 
 (defn vs-scan-hexdigits [reader]
   (let [start (cursor-pos reader)]
@@ -564,7 +565,7 @@
                 (and (>= b 65) (<= b 70)))
           (do (cursor-advance-byte reader) (recur))
           nil)))
-    (cursor-slice reader start (cursor-pos reader))))
+    (vs.reader/cursor-slice reader start (cursor-pos reader))))
 
 (defn vs-scan-radix-digits [reader radix]
   (let [start (cursor-pos reader)]
@@ -581,43 +582,43 @@
         (if (< d radix)
           (do (cursor-advance-byte reader) (recur))
           nil)))
-    (cursor-slice reader start (cursor-pos reader))))
+    (vs.reader/cursor-slice reader start (cursor-pos reader))))
 
 ;; decimal / exponent / ratio / N-bigint / M-bigdecimal / plain tail.
 (defn vs-number-finish [reader s0 is-float0]
   (let [has-dec (= (cursor-peek-byte reader) 46)                ;; . — its digits optional, as floatPat reads "1." (1.0)
         s1      (if has-dec
-                  (str (str s0 (cursor-advance reader)) (vs-scan-digits reader))
+                  (str (str s0 (vs.reader/cursor-advance reader)) (vs-scan-digits reader))
                   s0)
         has-exp (let [eb (cursor-peek-byte reader)] (or (= eb 101) (= eb 69)))  ;; e E
         s2      (if has-exp
-                  (let [se  (str s1 (cursor-advance reader))
+                  (let [se  (str s1 (vs.reader/cursor-advance reader))
                         se2 (let [sb (cursor-peek-byte reader)]
                               (if (or (= sb 43) (= sb 45))     ;; + -
-                                (str se (cursor-advance reader))
+                                (str se (vs.reader/cursor-advance reader))
                                 se))]
                     (str se2 (vs-scan-digits reader)))
                   s1)
         is-float (or is-float0 has-dec has-exp)]
     (cond
       (= (cursor-peek-byte reader) 47)                          ;; /
-      (let [sr  (str s2 (cursor-advance reader))
+      (let [sr  (str s2 (vs.reader/cursor-advance reader))
             sr2 (str sr (vs-scan-digits reader))]
-        (ratio-integral (ratio-literal sr2)))
+        (ratio-integral (vs.reader/ratio-literal sr2)))
       (= (cursor-peek-byte reader) 78)                          ;; N
       ;; a float with an N suffix is no number (Clojure: `1e2N` / `1.5N` → NumberFormatException "Invalid number");
       ;; MEASURED before (UP1 A2): `(read-string "1e2N")` trapped in the BIGINT arm ($bigl's digit check) past every try
       (do (cursor-advance-byte reader)
           (if is-float
-            (reader-error! reader (str "Invalid number: " s2 "N"))
-            (bigint-literal s2)))
+            (vs.reader/reader-error! reader (str "Invalid number: " s2 "N"))
+            (vs.reader/bigint-literal s2)))
       (= (cursor-peek-byte reader) 77)                          ;; M
       (do (cursor-advance-byte reader) (bigdec s2))
       :else
       (let [num (vs-parse-float s2)]
         (if (js-nan? num)
-          (reader-error! reader (str "Invalid number: \"" s2 "\""))
-          (if is-float (tagFloat num) num))))))
+          (vs.reader/reader-error! reader (str "Invalid number: \"" s2 "\""))
+          (if is-float (vs.reader/tagFloat num) num))))))
 
 ;; a ratio literal whose denominator divides its numerator is an INTEGER, as Clojure's reader reads it (LispReader's
 ;; Numbers.divide: `4/2` is the Long 2, `-6/3` -2). The kernel's ratio-literal answers that integer as a number (its
@@ -667,7 +668,7 @@
 ;; to every input with 10^|exp| built by repeated ×10 — `1.0e300` read one ulp
 ;; high, `1e-300` and `1e308` one low (FIXES-d2a.md D7).
 (defn vs-parse-float [s]
-  (decimal-to-double s))
+  (vs.reader/decimal-to-double s))
 
 ;; Byte scans for two digit-string tests (.charCodeAt loops, as in
 ;; vs-parse-radix): all-digits? = nonempty AND every char '0'-'9' (/^\d+$/);
@@ -757,7 +758,7 @@
     (let [dec (vs-radix-decimal digits radix)]
       (if (vs-dec-fits-long? dec neg)
         (vs.core/rt-radix-token digits radix (if neg 1 0) r)
-        (bigint-literal (if neg (str "-" dec) dec))))))
+        (vs.reader/bigint-literal (if neg (str "-" dec) dec))))))
 
 ;; s-sign is the token's sign ("", "-" or "+"), s-int the sign and the radix's digits — read apart by the caller, as
 ;; its plain integer path does, so this member makes no string-method call: the chain's DROP_HC rule
@@ -780,10 +781,10 @@
 (defn vs-read-number [reader]
   (let [b0     (cursor-peek-byte reader)
         s-sign (if (or (= b0 43) (= b0 45))                     ;; + -
-                 (cursor-advance reader)
+                 (vs.reader/cursor-advance reader)
                  "")
         zero?  (= (cursor-peek-byte reader) 48)                 ;; 0 (peek hit ⇒ not at end)
-        s-zero (if zero? (str s-sign (cursor-advance reader)) s-sign)
+        s-zero (if zero? (str s-sign (vs.reader/cursor-advance reader)) s-sign)
         xb     (cursor-peek-byte reader)
         hex?   (and zero? (or (= xb 120) (= xb 88)))]           ;; x X
     (if hex?
@@ -838,9 +839,9 @@
                   (let [val (vs-parse-radix digits 8)
                         r   (if neg (* -1 val) val)]
                     (if (>= val 2147483648) (vs-radix-token digits 8 neg val r) (long r)))
-                  (reader-error! reader (str "Invalid number: " s-int)))
+                  (vs.reader/reader-error! reader (str "Invalid number: " s-int)))
                 (let [v      (vs-parse-radix digits 10)
-                      val    (if (>= v 9007199254740992) (decimal-to-double digits) v)
+                      val    (if (>= v 9007199254740992) (vs.reader/decimal-to-double digits) v)
                       r      (if neg (* -1 val) val)]
                   ;; past i32 the token is a Long by its exact digits, past a long a BigInt (UP1 A2 slice 2 —
                   ;; program-runtime.wat $int_tok: a LONG box, or a BIGF the compiler reads as the double above); the
@@ -868,19 +869,19 @@
         neg (= c0 "-")
         i   (if (or neg (= c0 "+")) 3 2)
         dec (vs-radix-decimal (subs tok i) 16)]
-    (bigint-literal (if (and neg (not (= dec "0"))) (str "-" dec) dec))))
+    (vs.reader/bigint-literal (if (and neg (not (= dec "0"))) (str "-" dec) dec))))
 (defn vs-number-whole [reader start n]
   (if (vs-number-end? (cursor-peek-byte reader))
     n
     (if (and (= (cursor-peek-byte reader) 78) (vs-number-end? (cursor-peek-byte reader 1))
-             (vs-hex-token? (cursor-slice reader start (cursor-pos reader))))
-      (let [tok (cursor-slice reader start (cursor-pos reader))]
+             (vs-hex-token? (vs.reader/cursor-slice reader start (cursor-pos reader))))
+      (let [tok (vs.reader/cursor-slice reader start (cursor-pos reader))]
         (cursor-advance-byte reader)
         (vs-hex-bigint tok))
     (do (loop []
           (if (vs-number-end? (cursor-peek-byte reader)) nil (do (cursor-advance-byte reader) (recur))))
         (throw (vs.core/prog-h-throwable "java.lang.NumberFormatException"
-                                         (str "Invalid number: " (cursor-slice reader start (cursor-pos reader)))))))))
+                                         (str "Invalid number: " (vs.reader/cursor-slice reader start (cursor-pos reader)))))))))
 
 ;; ── Strings — escapes incl. \uXXXX ─────────────────────────────────
 (defn vs-read-unicode-code [reader]
@@ -889,12 +890,12 @@
   (let [start (cursor-pos reader)
         ;; fewer than four bytes left (a truncated escape at end of input) slices as "" — the slice
         ;; past the end traps; the hex test then refuses it as it refuses any non-hex text
-        s (if (>= (cursor-peek-byte reader 3) 0) (cursor-slice reader start (+ start 4)) "")]
+        s (if (>= (cursor-peek-byte reader 3) 0) (vs.reader/cursor-slice reader start (+ start 4)) "")]
     (if (vs-hex4? s)
       (do
         (vs-advance-n reader 4)
         (long (vs-parse-radix s 16)))
-      (reader-error! reader (str "Invalid unicode escape: " (char 92) "u" s)))))
+      (vs.reader/reader-error! reader (str "Invalid unicode escape: " (char 92) "u" s)))))
 (defn vs-read-unicode-escape [reader]
   (char (vs-read-unicode-code reader)))
 ;; a string's \uXXXX: a high surrogate escape followed by a low one is the one character the pair encodes — Clojure's
@@ -909,7 +910,7 @@
             ;; the pair lookahead needs six bytes (the \ and its uXXXX); at the end of the input
             ;; fewer remain and the slice past the end traps — a short lookahead is no pair, so the
             ;; lone-high-surrogate error below answers (UP1 wave-2 value-model, c5755)
-            nxt (if (>= (cursor-peek-byte reader 5) 0) (cursor-slice reader (+ p 1) (+ p 6)) "")]
+            nxt (if (>= (cursor-peek-byte reader 5) 0) (vs.reader/cursor-slice reader (+ p 1) (+ p 6)) "")]
         (if (and (= (cursor-peek-byte reader) 92) (= (vs.core/byte-count nxt) 5)
                  (= (vs.core/byte-subs nxt 0 1) "u") (vs-hex4? (vs.core/byte-subs nxt 1 5)))
           (let [lo (long (vs-parse-radix (vs.core/byte-subs nxt 1 5) 16))]
@@ -917,11 +918,11 @@
               (do
                 (vs-advance-n reader 6)
                 (char (+ 65536 (+ (* (- hi 55296) 1024) (- lo 56320)))))
-              (reader-error! reader
+              (vs.reader/reader-error! reader
                              "Invalid unicode escape: a high surrogate is followed by an escape that is not a low surrogate")))
-          (reader-error! reader "Invalid unicode escape: a lone high surrogate")))
+          (vs.reader/reader-error! reader "Invalid unicode escape: a lone high surrogate")))
       (and (>= hi 56320) (<= hi 57343))
-      (reader-error! reader "Invalid unicode escape: a lone low surrogate")
+      (vs.reader/reader-error! reader "Invalid unicode escape: a lone low surrogate")
       :else (char hi))))
 
 ;; a string's octal escape \NNN (Clojure's LispReader): one to three octal digits, at most 0377, read as that char —
@@ -934,7 +935,7 @@
           (cursor-advance-byte reader)
           (recur (+ k 1) (+ (* v 8) d)))
         (if (> v 255)
-          (reader-error! reader "Octal escape sequence must be in range [0, 377].")
+          (vs.reader/reader-error! reader "Octal escape sequence must be in range [0, 377].")
           (vs.core/rt-char-of-code v))))))
 
 ;; an EOF inside a string or a regex is Clojure's LispReader error, "EOF while reading string" / "EOF while reading regex"
@@ -945,15 +946,15 @@
   (loop [acc "" seg (cursor-pos reader)]
     (let [b (cursor-advance-byte reader)]
       (cond
-        (< b 0)  (reader-error! reader "EOF while reading string")
+        (< b 0)  (vs.reader/reader-error! reader "EOF while reading string")
         (= b 34)                                   ;; closing " → flush the last segment
         (if (= seg (- (cursor-pos reader) 1))
           acc
-          (str acc (cursor-slice reader seg (- (cursor-pos reader) 1))))
+          (str acc (vs.reader/cursor-slice reader seg (- (cursor-pos reader) 1))))
         (= b 92)                                   ;; backslash → flush, decode the escape
         (let [pre (if (= seg (- (cursor-pos reader) 1))
                     acc
-                    (str acc (cursor-slice reader seg (- (cursor-pos reader) 1))))
+                    (str acc (vs.reader/cursor-slice reader seg (- (cursor-pos reader) 1))))
               esc (cursor-advance-byte reader)]
           (cond
             (= esc 110) (recur (str pre "\n") (cursor-pos reader))
@@ -965,7 +966,7 @@
             (= esc 102) (recur (str pre "\f") (cursor-pos reader))
             (= esc 117) (recur (str pre (vs-read-string-unicode reader)) (cursor-pos reader))
             (if (>= esc 48) (<= esc 55) false) (recur (str pre (vs-read-octal-escape reader esc)) (cursor-pos reader))
-            (< esc 0)   (reader-error! reader "EOF while reading string")
+            (< esc 0)   (vs.reader/reader-error! reader "EOF while reading string")
             :else       (recur (str pre (char esc)) (cursor-pos reader))))
         :else (recur acc seg)))))
 
@@ -975,7 +976,7 @@
 ;; when it is used (re-find and friends), not at read time.
 ;;
 (defn vs-read-regex [reader]
-  (regex-literal (vs-read-regex-token reader)))
+  (vs.reader/regex-literal (vs-read-regex-token reader)))
 
 ;; the regex literal's text, RAW (Clojure's reading): a backslash is kept with the byte after it, which it only keeps
 ;; from closing the literal — `#"\d+"` is the four bytes \ d + and the engine reads the escape. (Reading it through
@@ -986,9 +987,9 @@
     (loop []
       (let [b (cursor-advance-byte reader)]
         (cond
-          (< b 0)  (reader-error! reader "EOF while reading regex")
-          (= b 34) (cursor-slice reader start (- (cursor-pos reader) 1))
-          (= b 92) (if (< (cursor-advance-byte reader) 0) (reader-error! reader "EOF while reading regex") (recur))
+          (< b 0)  (vs.reader/reader-error! reader "EOF while reading regex")
+          (= b 34) (vs.reader/cursor-slice reader start (- (cursor-pos reader) 1))
+          (= b 92) (if (< (cursor-advance-byte reader) 0) (vs.reader/reader-error! reader "EOF while reading regex") (recur))
           :else    (recur))))))
 
 ;; ── Keywords, incl. ::auto-resolved ────────────────────────────────
@@ -1023,14 +1024,14 @@
       (= token "nil")   nil
       (= token "true")  true
       (= token "false") false
-      (or (= token "Infinity") (= token "##Inf"))   (float-infinity)
-      (or (= token "-Infinity") (= token "##-Inf")) (float-neg-infinity)
-      (or (= token "##NaN") (= token "NaN"))        (float-nan)
+      (or (= token "Infinity") (= token "##Inf"))   (vs.reader/float-infinity)
+      (or (= token "-Infinity") (= token "##-Inf")) (vs.reader/float-neg-infinity)
+      (or (= token "##NaN") (= token "NaN"))        (vs.reader/float-nan)
       :else
       (let [slash (.indexOf token "/")]
         (if (and (>= slash 0) (> slash 0) (< slash (- (.-length token) 1)))
-          (reader-symbol (.substring token (+ slash 1)) (.substring token 0 slash))
-          (reader-symbol token nil))))))
+          (vs.reader/reader-symbol (.substring token (+ slash 1)) (.substring token 0 slash))
+          (vs.reader/reader-symbol token nil))))))
 
 ;; ── Characters — named / \uXXXX / single ───────────────────────────
 (defn vs-advance-n [reader n]
@@ -1063,7 +1064,7 @@
 (defn vs-unicode-char? [reader]
   (and (= (cursor-peek-byte reader) 117)           ;; u (a hit ⇒ not at end)
        (>= (cursor-peek-byte reader 4) 0)          ;; 4 more chars exist (pos+5 ≤ len)
-       (vs-hex4? (cursor-slice reader (+ (cursor-pos reader) 1) (+ (cursor-pos reader) 5)))))
+       (vs-hex4? (vs.reader/cursor-slice reader (+ (cursor-pos reader) 1) (+ (cursor-pos reader) 5)))))
 
 (defn vs-read-char-unicode [reader]
   (cursor-advance-byte reader)                     ;; consume the u
@@ -1089,14 +1090,14 @@
     (if (and (> n 1) (vs-utf8-cont? reader n))
       (let [start (cursor-pos reader)]
         (vs-advance-n reader n)
-        (cursor-slice reader start (cursor-pos reader)))
-      (cursor-advance reader))))
+        (vs.reader/cursor-slice reader start (cursor-pos reader)))
+      (vs.reader/cursor-advance reader))))
 
 (defn vs-read-char-uhex [reader]                  ;; \uXXXX — the char of the code point, a lone surrogate included
   (cursor-advance-byte reader)                     ;; consume the u
   (let [start (cursor-pos reader)]
     (vs-advance-n reader 4)
-    (vs.core/rt-char-of-code (long (vs-parse-radix (cursor-slice reader start (cursor-pos reader)) 16)))))
+    (vs.core/rt-char-of-code (long (vs-parse-radix (vs.reader/cursor-slice reader start (cursor-pos reader)) 16)))))
 
 ;; \oNNN — an octal char, one to three octal digits up to 0377, as Clojure's reader reads it; `\o` with no digit after
 ;; it is the char o
@@ -1111,7 +1112,7 @@
         (cursor-advance-byte reader)
         (recur (+ k 1) (+ (* v 8) d)))
       (if (> v 255)
-        (reader-error! reader "Octal escape sequence must be in range [0, 377].")
+        (vs.reader/reader-error! reader "Octal escape sequence must be in range [0, 377].")
         (vs.core/rt-char-of-code v)))))
 
 ;; a character literal is a CHAR (UP1 A1 — keywords, chars and strings are distinct types): the char block of
@@ -1119,7 +1120,7 @@
 (defn vs-read-char [reader]
   (cursor-advance-byte reader)
   (if (cursor-at-end? reader)
-    (reader-error! reader "Unexpected EOF after \\")
+    (vs.reader/reader-error! reader "Unexpected EOF after \\")
     (cond
       (vs-named-char reader "newline") (vs.core/rt-char-of-code 10)
       (vs-named-char reader "return") (vs.core/rt-char-of-code 13)
@@ -1136,9 +1137,9 @@
                   (not (or (= b 32) (= b 9) (= b 13) (= b 10) (= b 44) (= b 41)
                            (= b 93) (= b 125) (= b 59) (= b 34)))
                   (not (vs-unicode-char? reader)))))
-      (reader-error! reader
+      (vs.reader/reader-error! reader
                      (str "Invalid unicode escape: " (char 92) "u"
-                          (cursor-slice reader (+ (cursor-pos reader) 1)
+                          (vs.reader/cursor-slice reader (+ (cursor-pos reader) 1)
                                         (+ (cursor-pos reader) 5))))
       (vs-unicode-char? reader) (vs-read-char-uhex reader)
       (vs-octal-char? reader) (vs-read-char-octal reader)
@@ -1315,34 +1316,34 @@
   (let [body    (__vs-toJsForm (vs-read-list reader))
         _       (vs-check-arg-literals body)
         max-arg (vs-find-max-arg body)
-        fixed   (loop [i 1 arr (reader-accum-new)]
+        fixed   (loop [i 1 arr (vs.reader/reader-accum-new)]
                   (if (<= i max-arg)
-                    (recur (+ i 1) (reader-accum-push arr (reader-symbol (str "%" i) nil)))
+                    (recur (+ i 1) (vs.reader/reader-accum-push arr (vs.reader/reader-symbol (str "%" i) nil)))
                     arr))
-        args    (make-vector
+        args    (vs.reader/make-vector
                   (if (vs-has-rest-arg? body)
-                    (reader-accum-push (reader-accum-push fixed (reader-symbol "&" nil))
-                                       (reader-symbol "%&" nil))
+                    (vs.reader/reader-accum-push (vs.reader/reader-accum-push fixed (vs.reader/reader-symbol "&" nil))
+                                       (vs.reader/reader-symbol "%&" nil))
                     fixed))
         ;; bare `%` → wrap the body in `(let [% %1] …)` rather than rewriting
         ;; it in place (see the header): both spellings bind arg 1, and the
         ;; body form itself is passed through untouched.
         body2   (if (vs-has-bare-percent? body)
-                  (make-list
-                    (reader-accum-push
-                      (reader-accum-push
-                        (reader-accum-push (reader-accum-new) (reader-symbol "let" nil))
-                        (make-vector
-                          (reader-accum-push
-                            (reader-accum-push (reader-accum-new) (reader-symbol "%" nil))
-                            (reader-symbol "%1" nil))))
+                  (vs.reader/make-list
+                    (vs.reader/reader-accum-push
+                      (vs.reader/reader-accum-push
+                        (vs.reader/reader-accum-push (vs.reader/reader-accum-new) (vs.reader/reader-symbol "let" nil))
+                        (vs.reader/make-vector
+                          (vs.reader/reader-accum-push
+                            (vs.reader/reader-accum-push (vs.reader/reader-accum-new) (vs.reader/reader-symbol "%" nil))
+                            (vs.reader/reader-symbol "%1" nil))))
                       body))
                   body)]
     ;; forward push chain → (fn args body).
-    (make-list
-      (reader-accum-push
-        (reader-accum-push
-          (reader-accum-push (reader-accum-new) (reader-symbol "fn" nil))
+    (vs.reader/make-list
+      (vs.reader/reader-accum-push
+        (vs.reader/reader-accum-push
+          (vs.reader/reader-accum-push (vs.reader/reader-accum-new) (vs.reader/reader-symbol "fn" nil))
           args)
         body2))))
 
@@ -1351,10 +1352,10 @@
   (cursor-advance-byte reader)
   (let [token (vs-read-token reader)]
     (cond
-      (= token "Inf")  (float-infinity)
-      (= token "-Inf") (float-neg-infinity)
-      (= token "NaN")  (float-nan)
-      :else (reader-error! reader (str "Unknown symbolic value: ##" token)))))
+      (= token "Inf")  (vs.reader/float-infinity)
+      (= token "-Inf") (vs.reader/float-neg-infinity)
+      (= token "NaN")  (vs.reader/float-nan)
+      :else (vs.reader/reader-error! reader (str "Unknown symbolic value: ##" token)))))
 
 ;; ── #inst — RFC-3339-subset parse in .vs → {_type:'inst', ms} ─────
 ;; Grammar: YYYY-MM-DD(THH:MM(:SS(.f+)?)?(Z|[+-]HH:MM)?)? — absent offset
@@ -1404,7 +1405,7 @@
                       doe (+ (- (+ (* yoe 365) (instant-divide yoe 4)) (instant-divide yoe 100)) doy)]
                   (- (+ (* era 146097) doe) 1011662)))
 (defn- instant-field-end [form i] (loop [j i] (if (and (< j (.-length form)) (instant-digits? form j (+ j 1))) (recur (+ j 1)) j)))
-(defn- instant-error [reader form] (reader-error! reader (str "Invalid #inst: " form)))
+(defn- instant-error [reader form] (vs.reader/reader-error! reader (str "Invalid #inst: " form)))
 
 ;; ── #inst "…" read as Clojure reads it (UP1 D5) ─────────────────────────────────────────────────────────────────
 ;; Clojure's default reader for #inst is clojure.instant/read-instant-date. Its grammar, matched whole:
@@ -1472,13 +1473,13 @@
 (defn- inst-long [ms] (long ms))
 (defn vs-read-inst [reader s]
   (if (or (not (js-string? s)) (reader-symbol? s) (reader-keyword? s))
-    (reader-error! reader (str "#inst takes a string: " s))
+    (vs.reader/reader-error! reader (str "#inst takes a string: " s))
     (let [n (vs.core/byte-count s)
           r (if (and (>= n 4) (instant-digits? s 0 4))
               (inst-scan s n 4 1 [(vs-parse-digits (vs.core/byte-subs s 0 4))])
               nil)]
       (if (nil? r)
-        (reader-error! reader (str "Unrecognized date/time syntax: " s))
+        (vs.reader/reader-error! reader (str "Unrecognized date/time syntax: " s))
         (let [f  (nth r 0)
               z  (nth r 1)
               y  (nth f 0)
@@ -1492,22 +1493,22 @@
               zh (nth z 1)
               zm (nth z 2)]
           (cond
-            (or (< mo 1) (> mo 12)) (reader-error! reader "failed: (<= 1 months 12)")
+            (or (< mo 1) (> mo 12)) (vs.reader/reader-error! reader "failed: (<= 1 months 12)")
             (or (< d 1) (> d (inst-month-days mo y)))
-            (reader-error! reader "failed: (<= 1 days (days-in-month months (leap-year? years)))")
-            (> h 23) (reader-error! reader "failed: (<= 0 hours 23)")
-            (> mi 59) (reader-error! reader "failed: (<= 0 minutes 59)")
-            (> sc (if (= mi 59) 60 59)) (reader-error! reader "failed: (<= 0 seconds (if (= minutes 59) 60 59))")
-            (> zh 23) (reader-error! reader "failed: (<= 0 offset-hours 23)")
-            (> zm 59) (reader-error! reader "failed: (<= 0 offset-minutes 59)")
+            (vs.reader/reader-error! reader "failed: (<= 1 days (days-in-month months (leap-year? years)))")
+            (> h 23) (vs.reader/reader-error! reader "failed: (<= 0 hours 23)")
+            (> mi 59) (vs.reader/reader-error! reader "failed: (<= 0 minutes 59)")
+            (> sc (if (= mi 59) 60 59)) (vs.reader/reader-error! reader "failed: (<= 0 seconds (if (= minutes 59) 60 59))")
+            (> zh 23) (vs.reader/reader-error! reader "failed: (<= 0 offset-hours 23)")
+            (> zm 59) (vs.reader/reader-error! reader "failed: (<= 0 offset-minutes 59)")
             :else
             (let [local (+ (* (instant-days y mo d) 86400000)
                            (+ (* h 3600000) (+ (* mi 60000) (+ (* sc 1000) ms))))
                   utc   (- local (* zs (+ (* zh 3600000) (* zm 60000))))]
               (__vs-makeMap reader
-                (reader-accum-push
-                  (reader-accum-push
-                    (reader-accum-push (reader-accum-push (reader-accum-new) (reader-keyword "vs-type" nil))
+                (vs.reader/reader-accum-push
+                  (vs.reader/reader-accum-push
+                    (vs.reader/reader-accum-push (vs.reader/reader-accum-push (vs.reader/reader-accum-new) (reader-keyword "vs-type" nil))
                                        "java.util.Date")
                     (reader-keyword "millis" nil))
                   (inst-long utc))))))))))
@@ -1517,9 +1518,9 @@
 ;; i32-safe (days, tod-ms) pair becomes the epoch ms exactly once.
 (defn- inst-literal [reader dnum tod]
   (__vs-makeMap reader
-    (reader-accum-push
-      (reader-accum-push
-        (reader-accum-push (reader-accum-push (reader-accum-new) (reader-keyword "vs-type" nil))
+    (vs.reader/reader-accum-push
+      (vs.reader/reader-accum-push
+        (vs.reader/reader-accum-push (vs.reader/reader-accum-push (vs.reader/reader-accum-new) (reader-keyword "vs-type" nil))
                            "java.util.Date")
         (reader-keyword "millis" nil))
       (inst-long (+ (* dnum 86400000) tod)))))
@@ -1609,17 +1610,17 @@
       (= tag "uuid")
       (if (js-string? form)
         ;; forward push chain → (uuid form).
-        (make-list (reader-accum-push
-                         (reader-accum-push (reader-accum-new) (reader-symbol "uuid" nil))
+        (vs.reader/make-list (vs.reader/reader-accum-push
+                         (vs.reader/reader-accum-push (vs.reader/reader-accum-new) (vs.reader/reader-symbol "uuid" nil))
                          form))
         form)
-      (= tag "js") (reader-error! reader "#js is not supported (no JavaScript host on this runtime)")
+      (= tag "js") (vs.reader/reader-error! reader "#js is not supported (no JavaScript host on this runtime)")
       :else
       ;; forward push chain → (tagged-literal :tag form).
-      (make-list
-        (reader-accum-push
-          (reader-accum-push
-            (reader-accum-push (reader-accum-new) (reader-symbol "tagged-literal" nil))
+      (vs.reader/make-list
+        (vs.reader/reader-accum-push
+          (vs.reader/reader-accum-push
+            (vs.reader/reader-accum-push (vs.reader/reader-accum-new) (vs.reader/reader-symbol "tagged-literal" nil))
             (reader-keyword tag nil))
           form)))))
 
@@ -1643,7 +1644,7 @@
 
 (defn vs-cond-require-paren [reader]
   (if (not (= (cursor-peek-byte reader) 40))       ;; (
-    (reader-error! reader "Reader conditional must be a list")
+    (vs.reader/reader-error! reader "Reader conditional must be a list")
     (cursor-advance-byte reader)))
 
 ;; THE MODE of a reader conditional's read (UP1 finish unit 4). nil — the compiler's read of a source: the branch of the
@@ -1673,9 +1674,9 @@
     (let [feature (form-nth pairs i)
           form    (form-nth pairs (+ i 1))]
       (if (and (reader-keyword? feature) (rc-feature? (name feature)))
-        (if splicing (splice-wrap form) form)
+        (if splicing (vs.reader/splice-wrap form) form)
         (vs-cond-select reader pairs splicing (+ i 2))))
-    (skip-sentinel)))
+    (vs.reader/skip-sentinel)))
 
 ;; THE SELECTING READ (the compiler's read and :allow), Clojure's ConditionalReader: the pairs are read in turn, each
 ;; feature live and each form under rc-suppress unless it is the first branch selected, so an unselected branch's tags
@@ -1690,12 +1691,12 @@
       (do
         (vs-skip-whitespace reader)
         (cond
-          (cursor-at-end? reader) (eof-error! reader ")")
+          (cursor-at-end? reader) (vs.reader/eof-error! reader ")")
           (= (cursor-peek-byte reader) 41)                 ;; )
             (do (cursor-advance-byte reader)
                 (if (= 1 (bit-and n 1))
-                  (reader-error! reader "read-cond requires an even number of forms.")
-                  (if found (if splicing (splice-wrap picked) picked) (skip-sentinel))))
+                  (vs.reader/reader-error! reader "read-cond requires an even number of forms.")
+                  (if found (if splicing (vs.reader/splice-wrap picked) picked) (vs.reader/skip-sentinel))))
           (= 0 (bit-and n 1))
             (let [f (vs-read-form reader)]
               (if (or (eof-sentinel? f) (skip-sentinel? f))
@@ -1713,16 +1714,16 @@
 
 (defn vs-cond-result [reader pairs0 splicing]
   (let [mode (deref rc-mode)
-        pairs (make-list pairs0)]
+        pairs (vs.reader/make-list pairs0)]
     (if (= 1 (bit-and (form-count pairs) 1))
-      (reader-error! reader "read-cond requires an even number of forms.")
+      (vs.reader/reader-error! reader "read-cond requires an even number of forms.")
       (cond
         (= mode "throw") (throw (vs.core/prog-h-throwable "java.lang.RuntimeException" "Conditional read not allowed"))
         (= mode "preserve")
-          (make-list
-            (reader-accum-push
-              (reader-accum-push
-                (reader-accum-push (reader-accum-new) (reader-symbol "--rc" "vs.reader"))
+          (vs.reader/make-list
+            (vs.reader/reader-accum-push
+              (vs.reader/reader-accum-push
+                (vs.reader/reader-accum-push (vs.reader/reader-accum-new) (vs.reader/reader-symbol "--rc" "vs.reader"))
                 pairs)
               splicing))
         :else (vs-cond-select reader pairs splicing 0)))))
@@ -1800,14 +1801,14 @@
 ;; safe (see the fence above).
 (defn meta-kw-true [kw]
   (__vs-makeMap nil
-    (reader-accum-push (reader-accum-push (reader-accum-new) kw) true)))
+    (vs.reader/reader-accum-push (vs.reader/reader-accum-push (vs.reader/reader-accum-new) kw) true)))
 
 ;; meta-tag — `^Tag` metadata shorthand → the map {:tag Tag}. Same
 ;; two-push shape.
 (defn meta-tag [tag]
   (__vs-makeMap nil
-    (reader-accum-push
-      (reader-accum-push (reader-accum-new) (reader-keyword "tag" nil))
+    (vs.reader/reader-accum-push
+      (vs.reader/reader-accum-push (vs.reader/reader-accum-new) (reader-keyword "tag" nil))
       tag)))
 
 ;; odd-len — is this array's length odd?
@@ -1838,7 +1839,7 @@
 ;; grounding nameable from any ns — the qualified call compiles
 ;; member-to-member, and no new bridge or row is needed.
 (defn form-list-of [items]
-  (make-list items))
+  (vs.reader/make-list items))
 
 ;; ── The reader's mint vocabulary as named members ─────────────────
 ;;
@@ -1866,7 +1867,7 @@
 ;; shadow core `name`.
 ;;
 (defn sym-of [nm ns]
-  (reader-symbol nm ns))
+  (vs.reader/reader-symbol nm ns))
 
 ;; The 'list'-FORM member is `form-list-of` (above): one name for every
 ;; consumer.
@@ -1882,7 +1883,7 @@
 ;; member. (ir.vs settles the same question for `ir-refs-vec`: the
 ;; children rep is the FORM block.)
 (defn form-vec-of [items]
-  (make-vector items))
+  (vs.reader/make-vector items))
 
 ;; There is no reader member for symbol interning. Interning is not
 ;; reader vocabulary — reader.vs interns nothing — and the body already
@@ -1921,5 +1922,5 @@
     (if (< b 0)
       nil
       (let [i (+ (cursor-pos reader) off)]
-        (cursor-slice reader i (+ i 1))))))
+        (vs.reader/cursor-slice reader i (+ i 1))))))
 ;; ── end cursor-peek ──

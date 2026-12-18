@@ -3444,3 +3444,12 @@ changes either way.
   room for 16,384 leaf relocations and falls back past it, after which no relocated leaf's text is known. This pair has
   27,683 globals and 26,917 data segments (the installed pair: 10,447 and 9,682): the eager statements' leaves. The
   room is now the template's global count (`$lk_init_inline`, boot.vs). Not built when written: the seventh run.
+- **The seventh run** (3:47 – 4:08 PM ET, `ee2e6bd3f50`): linked `ea4e81ec7a801627`, and the land's walk passed,
+  `E 21051 992459 0 0`, the first pair of this lineage to. Then `SPEED-GATE: UNMEASURED — the new pair cannot compile
+  the probe`: its compile answered `X 1 0 1201 vs.reader/cursor-slice`. N.6 item 2's rewrite (the table above: six
+  files, 595 names) left out reader.vs and ir.vs. Their declares of names the link serves were still there, and
+  Clojure's `declare` makes a Var with no root. Done now with a scratch token scanner written to the rule above:
+  reader.vs 24 names at 204 sites, ir.vs 9 names at 24 sites, no site inside a quote, every site a call head; no other
+  source under `src/vs` declares a name it does not define. The twelve kernel arms the fourth run's commit left
+  untraced (bigl, decf, loopbudget, qcolltag, ratl, rgxl, splu, splw, strget, tagf …) were these declares' Vars.
+  Not built when written: the eighth run.

@@ -74,8 +74,8 @@
 ;; binds their call sites to name-throwing stubs (TRIP!vs.ir/* in its names file) — dead
 ;; port-era helpers whose arms never run. Declaring them states exactly that: the vars
 ;; exist, no definition is coming, and a call still throws by name, as before.
-(declare reader-accum-new reader-accum-push
-  ir-fn-meta quote-coll-tag host-type-of type-def-get loop-budget string-local-get string-slab-get)
+;; Unit N (N.6 item 2, done here on 2026-12-18): the nine are no longer declared; each is spelled `vs.ir/<name>` at
+;; its 24 sites, as reader.vs's 24 are (its note at the same place says why).
 
 (defn smoke-ir [] 42)
 
@@ -142,9 +142,9 @@
 ;; accumulator, exactly what map-array's consumers read (form-count / form-nth) and finalize
 ;; (ir-refs-vec = vs.reader/form-list-of).
 (defn map-form [arr f]
-  (loop [i 0 acc (reader-accum-new)]
+  (loop [i 0 acc (vs.ir/reader-accum-new)]
     (if (< i (form-count arr))
-      (recur (+ i 1) (reader-accum-push acc (f (form-nth arr i))))
+      (recur (+ i 1) (vs.ir/reader-accum-push acc (f (form-nth arr i))))
       acc)))
 
 ;; vs-emit-children maps vs-emit-ir-inner over an analyzed children list —
@@ -227,7 +227,7 @@
 (defn vs-emit-single-fn [analyzed outer-self-slot]
   (__vs-irFnCreate (__vs-irFnParams analyzed)
                    (vs-emit-ir-inner (.-body analyzed))
-                   (ir-fn-meta analyzed outer-self-slot)))
+                   (vs.ir/ir-fn-meta analyzed outer-self-slot)))
 
 (defn vs-emit-fn [analyzed]
   (if (.-multi analyzed)
@@ -317,7 +317,7 @@
     (__vs-qIsTaggedFloat form) (__vs-qFloatMarker form)
     (quote-not-object? form)     form
     (quote-keyword-or-symbol? form)     form
-    (quote-array? form)       (quote-coll-wrap (quote-coll-tag form)
+    (quote-array? form)       (quote-coll-wrap (vs.ir/quote-coll-tag form)
                                  (map-form form (fn [x] (vs-encode-quoted-form x))))
     :else                      form))
 
@@ -523,20 +523,20 @@
 ;; irGet: isRef guard -> typeOf -> registry match -> td.get(node, field).
 (defn vs-ir-get [node field]
   (if (ref-instance? node)
-    (let [td (__vs-irTdFind (host-type-of node))]
-      (if td (type-def-get td node field) nil))
+    (let [td (__vs-irTdFind (vs.ir/host-type-of node))]
+      (if td (vs.ir/type-def-get td node field) nil))
     nil))
 
 ;; irTypeName: isRef guard -> typeOf -> registry name.
 (defn vs-ir-type-name [node]
   (if (ref-instance? node)
-    (__vs-irTypeNameByType (host-type-of node))
+    (__vs-irTypeNameByType (vs.ir/host-type-of node))
     nil))
 
 ;; irFnZone: only IRFn nodes carry a zone; read it off the meta map.
 (defn vs-ir-fn-zone [node]
   (if (ref-instance? node)
-    (if (= (host-type-of node) (__vs-irFnTypeId))
+    (if (= (vs.ir/host-type-of node) (__vs-irFnTypeId))
       (let [meta (__vs-irFnGetMeta node)]
         (if (ref-instance? meta)
           (let [zone (get meta "zone")]
@@ -547,7 +547,7 @@
 
 ;; irLoopBudget: the ^{:budget N} side value carried on the IRLoop node.
 (defn vs-ir-loop-budget [node]
-  (if node (loop-budget node) nil))
+  (if node (vs.ir/loop-budget node) nil))
 
 ;; ── float bit-casts (irreducible — thin wrappers, core.vs pattern) ──
 (defn vs-float64-to-int32-pair [f]  (__vs-f64ToI32Pair f))
@@ -636,10 +636,10 @@
 
 ;; lookupString: local hot cache, else slab fallback.
 (defn vs-lookup-string [id]
-  (let [local (string-local-get id)]
+  (let [local (vs.ir/string-local-get id)]
     (if (defined? local)
       local
-      (string-slab-get id))))
+      (vs.ir/string-slab-get id))))
 
 (defn vs-reset-string-table [] (__vs-stringTableReset))
 
@@ -775,11 +775,11 @@
 ;; is the same loud kept-import wall the other u.mp sites carry. The
 ;; empty-bindings case is fully native (an empty 'list' FORM block).
 (defn emit-bindings-raw [bindings emittedInits]
-  (loop [i 0 acc (reader-accum-new)]
+  (loop [i 0 acc (vs.ir/reader-accum-new)]
     (if (< i (form-count bindings))
       (recur (+ i 1)
-             (reader-accum-push
-               (reader-accum-push acc
+             (vs.ir/reader-accum-push
+               (vs.ir/reader-accum-push acc
                  (ir-local-create (.-slot (form-nth bindings i))))
                (form-nth emittedInits i)))
       (ir-refs-vec acc))))
@@ -796,10 +796,10 @@
 (defn emit-catches-raw [catches emittedBodies]
   (if catches
     (if (> (form-count catches) 0)
-      (loop [i 0 acc (reader-accum-new)]
+      (loop [i 0 acc (vs.ir/reader-accum-new)]
         (if (< i (form-count catches))
           (recur (+ i 1)
-                 (reader-accum-push acc
+                 (vs.ir/reader-accum-push acc
                    (ir-catch-create (.-bindSlot (form-nth catches i))
                                        (form-nth emittedBodies i))))
           (ir-refs-vec acc)))
@@ -827,7 +827,7 @@
     (__vs-irFnCreate 0 (ir-refs-vec arityNodes) nil)
     (__vs-irFnCreate 0 (ir-refs-vec arityNodes)
                      (vs.reader-host/makeMap
-                       (reader-accum-push (reader-accum-push (reader-accum-new) "selfSlot") selfSlot)))))
+                       (vs.ir/reader-accum-push (vs.ir/reader-accum-push (vs.ir/reader-accum-new) "selfSlot") selfSlot)))))
 
 ;; quote-coll-wrap — the encoded-quote collection wrapper {t tag, i items}:
 ;; a STRING-keyed 'map ' record (the `vs.reader-host/makeMap` re-brand over
@@ -843,7 +843,7 @@
 ;; (CLAUDE.md rule 11), so it is safe on any worker.
 (defn quote-coll-wrap [tag items]
   (vs.reader-host/makeMap
-    (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-new) "t") tag) "i") items)))
+    (vs.ir/reader-accum-push (vs.ir/reader-accum-push (vs.ir/reader-accum-push (vs.ir/reader-accum-push (vs.ir/reader-accum-new) "t") tag) "i") items)))
 
 ;; ── the hash buffer, native ──────────────────────────────────────────
 ;;
