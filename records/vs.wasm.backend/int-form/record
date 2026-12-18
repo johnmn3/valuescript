@@ -2,16 +2,14 @@ vs-record 1
 name vs.wasm.backend/int-form
 source src/vs/wasm/backend.vs
 span sha256:5a635396b85b286b3315f39ec919533a1202277797d819bc72fef4510cb174cc 351
-module fn fn.wasm sha256:c725d5cb8a713021dc18dcd87a9c20161160b876b765b419f4f1fe68fc3a79ec 1017 kind=1
+module fn fn.wasm sha256:baef50c613c863f8d6ba2a36b0aa7532799da788ef55422a2e9779ae67121a03 937 kind=1
 leaf fn 0 "greater-or-equal"
 leaf fn 1 "less-than"
 leaf fn 2 "values-equal"
 leaf fn 3 "\x01wasm\x00bit-xor"
 leaf fn 4 "vs.compiler-utils/dsl-list3"
-leaf fn 5 "vs.core/rt-lng-bits"
-typed 0 long>any fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.wasm.backend/int-form" ["n"] [1 :if [2 :let "and__0" [3 :any "no-axiom >="] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom <"] [8 :if [9 :var "and__1"] [10 :any "no-axiom ="] [11 :var "and__1"]]] [12 :var "and__0"]]] [13 :call "vs.compiler-utils/dsl-list3" [14 :any "op quote"] [15 :any "no-axiom bit-or"] [16 :const 1]] [17 :var "n"]]]
 cost none :any 3
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

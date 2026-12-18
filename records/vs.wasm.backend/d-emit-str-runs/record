@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-str-runs
 source src/vs/wasm/backend.vs
 span sha256:c07d3bfabab62f161f1596fff251ace69c66eeb740bd811063c447714fc89b45 834
-module fn fn.wasm sha256:6254d1697246f336dd545f46e27ddbab5479b76ff4013d606c938f1e19fcece6 2059 kind=1
+module fn fn.wasm sha256:83962f61a586575a0bb65ae5459af436d0c3a2d450682e4cff0981f6d5f2df9c 1964 kind=1
 module clo-b310a7b53ad9ff79 clo-b310a7b53ad9ff79.wasm sha256:96f81cd6f39aa590609c1ab6e212f10b23e7c2ce44aa7a2722c9942a1d92e706 487 kind=1 cid=clo-b310a7b53ad9ff79 capc=4 argc=1
 leaf fn 0 "vs.core/rt-scat"
 leaf fn 1 "vs.jit-wasm/wasm-intern-str"
@@ -28,14 +28,12 @@ leaf fn 20 "vs.compiler-utils/dsl-list*"
 leaf fn 21 "vs.compiler-utils/dsl-list2"
 leaf fn 22 "vs.wasm.backend/host-type"
 leaf fn 23 "vs.compiler-utils/pair"
-leaf fn 24 "vs.core/rt-lng-bits"
 leaf clo-b310a7b53ad9ff79 0 "vs.wasm.backend/d-host-operand-c"
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
-typed 0 any,any,any,any,any,long>any fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.wasm.backend/d-emit-str-runs" ["cx" "node" "env" "noff" "argc" "w"] [1 :let "cat" [2 :call "vs.jit-wasm/wasm-intern-str" [3 :const :other]] [4 :any "op do"]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

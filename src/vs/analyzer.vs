@@ -24505,7 +24505,11 @@
                             (form-vec (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-new) (vs-analyze-child t scope ns opts 1))
                                                                            (vs-analyze-child (form-nth form 2) scope ns opts 2))
                                                          (make-literal-node (if (= m "indexOf") 0 2147483647)))))
-            (make-interop-node m (vs-analyze-child t scope ns opts 1) (vs-analyze-children form scope ns opts 2 true)))
+            ;; K6: any other receiver is the reflector's (vs.interop/invoke): a vector's or a seq's indexOf is
+            ;; java.util.List's (clojure.lang.APersistentVector, ASeq). The host leg serves a string only, so it
+            ;; RUN-TRIPped one. MEASURED before (2026-12-18, a probe program on the program's core): `(.indexOf [1 2 3] 2)`
+            ;; read `RUN-TRIP form 9463 indexOf`, as usermanager's POST /user/save did (run 40)
+            (java-invoke-node m form scope ns opts))
           :else
           (make-interop-node m (vs-analyze-child t scope ns opts 1) (vs-analyze-children form scope ns opts 2 true))))
       (vs-analyze (make-list (accumulator-3 (reader-symbol "let")

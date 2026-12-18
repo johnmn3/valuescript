@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-strfn-concat
 source src/vs/wasm/backend.vs
 span sha256:1cc1e8b0a7dc5a97dffcad2431803d51d97a4b7cda40d08c64fbdae59d153065 469
-module fn fn.wasm sha256:eb35de229050e00e8644c859b9c32e6944ea91a7182b29915a1f7ff3b9f707d6 1269 kind=1
+module fn fn.wasm sha256:13764da0134bbc9e53855080ac264f7ef86fe6291701bd02ea0af85408cf2d67 1177 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/str-fi"
 leaf fn 2 "vs.wasm.backend/d-host-operand-c"
@@ -11,13 +11,11 @@ leaf fn 4 "vs.wasm.backend/d-emit-strfn-concat"
 leaf fn 5 "vs.compiler-utils/dsl-list2"
 leaf fn 6 "vs.wasm.backend/callee"
 leaf fn 7 "vs.compiler-utils/dsl-list*"
-leaf fn 8 "vs.core/rt-lng-bits"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
-typed 0 any,any,any,long,any>any fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.wasm.backend/d-emit-strfn-concat" ["cx" "node" "env" "i" "argc"] [1 :call "vs.wasm.backend/call-fi" [2 :var "cx"] [3 :any "no-axiom +"] [4 :call "vs.compiler-utils/dsl-list2" [5 :call "vs.wasm.backend/d-host-operand" [6 :var "cx"] [7 :call "vs.jit-wasm/call-arg" [8 :var "node"] [9 :var "i"]] [10 :var "env"]] [11 :if [12 :any "no-axiom ="] [13 :call "vs.wasm.backend/d-host-operand" [14 :var "cx"] [15 :call "vs.jit-wasm/call-arg" [16 :var "node"] [17 :any "no-axiom +"]] [18 :var "env"]] [19 :call "vs.wasm.backend/d-emit-strfn-concat" [20 :var "cx"] [21 :var "node"] [22 :var "env"] [23 :any "no-axiom +"] [24 :var "argc"]]]]]]
 cost none :any 3
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

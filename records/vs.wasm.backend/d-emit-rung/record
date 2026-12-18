@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-rung
 source src/vs/wasm/backend.vs
 span sha256:5482f3a1d93c5aa8ba8217762cab96c91dd95ff40471d455de2484a5c688a022 1960
-module fn fn.wasm sha256:8f0f12307d5c83a9c34c9afb427f035bae59e7c8d550eb47eb4e03fe2f5f0f55 4793 kind=1
+module fn fn.wasm sha256:b38df92fdbfd9b40e65cd8171e79df78a3f5001e4fff4e96135c0b039dc5db84 4704 kind=1
 leaf fn 0 "vs.jit-wasm/w5-rung-mt"
 leaf fn 1 "values-equal"
 leaf fn 2 "\x01wasm\x00i64-extend-i32-s"
@@ -48,15 +48,13 @@ leaf fn 41 "vs.wasm.backend/d-emit-loop-at"
 leaf fn 42 "vs.compiler-utils/pair-form"
 leaf fn 43 "w5-emit-rung: a node the rung does not carry"
 leaf fn 44 "w5-emit-rung: the operand's class is not the target's"
-leaf fn 45 "vs.core/rt-lng-bits"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/int-form
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/vt-kw
-typed 0 any,any,any,long>any fn$t0
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "vs.wasm.backend/d-emit-rung" ["cx" "node" "env" "target"] [1 :if [2 :any "no-axiom ="] [3 :let "tn" [4 :call "vs.jit-wasm/ir-type-key" [5 :var "node"]] [6 :if [7 :any "no-axiom ="] [8 :call "vs.compiler-utils/dsl-list2" [9 :any "op quote"] [10 :call "vs.wasm.backend/int-form" [11 :call "vs.jit-wasm/ir-lit-int" [12 :var "node"]]]] [13 :if [14 :any "no-axiom ="] [15 :call "vs.wasm.backend/lsym" [16 :call "vs.jit-wasm/w5-rung-local-index" [17 :call "vs.wasm.backend/cx-mb" [18 :var "cx"]] [19 :var "node"] [20 :var "env"]]] [21 :if [22 :any "no-axiom ="] [23 :call "vs.wasm.backend/d-rung-call" [24 :var "cx"] [25 :var "node"] [26 :var "env"]] [27 :if [28 :let "and__0" [29 :any "no-axiom ="] [30 :if [31 :var "and__0"] [32 :call "vs.jit-wasm/w5-charcode-dispatch-str?" [33 :var "node"] [34 :var "env"]] [35 :var "and__0"]]] [36 :call "vs.wasm.backend/d-rung-charcode" [37 :var "cx"] [38 :call "vs.jit-wasm/ir-if-else" [39 :var "node"]] [40 :var "env"]] [41 :if [42 :any "no-axiom ="] [43 :call "vs.compiler-utils/dsl-list6" [44 :any "op quote"] [45 :const :other] [46 :call "vs.wasm.backend/vt-kw" [47 :call "vs.jit-wasm/w6-valtype" [48 :var "target"]]] [49 :call "vs.wasm.backend/d-emit-test" [50 :var "cx"] [51 :call "vs.jit-wasm/ir-if-test" [52 :var "node"]] [53 :var "env"]] [54 :if [55 :call "vs.jit-wasm/w5-rung-noret?" [56 :call "vs.jit-wasm/ir-if-then" [57 :var "node"]]] [58 :call "vs.wasm.backend/d-rung-noret" [59 :var "cx"] [60 :call "vs.jit-wasm/ir-if-then" [61 :var "node"]] [62 :var "env"]] [63 :if [64 :any "no-axiom ="] [65 :call "vs.wasm.backend/d-emit-rung" [66 :var "cx"] [67 :call "vs.jit-wasm/ir-if-then" [68 :var "node"]] [69 :var "env"] [70 :var "target"]] [71 :call "vs.wasm.backend/d-rung-boxed-long" [72 :var "cx"] [73 :call "vs.jit-wasm/ir-if-then" [74 :var "node"]] [75 :var "env"]]]] [76 :if [77 :call "vs.jit-wasm/w5-rung-noret?" [78 :call "vs.jit-wasm/ir-if-else" [79 :var "node"]]] [80 :call "vs.wasm.backend/d-rung-noret" [81 :var "cx"] [82 :call "vs.jit-wasm/ir-if-else" [83 :var "node"]] [84 :var "env"]] [85 :call "vs.wasm.backend/d-emit-rung" [86 :var "cx"] [87 :call "vs.jit-wasm/ir-if-else" [88 :var "node"]] [89 :var "env"] [90 :var "target"]]]] [91 :if [92 :any "no-axiom ="] [93 :call "vs.wasm.backend/d-rung-let" [94 :var "cx"] [95 :var "node"] [96 :var "env"] [97 :var "target"]] [98 :if [99 :any "no-axiom ="] [100 :call "vs.wasm.backend/d-rung-charcode" [101 :var "cx"] [102 :var "node"] [103 :var "env"]] [104 :if [105 :any "no-axiom ="] [106 :call "vs.compiler-utils/pair-form" [107 :call "vs.wasm.backend/d-emit-loop-at" [108 :var "cx"] [109 :var "node"] [110 :var "env"] [111 :var "target"]]] [112 :call "vs.wasm.backend/gap!" [113 :const :other]]]]]]]]]]] [114 :call "vs.wasm.backend/gap!" [115 :const :other]]]]
 cost none :any 2
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

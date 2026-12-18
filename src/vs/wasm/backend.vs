@@ -4429,13 +4429,23 @@
   "w5-emit-spread: a call wider than the frame's call-direct slots — the arguments conj'd in order onto one kernel
    vector (vec_create, then vec_conj_off each), then u.d1 over it with the site's leaf \"S &N\" -> [form mt].
    Under THE SESSION's exec (a record it loads, and dumps for the program's link): `(apply S <the vector>)` — u.d2 of
-   `apply` over S's value read by its CONSTANT name, `(make-fn-value S)` through u.d1, the shape THE LINK reads as a fn
-   value by name (boot.vs $lk_dsite rule (2)). The session's runtime once answered the \"S &N\" leaf itself (program-runtime
+   `apply` over S's value read by its CONSTANT name, `(lookup-value S)` through u.d1: what S's Var holds, else S's fn
+   value by name — the read `(let [g S] (g a …))` makes, so a wide call of a name and a wide call through a local of it
+   are one call. K6: it was `(make-fn-value S)`, which THE LINK writes as S's named row (boot.vs $lk_dsite rule (2)): the
+   row calls S by name at the count, and a name whose fn is what its Var holds has no such arm — `(def str
+   clojure.core/str)`, and every `(def f (fn … ([x y & more] …)))` of Clojure's core.clj (cohost.core on THE DEFAULT
+   CORE). MEASURED before (2026-12-18, pair probe41, a program whose library spells a defmacro): `(str a a a a a a a a
+   a)`, list max + concat merge println-str at nine args and `(cohost.core/hash-map …)` at twenty — a ten-var `binding` —
+   threw \"Wrong number of args (n) passed to a fn\" ($calln's tail: a row cid past eight args), while `(let [g str] (g a
+   a a a a a a a a))` answered; usermanager-example's next.jdbc insert (for-insert's nine-arg str) and selmer's render
+   (parse's nineteen-var binding) threw so on every request.
+   The session's runtime once answered the \"S &N\" leaf itself (program-runtime
    $ld_spread, which stripped the suffix and read S's value from the COMPUTED name); a computed name reaching
    prog:lookup-value/L made every mint downstream of its param untrusted, and THE LINK's core walk took the coarse fallback
    — MEASURED (the macro lane's landing, 2026-11-17): `E 1482 32040 33554433 0` (reason 2, the mint's cid unknown), and with
    $ld_spread's body stubbed `E 6668 259722 0 0`. The name is static here, so it is passed as such.
-   The text `make-fn-value` is cut from a constant that names no row (a trailing space; a space never occurs in a name):
+   The text `lookup-value` is cut from a constant that names no row (a trailing space; a space never occurs in a name),
+   as `make-fn-value` was, and as analyzer.vs ty-prelude cuts both:
    the bare constant keys make-fn-value/1's closure row (THE LINK's rule (3)), so the core's walk took it for a cid a
    closure can carry, made make-fn-value/1 an arm of invoke.d1, and every value a closure is invoked with became a name
    fnval mints — MEASURED (2026-11-18, the path boot.vs now prints): pm_serve -> pm_ask -> pcall1 -> apply-value-1/2 ->
@@ -4451,12 +4461,12 @@
     (when (< soff 0) (gap! "w5-emit-spread: a call with no static name (the current frame gaps)"))
     (if (true? (__vs-session-exec?))
       (let [noff (jw/wasm-intern-str (jw/uni-callee-name node))
-            mfv (jw/wasm-intern-str (subs "make-fn-value " 0 13))   ;; never the bare text: see the docstring
+            lkv (jw/wasm-intern-str (subs "lookup-value " 0 12))   ;; never the bare text: see the docstring
             aoff (jw/wasm-intern-str "apply")
             d2 (jw/wu-fi-d2)]
-        (when (or (< noff 0) (< mfv 0) (< aoff 0) (< d2 0))
+        (when (or (< noff 0) (< lkv 0) (< aoff 0) (< d2 0))
           (gap! "w5-emit-spread: the session's apply route has no name or no u.d2 (the current frame gaps)"))
-        (cu/pair (dcall-form cx (cu/dsl-list2 (dcall-form cx (cu/dsl-list1 (__vs-lit-intern noff)) mfv d1) vecf) aoff d2)
+        (cu/pair (dcall-form cx (cu/dsl-list2 (dcall-form cx (cu/dsl-list1 (__vs-lit-intern noff)) lkv d1) vecf) aoff d2)
                  host-type))
       (cu/pair (dcall-form cx (cu/dsl-list1 vecf) soff d1) host-type))))
 
