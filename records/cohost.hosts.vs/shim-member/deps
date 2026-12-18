@@ -4,6 +4,8 @@ cohost.hosts.vs/shim-members
 deref
 fn?
 list
+meta
+some?
 string?
 symbol
 vs.core/char-starts-with?
@@ -18,3 +20,4 @@ vs.core/rt-str2-door
 vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core
+vs.macros/or-core
