@@ -73,6 +73,30 @@
         hit))
     (f)))
 
+(defn disk-lines
+  "The lines (strings without a newline) `(f)` answers for the file `file`, kept on disk under `kind` (the scan's name
+   and version: bump it with any change to the scan) keyed by the file's path and stat signature — THE SCAN CACHE
+   (vs.main.java's scans, alias-libs, default-libs, java-tables) for every scan of one file's text: a file is scanned again only when it changed. VS_JAVA_SCAN_CACHE=0
+   turns it off. MEASURED before (2026-12-19, gdb samples of the front, THE INCREMENTAL RUN's second launch of a
+   two-line program): ~40 s a launch before its session in these scans of the Java prelude's shims — the served
+   stream's decision composes the program with the stream off, so every shim file was scanned again on every launch"
+  [ctx kind file f]
+  (let [p (fs/absolute (:pwd ctx) file)
+        sig (when-not (= "0" (env ctx "VS_JAVA_SCAN_CACHE")) (fs/stat-sig p))
+        d (str (or (env ctx "XDG_CACHE_HOME") (str (or (env ctx "HOME") "") "/.cache")) "/vs/java-scan/" kind)
+        cf (str d "/" (str/replace p "/" "%"))
+        head (str kind " " sig)
+        t (when sig (fs/read-text cf))
+        i (if t (.indexOf t "\n") -1)]
+    (if (and (pos? i) (= (.slice t 0 i) head))
+      (let [body (.slice t (inc i) (.-length t))] (if (= body "") [] (str/split body #"\n")))
+      (let [r (vec (f))]
+        (when sig
+          (fs/mkdirs d)
+          (let [tmp (str cf ".tmp")]
+            (when (fs/write-file tmp (str head "\n" (str/join "\n" r))) (fs/rename tmp cf))))
+        r))))
+
 (defn- path
   "The path `p` as the WASI arms read it: absolute against the context's working directory."
   [ctx p]
@@ -209,10 +233,15 @@
                                (under-root? ctx f "VS_CLJS_ROOTS") "cljs"
                                :else "clj"))))))
 
-(declare cohost-vs-roots)
+(declare cohost-vs-roots read-dialect*)
 (defn read-dialect
   "read_dialect: THE READ's dialect — \"vs\" for a file under a VS_HOST_ROOTS directory (a portable source written for
    many hosts: its :vs branches and :default), else file_dialect's answer."
+  [ctx file]
+  (memo ctx [:read-dialect file (env ctx "VS_HOST_ROOTS") (env ctx "VS_CLJ_ROOTS") (env ctx "VS_CLJS_ROOTS")]
+        (fn [] (read-dialect* ctx file))))
+
+(defn- read-dialect*
   [ctx file]
   (let [f (fs/abs-file (:pwd ctx) file)]
     (if (or (and (env ctx "VS_HOST_ROOTS")
@@ -868,9 +897,6 @@
   (vec (concat (when (= "clj" (file-dialect ctx file)) [file])
                (filter (fn [f] (and (file? ctx f) (= "clj" (file-dialect ctx f)))) (lib-chain ctx file)))))
 
-(defn- code-lines-of [ctx files]
-  (mapcat (fn [f] (rd/code-lines (or (read-source ctx f) ""))) files))
-
 (defn js-aliases
   "THE JS ALIASES the analyzer reads a `js/` name as (analyzer_scope.vs's JS-ALIASES block): [[name \"ns/var\"] …]."
   [ctx]
@@ -899,15 +925,24 @@
   [ctx file]
   (if-not (file? ctx file)
     []
-    (let [files (clj-files ctx file)
-          lines (code-lines-of ctx files)]
+    (let [files (clj-files ctx file)]
       (if (empty? files)
         []
-        (vec (mapcat (fn [[nm q]]
-                       (let [re (re-pattern (str "(^|[^A-Za-z0-9_.$/-])js/" nm "([^A-Za-z0-9_.$-]|$)"))]
-                         (when (some (fn [l] (re-find re l)) lines)
-                           (composes ctx (first (str/split q #"/"))))))
-                     (js-aliases ctx)))))))
+        ;; each file's answer — the aliases its code spells — kept on disk by disk-lines (keyed by the alias list), so
+        ;; a launch reads no unchanged library's text. MEASURED before (2026-12-19 3:10 PM ET, gdb samples of THE
+        ;; INCREMENTAL RUN's second launch of a two-line program): 5 of 14 samples were alias-libs' and default-libs'
+        ;; code-lines over every library the chain holds, on every launch
+        (let [al (js-aliases ctx)
+              kind (str "jsalias-v1-" (hash (str/join " " (map first al))))
+              hit (set (mapcat (fn [f]
+                                 (disk-lines ctx kind f
+                                             (fn [] (let [ls (rd/code-lines (or (read-source ctx f) ""))]
+                                                      (vec (keep (fn [[nm _]]
+                                                                   (let [re (re-pattern (str "(^|[^A-Za-z0-9_.$/-])js/" nm "([^A-Za-z0-9_.$-]|$)"))]
+                                                                     (when (some (fn [l] (re-find re l)) ls) nm)))
+                                                                 al))))))
+                               files))]
+          (vec (mapcat (fn [[nm q]] (when (contains? hit nm) (composes ctx (first (str/split q #"/"))))) al)))))))
 
 (def default-modules
   "THE DEFAULT MODULES (ruling D1, 2026-10-19): composed when a program spells a name of theirs."
@@ -919,12 +954,16 @@
   [ctx file]
   (if-not (file? ctx file)
     []
-    (let [files (clj-files ctx file)
-          lines (code-lines-of ctx files)]
+    (let [files (clj-files ctx file)]
       (if (empty? files)
         []
-        (vec (mapcat (fn [ns]
-                       (let [re (re-pattern (str "(^|[^A-Za-z0-9_.$/-])" (str/replace ns "." "\\.") "/[A-Za-z0-9_*+!?<>=-]"))]
-                         (when (some (fn [l] (re-find re l)) lines)
-                           (composes ctx ns))))
-                     default-modules))))))
+        ;; each file's answer kept on disk, as alias-libs keeps its own
+        (let [hit (set (mapcat (fn [f]
+                                 (disk-lines ctx (str "defmods-v1-" (hash (str/join " " default-modules))) f
+                                             (fn [] (let [ls (rd/code-lines (or (read-source ctx f) ""))]
+                                                      (vec (filter (fn [ns]
+                                                                     (let [re (re-pattern (str "(^|[^A-Za-z0-9_.$/-])" (str/replace ns "." "\\.") "/[A-Za-z0-9_*+!?<>=-]"))]
+                                                                       (some (fn [l] (re-find re l)) ls)))
+                                                                   default-modules))))))
+                               files))]
+          (vec (mapcat (fn [ns] (when (contains? hit ns) (composes ctx ns))) default-modules)))))))

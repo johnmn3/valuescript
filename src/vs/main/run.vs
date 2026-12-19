@@ -79,7 +79,8 @@
 (defn- inc-harvest!
   "the program's changed and new definitions compiled and their records written into rec -> true; false when the
    harvest session refused a form (the run session then compiles the file whole and reports it), the refusal written
-   to <rec>/../harvest.refused (its E rows, unanswered requests, or what threw). `files` [[logical
+   to <rec>/../harvest.refused (its E rows, unanswered requests, the session's exit and the tail of its stderr, or
+   what threw). `files` [[logical
    nsf] …] in load order: the program's libraries (THE INCREMENTAL RUN's :lib-pieces) and the program last; each is
    loaded after its ns form, the earlier ones' fresh definitions installed first, and before them the served stream's
    bundle `eve` (its eve.vsrb, or nil) as the compile installs it (build.vs compile-session). Under `--long-overflow
@@ -113,7 +114,9 @@
         (if (or missing (seq (ses/e-rows (vec (apply concat rows)))))
           (do (fs/write-file (str (fs/dirname rec) "/harvest.refused")
                              (str (if missing (str "unanswered requests: " (pr-str missing) "\n") "")
-                                  (str/join "\n" (ses/e-rows (vec (apply concat rows)))) "\n"))
+                                  (str/join "\n" (ses/e-rows (vec (apply concat rows)))) "\n"
+                                  "session exit " (:exit r) (if (:signal r) (str " signal " (:signal r)) "") "\n"
+                                  (let [e (or (:err r) "")] (subs e (max 0 (- (count e) 4000))))))
               false)
           (do (fs/write-file (str w "/harvest.rows") (str (str/join "\n" (apply concat (rest rows))) "\n"))
               (with-out-str (records/write lay w (str w "/harvest.rows") rec
@@ -187,19 +190,47 @@
                              (:fresh p0)))
             need? (or (seq (:stale p0))
                       (some (fn [f] (and (ses/def-head f) (not (contains? spans (ses/sha f))))) (concat (mapcat :forms libs) forms)))
-            ;; a library without an ns form would load in its predecessor's namespace: the whole harvest is refused
+            stem (fs/stem logical)
+            ;; THE LINKED PROGRAM, reused: the link is a function of the fresh records it installs (bkey), each definition
+            ;; no fresh record holds (its own content: one the harvest refused is compiled by the run's session), the
+            ;; forms that are no definition (the ns forms, the program's top-level calls), the session image (key), the
+            ;; served stream and the front — so a launch whose inputs all match a launch that linked runs the threads
+            ;; module it linked: no harvest, no session, no mesh link. Asked first, of the records as they stand
+            ;; (a refused harvest leaves them as they were, so its program is reused without the harvest run again).
+            ;; Keyed by definitions, never by the program's text: whitespace or a comment between forms changes no key.
+            ;; MEASURED before (2026-12-19 2:50 PM ET, the probe program — main.vs requiring mylib/util.vs, pair
+            ;; 5cbb6b1ce857d283): its second launch, nothing changed, took 73.6 s, its session and the mesh link of the
+            ;; stream's 12,257 records run again
+            all-forms (concat (mapcat :forms libs) forms)
+            bkey-of (fn [p] (ses/bundle-key "vs-run-incremental 1" (:infos p) (inc-defs p) (ses/builder-types? img)
+                                            (when (ses/builder-types? img) (ses/type-limit img))))
+            lkey-of (fn [p]
+                      (let [spans1 (set (keep (fn [n] (when-let [s (:span (:record (get (:infos p) n)))] (.slice s (inc (.indexOf s ":")))))
+                                              (:fresh p)))
+                            unrecorded (keep (fn [f] (when (ses/def-head f) (let [h (ses/sha f)] (when-not (contains? spans1 h) h)))) all-forms)]
+                        (.slice (ses/sha (str "vs-run-linked 2\n" key "\n" (bkey-of p) "\n" stem "\n" (str/join " " unrecorded) "\n"
+                                              (or (when-let [f (env ctx "VS_FRONT")] (fs/stat-sig (b/path ctx f))) "-") "\n"
+                                              (or eve "-") " " (or (when eve (fs/stat-sig eve)) "-") "\n"
+                                              (str/join "\n" (remove (fn [f] (ses/def-head f)) all-forms))))
+                                0 16)))
+            linked (fn [k] (let [d (str rd "/linked-" k) tw (str d "/" stem ".threads.wasm")]
+                             (when (and (pos? (or (fs/size tw) 0)) (pos? (or (fs/size (str tw ".tcb.json")) 0))) d)))
+            hit (linked (lkey-of p0))]
+        (if hit
+          (mesh-exec ctx (str hit "/" stem ".threads.wasm") (str hit "/" stem ".threads.names") workers args capture
+                     (fn [] (b/mesh-link-map (assoc ctx :map-records rec :map-vsroot lay) hit stem)))
+        (let [;; a library without an ns form would load in its predecessor's namespace: the whole harvest is refused
             files (when (every? :nsf libs) (conj (mapv (fn [l] [(:logical l) (:nsf l)]) libs) [logical nsf]))
             p (if (and need? files (inc-harvest! ctx img key lay rec files p0 eve)) (part) p0)
             defs (inc-defs p)
-            bkey (ses/bundle-key "vs-run-incremental 1" (:infos p) defs (ses/builder-types? img)
-                                          (when (ses/builder-types? img) (ses/type-limit img)))
+            bkey (bkey-of p)
             bundle (str rd "/bundle-" (.slice bkey 0 16) ".vsrb")
             _ (when (and (seq defs) (not (fs/file? bundle)))
                 (doseq [o (or (fs/list-names rd) [])] (when (str/starts-with? o "bundle-") (fs/rm-rf (str rd "/" o))))
                 (let [tmp (str bundle ".tmp-" ((or (:now ctx) (fn [] 0))))]
                   (with-out-str (records/bundle lay rec tmp tmp defs {:templates (ses/builder-templates? img) :types (ses/builder-types? img) :type-limit (when (ses/builder-types? img) (ses/type-limit img))}))
                   (fs/rename tmp bundle)))
-            stem (fs/stem logical)]
+            ldir (str rd "/linked-" (lkey-of p))]
         (with-scratch ctx "vs-run"
           (fn [t]
             (let [src (str t "/" logical)
@@ -219,8 +250,16 @@
                 (not (and (pos? (or (fs/size tw) 0)) (pos? (or (fs/size (str tw ".tcb.json")) 0))))
                 (do (b/err! ctx (:log c))
                     (die (str "vs: cannot run " file " multi-threaded: the build's mesh link wrote no threads module (its stderr above) — a defect, not a mode") 70))
-                :else (mesh-exec ctx tw (str t "/" stem ".threads.names") workers args capture
-                                 (fn [] (b/mesh-link-map (assoc cctx :map-records rec :map-vsroot lay) t stem)))))))))))
+                :else (do (when ldir
+                            (doseq [o (or (fs/list-names rd) [])] (when (str/starts-with? o "linked-") (fs/rm-rf (str rd "/" o))))
+                            (let [tmp (str ldir ".tmp")]
+                              (fs/rm-rf tmp)
+                              (fs/mkdirs tmp)
+                              (doseq [n [(str stem ".threads.wasm") (str stem ".threads.wasm.tcb.json") (str stem ".threads.names")]]
+                                (when (fs/file? (str t "/" n)) (fs/copy-file (str t "/" n) (str tmp "/" n))))
+                              (fs/rename tmp ldir)))
+                          (mesh-exec ctx tw (str t "/" stem ".threads.names") workers args capture
+                                     (fn [] (b/mesh-link-map (assoc cctx :map-records rec :map-vsroot lay) t stem))))))))))))))
 
 (defn- eval-text
   "`eval`'s program: the file's text with eval-render.vs's print of the last value"

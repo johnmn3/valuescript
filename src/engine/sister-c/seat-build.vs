@@ -2,7 +2,8 @@
   "Builds a TeaVM sister seat: the Java classes a list names, compiled into one wasm module the VS process loads and
    calls in itself (seat/SisterSeat.java; the host's side is src/engine/aot/vs-bridge-java.h, the bridge's `java`
    family; the program's is src/vs/cohost/sister.vs). John, 2026-12-18: \"The teavm process is supposed to be embedded
-   in the vs process.\" It replaces seat.sh and the build.sh it called (bash, which the pipeline does not run).
+   in the vs process.\" It replaces the bash seat.sh and the build.sh it called (deleted 2026-12-19; the pipeline runs
+   no bash).
 
      vs-aot --host --inherit-env --dir /::/ seat-build.wasm <repo-root> <classes.txt> <out.wasm> [<jar> …]
 
