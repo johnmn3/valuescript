@@ -176,6 +176,53 @@ new row on that pair, same box: VS 112 ns an iteration (the old row 1.0 ns), the
   dropping one (`r.hs` / `r.ls`, two calls) on each `recur` for `k`. The scope the loop sits in already keeps every
   value its locals can name, exactly as it does for a `let`'s bindings. 43.9 → 1.9–2.1 ns an iteration.
 
+### 3.2b vec-conj, map-assoc, kw-eq: the three worst rows on the operator's M5. FIXED on branch 2026-12-19.
+
+On the operator's Apple M5 (JDK 26.0.1, tree f7957e9f391e, the shipped pair 84d843e7bb4b9a9b) the board read vec-conj
+×12.0, map-assoc ×11.5 and kw-eq ×7023.8 (§3.2a: the JVM deleted that row's loop). Measured on one box, the 4-core
+Xeon VM, 2026-12-19 4:04–4:07 PM ET, interleaved, two runs each, ns an iteration, as `vs bench` runs them (VS at n =
+100,000, the JVM at 1,000,000; JDK 26.0.2, Clojure 1.12.3):
+
+| row | shipped 84d843e7bb4b9a9b | pair 9ff48c81b3ae6314 (build 11) | JVM | build 11 ÷ JVM |
+|---|---|---|---|---|
+| kw-eq | 68.2–68.5 | 0.774 | 1.44–1.53 | ×0.51–0.54 |
+| vec-conj | 274.9–275.1 | 9.48–9.50 | 19.1–22.9 | ×0.41–0.50 |
+| map-assoc | 749.3–750.9 | 22.9–23.2 | 79.9–97.0 | ×0.24–0.29 |
+
+What moved them, all on branch `claude/serene-brahmagupta-l9uphf` (probe pairs; the shipped pair is unchanged):
+
+- **The long buffer** (`analyzer.vs` zl-loop-site; `core.vs` prog-h-lbuf-*, prog-h-lmap-*): a loop that conjes longs onto a
+  `[]` it owns, or assocs long keys and values into a `{}` it owns, carries a raw long array (address, length,
+  capacity) in the accumulator's place, and builds the vector or map only for an exit that reads more than its count.
+- **THE CHUNKS** (build 11, 9995cae832): an array is one block, and the allocator gives back no block past 983,040 B —
+  122,877 longs. Before, a loop that filled it made a vector of it and went on as written: 447 ns an element for 300,000
+  conjs (pair c5e652db6eccf2eb; shipped 455), 4,234 instructions for each element handed over. Now it goes on in
+  more arrays of that size, held by a directory the frame binds, freed with it by the counts. Pair 9ff48c81b3ae6314,
+  unclaimed loop, ns an element: 2.4 at 100,000, 2.6 at 300,000, 1.5 at 1,000,000 (shipped traps at 1,000,000; the last paragraph).
+  The allocator's region count stays flat over 20 calls at each of 122,877, 130,000, 300,000 and 1,000,000.
+- **The keyword miss** (`jit_wasm.vs` w5-emit-ident-kw-ne-lit, `backend.vs` d-ident-kw-ne-lit, 67593d7581): a miss
+  against an ASCII keyword literal of up to four bytes compares the other keyword's type word, byte count and text
+  word against constants, where it re-read the literal's block. A loop of misses 3.1–3.4 → 1.06–1.11 ns (JVM 1.57); the
+  row 1.96–1.99 → 0.774.
+
+**What still costs the claimed rows: the σ meter.** The board's rows carry `^:balanced`, so each is a claimed definition
+whose certificate bounds σ, and `def-meter!` charges every block (docs/metering.md; injector v1, blocks split at
+control flow and at every call), ≈3 ns a charge. The same loops unclaimed, same pair: vec-conj 2.4 ns an element (9.5
+claimed), map-assoc 2.2 (22.9 claimed). Rows whose body is inlined into their caller run unmetered (U7's hole), so
+they look fast for that reason. What is metered is U7 §7 Q1's decision; it is not changed here.
+
+**Still behind the JVM: the generic collection path.** The rows the buffer does not take — a vector returned whole, a
+map with new keys every time, elements that are not longs — still allocate a block per element at ≈1,000 instructions
+and free it at ≈1,400. Pair 9ff48c81b3ae6314 against the JVM (ns an element; the JVM at 1,000,000): a returned
+vector 182 at 100,000, 367 at 300,000, 766 at 1,000,000 (JVM 25.5–26.5; shipped 416 at 300,000); 100,000 new map keys
+4,000 (JVM 188 at 100,000); a vector of keywords 90–110 (JVM 22–24); a keyword-keyed map 390–412 (JVM 27.5–28.8). A
+returned map of long keys is ahead: 5.1–36.6 (JVM 92–94).
+
+**A defect on the shipped pair, found here:** a loop that conjes past 122,877 elements takes blocks past 983,040 B, which
+the allocator never gives back. Over 20 calls the region count grows 96 → 430 at 122,877 and 548 → 1,194 at 300,000,
+and one call of 1,000,000 traps (`unreachable`, memory exhausted). Fixed by THE CHUNKS on the branch; the general fix
+(blocks past 983,040 B freeable) is the allocator's.
+
 ### 3.3 The JVM at n = 1,000,000; its JIT tier; escape analysis
 
 - **Tier.** `-XX:+PrintCompilation` at n = 1e6 (its extract: `bench/research@3a213986aca:bench/perfc/runs-2026-12-02/v1/jvm-printcomp-prim_rows.txt`): every row function
