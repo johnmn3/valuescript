@@ -6936,47 +6936,61 @@
 
 ;; THE LONG BUFFER's rows (analyzer.vs zl-loop-site, 2026-12-19): the long array an owned vector accumulator of longs is
 ;; built in. It is an ordinary long array (THE RAW ARRAY: 8-byte elements at +24 of the data block its handle names at
-;; +24), made by the row long-array's is made by (rt-arr-zeros); the frame that made it is its only reader, the loop
+;; +24), made by the row long-array's is made by (the site calls rt-arr-zeros itself: 32 elements, the first capacity it
+;; writes into its loop; a table 64 — 32 index slots, then 16 entries); the frame that made it is its only reader, the loop
 ;; writes its elements by address (mmap/i64!) and nothing publishes it. It grows as a builder grows: rt-arr-resize!
-;; gives the SAME handle a data block twice as long under the store rule (the handle holds the new block and lets the
-;; old one go), and the loop reads the new address back. The emitter names these rows in its purity proof (jit_wasm.vs
+;; gives the SAME handle a longer data block under the store rule (the handle holds the new block and lets the old one
+;; go), and the loop reads the new address back. The emitter names these rows in its purity proof (jit_wasm.vs
 ;; w5-sc-lbuf-call?): a loop calls the growth log2(n) times and the vector once, so they cost it no iteration scope.
-(defn prog-h-lbuf-new
-  "A long buffer of 8 elements (the first capacity analyzer.vs zl-loop-site writes into its loop)."
-  []
-  (rt-arr-zeros 4 8))
-
+;; THE LAST SIZE: 122,877 elements, a data block of 983,040 B — the largest block the allocator gives back
+;; (program_runtime.vs $alloc_sized: a block past it is a run of claimed regions, which nothing frees; MEASURED
+;; 2026-12-19, pair 8b2717b7d6ca5bf5, the buffer doubling without a bound: 100,000 elements took a 1,048,600 B block a
+;; call and kept it). A loop that fills the last size ends with THE STATE (prog-h-lbuf-st0) and the loop as written
+;; goes on from it.
 (defn prog-h-lbuf-base
   "The address of long buffer b's element 0, as a number."
   [b]
   (+ 24 (mmap/i32 (+ (rt-addr b) 24))))
 
 (defn prog-h-lbuf-grow
-  "Long buffer b, full at n elements, made twice as long in place (its first n elements kept, the rest 0); answers
-  the address of its element 0, as prog-h-lbuf-base does."
+  "Long buffer b, full at n elements, made longer in place (its first n elements kept, the rest 0): twice as long, or
+  its last size, 122,877 elements, where twice n would pass that — the two capacities analyzer.vs zl-rw-recur writes
+  into its loop. Answers the address of its element 0, as prog-h-lbuf-base does."
   [b n]
-  (prog-h-lbuf-base (rt-arr-resize! b (rt-idx (+ n n)))))
+  (prog-h-lbuf-base (rt-arr-resize! b (rt-idx (if (< n 61439) (+ n n) 122877)))))
 
 (defn prog-h-lbuf-vec
   "The vector of long buffer b's first n elements, in order: the value the loop as written answers."
   [b n]
   (rt-arr-vec b (rt-idx n)))
 
+(defn prog-h-lbuf-vec1
+  "prog-h-lbuf-vec's vector with x conjed: the vector the loop as written holds after the step a buffer full at its
+  last size could not take."
+  [b n x]
+  (prog--conj (prog-h-lbuf-vec b n) x))
+
+;; THE STATE a loop ends with when its buffer is full at its last size: a vector of this mark, then the value each
+;; binding of the loop as written has one iteration on — the recur's arguments, in order, the accumulator's the vector
+;; or map with the step taken (prog-h-lbuf-vec1, prog-h-lmap-map1). The site reads it back into the loop as written
+;; (analyzer.vs zl-loop-site). The mark is this namespace's own atom: no value a program's loop answers holds it first.
+(def prog-h-lbuf-mark (prog--atom--1 (rt-nil)))
+(defn prog-h-lbuf-st0 [] (prog--conj (rt-vec0) prog-h-lbuf-mark))
+(defn prog-h-lbuf-st [s x] (prog--conj s x))
+(defn prog-h-lbuf-st? [r]
+  (if (prog--vector?--1 r) (rt-ident? (prog--nth--3 r 0 (rt-nil)) prog-h-lbuf-mark) false))
+
 ;; THE LONG MAP's rows (analyzer.vs zm-rw-step, 2026-12-19): the long array a loop builds an owned long -> long map in —
 ;; an open-addressed table whose layout zm-rw-step states and the kernel's rt-lmap-grow! shares. Made, read, grown and
-;; let go as THE LONG BUFFER's array is.
-(defn prog-h-lmap-new
-  "A long table with room for 8 entries: 16 index slots, then 8 entries of a key and a value."
-  []
-  (rt-arr-zeros 4 32))
-
+;; let go as THE LONG BUFFER's array is. Its last size is 16,384 entries (a 524,312 B block; twice that is past the
+;; largest block the allocator gives back), and a loop that fills it ends with THE STATE, as the buffer's does.
 (defn prog-h-lmap-grow
   "Long table b, full at n entries, made twice as large in place with the entry k -> v added (k is a key it does not
   hold); answers the address of its element 0, as prog-h-lbuf-base does."
   [b n k v]
   (prog-h-lbuf-base (rt-lmap-grow! b (rt-idx n) k v)))
 
-(declare prog-h-assoc!)
+(declare prog-h-assoc! prog--assoc--3)
 (defn prog-h-lmap-map
   "The map of long table b's n entries (c the entries it has room for): each key assoc'd, in the order the keys first
   came, with the value it ended with — the value the loop as written answers. Built as ZH builds an owned map: a
@@ -6988,6 +7002,12 @@
       (if (< j n)
         (recur (+ j 1) (prog-h-assoc! t (mmap/i64 (+ e (* 16 j))) (mmap/i64 (+ e (+ 8 (* 16 j))))))
         (prog--persistent!--1 t)))))
+
+(defn prog-h-lmap-map1
+  "prog-h-lmap-map's map with k -> v assoc'd: the map the loop as written holds after the step a table full at its
+  last size could not take."
+  [b n c k v]
+  (prog--assoc--3 (prog-h-lmap-map b n c) k v))
 
 (defn prog-h-fold-k
   "F6c-2: the run-time chunk size from the source's count n and the worker count w:

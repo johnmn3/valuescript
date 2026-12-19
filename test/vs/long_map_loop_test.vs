@@ -2,7 +2,7 @@
 ;; into an empty map it owns, every key and value a long by its form, keeps them in a flat table and builds the map only
 ;; for an exit that reads more of it than its count. These are the loop's answers as written — the keys it holds, the
 ;; value each ended with, the order a small map's keys came in, what runs once an iteration — at sizes on both sides of
-;; the table's growth (8 entries, then doubled), and the loops the rewrite must leave alone. Every expected value is
+;; the table's growth (16 entries, then doubled) and of its last size (16,384), and the loops the rewrite must leave alone. Every expected value is
 ;; JVM Clojure 1.12's.
 (ns long-map-loop-test
   (:require [clojure.test :refer [deftest is]]))
@@ -79,7 +79,9 @@
 (deftest an-iteration-runs-once
   (is (= [0 0] (effects 0)))
   (is (= [8 8] (effects 8)))
-  (is (= [9 9] (effects 9)) "the iteration that grew the table")
+  (is (= [9 9] (effects 9)))
+  (is (= [16 16] (effects 16)))
+  (is (= [17 17] (effects 17)) "the iteration that grew the table")
   (is (= [1000 1000] (effects 1000)))
   (is (= [17 17] (effects-arg 17))))
 
@@ -123,3 +125,31 @@
   (let [m (meta-map-kept 20)]
     (is (= {0 14, 1 15, 2 16, 3 17, 4 18, 5 19, 6 13} m))
     (is (= {:a 1} (meta m)))))
+
+;; THE LAST SIZE: the table is one block, 16,384 entries at its largest (twice that is past the largest block the
+;; allocator gives back). A loop that fills it goes on as the loop as written from what its recur was about to hand on:
+;; the same keys, each with the value it ended with — a key the table held and a later assoc changed too
+(defn ident [n] (loop [i 0 m {}] (if (< i n) (recur (inc i) (assoc m i (* 2 i))) m)))
+(defn distinct-count [n] (loop [i 0 m {}] (if (< i n) (recur (inc i) (assoc m i i)) (count m))))
+(defn wrapped [n k] (loop [i 0 m {}] (if (< i n) (recur (inc i) (assoc m (rem i 20000) (+ i k))) m)))
+
+(deftest past-the-last-size
+  (is (= 16383 (distinct-count 16383)))
+  (is (= 16384 (distinct-count 16384)))
+  (is (= 16385 (distinct-count 16385)))
+  (is (= 40000 (distinct-count 40000)))
+  (let [m (ident 20000)]
+    (is (= 20000 (count m)))
+    (is (= 0 (get m 0)))
+    (is (= 32766 (get m 16383)))
+    (is (= 32768 (get m 16384)))
+    (is (= 39998 (get m 19999)))
+    (is (= 399980000 (reduce + 0 (vals m)))))
+  (let [m (wrapped 50000 7)]
+    (is (= 20000 (count m)))
+    (is (= 40007 (get m 0)) "a key the table held, assoc'd again after the loop went on as written")
+    (is (= 49999 (+ (get m 9999) -7)))
+    (is (= 30007 (get m 10000)))
+    (is (= 39999 (+ (get m 19999) -7))))
+  (is (= [17000 17000] (effects 17000)) "an iteration runs once on either side")
+  (is (= 34000 (+ (distinct-count 17000) (distinct-count 17000))) "and the next call has its own table"))

@@ -1,7 +1,7 @@
 ;; long_buffer_loop_test.vs — THE LONG BUFFER (analyzer.vs zl-loop-site, 2026-12-19): a loop that conjes onto an empty
 ;; vector it owns, every element a long by its form, keeps the longs raw in a long array and builds the vector only for
 ;; an exit that reads more of it than its count. These are the loop's answers as written — what it conjes, in order, the
-;; vector an exit sees, what runs once an iteration — at sizes on both sides of the array's growth (8, then doubled),
+;; vector an exit sees, what runs once an iteration — at sizes on both sides of the array's growth (32, then doubled) and of its last size (122,877),
 ;; and the loops the rewrite must leave alone. Every expected value is JVM Clojure 1.12's.
 (ns long-buffer-loop-test
   (:require [clojure.test :refer [deftest is]]))
@@ -84,7 +84,9 @@
 (deftest an-iteration-runs-once
   (is (= [0 0] (effects 0)))
   (is (= [8 8] (effects 8)))
-  (is (= [9 9] (effects 9)) "the iteration that grew the array")
+  (is (= [9 9] (effects 9)))
+  (is (= [32 32] (effects 32)))
+  (is (= [33 33] (effects 33)) "the iteration that grew the array")
   (is (= [1000 1000] (effects 1000)))
   (is (= [17 [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16]] (effects-arg 17))))
 
@@ -137,3 +139,34 @@
     (is (= (vec (range 20)) v))
     (is (= {:a 1} (meta v))))
   (is (nil? (meta (sq 3))) "and a literal without metadata answers a vector without any"))
+
+;; THE LAST SIZE: the buffer is one block, and the allocator gives back no block past 983,040 B — 122,877 longs. A loop
+;; that fills it goes on as the loop as written from what its recur was about to hand on: the same count, the same
+;; vector, every other binding's value carried, each iteration run once on either side. (A buffer grown past that size
+;; took memory nothing frees — MEASURED 2026-12-19, pair 8b2717b7d6ca5bf5, by hand: 1,048,600 B a call of 100,000.)
+(deftest past-the-last-size
+  (is (= 122876 (cnt 122876)))
+  (is (= 122877 (cnt 122877)))
+  (is (= 122878 (cnt 122878)))
+  (is (= 250000 (cnt 250000)))
+  (let [v (sq 130000)]
+    (is (= 130000 (count v)))
+    (is (= 15098511376 (nth v 122876)))
+    (is (= 15098757129 (nth v 122877)))
+    (is (= 16899740001 (peek v)))
+    (is (= 732324883355000 (reduce + 0 v))))
+  (is (= [123000 123000] (effects 123000)) "an iteration runs once on either side")
+  (let [[c v] (effects-arg 123000)]
+    (is (= 123000 c))
+    (is (= 123000 (count v)))
+    (is (= 122999 (peek v))))
+  (let [[s v] (mid 123000)]
+    (is (= 7564438500 s) "a binding after the accumulator's is carried")
+    (is (= 123000 (count v)))
+    (is (= 122998 (peek v))))
+  (let [[a b] (two 123000)]
+    (is (= 123000 (count a)))
+    (is (= 123000 (count b)) "and a second accumulator, as written throughout")
+    (is (= 122999 (peek a)))
+    (is (= -122999 (peek b))))
+  (is (= 246000 (repeated 2 123000)) "a loop that went on as written leaves the next call its own buffer"))

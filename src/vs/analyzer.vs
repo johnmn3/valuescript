@@ -17277,22 +17277,36 @@
 ;; core's inc dec + - * over such, rem / quot of one by a nonzero long literal (VS's long arithmetic wraps: it answers a
 ;; long and throws nothing) — the loop carries a long array's data address, the length and the capacity in the
 ;; vector's place, the array itself bound around the loop:
-;;   (let [v__zlb (vs.core/prog-h-lbuf-new) v__zld0 (long (vs.core/prog-h-lbuf-base v__zlb))]
-;;     (loop [i 0  v__zld v__zld0  v__zln 0  v__zlc 8]
-;;       (if (< i n)
-;;         (if (< v__zln v__zlc)
-;;           (do (mmap/i64! (+ v__zld (bit-shift-left v__zln 3)) i) (recur (inc i) v__zld (inc v__zln) v__zlc))
-;;           (let [v__zle (long (vs.core/prog-h-lbuf-grow v__zlb v__zln))]
-;;             (mmap/i64! (+ v__zle (bit-shift-left v__zln 3)) i)
-;;             (recur (inc i) v__zle (inc v__zln) (* 2 v__zlc))))
-;;         v__zln)))
+;;   (let [v__zlb (vs.core/rt-arr-zeros 4 32)
+;;         v__zld0 (long (+ 24 (mmap/i32 (+ (vs.core/rt-addr v__zlb) 24))))
+;;         v__zlr (loop [i 0  v__zld v__zld0  v__zln 0  v__zlc 32]
+;;                  (if (< i n)
+;;                    (if (< v__zln v__zlc)
+;;                      (do (mmap/i64! (+ v__zld (bit-shift-left v__zln 3)) i) (recur (inc i) v__zld (inc v__zln) v__zlc))
+;;                      (if (< v__zlc 122877)
+;;                        (let [v__zle (long (vs.core/prog-h-lbuf-grow v__zlb v__zln))]
+;;                          (mmap/i64! (+ v__zle (bit-shift-left v__zln 3)) i)
+;;                          (recur (inc i) v__zle (inc v__zln) (if (< v__zlc 61439) (* 2 v__zlc) 122877)))
+;;                        (vs.core/prog-h-lbuf-st (vs.core/prog-h-lbuf-st (vs.core/prog-h-lbuf-st0) (inc i))
+;;                                                (vs.core/prog-h-lbuf-vec1 v__zlb v__zln i))))
+;;                    v__zln))]
+;;     (if (vs.core/prog-h-lbuf-st? v__zlr)
+;;       (loop [i (nth v__zlr 1) v (nth v__zlr 2)] (if (< i n) (recur (inc i) (conj v i)) (count v)))
+;;       v__zlr))
+;; THE LAST SIZE (2026-12-19): the array is one block, and the allocator gives back no block past 983,040 B
+;; (program_runtime.vs $alloc_sized: a longer one is a run of claimed regions, which nothing frees) — 122,877 longs. A
+;; buffer full at that size is not grown: the loop ends with THE STATE (zl-bail: what its recur was about to hand on,
+;; the vector made once with the step taken) and the loop as written goes on from it, so a loop of any length frees
+;; what it used. MEASURED before (pair 8b2717b7d6ca5bf5, the buffer doubling without a bound, by hand): a loop of
+;; 100,000 conjs took a 1,048,600 B block a call and kept it; and its growth was the row's time (9 ns an element of 9.4,
+;; the fresh regions' first touch).
 ;; The loop keeps its shape — its own test where it stood, each conjing recur a store and a recur, the full buffer's arm
 ;; beside it — so what the emitter does for the loop as written (THE BOUND EDGE, the rung's longs) it does for this one,
 ;; and every loop local it adds is a long: the loop carries no reference, so it holds none.
 ;; (count v) is the length. An exit that is v itself is the vector, built once from the longs (prog-h-lbuf-vec) — the
 ;; value the loop as written answers; any other exit that names v gets that vector bound to v.
 ;; The array is an ordinary long array (THE RAW ARRAY), made by the row long-array's is made by and grown as a builder
-;; grows — the kernel's rt-arr-resize! gives the same handle a data block twice as long under the store rule, which lets
+;; grows — the kernel's rt-arr-resize! gives the same handle a longer data block under the store rule, which lets
 ;; the old block go (docs/memory-model.md: the writer holds what it stores and drops what it lets go). The frame that
 ;; made the array is its only reader until an exit asks for the vector; nothing publishes it.
 ;; The loop is the emitter's to keep pure (jit_wasm.vs w5-sc-lbuf-call?): its stores are memory arms over proven longs,
@@ -17561,7 +17575,6 @@
               acc)))))
 (defn zl-store [dd ln v]
   (zh-sp-l3 (vs.reader-host/sym "i64!" "mmap") (zh-sp-l3 (zh-sym "+") dd (zh-sp-l3 (zh-sym "bit-shift-left") ln 3)) v))
-(defn zl-base [b] (zh-sp-l2 (zh-sym "long") (zh-sp-l2 (zh-sp-vsq "prog-h-lbuf-base") b)))
 ;; ── THE LONG MAP's step (kind 1) ── the array is one table: with c the entries it has room for, elements [0, 2c) are
 ;; the index (an entry's number + 1 at the slot its key hashes to or the next free one after it; 0 an empty slot) and
 ;; elements [2c, 4c) the entries in the order their keys first came, a key and its value each. The hash is the key
@@ -17571,6 +17584,28 @@
 (defn zm-rd [addr] (zh-sp-l2 (vs.reader-host/sym "i64" "mmap") addr))
 (defn zm-wr [addr v] (zh-sp-l3 (vs.reader-host/sym "i64!" "mmap") addr v))
 (defn zm-ent [d c j] (zm-call2 "+" d (zm-shl (zm-call2 "+" c j) 4)))   ;; the address of entry j's key
+;; the address of array b's element 0, read in line where the array is made: the handle's address (OP68, a long on the
+;; rung), its data block at +24, the elements at +24 of that. MEASURED 2026-12-19 (pair 8b2717b7d6ca5bf5, a loop of no
+;; iteration, a call): 2,150 ns with the array made and read through core's helpers (callgrind: 23,400 instructions,
+;; the helpers' own boxes and frames 12,500 of them), 680 ns with the kernel's row called and this read in line; the
+;; loop as ZH left it 2,550 ns
+(defn zl-base [b]
+  (zh-sp-l2 (zh-sym "long")
+            (zm-call2 "+" 24 (zh-sp-l2 (vs.reader-host/sym "i32" "mmap") (zm-call2 "+" (zh-sp-l2 (zh-sp-vsq "rt-addr") b) 24)))))
+;; THE FULL ARRAY AT ITS LAST SIZE: the loop ends with THE STATE (core.vs prog-h-lbuf-st0) — the value each binding of
+;; the loop as written has one iteration on: this recur's arguments in order, each run once as the recur would have
+;; run it, the accumulator's `acc1` (the vector or map as written with this step taken). The site hands the state to
+;; the loop as written (zl-loop-site). An array is never grown past the largest block the allocator gives back
+(defn zl-bail [x cx locals ns acc1]
+  (let [a (form-nth cx 0) j (form-nth cx 1) ln (form-nth cx 4) n (- (form-count x) 1)]
+    (loop [i 0 st (zh-sp-l1 (zh-sp-vsq "prog-h-lbuf-st0"))]
+      (if (< i n)
+        (recur (+ i 1)
+               (zh-sp-l3 (zh-sp-vsq "prog-h-lbuf-st") st
+                         (cond (= i j) acc1
+                               (< i j) (zl-sub (form-nth x (+ i 1)) a ln locals ns)
+                               :else (form-nth x (+ i 1)))))
+        st))))
 (defn zm-mask [c] (zh-sp-l2 (zh-sym "dec") (zm-call2 "*" 2 c)))
 ;; the multiplier is read from its text, as the fold's long bounds are (f6-c9's max / min seeds): the form the program
 ;; gets is the reader's own long
@@ -17613,7 +17648,12 @@
               (make-vector (accumulator-6 k (zl-sub (form-nth y 2) a ln locals ns) v (zl-sub (form-nth y 3) a ln locals ns)
                                           p (zm-probe a k d cap)))
               (zh-sp-l4 (zh-sp-u "if") (zm-call2 "<" p 0)
-                        (zh-sp-l4 (zh-sp-u "if") (zm-call2 "<" ln cap) ins grow)
+                        (zh-sp-l4 (zh-sp-u "if") (zm-call2 "<" ln cap)
+                                  ins
+                                  ;; 16,384 entries is the table's last size (core.vs THE LONG MAP's rows)
+                                  (zh-sp-l4 (zh-sp-u "if") (zm-call2 "<" cap 16384)
+                                            grow
+                                            (zl-bail x cx locals ns (zh-sp-l6 (zh-sp-vsq "prog-h-lmap-map1") buf ln cap k v))))
                         upd))))
 ;; (recur … (conj a X) …): the element stored at the length, then the recur with the length one more; a full buffer is
 ;; grown first (in place: the same array, twice as long, its new address read back). X is long arithmetic over locals —
@@ -17631,10 +17671,17 @@
             ln1 (zh-sp-l2 (zh-sym "inc") ln)]
         (zh-sp-l4 (zh-sp-u "if") (zh-sp-l3 (zh-sym "<") ln cap)
                   (zh-sp-l3 (zh-sp-u "do") (zl-store d ln v) (zl-rw-args x cx locals ns d ln1 cap))
-                  (zh-sp-l4 (zh-sym "let")
-                            (make-vector (accumulator-2 e (zh-sp-l2 (zh-sym "long") (zh-sp-l3 (zh-sp-vsq "prog-h-lbuf-grow") buf ln))))
-                            (zl-store e ln v)
-                            (zl-rw-args x cx locals ns e ln1 (zh-sp-l3 (zh-sym "*") 2 cap))))))))
+                  ;; 122,877 elements is the buffer's last size; the capacity after a growth is prog-h-lbuf-grow's
+                  ;; (core.vs THE LONG BUFFER's rows)
+                  (zh-sp-l4 (zh-sp-u "if") (zh-sp-l3 (zh-sym "<") cap 122877)
+                            (zh-sp-l4 (zh-sym "let")
+                                      (make-vector (accumulator-2 e (zh-sp-l2 (zh-sym "long") (zh-sp-l3 (zh-sp-vsq "prog-h-lbuf-grow") buf ln))))
+                                      (zl-store e ln v)
+                                      (zl-rw-args x cx locals ns e ln1
+                                                  (zh-sp-l4 (zh-sp-u "if") (zh-sp-l3 (zh-sym "<") cap 61439)
+                                                            (zh-sp-l3 (zh-sym "*") 2 cap)
+                                                            122877)))
+                            (zl-bail x cx locals ns (zh-sp-l4 (zh-sp-vsq "prog-h-lbuf-vec1") buf ln v))))))))
 (defn zl-rw-exit [x cx locals ns]
   (let [a (form-nth cx 0) ln (form-nth cx 4)]
     (cond
@@ -17784,13 +17831,28 @@
                               (recur (+ q 2)
                                      (if (= q p)
                                        (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push
-                                         (reader-accum-push (reader-accum-push acc d) d0) ln) 0) cap) 8)
+                                         (reader-accum-push (reader-accum-push acc d) d0) ln) 0) cap) (if (= kind 1) 16 32))
                                        (reader-accum-push (reader-accum-push acc (form-nth bv q)) (form-nth bv (+ q 1)))))
                               acc)))
-                    lp (zh-l (zl-rw-body (accumulator-2 (form-nth f 0) nbv) f 2 cx l2 ns))
+                    lp0 (zh-l (zl-rw-body (accumulator-2 (form-nth f 0) nbv) f 2 cx l2 ns))
+                    ;; the loop's answer, or THE STATE of a loop whose array was full at its last size: then the loop
+                    ;; as written, each binding begun at the state's value for it
+                    r (zl-s a "r")
+                    cbv (make-vector
+                          (loop [q 0 acc (reader-accum-new)]
+                            (if (< q nv)
+                              (recur (+ q 2)
+                                     (reader-accum-push (reader-accum-push acc (form-nth bv q))
+                                                        (zh-sp-l3 (zh-sym "nth") r (+ (zh-half q) 1))))
+                              acc)))
+                    cont (zh-l (loop [i 2 acc (accumulator-2 (form-nth f 0) cbv)]
+                                 (if (< i (form-count f)) (recur (+ i 1) (reader-accum-push acc (form-nth f i))) acc)))
+                    lp (zh-sp-l3 (zh-sym "let")
+                                 (make-vector (accumulator-2 r lp0))
+                                 (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sp-vsq "prog-h-lbuf-st?") r) cont r))
                     ;; the buffer, its address, and each outer local the long values read as the long the test found
                     fast (zh-sp-l3 (zh-sym "let")
-                                   (make-vector (loop [i 0 acc (accumulator-4 b0 (zh-l (accumulator-1 (zh-sp-vsq (if (= kind 1) "prog-h-lmap-new" "prog-h-lbuf-new")))) d0 (zl-base b0))]
+                                   (make-vector (loop [i 0 acc (accumulator-4 b0 (zh-sp-l3 (zh-sp-vsq "rt-arr-zeros") 4 (if (= kind 1) 64 32)) d0 (zl-base b0))]
                                                   (if (< i (form-count gs))
                                                     (recur (+ i 1) (reader-accum-push (reader-accum-push acc (zh-sp-u (form-nth gs i)))
                                                                                       (zh-sp-l2 (zh-sym "long") (zh-sp-u (form-nth gs i)))))
