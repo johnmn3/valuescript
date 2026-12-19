@@ -49,6 +49,7 @@ vs.cost.infer/zh-local?
 vs.cost.infer/zh-map?
 vs.cost.infer/zh-persistent
 vs.cost.infer/zh-seed
+vs.cost.infer/zl-site-else
 vs.macros/and-core
 vs.macros/case-core
 vs.macros/cond-core
