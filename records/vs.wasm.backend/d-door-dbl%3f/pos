@@ -1,25 +1,29 @@
 == fn
 vs-pos 1 relative
-b0+43 2 4 60 4 76 vs.wasm.backend/int-form
-b0+189 2 4 34 4 77 vs.compiler-utils/dsl-list3
-b0+201 2 4 3 11 34 vs.compiler-utils/dsl-list6
-b0+203 2 5 74 5 84 vs.wasm.backend/slab-end
-b0+369 2 5 48 5 85 vs.compiler-utils/dsl-list3
-b0+381 2 5 17 11 33 vs.compiler-utils/dsl-list6
-b0+383 2 6 84 6 116 vs.compiler-utils/dsl-list2
-b0+391 2 6 62 6 128 vs.compiler-utils/dsl-list3
-b0+409 2 6 31 10 47 vs.compiler-utils/dsl-list6
-b0+411 2 8 81 8 123 vs.compiler-utils/dsl-list4
-b0+425 2 8 59 8 145 vs.compiler-utils/dsl-list3
-b0+427 2 8 124 8 144 vs.wasm.backend/int-form
-b0+568 2 8 59 8 145 vs.compiler-utils/dsl-list3
-b0+580 2 7 45 9 147 vs.compiler-utils/dsl-list3
-b0+582 2 9 81 9 124 vs.compiler-utils/dsl-list4
-b0+596 2 9 59 9 146 vs.compiler-utils/dsl-list3
-b0+598 2 9 125 9 145 vs.wasm.backend/int-form
-b0+739 2 9 59 9 146 vs.compiler-utils/dsl-list3
-b0+751 2 7 45 9 147 vs.compiler-utils/dsl-list3
-b0+763 2 6 31 10 47 vs.compiler-utils/dsl-list6
-b0+783 2 5 17 11 33 vs.compiler-utils/dsl-list6
-b0+803 2 4 3 11 34 vs.compiler-utils/dsl-list6
-b0+823 0 0 0 0 0
+b0+27 2 4 3 11 34
+b0+33 2 4 34 4 77
+b0+37 2 4 60 4 76 vs.wasm.backend/int-form
+b0+183 2 4 34 4 77
+b0+187 2 4 3 11 34
+b0+191 2 5 17 11 33
+b0+197 2 5 48 5 85
+b0+201 2 5 74 5 84 vs.wasm.backend/slab-end
+b0+359 2 5 48 5 85
+b0+363 2 6 31 10 47
+b0+369 2 6 62 6 128
+b0+371 2 6 84 6 116
+b0+379 2 6 62 6 128
+b0+391 2 7 45 9 147
+b0+393 2 8 59 8 145
+b0+395 2 8 81 8 123
+b0+409 2 8 124 8 144 vs.wasm.backend/int-form
+b0+550 2 8 59 8 145
+b0+554 2 9 59 9 146
+b0+556 2 9 81 9 124
+b0+570 2 9 125 9 145 vs.wasm.backend/int-form
+b0+711 2 9 59 9 146
+b0+715 2 7 45 9 147
+b0+719 2 6 31 10 47
+b0+727 2 5 17 11 33
+b0+735 2 4 3 11 34
+b0+739 0 0 0 0 0

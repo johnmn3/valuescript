@@ -2,20 +2,20 @@ vs-record 1
 name vs.analyzer-scope/nsc-git-dep-add!
 source src/vs/analyzer_scope.vs
 span sha256:75f05918c9ac373a9096cd8c5afe0a0df71397b7dca5c0902c19fc706d8d5d41 399
-module fn fn.wasm sha256:c9ff9bd205bb7aa0190cd794517b31a6d3d28ed25a4fecf2558f5106508aa2d5 3938 kind=1
+module fn fn.wasm sha256:39fba1bbd610ad9eee7dfd9d3b68d83b225a3e50fb50907da8616b5105cca277 4452 kind=1
 module meta meta.wasm sha256:6a4fe866f5fc10bb40934a41447a5416771cbb9c70bd03dc583c5d3ef579ba70 759 kind=0
 leaf fn 0 "vs.analyzer-scope/ns-context-abs"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "nsc: not an NsContext (no NSCTX)"
-leaf fn 3 "ex-info"
-leaf fn 4 "throw-error"
-leaf fn 5 ""
-leaf fn 6 "vs.core/num-equals"
-leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.analyzer-scope/-FORM-LIST-TK"
-leaf fn 9 "lookup-value"
-leaf fn 10 "vs.core/num-add"
-leaf fn 11 "vs.analyzer-scope/frame-create"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "nsc: not an NsContext (no NSCTX)"
+leaf fn 4 "ex-info"
+leaf fn 5 "throw-error"
+leaf fn 6 ""
+leaf fn 7 "vs.analyzer-scope/-FORM-LIST-TK"
+leaf fn 8 "lookup-value"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "vs.analyzer-scope/frame-create"
+leaf fn 11 "vs.core/num-lt"
 leaf fn 12 "vs.analyzer-scope/-map-put"
 leaf fn 13 "vs.analyzer-scope/register-refers"
 leaf fn 14 "vs.core/rt-drop-own"

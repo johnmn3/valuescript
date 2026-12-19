@@ -2,23 +2,21 @@ vs-record 1
 name vs.wasm.backend/d-emit-corename-arm
 source src/vs/wasm/backend.vs
 span sha256:f33d80ddd989b753f486a4e52011f8d6706e466dd76ac5c9937267916106bf6b 351
-module fn fn.wasm sha256:50a5e12e1c322977cad90cc19fbbc0593520b23073cd64f2240a9f3be533dccb 1876 kind=1
+module fn fn.wasm sha256:b0056753030ef7be89bf44dc984a49e5bf3c1287df505879239d9f28527252ff 1794 kind=1
 module meta meta.wasm sha256:da2e8f21bca14308e1c1d137eaa1852646863221c47666d2a437d96c466b4c6c 908 kind=0
 leaf fn 0 "core-id?"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "jit-core-id?"
-leaf fn 3 "args"
-leaf fn 4 "vs.jit-wasm/ir-get"
-leaf fn 5 "vs.wasm.backend/d-host-operand-c"
-leaf fn 6 "vs.core/rt-flist1"
-leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.wasm.backend/callee"
-leaf fn 9 "vs.compiler-utils/dsl-list*"
-leaf fn 10 "vs.wasm.backend/host-type"
-leaf fn 11 "lookup-value"
-leaf fn 12 "vs.core/rt-flist2"
-leaf fn 13 "vs.core/num-add"
-leaf fn 14 "vs.core/num-double"
+leaf fn 3 "vs.wasm.backend/d-host-operand-c"
+leaf fn 4 "vs.compiler-utils/dsl-list1"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.wasm.backend/callee"
+leaf fn 7 "vs.compiler-utils/dsl-list*"
+leaf fn 8 "vs.wasm.backend/host-type"
+leaf fn 9 "lookup-value"
+leaf fn 10 "vs.compiler-utils/pair"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "vs.core/num-double"
 leaf meta 0 "vs.wasm.backend/d-emit-corename-arm"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,9 +38,6 @@ leaf meta 17 "list"
 leaf meta 18 "zipmap"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list1
-inline vs.compiler-utils/pair
-inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/d-host-operand
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:any [:no-summary "vs.core/byte-subs"]] [:any [:interop "_coreNameFi"]]] [:any [:no-summary "vs.core/rt-flist2"]]]]]

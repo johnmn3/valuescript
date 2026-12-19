@@ -2,21 +2,21 @@ vs-record 1
 name vs.wasm.backend/d-guard-test-arr
 source src/vs/wasm/backend.vs
 span sha256:d927930ba86d23eedc3f63f1df53972d2c25379b280eeccfcd4cb656218f4407 314
-module fn fn.wasm sha256:119bf711457274c5a3f9372af38d57bd69ffac348816b0f63de0b71b6d33be60 629 kind=1
+module fn fn.wasm sha256:8c6e5f18633df41a04aa0f6219c83e320aa28b5c0af1b5b6a894ba6ec7bbd1be 647 kind=1
 module meta meta.wasm sha256:d001f39a8ac196b109e5f076e9d54568137cea832b21241f4452d67cd3547010 872 kind=0
 leaf fn 0 "l"
 leaf fn 1 "str"
 leaf fn 2 "vs.reader-host/sym"
-leaf fn 3 "vs.wasm.backend/d-acc-test"
-leaf fn 4 "\x01wasm\x00i32-load"
-leaf fn 5 "\x02:offset"
-leaf fn 6 "vs.core/rt-flist4"
+leaf fn 3 "\x01wasm\x00if"
+leaf fn 4 "\x02:-"
+leaf fn 5 "\x02:i32"
+leaf fn 6 "vs.wasm.backend/d-acc-test"
 leaf fn 7 "\x01wasm\x00="
-leaf fn 8 "vs.core/rt-flist3"
-leaf fn 9 "\x01wasm\x00if"
-leaf fn 10 "\x02:-"
-leaf fn 11 "\x02:i32"
-leaf fn 12 "vs.core/rt-flist6"
+leaf fn 8 "\x01wasm\x00i32-load"
+leaf fn 9 "\x02:offset"
+leaf fn 10 "vs.compiler-utils/dsl-list4"
+leaf fn 11 "vs.compiler-utils/dsl-list3"
+leaf fn 12 "vs.compiler-utils/dsl-list6"
 leaf meta 0 "vs.wasm.backend/d-guard-test-arr"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,9 +35,6 @@ leaf meta 14 "list"
 leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/dsl-list4
-inline vs.compiler-utils/dsl-list6
 inline vs.wasm.backend/lsym
 type 1 [:all [t0] [] [:fn [[:string t0] [:any [:no-summary "vs.core/rt-flist6"]]]]]
 layout none

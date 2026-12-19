@@ -2,17 +2,18 @@ vs-record 1
 name vs.analyzer-scope/sc-loop-child
 source src/vs/analyzer_scope.vs
 span sha256:fb6c2358243cf4fc139a900940717fdda807df0b846dfe402e930e573106c923 81
-module fn fn.wasm sha256:469942a4e847a1dc28401bc058f9c5f4a7239d991f153587dcbd3f26a3e4b7a9 1660 kind=1
+module fn fn.wasm sha256:0ed4d46631a122afb0cc1722c776cec1666d3f2dbb6ddb4b6ddbeaec7c8454a3 2203 kind=1
 module meta meta.wasm sha256:1dc41716cea31e945e44a2295dc94d06f95976b647f1a760678f4b6491169e87 676 kind=0
 leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "sc: not a Scope (no SFRAME)"
-leaf fn 3 "ex-info"
-leaf fn 4 "throw-error"
-leaf fn 5 "vs.analyzer-scope/-SFRAME-TK"
-leaf fn 6 "lookup-value"
-leaf fn 7 "vs.analyzer-scope/frame-create"
-leaf fn 8 "vs.core/rt-drop-own"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "sc: not a Scope (no SFRAME)"
+leaf fn 4 "ex-info"
+leaf fn 5 "throw-error"
+leaf fn 6 "vs.analyzer-scope/-SFRAME-TK"
+leaf fn 7 "lookup-value"
+leaf fn 8 "vs.analyzer-scope/frame-create"
+leaf fn 9 "vs.core/rt-drop-own"
 leaf meta 0 "vs.analyzer-scope/sc-loop-child"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

@@ -2,8 +2,8 @@ vs-record 1
 name vs.wasm.backend/d-emit-typed-self-call
 source src/vs/wasm/backend.vs
 span sha256:bd6c1a7ea2e7382c3b9aeff8e7667d995e4d08264085dadb1c715076454af7db 1398
-module fn fn.wasm sha256:85abb0e04adfa5684cfe919066b531c27d3ae47ed690f8a0a5a9242aa14149e8 4160 kind=1
-module clo-741a47cbb788e89e clo-741a47cbb788e89e.wasm sha256:4ec7c9c76114f5f2638b25edbc6768dcf837c697fbd105225fe213ead4888f7e 862 kind=1 cid=clo-741a47cbb788e89e capc=4 argc=1
+module fn fn.wasm sha256:90ecde0f10aff52d5027b43820b8f61b00a7b139469a0217ea1ceabeb42a80fb 1639 kind=1
+module clo-741a47cbb788e89e clo-741a47cbb788e89e.wasm sha256:93b7469da3b0654cb95756626ddd695c579c6a5fcda1d37d7ad89c798c80a426 819 kind=1 cid=clo-741a47cbb788e89e capc=4 argc=1
 module meta meta.wasm sha256:1bb6f1b6be3200405bb1da6101fb34107c1aa993913703f47ee009d2d55417d7 1217 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "nth"
@@ -12,42 +12,35 @@ leaf fn 3 "vs.jit-wasm/w5-typed-park"
 leaf fn 4 "l"
 leaf fn 5 "str"
 leaf fn 6 "vs.reader-host/sym"
-leaf fn 7 "vs.core/rt-count-raw"
-leaf fn 8 "vs.core/char-count"
-leaf fn 9 "clo-741a47cbb788e89e"
-leaf fn 10 "vs.kernel-collections/reader_accum_new"
-leaf fn 11 "vs.core/rt-lng-bits"
-leaf fn 12 "vs.kernel-collections/reader_accum_push"
-leaf fn 13 "vs.form-runtime/makeList"
-leaf fn 14 "vs.core/rt-flist3"
-leaf fn 15 "vs.form-runtime/formCount"
-leaf fn 16 "vs.form-runtime/formNth"
-leaf fn 17 "vs.core/num-lt"
-leaf fn 18 "\x01wasm\x00typed-self"
-leaf fn 19 "double"
-leaf fn 20 "vs.core/num-equals"
-leaf fn 21 "\x01wasm\x00i64-reinterpret-f64"
-leaf fn 22 "vs.core/rt-flist2"
-leaf fn 23 "\x01wasm\x00i32-wrap-i64"
-leaf fn 24 "long"
-leaf fn 25 "vs.wasm.backend/d-box-local"
-leaf fn 26 "\x01wasm\x00if"
-leaf fn 27 "\x02:-"
-leaf fn 28 "\x02:i32"
-leaf fn 29 "vs.core/rt-flist6"
-leaf fn 30 "\x01wasm\x00drop"
-leaf fn 31 "\x01wasm\x00do"
-leaf fn 32 "vs.wasm.backend/host-type"
-leaf fn 33 "lookup-value"
-leaf fn 34 "vs.core/rt-drop-own"
+leaf fn 7 "vs.core/char-count"
+leaf fn 8 "clo-741a47cbb788e89e"
+leaf fn 9 "vs.compiler-utils/form-range"
+leaf fn 10 "\x01wasm\x00typed-self"
+leaf fn 11 "vs.compiler-utils/dsl-list3"
+leaf fn 12 "vs.compiler-utils/form-concat"
+leaf fn 13 "vs.compiler-utils/dsl-list*"
+leaf fn 14 "\x01wasm\x00i32-wrap-i64"
+leaf fn 15 "double"
+leaf fn 16 "vs.core/num-equals"
+leaf fn 17 "\x01wasm\x00i64-reinterpret-f64"
+leaf fn 18 "vs.compiler-utils/dsl-list2"
+leaf fn 19 "long"
+leaf fn 20 "\x01wasm\x00if"
+leaf fn 21 "\x02:-"
+leaf fn 22 "\x02:i32"
+leaf fn 23 "vs.wasm.backend/d-box-local"
+leaf fn 24 "vs.compiler-utils/dsl-list6"
+leaf fn 25 "\x01wasm\x00do"
+leaf fn 26 "\x01wasm\x00drop"
+leaf fn 27 "vs.wasm.backend/host-type"
+leaf fn 28 "lookup-value"
+leaf fn 29 "vs.compiler-utils/pair"
 leaf clo-741a47cbb788e89e 0 "nth"
-leaf clo-741a47cbb788e89e 1 "args"
-leaf clo-741a47cbb788e89e 2 "vs.jit-wasm/ir-get"
-leaf clo-741a47cbb788e89e 3 "long"
-leaf clo-741a47cbb788e89e 4 "vs.core/num-equals"
-leaf clo-741a47cbb788e89e 5 "vs.wasm.backend/d-emit-rung"
-leaf clo-741a47cbb788e89e 6 "double"
-leaf clo-741a47cbb788e89e 7 "vs.wasm.backend/d-host-operand-c"
+leaf clo-741a47cbb788e89e 1 "long"
+leaf clo-741a47cbb788e89e 2 "vs.core/num-equals"
+leaf clo-741a47cbb788e89e 3 "vs.wasm.backend/d-emit-rung"
+leaf clo-741a47cbb788e89e 4 "double"
+leaf clo-741a47cbb788e89e 5 "vs.wasm.backend/d-host-operand-c"
 leaf meta 0 "vs.wasm.backend/d-emit-typed-self-call"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -69,14 +62,6 @@ leaf meta 17 "list"
 leaf meta 18 "zipmap"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list*
-inline vs.compiler-utils/dsl-list2
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/dsl-list6
-inline vs.compiler-utils/form-concat
-inline vs.compiler-utils/form-range
-inline vs.compiler-utils/pair
-inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/lsym

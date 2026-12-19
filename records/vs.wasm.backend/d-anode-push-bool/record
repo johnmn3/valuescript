@@ -2,11 +2,11 @@ vs-record 1
 name vs.wasm.backend/d-anode-push-bool
 source src/vs/wasm/backend.vs
 span sha256:faaacd51bab77013575e570146e71dd558054f9425d26f39a6e8e12e29c01340 169
-module fn fn.wasm sha256:bb5f5805a3992d3bb09fca2e8760fbde2240482d13c8206a39821a83f79d6e68 527 kind=1
+module fn fn.wasm sha256:327c16b4fbec6149627def143c48c54c69f1fa06ec4c277683c7fb546a02cfe7 533 kind=1
 module meta meta.wasm sha256:306d9d5d8250bb5b7c2444c7cdbc4eb5ec5f6c31efa4da8aa83be4a5129f375a 814 kind=0
 leaf fn 0 "vs.jit-wasm/wu-fi-tr"
 leaf fn 1 "vs.wasm.backend/d-host-operand-c"
-leaf fn 2 "vs.core/rt-flist1"
+leaf fn 2 "vs.compiler-utils/dsl-list1"
 leaf fn 3 "vs.wasm.backend/callee"
 leaf fn 4 "vs.compiler-utils/dsl-list*"
 leaf meta 0 "vs.wasm.backend/d-anode-push-bool"
@@ -28,7 +28,6 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list1
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/d-host-operand
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]

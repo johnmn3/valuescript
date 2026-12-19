@@ -3,17 +3,17 @@ vs-pos 1 relative
 b0+11 2 10 14 10 44
 b0+17 2 10 3 14 22
 b0+19 2 11 35 11 45 vs.wasm.backend/cx-mb
-b0+29 2 11 46 11 66 vs.jit-wasm/call-arg
-b0+74 2 11 18 11 67
-b0+78 2 11 12 11 68 vs.wasm.backend/lsym
-b0+96 2 10 3 14 22
-b0+98 2 11 72 11 92 vs.jit-wasm/call-arg
-b0+143 2 10 3 14 22
-b0+145 2 12 36 12 51 vs.wasm.backend/d-raw-test
-b0+215 2 12 5 14 21 vs.compiler-utils/dsl-list6
-b0+217 2 13 50 13 81
-b0+237 2 13 19 13 103 vs.compiler-utils/dsl-list6
-b0+239 2 13 82 13 100 vs.wasm.backend/d-raw-kind2
-b0+281 2 13 19 13 103 vs.compiler-utils/dsl-list6
-b0+301 2 12 5 14 21 vs.compiler-utils/dsl-list6
-b0+321 0 0 0 0 0
+b0+29 2 11 46 11 66
+b0+65 2 11 18 11 67
+b0+69 2 11 12 11 68 vs.wasm.backend/lsym
+b0+87 2 10 3 14 22
+b0+89 2 11 72 11 92
+b0+125 2 10 3 14 22
+b0+127 2 12 5 14 21
+b0+133 2 12 36 12 51 vs.wasm.backend/d-raw-test
+b0+187 2 13 19 13 103
+b0+193 2 13 50 13 81
+b0+213 2 13 82 13 100 vs.wasm.backend/d-raw-kind2
+b0+247 2 13 19 13 103
+b0+255 2 12 5 14 21
+b0+263 0 0 0 0 0

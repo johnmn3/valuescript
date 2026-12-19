@@ -2,17 +2,15 @@ vs-record 1
 name vs.wasm.backend/d-rung-count
 source src/vs/wasm/backend.vs
 span sha256:432e09fb5261f694b5c75a26c9ee08cb4181ce72c33e366f2d7b5301b210a2ac 337
-module fn fn.wasm sha256:9275e8824b80f25b0f66c4b5c0e38c174607d96b9ba3a43dc2ad7b566d84f73b 1511 kind=1
+module fn fn.wasm sha256:99a443ea6099adee49972bfe7f0a09250d3c82ab763bcc4e6e6153ba4b27a0cd 1451 kind=1
 module meta meta.wasm sha256:55c979ebbec8e128286f2a7ada8fde8d04cad7217910c6f44223e75c355a9d39 901 kind=0
 leaf fn 0 "\x01wasm\x00i64-ctz"
 leaf fn 1 "\x01wasm\x00i64-popcnt"
 leaf fn 2 "\x01wasm\x00i64-clz"
-leaf fn 3 "args"
-leaf fn 4 "vs.jit-wasm/ir-get"
-leaf fn 5 "vs.wasm.backend/d-emit-rung"
-leaf fn 6 "vs.core/rt-flist2"
-leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.core/num-equals"
+leaf fn 3 "vs.wasm.backend/d-emit-rung"
+leaf fn 4 "vs.compiler-utils/dsl-list2"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-equals"
 leaf meta 0 "vs.wasm.backend/d-rung-count"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,8 +31,6 @@ leaf meta 16 "list"
 leaf meta 17 "zipmap"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list2
-inline vs.jit-wasm/call-arg
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :long] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,19 +2,19 @@ vs-record 1
 name vs.wasm.backend/d-eq-emit-bad?
 source src/vs/wasm/backend.vs
 span sha256:0c56e3e8d8967305da178fa5481779f5c12aa324cd1f04dd692a919806791cbd 237
-module fn fn.wasm sha256:b0ebd423cb238309ea506f7b569022eec5f1b8feda349a423a73abdd4272e9aa 810 kind=1
+module fn fn.wasm sha256:b3f9e7d6fa0efed97939e47c2344a9c39a543c26877caa4f03da9fb870116eb6 816 kind=1
 module meta meta.wasm sha256:ad145eea6e162beb1dd2210ee81eec0ed5f9ee6888cbb9c2622466cab1b1b0b7 815 kind=0
 leaf fn 0 "vs.wasm.backend/d-host-operand-c"
-leaf fn 1 "\x01wasm\x00zero?"
-leaf fn 2 "vs.core/rt-flist2"
-leaf fn 3 "\x01wasm\x00memory-size"
-leaf fn 4 "vs.core/rt-flist1"
-leaf fn 5 "\x01wasm\x00bit-xor"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/rt-flist3"
-leaf fn 8 "\x01wasm\x00*"
-leaf fn 9 "\x01wasm\x00>=u"
-leaf fn 10 "\x01wasm\x00bit-or"
+leaf fn 1 "\x01wasm\x00bit-or"
+leaf fn 2 "\x01wasm\x00zero?"
+leaf fn 3 "vs.compiler-utils/dsl-list2"
+leaf fn 4 "\x01wasm\x00>=u"
+leaf fn 5 "\x01wasm\x00*"
+leaf fn 6 "\x01wasm\x00memory-size"
+leaf fn 7 "vs.compiler-utils/dsl-list1"
+leaf fn 8 "\x01wasm\x00bit-xor"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.compiler-utils/dsl-list3"
 leaf meta 0 "vs.wasm.backend/d-eq-emit-bad?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,8 +34,6 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list2
-inline vs.compiler-utils/dsl-list3
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/slab-end
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.core/rt-flist3"]]]]]

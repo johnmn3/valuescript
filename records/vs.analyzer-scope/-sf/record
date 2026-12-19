@@ -1,14 +1,15 @@
 vs-record 1
 name vs.analyzer-scope/-sf
 source src/vs/analyzer_scope.vs
-span sha256:1acea82ce567c35ddd3dba18294abee60b962366e9a7632c8d39178137a0f6be 135
-module fn fn.wasm sha256:fdead2b8b6e5160d937b70b075096e931d2722bcdc4abba51dd79c282c7184dc 593 kind=1
+span sha256:0e73bc2afd1f518e79148ba3f1b4b3b4dadcbe5acc668884b3d64c49f74b420e 136
+module fn fn.wasm sha256:fdeb67181a9c52e76ed9dc4dd4e00b76c255b3f08996195040a1428313985dc2 879 kind=1
 module meta meta.wasm sha256:1077144a2dc350a520d87ba00d66edc4f639b956d0058dcc9ebdbc34fbb7b7a0 656 kind=0
 leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "sc: not a Scope (no SFRAME)"
-leaf fn 3 "ex-info"
-leaf fn 4 "throw-error"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "sc: not a Scope (no SFRAME)"
+leaf fn 4 "ex-info"
+leaf fn 5 "throw-error"
 leaf meta 0 "vs.analyzer-scope/-sf"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

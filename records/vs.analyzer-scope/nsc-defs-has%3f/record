@@ -2,18 +2,17 @@ vs-record 1
 name vs.analyzer-scope/nsc-defs-has?
 source src/vs/analyzer_scope.vs
 span sha256:6132da146e1dc469d5a114f17e00545ef4e07d00da86395a4b49cb42a9e5c296 78
-module fn fn.wasm sha256:14bea3379ed32018702bae7eacaba7d1c41038539e58372a71228962973b1deb 6048 kind=1
+module fn fn.wasm sha256:ac0dec072a4a2190eed2616c64a7feaffec219d43a487ef2160f2fd7b1cfccc9 6542 kind=1
 module meta meta.wasm sha256:03ee1d00187ed8403cc52dbc84994a9b6bfbf268379ea505ca137946229b395a 690 kind=0
 leaf fn 0 "vs.analyzer-scope/ns-context-abs"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "nsc: not an NsContext (no NSCTX)"
-leaf fn 3 "ex-info"
-leaf fn 4 "throw-error"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-equals"
-leaf fn 7 "vs.core/num-sub"
-leaf fn 8 "vs.analyzer-scope/-name-hash"
-leaf fn 9 "vs.core/num-bnot"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "nsc: not an NsContext (no NSCTX)"
+leaf fn 4 "ex-info"
+leaf fn 5 "throw-error"
+leaf fn 6 "vs.core/num-sub"
+leaf fn 7 "vs.analyzer-scope/-name-hash"
+leaf fn 8 "vs.core/num-bnot"
 leaf meta 0 "vs.analyzer-scope/nsc-defs-has?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

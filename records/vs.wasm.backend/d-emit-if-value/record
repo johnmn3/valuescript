@@ -2,37 +2,33 @@ vs-record 1
 name vs.wasm.backend/d-emit-if-value
 source src/vs/wasm/backend.vs
 span sha256:56f5bdd6c917fa6448edeb422d4b7ed2fe9efaeeea3b931441289aad3682fe8f 521
-module fn fn.wasm sha256:ace78b2d4568fd628bf110a48915bd82a1ef2a543a9676b7bd79307174d9f0df 2960 kind=1
+module fn fn.wasm sha256:a201b1e1ee7f995d686ff9731f80c88609d2c6c0e4dc54040653cfe2c559ea3a 2941 kind=1
 module meta meta.wasm sha256:bc511a01c5f694c33e55e4ff57100c4604e75d04bce6e3a1d660a8cd9cc24e7b 771 kind=0
 leaf fn 0 "vs.jit-wasm/w5-value-mt"
-leaf fn 1 "test"
-leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "vs.wasm.backend/d-emit-test"
-leaf fn 4 "then"
-leaf fn 5 "vs.jit-wasm/w5-rung-type?"
-leaf fn 6 "vs.wasm.backend/d-emit-rung"
-leaf fn 7 "vs.core/rt-flist2"
-leaf fn 8 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 9 "vs.form-runtime/formNth"
-leaf fn 10 "else"
-leaf fn 11 "vs.core/rt-lng-bits"
-leaf fn 12 "vs.core/num-equals"
-leaf fn 13 "vs.wasm.backend/gap-mode"
-leaf fn 14 "lookup-value"
-leaf fn 15 "deref"
-leaf fn 16 "vs.jit.runtime-abi/uni-frame-env-mode"
-leaf fn 17 "UNI-GAP"
-leaf fn 18 "w5-emit-if-value: a missing f64 else (the current frame gaps)"
-leaf fn 19 "println"
-leaf fn 20 "vs.jit-wasm/emit-gap"
-leaf fn 21 "\x02:dsl-gap"
-leaf fn 22 "vs.core/rt-kvmap-own"
-leaf fn 23 "throw-error"
-leaf fn 24 "\x02:f64"
-leaf fn 25 "\x02:i32"
-leaf fn 26 "\x01wasm\x00if"
-leaf fn 27 "\x02:-"
-leaf fn 28 "vs.core/rt-flist6"
+leaf fn 1 "vs.wasm.backend/d-emit-test"
+leaf fn 2 "vs.jit-wasm/w5-rung-type?"
+leaf fn 3 "vs.wasm.backend/d-emit-rung"
+leaf fn 4 "vs.compiler-utils/pair"
+leaf fn 5 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 6 "vs.compiler-utils/pair-form"
+leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-equals"
+leaf fn 9 "vs.wasm.backend/gap-mode"
+leaf fn 10 "lookup-value"
+leaf fn 11 "deref"
+leaf fn 12 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 13 "UNI-GAP"
+leaf fn 14 "w5-emit-if-value: a missing f64 else (the current frame gaps)"
+leaf fn 15 "println"
+leaf fn 16 "vs.jit-wasm/emit-gap"
+leaf fn 17 "\x02:dsl-gap"
+leaf fn 18 "vs.core/rt-kvmap-own"
+leaf fn 19 "throw-error"
+leaf fn 20 "\x01wasm\x00if"
+leaf fn 21 "\x02:-"
+leaf fn 22 "\x02:f64"
+leaf fn 23 "\x02:i32"
+leaf fn 24 "vs.compiler-utils/dsl-list6"
 leaf meta 0 "vs.wasm.backend/d-emit-if-value"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -52,14 +48,8 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list6
-inline vs.compiler-utils/pair
-inline vs.compiler-utils/pair-form
-inline vs.jit-wasm/ir-if-else
-inline vs.jit-wasm/ir-if-test
-inline vs.jit-wasm/ir-if-then
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/gap!
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
-layout value
+layout value collection
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

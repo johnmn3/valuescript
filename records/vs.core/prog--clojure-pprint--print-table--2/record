@@ -3,9 +3,9 @@ name vs.core/prog--clojure-pprint--print-table--2
 source src/vs/core.vs
 span sha256:949eba56db02226a5819c52c491724248238916833753c50fca10333401c2b57 1483
 module fn fn.wasm sha256:154aba6f6d173eb187653045c2e6e9ec5dcde14b778654991ef89294ea1c0dd2 2709 kind=1
-module clo-c76fa0d944eda0d6 clo-c76fa0d944eda0d6.wasm sha256:b37384f082115602dae8c21bbc6e8b7302546f41ce18810fda5c68060bb52783 1118 kind=1 cid=clo-c76fa0d944eda0d6 capc=1 argc=1
-module clo-4db0b965e1f2bbf7 clo-4db0b965e1f2bbf7.wasm sha256:7416575168c27dce2d44682f2ec12d008487329dba4ee0456b12f5d5d8e80609 1795 kind=1 cid=clo-4db0b965e1f2bbf7 capc=1 argc=2
-module clo-4052bbf2d1929c95 clo-4052bbf2d1929c95.wasm sha256:87df1e461a736cddb5c1601d5ee22f3e2ee3cf3a65f3d3678fb4008acdf92974 4512 kind=1 cid=clo-4052bbf2d1929c95 capc=2 argc=1
+module clo-c76fa0d944eda0d6 clo-c76fa0d944eda0d6.wasm sha256:a2773a2a0690e5aeb1e11b1ab7d403f0984df50d122ae2247a18055de6daa95d 1116 kind=1 cid=clo-c76fa0d944eda0d6 capc=1 argc=1
+module clo-4db0b965e1f2bbf7 clo-4db0b965e1f2bbf7.wasm sha256:9f2dc23b9c87f44b68e824608e3141ebf00ba66873c4cd599a4abe1d647929d7 1793 kind=1 cid=clo-4db0b965e1f2bbf7 capc=1 argc=2
+module clo-4052bbf2d1929c95 clo-4052bbf2d1929c95.wasm sha256:74f32e6f3eefa26ea2bdbd16397d81ddf93000191253ad127e27f5d87e5694a7 4510 kind=1 cid=clo-4052bbf2d1929c95 capc=2 argc=1
 module clo-ccf344ef76ef86d5 clo-ccf344ef76ef86d5.wasm sha256:6a9dfc9ee99d49a2723dc538771b8363c182016c1ae0cf9bd3536f683e3f6049 350 kind=1 cid=clo-ccf344ef76ef86d5 capc=0 argc=1
 module clo-a74b33b67c8f8e19 clo-a74b33b67c8f8e19.wasm sha256:4de3e004d61967adc9e5265aa4163500ea2b406073364c7a14e052f82e1ab8e2 576 kind=1 cid=clo-a74b33b67c8f8e19 capc=2 argc=1
 module clo-823f31b284ac8205 clo-823f31b284ac8205.wasm sha256:2cb603b7c98a4ebfd0baf709bd84de73b64f925706690e0533da3fb80fc71344 402 kind=1 cid=clo-823f31b284ac8205 capc=1 argc=1
@@ -47,7 +47,7 @@ leaf clo-c76fa0d944eda0d6 7 "vs.core/prog-h-ea-alength"
 leaf clo-c76fa0d944eda0d6 8 "vs.core/line-range?"
 leaf clo-c76fa0d944eda0d6 9 " vs-line-range-count"
 leaf clo-c76fa0d944eda0d6 10 "vs.core/prog-h-struct-call"
-leaf clo-c76fa0d944eda0d6 11 "vs.core/rt-count"
+leaf clo-c76fa0d944eda0d6 11 "vs.core/rt-cnt"
 leaf clo-c76fa0d944eda0d6 12 "vs.core/prog--reduce--3"
 leaf clo-4db0b965e1f2bbf7 0 "vs.core/rt-nil"
 leaf clo-4db0b965e1f2bbf7 1 "vs.core/-c2-get3"
@@ -61,7 +61,7 @@ leaf clo-4db0b965e1f2bbf7 8 "vs.core/prog-h-ea-alength"
 leaf clo-4db0b965e1f2bbf7 9 "vs.core/line-range?"
 leaf clo-4db0b965e1f2bbf7 10 " vs-line-range-count"
 leaf clo-4db0b965e1f2bbf7 11 "vs.core/prog-h-struct-call"
-leaf clo-4db0b965e1f2bbf7 12 "vs.core/rt-count"
+leaf clo-4db0b965e1f2bbf7 12 "vs.core/rt-cnt"
 leaf clo-4db0b965e1f2bbf7 13 "vs.core/num-gt"
 leaf clo-4052bbf2d1929c95 0 "| "
 leaf clo-4052bbf2d1929c95 1 " | "
@@ -78,7 +78,7 @@ leaf clo-4052bbf2d1929c95 11 "vs.core/prog-h-ea-alength"
 leaf clo-4052bbf2d1929c95 12 "vs.core/line-range?"
 leaf clo-4052bbf2d1929c95 13 " vs-line-range-count"
 leaf clo-4052bbf2d1929c95 14 "vs.core/prog-h-struct-call"
-leaf clo-4052bbf2d1929c95 15 "vs.core/rt-count"
+leaf clo-4052bbf2d1929c95 15 "vs.core/rt-cnt"
 leaf clo-4052bbf2d1929c95 16 "vs.core/num-sub"
 leaf clo-4052bbf2d1929c95 17 " "
 leaf clo-4052bbf2d1929c95 18 "vs.core/num-lt"

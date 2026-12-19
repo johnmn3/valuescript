@@ -2,14 +2,14 @@ vs-record 1
 name vs.analyzer-scope/sc-loop?
 source src/vs/analyzer_scope.vs
 span sha256:da21f181f6e2a164908e09a34a8b127eac9f4a0c975112b8d47129ec942bd7f7 52
-module fn fn.wasm sha256:6e273800bd4c1c3b55eacb47711ba2b0228956a7dd245cd1691f90e84399e006 697 kind=1
+module fn fn.wasm sha256:bc24929802968a92672bcc662cc123416676659538c2a87c145509625db09b10 959 kind=1
 module meta meta.wasm sha256:e2058c09803313b3896afd71f5457044750370ad4c393f097d9b5df5d101bc27 666 kind=0
 leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "sc: not a Scope (no SFRAME)"
-leaf fn 3 "ex-info"
-leaf fn 4 "throw-error"
-leaf fn 5 "vs.core/num-equals"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "sc: not a Scope (no SFRAME)"
+leaf fn 4 "ex-info"
+leaf fn 5 "throw-error"
 leaf meta 0 "vs.analyzer-scope/sc-loop?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

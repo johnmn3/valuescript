@@ -2,19 +2,19 @@ vs-record 1
 name vs.wasm.backend/packed-arg
 source src/vs/wasm/backend.vs
 span sha256:b37ce89038cc5a3dfe7cc6417faba59d1ed5d2a8e9f102340143dce3dd81c0e7 363
-module fn fn.wasm sha256:e7106ea4d66dde7de45a84f2276a2164dec443cd83b0e1a0b2f02d5f62e7c6dd 1137 kind=1
+module fn fn.wasm sha256:ce3b75f67217d737881b6e774f3a1ca23ce021a625cc6769c81a1563405302a8 751 kind=1
 module meta meta.wasm sha256:0ec34d965df466760fb0c56d7e06d78218a2c58958cacb7bde3681886507a212 987 kind=0
-leaf fn 0 "vs.kernel-collections/reader_accum_new"
+leaf fn 0 "vs.compiler-utils/acc"
 leaf fn 1 "\x01wasm\x00i32-load"
-leaf fn 2 "vs.kernel-collections/reader_accum_push"
+leaf fn 2 "vs.compiler-utils/acc+"
 leaf fn 3 "l"
 leaf fn 4 "str"
 leaf fn 5 "vs.reader-host/sym"
 leaf fn 6 "\x02:offset"
-leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.form-runtime/makeList"
-leaf fn 9 "vs.core/num-mul"
-leaf fn 10 "vs.core/num-add"
+leaf fn 7 "vs.core/num-mul"
+leaf fn 8 "vs.core/num-add"
+leaf fn 9 "vs.compiler-utils/acc-list"
+leaf fn 10 "vs.core/rt-lng-bits"
 leaf fn 11 "vs.core/num-double"
 leaf meta 0 "vs.wasm.backend/packed-arg"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -34,12 +34,9 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/acc
-inline vs.compiler-utils/acc+
-inline vs.compiler-utils/acc-list
 inline vs.wasm.backend/lsym
 type 1 [:all [t0 t1 t2] [[:Arith :add :long t1 t2] [:Arith :mul :long t0 t1]] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 typed 0 long>any fn$t0
 typed 1 double>any fn$t1
-layout value
+layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

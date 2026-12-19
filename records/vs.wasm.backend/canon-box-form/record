@@ -2,12 +2,12 @@ vs-record 1
 name vs.wasm.backend/canon-box-form
 source src/vs/wasm/backend.vs
 span sha256:263bf2e3b4eac849fe2a049f9d9563736e1a9d970b8291adcc25138f1ac16948 286
-module fn fn.wasm sha256:8e6bfb85c5d451553c9d5477b0664edb2a088553df65a5bf5bf1aa655ba1a6f5 1130 kind=1
+module fn fn.wasm sha256:426f2454b6ce23723eed561befc2b81c52c5c1d43ae4a2431c8687c7f70c0afe 1140 kind=1
 module meta meta.wasm sha256:c8fc0ad4968ed126e5e09692c20b5fc6239cb6780bd7cf8ff3acfcc17d1bc822 948 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/boxnil-fi"
 leaf fn 2 "vs.jit-wasm/boxbool-fi"
-leaf fn 3 "vs.core/rt-flist1"
+leaf fn 3 "vs.compiler-utils/dsl-list1"
 leaf fn 4 "vs.wasm.backend/callee"
 leaf fn 5 "vs.compiler-utils/dsl-list*"
 leaf fn 6 "vs.core/rt-lng-bits"
@@ -32,7 +32,6 @@ leaf meta 16 "zipmap"
 leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list1
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.form-runtime/makeList"]]]]]

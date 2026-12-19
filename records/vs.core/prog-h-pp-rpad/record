@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-pp-rpad
 source src/vs/core.vs
 span sha256:1a11f6e52f23a15610df23dcd6effd1e8f9b8f75c4037a61fdeba0a4a72453ce 88
-module fn fn.wasm sha256:27a077fab5bc1b5685d5af35dc41b295c027b58dd71d6d4c9824fc895d754263 2909 kind=1
+module fn fn.wasm sha256:eaf75034784c559dc5805b3d9c8b565bb00a30c990363ac4b32ca2b6cee81070 2907 kind=1
 module meta meta.wasm sha256:3551f7732a6a803a3956e8aa8bd0d1623a67d65912689c29bbffed402363682d 670 kind=0
 leaf fn 0 "vs.core/rt-text?"
 leaf fn 1 "vs.core/rt-text-count"
@@ -13,7 +13,7 @@ leaf fn 5 "vs.core/prog-h-ea-alength"
 leaf fn 6 "vs.core/line-range?"
 leaf fn 7 " vs-line-range-count"
 leaf fn 8 "vs.core/prog-h-struct-call"
-leaf fn 9 "vs.core/rt-count"
+leaf fn 9 "vs.core/rt-cnt"
 leaf fn 10 "vs.core/num-sub"
 leaf fn 11 ""
 leaf fn 12 " "

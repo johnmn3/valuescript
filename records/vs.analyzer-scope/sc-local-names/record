@@ -2,15 +2,15 @@ vs-record 1
 name vs.analyzer-scope/sc-local-names
 source src/vs/analyzer_scope.vs
 span sha256:857182c32e47d5234e8faf90ab247f12f1842886998a6d47d7ba375a243d5057 1043
-module fn fn.wasm sha256:48361e2f4e2abdfaacd8b41ec7005b75495248ea5d448e607493e85693668ad0 4666 kind=1
+module fn fn.wasm sha256:61ef2a0eee72b054b17f30fe99a2da5167a1ee7aa990a90260ed91c330f77c6d 4923 kind=1
 module meta meta.wasm sha256:59a0db111fe72fcf6e49bb1a78824fb7a0403803488ed20a8cbdffb0d438d48c 678 kind=0
 leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "sc: not a Scope (no SFRAME)"
-leaf fn 3 "ex-info"
-leaf fn 4 "throw-error"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-equals"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "sc: not a Scope (no SFRAME)"
+leaf fn 4 "ex-info"
+leaf fn 5 "throw-error"
+leaf fn 6 "vs.core/num-lt"
 leaf fn 7 "fnself"
 leaf fn 8 "vs.analyzer-scope/-FORM-LIST-TK"
 leaf fn 9 "lookup-value"

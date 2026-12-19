@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-door-f64
 source src/vs/wasm/backend.vs
 span sha256:317aaedb0135a92571711ec390c407f7f51d0bfb44a86ccc88d0b6e9951e6923 978
-module fn fn.wasm sha256:f5dc7fddde1251a3b6abb39ad3b8258e9109fb863f03579c715ed13c8e0cd0da 4570 kind=1
+module fn fn.wasm sha256:310d8b841826fbd9b5cc42bcd0c53b9f9e339bbf47e56decb50d3866e95558ef 3773 kind=1
 module meta meta.wasm sha256:07b16de3d6ea4cff37edd2be4b003bd9478cbbfeec0ccf8bbb24e6d81f2333ec 809 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-door-leaf"
@@ -11,27 +11,24 @@ leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "vs.jit-wasm/w5-rung-mt"
 leaf fn 5 "vs.wasm.backend/d-emit-rung"
 leaf fn 6 "\x01wasm\x00f64-convert-i64"
-leaf fn 7 "vs.core/rt-flist2"
-leaf fn 8 "vs.jit-wasm/local-windex"
-leaf fn 9 "l"
-leaf fn 10 "str"
-leaf fn 11 "vs.reader-host/sym"
-leaf fn 12 "\x01wasm\x00f64-load"
+leaf fn 7 "vs.compiler-utils/dsl-list2"
+leaf fn 8 "\x01wasm\x00f64-load"
+leaf fn 9 "vs.jit-wasm/local-windex"
+leaf fn 10 "l"
+leaf fn 11 "str"
+leaf fn 12 "vs.reader-host/sym"
 leaf fn 13 "\x02:offset"
-leaf fn 14 "vs.core/rt-flist4"
-leaf fn 15 "args"
-leaf fn 16 "vs.jit-wasm/ir-get"
-leaf fn 17 "\x01wasm\x00i32-load"
+leaf fn 14 "vs.compiler-utils/dsl-list4"
+leaf fn 15 "\x01wasm\x00+"
+leaf fn 16 "\x01wasm\x00i32-load"
+leaf fn 17 "\x01wasm\x00shl"
 leaf fn 18 "vs.wasm.backend/d-raw-idx"
-leaf fn 19 "\x01wasm\x00shl"
-leaf fn 20 "vs.core/rt-flist3"
-leaf fn 21 "\x01wasm\x00+"
-leaf fn 22 "vs.jit-wasm/ir-count"
-leaf fn 23 "vs.jit-wasm/w5-door-op"
-leaf fn 24 "\x01wasm\x00-"
-leaf fn 25 "\x01wasm\x00*"
-leaf fn 26 "vs.wasm.backend/d-door-f64"
-leaf fn 27 "vs.core/num-lt"
+leaf fn 19 "vs.compiler-utils/dsl-list3"
+leaf fn 20 "vs.jit-wasm/w5-door-op"
+leaf fn 21 "\x01wasm\x00-"
+leaf fn 22 "\x01wasm\x00*"
+leaf fn 23 "vs.wasm.backend/d-door-f64"
+leaf fn 24 "vs.core/num-lt"
 leaf meta 0 "vs.wasm.backend/d-door-f64"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,11 +48,6 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list2
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/dsl-list4
-inline vs.jit-wasm/call-arg
-inline vs.jit-wasm/ir-call-argc
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-raw-addr
 inline vs.wasm.backend/lsym

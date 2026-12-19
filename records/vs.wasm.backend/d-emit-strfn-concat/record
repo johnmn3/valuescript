@@ -2,22 +2,20 @@ vs-record 1
 name vs.wasm.backend/d-emit-strfn-concat
 source src/vs/wasm/backend.vs
 span sha256:1cc1e8b0a7dc5a97dffcad2431803d51d97a4b7cda40d08c64fbdae59d153065 469
-module fn fn.wasm sha256:e54a5a4834e73d694b0f56377748075af06a393468c64319414bafcbab6931aa 1851 kind=1
+module fn fn.wasm sha256:f2ee637be84af011062e22939de3a3b097cbd228d4c71db2a743f9f70d3b1dba 1767 kind=1
 module meta meta.wasm sha256:e726fecf31e704edb67c1929de91fefa4397c7c300281bfd1b1c86aa70c73a27 945 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/str-fi"
 leaf fn 2 "vs.core/num-add"
-leaf fn 3 "args"
-leaf fn 4 "vs.jit-wasm/ir-get"
-leaf fn 5 "vs.wasm.backend/d-host-operand-c"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.wasm.backend/d-emit-strfn-concat"
-leaf fn 8 "vs.core/rt-flist2"
-leaf fn 9 "vs.wasm.backend/callee"
-leaf fn 10 "vs.compiler-utils/dsl-list*"
-leaf fn 11 "vs.core/num-sub"
-leaf fn 12 "vs.core/num-equals"
-leaf fn 13 "vs.core/num-double"
+leaf fn 3 "vs.wasm.backend/d-host-operand-c"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.wasm.backend/d-emit-strfn-concat"
+leaf fn 6 "vs.compiler-utils/dsl-list2"
+leaf fn 7 "vs.wasm.backend/callee"
+leaf fn 8 "vs.compiler-utils/dsl-list*"
+leaf fn 9 "vs.core/num-sub"
+leaf fn 10 "vs.core/num-equals"
+leaf fn 11 "vs.core/num-double"
 leaf meta 0 "vs.wasm.backend/d-emit-strfn-concat"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,8 +37,6 @@ leaf meta 17 "list"
 leaf meta 18 "zipmap"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list2
-inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand

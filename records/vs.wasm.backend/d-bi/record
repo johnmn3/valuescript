@@ -2,10 +2,10 @@ vs-record 1
 name vs.wasm.backend/d-bi
 source src/vs/wasm/backend.vs
 span sha256:259e4882fd29f490ba0c83e875f1cca2419bafd29771353483934398a6219156 103
-module fn fn.wasm sha256:eece84878dae05b0087be2cddb9699bab3c2296d42fce138e23c91c79c76bb33 464 kind=1
+module fn fn.wasm sha256:2ee1c0ef53902efe4aa9def90dae73b164e2d5cdd8184140236d98ff0f436673 474 kind=1
 module meta meta.wasm sha256:4da1703675746cd974bafe38191ff1553b3be1eeda73b45aa82b0db7e879758f 797 kind=0
 leaf fn 0 "vs.jit-wasm/wh-fi-box-i32"
-leaf fn 1 "vs.core/rt-flist1"
+leaf fn 1 "vs.compiler-utils/dsl-list1"
 leaf fn 2 "vs.wasm.backend/callee"
 leaf fn 3 "vs.compiler-utils/dsl-list*"
 leaf meta 0 "vs.wasm.backend/d-bi"
@@ -27,7 +27,6 @@ leaf meta 15 "zipmap"
 leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list1
 inline vs.wasm.backend/call-fi
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 layout none

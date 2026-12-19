@@ -2,14 +2,15 @@ vs-record 1
 name vs.analyzer-scope/nsc-add-import!
 source src/vs/analyzer_scope.vs
 span sha256:3a84e9d85e87b0a0799103ff5921f74034a8dbe8ad6dfe074448ddbb47064159 137
-module fn fn.wasm sha256:e59aa2fa1d319dc15716fb0896764f1c1d42c04ee967bfb155e87fd1445ca2f0 820 kind=1
+module fn fn.wasm sha256:41ddec3158ab622381d6a9c744cc0733fc87ce9b643f7ca73b800361c98263ed 1106 kind=1
 module meta meta.wasm sha256:d083c122954fb087eb959d09d7411e1770fcb2ec112f8f10c8964dc03043e2fe 707 kind=0
 leaf fn 0 "vs.analyzer-scope/ns-context-abs"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "nsc: not an NsContext (no NSCTX)"
-leaf fn 3 "ex-info"
-leaf fn 4 "throw-error"
-leaf fn 5 "vs.analyzer-scope/-map-put"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "nsc: not an NsContext (no NSCTX)"
+leaf fn 4 "ex-info"
+leaf fn 5 "throw-error"
+leaf fn 6 "vs.analyzer-scope/-map-put"
 leaf meta 0 "vs.analyzer-scope/nsc-add-import!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

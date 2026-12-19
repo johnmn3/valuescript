@@ -2,23 +2,24 @@ vs-record 1
 name vs.wasm.backend/d-emit-call
 source src/vs/wasm/backend.vs
 span sha256:2775e941a3cc5987791b5999c127cdacb3ff576b600cc5095a6fbaead61a05f7 782
-module fn fn.wasm sha256:5f5dbc9d69856011cd4e089f66697db04cefb8f465fb9bb667c0265610d03952 1051 kind=1
+module fn fn.wasm sha256:22892854ddc8a47332ae7d0b0cb2aa4018acb72b71fa4287b7fe7f0dfab9cfd2 1074 kind=1
 module meta meta.wasm sha256:b4ce17292eb558b91df862907527bb12754efb1f33f360a200cc1bd26b165e5c 980 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-lazy-arg-scope?"
 leaf fn 2 "vs.jit-wasm/w5-sc-depth"
 leaf fn 3 "vs.jit-wasm/w5-sc-open-env"
-leaf fn 4 "vs.jit-wasm/-u5-core-name"
+leaf fn 4 "vs.jit-wasm/call-core-name"
 leaf fn 5 "vs.jit-wasm/-wcnm"
 leaf fn 6 "vs.wasm.backend/d-emit-call-cmp"
-leaf fn 7 "vs.jit-wasm/w5-sc-base"
-leaf fn 8 "vs.core/num-add"
-leaf fn 9 "vs.wasm.backend/d-sc-open"
-leaf fn 10 "vs.form-runtime/formNth"
-leaf fn 11 "vs.wasm.backend/d-sc-close-all"
-leaf fn 12 "\x01wasm\x00do"
-leaf fn 13 "vs.core/rt-flist3"
-leaf fn 14 "vs.core/rt-flist2"
+leaf fn 7 "\x01wasm\x00do"
+leaf fn 8 "vs.jit-wasm/w5-sc-base"
+leaf fn 9 "vs.core/num-add"
+leaf fn 10 "vs.wasm.backend/d-sc-open"
+leaf fn 11 "vs.compiler-utils/pair-form"
+leaf fn 12 "vs.compiler-utils/pair-mt"
+leaf fn 13 "vs.wasm.backend/d-sc-close-all"
+leaf fn 14 "vs.compiler-utils/dsl-list3"
+leaf fn 15 "vs.compiler-utils/pair"
 leaf meta 0 "vs.wasm.backend/d-emit-call"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,11 +39,6 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/pair
-inline vs.compiler-utils/pair-form
-inline vs.compiler-utils/pair-mt
-inline vs.jit-wasm/call-core-name
 inline vs.wasm.backend/cx-mb
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 layout value

@@ -2,11 +2,20 @@ vs-record 1
 name vs.wasm.backend/d-w6k-emit-coll-root-p
 source src/vs/wasm/backend.vs
 span sha256:8c9a02e935c79db78f8e90d8258d286f0634bb9358a41a43e98ac4c671da0f4e 357
-module fn fn.wasm sha256:f6b234a051f57927d8e3c439c2563b13d271f5c3c0f2b60b73e5f4e1c81b62eb 494 kind=1
+module fn fn.wasm sha256:e376ff1f681b193dbc73c9f7ab1d63c91d444a28c98e76188475a6efc07a79d0 1360 kind=1
 module meta meta.wasm sha256:cc9d1875e8358729edca021a7c0d51da5f46edfaa964054b23146c7041d8f93f 820 kind=0
-leaf fn 0 "vs.wasm.backend/d-w6k-emit-lo-eq"
-leaf fn 1 "\x01wasm\x00bit-or"
-leaf fn 2 "vs.core/rt-flist3"
+leaf fn 0 "\x01wasm\x00bit-or"
+leaf fn 1 "\x01wasm\x00="
+leaf fn 2 "\x01wasm\x00i32-load"
+leaf fn 3 "vs.compiler-utils/form-nth"
+leaf fn 4 "vs.jit-wasm/w6k-scratch"
+leaf fn 5 "l"
+leaf fn 6 "str"
+leaf fn 7 "vs.reader-host/sym"
+leaf fn 8 "vs.compiler-utils/dsl-list2"
+leaf fn 9 "\x01wasm\x00bit-xor"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.compiler-utils/dsl-list3"
 leaf meta 0 "vs.wasm.backend/d-w6k-emit-coll-root-p"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,7 +33,7 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list3
+inline vs.wasm.backend/d-w6k-emit-lo-eq
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

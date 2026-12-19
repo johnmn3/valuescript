@@ -2,17 +2,17 @@ vs-record 1
 name vs.analyzer-scope/sc-lookup
 source src/vs/analyzer_scope.vs
 span sha256:6456fc5ed43fe8a97475072cd656c5780cca9155d69581757d81f9247cc63de8 507
-module fn fn.wasm sha256:30b325d8e2bc2c20ac63643b6ceaaa1076845dae2af42a149f72b81f0fca7511 8973 kind=1
+module fn fn.wasm sha256:8c20ff57f82f4bce2701a7eea841ba2bf32a6db0fb381577a056042afa47e5f8 10001 kind=1
 module meta meta.wasm sha256:3c7d9dfd5c4a0f1763459cdb9a30fef47a8c31ddb880c7141d4419ad9118a5fc 683 kind=0
 leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "sc: not a Scope (no SFRAME)"
-leaf fn 3 "ex-info"
-leaf fn 4 "throw-error"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-equals"
-leaf fn 7 "vs.core/num-ge"
-leaf fn 8 "identity"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "sc: not a Scope (no SFRAME)"
+leaf fn 4 "ex-info"
+leaf fn 5 "throw-error"
+leaf fn 6 "vs.core/num-ge"
+leaf fn 7 "identity"
+leaf fn 8 "vs.core/num-lt"
 leaf fn 9 "vs.core/num-add"
 leaf fn 10 "vs.analyzer-scope/-SBIND-TK"
 leaf fn 11 "lookup-value"

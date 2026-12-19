@@ -2,27 +2,24 @@ vs-record 1
 name vs.wasm.backend/d-rung-fold
 source src/vs/wasm/backend.vs
 span sha256:1df8a8af4e3e4df6074ea6823cb8027a7f78509bda0343c7a9f6aea1daca1343 1847
-module fn fn.wasm sha256:2cb400ea8a52a8fd10343cc66ff89fe27a63672f2785efd8209bf3add9b30c5a 19705 kind=1
+module fn fn.wasm sha256:d6a38d285d528b2132a74ee29509484d6d867d7bbd4a1b93e47b4a671647387c 10005 kind=1
 module meta meta.wasm sha256:b966ca5f0814e86758a7da6c54c12de8c0dade8a3f8ba3b4c0023d48bad10c55 1223 kind=0
-leaf fn 0 "args"
-leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.jit-wasm/ir-count"
-leaf fn 3 "vs.jit-wasm/w5-rung-mt"
-leaf fn 4 "vs.core/num-lt"
-leaf fn 5 "vs.wasm.backend/d-rung-dbl-door"
-leaf fn 6 "vs.wasm.backend/d-emit-rung"
-leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "\x01wasm\x00+"
-leaf fn 9 "\x01wasm\x00-"
-leaf fn 10 "\x01wasm\x00*"
-leaf fn 11 "vs.core/rt-flist3"
-leaf fn 12 "vs.core/num-equals"
-leaf fn 13 "vs.jit-wasm/w5-mul-k-side"
-leaf fn 14 "vs.jit-wasm/w5-range-safe-env?"
-leaf fn 15 "vs.jit-wasm/w5-mul-k"
-leaf fn 16 "vs.wasm.backend/d-long-checked"
-leaf fn 17 "\x01wasm\x00f64-convert-i64"
-leaf fn 18 "vs.core/rt-flist2"
+leaf fn 0 "vs.jit-wasm/w5-rung-mt"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.wasm.backend/d-rung-dbl-door"
+leaf fn 3 "vs.wasm.backend/d-emit-rung"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "\x01wasm\x00+"
+leaf fn 6 "\x01wasm\x00-"
+leaf fn 7 "\x01wasm\x00*"
+leaf fn 8 "vs.compiler-utils/dsl-list3"
+leaf fn 9 "vs.core/num-equals"
+leaf fn 10 "vs.jit-wasm/w5-mul-k-side"
+leaf fn 11 "vs.jit-wasm/w5-range-safe-env?"
+leaf fn 12 "vs.jit-wasm/w5-mul-k"
+leaf fn 13 "vs.wasm.backend/d-long-checked"
+leaf fn 14 "\x01wasm\x00f64-convert-i64"
+leaf fn 15 "vs.compiler-utils/dsl-list2"
 leaf meta 0 "vs.wasm.backend/d-rung-fold"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,10 +40,6 @@ leaf meta 16 "list"
 leaf meta 17 "zipmap"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list2
-inline vs.compiler-utils/dsl-list3
-inline vs.jit-wasm/call-arg
-inline vs.jit-wasm/ir-call-argc
 inline vs.wasm.backend/d-dbl-op
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 layout value

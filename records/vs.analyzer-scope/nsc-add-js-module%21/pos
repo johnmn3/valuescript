@@ -1,20 +1,20 @@
 == fn
 vs-pos 1 relative
 b0+31 2 2 11 2 19 vs.analyzer-scope/-nx
-b0+149 2 2 3 8 9
-b0+151 2 3 15 3 35 vs.analyzer-scope/-truthy-str?
-b0+465 2 3 11 3 46
-b0+475 2 2 3 8 9
-b0+477 2 4 5 5 157
-b0+554 2 4 50 4 73
-b0+626 2 4 32 5 156 vs.analyzer-scope/-list-append-off
-b0+628 2 5 90 5 102 vs.analyzer-scope/-nsmod-new
-b0+642 2 5 77 5 119 vs.analyzer-scope/-nsmod-mid!
-b0+1066 2 5 63 5 133 vs.analyzer-scope/-nsmod-head!
-b0+1463 2 5 50 5 155 vs.analyzer-scope/-nsmod-tail
-b0+1992 2 4 32 5 156 vs.analyzer-scope/-list-append-off
-b0+3157 2 4 5 5 157
-b0+3180 2 2 3 8 9
-b0+3572 2 7 5 7 37
-b0+3582 2 2 3 8 9
-b0+3591 0 0 0 0 0
+b0+406 2 2 3 8 9
+b0+408 2 3 15 3 35 vs.analyzer-scope/-truthy-str?
+b0+722 2 3 11 3 46
+b0+732 2 2 3 8 9
+b0+734 2 4 5 5 157
+b0+811 2 4 50 4 73
+b0+883 2 4 32 5 156 vs.analyzer-scope/-list-append-off
+b0+885 2 5 90 5 102 vs.analyzer-scope/-nsmod-new
+b0+899 2 5 77 5 119 vs.analyzer-scope/-nsmod-mid!
+b0+1323 2 5 63 5 133 vs.analyzer-scope/-nsmod-head!
+b0+1720 2 5 50 5 155 vs.analyzer-scope/-nsmod-tail
+b0+2249 2 4 32 5 156 vs.analyzer-scope/-list-append-off
+b0+3414 2 4 5 5 157
+b0+3437 2 2 3 8 9
+b0+4086 2 7 5 7 37
+b0+4096 2 2 3 8 9
+b0+4105 0 0 0 0 0

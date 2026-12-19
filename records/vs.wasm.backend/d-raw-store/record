@@ -2,28 +2,28 @@ vs-record 1
 name vs.wasm.backend/d-raw-store
 source src/vs/wasm/backend.vs
 span sha256:71431ccf9e015e94e4d846763afbfb6a49f92ce083698e9030a248aa539009bb 1073
-module fn fn.wasm sha256:ea3f7bd67d3903bc5d0103544a4cd06c92b520ae4fdf9711cd3488c55222b558 3589 kind=1
+module fn fn.wasm sha256:285e6f793c45cbd0551874186300b5da5b18e78021e0fb3e0222f6ce76ce4b9f 3278 kind=1
 module meta meta.wasm sha256:32d5c902c0566c1db4d78746cb68c75452fc3dfbb7711d0fdb0441b9ecfc9b2b 958 kind=0
-leaf fn 0 "\x01wasm\x00i32-load"
-leaf fn 1 "\x02:offset"
-leaf fn 2 "vs.core/rt-flist4"
-leaf fn 3 "vs.wasm.backend/d-raw-idx"
-leaf fn 4 "\x01wasm\x00shl"
-leaf fn 5 "vs.core/rt-flist3"
-leaf fn 6 "\x01wasm\x00+"
-leaf fn 7 "\x01wasm\x00f64-store"
-leaf fn 8 "vs.core/rt-flist5"
-leaf fn 9 "\x01wasm\x00="
-leaf fn 10 "\x01wasm\x00f64-convert-i32"
-leaf fn 11 "vs.core/rt-flist2"
-leaf fn 12 "\x01wasm\x00f64-convert-i64"
-leaf fn 13 "\x01wasm\x00i64-extend-i32-s"
-leaf fn 14 "\x01wasm\x00i32-trunc-sat-f64-s"
-leaf fn 15 "\x01wasm\x00i64-store"
-leaf fn 16 "\x01wasm\x00if"
-leaf fn 17 "\x02:-"
-leaf fn 18 "\x02:none"
-leaf fn 19 "vs.core/rt-flist6"
+leaf fn 0 "\x01wasm\x00f64-store"
+leaf fn 1 "\x01wasm\x00+"
+leaf fn 2 "\x01wasm\x00i32-load"
+leaf fn 3 "\x02:offset"
+leaf fn 4 "vs.compiler-utils/dsl-list4"
+leaf fn 5 "\x01wasm\x00shl"
+leaf fn 6 "vs.wasm.backend/d-raw-idx"
+leaf fn 7 "vs.compiler-utils/dsl-list3"
+leaf fn 8 "vs.compiler-utils/dsl-list5"
+leaf fn 9 "\x01wasm\x00if"
+leaf fn 10 "\x02:-"
+leaf fn 11 "\x02:none"
+leaf fn 12 "\x01wasm\x00="
+leaf fn 13 "\x01wasm\x00f64-convert-i32"
+leaf fn 14 "vs.compiler-utils/dsl-list2"
+leaf fn 15 "\x01wasm\x00f64-convert-i64"
+leaf fn 16 "\x01wasm\x00i64-store"
+leaf fn 17 "\x01wasm\x00i64-extend-i32-s"
+leaf fn 18 "\x01wasm\x00i32-trunc-sat-f64-s"
+leaf fn 19 "vs.compiler-utils/dsl-list6"
 leaf fn 20 "vs.core/rt-lng-bits"
 leaf fn 21 "vs.core/num-equals"
 leaf meta 0 "vs.wasm.backend/d-raw-store"
@@ -50,9 +50,6 @@ leaf meta 20 "list"
 leaf meta 21 "zipmap"
 leaf meta 22 "merge"
 leaf meta 23 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list2
-inline vs.compiler-utils/dsl-list5
-inline vs.compiler-utils/dsl-list6
 inline vs.wasm.backend/d-raw-addr
 inline vs.wasm.backend/d-raw-kind=
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] :long :long [:any [:no-summary "vs.reader-host/sym"]] [:any [:no-summary "vs.jit-wasm/emit-gap"]] [:any [:no-summary "vs.reader-host/sym"]]] [:any [:no-summary "vs.core/rt-flist5"]]]]]

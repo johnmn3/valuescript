@@ -2,10 +2,10 @@ vs-record 1
 name vs.wasm.backend/elem-addr-form
 source src/vs/wasm/backend.vs
 span sha256:0fa17ff3a8e17d11d8e04c5f9d476636be497496a8c3845c80b2766fd8a48a6a 243
-module fn fn.wasm sha256:3ef3e5f5d1605fb4683779fb4fb378ccd8316815e1ea6550475b04b6db4df285 404 kind=1
+module fn fn.wasm sha256:96335c91aac2257d51d24c21d80d5f6ef81b1e647c4fd116f4bcecfccff2f282 404 kind=1
 module meta meta.wasm sha256:c2be06288b0399064ff353578f993de683d4143515dd64821bf6116263dbbcca 923 kind=0
 leaf fn 0 "\x01wasm\x00+"
-leaf fn 1 "vs.core/rt-flist3"
+leaf fn 1 "vs.compiler-utils/dsl-list3"
 leaf fn 2 "\x01wasm\x00*"
 leaf meta 0 "vs.wasm.backend/elem-addr-form"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,7 +28,6 @@ leaf meta 17 "zipmap"
 leaf meta 18 "list"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list3
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

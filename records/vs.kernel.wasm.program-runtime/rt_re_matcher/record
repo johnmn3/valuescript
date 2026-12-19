@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rt_re_matcher
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:23b07c15f66212c2b3908e60c699146ae38ad25ddd6daea12dd284472bd0a215 485
-module kbody k1.body sha256:b4dc7b4400b3bdac6e88ffcb3cae4003cf65ae0115737f777b80d4fe822f39e6 95 mode=k1
+module kbody k1.body sha256:0b96fb703ca296d816827ab502789b83b64e65ae7ff2975d3ad9ec9e74b4bba3 95 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-re-matcher"
 layout kernel

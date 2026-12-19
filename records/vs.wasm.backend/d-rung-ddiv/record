@@ -2,20 +2,18 @@ vs-record 1
 name vs.wasm.backend/d-rung-ddiv
 source src/vs/wasm/backend.vs
 span sha256:6de40fcd665d4fca8cf119bdc7a041cf703cac93b92fabca673d0a84fa9033aa 731
-module fn fn.wasm sha256:9fa11baf3dfee237d25e7cdb30e90db8a56e690cc91a4cf82c96cd8191525244 1730 kind=1
+module fn fn.wasm sha256:dddd8eb107d79dd988d7b18de02d6f07a0044c3a34643e15eba3eaf47d28d8ee 1690 kind=1
 module meta meta.wasm sha256:2e44e503ac05543dbd6355db7fd0c5310fbf10498a5664b525ae17687f42ecf3 999 kind=0
-leaf fn 0 "args"
-leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.jit-wasm/w5-rung-mt"
-leaf fn 3 "vs.core/num-lt"
-leaf fn 4 "vs.wasm.backend/d-rung-dbl-door"
-leaf fn 5 "vs.wasm.backend/d-emit-rung"
-leaf fn 6 "vs.core/rt-lng-bits"
-leaf fn 7 "vs.core/num-equals"
-leaf fn 8 "\x01wasm\x00f64-convert-i64"
-leaf fn 9 "vs.core/rt-flist2"
-leaf fn 10 "\x01wasm\x00div"
-leaf fn 11 "vs.core/rt-flist3"
+leaf fn 0 "vs.jit-wasm/w5-rung-mt"
+leaf fn 1 "vs.core/num-lt"
+leaf fn 2 "vs.wasm.backend/d-rung-dbl-door"
+leaf fn 3 "vs.wasm.backend/d-emit-rung"
+leaf fn 4 "\x01wasm\x00div"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "\x01wasm\x00f64-convert-i64"
+leaf fn 8 "vs.compiler-utils/dsl-list2"
+leaf fn 9 "vs.compiler-utils/dsl-list3"
 leaf meta 0 "vs.wasm.backend/d-rung-ddiv"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,9 +33,6 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list2
-inline vs.compiler-utils/dsl-list3
-inline vs.jit-wasm/call-arg
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

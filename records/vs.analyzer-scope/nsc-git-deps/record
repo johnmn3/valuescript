@@ -2,13 +2,14 @@ vs-record 1
 name vs.analyzer-scope/nsc-git-deps
 source src/vs/analyzer_scope.vs
 span sha256:99937cceb70121bc32ea7c2ffcb9aada3dc39b8c0da9ae065d10b46cdadaf8b6 55
-module fn fn.wasm sha256:b5a3f8f52355ff92362fa152f0d9ee4fbac04fa628907178e2179c17e4de0e44 667 kind=1
+module fn fn.wasm sha256:df29b7c6b06f30494acac9633dbd128117bc3394a661572ed85ef6ec76e906d0 953 kind=1
 module meta meta.wasm sha256:f0752cfd0399ffdf6f74d5b367a79d6feae28b1f9f6c361ec821f280dafe1ba3 675 kind=0
 leaf fn 0 "vs.analyzer-scope/ns-context-abs"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "nsc: not an NsContext (no NSCTX)"
-leaf fn 3 "ex-info"
-leaf fn 4 "throw-error"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "nsc: not an NsContext (no NSCTX)"
+leaf fn 4 "ex-info"
+leaf fn 5 "throw-error"
 leaf meta 0 "vs.analyzer-scope/nsc-git-deps"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

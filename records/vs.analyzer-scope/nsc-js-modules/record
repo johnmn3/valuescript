@@ -2,13 +2,14 @@ vs-record 1
 name vs.analyzer-scope/nsc-js-modules
 source src/vs/analyzer_scope.vs
 span sha256:9fcb3ec17932b2863e94337576b71991f8491d50d5e304b18007834fa6bbfb18 57
-module fn fn.wasm sha256:7d6425cad547c525938db3765d1d27a4037b09b21aa6c07937df5ec724350cc8 667 kind=1
+module fn fn.wasm sha256:07d39f740cf634f017ef77bd094c668f1ce2a87e49f0d145496ef7fd7e86fc36 953 kind=1
 module meta meta.wasm sha256:6341db5c01723c3d06a51f4080a8045b062cbe07870831095493ce8bfe775416 679 kind=0
 leaf fn 0 "vs.analyzer-scope/ns-context-abs"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "nsc: not an NsContext (no NSCTX)"
-leaf fn 3 "ex-info"
-leaf fn 4 "throw-error"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "nsc: not an NsContext (no NSCTX)"
+leaf fn 4 "ex-info"
+leaf fn 5 "throw-error"
 leaf meta 0 "vs.analyzer-scope/nsc-js-modules"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

@@ -2,28 +2,24 @@ vs-record 1
 name vs.wasm.backend/d-cx-keep-ps
 source src/vs/wasm/backend.vs
 span sha256:366febdbaba19ae92514ba301f26ad3c01064d819de75aca12b1e433e886013a 324
-module fn fn.wasm sha256:8e5ca6b45d78d338c4a630c4ac0994ed91a1b2ecc2f01756b2dbc06df5f865ad 4854 kind=1
+module fn fn.wasm sha256:c751da52f2b5bf29dafdc56e298a1eba182156f2a592ccbd54f6eb812c0a9118 2694 kind=1
 module meta meta.wasm sha256:c67b15dc47d937861ebba46d1bfeecbc0d2eb1d3a3a3612b30cf4a9500d1aeef 903 kind=0
 leaf fn 0 "vs.jit-wasm/-vcount"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.jit-wasm/-vnth"
-leaf fn 3 "vs.jit-wasm/w5-sc-fi-keepset"
-leaf fn 4 "l"
-leaf fn 5 "str"
-leaf fn 6 "vs.reader-host/sym"
-leaf fn 7 "vs.compiler-utils/form-nth"
-leaf fn 8 "vs.jit-wasm/windex"
-leaf fn 9 "vs.core/rt-flist3"
-leaf fn 10 "vs.wasm.backend/callee"
-leaf fn 11 "vs.compiler-utils/dsl-list*"
-leaf fn 12 "\x01wasm\x00drop"
-leaf fn 13 "vs.core/rt-flist2"
-leaf fn 14 "vs.form-runtime/formCount"
-leaf fn 15 "vs.kernel-collections/reader_accum_new"
-leaf fn 16 "vs.core/num-lt"
-leaf fn 17 "vs.form-runtime/formNth"
-leaf fn 18 "vs.kernel-collections/reader_accum_push"
-leaf fn 19 "vs.form-runtime/makeList"
+leaf fn 3 "\x01wasm\x00drop"
+leaf fn 4 "vs.jit-wasm/w5-sc-fi-keepset"
+leaf fn 5 "l"
+leaf fn 6 "str"
+leaf fn 7 "vs.reader-host/sym"
+leaf fn 8 "vs.compiler-utils/form-nth"
+leaf fn 9 "vs.jit-wasm/windex"
+leaf fn 10 "vs.compiler-utils/dsl-list3"
+leaf fn 11 "vs.wasm.backend/callee"
+leaf fn 12 "vs.compiler-utils/dsl-list*"
+leaf fn 13 "vs.compiler-utils/dsl-list2"
+leaf fn 14 "vs.compiler-utils/form-conj"
+leaf fn 15 "vs.core/num-lt"
 leaf meta 0 "vs.wasm.backend/d-cx-keep-ps"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,7 +42,6 @@ leaf meta 18 "list"
 leaf meta 19 "zipmap"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/form-conj
 inline vs.wasm.backend/d-cx-keep
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted [:or :nil t1]] [:Counted [:or :nil t3]] [:Seqable [:or :nil t1] t5] [:Seqable [:or :nil t2] t6] [:Seqable [:or :nil t3] t7]] [:fn [[t0 [:or :nil t1] :string [:or :nil t2] [:or :nil t3] t4] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 layout value

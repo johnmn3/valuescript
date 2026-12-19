@@ -2,8 +2,8 @@ vs-record 1
 name vs.wasm.backend/d-emit-nilnot-pred
 source src/vs/wasm/backend.vs
 span sha256:40daeb2fd55ed8f7355cb4a635775a72380923a9e76830bb7ec295a0cac1a783 986
-module fn fn.wasm sha256:d722eae140afaa7efef7716d9634a41bf1f0a001a6c498b7500dceaba8c6ee49 1816 kind=1
-module clo-d9c2025c1da0a8a1 clo-d9c2025c1da0a8a1.wasm sha256:f5e0a937da6c26fe4205c959edaec52d30e30f025186db262a425e7beca31267 516 kind=1 cid=clo-d9c2025c1da0a8a1 capc=1 argc=1
+module fn fn.wasm sha256:dd3eb3d66d30e0de86931ce071fe5f99dfa0ba681330a405403e187069f618f3 1762 kind=1
+module clo-d9c2025c1da0a8a1 clo-d9c2025c1da0a8a1.wasm sha256:3546585d2c37e0a5f8861e7b738081f52e48850e695d8e0625866937636f15b7 528 kind=1 cid=clo-d9c2025c1da0a8a1 capc=1 argc=1
 module meta meta.wasm sha256:16811f291733d1c6917e5af9c1070a5eb2adce4450fee5d1ece5581583461acc 1002 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
@@ -21,33 +21,32 @@ leaf fn 12 "vs.compiler-utils/dsl-list3"
 leaf fn 13 "\x02:offset"
 leaf fn 14 "vs.compiler-utils/dsl-list4"
 leaf fn 15 "\x01wasm\x00bit-or"
-leaf fn 16 "vs.core/rt-flist3"
-leaf fn 17 "vs.jit-wasm/boxbool-fi"
-leaf fn 18 "vs.wasm.backend/d-host-operand-c"
-leaf fn 19 "\x01wasm\x00local-tee"
+leaf fn 16 "vs.jit-wasm/boxbool-fi"
+leaf fn 17 "\x01wasm\x00if"
+leaf fn 18 "\x02:-"
+leaf fn 19 "\x02:i32"
 leaf fn 20 "\x01wasm\x00zero?"
-leaf fn 21 "vs.core/rt-flist2"
-leaf fn 22 "\x01wasm\x00memory-size"
-leaf fn 23 "vs.core/rt-flist1"
-leaf fn 24 "\x01wasm\x00bit-xor"
-leaf fn 25 "vs.core/rt-lng-bits"
-leaf fn 26 "\x01wasm\x00*"
-leaf fn 27 "\x01wasm\x00>=u"
-leaf fn 28 "\x01wasm\x00if"
-leaf fn 29 "\x02:-"
-leaf fn 30 "\x02:i32"
-leaf fn 31 "vs.core/rt-flist6"
-leaf fn 32 "vs.wasm.backend/callee"
-leaf fn 33 "vs.compiler-utils/dsl-list*"
-leaf fn 34 "vs.wasm.backend/host-type"
-leaf fn 35 "lookup-value"
-leaf clo-d9c2025c1da0a8a1 0 "\x01wasm\x00i32-load"
-leaf clo-d9c2025c1da0a8a1 1 "vs.core/rt-flist2"
-leaf clo-d9c2025c1da0a8a1 2 "\x01wasm\x00="
-leaf clo-d9c2025c1da0a8a1 3 "vs.core/rt-flist3"
-leaf clo-d9c2025c1da0a8a1 4 "\x02:offset"
-leaf clo-d9c2025c1da0a8a1 5 "vs.core/rt-flist4"
-leaf clo-d9c2025c1da0a8a1 6 "\x01wasm\x00bit-and"
+leaf fn 21 "\x01wasm\x00local-tee"
+leaf fn 22 "vs.wasm.backend/d-host-operand-c"
+leaf fn 23 "\x01wasm\x00>=u"
+leaf fn 24 "\x01wasm\x00*"
+leaf fn 25 "\x01wasm\x00memory-size"
+leaf fn 26 "vs.compiler-utils/dsl-list1"
+leaf fn 27 "\x01wasm\x00bit-xor"
+leaf fn 28 "vs.core/rt-lng-bits"
+leaf fn 29 "vs.compiler-utils/dsl-list6"
+leaf fn 30 "vs.wasm.backend/callee"
+leaf fn 31 "vs.compiler-utils/dsl-list*"
+leaf fn 32 "vs.wasm.backend/host-type"
+leaf fn 33 "lookup-value"
+leaf fn 34 "vs.compiler-utils/pair"
+leaf clo-d9c2025c1da0a8a1 0 "\x01wasm\x00bit-and"
+leaf clo-d9c2025c1da0a8a1 1 "\x01wasm\x00="
+leaf clo-d9c2025c1da0a8a1 2 "\x01wasm\x00i32-load"
+leaf clo-d9c2025c1da0a8a1 3 "vs.compiler-utils/dsl-list2"
+leaf clo-d9c2025c1da0a8a1 4 "vs.compiler-utils/dsl-list3"
+leaf clo-d9c2025c1da0a8a1 5 "\x02:offset"
+leaf clo-d9c2025c1da0a8a1 6 "vs.compiler-utils/dsl-list4"
 leaf meta 0 "vs.wasm.backend/d-emit-nilnot-pred"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -68,12 +67,6 @@ leaf meta 16 "list"
 leaf meta 17 "zipmap"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list1
-inline vs.compiler-utils/dsl-list2
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/dsl-list4
-inline vs.compiler-utils/dsl-list6
-inline vs.compiler-utils/pair
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand

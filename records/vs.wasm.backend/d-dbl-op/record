@@ -2,12 +2,12 @@ vs-record 1
 name vs.wasm.backend/d-dbl-op
 source src/vs/wasm/backend.vs
 span sha256:70a0e6fe209e3e042178af7f25cbc87b814b2c928ca617f9ea12a7d9c105f751 157
-module fn fn.wasm sha256:100d721b3132d7b748f9a54260ba15b8c80ba40eecfce0702e1e513ed169f346 1307 kind=1
+module fn fn.wasm sha256:400516211526349d95ab0cba0c1b361dd50d03c0621cdadcbceba9bf8332f060 1307 kind=1
 module meta meta.wasm sha256:120508d39166256a660349e2d7a8093811733941bdf81a343fdb875f5d6a4105 790 kind=0
 leaf fn 0 "\x01wasm\x00+"
 leaf fn 1 "\x01wasm\x00-"
 leaf fn 2 "\x01wasm\x00*"
-leaf fn 3 "vs.core/rt-flist3"
+leaf fn 3 "vs.compiler-utils/dsl-list3"
 leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.core/num-equals"
 leaf meta 0 "vs.wasm.backend/d-dbl-op"
@@ -29,7 +29,6 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list3
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

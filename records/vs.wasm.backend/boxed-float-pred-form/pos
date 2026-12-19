@@ -1,25 +1,28 @@
 == fn
 vs-pos 1 relative
-b0+31 2 6 12 6 22 vs.wasm.backend/cx-mb
-b0+41 2 6 3 12 37
-b0+43 2 7 21 7 37
-b0+129 2 7 17 7 79
-b0+131 2 7 38 7 56
-b0+137 2 7 17 7 79
-b0+138 2 7 57 7 78
-b0+142 2 7 17 7 79
-b0+143 2 7 5 12 36 vs.wasm.backend/call-fi
-b0+145 2 8 87 8 97 vs.wasm.backend/slab-end
-b0+311 2 8 59 8 98 vs.compiler-utils/dsl-list3
-b0+323 2 8 28 12 34 vs.compiler-utils/dsl-list6
-b0+325 2 10 74 10 107 vs.compiler-utils/dsl-list2
-b0+333 2 10 52 10 119 vs.compiler-utils/dsl-list3
-b0+351 2 10 21 12 33 vs.compiler-utils/dsl-list6
-b0+353 2 11 27 11 59
-b0+355 2 11 31 11 58 vs.wasm.backend/unbox-f64-inline-form
-b0+377 2 11 27 11 59
-b0+379 2 10 21 12 33 vs.compiler-utils/dsl-list6
-b0+397 2 8 28 12 34 vs.compiler-utils/dsl-list6
-b0+417 2 8 14 12 35 vs.compiler-utils/dsl-list1
-b0+425 2 7 5 12 36 vs.wasm.backend/call-fi
-b0+441 0 0 0 0 0
+b0+27 2 6 12 6 22 vs.wasm.backend/cx-mb
+b0+37 2 6 3 12 37
+b0+39 2 7 21 7 37
+b0+125 2 7 17 7 79
+b0+127 2 7 38 7 56
+b0+133 2 7 17 7 79
+b0+134 2 7 57 7 78
+b0+138 2 7 17 7 79
+b0+139 2 7 5 12 36 vs.wasm.backend/call-fi
+b0+141 2 8 28 12 34
+b0+147 2 8 59 8 98
+b0+151 2 8 87 8 97 vs.wasm.backend/slab-end
+b0+309 2 8 59 8 98
+b0+313 2 8 28 12 34
+b0+317 2 10 21 12 33
+b0+323 2 10 52 10 119
+b0+325 2 10 74 10 107
+b0+333 2 10 52 10 119
+b0+345 2 11 27 11 59
+b0+347 2 11 31 11 58 vs.wasm.backend/unbox-f64-inline-form
+b0+365 2 11 27 11 59
+b0+367 2 10 21 12 33
+b0+373 2 8 28 12 34
+b0+377 2 8 14 12 35
+b0+381 2 7 5 12 36 vs.wasm.backend/call-fi
+b0+397 0 0 0 0 0

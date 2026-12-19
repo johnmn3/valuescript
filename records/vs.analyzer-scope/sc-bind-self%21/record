@@ -2,18 +2,19 @@ vs-record 1
 name vs.analyzer-scope/sc-bind-self!
 source src/vs/analyzer_scope.vs
 span sha256:99703c20d9658c5656536d17fe4c3fba75ac1131f5dedce4a0eadf3bdc7ef24f 173
-module fn fn.wasm sha256:f07eef76940b4880164814dcf37eef2b20d44c7a06c13ac117da18dd0e788da5 1463 kind=1
+module fn fn.wasm sha256:4722ab5705fc07ebcf0f589f716aa14a27bcdfdd1415c800a04c010f0827514f 1749 kind=1
 module meta meta.wasm sha256:273161e3676cdde5fcd71d2cba641719e761428cfab6c1fce5e924e07c952263 706 kind=0
 leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "sc: not a Scope (no SFRAME)"
-leaf fn 3 "ex-info"
-leaf fn 4 "throw-error"
-leaf fn 5 "vs.analyzer-scope/-SBIND-TK"
-leaf fn 6 "lookup-value"
-leaf fn 7 "vs.analyzer-scope/frame-create"
-leaf fn 8 "fnself"
-leaf fn 9 "vs.analyzer-scope/-map-put"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "sc: not a Scope (no SFRAME)"
+leaf fn 4 "ex-info"
+leaf fn 5 "throw-error"
+leaf fn 6 "vs.analyzer-scope/-SBIND-TK"
+leaf fn 7 "lookup-value"
+leaf fn 8 "vs.analyzer-scope/frame-create"
+leaf fn 9 "fnself"
+leaf fn 10 "vs.analyzer-scope/-map-put"
 leaf meta 0 "vs.analyzer-scope/sc-bind-self!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

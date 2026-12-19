@@ -2,25 +2,31 @@ vs-record 1
 name vs.wasm.backend/d-w6k-emit-sframe-abs
 source src/vs/wasm/backend.vs
 span sha256:475a2c86f876a5ecd772f38ebf512454a4a55db36a3c5d47bec1524b26517c1f 533
-module fn fn.wasm sha256:2fe39f49ddb79ee1d7014d3a70ad736f39369b8ad09665fb6304467a3e78a3af 912 kind=1
+module fn fn.wasm sha256:3c6768f2416e33733441db7bc63ade68cbf9c81cccd317dd90e271dba82b31d5 1365 kind=1
 module meta meta.wasm sha256:7a13544422390dba81ef7ecfef9572cbd33f0360747ea2cc31495bce79ee4420 912 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w6k-scratch"
 leaf fn 2 "l"
 leaf fn 3 "str"
 leaf fn 4 "vs.reader-host/sym"
-leaf fn 5 "vs.wasm.backend/d-host-operand-c"
+leaf fn 5 "\x01wasm\x00do"
 leaf fn 6 "\x01wasm\x00set!"
-leaf fn 7 "vs.core/rt-flist3"
-leaf fn 8 "\x01wasm\x00zero?"
-leaf fn 9 "vs.core/rt-flist2"
-leaf fn 10 "vs.wasm.backend/d-w6k-emit-handle-p"
-leaf fn 11 "vs.wasm.backend/d-w6k-emit-lo-eq"
-leaf fn 12 "\x01wasm\x00if"
-leaf fn 13 "\x02:-"
-leaf fn 14 "\x02:i32"
-leaf fn 15 "vs.core/rt-flist6"
-leaf fn 16 "\x01wasm\x00do"
+leaf fn 7 "vs.wasm.backend/d-host-operand-c"
+leaf fn 8 "vs.compiler-utils/dsl-list3"
+leaf fn 9 "\x01wasm\x00if"
+leaf fn 10 "\x02:-"
+leaf fn 11 "\x02:i32"
+leaf fn 12 "\x01wasm\x00zero?"
+leaf fn 13 "vs.compiler-utils/dsl-list2"
+leaf fn 14 "\x01wasm\x00>=u"
+leaf fn 15 "\x01wasm\x00*"
+leaf fn 16 "\x01wasm\x00memory-size"
+leaf fn 17 "vs.compiler-utils/dsl-list1"
+leaf fn 18 "\x01wasm\x00bit-xor"
+leaf fn 19 "vs.core/rt-lng-bits"
+leaf fn 20 "\x01wasm\x00="
+leaf fn 21 "\x01wasm\x00i32-load"
+leaf fn 22 "vs.compiler-utils/dsl-list6"
 leaf meta 0 "vs.wasm.backend/d-w6k-emit-sframe-abs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,9 +46,8 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list2
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/dsl-list6
+inline vs.wasm.backend/d-w6k-emit-handle-p
+inline vs.wasm.backend/d-w6k-emit-lo-eq
 inline vs.wasm.backend/d-w6k-emit-operand-to-scratch
 inline vs.wasm.backend/w6k-s
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.core/rt-flist3"]]]]]

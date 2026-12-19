@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-pp-render
 source src/vs/core.vs
 span sha256:4e1204e5ec7c3e1b24bfb3d4a4ca4432f20220c469ada2e535dfa1c382ae75aa 345
-module fn fn.wasm sha256:ac03df638da8c077f73551edf188fe9af2d465fddcc44317f519d04a5fef266d 3077 kind=1
+module fn fn.wasm sha256:5c0d3f3ceccda304ee0804659bf952f19ce3f6e9ebc74f588fed25eb88536eae 3075 kind=1
 module meta meta.wasm sha256:49abe3e06189d4aee83158c09df5ffb02512699e233c9630a21008d64e2e4550 719 kind=0
 leaf fn 0 "vs.core/rt-str?"
 leaf fn 1 "vs.core/rt-accpush"
@@ -15,7 +15,7 @@ leaf fn 7 "vs.core/prog-h-ea-alength"
 leaf fn 8 "vs.core/line-range?"
 leaf fn 9 " vs-line-range-count"
 leaf fn 10 "vs.core/prog-h-struct-call"
-leaf fn 11 "vs.core/rt-count"
+leaf fn 11 "vs.core/rt-cnt"
 leaf fn 12 "vs.core/num-add"
 leaf fn 13 "vs.core/rt-seqat"
 leaf fn 14 "vs.core/num-le"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-rel-neutral
 source src/vs/wasm/backend.vs
 span sha256:b95c9cb5a00ed73d2873ba3e682bb78b147b730deb680be24be013d314619234 467
-module fn fn.wasm sha256:6e2a97731133d480808a5c0e6a3da978e67c3239c3ad402b4f1eb59a8006414a 3099 kind=1
+module fn fn.wasm sha256:2aa59fcc95c6cd8b5d3ca24c271680d753dee0d226d2396d4c9e68008286bcc8 1488 kind=1
 module meta meta.wasm sha256:0bca32dce6187a6aa6d7d36cd2c5e021967e535414f7987a091318d9a5e78f1c 891 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-hold-fi"
@@ -14,18 +14,12 @@ leaf fn 6 "vs.jit-wasm/windex"
 leaf fn 7 "l"
 leaf fn 8 "str"
 leaf fn 9 "vs.reader-host/sym"
-leaf fn 10 "vs.core/num-add"
-leaf fn 11 "vs.core/rt-flist2"
-leaf fn 12 "vs.wasm.backend/callee"
-leaf fn 13 "vs.compiler-utils/dsl-list*"
-leaf fn 14 "\x01wasm\x00drop"
-leaf fn 15 "vs.form-runtime/formCount"
-leaf fn 16 "vs.kernel-collections/reader_accum_new"
-leaf fn 17 "vs.core/rt-lng-bits"
-leaf fn 18 "vs.form-runtime/formNth"
-leaf fn 19 "vs.kernel-collections/reader_accum_push"
-leaf fn 20 "vs.form-runtime/makeList"
-leaf fn 21 "vs.core/num-lt"
+leaf fn 10 "\x01wasm\x00drop"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "vs.compiler-utils/dsl-list2"
+leaf fn 13 "vs.wasm.backend/callee"
+leaf fn 14 "vs.compiler-utils/dsl-list*"
+leaf fn 15 "vs.compiler-utils/form-conj"
 leaf meta 0 "vs.wasm.backend/d-rel-neutral"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -46,8 +40,6 @@ leaf meta 16 "list"
 leaf meta 17 "zipmap"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list2
-inline vs.compiler-utils/form-conj
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/lsym

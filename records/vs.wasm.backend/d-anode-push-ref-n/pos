@@ -13,14 +13,16 @@ b0+241 2 5 9 5 51 or
 b0+322 2 5 5 8 90
 b0+324 2 6 7 6 39 vs.wasm.backend/d-anode-push-field
 b0+338 2 5 5 8 90
-b0+339 2 7 59 7 67 vs.wasm.backend/lsym
-b0+355 2 7 29 7 97 vs.compiler-utils/dsl-list3
-b0+357 2 7 68 7 96 vs.wasm.backend/d-host-operand
-b0+371 2 7 29 7 97 vs.compiler-utils/dsl-list3
-b0+383 2 7 7 8 89 vs.compiler-utils/dsl-list3
-b0+385 2 8 67 8 75 vs.wasm.backend/lsym
-b0+401 2 8 38 8 76 vs.compiler-utils/dsl-list2
-b0+411 2 8 13 8 88 vs.compiler-utils/dsl-list3
-b0+429 2 7 7 8 89 vs.compiler-utils/dsl-list3
-b0+441 2 5 5 8 90
-b0+442 0 0 0 0 0
+b0+339 2 7 7 8 89
+b0+341 2 7 29 7 97
+b0+343 2 7 59 7 67 vs.wasm.backend/lsym
+b0+359 2 7 68 7 96 vs.wasm.backend/d-host-operand
+b0+373 2 7 29 7 97
+b0+377 2 8 13 8 88
+b0+379 2 8 38 8 76
+b0+381 2 8 67 8 75 vs.wasm.backend/lsym
+b0+397 2 8 38 8 76
+b0+401 2 8 13 8 88
+b0+413 2 7 7 8 89
+b0+417 2 5 5 8 90
+b0+418 0 0 0 0 0

@@ -2,8 +2,8 @@ vs-record 1
 name vs.wasm.backend/d-emit-typed-call
 source src/vs/wasm/backend.vs
 span sha256:dd13f1756ab3747b5872bdb31f5d1f570b1fc6f51194f5ea994eaa1a5a40eb30 2141
-module fn fn.wasm sha256:458b0e092c7d5cbb158f6c2d950f984e5ef203ff1a89804cd30e583ea17bf81b 5260 kind=1
-module clo-319676700a15cb29 clo-319676700a15cb29.wasm sha256:c4e87a03f1c833eaaca607dee7ebd864e8fdd8d120306df4df2f9b7963d74a32 862 kind=1 cid=clo-319676700a15cb29 capc=4 argc=1
+module fn fn.wasm sha256:30d2c04423aeda196b9f5ec764405dbdcb402472e21493d9940fd1b41b2855f8 2053 kind=1
+module clo-319676700a15cb29 clo-319676700a15cb29.wasm sha256:1b0e4b530b980056747e18f7e02139f44b5c3c3c0ae896a6b612b31a088acb2a 819 kind=1 cid=clo-319676700a15cb29 capc=4 argc=1
 module meta meta.wasm sha256:f0e2654eb31a37b4e47793496afbf35ccba435dad52eac869a1231ace9fca1fa 1489 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "nth"
@@ -14,47 +14,41 @@ leaf fn 5 "str"
 leaf fn 6 "vs.reader-host/sym"
 leaf fn 7 "vs.jit-wasm/w5-door-typed-fits?"
 leaf fn 8 "vs.jit-wasm/w5-door-vt"
-leaf fn 9 "vs.core/rt-count-raw"
-leaf fn 10 "vs.core/char-count"
-leaf fn 11 "clo-319676700a15cb29"
-leaf fn 12 "vs.kernel-collections/reader_accum_new"
-leaf fn 13 "vs.core/rt-lng-bits"
-leaf fn 14 "vs.kernel-collections/reader_accum_push"
-leaf fn 15 "vs.form-runtime/makeList"
-leaf fn 16 "vs.core/rt-flist3"
-leaf fn 17 "vs.form-runtime/formCount"
-leaf fn 18 "vs.form-runtime/formNth"
-leaf fn 19 "vs.core/num-lt"
-leaf fn 20 "\x01wasm\x00typed-call"
-leaf fn 21 "double"
-leaf fn 22 "vs.core/num-equals"
-leaf fn 23 "\x01wasm\x00i64-reinterpret-f64"
-leaf fn 24 "vs.core/rt-flist2"
-leaf fn 25 "\x01wasm\x00i32-wrap-i64"
-leaf fn 26 "vs.core/rt-vec-lit"
-leaf fn 27 "vs.jit-wasm/w5-door-site!"
-leaf fn 28 "vs.core/rt-drop-own"
-leaf fn 29 "long"
-leaf fn 30 "vs.wasm.backend/d-box-local"
-leaf fn 31 "\x01wasm\x00if"
-leaf fn 32 "\x02:-"
-leaf fn 33 "\x02:i32"
-leaf fn 34 "vs.core/rt-flist6"
-leaf fn 35 "\x01wasm\x00drop"
-leaf fn 36 "\x01wasm\x00do"
-leaf fn 37 "vs.jit-wasm/w5-typed-calls-of"
-leaf fn 38 "vs.jit-wasm/uni-callee-name"
-leaf fn 39 "vs.jit-wasm/w5-typed-call-note!"
-leaf fn 40 "vs.wasm.backend/host-type"
-leaf fn 41 "lookup-value"
+leaf fn 9 "vs.core/char-count"
+leaf fn 10 "clo-319676700a15cb29"
+leaf fn 11 "vs.compiler-utils/form-range"
+leaf fn 12 "\x01wasm\x00typed-call"
+leaf fn 13 "vs.compiler-utils/dsl-list3"
+leaf fn 14 "vs.compiler-utils/form-conj"
+leaf fn 15 "vs.compiler-utils/form-concat"
+leaf fn 16 "vs.compiler-utils/dsl-list*"
+leaf fn 17 "\x01wasm\x00i32-wrap-i64"
+leaf fn 18 "double"
+leaf fn 19 "vs.core/num-equals"
+leaf fn 20 "\x01wasm\x00i64-reinterpret-f64"
+leaf fn 21 "vs.compiler-utils/dsl-list2"
+leaf fn 22 "vs.core/rt-vec-lit"
+leaf fn 23 "vs.jit-wasm/w5-door-site!"
+leaf fn 24 "long"
+leaf fn 25 "\x01wasm\x00if"
+leaf fn 26 "\x02:-"
+leaf fn 27 "\x02:i32"
+leaf fn 28 "vs.wasm.backend/d-box-local"
+leaf fn 29 "vs.compiler-utils/dsl-list6"
+leaf fn 30 "\x01wasm\x00do"
+leaf fn 31 "\x01wasm\x00drop"
+leaf fn 32 "vs.jit-wasm/w5-typed-calls-of"
+leaf fn 33 "vs.jit-wasm/uni-callee-name"
+leaf fn 34 "vs.jit-wasm/w5-typed-call-note!"
+leaf fn 35 "vs.wasm.backend/host-type"
+leaf fn 36 "lookup-value"
+leaf fn 37 "vs.compiler-utils/pair"
 leaf clo-319676700a15cb29 0 "nth"
-leaf clo-319676700a15cb29 1 "args"
-leaf clo-319676700a15cb29 2 "vs.jit-wasm/ir-get"
-leaf clo-319676700a15cb29 3 "long"
-leaf clo-319676700a15cb29 4 "vs.core/num-equals"
-leaf clo-319676700a15cb29 5 "vs.wasm.backend/d-emit-rung"
-leaf clo-319676700a15cb29 6 "double"
-leaf clo-319676700a15cb29 7 "vs.wasm.backend/d-host-operand-c"
+leaf clo-319676700a15cb29 1 "long"
+leaf clo-319676700a15cb29 2 "vs.core/num-equals"
+leaf clo-319676700a15cb29 3 "vs.wasm.backend/d-emit-rung"
+leaf clo-319676700a15cb29 4 "double"
+leaf clo-319676700a15cb29 5 "vs.wasm.backend/d-host-operand-c"
 leaf meta 0 "vs.wasm.backend/d-emit-typed-call"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -77,15 +71,6 @@ leaf meta 18 "list"
 leaf meta 19 "zipmap"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list*
-inline vs.compiler-utils/dsl-list2
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/dsl-list6
-inline vs.compiler-utils/form-concat
-inline vs.compiler-utils/form-conj
-inline vs.compiler-utils/form-range
-inline vs.compiler-utils/pair
-inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/lsym

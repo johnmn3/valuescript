@@ -15,7 +15,7 @@ vs.core/prog-h-struct-call
 vs.core/rt-bin-len
 vs.core/rt-bin?
 vs.core/rt-call1
-vs.core/rt-count
+vs.core/rt-cnt
 vs.core/rt-kvmap-own
 vs.core/rt-nil?
 vs.core/rt-ns-of

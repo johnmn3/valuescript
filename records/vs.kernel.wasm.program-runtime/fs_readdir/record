@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fs_readdir
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:5b5e4a909a90600e9214d0dd34cca5f70e0afca9cf54521d9c7ee3a70a4a2f93 269
-module kbody k1.body sha256:8111cc323517140575e4511c882a0623afa8d2743e44ea8e2c5c06a7c1fb5cb4 27 mode=k1
+module kbody k1.body sha256:c61f9153928a03ab8bc8ff50ca471230f61ae65998b616ecaef1106214091c0a 27 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:wasi/path-readdir/2"
 layout kernel

@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-eqk-box-test
 source src/vs/wasm/backend.vs
 span sha256:3402e4fb3ec3179849868a9c8f54cafaecfc37451c4efd6420b307c5d9d5cd33 1466
-module fn fn.wasm sha256:77d41236c4af8ae6e2631721c1e3491ce55450b4417ca3b9920768021aa0017a 4233 kind=1
+module fn fn.wasm sha256:3964f9a52e592b867970fac59f6dbe91c11db4ad6ba2d3d2a66a2ff0bbbf51f3 4242 kind=1
 module meta meta.wasm sha256:8e3ee177ef7ecb157174a5bb42ff2d4d1ce6729f784048bf4c974e09e81417cf 989 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
@@ -11,19 +11,19 @@ leaf fn 3 "l"
 leaf fn 4 "str"
 leaf fn 5 "vs.reader-host/sym"
 leaf fn 6 "vs.jit-wasm/w5-eqk-k"
-leaf fn 7 "args"
-leaf fn 8 "vs.jit-wasm/ir-get"
-leaf fn 9 "value"
-leaf fn 10 "vs.core/num-sub"
-leaf fn 11 "vs.wasm.backend/d-emit-typed-node"
-leaf fn 12 "vs.wasm.backend/d-ah-hook"
-leaf fn 13 "vs.form-runtime/formNth"
-leaf fn 14 "vs.wasm.backend/rt-pos-link"
-leaf fn 15 "\x01wasm\x00local-tee"
-leaf fn 16 "vs.core/rt-flist3"
-leaf fn 17 "\x01wasm\x00bit-xor"
-leaf fn 18 "vs.core/rt-lng-bits"
-leaf fn 19 "\x01wasm\x00<u"
+leaf fn 7 "vs.core/num-sub"
+leaf fn 8 "vs.wasm.backend/d-emit-typed-node"
+leaf fn 9 "vs.wasm.backend/d-ah-hook"
+leaf fn 10 "vs.compiler-utils/pair-form"
+leaf fn 11 "vs.wasm.backend/rt-pos-link"
+leaf fn 12 "\x01wasm\x00if"
+leaf fn 13 "\x02:-"
+leaf fn 14 "\x02:i32"
+leaf fn 15 "\x01wasm\x00<u"
+leaf fn 16 "\x01wasm\x00local-tee"
+leaf fn 17 "vs.compiler-utils/dsl-list3"
+leaf fn 18 "\x01wasm\x00bit-xor"
+leaf fn 19 "vs.core/rt-lng-bits"
 leaf fn 20 "vs.jit-wasm/w5-eqk-neg"
 leaf fn 21 "vs.core/num-equals"
 leaf fn 22 "\x01wasm\x00not="
@@ -31,19 +31,16 @@ leaf fn 23 "\x01wasm\x00="
 leaf fn 24 "vs.core/num-ge"
 leaf fn 25 "vs.core/num-lt"
 leaf fn 26 "vs.core/num-bnot"
-leaf fn 27 "\x01wasm\x00memory-size"
-leaf fn 28 "vs.core/rt-flist1"
-leaf fn 29 "\x01wasm\x00*"
-leaf fn 30 "\x01wasm\x00>=u"
+leaf fn 27 "\x01wasm\x00>=u"
+leaf fn 28 "\x01wasm\x00*"
+leaf fn 29 "\x01wasm\x00memory-size"
+leaf fn 30 "vs.compiler-utils/dsl-list1"
 leaf fn 31 "vs.wasm.backend/d-emit-test-generic"
 leaf fn 32 "\x01wasm\x00i32-load"
-leaf fn 33 "vs.core/rt-flist2"
+leaf fn 33 "vs.compiler-utils/dsl-list2"
 leaf fn 34 "\x02:offset"
-leaf fn 35 "vs.core/rt-flist4"
-leaf fn 36 "\x01wasm\x00if"
-leaf fn 37 "\x02:-"
-leaf fn 38 "\x02:i32"
-leaf fn 39 "vs.core/rt-flist6"
+leaf fn 35 "vs.compiler-utils/dsl-list4"
+leaf fn 36 "vs.compiler-utils/dsl-list6"
 leaf meta 0 "vs.wasm.backend/d-eqk-box-test"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -63,13 +60,6 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list2
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/dsl-list4
-inline vs.compiler-utils/dsl-list6
-inline vs.compiler-utils/pair-form
-inline vs.jit-wasm/call-arg
-inline vs.jit-wasm/ir-lit-int
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-typed
 inline vs.wasm.backend/int-form

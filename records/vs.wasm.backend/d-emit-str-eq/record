@@ -2,15 +2,13 @@ vs-record 1
 name vs.wasm.backend/d-emit-str-eq
 source src/vs/wasm/backend.vs
 span sha256:2fb97882bff34a243b154b7d78445b266a5d8824275dafe1faa2cabc21fb3745 306
-module fn fn.wasm sha256:164fcdb1d1d2046963b85d64dcc0ede6ee0b069949a9e578efb545eced5f6584 697 kind=1
+module fn fn.wasm sha256:a2b7ac7972c9bd90ff4c082b01c585beaef221a81f77bf8693863ee32a171310 642 kind=1
 module meta meta.wasm sha256:5d7eab13f9e6345c02a78342843c5a7493f1ecd3278b59278932ce69cf09e154 858 kind=0
 leaf fn 0 "\x01wasm\x00not="
 leaf fn 1 "\x01wasm\x00="
-leaf fn 2 "args"
-leaf fn 3 "vs.jit-wasm/ir-get"
-leaf fn 4 "vs.wasm.backend/d-emit-str-operand"
-leaf fn 5 "vs.core/rt-flist3"
-leaf fn 6 "vs.core/rt-flist2"
+leaf fn 2 "vs.wasm.backend/d-emit-str-operand"
+leaf fn 3 "vs.compiler-utils/dsl-list3"
+leaf fn 4 "vs.compiler-utils/pair"
 leaf meta 0 "vs.wasm.backend/d-emit-str-eq"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,9 +29,6 @@ leaf meta 16 "list"
 leaf meta 17 "zipmap"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/pair
-inline vs.jit-wasm/call-arg
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:or :boolean :nil]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

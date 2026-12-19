@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-clf-1
 source src/vs/core.vs
 span sha256:87f38d6e48b065b1c1716330252bcc76d0c20689d92d91e179c80553dbe743cc 4365
-module fn fn.wasm sha256:2b43b391f98b8e42f4e386303e4cf0077c6fcaa428405e02122fb23df22974ce 20478 kind=1
+module fn fn.wasm sha256:d0e2a0f1cfb4ca0ff08473302767a19488684c63f3eb96f2e297fbf7b1b166cf 20476 kind=1
 module meta meta.wasm sha256:06d2a3d17ef805898ae87675b82a367ab5af5c6d30d9ce0d548f4fbb7213f675 706 kind=0
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/prog-h-clf-params"
@@ -86,7 +86,7 @@ leaf fn 78 "vs.core/prog-h-ea-alength"
 leaf fn 79 "vs.core/line-range?"
 leaf fn 80 " vs-line-range-count"
 leaf fn 81 "vs.core/prog-h-struct-call"
-leaf fn 82 "vs.core/rt-count"
+leaf fn 82 "vs.core/rt-cnt"
 leaf fn 83 "%"
 leaf fn 84 "\x0a"
 leaf fn 85 "&"

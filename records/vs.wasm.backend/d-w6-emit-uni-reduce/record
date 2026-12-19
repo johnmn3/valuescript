@@ -2,26 +2,25 @@ vs-record 1
 name vs.wasm.backend/d-w6-emit-uni-reduce
 source src/vs/wasm/backend.vs
 span sha256:c95437c9d5871e644dbf56df4d0ece6b19e43c5f2aa4fafa8052f8020dd824da 662
-module fn fn.wasm sha256:5bd23664c7c60f6b8429e13f618949c037047470e0cf6c0712f81239ec15f8a3 1200 kind=1
+module fn fn.wasm sha256:76f7a8d8b47cabd1c9348069a5f90edad54ef558113e4477fca29ca21f959e09 1168 kind=1
 module meta meta.wasm sha256:cccba12cb7cd45704fb84e66e79e5223d13acb14e51625a0e4f7ec25069db19b 874 kind=0
-leaf fn 0 "target"
-leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.wasm.backend/d-host-operand-c"
-leaf fn 3 "vs.jit-wasm/uni-reduce-pre-off"
-leaf fn 4 "vs.core/num-ge"
-leaf fn 5 "vs.jit-wasm/uni-reduce-pre-slot"
-leaf fn 6 "w6-emit-uni-reduce: an unresolvable self name (the current frame gaps)"
-leaf fn 7 "vs.wasm.backend/d-w6-emit-self-name"
-leaf fn 8 "vs.compiler-utils/form-nth"
-leaf fn 9 "vs.jit-wasm/uni-r1-fi"
-leaf fn 10 "vs.jit-wasm/uni-reduce-reducer-off"
-leaf fn 11 "vs.jit-wasm/-ir-args"
-leaf fn 12 "vs.core/rt-flist4"
-leaf fn 13 "vs.wasm.backend/callee"
-leaf fn 14 "vs.compiler-utils/dsl-list*"
-leaf fn 15 "vs.wasm.backend/host-type"
-leaf fn 16 "lookup-value"
-leaf fn 17 "vs.core/rt-flist2"
+leaf fn 0 "vs.jit-wasm/ir-interop-target"
+leaf fn 1 "vs.wasm.backend/d-host-operand-c"
+leaf fn 2 "vs.jit-wasm/uni-reduce-pre-off"
+leaf fn 3 "vs.core/num-ge"
+leaf fn 4 "vs.jit-wasm/uni-reduce-pre-slot"
+leaf fn 5 "w6-emit-uni-reduce: an unresolvable self name (the current frame gaps)"
+leaf fn 6 "vs.wasm.backend/d-w6-emit-self-name"
+leaf fn 7 "vs.compiler-utils/form-nth"
+leaf fn 8 "vs.jit-wasm/uni-r1-fi"
+leaf fn 9 "vs.jit-wasm/uni-reduce-reducer-off"
+leaf fn 10 "vs.jit-wasm/uni-reduce-init"
+leaf fn 11 "vs.compiler-utils/dsl-list4"
+leaf fn 12 "vs.wasm.backend/callee"
+leaf fn 13 "vs.compiler-utils/dsl-list*"
+leaf fn 14 "vs.wasm.backend/host-type"
+leaf fn 15 "lookup-value"
+leaf fn 16 "vs.compiler-utils/pair"
 leaf meta 0 "vs.wasm.backend/d-w6-emit-uni-reduce"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,10 +40,6 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list4
-inline vs.compiler-utils/pair
-inline vs.jit-wasm/ir-interop-target
-inline vs.jit-wasm/uni-reduce-init
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand

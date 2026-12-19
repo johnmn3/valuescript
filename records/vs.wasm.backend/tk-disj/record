@@ -2,19 +2,19 @@ vs-record 1
 name vs.wasm.backend/tk-disj
 source src/vs/wasm/backend.vs
 span sha256:1d0670e87f50b63b901b80a02970d8a767aea047ab0c51644d0e43ce7e41b6ec 429
-module fn fn.wasm sha256:959b9b98157d13adee480640a974817091fbad214bfa8755a5d112676434edc9 1777 kind=1
+module fn fn.wasm sha256:d2980019465b61bf08dd9c75394d2dbfb74bdc029891fac99c33192b9aaa529c 1798 kind=1
 module meta meta.wasm sha256:9dd2578287bfe6077df1a82c51b70941238c00d8972e32b9bf20f178a29f920e 922 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
-leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 1 "vs.compiler-utils/form-count"
 leaf fn 2 "vs.core/num-lt"
-leaf fn 3 "\x01wasm\x00i32-load"
-leaf fn 4 "vs.core/rt-flist2"
-leaf fn 5 "vs.form-runtime/formNth"
-leaf fn 6 "vs.core/num-ge"
-leaf fn 7 "vs.core/num-bnot"
-leaf fn 8 "\x01wasm\x00bit-xor"
-leaf fn 9 "vs.core/rt-flist3"
-leaf fn 10 "\x01wasm\x00="
+leaf fn 3 "\x01wasm\x00="
+leaf fn 4 "\x01wasm\x00i32-load"
+leaf fn 5 "vs.compiler-utils/dsl-list2"
+leaf fn 6 "vs.compiler-utils/form-nth"
+leaf fn 7 "vs.core/num-ge"
+leaf fn 8 "vs.core/num-bnot"
+leaf fn 9 "\x01wasm\x00bit-xor"
+leaf fn 10 "vs.compiler-utils/dsl-list3"
 leaf fn 11 "\x01wasm\x00bit-or"
 leaf meta 0 "vs.wasm.backend/tk-disj"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -35,10 +35,6 @@ leaf meta 15 "zipmap"
 leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list2
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/form-count
-inline vs.compiler-utils/form-nth
 inline vs.wasm.backend/int-form
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1] [:or :nil t2]]]]
 layout value

@@ -2,29 +2,26 @@ vs-record 1
 name vs.wasm.backend/d-emit-set
 source src/vs/wasm/backend.vs
 span sha256:c3ce3f70cbe04ece7f02c97fd5c8582d186034061489dc0c1f7fcc7fcc66a913 326
-module fn fn.wasm sha256:9bb2c2690838bf4dd20302544e1af52fe98d362ab87bfda0f4b933a45df920f6 1737 kind=1
-module clo-cac1d3445723e04a clo-cac1d3445723e04a.wasm sha256:42db24604da0676b8b676a5ebe6aa211c956c9ac3d6acf44011c08823d0f06d4 463 kind=1 cid=clo-cac1d3445723e04a capc=1 argc=1
+module fn fn.wasm sha256:8ac3245b0bc37c3a89c9bc3f675007bf5774e2557eb1b0f295d6afe6390700b2 1709 kind=1
+module clo-cac1d3445723e04a clo-cac1d3445723e04a.wasm sha256:404c217876642a38aa445001b802a6ca1ecb3cf89863247e009d8a57f25c7ca1 353 kind=1 cid=clo-cac1d3445723e04a capc=1 argc=1
 module meta meta.wasm sha256:63dae859cae3be8f656bbc4f96b0fd1a1146fa33fcce2e9457d5d7a28284d7fd 882 kind=0
 leaf fn 0 "vs.jit-wasm/wu-fi-d1"
-leaf fn 1 "items"
-leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "vs.jit-wasm/ir-count"
-leaf fn 4 "clo-cac1d3445723e04a"
-leaf fn 5 "vs.jit-wasm/wu-fi-vc"
-leaf fn 6 "vs.core/rt-flist0"
-leaf fn 7 "vs.wasm.backend/callee"
-leaf fn 8 "vs.compiler-utils/dsl-list*"
-leaf fn 9 "vs.jit-wasm/wu-fi-vj"
-leaf fn 10 "vs.core/rt-lng-bits"
-leaf fn 11 "vs.wasm.backend/d-host-operand-c"
-leaf fn 12 "vs.core/rt-flist2"
-leaf fn 13 "vs.core/num-lt"
-leaf fn 14 "set"
-leaf fn 15 "vs.jit-wasm/wasm-intern-str"
-leaf fn 16 "vs.wasm.backend/host-type"
-leaf fn 17 "lookup-value"
-leaf clo-cac1d3445723e04a 0 "items"
-leaf clo-cac1d3445723e04a 1 "vs.jit-wasm/ir-get"
+leaf fn 1 "vs.jit-wasm/ir-set-count"
+leaf fn 2 "clo-cac1d3445723e04a"
+leaf fn 3 "vs.jit-wasm/wu-fi-vc"
+leaf fn 4 "vs.compiler-utils/dsl-list0"
+leaf fn 5 "vs.wasm.backend/callee"
+leaf fn 6 "vs.compiler-utils/dsl-list*"
+leaf fn 7 "vs.jit-wasm/wu-fi-vj"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.wasm.backend/d-host-operand-c"
+leaf fn 10 "vs.compiler-utils/dsl-list2"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "vs.jit-wasm/uni-set-off"
+leaf fn 13 "vs.wasm.backend/host-type"
+leaf fn 14 "lookup-value"
+leaf fn 15 "vs.compiler-utils/pair"
+leaf clo-cac1d3445723e04a 0 "vs.jit-wasm/set-item"
 leaf meta 0 "vs.wasm.backend/d-emit-set"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,11 +41,6 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list2
-inline vs.compiler-utils/pair
-inline vs.jit-wasm/ir-set-count
-inline vs.jit-wasm/set-item
-inline vs.jit-wasm/uni-set-off
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/conj-all
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]

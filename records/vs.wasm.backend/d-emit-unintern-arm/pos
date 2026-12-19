@@ -1,34 +1,35 @@
 == fn
 vs-pos 1 relative
-b0+35 2 5 33 5 43 vs.wasm.backend/cx-mb
-b0+45 2 5 14 5 44
-b0+49 2 5 11 5 47
-b0+57 2 5 3 12 83
-b0+59 2 6 31 6 51 vs.jit-wasm/call-arg
-b0+104 2 6 12 6 56 vs.wasm.backend/d-host-operand
-b0+120 2 5 3 12 83
-b0+122 2 7 9 7 16
-b0+212 2 7 5 12 82
-b0+214 2 8 31 8 48 vs.compiler-utils/dsl-list1
-b0+220 2 8 16 8 68 vs.wasm.backend/dcall-form
-b0+222 2 8 54 8 67
-b0+226 2 8 16 8 68 vs.wasm.backend/dcall-form
-b0+955 2 8 7 8 79 vs.compiler-utils/pair
-b0+973 2 7 5 12 82
-b0+974 2 9 16 9 24 vs.wasm.backend/lsym
-b0+990 2 9 7 12 81
-b0+992 2 10 100 10 136 vs.compiler-utils/dsl-list3
-b0+1002 2 10 71 10 148 vs.compiler-utils/dsl-list4
-b0+1018 2 10 49 10 153 vs.compiler-utils/dsl-list3
-b0+1033 2 10 18 12 69 vs.compiler-utils/dsl-list6
-b0+1035 2 11 33 11 50 vs.compiler-utils/dsl-list1
-b0+1041 2 11 16 11 51 vs.wasm.backend/call-fi
-b0+1057 2 10 18 12 69 vs.compiler-utils/dsl-list6
-b0+1059 2 12 31 12 48 vs.compiler-utils/dsl-list1
-b0+1065 2 12 16 12 68 vs.wasm.backend/dcall-form
-b0+1067 2 12 54 12 67
-b0+1071 2 12 16 12 68 vs.wasm.backend/dcall-form
-b0+1800 2 10 18 12 69 vs.compiler-utils/dsl-list6
-b0+1818 2 10 9 12 80 vs.compiler-utils/pair
-b0+1836 2 7 5 12 82
-b0+1837 0 0 0 0 0
+b0+27 2 5 33 5 43 vs.wasm.backend/cx-mb
+b0+37 2 5 14 5 44
+b0+41 2 5 11 5 47
+b0+49 2 5 3 12 83
+b0+51 2 6 31 6 51
+b0+87 2 6 12 6 56 vs.wasm.backend/d-host-operand
+b0+103 2 5 3 12 83
+b0+105 2 7 9 7 16
+b0+195 2 7 5 12 82
+b0+197 2 8 31 8 48
+b0+203 2 8 16 8 68 vs.wasm.backend/dcall-form
+b0+205 2 8 54 8 67
+b0+209 2 8 16 8 68 vs.wasm.backend/dcall-form
+b0+235 2 8 7 8 79
+b0+245 2 7 5 12 82
+b0+246 2 9 16 9 24 vs.wasm.backend/lsym
+b0+262 2 9 7 12 81
+b0+264 2 10 18 12 69
+b0+270 2 10 49 10 153
+b0+272 2 10 71 10 148
+b0+274 2 10 100 10 136
+b0+284 2 10 71 10 148
+b0+294 2 10 49 10 153
+b0+303 2 11 33 11 50
+b0+309 2 11 16 11 51 vs.wasm.backend/call-fi
+b0+325 2 12 31 12 48
+b0+331 2 12 16 12 68 vs.wasm.backend/dcall-form
+b0+333 2 12 54 12 67
+b0+337 2 12 16 12 68 vs.wasm.backend/dcall-form
+b0+363 2 10 18 12 69
+b0+367 2 10 9 12 80
+b0+377 2 7 5 12 82
+b0+378 0 0 0 0 0

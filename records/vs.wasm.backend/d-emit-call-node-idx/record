@@ -2,43 +2,51 @@ vs-record 1
 name vs.wasm.backend/d-emit-call-node-idx
 source src/vs/wasm/backend.vs
 span sha256:9d6f40b4529845d9db065340981d2b373f4f1480adc2adfaa11d86ddebd4ba80 1894
-module fn fn.wasm sha256:263b962a951359eab41574705924ec4e2fa551842e9afb7d6235f75dcb18eb9d 17356 kind=1
+module fn fn.wasm sha256:64ae67b3a5124287d6b93146b5fd34376b40185da661b6de5a3c5c9e2e9de7e0 18649 kind=1
 module meta meta.wasm sha256:32fd32ccdbb523b86898a9a0d44905969f0fbd3960ada34b7b5f24f2e567a217 744 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
-leaf fn 1 "args"
-leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "vs.jit-wasm/ir-count"
-leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "vs.core/num-equals"
-leaf fn 6 "call-arg"
-leaf fn 7 "vs.jit-wasm/host-abi"
-leaf fn 8 "vs.jit-wasm/host-call-abi"
-leaf fn 9 "vs.jit-wasm/uni-flag"
-leaf fn 10 "vs.wasm.backend/d-host-operand-c"
-leaf fn 11 "\x01wasm\x00i32-load"
-leaf fn 12 "vs.core/rt-flist2"
-leaf fn 13 "\x02:offset"
-leaf fn 14 "vs.core/rt-flist4"
-leaf fn 15 "vs.wasm.backend/d-emit-idx"
-leaf fn 16 "\x01wasm\x00+"
-leaf fn 17 "vs.core/rt-flist3"
-leaf fn 18 "\x01wasm\x00*"
-leaf fn 19 "vs.wasm.backend/slab-guard-form"
-leaf fn 20 "vs.wasm.backend/host-type"
-leaf fn 21 "lookup-value"
-leaf fn 22 "node-word"
-leaf fn 23 "node-word-ref"
-leaf fn 24 "kind"
-leaf fn 25 "value"
-leaf fn 26 "vs.core/num-ge"
-leaf fn 27 "vs.core/num-mul"
-leaf fn 28 "param-slot"
-leaf fn 29 "ir-get"
-leaf fn 30 "vs.jit-wasm/-wirgf"
-leaf fn 31 "vs.wasm.backend/d-w6-emit-guarded-node-i32-read"
-leaf fn 32 "ir-nth"
-leaf fn 33 "vs.wasm.backend/d-emit-irnth"
-leaf fn 34 "vs.wasm.backend/d-emit-call-meta"
+leaf fn 1 "vs.core/num-equals"
+leaf fn 2 "call-arg"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.jit-wasm/host-abi"
+leaf fn 5 "vs.jit-wasm/host-call-abi"
+leaf fn 6 "vs.jit-wasm/uni-flag"
+leaf fn 7 "vs.wasm.backend/d-host-operand-c"
+leaf fn 8 "\x01wasm\x00i32-load"
+leaf fn 9 "vs.compiler-utils/dsl-list2"
+leaf fn 10 "\x02:offset"
+leaf fn 11 "vs.compiler-utils/dsl-list4"
+leaf fn 12 "vs.jit-wasm/w5-value-mt"
+leaf fn 13 "\x01wasm\x00i32-trunc-f64-s"
+leaf fn 14 "vs.jit-wasm/w5-rung-type?"
+leaf fn 15 "vs.wasm.backend/d-emit-rung"
+leaf fn 16 "vs.compiler-utils/pair"
+leaf fn 17 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 18 "vs.compiler-utils/pair-form"
+leaf fn 19 "\x01wasm\x00+"
+leaf fn 20 "vs.compiler-utils/dsl-list3"
+leaf fn 21 "\x01wasm\x00*"
+leaf fn 22 "\x01wasm\x00if"
+leaf fn 23 "\x02:-"
+leaf fn 24 "\x02:i32"
+leaf fn 25 "\x01wasm\x00>=u"
+leaf fn 26 "\x01wasm\x00memory-size"
+leaf fn 27 "vs.compiler-utils/dsl-list1"
+leaf fn 28 "\x01wasm\x00bit-xor"
+leaf fn 29 "vs.compiler-utils/dsl-list6"
+leaf fn 30 "vs.wasm.backend/host-type"
+leaf fn 31 "lookup-value"
+leaf fn 32 "node-word"
+leaf fn 33 "node-word-ref"
+leaf fn 34 "vs.core/num-ge"
+leaf fn 35 "vs.core/num-mul"
+leaf fn 36 "param-slot"
+leaf fn 37 "ir-get"
+leaf fn 38 "vs.jit-wasm/-wirgf"
+leaf fn 39 "vs.wasm.backend/d-w6-emit-guarded-node-i32-read"
+leaf fn 40 "ir-nth"
+leaf fn 41 "vs.wasm.backend/d-emit-irnth"
+leaf fn 42 "vs.wasm.backend/d-emit-call-meta"
 leaf meta 0 "vs.wasm.backend/d-emit-call-node-idx"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -57,17 +65,13 @@ leaf meta 14 "vs.core/rt-vec-lit"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/pair
-inline vs.jit-wasm/call-arg
-inline vs.jit-wasm/ir-call-argc
-inline vs.jit-wasm/ir-lit-int
-inline vs.jit-wasm/ir-lit-kind
 inline vs.wasm.backend/cx-mb
+inline vs.wasm.backend/d-emit-idx
 inline vs.wasm.backend/d-emit-irget
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/elem-addr-form
 inline vs.wasm.backend/ld32
+inline vs.wasm.backend/slab-guard-form
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:any :ambiguous] [:any [:no-summary "vs.core/byte-subs"]]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-bit-operand
 source src/vs/wasm/backend.vs
 span sha256:d24621711734fd448f6472aa675c006315d7ff033d53c8c56136b20011ef5652 987
-module fn fn.wasm sha256:557d7ad8efc4a025466714f3424a5b12cd6fb6f9e7dd186f64e7b440d98d4ab2 2574 kind=1
+module fn fn.wasm sha256:ab9497503cc772caf88f0bad44865a227bf731fcedc35bbffc35fcdeca236812 2576 kind=1
 module meta meta.wasm sha256:46ca5d07f984d8b8742ffdce043da49f6ae319ce2bc012fce349199bf5887107 965 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-value-mt"
@@ -16,15 +16,16 @@ leaf fn 8 "vs.core/rt-lng-bits"
 leaf fn 9 "vs.core/num-equals"
 leaf fn 10 "vs.jit-wasm/w5-rung-type?"
 leaf fn 11 "vs.wasm.backend/d-emit-rung"
-leaf fn 12 "vs.core/rt-flist2"
+leaf fn 12 "vs.compiler-utils/pair"
 leaf fn 13 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 14 "vs.form-runtime/formNth"
-leaf fn 15 "\x01wasm\x00i64-trunc-sat-f64-s"
-leaf fn 16 "\x01wasm\x00i32-wrap-i64"
-leaf fn 17 "vs.jit-wasm/uni-flag"
-leaf fn 18 "vs.wasm.backend/host-type"
-leaf fn 19 "lookup-value"
-leaf fn 20 "vs.wasm.backend/unbox-int-form"
+leaf fn 14 "vs.compiler-utils/pair-form"
+leaf fn 15 "\x01wasm\x00i32-wrap-i64"
+leaf fn 16 "\x01wasm\x00i64-trunc-sat-f64-s"
+leaf fn 17 "vs.compiler-utils/dsl-list2"
+leaf fn 18 "vs.jit-wasm/uni-flag"
+leaf fn 19 "vs.wasm.backend/host-type"
+leaf fn 20 "lookup-value"
+leaf fn 21 "vs.wasm.backend/unbox-int-form"
 leaf meta 0 "vs.wasm.backend/d-emit-bit-operand"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,7 +45,6 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/pair-form
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/f64-toint32-form

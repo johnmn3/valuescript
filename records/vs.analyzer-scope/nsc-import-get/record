@@ -2,17 +2,17 @@ vs-record 1
 name vs.analyzer-scope/nsc-import-get
 source src/vs/analyzer_scope.vs
 span sha256:19704e70eb35733ee63bd4faf667dd50cde8dd4bfbd7fe9198b1c2be4cd594b4 78
-module fn fn.wasm sha256:4bbcdc2333634b96a3525904d09785efe30bde1d6f97de21576a24a81e69c427 3596 kind=1
+module fn fn.wasm sha256:41c3280c70220a5e56e00445c41a6e3c91244c7538015db6860f954c90b94df9 4110 kind=1
 module meta meta.wasm sha256:3725da228205a681aad444fc1bfdbeabee6a4bcbe283e04a07226656de549137 692 kind=0
 leaf fn 0 "vs.analyzer-scope/ns-context-abs"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "nsc: not an NsContext (no NSCTX)"
-leaf fn 3 "ex-info"
-leaf fn 4 "throw-error"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-equals"
-leaf fn 7 "vs.core/num-ge"
-leaf fn 8 "identity"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "nsc: not an NsContext (no NSCTX)"
+leaf fn 4 "ex-info"
+leaf fn 5 "throw-error"
+leaf fn 6 "vs.core/num-ge"
+leaf fn 7 "identity"
+leaf fn 8 "vs.core/num-lt"
 leaf fn 9 "vs.core/num-add"
 leaf meta 0 "vs.analyzer-scope/nsc-import-get"
 leaf meta 1 "vs.core/rt-var-of-fn"

@@ -2,13 +2,13 @@ vs-record 1
 name vs.wasm.backend/d-mmap-store-op
 source src/vs/wasm/backend.vs
 span sha256:d7ce7cdc86222ab933d88e83f2f5f8d4656c451214c67836e7f8828b048c12e6 485
-module fn fn.wasm sha256:f1937c8be22b8cf47d38bfd2bafc8a16f49257fb7792543e5f70ecc1b02d849f 2597 kind=1
+module fn fn.wasm sha256:4685d65d1baf99334dec8fac25f537c49164ffe50226928e33b51c5961e11d07 2617 kind=1
 module meta meta.wasm sha256:37f57f792e1a386d1a6ff208cbad8031fd11775161404147bfc424314215e023 880 kind=0
 leaf fn 0 "\x01wasm\x00i32-store"
-leaf fn 1 "vs.core/rt-flist3"
+leaf fn 1 "vs.compiler-utils/dsl-list3"
 leaf fn 2 "\x01wasm\x00atomic-store"
 leaf fn 3 "\x02:i32"
-leaf fn 4 "vs.core/rt-flist4"
+leaf fn 4 "vs.compiler-utils/dsl-list4"
 leaf fn 5 "\x01wasm\x00i32-store8"
 leaf fn 6 "\x01wasm\x00i32-store16"
 leaf fn 7 "\x01wasm\x00i64-store"
@@ -34,8 +34,6 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/dsl-list4
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

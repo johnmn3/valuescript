@@ -2,34 +2,29 @@ vs-record 1
 name vs.wasm.backend/d-sc-close-all
 source src/vs/wasm/backend.vs
 span sha256:667e48543c92c941a7ef11bb6d7d63ed91d8719243bf7c33d030b206b8c52342 796
-module fn fn.wasm sha256:aeb567462e8145468d7058c3eab15686e61dea9d0382694aded8a67eb79104d8 3887 kind=1
+module fn fn.wasm sha256:ad3529dd75de59875767868dd3ff1806f7a6818cc83ac380b4dc85068078587f 2778 kind=1
 module meta meta.wasm sha256:8aae9887c14e1466a04e1390640ebe4b7bd6c2fe5a8ff979c9b69ee2f12ef096 992 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-sc-base"
 leaf fn 2 "vs.jit-wasm/w5-sc-raw-mt?"
 leaf fn 3 "vs.jit-wasm/w5-sc-raw-park"
 leaf fn 4 "vs.core/num-ge"
-leaf fn 5 "l"
-leaf fn 6 "str"
-leaf fn 7 "vs.reader-host/sym"
-leaf fn 8 "\x01wasm\x00set!"
-leaf fn 9 "vs.core/rt-flist3"
-leaf fn 10 "\x01wasm\x00do"
-leaf fn 11 "vs.core/rt-flist2"
-leaf fn 12 "vs.wasm.backend/d-sc-close-neutral-all"
-leaf fn 13 "vs.form-runtime/formCount"
-leaf fn 14 "vs.kernel-collections/reader_accum_new"
-leaf fn 15 "vs.core/rt-lng-bits"
-leaf fn 16 "vs.form-runtime/formNth"
-leaf fn 17 "vs.kernel-collections/reader_accum_push"
-leaf fn 18 "vs.form-runtime/makeList"
-leaf fn 19 "vs.core/num-lt"
-leaf fn 20 "vs.core/num-add"
-leaf fn 21 "vs.jit-wasm/w5-sc-fi-close"
-leaf fn 22 "vs.wasm.backend/callee"
-leaf fn 23 "vs.compiler-utils/dsl-list*"
-leaf fn 24 "vs.core/num-le"
-leaf fn 25 "vs.core/num-sub"
+leaf fn 5 "\x01wasm\x00do"
+leaf fn 6 "\x01wasm\x00set!"
+leaf fn 7 "l"
+leaf fn 8 "str"
+leaf fn 9 "vs.reader-host/sym"
+leaf fn 10 "vs.compiler-utils/dsl-list3"
+leaf fn 11 "vs.compiler-utils/dsl-list2"
+leaf fn 12 "\x01wasm\x00drop"
+leaf fn 13 "vs.jit-wasm/w5-sc-fi-close"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/num-add"
+leaf fn 16 "vs.wasm.backend/callee"
+leaf fn 17 "vs.compiler-utils/dsl-list*"
+leaf fn 18 "vs.compiler-utils/form-conj"
+leaf fn 19 "vs.core/num-le"
+leaf fn 20 "vs.core/num-sub"
 leaf meta 0 "vs.wasm.backend/d-sc-close-all"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -52,10 +47,8 @@ leaf meta 18 "list"
 leaf meta 19 "zipmap"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list2
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/form-conj
 inline vs.wasm.backend/cx-mb
+inline vs.wasm.backend/d-sc-close-neutral-all
 inline vs.wasm.backend/d-sc-close-pass
 inline vs.wasm.backend/lsym
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Arith :add [:any [:no-summary "vs.jit-wasm/emit-gap"]] t6 :string] [:Arith :add [:any [:no-summary "vs.jit-wasm/emit-gap"]] t7 :string] [:Arith :sub t2 :long t10] [:Arith :sub t6 :long t8] [:Arith :sub t7 :long t9] [:Counted [:or :nil t1]] [:Join t10 t8 t6] [:Join t10 t9 t7] [:Seqable [:or :nil t1] t11]] [:fn [[t0 [:or :nil t1] t2 t3 t4 t5] [:any [:no-summary "vs.form-runtime/makeList"]]]]]

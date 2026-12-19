@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-rung-long-door
 source src/vs/wasm/backend.vs
 span sha256:695efe5231d7282277d38be2ee01a4a9c93867d65f150fd009e268702b506060 997
-module fn fn.wasm sha256:7cfe0c0d118d3a53402f0004003ba4448f6e8c2ee878c6e0caf700064867a4c9 3121 kind=1
+module fn fn.wasm sha256:445544dc7fe7aef0b8b105df8daf347ee1ed26b1f9792a175eb1ad44ed1e8cff 2575 kind=1
 module meta meta.wasm sha256:a983c02049ea1436f1832535dbf13726a4a4b99ddcb14adb245aa6db0ed82dfb 1133 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-mmap-scratch"
@@ -24,28 +24,29 @@ leaf fn 16 "vs.jit-wasm/emit-gap"
 leaf fn 17 "\x02:dsl-gap"
 leaf fn 18 "vs.core/rt-kvmap-own"
 leaf fn 19 "throw-error"
-leaf fn 20 "args"
-leaf fn 21 "vs.jit-wasm/ir-get"
-leaf fn 22 "vs.wasm.backend/d-guard-test-one"
-leaf fn 23 "vs.wasm.backend/d-unbox-q"
-leaf fn 24 "vs.core/rt-flist1"
-leaf fn 25 "vs.jit-wasm/wu-fi-d1"
-leaf fn 26 "vs.form-runtime/formCount"
-leaf fn 27 "vs.kernel-collections/reader_accum_new"
-leaf fn 28 "vs.form-runtime/formNth"
-leaf fn 29 "vs.kernel-collections/reader_accum_push"
-leaf fn 30 "vs.form-runtime/makeList"
-leaf fn 31 "vs.wasm.backend/callee"
-leaf fn 32 "vs.compiler-utils/dsl-list*"
-leaf fn 33 "\x01wasm\x00set!"
-leaf fn 34 "vs.core/rt-flist3"
-leaf fn 35 "vs.wasm.backend/d-lng-of"
-leaf fn 36 "\x01wasm\x00do"
-leaf fn 37 "\x01wasm\x00if"
-leaf fn 38 "\x02:-"
-leaf fn 39 "\x02:i64"
-leaf fn 40 "vs.core/rt-flist6"
-leaf fn 41 "vs.wasm.backend/d-door-x"
+leaf fn 20 "\x01wasm\x00if"
+leaf fn 21 "\x02:-"
+leaf fn 22 "\x02:i64"
+leaf fn 23 "vs.wasm.backend/d-guard-test-one"
+leaf fn 24 "\x01wasm\x00<u"
+leaf fn 25 "\x01wasm\x00bit-xor"
+leaf fn 26 "vs.compiler-utils/dsl-list3"
+leaf fn 27 "\x01wasm\x00i64-extend-i32-u"
+leaf fn 28 "vs.compiler-utils/dsl-list2"
+leaf fn 29 "\x01wasm\x00i64-extend-i32-s"
+leaf fn 30 "\x01wasm\x00i32-load"
+leaf fn 31 "\x02:offset"
+leaf fn 32 "vs.compiler-utils/dsl-list4"
+leaf fn 33 "vs.compiler-utils/dsl-list6"
+leaf fn 34 "\x01wasm\x00do"
+leaf fn 35 "\x01wasm\x00set!"
+leaf fn 36 "vs.compiler-utils/dsl-list1"
+leaf fn 37 "vs.jit-wasm/wu-fi-d1"
+leaf fn 38 "vs.compiler-utils/form-conj"
+leaf fn 39 "vs.wasm.backend/callee"
+leaf fn 40 "vs.compiler-utils/dsl-list*"
+leaf fn 41 "vs.wasm.backend/d-lng-of"
+leaf fn 42 "vs.wasm.backend/d-door-x"
 leaf meta 0 "vs.wasm.backend/d-rung-long-door"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -65,11 +66,8 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list1
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/dsl-list6
-inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/cx-mb
+inline vs.wasm.backend/d-unbox-q
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/lsym

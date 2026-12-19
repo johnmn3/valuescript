@@ -2,22 +2,22 @@ vs-record 1
 name vs.wasm.backend/d-ovf-flag
 source src/vs/wasm/backend.vs
 span sha256:79c873572f4fc790ff6a8a4abec7d690ca6d2fb436f1c7792719e53ce2675e76 1045
-module fn fn.wasm sha256:0e20cc6b516ef0037a39e75d2148ff77c8ade208a1f4873951b823fb38b36e59 2080 kind=1
+module fn fn.wasm sha256:51f9d3060e120948637b3d74b983ad96ad41d1c5a2f726723d2fbfc0589bec71 1983 kind=1
 module meta meta.wasm sha256:04f098f613993b0e8afddbec46fbf8023cedab5d44bd2b663d0fd2798b63d4ae 960 kind=0
-leaf fn 0 "\x01wasm\x00bit-xor"
-leaf fn 1 "vs.core/rt-flist3"
-leaf fn 2 "\x01wasm\x00bit-and"
-leaf fn 3 "\x01wasm\x00<"
-leaf fn 4 "vs.wasm.backend/d-mul-fits"
-leaf fn 5 "\x01wasm\x00="
-leaf fn 6 "\x01wasm\x00zero?"
-leaf fn 7 "vs.core/rt-flist2"
-leaf fn 8 "\x01wasm\x00div"
-leaf fn 9 "\x01wasm\x00not="
-leaf fn 10 "\x01wasm\x00if"
-leaf fn 11 "\x02:-"
-leaf fn 12 "\x02:i32"
-leaf fn 13 "vs.core/rt-flist6"
+leaf fn 0 "\x01wasm\x00<"
+leaf fn 1 "\x01wasm\x00bit-and"
+leaf fn 2 "\x01wasm\x00bit-xor"
+leaf fn 3 "vs.compiler-utils/dsl-list3"
+leaf fn 4 "\x01wasm\x00if"
+leaf fn 5 "\x02:-"
+leaf fn 6 "\x02:i32"
+leaf fn 7 "vs.wasm.backend/d-mul-fits"
+leaf fn 8 "\x01wasm\x00="
+leaf fn 9 "\x01wasm\x00zero?"
+leaf fn 10 "vs.compiler-utils/dsl-list2"
+leaf fn 11 "\x01wasm\x00not="
+leaf fn 12 "\x01wasm\x00div"
+leaf fn 13 "vs.compiler-utils/dsl-list6"
 leaf fn 14 "vs.core/rt-lng-bits"
 leaf fn 15 "vs.core/num-equals"
 leaf fn 16 "vs.core/num-double"
@@ -43,9 +43,6 @@ leaf meta 18 "list"
 leaf meta 19 "zipmap"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list2
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/dsl-list6
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :sub :long t5 t6] [:Join t1 t2 t8] [:Join t6 t5 t7]] [:fn [[t0 t1 t2 t3 t4 t5] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 typed 0 any,any,any,any,any,long>any fn$t0
 typed 1 any,any,any,any,any,double>any fn$t1

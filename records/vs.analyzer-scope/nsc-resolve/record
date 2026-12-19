@@ -2,17 +2,18 @@ vs-record 1
 name vs.analyzer-scope/nsc-resolve
 source src/vs/analyzer_scope.vs
 span sha256:dd5fe75e21da51189f79bf20155151229bad8499a83f24c3b417b50320d9a598 120
-module fn fn.wasm sha256:8507c67e769f73ca8e5faa15de73706709c01d01a9401d009a26437c21c4ad9b 869 kind=1
+module fn fn.wasm sha256:7fc562bf90ccbb93b9d4186feb6b7845b1778af2d4a6620ca45492a3cd79388f 1155 kind=1
 module meta meta.wasm sha256:836be95c4caecdbdc98a4ca78a0ab1f59e758a1a95b73efd9af8d49a46aa9a24 687 kind=0
 leaf fn 0 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 1 "vs.analyzer-scope/ns-context-abs"
-leaf fn 2 "vs.core/num-lt"
-leaf fn 3 "nsc: not an NsContext (no NSCTX)"
-leaf fn 4 "ex-info"
-leaf fn 5 "throw-error"
-leaf fn 6 "/"
-leaf fn 7 "str"
-leaf fn 8 "vs.analyzer-scope/nsc-resolve-refer"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "nsc: not an NsContext (no NSCTX)"
+leaf fn 5 "ex-info"
+leaf fn 6 "throw-error"
+leaf fn 7 "/"
+leaf fn 8 "str"
+leaf fn 9 "vs.analyzer-scope/nsc-resolve-refer"
 leaf meta 0 "vs.analyzer-scope/nsc-resolve"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

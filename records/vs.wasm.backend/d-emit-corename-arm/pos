@@ -5,34 +5,34 @@ b0+122 2 4 28 4 76 or
 b0+211 2 4 52 4 75
 b0+219 2 4 28 4 76 or
 b0+300 2 4 12 5 73 vs.wasm.backend/call-fi
-b0+314 2 5 46 5 66 vs.jit-wasm/call-arg
-b0+359 2 5 27 5 71 vs.wasm.backend/d-host-operand
-b0+375 2 5 13 5 72 vs.compiler-utils/dsl-list1
-b0+383 2 4 12 5 73 vs.wasm.backend/call-fi
-b0+430 2 4 3 5 84 vs.compiler-utils/pair
-b0+448 0 0 0 0 0
-b0+449 2 4 32 4 51
-b0+457 2 4 28 4 76 or
-b0+546 2 4 52 4 75
-b0+554 2 4 28 4 76 or
-b0+635 2 4 24 4 97
-b0+637 2 4 77 4 89
-b0+647 2 4 24 4 97
-b0+651 2 4 12 5 73 vs.wasm.backend/call-fi
-b0+653 2 5 46 5 66 vs.jit-wasm/call-arg
-b0+698 2 5 27 5 71 vs.wasm.backend/d-host-operand
-b0+714 2 5 13 5 72 vs.compiler-utils/dsl-list1
-b0+722 2 4 12 5 73 vs.wasm.backend/call-fi
-b0+738 2 4 3 5 84 vs.compiler-utils/pair
-b0+756 0 0 0 0 0
+b0+314 2 5 46 5 66
+b0+350 2 5 27 5 71 vs.wasm.backend/d-host-operand
+b0+366 2 5 13 5 72
+b0+370 2 4 12 5 73 vs.wasm.backend/call-fi
+b0+417 2 4 3 5 84
+b0+427 0 0 0 0 0
+b0+428 2 4 32 4 51
+b0+436 2 4 28 4 76 or
+b0+525 2 4 52 4 75
+b0+533 2 4 28 4 76 or
+b0+614 2 4 24 4 97
+b0+616 2 4 77 4 89
+b0+626 2 4 24 4 97
+b0+630 2 4 12 5 73 vs.wasm.backend/call-fi
+b0+632 2 5 46 5 66
+b0+668 2 5 27 5 71 vs.wasm.backend/d-host-operand
+b0+684 2 5 13 5 72
+b0+688 2 4 12 5 73 vs.wasm.backend/call-fi
+b0+704 2 4 3 5 84
+b0+714 0 0 0 0 0
 b1+37 2 4 32 4 51
 b1+45 2 4 28 4 76 or
 b1+134 2 4 52 4 75
 b1+142 2 4 28 4 76 or
 b1+223 2 4 12 5 73 vs.wasm.backend/call-fi
-b1+237 2 5 46 5 66 vs.jit-wasm/call-arg
-b1+282 2 5 27 5 71 vs.wasm.backend/d-host-operand
-b1+298 2 5 13 5 72 vs.compiler-utils/dsl-list1
-b1+306 2 4 12 5 73 vs.wasm.backend/call-fi
-b1+353 2 4 3 5 84 vs.compiler-utils/pair
-b1+371 0 0 0 0 0
+b1+237 2 5 46 5 66
+b1+273 2 5 27 5 71 vs.wasm.backend/d-host-operand
+b1+289 2 5 13 5 72
+b1+293 2 4 12 5 73 vs.wasm.backend/call-fi
+b1+340 2 4 3 5 84
+b1+350 0 0 0 0 0

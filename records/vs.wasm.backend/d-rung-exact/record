@@ -2,17 +2,15 @@ vs-record 1
 name vs.wasm.backend/d-rung-exact
 source src/vs/wasm/backend.vs
 span sha256:5f0d0fea679b8422163800b0a636dbda01133b45861a5ab84dc99f844f04a49f 571
-module fn fn.wasm sha256:732c026621cc29eeabc5927f8fda11d1c73723feb61f4d399086f29c262daee8 2357 kind=1
+module fn fn.wasm sha256:77156ce4fc1d906c692ef82c5ea2d7e467e1883c435fb0d641e813c5423b3e72 2269 kind=1
 module meta meta.wasm sha256:8fe7c49a83d652935ba37f4cf02d37d0bcac0e26251d2d7980b400126febf30a 992 kind=0
-leaf fn 0 "args"
-leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.wasm.backend/d-emit-rung"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.wasm.backend/d-long-checked"
-leaf fn 5 "vs.core/num-le"
-leaf fn 6 "vs.core/num-sub"
-leaf fn 7 "vs.core/num-equals"
-leaf fn 8 "vs.core/num-double"
+leaf fn 0 "vs.wasm.backend/d-emit-rung"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.wasm.backend/d-long-checked"
+leaf fn 3 "vs.core/num-le"
+leaf fn 4 "vs.core/num-sub"
+leaf fn 5 "vs.core/num-equals"
+leaf fn 6 "vs.core/num-double"
 leaf meta 0 "vs.wasm.backend/d-rung-exact"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,7 +31,6 @@ leaf meta 16 "list"
 leaf meta 17 "zipmap"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-inline vs.jit-wasm/call-arg
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :long] [:any [:no-summary "vs.core/rt-flist4"]]]]]
 typed 0 any,any,any,long>any fn$t0
 typed 1 any,any,any,double>any fn$t1

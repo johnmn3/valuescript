@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-rung-boxed-long
 source src/vs/wasm/backend.vs
 span sha256:3ee66fce9322af92e154a9f770b12a0aee78a95a66277b49ced3098dbadc4894 718
-module fn fn.wasm sha256:6357f0eeda24e6353fc3bfbffcfd52c46ba54d95fa4620102c251f0632f41a4f 2973 kind=1
+module fn fn.wasm sha256:e4426cec846ac9766846e2b8ff5e4c391d965db6cd71c612188692e1f5d449b3 2149 kind=1
 module meta meta.wasm sha256:ba16d3bed00de68681fc9414df319b98a3432e6ce229c965f57c80af8381d964 937 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-mmap-scratch"
@@ -25,21 +25,18 @@ leaf fn 17 "vs.jit-wasm/emit-gap"
 leaf fn 18 "\x02:dsl-gap"
 leaf fn 19 "vs.core/rt-kvmap-own"
 leaf fn 20 "throw-error"
-leaf fn 21 "vs.wasm.backend/host-type"
-leaf fn 22 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 23 "vs.form-runtime/formNth"
-leaf fn 24 "vs.core/rt-flist1"
-leaf fn 25 "vs.jit-wasm/wu-fi-d1"
-leaf fn 26 "vs.form-runtime/formCount"
-leaf fn 27 "vs.kernel-collections/reader_accum_new"
-leaf fn 28 "vs.kernel-collections/reader_accum_push"
-leaf fn 29 "vs.form-runtime/makeList"
-leaf fn 30 "vs.wasm.backend/callee"
-leaf fn 31 "vs.compiler-utils/dsl-list*"
-leaf fn 32 "\x01wasm\x00set!"
-leaf fn 33 "vs.core/rt-flist3"
-leaf fn 34 "vs.wasm.backend/d-lng-of"
-leaf fn 35 "\x01wasm\x00do"
+leaf fn 21 "\x01wasm\x00do"
+leaf fn 22 "\x01wasm\x00set!"
+leaf fn 23 "vs.wasm.backend/host-type"
+leaf fn 24 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 25 "vs.compiler-utils/pair-form"
+leaf fn 26 "vs.compiler-utils/dsl-list1"
+leaf fn 27 "vs.jit-wasm/wu-fi-d1"
+leaf fn 28 "vs.compiler-utils/form-conj"
+leaf fn 29 "vs.wasm.backend/callee"
+leaf fn 30 "vs.compiler-utils/dsl-list*"
+leaf fn 31 "vs.compiler-utils/dsl-list3"
+leaf fn 32 "vs.wasm.backend/d-lng-of"
 leaf meta 0 "vs.wasm.backend/d-rung-boxed-long"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -59,9 +56,6 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list1
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/pair-form
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!

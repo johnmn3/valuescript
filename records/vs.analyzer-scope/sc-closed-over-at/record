@@ -2,14 +2,15 @@ vs-record 1
 name vs.analyzer-scope/sc-closed-over-at
 source src/vs/analyzer_scope.vs
 span sha256:b1fc56963fab8bf05b738a72dba724afe41c4463ee6c35a22ab300f4532f359c 85
-module fn fn.wasm sha256:97c2cd519c9fb926f66ebb21de958f3ec12d6ac4855eda7381c8448979ef25ce 830 kind=1
+module fn fn.wasm sha256:dac9f86e06fb1838c1d3b347dd5a13da10c5214b45cb0aad7f6e47f8aa76a770 1116 kind=1
 module meta meta.wasm sha256:ca64e92255f1641646e848444abd424ef11e772bc4813e6642fa77c45dc6285f 696 kind=0
 leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "sc: not a Scope (no SFRAME)"
-leaf fn 3 "ex-info"
-leaf fn 4 "throw-error"
-leaf fn 5 "vs.core/num-int"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "sc: not a Scope (no SFRAME)"
+leaf fn 4 "ex-info"
+leaf fn 5 "throw-error"
+leaf fn 6 "vs.core/num-int"
 leaf meta 0 "vs.analyzer-scope/sc-closed-over-at"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

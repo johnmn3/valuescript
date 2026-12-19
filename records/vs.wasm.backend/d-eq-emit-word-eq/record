@@ -2,15 +2,15 @@ vs-record 1
 name vs.wasm.backend/d-eq-emit-word-eq
 source src/vs/wasm/backend.vs
 span sha256:d5f3b4ffcd9d1569276356f4d7cd240e84752571d714846d9428442e3a8a83ba 175
-module fn fn.wasm sha256:ebec28ef0ad35431d20ac59c8a7de51838e01f8c45c5a19e8c50ac4ab4a7495e 1642 kind=1
+module fn fn.wasm sha256:c8ac3df776aced19e445057a0ab5a0cbcc642b16462d46d6083b146e2579244f 1630 kind=1
 module meta meta.wasm sha256:937d740d91d2604b0c3919c160560a7609bb20aac58e08e4aa53589deeeb3081 811 kind=0
-leaf fn 0 "vs.wasm.backend/d-host-operand-c"
+leaf fn 0 "\x01wasm\x00="
 leaf fn 1 "\x01wasm\x00i32-load"
-leaf fn 2 "vs.core/rt-flist2"
-leaf fn 3 "\x01wasm\x00bit-xor"
-leaf fn 4 "vs.core/rt-lng-bits"
-leaf fn 5 "vs.core/rt-flist3"
-leaf fn 6 "\x01wasm\x00="
+leaf fn 2 "vs.wasm.backend/d-host-operand-c"
+leaf fn 3 "vs.compiler-utils/dsl-list2"
+leaf fn 4 "\x01wasm\x00bit-xor"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.compiler-utils/dsl-list3"
 leaf fn 7 "vs.core/num-ge"
 leaf fn 8 "vs.core/num-lt"
 leaf fn 9 "vs.core/num-bnot"
@@ -34,8 +34,6 @@ leaf meta 16 "list"
 leaf meta 17 "zipmap"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list2
-inline vs.compiler-utils/dsl-list3
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/int-form
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] :long] [:any [:no-summary "vs.core/rt-flist3"]]]]]

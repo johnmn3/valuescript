@@ -2,15 +2,14 @@ vs-record 1
 name vs.analyzer-scope/sc-parent
 source src/vs/analyzer_scope.vs
 span sha256:2f22a7c203294e34b74b1ab65543d0099893cffa106863af2e380cfb58996eb4 85
-module fn fn.wasm sha256:5183cafc3268dd771a60408beec147b011c9a729add04f314c4a5932ff21dc58 1071 kind=1
+module fn fn.wasm sha256:3763f35eda21ab6997bdf1f6725623a0a2f13f5a4771acdc5bec99e616443da4 1308 kind=1
 module meta meta.wasm sha256:e9d979905c6972798a2526cd446118d230c1be82bc73f24726ba71d9d4d197e2 668 kind=0
 leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "sc: not a Scope (no SFRAME)"
-leaf fn 3 "ex-info"
-leaf fn 4 "throw-error"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-equals"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "sc: not a Scope (no SFRAME)"
+leaf fn 4 "ex-info"
+leaf fn 5 "throw-error"
 leaf meta 0 "vs.analyzer-scope/sc-parent"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

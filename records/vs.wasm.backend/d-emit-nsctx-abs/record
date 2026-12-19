@@ -2,25 +2,16 @@ vs-record 1
 name vs.wasm.backend/d-emit-nsctx-abs
 source src/vs/wasm/backend.vs
 span sha256:2386678456d8503cd619f203b42ed8c6626c0d3ae3a56971c6db62d6d7dcd8c1 315
-module fn fn.wasm sha256:7d676153063e9e5c10f83ca2543842441f6bb0ba4f09e7dfa10d436ad2aeb841 1674 kind=1
+module fn fn.wasm sha256:be82d290cc6f3997ad969a0f0f82a35f1b87cc225fd12528656c3326f30cc578 701 kind=1
 module meta meta.wasm sha256:22ab53e4dde2d11e0ee761f588ba049ed5580f2ccffcf28378d5c620a68b627e 869 kind=0
-leaf fn 0 "args"
-leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.wasm.backend/d-host-operand-c"
-leaf fn 3 "vs.core/rt-flist1"
-leaf fn 4 "ns-context-abs"
-leaf fn 5 "vs.jit-wasm/wasm-intern-str"
-leaf fn 6 "vs.jit-wasm/wu-fi-d1"
-leaf fn 7 "vs.form-runtime/formCount"
-leaf fn 8 "vs.kernel-collections/reader_accum_new"
-leaf fn 9 "vs.core/rt-lng-bits"
-leaf fn 10 "vs.form-runtime/formNth"
-leaf fn 11 "vs.kernel-collections/reader_accum_push"
-leaf fn 12 "vs.form-runtime/makeList"
-leaf fn 13 "vs.core/num-lt"
-leaf fn 14 "vs.wasm.backend/callee"
-leaf fn 15 "vs.compiler-utils/dsl-list*"
-leaf fn 16 "vs.wasm.backend/unbox-int-form"
+leaf fn 0 "vs.wasm.backend/d-host-operand-c"
+leaf fn 1 "vs.compiler-utils/dsl-list1"
+leaf fn 2 "vs.jit-wasm/uni-nsctx-abs-off"
+leaf fn 3 "vs.jit-wasm/wu-fi-d1"
+leaf fn 4 "vs.compiler-utils/form-conj"
+leaf fn 5 "vs.wasm.backend/callee"
+leaf fn 6 "vs.compiler-utils/dsl-list*"
+leaf fn 7 "vs.wasm.backend/unbox-int-form"
 leaf meta 0 "vs.wasm.backend/d-emit-nsctx-abs"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,9 +31,6 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list1
-inline vs.jit-wasm/call-arg
-inline vs.jit-wasm/uni-nsctx-abs-off
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]

@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-rel-all
 source src/vs/wasm/backend.vs
 span sha256:92168f594f7150e6c1d1867d25e6364e1f35a22d4260f4d13a8e0135f5b36043 1298
-module fn fn.wasm sha256:6bae2ff7ecda9aaecd5366bbc0a4469ecbdaee5d5d629dbfa25f4098d0e36336 7647 kind=1
+module fn fn.wasm sha256:9aad9b4202a4ee4726131e6e508d63c197bfa69ba6f82003e1c6e513ac79ef66 4495 kind=1
 module meta meta.wasm sha256:de3823f8965dbc68b2c2d70ebff421e8b6a11b9d5cacf4330ec72f5b6496f2d4 1115 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-hold-fi"
@@ -14,24 +14,19 @@ leaf fn 6 "vs.jit-wasm/numbox-scratch"
 leaf fn 7 "vs.core/num-ge"
 leaf fn 8 "vs.core/num-add"
 leaf fn 9 "vs.core/num-sub"
-leaf fn 10 "l"
-leaf fn 11 "str"
-leaf fn 12 "vs.reader-host/sym"
-leaf fn 13 "\x01wasm\x00set!"
-leaf fn 14 "vs.core/rt-flist3"
-leaf fn 15 "\x01wasm\x00do"
-leaf fn 16 "vs.core/rt-flist2"
+leaf fn 10 "\x01wasm\x00do"
+leaf fn 11 "\x01wasm\x00set!"
+leaf fn 12 "l"
+leaf fn 13 "str"
+leaf fn 14 "vs.reader-host/sym"
+leaf fn 15 "vs.compiler-utils/dsl-list3"
+leaf fn 16 "vs.compiler-utils/dsl-list2"
 leaf fn 17 "vs.jit-wasm/-vnth"
 leaf fn 18 "vs.jit-wasm/windex"
-leaf fn 19 "vs.wasm.backend/callee"
-leaf fn 20 "vs.compiler-utils/dsl-list*"
-leaf fn 21 "\x01wasm\x00drop"
-leaf fn 22 "vs.form-runtime/formCount"
-leaf fn 23 "vs.kernel-collections/reader_accum_new"
-leaf fn 24 "vs.form-runtime/formNth"
-leaf fn 25 "vs.kernel-collections/reader_accum_push"
-leaf fn 26 "vs.form-runtime/makeList"
-leaf fn 27 "vs.core/num-lt"
+leaf fn 19 "\x01wasm\x00drop"
+leaf fn 20 "vs.wasm.backend/callee"
+leaf fn 21 "vs.compiler-utils/dsl-list*"
+leaf fn 22 "vs.compiler-utils/form-conj"
 leaf meta 0 "vs.wasm.backend/d-rel-all"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -53,9 +48,6 @@ leaf meta 17 "list"
 leaf meta 18 "zipmap"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list2
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/form-conj
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/lsym

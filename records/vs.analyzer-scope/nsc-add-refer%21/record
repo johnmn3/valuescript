@@ -2,14 +2,15 @@ vs-record 1
 name vs.analyzer-scope/nsc-add-refer!
 source src/vs/analyzer_scope.vs
 span sha256:dbe45b17077517ae41b3d181888d10833def776ecbfc1fec509971491295e9d5 138
-module fn fn.wasm sha256:71bcd1e9861216b69abb499d1a5109061beedfaa9284eab45005a4c95e6a9c75 820 kind=1
+module fn fn.wasm sha256:15d99d0e77aa565443fe988c17a7f7b126f5790a49f42123a292d17f6c28f5cd 1106 kind=1
 module meta meta.wasm sha256:89e6e20bb4926bb152d55f7f809000fd8f0cabdb73d9f304b93003e1e6e64b5f 706 kind=0
 leaf fn 0 "vs.analyzer-scope/ns-context-abs"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "nsc: not an NsContext (no NSCTX)"
-leaf fn 3 "ex-info"
-leaf fn 4 "throw-error"
-leaf fn 5 "vs.analyzer-scope/-map-put"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "nsc: not an NsContext (no NSCTX)"
+leaf fn 4 "ex-info"
+leaf fn 5 "throw-error"
+leaf fn 6 "vs.analyzer-scope/-map-put"
 leaf meta 0 "vs.analyzer-scope/nsc-add-refer!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

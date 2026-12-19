@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rt_crypto_sha512
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:38a9255e1c6e63d365dc4c67b74526db682cc6bad93572a295f956f755b3e5a7 481
-module kbody k1.body sha256:ab801ea8f4057dd9f21f49c9a827f3aaf0dddd80d479cc40dad55ba1b1239df7 86 mode=k1
+module kbody k1.body sha256:d926c463f31d56dffac3f9b6daf06b5d3f6002f4f5796a3cbd1eb42c5cc144b7 86 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-crypto-sha512"
 layout kernel

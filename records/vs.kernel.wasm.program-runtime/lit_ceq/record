@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/lit_ceq
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:c77cbf1f077626bcec7c10bf50a778b9f65648a38c0e51e219f5b5d19f18eb87 433
-module kbody k1.body sha256:8faa281bb71f7a4414e077350e2b1a56a5df59469d97d750f34d2e2fff5f7d09 64 mode=k1
+module kbody k1.body sha256:e06c4c88d5b6ba786251b61805bbea088173fe86315c7592ee2b02802a55b1f9 64 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

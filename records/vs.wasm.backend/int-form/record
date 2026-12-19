@@ -2,11 +2,11 @@ vs-record 1
 name vs.wasm.backend/int-form
 source src/vs/wasm/backend.vs
 span sha256:5a635396b85b286b3315f39ec919533a1202277797d819bc72fef4510cb174cc 351
-module fn fn.wasm sha256:949c930c03fc579b12957c6176fb47f9aed524b5fa6d0447140dfdf70c47e9d5 1406 kind=1
+module fn fn.wasm sha256:9b5e784e8dd47aea04d9ec8cd9a8819f2367b2ae8cb452bcb220391f60642ab4 1410 kind=1
 module meta meta.wasm sha256:5dee926ff5f86b4b34f5d5bc3e2852e4f926d7f076d4d6f8ef74ab0961d9116e 928 kind=0
 leaf fn 0 "\x01wasm\x00bit-xor"
 leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/rt-flist3"
+leaf fn 2 "vs.compiler-utils/dsl-list3"
 leaf fn 3 "vs.core/num-ge"
 leaf fn 4 "vs.core/num-lt"
 leaf fn 5 "vs.core/num-bnot"
@@ -27,7 +27,6 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list3
 type 1 [:fn [[:long] [:any [:no-summary "vs.core/rt-flist3"]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -1,18 +1,24 @@
 == fn
 vs-pos 1 relative
-b0+35 2 5 12 5 20 vs.wasm.backend/lsym
-b0+51 2 5 3 12 117
-b0+53 2 6 36 6 65 vs.compiler-utils/dsl-list2
-b0+61 2 6 5 12 116 vs.compiler-utils/dsl-list6
-b0+63 2 8 76 8 92 vs.wasm.backend/int-form
-b0+209 2 8 50 8 93 vs.compiler-utils/dsl-list3
-b0+221 2 8 19 12 115 vs.compiler-utils/dsl-list6
-b0+223 2 10 91 10 101 vs.wasm.backend/slab-end
-b0+389 2 10 64 10 102 vs.compiler-utils/dsl-list3
-b0+401 2 10 33 12 114 vs.compiler-utils/dsl-list6
-b0+403 2 12 69 12 101 vs.compiler-utils/dsl-list2
-b0+411 2 12 47 12 113 vs.compiler-utils/dsl-list3
-b0+429 2 10 33 12 114 vs.compiler-utils/dsl-list6
-b0+449 2 8 19 12 115 vs.compiler-utils/dsl-list6
-b0+469 2 6 5 12 116 vs.compiler-utils/dsl-list6
-b0+489 0 0 0 0 0
+b0+27 2 5 12 5 20 vs.wasm.backend/lsym
+b0+43 2 5 3 12 117
+b0+45 2 6 5 12 116
+b0+51 2 6 36 6 65
+b0+59 2 6 5 12 116
+b0+63 2 8 19 12 115
+b0+69 2 8 50 8 93
+b0+73 2 8 76 8 92 vs.wasm.backend/int-form
+b0+219 2 8 50 8 93
+b0+223 2 8 19 12 115
+b0+227 2 10 33 12 114
+b0+233 2 10 64 10 102
+b0+237 2 10 91 10 101 vs.wasm.backend/slab-end
+b0+395 2 10 64 10 102
+b0+399 2 10 33 12 114
+b0+403 2 12 47 12 113
+b0+405 2 12 69 12 101
+b0+413 2 12 47 12 113
+b0+425 2 10 33 12 114
+b0+429 2 8 19 12 115
+b0+433 2 6 5 12 116
+b0+437 0 0 0 0 0

@@ -2,19 +2,18 @@ vs-record 1
 name vs.analyzer-scope/nsc-refers-text
 source src/vs/analyzer_scope.vs
 span sha256:51b029707c96b3ac64851e93f8338d74710d09642c45870a2b4b356aa8fb1d75 519
-module fn fn.wasm sha256:827948567105db6466006f42c7f71b451b8786a667e533acbe4156142bfc864c 1597 kind=1
+module fn fn.wasm sha256:928a5024da3faa3425ce42e8f7d65d535dd0b696541478dc4926009fe531b7ab 1834 kind=1
 module meta meta.wasm sha256:d9ed9762c52fd94c4db05dd08bedb1efbae7b2d5b0abbcf2ed768c538a242bd7 681 kind=0
 leaf fn 0 "vs.analyzer-scope/ns-context-abs"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "nsc: not an NsContext (no NSCTX)"
-leaf fn 3 "ex-info"
-leaf fn 4 "throw-error"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-equals"
-leaf fn 7 ""
-leaf fn 8 "vs.core/num-ge"
-leaf fn 9 " "
-leaf fn 10 "str"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "nsc: not an NsContext (no NSCTX)"
+leaf fn 4 "ex-info"
+leaf fn 5 "throw-error"
+leaf fn 6 ""
+leaf fn 7 "vs.core/num-ge"
+leaf fn 8 " "
+leaf fn 9 "str"
 leaf meta 0 "vs.analyzer-scope/nsc-refers-text"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

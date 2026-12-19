@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/ses_flavor
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:729955010985e97f2742ae19f23b16a92d92c2f814e64002235590d061712b5e 283
-module kbody k1.body sha256:5fd73b38b1fd1206376a1c61df6df82b07c6d376d7907cd01a23007af0cbba70 58 mode=k1
+module kbody k1.body sha256:87feca52ba998ec5ca604eb4e81015a02df21afed1cbc8d94424d18b1ce776a4 58 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

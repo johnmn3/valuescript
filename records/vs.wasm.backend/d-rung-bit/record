@@ -2,23 +2,20 @@ vs-record 1
 name vs.wasm.backend/d-rung-bit
 source src/vs/wasm/backend.vs
 span sha256:7d12bb81252bbea6194f77a8cf660774e1bc18ecf29508af152849e46fcff742 1116
-module fn fn.wasm sha256:bdbca35ae81aec5e99a3f944f42289bd6987eeeeaf0dc2020cc0f293dcb4e4cc 5592 kind=1
+module fn fn.wasm sha256:dad4ca1137197f76275586230f85970a070904131e2e707329c4d086b9588ed0 4126 kind=1
 module meta meta.wasm sha256:58c1de8751f55ad2f32dde6dc3fe0f93cd71bf280cac088aaa3aff5b0192ee3c 1074 kind=0
-leaf fn 0 "args"
-leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.wasm.backend/d-bit-operand"
-leaf fn 3 "\x01wasm\x00bit-xor"
-leaf fn 4 "vs.core/rt-flist3"
-leaf fn 5 "\x01wasm\x00bit-and"
-leaf fn 6 "vs.jit-wasm/ir-count"
-leaf fn 7 "\x01wasm\x00bit-or"
-leaf fn 8 "vs.core/rt-lng-bits"
-leaf fn 9 "vs.core/num-lt"
-leaf fn 10 "\x01wasm\x00shl"
-leaf fn 11 "\x01wasm\x00shr"
-leaf fn 12 "\x01wasm\x00shr-u"
-leaf fn 13 "vs.core/num-equals"
-leaf fn 14 "vs.core/num-le"
+leaf fn 0 "vs.wasm.backend/d-bit-operand"
+leaf fn 1 "\x01wasm\x00bit-xor"
+leaf fn 2 "vs.compiler-utils/dsl-list3"
+leaf fn 3 "\x01wasm\x00bit-and"
+leaf fn 4 "\x01wasm\x00bit-or"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-lt"
+leaf fn 7 "\x01wasm\x00shl"
+leaf fn 8 "\x01wasm\x00shr"
+leaf fn 9 "\x01wasm\x00shr-u"
+leaf fn 10 "vs.core/num-equals"
+leaf fn 11 "vs.core/num-le"
 leaf meta 0 "vs.wasm.backend/d-rung-bit"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,9 +36,6 @@ leaf meta 16 "list"
 leaf meta 17 "zipmap"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list3
-inline vs.jit-wasm/call-arg
-inline vs.jit-wasm/ir-call-argc
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

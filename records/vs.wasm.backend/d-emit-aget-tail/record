@@ -2,37 +2,32 @@ vs-record 1
 name vs.wasm.backend/d-emit-aget-tail
 source src/vs/wasm/backend.vs
 span sha256:2b0f8b28f854a735d9c13fcca675ff9106bf4899d74642ee81bdacd940892793 588
-module fn fn.wasm sha256:985a8db2af251549a3a2d7ba0c899f574c94c48aaab5a3e0749b92d098e4c157 1991 kind=1
+module fn fn.wasm sha256:5adf42da8bac33c51c0bc0c221e1fe7b796713508c135e754a2944d5e7f2fcc2 1212 kind=1
 module meta meta.wasm sha256:f30ac71b316583ce357a6d42e7bcfc356ac8566405831f9bf6b3ada6b62537fe 874 kind=0
 leaf fn 0 "l"
 leaf fn 1 "str"
 leaf fn 2 "vs.reader-host/sym"
-leaf fn 3 "vs.wasm.backend/d-acc-test"
-leaf fn 4 "vs.wasm.backend/d-guard-test-one"
-leaf fn 5 "vs.wasm.backend/d-aidx"
-leaf fn 6 "\x01wasm\x00i32-load"
-leaf fn 7 "\x02:offset"
-leaf fn 8 "vs.core/rt-flist4"
-leaf fn 9 "\x01wasm\x00<u"
-leaf fn 10 "vs.core/rt-flist3"
-leaf fn 11 "\x01wasm\x00if"
-leaf fn 12 "\x02:-"
-leaf fn 13 "\x02:i32"
-leaf fn 14 "vs.core/rt-flist6"
-leaf fn 15 "\x01wasm\x00shl"
-leaf fn 16 "\x01wasm\x00+"
-leaf fn 17 "vs.core/rt-flist2"
-leaf fn 18 "vs.jit-wasm/-wcoff"
-leaf fn 19 "vs.jit-wasm/wu-fi-d2"
-leaf fn 20 "vs.form-runtime/formCount"
-leaf fn 21 "vs.kernel-collections/reader_accum_new"
-leaf fn 22 "vs.core/rt-lng-bits"
-leaf fn 23 "vs.form-runtime/formNth"
-leaf fn 24 "vs.kernel-collections/reader_accum_push"
-leaf fn 25 "vs.form-runtime/makeList"
-leaf fn 26 "vs.core/num-lt"
-leaf fn 27 "vs.wasm.backend/callee"
-leaf fn 28 "vs.compiler-utils/dsl-list*"
+leaf fn 3 "\x01wasm\x00if"
+leaf fn 4 "\x02:-"
+leaf fn 5 "\x02:i32"
+leaf fn 6 "vs.wasm.backend/d-acc-test"
+leaf fn 7 "vs.wasm.backend/d-aidx-ok"
+leaf fn 8 "vs.compiler-utils/dsl-list6"
+leaf fn 9 "\x01wasm\x00i32-load"
+leaf fn 10 "\x01wasm\x00+"
+leaf fn 11 "\x02:offset"
+leaf fn 12 "vs.compiler-utils/dsl-list4"
+leaf fn 13 "\x01wasm\x00shl"
+leaf fn 14 "\x01wasm\x00<u"
+leaf fn 15 "\x01wasm\x00bit-xor"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "vs.compiler-utils/dsl-list3"
+leaf fn 18 "vs.compiler-utils/dsl-list2"
+leaf fn 19 "vs.jit-wasm/-wcoff"
+leaf fn 20 "vs.jit-wasm/wu-fi-d2"
+leaf fn 21 "vs.compiler-utils/form-conj"
+leaf fn 22 "vs.wasm.backend/callee"
+leaf fn 23 "vs.compiler-utils/dsl-list*"
 leaf meta 0 "vs.wasm.backend/d-emit-aget-tail"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -53,13 +48,9 @@ leaf meta 16 "list"
 leaf meta 17 "zipmap"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list2
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/dsl-list4
-inline vs.compiler-utils/dsl-list6
-inline vs.wasm.backend/d-aidx-ok
+inline vs.wasm.backend/d-aidx
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/lsym
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] t2 :string] [:any [:no-summary "vs.core/rt-flist6"]]]]]
-layout value
+layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

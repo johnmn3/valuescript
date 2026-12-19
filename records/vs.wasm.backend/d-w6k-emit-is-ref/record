@@ -2,17 +2,17 @@ vs-record 1
 name vs.wasm.backend/d-w6k-emit-is-ref
 source src/vs/wasm/backend.vs
 span sha256:738f5ede4a120ba88ddd5908b84cfdf929162dace0643dd1c6c154713f03a19b 226
-module fn fn.wasm sha256:f578e744af6df189480e6e1c4ebb5953749baebf8606d2273bbd9882aecdaa23 655 kind=1
+module fn fn.wasm sha256:51d20499fdf759000644e7b2ded5d2bbc0bde4ccb316f50bed5ae8261f33a08a 658 kind=1
 module meta meta.wasm sha256:b27a8761c546b3520a3622d76e949138b21a002035f549daf92dac3a5a1d6b4f 828 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/boxbool-fi"
 leaf fn 2 "vs.wasm.backend/d-w6k-emit-is-ref-raw"
-leaf fn 3 "vs.core/rt-flist1"
+leaf fn 3 "vs.compiler-utils/dsl-list1"
 leaf fn 4 "vs.wasm.backend/callee"
 leaf fn 5 "vs.compiler-utils/dsl-list*"
 leaf fn 6 "vs.wasm.backend/host-type"
 leaf fn 7 "lookup-value"
-leaf fn 8 "vs.core/rt-flist2"
+leaf fn 8 "vs.compiler-utils/pair"
 leaf meta 0 "vs.wasm.backend/d-w6k-emit-is-ref"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,8 +32,6 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list1
-inline vs.compiler-utils/pair
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.core/rt-flist2"]]]]]

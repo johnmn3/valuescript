@@ -2,12 +2,12 @@ vs-record 1
 name vs.wasm.backend/unbox-f64-inline-form
 source src/vs/wasm/backend.vs
 span sha256:45df6f8496ab0a80dc0aaf054ed782a81a88b7c01c24f1a8885e5b71edd86913 172
-module fn fn.wasm sha256:563bf24e830229d110461dc9a7185069bb325123e028676d98e1eb07768aa1c8 422 kind=1
+module fn fn.wasm sha256:4dacf8bf165499596d4752c2291c12abeee08937896bb2216ab1a19a2e010396 436 kind=1
 module meta meta.wasm sha256:07d9448b790e35aa3c3d34e8b69a89564578cb4ef77852ba266b14d85a481819 810 kind=0
-leaf fn 0 "\x01wasm\x00+"
-leaf fn 1 "vs.core/rt-flist3"
-leaf fn 2 "\x01wasm\x00f64-load"
-leaf fn 3 "vs.core/rt-flist2"
+leaf fn 0 "\x01wasm\x00f64-load"
+leaf fn 1 "\x01wasm\x00+"
+leaf fn 2 "vs.compiler-utils/dsl-list3"
+leaf fn 3 "vs.compiler-utils/dsl-list2"
 leaf meta 0 "vs.wasm.backend/unbox-f64-inline-form"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,8 +25,6 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list2
-inline vs.compiler-utils/dsl-list3
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

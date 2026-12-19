@@ -2,19 +2,19 @@ vs-record 1
 name vs.wasm.backend/slab-guard-form
 source src/vs/wasm/backend.vs
 span sha256:01bce081af858c25dc5bdc4caac55344f18574fc582eb2db7c7a2b16266adbd1 286
-module fn fn.wasm sha256:1fa2e2276460c16eba2b5e2d0d8997598e2fa0ce2d3f7723e25118da589ac2f6 751 kind=1
+module fn fn.wasm sha256:a4f3b8da7856763338cdc00807f01417139deb979de0ae780039aeaaca6d3c10 761 kind=1
 module meta meta.wasm sha256:0b25e71753366f3eda0092d1c158903f1bd4577cd1ea271f56570a73a45d2d30 969 kind=0
-leaf fn 0 "\x01wasm\x00memory-size"
-leaf fn 1 "vs.core/rt-flist1"
-leaf fn 2 "\x01wasm\x00bit-xor"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/rt-flist3"
-leaf fn 5 "\x01wasm\x00*"
-leaf fn 6 "\x01wasm\x00>=u"
-leaf fn 7 "\x01wasm\x00if"
-leaf fn 8 "\x02:-"
-leaf fn 9 "\x02:i32"
-leaf fn 10 "vs.core/rt-flist6"
+leaf fn 0 "\x01wasm\x00if"
+leaf fn 1 "\x02:-"
+leaf fn 2 "\x02:i32"
+leaf fn 3 "\x01wasm\x00>=u"
+leaf fn 4 "\x01wasm\x00*"
+leaf fn 5 "\x01wasm\x00memory-size"
+leaf fn 6 "vs.compiler-utils/dsl-list1"
+leaf fn 7 "\x01wasm\x00bit-xor"
+leaf fn 8 "vs.core/rt-lng-bits"
+leaf fn 9 "vs.compiler-utils/dsl-list3"
+leaf fn 10 "vs.compiler-utils/dsl-list6"
 leaf meta 0 "vs.wasm.backend/slab-guard-form"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,8 +35,6 @@ leaf meta 16 "zipmap"
 leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/dsl-list6
 inline vs.wasm.backend/slab-end
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-flist6"]]]]]
 layout none

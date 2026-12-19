@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-rung-minmax
 source src/vs/wasm/backend.vs
 span sha256:8913f1db22e7a04e95675351b3dcae6e5bcf144d2b3b1411d8e14a7183e3f2e6 572
-module fn fn.wasm sha256:3dae0a734fc37dd830d135810f8a07eb35fc4cf1ebf14fe0671cfc4e9968c649 3363 kind=1
+module fn fn.wasm sha256:7f66610e6784fa314975297965c21b08e451179248162d1f4b90cf923a422631 1712 kind=1
 module meta meta.wasm sha256:91e04fa03b01524fa0f42908f07977165a6156e20fc5a4dcac07f2577feb829d 910 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
@@ -10,25 +10,18 @@ leaf fn 2 "vs.core/num-add"
 leaf fn 3 "l"
 leaf fn 4 "str"
 leaf fn 5 "vs.reader-host/sym"
-leaf fn 6 "vs.core/rt-flist2"
-leaf fn 7 "vs.form-runtime/formCount"
-leaf fn 8 "vs.kernel-collections/reader_accum_new"
-leaf fn 9 "vs.core/rt-lng-bits"
-leaf fn 10 "vs.form-runtime/formNth"
-leaf fn 11 "vs.kernel-collections/reader_accum_push"
-leaf fn 12 "vs.form-runtime/makeVector"
-leaf fn 13 "vs.core/num-lt"
-leaf fn 14 "args"
-leaf fn 15 "vs.jit-wasm/ir-get"
-leaf fn 16 "vs.wasm.backend/d-emit-rung"
-leaf fn 17 "\x01wasm\x00set-all!"
-leaf fn 18 "vs.core/rt-flist4"
-leaf fn 19 "\x01wasm\x00<"
-leaf fn 20 "\x01wasm\x00>"
-leaf fn 21 "vs.core/rt-flist3"
-leaf fn 22 "\x01wasm\x00select"
-leaf fn 23 "\x01wasm\x00do"
-leaf fn 24 "vs.core/num-equals"
+leaf fn 6 "\x01wasm\x00do"
+leaf fn 7 "\x01wasm\x00set-all!"
+leaf fn 8 "vs.compiler-utils/dsl-list2"
+leaf fn 9 "vs.compiler-utils/vec-form"
+leaf fn 10 "vs.wasm.backend/d-emit-rung"
+leaf fn 11 "vs.compiler-utils/dsl-list4"
+leaf fn 12 "\x01wasm\x00select"
+leaf fn 13 "\x01wasm\x00<"
+leaf fn 14 "\x01wasm\x00>"
+leaf fn 15 "vs.compiler-utils/dsl-list3"
+leaf fn 16 "vs.core/rt-lng-bits"
+leaf fn 17 "vs.core/num-equals"
 leaf meta 0 "vs.wasm.backend/d-rung-minmax"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -49,11 +42,6 @@ leaf meta 16 "list"
 leaf meta 17 "zipmap"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list2
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/dsl-list4
-inline vs.compiler-utils/vec-form
-inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/rung-s
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :long] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 layout value

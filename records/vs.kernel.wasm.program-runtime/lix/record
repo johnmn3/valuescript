@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/lix
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:1c3afb9b0c03365f573c674f704af74addae9e48b06533a73fccc924dfcbe680 742
-module kbody k1.body sha256:74a50acbcbd7ac5cf25e7359987786e0fc7f135f8098d77f89f6060898f4c6d7 97 mode=k1
+module kbody k1.body sha256:b345a025368be7765b87428ff812143c8e60073336154ea2b7e3cb2ee45f7ab9 97 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

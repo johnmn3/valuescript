@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-pp-w
 source src/vs/core.vs
 span sha256:e23fb35ff8a3febefc59f7da79c300469c1b0662284442281c875a21c216c509 37
-module fn fn.wasm sha256:e98d6e71b32aa3a3cc1c01ba2082bccf2befc2eaf0b3d844a1076755558e8ce8 992 kind=1
+module fn fn.wasm sha256:524816d352ae5b43415cd9125dae5c674b4605729e9434bba7e6185ed334de82 990 kind=1
 module meta meta.wasm sha256:d70728e6a9cc231f31e619cb92edcb9a8f7542b26a5bcdef237a1548b94ca543 652 kind=0
 leaf fn 0 "vs.core/rt-text?"
 leaf fn 1 "vs.core/rt-text-count"
@@ -13,7 +13,7 @@ leaf fn 5 "vs.core/prog-h-ea-alength"
 leaf fn 6 "vs.core/line-range?"
 leaf fn 7 " vs-line-range-count"
 leaf fn 8 "vs.core/prog-h-struct-call"
-leaf fn 9 "vs.core/rt-count"
+leaf fn 9 "vs.core/rt-cnt"
 leaf meta 0 "vs.core/prog-h-pp-w"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

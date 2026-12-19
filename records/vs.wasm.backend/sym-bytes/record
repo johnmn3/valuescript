@@ -2,16 +2,16 @@ vs-record 1
 name vs.wasm.backend/sym-bytes
 source src/vs/wasm/backend.vs
 span sha256:1590d9cbaf81f74106322e7c1b8ae0cd78099dd4665031cab3344e29a5c80feb 294
-module fn fn.wasm sha256:03469d477f5c3c2fe1e5af7c414784ab969e87e9db0a7a59f36ed6a148fa4a85 539 kind=1
+module fn fn.wasm sha256:53a66d012f0d938a2a122d689445c5202f4280875185b12ab2a739fc78457635 541 kind=1
 module meta meta.wasm sha256:e8cc591bde2f468652809ccec8f1c52dda612dd59a8e214f6c17c46a0210477f 846 kind=0
-leaf fn 0 "\x01wasm\x00i32-load"
-leaf fn 1 "\x02:offset"
-leaf fn 2 "vs.core/rt-flist4"
-leaf fn 3 "\x01wasm\x00>"
-leaf fn 4 "vs.core/rt-flist3"
-leaf fn 5 "\x01wasm\x00i32-load8-u"
+leaf fn 0 "\x01wasm\x00bit-and"
+leaf fn 1 "\x01wasm\x00>"
+leaf fn 2 "\x01wasm\x00i32-load"
+leaf fn 3 "\x02:offset"
+leaf fn 4 "vs.compiler-utils/dsl-list4"
+leaf fn 5 "vs.compiler-utils/dsl-list3"
 leaf fn 6 "\x01wasm\x00="
-leaf fn 7 "\x01wasm\x00bit-and"
+leaf fn 7 "\x01wasm\x00i32-load8-u"
 leaf meta 0 "vs.wasm.backend/sym-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,8 +30,6 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/dsl-list4
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

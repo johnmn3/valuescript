@@ -2,13 +2,14 @@ vs-record 1
 name vs.analyzer-scope/sc-set-next-slot!
 source src/vs/analyzer_scope.vs
 span sha256:56e852ce18d3bb7e04262ad5cfe056685eceafee054626f50b4b8ba3050d3b51 72
-module fn fn.wasm sha256:55ee27bb20e8cd9a622ddeb3347363e9d56e991f7be3da46cdb631e562f6f8f7 747 kind=1
+module fn fn.wasm sha256:02ffa19db316ec9658c95005bfbacc3d4e72d72c50f6a997e07edd27f890b2bb 1033 kind=1
 module meta meta.wasm sha256:4a7361efa1a3ac3a3d63bf52daf77dea0fd5b439ac7bbe3f8dddeb203797d985 696 kind=0
 leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "sc: not a Scope (no SFRAME)"
-leaf fn 3 "ex-info"
-leaf fn 4 "throw-error"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "sc: not a Scope (no SFRAME)"
+leaf fn 4 "ex-info"
+leaf fn 5 "throw-error"
 leaf meta 0 "vs.analyzer-scope/sc-set-next-slot!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

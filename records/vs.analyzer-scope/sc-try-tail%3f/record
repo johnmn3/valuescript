@@ -2,14 +2,14 @@ vs-record 1
 name vs.analyzer-scope/sc-try-tail?
 source src/vs/analyzer_scope.vs
 span sha256:1c0ef4a3959912f99ac2f23085823fe1e0a0a7d968115f0cb5515565a8541f29 56
-module fn fn.wasm sha256:cc8357ff225a158bb0bc6dce4cad47c4adf36421259b6a3c652c3a89043b1265 697 kind=1
+module fn fn.wasm sha256:f8e7c24b1936a4eabfd82ca4893583b470fad7445f712e83329598079cae921c 959 kind=1
 module meta meta.wasm sha256:47ad8a5e3f4263d0939dcb067030980dc9224d1fe0d3223cd32b34f2cb2c5b8f 674 kind=0
 leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "sc: not a Scope (no SFRAME)"
-leaf fn 3 "ex-info"
-leaf fn 4 "throw-error"
-leaf fn 5 "vs.core/num-equals"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "sc: not a Scope (no SFRAME)"
+leaf fn 4 "ex-info"
+leaf fn 5 "throw-error"
 leaf meta 0 "vs.analyzer-scope/sc-try-tail?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

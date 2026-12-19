@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-clf-pad
 source src/vs/core.vs
 span sha256:8b9db6fc64645a2d6404aa0c384c258e074922516490fc737b67c85ce732c1d0 424
-module fn fn.wasm sha256:abc696b117461d5b45d562719f768404d10bea799e6c343deac442aaa9e4225b 3059 kind=1
+module fn fn.wasm sha256:36b33a6f73c4733c95e545201db7fb5384beb966629fe7d9fca5bea3d81f34d2 3057 kind=1
 module meta meta.wasm sha256:5c016d811a4899ae247ed66b90b1a17a5494035e4bc1490e6a72969dace0aba3 687 kind=0
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/num-lt"
@@ -19,7 +19,7 @@ leaf fn 11 "vs.core/prog-h-ea-alength"
 leaf fn 12 "vs.core/line-range?"
 leaf fn 13 " vs-line-range-count"
 leaf fn 14 "vs.core/prog-h-struct-call"
-leaf fn 15 "vs.core/rt-count"
+leaf fn 15 "vs.core/rt-cnt"
 leaf fn 16 "vs.core/num-add"
 leaf fn 17 "vs.core/num-gt"
 leaf fn 18 ""

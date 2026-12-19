@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-anode-push-fv
 source src/vs/wasm/backend.vs
 span sha256:a9fce19d9939c21d121caeaaeb720f4a64c37fbbc3a829fcabfba4d648b054bc 803
-module fn fn.wasm sha256:28e0621d7aee0bc497f51625cb05feb27d6a8bcc4315c48b70b7ecdf01f74688 2073 kind=1
+module fn fn.wasm sha256:65e509918064dceacb03156be3fdd5842dafc1e3f3ae6aa2ee857d99bef83734 2128 kind=1
 module meta meta.wasm sha256:507bcd41ee0ba819910d840d86a9e60e45395c9cc9f18b5a7f4f4df60f7d8ba8 929 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
@@ -11,30 +11,32 @@ leaf fn 3 "vs.jit-wasm/refslot-nilnorm"
 leaf fn 4 "vs.core/num-lt"
 leaf fn 5 "vs.jit-wasm/w5-rung-type?"
 leaf fn 6 "vs.wasm.backend/d-emit-rung"
-leaf fn 7 "vs.core/rt-flist2"
+leaf fn 7 "vs.compiler-utils/pair"
 leaf fn 8 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 9 "vs.form-runtime/formNth"
+leaf fn 9 "vs.compiler-utils/pair-form"
 leaf fn 10 "vs.wasm.backend/d-emit-typed-node"
 leaf fn 11 "vs.wasm.backend/d-ah-hook"
 leaf fn 12 "vs.wasm.backend/rt-pos-link"
-leaf fn 13 "vs.core/rt-lng-bits"
-leaf fn 14 "vs.core/num-equals"
-leaf fn 15 "l"
-leaf fn 16 "str"
-leaf fn 17 "vs.reader-host/sym"
-leaf fn 18 "vs.wasm.backend/host-type"
-leaf fn 19 "lookup-value"
-leaf fn 20 "vs.wasm.backend/d-coerce"
-leaf fn 21 "\x01wasm\x00local-tee"
-leaf fn 22 "vs.core/rt-flist3"
+leaf fn 13 "vs.compiler-utils/pair-mt"
+leaf fn 14 "vs.core/rt-lng-bits"
+leaf fn 15 "vs.core/num-equals"
+leaf fn 16 "l"
+leaf fn 17 "str"
+leaf fn 18 "vs.reader-host/sym"
+leaf fn 19 "\x01wasm\x00if"
+leaf fn 20 "\x02:-"
+leaf fn 21 "\x02:i32"
+leaf fn 22 "\x01wasm\x00="
 leaf fn 23 "\x01wasm\x00i32-load"
-leaf fn 24 "\x01wasm\x00="
-leaf fn 25 "\x02:offset"
-leaf fn 26 "vs.core/rt-flist4"
-leaf fn 27 "\x01wasm\x00if"
-leaf fn 28 "\x02:-"
-leaf fn 29 "\x02:i32"
-leaf fn 30 "vs.core/rt-flist6"
+leaf fn 24 "\x01wasm\x00local-tee"
+leaf fn 25 "vs.wasm.backend/host-type"
+leaf fn 26 "lookup-value"
+leaf fn 27 "vs.wasm.backend/d-coerce"
+leaf fn 28 "vs.compiler-utils/dsl-list3"
+leaf fn 29 "vs.compiler-utils/dsl-list2"
+leaf fn 30 "\x02:offset"
+leaf fn 31 "vs.compiler-utils/dsl-list4"
+leaf fn 32 "vs.compiler-utils/dsl-list6"
 leaf meta 0 "vs.wasm.backend/d-anode-push-fv"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,12 +56,6 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list2
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/dsl-list4
-inline vs.compiler-utils/dsl-list6
-inline vs.compiler-utils/pair-form
-inline vs.compiler-utils/pair-mt
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/d-emit-typed

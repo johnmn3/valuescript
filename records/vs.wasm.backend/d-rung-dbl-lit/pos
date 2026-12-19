@@ -1,15 +1,23 @@
 == fn
 vs-pos 1 relative
-b0+35 2 6 117 6 137 vs.jit-wasm/call-arg
-b0+80 2 6 102 6 138 vs.jit-wasm/ir-lit-int
-b0+90 2 6 92 6 139 vs.wasm.backend/int-form
-b0+810 2 6 55 6 140 vs.compiler-utils/dsl-list2
-b0+820 2 6 31 6 144 vs.compiler-utils/dsl-list3
-b0+834 2 5 17 7 117 vs.compiler-utils/dsl-list3
-b0+836 2 7 93 7 113 vs.jit-wasm/call-arg
-b0+881 2 7 78 7 114 vs.jit-wasm/ir-lit-int
-b0+891 2 7 68 7 115 vs.wasm.backend/int-form
-b0+1611 2 7 31 7 116 vs.compiler-utils/dsl-list2
-b0+1621 2 5 17 7 117 vs.compiler-utils/dsl-list3
-b0+1633 2 4 3 7 118 vs.compiler-utils/dsl-list2
-b0+1643 0 0 0 0 0
+b0+27 2 4 3 7 118
+b0+29 2 5 17 7 117
+b0+31 2 6 31 6 144
+b0+33 2 6 55 6 140
+b0+35 2 6 117 6 137
+b0+71 2 6 102 6 138
+b0+87 2 6 117 6 137
+b0+123 2 6 102 6 138
+b0+127 2 6 92 6 139 vs.wasm.backend/int-form
+b0+857 2 6 55 6 140
+b0+861 2 6 31 6 144
+b0+869 2 7 31 7 116
+b0+871 2 7 93 7 113
+b0+907 2 7 78 7 114
+b0+923 2 7 93 7 113
+b0+959 2 7 78 7 114
+b0+963 2 7 68 7 115 vs.wasm.backend/int-form
+b0+1693 2 7 31 7 116
+b0+1697 2 5 17 7 117
+b0+1701 2 4 3 7 118
+b0+1705 0 0 0 0 0

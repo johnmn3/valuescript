@@ -2,14 +2,14 @@ vs-record 1
 name vs.wasm.backend/d-field-read
 source src/vs/wasm/backend.vs
 span sha256:7433f17d465ac1af6d5f7871afb5e7bdf9bd18c19e8ce97a009080d85a7a29a3 469
-module fn fn.wasm sha256:cd5cf4ae7615b4671ce59e66b78470caf146f3e5d38f28093a9be81ced6baac8 7235 kind=1
+module fn fn.wasm sha256:8d3aa5476bd63ed3a474dc3c487701dd648a1c560bb21635435a2aaac75b63f1 4954 kind=1
 module meta meta.wasm sha256:a8cddac104c04dd06296c1b9e8d3971e870b94721eef13d2d9af24f174c20118 805 kind=0
 leaf fn 0 "\x01wasm\x00i32-load"
 leaf fn 1 "\x02:offset"
 leaf fn 2 "vs.core/rt-lng-bits"
-leaf fn 3 "vs.core/rt-flist4"
+leaf fn 3 "vs.compiler-utils/dsl-list4"
 leaf fn 4 "vs.jit-wasm/wh-fi-box-i32"
-leaf fn 5 "vs.core/rt-flist1"
+leaf fn 5 "vs.compiler-utils/dsl-list1"
 leaf fn 6 "vs.wasm.backend/callee"
 leaf fn 7 "vs.compiler-utils/dsl-list*"
 leaf fn 8 "vs.core/rt-slot-ref"
@@ -27,16 +27,12 @@ leaf fn 19 "vs.jit-wasm/emit-gap"
 leaf fn 20 "\x02:dsl-gap"
 leaf fn 21 "vs.core/rt-kvmap-own"
 leaf fn 22 "throw-error"
-leaf fn 23 "\x01wasm\x00bit-xor"
-leaf fn 24 "vs.core/rt-flist3"
-leaf fn 25 "\x01wasm\x00+"
+leaf fn 23 "\x01wasm\x00+"
+leaf fn 24 "\x01wasm\x00bit-xor"
+leaf fn 25 "vs.compiler-utils/dsl-list3"
 leaf fn 26 "vs.jit-wasm/wu-fi-d1"
-leaf fn 27 "vs.form-runtime/formCount"
-leaf fn 28 "vs.kernel-collections/reader_accum_new"
-leaf fn 29 "vs.form-runtime/formNth"
-leaf fn 30 "vs.kernel-collections/reader_accum_push"
-leaf fn 31 "vs.form-runtime/makeList"
-leaf fn 32 "vs.core/num-bnot"
+leaf fn 27 "vs.compiler-utils/form-conj"
+leaf fn 28 "vs.core/num-bnot"
 leaf meta 0 "vs.wasm.backend/d-field-read"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -56,9 +52,6 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list1
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/dsl-list4
 inline vs.wasm.backend/d-bi
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!

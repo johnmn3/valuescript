@@ -2,13 +2,13 @@ vs-record 1
 name vs.wasm.backend/unreachable-form?
 source src/vs/wasm/backend.vs
 span sha256:01f7eb4bb3516a5528e95e72076969acba2a8f423e5210b19512bc612d6cec1f 227
-module fn fn.wasm sha256:6b3c2dd6fde120239b4b884936f25e2a26fb962ef289a342975292d8c36ff4a5 988 kind=1
+module fn fn.wasm sha256:0e72b0fefb25c04950906bebe04a0248d1958596db3986bac7e9298f456cc7c4 1006 kind=1
 module meta meta.wasm sha256:b2a5519ed9411901185a05ffa52e284ab7265b5a29a1959eb499e0e154e9097b 871 kind=0
-leaf fn 0 "vs.form-runtime/isList"
-leaf fn 1 "vs.form-runtime/formCount"
+leaf fn 0 "vs.compiler-utils/dsl-form?"
+leaf fn 1 "vs.compiler-utils/form-count"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/num-equals"
-leaf fn 4 "vs.form-runtime/formNth"
+leaf fn 4 "vs.compiler-utils/form-nth"
 leaf fn 5 "\x01wasm\x00unreachable"
 leaf meta 0 "vs.wasm.backend/unreachable-form?"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -28,9 +28,6 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-form?
-inline vs.compiler-utils/form-count
-inline vs.compiler-utils/form-nth
 type 1 [:all [t0] [] [:fn [[t0] [:or :boolean :nil]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

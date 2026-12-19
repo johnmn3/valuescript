@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rt_str_fill_arr
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:94084079d52b4c118a97686b5418bc192441b71d4fb46d7e7c09936d2d08204a 1126
-module kbody k1.body sha256:7693fbed01d98de51a05353463fbbdaa329c75117e7f8dc2d852d85b5848a072 220 mode=k1
+module kbody k1.body sha256:2daa00b06fea10853e58e581dd65f2304cc217d92179e5dbc54082cb69c9743d 220 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:__vs-rt-str-fill-arr"
 layout kernel

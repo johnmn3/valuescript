@@ -2,22 +2,22 @@ vs-record 1
 name vs.wasm.backend/d-acc-test
 source src/vs/wasm/backend.vs
 span sha256:290c2d1d8664a2bd6aca7d6dbc7c4d72581c73e2c5868ef134a662445535c016 442
-module fn fn.wasm sha256:c8ca63952f2c46709893e6affdeb63d82a5410c0a899fe14ad1879cabceee281 1020 kind=1
+module fn fn.wasm sha256:652974a78d737556198f84ecfc95eed30b58d6d5660fc57131032c96c28ffe68 1016 kind=1
 module meta meta.wasm sha256:5e5615a4b2efdab09e34c2a21b8fd502e170e6232d9198abc87ee10d7cc5762e 834 kind=0
-leaf fn 0 "\x01wasm\x00bit-xor"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/rt-flist3"
+leaf fn 0 "\x01wasm\x00if"
+leaf fn 1 "\x02:-"
+leaf fn 2 "\x02:i32"
 leaf fn 3 "\x01wasm\x00<u"
-leaf fn 4 "\x01wasm\x00memory-size"
-leaf fn 5 "vs.core/rt-flist1"
-leaf fn 6 "\x01wasm\x00*"
-leaf fn 7 "\x01wasm\x00i32-load"
-leaf fn 8 "vs.core/rt-flist2"
-leaf fn 9 "\x01wasm\x00="
-leaf fn 10 "\x01wasm\x00if"
-leaf fn 11 "\x02:-"
-leaf fn 12 "\x02:i32"
-leaf fn 13 "vs.core/rt-flist6"
+leaf fn 4 "\x01wasm\x00bit-xor"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.compiler-utils/dsl-list3"
+leaf fn 7 "\x01wasm\x00*"
+leaf fn 8 "\x01wasm\x00memory-size"
+leaf fn 9 "vs.compiler-utils/dsl-list1"
+leaf fn 10 "\x01wasm\x00="
+leaf fn 11 "\x01wasm\x00i32-load"
+leaf fn 12 "vs.compiler-utils/dsl-list2"
+leaf fn 13 "vs.compiler-utils/dsl-list6"
 leaf meta 0 "vs.wasm.backend/d-acc-test"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -35,9 +35,6 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list2
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/dsl-list6
 inline vs.wasm.backend/int-form
 inline vs.wasm.backend/slab-end
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist6"]]]]]

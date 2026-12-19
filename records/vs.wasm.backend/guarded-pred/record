@@ -2,26 +2,26 @@ vs-record 1
 name vs.wasm.backend/guarded-pred
 source src/vs/wasm/backend.vs
 span sha256:e321647a220babb8037b01cf1c2a9892c5ff81d932852e7bcea7fd81c956ab54 349
-module fn fn.wasm sha256:f525ea46c0a6af579f81e1563c7254344673795e5b50f5a8a9f5a363cc971a06 1011 kind=1
+module fn fn.wasm sha256:3fe3da7bf0a9c09ecce780cbd9a3326734840afbde05a7b60affe164dd2def13 1014 kind=1
 module meta meta.wasm sha256:4c51d5e0866c273976ec2bef9614e7310d308398a7869f9fed139a18b9ecaa9e 961 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/boxbool-fi"
-leaf fn 2 "\x01wasm\x00memory-size"
-leaf fn 3 "vs.core/rt-flist1"
-leaf fn 4 "\x01wasm\x00bit-xor"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/rt-flist3"
-leaf fn 7 "\x01wasm\x00*"
-leaf fn 8 "\x01wasm\x00>=u"
-leaf fn 9 "\x01wasm\x00if"
-leaf fn 10 "\x02:-"
-leaf fn 11 "\x02:i32"
-leaf fn 12 "vs.core/rt-flist6"
+leaf fn 2 "\x01wasm\x00if"
+leaf fn 3 "\x02:-"
+leaf fn 4 "\x02:i32"
+leaf fn 5 "\x01wasm\x00>=u"
+leaf fn 6 "\x01wasm\x00*"
+leaf fn 7 "\x01wasm\x00memory-size"
+leaf fn 8 "vs.compiler-utils/dsl-list1"
+leaf fn 9 "\x01wasm\x00bit-xor"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.compiler-utils/dsl-list3"
+leaf fn 12 "vs.compiler-utils/dsl-list6"
 leaf fn 13 "vs.wasm.backend/callee"
 leaf fn 14 "vs.compiler-utils/dsl-list*"
 leaf fn 15 "vs.wasm.backend/host-type"
 leaf fn 16 "lookup-value"
-leaf fn 17 "vs.core/rt-flist2"
+leaf fn 17 "vs.compiler-utils/pair"
 leaf meta 0 "vs.wasm.backend/guarded-pred"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,10 +42,6 @@ leaf meta 16 "zipmap"
 leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list1
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/dsl-list6
-inline vs.compiler-utils/pair
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/pred-box-fi
 inline vs.wasm.backend/slab-end

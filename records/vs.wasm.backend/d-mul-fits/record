@@ -2,16 +2,16 @@ vs-record 1
 name vs.wasm.backend/d-mul-fits
 source src/vs/wasm/backend.vs
 span sha256:428d3f2fd311a45e891123e7b192829b634b5d78c9d96acb6c6df8957281959a 778
-module fn fn.wasm sha256:992886c430e8f22b33236aff8b327d423c09e817982de91999a6dc812f2d1b1a 2358 kind=1
+module fn fn.wasm sha256:da42e18aaddc2983aba9c2b8f4b28d9e9623b81e254f56be4abc7d348138149b 2290 kind=1
 module meta meta.wasm sha256:9d25493597e06b30904cbc5069d21a11da561ed2cb00861ff048eb61eef32b06 1032 kind=0
-leaf fn 0 "vs.jit-wasm/w5-guard-bit"
-leaf fn 1 "\x01wasm\x00shl"
-leaf fn 2 "vs.core/rt-flist3"
+leaf fn 0 "\x01wasm\x00zero?"
+leaf fn 1 "\x01wasm\x00shr-u"
+leaf fn 2 "\x01wasm\x00bit-or"
 leaf fn 3 "\x01wasm\x00+"
-leaf fn 4 "\x01wasm\x00bit-or"
-leaf fn 5 "\x01wasm\x00shr-u"
-leaf fn 6 "\x01wasm\x00zero?"
-leaf fn 7 "vs.core/rt-flist2"
+leaf fn 4 "vs.jit-wasm/w5-guard-bit"
+leaf fn 5 "\x01wasm\x00shl"
+leaf fn 6 "vs.compiler-utils/dsl-list3"
+leaf fn 7 "vs.compiler-utils/dsl-list2"
 leaf fn 8 "vs.jit-wasm/w5-mul-window"
 leaf fn 9 "vs.core/num-lt"
 leaf fn 10 "vs.core/num-add"
@@ -39,8 +39,6 @@ leaf meta 17 "zipmap"
 leaf meta 18 "list"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list2
-inline vs.compiler-utils/dsl-list3
 inline vs.wasm.backend/d-pow2
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :sub :long t3 t4] [:Join t0 t1 t6] [:Join t4 t3 t5]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 typed 0 any,any,any,long>any fn$t0

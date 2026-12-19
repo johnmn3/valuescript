@@ -2,36 +2,36 @@ vs-record 1
 name vs.wasm.backend/box-num-runtime-form
 source src/vs/wasm/backend.vs
 span sha256:4e7df3b3cfeb670ba20d650b602df78454a6da037ea6dbd7d257d533940a2312 940
-module fn fn.wasm sha256:50eace40e73375697df01704723dc6da9a5aa2d37c7c30022dc8a6d630f9a9d0 1285 kind=1
+module fn fn.wasm sha256:8e631623410ab956052d7a2d638e0b2d47a47eb55b1d1c36b33befe7714b2f47 1273 kind=1
 module meta meta.wasm sha256:9efe6f8d08e4a9663898d40b85a6eb994051b9eec20fb2655ce5dfdd376db6e3 909 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "vs.jit-wasm/wh-fi-box-f64"
-leaf fn 4 "vs.core/rt-flist1"
+leaf fn 4 "vs.compiler-utils/dsl-list1"
 leaf fn 5 "vs.wasm.backend/callee"
 leaf fn 6 "vs.compiler-utils/dsl-list*"
 leaf fn 7 "l"
 leaf fn 8 "str"
 leaf fn 9 "vs.reader-host/sym"
-leaf fn 10 "\x01wasm\x00set!"
-leaf fn 11 "vs.core/rt-flist3"
-leaf fn 12 "\x01wasm\x00f64-trunc"
-leaf fn 13 "vs.core/rt-flist2"
-leaf fn 14 "\x01wasm\x00="
-leaf fn 15 "\x01wasm\x00f64-const"
-leaf fn 16 "-2147483648"
-leaf fn 17 "\x01wasm\x00>="
-leaf fn 18 "\x01wasm\x00bit-and"
-leaf fn 19 "2147483647"
-leaf fn 20 "\x01wasm\x00<="
-leaf fn 21 "vs.jit-wasm/wh-fi-box-i32"
-leaf fn 22 "\x01wasm\x00i32-trunc-f64-s"
-leaf fn 23 "\x01wasm\x00if"
-leaf fn 24 "\x02:-"
-leaf fn 25 "\x02:i32"
-leaf fn 26 "vs.core/rt-flist6"
-leaf fn 27 "\x01wasm\x00do"
+leaf fn 10 "\x01wasm\x00do"
+leaf fn 11 "\x01wasm\x00set!"
+leaf fn 12 "vs.compiler-utils/dsl-list3"
+leaf fn 13 "\x01wasm\x00if"
+leaf fn 14 "\x02:-"
+leaf fn 15 "\x02:i32"
+leaf fn 16 "\x01wasm\x00bit-and"
+leaf fn 17 "\x01wasm\x00="
+leaf fn 18 "\x01wasm\x00f64-trunc"
+leaf fn 19 "vs.compiler-utils/dsl-list2"
+leaf fn 20 "\x01wasm\x00>="
+leaf fn 21 "\x01wasm\x00f64-const"
+leaf fn 22 "-2147483648"
+leaf fn 23 "\x01wasm\x00<="
+leaf fn 24 "2147483647"
+leaf fn 25 "vs.jit-wasm/wh-fi-box-i32"
+leaf fn 26 "\x01wasm\x00i32-trunc-f64-s"
+leaf fn 27 "vs.compiler-utils/dsl-list6"
 leaf meta 0 "vs.wasm.backend/box-num-runtime-form"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -51,10 +51,6 @@ leaf meta 15 "zipmap"
 leaf meta 16 "list"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list1
-inline vs.compiler-utils/dsl-list2
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/dsl-list6
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/lsym

@@ -2,16 +2,16 @@ vs-record 1
 name vs.analyzer-scope/nsc-onlys-text
 source src/vs/analyzer_scope.vs
 span sha256:48eebcef40f6f40b5c75bac236b35acba8a98b0cd741a718895bc953b093f9d6 609
-module fn fn.wasm sha256:2f0f60e5d851bac203910cab14fc981dac1f263be9f00dc00b6927c0ab3cb90a 2488 kind=1
+module fn fn.wasm sha256:7d6e04e05a0e2fed1c5047efeae76c6a0a9948c224b74af0709dec86728bc5f4 2745 kind=1
 module meta meta.wasm sha256:e06abac856fc5726bd92c260e1fb53f70d8e8fefb9feb9be613419e3500b9b8e 679 kind=0
 leaf fn 0 "vs.analyzer-scope/ns-context-abs"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "nsc: not an NsContext (no NSCTX)"
-leaf fn 3 "ex-info"
-leaf fn 4 "throw-error"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-equals"
-leaf fn 7 ""
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "nsc: not an NsContext (no NSCTX)"
+leaf fn 4 "ex-info"
+leaf fn 5 "throw-error"
+leaf fn 6 ""
+leaf fn 7 "vs.core/num-lt"
 leaf fn 8 "vs.core/num-gt"
 leaf fn 9 "vs.core/byte-subs"
 leaf fn 10 "--vs-only/"

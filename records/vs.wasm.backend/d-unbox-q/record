@@ -2,22 +2,22 @@ vs-record 1
 name vs.wasm.backend/d-unbox-q
 source src/vs/wasm/backend.vs
 span sha256:9dcd990ab81cb818639586e78be83e70adb79b5b7bcc9557a3b9788da1891034 327
-module fn fn.wasm sha256:0fe43dac31a71772a92cd7f3373999a1d1fb6d83910e4cf108f38452c05fab46 843 kind=1
+module fn fn.wasm sha256:bd4b0a8434afc24b7dd5dc8951806c9ba441932209ecea40a0422db5eb14cb5f 859 kind=1
 module meta meta.wasm sha256:852a14282fcbb34e353d573240e64656d65d17cac5bf50701e5fd1141d1a2ec9 832 kind=0
-leaf fn 0 "\x01wasm\x00bit-xor"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/rt-flist3"
+leaf fn 0 "\x01wasm\x00if"
+leaf fn 1 "\x02:-"
+leaf fn 2 "\x02:i64"
 leaf fn 3 "\x01wasm\x00<u"
-leaf fn 4 "\x01wasm\x00i64-extend-i32-u"
-leaf fn 5 "vs.core/rt-flist2"
-leaf fn 6 "\x01wasm\x00i32-load"
-leaf fn 7 "\x02:offset"
-leaf fn 8 "vs.core/rt-flist4"
+leaf fn 4 "\x01wasm\x00bit-xor"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.compiler-utils/dsl-list3"
+leaf fn 7 "\x01wasm\x00i64-extend-i32-u"
+leaf fn 8 "vs.compiler-utils/dsl-list2"
 leaf fn 9 "\x01wasm\x00i64-extend-i32-s"
-leaf fn 10 "\x01wasm\x00if"
-leaf fn 11 "\x02:-"
-leaf fn 12 "\x02:i64"
-leaf fn 13 "vs.core/rt-flist6"
+leaf fn 10 "\x01wasm\x00i32-load"
+leaf fn 11 "\x02:offset"
+leaf fn 12 "vs.compiler-utils/dsl-list4"
+leaf fn 13 "vs.compiler-utils/dsl-list6"
 leaf meta 0 "vs.wasm.backend/d-unbox-q"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -36,10 +36,6 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list2
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/dsl-list4
-inline vs.compiler-utils/dsl-list6
 inline vs.wasm.backend/int-form
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist6"]]]]]
 layout none

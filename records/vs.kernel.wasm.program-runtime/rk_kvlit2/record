@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rk_kvlit2
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:165bffd10ac3b8e003e7b3166da6defa6ba08b1e7d4c662dde292a540586335e 232
-module kbody k1.body sha256:3d6bd96e2b89b996c8d81cf7accc71e8a0069df8cd45d69278d47ea87eefcbcc 44 mode=k1
+module kbody k1.body sha256:3632b5abaccad081e8e90a746af4932ec0229759d7f27ff2eec446fb3099050e 44 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-kvmap-own/4"
 layout kernel

@@ -2,14 +2,14 @@ vs-record 1
 name vs.wasm.backend/d-emit-symref
 source src/vs/wasm/backend.vs
 span sha256:cf6f3fe300170abf9fab8f535a14091522a29a4c7be23f8ad08696a0c1ee9b11 961
-module fn fn.wasm sha256:73f06bf02a6d1041ea1333aa0aec477ea089c8857cd69a0e9611cc2d83d8fa26 4399 kind=1
+module fn fn.wasm sha256:4c33bfd827df0a92bfda9d4cd174815a743c8111904dc4315730149646a00413 4402 kind=1
 module meta meta.wasm sha256:6a5f315310ffe311acab52b885ff36d077014099d134c8664689aa3394166a7e 913 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/symref-const-machine-type"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "vs.jit-wasm/symref-const-i32"
-leaf fn 5 "vs.core/rt-flist2"
+leaf fn 5 "vs.compiler-utils/pair"
 leaf fn 6 "vs.jit-wasm/symref-fnidx"
 leaf fn 7 "vs.core/num-ge"
 leaf fn 8 "vs.jit-wasm/w5-getvar-fi"
@@ -27,7 +27,7 @@ leaf fn 19 "vs.jit-wasm/emit-gap"
 leaf fn 20 "\x02:dsl-gap"
 leaf fn 21 "vs.core/rt-kvmap-own"
 leaf fn 22 "throw-error"
-leaf fn 23 "vs.core/rt-flist1"
+leaf fn 23 "vs.compiler-utils/dsl-list1"
 leaf fn 24 "vs.wasm.backend/callee"
 leaf fn 25 "vs.compiler-utils/dsl-list*"
 leaf fn 26 "vs.wasm.backend/host-type"
@@ -53,8 +53,6 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list1
-inline vs.compiler-utils/pair
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/gap!

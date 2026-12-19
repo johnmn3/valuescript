@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pscr_to_persistent
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:48e6dc8570beda886dc2bdea65bd3514bc80988837c6a6c90e0cdf3aa7b0d2b0 136
-module kbody k1.body sha256:14db9fcf79352c849f60bc0ae804db2f6791d97a3df52e99487dcfd2020889d3 12 mode=k1
+module kbody k1.body sha256:eca405dfd74ca7f513b6051776e691d00542080c6b2087d00206338c62931c4f 12 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.ThreadUnsafePscr/to-persistent!"
 layout kernel

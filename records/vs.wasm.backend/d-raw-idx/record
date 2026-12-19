@@ -2,25 +2,30 @@ vs-record 1
 name vs.wasm.backend/d-raw-idx
 source src/vs/wasm/backend.vs
 span sha256:1bc99a9aaf2e92ae7cb1bf7ef63769efcf1ce4c3de09b2f8e09457609c4beee3 452
-module fn fn.wasm sha256:b2732d192cf78700dd92d04f265b1dc1a275d10adba1a28677483ba429da9e95 4300 kind=1
+module fn fn.wasm sha256:2a3ed7e1aa06bd4b24a381382d9053956d23068b8bb471a8942c1e2e55727e91 4781 kind=1
 module meta meta.wasm sha256:5f0e3c80bbe135e5007b5c753bbcd41ce5f543cf5c692c5793580532831b742b 863 kind=0
-leaf fn 0 "value"
-leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.core/num-ge"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-lt"
-leaf fn 5 "vs.core/num-bnot"
-leaf fn 6 "\x01wasm\x00bit-xor"
-leaf fn 7 "vs.core/rt-flist3"
-leaf fn 8 "l"
-leaf fn 9 "str"
-leaf fn 10 "vs.reader-host/sym"
-leaf fn 11 "\x01wasm\x00i32-trunc-sat-f64-s"
-leaf fn 12 "vs.core/rt-flist2"
-leaf fn 13 "vs.wasm.backend/d-aidx"
-leaf fn 14 "\x01wasm\x00i32-wrap-i64"
-leaf fn 15 "vs.wasm.backend/d-emit-rung"
-leaf fn 16 "vs.core/num-equals"
+leaf fn 0 "vs.core/num-ge"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-lt"
+leaf fn 3 "vs.core/num-bnot"
+leaf fn 4 "\x01wasm\x00bit-xor"
+leaf fn 5 "vs.compiler-utils/dsl-list3"
+leaf fn 6 "l"
+leaf fn 7 "str"
+leaf fn 8 "vs.reader-host/sym"
+leaf fn 9 "\x01wasm\x00i32-trunc-sat-f64-s"
+leaf fn 10 "vs.compiler-utils/dsl-list2"
+leaf fn 11 "\x01wasm\x00if"
+leaf fn 12 "\x02:-"
+leaf fn 13 "\x02:i32"
+leaf fn 14 "\x01wasm\x00<u"
+leaf fn 15 "\x01wasm\x00i32-load"
+leaf fn 16 "\x02:offset"
+leaf fn 17 "vs.compiler-utils/dsl-list4"
+leaf fn 18 "vs.compiler-utils/dsl-list6"
+leaf fn 19 "\x01wasm\x00i32-wrap-i64"
+leaf fn 20 "vs.wasm.backend/d-emit-rung"
+leaf fn 21 "vs.core/num-equals"
 leaf meta 0 "vs.wasm.backend/d-raw-idx"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,8 +47,7 @@ leaf meta 17 "list"
 leaf meta 18 "zipmap"
 leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list2
-inline vs.jit-wasm/ir-lit-int
+inline vs.wasm.backend/d-aidx
 inline vs.wasm.backend/int-form
 inline vs.wasm.backend/lsym
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] :long :long] [:any [:no-summary "vs.core/rt-flist3"]]]]]

@@ -2,18 +2,16 @@ vs-record 1
 name vs.wasm.backend/d-rung-int
 source src/vs/wasm/backend.vs
 span sha256:42635b99fb14708e0af8303b3ff0a1d3c6b5418c137f36078086ff1407311630 548
-module fn fn.wasm sha256:3b42e47384d09f319244f081a85ac8a8f1cba96e8363888fa30d478d8949ac9f 2776 kind=1
+module fn fn.wasm sha256:dc65a3d4b3954fef05da17ba220cb96c2a8a67627ccec7fb9a854b274211f3d4 2772 kind=1
 module meta meta.wasm sha256:c149661c0101a5b9547ff85317c61631377b5e737f7466fe32a6815071611dc9 904 kind=0
-leaf fn 0 "args"
-leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.jit-wasm/w5-rung-mt"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-equals"
-leaf fn 5 "vs.wasm.backend/d-rung-int-long"
-leaf fn 6 "vs.wasm.backend/d-emit-rung"
-leaf fn 7 "\x01wasm\x00i64-trunc-sat-f64-s"
-leaf fn 8 "vs.core/rt-flist2"
-leaf fn 9 "vs.wasm.backend/d-rung-long-door"
+leaf fn 0 "vs.jit-wasm/w5-rung-mt"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.wasm.backend/d-rung-int-long"
+leaf fn 4 "\x01wasm\x00i64-trunc-sat-f64-s"
+leaf fn 5 "vs.wasm.backend/d-emit-rung"
+leaf fn 6 "vs.compiler-utils/dsl-list2"
+leaf fn 7 "vs.wasm.backend/d-rung-long-door"
 leaf meta 0 "vs.wasm.backend/d-rung-int"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,8 +32,7 @@ leaf meta 16 "list"
 leaf meta 17 "zipmap"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list2
-inline vs.jit-wasm/call-arg
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+typed 0 any,any,any,long>any fn$t0
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

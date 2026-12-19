@@ -2,38 +2,33 @@ vs-record 1
 name vs.wasm.backend/d-rung-let
 source src/vs/wasm/backend.vs
 span sha256:0ab0b3cf28eb0c6fc4a5b4e7ea89406ad77ff500e52fbb560a757aa4617d1448 712
-module fn fn.wasm sha256:d88656ef314c5d2b7aa65735e8019de2066cb4f918b9c484cfa20c78db5a7f71 10802 kind=1
+module fn fn.wasm sha256:863e3042dbe384576d2f01bebde097b4816292a7ecc18a9ed26b9637614e4d3c 3731 kind=1
 module meta meta.wasm sha256:96adfb2b954f41c48440d437845a2b2db22f433b45db441e4b760ead4ca5f514 880 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
-leaf fn 1 "bindings"
-leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "vs.jit-wasm/ir-count"
-leaf fn 4 "vs.core/num-bnot"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/rt-flist0"
-leaf fn 7 "slot"
-leaf fn 8 "vs.jit-wasm/w5-binding-mt"
-leaf fn 9 "vs.jit-wasm/w5-env-put"
-leaf fn 10 "vs.jit-wasm/windex"
-leaf fn 11 "l"
-leaf fn 12 "str"
-leaf fn 13 "vs.reader-host/sym"
-leaf fn 14 "vs.jit-wasm/w5-rung-type?"
-leaf fn 15 "vs.wasm.backend/d-emit-rung"
-leaf fn 16 "vs.core/rt-flist2"
-leaf fn 17 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 18 "vs.form-runtime/formNth"
-leaf fn 19 "\x01wasm\x00set!"
-leaf fn 20 "vs.core/rt-flist3"
-leaf fn 21 "vs.form-runtime/formCount"
-leaf fn 22 "vs.kernel-collections/reader_accum_new"
-leaf fn 23 "vs.core/num-lt"
-leaf fn 24 "vs.kernel-collections/reader_accum_push"
-leaf fn 25 "vs.form-runtime/makeList"
-leaf fn 26 "vs.core/rt-vec-lit"
-leaf fn 27 "nth"
-leaf fn 28 "body"
-leaf fn 29 "\x01wasm\x00do"
+leaf fn 1 "vs.jit-wasm/nbinds"
+leaf fn 2 "vs.compiler-utils/dsl-list0"
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.jit-wasm/ir-bind-slot"
+leaf fn 5 "vs.jit-wasm/bind-init"
+leaf fn 6 "vs.jit-wasm/w5-binding-mt"
+leaf fn 7 "vs.jit-wasm/w5-env-put"
+leaf fn 8 "\x01wasm\x00set!"
+leaf fn 9 "vs.jit-wasm/windex"
+leaf fn 10 "l"
+leaf fn 11 "str"
+leaf fn 12 "vs.reader-host/sym"
+leaf fn 13 "vs.jit-wasm/w5-rung-type?"
+leaf fn 14 "vs.wasm.backend/d-emit-rung"
+leaf fn 15 "vs.compiler-utils/pair"
+leaf fn 16 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 17 "vs.compiler-utils/pair-form"
+leaf fn 18 "vs.compiler-utils/dsl-list3"
+leaf fn 19 "vs.compiler-utils/form-conj"
+leaf fn 20 "vs.core/rt-vec-lit"
+leaf fn 21 "vs.core/num-lt"
+leaf fn 22 "\x01wasm\x00do"
+leaf fn 23 "nth"
+leaf fn 24 "vs.compiler-utils/dsl-list*"
 leaf meta 0 "vs.wasm.backend/d-rung-let"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,15 +49,6 @@ leaf meta 16 "list"
 leaf meta 17 "zipmap"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list*
-inline vs.compiler-utils/dsl-list0
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/form-conj
-inline vs.compiler-utils/pair-form
-inline vs.jit-wasm/bind-init
-inline vs.jit-wasm/ir-bind-slot
-inline vs.jit-wasm/ir-body
-inline vs.jit-wasm/nbinds
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/lsym

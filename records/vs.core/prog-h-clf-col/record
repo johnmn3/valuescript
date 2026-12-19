@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-clf-col
 source src/vs/core.vs
 span sha256:85107882860eabcc5a4f1d3e73bc7713b7b2b7acf013866c70dbbdf3b6a0fee5 184
-module fn fn.wasm sha256:1afafde9520372ce1b9f0f0b4b0db35b0e1d093151b05bfc769e4fcba1e15360 1649 kind=1
+module fn fn.wasm sha256:a656e41ed099da2aadfce85918e4b5fd8ac97b3834d58cb46064885592f32446 1647 kind=1
 module meta meta.wasm sha256:555506315ba6ed55dc54ae001b177eb64df9c883c8444892e34e8f0174cbf7f3 660 kind=0
 leaf fn 0 "\x0a"
 leaf fn 1 "vs.core/rt-str-find-last"
@@ -16,7 +16,7 @@ leaf fn 8 "vs.core/prog-h-ea-alength"
 leaf fn 9 "vs.core/line-range?"
 leaf fn 10 " vs-line-range-count"
 leaf fn 11 "vs.core/prog-h-struct-call"
-leaf fn 12 "vs.core/rt-count"
+leaf fn 12 "vs.core/rt-cnt"
 leaf fn 13 "vs.core/num-add"
 leaf fn 14 "vs.core/rt-strlen"
 leaf fn 15 "vs.core/rt-ssub"

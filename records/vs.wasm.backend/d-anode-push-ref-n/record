@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-anode-push-ref-n
 source src/vs/wasm/backend.vs
 span sha256:04bc6d7409d6fc579e050d3efe003afa13f16739b447867451744759fb4b152f 484
-module fn fn.wasm sha256:53ebedd1afec055ebb6ef8ee093db047d63015751622d64b011c231dda8018b9 1107 kind=1
+module fn fn.wasm sha256:ce646a19eb76c4356dfd4dc83478bdc9703a9fd23ef840a6fe7ae3fd33013dd2 1103 kind=1
 module meta meta.wasm sha256:9634c793b72dc06abe6a12228052f43680eabbabe5da182872afc5809cccce99 867 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
@@ -10,15 +10,15 @@ leaf fn 2 "vs.core/num-add"
 leaf fn 3 "vs.jit-wasm/refslot-nilnorm"
 leaf fn 4 "vs.core/num-lt"
 leaf fn 5 "vs.wasm.backend/d-host-operand-c"
-leaf fn 6 "l"
-leaf fn 7 "str"
-leaf fn 8 "vs.reader-host/sym"
-leaf fn 9 "\x01wasm\x00local-tee"
-leaf fn 10 "vs.core/rt-flist3"
-leaf fn 11 "\x01wasm\x00i32-load"
-leaf fn 12 "vs.core/rt-flist2"
-leaf fn 13 "\x01wasm\x00not="
-leaf fn 14 "\x01wasm\x00*"
+leaf fn 6 "\x01wasm\x00*"
+leaf fn 7 "\x01wasm\x00local-tee"
+leaf fn 8 "l"
+leaf fn 9 "str"
+leaf fn 10 "vs.reader-host/sym"
+leaf fn 11 "vs.compiler-utils/dsl-list3"
+leaf fn 12 "\x01wasm\x00not="
+leaf fn 13 "\x01wasm\x00i32-load"
+leaf fn 14 "vs.compiler-utils/dsl-list2"
 leaf meta 0 "vs.wasm.backend/d-anode-push-ref-n"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -38,8 +38,6 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list2
-inline vs.compiler-utils/dsl-list3
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-anode-push-field
 inline vs.wasm.backend/d-host-operand

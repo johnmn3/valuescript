@@ -2,37 +2,37 @@ vs-record 1
 name vs.wasm.backend/unbox-int-form
 source src/vs/wasm/backend.vs
 span sha256:4396bad4d24dc723f8c8a934ca68dc99a804beb0e030187e906d9360f29df5ac 1006
-module fn fn.wasm sha256:2da491f62f88b7e8e81ebb7d5283203e799dde8c2ec16a9333825681043e08df 1560 kind=1
+module fn fn.wasm sha256:dccb79d91b7e7ebbe62ca87a90cd9945d198abc1447ce3f4c3c12077998d97e7 1542 kind=1
 module meta meta.wasm sha256:74a6215d7722c0ef18e009fc2f7b1a4207d23ccbe576e89868a3bf6ab9a1fa3e 913 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
 leaf fn 2 "vs.core/num-add"
 leaf fn 3 "vs.core/num-lt"
-leaf fn 4 "\x01wasm\x00+"
-leaf fn 5 "vs.core/rt-flist3"
-leaf fn 6 "\x01wasm\x00i32-load"
-leaf fn 7 "vs.core/rt-flist2"
+leaf fn 4 "\x01wasm\x00i32-load"
+leaf fn 5 "\x01wasm\x00+"
+leaf fn 6 "vs.compiler-utils/dsl-list3"
+leaf fn 7 "vs.compiler-utils/dsl-list2"
 leaf fn 8 "l"
 leaf fn 9 "str"
 leaf fn 10 "vs.reader-host/sym"
-leaf fn 11 "\x01wasm\x00local-tee"
-leaf fn 12 "\x01wasm\x00memory-size"
-leaf fn 13 "vs.core/rt-flist1"
-leaf fn 14 "\x01wasm\x00bit-xor"
-leaf fn 15 "vs.core/rt-lng-bits"
+leaf fn 11 "\x01wasm\x00if"
+leaf fn 12 "\x02:-"
+leaf fn 13 "\x02:i32"
+leaf fn 14 "\x01wasm\x00>=u"
+leaf fn 15 "\x01wasm\x00local-tee"
 leaf fn 16 "\x01wasm\x00*"
-leaf fn 17 "\x01wasm\x00>=u"
-leaf fn 18 "\x01wasm\x00="
-leaf fn 19 "\x02:offset"
-leaf fn 20 "vs.core/rt-flist4"
-leaf fn 21 "\x01wasm\x00f64-load"
-leaf fn 22 "\x01wasm\x00i64-trunc-sat-f64-s"
-leaf fn 23 "\x01wasm\x00i32-wrap-i64"
-leaf fn 24 "\x01wasm\x00i32-trunc-f64-s"
-leaf fn 25 "\x01wasm\x00if"
-leaf fn 26 "\x02:-"
-leaf fn 27 "\x02:i32"
-leaf fn 28 "vs.core/rt-flist6"
+leaf fn 17 "\x01wasm\x00memory-size"
+leaf fn 18 "vs.compiler-utils/dsl-list1"
+leaf fn 19 "\x01wasm\x00bit-xor"
+leaf fn 20 "vs.core/rt-lng-bits"
+leaf fn 21 "\x01wasm\x00="
+leaf fn 22 "\x02:offset"
+leaf fn 23 "vs.compiler-utils/dsl-list4"
+leaf fn 24 "\x01wasm\x00f64-load"
+leaf fn 25 "\x01wasm\x00i32-wrap-i64"
+leaf fn 26 "\x01wasm\x00i64-trunc-sat-f64-s"
+leaf fn 27 "\x01wasm\x00i32-trunc-f64-s"
+leaf fn 28 "vs.compiler-utils/dsl-list6"
 leaf meta 0 "vs.wasm.backend/unbox-int-form"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -53,10 +53,6 @@ leaf meta 16 "zipmap"
 leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list2
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/dsl-list4
-inline vs.compiler-utils/dsl-list6
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/f64-toint32-form
 inline vs.wasm.backend/lsym

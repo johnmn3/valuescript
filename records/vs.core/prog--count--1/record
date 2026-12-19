@@ -1,8 +1,8 @@
 vs-record 1
 name vs.core/prog--count--1
 source src/vs/core.vs
-span sha256:434c53c11bac4fd240c909a734b5570757284f5720bc665bcdfeeb926be12871 531
-module fn fn.wasm sha256:43c8a14d2df2ff06b353f97fbd69847c9e9f2268f74b5661c9a4f8e0c541d242 5006 kind=1
+span sha256:01845fa28261964fe35b231a5b14007d098b93fa0cc6620630bd9958667ced48 529
+module fn fn.wasm sha256:72db14b6e9ca279943c02f96ba09d81cc81b984eb47df4e2ff307b4f794498e5 5004 kind=1
 module meta meta.wasm sha256:2ff7bd44b3c4383bd9eb54f78d15d43e5ebfd264ff9e62dc39adf054d6f9b94e 658 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-typed-kind"
@@ -37,7 +37,7 @@ leaf fn 29 " vs-line-range?"
 leaf fn 30 " vs-line-range-count"
 leaf fn 31 " vs-line-view?"
 leaf fn 32 "vs.core/line-view-count"
-leaf fn 33 "vs.core/rt-count"
+leaf fn 33 "vs.core/rt-cnt"
 leaf meta 0 "vs.core/prog--count--1"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

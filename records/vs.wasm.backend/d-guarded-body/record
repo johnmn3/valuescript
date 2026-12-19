@@ -2,10 +2,23 @@ vs-record 1
 name vs.wasm.backend/d-guarded-body
 source src/vs/wasm/backend.vs
 span sha256:741bbfb96f6e7296fbe23af702f7b50da8625147a2334d4ae77278e3c2ad28fa 351
-module fn fn.wasm sha256:9b495504d439a80154cd96541ee1bf75ca223f89d006b98568be1933d93ff07d 424 kind=1
+module fn fn.wasm sha256:f3910941b7f0cc5c003438060418dc74b5e171c4aaca2897df58d5e65ff608e7 819 kind=1
 module meta meta.wasm sha256:5c672229225cefd27c7cf11cc7c361d1a7c2380243985f305e0a12c9322ff8f6 1008 kind=0
 leaf fn 0 "vs.wasm.backend/d-guarded-parts"
-leaf fn 1 "vs.wasm.backend/d-guarded-if"
+leaf fn 1 "\x01wasm\x00if"
+leaf fn 2 "\x02:-"
+leaf fn 3 "\x02:i32"
+leaf fn 4 "vs.jit-wasm/w5-guard-mask"
+leaf fn 5 "vs.jit-wasm/w5-guard-smask"
+leaf fn 6 "vs.jit-wasm/w5-guard-amask"
+leaf fn 7 "vs.jit-wasm/w5-guard-dmask"
+leaf fn 8 "vs.wasm.backend/d-guard-test"
+leaf fn 9 "\x01wasm\x00do"
+leaf fn 10 "nth"
+leaf fn 11 "vs.compiler-utils/acc-list"
+leaf fn 12 "vs.compiler-utils/form-conj"
+leaf fn 13 "vs.compiler-utils/dsl-list*"
+leaf fn 14 "vs.compiler-utils/dsl-list6"
 leaf meta 0 "vs.wasm.backend/d-guarded-body"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -25,6 +38,7 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
+inline vs.wasm.backend/d-guarded-if
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist6"]]]]]
 layout none
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

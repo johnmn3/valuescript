@@ -2,16 +2,16 @@ vs-record 1
 name vs.wasm.backend/uni-type
 source src/vs/wasm/backend.vs
 span sha256:c39e6f5fea12c52401b26c19080a28e612f2d61a0a2766c353f19204f7c09161 513
-module fn fn.wasm sha256:c7da55143bcff18d4784227c4f56951d16a91fa6c8444ebc329f80ba300b6730 2088 kind=1
+module fn fn.wasm sha256:e0eff2c5854dccb4b160e36e116d8d7826a32689a31e3502eca29685e1e9c3a1 2102 kind=1
 module meta meta.wasm sha256:48a0a4f6cb1ad6ccdadda949364ce621b0ffaa265f83a97f3a4fa259ec1bffd0 1038 kind=0
-leaf fn 0 "vs.core/rt-flist0"
+leaf fn 0 "vs.compiler-utils/dsl-list0"
 leaf fn 1 "\x02:i32"
-leaf fn 2 "vs.core/rt-flist1"
+leaf fn 2 "vs.compiler-utils/dsl-list1"
 leaf fn 3 "\x02:f64"
 leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.compiler-utils/form-repeat"
 leaf fn 6 "vs.compiler-utils/vec-form"
-leaf fn 7 "vs.core/rt-flist2"
+leaf fn 7 "vs.compiler-utils/dsl-list2"
 leaf fn 8 "vs.core/num-equals"
 leaf fn 9 "vs.core/num-sub"
 leaf fn 10 "vs.core/num-double"
@@ -33,9 +33,6 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list0
-inline vs.compiler-utils/dsl-list1
-inline vs.compiler-utils/dsl-list2
 type 1 [:all [t0 t1] [[:Arith :sub t0 :long t1]] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 typed 0 long>any fn$t0
 typed 1 double>any fn$t1

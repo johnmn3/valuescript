@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-host-operand-c
 source src/vs/wasm/backend.vs
 span sha256:f6205b7ffdefc564b6ea7fdd89ffe9b8334b4bedb7609b0607a04e470edb6ff8 974
-module fn fn.wasm sha256:05157486e354219cdc2489f5d9ce59378d0d6a0042df6482d734e68e21e9c64a 4963 kind=1
+module fn fn.wasm sha256:fb265466d4194817329b6b7c787387ad4eaa8655754382bb593e8df2c9f0b429 5000 kind=1
 module meta meta.wasm sha256:601f6883a7c1e7c424e0c5df6b1638693568005efe559a365c79cfda2dbe231e 1051 kind=0
 leaf fn 0 "vs.jit-wasm/w6-string-literal?"
 leaf fn 1 "vs.jit-wasm/-w1istr"
@@ -24,23 +24,24 @@ leaf fn 16 "vs.wasm.backend/__vs-session-exec?"
 leaf fn 17 "true?"
 leaf fn 18 "vs.wasm.backend/__vs-lit-intern"
 leaf fn 19 "vs.wasm.backend/d-emit-typed"
-leaf fn 20 "vs.form-runtime/formNth"
-leaf fn 21 "vs.wasm.backend/host-type"
-leaf fn 22 "vs.wasm.backend/host-type-f64"
-leaf fn 23 "vs.compiler-utils/form-nth"
-leaf fn 24 "vs.jit-wasm/boolbox-abi"
-leaf fn 25 "vs.jit-wasm/w5-nilbool-kind"
-leaf fn 26 "vs.core/num-gt"
-leaf fn 27 "vs.jit-wasm/boxnil-fi"
-leaf fn 28 "vs.jit-wasm/boxbool-fi"
-leaf fn 29 "vs.core/rt-flist1"
-leaf fn 30 "vs.wasm.backend/callee"
-leaf fn 31 "vs.compiler-utils/dsl-list*"
-leaf fn 32 "vs.jit-wasm/wh-fi-box-i32"
-leaf fn 33 "vs.jit-wasm/uni-flag"
-leaf fn 34 "vs.wasm.backend/box-num-runtime-form"
-leaf fn 35 "vs.jit-wasm/wh-fi-box-f64"
-leaf fn 36 "w6-emit-host-operand: a non-offset, non-scalar operand"
+leaf fn 20 "vs.compiler-utils/pair-form"
+leaf fn 21 "vs.compiler-utils/pair-mt"
+leaf fn 22 "vs.wasm.backend/host-type"
+leaf fn 23 "vs.wasm.backend/host-type-f64"
+leaf fn 24 "vs.compiler-utils/form-nth"
+leaf fn 25 "vs.jit-wasm/boolbox-abi"
+leaf fn 26 "vs.jit-wasm/w5-nilbool-kind"
+leaf fn 27 "vs.core/num-gt"
+leaf fn 28 "vs.jit-wasm/boxnil-fi"
+leaf fn 29 "vs.jit-wasm/boxbool-fi"
+leaf fn 30 "vs.compiler-utils/dsl-list1"
+leaf fn 31 "vs.wasm.backend/callee"
+leaf fn 32 "vs.compiler-utils/dsl-list*"
+leaf fn 33 "vs.jit-wasm/wh-fi-box-i32"
+leaf fn 34 "vs.jit-wasm/uni-flag"
+leaf fn 35 "vs.wasm.backend/box-num-runtime-form"
+leaf fn 36 "vs.jit-wasm/wh-fi-box-f64"
+leaf fn 37 "w6-emit-host-operand: a non-offset, non-scalar operand"
 leaf meta 0 "vs.wasm.backend/d-host-operand-c"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -61,9 +62,6 @@ leaf meta 16 "list"
 leaf meta 17 "zipmap"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list1
-inline vs.compiler-utils/pair-form
-inline vs.compiler-utils/pair-mt
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/canon-box-form
 inline vs.wasm.backend/cx-mb

@@ -2,13 +2,14 @@ vs-record 1
 name vs.analyzer-scope/nsc-wit-modules
 source src/vs/analyzer_scope.vs
 span sha256:98b03c79a5828aff96557e8c18aca0d6041aa1909e55f5fb59d3b8f733723895 58
-module fn fn.wasm sha256:15a14da4c800825c4be56ff744413b0a396a6fd26854d20bda5e86b49111c0f3 667 kind=1
+module fn fn.wasm sha256:308cf5f5c6d055b23dfaec9a8dd837c981b222a00d998c6a3cf2393b69cfa169 953 kind=1
 module meta meta.wasm sha256:3e7bce2f31ee0099d569f938ccdc1a6fbd78f18baa7b5e74998151198afb6096 681 kind=0
 leaf fn 0 "vs.analyzer-scope/ns-context-abs"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "nsc: not an NsContext (no NSCTX)"
-leaf fn 3 "ex-info"
-leaf fn 4 "throw-error"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "nsc: not an NsContext (no NSCTX)"
+leaf fn 4 "ex-info"
+leaf fn 5 "throw-error"
 leaf meta 0 "vs.analyzer-scope/nsc-wit-modules"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

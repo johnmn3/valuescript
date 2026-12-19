@@ -2,27 +2,25 @@
 vs-pos 1 relative
 b0+110 2 5 13 5 44 vs.wasm.backend/d-host-operand
 b0+124 2 5 3 9 47
-b0+126 2 6 5 9 46
-b0+132 2 7 75 7 87 vs.wasm.backend/ld32
-b0+165 2 7 53 7 99 vs.compiler-utils/dsl-list3
-b0+183 2 7 22 9 45 vs.compiler-utils/dsl-list6
-b0+185 2 8 34 8 47 vs.wasm.backend/ld32
-b0+218 2 8 28 8 54 vs.wasm.backend/ld32
-b0+250 2 7 22 9 45 vs.compiler-utils/dsl-list6
-b0+252 2 9 28 9 44 vs.wasm.backend/ld32
-b0+282 2 7 22 9 45 vs.compiler-utils/dsl-list6
-b0+300 2 6 5 9 46
-b0+304 0 0 0 0 0
-b0+305 2 5 13 5 44 vs.wasm.backend/d-host-operand
-b0+319 2 5 3 9 47
-b0+321 2 6 5 9 46
-b0+327 2 7 75 7 87 vs.wasm.backend/ld32
-b0+360 2 7 53 7 99 vs.compiler-utils/dsl-list3
-b0+378 2 7 22 9 45 vs.compiler-utils/dsl-list6
-b0+380 2 8 34 8 47 vs.wasm.backend/ld32
-b0+413 2 8 28 8 54 vs.wasm.backend/ld32
-b0+786 2 7 22 9 45 vs.compiler-utils/dsl-list6
-b0+788 2 9 28 9 44 vs.wasm.backend/ld32
-b0+1159 2 7 22 9 45 vs.compiler-utils/dsl-list6
-b0+1177 2 6 5 9 46
-b0+1181 0 0 0 0 0
+b0+126 2 7 22 9 45
+b0+132 2 7 53 7 99
+b0+134 2 7 75 7 87 vs.wasm.backend/ld32
+b0+167 2 7 53 7 99
+b0+179 2 8 34 8 47 vs.wasm.backend/ld32
+b0+212 2 8 28 8 54 vs.wasm.backend/ld32
+b0+244 2 9 28 9 44 vs.wasm.backend/ld32
+b0+274 2 7 22 9 45
+b0+278 2 6 5 9 46 vs.wasm.backend/slab-guard-form
+b0+462 0 0 0 0 0
+b0+463 2 5 13 5 44 vs.wasm.backend/d-host-operand
+b0+477 2 5 3 9 47
+b0+479 2 7 22 9 45
+b0+485 2 7 53 7 99
+b0+487 2 7 75 7 87 vs.wasm.backend/ld32
+b0+520 2 7 53 7 99
+b0+532 2 8 34 8 47 vs.wasm.backend/ld32
+b0+565 2 8 28 8 54 vs.wasm.backend/ld32
+b0+938 2 9 28 9 44 vs.wasm.backend/ld32
+b0+1309 2 7 22 9 45
+b0+1313 2 6 5 9 46 vs.wasm.backend/slab-guard-form
+b0+1497 0 0 0 0 0

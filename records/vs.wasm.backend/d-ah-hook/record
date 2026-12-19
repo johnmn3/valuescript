@@ -1,29 +1,30 @@
 vs-record 1
 name vs.wasm.backend/d-ah-hook
 source src/vs/wasm/backend.vs
-span sha256:4e60f34687551170765fb7883377be365f4cbbdb016d2e27e0fd630b9c2d491c 641
-module fn fn.wasm sha256:f917b8654775efc0d16115a66df7921801e7fbae182dc2e140d1551743431952 1262 kind=1
+span sha256:e80756638be61a307bbd63ee5d8140e48dbd7f809b3df400242c68fb01f0bfed 1041
+module fn fn.wasm sha256:e23f2662b57cff6d92ae1631e3261875f97cc06d6289453eaf54bc16a593b8b7 1302 kind=1
 module meta meta.wasm sha256:9abd721cb19125d7190681856b0850074ab28b93de403cea3b7771aeaedad47a 1014 kind=0
-leaf fn 0 "vs.form-runtime/formNth"
+leaf fn 0 "vs.compiler-utils/pair-mt"
 leaf fn 1 "vs.jit-wasm/w5-hold-mt?"
 leaf fn 2 "vs.jit-wasm/w5-ah-cand-kind?"
-leaf fn 3 "vs.core/num-int"
+leaf fn 3 "vs.core/rt-addr"
 leaf fn 4 "vs.jit-wasm/w5-env-get"
 leaf fn 5 "vs.core/num-le"
-leaf fn 6 "vs.compiler-utils/form-nth"
-leaf fn 7 "vs.jit-wasm/w5-ah-base"
-leaf fn 8 "vs.core/num-sub"
-leaf fn 9 "vs.core/num-add"
-leaf fn 10 "l"
-leaf fn 11 "str"
-leaf fn 12 "vs.reader-host/sym"
-leaf fn 13 "vs.jit-wasm/w5-hold-fi"
-leaf fn 14 "vs.core/rt-flist1"
-leaf fn 15 "vs.wasm.backend/callee"
-leaf fn 16 "vs.compiler-utils/dsl-list*"
-leaf fn 17 "\x01wasm\x00local-tee"
-leaf fn 18 "vs.core/rt-flist3"
-leaf fn 19 "vs.core/rt-flist2"
+leaf fn 6 "\x01wasm\x00local-tee"
+leaf fn 7 "vs.compiler-utils/form-nth"
+leaf fn 8 "vs.jit-wasm/w5-ah-base"
+leaf fn 9 "vs.core/num-sub"
+leaf fn 10 "vs.core/num-add"
+leaf fn 11 "l"
+leaf fn 12 "str"
+leaf fn 13 "vs.reader-host/sym"
+leaf fn 14 "vs.compiler-utils/pair-form"
+leaf fn 15 "vs.jit-wasm/w5-hold-fi"
+leaf fn 16 "vs.compiler-utils/dsl-list1"
+leaf fn 17 "vs.wasm.backend/callee"
+leaf fn 18 "vs.compiler-utils/dsl-list*"
+leaf fn 19 "vs.compiler-utils/dsl-list3"
+leaf fn 20 "vs.compiler-utils/pair"
 leaf meta 0 "vs.wasm.backend/d-ah-hook"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,10 +45,6 @@ leaf meta 16 "list"
 leaf meta 17 "zipmap"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/pair
-inline vs.compiler-utils/pair-form
-inline vs.compiler-utils/pair-mt
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-hold-form
 inline vs.wasm.backend/lsym

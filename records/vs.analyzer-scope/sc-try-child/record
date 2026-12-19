@@ -2,16 +2,17 @@ vs-record 1
 name vs.analyzer-scope/sc-try-child
 source src/vs/analyzer_scope.vs
 span sha256:ce7ee08dd0be472c86f1ae11abbb46c03e85ae43d21f2624c797b1d1d8b70cbc 99
-module fn fn.wasm sha256:9c9f76826d3f478b5638f6927867f6a66ff5de16d79935a8c9159cc81f517d09 1606 kind=1
+module fn fn.wasm sha256:30e04c7c2d12eeff0de66e0809c203801545094862b1296362db524a5175cd31 2149 kind=1
 module meta meta.wasm sha256:f738ba9bbadc24429766c16faf8efd253f2d1766a83284cf4ba219e8ef38d1d5 689 kind=0
 leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "sc: not a Scope (no SFRAME)"
-leaf fn 3 "ex-info"
-leaf fn 4 "throw-error"
-leaf fn 5 "vs.analyzer-scope/-SFRAME-TK"
-leaf fn 6 "lookup-value"
-leaf fn 7 "vs.analyzer-scope/frame-create"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "sc: not a Scope (no SFRAME)"
+leaf fn 4 "ex-info"
+leaf fn 5 "throw-error"
+leaf fn 6 "vs.analyzer-scope/-SFRAME-TK"
+leaf fn 7 "lookup-value"
+leaf fn 8 "vs.analyzer-scope/frame-create"
 leaf meta 0 "vs.analyzer-scope/sc-try-child"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-w6-emit-host-operand-unboxed
 source src/vs/wasm/backend.vs
 span sha256:eb3752dea4eaa4000e40cd766558b0edb2fae947ab2171c90044b1b43aedb0ed 662
-module fn fn.wasm sha256:aecdc043915efe27450b81c1a3d1261a7c17d0c5a9980241b015d1c38a01dc5f 958 kind=1
+module fn fn.wasm sha256:bf7f954e1cf1382a68d7e789fc312126c24f5bdd1fd9ee0a1646a5e3ef84051d 972 kind=1
 module meta meta.wasm sha256:e0f676480293dfa29a4eff90f4d4771233beae22b9dc9451036ede626a1cc99f 1004 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
@@ -10,16 +10,16 @@ leaf fn 2 "vs.core/num-add"
 leaf fn 3 "vs.core/num-ge"
 leaf fn 4 "vs.wasm.backend/d-host-operand-c"
 leaf fn 5 "vs.wasm.backend/unbox-int-form"
-leaf fn 6 "\x01wasm\x00i32-load"
-leaf fn 7 "vs.core/rt-flist2"
-leaf fn 8 "\x01wasm\x00="
-leaf fn 9 "vs.core/rt-flist3"
-leaf fn 10 "\x02:offset"
-leaf fn 11 "vs.core/rt-flist4"
-leaf fn 12 "\x01wasm\x00if"
-leaf fn 13 "\x02:-"
-leaf fn 14 "\x02:i32"
-leaf fn 15 "vs.core/rt-flist6"
+leaf fn 6 "\x01wasm\x00if"
+leaf fn 7 "\x02:-"
+leaf fn 8 "\x02:i32"
+leaf fn 9 "\x01wasm\x00="
+leaf fn 10 "\x01wasm\x00i32-load"
+leaf fn 11 "vs.compiler-utils/dsl-list2"
+leaf fn 12 "vs.compiler-utils/dsl-list3"
+leaf fn 13 "\x02:offset"
+leaf fn 14 "vs.compiler-utils/dsl-list4"
+leaf fn 15 "vs.compiler-utils/dsl-list6"
 leaf meta 0 "vs.wasm.backend/d-w6-emit-host-operand-unboxed"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -39,10 +39,6 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list2
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/dsl-list4
-inline vs.compiler-utils/dsl-list6
 inline vs.wasm.backend/cx-mb
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 layout value

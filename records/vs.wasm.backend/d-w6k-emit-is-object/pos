@@ -1,50 +1,52 @@
 == fn
 vs-pos 1 relative
-b0+39 2 5 11 5 21 vs.wasm.backend/w6k-s
-b0+71 2 5 3 17 139
-b0+73 2 6 28 6 108 vs.compiler-utils/dsl-list6
-b0+137 2 6 12 6 157 vs.compiler-utils/form-concat
-b0+139 2 6 109 6 156 vs.compiler-utils/dsl-list3
-b0+167 2 6 12 6 157 vs.compiler-utils/form-concat
-b0+1541 2 5 3 17 139
-b0+1543 2 7 16 8 141
-b0+1556 2 7 31 7 63
-b0+1570 2 7 16 8 141
-b0+1607 2 8 22 8 46
-b0+1640 2 8 27 8 45 vs.compiler-utils/form-count
-b0+1646 2 8 22 8 46
-b0+1730 2 8 18 8 140
-b0+1737 2 8 93 8 133
-b0+1739 2 8 114 8 132 vs.compiler-utils/form-nth
-b0+1778 2 8 93 8 133
-b0+1782 2 8 62 8 134 vs.compiler-utils/dsl-list3
-b0+1794 2 8 18 8 140
-b0+1828 2 7 16 8 141
-b0+1829 2 5 3 17 139
-b0+1831 2 10 108 10 126 vs.wasm.backend/d-w6k-emit-lo
-b0+1873 2 10 82 10 127 vs.compiler-utils/dsl-list2
-b0+1883 2 10 48 10 128 vs.compiler-utils/dsl-list3
-b0+1895 2 10 21 11 55 vs.compiler-utils/dsl-list3
-b0+1897 2 11 27 11 54 vs.wasm.backend/d-w6k-emit-coll-root-p
-b0+1991 2 10 21 11 55 vs.compiler-utils/dsl-list3
-b0+2003 2 9 15 12 44 vs.compiler-utils/dsl-list3
-b0+2005 2 12 21 12 43
-b0+2011 2 9 15 12 44 vs.compiler-utils/dsl-list3
-b0+2023 2 5 3 17 139
-b0+2025 2 13 37 13 83 vs.wasm.backend/d-w6k-emit-operand-to-scratch
-b0+2085 2 13 14 17 127 vs.compiler-utils/dsl-list3
-b0+2087 2 14 39 14 49 vs.wasm.backend/cx-mb
-b0+2097 2 14 24 14 50
-b0+2101 2 14 12 17 126 vs.wasm.backend/call-fi
-b0+2103 2 15 66 15 94 vs.compiler-utils/dsl-list2
-b0+2111 2 15 35 17 124 vs.compiler-utils/dsl-list6
-b0+2113 2 17 59 17 83
-b0+2119 2 17 28 17 123 vs.compiler-utils/dsl-list6
-b0+2121 2 17 84 17 116 vs.compiler-utils/dsl-list1
-b0+2127 2 17 28 17 123 vs.compiler-utils/dsl-list6
-b0+2145 2 15 35 17 124 vs.compiler-utils/dsl-list6
-b0+2165 2 15 21 17 125 vs.compiler-utils/dsl-list1
-b0+2173 2 14 12 17 126 vs.wasm.backend/call-fi
-b0+2189 2 13 14 17 127 vs.compiler-utils/dsl-list3
-b0+2201 2 13 5 17 138 vs.compiler-utils/pair
-b0+2219 0 0 0 0 0
+b0+31 2 5 11 5 21 vs.wasm.backend/w6k-s
+b0+63 2 5 3 17 139
+b0+65 2 6 28 6 108
+b0+129 2 6 109 6 156
+b0+157 2 6 12 6 157
+b0+161 2 5 3 17 139
+b0+163 2 7 16 8 141
+b0+176 2 7 31 7 63 vs.wasm.backend/d-w6k-emit-lo-eq
+b0+361 2 7 16 8 141
+b0+398 2 8 22 8 46
+b0+431 2 8 27 8 45
+b0+437 2 8 22 8 46
+b0+521 2 8 18 8 140
+b0+528 2 8 62 8 134
+b0+532 2 8 114 8 132
+b0+571 2 8 93 8 133 vs.wasm.backend/d-w6k-emit-lo-eq
+b0+1335 2 8 62 8 134
+b0+1339 2 8 18 8 140
+b0+1373 2 7 16 8 141
+b0+1374 2 5 3 17 139
+b0+1376 2 9 15 12 44
+b0+1378 2 10 21 11 55
+b0+1380 2 10 48 10 128
+b0+1384 2 10 82 10 127
+b0+1386 2 10 108 10 126 vs.wasm.backend/d-w6k-emit-lo
+b0+1424 2 10 82 10 127
+b0+1428 2 10 48 10 128
+b0+1432 2 11 27 11 54
+b0+1438 2 10 21 11 55
+b0+1442 2 12 21 12 43 vs.wasm.backend/d-w6k-emit-node-p
+b0+1562 2 9 15 12 44
+b0+1566 2 5 3 17 139
+b0+1568 2 13 14 17 127
+b0+1570 2 13 37 13 83 vs.wasm.backend/d-w6k-emit-operand-to-scratch
+b0+1622 2 14 39 14 49 vs.wasm.backend/cx-mb
+b0+1632 2 14 24 14 50
+b0+1636 2 14 12 17 126 vs.wasm.backend/call-fi
+b0+1638 2 15 35 17 124
+b0+1644 2 15 66 15 94
+b0+1652 2 15 35 17 124
+b0+1656 2 17 28 17 123
+b0+1662 2 17 59 17 83 vs.wasm.backend/d-w6k-emit-handle-p
+b0+1858 2 17 84 17 116
+b0+1864 2 17 28 17 123
+b0+1870 2 15 35 17 124
+b0+1874 2 15 21 17 125
+b0+1878 2 14 12 17 126 vs.wasm.backend/call-fi
+b0+1894 2 13 14 17 127
+b0+1898 2 13 5 17 138
+b0+1908 0 0 0 0 0

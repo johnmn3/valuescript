@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-compare
 source src/vs/wasm/backend.vs
 span sha256:d7b22ac1a1ab13bed69c281c5819ef96735e6ae1572d009f628f36acc9982b87 379
-module fn fn.wasm sha256:34d6668c1fa072a467ca40b801cbf206150eaca526b05a36efabde3a01452715 1952 kind=1
+module fn fn.wasm sha256:3309d7efff66c4f092fe7949853bb18ea1f36972f016f7438d8179dc69adf782 1952 kind=1
 module meta meta.wasm sha256:e87a3ae672b4e94e2f110d19ea2066dd4f8a29184ef343b6103c7bbe6c4d67b2 983 kind=0
 leaf fn 0 "<"
 leaf fn 1 "vs.core/rt-lng-bits"
@@ -13,7 +13,7 @@ leaf fn 5 "\x01wasm\x00>"
 leaf fn 6 "<="
 leaf fn 7 "\x01wasm\x00<="
 leaf fn 8 "\x01wasm\x00>="
-leaf fn 9 "vs.core/rt-flist3"
+leaf fn 9 "vs.compiler-utils/dsl-list3"
 leaf meta 0 "vs.wasm.backend/d-emit-compare"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,7 +33,6 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list3
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-flist3"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

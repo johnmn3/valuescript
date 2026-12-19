@@ -2,17 +2,18 @@ vs-record 1
 name vs.wasm.backend/d-emit-idx
 source src/vs/wasm/backend.vs
 span sha256:ab56cbcbcdb6e38b840709a2c27114d96ded55a36d6b4df20f709841c2416dd7 277
-module fn fn.wasm sha256:70b39a6948f87e57282adee11980b649fdd4e8b73d5ce017aaff19b57d6da1e3 1275 kind=1
+module fn fn.wasm sha256:f0bc8c283afbb86b7bffee4aa385e171341f767be744d5dec57ed851b18d831d 1287 kind=1
 module meta meta.wasm sha256:929f5c4dcb38e0a1a51d9ecc0fd8ea6c4deeaffabace3c88cc9648ff5c460c1c 809 kind=0
 leaf fn 0 "vs.jit-wasm/w5-value-mt"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
-leaf fn 3 "vs.jit-wasm/w5-rung-type?"
-leaf fn 4 "vs.wasm.backend/d-emit-rung"
-leaf fn 5 "vs.core/rt-flist2"
-leaf fn 6 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 7 "vs.form-runtime/formNth"
-leaf fn 8 "\x01wasm\x00i32-trunc-f64-s"
+leaf fn 3 "\x01wasm\x00i32-trunc-f64-s"
+leaf fn 4 "vs.jit-wasm/w5-rung-type?"
+leaf fn 5 "vs.wasm.backend/d-emit-rung"
+leaf fn 6 "vs.compiler-utils/pair"
+leaf fn 7 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 8 "vs.compiler-utils/pair-form"
+leaf fn 9 "vs.compiler-utils/dsl-list2"
 leaf meta 0 "vs.wasm.backend/d-emit-idx"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,8 +33,6 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list2
-inline vs.compiler-utils/pair-form
 inline vs.wasm.backend/d-emit-as
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 layout value

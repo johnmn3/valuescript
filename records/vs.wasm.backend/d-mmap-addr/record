@@ -2,19 +2,19 @@ vs-record 1
 name vs.wasm.backend/d-mmap-addr
 source src/vs/wasm/backend.vs
 span sha256:7eeaf3ac31956c6a6f89564a103ba8b8812dda8a88d3554e92c1aca1db474712 173
-module fn fn.wasm sha256:285af79ebead7d34c5fef89765748c8d6a24f983702eed4e68aeb0830d2c1c8a 744 kind=1
+module fn fn.wasm sha256:1d1157a2f5b046c1e555fb53ee1d0ac98aeb07ae00e70aeab908e69b4c340271 758 kind=1
 module meta meta.wasm sha256:a29cb81b035c3371998c452e99d1aa876cdb0dc7b6cc77ead61107ca2dcf7f0a 743 kind=0
-leaf fn 0 "\x01wasm\x00bit-xor"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/rt-flist3"
+leaf fn 0 "\x01wasm\x00if"
+leaf fn 1 "\x02:-"
+leaf fn 2 "\x02:i32"
 leaf fn 3 "\x01wasm\x00<u"
-leaf fn 4 "\x01wasm\x00i32-load"
-leaf fn 5 "\x02:offset"
-leaf fn 6 "vs.core/rt-flist4"
-leaf fn 7 "\x01wasm\x00if"
-leaf fn 8 "\x02:-"
-leaf fn 9 "\x02:i32"
-leaf fn 10 "vs.core/rt-flist6"
+leaf fn 4 "\x01wasm\x00bit-xor"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.compiler-utils/dsl-list3"
+leaf fn 7 "\x01wasm\x00i32-load"
+leaf fn 8 "\x02:offset"
+leaf fn 9 "vs.compiler-utils/dsl-list4"
+leaf fn 10 "vs.compiler-utils/dsl-list6"
 leaf meta 0 "vs.wasm.backend/d-mmap-addr"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -32,9 +32,6 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/dsl-list4
-inline vs.compiler-utils/dsl-list6
 inline vs.wasm.backend/int-form
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist6"]]]]]
 layout none

@@ -2,14 +2,14 @@ vs-record 1
 name vs.wasm.backend/f64-form
 source src/vs/wasm/backend.vs
 span sha256:3199b05ea26d63b49e0c72437b0776c8f152f42765a4a97e40cc2d55d78968bb 719
-module fn fn.wasm sha256:8d29860a05fb8d5bb8505d7d4af0e3c193e8f630e72e055352d4085d5d4c5b6b 812 kind=1
+module fn fn.wasm sha256:a57625726dc0a0494bc845b8e2c355ebdd494adec5975c7967f94acff4944d8b 822 kind=1
 module meta meta.wasm sha256:398205f690f5d4e090f22a8d348ae4bd3cebd68ec9bf07dd3fc58be5ba5450b7 1194 kind=0
 leaf fn 0 "str"
 leaf fn 1 "NaN"
 leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "\x01wasm\x00f64-const"
 leaf fn 4 "nan"
-leaf fn 5 "vs.core/rt-flist2"
+leaf fn 5 "vs.compiler-utils/dsl-list2"
 leaf fn 6 "Infinity"
 leaf fn 7 "inf"
 leaf fn 8 "-Infinity"
@@ -32,7 +32,6 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list2
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

@@ -2,14 +2,14 @@ vs-record 1
 name vs.wasm.backend/slab-end
 source src/vs/wasm/backend.vs
 span sha256:b10679252b403c0f728b5b777956049966452ebcc57cf45fbe30630a9bfba429 262
-module fn fn.wasm sha256:36e72a6a5e0c8c728a45a76d14e47fbca12ad7e6c945573f84ece82da55f1223 649 kind=1
+module fn fn.wasm sha256:53c5de4b58a4397ec5d9b199139e3cd2340e5a9a388aaeb578ff361f45d1578f 657 kind=1
 module meta meta.wasm sha256:34b5729e7025cddd5eb4f09e40e1383d3944c8093b14ec447106ad4c499ef963 858 kind=0
-leaf fn 0 "\x01wasm\x00memory-size"
-leaf fn 1 "vs.core/rt-flist1"
-leaf fn 2 "\x01wasm\x00bit-xor"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/rt-flist3"
-leaf fn 5 "\x01wasm\x00*"
+leaf fn 0 "\x01wasm\x00*"
+leaf fn 1 "\x01wasm\x00memory-size"
+leaf fn 2 "vs.compiler-utils/dsl-list1"
+leaf fn 3 "\x01wasm\x00bit-xor"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.compiler-utils/dsl-list3"
 leaf meta 0 "vs.wasm.backend/slab-end"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,8 +26,6 @@ leaf meta 12 "list"
 leaf meta 13 "zipmap"
 leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list1
-inline vs.compiler-utils/dsl-list3
 inline vs.wasm.backend/int-form
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-flist3"]]]]
 layout none

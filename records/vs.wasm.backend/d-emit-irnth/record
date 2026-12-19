@@ -2,22 +2,35 @@ vs-record 1
 name vs.wasm.backend/d-emit-irnth
 source src/vs/wasm/backend.vs
 span sha256:627f249221d2779deb6649da8708648ec48701f1312da8ab23047e3b7cd16ef4 348
-module fn fn.wasm sha256:f61ca8a39b9c8b70f485f9e76125ce022d26cae1d3883699694215874c5b0d7f 891 kind=1
+module fn fn.wasm sha256:32bc037af8ea22e4f167ee80488b9eabf25460e301e4c3458533ad7b1195ec17 2012 kind=1
 module meta meta.wasm sha256:46726c6971d17a88fc54bc64bcfb84503f429622da3976aa51961a85a59f9fdc 874 kind=0
-leaf fn 0 "args"
-leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.wasm.backend/d-host-operand-c"
-leaf fn 3 "vs.wasm.backend/d-emit-idx"
-leaf fn 4 "\x01wasm\x00+"
-leaf fn 5 "vs.core/rt-flist3"
-leaf fn 6 "\x01wasm\x00*"
-leaf fn 7 "\x01wasm\x00i32-load"
-leaf fn 8 "vs.core/rt-flist2"
-leaf fn 9 "\x02:offset"
-leaf fn 10 "vs.core/rt-flist4"
-leaf fn 11 "vs.wasm.backend/slab-guard-form"
-leaf fn 12 "vs.wasm.backend/host-type"
-leaf fn 13 "lookup-value"
+leaf fn 0 "vs.wasm.backend/d-host-operand-c"
+leaf fn 1 "vs.jit-wasm/w5-value-mt"
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "\x01wasm\x00i32-trunc-f64-s"
+leaf fn 5 "vs.jit-wasm/w5-rung-type?"
+leaf fn 6 "vs.wasm.backend/d-emit-rung"
+leaf fn 7 "vs.compiler-utils/pair"
+leaf fn 8 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 9 "vs.compiler-utils/pair-form"
+leaf fn 10 "vs.compiler-utils/dsl-list2"
+leaf fn 11 "\x01wasm\x00+"
+leaf fn 12 "vs.compiler-utils/dsl-list3"
+leaf fn 13 "\x01wasm\x00*"
+leaf fn 14 "\x01wasm\x00i32-load"
+leaf fn 15 "\x02:offset"
+leaf fn 16 "vs.compiler-utils/dsl-list4"
+leaf fn 17 "\x01wasm\x00if"
+leaf fn 18 "\x02:-"
+leaf fn 19 "\x02:i32"
+leaf fn 20 "\x01wasm\x00>=u"
+leaf fn 21 "\x01wasm\x00memory-size"
+leaf fn 22 "vs.compiler-utils/dsl-list1"
+leaf fn 23 "\x01wasm\x00bit-xor"
+leaf fn 24 "vs.compiler-utils/dsl-list6"
+leaf fn 25 "vs.wasm.backend/host-type"
+leaf fn 26 "lookup-value"
 leaf meta 0 "vs.wasm.backend/d-emit-irnth"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,11 +50,11 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/pair
-inline vs.jit-wasm/call-arg
+inline vs.wasm.backend/d-emit-idx
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/elem-addr-form
 inline vs.wasm.backend/ld32
+inline vs.wasm.backend/slab-guard-form
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist2"]]]]]
 layout value
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

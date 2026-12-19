@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-pp-break
 source src/vs/core.vs
 span sha256:67c6bc8792efbae8e22a51b2a2f53a90a053a3f2f183a53552d9a668d7b12d70 973
-module fn fn.wasm sha256:46634922653163405ef3a9bb08363b879c866df2ac4125866e4091dbe49d5ec4 8071 kind=1
+module fn fn.wasm sha256:3feb7ada182042d530dbaf30eae7209382c918bd0652d4a38a307bf14b0ef6da 8069 kind=1
 module meta meta.wasm sha256:d747287d6e20958feb71b501a8d042ffa71defb35c4a443ebc96385794383289 715 kind=0
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 " "
@@ -20,7 +20,7 @@ leaf fn 12 "vs.core/prog-h-ea-alength"
 leaf fn 13 "vs.core/line-range?"
 leaf fn 14 " vs-line-range-count"
 leaf fn 15 "vs.core/prog-h-struct-call"
-leaf fn 16 "vs.core/rt-count"
+leaf fn 16 "vs.core/rt-cnt"
 leaf fn 17 "vs.core/num-add"
 leaf fn 18 "vs.core/rt-scat"
 leaf fn 19 "vs.core/rt-lng-bits"

@@ -1,80 +1,83 @@
 == fn
 vs-pos 1 relative
-b0+46 2 4 12 4 32
-b0+52 2 4 3 31 34
-b0+54 2 4 35 4 55 vs.jit-wasm/call-arg
-b0+99 2 4 3 31 34
-b0+101 2 4 61 4 71
-b0+111 2 4 3 31 34
-b0+113 2 5 12 5 33
-b0+121 2 5 9 5 39
-b0+501 2 5 5 31 33
-b0+503 2 7 83 7 110
-b0+518 2 7 50 7 111 vs.compiler-utils/dsl-list2
-b0+528 2 7 30 8 100 vs.wasm.backend/d-mmap-store-op
-b0+530 2 8 60 8 96 vs.wasm.backend/d-mmap-vals-raw
-b0+1862 2 8 47 8 99 vs.compiler-utils/form-nth
-b0+1874 2 7 30 8 100 vs.wasm.backend/d-mmap-store-op
-b0+3865 2 6 16 9 32 vs.compiler-utils/dsl-list3
-b0+3879 2 6 7 10 26 vs.compiler-utils/pair
-b0+3897 2 5 5 31 33
-b0+3898 2 11 41 11 51 vs.wasm.backend/cx-mb
-b0+3908 2 11 21 11 52
-b0+3912 2 11 15 11 53 vs.wasm.backend/lsym
-b0+3930 2 11 7 31 32
-b0+3932 2 11 59 11 75
-b0+3938 2 11 7 31 32
-b0+3940 2 12 16 12 45
-b0+3948 2 11 7 31 32
-b0+3950 2 12 49 12 62 vs.wasm.backend/rung-s
-b0+3998 2 11 7 31 32
-b0+4000 2 13 15 13 25
-b0+4096 2 11 7 31 32
-b0+4907 2 16 22 16 107 when
-b0+4997 2 16 59 16 105
-b0+4999 2 16 75 16 95 vs.jit-wasm/call-arg
-b0+5044 2 16 59 16 105
-b0+5055 2 16 31 16 106 vs.compiler-utils/dsl-list3
-b0+5067 2 16 22 16 107 when
-b0+5073 2 16 9 31 31
-b0+5075 2 17 62 17 98
-b0+5091 2 17 48 17 99 vs.compiler-utils/pair-form
-b0+5103 2 17 21 17 100 vs.compiler-utils/dsl-list3
-b0+5115 2 16 9 31 31
-b0+5117 2 18 50 18 70
-b0+5123 2 18 18 27 90 vs.compiler-utils/dsl-list6
-b0+5126 2 19 52 19 67
-b0+5132 2 19 32 22 105 vs.wasm.backend/d-mmap-store-op
-b0+5134 2 20 49 22 104
-b0+5224 2 21 51 21 100
-b0+5317 2 21 63 21 99 vs.compiler-utils/dsl-list2
-b0+5325 2 21 51 21 100
-b0+5326 2 20 49 22 104
-b0+5327 2 22 64 22 100 vs.wasm.backend/d-mmap-vals-raw
-b0+6659 2 22 51 22 103 vs.compiler-utils/form-nth
-b0+6671 2 20 49 22 104
-b0+6672 2 19 32 22 105 vs.wasm.backend/d-mmap-store-op
-b0+8663 2 18 18 27 90 vs.compiler-utils/dsl-list6
-b0+8666 2 23 88 23 104 vs.compiler-utils/dsl-list1
-b0+8672 2 23 72 26 125 vs.compiler-utils/form-concat
-b0+8674 2 24 88 26 124
-b0+8764 2 25 104 25 128
-b0+8777 2 25 90 25 129 vs.compiler-utils/dsl-list1
-b0+8785 2 24 88 26 124
-b0+8786 2 26 90 26 123
-b0+8800 2 24 88 26 124
-b0+8801 2 23 72 26 125 vs.compiler-utils/form-concat
-b0+10252 2 23 57 27 88 vs.wasm.backend/dcall-form
-b0+10254 2 27 74 27 87
-b0+10258 2 23 57 27 88 vs.wasm.backend/dcall-form
-b0+11013 2 23 32 27 89 vs.compiler-utils/dsl-list2
-b0+11023 2 18 18 27 90 vs.compiler-utils/dsl-list6
-b0+11045 2 16 9 31 31
-b0+11047 2 28 20 30 57
-b0+11137 2 29 22 29 63 vs.compiler-utils/dsl-list5
-b0+11153 2 28 20 30 57
-b0+11154 2 30 22 30 56 vs.compiler-utils/dsl-list4
-b0+11168 2 28 20 30 57
-b0+11169 2 28 11 31 30 vs.compiler-utils/pair
-b0+11191 2 5 5 31 33
-b0+11192 0 0 0 0 0
+b0+35 2 4 12 4 32
+b0+41 2 4 3 31 34
+b0+43 2 4 35 4 55
+b0+79 2 4 3 31 34
+b0+81 2 4 61 4 71
+b0+91 2 4 3 31 34
+b0+93 2 5 12 5 33
+b0+101 2 5 9 5 39
+b0+447 2 5 5 31 33
+b0+449 2 6 16 9 32
+b0+451 2 7 50 7 111
+b0+453 2 7 83 7 110
+b0+468 2 7 50 7 111
+b0+472 2 7 30 8 100 vs.wasm.backend/d-mmap-store-op
+b0+474 2 8 60 8 96 vs.wasm.backend/d-mmap-vals-raw
+b0+972 2 8 47 8 99
+b0+980 2 7 30 8 100 vs.wasm.backend/d-mmap-store-op
+b0+2801 2 6 16 9 32
+b0+2809 2 6 7 10 26
+b0+2819 2 5 5 31 33
+b0+2820 2 11 41 11 51 vs.wasm.backend/cx-mb
+b0+2830 2 11 21 11 52
+b0+2834 2 11 15 11 53 vs.wasm.backend/lsym
+b0+2852 2 11 7 31 32
+b0+2854 2 11 59 11 75
+b0+2860 2 11 7 31 32
+b0+2862 2 12 16 12 45
+b0+2870 2 11 7 31 32
+b0+2872 2 12 49 12 62 vs.wasm.backend/rung-s
+b0+2920 2 11 7 31 32
+b0+2922 2 13 15 13 25
+b0+3012 2 11 7 31 32
+b0+3755 2 16 22 16 107 when
+b0+3839 2 16 31 16 106
+b0+3843 2 16 59 16 105
+b0+3845 2 16 75 16 95
+b0+3881 2 16 59 16 105
+b0+3892 2 16 31 16 106
+b0+3896 2 16 22 16 107 when
+b0+3902 2 16 9 31 31
+b0+3904 2 17 21 17 100
+b0+3908 2 17 62 17 98
+b0+3924 2 17 48 17 99
+b0+3928 2 17 21 17 100
+b0+3932 2 16 9 31 31
+b0+3934 2 18 18 27 90
+b0+3940 2 18 50 18 70
+b0+3946 2 19 52 19 67 vs.wasm.backend/d-mmap-addr
+b0+4126 2 19 32 22 105 vs.wasm.backend/d-mmap-store-op
+b0+4128 2 20 49 22 104
+b0+4212 2 21 51 21 100
+b0+4299 2 21 63 21 99
+b0+4307 2 21 51 21 100
+b0+4308 2 20 49 22 104
+b0+4309 2 22 64 22 100 vs.wasm.backend/d-mmap-vals-raw
+b0+4807 2 22 51 22 103
+b0+4815 2 20 49 22 104
+b0+4816 2 19 32 22 105 vs.wasm.backend/d-mmap-store-op
+b0+6637 2 23 32 27 89
+b0+6639 2 23 88 23 104
+b0+6645 2 24 88 26 124
+b0+6729 2 25 104 25 128
+b0+6742 2 25 90 25 129
+b0+6746 2 24 88 26 124
+b0+6747 2 26 90 26 123
+b0+6761 2 24 88 26 124
+b0+6762 2 23 72 26 125
+b0+6766 2 23 57 27 88 vs.wasm.backend/dcall-form
+b0+6768 2 27 74 27 87
+b0+6772 2 23 57 27 88 vs.wasm.backend/dcall-form
+b0+6798 2 23 32 27 89
+b0+6802 2 18 18 27 90
+b0+6806 2 16 9 31 31
+b0+6808 2 28 20 30 57
+b0+6892 2 29 22 29 63
+b0+6908 2 28 20 30 57
+b0+6909 2 30 22 30 56
+b0+6923 2 28 20 30 57
+b0+6924 2 28 11 31 30
+b0+6934 2 5 5 31 33
+b0+6935 0 0 0 0 0

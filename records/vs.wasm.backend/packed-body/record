@@ -2,28 +2,28 @@ vs-record 1
 name vs.wasm.backend/packed-body
 source src/vs/wasm/backend.vs
 span sha256:38d5f0d45d478b30875860af7591aa71ae02fa3683e517e323190d7093b56802 1758
-module fn fn.wasm sha256:a7a561929487ac04d407422ae4e2b0bddebe78e35d22246aca80380673e52d8e 3478 kind=1
+module fn fn.wasm sha256:4e0c942bb905e78b0c0be54c64edd6eb8e194122f397555d7c13ee941a87d98f 3023 kind=1
 module meta meta.wasm sha256:0381ba2d701142deef9392e9daed7ecf86223e4737e74d8988fa35c348f3faaf 1405 kind=0
-leaf fn 0 "l"
-leaf fn 1 "str"
-leaf fn 2 "vs.reader-host/sym"
-leaf fn 3 "\x01wasm\x00i32-load"
-leaf fn 4 "vs.core/rt-flist2"
-leaf fn 5 "vs.wasm.backend/int-form"
-leaf fn 6 "\x01wasm\x00="
-leaf fn 7 "vs.core/rt-flist3"
-leaf fn 8 "vs.kernel-collections/reader_accum_new"
-leaf fn 9 "vs.kernel-collections/reader_accum_push"
+leaf fn 0 "\x01wasm\x00="
+leaf fn 1 "\x01wasm\x00i32-load"
+leaf fn 2 "l"
+leaf fn 3 "str"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "vs.compiler-utils/dsl-list2"
+leaf fn 6 "vs.wasm.backend/int-form"
+leaf fn 7 "vs.compiler-utils/dsl-list3"
+leaf fn 8 "vs.compiler-utils/acc"
+leaf fn 9 "vs.compiler-utils/acc+"
 leaf fn 10 "\x02:offset"
-leaf fn 11 "vs.form-runtime/makeList"
+leaf fn 11 "vs.compiler-utils/acc-list"
 leaf fn 12 "\x01entry"
 leaf fn 13 "vs.core/rt-lng-bits"
 leaf fn 14 "\x01wasm\x00if"
 leaf fn 15 "\x01wasm\x00bit-and"
 leaf fn 16 "\x01wasm\x00unreachable"
-leaf fn 17 "vs.core/rt-flist1"
+leaf fn 17 "vs.compiler-utils/dsl-list1"
 leaf fn 18 "\x01b"
-leaf fn 19 "vs.core/rt-flist4"
+leaf fn 19 "vs.compiler-utils/dsl-list4"
 leaf fn 20 "vs.core/num-lt"
 leaf fn 21 "vs.core/num-sub"
 leaf fn 22 "vs.core/num-double"
@@ -45,13 +45,6 @@ leaf meta 14 "zipmap"
 leaf meta 15 "list"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/acc
-inline vs.compiler-utils/acc+
-inline vs.compiler-utils/acc-list
-inline vs.compiler-utils/dsl-list1
-inline vs.compiler-utils/dsl-list2
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/dsl-list4
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/packed-arg
 type 1 [:all [t0 t1] [[:Arith :sub t0 :long t1]] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]]]

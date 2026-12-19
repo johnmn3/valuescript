@@ -2,21 +2,21 @@ vs-record 1
 name vs.analyzer-scope/nsc-add-js-module!
 source src/vs/analyzer_scope.vs
 span sha256:5a1d382b5eb80def411dd36eb3718c44e341615cdb0d476a37c994458d657e94 438
-module fn fn.wasm sha256:cdff7fc2b34c5da5233264105346fc22e589e5e030c2de1eb6e20c2eb1f45112 4339 kind=1
+module fn fn.wasm sha256:25d80cccdac8b066b25611c05787851baa2e20cb9f42840b46324419ba500f36 4853 kind=1
 module meta meta.wasm sha256:e584c3b843582c83b45d253778fdc21ad30c6dd435124856ca8c2eddb556b93f 753 kind=0
 leaf fn 0 "vs.analyzer-scope/ns-context-abs"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "nsc: not an NsContext (no NSCTX)"
-leaf fn 3 "ex-info"
-leaf fn 4 "throw-error"
-leaf fn 5 ""
-leaf fn 6 "vs.core/num-equals"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "nsc: not an NsContext (no NSCTX)"
+leaf fn 4 "ex-info"
+leaf fn 5 "throw-error"
+leaf fn 6 ""
 leaf fn 7 "vs.analyzer-scope/-NSMOD-TK"
 leaf fn 8 "lookup-value"
 leaf fn 9 "vs.analyzer-scope/frame-create"
-leaf fn 10 "vs.core/rt-lng-bits"
-leaf fn 11 "vs.analyzer-scope/-FORM-LIST-TK"
-leaf fn 12 "vs.core/num-add"
+leaf fn 10 "vs.analyzer-scope/-FORM-LIST-TK"
+leaf fn 11 "vs.core/num-add"
+leaf fn 12 "vs.core/num-lt"
 leaf fn 13 "vs.analyzer-scope/-map-put"
 leaf fn 14 "vs.analyzer-scope/register-refers"
 leaf fn 15 "vs.core/rt-drop-own"

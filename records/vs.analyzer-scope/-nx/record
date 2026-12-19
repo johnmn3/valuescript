@@ -1,14 +1,15 @@
 vs-record 1
 name vs.analyzer-scope/-nx
 source src/vs/analyzer_scope.vs
-span sha256:ee7f192621859c11c0e05930322fdf51476da272ec944f9e8dafcbf7428688e1 141
-module fn fn.wasm sha256:78327ab8b93fe7152264b78b7eea50fd2d5913ada1a417e50e9ef8efe23b10ad 597 kind=1
+span sha256:f8d2d2e1f64845e3108361af19d4e33ba06aab14d564c92f4d7dcf2da0f365cf 142
+module fn fn.wasm sha256:288bf49ba3c53d4a0d5245c37e2ee6fd995782a6baaa88159abbb059c53d0643 883 kind=1
 module meta meta.wasm sha256:a94083e4373dc683fee06da2cbcb5c932d5bf58d5297ca3069e0bd087254555b 657 kind=0
 leaf fn 0 "vs.analyzer-scope/ns-context-abs"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "nsc: not an NsContext (no NSCTX)"
-leaf fn 3 "ex-info"
-leaf fn 4 "throw-error"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "nsc: not an NsContext (no NSCTX)"
+leaf fn 4 "ex-info"
+leaf fn 5 "throw-error"
 leaf meta 0 "vs.analyzer-scope/-nx"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/mmc_reader
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:7e1f24ffa01723ee41128f3775d3eeaec522bfe2231ca6c3538e776f9ccd6f9e 630
-module kbody k1.body sha256:5e7b365c03e3ff009a663a230aac7522a4027ceb5c825b4bcf7e1b7d73810788 214 mode=k1
+module kbody k1.body sha256:d1dd8f29beac454118cc5c1eae55cd40c23508a6a0930700e941423ccc5e4e91 214 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

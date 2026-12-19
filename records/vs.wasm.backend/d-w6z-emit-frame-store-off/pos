@@ -5,10 +5,12 @@ b0+37 2 4 21 4 51
 b0+41 2 4 18 4 54
 b0+49 2 4 12 4 55 vs.wasm.backend/lsym
 b0+67 2 4 3 6 82
-b0+69 2 5 60 5 88 vs.wasm.backend/d-host-operand
-b0+83 2 5 27 5 89 vs.compiler-utils/dsl-list3
-b0+95 2 5 5 6 81 vs.compiler-utils/dsl-list3
-b0+97 2 6 36 6 68 vs.compiler-utils/dsl-list2
-b0+105 2 6 11 6 80 vs.compiler-utils/dsl-list3
-b0+123 2 5 5 6 81 vs.compiler-utils/dsl-list3
-b0+135 0 0 0 0 0
+b0+69 2 5 5 6 81
+b0+71 2 5 27 5 89
+b0+75 2 5 60 5 88 vs.wasm.backend/d-host-operand
+b0+89 2 5 27 5 89
+b0+93 2 6 11 6 80
+b0+95 2 6 36 6 68
+b0+103 2 6 11 6 80
+b0+115 2 5 5 6 81
+b0+119 0 0 0 0 0

@@ -2,13 +2,14 @@ vs-record 1
 name vs.analyzer-scope/nsc-set-meta!
 source src/vs/analyzer_scope.vs
 span sha256:df3aaf73cab3b9d7faf7d720e3865c758dc9774920ebed266f7f166592a88c5a 73
-module fn fn.wasm sha256:69b544bf7a11b13039686c82e414db4c31d1a54e7278f7b33ae295a867dd26fb 702 kind=1
+module fn fn.wasm sha256:148017586c299b3ada70f3c4d88eaa7243186cc274794e30923ac42d1c49dd3a 988 kind=1
 module meta meta.wasm sha256:65da02af5ebac3d628e330a97a51b76e21631fae71c5fbfe87fa66c2fca87549 689 kind=0
 leaf fn 0 "vs.analyzer-scope/ns-context-abs"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "nsc: not an NsContext (no NSCTX)"
-leaf fn 3 "ex-info"
-leaf fn 4 "throw-error"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "nsc: not an NsContext (no NSCTX)"
+leaf fn 4 "ex-info"
+leaf fn 5 "throw-error"
 leaf meta 0 "vs.analyzer-scope/nsc-set-meta!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"

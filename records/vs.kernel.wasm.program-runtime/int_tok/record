@@ -1,8 +1,8 @@
 vs-record 1
 name vs.kernel.wasm.program-runtime/int_tok
 source src/vs/kernel/wasm/program_runtime.vs
-span sha256:c26c5012cedc7d4955a2a68fe7205d02d01b2b820b6caa8ce4493dc74f761c95 1837
-module kbody k1.body sha256:5f021e833f5eb50c0618f3f6356d146c394a757aff357f0016fe8c0249d42687 289 mode=k1
+span sha256:f7fba11306a79e31d596e2522d3f6441be1b1539b4edf72122bb69b18d00a4aa 2913
+module kbody k1.body sha256:2408f1b7c82239ca3fa5f5921166d4e3bcc7fc0bcef77d4fe79975aa26413626 303 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 69b9c0351eaaff28678bd96fcdb9e5123e08ec84cda3e5cfbd43b2b45902397c

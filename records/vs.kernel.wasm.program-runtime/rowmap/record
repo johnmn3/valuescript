@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rowmap
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:45bcb9e9ac89b9dd0f3af78afc1d00b29132ad8550cc31fb2ab2abdfceee79d9 3109
-module kbody k1.body sha256:c04cc11eaf44b6905c1ab7c847973e4ad2e52bb814b367396ea215630e40fe8b 795 mode=k1
+module kbody k1.body sha256:8a5f99bd354b2a3b0e71c8264b6cddb1438eec46345528ffff2478bf84d8ed2c 795 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-row-map"
 layout kernel

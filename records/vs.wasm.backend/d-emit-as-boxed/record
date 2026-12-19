@@ -2,28 +2,29 @@ vs-record 1
 name vs.wasm.backend/d-emit-as-boxed
 source src/vs/wasm/backend.vs
 span sha256:77be1a07be435aa0b7d99901a93b3947b40de6a69e728343cdbbcab8cb90cce6 761
-module fn fn.wasm sha256:1a4da556d731cc542f7832bd3f7ad0a73f2713d457633423bba3557a732952bc 2241 kind=1
+module fn fn.wasm sha256:7dd3fddf3eac94ca80dc42dd87fc5dee12852f4f2c3fcd18e0a905347e985c84 2275 kind=1
 module meta meta.wasm sha256:558b43a4e0d3623130bf3db28c5cf33f3b01c011cbe404bdfd1723edd301d240 807 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.wasm.backend/d-emit-typed"
-leaf fn 2 "vs.form-runtime/formNth"
-leaf fn 3 "vs.jit-wasm/w5-rung-type?"
-leaf fn 4 "w5-emit-as-boxed"
-leaf fn 5 "vs.jit-wasm/w5-unboxed-refuse!"
-leaf fn 6 "vs.jit-wasm/boolbox-abi"
-leaf fn 7 "vs.wasm.backend/host-type"
-leaf fn 8 "lookup-value"
-leaf fn 9 "vs.core/num-equals"
-leaf fn 10 "vs.core/rt-lng-bits"
-leaf fn 11 "vs.jit-wasm/w5-nilbool-kind"
-leaf fn 12 "vs.core/num-gt"
-leaf fn 13 "vs.jit-wasm/boxnil-fi"
-leaf fn 14 "vs.jit-wasm/boxbool-fi"
-leaf fn 15 "vs.core/rt-flist1"
-leaf fn 16 "vs.wasm.backend/callee"
-leaf fn 17 "vs.compiler-utils/dsl-list*"
-leaf fn 18 "vs.core/rt-flist2"
-leaf fn 19 "vs.wasm.backend/d-coerce"
+leaf fn 2 "vs.compiler-utils/pair-form"
+leaf fn 3 "vs.compiler-utils/pair-mt"
+leaf fn 4 "vs.jit-wasm/w5-rung-type?"
+leaf fn 5 "w5-emit-as-boxed"
+leaf fn 6 "vs.jit-wasm/w5-unboxed-refuse!"
+leaf fn 7 "vs.jit-wasm/boolbox-abi"
+leaf fn 8 "vs.wasm.backend/host-type"
+leaf fn 9 "lookup-value"
+leaf fn 10 "vs.core/num-equals"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.jit-wasm/w5-nilbool-kind"
+leaf fn 13 "vs.core/num-gt"
+leaf fn 14 "vs.jit-wasm/boxnil-fi"
+leaf fn 15 "vs.jit-wasm/boxbool-fi"
+leaf fn 16 "vs.compiler-utils/dsl-list1"
+leaf fn 17 "vs.wasm.backend/callee"
+leaf fn 18 "vs.compiler-utils/dsl-list*"
+leaf fn 19 "vs.compiler-utils/pair"
+leaf fn 20 "vs.wasm.backend/d-coerce"
 leaf meta 0 "vs.wasm.backend/d-emit-as-boxed"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -44,9 +45,6 @@ leaf meta 16 "list"
 leaf meta 17 "zipmap"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/pair
-inline vs.compiler-utils/pair-form
-inline vs.compiler-utils/pair-mt
 inline vs.wasm.backend/canon-box-form
 inline vs.wasm.backend/cx-mb
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] :long] [:any [:no-summary "vs.core/rt-flist2"]]]]]

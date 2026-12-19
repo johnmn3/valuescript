@@ -2,27 +2,27 @@ vs-record 1
 name vs.wasm.backend/d-f64box-test
 source src/vs/wasm/backend.vs
 span sha256:ba081161a708f89cb20f125ba7edc8df0ced3805ae5b3213b436a808ec91616e 1062
-module fn fn.wasm sha256:7262c955b56c845b2e32e87347d59156bbc1d8627d55b4a513ddf1c06308e71a 1500 kind=1
+module fn fn.wasm sha256:200c79177cd763f44b0c15b37e7c8f4abe3ee547cab50895b0ff4009dcdeb8eb 1462 kind=1
 module meta meta.wasm sha256:973fcb8342b337a40814f1b985edf7bbb333a1b5940ee46675c84a4762e0bd3c 891 kind=0
-leaf fn 0 "\x01wasm\x00bit-xor"
-leaf fn 1 "vs.core/rt-lng-bits"
-leaf fn 2 "vs.core/rt-flist3"
+leaf fn 0 "\x01wasm\x00if"
+leaf fn 1 "\x02:-"
+leaf fn 2 "\x02:i32"
 leaf fn 3 "\x01wasm\x00>=u"
-leaf fn 4 "\x01wasm\x00memory-size"
-leaf fn 5 "vs.core/rt-flist1"
-leaf fn 6 "\x01wasm\x00*"
+leaf fn 4 "\x01wasm\x00bit-xor"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.compiler-utils/dsl-list3"
 leaf fn 7 "\x01wasm\x00<u"
-leaf fn 8 "\x01wasm\x00i32-load"
-leaf fn 9 "vs.core/rt-flist2"
-leaf fn 10 "\x01wasm\x00="
-leaf fn 11 "\x02:offset"
-leaf fn 12 "vs.core/rt-flist4"
-leaf fn 13 "\x01wasm\x00bit-and"
+leaf fn 8 "\x01wasm\x00*"
+leaf fn 9 "\x01wasm\x00memory-size"
+leaf fn 10 "vs.compiler-utils/dsl-list1"
+leaf fn 11 "\x01wasm\x00="
+leaf fn 12 "\x01wasm\x00i32-load"
+leaf fn 13 "vs.compiler-utils/dsl-list2"
 leaf fn 14 "\x01wasm\x00zero?"
-leaf fn 15 "\x01wasm\x00if"
-leaf fn 16 "\x02:-"
-leaf fn 17 "\x02:i32"
-leaf fn 18 "vs.core/rt-flist6"
+leaf fn 15 "\x01wasm\x00bit-and"
+leaf fn 16 "\x02:offset"
+leaf fn 17 "vs.compiler-utils/dsl-list4"
+leaf fn 18 "vs.compiler-utils/dsl-list6"
 leaf meta 0 "vs.wasm.backend/d-f64box-test"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -40,10 +40,6 @@ leaf meta 13 "list"
 leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list2
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/dsl-list4
-inline vs.compiler-utils/dsl-list6
 inline vs.wasm.backend/int-form
 inline vs.wasm.backend/slab-end
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-flist6"]]]]]

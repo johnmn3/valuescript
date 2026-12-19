@@ -2,25 +2,23 @@ vs-record 1
 name vs.wasm.backend/d-emit-typename-eq
 source src/vs/wasm/backend.vs
 span sha256:16088f634acfe26f93ae049c3a1f3e9d2accf009a14f4f5936d7052e5c4a13f5 464
-module fn fn.wasm sha256:eb5a095af388a29683cf153003a6f226cf1842915bbac76048261634ef83b657 2041 kind=1
+module fn fn.wasm sha256:7cfe20e305ea383410ada71f8c9e8d85b39120eddbaa6107fdecc637d42b1ba7 1976 kind=1
 module meta meta.wasm sha256:243678b872c30f292b3b2549c7a1dab5587db929edc6237d52bd62081757d759 890 kind=0
-leaf fn 0 "args"
-leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.jit-wasm/w5-tk-operand?"
-leaf fn 3 "\x01wasm\x00not="
-leaf fn 4 "\x01wasm\x00="
-leaf fn 5 "vs.jit-wasm/w5-rung-type?"
-leaf fn 6 "vs.wasm.backend/d-emit-rung"
-leaf fn 7 "vs.core/rt-flist2"
-leaf fn 8 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 9 "vs.form-runtime/formNth"
-leaf fn 10 "vs.jit-wasm/-wnkfl"
-leaf fn 11 "vs.core/num-ge"
-leaf fn 12 "vs.core/rt-lng-bits"
-leaf fn 13 "vs.core/num-lt"
-leaf fn 14 "vs.core/num-bnot"
-leaf fn 15 "\x01wasm\x00bit-xor"
-leaf fn 16 "vs.core/rt-flist3"
+leaf fn 0 "vs.jit-wasm/w5-tk-operand?"
+leaf fn 1 "\x01wasm\x00not="
+leaf fn 2 "\x01wasm\x00="
+leaf fn 3 "vs.jit-wasm/w5-rung-type?"
+leaf fn 4 "vs.wasm.backend/d-emit-rung"
+leaf fn 5 "vs.compiler-utils/pair"
+leaf fn 6 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 7 "vs.compiler-utils/pair-form"
+leaf fn 8 "vs.jit-wasm/-wnkfl"
+leaf fn 9 "vs.core/num-ge"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/num-lt"
+leaf fn 12 "vs.core/num-bnot"
+leaf fn 13 "\x01wasm\x00bit-xor"
+leaf fn 14 "vs.compiler-utils/dsl-list3"
 leaf meta 0 "vs.wasm.backend/d-emit-typename-eq"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,10 +39,6 @@ leaf meta 16 "list"
 leaf meta 17 "zipmap"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/pair
-inline vs.compiler-utils/pair-form
-inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/int-form
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:or :boolean :nil]] [:any [:no-summary "vs.core/rt-flist2"]]]]]

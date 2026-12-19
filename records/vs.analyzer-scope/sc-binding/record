@@ -2,17 +2,17 @@ vs-record 1
 name vs.analyzer-scope/sc-binding
 source src/vs/analyzer_scope.vs
 span sha256:cfa1f852f74c662a69e35f5cae77faddab198ebf112a4a2bbda01eeadb72a456 111
-module fn fn.wasm sha256:9e2db21703eef0ee69cc31f3d1553ca506641ec4cef7b9414a6cec202050cff2 4310 kind=1
+module fn fn.wasm sha256:b7c22ba29ba95ce6b36ef0e03fff59421242de9d1ec99fb5f5f518d9d6940b46 4824 kind=1
 module meta meta.wasm sha256:47c60242ebc895cace352c8fb0596c731426de3a3892626539155c8023adfe2e 685 kind=0
 leaf fn 0 "vs.analyzer-scope/scope-frame-abs"
-leaf fn 1 "vs.core/num-lt"
-leaf fn 2 "sc: not a Scope (no SFRAME)"
-leaf fn 3 "ex-info"
-leaf fn 4 "throw-error"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-equals"
-leaf fn 7 "vs.core/num-ge"
-leaf fn 8 "identity"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "sc: not a Scope (no SFRAME)"
+leaf fn 4 "ex-info"
+leaf fn 5 "throw-error"
+leaf fn 6 "vs.core/num-ge"
+leaf fn 7 "identity"
+leaf fn 8 "vs.core/num-lt"
 leaf fn 9 "vs.core/num-add"
 leaf meta 0 "vs.analyzer-scope/sc-binding"
 leaf meta 1 "vs.core/rt-var-of-fn"

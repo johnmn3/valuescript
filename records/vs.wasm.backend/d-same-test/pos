@@ -1,11 +1,11 @@
 == fn
 vs-pos 1 relative
-b0+11 2 6 48 6 68 vs.jit-wasm/call-arg
-b0+56 2 6 31 6 73 vs.wasm.backend/d-emit-typed
-b0+99 2 6 17 6 74 vs.compiler-utils/pair-form
-b0+111 2 5 3 7 75 vs.compiler-utils/dsl-list3
-b0+113 2 7 48 7 68 vs.jit-wasm/call-arg
-b0+158 2 7 31 7 73 vs.wasm.backend/d-emit-typed
-b0+201 2 7 17 7 74 vs.compiler-utils/pair-form
-b0+213 2 5 3 7 75 vs.compiler-utils/dsl-list3
-b0+225 0 0 0 0 0
+b0+11 2 5 3 7 75
+b0+13 2 6 48 6 68
+b0+49 2 6 31 6 73 vs.wasm.backend/d-emit-typed
+b0+88 2 6 17 6 74
+b0+92 2 7 48 7 68
+b0+128 2 7 31 7 73 vs.wasm.backend/d-emit-typed
+b0+167 2 7 17 7 74
+b0+171 2 5 3 7 75
+b0+175 0 0 0 0 0

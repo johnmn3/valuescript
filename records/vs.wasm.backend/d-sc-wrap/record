@@ -2,24 +2,20 @@ vs-record 1
 name vs.wasm.backend/d-sc-wrap
 source src/vs/wasm/backend.vs
 span sha256:015702846ae45ed63be9ffe73dfcf94c1de187f0683cca7ac9b29cbfc99427aa 985
-module fn fn.wasm sha256:8b7a40179846821a31f0e5e0a1678dc5c2e8eb5e1670ee3e8df81cbf570b4fe8 2597 kind=1
+module fn fn.wasm sha256:97c3cea9d6f9b1788a7b48a5497f03278d6e5208848a07a6970f5fefcf190761 1039 kind=1
 module meta meta.wasm sha256:221b58659b04449d4a468dc7f86bbdab2242fc7f8931d4ab847e42186bced1c3 1239 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
-leaf fn 1 "vs.form-runtime/formNth"
-leaf fn 2 "vs.jit-wasm/w5-sc-raw-mt?"
-leaf fn 3 "vs.jit-wasm/w5-sc-raw-park"
-leaf fn 4 "vs.core/num-lt"
+leaf fn 1 "vs.jit-wasm/w5-sc-raw-mt?"
+leaf fn 2 "vs.jit-wasm/w5-sc-raw-park"
+leaf fn 3 "vs.core/num-lt"
+leaf fn 4 "\x01wasm\x00do"
 leaf fn 5 "vs.jit-wasm/w5-sc-base"
 leaf fn 6 "vs.wasm.backend/d-sc-open"
-leaf fn 7 "vs.core/rt-flist1"
+leaf fn 7 "vs.compiler-utils/dsl-list1"
 leaf fn 8 "vs.wasm.backend/d-cx-keep-ps"
 leaf fn 9 "vs.wasm.backend/d-sc-close-all"
-leaf fn 10 "vs.form-runtime/formCount"
-leaf fn 11 "vs.kernel-collections/reader_accum_new"
-leaf fn 12 "vs.core/rt-lng-bits"
-leaf fn 13 "vs.kernel-collections/reader_accum_push"
-leaf fn 14 "vs.form-runtime/makeList"
-leaf fn 15 "\x01wasm\x00do"
+leaf fn 10 "vs.compiler-utils/form-conj"
+leaf fn 11 "vs.compiler-utils/dsl-list*"
 leaf meta 0 "vs.wasm.backend/d-sc-wrap"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,10 +38,6 @@ leaf meta 18 "list"
 leaf meta 19 "zipmap"
 leaf meta 20 "merge"
 leaf meta 21 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list*
-inline vs.compiler-utils/dsl-list1
-inline vs.compiler-utils/form-conj
-inline vs.compiler-utils/form-nth
 inline vs.wasm.backend/cx-mb
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Counted [:or :nil t3]] [:Seqable [:or :nil t3] t6]] [:fn [[t0 [:or :nil t1] t2 [:or :nil t3] t4 t5] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 layout value

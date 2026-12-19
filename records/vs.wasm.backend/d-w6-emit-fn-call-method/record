@@ -2,44 +2,34 @@ vs-record 1
 name vs.wasm.backend/d-w6-emit-fn-call-method
 source src/vs/wasm/backend.vs
 span sha256:76c438fab8e355623a6996678950f95458aeb42d0c641d4c1897016546be2ebd 809
-module fn fn.wasm sha256:7043b6b4b71fa700cc00772ac5b110cbb8f25e406ca949b97e7877ea3be5f20b 4212 kind=1
-module clo-9d4e4eb8c51c4f55 clo-9d4e4eb8c51c4f55.wasm sha256:b1a0b9c40881ce6a8b50d67b4e903c2dddcf6209db08fa190cc1aff7ba024618 1276 kind=1 cid=clo-9d4e4eb8c51c4f55 capc=3 argc=1
+module fn fn.wasm sha256:a243ba49d0afbdf0c226087cb983565e063d4758cc20dffd7c3bfcb2ec20ad6e 1276 kind=1
+module clo-9d4e4eb8c51c4f55 clo-9d4e4eb8c51c4f55.wasm sha256:71091cd5599a8c6a97c6ec05bf1167aee82816d16fa19c2d2e9f5b30245dadc3 471 kind=1 cid=clo-9d4e4eb8c51c4f55 capc=3 argc=1
 module meta meta.wasm sha256:61d959a5de078ae8788a2858248099b9e8b40de2e00b62144dc87196f2b6bbe3 1014 kind=0
-leaf fn 0 "vs.jit-wasm/-ir-node-block?"
-leaf fn 1 "args"
-leaf fn 2 "vs.jit-wasm/-ir-slab-get"
-leaf fn 3 "vs.jit-wasm/ir-count"
-leaf fn 4 "vs.core/num-sub"
-leaf fn 5 "target"
-leaf fn 6 "vs.jit-wasm/ir-get"
-leaf fn 7 "vs.wasm.backend/d-host-operand-c"
-leaf fn 8 "vs.jit-wasm/w6-call-pure?"
-leaf fn 9 "\x01wasm\x00drop"
-leaf fn 10 "vs.core/rt-flist2"
-leaf fn 11 "\x01wasm\x00do"
-leaf fn 12 "vs.core/rt-flist3"
-leaf fn 13 "vs.compiler-utils/form-nth"
-leaf fn 14 "vs.jit-wasm/wcall-fi"
-leaf fn 15 "vs.core/num-add"
-leaf fn 16 "vs.core/rt-flist1"
-leaf fn 17 "clo-9d4e4eb8c51c4f55"
-leaf fn 18 "vs.kernel-collections/reader_accum_new"
-leaf fn 19 "vs.core/rt-lng-bits"
-leaf fn 20 "vs.kernel-collections/reader_accum_push"
-leaf fn 21 "vs.form-runtime/makeList"
-leaf fn 22 "vs.core/num-lt"
-leaf fn 23 "vs.form-runtime/formCount"
-leaf fn 24 "vs.form-runtime/formNth"
-leaf fn 25 "vs.wasm.backend/callee"
-leaf fn 26 "vs.compiler-utils/dsl-list*"
-leaf fn 27 "vs.wasm.backend/host-type"
-leaf fn 28 "lookup-value"
-leaf clo-9d4e4eb8c51c4f55 0 "vs.jit-wasm/-ir-node-block?"
-leaf clo-9d4e4eb8c51c4f55 1 "args"
-leaf clo-9d4e4eb8c51c4f55 2 "vs.jit-wasm/-ir-slab-get"
-leaf clo-9d4e4eb8c51c4f55 3 "vs.core/rt-lng-bits"
-leaf clo-9d4e4eb8c51c4f55 4 "vs.wasm.backend/d-host-operand-c"
-leaf clo-9d4e4eb8c51c4f55 5 "vs.core/num-add"
+leaf fn 0 "vs.jit-wasm/interop-argc"
+leaf fn 1 "vs.core/num-sub"
+leaf fn 2 "vs.jit-wasm/ir-interop-target"
+leaf fn 3 "vs.wasm.backend/d-host-operand-c"
+leaf fn 4 "vs.jit-wasm/interop-arg"
+leaf fn 5 "vs.jit-wasm/w6-call-pure?"
+leaf fn 6 "\x01wasm\x00do"
+leaf fn 7 "\x01wasm\x00drop"
+leaf fn 8 "vs.compiler-utils/dsl-list2"
+leaf fn 9 "vs.compiler-utils/dsl-list3"
+leaf fn 10 "vs.compiler-utils/form-nth"
+leaf fn 11 "vs.jit-wasm/wcall-fi"
+leaf fn 12 "vs.core/num-add"
+leaf fn 13 "vs.compiler-utils/dsl-list1"
+leaf fn 14 "clo-9d4e4eb8c51c4f55"
+leaf fn 15 "vs.compiler-utils/form-range"
+leaf fn 16 "vs.compiler-utils/form-concat"
+leaf fn 17 "vs.wasm.backend/callee"
+leaf fn 18 "vs.compiler-utils/dsl-list*"
+leaf fn 19 "vs.wasm.backend/host-type"
+leaf fn 20 "lookup-value"
+leaf fn 21 "vs.compiler-utils/pair"
+leaf clo-9d4e4eb8c51c4f55 0 "vs.core/num-add"
+leaf clo-9d4e4eb8c51c4f55 1 "vs.jit-wasm/interop-arg"
+leaf clo-9d4e4eb8c51c4f55 2 "vs.wasm.backend/d-host-operand-c"
 leaf meta 0 "vs.wasm.backend/d-w6-emit-fn-call-method"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -59,15 +49,6 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.compiler-utils/dsl-list1
-inline vs.compiler-utils/dsl-list2
-inline vs.compiler-utils/dsl-list3
-inline vs.compiler-utils/form-concat
-inline vs.compiler-utils/form-range
-inline vs.compiler-utils/pair
-inline vs.jit-wasm/interop-arg
-inline vs.jit-wasm/interop-argc
-inline vs.jit-wasm/ir-interop-target
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-host-operand
