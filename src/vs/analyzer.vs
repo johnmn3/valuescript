@@ -17825,11 +17825,16 @@
           (zl-ft-arms (zl-ft-test (form-nth x 1) a bv G l2 ns) (zh-mentions? (form-nth x 2) "recur") (zl-ft-rest x 4 2))
         :else nil))
     nil))
-;; the site's test: conj's var holds the fn the site read, each outer local the long values or the first test read is a
-;; fixed-width integer (int?: (long g) is then g itself), and the loop's first test sends it on a trip (ft)
+;; the site's test: each outer local the long values or the first test read is a fixed-width integer (int?: (long g)
+;; is then g itself), the loop's first test sends it on a trip (ft), and conj's var holds the fn the site read — in
+;; that order: the var's check is the one part that makes blocks (two, of class 4), so a run of no trips ends at the
+;; first test without it. MEASURED (2026-12-19, pair 706368961dd8d07d, vs.cost.pin, n = 0, the guard written by hand
+;; over the same two arms): with the var's check before the first test a loop answering its vector made 8 blocks, its
+;; count 6, its map 6 — as the site then did (mk 0: 8, against the bound 13/2); with the first test before it 5, 4
+;; and 3, the loop as written's own
 (defn zl-guard [hd gs ft fast fallback ns]
   (zh-cap! hd ns)
-  (let [tst (loop [i (- (form-count gs) 1) t (zh-sp-l4 (zh-sp-u "if") (zh-var-check hd) ft false)]
+  (let [tst (loop [i (- (form-count gs) 1) t (zh-sp-l4 (zh-sp-u "if") ft (zh-var-check hd) false)]
               (if (>= i 0)
                 (recur (- i 1) (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sym "int?") (zh-sp-u (form-nth gs i))) t false))
                 t))]
