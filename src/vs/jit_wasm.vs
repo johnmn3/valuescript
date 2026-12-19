@@ -12703,6 +12703,19 @@
 (defn w5-sc-ident-call? [node]
   (and (= (ir-call-argc node) 2) (or (= (w5-ident-name? node) :ident) (= (uni-callee-name node) "vs.core/rt-same?"))))
 (defn w5-sc-arr-read? [node env] (and (= (w5-rung-op node) 0) (w5-rung-type? (w5-arr-read-mt node env))))
+;; THE LONG BUFFER'S ROWS IN THE PROOF (2026-12-19; analyzer.vs zl-loop-site, core.vs prog-h-lbuf-*): the loop a vector
+;; of longs is built in stores each element with one memory arm; when its long array is full it calls prog-h-lbuf-grow
+;; (the same array, twice as long, its new address a number the loop reads through `long`), and an exit that answers
+;; the vector calls prog-h-lbuf-vec. All three allocate — but a loop of n stores runs the growth log2(n) times and the
+;; vector once. The growth's old block is let go by the handle's own store (the store rule), its number box and the
+;; vector's temporary are logged in the enclosing scope and freed at its close, and the vector is that scope's value
+;; as a let body's is. An iteration scope around these arms cost every other iteration its open and close and freed
+;; nothing the store rule and the enclosing close do not. prog-h-lbuf-base reads two words and boxes one number.
+;; THE LONG MAP's rows are the same two, over its table: prog-h-lmap-grow (log2(keys) times) and prog-h-lmap-map (once).
+(defn w5-sc-lbuf-call? [node]
+  (let [nm (uni-callee-name node)]
+    (or (= nm "vs.core/prog-h-lbuf-grow") (= nm "vs.core/prog-h-lbuf-base") (= nm "vs.core/prog-h-lbuf-vec")
+        (= nm "vs.core/prog-h-lmap-grow") (= nm "vs.core/prog-h-lmap-map"))))
 (declare w5-sc-stmt-pure?)
 ;; pair 2 (type-system unit N): a call the rung types THROUGH THE DOUBLE DOOR (a `+ - *` fold or a Double `/` whose class is
 ;; Double over an operand the rung does not class) or THE EQ DOOR (`=` / `not=` of a rung long and such an operand) is NOT
@@ -12738,7 +12751,8 @@
                                             (not (w5-sc-door-call? node env)))     ;; pair 2: a door's other arm allocates
                                        (w5-ah-noreturn-callee? node)                ;; THE CALL THAT NEVER RETURNS
                                        (w5-sc-ident-call? node)                     ;; THE ARRAY EDGE AND identical? IN THE PROOF
-                                       (w5-sc-arr-read? node env))
+                                       (w5-sc-arr-read? node env)
+                                       (w5-sc-lbuf-call? node))                     ;; THE LONG BUFFER'S ROWS IN THE PROOF
                                    (let [n (ir-call-argc node)]
                                      (loop [i 0] (if (< i n) (if (w5-sc-pure? (call-arg node i) env) (recur (inc i)) false) true))))
                               (w5-sc-mem-pure? node env))

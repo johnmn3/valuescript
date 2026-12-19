@@ -1,0 +1,116 @@
+;; long_buffer_loop_test.vs — THE LONG BUFFER (analyzer.vs zl-loop-site, 2026-12-19): a loop that conjes onto an empty
+;; vector it owns, every element a long by its form, keeps the longs raw in a long array and builds the vector only for
+;; an exit that reads more of it than its count. These are the loop's answers as written — what it conjes, in order, the
+;; vector an exit sees, what runs once an iteration — at sizes on both sides of the array's growth (8, then doubled),
+;; and the loops the rewrite must leave alone. Every expected value is JVM Clojure 1.12's.
+(ns long-buffer-loop-test
+  (:require [clojure.test :refer [deftest is]]))
+
+(defn cnt [n] (loop [i 0 v []] (if (< i n) (recur (inc i) (conj v i)) (count v))))
+(defn sq [n] (loop [i 0 v []] (if (< i n) (recur (inc i) (conj v (* i i))) v)))
+(defn sq-sum [n] (loop [i 0 v []] (if (< i n) (recur (inc i) (conj v (* i i))) (reduce + 0 v))))
+(defn ends [n] (loop [i 0 v []] (if (< i n) (recur (inc i) (conj v (- 7 i))) [(count v) (first v) (peek v)])))
+(defn fib [n] (loop [i 0 a 0 b 1 v []] (if (< i n) (recur (inc i) b (+ a b) (conj v a)) v)))
+(defn evens [n] (loop [i 0 v []] (if (< i n) (if (even? i) (recur (inc i) (conj v i)) (recur (inc i) v)) v)))
+(defn tail-let [n] (loop [i 0 v []] (if (< i n) (let [x (* 3 i) y (+ x 1)] (recur (inc i) (conj v y))) v)))
+(defn by-count [n] (loop [v []] (if (< (count v) n) (recur (conj v (* 2 (count v)))) v)))
+(defn thirds [n] (loop [i 0 v []] (cond (>= i n) v (= 0 (rem i 3)) (recur (inc i) (conj v (quot i 3))) :else (recur (inc i) v))))
+(defn mid [n] (loop [i 0 v [] s 0] (if (< i n) (recur (inc i) (conj v (dec i)) (+ s i)) [s v])))
+(defn two [n] (loop [i 0 a [] b []] (if (< i n) (recur (inc i) (conj a i) (conj b (- 0 i))) [a b])))
+(defn lits [n] (loop [i 0 v []] (if (< i n) (recur (inc i) (conj v 4611686018427387904)) v)))
+(defn negs [n] (loop [i 0 v []] (if (< i n) (recur (inc i) (conj v (- -9223372036854775807 1))) v)))
+
+;; an outer local in the element: a long takes the buffer, anything else the loop as written
+(defn scaled [n k] (loop [i 0 v []] (if (< i n) (recur (inc i) (conj v (* i k))) v)))
+(defn from [start n] (loop [i start v []] (if (< i n) (recur (inc i) (conj v i)) v)))
+(defn stepped [n step] (loop [i 0 x 0 v []] (if (< i n) (recur (inc i) (+ x step) (conj v x)) v)))
+
+;; what an iteration runs, it runs once — the iteration that grows the array too
+(defn effects [n]
+  (let [c (atom 0)]
+    (loop [i 0 v []] (if (< i n) (do (swap! c inc) (recur (inc i) (conj v i))) [(deref c) (count v)]))))
+(defn effects-arg [n]
+  (let [c (atom 0)]
+    (loop [s 0 v []] (if (< s n) (recur (do (swap! c inc) (+ s 1)) (conj v s)) [(deref c) v]))))
+
+;; loops the rewrite leaves alone
+(defn strs [n] (loop [i 0 v []] (if (< i n) (recur (inc i) (conj v (str i))) v)))
+(defn dbls [n] (loop [i 0 x 1.5 v []] (if (< i n) (recur (inc i) (+ x 1) (conj v x)) v)))
+(defn turns [n] (loop [i 0 x 0 v []] (if (< i n) (recur (inc i) (str x) (conj v x)) v)))
+(defn nested-vec [n] (loop [i 0 v []] (if (< i n) (recur (inc i) (conj v [i])) v)))
+(defn own-count [n] (loop [i 0 v []] (if (< i n) (recur (inc i) (conj v i)) (let [count (fn [x] :mine)] (count v)))))
+(defn reads-nth [n] (loop [i 0 v []] (if (< i n) (recur (inc i) (conj v (if (< i 2) 1 (+ (nth v (- i 1)) (nth v (- i 2)))))) v)))
+(defn shadow-let [n] (loop [i 0 v []] (if (< i n) (let [i (str "s" i)] (recur 100 (conj v i))) v)))
+
+;; the buffer is the call's own: made again each time the loop is entered, let go when it ends
+(defn rows [m n] (loop [r 0 acc []] (if (< r m) (recur (inc r) (conj acc (sq n))) acc)))
+(defn repeated [k n] (loop [r 0 s 0] (if (< r k) (recur (inc r) (+ s (cnt n))) s)))
+(defn keeps [n] (let [a (sq n) b (sq (+ n 1))] [a b (count a) (count b)]))
+
+(deftest the-count-and-the-vector
+  (is (= [0 1 7 8 9 16 17 1000] (mapv cnt [0 1 7 8 9 16 17 1000])))
+  (is (= [] (sq 0)))
+  (is (= [0] (sq 1)))
+  (is (= [0 1 4 9 16 25 36 49] (sq 8)) "a full first array")
+  (is (= [0 1 4 9 16 25 36 49 64] (sq 9)) "one past it")
+  (is (= (mapv (fn [i] (* i i)) (range 100)) (sq 100)))
+  (is (vector? (sq 20)))
+  (is (= [0 1 4 :k] (conj (sq 3) :k)) "the exit's vector is a vector to conj onto")
+  (is (= 81 (nth (sq 40) 9)))
+  (is (= 332833500 (sq-sum 1000)))
+  (is (= [20 7 -12] (ends 20)))
+  (is (= [0 nil nil] (ends 0))))
+
+(deftest more-than-one-carried-long
+  (is (= [0 1 1 2 3 5 8 13 21 34 55 89] (fib 12)))
+  (is (= 1779979416004714189 (peek (fib 90))))
+  (is (= [0 2 4 6 8 10 12 14 16 18 20] (evens 21)))
+  (is (= [1 4 7 10 13 16 19 22 25 28] (tail-let 10)))
+  (is (= [0 2 4 6 8 10 12 14 16 18] (by-count 10)))
+  (is (= [0 1 2 3 4 5 6] (thirds 20)))
+  (is (= [45 [-1 0 1 2 3 4 5 6 7 8]] (mid 10)))
+  (is (= [[0 1 2 3 4 5 6 7 8 9 10] [0 -1 -2 -3 -4 -5 -6 -7 -8 -9 -10]] (two 11)))
+  (is (= [4611686018427387904 4611686018427387904 4611686018427387904] (lits 3)))
+  (is (= [-9223372036854775808 -9223372036854775808] (negs 2))))
+
+(deftest an-outer-local-in-the-element
+  (is (= [0 3 6 9 12 15 18 21 24 27] (scaled 10 3)))
+  (is (= [0.0 0.5 1.0 1.5] (scaled 4 0.5)) "a Double is no long: the loop as written")
+  (is (= [5 6 7 8 9 10 11 12 13 14 15 16] (from 5 17)))
+  (is (= [0.5 1.5 2.5] (from 0.5 3)))
+  (is (= [0 7 14 21 28 35 42 49 56 63] (stepped 10 7)))
+  (is (= [0 0.25 0.5 0.75] (stepped 4 0.25))))
+
+(deftest an-iteration-runs-once
+  (is (= [0 0] (effects 0)))
+  (is (= [8 8] (effects 8)))
+  (is (= [9 9] (effects 9)) "the iteration that grew the array")
+  (is (= [1000 1000] (effects 1000)))
+  (is (= [17 [0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16]] (effects-arg 17))))
+
+(deftest loops-left-as-written
+  (is (= ["0" "1" "2"] (strs 3)))
+  (is (= [1.5 2.5 3.5] (dbls 3)))
+  (is (= [0 "0" "0" "0"] (turns 4)))
+  (is (= [[0] [1] [2]] (nested-vec 3)))
+  (is (= :mine (own-count 3)))
+  (is (= [1 1 2 3 5 8 13 21 34 55] (reads-nth 10)))
+  (is (= ["s0"] (shadow-let 100))))
+
+(deftest a-buffer-a-call
+  (is (= [[0 1 4] [0 1 4]] (rows 2 3)))
+  (is (= (vec (repeat 40 (mapv (fn [i] (* i i)) (range 20)))) (rows 40 20)))
+  (is (= 5000000 (repeated 5000 1000)) "five thousand buffers made, grown and let go")
+  (is (= [[0 1 4 9 16 25 36 49 64] [0 1 4 9 16 25 36 49 64 81] 9 10] (keeps 9)) "one call's vector is not the next call's"))
+
+(deftest conj-rebound-takes-the-loop-as-written
+  (let [r (with-redefs [conj (fn [v x] [x])] [(sq 3) (cnt 5)])]
+    (is (= [[4] 1] r)))
+  (is (= [0 1 4] (sq 3)) "and the binding's end gives the loop its conj back"))
+
+(deftest a-long-run
+  (is (= 100000 (cnt 100000)))
+  (let [v (sq 100000)]
+    (is (= 100000 (count v)))
+    (is (= 9999800001 (nth v 99999)))
+    (is (= 333328333350000 (reduce + 0 v)))))

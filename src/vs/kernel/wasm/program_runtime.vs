@@ -96764,6 +96764,171 @@
          (wasm/when (wasm/< v 0N) (wasm/set! v 0N))
          (kernel/thw_meter_set (wasm/- (wasm/i64-const "0x7fffffffffffffff") v))
          0))
+     ;; ── THE ZEROED RAW ARRAY (2026-12-19) — after $meter_set, the module's last defn, so no landed index moves.
+     ;; `(rt-arr-zeros k n)` -> a raw array of kind k (2 3 4: i64 elements, class 1; 5 6: f64 elements, class 2 — the
+     ;; kinds rt-arr-kind! makes raw) of n elements, each the number 0, built in one pass: the raw data block (THE RAW
+     ;; ARRAY's layout: 'rawa' · 0 · the class · 0 · n · n · the elements) with every element written — an array's
+     ;; elements ARE zeros; this is the builder writing its fields, not a block being scrubbed — then the handle over
+     ;; it, as $acc_handle makes a builder's: a fresh handle over a fresh block, neither held yet, the handle's publish
+     ;; counting its data (tally.vs: the builder handle holds its data block; under kinds 1-8 a leaf). An i64 0 and an
+     ;; f64 +0.0 are the same eight bytes. It replaces what `(long-array n)` was built from — rt-acc-sized, n
+     ;; rt-accpush of a boxed 0, then rt-arr-kind!'s $acc_mkraw reading each box back. MEASURED before (pair
+     ;; 66da11c1468db919, 2026-12-19, the session box): 145 ns an element (`(long-array 100001)` 14.8 ms). The caller
+     ;; has read n as a non-negative integer (core.vs prog-h-arr-sized); a count whose block would pass 2 GiB ends as
+     ;; an allocation that cannot be met does ($oom_blk).
+     (wasm/defn rt_arr_zeros {:export "prog:vs.core/rt-arr-zeros"} [k n]
+       (wasm/let [kk 0 m 0 cls 0 d 0 h 0 i 0]
+         (wasm/set! kk (uzp k))
+         (wasm/set! m (uzp n))
+         (wasm/set! cls (wasm/if (wasm/>= kk 5) 2 1))
+         (wasm/when (wasm/>u m 268435440) (oom_blk))
+         (wasm/set! d (alloc_sized (wasm/+ 24 (wasm/shl m 3))))
+         (wasm/i32-store d 1635213682)
+         (wasm/i32-store d 0 :offset 4)
+         (wasm/i32-store d cls :offset 8)
+         (wasm/i32-store d 0 :offset 12)
+         (wasm/i32-store (wasm/+ d 16) m)
+         (wasm/i32-store (wasm/+ d 20) m)
+         (wasm/block done
+           (wasm/loop L
+             (wasm/br-if done (wasm/>= i m))
+             (wasm/i64-store (wasm/+ (wasm/+ d 24) (wasm/shl i 3)) 0N)
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br L)))
+         (wasm/set! h (acc_handle d 0))
+         (wasm/i32-store h m :offset 8)
+         (wasm/i32-store h cls :offset 4)
+         (wasm/i32-store h kk :offset 12)
+         h))
+     ;; `(rt-arr-resize! a n)` -> a: the raw array a made n elements long IN PLACE — the same handle over a fresh data
+     ;; block whose first min(old length, n) elements are a's and whose others are 0 (java.util.Arrays/copyOf's
+     ;; elements, without a second handle). The handle takes the new block as $acc_mkraw and $acc_unraw give a handle
+     ;; one: the store rule (tally_store: the handle holds the new block and lets the old one go), then the pointer
+     ;; and the length. Every word of the new block is written before the handle names it. The array is its caller's
+     ;; alone while this runs (analyzer.vs zl-loop-site's buffer: the frame that made it is its only reader until its
+     ;; loop ends), as a builder is its pusher's while $acc_append grows it. A handle that is no raw array traps, as
+     ;; $rt_str_fill_arr does on a shape that reached it anyway
+     (wasm/defn rt_arr_resize {:export "prog:vs.core/rt-arr-resize!"} [a n]
+       (wasm/let [m 0 c 0 cls 0 od 0 d 0 i 0]
+         (wasm/when (wasm/zero? (acc_is a)) (wasm/unreachable))
+         (wasm/set! cls (acc_rawk a))
+         (wasm/when (wasm/zero? cls) (wasm/unreachable))
+         (wasm/set! m (uzp n))
+         (wasm/when (wasm/>u m 268435440) (oom_blk))
+         (wasm/set! c (wasm/i32-load a :offset 8))
+         (wasm/when (wasm/> c m) (wasm/set! c m))
+         (wasm/set! od (acc_data a))
+         (wasm/set! d (alloc_sized (wasm/+ 24 (wasm/shl m 3))))
+         (wasm/i32-store d 1635213682)
+         (wasm/i32-store d 0 :offset 4)
+         (wasm/i32-store d cls :offset 8)
+         (wasm/i32-store d 0 :offset 12)
+         (wasm/i32-store (wasm/+ d 16) m)
+         (wasm/i32-store (wasm/+ d 20) m)
+         (wasm/block copied
+           (wasm/loop C
+             (wasm/br-if copied (wasm/>= i c))
+             (wasm/i64-store (wasm/+ (wasm/+ d 24) (wasm/shl i 3)) (wasm/i64-load (wasm/+ (wasm/+ od 24) (wasm/shl i 3))))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br C)))
+         (wasm/block done
+           (wasm/loop L
+             (wasm/br-if done (wasm/>= i m))
+             (wasm/i64-store (wasm/+ (wasm/+ d 24) (wasm/shl i 3)) 0N)
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br L)))
+         (wasm/drop (kernel/tally_store a od d))
+         (wasm/i32-store (wasm/+ a 24) d)
+         (wasm/i32-store a m :offset 8)
+         a))
+     ;; `(rt-arr-vec a n)` -> a fresh kernel vector of the raw array a's first n elements, in order, each a Long or a
+     ;; Double as a read of the array answers one ($acc_get: THE RAW ARRAY's fresh box). The elements are boxed into a
+     ;; builder's data block in one pass ($acc_boxed, $acc_unraw's own step) and the builder made a vector by $accvec,
+     ;; as rt-accvec makes one of a builder n pushes filled; the builder is this call's temporary. n past the array's
+     ;; length, or a handle that is no raw array, traps
+     (wasm/defn rt_arr_vec {:export "prog:vs.core/rt-arr-vec"} [a n]
+       (wasm/let [m 0]
+         (wasm/when (wasm/zero? (acc_is a)) (wasm/unreachable))
+         (wasm/when (wasm/zero? (acc_rawk a)) (wasm/unreachable))
+         (wasm/set! m (uzp n))
+         (wasm/when (wasm/>u m (wasm/i32-load a :offset 8)) (wasm/unreachable))
+         (accvec (acc_handle (acc_boxed a m (acc_cap_for m)) m))))
+     ;; `(rt-lmap-grow! b n k v)` -> b: THE LONG MAP's table (analyzer.vs zm-rw-step; core.vs prog-h-lmap-*) made twice
+     ;; as large IN PLACE, with one entry added. The table is a raw long array of 4c elements, c the entries it has
+     ;; room for: elements [0, 2c) the index — at the slot a key hashes to, or the next free one after it, the entry's
+     ;; number + 1; 0 an empty slot — and elements [2c, 4c) the entries in the order their keys first came, a key and
+     ;; its value each. b holds n <= c entries; the new block (8c elements) gets them, then k -> v as entry n (the
+     ;; caller walked the index and k is in no entry), zeros in the entries not yet used, and an index built over
+     ;; the n + 1 keys with the hash the compiled loop computes: the key times 2^64 / phi, the high half, masked. The
+     ;; handle takes the block as $rt_arr_resize gives it one (the store rule, then the pointer and the length);
+     ;; every word is written before the handle names it. k and v are read through the checked long door before
+     ;; anything is allocated
+     (wasm/defn rt_lmap_grow {:export "prog:vs.core/rt-lmap-grow!"} [b n k v]
+       (wasm/let [m 0 c 0 c2 0 od 0 d 0 i 0 j 0 s 0 mask 0 eo 0 en 0 kk :- :i64 0 kv :- :i64 0 vv :- :i64 0]
+         (wasm/when (wasm/zero? (acc_is b)) (wasm/unreachable))
+         (wasm/when (wasm/not= (acc_rawk b) 1) (wasm/unreachable))
+         (wasm/set! kv (sst_lng k))
+         (wasm/set! vv (sst_lng v))
+         (wasm/set! m (uzp n))
+         (wasm/set! c (wasm/shr-u (wasm/i32-load b :offset 8) 2))
+         (wasm/when (wasm/zero? c) (wasm/unreachable))
+         (wasm/when (wasm/>u m c) (wasm/unreachable))
+         (wasm/set! c2 (wasm/shl c 1))
+         (wasm/when (wasm/>u c2 33554432) (oom_blk))
+         (wasm/set! od (acc_data b))
+         (wasm/set! d (alloc_sized (wasm/+ 24 (wasm/shl c2 5))))
+         (wasm/i32-store d 1635213682)
+         (wasm/i32-store d 0 :offset 4)
+         (wasm/i32-store d 1 :offset 8)
+         (wasm/i32-store d 0 :offset 12)
+         (wasm/i32-store (wasm/+ d 16) (wasm/shl c2 2))
+         (wasm/i32-store (wasm/+ d 20) (wasm/shl c2 2))
+         ;; eo / en: the old and the new block's first entry
+         (wasm/set! eo (wasm/+ (wasm/+ od 24) (wasm/shl c 4)))
+         (wasm/set! en (wasm/+ (wasm/+ d 24) (wasm/shl c2 4)))
+         ;; the index, empty
+         (wasm/block zeroed
+           (wasm/loop Z
+             (wasm/br-if zeroed (wasm/>= i (wasm/shl c2 1)))
+             (wasm/i64-store (wasm/+ (wasm/+ d 24) (wasm/shl i 3)) 0N)
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br Z)))
+         ;; the n entries, the new one, zeros after it
+         (wasm/set! i 0)
+         (wasm/block copied
+           (wasm/loop C
+             (wasm/br-if copied (wasm/>= i (wasm/shl m 1)))
+             (wasm/i64-store (wasm/+ en (wasm/shl i 3)) (wasm/i64-load (wasm/+ eo (wasm/shl i 3))))
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br C)))
+         (wasm/i64-store (wasm/+ en (wasm/shl m 4)) kv)
+         (wasm/i64-store (wasm/+ (wasm/+ en (wasm/shl m 4)) 8) vv)
+         (wasm/set! i (wasm/+ (wasm/shl m 1) 2))
+         (wasm/block filled
+           (wasm/loop R
+             (wasm/br-if filled (wasm/>= i (wasm/shl c2 1)))
+             (wasm/i64-store (wasm/+ en (wasm/shl i 3)) 0N)
+             (wasm/set! i (wasm/+ i 1))
+             (wasm/br R)))
+         ;; the index over entries 0 … n
+         (wasm/set! mask (wasm/- (wasm/shl c2 1) 1))
+         (wasm/block indexed
+           (wasm/loop IX
+             (wasm/br-if indexed (wasm/> j m))
+             (wasm/set! kk (wasm/i64-load (wasm/+ en (wasm/shl j 4))))
+             (wasm/set! s (wasm/bit-and (wasm/i32-wrap-i64 (wasm/shr-u (wasm/* kk -7046029254386353131N) 32N)) mask))
+             (wasm/block empty
+               (wasm/loop P
+                 (wasm/br-if empty (wasm/= (wasm/i64-load (wasm/+ (wasm/+ d 24) (wasm/shl s 3))) 0N))
+                 (wasm/set! s (wasm/bit-and (wasm/+ s 1) mask))
+                 (wasm/br P)))
+             (wasm/i64-store (wasm/+ (wasm/+ d 24) (wasm/shl s 3)) (wasm/i64-extend-i32-u (wasm/+ j 1)))
+             (wasm/set! j (wasm/+ j 1))
+             (wasm/br IX)))
+         (wasm/drop (kernel/tally_store b od d))
+         (wasm/i32-store (wasm/+ b 24) d)
+         (wasm/i32-store b (wasm/shl c2 2) :offset 8)
+         b))
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end

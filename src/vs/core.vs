@@ -267,6 +267,7 @@
 (declare rt-accpush rt-accvec rt-addr rt-afn rt-aget1 rt-alloc-big rt-alloc-blocks)
 (declare rt-alloc-free-blocks rt-alloc-free-pairs rt-alloc-release-pages rt-alloc-set-id rt-alloc-trace-off rt-alloc-trace-on)
 (declare rt-alloc-trace-read rt-alloc-track-start rt-alloc-track-stop rt-apply rt-arr-kind rt-arr-kind!)
+(declare rt-arr-resize! rt-arr-vec rt-arr-zeros rt-lmap-grow!)
 (declare rt-array-map? rt-array-zipmap rt-atom-mark! rt-atom-meta rt-atom-meta-get rt-atom-meta-set! rt-atom-cas-meta! rt-atom-cas-id!)
 (declare rt-atom-new rt-atom-peek rt-atom-retire! rt-atom-write! rt-bfn-new rt-bigdec?)
 (declare rt-hm-get3)
@@ -6932,6 +6933,58 @@
   [s i]
   (prog--nth--2 s i)
   (throw (prog--ex-info--2 "text cursor: an index inside the text reached the miss" (rt-map0))))
+
+;; THE LONG BUFFER's rows (analyzer.vs zl-loop-site, 2026-12-19): the long array an owned vector accumulator of longs is
+;; built in. It is an ordinary long array (THE RAW ARRAY: 8-byte elements at +24 of the data block its handle names at
+;; +24), made by the row long-array's is made by (rt-arr-zeros); the frame that made it is its only reader, the loop
+;; writes its elements by address (mmap/i64!) and nothing publishes it. It grows as a builder grows: rt-arr-resize!
+;; gives the SAME handle a data block twice as long under the store rule (the handle holds the new block and lets the
+;; old one go), and the loop reads the new address back. The emitter names these rows in its purity proof (jit_wasm.vs
+;; w5-sc-lbuf-call?): a loop calls the growth log2(n) times and the vector once, so they cost it no iteration scope.
+(defn prog-h-lbuf-new
+  "A long buffer of 8 elements (the first capacity analyzer.vs zl-loop-site writes into its loop)."
+  []
+  (rt-arr-zeros 4 8))
+
+(defn prog-h-lbuf-base
+  "The address of long buffer b's element 0, as a number."
+  [b]
+  (+ 24 (mmap/i32 (+ (rt-addr b) 24))))
+
+(defn prog-h-lbuf-grow
+  "Long buffer b, full at n elements, made twice as long in place (its first n elements kept, the rest 0); answers
+  the address of its element 0, as prog-h-lbuf-base does."
+  [b n]
+  (prog-h-lbuf-base (rt-arr-resize! b (rt-idx (+ n n)))))
+
+(defn prog-h-lbuf-vec
+  "The vector of long buffer b's first n elements, in order: the value the loop as written answers."
+  [b n]
+  (rt-arr-vec b (rt-idx n)))
+
+;; THE LONG MAP's rows (analyzer.vs zm-rw-step, 2026-12-19): the long array a loop builds an owned long -> long map in —
+;; an open-addressed table whose layout zm-rw-step states and the kernel's rt-lmap-grow! shares. Made, read, grown and
+;; let go as THE LONG BUFFER's array is.
+(defn prog-h-lmap-new
+  "A long table with room for 8 entries: 16 index slots, then 8 entries of a key and a value."
+  []
+  (rt-arr-zeros 4 32))
+
+(defn prog-h-lmap-grow
+  "Long table b, full at n entries, made twice as large in place with the entry k -> v added (k is a key it does not
+  hold); answers the address of its element 0, as prog-h-lbuf-base does."
+  [b n k v]
+  (prog-h-lbuf-base (rt-lmap-grow! b (rt-idx n) k v)))
+
+(defn prog-h-lmap-map
+  "The map of long table b's n entries (c the entries it has room for): each key assoc'd, in the order the keys first
+  came, with the value it ended with — the value the loop as written answers."
+  [b n c]
+  (let [e (+ (prog-h-lbuf-base b) (* 16 c))]
+    (loop [j 0 m (rt-map0)]
+      (if (< j n)
+        (recur (+ j 1) (prog--assoc--3 m (mmap/i64 (+ e (* 16 j))) (mmap/i64 (+ e (+ 8 (* 16 j))))))
+        m))))
 
 (defn prog-h-fold-k
   "F6c-2: the run-time chunk size from the source's count n and the worker count w:
@@ -22263,7 +22316,16 @@
           v
           (throw (prog-h-throwable "java.lang.IllegalArgumentException"
                                    "array element type mismatch")))))))
-(defn prog-h-arr-sized [k n] (rt-arr-kind! (prog-h-coll-mkarr n (prog-h-arr-default k)) k))
+;; a short / int / long / float / double array (kinds 2-6: THE RAW ARRAY) is made raw, its n zeros written once
+;; (rt-arr-zeros, 2026-12-19): MEASURED before, as n pushes of a boxed 0 that rt-arr-kind! then read back, 145 ns an
+;; element (pair 66da11c1468db919). The size is read and refused as prog-h-coll-mkarr reads and refuses it
+(defn prog-h-arr-sized [k n]
+  (if (if (> k 1) (< k 7) false)
+    (let [m (rt-idx n)]
+      (if (< m 0)
+        (throw (prog-h-throwable "java.lang.NegativeArraySizeException" (prog--str--2 "" n)))
+        (rt-arr-zeros k m)))
+    (rt-arr-kind! (prog-h-coll-mkarr n (prog-h-arr-default k)) k)))
 (defn prog-h-arr-from [k s]
   (let [a (rt-accnew)]
     (loop [q (prog--seq s)]
