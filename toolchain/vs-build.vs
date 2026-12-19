@@ -1315,15 +1315,22 @@
 ;; the builder (byform.*), its manifest (manifest.vs `byform` over the source tree at the source commit), the core
 ;; derived by core-modules + the builder's own `core drop` (its walk's E receipt: no coarse fallback), both seals
 ;; verified — then THE SPEED GATE (the fixed probe compiled by the new pair and by the tree's, fastest of 3 over the same
-;; 162,000,000 bytes, STOP past the measured tolerance), then the prime (each landed module's native build). Under the
+;; 6,000,000 bytes, STOP past the measured tolerance), then the prime (each landed module's native build). Under the
 ;; land row's two-times stop; a tool's compile and a module's first native build outside the price, as in the link.
 ;; MEASURED 2026-12-07 9:52 PM ET: the bash land died `FATAL compile manifest.vs` (`vs: wasmtime absent`) on a box with
 ;; no wasmtime — the step every landing runs could not run where the rest of the build does.
 
 (def land-tolerance 1.036)   ;; toolchain/speed-gate TOLERANCE (receipt: speed-gate-54mb-calibration-2026-11-27)
 (def land-spread 1.085)      ;; toolchain/speed-gate SPREAD
-(def land-bytes 162000000)   ;; toolchain/speed-gate BYTES
-(def land-known "d8d7883ef49a240c97608816ed6366e2d231819979d440c0b08c1b5d8631c9e2")
+;; BYTES, RESCALED 2026-12-18 for unit N's re-spelled probe (toolchain/speed-probe.vs: "the landing that carries it
+;; re-calibrates the gate's BYTES"), back to the ruled ~30 s workload (toolchain/speed-gate THE WORKLOAD, 2026-11-27).
+;; MEASURED 2026-12-18 5:40 – 7:17 PM ET, one box alone, the probe compiled by the installed pair 69b9c0351eaaff28
+;; ("previous") and by landing 29's eighth-run pair with its three fixes emulated ("new"), receipt
+;; docs/receipts/speed-gate-calibration-2026-12-18.txt: the 162,000,000 bytes ran 799.38 – 822.87 s a run on both
+;; (the re-spelled body is ~42x the marked body's 19.20 s; six runs would pass the land row's two-times stop);
+;; 6,000,000 bytes ran 27.37 – 30.15 s (new) and 27.99 – 29.46 s (previous), four alternating rounds.
+(def land-bytes 6000000)
+(def land-known "7398f96647ed381e2d5ce4f3ccaa2dc5305b681addf71fd7db1082ae5be0f0df")
 (def land-line "vs speed probe: the same 1,000,000 bytes on every landing\n")
 
 (defn- fx2 [x] (mp/py-fixed x 2))

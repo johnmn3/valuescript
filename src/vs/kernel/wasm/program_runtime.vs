@@ -3432,6 +3432,16 @@
          (wasm/when (rdmark) (wasm/return bg))
          (wasm/set! b (runtime/runtime_box_f64 (k7_f64of r)))
          (wasm/when (wasm/> b 0)
+           ;; THE BIGF'S BIGINT RUN-KEPT (docs/memory-model.md "Compile data is RUN-KEPT at creation"): the BigInt rides
+           ;; a raw word of a number box, an edge no count sees, so nothing held it — a scope's close freed it under the
+           ;; BIGF, and analyzer.vs num-literal-node's `rt-bigf-bign` read whatever the block had become. Held once,
+           ;; here, by its producer. MEASURED before (2026-12-18, the installed pair 69b9c0351eaaff28 and landing 29's
+           ;; eighth-run pair alike): `(println 12345678901234567890)` trapped the compiler in program/irlitother
+           ;; (vs-emit-literal's :else arm: a literal of no kind), rc 134; on the installed pair `(println (pr-str
+           ;; 12345678901234567890))` compiled (the freed block not yet reused), on the eighth-run pair it trapped too
+           ;; (pkt_a2_numbers_test.vs `doubles-and-longs-are-their-classes`). `12345678901234567890N` compiled on
+           ;; both: the reader's form list holds that BigInt.
+           (wasm/when (wasm/> bg 0) (wasm/drop (kernel/tally_hold bg)))
            (wasm/i64-store b (wasm/i64-const "0x2067696232415055") :offset 8)
            (wasm/i32-store b bg :offset 24))
          b))

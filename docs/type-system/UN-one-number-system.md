@@ -3483,4 +3483,37 @@ changes either way.
     `toolchain/speed-probe.vs` compiles and its sha256 of a 1 MB file equals `sha256sum`'s. Every program this pair
     links is 47 MB (the first generation's eager def roots hold the corpus), against the installed pair's 2.3 MB for
     the speed probe.
+  - **THE SPEED GATE, measured by hand before the ninth run** (5:40 – 7:17 PM ET; receipt
+    `docs/receipts/speed-gate-calibration-2026-12-18.txt`). The probe compiled by the patched eighth-run pair ("new")
+    and by the installed pair `69b9c0351eaaff28` ("previous"), each natively built and run three times over the gate's
+    162,000,000 bytes: new 805.47, 799.38, 822.71 s; previous 819.66, 808.25, 822.87 s; every sha256 right. Ratio
+    0.99 — and a run of 13 minutes, where landing 21's gate ran the marked body in 19.20 s: the re-spelled probe is
+    ~42 times the marked body's time a byte on both compilers. Six such runs pass the land row's two-times stop, so the
+    ninth run would have stopped there. `speed-probe.vs` says the landing that carries the re-spelling re-calibrates
+    BYTES, and the gate's ruled workload is ~30 s (`toolchain/speed-gate` THE WORKLOAD, 2026-11-27):
+    `toolchain/vs-build.vs` `land-bytes` is now 6,000,000 (`land-known` `7398f966…`): four alternating rounds read new
+    29.31, 27.37, 30.15, 27.47 s and previous 29.41, 28.59, 27.99, 29.46 s. The first generation's programs also start
+    1.3 – 1.6 s later than the installed pair's 0.06 s (2-byte input): its eager def roots.
+    **The 42x is a finding, not a setting**: a scalar loop written for the one number system (64-bit bit ops, words
+    masked to 32 bits by hand) runs that much slower than the marked spelling did, and this unit's compiler wins none of
+    it back on this probe.
+  - **A batch compile by the patched pair** (7:20 – 8:12 PM ET): `toolchain/speed-probe.vs` and 74 files of `test/vs`
+    (every `u<N>_*` and cursor test, and every 28th file of the directory), each `bin/vs compile` with a 120 s limit: 56
+    compiled, 16 passed the limit, 2 answered the compile verb's own "user macro … THE SESSION" (its contract), 1
+    trapped. The installed pair passes the same limit on 15 of those 19 (a cleared native cache rebuilding among them),
+    so the limit was the instrument's. Re-run with a 20-minute limit: `text_cursor_test.vs` 27 s;
+    `pkt_a6c_random_test.vs` 644 s the first time and 12 s the second (the installed pair: 23 s), a one-time build of
+    this pair's, not its compile; `pkt_d5_literals_inst_test.vs` 128 s (the installed pair: 107 s); the other
+    13, a 15-minute limit each (9:22 – 9:54 PM ET): 11 compiled in 11 – 267 s and 2 answered the user-macro contract.
+    Of the 75: 70 compile, 4 need THE SESSION's macro image, 1 trapped (defect 4).
+  - **Defect 4, `program_runtime.vs` `int_tok`: a BIGF's BigInt was held by nothing.** The one trap:
+    `pkt_a2_numbers_test.vs`, in `doubles-and-longs-are-their-classes`, at `(pr-str 12345678901234567890)` (found by
+    compiling each of the file's 24 tests, then each of that test's 51 assertions, as its own file). Backtrace:
+    `vs-emit-call` → `vs-emit-children` → `vs-emit-literal` → `program/irlitother`: a literal of no kind. NOT NEW: the
+    installed pair traps the same way on `(println 12345678901234567890)` (same backtrace) and compiles the `pr-str`
+    spelling; `12345678901234567890N` compiles on both. An integer token past a long is a BIGF, a number box with its
+    BigInt at +24 — a raw word no count sees — so the BigInt was freed at a scope's close and `num-literal-node` made
+    its literal node of whatever the block had become; which spellings survive is which blocks were reused. `int_tok`
+    now holds the BigInt once, at creation (the memory model's RUN-KEPT rule). Written, NOT BUILT: no call redirect
+    emulates an added hold.
 

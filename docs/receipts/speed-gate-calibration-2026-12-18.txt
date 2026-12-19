@@ -1,0 +1,42 @@
+THE SPEED GATE's calibration for unit N's re-spelled probe — 2026-12-18, one box alone
+new      = toolchain/speed-probe.vs compiled by landing 29's eighth-run pair afe6544d38b35b17 with its three fixes
+           (commit f0f93638f71) emulated in a scratch copy; the module is 47,580,454 B
+previous = the same file compiled by the installed pair 69b9c0351eaaff28; the module is 2,292,689 B
+each run: src/engine/aot/out/vs-aot --host --dir /::/ <module> <input>; wall seconds; the printed sha256 checked
+
+== 162,000,000 bytes (the gate's size until now), 5:40 – 7:08 PM ET
+input sha d8d7883ef49a240c97608816ed6366e2d231819979d440c0b08c1b5d8631c9e2 162000000 B
+build new rc=0
+build previous rc=0
+run 1 new: 805.469706673 s sha-ok=yes d8d7883ef49a240c97608816ed6366e2d231819979d440c0b08c1b5d8631c9e2
+run 1 previous: 819.658324171 s sha-ok=yes d8d7883ef49a240c97608816ed6366e2d231819979d440c0b08c1b5d8631c9e2
+run 2 new: 799.378845284 s sha-ok=yes d8d7883ef49a240c97608816ed6366e2d231819979d440c0b08c1b5d8631c9e2
+run 2 previous: 808.247347986 s sha-ok=yes d8d7883ef49a240c97608816ed6366e2d231819979d440c0b08c1b5d8631c9e2
+run 3 new: 822.713773898 s sha-ok=yes d8d7883ef49a240c97608816ed6366e2d231819979d440c0b08c1b5d8631c9e2
+run 3 previous: 822.870706891 s sha-ok=yes d8d7883ef49a240c97608816ed6366e2d231819979d440c0b08c1b5d8631c9e2
+SGATE-DONE
+
+== 4,000,000 bytes, 7:09 – 7:11 PM ET
+run 1 new: 22.774484764 s sha-ok=yes
+run 1 previous: 21.638409651 s sha-ok=yes
+run 2 new: 22.127072565 s sha-ok=yes
+run 2 previous: 21.626875349 s sha-ok=yes
+run 3 new: 20.889316670 s sha-ok=yes
+run 3 previous: 19.925723415 s sha-ok=yes
+DONE4
+
+== a 2-byte input (each module's fixed start), 7:12 PM ET
+new 1.49 1.28 1.65 s · previous 0.06 0.07 0.07 s
+
+== 6,000,000 bytes (the size set), 7:13 – 7:17 PM ET
+known6 7398f96647ed381e2d5ce4f3ccaa2dc5305b681addf71fd7db1082ae5be0f0df
+ 00:13:10 up  1:35,  0 user,  load average: 0.21, 0.69, 0.88
+run 1 new: 29.312585709 s sha-ok=yes
+run 1 previous: 29.409784827 s sha-ok=yes
+run 2 new: 27.366516367 s sha-ok=yes
+run 2 previous: 28.587794633 s sha-ok=yes
+run 3 new: 30.151627790 s sha-ok=yes
+run 3 previous: 27.987637593 s sha-ok=yes
+run 4 new: 27.468707291 s sha-ok=yes
+run 4 previous: 29.455481730 s sha-ok=yes
+DONE6
