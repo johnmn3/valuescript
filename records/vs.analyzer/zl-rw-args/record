@@ -1,20 +1,19 @@
 vs-record 1
 name vs.analyzer/zl-rw-args
 source src/vs/analyzer.vs
-span sha256:c2a94b8bb130e20f8244f8305a81629ebe67e4ea80fed3c48d7aacbbe0d27b6f 539
-module fn fn.wasm sha256:36d2680813f8ddadd7485e540f6abcda02586d9bcae466939fa550deaf69d76e 1180 kind=1
-leaf fn 0 "nth"
+span sha256:9630092db5b65200a4917cd6dc945aa1a0ce7fedb733b15bbae788e5fbd7fe78 554
+module fn fn.wasm sha256:1e62e951b605aaced6fbdf7f8a44a620ecae68dfa4b400d7ad3fde51543ff99f 1237 kind=1
+leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
-leaf fn 2 "js-nth"
-leaf fn 3 "vs.analyzer/accumulator-1"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.analyzer/reader-accum-push"
-leaf fn 6 "vs.analyzer/zl-sub"
-leaf fn 7 "vs.analyzer/make-list"
+leaf fn 2 "vs.analyzer/accumulator-1"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.analyzer/reader-accum-push"
+leaf fn 5 "vs.analyzer/zl-sub"
+leaf fn 6 "vs.analyzer/make-list"
 inline vs.analyzer/zh-l
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Seqable t1 t7]] [:fn [[t0 t1 t2 [:or :nil t3] t4 t5 t6] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [] [:fn [[t0 t1 t2 [:or :nil t3] t4 t5 t6] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/zl-rw-args" ["x" "cx" "locals" "ns" "dd" "nl" "nc"] [1 :let "a" [2 :any "no-axiom nth"] [3 :let "j" [4 :any "no-axiom nth"] [5 :let "ln" [6 :any "no-axiom nth"] [7 :let "n" [8 :any "no-axiom -"] [9 :call "vs.analyzer/zh-l" [10 :loop [["i" [11 :const 0]] ["acc" [12 :call "vs.analyzer/accumulator-1" [13 :any "no-axiom form-nth"]]]] [14 :if [15 :any "no-axiom <"] [16 :recur [17 :any "no-axiom +"] [18 :if [19 :any "no-axiom ="] [20 :call "vs.analyzer/reader-accum-push" [21 :call "vs.analyzer/reader-accum-push" [22 :call "vs.analyzer/reader-accum-push" [23 :var "acc"] [24 :var "dd"]] [25 :var "nl"]] [26 :var "nc"]] [27 :if [28 :any "no-axiom <"] [29 :call "vs.analyzer/reader-accum-push" [30 :var "acc"] [31 :call "vs.analyzer/zl-sub" [32 :any "no-axiom form-nth"] [33 :var "a"] [34 :var "ln"] [35 :var "locals"] [36 :var "ns"]]] [37 :call "vs.analyzer/reader-accum-push" [38 :var "acc"] [39 :any "no-axiom form-nth"]]]]] [40 :var "acc"]]]]]]]]]
+cost cir [0 :defn "vs.analyzer/zl-rw-args" ["x" "cx" "locals" "ns" "dd" "nl" "nc"] [1 :let "a" [2 :any "no-axiom form-nth"] [3 :let "j" [4 :any "no-axiom form-nth"] [5 :let "ln" [6 :any "no-axiom form-nth"] [7 :let "n" [8 :any "no-axiom -"] [9 :call "vs.analyzer/zh-l" [10 :loop [["i" [11 :const 0]] ["acc" [12 :call "vs.analyzer/accumulator-1" [13 :any "no-axiom form-nth"]]]] [14 :if [15 :any "no-axiom <"] [16 :recur [17 :any "no-axiom +"] [18 :if [19 :any "no-axiom ="] [20 :call "vs.analyzer/reader-accum-push" [21 :call "vs.analyzer/reader-accum-push" [22 :call "vs.analyzer/reader-accum-push" [23 :var "acc"] [24 :var "dd"]] [25 :var "nl"]] [26 :var "nc"]] [27 :if [28 :any "no-axiom <"] [29 :call "vs.analyzer/reader-accum-push" [30 :var "acc"] [31 :call "vs.analyzer/zl-sub" [32 :any "no-axiom form-nth"] [33 :var "a"] [34 :var "ln"] [35 :var "locals"] [36 :var "ns"]]] [37 :call "vs.analyzer/reader-accum-push" [38 :var "acc"] [39 :any "no-axiom form-nth"]]]]] [40 :var "acc"]]]]]]]]]
 cost none :any 2
 layout value
 minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

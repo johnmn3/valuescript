@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/zh-loop-site-at
 source src/vs/analyzer.vs
 span sha256:dedb675ade773cc2844ac1d28dc1452784ca6f03f1fe190c262354cf760fe1e1 2788
-module fn fn.wasm sha256:5c05acd4afed3688211ef9d6d4f82684acb01624fe0be2b51c59fb9c212ec126 6352 kind=1
+module fn fn.wasm sha256:d6310d928364b37f920d779e10df398d84c773142ae9099076744e367f209868 6540 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "values-equal"
@@ -27,9 +27,10 @@ leaf fn 20 "vs.analyzer/accumulator-2"
 leaf fn 21 "vs.analyzer/make-list"
 leaf fn 22 "vs.analyzer/zh-guard"
 leaf fn 23 "vs.analyzer/form-set?"
-leaf fn 24 "if"
-leaf fn 25 "vs.analyzer/zh-seed-test"
-leaf fn 26 "vs.analyzer/accumulator-4"
+leaf fn 24 "vs.analyzer/reader-form-meta-form"
+leaf fn 25 "if"
+leaf fn 26 "vs.analyzer/zh-seed-test"
+leaf fn 27 "vs.analyzer/accumulator-4"
 inline vs.analyzer/zh-binds?
 inline vs.analyzer/zh-empty-lit?
 inline vs.analyzer/zh-half

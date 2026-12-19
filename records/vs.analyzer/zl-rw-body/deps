@@ -3,7 +3,6 @@
 <
 form-count
 form-nth
-nth
 vs.analyzer/reader-accum-push
 vs.analyzer/zl-rw
 vs.analyzer/zl-sub

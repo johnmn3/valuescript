@@ -3,7 +3,6 @@
 =
 form-count
 form-nth
-nth
 reader-symbol-name
 vs.analyzer/f1-local?
 vs.analyzer/reader-accum-push

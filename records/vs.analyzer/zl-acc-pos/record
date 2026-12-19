@@ -1,16 +1,17 @@
 vs-record 1
 name vs.analyzer/zl-acc-pos
 source src/vs/analyzer.vs
-span sha256:fed183aaad517117487d484dbe223253c52ed86022f7958c1ee48e62daac0898 732
-module fn fn.wasm sha256:468d68f8629652fe73b835b03917ed022403cc2873ee2755032fdd3d88d62cd4 2771 kind=1
+span sha256:45cfd448f37bb596d31348a376061a9978d9e28b27977baeeede9fd2709ca6b9 796
+module fn fn.wasm sha256:97a1b6037945fd3730f4124ecc2469f81649b428025195828956a848b283190f 3043 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "values-equal"
+leaf fn 3 "vs.analyzer/reader-form-meta-form"
 inline vs.analyzer/zl-plain?
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
 typed 0 any>long fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/zl-acc-pos" ["bv"] [1 :let "nv" [2 :any "no-axiom form-count"] [3 :if [4 :loop [["i" [5 :const 0]]] [6 :if [7 :any "no-axiom <"] [8 :if [9 :call "vs.analyzer/zl-plain?" [10 :any "no-axiom form-nth"]] [11 :if [12 :loop [["q" [13 :const 0]]] [14 :if [15 :any "no-axiom <"] [16 :if [17 :any "no-axiom ="] [18 :const :other] [19 :recur [20 :any "no-axiom +"]]] [21 :const :other]]] [22 :recur [23 :any "no-axiom +"]] [24 :const :other]] [25 :const :other]] [26 :const :other]]] [27 :loop [["p" [28 :const 0]]] [29 :if [30 :any "no-axiom <"] [31 :if [32 :if [33 :let "or__0" [34 :any "no-axiom form-vector?"] [35 :if [36 :var "or__0"] [37 :var "or__0"] [38 :any "no-axiom form-map?"]]] [39 :any "no-axiom ="] [40 :const :other]] [41 :var "p"] [42 :recur [43 :any "no-axiom +"]]] [44 :const -1]]] [45 :const -1]]]]
+cost cir [0 :defn "vs.analyzer/zl-acc-pos" ["bv"] [1 :let "nv" [2 :any "no-axiom form-count"] [3 :if [4 :loop [["i" [5 :const 0]]] [6 :if [7 :any "no-axiom <"] [8 :if [9 :call "vs.analyzer/zl-plain?" [10 :any "no-axiom form-nth"]] [11 :if [12 :loop [["q" [13 :const 0]]] [14 :if [15 :any "no-axiom <"] [16 :if [17 :any "no-axiom ="] [18 :const :other] [19 :recur [20 :any "no-axiom +"]]] [21 :const :other]]] [22 :recur [23 :any "no-axiom +"]] [24 :const :other]] [25 :const :other]] [26 :const :other]]] [27 :loop [["p" [28 :const 0]]] [29 :if [30 :any "no-axiom <"] [31 :if [32 :if [33 :let "or__0" [34 :any "no-axiom form-vector?"] [35 :if [36 :var "or__0"] [37 :var "or__0"] [38 :any "no-axiom form-map?"]]] [39 :if [40 :any "no-axiom ="] [41 :any "no-axiom nil?"] [42 :const :other]] [43 :const :other]] [44 :var "p"] [45 :recur [46 :any "no-axiom +"]]] [47 :const -1]]] [48 :const -1]]]]
 cost none :any 2
 layout value
 minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

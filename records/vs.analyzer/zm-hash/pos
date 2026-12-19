@@ -1,8 +1,9 @@
 == fn
 vs-pos 1 relative
-b0+11 2 2 60 2 97 vs.analyzer/zm-call2
-b0+93 2 2 23 2 101 vs.analyzer/zm-call2
-b0+125 2 2 3 2 114 vs.analyzer/zm-call2
-b0+127 2 2 102 2 113 vs.analyzer/zm-mask
-b0+185 2 2 3 2 114 vs.analyzer/zm-call2
-b0+215 0 0 0 0 0
+b0+11 2 3 66 3 116
+b0+21 2 3 50 3 117 vs.analyzer/zm-call2
+b0+51 2 3 13 3 121 vs.analyzer/zm-call2
+b0+83 2 2 3 4 25 vs.analyzer/zm-call2
+b0+85 2 4 13 4 24 vs.analyzer/zm-mask
+b0+143 2 2 3 4 25 vs.analyzer/zm-call2
+b0+173 0 0 0 0 0

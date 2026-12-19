@@ -11,6 +11,7 @@ reader-symbol-name
 vs.analyzer/accumulator-1
 vs.analyzer/accumulator-2
 vs.analyzer/accumulator-4
+vs.analyzer/accumulator-7
 vs.analyzer/f1-local?
 vs.analyzer/make-vector
 vs.analyzer/reader-accum-new
@@ -35,6 +36,7 @@ vs.analyzer/zl-long?
 vs.analyzer/zl-on?
 vs.analyzer/zl-rw-body
 vs.analyzer/zl-s
+vs.analyzer/zl-sc
 vs.analyzer/zl-scan-body
 vs.analyzer/zl-shadowed?
 vs.analyzer/zl-syms
