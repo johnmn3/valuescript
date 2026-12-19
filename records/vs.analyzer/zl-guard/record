@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/zl-guard
 source src/vs/analyzer.vs
-span sha256:df80d5ae53cc9c384d03b6ceecbdd8738b60a55f46aa284d7ea1da14bfc9c471 376
-module fn fn.wasm sha256:3d8e173e6bd73808f2ef677d324f8d46a8e87b23fdcd2bcd67206275886c501d 1371 kind=1
+span sha256:1f3b3e86fa53ed5f6328178a8fb110af050f1ea5adb51b18cc5f4db4ab0db47f 376
+module fn fn.wasm sha256:7124202b078216edd11cab65d1395c4412bb258e9f2bd4ebcb8dfa844f416118 1371 kind=1
 leaf fn 0 "vs.analyzer/zh-cap!"
 leaf fn 1 "form-count"
 leaf fn 2 "if"
