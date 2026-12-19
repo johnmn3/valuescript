@@ -27715,8 +27715,12 @@
      ;; returns at once): k_struct_get's load of such a field throws nothing for its try-table to catch, and the pin it
      ;; takes otherwise is the region's guard, kept. A ref field (4), and any field under a page table or a policy:
      ;; sst_at, as before.
-     (wasm/defn rt_rec_kw_get {:export "prog:vs.core/rt-rec-kw-get"} [s k]
+     ;; THE ENTRY'S OWN READ ($vnth_fast; 2026-12-19): a keyed slab's words are the kernel's to read, so with the flag on
+     ;; this answers 0 — nil, "not answered here" to both callers (core.vs -c2-get3 takes get's arms below it, whose
+     ;; tb-26 arm reads the record; $pm_get_door goes on and answers c, "no door") — and its loads are raw-memory
+     (wasm/defn rt_rec_kw_get {:export "prog:vs.core/rt-rec-kw-get" :raw-memory true} [s k]
        (wasm/let [n 0 i 1 x -1 sh 0 c 0 f 0 kb 0 j 0 t 0 a 0]
+         (wasm/when (wasm/atomic-load :i32 480) (wasm/return 0))   ;; KS_ENABLED_OFF
          ;; recp, in place
          (wasm/when (wasm/<u s 65536) (wasm/return 0))
          (wasm/when (wasm/>=u s (wasm/shl (wasm/memory-size) 16)) (wasm/return 0))
@@ -96087,7 +96091,13 @@
      ;; fused read missed every time. MEASURED before on pair 95dacd8c7b9c0544 (vec-nth, native, 69.5 ns; perf call
      ;; graph /dev/shm/p-prof/lk6/Gvn.data): $kk_vnth on the stack in 295 of vnth_g's 333 samples. A CID that does not
      ;; match (a page gone, a region reused), and a slot past m, answer 0: the guarded path faults or answers as before.
-     (wasm/defn- vnth_fast [c ix]
+     ;; THE ENTRY'S OWN READ (2026-12-19): this read, $slot_fast and $hm_get_fast answer "ask the kernel" at entry when the
+     ;; keyed slab is on (KS_ENABLED_OFF 480) and read the slab's words in place otherwise, so their loads are raw-memory
+     ;; (transpile.vs ks-lower?): the flag the entry read decides the whole read, not a test of the word again at every
+     ;; load (THE PORT'S INLINE TEST). MEASURED before (pair 9ff48c81b3ae6314, callgrind, 14 calls x 2,000 iterations):
+     ;; each load here a load of the word, a test and a branch around the shim call — this function 332 instructions an
+     ;; iteration of vec-nth's 744, $hm_get_fast 292 and $slot_fast 188 of kw-lookup's 1,199
+     (wasm/defn- vnth_fast {:raw-memory true} [c ix]
        (wasm/let [n 0 m 0 rem 0 sh 0 s 0 nd 0 r 0 e 0 lo :- :i64 0 hi :- :i64 0]
          (wasm/when (wasm/atomic-load :i32 148) (wasm/return 0))   ;; PAGE_TABLE_ROOT_OFF
          (wasm/when (wasm/atomic-load :i32 180) (wasm/return 0))   ;; SHA_TABLE_ROOT_OFF
@@ -96352,7 +96362,7 @@
      ;; alloc.vs page_init stamps every page region with PAGE_MAGIC and a page CID, so the second arm is the common one.
      ;; MEASURED before on pair 95dacd8c7b9c0544 (kw-lookup, native, 71.3 ns; /dev/shm/p-prof/lk6/Gkw.data): kernel
      ;; eve_slot_resolve 12.3 % of the loop's samples, every one through kw_get's eve_slot_child.
-     (wasm/defn- slot_fast [o]
+     (wasm/defn- slot_fast {:raw-memory true} [o]   ;; THE ENTRY'S OWN READ ($vnth_fast)
        (wasm/let [nd 0 r 0 lo :- :i64 0 hi :- :i64 0]
          (wasm/when (wasm/atomic-load :i32 480) (wasm/return 0))   ;; KS_ENABLED_OFF: a keyed slab's words are the kernel's to read
          (wasm/set! lo (wasm/i64-load o))
@@ -96392,7 +96402,7 @@
      ;; this thread, read by it). MEASURED before on pair 95dacd8c7b9c0544 (native, /dev/shm/p-prof/lk6): kernel
      ;; node_get 31.6 % of kw-lookup's loop (Gkw.data) and 30.2 % of map-get-int's (Gmg.data), its loads through the
      ;; keystream shim, reached by hm_get and eve_slot_child across the module edge.
-     (wasm/defn- hm_get_fast [root kh key_off key_len out]
+     (wasm/defn- hm_get_fast {:raw-memory true} [root kh key_off key_len out]   ;; THE ENTRY'S OWN READ ($vnth_fast)
        (wasm/let [node 0 shift 0 dbm 0 nbm 0 bit 0 bi 0 comb 0 cc 0 dc 0 di 0 ci 0 kvb 0 ho 0 kv 0 skl 0 sko 0 svo 0 top 0]
          (wasm/when (wasm/atomic-load :i32 480) (wasm/return -1))   ;; KS_ENABLED_OFF: a keyed slab's words are the kernel's to read
          (wasm/when (wasm/<u key_len 1) (wasm/return -1))

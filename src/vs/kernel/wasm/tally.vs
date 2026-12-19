@@ -4164,10 +4164,23 @@
                f :- :i32 0
                n :- :i32 0
                m :- :i32 0]
+         ;; THE EMPTY CLOSE UNDER AN OUTER MARK (2026-12-19): the toss of a scope that never materialized is, whatever
+         ;; the outer scopes hold, its read-floor block (the closing depths' mark bits cleared; tl_floor_toss only when
+         ;; the chain's newest block is at depth d or deeper) and its depth write — so that is what this answer does,
+         ;; test for test, and a mark or a floor block of an OUTER depth no longer sends the close to the body below.
+         ;; MEASURED before (pair 9ff48c81b3ae6314, callgrind of the scoreboard's rows, 14 calls x 2,000 iterations):
+         ;; one tl_desc, one tally_scope_toss and this body on every iteration of vec-nth, kw-lookup, record-field and
+         ;; map-get-int — 156 instructions an iteration of their 744, 1,199, 717 and 1,884 — because the program's
+         ;; -main had set a mark at its own depth (tally_floor_mark, 7,088 calls a run) and the test read the whole mask
          (wasm/when (wasm/<u v (wasm/global-get HEADER_SIZE))
            (wasm/when (wasm/bit-and (wasm/bit-and (wasm/>= d 1) (wasm/<= d (wasm/global-get ThreadUnsafe_TALLY_DEPTH)))
                                     (wasm/< (wasm/global-get ThreadUnsafe_TALLY_SDEPTH) d))
-             (wasm/when (wasm/zero? (wasm/bit-or (wasm/global-get ThreadUnsafe_TALLY_RMASK) (wasm/global-get ThreadUnsafe_TALLY_FLR)))
+             (wasm/when (wasm/bit-or (wasm/zero? (wasm/global-get ThreadUnsafe_TALLY_FLR))
+                                     (wasm/<u (wasm/i32-load (wasm/+ (wasm/global-get ThreadUnsafe_TALLY_FLR) 8) :memory data) d))
+               (wasm/when (wasm/not= (wasm/global-get ThreadUnsafe_TALLY_RMASK) 0)
+                 (wasm/when (wasm/<=u d 31)
+                   (wasm/global-set ThreadUnsafe_TALLY_RMASK
+                     (wasm/bit-and (wasm/global-get ThreadUnsafe_TALLY_RMASK) (wasm/- (wasm/shl 1 d) 1)))))
                (wasm/global-set ThreadUnsafe_TALLY_DEPTH (wasm/- d 1))
                (wasm/return v))))
          ;; the U1_OFF mask, ONE plain load per close: the handover's test here and U1_DERIVE's two choices below (the
