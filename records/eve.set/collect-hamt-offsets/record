@@ -46,7 +46,6 @@ leaf fn 19 "eve.set/collect-hamt-offsets"
 inline eve.hamt-util/popcount32
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
-type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Arith :add t1 :long t2]] [:fn [[t0 :long [:atom :long]] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.set/collect-hamt-offsets" ["sio" "slab-off" "result"] [1 :if [2 :any "no-axiom vs.core/num-not-equals"] [3 :any "op do"] [4 :const nil]]]
 cost none :any 2

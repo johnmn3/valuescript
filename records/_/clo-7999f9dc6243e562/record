@@ -2,7 +2,7 @@ vs-record 1
 name clo-7999f9dc6243e562
 source src/java/util/concurrent/atomic/AtomicReference.vs
 span sha256:4257dfb1c1d05e73468c673fd9a87679f7dfe9896f87a3855a583bbba1f95b96 1785
-module clo-7999f9dc6243e562 clo-7999f9dc6243e562.wasm sha256:1f765eb041d72e8fe9bd4d53bf5e94d99120a555f4d6881891a902b350d6c7bc 696 kind=1 cid=clo-7999f9dc6243e562 capc=0 argc=2 arity=66
+module clo-7999f9dc6243e562 clo-7999f9dc6243e562.wasm sha256:1f765eb041d72e8fe9bd4d53bf5e94d99120a555f4d6881891a902b350d6c7bc 696 kind=1 arity=66
 leaf clo-7999f9dc6243e562 0 "clo-0f56a2cb5a7b335c"
 leaf clo-7999f9dc6243e562 1 "\x02:value"
 leaf clo-7999f9dc6243e562 2 "get"
@@ -11,4 +11,4 @@ leaf clo-7999f9dc6243e562 4 "reset!"
 leaf clo-7999f9dc6243e562 5 "vs.core/rt-vec-lit"
 leaf clo-7999f9dc6243e562 6 "second"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

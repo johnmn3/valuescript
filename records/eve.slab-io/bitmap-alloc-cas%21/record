@@ -30,7 +30,6 @@ leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "vs.core/num-add"
 leaf fn 5 "mmap/load-i32"
 leaf fn 6 "mmap/cas-i32!"
-type 1 [:all [t0 t1 t2] [[:Arith :add t1 :long t2]] [:fn [[t0 t1 :long] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.slab-io/bitmap-alloc-cas!" ["r" "bm-off" "bit"] [1 :if [2 :any "no-axiom number?"] [3 :let "a" [4 :op "+" ["raw" "raw" "raw"] [5 :var "r"] [6 :var "bm-off"] [7 :op "*" ["raw" "raw"] [8 :const 4] [9 :any "no-axiom vs.core/num-ushr"]]] [10 :let "mask" [11 :any "no-axiom vs.core/num-shl"] [12 :loop [] [13 :let "old" [14 :call "mmap/load-i32" [15 :var "a"]] [16 :if [17 :any "no-axiom not"] [18 :const :other] [19 :if [20 :any "no-axiom vs.core/num-equals"] [21 :const :other] [22 :recur]]]]]]] [23 :call "eve.mem/imr-bitmap-alloc-cas!" [24 :var "r"] [25 :var "bm-off"] [26 :var "bit"]]]]
 cost none :any 2

@@ -13,7 +13,6 @@ leaf fn 6 "vs.analyzer/make-vector"
 leaf fn 7 "vs.analyzer/zh-sp-fallback"
 leaf fn 8 "vs.analyzer/zh-guard"
 inline vs.analyzer/f6-c9-heads
-type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer/make-vector"]]] [:any [:no-summary "vs.analyzer/make-list"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/f6-c9-site" ["x" "cx"] [1 :let "r" [2 :call "vs.analyzer/f6-c9-site*" [3 :var "x"] [4 :var "cx"]] [5 :if [6 :any "no-axiom nil?"] [7 :const nil] [8 :let "vars" [9 :call "vs.analyzer/f6-c9-heads" [10 :var "x"]] [11 :call "vs.analyzer/zh-guard" [12 :var "vars"] [13 :var "r"] [14 :call "vs.analyzer/zh-sp-fallback" [15 :var "x"] [16 :var "vars"]] [17 :any "no-axiom form-nth"]]]]]]
 cost none :callee 2

@@ -8,7 +8,6 @@ leaf fn 1 "vs.interop/linearize"
 leaf fn 2 "empty?"
 leaf fn 3 "first"
 leaf fn 4 "rest"
-type 1 [:all [t0 t1 t2 t3] [[:Join [:tuple t1] [:vec [:any :ambiguous]] t2] [:Join t2 [:vec [:any :ambiguous]] t3] [:Seqable t3 [:any :ambiguous]]] [:fn [[t0 t1] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.interop/subclass?" ["parent" "child"] [1 :if [2 :any "no-axiom ="] [3 :const :other] [4 :loop [["cs" [5 :call "vs.interop/linearize" [6 :var "child"]]]] [7 :if [8 :any "no-axiom empty?"] [9 :const :other] [10 :if [11 :any "no-axiom ="] [12 :const :other] [13 :recur [14 :any "no-axiom rest"]]]]]]]
 cost none :any 2

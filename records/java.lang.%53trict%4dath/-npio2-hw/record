@@ -5,7 +5,6 @@ span sha256:dcb05e3ac085f056bed9efb87cb71402fdaa3da3f25849b417921197c62fd664 380
 module value value.wasm sha256:7c0d3adf8e80156eb0b4c14e92b52c718e78f3fb0de45556312f43d9b81a1adb 788 kind=2
 leaf value 0 "java.lang.StrictMath/-npio2-hw"
 leaf value 1 "vs.core/rt-def-set!"
-type 1 [:tuple :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long :long]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.StrictMath/-npio2-hw" [] [1 :any "no typed core"]]
 cost none :any 1

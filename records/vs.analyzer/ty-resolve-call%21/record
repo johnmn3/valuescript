@@ -39,7 +39,6 @@ leaf fn 32 "vs.analyzer/ty-ground-call!"
 leaf fn 33 "vs.core/rt-drop-own"
 inline vs.analyzer/ty-any
 inline vs.analyzer/ty-entry-term
-type 1 [:all [t0 t1] [[:Get t0 :nil :nil] [:Seqable t1 :nil]] [:fn [[t0 t1] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-resolve-call!" ["mono" "c"] [1 :let "nm" [2 :any "no-axiom nth"] [3 :let "args" [4 :any "no-axiom nth"] [5 :let "r" [6 :any "no-axiom nth"] [7 :let "peer" [8 :any "no-axiom get"] [9 :let "e" [10 :any "no-axiom get"] [11 :any "op do"]]]]]]]
 cost none :any 2

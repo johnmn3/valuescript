@@ -6,7 +6,6 @@ module fn fn.wasm sha256:d1c9c644e407fb761bf3baaf7a791a54de76cc17da859871a07f49b
 module fn.1 fn.1.wasm sha256:0da714dad883e94b28bc8ade3d994e5ac944958187566f51fb044dc5470cb20d 470 kind=1 arity=66
 leaf fn 0 "find-keyword"
 leaf fn.1 0 "find-keyword"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0] [:any [:no-summary "find-keyword"]]] [[t1 t2] [:any [:no-summary "find-keyword"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "clojure.lang.Keyword/find" [] [1 :any "no typed core"]]
 cost none :any 1

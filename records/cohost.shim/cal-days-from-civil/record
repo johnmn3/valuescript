@@ -35,8 +35,8 @@ leaf fn 7 "vs.core/num-mul"
 leaf fn 8 "vs.core/num-sub"
 leaf fn 9 "vs.core/num-add"
 inline cohost.shim/cal-fdiv
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.shim/cal-days-from-civil" ["y" "m" "d"] [1 :let "y'1" [2 :if [3 :any "no-axiom vs.core/num-le"] [4 :op "dec" ["raw"] [5 :var "y"]] [6 :var "y"]] [7 :let "era" [8 :call "cohost.shim/cal-fdiv" [9 :var "y'1"] [10 :const 400]] [11 :let "yoe" [12 :op "-" ["raw" "raw"] [13 :var "y'1"] [14 :op "*" ["raw" "raw"] [15 :var "era"] [16 :const 400]]] [17 :let "mp" [18 :any "no-axiom vs.core/num-mod"] [19 :let "doy" [20 :op "+" ["raw" "raw"] [21 :op "quot" ["raw" "raw"] [22 :op "+" ["raw" "raw"] [23 :op "*" ["raw" "raw"] [24 :const 153] [25 :var "mp"]] [26 :const 2]] [27 :const 5]] [28 :op "dec" ["raw"] [29 :var "d"]]] [30 :let "doe" [31 :op "+" ["raw" "raw" "raw" "raw"] [32 :op "*" ["raw" "raw"] [33 :var "yoe"] [34 :const 365]] [35 :op "quot" ["raw" "raw"] [36 :var "yoe"] [37 :const 4]] [38 :op "-" ["raw"] [39 :op "quot" ["raw" "raw"] [40 :var "yoe"] [41 :const 100]]] [42 :var "doy"]] [43 :op "+" ["raw" "raw" "raw"] [44 :op "*" ["raw" "raw"] [45 :var "era"] [46 :const 146097]] [47 :var "doe"] [48 :const -719468]]]]]]]]]
 cost none :any 3
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

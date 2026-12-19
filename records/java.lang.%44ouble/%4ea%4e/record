@@ -6,7 +6,6 @@ module value value.wasm sha256:2486f2babe7f9498cf30a9a8c2961b755eb06cb5c0d997cd7
 leaf value 0 "java.lang.Double/NaN"
 leaf value 1 "vs.core/rt-dbl"
 leaf value 2 "vs.core/rt-def-set!"
-type 1 [:any [:no-summary "vs.core/rt-dbl"]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.Double/NaN" [] [1 :any "no typed core"]]
 cost none :any 1

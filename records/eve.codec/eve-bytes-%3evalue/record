@@ -134,7 +134,6 @@ inline eve.encoding/make-bigdec
 inline eve.encoding/make-ratio
 inline eve.encoding/ms->date
 inline eve.encoding/unsupported
-type 1 [:all [t0 t1 t2] [[:Join [:fn [[t0] t1]] :nil t2]] [:fn [[:none] [:any [:arity "vs.core/num-bor" 4]]] [[:none :nil [:or :nil [:fn [[:long :nil t0] t1]]]] [:any [:arity "vs.core/num-bor" 4]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.codec/eve-bytes->value" [] [1 :any "no typed core"]]
 cost none :any 1

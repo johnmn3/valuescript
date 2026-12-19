@@ -73,7 +73,6 @@ leaf meta.2 20 "vs.core/rt-vec-lit"
 leaf meta.2 21 "list"
 leaf meta.2 22 "merge"
 leaf meta.2 23 "vs.core/prog-h-def-meta!"
-type 1 [:any [:no-summary "vs.core/prog-h-type-shape!"]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/Ctx--vs-shape" [] [1 :any "no typed core"]]
 cost none :any 1

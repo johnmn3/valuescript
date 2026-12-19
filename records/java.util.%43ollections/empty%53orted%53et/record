@@ -4,7 +4,6 @@ source src/java/util/Collections.vs
 span sha256:c16a03f51fb2661945a7dcb2da4a31ad8f2907d7d811862798dd794d30b94df4 28
 module fn fn.wasm sha256:910194c483f829dc4fbbdf67b04eaa27a50337d72b18ab071e7654afc8c89b43 445 kind=1 arity=64
 leaf fn 0 "vs.core/rt-setof-own"
-type 1 [:fn [[] [:any [:no-summary "vs.core/rt-setof-own"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.Collections/emptySortedSet" [] [1 :any "no-axiom vs.core/rt-setof-own"]]
 cost none :any 1

@@ -47,7 +47,6 @@ leaf fn 16 "mmap/store-i32!"
 leaf fn 17 "mmap/i32!"
 inline eve.deftype-proto.coalesc/desc-byte-off
 inline eve.slab-io/region-store-i32!
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t0 [:any [:arity "vs.core/num-add" 4]] :long] [:Arith :mul t2 :long t6] [:Arith :mul t3 :long t7]] [:fn [[t0 t1 t2 t3 t4 t5] [:any [:open-protocol "eve.mem/IMemRegion"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.coalesc/desc-store!" ["region" "dt-off" "max-desc" "idx" "field" "val"] [1 :call "eve.slab-io/region-store-i32!" [2 :var "region"] [3 :call "eve.deftype-proto.coalesc/desc-byte-off" [4 :var "dt-off"] [5 :var "max-desc"] [6 :var "idx"] [7 :var "field"]] [8 :var "val"]]]
 cost none :callee 3

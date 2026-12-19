@@ -11,7 +11,6 @@ leaf fn 4 "VS_ESC_TRACE"
 leaf fn 5 "System/getenv"
 leaf fn 6 "1"
 leaf fn 7 "reset!"
-type 1 [:fn [[] :boolean]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/esc-trace?" [] [1 :let "m" [2 :any "no-axiom deref"] [3 :if [4 :any "no-axiom ="] [5 :let "b" [6 :any "no-axiom ="] [7 :any "op do"]] [8 :any "no-axiom ="]]]]
 cost none :any 2

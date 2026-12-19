@@ -45,7 +45,6 @@ leaf fn.1 16 "vs.core/rt-struct-set-mut"
 inline eve.atom/-registry-cache
 inline eve.atom/MmapAtom--vs-new
 inline eve.atom/atom-domain-state
-type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]] [[t2 t3 t4] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.atom/domain-lookup" [] [1 :any "no typed core"]]
 cost none :any 1

@@ -2,23 +2,27 @@ vs-record 1
 name java.lang.StringBuilder/set-length!
 source src/java/lang/StringBuilder.vs
 span sha256:42e11c73ec5fe9085a9048ef54d10ce1d2de56290436a635e4ea7a92deef95b0 298
-module fn fn.wasm sha256:b241f06a0ec97bbb140da5e1c88a3cd51e249caf46bf8f60fce4a6f0276cb8e7 1039 kind=1 arity=66
+module fn fn.wasm sha256:e3d0ebf7b0200a7b435a3740aad4f67d81f5bb28caa798d959fe939e0012ba61 1116 kind=1 arity=66
 leaf fn 0 "\x02:buf"
 leaf fn 1 "get"
 leaf fn 2 "deref"
 leaf fn 3 "count"
 leaf fn 4 "String index out of range: "
 leaf fn 5 "str"
-leaf fn 6 "java.lang.StringIndexOutOfBoundsException"
-leaf fn 7 "vs.interop/throw!"
-leaf fn 8 "subs"
-leaf fn 9 "reset!"
-leaf fn 10 "lookup-value"
-leaf fn 11 "char"
-leaf fn 12 "repeat"
-leaf fn 13 "apply"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "java.lang.StringIndexOutOfBoundsException"
+leaf fn 8 "\x02:message"
+leaf fn 9 "\x02:cause"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "throw-error"
+leaf fn 12 "subs"
+leaf fn 13 "reset!"
+leaf fn 14 "lookup-value"
+leaf fn 15 "char"
+leaf fn 16 "repeat"
+leaf fn 17 "apply"
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.StringBuilder/set-length!" ["sb" "len"] [1 :let "c" [2 :call "java.lang.StringBuilder/content" [3 :var "sb"]] [4 :let "n" [5 :any "no-axiom count"] [6 :any "op do"]]]]
 cost none :callee 2
 layout value
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -7,7 +7,6 @@ module fn fn.wasm sha256:1c8921ece1bc531659014c7938f56b7ac3358fde4e9468c8ccb0731
 leaf fn 0 "clo-45e5eb2315dd0e33"
 leaf fn 1 "range"
 leaf fn 2 "mapv"
-type 1 [:all [t0 t1 t2] [[:Arith :mod t2 :long t1] [:Arith :quot t0 [:any [:no-summary "vs.core/prog-h-c9-site-e"]] t2]] [:fn [[t0] [:vec t1]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.gcm/u64-be" ["n"] [1 :any "no-axiom mapv"]]
 cost none :any 1

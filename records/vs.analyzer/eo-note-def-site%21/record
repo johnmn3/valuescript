@@ -15,7 +15,6 @@ leaf fn 8 "vs.analyzer/auto-walk-busy"
 leaf fn 9 "vs.analyzer/f1-walk-q"
 leaf fn 10 "vs.analyzer/eo-note-def!"
 inline vs.analyzer/eo-on?
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted t3] [:Join [:tuple [:tuple [:any [:no-summary "form-nth"]] t2 :long]] [:vec [:tuple [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] :long]] t4] [:Join [:tuple] t4 t3] [:Seqable t3 t5] [:Seqable t5 [:any [:no-summary "form-nth"]]]] [:fn [[:string t0 [:or :nil t1] t2 :nil] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-note-def-site!" ["qualified" "name-sym" "dmeta" "init" "ns"] [1 :if [2 :call "vs.analyzer/eo-on?"] [3 :if [4 :if [5 :any "no-axiom deref"] [6 :any "no-axiom ="] [7 :const :other]] [8 :const nil] [9 :call "vs.analyzer/eo-note-def!" [10 :var "qualified"] [11 :var "name-sym"] [12 :var "dmeta"] [13 :var "init"] [14 :var "ns"]]] [15 :const nil]]]
 cost none :callee 2

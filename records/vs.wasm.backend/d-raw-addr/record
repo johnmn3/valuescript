@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-raw-addr
 source src/vs/wasm/backend.vs
 span sha256:6ee8365f413caf46a523bac998b4d9af2b1153efbfe958db12f0d95ee4f7c88e 216
-module fn fn.wasm sha256:e4000fd2f9c145942bfb4e9d7ccd236c9aca434642127d22d7c9f8aa6fd4043e 522 kind=1
+module fn fn.wasm sha256:d1377c1bc5eb608639fbc0cf2ba6431e030c0c3d99c85b3dab6363e9c4949e51 649 kind=1
 leaf fn 0 "\x01wasm\x00+"
 leaf fn 1 "\x01wasm\x00i32-load"
 leaf fn 2 "\x02:offset"
@@ -10,7 +10,8 @@ leaf fn 3 "vs.compiler-utils/dsl-list4"
 leaf fn 4 "\x01wasm\x00shl"
 leaf fn 5 "vs.wasm.backend/d-raw-idx"
 leaf fn 6 "vs.compiler-utils/dsl-list3"
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :long :long [:any [:no-summary "vs.reader-host/sym"]]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+leaf fn 7 "vs.core/rt-lng-bits"
+typed 0 any,any,any,long,long,any>any fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-raw-addr" ["cx" "ix" "env" "ik" "li" "lw"] [1 :call "vs.compiler-utils/dsl-list3" [2 :any "op quote"] [3 :call "vs.compiler-utils/dsl-list4" [4 :any "op quote"] [5 :var "lw"] [6 :const :other] [7 :const 24]] [8 :call "vs.compiler-utils/dsl-list3" [9 :any "op quote"] [10 :call "vs.wasm.backend/d-raw-idx" [11 :var "cx"] [12 :var "ix"] [13 :var "env"] [14 :var "ik"] [15 :var "li"]] [16 :const 3]]]]
 cost none :any 2

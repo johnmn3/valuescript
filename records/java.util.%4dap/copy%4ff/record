@@ -30,7 +30,6 @@ leaf fn 23 "\x02:cause"
 leaf fn 24 "vs.core/rt-kvmap-own"
 leaf fn 25 "throw-error"
 leaf fn 26 "java.util.Map/-map-of"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t1] [:Join :nil t2 [:or :nil t3]] [:Join [:vec [:any :apply-unknown]] t5 t2] [:Join [:vec t4] :nil t5] [:Seqable [:or :nil t0] t4] [:Seqable [:or :nil t3] t6] [:Seqable t6 t7]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.Map/copyOf" ["m"] [1 :let "es" [2 :call "java.util.AbstractMap/-as-entries" [3 :var "m"]] [4 :any "op do"]]]
 cost none :callee 2

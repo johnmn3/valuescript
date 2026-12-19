@@ -6,7 +6,6 @@ order 1000000
 module fn fn.wasm sha256:2d790729dbfee3a506c9c5f692579b21fd0525acd12acde845b33c59a75040fb 528 kind=1 arity=66
 leaf fn 0 "eve.core/ITransientCollection--vs-t--conj!"
 leaf fn 1 "vs.core/rt-ptc-call2"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:open-protocol "eve.core/ITransientCollection"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.core/-conj!" ["this" "a1__"] [1 :any "no-axiom vs.core/rt-ptc-call2"]]
 cost none :any 1

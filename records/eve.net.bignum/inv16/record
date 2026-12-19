@@ -27,7 +27,6 @@ leaf fn 1 "eve.net.bignum/BASE"
 leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/num-mod"
 leaf fn 4 "vs.core/num-sub"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :mod t2 :long t3] [:Arith :mod t4 :long t5] [:Arith :mod t6 :long t7] [:Arith :mul t0 t1 t2] [:Arith :mul t1 t5 t6] [:Arith :sub :long t3 t4] [:Join t0 t7 t1]] [:fn [[t0] t1]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.bignum/inv16" ["x"] [1 :loop [["y" [2 :var "x"]] ["i" [3 :const 0]]] [4 :if [5 :any "no-axiom vs.core/num-equals"] [6 :var "y"] [7 :recur [8 :any "no-axiom vs.core/num-mod"] [9 :op "inc" ["raw"] [10 :var "i"]]]]]]
 cost none :any 5

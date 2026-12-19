@@ -6,7 +6,6 @@ order 1
 module fn fn.wasm sha256:2e0b37d5a74a41ebfe87592fdcfd343f0b45c97d2daf8bd80002293463d633dc 533 kind=1 arity=67
 leaf fn 0 "\x02:set"
 leaf fn 1 "eve.codec/write-collection!"
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[[:or :nil t0] t1 t2] t3]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.set/jvm-write-set!" ["sio" "serialize-val" "coll"] [1 :call "eve.codec/write-collection!" [2 :const :other] [3 :var "sio"] [4 :var "coll"]]]
 cost none :callee 1

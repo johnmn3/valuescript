@@ -8,7 +8,6 @@ leaf fn 0 "java.util.Random"
 leaf fn 1 "vs.interop/construct"
 leaf fn 2 "java.util.Collections/-shuffle-list"
 leaf fn.1 0 "java.util.Collections/-shuffle-list"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25] [[:Assoc t3 :long t4 t5] [:Assoc t5 :long t4 t6] [:Assoc t7 :long t8 t9] [:Assoc t9 :long t8 t10] [:Counted t11] [:Counted t12] [:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t13] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :vs-type] t14] [:Get [:or :nil t2] :keyword :keyword] [:Get [:or :nil t2] [:key :vs-type] t15] [:Join [:or :nil t0] [:vec t16] t17] [:Join [:or :nil t1] [:vec t18] t19] [:Join [:tuple] t20 t11] [:Join [:tuple] t21 t12] [:Join [:vec [:any :apply-unknown]] t17 t24] [:Join [:vec [:any :apply-unknown]] t19 t25] [:Join [:vec [:any :apply-unknown]] t24 t20] [:Join [:vec [:any :apply-unknown]] t25 t21] [:Join [:vec t22] t6 t3] [:Join [:vec t23] t10 t7] [:Seqable [:or :nil t0] t16] [:Seqable [:or :nil t1] t18] [:Seqable t11 t22] [:Seqable t12 t23] [:Seqable t3 t4] [:Seqable t7 t8]] [:fn [[[:or :nil t0]] :nil] [[[:or :nil t1] [:or :nil t2]] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.Collections/shuffle" [] [1 :any "no typed core"]]
 cost none :any 1

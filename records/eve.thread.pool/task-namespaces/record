@@ -30,7 +30,6 @@ leaf fn 5 "eve.thread.task/conveyed"
 leaf fn 6 "concat"
 leaf fn 7 "keep"
 leaf fn 8 "distinct"
-type 1 [:fn [[] [:seq :symbol]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.pool/task-namespaces" [] [1 :any "no-axiom distinct"]]
 cost none :any 1

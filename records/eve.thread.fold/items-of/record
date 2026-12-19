@@ -28,7 +28,6 @@ leaf fn 2 "map"
 leaf fn 3 "vector?"
 leaf fn 4 "vs.core/rt-vec-lit"
 leaf fn 5 "seq"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:tuple :boolean [:seq [:tuple t2 t3]]] t4 t1] [:Join [:tuple :boolean t0] [:tuple :boolean [:or :nil [:seq [:tuple t2 t3]]]] t4] [:Seqable t0 [:tuple t2 t3]]] [:fn [[t0] t1]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.fold/items-of" ["coll"] [1 :if [2 :any "no-axiom map?"] [3 :any "vector-items"] [4 :if [5 :any "no-axiom vector?"] [6 :any "vector-items"] [7 :any "vector-items"]]]]
 cost none :any 2

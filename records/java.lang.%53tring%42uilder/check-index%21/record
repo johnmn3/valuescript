@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.StringBuilder/check-index!
 source src/java/lang/StringBuilder.vs
 span sha256:b888925d6927bf8f5712c783b884a3ee66f54ef3216cf0ee2caea00dd2ec3f2f 152
-module fn fn.wasm sha256:e6013b10eaeae211e74d5a6d39f10a1380738e91cd142a591b8fba4bfe7532a3 884 kind=1 arity=66
+module fn fn.wasm sha256:c6f93571d5c5303aee42df6fd7e2bba4f8f245bfdd2bb1b9d5430062862d55e1 975 kind=1 arity=66
 leaf fn 0 "\x02:buf"
 leaf fn 1 "get"
 leaf fn 2 "deref"
@@ -12,10 +12,14 @@ leaf fn 5 "greater-or-equal"
 leaf fn 6 "Index "
 leaf fn 7 " out of bounds for length "
 leaf fn 8 "str"
-leaf fn 9 "java.lang.StringIndexOutOfBoundsException"
-leaf fn 10 "vs.interop/throw!"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+leaf fn 9 "\x02:vs-type"
+leaf fn 10 "java.lang.StringIndexOutOfBoundsException"
+leaf fn 11 "\x02:message"
+leaf fn 12 "\x02:cause"
+leaf fn 13 "vs.core/rt-kvmap-own"
+leaf fn 14 "throw-error"
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.StringBuilder/check-index!" ["sb" "k"] [1 :let "n" [2 :any "no-axiom count"] [3 :if [4 :let "or__0" [5 :any "no-axiom <"] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :any "no-axiom >="]]] [10 :call "java.lang.StringBuilder/sioobe!" [11 :any "no-axiom str"]] [12 :var "k"]]]]
 cost none :any 2
 layout value
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

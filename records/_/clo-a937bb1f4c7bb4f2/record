@@ -2,7 +2,7 @@ vs-record 1
 name clo-a937bb1f4c7bb4f2
 source src/java/util/LinkedHashMap.vs
 span sha256:9f2c4a16e81c03df59177d09e4e2d6b82a73f71a78695001a270a8c2128e625a 793
-module clo-a937bb1f4c7bb4f2 clo-a937bb1f4c7bb4f2.wasm sha256:2c490e2ef9498396a914cb25ab66a725737bb0c48e5c8c27ffc944679154399d 820 kind=1 cid=clo-a937bb1f4c7bb4f2 capc=0 argc=1 arity=65
+module clo-a937bb1f4c7bb4f2 clo-a937bb1f4c7bb4f2.wasm sha256:2c490e2ef9498396a914cb25ab66a725737bb0c48e5c8c27ffc944679154399d 820 kind=1 arity=65
 leaf clo-a937bb1f4c7bb4f2 0 "\x02:state"
 leaf clo-a937bb1f4c7bb4f2 1 "get"
 leaf clo-a937bb1f4c7bb4f2 2 "deref"
@@ -11,4 +11,4 @@ leaf clo-a937bb1f4c7bb4f2 4 "last"
 leaf clo-a937bb1f4c7bb4f2 5 "first"
 leaf clo-a937bb1f4c7bb4f2 6 "java.util.AbstractMap/-remove!"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -5,7 +5,6 @@ span sha256:65c5f11582b9538e035096036a030653ea42b2878549508930e44af9d9a732ca 25
 module value value.wasm sha256:ed950b86d7cb1a599b701e17085b6883852d638bc9e0af2223e9e2d22efcf1a9 478 kind=2
 leaf value 0 "java.io.BufferedReader/-text-chunk"
 leaf value 1 "vs.core/rt-def-set!"
-type 1 :long
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.io.BufferedReader/-text-chunk" [] [1 :any "no typed core"]]
 cost none :any 1

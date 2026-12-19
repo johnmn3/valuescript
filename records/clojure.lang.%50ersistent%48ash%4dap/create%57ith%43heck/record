@@ -18,7 +18,6 @@ leaf fn 11 "\x02:cause"
 leaf fn 12 "throw-error"
 leaf fn 13 "assoc"
 leaf fn 14 "vs.core/rt-supersede"
-type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "clojure.lang.PersistentHashMap/createWithCheck" ["kvs"] [1 :call "clojure.lang.PersistentArrayMap/createWithCheck" [2 :var "kvs"]]]
 cost none :callee 1

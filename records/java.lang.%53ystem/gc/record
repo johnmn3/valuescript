@@ -3,7 +3,6 @@ name java.lang.System/gc
 source src/java/lang/System.vs
 span sha256:5600f139aaa134eb2aed7b5c9c8bfcedc2ff8a38a9431695e6d77ac65807815c 16
 module fn fn.wasm sha256:719928242f6fa25c3ecfec4369274158be5e41bdd5846bca42a20b234b979308 407 kind=1 arity=64
-type 1 [:fn [[] :nil]]
 cost v1 resources=blocks,c15,sigma axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.System/gc" [] [1 :const nil]]
 cost lp c.1 0

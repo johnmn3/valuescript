@@ -154,7 +154,6 @@ leaf meta.11 16 "clo-d9f6ab4dc0490cbc"
 leaf meta.11 17 "vs.core/rt-kvmap-own"
 leaf meta.11 18 "zipmap"
 leaf meta.11 19 "vs.interop/register-class!"
-type 1 [:any [:no-summary "vs.core/prog-h-type-shape!"]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.obj.impl/ObjArrayRow--vs-shape" [] [1 :any "no typed core"]]
 cost none :any 1

@@ -36,7 +36,6 @@ inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/elem-addr-form
 inline vs.wasm.backend/ld32
 inline vs.wasm.backend/slab-guard-form
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-emit-irnth" ["cx" "node" "env"] [1 :let "lst" [2 :call "vs.wasm.backend/d-host-operand" [3 :var "cx"] [4 :call "vs.jit-wasm/call-arg" [5 :var "node"] [6 :const 0]] [7 :var "env"]] [8 :call "vs.compiler-utils/pair" [9 :call "vs.wasm.backend/slab-guard-form" [10 :var "lst"] [11 :const 0] [12 :call "vs.wasm.backend/ld32" [13 :call "vs.wasm.backend/elem-addr-form" [14 :var "lst"] [15 :const 24] [16 :call "vs.wasm.backend/d-emit-idx" [17 :var "cx"] [18 :call "vs.jit-wasm/call-arg" [19 :var "node"] [20 :const 1]] [21 :var "env"]] [22 :const 4]] [23 :const 0]]] [24 :any "op var"]]]]
 cost none :callee 4

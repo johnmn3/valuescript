@@ -3,7 +3,7 @@ name vacohost.core/memfn
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
 order 1000000
-module fn fn.wasm sha256:af78fde0b4981a52bdf449201580b6e9ef90011371139f7f3849f8acd534f4ed 1297 kind=1 arity=68
+module fn fn.wasm sha256:aa66d1a67859ad646ef29ad6732532e83e165261b53ecfd2c8edb34affe78cea 1218 kind=1 arity=68
 leaf fn 0 "cohost.core/str"
 leaf fn 1 "lookup-value"
 leaf fn 2 "target"
@@ -22,8 +22,8 @@ leaf fn 14 "concat"
 leaf fn 15 "seq"
 leaf fn 16 "apply"
 leaf fn 17 "\x01."
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/memfn" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

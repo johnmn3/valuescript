@@ -4,7 +4,6 @@ source src/vs/analyzer.vs
 span sha256:cef162afdd0ff290738d910a64322200445d0292fadfcd23dce1c1955a82813c 36
 module fn fn.wasm sha256:5fc3186dd15211b7eb5bdf9f49cab5a586f959c60423daab6775fc3e33d99806 403 kind=1
 leaf fn 0 "vs.core/rt-kvmap-own"
-type 1 [:fn [[] [:tuple :long [:any [:no-summary "vs.core/rt-kvmap-own"]] [:tuple] :long [:any [:no-summary "vs.core/rt-kvmap-own"]] :long]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-ss-new" [] [1 :any "vector-items"]]
 cost none :any 1

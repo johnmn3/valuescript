@@ -23,7 +23,6 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-eae4258e5608b41e"
 leaf fn 1 "clo-95941770cb37dd83"
 leaf fn 2 "try-runtime"
-type 1 [:fn [[[:or :nil :ratio]] :nil]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/row-digest-of" ["h"] [1 :any "op try"]]
 cost none :any 1

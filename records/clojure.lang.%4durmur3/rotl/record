@@ -3,7 +3,6 @@ name clojure.lang.Murmur3/rotl
 source src/clojure/lang/Murmur3.vs
 span sha256:f055783bcee82914cbb3460b2c056118341a39de523213cb511bcb159b985c7a 85
 module fn fn.wasm sha256:82f5c2b1ff00bfda32a757a58548c54841f6e12961615d1e83b3033649a26ffc 692 kind=1 arity=66
-type 1 [:fn [[:long :long] :long]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "clojure.lang.Murmur3/rotl" ["x" "r"] [1 :any "no-axiom bit-or"]]
 cost none :any 1

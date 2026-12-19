@@ -3,7 +3,7 @@ name cohost.shim/parse-hex-double
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:65f3932f22d16eda1b47ddf881b3a02d55b51539a1fabf31facb31032e50c16a 308
 module meta meta.wasm sha256:dcf4654f305eb6aee1368d6ae8d979b6103a5e61b166e374b0347002e7e0aaae 850 kind=0
-module fn fn.wasm sha256:cab83930de254f8112be9eb3ba64d6ed3820225d5746089ee1f25ccded0cf33f 2286 kind=1 arity=68
+module fn fn.wasm sha256:a9001a0b47440c8d8276ee81cb3a9110a7c21d897f89876d78fd127e7a683aad 2207 kind=1 arity=68
 leaf meta 0 "cohost.shim/parse-hex-double"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -41,8 +41,8 @@ leaf fn 14 "vs.core/rt-dbl-bits"
 leaf fn 15 "vs.core/num-mul"
 leaf fn 16 "-"
 leaf fn 17 "vs.core/num-equals"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "cohost.shim/parse-hex-double" ["sign" "ip" "fp" "ex"] [1 :let "mant" [2 :any "no-axiom reduce"] [3 :let "e" [4 :op "-" ["raw" "raw"] [5 :call "cohost.shim/parse-radix" [6 :var "ex"] [7 :const 10] [8 :any "op var"] [9 :any "op var"]] [10 :op "*" ["raw" "raw"] [11 :const 4] [12 :any "count-receiver"]]] [13 :let "v" [14 :op "*" ["raw" "raw"] [15 :let "callee__v" [16 :any "op var"] [17 :any "op call"]] [18 :call "cohost.shim/Math-pow" [19 :any "no-axiom vs.core/rt-dbl-bits"] [20 :let "callee__v'1" [21 :any "op var"] [22 :any "op call"]]]] [23 :if [24 :any "no-axiom vs.core/num-equals"] [25 :op "-" ["raw"] [26 :var "v"]] [27 :var "v"]]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "cohost.shim/parse-hex-double" ["sign" "ip" "fp" "ex"] [1 :let "mant" [2 :any "no-axiom reduce"] [3 :let "e" [4 :op "-" ["raw" "raw"] [5 :call "cohost.shim/parse-radix" [6 :var "ex"] [7 :const 10] [8 :any "op var"] [9 :any "op var"]] [10 :op "*" ["raw" "raw"] [11 :const 4] [12 :any "count-receiver"]]] [13 :let "v" [14 :op "*" ["raw" "raw"] [15 :let "callee__v" [16 :any "op var"] [17 :any "op call"]] [18 :call "cohost.shim/Math-pow" [19 :const :other] [20 :let "callee__v'1" [21 :any "op var"] [22 :any "op call"]]]] [23 :if [24 :any "no-axiom vs.core/num-equals"] [25 :op "-" ["raw"] [26 :var "v"]] [27 :var "v"]]]]]]
 cost none :any 2
 layout value collection
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -24,7 +24,6 @@ leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-0c2a185cfe8509f7"
 leaf fn 1 "lazy-seq*"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join :nil t1 t2] [:Join [:or :nil t0] t3 t1] [:Join [:seq [:any [:open-protocol "eve.core/ISeq"]]] [:or :nil [:seq t4]] t3] [:Seqable [:or :nil t0] t4]] [:fn [[[:or :nil t0]] [:any [:no-summary "lazy-seq*"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.core/host-seq" ["s"] [1 :any "no-axiom lazy-seq*"]]
 cost none :any 1

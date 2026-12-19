@@ -54,7 +54,6 @@ leaf fn 25 "lookup-value"
 leaf fn 26 "eve.tally/register-parker!"
 leaf fn 27 "vs.core/rt-drop-own"
 inline eve.mem/-atomic-rmw?
-type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 t2 t3 t4 t5] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.atom/make-domain-state" ["root-r" "rmap-r" "sio" "base-path" "slot-idx" "heartbeat"] [1 :let "ds" [2 :any "no-axiom vs.core/rt-kvmap-own"] [3 :any "op do"]]]
 cost none :any 2

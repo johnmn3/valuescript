@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-xfc-slice
 source src/vs/core.vs
 span sha256:73a2c26e21e8fbad2f7b9874481a02305a20507b1468d7e95662b0cbfbf25298 205
-module fn fn.wasm sha256:c968089a7b8798628543b0ded8708f18009a5227bf50f4fac71b072b290f51fb 1643 kind=1
+module fn fn.wasm sha256:df255fb7dee7fb770e1cf63f95fccf1f95fea13bed1692d5b24fb66b45968899 1606 kind=1
 leaf fn 0 "vs.core/rt-num"
 leaf fn 1 "values-equal"
 leaf fn 2 "vs.core/prog-h-div0"
@@ -27,9 +27,8 @@ inline vs.core/prog--quot--2
 inline vs.core/prog--rem--2
 inline vs.core/prog--vector--1
 inline vs.core/prog-h-fold-deopt!
-type 1 [:all [t0 t1] [[:Arith :add t0 [:any [:no-summary "vs.core/rt-trunc-div"]] t1]] [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-trunc-div"]] [:any [:no-summary "vs.core/rt-trunc-div"]] t0] [:any [:no-summary "vs.core/rt-vconj-lin"]]]]]
-typed 0 any,long,any,long>any fn$t0
-typed 1 any,double,any,double>any fn$t1
+typed 0 any,any,any,long>any fn$t0
+typed 1 any,any,any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-xfc-slice" ["v" "k" "on" "lo"] [1 :let "p" [2 :any "no-axiom vs.core/prog-h-xfc-sum"] [3 :if [4 :any "no-axiom vs.core/rt-ident?"] [5 :any "no-axiom vs.core/prog-h-fold-deopt!"] [6 :any "no-axiom vs.core/prog--vector--1"]]]]
 cost none :any 2

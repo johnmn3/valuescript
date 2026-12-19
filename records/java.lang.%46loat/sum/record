@@ -4,7 +4,6 @@ source src/java/lang/Float.vs
 span sha256:df581168845024f8961811aa3042d368ad22977911dbfad58f9dd283174f36a0 38
 module fn fn.wasm sha256:311c5cc3b601ffa4faad065ca06a6fd0ce4703f6f2a339cc412292f7368bf08b 590 kind=1 arity=66
 leaf fn 0 "java.lang.Float/round-float"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36] [[:Arith :add t0 t1 [:or :nil t4]] [:Arith :add t2 :long t3] [:Arith :div t5 :double t6] [:Arith :div t5 :long t11] [:Arith :div t7 :double t8] [:Arith :div t9 :double t10] [:Arith :mul t5 :double t13] [:Arith :mul t5 :long t15] [:Arith :mul t7 :double t12] [:Arith :mul t9 :double t14] [:Arith :quot t7 :long t16] [:Arith :rem t2 :long t17] [:Arith :sub :long [:or :nil t4] t20] [:Arith :sub :long t18 t19] [:Arith :sub t16 :long t21] [:Arith :sub t7 t2 t22] [:Join :double t9 t18] [:Join t19 t18 t36] [:Join t2 t3 t30] [:Join t2 t30 t31] [:Join t20 [:or :nil t4] t23] [:Join t21 t16 t2] [:Join t23 t11 t25] [:Join t23 t12 t24] [:Join t24 t8 t27] [:Join t25 t6 t26] [:Join t26 t15 t29] [:Join t27 t12 t28] [:Join t28 t8 t7] [:Join t29 t13 t5] [:Join t3 t31 t32] [:Join t32 t14 t33] [:Join t33 t10 t34] [:Join t34 t14 t35] [:Join t35 t10 t9]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-dbl"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.Float/sum" ["a" "b"] [1 :call "java.lang.Float/round-float" [2 :any "no-axiom +"]]]
 cost none :any 2

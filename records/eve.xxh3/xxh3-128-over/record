@@ -19,7 +19,6 @@ leaf meta 9 "nil: this host has no native XXH3-128 (eve.hamt-util's portable one
 leaf meta 10 "zipmap"
 leaf meta 11 "merge"
 leaf meta 12 "vs.core/prog-h-def-meta!"
-type 1 :nil
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.xxh3/xxh3-128-over" [] [1 :any "no typed core"]]
 cost none :any 1

@@ -4,10 +4,10 @@ source src/java/nio/file/Files.vs
 span sha256:016bff031dd153dc11fc772f3053127b4637af511a6ec6461830974d8c065727 433
 module fn fn.wasm sha256:53857fdebe41736effbe28347a0f56cb7c0d18ab008ce3892cef6f3fd5cde68c 479 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:da111082708ff8d8dfb19f5de93fc559cf2e7b0799227709bda45789656d88ff 490 kind=1 arity=66
-module fn.2 fn.2.wasm sha256:8fe6c452ac5d96836994b9472bd29052c9eafdd37ce5716d9b4a0088d43906a1 1752 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:005fdc34c21e85e3ec81dbdc57c57f383e2e47029d9c04b40b7025fd7a4a6a0e 1752 kind=1 arity=67
 leaf fn 0 "java.nio.file.Files/walk"
 leaf fn.1 0 "java.nio.file.Files/walk"
-leaf fn.2 0 "clo-ae9fd2152cfa9451"
+leaf fn.2 0 "clo-8e4dbedad9cfdfc9"
 leaf fn.2 1 "map?"
 leaf fn.2 2 "sun.nio.fs.UnixPath"
 leaf fn.2 3 "\x02:vs-type"
@@ -27,8 +27,8 @@ leaf fn.2 16 "vs.interop/class-name-of"
 leaf fn.2 17 " cannot be cast to class java.nio.file.Path"
 leaf fn.2 18 "str"
 leaf fn.2 19 "java.lang.ClassCastException"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.nio.file.Files/walk" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

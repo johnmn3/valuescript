@@ -33,7 +33,6 @@ leaf fn 26 "throw-error"
 leaf fn 27 "No matching method "
 leaf fn 28 " found taking "
 leaf fn 29 " args for class "
-type 1 [:all [t0 t1 t2 t3] [[:Counted t2]] [:fn [[t0 t1 :string :string t2 t3] [:any :apply-unknown]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.interop/-call-method" ["f" "obj" "mname" "cn" "args" "k"] [1 :let "n" [2 :any "no-axiom count"] [3 :if [4 :any "no-axiom get"] [5 :any "no-axiom apply"] [6 :let "r" [7 :any "op try"] [8 :if [9 :any "no-axiom nth"] [10 :any "op do"] [11 :call "vs.interop/-no-method!" [12 :var "mname"] [13 :var "cn"] [14 :var "args"]]]]]]]
 cost none :any 2

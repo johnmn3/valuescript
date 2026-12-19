@@ -19,7 +19,6 @@ leaf fn 12 "/ by zero"
 leaf fn 13 "quot"
 leaf fn 14 "less-than"
 leaf fn 15 "values-not-equal"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :mul t3 t1 t4] [:Arith :quot t0 t1 t3] [:Arith :sub t3 :long t5] [:Join t0 t6 t2] [:Join t5 t3 t6]] [:fn [[t0 t1] t2]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.Math/floorDivExact" ["x" "y"] [1 :call "java.lang.StrictMath/floorDivExact" [2 :var "x"] [3 :var "y"]]]
 cost none :callee 1

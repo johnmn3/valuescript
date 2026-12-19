@@ -6,7 +6,6 @@ order 1000000
 module fn fn.wasm sha256:19cdc8eeb8b3f5df93105aa69d251d3454a71af98c7c31ac5217193c0e217223 557 kind=1 arity=67
 leaf fn 0 "eve.mem/IMemRegion--vs-t--sub-i64!"
 leaf fn 1 "vs.core/rt-ptc-call3"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:open-protocol "eve.mem/IMemRegion"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.mem/-sub-i64!" ["this" "a1__" "a2__"] [1 :any "no-axiom vs.core/rt-ptc-call3"]]
 cost none :any 1

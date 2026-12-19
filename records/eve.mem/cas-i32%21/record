@@ -26,7 +26,6 @@ leaf fn 1 "vs.core/rt-ptc-fn"
 leaf fn 2 "vs.core/rt-vec-lit"
 leaf fn 3 "apply"
 inline eve.mem/-cas-i32!
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any :call-any]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.mem/cas-i32!" ["r" "byte-off" "exp" "des"] [1 :call "eve.mem/-cas-i32!" [2 :var "r"] [3 :var "byte-off"] [4 :var "exp"] [5 :var "des"]]]
 cost none :callee 1

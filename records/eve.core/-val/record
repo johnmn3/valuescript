@@ -6,7 +6,6 @@ order 1000000
 module fn fn.wasm sha256:af02beb37445a56df0e20579d733b2bf6def6a5610f6d3c762d60d8819eb28a2 486 kind=1 arity=65
 leaf fn 0 "eve.core/IMapEntry--vs-t--val"
 leaf fn 1 "vs.core/rt-ptc-call1"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:open-protocol "eve.core/IMapEntry"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.core/-val" ["this"] [1 :any "no-axiom vs.core/rt-ptc-call1"]]
 cost none :any 1

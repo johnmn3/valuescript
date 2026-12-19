@@ -6,7 +6,6 @@ module fn fn.wasm sha256:55eee37ac56e01587809ee674724303879a8bea6a497ae788226a61
 leaf fn 0 "vs.analyzer/ty-str-lt"
 leaf fn 1 "make-fn-value"
 leaf fn 2 "vs.analyzer/ty-msort"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Conj t2 t3 t4] [:Conj t2 t5 t8] [:Conj t5 t6 t7] [:Conj t9 [:tuple t6 t6] t10] [:Conj t9 [:tuple t6] t11] [:Counted t0] [:Counted t12] [:Counted t3] [:Counted t6] [:Join [:tuple] t10 t9] [:Join [:tuple] t7 t16] [:Join [:tuple] t8 t2] [:Join t0 t3 t1] [:Join t11 t9 t13] [:Join t13 t14 t12] [:Join t15 t7 t5] [:Join t16 t7 t17] [:Join t17 t7 t15] [:Join t4 t2 t14] [:Seqable t0 t6] [:Seqable t12 t3] [:Seqable t3 t6]] [:fn [[t0] t1]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-sort-texts" ["v"] [1 :call "vs.analyzer/ty-msort" [2 :var "v"] [3 :any "op var"]]]
 cost none :any 3

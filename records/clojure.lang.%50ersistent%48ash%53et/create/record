@@ -4,7 +4,6 @@ source src/clojure/lang/PersistentHashSet.vs
 span sha256:e96a1e0835e778a8357e8e8b1e4691f89cfc42eaefa16795acb18f8154faff4d 33
 module fn fn.wasm sha256:1829d391a829dbf1f7fb1276af5b6d7f2763830e5e9a2db6e36c50aae83fcffb 432 kind=1 arity=65
 leaf fn 0 "set"
-type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:set t1]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "clojure.lang.PersistentHashSet/create" ["items"] [1 :any "no-axiom set"]]
 cost none :any 1

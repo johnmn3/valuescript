@@ -18,7 +18,6 @@ leaf fn 11 "vs.core/rt-accpush"
 leaf fn 12 "vs.core/rt-arr-kind!"
 inline vs.core/prog-h-arr-default
 inline vs.core/prog-h-coll-mkarr
-type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/rt-arr-kind!"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-arr-sized" ["k" "n"] [1 :any "no-axiom vs.core/rt-arr-kind!"]]
 cost none :any 1

@@ -39,7 +39,6 @@ leaf fn 14 "vs.core/num-add"
 leaf fn 15 "conj!"
 leaf fn 16 "eve.encoding/code-points->string"
 inline eve.net.bytes/code-points
-type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:any :apply-unknown]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.bytes/units->str" ["us"] [1 :call "eve.encoding/code-points->string" [2 :if [3 :any "no-axiom some"] [4 :call "eve.net.bytes/code-points" [5 :var "us"]] [6 :var "us"]]]]
 cost none :any 3

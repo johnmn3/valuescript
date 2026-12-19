@@ -2,10 +2,8 @@ vs-record 1
 name vs.jit.runtime-abi/mark-anode-ctor-fi
 source src/vs/jit/runtime_abi.vs
 span sha256:7293b4ad21b644f047a18fd730ea52f22d499d8e215b14ac6972f3d5a08433b7 104
-module fn fn.wasm sha256:d7e382894ded7ec1e4306d7114df2bcb9bbbf0e79dba8087b181c7ac0f4a078d 699 kind=1
+module fn fn.wasm sha256:051cdd05cbceddfa06d02f7fd8ba4baaa12eaa6b55dd91497d78b6d721a0521d 616 kind=1
 leaf fn 0 "_wbSlab"
-leaf fn 1 "vs.core/rt-lng-bits"
-typed 0 any,long>any fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit.runtime-abi/mark-anode-ctor-fi" ["mb" "idx"] [1 :any "op do"]]
 cost none :any 1

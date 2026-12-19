@@ -6,7 +6,6 @@ module fn fn.wasm sha256:ba2b91007f32cf7861bceebddb2f8f452b31a78c566879a8491bced
 leaf fn 0 "str"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "vs.analyzer/reader-symbol"
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "reader-symbol-name"]]] [:any [:no-summary "vs.reader-host/sym"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/vs-suffix-sym" ["l" "suffix"] [1 :let "sn" [2 :any "no-axiom reader-symbol-ns"] [3 :if [4 :var "sn"] [5 :call "vs.reader-host/sym" [6 :any "str of other than a text and a raw number"] [7 :var "sn"]] [8 :call "vs.analyzer/reader-symbol" [9 :any "str of other than a text and a raw number"]]]]]
 cost none :any 2

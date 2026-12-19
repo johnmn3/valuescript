@@ -21,7 +21,6 @@ leaf meta 13 "merge"
 leaf meta 14 "vs.core/prog-h-def-meta!"
 leaf fn 0 "System/currentTimeMillis"
 inline eve.process/now-ms
-type 1 [:fn [[] [:any [:no-summary "System/currentTimeMillis"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.fold/now" [] [1 :call "eve.process/now-ms"]]
 cost none :callee 1

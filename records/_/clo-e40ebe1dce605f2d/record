@@ -2,10 +2,10 @@ vs-record 1
 name clo-e40ebe1dce605f2d
 source src/java/util/ArrayDeque.vs
 span sha256:09e2c68bf8f4103feff649b553c2b823b540bbc1bd4da3706c700969441c6f03 2149
-module clo-e40ebe1dce605f2d clo-e40ebe1dce605f2d.wasm sha256:33b57ce07ac02add6270efdaa004cd5efd9c7759883d31433e094eec10f6d527 476 kind=1 cid=clo-e40ebe1dce605f2d capc=0 argc=1 arity=65
+module clo-e40ebe1dce605f2d clo-e40ebe1dce605f2d.wasm sha256:33b57ce07ac02add6270efdaa004cd5efd9c7759883d31433e094eec10f6d527 476 kind=1 arity=65
 leaf clo-e40ebe1dce605f2d 0 "\x02:state"
 leaf clo-e40ebe1dce605f2d 1 "get"
 leaf clo-e40ebe1dce605f2d 2 "deref"
 leaf clo-e40ebe1dce605f2d 3 "peek"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

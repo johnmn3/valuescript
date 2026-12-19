@@ -29,7 +29,6 @@ inline vs.analyzer/eo-escape!
 inline vs.analyzer/eo-label!
 inline vs.analyzer/eo-of
 inline vs.analyzer/eo-site-root!
-type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] [:any :ambiguous] [:or :boolean :nil]] [:tuple [:tuple :long :long :string]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-lazy-body" ["f" "from" "env" "spawn?"] [1 :any "op do"]]
 cost none :any 1

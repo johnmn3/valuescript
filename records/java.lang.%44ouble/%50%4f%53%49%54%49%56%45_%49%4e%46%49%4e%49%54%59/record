@@ -6,7 +6,6 @@ module value value.wasm sha256:23cf6c52f7bf40787c77f63244da0fa6a79f846baee6c782a
 leaf value 0 "java.lang.Double/POSITIVE_INFINITY"
 leaf value 1 "vs.core/rt-dbl"
 leaf value 2 "vs.core/rt-def-set!"
-type 1 [:any [:no-summary "vs.core/rt-dbl"]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.Double/POSITIVE_INFINITY" [] [1 :any "no typed core"]]
 cost none :any 1

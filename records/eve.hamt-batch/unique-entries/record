@@ -18,7 +18,6 @@ leaf fn 10 "\x02:vs.fold/none"
 leaf fn 11 "clo-7b015a01799b4884"
 leaf fn 12 "vs.core/prog-h-c9-site"
 leaf fn 13 "into"
-type 1 [:all [t0 t1 t2] [[:Seqable t0 t1] [:Seqable t1 t2]] [:fn [[t0] [:any [:arity "into" 3]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.hamt-batch/unique-entries" ["entries"] [1 :any "no-axiom into"]]
 cost none :any 1

@@ -38,7 +38,6 @@ leaf fn 13 "eve.guard/IGuarded--vs-t--unwrap"
 leaf fn 14 "vs.core/rt-ptc-call1"
 inline eve.guard/-unwrap
 inline vs.interop/instance-of?
-type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:open-protocol "eve.guard/IGuarded"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.guard/unwrap" ["x"] [1 :if [2 :call "vs.interop/instance-of?" [3 :any "no-axiom vs.core/prog-h-type-object"] [4 :var "x"]] [5 :call "eve.guard/-unwrap" [6 :var "x"]] [7 :var "x"]]]
 cost none :any 3

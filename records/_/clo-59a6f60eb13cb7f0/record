@@ -2,7 +2,7 @@ vs-record 1
 name clo-59a6f60eb13cb7f0
 source vendor/cohost/src/cohost/atom.cljc
 span sha256:74174def8929c61531b027c09fe5dbd7f69a2771a408e9d397ac05ec78c38eb2 917
-module clo-59a6f60eb13cb7f0 clo-59a6f60eb13cb7f0.wasm sha256:122719be69d7f1eb1ed2400f8e394cf927e866b7cb0921184337a62e0a5bd916 1169 kind=1 cid=clo-59a6f60eb13cb7f0 capc=4 argc=1 arity=69
+module clo-59a6f60eb13cb7f0 clo-59a6f60eb13cb7f0.wasm sha256:c6e49e2529d163a65b865ecb0e17efa778494eeba9895a330013b6d26cd9a605 1076 kind=1 cid=clo-59a6f60eb13cb7f0 capc=4 argc=1 arity=69
 leaf clo-59a6f60eb13cb7f0 0 "apply"
 leaf clo-59a6f60eb13cb7f0 1 "cohost.atom/check-tier-value!"
 leaf clo-59a6f60eb13cb7f0 2 "\x01java.lang.IllegalStateException"
@@ -10,4 +10,4 @@ leaf clo-59a6f60eb13cb7f0 3 "Invalid reference state"
 leaf clo-59a6f60eb13cb7f0 4 "cohost.adapter/ex*"
 leaf clo-59a6f60eb13cb7f0 5 "throw-error"
 layout value collection
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -2,7 +2,7 @@ vs-record 1
 name clo-53b7868aad1b1b4a
 source src/java/lang/StringBuilder.vs
 span sha256:60e52389ab313937ac3380f5379b15f1d82d00d853fed165fa9a489da33fe8cf 2353
-module clo-53b7868aad1b1b4a clo-53b7868aad1b1b4a.wasm sha256:7d77b65783f377b6bfee1960aaf7edd124be6ee67c5cc4844f18f56114bab262 1033 kind=1 cid=clo-53b7868aad1b1b4a capc=0 argc=3 arity=67
+module clo-53b7868aad1b1b4a clo-53b7868aad1b1b4a.wasm sha256:721655c698464f08f3e79ead815a0316d391b7c0431a57ea073ce58e9fd2b360 1124 kind=1 cid=clo-53b7868aad1b1b4a capc=0 argc=3 arity=67
 leaf clo-53b7868aad1b1b4a 0 "\x02:buf"
 leaf clo-53b7868aad1b1b4a 1 "get"
 leaf clo-53b7868aad1b1b4a 2 "deref"
@@ -13,8 +13,12 @@ leaf clo-53b7868aad1b1b4a 6 "begin "
 leaf clo-53b7868aad1b1b4a 7 ", end "
 leaf clo-53b7868aad1b1b4a 8 ", length "
 leaf clo-53b7868aad1b1b4a 9 "str"
-leaf clo-53b7868aad1b1b4a 10 "java.lang.StringIndexOutOfBoundsException"
-leaf clo-53b7868aad1b1b4a 11 "vs.interop/throw!"
-leaf clo-53b7868aad1b1b4a 12 "subs"
+leaf clo-53b7868aad1b1b4a 10 "\x02:vs-type"
+leaf clo-53b7868aad1b1b4a 11 "java.lang.StringIndexOutOfBoundsException"
+leaf clo-53b7868aad1b1b4a 12 "\x02:message"
+leaf clo-53b7868aad1b1b4a 13 "\x02:cause"
+leaf clo-53b7868aad1b1b4a 14 "vs.core/rt-kvmap-own"
+leaf clo-53b7868aad1b1b4a 15 "throw-error"
+leaf clo-53b7868aad1b1b4a 16 "subs"
 layout value collection
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

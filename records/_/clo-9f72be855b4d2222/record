@@ -2,7 +2,7 @@ vs-record 1
 name clo-9f72be855b4d2222
 source src/java/lang/StringBuilder.vs
 span sha256:60e52389ab313937ac3380f5379b15f1d82d00d853fed165fa9a489da33fe8cf 2353
-module clo-9f72be855b4d2222 clo-9f72be855b4d2222.wasm sha256:b3b9370ee629d2589e1249ebdc77f7fe1d2d9791676948011b9135d1eba830be 2290 kind=1 cid=clo-9f72be855b4d2222 capc=0 argc=3 arity=67
+module clo-9f72be855b4d2222 clo-9f72be855b4d2222.wasm sha256:8d4e1ff1536d0812d22019700493053270a76546dae8eef357d89aba2e7363df 2367 kind=1 cid=clo-9f72be855b4d2222 capc=0 argc=3 arity=67
 leaf clo-9f72be855b4d2222 0 "\x02:buf"
 leaf clo-9f72be855b4d2222 1 "get"
 leaf clo-9f72be855b4d2222 2 "deref"
@@ -13,19 +13,23 @@ leaf clo-9f72be855b4d2222 6 "greater-or-equal"
 leaf clo-9f72be855b4d2222 7 "Index "
 leaf clo-9f72be855b4d2222 8 " out of bounds for length "
 leaf clo-9f72be855b4d2222 9 "str"
-leaf clo-9f72be855b4d2222 10 "java.lang.StringIndexOutOfBoundsException"
-leaf clo-9f72be855b4d2222 11 "vs.interop/throw!"
-leaf clo-9f72be855b4d2222 12 "int"
-leaf clo-9f72be855b4d2222 13 "assoc"
-leaf clo-9f72be855b4d2222 14 "lookup-value"
-leaf clo-9f72be855b4d2222 15 "char"
-leaf clo-9f72be855b4d2222 16 "transient"
-leaf clo-9f72be855b4d2222 17 "persistent!"
-leaf clo-9f72be855b4d2222 18 "nth"
-leaf clo-9f72be855b4d2222 19 "less-or-equal"
-leaf clo-9f72be855b4d2222 20 "conj!"
-leaf clo-9f72be855b4d2222 21 "map"
-leaf clo-9f72be855b4d2222 22 "apply"
-leaf clo-9f72be855b4d2222 23 "reset!"
+leaf clo-9f72be855b4d2222 10 "\x02:vs-type"
+leaf clo-9f72be855b4d2222 11 "java.lang.StringIndexOutOfBoundsException"
+leaf clo-9f72be855b4d2222 12 "\x02:message"
+leaf clo-9f72be855b4d2222 13 "\x02:cause"
+leaf clo-9f72be855b4d2222 14 "vs.core/rt-kvmap-own"
+leaf clo-9f72be855b4d2222 15 "throw-error"
+leaf clo-9f72be855b4d2222 16 "int"
+leaf clo-9f72be855b4d2222 17 "assoc"
+leaf clo-9f72be855b4d2222 18 "lookup-value"
+leaf clo-9f72be855b4d2222 19 "char"
+leaf clo-9f72be855b4d2222 20 "transient"
+leaf clo-9f72be855b4d2222 21 "persistent!"
+leaf clo-9f72be855b4d2222 22 "nth"
+leaf clo-9f72be855b4d2222 23 "less-or-equal"
+leaf clo-9f72be855b4d2222 24 "conj!"
+leaf clo-9f72be855b4d2222 25 "map"
+leaf clo-9f72be855b4d2222 26 "apply"
+leaf clo-9f72be855b4d2222 27 "reset!"
 layout value collection
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -46,9 +46,8 @@ leaf fn 21 "vs.core/rt-get-door"
 leaf fn 22 "vs.core/prog--get--2"
 inline eve.deftype-proto.serialize/bin-view
 inline eve.encoding/make-bytes
-type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] :none]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "eve.crypto-io/of-ints" ["xs"] [1 :let "xs'1" [2 :any "no-axiom vec"] [3 :let "n" [4 :op "count" ["any"] [5 :var "xs'1"]] [6 :let "out" [7 :call "eve.encoding/make-bytes" [8 :var "n"]] [9 :any "op do"]]]]]
+cost cir [0 :defn "eve.crypto-io/of-ints" ["xs"] [1 :let "xs'1" [2 :any "no-axiom vec"] [3 :let "n" [4 :any "count-receiver"] [5 :let "out" [6 :call "eve.encoding/make-bytes" [7 :var "n"]] [8 :any "op do"]]]]]
 cost none :any 2
 layout value
 minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

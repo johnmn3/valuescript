@@ -2,7 +2,7 @@ vs-record 1
 name clo-551c1acc11444cc9
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:fde19d8e6afc405893d0123db7f90e164ac9c413a86ee73594ad64257f39090c 706
-module clo-551c1acc11444cc9 clo-551c1acc11444cc9.wasm sha256:07e709e34dd6ab5f79f87947825de17a545b344dad5f345efb8326f52b935caf 2471 kind=1 cid=clo-551c1acc11444cc9 capc=4 argc=0 arity=68
+module clo-551c1acc11444cc9 clo-551c1acc11444cc9.wasm sha256:158c98fdd33c736514d31818ca8f342fd9b8cda6ef3f131b782388c440a9845a 2392 kind=1 cid=clo-551c1acc11444cc9 capc=4 argc=0 arity=68
 leaf clo-551c1acc11444cc9 0 "cohost.adapter/installed"
 leaf clo-551c1acc11444cc9 1 "lookup-value"
 leaf clo-551c1acc11444cc9 2 "deref"
@@ -35,4 +35,4 @@ leaf clo-551c1acc11444cc9 28 "clo-e6b3e31c51ccbeae"
 leaf clo-551c1acc11444cc9 29 "clo-cdbc57013acda489"
 leaf clo-551c1acc11444cc9 30 "try-runtime"
 layout value collection
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:f6e7a5087ae09588f32f9d55454dcab0c5c163e9131e2b808f31f90ca44ba671 70
 module fn fn.wasm sha256:c20136a32ee9ed14c06533bf92ff162c479db7a529ee99f935aaca6a228c7192 362 kind=1
 leaf fn 0 "vs.core/prog-h-hof-comp"
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]]] [:any [:no-summary "vs.core/rt-xf-callable"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--comp--3" ["a" "b" "c"] [1 :any "no-axiom vs.core/prog-h-hof-comp"]]
 cost none :any 1

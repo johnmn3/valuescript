@@ -25,7 +25,6 @@ leaf meta 17 "zipmap"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.ed25519/mul-add"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted t1] [:Counted t3] [:Seqable t0 t4] [:Seqable t1 t5] [:Seqable t2 t6] [:Seqable t3 t7]] [:fn [[t0 t1 t2 t3] [:or :nil [:vec [:any [:no-instance :Seqable "[:tuple t0 t1]"]]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.portable-crypto/ed25519-mul-add" ["a" "p" "b" "q"] [1 :call "eve.net.ed25519/mul-add" [2 :var "a"] [3 :var "p"] [4 :var "b"] [5 :var "q"]]]
 cost none :callee 1

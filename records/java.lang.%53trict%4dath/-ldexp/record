@@ -4,7 +4,6 @@ source src/java/lang/StrictMath.vs
 span sha256:90b5890df69c3429567f10d8f4f74ae4f21d648c74d5e2f41d293ea7d5bda20e 178
 module fn fn.wasm sha256:26d1e5a12d67c0b0ae8c2c2af13c76c50b2ffb812f8202b9296ea18609b8ed37 801 kind=1 arity=66
 leaf fn 0 "java.lang.StrictMath/-pow2"
-type 1 [:all [t0 t1 t2 t3] [[:Arith :mul t0 :double t2] [:Arith :mul t2 :double t3] [:Join t3 t2 t1]] [:fn [[t0 :none] t1]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.StrictMath/-ldexp" ["x" "k"] [1 :if [2 :any "no-axiom >"] [3 :any "no-axiom *"] [4 :any "no-axiom *"]]]
 cost none :any 2

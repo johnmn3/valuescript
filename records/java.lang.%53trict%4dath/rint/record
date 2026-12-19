@@ -26,7 +26,6 @@ leaf fn 19 "less-than"
 leaf fn 20 "java.lang.StrictMath/-nz"
 leaf fn 21 "lookup-value"
 leaf fn 22 "vs.core/rt-dbl"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add :long t1 t2] [:Arith :div :long t3 t4] [:Arith :sub :long [:or :nil t0] t5] [:Arith :sub t2 :long t6] [:Join t5 [:or :nil t0] t1] [:Join t6 t1 t3]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-dbl"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.StrictMath/rint" ["a"] [1 :call "java.lang.StrictMath/-dbl" [2 :call "java.lang.StrictMath/-rint" [3 :call "java.lang.StrictMath/-d" [4 :var "a"]]]]]
 cost none :callee 3

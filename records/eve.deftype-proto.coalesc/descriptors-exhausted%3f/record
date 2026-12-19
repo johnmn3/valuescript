@@ -45,7 +45,6 @@ leaf fn 20 "eve.deftype-proto.coalesc/STATUS_ZEROED_UNUSED"
 inline eve.deftype-proto.coalesc/desc-table-offset
 inline eve.deftype-proto.coalesc/find-zeroed-slot
 inline eve.deftype-proto.coalesc/max-descs
-type 1 [:all [t0] [[:Arith :add t0 :long :long] [:Arith :add t0 [:any [:arity "vs.core/num-add" 4]] :long]] [:fn [[t0] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.coalesc/descriptors-exhausted?" ["region"] [1 :any "no-axiom =="]]
 cost none :any 1

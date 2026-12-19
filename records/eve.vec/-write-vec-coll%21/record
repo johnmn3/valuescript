@@ -28,7 +28,6 @@ leaf fn 0 "clo-4aa453107442d029"
 leaf fn 1 "vec"
 leaf fn 2 "mapv"
 leaf fn 3 "eve.vec/assemble-vec!"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add [:or :nil t0] :long t3] [:Arith :add t3 :long t4] [:Seqable t2 [:or :nil :ratio]]] [:fn [[[:or :nil t0] t1 t2] [:any :apply-unknown]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.vec/-write-vec-coll!" ["sio" "_serialize-val" "coll"] [1 :call "eve.vec/assemble-vec!" [2 :var "sio"] [3 :any "no-axiom mapv"]]]
 cost none :any 3

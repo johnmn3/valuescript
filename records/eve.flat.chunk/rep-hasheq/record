@@ -37,7 +37,6 @@ leaf fn 10 "vs.interop/-own-method"
 leaf fn 11 "hash"
 leaf fn 12 "vs.core/num-ulong"
 inline vs.interop/java-hash
-type 1 [:all [t0 t1] [[:Get [:or :nil t0] [:key :vs-type] t1]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/num-ulong"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/rep-hasheq" ["x"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1

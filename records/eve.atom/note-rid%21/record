@@ -31,7 +31,6 @@ leaf fn 3 "vs.core/rt-get-door"
 leaf fn 4 "vs.core/prog--get--2"
 leaf fn 5 "clo-995830f790995049"
 leaf fn 6 "swap!"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :max :nil t3 t4] [:Assoc t5 :nil t4 t6] [:Get t0 [:key :rids] [:or :nil [:atom [:or :nil t5]]]] [:Get t5 :nil t7] [:Join [:or :nil t5] :nil t2] [:Join t6 :nil [:or :nil t5]] [:Join t7 :nil t3] [:Seqable t1 t8]] [:fn [[t0 t1] t2]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.atom/note-rid!" ["journal" "p__1"] [1 :let "vec__0" [2 :var "p__1"] [3 :let "c" [4 :any "no-axiom clojure.core/nth"] [5 :let "q" [6 :any "no-axiom clojure.core/nth"] [7 :let "when_let__0" [8 :let "r__gdf1291617034_0" [9 :any "no-axiom vs.core/rt-get-door"] [10 :if [11 :any "no-axiom vs.core/rt-same?"] [12 :any "no-axiom vs.core/prog--get--2"] [13 :var "r__gdf1291617034_0"]]] [14 :if [15 :var "when_let__0"] [16 :let "rids" [17 :var "when_let__0"] [18 :any "no-axiom swap!"]] [19 :const nil]]]]]]]
 cost none :any 4

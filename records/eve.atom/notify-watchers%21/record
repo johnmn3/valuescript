@@ -68,7 +68,6 @@ leaf fn 21 "eve.atom/watch-notify-listeners"
 inline eve.atom/MmapAtom--vs-new
 inline eve.atom/fire-watches!
 inline eve.atom/watches-for
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Counted t4] [:Get t0 [:key :watches] [:or :nil [:atom t5]]] [:Get t5 t1 t6] [:Join [:or :nil [:seq t13]] t9 t11] [:Join t10 t11 [:or :nil t8]] [:Join t4 :nil t7] [:Join t6 :nil t4] [:Join t7 [:or :nil [:seq t12]] t10] [:Join t8 :nil t9] [:Seqable t4 t12] [:Seqable t8 t13]] [:fn [[t0 t1 t2 t3] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.atom/notify-watchers!" ["ds" "atom-slot-idx" "old-delivered" "new-delivered"] [1 :let "vw--a--domain-state" [2 :var "ds"] [3 :let "vw--a--atom-slot-idx" [4 :var "atom-slot-idx"] [5 :let "a" [6 :call "eve.atom/MmapAtom--vs-new" [7 :var "vw--a--domain-state"] [8 :var "vw--a--atom-slot-idx"]] [9 :any "op do"]]]]]
 cost none :callee 6

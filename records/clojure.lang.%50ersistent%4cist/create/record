@@ -6,7 +6,6 @@ module fn fn.wasm sha256:059bc8a7e1b43f32da11fee96f39e2071793129e901fd3cf310b4cd
 leaf fn 0 "list"
 leaf fn 1 "lookup-value"
 leaf fn 2 "apply"
-type 1 [:all [t0] [] [:fn [[t0] [:any :apply-unknown]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "clojure.lang.PersistentList/create" ["items"] [1 :any "no-axiom apply"]]
 cost none :any 1

@@ -23,7 +23,6 @@ leaf meta 15 "zipmap"
 leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.ed25519/sign"
-type 1 [:all [t0 t1 t2 t3] [[:Seqable t0 t2] [:Seqable t1 t3]] [:fn [[t0 t1] [:vec [:any [:no-instance :Seqable "[:tuple t0 t1]"]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.portable-crypto/ed25519-sign" ["seed" "msg"] [1 :call "eve.net.ed25519/sign" [2 :var "seed"] [3 :var "msg"]]]
 cost none :callee 1

@@ -2,15 +2,11 @@ vs-record 1
 name vs.wasm.encode/body-start
 source src/vs/wasm/encode.vs
 span sha256:b43a07182cfcd63b82efac6e356b4cb182700512e9fa7b43290bf320c20eecfa 158
-module fn fn.wasm sha256:3465c66583d0a162c23c8bc63d40ca42f9fbdbfcb45076ff97a93da80a18df12 836 kind=1
+module fn fn.wasm sha256:4b2278c978bf05bae6f8501128d210f8e617df3ebf001289bf39fe3308a75064 693 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth-or"
 leaf fn 1 "\x02:-"
 leaf fn 2 "values-equal"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-double"
 inline vs.wasm.encode/typed?
-typed 0 any,long>long fn$t0
-typed 1 any,double>double fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.encode/body-start" ["form" "skip"] [1 :if [2 :call "vs.wasm.encode/typed?" [3 :var "form"] [4 :var "skip"]] [5 :any "no-axiom +"] [6 :any "no-axiom +"]]]
 cost none :callee 2

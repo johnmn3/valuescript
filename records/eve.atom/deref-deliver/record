@@ -50,7 +50,6 @@ leaf fn 7 "clo-e05a8dec63968c1f"
 leaf fn 8 "try-runtime"
 leaf fn 9 "vs.core/rt-reset-door"
 leaf fn 10 "vs.core/prog--reset!--2"
-type 1 [:fn [[] [:any :ambiguous]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.atom/deref-deliver" [] [1 :let "h" [2 :any "no-axiom deref"] [3 :if [4 :any "no-axiom fn?"] [5 :var "h"] [6 :if [7 :op "identical?" ["any" "any"] [8 :const :other] [9 :var "h"]] [10 :const nil] [11 :let "v" [12 :any "op try"] [13 :if [14 :var "v"] [15 :any "op do"] [16 :any "op do"]]]]]]]
 cost none :any 2

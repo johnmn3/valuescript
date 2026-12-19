@@ -11,7 +11,6 @@ leaf fn 4 "java.lang.IllegalStateException"
 leaf fn 5 "mesh-spawn: no worker mesh on this leg"
 leaf fn 6 "vs.core/prog-h-throwable"
 leaf fn 7 "throw-error"
-type 1 [:all [t0] [] [:fn [[t0] :none]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.base.thread/mesh-spawn*" ["f"] [1 :any "op do"]]
 cost none :any 1

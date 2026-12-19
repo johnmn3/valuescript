@@ -6,7 +6,6 @@ module fn fn.wasm sha256:e13163e6077679ce74dd7a97a94b6a916e4424e91d798ae33641b2c
 module fn.1 fn.1.wasm sha256:29d421a267058a2e90743249f06a56d71fcb4bcabcc9f191259faa4461ebe09a 526 kind=1 arity=67
 leaf fn 0 "vs.core/prog--thread-pmap-sync--2"
 leaf fn.1 0 "vs.core/prog--thread-pmap-sync--2"
-type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/prog--thread-pmap-sync--2"]]] [[t2 t3 t4] [:any [:no-summary "vs.core/prog--thread-pmap-sync--2"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.base.thread/thread-pmap-sync" [] [1 :any "no typed core"]]
 cost none :any 1

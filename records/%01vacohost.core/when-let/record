@@ -3,7 +3,7 @@ name vacohost.core/when-let
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
 order 1000000
-module fn fn.wasm sha256:8a9fd27c15fb7fe996e0052c586888da6c572e28e73188f46316286087103b4e 2144 kind=1 arity=68
+module fn fn.wasm sha256:ea17311aa886ccd61dd1f2c0468c8692f5bc5f54d40cd2ee8cf831a3c8d4d6f2 2065 kind=1 arity=68
 leaf fn 0 "\x01clojure.lang.IPersistentVector"
 leaf fn 1 "cohost.shim/instance-of?"
 leaf fn 2 "cohost.shim/new-IllegalArgumentException"
@@ -33,8 +33,8 @@ leaf fn 25 "\x01temp__f174241985_2__auto__"
 leaf fn 26 "concat"
 leaf fn 27 "seq"
 leaf fn 28 "\x01cohost.core\x00when"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/when-let" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -4,7 +4,6 @@ source src/java/lang/System.vs
 span sha256:d9c073e0d4f449472de5bb07bd3e06ed67ad85a4434a00acdb6b8a9504a9bcf6 28
 module fn fn.wasm sha256:9e1ce70549a64066cc35ef5821f501a7ffcc9c53f8b52547b03a448b9f69002e 398 kind=1 arity=64
 leaf fn 0 "\x0a"
-type 1 [:fn [[] :string]]
 cost v1 resources=blocks,c15,sigma axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.System/lineSeparator" [] [1 :const :other]]
 cost lp c.1 0

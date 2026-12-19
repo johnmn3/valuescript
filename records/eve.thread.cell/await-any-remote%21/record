@@ -24,7 +24,6 @@ leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-a5e701b93e20df5a"
 leaf fn 1 "eve.thread.cell/call-in-loop"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Get t2 [:key :cancel-requested] t3] [:Get t2 [:key :state] t4] [:Join [:atom t2] :nil t1] [:Seqable t0 [:atom t2]]] [:fn [[t0] t1]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.cell/await-any-remote!" ["es"] [1 :call "eve.thread.cell/call-in-loop" [2 :const nil] [3 :fn []]]]
 cost none :callee 1

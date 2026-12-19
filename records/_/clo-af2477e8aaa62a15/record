@@ -2,9 +2,9 @@ vs-record 1
 name clo-af2477e8aaa62a15
 source src/java/util/concurrent/TimeUnit.vs
 span sha256:84604e415669d0e71c9d8699d99dd37769afbce860bd405bde21d98f8f5dd6e0 1095
-module clo-af2477e8aaa62a15 clo-af2477e8aaa62a15.wasm sha256:7d58d43b54f1f0bdc6a8df7ff20c81f95dc027d0d17601b38ae1c4f57288aca5 460 kind=1 cid=clo-af2477e8aaa62a15 capc=0 argc=1 arity=65
+module clo-af2477e8aaa62a15 clo-af2477e8aaa62a15.wasm sha256:7d58d43b54f1f0bdc6a8df7ff20c81f95dc027d0d17601b38ae1c4f57288aca5 460 kind=1 arity=65
 leaf clo-af2477e8aaa62a15 0 "\x02:name"
 leaf clo-af2477e8aaa62a15 1 "get"
 leaf clo-af2477e8aaa62a15 2 "hash"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

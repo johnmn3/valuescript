@@ -23,7 +23,6 @@ leaf meta 15 "list"
 leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :nil]]]
 cost v1 resources=blocks,c15,sigma axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.types/print-form" ["_env" "_type-name" "_spec"] [1 :const nil]]
 cost lp c.1 0

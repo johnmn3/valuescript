@@ -4,7 +4,6 @@ source src/java/util/Random.vs
 span sha256:3f16e451cae4240f6d9092315aa8efe2cfc2a677cf68a6b8f06214669a04531a 122
 module fn fn.wasm sha256:d51373493afae6db6e4d3b8655c1f9e856237656fd5a15adb991922b3f5ceaca 603 kind=1 arity=65
 leaf fn 0 "java.util.Random/-next!"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18] [[:Arith :add t1 t2 t3] [:Arith :add t4 t5 t6] [:Arith :mod t3 :long t7] [:Arith :mod t6 :long t8] [:Arith :mul t10 :long t2] [:Arith :mul t11 :long t4] [:Arith :mul t12 :long t5] [:Arith :mul t7 :long t13] [:Arith :mul t8 :long t14] [:Arith :mul t9 :long t1] [:Arith :quot t15 :long t9] [:Arith :quot t16 :long t11] [:Arith :sub t15 t1 t10] [:Arith :sub t16 t4 t12] [:Get t0 [:key :state] [:atom t17]] [:Get t0 [:key :state] [:atom t18]] [:Get t17 [:key :seed] t15] [:Get t18 [:key :seed] t16]] [:fn [[t0] [:any [:arity "+" 3]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.Random/-next-double!" ["this"] [1 :let "a" [2 :call "java.util.Random/-next!" [3 :var "this"] [4 :const 26]] [5 :let "b" [6 :call "java.util.Random/-next!" [7 :var "this"] [8 :const 27]] [9 :call "/" [10 :any "no-axiom +"] [11 :const :other]]]]]
 cost none :callee 2

@@ -20,7 +20,6 @@ leaf fn 12 "first"
 leaf fn 13 "rest"
 leaf fn 14 "java.math/BigInteger"
 leaf fn 15 "java.math/BigDecimal"
-type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/plain-integer?" ["x"] [1 :let "and__0" [2 :any "no-axiom vs.core/num-integer?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom not"] [7 :if [8 :var "and__1"] [9 :let "and__2" [10 :any "no-axiom not"] [11 :if [12 :var "and__2"] [13 :any "no-axiom not"] [14 :var "and__2"]]] [15 :var "and__1"]]] [16 :var "and__0"]]]]
 cost none :any 2

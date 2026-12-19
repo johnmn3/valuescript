@@ -83,7 +83,6 @@ leaf fn.1 73 "eve.jlog/H_MAGIC"
 leaf fn.1 74 "eve.jlog/LOG_MAGIC"
 leaf fn.1 75 "vs.core/num-uint"
 leaf fn.1 76 "vs.core/num-long"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Get t1 [:key :nonce] [:or :nil t2]] [:Get t1 [:key :region] t3] [:Get t1 [:key :slots] t4] [:Join [:map :keyword t6] t0 t1] [:Join t2 :long t5] [:Join t4 :long :long] [:Seqable t0 [:tuple :keyword t6]]] [:fn [[[:or :nil :string]] [:any [:no-summary "vs.core/rt-kvmap-own"]]] [[[:or :nil :string] t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.jlog/create!" [] [1 :any "no typed core"]]
 cost none :any 1

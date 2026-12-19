@@ -6,7 +6,6 @@ module fn fn.wasm sha256:b935fa9ad16ada97b4ee23230a7690b93c30e00d6144fc3e12aa647
 module fn.1 fn.1.wasm sha256:67b67de369409ffeb21102496bf26a11c906684911de6f1e647622820345727a 508 kind=1 arity=65
 leaf fn 0 "clo-e1b350f4610c9c33"
 leaf fn.1 0 "clo-0c9fd4265184ae6d"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join :long t2 t5] [:Join :long t5 t6]] [:fn [[] [:fn [[t0 t1] :long]]] [[[:or :nil [:fn [[[:any [:no-summary "second"]] [:any [:no-summary "second"]]] t2]]]] [:fn [[t3 t4] [:any :apply-unknown]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.Map$Entry/comparingByValue" [] [1 :any "no typed core"]]
 cost none :any 1

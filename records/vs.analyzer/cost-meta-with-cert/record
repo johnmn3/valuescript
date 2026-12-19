@@ -18,7 +18,6 @@ leaf fn 11 "vs.reader-host/makeMap"
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/reader-map
-type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] [:or :nil t1] t2] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/cost-meta-with-cert" ["vm" "cert" "name-sym"] [1 :if [2 :any "no-axiom nil?"] [3 :var "vm"] [4 :call "vs.analyzer/make-list" [5 :call "vs.analyzer/accumulator-3" [6 :call "vs.reader-host/sym" [7 :const :other] [8 :const :other]] [9 :if [10 :any "no-axiom nil?"] [11 :call "vs.analyzer/make-list" [12 :call "vs.analyzer/accumulator-2" [13 :call "vs.reader-host/sym" [14 :const :other] [15 :const :other]] [16 :call "vs.analyzer/make-list" [17 :call "vs.analyzer/accumulator-2" [18 :call "vs.analyzer/reader-symbol" [19 :const :other]] [20 :var "name-sym"]]]]] [21 :var "vm"]] [22 :call "vs.analyzer/reader-map" [23 :call "vs.analyzer/accumulator-2" [24 :any "no-axiom reader-keyword"] [25 :var "cert"]]]]]]]
 cost none :any 2

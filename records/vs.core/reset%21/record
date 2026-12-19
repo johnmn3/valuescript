@@ -7,7 +7,6 @@ leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "vs.core/prog--reset!--2"
 leaf fn 2 "reset!"
 leaf fn 3 "vs.core/prog-h-iatom-reset"
-type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-put-absent!"]] [:any [:no-summary "vs.core/rt-vconj"]]] [:any [:no-summary "vs.core/rt-vconj"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/reset!" ["atm" "val"] [1 :if [2 :any "no-axiom vs.core/-atom?"] [3 :any "no-axiom vs.core/prog--reset!--2"] [4 :any "no-axiom vs.core/prog-h-iatom-reset"]]]
 cost none :any 2

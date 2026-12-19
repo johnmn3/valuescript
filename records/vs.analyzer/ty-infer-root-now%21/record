@@ -63,7 +63,6 @@ leaf clo-7c0b67d87c87b942 21 "throw-error"
 inline vs.analyzer/ty-ends?
 inline vs.analyzer/ty-qualify
 inline vs.analyzer/ty-refusal
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0] :long]]]
 typed 0 any,any>long fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-infer-root-now!" ["node" "nsc"] [1 :let "defs" [2 :call "vs.analyzer/ty-root-defs" [3 :var "node"] [4 :op "vector" []]] [5 :let "flags" [6 :call "vs.analyzer/ty-root-flags" [7 :var "node"] [8 :op "map" []]] [9 :let "pn" [10 :any "no-axiom reduce"] [11 :let "whole" [12 :any "no-axiom ="] [13 :any "op do"]]]]]]

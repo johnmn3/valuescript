@@ -17,7 +17,6 @@ leaf fn 10 "vs.core/rt-kvmap-own"
 leaf fn 11 "throw-error"
 leaf fn 12 "java.lang.ArithmeticException"
 leaf fn 13 "Overflow to represent absolute value of Long.MIN_VALUE"
-type 1 [:all [t0 t1 t2] [[:Arith :sub :long t0 t2] [:Join t2 t0 t1]] [:fn [[t0] t1]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.StrictMath/absExact" ["a"] [1 :any "op do"]]
 cost none :any 1

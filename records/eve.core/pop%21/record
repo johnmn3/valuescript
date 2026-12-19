@@ -39,7 +39,6 @@ leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.core/ITransientVector--vs-t--pop!"
 leaf fn 1 "vs.core/rt-ptc-call1"
 inline eve.core/-pop!
-type 1 [:all [t0] [] [:fn [[t0] [:any [:open-protocol "eve.core/ITransientVector"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.core/pop!" ["tcoll"] [1 :call "eve.core/-pop!" [2 :var "tcoll"]]]
 cost none :callee 1

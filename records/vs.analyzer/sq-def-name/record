@@ -9,7 +9,6 @@ leaf fn 2 "js-nth"
 leaf fn 3 "def"
 leaf fn 4 "values-equal"
 leaf fn 5 "clojure.core"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "reader-symbol-name"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/sq-def-name" ["form"] [1 :if [2 :let "and__0" [3 :any "no-axiom form-list?"] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom >="] [8 :if [9 :var "and__1"] [10 :let "and__2" [11 :any "no-axiom reader-symbol?"] [12 :if [13 :var "and__2"] [14 :let "and__3" [15 :any "no-axiom ="] [16 :if [17 :var "and__3"] [18 :let "and__4" [19 :let "or__0" [20 :any "no-axiom nil?"] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :any "no-axiom ="]]] [25 :if [26 :var "and__4"] [27 :any "no-axiom reader-symbol?"] [28 :var "and__4"]]] [29 :var "and__3"]]] [30 :var "and__2"]]] [31 :var "and__1"]]] [32 :var "and__0"]]] [33 :any "no-axiom reader-symbol-name"] [34 :const nil]]]
 cost none :any 3

@@ -2,7 +2,7 @@ vs-record 1
 name clo-6ab211d6f8f35d7b
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:97a25eefac9a684e65ebaf8b4534bdd7bb48d28d1265920d82230d31f0df67c9 2468
-module clo-6ab211d6f8f35d7b clo-6ab211d6f8f35d7b.wasm sha256:281544c51df8a83204ba0fa05a09aa426203f6df4ccf3e8e340e2fe268339a22 887 kind=1 cid=clo-6ab211d6f8f35d7b capc=2 argc=2 arity=68
+module clo-6ab211d6f8f35d7b clo-6ab211d6f8f35d7b.wasm sha256:cfd65fa1a07c81cde54cfbeb8c02fc922c1983ed0dc49594f17984a6739e3b17 808 kind=1 cid=clo-6ab211d6f8f35d7b capc=2 argc=2 arity=68
 leaf clo-6ab211d6f8f35d7b 0 "cohost.core/conj"
 leaf clo-6ab211d6f8f35d7b 1 "lookup-value"
 leaf clo-6ab211d6f8f35d7b 2 "vs.core/rt-setof-own"
@@ -11,4 +11,4 @@ leaf clo-6ab211d6f8f35d7b 4 "cohost.core/cons"
 leaf clo-6ab211d6f8f35d7b 5 "cohost.core/reduce1"
 leaf clo-6ab211d6f8f35d7b 6 "cohost.core/assoc"
 layout value collection
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -2,7 +2,7 @@ vs-record 1
 name clo-c7dd0eaec8a37d6f
 source src/java/util/concurrent/CompletableFuture.vs
 span sha256:dec46488856d759dec218c1c4decf2f6d1562ea777c0939b9dd3b0a0ea92d1c1 459
-module clo-c7dd0eaec8a37d6f clo-c7dd0eaec8a37d6f.wasm sha256:5afa119c36d25c1f74f8fa5c6d6fe1f51bb28b1601a77c0efdcda9b461cdebb3 7378 kind=1 cid=clo-c7dd0eaec8a37d6f capc=3 argc=0 arity=67
+module clo-c7dd0eaec8a37d6f clo-c7dd0eaec8a37d6f.wasm sha256:5afa119c36d25c1f74f8fa5c6d6fe1f51bb28b1601a77c0efdcda9b461cdebb3 7378 kind=1 arity=67
 leaf clo-c7dd0eaec8a37d6f 0 "\x02:state"
 leaf clo-c7dd0eaec8a37d6f 1 "get"
 leaf clo-c7dd0eaec8a37d6f 2 "deref"
@@ -46,4 +46,4 @@ leaf clo-c7dd0eaec8a37d6f 39 "next"
 leaf clo-c7dd0eaec8a37d6f 40 "\x02:err"
 leaf clo-c7dd0eaec8a37d6f 41 "second"
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

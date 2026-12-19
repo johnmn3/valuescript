@@ -30,7 +30,6 @@ leaf fn 0 "identity"
 leaf fn 1 "clo-ada048989e207584"
 leaf fn 2 "eve.flat.chunk/write-offsets-node!"
 leaf fn 3 "vs.core/num-ulong"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28] [[:Counted t1] [:Get t0 [:key :b] [:atom t10]] [:Get t0 [:key :b] [:atom t11]] [:Get t0 [:key :b] [:atom t12]] [:Get t0 [:key :b] [:atom t13]] [:Get t0 [:key :b] [:atom t14]] [:Get t0 [:key :b] [:atom t15]] [:Get t0 [:key :b] [:atom t16]] [:Get t0 [:key :b] [:atom t17]] [:Get t0 [:key :b] [:atom t18]] [:Get t0 [:key :b] [:atom t19]] [:Get t0 [:key :b] [:atom t2]] [:Get t0 [:key :b] [:atom t3]] [:Get t0 [:key :b] [:atom t4]] [:Get t0 [:key :b] [:atom t5]] [:Get t0 [:key :b] [:atom t6]] [:Get t0 [:key :b] [:atom t7]] [:Get t0 [:key :b] [:atom t8]] [:Get t0 [:key :b] [:atom t9]] [:Get t0 [:key :p] [:atom :long]] [:Get t0 [:key :p] [:atom t20]] [:Get t0 [:key :width] t21] [:Join [:or :nil [:seq t28]] t23 t25] [:Join t1 :nil t26] [:Join t22 :nil t23] [:Join t24 t25 [:or :nil t22]] [:Join t26 [:or :nil [:seq t27]] t24] [:Seqable t1 t27] [:Seqable t22 t28]] [:fn [[t0 t1] [:any [:no-summary "vs.core/num-ulong"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/append-vec-node" ["w" "child-offsets"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1

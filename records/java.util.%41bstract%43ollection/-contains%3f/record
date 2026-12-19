@@ -23,7 +23,6 @@ leaf fn 16 "vs.core/prog-h-state-swap-stmt4"
 leaf fn 17 "values-equal"
 leaf fn 18 "true?"
 leaf fn 19 "greater-or-equal"
-type 1 [:all [t0 t1 t2] [[:Counted t0] [:Seqable t0 t2]] [:fn [[t0 [:or :nil t1]] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.AbstractCollection/-contains?" ["items" "x"] [1 :any "no-axiom >="]]
 cost none :any 1

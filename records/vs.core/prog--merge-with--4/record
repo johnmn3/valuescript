@@ -5,7 +5,6 @@ span sha256:46c5b8b495aa8f6923e69e4539f8143ba8dcefcc8dede9d4ac003d6bd0d6bb7b 93
 module fn fn.wasm sha256:05bbde2331713fd2b9676396c57b85637c6359ffe5050a00bf6dc5f868ea4fd0 373 kind=1
 leaf fn 0 "vs.core/prog-h-coll-merge-with"
 inline vs.core/prog--merge-with--3
-type 1 [:all [t0] [] [:fn [[t0 [:any :recursive-type] [:any :recursive-type] [:any :recursive-type]] [:any :call-any]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--merge-with--4" ["f" "a" "b" "c"] [1 :any "no-axiom vs.core/prog-h-coll-merge-with"]]
 cost none :any 1

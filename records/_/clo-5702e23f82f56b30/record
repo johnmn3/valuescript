@@ -2,7 +2,7 @@ vs-record 1
 name clo-5702e23f82f56b30
 source src/java/util/PriorityQueue.vs
 span sha256:13f15ca69efa01430018873b5b6f092b834da4cded1253d651ffcc9e32410834 1780
-module clo-5702e23f82f56b30 clo-5702e23f82f56b30.wasm sha256:9094905d70c5bc7b9db16ed63df5b299981bcbc8f48a912d42f240e8c18885f3 1920 kind=1 cid=clo-5702e23f82f56b30 capc=0 argc=2 arity=66
+module clo-5702e23f82f56b30 clo-5702e23f82f56b30.wasm sha256:9094905d70c5bc7b9db16ed63df5b299981bcbc8f48a912d42f240e8c18885f3 1920 kind=1 arity=66
 leaf clo-5702e23f82f56b30 0 "vs.core/rt-kvec?"
 leaf clo-5702e23f82f56b30 1 "count"
 leaf clo-5702e23f82f56b30 2 "seq"
@@ -25,4 +25,4 @@ leaf clo-5702e23f82f56b30 18 "assoc"
 leaf clo-5702e23f82f56b30 19 "atom"
 leaf clo-5702e23f82f56b30 20 "java.util.PriorityQueue"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

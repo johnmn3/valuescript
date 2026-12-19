@@ -2,7 +2,7 @@ vs-record 1
 name clo-be3c724ad5583892
 source src/java/util/concurrent/CountDownLatch.vs
 span sha256:7ad08c3462f4904b9df2e32feca6a58750aabdd8ef2d5f8fc5e3c76614cc076c 791
-module clo-be3c724ad5583892 clo-be3c724ad5583892.wasm sha256:a2364e89f1c0f7a3a5db853fc8cad0be7d85831998e760a30d762bc07637dd7d 1705 kind=1 cid=clo-be3c724ad5583892 capc=0 argc=3 arity=67
+module clo-be3c724ad5583892 clo-be3c724ad5583892.wasm sha256:a2364e89f1c0f7a3a5db853fc8cad0be7d85831998e760a30d762bc07637dd7d 1705 kind=1 arity=67
 leaf clo-be3c724ad5583892 0 "clo-7d8489fb332a66f2"
 leaf clo-be3c724ad5583892 1 "toMillis"
 leaf clo-be3c724ad5583892 2 "vs.interop/invoke"
@@ -10,4 +10,4 @@ leaf clo-be3c724ad5583892 3 "System/nanoTime"
 leaf clo-be3c724ad5583892 4 "greater-or-equal"
 leaf clo-be3c724ad5583892 5 "Thread/sleep"
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

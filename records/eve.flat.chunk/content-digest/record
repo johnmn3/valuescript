@@ -24,7 +24,6 @@ leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.flat.chunk/IFlatDigest--vs-t--digest"
 leaf fn 1 "vs.core/rt-ptc-call1"
 inline eve.flat.chunk/digest-of
-type 1 [:all [t0] [] [:fn [[t0] [:any [:open-protocol "eve.flat.chunk/IFlatDigest"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/content-digest" ["h"] [1 :call "eve.flat.chunk/digest-of" [2 :var "h"]]]
 cost none :callee 1

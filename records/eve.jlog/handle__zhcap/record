@@ -57,7 +57,6 @@ inline eve.jlog/sstate-off
 inline eve.mem/-store-i32!
 inline eve.mem/-write-bytes!
 inline eve.region/open-mmap-region
-type 1 [:all [t0] [] t0]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.jlog/handle__zhcap" [] [1 :any "no typed core"]]
 cost none :any 1

@@ -14,9 +14,8 @@ leaf fn 7 "vs.interop/direct-supers"
 leaf fn 8 "concat"
 leaf fn 9 "conj"
 leaf fn 10 "vs.core/rt-supersede"
-type 1 [:all [t0 t1 t2] [[:Join [:tuple t0] [:vec [:any :ambiguous]] t1] [:Join t1 [:vec [:any :ambiguous]] t2] [:Seqable t2 [:any :ambiguous]]] [:fn [[t0] [:vec [:any :ambiguous]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.interop/linearize*" ["fqcn"] [1 :loop [["queue" [2 :any "vector-items"]] ["seen" [3 :any "no-axiom vs.core/rt-setof-own"]] ["out" [4 :op "vector" []]]] [5 :if [6 :any "no-axiom empty?"] [7 :var "out"] [8 :let "c" [9 :any "no-axiom first"] [10 :if [11 :any "no-axiom contains?"] [12 :recur [13 :any "no-axiom vec"] [14 :var "seen"] [15 :var "out"]] [16 :recur [17 :any "no-axiom vec"] [18 :any "conj-receiver"] [19 :op "conj" ["any" "any"] [20 :var "out"] [21 :var "c"]]]]]]]]
+cost cir [0 :defn "vs.interop/linearize*" ["fqcn"] [1 :loop [["queue" [2 :any "vector-items"]] ["seen" [3 :any "no-axiom vs.core/rt-setof-own"]] ["out" [4 :op "vector" []]]] [5 :if [6 :any "no-axiom empty?"] [7 :var "out"] [8 :let "c" [9 :any "no-axiom first"] [10 :if [11 :any "no-axiom contains?"] [12 :recur [13 :any "no-axiom vec"] [14 :var "seen"] [15 :var "out"]] [16 :recur [17 :any "no-axiom vec"] [18 :any "conj-receiver"] [19 :any "conj-receiver"]]]]]]]
 cost none :any 2
 layout value
 minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

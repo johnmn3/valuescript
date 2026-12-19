@@ -20,7 +20,6 @@ leaf meta 10 "\x02:doc"
 leaf meta 11 "When bound to an atom of offsets, hold!/drop!/store! conj every block\x0a   offset whose descriptor row they mutate (and store!'s containing\x0a   block) into it. eve.atom's swap attempt binds it to collect the\x0a   commit's touched set for the ranged durability force\x0a   (eve.deftype-proto.alloc/sync-touched!); unbound \xe2\x80\x94 the default \xe2\x80\x94\x0a   it costs one nil check per mutation."
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
-type 1 :nil
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.tally/*touches*" [] [1 :any "no typed core"]]
 cost none :any 1

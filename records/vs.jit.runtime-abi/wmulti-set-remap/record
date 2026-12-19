@@ -5,7 +5,6 @@ span sha256:e3471a4110894586770c2793188d83c5c84f711cb945abef33840ef52740c99d 162
 module fn fn.wasm sha256:9c6dc4fc83fc004fc6fa8dabce95f46a8a22311a4c65501775c5810a828f96d3 590 kind=1
 leaf fn 0 "vs.jit-wasm/mb-fn-begin"
 leaf fn 1 "vs.jit-wasm/mb-set-remap"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit.runtime-abi/wmulti-set-remap" ["mb" "max-slot"] [1 :any "op do"]]
 cost none :any 1

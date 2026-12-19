@@ -24,7 +24,6 @@ leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "atom"
 leaf fn 1 "vs.core/rt-reset-door"
 leaf fn 2 "vs.core/prog--reset!--2"
-type 1 [:all [t0] [] [:fn [[t0] [:atom :nil]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.cell/entry" ["dd"] [1 :let "a" [2 :any "no-axiom atom"] [3 :any "op do"]]]
 cost none :any 2

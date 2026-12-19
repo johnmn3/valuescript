@@ -5,7 +5,6 @@ span sha256:d1766f7a77036c29a13974a3c5bcc194d87b3083964f5cf4bbcee1e1b5cbc8cf 66
 module fn fn.wasm sha256:6c90e128df957e85f418d41749ba32f36b22367ca1f2afb1bb730b007bcc9b69 385 kind=1
 leaf fn 0 "vs.core/prog--chunk-rest--1"
 leaf fn 1 "vs.core/prog--seq"
-type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/frame-slot-offset"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--chunk-next--1" ["s"] [1 :any "no-axiom vs.core/prog--seq"]]
 cost none :any 1

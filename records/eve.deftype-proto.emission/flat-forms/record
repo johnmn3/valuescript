@@ -23,7 +23,6 @@ leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x01eve.types\x00flat-type"
 leaf fn 1 "resolve"
-type 1 [:all [t0] [] [:fn [[t0] [:any :call-any]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.emission/flat-forms" ["ctx"] [1 :let "when_let__0" [2 :any "no-axiom resolve"] [3 :if [4 :var "when_let__0"] [5 :let "st" [6 :var "when_let__0"] [7 :any "op call"]] [8 :const nil]]]]
 cost none :any 2

@@ -40,7 +40,6 @@ leaf fn 14 "get-thread-bindings"
 leaf fn 15 "vs.core/rt-kvmap-own"
 inline eve.thread-host/capture-frame
 inline eve.thread.task/tfn?
-type 1 [:all [t0] [] [:fn [[:string t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.task/closure-work" ["f" "args"] [1 :let "g" [2 :if [3 :call "eve.thread.task/tfn?" [4 :var "f"]] [5 :let "r__gdf1606409_0" [6 :any "no-axiom vs.core/rt-get-door"] [7 :if [8 :any "no-axiom vs.core/rt-same?"] [9 :any "no-axiom vs.core/prog--get--2"] [10 :var "r__gdf1606409_0"]]] [11 :if [12 :any "no-axiom symbol?"] [13 :call "eve.thread.task/task-fn" [14 :var "f"]] [15 :var "f"]]] [16 :any "no-axiom vs.core/rt-kvmap-own"]]]
 cost none :callee 3

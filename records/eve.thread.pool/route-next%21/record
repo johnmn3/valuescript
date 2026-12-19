@@ -56,7 +56,6 @@ leaf fn 31 "vs.core/rt-ptc-call1"
 leaf fn 32 "eve.thread.cell/route!"
 inline eve.thread.pool/desc-for!
 inline eve.thread.pool/next-member
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :mod t2 :long t3] [:Counted t4] [:Get t0 [:key :name] :string] [:Get t0 [:key :state] [:atom t5]] [:Get t0 [:key :state] [:atom t6]] [:Get t0 [:key :state] [:atom t8]] [:Get t1 [:key :attempts] t9] [:Get t1 [:key :state] t10] [:Get t5 [:key :members] t4] [:Get t5 [:key :rr] t2] [:Get t6 [:key :told] t7] [:Num t9]] [:fn [[t0 [:atom t1]] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.pool/route-next!" ["p" "e"] [1 :let "to" [2 :call "eve.thread.pool/next-member" [3 :var "p"]] [4 :call "eve.thread.cell/route!" [5 :var "e"] [6 :var "to"] [7 :call "eve.thread.pool/desc-for!" [8 :var "p"] [9 :var "to"]]]]]
 cost none :callee 2

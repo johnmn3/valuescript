@@ -2,7 +2,7 @@ vs-record 1
 name clo-fe57746675fc5bad
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:1347bd3a388e2974037bac0d9aeb28d452e97d208ed0db435ad3712590c59841 8288
-module clo-fe57746675fc5bad clo-fe57746675fc5bad.wasm sha256:92f214c7c5dbc900e59ed43b7dd773ba63d733df6f80e7d7f52478f2eb1dd788 1748 kind=1 cid=clo-fe57746675fc5bad capc=3 argc=1 arity=68
+module clo-fe57746675fc5bad clo-fe57746675fc5bad.wasm sha256:48066c45d635284db07d13e2beb7110d2d559f30dc2393590dabc8d3639256e8 1669 kind=1 cid=clo-fe57746675fc5bad capc=3 argc=1 arity=68
 leaf clo-fe57746675fc5bad 0 "vs.core/num-float?"
 leaf clo-fe57746675fc5bad 1 "cohost.shim/h-decimal?"
 leaf clo-fe57746675fc5bad 2 "lookup-value"
@@ -18,4 +18,4 @@ leaf clo-fe57746675fc5bad 11 "vs.core/rt-text-subs3"
 leaf clo-fe57746675fc5bad 12 "vs.core/num-equals"
 leaf clo-fe57746675fc5bad 13 "vs.core/num-sub"
 layout value collection
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

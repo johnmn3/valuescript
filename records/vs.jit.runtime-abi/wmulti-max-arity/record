@@ -10,7 +10,6 @@ leaf fn 3 "params"
 inline vs.jit.runtime-abi/arity-count
 inline vs.jit.runtime-abi/arity-nth
 inline vs.jit.runtime-abi/param-count
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit-wasm/ir-count"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit.runtime-abi/wmulti-max-arity" ["fn"] [1 :let "n" [2 :call "vs.jit.runtime-abi/arity-count" [3 :var "fn"]] [4 :loop [["i" [5 :const 0]] ["m" [6 :const 0]]] [7 :if [8 :any "no-axiom <"] [9 :recur [10 :any "no-axiom inc"] [11 :let "pc" [12 :call "vs.jit.runtime-abi/param-count" [13 :call "vs.jit.runtime-abi/arity-nth" [14 :var "fn"] [15 :var "i"]]] [16 :if [17 :any "no-axiom >"] [18 :var "pc"] [19 :var "m"]]]] [20 :var "m"]]]]]
 cost none :callee 2

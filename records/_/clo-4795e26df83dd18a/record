@@ -2,7 +2,7 @@ vs-record 1
 name clo-4795e26df83dd18a
 source src/java/util/ArrayDeque.vs
 span sha256:09e2c68bf8f4103feff649b553c2b823b540bbc1bd4da3706c700969441c6f03 2149
-module clo-4795e26df83dd18a clo-4795e26df83dd18a.wasm sha256:2a718ff023ed61f8e9b8a050c5cd68745a856e7f61eeb456d81477bc0fcbd72e 787 kind=1 cid=clo-4795e26df83dd18a capc=0 argc=1 arity=65
+module clo-4795e26df83dd18a clo-4795e26df83dd18a.wasm sha256:2a718ff023ed61f8e9b8a050c5cd68745a856e7f61eeb456d81477bc0fcbd72e 787 kind=1 arity=65
 leaf clo-4795e26df83dd18a 0 "\x02:state"
 leaf clo-4795e26df83dd18a 1 "get"
 leaf clo-4795e26df83dd18a 2 "deref"
@@ -14,4 +14,4 @@ leaf clo-4795e26df83dd18a 7 "\x02:cause"
 leaf clo-4795e26df83dd18a 8 "vs.core/rt-kvmap-own"
 leaf clo-4795e26df83dd18a 9 "throw-error"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

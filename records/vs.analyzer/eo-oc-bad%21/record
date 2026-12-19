@@ -12,7 +12,6 @@ leaf fn 5 "values-equal"
 leaf fn 6 "conj"
 leaf fn 7 "reset!"
 inline vs.analyzer/eo-vadd
-type 1 [:all [t0] [[:Join [:tuple] [:vec t0] [:tuple]]] [:fn [[t0] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-oc-bad!" ["k"] [1 :any "op do"]]
 cost none :any 1

@@ -9,7 +9,6 @@ leaf fn 2 "some?"
 leaf fn 3 "values-not-equal"
 leaf fn 4 "compare"
 leaf fn 5 "name"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "clojure.lang.Symbol/compare-symbols" ["a" "b"] [1 :let "na" [2 :any "no-axiom namespace"] [3 :let "nb" [4 :any "no-axiom namespace"] [5 :if [6 :any "no-axiom ="] [7 :const 0] [8 :if [9 :let "and__0" [10 :any "no-axiom nil?"] [11 :if [12 :var "and__0"] [13 :any "no-axiom some?"] [14 :var "and__0"]]] [15 :const -1] [16 :if [17 :let "and__0'1" [18 :any "no-axiom some?"] [19 :if [20 :var "and__0'1"] [21 :any "no-axiom nil?"] [22 :var "and__0'1"]]] [23 :const 1] [24 :if [25 :let "and__0'2" [26 :any "no-axiom some?"] [27 :if [28 :var "and__0'2"] [29 :any "no-axiom not="] [30 :var "and__0'2"]]] [31 :any "no-axiom clojure.core/compare"] [32 :any "no-axiom clojure.core/compare"]]]]]]]]
 cost none :any 2

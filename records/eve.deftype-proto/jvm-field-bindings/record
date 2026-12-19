@@ -25,7 +25,6 @@ leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-345168bd317f7b80"
 leaf fn 1 "mapcat"
 leaf fn 2 "vec"
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Get t1 [:key :name] :string] [:Get t1 [:key :offset] :string] [:Get t2 [:key :type-class] t3] [:Get t2 [:key :type-hint] t4] [:Join [:map :keyword t5] t1 t2] [:Seqable t0 t1] [:Seqable t1 [:tuple :keyword t5]]] [:fn [[t0 :string] [:vec [:any [:no-instance :Seqable "[:tuple :symbol t0]"]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto/jvm-field-bindings" ["fields" "slab-off-expr"] [1 :any "no-axiom vec"]]
 cost none :any 1

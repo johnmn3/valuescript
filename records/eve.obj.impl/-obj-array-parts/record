@@ -6,7 +6,6 @@ order 1000000
 module fn fn.wasm sha256:97011cca6b25330ccb8d2cbd65cb95d1eb81a3834236e72fb298f759b626817e 505 kind=1 arity=65
 leaf fn 0 "eve.obj.impl/IEveObjArray--vs-t--obj-array-parts"
 leaf fn 1 "vs.core/rt-ptc-call1"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:open-protocol "eve.obj.impl/IEveObjArray"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.obj.impl/-obj-array-parts" ["this"] [1 :any "no-axiom vs.core/rt-ptc-call1"]]
 cost none :any 1

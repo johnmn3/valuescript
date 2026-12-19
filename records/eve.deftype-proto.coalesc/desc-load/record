@@ -45,7 +45,6 @@ leaf fn 15 "vs.core/num-add"
 leaf fn 16 "vs.core/num-bnot"
 inline eve.deftype-proto.coalesc/desc-byte-off
 inline eve.slab-io/region-load-i32
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t0 [:any [:arity "vs.core/num-add" 4]] :long] [:Arith :mul t2 :long t5] [:Arith :mul t3 :long t6]] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "mmap/load-i32"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.coalesc/desc-load" ["region" "dt-off" "max-desc" "idx" "field"] [1 :call "eve.slab-io/region-load-i32" [2 :var "region"] [3 :call "eve.deftype-proto.coalesc/desc-byte-off" [4 :var "dt-off"] [5 :var "max-desc"] [6 :var "idx"] [7 :var "field"]]]]
 cost none :callee 3

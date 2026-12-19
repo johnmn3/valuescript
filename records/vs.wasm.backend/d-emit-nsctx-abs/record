@@ -13,7 +13,6 @@ leaf fn 6 "vs.compiler-utils/dsl-list*"
 leaf fn 7 "vs.wasm.backend/unbox-int-form"
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-emit-nsctx-abs" ["cx" "node" "env"] [1 :call "vs.wasm.backend/unbox-int-form" [2 :var "cx"] [3 :call "vs.wasm.backend/dcall-form" [4 :var "cx"] [5 :call "vs.compiler-utils/dsl-list1" [6 :call "vs.wasm.backend/d-host-operand" [7 :var "cx"] [8 :call "vs.jit-wasm/call-arg" [9 :var "node"] [10 :const 0]] [11 :var "env"]]] [12 :call "vs.jit-wasm/uni-nsctx-abs-off"] [13 :call "vs.jit-wasm/wu-fi-d1"]] [14 :const :other]]]
 cost none :callee 8

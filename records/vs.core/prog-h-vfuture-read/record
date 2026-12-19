@@ -25,7 +25,6 @@ leaf fn 18 "deref: the future is still pending"
 inline vs.core/-atom-or-volatile?
 inline vs.core/prog-h-future-execution-exception
 inline vs.core/prog-h-vfuture-cell
-type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-seqat"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-vfuture-read" ["vf"] [1 :let "s" [2 :let "c" [3 :any "no-axiom vs.core/prog-h-vfuture-cell"] [4 :if [5 :any "no-axiom vs.core/-atom-or-volatile?"] [6 :any "op call"] [7 :any "no-axiom vs.core/rt-atom-peek"]]] [8 :let "st" [9 :any "no-axiom vs.core/rt-seqat"] [10 :let "v" [11 :any "no-axiom vs.core/rt-seqat"] [12 :if [13 :any "no-axiom ="] [14 :var "v"] [15 :if [16 :any "no-axiom ="] [17 :any "op throw"] [18 :if [19 :any "no-axiom ="] [20 :any "op throw"] [21 :any "op throw"]]]]]]]]
 cost none :any 3

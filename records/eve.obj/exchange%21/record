@@ -31,7 +31,6 @@ leaf fn 4 "set"
 leaf fn 5 "exchange!"
 leaf fn 6 "clo-cea9ba10b172e674"
 leaf fn 7 "eve.obj/update-i32-field!"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "mmap/load-i32"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.obj/exchange!" ["o" "k" "new-val"] [1 :call "eve.obj/update-i32-field!" [2 :var "o"] [3 :var "k"] [4 :any "op set"] [5 :const :other] [6 :fn []]]]
 cost none :any 4

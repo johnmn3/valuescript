@@ -7,7 +7,7 @@ module fn fn.wasm sha256:7323104b72a66372866968a1ed6ab539faa84df0d3fe943dd41dcd8
 module fn.1 fn.1.wasm sha256:17ba6a5572ecdedd80cfbd6d861bf4b37c6b1b445ae2494ac17b3109413a4d20 1750 kind=1 arity=66
 module fn.2 fn.2.wasm sha256:74d0fa5baa853bc81f376f7a67a11b5dd685d98403cdd025a2d7d30590b3068b 480 kind=1 arity=65
 module fn.3 fn.3.wasm sha256:29583bf8e7d147c5098caa118ea00bd94e4b8473d9f5420e67084f5eedd9110e 542 kind=1 arity=67
-module fn.4 fn.4.wasm sha256:55d3a9ee0d3b9e2c2112ce5bc525f49ff8635ea4e1060174da9573954f89039a 1356 kind=1 arity=68
+module fn.4 fn.4.wasm sha256:1fcf8db46482be1b41223b0132bf4168214465548eca9c51684414d6f61944ab 1277 kind=1 arity=68
 leaf meta 0 "cohost.shim/layer-read+string"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -52,8 +52,8 @@ leaf fn.4 6 "EOF while reading"
 leaf fn.4 7 "cohost.adapter/ex*"
 leaf fn.4 8 "throw-error"
 leaf fn.4 9 "vs.core/rt-vec-lit"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.shim/layer-read+string" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

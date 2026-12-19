@@ -67,7 +67,6 @@ leaf fn 42 "vs.core/rt-ptc-call1"
 leaf fn 43 "vs.core/prog-h-state-swap-stmt4"
 leaf fn 44 "eve.thread.cell/pump-routed!"
 inline eve.thread.pool/routed-view
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Get t0 [:key :pool] t1] [:Get t1 [:key :forms] t2] [:Get t1 [:key :kind] t3] [:Get t1 [:key :members] t4] [:Get t1 [:key :name] t5] [:Get t1 [:key :retry] t6] [:Get t1 [:key :size] t7] [:Seqable t4 t8]] [:fn [[t0] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.pool/routed-entry" ["boot"] [1 :let "p" [2 :call "eve.thread.pool/routed-view" [3 :let "r__gdf447490673_0" [4 :any "no-axiom vs.core/rt-get-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--get--2"] [8 :var "r__gdf447490673_0"]]]] [9 :call "eve.thread.cell/pump-routed!" [10 :var "p"]]]]
 cost none :any 4

@@ -9,7 +9,6 @@ leaf fn 2 "structPath"
 leaf fn 3 "vs.analyzer/set-property"
 leaf fn 4 "_defName"
 leaf fn 5 "defName"
-type 1 [:all [t0 t1 t2] [[:Join t1 :nil t2]] [:fn [[[:or :nil t0] t1] [:or :nil t0]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/vs-attach-struct-path" ["node" "opts"] [1 :any "op do"]]
 cost none :any 1

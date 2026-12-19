@@ -68,7 +68,6 @@ inline vs.core/prog--map
 inline vs.core/prog--val--1
 inline vs.core/vs-keys
 inline vs.core/vs-vals
-type 1 [:all [t0] [] [:fn [[[:any :call-any] t0] [:any [:no-summary "vs.core/__vs-hmKeysArm"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-kv" ["c" "col"] [1 :let "c'1" [2 :any "no-axiom vs.core/prog-h-jview"] [3 :let "r" [4 :if [5 :if [6 :any "no-axiom vs.core/rt-map?"] [7 :if [8 :any "no-axiom vs.core/rt-set?"] [9 :const :other] [10 :any "no-axiom ="]] [11 :const :other]] [12 :if [13 :any "no-axiom ="] [14 :any "no-axiom vs.core/vs-keys"] [15 :any "no-axiom vs.core/vs-vals"]] [16 :if [17 :any "no-axiom vs.core/flat-map?"] [18 :any "no-axiom vs.core/flat-map-kv-v"] [19 :let "s" [20 :any "no-axiom vs.core/prog--seq"] [21 :if [22 :any "no-axiom vs.core/rt-nil?"] [23 :any "no-axiom vs.core/rt-nil"] [24 :if [25 :any "no-axiom ="] [26 :any "no-axiom vs.core/prog--map"] [27 :any "no-axiom vs.core/prog--map"]]]]]] [28 :if [29 :any "no-axiom vs.core/rt-nil?"] [30 :var "r"] [31 :any "no-axiom vs.core/lazy-seq-named"]]]]]
 cost none :any 2

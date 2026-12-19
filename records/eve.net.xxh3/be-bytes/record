@@ -26,7 +26,6 @@ leaf fn 1 "clo-f449eb1797833c11"
 leaf fn 2 "vs.core/num-quot"
 leaf fn 3 "vs.core/num-mod"
 leaf fn 4 "into"
-type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:vec [:any [:no-instance :Num ":nil"]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.xxh3/be-bytes" ["p__0"] [1 :let "vec__0" [2 :var "p__0"] [3 :let "h" [4 :any "no-axiom clojure.core/nth"] [5 :let "l" [6 :any "no-axiom clojure.core/nth"] [7 :let "w" [8 :fn []] [9 :any "no-axiom into"]]]]]]
 cost none :any 4

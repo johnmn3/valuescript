@@ -2,10 +2,10 @@ vs-record 1
 name clo-f2c9e0990af5f070
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
-module clo-f2c9e0990af5f070 clo-f2c9e0990af5f070.wasm sha256:2559ee8efc164c1e0d31e06fac6524f1cb0260b35f3828a1d960c1c3cc14b4df 1024 kind=1 cid=clo-f2c9e0990af5f070 capc=2 argc=4 arity=70
+module clo-f2c9e0990af5f070 clo-f2c9e0990af5f070.wasm sha256:153158574cb974615334d7ef2ae21fa61b5c330c0375e3cbc41a6d11dbc6eda1 917 kind=1 cid=clo-f2c9e0990af5f070 capc=2 argc=4 arity=70
 leaf clo-f2c9e0990af5f070 0 "clo-a15a7d3006e8dd8e"
 leaf clo-f2c9e0990af5f070 1 "cohost.core/every?"
 leaf clo-f2c9e0990af5f070 2 "cohost.shim/RT-booleanCast"
 leaf clo-f2c9e0990af5f070 3 "lookup-value"
 layout value collection
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

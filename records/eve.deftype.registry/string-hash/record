@@ -29,7 +29,6 @@ leaf fn 4 "eve.hamt-util/xxh3-128-portable"
 leaf fn 5 "eve.hamt-util/fold-hash-int"
 inline eve.codec/encode-key
 inline eve.hamt-util/xxh3-128-bytes
-type 1 [:fn [[[:or :nil :ratio]] :long]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype.registry/string-hash" ["s"] [1 :call "eve.hamt-util/fold-hash-int" [2 :call "eve.hamt-util/xxh3-128-bytes" [3 :call "eve.codec/encode-key" [4 :var "s"]]]]]
 cost none :callee 3

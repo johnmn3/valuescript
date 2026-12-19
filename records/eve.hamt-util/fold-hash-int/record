@@ -29,7 +29,6 @@ leaf fn 4 "vs.core/num-double"
 inline eve.hamt-util/read-u32be
 inline eve.hamt-util/xor32
 inline eve.int32/i32
-type 1 [:all [t0] [] [:fn [[t0] :long]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.hamt-util/fold-hash-int" ["hb"] [1 :call "eve.int32/i32" [2 :call "eve.hamt-util/xor32" [3 :call "eve.hamt-util/xor32" [4 :call "eve.hamt-util/read-u32be" [5 :var "hb"] [6 :const 0]] [7 :call "eve.hamt-util/read-u32be" [8 :var "hb"] [9 :const 4]]] [10 :call "eve.hamt-util/xor32" [11 :call "eve.hamt-util/read-u32be" [12 :var "hb"] [13 :const 8]] [14 :call "eve.hamt-util/read-u32be" [15 :var "hb"] [16 :const 12]]]]]]
 cost none :callee 4

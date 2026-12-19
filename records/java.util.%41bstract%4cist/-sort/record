@@ -6,7 +6,6 @@ module fn fn.wasm sha256:9d4a6a2a020f627c5f77bfcd863ead094f0f4f320473bc27bdd72c4
 leaf fn 0 "clo-d55e7eb382b4f4a4"
 leaf fn 1 "sort"
 leaf fn 2 "vec"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join :long t2 t3] [:Join :long t3 t4]] [:fn [[t0 [:or :nil [:fn [[t1 t1] t2]]]] [:vec [:any [:arity "sort" 2]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.AbstractList/-sort" ["v" "cmp"] [1 :any "no-axiom vec"]]
 cost none :any 1

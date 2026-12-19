@@ -31,7 +31,6 @@ leaf fn 3 "vs.core/num-le"
 leaf fn 4 "vs.core/num-bnot"
 leaf fn 5 "vs.core/num-add"
 leaf fn 6 "vs.core/num-min"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t3 :long t4] [:Arith :min :long t5 t6] [:Arith :quot t4 :long t5] [:Arith :sub t0 t1 t3] [:Join :long t6 t2]] [:fn [[t0 t1 :long] t2]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.retire/trie-live" ["toff" "base" "sh"] [1 :let "n" [2 :op "-" ["raw" "raw"] [3 :var "toff"] [4 :var "base"]] [5 :if [6 :any "no-axiom vs.core/num-le"] [7 :const 0] [8 :let "w" [9 :any "no-axiom vs.core/num-shl"] [10 :any "no-axiom vs.core/num-min"]]]]]
 cost none :any 6

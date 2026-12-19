@@ -39,7 +39,6 @@ leaf fn 9 "vs.core/num-double"
 leaf fn 10 "vs.core/num-bnot"
 inline eve.flat-io/hb
 inline eve.flat-io/u8
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t1 :long :long] [:Arith :add t4 :long :long] [:Join t2 t5 t6]] [:fn [[t0 t1 t2 t3 t4 t5] :long]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat-io/bytes-cmp" ["c" "off" "n" "bs" "boff" "bn"] [1 :let "m" [2 :if [3 :op "<" ["raw" "raw"] [4 :var "n"] [5 :var "bn"]] [6 :var "n"] [7 :var "bn"]] [8 :loop [["i" [9 :const 0]]] [10 :if [11 :op "<" ["raw" "raw"] [12 :var "i"] [13 :var "m"]] [14 :let "x" [15 :call "eve.flat-io/u8" [16 :var "c"] [17 :op "+" ["box" "box"] [18 :var "off"] [19 :var "i"]]] [20 :let "y" [21 :call "eve.flat-io/hb" [22 :var "bs"] [23 :op "+" ["box" "box"] [24 :var "boff"] [25 :var "i"]]] [26 :if [27 :op "<" ["raw" "raw"] [28 :var "x"] [29 :var "y"]] [30 :const -1] [31 :if [32 :op ">" ["raw" "raw"] [33 :var "x"] [34 :var "y"]] [35 :const 1] [36 :recur [37 :op "inc" ["raw"] [38 :var "i"]]]]]]] [39 :if [40 :op "<" ["raw" "raw"] [41 :var "n"] [42 :var "bn"]] [43 :const -1] [44 :if [45 :op ">" ["raw" "raw"] [46 :var "n"] [47 :var "bn"]] [48 :const 1] [49 :const 0]]]]]]]
 cost none :callee 15

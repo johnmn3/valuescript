@@ -2,10 +2,9 @@ vs-record 1
 name vs.core/prog--trampoline--&
 source src/vs/core.vs
 span sha256:0350beebe7e4e78da7e4cbfd00ff0cb843d169465f7a729bc6ddf27aae1156cb 70
-module fn fn.wasm sha256:553c5a78cf4c5c35c6efdb4e2eda0844e0ab05f3c9199851c046e60f65360077 390 kind=1
+module fn fn.wasm sha256:ef507ff6a47ce3f87ab3dad246ba54ef43f3fee59783baca041038327b573cb2 409 kind=1
 leaf fn 0 "vs.core/prog-h-sr-args"
 leaf fn 1 "vs.core/prog-h-hof-updn"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-passoc"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--trampoline--&" ["v"] [1 :any "no-axiom vs.core/prog-h-hof-updn"]]
 cost none :any 1

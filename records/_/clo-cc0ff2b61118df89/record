@@ -2,7 +2,7 @@ vs-record 1
 name clo-cc0ff2b61118df89
 source src/java/util/MissingFormatArgumentException.vs
 span sha256:3086de80c2f5ccf2e91fdfc9a7c0c09101f86473794759708b2f6528690abdfe 228
-module clo-cc0ff2b61118df89 clo-cc0ff2b61118df89.wasm sha256:198a4bceef5a31d1c1443ba71d78d2b16716e2b786a583fd3f2976d06b6412e2 664 kind=1 cid=clo-cc0ff2b61118df89 capc=0 argc=1 arity=65
+module clo-cc0ff2b61118df89 clo-cc0ff2b61118df89.wasm sha256:198a4bceef5a31d1c1443ba71d78d2b16716e2b786a583fd3f2976d06b6412e2 664 kind=1 arity=65
 leaf clo-cc0ff2b61118df89 0 "Format specifier '"
 leaf clo-cc0ff2b61118df89 1 "'"
 leaf clo-cc0ff2b61118df89 2 "str"
@@ -14,4 +14,4 @@ leaf clo-cc0ff2b61118df89 7 "vs.core/rt-kvmap-own"
 leaf clo-cc0ff2b61118df89 8 "\x02:formatSpecifier"
 leaf clo-cc0ff2b61118df89 9 "merge"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

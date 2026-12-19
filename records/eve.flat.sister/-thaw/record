@@ -6,7 +6,6 @@ order 1000000
 module fn fn.wasm sha256:a81fd7f7c19ceb4b5bfb33957fe8243c5bad4db14cfdda1c268bc61d9e476ad4 496 kind=1 arity=65
 leaf fn 0 "eve.flat.sister/IFreezeThaw--vs-t--thaw"
 leaf fn 1 "vs.core/rt-ptc-call1"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:open-protocol "eve.flat.sister/IFreezeThaw"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.sister/-thaw" ["this"] [1 :any "no-axiom vs.core/rt-ptc-call1"]]
 cost none :any 1

@@ -59,7 +59,6 @@ inline vs.jit.runtime-abi/def-name-bytes
 inline vs.jit.runtime-abi/def-store-bytes
 inline vs.jit.runtime-abi/ir-body
 inline vs.jit.runtime-abi/param-count
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit.runtime-abi/def-module-for" ["mb" "node"] [1 :any "op do"]]
 cost none :any 1

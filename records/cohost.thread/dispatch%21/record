@@ -3,7 +3,7 @@ name cohost.thread/dispatch!
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:c4ddafbd1c9c200bcfbc2c05d79af7111e8c714c59ed6dc92cfb38bfb067808d 612
 module meta meta.wasm sha256:62bfc3246df9cd49313a15f4c03564704c779046bd080863802531923e6a7525 962 kind=0
-module fn fn.wasm sha256:f3313a0ac7a3088f062802ce7c70646ff2a37acdda2ea95123ae11eb886c2319 4964 kind=1 arity=68
+module fn fn.wasm sha256:69301a9dcebf090b3d7865ac32da0df62386e86d79f991c4b27c2a2403d94df2 4885 kind=1 arity=68
 leaf meta 0 "cohost.thread/dispatch!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -75,8 +75,8 @@ leaf fn 47 "cohost.thread/kick!"
 inline cohost.adapter/ex*
 inline cohost.thread/capture-bindings
 inline cohost.thread/enqueue-action!
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.thread/dispatch!" ["ag" "f" "args" "ex"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

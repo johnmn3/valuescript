@@ -22,7 +22,6 @@ leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.digest/compute-digest"
-type 1 [:fn [[[:or :nil :ratio]] :nil]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.digest/digest-words-of" ["v"] [1 :call "eve.digest/compute-digest" [2 :var "v"]]]
 cost none :callee 1

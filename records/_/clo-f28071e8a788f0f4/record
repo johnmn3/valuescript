@@ -2,7 +2,7 @@ vs-record 1
 name clo-f28071e8a788f0f4
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:61b7379d51ee07788951e7090c30b54be062ad7fad20f59f989cabb32e16c1b5 2765
-module clo-f28071e8a788f0f4 clo-f28071e8a788f0f4.wasm sha256:84b97160d4ac01a4583dadcd3bcd101b7d2e13cd2f4ca6120d1ea27550dfdb35 806 kind=1 cid=clo-f28071e8a788f0f4 capc=3 argc=1 arity=68
+module clo-f28071e8a788f0f4 clo-f28071e8a788f0f4.wasm sha256:9cde97761052dc5c19eeb7db9d54209ab184629f888e5e0fc259f259a1b25392 727 kind=1 cid=clo-f28071e8a788f0f4 capc=3 argc=1 arity=68
 leaf clo-f28071e8a788f0f4 0 "cohost.shim/mf-method"
 layout value collection
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -264,7 +264,6 @@ leaf meta.19 9 "clo-ed23c941f2690198"
 leaf meta.19 10 "vs.core/prog-h-state-swap-stmt2"
 leaf meta.19 11 "-sio-mem-region"
 leaf meta.19 12 "vs.core/prog-h-ptab-put!"
-type 1 [:any [:no-summary "vs.core/prog-h-type-shape!"]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.alloc/LoggingSlabIO--vs-shape" [] [1 :any "no typed core"]]
 cost none :any 1

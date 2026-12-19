@@ -6,7 +6,6 @@ order 1000000
 module fn fn.wasm sha256:912e4e0d3becc4a4964ac1c01bb95f95c6e4748315180da2e8488660c9d5d946 493 kind=1 arity=65
 leaf fn 0 "eve.mem/ISyncableRegion--vs-t--sync!"
 leaf fn 1 "vs.core/rt-ptc-call1"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:open-protocol "eve.mem/ISyncableRegion"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.mem/-sync!" ["this"] [1 :any "no-axiom vs.core/rt-ptc-call1"]]
 cost none :any 1

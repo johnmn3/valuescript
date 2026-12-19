@@ -2,10 +2,10 @@ vs-record 1
 name clo-9ef0e8345671037d
 source src/java/util/ArrayDeque.vs
 span sha256:09e2c68bf8f4103feff649b553c2b823b540bbc1bd4da3706c700969441c6f03 2149
-module clo-9ef0e8345671037d clo-9ef0e8345671037d.wasm sha256:0ff8a0f9ca18880e138d288b0061663488d61974fd8bab8eb1cffd3f19593f40 477 kind=1 cid=clo-9ef0e8345671037d capc=0 argc=1 arity=65
+module clo-9ef0e8345671037d clo-9ef0e8345671037d.wasm sha256:0ff8a0f9ca18880e138d288b0061663488d61974fd8bab8eb1cffd3f19593f40 477 kind=1 arity=65
 leaf clo-9ef0e8345671037d 0 "\x02:state"
 leaf clo-9ef0e8345671037d 1 "get"
 leaf clo-9ef0e8345671037d 2 "deref"
 leaf clo-9ef0e8345671037d 3 "first"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

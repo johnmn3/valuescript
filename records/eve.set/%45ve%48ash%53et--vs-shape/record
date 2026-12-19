@@ -523,7 +523,6 @@ leaf meta.43 54 "clo-c7e217c77733e621"
 leaf meta.43 55 "vs.core/rt-kvmap-own"
 leaf meta.43 56 "zipmap"
 leaf meta.43 57 "vs.interop/register-class!"
-type 1 [:any [:no-summary "vs.core/prog-h-type-shape!"]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.set/EveHashSet--vs-shape" [] [1 :any "no typed core"]]
 cost none :any 1

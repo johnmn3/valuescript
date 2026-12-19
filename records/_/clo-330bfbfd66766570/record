@@ -2,7 +2,7 @@ vs-record 1
 name clo-330bfbfd66766570
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:fb7df12f4b40c94bb540a49dc5b44a8ff5175c5572946663a9f31d922dec827c 1134
-module clo-330bfbfd66766570 clo-330bfbfd66766570.wasm sha256:880219f18b09d29ceade4773e15b04e74c1daf394471aa973a9fd6a376330034 2449 kind=1 cid=clo-330bfbfd66766570 capc=3 argc=2 arity=69
+module clo-330bfbfd66766570 clo-330bfbfd66766570.wasm sha256:32b4435cdc9a92afbbdc9c512911f055619df23028af84b6b9cd239675f7cdf9 2356 kind=1 cid=clo-330bfbfd66766570 capc=3 argc=2 arity=69
 leaf clo-330bfbfd66766570 0 "\x01java.lang.NullPointerException"
 leaf clo-330bfbfd66766570 1 "Cannot invoke \""
 leaf clo-330bfbfd66766570 2 "()\" because the target is null"
@@ -29,4 +29,4 @@ leaf clo-330bfbfd66766570 22 "vs.core/prog--str--2"
 leaf clo-330bfbfd66766570 23 "\x02:capability"
 leaf clo-330bfbfd66766570 24 "apply"
 layout value collection
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

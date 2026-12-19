@@ -6,4 +6,4 @@ module kbody k1.body sha256:c95766051d872a7269fb63883fe64d0142a06fd8883849b4f82b
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "vr-set"
 layout kernel
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

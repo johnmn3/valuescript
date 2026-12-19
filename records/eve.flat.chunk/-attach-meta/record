@@ -6,7 +6,6 @@ order 1000000
 module fn fn.wasm sha256:f0045c8048a5ed86cd8b4d1d6f1a1fbad843f86bdd675d898c028665bf9b5e27 531 kind=1 arity=66
 leaf fn 0 "eve.flat.chunk/IAttachMeta--vs-t--attach-meta"
 leaf fn 1 "vs.core/rt-ptc-call2"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:open-protocol "eve.flat.chunk/IAttachMeta"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/-attach-meta" ["this" "a1__"] [1 :any "no-axiom vs.core/rt-ptc-call2"]]
 cost none :any 1

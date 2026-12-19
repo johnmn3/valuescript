@@ -26,7 +26,6 @@ leaf fn 1 "eve.deftype-proto.serialize/shared-domain-fn"
 leaf fn 2 "lookup-value"
 leaf fn 3 "deref"
 leaf fn 4 "boolean"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "boolean"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.serialize/shared-domain?" ["sio"] [1 :any "no-axiom boolean"]]
 cost none :any 1

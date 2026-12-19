@@ -21,7 +21,6 @@ leaf meta 10 "\x02:doc"
 leaf meta 11 "The reserved prefix of a meta-atom's registry name: the meta-atom of the\x0a   atom registered as n is registered as (str META_ATOM_PREFIX n)."
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
-type 1 :string
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.atom/META_ATOM_PREFIX" [] [1 :any "no typed core"]]
 cost none :any 1

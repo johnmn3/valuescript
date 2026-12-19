@@ -20,7 +20,6 @@ leaf fn 12 "vs.core/rt-struct-alloc-t"
 leaf fn 13 "vs.core/rt-struct-set-mut"
 leaf fn 14 "dissoc"
 leaf fn 15 "merge"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Get t0 [:key :cell] t3] [:Get t0 [:key :kind] t4] [:Get t0 [:key :mode] t5] [:Get t0 [:key :name] t6] [:Get t0 [:key :opts] t7] [:Get t0 [:key :size] t8] [:Get t0 [:key :state] t9]] [:fn [[t0] [:map t1 t2]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.pool/map->Pool" ["m__0"] [1 :any "no-axiom clojure.core/merge"]]
 cost none :any 1

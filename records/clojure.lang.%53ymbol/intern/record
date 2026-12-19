@@ -12,7 +12,6 @@ leaf fn 4 "subs"
 leaf fn 5 "nth"
 leaf fn 6 "symbol"
 leaf fn.1 0 "symbol"
-type 1 [:fn [[:string] :symbol] [[:string :string] :symbol]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "clojure.lang.Symbol/intern" [] [1 :any "no typed core"]]
 cost none :any 1

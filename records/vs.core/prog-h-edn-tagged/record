@@ -62,7 +62,6 @@ inline vs.core/prog--vector--3
 inline vs.core/prog-h-edn-err
 inline vs.core/prog-h-misc-read1
 inline vs.core/prog-h-uuid-read
-type 1 [:all [t0 t1 t2 t3] [[:Get t1 [:key :default] t2] [:Get t1 [:key :readers] t3]] [:fn [[t0 :nil t1] [:any [:no-summary "vs.core/rt-vconj-lin"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-edn-tagged" ["v" "i" "opts"] [1 :let "r" [2 :any "no-axiom vs.core/prog-h-edn-read"] [3 :let "tag" [4 :any "no-axiom vs.core/prog--nth--3"] [5 :if [6 :any "no-axiom not"] [7 :any "no-axiom vs.core/prog-h-edn-err"] [8 :let "r2" [9 :any "no-axiom vs.core/prog-h-edn-read"] [10 :let "form" [11 :any "no-axiom vs.core/prog--nth--3"] [12 :let "rf" [13 :any "no-axiom vs.core/prog--get--3"] [14 :any "no-axiom vs.core/prog--vector--3"]]]]]]]]
 cost none :any 2

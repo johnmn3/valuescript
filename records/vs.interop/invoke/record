@@ -37,7 +37,6 @@ leaf fn.3 6 "vs.interop/invoke*"
 leaf fn.3 7 "apply"
 leaf fn.4 0 "vs.core/rt-vec-lit"
 leaf fn.4 1 "vs.interop/invoke*"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t22] [:Get [:or :nil t10] :keyword :keyword] [:Get [:or :nil t10] [:key :vs-type] t23] [:Get [:or :nil t15] :keyword :keyword] [:Get [:or :nil t15] [:key :vs-type] t24] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :vs-type] t25] [:Get [:or :nil t3] :keyword :keyword] [:Get [:or :nil t3] [:key :vs-type] t26] [:Get [:or :nil t6] :keyword :keyword] [:Get [:or :nil t6] [:key :vs-type] t27]] [:fn [[[:or :nil t0] :string] [:any :apply-unknown]] [[[:or :nil t1] :string t2] [:any :apply-unknown]] [[[:or :nil t3] :string t4 t5] [:any :apply-unknown]] [[[:or :nil t6] :string t7 t8 t9] [:any :apply-unknown]] [[[:or :nil t10] :string t11 t12 t13 t14] [:any :apply-unknown]] [[[:or :nil t15] :string t16 t17 t18 t19 t20 & t21] [:any :apply-unknown]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.interop/invoke" [] [1 :any "no typed core"]]
 cost none :any 1

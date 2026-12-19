@@ -14,7 +14,6 @@ leaf fn 7 "vs.core/rt-trap"
 leaf fn 8 "vs.core/prog-h-coll-associn"
 inline vs.core/prog-h-coll-lzpath
 inline vs.core/prog-h-coll-pathn
-type 1 [:all [t0] [] [:fn [[[:any :recursive-type] [:any [:no-summary "vs.core/rt-seq-from"]] t0] [:any [:no-summary "vs.core/rt-passoc"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--assoc-in--3" ["m" "ks0" "v"] [1 :let "ks" [2 :any "no-axiom vs.core/prog-h-coll-lzpath"] [3 :any "no-axiom vs.core/prog-h-coll-associn"]]]
 cost none :any 2

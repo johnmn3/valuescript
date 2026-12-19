@@ -2,7 +2,7 @@ vs-record 1
 name clo-fc54f3dc714d1e4a
 source src/java/util/UnknownFormatFlagsException.vs
 span sha256:8f73feec72354f692c487ce2fa1ecc9aa12e825f301ad7fb94b700c7c0d0effc 205
-module clo-fc54f3dc714d1e4a clo-fc54f3dc714d1e4a.wasm sha256:474aab8c2e3c80b88cdcaf2d52448557032cc8c560ebc80ca8fa6362c9137108 632 kind=1 cid=clo-fc54f3dc714d1e4a capc=0 argc=1 arity=65
+module clo-fc54f3dc714d1e4a clo-fc54f3dc714d1e4a.wasm sha256:474aab8c2e3c80b88cdcaf2d52448557032cc8c560ebc80ca8fa6362c9137108 632 kind=1 arity=65
 leaf clo-fc54f3dc714d1e4a 0 "Flags = "
 leaf clo-fc54f3dc714d1e4a 1 "str"
 leaf clo-fc54f3dc714d1e4a 2 "\x02:vs-type"
@@ -13,4 +13,4 @@ leaf clo-fc54f3dc714d1e4a 6 "vs.core/rt-kvmap-own"
 leaf clo-fc54f3dc714d1e4a 7 "\x02:flags"
 leaf clo-fc54f3dc714d1e4a 8 "merge"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

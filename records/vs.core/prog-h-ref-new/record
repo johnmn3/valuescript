@@ -32,7 +32,6 @@ leaf fn 25 "vs.core/prog-h-throwable"
 leaf fn 26 "throw-error"
 inline vs.core/prog-h-meta-opt
 inline vs.core/prog-h-ref-validate
-type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/rt-atom-new"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-ref-new" ["x" "kvs"] [1 :let "r" [2 :any "no-axiom vs.core/rt-atom-new"] [3 :any "op do"]]]
 cost none :any 2

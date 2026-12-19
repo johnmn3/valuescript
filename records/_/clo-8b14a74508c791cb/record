@@ -2,7 +2,7 @@ vs-record 1
 name clo-8b14a74508c791cb
 source src/java/nio/file/Path.vs
 span sha256:4b14632f1c2577f7e973423203e8b289b86aad5376fb3e8516c1530a437b4e1f 2977
-module clo-8b14a74508c791cb clo-8b14a74508c791cb.wasm sha256:c4cbd9f356b52e689b83d424111c7060a1a5e844fe8a80dfcb7422628b02f41d 1407 kind=1 cid=clo-8b14a74508c791cb capc=0 argc=3 arity=67
+module clo-8b14a74508c791cb clo-8b14a74508c791cb.wasm sha256:c4cbd9f356b52e689b83d424111c7060a1a5e844fe8a80dfcb7422628b02f41d 1407 kind=1 arity=67
 leaf clo-8b14a74508c791cb 0 "\x02:path"
 leaf clo-8b14a74508c791cb 1 "get"
 leaf clo-8b14a74508c791cb 2 "java.nio.file.Path/-names"
@@ -24,4 +24,4 @@ leaf clo-8b14a74508c791cb 17 "clojure.string/join"
 leaf clo-8b14a74508c791cb 18 "str"
 leaf clo-8b14a74508c791cb 19 "sun.nio.fs.UnixPath"
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

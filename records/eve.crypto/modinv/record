@@ -54,7 +54,6 @@ leaf fn 28 "\x02:view-bytes"
 inline eve.crypto/out
 inline eve.crypto/vints
 inline eve.net.bigops/modinv-bytes
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get [:or :nil t0] [:key :c] t2] [:Get [:or :nil t0] [:key :n] t3] [:Get [:or :nil t0] [:key :off] t4] [:Get [:or :nil t1] [:key :c] t5] [:Get [:or :nil t1] [:key :n] t6] [:Get [:or :nil t1] [:key :off] t7]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.crypto/modinv" ["a" "n"] [1 :let "r" [2 :call "eve.net.bigops/modinv-bytes" [3 :any "op var"] [4 :call "eve.crypto/vints" [5 :var "a"] [6 :const :other]] [7 :call "eve.crypto/vints" [8 :var "n"] [9 :const :other]]] [10 :if [11 :any "no-axiom some?"] [12 :call "eve.crypto/out" [13 :call "vs.base.bin/of-ints" [14 :var "r"]]] [15 :const nil]]]]
 cost none :any 3

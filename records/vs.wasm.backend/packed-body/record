@@ -1,8 +1,8 @@
 vs-record 1
 name vs.wasm.backend/packed-body
 source src/vs/wasm/backend.vs
-span sha256:38d5f0d45d478b30875860af7591aa71ae02fa3683e517e323190d7093b56802 1758
-module fn fn.wasm sha256:b761f82046c40e8dbfacab35f47e9622d357b5885cee6f85703deffab9e8abc7 1683 kind=1
+span sha256:5a062c89a2746c0dcbfb719b74fcac297b978ff589049c96da5550c395d53296 3021
+module fn fn.wasm sha256:7afca0c847af604dc683b2739446adaf56af279176bb71dac6879e1abdccde21 2076 kind=1
 leaf fn 0 "\x01wasm\x00="
 leaf fn 1 "\x01wasm\x00i32-load"
 leaf fn 2 "l"
@@ -11,26 +11,34 @@ leaf fn 4 "vs.reader-host/sym"
 leaf fn 5 "vs.compiler-utils/dsl-list2"
 leaf fn 6 "vs.wasm.backend/int-form"
 leaf fn 7 "vs.compiler-utils/dsl-list3"
-leaf fn 8 "vs.compiler-utils/acc"
-leaf fn 9 "vs.compiler-utils/acc+"
-leaf fn 10 "\x02:offset"
-leaf fn 11 "vs.compiler-utils/acc-list"
-leaf fn 12 "\x01entry"
-leaf fn 13 "\x01wasm\x00if"
-leaf fn 14 "\x01wasm\x00bit-and"
-leaf fn 15 "\x01wasm\x00unreachable"
-leaf fn 16 "vs.compiler-utils/dsl-list1"
+leaf fn 8 "\x01wasm\x00+"
+leaf fn 9 "vs.compiler-utils/acc"
+leaf fn 10 "vs.compiler-utils/acc+"
+leaf fn 11 "\x02:offset"
+leaf fn 12 "vs.compiler-utils/acc-list"
+leaf fn 13 "\x01nc"
+leaf fn 14 "\x01entry"
+leaf fn 15 "\x01wasm\x00if"
+leaf fn 16 "\x01wasm\x00<u"
 leaf fn 17 "\x01b"
 leaf fn 18 "vs.compiler-utils/dsl-list4"
-leaf fn 19 "vs.core/rt-lng-bits"
-leaf fn 20 "vs.core/num-double"
+leaf fn 19 "\x01base"
+leaf fn 20 "\x01wasm\x00bit-and"
+leaf fn 21 "\x01wasm\x00do"
+leaf fn 22 "\x01wasm\x00set!"
+leaf fn 23 "\x01wasm\x00-"
+leaf fn 24 "\x01wasm\x00shl"
+leaf fn 25 "\x01wasm\x00unreachable"
+leaf fn 26 "vs.compiler-utils/dsl-list1"
+leaf fn 27 "\x01wasm\x00let"
+leaf fn 28 "vs.compiler-utils/acc-vec"
+leaf fn 29 "vs.core/rt-lng-bits"
+leaf fn 30 "vs.core/num-double"
 inline vs.wasm.backend/lsym
-inline vs.wasm.backend/packed-arg
-type 1 [:all [t0 t1] [[:Arith :sub t0 :long t1]] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/acc-list"]]]]]
 typed 0 long>any fn$t0
 typed 1 double>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.wasm.backend/packed-body" ["arity"] [1 :let "stamp" [2 :call "vs.compiler-utils/dsl-list3" [3 :any "op quote"] [4 :call "vs.compiler-utils/dsl-list2" [5 :any "op quote"] [6 :call "vs.wasm.backend/lsym" [7 :const 0]]] [8 :call "vs.wasm.backend/int-form" [9 :const 543908208]]] [10 :let "cnt" [11 :call "vs.compiler-utils/dsl-list3" [12 :any "op quote"] [13 :call "vs.compiler-utils/acc-list" [14 :call "vs.compiler-utils/acc+" [15 :call "vs.compiler-utils/acc+" [16 :call "vs.compiler-utils/acc+" [17 :call "vs.compiler-utils/acc+" [18 :call "vs.compiler-utils/acc"] [19 :any "op quote"]] [20 :call "vs.wasm.backend/lsym" [21 :const 0]]] [22 :const :other]] [23 :const 16]]] [24 :var "arity"]] [25 :let "call" [26 :loop [["j" [27 :const 0]] ["a" [28 :call "vs.compiler-utils/acc+" [29 :call "vs.compiler-utils/acc"] [30 :any "op quote"]]]] [31 :if [32 :any "no-axiom <"] [33 :recur [34 :any "no-axiom inc"] [35 :call "vs.compiler-utils/acc+" [36 :var "a"] [37 :call "vs.wasm.backend/packed-arg" [38 :var "j"]]]] [39 :var "a"]]] [40 :let "packed" [41 :call "vs.compiler-utils/acc-list" [42 :call "vs.compiler-utils/acc+" [43 :call "vs.compiler-utils/acc+" [44 :call "vs.compiler-utils/acc+" [45 :call "vs.compiler-utils/acc+" [46 :call "vs.compiler-utils/acc"] [47 :any "op quote"]] [48 :call "vs.compiler-utils/dsl-list3" [49 :any "op quote"] [50 :var "stamp"] [51 :var "cnt"]]] [52 :call "vs.compiler-utils/acc-list" [53 :var "call"]]] [54 :call "vs.compiler-utils/dsl-list1" [55 :any "op quote"]]]] [56 :let "caps" [57 :call "vs.compiler-utils/dsl-list3" [58 :any "op quote"] [59 :call "vs.compiler-utils/dsl-list4" [60 :any "op quote"] [61 :any "op quote"] [62 :const :other] [63 :const 16]] [64 :any "no-axiom -"]] [65 :let "ccall" [66 :loop [["i" [67 :const 0]] ["a'1" [68 :call "vs.compiler-utils/acc+" [69 :call "vs.compiler-utils/acc"] [70 :any "op quote"]]]] [71 :if [72 :any "no-axiom <"] [73 :recur [74 :any "no-axiom inc"] [75 :call "vs.compiler-utils/acc+" [76 :var "a'1"] [77 :call "vs.compiler-utils/dsl-list4" [78 :any "op quote"] [79 :any "op quote"] [80 :const :other] [81 :any "no-axiom +"]]]] [82 :call "vs.compiler-utils/acc+" [83 :var "a'1"] [84 :call "vs.wasm.backend/lsym" [85 :const 0]]]]] [86 :call "vs.compiler-utils/acc-list" [87 :call "vs.compiler-utils/acc+" [88 :call "vs.compiler-utils/acc+" [89 :call "vs.compiler-utils/acc+" [90 :call "vs.compiler-utils/acc+" [91 :call "vs.compiler-utils/acc"] [92 :any "op quote"]] [93 :var "caps"]] [94 :call "vs.compiler-utils/acc-list" [95 :var "ccall"]]] [96 :var "packed"]]]]]]]]]]
+cost cir [0 :defn "vs.wasm.backend/packed-body" ["arity"] [1 :let "stamp" [2 :call "vs.compiler-utils/dsl-list3" [3 :any "op quote"] [4 :call "vs.compiler-utils/dsl-list2" [5 :any "op quote"] [6 :call "vs.wasm.backend/lsym" [7 :const 0]]] [8 :call "vs.wasm.backend/int-form" [9 :const 543908208]]] [10 :let "cnt" [11 :call "vs.compiler-utils/dsl-list3" [12 :any "op quote"] [13 :call "vs.compiler-utils/dsl-list3" [14 :any "op quote"] [15 :call "vs.compiler-utils/acc-list" [16 :call "vs.compiler-utils/acc+" [17 :call "vs.compiler-utils/acc+" [18 :call "vs.compiler-utils/acc+" [19 :call "vs.compiler-utils/acc+" [20 :call "vs.compiler-utils/acc"] [21 :any "op quote"]] [22 :call "vs.wasm.backend/lsym" [23 :const 0]]] [24 :const :other]] [25 :const 16]]] [26 :any "op quote"]] [27 :var "arity"]] [28 :let "call" [29 :loop [["i" [30 :const 0]] ["a" [31 :call "vs.compiler-utils/acc+" [32 :call "vs.compiler-utils/acc"] [33 :any "op quote"]]]] [34 :if [35 :any "no-axiom <"] [36 :recur [37 :any "no-axiom inc"] [38 :call "vs.compiler-utils/acc+" [39 :var "a"] [40 :call "vs.compiler-utils/acc-list" [41 :call "vs.compiler-utils/acc+" [42 :call "vs.compiler-utils/acc+" [43 :call "vs.compiler-utils/acc+" [44 :call "vs.compiler-utils/acc+" [45 :call "vs.compiler-utils/acc"] [46 :any "op quote"]] [47 :call "vs.compiler-utils/dsl-list3" [48 :any "op quote"] [49 :var "i"] [50 :any "op quote"]]] [51 :call "vs.compiler-utils/dsl-list4" [52 :any "op quote"] [53 :any "op quote"] [54 :const :other] [55 :any "no-axiom +"]]] [56 :call "vs.compiler-utils/dsl-list4" [57 :any "op quote"] [58 :any "op quote"] [59 :const :other] [60 :any "no-axiom +"]]]]]] [61 :var "a"]]] [62 :let "packed" [63 :call "vs.compiler-utils/acc-list" [64 :call "vs.compiler-utils/acc+" [65 :call "vs.compiler-utils/acc+" [66 :call "vs.compiler-utils/acc+" [67 :call "vs.compiler-utils/acc+" [68 :call "vs.compiler-utils/acc"] [69 :any "op quote"]] [70 :call "vs.compiler-utils/dsl-list3" [71 :any "op quote"] [72 :var "stamp"] [73 :var "cnt"]]] [74 :call "vs.compiler-utils/dsl-list3" [75 :any "op quote"] [76 :call "vs.compiler-utils/dsl-list3" [77 :any "op quote"] [78 :any "op quote"] [79 :call "vs.compiler-utils/dsl-list3" [80 :any "op quote"] [81 :call "vs.wasm.backend/lsym" [82 :const 0]] [83 :call "vs.compiler-utils/dsl-list3" [84 :any "op quote"] [85 :any "op quote"] [86 :const 2]]]] [87 :call "vs.compiler-utils/acc-list" [88 :var "call"]]]] [89 :call "vs.compiler-utils/dsl-list1" [90 :any "op quote"]]]] [91 :let "caps" [92 :call "vs.compiler-utils/dsl-list3" [93 :any "op quote"] [94 :call "vs.compiler-utils/dsl-list4" [95 :any "op quote"] [96 :any "op quote"] [97 :const :other] [98 :const 16]] [99 :any "no-axiom -"]] [100 :let "ccall" [101 :loop [["i'1" [102 :const 0]] ["a'1" [103 :call "vs.compiler-utils/acc+" [104 :call "vs.compiler-utils/acc"] [105 :any "op quote"]]]] [106 :if [107 :any "no-axiom <"] [108 :recur [109 :any "no-axiom inc"] [110 :call "vs.compiler-utils/acc+" [111 :var "a'1"] [112 :call "vs.compiler-utils/dsl-list4" [113 :any "op quote"] [114 :any "op quote"] [115 :const :other] [116 :any "no-axiom +"]]]] [117 :call "vs.compiler-utils/acc+" [118 :var "a'1"] [119 :call "vs.wasm.backend/lsym" [120 :const 0]]]]] [121 :call "vs.compiler-utils/dsl-list3" [122 :any "op quote"] [123 :call "vs.compiler-utils/acc-vec" [124 :call "vs.compiler-utils/acc+" [125 :call "vs.compiler-utils/acc+" [126 :call "vs.compiler-utils/acc+" [127 :call "vs.compiler-utils/acc+" [128 :call "vs.compiler-utils/acc"] [129 :any "op quote"]] [130 :const 0]] [131 :any "op quote"]] [132 :const 0]]] [133 :call "vs.compiler-utils/acc-list" [134 :call "vs.compiler-utils/acc+" [135 :call "vs.compiler-utils/acc+" [136 :call "vs.compiler-utils/acc+" [137 :call "vs.compiler-utils/acc+" [138 :call "vs.compiler-utils/acc"] [139 :any "op quote"]] [140 :var "caps"]] [141 :call "vs.compiler-utils/acc-list" [142 :var "ccall"]]] [143 :call "vs.compiler-utils/dsl-list3" [144 :any "op quote"] [145 :call "vs.compiler-utils/dsl-list3" [146 :any "op quote"] [147 :any "op quote"] [148 :call "vs.compiler-utils/dsl-list4" [149 :any "op quote"] [150 :any "op quote"] [151 :const :other] [152 :const 16]]] [153 :var "packed"]]]]]]]]]]]]
 cost none :any 3
 layout value
 minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -51,7 +51,6 @@ leaf fn 23 "eve.array/IEveArray--vs-t--aset!"
 leaf fn 24 "vs.core/rt-ptc-call3"
 inline eve.array/aset!
 inline eve.obj/column!
-type 1 [:all [t0 t1 t2 t3] [[:Seqable t1 t3]] [:fn [[t0 t1 t2] t2]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.obj/assoc-in!" ["arr" "p__1" "v"] [1 :let "vec__0" [2 :var "p__1"] [3 :let "idx" [4 :any "no-axiom clojure.core/nth"] [5 :let "k" [6 :any "no-axiom clojure.core/nth"] [7 :any "op do"]]]]]
 cost none :any 4

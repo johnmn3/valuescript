@@ -41,7 +41,6 @@ leaf fn 14 "eve.net.bignum/modmul-limbs"
 leaf fn 15 "eve.net.bignum/to-bytes-be"
 inline eve.net.bignum/bytes-len
 inline eve.net.bignum/mod-limbs
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Arith :max :long t3 :long] [:Arith :max t4 [:or :nil t5] t6] [:Counted t2] [:Counted t7] [:Join :long t6 t4] [:Join [:or :nil [:seq t3]] [:or :nil [:seq t5]] [:or :nil t8]] [:Join [:vec t3] [:vec [:any [:no-summary "lazy-seq*"]]] t7] [:Seqable t0 t10] [:Seqable t1 t11] [:Seqable t2 t3] [:Seqable t7 t9] [:Seqable t8 t5]] [:fn [[t0 t1 t2] [:vec [:any [:no-summary "lazy-seq*"]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.bignum/modmul" ["a" "b" "n"] [1 :let "ctx" [2 :call "eve.net.bignum/mont-ctx" [3 :var "n"]] [4 :call "eve.net.bignum/to-bytes-be" [5 :call "eve.net.bignum/modmul-limbs" [6 :var "ctx"] [7 :call "eve.net.bignum/mod-limbs" [8 :call "eve.net.bignum/from-bytes-be" [9 :var "a"]] [10 :let "r__gdf1006555869_0" [11 :any "no-axiom vs.core/rt-get-door"] [12 :if [13 :any "no-axiom vs.core/rt-same?"] [14 :any "no-axiom vs.core/prog--get--2"] [15 :var "r__gdf1006555869_0"]]]] [16 :call "eve.net.bignum/mod-limbs" [17 :call "eve.net.bignum/from-bytes-be" [18 :var "b"]] [19 :let "r__gdf1006555869_1" [20 :any "no-axiom vs.core/rt-get-door"] [21 :if [22 :any "no-axiom vs.core/rt-same?"] [23 :any "no-axiom vs.core/prog--get--2"] [24 :var "r__gdf1006555869_1"]]]]] [25 :call "eve.net.bignum/bytes-len" [26 :var "n"]]]]]
 cost none :callee 2

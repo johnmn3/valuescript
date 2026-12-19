@@ -27,9 +27,8 @@ inline vs.wasm.encode/bcat
 inline vs.wasm.encode/od-byte-str
 inline vs.wasm.encode/qual
 inline vs.wasm.encode/vidx
-type 1 [:all [t0] [[:Seqable t0 :string]] [:fn [[t0] [:vec [:tuple [:any [:no-summary "vs.wasm.encode/__vs-rt-strleaf"]] :string]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.wasm.encode/tag-imps" ["P"] [1 :let "pns" [2 :any "no-axiom nth"] [3 :let "tg" [4 :any "no-axiom nth"] [5 :let "types" [6 :any "no-axiom nth"] [7 :let "tsigs" [8 :any "no-axiom nth"] [9 :loop [["i" [10 :const 0]] ["v" [11 :op "vector" []]]] [12 :if [13 :any "no-axiom <"] [14 :recur [15 :any "no-axiom inc"] [16 :let "s" [17 :any "no-axiom nth"] [18 :op "conj" ["any" "any"] [19 :var "v"] [20 :any "vector-items"]]]] [21 :var "v"]]]]]]]]
+cost cir [0 :defn "vs.wasm.encode/tag-imps" ["P"] [1 :let "pns" [2 :any "no-axiom nth"] [3 :let "tg" [4 :any "no-axiom nth"] [5 :let "types" [6 :any "no-axiom nth"] [7 :let "tsigs" [8 :any "no-axiom nth"] [9 :loop [["i" [10 :const 0]] ["v" [11 :op "vector" []]]] [12 :if [13 :any "no-axiom <"] [14 :recur [15 :any "no-axiom inc"] [16 :let "s" [17 :any "no-axiom nth"] [18 :any "conj-receiver"]]] [19 :var "v"]]]]]]]]
 cost none :any 2
 layout value
 minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

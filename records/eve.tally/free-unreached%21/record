@@ -24,7 +24,6 @@ leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-71134a7d1d0591b4"
 leaf fn 1 "reduce"
-type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long t2] [:Seqable t1 t3]] [:fn [[t0 t1] :long]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.tally/free-unreached!" ["sio" "offs"] [1 :any "no-axiom reduce"]]
 cost none :any 1

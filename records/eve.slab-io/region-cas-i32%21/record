@@ -27,7 +27,6 @@ leaf fn 2 "mmap/cas-i32!"
 leaf fn 3 "eve.mem/-cas-i32!"
 leaf fn 4 "vs.core/num-add"
 leaf fn 5 "vs.core/num-uint"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 t1 t4]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "mmap/cas-i32!"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.slab-io/region-cas-i32!" ["r" "off" "expected" "desired"] [1 :if [2 :any "no-axiom number?"] [3 :call "mmap/cas-i32!" [4 :op "+" ["box" "box"] [5 :var "r"] [6 :var "off"]] [7 :any "no-axiom vs.core/num-uint"] [8 :any "no-axiom vs.core/num-uint"]] [9 :call "eve.mem/-cas-i32!" [10 :var "r"] [11 :var "off"] [12 :var "expected"] [13 :var "desired"]]]]
 cost none :any 2

@@ -2,7 +2,7 @@ vs-record 1
 name clo-ddb9c29baa1747bf
 source src/java/util/GregorianCalendar.vs
 span sha256:5a8c81209cdb7bc1aa7c6a8bcdd45c514d4cecdbb4e03278b5e89001103e86c9 6140
-module clo-ddb9c29baa1747bf clo-ddb9c29baa1747bf.wasm sha256:93d6ca5bc6a4de6dc96ad60716e1e928e44b0d9d4967c2f9057c9c8890bd470c 650 kind=1 cid=clo-ddb9c29baa1747bf capc=0 argc=1 arity=65
+module clo-ddb9c29baa1747bf clo-ddb9c29baa1747bf.wasm sha256:93d6ca5bc6a4de6dc96ad60716e1e928e44b0d9d4967c2f9057c9c8890bd470c 650 kind=1 arity=65
 leaf clo-ddb9c29baa1747bf 0 "\x02:vs-type"
 leaf clo-ddb9c29baa1747bf 1 "java.lang.UnsupportedOperationException"
 leaf clo-ddb9c29baa1747bf 2 "\x02:message"
@@ -11,4 +11,4 @@ leaf clo-ddb9c29baa1747bf 4 "\x02:cause"
 leaf clo-ddb9c29baa1747bf 5 "vs.core/rt-kvmap-own"
 leaf clo-ddb9c29baa1747bf 6 "throw-error"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

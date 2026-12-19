@@ -39,7 +39,6 @@ leaf fn 12 "swap!"
 leaf fn 13 "eve.thread.pool/IPoolDescriptor--vs-t--pool-descriptor"
 leaf fn 14 "vs.core/rt-ptc-call1"
 inline eve.thread.pool/pool-descriptor
-type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :state] [:atom t1]] [:Get t0 [:key :state] [:atom t3]] [:Get t1 [:key :told] t2]] [:fn [[t0 :keyword] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.pool/desc-for!" ["p" "to"] [1 :if [2 :any "no-axiom contains?"] [3 :op "map" []] [4 :any "op do"]]]
 cost none :any 2

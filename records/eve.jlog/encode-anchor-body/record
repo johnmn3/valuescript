@@ -53,7 +53,6 @@ leaf fn.2 19 "vs.core/rt-nth-door"
 leaf fn.2 20 "vs.core/prog--nth--2"
 leaf fn.2 21 "next"
 leaf fn.2 22 "eve.jlog/BLK_TAG"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37] [[:Counted t6] [:Counted t7] [:Counted t8] [:Join [:or :nil [:seq t27]] t13 t19] [:Join [:or :nil [:seq t28]] t15 t21] [:Join [:or :nil [:seq t29]] t17 t23] [:Join [:seq [:tuple t30 t31]] :nil [:or :nil t6]] [:Join [:seq [:tuple t32 t33]] :nil [:or :nil t7]] [:Join [:vec t34] :nil [:or :nil t8]] [:Join t10 [:or :nil [:seq t25]] t20] [:Join t11 [:or :nil [:seq t26]] t22] [:Join t12 :nil t13] [:Join t14 :nil t15] [:Join t16 :nil t17] [:Join t18 t19 [:or :nil t12]] [:Join t20 t21 [:or :nil t14]] [:Join t22 t23 [:or :nil t16]] [:Join t6 :nil t9] [:Join t7 :nil t10] [:Join t8 :nil t11] [:Join t9 [:or :nil [:seq t24]] t18] [:Seqable [:or :nil t2] t35] [:Seqable [:or :nil t4] t36] [:Seqable [:or :nil t5] t37] [:Seqable t12 t27] [:Seqable t14 t28] [:Seqable t16 t29] [:Seqable t2 [:tuple t30 t31]] [:Seqable t4 [:tuple t32 t33]] [:Seqable t5 t34] [:Seqable t6 t24] [:Seqable t7 t25] [:Seqable t8 t26]] [:fn [[t0] :nil] [[t1 [:or :nil t2]] :nil] [[t3 [:or :nil t4] [:or :nil t5]] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.jlog/encode-anchor-body" [] [1 :any "no typed core"]]
 cost none :any 1

@@ -2,7 +2,7 @@ vs-record 1
 name clo-d9244007fab1b7db
 source src/java/util/concurrent/CompletableFuture.vs
 span sha256:aaaffcba1f826b0c44ed7ebd3ced4c0b896724ceb5abe7b7f6496a112ed23f6d 285
-module clo-d9244007fab1b7db clo-d9244007fab1b7db.wasm sha256:155347a98bc6b1de07793e4403fcb7b72e67d0b0cb60833bd0bc914545aba1b2 3160 kind=1 cid=clo-d9244007fab1b7db capc=1 argc=0 arity=65
+module clo-d9244007fab1b7db clo-d9244007fab1b7db.wasm sha256:155347a98bc6b1de07793e4403fcb7b72e67d0b0cb60833bd0bc914545aba1b2 3160 kind=1 arity=65
 leaf clo-d9244007fab1b7db 0 "fn?"
 leaf clo-d9244007fab1b7db 1 "map?"
 leaf clo-d9244007fab1b7db 2 "\x02:vs-type"
@@ -33,4 +33,4 @@ leaf clo-d9244007fab1b7db 26 "class "
 leaf clo-d9244007fab1b7db 27 " cannot be cast to class java.util.concurrent.Callable"
 leaf clo-d9244007fab1b7db 28 "java.lang.ClassCastException"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -14,7 +14,6 @@ leaf fn 7 "vs.core/rt-supersede"
 leaf fn 8 "identity"
 leaf fn 9 "vs.core/rt-vec-lit"
 leaf fn 10 "reset!"
-type 1 [:fn [[] [:tuple :string [:vec :string]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.encode/od-init-bytes!" [] [1 :let "t" [2 :call "vs.wasm.encode/__vs-rt-strleaf" [3 :const 256]] [4 :any "op do"]]]
 cost none :callee 2

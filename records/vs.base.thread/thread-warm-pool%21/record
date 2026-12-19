@@ -8,7 +8,6 @@ leaf fn 0 "clo-002a8b73b7a5491d"
 leaf fn 1 "delay*"
 leaf fn 2 "force"
 leaf fn.1 0 "vs.base.thread/thread-warm-pool!"
-type 1 [:all [t0] [] [:fn [[] [:any [:no-summary "delay*"]]] [[t0] [:any [:no-summary "delay*"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.base.thread/thread-warm-pool!" [] [1 :any "no typed core"]]
 cost none :any 1

@@ -5,7 +5,6 @@ span sha256:1d72eb60fe84ce6dac31072844b3d3528316f783e314624073a9a5592a16d4d5 175
 module fn fn.wasm sha256:cccc16397dd40f2292474755f2d2dca0fb890c37457e4635aa06df42b54c29e6 431 kind=1
 leaf fn 0 "vs.core/rt-vec-lit"
 leaf fn 1 "vs.jit.runtime-abi/wext-frame-open-x"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Conj t4 :long t5] [:Conj t6 t7 t8] [:Counted t9] [:Join [:tuple t2 :long :long :long :long] [:tuple t2] t9] [:Join [:tuple] t8 t6] [:Join t6 t5 t4] [:Seqable t9 t7]] [:fn [[t0 [:or :nil t1] t2 [:or :nil t3]] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit.runtime-abi/wext-frame-open-ex" ["mb" "nb" "tidx" "ds"] [1 :call "vs.jit.runtime-abi/wext-frame-open-x" [2 :var "mb"] [3 :var "nb"] [4 :var "tidx"] [5 :var "ds"] [6 :const :other] [7 :any "vector-items"]]]
 cost none :any 7

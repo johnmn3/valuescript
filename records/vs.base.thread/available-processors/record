@@ -4,7 +4,6 @@ source src/vs/base/thread.vs
 span sha256:6db37adc591e333a4d1798ba32d68ca5a04d764ae4213c97906cf7e2de2dd1f1 47
 module fn fn.wasm sha256:fa39259611070aa3846bca89b3a0f6682fbf9420fc8fff7c29c879a42338b73d 436 kind=1 arity=64
 leaf fn 0 "vs.base.thread/mesh-pool-size"
-type 1 [:fn [[] :long]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.base.thread/available-processors" [] [1 :call "vs.base.thread/mesh-pool-size"]]
 cost none :callee 1

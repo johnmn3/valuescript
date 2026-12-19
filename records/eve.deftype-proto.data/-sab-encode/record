@@ -6,7 +6,6 @@ order 1000000
 module fn fn.wasm sha256:1c1070ed2882ac1d2eac04a64f5b33b0b16f869b8c5b0c313cf078309d43091b 539 kind=1 arity=66
 leaf fn 0 "eve.deftype-proto.data/ISabStorable--vs-t--sab-encode"
 leaf fn 1 "vs.core/rt-ptc-call2"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:open-protocol "eve.deftype-proto.data/ISabStorable"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.data/-sab-encode" ["this" "a1__"] [1 :any "no-axiom vs.core/rt-ptc-call2"]]
 cost none :any 1

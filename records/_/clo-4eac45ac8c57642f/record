@@ -2,8 +2,8 @@ vs-record 1
 name clo-4eac45ac8c57642f
 source src/java/util/concurrent/atomic/AtomicLong.vs
 span sha256:04bfd25aec9431f8ffca62e4e597ba0c66ece4f64a9d72face2ccde21fa2c809 2974
-module clo-4eac45ac8c57642f clo-4eac45ac8c57642f.wasm sha256:3d918255b48c0cbac914ef39878ff2030ab1a67119a8df5c070f5b248ef56675 583 kind=1 cid=clo-4eac45ac8c57642f capc=1 argc=1 arity=66
+module clo-4eac45ac8c57642f clo-4eac45ac8c57642f.wasm sha256:3d918255b48c0cbac914ef39878ff2030ab1a67119a8df5c070f5b248ef56675 583 kind=1 arity=66
 leaf clo-4eac45ac8c57642f 0 "clo-d5dd23b68e9e2e44"
 leaf clo-4eac45ac8c57642f 1 "second"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

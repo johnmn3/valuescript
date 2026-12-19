@@ -26,7 +26,6 @@ leaf fn 19 "vs.compiler-utils/pair"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/pred-box-fi
 inline vs.wasm.backend/slab-end
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/guarded-pred" ["cx" "off" "body"] [1 :call "vs.compiler-utils/pair" [2 :call "vs.wasm.backend/call-fi" [3 :var "cx"] [4 :call "vs.wasm.backend/pred-box-fi" [5 :var "cx"]] [6 :call "vs.compiler-utils/dsl-list1" [7 :call "vs.compiler-utils/dsl-list6" [8 :any "op quote"] [9 :const :other] [10 :const :other] [11 :call "vs.compiler-utils/dsl-list3" [12 :any "op quote"] [13 :var "off"] [14 :call "vs.wasm.backend/slab-end"]] [15 :const 0] [16 :var "body"]]]] [17 :any "op var"]]]
 cost none :callee 4

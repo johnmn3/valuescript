@@ -30,7 +30,6 @@ leaf fn 4 "cons"
 leaf fn 5 "make-arity-fn"
 leaf fn 6 "clo-935b959e203ca17a"
 leaf fn 7 "clo-dd569a8f5e05fcc4"
-type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[[:fn [[[:fn [[t0] t0] [[t1 t2] t1]]] [:fn [[:nil [:or :nil t3]] t4]]]] [:seq t3]] [:any [:no-summary "lazy-seq*"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.fold/xf-seq" ["xf" "coll"] [1 :let "buf" [2 :any "no-axiom atom"] [3 :let "rf" [4 :any "op call"] [5 :let "drain" [6 :fn []] [7 :let "step" [8 :fn []] [9 :any "op call"]]]]]]
 cost none :any 2

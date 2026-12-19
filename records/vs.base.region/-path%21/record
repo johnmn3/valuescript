@@ -6,7 +6,6 @@ module fn fn.wasm sha256:70be53517db4a4bbe0bb1a0399a5632cf99a7c8584bf160617fff33
 leaf fn 0 "clo-c4bd6875253fc2db"
 leaf fn 1 "clo-fc6aa70329ad0d18"
 leaf fn 2 "try-runtime"
-type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t2]] [:fn [[t0 t1] [:any [:no-summary "mmap/store-i32!"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.base.region/-path!" ["d" "path"] [1 :any "op try"]]
 cost none :any 1

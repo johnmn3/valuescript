@@ -24,7 +24,6 @@ leaf fn 0 "eve.deftype-proto.serialize/ref-table"
 leaf fn 1 "\x02:realm"
 leaf fn 2 "vs.core/rt-get-door"
 leaf fn 3 "vs.core/prog--get--2"
-type 1 [:fn [[] [:any :ambiguous]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.serialize/ref-realm" [] [1 :let "c__gdf361960326_0" [2 :call "eve.deftype-proto.serialize/ref-table"] [3 :let "r__gdf361960326_0" [4 :any "no-axiom vs.core/rt-get-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--get--2"] [8 :var "r__gdf361960326_0"]]]]]
 cost none :callee 2

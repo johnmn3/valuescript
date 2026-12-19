@@ -45,7 +45,6 @@ leaf meta.2 18 "zipmap"
 leaf meta.2 19 "list"
 leaf meta.2 20 "merge"
 leaf meta.2 21 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0] [] t0]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.atom/zhcap_c_reduce" [] [1 :any "no typed core"]]
 cost none :any 1

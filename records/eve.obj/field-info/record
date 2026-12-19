@@ -37,7 +37,6 @@ leaf fn 12 "ex-info"
 leaf fn 13 "throw-error"
 inline eve.encoding/illegal-argument
 inline eve.obj.impl/-obj-parts
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1] t2]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.obj/field-info" ["o" "k"] [1 :let "or__0" [2 :any "no-axiom clojure.core/get"] [3 :if [4 :var "or__0"] [5 :var "or__0"] [6 :any "op throw"]]]]
 cost none :any 2

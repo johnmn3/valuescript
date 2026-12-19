@@ -5,7 +5,6 @@ span sha256:a194d5c8dc06392d4efde4e55a0c2324a9fc15220e83b5a8e7d32cd25ad3c915 72
 module fn fn.wasm sha256:b16914f195a2aa47df8ebd82a8cca1dfb01cce4e5c92cad89dd0a8c198456f6b 572 kind=1 arity=65
 leaf fn 0 "ready"
 leaf fn 1 "vs.interop/invoke"
-type 1 [:all [t0 t1] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t1]] [:fn [[[:or :nil t0]] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.io.BufferedReader/in-ready?" ["in"] [1 :let "x" [2 :call "vs.interop/invoke" [3 :var "in"] [4 :const :other]] [5 :if [6 :var "x"] [7 :const :other] [8 :const :other]]]]
 cost none :callee 2

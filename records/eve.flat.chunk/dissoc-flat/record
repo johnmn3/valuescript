@@ -45,7 +45,6 @@ leaf fn 4 "vs.core/rt-ptc-call1"
 leaf fn 5 "eve.flat.chunk/scan"
 leaf fn 6 "eve.flat.chunk/build-chunk"
 inline eve.flat.chunk/repack
-type 1 [:all [t0] [] [:fn [[t0 :nil] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/dissoc-flat" ["h" "k"] [1 :call "eve.flat.chunk/repack" [2 :var "h"] [3 :fn []]]]
 cost none :callee 1

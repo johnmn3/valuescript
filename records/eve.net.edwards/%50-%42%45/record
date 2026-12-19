@@ -24,7 +24,6 @@ leaf meta 10 "\x02:doc"
 leaf meta 11 "p = 2^255 \xe2\x88\x92 19, big-endian (pack25519 would reduce it to 0)"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
-type 1 [:vec :long]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.edwards/P-BE" [] [1 :any "no typed core"]]
 cost none :any 1

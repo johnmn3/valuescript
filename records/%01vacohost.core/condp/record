@@ -3,7 +3,7 @@ name vacohost.core/condp
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
 order 1000000
-module fn fn.wasm sha256:3f7a3c669b4e6fbd4b18eb8b7a3b2ae0ac30a252d94e9f56b791e241f3df43ba 1213 kind=1 arity=69
+module fn fn.wasm sha256:6485d6a0f24721d4162a718dab413abf4c89b82f621b6ce81adb301cd3eac0f6 1120 kind=1 arity=69
 leaf fn 0 "cohost.core/str"
 leaf fn 1 "lookup-value"
 leaf fn 2 "pred__"
@@ -19,8 +19,8 @@ leaf fn 11 "vector"
 leaf fn 12 "concat"
 leaf fn 13 "seq"
 leaf fn 14 "apply"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/condp" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

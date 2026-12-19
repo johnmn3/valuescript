@@ -13,7 +13,6 @@ leaf clo-ca5eba003a879882 3 "vs.core/prog--cons"
 leaf clo-ca5eba003a879882 4 "vs.core/prog-h-hof-lzapply"
 leaf clo-ca5eba003a879882 5 "vs.core/prog-h-hof-apply-eager"
 inline vs.core/prog-h-hof-apply
-type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-nil"]]] [:any [:no-summary "vs.core/rt-vfn"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--partial--2" ["f" "a"] [1 :any "no-axiom vs.core/rt-vfn"]]
 cost none :any 1

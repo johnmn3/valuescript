@@ -4,7 +4,6 @@ source src/clojure/lang/Util.vs
 span sha256:0c57668fbd15b81a0747d344e3ca90cee021f5a4a38c2d9b86d8571c92348b09 39
 module fn fn.wasm sha256:cf58329f83dd7f9a8e8602e3d1967adc77b679e4d5a02e6d6e46257952dfd073 460 kind=1 arity=66
 leaf fn 0 "identical?"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "clojure.lang.Util/identical" ["a" "b"] [1 :any "no-axiom identical?"]]
 cost none :any 1

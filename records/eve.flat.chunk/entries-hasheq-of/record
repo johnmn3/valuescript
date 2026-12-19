@@ -31,7 +31,6 @@ leaf fn 2 "map"
 leaf fn 3 "eve.core/seq-hash-unordered"
 leaf fn 4 "vs.core/num-ulong"
 inline eve.platform/hash-unordered
-type 1 [:all [t0 t1 t2] [[:Seqable t0 t1] [:Seqable t1 t2]] [:fn [[t0] [:any [:no-summary "vs.core/num-ulong"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/entries-hasheq-of" ["entries"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1

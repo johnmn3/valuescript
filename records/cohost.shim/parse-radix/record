@@ -3,7 +3,7 @@ name cohost.shim/parse-radix
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:64d5def995465de52cc687faf1d5df22cab3824d34d13fa102a27d892604526b 945
 module meta meta.wasm sha256:7ba7ab2ec69a845f98971081c023a3fffe42e535080a8262eee8b87625ae5db0 997 kind=0
-module fn fn.wasm sha256:be97c779d9fc474be7ede8c450bba83f55a1485b85c167b097667b7a6267a901 8138 kind=1 arity=68
+module fn fn.wasm sha256:d5379d0528c612b71a4f79b865aaa097fd2aea1ba077bcdef5c1f2c60e793420 8059 kind=1 arity=68
 leaf meta 0 "cohost.shim/parse-radix"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -62,8 +62,8 @@ leaf fn 33 "vs.core/num-gt"
 leaf fn 34 "vs.core/rt-str2-door"
 inline cohost.shim/digit-of
 inline cohost.shim/nfe
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.shim/parse-radix" ["s" "radix" "lo" "hi"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

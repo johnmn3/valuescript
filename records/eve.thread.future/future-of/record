@@ -24,7 +24,6 @@ leaf fn 2 "\x02:vs-lay--1479808203"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
 leaf fn 4 "vs.core/rt-struct-set-mut"
 inline eve.thread.future/->Future
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.future/future-of" ["e"] [1 :call "eve.thread.future/->Future" [2 :var "e"]]]
 cost none :callee 1

@@ -12,7 +12,6 @@ leaf fn 5 "vs.analyzer/ty-seen"
 leaf fn 6 "vs.analyzer/ty-quiet"
 leaf fn 7 "vs.analyzer/ty-settled"
 leaf fn 8 "vs.analyzer/ty-gz-pre"
-type 1 [:fn [[[:tuple]] :nil]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-set-preds!" ["preds"] [1 :any "op do"]]
 cost none :any 1

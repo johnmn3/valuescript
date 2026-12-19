@@ -2,7 +2,7 @@ vs-record 1
 name clo-586b769d1c320c11
 source src/java/util/concurrent/CompletableFuture.vs
 span sha256:7212c2f05db188d543aa2fd69513a8867db196a27d9ce89033438f67f53861f8 170
-module clo-586b769d1c320c11 clo-586b769d1c320c11.wasm sha256:159e6ade6c4275ec364ad3c0c135e20fd281b2fff77e5e8bbc39aa718cf7dc46 590 kind=1 cid=clo-586b769d1c320c11 capc=3 argc=0 arity=67
+module clo-586b769d1c320c11 clo-586b769d1c320c11.wasm sha256:159e6ade6c4275ec364ad3c0c135e20fd281b2fff77e5e8bbc39aa718cf7dc46 590 kind=1 arity=67
 leaf clo-586b769d1c320c11 0 "Thread/sleep"
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -2,10 +2,10 @@ vs-record 1
 name clo-e8100d2d4a3c5773
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:97a25eefac9a684e65ebaf8b4534bdd7bb48d28d1265920d82230d31f0df67c9 2468
-module clo-e8100d2d4a3c5773 clo-e8100d2d4a3c5773.wasm sha256:a99ea86fb1d6ec54539842de0a25e4be32271b8e9671a82b8c593286bed48f53 899 kind=1 cid=clo-e8100d2d4a3c5773 capc=0 argc=5 arity=69
+module clo-e8100d2d4a3c5773 clo-e8100d2d4a3c5773.wasm sha256:51216de89274749ac02c79b16fb28dcf837cf81813d2a3f0b22b42218baba3b7 806 kind=1 cid=clo-e8100d2d4a3c5773 capc=0 argc=5 arity=69
 leaf clo-e8100d2d4a3c5773 0 "clo-6ab211d6f8f35d7b"
 leaf clo-e8100d2d4a3c5773 1 "cohost.core/cons"
 leaf clo-e8100d2d4a3c5773 2 "lookup-value"
 leaf clo-e8100d2d4a3c5773 3 "cohost.core/reduce1"
 layout value collection
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

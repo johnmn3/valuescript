@@ -47,7 +47,6 @@ leaf fn 22 "vs.core/num-add"
 leaf fn 23 "mmap/add-i32!"
 leaf fn 24 "mmap/notify!"
 inline eve.thread-host/send!
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :mul :long t3 t4] [:Get t0 [:key :home] t3] [:Get t0 [:key :id] t5] [:Get t0 [:key :token] t6]] [:fn [[t0 [:map t1 t2]] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.pool/tell-home!" ["item" "m"] [1 :call "eve.thread-host/send!" [2 :let "r__gdf913679814_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf913679814_0"]]] [8 :any "no-axiom merge"]]]
 cost none :any 3

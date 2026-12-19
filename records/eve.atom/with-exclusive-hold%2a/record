@@ -30,7 +30,6 @@ leaf fn 2 "clo-31c22c878d9c7429"
 leaf fn 3 "eve.mem/IHostAtomics--vs-t--with-file-lock"
 leaf fn 4 "vs.core/rt-ptc-call3"
 inline eve.mem/-with-file-lock
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:fn [[] t2]]] [:any [:open-protocol "eve.mem/IHostAtomics"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.atom/with-exclusive-hold*" ["root-r" "hold-value" "f"] [1 :call "eve.mem/-with-file-lock" [2 :var "root-r"] [3 :any "op var"] [4 :fn []]]]
 cost none :any 3

@@ -2,10 +2,10 @@ vs-record 1
 name clo-dfedf0d121956955
 source src/java/nio/file/Path.vs
 span sha256:4b14632f1c2577f7e973423203e8b289b86aad5376fb3e8516c1530a437b4e1f 2977
-module clo-dfedf0d121956955 clo-dfedf0d121956955.wasm sha256:9d4251c6d815f8c1f62ee3dfc8c503ca979d20cc7006d4c68731efd38e3a1c2b 498 kind=1 cid=clo-dfedf0d121956955 capc=0 argc=1 arity=65
+module clo-dfedf0d121956955 clo-dfedf0d121956955.wasm sha256:9d4251c6d815f8c1f62ee3dfc8c503ca979d20cc7006d4c68731efd38e3a1c2b 498 kind=1 arity=65
 leaf clo-dfedf0d121956955 0 "\x02:path"
 leaf clo-dfedf0d121956955 1 "get"
 leaf clo-dfedf0d121956955 2 "/"
 leaf clo-dfedf0d121956955 3 "clojure.string/starts-with?"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

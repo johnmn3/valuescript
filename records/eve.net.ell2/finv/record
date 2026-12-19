@@ -30,7 +30,6 @@ leaf fn 4 "vec"
 leaf fn 5 "eve.net.ell2/P-BE"
 leaf fn 6 "eve.net.ed25519/unpack25519"
 inline eve.net.ell2/fpow
-type 1 [:all [t0 t1 t2] [[:Seqable t0 t2]] [:fn [[[:fn [[[:vec [:any [:no-summary "rseq"]]] [:vec :long] [:vec :long]] t0]] t1] [:vec [:any [:no-summary "vs.core/prog--nth--2"]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.ell2/finv" ["modpow" "a"] [1 :call "eve.net.ell2/fpow" [2 :var "modpow"] [3 :var "a"] [4 :any "op var"]]]
 cost none :any 4

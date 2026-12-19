@@ -49,7 +49,6 @@ leaf fn 17 "eve.deftype-proto.coalesc/RUNG_FIELD_SHIFT"
 leaf fn 18 "vs.core/num-mul"
 leaf fn 19 "vs.core/num-add"
 inline eve.deftype-proto.coalesc/desc-load
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t0 [:any [:arity "vs.core/num-add" 4]] :long] [:Arith :mul t2 :long t4] [:Arith :mul t3 :long t5]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/num-ulong"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.coalesc/desc-rung-field" ["region" "dt-off" "max-desc" "idx"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1

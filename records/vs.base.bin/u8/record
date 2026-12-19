@@ -4,7 +4,6 @@ source src/vs/base/bin.vs
 span sha256:62aec35709b5639244b2b821e25e1c78271dd7fa87c5be55d119958a3d2659d8 62
 module fn fn.wasm sha256:b6d8ed431fd708500f9f99bbbb9473bbf8b891dae0d6a84b60febb275edbec91 508 kind=1 arity=65
 leaf fn 0 "binary"
-type 1 [:fn [[:long] [:any [:no-summary "binary"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.base.bin/u8" ["n"] [1 :any "no-axiom binary"]]
 cost none :any 1

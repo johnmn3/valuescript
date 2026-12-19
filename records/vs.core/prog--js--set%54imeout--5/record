@@ -5,7 +5,6 @@ span sha256:6841199886d8f694739f100a2e64777b5db50661be3ce1f206068dc96cabe5bf 74
 module fn fn.wasm sha256:9377f6166c17b54f2e8486543991e4d53a68bff9999f144a748014ac612b8a1e 402 kind=1
 leaf fn 0 "vs.core/rt-vec-lit"
 leaf fn 1 "vs.core/task-set!"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :add [:any [:no-summary "System/currentTimeMillis"]] t5 t6] [:Join t1 :long t7] [:Join t5 :long t8] [:Join t7 :long t5]] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.core/rt-vconj"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--js--setTimeout--5" ["f" "ms" "a" "b" "c"] [1 :any "no-axiom vs.core/task-set!"]]
 cost none :any 1

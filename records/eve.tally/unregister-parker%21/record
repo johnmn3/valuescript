@@ -72,7 +72,6 @@ leaf fn 47 "eve.tally/parkers"
 leaf fn 48 "clo-cce71e5515393f60"
 leaf fn 49 "vs.core/prog-h-state-swap-stmt2"
 inline eve.deftype-proto.alloc/domain-root
-type 1 [:all [t0] [] [:fn [[t0] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.tally/unregister-parker!" ["sio"] [1 :any "op do"]]
 cost none :any 1

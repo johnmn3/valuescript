@@ -5,7 +5,6 @@ span sha256:c7c6912d20a5a09adb0a4f0736d4ba19113f4096f9c1ad7099468aa514652704 48
 module fn fn.wasm sha256:f1f9896f9d93947760ea5acc4fa12a93a54e4a384e4cbaad8266321733abe16f 392 kind=1
 leaf fn 0 "vs.jit.runtime-abi/uni-frame-env-mode"
 leaf fn 1 "values-equal"
-type 1 [:fn [[] :boolean]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/gap-why?" [] [1 :any "no-axiom ="]]
 cost none :any 1

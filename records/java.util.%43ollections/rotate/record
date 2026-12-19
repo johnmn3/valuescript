@@ -46,7 +46,6 @@ leaf fn 39 "first"
 leaf fn 40 "nth"
 leaf fn 41 "second"
 leaf fn 42 "next"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :mod t1 :long t3] [:Arith :mod t2 :long :long] [:Arith :sub :long t3 t2] [:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t4] [:Join [:or :nil t0] [:vec t5] t6] [:Join [:tuple] t7 t8] [:Join [:vec [:any :apply-unknown]] t6 t9] [:Join [:vec [:any :apply-unknown]] t9 t7] [:Seqable [:or :nil t0] t5] [:Seqable t8 t10]] [:fn [[[:or :nil t0] t1] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.Collections/rotate" ["l" "distance"] [1 :let "xs" [2 :any "no-axiom vec"] [3 :let "n" [4 :any "no-axiom count"] [5 :any "op do"]]]]
 cost none :any 2

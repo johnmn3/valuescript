@@ -27,7 +27,6 @@ leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "eve.flat.chunk/-entries"
 leaf fn 2 "eve.flat.chunk/entries-hasheq-of"
 leaf fn 3 "vs.core/num-ulong"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/num-ulong"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/entries-hasheq" ["h"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1

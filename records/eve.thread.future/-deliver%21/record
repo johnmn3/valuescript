@@ -6,7 +6,6 @@ order 1000000
 module fn fn.wasm sha256:a73ff2ee0188996763ec3d70028a4a4fc5429055f4b1e26e7e4fd93aaba02f6f 527 kind=1 arity=66
 leaf fn 0 "eve.thread.future/IFuture--vs-t--deliver!"
 leaf fn 1 "vs.core/rt-ptc-call2"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:open-protocol "eve.thread.future/IFuture"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.future/-deliver!" ["this" "a1__"] [1 :any "no-axiom vs.core/rt-ptc-call2"]]
 cost none :any 1

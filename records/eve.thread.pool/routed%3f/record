@@ -22,7 +22,6 @@ leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-pos?"
 inline eve.thread-host/ships-closures?
-type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.pool/routed?" ["n"] [1 :let "and__0" [2 :any "no-axiom vs.core/num-pos?"] [3 :if [4 :var "and__0"] [5 :any "no-axiom not"] [6 :var "and__0"]]]]
 cost none :any 2

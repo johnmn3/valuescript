@@ -47,7 +47,6 @@ leaf fn.1 29 "vs.core/rt-struct-set-mut"
 leaf fn.1 30 "reduce"
 leaf fn.1 31 "vs.core/num-add"
 leaf fn.1 32 "mmap/i32"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t1 :long t3] [:Arith :add t3 :long t4] [:Seqable t0 t5] [:Seqable t2 t6]] [:fn [[t0] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]] [[t1 t2] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.vec/eve-vec" [] [1 :any "no typed core"]]
 cost none :any 1

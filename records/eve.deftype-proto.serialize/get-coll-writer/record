@@ -26,7 +26,6 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.core/rt-get-door"
 leaf fn 4 "vs.core/prog--get--2"
-type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.serialize/get-coll-writer" ["tag"] [1 :let "c__gdf496114620_0" [2 :any "no-axiom deref"] [3 :let "k__gdf496114620_0" [4 :var "tag"] [5 :let "r__gdf496114620_0" [6 :any "no-axiom vs.core/rt-get-door"] [7 :if [8 :any "no-axiom vs.core/rt-same?"] [9 :any "no-axiom vs.core/prog--get--2"] [10 :var "r__gdf496114620_0"]]]]]]
 cost none :any 2

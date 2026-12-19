@@ -25,7 +25,6 @@ leaf fn 0 "clo-92a625fbd43b0218"
 leaf fn 1 "vec"
 leaf fn 2 "reverse"
 leaf fn 3 "reduce"
-type 1 [:all [t0 t1] [[:Arith :add :long t1 :long] [:Seqable t0 t1]] [:fn [[t0] :long]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.bignum/to-int" ["v"] [1 :any "no-axiom reduce"]]
 cost none :any 1

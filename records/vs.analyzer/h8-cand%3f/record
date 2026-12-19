@@ -14,7 +14,6 @@ leaf fn 7 "subs"
 leaf fn 8 "*"
 leaf fn 9 "vs.analyzer/core-var?"
 leaf fn 10 "vs.analyzer/f1-core-head?"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:or :boolean :nil]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/h8-cand?" ["x" "locals" "ns"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :let "nm" [4 :any "no-axiom reader-symbol-name"] [5 :if [6 :let "or__0" [7 :any "no-axiom ="] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :let "or__1" [12 :any "no-axiom ="] [13 :if [14 :var "or__1"] [15 :var "or__1"] [16 :let "or__2" [17 :any "no-axiom ="] [18 :if [19 :var "or__2"] [20 :var "or__2"] [21 :let "or__3" [22 :any "no-axiom ="] [23 :if [24 :var "or__3"] [25 :var "or__3"] [26 :let "or__4" [27 :any "no-axiom ="] [28 :if [29 :var "or__4"] [30 :var "or__4"] [31 :if [32 :any "no-axiom >"] [33 :any "no-axiom ="] [34 :const :other]]]]]]]]]]]] [35 :const :other] [36 :if [37 :call "vs.analyzer/core-var?" [38 :var "nm"]] [39 :call "vs.analyzer/f1-core-head?" [40 :var "x"] [41 :var "nm"] [42 :var "locals"] [43 :var "ns"]] [44 :const :other]]]] [45 :const :other]]]
 cost none :any 2

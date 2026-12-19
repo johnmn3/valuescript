@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-raw-ix-ok
 source src/vs/wasm/backend.vs
 span sha256:9205ddbcf111cbed6875a9fece3aff2b4360866abea0b1b0e2eb7e3464eb9465 943
-module fn fn.wasm sha256:1f7009ebb3cb3b71f982cf9f134020773f014c3138e19e947ffd2690bfd2fc02 1453 kind=1
+module fn fn.wasm sha256:ddde359855617ff1a0d8f3f83dc7cce9535e678447da9ea6445e7dcd0671d81d 1579 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "\x01wasm\x00if"
 leaf fn 2 "\x02:-"
@@ -24,9 +24,10 @@ leaf fn 17 "vs.compiler-utils/dsl-list6"
 leaf fn 18 "vs.wasm.backend/d-guard-test-one"
 leaf fn 19 "vs.wasm.backend/d-emit-rung"
 leaf fn 20 "\x01wasm\x00i64-extend-i32-u"
+leaf fn 21 "vs.core/rt-lng-bits"
 inline vs.wasm.backend/d-raw-len
 inline vs.wasm.backend/lsym
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-summary "vs.jit-wasm/w5-lb-env"]] :long :long [:any [:no-summary "vs.reader-host/sym"]]] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
+typed 0 any,any,any,long,long,any>any fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-raw-ix-ok" ["cx" "ix" "env" "ik" "li" "lw"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.compiler-utils/dsl-list6" [4 :any "op quote"] [5 :const :other] [6 :const :other] [7 :call "vs.compiler-utils/dsl-list3" [8 :any "op quote"] [9 :call "vs.compiler-utils/dsl-list2" [10 :any "op quote"] [11 :call "vs.compiler-utils/dsl-list2" [12 :any "op quote"] [13 :call "vs.wasm.backend/lsym" [14 :var "li"]]]] [15 :call "vs.wasm.backend/lsym" [16 :var "li"]]] [17 :call "vs.compiler-utils/dsl-list3" [18 :any "op quote"] [19 :call "vs.wasm.backend/d-raw-idx" [20 :var "cx"] [21 :var "ix"] [22 :var "env"] [23 :var "ik"] [24 :var "li"]] [25 :call "vs.wasm.backend/d-raw-len" [26 :var "lw"]]] [27 :const 0]] [28 :if [29 :any "no-axiom ="] [30 :call "vs.compiler-utils/dsl-list6" [31 :any "op quote"] [32 :const :other] [33 :const :other] [34 :call "vs.wasm.backend/d-guard-test-one" [35 :var "li"]] [36 :call "vs.compiler-utils/dsl-list3" [37 :any "op quote"] [38 :call "vs.wasm.backend/d-raw-idx" [39 :var "cx"] [40 :var "ix"] [41 :var "env"] [42 :var "ik"] [43 :var "li"]] [44 :call "vs.wasm.backend/d-raw-len" [45 :var "lw"]]] [46 :const 0]] [47 :if [48 :any "no-axiom ="] [49 :call "vs.compiler-utils/dsl-list3" [50 :any "op quote"] [51 :call "vs.wasm.backend/d-emit-rung" [52 :var "cx"] [53 :var "ix"] [54 :var "env"] [55 :const 242]] [56 :call "vs.compiler-utils/dsl-list2" [57 :any "op quote"] [58 :call "vs.wasm.backend/d-raw-len" [59 :var "lw"]]]] [60 :if [61 :any "no-axiom ="] [62 :call "vs.compiler-utils/dsl-list3" [63 :any "op quote"] [64 :call "vs.wasm.backend/lsym" [65 :var "li"]] [66 :call "vs.compiler-utils/dsl-list2" [67 :any "op quote"] [68 :call "vs.wasm.backend/d-raw-len" [69 :var "lw"]]]] [70 :call "vs.compiler-utils/dsl-list3" [71 :any "op quote"] [72 :call "vs.wasm.backend/d-raw-idx" [73 :var "cx"] [74 :var "ix"] [75 :var "env"] [76 :var "ik"] [77 :var "li"]] [78 :call "vs.wasm.backend/d-raw-len" [79 :var "lw"]]]]]]]]
 cost none :any 2

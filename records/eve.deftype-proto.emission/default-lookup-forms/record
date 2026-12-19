@@ -36,7 +36,6 @@ leaf fn 10 "\x01clojure.core\x00case"
 leaf fn 11 "concat"
 leaf fn 12 "list"
 leaf fn 13 "\x01nf__lookup"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Get t2 [:key :protocol] t3] [:Seqable t0 t2] [:Seqable t1 t4]] [:fn [[t0 t1] [:or :nil [:tuple :string [:list :string] [:list :string]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.emission/default-lookup-forms" ["parsed-protos" "field-syms"] [1 :if [2 :let "and__0" [3 :any "no-axiom seq"] [4 :if [5 :var "and__0"] [6 :any "no-axiom not-any?"] [7 :var "and__0"]]] [8 :let "arms" [9 :any "no-axiom mapcat"] [10 :any "vector-items"]] [11 :const nil]]]
 cost none :any 3

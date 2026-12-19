@@ -5,7 +5,6 @@ span sha256:20bb39959dc0647167c9271768e6bd98691d6a8f841b9b63e60b5d80430a0f87 267
 module fn fn.wasm sha256:bdbc4b09399b5311c1ca10bb8dea971eca6930eced44d19e4dd68068ceec8e3b 993 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
-type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/esc-kw-map?" ["v"] [1 :if [2 :any "no-axiom form-map?"] [3 :if [4 :any "no-axiom <"] [5 :loop [["j" [6 :const 0]]] [7 :if [8 :any "no-axiom <"] [9 :if [10 :any "no-axiom reader-keyword?"] [11 :recur [12 :any "no-axiom +"]] [13 :const :other]] [14 :const :other]]] [15 :const :other]] [16 :const :other]]]
 cost none :any 2

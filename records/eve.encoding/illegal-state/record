@@ -24,7 +24,6 @@ leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "\x02:eve/illegal-state"
 leaf fn 1 "zipmap"
 leaf fn 2 "ex-info"
-type 1 [:fn [[:string] :none]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.encoding/illegal-state" ["msg"] [1 :any "no-axiom ex-info"]]
 cost none :any 1

@@ -22,7 +22,6 @@ leaf meta 14 "zipmap"
 leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "length"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:interop "length"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.encoding/unit-count" ["s"] [1 :any "op interop-prop"]]
 cost none :any 1

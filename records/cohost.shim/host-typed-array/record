@@ -47,8 +47,8 @@ leaf fn 21 "clo-bc614d774173d6b7"
 leaf fn 22 "cons"
 leaf fn 23 "make-arity-fn"
 inline cohost.shim/host-fn
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.shim/host-typed-array" ["host-fn-name" "zero" "cast"] [1 :let "fallback" [2 :call "cohost.shim/typed-array" [3 :var "zero"] [4 :var "cast"]] [5 :let "if_let__0" [6 :call "cohost.shim/host-fn" [7 :var "host-fn-name"] [8 :const nil]] [9 :if [10 :var "if_let__0"] [11 :let "h" [12 :var "if_let__0"] [13 :fn []]] [14 :var "fallback"]]]]]
 cost none :callee 6
 layout value collection
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

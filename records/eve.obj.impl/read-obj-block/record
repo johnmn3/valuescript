@@ -65,7 +65,6 @@ leaf fn 39 "vs.core/num-bnot"
 leaf fn 40 "mmap/i32"
 inline eve.obj.impl/-obj-parts
 inline eve.obj.impl/obj-from-offset
-type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Arith :add t1 :long t2]] [:fn [[t0 :long] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.obj.impl/read-obj-block" ["sio" "slab-off"] [1 :let "o" [2 :call "eve.obj.impl/obj-from-offset" [3 :var "sio"] [4 :var "slab-off"]] [5 :let "schema" [6 :any "no-axiom first"] [7 :any "no-axiom vs.core/rt-kvmap-own"]]]]
 cost none :callee 2

@@ -34,7 +34,6 @@ leaf fn 5 "aget"
 leaf fn 6 "vs.core/num-uadd-int"
 leaf fn 7 "vs.core/num-double"
 inline eve.deftype-proto.alloc/parts-i32
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[[:or :nil t0] t1 t2 t3] [:any [:no-summary "vs.core/num-ulong"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.map/kv-pos-parts" ["arr" "rgn" "start" "di"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1

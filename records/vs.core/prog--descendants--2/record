@@ -20,7 +20,6 @@ leaf fn 13 "vs.core/prog--seq"
 inline vs.core/prog-h-hier-class?
 inline vs.core/prog-h-hier-get
 inline vs.core/prog-h-not-empty
-type 1 [:fn [[[:any :call-any] [:any :call-any]] [:any :call-any]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--descendants--2" ["h" "tag"] [1 :if [2 :any "no-axiom vs.core/prog-h-hier-class?"] [3 :any "op throw"] [4 :any "no-axiom vs.core/prog-h-not-empty"]]]
 cost none :any 2

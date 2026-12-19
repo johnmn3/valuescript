@@ -6,7 +6,6 @@ order 1000000
 module fn fn.wasm sha256:9d038900a52ed3fd7444afdb5b9caa3d921fa25897bbe6c7cf42c9a192ef4c37 514 kind=1 arity=65
 leaf fn 0 "eve.deftype-proto.data/IBackingArray--vs-t--backing-array"
 leaf fn 1 "vs.core/rt-ptc-call1"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:open-protocol "eve.deftype-proto.data/IBackingArray"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.data/-backing-array" ["this"] [1 :any "no-axiom vs.core/rt-ptc-call1"]]
 cost none :any 1

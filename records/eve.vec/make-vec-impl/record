@@ -28,7 +28,6 @@ leaf fn 2 "lookup-value"
 leaf fn 3 "\x02:vs-lay--163166450"
 leaf fn 4 "vs.core/rt-struct-alloc-t"
 leaf fn 5 "vs.core/rt-struct-set-mut"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t0 :long t6] [:Arith :add t6 :long t7]] [:fn [[t0 t1 t2 t3 t4 t5] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.vec/make-vec-impl" ["sio" "cnt" "shift" "root" "tail" "tail-len"] [1 :let "hdr" [2 :call "eve.vec/write-vec-header!" [3 :var "sio"] [4 :var "cnt"] [5 :var "shift"] [6 :var "root"] [7 :var "tail"] [8 :var "tail-len"]] [9 :call "eve.vec/EveVector--vs-new" [10 :var "sio"] [11 :var "hdr"]]]]
 cost none :callee 2

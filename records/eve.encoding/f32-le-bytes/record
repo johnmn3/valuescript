@@ -36,7 +36,6 @@ leaf fn 14 "vs.core/rt-acc-set"
 leaf fn 15 "aset"
 inline eve.encoding/cell
 inline eve.encoding/cell->bytes
-type 1 [:all [t0] [] [:fn [[t0] [:array :long]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.encoding/f32-le-bytes" ["v"] [1 :any "op do"]]
 cost none :any 1

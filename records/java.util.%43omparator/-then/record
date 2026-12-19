@@ -4,7 +4,7 @@ source src/java/util/Comparator.vs
 span sha256:94f3ffb2c00df9eb59f9704c8f4e1a9051c639434da8f7d97fdfb9c6c3172620 120
 module fn fn.wasm sha256:80c822667b8d0f4b020d7569a29e47fe7e48e3b6b67cdc2971d013cd969e729c 537 kind=1 arity=66
 leaf fn 0 "clo-4d9702c6a459e2ae"
-cost v1 resources=blocks,sigma axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks,sigma axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.Comparator/-then" ["this" "other"] [1 :fn []]]
 cost lp c.1 1
 cost lp s.1 136
@@ -12,4 +12,4 @@ cost bound blocks 1
 cost bound sigma 136
 cost kept blocks 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

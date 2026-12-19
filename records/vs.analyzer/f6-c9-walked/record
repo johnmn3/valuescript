@@ -4,7 +4,6 @@ source src/vs/analyzer.vs
 span sha256:6228000a6681de807da2b0ea890b96731b7b10899e4f68a31632458344896932 78
 module fn fn.wasm sha256:b607c509614e9c7e6de8af77e4b27e0fe3f6d6ddbe253409d82579bca5a2ef45 524 kind=1
 leaf fn 0 "vs.analyzer/f6-direct-walk"
-type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer/make-vector"]]] [:any [:no-summary "form-nth"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/f6-c9-walked" ["x" "cx"] [1 :let "w" [2 :call "vs.analyzer/f6-direct-walk" [3 :var "x"] [4 :var "cx"]] [5 :if [6 :any "no-axiom nil?"] [7 :var "x"] [8 :var "w"]]]]
 cost none :callee 2

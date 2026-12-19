@@ -42,7 +42,6 @@ leaf fn 35 "vs.core/rt-kvec?"
 leaf fn 36 "first"
 leaf fn 37 "second"
 leaf fn 38 "next"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Assoc t2 :long t3 t4] [:Assoc t4 :long t3 t5] [:Counted t6] [:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t7] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :vs-type] t8] [:Join [:or :nil t0] [:vec t9] t10] [:Join [:tuple] t11 t6] [:Join [:vec [:any :apply-unknown]] t10 t13] [:Join [:vec [:any :apply-unknown]] t13 t11] [:Join [:vec t12] t5 t2] [:Seqable [:or :nil t0] t9] [:Seqable t2 t3] [:Seqable t6 t12]] [:fn [[[:or :nil t0] [:or :nil t1]] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.Collections/-shuffle-list" ["l" "rnd"] [1 :any "op do"]]
 cost none :any 1

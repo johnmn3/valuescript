@@ -40,7 +40,6 @@ leaf fn.1 11 "list"
 leaf fn.1 12 "\x01-thaw"
 leaf fn.1 13 "\x01eve.flat.sister\x00thaw-instance"
 leaf fn.1 14 "conj"
-type 1 [:all [t0 t1] [[:Get t0 [:key :ns] t1]] [:fn [[:string [:or :nil :string]] [:vec [:list :string]]] [[:string [:or :nil :string] t0] [:vec [:list :string]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.emission/freeze-thaw-forms" [] [1 :any "no typed core"]]
 cost none :any 1

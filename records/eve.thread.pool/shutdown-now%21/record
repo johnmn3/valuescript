@@ -24,7 +24,6 @@ leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.thread.pool/IExecutor--vs-t--shutdown-now!"
 leaf fn 1 "vs.core/rt-ptc-call1"
 inline eve.thread.pool/-shutdown-now!
-type 1 [:all [t0] [] [:fn [[t0] [:any [:open-protocol "eve.thread.pool/IExecutor"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.pool/shutdown-now!" ["p"] [1 :call "eve.thread.pool/-shutdown-now!" [2 :var "p"]]]
 cost none :callee 1

@@ -28,7 +28,6 @@ leaf fn 2 "vs.core/rt-get-door"
 leaf fn 3 "vs.core/prog--get--2"
 leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "eve.jlog/decode-at"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :add t1 :long t2] [:Arith :add t3 t4 t5] [:Arith :mul :long t2 t4] [:Arith :mul :long t6 t1] [:Get t0 [:key :mask] :long] [:Get t0 [:key :nonce] t8] [:Get t0 [:key :r] t9] [:Get t7 [:key :data-off] t3] [:Get t7 [:key :n] t6] [:Join [:map :keyword t10] t0 t7] [:Seqable t0 [:tuple :keyword t10]]] [:fn [[t0 :long] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.jlog/read-record" ["log" "seq"] [1 :call "eve.jlog/decode-at" [2 :var "log"] [3 :op "bit-and" ["box" "box"] [4 :var "seq"] [5 :let "r__gdf2040065474_0" [6 :any "no-axiom vs.core/rt-get-door"] [7 :if [8 :any "no-axiom vs.core/rt-same?"] [9 :any "no-axiom vs.core/prog--get--2"] [10 :var "r__gdf2040065474_0"]]]] [11 :var "seq"]]]
 cost none :any 6

@@ -3,7 +3,6 @@ name java.lang.Integer/max
 source src/java/lang/Integer.vs
 span sha256:937868b80b7bb13a9e58fbc7a650c0d15807923f00f5e182a7609b295229cf88 34
 module fn fn.wasm sha256:b222e973dab133b38af85d24d35a9f82823e1359643cd7b9a2ba388a4f7a6836 528 kind=1 arity=66
-type 1 [:all [t0 t1 t2] [[:Join t0 t1 t2]] [:fn [[t0 t1] t2]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.Integer/max" ["a" "b"] [1 :if [2 :any "no-axiom >="] [3 :var "a"] [4 :var "b"]]]
 cost none :any 2

@@ -21,7 +21,6 @@ leaf fn 14 "vs.compiler-utils/form-nth"
 leaf fn 15 "vs.jit.wasm-builder/wasm-buffer-byte"
 inline vs.wasm.encode/refuse!
 inline vs.wasm.encode/st-mb
-type 1 [:all [t0 t1] [] [:fn [[t0 t1 :string] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.encode/op!" ["st" "op" "t"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.wasm.encode/refuse!" [4 :any "str of other than a text and a raw number"]] [5 :call "vs.jit.wasm-builder/wasm-buffer-byte" [6 :call "vs.wasm.encode/st-mb" [7 :var "st"]] [8 :var "op"]]]]
 cost none :any 2

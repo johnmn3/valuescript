@@ -4,7 +4,6 @@ source src/vs/wasm/encode.vs
 span sha256:3aa776ed04c4f092ebd8fa88d69a3592ff9c64d6b077545f56a26c5487438302 37
 module fn fn.wasm sha256:12a5d1b3892214247b4ee24bdfcb01631ece25a093e3969df82cac9e8b7e28f7 368 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/form-nth"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.encode/st-lt" ["st"] [1 :call "vs.compiler-utils/form-nth" [2 :var "st"] [3 :const 1]]]
 cost none :callee 1

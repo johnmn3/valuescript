@@ -37,7 +37,6 @@ leaf fn 11 "vs.core/num-mul"
 leaf fn 12 "vs.core/num-add"
 leaf fn 13 "assoc"
 inline eve.net.ed25519/scalarmult-packed
-type 1 [:all [t0 t1 t2 t3] [[:Counted t1] [:Seqable t0 t2] [:Seqable t1 t3]] [:fn [[t0 t1] [:or :nil [:vec [:any [:no-instance :Seqable "[:tuple t0 t1]"]]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.portable-crypto/ed25519-scalarmult" ["s" "p"] [1 :call "eve.net.ed25519/scalarmult-packed" [2 :var "s"] [3 :var "p"]]]
 cost none :callee 1

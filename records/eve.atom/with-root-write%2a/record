@@ -70,7 +70,6 @@ leaf fn 41 "clo-fe14222258b9c7cf"
 leaf fn 42 "clo-856a28ecbfc6bdef"
 leaf fn 43 "try-runtime"
 inline eve.atom/enter-inflight!
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 [:or :nil t1] t2 [:fn [[] t3]]] [:any [:open-protocol "eve.mem/IHostAtomics"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.atom/with-root-write*" ["root-r" "lock-only?" "hold-value" "f"] [1 :if [2 :var "lock-only?"] [3 :call "eve.atom/with-exclusive-hold*" [4 :var "root-r"] [5 :var "hold-value"] [6 :var "f"]] [7 :any "op do"]]]
 cost none :callee 3

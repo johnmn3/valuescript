@@ -3,7 +3,6 @@ name java.lang.Character/charCount
 source src/java/lang/Character.vs
 span sha256:eecc371d67e5ca41bb645a8e6a2e4f826eec492768ebece2df622139ba0c1903 42
 module fn fn.wasm sha256:e485ae6bf87d488fb89334877025ac69c343ee0cbea06d006e6e32a9ceb4119c 480 kind=1 arity=65
-type 1 [:all [t0] [] [:fn [[t0] :long]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.Character/charCount" ["p"] [1 :if [2 :any "no-axiom >="] [3 :const 2] [4 :const 1]]]
 cost none :any 2

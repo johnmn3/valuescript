@@ -30,7 +30,6 @@ leaf fn 4 "make-fn-value"
 leaf fn 5 "mapcat"
 leaf fn 6 "map?"
 leaf fn 7 "clo-230078207e709044"
-type 1 [:fn [[:nil] [:any :ambiguous]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.types/bind-names" ["b"] [1 :if [2 :any "no-axiom symbol?"] [3 :any "vector-items"] [4 :if [5 :any "no-axiom vector?"] [6 :any "no-axiom mapcat"] [7 :if [8 :any "no-axiom map?"] [9 :any "no-axiom mapcat"] [10 :op "vector" []]]]]]
 cost none :any 2

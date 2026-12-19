@@ -49,7 +49,6 @@ leaf fn.1 18 "throw-error"
 leaf fn.1 19 "eve.array/IEveArray--vs-t--aget"
 leaf fn.1 20 "vs.core/rt-ptc-call2"
 inline eve.obj.impl/row-value
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Seqable t1 t5] [:Seqable t3 t6]] [:fn [[t0 t1] [:any [:open-protocol "eve.array/IEveArray"]]] [[t2 t3 t4] [:any [:open-protocol "eve.array/IEveArray"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.obj/get-in" [] [1 :any "no typed core"]]
 cost none :any 1

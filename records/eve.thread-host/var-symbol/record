@@ -26,7 +26,6 @@ leaf fn 4 "ns-name"
 leaf fn 5 "str"
 leaf fn 6 "\x02:name"
 leaf fn 7 "symbol"
-type 1 [:all [t0] [] [:fn [[t0] :symbol]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread-host/var-symbol" ["v"] [1 :let "m" [2 :any "no-axiom meta"] [3 :any "no-axiom symbol"]]]
 cost none :any 2

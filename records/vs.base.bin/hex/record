@@ -14,7 +14,6 @@ leaf fn 7 "conj!"
 leaf fn 8 "str"
 leaf fn 9 "persistent!"
 leaf fn 10 "apply"
-type 1 [:all [t0] [[:Seqable t0 :long]] [:fn [[[:or :nil t0]] [:any :apply-unknown]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.base.bin/hex" ["b"] [1 :let "b'1" [2 :call "vs.base.bin/bin" [3 :var "b"]] [4 :call "vs.base.bin/hex-at" [5 :var "b'1"] [6 :const 0] [7 :any "no-axiom count"]]]]
 cost none :callee 2

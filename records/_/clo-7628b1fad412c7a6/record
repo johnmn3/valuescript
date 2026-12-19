@@ -2,7 +2,7 @@ vs-record 1
 name clo-7628b1fad412c7a6
 source src/java/nio/file/Path.vs
 span sha256:4b14632f1c2577f7e973423203e8b289b86aad5376fb3e8516c1530a437b4e1f 2977
-module clo-7628b1fad412c7a6 clo-7628b1fad412c7a6.wasm sha256:7407751adda31e8af5de87522d65db221fce56507734711f4f38db0484de8a05 2059 kind=1 cid=clo-7628b1fad412c7a6 capc=0 argc=2 arity=66
+module clo-7628b1fad412c7a6 clo-7628b1fad412c7a6.wasm sha256:7407751adda31e8af5de87522d65db221fce56507734711f4f38db0484de8a05 2059 kind=1 arity=66
 leaf clo-7628b1fad412c7a6 0 "\x02:path"
 leaf clo-7628b1fad412c7a6 1 "get"
 leaf clo-7628b1fad412c7a6 2 "map?"
@@ -26,4 +26,4 @@ leaf clo-7628b1fad412c7a6 19 "/"
 leaf clo-7628b1fad412c7a6 20 "clojure.string/starts-with?"
 leaf clo-7628b1fad412c7a6 21 ""
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -55,7 +55,6 @@ leaf fn 27 "vs.core/prog--get--2"
 leaf fn 28 "vs.core/rt-lng-bits"
 inline eve.crypto/out
 inline eve.crypto/sized!
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15] [[:Get [:or :nil t0] [:key :c] t4] [:Get [:or :nil t0] [:key :n] t5] [:Get [:or :nil t0] [:key :off] t6] [:Get [:or :nil t1] [:key :c] t7] [:Get [:or :nil t1] [:key :n] t8] [:Get [:or :nil t1] [:key :off] t9] [:Get [:or :nil t2] [:key :c] t10] [:Get [:or :nil t2] [:key :n] t11] [:Get [:or :nil t2] [:key :off] t12] [:Get [:or :nil t3] [:key :c] t13] [:Get [:or :nil t3] [:key :n] t14] [:Get [:or :nil t3] [:key :off] t15]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.crypto/aes256-gcm-seal" ["key" "iv" "aad" "pt"] [1 :call "eve.crypto/out" [2 :any "no-axiom vs.core/rt-crypto-aead-seal"]]]
 cost none :any 2

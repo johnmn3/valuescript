@@ -16,7 +16,6 @@ leaf fn 9 "deref"
 leaf fn 10 "vs.analyzer/eo-rph-add!"
 inline vs.analyzer/eo-alt-add
 inline vs.analyzer/eo-whole?
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Conj t2 [:tuple :long :long :string] t3] [:Conj t2 [:tuple :long t1 :string] t4] [:Counted t0] [:Counted t2] [:Join [:tuple] t9 t2] [:Join t2 t3 t5] [:Join t2 t4 t6] [:Join t5 t6 t7] [:Join t5 t8 t9] [:Join t6 t7 t8] [:Seqable t0 t10] [:Seqable t10 :long] [:Seqable t11 t12] [:Seqable t2 t11]] [:fn [[t0 t1] t2]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-updated" ["v" "x"] [1 :let "n" [2 :any "no-axiom count"] [3 :loop [["i" [4 :const 0]] ["o" [5 :op "vector" []]]] [6 :if [7 :any "no-axiom <"] [8 :let "a" [9 :any "no-axiom nth"] [10 :let "t" [11 :any "no-axiom nth"] [12 :let "r" [13 :any "no-axiom nth"] [14 :recur [15 :any "no-axiom +"] [16 :if [17 :any "no-axiom ="] [18 :call "vs.analyzer/eo-alt-add" [19 :var "o"] [20 :const 5] [21 :const -1] [22 :const :other]] [23 :if [24 :any "no-axiom ="] [25 :call "vs.analyzer/eo-alt-add" [26 :var "o"] [27 :const 3] [28 :var "x"] [29 :const :other]] [30 :if [31 :call "vs.analyzer/eo-whole?" [32 :var "a"]] [33 :any "op do"] [34 :any "op do"]]]]]]]] [35 :var "o"]]]]]
 cost none :any 2

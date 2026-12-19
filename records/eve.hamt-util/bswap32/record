@@ -24,7 +24,6 @@ leaf fn 0 "vs.core/num-mod"
 leaf fn 1 "vs.core/num-mul"
 leaf fn 2 "vs.core/num-quot"
 leaf fn 3 "vs.core/num-add"
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :mod t0 :long t3] [:Arith :mod t1 :long t2] [:Arith :mul t2 :long t5] [:Arith :mul t3 :long t4] [:Arith :quot t0 :long t1]] [:fn [[t0] [:any [:arity "vs.core/num-add" 4]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.hamt-util/bswap32" ["x"] [1 :op "+" ["raw" "raw" "raw" "raw"] [2 :op "*" ["raw" "raw"] [3 :any "no-axiom vs.core/num-mod"] [4 :const 16777216]] [5 :op "*" ["raw" "raw"] [6 :any "no-axiom vs.core/num-mod"] [7 :const 65536]] [8 :op "*" ["raw" "raw"] [9 :any "no-axiom vs.core/num-mod"] [10 :const 256]] [11 :op "quot" ["raw" "raw"] [12 :var "x"] [13 :const 16777216]]]]
 cost none :any 3

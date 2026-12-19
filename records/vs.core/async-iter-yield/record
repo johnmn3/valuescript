@@ -16,7 +16,6 @@ leaf clo-9f760ee7a0b542bd 2 "vs.core/rt-passoc"
 leaf clo-9f760ee7a0b542bd 3 "\x02:value"
 inline vs.core/async-iter-result
 inline vs.core/prog-h-vfuture-resolve
-type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-passoc"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/async-iter-yield" ["v"] [1 :any "no-axiom vs.core/prog-h-vfuture-then"]]
 cost none :any 1

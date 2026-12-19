@@ -124,7 +124,6 @@ inline eve.thread.cell/next-id
 inline eve.thread.future/future-of
 inline eve.thread.pool/refuse-if-shut!
 inline eve.thread.pool/work-of
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21] [[:Arith :mul :long [:or :nil t5] t7] [:Arith :mul :long t5 t6] [:Get t0 [:key :mode] t19] [:Get t0 [:key :name] :string] [:Get t0 [:key :opts] t8] [:Get t0 [:key :state] [:atom t10]] [:Get t0 [:key :state] [:atom t13]] [:Get t0 [:key :state] [:atom t15]] [:Get t0 [:key :state] [:atom t17]] [:Get t10 [:key :members] t11] [:Get t13 [:key :state] t14] [:Get t15 [:key :threadless] [:or :nil t16]] [:Get t17 [:key :timer] t18] [:Get t8 [:key :forms] [:or :nil t9]] [:Get t8 [:key :retry] t12] [:Join [:or :nil t20] t18 [:or :nil t5]] [:Seqable t1 t21] [:Seqable t11 t20]] [:fn [[t0 :string t1 t2 t3 t4] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.pool/schedule*" ["p" "f" "args" "at" "period" "mode"] [1 :any "op do"]]
 cost none :any 1

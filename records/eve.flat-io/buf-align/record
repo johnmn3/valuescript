@@ -47,7 +47,6 @@ leaf fn 21 "vs.core/prog--reset!--2"
 leaf fn 22 "vs.core/num-ubyte"
 inline eve.flat-io/buf-pos
 inline eve.flat-io/buf-u8
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :rem t2 t1 t3] [:Get t0 [:key :b] [:atom t4]] [:Get t0 [:key :b] [:atom t5]] [:Get t0 [:key :p] [:atom :long]] [:Get t0 [:key :p] [:atom t2]]] [:fn [[t0 t1] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat-io/buf-align" ["w" "a"] [1 :loop [] [2 :if [3 :any "no-axiom not"] [4 :any "op do"] [5 :const nil]]]]
 cost none :any 3

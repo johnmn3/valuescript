@@ -20,7 +20,6 @@ leaf fn 13 "assoc"
 leaf fn 14 "vs.core/prog-h-state-swap-stmt4"
 leaf fn 15 "values-equal"
 leaf fn 16 "true?"
-type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.AbstractCollection/-java-equals" ["x" "y"] [1 :if [2 :any "no-axiom nil?"] [3 :any "no-axiom nil?"] [4 :let "f" [5 :call "java.util.AbstractCollection/-method" [6 :var "x"] [7 :const :other]] [8 :if [9 :any "no-axiom nil?"] [10 :any "no-axiom ="] [11 :any "no-axiom true?"]]]]]
 cost none :any 2

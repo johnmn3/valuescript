@@ -5,7 +5,6 @@ span sha256:8d1403c3ad903fb94c704a5f26935c681a6e07fc775639547eb0e24264b41673 56
 module fn fn.wasm sha256:0968ea6787d254a6e76c9bd8aec563b57bf431ef5cd191221ece2f4300f80cf8 382 kind=1
 leaf fn 0 "vs.core/prog--the-ns--1"
 leaf fn 1 "vs.core/rt-ns-name"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-ns-name"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-ns-of" ["x"] [1 :any "no-axiom vs.core/rt-ns-name"]]
 cost none :any 1

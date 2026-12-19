@@ -2,10 +2,10 @@ vs-record 1
 name clo-e834070a7dc069db
 source src/java/nio/file/Path.vs
 span sha256:4b14632f1c2577f7e973423203e8b289b86aad5376fb3e8516c1530a437b4e1f 2977
-module clo-e834070a7dc069db clo-e834070a7dc069db.wasm sha256:5c41e1193ce9afa9b2036134204c7334dd946d3ef47e371eb1954c3f69d678db 496 kind=1 cid=clo-e834070a7dc069db capc=0 argc=1 arity=65
+module clo-e834070a7dc069db clo-e834070a7dc069db.wasm sha256:5c41e1193ce9afa9b2036134204c7334dd946d3ef47e371eb1954c3f69d678db 496 kind=1 arity=65
 leaf clo-e834070a7dc069db 0 "java.io.File"
 leaf clo-e834070a7dc069db 1 "\x02:path"
 leaf clo-e834070a7dc069db 2 "get"
 leaf clo-e834070a7dc069db 3 "vs.interop/construct"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

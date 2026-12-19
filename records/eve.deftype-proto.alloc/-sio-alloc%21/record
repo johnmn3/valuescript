@@ -6,7 +6,6 @@ order 1000000
 module fn fn.wasm sha256:df270dacbbfc1a04eda75a7ed2e13d3fd9c87c20661a62a793f5d330d259225d 535 kind=1 arity=66
 leaf fn 0 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-alloc!"
 leaf fn 1 "vs.core/rt-ptc-call2"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:open-protocol "eve.deftype-proto.alloc/ISlabIO"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.alloc/-sio-alloc!" ["this" "a1__"] [1 :any "no-axiom vs.core/rt-ptc-call2"]]
 cost none :any 1

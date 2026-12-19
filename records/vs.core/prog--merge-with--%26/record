@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:c2d474f61f54aa0dd1255913f2068dc034af03d0e13e2ba944afe6837422815e 52
 module fn fn.wasm sha256:93d8aebc313125f329f55dd8d143996a0e83499682809a68ff820a815dd6ebee 358 kind=1
 leaf fn 0 "vs.core/prog-h-sr-fold3"
-type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any :recursive-type]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--merge-with--&" ["v"] [1 :any "no-axiom vs.core/prog-h-sr-fold3"]]
 cost none :any 1

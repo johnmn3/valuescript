@@ -5,7 +5,6 @@ span sha256:25d5a19d77036d17f26eaff8c3eb36bbc8bc868a8e88388052441c621e908d9e 62
 module fn fn.wasm sha256:13eae8be9118cfcf40e2c93f1bd3537d21937534e638e0c1913433ee6db37688 628 kind=1 arity=65
 leaf fn 0 "null"
 leaf fn 1 "java.util.Arrays/-deep-str"
-type 1 [:all [t0] [[:Seqable [:or :nil t0] [:or :nil t0]]] [:fn [[[:or :nil t0]] :string]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.Arrays/deepToString" ["a"] [1 :if [2 :any "no-axiom nil?"] [3 :const :other] [4 :call "java.util.Arrays/-deep-str" [5 :var "a"] [6 :const nil]]]]
 cost none :any 2

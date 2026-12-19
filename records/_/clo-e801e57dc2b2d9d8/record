@@ -2,7 +2,7 @@ vs-record 1
 name clo-e801e57dc2b2d9d8
 source src/java/nio/file/Path.vs
 span sha256:40b128bc4c0fb91167c8d1fe62b51be509c0ff504d830dd5f051eeb7ad5abbc6 580
-module clo-e801e57dc2b2d9d8 clo-e801e57dc2b2d9d8.wasm sha256:6d8626629b24c6bae18ab255befd0abc47bd43ba22217a12b7abaec2b56742d0 1091 kind=1 cid=clo-e801e57dc2b2d9d8 capc=1 argc=2 arity=67
+module clo-e801e57dc2b2d9d8 clo-e801e57dc2b2d9d8.wasm sha256:6d8626629b24c6bae18ab255befd0abc47bd43ba22217a12b7abaec2b56742d0 1091 kind=1 arity=67
 leaf clo-e801e57dc2b2d9d8 0 "."
 leaf clo-e801e57dc2b2d9d8 1 "values-equal"
 leaf clo-e801e57dc2b2d9d8 2 ".."
@@ -13,4 +13,4 @@ leaf clo-e801e57dc2b2d9d8 6 "values-not-equal"
 leaf clo-e801e57dc2b2d9d8 7 "pop"
 leaf clo-e801e57dc2b2d9d8 8 "conj"
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

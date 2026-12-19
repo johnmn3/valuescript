@@ -19,7 +19,6 @@ leaf fn 11 "vs.core/rt-struct-alloc-t"
 leaf fn 12 "vs.core/rt-struct-set-mut"
 leaf fn 13 "reverse"
 leaf fn 14 "reduce"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3] [:Seqable t1 t4]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.list/EveList-type-id--build" ["sio__f338752446_15__auto__" "v__f338752446_16__auto__"] [1 :call "eve.list/eve-list" [2 :var "sio__f338752446_15__auto__"] [3 :var "v__f338752446_16__auto__"]]]
 cost none :callee 1

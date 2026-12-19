@@ -9,7 +9,6 @@ leaf fn 2 "transient"
 leaf fn 3 "binary-ubyte"
 leaf fn 4 "conj!"
 leaf fn 5 "persistent!"
-type 1 [:all [t0] [[:Seqable t0 :long]] [:fn [[[:or :nil t0]] :none]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.base.bin/ints" ["b"] [1 :let "b'1" [2 :call "vs.base.bin/bin" [3 :var "b"]] [4 :let "n" [5 :any "no-axiom count"] [6 :loop [["i" [7 :const 0]] ["acc" [8 :any "no-axiom transient"]]] [9 :if [10 :any "no-axiom <"] [11 :recur [12 :any "no-axiom inc"] [13 :any "no-axiom conj!"]] [14 :any "no-axiom persistent!"]]]]]]
 cost none :callee 2

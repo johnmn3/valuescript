@@ -24,7 +24,6 @@ leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.u64/add"
 leaf fn 1 "make-fn-value"
 leaf fn 2 "reduce"
-type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[& t0] [:tuple [:any [:arity "vs.core/num-add" 3]] [:any [:no-instance :Num ":nil"]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.sha512/add" [] [1 :any "no typed core"]]
 cost none :any 1

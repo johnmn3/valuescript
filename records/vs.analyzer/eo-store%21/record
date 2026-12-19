@@ -18,7 +18,6 @@ leaf fn 11 "vs.analyzer/eo-rehome!"
 inline vs.analyzer/eo-escape!
 inline vs.analyzer/eo-frame-cell?
 inline vs.analyzer/eo-minus-root
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Conj t3 t4 t5] [:Counted t0] [:Counted t1] [:Counted t6] [:Join [:tuple] t7 t3] [:Join t1 t3 t6] [:Join t3 t5 t7] [:Seqable t0 t8] [:Seqable t1 t4] [:Seqable t4 t10] [:Seqable t6 t9] [:Seqable t8 :long] [:Seqable t9 :long]] [:fn [[t0 t1 t2] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-store!" ["cv" "r" "p"] [1 :let "r1" [2 :if [3 :any "no-axiom <"] [4 :var "r"] [5 :call "vs.analyzer/eo-minus-root" [6 :var "r"] [7 :var "p"]]] [8 :let "m" [9 :any "no-axiom count"] [10 :any "op do"]]]]
 cost none :any 3

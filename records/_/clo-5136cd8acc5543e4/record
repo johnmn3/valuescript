@@ -2,10 +2,10 @@ vs-record 1
 name clo-5136cd8acc5543e4
 source src/java/nio/file/Files.vs
 span sha256:d6014184c824729e92fd6b793de1f151bf1f6f796ee437d691a605fae19bedc0 189
-module clo-5136cd8acc5543e4 clo-5136cd8acc5543e4.wasm sha256:524b03028415b5d199a0d0bfba05fc8bbc06f7a3dc45e574a03497422285b4de 562 kind=1 cid=clo-5136cd8acc5543e4 capc=0 argc=1 arity=65
+module clo-5136cd8acc5543e4 clo-5136cd8acc5543e4.wasm sha256:524b03028415b5d199a0d0bfba05fc8bbc06f7a3dc45e574a03497422285b4de 562 kind=1 arity=65
 leaf clo-5136cd8acc5543e4 0 "map?"
 leaf clo-5136cd8acc5543e4 1 "\x02:name"
 leaf clo-5136cd8acc5543e4 2 "get"
 leaf clo-5136cd8acc5543e4 3 "str"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

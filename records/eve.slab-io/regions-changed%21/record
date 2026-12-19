@@ -53,7 +53,6 @@ leaf fn 28 "mmap/i32!"
 leaf fn 29 "vs.core/num-lt"
 leaf fn 30 "next"
 inline eve.slab-io/sync-record!
-type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :block-sizes] t1] [:Get t0 [:key :data-offsets] t2] [:Get t0 [:key :regions] t3]] [:fn [[t0] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.slab-io/regions-changed!" ["ctx"] [1 :any "op do"]]
 cost none :any 1

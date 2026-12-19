@@ -40,7 +40,6 @@ leaf fn 13 "vs.core/num-bnot"
 leaf fn 14 "vs.core/num-add"
 inline eve.slab-io/free!
 inline eve.slab-io/read-i32
-type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3]] [:fn [[t0 :long t1] [:any [:open-protocol "eve.deftype-proto.alloc/ISlabIO"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype.slab-runtime/slab-free-serialized!" ["sio" "slab-off" "field-offset"] [1 :let "ser-off" [2 :call "eve.slab-io/read-i32" [3 :var "sio"] [4 :var "slab-off"] [5 :var "field-offset"]] [6 :if [7 :any "no-axiom vs.core/num-not-equals"] [8 :call "eve.slab-io/free!" [9 :var "sio"] [10 :var "ser-off"]] [11 :const nil]]]]
 cost none :callee 2

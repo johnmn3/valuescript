@@ -5,7 +5,6 @@ span sha256:11618b73a136d7424b2b753597783dfb992c26d90002109fe94f367879d9943f 25
 module value value.wasm sha256:c390754a020ce7bab9fc10578bf5e0b505af4ef78fc16d4c4328fddce43df698 460 kind=2
 leaf value 0 "vs.base.region/OP_SIZE"
 leaf value 1 "vs.core/rt-def-set!"
-type 1 :long
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.base.region/OP_SIZE" [] [1 :any "no typed core"]]
 cost none :any 1

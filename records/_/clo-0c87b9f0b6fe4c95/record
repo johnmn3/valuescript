@@ -2,7 +2,7 @@ vs-record 1
 name clo-0c87b9f0b6fe4c95
 source src/java/nio/file/Path.vs
 span sha256:4b14632f1c2577f7e973423203e8b289b86aad5376fb3e8516c1530a437b4e1f 2977
-module clo-0c87b9f0b6fe4c95 clo-0c87b9f0b6fe4c95.wasm sha256:13e171492fa3aa1e06fe364f519548fbe12c825c38df4fcadf0697d1e09dffff 696 kind=1 cid=clo-0c87b9f0b6fe4c95 capc=0 argc=1 arity=65
+module clo-0c87b9f0b6fe4c95 clo-0c87b9f0b6fe4c95.wasm sha256:13e171492fa3aa1e06fe364f519548fbe12c825c38df4fcadf0697d1e09dffff 696 kind=1 arity=65
 leaf clo-0c87b9f0b6fe4c95 0 "\x02:path"
 leaf clo-0c87b9f0b6fe4c95 1 "get"
 leaf clo-0c87b9f0b6fe4c95 2 "/"
@@ -13,4 +13,4 @@ leaf clo-0c87b9f0b6fe4c95 6 "make-fn-value"
 leaf clo-0c87b9f0b6fe4c95 7 "java.nio.file.Path/-names"
 leaf clo-0c87b9f0b6fe4c95 8 "map"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

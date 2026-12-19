@@ -2,7 +2,7 @@ vs-record 1
 name clo-5ef679d4275d4d86
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:d45b4b4e710ce34332ea667bf4a5ecfe7df42fc6c4f7319069d18fac7edd7bbd 444
-module clo-5ef679d4275d4d86 clo-5ef679d4275d4d86.wasm sha256:03c26d6ad0cd08be02e7092e829f9944ea56018880457126cfe128cf6a31acff 3117 kind=1 cid=clo-5ef679d4275d4d86 capc=2 argc=2 arity=68
+module clo-5ef679d4275d4d86 clo-5ef679d4275d4d86.wasm sha256:80e46c367cb36806c69589af165004413ccd8072d378fbe5a33cef3927895365 3038 kind=1 cid=clo-5ef679d4275d4d86 capc=2 argc=2 arity=68
 leaf clo-5ef679d4275d4d86 0 "coll?"
 leaf clo-5ef679d4275d4d86 1 "string?"
 leaf clo-5ef679d4275d4d86 2 "map"
@@ -27,4 +27,4 @@ leaf clo-5ef679d4275d4d86 20 "vs.core/rt-str2-door"
 leaf clo-5ef679d4275d4d86 21 "vs.core/prog--str--2"
 leaf clo-5ef679d4275d4d86 22 "\x02:capability"
 layout value collection
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

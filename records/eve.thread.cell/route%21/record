@@ -68,7 +68,6 @@ leaf fn 41 "vs.core/num-mul"
 inline eve.thread-host/self
 inline eve.thread-host/send!
 inline eve.thread.cell/now
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :mul :long t1 t3] [:Get t0 [:key :attempts] t4] [:Get t0 [:key :state] t5] [:Num t4]] [:fn [[[:atom t0] t1 t2] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.cell/route!" ["e" "to" "pool-desc"] [1 :any "op do"]]
 cost none :any 1

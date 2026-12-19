@@ -2,10 +2,9 @@ vs-record 1
 name vs.core/prog--swap!--&
 source src/vs/core.vs
 span sha256:ce655e2d3e12ffd2c465b61939746329bac1190a032071091838b4261229cf1e 65
-module fn fn.wasm sha256:3d131a42f9bddf8ce6578c0866ea9c7c639e5499b1f5efaa5ce0efedfe5863da 390 kind=1
+module fn fn.wasm sha256:d27f5e9cc0b553a470148480d9afb403a345834368841980544429145ab397be 409 kind=1
 leaf fn 0 "vs.core/prog-h-sr-args"
 leaf fn 1 "vs.core/prog-h-hof-updn"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-passoc"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--swap!--&" ["v"] [1 :any "no-axiom vs.core/prog-h-hof-updn"]]
 cost none :any 1

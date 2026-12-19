@@ -6,7 +6,6 @@ order 1000000
 module fn fn.wasm sha256:257e838384d8e52863118167d91f8996f5154866f048dfcdc73b3a112bfc592a 489 kind=1 arity=65
 leaf fn 0 "eve.guard/IGuarded--vs-t--unwrap"
 leaf fn 1 "vs.core/rt-ptc-call1"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:open-protocol "eve.guard/IGuarded"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.guard/-unwrap" ["this"] [1 :any "no-axiom vs.core/rt-ptc-call1"]]
 cost none :any 1

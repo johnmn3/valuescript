@@ -10,7 +10,6 @@ leaf fn 3 "vs.core/prog--next"
 leaf fn 4 "vs.core/prog-h-coll-jsobj-odd"
 leaf fn 5 "vs.core/prog--first"
 leaf fn 6 "vs.core/rt-passoc"
-type 1 [:all [t0] [] [:fn [[& t0] [:any [:no-summary "vs.core/rt-zipmap"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/vs-js-obj" [] [1 :any "no typed core"]]
 cost none :any 1

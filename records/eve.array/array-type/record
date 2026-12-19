@@ -43,7 +43,6 @@ leaf fn 18 "vs.core/prog-h-throwable"
 leaf fn 19 "throw-error"
 inline eve.array/-subtype
 inline eve.array/subtype->type-kw
-type 1 [:all [t0] [] [:fn [[t0] :keyword]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.array/array-type" ["arr"] [1 :call "eve.array/subtype->type-kw" [2 :call "eve.array/-subtype" [3 :var "arr"]]]]
 cost none :callee 2

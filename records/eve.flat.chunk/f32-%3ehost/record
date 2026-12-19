@@ -5,7 +5,6 @@ span sha256:43fbc7e276d6db784780fd662d5521534229256de95f025dddfbee2ab0a14cf2 382
 order 1
 module fn fn.wasm sha256:e9abe6ae34ecda3b8efe58a6f580c9c18d7bde99302d8dd1c4561a91b593b57a 434 kind=1 arity=65
 leaf fn 0 "float"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "float"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/f32->host" ["x"] [1 :any "no-axiom float"]]
 cost none :any 1

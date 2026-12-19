@@ -20,7 +20,6 @@ leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-bnot"
 leaf fn 1 "vs.core/rt-lng-bits"
-type 1 [:fn [[:long] :long]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.retire/u32" ["off"] [1 :op "bit-and" ["raw" "raw"] [2 :var "off"] [3 :const 4294967295]]]
 cost none :overflow 1

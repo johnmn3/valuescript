@@ -2,7 +2,7 @@ vs-record 1
 name clo-504e678e55197210
 source src/java/util/concurrent/CompletableFuture.vs
 span sha256:6657dde6f1ff172b188e26600cda0874fc430a3fb7b4ebbb16eb84548bfc09e4 116
-module clo-504e678e55197210 clo-504e678e55197210.wasm sha256:afca140ff4decc33070ea83fad2d5f558c2c73751648efa80de569e97c7a243c 467 kind=1 cid=clo-504e678e55197210 capc=1 argc=0 arity=65
+module clo-504e678e55197210 clo-504e678e55197210.wasm sha256:afca140ff4decc33070ea83fad2d5f558c2c73751648efa80de569e97c7a243c 467 kind=1 arity=65
 leaf clo-504e678e55197210 0 "\x02:ok"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

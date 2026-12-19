@@ -4,7 +4,6 @@ source src/vs/analyzer.vs
 span sha256:4e2085165c2d8f9386b3ea54a13198554a083e0d889d549abfd03b024cafbfa4 27
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
 leaf value 0 "atom"
-type 1 [:atom :nil]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/agg-shifts" [] [1 :any "no typed core"]]
 cost none :any 1

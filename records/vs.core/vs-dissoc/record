@@ -8,7 +8,6 @@ leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/prog--first"
 leaf fn 3 "vs.core/prog--dissoc--2"
 leaf fn 4 "vs.core/prog--next"
-type 1 [:all [t0 t1] [] [:fn [[t0 & t1] [:any :call-any]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/vs-dissoc" [] [1 :any "no typed core"]]
 cost none :any 1

@@ -22,7 +22,6 @@ leaf fn 15 "clo-2398f662fbe81fdf"
 leaf fn 16 "vs.core/prog-h-state-swap-stmt2"
 leaf fn 17 "values-equal"
 leaf fn 18 "java.util.Random/-p32"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Arith :add t2 t3 t4] [:Arith :mod t4 :long t5] [:Arith :mul t5 :long t8] [:Arith :mul t6 :long t2] [:Arith :mul t7 :long t3] [:Arith :quot t9 :long t6] [:Arith :sub :long t1 t10] [:Arith :sub t11 :long t12] [:Arith :sub t9 t2 t7] [:Get t0 [:key :state] [:atom t13]] [:Get t13 [:key :seed] t9] [:Join t10 t12 t11]] [:fn [[t0 t1] [:any [:arity "+" 3]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.Random/-next!" ["this" "bits"] [1 :let "a" [2 :any "no-axiom get"] [3 :let "s" [4 :call "java.util.Random/-step" [5 :any "no-axiom get"]] [6 :any "op do"]]]]
 cost none :any 2

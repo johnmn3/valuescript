@@ -6,7 +6,6 @@ module fn fn.wasm sha256:6469255aae5505483cc920af630e7424a5b0bf5870fd54a5d3cbc62
 leaf fn 0 "clo-5c9f68daab907405"
 leaf fn 1 "vs.core/rt-setof-own"
 leaf fn 2 "reduce"
-type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:any [:no-summary "vs.core/rt-setof-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "clojure.lang.PersistentHashSet/createWithCheck" ["items"] [1 :any "no-axiom reduce"]]
 cost none :any 1

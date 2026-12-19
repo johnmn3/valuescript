@@ -9,7 +9,6 @@ leaf fn 2 "count"
 leaf fn 3 "_"
 leaf fn 4 "nth"
 inline vs.analyzer/eo-bare-sym-name
-type 1 [:all [t0 t1] [[:Counted t1] [:Seqable t1 :string]] [:fn [[t0 :string t1] :string]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-oc-name" ["h" "at" "O"] [1 :loop [["i" [2 :const 0]] ["s" [3 :any "no-axiom str"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :any "no-axiom str"]] [9 :var "s"]]]]
 cost none :any 3

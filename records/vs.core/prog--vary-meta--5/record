@@ -13,7 +13,6 @@ leaf fn 6 "vs.core/prog-h-hof-lzapply"
 leaf fn 7 "vs.core/prog-h-hof-apply-eager"
 leaf fn 8 "vs.core/prog--with-meta--2"
 inline vs.core/prog-h-hof-apply
-type 1 [:all [t0 t1 t2] [] [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-hof-at"]] t0 t1 t2] [:any [:no-summary "vs.core/rt-root-with-meta"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--vary-meta--5" ["x" "f" "a" "b" "c"] [1 :any "no-axiom vs.core/prog--with-meta--2"]]
 cost none :any 1

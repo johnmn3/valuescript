@@ -23,7 +23,6 @@ leaf meta 10 "[Ljava.lang.Object;"
 leaf meta 11 "zipmap"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
-type 1 [:array [:any [:no-instance :Seqable ":long"]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.map/int-key-memo" [] [1 :any "no typed core"]]
 cost none :any 1

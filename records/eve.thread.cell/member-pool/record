@@ -23,7 +23,6 @@ leaf fn 2 "\x02:member"
 leaf fn 3 "vs.core/rt-get-door"
 leaf fn 4 "vs.core/rt-same?"
 leaf fn 5 "vs.core/prog--get--2"
-type 1 [:fn [[] [:any [:dynamic "eve.thread.cell/*loop*"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.cell/member-pool" [] [1 :let "r__gdf1204264030_0" [2 :any "no-axiom vs.core/rt-get-door"] [3 :if [4 :any "no-axiom vs.core/rt-same?"] [5 :any "no-axiom vs.core/prog--get--2"] [6 :var "r__gdf1204264030_0"]]]]
 cost none :any 2

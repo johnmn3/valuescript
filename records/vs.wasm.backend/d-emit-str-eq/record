@@ -8,7 +8,6 @@ leaf fn 1 "\x01wasm\x00="
 leaf fn 2 "vs.wasm.backend/d-emit-str-operand"
 leaf fn 3 "vs.compiler-utils/dsl-list3"
 leaf fn 4 "vs.compiler-utils/pair"
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:or :boolean :nil]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-emit-str-eq" ["cx" "node" "env" "negate"] [1 :call "vs.compiler-utils/pair" [2 :call "vs.compiler-utils/dsl-list3" [3 :if [4 :var "negate"] [5 :any "op quote"] [6 :any "op quote"]] [7 :call "vs.wasm.backend/d-emit-str-operand" [8 :var "cx"] [9 :call "vs.jit-wasm/call-arg" [10 :var "node"] [11 :const 0]] [12 :var "env"]] [13 :call "vs.wasm.backend/d-emit-str-operand" [14 :var "cx"] [15 :call "vs.jit-wasm/call-arg" [16 :var "node"] [17 :const 1]] [18 :var "env"]]] [19 :const 127]]]
 cost none :any 5

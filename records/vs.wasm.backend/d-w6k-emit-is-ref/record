@@ -14,7 +14,6 @@ leaf fn 7 "lookup-value"
 leaf fn 8 "vs.compiler-utils/pair"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-w6k-emit-is-ref" ["cx" "operand" "env"] [1 :call "vs.compiler-utils/pair" [2 :call "vs.wasm.backend/call-fi" [3 :var "cx"] [4 :call "vs.jit-wasm/boxbool-fi" [5 :call "vs.wasm.backend/cx-mb" [6 :var "cx"]]] [7 :call "vs.compiler-utils/dsl-list1" [8 :call "vs.wasm.backend/d-w6k-emit-is-ref-raw" [9 :var "cx"] [10 :var "operand"] [11 :var "env"]]]] [12 :any "op var"]]]
 cost none :callee 5

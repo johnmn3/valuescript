@@ -6,7 +6,6 @@ order 1000000
 module fn fn.wasm sha256:69b99692c5d54bf809b4caaf833bb7f9599a21bb7eba9266aabd0f6801111707 489 kind=1 arity=65
 leaf fn 0 "eve.core/IReversible--vs-t--rseq"
 leaf fn 1 "vs.core/rt-ptc-call1"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:open-protocol "eve.core/IReversible"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.core/-rseq" ["this"] [1 :any "no-axiom vs.core/rt-ptc-call1"]]
 cost none :any 1

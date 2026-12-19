@@ -8,7 +8,6 @@ leaf fn 1 "vs.compiler-utils/form-count"
 leaf fn 2 "vs.form-runtime/formNth"
 leaf fn 3 "vs.wasm.encode/walk"
 inline vs.wasm.encode/fnth
-type 1 [:all [t0 t1 t2] [[:Counted t1] [:Seqable t1 t2]] [:fn [[t0 t1] [:tuple [:any [:no-instance :Seqable "[:tuple :none :none :none :none]"]] [:any [:no-instance :Seqable "[:tuple :none :none :none :none]"]] [:any [:no-instance :Seqable "[:tuple :none :none :none :none]"]] [:any [:no-instance :Seqable "[:tuple :none :none :none :none]"]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.encode/reach-of" ["d" "fnames"] [1 :loop [["i" [2 :const 3]] ["acc" [3 :any "vector-items"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom inc"] [8 :call "vs.wasm.encode/walk" [9 :call "vs.wasm.encode/fnth" [10 :var "d"] [11 :var "i"]] [12 :var "fnames"] [13 :var "acc"]]] [14 :var "acc"]]]]
 cost none :any 3

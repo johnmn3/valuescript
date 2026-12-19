@@ -11,7 +11,6 @@ leaf fn 4 "greater-or-equal"
 leaf fn 5 "less-or-equal"
 leaf fn 6 "vs.analyzer/wit-ident-char?"
 inline vs.analyzer/wit-digit?
-type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t3 :long t4] [:Join t1 t4 t3]] [:fn [[t0 t1 [:or :nil t2]] t3]]]
 typed 0 any,any,any>long fn$t0
 typed 1 any,any,any>double fn$t1
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member

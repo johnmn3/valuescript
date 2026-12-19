@@ -9,7 +9,6 @@ leaf fn 2 "clo-5889c17100620e5a"
 leaf fn 3 "clo-88f576c9089b74d6"
 leaf fn 4 "try-runtime"
 leaf fn 5 "vs.base.thread/join-slot"
-type 1 [:all [t0] [] [:fn [[[:atom t0]] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.base.thread/thread-join" [] [1 :any "no typed core"]]
 cost none :any 1

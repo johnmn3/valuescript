@@ -27,7 +27,6 @@ leaf meta 19 "merge"
 leaf meta 20 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.codec/value->eve-bytes"
 inline eve.codec/encode-key
-type 1 [:fn [[[:or :nil :ratio]] [:any :ambiguous]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/key-bytes" ["k"] [1 :call "eve.codec/encode-key" [2 :var "k"]]]
 cost none :callee 1

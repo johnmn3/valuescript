@@ -5,7 +5,6 @@ span sha256:fef1f7ffa384a7b94a4a41af777a78e374a76c6948f25a00b258ae3a6d50e3f5 251
 module fn fn.wasm sha256:99e8f870ddb2a17a47132c04ded4e37cf563e6f8ac6d339016105fc6e931d3a8 1055 kind=1 arity=67
 leaf fn 0 "true?"
 leaf fn 1 "false?"
-type 1 [:all [t0] [] [:fn [[[:fn [[t0 t0] :long]] t0 t0] :long]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "clojure.lang.AFn/compare-by" ["f" "a" "b"] [1 :let "r" [2 :any "op call"] [3 :if [4 :any "no-axiom true?"] [5 :const -1] [6 :if [7 :let "or__0" [8 :any "no-axiom false?"] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :any "no-axiom nil?"]]] [13 :if [14 :any "op call"] [15 :const 1] [16 :const 0]] [17 :any "no-axiom bit-or"]]]]]
 cost none :any 2

@@ -26,7 +26,6 @@ leaf fn 0 "\x01deftype"
 leaf fn 1 "list"
 leaf fn 2 "concat"
 leaf fn 3 "seq"
-type 1 [:fn [[:string :string [:list :string]] [:tuple [:or :nil [:seq :string]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.types/define" ["type-name" "fields" "forms"] [1 :any "vector-items"]]
 cost none :any 1

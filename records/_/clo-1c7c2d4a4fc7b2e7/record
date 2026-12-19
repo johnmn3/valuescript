@@ -2,7 +2,7 @@ vs-record 1
 name clo-1c7c2d4a4fc7b2e7
 source src/java/util/concurrent/atomic/AtomicInteger.vs
 span sha256:4e3aa7039fbde7ffb5b33b402cd89464897775314e96e0faac799008b5a3589b 395
-module clo-1c7c2d4a4fc7b2e7 clo-1c7c2d4a4fc7b2e7.wasm sha256:2dccb156d40ec55df350fd8aa92cf94fb889d09714709970b9f43a49b8a12190 814 kind=1 cid=clo-1c7c2d4a4fc7b2e7 capc=0 argc=1 arity=65
+module clo-1c7c2d4a4fc7b2e7 clo-1c7c2d4a4fc7b2e7.wasm sha256:2dccb156d40ec55df350fd8aa92cf94fb889d09714709970b9f43a49b8a12190 814 kind=1 arity=65
 leaf clo-1c7c2d4a4fc7b2e7 0 "\x02:value"
 leaf clo-1c7c2d4a4fc7b2e7 1 "mod"
 leaf clo-1c7c2d4a4fc7b2e7 2 "atom"
@@ -11,4 +11,4 @@ leaf clo-1c7c2d4a4fc7b2e7 4 "\x02:vs-type"
 leaf clo-1c7c2d4a4fc7b2e7 5 "java.util.concurrent.atomic.AtomicInteger"
 leaf clo-1c7c2d4a4fc7b2e7 6 "assoc"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -6,7 +6,6 @@ module fn fn.wasm sha256:2a01d5c87a9e1b4e5d1b4b531a2baac9ab3faac065315fca9e93ae8
 leaf fn 0 "vs.core/rt-map0"
 leaf fn 1 "vs.core/rt-passoc"
 leaf fn 2 "vs.core/prog-h-ref-new"
-type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.core/rt-atom-new"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--ref--5" ["x" "k1" "v1" "k2" "v2"] [1 :any "no-axiom vs.core/prog-h-ref-new"]]
 cost none :any 1

@@ -26,7 +26,6 @@ leaf fn 2 "zipmap"
 leaf fn 3 "ex-info"
 leaf fn 4 "throw-error"
 inline eve.encoding/throw-unsupported
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :none]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.encoding/typed-aget" ["a" "subtype" "i"] [1 :call "eve.encoding/throw-unsupported"]]
 cost none :callee 1

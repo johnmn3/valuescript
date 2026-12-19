@@ -31,7 +31,6 @@ leaf fn 5 "map-indexed"
 leaf fn 6 "keep"
 leaf fn 7 "into"
 leaf fn 8 "eve.thread.task/rename"
-type 1 [:fn [[:nil] [:any :apply-unknown]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.task/fn-literal" ["x"] [1 :call "eve.thread.task/rename" [2 :var "x"] [3 :any "no-axiom into"]]]
 cost none :any 3

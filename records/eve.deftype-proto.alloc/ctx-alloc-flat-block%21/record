@@ -45,7 +45,6 @@ leaf fn 16 "eve.deftype-proto.alloc/coalesc-rung-alloc-growing!"
 leaf fn 17 "vs.core/num-le"
 leaf fn 18 "vs.core/num-ge"
 inline eve.deftype-proto.coalesc/rung-idx-for-size
-type 1 [:all [t0 t1 t2 t3] [[:Get t0 [:key :block-sizes] t1] [:Get t0 [:key :data-offsets] t2] [:Get t0 [:key :regions] t3]] [:fn [[t0 :string] [:any :apply-unknown]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.alloc/ctx-alloc-flat-block!" ["ctx" "size-bytes"] [1 :if [2 :any "no-axiom vs.core/num-le"] [3 :call "eve.deftype-proto.alloc/ctx-alloc!" [4 :var "ctx"] [5 :var "size-bytes"]] [6 :if [7 :any "no-axiom vs.core/num-ge"] [8 :call "eve.deftype-proto.alloc/ctx-alloc!" [9 :var "ctx"] [10 :var "size-bytes"]] [11 :let "rung-idx" [12 :call "eve.deftype-proto.coalesc/rung-idx-for-size" [13 :var "size-bytes"]] [14 :if [15 :any "no-axiom =="] [16 :any "op throw"] [17 :call "eve.deftype-proto.alloc/coalesc-rung-alloc-growing!" [18 :var "ctx"] [19 :var "rung-idx"]]]]]]]
 cost none :any 2

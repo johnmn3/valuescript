@@ -30,7 +30,6 @@ leaf clo-e22933e8158d7829 3 "vs.core/prog--rest"
 inline vs.core/lazy-cell
 inline vs.core/prog-h-lzdropstep
 inline vs.core/prog-h-pbcount
-type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/frame-create"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--partition-by--2" ["f" "c"] [1 :any "no-axiom vs.core/lazy-seq*"]]
 cost none :any 1

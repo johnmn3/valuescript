@@ -6,7 +6,6 @@ order 1000000
 module fn fn.wasm sha256:46b0592f1345496c594e3547c7336a22669a4aa7e20a797172177961636f8484 496 kind=1 arity=65
 leaf fn 0 "eve.flat.chunk/IAttachMeta--vs-t--hmeta"
 leaf fn 1 "vs.core/rt-ptc-call1"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:open-protocol "eve.flat.chunk/IAttachMeta"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/-hmeta" ["this"] [1 :any "no-axiom vs.core/rt-ptc-call1"]]
 cost none :any 1

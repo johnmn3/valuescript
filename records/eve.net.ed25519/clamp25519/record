@@ -30,7 +30,6 @@ leaf fn 4 "vs.core/num-mod"
 leaf fn 5 "vs.core/num-sub"
 leaf fn 6 "assoc"
 leaf fn 7 "vs.core/num-add"
-type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:vec [:any [:no-summary "vs.core/prog--nth--2"]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.ed25519/clamp25519" ["k"] [1 :any "no-axiom assoc"]]
 cost none :any 1

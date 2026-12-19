@@ -3,15 +3,15 @@ name cohost.shim/TZVal--vs-new-ext
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:6e22812f60e1169edb8061d3a8f8b5af8151b2be3edf27cf552377b1a6e535fd 159
 order 1000000
-module fn fn.wasm sha256:516b7f155349117c2583d7b7feaf0cbac49ee10a1937a13302fb42458d71e943 861 kind=1 arity=68
+module fn fn.wasm sha256:45616c2324bf3020f22f0f4d32dc25b8f7e7c005f320ba76e18cd2d2200c8335 782 kind=1 arity=68
 leaf fn 0 "cohost.shim/TZVal--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay-215609932"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
 leaf fn 4 "vs.core/rt-struct-set-mut"
 leaf fn 5 "vs.core/prog-h-rec-ext"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.shim/TZVal--vs-new-ext" ["offset-minutes" "id" "m__vsrec" "e__vsrec"] [1 :any "no-axiom vs.core/prog-h-rec-ext"]]
 cost none :any 1
 layout value collection
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

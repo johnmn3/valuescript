@@ -34,7 +34,6 @@ leaf fn 4 "eve.deftype-proto.alloc/ctx-domain-bytes"
 leaf fn 5 "vs.core/num-add"
 leaf fn 6 "vs.core/rt-lng-bits"
 leaf fn 7 "vs.core/num-le"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.alloc/budget-allows?" ["ctx" "add-bytes"] [1 :let "budget" [2 :any "no-axiom vs.core/num-long"] [3 :let "or__0" [4 :any "no-axiom not"] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :any "no-axiom vs.core/num-le"]]]]]
 cost none :any 2

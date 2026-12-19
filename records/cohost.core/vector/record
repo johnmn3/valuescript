@@ -7,9 +7,9 @@ module fn fn.wasm sha256:9613b1c18d337ac45beae390826223306752ba7decd4e915e568fb3
 module fn.1 fn.1.wasm sha256:6862da187a9327a2ce3c5ba44d8810daab692b7f9a12c8aa00c035fc23614da7 447 kind=1 arity=65
 module fn.2 fn.2.wasm sha256:f892905382b76b24d320c57ec73cbb210d03e8a4d930b21787672b44378a8afb 476 kind=1 arity=66
 module fn.3 fn.3.wasm sha256:b0661e4f5b85662f39612c305e17a0d6e9f72af7873a0e06c93c26a0794a4fd0 513 kind=1 arity=67
-module fn.4 fn.4.wasm sha256:ee64738d8ef91e02136601737e069e5acc6c48881ecf8e09191c5b787268b84f 668 kind=1 arity=68
-module fn.5 fn.5.wasm sha256:d17ce7c5c1f5bfdc7fddd45a4c07f6fe297af1985e52e69842b7d789fb3a6dc4 709 kind=1 arity=69
-module fn.6 fn.6.wasm sha256:cd66df1c1dc91082feb058f880885f598c468f6e2217b753dc965f993ab5ef35 750 kind=1 arity=70
+module fn.4 fn.4.wasm sha256:f73bdcc66de349590d3c7579c495bb893476a1bd67c1ced70b6b62ad28268741 589 kind=1 arity=68
+module fn.5 fn.5.wasm sha256:ff1468b6c2d8f68f9e6389911994cd4c5841f3826ef8a9fc257fbaef87000bcc 616 kind=1 arity=69
+module fn.6 fn.6.wasm sha256:4f57ba56ea36d9f7717409ce6867c2dda7ff220a6d5c1d4c83483b73608032d5 643 kind=1 arity=70
 leaf meta 0 "cohost.core/vector"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -43,8 +43,8 @@ leaf fn.4 0 "vs.core/rt-vec-lit"
 leaf fn.5 0 "vs.core/rt-vec-lit"
 leaf fn.6 0 "vs.core/rt-vec-lit"
 inline cohost.shim/LazilyPersistentVector-create
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.core/vector" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

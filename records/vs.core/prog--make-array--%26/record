@@ -7,7 +7,6 @@ leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-num?"
 leaf fn 2 "vs.core/prog-h-arr-from"
 leaf fn 3 "vs.core/prog-h-arr-dims"
-type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-arr-kind!"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--make-array--&" ["v"] [1 :let "t" [2 :any "no-axiom vs.core/rt-seqat"] [3 :if [4 :any "no-axiom vs.core/rt-num?"] [5 :any "no-axiom vs.core/prog-h-arr-from"] [6 :any "no-axiom vs.core/prog-h-arr-dims"]]]]
 cost none :any 2

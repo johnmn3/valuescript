@@ -25,7 +25,6 @@ leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-56233e81a5c6ad79"
 leaf fn 1 "clo-6ada057e932a1de4"
 leaf fn 2 "try-runtime"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:open-protocol "eve.core/IEditableCollection"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.core/transient-of" ["to"] [1 :any "op try"]]
 cost none :any 1

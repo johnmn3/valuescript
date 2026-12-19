@@ -55,7 +55,6 @@ leaf fn 27 "\x02:task-skew"
 leaf fn 28 "\x02:fn"
 leaf fn 29 "eve.thread.fold/reduce-items"
 inline eve.thread.fold/ref-fn
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Seqable t0 t4] [:Seqable t1 t5] [:Seqable t3 t6]] [:fn [[t0 t1 [:or :nil t2] t3] [:any :call-any]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.fold/reduce-chunk" ["cref" "rref" "kv?" "chunk"] [1 :call "eve.thread.fold/reduce-items" [2 :var "kv?"] [3 :call "eve.thread.fold/ref-fn" [4 :var "rref"]] [5 :any "op call"] [6 :var "chunk"]]]
 cost none :callee 3

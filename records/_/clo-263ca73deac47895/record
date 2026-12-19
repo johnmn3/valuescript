@@ -2,10 +2,10 @@ vs-record 1
 name clo-263ca73deac47895
 source src/java/util/Properties.vs
 span sha256:843e0e1d413abc30ad9657a2850e2faff417f4f32c09792dd31f8744f04e3526 899
-module clo-263ca73deac47895 clo-263ca73deac47895.wasm sha256:1fbb197e3016ff60ef7f76877254a73fd487687f6c84513401a6b02d1075b73d 597 kind=1 cid=clo-263ca73deac47895 capc=0 argc=3 arity=67
+module clo-263ca73deac47895 clo-263ca73deac47895.wasm sha256:1fbb197e3016ff60ef7f76877254a73fd487687f6c84513401a6b02d1075b73d 597 kind=1 arity=67
 leaf clo-263ca73deac47895 0 "java.util.Hashtable/-methods"
 leaf clo-263ca73deac47895 1 "lookup-value"
 leaf clo-263ca73deac47895 2 "put"
 leaf clo-263ca73deac47895 3 "get"
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

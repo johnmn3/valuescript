@@ -6,7 +6,6 @@ module fn fn.wasm sha256:1312be27ed9faa542cd7c640178391682ae9db45caf84993153d623
 leaf fn 0 "vs.analyzer/mx-var-of"
 leaf fn 1 "vs.core/prog--var-get--1"
 leaf fn 2 "fn?"
-type 1 [:fn [[:string] [:any [:no-summary "vs.core/prog--var-get--1"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/mx-var-fn" ["qname"] [1 :let "v" [2 :call "vs.analyzer/mx-var-of" [3 :var "qname"]] [4 :let "f" [5 :if [6 :any "no-axiom nil?"] [7 :const nil] [8 :any "no-axiom vs.core/prog--var-get--1"]] [9 :if [10 :any "no-axiom fn?"] [11 :var "f"] [12 :const nil]]]]]
 cost none :callee 2

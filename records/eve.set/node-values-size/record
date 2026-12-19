@@ -37,7 +37,6 @@ leaf fn 10 "vs.core/num-long"
 inline eve.hamt-util/popcount32
 inline eve.set/skip-value-at
 inline eve.set/values-start-off
-type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4]] [:fn [[t0 :long t1 t2] [:any [:no-summary "vs.core/num-ulong"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.set/node-values-size" ["sio" "node-off" "data-bm" "node-bm"] [1 :let "dc" [2 :call "eve.hamt-util/popcount32" [3 :var "data-bm"]] [4 :let "v-off" [5 :call "eve.set/values-start-off" [6 :var "node-bm"]] [7 :loop [["i" [8 :const 0]] ["pos" [9 :var "v-off"]]] [10 :if [11 :any "no-axiom vs.core/num-ge"] [12 :op "-" ["raw" "raw"] [13 :var "pos"] [14 :var "v-off"]] [15 :recur [16 :op "inc" ["raw"] [17 :var "i"]] [18 :call "eve.set/skip-value-at" [19 :var "sio"] [20 :var "node-off"] [21 :var "pos"]]]]]]]]
 cost none :callee 2

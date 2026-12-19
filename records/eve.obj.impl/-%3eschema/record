@@ -32,7 +32,6 @@ leaf fn 10 "\x02:size"
 leaf fn 11 "\x02:field-keys"
 leaf fn 12 "vs.core/rt-kvmap-own"
 inline eve.obj.impl/create-schema
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Get t0 [:key :layout] t1] [:Join [:or :nil [:seq t2]] [:or :nil [:seq t3]] t4] [:Seqable t0 t2] [:Seqable t2 t5] [:Seqable t3 t6] [:Seqable t4 t3]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.obj.impl/->schema" ["schema-or-field-map"] [1 :if [2 :let "and__0" [3 :any "no-axiom map?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom not"] [7 :var "and__0"]]] [8 :call "eve.obj.impl/create-schema" [9 :var "schema-or-field-map"]] [10 :var "schema-or-field-map"]]]
 cost none :any 3

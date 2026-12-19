@@ -6,7 +6,6 @@ module fn fn.wasm sha256:8e61fd991a79752f96d55f9333ab927fd9e7506ae571e43ed5a6954
 leaf fn 0 "clojure.lang.Murmur3/C1"
 leaf fn 1 "lookup-value"
 leaf fn 2 "clojure.lang.Murmur3/C2"
-type 1 [:fn [[:long :long] :long]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "clojure.lang.Murmur3/mixCollHash" ["hash" "cnt"] [1 :call "clojure.lang.Murmur3/fmix" [2 :call "clojure.lang.Murmur3/mix-h1" [3 :const 0] [4 :call "clojure.lang.Murmur3/mix-k1" [5 :var "hash"]]] [6 :var "cnt"]]]
 cost none :callee 4

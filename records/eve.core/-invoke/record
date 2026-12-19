@@ -17,7 +17,6 @@ leaf fn.3 0 "eve.core/IFn--vs-t--invoke"
 leaf fn.3 1 "vs.core/rt-ptc-fn"
 leaf fn.3 2 "vs.core/rt-vec-lit"
 leaf fn.3 3 "apply"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [] [:fn [[t0] [:any :call-any]] [[t1 t2] [:any :call-any]] [[t3 t4 t5] [:any :call-any]] [[t6 t7 t8 t9] [:any :call-any]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.core/-invoke" [] [1 :any "no typed core"]]
 cost none :any 1

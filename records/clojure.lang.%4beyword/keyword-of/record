@@ -15,7 +15,6 @@ leaf fn 7 "vs.core/rt-vec-lit"
 leaf fn 8 "subs"
 leaf fn 9 "nth"
 leaf fn.1 0 "keyword"
-type 1 [:fn [[:string] :keyword] [[:string :string] :keyword]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "clojure.lang.Keyword/keyword-of" [] [1 :any "no typed core"]]
 cost none :any 1

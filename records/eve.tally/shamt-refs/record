@@ -39,7 +39,6 @@ leaf fn 12 "vs.core/num-add"
 inline eve.hamt-util/popcount32
 inline eve.slab-io/read-i32
 inline eve.slab-io/read-u8
-type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Arith :add t1 :long t2]] [:fn [[t0 :long] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.tally/shamt-refs" ["sio" "off"] [1 :if [2 :any "no-axiom =="] [3 :call "eve.tally/children" [4 :var "sio"] [5 :var "off"] [6 :call "eve.hamt-util/popcount32" [7 :call "eve.slab-io/read-i32" [8 :var "sio"] [9 :var "off"] [10 :const 8]]] [11 :const :other] [12 :op "vector" []]] [13 :op "vector" []]]]
 cost none :any 2

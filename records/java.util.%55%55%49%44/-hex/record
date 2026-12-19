@@ -14,7 +14,6 @@ leaf fn 7 "subs"
 leaf fn 8 "str"
 leaf fn 9 "identity"
 leaf fn 10 "count"
-type 1 [:all [t0 t1 t2 t3] [[:Arith :mod t2 :long :long] [:Arith :quot t2 :long t3] [:Join t0 t3 t2]] [:fn [[t0 t1] :string]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.UUID/-hex" ["n" "w"] [1 :let "s" [2 :if [3 :any "no-axiom ="] [4 :const :other] [5 :loop [["u" [6 :var "n"]] ["out" [7 :const :other]]] [8 :if [9 :any "no-axiom ="] [10 :var "out"] [11 :recur [12 :any "no-axiom quot"] [13 :any "str of other than a text and a raw number"]]]]] [14 :loop [["s'1" [15 :var "s"]]] [16 :if [17 :any "no-axiom <"] [18 :recur [19 :any "str of other than a text and a raw number"]] [20 :var "s'1"]]]]]
 cost none :any 3

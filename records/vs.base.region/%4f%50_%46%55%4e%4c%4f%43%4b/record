@@ -5,7 +5,6 @@ span sha256:252f43dceb1b8f2068119fd363c0a4aecb8cf7c790d6f574315ee149d5732f63 29
 module value value.wasm sha256:afcc607038bba63a96cee93bb0962d752b00bc348df9660f131e616fbe62bf84 463 kind=2
 leaf value 0 "vs.base.region/OP_FUNLOCK"
 leaf value 1 "vs.core/rt-def-set!"
-type 1 :long
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.base.region/OP_FUNLOCK" [] [1 :any "no typed core"]]
 cost none :any 1

@@ -35,7 +35,6 @@ leaf fn 8 "throw-error"
 leaf fn 9 "\x02:view-bytes"
 leaf fn 10 "vs.core/rt-get-door"
 leaf fn 11 "vs.core/prog--get--2"
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2] t3]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.serialize/bin-view" ["bs" "off" "n"] [1 :let "m" [2 :any "no-axiom deref"] [3 :any "op do"]]]
 cost none :any 2

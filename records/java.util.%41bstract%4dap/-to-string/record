@@ -16,7 +16,6 @@ leaf fn 9 "mapv"
 leaf fn 10 "clojure.string/join"
 leaf fn 11 "}"
 leaf fn 12 "str"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Get t0 [:key :state] [:atom t4]] [:Get t1 t2 t3] [:Get t4 [:key :es] t5] [:Get t4 [:key :ks] t6] [:Get t4 [:key :m] t1] [:Get t4 [:key :sorted] t7] [:Seqable t5 t8] [:Seqable t6 t2] [:Seqable t8 t9]] [:fn [[t0] :string]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.AbstractMap/-to-string" ["this"] [1 :let "s" [2 :fn []] [3 :any "no-axiom str"]]]
 cost none :any 3

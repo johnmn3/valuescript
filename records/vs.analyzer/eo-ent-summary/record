@@ -34,7 +34,6 @@ leaf fn 27 "\x02:result"
 leaf fn 28 "vs.analyzer/eo-result-data"
 inline vs.analyzer/eo-cells-set
 inline vs.analyzer/eo-latent-set
-type 1 [:all [t0] [[:Seqable t0 :long]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-ent-summary" ["e"] [1 :let "ms" [2 :any "no-axiom nth"] [3 :any "no-axiom vs.core/rt-kvmap-own"]]]
 cost none :any 2

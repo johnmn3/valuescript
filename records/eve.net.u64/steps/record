@@ -27,7 +27,6 @@ leaf fn 0 "clo-73051797f9c9019c"
 leaf fn 1 "clo-3a1efe12ebbd5d77"
 leaf fn 2 "iterate"
 leaf fn 3 "take-while"
-type 1 [:all [t0 t1 t2] [[:Arith :add t0 t2 t0]] [:fn [[t0 t1 t2] [:seq t0]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.u64/steps" ["from" "to" "step"] [1 :any "no-axiom take-while"]]
 cost none :any 1

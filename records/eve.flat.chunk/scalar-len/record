@@ -47,7 +47,6 @@ leaf fn 18 "vs.core/num-long"
 inline eve.flat-io/u32
 inline eve.flat-io/u8
 inline eve.flat-io/varint
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/num-ulong"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/scalar-len" ["b" "i"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1

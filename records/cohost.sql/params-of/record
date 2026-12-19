@@ -35,8 +35,8 @@ leaf fn 11 "apply"
 leaf fn 12 "vs.core/num-inc"
 leaf fn 13 "range"
 leaf fn 14 "vec"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.sql/params-of" ["stmt"] [1 :let "ps" [2 :let "c__gdf1813640257_0" [3 :any "no-axiom deref"] [4 :let "r__gdf1813640257_0" [5 :any "no-axiom vs.core/rt-get-door"] [6 :if [7 :any "no-axiom vs.core/rt-same?"] [8 :any "no-axiom vs.core/prog--get--2"] [9 :var "r__gdf1813640257_0"]]]] [10 :any "no-axiom vec"]]]
 cost none :any 3
 layout value
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -2,7 +2,7 @@ vs-record 1
 name clo-8e0a9cad2ff5d45a
 source src/java/io/InputStream.vs
 span sha256:406f903f36ad4e3e960af78f33090010f7a7bafe79eecd93670d8d980fbdd209 1303
-module clo-8e0a9cad2ff5d45a clo-8e0a9cad2ff5d45a.wasm sha256:cec643cc461ab640af2e0f0ca9cd67a367fe251e72a8d47bab3d29cca97f757d 2981 kind=1 cid=clo-8e0a9cad2ff5d45a capc=0 argc=4 arity=68
+module clo-8e0a9cad2ff5d45a clo-8e0a9cad2ff5d45a.wasm sha256:4e67f689ce00369fb8c02b0cd6348d5762543d54e0829e900da44ee8a531994d 2902 kind=1 cid=clo-8e0a9cad2ff5d45a capc=0 argc=4 arity=68
 leaf clo-8e0a9cad2ff5d45a 0 "count"
 leaf clo-8e0a9cad2ff5d45a 1 "less-than"
 leaf clo-8e0a9cad2ff5d45a 2 "greater-than"
@@ -37,4 +37,4 @@ leaf clo-8e0a9cad2ff5d45a 30 "charCodeAt"
 leaf clo-8e0a9cad2ff5d45a 31 "aset"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value collection
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

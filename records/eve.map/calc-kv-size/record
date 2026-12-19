@@ -26,7 +26,6 @@ leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "alength"
 leaf fn 1 "vs.core/num-add"
 inline eve.map/bytes-length
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:arity "vs.core/num-add" 4]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.map/calc-kv-size" ["kb" "vb"] [1 :op "+" ["raw" "raw" "raw" "raw"] [2 :const 4] [3 :call "eve.map/bytes-length" [4 :var "kb"]] [5 :const 4] [6 :call "eve.map/bytes-length" [7 :var "vb"]]]]
 cost none :callee 3

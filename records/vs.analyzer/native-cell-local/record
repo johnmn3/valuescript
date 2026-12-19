@@ -12,7 +12,6 @@ leaf fn 5 "str"
 leaf fn 6 "--vs-nativemut/"
 leaf fn 7 "vs.analyzer-scope/nsc-defs-has?"
 inline vs.analyzer/scope-local
-type 1 [:all [t0 t1] [] [:fn [[t0 t1 :string] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/native-cell-local" ["ns" "scope" "nm"] [1 :if [2 :let "and__0" [3 :any "no-axiom nil?"] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :call "vs.analyzer/scope-local" [8 :var "scope"] [9 :any "str of other than a text and a raw number"]] [10 :if [11 :var "and__1"] [12 :call "vs.analyzer-scope/nsc-defs-has?" [13 :var "ns"] [14 :any "str of other than a text and a raw number"]] [15 :var "and__1"]]] [16 :var "and__0"]]] [17 :call "vs.analyzer/scope-local" [18 :var "scope"] [19 :any "str of other than a text and a raw number"]] [20 :const nil]]]
 cost none :any 3

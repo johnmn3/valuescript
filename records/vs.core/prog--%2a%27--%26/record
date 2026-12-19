@@ -2,12 +2,11 @@ vs-record 1
 name vs.core/prog--*'--&
 source src/vs/core.vs
 span sha256:9c647ce373b95a6010d9bb9fd1526764a9ef29ff2c6faf00eb68cf0f56e94723 37
-module fn fn.wasm sha256:6fd132626607489323e70ff13b659ae3bedd336f4efec6d461a130b13bc905a5 703 kind=1
+module fn fn.wasm sha256:00fe7c74528f204f1785146957aa96830f5daa0102a25e21b752fd962c23f6df 678 kind=1
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/rt-seqat"
 leaf fn 2 "vs.core/prog-h-sr-op2"
 inline vs.core/prog--*--&
-typed 0 any>long fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--*'--&" ["v"] [1 :any "no-axiom vs.core/prog--*--&"]]
 cost none :any 1

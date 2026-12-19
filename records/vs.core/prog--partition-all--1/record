@@ -6,7 +6,6 @@ module fn fn.wasm sha256:19d3ead46596b726413d91ec68fc3e2c9f74e50427ec28c010b24a8
 leaf fn 0 "vs.core/prog-h-pa-long"
 leaf fn 1 "vs.core/rt-xf-new"
 leaf fn 2 "vs.core/prog-h-xf-face"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-xf-callable"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--partition-all--1" ["n"] [1 :any "no-axiom vs.core/prog-h-xf-face"]]
 cost none :any 1

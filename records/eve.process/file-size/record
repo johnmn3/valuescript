@@ -26,7 +26,6 @@ leaf fn 1 "\x02:path"
 leaf fn 2 "vs.core/rt-kvmap-own"
 leaf fn 3 "ex-info"
 leaf fn 4 "throw-error"
-type 1 [:all [t0] [] [:fn [[t0] :none]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.process/file-size" ["path"] [1 :any "op throw"]]
 cost none :any 1

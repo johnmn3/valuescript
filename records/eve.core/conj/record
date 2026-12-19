@@ -44,7 +44,6 @@ leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn.2 0 "eve.core/ICollection--vs-t--conj"
 leaf fn.2 1 "vs.core/rt-ptc-call2"
 inline eve.core/-conj
-type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[] [:tuple]] [[t0] t0] [[t1 t2] [:any [:open-protocol "eve.core/ICollection"]]] [[t3 t4 & t5] [:any [:open-protocol "eve.core/ICollection"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.core/conj" [] [1 :any "no typed core"]]
 cost none :any 1

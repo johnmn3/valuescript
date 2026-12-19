@@ -2,11 +2,11 @@ vs-record 1
 name clo-6aee69b2d551457b
 source src/java/util/concurrent/CompletableFuture.vs
 span sha256:46145e918b54e34b761aaaccc46b7eacec6b3bf3ace7e2c6ee51ee3647cd4abe 771
-module clo-6aee69b2d551457b clo-6aee69b2d551457b.wasm sha256:a42c2d872db2d08878af0c2c9053fbd4f130bb02f666cac2b05873efb918094e 657 kind=1 cid=clo-6aee69b2d551457b capc=2 argc=0 arity=66
+module clo-6aee69b2d551457b clo-6aee69b2d551457b.wasm sha256:a42c2d872db2d08878af0c2c9053fbd4f130bb02f666cac2b05873efb918094e 657 kind=1 arity=66
 leaf clo-6aee69b2d551457b 0 "\x02:value"
 leaf clo-6aee69b2d551457b 1 "get"
 leaf clo-6aee69b2d551457b 2 "fn?"
 leaf clo-6aee69b2d551457b 3 "apply"
 leaf clo-6aee69b2d551457b 4 "vs.interop/invoke"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -5,8 +5,8 @@ span sha256:b30282b398dfae2797035b997f2a9a6c1fe1b22fce64e30b90486539efb27fdd 28
 module value value.wasm sha256:4ba882c628ee03e9cb2d138dfba493b4fe45296c9e7fee1bf24f13643d730397 477 kind=2
 leaf value 0 "java.util.Calendar/DAY_OF_WEEK_IN_MONTH"
 leaf value 1 "vs.core/rt-def-set!"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.Calendar/DAY_OF_WEEK_IN_MONTH" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

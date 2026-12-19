@@ -65,7 +65,6 @@ leaf fn 39 "eve.deftype-proto.alloc/ISlabIO--vs-t--sio-alloc!"
 inline eve.deftype-proto.alloc/-sio-alloc!
 inline eve.deftype-proto.alloc/-sio-alloc-flat-block!
 inline eve.deftype-proto.alloc/IFlatDoor--vs-sat?
-type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:open-protocol "eve.deftype-proto.alloc/IFlatDoor"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.alloc/alloc-flat-block!" ["ctx" "size-bytes"] [1 :if [2 :call "eve.deftype-proto.alloc/IFlatDoor--vs-sat?" [3 :var "ctx"]] [4 :call "eve.deftype-proto.alloc/-sio-alloc-flat-block!" [5 :var "ctx"] [6 :var "size-bytes"]] [7 :call "eve.deftype-proto.alloc/-sio-alloc!" [8 :var "ctx"] [9 :var "size-bytes"]]]]
 cost none :callee 2

@@ -24,7 +24,6 @@ leaf meta 16 "zipmap"
 leaf meta 17 "list"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1 t2 t3] [[:Join t1 t0 t3]] [:fn [[t0 t1 [:or :nil t2]] t3]]]
 cost v1 resources=blocks,c15,sigma axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.ell2/cmov" ["a" "b" "e"] [1 :if [2 :var "e"] [3 :var "b"] [4 :var "a"]]]
 cost lp c.1 0

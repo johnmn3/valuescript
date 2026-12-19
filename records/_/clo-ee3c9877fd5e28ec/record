@@ -21,4 +21,4 @@ leaf clo-ee3c9877fd5e28ec 14 "vs.core/rt-str2-door"
 leaf clo-ee3c9877fd5e28ec 15 "vs.core/prog--str--2"
 leaf clo-ee3c9877fd5e28ec 16 "\x02:capability"
 layout value
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db cutoff=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

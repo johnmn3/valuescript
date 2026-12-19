@@ -31,7 +31,6 @@ leaf fn 6 "peek"
 leaf fn 7 "vs.core/num-zero?"
 leaf fn 8 "pop"
 inline eve.net.bignum/norm
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t2 [:any [:no-summary "vs.core/prog--nth--2"]] t3] [:Arith :quot t4 :long t2] [:Counted t0] [:Join [:vec t3] t1 t1] [:Seqable t0 t4] [:Seqable t1 t5]] [:fn [[t0] t1]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.bignum/shr1" ["a"] [1 :call "eve.net.bignum/norm" [2 :any "no-axiom vec"]]]
 cost none :any 2

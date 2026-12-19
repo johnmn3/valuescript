@@ -2,14 +2,15 @@ vs-record 1
 name vs.core/file-range
 source src/vs/core.vs
 span sha256:6ed9a2c554d67f96598afaf45b8388ec814e7840b21cd96a6a117ccef5753bea 313
-module fn fn.wasm sha256:8f3dad36ca85dc7e749500464ab49f47f7d4727536d54f77decebf0631e89809 571 kind=1
+module fn fn.wasm sha256:dd45586099fb3eaa00c893070f42d76148b2a0d916736f649f5a5094bbb77506 661 kind=1
 leaf fn 0 "vs.core/file-range-shape"
 leaf fn 1 " vs-file-range-word"
 leaf fn 2 "vs.core/rt-var-find"
 leaf fn 3 " vs-file-range-lay"
 leaf fn 4 "vs.core/rt-struct-alloc-t"
 leaf fn 5 "vs.core/rt-struct-set-mut"
-type 1 [:fn [[[:any [:no-summary "vs.core/rt-struct-get"]] [:any [:no-summary "vs.core/rt-struct-get"]] :long [:any [:no-summary "vs.core/vector-nth2"]]] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]
+leaf fn 6 "vs.core/rt-lng-bits"
+typed 0 any,any,long,any>any fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/file-range" ["path" "stamp" "off" "len"] [1 :let "sh" [2 :any "no-axiom vs.core/file-range-shape"] [3 :let "s" [4 :any "no-axiom vs.core/rt-struct-alloc-t"] [5 :any "op do"]]]]
 cost none :any 2

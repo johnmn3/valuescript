@@ -25,7 +25,6 @@ leaf fn 0 "vs.core/num-int"
 leaf fn 1 "eve.deftype-proto.serialize/PROCESS_PRIVATE_KIND_MIN"
 leaf fn 2 "lookup-value"
 leaf fn 3 "vs.core/num-ge"
-type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.serialize/process-private-kind?" ["b"] [1 :any "no-axiom vs.core/num-ge"]]
 cost none :any 1

@@ -129,7 +129,6 @@ inline eve.flat.chunk/tag-at
 inline eve.flat.chunk/width-of
 inline eve.platform/hash-ordered
 inline eve.platform/hash-unordered
-type 1 [:all [t0] [] [:fn [[t0 :long] [:any [:no-summary "vs.core/num-ulong"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/node-hasheq*" ["ctx" "off"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1

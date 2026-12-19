@@ -5,7 +5,6 @@ span sha256:bfbb63b00411b75b7bb2f91978449a122195cb5cf96b710c08424fb9c5ad4c43 35
 module fn fn.wasm sha256:5ff8ba344d75bb10b67cbdd7adbd0881b045f5f0b5ce1201a6117f4f84748582 351 kind=1
 leaf fn 0 "\x02:dsl-gap"
 leaf fn 1 "get"
-type 1 [:all [t0 t1] [[:Get t0 [:key :dsl-gap] t1]] [:fn [[t0] t1]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/gap-why" ["r"] [1 :any "no-axiom get"]]
 cost none :any 1

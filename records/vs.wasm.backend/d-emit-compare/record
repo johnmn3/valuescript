@@ -12,7 +12,6 @@ leaf fn 5 "<="
 leaf fn 6 "\x01wasm\x00<="
 leaf fn 7 "\x01wasm\x00>="
 leaf fn 8 "vs.compiler-utils/dsl-list3"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-emit-compare" ["name" "a" "b"] [1 :call "vs.compiler-utils/dsl-list3" [2 :if [3 :any "no-axiom ="] [4 :any "op quote"] [5 :if [6 :any "no-axiom ="] [7 :any "op quote"] [8 :if [9 :any "no-axiom ="] [10 :any "op quote"] [11 :any "op quote"]]]] [12 :var "a"] [13 :var "b"]]]
 cost none :any 3

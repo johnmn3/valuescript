@@ -30,7 +30,6 @@ leaf fn 5 "mmap/load-i64"
 leaf fn 6 "mmap/i64"
 leaf fn 7 "eve.mem/-load-i64"
 inline eve.slab-io/region-load-i64
-type 1 [:all [t0] [[:Arith :add t0 :long :long]] [:fn [[t0] [:any [:no-summary "mmap/load-i64"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.coalesc/current-data-size" ["region"] [1 :call "eve.slab-io/region-load-i64" [2 :var "region"] [3 :any "op var"]]]
 cost none :any 3

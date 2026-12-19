@@ -3,7 +3,6 @@ name java.util.Collections/checkedCollection
 source src/java/util/Collections.vs
 span sha256:e4345323ba6caeb49ae3e65a7f04a088e0e4f8b092540957c0a88927750a2d89 32
 module fn fn.wasm sha256:cf39ead1554890022d9705d858054a07305df6f89139505637e78f4cfe993346 438 kind=1 arity=66
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] t0]]]
 cost v1 resources=blocks,c15,sigma axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.Collections/checkedCollection" ["c" "t"] [1 :var "c"]]
 cost lp c.1 0

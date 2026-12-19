@@ -6,7 +6,6 @@ module fn fn.wasm sha256:7fd4355e1c1b603e1f7ede25391bb6847647562efe6b4daca993035
 leaf fn 0 "vs.interop/linearize"
 leaf fn 1 "rest"
 leaf fn 2 "vec"
-type 1 [:all [t0 t1 t2] [[:Join [:tuple t0] [:vec [:any :ambiguous]] t1] [:Join t1 [:vec [:any :ambiguous]] t2] [:Seqable t2 [:any :ambiguous]]] [:fn [[t0] [:vec [:any :ambiguous]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.interop/supers-of" ["fqcn"] [1 :any "no-axiom vec"]]
 cost none :any 1

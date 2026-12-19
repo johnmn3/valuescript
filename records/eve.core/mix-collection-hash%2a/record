@@ -30,7 +30,6 @@ leaf fn 3 "vs.core/num-uadd-int"
 leaf fn 4 "vs.core/num-bnot"
 leaf fn 5 "vs.core/num-uint"
 leaf fn 6 "vs.core/num-umul-int"
-type 1 [:all [t0] [] [:fn [[t0 :long] :long]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.core/mix-collection-hash*" ["hash-basis" "n"] [1 :let "rotl" [2 :fn []] [3 :let "fold" [4 :fn []] [5 :let "k1" [6 :any "no-axiom vs.core/num-umul-int"] [7 :let "h1" [8 :any "no-axiom vs.core/num-uadd-int"] [9 :let "h1'1" [10 :any "no-axiom vs.core/num-uint"] [11 :any "op call"]]]]]]]
 cost none :any 6

@@ -25,7 +25,6 @@ leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-a84074f22f81bd5c"
 leaf fn 1 "map"
 leaf fn 2 "seq"
-type 1 [:all [t0 t1 t2] [[:Seqable t0 t1] [:Seqable t1 t2]] [:fn [[t0] [:or :nil [:seq [:or :nil [:tuple :none :none]]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/pg-entries-seq" ["entries"] [1 :any "no-axiom seq"]]
 cost none :any 1

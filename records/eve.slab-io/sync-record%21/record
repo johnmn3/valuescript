@@ -41,7 +41,6 @@ leaf fn 14 "aget"
 leaf fn 15 "vs.core/num-add"
 leaf fn 16 "mmap/i32!"
 leaf fn 17 "vs.core/num-lt"
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t1 :long t2] [:Get t0 [:key :block-sizes] t3] [:Get t0 [:key :data-offsets] t4] [:Get t0 [:key :regions] t5]] [:fn [[t0 t1] t1]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.slab-io/sync-record!" ["ctx" "h"] [1 :let "regions" [2 :if [3 :any "no-axiom vs.core/rt-var?"] [4 :any "no-axiom vs.core/prog-h-var-field-miss!"] [5 :any "no-axiom get"]] [6 :let "data" [7 :if [8 :any "no-axiom vs.core/rt-var?"] [9 :any "no-axiom vs.core/prog-h-var-field-miss!"] [10 :any "no-axiom get"]] [11 :let "sizes" [12 :if [13 :any "no-axiom vs.core/rt-var?"] [14 :any "no-axiom vs.core/prog-h-var-field-miss!"] [15 :any "no-axiom get"]] [16 :any "op do"]]]]]
 cost none :any 3

@@ -6,7 +6,6 @@ order 1000000
 module fn fn.wasm sha256:e6bc920e4d38dfb7be0c99238eb2a7226c14b6b5b7c040d16f35766c9a2e4540 567 kind=1 arity=67
 leaf fn 0 "eve.flat.chunk/IMapSource--vs-t--assoc-entry"
 leaf fn 1 "vs.core/rt-ptc-call3"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:open-protocol "eve.flat.chunk/IMapSource"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/-assoc-entry" ["this" "a1__" "a2__"] [1 :any "no-axiom vs.core/rt-ptc-call3"]]
 cost none :any 1

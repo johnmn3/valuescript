@@ -22,7 +22,6 @@ leaf meta 14 "merge"
 leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "byte-array"
 inline eve.encoding/make-bytes
-type 1 [:all [t0] [] [:fn [[t0] [:array :long]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.hamt-util/new-bytes" ["n"] [1 :call "eve.encoding/make-bytes" [2 :var "n"]]]
 cost none :callee 1

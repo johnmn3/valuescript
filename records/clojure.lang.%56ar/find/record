@@ -4,7 +4,6 @@ source src/clojure/lang/Var.vs
 span sha256:1690aa5face9938b45dc5c77605b7a896454300f087b37c81f22f407384572bb 150
 module fn fn.wasm sha256:433dae8850c9f017be68e709d1b8e6d5e179c576a5f74a763eab067848e8544e 437 kind=1 arity=65
 leaf fn 0 "find-var"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "find-var"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "clojure.lang.Var/find" ["sym"] [1 :any "no-axiom find-var"]]
 cost none :any 1

@@ -25,7 +25,6 @@ leaf fn 18 "greater-than"
 leaf fn 19 "less-than"
 leaf fn 20 "java.lang.ArithmeticException"
 leaf fn 21 "integer overflow"
-type 1 [:all [t0 t1] [[:Arith :quot [:or :nil t0] :long t1]] [:fn [[[:or :nil t0]] t1]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.Math/toIntExact" ["value"] [1 :call "java.lang.StrictMath/toIntExact" [2 :var "value"]]]
 cost none :callee 1

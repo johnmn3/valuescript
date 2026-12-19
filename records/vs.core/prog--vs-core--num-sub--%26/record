@@ -8,7 +8,6 @@ leaf fn 1 "vs.core/num-op1"
 leaf fn 2 "vs.core/rt-seqat"
 leaf fn 3 "vs.core/num-op2"
 inline vs.core/num-fold
-type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:arity "vs.core/num-sub" 1]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--vs-core--num-sub--&" ["v"] [1 :any "no-axiom vs.core/num-fold"]]
 cost none :any 1

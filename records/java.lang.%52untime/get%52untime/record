@@ -5,8 +5,8 @@ span sha256:7bc510396fd9000c6ed79220cbd06bd76e2b3dd45bf5c8b8be9e69eee9221314 32
 module fn fn.wasm sha256:cfb876964394c244b1b8a213b2885115ea1cb7d885e74015a5ab9293a39a7834 456 kind=1 arity=64
 leaf fn 0 "java.lang.Runtime/the-runtime"
 leaf fn 1 "lookup-value"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.Runtime/getRuntime" [] [1 :any "op var"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -31,7 +31,6 @@ leaf fn 5 "identity"
 leaf fn 6 "clo-5c7290c135eea576"
 leaf fn 7 "clo-0a151a6ec6152559"
 leaf fn 8 "try-runtime"
-type 1 [:all [t0 t1 t2] [[:Join t0 t1 t2]] [:fn [[[:fn [[] t0]] [:fn [[t0] t1]]] t2]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.read-region/run" ["f" "materialize"] [1 :if [2 :any "op var"] [3 :any "op call"] [4 :let "region" [5 :any "no-axiom vs.core/rt-kvmap-own"] [6 :any "op try"]]]]
 cost none :any 2

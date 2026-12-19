@@ -5,7 +5,6 @@ span sha256:13937994decb9004928ad5a321b019725992a01e728aab2199733ba6c3eef934 31
 module value value.wasm sha256:089d2dd25bb1895037fff400ffa8dc523dd1e32fe22c2c14026eed5c0f94aa7c 467 kind=2
 leaf value 0 "vs.base.region/WASM_PAGE"
 leaf value 1 "vs.core/rt-def-set!"
-type 1 :long
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.base.region/WASM_PAGE" [] [1 :any "no typed core"]]
 cost none :any 1

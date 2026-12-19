@@ -20,7 +20,6 @@ leaf fn 13 "java.lang.UnsupportedOperationException"
 leaf fn 14 "vs.analyzer/make-list"
 leaf fn 15 "vs.analyzer/ns-op-spec"
 inline vs.analyzer/ns-op-throw
-type 1 [:all [t0 t1 t2] [] [:fn [[:string t0 t1 [:or :nil t2]] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ns-op-require" ["op" "form" "ns" "top?"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :any "op do"]]]
 cost none :any 2

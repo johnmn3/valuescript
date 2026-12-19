@@ -6,7 +6,6 @@ module fn fn.wasm sha256:b771a6936cb5896ed98c912d2077ac9170fe2295b805f6b733711b4
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/accumulator-6"
 leaf fn 2 "vs.analyzer/make-vector"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/f6-direct-cx" ["bound" "cx"] [1 :call "vs.analyzer/make-vector" [2 :call "vs.analyzer/accumulator-6" [3 :var "bound"] [4 :any "no-axiom form-nth"] [5 :any "no-axiom form-nth"] [6 :any "no-axiom form-nth"] [7 :any "no-axiom form-nth"] [8 :any "no-axiom form-nth"]]]]
 cost none :any 4

@@ -2,12 +2,11 @@ vs-record 1
 name vs.core/prog--bit-and--&
 source src/vs/core.vs
 span sha256:0039d6077371144bfc4a8ea580265e4f22e744e12a1d55332d3b098bf9f07a4a 48
-module fn fn.wasm sha256:34ae69dcb856392503178ee20a15f743fef4f3aea7c59c77aded909b1feed217 655 kind=1
+module fn fn.wasm sha256:9e5080d2f357211f2cf92e875f29723d46b695715ff4d539ef8eb2fc40fe71bd 630 kind=1
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/rt-seqat"
 leaf fn 2 "vs.core/prog-h-sr-op2"
 inline vs.core/prog-h-sr-fold
-typed 0 any>long fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--bit-and--&" ["v"] [1 :any "no-axiom vs.core/prog-h-sr-fold"]]
 cost none :any 1

@@ -2,11 +2,12 @@ vs-record 1
 name vs.wasm.encode/seq!
 source src/vs/wasm/encode.vs
 span sha256:8eadfce69b2b7c7a9f0b9adbd4360f6eb1820c8bf47374e725f1bd2522483b5d 309
-module fn fn.wasm sha256:89378482beb4dbe3da3a2c6f34f24bcb9b64b42ce4710b6fce368daa89a004bd 650 kind=1
+module fn fn.wasm sha256:63b85a4eede0b7eddcf294950f4604aea1f380fd1fe4d60a620c1a8164009aee 742 kind=1
 leaf fn 0 "vs.compiler-utils/form-count"
 leaf fn 1 "vs.compiler-utils/form-nth"
 leaf fn 2 "vs.wasm.encode/enc!"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Join :keyword t1 :string] [:Join :nil [:or :nil t1] t2] [:Join :nil t2 t3] [:Join [:or :nil :string] t5 t4] [:Join [:or :nil t1] :nil [:or :nil :string]] [:Join [:or :nil t1] [:or :nil :string] [:any [:no-summary "vs.compiler-utils/form-nth"]]] [:Join [:or :nil t1] t5 t6] [:Join t1 :nil t7] [:Join t1 [:or :nil t1] [:or :nil t1]] [:Join t1 t7 t5] [:Join t4 [:or :nil :string] [:or :nil :string]]] [:fn [[t0 :string :long [:or :nil t1] [:any [:no-summary "vs.compiler-utils/form-conj"]]] :nil]]]
+leaf fn 3 "vs.core/rt-lng-bits"
+typed 0 any,any,long,any,any>any fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.encode/seq!" ["st" "form" "start" "hint" "labels"] [1 :let "n" [2 :call "vs.compiler-utils/form-count" [3 :var "form"]] [4 :loop [["i" [5 :var "start"]]] [6 :if [7 :any "no-axiom <"] [8 :any "op do"] [9 :const nil]]]]]
 cost none :callee 2

@@ -28,7 +28,6 @@ leaf fn 4 "eve.thread.task/conveyed"
 leaf fn 5 "lookup-value"
 leaf fn 6 "deref"
 leaf fn 7 "into"
-type 1 [:fn [[] [:any [:arity "into" 3]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.task/capture-conveyed" [] [1 :any "no-axiom into"]]
 cost none :any 1

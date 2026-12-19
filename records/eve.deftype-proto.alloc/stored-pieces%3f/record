@@ -32,7 +32,6 @@ leaf fn 7 "\x02:keep"
 leaf fn 8 "vs.core/rt-field"
 leaf fn 9 "deref"
 leaf fn 10 "boolean"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "boolean"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.alloc/stored-pieces?" ["sio"] [1 :let "and__0" [2 :any "no-axiom vs.core/num-equals"] [3 :if [4 :var "and__0"] [5 :any "no-axiom boolean"] [6 :var "and__0"]]]]
 cost none :any 2

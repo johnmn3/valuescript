@@ -5,7 +5,6 @@ span sha256:0f688736ca2ef5e645a71589c953db2f4b9a4a4fda0fe7e2875bb28bdf0a99b3 19
 module value value.wasm sha256:9fc816f6b26c3ce5ee6e2592480c446b48c21eb6182e4d6b222f6b11e2bda2d3 468 kind=2
 leaf value 0 "java.util.TimeZone/-hour"
 leaf value 1 "vs.core/rt-def-set!"
-type 1 :long
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.TimeZone/-hour" [] [1 :any "no typed core"]]
 cost none :any 1

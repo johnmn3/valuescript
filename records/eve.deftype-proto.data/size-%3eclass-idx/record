@@ -29,7 +29,6 @@ leaf fn 4 "eve.deftype-proto.data/SLAB_SIZE_2"
 leaf fn 5 "eve.deftype-proto.data/SLAB_SIZE_3"
 leaf fn 6 "eve.deftype-proto.data/SLAB_SIZE_4"
 leaf fn 7 "eve.deftype-proto.data/SLAB_SIZE_5"
-type 1 [:all [t0] [] [:fn [[t0] :long]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.data/size->class-idx" ["size-bytes"] [1 :if [2 :any "no-axiom vs.core/num-le"] [3 :const 0] [4 :if [5 :any "no-axiom vs.core/num-le"] [6 :const 1] [7 :if [8 :any "no-axiom vs.core/num-le"] [9 :const 2] [10 :if [11 :any "no-axiom vs.core/num-le"] [12 :const 3] [13 :if [14 :any "no-axiom vs.core/num-le"] [15 :const 4] [16 :if [17 :any "no-axiom vs.core/num-le"] [18 :const 5] [19 :const -1]]]]]]]]
 cost none :any 2

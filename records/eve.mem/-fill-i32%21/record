@@ -8,7 +8,6 @@ leaf fn 0 "eve.mem/IFillRegion--vs-t--fill-i32!"
 leaf fn 1 "vs.core/rt-ptc-fn"
 leaf fn 2 "vs.core/rt-vec-lit"
 leaf fn 3 "apply"
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any :call-any]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.mem/-fill-i32!" ["this" "a1__" "a2__" "a3__"] [1 :any "op call"]]
 cost none :any 1

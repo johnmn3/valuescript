@@ -2,7 +2,7 @@ vs-record 1
 name clo-14f29fa3144821dd
 source src/java/util/regex/Matcher.vs
 span sha256:8343fb2ab95d87235190655cd689223839bdcc85e628fdf81328138453962444 3785
-module clo-14f29fa3144821dd clo-14f29fa3144821dd.wasm sha256:c96141232c72490147c354c919c768dcdc5a25b7afa230ccdd2e1c77993d3e6f 583 kind=1 cid=clo-14f29fa3144821dd capc=0 argc=1 arity=65
+module clo-14f29fa3144821dd clo-14f29fa3144821dd.wasm sha256:c96141232c72490147c354c919c768dcdc5a25b7afa230ccdd2e1c77993d3e6f 583 kind=1 arity=65
 leaf clo-14f29fa3144821dd 0 "\x02:state"
 leaf clo-14f29fa3144821dd 1 "get"
 leaf clo-14f29fa3144821dd 2 "deref"
@@ -12,4 +12,4 @@ leaf clo-14f29fa3144821dd 5 "\x02:vs-type"
 leaf clo-14f29fa3144821dd 6 "java.util.regex.Matcher"
 leaf clo-14f29fa3144821dd 7 "assoc"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

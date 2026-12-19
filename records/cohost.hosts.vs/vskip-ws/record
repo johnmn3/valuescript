@@ -33,8 +33,8 @@ leaf fn 7 "\x04\x09"
 leaf fn 8 "\x04\x0d"
 leaf fn 9 "\x04,"
 leaf fn 10 "vs.core/num-inc"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.hosts.vs/vskip-ws" ["cs" "i" "n"] [1 :loop [["i'1" [2 :var "i"]]] [3 :if [4 :let "and__0" [5 :op "<" ["raw" "raw"] [6 :var "i'1"] [7 :var "n"]] [8 :if [9 :var "and__0"] [10 :let "c" [11 :let "r__gdf1447814012_0" [12 :any "no-axiom vs.core/rt-nth-door"] [13 :if [14 :any "no-axiom vs.core/rt-same?"] [15 :any "no-axiom vs.core/prog--nth--2"] [16 :var "r__gdf1447814012_0"]]] [17 :let "or__0" [18 :any "no-axiom vs.core/num-equals"] [19 :if [20 :var "or__0"] [21 :var "or__0"] [22 :let "or__1" [23 :any "no-axiom vs.core/num-equals"] [24 :if [25 :var "or__1"] [26 :var "or__1"] [27 :let "or__2" [28 :any "no-axiom vs.core/num-equals"] [29 :if [30 :var "or__2"] [31 :var "or__2"] [32 :let "or__3" [33 :any "no-axiom vs.core/num-equals"] [34 :if [35 :var "or__3"] [36 :var "or__3"] [37 :any "no-axiom vs.core/num-equals"]]]]]]]]]] [38 :var "and__0"]]] [39 :recur [40 :op "inc" ["raw"] [41 :var "i'1"]]] [42 :var "i'1"]]]]
 cost none :any 12
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

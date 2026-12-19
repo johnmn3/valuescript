@@ -6,7 +6,6 @@ order 1000000
 module fn fn.wasm sha256:28263e42eb4b3ab246306423d7e1ef06215967e263e49907b72aec99a3ce86ca 497 kind=1 arity=65
 leaf fn 0 "eve.deftype-proto.data/IsEve--vs-t--eve?"
 leaf fn 1 "vs.core/rt-ptc-call1"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:open-protocol "eve.deftype-proto.data/IsEve"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.data/-eve?" ["this"] [1 :any "no-axiom vs.core/rt-ptc-call1"]]
 cost none :any 1

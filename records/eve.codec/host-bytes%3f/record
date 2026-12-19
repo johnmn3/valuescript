@@ -26,7 +26,6 @@ leaf fn 1 "eve.codec/bytes-type"
 leaf fn 2 "lookup-value"
 leaf fn 3 "vs.interop/type-of"
 leaf fn 4 "identical?"
-type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.codec/host-bytes?" ["v"] [1 :let "and__0" [2 :any "no-axiom some?"] [3 :if [4 :var "and__0"] [5 :any "no-axiom identical?"] [6 :var "and__0"]]]]
 cost none :any 2

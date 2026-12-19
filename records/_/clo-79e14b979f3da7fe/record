@@ -2,7 +2,7 @@ vs-record 1
 name clo-79e14b979f3da7fe
 source src/java/io/BufferedWriter.vs
 span sha256:ef7ca4952d7f769da6ccd6a87d7babe8e826472c16e54ab60f78df4ae2edecaa 2612
-module clo-79e14b979f3da7fe clo-79e14b979f3da7fe.wasm sha256:cf1ef3cd6281f6cb8cca9aebe0e527efeb349a0918b9b5f36e0eaef4ad977cd7 671 kind=1 cid=clo-79e14b979f3da7fe capc=0 argc=4 arity=68
+module clo-79e14b979f3da7fe clo-79e14b979f3da7fe.wasm sha256:cfea9cc0d1d77c678acb0dc277a1fc71ec6851c9d71dd538c5d69c9dcf73c74e 592 kind=1 cid=clo-79e14b979f3da7fe capc=0 argc=4 arity=68
 leaf clo-79e14b979f3da7fe 0 "java.io.Writer/-write"
 layout value collection
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

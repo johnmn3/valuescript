@@ -6,7 +6,6 @@ module value value.wasm sha256:4dcc6b6e9ce6f150e206dbe83a332d792f0205ccf75c7fe4b
 leaf value 0 "clojure.lang.PersistentList/EMPTY"
 leaf value 1 "list"
 leaf value 2 "vs.core/rt-def-set!"
-type 1 [:list :none]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "clojure.lang.PersistentList/EMPTY" [] [1 :any "no typed core"]]
 cost none :any 1

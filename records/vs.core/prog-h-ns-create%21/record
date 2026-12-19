@@ -34,7 +34,6 @@ leaf clo-4136aa03db4c3776 11 "vs.core/rt-vec0"
 leaf clo-4136aa03db4c3776 12 "vs.core/rt-vconj"
 inline vs.core/prog-h-ns-db-swap!
 inline vs.core/prog-h-ns-db-with
-type 1 [:fn [[[:any [:no-summary "vs.core/rt-struct-shape"]]] [:any [:no-summary "vs.core/rt-ns-of"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-ns-create!" ["nm"] [1 :any "op do"]]
 cost none :any 1

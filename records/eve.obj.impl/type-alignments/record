@@ -31,7 +31,6 @@ leaf meta 10 "\x02:doc"
 leaf meta 11 "Alignment requirements for each type"
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
-type 1 [:named {:array :long :float32 :long :float64 :long :int16 :long :int32 :long :int8 :long :obj :long :uint16 :long :uint32 :long :uint8 :long}]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.obj.impl/type-alignments" [] [1 :any "no typed core"]]
 cost none :any 1

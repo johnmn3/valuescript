@@ -100,7 +100,6 @@ inline eve.thread.pool/cap
 inline eve.thread.pool/creator!
 inline eve.thread.pool/thread-opts
 inline eve.thread.pool/warm-minimum
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13] [[:Arith :max :long t2 :keyword] [:Arith :max :long t3 t4] [:Arith :min t5 :long t6] [:Assoc t1 [:key :core] t3 t7] [:Get t1 [:key :core] [:or :nil t10]] [:Get t1 [:key :core] [:or :nil t9]] [:Get t1 [:key :max] [:or :nil t11]] [:Get t7 [:key :name] [:or :nil t8]] [:Join t10 t13 t3] [:Join t11 :long t5] [:Join t6 :long t13] [:Join t8 :keyword t12] [:Join t9 :long t2]] [:fn [[t0 t1] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.pool/growing-pool" ["kind" "opts"] [1 :let "routed-n" [2 :any "no-axiom vs.core/num-max"] [3 :let "core" [4 :call "eve.thread.pool/warm-minimum" [5 :var "opts"]] [6 :let "opts'1" [7 :any "no-axiom assoc"] [8 :let "vec__0" [9 :call "eve.thread.pool/new-pool" [10 :var "kind"] [11 :any "no-axiom vs.core/num-max"] [12 :var "opts'1"]] [13 :let "p" [14 :any "no-axiom clojure.core/nth"] [15 :let "n'" [16 :any "no-axiom clojure.core/nth"] [17 :any "op do"]]]]]]]]
 cost none :any 2

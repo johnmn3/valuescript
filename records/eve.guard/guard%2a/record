@@ -44,7 +44,6 @@ leaf fn.1 16 "clo-b7a68420f5b37f74"
 leaf fn.1 17 "clo-9df10086630e621d"
 leaf fn.1 18 "try-runtime"
 inline eve.guard/Cell--vs-new
-type 1 [:all [t0 t1 t2] [] [:fn [[[:fn [[] t0]]] t0] [[[:or :nil t1] [:fn [[] t2]]] t2]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.guard/guard*" [] [1 :any "no typed core"]]
 cost none :any 1

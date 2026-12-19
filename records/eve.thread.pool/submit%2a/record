@@ -98,7 +98,6 @@ inline eve.thread.future/future-of
 inline eve.thread.pool/refuse-if-shut!
 inline eve.thread.pool/route-next!
 inline eve.thread.pool/work-of
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32] [[:Arith :add t3 t4 t5] [:Arith :mod t6 :long t7] [:Arith :mul :long t8 t9] [:Counted t10] [:Get t0 [:key :cell] t25] [:Get t0 [:key :mode] t26] [:Get t0 [:key :name] :string] [:Get t0 [:key :opts] t15] [:Get t0 [:key :state] [:atom t11]] [:Get t0 [:key :state] [:atom t13]] [:Get t0 [:key :state] [:atom t18]] [:Get t0 [:key :state] [:atom t20]] [:Get t0 [:key :state] [:atom t23]] [:Get t0 [:key :state] [:atom t27]] [:Get t11 :keyword t12] [:Get t11 [:key :door] t8] [:Get t11 [:key :live] t3] [:Get t11 [:key :pending-grow] t4] [:Get t11 [:key :state] t22] [:Get t13 [:key :door] t14] [:Get t15 [:key :forms] [:or :nil t16]] [:Get t15 [:key :max] t17] [:Get t15 [:key :retry] t19] [:Get t18 [:key :members] t10] [:Get t18 [:key :rr] t6] [:Get t2 [:key :retry] [:or :nil t28]] [:Get t20 [:key :state] t21] [:Get t23 [:key :told] t24] [:Join :nil [:tuple t11 t11] t29] [:Join t11 :nil [:or :nil t11]] [:Join t14 :boolean t30] [:Join t28 t19 t31] [:Num t12] [:Seqable t1 t32]] [:fn [[t0 :string t1 t2] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.pool/submit*" ["p" "f" "args" "opts"] [1 :any "op do"]]
 cost none :any 1

@@ -37,7 +37,6 @@ leaf fn 9 "\x02:off"
 leaf fn 10 "eve.bin/->bytes"
 inline eve.bin/host-bytes?
 inline eve.flat-io/chunk-bytes
-type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.bin/run" ["b"] [1 :let "c" [2 :any "no-axiom vs.core/rt-field"] [3 :let "hb" [4 :if [5 :any "no-axiom some?"] [6 :call "eve.flat-io/chunk-bytes" [7 :var "c"]] [8 :const nil]] [9 :if [10 :call "eve.bin/host-bytes?" [11 :var "hb"]] [12 :any "vector-items"] [13 :any "vector-items"]]]]]
 cost none :any 2

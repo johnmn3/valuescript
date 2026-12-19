@@ -29,7 +29,6 @@ leaf fn 3 "lookup-value"
 leaf fn 4 "vs.core/num-dec"
 leaf fn 5 "vs.core/num-mul"
 inline eve.deftype-proto.data/bitmap-byte-size
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t0 t5 t2] [:Arith :add t1 :long t6] [:Arith :add t3 :long t4] [:Arith :mul t7 :long t5] [:Arith :quot t4 :long t7] [:Arith :quot t6 :long t3]] [:fn [[t0 t1] t2]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.data/slab-desc-offset" ["bitmap-offset" "total-blocks"] [1 :op "+" ["raw" "raw"] [2 :var "bitmap-offset"] [3 :call "eve.deftype-proto.data/bitmap-byte-size" [4 :var "total-blocks"]]]]
 cost none :callee 3

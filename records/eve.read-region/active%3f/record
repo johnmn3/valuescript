@@ -23,7 +23,6 @@ leaf meta 15 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.read-region/*region*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "some?"
-type 1 [:fn [[] :boolean]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.read-region/active?" [] [1 :any "no-axiom some?"]]
 cost none :any 1

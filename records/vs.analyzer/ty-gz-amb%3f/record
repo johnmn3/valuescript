@@ -18,7 +18,6 @@ leaf fn 11 ":Call"
 leaf fn 12 "count"
 leaf fn 13 "vs.analyzer/ty-gz-lone?"
 inline vs.analyzer/ty-out-ix
-type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t0] [:Counted t3] [:Get t1 :none t4] [:Get t2 :none t3] [:Seqable t0 :none]] [:fn [[t0 t1 t2] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-gz-amb?" ["p" "vl" "occ"] [1 :let "h" [2 :any "no-axiom nth"] [3 :let "ix" [4 :call "vs.analyzer/ty-out-ix" [5 :var "h"]] [6 :if [7 :if [8 :any "no-axiom nil?"] [9 :const :other] [10 :any "no-axiom ="]] [11 :const :other] [12 :loop [["i" [13 :if [14 :any "no-axiom ="] [15 :const 2] [16 :const 1]]]] [17 :if [18 :any "no-axiom <"] [19 :if [20 :if [21 :any "no-axiom ="] [22 :const :other] [23 :call "vs.analyzer/ty-gz-lone?" [24 :any "no-axiom nth"] [25 :var "vl"] [26 :var "occ"]]] [27 :const :other] [28 :recur [29 :any "no-axiom +"]]] [30 :const :other]]]]]]]
 cost none :any 2

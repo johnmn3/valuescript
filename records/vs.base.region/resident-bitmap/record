@@ -19,7 +19,6 @@ leaf fn 12 "\x02:path"
 leaf fn 13 "vs.core/rt-kvmap-own"
 leaf fn 14 "ex-info"
 leaf fn 15 "throw-error"
-type 1 [:all [t0 t1 t2] [[:Arith :add t0 :long t1] [:Arith :quot t1 :long t2]] [:fn [[t0] [:any [:no-summary "mmap/load-i32"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.base.region/resident-bitmap" ["n"] [1 :call "vs.base.region/check!" [2 :const :other] [3 :const :other] [4 :call "vs.base.region/request!" [5 :any "op var"] [6 :const 0] [7 :const 0] [8 :var "n"] [9 :const 0] [10 :const nil] [11 :fn []]]]]
 cost none :any 5

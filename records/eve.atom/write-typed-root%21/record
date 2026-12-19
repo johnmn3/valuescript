@@ -68,7 +68,6 @@ inline eve.array/write-host-array!
 inline eve.deftype-proto.data/-backing-array
 inline eve.deftype-proto.data/-backing-subtype
 inline eve.encoding/host-array?
-type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3]] [:fn [[t0 [:or :nil t1]] [:any :apply-unknown]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.atom/write-typed-root!" ["sio" "v"] [1 :if [2 :call "eve.encoding/host-array?" [3 :var "v"]] [4 :call "eve.array/write-host-array!" [5 :var "sio"] [6 :var "v"]] [7 :if [8 :let "and__0" [9 :any "no-axiom not"] [10 :if [11 :var "and__0"] [12 :any "no-axiom satisfies?"] [13 :var "and__0"]]] [14 :call "eve.array/write-host-array!" [15 :var "sio"] [16 :call "eve.deftype-proto.data/-backing-array" [17 :var "v"]] [18 :call "eve.deftype-proto.data/-backing-subtype" [19 :var "v"]]] [20 :const nil]]]]
 cost none :callee 4

@@ -2,7 +2,7 @@ vs-record 1
 name clo-94721b1cf56b32b1
 source src/java/util/concurrent/CompletableFuture.vs
 span sha256:f9fcf8c211053fcf424fa8e36a5356abafa2d84020969be8c1ad3a7c6b92d61e 469
-module clo-94721b1cf56b32b1 clo-94721b1cf56b32b1.wasm sha256:5a3d4d9b23632d70b6c17247dde401f6bd42243a677e0651d2be01adef2490c0 2655 kind=1 cid=clo-94721b1cf56b32b1 capc=3 argc=0 arity=67
+module clo-94721b1cf56b32b1 clo-94721b1cf56b32b1.wasm sha256:5a3d4d9b23632d70b6c17247dde401f6bd42243a677e0651d2be01adef2490c0 2655 kind=1 arity=67
 leaf clo-94721b1cf56b32b1 0 "Thread/sleep"
 leaf clo-94721b1cf56b32b1 1 "fn?"
 leaf clo-94721b1cf56b32b1 2 "map?"
@@ -34,4 +34,4 @@ leaf clo-94721b1cf56b32b1 27 " cannot be cast to class java.util.concurrent.Call
 leaf clo-94721b1cf56b32b1 28 "java.lang.ClassCastException"
 leaf clo-94721b1cf56b32b1 29 "execute"
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -6,7 +6,6 @@ order 1000000
 module fn fn.wasm sha256:3acaa45716a059f940af186697b9d2b0eddc4723e2d3951efc220dfc33a4a5d8 491 kind=1 arity=65
 leaf fn 0 "eve.mem/IFreshRegion--vs-t--fresh?"
 leaf fn 1 "vs.core/rt-ptc-call1"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:open-protocol "eve.mem/IFreshRegion"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.mem/-fresh?" ["this"] [1 :any "no-axiom vs.core/rt-ptc-call1"]]
 cost none :any 1

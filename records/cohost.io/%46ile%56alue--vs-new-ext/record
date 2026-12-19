@@ -3,15 +3,15 @@ name cohost.io/FileValue--vs-new-ext
 source vendor/cohost/src/cohost/io.cljc
 span sha256:2bd4fa1fcf2457ae0c747ad5c1a7ed4e9e971b71396b1d0dce359d76c7927a04 144
 order 1000000
-module fn fn.wasm sha256:3225730705783555f61762ae56eb6f0c47527bde52c2c4d9e95e7836c82dbd83 863 kind=1 arity=68
+module fn fn.wasm sha256:4f7defd52f70707d0a13b687cd10f990d56648b6b0a06ad0353c94bb8825277e 784 kind=1 arity=68
 leaf fn 0 "cohost.io/FileValue--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay-1908471581"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
 leaf fn 4 "vs.core/rt-struct-set-mut"
 leaf fn 5 "vs.core/prog-h-rec-ext"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.io/FileValue--vs-new-ext" ["path" "parent" "m__vsrec" "e__vsrec"] [1 :any "no-axiom vs.core/prog-h-rec-ext"]]
 cost none :any 1
 layout value collection
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

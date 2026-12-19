@@ -2,7 +2,7 @@ vs-record 1
 name clo-27ed0a1e9620d067
 source src/java/util/concurrent/atomic/AtomicLong.vs
 span sha256:ee4beda505197f12ec539a0a6a525e9dc082a7c807181fb768ed62b8f7a975eb 375
-module clo-27ed0a1e9620d067 clo-27ed0a1e9620d067.wasm sha256:28c78a71e457fa20dd217517461fb780e4e3863a0e9f85ed749355c39089dfef 550 kind=1 cid=clo-27ed0a1e9620d067 capc=0 argc=0 arity=64
+module clo-27ed0a1e9620d067 clo-27ed0a1e9620d067.wasm sha256:28c78a71e457fa20dd217517461fb780e4e3863a0e9f85ed749355c39089dfef 550 kind=1 arity=64
 leaf clo-27ed0a1e9620d067 0 "\x02:value"
 leaf clo-27ed0a1e9620d067 1 "atom"
 leaf clo-27ed0a1e9620d067 2 "vs.core/rt-kvmap-own"
@@ -10,4 +10,4 @@ leaf clo-27ed0a1e9620d067 3 "\x02:vs-type"
 leaf clo-27ed0a1e9620d067 4 "java.util.concurrent.atomic.AtomicLong"
 leaf clo-27ed0a1e9620d067 5 "assoc"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

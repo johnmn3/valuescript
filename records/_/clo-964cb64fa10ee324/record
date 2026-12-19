@@ -2,7 +2,7 @@ vs-record 1
 name clo-964cb64fa10ee324
 source src/java/util/TreeMap.vs
 span sha256:3a1e8997837b64063abb40a483b073ff0872a147c56a3e13103d80a1eb1bbd8b 2407
-module clo-964cb64fa10ee324 clo-964cb64fa10ee324.wasm sha256:395cdd6ff57bd307ec9e61e4a7ed202c9197b5a2e197115edefda8f3b96504c9 763 kind=1 cid=clo-964cb64fa10ee324 capc=0 argc=0 arity=64
+module clo-964cb64fa10ee324 clo-964cb64fa10ee324.wasm sha256:395cdd6ff57bd307ec9e61e4a7ed202c9197b5a2e197115edefda8f3b96504c9 763 kind=1 arity=64
 leaf clo-964cb64fa10ee324 0 "\x02:state"
 leaf clo-964cb64fa10ee324 1 "\x02:sorted"
 leaf clo-964cb64fa10ee324 2 "\x02:cmp"
@@ -17,4 +17,4 @@ leaf clo-964cb64fa10ee324 10 "\x02:vs-type"
 leaf clo-964cb64fa10ee324 11 "java.util.TreeMap"
 leaf clo-964cb64fa10ee324 12 "assoc"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

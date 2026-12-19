@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-door-x
 source src/vs/wasm/backend.vs
 span sha256:7ccce712a773cb9592f78dd5b3f0f1a4ff1ef605113af40b6e57bc5f8c9831e9 1035
-module fn fn.wasm sha256:35fdab58dd4853c0574b618085d182f16f7147d245bed2e768983d10f23700ca 1389 kind=1
+module fn fn.wasm sha256:afd5515378dc8b69126492dcf77e3849aa378bac637986d1682fb6b602ad1741 1484 kind=1
 leaf fn 0 "l"
 leaf fn 1 "str"
 leaf fn 2 "vs.reader-host/sym"
@@ -25,8 +25,9 @@ leaf fn 18 "long"
 leaf fn 19 "\x01wasm\x00f64-convert-i64"
 leaf fn 20 "vs.compiler-utils/dsl-list2"
 leaf fn 21 "vs.compiler-utils/dsl-list6"
+leaf fn 22 "vs.core/rt-lng-bits"
 inline vs.wasm.backend/lsym
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :long [:any [:no-summary "vs.jit-wasm/w5-mmap-scratch"]] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+typed 0 any,any,any,long,any,any>any fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-door-x" ["cx" "x" "env" "vt" "ti" "door"] [1 :let "t" [2 :call "vs.wasm.backend/lsym" [3 :var "ti"]] [4 :let "old" [5 :call "vs.jit-wasm/w5-door-begin!" [6 :var "x"] [7 :var "vt"]] [8 :let "xf" [9 :call "vs.compiler-utils/pair-form" [10 :call "vs.wasm.backend/d-emit-as-boxed" [11 :var "cx"] [12 :var "x"] [13 :var "env"] [14 :any "op var"]]] [15 :let "tp" [16 :call "vs.jit-wasm/w5-door-end!" [17 :var "old"]] [18 :let "body" [19 :call "vs.compiler-utils/dsl-list3" [20 :any "op quote"] [21 :call "vs.compiler-utils/dsl-list3" [22 :any "op quote"] [23 :var "t"] [24 :var "xf"]] [25 :var "door"]] [26 :if [27 :any "no-axiom nil?"] [28 :var "body"] [29 :let "lp" [30 :call "vs.wasm.backend/lsym" [31 :any "no-axiom nth"]] [32 :let "r" [33 :any "no-axiom nth"] [34 :call "vs.compiler-utils/dsl-list6" [35 :any "op quote"] [36 :const :other] [37 :if [38 :any "no-axiom ="] [39 :const :other] [40 :const :other]] [41 :any "no-axiom nth"] [42 :var "body"] [43 :if [44 :let "and__0" [45 :any "no-axiom ="] [46 :if [47 :var "and__0"] [48 :any "no-axiom ="] [49 :var "and__0"]]] [50 :call "vs.compiler-utils/dsl-list2" [51 :any "op quote"] [52 :var "lp"]] [53 :var "lp"]]]]]]]]]]]]
 cost none :callee 2

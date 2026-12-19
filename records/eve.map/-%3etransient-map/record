@@ -55,7 +55,6 @@ leaf fn 29 "\x02:sio"
 leaf fn 30 "\x02:pending"
 leaf fn 31 "vs.core/rt-kvmap-own"
 leaf fn 32 "vs.core/rt-typed-t"
-type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/rt-typed-t"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.map/->transient-map" ["m"] [1 :let "sio" [2 :call "eve.deftype-proto.alloc/transient-scope" [3 :call "eve.deftype-proto.data/-eve-sio" [4 :var "m"]]] [5 :call "eve.map/->TransientEveHashMap" [6 :call "eve.map/hash-map-from-header" [7 :var "sio"] [8 :call "eve.deftype-proto.data/-root-header-off" [9 :var "m"]]] [10 :var "sio"] [11 :if [12 :any "no-axiom vs.core/num-zero?"] [13 :any "no-axiom clojure.core/transient"] [14 :const nil]]]]]
 cost none :callee 3

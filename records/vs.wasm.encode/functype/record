@@ -30,7 +30,6 @@ leaf fn 23 "vs.wasm.encode/__vs-rt-strput"
 inline vs.wasm.encode/bcat
 inline vs.wasm.encode/od-byte-str
 inline vs.wasm.encode/vt
-type 1 [:all [t0 t1 t2] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t2] [:Seqable t0 [:or :nil t1]]] [:fn [[t0] [:any [:no-summary "vs.wasm.encode/__vs-rt-strleaf"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.encode/functype" ["sig"] [1 :let "r" [2 :any "no-axiom nth"] [3 :call "vs.wasm.encode/bcat" [4 :any "vector-items"]]]]
 cost none :any 2

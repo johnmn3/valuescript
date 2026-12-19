@@ -2,13 +2,14 @@ vs-record 1
 name vs.analyzer/cvw-sub-from
 source src/vs/analyzer.vs
 span sha256:1d1018f538b5d64a59e83d62621fd8dc77798882fec421a21365bfad3c6a5002 264
-module fn fn.wasm sha256:da3b79e6c9e4ae608b3b55c11638b68080254b3051da78fd937e941b9dd410e4 871 kind=1
+module fn fn.wasm sha256:53384e1192217cb6aea47a63ee92bf133742af9bab4a877f6a20c41a1464096b 969 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "js-nth"
 leaf fn 3 "vs.analyzer/cvw-sub"
 leaf fn 4 "vs.analyzer/reader-accum-push"
-type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[[:any [:no-summary "form-nth"]] :long t0 t1 t2 [:or :nil t3] [:or :nil t4]] [:any [:no-summary "vs.analyzer/reader-accum-new"]]]]]
+leaf fn 5 "vs.core/rt-lng-bits"
+typed 0 any,long,any,any,any,any,any>any fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/cvw-sub-from" ["f" "from" "r" "sh" "temps" "scope" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 0]] ["a" [5 :call "vs.analyzer/reader-accum-new"]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :any "no-axiom +"] [10 :call "vs.analyzer/reader-accum-push" [11 :var "a"] [12 :if [13 :any "no-axiom <"] [14 :any "no-axiom form-nth"] [15 :call "vs.analyzer/cvw-sub" [16 :any "no-axiom form-nth"] [17 :var "r"] [18 :var "sh"] [19 :var "temps"] [20 :var "scope"] [21 :var "ns"]]]]] [22 :var "a"]]]]]
 cost none :any 2

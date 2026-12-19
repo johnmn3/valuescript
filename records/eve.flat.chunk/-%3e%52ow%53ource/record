@@ -10,7 +10,6 @@ leaf fn 2 "\x02:vs-lay--1724047067"
 leaf fn 3 "vs.core/rt-struct-alloc-t"
 leaf fn 4 "vs.core/rt-struct-set-mut"
 leaf fn 5 "vs.core/num-long"
-type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/->RowSource" ["ctx" "off" "row" "fcols"] [1 :call "eve.flat.chunk/RowSource--vs-new" [2 :var "ctx"] [3 :var "off"] [4 :var "row"] [5 :var "fcols"]]]
 cost none :callee 1

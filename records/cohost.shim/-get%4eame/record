@@ -89,8 +89,8 @@ inline cohost.shim/cast-message
 inline cohost.shim/class-token?
 inline cohost.shim/coll?*
 inline cohost.shim/file-name-of
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.shim/-getName" ["x"] [1 :if [2 :call "cohost.io/is?" [3 :const :other] [4 :var "x"]] [5 :call "cohost.shim/file-name-of" [6 :call "cohost.io/file-path" [7 :var "x"]]] [8 :if [9 :let "callee__v" [10 :any "op var"] [11 :any "op call"]] [12 :any "op throw"] [13 :if [14 :let "and__0" [15 :call "cohost.shim/class-token?" [16 :var "x"]] [17 :if [18 :var "and__0"] [19 :any "no-axiom namespace"] [20 :var "and__0"]]] [21 :any "no-axiom str"] [22 :if [23 :let "callee__v'1" [24 :any "op var"] [25 :any "op call"]] [26 :call "cohost.adapter/ns-name*" [27 :var "x"]] [28 :if [29 :any "no-axiom symbol?"] [30 :any "no-axiom name"] [31 :if [32 :any "no-axiom keyword?"] [33 :any "no-axiom name"] [34 :if [35 :any "no-axiom nil?"] [36 :any "op throw"] [37 :if [38 :let "or__0" [39 :any "no-axiom string?"] [40 :if [41 :var "or__0"] [42 :var "or__0"] [43 :let "or__1" [44 :any "no-axiom number?"] [45 :if [46 :var "or__1"] [47 :var "or__1"] [48 :let "or__2" [49 :any "no-axiom boolean?"] [50 :if [51 :var "or__2"] [52 :var "or__2"] [53 :call "cohost.shim/coll?*" [54 :var "x"]]]]]]]] [55 :any "op throw"] [56 :if [57 :let "n" [58 :any "no-axiom str"] [59 :let "and__0'1" [60 :any "no-axiom vs.core/num-ge"] [61 :if [62 :var "and__0'1"] [63 :let "and__1" [64 :any "no-axiom vs.core/num-equals"] [65 :if [66 :var "and__1"] [67 :any "no-axiom not"] [68 :var "and__1"]]] [69 :var "and__0'1"]]]] [70 :any "no-axiom vs.core/rt-text-subs2"] [71 :any "no-axiom str"]]]]]]]]]]]
 cost none :callee 2
 layout value
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

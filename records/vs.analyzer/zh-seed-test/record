@@ -16,7 +16,6 @@ leaf fn 9 "meta"
 leaf fn 10 "vs.analyzer/accumulator-4"
 inline vs.analyzer/zh-l
 inline vs.analyzer/zh-sym
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/zh-seed-test" ["init"] [1 :call "vs.analyzer/zh-l" [2 :call "vs.analyzer/accumulator-4" [3 :call "vs.reader-host/sym" [4 :const :other] [5 :const nil]] [6 :call "vs.analyzer/zh-l" [7 :call "vs.analyzer/accumulator-2" [8 :call "vs.analyzer/zh-sym" [9 :const :other]] [10 :var "init"]]] [11 :const :other] [12 :call "vs.analyzer/zh-l" [13 :call "vs.analyzer/accumulator-4" [14 :call "vs.reader-host/sym" [15 :const :other] [16 :const nil]] [17 :call "vs.analyzer/zh-l" [18 :call "vs.analyzer/accumulator-2" [19 :call "vs.analyzer/zh-sym" [20 :const :other]] [21 :var "init"]]] [22 :call "vs.analyzer/zh-l" [23 :call "vs.analyzer/accumulator-4" [24 :call "vs.reader-host/sym" [25 :const :other] [26 :const nil]] [27 :call "vs.analyzer/zh-l" [28 :call "vs.analyzer/accumulator-2" [29 :call "vs.analyzer/zh-sym" [30 :const :other]] [31 :var "init"]]] [32 :const :other] [33 :call "vs.analyzer/zh-l" [34 :call "vs.analyzer/accumulator-2" [35 :call "vs.analyzer/zh-sym" [36 :const :other]] [37 :call "vs.analyzer/zh-l" [38 :call "vs.analyzer/accumulator-2" [39 :call "vs.analyzer/zh-sym" [40 :const :other]] [41 :var "init"]]]]]]] [42 :const :other]]]]]]
 cost none :callee 3

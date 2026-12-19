@@ -25,7 +25,6 @@ leaf fn 1 "lookup-value"
 leaf fn 2 "eve.jlog/STRIPE_STRIDE"
 leaf fn 3 "vs.core/num-mul"
 leaf fn 4 "vs.core/num-add"
-type 1 [:all [t0 t1 t2] [[:Arith :add :long t2 t1] [:Arith :mul :long t0 t2]] [:fn [[t0] t1]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.jlog/tail-off" ["k"] [1 :op "+" ["raw" "raw"] [2 :any "op var"] [3 :op "*" ["raw" "raw"] [4 :any "op var"] [5 :var "k"]]]]
 cost none :any 2

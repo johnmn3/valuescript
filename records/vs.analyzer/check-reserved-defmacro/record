@@ -7,7 +7,6 @@ leaf fn 0 "form-count"
 leaf fn 1 "greater-than"
 leaf fn 2 "js-nth"
 leaf fn 3 "vs.analyzer/check-reserved-name"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/check-reserved-defmacro" ["form" "nsCtx"] [1 :if [2 :let "and__0" [3 :any "no-axiom >"] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :any "no-axiom reader-symbol?"] [8 :if [9 :var "and__1"] [10 :any "no-axiom not"] [11 :var "and__1"]]] [12 :var "and__0"]]] [13 :call "vs.analyzer/check-reserved-name" [14 :var "nsCtx"] [15 :any "no-axiom reader-symbol-name"]] [16 :const nil]]]
 cost none :any 3

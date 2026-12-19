@@ -81,7 +81,6 @@ leaf fn.1 52 "vs.core/prog-h-state-swap-stmt2"
 leaf fn.1 53 "eve.thread.cell/register-threads!"
 inline eve.thread.pool/creator!
 inline eve.thread.pool/thread-opts
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Get t2 [:key :entry] [:or :nil t3]] [:Get t2 [:key :name] [:or :nil t4]] [:Join t3 :string t6] [:Join t4 :keyword t5]] [:fn [[t0] :nil] [[t1 t2] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.pool/scheduled-pool" [] [1 :any "no typed core"]]
 cost none :any 1

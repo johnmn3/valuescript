@@ -3,7 +3,7 @@ name cohost.io/fast-pr-on!
 source vendor/cohost/src/cohost/io.cljc
 span sha256:2dfd8e7ddd389c35e23a4180970a666ce55302eaa7fd16bdf13008dc6271cb5b 3328
 module meta meta.wasm sha256:21fffe92d5fafffb330d44ded253b8394950c70e934bab076016ab9b11eee58e 1514 kind=0
-module fn fn.wasm sha256:52463f30e8e3ae8e151052fd6c5057d557edb4b35436c34fe37b7c003d3a98fc 868 kind=1 arity=72
+module fn fn.wasm sha256:6bb58ad68b4c0832f9e558c55d84ccdc4685910b96cc79d11b6ad30f0145661b 733 kind=1 arity=72
 leaf meta 0 "cohost.io/fast-pr-on!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,8 +28,8 @@ leaf meta 20 "list"
 leaf meta 21 "zipmap"
 leaf meta 22 "merge"
 leaf meta 23 "vs.core/prog-h-def-meta!"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.io/fast-pr-on!" ["x" "w" "print-level" "print-length" "print-namespace-maps" "print-meta" "print-readably" "fallback"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

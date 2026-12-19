@@ -19,7 +19,6 @@ leaf fn 12 "values-equal"
 leaf fn 13 "vs.core/rt-vec-lit"
 inline vs.wasm.encode/kernel-fn-ret
 inline vs.wasm.encode/vec-of
-type 1 [:all [t0] [] [:fn [[t0] [:tuple [:vec [:any [:no-summary "vs.form-runtime/formNth"]]] [:any :ambiguous]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.encode/defn-sig" ["d"] [1 :any "vector-items"]]
 cost none :any 1

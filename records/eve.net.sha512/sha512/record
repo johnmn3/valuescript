@@ -24,7 +24,6 @@ leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.sha512/H0"
 leaf fn 1 "lookup-value"
 leaf fn 2 "eve.net.sha512/digest"
-type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 t1]] [:fn [[t0] [:vec [:any [:no-instance :Num ":nil"]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.sha512/sha512" ["bs"] [1 :call "eve.net.sha512/digest" [2 :any "op var"] [3 :var "bs"]]]
 cost none :any 2

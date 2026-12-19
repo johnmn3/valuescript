@@ -25,7 +25,6 @@ leaf fn 18 "throw-error"
 leaf fn 19 "vs.compiler-utils/dsl-list2"
 inline vs.wasm.encode/refuse!
 inline vs.wasm.encode/st-mx
-type 1 [:all [t0 t1] [] [:fn [[t0 t1 :string :string] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.encode/mx-row" ["st" "k" "sym" "what"] [1 :let "rs" [2 :call "vs.compiler-utils/form-nth" [3 :call "vs.wasm.encode/st-mx" [4 :var "st"]] [5 :var "k"]] [6 :let "i" [7 :loop [["i'1" [8 :const 0]]] [9 :if [10 :any "no-axiom >="] [11 :const -1] [12 :if [13 :any "no-axiom ="] [14 :var "i'1"] [15 :recur [16 :any "no-axiom inc"]]]]] [17 :if [18 :any "no-axiom <"] [19 :call "vs.wasm.encode/refuse!" [20 :any "no-axiom str"]] [21 :call "vs.compiler-utils/dsl-list2" [22 :var "i"] [23 :call "vs.compiler-utils/form-nth" [24 :var "rs"] [25 :var "i"]]]]]]]
 cost none :callee 3

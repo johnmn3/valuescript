@@ -4,7 +4,6 @@ source src/vs/analyzer.vs
 span sha256:53adac41c5a324796733c6855575cdb1a559368e13340d415d9a8bc8e337d665 40
 module fn fn.wasm sha256:3e18a443d88bb75906956080f43f82ca7914fda3fc2666c9b6ac28e66397a6db 370 kind=1
 leaf fn 0 "js-nth"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "form-nth"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/wit-token-text" ["t"] [1 :any "no-axiom form-nth"]]
 cost none :any 1

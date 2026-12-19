@@ -43,7 +43,6 @@ leaf fn 16 "eve.tally/refs"
 leaf fn 17 "into"
 leaf fn 18 "vs.core/num-long"
 inline eve.tally/live?
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4] [:Conj t5 [:any :ambiguous] t6] [:Join [:tuple [:tuple t1 t2]] t7 [:or :nil t5]] [:Join t6 t5 t7] [:Seqable [:or :nil t5] t9] [:Seqable [:or :nil t8] t10] [:Seqable t5 t8]] [:fn [[t0 t1 t2] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.tally/hold!" ["sio" "off" "kind"] [1 :if [2 :call "eve.tally/live?" [3 :var "off"]] [4 :loop [["work" [5 :any "vector-items"]]] [6 :if [7 :any "no-axiom seq"] [8 :let "vec__0" [9 :any "no-axiom peek"] [10 :let "o" [11 :any "no-axiom clojure.core/nth"] [12 :let "k" [13 :any "no-axiom clojure.core/nth"] [14 :let "work'1" [15 :any "no-axiom pop"] [16 :let "leaf?" [17 :any "no-axiom not"] [18 :let "r" [19 :call "eve.tally/hold-one!" [20 :var "sio"] [21 :var "o"] [22 :var "leaf?"]] [23 :recur [24 :if [25 :let "and__0" [26 :any "no-axiom not"] [27 :if [28 :var "and__0"] [29 :let "or__0" [30 :op "identical?" ["any" "any"] [31 :var "r"] [32 :const :other]] [33 :if [34 :var "or__0"] [35 :var "or__0"] [36 :op "identical?" ["any" "any"] [37 :var "r"] [38 :const :other]]]] [39 :var "and__0"]]] [40 :any "no-axiom into"] [41 :var "work'1"]]]]]]]]] [42 :const nil]]] [43 :const nil]]]
 cost none :callee 2

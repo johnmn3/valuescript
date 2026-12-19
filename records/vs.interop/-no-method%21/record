@@ -17,7 +17,6 @@ leaf fn 10 "throw-error"
 leaf fn 11 "No matching method "
 leaf fn 12 " found taking "
 leaf fn 13 " args for class "
-type 1 [:all [t0] [[:Counted t0]] [:fn [[:string :string t0] :none]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.interop/-no-method!" ["mname" "cn" "args"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.interop/throw!" [4 :const :other] [5 :any "no-axiom str"]] [6 :call "vs.interop/throw!" [7 :const :other] [8 :any "no-axiom str"]]]]
 cost none :any 2

@@ -2,7 +2,7 @@ vs-record 1
 name clo-a130560da3dc78df
 source vendor/cohost/src/cohost/adapter.cljc
 span sha256:1dd2a489b0de4d912b2681aec8fb63bace896e9bd6f14e1766aa168f49e7a699 1841
-module clo-a130560da3dc78df clo-a130560da3dc78df.wasm sha256:032414dc4e574bcb1052b2afa872f4cfb989045a855b9005186d3d7fc0bda1b5 3393 kind=1 cid=clo-a130560da3dc78df capc=4 argc=1 arity=69
+module clo-a130560da3dc78df clo-a130560da3dc78df.wasm sha256:16c31b7854af7407601d2ad8a0c79f135d8d6df78f7cadbb65bdf40ff18c68b4 3300 kind=1 cid=clo-a130560da3dc78df capc=4 argc=1 arity=69
 leaf clo-a130560da3dc78df 0 "\x02:read"
 leaf clo-a130560da3dc78df 1 "deref"
 leaf clo-a130560da3dc78df 2 "identical?"
@@ -36,4 +36,4 @@ leaf clo-a130560da3dc78df 29 "\x02:clojure.error/line"
 leaf clo-a130560da3dc78df 30 "\x02:clojure.error/column"
 leaf clo-a130560da3dc78df 31 "throw-error"
 layout value collection
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

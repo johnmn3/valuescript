@@ -21,7 +21,6 @@ leaf fn 14 "str"
 leaf fn 15 " is in unnamed module of loader 'app'; java.lang.Number is in module java.base of loader 'bootstrap')"
 leaf fn 16 "java.lang.ClassCastException"
 leaf fn 17 "quot"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :mul t3 t4 t2] [:Arith :quot [:or :nil t0] :long t3] [:Arith :quot [:or :nil t1] :long t4]] [:fn [[[:or :nil t0] [:or :nil t1]] t2]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.Math/multiplyFull" ["x" "y"] [1 :call "java.lang.StrictMath/multiplyFull" [2 :var "x"] [3 :var "y"]]]
 cost none :callee 1

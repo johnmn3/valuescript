@@ -2,7 +2,7 @@ vs-record 1
 name clo-600078e9366a72f4
 source src/java/util/ArrayDeque.vs
 span sha256:09e2c68bf8f4103feff649b553c2b823b540bbc1bd4da3706c700969441c6f03 2149
-module clo-600078e9366a72f4 clo-600078e9366a72f4.wasm sha256:c615880cf415e11d6f4d58e4808664e8e4e6fe0d339a7424ac8e4f05ff9137ef 3615 kind=1 cid=clo-600078e9366a72f4 capc=0 argc=1 arity=65
+module clo-600078e9366a72f4 clo-600078e9366a72f4.wasm sha256:c615880cf415e11d6f4d58e4808664e8e4e6fe0d339a7424ac8e4f05ff9137ef 3615 kind=1 arity=65
 leaf clo-600078e9366a72f4 0 "number?"
 leaf clo-600078e9366a72f4 1 "\x02:state"
 leaf clo-600078e9366a72f4 2 "vec"
@@ -44,4 +44,4 @@ leaf clo-600078e9366a72f4 37 "reset!"
 leaf clo-600078e9366a72f4 38 "vs.core/rt-drop-own"
 leaf clo-600078e9366a72f4 39 "next"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

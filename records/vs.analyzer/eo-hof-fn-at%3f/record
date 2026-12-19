@@ -26,7 +26,6 @@ leaf fn 19 "some-fn"
 leaf fn 20 "completing"
 leaf fn 21 "vs.core/rt-lng-bits"
 leaf fn 22 "vs.core/num-double"
-type 1 [:all [t0 t1 t2 t3] [[:Arith :sub t2 :long t3]] [:fn [[t0 t1 t2] :boolean]]]
 typed 0 any,any,long>any fn$t0
 typed 1 any,any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103

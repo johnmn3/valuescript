@@ -47,7 +47,6 @@ leaf fn 22 "\x02:where"
 leaf fn 23 "vs.core/rt-kvmap-own"
 leaf fn 24 "vs.core/num-pos?"
 inline eve.net.bytes/bcount
-type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.bytes/nonempty?" ["x"] [1 :let "and__0" [2 :any "no-axiom some?"] [3 :if [4 :var "and__0"] [5 :any "no-axiom vs.core/num-pos?"] [6 :var "and__0"]]]]
 cost none :any 2

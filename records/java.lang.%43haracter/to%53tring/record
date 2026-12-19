@@ -6,7 +6,6 @@ module fn fn.wasm sha256:e72334edaab41d3aa4b3c66e8206f74b98ddc6fa793002bcaa32247
 leaf fn 0 "number?"
 leaf fn 1 "char"
 leaf fn 2 "str"
-type 1 [:all [t0] [] [:fn [[t0] :string]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.Character/toString" ["c"] [1 :if [2 :any "no-axiom number?"] [3 :any "no-axiom str"] [4 :any "no-axiom str"]]]
 cost none :any 2

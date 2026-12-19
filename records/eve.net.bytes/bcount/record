@@ -47,7 +47,6 @@ leaf fn 22 "\x02:where"
 leaf fn 23 "vs.core/rt-kvmap-own"
 inline eve.deftype-proto.serialize/bin-ops
 inline eve.net.bytes/need!
-type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0]] t1]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.bytes/bcount" ["b"] [1 :any "op call"]]
 cost none :any 1

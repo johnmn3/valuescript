@@ -2,9 +2,9 @@ vs-record 1
 name clo-a21b6077b4ad04a5
 source src/java/util/Optional.vs
 span sha256:c76ab74288c7a6b6a0ce97a26d3ef36bf13b3769e2fcc9c2791730013fe43e06 1825
-module clo-a21b6077b4ad04a5 clo-a21b6077b4ad04a5.wasm sha256:982853742450d68a9a4f719eb69664f18517e153bce10c24ddf1558d244aff61 464 kind=1 cid=clo-a21b6077b4ad04a5 capc=0 argc=1 arity=65
+module clo-a21b6077b4ad04a5 clo-a21b6077b4ad04a5.wasm sha256:982853742450d68a9a4f719eb69664f18517e153bce10c24ddf1558d244aff61 464 kind=1 arity=65
 leaf clo-a21b6077b4ad04a5 0 "\x02:present"
 leaf clo-a21b6077b4ad04a5 1 "get"
 leaf clo-a21b6077b4ad04a5 2 "true?"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

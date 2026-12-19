@@ -27,7 +27,6 @@ leaf fn 2 "vs.core/rt-nth-door"
 leaf fn 3 "vs.core/rt-same?"
 leaf fn 4 "vs.core/prog--nth--2"
 leaf fn 5 "vs.core/num-quot"
-type 1 [:all [t0 t1 t2] [[:Arith :quot t0 [:any [:no-summary "vs.core/prog--nth--2"]] t2]] [:fn [[t0 t1] t2]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.sha256/shr" ["x" "n"] [1 :op "quot" ["raw" "raw"] [2 :var "x"] [3 :let "r__gdf1996310720_0" [4 :any "no-axiom vs.core/rt-nth-door"] [5 :if [6 :any "no-axiom vs.core/rt-same?"] [7 :any "no-axiom vs.core/prog--nth--2"] [8 :var "r__gdf1996310720_0"]]]]]
 cost none :any 4

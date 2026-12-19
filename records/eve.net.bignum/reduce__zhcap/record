@@ -35,7 +35,6 @@ inline eve.net.bignum/inv16
 inline eve.net.bignum/odd?*
 inline eve.net.bignum/shl1
 inline eve.net.bignum/sub
-type 1 [:all [t0] [] t0]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.bignum/reduce__zhcap" [] [1 :any "no typed core"]]
 cost none :any 1

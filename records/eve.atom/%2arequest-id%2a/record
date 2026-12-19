@@ -20,7 +20,6 @@ leaf meta 10 "\x02:doc"
 leaf meta 11 "When bound to [client seq] (two i32s: the OPFS tier's follower server, applying a follower tab's compare-and-set),\x0a  the journaled commit a swap! wins carries it in its record (eve.jlog's request-id trailer), and anchors carry each\x0a  client's highest seq (applied-request-seq), so a request resent after the owner's tab went is applied once."
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
-type 1 :nil
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.atom/*request-id*" [] [1 :any "no typed core"]]
 cost none :any 1

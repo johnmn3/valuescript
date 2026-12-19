@@ -10,7 +10,6 @@ leaf fn 3 "aget"
 leaf fn 4 "nth"
 leaf fn 5 "quot"
 leaf fn 6 "java.util.zip.CRC32/-p32"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :add t2 t3 t5] [:Arith :mod t6 :long :long] [:Arith :quot t6 :long t7] [:Arith :sub :long t0 t8] [:Arith :sub :long t6 t4] [:Arith :sub t7 :long t9] [:Join t2 :long :long] [:Join t8 :long t6] [:Join t9 t7 :long]] [:fn [[t0 t1 t2 t3] t4]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.zip.CRC32/-walk" ["crc" "b" "off" "len"] [1 :let "end" [2 :any "no-axiom +"] [3 :loop [["c" [4 :any "no-axiom -"]] ["k" [5 :var "off"]]] [6 :if [7 :any "no-axiom <"] [8 :recur [9 :call "java.util.zip.CRC32/-xor" [10 :any "no-axiom nth"] [11 :any "no-axiom quot"]] [12 :any "no-axiom inc"]] [13 :any "no-axiom -"]]]]]
 cost none :any 2

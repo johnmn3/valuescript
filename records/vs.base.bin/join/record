@@ -15,7 +15,6 @@ leaf fn 8 "identity"
 leaf fn 9 "clo-dc141804c30ae274"
 leaf fn 10 "vs.core/rt-strleaf-done"
 leaf fn 11 "vs.core/rt-bin-of"
-type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:any [:no-summary "binary"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.base.bin/join" ["bs"] [1 :if [2 :any "no-axiom empty?"] [3 :any "no-axiom binary"] [4 :let "ps" [5 :any "no-axiom mapv"] [6 :let "out" [7 :call "vs.base.bin/__vs-rt-strleaf" [8 :any "no-axiom reduce"]] [9 :any "op do"]]]]]
 cost none :any 2

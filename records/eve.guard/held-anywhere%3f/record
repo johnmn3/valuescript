@@ -28,7 +28,6 @@ leaf fn 3 "vs.core/prog--get--2"
 leaf fn 4 "deref"
 leaf fn 5 "some"
 leaf fn 6 "\x02:parent"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Get t2 [:key :held] [:atom t3]] [:Get t2 [:key :parent] t4] [:Join t0 t4 [:or :nil t2]] [:Seqable t3 t5] [:Seqable t5 t6]] [:fn [[t0 t1] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.guard/held-anywhere?" ["ext" "k"] [1 :loop [["e" [2 :var "ext"]]] [3 :if [4 :any "no-axiom nil?"] [5 :const :other] [6 :if [7 :any "no-axiom some"] [8 :const :other] [9 :recur [10 :let "r__gdf1268704531_1" [11 :any "no-axiom vs.core/rt-get-door"] [12 :if [13 :any "no-axiom vs.core/rt-same?"] [14 :any "no-axiom vs.core/prog--get--2"] [15 :var "r__gdf1268704531_1"]]]]]]]]
 cost none :any 4

@@ -12,7 +12,6 @@ leaf fn 5 "vs.wasm.backend/callee"
 leaf fn 6 "vs.compiler-utils/dsl-list*"
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-emit-jstype-host-leg" ["cx" "node" "env"] [1 :call "vs.wasm.backend/dcall-form" [2 :var "cx"] [3 :call "vs.compiler-utils/dsl-list1" [4 :call "vs.wasm.backend/d-host-operand" [5 :var "cx"] [6 :call "vs.jit-wasm/call-arg" [7 :var "node"] [8 :const 0]] [9 :var "env"]]] [10 :call "vs.jit-wasm/-wcoff" [11 :var "node"]] [12 :call "vs.jit-wasm/wu-fi-d1"]]]
 cost none :callee 6

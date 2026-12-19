@@ -3,7 +3,6 @@ name vs.base.thread/mesh-pool-size*
 source src/vs/base/thread.vs
 span sha256:b7bd8f0a5c9e89ffdef614b9b11b205819e39f4bdd4daa5151942e947f3009b3 27
 module fn fn.wasm sha256:29e4a54995ae37df536c067cc3cda952aa78e9430d31f8ab52644230c0ae34f4 393 kind=1 arity=64
-type 1 [:fn [[] :long]]
 cost v1 resources=blocks,c15,sigma axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.base.thread/mesh-pool-size*" [] [1 :const 1]]
 cost lp c.1 0

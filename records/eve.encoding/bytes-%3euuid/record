@@ -31,7 +31,6 @@ leaf fn 8 "vs.core/rt-text-subs3"
 leaf fn 9 "-"
 leaf fn 10 "vs.core/rt-scat"
 leaf fn 11 "uuid"
-type 1 [:all [t0 t1] [[:Arith :add t1 :long :long]] [:fn [[t0 t1] [:any [:no-summary "uuid"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.encoding/bytes->uuid" ["b" "off"] [1 :let "hex" [2 :const :other] [3 :let "h" [4 :any "no-axiom apply"] [5 :any "no-axiom uuid"]]]]
 cost none :any 4

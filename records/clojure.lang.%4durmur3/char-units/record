@@ -18,7 +18,6 @@ leaf fn 11 "quot"
 leaf fn 12 "vs.core/split"
 leaf fn 13 "vs.core/prog-h-fold-site"
 leaf fn 14 "persistent!"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Counted t0] [:Join [:or :nil [:seq t2]] [:or :nil [:seq t3]] [:or :nil t4]] [:Seqable t0 t2] [:Seqable t4 t3]] [:fn [[t0] t1]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "clojure.lang.Murmur3/char-units" ["s"] [1 :any "no-axiom clojure.core/persistent!"]]
 cost none :any 1

@@ -4,7 +4,6 @@ source src/vs/analyzer.vs
 span sha256:a9f72730ebd3f72761f5e8327385fe86d9ea021c3f7e5ae5e1a8fa5d77a6e694 23
 module value value.wasm sha256:a358666c29e6d98f13151e7358d76b709ad8e6328ee63277c3f904b8df5d6d29 351 kind=2
 leaf value 0 "atom"
-type 1 [:atom :boolean]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/rtail" [] [1 :any "no typed core"]]
 cost none :any 1

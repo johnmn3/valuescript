@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-atom-meta-swap!
 source src/vs/core.vs
 span sha256:ab442a296eed25c0d58d405a58eedfd58abe25c37a6e6fab2af5aef46e677105 735
-module fn fn.wasm sha256:f6077f54a22d39575c5125885bbada4c0d66ba424ce3240d1a7b95d60cea479c 1590 kind=1
+module fn fn.wasm sha256:5972a966300c7aa955a443fbfb6c246e4232797dddb51bbb1a8a471cf63bd096 1682 kind=1
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "vs.core/-volatile?"
 leaf fn 2 "vs.core/rt-atom-peek"
@@ -20,9 +20,10 @@ leaf fn 13 "java.lang.IllegalStateException"
 leaf fn 14 "swap!: CAS retry cap (1000) exhausted"
 leaf fn 15 "vs.core/prog-h-throwable"
 leaf fn 16 "throw-error"
+leaf fn 17 "vs.core/rt-lng-bits"
 inline vs.core/-atom-or-volatile?
 inline vs.core/prog-h-state-cap-exhausted
-type 1 [:all [t0] [] [:fn [[[:any :call-any] [:fn [[t0 [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-cell-first"]]] [:any [:no-summary "vs.core/rt-passoc"]]]] :string [:any :call-any] :long] [:any [:no-summary "vs.core/rt-rethrow"]]]]]
+typed 0 any,any,any,any,long>any fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-atom-meta-swap!" ["a" "f" "x" "y" "n"] [1 :any "op do"]]
 cost none :any 1

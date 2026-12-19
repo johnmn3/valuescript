@@ -23,7 +23,6 @@ leaf fn 15 "containsKey"
 leaf fn 16 "vs.interop/invoke"
 leaf fn 17 "put"
 leaf fn 18 "size"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] :nil t3] [:Get [:or :nil t0] [:key :vs-type] t4] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :vs-type] t5] [:Get [:or :nil t2] :keyword :keyword] [:Get [:or :nil t2] [:key :vs-type] t6] [:Get [:or :nil t2] [:tuple [:any [:no-summary "vs.core/rt-field"]] [:any [:no-summary "vs.core/rt-field"]]] t7]] [:fn [[:nil [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any :apply-unknown]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/scan-map!" ["m" "counts" "shapes" "types"] [1 :any "op do"]]
 cost none :any 1

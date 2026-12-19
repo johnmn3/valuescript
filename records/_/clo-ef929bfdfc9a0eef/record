@@ -2,7 +2,7 @@ vs-record 1
 name clo-ef929bfdfc9a0eef
 source src/java/util/concurrent/CompletableFuture.vs
 span sha256:dab72fbac8d3613798a1ed7daa7978b6d11f1f4878dc69f5eb3cd18463cef55e 5637
-module clo-ef929bfdfc9a0eef clo-ef929bfdfc9a0eef.wasm sha256:0b45a67817d39dd6be09729fb6064c15814c0861138cc2b5d8f1a4f9799c31ea 453 kind=1 cid=clo-ef929bfdfc9a0eef capc=0 argc=0 arity=64
+module clo-ef929bfdfc9a0eef clo-ef929bfdfc9a0eef.wasm sha256:0b45a67817d39dd6be09729fb6064c15814c0861138cc2b5d8f1a4f9799c31ea 453 kind=1 arity=64
 leaf clo-ef929bfdfc9a0eef 0 "java.util.concurrent.CompletableFuture/-new-cf"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

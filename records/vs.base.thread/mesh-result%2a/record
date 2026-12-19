@@ -3,7 +3,6 @@ name vs.base.thread/mesh-result*
 source src/vs/base/thread.vs
 span sha256:e3123b57ae4b367873b09c6e1a13fc30f503aa3a6fd039c802a28e0f11b20fda 30
 module fn fn.wasm sha256:b5867d5df3d5e956eccf9ebe30c19df95ae78310e2fcf5eca9337ecbbd00b751 427 kind=1 arity=65
-type 1 [:all [t0] [] [:fn [[t0] :nil]]]
 cost v1 resources=blocks,c15,sigma axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.base.thread/mesh-result*" ["slot"] [1 :const nil]]
 cost lp c.1 0

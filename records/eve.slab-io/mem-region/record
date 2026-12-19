@@ -31,7 +31,6 @@ leaf fn 7 "eve.deftype-proto.alloc/-sio-mem-region"
 leaf fn 8 "vs.core/num-add"
 leaf fn 9 "mmap/i32"
 inline eve.slab-io/domain-ctx
-type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long t3]] [:fn [[t0 t1 t2] [:any [:open-protocol "eve.deftype-proto.alloc/ISlabRegion"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.slab-io/mem-region" ["s" "off" "f"] [1 :call "eve.deftype-proto.alloc/-sio-mem-region" [2 :call "eve.slab-io/domain-ctx" [3 :var "s"]] [4 :var "off"] [5 :var "f"]]]
 cost none :callee 2

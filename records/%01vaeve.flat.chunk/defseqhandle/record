@@ -2,51 +2,8 @@ vs-record 1
 name vaeve.flat.chunk/defseqhandle
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
-module meta meta.wasm sha256:d5c4d5a2549ef5014b1806c1d6705f3717d9a43d1b15bc6622b20243ce51068f 551 kind=0
-module meta.1 meta.1.wasm sha256:768e557149bad130b3b47c1465e3071ce2c98e90ce9414c4c51496f0949cf301 1134 kind=0
-module meta.2 meta.2.wasm sha256:d5c4d5a2549ef5014b1806c1d6705f3717d9a43d1b15bc6622b20243ce51068f 551 kind=0
-module meta.3 meta.3.wasm sha256:ec743f8746f478132cdc2f32cb1b13e913f652e97f8d2862cc2b8035dd1d22aa 462 kind=0
+order 1
 module fn fn.wasm sha256:fd86eecb7cb431857c381102235574c3b9fc0d3aa63253dd6825b7be0390b5cb 11972 kind=1 arity=71
-leaf meta 0 "\x01vaeve.flat.chunk/defseqhandle"
-leaf meta 1 "make-fn-value"
-leaf meta 2 "make-variadic-fn"
-leaf meta 3 "cons"
-leaf meta 4 "make-arity-fn"
-leaf meta.1 0 "eve.flat.chunk/defseqhandle"
-leaf meta.1 1 "vs.core/rt-var-of-fn"
-leaf meta.1 2 "\x02:ns"
-leaf meta.1 3 "eve.flat.chunk"
-leaf meta.1 4 "vs.core/rt-ns-of"
-leaf meta.1 5 "\x02:name"
-leaf meta.1 6 "\x01defseqhandle"
-leaf meta.1 7 "vs.core/rt-kvmap-own"
-leaf meta.1 8 "\x02:arglists"
-leaf meta.1 9 "\x01tname"
-leaf meta.1 10 "\x01fields"
-leaf meta.1 11 "\x01nthf"
-leaf meta.1 12 "\x01countf"
-leaf meta.1 13 "\x01seqf"
-leaf meta.1 14 "\x01repf"
-leaf meta.1 15 "\x01&"
-leaf meta.1 16 "\x02:keys"
-leaf meta.1 17 "\x01vector?"
-leaf meta.1 18 "\x01stack?"
-leaf meta.1 19 "\x01list?"
-leaf meta.1 20 "vs.core/rt-vec-lit"
-leaf meta.1 21 "zipmap"
-leaf meta.1 22 "list"
-leaf meta.1 23 "\x02:doc"
-leaf meta.1 24 "A sequential handle over the node at off. nthf/countf/seqf/repf are\x0a   fns of (ctx off) (nthf also takes i); flags pick the interfaces."
-leaf meta.1 25 "merge"
-leaf meta.1 26 "\x02:macro"
-leaf meta.1 27 "vs.core/prog-h-def-meta!"
-leaf meta.2 0 "\x01vaeve.flat.chunk/defseqhandle"
-leaf meta.2 1 "make-fn-value"
-leaf meta.2 2 "make-variadic-fn"
-leaf meta.2 3 "cons"
-leaf meta.2 4 "make-arity-fn"
-leaf meta.3 0 "eve.flat.chunk/defseqhandle"
-leaf meta.3 1 "vs.core/rt-var-of-fn"
 leaf fn 0 "nth"
 leaf fn 1 "nthrest"
 leaf fn 2 "seq"

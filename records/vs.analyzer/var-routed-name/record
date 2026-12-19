@@ -12,7 +12,6 @@ leaf fn 5 "clojure.core/"
 leaf fn 6 "str"
 leaf fn 7 "vs.analyzer/text-full-name"
 leaf fn 8 "vs.analyzer/num-full-name"
-type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:or :nil :string]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/var-routed-name" ["var-sym" "ns"] [1 :let "v-ns" [2 :any "no-axiom reader-symbol-ns"] [3 :let "nm" [4 :any "no-axiom reader-symbol-name"] [5 :if [6 :let "and__0" [7 :var "ns"] [8 :if [9 :var "and__0"] [10 :let "and__1" [11 :call "vs.analyzer/core-var?" [12 :var "nm"]] [13 :if [14 :var "and__1"] [15 :if [16 :var "v-ns"] [17 :any "no-axiom ="] [18 :any "no-axiom not"]] [19 :var "and__1"]]] [20 :var "and__0"]]] [21 :let "full" [22 :any "str of other than a text and a raw number"] [23 :let "r" [24 :call "vs.analyzer/num-full-name" [25 :var "ns"] [26 :call "vs.analyzer/text-full-name" [27 :var "ns"] [28 :var "full"]]] [29 :if [30 :any "no-axiom ="] [31 :const nil] [32 :var "r"]]]] [33 :const nil]]]]]
 cost none :any 2

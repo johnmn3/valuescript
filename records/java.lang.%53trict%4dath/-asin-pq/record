@@ -3,7 +3,6 @@ name java.lang.StrictMath/-asin-pq
 source src/java/lang/StrictMath.vs
 span sha256:0618d05161b003d5bd545e91232c3041d5b9c492085e230b523c2a0201c66cf3 517
 module fn fn.wasm sha256:b909b90ed9e79912b2ceea3ad79aa94ab4778e6403b350ffe55e1c5f4bab0276 937 kind=1 arity=65
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11] [[:Arith :add :double t11 t2] [:Arith :add :double t3 t4] [:Arith :add :double t5 t6] [:Arith :add :double t7 t8] [:Arith :add :double t9 t10] [:Arith :mul t0 :double t3] [:Arith :mul t0 t10 t1] [:Arith :mul t0 t2 t9] [:Arith :mul t0 t4 t5] [:Arith :mul t0 t6 t7] [:Arith :mul t0 t8 t11]] [:fn [[t0] [:tuple t1 t2]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.StrictMath/-asin-pq" ["t"] [1 :any "vector-items"]]
 cost none :any 1

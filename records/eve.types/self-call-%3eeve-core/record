@@ -61,7 +61,6 @@ leaf meta 10 "\x02:doc"
 leaf meta 11 "A method a body calls on its own instance, (.m this ...), and the eve.core protocol fn that answers it (the type has\x0a   no such method once translated)."
 leaf meta 12 "merge"
 leaf meta 13 "vs.core/prog-h-def-meta!"
-type 1 [:any [:refused "quote"]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.types/self-call->eve-core" [] [1 :any "no typed core"]]
 cost none :any 1

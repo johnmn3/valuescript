@@ -34,7 +34,6 @@ leaf fn 9 "vs.core/num-quot"
 leaf fn 10 "vs.core/num-add"
 leaf fn 11 "vs.core/num-sub"
 inline eve.hamt-util/pow2
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add t3 t4 t2] [:Arith :mod t5 :long t3] [:Arith :mul t0 [:any [:no-summary "vs.core/prog--nth--2"]] t5] [:Arith :quot t0 [:any [:no-summary "vs.core/prog--nth--2"]] t4] [:Arith :sub :long t1 t6]] [:fn [[t0 t1] t2]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.hamt-util/rotl32" ["x" "r"] [1 :op "+" ["raw" "raw"] [2 :any "no-axiom vs.core/num-mod"] [3 :op "quot" ["raw" "raw"] [4 :var "x"] [5 :call "eve.hamt-util/pow2" [6 :op "-" ["box" "box"] [7 :const 32] [8 :var "r"]]]]]]
 cost none :any 2

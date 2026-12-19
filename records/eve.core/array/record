@@ -38,7 +38,6 @@ leaf meta.1 9 "zipmap"
 leaf meta.1 10 "merge"
 leaf meta.1 11 "vs.core/prog-h-def-meta!"
 leaf fn 0 "object-array"
-type 1 [:all [t0] [] [:fn [[& t0] [:array t0]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.core/array" [] [1 :any "no typed core"]]
 cost none :any 1

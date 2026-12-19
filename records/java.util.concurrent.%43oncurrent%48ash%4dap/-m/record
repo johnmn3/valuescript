@@ -6,7 +6,6 @@ module fn fn.wasm sha256:f313ccf058086e96e9d147593cebdeb19ccde1aa0d533f0b8169d95
 leaf fn 0 "java.util.AbstractMap/-methods"
 leaf fn 1 "lookup-value"
 leaf fn 2 "get"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.concurrent.ConcurrentHashMap/-m" ["mname"] [1 :any "no-axiom get"]]
 cost none :any 1

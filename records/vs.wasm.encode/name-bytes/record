@@ -19,7 +19,6 @@ leaf fn 12 "vs.core/rt-vec-lit"
 leaf fn 13 "nth"
 inline vs.wasm.encode/ascii
 inline vs.wasm.encode/bcat
-type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.wasm.encode/__vs-rt-strleaf"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.encode/name-bytes" ["s"] [1 :call "vs.wasm.encode/bcat" [2 :any "vector-items"]]]
 cost none :any 2

@@ -49,7 +49,6 @@ leaf fn 23 "mmap/i32"
 leaf fn 24 "mmap/u8!"
 inline eve.codec/encode-value
 inline eve.vec/make-value-block!
-type 1 [:all [t0 t1 t2] [[:Arith :add [:or :nil t0] :long t1] [:Arith :add t1 :long t2]] [:fn [[[:or :nil t0] [:or :nil :ratio]] [:any :apply-unknown]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.vec/wrap-elem-block!" ["sio" "x"] [1 :call "eve.vec/make-value-block!" [2 :var "sio"] [3 :call "eve.codec/encode-value" [4 :var "sio"] [5 :var "x"]]]]
 cost none :callee 3

@@ -2,7 +2,7 @@ vs-record 1
 name clo-c80d111086e6b716
 source src/java/util/TreeSet.vs
 span sha256:214abf154225ae92f82033c9939e4c387e3b79f57ab6e5dd8f06b7fb82d53fcd 2120
-module clo-c80d111086e6b716 clo-c80d111086e6b716.wasm sha256:eb9284b6f3665d9814cbbd8e06ea6fc1d61de3c4cd88b32368602957b7f8582c 738 kind=1 cid=clo-c80d111086e6b716 capc=0 argc=1 arity=65
+module clo-c80d111086e6b716 clo-c80d111086e6b716.wasm sha256:eb9284b6f3665d9814cbbd8e06ea6fc1d61de3c4cd88b32368602957b7f8582c 738 kind=1 arity=65
 leaf clo-c80d111086e6b716 0 "peek"
 leaf clo-c80d111086e6b716 1 "lookup-value"
 leaf clo-c80d111086e6b716 2 "\x02:state"
@@ -13,4 +13,4 @@ leaf clo-c80d111086e6b716 6 "empty?"
 leaf clo-c80d111086e6b716 7 "first"
 leaf clo-c80d111086e6b716 8 "java.util.AbstractSet/-remove!"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

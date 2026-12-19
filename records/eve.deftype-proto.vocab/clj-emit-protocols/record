@@ -36,7 +36,6 @@ leaf fn 9 "clo-d070472a5faf9a65"
 leaf fn 10 "vs.core/prog-h-c9-site"
 leaf fn 11 "clo-aedcc46baa6bd9c6"
 leaf fn 12 "mapcat"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18] [[:Get t11 [:key :type-class] t12] [:Get t11 [:key :type-hint] t14] [:Get t2 :string t3] [:Get t3 [:key :cached?] t4] [:Get t3 [:key :mutability] t7] [:Get t3 [:key :name] t10] [:Get t3 [:key :offset] :string] [:Get t5 [:key :cached?] t6] [:Get t5 [:key :name] :string] [:Get t5 [:key :offset] :string] [:Get t8 [:key :mutability] t9] [:Get t8 [:key :type-class] t13] [:Get t8 [:key :type-hint] t15] [:Join [:map :keyword t16] t3 t11] [:Join [:map :keyword t17] t5 t8] [:Seqable t0 t18] [:Seqable t1 t5] [:Seqable t3 [:tuple :keyword t16]] [:Seqable t5 [:tuple :keyword t17]]] [:fn [[t0 t1 t2] [:seq [:any [:no-instance :Seqable "[:tuple [:or :nil :string]]"]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.vocab/clj-emit-protocols" ["parsed-protos" "fields" "field-map"] [1 :let "grouped" [2 :if [3 :op "identical?" ["any" "any"] [4 :any "no-axiom clojure.core/deref"] [5 :any "op var"]] [6 :let "b--vs-c9" [7 :var "parsed-protos"] [8 :any "no-axiom vs.core/prog-h-c9-site"]] [9 :any "op call"]] [10 :any "no-axiom mapcat"]]]
 cost none :any 4

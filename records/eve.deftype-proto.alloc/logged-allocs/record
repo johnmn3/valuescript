@@ -31,7 +31,6 @@ leaf fn 6 "vs.core/rt-slot-ref"
 leaf fn 7 "\x02:log"
 leaf fn 8 "vs.core/rt-field"
 leaf fn 9 "deref"
-type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.alloc/logged-allocs" ["sio"] [1 :if [2 :any "no-axiom vs.core/num-equals"] [3 :let "or__0" [4 :any "no-axiom deref"] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :op "vector" []]]] [9 :op "vector" []]]]
 cost none :any 2

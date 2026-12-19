@@ -38,7 +38,6 @@ leaf fn 15 "eve.mem/IMemRegion--vs-t--store-i32!"
 leaf fn 16 "vs.core/rt-ptc-call3"
 leaf fn 17 "eve.deftype-proto.data/OFFSET_WS_HEARTBEAT_HI"
 inline eve.atom/write-heartbeat!
-type 1 [:all [t0 t1 t2 t3] [[:Arith :mul t1 :long t2] [:Get t0 [:key :root-r] t3]] [:fn [[t0 t1] [:any [:open-protocol "eve.mem/IMemRegion"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.atom/update-heartbeat!" ["env" "slot-idx"] [1 :call "eve.atom/write-heartbeat!" [2 :let "r__gdf515928853_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf515928853_0"]]] [8 :var "slot-idx"]]]
 cost none :any 3

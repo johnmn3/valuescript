@@ -22,7 +22,6 @@ leaf fn 15 "apply"
 leaf fn 16 "identity"
 leaf fn 17 "count"
 leaf fn 18 "1"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :div t0 :long t1] [:Arith :mul t2 :long t3] [:Arith :quot t1 :long t4] [:Arith :sub t0 t3 t6] [:Arith :sub t4 :long t5] [:Join [:tuple [:any [:no-summary "vs.core/rt-litbits-hi"]] [:any [:no-summary "vs.core/rt-litbits-lo"]]] [:tuple t2 t6] t7] [:Join t5 t4 t2] [:Seqable t7 t8]] [:fn [[t0] :long]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.Integer/bitCount" ["x"] [1 :loop [["v" [2 :call "java.lang.Number/unsigned->string" [3 :var "x"] [4 :const 32] [5 :const 2]]] ["k" [6 :const 0]] ["c" [7 :const 0]]] [8 :if [9 :any "no-axiom ="] [10 :var "c"] [11 :recur [12 :var "v"] [13 :any "no-axiom +"] [14 :if [15 :any "no-axiom ="] [16 :any "no-axiom +"] [17 :var "c"]]]]]]
 cost none :callee 2

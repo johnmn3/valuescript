@@ -10,7 +10,6 @@ leaf fn 3 "vs.core/rt-kvmap-own"
 leaf fn 4 "\x02:vs-type"
 leaf fn 5 "clojure.lang.SeqIterator"
 leaf fn 6 "assoc"
-type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "clojure.lang.SeqIterator/iterator-of" ["coll"] [1 :call "vs.interop/new-object" [2 :const :other] [3 :any "no-axiom vs.core/rt-kvmap-own"]]]
 cost none :any 3

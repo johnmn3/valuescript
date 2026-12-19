@@ -3,7 +3,6 @@ name java.lang.StrictMath/-two-product
 source src/java/lang/StrictMath.vs
 span sha256:3e468dac5b8dd035b96941c9b8195bccbdf3866664182d85fbaa926763117af4 284
 module fn fn.wasm sha256:b7332248727f61dd24dec26bf743fb963ce995cb7aed7aebdc3d9fad69f4223c 903 kind=1 arity=66
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [[:Arith :add t4 [:any [:no-instance :Seqable "[:tuple t0 t1]"]] t5] [:Arith :add t5 [:any [:no-instance :Seqable "[:tuple t0 t1]"]] t6] [:Arith :add t6 [:any [:no-instance :Seqable "[:tuple t0 t1]"]] t3] [:Arith :mul :double t0 t7] [:Arith :mul :double t1 t8] [:Arith :mul t0 t1 t2] [:Arith :sub [:any [:no-instance :Seqable "[:tuple t0 t1]"]] t2 t4] [:Arith :sub t0 t10 t13] [:Arith :sub t1 t12 t14] [:Arith :sub t7 t0 t9] [:Arith :sub t7 t9 t10] [:Arith :sub t8 t1 t11] [:Arith :sub t8 t11 t12]] [:fn [[t0 t1] [:tuple t2 t3]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.StrictMath/-two-product" ["a" "b"] [1 :let "p" [2 :any "no-axiom *"] [3 :let "sa" [4 :call "java.lang.StrictMath/-split" [5 :var "a"]] [6 :let "sb" [7 :call "java.lang.StrictMath/-split" [8 :var "b"]] [9 :let "ah" [10 :any "no-axiom nth"] [11 :let "al" [12 :any "no-axiom nth"] [13 :let "bh" [14 :any "no-axiom nth"] [15 :let "bl" [16 :any "no-axiom nth"] [17 :let "lu__retf681490421_0" [18 :any "vector-items"] [19 :any "op do"]]]]]]]]]]
 cost none :any 2

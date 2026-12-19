@@ -2,7 +2,7 @@ vs-record 1
 name clo-17219664a2923e7b
 source src/java/util/MissingFormatWidthException.vs
 span sha256:98e527c6bfa76b9f3d1308b77c7bf44160bc260cca2fbc3a12c70a091eb77884 225
-module clo-17219664a2923e7b clo-17219664a2923e7b.wasm sha256:465a9235538ca71a3c34ca97e6e4483a21fd88e9eceb45b034f1fc30acf0070b 607 kind=1 cid=clo-17219664a2923e7b capc=0 argc=1 arity=65
+module clo-17219664a2923e7b clo-17219664a2923e7b.wasm sha256:465a9235538ca71a3c34ca97e6e4483a21fd88e9eceb45b034f1fc30acf0070b 607 kind=1 arity=65
 leaf clo-17219664a2923e7b 0 "\x02:vs-type"
 leaf clo-17219664a2923e7b 1 "java.util.MissingFormatWidthException"
 leaf clo-17219664a2923e7b 2 "\x02:message"
@@ -11,4 +11,4 @@ leaf clo-17219664a2923e7b 4 "vs.core/rt-kvmap-own"
 leaf clo-17219664a2923e7b 5 "\x02:formatSpecifier"
 leaf clo-17219664a2923e7b 6 "merge"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

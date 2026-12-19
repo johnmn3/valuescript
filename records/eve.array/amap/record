@@ -65,7 +65,6 @@ inline eve.array/aget
 inline eve.array/aset!
 inline eve.array/subtype->type-kw
 inline eve.core/count
-type 1 [:all [t0 t1] [] [:fn [[t0 [:fn [[[:or :nil :string] [:any [:open-protocol "eve.array/IEveArray"]]] t1]]] [:any :call-any]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.array/amap" ["arr" "f"] [1 :let "len" [2 :call "eve.core/count" [3 :var "arr"]] [4 :let "type-kw" [5 :call "eve.array/subtype->type-kw" [6 :call "eve.array/-subtype" [7 :var "arr"]]] [8 :let "result" [9 :call "eve.array/eve-array" [10 :var "type-kw"] [11 :var "len"]] [12 :any "op do"]]]]]
 cost none :callee 2

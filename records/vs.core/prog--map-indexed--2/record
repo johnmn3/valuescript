@@ -2,10 +2,9 @@ vs-record 1
 name vs.core/prog--map-indexed--2
 source src/vs/core.vs
 span sha256:664578c5d2d2afa547c279e7fe90517da40d4aebe5a6e039037f2fdaf1509877 71
-module fn fn.wasm sha256:67740c22b5e7c284fc65a7c78da809cf87a087add23b92bf21e67a64804f4a0e 391 kind=1
+module fn fn.wasm sha256:4270db0f72f8a060963106c4c50d28b044d58d6b19600d87ee833796af173c6e 414 kind=1
 leaf fn 0 "vs.core/prog-h-jview"
 leaf fn 1 "vs.core/prog-h-lzhof"
-type 1 [:all [t0] [[:Counted t0]] [:fn [[[:fn [[t0] [:any [:no-summary "vs.core/rt-vec0"]]]] [:any :call-any]] [:any [:no-summary "vs.core/frame-create"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--map-indexed--2" ["f" "c"] [1 :any "no-axiom vs.core/prog-h-lzhof"]]
 cost none :any 1

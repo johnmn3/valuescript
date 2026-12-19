@@ -3,7 +3,7 @@ name cohost.scan/with-source
 source vendor/cohost/src/cohost/scan.cljc
 span sha256:2e9ecd79d1c74399cd540e328bf93680580000351135b9084f5d0dfbb7e65597 580
 module meta meta.wasm sha256:1bea129f037da040c4dc16fc3f25d4f481076df691f1796ca86126766ba94908 1135 kind=0
-module fn fn.wasm sha256:39451e6cdeee82490e3a301d619db208f9dced7372ce44cd18491eb551c138eb 1367 kind=1 arity=68
+module fn fn.wasm sha256:d3a9dde5b426ff4a9510e92b134d7b6c5be14822c886f7e6a798d832464f5ce3 1288 kind=1 arity=68
 leaf meta 0 "cohost.scan/with-source"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -43,8 +43,8 @@ leaf fn 15 "vs.core/prog-h-state-swap-stmt3"
 leaf fn 16 "clo-0b0b7bb059ddcb62"
 leaf fn 17 "clo-e27ee6484da03acb"
 leaf fn 18 "try-runtime"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.scan/with-source" ["text" "spans" "path" "thunk"] [1 :let "info" [2 :any "no-axiom atom"] [3 :any "op do"]]]
 cost none :any 2
 layout value collection
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -7,7 +7,6 @@ leaf fn 0 "vs.analyzer/ty-sub"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.analyzer/ty-kn?"
-type 1 [:fn [[:none] :boolean]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-known?" ["t"] [1 :call "vs.analyzer/ty-kn?" [2 :any "no-axiom deref"] [3 :var "t"]]]
 cost none :any 2

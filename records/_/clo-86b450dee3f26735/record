@@ -2,7 +2,7 @@ vs-record 1
 name clo-86b450dee3f26735
 source src/java/util/DuplicateFormatFlagsException.vs
 span sha256:5ebe12a36744fc92f3e014a5cb090bf811ecf5b60fec688abc5e0e35438fc6ce 207
-module clo-86b450dee3f26735 clo-86b450dee3f26735.wasm sha256:b0f7efca1dd1912791d0328bc7b98ee0bbaeea55cbfefb965bb3eacf32854b80 644 kind=1 cid=clo-86b450dee3f26735 capc=0 argc=1 arity=65
+module clo-86b450dee3f26735 clo-86b450dee3f26735.wasm sha256:b0f7efca1dd1912791d0328bc7b98ee0bbaeea55cbfefb965bb3eacf32854b80 644 kind=1 arity=65
 leaf clo-86b450dee3f26735 0 "Flags = '"
 leaf clo-86b450dee3f26735 1 "'"
 leaf clo-86b450dee3f26735 2 "str"
@@ -14,4 +14,4 @@ leaf clo-86b450dee3f26735 7 "vs.core/rt-kvmap-own"
 leaf clo-86b450dee3f26735 8 "\x02:flags"
 leaf clo-86b450dee3f26735 9 "merge"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

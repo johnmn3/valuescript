@@ -26,7 +26,6 @@ leaf fn 1 "java.util.Date"
 leaf fn 2 "\x02:millis"
 leaf fn 3 "vs.core/num-long"
 leaf fn 4 "vs.core/rt-kvmap-own"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.encoding/ms->date" ["ms"] [1 :any "no-axiom vs.core/rt-kvmap-own"]]
 cost none :any 1

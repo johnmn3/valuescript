@@ -27,7 +27,6 @@ leaf fn 2 "lookup-value"
 leaf fn 3 "deref"
 leaf fn 4 "vs.core/rt-get-door"
 leaf fn 5 "vs.core/prog--get--2"
-type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.task/task-of" ["f"] [1 :if [2 :any "no-axiom symbol?"] [3 :var "f"] [4 :let "c__gdf467183960_0" [5 :any "no-axiom deref"] [6 :let "k__gdf467183960_0" [7 :var "f"] [8 :let "r__gdf467183960_0" [9 :any "no-axiom vs.core/rt-get-door"] [10 :if [11 :any "no-axiom vs.core/rt-same?"] [12 :any "no-axiom vs.core/prog--get--2"] [13 :var "r__gdf467183960_0"]]]]]]]
 cost none :any 2

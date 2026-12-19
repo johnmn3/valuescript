@@ -48,7 +48,6 @@ leaf fn 22 "vs.core/num-lt"
 inline eve.jlog/serial-
 inline eve.jlog/slot-off
 inline eve.mem/-write-bytes!
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20] [[:Arith :add t2 :long t3] [:Arith :add t4 :long t5] [:Arith :add t6 t7 t8] [:Arith :add t9 t10 t11] [:Arith :mul :long t12 t2] [:Arith :mul :long t13 t4] [:Arith :mul :long t3 t7] [:Arith :mul :long t5 t10] [:Get t0 [:key :mask] :long] [:Get t0 [:key :n] t16] [:Get t0 [:key :nonce] t17] [:Get t0 [:key :r] [:or :nil t18]] [:Get t14 [:key :data-off] t6] [:Get t14 [:key :n] t12] [:Get t15 [:key :data-off] t9] [:Get t15 [:key :n] t13] [:Join [:map :keyword t19] t0 t14] [:Join [:map :keyword t20] t0 t15] [:Seqable t0 [:tuple :keyword t19]] [:Seqable t0 [:tuple :keyword t20]]] [:fn [[t0 t1] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.jlog/void-from!" ["log" "next"] [1 :let "n__0" [2 :let "r__gdf2137078205_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf2137078205_0"]]] [8 :loop [["i" [9 :const 0]]] [10 :if [11 :op "<" ["raw" "raw"] [12 :var "i"] [13 :var "n__0"]] [14 :any "op do"] [15 :const nil]]]]]
 cost none :any 3

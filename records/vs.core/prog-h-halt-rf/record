@@ -30,7 +30,6 @@ leaf clo-81f96b54f04b0587 6 "vs.core/rt-call2"
 leaf clo-81f96b54f04b0587 7 "vs.core/rt-passoc"
 leaf clo-81f96b54f04b0587 8 "vs.core/frame-create"
 inline vs.core/prog--reduced--1
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-afn"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-halt-rf" ["pv" "rf"] [1 :let "h" [2 :any "vector-items"] [3 :any "no-axiom vs.core/rt-afn"]]]
 cost none :any 2

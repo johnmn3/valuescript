@@ -39,7 +39,6 @@ inline vs.analyzer/eo-fn-lit?
 inline vs.analyzer/eo-has?
 inline vs.analyzer/eo-label!
 inline vs.analyzer/eo-top-entry
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:any :ambiguous] :boolean] [:tuple :nil :long :boolean :long [:vec :none] :long [:vec :long] :string [:or :nil [:tuple]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-form-entry" ["form" "ns" "env" "free?"] [1 :any "op do"]]
 cost none :any 1

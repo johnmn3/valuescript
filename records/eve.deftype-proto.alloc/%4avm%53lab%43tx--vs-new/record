@@ -11,7 +11,6 @@ leaf fn 3 "\x02:vs-lay--1267614709"
 leaf fn 4 "vs.core/rt-struct-alloc-t"
 leaf fn 5 "vs.core/rt-struct-set-mut"
 leaf fn 6 "vs.core/num-long"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [] [:fn [[t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.alloc/JvmSlabCtx--vs-new" ["regions" "bitmap-regions" "data-offsets" "bitmap-offsets" "total-blocks" "block-sizes" "file-paths" "bitmap-paths" "max-blocks" "desc-regions" "desc-flags-regions" "desc-pointer-regions" "desc-offsets" "mem-budget" "segment-bytes"] [1 :let "s__" [2 :any "no-axiom vs.core/rt-struct-alloc-t"] [3 :any "op do"]]]
 cost none :any 2

@@ -30,7 +30,6 @@ leaf fn 5 "\x02:vs-lay--1679067756"
 leaf fn 6 "vs.core/rt-slot-ref"
 leaf fn 7 "\x02:inner"
 leaf fn 8 "vs.core/rt-field"
-type 1 [:all [t0] [] [:fn [[t0] t0]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.alloc/sio-root" ["sio"] [1 :if [2 :any "no-axiom vs.core/num-equals"] [3 :recur [4 :any "no-axiom vs.core/rt-field"]] [5 :var "sio"]]]
 cost none :any 2

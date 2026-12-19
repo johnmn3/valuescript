@@ -6,7 +6,6 @@ module fn fn.wasm sha256:51c5e2d2ae551a70c4db274308c0051183e93e8e4a64a7901a065ee
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-read2"
 leaf fn 2 "vs.core/rt-seqat"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-seqat"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--read--1" ["s"] [1 :any "no-axiom vs.core/rt-seqat"]]
 cost none :any 1

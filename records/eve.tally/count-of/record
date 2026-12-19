@@ -39,7 +39,6 @@ leaf fn 13 "=="
 leaf fn 14 "vs.core/num-neg?"
 inline eve.tally/cnt
 inline eve.tally/flags
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "mmap/load-i32"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.tally/count-of" ["sio" "off"] [1 :let "if_let__0" [2 :call "eve.deftype-proto.alloc/desc-row" [3 :var "sio"] [4 :var "off"]] [5 :if [6 :var "if_let__0"] [7 :let "row" [8 :var "if_let__0"] [9 :if [10 :any "no-axiom vs.core/num-zero?"] [11 :const -1] [12 :let "c" [13 :call "eve.tally/cnt" [14 :var "row"]] [15 :if [16 :any "no-axiom =="] [17 :const 0] [18 :if [19 :any "no-axiom vs.core/num-neg?"] [20 :const 2147483647] [21 :var "c"]]]]]] [22 :const -1]]]]
 cost none :callee 2

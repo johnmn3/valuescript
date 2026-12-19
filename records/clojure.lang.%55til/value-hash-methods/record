@@ -10,7 +10,6 @@ leaf value 3 "hasheq"
 leaf value 4 "clo-22e77d2e6e017a03"
 leaf value 5 "vs.core/rt-kvmap-own"
 leaf value 6 "vs.core/rt-def-set!"
-type 1 [:any [:no-summary "vs.core/rt-kvmap-own"]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "clojure.lang.Util/value-hash-methods" [] [1 :any "no typed core"]]
 cost none :any 1

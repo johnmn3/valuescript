@@ -29,7 +29,6 @@ leaf fn 4 "vs.core/num-add"
 leaf fn 5 "mmap/i32"
 leaf fn 6 "mmap/u8!"
 inline eve.slab-io/addr
-type 1 [:all [t0 t1 t2 t3] [[:Arith :add t0 :long t2] [:Arith :add t2 :long t3]] [:fn [[t0 :long t1 :long] [:any :call-any]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.slab-io/write-u8!" ["s" "off" "f" "v"] [1 :if [2 :any "no-axiom number?"] [3 :any "op do"] [4 :call "eve.deftype-proto.alloc/-sio-write-u8!" [5 :var "s"] [6 :var "off"] [7 :var "f"] [8 :var "v"]]]]
 cost none :any 2

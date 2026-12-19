@@ -2,7 +2,7 @@ vs-record 1
 name clo-08888fb4ecb0ce13
 source src/java/util/concurrent/ThreadPoolExecutor.vs
 span sha256:c837dab87e90be5a6e5cdfa89eed4ab918082e31b698d2880573831d4d6cde05 2000
-module clo-08888fb4ecb0ce13 clo-08888fb4ecb0ce13.wasm sha256:19a696bfff34c2796c21e9b67c2842c59f4e39be5e037d52feeaf2f1054a5d66 706 kind=1 cid=clo-08888fb4ecb0ce13 capc=1 argc=0 arity=65
+module clo-08888fb4ecb0ce13 clo-08888fb4ecb0ce13.wasm sha256:19a696bfff34c2796c21e9b67c2842c59f4e39be5e037d52feeaf2f1054a5d66 706 kind=1 arity=65
 leaf clo-08888fb4ecb0ce13 0 "\x02:state"
 leaf clo-08888fb4ecb0ce13 1 "get"
 leaf clo-08888fb4ecb0ce13 2 "deref"
@@ -13,4 +13,4 @@ leaf clo-08888fb4ecb0ce13 6 "make-fn-value"
 leaf clo-08888fb4ecb0ce13 7 "\x02:tasks"
 leaf clo-08888fb4ecb0ce13 8 "every?"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

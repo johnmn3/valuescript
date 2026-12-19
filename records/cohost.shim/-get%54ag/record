@@ -53,8 +53,8 @@ leaf fn 42 "assoc"
 leaf fn 43 "vs.core/prog-h-state-swap-stmt4"
 inline cohost.adapter/var-meta
 inline cohost.shim/canon
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "cohost.shim/-getTag" ["v"] [1 :let "t" [2 :let "c__gdf2133485457_0" [3 :call "cohost.adapter/var-meta" [4 :var "v"]] [5 :let "r__gdf2133485457_0" [6 :any "no-axiom vs.core/rt-get-door"] [7 :if [8 :any "no-axiom vs.core/rt-same?"] [9 :any "no-axiom vs.core/prog--get--2"] [10 :var "r__gdf2133485457_0"]]]] [11 :if [12 :var "t"] [13 :call "cohost.shim/canon" [14 :if [15 :any "no-axiom string?"] [16 :any "no-axiom symbol"] [17 :if [18 :any "no-axiom seq?"] [19 :any "no-axiom second"] [20 :var "t"]]]] [21 :const nil]]]]
 cost none :callee 3
 layout value
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

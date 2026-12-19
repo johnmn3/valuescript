@@ -36,7 +36,6 @@ inline vs.core/prog-h-sc-from
 inline vs.core/prog-h-sc-head
 inline vs.core/prog-h-sc-in?
 inline vs.core/prog-h-sc-up?
-type 1 [:all [t0 t1] [] [:fn [[[:any :recursive-type] t0 t1] [:any [:no-summary "vs.core/rt-passoc"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--rsubseq--3" ["sc" "test" "key"] [1 :if [2 :any "no-axiom vs.core/prog-h-sc-up?"] [3 :any "no-axiom vs.core/prog--take-while--2"] [4 :any "no-axiom vs.core/prog-h-sc-head"]]]
 cost none :any 2

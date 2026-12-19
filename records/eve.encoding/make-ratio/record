@@ -24,7 +24,6 @@ leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "vs.core/num-bigint"
 leaf fn 1 "vs.core/num-div"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :bigint :ratio]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.encoding/make-ratio" ["n" "d"] [1 :any "no-axiom vs.core/num-div"]]
 cost none :any 1

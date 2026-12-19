@@ -75,7 +75,6 @@ leaf fn 49 "assoc"
 inline eve.thread.cell/await-any!
 inline eve.thread.future/future-cancel
 inline eve.thread.future/outcome
-type 1 [:all [t0 t1 t2] [[:Seqable t1 t2]] [:fn [[t0 t1] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.pool/invoke-any" ["p" "fs"] [1 :let "futs" [2 :any "no-axiom mapv"] [3 :loop [["left" [4 :var "futs"]]] [5 :let "e" [6 :call "eve.thread.cell/await-any!" [7 :any "no-axiom mapv"]] [8 :let "f" [9 :any "no-axiom first"] [10 :let "dd" [11 :any "no-axiom deref"] [12 :if [13 :op "identical?" ["any" "any"] [14 :const :other] [15 :let "r__gdf705938832_0" [16 :any "no-axiom vs.core/rt-get-door"] [17 :if [18 :any "no-axiom vs.core/rt-same?"] [19 :any "no-axiom vs.core/prog--get--2"] [20 :var "r__gdf705938832_0"]]]] [21 :any "op do"] [22 :let "more" [23 :any "no-axiom vec"] [24 :if [25 :any "no-axiom empty?"] [26 :call "eve.thread.future/outcome" [27 :var "dd"]] [28 :recur [29 :var "more"]]]]]]]]]]]
 cost none :any 2

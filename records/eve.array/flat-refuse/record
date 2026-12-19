@@ -26,7 +26,6 @@ leaf fn 2 "\x02:eve/flat-array-is-a-value"
 leaf fn 3 "zipmap"
 leaf fn 4 "ex-info"
 leaf fn 5 "throw-error"
-type 1 [:all [t0] [] [:fn [[t0] :none]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.array/flat-refuse" ["_"] [1 :any "op throw"]]
 cost none :any 1

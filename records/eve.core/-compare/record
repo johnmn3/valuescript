@@ -6,7 +6,6 @@ order 1000000
 module fn fn.wasm sha256:be21cae31f8d06fcb04c2024d732b91fad981e66f7f5d22a4856c4a5e2a17b12 521 kind=1 arity=66
 leaf fn 0 "eve.core/IComparable--vs-t--compare"
 leaf fn 1 "vs.core/rt-ptc-call2"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:open-protocol "eve.core/IComparable"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.core/-compare" ["this" "a1__"] [1 :any "no-axiom vs.core/rt-ptc-call2"]]
 cost none :any 1

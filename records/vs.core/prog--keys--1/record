@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:ee214b911380cd0436cc60ef844ac962b04b0618371bfc41a24f91450f626121 40
 module fn fn.wasm sha256:144f3d1cd7b7f3fb7aa676ab4c11f82bc24fc5d79937f6ca2cb105610e00c4a2 352 kind=1
 leaf fn 0 "vs.core/prog-h-kv"
-type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/__vs-hmKeysArm"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--keys--1" ["c"] [1 :any "no-axiom vs.core/prog-h-kv"]]
 cost none :any 1

@@ -5,7 +5,6 @@ span sha256:8dfce6c8f6717ae5ef90089f9a1f2f48422823e4c1e6db06578ed375653e4218 14
 module value value.wasm sha256:faca8d938c3c4bbf78736d923eadecee31b13e641809b6737f1fd6dc3f462a2d 471 kind=2
 leaf value 0 "clojure.lang.PersistentVector/EMPTY"
 leaf value 1 "vs.core/rt-def-set!"
-type 1 [:tuple]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "clojure.lang.PersistentVector/EMPTY" [] [1 :any "no typed core"]]
 cost none :any 1

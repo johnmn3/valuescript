@@ -6,7 +6,6 @@ order 1000000
 module fn fn.wasm sha256:b08c5a8eb07672e8c5af0e6e3126c729403b879f1a180082f22069f2c3fbf299 498 kind=1 arity=65
 leaf fn 0 "eve.core/IChunkedNext--vs-t--chunked-next"
 leaf fn 1 "vs.core/rt-ptc-call1"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:open-protocol "eve.core/IChunkedNext"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.core/-chunked-next" ["this"] [1 :any "no-axiom vs.core/rt-ptc-call1"]]
 cost none :any 1

@@ -19,7 +19,6 @@ leaf fn 12 "-readChars"
 leaf fn 13 "vs.interop/invoke"
 leaf fn 14 "into"
 leaf fn 15 "count"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Get t0 [:key :cap] t1] [:Get t0 [:key :cb] [:vec t2]] [:Get t0 [:key :lim] t3] [:Get t0 [:key :mk] :long] [:Get t0 [:key :nx] :long] [:Join [:tuple [:any [:arity "assoc" 5]] :long [:tuple]] [:tuple [:any [:arity "assoc" 5]] :long [:vec t2]] t5] [:Join [:tuple t0 :long [:tuple]] t5 t6] [:Join t1 t3 t4] [:Seqable t6 t7]] [:fn [[t0] [:any [:arity "assoc" 5]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.io.BufferedReader/fill" ["s"] [1 :let "mk" [2 :any "no-axiom get"] [3 :let "delta" [4 :any "no-axiom -"] [5 :let "vec__0" [6 :if [7 :any "no-axiom <"] [8 :any "vector-items"] [9 :if [10 :any "no-axiom >="] [11 :any "vector-items"] [12 :let "keep" [13 :any "no-axiom subvec"] [14 :let "cap" [15 :if [16 :any "no-axiom <="] [17 :any "no-axiom get"] [18 :any "no-axiom get"]] [19 :any "vector-items"]]]]] [20 :let "s'1" [21 :any "no-axiom clojure.core/nth"] [22 :let "dst" [23 :any "no-axiom clojure.core/nth"] [24 :let "base" [25 :any "no-axiom clojure.core/nth"] [26 :let "v" [27 :call "java.io.Reader/-read-chars" [28 :any "no-axiom get"] [29 :any "no-axiom -"]] [30 :if [31 :any "no-axiom nil?"] [32 :var "s'1"] [33 :any "no-axiom assoc"]]]]]]]]]]
 cost none :any 2

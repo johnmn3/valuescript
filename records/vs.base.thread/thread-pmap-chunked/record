@@ -5,7 +5,6 @@ span sha256:ebc6ddf39421a396696a3183e7546a1205a05644c7aac808bfc4410a3974b212 257
 module fn fn.wasm sha256:042f482ff89afb8643589acaa01a64577ca6a0f63f29be8221c94c9035930014 534 kind=1 arity=67
 leaf fn 0 "vs.core/prog--thread-pmap--2"
 leaf fn 1 "vec"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:vec [:any [:no-summary "vs.core/prog--thread-pmap--2"]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.base.thread/thread-pmap-chunked" ["f" "coll" "_chunk-size"] [1 :any "no-axiom vec"]]
 cost none :any 1

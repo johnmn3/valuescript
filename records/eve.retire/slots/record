@@ -40,7 +40,6 @@ leaf fn 11 "vs.core/prog--conj!--2"
 leaf fn 12 "vs.core/num-bnot"
 leaf fn 13 "vs.core/num-add"
 inline eve.slab-io/read-i32
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t0 :long t4] [:Arith :add t4 :long t5]] [:fn [[t0 :long t1 [:fn [[:long] t2]]] t3]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.retire/slots" ["sio" "off" "n" "f"] [1 :loop [["i" [2 :const 0]] ["acc" [3 :op "vector" []]]] [4 :if [5 :any "no-axiom =="] [6 :var "acc"] [7 :let "c" [8 :call "eve.slab-io/read-i32" [9 :var "sio"] [10 :var "off"] [11 :op "*" ["box" "box"] [12 :const 4] [13 :var "i"]]] [14 :recur [15 :op "inc" ["raw"] [16 :var "i"]] [17 :if [18 :any "no-axiom =="] [19 :var "acc"] [20 :let "t__tdf1511347107_0" [21 :var "acc"] [22 :let "x__tdf1511347107_0" [23 :any "vector-items"] [24 :op "conj" ["any" "any"] [25 :var "t__tdf1511347107_0"] [26 :var "x__tdf1511347107_0"]]]]]]]]]]
 cost none :any 5

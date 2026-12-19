@@ -23,7 +23,6 @@ leaf meta 15 "merge"
 leaf meta 16 "vs.core/prog-h-def-meta!"
 leaf fn 0 "seq-rest"
 leaf fn 1 "eve.atom/persistent-atom-domain"
-type 1 [:fn [[[:or :nil :string]] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.atom/join-atom-domain" ["base-path"] [1 :call "eve.atom/persistent-atom-domain" [2 :var "base-path"]]]
 cost none :callee 1

@@ -2,8 +2,8 @@ vs-record 1
 name clo-1d79636acee98d67
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:44e67a3bb1158baf2bbf39563123db8a63337905959e24b54bfa6fe407c1b607 4262
-module clo-1d79636acee98d67 clo-1d79636acee98d67.wasm sha256:abd09b718abc74b5f0dcb7cd9f760ae68dec6736d7580ae568aadb5e56dd341a 1250 kind=1 cid=clo-1d79636acee98d67 capc=2 argc=3 arity=69
+module clo-1d79636acee98d67 clo-1d79636acee98d67.wasm sha256:38c611b78a1428e305826380d49190128f10b3384f513ce4a29a12baf3239f49 1157 kind=1 cid=clo-1d79636acee98d67 capc=2 argc=3 arity=69
 leaf clo-1d79636acee98d67 0 "cohost.shim/RT-booleanCast"
 leaf clo-1d79636acee98d67 1 "lookup-value"
 layout value collection
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

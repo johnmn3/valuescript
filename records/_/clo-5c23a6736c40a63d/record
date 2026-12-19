@@ -2,20 +2,24 @@ vs-record 1
 name clo-5c23a6736c40a63d
 source src/java/lang/StringBuilder.vs
 span sha256:60e52389ab313937ac3380f5379b15f1d82d00d853fed165fa9a489da33fe8cf 2353
-module clo-5c23a6736c40a63d clo-5c23a6736c40a63d.wasm sha256:94336d51e8fda1319c0c79495986e370bac4bdf6d9ea1eb67db86259d474b319 1039 kind=1 cid=clo-5c23a6736c40a63d capc=0 argc=2 arity=66
+module clo-5c23a6736c40a63d clo-5c23a6736c40a63d.wasm sha256:4a406aa8fda0333655ecaeceb1ccd146052d3d1d356df92fc3905c7028a61e8d 1116 kind=1 cid=clo-5c23a6736c40a63d capc=0 argc=2 arity=66
 leaf clo-5c23a6736c40a63d 0 "\x02:buf"
 leaf clo-5c23a6736c40a63d 1 "get"
 leaf clo-5c23a6736c40a63d 2 "deref"
 leaf clo-5c23a6736c40a63d 3 "count"
 leaf clo-5c23a6736c40a63d 4 "String index out of range: "
 leaf clo-5c23a6736c40a63d 5 "str"
-leaf clo-5c23a6736c40a63d 6 "java.lang.StringIndexOutOfBoundsException"
-leaf clo-5c23a6736c40a63d 7 "vs.interop/throw!"
-leaf clo-5c23a6736c40a63d 8 "subs"
-leaf clo-5c23a6736c40a63d 9 "reset!"
-leaf clo-5c23a6736c40a63d 10 "lookup-value"
-leaf clo-5c23a6736c40a63d 11 "char"
-leaf clo-5c23a6736c40a63d 12 "repeat"
-leaf clo-5c23a6736c40a63d 13 "apply"
+leaf clo-5c23a6736c40a63d 6 "\x02:vs-type"
+leaf clo-5c23a6736c40a63d 7 "java.lang.StringIndexOutOfBoundsException"
+leaf clo-5c23a6736c40a63d 8 "\x02:message"
+leaf clo-5c23a6736c40a63d 9 "\x02:cause"
+leaf clo-5c23a6736c40a63d 10 "vs.core/rt-kvmap-own"
+leaf clo-5c23a6736c40a63d 11 "throw-error"
+leaf clo-5c23a6736c40a63d 12 "subs"
+leaf clo-5c23a6736c40a63d 13 "reset!"
+leaf clo-5c23a6736c40a63d 14 "lookup-value"
+leaf clo-5c23a6736c40a63d 15 "char"
+leaf clo-5c23a6736c40a63d 16 "repeat"
+leaf clo-5c23a6736c40a63d 17 "apply"
 layout value
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

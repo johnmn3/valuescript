@@ -2,7 +2,7 @@ vs-record 1
 name clo-4e37af9f692828a2
 source src/java/util/concurrent/CompletableFuture.vs
 span sha256:dec46488856d759dec218c1c4decf2f6d1562ea777c0939b9dd3b0a0ea92d1c1 459
-module clo-4e37af9f692828a2 clo-4e37af9f692828a2.wasm sha256:04b70ee68ea3f273cee847fdd614cedc0bb9e83265a82f7c19062a0b7a962f3e 685 kind=1 cid=clo-4e37af9f692828a2 capc=2 argc=0 arity=66
+module clo-4e37af9f692828a2 clo-4e37af9f692828a2.wasm sha256:04b70ee68ea3f273cee847fdd614cedc0bb9e83265a82f7c19062a0b7a962f3e 685 kind=1 arity=66
 leaf clo-4e37af9f692828a2 0 "\x02:value"
 leaf clo-4e37af9f692828a2 1 "get"
 leaf clo-4e37af9f692828a2 2 "\x02:error"
@@ -10,4 +10,4 @@ leaf clo-4e37af9f692828a2 3 "fn?"
 leaf clo-4e37af9f692828a2 4 "accept"
 leaf clo-4e37af9f692828a2 5 "vs.interop/invoke"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

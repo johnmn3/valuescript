@@ -10,7 +10,6 @@ leaf fn 3 "vs.core/num-double"
 leaf fn 4 "aget"
 leaf fn 5 "vs.core/vs-pr-str"
 leaf fn 6 "vs.core/__vs-strConcat"
-type 1 [:all [t0] [] [:fn [[& t0] [:any [:no-summary "vs.core/__vs-strConcat"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/vs-str" [] [1 :any "no typed core"]]
 cost none :any 1

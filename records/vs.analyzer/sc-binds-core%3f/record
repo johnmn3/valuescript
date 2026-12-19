@@ -15,7 +15,6 @@ leaf fn 8 "when"
 leaf fn 9 "if"
 leaf fn 10 "recur"
 inline vs.analyzer/zh-core?
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/sc-binds-core?" ["x" "locals" "ns"] [1 :if [2 :let "or__0" [3 :call "vs.analyzer/zh-core?" [4 :var "x"] [5 :const :other] [6 :var "locals"] [7 :var "ns"]] [8 :if [9 :var "or__0"] [10 :var "or__0"] [11 :call "vs.analyzer/zh-core?" [12 :var "x"] [13 :const :other] [14 :var "locals"] [15 :var "ns"]]]] [16 :if [17 :any "no-axiom >"] [18 :let "bv" [19 :any "no-axiom form-nth"] [20 :let "or__0'1" [21 :call "vs.analyzer/zh-mentions?" [22 :var "bv"] [23 :const :other]] [24 :if [25 :var "or__0'1"] [26 :var "or__0'1"] [27 :let "or__1" [28 :call "vs.analyzer/zh-mentions?" [29 :var "bv"] [30 :const :other]] [31 :if [32 :var "or__1"] [33 :var "or__1"] [34 :let "or__2" [35 :call "vs.analyzer/zh-mentions?" [36 :var "bv"] [37 :const :other]] [38 :if [39 :var "or__2"] [40 :var "or__2"] [41 :let "or__3" [42 :call "vs.analyzer/zh-mentions?" [43 :var "bv"] [44 :const :other]] [45 :if [46 :var "or__3"] [47 :var "or__3"] [48 :call "vs.analyzer/zh-mentions?" [49 :var "bv"] [50 :const :other]]]]]]]]]]] [51 :const :other]] [52 :const :other]]]
 cost none :callee 3

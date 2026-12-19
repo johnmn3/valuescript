@@ -2,8 +2,8 @@ vs-record 1
 name clo-90f998d5952709e9
 source src/java/util/regex/PatternSyntaxException.vs
 span sha256:530482fe79210d5449538cedb783d00546ea146c0e2ed87deb334b26630e004d 427
-module clo-90f998d5952709e9 clo-90f998d5952709e9.wasm sha256:a21cb31b8ac5f1e21f613d1d390d8fa7bd41a33b389af12376139a47fdaf655a 449 kind=1 cid=clo-90f998d5952709e9 capc=0 argc=1 arity=65
+module clo-90f998d5952709e9 clo-90f998d5952709e9.wasm sha256:a21cb31b8ac5f1e21f613d1d390d8fa7bd41a33b389af12376139a47fdaf655a 449 kind=1 arity=65
 leaf clo-90f998d5952709e9 0 "\x02:pattern"
 leaf clo-90f998d5952709e9 1 "get"
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

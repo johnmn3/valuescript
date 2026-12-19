@@ -15,7 +15,6 @@ leaf fn 8 "values-not-equal"
 leaf fn 9 "nth"
 leaf fn 10 "clojure.lang.Murmur3/C1"
 leaf fn 11 "clojure.lang.Murmur3/C2"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :div t0 :long t1] [:Arith :mul t2 :long t3] [:Arith :quot t1 :long t4] [:Arith :sub t0 t3 t6] [:Arith :sub t4 :long t5] [:Join [:tuple [:any [:no-summary "vs.core/rt-litbits-hi"]] [:any [:no-summary "vs.core/rt-litbits-lo"]]] [:tuple t2 t6] t7] [:Join t5 t4 t2] [:Seqable t7 t8]] [:fn [[t0] :long]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "clojure.lang.Murmur3/hashLong" ["input"] [1 :if [2 :any "no-axiom ="] [3 :const 0] [4 :let "vec__0" [5 :call "java.lang.Number/split64" [6 :var "input"]] [7 :let "hi" [8 :any "no-axiom clojure.core/nth"] [9 :let "lo" [10 :any "no-axiom clojure.core/nth"] [11 :call "clojure.lang.Murmur3/fmix" [12 :call "clojure.lang.Murmur3/mix-h1" [13 :call "clojure.lang.Murmur3/mix-h1" [14 :const 0] [15 :call "clojure.lang.Murmur3/mix-k1" [16 :call "clojure.lang.Murmur3/int32" [17 :var "lo"]]]] [18 :call "clojure.lang.Murmur3/mix-k1" [19 :call "clojure.lang.Murmur3/int32" [20 :var "hi"]]]] [21 :const 8]]]]]]]
 cost none :any 2

@@ -48,7 +48,6 @@ inline eve.slab-io/alloc!
 inline eve.slab-io/write-i32!
 inline eve.slab-io/write-u16!
 inline eve.slab-io/write-u8!
-type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 :long t3] [:Arith :add t3 :long t4]] [:fn [[t0 t1 t2] [:any :apply-unknown]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.set/write-set-header!" ["sio" "cnt" "root-off"] [1 :let "off" [2 :call "eve.slab-io/alloc!" [3 :var "sio"] [4 :const 12]] [5 :any "op do"]]]
 cost none :callee 2

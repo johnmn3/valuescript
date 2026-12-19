@@ -7,7 +7,6 @@ leaf fn 0 "vs.core/rt-vec0"
 leaf fn 1 "vs.core/rt-vconj-lin"
 leaf fn 2 "vs.core/prog-h-pcalls-of"
 inline vs.core/prog--vector--1
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-vec0"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--thread-pcalls--1" ["a"] [1 :any "no-axiom vs.core/prog-h-pcalls-of"]]
 cost none :any 1

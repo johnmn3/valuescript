@@ -39,7 +39,6 @@ leaf fn 12 "vs.core/rt-win-q2"
 leaf fn 13 "conj"
 leaf fn 14 "vs.core/rt-vec-lit"
 leaf fn 15 "vs.core/prog-h-state-swap-stmt3"
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:fn [[] t1]] t2] [:or :boolean :nil]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.read-region/hold!" ["k" "acquire" "release"] [1 :let "when_let__0" [2 :any "op var"] [3 :if [4 :var "when_let__0"] [5 :let "map__0" [6 :var "when_let__0"] [7 :let "map__0'1" [8 :if [9 :any "no-axiom clojure.core/seq?"] [10 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [11 :var "map__0"]] [12 :let "held" [13 :let "r__gdf614370370_0" [14 :any "no-axiom vs.core/rt-get-door"] [15 :if [16 :any "no-axiom vs.core/rt-same?"] [17 :any "no-axiom vs.core/prog--get--2"] [18 :var "r__gdf614370370_0"]]] [19 :any "op do"]]]] [20 :const nil]]]]
 cost none :any 2

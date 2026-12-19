@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-raw-store
 source src/vs/wasm/backend.vs
 span sha256:71431ccf9e015e94e4d846763afbfb6a49f92ce083698e9030a248aa539009bb 1073
-module fn fn.wasm sha256:9c918248055ea5066f12b11fb53acacfc7b9c5b34d8d33679f40ba945dc773fe 1546 kind=1
+module fn fn.wasm sha256:68abaf489e03f6c360869d56219ef52daa738798d822b6fee585153b516e89f6 1678 kind=1
 leaf fn 0 "values-equal"
 leaf fn 1 "\x01wasm\x00f64-store"
 leaf fn 2 "\x01wasm\x00+"
@@ -24,9 +24,10 @@ leaf fn 17 "\x01wasm\x00i64-store"
 leaf fn 18 "\x01wasm\x00i64-extend-i32-s"
 leaf fn 19 "\x01wasm\x00i32-trunc-sat-f64-s"
 leaf fn 20 "vs.compiler-utils/dsl-list6"
+leaf fn 21 "vs.core/rt-lng-bits"
 inline vs.wasm.backend/d-raw-addr
 inline vs.wasm.backend/d-raw-kind=
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :long :long [:any [:no-summary "vs.reader-host/sym"]] [:any [:no-summary "vs.jit-wasm/w5-aset-stmt-vt"]] [:any [:no-summary "vs.reader-host/sym"]]] [:any [:no-summary "vs.compiler-utils/dsl-list5"]]]]]
+typed 0 any,any,any,long,long,any,any,any>any fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-raw-store" ["cx" "ix" "env" "ik" "li" "lw" "vt" "sv"] [1 :if [2 :any "no-axiom ="] [3 :call "vs.compiler-utils/dsl-list5" [4 :any "op quote"] [5 :call "vs.wasm.backend/d-raw-addr" [6 :var "cx"] [7 :var "ix"] [8 :var "env"] [9 :var "ik"] [10 :var "li"] [11 :var "lw"]] [12 :var "sv"] [13 :const :other] [14 :const 24]] [15 :call "vs.compiler-utils/dsl-list6" [16 :any "op quote"] [17 :const :other] [18 :const :other] [19 :call "vs.wasm.backend/d-raw-kind=" [20 :var "lw"] [21 :const 6]] [22 :call "vs.compiler-utils/dsl-list5" [23 :any "op quote"] [24 :call "vs.wasm.backend/d-raw-addr" [25 :var "cx"] [26 :var "ix"] [27 :var "env"] [28 :var "ik"] [29 :var "li"] [30 :var "lw"]] [31 :if [32 :any "no-axiom ="] [33 :call "vs.compiler-utils/dsl-list2" [34 :any "op quote"] [35 :var "sv"]] [36 :if [37 :any "no-axiom ="] [38 :call "vs.compiler-utils/dsl-list2" [39 :any "op quote"] [40 :var "sv"]] [41 :var "sv"]]] [42 :const :other] [43 :const 24]] [44 :call "vs.compiler-utils/dsl-list5" [45 :any "op quote"] [46 :call "vs.wasm.backend/d-raw-addr" [47 :var "cx"] [48 :var "ix"] [49 :var "env"] [50 :var "ik"] [51 :var "li"] [52 :var "lw"]] [53 :if [54 :any "no-axiom ="] [55 :call "vs.compiler-utils/dsl-list2" [56 :any "op quote"] [57 :var "sv"]] [58 :if [59 :any "no-axiom ="] [60 :call "vs.compiler-utils/dsl-list2" [61 :any "op quote"] [62 :call "vs.compiler-utils/dsl-list2" [63 :any "op quote"] [64 :var "sv"]]] [65 :var "sv"]]] [66 :const :other] [67 :const 24]]]]]
 cost none :any 2

@@ -43,8 +43,8 @@ leaf fn 36 "query"
 leaf fn 37 "\x02:query"
 leaf fn 38 "assoc"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.net.URI/parse-hierarchical" ["s" "k" "n"] [1 :let "vec__0" [2 :if [3 :let "and__0" [4 :call "java.net.URI/at?" [5 :var "s"] [6 :var "k"] [7 :var "n"] [8 :const 47]] [9 :if [10 :var "and__0"] [11 :call "java.net.URI/at?" [12 :var "s"] [13 :any "no-axiom inc"] [14 :var "n"] [15 :const 47]] [16 :var "and__0"]]] [17 :let "p" [18 :any "no-axiom +"] [19 :let "q" [20 :call "java.net.URI/scan-stop" [21 :var "s"] [22 :var "p"] [23 :var "n"] [24 :const :other] [25 :const :other]] [26 :if [27 :any "no-axiom >"] [28 :any "vector-items"] [29 :if [30 :any "no-axiom <"] [31 :any "vector-items"] [32 :call "java.net.URI/fail" [33 :var "s"] [34 :const :other] [35 :var "p"]]]]]] [36 :any "vector-items"]] [37 :let "auth" [38 :any "no-axiom clojure.core/nth"] [39 :let "p'1" [40 :any "no-axiom clojure.core/nth"] [41 :let "q'1" [42 :call "java.net.URI/scan-stop" [43 :var "s"] [44 :var "p'1"] [45 :var "n"] [46 :const :other] [47 :const :other]] [48 :any "op do"]]]]]]
 cost none :callee 4
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

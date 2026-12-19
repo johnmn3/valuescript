@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/vt
 source src/vs/wasm/encode.vs
 span sha256:d2d2fe136a6cac934eb24165f8ead4beb10a8d4ee986c8e463d890bd2aea5b64 174
-module fn fn.wasm sha256:55595842f0b8ea7e955fcacc44913f6f118efa46727b8025fb4577f8d5265ecf 1125 kind=1
+module fn fn.wasm sha256:c0e914ef8886d695a7348631f1f6532da3c29e2fd7dda23f7d2af128a5cef199 1100 kind=1
 leaf fn 0 "vs.core/rt-kwblk?"
 leaf fn 1 "vs.core/rt-kw-text"
 leaf fn 2 "\x02:i32"
@@ -15,7 +15,6 @@ leaf fn 8 "kernel-onedefn: value type "
 leaf fn 9 "str"
 leaf fn 10 "throw-error"
 inline vs.wasm.encode/kwv
-typed 0 any>long fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.encode/vt" ["t0"] [1 :let "t" [2 :call "vs.wasm.encode/kwv" [3 :var "t0"]] [4 :if [5 :any "no-axiom ="] [6 :const 127] [7 :if [8 :any "no-axiom ="] [9 :const 126] [10 :if [11 :any "no-axiom ="] [12 :const 125] [13 :if [14 :any "no-axiom ="] [15 :const 124] [16 :if [17 :any "no-axiom ="] [18 :const 123] [19 :any "op throw"]]]]]]]]
 cost none :callee 2

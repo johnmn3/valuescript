@@ -5,7 +5,6 @@ span sha256:5cac869a52f03ec9bbe94b9c083dbaa378728efab7fd77fedcef56b1d8ca83d2 19
 module value value.wasm sha256:8880dee67746c6d2b28c2b37a297cee6d88d5d0be9af27d8ac50b4bdd4d17827 464 kind=2
 leaf value 0 "java.util.Random/-mult-hi"
 leaf value 1 "vs.core/rt-def-set!"
-type 1 :long
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.Random/-mult-hi" [] [1 :any "no typed core"]]
 cost none :any 1

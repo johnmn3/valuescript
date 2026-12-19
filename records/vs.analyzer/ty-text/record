@@ -4,7 +4,6 @@ source src/vs/analyzer.vs
 span sha256:d2c8fb2516c2b1edcb7762fe7f8679b87bf58a0a2e2f7c724ef3e197bfd8d86b 41
 module fn fn.wasm sha256:6bbfa8ec62d1049bd52129f13f85f47fafe52661722803e4b1fffa549f1bd498 373 kind=1
 leaf fn 0 "vs.analyzer/ty-print"
-type 1 [:fn [[:string] :string]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-text" ["t"] [1 :call "vs.analyzer/ty-print" [2 :var "t"] [3 :const nil] [4 :const :other]]]
 cost none :callee 1

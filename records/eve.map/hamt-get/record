@@ -65,7 +65,6 @@ leaf fn 33 "vs.core/num-neg?"
 leaf fn 34 "vs.core/num-int"
 inline eve.deftype-proto.alloc/node-viewable?
 inline eve.map/key-bytes+hash
-type 1 [:all [t0 t1] [] [:fn [[:nil t0 [:or :nil :ratio] t1] [:any [:arity "vs.core/num-bor" 4]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.map/hamt-get" ["sio" "root-off" "k" "not-found"] [1 :loop [["sio'1" [2 :var "sio"]] ["root-off'1" [3 :any "no-axiom vs.core/num-long"]] ["k'1" [4 :var "k"]] ["not-found'1" [5 :var "not-found"]]] [6 :let "kbkh" [7 :call "eve.map/key-bytes+hash" [8 :var "k'1"]] [9 :if [10 :any "no-axiom =="] [11 :var "not-found'1"] [12 :if [13 :call "eve.deftype-proto.alloc/node-viewable?" [14 :var "sio'1"]] [15 :call "eve.map/hamt-get-view" [16 :var "sio'1"] [17 :var "root-off'1"] [18 :var "kbkh"] [19 :var "not-found'1"]] [20 :call "eve.map/hamt-get-words" [21 :var "sio'1"] [22 :var "root-off'1"] [23 :var "kbkh"] [24 :var "not-found'1"]]]]]]]
 cost none :any 3

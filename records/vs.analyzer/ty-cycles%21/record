@@ -31,7 +31,6 @@ leaf fn 24 "identity"
 leaf fn 25 "vs.core/rt-drop-own"
 inline vs.analyzer/ty-exact?
 inline vs.analyzer/ty-in?
-type 1 [:fn [[] :boolean]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-cycles!" [] [1 :any "op do"]]
 cost none :any 1

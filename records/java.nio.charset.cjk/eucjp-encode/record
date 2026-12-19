@@ -11,7 +11,6 @@ leaf fn 4 "seq"
 leaf fn 5 "mapv"
 leaf fn 6 "map"
 leaf fn 7 "apply"
-type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:any :apply-unknown]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.nio.charset.cjk/eucjp-encode" ["s"] [1 :any "no-axiom apply"]]
 cost none :any 1

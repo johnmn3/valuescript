@@ -5,7 +5,6 @@ span sha256:37c84e9f23982460d08c676545ce484ac33a769452dee57599d36b2d826fbb13 59
 module fn fn.wasm sha256:5e5dcbaef39b65a136f232cc4b148abed11c62e49d037737b7c9572e7a09c888 553 kind=1 arity=65
 leaf fn 0 "binary?"
 leaf fn 1 "vs.core/rt-bin-str"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-bin-str"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.base.bin/piece" ["x"] [1 :if [2 :any "no-axiom binary?"] [3 :any "no-axiom vs.core/rt-bin-str"] [4 :var "x"]]]
 cost none :any 2

@@ -24,7 +24,6 @@ leaf meta 16 "zipmap"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "eve.net.aes/aes256-ctr"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Assoc t3 :long [:any [:no-summary "vs.core/prog--nth--2"]] t4] [:Join [:vec [:vec t8]] [:vec [:any [:arity "mapv" 3]]] [:vec t9]] [:Join [:vec t7] t5 t6] [:Join t3 t4 t5] [:Join t6 t4 t3] [:Seqable t0 t8] [:Seqable t1 t7] [:Seqable t2 t12] [:Seqable t6 t10] [:Seqable t9 t11]] [:fn [[t0 t1 t2] :none]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.portable-crypto/aes256-ctr" ["key" "iv" "data"] [1 :call "eve.net.aes/aes256-ctr" [2 :var "key"] [3 :var "iv"] [4 :var "data"]]]
 cost none :callee 1

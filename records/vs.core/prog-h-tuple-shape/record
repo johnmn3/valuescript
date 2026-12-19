@@ -24,7 +24,6 @@ leaf fn 17 "vs.core/prog-h-type-shape!"
 leaf fn 18 "vs.core/rt-var-set!"
 inline vs.core/prog--str--2
 inline vs.core/prog--str--3
-type 1 [:fn [[[:any :call-any] [:any :call-any]] [:any [:no-summary "vs.core/rt-shape-register"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-tuple-shape" ["n" "c"] [1 :let "key" [2 :any "no-axiom vs.core/prog--str--3"] [3 :let "id" [4 :any "no-axiom vs.core/rt-var-find"] [5 :if [6 :any "no-axiom vs.core/rt-nil?"] [7 :let "names" [8 :loop [["i" [9 :const 0]] ["acc" [10 :any "no-axiom vs.core/rt-vec0"]]] [11 :if [12 :any "no-axiom <"] [13 :recur [14 :any "no-axiom +"] [15 :any "no-axiom vs.core/rt-vconj"]] [16 :var "acc"]]] [17 :let "types" [18 :loop [["i'1" [19 :const 0]] ["acc'1" [20 :any "no-axiom vs.core/rt-vec0"]]] [21 :if [22 :any "no-axiom <"] [23 :recur [24 :any "no-axiom +"] [25 :any "no-axiom vs.core/rt-vconj"]] [26 :var "acc'1"]]] [27 :let "sh" [28 :any "no-axiom vs.core/prog-h-type-shape!"] [29 :any "op do"]]]] [30 :var "id"]]]]]
 cost none :any 2

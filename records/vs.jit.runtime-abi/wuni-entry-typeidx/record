@@ -2,10 +2,9 @@ vs-record 1
 name vs.jit.runtime-abi/wuni-entry-typeidx
 source src/vs/jit/runtime_abi.vs
 span sha256:0a5a0d22868c4a43a119dcc366b58aa1f716b620a0468c827720c57e1136cdd3 120
-module fn fn.wasm sha256:ff25fc2e9838ce00cbdafc18d44de26db42467913c3a8a180c28eb6d6c75db21 1382 kind=1
+module fn fn.wasm sha256:1a32dd6cc22e0a4bb8f5cc9fba1822e54413010d1c2e2f02faae478d187d3baa 1357 kind=1
 leaf fn 0 "values-equal"
 inline vs.jit.runtime-abi/wuni-arity-typeidx
-typed 0 any>long fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit.runtime-abi/wuni-entry-typeidx" ["arity"] [1 :if [2 :any "no-axiom <="] [3 :call "vs.jit.runtime-abi/wuni-arity-typeidx" [4 :var "arity"]] [5 :if [6 :any "no-axiom ="] [7 :const 9] [8 :if [9 :any "no-axiom ="] [10 :const 10] [11 :const -1]]]]]
 cost none :any 2

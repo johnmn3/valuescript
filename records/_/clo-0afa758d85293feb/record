@@ -1,8 +1,0 @@
-vs-record 1
-name clo-0afa758d85293feb
-source src/java/nio/file/Files.vs
-span sha256:016bff031dd153dc11fc772f3053127b4637af511a6ec6461830974d8c065727 433
-module clo-0afa758d85293feb clo-0afa758d85293feb.wasm sha256:74449705c08b411f810f798f8ce15e17225c5806accc7fa20c99099b46be5fbf 600 kind=1 cid=clo-0afa758d85293feb capc=2 argc=1 arity=67
-leaf clo-0afa758d85293feb 0 "clo-ae9fd2152cfa9451"
-layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
