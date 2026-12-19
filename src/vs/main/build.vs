@@ -583,8 +583,13 @@
                   ["VS_EVE_STREAM_USE" "VS_EVE_STREAM" "VS_EVE_ROOT" "VS_JAVA_SRC" "VS_JAVA_ROOTS" "VS_JAVA_QUOTED" "VS_LIB_ROOTS"
                    "VS_CLJ_ROOTS" "VS_CLJS_ROOTS" "VS_HOST_ROOTS" "VS_GIT_ROOTS" "VS_SOURCE_DIR" "LIB_CHAIN_SKIP"])
          jl (fn [f] (c/memo ctx [:java-libs f ek] (fn [] (j/java-libs ctx f))))
+         ;; a library THE SERVED STREAM carries is not scanned: the stream holds it compiled with the Java its records
+         ;; call, and the stream filter below drops it. MEASURED before (2026-12-19, a two-line .vs program requiring one
+         ;; .vs library, the served compose of `vs run`): java-libs of the libs 27.6 s, the cohost family's .cljc files
+         ;; scanned for Java the stream already links
+         served? (if (env ctx "VS_EVE_STREAM_USE") (fn [l] (c/eve-stream-has-file? ctx l)) (fn [_] false))
          ljlibs (reduce (fn [acc lf]
-                          (if (or (not= "clj" (c/file-dialect ctx lf)) (str/starts-with? lf (str v "/src/")))
+                          (if (or (not= "clj" (c/file-dialect ctx lf)) (str/starts-with? lf (str v "/src/")) (served? lf))
                             acc
                             (dedupe-into acc (remove (fn [l] (= l "NS")) (jl lf)))))
                         [] libs0)
@@ -1827,8 +1832,14 @@
         rows (lines-of (:rows r))
         erows (lines-of (or (fs/read-text errf) ""))
         rec (str ses "/p.rec")
-        has? (fn [ls re] (some (fn [l] (re-find re l)) ls))
-        ok (and (has? rows #"^D 1 ") (has? rows #"^D 3 ") (fs/file? rec) (not (has? (concat rows erows) #"^(E |X [0-3] )")))]
+        ;; a row's kind by its first characters, never a regex per row: MEASURED before (2026-12-19, THE INCREMENTAL
+        ;; RUN of a two-line program over the served stream, gdb samples of the front): the rows of eve's installed
+        ;; bundle each matched by re-find, the front's time after the session ~30 s in the regex's matcher
+        has? (fn [ls pre?] (some pre? ls))
+        bad? (fn [l] (or (str/starts-with? l "E ") (str/starts-with? l "X 0 ") (str/starts-with? l "X 1 ")
+                         (str/starts-with? l "X 2 ") (str/starts-with? l "X 3 ")))
+        ok (and (has? rows (fn [l] (str/starts-with? l "D 1 "))) (has? rows (fn [l] (str/starts-with? l "D 3 ")))
+                (fs/file? rec) (not (has? (concat rows erows) bad?)))]
     (fs/write-file (str lk "/rows") (:rows r))
     (if-not ok
       (do (when-not (fs/file? rec)

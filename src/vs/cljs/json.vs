@@ -33,13 +33,19 @@
     (if (or (< a 0) (< b 0) (< c 0) (< d 0)) -1 (+ (* 4096 a) (* 256 b) (* 16 c) d))))
 
 (defn- read-string-escaped
-  "a string token holding an escape, from its opening quote at p: [value end], read a character at a time — the runs
-   between escapes cut whole with subs (read-string-at cuts a token with none)"
+  "a string token holding an escape, from its opening quote at p: [value end], from escape to escape — the runs
+   between escapes found by the runtime string search and cut whole with subs (read-string-at cuts a token with none).
+   `dq` and `bs` carry the next quote's and the next backslash's positions found (n: none), searched again only once
+   passed, so the text is searched once for each. MEASURED before (2026-12-19, gdb samples of the front reading a
+   session's rows over vs.host, a newline escaped every ~40 bytes): the token was stepped a byte at a time"
   [s p]
-  (let [n (count s)]
+  (let [n (count s)
+        nx (fn [t q] (let [i (clojure.string/index-of s t q)] (if (nil? i) n i)))]
     (loop [q (inc p)
            from (inc p)
-           parts []]
+           parts []
+           dq -1
+           bs -1]
       (if (>= q n)
         (fail s p "unterminated string")
         (let [c (.charCodeAt s q)]
@@ -60,11 +66,12 @@
                         (recur (+ q 12) (+ q 12)
                                (conj parts
                                      (char (+ 65536 (* 1024 (- u 55296))
-                                              (- lo 56320)))))
-                        (recur (+ q 6) (+ q 6) (conj parts (char 65533)))))
+                                              (- lo 56320))))
+                               dq bs)
+                        (recur (+ q 6) (+ q 6) (conj parts (char 65533)) dq bs)))
                     (and (>= u 55296) (<= u 57343))
-                    (recur (+ q 6) (+ q 6) (conj parts (char 65533))) :else
-                    (recur (+ q 6) (+ q 6) (conj parts (char u)))))
+                    (recur (+ q 6) (+ q 6) (conj parts (char 65533)) dq bs) :else
+                    (recur (+ q 6) (+ q 6) (conj parts (char u)) dq bs)))
                 (let [e (cond
                           (= d 110) (char 10)
                           (= d 116) (char 9)
@@ -77,8 +84,10 @@
                           :else nil)]
                   (if (nil? e)
                     (fail s q "bad escape")
-                    (recur (+ q 2) (+ q 2) (conj parts e))))))
-            :else (recur (inc q) from parts)))))))
+                    (recur (+ q 2) (+ q 2) (conj parts e) dq bs)))))
+            :else (let [dq (if (< dq q) (nx "\"" q) dq)
+                        bs (if (< bs q) (nx "\\" q) bs)]
+                    (recur (min dq bs) from parts dq bs))))))))
 
 (defn- read-string-at
   "a string token from its opening quote at p: [value end]. A token with no escape — the base64 body a host frame

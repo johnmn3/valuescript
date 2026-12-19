@@ -311,6 +311,30 @@
   [ctx p]
   (c/memo ctx [:text p] (fn [] (or (c/read-source ctx p) ""))))
 
+(defn- disk-lines
+  "The lines (strings without a newline) `(f)` answers for the file `file`, kept on disk under `kind` (the scan's name
+   and version: bump it with any change to the scan) keyed by the file's path and stat signature — THE SCAN CACHE
+   (scan-lines below) for every scan of one file's text: a file is scanned again only when it changed. VS_JAVA_SCAN_CACHE=0
+   turns it off. MEASURED before (2026-12-19, gdb samples of the front, THE INCREMENTAL RUN's second launch of a
+   two-line program): ~40 s a launch before its session in these scans of the Java prelude's shims — the served
+   stream's decision composes the program with the stream off, so every shim file was scanned again on every launch"
+  [ctx kind file f]
+  (let [p (fs/absolute (:pwd ctx) file)
+        sig (when-not (= "0" (c/env ctx "VS_JAVA_SCAN_CACHE")) (fs/stat-sig p))
+        d (str (or (c/env ctx "XDG_CACHE_HOME") (str (or (c/env ctx "HOME") "") "/.cache")) "/vs/java-scan/" kind)
+        cf (str d "/" (str/replace p "/" "%"))
+        head (str kind " " sig)
+        t (when sig (fs/read-text cf))
+        i (if t (.indexOf t "\n") -1)]
+    (if (and (pos? i) (= (.slice t 0 i) head))
+      (let [body (.slice t (inc i) (.-length t))] (if (= body "") [] (str/split body #"\n")))
+      (let [r (vec (f))]
+        (when sig
+          (fs/mkdirs d)
+          (let [tmp (str cf ".tmp")]
+            (when (fs/write-file tmp (str head "\n" (str/join "\n" r))) (fs/rename tmp cf))))
+        r))))
+
 (defn- ident-char? [c] (or (alnum? c) (= c 95) (= c 36)))
 
 (defn- quoted-idents
@@ -321,6 +345,7 @@
   [ctx p]
   (c/memo ctx [:quoted-idents p]
           (fn []
+           (set (disk-lines ctx "quoted-v1" p (fn []
             (let [t (text ctx p) n (.-length t)]
               (loop [i 0 out #{}]
                 (cond (>= i n) out
@@ -330,7 +355,7 @@
                       :else (let [j (loop [j (inc i)] (if (and (< j n) (ident-char? (.charCodeAt t j))) (recur (inc j)) j))]
                               (recur j (if (and (< j n) (> j (inc i)) (= 34 (.charCodeAt t j)))
                                          (conj out (.slice t (inc i) j))
-                                         out)))))))))
+                                         out))))))))))))
 
 (defn- ident-name?
   "Is `m` an identifier of [A-Za-z0-9_$]+ (the names quoted-idents holds)? A byte loop, not a regex: the callers ask it
@@ -628,7 +653,7 @@
                        []
                        (map (fn [m] [m f])
                             (filter (fn [m] (contains? want m))
-                                    (c/memo ctx [:regs-of f] (fn [] (regs-of (fn [_] true) t))))))))
+                                    (c/memo ctx [:regs-of f] (fn [] (disk-lines ctx "regs-v1" f (fn [] (regs-of (fn [_] true) t))))))))))
                  files))))
 
 (def ^:private make-re
@@ -686,12 +711,13 @@
   ;; scanned the Java prelude's sources again, character by character — 30+ min of the front in registered-ctor-classes
   ;; (gdb: compile-cache-key → compose → java-libs → java-classes) before any compile
   (let [lits (fn [f] (c/memo ctx [:java-class-lits f]
-                             (fn [] (vec (for [l (rd/source-lines (text ctx f)) m (re-seq make-re l)] (nth m 2))))))
+                             (fn [] (disk-lines ctx "lits-v1" f (fn [] (vec (for [l (rd/source-lines (text ctx f)) m (re-seq make-re l)] (nth m 2))))))))
         ctors (fn [f] (c/memo ctx [:java-ctor-classes f]
-                              (fn [] (let [s (text ctx f)]
-                                       ;; the scan answers only `(register-class! "C" …)` forms: a source without the
-                                       ;; name has none
-                                       (if (neg? (.indexOf s "register-class!")) [] (registered-ctor-classes s))))))]
+                              (fn [] (disk-lines ctx "ctors-v1" f
+                                                 (fn [] (let [s (text ctx f)]
+                                                          ;; the scan answers only `(register-class! "C" …)` forms: a
+                                                          ;; source without the name has none
+                                                          (if (neg? (.indexOf s "register-class!")) [] (registered-ctor-classes s))))))))]
     (vec (concat (mapcat lits files) (mapcat ctors files)))))
 
 ;; ── java_libs ────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -755,14 +781,16 @@
                     (vswap! state update :seen conj p)
                     (req p)
                     (vswap! state update :out conj p)))))
+        ;; kept per file: compose asks it of each candidate once per library (K6 run 15, 2026-12-16, gdb:
+        ;; java-libs -> ns-name-line -> source-lines, the line split byte by byte, per library)
+        carried-file? (fn [f] (let [n (c/memo ctx [:ns-name-line f]
+                                                      (fn [] (first (disk-lines ctx "nsname-v1" f
+                                                                                (fn [] (let [n (ns-name-line (text ctx f))] (if n [n] [])))))))]
+                                (and n (not= n "") (carried? n))))
         add (fn [f]
-              (when-not (seen? f)
-                ;; kept per file: compose asks it of each candidate once per library (K6 run 15, 2026-12-16, gdb:
-                ;; java-libs -> ns-name-line -> source-lines, the line split byte by byte, per library)
-                (let [n (c/memo ctx [:ns-name-line f] (fn [] (ns-name-line (text ctx f))))]
-                  (when-not (and n (not= n "") (carried? n))
-                    (req f)
-                    (when-not (seen? f) (add-out f))))))
+              (when-not (or (seen? f) (carried-file? f))
+                (req f)
+                (when-not (seen? f) (add-out f))))
         named (atom [])
         _ (doseq [[k x] roots]
             (case k
@@ -789,13 +817,16 @@
                              idx (quote-index ctx trees files)
                              hit (into (set (mapcat (fn [m] (get idx m)) ids))
                                        (when (seq others) (filter (fn [f] (quotes-others? ctx f others)) files)))
-                             cands (sort (filter (fn [f] (and (not (seen? f)) (contains? hit f))) files))
+                             ;; a file the artifact or the served stream carries is never added (add), so its
+                             ;; registrations are not scanned
+                             cands (sort (filter (fn [f] (and (not (seen? f)) (contains? hit f) (not (carried-file? f)))) files))
                              regf (vec (sort (distinct (map second (java-regs ctx ms cands)))))]
                          (when (seq regf)
                            ;; each file's registered classes kept per file, as its ns name (one scan per context)
                            (let [fcls (into {} (map (fn [f] [f (c/memo ctx [:reg-classes f]
-                                                                        (fn [] (vec (map (fn [m] (nth m 1))
-                                                                                         (mapcat (fn [l] (re-seq #"register-class![ \t\r\f\v]+\"([^\"]+)\"" l)) (rd/source-lines (text ctx f)))))))])
+                                                                        (fn [] (disk-lines ctx "regcls-v1" f
+                                                                                           (fn [] (vec (map (fn [m] (nth m 1))
+                                                                                                            (mapcat (fn [l] (re-seq #"register-class![ \t\r\f\v]+\"([^\"]+)\"" l)) (rd/source-lines (text ctx f)))))))))])
                                                     regf))
                                  live (atom (set (concat (java-builtin ctx) @named (java-classes ctx (into [file] (:out @state))))))]
                              (loop []
