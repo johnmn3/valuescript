@@ -367,3 +367,14 @@ all NINE patches merged in /home/user/agents/integ (staged on scratch branch age
 - Drafts (untested, outside the tree): scratchpad/declfix/fix.patch (analyzer: the eager declared def resets the
   var's meta), scratchpad/toolfix/fix.patch (session-start digest memo). For the build after C, with ALL-second.patch.
 - Deleted (mine): /home/user/eveB, /home/user/land-31.
+
+## 2026-12-19 11:44 AM ET — landing 32: pair C INSTALLED (uncommitted), job ended RC=1 after the dev image
+- Pair C = 060057e1d8f42afd (46,175,129 B), core 4824cc914a2a58de = 16,270,997 B (NOT lean: landing 21 4.16 MB, B' 40.5 MB;
+  what holds the extra ~12 MB is UNMEASURED). SPEED-GATE 26.18 s vs 25.50 s ratio 1.03 PASS. callees CLEAN. records: none written.
+- Dev image child rc 0 (11:42 AM ET), then the build tool COMPILED BY PAIR C threw:
+  RUN-TRIP form 1484 throw StringIndexOutOfBoundsException "begin 116, end 281, length 274" -> RC=1 (11:43 AM ET).
+  Log /home/user/land-32.log. NOT root-caused. A substring past the end in toolchain/vs-build.vs as compiled by C
+  (byte vs char count?) — re-derive first: which form is 1484, same program on B' (banked) does not throw.
+- Tree: HEAD 184921a7b8b (pushed). 12 pair/dev files modified = pair C + whatever the dev-image child installed. No re-stamp
+  by C has run. No type-system suite has run on C. Disk 3.0 GB free (prune ~/.cache/vs/aot/<key>/c first).
+- NEXT: root-cause the RUN-TRIP (it blocks every `vs build` verb on C) -> core's 12 MB -> post32.sh --no-dev -> re-stamp by C.

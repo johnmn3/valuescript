@@ -1,0 +1,13 @@
+START32 184921a7b8b 10:29 AM ET
+VS-BUILD stale set: 0 records in 0 files (10:31:20 AM ET)
+VS-BUILD kernel ports and corpus harvest side by side (jobs 4) (10:31:21 AM ET)
+VS-BUILD RECORDS-CHECK: definitions 23985 · stale 0 · doubled 0 · layout value 17686 c (10:32:29 AM ET)
+VS-BUILD linked /home/user/land-32/link/byform.wasm 060057e1d8f42afd (10:55:51 AM ET)
+VS-BUILD land: SPEED-GATE: new 060057e1d8f42afd 26.18 s · previous dde1b3739bf83862 25.50 s · ratio 1.03 (tolerance 1.036) -> PASS (11:16:57 AM ET) BYFORM-LAND DONE: nine files in /home/user/land-32/link/land (11:16:57 AM ET)  (11:16:57 AM ET)
+VS-BUILD INSTALLED builder 060057e1d8f42afd core 4824cc914a2a58de kernel 7087696801130898 runtime cba89232d69736b6 (11:17:01 AM ET)
+VS-BUILD callees: UNRESOLVED-CALLEES: sites=2026 names=42 allowed=2026 stale=0 -> CLEAN (11:18:16 AM ET)
+VS-BUILD records: the landing wrote none (clean) (11:18:17 AM ET)
+VS-BUILD dev image (its own process, rc 0): vs: compiling the build (toolchain/vs-build.vs) (once per build) ... (11:42:48 AM ET)
+RUN-TRIP form 1484 throw #error {  :cause "begin 116, end 281, length 274"  :via  [{:type java.lang.StringIndexOutOfBoundsException    :message "begin 116, end 281, length 274"}] 
+RC=1
+END 11:43 AM ET
