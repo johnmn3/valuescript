@@ -17287,18 +17287,27 @@
 ;;                        (let [v__zle (long (vs.core/prog-h-lbuf-grow v__zlb v__zln))]
 ;;                          (mmap/i64! (+ v__zle (bit-shift-left v__zln 3)) i)
 ;;                          (recur (inc i) v__zle (inc v__zln) (if (< v__zlc 61439) (* 2 v__zlc) 122877)))
-;;                        (vs.core/prog-h-lbuf-st (vs.core/prog-h-lbuf-st (vs.core/prog-h-lbuf-st0) (inc i))
-;;                                                (vs.core/prog-h-lbuf-vec1 v__zlb v__zln i))))
+;;                        (vs.core/prog-h-lbuf-st (vs.core/prog-h-lbuf-st (vs.core/prog-h-lbuf-st0) (inc i)) i))))
 ;;                    v__zln))]
 ;;     (if (vs.core/prog-h-lbuf-st? v__zlr)
-;;       (let [i (long (nth v__zlr 1)) v (nth v__zlr 2)]
-;;         (loop [i i v v] (if (< i n) (recur (inc i) (conj v i)) (count v))))   ;; as ZH reads a loop a local seeds
+;;       (let [i (long (nth v__zlr 1)) v__zlw (long (nth v__zlr 2))          ;; THE CHUNKS (zl-cont-chunks)
+;;             v__zlq (vs.core/prog-h-lbuf-dir v__zlb) v__zld1 (long (vs.core/prog-h-lbuf-next v__zlq 122877))]
+;;         (mmap/i64! v__zld1 v__zlw)
+;;         (loop [i i  v__zld v__zld1  v__zln 1  v__zlt 122877]
+;;           (if (< i n)
+;;             (if (< v__zln 122877)
+;;               (do (mmap/i64! (+ v__zld (bit-shift-left v__zln 3)) i) (recur (inc i) v__zld (inc v__zln) v__zlt))
+;;               (let [v__zle (long (vs.core/prog-h-lbuf-next v__zlq (+ v__zlt 122877)))]
+;;                 (mmap/i64! v__zle i)
+;;                 (recur (inc i) v__zle 1 (+ v__zlt 122877))))
+;;             (+ v__zlt v__zln))))
 ;;       v__zlr))
 ;; THE LAST SIZE (2026-12-19): the array is one block, and the allocator gives back no block past 983,040 B
 ;; (program_runtime.vs $alloc_sized: a longer one is a run of claimed regions, which nothing frees) — 122,877 longs. A
 ;; buffer full at that size is not grown: the loop ends with THE STATE (zl-bail: what its recur was about to hand on,
-;; the vector made once with the step taken) and the loop as written goes on from it, so a loop of any length frees
-;; what it used. MEASURED before (pair 8b2717b7d6ca5bf5, the buffer doubling without a bound, by hand): a loop of
+;; the element it could not store in the accumulator's place) and goes on over THE CHUNKS — more long arrays of that
+;; size, held by a directory the frame binds (zl-cont-chunks) — so a loop of any length frees what it used. A map's
+;; loop goes on as written from THE STATE (zl-cont-written). MEASURED before (pair 8b2717b7d6ca5bf5, the buffer doubling without a bound, by hand): a loop of
 ;; 100,000 conjs took a 1,048,600 B block a call and kept it; and its growth was the row's time (9 ns an element of 9.4,
 ;; the fresh regions' first touch).
 ;; The loop keeps its shape — its own test where it stood, each conjing recur a store and a recur, the full buffer's arm
@@ -17558,15 +17567,19 @@
 ;; the tails rewritten (zl-tail-ok? holds). cx: [a j buf d ln cap kind] — the buffer's name (bound around the loop), the
 ;; loop's three names in the accumulator's slot, and the accumulator's kind (zl-kind)
 (declare zl-rw)
+;; what (count a) reads: the length — in a loop over THE CHUNKS (kind 2, zl-cont-chunks) the elements of the full
+;; chunks before the current one, then its length
+(defn zl-cn [cx]
+  (if (= (form-nth cx 6) 2) (zh-sp-l3 (zh-sym "+") (form-nth cx 5) (form-nth cx 4)) (form-nth cx 4)))
 (defn zl-rw-body [acc x from cx locals ns]
-  (let [n (form-count x) a (form-nth cx 0) ln (form-nth cx 4)]
+  (let [n (form-count x) a (form-nth cx 0) ln (zl-cn cx)]
     (loop [i from acc acc]
       (if (< i (- n 1))
         (recur (+ i 1) (reader-accum-push acc (zl-sub (form-nth x i) a ln locals ns)))
         (reader-accum-push acc (zl-rw (form-nth x i) cx locals ns))))))
 ;; (recur …) with a's slot the three dd nl nc
 (defn zl-rw-args [x cx locals ns dd nl nc]
-  (let [a (form-nth cx 0) j (form-nth cx 1) ln (form-nth cx 4) n (- (form-count x) 1)]
+  (let [a (form-nth cx 0) j (form-nth cx 1) ln (zl-cn cx) n (- (form-count x) 1)]
     (zh-l (loop [i 0 acc (accumulator-1 (form-nth x 0))]
             (if (< i n)
               (recur (+ i 1)
@@ -17598,7 +17611,7 @@
 ;; run it, the accumulator's `acc1` (the vector or map as written with this step taken). The site hands the state to
 ;; the loop as written (zl-loop-site). An array is never grown past the largest block the allocator gives back
 (defn zl-bail [x cx locals ns acc1]
-  (let [a (form-nth cx 0) j (form-nth cx 1) ln (form-nth cx 4) n (- (form-count x) 1)]
+  (let [a (form-nth cx 0) j (form-nth cx 1) ln (zl-cn cx) n (- (form-count x) 1)]
     (loop [i 0 st (zh-sp-l1 (zh-sp-vsq "prog-h-lbuf-st0"))]
       (if (< i n)
         (recur (+ i 1)
@@ -17666,6 +17679,19 @@
     (cond
       (zh-is? y a) (zl-rw-args x cx locals ns d ln cap)
       (= (form-nth cx 6) 1) (zm-rw-step x y cx locals ns)
+      ;; THE CHUNKS (kind 2; cap names t, the elements of the full chunks before this one): the current chunk takes
+      ;; the element while it has room — every chunk is the last size — and a full one stays where the directory
+      ;; holds it while the next is made (core.vs prog-h-lbuf-next), the element its first
+      (= (form-nth cx 6) 2)
+      (let [v (zl-sub (form-nth y 2) a (zl-cn cx) locals ns)
+            e (zl-s a "e")
+            t1 (zh-sp-l3 (zh-sym "+") cap 122877)]
+        (zh-sp-l4 (zh-sp-u "if") (zh-sp-l3 (zh-sym "<") ln 122877)
+                  (zh-sp-l3 (zh-sp-u "do") (zl-store d ln v) (zl-rw-args x cx locals ns d (zh-sp-l2 (zh-sym "inc") ln) cap))
+                  (zh-sp-l4 (zh-sym "let")
+                            (make-vector (accumulator-2 e (zh-sp-l2 (zh-sym "long") (zh-sp-l3 (zh-sp-vsq "prog-h-lbuf-next") buf t1))))
+                            (zl-store e 0 v)
+                            (zl-rw-args x cx locals ns e 1 t1))))
       :else
       (let [v (zl-sub (form-nth y 2) a ln locals ns)
             e (zl-s a "e")
@@ -17682,18 +17708,21 @@
                                                   (zh-sp-l4 (zh-sp-u "if") (zh-sp-l3 (zh-sym "<") cap 61439)
                                                             (zh-sp-l3 (zh-sym "*") 2 cap)
                                                             122877)))
-                            (zl-bail x cx locals ns (zh-sp-l4 (zh-sp-vsq "prog-h-lbuf-vec1") buf ln v))))))))
+                            ;; THE STATE's accumulator slot is the element this step could not store: the site
+                            ;; goes on over THE CHUNKS (zl-cont-chunks), the element the next chunk's first
+                            (zl-bail x cx locals ns v)))))))
 (defn zl-rw-exit [x cx locals ns]
   (let [a (form-nth cx 0) ln (form-nth cx 4)]
     (cond
       (not (zh-mentions? x a)) x
-      (zl-ok? x a locals ns) (zl-sub x a ln locals ns)
-      :else (let [v (if (= (form-nth cx 6) 1)
-                      (zh-sp-l4 (zh-sp-vsq "prog-h-lmap-map") (form-nth cx 2) ln (form-nth cx 5))
-                      (zh-sp-l3 (zh-sp-vsq "prog-h-lbuf-vec") (form-nth cx 2) ln))]
+      (zl-ok? x a locals ns) (zl-sub x a (zl-cn cx) locals ns)
+      :else (let [v (cond (= (form-nth cx 6) 1) (zh-sp-l4 (zh-sp-vsq "prog-h-lmap-map") (form-nth cx 2) ln (form-nth cx 5))
+                          ;; THE CHUNKS: the vector of every chunk's elements, in order (core.vs prog-h-lbuf-vecs)
+                          (= (form-nth cx 6) 2) (zh-sp-l4 (zh-sp-vsq "prog-h-lbuf-vecs") (form-nth cx 2) (form-nth cx 5) ln)
+                          :else (zh-sp-l3 (zh-sp-vsq "prog-h-lbuf-vec") (form-nth cx 2) ln))]
               (if (zh-is? x a) v (zh-sp-l3 (zh-sym "let") (make-vector (accumulator-2 (zh-sp-u a) v)) x))))))
 (defn zl-rw [x cx locals ns]
-  (let [a (form-nth cx 0) ln (form-nth cx 4)]
+  (let [a (form-nth cx 0) ln (zl-cn cx)]
     (cond
       (zl-recur? x) (zl-rw-recur x cx locals ns)
       (zh-core? x "if" locals ns)
@@ -17842,6 +17871,79 @@
 (defn zl-uniq [v]   ;; a vector form of strings, each once
   (let [n (form-count v)]
     (loop [i 0 out (f1-locals0)] (if (< i n) (recur (+ i 1) (zl-with out (form-nth v i))) out))))
+;; THE STATE read back, a map's (kind 1): each name bound to the state's value for it — a name long through the loop as
+;; the long it is — then the loop as written seeded by those locals, which ZH takes as it takes any loop whose
+;; accumulator a local seeds (its transient where the local holds a vector or a plain map).
+;; MEASURED before (pair 3f989171cb966781, 2026-12-19): the continuation began at (nth r k), a
+;; seed ZH does not take, and 100,000 distinct keys ran 19,443 ns a key where ZH's loop ran 5,189
+(defn zl-cont-written [f bv L0 r l2 ns]
+  (let [nv (form-count bv)
+        cbv (make-vector
+              (loop [q 0 acc (reader-accum-new)]
+                (if (< q nv)
+                  (let [g0 (zh-sp-l3 (zh-sym "nth") r (+ (zh-half q) 1))]
+                    (recur (+ q 2)
+                           (reader-accum-push (reader-accum-push acc (form-nth bv q))
+                                              (if (f1-local? L0 (reader-symbol-name (form-nth bv q)))
+                                                (zh-sp-l2 (zh-sym "long") g0)
+                                                g0))))
+                  acc)))
+        lbv (make-vector
+              (loop [q 0 acc (reader-accum-new)]
+                (if (< q nv)
+                  (recur (+ q 2) (reader-accum-push (reader-accum-push acc (form-nth bv q)) (form-nth bv q)))
+                  acc)))
+        cl (zh-l (loop [i 2 acc (accumulator-2 (form-nth f 0) lbv)]
+                   (if (< i (form-count f)) (recur (+ i 1) (reader-accum-push acc (form-nth f i))) acc)))
+        clz (zh-loop-site cl l2 ns)]
+    (zh-sp-l3 (zh-sym "let") cbv (if (nil? clz) cl clz))))
+;; THE CHUNKS (2026-12-19): a vector's loop whose buffer is full at its last size goes on in the same shape, over more
+;; long arrays of that size. THE STATE holds what each binding has one iteration on and, in the accumulator's slot, the
+;; element the full buffer could not take. The site binds each name from it, makes the directory — an object array
+;; whose element 0 is the full buffer (core.vs prog-h-lbuf-dir) — and the next chunk with that element its first, then
+;; runs the loop's body again (zl-rw, kind 2) over the chunk's address, its length and the count of the elements in
+;; the full chunks before it: a store while the chunk has room, the next chunk when it has none (prog-h-lbuf-next),
+;; (count a) the two added, an exit that reads more of a the vector of every chunk (prog-h-lbuf-vecs). Each chunk is
+;; an ordinary long array the directory holds by its counted store, and the directory an ordinary array this frame
+;; binds: when the frame lets it go the chunks go with it, by the counts (docs/memory-model.md: the writer holds what
+;; it stores and drops what it lets go). No chunk is past the largest block the allocator gives back, so a loop of
+;; any length frees what it used. Every loop local is still a long.
+;; MEASURED before (pair c5e652db6eccf2eb, same box): the full buffer was made a vector (prog-h-lbuf-vec1) and the loop
+;; as written went on from it through ZH's transient — callgrind, one element past the last size: 4,234 instructions
+;; for each of the 122,877 elements handed over (the vector 1,955, the transient's copy 3,617); a loop of 300,000 conjs
+;; ran 447 ns an element where 100,000 ran 2.8 (the shipped pair 455), and one answering its vector 605 (shipped 416).
+(defn zl-cont-chunks [f bv cx L0 r l2 ns]
+  (let [a (form-nth cx 0) j (form-nth cx 1) b0 (form-nth cx 2) d (form-nth cx 3) ln (form-nth cx 4)
+        p (+ j j) nv (form-count bv)
+        w (zl-s a "w") qd (zl-s a "q") t (zl-s a "t") d1 (zl-s a "d1")
+        cx2 (make-vector (accumulator-7 a j qd d ln t 2))
+        cb0 (loop [q 0 acc (reader-accum-new)]
+              (if (< q nv)
+                (let [g0 (zh-sp-l3 (zh-sym "nth") r (+ (zh-half q) 1))]
+                  (recur (+ q 2)
+                         (if (= q p)
+                           (reader-accum-push (reader-accum-push acc w) (zh-sp-l2 (zh-sym "long") g0))
+                           (reader-accum-push (reader-accum-push acc (form-nth bv q))
+                                              (if (f1-local? L0 (reader-symbol-name (form-nth bv q)))
+                                                (zh-sp-l2 (zh-sym "long") g0)
+                                                g0)))))
+                acc))
+        cb1 (reader-accum-push (reader-accum-push cb0 qd) (zh-sp-l2 (zh-sp-vsq "prog-h-lbuf-dir") b0))
+        cbv (make-vector
+              (reader-accum-push (reader-accum-push cb1 d1)
+                                 (zh-sp-l2 (zh-sym "long") (zh-sp-l3 (zh-sp-vsq "prog-h-lbuf-next") qd 122877))))
+        nbv (make-vector
+              (loop [q 0 acc (reader-accum-new)]
+                (if (< q nv)
+                  (recur (+ q 2)
+                         (if (= q p)
+                           (reader-accum-push (reader-accum-push (reader-accum-push (reader-accum-push
+                             (reader-accum-push (reader-accum-push acc d) d1) ln) 1) t) 122877)
+                           (reader-accum-push (reader-accum-push acc (form-nth bv q)) (form-nth bv q))))
+                  acc)))]
+    (zh-sp-l4 (zh-sym "let") cbv
+              (zl-store d1 0 w)
+              (zh-l (zl-rw-body (accumulator-2 (form-nth f 0) nbv) f 2 cx2 l2 ns)))))
 (defn zl-loop-site [f locals ns]
   (let [bv (if (> (form-count f) 2) (form-nth f 1) nil)
         ;; a user namespace of the Clojure dialect only: there an integer token is a long and core's arithmetic over
@@ -17915,30 +18017,8 @@
                     ;; the loop's answer, or THE STATE of a loop whose array was full at its last size: then the loop
                     ;; as written, each binding begun at the state's value for it
                     r (zl-s a "r")
-                    ;; each name bound to the state's value for it — a name long through the loop as the long it is —
-                    ;; then the loop as written seeded by those locals, which ZH takes as it takes any loop whose
-                    ;; accumulator a local seeds (its transient where the local holds a vector or a plain map).
-                    ;; MEASURED before (pair 3f989171cb966781, 2026-12-19): the continuation began at (nth r k), a
-                    ;; seed ZH does not take, and 100,000 distinct keys ran 19,443 ns a key where ZH's loop ran 5,189
-                    cbv (make-vector
-                          (loop [q 0 acc (reader-accum-new)]
-                            (if (< q nv)
-                              (let [g0 (zh-sp-l3 (zh-sym "nth") r (+ (zh-half q) 1))]
-                                (recur (+ q 2)
-                                       (reader-accum-push (reader-accum-push acc (form-nth bv q))
-                                                          (if (f1-local? L0 (reader-symbol-name (form-nth bv q)))
-                                                            (zh-sp-l2 (zh-sym "long") g0)
-                                                            g0))))
-                              acc)))
-                    lbv (make-vector
-                          (loop [q 0 acc (reader-accum-new)]
-                            (if (< q nv)
-                              (recur (+ q 2) (reader-accum-push (reader-accum-push acc (form-nth bv q)) (form-nth bv q)))
-                              acc)))
-                    cl (zh-l (loop [i 2 acc (accumulator-2 (form-nth f 0) lbv)]
-                               (if (< i (form-count f)) (recur (+ i 1) (reader-accum-push acc (form-nth f i))) acc)))
-                    clz (zh-loop-site cl l2 ns)
-                    cont (zh-sp-l3 (zh-sym "let") cbv (if (nil? clz) cl clz))
+                    ;; past the last size: a vector's loop goes on over THE CHUNKS, a map's as written
+                    cont (if (= kind 1) (zl-cont-written f bv L0 r l2 ns) (zl-cont-chunks f bv cx L0 r l2 ns))
                     lp (zh-sp-l3 (zh-sym "let")
                                  (make-vector (accumulator-2 r lp0))
                                  (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sp-vsq "prog-h-lbuf-st?") r) cont r))

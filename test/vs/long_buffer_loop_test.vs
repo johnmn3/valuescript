@@ -171,6 +171,44 @@
     (is (= -122999 (peek b))))
   (is (= 246000 (repeated 2 123000)) "a loop that went on as written leaves the next call its own buffer"))
 
+;; THE CHUNKS (analyzer.vs zl-cont-chunks, 2026-12-19): past the last size the loop goes on in more long arrays of that
+;; size — 122,877, 245,754, 368,631 elements fill one, two, three — and an exit that reads more than the count makes
+;; the vector of every chunk in order. The answers are the loop's as written: each count on both sides of a chunk's
+;; edge, the elements at the edges, the other bindings carried, (count v) in the test, a recur that carries v as it is.
+;; MEASURED before (pair c5e652db6eccf2eb, same box): the loop went on as written through a vector of the full buffer
+;; — 300,000 conjs 447 ns an element where 100,000 ran 2.8, and one answering its vector 605
+(deftest over-the-chunks
+  (is (= 245753 (cnt 245753)))
+  (is (= 245754 (cnt 245754)))
+  (is (= 245755 (cnt 245755)))
+  (is (= 368631 (cnt 368631)))
+  (is (= 368632 (cnt 368632)))
+  (let [v (sq 300000)]
+    (is (= 300000 (count v)))
+    (is (= 15098511376 (nth v 122876)))
+    (is (= 15098757129 (nth v 122877)))
+    (is (= 60394537009 (nth v 245753)))
+    (is (= 60395028516 (nth v 245754)))
+    (is (= 89999400001 (peek v)))
+    (is (= 8999955000050000 (reduce + 0 v))))
+  (is (= (vec (range 300000)) (from 0 300000)) "every element in its place")
+  (is (= [250000 7 -249992] (ends 250000)))
+  (let [v (by-count 250000)]
+    (is (= 250000 (count v)) "(count v) in the test reads every chunk's elements")
+    (is (= 491508 (nth v 245754))))
+  (let [v (evens 600000)]
+    (is (= 300000 (count v)) "a recur that carries v as it is")
+    (is (= 491508 (nth v 245754)))
+    (is (= 599998 (peek v))))
+  (let [v (stepped 250000 3)]
+    (is (= 250000 (count v)))
+    (is (= 737265 (nth v 245755))))
+  (let [[s v] (mid 250000)]
+    (is (= 31249875000 s) "a binding after the accumulator's is carried")
+    (is (= 249998 (peek v))))
+  (is (= [250000 250000] (effects 250000)) "an iteration runs once on either side of each edge")
+  (is (= 750000 (repeated 3 250000)) "each call frees its chunks and the next makes its own"))
+
 ;; THE FIRST TEST (analyzer.vs zl-first-test, 2026-12-19): the buffer is taken only by a run whose first test sends the
 ;; loop on a trip; a run of no trips, and a loop whose first test the entry cannot run, is the loop as written. The
 ;; answers are the same either way — these are the shapes on both sides of that test.

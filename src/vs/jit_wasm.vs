@@ -12753,7 +12753,10 @@
         ;; THE STATE of a loop whose array is full at its last size, and the accumulator in it: made once, in the
         ;; iteration that ends the loop
         (= nm "vs.core/prog-h-lbuf-st0") (= nm "vs.core/prog-h-lbuf-st")
-        (= nm "vs.core/prog-h-lbuf-vec1") (= nm "vs.core/prog-h-lmap-map1"))))
+        (= nm "vs.core/prog-h-lmap-map1")
+        ;; THE CHUNKS (analyzer.vs zl-cont-chunks): the next chunk, once every 122,877 stores — the directory holds
+        ;; it by its own store, and its address's box is the enclosing scope's — and the chunks' vector, once
+        (= nm "vs.core/prog-h-lbuf-next") (= nm "vs.core/prog-h-lbuf-vecs"))))
 (declare w5-sc-stmt-pure?)
 ;; pair 2 (type-system unit N): a call the rung types THROUGH THE DOUBLE DOOR (a `+ - *` fold or a Double `/` whose class is
 ;; Double over an operand the rung does not class) or THE EQ DOOR (`=` / `not=` of a rung long and such an operand) is NOT

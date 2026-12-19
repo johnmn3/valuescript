@@ -267,7 +267,7 @@
 (declare rt-accpush rt-accvec rt-addr rt-afn rt-aget1 rt-alloc-big rt-alloc-blocks)
 (declare rt-alloc-free-blocks rt-alloc-free-pairs rt-alloc-release-pages rt-alloc-set-id rt-alloc-trace-off rt-alloc-trace-on)
 (declare rt-alloc-trace-read rt-alloc-track-start rt-alloc-track-stop rt-apply rt-arr-kind rt-arr-kind!)
-(declare rt-arr-resize! rt-arr-vec rt-arr-zeros rt-lmap-grow!)
+(declare rt-arr-resize! rt-arr-vec rt-arr-vecs rt-arr-zeros rt-lmap-grow!)
 (declare rt-array-map? rt-array-zipmap rt-atom-mark! rt-atom-meta rt-atom-meta-get rt-atom-meta-set! rt-atom-cas-meta! rt-atom-cas-id!)
 (declare rt-atom-new rt-atom-peek rt-atom-retire! rt-atom-write! rt-bfn-new rt-bigdec?)
 (declare rt-hm-get3)
@@ -6968,16 +6968,39 @@
   [b n]
   (if (= n 0) (rt-vec0) (rt-arr-vec b (rt-idx n))))
 
-(defn prog-h-lbuf-vec1
-  "prog-h-lbuf-vec's vector with x conjed: the vector the loop as written holds after the step a buffer full at its
-  last size could not take."
-  [b n x]
-  (prog--conj (prog-h-lbuf-vec b n) x))
+;; THE CHUNKS (analyzer.vs zl-cont-chunks, 2026-12-19): a vector's loop whose buffer is full at its last size goes on
+;; in more long arrays of that size. The directory is an ordinary object array: element 0 the full buffer, each later
+;; element the chunk made when the one before it was full. It holds each by its counted store (prog--aset--3), so when
+;; the loop's frame lets the directory go the chunks go with it, by the counts; no chunk is past the largest block the
+;; allocator gives back. 4,400 slots: a chunk's data block is 983,040 B, so more chunks than that is more than a
+;; 32-bit memory holds.
+(defn prog-h-lbuf-dir
+  "The directory of long buffer b's chunks, b itself its chunk 0."
+  [b]
+  (let [q (prog-h-arr-sized 9 4400)]
+    (prog--aset--3 q 0 b)
+    q))
+
+(defn prog-h-lbuf-next
+  "A fresh chunk — a long array of the last size, 122,877 elements — stored in directory q as the chunk that follows
+  the t elements of the full ones (t a multiple of 122,877). Answers the address of its element 0, as
+  prog-h-lbuf-base does."
+  [q t]
+  (let [c (rt-arr-zeros 4 122877)]
+    (prog--aset--3 q (prog--quot--2 t 122877) c)
+    (prog-h-lbuf-base c)))
+
+(defn prog-h-lbuf-vecs
+  "The vector of every element of directory q's chunks, in order: the t elements of the full ones, then the first n
+  of the chunk after them — the value the loop as written answers."
+  [q t n]
+  (rt-arr-vecs q (rt-idx (prog--quot--2 t 122877)) (rt-idx n)))
 
 ;; THE STATE a loop ends with when its buffer is full at its last size: a vector of this mark, then the value each
-;; binding of the loop as written has one iteration on — the recur's arguments, in order, the accumulator's the vector
-;; or map with the step taken (prog-h-lbuf-vec1, prog-h-lmap-map1). The site reads it back into the loop as written
-;; (analyzer.vs zl-loop-site). The mark is this namespace's own atom: no value a program's loop answers holds it first.
+;; binding of the loop as written has one iteration on — the recur's arguments, in order; the accumulator's is a
+;; map's with the step taken (prog-h-lmap-map1), a vector's the element the full buffer could not take. The site reads
+;; a map's back into the loop as written and goes on over THE CHUNKS for a vector's (analyzer.vs zl-loop-site). The
+;; mark is this namespace's own atom: no value a program's loop answers holds it first.
 (def prog-h-lbuf-mark (prog--atom--1 (rt-nil)))
 (defn prog-h-lbuf-st0 [] (prog--conj (rt-vec0) prog-h-lbuf-mark))
 (defn prog-h-lbuf-st [s x] (prog--conj s x))

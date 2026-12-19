@@ -96932,6 +96932,111 @@
          (wasm/i32-store b (wasm/shl c2 2) :offset 8)
          (arr_big_flush (wasm/shl c 2))   ;; the old table: 4c longs
          b))
+     ;; ── THE CHUNKS' VECTOR (2026-12-19; analyzer.vs zl-cont-chunks, core.vs prog-h-lbuf-vecs) ───────────────────────
+     ;; `(rt-arr-vecs q k n)` -> a fresh kernel vector of every element of THE LONG BUFFER'S CHUNKS, in order: q an
+     ;; array of value slots whose elements 0 .. k-1 are raw long arrays read whole and whose element k is one read to
+     ;; its first n. Built as $rt_arr_vec builds one array's — the elements boxed into a builder's data block in one
+     ;; pass, the vector made of that block in one kernel call (vec_from_offs) — for the first 245,754 elements: that
+     ;; block is 983,040 B, the largest the allocator gives back ($alloc_sized: a longer one is a run of claimed
+     ;; regions, which nothing frees), so no temporary of this row is past it. Every later element is boxed and
+     ;; conjed onto that vector by the linear conj ($accvec_run's raw arm: sound on a root no one else holds), under
+     ;; the guard $accvec runs its build under. A q that is no array of value slots, a k past its length, an element
+     ;; that is no raw long array, n past the last one's length: each traps.
+     ;; chunk c of q, a raw long array
+     (wasm/defn- arr_chunk [q c]
+       (wasm/let [a 0]
+         (wasm/set! a (acc_slot (acc_data q) c))
+         (wasm/when (wasm/zero? (acc_is a)) (wasm/unreachable))
+         (wasm/when (wasm/not= (acc_rawk a) 1) (wasm/unreachable))
+         a))
+     ;; the elements chunk c gives: its length, the last one's (c = kk) its first m
+     (wasm/defn- arr_chunk_len [q c kk m]
+       (wasm/let [n 0]
+         (wasm/set! n (wasm/i32-load (arr_chunk q c) :offset 8))
+         (wasm/when (wasm/= c kk)
+           (wasm/when (wasm/>u m n) (wasm/unreachable))
+           (wasm/return m))
+         n))
+     ;; the chunks' first f0 elements, each boxed, in a fresh 'vec ' data block of capacity f0, fill f0 ($acc_boxed's
+     ;; block: uncounted, its publish holds the boxes)
+     (wasm/defn- arr_chunks_boxed [q kk m f0]
+       (wasm/let [d 0 c 0 o 0 ln 0 i 0 p 0]
+         (wasm/set! d (acc_data_new (wasm/if (wasm/<u f0 10) 10 f0)))
+         (wasm/block chunks
+           (wasm/loop C
+             (wasm/br-if chunks (wasm/>u c kk))
+             (wasm/br-if chunks (wasm/>=u o f0))
+             (wasm/set! ln (arr_chunk_len q c kk m))
+             (wasm/set! p (wasm/+ (acc_data (arr_chunk q c)) 24))
+             (wasm/set! i 0)
+             (wasm/block done
+               (wasm/loop L
+                 (wasm/br-if done (wasm/>=u i ln))
+                 (wasm/br-if done (wasm/>=u (wasm/+ o i) f0))
+                 (wasm/i32-store (wasm/+ (wasm/+ d 24) (wasm/shl (wasm/+ o i) 2))
+                                 (mk_lng (wasm/i64-load (wasm/+ p (wasm/shl i 3)))))
+                 (wasm/set! i (wasm/+ i 1))
+                 (wasm/br L)))
+             (wasm/set! o (wasm/+ o ln))
+             (wasm/set! c (wasm/+ c 1))
+             (wasm/br C)))
+         (wasm/i32-store (wasm/+ d 16) f0)
+         d))
+     ;; the vector: the block's f0 boxes in one kernel call, then each element past them a linear conj
+     (wasm/defn- accvecs_run [d f0 q kk m]
+       (wasm/let [v 0 c 0 o 0 ln 0 i 0 p 0]
+         (wasm/drop (kernel/tally_floor_mark))
+         (wasm/set! v (kernel/vec_from_offs (wasm/+ d 24) f0))
+         (wasm/when (wasm/< v 0) (oom_vec))
+         (wasm/block chunks
+           (wasm/loop C
+             (wasm/br-if chunks (wasm/>u c kk))
+             (wasm/set! ln (arr_chunk_len q c kk m))
+             (wasm/when (wasm/>u (wasm/+ o ln) f0)
+               (wasm/set! p (wasm/+ (acc_data (arr_chunk q c)) 24))
+               (wasm/set! i (wasm/if (wasm/>u f0 o) (wasm/- f0 o) 0))
+               (wasm/block done
+                 (wasm/loop L
+                   (wasm/br-if done (wasm/>=u i ln))
+                   (wasm/set! v (k_vec_conj_lin v (mk_lng (wasm/i64-load (wasm/+ p (wasm/shl i 3))))))
+                   (wasm/when (wasm/< v 0) (oom_vec))
+                   (wasm/set! i (wasm/+ i 1))
+                   (wasm/br L))))
+             (wasm/set! o (wasm/+ o ln))
+             (wasm/set! c (wasm/+ c 1))
+             (wasm/br C)))
+         v))
+     ;; $accvec's guard over $accvecs_run: a fault a tier serves retries the whole build from a fresh root
+     (wasm/defn- accvecs [d f0 q kk m]
+       (wasm/let [p 0 tk 0 g 0 w :- :i64 0]
+         (wasm/set! g (pm_enter))
+         (wasm/block out
+           (wasm/loop again
+             (wasm/set! p (wasm/block caught :- :i32
+                            (wasm/return (pm_leave g (wasm/try-table :- :i32 [[:catch f1gap caught]] (accvecs_run d f0 q kk m))))))
+             (wasm/when (wasm/< g 0) (wasm/set! g (kernel/retire_begin_read)))
+             (wasm/set! w (pm_serve_g p tk g))
+             (wasm/set! tk (wasm/i32-wrap-i64 w))
+             (wasm/set! g (wasm/i32-wrap-i64 (wasm/shr-u w 32N)))
+             (wasm/br again)))
+         (wasm/unreachable)))
+     (wasm/defn rt_arr_vecs {:export "prog:vs.core/rt-arr-vecs"} [q k n]
+       (wasm/let [kk 0 m 0 tot 0 c 0 f0 0 h 0]
+         (wasm/when (wasm/zero? (acc_is q)) (wasm/unreachable))
+         (wasm/when (acc_rawk q) (wasm/unreachable))
+         (wasm/set! kk (uzp k))
+         (wasm/set! m (uzp n))
+         (wasm/when (wasm/>=u kk (acc_len q)) (wasm/unreachable))
+         (wasm/block summed
+           (wasm/loop S
+             (wasm/br-if summed (wasm/>u c kk))
+             (wasm/set! tot (wasm/+ tot (arr_chunk_len q c kk m)))
+             (wasm/set! c (wasm/+ c 1))
+             (wasm/br S)))
+         (wasm/set! f0 (wasm/if (wasm/>u tot 245754) 245754 tot))
+         ;; the block under a builder's handle, as $rt_arr_vec's is: this call's temporary
+         (wasm/set! h (acc_handle (arr_chunks_boxed q kk m f0) f0))
+         (accvecs (acc_data h) f0 q kk m)))
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)
      ;; ── post-string-nth THE INDEX WORD ── end
