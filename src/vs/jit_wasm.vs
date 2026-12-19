@@ -12212,8 +12212,42 @@
   (w5-emit-typed mb x env) (vs.jit.wasm-builder/i32-load mb 2 24) (w5-emit-typed mb k env) (vs.jit.wasm-builder/i32-load mb 2 24) (vs.jit.wasm-builder/i32-xor mb)
   (vs.jit.wasm-builder/wasm-buffer-end mb)
   (vs.jit.wasm-builder/i32-or mb))
+;; THE MISS AGAINST THE LITERAL'S OWN TEXT (2026-12-19): K's block is the canonical keyword of the literal's text
+;; (program_runtime.vs leg!intern's 0x02 arm: kw_intern over the text after the mark; $kw_mk writes its byte count @+16
+;; and its bytes @+24), so K's count and first bytes are the literal's, known here — the test compares x's against two
+;; constants and reads nothing of K's but its typekey (the guard above, which stays: an image whose keyword literals are
+;; marked string leaves runs the test as written). MEASURED before (pair c5e652db6eccf2eb, the scoreboard's kw-eq loop
+;; disassembled from its native object, F_clo-b44d03d542d34990): a miss ran 50 instructions and 22 loads, 12 of the
+;; loads K's word, count (three times) and text again — the engine's C compiler re-reads each past the call arm — and the
+;; row (a hit and a miss in turn) took 1.78 ns an iteration, the JVM 1.80-1.97. Only for a literal whose text is ASCII,
+;; where its bytes are its characters (w5-kw-lit-ascii); any other literal keeps w5-emit-ident-kw-ne.
+(defn w5-kw-lit-byte [s i]   ;; s's byte at i when it is 1..127, else -1 (rt-str-byte?: the byte row builder code reads)
+  (loop [b 1] (if (< b 128) (if (vs.core/rt-str-byte? s i b) b (recur (+ b 1))) -1)))
+(defn w5-kw-lit-ascii [k]    ;; the keyword literal's text (":name", ":ns/name") when every byte of it is ASCII, else nil
+  (let [s (-u5-strget (ir-get k "value"))]
+    (if (nil? s)
+      nil
+      (let [n (count s)]
+        (if (< n 1)
+          nil
+          (loop [i 0] (if (< i n) (if (< (w5-kw-lit-byte s i) 0) nil (recur (+ i 1))) s)))))))
+(defn w5-kw-lit-word [s n]   ;; the first min(n, 4) bytes of s as the i32 a little-endian load @+24 reads
+  (loop [i (- (if (< n 4) n 4) 1) w 0] (if (>= i 0) (recur (- i 1) (+ (* w 256) (w5-kw-lit-byte s i))) w)))
+(defn w5-kw-lit-mask [n] (if (= n 1) 255 (if (= n 2) 65535 16777215)))   ;; the bytes a count under 4 covers
+(defn w5-emit-ident-kw-ne-lit [mb x s env]
+  (let [n (count s)]
+    (w5-emit-typed mb x env) (vs.jit.wasm-builder/i32-load mb 2 0) (vs.jit.wasm-builder/i32-const mb 1802988646) (vs.jit.wasm-builder/i32-ne mb)
+    (w5-emit-typed mb x env) (vs.jit.wasm-builder/i32-load mb 2 16) (vs.jit.wasm-builder/i32-const-int mb n) (vs.jit.wasm-builder/i32-ne mb)
+    (vs.jit.wasm-builder/i32-or mb)
+    (w5-emit-typed mb x env) (vs.jit.wasm-builder/i32-load mb 2 24)
+    (if (< n 4)
+      (do (vs.jit.wasm-builder/i32-const-int mb (w5-kw-lit-mask n)) (vs.jit.wasm-builder/i32-and mb))
+      nil)
+    (vs.jit.wasm-builder/i32-const-int mb (w5-kw-lit-word s n)) (vs.jit.wasm-builder/i32-ne mb)
+    (vs.jit.wasm-builder/i32-or mb)))
 (defn w5-emit-ident-kw-miss [mb test env]
-  (let [ki (if (w5-ident-kw-lit? (call-arg test 1)) 1 0) k (call-arg test ki) x (call-arg test (- 1 ki))]
+  (let [ki (if (w5-ident-kw-lit? (call-arg test 1)) 1 0) k (call-arg test ki) x (call-arg test (- 1 ki))
+        s (w5-kw-lit-ascii k)]
     (w5-emit-typed mb x env) (vs.jit.wasm-builder/i32-const-int mb 65536) (vs.jit.wasm-builder/i32-sub mb)
     (vs.jit.wasm-builder/memory-size mb) (vs.jit.wasm-builder/i32-const-int mb 65536) (vs.jit.wasm-builder/i32-mul mb)
     (vs.jit.wasm-builder/i32-const-int mb 65568) (vs.jit.wasm-builder/i32-sub mb)
@@ -12221,7 +12255,7 @@
     (w5-emit-typed mb k env) (vs.jit.wasm-builder/i32-load mb 2 0) (vs.jit.wasm-builder/i32-const mb 1802988646) (vs.jit.wasm-builder/i32-eq mb)
     (vs.jit.wasm-builder/i32-and mb)
     (vs.jit.wasm-builder/if-result-i32 mb)
-    (w5-emit-ident-kw-ne mb x k env)
+    (if (nil? s) (w5-emit-ident-kw-ne mb x k env) (w5-emit-ident-kw-ne-lit mb x s env))
     (vs.jit.wasm-builder/wasm-buffer-else mb)
     (vs.jit.wasm-builder/i32-const mb 0)
     (vs.jit.wasm-builder/wasm-buffer-end mb)

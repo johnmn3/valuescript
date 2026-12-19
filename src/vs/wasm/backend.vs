@@ -4930,18 +4930,33 @@
       (cu/dsl-list3 'wasm/bit-xor (cu/dsl-list4 'wasm/i32-load (d-ident-opd cx test xi env) :offset 24)
                     (cu/dsl-list4 'wasm/i32-load (d-ident-opd cx test ki env) :offset 24)))))
 
+(defn d-ident-kw-ne-lit
+  "jw/w5-emit-ident-kw-ne-lit (THE MISS AGAINST THE LITERAL'S OWN TEXT, 2026-12-19): d-ident-kw-ne with K's byte count
+   and first min(count, 4) bytes as the constants its ASCII text s gives — nothing of K's block is read"
+  [cx test xi s env]
+  (let [n (count s)
+        t (cu/dsl-list4 'wasm/i32-load (d-ident-opd cx test xi env) :offset 24)]
+    (cu/dsl-list3 'wasm/bit-or
+      (cu/dsl-list3 'wasm/bit-or
+        (cu/dsl-list3 'wasm/not= (cu/dsl-list2 'wasm/i32-load (d-ident-opd cx test xi env)) 1802988646)
+        (cu/dsl-list3 'wasm/not= (cu/dsl-list4 'wasm/i32-load (d-ident-opd cx test xi env) :offset 16) (int-form n)))
+      (cu/dsl-list3 'wasm/not=
+                    (if (< n 4) (cu/dsl-list3 'wasm/bit-and t (int-form (jw/w5-kw-lit-mask n))) t)
+                    (int-form (jw/w5-kw-lit-word s n))))))
+
 (defn d-ident-kw-miss
   "jw/w5-emit-ident-kw-miss (A KEYWORD LITERAL'S MISS, 2026-12-18): a different word than the keyword literal answers 0
    inline when the two blocks show it (x a readable block, K a keyword block, and d-ident-kw-ne); else the test as written"
   [cx test env]
-  (let [ki (if (jw/w5-ident-kw-lit? (jw/call-arg test 1)) 1 0) xi (- 1 ki)]
+  (let [ki (if (jw/w5-ident-kw-lit? (jw/call-arg test 1)) 1 0) xi (- 1 ki)
+        s (jw/w5-kw-lit-ascii (jw/call-arg test ki))]
     (cu/dsl-list6 'wasm/if :- :i32
       (cu/dsl-list6 'wasm/if :- :i32
         (cu/dsl-list3 'wasm/bit-and
           (cu/dsl-list3 'wasm/<u (cu/dsl-list3 'wasm/- (d-ident-opd cx test xi env) (int-form 65536))
                         (cu/dsl-list3 'wasm/- (slab-end) (int-form 65568)))
           (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i32-load (d-ident-opd cx test ki env)) 1802988646))
-        (d-ident-kw-ne cx test xi ki env)
+        (if (nil? s) (d-ident-kw-ne cx test xi ki env) (d-ident-kw-ne-lit cx test xi s env))
         0)
       0
       (d-emit-test-generic cx test env))))
