@@ -2,7 +2,7 @@ vs-record 1
 name clo-8e4dbedad9cfdfc9
 source src/java/nio/file/Files.vs
 span sha256:016bff031dd153dc11fc772f3053127b4637af511a6ec6461830974d8c065727 433
-module clo-8e4dbedad9cfdfc9 clo-8e4dbedad9cfdfc9.wasm sha256:82df85f4be8bd6b351fea0a3cd998495b65fbd0ef66b004711ce8c4e47f67356 2168 kind=1 arity=67
+module clo-8e4dbedad9cfdfc9 clo-8e4dbedad9cfdfc9.wasm sha256:82df85f4be8bd6b351fea0a3cd998495b65fbd0ef66b004711ce8c4e47f67356 2168 kind=1 cid=clo-8e4dbedad9cfdfc9 capc=1 argc=2 arity=67
 leaf clo-8e4dbedad9cfdfc9 0 "less-than"
 leaf clo-8e4dbedad9cfdfc9 1 "map?"
 leaf clo-8e4dbedad9cfdfc9 2 "sun.nio.fs.UnixPath"

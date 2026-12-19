@@ -2,7 +2,7 @@ vs-record 1
 name clo-71f76b23429921f6
 source src/java/util/concurrent/TimeUnit.vs
 span sha256:84604e415669d0e71c9d8699d99dd37769afbce860bd405bde21d98f8f5dd6e0 1095
-module clo-71f76b23429921f6 clo-71f76b23429921f6.wasm sha256:87bc5b8a27d9e66ee78288b4b18047aab59fa636ec0336733235eee29b3df827 996 kind=1 arity=66
+module clo-71f76b23429921f6 clo-71f76b23429921f6.wasm sha256:87bc5b8a27d9e66ee78288b4b18047aab59fa636ec0336733235eee29b3df827 996 kind=1 cid=clo-71f76b23429921f6 capc=0 argc=2 arity=66
 leaf clo-71f76b23429921f6 0 "\x02:nanos"
 leaf clo-71f76b23429921f6 1 "get"
 leaf clo-71f76b23429921f6 2 "quot"

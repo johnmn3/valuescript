@@ -2,7 +2,7 @@ vs-record 1
 name clo-67a1ff66e7d12662
 source src/java/util/Properties.vs
 span sha256:727a551c47844ee8b321c4686a4eefbc28ea9cf7847ac7b67a8aa299af18b552 118
-module clo-67a1ff66e7d12662 clo-67a1ff66e7d12662.wasm sha256:aac7d6fd42f9e6fef40e8ff19b03d1847b8f7bd16cbdaee3b3cce9d5ae5b7ae2 652 kind=1 arity=66
+module clo-67a1ff66e7d12662 clo-67a1ff66e7d12662.wasm sha256:aac7d6fd42f9e6fef40e8ff19b03d1847b8f7bd16cbdaee3b3cce9d5ae5b7ae2 652 kind=1 cid=clo-67a1ff66e7d12662 capc=0 argc=2 arity=66
 leaf clo-67a1ff66e7d12662 0 "0123456789abcdef"
 leaf clo-67a1ff66e7d12662 1 "clojure.string/lower-case"
 leaf clo-67a1ff66e7d12662 2 "clojure.string/index-of"

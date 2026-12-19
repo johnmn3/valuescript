@@ -2,7 +2,7 @@ vs-record 1
 name clo-c707ed2d770a02a1
 source src/java/util/Hashtable.vs
 span sha256:bad92518d15a959ed24ec6cecea839c0eb04457dc044b0e411ab3abc25440f9b 785
-module clo-c707ed2d770a02a1 clo-c707ed2d770a02a1.wasm sha256:7a23e0fbeafc12fdf3ccad498f9ad6f3c07dda5aba8aae319ce5f9bbd9a33bfb 874 kind=1 arity=66
+module clo-c707ed2d770a02a1 clo-c707ed2d770a02a1.wasm sha256:7a23e0fbeafc12fdf3ccad498f9ad6f3c07dda5aba8aae319ce5f9bbd9a33bfb 874 kind=1 cid=clo-c707ed2d770a02a1 capc=0 argc=2 arity=66
 leaf clo-c707ed2d770a02a1 0 "java.util.AbstractMap/-methods"
 leaf clo-c707ed2d770a02a1 1 "lookup-value"
 leaf clo-c707ed2d770a02a1 2 "containsKey"

@@ -2,7 +2,7 @@ vs-record 1
 name clo-461b419ffcaa8400
 source src/java/util/concurrent/atomic/AtomicReference.vs
 span sha256:4257dfb1c1d05e73468c673fd9a87679f7dfe9896f87a3855a583bbba1f95b96 1785
-module clo-461b419ffcaa8400 clo-461b419ffcaa8400.wasm sha256:0ccbcc943e97e43b0b54d334308a9d055c71de53925795333b38f69245b7c0a8 731 kind=1 arity=67
+module clo-461b419ffcaa8400 clo-461b419ffcaa8400.wasm sha256:0ccbcc943e97e43b0b54d334308a9d055c71de53925795333b38f69245b7c0a8 731 kind=1 cid=clo-461b419ffcaa8400 capc=0 argc=3 arity=67
 leaf clo-461b419ffcaa8400 0 "clo-140411ad1d7f1fb1"
 leaf clo-461b419ffcaa8400 1 "\x02:value"
 leaf clo-461b419ffcaa8400 2 "get"

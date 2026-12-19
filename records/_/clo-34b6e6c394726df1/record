@@ -2,7 +2,7 @@ vs-record 1
 name clo-34b6e6c394726df1
 source src/java/util/TreeMap.vs
 span sha256:3a1e8997837b64063abb40a483b073ff0872a147c56a3e13103d80a1eb1bbd8b 2407
-module clo-34b6e6c394726df1 clo-34b6e6c394726df1.wasm sha256:2c790b60379c0e0c18e1232029eaf281c1b2a1b7ba684d2449ad1e08b0b4f6e9 479 kind=1 arity=65
+module clo-34b6e6c394726df1 clo-34b6e6c394726df1.wasm sha256:2c790b60379c0e0c18e1232029eaf281c1b2a1b7ba684d2449ad1e08b0b4f6e9 479 kind=1 cid=clo-34b6e6c394726df1 capc=0 argc=1 arity=65
 leaf clo-34b6e6c394726df1 0 "\x02:state"
 leaf clo-34b6e6c394726df1 1 "get"
 leaf clo-34b6e6c394726df1 2 "deref"

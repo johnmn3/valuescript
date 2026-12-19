@@ -2,7 +2,7 @@ vs-record 1
 name clo-72758de8c95e8de3
 source src/java/util/concurrent/atomic/AtomicLong.vs
 span sha256:ee4beda505197f12ec539a0a6a525e9dc082a7c807181fb768ed62b8f7a975eb 375
-module clo-72758de8c95e8de3 clo-72758de8c95e8de3.wasm sha256:4600ae2583ce0caefb10952a242146ff4b9c292db5afec178c473949c027bbff 568 kind=1 arity=65
+module clo-72758de8c95e8de3 clo-72758de8c95e8de3.wasm sha256:4600ae2583ce0caefb10952a242146ff4b9c292db5afec178c473949c027bbff 568 kind=1 cid=clo-72758de8c95e8de3 capc=0 argc=1 arity=65
 leaf clo-72758de8c95e8de3 0 "\x02:value"
 leaf clo-72758de8c95e8de3 1 "atom"
 leaf clo-72758de8c95e8de3 2 "vs.core/rt-kvmap-own"

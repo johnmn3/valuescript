@@ -2,7 +2,7 @@ vs-record 1
 name clo-8986584251d14d7f
 source src/java/util/regex/Matcher.vs
 span sha256:8343fb2ab95d87235190655cd689223839bdcc85e628fdf81328138453962444 3785
-module clo-8986584251d14d7f clo-8986584251d14d7f.wasm sha256:f976d5f112470235b9f60275cccd795c10ec54ce9f467dce7a19fffb8481bde7 484 kind=1 arity=66
+module clo-8986584251d14d7f clo-8986584251d14d7f.wasm sha256:f976d5f112470235b9f60275cccd795c10ec54ce9f467dce7a19fffb8481bde7 484 kind=1 cid=clo-8986584251d14d7f capc=1 argc=1 arity=66
 leaf clo-8986584251d14d7f 0 "\x02:transparent"
 leaf clo-8986584251d14d7f 1 "assoc"
 layout value

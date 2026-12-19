@@ -2,7 +2,7 @@ vs-record 1
 name clo-28eb16fa68b445bd
 source src/java/util/GregorianCalendar.vs
 span sha256:5a8c81209cdb7bc1aa7c6a8bcdd45c514d4cecdbb4e03278b5e89001103e86c9 6140
-module clo-28eb16fa68b445bd clo-28eb16fa68b445bd.wasm sha256:8f042389f09b14be1e9ca459a3a9992cf9d71626fcdea513968b2b323270efec 827 kind=1 arity=66
+module clo-28eb16fa68b445bd clo-28eb16fa68b445bd.wasm sha256:8f042389f09b14be1e9ca459a3a9992cf9d71626fcdea513968b2b323270efec 827 kind=1 cid=clo-28eb16fa68b445bd capc=0 argc=2 arity=66
 leaf clo-28eb16fa68b445bd 0 "System/currentTimeMillis"
 leaf clo-28eb16fa68b445bd 1 "\x02:state"
 leaf clo-28eb16fa68b445bd 2 "\x02:millis"

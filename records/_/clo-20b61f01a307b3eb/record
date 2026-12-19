@@ -2,7 +2,7 @@ vs-record 1
 name clo-20b61f01a307b3eb
 source src/java/util/GregorianCalendar.vs
 span sha256:5a8c81209cdb7bc1aa7c6a8bcdd45c514d4cecdbb4e03278b5e89001103e86c9 6140
-module clo-20b61f01a307b3eb clo-20b61f01a307b3eb.wasm sha256:949635fd30ae252e6a9adc52958417cb601877630bd9981fbb77d59ccefa7a25 528 kind=1 arity=67
+module clo-20b61f01a307b3eb clo-20b61f01a307b3eb.wasm sha256:949635fd30ae252e6a9adc52958417cb601877630bd9981fbb77d59ccefa7a25 528 kind=1 cid=clo-20b61f01a307b3eb capc=0 argc=3 arity=67
 leaf clo-20b61f01a307b3eb 0 "java.util.GregorianCalendar/-set!"
 layout value collection
 minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

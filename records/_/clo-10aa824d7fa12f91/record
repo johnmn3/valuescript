@@ -2,7 +2,7 @@ vs-record 1
 name clo-10aa824d7fa12f91
 source src/java/util/Stack.vs
 span sha256:3bc75ae68dda5ebf91d8b7733428b4a503b626e166593c7c7de60c61b8ab1c73 767
-module clo-10aa824d7fa12f91 clo-10aa824d7fa12f91.wasm sha256:68bd9843d106a88156042c5fe89600466d58a9ea11de15c36bad946220427e3a 542 kind=1 arity=64
+module clo-10aa824d7fa12f91 clo-10aa824d7fa12f91.wasm sha256:68bd9843d106a88156042c5fe89600466d58a9ea11de15c36bad946220427e3a 542 kind=1 cid=clo-10aa824d7fa12f91 capc=0 argc=0 arity=64
 leaf clo-10aa824d7fa12f91 0 "\x02:state"
 leaf clo-10aa824d7fa12f91 1 "vec"
 leaf clo-10aa824d7fa12f91 2 "atom"

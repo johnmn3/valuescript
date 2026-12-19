@@ -2,7 +2,7 @@ vs-record 1
 name clo-e328740a1b0d8638
 source src/java/nio/file/InvalidPathException.vs
 span sha256:2e8de2eaad0425eb01d07dd744e7bd834477c57d605d2ce96d954443fffa72bb 482
-module clo-e328740a1b0d8638 clo-e328740a1b0d8638.wasm sha256:96446082336f623ca212123fc4695527a67645a4e01966a4758e8a5d6e9dec6f 674 kind=1 arity=66
+module clo-e328740a1b0d8638 clo-e328740a1b0d8638.wasm sha256:96446082336f623ca212123fc4695527a67645a4e01966a4758e8a5d6e9dec6f 674 kind=1 cid=clo-e328740a1b0d8638 capc=0 argc=2 arity=66
 leaf clo-e328740a1b0d8638 0 "java.nio.file.InvalidPathException"
 leaf clo-e328740a1b0d8638 1 " at index "
 leaf clo-e328740a1b0d8638 2 "str"

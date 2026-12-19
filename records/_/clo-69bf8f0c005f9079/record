@@ -2,7 +2,7 @@ vs-record 1
 name clo-69bf8f0c005f9079
 source src/java/util/regex/Matcher.vs
 span sha256:e7c700ca82678291355a7557349ad35b4a1e6f916edfcabac9aba4e80d26676a 461
-module clo-69bf8f0c005f9079 clo-69bf8f0c005f9079.wasm sha256:a09ac05f416626faf56ed334c1259c442ed40a562d81741d55f10a24b6cb8bb0 731 kind=1 arity=65
+module clo-69bf8f0c005f9079 clo-69bf8f0c005f9079.wasm sha256:a09ac05f416626faf56ed334c1259c442ed40a562d81741d55f10a24b6cb8bb0 731 kind=1 cid=clo-69bf8f0c005f9079 capc=0 argc=1 arity=65
 leaf clo-69bf8f0c005f9079 0 "nth"
 leaf clo-69bf8f0c005f9079 1 "x"
 leaf clo-69bf8f0c005f9079 2 "clojure.string/includes?"

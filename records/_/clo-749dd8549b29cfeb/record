@@ -2,7 +2,7 @@ vs-record 1
 name clo-749dd8549b29cfeb
 source src/java/text/SimpleDateFormat.vs
 span sha256:fb1019eff462ddaeae5fe420cf4625680bcfc66bf80b080984f46e3895ed8216 1977
-module clo-749dd8549b29cfeb clo-749dd8549b29cfeb.wasm sha256:c78201e452b4bb779df32995aba7b6083fa22ed17541fd615bbba174370a3fac 784 kind=1 arity=66
+module clo-749dd8549b29cfeb clo-749dd8549b29cfeb.wasm sha256:c78201e452b4bb779df32995aba7b6083fa22ed17541fd615bbba174370a3fac 784 kind=1 cid=clo-749dd8549b29cfeb capc=0 argc=2 arity=66
 leaf clo-749dd8549b29cfeb 0 "java.text.SimpleDateFormat/-compile"
 leaf clo-749dd8549b29cfeb 1 "identity"
 leaf clo-749dd8549b29cfeb 2 "vs.core/rt-win-open"

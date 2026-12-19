@@ -2,7 +2,7 @@ vs-record 1
 name clo-ed90877b0926342c
 source src/java/util/concurrent/CompletableFuture.vs
 span sha256:dab72fbac8d3613798a1ed7daa7978b6d11f1f4878dc69f5eb3cd18463cef55e 5637
-module clo-ed90877b0926342c clo-ed90877b0926342c.wasm sha256:a31d311a5d4ae8c1766333e3c63b68a00ef754b0e73e2be54b5ea9513c5bdd6f 831 kind=1 arity=65
+module clo-ed90877b0926342c clo-ed90877b0926342c.wasm sha256:a31d311a5d4ae8c1766333e3c63b68a00ef754b0e73e2be54b5ea9513c5bdd6f 831 kind=1 cid=clo-ed90877b0926342c capc=0 argc=1 arity=65
 leaf clo-ed90877b0926342c 0 "\x02:state"
 leaf clo-ed90877b0926342c 1 "get"
 leaf clo-ed90877b0926342c 2 "deref"

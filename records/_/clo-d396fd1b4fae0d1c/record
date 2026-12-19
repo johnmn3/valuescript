@@ -2,7 +2,7 @@ vs-record 1
 name clo-d396fd1b4fae0d1c
 source src/java/util/concurrent/atomic/AtomicLong.vs
 span sha256:04bfd25aec9431f8ffca62e4e597ba0c66ece4f64a9d72face2ccde21fa2c809 2974
-module clo-d396fd1b4fae0d1c clo-d396fd1b4fae0d1c.wasm sha256:be14c013a9e80bb8769feb57d50a1121d6535aca5f00f03e499ee593d09311f8 744 kind=1 arity=66
+module clo-d396fd1b4fae0d1c clo-d396fd1b4fae0d1c.wasm sha256:be14c013a9e80bb8769feb57d50a1121d6535aca5f00f03e499ee593d09311f8 744 kind=1 cid=clo-d396fd1b4fae0d1c capc=1 argc=1 arity=66
 leaf clo-d396fd1b4fae0d1c 0 "deref"
 leaf clo-d396fd1b4fae0d1c 1 "mod"
 layout value

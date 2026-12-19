@@ -2,7 +2,7 @@ vs-record 1
 name clo-af123adbe6b6f724
 source src/java/nio/charset/MalformedInputException.vs
 span sha256:0f26a78eab76f98e60987075e1fca307935207325392df88ab25b1361397e4fc 313
-module clo-af123adbe6b6f724 clo-af123adbe6b6f724.wasm sha256:36b25c97ca7088ffcff4b1759d9895b3244bd5c100973c4a937760aa8cc9c1c3 566 kind=1 arity=65
+module clo-af123adbe6b6f724 clo-af123adbe6b6f724.wasm sha256:36b25c97ca7088ffcff4b1759d9895b3244bd5c100973c4a937760aa8cc9c1c3 566 kind=1 cid=clo-af123adbe6b6f724 capc=0 argc=1 arity=65
 leaf clo-af123adbe6b6f724 0 "java.nio.charset.MalformedInputException"
 leaf clo-af123adbe6b6f724 1 "Input length = "
 leaf clo-af123adbe6b6f724 2 "str"

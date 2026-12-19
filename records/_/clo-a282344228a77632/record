@@ -2,7 +2,7 @@ vs-record 1
 name clo-a282344228a77632
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:fbc65cd260cc54af4c1fca34ec38b3d41d5bbe600b205bba033a75e677f8c186 877
-module clo-a282344228a77632 clo-a282344228a77632.wasm sha256:ae012e11468fc20159fb13b5a97be3eef15afa2aa79a7037c3f66d7b71302411 537 kind=1 arity=65
+module clo-a282344228a77632 clo-a282344228a77632.wasm sha256:ae012e11468fc20159fb13b5a97be3eef15afa2aa79a7037c3f66d7b71302411 537 kind=1 cid=clo-a282344228a77632 capc=0 argc=1 arity=65
 leaf clo-a282344228a77632 0 "seq"
 layout value
 minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

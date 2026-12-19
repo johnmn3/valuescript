@@ -2,7 +2,7 @@ vs-record 1
 name clo-af610e22cc996450
 source src/java/util/function/Predicate.vs
 span sha256:aeafbdd3eecd9682b63646b22946be30027295947c1bc21de752466c1b18631d 397
-module clo-af610e22cc996450 clo-af610e22cc996450.wasm sha256:674f4e9c7c0c6c2a29abf04a272665b469a9d712e3a68646987f1653d16c6ae6 1057 kind=1 arity=66
+module clo-af610e22cc996450 clo-af610e22cc996450.wasm sha256:674f4e9c7c0c6c2a29abf04a272665b469a9d712e3a68646987f1653d16c6ae6 1057 kind=1 cid=clo-af610e22cc996450 capc=1 argc=1 arity=66
 leaf clo-af610e22cc996450 0 "fn?"
 leaf clo-af610e22cc996450 1 "boolean"
 leaf clo-af610e22cc996450 2 "map?"

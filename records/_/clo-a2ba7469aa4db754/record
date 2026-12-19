@@ -2,7 +2,7 @@ vs-record 1
 name clo-a2ba7469aa4db754
 source src/java/util/regex/Pattern.vs
 span sha256:e5e5551409718df58ab9723f884a946e134196f29619620a0b56429b3cfc0e61 648
-module clo-a2ba7469aa4db754 clo-a2ba7469aa4db754.wasm sha256:9c6db1419754a6dbe06a723e10986adcbef025c3809f20997181a5f316c6b6b7 504 kind=1 arity=66
+module clo-a2ba7469aa4db754 clo-a2ba7469aa4db754.wasm sha256:9c6db1419754a6dbe06a723e10986adcbef025c3809f20997181a5f316c6b6b7 504 kind=1 cid=clo-a2ba7469aa4db754 capc=0 argc=2 arity=66
 leaf clo-a2ba7469aa4db754 0 "str"
 leaf clo-a2ba7469aa4db754 1 "clojure.string/split"
 leaf clo-a2ba7469aa4db754 2 "vec"

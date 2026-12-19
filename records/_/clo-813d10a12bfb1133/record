@@ -2,7 +2,7 @@ vs-record 1
 name clo-813d10a12bfb1133
 source src/java/util/concurrent/ThreadPoolExecutor.vs
 span sha256:c6cd66bb90b98028bd65f50eaffa3db46f449b1b159543e1c5bf7a7291c2eb86 1027
-module clo-813d10a12bfb1133 clo-813d10a12bfb1133.wasm sha256:f0eea848f47aee6ec7fb460c427fd99b9502e1d114ff69d3eacf11bd145143fb 477 kind=1 arity=66
+module clo-813d10a12bfb1133 clo-813d10a12bfb1133.wasm sha256:f0eea848f47aee6ec7fb460c427fd99b9502e1d114ff69d3eacf11bd145143fb 477 kind=1 cid=clo-813d10a12bfb1133 capc=1 argc=1 arity=66
 leaf clo-813d10a12bfb1133 0 "\x02:task"
 leaf clo-813d10a12bfb1133 1 "assoc"
 layout value

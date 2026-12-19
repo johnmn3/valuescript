@@ -2,7 +2,7 @@ vs-record 1
 name clo-ce779d0fde7dbd2b
 source src/java/util/LinkedHashMap.vs
 span sha256:9f2c4a16e81c03df59177d09e4e2d6b82a73f71a78695001a270a8c2128e625a 793
-module clo-ce779d0fde7dbd2b clo-ce779d0fde7dbd2b.wasm sha256:4cd2b2507de3577ab071caef6f9ae383cd678eb93a9b66f04bab83f9db5db683 517 kind=1 arity=65
+module clo-ce779d0fde7dbd2b clo-ce779d0fde7dbd2b.wasm sha256:4cd2b2507de3577ab071caef6f9ae383cd678eb93a9b66f04bab83f9db5db683 517 kind=1 cid=clo-ce779d0fde7dbd2b capc=0 argc=1 arity=65
 leaf clo-ce779d0fde7dbd2b 0 "\x02:state"
 leaf clo-ce779d0fde7dbd2b 1 "get"
 leaf clo-ce779d0fde7dbd2b 2 "deref"

@@ -2,7 +2,7 @@ vs-record 1
 name clo-3bca88c2f47fc859
 source src/java/util/IllegalFormatWidthException.vs
 span sha256:4073d3841af3bbcb3e36c70c7313b167ede25d8dd57287792951aef0aad44808 205
-module clo-3bca88c2f47fc859 clo-3bca88c2f47fc859.wasm sha256:d66187700614c7aaac34e21ff340ecd2d4a4a045db25c0acafdbd4343766a5af 616 kind=1 arity=65
+module clo-3bca88c2f47fc859 clo-3bca88c2f47fc859.wasm sha256:d66187700614c7aaac34e21ff340ecd2d4a4a045db25c0acafdbd4343766a5af 616 kind=1 cid=clo-3bca88c2f47fc859 capc=0 argc=1 arity=65
 leaf clo-3bca88c2f47fc859 0 "str"
 leaf clo-3bca88c2f47fc859 1 "\x02:vs-type"
 leaf clo-3bca88c2f47fc859 2 "java.util.IllegalFormatWidthException"

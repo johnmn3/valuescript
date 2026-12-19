@@ -2,7 +2,7 @@ vs-record 1
 name clo-2f76b8ac1c7dbda9
 source src/java/lang/Thread.vs
 span sha256:ecc3f4615864ee71a4becee085872eb2718af6d52a2796505be87412ecaa0ccd 1297
-module clo-2f76b8ac1c7dbda9 clo-2f76b8ac1c7dbda9.wasm sha256:c881df45bad51f7f99aa81a516ba9e348350e8e8790d01eda5c15188e6e3e42c 518 kind=1 arity=65
+module clo-2f76b8ac1c7dbda9 clo-2f76b8ac1c7dbda9.wasm sha256:c881df45bad51f7f99aa81a516ba9e348350e8e8790d01eda5c15188e6e3e42c 518 kind=1 cid=clo-2f76b8ac1c7dbda9 capc=0 argc=1 arity=65
 leaf clo-2f76b8ac1c7dbda9 0 "Thread[#"
 leaf clo-2f76b8ac1c7dbda9 1 "\x02:id"
 leaf clo-2f76b8ac1c7dbda9 2 "get"

@@ -2,7 +2,7 @@ vs-record 1
 name clo-0e0e0670d6bc2998
 source src/java/util/PriorityQueue.vs
 span sha256:13f15ca69efa01430018873b5b6f092b834da4cded1253d651ffcc9e32410834 1780
-module clo-0e0e0670d6bc2998 clo-0e0e0670d6bc2998.wasm sha256:b1fa59ab5aff07428807a48788adb2a44b9238d129406d2ace0d9905c8ea4637 1908 kind=1 arity=66
+module clo-0e0e0670d6bc2998 clo-0e0e0670d6bc2998.wasm sha256:b1fa59ab5aff07428807a48788adb2a44b9238d129406d2ace0d9905c8ea4637 1908 kind=1 cid=clo-0e0e0670d6bc2998 capc=0 argc=2 arity=66
 leaf clo-0e0e0670d6bc2998 0 "\x02:state"
 leaf clo-0e0e0670d6bc2998 1 "get"
 leaf clo-0e0e0670d6bc2998 2 "deref"

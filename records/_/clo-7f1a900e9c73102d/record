@@ -2,7 +2,7 @@ vs-record 1
 name clo-7f1a900e9c73102d
 source src/java/util/concurrent/TimeUnit.vs
 span sha256:84604e415669d0e71c9d8699d99dd37769afbce860bd405bde21d98f8f5dd6e0 1095
-module clo-7f1a900e9c73102d clo-7f1a900e9c73102d.wasm sha256:8199d7adee9fd8b4bad303862e775e28b0d6114c55e8aa32fb9241f1cf1aa318 594 kind=1 arity=66
+module clo-7f1a900e9c73102d clo-7f1a900e9c73102d.wasm sha256:8199d7adee9fd8b4bad303862e775e28b0d6114c55e8aa32fb9241f1cf1aa318 594 kind=1 cid=clo-7f1a900e9c73102d capc=0 argc=2 arity=66
 leaf clo-7f1a900e9c73102d 0 "\x02:ordinal"
 leaf clo-7f1a900e9c73102d 1 "get"
 layout value

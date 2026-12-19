@@ -2,7 +2,7 @@ vs-record 1
 name clo-86c36cd3c8d28459
 source src/java/util/Comparator.vs
 span sha256:f25f4ff05325a41214113d2f72f96bb53882066ce670fd131ed81fed7fce4f2a 619
-module clo-86c36cd3c8d28459 clo-86c36cd3c8d28459.wasm sha256:72632fba4a78ffda453951f56433f84938f47ca67981862dd3147ff0e3b086c7 508 kind=1 arity=65
+module clo-86c36cd3c8d28459 clo-86c36cd3c8d28459.wasm sha256:72632fba4a78ffda453951f56433f84938f47ca67981862dd3147ff0e3b086c7 508 kind=1 cid=clo-86c36cd3c8d28459 capc=0 argc=1 arity=65
 leaf clo-86c36cd3c8d28459 0 "clo-1879abe2fd4d1d65"
 layout value
 minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

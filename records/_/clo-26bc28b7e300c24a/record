@@ -2,6 +2,6 @@ vs-record 1
 name clo-26bc28b7e300c24a
 source src/java/lang/Thread.vs
 span sha256:ecc3f4615864ee71a4becee085872eb2718af6d52a2796505be87412ecaa0ccd 1297
-module clo-26bc28b7e300c24a clo-26bc28b7e300c24a.wasm sha256:9d75d2950bec9bb764b5c7e98933f555a92db2c429a2f88d9d089dad7eee02f6 413 kind=1 arity=65
+module clo-26bc28b7e300c24a clo-26bc28b7e300c24a.wasm sha256:9d75d2950bec9bb764b5c7e98933f555a92db2c429a2f88d9d089dad7eee02f6 413 kind=1 cid=clo-26bc28b7e300c24a capc=0 argc=1 arity=65
 layout value
 minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

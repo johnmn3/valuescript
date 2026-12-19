@@ -2,7 +2,7 @@ vs-record 1
 name clo-7a9aee7763bab58c
 source src/java/util/regex/PatternSyntaxException.vs
 span sha256:530482fe79210d5449538cedb783d00546ea146c0e2ed87deb334b26630e004d 427
-module clo-7a9aee7763bab58c clo-7a9aee7763bab58c.wasm sha256:18df5738ac8b90748a063da871e23cface08c26995b1c595cb0dcc82b902b518 449 kind=1 arity=65
+module clo-7a9aee7763bab58c clo-7a9aee7763bab58c.wasm sha256:18df5738ac8b90748a063da871e23cface08c26995b1c595cb0dcc82b902b518 449 kind=1 cid=clo-7a9aee7763bab58c capc=0 argc=1 arity=65
 leaf clo-7a9aee7763bab58c 0 "\x02:message"
 leaf clo-7a9aee7763bab58c 1 "get"
 layout value

@@ -2,7 +2,7 @@ vs-record 1
 name clo-a1940bb2598db38a
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:8e0cd8641e4c7a4da93129196ed7f497e8b4d28701b3d143b2be83715f04b879 359
-module clo-a1940bb2598db38a clo-a1940bb2598db38a.wasm sha256:bdb3fce188e3c390874b038df713793874dbac2c797677f18797dc6581d13ccd 1126 kind=1 arity=68
+module clo-a1940bb2598db38a clo-a1940bb2598db38a.wasm sha256:bdb3fce188e3c390874b038df713793874dbac2c797677f18797dc6581d13ccd 1126 kind=1 cid=clo-a1940bb2598db38a capc=3 argc=1 arity=68
 leaf clo-a1940bb2598db38a 0 "java.lang.UnsupportedOperationException"
 leaf clo-a1940bb2598db38a 1 "vs.core/prog-h-catch?"
 leaf clo-a1940bb2598db38a 2 "eve.core/ISeqable--vs-t--seq"

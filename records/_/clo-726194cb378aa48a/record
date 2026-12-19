@@ -2,7 +2,7 @@ vs-record 1
 name clo-726194cb378aa48a
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:fbc65cd260cc54af4c1fca34ec38b3d41d5bbe600b205bba033a75e677f8c186 877
-module clo-726194cb378aa48a clo-726194cb378aa48a.wasm sha256:2c75fc82a34dd1eeee317e52e196155ff953166e6887ed8eeb7622f1f614dca5 710 kind=1 arity=66
+module clo-726194cb378aa48a clo-726194cb378aa48a.wasm sha256:2c75fc82a34dd1eeee317e52e196155ff953166e6887ed8eeb7622f1f614dca5 710 kind=1 cid=clo-726194cb378aa48a capc=1 argc=1 arity=66
 leaf clo-726194cb378aa48a 0 "clo-96a91d46477f207a"
 leaf clo-726194cb378aa48a 1 "some"
 leaf clo-726194cb378aa48a 2 "remove"

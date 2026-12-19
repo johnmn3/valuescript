@@ -2,7 +2,7 @@ vs-record 1
 name clo-885bc48116fa79cc
 source src/java/nio/file/Files.vs
 span sha256:016bff031dd153dc11fc772f3053127b4637af511a6ec6461830974d8c065727 433
-module clo-885bc48116fa79cc clo-885bc48116fa79cc.wasm sha256:fe9d8a82a695a41bac4074458c6c888b5d26ff6064fa15b08eb25e1db6ae6036 600 kind=1 arity=67
+module clo-885bc48116fa79cc clo-885bc48116fa79cc.wasm sha256:fe9d8a82a695a41bac4074458c6c888b5d26ff6064fa15b08eb25e1db6ae6036 600 kind=1 cid=clo-885bc48116fa79cc capc=2 argc=1 arity=67
 leaf clo-885bc48116fa79cc 0 "clo-8e4dbedad9cfdfc9"
 layout value collection
 minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

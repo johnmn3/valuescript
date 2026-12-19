@@ -2,7 +2,7 @@ vs-record 1
 name clo-96a91d46477f207a
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:fbc65cd260cc54af4c1fca34ec38b3d41d5bbe600b205bba033a75e677f8c186 877
-module clo-96a91d46477f207a clo-96a91d46477f207a.wasm sha256:7bd33912f2a530ae19470f8cc0ce0260a990f4f5703b2050cacfcbc1a6a59046 512 kind=1 arity=66
+module clo-96a91d46477f207a clo-96a91d46477f207a.wasm sha256:7bd33912f2a530ae19470f8cc0ce0260a990f4f5703b2050cacfcbc1a6a59046 512 kind=1 cid=clo-96a91d46477f207a capc=1 argc=1 arity=66
 leaf clo-96a91d46477f207a 0 "vs.core/num-equals"
 layout value
 minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

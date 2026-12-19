@@ -2,7 +2,7 @@ vs-record 1
 name clo-94a46c4b36dae5a9
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:94c1263f7cd414ee6493f23347e70563122375c747d66aeed3bc4ab25c14b391 221
-module clo-94a46c4b36dae5a9 clo-94a46c4b36dae5a9.wasm sha256:234e0d51ee3161c793924ad4d0eea2994161762b6597fd1b4ccda7ca154ecf1a 1029 kind=1 arity=66
+module clo-94a46c4b36dae5a9 clo-94a46c4b36dae5a9.wasm sha256:234e0d51ee3161c793924ad4d0eea2994161762b6597fd1b4ccda7ca154ecf1a 1029 kind=1 cid=clo-94a46c4b36dae5a9 capc=1 argc=1 arity=66
 leaf clo-94a46c4b36dae5a9 0 "java.lang.UnsupportedOperationException"
 leaf clo-94a46c4b36dae5a9 1 "vs.core/prog-h-catch?"
 leaf clo-94a46c4b36dae5a9 2 "eve.core/ISeqable--vs-t--seq"

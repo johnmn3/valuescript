@@ -2,7 +2,7 @@ vs-record 1
 name clo-d58a6dd759652528
 source src/java/util/concurrent/CompletableFuture.vs
 span sha256:dab72fbac8d3613798a1ed7daa7978b6d11f1f4878dc69f5eb3cd18463cef55e 5637
-module clo-d58a6dd759652528 clo-d58a6dd759652528.wasm sha256:cc8a200300022e05ae2ffc4ceac566120cf359b286abc14d4318154ee521facf 775 kind=1 arity=67
+module clo-d58a6dd759652528 clo-d58a6dd759652528.wasm sha256:cc8a200300022e05ae2ffc4ceac566120cf359b286abc14d4318154ee521facf 775 kind=1 cid=clo-d58a6dd759652528 capc=0 argc=3 arity=67
 leaf clo-d58a6dd759652528 0 "toMillis"
 leaf clo-d58a6dd759652528 1 "vs.interop/invoke"
 leaf clo-d58a6dd759652528 2 "cons"

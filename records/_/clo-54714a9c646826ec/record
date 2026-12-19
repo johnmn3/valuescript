@@ -2,6 +2,6 @@ vs-record 1
 name clo-54714a9c646826ec
 source src/java/util/concurrent/atomic/AtomicLong.vs
 span sha256:04bfd25aec9431f8ffca62e4e597ba0c66ece4f64a9d72face2ccde21fa2c809 2974
-module clo-54714a9c646826ec clo-54714a9c646826ec.wasm sha256:cf39ead1554890022d9705d858054a07305df6f89139505637e78f4cfe993346 438 kind=1 arity=66
+module clo-54714a9c646826ec clo-54714a9c646826ec.wasm sha256:cf39ead1554890022d9705d858054a07305df6f89139505637e78f4cfe993346 438 kind=1 cid=clo-54714a9c646826ec capc=1 argc=1 arity=66
 layout value
 minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

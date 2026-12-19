@@ -2,7 +2,7 @@ vs-record 1
 name clo-2e9169a2de95f7fb
 source src/java/nio/file/Files.vs
 span sha256:34bd06908873f63b32c12781702ab1af8bc43fc84a777370a433fec45324d0b3 231
-module clo-2e9169a2de95f7fb clo-2e9169a2de95f7fb.wasm sha256:7436776d5c5800ac73b0e34fd30a43a508fc95e030e7ad2949d1977f77afab55 462 kind=1 arity=65
+module clo-2e9169a2de95f7fb clo-2e9169a2de95f7fb.wasm sha256:7436776d5c5800ac73b0e34fd30a43a508fc95e030e7ad2949d1977f77afab55 462 kind=1 cid=clo-2e9169a2de95f7fb capc=0 argc=1 arity=65
 leaf clo-2e9169a2de95f7fb 0 "\x02:entries"
 leaf clo-2e9169a2de95f7fb 1 "get"
 leaf clo-2e9169a2de95f7fb 2 "seq"

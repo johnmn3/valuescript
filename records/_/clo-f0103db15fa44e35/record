@@ -2,6 +2,6 @@ vs-record 1
 name clo-f0103db15fa44e35
 source src/java/util/concurrent/CountDownLatch.vs
 span sha256:7ad08c3462f4904b9df2e32feca6a58750aabdd8ef2d5f8fc5e3c76614cc076c 791
-module clo-f0103db15fa44e35 clo-f0103db15fa44e35.wasm sha256:a8bb6ee0851e0fa8eb09cfe5feb70ed553bee45c3b81e0a38f1baca71cd58797 555 kind=1 arity=65
+module clo-f0103db15fa44e35 clo-f0103db15fa44e35.wasm sha256:a8bb6ee0851e0fa8eb09cfe5feb70ed553bee45c3b81e0a38f1baca71cd58797 555 kind=1 cid=clo-f0103db15fa44e35 capc=0 argc=1 arity=65
 layout value
 minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

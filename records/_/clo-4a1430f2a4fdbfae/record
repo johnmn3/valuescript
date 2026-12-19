@@ -2,7 +2,7 @@ vs-record 1
 name clo-4a1430f2a4fdbfae
 source src/java/util/ArrayDeque.vs
 span sha256:09e2c68bf8f4103feff649b553c2b823b540bbc1bd4da3706c700969441c6f03 2149
-module clo-4a1430f2a4fdbfae clo-4a1430f2a4fdbfae.wasm sha256:ad959c8651295309a21304663ad59038cfc945d1713c1f83daed34b80361096e 2074 kind=1 arity=66
+module clo-4a1430f2a4fdbfae clo-4a1430f2a4fdbfae.wasm sha256:ad959c8651295309a21304663ad59038cfc945d1713c1f83daed34b80361096e 2074 kind=1 cid=clo-4a1430f2a4fdbfae capc=0 argc=2 arity=66
 leaf clo-4a1430f2a4fdbfae 0 "\x02:state"
 leaf clo-4a1430f2a4fdbfae 1 "get"
 leaf clo-4a1430f2a4fdbfae 2 "deref"

@@ -2,7 +2,7 @@ vs-record 1
 name clo-6b7bfc732a7adc90
 source src/java/util/regex/Pattern.vs
 span sha256:e79459945244361a4d379fff56dcdc9eabc7da153c52a50d3ccef5433819c87d 273
-module clo-6b7bfc732a7adc90 clo-6b7bfc732a7adc90.wasm sha256:c4aa5e84d74fd5aa0d012ae5fb28100fa6b2fc12029c2fb76da88d08318a33b8 575 kind=1 arity=66
+module clo-6b7bfc732a7adc90 clo-6b7bfc732a7adc90.wasm sha256:c4aa5e84d74fd5aa0d012ae5fb28100fa6b2fc12029c2fb76da88d08318a33b8 575 kind=1 cid=clo-6b7bfc732a7adc90 capc=1 argc=1 arity=66
 leaf clo-6b7bfc732a7adc90 0 "("
 leaf clo-6b7bfc732a7adc90 1 "subs"
 leaf clo-6b7bfc732a7adc90 2 "values-equal"

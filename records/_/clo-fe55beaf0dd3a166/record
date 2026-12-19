@@ -2,7 +2,7 @@ vs-record 1
 name clo-fe55beaf0dd3a166
 source src/java/util/concurrent/ThreadPoolExecutor.vs
 span sha256:c837dab87e90be5a6e5cdfa89eed4ab918082e31b698d2880573831d4d6cde05 2000
-module clo-fe55beaf0dd3a166 clo-fe55beaf0dd3a166.wasm sha256:e19301c47980223aa0ce82d33aa9ab64ab5e3a59d246104cb0a4177f930a6c8d 2396 kind=1 arity=66
+module clo-fe55beaf0dd3a166 clo-fe55beaf0dd3a166.wasm sha256:e19301c47980223aa0ce82d33aa9ab64ab5e3a59d246104cb0a4177f930a6c8d 2396 kind=1 cid=clo-fe55beaf0dd3a166 capc=2 argc=0 arity=66
 leaf clo-fe55beaf0dd3a166 0 "fn?"
 leaf clo-fe55beaf0dd3a166 1 "map?"
 leaf clo-fe55beaf0dd3a166 2 "vs.interop/class-name-of"

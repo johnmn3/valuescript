@@ -2,7 +2,7 @@ vs-record 1
 name clo-7551b343cf24dd1d
 source src/java/util/GregorianCalendar.vs
 span sha256:5a8c81209cdb7bc1aa7c6a8bcdd45c514d4cecdbb4e03278b5e89001103e86c9 6140
-module clo-7551b343cf24dd1d clo-7551b343cf24dd1d.wasm sha256:a659a421f0558981869de875299e8f9619e3eaa962114a8ecdbf8b4f48de9c2f 604 kind=1 arity=65
+module clo-7551b343cf24dd1d clo-7551b343cf24dd1d.wasm sha256:a659a421f0558981869de875299e8f9619e3eaa962114a8ecdbf8b4f48de9c2f 604 kind=1 cid=clo-7551b343cf24dd1d capc=0 argc=1 arity=65
 leaf clo-7551b343cf24dd1d 0 "\x02:state"
 leaf clo-7551b343cf24dd1d 1 "java.util.GregorianCalendar/-complete"
 leaf clo-7551b343cf24dd1d 2 "atom"

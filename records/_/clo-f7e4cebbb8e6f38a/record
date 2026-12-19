@@ -2,7 +2,7 @@ vs-record 1
 name clo-f7e4cebbb8e6f38a
 source src/java/util/regex/Matcher.vs
 span sha256:8343fb2ab95d87235190655cd689223839bdcc85e628fdf81328138453962444 3785
-module clo-f7e4cebbb8e6f38a clo-f7e4cebbb8e6f38a.wasm sha256:38dd22d6e4c775401420e264c7bdd12b6caba6a9879ff00cc1f4bf716ae4d28c 3126 kind=1 arity=65
+module clo-f7e4cebbb8e6f38a clo-f7e4cebbb8e6f38a.wasm sha256:38dd22d6e4c775401420e264c7bdd12b6caba6a9879ff00cc1f4bf716ae4d28c 3126 kind=1 cid=clo-f7e4cebbb8e6f38a capc=0 argc=1 arity=65
 leaf clo-f7e4cebbb8e6f38a 0 "\x02:state"
 leaf clo-f7e4cebbb8e6f38a 1 "get"
 leaf clo-f7e4cebbb8e6f38a 2 "deref"

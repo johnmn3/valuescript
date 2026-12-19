@@ -2,7 +2,7 @@ vs-record 1
 name clo-ad26168bc722247e
 source src/java/nio/file/LinkOption.vs
 span sha256:4f9264c39c1cd58a6208e7859d771eecd5f0c0cc77aa3a574d89bba62d4faece 278
-module clo-ad26168bc722247e clo-ad26168bc722247e.wasm sha256:cc6b2ad124c2f41508866e13110520938ae83ebe55c0c7915e10b0c171ea0cb1 449 kind=1 arity=65
+module clo-ad26168bc722247e clo-ad26168bc722247e.wasm sha256:cc6b2ad124c2f41508866e13110520938ae83ebe55c0c7915e10b0c171ea0cb1 449 kind=1 cid=clo-ad26168bc722247e capc=0 argc=1 arity=65
 leaf clo-ad26168bc722247e 0 "\x02:ordinal"
 leaf clo-ad26168bc722247e 1 "get"
 layout value

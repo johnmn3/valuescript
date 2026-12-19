@@ -2,7 +2,7 @@ vs-record 1
 name clo-7d82185c8db6ede2
 source src/java/util/MissingFormatArgumentException.vs
 span sha256:3086de80c2f5ccf2e91fdfc9a7c0c09101f86473794759708b2f6528690abdfe 228
-module clo-7d82185c8db6ede2 clo-7d82185c8db6ede2.wasm sha256:5367bf1c3d7cc12e9e578894df8f2ddee212ad43ea9caa2dd6d215f8919e0ae3 457 kind=1 arity=65
+module clo-7d82185c8db6ede2 clo-7d82185c8db6ede2.wasm sha256:5367bf1c3d7cc12e9e578894df8f2ddee212ad43ea9caa2dd6d215f8919e0ae3 457 kind=1 cid=clo-7d82185c8db6ede2 capc=0 argc=1 arity=65
 leaf clo-7d82185c8db6ede2 0 "\x02:formatSpecifier"
 leaf clo-7d82185c8db6ede2 1 "get"
 layout value

@@ -2,7 +2,7 @@ vs-record 1
 name clo-047098d155f37d8d
 source src/java/util/concurrent/atomic/AtomicReference.vs
 span sha256:4257dfb1c1d05e73468c673fd9a87679f7dfe9896f87a3855a583bbba1f95b96 1785
-module clo-047098d155f37d8d clo-047098d155f37d8d.wasm sha256:b6e07e2abbb2fbb72ac9ce3ab2e62024d28ad2d66bf307ee1c7535b69ae62d02 650 kind=1 arity=65
+module clo-047098d155f37d8d clo-047098d155f37d8d.wasm sha256:b6e07e2abbb2fbb72ac9ce3ab2e62024d28ad2d66bf307ee1c7535b69ae62d02 650 kind=1 cid=clo-047098d155f37d8d capc=0 argc=1 arity=65
 leaf clo-047098d155f37d8d 0 "\x02:value"
 leaf clo-047098d155f37d8d 1 "get"
 leaf clo-047098d155f37d8d 2 "deref"

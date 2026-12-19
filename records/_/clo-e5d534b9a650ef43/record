@@ -2,7 +2,7 @@ vs-record 1
 name clo-e5d534b9a650ef43
 source src/java/util/LinkedHashMap.vs
 span sha256:9f2c4a16e81c03df59177d09e4e2d6b82a73f71a78695001a270a8c2128e625a 793
-module clo-e5d534b9a650ef43 clo-e5d534b9a650ef43.wasm sha256:e3d7524f6b2fe221ffb62af65e0157790a6e4be52244f0529fa3725ab22cd9a2 810 kind=1 arity=65
+module clo-e5d534b9a650ef43 clo-e5d534b9a650ef43.wasm sha256:e3d7524f6b2fe221ffb62af65e0157790a6e4be52244f0529fa3725ab22cd9a2 810 kind=1 cid=clo-e5d534b9a650ef43 capc=0 argc=1 arity=65
 leaf clo-e5d534b9a650ef43 0 "\x02:state"
 leaf clo-e5d534b9a650ef43 1 "get"
 leaf clo-e5d534b9a650ef43 2 "deref"

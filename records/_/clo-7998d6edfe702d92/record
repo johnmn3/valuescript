@@ -2,7 +2,7 @@ vs-record 1
 name clo-7998d6edfe702d92
 source src/java/util/concurrent/CompletableFuture.vs
 span sha256:dab72fbac8d3613798a1ed7daa7978b6d11f1f4878dc69f5eb3cd18463cef55e 5637
-module clo-7998d6edfe702d92 clo-7998d6edfe702d92.wasm sha256:43faca4a1fd4bcb253113720044125df60556be2419fa969e198521ab4970f58 2022 kind=1 arity=66
+module clo-7998d6edfe702d92 clo-7998d6edfe702d92.wasm sha256:43faca4a1fd4bcb253113720044125df60556be2419fa969e198521ab4970f58 2022 kind=1 cid=clo-7998d6edfe702d92 capc=0 argc=2 arity=66
 leaf clo-7998d6edfe702d92 0 "\x02:vs-type"
 leaf clo-7998d6edfe702d92 1 "java.lang.NullPointerException"
 leaf clo-7998d6edfe702d92 2 "\x02:message"

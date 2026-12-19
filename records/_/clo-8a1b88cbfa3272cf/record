@@ -2,7 +2,7 @@ vs-record 1
 name clo-8a1b88cbfa3272cf
 source src/java/lang/Thread.vs
 span sha256:ecc3f4615864ee71a4becee085872eb2718af6d52a2796505be87412ecaa0ccd 1297
-module clo-8a1b88cbfa3272cf clo-8a1b88cbfa3272cf.wasm sha256:4c090ffda33a310e6bc812ba2e25a04a555a914cb7cb09ca853c521925c60bee 1393 kind=1 arity=65
+module clo-8a1b88cbfa3272cf clo-8a1b88cbfa3272cf.wasm sha256:4c090ffda33a310e6bc812ba2e25a04a555a914cb7cb09ca853c521925c60bee 1393 kind=1 cid=clo-8a1b88cbfa3272cf capc=0 argc=1 arity=65
 leaf clo-8a1b88cbfa3272cf 0 "\x02:id"
 leaf clo-8a1b88cbfa3272cf 1 "get"
 leaf clo-8a1b88cbfa3272cf 2 "values-equal"

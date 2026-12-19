@@ -2,7 +2,7 @@ vs-record 1
 name clo-b7faeb5278df545a
 source src/java/util/concurrent/ThreadPoolExecutor.vs
 span sha256:97718a341627919df4ab4d46933c508824819ee1fb03cde67fd8c5e35f6a4c75 157
-module clo-b7faeb5278df545a clo-b7faeb5278df545a.wasm sha256:23a08213d906bddb5ecd08a0533b4090772ff5c455fcd3aea199f3c6ced89ee7 595 kind=1 arity=65
+module clo-b7faeb5278df545a clo-b7faeb5278df545a.wasm sha256:23a08213d906bddb5ecd08a0533b4090772ff5c455fcd3aea199f3c6ced89ee7 595 kind=1 cid=clo-b7faeb5278df545a capc=1 argc=0 arity=65
 leaf clo-b7faeb5278df545a 0 "clo-8b50df9ade8eafee"
 leaf clo-b7faeb5278df545a 1 "clo-2eb1e5023cfb8409"
 leaf clo-b7faeb5278df545a 2 "try-runtime"

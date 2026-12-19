@@ -2,7 +2,7 @@ vs-record 1
 name clo-32b812dc714c7761
 source src/java/text/SimpleDateFormat.vs
 span sha256:fb1019eff462ddaeae5fe420cf4625680bcfc66bf80b080984f46e3895ed8216 1977
-module clo-32b812dc714c7761 clo-32b812dc714c7761.wasm sha256:761dc6b431320dc83ca320b4b7a017e500d77b6573a5f8746d4ba6e4962c45d1 491 kind=1 arity=66
+module clo-32b812dc714c7761 clo-32b812dc714c7761.wasm sha256:761dc6b431320dc83ca320b4b7a017e500d77b6573a5f8746d4ba6e4962c45d1 491 kind=1 cid=clo-32b812dc714c7761 capc=0 argc=2 arity=66
 leaf clo-32b812dc714c7761 0 "java.text.SimpleDateFormat/-parse"
 layout value
 minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

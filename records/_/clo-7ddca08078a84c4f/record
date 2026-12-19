@@ -2,7 +2,7 @@ vs-record 1
 name clo-7ddca08078a84c4f
 source src/java/util/ArrayDeque.vs
 span sha256:09e2c68bf8f4103feff649b553c2b823b540bbc1bd4da3706c700969441c6f03 2149
-module clo-7ddca08078a84c4f clo-7ddca08078a84c4f.wasm sha256:a49530ec0bf69bbcc0cdd62f0c3fd58aaf158298dd10bcddc6076215a3bc412c 857 kind=1 arity=66
+module clo-7ddca08078a84c4f clo-7ddca08078a84c4f.wasm sha256:a49530ec0bf69bbcc0cdd62f0c3fd58aaf158298dd10bcddc6076215a3bc412c 857 kind=1 cid=clo-7ddca08078a84c4f capc=0 argc=2 arity=66
 leaf clo-7ddca08078a84c4f 0 "\x02:vs-type"
 leaf clo-7ddca08078a84c4f 1 "java.lang.NullPointerException"
 leaf clo-7ddca08078a84c4f 2 "\x02:message"

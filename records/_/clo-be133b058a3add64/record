@@ -2,7 +2,7 @@ vs-record 1
 name clo-be133b058a3add64
 source src/java/util/TreeSet.vs
 span sha256:214abf154225ae92f82033c9939e4c387e3b79f57ab6e5dd8f06b7fb82d53fcd 2120
-module clo-be133b058a3add64 clo-be133b058a3add64.wasm sha256:70177f939def8c6c79396f5006118e88b0a6ba858b69dfde39f78bb49912dc4a 728 kind=1 arity=65
+module clo-be133b058a3add64 clo-be133b058a3add64.wasm sha256:70177f939def8c6c79396f5006118e88b0a6ba858b69dfde39f78bb49912dc4a 728 kind=1 cid=clo-be133b058a3add64 capc=0 argc=1 arity=65
 leaf clo-be133b058a3add64 0 "first"
 leaf clo-be133b058a3add64 1 "lookup-value"
 leaf clo-be133b058a3add64 2 "\x02:state"

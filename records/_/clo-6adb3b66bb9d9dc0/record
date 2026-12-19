@@ -2,7 +2,7 @@ vs-record 1
 name clo-6adb3b66bb9d9dc0
 source src/java/util/GregorianCalendar.vs
 span sha256:5a8c81209cdb7bc1aa7c6a8bcdd45c514d4cecdbb4e03278b5e89001103e86c9 6140
-module clo-6adb3b66bb9d9dc0 clo-6adb3b66bb9d9dc0.wasm sha256:e45a668794752c5306eaac8c45b98b116855958ece6d2a76bc763e73a4fdf42f 541 kind=1 arity=65
+module clo-6adb3b66bb9d9dc0 clo-6adb3b66bb9d9dc0.wasm sha256:e45a668794752c5306eaac8c45b98b116855958ece6d2a76bc763e73a4fdf42f 541 kind=1 cid=clo-6adb3b66bb9d9dc0 capc=0 argc=1 arity=65
 leaf clo-6adb3b66bb9d9dc0 0 "java.util.GregorianCalendar/-complete"
 leaf clo-6adb3b66bb9d9dc0 1 "\x02:millis"
 leaf clo-6adb3b66bb9d9dc0 2 "get"

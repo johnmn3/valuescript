@@ -2,7 +2,7 @@ vs-record 1
 name clo-afbad5583db64a37
 source src/java/util/regex/Pattern.vs
 span sha256:e5e5551409718df58ab9723f884a946e134196f29619620a0b56429b3cfc0e61 648
-module clo-afbad5583db64a37 clo-afbad5583db64a37.wasm sha256:e4d0f2b6002bd9973ef84609eaa3c3866c768dc13a9418741f1544809fce9376 545 kind=1 arity=65
+module clo-afbad5583db64a37 clo-afbad5583db64a37.wasm sha256:e4d0f2b6002bd9973ef84609eaa3c3866c768dc13a9418741f1544809fce9376 545 kind=1 cid=clo-afbad5583db64a37 capc=0 argc=1 arity=65
 leaf clo-afbad5583db64a37 0 "java.util.regex.Matcher/-flagged"
 leaf clo-afbad5583db64a37 1 "lookup-value"
 leaf clo-afbad5583db64a37 2 "deref"

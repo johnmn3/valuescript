@@ -2,7 +2,7 @@ vs-record 1
 name clo-d1559d1fc7ee2e6f
 source src/java/util/GregorianCalendar.vs
 span sha256:5a8c81209cdb7bc1aa7c6a8bcdd45c514d4cecdbb4e03278b5e89001103e86c9 6140
-module clo-d1559d1fc7ee2e6f clo-d1559d1fc7ee2e6f.wasm sha256:3cecc12eb8b984fae381bac780bfc8812c740149addb77f26eb384e8afc9e805 2977 kind=1 arity=69
+module clo-d1559d1fc7ee2e6f clo-d1559d1fc7ee2e6f.wasm sha256:3cecc12eb8b984fae381bac780bfc8812c740149addb77f26eb384e8afc9e805 2977 kind=1 cid=clo-d1559d1fc7ee2e6f capc=0 argc=5 arity=69
 leaf clo-d1559d1fc7ee2e6f 0 "java.util.TimeZone/-default"
 leaf clo-d1559d1fc7ee2e6f 1 "lookup-value"
 leaf clo-d1559d1fc7ee2e6f 2 "deref"

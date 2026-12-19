@@ -2,7 +2,7 @@ vs-record 1
 name clo-48f12bb24fa63a67
 source src/java/util/regex/PatternSyntaxException.vs
 span sha256:530482fe79210d5449538cedb783d00546ea146c0e2ed87deb334b26630e004d 427
-module clo-48f12bb24fa63a67 clo-48f12bb24fa63a67.wasm sha256:48b5af22e0a45b769482d30a499f2dc6b642aced1895f2a323bfcaa83094d828 446 kind=1 arity=65
+module clo-48f12bb24fa63a67 clo-48f12bb24fa63a67.wasm sha256:48b5af22e0a45b769482d30a499f2dc6b642aced1895f2a323bfcaa83094d828 446 kind=1 cid=clo-48f12bb24fa63a67 capc=0 argc=1 arity=65
 leaf clo-48f12bb24fa63a67 0 "\x02:desc"
 leaf clo-48f12bb24fa63a67 1 "get"
 layout value
