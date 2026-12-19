@@ -105,3 +105,14 @@
     (is (= 20000 (count m)))
     (is (= 399960001 (get m 19999)))
     (is (= 2666466670000 (reduce + 0 (vals m))))))
+
+;; a literal read with metadata is the accumulator as written (long_buffer_loop_test.vs a-literal-with-metadata)
+(defn meta-of-map [n] (loop [i 0 m ^{:a 1} {}] (if (< i n) (recur (inc i) (assoc m i i)) (meta m))))
+(defn meta-map-kept [n] (loop [i 0 m ^{:a 1} {}] (if (< i n) (recur (inc i) (assoc m (rem i 7) i)) m)))
+
+(deftest a-literal-with-metadata
+  (is (= {:a 1} (meta-of-map 3)))
+  (is (= {:a 1} (meta-of-map 0)))
+  (let [m (meta-map-kept 20)]
+    (is (= {0 14, 1 15, 2 16, 3 17, 4 18, 5 19, 6 13} m))
+    (is (= {:a 1} (meta m)))))

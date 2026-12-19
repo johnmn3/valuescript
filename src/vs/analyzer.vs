@@ -15462,7 +15462,13 @@
 (defn zh-core? [x nm locals ns]
   (if (form-list? x) (if (> (form-count x) 0) (f1-core-head? (form-nth x 0) nm locals ns) false) false))
 (defn zh-binds? [b a] (f1-local? (vs.macros/add-binding-locals b (f1-locals0)) a))
-(defn zh-empty-lit? [x] (if (or (form-map? x) (form-vector? x) (form-set? x)) (= (form-count x) 0) false))
+;; a literal read with metadata is none: the value as written carries the metadata through every conj / assoc, and a
+;; transient (or the long buffer) keeps none. MEASURED 2026-12-19 (shipped pair 84d843e7bb4b9a9b):
+;; (loop [i 0 v ^{:a 1} []] (if (< i 3) (recur (inc i) (conj v i)) (meta v))) -> nil; Clojure 1.12.3 {:a 1}
+(defn zh-empty-lit? [x]
+  (if (or (form-map? x) (form-vector? x) (form-set? x))
+    (if (= (form-count x) 0) (nil? (reader-form-meta-form x)) false)
+    false))
 ;; a form whose body may run later or keep a name past its own evaluation
 (defn zh-capture-head? [x ns]
   (if (form-list? x)
@@ -17426,11 +17432,17 @@
 (defn zl-step-syms [y kind G acc]
   (let [acc (zl-syms (form-nth y 2) G acc)] (if (= kind 1) (zl-syms (form-nth y 3) G acc) acc)))
 (declare zl-scan)
-(defn zl-scan-body [x from mode a j bv L0 G L locals ns acc]
+;; sc: the walk's fixed readings in one vector form, [mode a j bv L0 G] — the compiler's own code calls with eight
+;; arguments at most (a wider call builds a rest list through core's cons-cell, which the compiler's code cannot reach.
+;; MEASURED 2026-12-19, pair 14e0226734a563f1: with zl-scan at eleven parameters every program holding a loop over an
+;; empty literal WALLED at compile, `X 2 0 801 vs.core/cons-cell`)
+(defn zl-sc [mode a j bv L0 G] (make-vector (accumulator-6 mode a j bv L0 G)))
+(defn zl-scan-body [x from sc L locals ns acc]
   (let [n (form-count x)]
-    (if (< from n) (zl-scan (form-nth x (- n 1)) mode a j bv L0 G L locals ns acc) acc)))
-(defn zl-scan-recur [x mode a j bv L0 G L locals ns acc]
-  (let [nb (zh-half (form-count bv))]
+    (if (< from n) (zl-scan (form-nth x (- n 1)) sc L locals ns acc) acc)))
+(defn zl-scan-recur [x sc L locals ns acc]
+  (let [mode (form-nth sc 0) a (form-nth sc 1) j (form-nth sc 2) bv (form-nth sc 3) L0 (form-nth sc 4) G (form-nth sc 5)
+        nb (zh-half (form-count bv))]
     (if (= (form-count x) (+ nb 1))
       (loop [i 0 p 0 acc acc]
         (if (< i nb)
@@ -17446,28 +17458,29 @@
                        acc))))
           acc))
       acc)))
-(defn zl-scan [x mode a j bv L0 G L locals ns acc]
-  (cond
-    (zl-recur? x) (zl-scan-recur x mode a j bv L0 G L locals ns acc)
-    (zh-core? x "if" locals ns)
-      (let [n (form-count x)]
-        (if (or (= n 3) (= n 4))
-          (let [acc (zl-scan (form-nth x 2) mode a j bv L0 G L locals ns acc)]
-            (if (= n 4) (zl-scan (form-nth x 3) mode a j bv L0 G L locals ns acc) acc))
-          acc))
-    (or (zh-core? x "let" locals ns) (zh-core? x "let*" locals ns))
-      (if (if (> (form-count x) 2) (zl-let-ok? (form-nth x 1) a locals ns) false)
-        (zl-scan-body x 2 mode a j bv L0 G (zl-let-L (form-nth x 1) L a locals ns)
-                      (vs.macros/add-binding-locals (form-nth x 1) locals) ns
-                      (if (= mode 1) (zl-let-syms (form-nth x 1) G L a locals ns acc) acc))
-        acc)
-    (zh-core? x "do" locals ns) (zl-scan-body x 1 mode a j bv L0 G L locals ns acc)
-    (zh-core? x "cond" locals ns)
-      (if (zl-cond-shape? x)
+(defn zl-scan [x sc L locals ns acc]
+  (let [mode (form-nth sc 0) a (form-nth sc 1) G (form-nth sc 5)]
+    (cond
+      (zl-recur? x) (zl-scan-recur x sc L locals ns acc)
+      (zh-core? x "if" locals ns)
         (let [n (form-count x)]
-          (loop [i 2 acc acc] (if (< i n) (recur (+ i 2) (zl-scan (form-nth x i) mode a j bv L0 G L locals ns acc)) acc)))
-        acc)
-    :else acc))
+          (if (or (= n 3) (= n 4))
+            (let [acc (zl-scan (form-nth x 2) sc L locals ns acc)]
+              (if (= n 4) (zl-scan (form-nth x 3) sc L locals ns acc) acc))
+            acc))
+      (or (zh-core? x "let" locals ns) (zh-core? x "let*" locals ns))
+        (if (if (> (form-count x) 2) (zl-let-ok? (form-nth x 1) a locals ns) false)
+          (zl-scan-body x 2 sc (zl-let-L (form-nth x 1) L a locals ns)
+                        (vs.macros/add-binding-locals (form-nth x 1) locals) ns
+                        (if (= mode 1) (zl-let-syms (form-nth x 1) G L a locals ns acc) acc))
+          acc)
+      (zh-core? x "do" locals ns) (zl-scan-body x 1 sc L locals ns acc)
+      (zh-core? x "cond" locals ns)
+        (if (zl-cond-shape? x)
+          (let [n (form-count x)]
+            (loop [i 2 acc acc] (if (< i n) (recur (+ i 2) (zl-scan (form-nth x i) sc L locals ns acc)) acc)))
+          acc)
+      :else acc)))
 ;; does every tail qualify: a recur that conjes a long or carries a as it is, a reading a only by its count before a's
 ;; slot and never after it; an exit, which holds no recur
 (declare zl-tail-ok?)
@@ -17524,14 +17537,14 @@
 ;; loop's three names in the accumulator's slot, and the accumulator's kind (zl-kind)
 (declare zl-rw)
 (defn zl-rw-body [acc x from cx locals ns]
-  (let [n (form-count x) a (nth cx 0) ln (nth cx 4)]
+  (let [n (form-count x) a (form-nth cx 0) ln (form-nth cx 4)]
     (loop [i from acc acc]
       (if (< i (- n 1))
         (recur (+ i 1) (reader-accum-push acc (zl-sub (form-nth x i) a ln locals ns)))
         (reader-accum-push acc (zl-rw (form-nth x i) cx locals ns))))))
 ;; (recur …) with a's slot the three dd nl nc
 (defn zl-rw-args [x cx locals ns dd nl nc]
-  (let [a (nth cx 0) j (nth cx 1) ln (nth cx 4) n (- (form-count x) 1)]
+  (let [a (form-nth cx 0) j (form-nth cx 1) ln (form-nth cx 4) n (- (form-count x) 1)]
     (zh-l (loop [i 0 acc (accumulator-1 (form-nth x 0))]
             (if (< i n)
               (recur (+ i 1)
@@ -17552,8 +17565,12 @@
 (defn zm-wr [addr v] (zh-sp-l3 (vs.reader-host/sym "i64!" "mmap") addr v))
 (defn zm-ent [d c j] (zm-call2 "+" d (zm-shl (zm-call2 "+" c j) 4)))   ;; the address of entry j's key
 (defn zm-mask [c] (zh-sp-l2 (zh-sym "dec") (zm-call2 "*" 2 c)))
+;; the multiplier is read from its text, as the fold's long bounds are (f6-c9's max / min seeds): the form the program
+;; gets is the reader's own long
 (defn zm-hash [k c]
-  (zm-call2 "bit-and" (zm-call2 "unsigned-bit-shift-right" (zm-call2 "*" k -7046029254386353131) 32) (zm-mask c)))
+  (zm-call2 "bit-and"
+            (zm-call2 "unsigned-bit-shift-right" (zm-call2 "*" k (vs.reader/read-string "-7046029254386353131" nil)) 32)
+            (zm-mask c)))
 ;; the walk from k's slot: the entry that holds k (its number), else -1 - the empty slot the walk ended at
 (defn zm-probe [a k d c]
   (let [s (zl-s a "s") x (zl-s a "x")
@@ -17571,7 +17588,7 @@
 ;; empty slot; then one of three recurs — a new entry written where there is room, the table grown with the entry in
 ;; it (prog-h-lmap-grow) where there is none, or the found entry's value replaced
 (defn zm-rw-step [x y cx locals ns]
-  (let [a (nth cx 0) buf (nth cx 2) d (nth cx 3) ln (nth cx 4) cap (nth cx 5)
+  (let [a (form-nth cx 0) buf (form-nth cx 2) d (form-nth cx 3) ln (form-nth cx 4) cap (form-nth cx 5)
         k (zl-s a "k") v (zl-s a "v") p (zl-s a "p") e (zl-s a "e")
         ln1 (zh-sp-l2 (zh-sym "inc") ln)
         ins (zh-sp-l5 (zh-sp-u "do")
@@ -17596,11 +17613,11 @@
 ;; it runs nothing and throws nothing — so storing it before the arguments in front of it run, and writing it in both
 ;; arms, moves nothing a program can see
 (defn zl-rw-recur [x cx locals ns]
-  (let [a (nth cx 0) j (nth cx 1) buf (nth cx 2) d (nth cx 3) ln (nth cx 4) cap (nth cx 5)
+  (let [a (form-nth cx 0) j (form-nth cx 1) buf (form-nth cx 2) d (form-nth cx 3) ln (form-nth cx 4) cap (form-nth cx 5)
         y (form-nth x (+ j 1))]
     (cond
       (zh-is? y a) (zl-rw-args x cx locals ns d ln cap)
-      (= (nth cx 6) 1) (zm-rw-step x y cx locals ns)
+      (= (form-nth cx 6) 1) (zm-rw-step x y cx locals ns)
       :else
       (let [v (zl-sub (form-nth y 2) a ln locals ns)
             e (zl-s a "e")
@@ -17612,16 +17629,16 @@
                             (zl-store e ln v)
                             (zl-rw-args x cx locals ns e ln1 (zh-sp-l3 (zh-sym "*") 2 cap))))))))
 (defn zl-rw-exit [x cx locals ns]
-  (let [a (nth cx 0) ln (nth cx 4)]
+  (let [a (form-nth cx 0) ln (form-nth cx 4)]
     (cond
       (not (zh-mentions? x a)) x
       (zl-ok? x a locals ns) (zl-sub x a ln locals ns)
-      :else (let [v (if (= (nth cx 6) 1)
-                      (zh-sp-l4 (zh-sp-vsq "prog-h-lmap-map") (nth cx 2) ln (nth cx 5))
-                      (zh-sp-l3 (zh-sp-vsq "prog-h-lbuf-vec") (nth cx 2) ln))]
+      :else (let [v (if (= (form-nth cx 6) 1)
+                      (zh-sp-l4 (zh-sp-vsq "prog-h-lmap-map") (form-nth cx 2) ln (form-nth cx 5))
+                      (zh-sp-l3 (zh-sp-vsq "prog-h-lbuf-vec") (form-nth cx 2) ln))]
               (if (zh-is? x a) v (zh-sp-l3 (zh-sym "let") (make-vector (accumulator-2 (zh-sp-u a) v)) x))))))
 (defn zl-rw [x cx locals ns]
-  (let [a (nth cx 0) ln (nth cx 4)]
+  (let [a (form-nth cx 0) ln (form-nth cx 4)]
     (cond
       (zl-recur? x) (zl-rw-recur x cx locals ns)
       (zh-core? x "if" locals ns)
@@ -17671,7 +17688,7 @@
       (loop [p 0]
         (if (< p nv)
           (if (if (or (form-vector? (form-nth bv (+ p 1))) (form-map? (form-nth bv (+ p 1))))
-                (= (form-count (form-nth bv (+ p 1))) 0)
+                (if (= (form-count (form-nth bv (+ p 1))) 0) (nil? (reader-form-meta-form (form-nth bv (+ p 1)))) false)
                 false)
             p
             (recur (+ p 2)))
@@ -17726,7 +17743,7 @@
                        L))
                 ;; … and stays long when every recur feeds it one: a name some recur feeds anything else leaves, until none does
                 L0 (loop [L L1]
-                     (let [bad (make-vector (zl-scan-body f 2 0 a j bv L G L l2 ns (reader-accum-new)))]
+                     (let [bad (make-vector (zl-scan-body f 2 (zl-sc 0 a j bv L G) L l2 ns (reader-accum-new)))]
                        (if (= (form-count bad) 0)
                          L
                          (recur (loop [i 0 L L] (if (< i (form-count bad)) (recur (+ i 1) (zl-without L (form-nth bad i))) L))))))
@@ -17736,11 +17753,11 @@
               nil
               (let [d (zl-s a "d") ln (zl-s a "n") cap (zl-s a "c")
                     b0 (zl-s a "b") d0 (zl-s a "d0")
-                    cx [a j b0 d ln cap kind]
+                    cx (make-vector (accumulator-7 a j b0 d ln cap kind))
                     ;; the outer locals the long values read: by the inits of the loop's long names, by their recur
                     ;; arguments, by a tail let's long inits, by the elements
                     gs (zl-uniq (make-vector
-                                  (zl-scan-body f 2 1 a j bv L0 G L0 l2 ns
+                                  (zl-scan-body f 2 (zl-sc 1 a j bv L0 G) L0 l2 ns
                                                 (loop [q 0 acc (reader-accum-new)]
                                                   (if (< q nv)
                                                     (recur (+ q 2)

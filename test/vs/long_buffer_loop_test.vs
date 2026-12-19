@@ -114,3 +114,18 @@
     (is (= 100000 (count v)))
     (is (= 9999800001 (nth v 99999)))
     (is (= 333328333350000 (reduce + 0 v)))))
+
+;; a literal read with metadata is the accumulator as written: every conj carries the metadata, and neither a buffer nor
+;; a transient keeps any. MEASURED before (shipped pair 84d843e7bb4b9a9b, the owned loop accumulator): each nil
+(defn meta-of-longs [n] (loop [i 0 v ^{:a 1} []] (if (< i n) (recur (inc i) (conj v i)) (meta v))))
+(defn meta-of-strs [n] (loop [i 0 v ^{:a 1} []] (if (< i n) (recur (inc i) (conj v (str i))) (meta v))))
+(defn meta-kept [n] (loop [i 0 v ^{:a 1} []] (if (< i n) (recur (inc i) (conj v i)) v)))
+
+(deftest a-literal-with-metadata
+  (is (= {:a 1} (meta-of-longs 3)))
+  (is (= {:a 1} (meta-of-strs 3)))
+  (is (= {:a 1} (meta-of-longs 0)))
+  (let [v (meta-kept 20)]
+    (is (= (vec (range 20)) v))
+    (is (= {:a 1} (meta v))))
+  (is (nil? (meta (sq 3))) "and a literal without metadata answers a vector without any"))
