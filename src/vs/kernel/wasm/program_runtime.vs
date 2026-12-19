@@ -96809,13 +96809,14 @@
      ;; loop ends), as a builder is its pusher's while $acc_append grows it. A handle that is no raw array traps, as
      ;; $rt_str_fill_arr does on a shape that reached it anyway
      (wasm/defn rt_arr_resize {:export "prog:vs.core/rt-arr-resize!"} [a n]
-       (wasm/let [m 0 c 0 cls 0 od 0 d 0 i 0]
+       (wasm/let [m 0 c 0 oc 0 cls 0 od 0 d 0 i 0]
          (wasm/when (wasm/zero? (acc_is a)) (wasm/unreachable))
          (wasm/set! cls (acc_rawk a))
          (wasm/when (wasm/zero? cls) (wasm/unreachable))
          (wasm/set! m (uzp n))
          (wasm/when (wasm/>u m 268435440) (oom_blk))
          (wasm/set! c (wasm/i32-load a :offset 8))
+         (wasm/set! oc c)   ;; the length the handle had: its old block's elements
          (wasm/when (wasm/> c m) (wasm/set! c m))
          (wasm/set! od (acc_data a))
          (wasm/set! d (alloc_sized (wasm/+ 24 (wasm/shl m 3))))
@@ -96840,7 +96841,19 @@
          (wasm/drop (kernel/tally_store a od d))
          (wasm/i32-store (wasm/+ a 24) d)
          (wasm/i32-store a m :offset 8)
+         (arr_big_flush oc)
          a))
+     ;; THE BIG BLOCK'S FLUSH: a growth that let go of a block past the bitmap classes (c longs: 24 + 8c bytes over
+     ;; 10,240, class 15) runs the tally's advancing flush, the toss's own (tally_flush, as $pg_keep_flush runs it
+     ;; after a carry's drop). The block it let go is parked at zero like any other and freed by a flush two epochs on,
+     ;; so a doubling's old blocks are back with the allocator a few doublings later, in the same call. MEASURED
+     ;; without it (2026-12-19, pair 3f989171cb966781, scratch leak2 / the pin harness): the batched toss flushes at
+     ;; 1,024 parked zeros, a count of blocks and not of bytes; a loop of 100,000 conj's parks 13 blocks and
+     ;; 2,015,376 class-15 bytes a call, so 300 calls took 114 fresh regions before the first flush and ran 13.3 ns
+     ;; an element, against 7.5 with the flush due at 8 zeros (VS_TALLY_FLUSH_T=8) and no region taken. Thread-safe:
+     ;; the flush is any thread's to run (tally.vs tl_flush_run), and it frees only a block whose count is still zero
+     (wasm/defn- arr_big_flush {:return :none} [c]
+       (wasm/when (wasm/>u c 1277) (wasm/drop (kernel/tally_flush))))
      ;; `(rt-arr-vec a n)` -> a fresh kernel vector of the raw array a's first n elements, in order, each a Long or a
      ;; Double as a read of the array answers one ($acc_get: THE RAW ARRAY's fresh box). The elements are boxed into a
      ;; builder's data block in one pass ($acc_boxed, $acc_unraw's own step) and the builder made a vector by $accvec,
@@ -96928,6 +96941,7 @@
          (wasm/drop (kernel/tally_store b od d))
          (wasm/i32-store (wasm/+ b 24) d)
          (wasm/i32-store b (wasm/shl c2 2) :offset 8)
+         (arr_big_flush (wasm/shl c 2))   ;; the old table: 4c longs
          b))
 ))
      ;; ── U11 / Y7 A VAR'S ATOMS ── end (the module's close above)

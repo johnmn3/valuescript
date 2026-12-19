@@ -17291,7 +17291,8 @@
 ;;                                                (vs.core/prog-h-lbuf-vec1 v__zlb v__zln i))))
 ;;                    v__zln))]
 ;;     (if (vs.core/prog-h-lbuf-st? v__zlr)
-;;       (loop [i (nth v__zlr 1) v (nth v__zlr 2)] (if (< i n) (recur (inc i) (conj v i)) (count v)))
+;;       (let [i (long (nth v__zlr 1)) v (nth v__zlr 2)]
+;;         (loop [i i v v] (if (< i n) (recur (inc i) (conj v i)) (count v))))   ;; as ZH reads a loop a local seeds
 ;;       v__zlr))
 ;; THE LAST SIZE (2026-12-19): the array is one block, and the allocator gives back no block past 983,040 B
 ;; (program_runtime.vs $alloc_sized: a longer one is a run of claimed regions, which nothing frees) — 122,877 longs. A
@@ -17838,15 +17839,30 @@
                     ;; the loop's answer, or THE STATE of a loop whose array was full at its last size: then the loop
                     ;; as written, each binding begun at the state's value for it
                     r (zl-s a "r")
+                    ;; each name bound to the state's value for it — a name long through the loop as the long it is —
+                    ;; then the loop as written seeded by those locals, which ZH takes as it takes any loop whose
+                    ;; accumulator a local seeds (its transient where the local holds a vector or a plain map).
+                    ;; MEASURED before (pair 3f989171cb966781, 2026-12-19): the continuation began at (nth r k), a
+                    ;; seed ZH does not take, and 100,000 distinct keys ran 19,443 ns a key where ZH's loop ran 5,189
                     cbv (make-vector
                           (loop [q 0 acc (reader-accum-new)]
                             (if (< q nv)
-                              (recur (+ q 2)
-                                     (reader-accum-push (reader-accum-push acc (form-nth bv q))
-                                                        (zh-sp-l3 (zh-sym "nth") r (+ (zh-half q) 1))))
+                              (let [g0 (zh-sp-l3 (zh-sym "nth") r (+ (zh-half q) 1))]
+                                (recur (+ q 2)
+                                       (reader-accum-push (reader-accum-push acc (form-nth bv q))
+                                                          (if (f1-local? L0 (reader-symbol-name (form-nth bv q)))
+                                                            (zh-sp-l2 (zh-sym "long") g0)
+                                                            g0))))
                               acc)))
-                    cont (zh-l (loop [i 2 acc (accumulator-2 (form-nth f 0) cbv)]
-                                 (if (< i (form-count f)) (recur (+ i 1) (reader-accum-push acc (form-nth f i))) acc)))
+                    lbv (make-vector
+                          (loop [q 0 acc (reader-accum-new)]
+                            (if (< q nv)
+                              (recur (+ q 2) (reader-accum-push (reader-accum-push acc (form-nth bv q)) (form-nth bv q)))
+                              acc)))
+                    cl (zh-l (loop [i 2 acc (accumulator-2 (form-nth f 0) lbv)]
+                               (if (< i (form-count f)) (recur (+ i 1) (reader-accum-push acc (form-nth f i))) acc)))
+                    clz (zh-loop-site cl l2 ns)
+                    cont (zh-sp-l3 (zh-sym "let") cbv (if (nil? clz) cl clz))
                     lp (zh-sp-l3 (zh-sym "let")
                                  (make-vector (accumulator-2 r lp0))
                                  (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sp-vsq "prog-h-lbuf-st?") r) cont r))

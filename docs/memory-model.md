@@ -281,6 +281,12 @@ block it logged that no holder took, so every holder that keeps a block past its
   would close the log. Only units (tasks, requests) toss, so only units reclaim what they read and allocated: a
   top-level loop that no unit cuts grows. MEASURED without it (chain p3b, gen-0's smoke): the compile verb opens no
   scope, a deref there kept nothing, and the next write's flush freed what the analyzer still read.
+- **A growth that lets go of a large block runs the flush.** `rt-arr-resize!` and `rt-lmap-grow!`
+  (`program_runtime.vs` `arr_big_flush`, 2026-12-19) let the old block go by the store rule, and when it was past the
+  bitmap classes (over 10,240 B, class 15) they run the advancing flush, the toss's own. Nothing is freed differently:
+  the block is parked at zero and a flush two epochs on frees it. The batched toss counts parked blocks, not bytes
+  (1,024 before it flushes), and a doubling array parks few blocks and megabytes: without the flush 300 calls of a
+  100,000-element loop took 114 fresh regions (MEASURED, pair 3f989171cb966781).
 - **A value kept under a block's identity is a side row.** With-meta's map, a promise's cell, a multimethod's state and
   a binding frame's boxes are entries of the count table under the block's key (`tally_side_put` / `tally_side_get`).
   They live exactly as long as the block: its free drops them. ML-13's registry rows remain only for a non-block key.
