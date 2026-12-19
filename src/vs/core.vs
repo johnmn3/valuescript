@@ -6976,15 +6976,18 @@
   [b n k v]
   (prog-h-lbuf-base (rt-lmap-grow! b (rt-idx n) k v)))
 
+(declare prog-h-assoc!)
 (defn prog-h-lmap-map
   "The map of long table b's n entries (c the entries it has room for): each key assoc'd, in the order the keys first
-  came, with the value it ended with — the value the loop as written answers."
+  came, with the value it ended with — the value the loop as written answers. Built as ZH builds an owned map: a
+  transient of {} written in place, then persistent! (MEASURED 2026-12-19, pair 8b2717b7d6ca5bf5, with a persistent
+  assoc an entry: 11 us an entry, 1,000 entries 11 ms)."
   [b n c]
   (let [e (+ (prog-h-lbuf-base b) (* 16 c))]
-    (loop [j 0 m (rt-map0)]
+    (loop [j 0 t (prog--transient--1 (rt-map0))]
       (if (< j n)
-        (recur (+ j 1) (prog--assoc--3 m (mmap/i64 (+ e (* 16 j))) (mmap/i64 (+ e (+ 8 (* 16 j))))))
-        m))))
+        (recur (+ j 1) (prog-h-assoc! t (mmap/i64 (+ e (* 16 j))) (mmap/i64 (+ e (+ 8 (* 16 j))))))
+        (prog--persistent!--1 t)))))
 
 (defn prog-h-fold-k
   "F6c-2: the run-time chunk size from the source's count n and the worker count w:
