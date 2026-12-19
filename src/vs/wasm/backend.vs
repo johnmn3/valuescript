@@ -4908,6 +4908,44 @@
                                                             (cu/dsl-list4 'wasm/i32-load ts :offset 16) (int-form k))
                                               (d-emit-test-generic cx test env))))))
 
+(defn d-ident-opd "operand i of an identical test, as its DSL form (a local or a keyword literal: re-read freely)"
+  [cx test i env] (cu/pair-form (d-emit-typed cx (jw/call-arg test i) env)))
+
+(defn d-ident-kw-ne
+  "jw/w5-emit-ident-kw-ne: non-zero when x (operand xi) cannot be = the keyword block K (operand ki) — no keyword
+   block, another byte count, or other first min(count, 4) text bytes"
+  [cx test xi ki env]
+  (cu/dsl-list3 'wasm/bit-or
+    (cu/dsl-list3 'wasm/bit-or
+      (cu/dsl-list3 'wasm/not= (cu/dsl-list2 'wasm/i32-load (d-ident-opd cx test xi env)) 1802988646)
+      (cu/dsl-list3 'wasm/not= (cu/dsl-list4 'wasm/i32-load (d-ident-opd cx test xi env) :offset 16)
+                    (cu/dsl-list4 'wasm/i32-load (d-ident-opd cx test ki env) :offset 16)))
+    (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/<u (cu/dsl-list4 'wasm/i32-load (d-ident-opd cx test ki env) :offset 16) 4)
+      (cu/dsl-list3 'wasm/shl
+        (cu/dsl-list3 'wasm/shl
+          (cu/dsl-list3 'wasm/bit-xor (cu/dsl-list4 'wasm/i32-load (d-ident-opd cx test xi env) :offset 24)
+                        (cu/dsl-list4 'wasm/i32-load (d-ident-opd cx test ki env) :offset 24))
+          (cu/dsl-list3 'wasm/shl (cu/dsl-list3 'wasm/- 3 (cu/dsl-list4 'wasm/i32-load (d-ident-opd cx test ki env) :offset 16)) 3))
+        8)
+      (cu/dsl-list3 'wasm/bit-xor (cu/dsl-list4 'wasm/i32-load (d-ident-opd cx test xi env) :offset 24)
+                    (cu/dsl-list4 'wasm/i32-load (d-ident-opd cx test ki env) :offset 24)))))
+
+(defn d-ident-kw-miss
+  "jw/w5-emit-ident-kw-miss (A KEYWORD LITERAL'S MISS, 2026-12-18): a different word than the keyword literal answers 0
+   inline when the two blocks show it (x a readable block, K a keyword block, and d-ident-kw-ne); else the test as written"
+  [cx test env]
+  (let [ki (if (jw/w5-ident-kw-lit? (jw/call-arg test 1)) 1 0) xi (- 1 ki)]
+    (cu/dsl-list6 'wasm/if :- :i32
+      (cu/dsl-list6 'wasm/if :- :i32
+        (cu/dsl-list3 'wasm/bit-and
+          (cu/dsl-list3 'wasm/<u (cu/dsl-list3 'wasm/- (d-ident-opd cx test xi env) (int-form 65536))
+                        (cu/dsl-list3 'wasm/- (slab-end) (int-form 65568)))
+          (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/i32-load (d-ident-opd cx test ki env)) 1802988646))
+        (d-ident-kw-ne cx test xi ki env)
+        0)
+      0
+      (d-emit-test-generic cx test env))))
+
 (defn d-ident-test
   "jw/w5-emit-ident-test (P10): (identical? a b) / (= x :kw) of two pure operands — the same word below 65536, or a non-
    FLOAT64 block inside the slab, answers 1 inline; any other case the test as written"
@@ -4919,7 +4957,7 @@
     ;; A KEYWORD LITERAL'S SAME WORD (jw/w5-ident-kw-hit?, 2026-12-18): the same word as a keyword literal is that
     ;; keyword — the hit answers 1 with no bound and no typekey read
     (if (jw/w5-ident-kw-hit? test)
-      (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/= a b) 1 (d-emit-test-generic cx test env))
+      (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/= a b) 1 (d-ident-kw-miss cx test env))
       (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/= a b)
                     (cu/dsl-list6 'wasm/if :- :i32 (cu/dsl-list3 'wasm/<u (cu/dsl-list3 'wasm/local-tee ts a2) (int-form 65536))
                                   1

@@ -12168,13 +12168,58 @@
     (vs.jit.wasm-builder/wasm-buffer-else mb)
     (w5-emit-test-generic mb test env)
     (vs.jit.wasm-builder/wasm-buffer-end mb)))
+;; A KEYWORD LITERAL'S MISS (2026-12-18): a different word than the keyword literal K is nearly always a different
+;; value, and the test as written pays the whole generic compare to say so — MEASURED before (pair 84d843e7bb4b9a9b,
+;; a loop of 100,000 keyword tests that all miss): 139 ns a test, against 2.3 ns on the JVM. The miss is answered
+;; here when the blocks themselves show it. With x a block the reads below stay inside (65536 <= x < the slab's end
+;; - 32) and K a keyword block (typekey 1802988646, program_runtime.vs $pkwp — in an image whose keyword literals
+;; are marked string leaves the guard is false and the test runs as written), x is not = K when
+;;   - x is no keyword block (eq_raw: a keyword equals a keyword only, by its text), or
+;;   - its byte count @+16 differs from K's, or
+;;   - the first min(count, 4) bytes of its text @+24 differ from K's (a count under 4 shifts the bytes past it out:
+;;     they are whatever the block held before, never zeroed).
+;; Any other case — the same count and the same first bytes, a word outside the slab — is the test as written, so
+;; a keyword copy that is not the interned block (eq_raw's "a list node's inline copy") still compares by its text.
+;; The operands are two locals or a keyword literal (w5-ident-operand?), re-read freely; no scratch local is used.
+(defn w5-emit-ident-kw-ne [mb x k env]
+  (w5-emit-typed mb x env) (vs.jit.wasm-builder/i32-load mb 2 0) (vs.jit.wasm-builder/i32-const mb 1802988646) (vs.jit.wasm-builder/i32-ne mb)
+  (w5-emit-typed mb x env) (vs.jit.wasm-builder/i32-load mb 2 16) (w5-emit-typed mb k env) (vs.jit.wasm-builder/i32-load mb 2 16) (vs.jit.wasm-builder/i32-ne mb)
+  (vs.jit.wasm-builder/i32-or mb)
+  (w5-emit-typed mb k env) (vs.jit.wasm-builder/i32-load mb 2 16) (vs.jit.wasm-builder/i32-const mb 4) (vs.jit.wasm-builder/i32-lt-u mb)
+  (vs.jit.wasm-builder/if-result-i32 mb)
+  (w5-emit-typed mb x env) (vs.jit.wasm-builder/i32-load mb 2 24) (w5-emit-typed mb k env) (vs.jit.wasm-builder/i32-load mb 2 24) (vs.jit.wasm-builder/i32-xor mb)
+  (vs.jit.wasm-builder/i32-const mb 3) (w5-emit-typed mb k env) (vs.jit.wasm-builder/i32-load mb 2 16) (vs.jit.wasm-builder/i32-sub mb)
+  (vs.jit.wasm-builder/i32-const mb 3) (vs.jit.wasm-builder/i32-shl mb)
+  (vs.jit.wasm-builder/i32-shl mb) (vs.jit.wasm-builder/i32-const mb 8) (vs.jit.wasm-builder/i32-shl mb)
+  (vs.jit.wasm-builder/wasm-buffer-else mb)
+  (w5-emit-typed mb x env) (vs.jit.wasm-builder/i32-load mb 2 24) (w5-emit-typed mb k env) (vs.jit.wasm-builder/i32-load mb 2 24) (vs.jit.wasm-builder/i32-xor mb)
+  (vs.jit.wasm-builder/wasm-buffer-end mb)
+  (vs.jit.wasm-builder/i32-or mb))
+(defn w5-emit-ident-kw-miss [mb test env]
+  (let [ki (if (w5-ident-kw-lit? (call-arg test 1)) 1 0) k (call-arg test ki) x (call-arg test (- 1 ki))]
+    (w5-emit-typed mb x env) (vs.jit.wasm-builder/i32-const-int mb 65536) (vs.jit.wasm-builder/i32-sub mb)
+    (vs.jit.wasm-builder/memory-size mb) (vs.jit.wasm-builder/i32-const-int mb 65536) (vs.jit.wasm-builder/i32-mul mb)
+    (vs.jit.wasm-builder/i32-const-int mb 65568) (vs.jit.wasm-builder/i32-sub mb)
+    (vs.jit.wasm-builder/i32-lt-u mb)
+    (w5-emit-typed mb k env) (vs.jit.wasm-builder/i32-load mb 2 0) (vs.jit.wasm-builder/i32-const mb 1802988646) (vs.jit.wasm-builder/i32-eq mb)
+    (vs.jit.wasm-builder/i32-and mb)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (w5-emit-ident-kw-ne mb x k env)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (vs.jit.wasm-builder/i32-const mb 0)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)
+    (vs.jit.wasm-builder/if-result-i32 mb)
+    (vs.jit.wasm-builder/i32-const mb 0)
+    (vs.jit.wasm-builder/wasm-buffer-else mb)
+    (w5-emit-test-generic mb test env)
+    (vs.jit.wasm-builder/wasm-buffer-end mb)))
 (defn w5-emit-ident-test [mb test env]
   (if (w5-ident-kw-hit? test)
     (do (w5-emit-typed mb (call-arg test 0) env) (w5-emit-typed mb (call-arg test 1) env) (vs.jit.wasm-builder/i32-eq mb)
         (vs.jit.wasm-builder/if-result-i32 mb)
         (vs.jit.wasm-builder/i32-const mb 1)
         (vs.jit.wasm-builder/wasm-buffer-else mb)
-        (w5-emit-test-generic mb test env)
+        (w5-emit-ident-kw-miss mb test env)
         (vs.jit.wasm-builder/wasm-buffer-end mb))
     (w5-emit-ident-test-any mb test env)))
 ;; THE DOOR'S SAME WORD (P, 2026-12-10): the analyzer's doors at the call (THE GET DOOR AT THE CALL, THE NTH DOOR AT THE
