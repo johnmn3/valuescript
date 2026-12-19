@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/Math-IEEEremainder
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:3c50c82f3a1f369e16d9b8d86019fb53ab78803616fa91542421f6342637af5b 84
-module value value.wasm sha256:625173ff960940c325e62ce1f25a736d48d2bf14cb35064908144ec4747bd4b5 871 kind=2
+module value value.wasm sha256:10a16a2f83d1edbeef9fbf2d0687aaaf4c86cda48a11d674569f289265ba5265 1016 kind=2
 module meta meta.wasm sha256:7ecd6a881c76972b5cd99077c80acddb1b693e68f172310c301c4eba81bc7625 495 kind=0
 leaf value 0 "cohost.shim/Math-IEEEremainder"
 leaf value 1 "Math/"
@@ -10,11 +10,16 @@ leaf value 2 "IEEEremainder"
 leaf value 3 "vs.core/rt-str2-door"
 leaf value 4 "vs.core/prog--str--2"
 leaf value 5 "cohost.shim/unsupported"
-leaf value 6 "cohost.adapter/math-fns"
-leaf value 7 "\x01IEEEremainder"
-leaf value 8 "vs.core/rt-get-door"
-leaf value 9 "vs.core/prog--get--2"
-leaf value 10 "vs.core/rt-def-set!"
+leaf value 6 "cohost.adapter/installed"
+leaf value 7 "lookup-value"
+leaf value 8 "deref"
+leaf value 9 "vs.core/rt-kvmap-own"
+leaf value 10 "\x02:math"
+leaf value 11 "vs.core/rt-get-door"
+leaf value 12 "vs.core/prog--get--3"
+leaf value 13 "\x01IEEEremainder"
+leaf value 14 "vs.core/prog--get--2"
+leaf value 15 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/Math-IEEEremainder"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"

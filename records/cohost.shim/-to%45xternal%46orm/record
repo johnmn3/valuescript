@@ -2,13 +2,13 @@ vs-record 1
 name cohost.shim/-toExternalForm
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:030ca1cb56389e697bf74852f0b52e394dd9cb2f3601499423bc4e983225e5cd 87
-module value value.wasm sha256:5a9632464c66e3b9b909c64f6062094cd56c0758b65bd460f8f579edab57d128 629 kind=2
+module value value.wasm sha256:d2eb6353652e1a52f0b916a1d72063d8e8b4c50c874e35d0723e1b3fbb54962b 630 kind=2
 module meta meta.wasm sha256:a42ad44d2561729e67b84a7139e672d11be27610c1f339765749a729d0ea7ae1 492 kind=0
 leaf value 0 "cohost.shim/-toExternalForm"
 leaf value 1 "toExternalForm"
 leaf value 2 "\x02:cohost.http/url"
 leaf value 3 "cohost.http/url-string"
-leaf value 4 "lookup-value"
+leaf value 4 "make-fn-value"
 leaf value 5 "vs.core/rt-kvmap-own"
 leaf value 6 "cohost.shim/http-member"
 leaf value 7 "vs.core/rt-def-set!"

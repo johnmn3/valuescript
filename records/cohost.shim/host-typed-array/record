@@ -3,7 +3,7 @@ name cohost.shim/host-typed-array
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:9ef476f94248bd66d0cfd1c6da1b0a3fd115f072acf6a3476dab35339fb4615b 363
 module meta meta.wasm sha256:98b60903b9c029e57034241d531480696068ab90daf06197a3ce148e06d1b897 849 kind=0
-module fn fn.wasm sha256:89ff1991dff49ef37e70c05cefcbb11a6b8c47357a7155e2f907218ae1d50279 1053 kind=1 arity=67
+module fn fn.wasm sha256:3f93e13e65eb3dc4b1a2ec69f12a74bf56eb3af4538f9c4c4eb9037dea8fd42e 2835 kind=1 arity=67
 leaf meta 0 "cohost.shim/host-typed-array"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -24,12 +24,28 @@ leaf meta 16 "merge"
 leaf meta 17 "vs.core/prog-h-def-meta!"
 leaf fn 0 "cohost.shim/typed-array"
 leaf fn 1 "identity"
-leaf fn 2 "cohost.adapter/resolve-core"
-leaf fn 3 "cohost.adapter/var-root"
-leaf fn 4 "clo-ba8ae726d723a241"
-leaf fn 5 "clo-bc614d774173d6b7"
-leaf fn 6 "cons"
-leaf fn 7 "make-arity-fn"
+leaf fn 2 "cohost.adapter/installed"
+leaf fn 3 "lookup-value"
+leaf fn 4 "deref"
+leaf fn 5 "\x02:resolve-core"
+leaf fn 6 "\x02:cohost.adapter/absent"
+leaf fn 7 "vs.core/rt-get-door"
+leaf fn 8 "vs.core/prog--get--3"
+leaf fn 9 "identical?"
+leaf fn 10 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "ex-info"
+leaf fn 13 "throw-error"
+leaf fn 14 "contains?"
+leaf fn 15 "cohost: adapter provides no "
+leaf fn 16 "vs.core/rt-str2-door"
+leaf fn 17 "vs.core/prog--str--2"
+leaf fn 18 "\x02:capability"
+leaf fn 19 "\x02:var-get"
+leaf fn 20 "clo-ba8ae726d723a241"
+leaf fn 21 "clo-bc614d774173d6b7"
+leaf fn 22 "cons"
+leaf fn 23 "make-arity-fn"
 inline cohost.shim/host-fn
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "cohost.shim/host-typed-array" ["host-fn-name" "zero" "cast"] [1 :let "fallback" [2 :call "cohost.shim/typed-array" [3 :var "zero"] [4 :var "cast"]] [5 :let "if_let__0" [6 :call "cohost.shim/host-fn" [7 :var "host-fn-name"] [8 :const nil]] [9 :if [10 :var "if_let__0"] [11 :let "h" [12 :var "if_let__0"] [13 :fn []]] [14 :var "fallback"]]]]]

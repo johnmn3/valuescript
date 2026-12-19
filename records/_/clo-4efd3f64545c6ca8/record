@@ -2,12 +2,12 @@ vs-record 1
 name clo-4efd3f64545c6ca8
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:dbe66e4a52aab5890edfa8a460fb1a33bc3cb50d6c0a6439b4b8a2df12f52212 333
-module clo-4efd3f64545c6ca8 clo-4efd3f64545c6ca8.wasm sha256:a304538a16647d483125064e7e745366d67fafec55f7de082b27af298f630e02 1163 kind=1 cid=clo-4efd3f64545c6ca8 capc=1 argc=3 arity=68
+module clo-4efd3f64545c6ca8 clo-4efd3f64545c6ca8.wasm sha256:55e029cf98ed20266c72a1db5a46e7db050ee0b124a8846e4da6d10672afad98 1147 kind=1 cid=clo-4efd3f64545c6ca8 capc=1 argc=3 arity=68
 leaf clo-4efd3f64545c6ca8 0 "*ns*"
 leaf clo-4efd3f64545c6ca8 1 "vs.core/prog-h-load-ns"
 leaf clo-4efd3f64545c6ca8 2 "vs.core/rt-ns-cur"
 leaf clo-4efd3f64545c6ca8 3 "vs.core/rt-var-of-root"
-leaf clo-4efd3f64545c6ca8 4 "cohost.adapter/the-ns*"
+leaf clo-4efd3f64545c6ca8 4 "the-ns"
 leaf clo-4efd3f64545c6ca8 5 "hash-map"
 leaf clo-4efd3f64545c6ca8 6 "push-thread-bindings"
 leaf clo-4efd3f64545c6ca8 7 "clo-cda6cdedc96f2e55"

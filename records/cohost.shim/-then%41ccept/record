@@ -2,12 +2,12 @@ vs-record 1
 name cohost.shim/-thenAccept
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:52a591b8340dbe07e1b1ea501f2884c951405477dc790b5584fba39a4fa7ed11 62
-module value value.wasm sha256:c1c596571dd98a03b88d4cf247c1c6290fd77b1d599cb7a3c6521b68d02c2bc1 562 kind=2
+module value value.wasm sha256:f026bebf7ffa686c4ba9499f9c9522039837210cff4397eca50949d0084063c1 563 kind=2
 module meta meta.wasm sha256:219ea6d5da966db4d78713a2fc43aa7b0dc216ae83094bcb01fdac10b5ec3f48 488 kind=0
 leaf value 0 "cohost.shim/-thenAccept"
 leaf value 1 "thenAccept"
 leaf value 2 "cohost.http/then-accept"
-leaf value 3 "lookup-value"
+leaf value 3 "make-fn-value"
 leaf value 4 "cohost.shim/async-member"
 leaf value 5 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/-thenAccept"

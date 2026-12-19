@@ -1,0 +1,26 @@
+vs-record 1
+name clo-1ac254b3aa747b1f
+source vendor/cohost/src/cohost/sql.cljc
+span sha256:cbe8eb15a2fa33259eb6404c63473b14bb8b395d46a01d041e6dcb011ea18090 147
+module clo-1ac254b3aa747b1f clo-1ac254b3aa747b1f.wasm sha256:373ede6caf7725b9fb9fc211fc943a166455fd14eaf55a2ebe6cb4c572bb44d1 2484 kind=1 cid=clo-1ac254b3aa747b1f capc=2 argc=0 arity=66
+leaf clo-1ac254b3aa747b1f 0 "vs.core/rt-lng-bits"
+leaf clo-1ac254b3aa747b1f 1 "seq"
+leaf clo-1ac254b3aa747b1f 2 "chunked-seq?"
+leaf clo-1ac254b3aa747b1f 3 "chunk-first"
+leaf clo-1ac254b3aa747b1f 4 "vs.core/rt-count-raw"
+leaf clo-1ac254b3aa747b1f 5 "vs.core/char-count"
+leaf clo-1ac254b3aa747b1f 6 "chunk-buffer"
+leaf clo-1ac254b3aa747b1f 7 "vs.core/rt-nth-door"
+leaf clo-1ac254b3aa747b1f 8 "vs.core/prog--nth--2"
+leaf clo-1ac254b3aa747b1f 9 "vs.core/rt-get-door"
+leaf clo-1ac254b3aa747b1f 10 "vs.core/prog--get--2"
+leaf clo-1ac254b3aa747b1f 11 "chunk-append"
+leaf clo-1ac254b3aa747b1f 12 "chunk"
+leaf clo-1ac254b3aa747b1f 13 "chunk-rest"
+leaf clo-1ac254b3aa747b1f 14 "clo-54178b5073a639e9"
+leaf clo-1ac254b3aa747b1f 15 "chunk-cons"
+leaf clo-1ac254b3aa747b1f 16 "first"
+leaf clo-1ac254b3aa747b1f 17 "rest"
+leaf clo-1ac254b3aa747b1f 18 "cons"
+layout value
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

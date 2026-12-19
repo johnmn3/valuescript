@@ -2,11 +2,11 @@ vs-record 1
 name cohost.shim/-setMacro
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:6dd5df26e4f2315c96ed7adf11add207d5d2a3e576d8e3c4e5cdc65fd960ce0d 32
-module value value.wasm sha256:334a6c6805d5f14f535415e230c666b6337a15e1fe99f00797bd2f08d59aaadd 511 kind=2
+module value value.wasm sha256:c358fecd15df65ab07e4b603b35a48eb058536f3e772702fc63fe343c5636646 512 kind=2
 module meta meta.wasm sha256:e88d754b4922c114a81588539da6812adfd306a85083ea5203661d2c797ab149 486 kind=0
 leaf value 0 "cohost.shim/-setMacro"
 leaf value 1 "cohost.adapter/mark-macro!"
-leaf value 2 "lookup-value"
+leaf value 2 "make-fn-value"
 leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/-setMacro"
 leaf meta 1 "vs.core/rt-var-of"

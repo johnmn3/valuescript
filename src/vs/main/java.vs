@@ -438,13 +438,39 @@
 
 (defn- jsrc [ctx] (or (c/env ctx "VS_JAVA_SRC") (str (:vsroot ctx) "/src")))
 
+;; THE SCAN CACHE: java-scan's findings of a file kept on disk, keyed by its path and stat signature (fs/stat-sig: device,
+;; inode, size, mtime) and this scanner's version — a file a compile scans is scanned again only when it changed. Bump
+;; scan-version with any change to java-scan. VS_JAVA_SCAN_CACHE=0 turns it off.
+;; MEASURED before (2026-12-19, gdb samples of the front composing usermanager, 284 s before the compile's session
+;; started): vs.main.java/java-scan in 21 of 60 samples, every Java class file scanned again on every compile
+(def ^:private scan-version "java-scan-v1")
+
+(defn- scan-lines
+  "java-scan's findings of `file`, from THE SCAN CACHE when the file is unchanged."
+  [ctx file]
+  (let [p (fs/absolute (:pwd ctx) file)
+        sig (when-not (= "0" (c/env ctx "VS_JAVA_SCAN_CACHE")) (fs/stat-sig p))
+        d (str (or (c/env ctx "XDG_CACHE_HOME") (str (or (c/env ctx "HOME") "") "/.cache")) "/vs/java-scan")
+        cf (str d "/" (str/replace p "/" "%"))
+        head (str scan-version " " sig)
+        t (when sig (fs/read-text cf))
+        i (if t (.indexOf t "\n") -1)]
+    (if (and (pos? i) (= (.slice t 0 i) head))
+      (let [body (.slice t (inc i) (.-length t))] (if (= body "") [] (str/split body #"\n")))
+      (let [r (vec (java-scan (or (c/read-source ctx file) "")))]
+        (when sig
+          (fs/mkdirs d)
+          (let [tmp (str cf ".tmp")]
+            (when (fs/write-file tmp (str head "\n" (str/join "\n" r))) (fs/rename tmp cf))))
+        r))))
+
 (defn java-roots
   "java_roots: what the Java spellings of the file load, in order — [\"NS\"] when it has an ns form; [\"F\" path] for
    vs.interop, then for each class / namespace the text names [\"L\" class] and [\"F\" its file] when the file exists;
    then [\"M\" method] for each method rule (4) looks up. A method that is a field of a deftype of the file, or a method
    block of its deftype / defrecord / reify, loads nothing."
   [ctx file]
-  (let [findings (map (fn [l] (str/split l #" ")) (java-scan (or (c/read-source ctx file) "")))]
+  (let [findings (map (fn [l] (str/split l #" ")) (scan-lines ctx file))]
     (if (empty? findings)
       []
       (let [{:keys [lang served arms bare]} (java-tables ctx)

@@ -2,15 +2,20 @@ vs-record 1
 name cohost.shim/Math-decrementExact
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:307660653d7905eaafa2a981b011986698a9ca215f6a78b115bc4b6a440a07af 76
-module value value.wasm sha256:e6dd59f21d27b0f3cbaa9d76fbb4495bc39f030b3807145b7aa3265241a4fdc2 810 kind=2
+module value value.wasm sha256:9b77c4cee3a0997da5a55dce559b8b7879fda4fab93a2fc9d85e120632c203ed 955 kind=2
 module meta meta.wasm sha256:587200d2040e8872609cbd77a59e54a01e353e413e6433ef68ff742820078e7a 496 kind=0
 leaf value 0 "cohost.shim/Math-decrementExact"
 leaf value 1 "clo-f2ad436f8deca90f"
-leaf value 2 "cohost.adapter/math-fns"
-leaf value 3 "\x01decrementExact"
-leaf value 4 "vs.core/rt-get-door"
-leaf value 5 "vs.core/prog--get--2"
-leaf value 6 "vs.core/rt-def-set!"
+leaf value 2 "cohost.adapter/installed"
+leaf value 3 "lookup-value"
+leaf value 4 "deref"
+leaf value 5 "vs.core/rt-kvmap-own"
+leaf value 6 "\x02:math"
+leaf value 7 "vs.core/rt-get-door"
+leaf value 8 "vs.core/prog--get--3"
+leaf value 9 "\x01decrementExact"
+leaf value 10 "vs.core/prog--get--2"
+leaf value 11 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/Math-decrementExact"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unchecked-double
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:a959c365e3ace09f88eaeb18241d40d249fa402763971c216a79d47f885af443 315
-module meta meta.wasm sha256:8b5698fa313defa5fd6d2cdb9e10aa3580b35cc414dacff54bfcbfb2b2771301 931 kind=0
+module meta meta.wasm sha256:607152da973deba1b40ba2cdb2df9baa889ac82e0c3d232fe210a60566c795b5 931 kind=0
 module fn fn.wasm sha256:716284bd0c8874cf1219ee69151ecbaa513ffb3ab580a549ed74137ae3f1baff 435 kind=1 arity=65
 leaf meta 0 "cohost.core/unchecked-double"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Coerce to double. Subject to rounding."
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-f845dfb1332e4668"
+leaf meta 15 "clo-327d478ca397ab5f"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.3"
 leaf meta 18 "merge"

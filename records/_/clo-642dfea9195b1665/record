@@ -2,8 +2,11 @@ vs-record 1
 name clo-642dfea9195b1665
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:fc539a1807f7ad5d1ac60289d5c19d1c457d42daa5136bafa3229e294981dd7d 99
-module clo-642dfea9195b1665 clo-642dfea9195b1665.wasm sha256:04fd78509cb1b34df6b3c2f4ac80be4fedfd40bd8b4f10bebf0bec0d405f00dd 490 kind=1 cid=clo-642dfea9195b1665 capc=0 argc=2 arity=66
-leaf clo-642dfea9195b1665 0 "PUT"
-leaf clo-642dfea9195b1665 1 "cohost.http/rb-method"
+module clo-642dfea9195b1665 clo-642dfea9195b1665.wasm sha256:266eb5dfca9d07f7254ca13784742b26b23ca52c206d66e07a32f650c7043679 522 kind=1 cid=clo-642dfea9195b1665 capc=0 argc=2 arity=66
+leaf clo-642dfea9195b1665 0 "\x02:method"
+leaf clo-642dfea9195b1665 1 "PUT"
+leaf clo-642dfea9195b1665 2 "str"
+leaf clo-642dfea9195b1665 3 "\x02:publisher"
+leaf clo-642dfea9195b1665 4 "assoc"
 layout value
 minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

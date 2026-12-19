@@ -2,15 +2,19 @@ vs-record 1
 name cohost.shim/Character-getNumericValue
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:d7b68a505b4ae48f9dae0d43a148007548e633da490e5d4c9329f364597c98a9 134
-module value value.wasm sha256:16785467158fd815b81a4be8b8f5fb3934661015fc6799fd7cb78d3af6f0878d 755 kind=2
+module value value.wasm sha256:6fdc4f3f5f92426322cc531177a68faecdee0c161319e58f2d9bbce9aeb7ef3d 894 kind=2
 module meta meta.wasm sha256:d5c1c32df8df5d00dec0dfb02f485ac01b49c370a8e436d6e6b592f00b382eae 502 kind=0
 leaf value 0 "cohost.shim/Character-getNumericValue"
-leaf value 1 "clo-fbce36f518140497"
-leaf value 2 "cohost.adapter/java-statics"
-leaf value 3 "\x01Character\x00getNumericValue"
-leaf value 4 "vs.core/rt-get-door"
-leaf value 5 "vs.core/prog--get--3"
-leaf value 6 "vs.core/rt-def-set!"
+leaf value 1 "clo-a97ebe8a20d4f258"
+leaf value 2 "cohost.adapter/installed"
+leaf value 3 "lookup-value"
+leaf value 4 "deref"
+leaf value 5 "vs.core/rt-kvmap-own"
+leaf value 6 "\x02:java-statics"
+leaf value 7 "vs.core/rt-get-door"
+leaf value 8 "vs.core/prog--get--3"
+leaf value 9 "\x01Character\x00getNumericValue"
+leaf value 10 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/Character-getNumericValue"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"

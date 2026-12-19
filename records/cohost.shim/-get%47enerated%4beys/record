@@ -2,13 +2,13 @@ vs-record 1
 name cohost.shim/-getGeneratedKeys
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:ed6c4ad247c063b479f1a91adad6dbf4339bd3e9c64146240f1b4b0701891ffc 99
-module value value.wasm sha256:d9697d62266e798c5c91a025e38fca9079f0a4eba89f2844de4a4f70025e95d2 641 kind=2
+module value value.wasm sha256:8c4a4bb99b96c176b5daffb72c24561f923761e0a68048967367bc49c5e6c2d6 642 kind=2
 module meta meta.wasm sha256:528d2a71aea4a313e152ba8d4c1f15b8fefabbd7f01a9aeda9a617740034e141 494 kind=0
 leaf value 0 "cohost.shim/-getGeneratedKeys"
 leaf value 1 "getGeneratedKeys"
 leaf value 2 "\x02:cohost.sql/statement"
 leaf value 3 "cohost.sql/generated-keys"
-leaf value 4 "lookup-value"
+leaf value 4 "make-fn-value"
 leaf value 5 "vs.core/rt-kvmap-own"
 leaf value 6 "cohost.shim/http-member"
 leaf value 7 "vs.core/rt-def-set!"

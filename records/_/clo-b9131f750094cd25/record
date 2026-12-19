@@ -2,17 +2,27 @@ vs-record 1
 name clo-b9131f750094cd25
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:1067c2699d33d9c09400d71b4561173fb9d557ffc18ca905781d4c6d62141151 138
-module clo-b9131f750094cd25 clo-b9131f750094cd25.wasm sha256:64025640d7c46b79d9c6cee9198c081bae724e922e2e69e1dfe5011a363166ab 1226 kind=1 cid=clo-b9131f750094cd25 capc=0 argc=1 arity=65
-leaf clo-b9131f750094cd25 0 "cohost.io/file-path"
-leaf clo-b9131f750094cd25 1 "vs.core/rt-count-raw"
-leaf clo-b9131f750094cd25 2 "vs.core/char-count"
-leaf clo-b9131f750094cd25 3 "\x04/"
-leaf clo-b9131f750094cd25 4 "vs.core/rt-lng-bits"
-leaf clo-b9131f750094cd25 5 "vs.core/rt-nth-door"
-leaf clo-b9131f750094cd25 6 "vs.core/prog--nth--2"
-leaf clo-b9131f750094cd25 7 "vs.core/num-equals"
-leaf clo-b9131f750094cd25 8 "/"
-leaf clo-b9131f750094cd25 9 "vs.core/rt-text-subs3"
-leaf clo-b9131f750094cd25 10 "cohost.io/file"
+module clo-b9131f750094cd25 clo-b9131f750094cd25.wasm sha256:f5dc7f23bc7801c29e79cb766802e9cd3b954a1a140e4b2e46dc3ee15bf6b1b4 1553 kind=1 cid=clo-b9131f750094cd25 capc=0 argc=1 arity=65
+leaf clo-b9131f750094cd25 0 "\x02:path"
+leaf clo-b9131f750094cd25 1 "vs.core/rt-get-door"
+leaf clo-b9131f750094cd25 2 "vs.core/prog--get--2"
+leaf clo-b9131f750094cd25 3 "vs.core/rt-count-raw"
+leaf clo-b9131f750094cd25 4 "vs.core/char-count"
+leaf clo-b9131f750094cd25 5 "\x04/"
+leaf clo-b9131f750094cd25 6 "vs.core/rt-lng-bits"
+leaf clo-b9131f750094cd25 7 "vs.core/rt-nth-door"
+leaf clo-b9131f750094cd25 8 "vs.core/prog--nth--2"
+leaf clo-b9131f750094cd25 9 "vs.core/num-equals"
+leaf clo-b9131f750094cd25 10 "/"
+leaf clo-b9131f750094cd25 11 "vs.core/rt-text-subs3"
+leaf clo-b9131f750094cd25 12 "vs.interop/java-str"
+leaf clo-b9131f750094cd25 13 "cohost.io/FileValue--vs-shape"
+leaf clo-b9131f750094cd25 14 "lookup-value"
+leaf clo-b9131f750094cd25 15 "\x02:vs-lay-1908471581"
+leaf clo-b9131f750094cd25 16 "vs.core/rt-struct-alloc-t"
+leaf clo-b9131f750094cd25 17 "vs.core/rt-struct-set-mut"
+leaf clo-b9131f750094cd25 18 "\x02:cohost/kind"
+leaf clo-b9131f750094cd25 19 "\x02:cohost.io/file"
+leaf clo-b9131f750094cd25 20 "assoc"
 layout value
 minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

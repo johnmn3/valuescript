@@ -2,13 +2,13 @@ vs-record 1
 name cohost.shim/-setHeader
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:184b4b9272204124b7487465406c3cbf731a2ece1e1f6d0ebcb9561bcd448163 92
-module value value.wasm sha256:a41abd4986b61d858e84c166805b56a00653477cf1364eb5bcee55ec9f362fbc 634 kind=2
+module value value.wasm sha256:9aa6a30964ae5025e891f2f89ee4c355192b3d88472bfcb01eb4e628d0465689 635 kind=2
 module meta meta.wasm sha256:ece2b03645ebbeb41c45824abfbb34d458bc6d90b1a5329c6896135b8adc03f4 487 kind=0
 leaf value 0 "cohost.shim/-setHeader"
 leaf value 1 "setHeader"
 leaf value 2 "\x02:cohost.http/request-builder"
 leaf value 3 "cohost.http/rb-set-header"
-leaf value 4 "lookup-value"
+leaf value 4 "make-fn-value"
 leaf value 5 "vs.core/rt-kvmap-own"
 leaf value 6 "cohost.shim/http-member"
 leaf value 7 "vs.core/rt-def-set!"

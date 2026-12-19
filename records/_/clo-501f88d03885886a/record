@@ -2,7 +2,7 @@ vs-record 1
 name clo-501f88d03885886a
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:fb7df12f4b40c94bb540a49dc5b44a8ff5175c5572946663a9f31d922dec827c 1134
-module clo-501f88d03885886a clo-501f88d03885886a.wasm sha256:0de515196929a8b49a1f01d8a5a1c64167aa8a31776e1fc45f7352410989e69c 1298 kind=1 cid=clo-501f88d03885886a capc=3 argc=1 arity=68
+module clo-501f88d03885886a clo-501f88d03885886a.wasm sha256:6bda198a9f8e4980a8b455360f4ab3b17cb81d1f5efe85bc5dfad4190c041cb0 2404 kind=1 cid=clo-501f88d03885886a capc=3 argc=1 arity=68
 leaf clo-501f88d03885886a 0 "\x01java.lang.NullPointerException"
 leaf clo-501f88d03885886a 1 "Cannot invoke \""
 leaf clo-501f88d03885886a 2 "()\" because the target is null"
@@ -11,7 +11,22 @@ leaf clo-501f88d03885886a 4 "cohost.adapter/ex*"
 leaf clo-501f88d03885886a 5 "throw-error"
 leaf clo-501f88d03885886a 6 "cohost.shim/absent"
 leaf clo-501f88d03885886a 7 "lookup-value"
-leaf clo-501f88d03885886a 8 "cohost.adapter/invoke-member"
-leaf clo-501f88d03885886a 9 "identical?"
+leaf clo-501f88d03885886a 8 "cohost.adapter/installed"
+leaf clo-501f88d03885886a 9 "deref"
+leaf clo-501f88d03885886a 10 "\x02:invoke-member"
+leaf clo-501f88d03885886a 11 "\x02:cohost.adapter/absent"
+leaf clo-501f88d03885886a 12 "vs.core/rt-get-door"
+leaf clo-501f88d03885886a 13 "vs.core/prog--get--3"
+leaf clo-501f88d03885886a 14 "identical?"
+leaf clo-501f88d03885886a 15 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf clo-501f88d03885886a 16 "vs.core/rt-kvmap-own"
+leaf clo-501f88d03885886a 17 "ex-info"
+leaf clo-501f88d03885886a 18 "contains?"
+leaf clo-501f88d03885886a 19 "cohost: adapter provides no "
+leaf clo-501f88d03885886a 20 "vs.core/rt-str2-door"
+leaf clo-501f88d03885886a 21 "vs.core/prog--str--2"
+leaf clo-501f88d03885886a 22 "\x02:capability"
+leaf clo-501f88d03885886a 23 "vs.core/rt-vec-lit"
+leaf clo-501f88d03885886a 24 "apply"
 layout value collection
 minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

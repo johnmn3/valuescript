@@ -1,0 +1,29 @@
+vs-record 1
+name clo-13e16c6e76e046f7
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:e1713e8a149e52a9becde40769c36270938f1e9aee2f5b9d0c620c20a63e1f6a 4479
+module clo-13e16c6e76e046f7 clo-13e16c6e76e046f7.wasm sha256:7673b2c271011e9b1f99c3710ec6850e30faa7dda864c8c41d2bd36107aba96e 1946 kind=1 cid=clo-13e16c6e76e046f7 capc=4 argc=1 arity=69
+leaf clo-13e16c6e76e046f7 0 "seq"
+leaf clo-13e16c6e76e046f7 1 "first"
+leaf clo-13e16c6e76e046f7 2 "next"
+leaf clo-13e16c6e76e046f7 3 "nth"
+leaf clo-13e16c6e76e046f7 4 "\x02:let"
+leaf clo-13e16c6e76e046f7 5 "cohost.core/="
+leaf clo-13e16c6e76e046f7 6 "\x01clojure.core\x00let"
+leaf clo-13e16c6e76e046f7 7 "list"
+leaf clo-13e16c6e76e046f7 8 "clo-13e16c6e76e046f7"
+leaf clo-13e16c6e76e046f7 9 "concat"
+leaf clo-13e16c6e76e046f7 10 "\x02:while"
+leaf clo-13e16c6e76e046f7 11 "\x01cohost.core\x00when"
+leaf clo-13e16c6e76e046f7 12 "\x02:when"
+leaf clo-13e16c6e76e046f7 13 "\x01if"
+leaf clo-13e16c6e76e046f7 14 "\x01recur"
+leaf clo-13e16c6e76e046f7 15 "\x01cohost.core\x00unchecked-inc"
+leaf clo-13e16c6e76e046f7 16 "\x01clojure.lang.Keyword"
+leaf clo-13e16c6e76e046f7 17 "cohost.shim/instance-of?"
+leaf clo-13e16c6e76e046f7 18 "Invalid 'for' keyword "
+leaf clo-13e16c6e76e046f7 19 "\x02:else"
+leaf clo-13e16c6e76e046f7 20 "\x01do"
+leaf clo-13e16c6e76e046f7 21 "\x01cohost.core\x00chunk-append"
+layout value collection
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

@@ -2,11 +2,16 @@ vs-record 1
 name clo-6ef9ae315d99e578
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:52cb1b321b4d008fbd075e05f284ed984ca2c92cbfa109b18bbe4065642c0f7e 6015
-module clo-6ef9ae315d99e578 clo-6ef9ae315d99e578.wasm sha256:45513ce29115437e63da48b483dbdd1d8903f5628c7daa464f99b689e76565dd 900 kind=1 cid=clo-6ef9ae315d99e578 capc=0 argc=1 arity=65
+module clo-6ef9ae315d99e578 clo-6ef9ae315d99e578.wasm sha256:c2ed664d168557a6b9d232f51f67ee64a7cbb66ed3df448fe56835db285200ea 1134 kind=1 cid=clo-6ef9ae315d99e578 capc=0 argc=1 arity=65
 leaf clo-6ef9ae315d99e578 0 "cohost.shim/h-var?"
 leaf clo-6ef9ae315d99e578 1 "lookup-value"
 leaf clo-6ef9ae315d99e578 2 "cohost.shim/h-namespace?"
-leaf clo-6ef9ae315d99e578 3 "cohost.atom/atom-value?"
-leaf clo-6ef9ae315d99e578 4 "cohost.shim/host-atom?"
+leaf clo-6ef9ae315d99e578 3 "map?"
+leaf clo-6ef9ae315d99e578 4 "\x02:cohost.atom/atom"
+leaf clo-6ef9ae315d99e578 5 "\x02:cohost/kind"
+leaf clo-6ef9ae315d99e578 6 "vs.core/rt-get-door"
+leaf clo-6ef9ae315d99e578 7 "vs.core/prog--get--2"
+leaf clo-6ef9ae315d99e578 8 "identical?"
+leaf clo-6ef9ae315d99e578 9 "cohost.shim/host-atom?"
 layout value
 minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

@@ -2,13 +2,13 @@ vs-record 1
 name cohost.shim/-executeBatch
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:13f3ebe41643232846e68483524aa17c7918abdcf51a1f6987635467bba4adad 91
-module value value.wasm sha256:7dc47a7c441f4484335e748a0af70ad25e7639c38789a8063b19932c1c8c14a4 633 kind=2
+module value value.wasm sha256:65cd816a1ed76b1e570899cc73791d3d032f31b299ec829e5eb337aa14233355 634 kind=2
 module meta meta.wasm sha256:7efe46f3986e12a329ed18f52536a588f507a5c777c1b4682f9f452eefd5de01 490 kind=0
 leaf value 0 "cohost.shim/-executeBatch"
 leaf value 1 "executeBatch"
 leaf value 2 "\x02:cohost.sql/statement"
 leaf value 3 "cohost.sql/execute-batch!"
-leaf value 4 "lookup-value"
+leaf value 4 "make-fn-value"
 leaf value 5 "vs.core/rt-kvmap-own"
 leaf value 6 "cohost.shim/http-member"
 leaf value 7 "vs.core/rt-def-set!"

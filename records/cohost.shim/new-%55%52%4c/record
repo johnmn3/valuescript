@@ -2,12 +2,12 @@ vs-record 1
 name cohost.shim/new-URL
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:c57dfe4fc952827d61eb5ad27c03463b1538344acab243e4c236f4a5c634cc62 56
-module value value.wasm sha256:82f2358c46f8144d6d65e63c777fcbbfdb497b1a0eef6f688bcb55934a8dd1e5 572 kind=2
+module value value.wasm sha256:4e554527df20bab3b1a4f423fc401e5fb866e443fccc8fa2a58023518c0a2a3d 573 kind=2
 module meta meta.wasm sha256:4ca53b971c133f6280a0610c68c4ff57e853da60f0b0d4754fa8b37fa953a589 484 kind=0
 leaf value 0 "cohost.shim/new-URL"
 leaf value 1 "\x01java.net.URL"
 leaf value 2 "cohost.http/new-url"
-leaf value 3 "lookup-value"
+leaf value 3 "make-fn-value"
 leaf value 4 "cohost.shim/http-ctor"
 leaf value 5 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/new-URL"

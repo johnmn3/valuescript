@@ -1,0 +1,10 @@
+vs-record 1
+name clo-f8189c30c16a4053
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:316ebcdbbed53a84aec992ff95d252564ed5b6d8aac15f3aaa525b0e91ec0fbe 180
+module clo-f8189c30c16a4053 clo-f8189c30c16a4053.wasm sha256:d4c136c1e6429a68de1c7ab3a138ceaad49c1ae3c95c043167ff657e9e6ca82a 611 kind=1 cid=clo-f8189c30c16a4053 capc=1 argc=0 arity=65
+leaf clo-f8189c30c16a4053 0 "cohost.io/read-line!"
+leaf clo-f8189c30c16a4053 1 "clo-b9e1d2b272ee51cf"
+leaf clo-f8189c30c16a4053 2 "cons"
+layout value
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

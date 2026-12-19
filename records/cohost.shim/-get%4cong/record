@@ -2,13 +2,13 @@ vs-record 1
 name cohost.shim/-getLong
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:0d619eef5544d494efa9ab276fb6763cac314989200ba08234682347a69d805c 79
-module value value.wasm sha256:6fa3b3a76fdfa5a5597bed61a01ceef2cc46673ecd5ac6369d3794afcbe777d5 621 kind=2
+module value value.wasm sha256:84b335b20fa29b09236fe771d57998a1ee599918eec331f0a605ed077dfea5eb 622 kind=2
 module meta meta.wasm sha256:cb0ecf252a860abb8905d98a00bb24cf8221480256ed391389dc698598ed0daa 485 kind=0
 leaf value 0 "cohost.shim/-getLong"
 leaf value 1 "getLong"
 leaf value 2 "\x02:cohost.sql/result-set"
 leaf value 3 "cohost.sql/rs-get-long"
-leaf value 4 "lookup-value"
+leaf value 4 "make-fn-value"
 leaf value 5 "vs.core/rt-kvmap-own"
 leaf value 6 "cohost.shim/http-member"
 leaf value 7 "vs.core/rt-def-set!"

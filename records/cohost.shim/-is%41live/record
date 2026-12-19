@@ -3,19 +3,28 @@ name cohost.shim/-isAlive
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:c456ff835a93743cb3f74a482664de69b7d3dc71469b3d56975d9ae66e96e81d 247
 module meta meta.wasm sha256:b899b4039becf46e59aa8321a2097651368c8f002efd733b522c81949c2fd78a 488 kind=0
-module fn fn.wasm sha256:619f6738fdf4dbd2f4edbfa1f5c839210f781784a326e63520f8c5a6adf17f12 775 kind=1 arity=65
+module fn fn.wasm sha256:86d2aec01aafd7d116f283fc99692a878c143161c3ad45fe56cdc142021d8d0d 1054 kind=1 arity=65
 leaf meta 0 "cohost.shim/-isAlive"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
-leaf fn 0 "cohost.thread/thread-value?"
-leaf fn 1 "cohost.thread/thread-alive?"
-leaf fn 2 "\x01java.lang.ClassCastException"
-leaf fn 3 "class "
-leaf fn 4 "cohost.shim/class-of"
-leaf fn 5 " cannot be cast to class java.lang.Thread"
-leaf fn 6 "str"
-leaf fn 7 "cohost.adapter/ex*"
-leaf fn 8 "throw-error"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost.thread/thread"
+leaf fn 2 "\x02:cohost/kind"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "identical?"
+leaf fn 6 "\x02:running"
+leaf fn 7 "\x02:state"
+leaf fn 8 "deref"
+leaf fn 9 "\x01java.lang.ClassCastException"
+leaf fn 10 "class "
+leaf fn 11 "cohost.shim/class-of"
+leaf fn 12 " cannot be cast to class java.lang.Thread"
+leaf fn 13 "str"
+leaf fn 14 "cohost.adapter/ex*"
+leaf fn 15 "throw-error"
+inline cohost.thread/thread-alive?
+inline cohost.thread/thread-value?
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "cohost.shim/-isAlive" ["x"] [1 :if [2 :call "cohost.thread/thread-value?" [3 :var "x"]] [4 :call "cohost.thread/thread-alive?" [5 :var "x"]] [6 :any "op throw"]]]
 cost none :callee 2

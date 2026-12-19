@@ -3,20 +3,34 @@ name cohost.shim/new-CountDownLatch
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:d63884569156eb6a62d71f5ccf4651021a9d294bac997b94438aeff62b4d6bc3 94
 module meta meta.wasm sha256:eec5e7b29eb57f13557117dd92fbdc346db151b8769d1e0ac17c6eb7dd826941 498 kind=0
-module fn fn.wasm sha256:b34ba12c43c4e4716b2f78054976edf0d343cc88743906d2248e597af00f6611 856 kind=1 arity=65
+module fn fn.wasm sha256:499e42dbe655b2ced3d3e11bb1dd8ae9cc9d991620b6b1fbb6e2c8a86607aa60 1940 kind=1 arity=65
 leaf meta 0 "cohost.shim/new-CountDownLatch"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
 leaf fn 0 "clo-f82f6409ba15dc6c"
-leaf fn 1 "cohost.thread/available?"
-leaf fn 2 "cohost.shim: "
-leaf fn 3 "CountDownLatch"
-leaf fn 4 " is not available on this host"
-leaf fn 5 "str"
-leaf fn 6 "\x02:cohost/unsupported"
-leaf fn 7 "vs.core/rt-kvmap-own"
-leaf fn 8 "ex-info"
-leaf fn 9 "throw-error"
+leaf fn 1 "cohost.adapter/installed"
+leaf fn 2 "lookup-value"
+leaf fn 3 "deref"
+leaf fn 4 "\x02:thread-spawn"
+leaf fn 5 "\x02:cohost.adapter/absent"
+leaf fn 6 "vs.core/rt-get-door"
+leaf fn 7 "vs.core/prog--get--3"
+leaf fn 8 "identical?"
+leaf fn 9 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 10 "vs.core/rt-kvmap-own"
+leaf fn 11 "ex-info"
+leaf fn 12 "throw-error"
+leaf fn 13 "contains?"
+leaf fn 14 "cohost: adapter provides no "
+leaf fn 15 "vs.core/rt-str2-door"
+leaf fn 16 "vs.core/prog--str--2"
+leaf fn 17 "\x02:capability"
+leaf fn 18 "boolean"
+leaf fn 19 "cohost.shim: "
+leaf fn 20 "CountDownLatch"
+leaf fn 21 " is not available on this host"
+leaf fn 22 "str"
+leaf fn 23 "\x02:cohost/unsupported"
 inline cohost.shim/thread-layer
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "cohost.shim/new-CountDownLatch" ["n"] [1 :call "cohost.shim/thread-layer" [2 :const :other] [3 :fn []]]]

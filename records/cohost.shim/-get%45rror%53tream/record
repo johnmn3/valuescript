@@ -2,13 +2,13 @@ vs-record 1
 name cohost.shim/-getErrorStream
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:159a5add3856eed60dfe5ae4a7cecf8b84a63dbbada00623aabed253916084db 101
-module value value.wasm sha256:4f1df255ba5ff54cdd34f94a4bcb3b623e81af43ba790396228259a05c95d20e 643 kind=2
+module value value.wasm sha256:05ce3f1db92076ffbe55ef169e116026d06e9ecd2b955f4bd7ffe718e8a40358 644 kind=2
 module meta meta.wasm sha256:225dcd59fdfa38b9c3b90c610d372fc582b9532befdf055bbbc12e76556ed9ee 492 kind=0
 leaf value 0 "cohost.shim/-getErrorStream"
 leaf value 1 "getErrorStream"
 leaf value 2 "\x02:cohost.http/connection"
 leaf value 3 "cohost.http/conn-error-stream"
-leaf value 4 "lookup-value"
+leaf value 4 "make-fn-value"
 leaf value 5 "vs.core/rt-kvmap-own"
 leaf value 6 "cohost.shim/http-member"
 leaf value 7 "vs.core/rt-def-set!"

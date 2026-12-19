@@ -2,7 +2,27 @@ vs-record 1
 name clo-62f8b59e2f3dc2b0
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:0c20dfba160d7cf4b9083cabcce3ab20da528e9e82755ed739b5adbcd58471c6 201
-module clo-62f8b59e2f3dc2b0 clo-62f8b59e2f3dc2b0.wasm sha256:9b2a74d9359b9624057dc50a146a64a51520bbfe30ff6043e01d4a1c29a0f681 451 kind=1 cid=clo-62f8b59e2f3dc2b0 capc=0 argc=1 arity=65
-leaf clo-62f8b59e2f3dc2b0 0 "cohost.io/socket-input"
+module clo-62f8b59e2f3dc2b0 clo-62f8b59e2f3dc2b0.wasm sha256:c576fa24dd9db7e5f4e87b1a8d07896a4d59ac0e40c160fd1beef9135fd23362 1212 kind=1 cid=clo-62f8b59e2f3dc2b0 capc=0 argc=1 arity=65
+leaf clo-62f8b59e2f3dc2b0 0 "\x02:state"
+leaf clo-62f8b59e2f3dc2b0 1 "vs.core/rt-get-door"
+leaf clo-62f8b59e2f3dc2b0 2 "vs.core/prog--get--2"
+leaf clo-62f8b59e2f3dc2b0 3 "deref"
+leaf clo-62f8b59e2f3dc2b0 4 "\x02:in"
+leaf clo-62f8b59e2f3dc2b0 5 "\x02:cohost.io/socket-input"
+leaf clo-62f8b59e2f3dc2b0 6 "\x02:in-pipe"
+leaf clo-62f8b59e2f3dc2b0 7 "identity"
+leaf clo-62f8b59e2f3dc2b0 8 "\x02:pipe"
+leaf clo-62f8b59e2f3dc2b0 9 "\x02:pos"
+leaf clo-62f8b59e2f3dc2b0 10 "\x02:closed?"
+leaf clo-62f8b59e2f3dc2b0 11 "vs.core/rt-vec-lit"
+leaf clo-62f8b59e2f3dc2b0 12 "vs.core/rt-kvmap-own"
+leaf clo-62f8b59e2f3dc2b0 13 "atom"
+leaf clo-62f8b59e2f3dc2b0 14 "cohost.io/value"
+leaf clo-62f8b59e2f3dc2b0 15 "vs.core/rt-win-open"
+leaf clo-62f8b59e2f3dc2b0 16 "vs.core/rt-win-q1"
+leaf clo-62f8b59e2f3dc2b0 17 "vs.core/rt-win-q2"
+leaf clo-62f8b59e2f3dc2b0 18 "assoc"
+leaf clo-62f8b59e2f3dc2b0 19 "lookup-value"
+leaf clo-62f8b59e2f3dc2b0 20 "vs.core/prog-h-state-swap-stmt4"
 layout value
 minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

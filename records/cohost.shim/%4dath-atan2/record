@@ -2,7 +2,7 @@ vs-record 1
 name cohost.shim/Math-atan2
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:819fbf64c7b4fc06bb1796db551e6cff189668ebc63222e4515596b250cc4ebc 60
-module value value.wasm sha256:1a791fc304ff836d44b4d952956161a2092055536f9730e04c673c495d4d585b 847 kind=2
+module value value.wasm sha256:6c1b81dd2ffa47ec078f924d92eb342fb84ea08a255572e931f0af7d2d6feb43 992 kind=2
 module meta meta.wasm sha256:bc82599cf3cf350d8381312ea4bb26e58c76824d03d9267e01dae2d1bbe5d3f3 487 kind=0
 leaf value 0 "cohost.shim/Math-atan2"
 leaf value 1 "Math/"
@@ -10,11 +10,16 @@ leaf value 2 "atan2"
 leaf value 3 "vs.core/rt-str2-door"
 leaf value 4 "vs.core/prog--str--2"
 leaf value 5 "cohost.shim/unsupported"
-leaf value 6 "cohost.adapter/math-fns"
-leaf value 7 "\x01atan2"
-leaf value 8 "vs.core/rt-get-door"
-leaf value 9 "vs.core/prog--get--2"
-leaf value 10 "vs.core/rt-def-set!"
+leaf value 6 "cohost.adapter/installed"
+leaf value 7 "lookup-value"
+leaf value 8 "deref"
+leaf value 9 "vs.core/rt-kvmap-own"
+leaf value 10 "\x02:math"
+leaf value 11 "vs.core/rt-get-door"
+leaf value 12 "vs.core/prog--get--3"
+leaf value 13 "\x01atan2"
+leaf value 14 "vs.core/prog--get--2"
+leaf value 15 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/Math-atan2"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"

@@ -2,11 +2,11 @@ vs-record 1
 name cohost.shim/System-exit
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:d57e2de1f8ce18cce440099f17ca711299129baedc6a42e14c9cde7623606bad 27
-module value value.wasm sha256:e9bc2221d896df14311d168a845cba3a89af9523fd6e49c9e6ca343ac10faedd 506 kind=2
+module value value.wasm sha256:fb12bf62a02ffa37e0076b16166d746cb4dec9cb59fc29ad308a5f6b9ff7a0af 507 kind=2
 module meta meta.wasm sha256:8430e705a79365fdc6cb9cfb6bdb6536ecf7a2c84e6b1f9cdfdcb3320cedff94 488 kind=0
 leaf value 0 "cohost.shim/System-exit"
 leaf value 1 "cohost.adapter/exit"
-leaf value 2 "lookup-value"
+leaf value 2 "make-fn-value"
 leaf value 3 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/System-exit"
 leaf meta 1 "vs.core/rt-var-of"

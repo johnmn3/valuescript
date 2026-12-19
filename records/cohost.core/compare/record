@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/compare
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:8c98ce65f27b2f510cf5b1134bf5acfb1f6a33e6e49bc606fb592295adfacd3b 560
-module meta meta.wasm sha256:de0bd58b64a171cf8dd14da5b68acea48f329af7628de860b3eab9c5e80518a4 1175 kind=0
+module meta meta.wasm sha256:e13134ddbd0f4822a92301a38771b30eabde1e337c0e961434d1fad78b18522b 1175 kind=0
 module fn fn.wasm sha256:04b920950ce81ebbd8966976467c2ed4bfb9ed4751266bf1ea66283286940e2c 482 kind=1 arity=66
 leaf meta 0 "cohost.core/compare"
 leaf meta 1 "vs.core/rt-var-of"
@@ -20,7 +20,7 @@ leaf meta 12 "list"
 leaf meta 13 "\x02:doc"
 leaf meta 14 "Comparator. Returns a negative number, zero, or a positive number\x0a  when x is logically 'less than', 'equal to', or 'greater than'\x0a  y. Same as Java x.compareTo(y) except it also works for nil, and\x0a  compares numbers and collections in a type-independent manner. x\x0a  must implement Comparable"
 leaf meta 15 "\x02:inline"
-leaf meta 16 "clo-4828c93f8db3b44f"
+leaf meta 16 "clo-ebbc31a980122118"
 leaf meta 17 "\x02:added"
 leaf meta 18 "1.0"
 leaf meta 19 "merge"

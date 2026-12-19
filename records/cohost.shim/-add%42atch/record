@@ -2,16 +2,17 @@ vs-record 1
 name cohost.shim/-addBatch
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:80b2bafbb2d863a2a512ad42a91405bf9a0073621cbd152ca075d3a383fe56f7 79
-module value value.wasm sha256:37427af94c681301ad6c8eb38634236a8b1a4a31aec883a02da96b62dcc33884 621 kind=2
+module value value.wasm sha256:82b732b6fa0128f0de5a87a171744d60d1eaab8aa6d16ece92ea9d4eba11c9d8 652 kind=2
 module meta meta.wasm sha256:6f3d75614c4a0f37a5ca4b95b16543baa72fc6633dfbc18dbe0d6bf8a0ca0929 486 kind=0
 leaf value 0 "cohost.shim/-addBatch"
 leaf value 1 "addBatch"
 leaf value 2 "\x02:cohost.sql/statement"
 leaf value 3 "cohost.sql/add-batch!"
-leaf value 4 "lookup-value"
-leaf value 5 "vs.core/rt-kvmap-own"
-leaf value 6 "cohost.shim/http-member"
-leaf value 7 "vs.core/rt-def-set!"
+leaf value 4 "make-fn-value"
+leaf value 5 "make-variadic-fn"
+leaf value 6 "vs.core/rt-kvmap-own"
+leaf value 7 "cohost.shim/http-member"
+leaf value 8 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/-addBatch"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"

@@ -2,13 +2,13 @@ vs-record 1
 name cohost.shim/-getDatabaseProductName
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:edaa20d57e545c4734ab4f02eefc429f4b89e8cfd894aa3a88cda4ed913804cc 110
-module value value.wasm sha256:284cdfce8ed4f2ab2933651c14eb61648141e5888cadd86441d1968ecb4ba12b 652 kind=2
+module value value.wasm sha256:42df889644c99a29b8227a9aeea280b02bcde331ba2df460d7b1c6b46f254846 653 kind=2
 module meta meta.wasm sha256:05299a04c035636d3446fd5c0baf4fec575cfe21a3e8466ac26885dbc2b3252e 500 kind=0
 leaf value 0 "cohost.shim/-getDatabaseProductName"
 leaf value 1 "getDatabaseProductName"
 leaf value 2 "\x02:cohost.sql/db-meta"
 leaf value 3 "cohost.sql/db-product-name"
-leaf value 4 "lookup-value"
+leaf value 4 "make-fn-value"
 leaf value 5 "vs.core/rt-kvmap-own"
 leaf value 6 "cohost.shim/http-member"
 leaf value 7 "vs.core/rt-def-set!"

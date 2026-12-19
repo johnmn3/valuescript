@@ -2,7 +2,11 @@ vs-record 1
 name clo-dae472d4c2204134
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:d95979a89632ebfdcaff140108e663f183fb621bfb3b61d5707f0e57dc294b70 150
-module clo-dae472d4c2204134 clo-dae472d4c2204134.wasm sha256:c32d0761e18473c5316431dd5d369d57af4249a091c8da5eed0e758264b64c6e 487 kind=1 cid=clo-dae472d4c2204134 capc=0 argc=2 arity=66
-leaf clo-dae472d4c2204134 0 "cohost.http/publisher-of-string"
+module clo-dae472d4c2204134 clo-dae472d4c2204134.wasm sha256:9145a06c45e163d34fbf8c34b8fe7dac4b51b907f9c091e2f9d51eb9a24e63dd 565 kind=1 cid=clo-dae472d4c2204134 capc=0 argc=2 arity=66
+leaf clo-dae472d4c2204134 0 "\x02:cohost/kind"
+leaf clo-dae472d4c2204134 1 "\x02:cohost.http/publisher"
+leaf clo-dae472d4c2204134 2 "\x02:text"
+leaf clo-dae472d4c2204134 3 "str"
+leaf clo-dae472d4c2204134 4 "vs.core/rt-kvmap-own"
 layout value
 minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

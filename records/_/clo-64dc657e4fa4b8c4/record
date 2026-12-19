@@ -1,0 +1,13 @@
+vs-record 1
+name clo-64dc657e4fa4b8c4
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:77e8d8281a96701888d63017200881f91dde5cb05b2d591b6067be8c6296ff67 3510
+module clo-64dc657e4fa4b8c4 clo-64dc657e4fa4b8c4.wasm sha256:4bf6defa24b80fb7270cfca8019235da6ba52ce908510a2b81f72c5dfb5c44c6 1701 kind=1 cid=clo-64dc657e4fa4b8c4 capc=1 argc=2 arity=67
+leaf clo-64dc657e4fa4b8c4 0 "vs.core/rt-count-raw"
+leaf clo-64dc657e4fa4b8c4 1 "vs.core/char-count"
+leaf clo-64dc657e4fa4b8c4 2 "vs.core/rt-lng-bits"
+leaf clo-64dc657e4fa4b8c4 3 "vs.core/rt-nth-door"
+leaf clo-64dc657e4fa4b8c4 4 "vs.core/prog--nth--2"
+leaf clo-64dc657e4fa4b8c4 5 "reduced?"
+layout value collection
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

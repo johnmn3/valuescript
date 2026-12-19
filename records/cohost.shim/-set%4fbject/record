@@ -2,13 +2,13 @@ vs-record 1
 name cohost.shim/-setObject
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:e847c7880c5e5c0f403d83a4e35b60ceb621f3803e54e278ecf4b2a8614f41a3 41
-module value value.wasm sha256:87548cc04905d1805392a09d2d185ecebc93cdc1f7c71f301f1e6866304f64c5 623 kind=2
+module value value.wasm sha256:1d7835cc5e2f7eff4c30f1c98cfcccdf45a9625eb2eb8d9ba10755c54406aa99 624 kind=2
 module meta meta.wasm sha256:8221af22dfd2be773d53ed15bcde537da4a0040f456e735864f0937fb0a154ab 487 kind=0
 leaf value 0 "cohost.shim/-setObject"
 leaf value 1 "setObject"
 leaf value 2 "\x02:cohost.sql/statement"
 leaf value 3 "cohost.sql/set-param!"
-leaf value 4 "lookup-value"
+leaf value 4 "make-fn-value"
 leaf value 5 "vs.core/rt-kvmap-own"
 leaf value 6 "cohost.shim/http-member"
 leaf value 7 "vs.core/rt-def-set!"

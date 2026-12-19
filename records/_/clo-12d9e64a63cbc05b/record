@@ -1,8 +1,0 @@
-vs-record 1
-name clo-12d9e64a63cbc05b
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:09c092af8c56e3b177e36fe02d0675a9e55a333fc5c6a671aeb8bc59cedfe3e2 309
-module clo-12d9e64a63cbc05b clo-12d9e64a63cbc05b.wasm sha256:d985ef9a836378ef9a39b960ec67802e6a220b9bf07b8bef37473c9d924f39c6 478 kind=1 cid=clo-12d9e64a63cbc05b capc=2 argc=0 arity=66
-leaf clo-12d9e64a63cbc05b 0 "clo-d33ab12cb0e3d432"
-layout value
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

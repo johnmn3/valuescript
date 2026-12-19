@@ -2,22 +2,7 @@ vs-record 1
 name clo-8804ee2838ba8215
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:bc2056f1827624889323a60f37d4dc0ffcc8b9623914a509d4dffc4e6c0f06b4 89
-module clo-8804ee2838ba8215 clo-8804ee2838ba8215.wasm sha256:92f518116a293b6f5a4a959d3ff46c70d78c6f14aa093e4ef6f27da1d860e90d 1507 kind=1 cid=clo-8804ee2838ba8215 capc=0 argc=1 arity=65
-leaf clo-8804ee2838ba8215 0 "\x02:state"
-leaf clo-8804ee2838ba8215 1 "vs.core/rt-get-door"
-leaf clo-8804ee2838ba8215 2 "vs.core/prog--get--2"
-leaf clo-8804ee2838ba8215 3 "cohost.shim/Thread-currentThread"
-leaf clo-8804ee2838ba8215 4 "lookup-value"
-leaf clo-8804ee2838ba8215 5 "update"
-leaf clo-8804ee2838ba8215 6 "vs.core/num-inc"
-leaf clo-8804ee2838ba8215 7 "deref"
-leaf clo-8804ee2838ba8215 8 "\x02:owner"
-leaf clo-8804ee2838ba8215 9 "\x02:count"
-leaf clo-8804ee2838ba8215 10 "vs.core/rt-kvmap-own"
-leaf clo-8804ee2838ba8215 11 "compare-and-set!"
-leaf clo-8804ee2838ba8215 12 "identical?"
-leaf clo-8804ee2838ba8215 13 "swap!"
-leaf clo-8804ee2838ba8215 14 "cohost.adapter/doorbell"
-leaf clo-8804ee2838ba8215 15 "cohost.adapter/doorbell-wait"
+module clo-8804ee2838ba8215 clo-8804ee2838ba8215.wasm sha256:f1bf2e567f299cfba05d118880175d9a1b014b47f94c903536e3d1ed5184016e 454 kind=1 cid=clo-8804ee2838ba8215 capc=0 argc=1 arity=65
+leaf clo-8804ee2838ba8215 0 "cohost.shim/lock-acquire!"
 layout value
 minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

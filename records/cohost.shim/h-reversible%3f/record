@@ -2,12 +2,27 @@ vs-record 1
 name cohost.shim/h-reversible?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:73dfb1bebade5e1c43c28c601b3cd8f2bdc7373f65130864dff509f81ef6bdd1 60
-module value value.wasm sha256:4c520f62bddbe30c27b2f82b7d4c33556b99af1307c671a1f428106449cff0be 515 kind=2
+module value value.wasm sha256:aa028d7647ac1931f6e719f0f510772eea27f1e3baa674cfd20289cab8ec4c93 1619 kind=2
 module meta meta.wasm sha256:42b5790e3ac495a9b20425c63ddf3beff94cef10154ab6c1a37d1709e448e39f 698 kind=0
 leaf value 0 "cohost.shim/h-reversible?"
-leaf value 1 "\x02:reversible?"
-leaf value 2 "cohost.adapter/capability"
-leaf value 3 "vs.core/rt-def-set!"
+leaf value 1 "cohost.adapter/installed"
+leaf value 2 "lookup-value"
+leaf value 3 "deref"
+leaf value 4 "\x02:reversible?"
+leaf value 5 "\x02:cohost.adapter/absent"
+leaf value 6 "vs.core/rt-get-door"
+leaf value 7 "vs.core/prog--get--3"
+leaf value 8 "identical?"
+leaf value 9 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf value 10 "vs.core/rt-kvmap-own"
+leaf value 11 "ex-info"
+leaf value 12 "throw-error"
+leaf value 13 "contains?"
+leaf value 14 "cohost: adapter provides no "
+leaf value 15 "vs.core/rt-str2-door"
+leaf value 16 "vs.core/prog--str--2"
+leaf value 17 "\x02:capability"
+leaf value 18 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/h-reversible?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -20,6 +35,7 @@ leaf meta 8 "\x02:private"
 leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
+inline cohost.adapter/capability
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "cohost.shim/h-reversible?" [] [1 :any "no typed core"]]
 cost none :any 1

@@ -2,11 +2,24 @@ vs-record 1
 name clo-bf7b101fc3bd3572
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:52cb1b321b4d008fbd075e05f284ed984ca2c92cbfa109b18bbe4065642c0f7e 6015
-module clo-bf7b101fc3bd3572 clo-bf7b101fc3bd3572.wasm sha256:2550e3c1226609d1db8f28d1ff9e7de1452c29a18d73addcc02e42edd7abffbf 837 kind=1 cid=clo-bf7b101fc3bd3572 capc=0 argc=1 arity=65
-leaf clo-bf7b101fc3bd3572 0 "cohost.adapter/ifn?*"
-leaf clo-bf7b101fc3bd3572 1 "cohost.memory/eve-backed?"
-leaf clo-bf7b101fc3bd3572 2 "\x02:list"
-leaf clo-bf7b101fc3bd3572 3 "cohost.memory/eve-kind"
-leaf clo-bf7b101fc3bd3572 4 "identical?"
+module clo-bf7b101fc3bd3572 clo-bf7b101fc3bd3572.wasm sha256:027c5d7fdab58dd7550fde9acc27148fb32c6bdbaa6b8c8fc7cffc217de813c2 1493 kind=1 cid=clo-bf7b101fc3bd3572 capc=0 argc=1 arity=65
+leaf clo-bf7b101fc3bd3572 0 "ifn?"
+leaf clo-bf7b101fc3bd3572 1 "cohost.memory/hosting"
+leaf clo-bf7b101fc3bd3572 2 "lookup-value"
+leaf clo-bf7b101fc3bd3572 3 "deref"
+leaf clo-bf7b101fc3bd3572 4 "\x02:value?"
+leaf clo-bf7b101fc3bd3572 5 "vs.core/rt-get-door"
+leaf clo-bf7b101fc3bd3572 6 "vs.core/prog--get--2"
+leaf clo-bf7b101fc3bd3572 7 "boolean"
+leaf clo-bf7b101fc3bd3572 8 "\x02:list"
+leaf clo-bf7b101fc3bd3572 9 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf clo-bf7b101fc3bd3572 10 "\x02:type"
+leaf clo-bf7b101fc3bd3572 11 "\x02:cohost.memory/no-hosting"
+leaf clo-bf7b101fc3bd3572 12 "\x02:op"
+leaf clo-bf7b101fc3bd3572 13 "\x02:kind"
+leaf clo-bf7b101fc3bd3572 14 "vs.core/rt-kvmap-own"
+leaf clo-bf7b101fc3bd3572 15 "ex-info"
+leaf clo-bf7b101fc3bd3572 16 "throw-error"
+leaf clo-bf7b101fc3bd3572 17 "identical?"
 layout value
 minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

@@ -3,18 +3,48 @@ name cohost.shim/-nth
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:718a1ff2b40a98f80493bf2b63baa32b08e86d7ebf207277fd10b8b419bde703 168
 module meta meta.wasm sha256:54b0ea6e673e4e140bcbdf829b7e7c4d8e5d4ffc9e6ab8422ef4874245c585cb 484 kind=0
-module fn fn.wasm sha256:a1908d6af1b78cf8e9b909e31f685a0e5337cdc67a18d708a9ac954404577058 683 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:93ec4bc418077aadc8c4eb5dffa7f5186f77d3986860a7a7462dc1a0d79ff9ff 655 kind=1 arity=67
+module fn fn.wasm sha256:6d05bf7ce75c6c80a0644d7cdfb578ccf7ef9cb17ae2d4c00029a6bccc3f773a 1999 kind=1 arity=66
+module fn.1 fn.1.wasm sha256:a571821d102a9c8c5115a32216cd047efef6681e1f79f3f41fca445ee1a0d1f7 948 kind=1 arity=67
 leaf meta 0 "cohost.shim/-nth"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
-leaf fn 0 "cohost.memory/eve-backed?"
-leaf fn 1 "cohost.memory/nth-of"
-leaf fn 2 "vs.core/rt-nth-door"
-leaf fn 3 "vs.core/prog--nth--2"
-leaf fn.1 0 "cohost.memory/eve-backed?"
-leaf fn.1 1 "cohost.memory/nth-of"
-leaf fn.1 2 "nth"
+leaf fn 0 "cohost.memory/hosting"
+leaf fn 1 "lookup-value"
+leaf fn 2 "deref"
+leaf fn 3 "\x02:value?"
+leaf fn 4 "vs.core/rt-get-door"
+leaf fn 5 "vs.core/prog--get--2"
+leaf fn 6 "boolean"
+leaf fn 7 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 8 "\x02:type"
+leaf fn 9 "\x02:cohost.memory/no-hosting"
+leaf fn 10 "\x02:op"
+leaf fn 11 "\x02:ops"
+leaf fn 12 "vs.core/rt-kvmap-own"
+leaf fn 13 "ex-info"
+leaf fn 14 "throw-error"
+leaf fn 15 "\x02:nth"
+leaf fn 16 "cohost.memory/nth-absent"
+leaf fn 17 "identical?"
+leaf fn 18 "Index "
+leaf fn 19 " out of bounds for length "
+leaf fn 20 "\x02:count"
+leaf fn 21 "str"
+leaf fn 22 "\x02:cohost.memory/index-out-of-bounds"
+leaf fn 23 "zipmap"
+leaf fn 24 "vs.core/rt-nth-door"
+leaf fn 25 "vs.core/prog--nth--2"
+leaf fn.1 0 "cohost.memory/hosting"
+leaf fn.1 1 "lookup-value"
+leaf fn.1 2 "deref"
+leaf fn.1 3 "\x02:value?"
+leaf fn.1 4 "vs.core/rt-get-door"
+leaf fn.1 5 "vs.core/prog--get--2"
+leaf fn.1 6 "boolean"
+leaf fn.1 7 "cohost.memory/nth-of"
+leaf fn.1 8 "nth"
+inline cohost.memory/eve-backed?
+inline cohost.memory/nth-of
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "cohost.shim/-nth" [] [1 :any "no typed core"]]
 cost none :any 1

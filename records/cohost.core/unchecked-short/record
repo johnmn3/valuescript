@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/unchecked-short
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:ff265c898c22e69988aadd680efe131c50604c5f358a6bba5d6059fa22e7be89 318
-module meta meta.wasm sha256:289c8887abcc34cbfa6bb45e760c5551730c44dacfaf73e49f848f8df700cafd 942 kind=0
+module meta meta.wasm sha256:741d1a75e0273e5305b68fc316fcf1765c6391d402f931506392f201446387c6 942 kind=0
 module fn fn.wasm sha256:1da3237990d5ed61e4c915cf62e7ff06e7684bcfaebad8c8a5d446900b634495 2108 kind=1 arity=65
 leaf meta 0 "cohost.core/unchecked-short"
 leaf meta 1 "vs.core/rt-var-of-fn"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Coerce to short. Subject to rounding or truncation."
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-29b48f4149a67303"
+leaf meta 15 "clo-87b496b05873100a"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.3"
 leaf meta 18 "merge"

@@ -2,8 +2,16 @@ vs-record 1
 name clo-9d584f0492bf32da
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:23ed2632226cc6bc9134786802afca03ecdb5402b5d8a111cf41cf5c6e22a095 133
-module clo-9d584f0492bf32da clo-9d584f0492bf32da.wasm sha256:b4b6456f91c4fb3da25fc76e92bbb8adb0df0ffd1a40a1c6c21c403fb8394094 504 kind=1 cid=clo-9d584f0492bf32da capc=0 argc=2 arity=66
-leaf clo-9d584f0492bf32da 0 "\x02:connect-timeout"
-leaf clo-9d584f0492bf32da 1 "cohost.http/conn-set!"
+module clo-9d584f0492bf32da clo-9d584f0492bf32da.wasm sha256:4df36c1cd9867e107064a21d2268961e69c4debff7983ff5adc8f791e7398856 788 kind=1 cid=clo-9d584f0492bf32da capc=0 argc=2 arity=66
+leaf clo-9d584f0492bf32da 0 "vs.core/rt-win-open"
+leaf clo-9d584f0492bf32da 1 "vs.core/rt-win-q1"
+leaf clo-9d584f0492bf32da 2 "vs.core/rt-win-q2"
+leaf clo-9d584f0492bf32da 3 "\x02:state"
+leaf clo-9d584f0492bf32da 4 "vs.core/rt-get-door"
+leaf clo-9d584f0492bf32da 5 "vs.core/prog--get--2"
+leaf clo-9d584f0492bf32da 6 "assoc"
+leaf clo-9d584f0492bf32da 7 "lookup-value"
+leaf clo-9d584f0492bf32da 8 "\x02:connect-timeout"
+leaf clo-9d584f0492bf32da 9 "vs.core/prog-h-state-swap-stmt4"
 layout value
 minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

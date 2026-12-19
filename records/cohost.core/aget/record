@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/aget
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:e1e5d0226f843df616172424eb4f2452133801b2415dd170ae9470d3950ec38b 497
-module meta meta.wasm sha256:f1c01fa136c9ab93cfc39950676202ca3d34f2bdbd2db4dcd24ac8301be9e8e2 990 kind=0
+module meta meta.wasm sha256:b1322d670f2530f0fea23025207944f7276cbd8afec2df64ae3b718e6285b4ab 990 kind=0
 module fn fn.wasm sha256:f27f496200eb7c6828bc61e399b75683703d6dfe9c5fca1b5015c2639ed453e3 1484 kind=1 arity=66
 leaf meta 0 "cohost.core/aget"
 leaf meta 1 "vs.core/rt-var-of"
@@ -22,7 +22,7 @@ leaf meta 14 "list"
 leaf meta 15 "\x02:doc"
 leaf meta 16 "Returns the value at the index/indices. Works on Java arrays of all\x0a  types."
 leaf meta 17 "\x02:inline"
-leaf meta 18 "clo-a3921cc117c61c23"
+leaf meta 18 "clo-6e6b1639c66854da"
 leaf meta 19 "\x02:added"
 leaf meta 20 "1.0"
 leaf meta 21 "merge"

@@ -2,13 +2,13 @@ vs-record 1
 name cohost.shim/-setReadOnly
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:66b4622880220fbf3d345ba12737cd40329717f9ad82c00f7f900c5b4e488f78 90
-module value value.wasm sha256:07fbbd7f716691164075a13a179f681b08647ae7dec21e88af5a6a3f933de9d1 632 kind=2
+module value value.wasm sha256:c3cf978f52e3bf866f7d52807a1edb9a2955dcee51b014dd78609458f44a8972 633 kind=2
 module meta meta.wasm sha256:aa3e1fc9ac7f7d96526e81f53050d43497ce90e3403cd1df71704376589feb1c 489 kind=0
 leaf value 0 "cohost.shim/-setReadOnly"
 leaf value 1 "setReadOnly"
 leaf value 2 "\x02:cohost.sql/connection"
 leaf value 3 "cohost.sql/set-read-only!"
-leaf value 4 "lookup-value"
+leaf value 4 "make-fn-value"
 leaf value 5 "vs.core/rt-kvmap-own"
 leaf value 6 "cohost.shim/http-member"
 leaf value 7 "vs.core/rt-def-set!"

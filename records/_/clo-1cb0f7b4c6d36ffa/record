@@ -2,9 +2,24 @@ vs-record 1
 name clo-1cb0f7b4c6d36ffa
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:97babbadffa8cd9c24875db5e09589375629d9bf886b77538ea423b227e90bc5 204
-module clo-1cb0f7b4c6d36ffa clo-1cb0f7b4c6d36ffa.wasm sha256:4cc6ec5ca2fdbc25836d68b3a01b0614a26d6c421244e1aec7f61d96c9d25005 497 kind=1 cid=clo-1cb0f7b4c6d36ffa capc=0 argc=1 arity=65
+module clo-1cb0f7b4c6d36ffa clo-1cb0f7b4c6d36ffa.wasm sha256:520887ba1c575e98e1acfa6816a5e81a17de9a9d543523a9497b15a99602290f 1545 kind=1 cid=clo-1cb0f7b4c6d36ffa capc=0 argc=1 arity=65
 leaf clo-1cb0f7b4c6d36ffa 0 "key"
-leaf clo-1cb0f7b4c6d36ffa 1 "cohost.memory/resolve-resident"
-leaf clo-1cb0f7b4c6d36ffa 2 "val"
+leaf clo-1cb0f7b4c6d36ffa 1 "cohost.memory/hosting"
+leaf clo-1cb0f7b4c6d36ffa 2 "lookup-value"
+leaf clo-1cb0f7b4c6d36ffa 3 "deref"
+leaf clo-1cb0f7b4c6d36ffa 4 "some?"
+leaf clo-1cb0f7b4c6d36ffa 5 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf clo-1cb0f7b4c6d36ffa 6 "\x02:type"
+leaf clo-1cb0f7b4c6d36ffa 7 "\x02:cohost.memory/no-hosting"
+leaf clo-1cb0f7b4c6d36ffa 8 "\x02:op"
+leaf clo-1cb0f7b4c6d36ffa 9 "\x02:resolve"
+leaf clo-1cb0f7b4c6d36ffa 10 "vs.core/rt-kvmap-own"
+leaf clo-1cb0f7b4c6d36ffa 11 "ex-info"
+leaf clo-1cb0f7b4c6d36ffa 12 "throw-error"
+leaf clo-1cb0f7b4c6d36ffa 13 "vs.core/rt-get-door"
+leaf clo-1cb0f7b4c6d36ffa 14 "vs.core/prog--get--2"
+leaf clo-1cb0f7b4c6d36ffa 15 "identity"
+leaf clo-1cb0f7b4c6d36ffa 16 "val"
+leaf clo-1cb0f7b4c6d36ffa 17 "vs.core/rt-vec-lit"
 layout value
 minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

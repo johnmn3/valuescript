@@ -2,13 +2,13 @@ vs-record 1
 name cohost.shim/-getDouble
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:5cde97211152d39d7d4d874bb0114516b93c12a282e5d867553dbff39fc13f3d 85
-module value value.wasm sha256:596a9837b7ee9fb93d9493965755b32b576fe15db8c436dc8bee8a5b4c8b8fb1 627 kind=2
+module value value.wasm sha256:15e51b5c4f53bea219fbe6e6f9ab76d437cc52f078568c62388439a684a9ef4e 628 kind=2
 module meta meta.wasm sha256:c8a800246613dc5f6bb05c88eacc12f527c9b8f8bbe305a6cd4d0405ec2cbffc 487 kind=0
 leaf value 0 "cohost.shim/-getDouble"
 leaf value 1 "getDouble"
 leaf value 2 "\x02:cohost.sql/result-set"
 leaf value 3 "cohost.sql/rs-get-double"
-leaf value 4 "lookup-value"
+leaf value 4 "make-fn-value"
 leaf value 5 "vs.core/rt-kvmap-own"
 leaf value 6 "cohost.shim/http-member"
 leaf value 7 "vs.core/rt-def-set!"

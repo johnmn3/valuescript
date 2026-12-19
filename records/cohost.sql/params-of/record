@@ -3,7 +3,7 @@ name cohost.sql/params-of
 source vendor/cohost/src/cohost/sql.cljc
 span sha256:cbe8eb15a2fa33259eb6404c63473b14bb8b395d46a01d041e6dcb011ea18090 147
 module meta meta.wasm sha256:bed219a23dae030ce4ab25139eb4e7da7ca5289868ea89a5bb30371f7a9754a9 795 kind=0
-module fn fn.wasm sha256:92ca6f240cb0ffd7fae6bb84c8247e57b81ea2ec56e8ad3cab7e69a33a50e91f 989 kind=1 arity=65
+module fn fn.wasm sha256:9f92bda2cf0807d9845cc5dbefcf0ae0e2de2b3de48856cc0e0c22fd22de84b1 989 kind=1 arity=65
 leaf meta 0 "cohost.sql/params-of"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -26,7 +26,7 @@ leaf fn 2 "vs.core/prog--get--2"
 leaf fn 3 "deref"
 leaf fn 4 "\x02:params"
 leaf fn 5 "identity"
-leaf fn 6 "clo-41b87142d0aeda80"
+leaf fn 6 "clo-54178b5073a639e9"
 leaf fn 7 "seq"
 leaf fn 8 "vs.core/num-max"
 leaf fn 9 "lookup-value"

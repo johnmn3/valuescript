@@ -2,13 +2,13 @@ vs-record 1
 name cohost.shim/-setRequestMethod
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:e2c4ecb24716532f0f90fe37cb88996f43806ab1bd44e1cc4a3f365d57f51a0c 104
-module value value.wasm sha256:1ec68b6d5a716d19b1942368aa742024a45ba6ab7778ac4aecfd920f63ae331f 646 kind=2
+module value value.wasm sha256:16771f0b708f82d7f674284040e7cf6fd49ff4bf91fdeb8de370ca27831b33f0 647 kind=2
 module meta meta.wasm sha256:3909fc28808f9174a694244814ccc7929d90637dfa63288a36b43da9833d08e2 494 kind=0
 leaf value 0 "cohost.shim/-setRequestMethod"
 leaf value 1 "setRequestMethod"
 leaf value 2 "\x02:cohost.http/connection"
 leaf value 3 "cohost.http/conn-set-method!"
-leaf value 4 "lookup-value"
+leaf value 4 "make-fn-value"
 leaf value 5 "vs.core/rt-kvmap-own"
 leaf value 6 "cohost.shim/http-member"
 leaf value 7 "vs.core/rt-def-set!"

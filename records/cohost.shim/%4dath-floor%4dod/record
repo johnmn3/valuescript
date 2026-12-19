@@ -2,15 +2,20 @@ vs-record 1
 name cohost.shim/Math-floorMod
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:308c83d5cf0c51c9f9a08d387f5746fe00897e8d1626fd0561ae33ed3058e621 82
-module value value.wasm sha256:d44d8384669d834a86d6c639e711ad50569224d3bded0b47e89b7b0eccf812bb 826 kind=2
+module value value.wasm sha256:cfc018c82ccbe09a12863489464dfb575193de2301ad0b33a261275e311a6beb 971 kind=2
 module meta meta.wasm sha256:efadb868991a0a84c9a3514d18c47536e8dfc028335545bf169b24b5ead5f3c2 490 kind=0
 leaf value 0 "cohost.shim/Math-floorMod"
 leaf value 1 "clo-53b534c0b4408b24"
-leaf value 2 "cohost.adapter/math-fns"
-leaf value 3 "\x01floorMod"
-leaf value 4 "vs.core/rt-get-door"
-leaf value 5 "vs.core/prog--get--2"
-leaf value 6 "vs.core/rt-def-set!"
+leaf value 2 "cohost.adapter/installed"
+leaf value 3 "lookup-value"
+leaf value 4 "deref"
+leaf value 5 "vs.core/rt-kvmap-own"
+leaf value 6 "\x02:math"
+leaf value 7 "vs.core/rt-get-door"
+leaf value 8 "vs.core/prog--get--3"
+leaf value 9 "\x01floorMod"
+leaf value 10 "vs.core/prog--get--2"
+leaf value 11 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/Math-floorMod"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"

@@ -3,7 +3,7 @@ name cohost.shim/catches?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:5dc8bba95e75742df6a74bf76e269d1deb74bb541213440ddeeb5aff7f756ad9 747
 module meta meta.wasm sha256:3dc17ba40f1ba8f067c69ccbac7d273c463a5582a57a93b0a20ba2eaa8ce6a44 872 kind=0
-module fn fn.wasm sha256:1df05bc0b68e3bd9e6895c69e8738d6c0eb9ebcc903cd404c882c19e42ed5e74 4420 kind=1 arity=66
+module fn fn.wasm sha256:d73d9c0ad19b3c661e1ae48c675765ea0997318d885d0aeb0e0ac4a529566eae 6773 kind=1 arity=66
 leaf meta 0 "cohost.shim/catches?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -55,12 +55,23 @@ leaf fn 29 "assoc"
 leaf fn 30 "vs.core/prog-h-state-swap-stmt4"
 leaf fn 31 "cohost.shim/catch-all-tokens"
 leaf fn 32 "string?"
-leaf fn 33 "cohost.adapter/exception-class"
-leaf fn 34 "ex-data"
-leaf fn 35 "\x02:cohost/class"
-leaf fn 36 "cohost.adapter/ex-info?"
-leaf fn 37 "\x01clojure.lang.ExceptionInfo"
-leaf fn 38 "cohost.shim/token-isa?"
+leaf fn 33 "cohost.adapter/installed"
+leaf fn 34 "\x02:exception-class"
+leaf fn 35 "\x02:cohost.adapter/absent"
+leaf fn 36 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 37 "vs.core/rt-kvmap-own"
+leaf fn 38 "ex-info"
+leaf fn 39 "throw-error"
+leaf fn 40 "cohost: adapter provides no "
+leaf fn 41 "\x02:capability"
+leaf fn 42 "ex-data"
+leaf fn 43 "\x02:cohost/class"
+leaf fn 44 "\x02:ex-info?"
+leaf fn 45 "boolean"
+leaf fn 46 "\x01clojure.lang.ExceptionInfo"
+leaf fn 47 "cohost.shim/token-isa?"
+inline cohost.adapter/ex-info?
+inline cohost.adapter/exception-class
 inline cohost.shim/canon
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "cohost.shim/catches?" ["c" "e"] [1 :let "c'1" [2 :call "cohost.shim/canon" [3 :var "c"]] [4 :if [5 :any "no-axiom contains?"] [6 :const :other] [7 :let "k" [8 :if [9 :any "no-axiom string?"] [10 :call "cohost.adapter/exception-class" [11 :var "e"]] [12 :let "or__0" [13 :let "c__gdf1593575038_0" [14 :any "no-axiom ex-data"] [15 :let "r__gdf1593575038_0" [16 :any "no-axiom vs.core/rt-get-door"] [17 :if [18 :any "no-axiom vs.core/rt-same?"] [19 :any "no-axiom vs.core/prog--get--2"] [20 :var "r__gdf1593575038_0"]]]] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :let "or__1" [25 :if [26 :call "cohost.adapter/ex-info?" [27 :var "e"]] [28 :any "op quote"] [29 :const nil]] [30 :if [31 :var "or__1"] [32 :var "or__1"] [33 :call "cohost.adapter/exception-class" [34 :var "e"]]]]]]] [35 :call "cohost.shim/token-isa?" [36 :call "cohost.shim/canon" [37 :var "k"]] [38 :var "c'1"]]]]]]

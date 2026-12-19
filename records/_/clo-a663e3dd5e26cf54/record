@@ -1,0 +1,18 @@
+vs-record 1
+name clo-a663e3dd5e26cf54
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:2a200bbc0d54b16f80c09e7d60ff979a57dd2c53b59b7ac57f632ca917de2d26 378
+module clo-a663e3dd5e26cf54 clo-a663e3dd5e26cf54.wasm sha256:737a2a5cd4e629d65673410d69ab076247a502293e4b89b164cb16ce24a089ae 1173 kind=1 cid=clo-a663e3dd5e26cf54 capc=2 argc=0 arity=66
+leaf clo-a663e3dd5e26cf54 0 "cohost.core/seq"
+leaf clo-a663e3dd5e26cf54 1 "lookup-value"
+leaf clo-a663e3dd5e26cf54 2 "cohost.core/chunked-seq?"
+leaf clo-a663e3dd5e26cf54 3 "cohost.core/chunk-cons"
+leaf clo-a663e3dd5e26cf54 4 "cohost.core/chunk-first"
+leaf clo-a663e3dd5e26cf54 5 "cohost.core/chunk-rest"
+leaf clo-a663e3dd5e26cf54 6 "clo-5ece75d7e1cfbd8a"
+leaf clo-a663e3dd5e26cf54 7 "cohost.core/cons"
+leaf clo-a663e3dd5e26cf54 8 "cohost.core/first"
+leaf clo-a663e3dd5e26cf54 9 "cohost.core/rest"
+leaf clo-a663e3dd5e26cf54 10 "cohost.core/next"
+layout value
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

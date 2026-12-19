@@ -3,7 +3,7 @@ name cohost.shim/core-var-value
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:5e0ee87b4e9ce2fe829752b147bc6c5b1f3eb8e0fba8d17e6c3f274772dda587 377
 module meta meta.wasm sha256:471885cd627a18f71a08924b2c7155108d1f9422ca8d5ae70a593b7f1b2edb7c 1024 kind=0
-module fn fn.wasm sha256:ed0ccd240f9baa2e7926f8faa71d48bcc6fb38e220d000695461ed83e5b6d7b2 1013 kind=1 arity=65
+module fn fn.wasm sha256:0441f6ac546aeadd6e6bb69319324563e0cdc190d3263fc8a988a4839d97636a 3483 kind=1 arity=65
 leaf meta 0 "cohost.shim/core-var-value"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -28,10 +28,28 @@ leaf fn 2 "\x01*err*"
 leaf fn 3 "vs.core/rt-vec-lit"
 leaf fn 4 "vs.core/rt-setof-own"
 leaf fn 5 "contains?"
-leaf fn 6 "\x01cohost.core"
-leaf fn 7 "cohost.adapter/interned-var"
-leaf fn 8 "cohost.adapter/resolve-core"
-leaf fn 9 "cohost.adapter/var-root"
+leaf fn 6 "cohost.adapter/installed"
+leaf fn 7 "lookup-value"
+leaf fn 8 "deref"
+leaf fn 9 "\x02:interned-var"
+leaf fn 10 "\x02:cohost.adapter/absent"
+leaf fn 11 "vs.core/rt-get-door"
+leaf fn 12 "vs.core/prog--get--3"
+leaf fn 13 "identical?"
+leaf fn 14 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf fn 15 "vs.core/rt-kvmap-own"
+leaf fn 16 "ex-info"
+leaf fn 17 "throw-error"
+leaf fn 18 "cohost: adapter provides no "
+leaf fn 19 "vs.core/rt-str2-door"
+leaf fn 20 "vs.core/prog--str--2"
+leaf fn 21 "\x02:capability"
+leaf fn 22 "\x01cohost.core"
+leaf fn 23 "\x02:resolve-core"
+leaf fn 24 "\x02:var-get"
+inline cohost.adapter/interned-var
+inline cohost.adapter/resolve-core
+inline cohost.adapter/var-root
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "cohost.shim/core-var-value" ["sym"] [1 :let "some__0" [2 :let "or__0" [3 :if [4 :any "no-axiom contains?"] [5 :call "cohost.adapter/interned-var" [6 :any "op quote"] [7 :var "sym"]] [8 :const nil]] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :call "cohost.adapter/resolve-core" [13 :var "sym"]]]] [14 :if [15 :any "no-axiom nil?"] [16 :const nil] [17 :call "cohost.adapter/var-root" [18 :var "some__0"]]]]]
 cost none :any 4

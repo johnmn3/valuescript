@@ -1,0 +1,10 @@
+vs-record 1
+name clo-10f52dcaa0f26104
+source vendor/cohost/src/cohost/shim.cljc
+span sha256:521512e693c6741db402ad8cd5a0138bda521be57dbad1b92d84c1791720b013 4273
+module clo-10f52dcaa0f26104 clo-10f52dcaa0f26104.wasm sha256:db03eadf85fb7a8a7d2523d47a11d56945fb903d9a18e96c1863c50be7af02f0 1339 kind=1 cid=clo-10f52dcaa0f26104 capc=0 argc=1 arity=65
+leaf clo-10f52dcaa0f26104 0 "vs.core/num-int"
+leaf clo-10f52dcaa0f26104 1 "vs.core/num-le"
+leaf clo-10f52dcaa0f26104 2 "vs.core/num-gt"
+layout value
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

@@ -2,7 +2,7 @@ vs-record 1
 name cohost.core/alength
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:ccf2c459f0ed5c1fba88db92879529634b96a0638a136dc1fb8c26e7da3d4bac 311
-module meta meta.wasm sha256:d0c3f690d08b22987543cff004f510bd6f3e833c4a4077ef99f276a052937e17 945 kind=0
+module meta meta.wasm sha256:7503dcc1fcab2f85a4bf30e7d78db3c7d98d951354740f4c51102495bd7235eb 945 kind=0
 module fn fn.wasm sha256:d5529895b6562fc22a4eaa2011efbd7e5a168bcf9a91936af9659dcbb00006f3 501 kind=1 arity=65
 leaf meta 0 "cohost.core/alength"
 leaf meta 1 "vs.core/rt-var-of"
@@ -19,7 +19,7 @@ leaf meta 11 "list"
 leaf meta 12 "\x02:doc"
 leaf meta 13 "Returns the length of the Java array. Works on arrays of all\x0a  types."
 leaf meta 14 "\x02:inline"
-leaf meta 15 "clo-24049ef1169e6498"
+leaf meta 15 "clo-b79e3e10e2fc3109"
 leaf meta 16 "\x02:added"
 leaf meta 17 "1.0"
 leaf meta 18 "merge"

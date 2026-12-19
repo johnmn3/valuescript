@@ -3,7 +3,7 @@ name cohost.thread/pmap*
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:a3f3d34ea64268ab3c41b2f5f257ed84f47c3b2db12d533e060697006671fcc7 875
 module meta meta.wasm sha256:99a5969b77dd8e1212a61fd2ff73bbb819a95c30799f0e10cb04e3c487f8e8ed 1006 kind=0
-module fn fn.wasm sha256:1390e528fd1255d4beab4573c6f91aa8de62bfb223f29454657ae97e48801261 919 kind=1 arity=66 rest=1
+module fn fn.wasm sha256:8a261dec3c14a08e4789d5f9a7640122780771e1f311150f729a51c3514d9412 919 kind=1 arity=66 rest=1
 leaf meta 0 "cohost.thread/pmap*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,7 +33,7 @@ leaf fn 6 "lookup-value"
 leaf fn 7 "clo-a972c3ff2cb66b50"
 leaf fn 8 "make-variadic-fn"
 leaf fn 9 "apply"
-leaf fn 10 "clo-a6ba2501cfba5402"
+leaf fn 10 "clo-2b39977c23a5df2a"
 leaf fn 11 "drop"
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "cohost.thread/pmap*" [] [1 :any "no typed core"]]

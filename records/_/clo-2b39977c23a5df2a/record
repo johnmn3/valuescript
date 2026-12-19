@@ -1,0 +1,9 @@
+vs-record 1
+name clo-2b39977c23a5df2a
+source vendor/cohost/src/cohost/thread.cljc
+span sha256:a3f3d34ea64268ab3c41b2f5f257ed84f47c3b2db12d533e060697006671fcc7 875
+module clo-2b39977c23a5df2a clo-2b39977c23a5df2a.wasm sha256:a988ba4535c0802798edd04e9a24c404f0bef719ed4421cf96dcb2e9e064015c 556 kind=1 cid=clo-2b39977c23a5df2a capc=0 argc=2 arity=66
+leaf clo-2b39977c23a5df2a 0 "clo-91434bebad04f2fa"
+leaf clo-2b39977c23a5df2a 1 "lazy-seq*"
+layout value
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

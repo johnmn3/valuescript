@@ -2,15 +2,31 @@ vs-record 1
 name cohost.shim/UUID-randomUUID
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:30d0b9488f3344a697ce2a4e0546a6dbdc8ce1255772dfceabcefdb24379fb3e 72
-module value value.wasm sha256:ab9b486d6022319076028e99947630e58ec55723699296dc6183346f50fcde8e 705 kind=2
+module value value.wasm sha256:81f35728d2d9a80fe67f440dc9fab06dd78e4b5f23f7926535e570ac66d3ccdb 2529 kind=2
 module meta meta.wasm sha256:6bc242081ff07b226ee3c1367849ad3de31a24b76081193e326873ca450f27b1 492 kind=0
 leaf value 0 "cohost.shim/UUID-randomUUID"
 leaf value 1 "random-uuid"
 leaf value 2 "cohost.shim/unsupported"
-leaf value 3 "\x01random-uuid"
-leaf value 4 "cohost.adapter/resolve-core"
-leaf value 5 "cohost.adapter/var-root"
-leaf value 6 "vs.core/rt-def-set!"
+leaf value 3 "cohost.adapter/installed"
+leaf value 4 "lookup-value"
+leaf value 5 "deref"
+leaf value 6 "\x02:resolve-core"
+leaf value 7 "\x02:cohost.adapter/absent"
+leaf value 8 "vs.core/rt-get-door"
+leaf value 9 "vs.core/prog--get--3"
+leaf value 10 "identical?"
+leaf value 11 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf value 12 "vs.core/rt-kvmap-own"
+leaf value 13 "ex-info"
+leaf value 14 "throw-error"
+leaf value 15 "contains?"
+leaf value 16 "cohost: adapter provides no "
+leaf value 17 "vs.core/rt-str2-door"
+leaf value 18 "vs.core/prog--str--2"
+leaf value 19 "\x02:capability"
+leaf value 20 "\x01random-uuid"
+leaf value 21 "\x02:var-get"
+leaf value 22 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/UUID-randomUUID"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"

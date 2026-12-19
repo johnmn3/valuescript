@@ -1322,8 +1322,14 @@
 ;; seam identity (unit 3): when either side is an Eve-backed stand-in,
 ;; equiv is the value layer's contract (canonical forms equal); every
 ;; other value keeps the host's own answer
-(def Util-equiv #?(:lg (fn [a b] (let [a (host/plain-symbol a) b (host/plain-symbol b) r (lg-own a "equals" [b])]
-                                   (if (identical? r absent) (= a b) (boolean r))))
+;; K6: nil, a number, a string or a keyword on the left is no host object and no symbol, so lg-own answers absent and
+;; the answer is (= a b) — taken first, before the two adapter lookups (plain-symbol) and lg-own's predicates.
+;; MEASURED before (2026-12-19, gdb samples of the front composing usermanager, 284 s): cohost.core/= in 19 of 60
+;; samples, its time in plain-symbol's capability lookups and lg-own
+(def Util-equiv #?(:lg (fn [a b] (if (or (nil? a) (number? a) (string? a) (keyword? a))
+                                   (= a b)
+                                   (let [a (host/plain-symbol a) b (host/plain-symbol b) r (lg-own a "equals" [b])]
+                                     (if (identical? r absent) (= a b) (boolean r)))))
                    :default (fn [a b] (if (or (memory/eve-value? a) (memory/eve-value? b)
                                               (memory/eve-backed? a) (memory/eve-backed? b))
                                          (memory/equiv a b)

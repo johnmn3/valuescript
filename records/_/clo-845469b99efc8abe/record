@@ -2,9 +2,38 @@ vs-record 1
 name clo-845469b99efc8abe
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:521512e693c6741db402ad8cd5a0138bda521be57dbad1b92d84c1791720b013 4273
-module clo-845469b99efc8abe clo-845469b99efc8abe.wasm sha256:9d5c0910f59ccf58cc8bea64c9ce486e4524e44517885d6812fe7484bcb0636f 727 kind=1 cid=clo-845469b99efc8abe capc=2 argc=0 arity=66
+module clo-845469b99efc8abe clo-845469b99efc8abe.wasm sha256:f486e03683aa4979fc41dc0928860203db45dc30fc12b662201e74a59798050f 3183 kind=1 cid=clo-845469b99efc8abe capc=2 argc=0 arity=66
 leaf clo-845469b99efc8abe 0 "number?"
 leaf clo-845469b99efc8abe 1 "str"
-leaf clo-845469b99efc8abe 2 "cohost.io/unread!"
+leaf clo-845469b99efc8abe 2 "\x02:cohost.io/pushback-reader"
+leaf clo-845469b99efc8abe 3 "vs.core/prog-h-vs-type"
+leaf clo-845469b99efc8abe 4 "cohost.io/FileValue"
+leaf clo-845469b99efc8abe 5 "lookup-value"
+leaf clo-845469b99efc8abe 6 "vs.core/prog-h-type-key"
+leaf clo-845469b99efc8abe 7 "vs.core/num-equals"
+leaf clo-845469b99efc8abe 8 "\x02:cohost.io/file"
+leaf clo-845469b99efc8abe 9 "cohost.io/InputStreamValue"
+leaf clo-845469b99efc8abe 10 "cohost.io/BufferedInputStreamValue"
+leaf clo-845469b99efc8abe 11 "cohost.io/OutputStreamValue"
+leaf clo-845469b99efc8abe 12 "cohost.io/BufferedOutputStreamValue"
+leaf clo-845469b99efc8abe 13 "cohost.io/ReaderValue"
+leaf clo-845469b99efc8abe 14 "cohost.io/BufferedReaderValue"
+leaf clo-845469b99efc8abe 15 "cohost.io/WriterValue"
+leaf clo-845469b99efc8abe 16 "cohost.io/BufferedWriterValue"
+leaf clo-845469b99efc8abe 17 "cohost.io/ServerSocketValue"
+leaf clo-845469b99efc8abe 18 "cohost.io/SocketValue"
+leaf clo-845469b99efc8abe 19 "\x02:cohost/kind"
+leaf clo-845469b99efc8abe 20 "vs.core/rt-get-door"
+leaf clo-845469b99efc8abe 21 "vs.core/prog--get--2"
+leaf clo-845469b99efc8abe 22 "\x02:kind"
+leaf clo-845469b99efc8abe 23 "\x01java.io.IOException"
+leaf clo-845469b99efc8abe 24 "Unread not permitted"
+leaf clo-845469b99efc8abe 25 "cohost.adapter/ex*"
+leaf clo-845469b99efc8abe 26 "throw-error"
+leaf clo-845469b99efc8abe 27 "\x02:state"
+leaf clo-845469b99efc8abe 28 "update"
+leaf clo-845469b99efc8abe 29 "\x02:buf"
+leaf clo-845469b99efc8abe 30 "vs.interop/java-str"
+leaf clo-845469b99efc8abe 31 "swap!"
 layout value
 minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

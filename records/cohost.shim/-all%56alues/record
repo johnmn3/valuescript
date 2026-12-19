@@ -2,13 +2,13 @@ vs-record 1
 name cohost.shim/-allValues
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:d01d6bda9074dc9ed7665cfdf73f1ec28e53b4087bbabf45f3609c963cb835e2 81
-module value value.wasm sha256:b3e1681de68bfa35fc320568c186b1ceb2f6d6c5347a7e8f2115622b464171c8 623 kind=2
+module value value.wasm sha256:e118c11828913f47169cb54470004ccb59cf03b63ab874e14619c44b305ac4d4 624 kind=2
 module meta meta.wasm sha256:f7f6ea4e0373e472553e78fb9acb36270524f6af300419a079c0c72cd0fd375c 487 kind=0
 leaf value 0 "cohost.shim/-allValues"
 leaf value 1 "allValues"
 leaf value 2 "\x02:cohost.http/headers"
 leaf value 3 "cohost.http/all-values"
-leaf value 4 "lookup-value"
+leaf value 4 "make-fn-value"
 leaf value 5 "vs.core/rt-kvmap-own"
 leaf value 6 "cohost.shim/http-member"
 leaf value 7 "vs.core/rt-def-set!"

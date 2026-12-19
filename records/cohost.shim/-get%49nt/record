@@ -2,13 +2,13 @@ vs-record 1
 name cohost.shim/-getInt
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:40cfd286d727ba5e3d4f05a8aeca0dfe02b0bf5b50fe668e0388e28e52c37901 77
-module value value.wasm sha256:b02723ab19a6a780d280a5b6389c84c82dba2eac429e25ed0c51c580d4d5ceda 619 kind=2
+module value value.wasm sha256:1a8db6b034e9b6961066130f96de69e4a3f386de9a1a4dae9e398560bd3d7ec6 620 kind=2
 module meta meta.wasm sha256:212620ec5d506e00c17f1893ab8fa71e21639f511214f2098acd42bbdb4aa2c7 484 kind=0
 leaf value 0 "cohost.shim/-getInt"
 leaf value 1 "getInt"
 leaf value 2 "\x02:cohost.sql/result-set"
 leaf value 3 "cohost.sql/rs-get-long"
-leaf value 4 "lookup-value"
+leaf value 4 "make-fn-value"
 leaf value 5 "vs.core/rt-kvmap-own"
 leaf value 6 "cohost.shim/http-member"
 leaf value 7 "vs.core/rt-def-set!"

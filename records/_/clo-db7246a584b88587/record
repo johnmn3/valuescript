@@ -1,9 +1,0 @@
-vs-record 1
-name clo-db7246a584b88587
-source vendor/cohost/src/cohost/shim.cljc
-span sha256:316ebcdbbed53a84aec992ff95d252564ed5b6d8aac15f3aaa525b0e91ec0fbe 180
-module clo-db7246a584b88587 clo-db7246a584b88587.wasm sha256:c5f52a267bb19f6b1b60a830fda1e6b46958719ac2ad6be2269e521dd51e1291 541 kind=1 cid=clo-db7246a584b88587 capc=1 argc=0 arity=65
-leaf clo-db7246a584b88587 0 "clo-cb645d3aae7dbe21"
-leaf clo-db7246a584b88587 1 "lazy-seq*"
-layout value
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

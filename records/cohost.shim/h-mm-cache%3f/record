@@ -2,12 +2,27 @@ vs-record 1
 name cohost.shim/h-mm-cache?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:c7afa85c6ecd830d586307f7df958a9bff75ac11a78ed1d6d0cbb2c439985672 65
-module value value.wasm sha256:04a8f3956fd04562016398fa3766a1c5d273be98a7140f74254823273c94f978 520 kind=2
+module value value.wasm sha256:b4600a7cd60ad4c9fa9c0413d8168f51c3338e321c5f0d70fdafbdc0ce3ffd25 1624 kind=2
 module meta meta.wasm sha256:8fbeac4bf06eb4eda7571e2e6e8b900a9cb65aa92349d5c9c6a65a25acc537f5 694 kind=0
 leaf value 0 "cohost.shim/h-mm-cache?"
-leaf value 1 "\x02:multimethod-cache?"
-leaf value 2 "cohost.adapter/capability"
-leaf value 3 "vs.core/rt-def-set!"
+leaf value 1 "cohost.adapter/installed"
+leaf value 2 "lookup-value"
+leaf value 3 "deref"
+leaf value 4 "\x02:multimethod-cache?"
+leaf value 5 "\x02:cohost.adapter/absent"
+leaf value 6 "vs.core/rt-get-door"
+leaf value 7 "vs.core/prog--get--3"
+leaf value 8 "identical?"
+leaf value 9 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf value 10 "vs.core/rt-kvmap-own"
+leaf value 11 "ex-info"
+leaf value 12 "throw-error"
+leaf value 13 "contains?"
+leaf value 14 "cohost: adapter provides no "
+leaf value 15 "vs.core/rt-str2-door"
+leaf value 16 "vs.core/prog--str--2"
+leaf value 17 "\x02:capability"
+leaf value 18 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/h-mm-cache?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -20,6 +35,7 @@ leaf meta 8 "\x02:private"
 leaf meta 9 "zipmap"
 leaf meta 10 "merge"
 leaf meta 11 "vs.core/prog-h-def-meta!"
+inline cohost.adapter/capability
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "cohost.shim/h-mm-cache?" [] [1 :any "no typed core"]]
 cost none :any 1

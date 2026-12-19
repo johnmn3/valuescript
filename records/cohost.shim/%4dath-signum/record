@@ -2,15 +2,20 @@ vs-record 1
 name cohost.shim/Math-signum
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:97767655d19110242d24ca3fa5ab88d52f7d59147b3c9b6a818583aa3ca85137 99
-module value value.wasm sha256:1af0b91d04f40b0b9ea16d8b9b91c3456be2323da5ffe85bcdb077a1b622d704 822 kind=2
+module value value.wasm sha256:603d3eb27d35720842506b1cc0f014a03b92cae100d9f8bcfef7daf3b144c9de 967 kind=2
 module meta meta.wasm sha256:052b66c2ef28a259d57f98846776f399ec2932b498d67fc1dfe09fcbac680a4c 488 kind=0
 leaf value 0 "cohost.shim/Math-signum"
 leaf value 1 "clo-338cd7ce53f533dd"
-leaf value 2 "cohost.adapter/math-fns"
-leaf value 3 "\x01signum"
-leaf value 4 "vs.core/rt-get-door"
-leaf value 5 "vs.core/prog--get--2"
-leaf value 6 "vs.core/rt-def-set!"
+leaf value 2 "cohost.adapter/installed"
+leaf value 3 "lookup-value"
+leaf value 4 "deref"
+leaf value 5 "vs.core/rt-kvmap-own"
+leaf value 6 "\x02:math"
+leaf value 7 "vs.core/rt-get-door"
+leaf value 8 "vs.core/prog--get--3"
+leaf value 9 "\x01signum"
+leaf value 10 "vs.core/prog--get--2"
+leaf value 11 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/Math-signum"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"

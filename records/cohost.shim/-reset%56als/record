@@ -3,15 +3,29 @@ name cohost.shim/-resetVals
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b19f21a03f327ca9a310fa0b75417402aa75544b19ef2faf4067fc940e6ab44b 222
 module meta meta.wasm sha256:e9a439d55a6855795a2f949a094d275056e40c5981770f7c8f285bad50c5d1f6 490 kind=0
-module fn fn.wasm sha256:7db9e61f5438f554b1ed29f06e936a5ad12149984e8990000b458f1f1d0b79e0 796 kind=1 arity=66
+module fn fn.wasm sha256:810bfad00c8d62e7d7f563850a81a04029a6332337292c8a3d262d288085e834 2101 kind=1 arity=66
 leaf meta 0 "cohost.shim/-resetVals"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
-leaf fn 0 "cohost.atom/atom-value?"
-leaf fn 1 "cohost.atom/reset-vals-atom!"
-leaf fn 2 "deref"
-leaf fn 3 "compare-and-set!"
-leaf fn 4 "vs.core/rt-vec-lit"
+leaf fn 0 "map?"
+leaf fn 1 "\x02:cohost.atom/atom"
+leaf fn 2 "\x02:cohost/kind"
+leaf fn 3 "vs.core/rt-get-door"
+leaf fn 4 "vs.core/prog--get--2"
+leaf fn 5 "identical?"
+leaf fn 6 "\x02:state"
+leaf fn 7 "deref"
+leaf fn 8 "\x02:gate"
+leaf fn 9 "\x02:host"
+leaf fn 10 "vs.core/num-equals"
+leaf fn 11 "\x02:root"
+leaf fn 12 "\x02:open"
+leaf fn 13 "\x02:eve"
+leaf fn 14 "cohost.atom/compare-and-set-atom!"
+leaf fn 15 "vs.core/rt-vec-lit"
+leaf fn 16 "compare-and-set!"
+inline cohost.atom/atom-value?
+inline cohost.atom/reset-vals-atom!
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "cohost.shim/-resetVals" ["a" "x"] [1 :if [2 :call "cohost.atom/atom-value?" [3 :var "a"]] [4 :call "cohost.atom/reset-vals-atom!" [5 :var "a"] [6 :var "x"]] [7 :loop [] [8 :let "old" [9 :any "no-axiom deref"] [10 :if [11 :any "no-axiom compare-and-set!"] [12 :any "vector-items"] [13 :recur]]]]]]
 cost none :callee 2

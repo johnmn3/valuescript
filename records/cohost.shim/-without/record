@@ -3,17 +3,36 @@ name cohost.shim/-without
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:9fa51fa6d993feaef8dec08083f959d498920005f65e03728f5e45ab80705e78 187
 module meta meta.wasm sha256:7c4ddcb5b89ff2fa575c1f918bd57a9c3aea5351e07fed1635a79dcdf61479fc 488 kind=0
-module fn fn.wasm sha256:d942a06fd364925880cda6539ef541a25b8ff51bc11373bcaae5a2e8a5b5201d 1073 kind=1 arity=66
+module fn fn.wasm sha256:03c1abff034804e257acb22ece3a3d7ba955d2a94680d98e1b4cdecd36fb7e27 1845 kind=1 arity=66
 leaf meta 0 "cohost.shim/-without"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
 leaf fn 0 "cohost.shim/h-sorted?"
 leaf fn 1 "lookup-value"
-leaf fn 2 "cohost.memory/transient-value?"
-leaf fn 3 "cohost.memory/t-dissoc"
-leaf fn 4 "cohost.shim/h-transient?"
-leaf fn 5 "cohost.shim/h-dissoc!"
-leaf fn 6 "dissoc"
+leaf fn 2 "map?"
+leaf fn 3 "\x02:cohost.memory/transient"
+leaf fn 4 "\x02:cohost/kind"
+leaf fn 5 "vs.core/rt-get-door"
+leaf fn 6 "vs.core/prog--get--2"
+leaf fn 7 "identical?"
+leaf fn 8 "cohost.memory/hosting"
+leaf fn 9 "deref"
+leaf fn 10 "cohost.memory: no Eve hosting registered on this seat (NOT-YET)"
+leaf fn 11 "\x02:type"
+leaf fn 12 "\x02:cohost.memory/no-hosting"
+leaf fn 13 "\x02:op"
+leaf fn 14 "\x02:ops"
+leaf fn 15 "vs.core/rt-kvmap-own"
+leaf fn 16 "ex-info"
+leaf fn 17 "throw-error"
+leaf fn 18 "\x02:dissoc"
+leaf fn 19 "cons"
+leaf fn 20 "seq-rest"
+leaf fn 21 "cohost.memory/t-swap-root!"
+leaf fn 22 "cohost.shim/h-transient?"
+leaf fn 23 "cohost.shim/h-dissoc!"
+leaf fn 24 "dissoc"
+inline cohost.memory/t-dissoc
 inline cohost.shim/transient-value?
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "cohost.shim/-without" ["x" "k"] [1 :if [2 :call "cohost.shim/transient-value?" [3 :var "x"]] [4 :call "cohost.memory/t-dissoc" [5 :var "x"] [6 :var "k"]] [7 :if [8 :let "callee__v" [9 :any "op var"] [10 :any "op call"]] [11 :let "callee__v'1" [12 :any "op var"] [13 :any "op call"]] [14 :any "no-axiom dissoc"]]]]

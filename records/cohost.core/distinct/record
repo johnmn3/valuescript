@@ -4,7 +4,7 @@ source vendor/cohost-core/src/cohost/core.vs
 span sha256:91458a1f43c878b571006a1bb76b5c7b3fd22a59129ebeef8aaec1c2d9d1abcd 787
 module meta meta.wasm sha256:eeb852270c6aac5e4dcf299e99581e970c089120e8bcfe7745c8601c83a49acb 945 kind=0
 module fn fn.wasm sha256:f0253fccb2a7911f686c4bdf5b1526ddbc0755c0487b412350dcdf50b868630b 528 kind=1 arity=64
-module fn.1 fn.1.wasm sha256:3d0851ebfe52d22bff2f602d9334b006a64f586703c68fa36f9711b5963b7483 592 kind=1 arity=65
+module fn.1 fn.1.wasm sha256:7293a5be68f5032c2caf7f970f6311f43f4745149cd221fed7425911a28f831d 592 kind=1 arity=65
 leaf meta 0 "cohost.core/distinct"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -25,7 +25,7 @@ leaf meta 16 "\x02:static"
 leaf meta 17 "merge"
 leaf meta 18 "vs.core/prog-h-def-meta!"
 leaf fn 0 "clo-59e1c8398e7e943e"
-leaf fn.1 0 "clo-a0cbf155ca309154"
+leaf fn.1 0 "clo-173ab2f0d84776d4"
 leaf fn.1 1 "vs.core/rt-setof-own"
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
 cost cir [0 :defn "cohost.core/distinct" [] [1 :any "no typed core"]]

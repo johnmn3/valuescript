@@ -1,0 +1,14 @@
+vs-record 1
+name clo-23bf6c94aed59fe7
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:c0e54de4efe08bd918919ee1173eccb5d6ee6eda2a45ae3d74c251661af87def 663
+module clo-23bf6c94aed59fe7 clo-23bf6c94aed59fe7.wasm sha256:86fe91e21b1b5d3d63a56f9d8825a69fce661a4d34906316242984e766a8fdc2 798 kind=1 cid=clo-23bf6c94aed59fe7 capc=3 argc=0 arity=67
+leaf clo-23bf6c94aed59fe7 0 "cohost.core/cons"
+leaf clo-23bf6c94aed59fe7 1 "lookup-value"
+leaf clo-23bf6c94aed59fe7 2 "clo-189099952e821dd4"
+leaf clo-23bf6c94aed59fe7 3 "vs--closure"
+leaf clo-23bf6c94aed59fe7 4 "cons"
+leaf clo-23bf6c94aed59fe7 5 "seq-rest"
+leaf clo-23bf6c94aed59fe7 6 "\x01vacohost.core/mapcat"
+layout value collection
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

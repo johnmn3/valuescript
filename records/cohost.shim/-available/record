@@ -2,16 +2,17 @@ vs-record 1
 name cohost.shim/-available
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:fe2e32b032fd9f11f3052a8a95fa1ee6d9074ed04ba242ca5aa747f7628ee042 93
-module value value.wasm sha256:8b0d42048fde6e54b99cacfe6e24729ab01d6e53a51b2ea4efb471fc92ba5b21 630 kind=2
+module value value.wasm sha256:981c1b54f85985044508cea2863d6fd3a39e8951c8c8123fe00e9dfdce41b1e4 649 kind=2
 module meta meta.wasm sha256:5f5bfb55df1258accfa176e3a1b9b12a87fca5f98c669930e378fd99371c3edd 487 kind=0
 leaf value 0 "cohost.shim/-available"
 leaf value 1 "available"
 leaf value 2 "cohost.io/input-stream-kinds"
 leaf value 3 "lookup-value"
 leaf value 4 "cohost.io/available"
-leaf value 5 "cohost.shim/io-kind-table"
-leaf value 6 "cohost.shim/http-member"
-leaf value 7 "vs.core/rt-def-set!"
+leaf value 5 "make-fn-value"
+leaf value 6 "cohost.shim/io-kind-table"
+leaf value 7 "cohost.shim/http-member"
+leaf value 8 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/-available"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"

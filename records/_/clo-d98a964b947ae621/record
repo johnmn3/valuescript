@@ -1,0 +1,13 @@
+vs-record 1
+name clo-d98a964b947ae621
+source vendor/cohost-core/src/cohost/core.vs
+span sha256:a0afced9876c811a70112b7e7149eb713a2c6e9cfba321ad7f2854177d41f44c 392
+module clo-d98a964b947ae621 clo-d98a964b947ae621.wasm sha256:0ef450884565f61e49d6f1e17705359ba2125e1928a4610d634cea82c1d61b3c 614 kind=1 cid=clo-d98a964b947ae621 capc=0 argc=2 arity=66
+leaf clo-d98a964b947ae621 0 "\x01."
+leaf clo-d98a964b947ae621 1 "list"
+leaf clo-d98a964b947ae621 2 "\x01clojure.lang.Numbers"
+leaf clo-d98a964b947ae621 3 "\x01cohost.core\x00unsignedShiftRight"
+leaf clo-d98a964b947ae621 4 "concat"
+leaf clo-d98a964b947ae621 5 "seq"
+layout value
+minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

@@ -2,10 +2,15 @@ vs-record 1
 name clo-42f2fd80643a19da
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:3695cafc43d5dc3aa56f5603e949762c615f36e476a89cd05325529b9c40f564 138
-module clo-42f2fd80643a19da clo-42f2fd80643a19da.wasm sha256:5082671f413ea09858edd9be09dcf38a063d7aaf0d1a793fbed1dc92dab817e8 922 kind=1 cid=clo-42f2fd80643a19da capc=1 argc=2 arity=67
+module clo-42f2fd80643a19da clo-42f2fd80643a19da.wasm sha256:5e4f0968e42dedcbf65a74bab15aa41518faa7c99f6e81424829222b24cad029 1142 kind=1 cid=clo-42f2fd80643a19da capc=1 argc=2 arity=67
 leaf clo-42f2fd80643a19da 0 "cohost.shim/h-sorted?"
 leaf clo-42f2fd80643a19da 1 "lookup-value"
-leaf clo-42f2fd80643a19da 2 "cohost.memory/transient-value?"
-leaf clo-42f2fd80643a19da 3 "cohost.memory/t-conj"
+leaf clo-42f2fd80643a19da 2 "map?"
+leaf clo-42f2fd80643a19da 3 "\x02:cohost.memory/transient"
+leaf clo-42f2fd80643a19da 4 "\x02:cohost/kind"
+leaf clo-42f2fd80643a19da 5 "vs.core/rt-get-door"
+leaf clo-42f2fd80643a19da 6 "vs.core/prog--get--2"
+leaf clo-42f2fd80643a19da 7 "identical?"
+leaf clo-42f2fd80643a19da 8 "cohost.memory/t-conj"
 layout value collection
 minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db

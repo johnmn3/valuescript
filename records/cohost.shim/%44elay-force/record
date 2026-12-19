@@ -2,14 +2,30 @@ vs-record 1
 name cohost.shim/Delay-force
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:d8027543d1cb24675c4f31bd406029ba3347201acc6ed85a347afa69978744d1 73
-module value value.wasm sha256:61a3a78c3f49837439836f0170cc540a920251ef591673f80543f7a21da5eb5e 760 kind=2
+module value value.wasm sha256:37a17e92e42ac64d2d839105354c2e043e24d8ab62e0e9d109e15ea5196bfa97 2556 kind=2
 module meta meta.wasm sha256:f6f205696d3a8a2430df98f8e4ad015146cdfaa7c839b69aa3ca4486e020826e 488 kind=0
 leaf value 0 "cohost.shim/Delay-force"
 leaf value 1 "clo-eddfe1dd6280db5a"
-leaf value 2 "\x01force"
-leaf value 3 "cohost.adapter/resolve-core"
-leaf value 4 "cohost.adapter/var-root"
-leaf value 5 "vs.core/rt-def-set!"
+leaf value 2 "cohost.adapter/installed"
+leaf value 3 "lookup-value"
+leaf value 4 "deref"
+leaf value 5 "\x02:resolve-core"
+leaf value 6 "\x02:cohost.adapter/absent"
+leaf value 7 "vs.core/rt-get-door"
+leaf value 8 "vs.core/prog--get--3"
+leaf value 9 "identical?"
+leaf value 10 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf value 11 "vs.core/rt-kvmap-own"
+leaf value 12 "ex-info"
+leaf value 13 "throw-error"
+leaf value 14 "contains?"
+leaf value 15 "cohost: adapter provides no "
+leaf value 16 "vs.core/rt-str2-door"
+leaf value 17 "vs.core/prog--str--2"
+leaf value 18 "\x02:capability"
+leaf value 19 "\x01force"
+leaf value 20 "\x02:var-get"
+leaf value 21 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/Delay-force"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "vs.core/prog-h-def-var!"

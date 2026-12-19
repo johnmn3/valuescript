@@ -2,14 +2,30 @@ vs-record 1
 name cohost.shim/host-tagged-literal?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b8fde2154042a365ed9e4cab2036129779d77b04d8cc64ae0ccc24ac8af7610b 126
-module value value.wasm sha256:bf729105c0e758a5b2a237c41d4f434e7cbd44027b435df92b852744aae7ccde 751 kind=2
+module value value.wasm sha256:204bf8c13e21a27b18cfccfc8625650ab116c5a4d94f37c0aee5524a6e6aba78 2575 kind=2
 module meta meta.wasm sha256:6de318133469dc3413f5a0d57c1fb77c3618cdb0f43e6a1be1ebec48c1ce4530 712 kind=0
 leaf value 0 "cohost.shim/host-tagged-literal?"
 leaf value 1 "clo-cd0b25004baaff18"
-leaf value 2 "\x01tagged-literal?"
-leaf value 3 "cohost.adapter/resolve-core"
-leaf value 4 "cohost.adapter/var-root"
-leaf value 5 "vs.core/rt-def-set!"
+leaf value 2 "cohost.adapter/installed"
+leaf value 3 "lookup-value"
+leaf value 4 "deref"
+leaf value 5 "\x02:resolve-core"
+leaf value 6 "\x02:cohost.adapter/absent"
+leaf value 7 "vs.core/rt-get-door"
+leaf value 8 "vs.core/prog--get--3"
+leaf value 9 "identical?"
+leaf value 10 "cohost: no host adapter installed (require cohost.hosts.auto or a cohost.hosts.* namespace first)"
+leaf value 11 "vs.core/rt-kvmap-own"
+leaf value 12 "ex-info"
+leaf value 13 "throw-error"
+leaf value 14 "contains?"
+leaf value 15 "cohost: adapter provides no "
+leaf value 16 "vs.core/rt-str2-door"
+leaf value 17 "vs.core/prog--str--2"
+leaf value 18 "\x02:capability"
+leaf value 19 "\x01tagged-literal?"
+leaf value 20 "\x02:var-get"
+leaf value 21 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/host-tagged-literal?"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"

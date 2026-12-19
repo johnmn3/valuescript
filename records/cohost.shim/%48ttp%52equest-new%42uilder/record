@@ -2,13 +2,13 @@ vs-record 1
 name cohost.shim/HttpRequest-newBuilder
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:5641d73397e9751b5dba19c8e6994bf69a22629de16e9f860b5bf721aec0a82d 105
-module value value.wasm sha256:5e36f4ba86a5c3c6cb25dbb67711ea6c01f1a2df7b359e3620d4785b514e5568 612 kind=2
+module value value.wasm sha256:effa26532b98801f070fa415e3b1e81265900a5cb0075de2c52fd04c92e5237b 613 kind=2
 module meta meta.wasm sha256:c310f0cf1873e50d99325fae769ea2a24f6507eda7f07b585c17be8e3ee23dab 499 kind=0
 leaf value 0 "cohost.shim/HttpRequest-newBuilder"
 leaf value 1 "\x01java.net.http.HttpRequest"
 leaf value 2 "newBuilder"
 leaf value 3 "cohost.http/new-request-builder"
-leaf value 4 "lookup-value"
+leaf value 4 "make-fn-value"
 leaf value 5 "cohost.shim/http-ctor"
 leaf value 6 "vs.core/rt-def-set!"
 leaf meta 0 "cohost.shim/HttpRequest-newBuilder"

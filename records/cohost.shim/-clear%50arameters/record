@@ -2,13 +2,13 @@ vs-record 1
 name cohost.shim/-clearParameters
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:b6877ba79c1e24070a9225afd2cb40eb8bb922780d0ccbdd9e2b06e3a0091ca2 96
-module value value.wasm sha256:011920581e69443a309e54bae8d057b44961256d468e8eb8508a68eaf9cc6d22 638 kind=2
+module value value.wasm sha256:597714fc4e976ef41685202702b89642ad9956afad274cce1ae687fe0b8ddffb 639 kind=2
 module meta meta.wasm sha256:d5cb98fbd0f80400d97d5ada0af5e44d8822d79c3f63483662e477d4ac03b421 493 kind=0
 leaf value 0 "cohost.shim/-clearParameters"
 leaf value 1 "clearParameters"
 leaf value 2 "\x02:cohost.sql/statement"
 leaf value 3 "cohost.sql/clear-params!"
-leaf value 4 "lookup-value"
+leaf value 4 "make-fn-value"
 leaf value 5 "vs.core/rt-kvmap-own"
 leaf value 6 "cohost.shim/http-member"
 leaf value 7 "vs.core/rt-def-set!"
