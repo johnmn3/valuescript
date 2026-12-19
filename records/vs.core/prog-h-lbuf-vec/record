@@ -1,13 +1,15 @@
 vs-record 1
 name vs.core/prog-h-lbuf-vec
 source src/vs/core.vs
-span sha256:f3eb2ec0785c64c84b43bd1dbbbd28ac370bdfd4a3cbb9e9e1d087601c973453 159
-module fn fn.wasm sha256:53b7f4606375f0ab50f0d1043813b28d564f359db3dcc5637d4aad32cc5969c8 375 kind=1
-leaf fn 0 "vs.core/rt-idx"
-leaf fn 1 "vs.core/rt-arr-vec"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-arr-vec"]]]]]
+span sha256:6193c740231355bb799f57a1fa2b97028ad7eeb14c27e2fb7f177279d9030868 569
+module fn fn.wasm sha256:145a362be9b3b5f8c4d31d5679d4fd65b343b603deab48794b493cc701d84035 512 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.core/rt-vec0"
+leaf fn 2 "vs.core/rt-idx"
+leaf fn 3 "vs.core/rt-arr-vec"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-vec0"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog-h-lbuf-vec" ["b" "n"] [1 :any "no-axiom vs.core/rt-arr-vec"]]
-cost none :any 1
-layout none
+cost cir [0 :defn "vs.core/prog-h-lbuf-vec" ["b" "n"] [1 :if [2 :any "no-axiom ="] [3 :any "no-axiom vs.core/rt-vec0"] [4 :any "no-axiom vs.core/rt-arr-vec"]]]
+cost none :any 2
+layout value
 minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

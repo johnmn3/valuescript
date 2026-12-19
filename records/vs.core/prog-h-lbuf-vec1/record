@@ -2,12 +2,16 @@ vs-record 1
 name vs.core/prog-h-lbuf-vec1
 source src/vs/core.vs
 span sha256:da2c52c5741035599a5f847a79b879f47644d761bcd7a69fbd3b89b16527a43a 217
-module fn fn.wasm sha256:bc7eaa0d63e83c49a184526c86b2a9fa46975d24b5646ce2053545a330ed4d67 386 kind=1
-leaf fn 0 "vs.core/prog-h-lbuf-vec"
-leaf fn 1 "vs.core/prog--conj"
+module fn fn.wasm sha256:c773d6f2beac1e9cb448b3cc83c7556f184494516f4ac075acfaf3fe31f694bf 544 kind=1
+leaf fn 0 "values-equal"
+leaf fn 1 "vs.core/rt-vec0"
+leaf fn 2 "vs.core/rt-idx"
+leaf fn 3 "vs.core/rt-arr-vec"
+leaf fn 4 "vs.core/prog--conj"
+inline vs.core/prog-h-lbuf-vec
 type 1 [:all [t0 t1] [] [:fn [[t0 t1 [:any [:no-summary "vs.core/rt-hof-at"]]] [:any [:no-summary "vs.core/rt-hof-at"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-lbuf-vec1" ["b" "n" "x"] [1 :any "no-axiom vs.core/prog--conj"]]
 cost none :any 1
-layout none
+layout value
 minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
