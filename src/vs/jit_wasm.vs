@@ -3732,6 +3732,23 @@
     (if dbl (w5-env-put e (if (= j 0) (w5-t1-dbl-key) (w5-t1-dbl2-key)) 1) e)))
 (defn w5-t1-env-d [env s] (w5-t1-env-j env 0 s true))
 (defn w5-t1-base [mb env j] (+ (numbox-scratch mb) (w5-t1-off env) (* 3 j)))
+;; THE CARRY A BOUND EDGE TAKES (2026-12-19). The frame declares two carry triples (w5-t1-frame-env: i64 · i32 · f64 at
+;; numbox+off+3j, j 0 and 1). A bound edge takes the LAST free one — triple 1, then triple 0 — and marks it on the bound
+;; copy's env under -7055 ((- -2 t): t 0 none taken, 2 triple 1, 3 both), read by the plans under that copy: a second
+;; bound edge nested in it takes triple 0, a third finds none and its loop is emitted as it always was; a T1 loop (its
+;; carries are triples 0..k-1) is admitted under one bound edge with one carry and under none with two (w5-lb-t1-room?).
+;; MEASURED before (shipped pair 84d843e7bb4b9a9b and probe pair c2c35328f4eaa665; JVM Clojure 1.12.3 answers 30):
+;;   (defn g1 [n] (loop [i 0 acc 0] (if (< i n) (recur (inc i) (inc acc)) acc)))
+;;   (let [n (parse-long "10") reps (parse-long "3")] (loop [r 0 s 0] (if (< r reps) (recur (inc r) (+ s (g1 n))) s)))
+;; answered 100. w5-lb-env marked the carry taken with w5-env-put of -7048, which the frame env already holds, and
+;; w5-env-get answers the first entry of a key: the mark was never read. The outer loop's edge unboxed reps into the
+;; frame's one carry local, the inlined inner loop's edge unboxed n into the same local, and the outer test then read n:
+;; the outer loop ran n times. A T1 loop under a bound copy took that local for its accumulator the same way.
+(defn w5-lb-taken-key [] -7055)
+(defn w5-lb-taken [env] (let [v (w5-env-get env (w5-lb-taken-key))] (if (<= v -2) (- -2 v) 0)))
+(defn w5-lb-pick [env] (let [t (w5-lb-taken env)] (cond (< t 2) 1 (= t 2) 0 :else -1)))   ;; the triple the next bound edge takes, -1 none
+(defn w5-lb-t1-room? [env k] (<= (+ (w5-lb-taken env) (if (= k 2) 2 0)) 2))               ;; triples 0..k-1 free of a bound edge
+(defn w5-lb-carry [mb env] (+ (numbox-scratch mb) (w5-t1-off env) (* 3 (w5-lb-pick env))))   ;; the i64 local of that triple
 (defn w5-t1-carry-j [mb env j] (+ (w5-t1-base mb env j) (if (w5-t1-dbl-j? env j) 2 0)))
 (defn w5-t1-bx-j [mb env j] (+ (w5-t1-base mb env j) 1))
 (defn w5-t1-carry [mb env] (w5-t1-carry-j mb env 0))
@@ -13800,6 +13817,7 @@
                 rmt (if (>= rt 0) rt (let [r (w5-tail-result-mt (ir-body node) e2)] (if (= r -1) 0x7f r)))
                 hf (w5-hold-fi env)]
             (cond
+              (not (w5-lb-t1-room? env k)) (w5-t1-why env (str "bound-carry k=" k))   ;; a bound edge around holds a triple this needs
               (not (= rmt (w6-mt-host))) (w5-t1-why env (str "result " rmt))
               (not (each (fn [sj aj]
                            (loop [i 0]
@@ -13936,15 +13954,15 @@
 ;;   block (result rmt)
 ;;     block
 ;;       br_if 0 (not (long-test b))
-;;       carry := (lng-of b)          ;; the frame's T1 carry local, free outside a T1 rung copy (w5-t1-frame-env)
+;;       carry := (lng-of b)          ;; one of the frame's two T1 carry locals (w5-lb-carry), free outside a T1 rung copy
 ;;       <the loop, b a rung long read from carry>
 ;;       br 1
 ;;     end
 ;;     <the loop as it always was>
 ;;   end
 ;; Only one copy runs, from its own inits, so the counts and the scopes are each copy's own. w5-lb-plan admits a loop only when
-;; the T1 carry exists and is free (no T1 rung copy around; the bound copy's env drops -7048, so no T1 loop and no second bound
-;; edge nest inside it), b is a slab offset the rung does not class and no binding of this loop, b is read in the loop only as
+;; the frame's carries exist and one is free (no T1 rung copy around; THE CARRY A BOUND EDGE TAKES, below: at most two bound
+;; edges nest, each in its own carry), b is a slab offset the rung does not class and no binding of this loop, b is read in the loop only as
 ;; a direct operand of a compare that is an `if` test (w5-lb-reads-ok?), nothing under the loop binds or sets b and no fn /
 ;; letfn / try is under it (w5-t1-clean?), no init reads b, and the loop's joined types are the same under both envs — so the
 ;; frame's declared locals serve both copies and nothing outside the compares changes type. vs.wasm.backend's d-emit-lb-loop
@@ -14008,9 +14026,11 @@
                               (loop [j 0] (if (>= j k) true (if (w5-lb-reads-ok? (ir-nth c j) b) (recur (inc j)) false)))))]
                     (if h (recur (inc i)) false)))))
             false))))))
-(defn w5-lb-env [env b] (w5-env-put (w5-env-set env b 0xF2) (w5-t1-frame-key) 0x7f))   ;; b a rung long (set: b is in env as host); the T1 carry taken
+(defn w5-lb-env [env b]   ;; b a rung long (set: b is in env as host); the triple the edge took marked (set: the key may be there)
+  (w5-env-set (w5-env-set env b 0xF2) (w5-lb-taken-key) (- -2 (if (= (w5-lb-pick env) 1) 2 3))))
 (defn w5-lb-plan [mb node env rt]             ;; the bound's slot when the edge takes the loop, else -1
-  (if (and (w5-rung-frame? env) (>= (w5-t1-off env) 0) (< (w5-t1-slot env) 0) (.-_wbSlab mb) (>= (numbox-scratch mb) 0))
+  (if (and (w5-rung-frame? env) (>= (w5-t1-off env) 0) (< (w5-t1-slot env) 0) (>= (w5-lb-pick env) 0)
+           (.-_wbSlab mb) (>= (numbox-scratch mb) 0))
     (let [e2 (w5-rng-loop-env node env)
           b (w5-lb-find (ir-body node) e2)]
       (if (< b 0)
@@ -14032,7 +14052,7 @@
   (if (>= rt 0) rt (let [r (w5-tail-result-mt (ir-body node) (w5-rng-loop-env node env))] (if (= r -1) 0x7f r))))
 (defn w5-emit-lb-loop [mb node env rt b]
   (let [rmt (w5-lb-rmt node env rt)
-        carry (+ (numbox-scratch mb) (w5-t1-off env))
+        carry (w5-lb-carry mb env)
         lb (windex mb b)]
     (vs.jit.wasm-builder/wasm-buffer-block mb (w6-valtype rmt))
     (vs.jit.wasm-builder/wasm-buffer-block mb 0x40)
@@ -20567,10 +20587,20 @@
 ;; (or held). MEASURED before (.work/l24/lang1.vs, a vs/lang ns: the counter a box_f64): `r` read 8 after 4,095 — the boxes
 ;; below 4,096 are the static cache's, the first fresh one was freed with the iteration (the source-map tool's RUN-TRIP
 ;; under the windowed compile). An elided loop opens no scope, so its scalar-only slots stay unheld.
+;; THE ELIDED LOOP HOLDS NOTHING (2026-12-19): in a frame with scopes an ELIDED loop flags EVERY slot unheld. The proof
+;; that elides it (w5-sc-elide?) says its inits and body allocate nothing and close no scope, so every value a slot can
+;; take — a literal, a parameter, a local bound outside the loop, an array element read under THE READ FLOOR — was alive
+;; before the loop and is kept by the scope open around it, which tosses after the loop: the reason a let of such a
+;; frame takes no hold (w5-hold-slot?). The hold counted nothing the open scope did not already keep, and its release
+;; freed nothing (no iteration of such a loop makes a value). MEASURED before (pair c2c35328f4eaa665, the scoreboard's
+;; kw-eq row, `(loop [i 0 k ka acc 0] … (recur (inc i) kb …))`): each recur called r.hs for k's new value and r.ls for
+;; the one it replaced, 44 ns an iteration against 0.33 ns (a hit) and 3.1 ns (a miss) for the compare alone. A frame
+;; without scopes (K = 0: r.h / r.l, the region holds) keeps its flags as they were.
 (defn w5-loop-hold-flags [node env e2]
   (let [nb (nbinds node)]
-    (if (and (> (w5-sc-k env) 0) (not (w5-sc-elide? node env)))
-      (loop [i 0 f (-vempty)] (if (< i nb) (recur (inc i) (-vconj f 0)) f))
+    (if (> (w5-sc-k env) 0)
+      (let [fv (if (w5-sc-elide? node env) 1 0)]
+        (loop [i 0 f (-vempty)] (if (< i nb) (recur (inc i) (-vconj f fv)) f)))
       (let [f0 (loop [i 0 f (-vempty)] (if (< i nb) (recur (inc i) (-vconj f (if (w5-hold-scalar-node? (bind-init node i) env) 1 0))) f))]
         (w5-hold-scan-feeds (ir-body node) nb e2 f0)))))
 ;; is loop slot i held: the frame has the hold imports (hf >= 0), its final machine type is a slab offset, and it is not scalar-only

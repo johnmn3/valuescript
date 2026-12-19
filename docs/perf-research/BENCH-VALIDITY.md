@@ -159,6 +159,23 @@ arm's byte-by-byte text compare, a boxed boolean decoded: 139 ns a miss on pair 
 tests that all miss; the JVM 2.3–2.5 ns). The row as §3.2 left it never missed, so the board never showed it. The
 new row on that pair, same box: VS 112 ns an iteration (the old row 1.0 ns), the JVM 1.9 ns.
 
+**Both causes fixed in the emitter (2026-12-19, same box, n as the board's, ns an iteration; the JVM column is
+26.0.2).** Two things made the row slow, and neither was the compare itself:
+
+| | shipped 84d843e7bb4b9a9b | pair c2c35328f4eaa665 | pair 66da11c1468db919 | JVM |
+|---|---|---|---|---|
+| the row (a hit and a miss in turn) | 113–117 | 43.9 | 1.9–2.1 | 1.9 |
+| a loop of tests that all miss | 131–137 | 3.1 | 3.4–3.5 | 2.3–2.5 |
+| the row as §3.2 left it (all hits) | 0.97–0.99 | 0.33 | 0.30–0.34 | deleted |
+
+- **The miss** (pair c2c35328f4eaa665, source 2235140137): `(identical? k :a)` against a keyword LITERAL is answered
+  inline — the same word is a hit; another keyword whose byte count or first bytes differ from the literal's is a miss,
+  with no call (any other case is the test as written). 137 → 3.1 ns a miss.
+- **The loop's hold** (pair 66da11c1468db919, `jit_wasm.vs` THE ELIDED LOOP HOLDS NOTHING): the row's loop is pure, so it
+  opens no scope — and a loop with no scope held every loop local that is not a number, taking a counted hold and
+  dropping one (`r.hs` / `r.ls`, two calls) on each `recur` for `k`. The scope the loop sits in already keeps every
+  value its locals can name, exactly as it does for a `let`'s bindings. 43.9 → 1.9–2.1 ns an iteration.
+
 ### 3.3 The JVM at n = 1,000,000; its JIT tier; escape analysis
 
 - **Tier.** `-XX:+PrintCompilation` at n = 1e6 (its extract: `bench/research@3a213986aca:bench/perfc/runs-2026-12-02/v1/jvm-printcomp-prim_rows.txt`): every row function

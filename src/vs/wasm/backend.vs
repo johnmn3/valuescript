@@ -3115,7 +3115,7 @@
   [cx node env rt b]
   (let [mb (cx-mb cx)
         rmt (jw/w5-lb-rmt node env rt)
-        carry (+ (jw/numbox-scratch mb) (jw/w5-t1-off env))
+        carry (jw/w5-lb-carry mb env)
         lbs (lsym (jw/windex mb b))
         out (cu/fresh-label "B")
         skip (cu/fresh-label "S")
