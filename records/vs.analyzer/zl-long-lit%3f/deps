@@ -1,4 +1,5 @@
 =
 number?
+vs.core/rt-int32?
 vs.core/rt-litkind
 vs.macros/defn-core

@@ -7,15 +7,17 @@ form-count
 form-nth
 form-vector?
 nil?
+not
 reader-symbol-name
-vs.analyzer/accumulator-1
 vs.analyzer/accumulator-2
 vs.analyzer/accumulator-4
 vs.analyzer/accumulator-7
+vs.analyzer/cljs-lowering?
 vs.analyzer/f1-local?
 vs.analyzer/make-vector
 vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push
+vs.analyzer/text-chars-ns?
 vs.analyzer/zh-binds?
 vs.analyzer/zh-half
 vs.analyzer/zh-l
@@ -23,6 +25,7 @@ vs.analyzer/zh-loop-site
 vs.analyzer/zh-mentions?
 vs.analyzer/zh-sp-l2
 vs.analyzer/zh-sp-l3
+vs.analyzer/zh-sp-l4
 vs.analyzer/zh-sp-u
 vs.analyzer/zh-sp-vsq
 vs.analyzer/zh-sym

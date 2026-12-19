@@ -2,22 +2,23 @@ vs-record 1
 name vs.analyzer/zl-long?
 source src/vs/analyzer.vs
 span sha256:40018ba422e9682c00bb4fc5e102f2ff17c6d9accbf08f8d849683ec84978e10 925
-module fn fn.wasm sha256:25bd5fe50964d5467f9738e33d990300d1221663a26b533dc5dcb663c2cc8067 6102 kind=1
+module fn fn.wasm sha256:7887e86bd74ce4bae5f139c6a336087e78a5afa67aa4f31d4e8cc942b5de1180 6313 kind=1
 leaf fn 0 "number?"
-leaf fn 1 "vs.core/rt-litkind"
-leaf fn 2 "values-equal"
-leaf fn 3 "form-count"
-leaf fn 4 "js-nth"
-leaf fn 5 "count"
-leaf fn 6 "vs.analyzer/f1-core-head?"
-leaf fn 7 "inc"
-leaf fn 8 "dec"
-leaf fn 9 "vs.analyzer/zl-long?"
-leaf fn 10 "+"
-leaf fn 11 "-"
-leaf fn 12 "*"
-leaf fn 13 "rem"
-leaf fn 14 "quot"
+leaf fn 1 "vs.core/rt-int32?"
+leaf fn 2 "vs.core/rt-litkind"
+leaf fn 3 "values-equal"
+leaf fn 4 "form-count"
+leaf fn 5 "js-nth"
+leaf fn 6 "count"
+leaf fn 7 "vs.analyzer/f1-core-head?"
+leaf fn 8 "inc"
+leaf fn 9 "dec"
+leaf fn 10 "vs.analyzer/zl-long?"
+leaf fn 11 "+"
+leaf fn 12 "-"
+leaf fn 13 "*"
+leaf fn 14 "rem"
+leaf fn 15 "quot"
 inline vs.analyzer/f1-local?
 inline vs.analyzer/zh-core?
 inline vs.analyzer/zl-count?

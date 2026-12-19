@@ -16,6 +16,7 @@ vs.analyzer/h8-loop-site
 vs.analyzer/make-list
 vs.analyzer/make-vector
 vs.analyzer/mx-macro-for-head
+vs.analyzer/reader-form-meta-form
 vs.analyzer/sc-loop-site
 vs.analyzer/tc-loop-site
 vs.analyzer/zh-body-lit-wrap
