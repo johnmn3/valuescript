@@ -664,16 +664,22 @@
            (when-not (fs/file? (str d "/pre.map")) (fs/write-file (str d "/pre.map") pmap)))
          ;; :lib-bytes — THE LIBRARY PART's byte count (the bash's pre.lib: clojure.test's runtime and the libraries,
          ;; what THE LIBRARY STREAM serves); the program's own tail follows it in the prelude
-         ;; :lib-pieces — the prelude when it is libraries and nothing else (no clojure.test runtime, carried data or
-         ;; resources, REPL start; the served stream's shapes stay in the prelude and out of the pieces: the stream's
+         ;; :lib-pieces — the prelude when it is libraries and nothing else but carried resources (no clojure.test
+         ;; runtime, carried data, REPL start; the served stream's shapes stay in the prelude and out of the pieces: the stream's
          ;; bundle carries the definitions they stub): [[path text] …], each text exactly the prelude's piece for that library
          ;; (its dialect line, its source, a newline), then :tail the prelude's own last words ((ns user), the file's
          ;; dialect line). THE INCREMENTAL RUN (run.vs) keeps each library's definitions as records by these pieces
          (merge base {:pre (str d "/pre.vs") :pre-text pre :lib-bytes (reduce + 0 (map (fn [p] (.-length p)) lpieces))
-                      :lib-pieces (when (and (not names-test) (not carry) (= data "") (not rstart))
-                                    (mapv (fn [l] [l (str (if dial (str "#vs/dialect \"" (c/read-dialect ctx l) "\"\n") "")
-                                                          (or (c/read-source ctx l) "") "\n")])
-                                          libs))
+                      ;; THE CARRIED RESOURCES (carried-resources) are a piece of their own, first, in a namespace of
+                      ;; their own: the form defines nothing, so no record holds it, and each library loaded after it
+                      ;; reads its resources at load as the whole compile's prelude gives them. MEASURED before
+                      ;; (2026-12-19, usermanager on the landed pair 5cbb6b1ce857d283): selmer's template is carried, so
+                      ;; the program was refused THE INCREMENTAL RUN and every launch compiled all of its libraries
+                      :lib-pieces (when (and (not names-test) (= data "") (not rstart))
+                                    (into (if carry [["vs/carried-resources" (str "(ns vs.carried-resources)\n" carry)]] [])
+                                          (mapv (fn [l] [l (str (if dial (str "#vs/dialect \"" (c/read-dialect ctx l) "\"\n") "")
+                                                                (or (c/read-source ctx l) "") "\n")])
+                                                libs)))
                       :dirs (into [[(fs/dirname art) "/vs1"] [d "/vs1-lib"]] (c/foreign-dir-pairs ctx))
                       :toks ["link" (fs/basename art) "test" "pre.vs"]}))
        names-test

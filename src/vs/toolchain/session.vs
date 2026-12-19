@@ -462,8 +462,12 @@
                              [[] {}] (map-indexed vector forms))]
     (vec (keep (fn [nm] (let [ix (get seen nm)] (when (> (count ix) 1) [nm ix]))) order))))
 
-(defn ns-form "the first top-level form that starts `(ns ` after its whitespace (str.lstrip), or nil" [forms]
-  (first (filter (fn [f] (at? f (skip-spaces f 0) "(ns ")) forms)))
+(defn ns-form
+  "the first top-level form that starts `(ns` and whitespace after its whitespace (str.lstrip), or nil. Any whitespace:
+   MEASURED before (2026-12-19, usermanager's THE INCREMENTAL RUN): clojure.java.data and clojure.tools.macro write
+   `(ns` with the name on the next line, read as no ns form, and the whole harvest of the program's libraries was refused"
+  [forms]
+  (first (filter (fn [f] (let [p (skip-spaces f 0)] (and (at? f p "(ns") (> (ws-len f (+ p 3)) 0)))) forms)))
 
 ;; ── the partition ────────────────────────────────────────────────────────────────────────────────────────────────
 

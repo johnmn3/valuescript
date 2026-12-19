@@ -50,7 +50,7 @@
 ;; `vs run <file.vs>` through THE SESSION, per definition: the program's records live in its own records tree
 ;; (<cache>/vs/run-records/<image key>/<the file's path>/records, the corpus's layout: vs.toolchain.records), split
 ;; against the source by the records rules (vs.toolchain.session partition-set: a span gone, a stamp older); a changed
-;; or new definition is compiled by a harvest session (`macros library`, the fresh records installed so only what
+;; or new definition is compiled by a harvest session (`lazy macros library`, the fresh records installed so only what
 ;; changed compiles) and written in. Then the program compiles as THE SESSION compiles it (build.vs compile-session)
 ;; with its fresh definitions installed first (:inst-bundle) — each answers its C row from the session's cache, only the
 ;; rest compiles — and its dump is linked once, as the mesh's threads module (:mesh-only), and run on a thread a core
@@ -78,7 +78,8 @@
 
 (defn- inc-harvest!
   "the program's changed and new definitions compiled and their records written into rec -> true; false when the
-   harvest session refused a form (the run session then compiles the file whole and reports it). `files` [[logical
+   harvest session refused a form (the run session then compiles the file whole and reports it), the refusal written
+   to <rec>/../harvest.refused (its E rows, unanswered requests, or what threw). `files` [[logical
    nsf] …] in load order: the program's libraries (THE INCREMENTAL RUN's :lib-pieces) and the program last; each is
    loaded after its ns form, the earlier ones' fresh definitions installed first, and before them the served stream's
    bundle `eve` (its eve.vsrb, or nil) as the compile installs it (build.vs compile-session). Under `--long-overflow
@@ -97,18 +98,33 @@
             [stream reqs] (if (and eve (fs/copy-file eve (str w "/eve.vsrb")))
                             [(str (ses/request "inst" 0 "eve.vsrb") stream) (into [["inst" 0]] reqs)]
                             [stream reqs])
-            r (inc-session! ctx img w (into ["macros" "library"] ovf) stream)
+            ;; `lazy` with an `emit` before the dump, as the compile's session runs (build.vs compile-session) and a
+            ;; mint does: without them a library's form compiled against a closure the session had not yet emitted.
+            ;; MEASURED (2026-12-19 10:30 AM ET, usermanager's 143 libraries): `macros library` answered E rows
+            ;; `E 25 … clo-a92dc7ba3a65ee5f` at javax/crypto/Cipher's load and the harvest was refused; the same
+            ;; stream under `lazy macros library` with the emit answered none
+            did (second (last reqs))
+            stream (str (subs stream 0 (- (count stream) (count (ses/request "dump" did ""))))
+                        (ses/request "emit" did "") (ses/request "dump" (inc did) ""))
+            reqs (conj (pop reqs) ["emit" did] ["dump" (inc did)])
+            r (inc-session! ctx img w (into ["lazy" "macros" "library"] ovf) stream)
             {:keys [rows missing]} (ses/answer-rows (or (:out r) "") reqs)
             rows (if (= ["inst" 0] (first reqs)) (vec (rest rows)) rows)]
         (if (or missing (seq (ses/e-rows (vec (apply concat rows)))))
-          false
+          (do (fs/write-file (str (fs/dirname rec) "/harvest.refused")
+                             (str (if missing (str "unanswered requests: " (pr-str missing) "\n") "")
+                                  (str/join "\n" (ses/e-rows (vec (apply concat rows)))) "\n"))
+              false)
           (do (fs/write-file (str w "/harvest.rows") (str (str/join "\n" (apply concat (rest rows))) "\n"))
               (with-out-str (records/write lay w (str w "/harvest.rows") rec
                                            (cond-> (conj mapping (str "--minter=" key)) (seq ovf) (conj "--overflow=throw"))
                                            nil))
               (with-out-str (records/stamps lay rec))
+              (fs/unlink (str (fs/dirname rec) "/harvest.refused"))
               true)))
-      (catch :default _ false)
+      (catch :default e
+        (fs/write-file (str (fs/dirname rec) "/harvest.refused") (str "threw: " (ex-message e) "\n"))
+        false)
       (finally (fs/rm-rf w)))))
 
 (defn- run-incremental
