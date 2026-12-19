@@ -1,0 +1,22 @@
+vs-record 1
+name vs.core/prog-h-lbuf-next
+source src/vs/core.vs
+span sha256:614a9e4c30ab0b68ad6e0a14d060a1bff8066374ce6a95ebde2c760df78d8e8f 390
+module fn fn.wasm sha256:f7a5d35be98b034079d531ffefc944925ad9f54a3c850e0df769a9f1b705e486 939 kind=1
+leaf fn 0 "vs.core/rt-arr-zeros"
+leaf fn 1 "vs.core/rt-num"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/prog-h-div0"
+leaf fn 4 "vs.core/rt-trunc-div"
+leaf fn 5 "vs.core/prog-h-quot-finite"
+leaf fn 6 "vs.core/prog--aset--3"
+leaf fn 7 "vs.core/rt-addr"
+leaf fn 8 "mmap/i32"
+inline vs.core/prog--quot--2
+inline vs.core/prog-h-lbuf-base
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "mmap/i32"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.core/prog-h-lbuf-next" ["q" "t"] [1 :let "c" [2 :any "no-axiom vs.core/rt-arr-zeros"] [3 :any "op do"]]]
+cost none :any 2
+layout value
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -1,37 +1,41 @@
 vs-record 1
 name vs.analyzer/zl-rw
 source src/vs/analyzer.vs
-span sha256:662e89e97151cb3958cba0c9e0b73cac19c63d64c2b65f6dea56c806436c426b 1582
-module fn fn.wasm sha256:ee692129472e02a2d721de40bd43361bb194938050881f8254ef7358d69deb26 5540 kind=1
+span sha256:cb0b756dc9585cc4b07f7d546b116bdb25e5f7eb8a489b3e77d0c062cc73420d 1577
+module fn fn.wasm sha256:07cfbbb7542fe034169a26f577fdbc9840eee581dc94b85f9cdff8a7632e3af3 4961 kind=1
 leaf fn 0 "js-nth"
-leaf fn 1 "form-count"
-leaf fn 2 "recur"
-leaf fn 3 "values-equal"
-leaf fn 4 "vs.analyzer/zl-rw-recur"
-leaf fn 5 "if"
-leaf fn 6 "vs.analyzer/f1-core-head?"
-leaf fn 7 "vs.analyzer/zl-sub"
-leaf fn 8 "vs.analyzer/zl-rw"
-leaf fn 9 "vs.analyzer/accumulator-3"
-leaf fn 10 "vs.analyzer/reader-accum-push"
-leaf fn 11 "vs.analyzer/make-list"
-leaf fn 12 "let"
-leaf fn 13 "let*"
-leaf fn 14 "vs.analyzer/reader-accum-new"
-leaf fn 15 "vs.analyzer/make-vector"
-leaf fn 16 "vs.analyzer/accumulator-2"
-leaf fn 17 "vs.macros/add-binding-locals"
-leaf fn 18 "do"
-leaf fn 19 "vs.analyzer/accumulator-1"
-leaf fn 20 "cond"
-leaf fn 21 "vs.analyzer/zl-rw-exit"
+leaf fn 1 "values-equal"
+leaf fn 2 "+"
+leaf fn 3 "clojure.core"
+leaf fn 4 "vs.reader-host/sym"
+leaf fn 5 "vs.analyzer/accumulator-3"
+leaf fn 6 "vs.analyzer/make-list"
+leaf fn 7 "form-count"
+leaf fn 8 "recur"
+leaf fn 9 "vs.analyzer/zl-rw-recur"
+leaf fn 10 "if"
+leaf fn 11 "vs.analyzer/f1-core-head?"
+leaf fn 12 "vs.analyzer/zl-sub"
+leaf fn 13 "vs.analyzer/zl-rw"
+leaf fn 14 "vs.analyzer/reader-accum-push"
+leaf fn 15 "let"
+leaf fn 16 "let*"
+leaf fn 17 "vs.analyzer/reader-accum-new"
+leaf fn 18 "vs.analyzer/make-vector"
+leaf fn 19 "vs.analyzer/accumulator-2"
+leaf fn 20 "vs.macros/add-binding-locals"
+leaf fn 21 "vs.analyzer/zl-rw-body"
+leaf fn 22 "do"
+leaf fn 23 "vs.analyzer/accumulator-1"
+leaf fn 24 "cond"
+leaf fn 25 "vs.analyzer/zl-rw-exit"
 inline vs.analyzer/zh-core?
 inline vs.analyzer/zh-l
+inline vs.analyzer/zl-cn
 inline vs.analyzer/zl-recur?
-inline vs.analyzer/zl-rw-body
 type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/zl-rw" ["x" "cx" "locals" "ns"] [1 :let "a" [2 :any "no-axiom form-nth"] [3 :let "ln" [4 :any "no-axiom form-nth"] [5 :if [6 :call "vs.analyzer/zl-recur?" [7 :var "x"]] [8 :call "vs.analyzer/zl-rw-recur" [9 :var "x"] [10 :var "cx"] [11 :var "locals"] [12 :var "ns"]] [13 :if [14 :call "vs.analyzer/zh-core?" [15 :var "x"] [16 :const :other] [17 :var "locals"] [18 :var "ns"]] [19 :let "acc" [20 :call "vs.analyzer/accumulator-3" [21 :any "no-axiom form-nth"] [22 :call "vs.analyzer/zl-sub" [23 :any "no-axiom form-nth"] [24 :var "a"] [25 :var "ln"] [26 :var "locals"] [27 :var "ns"]] [28 :call "vs.analyzer/zl-rw" [29 :any "no-axiom form-nth"] [30 :var "cx"] [31 :var "locals"] [32 :var "ns"]]] [33 :call "vs.analyzer/zh-l" [34 :if [35 :any "no-axiom ="] [36 :call "vs.analyzer/reader-accum-push" [37 :var "acc"] [38 :call "vs.analyzer/zl-rw" [39 :any "no-axiom form-nth"] [40 :var "cx"] [41 :var "locals"] [42 :var "ns"]]] [43 :var "acc"]]]] [44 :if [45 :let "or__0" [46 :call "vs.analyzer/zh-core?" [47 :var "x"] [48 :const :other] [49 :var "locals"] [50 :var "ns"]] [51 :if [52 :var "or__0"] [53 :var "or__0"] [54 :call "vs.analyzer/zh-core?" [55 :var "x"] [56 :const :other] [57 :var "locals"] [58 :var "ns"]]]] [59 :let "bv" [60 :any "no-axiom form-nth"] [61 :let "nv" [62 :any "no-axiom form-count"] [63 :let "nbv" [64 :call "vs.analyzer/make-vector" [65 :loop [["i" [66 :const 0]] ["acc'1" [67 :call "vs.analyzer/reader-accum-new"]]] [68 :if [69 :any "no-axiom <"] [70 :recur [71 :any "no-axiom +"] [72 :call "vs.analyzer/reader-accum-push" [73 :call "vs.analyzer/reader-accum-push" [74 :var "acc'1"] [75 :any "no-axiom form-nth"]] [76 :call "vs.analyzer/zl-sub" [77 :any "no-axiom form-nth"] [78 :var "a"] [79 :var "ln"] [80 :var "locals"] [81 :var "ns"]]]] [82 :var "acc'1"]]]] [83 :call "vs.analyzer/zh-l" [84 :call "vs.analyzer/zl-rw-body" [85 :call "vs.analyzer/accumulator-2" [86 :any "no-axiom form-nth"] [87 :var "nbv"]] [88 :var "x"] [89 :const 2] [90 :var "cx"] [91 :call "vs.macros/add-binding-locals" [92 :var "bv"] [93 :var "locals"]] [94 :var "ns"]]]]]] [95 :if [96 :call "vs.analyzer/zh-core?" [97 :var "x"] [98 :const :other] [99 :var "locals"] [100 :var "ns"]] [101 :call "vs.analyzer/zh-l" [102 :call "vs.analyzer/zl-rw-body" [103 :call "vs.analyzer/accumulator-1" [104 :any "no-axiom form-nth"]] [105 :var "x"] [106 :const 1] [107 :var "cx"] [108 :var "locals"] [109 :var "ns"]]] [110 :if [111 :call "vs.analyzer/zh-core?" [112 :var "x"] [113 :const :other] [114 :var "locals"] [115 :var "ns"]] [116 :let "n" [117 :any "no-axiom form-count"] [118 :call "vs.analyzer/zh-l" [119 :loop [["i'1" [120 :const 1]] ["acc'2" [121 :call "vs.analyzer/accumulator-1" [122 :any "no-axiom form-nth"]]]] [123 :if [124 :any "no-axiom <"] [125 :recur [126 :any "no-axiom +"] [127 :call "vs.analyzer/reader-accum-push" [128 :call "vs.analyzer/reader-accum-push" [129 :var "acc'2"] [130 :call "vs.analyzer/zl-sub" [131 :any "no-axiom form-nth"] [132 :var "a"] [133 :var "ln"] [134 :var "locals"] [135 :var "ns"]]] [136 :call "vs.analyzer/zl-rw" [137 :any "no-axiom form-nth"] [138 :var "cx"] [139 :var "locals"] [140 :var "ns"]]]] [141 :var "acc'2"]]]]] [142 :call "vs.analyzer/zl-rw-exit" [143 :var "x"] [144 :var "cx"] [145 :var "locals"] [146 :var "ns"]]]]]]]]]]
+cost cir [0 :defn "vs.analyzer/zl-rw" ["x" "cx" "locals" "ns"] [1 :let "a" [2 :any "no-axiom form-nth"] [3 :let "ln" [4 :call "vs.analyzer/zl-cn" [5 :var "cx"]] [6 :if [7 :call "vs.analyzer/zl-recur?" [8 :var "x"]] [9 :call "vs.analyzer/zl-rw-recur" [10 :var "x"] [11 :var "cx"] [12 :var "locals"] [13 :var "ns"]] [14 :if [15 :call "vs.analyzer/zh-core?" [16 :var "x"] [17 :const :other] [18 :var "locals"] [19 :var "ns"]] [20 :let "acc" [21 :call "vs.analyzer/accumulator-3" [22 :any "no-axiom form-nth"] [23 :call "vs.analyzer/zl-sub" [24 :any "no-axiom form-nth"] [25 :var "a"] [26 :var "ln"] [27 :var "locals"] [28 :var "ns"]] [29 :call "vs.analyzer/zl-rw" [30 :any "no-axiom form-nth"] [31 :var "cx"] [32 :var "locals"] [33 :var "ns"]]] [34 :call "vs.analyzer/zh-l" [35 :if [36 :any "no-axiom ="] [37 :call "vs.analyzer/reader-accum-push" [38 :var "acc"] [39 :call "vs.analyzer/zl-rw" [40 :any "no-axiom form-nth"] [41 :var "cx"] [42 :var "locals"] [43 :var "ns"]]] [44 :var "acc"]]]] [45 :if [46 :let "or__0" [47 :call "vs.analyzer/zh-core?" [48 :var "x"] [49 :const :other] [50 :var "locals"] [51 :var "ns"]] [52 :if [53 :var "or__0"] [54 :var "or__0"] [55 :call "vs.analyzer/zh-core?" [56 :var "x"] [57 :const :other] [58 :var "locals"] [59 :var "ns"]]]] [60 :let "bv" [61 :any "no-axiom form-nth"] [62 :let "nv" [63 :any "no-axiom form-count"] [64 :let "nbv" [65 :call "vs.analyzer/make-vector" [66 :loop [["i" [67 :const 0]] ["acc'1" [68 :call "vs.analyzer/reader-accum-new"]]] [69 :if [70 :any "no-axiom <"] [71 :recur [72 :any "no-axiom +"] [73 :call "vs.analyzer/reader-accum-push" [74 :call "vs.analyzer/reader-accum-push" [75 :var "acc'1"] [76 :any "no-axiom form-nth"]] [77 :call "vs.analyzer/zl-sub" [78 :any "no-axiom form-nth"] [79 :var "a"] [80 :var "ln"] [81 :var "locals"] [82 :var "ns"]]]] [83 :var "acc'1"]]]] [84 :call "vs.analyzer/zh-l" [85 :call "vs.analyzer/zl-rw-body" [86 :call "vs.analyzer/accumulator-2" [87 :any "no-axiom form-nth"] [88 :var "nbv"]] [89 :var "x"] [90 :const 2] [91 :var "cx"] [92 :call "vs.macros/add-binding-locals" [93 :var "bv"] [94 :var "locals"]] [95 :var "ns"]]]]]] [96 :if [97 :call "vs.analyzer/zh-core?" [98 :var "x"] [99 :const :other] [100 :var "locals"] [101 :var "ns"]] [102 :call "vs.analyzer/zh-l" [103 :call "vs.analyzer/zl-rw-body" [104 :call "vs.analyzer/accumulator-1" [105 :any "no-axiom form-nth"]] [106 :var "x"] [107 :const 1] [108 :var "cx"] [109 :var "locals"] [110 :var "ns"]]] [111 :if [112 :call "vs.analyzer/zh-core?" [113 :var "x"] [114 :const :other] [115 :var "locals"] [116 :var "ns"]] [117 :let "n" [118 :any "no-axiom form-count"] [119 :call "vs.analyzer/zh-l" [120 :loop [["i'1" [121 :const 1]] ["acc'2" [122 :call "vs.analyzer/accumulator-1" [123 :any "no-axiom form-nth"]]]] [124 :if [125 :any "no-axiom <"] [126 :recur [127 :any "no-axiom +"] [128 :call "vs.analyzer/reader-accum-push" [129 :call "vs.analyzer/reader-accum-push" [130 :var "acc'2"] [131 :call "vs.analyzer/zl-sub" [132 :any "no-axiom form-nth"] [133 :var "a"] [134 :var "ln"] [135 :var "locals"] [136 :var "ns"]]] [137 :call "vs.analyzer/zl-rw" [138 :any "no-axiom form-nth"] [139 :var "cx"] [140 :var "locals"] [141 :var "ns"]]]] [142 :var "acc'2"]]]]] [143 :call "vs.analyzer/zl-rw-exit" [144 :var "x"] [145 :var "cx"] [146 :var "locals"] [147 :var "ns"]]]]]]]]]]
 cost none :any 2
 layout value
 minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

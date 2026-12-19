@@ -1,42 +1,44 @@
 vs-record 1
 name vs.wasm.backend/d-ident-kw-miss
 source src/vs/wasm/backend.vs
-span sha256:37bc5a68cf979997d7c67f5f86caf4e3e09d22ab75714c0695219745b07a2124 851
-module fn fn.wasm sha256:ba4eba91e0c256603abd5339f86d955e4e82e561eb7c7a56338daaaf89f41f9e 2662 kind=1
+span sha256:5903e345d86a70dea9ba6db9550ab367d9c7ffe7081884d00b3bab80581717cd 955
+module fn fn.wasm sha256:689ca843d452d43c37005f0f36a275db3d187eb3208e7a7adbfefdbe837b7f07 3001 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-ident-kw-lit?"
-leaf fn 3 "\x01wasm\x00if"
-leaf fn 4 "\x02:-"
-leaf fn 5 "\x02:i32"
-leaf fn 6 "\x01wasm\x00bit-and"
-leaf fn 7 "\x01wasm\x00<u"
-leaf fn 8 "\x01wasm\x00-"
-leaf fn 9 "vs.wasm.backend/d-emit-typed-node"
-leaf fn 10 "vs.wasm.backend/d-ah-hook"
-leaf fn 11 "vs.compiler-utils/pair-form"
-leaf fn 12 "vs.wasm.backend/rt-pos-link"
-leaf fn 13 "greater-or-equal"
-leaf fn 14 "less-than"
-leaf fn 15 "values-equal"
-leaf fn 16 "\x01wasm\x00bit-xor"
-leaf fn 17 "vs.compiler-utils/dsl-list3"
-leaf fn 18 "\x01wasm\x00*"
-leaf fn 19 "\x01wasm\x00memory-size"
-leaf fn 20 "vs.compiler-utils/dsl-list1"
-leaf fn 21 "\x01wasm\x00="
-leaf fn 22 "\x01wasm\x00i32-load"
-leaf fn 23 "vs.compiler-utils/dsl-list2"
-leaf fn 24 "vs.wasm.backend/d-ident-kw-ne"
-leaf fn 25 "vs.compiler-utils/dsl-list6"
-leaf fn 26 "vs.wasm.backend/d-emit-test-generic"
+leaf fn 3 "vs.jit-wasm/w5-kw-lit-ascii"
+leaf fn 4 "\x01wasm\x00if"
+leaf fn 5 "\x02:-"
+leaf fn 6 "\x02:i32"
+leaf fn 7 "\x01wasm\x00bit-and"
+leaf fn 8 "\x01wasm\x00<u"
+leaf fn 9 "\x01wasm\x00-"
+leaf fn 10 "vs.wasm.backend/d-emit-typed-node"
+leaf fn 11 "vs.wasm.backend/d-ah-hook"
+leaf fn 12 "vs.compiler-utils/pair-form"
+leaf fn 13 "vs.wasm.backend/rt-pos-link"
+leaf fn 14 "greater-or-equal"
+leaf fn 15 "less-than"
+leaf fn 16 "values-equal"
+leaf fn 17 "\x01wasm\x00bit-xor"
+leaf fn 18 "vs.compiler-utils/dsl-list3"
+leaf fn 19 "\x01wasm\x00*"
+leaf fn 20 "\x01wasm\x00memory-size"
+leaf fn 21 "vs.compiler-utils/dsl-list1"
+leaf fn 22 "\x01wasm\x00="
+leaf fn 23 "\x01wasm\x00i32-load"
+leaf fn 24 "vs.compiler-utils/dsl-list2"
+leaf fn 25 "vs.wasm.backend/d-ident-kw-ne"
+leaf fn 26 "vs.wasm.backend/d-ident-kw-ne-lit"
+leaf fn 27 "vs.compiler-utils/dsl-list6"
+leaf fn 28 "vs.wasm.backend/d-emit-test-generic"
 inline vs.jit-wasm/call-arg
 inline vs.wasm.backend/d-ident-opd
 inline vs.wasm.backend/int-form
 inline vs.wasm.backend/slab-end
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t6]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist6"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.wasm.backend/d-ident-kw-miss" ["cx" "test" "env"] [1 :let "ki" [2 :if [3 :call "vs.jit-wasm/w5-ident-kw-lit?" [4 :call "vs.jit-wasm/call-arg" [5 :var "test"] [6 :const 1]]] [7 :const 1] [8 :const 0]] [9 :let "xi" [10 :any "no-axiom -"] [11 :call "vs.compiler-utils/dsl-list6" [12 :any "op quote"] [13 :const :other] [14 :const :other] [15 :call "vs.compiler-utils/dsl-list6" [16 :any "op quote"] [17 :const :other] [18 :const :other] [19 :call "vs.compiler-utils/dsl-list3" [20 :any "op quote"] [21 :call "vs.compiler-utils/dsl-list3" [22 :any "op quote"] [23 :call "vs.compiler-utils/dsl-list3" [24 :any "op quote"] [25 :call "vs.wasm.backend/d-ident-opd" [26 :var "cx"] [27 :var "test"] [28 :var "xi"] [29 :var "env"]] [30 :call "vs.wasm.backend/int-form" [31 :const 65536]]] [32 :call "vs.compiler-utils/dsl-list3" [33 :any "op quote"] [34 :call "vs.wasm.backend/slab-end"] [35 :call "vs.wasm.backend/int-form" [36 :const 65568]]]] [37 :call "vs.compiler-utils/dsl-list3" [38 :any "op quote"] [39 :call "vs.compiler-utils/dsl-list2" [40 :any "op quote"] [41 :call "vs.wasm.backend/d-ident-opd" [42 :var "cx"] [43 :var "test"] [44 :var "ki"] [45 :var "env"]]] [46 :const 1802988646]]] [47 :call "vs.wasm.backend/d-ident-kw-ne" [48 :var "cx"] [49 :var "test"] [50 :var "xi"] [51 :var "ki"] [52 :var "env"]] [53 :const 0]] [54 :const 0] [55 :call "vs.wasm.backend/d-emit-test-generic" [56 :var "cx"] [57 :var "test"] [58 :var "env"]]]]]]
+cost cir [0 :defn "vs.wasm.backend/d-ident-kw-miss" ["cx" "test" "env"] [1 :let "ki" [2 :if [3 :call "vs.jit-wasm/w5-ident-kw-lit?" [4 :call "vs.jit-wasm/call-arg" [5 :var "test"] [6 :const 1]]] [7 :const 1] [8 :const 0]] [9 :let "xi" [10 :any "no-axiom -"] [11 :let "s" [12 :call "vs.jit-wasm/w5-kw-lit-ascii" [13 :call "vs.jit-wasm/call-arg" [14 :var "test"] [15 :var "ki"]]] [16 :call "vs.compiler-utils/dsl-list6" [17 :any "op quote"] [18 :const :other] [19 :const :other] [20 :call "vs.compiler-utils/dsl-list6" [21 :any "op quote"] [22 :const :other] [23 :const :other] [24 :call "vs.compiler-utils/dsl-list3" [25 :any "op quote"] [26 :call "vs.compiler-utils/dsl-list3" [27 :any "op quote"] [28 :call "vs.compiler-utils/dsl-list3" [29 :any "op quote"] [30 :call "vs.wasm.backend/d-ident-opd" [31 :var "cx"] [32 :var "test"] [33 :var "xi"] [34 :var "env"]] [35 :call "vs.wasm.backend/int-form" [36 :const 65536]]] [37 :call "vs.compiler-utils/dsl-list3" [38 :any "op quote"] [39 :call "vs.wasm.backend/slab-end"] [40 :call "vs.wasm.backend/int-form" [41 :const 65568]]]] [42 :call "vs.compiler-utils/dsl-list3" [43 :any "op quote"] [44 :call "vs.compiler-utils/dsl-list2" [45 :any "op quote"] [46 :call "vs.wasm.backend/d-ident-opd" [47 :var "cx"] [48 :var "test"] [49 :var "ki"] [50 :var "env"]]] [51 :const 1802988646]]] [52 :if [53 :any "no-axiom nil?"] [54 :call "vs.wasm.backend/d-ident-kw-ne" [55 :var "cx"] [56 :var "test"] [57 :var "xi"] [58 :var "ki"] [59 :var "env"]] [60 :call "vs.wasm.backend/d-ident-kw-ne-lit" [61 :var "cx"] [62 :var "test"] [63 :var "xi"] [64 :var "s"] [65 :var "env"]]] [66 :const 0]] [67 :const 0] [68 :call "vs.wasm.backend/d-emit-test-generic" [69 :var "cx"] [70 :var "test"] [71 :var "env"]]]]]]]
 cost none :callee 4
 layout value
 minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -1,33 +1,36 @@
 vs-record 1
 name vs.analyzer/zl-rw-exit
 source src/vs/analyzer.vs
-span sha256:c5ad0bfcbcf6d1715939ae9c2def4635fc90d9b4e998d9111b80e8e336d6db82 515
-module fn fn.wasm sha256:6035a3204d895832ae306976de93bcdc16ca51a9dfddb8ab6998aca53dd24956 1844 kind=1
+span sha256:b597fedd4b9b786e4981e9cca36c01203771f1541c33c0ad2f4cab097d7083a0 753
+module fn fn.wasm sha256:4a47b40a06f106b8f0c1fdb19277240a58d7420c4efd37bf4a7dfc752cbb5e54 2345 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/zh-mentions?"
 leaf fn 2 "vs.analyzer/zl-ok?"
-leaf fn 3 "vs.analyzer/zl-sub"
-leaf fn 4 "values-equal"
-leaf fn 5 "prog-h-lmap-map"
-leaf fn 6 "vs.core"
-leaf fn 7 "vs.reader-host/sym"
-leaf fn 8 "vs.analyzer/accumulator-4"
-leaf fn 9 "vs.analyzer/make-list"
-leaf fn 10 "prog-h-lbuf-vec"
-leaf fn 11 "vs.analyzer/accumulator-3"
-leaf fn 12 "let"
-leaf fn 13 "clojure.core"
-leaf fn 14 "vs.analyzer/accumulator-2"
-leaf fn 15 "vs.analyzer/make-vector"
+leaf fn 3 "values-equal"
+leaf fn 4 "+"
+leaf fn 5 "clojure.core"
+leaf fn 6 "vs.reader-host/sym"
+leaf fn 7 "vs.analyzer/accumulator-3"
+leaf fn 8 "vs.analyzer/make-list"
+leaf fn 9 "vs.analyzer/zl-sub"
+leaf fn 10 "prog-h-lmap-map"
+leaf fn 11 "vs.core"
+leaf fn 12 "vs.analyzer/accumulator-4"
+leaf fn 13 "prog-h-lbuf-vecs"
+leaf fn 14 "prog-h-lbuf-vec"
+leaf fn 15 "let"
+leaf fn 16 "vs.analyzer/accumulator-2"
+leaf fn 17 "vs.analyzer/make-vector"
 inline vs.analyzer/zh-is?
 inline vs.analyzer/zh-sp-l3
 inline vs.analyzer/zh-sp-l4
 inline vs.analyzer/zh-sp-u
 inline vs.analyzer/zh-sp-vsq
 inline vs.analyzer/zh-sym
+inline vs.analyzer/zl-cn
 type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "form-nth"]] t0 t1 [:or :nil t2]] [:any [:no-summary "form-nth"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/zl-rw-exit" ["x" "cx" "locals" "ns"] [1 :let "a" [2 :any "no-axiom form-nth"] [3 :let "ln" [4 :any "no-axiom form-nth"] [5 :if [6 :any "no-axiom not"] [7 :var "x"] [8 :if [9 :call "vs.analyzer/zl-ok?" [10 :var "x"] [11 :var "a"] [12 :var "locals"] [13 :var "ns"]] [14 :call "vs.analyzer/zl-sub" [15 :var "x"] [16 :var "a"] [17 :var "ln"] [18 :var "locals"] [19 :var "ns"]] [20 :let "v" [21 :if [22 :any "no-axiom ="] [23 :call "vs.analyzer/zh-sp-l4" [24 :call "vs.analyzer/zh-sp-vsq" [25 :const :other]] [26 :any "no-axiom form-nth"] [27 :var "ln"] [28 :any "no-axiom form-nth"]] [29 :call "vs.analyzer/zh-sp-l3" [30 :call "vs.analyzer/zh-sp-vsq" [31 :const :other]] [32 :any "no-axiom form-nth"] [33 :var "ln"]]] [34 :if [35 :call "vs.analyzer/zh-is?" [36 :var "x"] [37 :var "a"]] [38 :var "v"] [39 :call "vs.analyzer/zh-sp-l3" [40 :call "vs.analyzer/zh-sym" [41 :const :other]] [42 :call "vs.analyzer/make-vector" [43 :call "vs.analyzer/accumulator-2" [44 :call "vs.analyzer/zh-sp-u" [45 :var "a"]] [46 :var "v"]]] [47 :var "x"]]]]]]]]]
+cost cir [0 :defn "vs.analyzer/zl-rw-exit" ["x" "cx" "locals" "ns"] [1 :let "a" [2 :any "no-axiom form-nth"] [3 :let "ln" [4 :any "no-axiom form-nth"] [5 :if [6 :any "no-axiom not"] [7 :var "x"] [8 :if [9 :call "vs.analyzer/zl-ok?" [10 :var "x"] [11 :var "a"] [12 :var "locals"] [13 :var "ns"]] [14 :call "vs.analyzer/zl-sub" [15 :var "x"] [16 :var "a"] [17 :call "vs.analyzer/zl-cn" [18 :var "cx"]] [19 :var "locals"] [20 :var "ns"]] [21 :let "v" [22 :if [23 :any "no-axiom ="] [24 :call "vs.analyzer/zh-sp-l4" [25 :call "vs.analyzer/zh-sp-vsq" [26 :const :other]] [27 :any "no-axiom form-nth"] [28 :var "ln"] [29 :any "no-axiom form-nth"]] [30 :if [31 :any "no-axiom ="] [32 :call "vs.analyzer/zh-sp-l4" [33 :call "vs.analyzer/zh-sp-vsq" [34 :const :other]] [35 :any "no-axiom form-nth"] [36 :any "no-axiom form-nth"] [37 :var "ln"]] [38 :call "vs.analyzer/zh-sp-l3" [39 :call "vs.analyzer/zh-sp-vsq" [40 :const :other]] [41 :any "no-axiom form-nth"] [42 :var "ln"]]]] [43 :if [44 :call "vs.analyzer/zh-is?" [45 :var "x"] [46 :var "a"]] [47 :var "v"] [48 :call "vs.analyzer/zh-sp-l3" [49 :call "vs.analyzer/zh-sym" [50 :const :other]] [51 :call "vs.analyzer/make-vector" [52 :call "vs.analyzer/accumulator-2" [53 :call "vs.analyzer/zh-sp-u" [54 :var "a"]] [55 :var "v"]]] [56 :var "x"]]]]]]]]]
 cost none :any 2
 layout value
 minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

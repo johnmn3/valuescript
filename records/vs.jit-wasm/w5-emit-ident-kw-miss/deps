@@ -1,9 +1,12 @@
 -
+nil?
 vs.jit-wasm/call-arg
 vs.jit-wasm/w5-emit-ident-kw-ne
+vs.jit-wasm/w5-emit-ident-kw-ne-lit
 vs.jit-wasm/w5-emit-test-generic
 vs.jit-wasm/w5-emit-typed
 vs.jit-wasm/w5-ident-kw-lit?
+vs.jit-wasm/w5-kw-lit-ascii
 vs.jit.wasm-builder/i32-and
 vs.jit.wasm-builder/i32-const
 vs.jit.wasm-builder/i32-const-int

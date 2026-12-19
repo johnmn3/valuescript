@@ -11,6 +11,7 @@ vs.analyzer/reader-accum-new
 vs.analyzer/reader-accum-push
 vs.analyzer/zh-core?
 vs.analyzer/zh-l
+vs.analyzer/zl-cn
 vs.analyzer/zl-recur?
 vs.analyzer/zl-rw-body
 vs.analyzer/zl-rw-exit

@@ -1,0 +1,38 @@
+vs-record 1
+name vs.wasm.backend/d-ident-kw-ne-lit
+source src/vs/wasm/backend.vs
+span sha256:02f1870d891d9d6999082dcdb65a47b1fc373c95a52259ada2359cbbbe42b786 846
+module fn fn.wasm sha256:c5e30292a2882daa3715cb9e92cc3b2d439568243150f33dd9ef3ba5d8fa8213 3121 kind=1
+leaf fn 0 "count"
+leaf fn 1 "\x01wasm\x00i32-load"
+leaf fn 2 "args"
+leaf fn 3 "vs.jit-wasm/ir-get"
+leaf fn 4 "vs.wasm.backend/d-emit-typed-node"
+leaf fn 5 "vs.wasm.backend/d-ah-hook"
+leaf fn 6 "vs.compiler-utils/pair-form"
+leaf fn 7 "vs.wasm.backend/rt-pos-link"
+leaf fn 8 "\x02:offset"
+leaf fn 9 "vs.compiler-utils/dsl-list4"
+leaf fn 10 "\x01wasm\x00bit-or"
+leaf fn 11 "\x01wasm\x00not="
+leaf fn 12 "vs.compiler-utils/dsl-list2"
+leaf fn 13 "vs.compiler-utils/dsl-list3"
+leaf fn 14 "greater-or-equal"
+leaf fn 15 "less-than"
+leaf fn 16 "values-equal"
+leaf fn 17 "\x01wasm\x00bit-xor"
+leaf fn 18 "\x01wasm\x00bit-and"
+leaf fn 19 "vs.jit-wasm/w5-kw-lit-mask"
+leaf fn 20 "vs.jit-wasm/w5-kw-lit-word"
+leaf fn 21 "vs.core/rt-lng-bits"
+leaf fn 22 "vs.core/num-double"
+inline vs.wasm.backend/d-ident-opd
+inline vs.wasm.backend/int-form
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t3] :long t4] [:Conj [:or :nil t3] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t3] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t3]] [:Counted t2] [:Seqable [:or :nil t3] t7]] [:fn [[t0 [:or :nil t1] :long t2 [:or :nil t3]] [:any [:no-summary "vs.core/rt-flist3"]]]]]
+typed 0 any,any,long,any,any>any fn$t0
+typed 1 any,any,double,any,any>any fn$t1
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.wasm.backend/d-ident-kw-ne-lit" ["cx" "test" "xi" "s" "env"] [1 :let "n" [2 :any "no-axiom count"] [3 :let "t" [4 :call "vs.compiler-utils/dsl-list4" [5 :any "op quote"] [6 :call "vs.wasm.backend/d-ident-opd" [7 :var "cx"] [8 :var "test"] [9 :var "xi"] [10 :var "env"]] [11 :const :other] [12 :const 24]] [13 :call "vs.compiler-utils/dsl-list3" [14 :any "op quote"] [15 :call "vs.compiler-utils/dsl-list3" [16 :any "op quote"] [17 :call "vs.compiler-utils/dsl-list3" [18 :any "op quote"] [19 :call "vs.compiler-utils/dsl-list2" [20 :any "op quote"] [21 :call "vs.wasm.backend/d-ident-opd" [22 :var "cx"] [23 :var "test"] [24 :var "xi"] [25 :var "env"]]] [26 :const 1802988646]] [27 :call "vs.compiler-utils/dsl-list3" [28 :any "op quote"] [29 :call "vs.compiler-utils/dsl-list4" [30 :any "op quote"] [31 :call "vs.wasm.backend/d-ident-opd" [32 :var "cx"] [33 :var "test"] [34 :var "xi"] [35 :var "env"]] [36 :const :other] [37 :const 16]] [38 :call "vs.wasm.backend/int-form" [39 :var "n"]]]] [40 :call "vs.compiler-utils/dsl-list3" [41 :any "op quote"] [42 :if [43 :any "no-axiom <"] [44 :call "vs.compiler-utils/dsl-list3" [45 :any "op quote"] [46 :var "t"] [47 :call "vs.wasm.backend/int-form" [48 :call "vs.jit-wasm/w5-kw-lit-mask" [49 :var "n"]]]] [50 :var "t"]] [51 :call "vs.wasm.backend/int-form" [52 :call "vs.jit-wasm/w5-kw-lit-word" [53 :var "s"] [54 :var "n"]]]]]]]]
+cost none :any 2
+layout value
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
