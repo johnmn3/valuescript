@@ -1365,9 +1365,26 @@
         ;; the second generation ccbf9e7cf22da3de, 47,337,559 B, this program compiled by the first generation
         ;; a110cc08e1293196): `out of memory: no memory left in the slab, building a runtime block`, rc 134, at the
         ;; digest inside the builder's SYMTAB-VERIFY (valuescript.vimg written, no verdict), the seventh 40 – 47 MB digest
+        ;; THE LAND READS NO FILE WHOLE TO HASH OR COPY IT: a digest is `sha256sum`'s and a copy is `cp`'s, each a child,
+        ;; as the speed gate's input already is. MEASURED (2026-12-19 6:53 AM ET, the second generation with its fixes
+        ;; dde1b3739bf83862, 47,710,504 B, core 40,543,339 B, this program compiled by a110cc08e1293196): the land reached
+        ;; its gate, both probes compiled, and it died `out of memory: no memory left in the slab, building a runtime
+        ;; block`, rc 134, at the previous builder's digest. The cost, measured on that builder's programs (the region
+        ;; counter, kr.region_ctr): a write of a 49.9 MB string takes 150 regions and one of 46.7 MB 141, three times its
+        ;; bytes, none given back; a read is its bytes once more (38 reads of 49.9 MB fit, the 39th died so). The land
+        ;; copied the builder twice and the core once and read them seven more times for digests
         shas (atom {})
         sha (fn [p] (let [k (str p "|" (mp/file-size p)) h (get @shas k)]
-                      (if h h (let [d (sha-file p)] (swap! shas assoc k d) d))))
+                      (if h
+                        h
+                        (let [r (host/proc-run ["sha256sum" p] {:in :null :out :capture :err :capture})
+                              d (or (first (split-words (str (:out r)))) "")]
+                          (when (or (not= 0 (:exit r)) (not= 64 (count d))) (fail (str "sha256sum " p " (rc " (:exit r) ")")))
+                          (swap! shas assoc k d)
+                          d))))
+        copy! (fn [from to]
+                (let [r (host/proc-run ["cp" from to] {:in :null :out :capture :err :capture})]
+                  (when (not= 0 (:exit r)) (fail (str "cp " from " " to " (rc " (:exit r) "): " (last-line (str (:err r))))))))
         seal! (fn [m]
                 (let [d (subs m 0 (.lastIndexOf m "/")) stem (subs m 0 (- (count m) 5))
                       r (run d m ["symtab" "-"])]
@@ -1391,7 +1408,7 @@
         (delete-tree! land) (mkdirs! core)
         (doseq [x ["wasm" "symtab" "names"]]
           (when (not (> (mp/file-size (str work "/byform." x)) 0)) (fail (str "no byform." x)))
-          (file/write-file (str land "/valuescript." x) (file/read-file (str work "/byform." x))))
+          (copy! (str work "/byform." x) (str land "/valuescript." x)))
         (say! (str "land: the by-form artifact as valuescript.* (" (mp/file-size (str land "/valuescript.wasm")) " B, sha "
                    (subs (sha (str land "/valuescript.wasm")) 0 16) ")"))
         ;; the replaced manifest: the committed builder manifest this landing supersedes
@@ -1427,7 +1444,7 @@
             (file/write-file (str logs "/land-manifest.log") t)
             (say! (str "land: " (tagged t "wrote ")))))
         ;; the core, derived from the builder
-        (doseq [x ["wasm" "names" "manifest.json"]] (file/write-file (str core "/valuescript." x) (file/read-file (str land "/valuescript." x))))
+        (doseq [x ["wasm" "names" "manifest.json"]] (copy! (str land "/valuescript." x) (str core "/valuescript." x)))
         (let [t (need (run "/" (tool "core-modules") [(str land "/valuescript.wasm") (str tree "/toolchain/core-set.tsv") (str core "/valuescript-core.modules")])
                       "CORE-MODULES: " "core-modules")]
           (say! (str "land: " (let [l (tagged t "CORE-MODULES: ") i (mp/index-of l " -> " 0)] (if (< i 0) l (vs.core/byte-subs l 0 i))))))
@@ -1453,7 +1470,7 @@
                       "wrote " "core manifest")]
           (say! (str "land: core " (tagged t "wrote "))))
         (doseq [x ["wasm" "symtab" "names" "manifest.json" "modules"]]
-          (file/write-file (str land "/valuescript-core." x) (file/read-file (str core "/valuescript-core." x))))
+          (copy! (str core "/valuescript-core." x) (str land "/valuescript-core." x)))
         (say! (str "land: " (verify! (str land "/valuescript-core.wasm") (str land "/valuescript-core.symtab"))))
         (say! (str "land: " (verify! (str land "/valuescript.wasm") (str land "/valuescript.symtab"))))
         ;; THE SPEED GATE, alone after the land's work: the probe compiled by each pair, fastest of 3 over the same bytes

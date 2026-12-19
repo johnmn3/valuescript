@@ -3612,3 +3612,34 @@ changes either way.
 - **What the two fixes cost.** Both are rules of the compiler, so the corpus is right only when minted by a compiler
   that has them: the next landing's pair (this source, minted by the first generation) carries the rules and is still
   as large as this one; its re-stamp mints the lean records; the landing after it links them.
+
+### Landing 31: the second generation with its two fixes, installed; the build tool's whole-file reads, 2026-12-19 (5:05 – 7:22 AM ET)
+
+`bin/vs build --jobs 4 --land` over `2e2395b5a3f`, by the first generation `a110cc08e1293196`. Three runs; the first
+two died in the build tool, not in the compiler, for one reason.
+
+- **The pair.** Stale set 16 records in 7 files; the harvest's three rounds ended with 0 E rows and no dropped form
+  (`HARVEST: … · minter a110cc08e1293196 · stale 0`, 6:24 AM ET); linked `dde1b3739bf83862` at 6:37 AM ET, 47,710,504 B.
+  Its core: 40,543,339 B, 21,093 functions. As large as the pair it replaces, as said above: its records are the first
+  generation's.
+- **The speed gate, 7:12 AM ET.** `new dde1b3739bf83862 31.54 s · previous a110cc08e1293196 33.73 s · ratio 0.94
+  (tolerance 1.036) -> PASS`. The new pair compiled the probe (39,039,518 B), which the refused pair
+  `ccbf9e7cf22da3de` could not: the reader's fix holds for the gate's program.
+- **Installed 7:12 AM ET** (`INSTALLED builder dde1b3739bf83862 core 6232cef9fc86cfa9`), callees `sites=2066 names=42
+  allowed=2066 stale=0 -> CLEAN`, the landing's 7,171 record paths committed by the build (`0408bda68f6`).
+- **Run 1 died in the harvest tool (5:29 AM ET).** Round 1's session ended clean (0 E rows, `harvest.rows` written)
+  and `session-start` died `out of memory: no memory left in the slab, building a runtime block` at the minter's read
+  of the builder. That run had made the builder's first precompiled image (231,526,048 B) and, in one process, read
+  the 49.9 MB builder four times and the image twice. Run 2 found the image and passed the harvest.
+- **Run 2 died in the land step (6:53 AM ET)**, after both probes compiled, at the previous builder's digest.
+- **The cost, measured** on programs of the first generation (the region counter `kr.region_ctr`; a loop of reads):
+  a write of a 49.9 MB string takes 150 one-megabyte regions and one of 46.7 MB takes 141, three times its bytes, and
+  a second write of the same string takes none; a whole-file read is its bytes once more (38 reads of 49.9 MB fit, the
+  39th died with the same message). None is given back. The land step copied the builder twice and the core once by
+  read-and-write and read them seven more times for digests.
+- **Fixed in `toolchain/vs-build.vs` `byform-land!`:** a digest is `sha256sum`'s and a copy is `cp`'s, each a child, as
+  the gate's input check already was. Run 3 is the land step alone over run 2's link (`vs build --land-step`):
+  12 minutes to BYFORM-LAND DONE.
+- **Not fixed here:** `session-start`'s first-image path (run 1's death). The pairs it would meet next are the lean
+  ones; the fix (one digest of a file per process, the image's digest handed from its make to its check) is written
+  and not yet run.
