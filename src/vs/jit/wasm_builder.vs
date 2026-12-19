@@ -68,7 +68,7 @@
     (not (or (< x 0) (>= x 0))) [0 0x7ff80000]                        ;; NaN — every comparison is false
     (>= x (wasm-buffer-pow2 1024)) [0 0x7ff00000]                              ;; +Infinity — the only x ≥ 2^1024
     (<= x (- 0 (wasm-buffer-pow2 1024))) [0 -1048576]                          ;; -Infinity (0xfff00000)
-    (and (>= x 0) (<= x 0)) (if (< (/ 1.0 x) 0) [0 -2147483648] [0 0]) ;; ±0 by the sign of 1/x
+    (and (>= x 0) (<= x 0)) (if (< (/ 1.0 x) 0) [0 (- -2147483647 1)] [0 0]) ;; ±0 by the sign of 1/x
     :else
     (let [neg (< x 0)
           a (if neg (- 0 x) x)
@@ -90,7 +90,7 @@
                                                                        ;; reads m, an f64 ≈ 2^52, through the int
                                                                        ;; unbox, which overflows)
           m-lo (- m (* m-hi (wasm-buffer-pow2 32)))                             ;; the low 32, in [0, 2^32)
-          hi (bit-or (bit-or (if neg -2147483648 0) (bit-shift-left biased 20)) m-hi)
+          hi (bit-or (bit-or (if neg (- -2147483647 1) 0) (bit-shift-left biased 20)) m-hi)
           lo (long (if (>= m-lo (wasm-buffer-pow2 31)) (- m-lo (wasm-buffer-pow2 32)) m-lo))]   ;; an integral double in [-2^31, 2^31)
       [lo hi])))
 

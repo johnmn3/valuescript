@@ -2010,7 +2010,7 @@
                                                                           (cu/dsl-list3 'wasm/bit-and
                                                                                         (cu/dsl-list2 'wasm/zero? (cu/dsl-list3 'wasm/shr-u (cu/dsl-list3 'wasm/+ (cu/dsl-list2 'wasm/i64-trunc-sat-f64-s x) (d-pow2 53)) 54))
                                                                                         (cu/dsl-list3 'wasm/= (cu/dsl-list2 'wasm/f64-trunc x) x))
-                                                                          (cu/dsl-list3 'wasm/not= (cu/dsl-list4 'wasm/i32-load t :offset 20) -2147483648)))
+                                                                          (cu/dsl-list3 'wasm/not= (cu/dsl-list4 'wasm/i32-load t :offset 20) (- -2147483647 1))))
                                               0)
                                 0)
                   0)))

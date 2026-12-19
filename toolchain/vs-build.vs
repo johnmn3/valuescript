@@ -1358,7 +1358,16 @@
         need (fn [r tag what] (let [t (str (:out r) (:err r))]
                                 (if (and (= 0 (:exit r)) (contains-text? t tag)) t (fail (str what " (rc " (:exit r) "): " (last-line t))))))
         tagged (fn [t tag] (first (filter (fn [l] (mp/starts-with? l tag)) (text-lines t))))
-        sha (fn [p] (sha-file p))
+        ;; THE DIGEST MEMO: a file's digest is taken once in this process, kept by its path and size. No file here is
+        ;; written again after its first digest. sha-file reads the whole file into this program's slab, which a compiled
+        ;; program does not give back, and the land asked for land/valuescript.wasm's digest four times (its line, the
+        ;; digests file, its SYMTAB-VERIFY, the speed gate) and the core's twice. MEASURED before (2026-12-19 3:39 AM ET,
+        ;; the second generation ccbf9e7cf22da3de, 47,337,559 B, this program compiled by the first generation
+        ;; a110cc08e1293196): `out of memory: no memory left in the slab, building a runtime block`, rc 134, at the
+        ;; digest inside the builder's SYMTAB-VERIFY (valuescript.vimg written, no verdict), the seventh 40 – 47 MB digest
+        shas (atom {})
+        sha (fn [p] (let [k (str p "|" (mp/file-size p)) h (get @shas k)]
+                      (if h h (let [d (sha-file p)] (swap! shas assoc k d) d))))
         seal! (fn [m]
                 (let [d (subs m 0 (.lastIndexOf m "/")) stem (subs m 0 (- (count m) 5))
                       r (run d m ["symtab" "-"])]

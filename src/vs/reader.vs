@@ -749,6 +749,16 @@
                     (> a b) false
                     :else (recur (+ i 1))))
             true))))))
+;; is the signed value r past an i32: at or over 2^31, or under -2^31. The four integer paths asked it of the MAGNITUDE
+;; (`(>= val 2147483648)`), so the one i32 whose magnitude is 2^31, -2147483648, took the Long token: a FLOAT64 block
+;; in i32 range, which the literal's kind (program_runtime.vs litkind) reads as a FLOAT — the compiler emitted the
+;; Double -2.147483648E9 for it. MEASURED 2026-12-19 on pair ccbf9e7cf22da3de (gdb on its compile: every dropped
+;; definition was a throw out of num-bnot/1, THE BIT DOOR's row, on a "UPA2dbl " box 0xc1e0000000000000 — from
+;; wasm_builder.vs's `(if neg -2147483648 0)` and an i32.const of the same literal): with the corpus under Clojure's
+;; number rules (unit N) a bit operation refuses a Double, so every negative f64 constant and every i32.const
+;; -2147483648 dropped its definition. 2^31 is spelled positive here: its own token is past i32 either way
+(defn- past-i32? [r] (or (>= r 2147483648) (< r (- 0 2147483648))))
+
 ;; the token past i32 whose digits are `digits` in `radix`, `val` the double the reader made of its magnitude, `r` that double signed: a
 ;; value below 2^53 is the kernel's Long box (rt-radix-token) as before; past it the exact decimal text decides — a Long while it fits
 ;; one (rt-radix-token), else the BigInt of the text
@@ -775,7 +785,7 @@
               val    (vs-parse-radix digits radix)
               r      (if neg (* -1 val) val)]
           ;; past i32 a Long by its exact digits (UP1 A2 slice 2, program-runtime.wat $radix_tok)
-          (if (>= val 2147483648) (vs-radix-token digits radix neg val r) (long r))))
+          (if (past-i32? r) (vs-radix-token digits radix neg val r) (long r))))
       (vs-number-finish reader s-int false))))
 
 (defn vs-read-number [reader]
@@ -799,7 +809,7 @@
               r   (if (= s-sign "-") (* -1 val) val)]
           ;; past i32 a Long by its exact digits (UP1 A2 slice 2, program-runtime.wat $radix_tok), as the decimal
           ;; token below; MEASURED before (main 3c0c9d39): (str 0x7FFFFFFFFFFFFFFF) "9223372036854776000"
-          (if (>= val 2147483648) (vs-radix-token ds 16 (= s-sign "-") val r) (long r))))
+          (if (past-i32? r) (vs-radix-token ds 16 (= s-sign "-") val r) (long r))))
       (let [s-int (str s-zero (vs-scan-digits reader))]
         (let [rb (cursor-peek-byte reader)]
           (cond
@@ -838,7 +848,7 @@
                 (if (vs-octal-digits? digits)
                   (let [val (vs-parse-radix digits 8)
                         r   (if neg (* -1 val) val)]
-                    (if (>= val 2147483648) (vs-radix-token digits 8 neg val r) (long r)))
+                    (if (past-i32? r) (vs-radix-token digits 8 neg val r) (long r)))
                   (vs.reader/reader-error! reader (str "Invalid number: " s-int)))
                 (let [v      (vs-parse-radix digits 10)
                       val    (if (>= v 9007199254740992) (vs.reader/decimal-to-double digits) v)
@@ -847,7 +857,7 @@
                   ;; program-runtime.wat $int_tok: a LONG box, or a BIGF the compiler reads as the double above); the
                   ;; double stays the value every JS-number reader of it sees. MEASURED before (main 3c0c9d39):
                   ;; 9223372036854775807 read as 9223372036854775808.0, (str 9223372036854775807) "9223372036854776000"
-                  (if (>= v 2147483648) (vs.core/rt-int-token s-int r) (long r)))))))))))
+                  (if (past-i32? r) (vs.core/rt-int-token s-int r) (long r)))))))))))
 
 ;; a number's token runs to the next whitespace or terminating macro character, as LispReader.readNumber reads it: a
 ;; number read short of that (1a, 1_000, 1.2.3, 0x_52, 1e_5) is the whole token's NumberFormatException "Invalid number:

@@ -1836,6 +1836,12 @@
     (if (not (reader-symbol? var-sym))
       nil
       (let [v-name (reader-symbol-name var-sym)
+            ;; THE DECLARED DEF (vs-def-core): the unit took the Var of a name it declared and has not defined yet, so
+            ;; a watch may sit on it when its def runs — that def keeps its statement. Whatever namespace the symbol
+            ;; spells: a qualified `#'this.ns/f` is the same var, and a wrong mark only costs the statement
+            _dv (if (and (not (nil? ns)) (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-declared/" (cljs-spelled ns v-name))))
+                  (vs.analyzer-scope/nsc-add-def! ns (str "--vs-varref/" (cljs-spelled ns v-name)))
+                  nil)
             fn-def? (and (nil? (reader-symbol-ns var-sym))
                          (not (nil? ns))
                          (not (vs.analyzer/core-var? v-name))
@@ -1916,6 +1922,13 @@
         (vs.analyzer-scope/nsc-add-def! ns (str "--vs-value/" name)))
       (vs-analyze (def-local-form form ns dmeta) scope ns opts))
     (vs-def-core form scope ns opts)))
+;; THE DECLARED DEF's mark (vs-def-core): a declare's def, the name's first in this unit, marks it declared — a call's
+;; argument order sets the mark after the def's own nodes are analyzed, so the `(var name)` of the declare's own
+;; statement and init marks nothing (vs-var-of marks a Var taken AFTER the declare). Answers r, the def's node
+(defn def-declared-mark! [r ns name declared? earlier?]
+  (if (and declared? (not earlier?) (user-def-meta? ns))
+    (do (vs.analyzer-scope/nsc-add-def! ns (str "--vs-declared/" name)) r)
+    r))
 (defn vs-def-core [form scope ns opts]
   (let [name-sym (form-nth form 1)]
     (if (not (reader-symbol? name-sym))
@@ -1923,6 +1936,12 @@
       (let [root? (ses-root-take! (reader-symbol-name name-sym))   ;; THE LAZY DEF ROOT, taken before the init (ses-root-def)
             name (cljs-spelled ns (reader-symbol-name name-sym))   ;; CLJS INTEROP: a reserved name, <name>--cljs
             earlier? (vs.analyzer-scope/nsc-defs-has? ns name)   ;; an earlier def or declare of the name in this unit
+            ;; THE DECLARED DEF: the earlier one is a declare alone, and the unit has not taken the name's Var since
+            ;; (vs-var-of marks it). Read before the init, whose own `#'name` runs after the def
+            decl-only? (and earlier?
+                            (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-declared/" name))
+                            (not (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-defined/" name)))
+                            (not (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-varref/" name))))
             _ (ns-add-def ns name)
             qualified (str (vs.analyzer-scope/nsc-name ns) "/" name)
             name-id (__vs-internId qualified)
@@ -1991,9 +2010,29 @@
             ;; The fifth condition (the coordinator's yes, 2026-12-14 11:38 AM ET): a def that claims a cost (U7 §2.2,
             ;; cost-wants-cert?) stays eager, because unit 7's certificate is computed from the def node below and merged
             ;; into the metadata statement. Pinned by test/xfail/type-system/un/un_lazy_cost_test.vs
-            lazy (if (and root? (not earlier?) (not declared?) (not _ld) (user-def-meta? ns) (not (cost-wants-cert? name-sym dmeta ns)))
-                   (lazy-meta-text (vs.analyzer/reader-symbol-meta-form name-sym) docstring dmeta)
-                   nil)
+            ;; THE DECLARED DEF (the coordinator, 2026-12-19, the second build's fat core): a def whose only earlier def
+            ;; is a `declare`, the unit having taken no Var of the name between the two, is a lazy root as well. No
+            ;; `(var name)` between them means no watch of this unit sits on the var, which is what the statement was
+            ;; kept for. MEASURED (pair ccbf9e7cf22da3de, linked from records minted with the rule above as first
+            ;; written): the corpus forward-declares 2,603 of its functions, each took the statement
+            ;; `(prog-h-def-meta! (var f) {…})`, and `(var f)` mints f's fn value by name at start-up — 2,604 call sites
+            ;; of rt-var-of-fn in init forms against the landing before's 0 — so the core's walk kept every one of them
+            ;; and what they reach: the core was 40,193,693 B / 21,099 functions against 4.16 MB / 6,467, and every
+            ;; program linked on it ~38.7 MB. With those sites dead the same core measures 8,285,246 B. Its metadata
+            ;; text is never "" here ("{}" for none): the declare's statement left {:declared true} on the var, and
+            ;; core.vs prog-h-var-meta lets the def's leaf answer over that. The limit: a watch put on a declared var
+            ;; found by `resolve` / `ns-resolve` / `intern` before its def, with no `(var name)` in the unit, does not
+            ;; see the def
+            lazy0 (if (and root? (or (not earlier?) decl-only?) (not declared?) (not _ld) (user-def-meta? ns)
+                           (not (cost-wants-cert? name-sym dmeta ns)))
+                    (lazy-meta-text (vs.analyzer/reader-symbol-meta-form name-sym) docstring dmeta)
+                    nil)
+            lazy (if (and decl-only? (= lazy0 "")) "{}" lazy0)
+            ;; the mark a later def of the name reads: this one is no declare (a declare's own mark is
+            ;; def-declared-mark!'s, set once its statement is analyzed)
+            _dm (if (and (user-def-meta? ns) (not declared?))
+                  (vs.analyzer-scope/nsc-add-def! ns (str "--vs-defined/" name))
+                  nil)
             smeta (vs.analyzer/reader-symbol-meta name-sym)
             meta (__vs-defMeta (if (or (nil? lazy) (= lazy ""))
                                  smeta
@@ -2006,6 +2045,7 @@
             vm (if (user-def-meta? ns) (cost-meta-with-cert (def-var-meta-form name-sym docstring ns dmeta declared?) cert name-sym) nil)
             _rc (cost-record-note! qualified dnode init ns cert)   ;; U7 §3 step 6: a minting session's record certificate, every namespace
             _cp (caps-record-note! qualified)]   ;; U4 2.3: a minting session's caps lines for the same record
+        (def-declared-mark!
         (if (or (not (user-def-meta? ns)) (not (nil? lazy)))
           dnode
           ;; (do <def> (vs.core/prog-h-def-meta! (var name) <meta>)), or (do <def> (vs.core/prog-h-def-var! (var name)))
@@ -2029,7 +2069,8 @@
                                                                 vm))
                                       (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "prog-h-def-var!" "vs.core")
                                                                 (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "var") name-sym)))))
-                                    scope ns opts1)))))))))
+                                    scope ns opts1)))))
+          ns name declared? earlier?)))))
 
 ;; ── THE VAR'S METADATA FROM ITS DEF (UP1 A5, the operator's 2026-10-04 ruling: docstrings and :arglists on
 ;; (meta #'f)) ─────────────────────────────────────────────────────────────────────────────────────────────────

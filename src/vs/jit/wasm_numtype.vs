@@ -56,7 +56,7 @@
 ;; before their defs below; the migration census reads zero uncovered forward references.
 (declare infer-call infer-if infer-let emit-call-typed emit-if-typed emit-literal emit-node)
 
-(defn i32-min [] -2147483648)
+(defn i32-min [] (- -2147483647 1))
 (defn i32-max [] 2147483647)
 (defn in-i32-range? [n]
   (and (not (< n -2147483648)) (not (> n 2147483647))))

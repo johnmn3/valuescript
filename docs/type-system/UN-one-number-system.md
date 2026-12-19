@@ -3569,3 +3569,46 @@ changes either way.
   macro image's three), not on this branch. **Defect 4 on it** (1:17 – 1:20 AM ET): `(println 12345678901234567890)`
   compiles (rc 0, 14 s), `(let [a (pr-str 12345678901234567890)] (println a))` compiles (13 s), and
   `test/vs/pkt_a2_numbers_test.vs` compiles (241 s); landing 21's pair trapped on the first two.
+
+### The second generation: linked, refused at its land step; two producer defects found, 2026-12-19 (2:54 – 5:00 AM ET)
+
+- **The link.** `bin/vs build --jobs 4 --land` over `cefc6ad3768` (the records the first generation minted, no source
+  change): stale set 0, `RECORDS-CHECK: definitions 23982 · stale 0 · doubled 0` (2:57 AM ET), linked
+  `ccbf9e7cf22da3de` at 3:23:35 AM ET: 47,337,559 B, 28,499 functions. Its core: 40,193,693 B, 21,099 functions
+  (landing 21's: 4,162,302 B, 6,467).
+- **The land step ran out of slab** (rc 134, 3:39 AM ET) at the digest inside SYMTAB-VERIFY: the build program,
+  compiled by the first generation, hashed the 47 MB builder more than once. Fixed in `toolchain/vs-build.vs`
+  `byform-land!` (THE DIGEST MEMO: a file's sha by path and size, once). The step, run again alone, reached its gate.
+- **The gate refused the pair** (4:02 AM ET): `FATAL SPEED-GATE: UNMEASURED — the new pair cannot compile the probe`.
+  The pair is not installed and not landed. Its files were kept outside the tree for the diagnosis.
+- **Defect 1, the pair dropped definitions.** Its compile of `toolchain/attach-sourcemap.vs` printed `V <form> 0 …`
+  for forms 8, 31, 36, 45 and 52–56 of 58 (`attach` among them) and still exited 0, the program linked with `U 4`
+  unserved names. A debugger on that compiler (a breakpoint on the loader's `vs_throw`) showed every dropped
+  definition is a throw out of `prog:vs.core/num-bnot/1`, THE BIT DOOR's row, reached from
+  `vs.jit.wasm-builder/wasm-buffer-sleb` (an `i32.const`) and `wasm-buffer-f64-bits` (an `f64.const`); the operand
+  each time was one box, `"UPA2dbl "` 0xc1e0000000000000: the Double -2147483648.0. The producer is the reader. Its
+  four integer paths asked "past i32?" of the token's magnitude (`(>= val 2147483648)`), so `-2147483648`, an i32,
+  took the Long token: a FLOAT64 block in i32 range, which the literal's kind (`program_runtime.vs` `litkind`) reads
+  as a float. Every `-2147483648` in source was compiled as a Double. Before unit N the corpus's bit operations took
+  any operand, so nothing showed; under Clojure's number rules a bit operation refuses a Double, so the compiler's
+  own `(if neg -2147483648 0)` threw on every negative float constant, and an `i32.const -2147483648` threw the same
+  way. FIX: `reader.vs` `past-i32?` asks the signed value at the four paths. The fix reaches a compiler's own code one
+  generation late (its constants are read by the compiler before it), so the twelve places in the corpus where that
+  literal is a value and not a comparison bound are spelled `(- -2147483647 1)` (core.vs 4, wasm_numtype.vs 1,
+  wasm_builder.vs 2, jit_wasm.vs 4, backend.vs 1).
+- **Defect 2, the core kept the compiler.** Dropping one function from the builder's core, `rt-var-of-fn`, took the
+  same core from 40,193,693 B to 8,285,246 B (the core verb, 3 s a run; dropping `rt-var-of`, the `vs--closure/1..5`
+  arity rows, the closure makers or the fn-value makers moved nothing). The builder holds 2,604 call sites of it, each
+  in an init form, against landing 21's 0; they are the statement `(prog-h-def-meta! (var f) {…})` of exactly the
+  corpus's forward-declared functions (2,603 names appear in a `declare` and a later `defn`: core.vs 1,429, analyzer.vs
+  499, jit_wasm.vs 417, backend.vs 63, …). THE LAZY DEF ROOT excluded a name with an earlier `declare`, so each kept
+  its statement; `(var f)` mints f's fn value by name at start-up; an init form is a root of the core; so the core
+  kept every one of those functions and what they reach. Before unit N a language namespace's `declare` made no var
+  and its defs took no statement, which is why landing 21 shows none. FIX: `analyzer.vs` THE DECLARED DEF — a def
+  whose only earlier def is a `declare` is a lazy root too, unless the unit took `(var name)` between the two (a watch
+  can only have reached the var through it); `core.vs` `prog-h-var-meta` lets the def's metadata leaf answer over the
+  declare's `{:declared true}`. The limit, stated in the code: a watch put on a declared var found by `resolve` /
+  `ns-resolve` / `intern` before its def, with no `(var name)` in the unit, does not see the def.
+- **What the two fixes cost.** Both are rules of the compiler, so the corpus is right only when minted by a compiler
+  that has them: the next landing's pair (this source, minted by the first generation) carries the rules and is still
+  as large as this one; its re-stamp mints the lean records; the landing after it links them.

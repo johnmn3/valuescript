@@ -10524,9 +10524,19 @@
 ;; (clojure.core/inst-ms*, THE INST PROTOCOL) takes what Clojure's defprotocol gives it besides: :arglists and
 ;; :protocol, its protocol's var (#'clojure.core/Inst, the core var `Inst`). The fill is ONE swap attempt of the var's
 ;; meta atom from the nil it read (G1 Y7: rt-var-cas-meta!): a write that landed first stands, and is what this answers
+;; THE DECLARED DEF (analyzer.vs vs-def-core, 2026-12-19): a declared name's def may take no metadata statement, so
+;; the var still holds the declare's {:declared true …} when the def's own metadata sits in its module's leaf. The
+;; leaf is the later def's: with one stored, the var's metadata is filled from it as a var with none is
+(defn prog-h-var-meta-declared? [v m]
+  (if (vs.core/rt-truthy? (-c2-get3 m :declared (vs.core/rt-nil)))
+    (let [t (vs.core/rt-var-text v)]
+      (if (< (prog-h-misc-bidx t 47 2) 0)
+        false
+        (if (vs.core/rt-nil? (vs.core/rt-var-find (vs.core/rt-meta-defkey (vs.core/rt-ssub-r t 2 0)))) false true)))
+    false))
 (defn prog-h-var-meta [v]
   (let [m (vs.core/rt-var-meta v)]
-    (if (vs.core/rt-nil? m)
+    (if (if (vs.core/rt-nil? m) true (prog-h-var-meta-declared? v m))
       (let [t (vs.core/rt-var-text v)
             k (prog-h-misc-bidx t 47 2)]
         (if (< k 0)
@@ -15718,7 +15728,7 @@
                     :formatSpecifier spec)))
 (defn prog-h-fmt-bad-index [i]
   (throw (vs.core/rt-passoc (prog-h-fmt-ex "IllegalFormatArgumentIndexException"
-                                   (if (= i -2147483648)
+                                   (if (= i (- -2147483647 1))
                                      "Format argument index: (not representable as int)"
                                      (vs.core/rt-scat "Illegal format argument index = " (vs.core/rt-str1 i))))
                     :index i)))
@@ -15853,7 +15863,7 @@
               cv (if dt? (prog-h-fmt-at s (+ p4 1)) ct)]
           (if (if (prog-h-fmt-letter? cv) true (= cv 37))
             (let [idx (if has-idx (prog-h-fmt-sp ia 0) 0)
-                  _ (if has-idx (if (< idx 1) (prog-h-fmt-bad-index (if (= idx -2) -2147483648 idx)) 0) 0)
+                  _ (if has-idx (if (< idx 1) (prog-h-fmt-bad-index (if (= idx -2) (- -2147483647 1) idx)) 0) 0)
                   _ (if (> (prog-h-fmt-sp fl 2) 0) (let [d (prog-h-fmt-flags-str (prog-h-fmt-sp fl 2))]
                                                    (throw (vs.core/rt-passoc (prog-h-fmt-ex "DuplicateFormatFlagsException"
                                                                                     (vs.core/rt-scat (vs.core/rt-scat "Flags = '" d) "'"))
@@ -15861,9 +15871,9 @@
                         0)
                   bits (prog-h-fmt-sp fl 0)
                   w (if has-w (prog-h-fmt-sp wa 0) -1)
-                  _ (if (= w -2) (prog-h-fmt-bad-width -2147483648) 0)
+                  _ (if (= w -2) (prog-h-fmt-bad-width (- -2147483647 1)) 0)
                   p (if has-p (prog-h-fmt-sp pa 0) -1)
-                  _ (if (= p -2) (prog-h-fmt-bad-precision -2147483648) 0)
+                  _ (if (= p -2) (prog-h-fmt-bad-precision (- -2147483647 1)) 0)
                   up (if dt? (= ct 84) (if (< cv 97) (if (= cv 37) false true) false))
                   c (if dt? 116 (if up (+ cv 32) cv))]
               (if (if dt? false (if (prog-h-fmt-conv? cv) false true))

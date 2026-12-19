@@ -5491,8 +5491,8 @@
                         lo (ir-lit-int (call-arg node 1))]     ;; 32-bit bit ops (the first draft's bit-or / shift-left read
                     (w5-rng-mk (+ (* hi 4294967296) (if (< lo 0) (+ lo 4294967296) lo)) (+ (* hi 4294967296) (if (< lo 0) (+ lo 4294967296) lo))))
                   nil)
-      (or (= op 40) (= op 41)) (if (= argc 1) [-2147483648 2147483647] nil)
-      (= op 33) (if (= argc 1) [-2147483648 2147483647] nil)
+      (or (= op 40) (= op 41)) (if (= argc 1) [(- -2147483647 1) 2147483647] nil)
+      (= op 33) (if (= argc 1) [(- -2147483647 1) 2147483647] nil)
       (= op 42) (if (= argc 1) [0 255] nil)
       (= op 43) (if (= argc 1) [0 65535] nil)
       (and (>= op 35) (<= op 37)) (if (= argc 1) [0 64] nil)
@@ -6598,7 +6598,7 @@
   (w5-op mb 0x61)
   (vs.jit.wasm-builder/i32-and mb)
   (vs.jit.wasm-builder/local-get mb t) (vs.jit.wasm-builder/i32-load mb 2 20)          ;; … and not -0.0
-  (vs.jit.wasm-builder/i32-const mb -2147483648) (vs.jit.wasm-builder/i32-ne mb)
+  (vs.jit.wasm-builder/i32-const mb (- -2147483647 1)) (vs.jit.wasm-builder/i32-ne mb)
   (vs.jit.wasm-builder/i32-and mb)
   (vs.jit.wasm-builder/wasm-buffer-end mb)
   (vs.jit.wasm-builder/wasm-buffer-else mb)
@@ -14212,7 +14212,7 @@
 ;; caller). ──
 (defn w6-unreachable [mb]                          ;; `unreachable` (0x00): trap
   (vs.jit.wasm-builder/wasm-buffer-byte mb 0x00) :ok)
-(defn w6-error-tag-bit [] -2147483648)             ;; 0x80000000 as a signed i32
+(defn w6-error-tag-bit [] (- -2147483647 1))             ;; 0x80000000 as a signed i32
 (defn w6-tag-error [mb]                            ;; OR the error bit into a result
   (vs.jit.wasm-builder/i32-const mb (w6-error-tag-bit))
   (vs.jit.wasm-builder/i32-or mb) :ok)
