@@ -2,7 +2,7 @@ vs-record 1
 name clo-a2891c8c649fc662
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:66286164c987279e57e8f9374b497a55d6d7fa83e6a57bce599afe865bf1d76a 807
-module clo-a2891c8c649fc662 clo-a2891c8c649fc662.wasm sha256:4b7a0367e6400aeb63d01912b4c0ded7bd36be036d2451c62b6c1370c90b0629 923 kind=1 cid=clo-a2891c8c649fc662 capc=1 argc=3 arity=68
+module clo-a2891c8c649fc662 clo-a2891c8c649fc662.wasm sha256:a4a4964805735c24f815cd5527c90eeb6dc7f7ceb5dd07c4a8b0435cd8ef0cd3 1002 kind=1 cid=clo-a2891c8c649fc662 capc=1 argc=3 arity=68
 leaf clo-a2891c8c649fc662 0 "\x01java.lang.NullPointerException"
 leaf clo-a2891c8c649fc662 1 "Cannot invoke \""
 leaf clo-a2891c8c649fc662 2 "write"
@@ -11,4 +11,4 @@ leaf clo-a2891c8c649fc662 4 "str"
 leaf clo-a2891c8c649fc662 5 "cohost.adapter/ex*"
 leaf clo-a2891c8c649fc662 6 "throw-error"
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

@@ -6,8 +6,9 @@ module fn fn.wasm sha256:a8decc1e3e2144952e19e40f308cd6e63bfaa458afee19992029f07
 leaf fn 0 "form-count"
 leaf fn 1 "greater-than"
 leaf fn 2 "js-nth"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "form-vector?"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ovl-simple?" ["s"] [1 :let "and__0" [2 :any "no-axiom form-list?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom >"] [7 :if [8 :var "and__1"] [9 :let "and__2" [10 :any "no-axiom reader-symbol?"] [11 :if [12 :var "and__2"] [13 :any "no-axiom form-vector?"] [14 :var "and__2"]]] [15 :var "and__1"]]] [16 :var "and__0"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

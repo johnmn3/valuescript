@@ -24,8 +24,9 @@ leaf fn 17 "vs.core/prog-h-agent-run"
 leaf fn 18 "vs.core/rt-accpush"
 leaf fn 19 "vs.core/rt-seqat"
 inline vs.core/prog-h-agent-cast
+type 1 [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-cell-first"]]] [:any :call-any]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-agent-send" ["a" "f" "args"] [1 :let "a1" [2 :any "no-axiom vs.core/prog-h-agent-cast"] [3 :let "e" [4 :any "no-axiom vs.core/rt-atom-meta-get"] [5 :let "t" [6 :any "no-axiom vs.core/rt-txn"] [7 :any "op do"]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

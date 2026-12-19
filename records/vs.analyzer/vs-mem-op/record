@@ -18,8 +18,9 @@ leaf fn 11 "wasm-memory-write-f32"
 leaf fn 12 "38"
 leaf fn 13 "wasm-memory-write-f64"
 leaf fn 14 "39"
+type 1 [:all [t0] [] [:fn [[t0] [:or :nil :string]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/vs-mem-op" ["hn"] [1 :if [2 :any "no-axiom ="] [3 :const :other] [4 :if [5 :any "no-axiom ="] [6 :const :other] [7 :if [8 :any "no-axiom ="] [9 :const :other] [10 :if [11 :any "no-axiom ="] [12 :const :other] [13 :if [14 :any "no-axiom ="] [15 :const :other] [16 :if [17 :any "no-axiom ="] [18 :const :other] [19 :if [20 :any "no-axiom ="] [21 :const :other] [22 :if [23 :any "no-axiom ="] [24 :const :other] [25 :const nil]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

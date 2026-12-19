@@ -5,8 +5,9 @@ span sha256:c2d4d5df4e1b9436f9a1023b9023136d2225a68b1658d0e0f11de7ebc0b4709f 172
 module fn fn.wasm sha256:1254ce4d1f7da92aa329e7de4c9e4b6d883d4489fefaeb3d725defc0868e3726 382 kind=1
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/prog-h-aiter-seq"
+type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-passoc"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/async-iterable" ["coll"] [1 :any "no-axiom vs.core/prog-h-aiter-seq"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

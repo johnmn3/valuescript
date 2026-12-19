@@ -6,8 +6,9 @@ module fn fn.wasm sha256:96d8ec87ff8c81ba0bd31d3d1cbd3c21eff3eadb5d80220dc6c86fc
 leaf fn 0 "form-count"
 leaf fn 1 "values-equal"
 leaf fn 2 "js-nth"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/vs-types-eq?" ["a" "b"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :if [4 :any "no-axiom ="] [5 :loop [["i" [6 :const 0]]] [7 :if [8 :any "no-axiom <"] [9 :if [10 :any "no-axiom ="] [11 :recur [12 :any "no-axiom +"]] [13 :const :other]] [14 :const :other]]] [15 :const :other]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

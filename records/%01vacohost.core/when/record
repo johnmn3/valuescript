@@ -3,7 +3,7 @@ name vacohost.core/when
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
 order 1000000
-module fn fn.wasm sha256:98411d1dd7dbb0d3469b166001486de431381366de11af638a4610e1b31ea0e7 695 kind=1 arity=68
+module fn fn.wasm sha256:f90f298d458be5e8da7d6a29145a141facf9e22a7a8b523c847fa20b0dfbb30c 774 kind=1 arity=68
 leaf fn 0 "cohost.core/list"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x01if"
@@ -13,4 +13,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/when" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

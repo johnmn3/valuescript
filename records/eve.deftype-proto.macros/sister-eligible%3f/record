@@ -3,7 +3,7 @@ name eve.deftype-proto.macros/sister-eligible?
 source vendor/eve/src/eve/deftype_proto/macros.cljc
 span sha256:2237efabfa882e2c4bcad95f8eda3f999c32b6541748d3769525b12403f31d2e 1319
 module meta meta.wasm sha256:9cdb7eb93b76b76fde7e25e424797452b658a09dc840fb9f5de0796559cfcba7 1557 kind=0
-module fn fn.wasm sha256:6465f938e06b591278baacf2e8895a2b5af294e613bd5c3441b852baf98f4ba6 898 kind=1 arity=66
+module fn fn.wasm sha256:6e0b302b82707cc76a13b0d2f303ce65ba2638553aa635619f108f70ffaf952c 898 kind=1 arity=66
 leaf meta 0 "eve.deftype-proto.macros/sister-eligible?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,7 +34,7 @@ leaf fn 7 "vs.core/rt-setof-own"
 leaf fn 8 "clo-4e2e62b162ca589f"
 leaf fn 9 "map"
 leaf fn 10 "into"
-leaf fn 11 "clo-1a92fcba1a8d0b60"
+leaf fn 11 "clo-8ab4713d89f44d54"
 leaf fn 12 "identity"
 leaf fn 13 "clo-c67ff25c63834c68"
 leaf fn 14 "mapcat"
@@ -43,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.macros/sister-eligible?" ["parsed-protos" "written-fields"] [1 :let "bad" [2 :any "no-axiom into"] [3 :let "syms" [4 :fn []] [5 :any "no-axiom not-any?"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

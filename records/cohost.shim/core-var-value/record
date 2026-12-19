@@ -54,4 +54,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/core-var-value" ["sym"] [1 :let "some__0" [2 :let "or__0" [3 :if [4 :any "no-axiom contains?"] [5 :call "cohost.adapter/interned-var" [6 :any "op quote"] [7 :var "sym"]] [8 :const nil]] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :call "cohost.adapter/resolve-core" [13 :var "sym"]]]] [14 :if [15 :any "no-axiom nil?"] [16 :const nil] [17 :call "cohost.adapter/var-root" [18 :var "some__0"]]]]]
 cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

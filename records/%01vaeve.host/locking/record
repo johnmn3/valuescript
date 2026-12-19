@@ -3,7 +3,7 @@ name vaeve.host/locking
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:9b38bf8efb9053cf0add5e5423f53b12828deb316708c0771ec90529ee8aa447 267
 order 1
-module fn fn.wasm sha256:80c3ae246f2d3247788215b4cfbd358632176b5044a7c55a558fba46fc646bea 742 kind=1 arity=68
+module fn fn.wasm sha256:8406004e54028384ac569c377bdbc30d797f472b1de03a0bcef2cf2019061441 821 kind=1 arity=68
 leaf fn 0 "lock"
 leaf fn 1 "gensym"
 leaf fn 2 "\x01let"
@@ -18,4 +18,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.host/locking" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

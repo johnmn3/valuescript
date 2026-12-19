@@ -3,7 +3,7 @@ name eve.atom/read-answer
 source vendor/eve/src/eve/atom.cljc
 span sha256:209fad762246ea996616213e5a3a8e7f348461853855cde3a62e35205e1f6025 1151
 module meta meta.wasm sha256:a81aca60e66a2ed7edf1f33d3253c2fcf8d329217884ea3d6f65ffdf606cb3e6 1065 kind=0
-module fn fn.wasm sha256:7cee974883761ae1e6cfae58de15e2d2a79d2b016bc4f06ce14084016056b4a2 1434 kind=1 arity=68
+module fn fn.wasm sha256:6ca036d8fdb16375ef05ea490e72bd0fe63489e6b6b75c036add70c57d61823a 1513 kind=1 arity=68
 leaf meta 0 "eve.atom/read-answer"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,4 +48,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/read-answer" ["ds" "atom-slot-idx" "raw" "pin-e"] [1 :let "root-r" [2 :let "r__gdf1181283798_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf1181283798_0"]]] [8 :let "if_let__0" [9 :call "eve.atom/view-read-fn"] [10 :if [11 :var "if_let__0"] [12 :let "h" [13 :var "if_let__0"] [14 :let "epoch" [15 :call "eve.mem/-load-i32" [16 :var "root-r"] [17 :any "op var"]] [18 :any "op call"]]] [19 :let "if_let__0'1" [20 :call "eve.atom/deref-deliver"] [21 :if [22 :var "if_let__0'1"] [23 :let "deliver" [24 :var "if_let__0'1"] [25 :any "op call"]] [26 :var "raw"]]]]]]]
 cost none :any 3
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

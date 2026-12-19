@@ -52,8 +52,9 @@ inline vs.core/prog-h-bind-depth
 inline vs.core/prog-h-hof-apply
 inline vs.core/prog-h-ref-validate
 inline vs.core/prog-h-state-notify
+type 1 [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-cell-first"]]] [:any [:no-summary "vs.core/rt-seqn"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-agent-run" ["a" "f" "args"] [1 :let "held" [2 :any "no-axiom vs.core/rt-accnew"] [3 :let "held0" [4 :any "no-axiom vs.core/rt-var-find"] [5 :let "b0" [6 :any "no-axiom vs.core/rt-thread-base"] [7 :let "d" [8 :any "no-axiom vs.core/prog-h-bind-depth"] [9 :any "op do"]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

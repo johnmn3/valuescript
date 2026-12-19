@@ -2,9 +2,9 @@ vs-record 1
 name clo-70d41f531b88d801
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:e2e95aee3e2677f367db24d338c3a7d2909990e08a3af44ce04a1d79769b3165 956
-module clo-70d41f531b88d801 clo-70d41f531b88d801.wasm sha256:08926cf54e8ad70a807620b153e8f161de157fc2365ee750141a263f7885993b 782 kind=1 cid=clo-70d41f531b88d801 capc=4 argc=4 arity=72
+module clo-70d41f531b88d801 clo-70d41f531b88d801.wasm sha256:e64347911da51ea8d684b7d33a42c166bd949e576e937405e4644a04d8b5053a 917 kind=1 cid=clo-70d41f531b88d801 capc=4 argc=4 arity=72
 leaf clo-70d41f531b88d801 0 "cons"
 leaf clo-70d41f531b88d801 1 "seq-rest"
 leaf clo-70d41f531b88d801 2 "\x01vacohost.core/apply"
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

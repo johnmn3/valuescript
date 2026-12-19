@@ -1,0 +1,9 @@
+vs-record 1
+name clo-8d31adb044643fd5
+source vendor/eve/adapters/crypto/portable/src/eve/net/bignum.cljc
+span sha256:e76833f3561cf55fc8b586c1d976fde3b35d34e0270b55b61bb569536e81c659 496
+module clo-8d31adb044643fd5 clo-8d31adb044643fd5.wasm sha256:cdc95e27d54ff8c70a648ac008270262c174e830af8af15b8b7889b0c2dc104e 607 kind=1 cid=clo-8d31adb044643fd5 capc=2 argc=1 arity=67
+leaf clo-8d31adb044643fd5 0 "clo-5af640e3edc0f3e0"
+leaf clo-8d31adb044643fd5 1 "lazy-seq*"
+layout value collection
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

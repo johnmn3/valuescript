@@ -11,8 +11,9 @@ leaf fn 4 "vs.core/prog--next"
 leaf fn 5 "vs.core/-c2-nth2"
 leaf fn 6 "vs.core/prog-h-rd-post"
 leaf fn 7 "vs.core/rt-passoc"
+type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-map0"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-rd-post-map" ["v"] [1 :loop [["s" [2 :any "no-axiom vs.core/prog--seq"]] ["r" [3 :any "no-axiom vs.core/rt-map0"]]] [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :var "r"] [7 :let "e" [8 :any "no-axiom vs.core/prog--first"] [9 :recur [10 :any "no-axiom vs.core/prog--next"] [11 :any "no-axiom vs.core/rt-passoc"]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

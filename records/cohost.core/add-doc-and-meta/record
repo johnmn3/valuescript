@@ -3,7 +3,7 @@ name cohost.core/add-doc-and-meta
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:295ca6fa82fd497cd5f945e66078766b12345a1bc723e374acacb91346db7a59 322
 order 1000000
-module fn fn.wasm sha256:2028387e6e96597ef68916bc4417babb0a2cf2584c68c431e9c3d37c44c9c323 812 kind=1 arity=69
+module fn fn.wasm sha256:9433e7ef49273d21b826759a86c905beb050a1f0fc0f4fd3c728a278512f2060 905 kind=1 arity=69
 leaf fn 0 "\x01cohost.core\x00alter-meta!"
 leaf fn 1 "list"
 leaf fn 2 "\x01var"
@@ -16,4 +16,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/add-doc-and-meta" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

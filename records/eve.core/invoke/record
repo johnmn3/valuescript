@@ -6,7 +6,7 @@ module meta meta.wasm sha256:3186807a9affd6b23efb2577772ce3477c5d50c0a69d8a535c9
 module fn fn.wasm sha256:5d3c6204cf9ca3e5ee042670e3187c9ff8854f51cccdfb6d1de992721d2cc4d3 512 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:027460bafc58005c66e927bdea6983d3d5e376530b4aa8f1a6bcae58af113e51 474 kind=1 arity=66
 module fn.2 fn.2.wasm sha256:9611a5050dabeb1b35a48c71e45f46569302f362f50a507f846d8a57d337c59e 511 kind=1 arity=67
-module fn.3 fn.3.wasm sha256:494ee401ae7ae13234f0cd6c9246c64ecc23c5b7c5fbe93a1dfca9c3b8288466 587 kind=1 arity=68
+module fn.3 fn.3.wasm sha256:3bcc77c902b441e6c16e5fac8d6947a6f8efa7b39ee9ad54249f6ea429adf3f8 666 kind=1 arity=68
 leaf meta 0 "eve.core/invoke"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.core/invoke" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

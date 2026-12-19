@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/invoke-bodies!
 source src/vs/wasm/encode.vs
 span sha256:d77c9fac3e774ccc696c760bdb7c02a4fbe392ccd72f43bd363d56e3bcb59a03 2924
-module fn fn.wasm sha256:65e0312ecd9864ac267431bbe29068d4765f91c5a3eddea2d592eff69c0a930a 2256 kind=1
+module fn fn.wasm sha256:193f3a5c375b5fa06a40962616bb67eabb7ca972719e6b6f33f84bb52646fab4 2408 kind=1
 leaf fn 0 "less-or-equal"
 leaf fn 1 "values-equal"
 leaf fn 2 "greater-than"
@@ -12,8 +12,13 @@ leaf fn 5 "vs.jit-wasm/-vnth"
 leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-patch-byte"
 leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-length"
 leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-patch5"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-double"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :add :long t4 :long] [:Arith :add :long t5 t6] [:Arith :add :long t6 t7] [:Arith :add t8 :long t5] [:Arith :mul :long t3 t4] [:Arith :mul :long t9 t8] [:Arith :sub t3 :long t9]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-patch5"]]]]]
+typed 0 any,any,any,long>any fn$t0
+typed 1 any,any,any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.encode/invoke-bodies!" ["mb" "positions" "efi" "arity"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

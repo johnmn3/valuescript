@@ -4,10 +4,10 @@ source src/java/nio/file/Files.vs
 span sha256:016bff031dd153dc11fc772f3053127b4637af511a6ec6461830974d8c065727 433
 module fn fn.wasm sha256:53857fdebe41736effbe28347a0f56cb7c0d18ab008ce3892cef6f3fd5cde68c 479 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:da111082708ff8d8dfb19f5de93fc559cf2e7b0799227709bda45789656d88ff 490 kind=1 arity=66
-module fn.2 fn.2.wasm sha256:005fdc34c21e85e3ec81dbdc57c57f383e2e47029d9c04b40b7025fd7a4a6a0e 1752 kind=1 arity=67
+module fn.2 fn.2.wasm sha256:e20e5b320abb7f8ee6dc58d9aba3a54e7cf0560655673315c5c1f2e25e66b495 1752 kind=1 arity=67
 leaf fn 0 "java.nio.file.Files/walk"
 leaf fn.1 0 "java.nio.file.Files/walk"
-leaf fn.2 0 "clo-8e4dbedad9cfdfc9"
+leaf fn.2 0 "clo-be9671748098dab9"
 leaf fn.2 1 "map?"
 leaf fn.2 2 "sun.nio.fs.UnixPath"
 leaf fn.2 3 "\x02:vs-type"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.nio.file.Files/walk" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

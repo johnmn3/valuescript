@@ -5,8 +5,9 @@ span sha256:d2f46662f02f4bd6d7e5e68a14b2a4e052276adeaec7b441a4170e3398e27112 138
 module fn fn.wasm sha256:8488d0b1886ea0db55e40834d53ac5dd388107ba121a4d53cdaa783a8802dd1e 739 kind=1
 leaf fn 0 "--vs-dialect"
 leaf fn 1 "values-equal"
+type 1 [:all [t0] [] [:fn [[t0] [:or :boolean :nil]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/dialect-directive?" ["head"] [1 :let "and__0" [2 :any "no-axiom reader-symbol?"] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom nil?"] [7 :if [8 :var "and__1"] [9 :any "no-axiom ="] [10 :var "and__1"]]] [11 :var "and__0"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

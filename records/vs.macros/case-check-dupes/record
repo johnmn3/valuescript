@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.macros/case-check-dupes" ["clauses" "np"] [1 :loop [["i" [2 :const 0]] ["seen" [3 :call "vs.macros/-vec0"]]] [4 :if [5 :any "no-axiom <"] [6 :let "t" [7 :call "vs.macros/-fnth" [8 :var "clauses"] [9 :var "i"]] [10 :recur [11 :any "no-axiom +"] [12 :if [13 :call "vs.form-runtime/isList" [14 :var "t"]] [15 :let "m" [16 :call "vs.form-runtime/formCount" [17 :var "t"]] [18 :loop [["j" [19 :const 0]] ["s2" [20 :var "seen"]]] [21 :if [22 :any "no-axiom <"] [23 :recur [24 :any "no-axiom +"] [25 :call "vs.macros/case-see" [26 :var "s2"] [27 :call "vs.macros/-fnth" [28 :var "t"] [29 :var "j"]]]] [30 :var "s2"]]]] [31 :call "vs.macros/case-see" [32 :var "seen"] [33 :var "t"]]]]] [34 :var "seen"]]]]
 cost none :callee 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

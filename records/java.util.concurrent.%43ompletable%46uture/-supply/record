@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.util.concurrent.CompletableFuture/-supply" ["s"] [1 :if [2 :let "and__0" [3 :any "no-axiom not"] [4 :if [5 :var "and__0"] [6 :let "and__1" [7 :call "java.util.AbstractCollection/-shim?" [8 :var "s"]] [9 :if [10 :var "and__1"] [11 :call "java.util.AbstractCollection/-has-method?" [12 :var "s"] [13 :const :other]] [14 :var "and__1"]]] [15 :var "and__0"]]] [16 :call "vs.interop/invoke" [17 :var "s"] [18 :const :other]] [19 :call "java.util.concurrent.FutureTask/-call-task" [20 :var "s"]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-state-guarded-apply
 source src/vs/core.vs
 span sha256:d1ac937e847e45811b05a66770e6f6b5b38ec59db45584f5162aea4655578fea 471
-module fn fn.wasm sha256:7084603e59c3c447aaded4fd93569b1a3f236e7d27845d284b2539bd19d50c38 1442 kind=1
+module fn fn.wasm sha256:e5f18c3ca1a9fce11d2ebeb9adc1c1243b818a771b15a3145d9cffd5a07dbe52 1195 kind=1
 module clo-b0e5ef6cb8690b3a clo-b0e5ef6cb8690b3a.wasm sha256:4e0352dfb2881c83f020bc13ab3ec9bc5263978b2c6e891015c916f4e93c6076 804 kind=1 cid=clo-b0e5ef6cb8690b3a capc=3 argc=0
 leaf fn 0 "vs.core/rt-try1"
 leaf fn 1 "vs.core/rt-swap-add2"
@@ -19,9 +19,9 @@ leaf clo-b0e5ef6cb8690b3a 3 "vs.core/prog--cons"
 leaf clo-b0e5ef6cb8690b3a 4 "vs.core/prog-h-hof-lzapply"
 leaf clo-b0e5ef6cb8690b3a 5 "vs.core/prog-h-hof-apply-eager"
 inline vs.core/prog-h-hof-apply
-typed 0 any,any,any,any,long>any fn$t0
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-var-root"]] [:any [:no-summary "vs.core/rt-vslice"]] [:any [:no-summary "vs.core/rt-nil"]] :long] [:any [:no-summary "vs.core/rt-try1"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-state-guarded-apply" ["f" "old" "x" "y" "n"] [1 :let "k" [2 :any "no-axiom vs.core/num-long"] [3 :if [4 :any "no-axiom vs.core/num-equals"] [5 :any "no-axiom vs.core/rt-try1"] [6 :if [7 :any "no-axiom vs.core/num-equals"] [8 :let "s" [9 :any "no-axiom vs.core/rt-swap-add2"] [10 :if [11 :any "no-axiom vs.core/rt-nil?"] [12 :any "no-axiom vs.core/rt-try2"] [13 :var "s"]]] [14 :if [15 :any "no-axiom vs.core/num-equals"] [16 :any "no-axiom vs.core/rt-try3"] [17 :any "no-axiom vs.core/rt-try0"]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

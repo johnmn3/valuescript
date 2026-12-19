@@ -2,14 +2,13 @@ vs-record 1
 name vs.analyzer/par-light-kids?
 source src/vs/analyzer.vs
 span sha256:87bd33b93e48a1dd26618f5e00878826e2aa2909e06a10d3bbee73e735546384 176
-module fn fn.wasm sha256:ab2293c10bcad9276c977a53e36c3b63341dfb4ef66c594a5e4cb510cdc62458 875 kind=1
+module fn fn.wasm sha256:63535f6b7c5156de4e60e59fafdef20399120405f5d8dd05fcff7e5ca067e74e 786 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/par-light-form?"
-leaf fn 3 "vs.core/rt-lng-bits"
-typed 0 any,long,any,any>any fn$t0
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] :long [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/par-light-kids?" ["f" "from" "locals" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :var "from"]]] [5 :if [6 :any "no-axiom <"] [7 :if [8 :call "vs.analyzer/par-light-form?" [9 :any "no-axiom form-nth"] [10 :var "locals"] [11 :var "ns"]] [12 :recur [13 :any "no-axiom +"]] [14 :const :other]] [15 :const :other]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

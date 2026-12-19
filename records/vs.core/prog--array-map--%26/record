@@ -4,8 +4,9 @@ source src/vs/core.vs
 span sha256:7673aa8f89e2b7537ce1fd714da29d91791400f95e3af1149857918daed9608d 52
 module fn fn.wasm sha256:3a5844130ba6cedf50e0b557010db33fb91f01b7402953a5d21a36fe55a9cfb3 370 kind=1
 leaf fn 0 "vs.core/prog-h-kv-zip"
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/rt-array-zipmap"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--array-map--&" ["v"] [1 :any "no-axiom vs.core/prog-h-kv-zip"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

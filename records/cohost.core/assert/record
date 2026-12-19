@@ -4,7 +4,7 @@ source vendor/cohost-core/src/cohost/core.vs
 span sha256:8aa40a9c0e81064487cb9649cbd737a6f206eeda0be84830e3faab2bf91e0615 742
 order 1000000
 module fn fn.wasm sha256:d043c22f6a109469d468ceb27cdbb48707bea6465fa14084f712ab624dfb7a07 999 kind=1 arity=67
-module fn.1 fn.1.wasm sha256:686a890d89064a1597284c24132fe05f134f0e2f393f25c72546f279e097dfb9 1092 kind=1 arity=68
+module fn.1 fn.1.wasm sha256:a072629f268399f85773988eebe8e2602cdf76ef39447a15c7f0e1ad121407c7 1171 kind=1 arity=68
 leaf fn 0 "cohost.core/*assert*"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x01cohost.core\x00when-not"
@@ -36,4 +36,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/assert" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

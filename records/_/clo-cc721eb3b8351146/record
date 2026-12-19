@@ -2,7 +2,7 @@ vs-record 1
 name clo-cc721eb3b8351146
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
-module clo-cc721eb3b8351146 clo-cc721eb3b8351146.wasm sha256:1249210d46f2f2c298cc808760e42b3ea247ccb048548e4e877644da9878039c 4311 kind=1 cid=clo-cc721eb3b8351146 capc=0 argc=4 arity=68
+module clo-cc721eb3b8351146 clo-cc721eb3b8351146.wasm sha256:dcfd38f312852b4ca00d5bb60f5d530a756300747ca34cc2f8156b3f9517ba3c 4390 kind=1 cid=clo-cc721eb3b8351146 capc=0 argc=4 arity=68
 leaf clo-cc721eb3b8351146 0 "seq"
 leaf clo-cc721eb3b8351146 1 "first"
 leaf clo-cc721eb3b8351146 2 "next"
@@ -35,4 +35,4 @@ leaf clo-cc721eb3b8351146 28 "clo-cc721eb3b8351146"
 leaf clo-cc721eb3b8351146 29 "cohost.core/assoc"
 leaf clo-cc721eb3b8351146 30 "cohost.core/apply"
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

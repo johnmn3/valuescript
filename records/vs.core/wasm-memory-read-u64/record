@@ -11,10 +11,11 @@ leaf fn 4 "vs.core/num-addp"
 leaf fn 5 "vs.core/rt-lng-bits"
 leaf fn 6 "vs.core/num-double"
 inline vs.core/wasm-mem-two64
+type 1 [:all [t0 t1] [[:Arith :add [:any :call-any] t0 t1]] [:fn [[[:any :recursive-type] t0] [:any [:no-summary "mmap/i64"]]]]]
 typed 0 any,long>any fn$t0
 typed 1 any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/wasm-memory-read-u64" ["mem" "off"] [1 :let "v" [2 :call "mmap/i64" [3 :any "no-axiom +"]] [4 :if [5 :any "no-axiom vs.core/num-neg?"] [6 :any "no-axiom vs.core/num-addp"] [7 :var "v"]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

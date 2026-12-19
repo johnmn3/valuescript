@@ -4,7 +4,7 @@ source src/clojure/lang/LineNumberingPushbackReader.vs
 span sha256:212c78c4bb4748f694c754418b7b5b84d6622f8e8e576234542a2449f154c9f1 362
 module fn fn.wasm sha256:ea12bf27fb4e6f993e861f319d464a6285e0ba149d7cfa4584bd8ba7fba0bcd6 1366 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:70555dd8d8dd486a53ea9b50931e90416bc9c33b0c69a7a319f12679f4b1657f 486 kind=1 arity=66
-module fn.2 fn.2.wasm sha256:ebe7f5c40cd464dc69bb99f28e59078d21617d3072e45f5422b2c74b0e5c9c89 599 kind=1 arity=68
+module fn.2 fn.2.wasm sha256:e441a2f9a92ddfc1fb13df90ae3bb278bbd2db54a798403e59f16f1c0b8e1b1e 678 kind=1 arity=68
 leaf fn 0 "\x02:st"
 leaf fn 1 "get"
 leaf fn 2 "deref"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "clojure.lang.LineNumberingPushbackReader/-read" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

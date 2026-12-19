@@ -5,8 +5,8 @@ span sha256:985cb8309cea22b64cd80cb45bceae79392b94703fcb177da7ef401660978cc5 65
 order 1000000
 module fn fn.wasm sha256:3bf5a0815b9bae9a8fba945e288f4fad12b98c6c869931d8e48823172df02d1d 542 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:eb94d41ad50c6f1f58ae30899b4e87a211476ffa0597033ac88832f88ab10c37 579 kind=1 arity=67
-module fn.2 fn.2.wasm sha256:7ef797db2f701f4fae9d0592af6c52085693a84871a6f939cae6c525b19f0fc8 668 kind=1 arity=68
-module fn.3 fn.3.wasm sha256:00f5a044a46e330250c39422459d9c64e69b2ebcd42726e03c6b328ca65529af 695 kind=1 arity=69
+module fn.2 fn.2.wasm sha256:c996acaf7996c9730dd6523f6c2eb742588f4c0b0a8b128b23d30bb9b281ce64 747 kind=1 arity=68
+module fn.3 fn.3.wasm sha256:ba4399dff07923a1b8a1ceaf885ef1d843fb0a1163d1d909ba78a6c4529f5afc 788 kind=1 arity=69
 leaf fn 0 "eve.core/ISwap--vs-t--swap!"
 leaf fn 1 "vs.core/rt-ptc-fn"
 leaf fn.1 0 "eve.core/ISwap--vs-t--swap!"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.core/-swap!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

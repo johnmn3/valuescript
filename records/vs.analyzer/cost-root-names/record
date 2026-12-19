@@ -15,8 +15,9 @@ leaf fn 8 "str"
 leaf fn 9 "conj"
 leaf fn 10 "vs.core/rt-supersede"
 inline vs.analyzer/ty-qualify
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0] [:vec :string]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/cost-root-names" ["node" "nsc"] [1 :let "ds" [2 :call "vs.analyzer/ty-root-defs" [3 :var "node"] [4 :op "vector" []]] [5 :loop [["i" [6 :const 0]] ["a" [7 :op "vector" []]]] [8 :if [9 :any "no-axiom <"] [10 :recur [11 :any "no-axiom +"] [12 :any "conj-receiver"]] [13 :var "a"]]]]]
+cost cir [0 :defn "vs.analyzer/cost-root-names" ["node" "nsc"] [1 :let "ds" [2 :call "vs.analyzer/ty-root-defs" [3 :var "node"] [4 :op "vector" []]] [5 :loop [["i" [6 :const 0]] ["a" [7 :op "vector" []]]] [8 :if [9 :any "no-axiom <"] [10 :recur [11 :any "no-axiom +"] [12 :op "conj" ["any" "any"] [13 :var "a"] [14 :call "vs.analyzer/ty-qualify" [15 :any "op interop-prop"] [16 :var "nsc"]]]] [17 :var "a"]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

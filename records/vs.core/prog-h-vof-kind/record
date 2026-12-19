@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-vof-kind
 source src/vs/core.vs
 span sha256:6f1140a8ac4e3ee2c8bd2dd990baeedfdd338587c6f8af06f782e20331063cdd 284
-module fn fn.wasm sha256:8d558908fc8af3e4424bf97274ceae4cde96f14677b05b8d9f5281d6592bebe9 1448 kind=1
+module fn fn.wasm sha256:77d4bd917a6a75878e8d720a609685feb5766e98befaef26d816b2b90bc49743 1473 kind=1
 leaf fn 0 "\x02:byte"
 leaf fn 1 "values-equal"
 leaf fn 2 "\x02:short"
@@ -22,8 +22,10 @@ leaf fn 15 "vs.core/rt-passoc"
 leaf fn 16 "\x02:message"
 leaf fn 17 "throw-error"
 inline vs.core/prog-h-throwable
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-ssub"]]] :long]]
+typed 0 any>long fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-vof-kind" ["t"] [1 :if [2 :any "no-axiom ="] [3 :const 1] [4 :if [5 :any "no-axiom ="] [6 :const 2] [7 :if [8 :any "no-axiom ="] [9 :const 3] [10 :if [11 :any "no-axiom ="] [12 :const 4] [13 :if [14 :any "no-axiom ="] [15 :const 5] [16 :if [17 :any "no-axiom ="] [18 :const 6] [19 :if [20 :any "no-axiom ="] [21 :const 7] [22 :if [23 :any "no-axiom ="] [24 :const 8] [25 :any "op throw"]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

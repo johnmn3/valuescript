@@ -3,7 +3,7 @@ name eve.thread.pool/Pool--vs-new-ext
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:4ad6b2c611cb25e399a41a96ed3618c436ef99ee86afb6b8f242a5cbd4778771 54
 order 1000000
-module fn fn.wasm sha256:0c0985b84bed080e1ce13151605ac1e372a4e16b4bc6acf1e2819c5fb59ce3ef 973 kind=1 arity=71 rest=1
+module fn fn.wasm sha256:bf91ac45ad81fd07124efa22fdc4d05f7e9d81ac61339b9390566677600295ac 1094 kind=1 arity=71 rest=1
 leaf fn 0 "nth"
 leaf fn 1 "eve.thread.pool/Pool--vs-shape"
 leaf fn 2 "lookup-value"
@@ -15,4 +15,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.pool/Pool--vs-new-ext" ["name" "kind" "mode" "size" "cell" "state" "opts" "m__vsrec" "e__vsrec"] [1 :any "no-axiom vs.core/prog-h-rec-ext"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

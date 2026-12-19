@@ -5,8 +5,9 @@ span sha256:6573d7969d6e410218b9d239dd25fa7c7d861968811aa506851ce5e637944ef3 57
 module fn fn.wasm sha256:61afa1c7fdede4ecbdf3baee583ed50f7b15b17e97477d7a236e3df8c64d17f6 369 kind=1
 leaf fn 0 "clojure.core"
 leaf fn 1 "vs.reader-host/sym"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader-host/sym"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/zh-sym" ["nm"] [1 :call "vs.reader-host/sym" [2 :var "nm"] [3 :const :other]]]
 cost none :callee 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

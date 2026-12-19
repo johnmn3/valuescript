@@ -3,7 +3,7 @@ name vaclojure.java.io/file
 source src/clojure/java/io.vs
 span sha256:da449c7e9f32fb5a62e98b32ecaa2e4c9d3bd045295cc3c729d88fabfe39c087 606
 order 1
-module fn fn.wasm sha256:629a370ff1a1b8445a0d34a6777accc6ddefac4c36bf45e0621622dad7814872 700 kind=1 arity=68
+module fn fn.wasm sha256:8bb8f02cbbdab1e8eb21765f626b70f9af5b4a40b7a3f28246bd15841a4b62d6 779 kind=1 arity=68
 leaf fn 0 "clo-5f27be7eb9dec69e"
 leaf fn 1 "clojure.java.io/file"
 leaf fn 2 "reduce"
@@ -11,4 +11,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "clojure.java.io/file" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

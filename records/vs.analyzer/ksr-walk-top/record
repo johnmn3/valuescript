@@ -10,8 +10,9 @@ leaf fn 3 "vs.analyzer/ksr-temps"
 leaf fn 4 "vs.analyzer/reader-accum-new"
 leaf fn 5 "vs.analyzer/make-vector"
 leaf fn 6 "vs.analyzer/ksr-walk"
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0] [:any [:no-summary "form-nth"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ksr-walk-top" ["form" "ns"] [1 :any "op do"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

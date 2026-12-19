@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/ks-ptr!
 source src/vs/wasm/encode.vs
 span sha256:fed3b537935c4c8bfce37db20ac7bf9672a613f223c2f428303c17a494f6f131 396
-module fn fn.wasm sha256:36f3e4015f5ae89e55943f5087c8d054fe103f8749eb869e8655580b0298384b 942 kind=1
+module fn fn.wasm sha256:7a3403c2951ef1f66f43e79f089983b09a4961cb71f39a8c484a7e673e53494d 1005 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "\x02:i32"
 leaf fn 2 "vs.wasm.encode/enc!"
@@ -11,11 +11,14 @@ leaf fn 4 "vs.wasm.encode/mem-opt"
 leaf fn 5 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 6 "vs.jit.wasm-builder/wasm-buffer-sleb"
 leaf fn 7 "vs.core/rt-lng-bits"
+leaf fn 8 "vs.core/num-double"
 inline vs.wasm.encode/b!
 inline vs.wasm.encode/st-mb
+type 1 [:all [t0] [] [:fn [[t0 :string :long [:any [:no-summary "vs.compiler-utils/form-conj"]]] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
 typed 0 any,any,long,any>any fn$t0
+typed 1 any,any,double,any>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.encode/ks-ptr!" ["st" "form" "n" "labels"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

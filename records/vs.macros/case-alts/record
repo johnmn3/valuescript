@@ -18,4 +18,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.macros/case-alts" ["tmp" "test"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "test"]] [4 :loop [["j" [5 :const 0]] ["alts" [6 :call "vs.macros/-vec0"]]] [7 :if [8 :any "no-axiom <"] [9 :recur [10 :any "no-axiom +"] [11 :call "vs.macros/-form-conj" [12 :var "alts"] [13 :call "vs.macros/case-eq" [14 :var "tmp"] [15 :call "vs.macros/-fnth" [16 :var "test"] [17 :var "j"]]]]] [18 :var "alts"]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

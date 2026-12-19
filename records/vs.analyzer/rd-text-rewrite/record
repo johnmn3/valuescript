@@ -54,8 +54,9 @@ inline vs.analyzer/rd-earlier-reads?
 inline vs.analyzer/rd-name-ok?
 inline vs.analyzer/rd-record!
 inline vs.analyzer/rd-trace!
+type 1 [:all [t0 t1 t2] [[:Join :nil t0 t2]] [:fn [[t0 [:or :nil t1]] t2]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/rd-text-rewrite" ["form" "ns"] [1 :let "tnm" [2 :any "no-axiom reader-symbol-name"] [3 :if [4 :if [5 :call "vs.analyzer-scope/nsc-defs-has?" [6 :var "ns"] [7 :var "tnm"]] [8 :const :other] [9 :if [10 :call "vs.analyzer/rd-binders-ok?" [11 :var "ns"]] [12 :call "vs.analyzer/rd-earlier-reads?" [13 :var "tnm"]] [14 :const :other]]] [15 :any "op do"] [16 :any "op do"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

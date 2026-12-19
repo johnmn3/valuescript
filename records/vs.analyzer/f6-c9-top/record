@@ -9,8 +9,9 @@ leaf fn 2 "vs.analyzer/agg-emit-names-ok?"
 leaf fn 3 "vs.analyzer/f6-direct-top"
 leaf fn 4 "js-nth"
 inline vs.analyzer/f1-locals0
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0]] [:any [:no-summary "form-nth"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/f6-c9-top" ["form" "ns"] [1 :if [2 :call "vs.analyzer/agg-emit-names-ok?" [3 :call "vs.analyzer/f1-locals0"] [4 :var "ns"]] [5 :any "no-axiom form-nth"] [6 :var "form"]]]
 cost none :callee 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

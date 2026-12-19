@@ -5,8 +5,9 @@ span sha256:0d1df09a2c5919e212f754ccdd700a9d93e5f73ee75a78cef8a4d159f261c9b4 134
 module fn fn.wasm sha256:2a55c9ab4c9cdbcfdbd5c91095efa36c38e833411c73e363db8d13f197e390d0 647 kind=1
 leaf fn 0 "vs.analyzer/cljs-core-name"
 leaf fn 1 "vs.analyzer/__vs-internId"
+type 1 [:all [t0 t1 t2] [[:Join :string t1 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-var-node"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/cljs-core-var-node" ["ns" "nm"] [1 :let "cv" [2 :call "vs.analyzer/cljs-core-name" [3 :var "ns"] [4 :var "nm"]] [5 :let "v" [6 :if [7 :var "cv"] [8 :var "cv"] [9 :var "nm"]] [10 :call "vs.analyzer/make-var-node" [11 :call "vs.analyzer/__vs-internId" [12 :var "v"]] [13 :var "v"]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

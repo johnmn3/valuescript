@@ -2,10 +2,10 @@ vs-record 1
 name clo-e5f3dee2c19d8bac
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:1d13ae4e37fd7e55161c298ed9da811427078423d5485e50b7fef93b36134f6e 1037
-module clo-e5f3dee2c19d8bac clo-e5f3dee2c19d8bac.wasm sha256:ec2131f1fa17021fdafecae7dd581a6cdc11960e8cc608b41b341a8a479a6971 972 kind=1 cid=clo-e5f3dee2c19d8bac capc=3 argc=1 arity=68
+module clo-e5f3dee2c19d8bac clo-e5f3dee2c19d8bac.wasm sha256:c106536a50b1009ab1541bfd716e21ba5d7d489f20fbb8108c82277aa127fe07 1051 kind=1 cid=clo-e5f3dee2c19d8bac capc=3 argc=1 arity=68
 leaf clo-e5f3dee2c19d8bac 0 "identical?"
 leaf clo-e5f3dee2c19d8bac 1 "\x02:table"
 leaf clo-e5f3dee2c19d8bac 2 "vs.core/rt-vec-lit"
 leaf clo-e5f3dee2c19d8bac 3 "assoc-in"
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

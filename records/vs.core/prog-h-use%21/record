@@ -39,8 +39,9 @@ leaf clo-2dda9e76e5dabba1 3 "/"
 leaf clo-2dda9e76e5dabba1 4 "vs.core/rt-scat"
 leaf clo-2dda9e76e5dabba1 5 "vs.core/rt-passoc"
 inline vs.core/prog-h-ns-get
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "vs.core/rt-struct-shape"]] [:any [:no-summary "vs.core/rt-struct-shape"]] t0 t1] [:any [:no-summary "vs.core/rt-nil"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-use!" ["cur" "target" "onlys" "excludes"] [1 :let "im" [2 :any "no-axiom vs.core/prog-h-ns-get"] [3 :let "it" [4 :any "no-axiom vs.core/rt-items"] [5 :let "n" [6 :any "no-axiom vs.core/rt-state-fcount"] [7 :let "os" [8 :any "no-axiom vs.core/rt-cs-split"] [9 :let "on" [10 :any "no-axiom vs.core/rt-vcount"] [11 :let "xs" [12 :any "no-axiom vs.core/rt-cs-split"] [13 :let "xn" [14 :any "no-axiom vs.core/rt-vcount"] [15 :let "in-text?" [16 :fn []] [17 :let "keep?" [18 :fn []] [19 :any "op do"]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

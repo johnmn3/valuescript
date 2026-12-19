@@ -5,8 +5,9 @@ span sha256:2bc8905dbd86398c73affca5549aa55e679cc27d4d7fc0db7719aa65199a4e66 97
 module fn fn.wasm sha256:6bc4b38a675af4d6c4e6b064070a1781e633574e9efdcb276ce97824302ee678 401 kind=1
 leaf fn 0 "vs.compiler-utils/dsl-list0"
 leaf fn 1 "vs.compiler-utils/form-nth-or"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/form-nth-or"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.encode/st-tagps" ["st"] [1 :call "vs.compiler-utils/form-nth-or" [2 :var "st"] [3 :const 7] [4 :call "vs.compiler-utils/dsl-list0"]]]
 cost none :callee 4
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

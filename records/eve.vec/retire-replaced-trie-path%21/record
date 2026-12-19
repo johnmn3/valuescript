@@ -3,8 +3,8 @@ name eve.vec/retire-replaced-trie-path!
 source vendor/eve/src/eve/vec.cljc
 span sha256:d738c927ae45df3f67b59f11003141f972cf9ecadd18ead7c3ed2df7a3e1addd 1364
 module meta meta.wasm sha256:2030ea8702bb11d7181762e2074eea95bd56a02191671632373ecc3e8f8f5dae 1296 kind=0
-module fn fn.wasm sha256:991948c56c1bab05cba5d7e3f42ac876e791da5833f174600d41ad5c6fbea45f 646 kind=1 arity=69
-module fn.1 fn.1.wasm sha256:50f62d329465d8cb0578a5168c1c7a61b6461b4834f59d317d62791edcd02366 5394 kind=1 arity=70
+module fn fn.wasm sha256:8c20a97c9c470d1b79e2b8b0a5a3817747bf299c1a3aed5467dbee9efdb67d52 739 kind=1 arity=69
+module fn.1 fn.1.wasm sha256:144d99c6ad007e7082a3bf562a542cd86f17d77ebf63ba5d8eff4ada51c4f270 5501 kind=1 arity=70
 leaf meta 0 "eve.vec/retire-replaced-trie-path!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -56,4 +56,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/retire-replaced-trie-path!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

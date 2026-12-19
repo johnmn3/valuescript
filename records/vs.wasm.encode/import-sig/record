@@ -18,8 +18,9 @@ inline vs.wasm.encode/fidx
 inline vs.wasm.encode/fnth
 inline vs.wasm.encode/kwv
 inline vs.wasm.encode/vec-of
+type 1 [:all [t0] [] [:fn [[t0] [:tuple [:vec [:any [:no-summary "vs.form-runtime/formNth"]]] [:any [:no-summary "vs.core/rt-kw-text"]]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.encode/import-sig" ["x"] [1 :let "i" [2 :call "vs.wasm.encode/fidx" [3 :var "x"] [4 :const :other]] [5 :let "r" [6 :if [7 :any "no-axiom >="] [8 :call "vs.wasm.encode/fnth" [9 :var "x"] [10 :any "no-axiom inc"]] [11 :const :other]] [12 :any "vector-items"]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

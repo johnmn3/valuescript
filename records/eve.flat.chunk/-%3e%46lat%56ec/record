@@ -4,7 +4,7 @@ source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:f1d730bb6cd9ca1f30e6d4b3f4b1b7dc30e6abf6709261e93201fb82f8165984 236
 module value value.wasm sha256:e0f8b2822e1d3420924f41c458e4ce30b32f68c98817858654c81f6e3b0c7134 519 kind=2
 module meta meta.wasm sha256:8dbc87b0abc7d817916a7e97e081bdbf24c2a5b9a4e95ec7a81d2c9f9b7c0648 700 kind=0
-module fn fn.wasm sha256:9af548b5d71294edddbea30f9b6fea0c48adbd2ea3a2a40b6e952643a77cb8e9 832 kind=1 arity=69
+module fn fn.wasm sha256:d73274240c161e83c0721990fb22bf08c092ce152de4dc8782e6aa1124482e56 925 kind=1 arity=69
 leaf value 0 "eve.flat.chunk/->FlatVec"
 leaf value 1 "vs.core/rt-var-of-fn"
 leaf value 2 "vs.core/rt-var-root"
@@ -35,4 +35,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/->FlatVec" ["ctx" "off" "mm" "_h" "_d"] [1 :call "eve.flat.chunk/FlatVec--vs-new" [2 :var "ctx"] [3 :var "off"] [4 :var "mm"] [5 :var "_h"] [6 :var "_d"]]]
 cost none :callee 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

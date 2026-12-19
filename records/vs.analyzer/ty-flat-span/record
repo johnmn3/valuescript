@@ -5,8 +5,9 @@ span sha256:33359ea2e19d6beb3fa5cc0aa783342292b811d20c8e44b2678fcd4adfbd932b 171
 module fn fn.wasm sha256:90c9c51eb0ce08afc0d649dc8fa96f811865d92afdf565ac162e2cc4080e8c0f 651 kind=1
 leaf fn 0 "count"
 leaf fn 1 "nth"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t2 t2 t3] [:Counted t0] [:Join :long t4 t1] [:Join t3 t1 t4] [:Seqable t0 t5] [:Seqable t5 t2]] [:fn [[t0] t1]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-flat-span" ["fl"] [1 :loop [["i" [2 :const 0]] ["m" [3 :const 0]]] [4 :if [5 :any "no-axiom <"] [6 :let "e" [7 :any "no-axiom nth"] [8 :let "s" [9 :any "no-axiom +"] [10 :recur [11 :any "no-axiom +"] [12 :if [13 :any "no-axiom >"] [14 :var "s"] [15 :var "m"]]]]] [16 :var "m"]]]]
 cost none :any 5
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

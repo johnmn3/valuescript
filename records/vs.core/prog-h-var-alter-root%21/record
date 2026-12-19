@@ -2,11 +2,12 @@ vs-record 1
 name vs.core/prog-h-var-alter-root!
 source src/vs/core.vs
 span sha256:02f2386a251d41d7601a48ff156a83c5342ed15a17d9bd8eed19112bc1f85962 79
-module fn fn.wasm sha256:36c6adab5c72dd4dec1e44e99187ffc2bc78728dbc4d2d726a6a0bb9b4a87096 412 kind=1
+module fn fn.wasm sha256:498a812ff85df5af2ba0081bf46af500a11e34e0761d583e1dcd34e099a931f2 387 kind=1
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-var-swap!"
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-vslice"]]] [:any [:no-summary "vs.core/rt-rethrow"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-var-alter-root!" ["v" "f" "args"] [1 :any "no-axiom vs.core/prog-h-var-swap!"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

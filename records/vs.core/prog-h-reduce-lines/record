@@ -20,8 +20,9 @@ leaf fn 13 "vs.core/rt-kroot?"
 leaf fn 14 "vs.core/num-long"
 inline vs.core/prog-h-lines-next
 inline vs.core/prog-h-reduced?
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] [:any [:no-summary "vs.core/rt-call0"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-reduce-lines" ["f" "init" "c" "seeded"] [1 :let "r" [2 :any "no-axiom vs.core/frame-slot-offset"] [3 :let "b" [4 :any "no-axiom vs.core/frame-slot-offset"] [5 :let "l0" [6 :if [7 :var "seeded"] [8 :any "no-axiom vs.core/rt-nil"] [9 :any "no-axiom vs.core/prog-h-lines-next"]] [10 :if [11 :if [12 :var "seeded"] [13 :const :other] [14 :any "no-axiom vs.core/rt-nil?"]] [15 :any "no-axiom vs.core/rt-call0"] [16 :loop [["acc" [17 :if [18 :var "seeded"] [19 :var "init"] [20 :var "l0"]]]] [21 :let "l" [22 :any "no-axiom vs.core/prog-h-lines-next"] [23 :if [24 :any "no-axiom vs.core/rt-nil?"] [25 :var "acc"] [26 :let "x" [27 :any "no-axiom vs.core/rt-call2"] [28 :if [29 :any "no-axiom vs.core/prog-h-reduced?"] [30 :any "no-axiom vs.core/frame-slot-offset"] [31 :recur [32 :var "x"]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

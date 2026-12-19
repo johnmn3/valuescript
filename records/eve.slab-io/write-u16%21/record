@@ -3,7 +3,7 @@ name eve.slab-io/write-u16!
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:0fbe21f702477eb72a0c4f4a75932527fae5a6f8f7328b04c1beba31c60238a6 163
 module meta meta.wasm sha256:647c515ac71029a490d48a48a91223e8288c6f162359950064fa970b216caa2e 775 kind=0
-module fn fn.wasm sha256:8a1bdcea2a766ea3a4c75e6b6383e5e17a966297e25a795d7c8b68a33dcb5ce6 2592 kind=1 arity=68
+module fn fn.wasm sha256:16dcff2310746d1cb6475e05d73df44ca10826b9d71262986885b22d3ae7978e 2671 kind=1 arity=68
 leaf meta 0 "eve.slab-io/write-u16!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -33,4 +33,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.slab-io/write-u16!" ["s" "off" "f" "v"] [1 :if [2 :any "no-axiom number?"] [3 :any "op do"] [4 :call "eve.deftype-proto.alloc/-sio-write-u16!" [5 :var "s"] [6 :var "off"] [7 :var "f"] [8 :var "v"]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

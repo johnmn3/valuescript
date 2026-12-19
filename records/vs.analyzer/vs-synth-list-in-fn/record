@@ -28,8 +28,9 @@ leaf fn 21 "vs.analyzer/accumulator-5"
 leaf fn 22 "vs.analyzer/accumulator-3"
 leaf fn 23 "defn"
 inline vs.analyzer/vs-list-write-fn
+type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[[:fn [[[:any [:no-summary "vs.analyzer/reader-accum-push"]]] t0]] [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-push"]]] t1]] [:fn [[:string] t2]] t3 t4 t5] t0]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/vs-synth-list-in-fn" ["mk-list" "mk-vec" "sym-fn" "f" "inst-getter" "item-type"] [1 :let "a0" [2 :any "op call"] [3 :let "inst" [4 :any "op call"] [5 :let "mem" [6 :any "op call"] [7 :let "in-ptr" [8 :any "op call"] [9 :let "in-cnt" [10 :any "op call"] [11 :let "write-fn" [12 :call "vs.analyzer/vs-list-write-fn" [13 :var "item-type"]] [14 :let "binds" [15 :any "op call"] [16 :let "body" [17 :any "op call"] [18 :any "op call"]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

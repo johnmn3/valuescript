@@ -2,7 +2,7 @@ vs-record 1
 name clo-3e2ece73474086fa
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:5976f02fa08f46974e189bed1d5f0ddceebd9259aaf8c4cd0c2ef5b207295bd1 658
-module clo-3e2ece73474086fa clo-3e2ece73474086fa.wasm sha256:7a73951f5d65293c329da835cc946e9c5f9ece3040ea4877c0fed0609bfc6ca7 2759 kind=1 cid=clo-3e2ece73474086fa capc=3 argc=2 arity=69
+module clo-3e2ece73474086fa clo-3e2ece73474086fa.wasm sha256:c1f2f6bb0685234096f3dd9fe4cf88bd010924a3a6599c73b18a91d3b63741e4 2852 kind=1 cid=clo-3e2ece73474086fa capc=3 argc=2 arity=69
 leaf clo-3e2ece73474086fa 0 "\x02:cohost/kind"
 leaf clo-3e2ece73474086fa 1 "vs.core/rt-get-door"
 leaf clo-3e2ece73474086fa 2 "vs.core/prog--get--2"
@@ -33,4 +33,4 @@ leaf clo-3e2ece73474086fa 26 "vs.core/prog--str--2"
 leaf clo-3e2ece73474086fa 27 "\x02:capability"
 leaf clo-3e2ece73474086fa 28 "vs.core/rt-vec-lit"
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

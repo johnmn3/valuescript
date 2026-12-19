@@ -25,8 +25,9 @@ leaf fn 18 "throw-error"
 leaf fn 19 "vs.core/rt-call2"
 inline vs.core/-atom-or-volatile?
 inline vs.core/prog-h-iatom-reset-vals
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-rethrow"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--reset-vals!--2" ["a" "v"] [1 :if [2 :any "no-axiom vs.core/-atom-or-volatile?"] [3 :let "e" [4 :any "no-axiom vs.core/rt-epoch-pin"] [5 :let "r" [6 :any "no-axiom vs.core/rt-try2"] [7 :any "op do"]]] [8 :any "no-axiom vs.core/prog-h-iatom-reset-vals"]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

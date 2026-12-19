@@ -17,8 +17,9 @@ leaf clo-49733a9e48aa9dc2 1 "vs.core/prog--rest"
 leaf clo-49733a9e48aa9dc2 2 "vs.core/prog--concat--2"
 leaf clo-49733a9e48aa9dc2 3 "vs.core/prog-h-fileseq-step"
 inline vs.core/lazy-cell
+type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-nil"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-fileseq-step" ["pending"] [1 :let "s" [2 :any "no-axiom vs.core/prog--seq"] [3 :if [4 :any "no-axiom vs.core/rt-nil?"] [5 :any "no-axiom vs.core/rt-nil"] [6 :let "p" [7 :any "no-axiom vs.core/prog--first"] [8 :any "no-axiom vs.core/lazy-cell"]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

@@ -3,7 +3,7 @@ name eve.mem/-cas-i32!
 source vendor/eve/src/eve/mem.cljc
 span sha256:2e8f7e7a53668256edcc50bb7bc1f70f685b833af078378079167722f9f03671 3240
 order 1000000
-module fn fn.wasm sha256:fce507098c9c92eec553c132805e4c4ab77d81cf138ba10f54f24e6efa7283f4 675 kind=1 arity=68
+module fn fn.wasm sha256:b24a0df14af5f2162ce32314b420ffddcfad75ce9d76d9f6805a2d517211d691 754 kind=1 arity=68
 leaf fn 0 "eve.mem/IMemRegion--vs-t--cas-i32!"
 leaf fn 1 "vs.core/rt-ptc-fn"
 leaf fn 2 "vs.core/rt-vec-lit"
@@ -12,4 +12,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.mem/-cas-i32!" ["this" "a1__" "a2__" "a3__"] [1 :any "op call"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

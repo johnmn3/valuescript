@@ -13,8 +13,9 @@ leaf fn 6 "vs.core/rt-epoch-unpin"
 leaf fn 7 "vs.core/rt-rethrow"
 leaf fn 8 "vs.core/rt-atom-peek"
 leaf fn 9 "vs.core/rt-atom-mark!"
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-epoch-pin"]] [:any [:no-summary "vs.core/rt-var-put-absent!"]] [:any [:no-summary "vs.core/rt-atom-peek"]] [:any [:no-summary "vs.core/rt-rethrow"]] [:or :boolean :nil]] [:any [:no-summary "vs.core/rt-rethrow"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-state-tail" ["e" "a" "old" "nv" "own"] [1 :let "w" [2 :any "no-axiom vs.core/rt-atom-meta-get"] [3 :if [4 :any "no-axiom vs.core/rt-map?"] [5 :let "r" [6 :any "no-axiom vs.core/rt-try3"] [7 :if [8 :any "no-axiom vs.core/rt-thrown?"] [9 :any "op do"] [10 :any "op do"]]] [11 :any "op do"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

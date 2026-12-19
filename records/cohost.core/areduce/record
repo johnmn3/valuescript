@@ -3,7 +3,7 @@ name cohost.core/areduce
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:2457cf219a7b4e596c26b6df3ea86cd105d88f6023920cddb38a466c321bb5d6 666
 order 1000000
-module fn fn.wasm sha256:c61bf1a6bacd7780ee1aee5b814fa03dd11c51e1e3c98ea4c2d8ad0184e0838f 1229 kind=1 arity=71
+module fn fn.wasm sha256:e70caef38bd12ddeb7d56573d2d7a914a597fd540c408ae7519c3af83af5463c 1350 kind=1 arity=71
 leaf fn 0 "\x01clojure.core\x00let"
 leaf fn 1 "list"
 leaf fn 2 "vector"
@@ -23,4 +23,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/areduce" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

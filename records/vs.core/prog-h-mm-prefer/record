@@ -22,8 +22,9 @@ leaf fn 15 "vs.core/-c2-get3"
 leaf fn 16 "vs.core/rt-set-assoc"
 leaf fn 17 "vs.core/prog--assoc--3"
 inline vs.core/prog-h-throwable
+type 1 [:fn [[[:any :recursive-type] [:any [:no-summary "vs.core/rt-struct-shape"]] [:any [:no-summary "vs.core/rt-struct-shape"]]] [:any [:no-summary "vs.core/rt-passoc"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-mm-prefer" ["s" "x" "y"] [1 :let "pt" [2 :any "no-axiom vs.core/prog--nth--2"] [3 :if [4 :any "no-axiom vs.core/prog-h-mm-prefers?"] [5 :any "op throw"] [6 :any "no-axiom vs.core/prog--assoc--3"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

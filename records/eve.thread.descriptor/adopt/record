@@ -70,4 +70,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.descriptor/adopt" ["d" "dead-owner" "now"] [1 :if [2 :let "and__0" [3 :any "no-axiom contains?"] [4 :if [5 :var "and__0"] [6 :any "no-axiom vs.core/num-equals"] [7 :var "and__0"]]] [8 :if [9 :op "identical?" ["any" "any"] [10 :const :other] [11 :let "r__gdf154262443_2" [12 :any "no-axiom vs.core/rt-get-door"] [13 :if [14 :any "no-axiom vs.core/rt-same?"] [15 :any "no-axiom vs.core/prog--get--2"] [16 :var "r__gdf154262443_2"]]]] [17 :call "eve.thread.descriptor/step" [18 :var "d"] [19 :const :other] [20 :any "op map"]] [21 :call "eve.thread.descriptor/step" [22 :var "d"] [23 :const :other] [24 :any "no-axiom vs.core/rt-kvmap-own"]]] [25 :var "d"]]]
 cost none :any 3
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

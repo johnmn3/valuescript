@@ -3,7 +3,7 @@ name eve.thread.cell/IRemoteEntry--vs-fn
 source vendor/eve/src/eve/thread/cell.cljc
 span sha256:c292057856fa086fa87550cf6b1b023f9a88bfbd5bed5a4a705f8c45475f0ff4 409
 order 1000000
-module fn fn.wasm sha256:617e45ac29527ee1aa21c668d294af53d70c2fd2484c995ff8f05bf58f39a1ba 5706 kind=1 arity=66
+module fn fn.wasm sha256:49ec6978ea4484b19fea096f5b7e0409fa69818dcef882b28d3323eab48f19d4 5708 kind=1 arity=66
 leaf fn 0 "eve.thread.cell/IRemoteEntry"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -72,9 +72,8 @@ leaf fn 64 "clojure.lang.AFunction"
 leaf fn 65 "java.lang.Object"
 leaf fn 66 "vs.core/prog-h-throwable"
 leaf fn 67 "throw-error"
-link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.cell/IRemoteEntry--vs-fn" ["m__" "this"] [1 :let "t__" [2 :let "c__gdf1993559718_0" [3 :any "no-axiom clojure.core/deref"] [4 :let "k__gdf1993559718_0" [5 :var "m__"] [6 :let "r__gdf1993559718_0" [7 :any "no-axiom vs.core/rt-get-door"] [8 :if [9 :any "no-axiom vs.core/rt-same?"] [10 :any "no-axiom vs.core/prog--get--2"] [11 :var "r__gdf1993559718_0"]]]]] [12 :let "or__0" [13 :let "c__gdf1993559718_1" [14 :var "t__"] [15 :let "k__gdf1993559718_1" [16 :if [17 :any "no-axiom vs.core/prog-h-vs-type"] [18 :any "no-axiom vs.core/prog-h-vs-type"] [19 :if [20 :any "no-axiom clojure.core/map?"] [21 :const :other] [22 :if [23 :any "no-axiom clojure.core/string?"] [24 :const :other] [25 :if [26 :any "no-axiom clojure.core/number?"] [27 :const :other] [28 :if [29 :any "no-axiom clojure.core/boolean?"] [30 :const :other] [31 :if [32 :any "no-axiom clojure.core/nil?"] [33 :const :other] [34 :if [35 :any "no-axiom clojure.core/fn?"] [36 :const :other] [37 :if [38 :any "no-axiom clojure.core/keyword?"] [39 :const :other] [40 :if [41 :any "no-axiom clojure.core/vector?"] [42 :const :other] [43 :if [44 :any "no-axiom clojure.core/symbol?"] [45 :const :other] [46 :if [47 :any "no-axiom clojure.core/set?"] [48 :const :other] [49 :if [50 :any "no-axiom clojure.core/list?"] [51 :const :other] [52 :if [53 :any "no-axiom clojure.core/seq?"] [54 :const :other] [55 :if [56 :any "no-axiom vs.core/rt-regex?"] [57 :const :other] [58 :const :other]]]]]]]]]]]]]]] [59 :let "r__gdf1993559718_1" [60 :any "no-axiom vs.core/rt-get-door"] [61 :if [62 :any "no-axiom vs.core/rt-same?"] [63 :any "no-axiom vs.core/prog--get--2"] [64 :var "r__gdf1993559718_1"]]]]] [65 :if [66 :var "or__0"] [67 :var "or__0"] [68 :let "or__1" [69 :any "no-axiom vs.core/prog-h-proto-find"] [70 :if [71 :var "or__1"] [72 :var "or__1"] [73 :let "or__2" [74 :any "no-axiom vs.core/prog-h-iface-method"] [75 :if [76 :var "or__2"] [77 :var "or__2"] [78 :let "or__3" [79 :if [80 :any "no-axiom clojure.core/nil?"] [81 :const nil] [82 :let "c__gdf1993559718_2" [83 :var "t__"] [84 :let "k__gdf1993559718_2" [85 :const :other] [86 :let "r__gdf1993559718_2" [87 :any "no-axiom vs.core/rt-get-door"] [88 :if [89 :any "no-axiom vs.core/rt-same?"] [90 :any "no-axiom vs.core/prog--get--2"] [91 :var "r__gdf1993559718_2"]]]]]] [92 :if [93 :var "or__3"] [94 :var "or__3"] [95 :any "op throw"]]]]]]]]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

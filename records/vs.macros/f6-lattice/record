@@ -18,4 +18,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.macros/f6-lattice" ["op" "src"] [1 :if [2 :let "and__0" [3 :call "vs.form-runtime/isList" [4 :var "src"]] [5 :if [6 :var "and__0"] [7 :call "vs.macros/f6-sym-named?" [8 :call "vs.macros/-fnth" [9 :var "src"] [10 :const 0]] [11 :const :other]] [12 :var "and__0"]]] [13 :call "vs.macros/f6-range-proof" [14 :var "op"] [15 :var "src"]] [16 :if [17 :call "vs.form-runtime/isVector" [18 :var "src"]] [19 :call "vs.macros/f6-vector-proof" [20 :var "op"] [21 :var "src"]] [22 :const :other]]]]
 cost none :callee 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

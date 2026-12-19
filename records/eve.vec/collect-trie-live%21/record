@@ -3,7 +3,7 @@ name eve.vec/collect-trie-live!
 source vendor/eve/src/eve/vec.cljc
 span sha256:5e65642e500d5828dabca37ed7241a2e83a7f1bf736aea639c20de167cce6c4f 525
 module meta meta.wasm sha256:248d703fe97a5ed63ad362c1c06ab8b6e371bd847b8b20d566b2e3cb23c15ed9 1059 kind=0
-module fn fn.wasm sha256:33c34b279a91c0038a711d6f7ce175259a04851e9a94558ab9dd14311871ef7f 4235 kind=1 arity=70
+module fn fn.wasm sha256:f9b3a0525e4344ec1a90e83e2d499a8658c55e3f3e69add756ef9cbc143a25ca 4342 kind=1 arity=70
 leaf meta 0 "eve.vec/collect-trie-live!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -52,4 +52,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/collect-trie-live!" ["sio" "node-off" "sh" "base" "toff" "result"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

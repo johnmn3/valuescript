@@ -10,8 +10,9 @@ leaf fn 3 ""
 leaf fn 4 "vs.analyzer/eo-rk"
 leaf fn 5 "lookup-value"
 leaf fn 6 "deref"
+type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 t1] [:Seqable t1 :long]] [:fn [[t0] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-all-params?" ["lv"] [1 :let "n" [2 :any "no-axiom count"] [3 :if [4 :any "no-axiom ="] [5 :const :other] [6 :loop [["i" [7 :const 0]]] [8 :if [9 :any "no-axiom <"] [10 :let "a" [11 :any "no-axiom nth"] [12 :if [13 :if [14 :any "no-axiom ="] [15 :if [16 :any "no-axiom ="] [17 :any "no-axiom ="] [18 :const :other]] [19 :const :other]] [20 :recur [21 :any "no-axiom +"]] [22 :const :other]]] [23 :const :other]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

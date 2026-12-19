@@ -3,7 +3,7 @@ name vacohost.core/some-fn
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
 order 1000000
-module fn fn.wasm sha256:0840bab09ffd0c357120edc860d7fbc6f8b9e941a5a2b8d4ad7af981de21ff50 1246 kind=1 arity=68
+module fn fn.wasm sha256:612328fbe395fc766aaeb13f906c052d948d3a08e53b2097386836f50eb0489d 1325 kind=1 arity=68
 leaf fn 0 "cohost.core/list*"
 leaf fn 1 "identity"
 leaf fn 2 "cohost.shim/new-Volatile"
@@ -22,4 +22,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/some-fn" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

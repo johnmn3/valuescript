@@ -3,7 +3,7 @@ name eve.flat.chunk/->FlatBatch
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:f1d730bb6cd9ca1f30e6d4b3f4b1b7dc30e6abf6709261e93201fb82f8165984 236
 order 1000000
-module fn fn.wasm sha256:0261170929d9774b6ccce31033a74a62f2d96ea9898250df64efe4bc453fa49a 834 kind=1 arity=69
+module fn fn.wasm sha256:422d7b4a6fc6877c31cfeab688616a489653c37ace0d4a74f0cea9b1465c5b04 927 kind=1 arity=69
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "eve.flat.chunk/FlatBatch"
 leaf fn 2 "\x02:ctx"
@@ -18,4 +18,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/->FlatBatch" ["ctx" "off" "mm" "_h" "_d"] [1 :call "eve.flat.chunk/FlatBatch--vs-new" [2 :var "ctx"] [3 :var "off"] [4 :var "mm"] [5 :var "_h"] [6 :var "_d"]]]
 cost none :callee 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -31,8 +31,9 @@ inline vs.analyzer/eo-amp
 inline vs.analyzer/eo-arities
 inline vs.analyzer/eo-unt?
 inline vs.analyzer/fn-form?
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted t1] [:Join [:tuple [:tuple [:any [:no-summary "form-nth"]] t0 :long]] [:vec [:tuple [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] :long]] t4] [:Join [:tuple] t4 t1] [:Join t2 :nil [:or :nil t3]] [:Seqable t1 t2] [:Seqable t2 t5] [:Seqable t3 [:any [:no-summary "form-nth"]]]] [:fn [[t0 :string] :keyword]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/param-use" ["fn-form" "i"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :call "vs.analyzer/fn-form?" [5 :var "fn-form"]] [6 :const :other]] [7 :let "ars" [8 :call "vs.analyzer/eo-arities" [9 :var "fn-form"]] [10 :let "ar" [11 :loop [["k" [12 :const 0]]] [13 :if [14 :any "no-axiom <"] [15 :let "ps" [16 :any "no-axiom nth"] [17 :let "amp" [18 :call "vs.analyzer/eo-amp" [19 :var "ps"]] [20 :if [21 :any "no-axiom <"] [22 :any "no-axiom nth"] [23 :recur [24 :any "no-axiom +"]]]]] [25 :const nil]]] [26 :if [27 :any "no-axiom nil?"] [28 :const :other] [29 :any "op do"]]]] [30 :const :other]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

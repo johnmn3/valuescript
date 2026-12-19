@@ -1,0 +1,42 @@
+vs-record 1
+name clo-a76eb8bd5f3d4d38
+source vendor/eve/src/eve/flat/chunk.cljc
+span sha256:e7e719e45ca4a7c6efa84991bee32abb66874f1b50c6903a25ae84e5ac844bda 4939
+module clo-a76eb8bd5f3d4d38 clo-a76eb8bd5f3d4d38.wasm sha256:d461c01796ab0dba7b1fd33d747948310cd8519c06c6d3493476e1b7e18f93fc 4857 kind=1 cid=clo-a76eb8bd5f3d4d38 capc=1 argc=1 arity=66
+leaf clo-a76eb8bd5f3d4d38 0 "vs.core/rt-scope-open-mark"
+leaf clo-a76eb8bd5f3d4d38 1 "vs.core/prog-h-vs-type"
+leaf clo-a76eb8bd5f3d4d38 2 "eve.flat.chunk/TypedVal"
+leaf clo-a76eb8bd5f3d4d38 3 "lookup-value"
+leaf clo-a76eb8bd5f3d4d38 4 "vs.core/prog-h-type-key"
+leaf clo-a76eb8bd5f3d4d38 5 "vs.core/num-equals"
+leaf clo-a76eb8bd5f3d4d38 6 "\x02:vs-lay--1536169871"
+leaf clo-a76eb8bd5f3d4d38 7 "vs.core/rt-slot-ref"
+leaf clo-a76eb8bd5f3d4d38 8 "\x02:tkey"
+leaf clo-a76eb8bd5f3d4d38 9 "vs.core/rt-field"
+leaf clo-a76eb8bd5f3d4d38 10 "\x02:fp"
+leaf clo-a76eb8bd5f3d4d38 11 "containsKey"
+leaf clo-a76eb8bd5f3d4d38 12 "vs.interop/invoke"
+leaf clo-a76eb8bd5f3d4d38 13 "put"
+leaf clo-a76eb8bd5f3d4d38 14 "vs.core/prog-h-fieldable?"
+leaf clo-a76eb8bd5f3d4d38 15 "\x02:fields"
+leaf clo-a76eb8bd5f3d4d38 16 "vs.core/prog-h-dot-get"
+leaf clo-a76eb8bd5f3d4d38 17 "fields"
+leaf clo-a76eb8bd5f3d4d38 18 "vs.core/rt-kvec?"
+leaf clo-a76eb8bd5f3d4d38 19 "vs.core/rt-count-raw"
+leaf clo-a76eb8bd5f3d4d38 20 "vs.core/char-count"
+leaf clo-a76eb8bd5f3d4d38 21 "seq"
+leaf clo-a76eb8bd5f3d4d38 22 "first"
+leaf clo-a76eb8bd5f3d4d38 23 "vs.core/rt-lng-bits"
+leaf clo-a76eb8bd5f3d4d38 24 "vs.core/rt-nth-door"
+leaf clo-a76eb8bd5f3d4d38 25 "vs.core/prog--nth--2"
+leaf clo-a76eb8bd5f3d4d38 26 "nth"
+leaf clo-a76eb8bd5f3d4d38 27 "clo-a76eb8bd5f3d4d38"
+leaf clo-a76eb8bd5f3d4d38 28 "next"
+leaf clo-a76eb8bd5f3d4d38 29 "eve.flat.chunk/MetaVal"
+leaf clo-a76eb8bd5f3d4d38 30 "\x02:vs-lay--249236041"
+leaf clo-a76eb8bd5f3d4d38 31 "\x02:inner"
+leaf clo-a76eb8bd5f3d4d38 32 "eve.flat.chunk/BytesVal"
+leaf clo-a76eb8bd5f3d4d38 33 "coll?"
+leaf clo-a76eb8bd5f3d4d38 34 "map?"
+layout value collection
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

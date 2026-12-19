@@ -6,8 +6,9 @@ module fn fn.wasm sha256:b8851fcafd2434c1fc20c5f46fe4d7c2d227b699234ad4a10e4fe7b
 leaf fn 0 " vs-print-method"
 leaf fn 1 "print-method"
 leaf fn 2 "vs.core/prog-h-pm-mfn"
+type 1 [:fn [[] [:any [:no-summary "vs.core/rt-var-put-absent!"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/print-method-mfn" [] [1 :any "no-axiom vs.core/prog-h-pm-mfn"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

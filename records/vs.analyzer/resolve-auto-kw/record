@@ -18,8 +18,9 @@ leaf fn 11 "/"
 leaf fn 12 "str"
 leaf fn 13 "vs.analyzer/vs-compile-error!"
 inline vs.analyzer/auto-kw?
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.reader-host/keyword"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/resolve-auto-kw" ["k" "ns"] [1 :if [2 :call "vs.analyzer/auto-kw?" [3 :var "k"]] [4 :let "a" [5 :any "no-axiom substring-from"] [6 :if [7 :any "no-axiom ="] [8 :call "vs.reader-host/keyword" [9 :any "no-axiom name"] [10 :if [11 :any "no-axiom nil?"] [12 :const :other] [13 :call "vs.analyzer-scope/nsc-name" [14 :var "ns"]]]] [15 :let "t" [16 :call "vs.analyzer-scope/nsc-resolve-alias" [17 :var "ns"] [18 :var "a"]] [19 :if [20 :any "no-axiom nil?"] [21 :call "vs.analyzer/vs-compile-error!" [22 :any "no-axiom str"]] [23 :call "vs.reader-host/keyword" [24 :any "no-axiom name"] [25 :var "t"]]]]]] [26 :var "k"]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

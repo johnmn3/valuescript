@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit.runtime-abi/wmulti-emit-arm
 source src/vs/jit/runtime_abi.vs
 span sha256:ef7ff6fd5b98b971cdedb9e1b928ea41012a3d62e7500fc9e8d76dbd9089aeaf 1707
-module fn fn.wasm sha256:51000653af373d06217fc33930aae3b48bb0ee018c5df25da3cb1dd9d718f1de 2285 kind=1
+module fn fn.wasm sha256:9c3f012df7db8ee82856e8f2da6339397c3c7573717109ea7df635f7415a0190 2443 kind=1
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "params"
@@ -31,11 +31,16 @@ leaf fn 24 "vs.jit.runtime-abi/wmulti-emit-arm"
 leaf fn 25 "vs.jit.wasm-builder/wasm-buffer-end"
 leaf fn 26 "\x02:ok"
 leaf fn 27 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 28 "vs.core/rt-lng-bits"
+leaf fn 29 "vs.core/num-double"
 inline vs.jit.runtime-abi/arity-nth
 inline vs.jit.runtime-abi/ir-body
 inline vs.jit.runtime-abi/param-count
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Num t2] [:Seqable t4 t5]] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
+typed 0 any,any,long,any,any>any fn$t0
+typed 1 any,any,double,any,any>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit.runtime-abi/wmulti-emit-arm" ["mb" "fn" "i" "n" "cx"] [1 :if [2 :any "no-axiom <"] [3 :let "arity" [4 :call "vs.jit.runtime-abi/arity-nth" [5 :var "fn"] [6 :var "i"]] [7 :let "pc" [8 :call "vs.jit.runtime-abi/param-count" [9 :var "arity"]] [10 :let "gvfi" [11 :any "no-axiom nth"] [12 :let "curfi" [13 :any "no-axiom nth"] [14 :let "eqfi" [15 :any "no-axiom nth"] [16 :let "hfi" [17 :any "no-axiom nth"] [18 :let "k" [19 :any "no-axiom nth"] [20 :let "scb" [21 :any "no-axiom nth"] [22 :any "op do"]]]]]]]]] [23 :call "vs.jit.wasm-builder/wasm-buffer-byte" [24 :var "mb"] [25 :const 0]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

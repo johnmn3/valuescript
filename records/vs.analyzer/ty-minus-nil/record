@@ -24,8 +24,9 @@ leaf clo-26175adfbb3bd968 1 "values-equal"
 leaf clo-26175adfbb3bd968 2 "conj"
 inline vs.analyzer/ty-drop
 inline vs.analyzer/ty-mk-or
+type 1 [:all [t0] [] [:fn [[:none t0] [:any [:no-instance :Seqable "[:tuple]"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-minus-nil" ["t" "falsy"] [1 :let "w" [2 :call "vs.analyzer/ty-split-nil" [3 :var "t"]] [4 :if [5 :any "no-axiom ="] [6 :const :other] [7 :if [8 :if [9 :any "no-axiom vector?"] [10 :any "no-axiom ="] [11 :const :other]] [12 :call "vs.analyzer/ty-mk-or" [13 :any "no-axiom reduce"]] [14 :var "w"]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

@@ -3,7 +3,7 @@ name vaeve.host/vswap!
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:e7d28c02ea853bfce29506dd838b5016a93f9a04c478ce3e02a31068e5e5a61c 9
 order 1
-module fn fn.wasm sha256:db852b7aecf2dd8761a58286622f17129ec829ca9dfa2099a8d12d6bfc41b97d 754 kind=1 arity=69
+module fn fn.wasm sha256:d6cbf71ad71f95a2ccc600a9c489db354998382a19c0f76dc700bfe4380e7b46 847 kind=1 arity=69
 leaf fn 0 "vol"
 leaf fn 1 "gensym"
 leaf fn 2 "\x01let"
@@ -16,4 +16,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.host/vswap!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

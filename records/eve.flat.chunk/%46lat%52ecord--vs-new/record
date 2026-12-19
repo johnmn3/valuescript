@@ -3,7 +3,7 @@ name eve.flat.chunk/FlatRecord--vs-new
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
 order 1000000
-module fn fn.wasm sha256:ef22cc243f64022aa4a88c84995f6b8f1468acff7d7aef905b6691ee6974bb86 923 kind=1 arity=71
+module fn fn.wasm sha256:ba7d2548302e807bdb432eccd717749d0cfeafc4517c98d24cfb10bcadd1179c 1044 kind=1 arity=71
 leaf fn 0 "\x02:vs-type"
 leaf fn 1 "eve.flat.chunk/FlatRecord"
 leaf fn 2 "\x02:ctx"
@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/FlatRecord--vs-new" ["ctx" "off" "mm" "_h" "_d" "tkey" "fp"] [1 :any "no-axiom vs.core/rt-typed-t"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

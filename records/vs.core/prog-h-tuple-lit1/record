@@ -17,8 +17,9 @@ leaf fn 10 "vs.core/rt-struct-set-mut"
 inline vs.core/prog--vector--1
 inline vs.core/prog-h-tup-class
 inline vs.core/prog-h-tup-new
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-vconj-lin"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-tuple-lit1" ["a"] [1 :let "k" [2 :any "no-axiom vs.core/prog-h-tup-class"] [3 :if [4 :any "no-axiom ="] [5 :any "no-axiom vs.core/prog--vector--1"] [6 :let "t" [7 :any "no-axiom vs.core/prog-h-tup-new"] [8 :any "op do"]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

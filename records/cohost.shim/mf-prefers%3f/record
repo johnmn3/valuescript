@@ -3,7 +3,7 @@ name cohost.shim/mf-prefers?
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:2fe17ee9609b714212cff00a9d08efc4e1330bc45fc9df935c497d9878ae75aa 335
 module meta meta.wasm sha256:224a0ec19fc411659a8f0425c44d2476df933f33e3efed2b831573f5e1d3dd71 984 kind=0
-module fn fn.wasm sha256:1ecba0e0992dc2be870fd1870fd30814fcdcefc85c3c74a35399589dcb729a95 5126 kind=1 arity=68
+module fn fn.wasm sha256:4f8f345a7ead1069fedf0b39bff17188b214dce139654e57c21910f5a6893431 5205 kind=1 arity=68
 leaf meta 0 "cohost.shim/mf-prefers?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -71,4 +71,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/mf-prefers?" ["prefers" "h" "x" "y"] [1 :any "no-axiom boolean"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

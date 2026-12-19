@@ -3,7 +3,7 @@ name eve.core/IFn--vs-fn
 source vendor/eve/adapters/coll/protocols/src/eve/core.clj
 span sha256:e2a52e8ccbc6810d7113a5b2173654126cca8e4e04487b168fbaf8cbd7089ade 55
 order 1000000
-module fn fn.wasm sha256:ad4aa0fb24b6fe4def89a88d743a2367dea8758f895cd6281b4ae35835824f43 5492 kind=1 arity=66
+module fn fn.wasm sha256:7a188c11427f1ceeb9891ed47b643ab8ccf159d085b574ed0374ad137d8ecc67 5494 kind=1 arity=66
 leaf fn 0 "eve.core/IFn"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -71,9 +71,8 @@ leaf fn 63 "clojure.lang.AFunction"
 leaf fn 64 "java.lang.Object"
 leaf fn 65 "vs.core/prog-h-throwable"
 leaf fn 66 "throw-error"
-link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.core/IFn--vs-fn" ["m__" "this"] [1 :let "t__" [2 :any "no-axiom clojure.core/get"] [3 :let "or__0" [4 :any "no-axiom clojure.core/get"] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :let "or__1" [9 :any "no-axiom vs.core/prog-h-proto-find"] [10 :if [11 :var "or__1"] [12 :var "or__1"] [13 :let "or__2" [14 :any "no-axiom vs.core/prog-h-iface-method"] [15 :if [16 :var "or__2"] [17 :var "or__2"] [18 :let "or__3" [19 :if [20 :any "no-axiom clojure.core/nil?"] [21 :const nil] [22 :any "no-axiom clojure.core/get"]] [23 :if [24 :var "or__3"] [25 :var "or__3"] [26 :any "op throw"]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

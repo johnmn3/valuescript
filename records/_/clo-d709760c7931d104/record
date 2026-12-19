@@ -2,8 +2,8 @@ vs-record 1
 name clo-d709760c7931d104
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:43e03ce5303d6bd425024a5474428aafc05fb0db27daa007f5f0818be72249e0 616
-module clo-d709760c7931d104 clo-d709760c7931d104.wasm sha256:d9459bb73b24f20f73128139c6050fea5cc6e4a09a8d719dd446dd0949083076 656 kind=1 cid=clo-d709760c7931d104 capc=2 argc=2 arity=68
+module clo-d709760c7931d104 clo-d709760c7931d104.wasm sha256:8d3daff35e32eb8cc600854905e152cdab674689fdb122970d06c15f9c7a1f3a 735 kind=1 cid=clo-d709760c7931d104 capc=2 argc=2 arity=68
 leaf clo-d709760c7931d104 0 "cohost.core/dot$compare"
 leaf clo-d709760c7931d104 1 "lookup-value"
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

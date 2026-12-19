@@ -6,4 +6,4 @@ module clo-9feeef8f039d8e8c clo-9feeef8f039d8e8c.wasm sha256:18a9f918f6ba8bbfba9
 leaf clo-9feeef8f039d8e8c 0 "accept"
 leaf clo-9feeef8f039d8e8c 1 "vs.interop/invoke"
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

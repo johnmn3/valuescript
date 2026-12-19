@@ -2,13 +2,14 @@ vs-record 1
 name vs.wasm.backend/d-objmodel-emit-key-off
 source src/vs/wasm/backend.vs
 span sha256:b6d1d1a2c6c9ef1526495bc52982d0d8eb9de586598a087bd7278c35c3f949b6 178
-module fn fn.wasm sha256:09281adf0a267ce64e334c305f44b57d235c980f0ce106ec4463f61ac1448607 489 kind=1
+module fn fn.wasm sha256:4d68f1d2791e07e983475540d00c36081ec3e0a22200338d3ea20cf71d62eb10 535 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/objmodel-arm-fi"
 leaf fn 2 "vs.wasm.backend/d-w6k-emit-key-off"
 inline vs.wasm.backend/cx-mb
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-objmodel-emit-key-off" ["cx" "node" "env"] [1 :call "vs.wasm.backend/d-w6k-emit-key-off" [2 :var "cx"] [3 :call "vs.jit-wasm/call-arg" [4 :var "node"] [5 :const 1]] [6 :var "env"] [7 :call "vs.jit-wasm/objmodel-arm-fi" [8 :call "vs.wasm.backend/cx-mb" [9 :var "cx"]]]]]
 cost none :callee 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

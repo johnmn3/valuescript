@@ -24,8 +24,9 @@ leaf fn 17 "vs.analyzer/vs-kw-lift-form"
 leaf fn 18 "let"
 leaf fn 19 "defn"
 leaf fn 20 "vs.analyzer/accumulator-4"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Join :long t0 t6] [:Join :nil t7 t8] [:Join t0 t2 t9] [:Join t0 t9 t7] [:Join t2 t8 t10]] [:fn [[[:fn [[[:any [:no-summary "vs.analyzer/reader-accum-push"]]] t0]] [:fn [[[:any [:no-summary "vs.analyzer/reader-accum-new"]]] t1]] [:fn [[:string] t2]] t3 t4 t5] t0]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/vs-synth-kw-prim-fn" ["mk-list" "mk-vec" "sym-fn" "f" "inst-getter" "shape"] [1 :let "nparams" [2 :any "no-axiom form-count"] [3 :let "params" [4 :call "vs.analyzer/reader-accum-new"] [5 :let "lowered" [6 :call "vs.analyzer/reader-accum-new"] [7 :let "_" [8 :loop [["i" [9 :const 0]]] [10 :if [11 :any "no-axiom <"] [12 :any "op do"] [13 :const nil]]] [14 :let "inst" [15 :any "op call"] [16 :let "ret" [17 :any "op call"] [18 :let "param-specs" [19 :call "vs.analyzer/wit-param-specs" [20 :var "shape"]] [21 :let "let-bindings" [22 :call "vs.analyzer/reader-accum-new"] [23 :let "_2" [24 :any "op do"] [25 :let "_3" [26 :loop [["i'1" [27 :const 0]]] [28 :if [29 :any "no-axiom <"] [30 :any "op do"] [31 :const nil]]] [32 :let "call-form" [33 :any "op call"] [34 :let "_4" [35 :any "op do"] [36 :let "lifted-ret" [37 :call "vs.analyzer/vs-kw-lift-form" [38 :var "mk-list"] [39 :var "mk-vec"] [40 :var "sym-fn"] [41 :var "ret"] [42 :call "vs.analyzer/wit-result-spec" [43 :var "shape"]]] [44 :let "body" [45 :any "op call"] [46 :any "op call"]]]]]]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

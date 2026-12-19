@@ -5,7 +5,7 @@ span sha256:0cb690f1d4156615f6c96f3ec077b74663797c600146145e568b07b37cb42c5d 979
 module meta meta.wasm sha256:ad72591e52ef15525eb40d7a9becae8d30949e2f893b7e4da595ea3577a98bc9 1155 kind=0
 module fn fn.wasm sha256:dc62f763b5ec6d6edd9ad81ad13669ff8bc48a9c96ec664034aaaf76646bcc5b 852 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:9bf375e80f2550d31a8dd228cfa237f94fa1fb4bccb02cfbdf0743d85b69bb8f 828 kind=1 arity=67
-module fn.2 fn.2.wasm sha256:ca813f135b665fc59f557e553c0b9452a36f962a8ffaaad2740bc3a4c6feaf2b 906 kind=1 arity=68
+module fn.2 fn.2.wasm sha256:5bb76dc2cfe4e8528df17bb78f86eb8adff4a188520dd8fced4425fce29b1127 985 kind=1 arity=68
 leaf meta 0 "cohost.core/fnil"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -51,4 +51,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/fnil" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

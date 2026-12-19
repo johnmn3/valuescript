@@ -2,11 +2,11 @@ vs-record 1
 name clo-d8d5ec5ee5973fe7
 source src/java/util/Comparator.vs
 span sha256:dc70e037518a53d4183614ca41068e1a65f2083fa7cc92d92bcb1d391e08ec9c 226
-module clo-d8d5ec5ee5973fe7 clo-d8d5ec5ee5973fe7.wasm sha256:41d7343d5fe82021c40e2c98e8d7a2eb86674ad2089c839a77ac1d1a77982c71 2118 kind=1 cid=clo-d8d5ec5ee5973fe7 capc=2 argc=2 arity=68
+module clo-d8d5ec5ee5973fe7 clo-d8d5ec5ee5973fe7.wasm sha256:0029b8b5fc7ff91b0c982366834eb990775800c4dace02026757e67a91285506 2197 kind=1 cid=clo-d8d5ec5ee5973fe7 capc=2 argc=2 arity=68
 leaf clo-d8d5ec5ee5973fe7 0 "compare"
 leaf clo-d8d5ec5ee5973fe7 1 "fn?"
 leaf clo-d8d5ec5ee5973fe7 2 "true?"
 leaf clo-d8d5ec5ee5973fe7 3 "false?"
 leaf clo-d8d5ec5ee5973fe7 4 "vs.interop/invoke"
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

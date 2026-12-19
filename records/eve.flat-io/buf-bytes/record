@@ -3,7 +3,7 @@ name eve.flat-io/buf-bytes
 source vendor/eve/adapters/flat-io/vs/src/eve/flat_io.vs
 span sha256:06c2dbb1135f438c66280e6a261bc1bc4adc14c5c710c1c73a5a7fd548fddbf9 273
 module meta meta.wasm sha256:323d48252996ab4c8af1d0ae0d6ad030b073fdb55f1666f5d03fd05ebc88231a 894 kind=0
-module fn fn.wasm sha256:5ea968725427e738f2c87cbd2116a46c05f4f59e19637f5c66645e7752a65ac0 7134 kind=1 arity=68
+module fn fn.wasm sha256:8b9f018154f9a64bc5e3c522da8fde4bbd529caaddd3dc71dac882141136f4b8 7213 kind=1 arity=68
 leaf meta 0 "eve.flat-io/buf-bytes"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -55,4 +55,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat-io/buf-bytes" ["w" "src" "off" "n"] [1 :let "p" [2 :any "no-axiom deref"] [3 :any "op do"]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

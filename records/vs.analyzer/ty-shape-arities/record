@@ -19,8 +19,9 @@ leaf fn 12 "body"
 leaf fn 13 "vs.analyzer/ty-anode-shape"
 leaf fn 14 "]"
 leaf fn 15 "str"
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :string]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-shape-arities" ["ars"] [1 :if [2 :any "no-axiom nil?"] [3 :const :other] [4 :loop [["i" [5 :const 0]] ["acc" [6 :const :other]]] [7 :if [8 :any "no-axiom <"] [9 :let "a0" [10 :any "no-axiom form-nth"] [11 :let "a" [12 :if [13 :call "vs.analyzer/js-number?" [14 :var "a0"]] [15 :call "vs.analyzer/__vs-anodeViewOf" [16 :var "a0"]] [17 :var "a0"]] [18 :recur [19 :any "no-axiom +"] [20 :any "no-axiom str"]]]] [21 :var "acc"]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

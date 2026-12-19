@@ -12,8 +12,9 @@ leaf fn 5 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 6 "vs.core/char-count"
 leaf fn 7 "vs.core/char-subs"
 inline vs.analyzer/text-chars-ns?
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :nil :string]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/text-core-name" ["ns" "nm"] [1 :if [2 :let "and__0" [3 :let "or__0" [4 :any "no-axiom ="] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :any "no-axiom ="]]] [9 :if [10 :var "and__0"] [11 :let "and__1" [12 :call "vs.analyzer/text-chars-ns?" [13 :var "ns"]] [14 :if [15 :var "and__1"] [16 :let "and__2" [17 :any "no-axiom not"] [18 :if [19 :var "and__2"] [20 :any "no-axiom not"] [21 :var "and__2"]]] [22 :var "and__1"]]] [23 :var "and__0"]]] [24 :if [25 :any "no-axiom ="] [26 :const :other] [27 :const :other]] [28 :const nil]]]
 cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

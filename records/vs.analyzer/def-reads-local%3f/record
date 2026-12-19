@@ -8,8 +8,9 @@ leaf fn 1 "values-equal"
 leaf fn 2 "js-nth"
 leaf fn 3 "vs.analyzer/form-reads-local?"
 inline vs.analyzer/def-local-init-idx
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :boolean :nil]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/def-reads-local?" ["form" "scope"] [1 :let "i" [2 :call "vs.analyzer/def-local-init-idx" [3 :var "form"]] [4 :let "and__0" [5 :any "no-axiom not"] [6 :if [7 :var "and__0"] [8 :let "and__1" [9 :any "no-axiom reader-symbol?"] [10 :if [11 :var "and__1"] [12 :call "vs.analyzer/form-reads-local?" [13 :any "no-axiom form-nth"] [14 :var "scope"]] [15 :var "and__1"]]] [16 :var "and__0"]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

@@ -6,8 +6,9 @@ module fn fn.wasm sha256:9af13c5997d99e1856a38593a589266c5488f46b2c3a746aa4bfd0d
 leaf fn 0 "vs.compiler-utils/form-count"
 leaf fn 1 "vs.form-runtime/formNth"
 inline vs.wasm.encode/fnth
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.form-runtime/formNth"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.encode/fnth-or" ["f" "i" "dflt"] [1 :if [2 :any "no-axiom <"] [3 :call "vs.wasm.encode/fnth" [4 :var "f"] [5 :var "i"]] [6 :var "dflt"]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

@@ -2,7 +2,7 @@ vs-record 1
 name clo-2c2e8ec5a9b2ae35
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:538e9e16d0f1c4b2081617e1ef146b1858d7ca510b64565f4f6914f228aac9c0 924
-module clo-2c2e8ec5a9b2ae35 clo-2c2e8ec5a9b2ae35.wasm sha256:f8114e042c0978c49f2e7ccd4fc9066f61b60febe6df9554bae5baa2dfde6fd0 1701 kind=1 cid=clo-2c2e8ec5a9b2ae35 capc=4 argc=2 arity=70
+module clo-2c2e8ec5a9b2ae35 clo-2c2e8ec5a9b2ae35.wasm sha256:c8e6d3002378eb36ad06a02572eb28bb5442e2652087d39f1e5356e88eaaf87d 1808 kind=1 cid=clo-2c2e8ec5a9b2ae35 capc=4 argc=2 arity=70
 leaf clo-2c2e8ec5a9b2ae35 0 "first"
 leaf clo-2c2e8ec5a9b2ae35 1 "cohost.shim/h-isa?"
 leaf clo-2c2e8ec5a9b2ae35 2 "key"
@@ -18,4 +18,4 @@ leaf clo-2c2e8ec5a9b2ae35 11 "vs.core/rt-scat"
 leaf clo-2c2e8ec5a9b2ae35 12 "cohost.adapter/ex*"
 leaf clo-2c2e8ec5a9b2ae35 13 "throw-error"
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

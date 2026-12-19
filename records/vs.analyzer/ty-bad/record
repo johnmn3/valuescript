@@ -5,8 +5,9 @@ span sha256:686588c659ea4c9b689d9d287dd3338b1ce64012b893741105c57baa49fe2295 25
 module fn fn.wasm sha256:d2c1e224536e3a7416cd39e6f2da84fa4160ad760e0602230737d5f871a695a7 359 kind=1
 leaf fn 0 "$bad"
 leaf fn 1 "vs.core/rt-vec-lit"
+type 1 [:fn [[] [:tuple :string]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-bad" [] [1 :any "vector-items"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

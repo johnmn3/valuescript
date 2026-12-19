@@ -4,8 +4,9 @@ source src/vs/jit/runtime_abi.vs
 span sha256:475c7a5d983323823fa6ea97cfacd6c39cae17170eddc85eaab2a7b462af2c16 27
 module fn fn.wasm sha256:bc175c95c00577cc2d4698464396d960519f240085c5264d8086c937d62d338b 356 kind=1
 leaf fn 0 "vs.core/rt-vec-lit"
+type 1 [:fn [[] [:tuple :long :long]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit.runtime-abi/wu-m1" [] [1 :any "vector-items"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

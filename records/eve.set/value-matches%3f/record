@@ -3,7 +3,7 @@ name eve.set/value-matches?
 source vendor/eve/src/eve/set.cljc
 span sha256:f2f0cdb0b5eab1ce47c495510be0f353b8cdbeac29a9b901ef33be7c219da563 242
 module meta meta.wasm sha256:76102a6c69b9395aa6e6f2bd32ad6c40c4a23fd3e3f329f24f126dbcce7a2bc4 919 kind=0
-module fn fn.wasm sha256:fd68d0bbd0be48974a57644e34c052039d2ce5762e1d0ef743e3f52a7d3528e2 8966 kind=1 arity=68
+module fn fn.wasm sha256:4ba9ebe2a02e1d0c6bcd47fd5bac3d5b5ff4ae2854684846b2f5360f4f7bb703 9045 kind=1 arity=68
 leaf meta 0 "eve.set/value-matches?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -49,4 +49,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.set/value-matches?" ["sio" "node-off" "pos" "vb"] [1 :let "stored-len" [2 :call "eve.slab-io/read-i32" [3 :var "sio"] [4 :var "node-off"] [5 :var "pos"]] [6 :if [7 :any "no-axiom =="] [8 :call "eve.slab-io/bytes-equal-at?" [9 :var "sio"] [10 :var "node-off"] [11 :op "+" ["box" "box"] [12 :var "pos"] [13 :const 4]] [14 :var "vb"]] [15 :const nil]]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

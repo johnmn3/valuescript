@@ -17,8 +17,9 @@ leaf fn 10 "Cannot invoke \"java.lang.CharSequence.length()\" because \"s\" is n
 leaf fn 11 "vs.core/prog-h-throwable"
 leaf fn 12 "throw-error"
 leaf fn 13 "vs.core/prog-h-cast-error"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-scat"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--clojure-string--escape" ["s" "cmap"] [1 :if [2 :any "no-axiom vs.core/rt-str?"] [3 :let "n" [4 :any "no-axiom vs.core/rt-strlen"] [5 :loop [["i" [6 :const 0]] ["out" [7 :const :other]]] [8 :if [9 :any "no-axiom <"] [10 :let "c" [11 :any "no-axiom vs.core/rt-first-char"] [12 :let "r" [13 :any "no-axiom vs.core/rt-call1"] [14 :recur [15 :any "no-axiom +"] [16 :any "no-axiom vs.core/rt-scat"]]]] [17 :var "out"]]]] [18 :if [19 :any "no-axiom vs.core/rt-nil?"] [20 :any "op throw"] [21 :any "no-axiom vs.core/prog-h-cast-error"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

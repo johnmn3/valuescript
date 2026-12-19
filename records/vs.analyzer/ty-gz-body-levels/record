@@ -8,8 +8,9 @@ leaf fn 1 "count"
 leaf fn 2 "nth"
 leaf fn 3 "assoc"
 leaf fn 4 "vs.core/rt-supersede"
+type 1 [:all [t0 t1] [[:Counted t0] [:Seqable t0 t1]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-gz-body-levels" ["bvars"] [1 :loop [["i" [2 :const 0]] ["m" [3 :op "map" []]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :any "no-axiom assoc"]] [9 :var "m"]]]]
 cost none :any 5
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

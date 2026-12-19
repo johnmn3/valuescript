@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog-h-lzrange" ["a" "s" "j" "n"] [1 :if [2 :any "no-axiom >="] [3 :any "no-axiom vs.core/rt-nil"] [4 :let "e" [5 :if [6 :any "no-axiom <"] [7 :any "no-axiom +"] [8 :var "n"]] [9 :let "t" [10 :any "no-axiom vs.core/prog-h-range-seq"] [11 :loop [["q" [12 :any "no-axiom -"]] ["tail" [13 :var "t"]]] [14 :if [15 :any "no-axiom <"] [16 :var "tail"] [17 :recur [18 :any "no-axiom -"] [19 :any "no-axiom vs.core/prog-h-lzc"]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

@@ -21,4 +21,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.jit-wasm/w9-scan-args" ["ba" "k" "i" "pslot" "elem-pos"] [1 :if [2 :any "no-axiom >="] [3 :var "elem-pos"] [4 :let "ai" [5 :call "vs.jit-wasm/ir-nth" [6 :var "ba"] [7 :var "i"]] [8 :if [9 :call "vs.jit-wasm/w9-el?" [10 :var "ai"] [11 :var "pslot"]] [12 :if [13 :any "no-axiom >="] [14 :const -1] [15 :call "vs.jit-wasm/w9-scan-args" [16 :var "ba"] [17 :var "k"] [18 :any "no-axiom inc"] [19 :var "pslot"] [20 :var "i"]]] [21 :if [22 :call "vs.jit-wasm/w7i-refs-slot?" [23 :var "ai"] [24 :var "pslot"]] [25 :const -1] [26 :if [27 :call "vs.jit-wasm/w9-pure-cap?" [28 :var "ai"]] [29 :call "vs.jit-wasm/w9-scan-args" [30 :var "ba"] [31 :var "k"] [32 :any "no-axiom inc"] [33 :var "pslot"] [34 :var "elem-pos"]] [35 :const -1]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

@@ -2,7 +2,7 @@ vs-record 1
 name java.util.PriorityQueue/-stays-down?
 source src/java/util/PriorityQueue.vs
 span sha256:af93d8153d043e730b788797df3084f10adddf4776829325d6b415cef822db8a 341
-module fn fn.wasm sha256:d8889ffd82cb5387a36f662d1df1f5353f255bc05192f6d748619ef01620832c 2451 kind=1 arity=69
+module fn fn.wasm sha256:36e657a4a6186e0675027356e1c9da17091a5796755a24e347091cce7d26fc77 2544 kind=1 arity=69
 leaf fn 0 "quot"
 leaf fn 1 "less-than"
 leaf fn 2 "nth"
@@ -19,4 +19,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.util.PriorityQueue/-stays-down?" ["st" "q" "k" "x" "n"] [1 :if [2 :any "no-axiom >="] [3 :const :other] [4 :let "child" [5 :any "no-axiom +"] [6 :let "right" [7 :any "no-axiom +"] [8 :let "pick" [9 :if [10 :let "and__0" [11 :any "no-axiom <"] [12 :if [13 :var "and__0"] [14 :any "no-axiom >"] [15 :var "and__0"]]] [16 :var "right"] [17 :var "child"]] [18 :any "no-axiom <="]]]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

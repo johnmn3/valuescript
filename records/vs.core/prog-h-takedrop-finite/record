@@ -23,8 +23,9 @@ leaf fn 16 "vs.core/rt-seqat"
 leaf fn 17 "vs.core/rt-accpush"
 leaf fn 18 "vs.core/rt-seq-from"
 inline vs.core/prog-h-lzdrop
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-idx"]] [:any [:no-summary "vs.core/rt-lzv"]] [:or :boolean :nil]] [:any [:no-summary "vs.core/rt-list0"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-takedrop-finite" ["nn" "c" "drop?"] [1 :let "n" [2 :any "no-axiom vs.core/rt-idx"] [3 :if [4 :any "no-axiom vs.core/rt-lazy?"] [5 :if [6 :var "drop?"] [7 :let "o" [8 :any "no-axiom vs.core/prog-h-lzdrop"] [9 :if [10 :any "no-axiom vs.core/rt-nil?"] [11 :any "no-axiom vs.core/rt-list0"] [12 :var "o"]]] [13 :any "no-axiom vs.core/prog-h-lztake"]] [14 :let "o'1" [15 :any "no-axiom vs.core/rt-accnew"] [16 :let "it" [17 :any "no-axiom vs.core/rt-lix"] [18 :let "k" [19 :any "no-axiom vs.core/rt-seqkind"] [20 :let "m" [21 :if [22 :any "no-axiom ="] [23 :const 0] [24 :any "no-axiom vs.core/rt-seqn"]] [25 :any "op do"]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

@@ -4,8 +4,9 @@ source src/vs/analyzer.vs
 span sha256:cdb2e825f32cb7e58218ffae8c4c3e6d94a23744ea8c9a09c8a8eeffe8916d71 32
 module value value.wasm sha256:ada3040e45cbbaeb997be49ab5af9ce3fbadcf5e0087b070953355d2374de9b9 351 kind=2
 leaf value 0 "atom"
+type 1 [:atom :boolean]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/lit-meta-skip" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

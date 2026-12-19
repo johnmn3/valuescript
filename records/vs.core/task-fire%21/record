@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/task-fire!
 source src/vs/core.vs
 span sha256:354626c3d65502df21543ac670cb737d2686443704c29c35924d8ff6afcea516 386
-module fn fn.wasm sha256:d55177e496dca17f4beec6d9029389f857e4e6124bfeae8256b1f8aa9d1f8ee8 1604 kind=1
+module fn fn.wasm sha256:8173678cd3bd5dcd5fbb502215fd2d3f5e58451ab08872b7d748ed2ddb6f56cf 1661 kind=1
 leaf fn 0 " vs-task-timers"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -22,11 +22,14 @@ leaf fn 15 "timer"
 leaf fn 16 "vs.core/task-run!"
 leaf fn 17 "vs.core/task-run-micro!"
 leaf fn 18 "vs.core/rt-lng-bits"
+leaf fn 19 "vs.core/num-double"
 inline vs.core/reset!
 inline vs.core/task-timers
-typed 0 long,any>any fn$t0
+type 1 [:fn [[:long [:any [:no-summary "System/currentTimeMillis"]]] [:any [:no-summary "vs.core/rt-nil"]]]]
+typed 0 any,long>any fn$t0
+typed 1 any,double>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/task-fire!" ["i" "now"] [1 :let "e" [2 :any "no-axiom vs.core/rt-seqat"] [3 :let "id" [4 :any "no-axiom vs.core/rt-seqat"] [5 :let "f" [6 :any "no-axiom vs.core/rt-seqat"] [7 :let "iv" [8 :any "no-axiom vs.core/rt-seqat"] [9 :let "args" [10 :any "no-axiom vs.core/rt-seqat"] [11 :any "op do"]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

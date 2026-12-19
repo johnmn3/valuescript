@@ -3,7 +3,7 @@ name eve.map/node-kv-total-size
 source vendor/eve/src/eve/map.cljc
 span sha256:057838dbe2408ff7d6fe85f9932a4c57000e9b8722c4d96786a685e27a8bb63e 471
 module meta meta.wasm sha256:631b04c3c7eb5177e75982823fb42124197c1c1bfcda9d53c5c899926a8fba23 1137 kind=0
-module fn fn.wasm sha256:837a1f04214856d5f8fb23c1ba69b88e1fcd4c2175303a40ed6eacc36106d9b9 5687 kind=1 arity=68
+module fn fn.wasm sha256:8923238c405671c97b4d9b62959378609a01c0219f1538f75931dfeaeb8a4564 5766 kind=1 arity=68
 leaf meta 0 "eve.map/node-kv-total-size"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -49,4 +49,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.map/node-kv-total-size" ["sio" "node-off" "data-bm" "node-bm"] [1 :loop [["sio'1" [2 :var "sio"]] ["node-off'1" [3 :any "no-axiom vs.core/num-long"]] ["data-bm'1" [4 :any "no-axiom vs.core/num-long"]] ["node-bm'1" [5 :any "no-axiom vs.core/num-long"]]] [6 :let "cached" [7 :call "eve.slab-io/read-u16" [8 :var "sio'1"] [9 :var "node-off'1"] [10 :const 2]] [11 :if [12 :any "no-axiom vs.core/num-pos?"] [13 :var "cached"] [14 :let "dc" [15 :call "eve.hamt-util/popcount32" [16 :var "data-bm'1"]] [17 :let "kv-off" [18 :call "eve.map/kv-data-start-off" [19 :var "data-bm'1"] [20 :var "node-bm'1"]] [21 :loop [["i" [22 :const 0]] ["pos" [23 :var "kv-off"]]] [24 :if [25 :any "no-axiom vs.core/num-ge"] [26 :op "-" ["raw" "raw"] [27 :var "pos"] [28 :var "kv-off"]] [29 :recur [30 :op "inc" ["raw"] [31 :var "i"]] [32 :call "eve.map/skip-kv-at" [33 :var "sio'1"] [34 :var "node-off'1"] [35 :var "pos"]]]]]]]]]]]
 cost none :any 3
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

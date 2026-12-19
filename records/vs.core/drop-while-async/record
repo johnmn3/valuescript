@@ -28,8 +28,9 @@ leaf clo-cca62cea568fe7c6 0 "vs.core/drop-while-async-step"
 inline vs.core/async-iter-source
 inline vs.core/async-st
 inline vs.core/prog-h-async-iterable?
+type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/rt-passoc"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/drop-while-async" ["pred" "coll"] [1 :if [2 :any "no-axiom vs.core/prog-h-async-iterable?"] [3 :any "no-axiom vs.core/prog-h-drop-while-async-wasm"] [4 :let "st" [5 :any "no-axiom vs.core/async-st"] [6 :any "op do"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

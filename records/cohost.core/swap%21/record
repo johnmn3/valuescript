@@ -5,7 +5,7 @@ span sha256:ccfdeff104697f92fda53a69527fea153b47943cbc2589b0fa4a1049f9bbff01 498
 module meta meta.wasm sha256:53e057597f0a757bb4dc2535983871be3ed90f81ff579f98f9fb7fa3bc43194f 1093 kind=0
 module fn fn.wasm sha256:6fa139c29839d920149508740003815789cc829d193da33f7e45f92d392c9a57 534 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:42f45ae9a882e5bdd226243518a36816600ffcb80323e7b19949172c25e043ee 571 kind=1 arity=67
-module fn.2 fn.2.wasm sha256:f985e2781ada0424f74c8592884d27a58b5b7d95f53be9131738818659feae37 660 kind=1 arity=68
+module fn.2 fn.2.wasm sha256:5c8a64ccdcc25df42a1a947d44aebce38a7f337a814a49b4edf30bd1a261e3b4 739 kind=1 arity=68
 leaf meta 0 "cohost.core/swap!"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -42,4 +42,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/swap!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

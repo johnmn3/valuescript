@@ -6,8 +6,9 @@ module fn fn.wasm sha256:fc80a430ff83cd66356f8fdb2ca117556affbb8beec0c114050f479
 leaf fn 0 "--vs-long-overflow is not a form of the language: the overflow mode is the command line's option --long-overflow wrap|throw (of vs run, eval, -e, compile, test and bench), never a program's text"
 leaf fn 1 "vs.reader/reader-error!"
 inline vs.analyzer/vs-compile-error!
+type 1 [:fn [[] [:any [:no-summary "vs.reader/reader-error!"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ovf-refuse!" [] [1 :call "vs.analyzer/vs-compile-error!" [2 :const :other]]]
 cost none :callee 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

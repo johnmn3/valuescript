@@ -3,7 +3,7 @@ name vs.interop/-pm-write
 source src/vs/interop.vs
 span sha256:c4d91e7fb762724609c2d087f61c7d63dc4db2a090988204dd409e33ca1659f0 374
 module fn fn.wasm sha256:e9cad949e624e9e7ecd755075f5f664373578745f0429cbf28a87f2a4daa6b22 1127 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:65e27b488abae739777c74a1d05e541282a190255cd9d6500eede1f7e52d52d2 774 kind=1 arity=68
+module fn.1 fn.1.wasm sha256:6fd02e5a9f32d7b205895adabda18afaa69310e440e8f2a231c0ef0870261d60 853 kind=1 arity=68
 leaf fn 0 "string?"
 leaf fn 1 "vs.interop/-pm-append"
 leaf fn 2 "number?"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.interop/-pm-write" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

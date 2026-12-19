@@ -3,7 +3,7 @@ name eve.vec/pop-tail
 source vendor/eve/src/eve/vec.cljc
 span sha256:87ae657c1b0b60aaa8bbdf290d6afb20103c36c50fb773e3f6a1f440b7e83f6f 1132
 module meta meta.wasm sha256:5f8b4da0d713f74c4240f9123fdb261344d1e45c3aebf308d065a52ad7e54cd2 1332 kind=0
-module fn fn.wasm sha256:ebde03e4f2362498fb5921337e8d426d94f4fd4bc4e650a7a3b5d6bf2b827ea3 14486 kind=1 arity=68
+module fn fn.wasm sha256:67e5d34fbf6229b77723dafd6576184e3a1d3793aa3cb37b25ec5e3318576e2a 14565 kind=1 arity=68
 leaf meta 0 "eve.vec/pop-tail"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -60,4 +60,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/pop-tail" ["sio" "shift" "node-off" "cnt"] [1 :let "idx" [2 :op "bit-and" ["raw" "raw"] [3 :any "no-axiom vs.core/num-ushr"] [4 :any "op var"]] [5 :if [6 :op ">" ["raw" "raw"] [7 :var "shift"] [8 :any "op var"]] [9 :let "child-off" [10 :call "eve.vec/node-get" [11 :var "sio"] [12 :var "node-off"] [13 :var "idx"]] [14 :let "new-child" [15 :call "eve.vec/pop-tail" [16 :var "sio"] [17 :op "-" ["box" "box"] [18 :var "shift"] [19 :any "op var"]] [20 :var "child-off"] [21 :var "cnt"]] [22 :if [23 :let "and__0" [24 :any "no-axiom =="] [25 :if [26 :var "and__0"] [27 :any "no-axiom vs.core/num-zero?"] [28 :var "and__0"]]] [29 :any "op var"] [30 :let "new-node-off" [31 :call "eve.vec/clone-node!" [32 :var "sio"] [33 :var "node-off"]] [34 :any "op do"]]]]] [35 :if [36 :any "no-axiom vs.core/num-zero?"] [37 :any "op var"] [38 :let "new-node-off'1" [39 :call "eve.vec/clone-node!" [40 :var "sio"] [41 :var "node-off"]] [42 :any "op do"]]]]]]
 cost none :any 3
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

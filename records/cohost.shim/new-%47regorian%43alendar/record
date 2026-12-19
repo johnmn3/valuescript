@@ -5,8 +5,8 @@ span sha256:e173acc8e36ff81a2b4274bb28d956def7d2bb9b14d9e1b8bb147a3e64a36acf 331
 module meta meta.wasm sha256:e9dadbecfe4adbe46d3fec8dd5f5a819622287557659deea72c29e7addcf65e4 501 kind=0
 module fn fn.wasm sha256:aedaec9fbf2ed9badbb041474cd2809cc628d038eeb2348cb5bcda64238a3c45 566 kind=1 arity=64
 module fn.1 fn.1.wasm sha256:aae166b1ac0144c80412e2407e2a1821c829fac01df6c1bd2386953b1f90a288 540 kind=1 arity=67
-module fn.2 fn.2.wasm sha256:d43990404dc5336b0774c51cdd2aad05d6e70876fedead916f3005bc616b3573 635 kind=1 arity=69
-module fn.3 fn.3.wasm sha256:e151d4a793bb734b56418eb5598e739f0cf31950f141b93edde2ea8f3249a4c8 980 kind=1 arity=70
+module fn.2 fn.2.wasm sha256:e54a64135e4b4cdaa6665af225a75e120cf5d7075de5ac514fdd7b35fad93da5 728 kind=1 arity=69
+module fn.3 fn.3.wasm sha256:746eedc9c1faf9be657adaf7b8ede8ea605fea0691f0e0ab70c46f7a5a7cb070 1087 kind=1 arity=70
 leaf meta 0 "cohost.shim/new-GregorianCalendar"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/new-GregorianCalendar" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

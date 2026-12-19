@@ -3,7 +3,7 @@ name eve.tally/drop!
 source vendor/eve/src/eve/tally.cljc
 span sha256:b25d0bc73be61f46f5f0809881d98c39210f667505468535f901afda75a8442b 246
 module meta meta.wasm sha256:291fa406a67e7ac96679719e79e0466cad9cc3a0974b031a881d18f90b0243fc 917 kind=0
-module fn fn.wasm sha256:cb744392a092e31939c60b6992bc4fa0a71f123c30b78655199b5f8faa5081d1 1840 kind=1 arity=68
+module fn fn.wasm sha256:50437b0d818537ac31dd03473d34d7610357b08b491cd72b74a5787a372390d9 1919 kind=1 arity=68
 leaf meta 0 "eve.tally/drop!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.tally/drop!" ["sio" "off" "kind" "park!"] [1 :if [2 :call "eve.tally/live?" [3 :var "off"]] [4 :call "eve.tally/drop-one!" [5 :var "sio"] [6 :var "off"] [7 :var "kind"] [8 :var "park!"]] [9 :const nil]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

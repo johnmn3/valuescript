@@ -27,4 +27,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.macros/pvalues-core" ["exprs"] [1 :let "n" [2 :call "vs.form-runtime/formCount" [3 :var "exprs"]] [4 :loop [["i" [5 :const 0]] ["acc" [6 :call "vs.macros/-acc1" [7 :call "vs.macros/-core-sym" [8 :const :other]]]]] [9 :if [10 :any "no-axiom <"] [11 :recur [12 :any "no-axiom +"] [13 :call "vs.macros/-acc-push" [14 :var "acc"] [15 :call "vs.macros/-list3" [16 :call "vs.macros/-sym" [17 :const :other]] [18 :call "vs.macros/-vec0"] [19 :call "vs.macros/-fnth" [20 :var "exprs"] [21 :var "i"]]]]] [22 :call "vs.macros/-make-list" [23 :var "acc"]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

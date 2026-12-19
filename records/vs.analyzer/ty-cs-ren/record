@@ -14,8 +14,9 @@ leaf fn 7 "t"
 leaf fn 8 "str"
 leaf fn 9 "assoc"
 inline vs.analyzer/ty-fresh
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Assoc t2 t3 :string t4] [:Counted t1] [:Get t2 t3 t5] [:Join t0 t6 t2] [:Join t4 t2 t6] [:Seqable t1 t3]] [:fn [[t0 t1] t2]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-cs-ren" ["m" "vs"] [1 :loop [["i" [2 :const 0]] ["a" [3 :var "m"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :if [9 :any "no-axiom nil?"] [10 :any "no-axiom assoc"] [11 :var "a"]]] [12 :var "a"]]]]
 cost none :any 5
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

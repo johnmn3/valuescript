@@ -13,4 +13,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.jit-wasm/w8-seq" ["c" "mode" "which"] [1 :let "n" [2 :if [3 :call "vs.jit-wasm/w8j-number?" [4 :var "c"]] [5 :call "vs.jit-wasm/ir-count" [6 :var "c"]] [7 :const 0]] [8 :if [9 :any "no-axiom >"] [10 :loop [["i" [11 :const 0]]] [12 :if [13 :any "no-axiom <"] [14 :if [15 :call "vs.jit-wasm/w8-walk" [16 :call "vs.jit-wasm/ir-nth" [17 :var "c"] [18 :var "i"]] [19 :var "mode"] [20 :var "which"]] [21 :const :other] [22 :recur [23 :any "no-axiom inc"]]] [24 :const :other]]] [25 :call "vs.jit-wasm/w8-walk" [26 :var "c"] [27 :var "mode"] [28 :var "which"]]]]]
 cost none :callee 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

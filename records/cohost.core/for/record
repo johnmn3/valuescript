@@ -3,7 +3,7 @@ name cohost.core/for
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:e1713e8a149e52a9becde40769c36270938f1e9aee2f5b9d0c620c20a63e1f6a 4479
 order 1000000
-module fn fn.wasm sha256:54cdace8cc4ed060ed9855d012608a0722cfe75d125a6beb91abc3d38d08902d 2251 kind=1 arity=68
+module fn fn.wasm sha256:50c86abd1327228d8e90667328a81822184fb7c41204116a5416e033633bc5d8 2330 kind=1 arity=68
 leaf fn 0 "\x01clojure.lang.IPersistentVector"
 leaf fn 1 "cohost.shim/instance-of?"
 leaf fn 2 "cohost.shim/new-IllegalArgumentException"
@@ -41,4 +41,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/for" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

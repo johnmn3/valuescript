@@ -4,8 +4,9 @@ source src/vs/analyzer.vs
 span sha256:19bcbe0d63bd13c915d2dd4e2c1042c54816037d6fae5086492f72697f9eb005 42
 module fn fn.wasm sha256:6a5b103d3d0e1ff39dae86441c70c554f3294b45496110214d094c2709cc37b9 370 kind=1
 leaf fn 0 "js-nth"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "form-nth"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/arity-shape-body" ["r"] [1 :any "no-axiom form-nth"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

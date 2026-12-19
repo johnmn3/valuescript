@@ -2,17 +2,16 @@ vs-record 1
 name vs.analyzer/mx-dl-spread
 source src/vs/analyzer.vs
 span sha256:8769df0fe0a93e60f253166c5ce4e88e20d046303cbd00117de102b9b5f4a008 434
-module fn fn.wasm sha256:b7226bd8278b13118041408c134c8c756d6ebf1f64964c1f721063282ff200ab 1809 kind=1
+module fn fn.wasm sha256:291144d11cb46e06609a65d71ef3a726cc26aef919b0b6f2c2dc248cf82b4862 1723 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "form-count"
 leaf fn 2 "js-nth"
 leaf fn 3 "vs.analyzer/mx-dl-fold"
 leaf fn 4 "vs.analyzer/reader-accum-push"
-leaf fn 5 "vs.core/rt-lng-bits"
 inline vs.analyzer/mx-acc-onto
-typed 0 any,any,long>any fn$t0
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 :long] [:or :nil t1]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/mx-dl-spread" ["x" "ps" "from"] [1 :loop [["j" [2 :var "from"]] ["a" [3 :call "vs.analyzer/reader-accum-new"]]] [4 :if [5 :any "no-axiom <"] [6 :let "v" [7 :call "vs.analyzer/mx-dl-fold" [8 :any "no-axiom form-nth"] [9 :var "ps"]] [10 :let "c" [11 :if [12 :any "no-axiom nil?"] [13 :const nil] [14 :any "no-axiom form-nth"]] [15 :if [16 :let "or__0" [17 :any "no-axiom nil?"] [18 :if [19 :var "or__0"] [20 :var "or__0"] [21 :any "no-axiom not"]]] [22 :const nil] [23 :recur [24 :any "no-axiom +"] [25 :call "vs.analyzer/mx-acc-onto" [26 :var "a"] [27 :var "c"] [28 :const 0] [29 :any "no-axiom form-count"]]]]]] [30 :var "a"]]]]
 cost none :callee 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

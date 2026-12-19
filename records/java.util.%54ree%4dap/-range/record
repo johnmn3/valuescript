@@ -2,7 +2,7 @@ vs-record 1
 name java.util.TreeMap/-range
 source src/java/util/TreeMap.vs
 span sha256:da714196752fe47fc163065dc2e935979910bddfd163b9a69c5ff2a79f7c937f 616
-module fn fn.wasm sha256:c8d0923a1b515d9622f2fb490c630a8a69bebd596a847c156cd6bd1c97e12a62 2229 kind=1 arity=69
+module fn fn.wasm sha256:1b5374bc41190b05c3fc8a77f6a2cac9e79d5d8087ce6eecc432776ac2ca2eff 2322 kind=1 arity=69
 leaf fn 0 "\x02:state"
 leaf fn 1 "get"
 leaf fn 2 "deref"
@@ -29,4 +29,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.util.TreeMap/-range" ["this" "from" "from-incl" "to" "to-incl"] [1 :let "cmp" [2 :call "java.util.TreeMap/-cmp" [3 :var "this"]] [4 :any "op do"]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

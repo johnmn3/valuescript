@@ -27,8 +27,9 @@ leaf fn 19 "vs.analyzer/ty-unify!"
 leaf clo-7f2ade4c86d3a3fc 0 "vs.analyzer/ty-gen-fn-arity"
 inline vs.analyzer/ty-fresh
 inline vs.analyzer/ty-vmap
+type 1 [:fn [[[:any [:no-instance :Seqable "[:tuple :none :none]"]] [:any [:interop "then"]]] [:vec [:or :string [:tuple [:vec [:any [:no-instance :Seqable "[:tuple :none :none]"]]] [:or :nil :string] :none]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-gen-lambda" ["cx" "n"] [1 :let "self" [2 :call "vs.analyzer/ty-fresh"] [3 :let "cx2" [4 :if [5 :any "no-axiom nil?"] [6 :var "cx"] [7 :any "no-axiom assoc-in"]] [8 :let "ars" [9 :call "vs.analyzer/ty-vmap" [10 :fn []] [11 :call "vs.analyzer/ty-fn-arities" [12 :var "n"]]] [13 :let "t" [14 :any "no-axiom into"] [15 :any "op do"]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

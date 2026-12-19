@@ -2,8 +2,8 @@ vs-record 1
 name vs.base.region/request!
 source src/vs/base/region.vs
 span sha256:1b94f44937d30afb441bd585c764ea7d0854bd2e788c5ef104042a6b88adf5b6 2015
-module fn fn.wasm sha256:be1772b54656e0a515d55e2461b20bcb5726a3f34ba8949503f21e67ad28ddde 705 kind=1 arity=70
-module fn.1 fn.1.wasm sha256:78c48ec3db1680b5ba033398e231d39fc3f97ca5a5815ad5b7aace76624e696b 3643 kind=1 arity=71
+module fn fn.wasm sha256:302ee74f011b0fe370a92277199194d23ff7ade12a4913878dbaf87ab97df89a 812 kind=1 arity=70
+module fn.1 fn.1.wasm sha256:df7b54d897e5d36902fda6c9f7e58d12d46eb3cab0573ad82beceddfd74829c3 3764 kind=1 arity=71
 leaf fn 0 "vs.base.region/request!"
 leaf fn.1 0 "vs.base.region/-doorbell"
 leaf fn.1 1 "lookup-value"
@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.base.region/request!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

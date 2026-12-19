@@ -3,7 +3,7 @@ name eve.flat.chunk/Ctx--vs-new
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:c18026e7adc8f09374cabb99d3efc36eaf6716c36653364d376814dc528d6db0 653
 order 1000000
-module fn fn.wasm sha256:e0392fb06465ab62eb6a3a746caf5361b32bc0233d8afc7f4af550429a7ae3f8 1055 kind=1 arity=71 rest=1
+module fn fn.wasm sha256:754bbadbc90377899b2313c6ca7199e9dc1886392a72a5f16b901994fb476c48 1176 kind=1 arity=71 rest=1
 leaf fn 0 "nth"
 leaf fn 1 "eve.flat.chunk/Ctx--vs-shape"
 leaf fn 2 "lookup-value"
@@ -15,4 +15,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/Ctx--vs-new" ["b" "bs" "root" "wide?" "syms" "shapes" "types" "decodes" "rhq" "rdigest" "plans"] [1 :let "s__" [2 :any "no-axiom vs.core/rt-struct-alloc-t"] [3 :any "op do"]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

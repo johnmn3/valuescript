@@ -32,8 +32,9 @@ leaf clo-0eb5a0cacc998e53 9 "greater-or-equal"
 leaf clo-0eb5a0cacc998e53 10 "values-equal"
 leaf clo-0eb5a0cacc998e53 11 "vs.analyzer/expand-with-shape"
 inline vs.analyzer/accumulator-from-args
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/vs-build-macro-fn" ["form"] [1 :let "n" [2 :any "no-axiom js-length"] [3 :let "i1" [4 :if [5 :any "no-axiom js-string?"] [6 :const 3] [7 :const 2]] [8 :let "idx" [9 :if [10 :any "no-axiom form-map?"] [11 :any "no-axiom +"] [12 :var "i1"]] [13 :let "first-f" [14 :any "no-axiom js-nth"] [15 :if [16 :let "and__0" [17 :any "no-axiom form-list?"] [18 :if [19 :var "and__0"] [20 :let "and__1" [21 :any "no-axiom >"] [22 :if [23 :var "and__1"] [24 :any "no-axiom form-vector?"] [25 :var "and__1"]]] [26 :var "and__0"]]] [27 :let "arities" [28 :call "vs.analyzer/reader-accum-new"] [29 :any "op do"]] [30 :if [31 :any "no-axiom not"] [32 :const nil] [33 :let "built" [34 :call "vs.analyzer/vs-build-single-arity" [35 :var "first-f"] [36 :call "vs.analyzer/form-slice" [37 :var "form"] [38 :any "no-axiom +"]]] [39 :if [40 :any "no-axiom nil?"] [41 :const nil] [42 :any "no-axiom get"]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

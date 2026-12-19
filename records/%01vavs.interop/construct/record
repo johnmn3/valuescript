@@ -3,7 +3,7 @@ name vavs.interop/construct
 source src/vs/interop.vs
 span sha256:d9b675e7d6fd083dbe2aef288dd53b7394a27358dd0a9d02644c84088a1559e7 24
 order 1000000
-module fn fn.wasm sha256:8d43deb2157676e0002513abea82a4d687681cca531d6d5ce0c1425554438eb5 715 kind=1 arity=71
+module fn fn.wasm sha256:0d777016248c933dfffc69431f41a9919141ed767cdae59b29e6db93bb3af218 836 kind=1 arity=71
 leaf fn 0 "vs.core/rt-vec-lit"
 leaf fn 1 "into"
 leaf fn 2 "vs.interop/construct*"
@@ -11,4 +11,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.interop/construct" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

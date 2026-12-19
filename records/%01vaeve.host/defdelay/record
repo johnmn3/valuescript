@@ -3,7 +3,7 @@ name vaeve.host/defdelay
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:e7d28c02ea853bfce29506dd838b5016a93f9a04c478ce3e02a31068e5e5a61c 9
 order 1
-module fn fn.wasm sha256:a14b6bba3d254a6b2b69cda3bab8dd18d863f93a60cc4a082fe4c49a90ff9f18 642 kind=1 arity=68
+module fn fn.wasm sha256:7158dc70e51ef4fac55006f1234fb54632461f8dcab4eca8403cc514609becfe 721 kind=1 arity=68
 leaf fn 0 "\x01clojure.core\x00defonce"
 leaf fn 1 "\x01clojure.core\x00delay"
 leaf fn 2 "list*"
@@ -12,4 +12,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.host/defdelay" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -5,8 +5,9 @@ span sha256:67fe1b164b247aad56f5de6c7de91446bf71a8137e102bcce82a69db16900be6 158
 module fn fn.wasm sha256:86ef782dfcbc72eebfb3c709bd609953ea455f0f65c1a4fcf6dbe6eb5028127a 737 kind=1
 leaf fn 0 "get"
 leaf fn 1 "conj"
+type 1 [:all [t0 t1 t2] [[:Get t1 :long t2]] [:fn [[t0 t1] [:vec :long]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/ty-gz-asc" ["n" "pl"] [1 :loop [["i" [2 :const 0]] ["a" [3 :op "vector" []]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :if [9 :any "no-axiom nil?"] [10 :var "a"] [11 :any "conj-receiver"]]] [12 :var "a"]]]]
+cost cir [0 :defn "vs.analyzer/ty-gz-asc" ["n" "pl"] [1 :loop [["i" [2 :const 0]] ["a" [3 :op "vector" []]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :if [9 :any "no-axiom nil?"] [10 :var "a"] [11 :op "conj" ["any" "raw"] [12 :var "a"] [13 :var "i"]]]] [14 :var "a"]]]]
 cost none :any 5
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

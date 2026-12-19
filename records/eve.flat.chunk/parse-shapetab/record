@@ -3,7 +3,7 @@ name eve.flat.chunk/parse-shapetab
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:761112e05a46e10ac9cb5d5b2e96ebf2233ab78641d01e57ccef99e4e725ec68 557
 module meta meta.wasm sha256:9b735d2f9eb76bca6b3e362a3741b1783efcc274d3d80ac73bf402914af487e4 872 kind=0
-module fn fn.wasm sha256:848a3124eb7f88e498fa0107770f5e1bea42315bce697e9f92fa6638b2bd08e8 1443 kind=1 arity=69
+module fn fn.wasm sha256:ead9dda3dc989e6fe45ca4c73a932f8bebae3eb32133d8b8dc656dd9bcb44d15 1536 kind=1 arity=69
 leaf meta 0 "eve.flat.chunk/parse-shapetab"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -37,4 +37,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/parse-shapetab" ["b" "at" "nshape" "wide?" "syms"] [1 :let "w" [2 :if [3 :var "wide?"] [4 :const 4] [5 :const 2]] [6 :let "entries" [7 :op "+" ["raw" "raw"] [8 :var "at"] [9 :op "*" ["raw" "raw"] [10 :var "w"] [11 :op "inc" ["raw"] [12 :var "nshape"]]]] [13 :any "no-axiom mapv"]]]]
 cost none :any 13
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

@@ -3,7 +3,7 @@ name eve.map/collect-tree-diff-offsets
 source vendor/eve/src/eve/map.cljc
 span sha256:4ab58fce36ecd8e3d93ef68a8c2fb229c608b645556ca2679b85f857581d4229 2435
 module meta meta.wasm sha256:4daa6d602805e9ebb1aebb30fb18bb3ed58ce48f3ea4aa66aed2b4107787839e 1004 kind=0
-module fn fn.wasm sha256:5d5e5427dbc3487506e41dbc53e20987dba1c9959cedb723ed6cbcb99adef45a 972 kind=1 arity=67
+module fn fn.wasm sha256:a469dc83026b6f4cd2d0c2fb848b7ab8278ad00da685e7ea456fd2d8e9708f7a 972 kind=1 arity=67
 leaf meta 0 "eve.map/collect-tree-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -29,11 +29,11 @@ leaf fn 2 "=="
 leaf fn 3 "transient"
 leaf fn 4 "volatile!"
 leaf fn 5 "identity"
-leaf fn 6 "clo-0e2fb4278db0ee1a"
+leaf fn 6 "clo-bb5878a37933e422"
 leaf fn 7 "deref"
 leaf fn 8 "persistent!"
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.map/collect-tree-diff-offsets" ["sio" "old-root" "new-root"] [1 :if [2 :let "or__0" [3 :any "no-axiom =="] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :any "no-axiom =="]]] [8 :op "vector" []] [9 :let "result" [10 :any "no-axiom clojure.core/volatile!"] [11 :any "op do"]]]]
 cost none :any 3
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

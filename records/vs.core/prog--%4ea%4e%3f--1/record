@@ -6,8 +6,9 @@ module fn fn.wasm sha256:dae565ffc49f6ba92c258c957351479c19284722f40e9a205b70965
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/rt-nan?"
 leaf fn 2 "vs.core/prog-h-cast-error"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-nan?"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--NaN?--1" ["x"] [1 :if [2 :any "no-axiom vs.core/rt-num?"] [3 :any "no-axiom vs.core/rt-nan?"] [4 :any "no-axiom vs.core/prog-h-cast-error"]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

@@ -2,16 +2,15 @@ vs-record 1
 name vs.analyzer/eo-oc-body
 source src/vs/analyzer.vs
 span sha256:e929ce51b07ec88d54837e989a2d1901aa1a95d9b3980d299802cc35115b95c8 266
-module fn fn.wasm sha256:37504ae671d805e8ed368b5e8e70246eb2ad2e1fcfb8b98335b3f5da7dbd6741 979 kind=1
+module fn fn.wasm sha256:58c35cfae13a9432c22b1e9d03a3beb9b8df511768f0f6d281e3459be1171f49 881 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/eo-oc-check"
 leaf fn 3 "vs.core/rt-drop-own"
-leaf fn 4 "vs.core/rt-lng-bits"
 inline vs.analyzer/eo-oc-kids
-typed 0 any,long,any,any,any,any,any>any fn$t0
+type 1 [:all [t0 t1 t2] [[:Counted t0] [:Seqable t0 t2]] [:fn [[[:any [:no-summary "form-nth"]] :long [:any [:no-summary "form-nth"]] [:or :boolean :nil] t0 [:or :nil t1] :none] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-oc-body" ["x" "from" "P" "stmt" "K" "ns" "depth"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :if [4 :any "no-axiom <"] [5 :any "op do"] [6 :const nil]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

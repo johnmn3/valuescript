@@ -4,7 +4,7 @@ source vendor/eve/src/eve/list.cljc
 span sha256:11b84e792979ed85b7b8404666385eff50b4b722b73e429ec64627aa3346a5b5 1885
 order 1
 module fn fn.wasm sha256:884966ef1121d78b018714883768ecf88094b7f3512ada7cb8805816d0e73433 540 kind=1 arity=67
-module fn.1 fn.1.wasm sha256:3a5f8339ed2b2faf385716b337459edb7bd95c88a6a531c275c4d677746ae92e 5744 kind=1 arity=68
+module fn.1 fn.1.wasm sha256:c41b6cd49eadc847df34787170ee5280d0afa4dadaba9a048733f7c77fa7e1a7 5823 kind=1 arity=68
 leaf fn 0 "\x02:free"
 leaf fn 1 "eve.list/retire-replaced-chain!"
 leaf fn.1 0 "eve.deftype-proto.alloc/NIL_OFFSET"
@@ -28,4 +28,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.list/retire-replaced-chain!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -3,7 +3,7 @@ name eve.thread.pool/submit*
 source vendor/eve/src/eve/thread/pool.cljc
 span sha256:49983e0e6bfa3ac0d4bf1eb70def4060c4ab3ef6ea8819f5de8f35b3db596986 268
 module meta meta.wasm sha256:319b26aef1a4d3bc8843233c86ddc8520824388405d1741b683704ac4616f034 840 kind=0
-module fn fn.wasm sha256:bde465f94f188c8c913c6f6f87af3b74adfed83bafc1b2a938fdcb415bb32ee8 4047 kind=1 arity=68
+module fn fn.wasm sha256:c081bfc2c7dd3853fdd82456367526c008ee0a8b5e957ec5b84545128587a43c 4126 kind=1 arity=68
 leaf meta 0 "eve.thread.pool/submit*"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -102,4 +102,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.pool/submit*" ["p" "f" "args" "opts"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

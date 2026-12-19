@@ -3,7 +3,7 @@ name vacohost.core/aset-float
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:3398b66df9b7249e663a328143ea598a8427fb21ce5b6b98674a27bb11cfd41a 641
 order 1000000
-module fn fn.wasm sha256:c328daa1b78fc15a5acce50ee9fbf937fb6403bbd415bf014bd862c1ae66baa1 809 kind=1 arity=68
+module fn fn.wasm sha256:709b632a4a8f9ea9be556a8355b7cff20cd1ca49bd37eaa8755cfbb7fdbec823 888 kind=1 arity=68
 leaf fn 0 "cohost.core/aset-float"
 leaf fn 1 "make-fn-value"
 leaf fn 2 "\x01vacohost.core/aset-float"
@@ -16,4 +16,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/aset-float" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

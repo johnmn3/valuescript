@@ -2,7 +2,7 @@ vs-record 1
 name clo-6c22e27d43fe4bb4
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:61b7379d51ee07788951e7090c30b54be062ad7fad20f59f989cabb32e16c1b5 2765
-module clo-6c22e27d43fe4bb4 clo-6c22e27d43fe4bb4.wasm sha256:04f08879dfb28fbafc278855254b861485167c925338e3c509b4e9ed1513ecd1 1981 kind=1 cid=clo-6c22e27d43fe4bb4 capc=4 argc=2 arity=70
+module clo-6c22e27d43fe4bb4 clo-6c22e27d43fe4bb4.wasm sha256:15e697da1ab4ef564339f4e4873c19fa7e32bd9daedfea0740686a5db6b50aa0 2088 kind=1 cid=clo-6c22e27d43fe4bb4 capc=4 argc=2 arity=70
 leaf clo-6c22e27d43fe4bb4 0 "deref"
 leaf clo-6c22e27d43fe4bb4 1 "\x02:hierarchy"
 leaf clo-6c22e27d43fe4bb4 2 "vs.core/rt-get-door"
@@ -18,4 +18,4 @@ leaf clo-6c22e27d43fe4bb4 11 "vs.core/rt-reset-door"
 leaf clo-6c22e27d43fe4bb4 12 "vs.core/prog--reset!--2"
 leaf clo-6c22e27d43fe4bb4 13 "vs.core/rt-kvmap-own"
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

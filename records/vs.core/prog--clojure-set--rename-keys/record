@@ -21,8 +21,9 @@ leaf fn 14 "vs.core/-c2-get3"
 leaf fn 15 "vs.core/rt-call3"
 leaf fn 16 "vs.core/prog--assoc--3"
 inline vs.core/prog--get--3
+type 1 [:fn [[[:any :recursive-type] [:any :call-any]] [:any :recursive-type]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--clojure-set--rename-keys" ["m" "kmap"] [1 :let "es" [2 :any "no-axiom vs.core/prog--seq"] [3 :let "base" [4 :loop [["q" [5 :var "es"]] ["acc" [6 :var "m"]]] [7 :if [8 :any "no-axiom vs.core/rt-nil?"] [9 :var "acc"] [10 :recur [11 :any "no-axiom vs.core/prog--next"] [12 :any "no-axiom vs.core/prog--dissoc--2"]]]] [13 :loop [["q'1" [14 :var "es"]] ["acc'1" [15 :var "base"]]] [16 :if [17 :any "no-axiom vs.core/rt-nil?"] [18 :var "acc'1"] [19 :let "e" [20 :any "no-axiom vs.core/prog--first"] [21 :let "old" [22 :any "no-axiom vs.core/prog--nth--3"] [23 :recur [24 :any "no-axiom vs.core/prog--next"] [25 :if [26 :any "no-axiom vs.core/prog--contains?--2"] [27 :any "no-axiom vs.core/prog--assoc--3"] [28 :var "acc'1"]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

@@ -2,14 +2,13 @@ vs-record 1
 name vs.analyzer/zh-kids-read-ok?
 source src/vs/analyzer.vs
 span sha256:6cfdeffbd3e7b4962acf7ab9d933950acab447658b1882a0eda94c256c5907be 177
-module fn fn.wasm sha256:246621b443ea2f0648008360682e4698bbd79c222241fffef696edcfca134da7 876 kind=1
+module fn fn.wasm sha256:61d22bb3643bdeff26ac059e4d84156f71edb75be74554909a865be948cb20a2 784 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/zh-read-ok?"
-leaf fn 3 "vs.core/rt-lng-bits"
-typed 0 any,long,any,any,any>any fn$t0
+type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "form-nth"]] :long t0 t1 [:or :nil t2]] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/zh-kids-read-ok?" ["x" "from" "a" "locals" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :var "from"]]] [5 :if [6 :any "no-axiom <"] [7 :if [8 :call "vs.analyzer/zh-read-ok?" [9 :any "no-axiom form-nth"] [10 :var "a"] [11 :var "locals"] [12 :var "ns"]] [13 :recur [14 :any "no-axiom +"]] [15 :const :other]] [16 :const :other]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

@@ -3,7 +3,7 @@ name cohost.core/if-some
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:69b48fa016717f357277fe3e4811fce6073ec44b0c1df7a96248277a39986279 1376
 order 1000000
-module fn fn.wasm sha256:1e2548486d6bd72c8cf3baeae4e6709ce8c15e35f434898235bd1d1b4cd63ffc 666 kind=1 arity=68
+module fn fn.wasm sha256:8ec4f1e286d090d21e6ded74bf8519f7afeea786ecad9902546fdded5c923a2a 745 kind=1 arity=68
 leaf fn 0 "\x01cohost.core\x00if-some"
 leaf fn 1 "list"
 leaf fn 2 "concat"
@@ -12,4 +12,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/if-some" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

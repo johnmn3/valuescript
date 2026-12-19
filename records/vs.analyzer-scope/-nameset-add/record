@@ -16,4 +16,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.analyzer-scope/-nameset-add" ["s" "k"] [1 :let "s'1" [2 :if [3 :any "no-axiom ="] [4 :call "vs.analyzer-scope/-nameset-new" [5 :const 16]] [6 :var "s"]] [7 :let "i" [8 :call "vs.analyzer-scope/-nameset-probe" [9 :var "s'1"] [10 :var "k"]] [11 :if [12 :any "no-axiom not"] [13 :var "s'1"] [14 :let "n" [15 :any "no-axiom +"] [16 :let "cap" [17 :any "no-axiom -"] [18 :if [19 :any "no-axiom >"] [20 :let "g" [21 :call "vs.analyzer-scope/-nameset-new" [22 :any "no-axiom *"]] [23 :any "op do"]] [24 :any "op do"]]]]]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

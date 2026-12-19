@@ -29,8 +29,9 @@ leaf fn 22 "vs.reader/reader-error!"
 inline vs.analyzer/vs-bound-has?
 inline vs.analyzer/vs-bound-text
 inline vs.analyzer/vs-compile-error!
+type 1 [:all [t0] [] [:fn [[t0 :string] [:any [:no-summary "vs.analyzer/make-var-node"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/vs-foreign-ref" ["fm" "nm"] [1 :let "bound" [2 :call "vs.analyzer-scope/nsmod-bound" [3 :var "fm"]] [4 :let "mns" [5 :call "vs.analyzer-scope/nsmod-ns" [6 :var "fm"]] [7 :let "op" [8 :call "vs.analyzer/vs-mem-accessor" [9 :var "nm"]] [10 :if [11 :any "no-axiom nil?"] [12 :let "q" [13 :any "no-axiom string-concat-3"] [14 :call "vs.analyzer/make-var-node" [15 :call "vs.analyzer/__vs-internId" [16 :var "q"]] [17 :var "q"]]] [18 :if [19 :call "vs.analyzer/vs-bound-has?" [20 :var "bound"] [21 :var "nm"]] [22 :let "q'1" [23 :any "no-axiom str"] [24 :call "vs.analyzer/make-var-node" [25 :call "vs.analyzer/__vs-internId" [26 :var "q'1"]] [27 :var "q'1"]]] [28 :if [29 :let "and__0" [30 :any "no-axiom not"] [31 :if [32 :var "and__0"] [33 :call "vs.analyzer/vs-bound-has?" [34 :var "bound"] [35 :const :other]] [36 :var "and__0"]]] [37 :let "q'2" [38 :any "no-axiom str"] [39 :call "vs.analyzer/make-var-node" [40 :call "vs.analyzer/__vs-internId" [41 :var "q'2"]] [42 :var "q'2"]]] [43 :call "vs.analyzer/vs-compile-error!" [44 :any "no-axiom str"]]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

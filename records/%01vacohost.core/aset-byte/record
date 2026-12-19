@@ -3,7 +3,7 @@ name vacohost.core/aset-byte
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:aa352405c08a5207564e93f14748ffe0ecdcd6953503ba46341cff9890e62c50 635
 order 1000000
-module fn fn.wasm sha256:1e0b25df404a28834fdf27802a849c4ebec2e62d847e27d8aac2e047f3328f07 807 kind=1 arity=68
+module fn fn.wasm sha256:e125af22da39ba85259e8998fe7ca4f2b512400a8eeb6e04437b694c34e23395 886 kind=1 arity=68
 leaf fn 0 "cohost.core/aset-byte"
 leaf fn 1 "make-fn-value"
 leaf fn 2 "\x01vacohost.core/aset-byte"
@@ -16,4 +16,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/aset-byte" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

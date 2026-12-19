@@ -2,9 +2,9 @@ vs-record 1
 name clo-9c8f6ff19a829728
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:e2e95aee3e2677f367db24d338c3a7d2909990e08a3af44ce04a1d79769b3165 956
-module clo-9c8f6ff19a829728 clo-9c8f6ff19a829728.wasm sha256:d483698e23b72ac04be915b4eb52c835d9e475099c09dbf73f0f682029080f34 695 kind=1 cid=clo-9c8f6ff19a829728 capc=2 argc=4 arity=70
+module clo-9c8f6ff19a829728 clo-9c8f6ff19a829728.wasm sha256:c7005f7b9eb4eb11e3000773e5b4702209e4f77eeb5a6b4323efbaf6e3734d19 802 kind=1 cid=clo-9c8f6ff19a829728 capc=2 argc=4 arity=70
 leaf clo-9c8f6ff19a829728 0 "cons"
 leaf clo-9c8f6ff19a829728 1 "seq-rest"
 leaf clo-9c8f6ff19a829728 2 "\x01vacohost.core/apply"
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

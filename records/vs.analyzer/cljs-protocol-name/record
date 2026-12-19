@@ -4,8 +4,9 @@ source src/vs/analyzer.vs
 span sha256:1359717402342451151a4673927a4fccc567764aedcb6bdc736021f29440ab1a 138
 module fn fn.wasm sha256:451cde5f18c1bc9cb971c08c6e6eff2bee0388340a61ba14b9a3a69e97a771d1 549 kind=1
 leaf fn 0 "cljs.core."
+type 1 [:all [t0] [] [:fn [[t0] :string]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/cljs-protocol-name" ["s"] [1 :let "nm" [2 :any "no-axiom reader-symbol-name"] [3 :if [4 :any "no-axiom string-starts-with?"] [5 :any "no-axiom substring-from"] [6 :var "nm"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

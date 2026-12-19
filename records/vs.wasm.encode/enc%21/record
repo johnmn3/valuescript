@@ -9,8 +9,9 @@ leaf fn 2 "vs.jit-wasm/rt-pos-enter"
 leaf fn 3 "vs.wasm.encode/enc-form!"
 leaf fn 4 "vs.jit-wasm/rt-pos-leave"
 inline vs.wasm.encode/st-mb
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.compiler-utils/form-nth"]] [:any [:no-summary "vs.compiler-utils/form-nth"]] [:any [:no-summary "vs.compiler-utils/form-conj"]]] [:or :nil :string]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.encode/enc!" ["st" "form" "hint" "labels"] [1 :if [2 :call "vs.compiler-utils/dsl-form?" [3 :var "form"]] [4 :let "mb" [5 :call "vs.wasm.encode/st-mb" [6 :var "st"]] [7 :let "pm" [8 :call "vs.jit-wasm/rt-pos-enter" [9 :var "mb"] [10 :var "form"]] [11 :let "t" [12 :call "vs.wasm.encode/enc-form!" [13 :var "st"] [14 :var "form"] [15 :var "hint"] [16 :var "labels"]] [17 :any "op do"]]]] [18 :call "vs.wasm.encode/enc-form!" [19 :var "st"] [20 :var "form"] [21 :var "hint"] [22 :var "labels"]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

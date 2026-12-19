@@ -5,8 +5,9 @@ span sha256:639b6fd8ce206a8068ce7fb885b8ae5b83c8da8ae0b2b922bf1056cbe4cb20a6 42
 module fn fn.wasm sha256:6eccd77a2f495bd7bcbe876a39d0f6c9545e91084527294aa66e2107b5c783ce 351 kind=1
 leaf fn 0 "get"
 leaf fn 1 "some?"
+type 1 [:all [t0 t1 t2] [[:Get t0 t1 t2]] [:fn [[t0 t1] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-name-in?" ["m" "x"] [1 :any "no-axiom some?"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

@@ -3,7 +3,7 @@ name cohost.io/OutputStreamValue--vs-new-ext
 source vendor/cohost/src/cohost/io.cljc
 span sha256:bb67cbcf2a11f6e2b5a69b6700acfab4c4e1a6f7b978e4bb2c6e829675690dcf 147
 order 1000000
-module fn fn.wasm sha256:d1cd6a7b172b6799ae66170147522bd5c217107693fe89a03e2f4c58bd6fa273 831 kind=1 arity=69
+module fn fn.wasm sha256:e05003119de7be8531f51a7c46fd159e9acb4e33a70b62b301da9ca4e720ffe8 924 kind=1 arity=69
 leaf fn 0 "cohost.io/OutputStreamValue--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay--154547567"
@@ -14,4 +14,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/OutputStreamValue--vs-new-ext" ["kind" "state" "under" "m__vsrec" "e__vsrec"] [1 :any "no-axiom vs.core/prog-h-rec-ext"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

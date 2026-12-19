@@ -3,7 +3,7 @@ name vacohost.core/swap!
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
 order 1000000
-module fn fn.wasm sha256:a8c59b20a4af55e11822ff5393017560a8f2bcc13536d44504f59410cd43a06f 687 kind=1 arity=69
+module fn fn.wasm sha256:32e1c61afb781aa46aa33e3deb23f016efd49f3e91d5fe7ee036e0916eb065ae 780 kind=1 arity=69
 leaf fn 0 "cohost.core/dot$swap"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/rt-vec-lit"
@@ -12,4 +12,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/swap!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

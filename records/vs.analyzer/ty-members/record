@@ -12,8 +12,9 @@ leaf fn 5 "conj"
 leaf fn 6 "vs.core/rt-supersede"
 leaf fn 7 "vs.core/rt-vec-lit"
 inline vs.analyzer/ty-drop
+type 1 [:all [t0 t1 t2 t3 t4] [[:Conj t2 t3 t4] [:Counted t0] [:Join [:tuple] t4 t2] [:Join t2 [:tuple t0] t1] [:Seqable t0 t3]] [:fn [[t0] t1]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-members" ["t"] [1 :if [2 :if [3 :any "no-axiom vector?"] [4 :any "no-axiom ="] [5 :const :other]] [6 :call "vs.analyzer/ty-drop" [7 :var "t"] [8 :const 1]] [9 :any "vector-items"]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

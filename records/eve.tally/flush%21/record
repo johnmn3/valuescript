@@ -3,7 +3,7 @@ name eve.tally/flush!
 source vendor/eve/src/eve/tally.cljc
 span sha256:b8aa9762f1dbeec75fd7328265dcf2fdfb135992c010b0cb011261cf08839938 5771
 module meta meta.wasm sha256:a72ae4a935a52a38a536ddf6da225c50e91ff436467be20be07ea845ebd0f128 2837 kind=0
-module fn fn.wasm sha256:9da71c5e3fc711dfacfefd41bc9062bcb344ee6b20c411eaa387d0d2785a174b 2938 kind=1 arity=68
+module fn fn.wasm sha256:19cce8d2f1a79adee2f71dd9e72267d763be68e221869b283f51d57d27ed5b4f 3017 kind=1 arity=68
 leaf meta 0 "eve.tally/flush!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -54,4 +54,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.tally/flush!" ["sio" "q" "ep-fn" "safe-fn"] [1 :let "safe" [2 :any "op call"] [3 :let "head" [4 :any "no-axiom first"] [5 :if [6 :let "and__0" [7 :any "no-axiom some?"] [8 :if [9 :var "and__0"] [10 :let "and__1" [11 :any "no-axiom some?"] [12 :if [13 :var "and__1"] [14 :any "no-axiom not"] [15 :var "and__1"]]] [16 :var "and__0"]]] [17 :const 0] [18 :loop [["rounds" [19 :const 0]] ["freed" [20 :const 0]]] [21 :let "entries" [22 :loop [] [23 :let "v" [24 :any "no-axiom deref"] [25 :if [26 :any "no-axiom compare-and-set!"] [27 :var "v"] [28 :recur]]]] [29 :let "k" [30 :if [31 :any "no-axiom nil?"] [32 :any "count-receiver"] [33 :loop [["i" [34 :const 0]]] [35 :if [36 :let "and__0'1" [37 :op "<" ["raw" "raw"] [38 :var "i"] [39 :any "count-receiver"]] [40 :if [41 :var "and__0'1"] [42 :op "<" ["raw" "raw"] [43 :let "c__gdf2090406331_1" [44 :let "r__gdf2090406331_2" [45 :any "no-axiom vs.core/rt-nth-door"] [46 :if [47 :any "no-axiom vs.core/rt-same?"] [48 :any "no-axiom vs.core/prog--nth--2"] [49 :var "r__gdf2090406331_2"]]] [50 :let "r__gdf2090406331_1" [51 :any "no-axiom vs.core/rt-get-door"] [52 :if [53 :any "no-axiom vs.core/rt-same?"] [54 :any "no-axiom vs.core/prog--get--2"] [55 :var "r__gdf2090406331_1"]]]] [56 :var "safe"]] [57 :var "and__0'1"]]] [58 :recur [59 :op "inc" ["raw"] [60 :var "i"]]] [61 :var "i"]]]] [62 :let "prefix" [63 :any "no-axiom subvec"] [64 :let "suffix" [65 :any "no-axiom subvec"] [66 :let "parked" [67 :any "no-axiom clojure.core/volatile!"] [68 :let "park!" [69 :fn []] [70 :let "stay" [71 :any "no-axiom clojure.core/volatile!"] [72 :let "n" [73 :any "no-axiom reduce"] [74 :any "op do"]]]]]]]]]]]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

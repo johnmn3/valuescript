@@ -4,9 +4,9 @@ source vendor/cohost-core/src/cohost/core.vs
 span sha256:f967f60cf1b8cc336d2c434f6af5569bd2edd1855b9da9c4b92e0634b669bd16 644
 module meta meta.wasm sha256:7551c65d9876ed95a8ea55586650da008989245cdf7f78d2961cf43249767001 1195 kind=0
 module fn fn.wasm sha256:7158788950bddcf8dce11f380405195cbae049e77cac5179c965b299df8650d7 2544 kind=1 arity=67
-module fn.1 fn.1.wasm sha256:67707f605317cb891856de1b7804e277f07c865162b7150444c6337156881e40 2620 kind=1 arity=68
-module fn.2 fn.2.wasm sha256:46b827ec213c96e8fca7bad9e13d5fc67eb90742afe8e3f82d8f995d405cfcdc 2647 kind=1 arity=69
-module fn.3 fn.3.wasm sha256:d0f88b78bb9925127ac01b23de2ced63b4454e1a31601b16729f624a95d01e7c 2697 kind=1 arity=70
+module fn.1 fn.1.wasm sha256:6e71d57be5a931a6c233e65953076779bb9a5a4fabef04c2801f9acf89277fa2 2699 kind=1 arity=68
+module fn.2 fn.2.wasm sha256:bdebd3ef04c1ce5081e198bd334a17db68b2e31e62792819efa9ad060b4b71bb 2740 kind=1 arity=69
+module fn.3 fn.3.wasm sha256:6a7b0562f392c8641e2ef6ca5755c0560614a97af9f0c6d69c9302c7e245e32f 2804 kind=1 arity=70
 leaf meta 0 "cohost.core/update"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -143,4 +143,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/update" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

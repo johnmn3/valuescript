@@ -2,7 +2,7 @@ vs-record 1
 name clo-725dcd920bd49b35
 source src/java/io/FilterReader.vs
 span sha256:532585cbd10e666866bdfe7d0281988ff76ae126b8eedd29cd6ab8b6252e4a1f 956
-module clo-725dcd920bd49b35 clo-725dcd920bd49b35.wasm sha256:f5a9bd9ed91f0206dc42435ee2266c744add7d11979d70af07bb3b3c3c2bd4f1 656 kind=1 cid=clo-725dcd920bd49b35 capc=0 argc=4 arity=68
+module clo-725dcd920bd49b35 clo-725dcd920bd49b35.wasm sha256:054b272f2f49ffd67f10e9f80a7922fa388b781bf7e8b09fb67d98ed209706b8 735 kind=1 cid=clo-725dcd920bd49b35 capc=0 argc=4 arity=68
 leaf clo-725dcd920bd49b35 0 "\x02:st"
 leaf clo-725dcd920bd49b35 1 "get"
 leaf clo-725dcd920bd49b35 2 "deref"
@@ -10,4 +10,4 @@ leaf clo-725dcd920bd49b35 3 "\x02:in"
 leaf clo-725dcd920bd49b35 4 "read"
 leaf clo-725dcd920bd49b35 5 "vs.interop/invoke"
 layout value collection
-minter 427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340 cutoff=a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b diverged=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340

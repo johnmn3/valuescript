@@ -4,8 +4,9 @@ source src/vs/core.vs
 span sha256:86eab5100dad0689a631a1a5321418c363efa14a67cbd33b64d19365979a875b 156
 module fn fn.wasm sha256:ec872fcae958cefc9e2e44240cbe47fe4e389a5ae9354bb7448cdd96f52843df 351 kind=1
 leaf fn 0 "vs.core/prog--pop--1"
+type 1 [:fn [[[:any :recursive-type]] [:any [:no-summary "vs.core/rt-vpop"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/vs-pop" ["coll"] [1 :any "no-axiom vs.core/prog--pop--1"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

@@ -4,8 +4,9 @@ source src/vs/core.vs
 span sha256:9860b81eb64364809ada9e3ddbbbd7f36365c041b30a82055fee3db6a59270dc 53
 module fn fn.wasm sha256:488205b064d17ad4d568903281f20865bcdc9ea66d6c4ae5ee19b3318c6483fb 352 kind=1
 leaf fn 0 "vs.core/num-foldx"
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/num-negx"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--vs-core--num-addx--&" ["v"] [1 :any "no-axiom vs.core/num-foldx"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

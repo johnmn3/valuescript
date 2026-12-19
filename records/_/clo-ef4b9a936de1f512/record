@@ -2,8 +2,8 @@ vs-record 1
 name clo-ef4b9a936de1f512
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:ff39fc52d1f5ce2d146057a25ec857d42a04fce9d7e72bea1d62a1081f762b1b 674
-module clo-ef4b9a936de1f512 clo-ef4b9a936de1f512.wasm sha256:7ad7ac25cc4256f92e87a5e6f73f683e8cac3b61272a92605d7164d5b1a2517c 736 kind=1 cid=clo-ef4b9a936de1f512 capc=2 argc=2 arity=68
+module clo-ef4b9a936de1f512 clo-ef4b9a936de1f512.wasm sha256:76070a862ac4e4c99e505976207bbce7401a8634e7676120245c9be4f05ee162 815 kind=1 cid=clo-ef4b9a936de1f512 capc=2 argc=2 arity=68
 leaf clo-ef4b9a936de1f512 0 "cohost.shim/new-Reduced"
 leaf clo-ef4b9a936de1f512 1 "lookup-value"
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

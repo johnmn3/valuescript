@@ -3,7 +3,7 @@ name vaeve.flat.chunk/defseqhandle
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:97d314182f0e29e53210147c8b1f781d972ad8a903be37059506688ffc2f2257 51186
 order 1
-module fn fn.wasm sha256:fd86eecb7cb431857c381102235574c3b9fc0d3aa63253dd6825b7be0390b5cb 11972 kind=1 arity=71
+module fn fn.wasm sha256:7faad54c3d6879d02609477d94b50c342ea3910885361d76a489cf1b7e42b02e 12093 kind=1 arity=71
 leaf fn 0 "nth"
 leaf fn 1 "nthrest"
 leaf fn 2 "seq"
@@ -209,4 +209,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/defseqhandle" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

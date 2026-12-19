@@ -6,8 +6,9 @@ module fn fn.wasm sha256:6df6abdb7ed1ffe7b0b325aceee0b65811f69b9164ef9cae5645cea
 leaf fn 0 " vs-tbox-keys "
 leaf fn 1 "vs.core/prog-h-str1"
 leaf fn 2 "vs.core/rt-scat"
+type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-scat"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-tbox-keys-key" ["fid"] [1 :any "no-axiom vs.core/rt-scat"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

@@ -18,8 +18,9 @@ leaf fn 11 "java.lang.RuntimeException"
 leaf fn 12 "\x02:message"
 leaf fn 13 "throw-error"
 inline vs.core/prog-h-throwable
+type 1 [:all [t0 t1 t2 t3] [[:Counted t1] [:Counted t2]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/rt-typed"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-record-from-vec" ["key" "fs" "x" "cls"] [1 :let "n" [2 :any "no-axiom vs.core/rt-vcount"] [3 :let "c" [4 :any "no-axiom vs.core/rt-vcount"] [5 :if [6 :any "no-axiom ="] [7 :loop [["i" [8 :const 0]] ["r" [9 :any "no-axiom vs.core/rt-passoc"]]] [10 :if [11 :any "no-axiom <"] [12 :recur [13 :any "no-axiom +"] [14 :any "no-axiom vs.core/rt-passoc"]] [15 :any "no-axiom vs.core/rt-typed"]]] [16 :any "op throw"]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

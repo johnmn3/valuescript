@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-lookingAt" ["mt"] [1 :let "map__0" [2 :any "no-axiom deref"] [3 :let "map__0'1" [4 :if [5 :any "no-axiom clojure.core/seq?"] [6 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [7 :var "map__0"]] [8 :let "s" [9 :let "r__gdf399328643_2" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf399328643_2"]]] [15 :let "r" [16 :if [17 :any "op var"] [18 :let "callee__v" [19 :any "op var"] [20 :any "op call"]] [21 :let "r'1" [22 :let "callee__v'1" [23 :any "op var"] [24 :any "op call"]] [25 :if [26 :let "and__0" [27 :var "r'1"] [28 :if [29 :var "and__0"] [30 :any "no-axiom vs.core/num-zero?"] [31 :var "and__0"]]] [32 :var "r'1"] [33 :const nil]]]] [34 :any "op do"]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

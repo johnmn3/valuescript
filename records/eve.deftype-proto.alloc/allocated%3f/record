@@ -97,4 +97,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.alloc/allocated?" ["sio" "slab-offset"] [1 :let "ctx" [2 :call "eve.slab-io/domain-ctx" [3 :call "eve.deftype-proto.alloc/domain-root" [4 :var "sio"]]] [5 :if [6 :any "no-axiom vs.core/num-equals"] [7 :call "eve.deftype-proto.alloc/ctx-allocated?" [8 :var "ctx"] [9 :var "slab-offset"]] [10 :let "if_let__0" [11 :call "eve.deftype-proto.alloc/host-op" [12 :const :other]] [13 :if [14 :var "if_let__0"] [15 :let "f" [16 :var "if_let__0"] [17 :any "op call"]] [18 :const :other]]]]]]
 cost none :callee 3
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

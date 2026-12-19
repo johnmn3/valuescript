@@ -3,7 +3,7 @@ name eve.flat.chunk/scan-map!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:e7e719e45ca4a7c6efa84991bee32abb66874f1b50c6903a25ae84e5ac844bda 4939
 order 1
-module fn fn.wasm sha256:e258c49738c3ea127b2e8ab3e1f6ee6ba2c234449deffc8de793eb9abba2e4ee 2129 kind=1 arity=68
+module fn fn.wasm sha256:f44e5bb253c66dc8f79f5490989d61c0ef651bd35070f105488d970d9e6659a1 2208 kind=1 arity=68
 leaf fn 0 "vs.core/rt-kvec?"
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
@@ -27,4 +27,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/scan-map!" ["m" "counts" "shapes" "types"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

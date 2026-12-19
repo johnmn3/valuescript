@@ -2,11 +2,11 @@ vs-record 1
 name java.util.AbstractCollection/-fn2
 source src/java/util/AbstractCollection.vs
 span sha256:1ae10da3d601fed5356775b87fc53e82f38021ab6d80d415018551132f09d347 65
-module fn fn.wasm sha256:12c989295c34788e31a4917ef4f8e124224478267252d60d54073ee603ba4db1 723 kind=1 arity=68
+module fn fn.wasm sha256:e031050c962608b9a4342d33a7b82e2380e51cc4a312ebd6b8fb5c7516032399 802 kind=1 arity=68
 leaf fn 0 "fn?"
 leaf fn 1 "vs.interop/invoke"
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.util.AbstractCollection/-fn2" ["f" "x" "y" "sam"] [1 :if [2 :any "no-axiom fn?"] [3 :any "op call"] [4 :call "vs.interop/invoke" [5 :var "f"] [6 :var "sam"] [7 :var "x"] [8 :var "y"]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

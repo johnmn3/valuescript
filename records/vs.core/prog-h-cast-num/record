@@ -5,8 +5,9 @@ span sha256:709c6348d221d812661965502c74004c853bb328f87e7072064ee4325b79cb89 69
 module fn fn.wasm sha256:d6e77085a495c35fe570bb9f9de49a8f3eec225c653d8b74db4f8b81cbe4a6c3 469 kind=1
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/prog-h-cast-error"
+type 1 [:all [t0] [] [:fn [[t0] t0]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-cast-num" ["x"] [1 :if [2 :any "no-axiom vs.core/rt-num?"] [3 :var "x"] [4 :any "no-axiom vs.core/prog-h-cast-error"]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

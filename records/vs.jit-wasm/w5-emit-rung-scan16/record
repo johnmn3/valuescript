@@ -32,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.jit-wasm/w5-emit-rung-scan16" ["mb" "node" "env"] [1 :let "s0" [2 :call "vs.jit-wasm/w5-rung-s" [3 :var "mb"] [4 :const 0]] [5 :let "s1" [6 :call "vs.jit-wasm/w5-rung-s" [7 :var "mb"] [8 :const 1]] [9 :let "s2" [10 :call "vs.jit-wasm/w5-rung-s" [11 :var "mb"] [12 :const 2]] [13 :let "m32" [14 :any "no-axiom +"] [15 :let "vl" [16 :call "vs.jit-wasm/w5-v128-local" [17 :var "mb"] [18 :var "env"]] [19 :any "op do"]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

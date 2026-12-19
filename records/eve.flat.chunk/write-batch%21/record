@@ -3,7 +3,7 @@ name eve.flat.chunk/write-batch!
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:32406941a9e3dd886781ec35bd99cd778e553b7d2cb4b5a1836df0d05ea11856 1291
 module meta meta.wasm sha256:fdab61a33548d25e66ee3d5e59466393e8e701a0f43e10dec34c22d6ebf94125 932 kind=0
-module fn fn.wasm sha256:4aaa3fdfc5a234c264fd4d6321ad1b00aad2371a18dd4be2e2d126d545592274 8170 kind=1 arity=68
+module fn fn.wasm sha256:d838c140496c92ebc7f459a60dbce401746e0be780b93ef4af52dc417ad5e082 8249 kind=1 arity=68
 leaf meta 0 "eve.flat.chunk/write-batch!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -73,4 +73,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/write-batch!" ["w" "cx" "shape-idx" "rows"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

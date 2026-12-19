@@ -1,0 +1,25 @@
+vs-record 1
+name clo-3be132e240318a39
+source src/vs/base/bin.vs
+span sha256:f72cb1beb9bf69d98a8093ac47cde233e0e408647287d40fcd2cd8d5e5748ab0 161
+module clo-3be132e240318a39 clo-3be132e240318a39.wasm sha256:457225f83d5b532b70f23b62621baba3f1fa4c814c09061b75d6b822f93a959c 1738 kind=1 cid=clo-3be132e240318a39 capc=2 argc=0 arity=66
+leaf clo-3be132e240318a39 0 "seq"
+leaf clo-3be132e240318a39 1 "chunked-seq?"
+leaf clo-3be132e240318a39 2 "chunk-first"
+leaf clo-3be132e240318a39 3 "count"
+leaf clo-3be132e240318a39 4 "chunk-buffer"
+leaf clo-3be132e240318a39 5 "nth"
+leaf clo-3be132e240318a39 6 "quot"
+leaf clo-3be132e240318a39 7 "subs"
+leaf clo-3be132e240318a39 8 "mod"
+leaf clo-3be132e240318a39 9 "str"
+leaf clo-3be132e240318a39 10 "chunk-append"
+leaf clo-3be132e240318a39 11 "chunk"
+leaf clo-3be132e240318a39 12 "chunk-rest"
+leaf clo-3be132e240318a39 13 "clo-69fdd7ff9b30a5fe"
+leaf clo-3be132e240318a39 14 "chunk-cons"
+leaf clo-3be132e240318a39 15 "first"
+leaf clo-3be132e240318a39 16 "rest"
+leaf clo-3be132e240318a39 17 "cons"
+layout value
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

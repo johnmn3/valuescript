@@ -8,8 +8,9 @@ leaf fn 1 "values-equal"
 leaf fn 2 "unchecked-long"
 leaf fn 3 "double"
 leaf fn 4 "unchecked-double"
+type 1 [:all [t0 t1] [[:Join t0 :nil t1]] [:fn [[t0] [:or :nil :string]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/num-hint-conv" ["t"] [1 :let "nm" [2 :if [3 :any "no-axiom reader-symbol?"] [4 :any "no-axiom reader-symbol-name"] [5 :if [6 :any "no-axiom js-string?"] [7 :var "t"] [8 :const nil]]] [9 :if [10 :any "no-axiom ="] [11 :const :other] [12 :if [13 :any "no-axiom ="] [14 :const :other] [15 :const nil]]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

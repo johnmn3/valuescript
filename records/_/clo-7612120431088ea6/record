@@ -2,7 +2,7 @@ vs-record 1
 name clo-7612120431088ea6
 source vendor/cohost/src/cohost/thread.cljc
 span sha256:82b1eb6dc0745ee37dfb1b29efc4eb030afa0d46d26c103f7436f7c2189b4f4b 2060
-module clo-7612120431088ea6 clo-7612120431088ea6.wasm sha256:16626dab0ff5d7cfbc7a77aca41abc352d241c26434cda821d98bd76ca1908a8 594 kind=1 cid=clo-7612120431088ea6 capc=0 argc=4 arity=68
+module clo-7612120431088ea6 clo-7612120431088ea6.wasm sha256:2f0eb25f710bb315b352f69d9377b669e58796a869e52018699fece9e94f7e85 673 kind=1 cid=clo-7612120431088ea6 capc=0 argc=4 arity=68
 leaf clo-7612120431088ea6 0 "cohost.thread/dispatch!"
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

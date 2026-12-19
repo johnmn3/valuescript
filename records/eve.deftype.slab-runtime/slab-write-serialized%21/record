@@ -3,7 +3,7 @@ name eve.deftype.slab-runtime/slab-write-serialized!
 source vendor/eve/src/eve/deftype/slab_runtime.cljc
 span sha256:287ac78de8e0f4a82919ae6f95bf7076f38ef63065ee5d97ec81e5c03c0ac19f 950
 module meta meta.wasm sha256:c4807df6583bf5cd3546bc0fdd734ab20b1b28eff95d104932b41abc47ab2392 1159 kind=0
-module fn fn.wasm sha256:962dc98060f3a189dd5fb66c84c563f5018bac741417b4169e2826316212685d 12825 kind=1 arity=68
+module fn fn.wasm sha256:1c2524989bbc72310b14ae855ade4374a32ec6bf6e8ea24628cb97082049eb89 12904 kind=1 arity=68
 leaf meta 0 "eve.deftype.slab-runtime/slab-write-serialized!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -56,4 +56,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype.slab-runtime/slab-write-serialized!" ["sio" "slab-off" "field-offset" "val"] [1 :if [2 :any "no-axiom nil?"] [3 :any "op do"] [4 :let "encoded" [5 :call "eve.codec/encode-value" [6 :var "sio"] [7 :var "val"]] [8 :let "byte-len" [9 :any "no-axiom clojure.core/alength"] [10 :let "ser-off" [11 :call "eve.slab-io/alloc!" [12 :var "sio"] [13 :op "+" ["box" "box"] [14 :const 4] [15 :var "byte-len"]]] [16 :any "op do"]]]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

@@ -12,8 +12,9 @@ leaf fn 5 "vs.analyzer/f1-core-head?"
 leaf fn 6 "head"
 leaf fn 7 "vs.analyzer/f1-why-off!"
 leaf fn 8 "vs.analyzer/f1-why-step-off!"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/f1-why-xs-off!" ["xf" "locals" "ns"] [1 :if [2 :call "vs.analyzer/f1-why?"] [3 :if [4 :any "no-axiom form-list?"] [5 :let "xh" [6 :if [7 :any "no-axiom >"] [8 :any "no-axiom form-nth"] [9 :const nil]] [10 :if [11 :if [12 :any "no-axiom reader-symbol?"] [13 :any "no-axiom ="] [14 :const :other]] [15 :if [16 :any "no-axiom not"] [17 :call "vs.analyzer/f1-why-off!" [18 :const :other] [19 :const :other]] [20 :const nil]] [21 :call "vs.analyzer/f1-why-step-off!" [22 :var "xf"] [23 :var "locals"] [24 :var "ns"]]]] [25 :call "vs.analyzer/f1-why-step-off!" [26 :var "xf"] [27 :var "locals"] [28 :var "ns"]]] [29 :const nil]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

@@ -3,7 +3,7 @@ name vaeve.thread/=>>
 source vendor/eve/src/eve/thread.cljc
 span sha256:4b34afd54d1d82791ca30f2f3088b7f6966b2f085fb0f9371cdd57361e97255f 832
 order 1
-module fn fn.wasm sha256:693f9cae702306ed72918687a35a02e395494b36139d97573df8448abf05df10 843 kind=1 arity=68
+module fn fn.wasm sha256:1cd416a6fade9e0b2e7666a23fe0e6b3c7f474c6d62d5169c301f874c6368026 922 kind=1 arity=68
 leaf fn 0 "clo-888bfaa98720a55d"
 leaf fn 1 "map"
 leaf fn 2 "eve.thread.fold/segments"
@@ -17,4 +17,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread/=>>" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

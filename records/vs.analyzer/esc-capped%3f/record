@@ -13,8 +13,9 @@ leaf fn 6 "str"
 leaf fn 7 "form-count"
 leaf fn 8 "js-nth"
 leaf fn 9 "values-equal"
+type 1 [:all [t0] [] [:fn [[:string t0] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/esc-capped?" ["hn" "ns"] [1 :let "seen" [2 :any "no-axiom deref"] [3 :let "cn" [4 :any "no-axiom str"] [5 :if [6 :any "no-axiom nil?"] [7 :const :other] [8 :loop [["i" [9 :const 0]]] [10 :if [11 :any "no-axiom <"] [12 :if [13 :any "no-axiom ="] [14 :const :other] [15 :recur [16 :any "no-axiom +"]]] [17 :const :other]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

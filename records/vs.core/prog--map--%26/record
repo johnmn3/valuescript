@@ -2,13 +2,14 @@ vs-record 1
 name vs.core/prog--map--&
 source src/vs/core.vs
 span sha256:e325218182aa73b0c6cc35ee6c51406b2f5b18ac08288c0955b9c2b6d70cafac 94
-module fn fn.wasm sha256:a920c42f833361236fd7298208b4239a1644c3b9a0254f5d0526eae01b4138fc 479 kind=1
+module fn fn.wasm sha256:68768f41a64b05c795376b6fed2c5d43893bd519ebc5ee51904217b675523fd7 502 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/prog-h-sr-args"
 leaf fn 2 "vs.core/rt-vcount"
 leaf fn 3 "vs.core/prog-h-hof-mapnx"
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/rt-hof-at"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--map--&" ["v"] [1 :any "no-axiom vs.core/prog-h-hof-mapnx"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

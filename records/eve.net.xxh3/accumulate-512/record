@@ -3,7 +3,7 @@ name eve.net.xxh3/accumulate-512
 source vendor/eve/adapters/crypto/portable/src/eve/net/xxh3.cljc
 span sha256:4d7c7ea0ab167f4f898c29b432494cc986cca82c008132f9bdf402583ea39cec 315
 module meta meta.wasm sha256:42b58e32234ca41697a4aeba2ff46c21383eca61e0abb7cf1b841bab14f0aa3c 846 kind=0
-module fn fn.wasm sha256:e795381a0501b8751842e828bdd55958bf650373a8d592e892bbf6dadfb36ca2 685 kind=1 arity=68
+module fn fn.wasm sha256:184d81303d33e8791a959db391beed0311bc24210f54b4746b0d270b98cb37b0 764 kind=1 arity=68
 leaf meta 0 "eve.net.xxh3/accumulate-512"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -30,4 +30,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.net.xxh3/accumulate-512" ["acc" "bs" "i" "so"] [1 :any "no-axiom reduce"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

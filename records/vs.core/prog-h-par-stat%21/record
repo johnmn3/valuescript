@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-par-stat!
 source src/vs/core.vs
 span sha256:85f1a70c003140e4414af219e5a85afdc10cadf8039391a07c77b2e1db9f313c 128
-module fn fn.wasm sha256:b10d1393ea1c690ceee3b910def685b7d4b1675337d0b6e41a6d3cb172fc94b2 811 kind=1
+module fn fn.wasm sha256:d317199e626e86102dc7cad5bc5a17963ba6e6510e205b9ac2eb02e9d6100033 755 kind=1
 module clo-20f0692088c3e679 clo-20f0692088c3e679.wasm sha256:8312a2b99ddd93bc2e8c9a5c90712ea72c6d1b8058a41c41009d23d295ae9a51 470 kind=1 cid=clo-20f0692088c3e679 capc=1 argc=1
 leaf fn 0 " vs-par-stats"
 leaf fn 1 "vs.core/rt-var-find"
@@ -13,13 +13,13 @@ leaf fn 5 "vs.core/rt-atom-new"
 leaf fn 6 "vs.core/rt-var-put-absent!"
 leaf fn 7 "clo-20f0692088c3e679"
 leaf fn 8 "vs.core/prog-h-place-swap!"
-leaf fn 9 "vs.core/rt-lng-bits"
 leaf clo-20f0692088c3e679 0 "vs.core/prog--nth--2"
 leaf clo-20f0692088c3e679 1 "vs.core/prog--assoc--3"
 inline vs.core/prog-h-par-place
-typed 0 long>long fn$t0
+type 1 [:fn [[:long] :long]]
+typed 0 any>long fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-par-stat!" ["i"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

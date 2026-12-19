@@ -2,7 +2,7 @@ vs-record 1
 name clo-85f6fbf68ba89a06
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:f7c309c95af6642c6df1c9cd15fd1e0360089c50111c5a7d50aad00cfc69c4bf 848
-module clo-85f6fbf68ba89a06 clo-85f6fbf68ba89a06.wasm sha256:bed38552094600125ac7eb3aa411628d7ba9fe456e2ce6333d94d40df81ac201 1005 kind=1 cid=clo-85f6fbf68ba89a06 capc=2 argc=3 arity=69
+module clo-85f6fbf68ba89a06 clo-85f6fbf68ba89a06.wasm sha256:61dc2d479c3a7c99c0765e9ce6cfa7897b06135fc59a0c21723fa2f73d3d6c98 1098 kind=1 cid=clo-85f6fbf68ba89a06 capc=2 argc=3 arity=69
 leaf clo-85f6fbf68ba89a06 0 "cohost.core/*unchecked-math*"
 leaf clo-85f6fbf68ba89a06 1 "lookup-value"
 leaf clo-85f6fbf68ba89a06 2 "identity"
@@ -14,4 +14,4 @@ leaf clo-85f6fbf68ba89a06 7 "concat"
 leaf clo-85f6fbf68ba89a06 8 "seq"
 leaf clo-85f6fbf68ba89a06 9 "cohost.core/reduce1"
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

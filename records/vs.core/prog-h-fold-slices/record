@@ -65,8 +65,9 @@ leaf clo-68b3ee99eca64bd8 0 "vs.core/prog--nth--2"
 leaf clo-68b3ee99eca64bd8 1 "vs.core/prog--assoc--3"
 inline vs.core/prog--get--2
 inline vs.core/prog-h-fold-slice-key
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 [:fn [[[:any [:no-summary "vs.core/vector-nth2"]]] t1]] [:any [:no-summary "vs.core/rt-seq-from"]] t2 [:fn [[] t3]]] [:any [:no-summary "vs.core/rt-call2"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-fold-slices" ["combinef" "slice-fn" "slices" "seed" "rerun"] [1 :let "unit" [2 :fn []] [3 :let "runner" [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :var "unit"] [7 :fn []]] [8 :let "units" [9 :any "no-axiom vs.core/prog--thread-pmap-chunks--2"] [10 :loop [["i" [11 :const 0]] ["acc" [12 :var "seed"]]] [13 :if [14 :any "no-axiom <"] [15 :let "u" [16 :any "no-axiom vs.core/prog--nth--2"] [17 :let "code" [18 :any "no-axiom vs.core/prog--nth--2"] [19 :if [20 :any "no-axiom ="] [21 :any "op call"] [22 :if [23 :any "no-axiom ="] [24 :any "op throw"] [25 :let "p" [26 :any "no-axiom vs.core/prog--nth--2"] [27 :if [28 :any "no-axiom vs.core/prog-h-reduced?"] [29 :any "no-axiom vs.core/rt-call2"] [30 :recur [31 :any "no-axiom +"] [32 :any "no-axiom vs.core/rt-call2"]]]]]]]] [33 :var "acc"]]]]]]]
 cost none :any 5
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

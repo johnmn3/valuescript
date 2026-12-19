@@ -34,4 +34,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.deftype-proto.data/initial-capacity-for-class" ["class-idx"] [1 :let "caps" [2 :any "op var"] [3 :let "len" [4 :any "count-receiver"] [5 :if [6 :let "and__0" [7 :any "no-axiom vs.core/num-ge"] [8 :if [9 :var "and__0"] [10 :op "<" ["raw" "raw"] [11 :var "class-idx"] [12 :var "len"]] [13 :var "and__0"]]] [14 :let "r__gdf675782762_0" [15 :any "no-axiom vs.core/rt-nth-door"] [16 :if [17 :any "no-axiom vs.core/rt-same?"] [18 :any "no-axiom vs.core/prog--nth--2"] [19 :var "r__gdf675782762_0"]]] [20 :op "*" ["raw" "raw"] [21 :const 64] [22 :const 1024]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

@@ -13,4 +13,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.reader/instant-divide" ["a" "b"] [1 :let "t" [2 :call "vs.reader/instant-unsigned-divide" [3 :if [4 :any "no-axiom <"] [5 :any "no-axiom -"] [6 :var "a"]] [7 :var "b"]] [8 :let "q" [9 :if [10 :any "no-axiom <"] [11 :any "no-axiom -"] [12 :var "t"]] [13 :if [14 :any "no-axiom <"] [15 :any "no-axiom -"] [16 :var "q"]]]]]
 cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

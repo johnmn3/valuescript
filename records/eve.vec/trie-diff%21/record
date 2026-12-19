@@ -3,7 +3,7 @@ name eve.vec/trie-diff!
 source vendor/eve/src/eve/vec.cljc
 span sha256:d841a61dcbee19e6d69ea4a2496100c9793e4d9ef6e9ce219df0024c1fdf0311 1026
 module meta meta.wasm sha256:50174b69c6c07fd0c13e4ae38604b71c38f6819bfbefa408683192fa7f6e15cb 1349 kind=0
-module fn fn.wasm sha256:7f24844815ace6031b356dab6658d3c27e0a512cd90dab9a1ea1d04c330c4630 6993 kind=1 arity=71 rest=1
+module fn fn.wasm sha256:fb7527209d97b2d914233000d7fb405ee08b3bfe70cab3e092af0eb1eb164e3b 7114 kind=1 arity=71 rest=1
 leaf meta 0 "eve.vec/trie-diff!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -60,4 +60,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.vec/trie-diff!" ["sio" "old-off" "new-off" "sh" "base" "toff0" "toff1" "keep" "result"] [1 :if [2 :let "and__0" [3 :any "no-axiom vs.core/num-not-equals"] [4 :if [5 :var "and__0"] [6 :any "no-axiom not"] [7 :var "and__0"]]] [8 :any "op do"] [9 :const nil]]]
 cost none :any 3
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

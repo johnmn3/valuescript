@@ -2,10 +2,13 @@ vs-record 1
 name vs.jit.runtime-abi/mark-pc-fi
 source src/vs/jit/runtime_abi.vs
 span sha256:fbaa93b300875c59052b714db9660e63f241c380110cf71c79e7bbf6ca7c1d79 97
-module fn fn.wasm sha256:30db1288f2d47e24fd649f1a5b934690016511cea22c6abf66aebbc8da6d1307 617 kind=1
+module fn fn.wasm sha256:45618b81be60751b03f92e1096a3af1e2b6f13d208e6ca9b3715f3617bb76c82 700 kind=1
 leaf fn 0 "_wbSlab"
+leaf fn 1 "vs.core/rt-lng-bits"
+type 1 [:all [t0] [] [:fn [[t0 :long] :nil]]]
+typed 0 any,long>any fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit.runtime-abi/mark-pc-fi" ["mb" "idx"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

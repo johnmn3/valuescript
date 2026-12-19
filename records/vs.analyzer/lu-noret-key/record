@@ -5,8 +5,9 @@ span sha256:c5526de987bbe831915822fafe8fed3e6ee1d8cff146085a1408e565373983ff 49
 module fn fn.wasm sha256:9495be05ad0e5c12a1992e9eb74e375ed7e27855c017fff0bcb25d9880c432da 349 kind=1
 leaf fn 0 "#"
 leaf fn 1 "str"
+type 1 [:fn [[:string :string :string] :string]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/lu-noret-key" ["q" "a" "i"] [1 :any "no-axiom str"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

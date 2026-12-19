@@ -5,7 +5,7 @@ span sha256:de9acec32a02f939a730f83ad5ca6172952c4f2d597f6fbdf8a07da1adb55e86 672
 module meta meta.wasm sha256:9e60a106aee2648cc35f3f2f5234b1b25b4fb5f58517001e0d903cb7175bd196 1204 kind=0
 module fn fn.wasm sha256:d993174acf95c6551457fc1f012e48d27cd18b79e0f4b97a65912b35073e5cd0 3166 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:bd0f6c051ab3371495dc9945da521c5218db8eadf4ce342ac71e4ad8876dd8a2 602 kind=1 arity=67
-module fn.2 fn.2.wasm sha256:cd76af84260d726c971fe6049faca6ca25946643f45228f2bf1ff750b86001d5 719 kind=1 arity=68
+module fn.2 fn.2.wasm sha256:4b4320a4bddad200ec42d771c8ad06f8fa22791bd7eb3690d3bcbfd7421d3875 798 kind=1 arity=68
 leaf meta 0 "cohost.core/mapv"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -88,4 +88,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/mapv" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

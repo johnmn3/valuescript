@@ -12,4 +12,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.macros/-f6-quot" ["a" "b"] [1 :loop [["q" [2 :const 0]] ["r" [3 :var "a"]]] [4 :if [5 :any "no-axiom <"] [6 :var "q"] [7 :let "k" [8 :loop [["d" [9 :var "b"]] ["k'1" [10 :const 1]]] [11 :if [12 :any "no-axiom <="] [13 :recur [14 :any "no-axiom +"] [15 :any "no-axiom +"]] [16 :var "k'1"]]] [17 :recur [18 :any "no-axiom +"] [19 :any "no-axiom -"]]]]]]
 cost none :any 5
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

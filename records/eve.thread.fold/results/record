@@ -3,7 +3,7 @@ name eve.thread.fold/results
 source vendor/eve/src/eve/thread/fold.cljc
 span sha256:10647bdbe14ae7814e28d15a0cd989cf526cb620225e25db6c4c9ee1eb0d15a1 1227
 module meta meta.wasm sha256:cac465619e04d3e15af49f8b2074ba9f7a3c6c7825dc2590f27c5d2abc6fb5eb 1163 kind=0
-module fn fn.wasm sha256:14a49cdea79acac9ec5e7cd628f1c8e2db4b76a2a8ec3e0660e1f62af7b3c29b 1416 kind=1 arity=67
+module fn fn.wasm sha256:8bdaabaa3638455f27536f55895f30be90cec69fc97599a2e24d581a9ee9342d 1416 kind=1 arity=67
 leaf meta 0 "eve.thread.fold/results"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -42,10 +42,10 @@ leaf fn 14 "\x02:more"
 leaf fn 15 "vs.core/rt-kvmap-own"
 leaf fn 16 "atom"
 leaf fn 17 "clo-bc148e538512465e"
-leaf fn 18 "clo-54242db6c326bcca"
+leaf fn 18 "clo-2bc8a8180e79f0de"
 inline eve.thread.pool/lookahead
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.fold/results" ["p" "b" "calls"] [1 :let "n" [2 :call "eve.thread.pool/lookahead" [3 :var "p"]] [4 :let "st" [5 :any "no-axiom atom"] [6 :let "submit-through!" [7 :fn []] [8 :let "step" [9 :fn []] [10 :any "op call"]]]]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

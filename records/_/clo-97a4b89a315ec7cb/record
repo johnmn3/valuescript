@@ -2,7 +2,7 @@ vs-record 1
 name clo-97a4b89a315ec7cb
 source src/java/net/URI.vs
 span sha256:080ac9904a70850657fccc5f9c66d3c80fe7b09cdafc00580fa9255b2bb362a2 4146
-module clo-97a4b89a315ec7cb clo-97a4b89a315ec7cb.wasm sha256:7f9b1f88b085e45edaf4c73660f2a8e338048724ef54d2f3772dfc31c14c7f0e 1932 kind=1 cid=clo-97a4b89a315ec7cb capc=0 argc=7 arity=71
+module clo-97a4b89a315ec7cb clo-97a4b89a315ec7cb.wasm sha256:a88dfde66039e5956e0c3d5441311680f4800ce654968d24294658f2f0d1585e 2053 kind=1 cid=clo-97a4b89a315ec7cb capc=0 argc=7 arity=71
 leaf clo-97a4b89a315ec7cb 0 "cons"
 leaf clo-97a4b89a315ec7cb 1 "seq-rest"
 leaf clo-97a4b89a315ec7cb 2 "java.net.URI/build"
@@ -21,4 +21,4 @@ leaf clo-97a4b89a315ec7cb 14 "throw-error"
 leaf clo-97a4b89a315ec7cb 15 "java.net.URI/-parse"
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

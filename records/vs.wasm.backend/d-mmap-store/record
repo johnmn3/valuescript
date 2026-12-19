@@ -75,8 +75,9 @@ inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/rung-s
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-mmap-store" ["cx" "node" "env"] [1 :let "op" [2 :call "vs.jit-wasm/w5-rung-op" [3 :var "node"]] [4 :let "a" [5 :call "vs.jit-wasm/call-arg" [6 :var "node"] [7 :const 0]] [8 :let "wide" [9 :any "no-axiom >="] [10 :if [11 :any "no-axiom ="] [12 :call "vs.compiler-utils/pair" [13 :call "vs.compiler-utils/dsl-list3" [14 :any "op quote"] [15 :call "vs.wasm.backend/d-mmap-store-op" [16 :var "op"] [17 :call "vs.compiler-utils/dsl-list2" [18 :any "op quote"] [19 :call "vs.wasm.backend/d-emit-rung" [20 :var "cx"] [21 :var "a"] [22 :var "env"] [23 :const 242]]] [24 :call "vs.compiler-utils/form-nth" [25 :call "vs.wasm.backend/d-mmap-vals-raw" [26 :var "cx"] [27 :var "node"] [28 :var "env"] [29 :const 1] [30 :var "wide"]] [31 :const 0]]] [32 :const 0]] [33 :any "op var"]] [34 :let "t" [35 :call "vs.wasm.backend/lsym" [36 :call "vs.jit-wasm/w5-mmap-scratch" [37 :call "vs.wasm.backend/cx-mb" [38 :var "cx"]]]] [39 :let "noff" [40 :call "vs.jit-wasm/-wcoff" [41 :var "node"]] [42 :let "sp" [43 :call "vs.jit-wasm/w5-store-spill?" [44 :var "node"] [45 :var "env"]] [46 :let "s0" [47 :call "vs.wasm.backend/rung-s" [48 :var "cx"] [49 :const 0]] [50 :any "op do"]]]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

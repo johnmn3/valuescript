@@ -3,7 +3,7 @@ name cohost.io/WriterValue--vs-new-ext
 source vendor/cohost/src/cohost/io.cljc
 span sha256:ad3b45d6c0e5c11e4cbb55a1b79b4cc2ff5e76338a26c5fd26ada103e9b7e744 546
 order 1000000
-module fn fn.wasm sha256:279bd259bde5991010bc2f602cae5fe060a1fec3b2a02a3e8b26594c76c7315b 826 kind=1 arity=69
+module fn fn.wasm sha256:a068fefafc3057dadc077b80dccc18c4fcd930f7a7d0c83d83f5ef6f9d4c4596 919 kind=1 arity=69
 leaf fn 0 "cohost.io/WriterValue--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay--1807307768"
@@ -14,4 +14,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/WriterValue--vs-new-ext" ["kind" "state" "under" "m__vsrec" "e__vsrec"] [1 :any "no-axiom vs.core/prog-h-rec-ext"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

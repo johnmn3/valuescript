@@ -3,7 +3,7 @@ name cohost.io/BufferedReaderValue--vs-new-ext
 source vendor/cohost/src/cohost/io.cljc
 span sha256:eccd43ebb6274eda3d05c453f56a87058c1e3b116f82ee63c2e608d24f83667b 153
 order 1000000
-module fn fn.wasm sha256:9fb70230784ecf89d84ea6fc606f6e2835c100d7cb1288fcf0d86750dd2455ce 833 kind=1 arity=69
+module fn fn.wasm sha256:9df9c0bb2e834ab976b158413c55ff467d0eafc06f4b0c1798de6fcf0509ef47 926 kind=1 arity=69
 leaf fn 0 "cohost.io/BufferedReaderValue--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay-1509652962"
@@ -14,4 +14,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.io/BufferedReaderValue--vs-new-ext" ["kind" "state" "under" "m__vsrec" "e__vsrec"] [1 :any "no-axiom vs.core/prog-h-rec-ext"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

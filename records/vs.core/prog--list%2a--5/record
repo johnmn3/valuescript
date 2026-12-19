@@ -4,8 +4,9 @@ source src/vs/core.vs
 span sha256:83c8cb0e99f6fb5c4a30e9ecb336a64fa7f3a2625c7734180310bc1db2aa2724 95
 module fn fn.wasm sha256:4b75cebda5bd013afc2b0aa7ae55b34f7c583c7e7676d372f87bde2e2caf44e4 369 kind=1
 leaf fn 0 "vs.core/prog--cons"
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] [:any :recursive-type]] [:any [:no-summary "vs.core/frame-create"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--list*--5" ["a" "b" "c" "d" "s"] [1 :any "no-axiom vs.core/prog--cons"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

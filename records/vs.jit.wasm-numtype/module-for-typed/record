@@ -43,4 +43,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.jit.wasm-numtype/module-for-typed" ["mb" "node"] [1 :let "t" [2 :call "vs.jit.wasm-numtype/infer-type" [3 :var "node"] [4 :call "vs.jit.wasm-numtype/env-empty"]] [5 :if [6 :call "vs.jit.wasm-numtype/numeric-type?" [7 :var "t"]] [8 :let "mt" [9 :call "vs.jit.wasm-numtype/machine-type" [10 :var "t"]] [11 :let "rty" [12 :call "vs.jit.wasm-numtype/mt->result-byte" [13 :var "mt"]] [14 :any "op do"]]] [15 :const :other]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

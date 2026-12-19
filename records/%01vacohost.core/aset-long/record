@@ -3,7 +3,7 @@ name vacohost.core/aset-long
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:8f811a57370c970727404ddbeedb07529d89a7be32c646712d72559a3fa272bf 635
 order 1000000
-module fn fn.wasm sha256:ad4e5730e5ea780424d4b5e18596711c6ac7cfe0cf3d53098c892dedfa54fcce 807 kind=1 arity=68
+module fn fn.wasm sha256:f156d03566385f34b3f902dc9b41b04d202bd9faa02dd4a50fb3f98557190d19 886 kind=1 arity=68
 leaf fn 0 "cohost.core/aset-long"
 leaf fn 1 "make-fn-value"
 leaf fn 2 "\x01vacohost.core/aset-long"
@@ -16,4 +16,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/aset-long" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

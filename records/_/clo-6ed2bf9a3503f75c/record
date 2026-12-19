@@ -2,7 +2,7 @@ vs-record 1
 name clo-6ed2bf9a3503f75c
 source vendor/cohost/src/cohost/hosts/vs.vs
 span sha256:e5af6b028c739f47c9311cdce1e636060a7946363f87d8922f44b2a17e53d842 325
-module clo-6ed2bf9a3503f75c clo-6ed2bf9a3503f75c.wasm sha256:ef08dfd9b044cb237b94526c6227d6421db12fc9a0f4388835ff1ab929d1173c 1090 kind=1 cid=clo-6ed2bf9a3503f75c capc=4 argc=0 arity=68
+module clo-6ed2bf9a3503f75c clo-6ed2bf9a3503f75c.wasm sha256:30ec4281c04df0e6aa93a3fbb7f6b56e85d563ba3395d6934f3b4b18444de8c2 1169 kind=1 cid=clo-6ed2bf9a3503f75c capc=4 argc=0 arity=68
 leaf clo-6ed2bf9a3503f75c 0 "\x01refer"
 leaf clo-6ed2bf9a3503f75c 1 "\x01quote"
 leaf clo-6ed2bf9a3503f75c 2 "list"
@@ -15,4 +15,4 @@ leaf clo-6ed2bf9a3503f75c 8 "\x02:rename"
 leaf clo-6ed2bf9a3503f75c 9 "concat"
 leaf clo-6ed2bf9a3503f75c 10 "eval"
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

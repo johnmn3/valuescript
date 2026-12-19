@@ -39,4 +39,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.mem/imr-bitmap-alloc-cas!" ["region" "bm-byte-offset" "bit-idx"] [1 :let "word-byte-off" [2 :op "+" ["raw" "raw"] [3 :var "bm-byte-offset"] [4 :op "*" ["raw" "raw"] [5 :any "no-axiom vs.core/num-ushr"] [6 :const 4]]] [7 :let "bit-mask" [8 :any "no-axiom vs.core/num-shl"] [9 :loop [] [10 :let "old-word" [11 :call "eve.mem/-load-i32" [12 :var "region"] [13 :var "word-byte-off"]] [14 :if [15 :any "no-axiom not"] [16 :const :other] [17 :let "new-word" [18 :op "bit-or" ["raw" "raw"] [19 :var "old-word"] [20 :var "bit-mask"]] [21 :if [22 :any "no-axiom =="] [23 :const :other] [24 :recur]]]]]]]]]
 cost none :any 5
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

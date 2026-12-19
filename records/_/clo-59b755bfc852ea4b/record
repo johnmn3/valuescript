@@ -2,7 +2,7 @@ vs-record 1
 name clo-59b755bfc852ea4b
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:c29d711701a13e7986b00db77b933dc347ce127f8f360257c0467c55694e4edf 1573
-module clo-59b755bfc852ea4b clo-59b755bfc852ea4b.wasm sha256:2569e8524e0a1d5758043380896bc991d8e3a49f3d5224889c08691aff28c472 934 kind=1 cid=clo-59b755bfc852ea4b capc=2 argc=3 arity=69
+module clo-59b755bfc852ea4b clo-59b755bfc852ea4b.wasm sha256:6fa1618b33417328151d2ecd397a1a86f098b5e753cb35bb3edffe1b453955fb 1027 kind=1 cid=clo-59b755bfc852ea4b capc=2 argc=3 arity=69
 leaf clo-59b755bfc852ea4b 0 "clo-574a28ecb84f8589"
 leaf clo-59b755bfc852ea4b 1 "cons"
 leaf clo-59b755bfc852ea4b 2 "seq-rest"
@@ -14,4 +14,4 @@ leaf clo-59b755bfc852ea4b 7 "concat"
 leaf clo-59b755bfc852ea4b 8 "seq"
 leaf clo-59b755bfc852ea4b 9 "cohost.core/assoc"
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

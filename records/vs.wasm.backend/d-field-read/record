@@ -36,9 +36,10 @@ inline vs.wasm.backend/d-bi
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/int-form
+type 1 [:all [t0 t1] [] [:fn [[t0 t1 :long] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
 typed 0 any,any,long>any fn$t0
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-field-read" ["cx" "t" "ak"] [1 :let "off" [2 :any "no-axiom bit-shift-right"] [3 :if [4 :any "no-axiom ="] [5 :call "vs.wasm.backend/d-bi" [6 :var "cx"] [7 :call "vs.compiler-utils/dsl-list4" [8 :any "op quote"] [9 :var "t"] [10 :const :other] [11 :var "off"]]] [12 :let "noff" [13 :call "vs.jit-wasm/wasm-intern-str" [14 :const :other]] [15 :if [16 :any "no-axiom <"] [17 :call "vs.wasm.backend/gap!" [18 :const :other]] [19 :call "vs.wasm.backend/dcall-form" [20 :var "cx"] [21 :call "vs.compiler-utils/dsl-list1" [22 :call "vs.compiler-utils/dsl-list3" [23 :any "op quote"] [24 :var "t"] [25 :call "vs.wasm.backend/int-form" [26 :var "off"]]]] [27 :var "noff"] [28 :call "vs.jit-wasm/wu-fi-d1"]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

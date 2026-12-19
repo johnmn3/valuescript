@@ -17,8 +17,9 @@ leaf fn 10 "vs.core/prog-h-cpr"
 leaf fn 11 "vs.reader/read-string-all"
 leaf fn 12 "values-equal"
 leaf fn 13 "vs.analyzer/rt-loc-unplace"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer/rt-loc-unplace"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/mx-call-loaded" ["f" "form" "env"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "args" [4 :loop [["i" [5 :const 1]] ["v" [6 :any "vector-items"]]] [7 :if [8 :any "no-axiom <"] [9 :recur [10 :any "no-axiom +"] [11 :any "conj-receiver"]] [12 :var "v"]]] [13 :let "_" [14 :any "no-axiom vs.core/prog-h-svc-arm!"] [15 :let "r" [16 :any "no-axiom vs.core/prog--apply--2"] [17 :let "acc" [18 :call "vs.reader/read-string-all" [19 :any "no-axiom vs.core/prog-h-cpr"] [20 :const nil]] [21 :if [22 :any "no-axiom ="] [23 :const nil] [24 :call "vs.analyzer/rt-loc-unplace" [25 :any "no-axiom form-nth"]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

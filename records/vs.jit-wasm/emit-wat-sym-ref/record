@@ -15,4 +15,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.jit-wasm/emit-wat-sym-ref" ["mb" "node" "pos"] [1 :let "cm" [2 :call "vs.jit-wasm/symref-const-machine-type" [3 :var "mb"] [4 :var "node"]] [5 :if [6 :any "no-axiom ="] [7 :any "op do"] [8 :let "fx" [9 :call "vs.jit-wasm/symref-fnidx" [10 :var "mb"] [11 :var "node"]] [12 :if [13 :any "no-axiom >="] [14 :any "op do"] [15 :call "vs.jit-wasm/emit-gap"]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

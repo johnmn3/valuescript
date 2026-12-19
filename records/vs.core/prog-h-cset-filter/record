@@ -25,8 +25,9 @@ leaf fn 18 "vs.core/prog-h-throwable"
 leaf fn 19 "throw-error"
 leaf fn 20 "vs.core/rt-call2"
 inline vs.core/prog--disj--2
+type 1 [:all [t0] [] [:fn [[[:any :call-any] [:any :recursive-type] t0] [:any :call-any]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-cset-filter" ["s1" "s2" "in?"] [1 :loop [["q" [2 :any "no-axiom vs.core/prog--seq"]] ["r" [3 :var "s1"]]] [4 :if [5 :any "no-axiom vs.core/rt-nil?"] [6 :var "r"] [7 :let "x" [8 :any "no-axiom vs.core/prog--first"] [9 :recur [10 :any "no-axiom vs.core/prog--next"] [11 :if [12 :any "no-axiom ="] [13 :var "r"] [14 :any "no-axiom vs.core/prog--disj--2"]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

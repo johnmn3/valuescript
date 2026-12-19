@@ -5,8 +5,9 @@ span sha256:0c2a6ebea544c68e8086a305d714ef692187aa4d457f15510be3be9a907ba2b7 27
 module value value.wasm sha256:c11f7fdf6a094057bfb7560ba7cd3713b676cb6f8585bab7179f9312c8e59e33 367 kind=2
 leaf value 0 ""
 leaf value 1 "vs.core/rt-vec-lit"
+type 1 [:tuple [:tuple :long :long :string]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-scalar" [] [1 :any "no typed core"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

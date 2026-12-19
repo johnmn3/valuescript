@@ -14,8 +14,9 @@ leaf fn 7 "vs.analyzer/reader-accum-push"
 leaf fn 8 "vs.analyzer/accumulator-3"
 leaf fn 9 "vs.analyzer/make-list"
 inline vs.analyzer/f1-acc-from
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "form-nth"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ksr-arm-val" ["r" "base" "p"] [1 :let "rb" [2 :any "no-axiom form-nth"] [3 :let "v" [4 :any "no-axiom form-nth"] [5 :if [6 :any "no-axiom ="] [7 :var "v"] [8 :call "vs.analyzer/make-list" [9 :call "vs.analyzer/accumulator-3" [10 :call "vs.analyzer/reader-symbol" [11 :const :other]] [12 :call "vs.analyzer/make-vector" [13 :call "vs.analyzer/f1-acc-from" [14 :call "vs.analyzer/make-vector" [15 :var "rb"]] [16 :any "no-axiom form-count"] [17 :any "no-axiom form-count"]]] [18 :var "v"]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

@@ -3,7 +3,7 @@ name eve.encoding/typed-aset!
 source vendor/eve/adapters/encoding/vs/src/eve/encoding.vs
 span sha256:8145d18232b9920d63258be1d7814a0672ab5fda24aac5330b419a3413d35408 54
 module meta meta.wasm sha256:5504fb67e5872feff2cb093052eb321074005da30f25c4221b7254836004ff64 783 kind=0
-module fn fn.wasm sha256:a76a73c787caa5c82b6ebe64cf66f63f4b4334e818c4c06a2b8a00f0289099ed 687 kind=1 arity=68
+module fn fn.wasm sha256:b4245b36ff4d9c779672111bfba838e2021a21d21a7fca56f10920ece29cb7fd 766 kind=1 arity=68
 leaf meta 0 "eve.encoding/typed-aset!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -31,4 +31,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.encoding/typed-aset!" ["a" "subtype" "i" "v"] [1 :call "eve.encoding/throw-unsupported"]]
 cost none :callee 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

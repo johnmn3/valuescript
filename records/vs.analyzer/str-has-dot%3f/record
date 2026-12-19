@@ -6,8 +6,9 @@ module fn fn.wasm sha256:b1de5377bee5c07fa6c3937a9691993618c8354612d6e67661eeb4b
 leaf fn 0 "subs"
 leaf fn 1 "."
 leaf fn 2 "values-equal"
+type 1 [:fn [[:string] :boolean]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/str-has-dot?" ["s"] [1 :let "n" [2 :any "no-axiom string-length"] [3 :loop [["i" [4 :const 0]]] [5 :if [6 :any "no-axiom <"] [7 :if [8 :any "no-axiom ="] [9 :const :other] [10 :recur [11 :any "no-axiom +"]]] [12 :const :other]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

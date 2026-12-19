@@ -4,7 +4,7 @@ source src/java/io/LineNumberReader.vs
 span sha256:bc3620d3bc9e14eb44c0085af0ddf19b73c5d7af7e9f284da6c5e0c9c97f830a 259
 module fn fn.wasm sha256:2089d9dcbd6db639c8af7f4ec0900737ed479ec1106a5a639480d2aacda20316 1764 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:cd73e69a3502c3dd8e53ffa6bec2cd1ff77f5d9e4350223355801c46ba40559b 509 kind=1 arity=66
-module fn.2 fn.2.wasm sha256:d7597a2deacd7fbb48c8962b0d5620611bc5cc66312a22c41aaaa4b22074ee1d 2092 kind=1 arity=68
+module fn.2 fn.2.wasm sha256:ca38ac5b67d2a85fe15bb76dcaa464d69a408713d5baa288cb7f5b390e0119ee 2171 kind=1 arity=68
 leaf fn 0 "\x02:st"
 leaf fn 1 "get"
 leaf fn 2 "java.io.BufferedReader/-read1"
@@ -48,4 +48,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.io.LineNumberReader/-read" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

@@ -5,8 +5,9 @@ span sha256:ec4fb8fb4f116a02a4e76b54d5aa6930d1d2173784aec17f94a99d647c17331c 55
 module fn fn.wasm sha256:10f27f67cce5ad25cede011871d69d8454d7eae22dc7a7dfb7c78098a0510c5f 391 kind=1
 leaf fn 0 "vs.analyzer/accumulator-3"
 leaf fn 1 "vs.analyzer/make-list"
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/par-l3" ["a" "b" "c"] [1 :call "vs.analyzer/make-list" [2 :call "vs.analyzer/accumulator-3" [3 :var "a"] [4 :var "b"] [5 :var "c"]]]]
 cost none :callee 2
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

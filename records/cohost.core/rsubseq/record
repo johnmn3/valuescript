@@ -4,7 +4,7 @@ source vendor/cohost-core/src/cohost/core.vs
 span sha256:997d6710f0cef788ec961416b9ae79f66b1b7c95bbc50dffe6f21abde1e5be2f 908
 module meta meta.wasm sha256:7c4799d8508d9fcd55d64b123e89d3bc5295d724ef1460528cac6442418e5d70 1085 kind=0
 module fn fn.wasm sha256:3c11676ce41e80a01a4ce6a443960c6d5af0063425fbeca8712c66a87d2220ae 1380 kind=1 arity=67
-module fn.1 fn.1.wasm sha256:380600e4709560dec44bb38e04239e95f43723533da0e312884ab9e814a4bfd6 1022 kind=1 arity=69
+module fn.1 fn.1.wasm sha256:9f0e11df1cd5ea1c42ef5ee8be970f58812ab0c5f54a6670874722081c3898f6 1115 kind=1 arity=69
 leaf meta 0 "cohost.core/rsubseq"
 leaf meta 1 "vs.core/rt-var-of"
 leaf meta 2 "\x02:ns"
@@ -56,4 +56,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/rsubseq" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

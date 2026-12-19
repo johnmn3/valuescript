@@ -15,8 +15,9 @@ leaf clo-1c3a52c5df2669b3 2 "values-equal"
 leaf clo-1c3a52c5df2669b3 3 "vs.core/rt-vconj"
 inline vs.core/prog-h-tap-index
 inline vs.core/prog-h-taps-place
+type 1 [:all [t0] [] [:fn [[t0] :nil]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--add-tap--1" ["f"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

@@ -21,8 +21,9 @@ leaf clo-9d520c6f881a5165 3 "vs.analyzer/accumulator-push"
 leaf clo-9d520c6f881a5165 4 "vs.analyzer/form-slice"
 leaf clo-9d520c6f881a5165 5 "vs.analyzer/expand-with-shape"
 inline vs.analyzer/accumulator-from-args
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/host-js-obj"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/vs-build-single-arity" ["params" "body-forms"] [1 :let "shape" [2 :call "vs.analyzer/single-arity-shape" [3 :var "params"] [4 :var "body-forms"]] [5 :if [6 :any "no-axiom nil?"] [7 :const nil] [8 :call "vs.analyzer/host-js-obj" [9 :const :other] [10 :call "vs.analyzer/arity-shape-fixed-count" [11 :var "shape"]] [12 :const :other] [13 :if [14 :call "vs.analyzer/arity-shape-rest-param" [15 :var "shape"]] [16 :const :other] [17 :const :other]] [18 :const :other] [19 :fn []]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

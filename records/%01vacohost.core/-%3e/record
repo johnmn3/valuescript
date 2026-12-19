@@ -3,7 +3,7 @@ name vacohost.core/->
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:85094f09969058f2a61970737a0abf5422e4edd04dc14b4e98079ce60cdfca1c 5013
 order 1000000
-module fn fn.wasm sha256:503b61a73dface788eef1597a72bdefedbe8780f6e558752dd5d4fcda5fbdc67 1376 kind=1 arity=68
+module fn fn.wasm sha256:ef093bc1da23ed7941e40ebd5280d2aa775bed548e924917d0e3177b07ffd12e 1455 kind=1 arity=68
 leaf fn 0 "cohost.core/first"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x01clojure.lang.ISeq"
@@ -20,4 +20,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/->" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

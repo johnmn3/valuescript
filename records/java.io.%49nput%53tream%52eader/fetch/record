@@ -32,4 +32,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.io.InputStreamReader/fetch" ["st"] [1 :loop [["s" [2 :any "no-axiom deref"]]] [3 :if [4 :let "or__0" [5 :any "no-axiom >"] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :any "no-axiom get"]]] [10 :any "op do"] [11 :let "bs" [12 :call "java.io.InputStream/-read-bytes" [13 :any "no-axiom get"] [14 :const 8192]] [15 :if [16 :any "no-axiom nil?"] [17 :if [18 :any "no-axiom ="] [19 :recur [20 :any "no-axiom assoc"]] [21 :recur [22 :any "no-axiom assoc"]]] [23 :let "all" [24 :any "no-axiom bytes"] [25 :let "vec__0" [26 :call "java.nio.charset.Charset/-decode-part" [27 :any "no-axiom get"] [28 :var "all"] [29 :const :other]] [30 :let "txt" [31 :any "no-axiom clojure.core/nth"] [32 :let "k" [33 :any "no-axiom clojure.core/nth"] [34 :recur [35 :any "no-axiom assoc"]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

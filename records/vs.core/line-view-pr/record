@@ -13,8 +13,9 @@ leaf fn 6 "["
 leaf fn 7 "]"
 leaf fn 8 "vs.core/__vs-strConcat"
 leaf fn 9 " "
+type 1 [:fn [[[:any :recursive-type]] [:any [:no-summary "vs.core/__vs-strConcat"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/line-view-pr" ["v"] [1 :let "n" [2 :any "no-axiom vs.core/line-view-count"] [3 :if [4 :any "no-axiom ="] [5 :const :other] [6 :loop [["i" [7 :const 1]] ["acc" [8 :any "no-axiom vs.core/vs-pr-str"]]] [9 :if [10 :any "no-axiom >="] [11 :any "no-axiom vs.core/__vs-strConcat"] [12 :recur [13 :any "no-axiom +"] [14 :any "no-axiom vs.core/__vs-strConcat"]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

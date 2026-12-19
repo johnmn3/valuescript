@@ -5,8 +5,8 @@ span sha256:ec1a904fee1cc1de349b134e0016020ef3906b0590318ecbc84788ba472c9893 432
 module meta meta.wasm sha256:5c896f1e90deccc5953570f764b2e20f367f47916f6fb125096acf89a73cca91 485 kind=0
 module fn fn.wasm sha256:0097377ed4430498189589d7a9d181fe7ce70ccf8db00f40cbc1569ac11c78ab 878 kind=1 arity=66
 module fn.1 fn.1.wasm sha256:66fca9e57e44ba999a7dafe6747f1fe637cbc15b1b16a1009cb5af62287925c1 930 kind=1 arity=67
-module fn.2 fn.2.wasm sha256:3763396290ed5f8ce35fb26748d4b4d1aa009259482185e22affe3bb357333ba 1012 kind=1 arity=68
-module fn.3 fn.3.wasm sha256:3ad852857dac3889f578548d88a3c9d6ce17eb2cb3c65b662d51988281e68e68 1091 kind=1 arity=69
+module fn.2 fn.2.wasm sha256:b9bcb128ed8923faecfe0d9531bb90a6d3bf9256c60dc6e180bfddcacebefc57 1091 kind=1 arity=68
+module fn.3 fn.3.wasm sha256:6f2a745b3339bb3a37c60a7420e889554ac7ea85cb29f256ce3bc04b269c1582 1184 kind=1 arity=69
 leaf meta 0 "cohost.shim/-swap"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -56,4 +56,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-swap" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

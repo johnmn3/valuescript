@@ -29,8 +29,9 @@ leaf fn 22 "vs.core/rt-bigf-bign"
 inline vs.core/prog-h-misc-form-map
 inline vs.core/prog-h-misc-form-seq
 inline vs.core/prog-h-misc-form-set
+type 1 [:fn [[[:any [:no-summary "vs.core/rt-fnth"]]] [:any :call-any]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-misc-form-val0" ["f"] [1 :if [2 :any "no-axiom vs.core/rt-raw?"] [3 :var "f"] [4 :if [5 :any "no-axiom vs.core/rt-kwblk?"] [6 :any "no-axiom vs.core/prog-h-rd-kw"] [7 :if [8 :any "no-axiom vs.core/rt-form?"] [9 :if [10 :any "no-axiom vs.core/rt-form-tag?"] [11 :any "no-axiom vs.core/prog-h-misc-form-map"] [12 :if [13 :any "no-axiom vs.core/rt-form-tag?"] [14 :any "no-axiom vs.core/prog-h-misc-form-set"] [15 :any "no-axiom vs.core/prog-h-misc-form-seq"]]] [16 :if [17 :any "no-axiom ="] [18 :any "no-axiom vs.core/rt-bigf-bign"] [19 :var "f"]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

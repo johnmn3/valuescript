@@ -4,8 +4,9 @@ source src/vs/analyzer.vs
 span sha256:89b58f8aeca287ce95a26d461304652ddf654d25694e03439df5aa217db42b2b 44
 module fn fn.wasm sha256:ed2280f2a2c4d2d049491de81962ca4a49c1ef2a7840ab145c48936cea68160d 367 kind=1
 leaf fn 0 "vs.reader-host/sym"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader-host/sym"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/lu-sym" ["s"] [1 :call "vs.reader-host/sym" [2 :var "s"] [3 :const nil]]]
 cost none :callee 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

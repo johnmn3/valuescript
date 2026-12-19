@@ -19,8 +19,9 @@ leaf fn 12 "vs.compiler-utils/form-conj"
 leaf fn 13 "vs.compiler-utils/dsl-list*"
 leaf fn 14 "vs.compiler-utils/dsl-list6"
 inline vs.wasm.backend/d-guarded-if
+type 1 [:all [t0 t1] [] [:fn [[t0 t1 [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-guarded-body" ["cx" "irfn" "env"] [1 :call "vs.wasm.backend/d-guarded-if" [2 :var "env"] [3 :call "vs.wasm.backend/d-guarded-parts" [4 :var "cx"] [5 :var "irfn"] [6 :var "env"] [7 :const nil]]]]
 cost none :callee 3
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

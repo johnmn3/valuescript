@@ -6,8 +6,9 @@ module fn fn.wasm sha256:d1cba97a423598cc1cbaff609acf2076bcd2dbf8fa69f94a7709bf0
 leaf fn 0 "count"
 leaf fn 1 "values-equal"
 leaf fn 2 "nth"
+type 1 [:all [t0 t1 t2 t3] [[:Counted t0] [:Counted t1] [:Seqable t0 t2] [:Seqable t1 t3]] [:fn [[t0 t1] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-vec=?" ["a" "b"] [1 :if [2 :any "no-axiom ="] [3 :loop [["i" [4 :const 0]]] [5 :if [6 :any "no-axiom <"] [7 :if [8 :any "no-axiom ="] [9 :recur [10 :any "no-axiom +"]] [11 :const :other]] [12 :const :other]]] [13 :const :other]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

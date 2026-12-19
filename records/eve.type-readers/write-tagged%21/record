@@ -4,7 +4,7 @@ source vendor/eve/src/eve/type_readers.cljc
 span sha256:79656c36ae93da113dfe3efff27f7e240707d849d20d61b1ad68e350bbbcd8ce 499
 module meta meta.wasm sha256:c7103f896cb9c63f4e1bec9fbe6fe98430b7d2029ebaeebb64e6b9e07b405ae8 1028 kind=0
 module fn fn.wasm sha256:d754f1f1c50b847620f09daf1022b11b539cc47fbadcc3517d5446015d9c2c6d 582 kind=1 arity=67
-module fn.1 fn.1.wasm sha256:3e3d84f24c278fe6e1907c462cad5ede3cdbb169fdfa54729ef9776a306daca1 844 kind=1 arity=68
+module fn.1 fn.1.wasm sha256:ac3196f099300ae3ee71aa6b9c687a21db4627a481a84e7bade597ab993c1d8e 923 kind=1 arity=68
 leaf meta 0 "eve.type-readers/write-tagged!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -48,4 +48,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.type-readers/write-tagged!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

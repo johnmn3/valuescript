@@ -10,4 +10,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.jit-wasm/-cid-byte" ["st" "b"] [1 :let "a0" [2 :any "no-axiom bit-xor"] [3 :let "a1" [4 :call "vs.jit-wasm/frame-slot-int" [5 :var "st"] [6 :const 1]] [7 :let "a2" [8 :call "vs.jit-wasm/frame-slot-int" [9 :var "st"] [10 :const 2]] [11 :let "a3" [12 :call "vs.jit-wasm/frame-slot-int" [13 :var "st"] [14 :const 3]] [15 :let "t0" [16 :any "no-axiom *"] [17 :let "t1" [18 :any "no-axiom +"] [19 :let "t2" [20 :any "no-axiom +"] [21 :let "t3" [22 :any "no-axiom +"] [23 :any "op do"]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

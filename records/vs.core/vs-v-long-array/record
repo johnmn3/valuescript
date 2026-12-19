@@ -2,11 +2,12 @@ vs-record 1
 name vs.core/vs-v-long-array
 source src/vs/core.vs
 span sha256:40b18c8b47d18bf6a3f68aba6f097c526e89365a87ce68d4f673fa35c40a4e98 49
-module fn fn.wasm sha256:e15db560eafa1f3e1d4517cd77141d9a0c2455ed68e4f4bf361234757f764219 374 kind=1
+module fn fn.wasm sha256:2a8659e4f9e068e8d4091a1b6f0565b823fe9c512472644d8cfaff6d27a2ebd3 393 kind=1
 leaf fn 0 "vs.core/prog-h-arr-1"
 inline vs.core/prog--int-array--1
+type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-arr-kind!"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/vs-v-long-array" ["n"] [1 :any "no-axiom vs.core/prog--int-array--1"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

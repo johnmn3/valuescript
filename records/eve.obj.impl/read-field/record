@@ -3,7 +3,7 @@ name eve.obj.impl/read-field
 source vendor/eve/src/eve/obj/impl.cljc
 span sha256:b6443b49d5d2927ab5f37abcb9504c068650cbb1aac67c9729a47ed68b5edc27 752
 module meta meta.wasm sha256:08b1d940d27f0a7b3bdebbc46de003d5f5665881ff4da4c82b3810b5ec9f5e59 954 kind=0
-module fn fn.wasm sha256:b17995a6a053ed1bd1de67342f61b0a2a7d46d96c512e2453296694e16fec522 26749 kind=1 arity=68
+module fn fn.wasm sha256:28bba856a9a5517e1c054fa2afd20dfb5a2e0c7db0a9600da810d81a824d945f 26828 kind=1 arity=68
 leaf meta 0 "eve.obj.impl/read-field"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -85,4 +85,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.obj.impl/read-field" ["sio" "slab-off" "fld-off" "t"] [1 :let "case__0" [2 :var "t"] [3 :if [4 :any "no-axiom vs.core/num-equals"] [5 :let "b" [6 :call "eve.slab-io/read-u8" [7 :var "sio"] [8 :var "slab-off"] [9 :var "fld-off"]] [10 :if [11 :op ">" ["raw" "raw"] [12 :var "b"] [13 :const 127]] [14 :op "-" ["raw" "raw"] [15 :var "b"] [16 :const 256]] [17 :var "b"]]] [18 :if [19 :any "no-axiom vs.core/num-equals"] [20 :call "eve.slab-io/read-u8" [21 :var "sio"] [22 :var "slab-off"] [23 :var "fld-off"]] [24 :if [25 :any "no-axiom vs.core/num-equals"] [26 :let "v" [27 :call "eve.slab-io/read-u16" [28 :var "sio"] [29 :var "slab-off"] [30 :var "fld-off"]] [31 :if [32 :op ">" ["raw" "raw"] [33 :var "v"] [34 :const 32767]] [35 :op "-" ["raw" "raw"] [36 :var "v"] [37 :const 65536]] [38 :var "v"]]] [39 :if [40 :any "no-axiom vs.core/num-equals"] [41 :call "eve.slab-io/read-u16" [42 :var "sio"] [43 :var "slab-off"] [44 :var "fld-off"]] [45 :if [46 :let "or__0" [47 :any "no-axiom vs.core/num-equals"] [48 :if [49 :var "or__0"] [50 :var "or__0"] [51 :let "or__1" [52 :any "no-axiom vs.core/num-equals"] [53 :if [54 :var "or__1"] [55 :var "or__1"] [56 :any "no-axiom vs.core/num-equals"]]]]] [57 :call "eve.slab-io/read-i32" [58 :var "sio"] [59 :var "slab-off"] [60 :var "fld-off"]] [61 :if [62 :any "no-axiom vs.core/num-equals"] [63 :let "x" [64 :call "eve.slab-io/read-i32" [65 :var "sio"] [66 :var "slab-off"] [67 :var "fld-off"]] [68 :if [69 :any "no-axiom vs.core/num-neg?"] [70 :op "+" ["raw" "raw"] [71 :var "x"] [72 :const 4294967296]] [73 :var "x"]]] [74 :if [75 :any "no-axiom vs.core/num-equals"] [76 :call "eve.encoding/read-f32-le" [77 :call "eve.slab-io/read-bytes" [78 :var "sio"] [79 :var "slab-off"] [80 :var "fld-off"] [81 :const 4]] [82 :const 0]] [83 :if [84 :any "no-axiom vs.core/num-equals"] [85 :call "eve.encoding/read-f64-le" [86 :call "eve.slab-io/read-bytes" [87 :var "sio"] [88 :var "slab-off"] [89 :var "fld-off"] [90 :const 8]] [91 :const 0]] [92 :any "op throw"]]]]]]]]]]]
 cost none :any 4
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

@@ -5,7 +5,7 @@ span sha256:35d09f1ca8509b1da0ea2f4aebdbd781d2c7b498216794915e8a87940ee2a2b5 181
 module meta meta.wasm sha256:c99bd3d416c77e9952da5717b1343005aa037b8b345f4704412432540194a046 1023 kind=0
 module value value.wasm sha256:127963a4b29fb4ea4c43b8181564a3ea51b7d36b210d22d81d4dcce73c750675 530 kind=2
 module meta.1 meta.1.wasm sha256:41b9e003982c3f8e284c36fa09b6b73920eb492e8a5b3021fd57fad713e569b8 722 kind=0
-module fn fn.wasm sha256:4ac2054e29a07277cafc3ec42c2dd5c265a51392a8204457b2ed762b68cf2fdd 4323 kind=1 arity=66
+module fn fn.wasm sha256:b80151f05dfc762576d0e5dfc38613dd5abea1310089457ebfbc74055323df22 4323 kind=1 arity=66
 leaf meta 0 "eve.map/collect-retire-diff-offsets"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -64,7 +64,7 @@ leaf fn 20 "vs.core/num-not-equals"
 leaf fn 21 "conj"
 leaf fn 22 "transient"
 leaf fn 23 "volatile!"
-leaf fn 24 "clo-7d3b3936480bd19e"
+leaf fn 24 "clo-3b511c3cd56cb67e"
 leaf fn 25 "deref"
 leaf fn 26 "persistent!"
 inline eve.deftype-proto.data/-eve-sio
@@ -75,4 +75,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.map/collect-retire-diff-offsets" ["old-map" "new-value"] [1 :let "sio" [2 :call "eve.deftype-proto.data/-eve-sio" [3 :var "old-map"]] [4 :let "header-off" [5 :call "eve.deftype-proto.data/-root-header-off" [6 :var "old-map"]] [7 :let "root-off" [8 :call "eve.slab-io/read-i32" [9 :var "sio"] [10 :var "header-off"] [11 :any "op var"]] [12 :if [13 :call "eve.map/eve-hash-map?" [14 :var "new-value"]] [15 :let "new-header" [16 :call "eve.deftype-proto.data/-root-header-off" [17 :var "new-value"]] [18 :let "other-root" [19 :call "eve.slab-io/read-i32" [20 :var "sio"] [21 :var "new-header"] [22 :any "op var"]] [23 :let "node-offsets" [24 :call "eve.map/collect-tree-diff-offsets" [25 :var "sio"] [26 :var "root-off"] [27 :var "other-root"]] [28 :if [29 :any "no-axiom vs.core/num-not-equals"] [30 :any "conj-receiver"] [31 :var "node-offsets"]]]]] [32 :let "tree-offsets" [33 :any "no-axiom clojure.core/volatile!"] [34 :any "op do"]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

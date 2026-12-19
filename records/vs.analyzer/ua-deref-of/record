@@ -10,8 +10,9 @@ leaf fn 3 "deref"
 leaf fn 4 "clojure.core"
 leaf fn 5 "js-length"
 inline vs.analyzer/ua-tracked
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "reader-symbol-name"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ua-deref-of" ["f" "names"] [1 :if [2 :if [3 :any "no-axiom form-list?"] [4 :any "no-axiom ="] [5 :const :other]] [6 :let "h" [7 :any "no-axiom form-nth"] [8 :if [9 :if [10 :any "no-axiom reader-symbol?"] [11 :if [12 :any "no-axiom ="] [13 :if [14 :any "no-axiom nil?"] [15 :const :other] [16 :any "no-axiom ="]] [17 :const :other]] [18 :const :other]] [19 :call "vs.analyzer/ua-tracked" [20 :any "no-axiom form-nth"] [21 :var "names"]] [22 :const nil]]] [23 :const nil]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

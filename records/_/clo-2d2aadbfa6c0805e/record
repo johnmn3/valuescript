@@ -2,7 +2,7 @@ vs-record 1
 name clo-2d2aadbfa6c0805e
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:0834c05973a0fd61b866b892617b3bc8aefe963edd6a915bac9dfaf750f633fb 1223
-module clo-2d2aadbfa6c0805e clo-2d2aadbfa6c0805e.wasm sha256:930363af0a700b8e43e92e109003b0419d8afdd48dc24af2698b5f742d4de9b3 760 kind=1 cid=clo-2d2aadbfa6c0805e capc=0 argc=4 arity=68
+module clo-2d2aadbfa6c0805e clo-2d2aadbfa6c0805e.wasm sha256:4428bf5ab9258439117ef2bac546333500f0fdd3cb5f16d4f6af00cd6b72773f 839 kind=1 cid=clo-2d2aadbfa6c0805e capc=0 argc=4 arity=68
 leaf clo-2d2aadbfa6c0805e 0 "first"
 leaf clo-2d2aadbfa6c0805e 1 "string?"
 leaf clo-2d2aadbfa6c0805e 2 "rest"
@@ -11,4 +11,4 @@ leaf clo-2d2aadbfa6c0805e 4 "\x01create-struct"
 leaf clo-2d2aadbfa6c0805e 5 "cons"
 leaf clo-2d2aadbfa6c0805e 6 "list"
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

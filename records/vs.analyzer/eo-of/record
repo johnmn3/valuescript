@@ -5,8 +5,9 @@ span sha256:3198d4a39c1f6eb2b652c500700339a62b7f3264825a1f51a5302bb120eb99ca 27
 module fn fn.wasm sha256:edc5ec17d72a44817bf4e77476efe9b8eac068798f3af638c4c9f0667d2b0418 365 kind=1
 leaf fn 0 ""
 leaf fn 1 "vs.core/rt-vec-lit"
+type 1 [:all [t0] [] [:fn [[t0] [:tuple [:tuple :long t0 :string]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-of" ["r"] [1 :any "vector-items"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

@@ -3,7 +3,7 @@ name eve.flat.chunk/->RowSource
 source vendor/eve/src/eve/flat/chunk.cljc
 span sha256:2eac9048a132869e1b916e105ea314f81ff1566ab49ba4499d404f87f56ff2e6 260
 order 1000000
-module fn fn.wasm sha256:1137c9b39718c1f1d60e8a0f782d102fc3d4b091f46b2f273bf250a0c1458683 827 kind=1 arity=68
+module fn fn.wasm sha256:238fa882e48f933571b7c7cdc91e52ade5156c5025d9e91faf5ed4298e230fb0 906 kind=1 arity=68
 leaf fn 0 "eve.flat.chunk/RowSource--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay--1724047067"
@@ -14,4 +14,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.flat.chunk/->RowSource" ["ctx" "off" "row" "fcols"] [1 :call "eve.flat.chunk/RowSource--vs-new" [2 :var "ctx"] [3 :var "off"] [4 :var "row"] [5 :var "fcols"]]]
 cost none :callee 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

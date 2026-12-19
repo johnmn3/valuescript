@@ -2,7 +2,7 @@ vs-record 1
 name clo-501f88d03885886a
 source vendor/cohost/src/cohost/shim.cljc
 span sha256:fb7df12f4b40c94bb540a49dc5b44a8ff5175c5572946663a9f31d922dec827c 1134
-module clo-501f88d03885886a clo-501f88d03885886a.wasm sha256:b51ec82acd7b8f273362c18617ccf940a1d7b84a294a41e280b92a950db708ff 2325 kind=1 cid=clo-501f88d03885886a capc=3 argc=1 arity=68
+module clo-501f88d03885886a clo-501f88d03885886a.wasm sha256:6bda198a9f8e4980a8b455360f4ab3b17cb81d1f5efe85bc5dfad4190c041cb0 2404 kind=1 cid=clo-501f88d03885886a capc=3 argc=1 arity=68
 leaf clo-501f88d03885886a 0 "\x01java.lang.NullPointerException"
 leaf clo-501f88d03885886a 1 "Cannot invoke \""
 leaf clo-501f88d03885886a 2 "()\" because the target is null"
@@ -29,4 +29,4 @@ leaf clo-501f88d03885886a 22 "\x02:capability"
 leaf clo-501f88d03885886a 23 "vs.core/rt-vec-lit"
 leaf clo-501f88d03885886a 24 "apply"
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

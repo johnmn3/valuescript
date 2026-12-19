@@ -3,7 +3,7 @@ name eve.thread.task/Tfn--vs-new-ext
 source vendor/eve/src/eve/thread/task.cljc
 span sha256:6fb3a602103e8d9bb1522a21ea84753aebd8e1a4d6785b4f5456a1f687334794 29
 order 1000000
-module fn fn.wasm sha256:d4a75f3a6efd0fd61e3ccd70cd95dc1d2108e62e86ab3ad500821c1bba5bb038 824 kind=1 arity=69
+module fn fn.wasm sha256:8043fa137f7a45d39c2e1cce222ddfa40d4df90084f20bf6884cf0a0c08f1d0e 917 kind=1 arity=69
 leaf fn 0 "eve.thread.task/Tfn--vs-shape"
 leaf fn 1 "lookup-value"
 leaf fn 2 "\x02:vs-lay--2044461891"
@@ -14,4 +14,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread.task/Tfn--vs-new-ext" ["f" "form" "args" "m__vsrec" "e__vsrec"] [1 :any "no-axiom vs.core/prog-h-rec-ext"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b diverged=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

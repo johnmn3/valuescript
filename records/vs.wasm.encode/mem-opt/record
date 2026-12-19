@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.encode/mem-opt
 source src/vs/wasm/encode.vs
 span sha256:87d09ce7c98d846fba933153212ebf6abc6a9511289fb7f48b00ff372759b4c0 936
-module fn fn.wasm sha256:c2ec658e0f66948696865121b7a85fe36bcf6f9208dd2b79176cf70afcdf3690 1827 kind=1
+module fn fn.wasm sha256:f64856e17626c0fc34ee2135d9c56774b4b3aed246355643d852b8818663f86f 1973 kind=1
 leaf fn 0 "vs.compiler-utils/form-count"
 leaf fn 1 "vs.compiler-utils/form-nth"
 leaf fn 2 "values-equal"
@@ -24,9 +24,14 @@ leaf fn 17 "\x02:encode"
 leaf fn 18 "vs.wasm.encode: "
 leaf fn 19 "vs.core/rt-kvmap-own"
 leaf fn 20 "throw-error"
+leaf fn 21 "vs.core/rt-lng-bits"
+leaf fn 22 "vs.core/num-double"
 inline vs.wasm.encode/refuse!
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add :long t1 t3] [:Arith :add t4 :long t5] [:Join t3 t5 t6] [:Join t6 t5 t4] [:Num t4]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.compiler-utils/form-nth"]]]]]
+typed 0 any,long,any>any fn$t0
+typed 1 any,double,any>any fn$t1
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.encode/mem-opt" ["form" "n" "k"] [1 :let "c" [2 :call "vs.compiler-utils/form-count" [3 :var "form"]] [4 :loop [["i" [5 :any "no-axiom +"]]] [6 :if [7 :any "no-axiom >="] [8 :const nil] [9 :let "x" [10 :call "vs.compiler-utils/form-nth" [11 :var "form"] [12 :var "i"]] [13 :if [14 :any "no-axiom ="] [15 :call "vs.compiler-utils/form-nth" [16 :var "form"] [17 :any "no-axiom inc"]] [18 :if [19 :let "or__0" [20 :any "no-axiom ="] [21 :if [22 :var "or__0"] [23 :var "or__0"] [24 :any "no-axiom ="]]] [25 :recur [26 :any "no-axiom +"]] [27 :if [28 :let "and__0" [29 :any "no-axiom ="] [30 :if [31 :var "and__0"] [32 :any "no-axiom symbol?"] [33 :var "and__0"]]] [34 :recur [35 :any "no-axiom +"]] [36 :call "vs.wasm.encode/refuse!" [37 :any "str of other than a text and a raw number"]]]]]]]]]]
 cost none :callee 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

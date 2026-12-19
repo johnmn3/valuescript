@@ -3,7 +3,7 @@ name java.lang.StringBuilder/append!
 source src/java/lang/StringBuilder.vs
 span sha256:eb161ce052447bdc11ddf2ab3b45be75ce2634eaf32ad19beab4d2192afdd203 785
 module fn fn.wasm sha256:d52f6cf5604aa092a1555ef1bac3306ff31131f8af5e44ca07e00b8e263b8abc 1615 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:3c2e0d8c5c831e73259ff54cfc433c801acf9dfc6d49a687b2890ce47c1bb631 4284 kind=1 arity=68
+module fn.1 fn.1.wasm sha256:b0c2055855d5c25b4abbed441690b90f99f2b1531e97a354aa1041d3b1f5faa3 4363 kind=1 arity=68
 leaf fn 0 "\x02:buf"
 leaf fn 1 "get"
 leaf fn 2 "deref"
@@ -79,4 +79,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "java.lang.StringBuilder/append!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

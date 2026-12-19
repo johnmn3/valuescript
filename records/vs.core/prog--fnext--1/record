@@ -5,8 +5,9 @@ span sha256:7127330f8aaf9ac4504b4d03399d4157f4b90b87ede74d99fb1ed0e46a7b1333 54
 module fn fn.wasm sha256:370ca1a4894cde11a994719d292afe6e1a26125a6d546e653715bd18b6892b21 378 kind=1
 leaf fn 0 "vs.core/prog--next"
 leaf fn 1 "vs.core/prog--first"
+type 1 [:fn [[[:any [:no-summary "vs.core/frame-slot-offset"]]] [:any :recursive-type]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--fnext--1" ["c"] [1 :any "no-axiom vs.core/prog--first"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

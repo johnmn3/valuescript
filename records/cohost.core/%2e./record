@@ -3,7 +3,7 @@ name cohost.core/..
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:e7a0fc398a4ac6339ee94c1ba3463fd655ec0b84eea770cb8a7612f0bc219f24 759
 order 1000000
-module fn fn.wasm sha256:3d5e014559e7649836f437619053357e773a7b1ba7190d325747511bd9bbde5e 626 kind=1 arity=68
+module fn fn.wasm sha256:8de33ba13ebe3f2c775d74b6777a3a90b4de57a4bb00249d039011b6a106d8e8 705 kind=1 arity=68
 leaf fn 0 "\x01."
 leaf fn 1 "list"
 leaf fn 2 "concat"
@@ -12,4 +12,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/.." [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

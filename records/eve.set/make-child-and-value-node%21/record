@@ -3,7 +3,7 @@ name eve.set/make-child-and-value-node!
 source vendor/eve/src/eve/set.cljc
 span sha256:2750b1cef6179f9e06ac59bc05b8378fe66d7db3a24a9f84bba73492b5c9499e 546
 module meta meta.wasm sha256:fb04f18a00d2016b3fd783de0acaa925673110ef112a8a1fd3238af399b414b3 892 kind=0
-module fn fn.wasm sha256:93037ffea8810b4b91679b5b9b5e96c2ccf166ab8031129189fbf3e029a96690 23363 kind=1 arity=69
+module fn fn.wasm sha256:877ade60c7c5b883dbd5a1ee05477457cbfe9ba3c61500361031c2c093117cb3 23456 kind=1 arity=69
 leaf meta 0 "eve.set/make-child-and-value-node!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -64,4 +64,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.set/make-child-and-value-node!" ["sio" "data-bm" "node-bm" "child-off" "vb"] [1 :let "vlen" [2 :call "eve.set/bytes-length" [3 :var "vb"]] [4 :let "nsize" [5 :op "+" ["raw" "raw" "raw"] [6 :any "op var"] [7 :const 4] [8 :op "+" ["raw" "raw"] [9 :const 4] [10 :var "vlen"]]] [11 :let "node-off" [12 :call "eve.slab-io/alloc!" [13 :var "sio"] [14 :var "nsize"]] [15 :any "op do"]]]]]
 cost none :callee 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

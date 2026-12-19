@@ -4,8 +4,9 @@ source src/vs/analyzer.vs
 span sha256:d7166a96794e06527ebd578f3b00df815cde5606f2ba35ad51236d4a698cf121 57
 module fn fn.wasm sha256:8331e3272a90252dd657e918b36ff310fedea3f34f5cf1a5abb2d9c9c7237c32 362 kind=1
 leaf fn 0 "vs.analyzer/reader-accum-push"
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/accumulator-push" ["acc" "x"] [1 :call "vs.analyzer/reader-accum-push" [2 :var "acc"] [3 :var "x"]]]
 cost none :callee 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

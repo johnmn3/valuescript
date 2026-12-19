@@ -3,7 +3,7 @@ name eve.slab-io/bytes-equal-at?
 source vendor/eve/adapters/slab-io/vs/src/eve/slab_io.vs
 span sha256:889d8fb11fbbd4aa4920125aa26dda947d2a2e03e83f3ab464266f46385da219 432
 module meta meta.wasm sha256:3d3cd94904318aa0c47655ce600505c7ae0cd4b00d0a1ceb632ef1f3c2f8cf7a 922 kind=0
-module fn fn.wasm sha256:b8055c7c0c67d6384958e6e430482257bc808b50e4bdcbeadb4d9b9a5a0179b3 7011 kind=1 arity=68
+module fn fn.wasm sha256:35a9a61f25c4a641f408fec64aa57365de686c40ccaa7fd92975b3252251b3d0 7090 kind=1 arity=68
 leaf meta 0 "eve.slab-io/bytes-equal-at?"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -45,4 +45,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.slab-io/bytes-equal-at?" ["s" "off" "f" "b"] [1 :if [2 :any "no-axiom number?"] [3 :let "a" [4 :call "eve.slab-io/addr" [5 :var "s"] [6 :var "off"] [7 :var "f"]] [8 :let "n" [9 :any "no-axiom alength"] [10 :loop [["i" [11 :const 0]]] [12 :if [13 :any "no-axiom vs.core/num-ge"] [14 :const :other] [15 :if [16 :any "no-axiom vs.core/num-equals"] [17 :recur [18 :op "inc" ["raw"] [19 :var "i"]]] [20 :const :other]]]]]] [21 :call "eve.encoding/bytes=" [22 :call "eve.deftype-proto.alloc/-sio-read-bytes" [23 :var "s"] [24 :var "off"] [25 :var "f"] [26 :any "no-axiom alength"]] [27 :var "b"]]]]
 cost none :any 2
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

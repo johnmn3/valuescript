@@ -21,8 +21,9 @@ leaf fn 14 "vs.core/num-mc-restore"
 leaf fn 15 "vs.core/rt-thrown?"
 leaf fn 16 "vs.core/rt-rethrow"
 inline vs.core/num-rmode
+type 1 [:all [t0 t1] [] [:fn [[t0 [:any :call-any] t1] [:any [:no-summary "vs.core/rt-rethrow"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--with-precision*--3" ["p" "m" "f"] [1 :let "old" [2 :any "no-axiom vs.core/num-mc-set"] [3 :let "r" [4 :any "no-axiom vs.core/rt-try0"] [5 :any "op do"]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

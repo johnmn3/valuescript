@@ -8,8 +8,9 @@ leaf fn 1 "str"
 leaf fn 2 "wasm:"
 leaf fn 3 "vs.reader-host/sym"
 inline vs.analyzer/vs-str-index
+type 1 [:fn [[:string :string] [:any [:no-summary "vs.reader-host/sym"]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/vs-foreign-leaf" ["path" "nm"] [1 :call "vs.reader-host/sym" [2 :if [3 :any "no-axiom <"] [4 :var "nm"] [5 :any "str of other than a text and a raw number"]] [6 :any "str of other than a text and a raw number"]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

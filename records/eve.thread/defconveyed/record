@@ -6,7 +6,7 @@ module meta meta.wasm sha256:3f39d2aba6cfac74353933f7d434d021957aae3a99f566d9584
 module meta.1 meta.1.wasm sha256:9d251ba39156646d4333f10e598d65c053ca99726489d4c42b2ac524f53703ff 910 kind=0
 module meta.2 meta.2.wasm sha256:3f39d2aba6cfac74353933f7d434d021957aae3a99f566d9584d5243ff6f25b7 450 kind=0
 module meta.3 meta.3.wasm sha256:740d0ffacecd67c9b3db6cb1728a6df73b0ac6ccc3f05fda88de8662f300ffda 457 kind=0
-module fn fn.wasm sha256:271e6ca25c6a0e20db87c42c7be5593eb16310db90a853a311b05764613de8e4 1269 kind=1 arity=68
+module fn fn.wasm sha256:d408a94988ed8fc48805da5f623046cd5546df5d8ff07d78f08a62b733780423 1348 kind=1 arity=68
 leaf meta 0 "eve.thread/defconveyed"
 leaf meta 1 "make-fn-value"
 leaf meta.1 0 "eve.thread/defconveyed"
@@ -54,4 +54,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.thread/defconveyed" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

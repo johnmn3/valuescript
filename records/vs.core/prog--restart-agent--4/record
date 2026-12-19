@@ -4,8 +4,9 @@ source src/vs/core.vs
 span sha256:ea1f372f5f49bcb4ca3941cc2a0f7d6670897e27a8f37d15930a760eecddbeb3 66
 module fn fn.wasm sha256:3c32abd640a2e5275728f8e323f2f3daf905f6cdd63af09e1bcb61bbc5d42bb0 361 kind=1
 leaf fn 0 "vs.core/prog-h-agent-restart"
+type 1 [:all [t0 t1 t2] [] [:fn [[[:any :call-any] t0 t1 t2] t0]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--restart-agent--4" ["a" "s" "k" "v"] [1 :any "no-axiom vs.core/prog-h-agent-restart"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

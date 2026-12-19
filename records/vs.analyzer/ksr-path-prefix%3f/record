@@ -6,8 +6,9 @@ module fn fn.wasm sha256:f45bf0a44023badda6c058a208db38844160358d57a26bec6ae06f8
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/mx="
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :boolean]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ksr-path-prefix?" ["slots" "path"] [1 :loop [["i" [2 :const 0]]] [3 :if [4 :any "no-axiom <"] [5 :let "p" [6 :any "no-axiom form-nth"] [7 :if [8 :if [9 :any "no-axiom <"] [10 :loop [["j" [11 :const 0]]] [12 :if [13 :any "no-axiom <"] [14 :if [15 :call "vs.analyzer/mx=" [16 :any "no-axiom form-nth"] [17 :any "no-axiom form-nth"]] [18 :recur [19 :any "no-axiom +"]] [20 :const :other]] [21 :const :other]]] [22 :const :other]] [23 :const :other] [24 :recur [25 :any "no-axiom +"]]]] [26 :const :other]]]]
 cost none :any 4
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

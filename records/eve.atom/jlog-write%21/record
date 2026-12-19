@@ -3,8 +3,8 @@ name eve.atom/jlog-write!
 source vendor/eve/src/eve/atom.cljc
 span sha256:cd1d1f41f7a2b5433ab9e21635f406ba9cde368a25c5f590cec121e3cbb4c740 1181
 module meta meta.wasm sha256:b493484ef32e55d08367e5dace8ade80207d83155995b54395a832770b9d2a0c 1217 kind=0
-module fn fn.wasm sha256:f58884353c1d3222f2ef61ac4d908a9f94c2ec38a30e1b5ecd4623c20d9cb83b 622 kind=1 arity=69
-module fn.1 fn.1.wasm sha256:082e78fb54f2c95a9928f05d0e34deba9899cbfbfc7aeb9b7169045baeba618c 9749 kind=1 arity=70
+module fn fn.wasm sha256:7c830d26eeae18176ee1678724ece0ebafcd77361d0aa6c6d770435435775cd8 715 kind=1 arity=69
+module fn.1 fn.1.wasm sha256:ae81c6a3576897f3bc510a145e2c2d8c50b3e5ba7e173215d613e0080239da86 9856 kind=1 arity=70
 leaf meta 0 "eve.atom/jlog-write!"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -78,4 +78,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "eve.atom/jlog-write!" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

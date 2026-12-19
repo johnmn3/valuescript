@@ -5,8 +5,9 @@ span sha256:1d62426d18783229d1b2dabb93c5f18fc1f26af2aa808a0e113f70c562eea7a6 61
 module fn fn.wasm sha256:f7de40b70299e4f9ee2a25798686763b9f8565c895290ec118ac24ce820b8452 366 kind=1
 leaf fn 0 "cljs.core"
 leaf fn 1 "vs.reader-host/sym"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader-host/sym"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/cljs-core-sym" ["nm"] [1 :call "vs.reader-host/sym" [2 :var "nm"] [3 :const :other]]]
 cost none :callee 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

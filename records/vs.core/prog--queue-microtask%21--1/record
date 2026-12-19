@@ -4,8 +4,9 @@ source src/vs/core.vs
 span sha256:d71047ce18c57b14d83d77ea5de5ca2b7b89738afbfcb0e79059526e76e55c89 58
 module fn fn.wasm sha256:c63408d6a9ece3706d0dbfa94b95aaf2c8c74a9ae26e108622ff2cd8ac75f6b4 356 kind=1
 leaf fn 0 "vs.core/task-queue-micro!"
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-nil"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--queue-microtask!--1" ["f"] [1 :any "no-axiom vs.core/task-queue-micro!"]]
 cost none :any 1
 layout none
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

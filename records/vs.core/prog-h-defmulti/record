@@ -47,8 +47,9 @@ inline vs.core/prog-h-defonce-rooted?
 inline vs.core/prog-h-mm-resolve
 inline vs.core/prog-h-mm-state0
 inline vs.core/prog-h-throwable
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3 [:any :call-any]] [:any [:no-summary "vs.core/rt-var-get"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-defmulti" ["v" "nm" "d" "dflt" "h"] [1 :if [2 :if [3 :any "no-axiom vs.core/prog-h-defonce-rooted?"] [4 :any "no-axiom vs.core/rt-mfn?"] [5 :const :other]] [6 :any "no-axiom vs.core/rt-var-get"] [7 :if [8 :if [9 :any "no-axiom vs.core/rt-nil?"] [10 :const :other] [11 :if [12 :any "no-axiom vs.core/rt-var?"] [13 :const :other] [14 :if [15 :any "no-axiom vs.core/-atom?"] [16 :const :other] [17 :const :other]]]] [18 :any "op throw"] [19 :let "a" [20 :any "no-axiom vs.core/rt-atom-new"] [21 :any "no-axiom vs.core/rt-mfn-new"]]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

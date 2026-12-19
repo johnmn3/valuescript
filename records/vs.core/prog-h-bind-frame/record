@@ -13,4 +13,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog-h-bind-frame" ["v"] [1 :let "s" [2 :any "no-axiom vs.core/rt-bind-stack"] [3 :let "nm" [4 :any "no-axiom vs.core/rt-var-name"] [5 :loop [["j" [6 :any "no-axiom -"]]] [7 :if [8 :any "no-axiom <"] [9 :const -1] [10 :let "fr" [11 :any "no-axiom vs.core/rt-seqat"] [12 :let "m" [13 :any "no-axiom vs.core/rt-seqn"] [14 :let "hit" [15 :loop [["i" [16 :const 0]]] [17 :if [18 :any "no-axiom <"] [19 :if [20 :any "no-axiom ="] [21 :const :other] [22 :recur [23 :any "no-axiom +"]]] [24 :const :other]]] [25 :if [26 :var "hit"] [27 :var "j"] [28 :recur [29 :any "no-axiom -"]]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

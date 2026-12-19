@@ -35,8 +35,9 @@ inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/slab-end
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/normalize-float-box-form" ["cx" "v"] [1 :let "ls" [2 :call "vs.wasm.backend/lsym" [3 :any "no-axiom +"]] [4 :call "vs.compiler-utils/dsl-list6" [5 :any "op quote"] [6 :const :other] [7 :const :other] [8 :call "vs.compiler-utils/dsl-list3" [9 :any "op quote"] [10 :call "vs.compiler-utils/dsl-list3" [11 :any "op quote"] [12 :var "ls"] [13 :var "v"]] [14 :call "vs.wasm.backend/slab-end"]] [15 :var "ls"] [16 :call "vs.compiler-utils/dsl-list6" [17 :any "op quote"] [18 :const :other] [19 :const :other] [20 :call "vs.compiler-utils/dsl-list3" [21 :any "op quote"] [22 :call "vs.compiler-utils/dsl-list2" [23 :any "op quote"] [24 :var "ls"]] [25 :const -791621423]] [26 :call "vs.wasm.backend/call-fi" [27 :var "cx"] [28 :call "vs.jit-wasm/wh-fi-box-f64"] [29 :call "vs.compiler-utils/dsl-list1" [30 :call "vs.compiler-utils/dsl-list2" [31 :any "op quote"] [32 :call "vs.compiler-utils/dsl-list4" [33 :any "op quote"] [34 :var "ls"] [35 :const :other] [36 :const 16]]]]] [37 :var "ls"]]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

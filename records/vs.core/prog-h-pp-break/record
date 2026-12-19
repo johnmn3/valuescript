@@ -26,4 +26,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "vs.core/prog-h-pp-break" ["b" "col" "trail" "o" "rm"] [1 :let "pre" [2 :any "no-axiom vs.core/rt-seqat"] [3 :let "suf" [4 :any "no-axiom vs.core/rt-seqat"] [5 :let "items" [6 :any "no-axiom vs.core/rt-seqat"] [7 :let "sep" [8 :any "no-axiom vs.core/rt-seqat"] [9 :let "sept" [10 :if [11 :any "no-axiom ="] [12 :const :other] [13 :any "no-axiom vs.core/rt-ssub"]] [14 :let "ind" [15 :any "no-axiom +"] [16 :let "pad" [17 :any "no-axiom vs.core/prog-h-pp-spaces"] [18 :let "n" [19 :any "no-axiom vs.core/rt-vcount"] [20 :any "op do"]]]]]]]]]]
 cost none :any 2
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

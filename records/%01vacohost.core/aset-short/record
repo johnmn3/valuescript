@@ -3,7 +3,7 @@ name vacohost.core/aset-short
 source vendor/cohost-core/src/cohost/core.vs
 span sha256:9022056f3c678ca1bf81160ca8db20fade7291563fbbe6c7ae59a0732c5a6c53 641
 order 1000000
-module fn fn.wasm sha256:f3f2ad16a86e9564b4746fd499c7ac1a7cf67daaafa4da7dc99038fd33a54f66 809 kind=1 arity=68
+module fn fn.wasm sha256:3c0f1a7aaf28551d1b24eb069918322224db8cee56c9326da013ede6ed272436 888 kind=1 arity=68
 leaf fn 0 "cohost.core/aset-short"
 leaf fn 1 "make-fn-value"
 leaf fn 2 "\x01vacohost.core/aset-short"
@@ -16,4 +16,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.core/aset-short" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

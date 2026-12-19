@@ -4,7 +4,7 @@ source vendor/cohost/src/cohost/shim.cljc
 span sha256:999644d8e2092a3166963be6f3de84053eb35eb366e667b820336a0c73a43fd2 1441
 module meta meta.wasm sha256:c7236b7c889bebca9cd37f3fe6c62e65290282b38558f5e19700a54b7adca936 487 kind=0
 module fn fn.wasm sha256:3a6790fee98c7bdb54bba03fb1694b5fd5918b9b3c8b1fd5e7b85ef79f3a40ee 5484 kind=1 arity=66
-module fn.1 fn.1.wasm sha256:f913e20b16e818bf71f77cc4c8b5838716e71e189f133be185d5619e7ae86023 852 kind=1 arity=68
+module fn.1 fn.1.wasm sha256:9795b13e7136bd2b855de79735b400eece6beb1c798f45cb4802e9b595fd51f4 931 kind=1 arity=68
 leaf meta 0 "cohost.shim/-append"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
@@ -71,4 +71,4 @@ cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074ed
 cost cir [0 :defn "cohost.shim/-append" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
