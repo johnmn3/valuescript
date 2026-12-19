@@ -6960,9 +6960,13 @@
   (prog-h-lbuf-base (rt-arr-resize! b (rt-idx (if (< n 61439) (+ n n) 122877)))))
 
 (defn prog-h-lbuf-vec
-  "The vector of long buffer b's first n elements, in order: the value the loop as written answers."
+  "The vector of long buffer b's first n elements, in order: the value the loop as written answers. An empty buffer's
+  is the empty vector itself, as the loop as written answers its [] untouched — and so that a loop of no trips makes
+  no more blocks than it did as written (MEASURED 2026-12-19, pair 91a4d72e8b862b93, vs.cost.pin: a loop answering
+  its vector at n = 0 made 9 blocks through rt-arr-vec against the as-written bound's 13/2; with none conjed the
+  buffer alone is 5)."
   [b n]
-  (rt-arr-vec b (rt-idx n)))
+  (if (= n 0) (rt-vec0) (rt-arr-vec b (rt-idx n))))
 
 (defn prog-h-lbuf-vec1
   "prog-h-lbuf-vec's vector with x conjed: the vector the loop as written holds after the step a buffer full at its
@@ -6997,11 +7001,13 @@
   transient of {} written in place, then persistent! (MEASURED 2026-12-19, pair 8b2717b7d6ca5bf5, with a persistent
   assoc an entry: 11 us an entry, 1,000 entries 11 ms)."
   [b n c]
-  (let [e (+ (prog-h-lbuf-base b) (* 16 c))]
-    (loop [j 0 t (prog--transient--1 (rt-map0))]
-      (if (< j n)
-        (recur (+ j 1) (prog-h-assoc! t (mmap/i64 (+ e (* 16 j))) (mmap/i64 (+ e (+ 8 (* 16 j))))))
-        (prog--persistent!--1 t)))))
+  (if (= n 0)
+    (rt-map0)   ;; no entry: the empty map itself, no transient made (prog-h-lbuf-vec's rule)
+    (let [e (+ (prog-h-lbuf-base b) (* 16 c))]
+      (loop [j 0 t (prog--transient--1 (rt-map0))]
+        (if (< j n)
+          (recur (+ j 1) (prog-h-assoc! t (mmap/i64 (+ e (* 16 j))) (mmap/i64 (+ e (+ 8 (* 16 j))))))
+          (prog--persistent!--1 t))))))
 
 (defn prog-h-lmap-map1
   "prog-h-lmap-map's map with k -> v assoc'd: the map the loop as written holds after the step a table full at its

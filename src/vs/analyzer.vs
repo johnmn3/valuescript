@@ -17874,9 +17874,13 @@
                                                                                       (zh-sp-l2 (zh-sym "long") (zh-sp-u (form-nth gs i)))))
                                                     acc)))
                                    lp)
-                    ;; the other arm: with no outer local to test, only a with-redefs of conj takes it — the loop as
-                    ;; written, as ZH's own guard would; else ZH's loop, for the run whose outer local is no integer
-                    z (if (= (form-count gs) 0) nil (zh-loop-site f locals ns))]
+                    ;; the other arm — a run whose outer local is no integer, or one under a rebinding of conj — is
+                    ;; ZH's loop, what the definition compiled to before the long buffer (the loop as written where
+                    ;; ZH takes none). MEASURED before (pair 91a4d72e8b862b93, 2026-12-19): with no outer local to
+                    ;; test the arm was the loop as written, and vs.cost, which reads a site as this arm, found no row
+                    ;; for a map's plain assoc — the board's ^:balanced map-assoc was refused `any` ([112 :any
+                    ;; "no-axiom assoc"]; ZH's assoc! has its row)
+                    z (zh-loop-site f locals ns)]
                 (zl-guard hd gs fast (if (nil? z) f z) ns))))
           nil)))))
 (defn zh-site-or-spine [f locals ns hn]
