@@ -143,7 +143,8 @@
    while `vs test` (the whole compile, the runtime linked) passed them, and VS_RUN_SESSION=0 runs printed 12 passed and
    2 passed."
   [ctx file workers args capture]
-  (let [img (b/session-image ctx)
+  (let [ctx0 ctx   ;; the caller's: a program no session holds is compiled whole with it (mesh-run, as run-program would)
+        img (b/session-image ctx)
         abs (fs/abs-file (:pwd ctx) file)
         ;; the compile's own decision (build.vs served-ctx, as compile-here makes it): the libraries the served stream
         ;; carries leave the composed chain, and its bundle is installed instead. MEASURED before (2026-12-19 7:30 AM ET,
@@ -221,7 +222,18 @@
                      (fn [] (b/mesh-link-map (assoc ctx :map-records rec :map-vsroot lay) hit stem)))
         (let [;; a library without an ns form would load in its predecessor's namespace: the whole harvest is refused
             files (when (every? :nsf libs) (conj (mapv (fn [l] [(:logical l) (:nsf l)]) libs) [logical nsf]))
-            p (if (and need? files (inc-harvest! ctx img key lay rec files p0 eve)) (part) p0)
+            ;; A PROGRAM NO SESSION HOLDS: one whose session ran out of the slab (its harvest, or its compile) is noted in
+            ;; session.unfit, and compiled whole (mesh-run, the run THE INCREMENTAL RUN replaces) from then on, its link kept
+            ;; as a session's is — so its second launch reuses it. The note lives with the records, under the session
+            ;; image's key: another image is asked again. MEASURED before (2026-12-19 3:38 PM ET, usermanager, pair
+            ;; 5cbb6b1ce857d283): its harvest ran out of the slab at load 231 of 289 (9 min), then the session compile ran
+            ;; out at record 24,509 and the launch exited 1 — the whole compile serves it (4/4 probes, 29 min)
+            unfit (str rd "/session.unfit")
+            slab? (fn [t] (str/includes? (or t "") "no memory left in the slab"))
+            hv (when (and need? files (not (fs/file? unfit))) (inc-harvest! ctx img key lay rec files p0 eve))
+            _ (when (and (false? hv) (slab? (fs/read-text (str rd "/harvest.refused"))))
+                (fs/write-file unfit "the harvest's session ran out of the slab (harvest.refused)\n"))
+            p (if hv (part) p0)
             defs (inc-defs p)
             bkey (bkey-of p)
             bundle (str rd "/bundle-" (.slice bkey 0 16) ".vsrb")
@@ -230,7 +242,17 @@
                 (let [tmp (str bundle ".tmp-" ((or (:now ctx) (fn [] 0))))]
                   (with-out-str (records/bundle lay rec tmp tmp defs {:templates (ses/builder-templates? img) :types (ses/builder-types? img) :type-limit (when (ses/builder-types? img) (ses/type-limit img))}))
                   (fs/rename tmp bundle)))
-            ldir (str rd "/linked-" (lkey-of p))]
+            ldir (str rd "/linked-" (lkey-of p))
+            keep-link! (fn [t stem]
+                         (doseq [o (or (fs/list-names rd) [])] (when (str/starts-with? o "linked-") (fs/rm-rf (str rd "/" o))))
+                         (let [tmp (str ldir ".tmp")]
+                           (fs/rm-rf tmp)
+                           (fs/mkdirs tmp)
+                           (doseq [n [(str stem ".threads.wasm") (str stem ".threads.wasm.tcb.json") (str stem ".threads.names")]]
+                             (when (fs/file? (str t "/" n)) (fs/copy-file (str t "/" n) (str tmp "/" n))))
+                           (fs/rename tmp ldir)))]
+        (if (fs/file? unfit)
+          (mesh-run ctx0 file workers args capture keep-link!)
         (with-scratch ctx "vs-run"
           (fn [t]
             (let [src (str t "/" logical)
@@ -246,20 +268,17 @@
                   c {:exit rc :log @cerr}
                   tw (str t "/" stem ".threads.wasm")]
               (cond
+                ;; the session ran out of the slab: noted, and this launch compiles the program whole
+                (and (not= 0 (:exit c)) (slab? (:log c)))
+                (do (fs/write-file unfit "the compile's session ran out of the slab\n")
+                    (mesh-run ctx0 file workers args capture keep-link!))
                 (not= 0 (:exit c)) (do (b/err! ctx (:log c)) {:exit (:exit c) :out ""})
                 (not (and (pos? (or (fs/size tw) 0)) (pos? (or (fs/size (str tw ".tcb.json")) 0))))
                 (do (b/err! ctx (:log c))
                     (die (str "vs: cannot run " file " multi-threaded: the build's mesh link wrote no threads module (its stderr above) — a defect, not a mode") 70))
-                :else (do (when ldir
-                            (doseq [o (or (fs/list-names rd) [])] (when (str/starts-with? o "linked-") (fs/rm-rf (str rd "/" o))))
-                            (let [tmp (str ldir ".tmp")]
-                              (fs/rm-rf tmp)
-                              (fs/mkdirs tmp)
-                              (doseq [n [(str stem ".threads.wasm") (str stem ".threads.wasm.tcb.json") (str stem ".threads.names")]]
-                                (when (fs/file? (str t "/" n)) (fs/copy-file (str t "/" n) (str tmp "/" n))))
-                              (fs/rename tmp ldir)))
+                :else (do (keep-link! t stem)
                           (mesh-exec ctx tw (str t "/" stem ".threads.names") workers args capture
-                                     (fn [] (b/mesh-link-map (assoc cctx :map-records rec :map-vsroot lay) t stem))))))))))))))
+                                     (fn [] (b/mesh-link-map (assoc cctx :map-records rec :map-vsroot lay) t stem)))))))))))))))
 
 (defn- eval-text
   "`eval`'s program: the file's text with eval-render.vs's print of the last value"
@@ -660,8 +679,10 @@
 (defn mesh-run
   "The program `file` compiled with THE MESH LINK's threads module, then run on `workers` workers with `args`;
    {:exit :out}. No whole-program cache: the compile cache is off for it (VS_COMPILE_CACHE=0). Dies when the program
-   cannot be given its threads module."
-  [ctx file workers args capture]
+   cannot be given its threads module. `keep`, when given, is called with the scratch directory and the stem before the
+   run: THE INCREMENTAL RUN keeps the threads module it linked (run-incremental, a program no session holds)."
+  ([ctx file workers args capture] (mesh-run ctx file workers args capture nil))
+  ([ctx file workers args capture keep]
   (let [no-mt (fn [why] (die (str "vs: cannot run " file " multi-threaded: " why) 70))]
     (when-not (fs/file? (native-embedder ctx))
       (no-mt (str "the native embedder is absent (" (native-embedder ctx) "): src/engine/aot/out/build")))
@@ -683,7 +704,7 @@
               (not (and (pos? (or (fs/size tw) 0)) (pos? (or (fs/size (str tw ".tcb.json")) 0))))
               (do (b/err! ctx (:log c))
                   (no-mt "the build's mesh link wrote no threads module (its stderr above) — a defect, not a mode"))
-              :else (mesh-exec ctx tw tn workers args capture))))))))
+              :else (do (when keep (keep t stem)) (mesh-exec ctx tw tn workers args capture))))))))))
 
 ;; ── vs edit / vs inspect / hosts (cli_edit, edit_program, edit_page, serve_program, inspect_program, cli_inspect) ────
 ;; edit_compile caches each compiled UI/host program once per key in <cache>/vs-edit. For `inspect`, inspect-program
