@@ -3,7 +3,6 @@ name vs.analyzer-scope/git-prefix-ns?
 source src/vs/analyzer_scope.vs
 span sha256:aefbb538b42a346bb9a39d8ecd702bc0d161dace1b50513e45dfd3586dcba3d2 138
 module fn fn.wasm sha256:413d4bfa8ad09573d682163c85b9639988abea874622a16c7ea18d4aa754486f 928 kind=1
-module meta meta.wasm sha256:1cd89fd010b47ae5109d8c007e5437f8e26f43e35250b181ebe5f822ebf55f84 676 kind=0
 leaf fn 0 "vs.core/rt-str?"
 leaf fn 1 "io.github."
 leaf fn 2 "vs.core/rt-strlen"
@@ -11,23 +10,9 @@ leaf fn 3 "vs.core/num-lt"
 leaf fn 4 "vs.core/rt-ssub"
 leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "io.gitlab."
-leaf meta 0 "vs.analyzer-scope/git-prefix-ns?"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer-scope"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01git-prefix-ns?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ns"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer-scope/git-prefix?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

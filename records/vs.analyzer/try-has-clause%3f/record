@@ -3,7 +3,6 @@ name vs.analyzer/try-has-clause?
 source src/vs/analyzer.vs
 span sha256:d0f0daece37c8bc382adeb5a8d6ba2f1cc4a9e85f51ab424cf91658967b48ebe 155
 module fn fn.wasm sha256:498a9321f74927c5e738acb5edf8892efc47bd666226ee8a3a5d83048c708f12 1925 kind=1
-module meta meta.wasm sha256:4f7698a7dc72ee65d34dde117128ee6f5f77b273e65811e069667b16900df559 671 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.core/num-lt"
@@ -12,23 +11,9 @@ leaf fn 4 "vs.core/num-gt"
 leaf fn 5 "catch"
 leaf fn 6 "vs.core/num-equals"
 leaf fn 7 "finally"
-leaf meta 0 "vs.analyzer/try-has-clause?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01try-has-clause?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/try-op
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

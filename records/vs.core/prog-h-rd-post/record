@@ -3,7 +3,6 @@ name vs.core/prog-h-rd-post
 source src/vs/core.vs
 span sha256:5b6113216d3b457b870e2b545a0bc13e755b574115460b620316e09d277a6ca6 1001
 module fn fn.wasm sha256:3ae83c843bcefc075ad49289414cba848bd0c9014e4344392733f52861a8a5c6 6698 kind=1
-module meta meta.wasm sha256:5cf720b995f2b1417ae4f2a48b30f92b132349fd0ef8706c4995202aa9306440 658 kind=0
 leaf fn 0 "vs.core/rt-klist?"
 leaf fn 1 "vs.core/prog--first"
 leaf fn 2 "vs.core/rt-sym?"
@@ -58,20 +57,6 @@ leaf fn 50 "vs.core/prog--conj"
 leaf fn 51 "identity"
 leaf fn 52 "vs.core/-c2-nth2"
 leaf fn 53 "vs.core/rt-passoc"
-leaf meta 0 "vs.core/prog-h-rd-post"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-rd-post"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--vector?--1
 inline vs.core/prog-h-host-obj?
 inline vs.core/prog-h-rd-head?
@@ -84,4 +69,4 @@ type 1 [:fn [[[:any [:interop "charAt"]]] [:any [:no-summary "vs.core/rt-hof-at"
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

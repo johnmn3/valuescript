@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-t1-door-l
 source src/vs/wasm/backend.vs
 span sha256:a846a87bc4ed68b3d3efbc7cf3bd216eec7b9ab995dd28a25891ed3c9f4e647d 1566
-module fn fn.wasm sha256:f1846f6ab0f0fa2500be7262e2005da6a4239061d571b303e79927e79fe5646a 5354 kind=1
+module fn fn.wasm sha256:8bd6a1161d8636ce65eef6bad79abd1303025e9a2f55e2535b8cc74ebfb278b9 5161 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-t1-carry-j"
 leaf fn 2 "l"
@@ -36,34 +36,27 @@ leaf fn 29 "vs.core/num-ge"
 leaf fn 30 "vs.compiler-utils/dsl-list1"
 leaf fn 31 "vs.jit-wasm/w5-t1-slot-j"
 leaf fn 32 "vs.jit-wasm/w5-t1-x-idx"
-leaf fn 33 "args"
-leaf fn 34 "vs.jit-wasm/ir-get"
-leaf fn 35 "\x01wasm\x00if"
-leaf fn 36 "\x02:-"
-leaf fn 37 "\x02:i64"
-leaf fn 38 "vs.wasm.backend/d-long-test"
-leaf fn 39 "vs.wasm.backend/d-lng-of"
-leaf fn 40 "\x01wasm\x00do"
-leaf fn 41 "\x01wasm\x00set!"
-leaf fn 42 "vs.compiler-utils/dsl-list3"
-leaf fn 43 "vs.compiler-utils/dsl-list6"
-leaf fn 44 "vs.wasm.backend/d-door-x"
-leaf fn 45 "vs.jit-wasm/w5-range-safe-env?"
-leaf fn 46 "\x01wasm\x00+"
-leaf fn 47 "\x01wasm\x00-"
-leaf fn 48 "vs.wasm.backend/d-long-checked"
-leaf fn 49 "vs.core/num-double"
-inline vs.jit-wasm/call-arg
+leaf fn 33 "\x01wasm\x00if"
+leaf fn 34 "\x02:-"
+leaf fn 35 "\x02:i64"
+leaf fn 36 "vs.wasm.backend/d-long-test"
+leaf fn 37 "vs.wasm.backend/d-lng-of"
+leaf fn 38 "\x01wasm\x00do"
+leaf fn 39 "\x01wasm\x00set!"
+leaf fn 40 "vs.compiler-utils/dsl-list3"
+leaf fn 41 "vs.compiler-utils/dsl-list6"
+leaf fn 42 "vs.wasm.backend/d-door-x"
+leaf fn 43 "vs.jit-wasm/w5-range-safe-env?"
+leaf fn 44 "\x01wasm\x00+"
+leaf fn 45 "\x01wasm\x00-"
+leaf fn 46 "vs.wasm.backend/d-long-checked"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-hold-form
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :long :long] [:any [:no-summary "vs.core/rt-flist3"]]]]]
-typed 0 any,any,any,any,long>any fn$t0
-typed 1 any,any,any,any,double>any fn$t1
-caps wasi:cli/environment
-caps-path wasi:cli/environment vs.wasm.backend/d-t1-door-l vs.jit-wasm/w5-t1-x-idx vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/w5-rung-op"]] [:any [:no-summary "vs.jit-wasm/w5-t1-door-j"]]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

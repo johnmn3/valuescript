@@ -3,7 +3,6 @@ name vs.core/prog--keyword--2
 source src/vs/core.vs
 span sha256:ee555d4f971043d15c87fe967bd51ca8927428a7a38662e84f35870ec0cd664c 610
 module fn fn.wasm sha256:fe8ea276fc1d444dc937a9511ad8f43bc1cbe6caeb2f6ca28077fe1b0fa39e12 1148 kind=1
-module meta meta.wasm sha256:0c6a4eba0b3644a07ad573ecd7d75963dae4cce7768f79c0174878d39a4cced3 676 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "java.lang.NullPointerException"
 leaf fn 2 "keyword: the name is nil"
@@ -16,23 +15,8 @@ leaf fn 8 "vs.core/rt-kw-of"
 leaf fn 9 "/"
 leaf fn 10 "java.lang.ClassCastException"
 leaf fn 11 "keyword: the namespace and name are strings"
-leaf meta 0 "vs.core/prog--keyword--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--keyword--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ns"
-leaf meta 10 "\x01nm"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kw-of"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

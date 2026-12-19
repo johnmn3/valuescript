@@ -3,7 +3,6 @@ name vs.analyzer/zh-lin-user
 source src/vs/analyzer.vs
 span sha256:ef1d63622ca9beb96b5ffb73dbb0a8b4dd9659b0487289b8dc5687826f2885ba 2690
 module fn fn.wasm sha256:8c2bdabe0d8983f7ffa1e9872c8d629d3822035b89f2c36e8a4415a1d35b1f22 14998 kind=1
-module meta meta.wasm sha256:4b91d28426153b4b21dea7243168212a37a8a374d1e2bdfb5edbc99018883e7c 702 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.core/num-sub"
@@ -53,23 +52,6 @@ leaf fn 45 "vs.analyzer/make-list"
 leaf fn 46 "vs.analyzer/agg-note-def!"
 leaf fn 47 "vs.analyzer/f1-note-def!"
 leaf fn 48 "vs.analyzer/accumulator-1"
-leaf meta 0 "vs.analyzer/zh-lin-user"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01zh-lin-user"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01a"
-leaf meta 11 "\x01locals"
-leaf meta 12 "\x01ns"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-reuse-at?
 inline vs.analyzer/f1-local?
 inline vs.analyzer/f1-locals0
@@ -83,9 +65,9 @@ inline vs.analyzer/zh-push-helper!
 inline vs.analyzer/zh-push-upd-helper!
 inline vs.analyzer/zh-upd!
 inline vs.analyzer/zh-upd-helper?
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/zh-lin-user vs.analyzer/eo-reuse-at? vs.analyzer/eo-on? System/getenv
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

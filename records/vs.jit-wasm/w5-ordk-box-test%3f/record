@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-ordk-box-test?
 source src/vs/jit_wasm.vs
 span sha256:4907c3d86b91bd89b5e13d2d38f4a5816e333574b5b28164282148107d443e0d 382
 module fn fn.wasm sha256:6a360649e3024263b98154a15fe333dbb421d52ade410cb8528d12ec6e51faf0 2111 kind=1
-module meta meta.wasm sha256:121ca91396c6d7dfd5a6416b8824c375a25b006f747f31b93501313a4da8702a 702 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -19,22 +18,6 @@ leaf fn 11 "vs.core/num-sub"
 leaf fn 12 "vs.jit-wasm/w5-rung-mt"
 leaf fn 13 "vs.core/num-lt"
 leaf fn 14 "vs.jit-wasm/w5-value-mt"
-leaf meta 0 "vs.jit-wasm/w5-ordk-box-test?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-ordk-box-test?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01test"
-leaf meta 11 "\x01env"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-uni-env?
@@ -42,4 +25,4 @@ type 1 [:all [t0 t1 t2 t3 t4] [[:Conj [:or :nil t2] [:any [:no-summary "vs.jit-w
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-ordk-box-test? vs.jit-wasm/w5-rung-mt vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

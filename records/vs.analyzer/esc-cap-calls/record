@@ -3,7 +3,6 @@ name vs.analyzer/esc-cap-calls
 source src/vs/analyzer.vs
 span sha256:510fa79774d784de8ebfb1275a26a1d543abb7d8fa735ded9a807d4a3b78cc2f 1216
 module fn fn.wasm sha256:d0dd35604bcf1f5689298b80b9c1da02096dab5c8beac91f517859d96a7073b9 4249 kind=1
-module meta meta.wasm sha256:47b382d985a488ba66583ccaa22f8d3763cb8eb246da3b15dc248a237dc8cdce 706 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "js-nth"
@@ -18,27 +17,10 @@ leaf fn 10 "nth"
 leaf fn 11 "vs.analyzer/esc-cap-callee!"
 leaf fn 12 "vs.analyzer/esc-cap-calls"
 leaf fn 13 "vs.analyzer/form-set?"
-leaf meta 0 "vs.analyzer/esc-cap-calls"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01esc-cap-calls"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01cs"
-leaf meta 11 "\x01ns"
-leaf meta 12 "\x01depth"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/esc-bare-name
 inline vs.analyzer/esc-name-in?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any :ambiguous] t0 [:any [:no-instance :Num ":string"]]] :nil]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,7 +3,6 @@ name vs.core/prog-h-pp-render
 source src/vs/core.vs
 span sha256:4e1204e5ec7c3e1b24bfb3d4a4ca4432f20220c469ada2e535dfa1c382ae75aa 345
 module fn fn.wasm sha256:5c0d3f3ceccda304ee0804659bf952f19ce3f6e9ebc74f588fed25eb88536eae 3075 kind=1
-module meta meta.wasm sha256:49abe3e06189d4aee83158c09df5ffb02512699e233c9630a21008d64e2e4550 719 kind=0
 leaf fn 0 "vs.core/rt-str?"
 leaf fn 1 "vs.core/rt-accpush"
 leaf fn 2 "vs.core/rt-text?"
@@ -20,27 +19,9 @@ leaf fn 12 "vs.core/num-add"
 leaf fn 13 "vs.core/rt-seqat"
 leaf fn 14 "vs.core/num-le"
 leaf fn 15 "vs.core/prog-h-pp-break"
-leaf meta 0 "vs.core/prog-h-pp-render"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-pp-render"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01doc"
-leaf meta 10 "\x01col"
-leaf meta 11 "\x01trail"
-leaf meta 12 "\x01o"
-leaf meta 13 "\x01rm"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-pp-w
 type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "vs.core/rt-seqat"]] :none :long t0 t1] :none]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

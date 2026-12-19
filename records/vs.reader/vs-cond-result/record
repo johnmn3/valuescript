@@ -3,7 +3,6 @@ name vs.reader/vs-cond-result
 source src/vs/reader.vs
 span sha256:043746eddeccd703333fa539a0bf60daf532bca2a46bcd9f0bb69f4cf344ba28 750
 module fn fn.wasm sha256:9ca45afb7387cb53a1620b594d92457821ec0bac881eec5ea79bbee25fd951f4 1407 kind=1
-module meta meta.wasm sha256:b5da2c41e22cd21168333f7176f78fb4d9e4319e15a0573dfa05e6ca2fed8b4d 703 kind=0
 leaf fn 0 "vs.reader/rc-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -25,24 +24,8 @@ leaf fn 17 "vs.reader"
 leaf fn 18 "vs.reader/reader-symbol"
 leaf fn 19 "vs.reader/reader-accum-push"
 leaf fn 20 "vs.reader/vs-cond-select"
-leaf meta 0 "vs.reader/vs-cond-result"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.reader"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-cond-result"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01reader"
-leaf meta 10 "\x01pairs0"
-leaf meta 11 "\x01splicing"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any [:no-summary "vs.reader/reader-error!"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,26 +3,9 @@ name vs.analyzer/template-bindings-put
 source src/vs/analyzer.vs
 span sha256:c2b865e508cad749f2c82f058465e35255dd6a34812758f78f92f3ae64acd2de 106
 module fn fn.wasm sha256:a7ef581dc2aeda50fc63b623a088580da32343a7a119df174eeb447664cb81dd 368 kind=1
-module meta meta.wasm sha256:62274b434443d75c54f114254c50e5b8fe669c2480ca2562cb9900af442d27f2 704 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-push"
-leaf meta 0 "vs.analyzer/template-bindings-put"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01template-bindings-put"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01b"
-leaf meta 10 "\x01k"
-leaf meta 11 "\x01v"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

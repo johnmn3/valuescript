@@ -3,7 +3,6 @@ name vs.core/prog-h-fmt-hexdbl
 source src/vs/core.vs
 span sha256:35f5623063eb69e3537bdd83be73652767a0cbf5a40cfed9707422a0ab038cfa 1530
 module fn fn.wasm sha256:b6e8d5f09f1330ebecdfc108a6f859c391b5edfe7f260d93081003838f800d8d 5798 kind=1
-module meta meta.wasm sha256:3549ae474a7cf81906626062e2cf637524f279dea4c77c2b5f55151944ba4e85 679 kind=0
 leaf fn 0 "0.0p0"
 leaf fn 1 "vs.core/prog-h-fmt-scale"
 leaf fn 2 "vs.core/prog-h-fmt-binexp"
@@ -37,24 +36,9 @@ leaf fn 29 "vs.core/prog-h-fmt-hexw"
 leaf fn 30 "vs.core/prog-h-fmt-hex-trim"
 leaf fn 31 "vs.core/rt-dbl-bits"
 leaf fn 32 "vs.core/num-lt"
-leaf meta 0 "vs.core/prog-h-fmt-hexdbl"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-fmt-hexdbl"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01prec"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--rem--2
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26] [[:Arith :div t2 :double t3] [:Arith :div t4 :double t5] [:Arith :div t6 :double t7] [:Arith :div t8 :double t9] [:Arith :mul :long t1 t10] [:Arith :mul t11 :double t12] [:Arith :mul t13 :double t14] [:Arith :mul t15 :double t16] [:Arith :mul t18 :long t19] [:Arith :mul t6 :double t17] [:Arith :sub :long t10 t20] [:Arith :sub t1 [:any [:no-summary "vs.core/rt-strlen"]] t22] [:Arith :sub t21 :long t18] [:Join t0 t12 t11] [:Join t0 t14 t13] [:Join t0 t3 t2] [:Join t0 t5 t4] [:Join t11 t2 t23] [:Join t13 t4 t26] [:Join t15 t8 t21] [:Join t23 t0 t24] [:Join t24 t16 t15] [:Join t24 t7 t25] [:Join t24 t9 t8] [:Join t25 t17 t6]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-scat"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

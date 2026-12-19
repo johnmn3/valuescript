@@ -3,28 +3,11 @@ name vs.core/line-view-get
 source src/vs/core.vs
 span sha256:9b4486f4639d51f8daec7c984edee4c7ebb1b0e1cabac171e1735fe1bbd72b88 103
 module fn fn.wasm sha256:2ff2d34e7733c5aa024748fa3a857c15af99f05d09804b1542542897209a7fd1 497 kind=1
-module meta meta.wasm sha256:91068a753ce1c7e4751aa4285e42b08f40f675cda57c84103f61d0650bcc1252 681 kind=0
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/rt-trunc"
 leaf fn 2 "vs.core/line-view-nth-d"
-leaf meta 0 "vs.core/line-view-get"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01line-view-get"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "\x01k"
-leaf meta 11 "\x01nf"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :recursive-type] [:any [:no-summary "vs.core/rt-struct-shape"]] [:any :recursive-type]] [:any :recursive-type]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

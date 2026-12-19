@@ -3,7 +3,6 @@ name vs.core/prog--set-validator!--2
 source src/vs/core.vs
 span sha256:0b53e3728bb31d8d99dfdb702f7a305b080b36126ef54abcdee328b57d6d4a6f 543
 module fn fn.wasm sha256:71b91d021da204d5d390ff59f3452d20bc11269a5431e770ae00702d830f1e3b 1925 kind=1
-module meta meta.wasm sha256:fe5e4d57b4df41c33a4fc8f22dfdec0517ef14f6becd8024e05da9d4cde97df3 688 kind=0
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "vs.core/prog-h-var-set-validator"
 leaf fn 2 "vs.core/prog-h-iref-check"
@@ -27,21 +26,6 @@ leaf fn 19 "throw-error"
 leaf fn 20 "validator"
 leaf fn 21 "vs.core/prog-h-atom-meta-assoc!"
 leaf fn 22 "vs.core/rt-nil"
-leaf meta 0 "vs.core/prog--set-validator!--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--set-validator!--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01f"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/-atom-or-volatile?
 inline vs.core/prog-h-state-pure?
 type 1 [:fn [[[:any :call-any] [:any :call-any]] [:any [:no-summary "vs.core/rt-nil"]]]]
@@ -51,4 +35,4 @@ caps-path wasi:cli/stdout vs.core/prog--set-validator!--2 vs.core/prog-h-atom-me
 caps-path wasi:io/streams vs.core/prog--set-validator!--2 vs.core/prog-h-atom-meta-assoc! vs.core/prog-h-atom-meta-swap! vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

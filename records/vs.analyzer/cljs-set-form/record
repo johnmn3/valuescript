@@ -3,7 +3,6 @@ name vs.analyzer/cljs-set-form
 source src/vs/analyzer.vs
 span sha256:c25d866e7e4846bbf5daf949a75086438c3579e238207ab162516f5d4fbc9e6e 3064
 module fn fn.wasm sha256:65771fc186d87cedbd7bcd70f75e0c9d5aff520bd9d57d13a61ee307a60077dc 10794 kind=1
-module meta meta.wasm sha256:ada34acec9b0d932becebc8d5172507dd6faeaedbcb65a49ac89af4e73f83ad0 696 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.core/num-equals"
@@ -44,30 +43,14 @@ leaf fn 36 "nth"
 leaf fn 37 "global"
 leaf fn 38 "get-prop"
 leaf fn 39 "vs.core/rt-drop-own"
-leaf meta 0 "vs.analyzer/cljs-set-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cljs-set-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01scope"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/accumulator-4
 inline vs.analyzer/cljs-dots
 inline vs.analyzer/cljs-path-form
 inline vs.analyzer/cljs-sym
 inline vs.analyzer/scope-local
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

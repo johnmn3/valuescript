@@ -2,15 +2,14 @@ vs-record 1
 name vs.core/num-intx
 source src/vs/core.vs
 span sha256:7d41d46201a23e7e21c80c3038db7a95125151d2cf39bf7fbe3cd79a125678ff 159
-module fn fn.wasm sha256:cb9f48dc272210bfa2790d739f1a6faf7bde8d759532646b61161d49c77950ef 964 kind=1
+module fn fn.wasm sha256:4ce6cf63d086ee3497fb99d9aac7f343a5601870560e00f306535ed143d77be4 1090 kind=1
 leaf fn 0 "java.lang.ArithmeticException"
 leaf fn 1 "integer overflow"
 leaf fn 2 "vs.core/prog-h-throwable"
 leaf fn 3 "throw-error"
-leaf fn 4 "vs.core/rt-dbl-bits"
-leaf fn 5 "vs.core/num-lt"
-leaf fn 6 "vs.core/num-gt"
+leaf fn 4 "vs.core/num-lt"
+leaf fn 5 "vs.core/num-gt"
 type 1 [:all [t0] [] [:fn [[t0] t0]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

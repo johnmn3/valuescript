@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-emit-call-ah
 source src/vs/jit_wasm.vs
 span sha256:274adc881f64c34210302a50ba154ffa212b27200711efac083eac074c2dda44 325
 module fn fn.wasm sha256:e3f55abffd2db193ba54a5a19ffbeecc8e590312bad0dc8844e9c889046c8dc9 3392 kind=1
-module meta meta.wasm sha256:4b3c07c6a32dcc58cd7c32ee28a0b8fa736288631b6092ae12c8374fd2698a1c 698 kind=0
 leaf fn 0 "vs.jit-wasm/w5-ah-locals"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -22,22 +21,6 @@ leaf fn 14 "vs.jit-wasm/w5-ah-zero"
 leaf fn 15 "vs.core/rt-drop-own"
 leaf fn 16 "vs.jit-wasm/w5-ah-mark-env"
 leaf fn 17 "vs.jit-wasm/w5-emit-rel-all"
-leaf meta 0 "vs.jit-wasm/w5-emit-call-ah"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-call-ah"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01env"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/w5-emit-call-plain
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
@@ -45,4 +28,4 @@ caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-emit-call-ah vs.jit-wasm/w5-ah-locals vs.jit-wasm/w5-ah-cand? vs.jit-wasm/w5-hold-scalar-node? vs.jit-wasm/w5-f3b? vs.jit-wasm/w5-f3-bit? vs.jit-wasm/w5-f3-mask vs.jit-wasm/w5-f3-read-mask vs.jit-wasm/w5-f3-on-bit System/getenv
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

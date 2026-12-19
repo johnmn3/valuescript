@@ -3,28 +3,13 @@ name vs.core/prog-h-throwable?
 source src/vs/core.vs
 span sha256:91006f1796b7bb837c30bae36c444a8d4b6b7c02da25209298525f17ce20d4fd 175
 module fn fn.wasm sha256:6256a2ebcf907761a863cd47e8b6087fde53277697cc9ddb9071024e604266bb 665 kind=1
-module meta meta.wasm sha256:d45573ec1c88a6c3f9a326053bbc4d859d759cd589b3c66ba877b23bddd93f34 664 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "vs.core/rt-nil"
 leaf fn 3 "vs.core/-c2-get3"
 leaf fn 4 "vs.core/rt-raw?"
 leaf fn 5 "vs.core/rt-str?"
-leaf meta 0 "vs.core/prog-h-throwable?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-throwable?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-str?"]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

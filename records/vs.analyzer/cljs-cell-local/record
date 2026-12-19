@@ -3,31 +3,15 @@ name vs.analyzer/cljs-cell-local
 source src/vs/analyzer.vs
 span sha256:10d752faa071ef8d7ff58ccf378e54a11e3206269dfc5b6e57be55fb2821d98d 115
 module fn fn.wasm sha256:d7f2584ef7630cbcc26e5c8f814350ecb1b6a8d53486988e5e0657192759fd9c 1146 kind=1
-module meta meta.wasm sha256:447877e6cb1e02486239e6339640075381a8990c186abbfd69a9366a19ec8647 685 kind=0
 leaf fn 0 "vs.analyzer-scope/sc-lookup"
 leaf fn 1 "vs.analyzer-scope/bind-scope"
 leaf fn 2 "local"
 leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "--vs-cell"
 leaf fn 5 "str"
-leaf meta 0 "vs.analyzer/cljs-cell-local"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cljs-cell-local"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01scope"
-leaf meta 10 "\x01nm"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/scope-local
-type 1 [:fn [[[:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] :string] [:any :ambiguous]]]
+type 1 [:all [t0] [] [:fn [[t0 :string] [:any :ambiguous]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

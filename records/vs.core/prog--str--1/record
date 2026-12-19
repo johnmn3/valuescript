@@ -3,28 +3,13 @@ name vs.core/prog--str--1
 source src/vs/core.vs
 span sha256:86c27690316443a05b8ac0eb613a06e2d1a5562440d6916a2066515e8664387c 158
 module fn fn.wasm sha256:4e342d643c423f22b2203a2663f0cbbc3e3827b5cc364e839a1c5424baf39f8f 759 kind=1
-module meta meta.wasm sha256:e2bce42ff650559cc151cce43c1f50cb1d520bc57db23dd6fed097c6275cabfc 654 kind=0
 leaf fn 0 "vs.core/rt-text?"
 leaf fn 1 "vs.core/rt-num?"
 leaf fn 2 "vs.core/rt-str1"
 leaf fn 3 "vs.core/deferred-text?"
 leaf fn 4 "vs.core/materialise-text!"
 leaf fn 5 "vs.core/prog-h-str1"
-leaf meta 0 "vs.core/prog--str--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--str--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[:nil] [:any :call-any]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

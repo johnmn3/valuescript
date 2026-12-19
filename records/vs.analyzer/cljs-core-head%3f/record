@@ -3,28 +3,12 @@ name vs.analyzer/cljs-core-head?
 source src/vs/analyzer.vs
 span sha256:d2fd1200a83cc57fc8f5a8bdb2a03f13d19d387746c6a3f9ef55248790503c3c 265
 module fn fn.wasm sha256:9bdae821443813a8220fff32ac0959011ad155af3d6b91dc60cf7f8d711fe99e 2690 kind=1
-module meta meta.wasm sha256:9b3b0db762a65165b22985d76cb7a5f300a88ff60fe1a0624d24aed636f5e161 684 kind=0
 leaf fn 0 "vs.analyzer-scope/nsc-resolve-alias"
 leaf fn 1 "cljs.core"
 leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "clojure.core"
 leaf fn 4 "syntax-quote"
 leaf fn 5 "vs.macros/builtin-macro-name?"
-leaf meta 0 "vs.analyzer/cljs-core-head?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cljs-core-head?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01head"
-leaf meta 10 "\x01ns"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/cljs-core-alias?
 inline vs.analyzer/lookup-macro
 inline vs.analyzer/special-form-name?
@@ -32,4 +16,4 @@ type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :boolean :nil]]]]
 caps
 cons alloc
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

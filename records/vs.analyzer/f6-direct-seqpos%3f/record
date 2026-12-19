@@ -3,7 +3,6 @@ name vs.analyzer/f6-direct-seqpos?
 source src/vs/analyzer.vs
 span sha256:fdefe0ae45984d84ac7aca0e1babc3677b59b9b7cfca4e32394d9d7f98e288f4 859
 module fn fn.wasm sha256:a0602b6c7cfa554382aefd03268e81d08421b3f808e0284d5479c38e26d357b7 4317 kind=1
-module meta meta.wasm sha256:5593a0d10cb967983317ddfc348e3ee2f9a8bd23104d8a373dc3e947dab4f918 702 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/f6-walk-ns"
 leaf fn 2 "lookup-value"
@@ -19,26 +18,10 @@ leaf fn 11 "vs.analyzer/f1-form-locals"
 leaf fn 12 "vs.core/rt-lng-bits"
 leaf fn 13 "vs.core/num-lt"
 leaf fn 14 "vs.analyzer/f6-direct-seqpos?"
-leaf meta 0 "vs.analyzer/f6-direct-seqpos?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6-direct-seqpos?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01nm"
-leaf meta 11 "\x01locals"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-direct-is-sym?
 inline vs.analyzer/f6-direct-seqpos-kids?
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:any [:no-summary "vs.form-runtime/makeVector"]]] :boolean]]]
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:any [:no-summary "vs.macros/add-binding-locals"]]] :boolean]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

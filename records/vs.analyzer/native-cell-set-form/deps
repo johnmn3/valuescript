@@ -1,6 +1,4 @@
-clojure.core/merge
 form-nth
-list
 nil?
 reader-symbol-name
 reader-symbol-ns
@@ -10,10 +8,6 @@ vs.analyzer/accumulator-3
 vs.analyzer/make-list
 vs.analyzer/native-cell-local
 vs.analyzer/reader-symbol
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core
 vs.reader-host/sym

@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-demote-slots
 source src/vs/jit_wasm.vs
 span sha256:120e0ef1bce13215d3166edbaa278665dc146855b660fe25b3e45ead77208b38 94
 module fn fn.wasm sha256:483c0663d5956f90e85b62904325fa3d12ed33f82a7347a434d2b411e411a929 998 kind=1
-module meta meta.wasm sha256:5ee3e324a145188fb9ead0555256a84442be819ef4b8f13191134b6814710d44 685 kind=0
 leaf fn 0 "vs.jit-wasm/-ACC-CAP0"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.jit-wasm/-ACC-VEC-TK"
@@ -11,24 +10,9 @@ leaf fn 3 "vs.jit-wasm/frame-create"
 leaf fn 4 "vs.jit-wasm/-ACCB-TK"
 leaf fn 5 "vs.jit-wasm/w5-collect-pairs"
 leaf fn 6 "vs.jit-wasm/w5-demote-slots-of"
-leaf meta 0 "vs.jit-wasm/w5-demote-slots"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-demote-slots"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01body"
-leaf meta 10 "\x01env"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vempty
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t5]] [:fn [[[:or :nil t0] [:or :nil t1]] [:or :nil t2]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,24 +3,8 @@ name vs.core/prog--partition-all--2
 source src/vs/core.vs
 span sha256:dafc3b3cae42d83e86dc037a3e2d7d129ef7bcef3327ae8bbe612370f2813fd6 69
 module fn fn.wasm sha256:49fd5b3517118dcfbf5fa25ff049faa11fe96af2e91329337137d960ef16322d 365 kind=1
-module meta meta.wasm sha256:61aca04d44940106ac5c664ab6efc8a8357eb7187dfc42c174b9c8c91d005062 687 kind=0
 leaf fn 0 "vs.core/prog--partition-all--3"
-leaf meta 0 "vs.core/prog--partition-all--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--partition-all--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nn"
-leaf meta 10 "\x01c"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/frame-create"]]]]]
 caps
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

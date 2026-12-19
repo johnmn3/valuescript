@@ -3,29 +3,11 @@ name vs.jit-wasm/w5-eq-emit-word-eq
 source src/vs/jit_wasm.vs
 span sha256:e0f6ddac4c417248975046d7729ef4e8a4511eff75c8753fa8ccd3beb6810de2 224
 module fn fn.wasm sha256:74134a4ec872441bd406d84a93e05031ec3caabdce48ef7ef62976ab61f99b12 503 kind=1
-module meta meta.wasm sha256:422a229e4718d7f1db078a767c9ffcc563cae42a3364981b5fba7e1be9114e85 713 kind=0
 leaf fn 0 "vs.jit-wasm/w6-emit-host-operand"
 leaf fn 1 "vs.jit.wasm-builder/i32-load"
 leaf fn 2 "vs.jit.wasm-builder/i32-const-int"
 leaf fn 3 "vs.jit.wasm-builder/i32-eq"
-leaf meta 0 "vs.jit-wasm/w5-eq-emit-word-eq"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-eq-emit-word-eq"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01x"
-leaf meta 11 "\x01env"
-leaf meta 12 "\x01w"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] :long] :keyword]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] :long] [:any [:no-summary "vs.jit.wasm-builder/i32-eq"]]]]]
 caps
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

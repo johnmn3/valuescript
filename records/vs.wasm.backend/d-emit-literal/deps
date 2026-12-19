@@ -4,7 +4,6 @@ vs.compiler-utils/pair
 vs.core/num-equals
 vs.core/num-ge
 vs.core/num-le
-vs.core/rt-dbl-bits
 vs.jit-wasm/boolbox-abi
 vs.jit-wasm/boxbool-fi
 vs.jit-wasm/boxnil-fi

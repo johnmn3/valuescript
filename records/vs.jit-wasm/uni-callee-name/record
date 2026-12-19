@@ -3,25 +3,10 @@ name vs.jit-wasm/uni-callee-name
 source src/vs/jit_wasm.vs
 span sha256:81cc18893510542698a10b9e2ba01e4ffa32c7183819f1d337adf3fb48f46846 56
 module fn fn.wasm sha256:2e571a27baa89e2148dc2c91c69b20ba0b7ad8597114b4a6182a35db3692bbb5 386 kind=1
-module meta meta.wasm sha256:c64b75f56d3d4694662af2c3a397f402fc11d254fae177203832eb7efb89901e 671 kind=0
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/-wsrn"
-leaf meta 0 "vs.jit-wasm/uni-callee-name"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01uni-callee-name"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any :ambiguous]]]]
 caps
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

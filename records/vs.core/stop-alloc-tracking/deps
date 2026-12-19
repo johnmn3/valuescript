@@ -1,9 +1,6 @@
-clojure.core/merge
-list
 vs.core/num-add
 vs.core/num-lt
 vs.core/num-sub
-vs.core/prog-h-def-meta!
 vs.core/rt-accnew
 vs.core/rt-accpush
 vs.core/rt-accvec
@@ -12,6 +9,4 @@ vs.core/rt-class-block-size
 vs.core/rt-kstat-at
 vs.core/rt-kstat-free
 vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of
 vs.macros/defn-core

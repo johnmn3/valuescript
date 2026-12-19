@@ -3,7 +3,6 @@ name vs.core/prog--find-var--1
 source src/vs/core.vs
 span sha256:44cf1be696e91719f7a8aed2470f32b7357c63e2409b4b6d778f6b00368bceac 528
 module fn fn.wasm sha256:8eb712fd594688757dbaec61ffeaa2a84ca2e37af8b5462c0cde7b9e501d711f 1893 kind=1
-module meta meta.wasm sha256:45ac72466101956bcf186c93f6dcbf066ebfe81e8743d59e0b4e8ef9845feb61 666 kind=0
 leaf fn 0 "vs.core/rt-sym?"
 leaf fn 1 "vs.core/prog-h-cast-error"
 leaf fn 2 "vs.core/prog--namespace--1"
@@ -30,24 +29,10 @@ leaf fn 22 "find-var"
 leaf fn 23 "vs.core/admit-var!"
 leaf fn 24 "No such namespace: "
 leaf fn 25 "vs.core/rt-scat"
-leaf meta 0 "vs.core/prog--find-var--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--find-var--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01sym"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-caps-admit-found
 inline vs.core/prog-h-ns-known?
 type 1 [:all [t0] [] [:fn [[t0] [:any :call-any]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

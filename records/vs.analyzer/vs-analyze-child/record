@@ -3,30 +3,11 @@ name vs.analyzer/vs-analyze-child
 source src/vs/analyzer.vs
 span sha256:e52b818bf73d3b178e965072fbc8f98ca2f5badcedf1a9fd3b48982707ce7b58 98
 module fn fn.wasm sha256:cef96c170081cc74f69466f3c102bc7275f80b76ed4a82475b6acad024a42536 396 kind=1
-module meta meta.wasm sha256:0dc170f8863450473dc7233d5de24f9d6fce4b60eee184ae1a4f1a467ac09c13 729 kind=0
 leaf fn 0 "vs.analyzer/vs-child-opts"
 leaf fn 1 "vs.analyzer/vs-analyze"
-leaf meta 0 "vs.analyzer/vs-analyze-child"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-analyze-child"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01scope"
-leaf meta 11 "\x01ns"
-leaf meta 12 "\x01opts"
-leaf meta 13 "\x01i"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t0] :boolean t2] [:Join [:or :nil t1] :nil t3]] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0] [:or :nil t1] :long] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.analyzer/host-throw-error"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/vs-analyze-child vs.analyzer/vs-analyze vs.analyzer/vs-analyze-root vs.analyzer/rd-hook? vs.analyzer/rd-rewrite vs.analyzer/rd-held-index vs.analyzer/rd-trace! vs.analyzer/rd-trace? System/getenv
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

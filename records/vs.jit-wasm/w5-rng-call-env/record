@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-rng-call-env
 source src/vs/jit_wasm.vs
 span sha256:53dbb0d315ee3dceee9169ffb4b12f1d4975e6f603319c014cec3296eef3e4f6 2346
-module fn fn.wasm sha256:77854d34840ce4937105b5c0ff212dccddff704ddf116c995ae88e95097db13c 20294 kind=1
+module fn fn.wasm sha256:0599d9346066e0422987d1e9af808accc6d3059500688a94f92a19592e29e857 20237 kind=1
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.jit-wasm/uni-callee-name"
 leaf fn 2 "vs.jit-wasm/w5-rung-opname"
@@ -27,13 +27,12 @@ leaf fn 20 "vs.jit-wasm/w5-rng-sub"
 leaf fn 21 "vs.jit-wasm/w5-rng-mul"
 leaf fn 22 "vs.jit-wasm/w5-rng-band"
 leaf fn 23 "kind"
-leaf fn 24 "vs.core/rt-dbl-bits"
-leaf fn 25 "vs.jit-wasm/w5-rng-ushr"
-leaf fn 26 "vs.core/num-gt"
-leaf fn 27 "nth"
-leaf fn 28 "identity"
-leaf fn 29 "vs.jit-wasm/w5-rng-shl"
-leaf fn 30 "vs.jit-wasm/w5-rng-rem"
+leaf fn 24 "vs.jit-wasm/w5-rng-ushr"
+leaf fn 25 "vs.core/num-gt"
+leaf fn 26 "nth"
+leaf fn 27 "identity"
+leaf fn 28 "vs.jit-wasm/w5-rng-shl"
+leaf fn 29 "vs.jit-wasm/w5-rng-rem"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/call-core-name
 inline vs.jit-wasm/ir-call-argc
@@ -49,4 +48,4 @@ caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-rng-call-env vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

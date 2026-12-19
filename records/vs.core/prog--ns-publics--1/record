@@ -3,7 +3,6 @@ name vs.core/prog--ns-publics--1
 source src/vs/core.vs
 span sha256:574372f1cdd5d49d0f7ad7fd897f7bd8d7676555ccf933a6eb6ee6f8e5b81647 431
 module fn fn.wasm sha256:9c306c68b84a1d1ae15a8053c370224122066433a456bddbec9b3ef148d0261d 1608 kind=1
-module meta meta.wasm sha256:e6285f365188973c905bd1e5bdb18c73d154b7fa44c6e43d381700d463e23f80 668 kind=0
 leaf fn 0 "vs.core/prog--ns-interns--1"
 leaf fn 1 "vs.core/rt-items"
 leaf fn 2 "vs.core/rt-state-fcount"
@@ -16,22 +15,8 @@ leaf fn 8 "vs.core/-c2-get3"
 leaf fn 9 "vs.core/rt-truthy?"
 leaf fn 10 "vs.core/rt-map-dissoc"
 leaf fn 11 "vs.core/num-lt"
-leaf meta 0 "vs.core/prog--ns-publics--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--ns-publics--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-map0"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -1,12 +1,6 @@
-clojure.core/merge
-list
 vs.core/coll-nth-oob
 vs.core/num-lt
 vs.core/num-sub
 vs.core/prog-h-bin-in?
-vs.core/prog-h-def-meta!
 vs.core/rt-bin-ubyte
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

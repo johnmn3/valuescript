@@ -3,7 +3,6 @@ name vs.analyzer/rv-sub
 source src/vs/analyzer.vs
 span sha256:660fc0399c507028ac8e92e485a01169a5cd2c6546c7fa9c8735cefd6a3d4fe5 2177
 module fn fn.wasm sha256:f6349fdb8472872e0ba6eaf2875238831e2ccfad29532a4ec69ac276cec38724 24450 kind=1
-module meta meta.wasm sha256:fb740444d79f15b701a2f37a6286138a813a7b2731518412eac230250c1e6d2a 723 kind=0
 leaf fn 0 "vs.analyzer/form-mentions?"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.analyzer/reader-accum-new"
@@ -39,32 +38,13 @@ leaf fn 31 "or"
 leaf fn 32 "cond"
 leaf fn 33 "vs.analyzer/lu-macro?"
 leaf fn 34 "syntax-quote"
-leaf meta 0 "vs.analyzer/rv-sub"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01rv-sub"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01r"
-leaf meta 11 "\x01names"
-leaf meta 12 "\x01temps"
-leaf meta 13 "\x01scope"
-leaf meta 14 "\x01ns"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/local-head?
 inline vs.analyzer/rv-index
 inline vs.analyzer/rv-sub-from
 inline vs.analyzer/rv-usym?
 inline vs.analyzer/special-form-name?
-type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] :string t0 t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] :string t0 t1 [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
 caps
 cons alloc
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

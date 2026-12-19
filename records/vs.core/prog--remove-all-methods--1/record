@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:818b36dac17aea06b5b5f9b93f379e6040fdf02ebd42ad72f24e0820be189df7 150
 module fn fn.wasm sha256:b9989b44676c734010f9c5565edd1e6246d55b20d4d8d89a84ab88b83c10eadd 1048 kind=1
 module clo-f901ac52a0aff661 clo-f901ac52a0aff661.wasm sha256:6dcccc65c695a2e61a108b142833dd29a372e0e7b622c60fb5fcc845f379c607 382 kind=1 cid=clo-f901ac52a0aff661 capc=0 argc=1
-module meta meta.wasm sha256:4e41ba930ae7c94563308416cac37e2093c92c9365f8482b249e1d0c4eb2dfde 685 kind=0
 leaf fn 0 "vs.core/rt-mfn?"
 leaf fn 1 "java.lang.ClassCastException"
 leaf fn 2 "class "
@@ -21,20 +20,6 @@ leaf fn 12 "vs.core/prog-h-state-commit-loop!"
 leaf fn 13 "vs.core/prog-h-state-swap-loop!"
 leaf clo-f901ac52a0aff661 0 "vs.core/rt-map0"
 leaf clo-f901ac52a0aff661 1 "vs.core/prog--assoc--3"
-leaf meta 0 "vs.core/prog--remove-all-methods--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--remove-all-methods--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mf"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--swap!--2
 inline vs.core/prog-h-mfn-check
 inline vs.core/prog-h-mm-atom
@@ -45,4 +30,4 @@ caps-path wasi:cli/stdout vs.core/prog--remove-all-methods--1 vs.core/prog--swap
 caps-path wasi:io/streams vs.core/prog--remove-all-methods--1 vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,7 +3,6 @@ name vs.analyzer/f1-arg-purity
 source src/vs/analyzer.vs
 span sha256:3b5d32ba6af5c1d2715b3b87887f7f512f852cac8e6bbaeabf0a176161d4a978 671
 module fn fn.wasm sha256:7a017dced107982c0beb6554ca077760c78a83464b7b2098924738f23770e92f 4072 kind=1
-module meta meta.wasm sha256:d2d3bcb5b6cdedc7e5a92b0cf5ceb1d277fa1fb4f675fcebf37d0de0f4dd4f32 694 kind=0
 leaf fn 0 "pure"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -26,27 +25,11 @@ leaf fn 18 "vs.analyzer/f1-fn-builder?"
 leaf fn 19 "vs.analyzer/f1-arg-purity"
 leaf fn 20 "vs.macros/purity-join"
 leaf fn 21 "impure"
-leaf meta 0 "vs.analyzer/f1-arg-purity"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f1-arg-purity"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01locals"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-fn-literal?
 inline vs.analyzer/f1-kids-purity
 inline vs.analyzer/f1-local?
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] [:or :nil t1]]]]
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] [:any [:no-summary "vs.macros/purity-sym"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,7 +3,6 @@ name vs.jit.runtime-abi/wext-module-for
 source src/vs/jit/runtime_abi.vs
 span sha256:4a0ba870f8a357ee61a2f7379375ee905fea243bd9d734cd5739b8f2888fbc97 5849
 module fn fn.wasm sha256:ca3de313e51857a4464f8b37f6f4ec1a6a65c4bb9e33a684723f09222638fe6d 10302 kind=1
-module meta meta.wasm sha256:278ee9d510e7c9ebe3eaf2f7a75c75a9a2cdf744c897a2b1ff54adefe03e61e2 696 kind=0
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -68,21 +67,6 @@ leaf fn 60 "str"
 leaf fn 61 "vs.jit-wasm/w5-typed-note!"
 leaf fn 62 "vs.jit.runtime-abi/typed-bodies-close"
 leaf fn 63 "\x02:emitted"
-leaf meta 0 "vs.jit.runtime-abi/wext-module-for"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit.runtime-abi"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01wext-module-for"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01fn"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit.runtime-abi/frame-hold-legs
 inline vs.jit.runtime-abi/functypes-size
 inline vs.jit.runtime-abi/invoke-entries?
@@ -96,4 +80,4 @@ type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

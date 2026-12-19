@@ -3,7 +3,6 @@ name vs.analyzer/vs-fn-core
 source src/vs/analyzer.vs
 span sha256:90b9a96702520de23c2a476ef1ff350b07765768dae780c53182f97d22fc1fb5 1430
 module fn fn.wasm sha256:eb7c6f3082dd9d6e1d7e0f90a7b595e04967b3558da2ed3727fe0453fe9f7203 3290 kind=1
-module meta meta.wasm sha256:24c71c04377d2c9c744474705ce1fd4613bf4b12ead95e388ae5ffed425df42c 705 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "form-count"
@@ -15,26 +14,9 @@ leaf fn 7 "vs.analyzer/form-slice"
 leaf fn 8 "vs.analyzer/vs-fn-arity"
 leaf fn 9 "vs.analyzer/reader-accum-push"
 leaf fn 10 "vs.analyzer/__vs-finalizeSingleFn"
-leaf meta 0 "vs.analyzer/vs-fn-core"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-fn-core"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01scope"
-leaf meta 11 "\x01ns"
-leaf meta 12 "\x01opts"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-fn-arities-valid?
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-fn-multi-node"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil t2] :boolean t4] [:Join [:or :nil t3] :nil t5]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-fn-multi-node"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

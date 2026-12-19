@@ -3,7 +3,6 @@ name vs.core/prog--find-ns--1
 source src/vs/core.vs
 span sha256:60f319b5e012de6c04b35815eded1606ddf1be88948ee36ae9cac14cc8811cf0 122
 module fn fn.wasm sha256:e0273fd990e639f3331eb9b248d97505c26d8cc13556cf5124dff3f1ac4cfc2a 1572 kind=1
-module meta meta.wasm sha256:ac39f3990e0228b1db1b50afe864dc77b21b04e3752f676b7bd7eec7f26e8a1a 662 kind=0
 leaf fn 0 "vs.core/rt-sym?"
 leaf fn 1 "vs.core/prog--namespace--1"
 leaf fn 2 "vs.core/rt-nil?"
@@ -23,24 +22,10 @@ leaf fn 15 "nss"
 leaf fn 16 "vs.core/rt-nil"
 leaf fn 17 "vs.core/rt-ns-find"
 leaf fn 18 "vs.core/rt-ns-of"
-leaf meta 0 "vs.core/prog--find-ns--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--find-ns--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ns-known?
 inline vs.core/prog-h-ns-sym
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-ns-of"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

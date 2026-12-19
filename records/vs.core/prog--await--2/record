@@ -3,7 +3,6 @@ name vs.core/prog--await--2
 source src/vs/core.vs
 span sha256:0a5e13e7db575bf4050d04645281238de9dbf85cae840627725b75a8a0d9ea13 48
 module fn fn.wasm sha256:2552dd5b40dbcc2ed38cb9dc54f2ecc7899ad90d6260ba437639624ff6e08903 802 kind=1
-module meta meta.wasm sha256:05e600e39780bd556fbaa8c6a890011e733dac090282282fcaef6fb7d5ccfc7a 670 kind=0
 leaf fn 0 "vs.core/rt-txn"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "java.lang.IllegalStateException"
@@ -15,23 +14,8 @@ leaf fn 7 "vs.core/rt-nil"
 leaf fn 8 "vs.core/rt-dyn"
 leaf fn 9 "java.lang.Exception"
 leaf fn 10 "Can't await in agent action"
-leaf meta 0 "vs.core/prog--await--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--await--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-await-check
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-nil"]]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

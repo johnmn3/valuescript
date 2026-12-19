@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:243c7c8520644d453c4995e7db82be95db6d30487b92219871ecdbb4e1d61725 697
 module fn fn.wasm sha256:b1867644cbacfdcc2b2db9e66bc27272fb0db3d27e958cae97a8f97310955226 699 kind=1
 module clo-583f2710517cd006 clo-583f2710517cd006.wasm sha256:07ebdde20acf02d5751a05aa91d250292472490654e92caf0b39ffff4ca76a44 973 kind=1 cid=clo-583f2710517cd006 capc=1 argc=1
-module meta meta.wasm sha256:e44421d15ba70fdbb1a18de2a85404419982c6a901167e4a71c1bf6b1d2813b5 692 kind=0
 leaf fn 0 "vs.core/rt-regex?"
 leaf fn 1 "vs.core/prog-h-str1"
 leaf fn 2 "vs.core/rt-re-pattern"
@@ -28,20 +27,6 @@ leaf clo-583f2710517cd006 10 "vs.core/rt-mksym2"
 leaf clo-583f2710517cd006 11 "vs.core/rt-kvmap-own"
 leaf clo-583f2710517cd006 12 "vs.core/prog-h-doc-meta"
 leaf clo-583f2710517cd006 13 "vs.core/prog-h-repl-print-doc"
-leaf meta 0 "vs.core/prog--clojure-repl--find-doc--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--clojure-repl--find-doc--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01p"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--re-find--2
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-nil"]]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
@@ -50,4 +35,4 @@ caps-path wasi:cli/stdout vs.core/prog--clojure-repl--find-doc--1 vs.core/prog-h
 caps-path wasi:io/streams vs.core/prog--clojure-repl--find-doc--1 vs.core/prog-h-repl-print-doc vs.core/prog-h-println vs.core/rt-write
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

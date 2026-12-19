@@ -1,12 +1,6 @@
-clojure.core/merge
-list
 vs.core/num-add
 vs.core/num-equals
 vs.core/num-gt
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.jit-wasm/boolbox-abi
 vs.jit-wasm/coll-base
 vs.jit-wasm/emit-gap

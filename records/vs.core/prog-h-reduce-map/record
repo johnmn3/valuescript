@@ -3,29 +3,11 @@ name vs.core/prog-h-reduce-map
 source src/vs/core.vs
 span sha256:a779629d54ba5d65f91b5724e0b37a26dcd010e68992861dfb9181f12c8d6c00 426
 module fn fn.wasm sha256:9ff656d3ee7fc922f43b6218cd8c7f783ff55e8369a1fcb450e17f6150a2d0d8 901 kind=1
-module meta meta.wasm sha256:ca6119d89822bb43509b08dadf61a59ea2fc1a101c351c8c7f323a0860425d97 708 kind=0
 leaf fn 0 "vs.core/rt-count"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.core/rt-call0"
 leaf fn 3 "vs.core/rt-map-reduce-kv"
-leaf meta 0 "vs.core/prog-h-reduce-map"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-reduce-map"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01m"
-leaf meta 11 "\x01seeded"
-leaf meta 12 "\x01init"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 [:or :nil t2] t3] [:any [:no-summary "vs.core/rt-call0"]]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

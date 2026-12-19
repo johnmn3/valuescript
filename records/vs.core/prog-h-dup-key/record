@@ -3,7 +3,6 @@ name vs.core/prog-h-dup-key
 source src/vs/core.vs
 span sha256:cbf7c18cf6792a6673b74d68d7c55aa8bfef76b7d1f8c65393758fe282ea1381 143
 module fn fn.wasm sha256:dc4262daba32a599724efdf1e10a8cbe332cbf7ac9d491a45da4689869be15fb 557 kind=1
-module meta meta.wasm sha256:e9a6b75a00eaf7fa7189f9841028bd592dedd87ebb2e319c2eb71f5395fc4c40 658 kind=0
 leaf fn 0 "Duplicate key: "
 leaf fn 1 "vs.core/prog-h-str1"
 leaf fn 2 "vs.core/rt-scat"
@@ -13,23 +12,9 @@ leaf fn 5 "java.lang.IllegalArgumentException"
 leaf fn 6 "vs.core/rt-passoc"
 leaf fn 7 "\x02:message"
 leaf fn 8 "throw-error"
-leaf meta 0 "vs.core/prog-h-dup-key"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-dup-key"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01k"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-throwable
 type 1 [:fn [[[:any :call-any]] :none]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

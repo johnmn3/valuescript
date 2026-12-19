@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-emit-door-x
 source src/vs/jit_wasm.vs
 span sha256:67c21620260f15cd7b9700a020659645e8ee97b8ae04bb90dac01a53b755b0b9 182
 module fn fn.wasm sha256:f1aeba079ab60d9cc6faff3f2496130bf50f90aae7bab0631fad1d7a2b92d874 782 kind=1
-module meta meta.wasm sha256:9f031cb72b0c028be35b8eb2fa86c88468e682d230a3c635fa26391253fca749 718 kind=0
 leaf fn 0 "vs.jit-wasm/w5-door-typed"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -13,29 +12,11 @@ leaf fn 5 "vs.jit-wasm/w6-mt-host"
 leaf fn 6 "vs.jit-wasm/w5-emit-as-boxed"
 leaf fn 7 "vs.jit.wasm-builder/local-set"
 leaf fn 8 "nth"
-leaf meta 0 "vs.jit-wasm/w5-emit-door-x"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-door-x"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01x"
-leaf meta 11 "\x01env"
-leaf meta 12 "\x01vt"
-leaf meta 13 "\x01t"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-door-begin!
 inline vs.jit-wasm/w5-door-end!
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t1] :long t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t7] [:Seqable t2 :long]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] :long [:any [:interop "_numboxScratch"]]] [:or :nil t2]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Conj [:or :nil t1] :long t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t9] [:Seqable t2 t7] [:Seqable t7 t8]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] :long [:any [:interop "_numboxScratch"]]] [:or :nil t2]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-emit-door-x vs.jit-wasm/w5-emit-as-boxed vs.jit-wasm/w5-nilbool-kind vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

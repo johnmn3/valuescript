@@ -3,7 +3,6 @@ name vs.core/prog-h-lines-next
 source src/vs/core.vs
 span sha256:55b6c8c24154b10697a4a106d3a075d39a6088b083bb8a1993cdd05804033177 232
 module fn fn.wasm sha256:54745034fa076d7395bee811670fa418f5e8cc578de1115a670512afb0e7bf20 1055 kind=1
-module meta meta.wasm sha256:52f2443d6a0e997f136c35adb950fbc9fdf4b48b5b30e83d8d9eb146d7bba2c1 676 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/prog-h-read-line"
 leaf fn 2 "vs.core/rt-stream-ref"
@@ -14,23 +13,11 @@ leaf fn 6 "vs.core/rt-var-find"
 leaf fn 7 "readLine"
 leaf fn 8 "vs.core/rt-vec0"
 leaf fn 9 "vs.core/rt-call3"
-leaf meta 0 "vs.core/prog-h-lines-next"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-lines-next"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01r"
-leaf meta 10 "\x01b"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-nil"]]]]]
-caps
+caps wasi:cli/stdin wasi:filesystem/types wasi:io/streams
+caps-path wasi:cli/stdin vs.core/prog-h-lines-next vs.core/prog-h-read-line vs.core/prog-h-stdin-more wasi/fd-read
+caps-path wasi:filesystem/types vs.core/prog-h-lines-next vs.core/prog-h-read-line vs.core/prog-h-stdin-more wasi/fd-read
+caps-path wasi:io/streams vs.core/prog-h-lines-next vs.core/prog-h-read-line vs.core/prog-h-stdin-more wasi/fd-read
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

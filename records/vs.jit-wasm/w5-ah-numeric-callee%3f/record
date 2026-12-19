@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-ah-numeric-callee?
 source src/vs/jit_wasm.vs
 span sha256:1b255abe13dd7fe281d461b375eac42d6a84a299d1fb7f9d1d9ce9545c1a9f56 165
 module fn fn.wasm sha256:c78d2e1c1bbd0b167e7c28ddfc1199ea9e97ee0781b1e1b205c9f292a74d1623 2197 kind=1
-module meta meta.wasm sha256:769d229511e71a10051075516578dcd8f820db801bc4508f41838983600a8028 683 kind=0
 leaf fn 0 "vs.jit-wasm/-u5-core-name"
 leaf fn 1 "+"
 leaf fn 2 "vs.core/num-equals"
@@ -23,20 +22,6 @@ leaf fn 15 "shift-left-i32"
 leaf fn 16 "inc"
 leaf fn 17 "dec"
 leaf fn 18 "/"
-leaf meta 0 "vs.jit-wasm/w5-ah-numeric-callee?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-ah-numeric-callee?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-core-name
 inline vs.jit-wasm/w5-arith?
 inline vs.jit-wasm/w5-bitwise?
@@ -44,4 +29,4 @@ inline vs.jit-wasm/w5-compare?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,31 +3,14 @@ name vs.core/prog-h-tuple-build
 source src/vs/core.vs
 span sha256:dc842f7beb29c9c49fa2e6c61eba6fdfdfa614a100e6fbd92325b13b30d6d7d4 273
 module fn fn.wasm sha256:5b736938ed8dc5f239b40c1baec1cf6dec39c98c8bcced011a495e8133b597de 1162 kind=1
-module meta meta.wasm sha256:659ab6c50e73bce4fad450a46b1fe09bc765d163f9e0b47ea93147f5aaf5a564 702 kind=0
 leaf fn 0 "vs.core/rt-struct-alloc-t"
 leaf fn 1 "vs.core/rt-vcount"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/rt-seqat"
 leaf fn 4 "vs.core/rt-struct-set-mut"
 leaf fn 5 "vs.core/num-lt"
-leaf meta 0 "vs.core/prog-h-tuple-build"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-tuple-build"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01shape"
-leaf meta 10 "\x01flags"
-leaf meta 11 "\x01elems"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Counted t2]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

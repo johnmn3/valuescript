@@ -3,7 +3,6 @@ name vs.core/prog--satisfies?--2
 source src/vs/core.vs
 span sha256:4a722ad4ba311b0e947066eb2df35b2b82ce3f142eb544ccd6edea1c9a31e912 312
 module fn fn.wasm sha256:6eb59fb6020192c041e783e31e1467b4e4450f032dc98806c707634e54b632bd 1892 kind=1
-module meta meta.wasm sha256:148a2c582d8a55317a13a80dc22496e9a558d07668254bcf27ca1e9aefd50fb3 680 kind=0
 leaf fn 0 "vs.core/prog-h-proto-key"
 leaf fn 1 "map"
 leaf fn 2 "vs.core/num-equals"
@@ -29,25 +28,10 @@ leaf fn 21 "vs.core/prog-h-class-name"
 leaf fn 22 "vs.core/rt-scat"
 leaf fn 23 "vs.core/prog-h-throwable"
 leaf fn 24 "throw-error"
-leaf meta 0 "vs.core/prog--satisfies?--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--satisfies?--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01p"
-leaf meta 10 "\x01x"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-inst-proto?
 inline vs.core/prog-h-proto-atom-sat?
 type 1 [:fn [[[:any :call-any] [:any :call-any]] :boolean]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

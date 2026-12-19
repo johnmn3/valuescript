@@ -3,7 +3,6 @@ name vs.reader/vs-read-number
 source src/vs/reader.vs
 span sha256:e44eec6e4c36d0e68169b8efbfabba6e17ef61d0e5193b7e6c7478fbb1b129b4 4749
 module fn fn.wasm sha256:421ee886de683095030934ad38ff523749ed55390ecf3aee35c8a15d87e50b1f 5711 kind=1
-module meta meta.wasm sha256:a716f131e996cbe3443b69fa4c4e5a486584bafedde3e9b9739ad53d45c7c657 667 kind=0
 leaf fn 0 "vs.reader/cursor-peek-byte"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.reader/cursor-advance"
@@ -35,20 +34,6 @@ leaf fn 27 "Invalid number: "
 leaf fn 28 "vs.reader/reader-error!"
 leaf fn 29 "vs.reader/decimal-to-double"
 leaf fn 30 "vs.core/rt-int-token"
-leaf meta 0 "vs.reader/vs-read-number"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.reader"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-read-number"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01reader"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.reader/past-i32?
 inline vs.reader/vs-octal-digits?
 inline vs.reader/vs-octal-token?
@@ -57,4 +42,4 @@ type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-radix-token"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

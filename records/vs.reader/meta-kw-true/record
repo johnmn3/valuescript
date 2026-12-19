@@ -3,26 +3,11 @@ name vs.reader/meta-kw-true
 source src/vs/reader.vs
 span sha256:11372c4055348fcb119fd9eda9c04a0d7624ce54d9f56ab6c43c010fa81ad947 146
 module fn fn.wasm sha256:8004ee94f7bc95ae1edd707218cfb5d247e51cb009c66699eb8d70b78d9faa7b 452 kind=1
-module meta meta.wasm sha256:c8264d31b2f6dff761841fbc297898b58f575a6768e2dd2a02dacb816f4448ad 659 kind=0
 leaf fn 0 "vs.reader/reader-accum-new"
 leaf fn 1 "vs.reader/reader-accum-push"
 leaf fn 2 "vs.reader/__vs-makeMap"
-leaf meta 0 "vs.reader/meta-kw-true"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.reader"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01meta-kw-true"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01kw"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader/__vs-makeMap"]]]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

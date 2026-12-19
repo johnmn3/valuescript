@@ -2,19 +2,18 @@ vs-record 1
 name vs.jit-wasm/w5-field-code-ok?
 source src/vs/jit_wasm.vs
 span sha256:2b90c99c4533370bfc7f0fc42a91a384c25583728bb4def78de5582bd013cb95 124
-module fn fn.wasm sha256:d5f0e4fa03cc82c43d9acbe9044c41d8c54884c3c4f87c86f7d034b2426a1eeb 1485 kind=1
+module fn fn.wasm sha256:f74cd12583552813ad9af4482411d2af97444c60f06ed8d24fbfa3909814b569 1452 kind=1
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "kind"
 leaf fn 2 "vs.jit-wasm/ir-get"
 leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "value"
-leaf fn 5 "vs.core/rt-dbl-bits"
-leaf fn 6 "vs.core/num-ge"
-leaf fn 7 "vs.core/num-le"
-leaf fn 8 "vs.core/num-bnot"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "vs.core/num-le"
+leaf fn 7 "vs.core/num-bnot"
 inline vs.jit-wasm/ir-lit-int
 inline vs.jit-wasm/w5-lit-i32?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

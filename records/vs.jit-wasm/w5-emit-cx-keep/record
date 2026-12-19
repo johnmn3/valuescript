@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-cx-keep
 source src/vs/jit_wasm.vs
 span sha256:7ccddd0ae3dfaf534436ce2d861421e3c4a62dbcc1ca6a52f407054c1690d95c 285
-module fn fn.wasm sha256:ba328ab6c6923a0c9f352e0daa4f6548bd037fdad0ee9e67c4992af85ff03d0b 1573 kind=1
+module fn fn.wasm sha256:85891937f830970a5fc8991c6e469b32f44d7ba40b4759317135962270a3b78c 952 kind=1
 leaf fn 0 "vs.jit.wasm-builder/local-get"
 leaf fn 1 "vs.jit.wasm-builder/i32-const"
 leaf fn 2 "vs.jit-wasm/windex"
@@ -12,11 +12,9 @@ leaf fn 5 "vs.core/num-sub"
 leaf fn 6 "vs.core/num-add"
 leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-call"
 leaf fn 8 "vs.jit.wasm-builder/wasm-buffer-drop"
-leaf fn 9 "vs.core/rt-lng-bits"
 inline vs.jit-wasm/w5-sc-fi-keepset
-type 1 [:all [t0 t1 t2 t3] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[t0 [:or :nil t1] :long :long t2] :keyword]]]
-typed 0 any,any,long,long,any>any fn$t0
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t5]] [:fn [[t0 [:or :nil t1] t2 t3 t4] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-drop"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

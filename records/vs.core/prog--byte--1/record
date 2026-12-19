@@ -3,24 +3,9 @@ name vs.core/prog--byte--1
 source src/vs/core.vs
 span sha256:d1fd23a71ac2d087644c8a8a563979fcfda87b63d56ff99f713abacfae2edab2 44
 module fn fn.wasm sha256:5ddd6127304d9c81c0c4d5b2f7002e13215b0769b3f38169d940e32e25d05b04 346 kind=1
-module meta meta.wasm sha256:0e122caef96b0bbb01003b3193b21111064828a217eba6c967df83cf835cc864 656 kind=0
 leaf fn 0 "vs.core/rt-byte"
-leaf meta 0 "vs.core/prog--byte--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--byte--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-byte"]]]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

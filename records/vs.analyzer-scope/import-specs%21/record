@@ -3,7 +3,6 @@ name vs.analyzer-scope/import-specs!
 source src/vs/analyzer_scope.vs
 span sha256:9e3cd7bbf21a561b901779eea23ab43c1ac820c723ef99a616c81a07177333eb 238
 module fn fn.wasm sha256:daf04d1d0aa7a7dfc23fe357bc3d0d363efee45712effce5df0a557e9b898431 1614 kind=1
-module meta meta.wasm sha256:45a4b1a9914bad354beacdb732f44460b583fed2a56be71df3e9a6a92b0647d8 709 kind=0
 leaf fn 0 "scope-form-count"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "--vs-java"
@@ -12,23 +11,7 @@ leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "js-nth"
 leaf fn 6 "vs.analyzer-scope/import-spec!"
 leaf fn 7 "vs.core/num-inc"
-leaf meta 0 "vs.analyzer-scope/import-specs!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer-scope"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01import-specs!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ctx"
-leaf meta 10 "\x01form"
-leaf meta 11 "\x01start"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [[:Join t2 t3 t3] [:Num t3]] [:fn [[t0 t1 t2] :nil]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

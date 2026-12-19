@@ -3,7 +3,6 @@ name vs.jit-wasm/-u37-hash-flat-node
 source src/vs/jit_wasm.vs
 span sha256:024048076b667f029d55fd237fe63f4ec555e3e032e3958fb688a134ab5df7d0 5597
 module fn fn.wasm sha256:7ab804c42a63d046755604e29fbaf11b0de3d32a2dc8317f5f88861253382551 20640 kind=1
-module meta meta.wasm sha256:e69d5883fda64ef035ae3447c8c93f211fb8fcc908810df5a93cbaf75b85dc22 694 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.jit-wasm/-cid-byte"
 leaf fn 2 "keys"
@@ -45,21 +44,6 @@ leaf fn 37 "expr"
 leaf fn 38 "catches"
 leaf fn 39 "finally"
 leaf fn 40 "classId"
-leaf meta 0 "vs.jit-wasm/-u37-hash-flat-node"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-u37-hash-flat-node"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01hash"
-leaf meta 10 "\x01node"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-ir-slab-type-key
 inline vs.jit-wasm/-u37-hash-handle-field
 inline vs.jit-wasm/-u37-hash-i32-field
@@ -69,4 +53,4 @@ type 1 [:all [t0 t1] [[:Join t0 :nil t1]] [:fn [[t0 [:any [:no-summary "vs.jit-w
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

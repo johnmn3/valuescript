@@ -3,7 +3,6 @@ name vs.core/prog-h-eve-proto-impl
 source src/vs/core.vs
 span sha256:ab8bac331cd0b704b8543d7a7c431131fb810e445f45a333f751de10f4dc82a8 514
 module fn fn.wasm sha256:8dc350dc0d4b2c12b9dfbf720d443f2679b0fb7e857e7f207cf2f2020c91a1cf 1160 kind=1
-module meta meta.wasm sha256:586de65d59f1cd0b4c37125315a5f9137f299b314960cc2cd5d4780414938dcd 699 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "vs.core/prog-h-struct?"
@@ -14,23 +13,7 @@ leaf fn 6 "vs.core/rt-str?"
 leaf fn 7 "vs.core/rt-var-find"
 leaf fn 8 "vs.core/-atom?"
 leaf fn 9 "vs.core/deref"
-leaf meta 0 "vs.core/prog-h-eve-proto-impl"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-eve-proto-impl"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01pvar"
-leaf meta 10 "\x01m"
-leaf meta 11 "\x01x"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[:string :string [:any [:no-summary "vs.core/rt-atom-new"]]] [:any :call-any]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

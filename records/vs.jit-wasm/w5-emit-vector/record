@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-emit-vector
 source src/vs/jit_wasm.vs
 span sha256:2bdc0b87d19df9b893321bd18bc77d1ac4112c8c0b5c28a0db19dfcf92545caa 1453
 module fn fn.wasm sha256:08221bfbf61b9d272c106d2d06b42698cbb11b485620f05ea4c4eb4b732faf16 3226 kind=1
-module meta meta.wasm sha256:b6e03ada4b0bf8918d85084b75d27cf29f7280b62c7f34fada78ec5e91a39b8e 696 kind=0
 leaf fn 0 "vs.jit-wasm/host-call-abi"
 leaf fn 1 "vs.jit-wasm/coll-base"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -23,22 +22,6 @@ leaf fn 15 "vs.jit-wasm/ir-count"
 leaf fn 16 "vs.jit-wasm/w5-emit-coll-item"
 leaf fn 17 "vs.core/num-lt"
 leaf fn 18 "vs.jit-wasm/w6-mt-host"
-leaf meta 0 "vs.jit-wasm/w5-emit-vector"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-vector"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01env"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-vec-count
 inline vs.jit-wasm/vec-item
 inline vs.jit-wasm/w5-coll-root-mt
@@ -47,4 +30,4 @@ caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-emit-vector vs.jit-wasm/w5-emit-coll-item vs.jit-wasm/w5-nilbool-kind vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

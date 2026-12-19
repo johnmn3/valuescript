@@ -3,25 +3,11 @@ name vs.core/prog-h-fmt-zero-dig
 source src/vs/core.vs
 span sha256:2ae4c6c4f246e53fb28bd7e513ae66fb353fe8d28da5d115e5b07c4a494c2054 113
 module fn fn.wasm sha256:776b702c2d563fedc2cfdc6026bf303444e0dc1d36047c3356d96107dec67375 403 kind=1
-module meta meta.wasm sha256:bac8a32e1071e9b9e0fe66050e2fc8e62737d98a7f883ad3a8b02b03662f05b5 652 kind=0
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "0"
 leaf fn 2 "vs.core/rt-accpush"
-leaf meta 0 "vs.core/prog-h-fmt-zero-dig"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-fmt-zero-dig"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-accnew"]]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

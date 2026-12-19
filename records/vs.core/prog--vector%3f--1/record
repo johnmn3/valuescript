@@ -3,25 +3,10 @@ name vs.core/prog--vector?--1
 source src/vs/core.vs
 span sha256:67274e445362063bd585afb50b20db5650aff52344de6d4c6d7393e018eb9e09 122
 module fn fn.wasm sha256:146bd5b230af6f0c0ec3e93d45eff3216dd7f7e9c24610e83d1bbc6d8887cfd1 534 kind=1
-module meta meta.wasm sha256:b49c3ed188ddb2c23250f3394bffb722ac94f9f81567d9209dd8dd9df9a012ed 662 kind=0
 leaf fn 0 "clojure.lang.IPersistentVector"
 leaf fn 1 "vs.core/prog-h-implements?"
 leaf fn 2 "vs.core/prog-h-pred-uvec?"
-leaf meta 0 "vs.core/prog--vector?--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--vector?--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

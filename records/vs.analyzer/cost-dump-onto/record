@@ -3,7 +3,6 @@ name vs.analyzer/cost-dump-onto
 source src/vs/analyzer.vs
 span sha256:d2d3dcf468ef93b5fbd5594e1176ed01db5ea75386d8cfc5b1f0f2a9d25a5cb7 235
 module fn fn.wasm sha256:10120a3a69ddcd8d381c6c3b1c071729f5c6512407ae2db45e899178755ee151 1131 kind=1
-module meta meta.wasm sha256:0d06536d0bd6dab00c8e5ee282d039f3c4100348bd3599c770e9dcc235e675ca 669 kind=0
 leaf fn 0 "vs.analyzer/cost-cert-rows"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -12,22 +11,8 @@ leaf fn 4 "vs.core/char-count"
 leaf fn 5 "vs.core/rt-lng-bits"
 leaf fn 6 "nth"
 leaf fn 7 "conj"
-leaf meta 0 "vs.analyzer/cost-dump-onto"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cost-dump-onto"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01rows"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Conj t1 [:any [:no-instance :Seqable "[:tuple]"]] t2] [:Join t0 t2 t1]] [:fn [[t0] t1]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

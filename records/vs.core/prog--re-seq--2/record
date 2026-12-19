@@ -3,29 +3,13 @@ name vs.core/prog--re-seq--2
 source src/vs/core.vs
 span sha256:285d97579581e349c1d8dcd214cd48b3b6dcdad9f197bf200fe5150aa2ebc8cb 163
 module fn fn.wasm sha256:185fd22ba14392f83e6a597393e06dac32874192f7e2bf3535eef78c1fa04842 612 kind=1
-module meta meta.wasm sha256:074d97bf3f0dc0e4dc7471f15c1a09c67b3b661419ed80d8c7a55135a9e1a215 673 kind=0
 leaf fn 0 "vs.core/rt-re-seq-from"
 leaf fn 1 "vs.core/rt-hof-len"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "vs.core/prog-h-re-seq-cells"
-leaf meta 0 "vs.core/prog--re-seq--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--re-seq--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01re"
-leaf meta 10 "\x01s"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]]] [:any [:no-summary "vs.core/rt-nil"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

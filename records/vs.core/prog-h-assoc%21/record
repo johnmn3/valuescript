@@ -3,7 +3,6 @@ name vs.core/prog-h-assoc!
 source src/vs/core.vs
 span sha256:385db467e5b34a3002b3cfea572af4b32c175435dff36fa6cefa83fa06e0e1e2 601
 module fn fn.wasm sha256:9878c007384da4086629dff7259a452730df7b9516cfcaf6e3d0b3fb0bb49ca1 1852 kind=1
-module meta meta.wasm sha256:38301b26400d03f041f5b945bb94586315ea683a3df7c6c58bbe486743aa4c42 680 kind=0
 leaf fn 0 "vs.core/rt-acc?"
 leaf fn 1 "vs.core/rt-arr-kind"
 leaf fn 2 "vs.core/num-long"
@@ -25,26 +24,10 @@ leaf fn 17 "vs.core/rt-transient-assoc"
 leaf fn 18 "vs.core/rt-persisted?"
 leaf fn 19 "vs.core/prog-h-tr-check"
 leaf fn 20 "vs.core/prog--assoc--3"
-leaf meta 0 "vs.core/prog-h-assoc!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-assoc!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01t"
-leaf meta 10 "\x01k"
-leaf meta 11 "\x01v"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-tr-done
 inline vs.core/prog-h-tr-spent?
 type 1 [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seqat"]]] [:any :call-any]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

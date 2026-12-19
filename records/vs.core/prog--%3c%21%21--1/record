@@ -5,7 +5,6 @@ span sha256:ac7e6ceb7c051a289ffd2483e31a8ea5a590a7361f945e23c35ea4c176ae39e4 198
 module fn fn.wasm sha256:850a016dc4cbfb75492a495f7f7bb113ce826d1f43995fcca495134df49c3d18 2536 kind=1
 module clo-8ef0ae9c7a480afd clo-8ef0ae9c7a480afd.wasm sha256:6fbe28aacba71131e6aba08fcf3092e6690e0d3a3444c485aac6285fa341e1b4 1136 kind=1 cid=clo-8ef0ae9c7a480afd capc=0 argc=1
 module clo-9896cd6250d01cb2 clo-9896cd6250d01cb2.wasm sha256:9e8450cfe4ce916d55347742b6727fa1caa12dec579e7712f45aab23e0c97445 847 kind=1 cid=clo-9896cd6250d01cb2 capc=1 argc=1
-module meta meta.wasm sha256:0598c3b92e7991d06b2ca903166eefc043ac4831d3cffe8b56baabeda71c60a6 654 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "vs.core/rt-nil"
@@ -63,20 +62,6 @@ leaf clo-9896cd6250d01cb2 7 "\x02:takers"
 leaf clo-9896cd6250d01cb2 8 "vs.core/rt-vconj"
 leaf clo-9896cd6250d01cb2 9 "vs.core/rt-map0"
 leaf clo-9896cd6250d01cb2 10 "vs.core/rt-passoc"
-leaf meta 0 "vs.core/prog--<!!--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--<!!--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/-atom-or-volatile?
 inline vs.core/prog--swap-vals!--2
 inline vs.core/prog-h-stream-cell
@@ -97,4 +82,4 @@ caps-path wasi:io/poll vs.core/prog--<!!--1 vs.core/prog-h-future-deref vs.core/
 caps-path wasi:io/streams vs.core/prog--<!!--1 vs.core/prog--swap-vals!--2 vs.core/prog-h-state-swap-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

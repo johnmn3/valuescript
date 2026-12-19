@@ -3,25 +3,10 @@ name vs.core/prog-h-rec-mat
 source src/vs/core.vs
 span sha256:cb19d391f649d2aeb64cd3be096dfe81773b904e56f8324f2bdcc9fe280b54b3 97
 module fn fn.wasm sha256:1c5cda89d7c5222702269a76f2e1b83ad721ff88a054e9acf787f5375a37216d 422 kind=1
-module meta meta.wasm sha256:de3253a63bffd4556d6104a9332d684a867a0b3173b6e8c7118531cdf0d41289 658 kind=0
 leaf fn 0 "vs.core/prog-h-struct-entry"
 leaf fn 1 "vs.core/-c2-nth2"
 leaf fn 2 "vs.core/rt-call1"
-leaf meta 0 "vs.core/prog-h-rec-mat"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-rec-mat"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :recursive-type]] [:any [:no-summary "vs.core/rt-call1"]]]]
 caps
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,7 +3,6 @@ name vs.core/prog-h-unbound?
 source src/vs/core.vs
 span sha256:2f6fe791fc3f9524385eaad60d57b1be5f5dce470064de0f9199b7e138128ae9 161
 module fn fn.wasm sha256:0a659acf10ed49ca1e88e0a65528b27708906f4235ce2e8c0873ccb4da111db1 713 kind=1
-module meta meta.wasm sha256:9c6d22d0bedb66f52ad980dde1b5b8c5c9e9d42ca38722a64759ee936a855cf4 660 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
@@ -11,21 +10,7 @@ leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "vs.core/-c2-get3"
 leaf fn 5 "clojure.lang.Var$Unbound"
 leaf fn 6 "vs.core/num-equals"
-leaf meta 0 "vs.core/prog-h-unbound?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-unbound?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] :boolean]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

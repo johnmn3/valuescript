@@ -3,7 +3,6 @@ name vs.wasm.backend/d-box-local
 source src/vs/wasm/backend.vs
 span sha256:a43bb448ffabcad713c8096469b08aeb9a93d70d44e09bfd45f8a2da9d0e21bb 1320
 module fn fn.wasm sha256:0343f6510089ee461ce1c1d96481f3c4ce9b2a0731969aabfba705d0750c14c0 6731 kind=1
-module meta meta.wasm sha256:9ea37e8dd1fdc204848aabeae2fe06cebc599e12cdb19b92bdde4e8cbcdbf35e 1080 kind=0
 leaf fn 0 "vs.jit-wasm/w6-mt-dbl"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -43,25 +42,6 @@ leaf fn 35 "vs.jit-wasm/wh-fi-box-i32"
 leaf fn 36 "\x01wasm\x00shr"
 leaf fn 37 "vs.jit-wasm/wu-fi-d2"
 leaf fn 38 "vs.compiler-utils/dsl-list6"
-leaf meta 0 "vs.wasm.backend/d-box-local"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-box-local"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-box-local: the local lw (its DSL name) of type et (0xF2 long, 0xF3 dbl) as a slab offset. A long: r.bi when it round-trips\x0a   through i32, else vs.core/rt-lng-bits over its two words' r.bi boxes; a Double: r.bf then vs.core/num-double. Under the\x0a   ^:unboxed claim (U2 step 6) a box site throws first, as w5-emit-box-local does"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01lw"
-leaf meta 13 "\x01et"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/d-bi
 inline vs.wasm.backend/dcall-form
@@ -70,4 +50,4 @@ type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit-wasm/emit
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

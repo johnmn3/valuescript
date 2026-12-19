@@ -1,7 +1,5 @@
-clojure.core/merge
 form-nth
 form-vector?
-list
 scope-form-count
 str
 vs.analyzer-scope/nsc-add-def!
@@ -9,9 +7,5 @@ vs.analyzer-scope/spec-opt
 vs.analyzer-scope/sym-or-str
 vs.core/num-add
 vs.core/num-lt
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/when-core

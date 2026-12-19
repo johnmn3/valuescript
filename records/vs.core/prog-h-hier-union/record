@@ -3,29 +3,13 @@ name vs.core/prog-h-hier-union
 source src/vs/core.vs
 span sha256:5f5293fde476c9090e4a7411f2327e894bcad7ba66d213d92d5115e3a57bb09c 142
 module fn fn.wasm sha256:4971eb21013da7e149abb2527bf8439e48bb3caa5fd630d9c44c9cfa366e6c48 667 kind=1
-module meta meta.wasm sha256:bdfb8e08b276b273d915dae6f83ff932fc64b1f2bb77cd01ca7e202bb0d63545 676 kind=0
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/prog--next"
 leaf fn 3 "vs.core/prog--first"
 leaf fn 4 "vs.core/prog--conj"
-leaf meta 0 "vs.core/prog-h-hier-union"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-hier-union"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/rt-hof-at"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

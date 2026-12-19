@@ -3,7 +3,6 @@ name vs.core/prog--ref-history-count--1
 source src/vs/core.vs
 span sha256:9a4962172b88a903924a2325d4bfd429edb578c634fe50d839381c209d0c0067 64
 module fn fn.wasm sha256:e3efc51c3ffa754bd410d079f53dc2de6f74d86b129604982297cbe5755a4f1e 802 kind=1
-module meta meta.wasm sha256:99d3d663a04ba1165c97c60a48fa0373e992063da5b6d69da1ec87ed18e94402 682 kind=0
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"
 leaf fn 2 "vs.core/rt-atom-meta-get"
@@ -11,22 +10,8 @@ leaf fn 3 "vs.core/rt-nil?"
 leaf fn 4 "ref"
 leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "vs.core/prog-h-cast-error"
-leaf meta 0 "vs.core/prog--ref-history-count--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--ref-history-count--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01r"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ref-cast
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

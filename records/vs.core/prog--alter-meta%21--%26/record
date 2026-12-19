@@ -3,7 +3,6 @@ name vs.core/prog--alter-meta!--&
 source src/vs/core.vs
 span sha256:657e28c2907854f04ad2aa133041e292e67051816ed6f41c28e3d8724ffe1c77 360
 module fn fn.wasm sha256:2687595ba4aba61fe3f50f8c319add9e76ccf6fe6cf980cb70d09d031b3a5921 2140 kind=1
-module meta meta.wasm sha256:cfe4d4944ac210ea79c4573d697252e02ca2825c7827bdd70acc5d726edc3f06 670 kind=0
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-vcount"
 leaf fn 2 "vs.core/rt-vslice"
@@ -34,20 +33,6 @@ leaf fn 26 "vs.core/prog--cons"
 leaf fn 27 "vs.core/prog-h-hof-lzapply"
 leaf fn 28 "vs.core/prog-h-hof-apply-eager"
 leaf fn 29 "vs.core/prog--reset-meta!--2"
-leaf meta 0 "vs.core/prog--alter-meta!--&"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--alter-meta!--&"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-hof-apply
 inline vs.core/prog-h-ref-meta
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-accvec"]]] [:any [:no-summary "vs.core/rt-rethrow"]]]]
@@ -57,4 +42,4 @@ caps-path wasi:cli/stdout vs.core/prog--alter-meta!--& vs.core/prog-h-atom-alter
 caps-path wasi:io/streams vs.core/prog--alter-meta!--& vs.core/prog-h-atom-alter-meta! vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

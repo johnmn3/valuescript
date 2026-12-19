@@ -3,35 +3,15 @@ name vs.core/prog--str--6
 source src/vs/core.vs
 span sha256:8956d15e8cc3d95c98fab3032764dc09f5d44694407a9c1ebb225ad411fbb25d 328
 module fn fn.wasm sha256:eef3d73cd2f29a280249b4d8e68e5b94b0c6d179bc3c07df05fb36e98ced0104 1649 kind=1
-module meta meta.wasm sha256:b0c3799522aaf438092a33250524814ca79ad7bb2d1713a70737e6a152993b6d 714 kind=0
 leaf fn 0 "vs.core/rt-text?"
 leaf fn 1 "vs.core/rt-num?"
 leaf fn 2 "vs.core/rt-str1"
 leaf fn 3 "vs.core/prog-h-str1"
 leaf fn 4 ""
 leaf fn 5 "vs.core/rt-scatn"
-leaf meta 0 "vs.core/prog--str--6"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--str--6"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "\x01c"
-leaf meta 12 "\x01d"
-leaf meta 13 "\x01e"
-leaf meta 14 "\x01f"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-str1n
 type 1 [:fn [[[:any :call-any] [:any :call-any] [:any :call-any] [:any :call-any] [:any :call-any] [:any :call-any]] [:any [:no-summary "vs.core/rt-scatn"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-emit-num-f64
 source src/vs/jit_wasm.vs
 span sha256:2d54c0bb25e19eda7c094556372b4e753ae2ec15efeba275f790d11775181794 402
 module fn fn.wasm sha256:7bac214ee5adb0f0176275c7f66fa04557d6732982697f68992806a806c79bcc 909 kind=1
-module meta meta.wasm sha256:4cea0f60fc3e6809efd44be9e2036a2256f4abc0aa9908bb995f9d631afc357f 695 kind=0
 leaf fn 0 "vs.jit-wasm/w5-raw-read?"
 leaf fn 1 "vs.jit-wasm/w5-emit-raw-read"
 leaf fn 2 "vs.jit-wasm/w5-raw-read-var?"
@@ -11,25 +10,9 @@ leaf fn 3 "vs.jit-wasm/w5-emit-raw-read-var"
 leaf fn 4 "vs.jit-wasm/w5-charcode-operand?"
 leaf fn 5 "vs.jit-wasm/w5-emit-charcode-operand"
 leaf fn 6 "vs.jit-wasm/w5-emit-num-f64-host"
-leaf meta 0 "vs.jit-wasm/w5-emit-num-f64"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-num-f64"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01a"
-leaf meta 11 "\x01env"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-end"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-emit-num-f64 vs.jit-wasm/w5-raw-read? vs.jit-wasm/w5-f3j? vs.jit-wasm/w5-f3-bit? vs.jit-wasm/w5-f3-mask vs.jit-wasm/w5-f3-read-mask vs.jit-wasm/w5-f3-on-bit System/getenv
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

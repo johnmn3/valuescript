@@ -3,7 +3,6 @@ name vs.core/prog--realized?--1
 source src/vs/core.vs
 span sha256:b6471d60c3ec5e5fce72abeccd481a6ecd12e5738cbd357d6e0401caf17168db 1265
 module fn fn.wasm sha256:29dc3266f5c4c3bb5de07915d22f86fa118b972c9b68578c93ac2764ad79bf4c 4440 kind=1
-module meta meta.wasm sha256:f77e4017767d59d3fef911db0b15e1ce89e841830b44e81f12c7a01224cd14d6 666 kind=0
 leaf fn 0 "clojure.lang.IPending"
 leaf fn 1 "isRealized"
 leaf fn 2 "vs.core/prog-h-iface-method"
@@ -39,20 +38,6 @@ leaf fn 31 "vs.core/prog-h-throwable"
 leaf fn 32 "throw-error"
 leaf fn 33 "vs.core/rt-call1"
 leaf fn 34 "vs.core/rt-truthy?"
-leaf meta 0 "vs.core/prog--realized?--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--realized?--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/-atom-or-volatile?
 inline vs.core/prog-h-delay?
 inline vs.core/prog-h-gen-kind
@@ -61,4 +46,4 @@ inline vs.core/prog-h-xv-realized?
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-truthy?"]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

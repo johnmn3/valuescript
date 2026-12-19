@@ -3,26 +3,11 @@ name vs.reader/vs-skip-whitespace
 source src/vs/reader.vs
 span sha256:72d9351717a3035ad726546ea3817b78a15d0c1b2c4effd4d3a3c12611cb4bb6 528
 module fn fn.wasm sha256:3c1a06c9307bade8872b40b1432ad854a350fc78652f4b0f7814b63b2d2221a6 1708 kind=1
-module meta meta.wasm sha256:c98f02ad007f2947d44235a96133f060e50220628647a0a8f53a1b0933069c63 675 kind=0
 leaf fn 0 "vs.reader/cursor-peek-byte"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.reader/cursor-advance-byte"
 leaf fn 3 "vs.core/num-lt"
-leaf meta 0 "vs.reader/vs-skip-whitespace"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.reader"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-skip-whitespace"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01reader"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :nil]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

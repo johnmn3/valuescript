@@ -3,7 +3,6 @@ name vs.analyzer/ua-ltail
 source src/vs/analyzer.vs
 span sha256:dfb8583621c038a7c1c93aa721448e00b2e766c5ae09c95e9f8aa2d5a55a0e14 4007
 module fn fn.wasm sha256:c4caafaa4f8e5423e6e0da806360866d924a8b12054995e5e0b8867d7a2092f1 16432 kind=1
-module meta meta.wasm sha256:0d4ade9f17ee95c1cc7362b747f8ed427c8a83ed811a5a038736ea3dee3ca5d6 727 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -59,25 +58,6 @@ leaf fn 51 "vs.analyzer/mx-acc-onto"
 leaf fn 52 "vs.analyzer/ua-recur-in?"
 leaf fn 53 "r6 "
 leaf fn 54 "number?"
-leaf meta 0 "vs.analyzer/ua-ltail"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ua-ltail"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01names"
-leaf meta 11 "\x01mods"
-leaf meta 12 "\x01tv"
-leaf meta 13 "\x01scope"
-leaf meta 14 "\x01ns"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/esc-even?
 inline vs.analyzer/ls-core-name?
 inline vs.analyzer/ua-do2
@@ -85,7 +65,7 @@ inline vs.analyzer/ua-hn
 inline vs.analyzer/ua-mentions?
 inline vs.analyzer/ua-recur
 inline vs.analyzer/ua-refuse!
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join :nil [:or :nil t1] t3] [:Join :nil t3 t4] [:Join [:or :nil t1] :nil t6] [:Join t3 :nil t5]] [:fn [[[:any [:no-summary "form-nth"]] t0 [:any [:no-summary "vs.analyzer/reader-accum-new"]] [:or :nil t1] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t2]] :nil]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Join :nil [:or :nil t1] t4] [:Join :nil t4 t5] [:Join [:or :nil t1] :nil t7] [:Join t4 :nil t6]] [:fn [[[:any [:no-summary "form-nth"]] t0 [:any [:no-summary "vs.analyzer/reader-accum-new"]] [:or :nil t1] [:or :nil t2] [:or :nil t3]] :nil]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

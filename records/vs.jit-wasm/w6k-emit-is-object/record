@@ -3,7 +3,6 @@ name vs.jit-wasm/w6k-emit-is-object
 source src/vs/jit_wasm.vs
 span sha256:1c329b67018c608e68a6fa7da90b4ed79496b806030fc33ec706a5a71c0445a4 2027
 module fn fn.wasm sha256:2836eb50243a96afe54522d7e042ea9c69d61f0e2f09cdd506590ff63519b465 2236 kind=1
-module meta meta.wasm sha256:920e36b9e03d9cbc6fad944162d7cbcb736604453f8d96f470c642bcbc6f751b 707 kind=0
 leaf fn 0 "vs.jit-wasm/w6-emit-host-operand-c"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
 leaf fn 2 "vs.core/num-add"
@@ -27,22 +26,6 @@ leaf fn 19 "vs.jit.wasm-builder/local-tee"
 leaf fn 20 "vs.jit.wasm-builder/wasm-buffer-end"
 leaf fn 21 "vs.jit-wasm/boxbool-fi"
 leaf fn 22 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf meta 0 "vs.jit-wasm/w6k-emit-is-object"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w6k-emit-is-object"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01operand"
-leaf meta 11 "\x01env"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w6-mt-host
 inline vs.jit-wasm/w6k-emit-handle-p
 inline vs.jit-wasm/w6k-emit-lo
@@ -55,4 +38,4 @@ caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w6k-emit-is-object vs.jit-wasm/w6k-emit-operand-to-scratch vs.jit-wasm/w6-emit-host-operand vs.jit-wasm/w6-emit-host-operand-c vs.jit-wasm/w5-nilbool-kind vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

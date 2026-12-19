@@ -3,26 +3,10 @@ name vs.ir/vs-record-ir-pos
 source src/vs/ir.vs
 span sha256:09813619e222ed26dd685f081ba35d9cc2985cbb7e34b9b3277f163eedfa7bd1 127
 module fn fn.wasm sha256:63c9adbf87447efe8626e36137689cd3e00066ef055fab50c611eb86bb146657 608 kind=1
-module meta meta.wasm sha256:8a8cc77cbbb2b9bbf2f4561cdb970d109307a96408ddc77a646f80366fccd135 683 kind=0
 leaf fn 0 "vs.ir/__vs-irOff"
 leaf fn 1 "vs.ir/__vs-srcPosSet"
-leaf meta 0 "vs.ir/vs-record-ir-pos"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.ir"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-record-ir-pos"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01analyzed"
-leaf meta 10 "\x01ir-node"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.ir/not-nil?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.ir/__vs-srcPosSet"]]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

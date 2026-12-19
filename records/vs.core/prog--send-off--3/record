@@ -3,25 +3,8 @@ name vs.core/prog--send-off--3
 source src/vs/core.vs
 span sha256:e5573c1eea331facd11aaf3784cf05d382dbeab33cc806bf549f764669ba3ebb 60
 module fn fn.wasm sha256:10288be7c536f6395d907fc836e10d84989688eda56e51a1350dd1acb39605c9 388 kind=1
-module meta meta.wasm sha256:6759de1a5c59b9030826dc97cd6a2ef35198cc887c8843339e88f241b463e7cd 688 kind=0
 leaf fn 0 "vs.core/rt-vec-lit"
 leaf fn 1 "vs.core/prog-h-agent-send"
-leaf meta 0 "vs.core/prog--send-off--3"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--send-off--3"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01f"
-leaf meta 11 "\x01x"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-hof-at"]] t0] [:any :call-any]]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
 caps-path wasi:cli/stderr vs.core/prog--send-off--3 vs.core/prog-h-agent-send vs.core/prog-h-agent-run vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
@@ -29,4 +12,4 @@ caps-path wasi:cli/stdout vs.core/prog--send-off--3 vs.core/prog-h-agent-send vs
 caps-path wasi:io/streams vs.core/prog--send-off--3 vs.core/prog-h-agent-send vs.core/prog-h-agent-run vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

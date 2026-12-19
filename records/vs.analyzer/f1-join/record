@@ -4,7 +4,7 @@ source src/vs/analyzer.vs
 span sha256:b347950ed87edf0645ee57c1062cc9fcc1984ff64285a0a0937f392cd72005a3 48
 module fn fn.wasm sha256:c19650fae72c35d701ff862ec1ba829b4e7f7999970a3c1882200920ba2b9a5d 354 kind=1
 leaf fn 0 "vs.macros/purity-join"
-type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1]] :string]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.macros/purity-join"]]]]]
 caps
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

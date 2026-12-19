@@ -3,7 +3,6 @@ name vs.core/prog--clojure-string--last-index-of--3
 source src/vs/core.vs
 span sha256:60dac8e6bc1e31600df364164cb064796eb67501769c0e2b5a8d0e165eedb43d 423
 module fn fn.wasm sha256:5201aa4aaeb56b2760a1e21f2148a7ccb03f61bea7a8ecc4b976b8a1b99ddd67 1435 kind=1
-module meta meta.wasm sha256:fe42a66364582e2d55826d170d1ed9f69935d4e2fa8454d4e0c2788fd9e1fd0f 733 kind=0
 leaf fn 0 "vs.core/prog-h-cs-text"
 leaf fn 1 "vs.core/rt-strlen"
 leaf fn 2 "vs.core/rt-idx"
@@ -14,24 +13,8 @@ leaf fn 6 "vs.core/num-gt"
 leaf fn 7 "vs.core/num-add"
 leaf fn 8 "vs.core/rt-ssub"
 leaf fn 9 "vs.core/num-equals"
-leaf meta 0 "vs.core/prog--clojure-string--last-index-of--3"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--clojure-string--last-index-of--3"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "\x01x"
-leaf meta 11 "\x01from"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:any :call-any] [:any :call-any] t0] [:any [:no-summary "vs.core/rt-nil"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

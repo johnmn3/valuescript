@@ -9,7 +9,6 @@ module clo-82bada38e584cc1a clo-82bada38e584cc1a.wasm sha256:0601e5bf10928e1297b
 module clo-67a3fc4f01b0b5dd clo-67a3fc4f01b0b5dd.wasm sha256:acba22e509e3e41be4045cc4a3835c1761d318bccda15155ea65b63002aa67b6 399 kind=1 cid=clo-67a3fc4f01b0b5dd capc=1 argc=1
 module clo-585d704395a4aa11 clo-585d704395a4aa11.wasm sha256:c6c343c3443ad9376180e50c666566704201dc8957909ce174234184f032bb79 356 kind=1 cid=clo-585d704395a4aa11 capc=0 argc=2
 module clo-30cf1f702948ddea clo-30cf1f702948ddea.wasm sha256:641bc317bf509e93237266cf8ea71d18b8a1f2e356f106bd7cd5e4f1f5d03e19 714 kind=1 cid=clo-30cf1f702948ddea capc=0 argc=2
-module meta meta.wasm sha256:d0f44fd82efcea41fd90c16ddab6422f8d06c3eb1f60e514c09732ca6a51ca93 664 kind=0
 leaf fn 0 "vs.analyzer/js-number?"
 leaf fn 1 "vs.analyzer/__vs-anodeViewOf"
 leaf fn 2 ":nil"
@@ -173,21 +172,6 @@ leaf clo-30cf1f702948ddea 9 "get"
 leaf clo-30cf1f702948ddea 10 "some?"
 leaf clo-30cf1f702948ddea 11 "assoc"
 leaf clo-30cf1f702948ddea 12 "\x02:g"
-leaf meta 0 "vs.analyzer/ty-gen"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-gen"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01cx"
-leaf meta 10 "\x01n0"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-any
 inline vs.analyzer/ty-fresh
 inline vs.analyzer/ty-gen-kids
@@ -199,4 +183,4 @@ inline vs.analyzer/ty-vmap
 type 1 [:fn [[[:any [:no-instance :Seqable "[:tuple :none :none]"]] [:any [:interop "then"]]] :none]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

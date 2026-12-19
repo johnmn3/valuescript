@@ -3,7 +3,6 @@ name vs.analyzer/ksr-state-step
 source src/vs/analyzer.vs
 span sha256:27679e7b19715e4c4e5ce0215ac3c08aec6fb48f0aab1f86829e55a313d24163 800
 module fn fn.wasm sha256:0e3de09172d08ba9d519a005761bf16e8af5e6c0fe6b14896648f465327cc32a 3589 kind=1
-module meta meta.wasm sha256:56fd16ee6e89a138dfaaf825ed4ecf9d99c88fbd305ba6fedc257b136d527337 718 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -22,26 +21,9 @@ leaf fn 14 "assoc-in"
 leaf fn 15 "vs.analyzer/ksr-apply-assoc-in"
 leaf fn 16 "update-in"
 leaf fn 17 "vs.analyzer/ksr-apply-update-in"
-leaf meta 0 "vs.analyzer/ksr-state-step"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ksr-state-step"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01step"
-leaf meta 10 "\x01ctx"
-leaf meta 11 "\x01chain"
-leaf meta 12 "\x01bindings"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-acc-from
 type 1 [:all [t0 t1] [[:Join :nil [:or :nil t0] t1]] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]]] [:or :nil t0]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

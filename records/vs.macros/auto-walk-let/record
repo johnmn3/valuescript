@@ -3,7 +3,6 @@ name vs.macros/auto-walk-let
 source src/vs/macros.vs
 span sha256:cd745441e2c6d555d4cb062efaef997c61c8add59a71a8da82864aa45d29bf9d 489
 module fn fn.wasm sha256:a3f6260cfd149697bacfa5add25949b753c6998012fe0b4173f7995bcd2bfd62 4116 kind=1
-module meta meta.wasm sha256:14b5650dbfe311553a943a69cb1fae4ad50b009066fbf2b2248c0636b52f86af 742 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.macros/-fnth"
@@ -15,23 +14,6 @@ leaf fn 7 "vs.macros/-auto-walk-range"
 leaf fn 8 "vs.core/rt-lng-bits"
 leaf fn 9 "vs.form-runtime/isList"
 leaf fn 10 "vs.form-runtime/makeList"
-leaf meta 0 "vs.macros/auto-walk-let"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01auto-walk-let"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01parallel?"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-into
 inline vs.macros/-acc-push
 inline vs.macros/-acc1
@@ -40,4 +22,4 @@ type 1 [:fn [[[:any [:interop "undefined"]] :boolean] [:any [:no-summary "vs.for
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

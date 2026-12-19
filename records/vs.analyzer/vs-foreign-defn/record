@@ -3,7 +3,6 @@ name vs.analyzer/vs-foreign-defn
 source src/vs/analyzer.vs
 span sha256:eb60b42460a9a7728fea1682a1107e547a9bb17dc9b00909cfbd91db3598da74 655
 module fn fn.wasm sha256:ab259763a45697e04f154f52513caac82d5568e41d1e67de332dcbb4e1a28556 1781 kind=1
-module meta meta.wasm sha256:6669614a60a3280e3c9a3a8204c2b5b5bdd751e4b497117f415e0701336428c1 711 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer/vs-foreign-leaf"
 leaf fn 2 "vs.analyzer/accumulator-push"
@@ -19,25 +18,8 @@ leaf fn 11 "vs.analyzer/make-list"
 leaf fn 12 "vs.analyzer/vs-foreign-body"
 leaf fn 13 "vs.analyzer/accumulator-4"
 leaf fn 14 "vs.core/num-lt"
-leaf meta 0 "vs.analyzer/vs-foreign-defn"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-foreign-defn"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01path"
-leaf meta 10 "\x01nm"
-leaf meta 11 "\x01n"
-leaf meta 12 "\x01init"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[:string :string t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

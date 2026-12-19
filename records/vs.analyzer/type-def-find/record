@@ -3,30 +3,14 @@ name vs.analyzer/type-def-find
 source src/vs/analyzer.vs
 span sha256:e9209821c4bad3ac7569f61ce8a0d62d2956617b0741253543a80f33dcdb8a60 201
 module fn fn.wasm sha256:63e48dbb893069288cf28da979ef885baad4740b4abe3b0971371a78f2348b1a 2160 kind=1
-module meta meta.wasm sha256:d63eb7610aa216af6e264ac82379be7bf34e121ec7e532126f35e022ba9577c4 679 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "js-nth"
 leaf fn 4 "vs.core/num-equals"
-leaf meta 0 "vs.analyzer/type-def-find"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01type-def-find"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01tds"
-leaf meta 10 "\x01nm"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-count
 inline vs.analyzer/wit-name
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "form-nth"]]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

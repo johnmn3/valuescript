@@ -3,26 +3,11 @@ name vs.jit-wasm/w5-scb
 source src/vs/jit_wasm.vs
 span sha256:579d1601767f299fb0b5c96211d969ffcc06c720e7db4ff30136535262311654 86
 module fn fn.wasm sha256:47957616ebf292432c74719ac273a27a6d74a8a9f6b73bae39d639ca86a9e0a4 699 kind=1
-module meta meta.wasm sha256:2722682e36571f35446296c52fca5b7375175ce69b89dc72d55e0ce5b2c64a82 652 kind=0
 leaf fn 0 "vs.jit-wasm/w5-env-get"
 leaf fn 1 "vs.core/num-le"
 leaf fn 2 "vs.core/num-sub"
-leaf meta 0 "vs.jit-wasm/w5-scb"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-scb"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01env"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-scb-key
 type 1 [:all [t0 t1] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

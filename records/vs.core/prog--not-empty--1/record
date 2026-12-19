@@ -3,24 +3,9 @@ name vs.core/prog--not-empty--1
 source src/vs/core.vs
 span sha256:8813b614aa1aa3b783f7702bf8680502c6fa0a1c0815736729becf019d3d9342 73
 module fn fn.wasm sha256:b43be7df2add927631b6c6fae0e78082cc188ae4fe4461872d02ff1471278e0b 464 kind=1
-module meta meta.wasm sha256:3542adb84b18da6af2e5c17874a64cd9eef6c6e10b7e9f4fd4fe7b00a3262132 666 kind=0
 leaf fn 0 "vs.core/prog--empty?--1"
 leaf fn 1 "vs.core/rt-nil"
-leaf meta 0 "vs.core/prog--not-empty--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--not-empty--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01c"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-nil"]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

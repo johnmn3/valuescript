@@ -3,7 +3,6 @@ name vs.reader/vs-read-symbol
 source src/vs/reader.vs
 span sha256:e376cc3b889666926af11cd450171dc7c49099bde1152b9c4e530aa95d04199d 673
 module fn fn.wasm sha256:2914a958aeab3f12fdcf0a1c78bc9bf696d100f0077613c3294cf686569fb6f5 3153 kind=1
-module meta meta.wasm sha256:d7901aa60787841a26d3fdf5b32fa1b2150b0fb2e9b043c4710537c1116ec4ab 667 kind=0
 leaf fn 0 "vs.reader/cursor-pos"
 leaf fn 1 "vs.reader/rc-mode"
 leaf fn 2 "lookup-value"
@@ -40,24 +39,10 @@ leaf fn 32 "vs.core/num-lt"
 leaf fn 33 "substring"
 leaf fn 34 "vs.core/num-add"
 leaf fn 35 "vs.reader/reader-symbol"
-leaf meta 0 "vs.reader/vs-read-symbol"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.reader"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-read-symbol"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01reader"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.reader/vs-read-token
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader/float-infinity"]]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

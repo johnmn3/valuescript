@@ -3,7 +3,6 @@ name vs.jit-wasm/uni-arrmap-gname-off
 source src/vs/jit_wasm.vs
 span sha256:80f1d2745a3c73cb4877eadd967867546526b83965a3ca718c95ab9a81b10e55 170
 module fn fn.wasm sha256:aa5958d59dfc29086d8155587bbf76cfcef2a95853a0afe0a5a2200c47cf072a 1986 kind=1
-module meta meta.wasm sha256:5bd43787d29ee438875ce8cc10c35e2358594bd3bcb81c9526897df6eac8735e 681 kind=0
 leaf fn 0 "vs.jit-wasm/w7i-wu-arrmap"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -13,23 +12,9 @@ leaf fn 5 "vs.core/num-ge"
 leaf fn 6 "vs.jit-wasm/emit-gap"
 leaf fn 7 "nth"
 leaf fn 8 "vs.jit-wasm/wasm-intern-str"
-leaf meta 0 "vs.jit-wasm/uni-arrmap-gname-off"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01uni-arrmap-gname-off"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w7i-am-gname
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/wasm-intern-str"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

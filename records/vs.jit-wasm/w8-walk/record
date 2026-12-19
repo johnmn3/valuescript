@@ -3,7 +3,6 @@ name vs.jit-wasm/w8-walk
 source src/vs/jit_wasm.vs
 span sha256:f4040a69e63ba18e4bc29a7bdcc27d098e874966a335b067870bc4673a30b213 3548
 module fn fn.wasm sha256:ce73964822db5980dcd3d5a1cb65df61858f7de03f667bd2438b7e7c15d3c2cf 11542 kind=1
-module meta meta.wasm sha256:d5e6484cfaa7dcf19f045e17333c94bb8fdbd37c04ba62637c5effc56de8e73d 683 kind=0
 leaf fn 0 "vs.jit-wasm/ir-node-shape-index"
 leaf fn 1 "vs.core/num-ge"
 leaf fn 2 "vs.core/num-equals"
@@ -35,26 +34,10 @@ leaf fn 27 "finally"
 leaf fn 28 "expr"
 leaf fn 29 "form"
 leaf fn 30 "template"
-leaf meta 0 "vs.jit-wasm/w8-walk"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w8-walk"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "\x01mode"
-leaf meta 11 "\x01which"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-ir-args
 inline vs.jit-wasm/ir-type-key
 type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] t0 t1] [:or :boolean :nil]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

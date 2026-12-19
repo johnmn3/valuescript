@@ -1,10 +1,4 @@
-clojure.core/merge
-list
 vs.core/lazy-cell
 vs.core/lazy-seq-gen-v
 vs.core/prog-h-coll-iterate-next
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

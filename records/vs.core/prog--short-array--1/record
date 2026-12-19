@@ -3,7 +3,6 @@ name vs.core/prog--short-array--1
 source src/vs/core.vs
 span sha256:1aa41bcc49a9fc4c1db19d5eb1fd87079c349d728e2db126cc32f971d08373ee 50
 module fn fn.wasm sha256:bb3c1420be8e058d724f38f2995955f7ec274246311d7ea3a0a0cf179fad07ef 883 kind=1
-module meta meta.wasm sha256:0721df8dd0d7062994ef6b29f586ee771d82c29e1368f68c004f872c5efbf3b8 670 kind=0
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/prog-h-arr-sized"
 leaf fn 2 "vs.core/rt-accnew"
@@ -14,23 +13,9 @@ leaf fn 6 "vs.core/prog--first"
 leaf fn 7 "vs.core/prog-h-arr-store"
 leaf fn 8 "vs.core/rt-accpush"
 leaf fn 9 "vs.core/prog--next"
-leaf meta 0 "vs.core/prog--short-array--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--short-array--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-arr-1
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-arr-kind!"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,7 +3,6 @@ name vs.analyzer/ty-subst
 source src/vs/analyzer.vs
 span sha256:7aeb413e7e06e48c7d4cbd56fed3e01c9cc25f7f7c1361e913fb7f937e02920c 1102
 module fn fn.wasm sha256:7297d17471e3dcab13ff62b89cc479dcc9a5e1771d6a849b48b2eca492a78d58 4707 kind=1
-module meta meta.wasm sha256:571b88ba124425b917545d2b15be0a2f668c4da25521a375638feecac963855c 666 kind=0
 leaf fn 0 "string?"
 leaf fn 1 "vs.analyzer/ty-var?"
 leaf fn 2 "get"
@@ -28,25 +27,10 @@ leaf fn 20 ":Call"
 leaf fn 21 ":or"
 leaf fn 22 "vs.analyzer/ty-ms-plain?"
 leaf fn 23 "vs.analyzer/ty-mk-or-all"
-leaf meta 0 "vs.analyzer/ty-subst"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-subst"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01t"
-leaf meta 10 "\x01m"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-mk-or
 inline vs.analyzer/ty-subst-from
 type 1 [:all [t0 t1] [[:Get t0 :none [:or :nil t1]]] [:fn [[:none t0] [:any [:no-instance :Seqable "[:tuple]"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

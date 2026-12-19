@@ -3,7 +3,6 @@ name vs.jit-wasm/w9e-arity-fields
 source src/vs/jit_wasm.vs
 span sha256:85220e0d29026860eb94a6ab62de7c543d465101e42f91a659da82a2c4c50453 895
 module fn fn.wasm sha256:63e9373ff645b051f5b6d47b3ff96dd1bd15ad2a713c51238edd790b32fe7f10 10288 kind=1
-module meta meta.wasm sha256:fabc95532f9618583f9f67b6b20583ea5bf43216007d64cb8a5285421abe5964 708 kind=0
 leaf fn 0 "vs.jit-wasm/w7i-node-ref-count"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.jit-wasm/w7i-node-ref"
@@ -15,23 +14,6 @@ leaf fn 7 "vs.jit-wasm/w7i-seq-ref-count"
 leaf fn 8 "vs.jit-wasm/w7i-seq-ref"
 leaf fn 9 "vs.jit-wasm/-ir-slab-unbox-form"
 leaf fn 10 "vs.core/num-lt"
-leaf meta 0 "vs.jit-wasm/w9e-arity-fields"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w9e-arity-fields"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "\x01tk"
-leaf meta 11 "\x01s"
-leaf meta 12 "\x01pc"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-count
 inline vs.jit-wasm/ir-nth
 inline vs.jit-wasm/w9e-none?
@@ -39,4 +21,4 @@ type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

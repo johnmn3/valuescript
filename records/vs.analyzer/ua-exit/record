@@ -3,7 +3,6 @@ name vs.analyzer/ua-exit
 source src/vs/analyzer.vs
 span sha256:2fcdd5224f6a1caad38e34a771491301bccbadfa5ca5ce64ad1bc89c22b1c7f8 1337
 module fn fn.wasm sha256:65d09545dbc69278087530bb3a6883fbd0a45d33521c453c6114b813eff0e327 8793 kind=1
-module meta meta.wasm sha256:19d72f61b4f6d33f7257609e48dd433fb2dd52bcb5a7d217fc2860bdb6f6cbaf 697 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -42,30 +41,13 @@ leaf fn 34 "refuse "
 leaf fn 35 "r16 try"
 leaf fn 36 "vs.analyzer/ua-bad"
 leaf fn 37 "vs.analyzer/ua-ltail"
-leaf meta 0 "vs.analyzer/ua-exit"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ua-exit"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01names"
-leaf meta 11 "\x01scope"
-leaf meta 12 "\x01ns"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/esc-trace!
 inline vs.analyzer/ua-hn
 inline vs.analyzer/ua-mentions?
 inline vs.analyzer/ua-refuse!
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1]] :nil]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "form-nth"]] t0 [:or :nil t1] [:or :nil t2]] :nil]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/ua-exit vs.analyzer/ua-carry-loop vs.analyzer/ua-refuse! vs.analyzer/esc-trace! vs.analyzer/esc-trace? System/getenv
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

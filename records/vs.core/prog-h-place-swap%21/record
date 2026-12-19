@@ -3,7 +3,6 @@ name vs.core/prog-h-place-swap!
 source src/vs/core.vs
 span sha256:b9e43d6df7bc5649056a9029e40a98949d0c7119293e939ce07780296f3da6a5 472
 module fn fn.wasm sha256:7cfb065d299891bd56a60280f0be6645d81647958928c46c262f121a6baf62cf 2139 kind=1
-module meta meta.wasm sha256:32b9205c5d18a9bc8bf8cd9a1c53e2ca4796b518f2398516c120863cb19e0068 678 kind=0
 leaf fn 0 "vs.core/rt-epoch-pin"
 leaf fn 1 "vs.core/rt-atom-peek"
 leaf fn 2 "vs.core/rt-atom-mark!"
@@ -23,21 +22,6 @@ leaf fn 15 "vs.core/rt-lng-bits"
 leaf fn 16 "vs.core/num-equals"
 leaf fn 17 "vs.core/rt-atom-retire!"
 leaf fn 18 "vs.core/prog-h-state-tail"
-leaf meta 0 "vs.core/prog-h-place-swap!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-place-swap!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01f"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-state-pinned-apply
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-put-absent!"]] [:fn [[[:any :recursive-type]] [:any [:no-summary "vs.core/rt-passoc"]]]]] [:any [:no-summary "vs.core/rt-rethrow"]]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
@@ -46,4 +30,4 @@ caps-path wasi:cli/stdout vs.core/prog-h-place-swap! vs.core/prog-h-state-pinned
 caps-path wasi:io/streams vs.core/prog-h-place-swap! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

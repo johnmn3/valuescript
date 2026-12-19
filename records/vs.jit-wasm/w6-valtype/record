@@ -3,26 +3,11 @@ name vs.jit-wasm/w6-valtype
 source src/vs/jit_wasm.vs
 span sha256:404235c2dcd4449557cda02330f6521595a68a248ae2a93bb7e31f498385f8bc 226
 module fn fn.wasm sha256:e7600f7632076cd7b5c5e4cc5487ae02729cd65e1ccfbfdb9c741ee04df72238 1985 kind=1
-module meta meta.wasm sha256:a407d87a5822a9ad42d47e53d1f77406451cf7ad3d4f38c50a2d48f5d5975b9c 658 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-equals"
-leaf meta 0 "vs.jit-wasm/w6-valtype"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w6-valtype"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01b"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w6-mt-host
 inline vs.jit-wasm/w6-mt-host-f64
 type 1 [:all [t0 t1 t2 t3] [[:Join :long t0 t2] [:Join :long t2 t3] [:Join :long t3 t1]] [:fn [[t0] t1]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

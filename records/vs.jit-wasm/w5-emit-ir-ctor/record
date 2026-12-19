@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-ir-ctor
 source src/vs/jit_wasm.vs
 span sha256:48707c76f2f8f6e4b19f896203a88501919f740a4eda372bdc64a7d7a2007500 8556
-module fn fn.wasm sha256:c9851ba53fd28f5b04dc4ba5ca70f80e79ac368fd5a7779a901aa1dfa9b5a5ef 20228 kind=1
+module fn fn.wasm sha256:a5e73222bc58cfd26cd4d12ca8a505563cc202b0ed50dc5f987927fb1f2dc03d 20295 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "ir-throw-create"
@@ -50,16 +50,18 @@ leaf fn 43 "vs.jit-wasm/w5-anode-push-field"
 leaf fn 44 "vs.jit-wasm/w5-emit-as"
 leaf fn 45 "ir-try-create"
 leaf fn 46 "ir-loop-create"
+leaf fn 47 "vs.core/num-double"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-anode-push-field
 inline vs.jit-wasm/w5-anode-push-i32
 inline vs.jit-wasm/w5-anode-push-ref-n
 inline vs.jit-wasm/w5-emit-as
 inline vs.jit-wasm/w6-mt-host
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:any [:no-summary "vs.core/byte-subs"]] :long] :long]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:any [:no-summary "vs.core/byte-subs"]] [:any [:interop "_anodeCtorFi"]]] :long]]]
 typed 0 any,any,any,any,long>long fn$t0
+typed 1 any,any,any,any,double>long fn$t1
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-emit-ir-ctor vs.jit-wasm/w5-anode-push-field vs.jit-wasm/w6-emit-host-operand vs.jit-wasm/w6-emit-host-operand-c vs.jit-wasm/w5-nilbool-kind vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

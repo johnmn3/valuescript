@@ -3,7 +3,6 @@ name vs.analyzer/java-io-call?
 source src/vs/analyzer.vs
 span sha256:1b30a17816ce0d3e35c7cc581970e7f8c5176acf427138badd9d29838bb92101 974
 module fn fn.wasm sha256:ef539870dff1f74c477b2985218a07748d9da67f2661287f67f5f07be084a9cd 3762 kind=1
-module meta meta.wasm sha256:7f4882f936924722dc01ba62dc1cdda45f33a90c5ac4f5699fe6b31d566c949a 711 kind=0
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "vs."
 leaf fn 2 "vs.analyzer/cljs-lowering?"
@@ -23,27 +22,10 @@ leaf fn 15 "vs.analyzer/rd-slurp-arm"
 leaf fn 16 "lookup-value"
 leaf fn 17 "deref"
 leaf fn 18 "vs.analyzer/string-form?"
-leaf meta 0 "vs.analyzer/java-io-call?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01java-io-call?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01head"
-leaf meta 10 "\x01form"
-leaf meta 11 "\x01scope"
-leaf meta 12 "\x01ns"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/java-lowering?
 inline vs.analyzer/scope-local
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t2] :boolean]]]
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] :boolean]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

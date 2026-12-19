@@ -1,8 +1,5 @@
-clojure.core/merge
-list
 vs.core/num-add
 vs.core/num-lt
-vs.core/prog-h-def-meta!
 vs.core/prog-h-ea-new
 vs.core/prog-h-ea-snapshot
 vs.core/prog-h-ea?
@@ -11,8 +8,5 @@ vs.core/rt-accpush
 vs.core/rt-aget1
 vs.core/rt-arr-kind
 vs.core/rt-arr-kind!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-seqn
-vs.core/rt-var-of-fn
 vs.macros/defn-core

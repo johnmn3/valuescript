@@ -3,7 +3,6 @@ name vs.core/prog--with-out-str*--1
 source src/vs/core.vs
 span sha256:d44ae42ebc0dc7edabf6367030d725a9e8a9253eea926873e10e09794e9fbe9d 201
 module fn fn.wasm sha256:49a9750ec7319ea1962b012ba3342996d44ef288fa0793c539f4e91df729db14 597 kind=1
-module meta meta.wasm sha256:a3bddd0fc42e3745f91c303fd7f8d7d22f77f719354a9e2634d7419e971260dc 674 kind=0
 leaf fn 0 "vs.core/rt-stream-new"
 leaf fn 1 "vs.core/rt-map0"
 leaf fn 2 "*out*"
@@ -13,23 +12,9 @@ leaf fn 5 "vs.core/prog--with-bindings*--2"
 leaf fn 6 "vs.core/rt-stream-ref"
 leaf fn 7 "vs.core/rt-accvec"
 leaf fn 8 "vs.core/prog-h-misc-join"
-leaf meta 0 "vs.core/prog--with-out-str*--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--with-out-str*--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-writer-text
 type 1 [:fn [[[:fn [[] [:any [:no-summary "vs.core/rt-vec0"]]]]] [:any [:no-summary "vs.core/rt-strleaf-done"]]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

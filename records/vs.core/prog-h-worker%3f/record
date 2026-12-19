@@ -3,21 +3,7 @@ name vs.core/prog-h-worker?
 source src/vs/core.vs
 span sha256:a05e8a985bce8321b99e18a4210024563ca1315661918cfe71995524b2b19dd9 30
 module fn fn.wasm sha256:10ade09323b05d09b202b22df21fd8a0fbb11fb5f9ce11d992c8e8eb99b39819 329 kind=1
-module meta meta.wasm sha256:85b4ac49e07b3da3070c620dd2a48a35c176523ed73d835a03a11fa8448a411c 642 kind=0
-leaf meta 0 "vs.core/prog-h-worker?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-worker?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :boolean]]
 caps
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,7 +3,6 @@ name vs.analyzer/vs-foreign-form
 source src/vs/analyzer.vs
 span sha256:7e13cbc49697cee442f89461c320ee61259227aa54efba7728da294e6d12f96d 982
 module fn fn.wasm sha256:49bcb67b37de67d6318948555ec3e594fc6e62bc2e2f80d7aa510c59c750daeb 4046 kind=1
-module meta meta.wasm sha256:5d37f15e969c44464caade7915698c061cde980c0891d0d9d334cd72d7e04db4 731 kind=0
 leaf fn 0 "."
 leaf fn 1 "vs.analyzer/starts-with"
 leaf fn 2 "vs.core/num-gt"
@@ -32,28 +31,10 @@ leaf fn 24 "-read-field"
 leaf fn 25 "vs.analyzer/accumulator-3"
 leaf fn 26 "write"
 leaf fn 27 "-write!"
-leaf meta 0 "vs.analyzer/vs-foreign-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-foreign-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01head"
-leaf meta 11 "\x01uname"
-leaf meta 12 "\x01scope"
-leaf meta 13 "\x01ns"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-form-tail
 inline vs.analyzer/vs-suffix-sym
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil :string] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t2] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 [:or :nil :string] t2 t3] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -11,8 +11,8 @@ leaf fn 4 "js-nth"
 leaf fn 5 "vs.analyzer/vs-stmt-form"
 leaf fn 6 "vs.analyzer/reader-accum-push"
 leaf fn 7 "vs.analyzer/make-list"
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] :long [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] :long [:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

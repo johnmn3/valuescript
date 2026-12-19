@@ -2,38 +2,28 @@ vs-record 1
 name vs.wasm.backend/d-field-slow
 source src/vs/wasm/backend.vs
 span sha256:d6f99104d110ae1649c977c77a1d68b8252362dac51a2e327f954b5d8b777355 490
-module fn fn.wasm sha256:e6deea174b879ee18f1a72754482e62d4d114e4f0fa214578ebc0efa86e60265 1563 kind=1
-module clo-cb8efcefa8fe835a clo-cb8efcefa8fe835a.wasm sha256:11c79503694c5800eda5ed6a003708abbd4005aead8259ca5a44a2c58e1c189f 930 kind=1 cid=clo-cb8efcefa8fe835a capc=3 argc=1
+module fn fn.wasm sha256:e7b5d8bfd5201c329e867b66bbbef156076d7be4cb3faf4a0586013cc98a2740 957 kind=1
+module clo-cb8efcefa8fe835a clo-cb8efcefa8fe835a.wasm sha256:7f3bb6ce72612256d8b6c8b477dd21bb277d2fdf7a7582271948d4dab7e3f606 603 kind=1 cid=clo-cb8efcefa8fe835a capc=3 argc=1
 leaf fn 0 "vs.compiler-utils/dsl-list1"
-leaf fn 1 "args"
-leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "vs.jit-wasm/ir-count"
-leaf fn 4 "vs.core/num-sub"
-leaf fn 5 "clo-cb8efcefa8fe835a"
-leaf fn 6 "vs.compiler-utils/form-range"
-leaf fn 7 "vs.compiler-utils/form-concat"
-leaf fn 8 "vs.jit-wasm/-wcoff"
-leaf fn 9 "vs.core/rt-lng-bits"
-leaf fn 10 "vs.core/num-equals"
-leaf fn 11 "vs.jit-wasm/wu-fi-d4"
-leaf fn 12 "vs.jit-wasm/wu-fi-d6"
-leaf fn 13 "vs.compiler-utils/form-conj"
-leaf fn 14 "vs.wasm.backend/callee"
-leaf fn 15 "vs.compiler-utils/dsl-list*"
-leaf clo-cb8efcefa8fe835a 0 "args"
-leaf clo-cb8efcefa8fe835a 1 "vs.jit-wasm/ir-get"
-leaf clo-cb8efcefa8fe835a 2 "vs.core/rt-lng-bits"
-leaf clo-cb8efcefa8fe835a 3 "vs.wasm.backend/host-type"
-leaf clo-cb8efcefa8fe835a 4 "lookup-value"
-leaf clo-cb8efcefa8fe835a 5 "vs.wasm.backend/d-emit-as-boxed"
-leaf clo-cb8efcefa8fe835a 6 "vs.compiler-utils/pair-form"
-leaf clo-cb8efcefa8fe835a 7 "vs.core/num-add"
-inline vs.jit-wasm/call-arg
-inline vs.jit-wasm/ir-call-argc
+leaf fn 1 "vs.core/num-sub"
+leaf fn 2 "clo-cb8efcefa8fe835a"
+leaf fn 3 "vs.compiler-utils/form-range"
+leaf fn 4 "vs.compiler-utils/form-concat"
+leaf fn 5 "vs.jit-wasm/-wcoff"
+leaf fn 6 "vs.core/num-equals"
+leaf fn 7 "vs.jit-wasm/wu-fi-d4"
+leaf fn 8 "vs.jit-wasm/wu-fi-d6"
+leaf fn 9 "vs.compiler-utils/form-conj"
+leaf fn 10 "vs.wasm.backend/callee"
+leaf fn 11 "vs.compiler-utils/dsl-list*"
+leaf clo-cb8efcefa8fe835a 0 "vs.core/num-add"
+leaf clo-cb8efcefa8fe835a 1 "vs.wasm.backend/host-type"
+leaf clo-cb8efcefa8fe835a 2 "lookup-value"
+leaf clo-cb8efcefa8fe835a 3 "vs.wasm.backend/d-emit-as-boxed"
+leaf clo-cb8efcefa8fe835a 4 "vs.compiler-utils/pair-form"
 inline vs.wasm.backend/dcall-form
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:any [:no-summary "vs.reader-host/sym"]]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
-caps wasi:cli/environment
-caps-path wasi:cli/environment vs.wasm.backend/d-field-slow vs.wasm.backend/d-emit-as-boxed vs.jit-wasm/w5-nilbool-kind vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.reader-host/sym"]]] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
+caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,7 +3,6 @@ name vs.core/prog--reset!--2
 source src/vs/core.vs
 span sha256:ecaa6921d37209841a5f122bf336b48e44cde73cffa8ae34e1e42f38750bb55a 501
 module fn fn.wasm sha256:6202127b7ef44bc0067b9b31e2528f5881285de3c859d3139d936134d8ebe584 2469 kind=1
-module meta meta.wasm sha256:e2e320bbf0a28bf6ebce5cc8f1c8bb0be43ac11836fd49c8eb5b5e70d20bae63 672 kind=0
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "vs.core/-volatile?"
 leaf fn 2 "vs.core/rt-atom-meta"
@@ -30,21 +29,6 @@ leaf fn 22 "vs.core/rt-scat"
 leaf fn 23 "vs.core/prog-h-throwable"
 leaf fn 24 "throw-error"
 leaf fn 25 "vs.core/rt-call2"
-leaf meta 0 "vs.core/prog--reset!--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--reset!--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01v"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/-atom-or-volatile?
 inline vs.core/prog-h-iatom-reset
 inline vs.core/prog-h-state-aset
@@ -52,4 +36,4 @@ type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-put-absent!"]] [:any [:no-summa
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

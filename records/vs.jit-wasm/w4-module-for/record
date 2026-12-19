@@ -3,7 +3,6 @@ name vs.jit-wasm/w4-module-for
 source src/vs/jit_wasm.vs
 span sha256:d337cb0b2c168247d17bf5448b92b5ff45564aa29859a25c37f2eb6ddd402153 3396
 module fn fn.wasm sha256:68226c7b0036038d42d679fc3184aa20e95124554fa4e6c0d9fb4ec2f79a1474 5211 kind=1
-module meta meta.wasm sha256:2588600e474b2339084fa6a960bbaa9db4b43c3f3302ff49478e0965ab5b2d75 680 kind=0
 leaf fn 0 "vs.jit-wasm/w4-fixed-native?"
 leaf fn 1 "vs.jit-wasm/emit-gap"
 leaf fn 2 "params"
@@ -37,21 +36,6 @@ leaf fn 29 "vs.jit.wasm-builder/wasm-buffer-end"
 leaf fn 30 "vs.jit-wasm/w5-emit-as"
 leaf fn 31 "vs.jit.wasm-builder/code-end"
 leaf fn 32 "\x02:emitted"
-leaf meta 0 "vs.jit-wasm/w4-module-for"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w4-module-for"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/ir-self-slot
 inline vs.jit-wasm/param-count
@@ -60,4 +44,4 @@ inline vs.jit-wasm/w4-param-slots
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

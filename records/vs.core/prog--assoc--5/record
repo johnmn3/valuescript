@@ -3,28 +3,9 @@ name vs.core/prog--assoc--5
 source src/vs/core.vs
 span sha256:6795fed04bb985b82f1bae7c40c04daff26f2059e7697b96f162198169311358 81
 module fn fn.wasm sha256:7133389372f7788b89054a222df9c8fbdcfc83e090decf2805243a06d1051600 365 kind=1
-module meta meta.wasm sha256:a31e15c3affa182ad203176b91b5424cce7d041883c4a2e15cc27aef1f4ef4b6 708 kind=0
 leaf fn 0 "vs.core/prog--assoc--3"
-leaf meta 0 "vs.core/prog--assoc--5"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--assoc--5"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01m"
-leaf meta 10 "\x01k"
-leaf meta 11 "\x01v"
-leaf meta 12 "\x01k2"
-leaf meta 13 "\x01v2"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :recursive-type] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seqat"]]] [:any [:no-summary "vs.core/rt-passoc"]]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

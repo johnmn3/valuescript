@@ -1,12 +1,6 @@
-clojure.core/merge
-list
 not
 vs.core/prog--get--2
 vs.core/prog--seq
 vs.core/prog--string?--1
-vs.core/prog-h-def-meta!
 vs.core/prog-h-tree-walk
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

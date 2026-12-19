@@ -3,7 +3,6 @@ name vs.analyzer/vs-stmt-form
 source src/vs/analyzer.vs
 span sha256:17ee0928b04d81366261e04fa356c624b63a01d5bbced9455c9848b468c4bb7f 1091
 module fn fn.wasm sha256:8a1554ea569e0a355aa7473841cda4d2e895a352e1bf24cf5d3832fe6d26ec47 9785 kind=1
-module meta meta.wasm sha256:919a511c4a57c934f512ff7f332811c1ee152aaeab99a7a1a6fe4e7051fc7b3c 694 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -35,28 +34,12 @@ leaf fn 27 "vs.analyzer/ns-refer-macro"
 leaf fn 28 "vs.analyzer/lookup-macro"
 leaf fn 29 "vs.macros/builtin-macro-form?"
 leaf fn 30 "vs.analyzer/apply-macro"
-leaf meta 0 "vs.analyzer/vs-stmt-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-stmt-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01scope"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/stmt-binds-ok?
 inline vs.analyzer/stmt-macro-ok?
 inline vs.analyzer/stmt-rebuild
 inline vs.analyzer/stmt-swap-head?
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

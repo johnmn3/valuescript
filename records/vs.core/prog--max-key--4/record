@@ -3,29 +3,11 @@ name vs.core/prog--max-key--4
 source src/vs/core.vs
 span sha256:8b92e0f75c83b018c79f6ccf92c542253f241686800a044fe4f188408c76b191 81
 module fn fn.wasm sha256:4b7047963a250e570ba5c321df789424c8c565cd872df7c7ecf5794d8513e224 649 kind=1
-module meta meta.wasm sha256:9d8aadc9cb7417ced19e5a8a0d53cec5d734fb7bd9dbfa92359fadb534a48068 698 kind=0
 leaf fn 0 "vs.core/rt-call1"
 leaf fn 1 "vs.core/rt-num"
 leaf fn 2 "vs.core/num-gt"
-leaf meta 0 "vs.core/prog--max-key--4"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--max-key--4"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01k"
-leaf meta 10 "\x01x"
-leaf meta 11 "\x01y"
-leaf meta 12 "\x01z"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--max-key--3
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join t1 t2 t5] [:Join t5 t3 t4]] [:fn [[t0 t1 t2 t3] t4]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

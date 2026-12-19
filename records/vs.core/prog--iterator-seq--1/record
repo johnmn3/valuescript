@@ -3,7 +3,6 @@ name vs.core/prog--iterator-seq--1
 source src/vs/core.vs
 span sha256:d65d1dfb14c300dfefcf498051a80a04f2a4a156032d8df29e32bbcae1bb292d 347
 module fn fn.wasm sha256:5789cc940cd2961e2e18a6da8334079b6be86aa236e612bc07aaa09de73b5e3d 802 kind=1
-module meta meta.wasm sha256:7570651ee7adb961250eb90d39ae09f95a7125f73f41fc55f25564088a88c7ec 673 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/rt-map0"
@@ -17,23 +16,9 @@ leaf fn 9 "vs.core/prog-h-class-name"
 leaf fn 10 "vs.core/rt-scat"
 leaf fn 11 " cannot be cast to class java.util.Iterator"
 leaf fn 12 "java.lang.ClassCastException"
-leaf meta 0 "vs.core/prog--iterator-seq--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--iterator-seq--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01it"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-throwable
 type 1 [:fn [[[:any :call-any]] :none]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

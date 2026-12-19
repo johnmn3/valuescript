@@ -3,29 +3,9 @@ name vs.core/prog--apply--6
 source src/vs/core.vs
 span sha256:155dffebe856bcbb29e8dee915954078eb6cf3776b0942a36283ec230a21a43d 181
 module fn fn.wasm sha256:38657439e06456ea766ef9da70f81aebfd9ee174f4acf0323122800abd96da03 433 kind=1
-module meta meta.wasm sha256:d6b973db365215255d4863379351162a2639203be86bdfba7ae1f1ba5ff857b9 722 kind=0
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/rt-accpush"
 leaf fn 2 "vs.core/prog-h-hof-applyv"
-leaf meta 0 "vs.core/prog--apply--6"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--apply--6"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01p0"
-leaf meta 11 "\x01p1"
-leaf meta 12 "\x01p2"
-leaf meta 13 "\x01p3"
-leaf meta 14 "\x01c"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] t0 t1 t2 t3 [:any [:no-summary "vs.core/rt-seq-from"]]] [:any [:no-summary "vs.core/rt-nil"]]]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
 caps-path wasi:cli/stderr vs.core/prog--apply--6 vs.core/prog-h-hof-applyv vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
@@ -33,4 +13,4 @@ caps-path wasi:cli/stdout vs.core/prog--apply--6 vs.core/prog-h-hof-applyv vs.co
 caps-path wasi:io/streams vs.core/prog--apply--6 vs.core/prog-h-hof-applyv vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -1,5 +1,3 @@
-clojure.core/merge
-list
 nil?
 vs.core/num-add
 vs.core/num-band
@@ -8,11 +6,7 @@ vs.core/num-lt
 vs.core/num-mul
 vs.core/num-shr
 vs.core/num-sub
-vs.core/prog-h-def-meta!
 vs.core/rt-dbl-bits
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.jit-wasm/ir-get
 vs.jit-wasm/w9e-pow2
 vs.macros/cond-core

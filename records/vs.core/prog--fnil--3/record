@@ -4,26 +4,9 @@ source src/vs/core.vs
 span sha256:913be9214c55ff2b888dd49df0a8ff5e4d4d5c955dff2d38dfb230c41328fdde 93
 module fn fn.wasm sha256:fee8d560f2028795cd6b7e3bb106f44ee253d8230835bdb9c8c1e68d4d609586 418 kind=1
 module clo-40aac7590d91280d clo-40aac7590d91280d.wasm sha256:f1ef54152fdf50ecd16fd95410007a52fcf7c12d0ddeca28daa3a07aca3556c9 367 kind=1 cid=clo-40aac7590d91280d capc=3 argc=1
-module meta meta.wasm sha256:0f3c5b477bcdc62b5fd50117e5eab4de187e7d58d0831a76544b6b335cab8c94 680 kind=0
 leaf fn 0 "clo-40aac7590d91280d"
 leaf fn 1 "vs.core/rt-vfn"
 leaf clo-40aac7590d91280d 0 "vs.core/prog-h-fnil-call"
-leaf meta 0 "vs.core/prog--fnil--3"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--fnil--3"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01x"
-leaf meta 11 "\x01y"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Join t0 t1 t2]] [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] t0 t1] [:any [:no-summary "vs.core/rt-vfn"]]]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
 caps-path wasi:cli/stderr vs.core/prog--fnil--3 vs.core/prog-h-fnil-call vs.core/prog--apply--2 vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
@@ -31,4 +14,4 @@ caps-path wasi:cli/stdout vs.core/prog--fnil--3 vs.core/prog-h-fnil-call vs.core
 caps-path wasi:io/streams vs.core/prog--fnil--3 vs.core/prog-h-fnil-call vs.core/prog--apply--2 vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

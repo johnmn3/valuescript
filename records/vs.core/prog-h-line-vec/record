@@ -3,7 +3,6 @@ name vs.core/prog-h-line-vec
 source src/vs/core.vs
 span sha256:c55772e08bbe1f51121f0977857f46e618a5a6c77be27868b88efc79f5bec603 276
 module fn fn.wasm sha256:76c66581de23c4518c8eb57201bae8ae8d305f2a59736b8e5589b67d9185927b 2747 kind=1
-module meta meta.wasm sha256:8fba080a909d4ba1fe4d31c5df1eb8bc6da11e9ef31ea08c45f891f2cef8ac7d 690 kind=0
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "\x0a"
@@ -17,26 +16,10 @@ leaf fn 9 "vs.core/rt-ssub"
 leaf fn 10 "vs.core/rt-accpush"
 leaf fn 11 "vs.core/num-add"
 leaf fn 12 "vs.core/rt-accvec"
-leaf meta 0 "vs.core/prog-h-line-vec"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-line-vec"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01leaf"
-leaf meta 10 "\x01lo"
-leaf meta 11 "\x01end"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/line-range-eol
 inline vs.core/line-range-line
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-accvec"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

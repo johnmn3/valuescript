@@ -1,10 +1,8 @@
-clojure.core/merge
 form-count
 form-list?
 form-map?
 form-nth
 form-vector?
-list
 not
 reader-symbol?
 vs.analyzer/form-set?
@@ -16,10 +14,6 @@ vs.analyzer/tc-stop-head?
 vs.analyzer/zh-is?
 vs.analyzer/zh-mentions?
 vs.core/num-equals
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/or-core

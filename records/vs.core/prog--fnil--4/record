@@ -4,27 +4,9 @@ source src/vs/core.vs
 span sha256:ca3a1148224a1e8998e34bd0b5f1ea03e02bc0e4f6dffc59ac503098610df43c 95
 module fn fn.wasm sha256:8df7d84b288208517253e10990ddc9113e801a788361c13d68cba341251ff392 420 kind=1
 module clo-42106edfddfeebe1 clo-42106edfddfeebe1.wasm sha256:93ef6afb9fb44d854c649f45e3cd236802ed64df0c51bc20368c668cfa9b36a9 367 kind=1 cid=clo-42106edfddfeebe1 capc=4 argc=1
-module meta meta.wasm sha256:1466b369723a37c605a8db695374d5673345189dbc2e8c019ddff730b7fa719c 692 kind=0
 leaf fn 0 "clo-42106edfddfeebe1"
 leaf fn 1 "vs.core/rt-vfn"
 leaf clo-42106edfddfeebe1 0 "vs.core/prog-h-fnil-call"
-leaf meta 0 "vs.core/prog--fnil--4"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--fnil--4"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01x"
-leaf meta 11 "\x01y"
-leaf meta 12 "\x01z"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Join t0 t3 t4] [:Join t1 t2 t3]] [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] t0 t1 t2] [:any [:no-summary "vs.core/rt-vfn"]]]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
 caps-path wasi:cli/stderr vs.core/prog--fnil--4 vs.core/prog-h-fnil-call vs.core/prog--apply--2 vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
@@ -32,4 +14,4 @@ caps-path wasi:cli/stdout vs.core/prog--fnil--4 vs.core/prog-h-fnil-call vs.core
 caps-path wasi:io/streams vs.core/prog--fnil--4 vs.core/prog-h-fnil-call vs.core/prog--apply--2 vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

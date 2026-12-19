@@ -3,7 +3,6 @@ name vs.core/num-chain
 source src/vs/core.vs
 span sha256:b06d4d5a899d955a0b2eb213e723f5b0d65a6e3542df1c0a1508b9629e411246 209
 module fn fn.wasm sha256:17a4fc17b476c8024c4d615715d3e6db48bb5ecd8a3940db09eef991e6ee7bcb 5176 kind=1
-module meta meta.wasm sha256:5f3f107ec7d86e6002ea8a6e2644a3fdd27979b052a138451cb2d49a207a2592 660 kind=0
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/rt-seqat"
@@ -12,23 +11,8 @@ leaf fn 4 "vs.core/num-gt"
 leaf fn 5 "vs.core/num-le"
 leaf fn 6 "vs.core/num-ge"
 leaf fn 7 "vs.core/num-equals"
-leaf meta 0 "vs.core/num-chain"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01num-chain"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "\x01k"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/num-cmp2
 type 1 [:all [t0 t1] [[:Counted t0]] [:fn [[t0 t1] :boolean]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

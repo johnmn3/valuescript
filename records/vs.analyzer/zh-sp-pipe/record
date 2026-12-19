@@ -3,7 +3,6 @@ name vs.analyzer/zh-sp-pipe
 source src/vs/analyzer.vs
 span sha256:9de16edc3774a210c5ce7818edc47e6e8c76c22a7b8d825b784d7ef6962d2678 2367
 module fn fn.wasm sha256:51333077d6dcf59088c264067975d7cc124dfd89bd9aecc8db34fd1e09dd206c 11092 kind=1
-module meta meta.wasm sha256:572a0472938e5add927dd7c1be8c7d7e1e7ad667dd55143e5f673de2e0f2f53b 688 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "take"
@@ -48,22 +47,6 @@ leaf fn 40 "hash-set"
 leaf fn 41 "clojure.core"
 leaf fn 42 "vs.analyzer/accumulator-1"
 leaf fn 43 "vs.analyzer/accumulator-3"
-leaf meta 0 "vs.analyzer/zh-sp-pipe"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01zh-sp-pipe"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01locals"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/zh-sp-comb
 inline vs.analyzer/zh-sp-comb-multi?
 inline vs.analyzer/zh-sp-h
@@ -76,9 +59,9 @@ inline vs.analyzer/zh-sp-pipe-or-src
 inline vs.analyzer/zh-sp-use!
 inline vs.analyzer/zh-sp-walked
 inline vs.analyzer/zh-sym
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] [:or :nil t1]]]]
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] [:or :nil t1]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/zh-sp-pipe vs.analyzer/zh-sp-use! vs.analyzer/zh-sp-emit! vs.analyzer/f1-note-def! vs.analyzer/f1-on? System/getenv
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

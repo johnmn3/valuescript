@@ -3,7 +3,6 @@ name vs.core/prog-h-takedrop-finite
 source src/vs/core.vs
 span sha256:efe4de344b8052c7f4aefdf29efaa5ecba4cb1c9c5b765799635cb2255199bb2 672
 module fn fn.wasm sha256:6038a64633a08738d2255d11ebf44970af4381fe08ae8c5ad110e08dbc350800 5634 kind=1
-module meta meta.wasm sha256:74b779ca864557880ecfbf5ae3705dfc0d9dbbd4ebe1ed295c0a037d77e2805f 703 kind=0
 leaf fn 0 "vs.core/rt-idx"
 leaf fn 1 "vs.core/rt-lazy?"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -27,25 +26,9 @@ leaf fn 19 "vs.core/num-lt"
 leaf fn 20 "vs.core/rt-seqat"
 leaf fn 21 "vs.core/rt-accpush"
 leaf fn 22 "vs.core/rt-seq-from"
-leaf meta 0 "vs.core/prog-h-takedrop-finite"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-takedrop-finite"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nn"
-leaf meta 10 "\x01c"
-leaf meta 11 "\x01drop?"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-lzdrop
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-idx"]] [:any [:no-summary "vs.core/rt-lzv"]] [:or :boolean :nil]] [:any [:no-summary "vs.core/rt-list0"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

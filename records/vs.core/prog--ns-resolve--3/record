@@ -3,7 +3,6 @@ name vs.core/prog--ns-resolve--3
 source src/vs/core.vs
 span sha256:093cc7369f031d1ac678890632605640d81a4d5dd6ab35a52f1f49bf35492beb 68
 module fn fn.wasm sha256:1d85f1897f56de0f90e26f57e3e9ecde9e93cda558cdc37b0a50b32ec879e418 1012 kind=1
-module meta meta.wasm sha256:58ee17053e5ecded6267545f3c01bb317e1fc028e0146696bbad7440b2d038c2 696 kind=0
 leaf fn 0 "vs.core/prog--the-ns--1"
 leaf fn 1 "vs.core/rt-ns-name"
 leaf fn 2 "vs.core/rt-nil?"
@@ -15,25 +14,9 @@ leaf fn 7 "vs.core/rt-var?"
 leaf fn 8 "resolve"
 leaf fn 9 "vs.core/admit-var!"
 leaf fn 10 "vs.core/prog-h-cast-error"
-leaf meta 0 "vs.core/prog--ns-resolve--3"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--ns-resolve--3"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01env"
-leaf meta 11 "\x01sym"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ns-resolve
 type 1 [:all [t0] [] [:fn [[t0 [:any :recursive-type] [:any [:no-summary "vs.core/rt-struct-shape"]]] [:any [:no-summary "vs.core/rt-nil"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

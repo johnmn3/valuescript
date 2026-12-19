@@ -3,23 +3,9 @@ name vs.core/prog--sorted-map--0
 source src/vs/core.vs
 span sha256:7b56a2bf763ba147aee2a4de47f131351b3a23def0b28ee852777eba1fddf004 54
 module fn fn.wasm sha256:20a01c393e013d8e3cd77fc76f15f14a62fecbaafc21a091fddad78004acee61 351 kind=1
-module meta meta.wasm sha256:d1beab2d923aa15abdc83379f58cd7c2b5335398a7a7eab1fe141a6ff774125a 652 kind=0
 leaf fn 0 "vs.core/rt-sorted-map0"
-leaf meta 0 "vs.core/prog--sorted-map--0"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--sorted-map--0"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-sorted-map0"]]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

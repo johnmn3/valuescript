@@ -3,23 +3,8 @@ name vs.core/prog--float?--1
 source src/vs/core.vs
 span sha256:be67ce4fb3e7c6b204db2644ee31d3821c1c5cfeac8ee8e3a9c75ddbcdb11d64 48
 module fn fn.wasm sha256:0920a0c7cc70b800ae05aa09c25dbebc07388c30c75f46e3757af07b8a8bb9c8 348 kind=1
-module meta meta.wasm sha256:b2295eea41ab48e8e014ef97ba72485f4d8e8a3be6ff3db83ea66fec8fd84b0c 660 kind=0
 leaf fn 0 "vs.core/rt-float?"
-leaf meta 0 "vs.core/prog--float?--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--float?--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-float?"]]]]]
 caps
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

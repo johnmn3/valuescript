@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-emit-rung-dbl-door
 source src/vs/jit_wasm.vs
 span sha256:8fc1358b8d034075e094aeb973fd31a785bd02a1fa294cfb4b755301b5319044 908
 module fn fn.wasm sha256:d26761cf03a3dfb4993f8185cadf5a6725a7ea6c8613db7d2d6a83f6a478b035 1477 kind=1
-module meta meta.wasm sha256:27fa304fc6d62120394ecf0d16634676fa578334449cb320785716718bb2f36d 707 kind=0
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.core/num-add"
 leaf fn 2 "vs.core/num-double"
@@ -24,22 +23,6 @@ leaf fn 16 "vs.jit.wasm-builder/local-get"
 leaf fn 17 "vs.jit-wasm/wu-fi-d1"
 leaf fn 18 "vs.jit-wasm/w5-emit-dcall"
 leaf fn 19 "vs.jit.wasm-builder/wasm-buffer-end"
-leaf meta 0 "vs.jit-wasm/w5-emit-rung-dbl-door"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-rung-dbl-door"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01a"
-leaf meta 11 "\x01env"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-mmap-scratch
 inline vs.jit-wasm/w5-op
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
@@ -47,4 +30,4 @@ caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-emit-rung-dbl-door vs.jit-wasm/w5-emit-as-boxed vs.jit-wasm/w5-nilbool-kind vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

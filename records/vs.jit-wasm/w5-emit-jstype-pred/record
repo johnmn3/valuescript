@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-jstype-pred
 source src/vs/jit_wasm.vs
 span sha256:03a6040480a6399beca415eb9d01ad574fe6a141184ff23a9cff05b30967fce4 1127
-module fn fn.wasm sha256:ed7462b4ae951a76db82214eb8e9a600b55d1128ab49dc1303b732e4480d6e62 5311 kind=1
+module fn fn.wasm sha256:35e18272dff85d2a68ab6775a766e3749bc689d7f04ba1a66e733902130ca647 5274 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-eq-emit-bad?"
@@ -32,7 +32,6 @@ inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-emit-jstype-host-leg
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:or :nil [:tuple :long]] [:or :boolean :nil]] :long]]]
-typed 0 any,any,any,any,any>long fn$t0
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

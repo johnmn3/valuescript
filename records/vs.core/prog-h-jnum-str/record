@@ -3,7 +3,6 @@ name vs.core/prog-h-jnum-str
 source src/vs/core.vs
 span sha256:6cba0d036dd80c9a3f205601d9438914869a6045aab1612ff3d8ec94a6e1160c 314
 module fn fn.wasm sha256:f366493b026993495c5bbd0b536570722ab0dd4588956e59cf57a73ae326cd03 2628 kind=1
-module meta meta.wasm sha256:e2c50463b23408523f07adf6ad4c99bae109ccf18737e8d1a971f01d39191057 660 kind=0
 leaf fn 0 "vs.core/rt-nkind"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -18,23 +17,9 @@ leaf fn 10 "vs.core/rt-scat"
 leaf fn 11 "vs.core/num-lt"
 leaf fn 12 "vs.core/num-sub"
 leaf fn 13 "vs.core/rt-dbl-bits"
-leaf meta 0 "vs.core/prog-h-jnum-str"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-jnum-str"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/num-float?
 type 1 [:all [t0 t1 t2] [[:Arith :sub :long t0 t1] [:Join t1 t0 t2]] [:fn [[t0] [:any [:no-summary "vs.core/rt-str1"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

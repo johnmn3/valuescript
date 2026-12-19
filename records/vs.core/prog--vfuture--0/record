@@ -3,7 +3,6 @@ name vs.core/prog--vfuture--0
 source src/vs/core.vs
 span sha256:5ba39e24c5fc5166a3c9f03f711baabc2cb7dfb0b0a591dd382b0c8ca89ceac5 416
 module fn fn.wasm sha256:e39de670769225c25c647982543eefd3ef0914b5a02877af854b313a65497171 1129 kind=1
-module meta meta.wasm sha256:a75ec6369f0de8a34d3cdb7afbb9e877c3522e5c834debdf77e686b986eecae4 646 kind=0
 leaf fn 0 "vs.core/prog-h-mesh-active?"
 leaf fn 1 "vs.core/prog-h-signal-new"
 leaf fn 2 "vs.core/num-lt"
@@ -16,22 +15,9 @@ leaf fn 8 "vs.core/rt-nil"
 leaf fn 9 "vs.core/rt-volatile-new"
 leaf fn 10 "\x02:thunk"
 leaf fn 11 "\x02:slot"
-leaf meta 0 "vs.core/prog--vfuture--0"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--vfuture--0"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-vfuture-new
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-passoc"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

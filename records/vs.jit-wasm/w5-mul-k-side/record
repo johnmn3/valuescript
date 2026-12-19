@@ -2,20 +2,19 @@ vs-record 1
 name vs.jit-wasm/w5-mul-k-side
 source src/vs/jit_wasm.vs
 span sha256:2508db719440eeb5a2285e08a0358358b32231cd891d40c4c78b74724746b057 283
-module fn fn.wasm sha256:2b10da77b7111e25aaecdb00665e2a2f18e03cac6b16dff5b1401c51636f7d58 2894 kind=1
+module fn fn.wasm sha256:ac3a02d9a0ad6c6983fdb581b0ca34f075bc9747d1db14108c9995a32dba37ad 2853 kind=1
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "args"
 leaf fn 3 "vs.jit-wasm/ir-get"
 leaf fn 4 "kind"
 leaf fn 5 "value"
-leaf fn 6 "vs.core/rt-dbl-bits"
-leaf fn 7 "vs.core/num-ge"
-leaf fn 8 "vs.core/num-le"
+leaf fn 6 "vs.core/num-ge"
+leaf fn 7 "vs.core/num-le"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-lit-i32?
 type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] t1 t2] :long]]]
 typed 0 any,any,any>long fn$t0
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

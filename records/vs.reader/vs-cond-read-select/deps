@@ -1,6 +1,4 @@
-clojure.core/merge
 deref
-list
 name
 not
 reader-keyword?
@@ -8,11 +6,7 @@ reset!
 vs.core/num-add
 vs.core/num-band
 vs.core/num-equals
-vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core

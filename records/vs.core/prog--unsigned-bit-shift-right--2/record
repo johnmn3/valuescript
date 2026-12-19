@@ -3,7 +3,6 @@ name vs.core/prog--unsigned-bit-shift-right--2
 source src/vs/core.vs
 span sha256:c724800c9b8c03ac7ceb4ece4bcb0dfce0d549855cacffc81fbfdf6405903520 188
 module fn fn.wasm sha256:a37c8e382451c5928f4b2eb4542e195919cdb7d8fcaee23fd8d8515f67eb900f 2189 kind=1
-module meta meta.wasm sha256:5f6a61870578a8d27eea4a9a50c9233012d68ecd2d919759d366a457396a1fcd 708 kind=0
 leaf fn 0 "vs.core/rt-bigint?"
 leaf fn 1 "java.lang.IllegalArgumentException"
 leaf fn 2 "bit operation not supported for: "
@@ -18,24 +17,9 @@ leaf fn 10 "vs.core/rt-nil?"
 leaf fn 11 "java.lang.NullPointerException"
 leaf fn 12 "vs.core/rt-nil"
 leaf fn 13 "vs.core/num-bnot"
-leaf meta 0 "vs.core/prog--unsigned-bit-shift-right--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--unsigned-bit-shift-right--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01n"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-bit-num
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

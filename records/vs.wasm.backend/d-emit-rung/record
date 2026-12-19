@@ -2,60 +2,55 @@ vs-record 1
 name vs.wasm.backend/d-emit-rung
 source src/vs/wasm/backend.vs
 span sha256:5482f3a1d93c5aa8ba8217762cab96c91dd95ff40471d455de2484a5c688a022 1960
-module fn fn.wasm sha256:2c91b24ac9bba379009518625d50d573e2bc598c43b043672947bb06effde12b 14111 kind=1
+module fn fn.wasm sha256:6062220cb2fbc5f00235ab173d843dc230c2b20697420f087e49649424013602 14418 kind=1
 module meta meta.wasm sha256:cd89b64412a30cadba3c004a643fec656bf1744bf0db3ab637721319ebd096a1 887 kind=0
 leaf fn 0 "vs.jit-wasm/w5-rung-mt"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "\x01wasm\x00i64-extend-i32-s"
-leaf fn 4 "value"
-leaf fn 5 "vs.jit-wasm/ir-get"
-leaf fn 6 "vs.core/num-ge"
-leaf fn 7 "vs.core/num-lt"
-leaf fn 8 "vs.core/num-bnot"
-leaf fn 9 "\x01wasm\x00bit-xor"
-leaf fn 10 "vs.compiler-utils/dsl-list3"
-leaf fn 11 "vs.compiler-utils/dsl-list2"
-leaf fn 12 "vs.compiler-utils/form-nth"
-leaf fn 13 "vs.jit-wasm/w5-rung-local-index"
-leaf fn 14 "l"
-leaf fn 15 "str"
-leaf fn 16 "vs.reader-host/sym"
-leaf fn 17 "vs.wasm.backend/d-rung-call"
-leaf fn 18 "vs.jit-wasm/w5-charcode-dispatch-str?"
-leaf fn 19 "else"
-leaf fn 20 "vs.wasm.backend/d-rung-charcode"
-leaf fn 21 "\x01wasm\x00if"
-leaf fn 22 "\x02:-"
-leaf fn 23 "vs.jit-wasm/w6-valtype"
-leaf fn 24 "\x02:i32"
-leaf fn 25 "\x02:f64"
-leaf fn 26 "\x02:i64"
-leaf fn 27 "\x02:f32"
-leaf fn 28 "valtype "
-leaf fn 29 "vs.wasm.backend/gap-mode"
-leaf fn 30 "lookup-value"
-leaf fn 31 "deref"
-leaf fn 32 "vs.jit.runtime-abi/uni-frame-env-mode"
-leaf fn 33 "UNI-GAP"
-leaf fn 34 "println"
-leaf fn 35 "vs.jit-wasm/emit-gap"
-leaf fn 36 "\x02:dsl-gap"
-leaf fn 37 "vs.core/rt-kvmap-own"
-leaf fn 38 "throw-error"
-leaf fn 39 "test"
-leaf fn 40 "vs.wasm.backend/d-emit-test"
-leaf fn 41 "then"
-leaf fn 42 "vs.jit-wasm/w5-rung-noret?"
-leaf fn 43 "vs.wasm.backend/d-rung-noret"
-leaf fn 44 "vs.wasm.backend/d-emit-rung"
-leaf fn 45 "vs.wasm.backend/d-rung-boxed-long"
-leaf fn 46 "vs.compiler-utils/dsl-list6"
-leaf fn 47 "vs.wasm.backend/d-rung-let"
-leaf fn 48 "vs.wasm.backend/d-emit-loop-at"
-leaf fn 49 "vs.compiler-utils/pair-form"
-leaf fn 50 "w5-emit-rung: a node the rung does not carry"
-leaf fn 51 "w5-emit-rung: the operand's class is not the target's"
+leaf fn 4 "vs.core/num-ge"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.core/num-bnot"
+leaf fn 7 "\x01wasm\x00bit-xor"
+leaf fn 8 "vs.compiler-utils/dsl-list3"
+leaf fn 9 "vs.compiler-utils/dsl-list2"
+leaf fn 10 "vs.compiler-utils/form-nth"
+leaf fn 11 "vs.jit-wasm/w5-rung-local-index"
+leaf fn 12 "l"
+leaf fn 13 "str"
+leaf fn 14 "vs.reader-host/sym"
+leaf fn 15 "vs.wasm.backend/d-rung-call"
+leaf fn 16 "vs.jit-wasm/w5-charcode-dispatch-str?"
+leaf fn 17 "vs.wasm.backend/d-rung-charcode"
+leaf fn 18 "\x01wasm\x00if"
+leaf fn 19 "\x02:-"
+leaf fn 20 "vs.jit-wasm/w6-valtype"
+leaf fn 21 "\x02:i32"
+leaf fn 22 "\x02:f64"
+leaf fn 23 "\x02:i64"
+leaf fn 24 "\x02:f32"
+leaf fn 25 "valtype "
+leaf fn 26 "vs.wasm.backend/gap-mode"
+leaf fn 27 "lookup-value"
+leaf fn 28 "deref"
+leaf fn 29 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 30 "UNI-GAP"
+leaf fn 31 "println"
+leaf fn 32 "vs.jit-wasm/emit-gap"
+leaf fn 33 "\x02:dsl-gap"
+leaf fn 34 "vs.core/rt-kvmap-own"
+leaf fn 35 "throw-error"
+leaf fn 36 "vs.wasm.backend/d-emit-test"
+leaf fn 37 "vs.jit-wasm/w5-rung-noret?"
+leaf fn 38 "vs.wasm.backend/d-rung-noret"
+leaf fn 39 "vs.wasm.backend/d-emit-rung"
+leaf fn 40 "vs.wasm.backend/d-rung-boxed-long"
+leaf fn 41 "vs.compiler-utils/dsl-list6"
+leaf fn 42 "vs.wasm.backend/d-rung-let"
+leaf fn 43 "vs.wasm.backend/d-emit-loop-at"
+leaf fn 44 "vs.compiler-utils/pair-form"
+leaf fn 45 "w5-emit-rung: a node the rung does not carry"
+leaf fn 46 "w5-emit-rung: the operand's class is not the target's"
 leaf meta 0 "vs.wasm.backend/d-emit-rung"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "\x02:ns"
@@ -76,18 +71,13 @@ leaf meta 16 "list"
 leaf meta 17 "zipmap"
 leaf meta 18 "merge"
 leaf meta 19 "vs.core/prog-h-def-meta!"
-inline vs.jit-wasm/ir-if-else
-inline vs.jit-wasm/ir-if-test
-inline vs.jit-wasm/ir-if-then
-inline vs.jit-wasm/ir-lit-int
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/int-form
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/vt-kw
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :long] [:any [:no-summary "vs.core/rt-flist2"]]]]]
-caps wasi:cli/environment
-caps-path wasi:cli/environment vs.wasm.backend/d-emit-rung vs.jit-wasm/w5-rung-mt vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :long] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
+caps
 cons alloc
-layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+layout value collection
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -7,7 +7,6 @@ module clo-0d0c6215a179ce32 clo-0d0c6215a179ce32.wasm sha256:f265371a7e4e8b7d073
 module clo-ef077e5a4595bc5a clo-ef077e5a4595bc5a.wasm sha256:27f8ef50c07dd474c6e4471113cc0bc03049625af3db6bf4074d6a6ac4253eca 1064 kind=1 cid=clo-ef077e5a4595bc5a capc=2 argc=2
 module clo-446ae0fb74f6b023 clo-446ae0fb74f6b023.wasm sha256:0a04d5dabe2b64df7d6a2f01780ae1e518335dbf9147a50bd9187f4c626c7f42 1015 kind=1 cid=clo-446ae0fb74f6b023 capc=2 argc=2
 module clo-371a77e794a4179d clo-371a77e794a4179d.wasm sha256:0a04d5dabe2b64df7d6a2f01780ae1e518335dbf9147a50bd9187f4c626c7f42 1015 kind=1 cid=clo-371a77e794a4179d capc=2 argc=2
-module meta meta.wasm sha256:b1b031db87a3c6006a5947104e213a12a4e5626b818333a012c8e564f9d3e60e 684 kind=0
 leaf fn 0 "string?"
 leaf fn 1 "vs.analyzer/ty-var?"
 leaf fn 2 "get"
@@ -93,22 +92,6 @@ leaf clo-371a77e794a4179d 2 "vs.core/num-equals"
 leaf clo-371a77e794a4179d 3 " "
 leaf clo-371a77e794a4179d 4 "vs.analyzer/ty-print"
 leaf clo-371a77e794a4179d 5 "str"
-leaf meta 0 "vs.analyzer/ty-print"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-print"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01t"
-leaf meta 10 "\x01ren"
-leaf meta 11 "\x01qmark"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-print-strs
 inline vs.analyzer/ty-ren-of
 inline vs.analyzer/ty-sort-texts
@@ -116,4 +99,4 @@ type 1 [:fn [[:string :nil [:or :boolean :nil]] :string]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

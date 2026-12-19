@@ -3,7 +3,6 @@ name vs.analyzer/lu-note-def!
 source src/vs/analyzer.vs
 span sha256:803c32424afff2c5efea571408b956b89c29bfa805c6ac27c268fce17cd8a6fb 313
 module fn fn.wasm sha256:e6fcdc8d990107fdab2963a7b7c0633a3b59597ea07359844b87684276fc24ca 6223 kind=1
-module meta meta.wasm sha256:f6114f44d27d035661ad3b9881d628d76cca0722ba3d54841a3fe4e6bb610370 714 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -25,28 +24,11 @@ leaf fn 17 "vs.core/num-sub"
 leaf fn 18 "vs.core/num-lt"
 leaf fn 19 "vs.core/rt-lng-bits"
 leaf fn 20 "vs.analyzer/lu-note-noret!"
-leaf meta 0 "vs.analyzer/lu-note-def!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01lu-note-def!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01qualified"
-leaf meta 10 "\x01init"
-leaf meta 11 "\x01ns"
-leaf meta 12 "\x01scope"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/fn-form?
 inline vs.analyzer/lu-add-fresh!
 inline vs.analyzer/lu-fresh-name?
-type 1 [:all [t0] [] [:fn [[:string [:any [:no-summary "form-nth"]] [:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] :nil]]]
+type 1 [:all [t0 t1] [] [:fn [[:string [:any [:no-summary "form-nth"]] [:or :nil t0] [:or :nil t1]] :nil]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

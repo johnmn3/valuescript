@@ -5,7 +5,6 @@ span sha256:818bfaf9cbc8fe70cd636d0a290aeadfceff97af07405251731259f09afbf1d1 417
 module fn fn.wasm sha256:81af1c898b4ad9b10eeb0a2f3d967fc9704940197f142d7878f4cca76478ea7d 579 kind=1
 module clo-c77cad35a2b18e6b clo-c77cad35a2b18e6b.wasm sha256:8ffc4a2c8ca91ca9cdb9e58771c1435670c2db4f76cd5d9fda9b848ad903912b 930 kind=1 cid=clo-c77cad35a2b18e6b capc=1 argc=0
 module clo-15c2f24c54ef70c8 clo-15c2f24c54ef70c8.wasm sha256:eb338610ffd923e790ccf22a94e207e678ea3f1e85dfe47917a1f4c2a5ec5129 510 kind=1 cid=clo-15c2f24c54ef70c8 capc=0 argc=1
-module meta meta.wasm sha256:006f7affcfcc46847c995e4981064b4045275b1b8e57f8470c48628f5672322a 680 kind=0
 leaf fn 0 "vs.analyzer/cost-minting?"
 leaf fn 1 "clo-c77cad35a2b18e6b"
 leaf fn 2 "clo-15c2f24c54ef70c8"
@@ -27,22 +26,8 @@ leaf clo-c77cad35a2b18e6b 13 "reset!"
 leaf clo-15c2f24c54ef70c8 0 "java.lang.Throwable"
 leaf clo-15c2f24c54ef70c8 1 "vs.core/prog-h-catch?"
 leaf clo-15c2f24c54ef70c8 2 "throw-error"
-leaf meta 0 "vs.analyzer/caps-record-note!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01caps-record-note!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01qualified"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[:string] :nil]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

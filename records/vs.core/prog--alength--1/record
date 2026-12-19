@@ -3,7 +3,6 @@ name vs.core/prog--alength--1
 source src/vs/core.vs
 span sha256:9d9bb5f84e163844e677efbb9adabfbbff22868c9035a161520eeb34bf713f8d 81
 module fn fn.wasm sha256:dc5004668607d5cfdf2160d100228ace09b846b40be2747993306c088264a668 672 kind=1
-module meta meta.wasm sha256:35da13cf75f5e4ef9cb07e58138dd44921c34282dd90d4658eb7051859f485ff 662 kind=0
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"
 leaf fn 2 "vs.core/rt-atom-meta-get"
@@ -11,23 +10,9 @@ leaf fn 3 "array"
 leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "n"
 leaf fn 6 "alength"
-leaf meta 0 "vs.core/prog--alength--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--alength--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ea-alength
 inline vs.core/prog-h-ea?
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-atom-meta-get"]]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,7 +3,6 @@ name vs.core/prog--deliver--2
 source src/vs/core.vs
 span sha256:83bae553717555220f5c32eaf33c9b25d5ab0cf52fe6850127a9d846bbd413cb 194
 module fn fn.wasm sha256:9f31ff25736a84562c1ecc5aeac15daeefaee75f3fba29aca102ff3462a4d25d 1096 kind=1
-module meta meta.wasm sha256:aaf4494a0adea27fb35f5b9d3d158e497c6a6d8c180f6d49e0adebbff4c321f0 674 kind=0
 leaf fn 0 "vs.core/rt-vfn?"
 leaf fn 1 "vs.core/rt-clo?"
 leaf fn 2 "vs.core/prog-h-promise-cap"
@@ -13,24 +12,9 @@ leaf fn 5 "vs.core/rt-fn?"
 leaf fn 6 "vs.core/rt-call1"
 leaf fn 7 "vs.core/prog-h-cast-error"
 leaf fn 8 "vs.core/prog-h-promise-deliver"
-leaf meta 0 "vs.core/prog--deliver--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--deliver--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01p"
-leaf meta 10 "\x01v"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-promise-cell
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-call1"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

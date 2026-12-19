@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-let-env
 source src/vs/jit_wasm.vs
 span sha256:2a4c75ac2efb89be29e10a435f51a9e9eb3e3e5223e30559100eed2f5de5da0a 395
 module fn fn.wasm sha256:54f81e0ee3482028055eb6ea1bdb0918dfd474fc56365e2c02b1a4fea9fef55b 5541 kind=1
-module meta meta.wasm sha256:a2281a390aacad8f2854120da68c4a84df12b53e84f49edc5426c53370d3302e 675 kind=0
 leaf fn 0 "bindings"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -19,21 +18,6 @@ leaf fn 11 "ir-type-key"
 leaf fn 12 "get-type-name"
 leaf fn 13 "vs.core/num-sub"
 leaf fn 14 "vs.core/num-lt"
-leaf meta 0 "vs.jit-wasm/w5-let-env"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-let-env"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "\x01env"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/bind-init
 inline vs.jit-wasm/ir-bind-slot
 inline vs.jit-wasm/nbinds
@@ -43,4 +27,4 @@ type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

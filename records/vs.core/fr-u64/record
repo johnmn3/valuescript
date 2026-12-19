@@ -3,27 +3,11 @@ name vs.core/fr-u64
 source src/vs/core.vs
 span sha256:e7f0d108aa5bde95db971d88fbd82cbae3656e03fae56029dd361ee05a643329 144
 module fn fn.wasm sha256:d385f1772e9ef144e0e6cfed03629e86307b9edc8b611c6bf2af56c5cdd23053 613 kind=1
-module meta meta.wasm sha256:d44c830f8f01c56da3d5190ee54767b7a79a6a16cb8688582ea4f30dd34cfa90 656 kind=0
 leaf fn 0 "vs.core/num-mul"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-add"
 leaf fn 3 "vs.core/rt-str-byte-at"
-leaf meta 0 "vs.core/fr-u64"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01fr-u64"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "\x01off"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Arith :add t1 :long t2]] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-str-byte-at"]]]]]
 caps
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

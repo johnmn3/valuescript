@@ -3,7 +3,6 @@ name vs.analyzer/cljs-reserved-route
 source src/vs/analyzer.vs
 span sha256:f76b2d9222f98e3ad9b61791133e2b57785953f7e1fb395d18f60758c4774e7c 276
 module fn fn.wasm sha256:20387ed1467ddf6010f121673369c428287c97c6ce4ebb05df4260209acc12b1 4171 kind=1
-module meta meta.wasm sha256:be437b4afc3bde78f9b647d050b79ac080f4c653f44ef5316e6831ddca8eaf96 692 kind=0
 leaf fn 0 "vs.analyzer/cljs-dialect"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -20,21 +19,6 @@ leaf fn 12 "syntax-quote"
 leaf fn 13 "vs.analyzer/reserved-name-message"
 leaf fn 14 "--cljs"
 leaf fn 15 "str"
-leaf meta 0 "vs.analyzer/cljs-reserved-route"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cljs-reserved-route"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ns"
-leaf meta 10 "\x01full"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/cljs-lowering?
 inline vs.analyzer/cljs-reserved-in?
 inline vs.analyzer/cljs-slash-at
@@ -42,4 +26,4 @@ type 1 [:all [t0] [] [:fn [[t0 :string] :string]]]
 caps
 cons alloc
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

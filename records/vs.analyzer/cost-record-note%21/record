@@ -5,7 +5,6 @@ span sha256:b307b79f1eadbaad121244151557246b6fa37057e73bac7ebcea6abdd5dfe8af 116
 module fn fn.wasm sha256:3b5df4c70f479505daa2016bab8a0a467dfffc23a9f4d25e93c2e2c49bacb97e 4306 kind=1
 module clo-4e961ebff638cbc8 clo-4e961ebff638cbc8.wasm sha256:5e5c957967c1b0bfb9bb140836cb23af4c24224d0c76d364515d7d5ad79f84ab 357 kind=1 cid=clo-4e961ebff638cbc8 capc=2 argc=0
 module clo-08ddaa6fcba25d63 clo-08ddaa6fcba25d63.wasm sha256:fdc4042c057ebf974204b5b004da1a63138debef8d66b69c3d8ed951c6ff4fd8 510 kind=1 cid=clo-08ddaa6fcba25d63 capc=0 argc=1
-module meta meta.wasm sha256:6035a2bb3fd33310e5db788d40152b6f5ac78d2c00518a9d9dbc838be8dc58bb 739 kind=0
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "vs.analyzer/ty-memo"
 leaf fn 2 "lookup-value"
@@ -41,32 +40,14 @@ leaf clo-4e961ebff638cbc8 0 "vs.analyzer/cost-core-of"
 leaf clo-08ddaa6fcba25d63 0 "java.lang.Throwable"
 leaf clo-08ddaa6fcba25d63 1 "vs.core/prog-h-catch?"
 leaf clo-08ddaa6fcba25d63 2 "throw-error"
-leaf meta 0 "vs.analyzer/cost-record-note!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cost-record-note!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01qualified"
-leaf meta 10 "\x01dnode"
-leaf meta 11 "\x01init"
-leaf meta 12 "\x01ns"
-leaf meta 13 "\x01cert"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/cost-minting?
 inline vs.analyzer/cost-note-cert!
 inline vs.analyzer/cost-record-wanted?
 inline vs.analyzer/ty-on?
 inline vs.analyzer/user-def-meta?
-type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted t3] [:Counted t4] [:Join [:tuple t3] [:vec [:any [:no-summary "vs.core/rt-text-subs3"]]] t5] [:Seqable t5 t4]] [:fn [[:string t0 t1 [:or :nil t2] [:or :nil t3]] :nil]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Join [:tuple :keyword t0 [:vec [:tuple [:any [:interop "slot"]] [:any [:interop "name"]] :nil]] [:any :ambiguous]] :nil t5] [:Join t5 :nil t6]] [:fn [[t0 t1 t2 [:or :nil t3] [:or :nil t4]] :nil]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/cost-record-note! vs.analyzer/ty-on? vs.analyzer/ty-env-on? System/getenv
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

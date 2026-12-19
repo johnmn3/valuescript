@@ -3,7 +3,6 @@ name vs.core/prog--clear-agent-errors--1
 source src/vs/core.vs
 span sha256:2ae39eb035ab356caa9ebc4e29c9c177aa6203a02d602ee387275fd9f0a91536 107
 module fn fn.wasm sha256:916a3783630bb1e185f98a0ead34e08e0e9cb12605e4c310f0b55a7087158b7c 867 kind=1
-module meta meta.wasm sha256:183e44df3c0e1a7f053e282b69e7432984a94a95adf3899990fa6e5b5f2d206e 684 kind=0
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"
 leaf fn 2 "vs.core/rt-atom-meta-get"
@@ -13,20 +12,6 @@ leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "vs.core/prog-h-cast-error"
 leaf fn 7 "js/kr.runtime_deref"
 leaf fn 8 "vs.core/prog-h-agent-restart"
-leaf meta 0 "vs.core/prog--clear-agent-errors--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--clear-agent-errors--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-agent-cast
 type 1 [:fn [[[:any :call-any]] [:any :call-any]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
@@ -35,4 +20,4 @@ caps-path wasi:cli/stdout vs.core/prog--clear-agent-errors--1 vs.core/prog-h-age
 caps-path wasi:io/streams vs.core/prog--clear-agent-errors--1 vs.core/prog-h-agent-restart vs.core/prog-h-atom-meta-assoc! vs.core/prog-h-atom-meta-swap! vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

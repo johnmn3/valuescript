@@ -3,7 +3,6 @@ name vs.core/prog--coll?--1
 source src/vs/core.vs
 span sha256:40548da921499250bf5107e1ee2fbc45a5012b5f654f1417e497f97db32c9a14 188
 module fn fn.wasm sha256:ab552be9aa84d39e8c9e0d9166536a05f69a2522f434860a0177ab15b26da229 2316 kind=1
-module meta meta.wasm sha256:e95a299ddf6b581fe49cf0224ad8adfc07ca3f5620acd4a03097bb526e378a5b 658 kind=0
 leaf fn 0 "clojure.lang.IPersistentCollection"
 leaf fn 1 "vs.core/prog-h-implements?"
 leaf fn 2 "vs.core/line-view?"
@@ -19,23 +18,9 @@ leaf fn 11 "vs.core/rt-klist?"
 leaf fn 12 "vs.core/rt-lazy?"
 leaf fn 13 "vs.core/line-range?"
 leaf fn 14 "vs.core/prog-h-coll-map?"
-leaf meta 0 "vs.core/prog--coll?--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--coll?--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-pred-seq?
 inline vs.core/prog-h-pred-uvec?
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-rec-struct?"]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

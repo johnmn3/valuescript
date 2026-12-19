@@ -1,12 +1,6 @@
-clojure.core/merge
-list
 nil?
 vs.core/cons-cell
 vs.core/node-seq
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.core/vs-first
 vs.core/vs-next
 vs.core/vs-seq

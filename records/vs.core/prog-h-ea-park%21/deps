@@ -1,17 +1,11 @@
-clojure.core/merge
 js/kr.runtime_cas_BANG
 js/kr.runtime_deref
-list
 vs.core/num-equals
-vs.core/prog-h-def-meta!
 vs.core/prog-h-ea-bump!
 vs.core/prog-h-ea-parked
 vs.core/prog-h-ea-wake-all!
 vs.core/rt-atom-meta-get
-vs.core/rt-kvmap-own
 vs.core/rt-nil
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.core/rt-vconj
 vs.core/rt-vcount
 vs.core/task-queue-micro!

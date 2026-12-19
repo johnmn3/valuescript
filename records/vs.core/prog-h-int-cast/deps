@@ -1,15 +1,8 @@
-clojure.core/merge
-list
 vs.core/num-gt
 vs.core/num-lt
 vs.core/prog-h-cast-error
-vs.core/prog-h-def-meta!
 vs.core/prog-h-long-cast
 vs.core/prog-h-throwable
-vs.core/rt-dbl-bits
 vs.core/rt-int32?
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-num?
-vs.core/rt-var-of-fn
 vs.macros/defn-core

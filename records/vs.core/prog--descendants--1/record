@@ -3,7 +3,6 @@ name vs.core/prog--descendants--1
 source src/vs/core.vs
 span sha256:909f31b06f2c138c787dc8334c9970ed88ede4ce9185f67d32d66239dd29248a 81
 module fn fn.wasm sha256:bcec238b1af36e65aadb593a4e6912a525102381b3ab7915672764ab42c57bbd 1562 kind=1
-module meta meta.wasm sha256:413cefc4cf61ade1043c7fc2c4173aef49250f9c18870686b98d881078c48998 672 kind=0
 leaf fn 0 " vs-hierarchy-atom"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -27,24 +26,10 @@ leaf fn 19 "Can't get descendants of classes"
 leaf fn 20 "vs.core/prog-h-throwable"
 leaf fn 21 "throw-error"
 leaf fn 22 "vs.core/prog--seq"
-leaf meta 0 "vs.core/prog--descendants--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--descendants--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01tag"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--descendants--2
 inline vs.core/prog-h-hier-global
 type 1 [:fn [[[:any :call-any]] [:any :call-any]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

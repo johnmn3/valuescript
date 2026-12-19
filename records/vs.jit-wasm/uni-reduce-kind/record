@@ -3,24 +3,9 @@ name vs.jit-wasm/uni-reduce-kind
 source src/vs/jit_wasm.vs
 span sha256:eefd55898d87244b5154ee985dc8e7c4cfec507673770209088618f571afa51a 67
 module fn fn.wasm sha256:ce2f3ecc554176e5095901f846d4d54f9dc91c1703ce29e170875449636d9ec8 517 kind=1
-module meta meta.wasm sha256:0194f90bbe132a33fcea98668a68123c71fdecea9e800f0cb10bc963138afa8b 671 kind=0
 leaf fn 0 "vs.jit-wasm/w7i-wu-reduce"
-leaf meta 0 "vs.jit-wasm/uni-reduce-kind"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01uni-reduce-kind"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :long]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

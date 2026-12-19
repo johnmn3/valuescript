@@ -1,7 +1,5 @@
-clojure.core/merge
 form-count
 form-nth
-list
 reader-symbol-name
 str
 vs.analyzer-scope/nsc-name
@@ -17,10 +15,6 @@ vs.analyzer/reader-accum-push
 vs.analyzer/reader-symbol
 vs.core/num-add
 vs.core/num-lt
-vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.reader-host/sym

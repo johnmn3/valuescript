@@ -3,7 +3,6 @@ name vs.analyzer/class-value-node
 source src/vs/analyzer.vs
 span sha256:e8ad19715402a85ee6b459eac8166f33672136940a0ce6c0931571d4e180a3d3 437
 module fn fn.wasm sha256:e1f11504f62d47475a03238be938cc8b65ac20904df345cb9c81cd86d46e6c7e 1222 kind=1
-module meta meta.wasm sha256:666d800e5c151b7d265b20488df9392ed41c55e68ec6076dafb98299cb332244 717 kind=0
 leaf fn 0 "vs.analyzer-scope/-last-dot"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "vs.core/byte-subs"
@@ -15,27 +14,10 @@ leaf fn 7 "vs.analyzer/reader-accum-new"
 leaf fn 8 "vs.analyzer/vs-analyze"
 leaf fn 9 "vs.analyzer/reader-accum-push"
 leaf fn 10 "vs.analyzer-scope/form-vec-from-acc"
-leaf meta 0 "vs.analyzer/class-value-node"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01class-value-node"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01fqcn"
-leaf meta 10 "\x01scope"
-leaf meta 11 "\x01ns"
-leaf meta 12 "\x01opts"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/form-vec
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-call-node"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil t2] :boolean t4] [:Join [:or :nil t3] :nil t5]] [:fn [[t0 [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-call-node"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/class-value-node vs.analyzer/vs-analyze vs.analyzer/vs-analyze-root vs.analyzer/rd-hook? vs.analyzer/rd-rewrite vs.analyzer/rd-held-index vs.analyzer/rd-trace! vs.analyzer/rd-trace? System/getenv
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

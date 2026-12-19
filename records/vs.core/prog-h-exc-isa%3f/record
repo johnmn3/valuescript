@@ -3,7 +3,6 @@ name vs.core/prog-h-exc-isa?
 source src/vs/core.vs
 span sha256:0d6b98a8f9e858d642dcfb826aa0dfd21de6afe1c577b53a8ddc144220d4ffe7 250
 module fn fn.wasm sha256:c9f00cf66006fcef76af238e37ecd0be8446a2562784e94d6f3068de75ec151f 1990 kind=1
-module meta meta.wasm sha256:2da7ec7b09f114b8e99a2d5a3825499588b26018f798e4ca1cf947696e6437a4 675 kind=0
 leaf fn 0 "clojure.lang.IExceptionInfo"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -11,22 +10,7 @@ leaf fn 3 "clojure.lang.ExceptionInfo"
 leaf fn 4 "vs.core/prog-h-exc-isa?"
 leaf fn 5 "vs.core/rt-nil?"
 leaf fn 6 "vs.core/prog-h-exc-super"
-leaf meta 0 "vs.core/prog-h-exc-isa?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-exc-isa?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01cls"
-leaf meta 10 "\x01c0"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[:string t0] :boolean]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,7 +3,6 @@ name vs.core/line-view-subvec
 source src/vs/core.vs
 span sha256:303a6058bdf0b979d2bf72b46b749c9715bcd1845d4326486e700dc1b1415150 855
 module fn fn.wasm sha256:2a5c300910d49e2d1abcebf3ec46b5abe7c5e85ec2b057b8badeb0940062fb2d 5369 kind=1
-module meta meta.wasm sha256:58cb1b1a53122fab6c6fd6a32d6377f04647d2ae16c5e4679aea7b3d749d81ef 686 kind=0
 leaf fn 0 "vs.core/line-view-entry"
 leaf fn 1 "vs.core/line-view-count"
 leaf fn 2 "vs.core/num-lt"
@@ -32,22 +31,6 @@ leaf fn 24 "vs.core/line-view-bundle"
 leaf fn 25 "vs.core/rt-struct-alloc-t"
 leaf fn 26 "vs.core/rt-struct-set-mut"
 leaf fn 27 "vs.core/line-view-sub-entry!"
-leaf meta 0 "vs.core/line-view-subvec"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01line-view-subvec"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "\x01a"
-leaf meta 11 "\x01b"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/line-view
 inline vs.core/prog--str--1
 inline vs.core/prog--str--2
@@ -59,4 +42,4 @@ caps-path wasi:cli/stdout vs.core/line-view-subvec vs.core/line-view vs.core/lin
 caps-path wasi:io/streams vs.core/line-view-subvec vs.core/line-view vs.core/line-view-bundle vs.core/prog-h-type-shape! vs.core/prog-h-type-note! vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,7 +3,6 @@ name vs.analyzer/ksr-val
 source src/vs/analyzer.vs
 span sha256:1dc06038aa3589fcfc472a39c87f5dbe6969acbffa09d5e86e79f7f64d0e97b7 10579
 module fn fn.wasm sha256:7f25e57ffdb6e7b43447e866e69902615f9914f7a868137022bb10d5d9c5c11b 111264 kind=1
-module meta meta.wasm sha256:eca1b29da5fa66bf00a7f60202575677dd9efe03be76729ca09f5671cfb28957 669 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -67,21 +66,6 @@ leaf fn 59 "defn-"
 leaf fn 60 "ns"
 leaf fn 61 "declare"
 leaf fn 62 "letfn"
-leaf meta 0 "vs.analyzer/ksr-val"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ksr-val"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01ctx"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-acc-from
 inline vs.analyzer/ksr-acc-cat
 inline vs.analyzer/ksr-entry-chain
@@ -94,4 +78,4 @@ type 1 [:all [t0 t1] [[:Join [:or :nil t0] :keyword t1]] [:fn [[[:any [:no-summa
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

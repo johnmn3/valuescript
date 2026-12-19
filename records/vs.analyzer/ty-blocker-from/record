@@ -13,4 +13,4 @@ leaf fn 6 "vs.core/num-add"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Counted t1] [:Get t0 t1 [:or :nil t1]] [:Join :nil [:or :nil t2] [:or :nil t7]] [:Join :nil [:or :nil t5] [:or :nil t6]] [:Join :nil t3 t4] [:Join [:or :nil t2] t14 t12] [:Join [:or :nil t2] t16 t3] [:Join [:or :nil t5] t6 t17] [:Join [:or :nil t5] t7 t15] [:Join t1 [:or :nil t5] t8] [:Join t10 :nil t11] [:Join t11 t4 t14] [:Join t12 :nil t13] [:Join t15 [:or :nil t2] t16] [:Join t17 t2 [:or :nil t10]] [:Join t5 :nil [:or :nil t2]] [:Join t8 :nil t9] [:Join t9 t13 [:or :nil t5]] [:Seqable t1 t1]] [:fn [[t0 t1 :long] [:or :nil t2]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

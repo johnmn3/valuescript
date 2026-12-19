@@ -3,7 +3,6 @@ name vs.analyzer/java-sync-form
 source src/vs/analyzer.vs
 span sha256:e7a3d26f0854204a365185998eab906f0774683f30cbefe9afd7b0553949a6be 1022
 module fn fn.wasm sha256:16a9addab13c6fe167b9611aa9ceaf3c7b4aa664b9427cf0740c14f242c96191 3797 kind=1
-module meta meta.wasm sha256:43d12bce82f9e08f55ccd106111e477ed059341dc928095d8b896e4950713a86 684 kind=0
 leaf fn 0 "locking"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "form-count"
@@ -21,21 +20,6 @@ leaf fn 13 "vs.core/num-lt"
 leaf fn 14 "finally"
 leaf fn 15 "vs.analyzer/make-list"
 leaf fn 16 "if"
-leaf meta 0 "vs.analyzer/java-sync-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01java-sync-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01head"
-leaf meta 10 "\x01form"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/accumulator-2
@@ -45,4 +29,4 @@ type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -1,14 +1,8 @@
-clojure.core/merge
-list
 vs.core/flat-map?
 vs.core/prog-h-coll-map?
-vs.core/prog-h-def-meta!
 vs.core/prog-h-implements?
 vs.core/prog-h-pred-uvec?
-vs.core/rt-kvmap-own
 vs.core/rt-map?
-vs.core/rt-ns-of
 vs.core/rt-rec-struct?
 vs.core/rt-set?
-vs.core/rt-var-of-fn
 vs.macros/defn-core

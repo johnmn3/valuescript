@@ -3,7 +3,6 @@ name vs.core/prog--range--2
 source src/vs/core.vs
 span sha256:ad14f839242be2f205dc3a89e1255b1330db956c83614a06fd6bcc4d585426ae 229
 module fn fn.wasm sha256:04649ac95baea8a58530e011bcb6ff05d8f6392bb02d8ebefa4755d931819ef6 1764 kind=1
-module meta meta.wasm sha256:d648dfc5e91a69285edeb0d7fa6f92ea023c8af5c47e47a2146cc648409c412c 670 kind=0
 leaf fn 0 "vs.core/prog-h-range-long"
 leaf fn 1 "vs.core/rt-nkind"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -12,24 +11,9 @@ leaf fn 4 "vs.core/rt-num"
 leaf fn 5 "vs.core/prog-h-coll-range"
 leaf fn 6 "vs.core/num-cast"
 leaf fn 7 "vs.core/num-range"
-leaf meta 0 "vs.core/prog--range--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--range--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/num-long3?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-list0"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

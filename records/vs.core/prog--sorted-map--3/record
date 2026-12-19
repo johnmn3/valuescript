@@ -3,30 +3,13 @@ name vs.core/prog--sorted-map--3
 source src/vs/core.vs
 span sha256:1fa6a6816b7e4bd4b7be5089d4cdefc287cc689807fde72105588d90b608b080 61
 module fn fn.wasm sha256:b9518e1c1766e6da65e631e88585fd60693a3ec612a5eca622256c42223ced7b 483 kind=1
-module meta meta.wasm sha256:0a302af04ec68dd8dd54b8d19a9efce44fa7692f166cfa3db3cc621cb1ce6834 692 kind=0
 leaf fn 0 "java.lang.IllegalArgumentException"
 leaf fn 1 "No value supplied for key: "
 leaf fn 2 "vs.core/prog--str--2"
 leaf fn 3 "vs.core/prog-h-throwable"
 leaf fn 4 "throw-error"
-leaf meta 0 "vs.core/prog--sorted-map--3"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--sorted-map--3"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "\x01c"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-coll-sorted-odd
 type 1 [:all [t0 t1] [] [:fn [[t0 t1 [:any :call-any]] :none]]]
 caps
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

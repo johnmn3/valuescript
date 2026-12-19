@@ -3,24 +3,9 @@ name vs.core/prog--vs-core--num-bandn--1
 source src/vs/core.vs
 span sha256:63dba5f4645957846d06b6adff09d3ea84cf024f2f46a4027057e6ff06afa142 73
 module fn fn.wasm sha256:468a1e6cbcf6b086c55991a9f5622314da941ebb899f6b6080de3a45094d922f 376 kind=1
-module meta meta.wasm sha256:897d77c81a0f096676b04df77b8a4674d796967705cbdb48d73b75d0dd160ff0 684 kind=0
 leaf fn 0 "bit-and-not"
 leaf fn 1 "vs.core/prog-h-bit-arity"
-leaf meta 0 "vs.core/prog--vs-core--num-bandn--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--vs-core--num-bandn--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :none]]]
 caps
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

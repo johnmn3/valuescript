@@ -3,7 +3,6 @@ name vs.analyzer/cljs-special-form
 source src/vs/analyzer.vs
 span sha256:4a205f7faa1d4f7ab5627222b18438d594f25052df1a77363151ff2ed0d5e24d 4298
 module fn fn.wasm sha256:f4dd3ccec19c284b6cd3101d0b9dc5278d3b627c652ff549dd9ce7ec9fa34e29 44404 kind=1
-module meta meta.wasm sha256:bca8cfd26dc91d6684bc3260889132604b342997089333262cd1b1fc1403fc41 720 kind=0
 leaf fn 0 "defmacro"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -56,23 +55,6 @@ leaf fn 48 "vs.core/rt-drop-own"
 leaf fn 49 "js/"
 leaf fn 50 "--vs-new"
 leaf fn 51 "vs.analyzer-scope/nsc-defs-has?"
-leaf meta 0 "vs.analyzer/cljs-special-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cljs-special-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01uname"
-leaf meta 10 "\x01form"
-leaf meta 11 "\x01scope"
-leaf meta 12 "\x01ns"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/accumulator-3
@@ -82,8 +64,8 @@ inline vs.analyzer/cljs-strings-vector
 inline vs.analyzer/cljs-sym
 inline vs.analyzer/form-slice
 inline vs.analyzer/scope-local
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t2] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 [:or :nil t1] t2 t3] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

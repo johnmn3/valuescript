@@ -3,7 +3,6 @@ name vs.analyzer/eo-closure!
 source src/vs/analyzer.vs
 span sha256:00c3218d737cfffae012ed40fc3fcfd7b22330f47a046dfd72c2d0f45aa298a5 155
 module fn fn.wasm sha256:0d8227dd878ea4aed64dbba656d28449ef736c275e0319d3995d9af611784e9b 1630 kind=1
-module meta meta.wasm sha256:68059ad33e1500c7ddd276844d68f6c9b487f9ca1d32149a802776dceb238cb3 674 kind=0
 leaf fn 0 "vs.analyzer/eo-lab"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -25,21 +24,6 @@ leaf fn 17 "conj"
 leaf fn 18 "vs.analyzer/eo-inline-fn"
 leaf fn 19 ""
 leaf fn 20 "vs.core/rt-vec-lit"
-leaf meta 0 "vs.analyzer/eo-closure!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-closure!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01env"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-captures!
 inline vs.analyzer/eo-escape!
 inline vs.analyzer/eo-label!
@@ -49,4 +33,4 @@ type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any :ambiguous]] [:tuple [:tuple
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

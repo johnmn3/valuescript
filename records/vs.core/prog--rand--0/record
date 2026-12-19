@@ -3,24 +3,10 @@ name vs.core/prog--rand--0
 source src/vs/core.vs
 span sha256:3dc9d7e049960306b9e46e86f88c1a8db1bbfb16ad37cd30d7b2af3f5f0d1528 42
 module fn fn.wasm sha256:d540d961ccc5c36ec0af3407bd3a915dee9ebcb25c1d05f8a0f58ddf20f7a7a3 345 kind=1
-module meta meta.wasm sha256:82ed29cc046451cf2c75b080a1775957815e0dc421a858bc19666c0548e200b3 640 kind=0
 leaf fn 0 "vs.core/num-rand"
-leaf meta 0 "vs.core/prog--rand--0"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--rand--0"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/num-rand"]]]]
 caps wasi:clocks/monotonic-clock
 caps-direct wasi:clocks/monotonic-clock vs.core/num-rand
 caps-path wasi:clocks/monotonic-clock vs.core/prog--rand--0 vs.core/num-rand
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

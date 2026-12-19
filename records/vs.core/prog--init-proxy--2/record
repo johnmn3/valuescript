@@ -3,7 +3,6 @@ name vs.core/prog--init-proxy--2
 source src/vs/core.vs
 span sha256:f0bf919116ca7919955eccc390fa4386c163a8cb5a5f6bab75426a3e63ba90a1 55
 module fn fn.wasm sha256:94ce54da78dd288f9bef9a5f52ab84b3f43a0595e3ced449f012af0714aa88a1 803 kind=1
-module meta meta.wasm sha256:c0fd17bd580ca495a0bf6f85e8ca5e7f88ef275f3bc58567e8486f41029c83a9 680 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/rt-map0"
@@ -17,24 +16,9 @@ leaf fn 9 "vs.core/prog-h-class-name"
 leaf fn 10 "vs.core/rt-scat"
 leaf fn 11 " cannot be cast to class clojure.lang.IProxy"
 leaf fn 12 "java.lang.ClassCastException"
-leaf meta 0 "vs.core/prog--init-proxy--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--init-proxy--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01p"
-leaf meta 10 "\x01m"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-proxy-check
 type 1 [:all [t0] [] [:fn [[[:any :call-any] t0] :none]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

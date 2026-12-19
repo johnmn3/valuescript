@@ -3,7 +3,6 @@ name vs.analyzer/zh-walk
 source src/vs/analyzer.vs
 span sha256:f94013707539168969dc26465002b1cc6335fdcd37e8ca845eca8cd0569d3f09 1150
 module fn fn.wasm sha256:1eab44fd801b9a61e4a1b60c99fe64a1f983ff484b75fe4274dc04265dbdf81f 7650 kind=1
-module meta meta.wasm sha256:9825fc3e2a2aaec932ec6a223474010ec5f51565ee9941bcc4f10817a03499e6 682 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -36,28 +35,12 @@ leaf fn 28 "vs.analyzer/zh-walk"
 leaf fn 29 "vs.analyzer/reader-accum-push"
 leaf fn 30 "vs.analyzer/make-list"
 leaf fn 31 "vs.analyzer/make-vector"
-leaf meta 0 "vs.analyzer/zh-walk"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01zh-walk"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01locals"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-local?
 inline vs.analyzer/zh-site-or-spine
 inline vs.analyzer/zh-walk-kids
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] [:or :nil t1]]]]
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] [:or :nil t1]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/zh-walk vs.analyzer/zh-loop-site vs.analyzer/shape-off? System/getenv
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,7 +3,6 @@ name vs.core/coll-merge-nonmap
 source src/vs/core.vs
 span sha256:388e9bfd43cd1353cc232855b9b5d815aadba96ce6f640a3e853b51861c4717b 3251
 module fn fn.wasm sha256:f99af3107ded11a42c32e39aa4258e76d2c4d06efbdfb3873a2a47bbae614dad 8209 kind=1
-module meta meta.wasm sha256:4a4fbd5860042ed8473b1fbe8dd5da95bb917f94efcae002b7ad3cff69a86ee9 667 kind=0
 leaf fn 0 "alength"
 leaf fn 1 "vs.core/rt-scope-open-mark"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -41,20 +40,6 @@ leaf fn 33 " onto a map"
 leaf fn 34 "java.lang.ClassCastException"
 leaf fn 35 "Don't know how to merge onto seq"
 leaf fn 36 "Don't know how to merge onto "
-leaf meta 0 "vs.core/coll-merge-nonmap"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01coll-merge-nonmap"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01maps"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/-c2-assoc3
 inline vs.core/consish?
 inline vs.core/map-arg?
@@ -62,4 +47,4 @@ type 1 [:all [t0] [] [:fn [[t0] [:any :recursive-type]]]]
 caps
 cons alloc
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -1,13 +1,7 @@
-clojure.core/merge
-list
 vs.core/num-add
 vs.core/num-le
 vs.core/num-sub
-vs.core/prog-h-def-meta!
 vs.core/rt-addr
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.jit-wasm/w5-ah-base
 vs.jit-wasm/w5-ah-cand-kind?
 vs.jit-wasm/w5-emit-hold

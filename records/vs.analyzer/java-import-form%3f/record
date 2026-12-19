@@ -3,32 +3,15 @@ name vs.analyzer/java-import-form?
 source src/vs/analyzer.vs
 span sha256:767004a852b61e6592f4b2ad26c90a451cd598ae236f8c9d7e5027e2ff5d5a36 235
 module fn fn.wasm sha256:ddc0874008422e00349b7be574a4a449445bdfc5a5a31db7f3114e2f52c8369b 1451 kind=1
-module meta meta.wasm sha256:6f3deca17732a0405d5da7e149d4a8a429dcda765a9c023e0b9db01e4b9bdd64 704 kind=0
 leaf fn 0 "import"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.analyzer-scope/sc-lookup"
 leaf fn 3 "vs.analyzer-scope/bind-scope"
 leaf fn 4 "local"
 leaf fn 5 "vs.analyzer-scope/nsc-defs-has?"
-leaf meta 0 "vs.analyzer/java-import-form?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01java-import-form?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01head"
-leaf meta 10 "\x01scope"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/scope-local
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t1] [:or :boolean :nil]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:or :boolean :nil]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

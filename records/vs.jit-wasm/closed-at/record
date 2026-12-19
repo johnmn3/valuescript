@@ -3,7 +3,6 @@ name vs.jit-wasm/closed-at
 source src/vs/jit_wasm.vs
 span sha256:9ef0fe8ef67c0d84be5e29341663acd5f2393fa680bfdc3e7a4a46a4745afe61 880
 module fn fn.wasm sha256:7859bdb071a133543bc0e37918f5da076a96dd0e36f208dfb70ae7d28823b6d0 17098 kind=1
-module meta meta.wasm sha256:3f3e1f8e877f45aa449f1c3e6b12e46b082eb09ee7612e5158b160d0ff32e889 671 kind=0
 leaf fn 0 "meta"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w9e-none?"
@@ -19,21 +18,6 @@ leaf fn 11 "vs.jit-wasm/emit-gap"
 leaf fn 12 "nth"
 leaf fn 13 "vs.core/num-int"
 leaf fn 14 "vs.core/num-sub"
-leaf meta 0 "vs.jit-wasm/closed-at"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01closed-at"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "\x01i"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-ir-slab-type-key
 inline vs.jit-wasm/-u37-form-block?
 inline vs.jit-wasm/-vcount
@@ -42,4 +26,4 @@ type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :sub t2 :long t3] [:Join t1 t2 t4] [:Join
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

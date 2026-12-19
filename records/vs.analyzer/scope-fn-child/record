@@ -3,24 +3,8 @@ name vs.analyzer/scope-fn-child
 source src/vs/analyzer.vs
 span sha256:3c995904f1021d73e8c812b4c375d767bde183933a2401e230253dac3ee20931 247
 module fn fn.wasm sha256:285cc1c62c126e309ca0174ea95f7431bc87423efe17ac2bc4a2a00c4d128ba2 362 kind=1
-module meta meta.wasm sha256:d9ed810f964fdaf0bdc7ed2c7ee670f66dec598b2f669621e50d65df39d62891 686 kind=0
 leaf fn 0 "vs.analyzer-scope/sc-fn-child"
-leaf meta 0 "vs.analyzer/scope-fn-child"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01scope-fn-child"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "\x01startSlot"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer-scope/frame-create"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/sc-fn-child"]]]]]
 caps
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

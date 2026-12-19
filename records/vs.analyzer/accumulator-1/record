@@ -3,25 +3,10 @@ name vs.analyzer/accumulator-1
 source src/vs/analyzer.vs
 span sha256:72da97d5fccf599c8f9dc134e9215dcbd5105ad21220bed964d03beaf497b9ef 89
 module fn fn.wasm sha256:03f17913ab6819866bbcf0c3398b02148f01875dbe39aeeb13618bdf07a024ef 398 kind=1
-module meta meta.wasm sha256:47eb4a6d45594d267bec6cbcb2fee13953210ee863442245b1f24e6b3381d350 664 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer/reader-accum-push"
-leaf meta 0 "vs.analyzer/accumulator-1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01accumulator-1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

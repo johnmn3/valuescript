@@ -3,7 +3,6 @@ name vs.core/prog--concat--2
 source src/vs/core.vs
 span sha256:7f51be811e635222ea9ebbe3dd96542e4f0fc64fe62b0b479ffee120f02f7a0b 133
 module fn fn.wasm sha256:5bf8a5e206af6b0fc93c402bb16d4c743a77e441788258d8fdf9eb7f88de842f 1524 kind=1
-module meta meta.wasm sha256:83789ac300a205d23729b84f3108f7f6471634ff9bed07cc3f3490db48285a28 672 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
@@ -15,25 +14,10 @@ leaf fn 7 "vs.core/prog--seq"
 leaf fn 8 "vs.core/prog-h-aiter-seq"
 leaf fn 9 "vs.core/prog-h-concat-async-wasm"
 leaf fn 10 "vs.core/prog-h-lzcat2"
-leaf meta 0 "vs.core/prog--concat--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--concat--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/async-iter-source
 inline vs.core/prog-h-concat-async?
 type 1 [:fn [[[:any :call-any] [:any :call-any]] [:any [:no-summary "vs.core/rt-passoc"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

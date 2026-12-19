@@ -3,7 +3,6 @@ name vs.core/prog-h-pa-long
 source src/vs/core.vs
 span sha256:5dce9cb6c9d097db55c85e1090fb7dab6ab8ae1d045e069d0df669169f7e24b4 392
 module fn fn.wasm sha256:fd0b16fcbc773a9752fb4bfcbc0be7deab61933cc2650ed1efd973f34bd8aca1 1907 kind=1
-module meta meta.wasm sha256:9ac7bcded3d54d0e557d51c6d41ac2e1b136df0a822e850023c7e2c8dee263d1 658 kind=0
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/rt-bigint?"
 leaf fn 2 "vs.core/rt-nan?"
@@ -17,22 +16,8 @@ leaf fn 9 "vs.core/rt-trunc"
 leaf fn 10 "vs.core/rt-dbl-bits"
 leaf fn 11 "vs.core/num-lt"
 leaf fn 12 "vs.core/num-gt"
-leaf meta 0 "vs.core/prog-h-pa-long"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-pa-long"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-trunc"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,7 +3,6 @@ name vs.core/prog--ref-min-history--2
 source src/vs/core.vs
 span sha256:7aca1d104f9cabc32ebd13ceb7fc3d87f1461c0fbe0bbbc67cfdac1dc965a159 66
 module fn fn.wasm sha256:3df2d3244f2cb79057ffd16cdb038263348ba4a6a72d8ea2c78f09c60966b4fc 857 kind=1
-module meta meta.wasm sha256:a038642ab7c3f011f670daea282a47b2194b6bc4e3e190c0fa74149415ab81ed 690 kind=0
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"
 leaf fn 2 "vs.core/rt-atom-meta-get"
@@ -13,21 +12,6 @@ leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "vs.core/prog-h-cast-error"
 leaf fn 7 "min"
 leaf fn 8 "vs.core/prog-h-atom-meta-assoc!"
-leaf meta 0 "vs.core/prog--ref-min-history--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--ref-min-history--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01r"
-leaf meta 10 "\x01n"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ref-hist!
 type 1 [:fn [[[:any :call-any] [:any :call-any]] [:any :call-any]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
@@ -36,4 +20,4 @@ caps-path wasi:cli/stdout vs.core/prog--ref-min-history--2 vs.core/prog-h-ref-hi
 caps-path wasi:io/streams vs.core/prog--ref-min-history--2 vs.core/prog-h-ref-hist! vs.core/prog-h-atom-meta-assoc! vs.core/prog-h-atom-meta-swap! vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

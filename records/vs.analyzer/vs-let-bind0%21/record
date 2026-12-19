@@ -3,7 +3,6 @@ name vs.analyzer/vs-let-bind0!
 source src/vs/analyzer.vs
 span sha256:516fdba824b33369576b4f1f99f56e82d5780acb71249aa3d704b91e69e593f7 2706
 module fn fn.wasm sha256:ff1f88489e6788a11f034858c1763982e8fb77704e153c248cf186886a5d5b6a 2383 kind=1
-module meta meta.wasm sha256:d4c5f1e237e6b349f751ed026c56fa477338f87624c473708ff4fca012ff2ccb 746 kind=0
 leaf fn 0 "js-length"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-lt"
@@ -13,27 +12,8 @@ leaf fn 5 "vs.analyzer/vs-analyze"
 leaf fn 6 "vs.analyzer/scope-bind"
 leaf fn 7 "vs.analyzer/reader-accum-push"
 leaf fn 8 "vs.analyzer/expand-destructure"
-leaf meta 0 "vs.analyzer/vs-let-bind0!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-let-bind0!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01bindings"
-leaf meta 10 "\x01scope"
-leaf meta 11 "\x01nsc"
-leaf meta 12 "\x01opts"
-leaf meta 13 "\x01acc"
-leaf meta 14 "\x01btype"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t0] :boolean t2] [:Join [:or :nil t1] :nil t3]] [:fn [[[:any [:no-summary "polymorphic-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0] [:or :nil t1] [:any [:no-summary "vs.analyzer/reader-accum-new"]] :string] :nil]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:any [:no-summary "polymorphic-nth"]] [:or :nil t0] [:or :nil t1] [:or :nil t2] [:any [:no-summary "vs.analyzer/reader-accum-new"]] :string] :nil]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

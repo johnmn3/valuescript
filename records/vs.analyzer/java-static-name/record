@@ -3,7 +3,6 @@ name vs.analyzer/java-static-name
 source src/vs/analyzer.vs
 span sha256:b0ab91396d6854119b9df1bd28cedbad0dfa8c76cf816bde1bdae9604212368a 483
 module fn fn.wasm sha256:d450d220b748ebb214102466dc5404a62876fcf0b2045b011893d20bf49f53c2 1767 kind=1
-module meta meta.wasm sha256:9ce2a95dce43ee13eb73931183dc5c6963aed191e4c106243a8a5ffa4b17cf87 695 kind=0
 leaf fn 0 "/"
 leaf fn 1 "vs.analyzer-scope/nsc-name"
 leaf fn 2 "vs."
@@ -15,25 +14,9 @@ leaf fn 7 "java.lang.Class"
 leaf fn 8 "vs.core/num-equals"
 leaf fn 9 "forName"
 leaf fn 10 "vs.interop/for-name"
-leaf meta 0 "vs.analyzer/java-static-name"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01java-static-name"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ns"
-leaf meta 10 "\x01c"
-leaf meta 11 "\x01m"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/java-lowering?
-type 1 [:all [t0 t1] [] [:fn [[t0 :string t1] [:any [:no-summary "string-concat-3"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "string-concat-3"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

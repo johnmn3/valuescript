@@ -3,35 +3,14 @@ name vs.wasm.encode/enc!
 source src/vs/wasm/encode.vs
 span sha256:c5f41ca83fbe2d3e788b6be467323eb953907ad365ceb9bb2c2f88f2cc81eabc 686
 module fn fn.wasm sha256:7e72a59b1e70a31a138944ecbbc84fd88788ca69e439a4760744c21c2779ed0f 634 kind=1
-module meta meta.wasm sha256:8876b3a61252cdf1379c7bdf12c37a486f3e7ebd5cae6aeb8ea4dea7fdc26822 1188 kind=0
 leaf fn 0 "vs.compiler-utils/dsl-form?"
 leaf fn 1 "vs.compiler-utils/form-nth"
 leaf fn 2 "vs.jit-wasm/rt-pos-enter"
 leaf fn 3 "vs.wasm.encode/enc-form!"
 leaf fn 4 "vs.jit-wasm/rt-pos-leave"
-leaf meta 0 "vs.wasm.encode/enc!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01enc!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "enc-form!, with THE POSITION MARKS (the A5+A2+source-map collation): a form the backend gave its IR node's\x0a   source-location record (vs.wasm.backend/rt-pos-link) is marked where its first byte goes, and the enclosing record\x0a   put back where its last ends \xe2\x80\x94 vs.jit-wasm/rt-pos-enter / rt-pos-leave against mb's byte length, as the byte\x0a   emitter marks the node. A form with no record marks nothing; no byte written depends on a mark"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01st"
-leaf meta 12 "\x01form"
-leaf meta 13 "\x01hint"
-leaf meta 14 "\x01labels"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.wasm.encode/st-mb
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.compiler-utils/form-nth"]] [:any [:no-summary "vs.compiler-utils/form-nth"]] [:any [:no-summary "vs.compiler-utils/form-conj"]]] [:or :nil :string]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

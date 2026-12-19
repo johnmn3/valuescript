@@ -3,23 +3,9 @@ name vs.core/prog--interleave--0
 source src/vs/core.vs
 span sha256:46d34c6b018a5997525fe135e238ecd890c46ba16664b4d9b16f5abfb901aea3 48
 module fn fn.wasm sha256:aa057885deb0a9827c9ac3dea01d4d6e9ccbcbe8003f45631fe0197bf6452cda 345 kind=1
-module meta meta.wasm sha256:436debb3dd8ac7d1b8fb5a693486d7f54ec14ecbe03c3b630972ec1a36ee0b67 652 kind=0
 leaf fn 0 "vs.core/rt-list0"
-leaf meta 0 "vs.core/prog--interleave--0"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--interleave--0"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-list0"]]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

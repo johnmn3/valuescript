@@ -1,13 +1,7 @@
-clojure.core/merge
 form-list?
 form-nth
-list
 reader-symbol-name
 reader-symbol?
 str
 vs.analyzer/host-throw-error
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

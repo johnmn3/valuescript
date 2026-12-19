@@ -3,7 +3,6 @@ name vs.core/prog--chunk-first--1
 source src/vs/core.vs
 span sha256:b0b088a7ac8e32e2c2c305517a0b98f1718a6ab48f0c9f9365fb683e3c556fe6 359
 module fn fn.wasm sha256:01dedbb92df51cb088fa4a709451b9df0b4c75591e05a5c9517dbdf7f58306e0 1687 kind=1
-module meta meta.wasm sha256:defe9d35c86bb1347bee98dd762d6ad70a9ebe005a5f748a80978f4d7814a3b4 671 kind=0
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-cell?"
@@ -18,20 +17,6 @@ leaf fn 10 "vs.core/rt-cell-first"
 leaf fn 11 "vs.core/rt-accpush"
 leaf fn 12 "vs.core/rt-lng-bits"
 leaf fn 13 "vs.core/rt-cell-rest"
-leaf meta 0 "vs.core/prog--chunk-first--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--chunk-first--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s0"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-chunk-head
 inline vs.core/prog-h-lzcopy
 inline vs.core/prog-h-lzk
@@ -39,4 +24,4 @@ type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-accvec"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

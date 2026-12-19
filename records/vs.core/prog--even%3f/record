@@ -3,7 +3,6 @@ name vs.core/prog--even?
 source src/vs/core.vs
 span sha256:f89df78bd4eab21e097d94deaf6f575f281c95f9f8614986fff733a09f1cb7e2 791
 module fn fn.wasm sha256:ed038897b5aa3e37fa73a31562beedd1f1567f7a07f589fffb173755c5fb6a75 2061 kind=1
-module meta meta.wasm sha256:01e0529c501f3c21da377d3bd074e5787520f24513a5cb032dab64bd6c5b64cf 652 kind=0
 leaf fn 0 "vs.core/num-integer?"
 leaf fn 1 "vs.core/rt-bigint?"
 leaf fn 2 "vs.core/rt-str1"
@@ -20,22 +19,8 @@ leaf fn 12 "Argument must be an integer: "
 leaf fn 13 "vs.core/rt-scat"
 leaf fn 14 "vs.core/prog-h-throwable"
 leaf fn 15 "throw-error"
-leaf meta 0 "vs.core/prog--even?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--even?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

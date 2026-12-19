@@ -1,5 +1,3 @@
-clojure.core/merge
-list
 nth
 some?
 vs.core/num-add
@@ -11,11 +9,7 @@ vs.core/num-le
 vs.core/num-lt
 vs.core/num-mul
 vs.core/num-sub
-vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.jit-wasm/-wcnm
 vs.jit-wasm/-wcoff
 vs.jit-wasm/anode-ctor-fi

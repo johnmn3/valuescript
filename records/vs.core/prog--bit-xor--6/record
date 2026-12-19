@@ -3,29 +3,9 @@ name vs.core/prog--bit-xor--6
 source src/vs/core.vs
 span sha256:69e1f448bd2aeec1349baba56d6f0efdf76783c816242c2b9870e0d0c6673b63 144
 module fn fn.wasm sha256:243777813b91c7734d63d2d5bc7ac1760d04bca0a172549193cd73e8600e50e2 381 kind=1
-module meta meta.wasm sha256:112227184eca71e75206d9b6c3e05b51dc1e1d725730088dd555012c707aea2f 722 kind=0
 leaf fn 0 "vs.core/prog--bit-xor--2"
-leaf meta 0 "vs.core/prog--bit-xor--6"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--bit-xor--6"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "\x01c"
-leaf meta 12 "\x01d"
-leaf meta 13 "\x01e"
-leaf meta 14 "\x01f"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 t2 t3 t4 t5] :long]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/caps-ceiling
 source src/vs/analyzer.vs
 span sha256:0991b0aea2719e7f601c99ffdff86a4c238fb57344b424bf718d78959beccde0 1411
-module fn fn.wasm sha256:a1deff0bdcd61b23f33a9212645caa9dcaac40fdd6639efa24304e0d19eb8a6c 3658 kind=1
+module fn fn.wasm sha256:4cae8f21121fc011d38f6439460c225135705c5a2ef71361abd4e33e1dadc406 3503 kind=1
 leaf fn 0 "vs.analyzer/form-set?"
 leaf fn 1 "vs.core/rt-scope-open-mark"
 leaf fn 2 "vs.core/rt-setof-own"
@@ -19,30 +19,28 @@ leaf fn 12 "keyword"
 leaf fn 13 "get"
 leaf fn 14 "vs.core/rt-set-assoc"
 leaf fn 15 "vs.core/rt-passoc"
-leaf fn 16 "vs.core/rt-kw-text"
-leaf fn 17 "vs.core/prog--namespace--1"
-leaf fn 18 "vs"
-leaf fn 19 "name"
-leaf fn 20 "no-alloc"
-leaf fn 21 "CAP REFUSED: "
-leaf fn 22 " names "
-leaf fn 23 "pr-str"
-leaf fn 24 ", which is no capability or constraint"
-leaf fn 25 "str"
-leaf fn 26 "\x02:vs/refused"
-leaf fn 27 "\x02:syntax"
-leaf fn 28 "\x02:where"
-leaf fn 29 "ex-info"
-leaf fn 30 "throw-error"
-leaf fn 31 "\x02:names"
-leaf fn 32 "\x02:alloc"
-leaf fn 33 "\x02:under"
-leaf fn 34 "\x02:src"
-leaf fn 35 " declares "
-leaf fn 36 ", which is no ceiling (a set or a map of capabilities)"
-inline vs.reader/keyword-ns
+leaf fn 16 "vs.reader/keyword-ns"
+leaf fn 17 "vs"
+leaf fn 18 "name"
+leaf fn 19 "no-alloc"
+leaf fn 20 "CAP REFUSED: "
+leaf fn 21 " names "
+leaf fn 22 "pr-str"
+leaf fn 23 ", which is no capability or constraint"
+leaf fn 24 "str"
+leaf fn 25 "\x02:vs/refused"
+leaf fn 26 "\x02:syntax"
+leaf fn 27 "\x02:where"
+leaf fn 28 "ex-info"
+leaf fn 29 "throw-error"
+leaf fn 30 "\x02:names"
+leaf fn 31 "\x02:alloc"
+leaf fn 32 "\x02:under"
+leaf fn 33 "\x02:src"
+leaf fn 34 " declares "
+leaf fn 35 ", which is no ceiling (a set or a map of capabilities)"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0] :string] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

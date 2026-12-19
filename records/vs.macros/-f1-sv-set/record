@@ -3,7 +3,6 @@ name vs.macros/-f1-sv-set
 source src/vs/macros.vs
 span sha256:6d0f471a768e524e5863ecbe3fd925ac9f179e06f5b56e744a45492ffeddd1f2 483
 module fn fn.wasm sha256:539ca4c426140199aaea131e24a818c437778a8e9860383532581d1b562f8c3c 9017 kind=1
-module meta meta.wasm sha256:5bcfbbb91469a49421463ec5569ed6e1af361294acb7eefec6d05d8113d934ef 742 kind=0
 leaf fn 0 "vs.macros/-f1-svs"
 leaf fn 1 "vs.form-runtime/formCount"
 leaf fn 2 "vs.kernel-collections/reader_accum_new"
@@ -16,24 +15,6 @@ leaf fn 8 "vs.form-runtime/isList"
 leaf fn 9 "vs.form-runtime/makeVector"
 leaf fn 10 "vs.core/num-gt"
 leaf fn 11 "vs.core/num-equals"
-leaf meta 0 "vs.macros/-f1-sv-set"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-f1-sv-set"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01cx"
-leaf meta 10 "\x01sp"
-leaf meta 11 "\x01form"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-push
 inline vs.macros/-acc0
 inline vs.macros/-f1-sts
@@ -42,4 +23,4 @@ type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.form-runtime/
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

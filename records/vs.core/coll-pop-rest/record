@@ -3,7 +3,6 @@ name vs.core/coll-pop-rest
 source src/vs/core.vs
 span sha256:1ca083f381ce3cd4c688de096f145b01c2aeb6c7d64163625de530ff1f404930 998
 module fn fn.wasm sha256:11d87a4eda86e3f3264cd5cfb88e3ef18c5871bcbdca7985fd06765b48909681 3803 kind=1
-module meta meta.wasm sha256:2cfc7fd30e0a0b7dcf5dcc8aba1e5d62b1f89f9291fdb0caff621163929ec463 659 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "js/Array.isArray"
 leaf fn 2 "_type"
@@ -37,20 +36,6 @@ leaf fn 29 "number"
 leaf fn 30 "string"
 leaf fn 31 "boolean"
 leaf fn 32 "object"
-leaf meta 0 "vs.core/coll-pop-rest"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01coll-pop-rest"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01coll"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/-hostless-wall
 inline vs.core/tag-list
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:interop "slice"]]]]]
@@ -58,4 +43,4 @@ link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps th
 caps
 cons alloc
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

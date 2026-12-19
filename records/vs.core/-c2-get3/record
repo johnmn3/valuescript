@@ -3,7 +3,6 @@ name vs.core/-c2-get3
 source src/vs/core.vs
 span sha256:fa00241bc96a37e3248eaf81426fb6de4983061098a1b98e51d4f25227dc7f1f 4609
 module fn fn.wasm sha256:f72e79462dffb2c3fe0d82e23bbd1f65030cf91c95cd08646b4aaf0df9b84f7d 4716 kind=1
-module meta meta.wasm sha256:96215b2e09316a9824fad5b3d834000785221abe158e019309c01cf594caf559 681 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-set?"
 leaf fn 2 "vs.core/rt-kw?"
@@ -36,24 +35,8 @@ leaf fn 28 "valAt"
 leaf fn 29 "vs.core/prog-h-iface-method"
 leaf fn 30 "vs.core/rt-call3"
 leaf fn 31 "vs.core/coll-get-rest"
-leaf meta 0 "vs.core/-c2-get3"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-c2-get3"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01coll"
-leaf meta 10 "\x01k"
-leaf meta 11 "\x01not-found"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/tuple-get
 type 1 [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-struct-shape"]] [:any [:no-summary "vs.core/rt-nil"]]] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]
 caps
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

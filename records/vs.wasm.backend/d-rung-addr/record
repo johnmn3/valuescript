@@ -2,8 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-rung-addr
 source src/vs/wasm/backend.vs
 span sha256:cf9c1dda597c12b8a6c8ec6de959cac020cdbad1d21e47d27895ae0bff751e46 687
-module fn fn.wasm sha256:6a719d570696f746aee6672ae4ba5a1448dca08e11e068c76ee7574f90c9b97c 2339 kind=1
-module meta meta.wasm sha256:dcd0b10402766ebd952f850654f2094ccd0c86e0c8b611d97895d7a28d903240 919 kind=0
+module fn fn.wasm sha256:518be189a73a3e998573d73b19d7f4fbf688cf6f45b6bae69ab52f98d173b0c1 2296 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-mmap-scratch"
 leaf fn 2 "l"
@@ -26,45 +25,22 @@ leaf fn 18 "vs.core/rt-kvmap-own"
 leaf fn 19 "throw-error"
 leaf fn 20 "\x01wasm\x00do"
 leaf fn 21 "\x01wasm\x00set!"
-leaf fn 22 "args"
-leaf fn 23 "vs.jit-wasm/ir-get"
-leaf fn 24 "vs.wasm.backend/host-type"
-leaf fn 25 "vs.wasm.backend/d-emit-as-boxed"
-leaf fn 26 "vs.compiler-utils/pair-form"
-leaf fn 27 "vs.compiler-utils/dsl-list1"
-leaf fn 28 "vs.jit-wasm/wu-fi-d1"
-leaf fn 29 "vs.compiler-utils/form-conj"
-leaf fn 30 "vs.wasm.backend/callee"
-leaf fn 31 "vs.compiler-utils/dsl-list*"
-leaf fn 32 "vs.compiler-utils/dsl-list3"
-leaf fn 33 "vs.wasm.backend/d-lng-of"
-leaf meta 0 "vs.wasm.backend/d-rung-addr"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-rung-addr"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-rung-addr: OP68, rt-addr IN THE RUNG (jit_wasm.vs) \xe2\x80\x94 (vs.core/rt-addr x) at a rung target: the row by name\x0a   over the boxed operand, its answer read as the long"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.jit-wasm/call-arg
+leaf fn 22 "vs.wasm.backend/host-type"
+leaf fn 23 "vs.wasm.backend/d-emit-as-boxed"
+leaf fn 24 "vs.compiler-utils/pair-form"
+leaf fn 25 "vs.compiler-utils/dsl-list1"
+leaf fn 26 "vs.jit-wasm/wu-fi-d1"
+leaf fn 27 "vs.compiler-utils/form-conj"
+leaf fn 28 "vs.wasm.backend/callee"
+leaf fn 29 "vs.compiler-utils/dsl-list*"
+leaf fn 30 "vs.compiler-utils/dsl-list3"
+leaf fn 31 "vs.wasm.backend/d-lng-of"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-caps wasi:cli/environment
-caps-path wasi:cli/environment vs.wasm.backend/d-rung-addr vs.wasm.backend/d-emit-as-boxed vs.jit-wasm/w5-nilbool-kind vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

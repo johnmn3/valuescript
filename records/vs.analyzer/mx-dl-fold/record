@@ -3,7 +3,6 @@ name vs.analyzer/mx-dl-fold
 source src/vs/analyzer.vs
 span sha256:fcc85e69fdb6dbb80ea709214196b601fccb2c513ed4ec74d20be929082e07b8 1314
 module fn fn.wasm sha256:54e236d919e5a09864ae663b1c89aa94ff8223820657146182f3fe3b4844df71 9901 kind=1
-module meta meta.wasm sha256:d8fa03529fb0748dc207fc13d83227d43631c25c5265b4b1a8ae3f27e51882c8 671 kind=0
 leaf fn 0 "vs.analyzer/mx-dl-param?"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "vs.analyzer/reader-accum-push"
@@ -28,21 +27,6 @@ leaf fn 20 "vs.reader-host/makeSet"
 leaf fn 21 "apply"
 leaf fn 22 "hash-map"
 leaf fn 23 "vs.reader-host/makeMap"
-leaf meta 0 "vs.analyzer/mx-dl-fold"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01mx-dl-fold"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01ps"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/mx-acc-from
 inline vs.analyzer/mx-args1
 inline vs.analyzer/mx-dl-core?
@@ -53,4 +37,4 @@ type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] t0] [:or :nil t1]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

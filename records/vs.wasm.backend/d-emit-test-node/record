@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-emit-test-node
 source src/vs/wasm/backend.vs
 span sha256:e8678232c87ba2a18375b3855bcc013d36ad6c80292518011cbcc96cad867f18 1306
-module fn fn.wasm sha256:81f647e9a180af3e59412ccd456a08591669c5ab8008be609536755a420035bd 3786 kind=1
+module fn fn.wasm sha256:a211e9bb7a1e0bd0f2aee8698e5d422187419aebce5b103db3d1fce8db007d59 3311 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-rung-test?"
 leaf fn 2 "vs.wasm.backend/d-rung-test"
@@ -10,40 +10,33 @@ leaf fn 3 "vs.jit-wasm/w5-heapclass-test-fusible?"
 leaf fn 4 "vs.wasm.backend/d-emit-heapclass-pred-x"
 leaf fn 5 "vs.compiler-utils/pair-form"
 leaf fn 6 "vs.core/num-equals"
-leaf fn 7 "args"
-leaf fn 8 "vs.jit-wasm/ir-get"
-leaf fn 9 "vs.jit-wasm/ir-count"
-leaf fn 10 "vs.core/rt-lng-bits"
-leaf fn 11 "vs.jit-wasm/-u5-core-name"
-leaf fn 12 "="
-leaf fn 13 "not="
-leaf fn 14 "vs.jit-wasm/host-abi"
-leaf fn 15 "vs.jit-wasm/host-call-abi"
-leaf fn 16 "vs.jit-wasm/uni-flag"
-leaf fn 17 "vs.jit-wasm/w5-typename-eq?"
-leaf fn 18 "vs.wasm.backend/d-emit-typename-eq"
-leaf fn 19 "vs.jit-wasm/w5-eq-test-fusible?"
-leaf fn 20 "vs.jit-wasm/-wcnm"
-leaf fn 21 "strict-equal?"
-leaf fn 22 "vs.jit-wasm/w5-eq-test-name-off"
-leaf fn 23 "vs.wasm.backend/d-emit-eq-typekey"
-leaf fn 24 "vs.jit-wasm/w5-int-edge-test?"
-leaf fn 25 "vs.wasm.backend/d-int-edge-test"
-leaf fn 26 "vs.jit-wasm/w5-eqk-box-test?"
-leaf fn 27 "vs.wasm.backend/d-eqk-box-test"
-leaf fn 28 "vs.jit-wasm/w5-ordk-box-test?"
-leaf fn 29 "vs.wasm.backend/d-ordk-box-test"
-leaf fn 30 "vs.jit-wasm/w5-ident-test?"
-leaf fn 31 "vs.wasm.backend/d-ident-test"
-leaf fn 32 "vs.jit-wasm/w5-same-test?"
-leaf fn 33 "vs.wasm.backend/d-same-test"
-leaf fn 34 "vs.wasm.backend/d-emit-test-generic"
-inline vs.jit-wasm/call-core-name
-inline vs.jit-wasm/ir-call-argc
+leaf fn 7 "vs.jit-wasm/call-core-name"
+leaf fn 8 "="
+leaf fn 9 "not="
+leaf fn 10 "vs.jit-wasm/host-abi"
+leaf fn 11 "vs.jit-wasm/host-call-abi"
+leaf fn 12 "vs.jit-wasm/uni-flag"
+leaf fn 13 "vs.jit-wasm/w5-typename-eq?"
+leaf fn 14 "vs.wasm.backend/d-emit-typename-eq"
+leaf fn 15 "vs.jit-wasm/w5-eq-test-fusible?"
+leaf fn 16 "vs.jit-wasm/-wcnm"
+leaf fn 17 "strict-equal?"
+leaf fn 18 "vs.jit-wasm/w5-eq-test-name-off"
+leaf fn 19 "vs.wasm.backend/d-emit-eq-typekey"
+leaf fn 20 "vs.jit-wasm/w5-int-edge-test?"
+leaf fn 21 "vs.wasm.backend/d-int-edge-test"
+leaf fn 22 "vs.jit-wasm/w5-eqk-box-test?"
+leaf fn 23 "vs.wasm.backend/d-eqk-box-test"
+leaf fn 24 "vs.jit-wasm/w5-ordk-box-test?"
+leaf fn 25 "vs.wasm.backend/d-ordk-box-test"
+leaf fn 26 "vs.jit-wasm/w5-ident-test?"
+leaf fn 27 "vs.wasm.backend/d-ident-test"
+leaf fn 28 "vs.jit-wasm/w5-same-test?"
+leaf fn 29 "vs.wasm.backend/d-same-test"
+leaf fn 30 "vs.wasm.backend/d-emit-test-generic"
 inline vs.wasm.backend/cx-mb
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.form-runtime/formNth"]]]]]
-caps wasi:cli/environment
-caps-path wasi:cli/environment vs.wasm.backend/d-emit-test-node vs.jit-wasm/w5-rung-test? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair-form"]]]]]
+caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

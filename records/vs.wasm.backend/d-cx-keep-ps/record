@@ -3,7 +3,6 @@ name vs.wasm.backend/d-cx-keep-ps
 source src/vs/wasm/backend.vs
 span sha256:366febdbaba19ae92514ba301f26ad3c01064d819de75aca12b1e433e886013a 324
 module fn fn.wasm sha256:c751da52f2b5bf29dafdc56e298a1eba182156f2a592ccbd54f6eb812c0a9118 2694 kind=1
-module meta meta.wasm sha256:c67b15dc47d937861ebba46d1bfeecbc0d2eb1d3a3a3612b30cf4a9500d1aeef 903 kind=0
 leaf fn 0 "vs.jit-wasm/-vcount"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.jit-wasm/-vnth"
@@ -20,31 +19,9 @@ leaf fn 12 "vs.compiler-utils/dsl-list*"
 leaf fn 13 "vs.compiler-utils/dsl-list2"
 leaf fn 14 "vs.compiler-utils/form-conj"
 leaf fn 15 "vs.core/num-lt"
-leaf meta 0 "vs.wasm.backend/d-cx-keep-ps"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-cx-keep-ps"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "jw/w5-emit-cx-keep-ps: the carried locals at positions ps of slots kept in order, appended to the form list acc"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01env"
-leaf meta 13 "\x01cl"
-leaf meta 14 "\x01slots"
-leaf meta 15 "\x01ps"
-leaf meta 16 "\x01acc"
-leaf meta 17 "vs.core/rt-vec-lit"
-leaf meta 18 "list"
-leaf meta 19 "zipmap"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/d-cx-keep
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted [:or :nil t1]] [:Counted [:or :nil t3]] [:Seqable [:or :nil t1] t5] [:Seqable [:or :nil t2] t6] [:Seqable [:or :nil t3] t7]] [:fn [[t0 [:or :nil t1] :string [:or :nil t2] [:or :nil t3] t4] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 :string t2 t3 t4] [:any [:no-summary "vs.compiler-utils/form-conj"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

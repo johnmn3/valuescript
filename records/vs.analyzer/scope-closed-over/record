@@ -3,29 +3,14 @@ name vs.analyzer/scope-closed-over
 source src/vs/analyzer.vs
 span sha256:4e9083bd532ee68e8bc84afa3f384eb66a6e6ef298044d6cb33a564c744096bd 646
 module fn fn.wasm sha256:f81cb7382422e9e582a5e5a7d6c7222b9a71fc2b91ae53acefa9d4e45e011821 1233 kind=1
-module meta meta.wasm sha256:659034460f22f5c8f5c40ceba733222049f8a6b92387abb58df1685511ee1586 676 kind=0
 leaf fn 0 "vs.analyzer-scope/sc-closed-over-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.analyzer-scope/sc-closed-over-at"
 leaf fn 4 "vs.analyzer/reader-accum-push"
 leaf fn 5 "vs.core/num-lt"
-leaf meta 0 "vs.analyzer/scope-closed-over"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01scope-closed-over"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01scope"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/reader-accum-new"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-charcode-dispatch-target
 source src/vs/jit_wasm.vs
 span sha256:fc7d93a1aae0cac427bc94668a77da9e786b1030602012aaa7f2fbf1f580aae2 819
 module fn fn.wasm sha256:690b48e51f5c30760d1b005c5e3f396848ce76725b3c26b032036984e21db31a 3332 kind=1
-module meta meta.wasm sha256:6a442c1bf67673b9c3de0dd7a5752e412871a44f5efe2127d196820cb0078d03 695 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "else"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -18,20 +17,6 @@ leaf fn 10 "args"
 leaf fn 11 "vs.jit-wasm/ir-count"
 leaf fn 12 "vs.core/rt-lng-bits"
 leaf fn 13 "slot"
-leaf meta 0 "vs.jit-wasm/w5-charcode-dispatch-target"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-charcode-dispatch-target"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/ir-if-else
@@ -42,4 +27,4 @@ inline vs.jit-wasm/w5-same-local?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

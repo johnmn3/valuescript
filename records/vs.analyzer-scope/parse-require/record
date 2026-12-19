@@ -3,7 +3,6 @@ name vs.analyzer-scope/parse-require
 source src/vs/analyzer_scope.vs
 span sha256:a3a50da645a127c4ecc08c17be159352e507cc4c085480610c48da838358c324 3582
 module fn fn.wasm sha256:43f0c9f08b3ff25328829b53ed5563e99f2c3bc8764247374ed337733ac5a0f5 8765 kind=1
-module meta meta.wasm sha256:8b1765cc956b7c1088f93c5dbfd3b74a382b38db1621f7065b36100aca52543f 695 kind=0
 leaf fn 0 "scope-form-count"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-lt"
@@ -43,21 +42,6 @@ leaf fn 35 "vs.analyzer-scope/-strlist-append"
 leaf fn 36 "sha"
 leaf fn 37 "tag"
 leaf fn 38 "branch"
-leaf meta 0 "vs.analyzer-scope/parse-require"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer-scope"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01parse-require"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ctx"
-leaf meta 10 "\x01clause"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer-scope/-truthy-str?
 inline vs.analyzer-scope/collect-refers
 inline vs.analyzer-scope/git-prefix?
@@ -66,4 +50,4 @@ type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

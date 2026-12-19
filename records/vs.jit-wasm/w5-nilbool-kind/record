@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-nilbool-kind
 source src/vs/jit_wasm.vs
 span sha256:f27ea593426e1d4bd67368208dd1553d81898a19bbf861d7c7fe7210764adf81 1432
 module fn fn.wasm sha256:e3dff125f51849464ae3a52d6aaa34f2d4785e46488dcbe5b062ce7e4162cc8c 4375 kind=1
-module meta meta.wasm sha256:2da7b9058f9adf82388b19edc165163b184138042acb7b8ad40721fb9e648ec8 685 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "slot"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -22,21 +21,6 @@ leaf fn 14 "vs.jit-wasm/w5-let-boolmark-env"
 leaf fn 15 "then"
 leaf fn 16 "else"
 leaf fn 17 "some?"
-leaf meta 0 "vs.jit-wasm/w5-nilbool-kind"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-nilbool-kind"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "\x01env"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/forms-count
 inline vs.jit-wasm/forms-nth
 inline vs.jit-wasm/ir-body
@@ -49,4 +33,4 @@ caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-nilbool-kind vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

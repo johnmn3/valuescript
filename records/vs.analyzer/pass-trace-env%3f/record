@@ -3,7 +3,6 @@ name vs.analyzer/pass-trace-env?
 source src/vs/analyzer.vs
 span sha256:04c0ac73365c68ec96104ba95091e2d54800f2e0bf12ad467a8916571eb2a7b8 210
 module fn fn.wasm sha256:59562699631d2a365a61db6aad9aa95a521433677fcec5abf5e980de583708f7 1356 kind=1
-module meta meta.wasm sha256:e65405cbd6e786e22859500fc48bb89c6f5991725b00b89745f77e0962ea76fb 652 kind=0
 leaf fn 0 "vs.analyzer/pass-trace-env-seen"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -13,22 +12,9 @@ leaf fn 5 "VS_PASS_TRACE"
 leaf fn 6 "System/getenv"
 leaf fn 7 "1"
 leaf fn 8 "reset!"
-leaf meta 0 "vs.analyzer/pass-trace-env?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pass-trace-env?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :boolean]]
 caps wasi:cli/environment
 caps-direct wasi:cli/environment System/getenv
 caps-path wasi:cli/environment vs.analyzer/pass-trace-env? System/getenv
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

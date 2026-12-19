@@ -1,10 +1,8 @@
-clojure.core/merge
 form-count
 form-list?
 form-nth
 form-vector?
 js-array?
-list
 nil?
 not
 object-or-form?
@@ -19,10 +17,6 @@ vs.analyzer/template-bindings-has?
 vs.core/num-add
 vs.core/num-equals
 vs.core/num-lt
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core

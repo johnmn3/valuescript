@@ -3,7 +3,6 @@ name vs.reader/vs-cond-read-select
 source src/vs/reader.vs
 span sha256:1422bcf4f17374284e366671964d417f92d7d70a746d203f378acb0283362be4 1334
 module fn fn.wasm sha256:1739b733041f0379e34c7f89bc05dd0141226bc60b533d3a282e50c0d3103fda 2972 kind=1
-module meta meta.wasm sha256:d100c8002fca1685564daf72c6d10d2f2c12171da6c28817a282216e47ad88a4 696 kind=0
 leaf fn 0 "vs.reader/rc-suppress"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -25,23 +24,8 @@ leaf fn 17 "vs.reader/skip-sentinel?"
 leaf fn 18 "name"
 leaf fn 19 "vs.reader/rc-feature?"
 leaf fn 20 "reset!"
-leaf meta 0 "vs.reader/vs-cond-read-select"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.reader"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-cond-read-select"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01reader"
-leaf meta 10 "\x01splicing"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0 [:or :boolean :nil]] [:any [:no-summary "vs.reader/eof-error!"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

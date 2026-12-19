@@ -3,26 +3,10 @@ name vs.analyzer/mx-macro-for-head
 source src/vs/analyzer.vs
 span sha256:03c3c36ed58b9259017d86c437930641a55ed9480c17fb02f13820fee3f32bed 109
 module fn fn.wasm sha256:c5d2b019630afabea40d64dc70b204ef665f894ce71a92e5a9f304abdfbdaec1 582 kind=1
-module meta meta.wasm sha256:d48f2d5d35d4d24bfcb1cc5dedc63beaa994512f41b734ccc53dbd27eb2d2423 685 kind=0
 leaf fn 0 "vs.analyzer/mx-macro-ref-for-head"
 leaf fn 1 "js-nth"
-leaf meta 0 "vs.analyzer/mx-macro-for-head"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01mx-macro-for-head"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01h"
-leaf meta 10 "\x01ns"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "form-nth"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

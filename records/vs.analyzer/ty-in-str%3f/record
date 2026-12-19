@@ -3,29 +3,13 @@ name vs.analyzer/ty-in-str?
 source src/vs/analyzer.vs
 span sha256:d1460d651c27c4ea0c493dd317d9216a64759a0ec2d774a189afafb6bbf46dd3 114
 module fn fn.wasm sha256:fef6b6cd6e9940af4588e28991d9b27768f531fe66b8e5b45e409c9d30fb70a0 1486 kind=1
-module meta meta.wasm sha256:75244cfddfb0d66981ef0eafc736982b9e124cbfa2f2220f7d4308e7080a3c49 670 kind=0
 leaf fn 0 "vs.core/rt-count-raw"
 leaf fn 1 "vs.core/char-count"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/rt-text-subs3"
 leaf fn 4 "vs.core/num-equals"
-leaf meta 0 "vs.analyzer/ty-in-str?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-in-str?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "\x01c"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [[:Counted t0]] [:fn [[t0 t1] :boolean]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

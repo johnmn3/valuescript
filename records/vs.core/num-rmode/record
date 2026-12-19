@@ -3,7 +3,6 @@ name vs.core/num-rmode
 source src/vs/core.vs
 span sha256:73c2333f6b7ef302b39643bc602bb27646fc2edd21c0cd856e821874e9a06dfc 282
 module fn fn.wasm sha256:ccdb74ac8e64b2695a79c53118f7bb34546f0352a57c1d08001c1ed1216f0a73 4300 kind=1
-module meta meta.wasm sha256:400d8547cfda426a012e0127fc7e15d45e842c0b4774221af8db70c7e250e51d 648 kind=0
 leaf fn 0 "UP"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -17,21 +16,7 @@ leaf fn 9 "UNNECESSARY"
 leaf fn 10 "No enum constant java.math.RoundingMode."
 leaf fn 11 "vs.core/prog--str--2"
 leaf fn 12 "throw-error"
-leaf meta 0 "vs.core/num-rmode"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01num-rmode"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01m"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] :long]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

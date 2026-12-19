@@ -3,7 +3,6 @@ name vs.analyzer-scope/parse-use
 source src/vs/analyzer_scope.vs
 span sha256:057c079fc3da08b78b766a5cd9a35e33dd1de382a08b01f69515b9815fd3c824 565
 module fn fn.wasm sha256:234b80e2e3791aa6a4a3f2813e8a01420b31b053f13a8a66c2a14b08cde21675 3698 kind=1
-module meta meta.wasm sha256:74eb2bf17843d5028b62f11f4b8f70ea917134018d5b5c8c1136af4df54761b7 687 kind=0
 leaf fn 0 "scope-form-count"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-lt"
@@ -17,25 +16,10 @@ leaf fn 9 "vs.analyzer-scope/spec-opt"
 leaf fn 10 "vs.analyzer-scope/sc-to-str"
 leaf fn 11 "vs.analyzer-scope/-strlist-append"
 leaf fn 12 "exclude"
-leaf meta 0 "vs.analyzer-scope/parse-use"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer-scope"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01parse-use"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ctx"
-leaf meta 10 "\x01clause"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer-scope/name-list
 inline vs.analyzer-scope/ns-qual-name
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

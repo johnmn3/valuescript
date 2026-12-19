@@ -3,7 +3,6 @@ name vs.core/prog-h-fmt-big-dec
 source src/vs/core.vs
 span sha256:4b5cff3b1eecf91865041a7c7c1afcfa9fd7e0a9c99c72ff91d65053b7e6a598 280
 module fn fn.wasm sha256:d8086726e340676cabef03b99191aedf44a0df42a75b81e1747e46e653414383 1184 kind=1
-module meta meta.wasm sha256:7f6420f6462103be5b81f300093c0f887ea394e38db3909514df43a65b9489f7 666 kind=0
 leaf fn 0 "vs.core/prog-h-fmt-digits"
 leaf fn 1 "vs.core/rt-seqat"
 leaf fn 2 "vs.core/rt-strlen"
@@ -13,24 +12,10 @@ leaf fn 5 "0"
 leaf fn 6 "vs.core/rt-scat"
 leaf fn 7 "vs.core/rt-lng-bits"
 leaf fn 8 "vs.core/num-lt"
-leaf meta 0 "vs.core/prog-h-fmt-big-dec"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-fmt-big-dec"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-fmt-rep
 inline vs.core/prog-h-fmt-sp
 type 1 [:all [t0 t1 t2 t3] [[:Arith :add t1 :double t2] [:Arith :div t0 :double t3] [:Arith :mul t3 :double t1]] [:fn [[t0] [:any [:no-summary "vs.core/rt-scat"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

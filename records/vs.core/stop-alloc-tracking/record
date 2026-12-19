@@ -3,7 +3,6 @@ name vs.core/stop-alloc-tracking
 source src/vs/core.vs
 span sha256:d64af2fa4800c47d999406fa6b3d2b5165c8119109f6f78f8019f07d8f990299 726
 module fn fn.wasm sha256:1fae2e6ca9650c2e792f2219fa4549822f703535b07919d0ee5950c72b26e75d 973 kind=1
-module meta meta.wasm sha256:6d742cdcc795563364e2ac112538e3f9e886d63caa51d613aee999346ac98840 846 kind=0
 leaf fn 0 "vs.core/rt-alloc-track-stop"
 leaf fn 1 "vs.core/rt-accnew"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -19,24 +18,8 @@ leaf fn 11 "vs.core/rt-kvmap-own"
 leaf fn 12 "vs.core/rt-accpush"
 leaf fn 13 "vs.core/rt-accvec"
 leaf fn 14 "vs.core/rt-kstat-free"
-leaf meta 0 "vs.core/stop-alloc-tracking"
-leaf meta 1 "vs.core/rt-var-of"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01stop-alloc-tracking"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Answer the 16 per-class tracking rows\x0a   [{:cls :blockSize :allocs :frees :leaked} \xe2\x80\xa6] and disarm. A stop\x0a   while disarmed answers all-zero rows."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "zipmap"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-accvec"]]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

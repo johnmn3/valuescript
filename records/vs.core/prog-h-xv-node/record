@@ -5,7 +5,6 @@ span sha256:9de15e4c04cb005c396bb3a99ca9ebbba1fd47c4ceec8fcdbf99877fcfc11fcd 278
 module fn fn.wasm sha256:c41e33df828170f20d98ab5b74e8ef13ae533590394fa6d76bef929f6dcfb18e 608 kind=1
 module clo-24b4a05955f66ec7 clo-24b4a05955f66ec7.wasm sha256:95f3c078e7f3e8441d7ad2f827c4e482eb4c58203e153f5aa7c8752d3c9b3271 757 kind=1 cid=clo-24b4a05955f66ec7 capc=1 argc=0
 module clo-83c9d462e70f15ad clo-83c9d462e70f15ad.wasm sha256:11215c41c4ef23e9bd3b562b63319cf50ce1c19fe8569e5e17271f5e571080e1 354 kind=1 cid=clo-83c9d462e70f15ad capc=1 argc=0
-module meta meta.wasm sha256:dbcb4813912fcb4d20a86a45818bda3d62b6836b9f806c5bfc9e2e138d89946c 687 kind=0
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/rt-accpush"
 leaf fn 2 "identity"
@@ -22,25 +21,9 @@ leaf clo-24b4a05955f66ec7 4 "vs.core/rt-accpush"
 leaf clo-24b4a05955f66ec7 5 "vs.core/rt-nil"
 leaf clo-24b4a05955f66ec7 6 "vs.core/prog-h-xv-node"
 leaf clo-83c9d462e70f15ad 0 "vs.core/prog-h-xv-cells"
-leaf meta 0 "vs.core/prog-h-xv-node"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-xv-node"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01st"
-leaf meta 10 "\x01x"
-leaf meta 11 "\x01items"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-xv-fill
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-accnew"]]] [:any [:no-summary "vs.core/frame-create"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

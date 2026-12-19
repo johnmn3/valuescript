@@ -3,7 +3,6 @@ name vs.core/coll-equal-rest
 source src/vs/core.vs
 span sha256:48c7ef93b2760bf1c452e9a517e5f024d0ebb6ca3c65fad668b16d90d2e6d193 273
 module fn fn.wasm sha256:82d3051ff431bb20422aa66026b06fef4ee12f9aa26c479666b82ed688d24878 2033 kind=1
-module meta meta.wasm sha256:36c3a2780bc40f9bfa74fcc67a38155570eb37873a4d73b47e5a763d52859931 672 kind=0
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "off"
 leaf fn 2 "vs.core/prog-h-var-field-miss!"
@@ -17,25 +16,10 @@ leaf fn 9 "vs.core/__vs-strConcat"
 leaf fn 10 "two unlike slab blocks (deftype / typed array / atom) compare by block SHA, which has no in-module read"
 leaf fn 11 "vs.core/prog-h-throwable"
 leaf fn 12 "throw-error"
-leaf meta 0 "vs.core/coll-equal-rest"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01coll-equal-rest"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/-hostless-wall
 inline vs.core/vs-identical?
 type 1 [:all [t0 t1 t2 t3] [[:Get [:or :nil t0] [:key :off] [:or :nil t2]] [:Get [:or :nil t1] [:key :off] [:or :nil t3]]] [:fn [[[:or :nil t0] [:or :nil t1]] :boolean]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

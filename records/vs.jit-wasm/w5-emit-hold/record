@@ -8,7 +8,7 @@ leaf fn 1 "vs.core/num-le"
 leaf fn 2 "vs.core/num-sub"
 leaf fn 3 "vs.jit.wasm-builder/wasm-buffer-call"
 inline vs.jit-wasm/w5-hold-fi
-type 1 [:all [t0 t1 t2] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t2]] [:fn [[t0 [:or :nil t1]] :keyword]]]
+type 1 [:all [t0 t1 t2] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t2]] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-call"]]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

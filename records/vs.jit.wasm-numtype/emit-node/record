@@ -3,7 +3,6 @@ name vs.jit.wasm-numtype/emit-node
 source src/vs/jit/wasm_numtype.vs
 span sha256:810efc76540548835788dbc1268151bf7311c511a9b6dda5e1ed3edc2920951a 253
 module fn fn.wasm sha256:0b4594037d72f8ba8857792d8bb2e851f7e38d702aaa51406c7c2e41aa2a7efd 1559 kind=1
-module meta meta.wasm sha256:51172d01c042315913c00432567201e239d657dd1886c6528c1d74e1950f5845 702 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "\x02:literal"
 leaf fn 2 "identical?"
@@ -13,24 +12,8 @@ leaf fn 5 "vs.jit.wasm-numtype/emit-call-typed"
 leaf fn 6 "\x02:if"
 leaf fn 7 "vs.jit.wasm-numtype/emit-if-typed"
 leaf fn 8 "\x02:unknown"
-leaf meta 0 "vs.jit.wasm-numtype/emit-node"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit.wasm-numtype"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01emit-node"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01env"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit.wasm-numtype/node-tag
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t3] [:Counted [:or :nil t1]] [:Counted [:or :nil t2]] [:Counted [:or :nil t4]] [:Seqable [:or :nil t1] [:or :nil t1]] [:Seqable [:or :nil t1] [:or :nil t4]] [:Seqable [:or :nil t1] [:or :nil t6]] [:Seqable [:or :nil t1] [:or :nil t7]] [:Seqable [:or :nil t1] [:or :nil t8]] [:Seqable [:or :nil t2] t9] [:Seqable [:or :nil t4] [:or :nil t4]] [:Seqable [:or :nil t4] [:or :nil t5]] [:Seqable [:or :nil t5] [:or :nil t4]] [:Seqable [:or :nil t6] [:or :nil t1]] [:Seqable [:or :nil t7] [:or :nil t1]] [:Seqable [:or :nil t8] [:or :nil t1]]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] :keyword]]]
+type 1 [:all [t0] [] [:fn [[t0 :none [:any [:no-summary "vs.jit-wasm/-vconj"]]] :keyword]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:5667d4c589d2702362888dfc3b6332767aaa0541e9270f12630012d6064d4097 283
 module fn fn.wasm sha256:9eb79804a5f8024a52144742d58393d78bfb7ff2120e9457a78ad10dff3aab93 1489 kind=1
 module clo-e5f42aed9bd9ff92 clo-e5f42aed9bd9ff92.wasm sha256:e675e2ece4b64de92bfad31f2a584b7335648de1c950a4cbec812e5b8bcac210 354 kind=1 cid=clo-e5f42aed9bd9ff92 capc=1 argc=0
-module meta meta.wasm sha256:9cfe800b791771730b5347c42e5041a9508d8a1fd23fc29555af636e5eee612f 665 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
@@ -26,21 +25,6 @@ leaf fn 17 "\x02:i"
 leaf fn 18 "clo-e5f42aed9bd9ff92"
 leaf fn 19 "vs.core/make-async-iterator"
 leaf clo-e5f42aed9bd9ff92 0 "vs.core/take-async-step"
-leaf meta 0 "vs.core/take-async"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01take-async"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "\x01coll"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/async-iter-source
 inline vs.core/async-st
 inline vs.core/prog-h-async-iterable?
@@ -48,4 +32,4 @@ type 1 [:fn [[:none [:any :call-any]] [:any [:no-summary "vs.core/rt-passoc"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

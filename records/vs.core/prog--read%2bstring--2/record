@@ -3,7 +3,6 @@ name vs.core/prog--read+string--2
 source src/vs/core.vs
 span sha256:36d01f3a1980374212d940c59fa71d63cc9c1aea8e35c3c709675d07de5890ef 148
 module fn fn.wasm sha256:bfa2aaa5cbf5d9f644986b0dff2ff53a239a89ce2c70484ce202aca6ffdf9326 760 kind=1
-module meta meta.wasm sha256:b4379f452c557f679f4a5250c5ce1bb4711fc36da7bd9c136ac140d0fb97ed4f 685 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:eof"
 leaf fn 2 "vs.core/prog--contains?--2"
@@ -12,25 +11,13 @@ leaf fn 4 "vs.core/-c2-get3"
 leaf fn 5 "vs.core/prog-h-read2"
 leaf fn 6 "vs.core/rt-seqat"
 leaf fn 7 "vs.core/prog-h-trim-ws"
-leaf meta 0 "vs.core/prog--read+string--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--read+string--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01opts"
-leaf meta 10 "\x01s"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-read+string
 inline vs.core/prog-h-read-opts-eof
 type 1 [:all [t0] [] [:fn [[[:any :recursive-type] t0] [:tuple [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-ssub"]]]]]]
-caps
+caps wasi:cli/stdin wasi:filesystem/types wasi:io/streams
+caps-path wasi:cli/stdin vs.core/prog--read+string--2 vs.core/prog-h-read2 vs.core/prog-h-stdin-more wasi/fd-read
+caps-path wasi:filesystem/types vs.core/prog--read+string--2 vs.core/prog-h-read2 vs.core/prog-h-stdin-more wasi/fd-read
+caps-path wasi:io/streams vs.core/prog--read+string--2 vs.core/prog-h-read2 vs.core/prog-h-stdin-more wasi/fd-read
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

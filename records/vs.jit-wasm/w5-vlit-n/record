@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-vlit-n
 source src/vs/jit_wasm.vs
 span sha256:212bc9f467346e14df586d5709ed5a9ca8c5f2aa9d782f34b42dc07823d2f442 287
 module fn fn.wasm sha256:f9c6fcf5c57710d7fa670ae2505a722e1241b64c5a3cdb88a70b0a11f41c9672 1776 kind=1
-module meta meta.wasm sha256:6a0efd515f6c1dad3167e4893ee39c09b423ec273c9f95bc4931557116dfcbcd 659 kind=0
 leaf fn 0 "items"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -12,23 +11,9 @@ leaf fn 4 "vs.core/num-le"
 leaf fn 5 "vs.core/rt-lng-bits"
 leaf fn 6 "vs.jit-wasm/w5-ah-cand-kind?"
 leaf fn 7 "vs.core/num-lt"
-leaf meta 0 "vs.jit-wasm/w5-vlit-n"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-vlit-n"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-vec-count
 inline vs.jit-wasm/vec-item
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/frame-count"]]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

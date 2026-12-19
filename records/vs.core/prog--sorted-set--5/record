@@ -3,7 +3,6 @@ name vs.core/prog--sorted-set--5
 source src/vs/core.vs
 span sha256:8517f57ece37f42a2554d0701c01d406b5a74591901d26510c5b1a9608a0c8c1 91
 module fn fn.wasm sha256:22487be319bbd3d502e04b0e48d0d11399dfba126d03232ef8b6763ed54f1fbc 1269 kind=1
-module meta meta.wasm sha256:4492a9c3fc77e1f1bcb2ed4433aaecfd217c2dd348e7978af2e1be8eec51d6a9 716 kind=0
 leaf fn 0 "vs.core/rt-vec0"
 leaf fn 1 "vs.core/rt-vconj-lin"
 leaf fn 2 "vs.core/rt-vcount"
@@ -12,28 +11,10 @@ leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.core/rt-seqat"
 leaf fn 6 "vs.core/rt-set-assoc"
 leaf fn 7 "vs.core/num-lt"
-leaf meta 0 "vs.core/prog--sorted-set--5"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--sorted-set--5"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "\x01c"
-leaf meta 12 "\x01d"
-leaf meta 13 "\x01e"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--vector--5
 inline vs.core/prog-h-coll-sorted-set
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.core/rt-sorted-set0"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

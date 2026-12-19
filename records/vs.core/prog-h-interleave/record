@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:9aca3286ce9b966ec530209787224add24fdb6ed65e12121b9aae918eed57ebd 650
 module fn fn.wasm sha256:8dcca290f18c1dec7437137a7ba5240442c1874bd56639e09bad62cc68944f47 427 kind=1
 module clo-31ddf3cb147267be clo-31ddf3cb147267be.wasm sha256:05a59bbae61e5b5762fa8c5c8b18260c107e15be9a6da858fb217dcc5ac9b8e4 2380 kind=1 cid=clo-31ddf3cb147267be capc=1 argc=0
-module meta meta.wasm sha256:311f3e60f2ac63a7c1495ff537392ee46ca96d61ec892524d5190964d0f10ca4 665 kind=0
 leaf fn 0 "clo-31ddf3cb147267be"
 leaf fn 1 "vs.core/lazy-seq*"
 leaf clo-31ddf3cb147267be 0 "vs.core/rt-vcount"
@@ -21,24 +20,10 @@ leaf clo-31ddf3cb147267be 10 "vs.core/prog--rest"
 leaf clo-31ddf3cb147267be 11 "vs.core/prog-h-interleave"
 leaf clo-31ddf3cb147267be 12 "vs.core/prog--first"
 leaf clo-31ddf3cb147267be 13 "vs.core/frame-create"
-leaf meta 0 "vs.core/prog-h-interleave"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-interleave"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01cs"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-cell
 inline vs.core/prog-h-interleave-rests
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-accvec"]]] [:any [:no-summary "vs.core/frame-create"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

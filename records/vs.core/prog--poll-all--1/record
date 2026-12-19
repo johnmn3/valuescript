@@ -3,7 +3,6 @@ name vs.core/prog--poll-all--1
 source src/vs/core.vs
 span sha256:edf49f249a1f400076e983e24d5883e5b4219ebc1d2d1f7609bc2fb62c1de173 439
 module fn fn.wasm sha256:ec8413d8a2bad69b2d97b3694837c502967887cd1f25b0d319258e157c463640 1532 kind=1
-module meta meta.wasm sha256:a4c7dacb6086b21d737e5bf80ea4ce0c40c2732c7c76a1f6c7b6118e7f926e4f 665 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "vs.core/rt-nil"
@@ -27,20 +26,6 @@ leaf fn 19 "vs.core/rt-seqat"
 leaf fn 20 "vs.core/prog-h-ws-settled?"
 leaf fn 21 "vs.core/prog-h-future-deref"
 leaf fn 22 "vs.core/rt-vconj"
-leaf meta 0 "vs.core/prog--poll-all--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--poll-all--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ws"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ws-members
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-vec0"]]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:clocks/monotonic-clock wasi:clocks/wall-clock wasi:io/poll wasi:io/streams
@@ -52,4 +37,4 @@ caps-path wasi:io/poll vs.core/prog--poll-all--1 vs.core/prog-h-future-deref vs.
 caps-path wasi:io/streams vs.core/prog--poll-all--1 vs.core/prog-h-future-deref vs.core/prog-h-vfuture-force vs.core/task-loop! vs.core/task-run-micro! vs.core/task-run! vs.core/task-report vs.core/rt-write
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

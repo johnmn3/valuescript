@@ -3,7 +3,6 @@ name vs.analyzer/eo-note-def-site!
 source src/vs/analyzer.vs
 span sha256:6f535eb8d0c11dc763d7152ce903ba1c235ae8dcdfc0afcfe98e212a2d56a5d0 222
 module fn fn.wasm sha256:96cfc508e2aef7b9b81ddfee252e7841ea64c7c61e52bf92edd5b46f5618a3ce 1811 kind=1
-module meta meta.wasm sha256:28a55c6dd4a5cbb9eef641cf038bb3e5de7446763fafb950eb7b1042da8fb60f 743 kind=0
 leaf fn 0 "vs.analyzer/eo-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -16,28 +15,10 @@ leaf fn 8 "reset!"
 leaf fn 9 "vs.analyzer/auto-walk-busy"
 leaf fn 10 "vs.analyzer/f1-walk-q"
 leaf fn 11 "vs.analyzer/eo-note-def!"
-leaf meta 0 "vs.analyzer/eo-note-def-site!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-note-def-site!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01qualified"
-leaf meta 10 "\x01name-sym"
-leaf meta 11 "\x01dmeta"
-leaf meta 12 "\x01init"
-leaf meta 13 "\x01ns"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-on?
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted t3] [:Join [:tuple [:tuple [:any [:no-summary "form-nth"]] t2 :long]] [:vec [:tuple [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] :long]] t4] [:Join [:tuple] t4 t3] [:Seqable t3 t5] [:Seqable t5 [:any [:no-summary "form-nth"]]]] [:fn [[:string t0 [:or :nil t1] t2 :nil] :nil]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/eo-note-def-site! vs.analyzer/eo-on? System/getenv
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

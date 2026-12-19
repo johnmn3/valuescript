@@ -1,8 +1,6 @@
 aget
 alength
-clojure.core/merge
 js/Array.isArray
-list
 nil?
 ref-instance?
 type-byte
@@ -13,9 +11,5 @@ vs.core/coll-jsset-tagged?
 vs.core/js-typeof
 vs.core/num-equals
 vs.core/num-sub
-vs.core/prog-h-def-meta!
 vs.core/prog-h-throwable
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

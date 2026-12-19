@@ -1,6 +1,5 @@
 not
 vs.core/num-gt
 vs.core/num-lt
-vs.core/rt-dbl-bits
 vs.macros/and-core
 vs.macros/defn-core

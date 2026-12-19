@@ -3,7 +3,6 @@ name vs.core/prog-h-var-meta-swap!
 source src/vs/core.vs
 span sha256:0c780e4fc790694a85e1530f6d051ca479403e98dfb2dfa0a99587ac1aee6fa2 565
 module fn fn.wasm sha256:3a6b7c78a0b3e2c25d013fe1930bbea2515d8d7122cf125603a77e26200d075e 2074 kind=1
-module meta meta.wasm sha256:d9063347416ef314bdb587f34911cb02b5a4a1b7fad907460386ae7c47735899 720 kind=0
 leaf fn 0 "vs.core/rt-epoch-pin"
 leaf fn 1 "vs.core/prog-h-var-meta"
 leaf fn 2 "vs.core/prog-h-state-guarded-apply"
@@ -18,24 +17,6 @@ leaf fn 10 "java.lang.IllegalStateException"
 leaf fn 11 "swap!: CAS retry cap (1000) exhausted"
 leaf fn 12 "vs.core/prog-h-throwable"
 leaf fn 13 "throw-error"
-leaf meta 0 "vs.core/prog-h-var-meta-swap!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-var-meta-swap!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "\x01f"
-leaf meta 11 "\x01x"
-leaf meta 12 "\x01y"
-leaf meta 13 "\x01n"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-state-cap-exhausted
 type 1 [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-vslice"]] [:any [:no-summary "vs.core/rt-nil"]] :long] [:any [:no-summary "vs.core/rt-rethrow"]]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
@@ -44,4 +25,4 @@ caps-path wasi:cli/stdout vs.core/prog-h-var-meta-swap! vs.core/prog-h-state-gua
 caps-path wasi:io/streams vs.core/prog-h-var-meta-swap! vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

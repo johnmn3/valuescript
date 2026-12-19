@@ -3,7 +3,6 @@ name vs.core/vs-equal
 source src/vs/core.vs
 span sha256:d17fb064468c7a7003bc16b992f2b5eb6acd14c2428e56196c4415c92635efeb 1734
 module fn fn.wasm sha256:f06db22bbc4a222895d2de9450ee2523ed657a0b310b0f28b48ce58224a17be2 5096 kind=1
-module meta meta.wasm sha256:9671245c1e22a2ee629ffaff4dfa05bb278ad805136e1a2036352dce8db9d7c4 1451 kind=0
 leaf fn 0 "vs.core/strict-equal?"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.core/equal-maps"
@@ -20,24 +19,6 @@ leaf fn 12 "vs.core/equal-seqs"
 leaf fn 13 "vs.core/coll-equal-rest"
 leaf fn 14 "vs.core/coll-node?"
 leaf fn 15 "vs.core/coll-lazy?"
-leaf meta 0 "vs.core/vs-equal"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-equal"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Structural equality (Clojure `=` semantics), grounded in core.vs:\x0a   a type-byte-dispatched STRUCTURAL WALK \xe2\x80\x94 never a seal digest (see\x0a   the block comment above). Host `===` short-circuits first (covers\x0a   identity, nil/nil, and every scalar). Two distinct Refs dispatch on\x0a   the type byte: maps (0x16/0xED, any mix) compare order-independent;\x0a   sets (0xEE) order-independent; vecs/lists (0x12/0x13, any mix)\x0a   positional; everything recurses through `vs-equal`. Two known\x0a   collections of different categories are unequal; any other Ref\x0a   pair (deftype / typed-array / unknown) takes `coll-equal-rest`.\x0a   A non-Ref pair that is not `===` is unequal (a Cons/LazySeq pair\x0a   goes through `coll-equal-rest`, which answers false for it)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01a"
-leaf meta 12 "\x01b"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "zipmap"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.core/consish?
 inline vs.core/equal-sets
 inline vs.core/known-collection-type?
@@ -47,4 +28,4 @@ type 1 [:fn [[[:any [:no-summary "vs.core/vector-nth-arm"]] [:any [:no-summary "
 caps
 cons alloc
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

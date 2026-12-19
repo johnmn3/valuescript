@@ -3,23 +3,9 @@ name vs.core/prog--str--0
 source src/vs/core.vs
 span sha256:379ecb124a8e67bca75e01b62349175d1a1d5d0439ae99a05482c5d7582bc7c5 57
 module fn fn.wasm sha256:cd794da6a3c771db23aa28b788768ceb075bc989047192f2e1d77d80e249c7ce 368 kind=1
-module meta meta.wasm sha256:481b9617ce473cd6e58c54cd6d4790a160b402f1bf285b377297d8df71e660a5 638 kind=0
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/rt-str1"
-leaf meta 0 "vs.core/prog--str--0"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--str--0"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-str1"]]]]
 caps
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

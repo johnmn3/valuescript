@@ -3,7 +3,6 @@ name vs.core/prog-h-arr-coerce
 source src/vs/core.vs
 span sha256:77a325c06ff4e63e1131c224b85a907ed895267a2cbbb785ca042dd97442f597 991
 module fn fn.wasm sha256:4c1b50d5dca97f4c65390074139351673b6df85edf11ee1c169460b2d2c8ee6c 7655 kind=1
-module meta meta.wasm sha256:d213010241db6237a3f66aaeeabbdc61173bec6eed39cb86afaed808c3f400bb 676 kind=0
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-map0"
@@ -30,21 +29,6 @@ leaf fn 22 "vs.core/rt-bool?"
 leaf fn 23 " cannot be cast to class java.lang.Boolean"
 leaf fn 24 "vs.core/rt-lng-bits"
 leaf fn 25 "vs.core/num-equals"
-leaf meta 0 "vs.core/prog-h-arr-coerce"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-arr-coerce"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01k"
-leaf meta 10 "\x01v"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--double--1
 inline vs.core/prog-h-arr-num
 inline vs.core/prog-h-throwable
@@ -52,4 +36,4 @@ type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/num
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

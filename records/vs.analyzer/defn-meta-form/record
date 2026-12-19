@@ -3,7 +3,6 @@ name vs.analyzer/defn-meta-form
 source src/vs/analyzer.vs
 span sha256:0bec7d5da0a24f97f1272660fc0861493a75471fcc18df225f84277cdefe15a6 1694
 module fn fn.wasm sha256:40378b7db6effb567681c40d00fae5c56292773b467bec67bc02d1b81e6ddb7b 8228 kind=1
-module meta meta.wasm sha256:796ee169be42fa662453852977223b341a1d9b444d3652f36159a14ea7158b9b 688 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -29,25 +28,10 @@ leaf fn 21 "vs.analyzer/reader-symbol"
 leaf fn 22 "vs.analyzer/make-list"
 leaf fn 23 "arglists"
 leaf fn 24 "doc"
-leaf meta 0 "vs.analyzer/defn-meta-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01defn-meta-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01private?"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/arglist-sig
 inline vs.analyzer/kw-map-form
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

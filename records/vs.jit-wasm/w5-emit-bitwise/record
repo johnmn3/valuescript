@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-emit-bitwise
 source src/vs/jit_wasm.vs
 span sha256:e369e8220581e6967b4b017f22bdb33ef43f09e2d6036b93431f654fca16f690 483
 module fn fn.wasm sha256:e4253471c2b1e58c465c85ea18e0e3df926eb4ceaf6004da4c8118605e6b9d4b 3521 kind=1
-module meta meta.wasm sha256:bdd49806611ff4760895ec77c644af680041aba60638361795217a64d4dc6e1d 684 kind=0
 leaf fn 0 "bit-and"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -18,22 +17,7 @@ leaf fn 10 "bit-shift-right"
 leaf fn 11 "vs.jit.wasm-builder/i32-shr-s"
 leaf fn 12 "shift-left-i32"
 leaf fn 13 "vs.jit.wasm-builder/i32-shr-u"
-leaf meta 0 "vs.jit-wasm/w5-emit-bitwise"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-bitwise"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01name"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] :keyword]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/i32-and"]]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

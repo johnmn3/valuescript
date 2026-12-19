@@ -3,25 +3,8 @@ name vs.core/prog--swap-vals!--3
 source src/vs/core.vs
 span sha256:cf6c703534dcdb537bb434f64c55e59e043442082d25de524ca9ac04337d1789 90
 module fn fn.wasm sha256:2aae4fb8002c7b9bd11982b628f3564c94660c9cf7ae1b621dd6b5b7e71ad3bb 412 kind=1
-module meta meta.wasm sha256:c092897aa0e430d962621c23d38cb990ef2e03ded2e847d3ed89e0c820a774b1 692 kind=0
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-state-swap-loop!"
-leaf meta 0 "vs.core/prog--swap-vals!--3"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--swap-vals!--3"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01f"
-leaf meta 11 "\x01x"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-vslice"]]] [:any [:no-summary "vs.core/rt-rethrow"]]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
 caps-path wasi:cli/stderr vs.core/prog--swap-vals!--3 vs.core/prog-h-state-swap-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
@@ -29,4 +12,4 @@ caps-path wasi:cli/stdout vs.core/prog--swap-vals!--3 vs.core/prog-h-state-swap-
 caps-path wasi:io/streams vs.core/prog--swap-vals!--3 vs.core/prog-h-state-swap-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

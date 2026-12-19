@@ -3,7 +3,6 @@ name vs.wasm.backend/d-sc-wrap
 source src/vs/wasm/backend.vs
 span sha256:015702846ae45ed63be9ffe73dfcf94c1de187f0683cca7ac9b29cbfc99427aa 985
 module fn fn.wasm sha256:97c3cea9d6f9b1788a7b48a5497f03278d6e5208848a07a6970f5fefcf190761 1039 kind=1
-module meta meta.wasm sha256:221b58659b04449d4a468dc7f86bbdab2242fc7f8931d4ab847e42186bced1c3 1239 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-sc-raw-mt?"
 leaf fn 2 "vs.jit-wasm/w5-sc-raw-park"
@@ -16,30 +15,8 @@ leaf fn 8 "vs.wasm.backend/d-cx-keep-ps"
 leaf fn 9 "vs.wasm.backend/d-sc-close-all"
 leaf fn 10 "vs.compiler-utils/form-conj"
 leaf fn 11 "vs.compiler-utils/dsl-list*"
-leaf meta 0 "vs.wasm.backend/d-sc-wrap"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-sc-wrap"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "the scope wrapper of a frame's body b0 of type rmt (L24 THE SCOPE PER FORM) \xe2\x80\x94 $entry's and each raw instance's: the\x0a   kept params and the body's scope opened, then b0 under d-sc-close-all; nil when a raw value has no park to wait in\x0a   around the closes. ibody: the fn's IR body; sk: (env0 pslots kp) \xe2\x80\x94 the frame's env before the scope, its param slots,\x0a   the kept cx positions (or empty). uni-module calls it only when the frame has a scope (sc)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01ibody"
-leaf meta 13 "\x01sk"
-leaf meta 14 "\x01env"
-leaf meta 15 "\x01b0"
-leaf meta 16 "\x01rmt"
-leaf meta 17 "vs.core/rt-vec-lit"
-leaf meta 18 "list"
-leaf meta 19 "zipmap"
-leaf meta 20 "merge"
-leaf meta 21 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/cx-mb
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Counted [:or :nil t3]] [:Seqable [:or :nil t3] t6]] [:fn [[t0 [:or :nil t1] t2 [:or :nil t3] t4 t5] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 t2 t3 t4 t5] [:any [:no-summary "vs.compiler-utils/dsl-list*"]]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

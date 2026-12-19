@@ -1,10 +1,8 @@
 alength
-clojure.core/merge
 ex-info
 hash-map
 js/Math.trunc
 js/Number.isFinite
-list
 not
 vs.core/num-add
 vs.core/num-div
@@ -14,12 +12,8 @@ vs.core/num-gt
 vs.core/num-lt
 vs.core/num-mul
 vs.core/num-sub
-vs.core/prog-h-def-meta!
 vs.core/rt-dbl-bits
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-str-byte-at
-vs.core/rt-var-of-fn
 vs.core/to-number-digit?
 vs.core/to-number-whitespace?
 vs.macros/and-core

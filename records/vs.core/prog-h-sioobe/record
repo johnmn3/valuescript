@@ -3,7 +3,6 @@ name vs.core/prog-h-sioobe
 source src/vs/core.vs
 span sha256:d5fa9a744977fa20481d4cd431366a27d690b33d84c38eabf093902c5739db87 258
 module fn fn.wasm sha256:3c159b8a114c7b17e24376f20b5cbab0258c901df72464b981cf722614cf5f74 537 kind=1
-module meta meta.wasm sha256:20d11c02a3bc3e3da6c8a67c056bfbfc4b98ad64ceae3928254c778ed305bbdf 668 kind=0
 leaf fn 0 "java.lang.StringIndexOutOfBoundsException"
 leaf fn 1 "Index "
 leaf fn 2 "vs.core/rt-str1"
@@ -11,23 +10,8 @@ leaf fn 3 "vs.core/rt-scat"
 leaf fn 4 " out of bounds for length "
 leaf fn 5 "vs.core/prog-h-throwable"
 leaf fn 6 "throw-error"
-leaf meta 0 "vs.core/prog-h-sioobe"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-sioobe"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01i"
-leaf meta 10 "\x01n"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :none]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

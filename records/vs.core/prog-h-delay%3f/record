@@ -3,7 +3,6 @@ name vs.core/prog-h-delay?
 source src/vs/core.vs
 span sha256:ce3ad846e817ea9031fbff818a2c8e7c2360cbdbc736c9a93a34ba299d048bb3 155
 module fn fn.wasm sha256:b11d26cdfc775839bd4005dd4f226c30f393762c8e2e4f7bcf0597028b67eeba 707 kind=1
-module meta meta.wasm sha256:a6866eb680d44c44c628de40c237df456737f3e57ccb1b157eb4f47a5020140d 656 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
@@ -11,21 +10,7 @@ leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "vs.core/-c2-get3"
 leaf fn 5 "clojure.core/Delay"
 leaf fn 6 "vs.core/num-equals"
-leaf meta 0 "vs.core/prog-h-delay?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-delay?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] :boolean]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

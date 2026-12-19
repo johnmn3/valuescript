@@ -1,12 +1,6 @@
-clojure.core/merge
-list
 vs.core/num-inc
 vs.core/num-lt
 vs.core/num-mul
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.jit-wasm/call-arg
 vs.jit-wasm/vec-item
 vs.jit-wasm/w5-emit-dcall

@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:70fb2b1f839d072f9861fa5ea824fc23055dad9a80695fd53949de04d59c85d6 561
 module fn fn.wasm sha256:b02b8df5d4b3cfb12e9d2a7d613bca0322a0d6df2f6b490bdf01c44d1e85e810 2400 kind=1
 module clo-38e513515e26d12e clo-38e513515e26d12e.wasm sha256:cd6c9f5cb8235dfa944e8eecada68b0f12e09bd28bf158613e5029697180a36a 346 kind=1 cid=clo-38e513515e26d12e capc=0 argc=1
-module meta meta.wasm sha256:cd128a61415df31c25c30952e9f7e90220d1cae5b1e342731b2e50ca4c3782f8 747 kind=0
 leaf fn 0 "clo-38e513515e26d12e"
 leaf fn 1 "vs.core/rt-lazy?"
 leaf fn 2 "vs.core/rt-lzv"
@@ -29,22 +28,6 @@ leaf fn 20 "\x02:message"
 leaf fn 21 "Assert failed: (every? symbol? argv)"
 leaf fn 22 "throw-error"
 leaf clo-38e513515e26d12e 0 "vs.core/rt-sym?"
-leaf meta 0 "vs.core/prog--clojure-template--apply-template--3"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--clojure-template--apply-template--3"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01argv"
-leaf meta 10 "\x01expr"
-leaf meta 11 "\x01values"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--clojure-walk--postwalk-replace
 inline vs.core/prog--every?
 inline vs.core/prog-h-throwable
@@ -55,4 +38,4 @@ caps-path wasi:cli/stdout vs.core/prog--clojure-template--apply-template--3 vs.c
 caps-path wasi:io/streams vs.core/prog--clojure-template--apply-template--3 vs.core/prog--clojure-walk--postwalk-replace vs.core/prog-h-walk-rec vs.core/prog-h-walk-node vs.core/rt-write
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -2,8 +2,7 @@ vs-record 1
 name vs.analyzer/mx=
 source src/vs/analyzer.vs
 span sha256:42a50b8eb43d1a60f7671eb977e45ccaac09921a1a47a5a541e1ae4a434b2175 581
-module fn fn.wasm sha256:de7e3b3506f11deca1f91e6e9517a4d4ff70f48de825cbe9f254e28c674b873e 5715 kind=1
-module meta meta.wasm sha256:e6e2b042847fb429a67bb65c0f50bf7813550339f92790f59795c2b95a611dba 656 kind=0
+module fn fn.wasm sha256:2d25d148d784cb428d184fa6dab98b6019b08c4a776095eb0d372d9273d0a503 5435 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -13,31 +12,14 @@ leaf fn 5 "vs.analyzer/mx="
 leaf fn 6 "vs.analyzer/mx-map="
 leaf fn 7 "vs.analyzer/form-set?"
 leaf fn 8 "name"
-leaf fn 9 "vs.core/rt-kw-text"
-leaf fn 10 "vs.core/prog--namespace--1"
-leaf fn 11 "fn?"
-leaf meta 0 "vs.analyzer/mx="
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01mx="
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 9 "vs.reader/keyword-ns"
+leaf fn 10 "fn?"
 inline vs.analyzer/mx-coll?
 inline vs.analyzer/mx-items=
 inline vs.analyzer/mx-seq-form?
 inline vs.analyzer/mx-set=
-inline vs.reader/keyword-ns
 type 1 [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]]] [:or :boolean :nil]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

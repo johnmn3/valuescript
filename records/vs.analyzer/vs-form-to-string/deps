@@ -1,9 +1,7 @@
 analyzer-string?
-clojure.core/merge
 form-list?
 form-map?
 form-vector?
-list
 nil?
 reader-keyword?
 reader-symbol-name
@@ -12,11 +10,7 @@ reader-symbol?
 str
 vs.analyzer/form-set?
 vs.analyzer/vs-forms-text
-vs.core/prog-h-def-meta!
 vs.core/rt-ch-pr
 vs.core/rt-char?
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core

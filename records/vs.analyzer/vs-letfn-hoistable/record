@@ -3,7 +3,6 @@ name vs.analyzer/vs-letfn-hoistable
 source src/vs/analyzer.vs
 span sha256:7ea0baacff8e0b704c8ce553f18c5cd42bcb571a48e4fc490484095d61a54704 3082
 module fn fn.wasm sha256:5c0de70e6d522f55685b453a38b2c349c9a9f671a669c153c807f36f1f0658e1 5486 kind=1
-module meta meta.wasm sha256:212ea2edd1b46f694582ded2bbabce850c1ed2463f1b7f8d7c145930135ee052 722 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/letfn-specs-valid"
 leaf fn 2 "vs.analyzer/scope-child"
@@ -25,27 +24,10 @@ leaf fn 17 "vs.analyzer/vs-child-opts"
 leaf fn 18 "vs.analyzer/vs-analyze"
 leaf fn 19 "vs.analyzer/vs-analyze-stmts"
 leaf fn 20 "vs.analyzer/letfn-captures-outer?"
-leaf meta 0 "vs.analyzer/vs-letfn-hoistable"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-letfn-hoistable"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01scope"
-leaf meta 11 "\x01nsc"
-leaf meta 12 "\x01opts"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-body
 inline vs.analyzer/vs-fn-params!
-type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t0] :boolean t2] [:Join [:or :nil t1] :nil t3]] [:fn [[[:any [:no-summary "polymorphic-nth"]] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-letfn-node"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:any [:no-summary "polymorphic-nth"]] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-letfn-node"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

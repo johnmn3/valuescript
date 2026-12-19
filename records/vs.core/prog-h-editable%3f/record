@@ -3,7 +3,6 @@ name vs.core/prog-h-editable?
 source src/vs/core.vs
 span sha256:dcec1bdb948eff97f00dfac629f08fd92636c6b1e9981bb578b0bf31c7fb7a62 214
 module fn fn.wasm sha256:ded0ffed5ce993dba365aa5a4e391e0d2897ba5808f32dfcd975374d5c613094 1251 kind=1
-module meta meta.wasm sha256:565bc6a9b078c90631da2f497abefeb7070b836c3c56e7bd0da7db6109db617b 662 kind=0
 leaf fn 0 "vs.core/rt-vec?"
 leaf fn 1 "vs.core/rt-map?"
 leaf fn 2 "vs.core/rt-sorted?"
@@ -11,21 +10,7 @@ leaf fn 3 "vs.core/rt-typed-kind"
 leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "vs.core/prog-h-host-obj?"
-leaf meta 0 "vs.core/prog-h-editable?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-editable?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] :boolean]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -1,12 +1,6 @@
-clojure.core/merge
 form-nth
-list
 nil?
 vs.analyzer/f6-direct-line-fn?
 vs.analyzer/f6-direct-lines-of
 vs.analyzer/f6-direct-unit-def
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

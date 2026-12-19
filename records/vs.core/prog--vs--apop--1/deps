@@ -1,13 +1,7 @@
-clojure.core/merge
-list
-vs.core/prog-h-def-meta!
 vs.core/rt-acc-empty?
 vs.core/rt-acc-pop!
 vs.core/rt-acc?
-vs.core/rt-kvmap-own
 vs.core/rt-nil
-vs.core/rt-ns-of
 vs.core/rt-store!
 vs.core/rt-trap
-vs.core/rt-var-of-fn
 vs.macros/defn-core

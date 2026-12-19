@@ -3,7 +3,6 @@ name vs.wasm.backend/d-emit-as-boxed
 source src/vs/wasm/backend.vs
 span sha256:77be1a07be435aa0b7d99901a93b3947b40de6a69e728343cdbbcab8cb90cce6 761
 module fn fn.wasm sha256:584c234e3c349b8db7d74d3bade2038b724604538db613de15badf6375474d23 2431 kind=1
-module meta meta.wasm sha256:558b43a4e0d3623130bf3db28c5cf33f3b01c011cbe404bdfd1723edd301d240 807 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.wasm.backend/d-emit-typed"
 leaf fn 2 "vs.compiler-utils/pair-form"
@@ -25,31 +24,10 @@ leaf fn 17 "vs.wasm.backend/callee"
 leaf fn 18 "vs.compiler-utils/dsl-list*"
 leaf fn 19 "vs.compiler-utils/pair"
 leaf fn 20 "vs.wasm.backend/d-coerce"
-leaf meta 0 "vs.wasm.backend/d-emit-as-boxed"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-emit-as-boxed"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-as over the boxed targets"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "\x01target"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/canon-box-form
 inline vs.wasm.backend/cx-mb
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1] :long] [:any [:no-summary "vs.core/rt-flist2"]]]]]
-caps wasi:cli/environment
-caps-path wasi:cli/environment vs.wasm.backend/d-emit-as-boxed vs.jit-wasm/w5-nilbool-kind vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :long] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

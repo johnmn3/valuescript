@@ -3,7 +3,6 @@ name vs.jit-wasm/w3-emit-eq
 source src/vs/jit_wasm.vs
 span sha256:1c87ce73e19a7e8e4628785bd7cfb6444f55f63b61a04adb042621854b19f0e3 5984
 module fn fn.wasm sha256:7db7c80692f7ed6ff6fc567a16d30470c58e5ec883e46bad985bfebab870e2a3 5357 kind=1
-module meta meta.wasm sha256:a1fb445113b6a68f4ee176798bc2adb6d4c5cf9f26c97e82239dfa17b753c60c 705 kind=0
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w13-expr-mt"
@@ -32,23 +31,6 @@ leaf fn 24 "vs.jit-wasm/wu-fi-d2"
 leaf fn 25 "vs.jit-wasm/w5-emit-dcall"
 leaf fn 26 "vs.jit-wasm/emit-gap"
 leaf fn 27 "vs.jit-wasm/w5-emit-as"
-leaf meta 0 "vs.jit-wasm/w3-emit-eq"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w3-emit-eq"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01env"
-leaf meta 12 "\x01negate"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/expr-machine-type
 inline vs.jit-wasm/ir-lit-kind
@@ -57,4 +39,4 @@ inline vs.jit-wasm/uni-neq-off
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:or :boolean :nil]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

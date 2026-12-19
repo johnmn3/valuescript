@@ -3,7 +3,6 @@ name vs.reader/vs-read-char
 source src/vs/reader.vs
 span sha256:5f810db1544cd730c9eb7084ffbe4d7814bf23aed7bdf727e53cf4a7a837007f 1519
 module fn fn.wasm sha256:38860759ea6bc1f78a3ebdc33d010061e929354342dfe8efbb25d905afcc08ad 5934 kind=1
-module meta meta.wasm sha256:babb459eceb17825d09c8870a9ac6c8a79f34142ae1c25508b5e8557fbefdf5c 663 kind=0
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 "vs.reader/cursor-at-end?"
 leaf fn 2 "Unexpected EOF after \\"
@@ -34,20 +33,6 @@ leaf fn 26 "vs.core/num-le"
 leaf fn 27 "vs.reader/vs-read-char-octal"
 leaf fn 28 "vs.reader/vs-read-char-utf8"
 leaf fn 29 "vs.core/rt-char-of-text"
-leaf meta 0 "vs.reader/vs-read-char"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.reader"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-read-char"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01reader"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.reader/vs-octal-char?
 inline vs.reader/vs-read-char-uhex
 inline vs.reader/vs-unicode-char?
@@ -55,4 +40,4 @@ type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader/reader-error!"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

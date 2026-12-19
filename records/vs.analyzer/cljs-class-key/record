@@ -3,7 +3,6 @@ name vs.analyzer/cljs-class-key
 source src/vs/analyzer.vs
 span sha256:1baec9b760006fc1b3b0daf0a737ee637c296c5724a7b6816f0dc0b80227530b 421
 module fn fn.wasm sha256:ddb9b16ff19486338f5e5b6aef02848c2dffc1ae210d5c52eb660a8bb22142cc 3397 kind=1
-module meta meta.wasm sha256:ca4cafbb42a001544db690aeba152f1e07fbcf14d5e1bc0d0c279655b8469e6c 701 kind=0
 leaf fn 0 "vs.analyzer/cljs-dialect"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -20,25 +19,9 @@ leaf fn 12 "cljs.core."
 leaf fn 13 "--vs-new"
 leaf fn 14 "str"
 leaf fn 15 "vs.analyzer-scope/nsc-defs-has?"
-leaf meta 0 "vs.analyzer/cljs-class-key"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cljs-class-key"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ts-ns"
-leaf meta 10 "\x01ts-name"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/cljs-lowering?
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] :string t1] [:or :nil :string]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,7 +3,6 @@ name vs.core/prog--update--4
 source src/vs/core.vs
 span sha256:af0ce8142a52ae196ab44861b837cb393fe42d3129fcd7f5e6f606368fbb186e 170
 module fn fn.wasm sha256:121e66bc546af2450ddc0d97e2dee5e89b70ec07634f0b90a0e0a23eb632c864 627 kind=1
-module meta meta.wasm sha256:8ed57cfe060abae766bf6d0bf474ef9cadb0577eaa573ea28c833b21de304212 696 kind=0
 leaf fn 0 "vs.core/line-view?"
 leaf fn 1 "vs.core/line-view-vec"
 leaf fn 2 "vs.core/prog--update--4"
@@ -11,25 +10,8 @@ leaf fn 3 "vs.core/rt-nil"
 leaf fn 4 "vs.core/-c2-get3"
 leaf fn 5 "vs.core/rt-call2"
 leaf fn 6 "vs.core/prog--assoc--3"
-leaf meta 0 "vs.core/prog--update--4"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--update--4"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01m"
-leaf meta 10 "\x01k"
-leaf meta 11 "\x01f"
-leaf meta 12 "\x01x"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[[:any :recursive-type] [:any [:no-summary "vs.core/rt-struct-shape"]] t0 t1] [:any [:no-summary "vs.core/rt-passoc"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

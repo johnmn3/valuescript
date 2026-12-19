@@ -3,7 +3,6 @@ name vs.analyzer/cvw-loop-form
 source src/vs/analyzer.vs
 span sha256:d5355a7165fa5f57be4b6e604cc21d86d4690b4a15053b526ba733aef06c4a25 672
 module fn fn.wasm sha256:47b4a94b011b8dcadc1be25c147c890caf2dc752db005f624aa880a2b880bfc4 4399 kind=1
-module meta meta.wasm sha256:68990e5e185e3b39b9f754936ce22bb1b780bf607d449b176b1239badef72ac4 696 kind=0
 leaf fn 0 "vs.analyzer/shape-off-keys"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -31,28 +30,12 @@ leaf fn 23 "peek"
 leaf fn 24 "get"
 leaf fn 25 "vs.analyzer/cvw-cand?"
 leaf fn 26 "vs.analyzer/cvw-loop-at"
-leaf meta 0 "vs.analyzer/cvw-loop-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cvw-loop-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01scope"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/cvw-reader-name?
 inline vs.analyzer/sbv-on?
 inline vs.analyzer/shape-off?
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1]] [:any :ambiguous]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any :ambiguous]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/cvw-loop-form vs.analyzer/shape-off? System/getenv
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

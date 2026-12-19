@@ -3,7 +3,6 @@ name vs.jit-wasm/w7i-refs-slot?
 source src/vs/jit_wasm.vs
 span sha256:f3d2d6a0ae58b7e0055c80b4704f18b4d4aa6007d5467f3cd937f2486e367caf 1135
 module fn fn.wasm sha256:6290c638ae91c9a6e8376fc008657cecde9a113f2dad13547e0433caff7e0c40 4496 kind=1
-module meta meta.wasm sha256:87e27ccd32705a73e0850c210bbd1aadb59a7f73469b169b230caf5cfa5e2cf3 678 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "slot"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -15,22 +14,7 @@ leaf fn 7 "vs.core/num-ge"
 leaf fn 8 "vs.jit-wasm/w7i-seq-ref-count"
 leaf fn 9 "vs.jit-wasm/w7i-seq-ref"
 leaf fn 10 "vs.jit-wasm/ir-count"
-leaf meta 0 "vs.jit-wasm/w7i-refs-slot?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w7i-refs-slot?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "\x01s"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] :boolean]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

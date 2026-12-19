@@ -1,14 +1,8 @@
-clojure.core/merge
-list
 nil?
 vs.core/__vs-strConcat
 vs.core/carrier-head
 vs.core/frame-slot-offset
 vs.core/lazy-cell?
 vs.core/print-seq-items
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.core/vs-pr-str
 vs.macros/defn-core

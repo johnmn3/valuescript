@@ -3,7 +3,6 @@ name vs.jit-wasm/wclo-capture-dense?
 source src/vs/jit_wasm.vs
 span sha256:8604a7ee7a858bd7b580124cc2885eb922e746c1e861fdd53b5a25014766c62c 259
 module fn fn.wasm sha256:c8cf56ca98d8c3664e1d00b61c558782ed09900992c5ddf5c39a3f7cb174fe30 4435 kind=1
-module meta meta.wasm sha256:c5f2c780091467c63902bcf377e9e81d7a334e8618384ac07a8286b76ae053cf 730 kind=0
 leaf fn 0 "params"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -11,25 +10,8 @@ leaf fn 3 "slot"
 leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "vs.core/num-lt"
 leaf fn 6 "vs.core/num-add"
-leaf meta 0 "vs.jit-wasm/wclo-capture-dense?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01wclo-capture-dense?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01adder"
-leaf meta 10 "\x01innerfn"
-leaf meta 11 "\x01capc"
-leaf meta 12 "\x01pcount"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/param-slot
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t2 :long t4]] [:fn [[[:or :nil t0] [:or :nil t1] t2 t3] :boolean]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,7 +3,6 @@ name vs.core/prog-h-doc-chunk
 source src/vs/core.vs
 span sha256:f5b76be7aa1b21836c813df680aa39d05e3bac9836adb42ede72bb078ded66e9 219
 module fn fn.wasm sha256:17c801cd96fc02a41de115674a264602134e05498c97cecfd91e759260fe2609 628 kind=1
-module meta meta.wasm sha256:5dee47225027a69cfc24a64b64b1d8242f9547d3bf93fc99f856c82ea5f2e27c 662 kind=0
 leaf fn 0 " vs-doc-chunk "
 leaf fn 1 "vs.core/prog-h-str1"
 leaf fn 2 "vs.core/rt-scat"
@@ -11,22 +10,8 @@ leaf fn 3 "vs.core/rt-var-find"
 leaf fn 4 "vs.core/rt-nil?"
 leaf fn 5 "vs.core/prog-h-doc-chunk-text"
 leaf fn 6 "vs.core/rt-var-set!"
-leaf meta 0 "vs.core/prog-h-doc-chunk"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-doc-chunk"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01i"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-scat"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

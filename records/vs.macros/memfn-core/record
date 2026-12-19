@@ -3,7 +3,6 @@ name vs.macros/memfn-core
 source src/vs/macros.vs
 span sha256:a2038aea647bafcf895815a77e7a4eb0908eebe77e55a9089618d2fa0e8dec16 226
 module fn fn.wasm sha256:9da96ea6077f42ddd4ff6598e0d636a02fa8efa491454c40b236c9dc1d2ad4c4 4875 kind=1
-module meta meta.wasm sha256:c10d77c869353df7c2075ed59f2c30f3d733d683a999fce397421871f8f643bb 672 kind=0
 leaf fn 0 "memfn_target__"
 leaf fn 1 "str"
 leaf fn 2 "vs.reader-host/sym"
@@ -19,21 +18,6 @@ leaf fn 11 "vs.form-runtime/isList"
 leaf fn 12 "vs.form-runtime/makeVector"
 leaf fn 13 "."
 leaf fn 14 "vs.form-runtime/makeList"
-leaf meta 0 "vs.macros/memfn-core"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01memfn-core"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01name"
-leaf meta 10 "\x01args"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-into
 inline vs.macros/-acc1
 inline vs.macros/-acc2
@@ -46,4 +30,4 @@ type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeLi
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

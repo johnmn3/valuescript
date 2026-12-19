@@ -3,25 +3,10 @@ name vs.core/char-lower-case
 source src/vs/core.vs
 span sha256:249847bcf5b5c4021e7a67676b900fc3ad55ad9f4cb9cf23e23c05b799c008ae 70
 module fn fn.wasm sha256:2c5bdcd9ac2f5a4f05e7ec1fd4e673ae1c97d0adcd108082d0917b35889fb526 407 kind=1
-module meta meta.wasm sha256:59c5ad984382930801cc41310245e040654cb5ba721c7979177e75aea23efb5f 660 kind=0
 leaf fn 0 "vs.core/prog-h-cs-text"
 leaf fn 1 "vs.core/prog-h-cs-case"
-leaf meta 0 "vs.core/char-lower-case"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01char-lower-case"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-str-all"]]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

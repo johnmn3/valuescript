@@ -1,7 +1,5 @@
-clojure.core/merge
 deref
 form-nth
-list
 nil?
 not
 reader-symbol-name
@@ -31,10 +29,6 @@ vs.analyzer/f1-locals0
 vs.analyzer/f1-qname
 vs.analyzer/mx-macro-for-head
 vs.core/num-equals
-vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core

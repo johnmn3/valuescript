@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-emit-coll-key
 source src/vs/jit_wasm.vs
 span sha256:0035760615284bd2ce763cd95a5855943265db89aa93048a6fbe7761776db587 399
 module fn fn.wasm sha256:18506c346ee550738b4c4759ff48a25107e600b60059de74d58b5fd9cf9d93c8 2480 kind=1
-module meta meta.wasm sha256:7418a696d14e6711d401a6ea219491d4672dab842d6ffbbf285c70601cf3bea0 700 kind=0
 leaf fn 0 "vs.jit-wasm/coll-base"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "kind"
@@ -18,25 +17,9 @@ leaf fn 10 "vs.jit-wasm/w5-ah-hook"
 leaf fn 11 "vs.jit-wasm/rt-pos-leave"
 leaf fn 12 "vs.jit-wasm/emit-gap"
 leaf fn 13 "\x02:ok"
-leaf meta 0 "vs.jit-wasm/w5-emit-coll-key"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-coll-key"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01item"
-leaf meta 11 "\x01env"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w2-str-lit?
 inline vs.jit-wasm/w5-emit-typed
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] :keyword]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

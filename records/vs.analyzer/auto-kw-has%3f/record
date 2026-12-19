@@ -2,18 +2,17 @@ vs-record 1
 name vs.analyzer/auto-kw-has?
 source src/vs/analyzer.vs
 span sha256:185466a1f7dca85fbb383071750564e2389e922c601cfeb3c90b834e292bee9d 258
-module fn fn.wasm sha256:3584a7f7a90ed3881ab44f9769ecaf075612d11d8d19c1f4d0446cf8b84191a3 2189 kind=1
-leaf fn 0 "vs.core/rt-kw-text"
-leaf fn 1 "vs.core/prog--namespace--1"
-leaf fn 2 ":"
-leaf fn 3 "vs.analyzer/form-set?"
-leaf fn 4 "form-count"
-leaf fn 5 "vs.core/rt-lng-bits"
-leaf fn 6 "vs.core/num-lt"
-leaf fn 7 "js-nth"
-leaf fn 8 "vs.analyzer/auto-kw-has?"
+module fn fn.wasm sha256:78a01e675265b4a05fef18f7d468434935976b3aef6e8dfcce178ba76b4dbf76 2034 kind=1
+leaf fn 0 "vs.reader/keyword-ns"
+leaf fn 1 ":"
+leaf fn 2 "vs.analyzer/form-set?"
+leaf fn 3 "form-count"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "js-nth"
+leaf fn 7 "vs.analyzer/auto-kw-has?"
 inline vs.analyzer/auto-kw?
 type 1 [:fn [[[:any [:no-summary "form-nth"]]] :boolean]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,7 +3,6 @@ name vs.reader/ratio-integral
 source src/vs/reader.vs
 span sha256:af0e4fbcea412eb3534edbc21389700399a64692d6082d11203ca94a3a3d4479 233
 module fn fn.wasm sha256:a91cf4099be9541b3921bf30e5c7469623a5c1084187aa86039bfe318420f4d6 1130 kind=1
-module meta meta.wasm sha256:d71fe4e29980978ae46f32776f88204c2575788790b6b7db9e908fe28f0a221b 721 kind=0
 leaf fn 0 "vs.core/rt-ratio?"
 leaf fn 1 "vs.core/rt-xnum?"
 leaf fn 2 "str"
@@ -15,24 +14,8 @@ leaf fn 7 "N"
 leaf fn 8 "vs.core/num-equals"
 leaf fn 9 "vs.core/rt-int-token"
 leaf fn 10 "vs.reader/inst-long"
-leaf meta 0 "vs.reader/ratio-integral"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.reader"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ratio-integral"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01r"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-int-token"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

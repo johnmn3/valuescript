@@ -2,20 +2,16 @@ vs-record 1
 name vs.wasm.backend/d-rung-int
 source src/vs/wasm/backend.vs
 span sha256:42635b99fb14708e0af8303b3ff0a1d3c6b5418c137f36078086ff1407311630 548
-module fn fn.wasm sha256:5bcea31126868b3a17bdacc0698d8cdb47d92c49114506776eaae8f5590a8077 2778 kind=1
-leaf fn 0 "args"
-leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.jit-wasm/w5-rung-mt"
-leaf fn 3 "vs.core/rt-lng-bits"
-leaf fn 4 "vs.core/num-equals"
-leaf fn 5 "vs.wasm.backend/d-rung-int-long"
-leaf fn 6 "\x01wasm\x00i64-trunc-sat-f64-s"
-leaf fn 7 "vs.wasm.backend/d-emit-rung"
-leaf fn 8 "vs.compiler-utils/dsl-list2"
-leaf fn 9 "vs.wasm.backend/d-rung-long-door"
-inline vs.jit-wasm/call-arg
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :long] [:any [:no-summary "vs.core/rt-flist2"]]]]]
-caps wasi:cli/environment
-caps-path wasi:cli/environment vs.wasm.backend/d-rung-int vs.jit-wasm/w5-rung-mt vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
+module fn fn.wasm sha256:279ab988d47a783a9e5cefde3cf587afb5bbde29c8f5a5a344159e9ef1d05275 2708 kind=1
+leaf fn 0 "vs.jit-wasm/w5-rung-mt"
+leaf fn 1 "vs.core/rt-lng-bits"
+leaf fn 2 "vs.core/num-equals"
+leaf fn 3 "vs.wasm.backend/d-rung-int-long"
+leaf fn 4 "\x01wasm\x00i64-trunc-sat-f64-s"
+leaf fn 5 "vs.wasm.backend/d-emit-rung"
+leaf fn 6 "vs.compiler-utils/dsl-list2"
+leaf fn 7 "vs.wasm.backend/d-rung-long-door"
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/w5-rung-op"]]] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
+caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

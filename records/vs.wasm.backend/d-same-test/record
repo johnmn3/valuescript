@@ -2,40 +2,16 @@ vs-record 1
 name vs.wasm.backend/d-same-test
 source src/vs/wasm/backend.vs
 span sha256:0eb2da87eccff78e90d7f5186e84aa52a2c7962988a583bcec9826d9212e3211 449
-module fn fn.wasm sha256:f1871a4234418eb009d39900caefe6ee236722ed5d41ec07118ddb1508c8d1f9 721 kind=1
-module meta meta.wasm sha256:f8bf2301ed1b20d48d7fd95258310d4d1f05fc784ea0978142d94969258f3178 985 kind=0
+module fn fn.wasm sha256:b13e7672b6c7e60ee9be3d6190dcac22fd7899e3ca52a254ffc8533eb8653032 669 kind=1
 leaf fn 0 "\x01wasm\x00="
-leaf fn 1 "args"
-leaf fn 2 "vs.jit-wasm/ir-get"
-leaf fn 3 "vs.wasm.backend/d-emit-typed-node"
-leaf fn 4 "vs.wasm.backend/d-ah-hook"
-leaf fn 5 "vs.compiler-utils/pair-form"
-leaf fn 6 "vs.wasm.backend/rt-pos-link"
-leaf fn 7 "vs.compiler-utils/dsl-list3"
-leaf meta 0 "vs.wasm.backend/d-same-test"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-same-test"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "jw/w5-emit-same-test (THE DOOR'S SAME WORD): (vs.core/rt-same? r c) of two pure operands \xe2\x80\x94 the two words compared, each\x0a   emitted once in the call's order; the row's own answer ($pm_same: box_bool of the same compare) without its call"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01test"
-leaf meta 13 "\x01env"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.jit-wasm/call-arg
+leaf fn 1 "vs.wasm.backend/d-emit-typed-node"
+leaf fn 2 "vs.wasm.backend/d-ah-hook"
+leaf fn 3 "vs.compiler-utils/pair-form"
+leaf fn 4 "vs.wasm.backend/rt-pos-link"
+leaf fn 5 "vs.compiler-utils/dsl-list3"
 inline vs.wasm.backend/d-emit-typed
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist3"]]]]]
-caps wasi:cli/environment
-caps-path wasi:cli/environment vs.wasm.backend/d-same-test vs.wasm.backend/d-emit-typed vs.wasm.backend/d-emit-typed-node vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list3"]]]]]
+caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

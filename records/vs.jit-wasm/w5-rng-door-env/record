@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-rng-door-env
 source src/vs/jit_wasm.vs
 span sha256:e2dff584d7d80dda4970b4c296452a50372ee0b80fab9254d030f112ad6255ce 515
 module fn fn.wasm sha256:9f3cc5f4e699e83b5ab852307a821a4fe6fba329d20f6fe03ec67c51008e5581 7034 kind=1
-module meta meta.wasm sha256:c67a20dfb7dae16508efc58c78d435e26143efa56dda038b28d50d14daae142b 685 kind=0
 leaf fn 0 "vs.jit-wasm/w5-f3-mask-memo"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -24,21 +23,6 @@ leaf fn 16 "nth"
 leaf fn 17 "vector?"
 leaf fn 18 "slot"
 leaf fn 19 "vs.jit-wasm/w5-rng-env-put"
-leaf meta 0 "vs.jit-wasm/w5-rng-door-env"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-rng-door-env"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "\x01env"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/param-count
 inline vs.jit-wasm/param-slot
 inline vs.jit-wasm/w5-f3r?
@@ -48,4 +32,4 @@ caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-rng-door-env vs.jit-wasm/w5-f3r? vs.jit-wasm/w5-f3-bit? vs.jit-wasm/w5-f3-mask vs.jit-wasm/w5-f3-read-mask vs.jit-wasm/w5-f3-on-bit System/getenv
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

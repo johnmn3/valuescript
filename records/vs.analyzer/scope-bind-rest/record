@@ -3,25 +3,9 @@ name vs.analyzer/scope-bind-rest
 source src/vs/analyzer.vs
 span sha256:e574aa88a1e1fae281daf662b334275b1534bad9bc0bf4d0d5788571e9c8e994 90
 module fn fn.wasm sha256:0308345c670fb02bed920810df7b92a66919f36ed66e849f7ebac52fa7339a5f 390 kind=1
-module meta meta.wasm sha256:501db33c50692f1ec9b4b819e92b1d332263a831db5aee113019ffe5e6d7bb1e 687 kind=0
 leaf fn 0 "param"
 leaf fn 1 "vs.analyzer-scope/sc-bind!"
-leaf meta 0 "vs.analyzer/scope-bind-rest"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01scope-bind-rest"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01scope"
-leaf meta 10 "\x01name"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/frame-slot-int"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/sc-bind!"]]]]]
 caps
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

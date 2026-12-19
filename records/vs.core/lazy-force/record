@@ -3,7 +3,6 @@ name vs.core/lazy-force
 source src/vs/core.vs
 span sha256:85d99106772572c60738a315fcfc3e0cc2a62fd2e885a12d7d052743813f6251 2686
 module fn fn.wasm sha256:39451e557d880bae1bb3a55d4f94e4b66d051fb831cf7b980910870316061977 4197 kind=1
-module meta meta.wasm sha256:3857105bfd1029028fa3dd84e3d27ffdbfbc12bde14d2ab08195f134bc0fb8e3 650 kind=0
 leaf fn 0 "vs.core/rt-epoch-pin"
 leaf fn 1 "vs.core/rt-atom-peek"
 leaf fn 2 "vs.core/lazy-unpin"
@@ -20,22 +19,8 @@ leaf fn 12 "vs.core/prog-h-throwable"
 leaf fn 13 "throw-error"
 leaf fn 14 "vs.core/prog--vector?--1"
 leaf fn 15 "vs.core/rt-seqat"
-leaf meta 0 "vs.core/lazy-force"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01lazy-force"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/frame-slot-offset"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

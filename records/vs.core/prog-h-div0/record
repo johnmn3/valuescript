@@ -3,7 +3,6 @@ name vs.core/prog-h-div0
 source src/vs/core.vs
 span sha256:eda599c882266734ccfd0cd0c5d81c9e53946cd5b62b006692e08cdbdb7a1202 97
 module fn fn.wasm sha256:3473fadfb8fa64e8c38cb3cd94b73e88957d7b8a70b1be18bb23baa0bb770f5b 489 kind=1
-module meta meta.wasm sha256:72ce915f4306037fdd418db75377cab7aaf0682de24eea4f0b5e7a1c819b0236 636 kind=0
 leaf fn 0 "vs.core/rt-map0"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "java.lang.ArithmeticException"
@@ -11,22 +10,9 @@ leaf fn 3 "vs.core/rt-passoc"
 leaf fn 4 "\x02:message"
 leaf fn 5 "Divide by zero"
 leaf fn 6 "throw-error"
-leaf meta 0 "vs.core/prog-h-div0"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-div0"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-throwable
 type 1 [:fn [[] :none]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

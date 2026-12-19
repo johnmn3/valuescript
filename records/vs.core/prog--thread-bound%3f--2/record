@@ -3,27 +3,11 @@ name vs.core/prog--thread-bound?--2
 source src/vs/core.vs
 span sha256:d81dcb2fdbcfc9d953cab62fdf0c138f37df82ad6063b3470ec4a449bf44ff61 100
 module fn fn.wasm sha256:27ee9bf3ee93dbc708eeffc07069f357430a6d2ae0d3a2a109665c01436c558f 709 kind=1
-module meta meta.wasm sha256:84d96b786c87c2cceb5e577c25701124d2a3adf23ffd9b72dd04daf0c665f842 686 kind=0
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "vs.core/prog-h-cast-error"
 leaf fn 2 "vs.core/rt-thread-bound?"
-leaf meta 0 "vs.core/prog--thread-bound?--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--thread-bound?--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--thread-bound?--1
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-thread-bound?"]]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

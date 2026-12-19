@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/esc-key-ix
 source src/vs/analyzer.vs
 span sha256:a7e6d2ec9637957d32fa697ee6555e7b10192d00e55d5778d4b8a6d70e2d14d6 169
-module fn fn.wasm sha256:1b082766199ccff9c9b44f45a8a37378ab8e97debc6f29ebdaf49b1712f7f399 1086 kind=1
+module fn fn.wasm sha256:ce560ce641b2afbb9d5be7457cb0f1552123178497a9a0c8b9abaf4645ba5135 1058 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/vs-kw-text"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -11,7 +11,6 @@ leaf fn 4 "js-nth"
 leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "vs.analyzer/zh-half"
 type 1 [:all [t0] [] [:fn [[t0 [:or :nil :string]] :long]]]
-typed 0 any,any>long fn$t0
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

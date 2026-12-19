@@ -3,32 +3,15 @@ name vs.analyzer/carried-macro-qname
 source src/vs/analyzer.vs
 span sha256:caa8313e9d3690bfb5fd2ba3ab4d249d429da814b5f3d9d72478e2a318afea3b 455
 module fn fn.wasm sha256:c72e298fb272053673587f23e7a89be4e7ae7bab34ed300c75d6498891e5758c 1958 kind=1
-module meta meta.wasm sha256:c7a0472f55f1a98a7011412c8c8ae961dab1c639cbb2e292690cb1ce1139b10d 705 kind=0
 leaf fn 0 "vs.analyzer-scope/sc-lookup"
 leaf fn 1 "vs.analyzer-scope/nsc-resolve-refer"
 leaf fn 2 "vs.analyzer-scope/nsc-resolve-alias"
 leaf fn 3 "/"
 leaf fn 4 "str"
 leaf fn 5 "vs.macros/carried-macro?"
-leaf meta 0 "vs.analyzer/carried-macro-qname"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01carried-macro-qname"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01h"
-leaf meta 10 "\x01ns"
-leaf meta 11 "\x01scope"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/local-head?
-type 1 [:all [t0 t1] [] [:fn [[t0 t1 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] [:any :ambiguous]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any [:no-summary "vs.analyzer-scope/nsc-resolve-refer"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

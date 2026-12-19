@@ -3,7 +3,6 @@ name vs.macros/-f1-covered?
 source src/vs/macros.vs
 span sha256:19c4b2e2a09cfe1e35702d2f027bc67e027e5c007c9cc372c1ddea71ed0fee45 2290
 module fn fn.wasm sha256:a863c34535eaa098412b42ce933fb3af19541c9c8367fe80165ea827a4cdede6 21508 kind=1
-module meta meta.wasm sha256:51d08e7d095b33580a3f847e8613aaf3ea5fce14b8dec501d7c70b4651791ffb 746 kind=0
 leaf fn 0 "vs.macros/-strict-eq"
 leaf fn 1 "vs.form-runtime/isList"
 leaf fn 2 "vs.form-runtime/isVector"
@@ -45,24 +44,6 @@ leaf fn 37 "and"
 leaf fn 38 "or"
 leaf fn 39 "cond"
 leaf fn 40 "vs.macros/-f1-args-flow-covered?"
-leaf meta 0 "vs.macros/-f1-covered?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-f1-covered?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01nm"
-leaf meta 11 "\x01chain"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.macros/-coll-form?
 inline vs.macros/-f1-args-covered?
 inline vs.macros/-f1-chain-idx
@@ -72,4 +53,4 @@ type 1 [:all [t0 t1] [] [:fn [[[:any [:interop "undefined"]] t0 t1] [:or :boolea
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,7 +3,6 @@ name vs.core/prog-h-fmt-hexfloat
 source src/vs/core.vs
 span sha256:af7318e7510cc29ccddbd99b57347a0569bb4d0f6a33cf71727f0854cbd0b9e4 682
 module fn fn.wasm sha256:b96b0fcedbf05af4cc44ac38a8cc2a993290221e8ed380999d8c08dc1f359688 6074 kind=1
-module meta meta.wasm sha256:620dc8cb21a5fccd134db53ec0d4c81b0d2568ddf6ea0d735129c7689d754b2d 719 kind=0
 leaf fn 0 "vs.core/prog--bit-and--2"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -26,24 +25,6 @@ leaf fn 18 "vs.core/char-upper-case"
 leaf fn 19 "P"
 leaf fn 20 "vs.core/rt-ssub-r"
 leaf fn 21 "vs.core/num-gt"
-leaf meta 0 "vs.core/prog-h-fmt-hexfloat"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-fmt-hexfloat"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01lead"
-leaf meta 10 "\x01a"
-leaf meta 11 "\x01f"
-leaf meta 12 "\x01w"
-leaf meta 13 "\x01p"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-fmt-has?
 inline vs.core/prog-h-fmt-rep
 inline vs.core/prog-h-fmt-upper
@@ -51,4 +32,4 @@ type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

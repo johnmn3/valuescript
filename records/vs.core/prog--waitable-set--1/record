@@ -3,7 +3,6 @@ name vs.core/prog--waitable-set--1
 source src/vs/core.vs
 span sha256:cc0abd078cf053042d3161f3f7e02d999483656e31fde7afae93669327c5076c 378
 module fn fn.wasm sha256:3b9bab21df35eb2819a684b8fd94a97700a9634307132b38d27d25bdfe3b6e4c 1508 kind=1
-module meta meta.wasm sha256:e4f60d6193c7df6ca9b3c30700a68ef94c238461ca667585e6a864a80b857fc0 678 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-lazy?"
 leaf fn 2 "vs.core/rt-seqkind"
@@ -23,24 +22,10 @@ leaf fn 15 "java.lang.ClassCastException"
 leaf fn 16 "\x02:message"
 leaf fn 17 "waitable-set: expected collection of VFutures"
 leaf fn 18 "throw-error"
-leaf meta 0 "vs.core/prog--waitable-set--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--waitable-set--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01members"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-throwable
 inline vs.core/prog-h-ws-collection?
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-passoc"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,7 +3,6 @@ name vs.reader/vs-read-deref
 source src/vs/reader.vs
 span sha256:10bafd581e6c3020939c37b1611c139c3a8e018740f8a817fab36f24a60aa438 517
 module fn fn.wasm sha256:4750f2f91271c1f8434e1c23eeb7a6a44cc182aaf2d158acfc03c52ec3865cb8 1323 kind=1
-module meta meta.wasm sha256:2f122761f9e04f70ab7f1327ce60fcccb5e7debe3e057edd329b751e5cd9f23a 665 kind=0
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 "vs.reader/rc-mode"
 leaf fn 2 "lookup-value"
@@ -18,23 +17,9 @@ leaf fn 10 "vs.reader/reader-accum-push"
 leaf fn 11 "vs.reader/vs-read-form"
 leaf fn 12 "vs.reader/make-list"
 leaf fn 13 "clojure.core"
-leaf meta 0 "vs.reader/vs-read-deref"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.reader"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-read-deref"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01reader"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.reader/reader-wrap-core
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader/make-list"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

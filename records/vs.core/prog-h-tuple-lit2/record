@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog-h-tuple-lit2
 source src/vs/core.vs
 span sha256:d1c09c80e040427fd9212d64021fec0d945baa03166048071bd30b293d045abc 248
-module fn fn.wasm sha256:dbbd02b46f9c61c3a914b8bbe1a8e58865304c4985e4e9a9a5fcf6fde37899bc 4591 kind=1
-module meta meta.wasm sha256:98dea93d321729a1e8e880bac7c767e3de77002ac982cde2db6e74e091f38645 676 kind=0
+module fn fn.wasm sha256:d374633157b2b818d7bf6084843851d392d9d94096ebdc21f92ec0123ffb974a 4868 kind=1
 leaf fn 0 "vs.core/rt-nkind"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -16,23 +15,7 @@ leaf fn 8 "vs.core/rt-nil?"
 leaf fn 9 "vs.core/prog-h-tuple-shape"
 leaf fn 10 "vs.core/rt-struct-alloc-t"
 leaf fn 11 "vs.core/rt-struct-set-mut"
-leaf fn 12 "vs.core/rt-dbl-bits"
-leaf fn 13 "vs.core/num-lt"
-leaf meta 0 "vs.core/prog-h-tuple-lit2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-tuple-lit2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 12 "vs.core/num-lt"
 inline vs.core/prog--vector--2
 inline vs.core/prog-h-tup-class
 inline vs.core/prog-h-tup-join
@@ -41,4 +24,4 @@ type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-vconj-lin"]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

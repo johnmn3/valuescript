@@ -1,15 +1,9 @@
-clojure.core/merge
-list
 nil?
 not
 quote-not-object?
 vs.core/num-equals
 vs.core/prog--vector?--1
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
 vs.core/rt-lazy?
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.jit-wasm/ir-type-key
 vs.macros/cond-core
 vs.macros/defn-core

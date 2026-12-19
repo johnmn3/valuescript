@@ -3,7 +3,6 @@ name vs.analyzer/mark-redef-vars!
 source src/vs/analyzer.vs
 span sha256:54a198092dbf7945b9445bf05cdce40faf6508a60adab565f4961efe1224d002 1063
 module fn fn.wasm sha256:af8123a650459d31c915c95935f2f5be45cf20574533cc0f350ffce3ec6206f1 3881 kind=1
-module meta meta.wasm sha256:1e1f6f82f54fb8fd87b689e0d888ad1e7e92f0b7c69f15bd1e15e90f687e54ce 683 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
@@ -28,24 +27,9 @@ leaf fn 20 "vs.core/num-lt"
 leaf fn 21 "vs.analyzer/reader-accum-push"
 leaf fn 22 "vs.analyzer-scope/nsc-add-def!"
 leaf fn 23 "vs.analyzer/mark-redef-vars!"
-leaf meta 0 "vs.analyzer/mark-redef-vars!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01mark-redef-vars!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ns"
-leaf meta 10 "\x01x"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/agg-vec-append
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "form-nth"]]] :nil]]]
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "form-nth"]]] [:any [:no-summary "vs.analyzer-scope/nsc-add-def!"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

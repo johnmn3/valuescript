@@ -3,7 +3,6 @@ name vs.macros/pvalues-core
 source src/vs/macros.vs
 span sha256:38417fc6e7aad60068916f73a5847cdb79ec9d59a5151d624f86366fce2bb31b 252
 module fn fn.wasm sha256:308f02946fb01561355be97511e94e2d1d19ccc95a37463f32de5ffee25877d5 5550 kind=1
-module meta meta.wasm sha256:14133e44aa009f52abca898cb86e7b9a10c5c4ed9dc78d6b9610096ff9969731 662 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "pcalls"
 leaf fn 2 "clojure.core"
@@ -18,20 +17,6 @@ leaf fn 10 "vs.core/num-lt"
 leaf fn 11 "vs.macros/-fnth"
 leaf fn 12 "vs.form-runtime/makeVector"
 leaf fn 13 "vs.form-runtime/makeList"
-leaf meta 0 "vs.macros/pvalues-core"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pvalues-core"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01exprs"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-push
 inline vs.macros/-acc1
 inline vs.macros/-core-sym
@@ -43,4 +28,4 @@ type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.form-runtime/makeList"]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

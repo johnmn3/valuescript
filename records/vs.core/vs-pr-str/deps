@@ -1,6 +1,4 @@
 alength
-clojure.core/merge
-list
 nil?
 type-byte
 vs.core/__vs-amKeysArm
@@ -21,17 +19,13 @@ vs.core/print-array-map
 vs.core/print-elems
 vs.core/print-hash-map
 vs.core/print-scalar
-vs.core/prog-h-def-meta!
 vs.core/prog-h-pr-object0
 vs.core/prog-h-rgx-text
 vs.core/prog-h-struct-call
 vs.core/prog-h-tuple-pr
 vs.core/prog-h-tuple?
-vs.core/rt-kvmap-own
 vs.core/rt-nil?
-vs.core/rt-ns-of
 vs.core/rt-regex?
-vs.core/rt-var-of-fn
 vs.core/vector-count
 vs.core/vector-nth-arm
 vs.macros/defn-core

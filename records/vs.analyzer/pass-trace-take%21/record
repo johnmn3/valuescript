@@ -3,28 +3,14 @@ name vs.analyzer/pass-trace-take!
 source src/vs/analyzer.vs
 span sha256:0e23c7383785aa065d5a726c805cd31debae95abe5573ce82282a4f4ac581862 150
 module fn fn.wasm sha256:21625601f63b435d7a07b2d58a08f5839cb91a4a8d2ec3f30ffe9ba4dbdc4327 477 kind=1
-module meta meta.wasm sha256:4679d49f0e4938c4938a04df48532f0b2cc25aa83553f16ceaa37b26f3dbe007 654 kind=0
 leaf fn 0 "vs.analyzer/pass-trace-rec"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.jit-wasm/rung-trace-take!"
 leaf fn 4 "reset!"
 leaf fn 5 "into"
-leaf meta 0 "vs.analyzer/pass-trace-take!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pass-trace-take!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
-type 1 [:fn [[] [:vec [:any [:no-instance :Seqable "[:tuple]"]]]]]
+type 1 [:fn [[] [:vec [:any [:no-summary "vs.jit-wasm/rung-trace-take!"]]]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

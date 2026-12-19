@@ -3,26 +3,11 @@ name vs.reader/vs-skip-to-eol
 source src/vs/reader.vs
 span sha256:6885a8843bcfc8ab72fd713624aa5474f9db4ae5a92483c32f6d6cc4bfe363b1 177
 module fn fn.wasm sha256:83295674e04e6f85106554cfde86841fba26bb23bb2de0ea2604736bd48a52ed 887 kind=1
-module meta meta.wasm sha256:569b351831a09328e131c3ce6bc9b8388fda46d7b2e94cb26247689dde3e8c6d 667 kind=0
 leaf fn 0 "vs.reader/cursor-peek-byte"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.reader/cursor-advance-byte"
-leaf meta 0 "vs.reader/vs-skip-to-eol"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.reader"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-skip-to-eol"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01reader"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :nil]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,7 +3,6 @@ name vs.core/prog--time*--1
 source src/vs/core.vs
 span sha256:569148779434619497bc5c66b0c6786d69d54704ec7dfc883db5a6464389974b 236
 module fn fn.wasm sha256:656cee618ee0d15bb3153fa635cf23d4b59e6c7ab2230d40978c2e069dc0081b 790 kind=1
-module meta meta.wasm sha256:def3a913d24aa6404af5b6d9af948c04303335cd088a0c1f4df87d1c847662ab 658 kind=0
 leaf fn 0 "vs.core/rt-nano-time"
 leaf fn 1 "vs.core/rt-num"
 leaf fn 2 "vs.core/rt-call0"
@@ -13,23 +12,9 @@ leaf fn 5 "vs.core/num-double"
 leaf fn 6 " msecs"
 leaf fn 7 "vs.core/prog--str--3"
 leaf fn 8 "vs.core/prog--prn--1"
-leaf meta 0 "vs.core/prog--time*--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--time*--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-call0"]]]]]
 caps wasi:clocks/monotonic-clock
 caps-direct wasi:clocks/monotonic-clock vs.core/rt-nano-time
 caps-path wasi:clocks/monotonic-clock vs.core/prog--time*--1 vs.core/rt-nano-time
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

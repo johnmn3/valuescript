@@ -3,7 +3,6 @@ name vs.reader/vs-apply-tag
 source src/vs/reader.vs
 span sha256:9f62c623994df4bbe8e24f21194e95683f6f40fa58532a6e051bfdaa19661d0b 5625
 module fn fn.wasm sha256:e7c7b9ccd3afc6ca1471f2709108ef2f4f5232f7ea03ef3f3e8dc6a9d10bdce7 17568 kind=1
-module meta meta.wasm sha256:34420ffb296bf8aa3cae14817b82fafbe854008676ea07f89d56fa9d0e1d7cd5 692 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "inst"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -45,22 +44,6 @@ leaf fn 37 "vs.reader/make-list"
 leaf fn 38 "js"
 leaf fn 39 "#js is not supported (no JavaScript host on this runtime)"
 leaf fn 40 "tagged-literal"
-leaf meta 0 "vs.reader/vs-apply-tag"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.reader"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-apply-tag"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01reader"
-leaf meta 10 "\x01tag"
-leaf meta 11 "\x01form"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.reader/inst-literal
 inline vs.reader/instant-error
 inline vs.reader/tag-reader
@@ -70,4 +53,4 @@ link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps th
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

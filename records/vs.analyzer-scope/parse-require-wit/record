@@ -3,7 +3,6 @@ name vs.analyzer-scope/parse-require-wit
 source src/vs/analyzer_scope.vs
 span sha256:f3e8864047069068a6ef2f6f4160da2fc0b65b978254a22a6617e46a4d55a59d 2224
 module fn fn.wasm sha256:340440215da9f0aaad1e7ee4d5da1ca7dfdeae6abdfa1788adaed37e70ffe3a9 5686 kind=1
-module meta meta.wasm sha256:d04fe989ea278fabe3b8b1c5768d57fcfac1415c1fcdbe75695802103d4f53e5 703 kind=0
 leaf fn 0 "scope-form-count"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-lt"
@@ -32,21 +31,6 @@ leaf fn 24 "world"
 leaf fn 25 "interface"
 leaf fn 26 "memory"
 leaf fn 27 "vs.analyzer-scope/sc-or-null"
-leaf meta 0 "vs.analyzer-scope/parse-require-wit"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer-scope"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01parse-require-wit"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ctx"
-leaf meta 10 "\x01clause"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer-scope/-truthy-str?
 inline vs.analyzer-scope/ns-qual-name
 inline vs.analyzer-scope/sym-or-str
@@ -54,4 +38,4 @@ type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

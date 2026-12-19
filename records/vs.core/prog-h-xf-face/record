@@ -4,26 +4,11 @@ source src/vs/core.vs
 span sha256:aec2570474f12e538229864001616f4bd50f8628a8211633f630a2e8bd96efce 88
 module fn fn.wasm sha256:c0a74655f01780c33d4e604f67b72f91451578edc68cf678296791592db18970 420 kind=1
 module clo-56c513fea7aba5eb clo-56c513fea7aba5eb.wasm sha256:4ea50a2e066471b579982cf98d3ff4daa5594491e0f1c1cebb9d1032921b6624 357 kind=1 cid=clo-56c513fea7aba5eb capc=1 argc=1
-module meta meta.wasm sha256:6652de52086564611a5820fb1a866fdcaf45e208fc89c49c5febce57c7df36c0 658 kind=0
 leaf fn 0 "clo-56c513fea7aba5eb"
 leaf fn 1 "vs.core/rt-xf-callable"
 leaf clo-56c513fea7aba5eb 0 "vs.core/prog-h-xf-stepfn"
-leaf meta 0 "vs.core/prog-h-xf-face"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-xf-face"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01d"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/frame-slot-offset"]]] [:any [:no-summary "vs.core/rt-xf-callable"]]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

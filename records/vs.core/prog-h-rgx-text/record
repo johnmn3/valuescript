@@ -3,27 +3,12 @@ name vs.core/prog-h-rgx-text
 source src/vs/core.vs
 span sha256:5e5d87fd92d2d92c2c2e0a3445e133849283cafdb530ff979d94a394a4be23ac 93
 module fn fn.wasm sha256:e398935411d53dcbc6d98ca09974f62d1fffcda025b2a00f8fced6019e708a35 394 kind=1
-module meta meta.wasm sha256:0b1454269452c8de7f49dbd412c9c8cc7ff7faca114b2828bca072f2b86f4eb6 660 kind=0
 leaf fn 0 "#\""
 leaf fn 1 "vs.core/rt-str1"
 leaf fn 2 "\""
 leaf fn 3 "vs.core/rt-scat"
-leaf meta 0 "vs.core/prog-h-rgx-text"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-rgx-text"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-scat"]]]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

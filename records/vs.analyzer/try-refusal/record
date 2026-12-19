@@ -3,7 +3,6 @@ name vs.analyzer/try-refusal
 source src/vs/analyzer.vs
 span sha256:e9a74ad131af536b0a20f62bbca022c8240b150cfe2615c379270c49b4402ef5 1176
 module fn fn.wasm sha256:3863992c7ae02eb5efd1f5773cdb9b3fc8fc5659d918984bbdcce29eb0eee8aa 6260 kind=1
-module meta meta.wasm sha256:e937bfd5ab0cb9801096f9f9840c52165e56daa3ba7d8852486d7b0cf0458a51 692 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-lt"
@@ -25,26 +24,10 @@ leaf fn 17 "name"
 leaf fn 18 "Bad binding form, expected symbol, got: "
 leaf fn 19 "Can't bind qualified name:"
 leaf fn 20 "Only catch or finally clause can follow catch in try expression"
-leaf meta 0 "vs.analyzer/try-refusal"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01try-refusal"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01scope"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/try-op
 inline vs.analyzer/try-show
-type 1 [:all [t0 t1] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] t1] [:or :nil :string]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:or :nil :string]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

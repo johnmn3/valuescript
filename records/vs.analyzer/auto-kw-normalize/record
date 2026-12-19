@@ -2,20 +2,19 @@ vs-record 1
 name vs.analyzer/auto-kw-normalize
 source src/vs/analyzer.vs
 span sha256:de2c13d162af6572c451e50c45fb3312d9bbf8e3c7740746ddbb204cb868c21b 341
-module fn fn.wasm sha256:7cb2d8bb3de46f7ea814028989366e9abb059809180c5e9f28edf4e704397c88 1814 kind=1
+module fn fn.wasm sha256:5a3e19d4f0d2a6a382d3a18bc0892f2c91911bb15ff28a21fad2faa61be94596 1659 kind=1
 leaf fn 0 "vs.analyzer/auto-kw-has?"
-leaf fn 1 "vs.core/rt-kw-text"
-leaf fn 2 "vs.core/prog--namespace--1"
-leaf fn 3 ":"
-leaf fn 4 "vs.analyzer/resolve-auto-kw"
-leaf fn 5 "vs.analyzer/auto-kw-acc"
-leaf fn 6 "vs.analyzer/make-list"
-leaf fn 7 "vs.analyzer/make-vector"
-leaf fn 8 "vs.analyzer/reader-map"
-leaf fn 9 "vs.reader-host/makeSet"
+leaf fn 1 "vs.reader/keyword-ns"
+leaf fn 2 ":"
+leaf fn 3 "vs.analyzer/resolve-auto-kw"
+leaf fn 4 "vs.analyzer/auto-kw-acc"
+leaf fn 5 "vs.analyzer/make-list"
+leaf fn 6 "vs.analyzer/make-vector"
+leaf fn 7 "vs.analyzer/reader-map"
+leaf fn 8 "vs.reader-host/makeSet"
 inline vs.analyzer/auto-kw?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0]] [:any [:no-summary "form-nth"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

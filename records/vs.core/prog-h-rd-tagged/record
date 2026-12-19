@@ -3,7 +3,6 @@ name vs.core/prog-h-rd-tagged
 source src/vs/core.vs
 span sha256:af3cbd8988d655f09fe9a3cbaf2e1725e795f97356ce797de913d31e7483a97f 599
 module fn fn.wasm sha256:d2b04ab9e9548fa1d790b33e44106d4095df25edc39951eda9705128217d2bbb 3537 kind=1
-module meta meta.wasm sha256:78e278874dabe865ba1f933244184672fa6fa26bf6f473d7e547216853ea1ce2 677 kind=0
 leaf fn 0 "vs.core/prog--symbol--1"
 leaf fn 1 "*data-readers*"
 leaf fn 2 "vs.core/rt-map0"
@@ -35,25 +34,10 @@ leaf fn 27 "vs.core/rt-call2"
 leaf fn 28 "vs.core/rt-var?"
 leaf fn 29 "vs.core/rt-var-get"
 leaf fn 30 "vs.core/rt-call1"
-leaf meta 0 "vs.core/prog-h-rd-tagged"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-rd-tagged"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01t"
-leaf meta 10 "\x01form"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-throwable
 inline vs.core/prog-h-uuid-read
 type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/rt-nil"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

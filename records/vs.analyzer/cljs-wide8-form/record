@@ -3,7 +3,6 @@ name vs.analyzer/cljs-wide8-form
 source src/vs/analyzer.vs
 span sha256:2a04b2401e4d8bee27a1250a36c1c503a5058ba083da55cad95f3e576744b3a1 1249
 module fn fn.wasm sha256:fd32ef925cd0687e10c27ddbea6afb32f552a382b3ac65bcc016f4818569a7b9 3334 kind=1
-module meta meta.wasm sha256:26f44ded6b74d5422d7fbcea89547e9112cd1895dd4ba8d1754a9bef0502eecd 671 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "r--vs-w"
@@ -20,20 +19,6 @@ leaf fn 12 "let"
 leaf fn 13 "form-count"
 leaf fn 14 "vs.core/num-lt"
 leaf fn 15 "fn"
-leaf meta 0 "vs.analyzer/cljs-wide8-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cljs-wide8-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/accumulator-3
@@ -45,4 +30,4 @@ type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.analyzer/make-
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,7 +3,6 @@ name vs.core/prog--bit-and-not--0
 source src/vs/core.vs
 span sha256:47b774ef77477b1a4038cd84f9bf017de47f9862931f550e86da407d10521c47 65
 module fn fn.wasm sha256:55e6555ed026eb00bfc436c6119d8c44e3cbf9584759ce8f3d5f38cf4ac97ee0 496 kind=1
-module meta meta.wasm sha256:f0843075abc708e35db9a9537aecaeda0bcd3d7c910ebd0e5b38f972f026bf25 654 kind=0
 leaf fn 0 "clojure.lang.ArityException"
 leaf fn 1 "Wrong number of args ("
 leaf fn 2 ") passed to: "
@@ -11,22 +10,9 @@ leaf fn 3 "bit-and-not"
 leaf fn 4 "str"
 leaf fn 5 "vs.core/prog-h-throwable"
 leaf fn 6 "throw-error"
-leaf meta 0 "vs.core/prog--bit-and-not--0"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--bit-and-not--0"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-bit-arity
 type 1 [:fn [[] :none]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

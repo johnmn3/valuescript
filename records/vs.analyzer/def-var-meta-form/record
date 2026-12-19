@@ -3,7 +3,6 @@ name vs.analyzer/def-var-meta-form
 source src/vs/analyzer.vs
 span sha256:3baf8284e1d2f4b5d8971558e82b12511712f0dd1d1f2a3fec2e2498867de339 1489
 module fn fn.wasm sha256:ee347dd45e8ec815b8458e5d96e0d13207a1db9b46d6011f908bd5fcef17bd00 2002 kind=1
-module meta meta.wasm sha256:7afd69aaffa97e4bff1450618ea0bbe31be2932c28c070c6bf7e8e43510826ed 748 kind=0
 leaf fn 0 "vs.analyzer/reader-symbol-meta-form"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "merge"
@@ -24,27 +23,9 @@ leaf fn 16 "vs.analyzer/reader-map"
 leaf fn 17 "vs.analyzer/meta-tag-quoted"
 leaf fn 18 "doc"
 leaf fn 19 "declared"
-leaf meta 0 "vs.analyzer/def-var-meta-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01def-var-meta-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01name-sym"
-leaf meta 10 "\x01docstring"
-leaf meta 11 "\x01ns"
-leaf meta 12 "\x01dmeta"
-leaf meta 13 "\x01declared?"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/kw-map-form
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 [:or :nil t1] t2 [:or :nil t3] [:or :nil t4]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

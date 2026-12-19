@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-nsresolve-arm
 source src/vs/jit_wasm.vs
 span sha256:8e28a8eecfdcf45be2859a2bf3a8d98178f01bb311b93ce680be05c5a32e2add 4232
-module fn fn.wasm sha256:6077cb5ce19c820b54c3b7bbbdecf838ebba91bcfa565c2a6ee69b1bf7087781 4065 kind=1
-module meta meta.wasm sha256:abd15f1390fb3c10d237a8483f3df39afbba545bb48ba8e62493c61f953d6828 747 kind=0
+module fn fn.wasm sha256:e11930c31470a8440a88d6233cff67cb9b8f36fa9878870e7ff5db660b1703db 3983 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w6-emit-host-operand-c"
@@ -30,24 +29,6 @@ leaf fn 22 "vs.jit.wasm-builder/wasm-buffer-br"
 leaf fn 23 "vs.jit.wasm-builder/wasm-buffer-end"
 leaf fn 24 "vs.jit-wasm/boxnil-fi"
 leaf fn 25 "vs.core/num-add"
-leaf meta 0 "vs.jit-wasm/w5-emit-nsresolve-arm"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-nsresolve-arm"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01env"
-leaf meta 12 "\x01base"
-leaf meta 13 "\x01mapfieldoff"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-emit-nsctx-abs
 inline vs.jit-wasm/w6-emit-host-operand
@@ -57,4 +38,4 @@ caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-emit-nsresolve-arm vs.jit-wasm/w5-emit-nsctx-abs vs.jit-wasm/w6-emit-host-operand vs.jit-wasm/w6-emit-host-operand-c vs.jit-wasm/w5-nilbool-kind vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

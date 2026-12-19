@@ -3,7 +3,6 @@ name vs.core/prog-h-future-check
 source src/vs/core.vs
 span sha256:518e3eedd08aa4f8c202940943cb365920ca7ae5af4c9a4babbcf70d8c5c15e4 391
 module fn fn.wasm sha256:444fda4e1fe34cf7db2cf94bfae81299cf9589f82ce65b7961800588088afb23 1900 kind=1
-module meta meta.wasm sha256:e2c59042fcd083f461953ec395224bb998262932a0047ff5c82c3e3e344fb64c 668 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
@@ -29,24 +28,10 @@ leaf fn 21 "vs.core/prog-h-class-name"
 leaf fn 22 "vs.core/rt-scat"
 leaf fn 23 " cannot be cast to class java.util.concurrent.Future"
 leaf fn 24 "java.lang.ClassCastException"
-leaf meta 0 "vs.core/prog-h-future-check"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-future-check"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-future?
 inline vs.core/prog-h-throwable
 type 1 [:fn [[[:any :call-any]] [:any :call-any]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

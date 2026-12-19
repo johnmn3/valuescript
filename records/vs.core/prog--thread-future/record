@@ -3,7 +3,6 @@ name vs.core/prog--thread-future
 source src/vs/core.vs
 span sha256:14cce7907aae537623646f8bc8ec6c14cf7a7421bc1064cffdcd81eb1b395773 1442
 module fn fn.wasm sha256:b32ed463fe36b37e9452d17975049373010aaaa492df3e97d9be53f03604b36b 1492 kind=1
-module meta meta.wasm sha256:e9c4178a84c5666a42ed46621941238296a459b1cfe7c3fb643978002434c9dd 668 kind=0
 leaf fn 0 "vs.core/prog-h-pool-closed?"
 leaf fn 1 "java.util.concurrent.RejectedExecutionException"
 leaf fn 2 "thread-future: the pool was shut down (thread-shutdown)"
@@ -19,22 +18,8 @@ leaf fn 11 "java.lang.IllegalStateException"
 leaf fn 12 "future: every mesh slot holds a task or a future nobody joined"
 leaf fn 13 "vs.core/prog-h-vfuture-from-slot"
 leaf fn 14 "vs.core/prog-h-vfuture-force"
-leaf meta 0 "vs.core/prog--thread-future"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--thread-future"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:fn [[] [:any [:no-summary "vs.core/rt-vec0"]]]]] [:any [:no-summary "vs.core/rt-passoc"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

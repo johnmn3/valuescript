@@ -3,29 +3,13 @@ name vs.core/num-fold
 source src/vs/core.vs
 span sha256:12deca35892fafa5afc300ae6a75bf444da5898e360318383426fc30e4f5b35e 222
 module fn fn.wasm sha256:9f019d3ed0e12d8a81b207660b66dfb593188d160c9526c67c2cc6deb159ea2e 1456 kind=1
-module meta meta.wasm sha256:e4c8e59bd128c7d4d2d8c1910ad5218105da6929714e04e7bfa75ad5a682a2ad 658 kind=0
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.core/num-op1"
 leaf fn 3 "vs.core/rt-seqat"
 leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.core/num-op2"
-leaf meta 0 "vs.core/num-fold"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01num-fold"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "\x01k"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [[:Counted t0]] [:fn [[t0 t1] [:any [:arity "vs.core/num-sub" 1]]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

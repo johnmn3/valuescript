@@ -3,30 +3,11 @@ name vs.core/prog--js--setInterval--5
 source src/vs/core.vs
 span sha256:83d9c0623caa7ba586bbb463d5b61c94a7d3aa15b671b3452d4356b9eb786a0e 74
 module fn fn.wasm sha256:e7bc60cd68b3faebb799b3fcf305374ee5b9e464c981cb4bbfc2a0545d0bc9f0 402 kind=1
-module meta meta.wasm sha256:7f703b86a05641b656e7b84e3334c8cd4cf358ebd3888dc842113c4479b0adcf 727 kind=0
 leaf fn 0 "vs.core/rt-vec-lit"
 leaf fn 1 "vs.core/task-set!"
-leaf meta 0 "vs.core/prog--js--setInterval--5"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--js--setInterval--5"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01ms"
-leaf meta 11 "\x01a"
-leaf meta 12 "\x01b"
-leaf meta 13 "\x01c"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :add [:any [:no-summary "System/currentTimeMillis"]] t5 t6] [:Join t1 :long t7] [:Join t5 :long t8] [:Join t7 :long t5]] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.core/rt-vconj"]]]]]
 caps wasi:clocks/wall-clock
 caps-path wasi:clocks/wall-clock vs.core/prog--js--setInterval--5 vs.core/task-set! vs.core/task-now System/currentTimeMillis
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

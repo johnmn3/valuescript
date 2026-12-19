@@ -3,7 +3,6 @@ name vs.core/prog--vswap!--4
 source src/vs/core.vs
 span sha256:ff1346f26b8df4d7243c296be0869310cd150ccf55ef2b9662c84077871b191d 61
 module fn fn.wasm sha256:a62a065769fc29afeb188a3c11edbfcf5db037ff34e5fb399afe0b2b808af1e2 1190 kind=1
-module meta meta.wasm sha256:a7e96bf2f1d0dbd8eb211c04b796b4d4c1d7940af610321aefb597b68b23d9ee 698 kind=0
 leaf fn 0 "vs.core/rt-known-swap-fn?"
 leaf fn 1 "vs.core/rt-clo-name"
 leaf fn 2 "vs.core/rt-raw?"
@@ -13,23 +12,6 @@ leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "update-in"
 leaf fn 7 "vs.core/prog-h-state-commit-loop!"
 leaf fn 8 "vs.core/prog-h-state-swap-loop!"
-leaf meta 0 "vs.core/prog--vswap!--4"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--vswap!--4"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01vol"
-leaf meta 10 "\x01f"
-leaf meta 11 "\x01x"
-leaf meta 12 "\x01y"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--swap!--4
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-vslice"]] [:any [:no-summary "vs.core/rt-nil"]]] [:any [:no-summary "vs.core/rt-call2"]]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
@@ -38,4 +20,4 @@ caps-path wasi:cli/stdout vs.core/prog--vswap!--4 vs.core/prog--swap!--4 vs.core
 caps-path wasi:io/streams vs.core/prog--vswap!--4 vs.core/prog--swap!--4 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

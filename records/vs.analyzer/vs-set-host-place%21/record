@@ -3,32 +3,14 @@ name vs.analyzer/vs-set-host-place!
 source src/vs/analyzer.vs
 span sha256:ddc61dc00ffc7d7880c65980986b441353e6bf7c8d9581bac6674ebe2ca54dd6 1117
 module fn fn.wasm sha256:4f174ffcdcf7381114e4698990c54ddec97af299559fb2ac34c1a803cc21e5e9 1591 kind=1
-module meta meta.wasm sha256:6a60112e5e65b336d33853800d95d9423a05526e0b40022ad14c0ded7f2c0493 721 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/native-field-place?"
 leaf fn 2 "vs.analyzer/native-field-set-form"
 leaf fn 3 "vs.analyzer/vs-analyze"
 leaf fn 4 ".-"
 leaf fn 5 "substring-from"
-leaf meta 0 "vs.analyzer/vs-set-host-place!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-set-host-place!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01scope"
-leaf meta 11 "\x01ns"
-leaf meta 12 "\x01opts"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-set-bang-node"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil t2] :boolean t4] [:Join [:or :nil t3] :nil t5]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-set-bang-node"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

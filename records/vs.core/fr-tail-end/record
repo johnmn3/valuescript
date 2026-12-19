@@ -5,7 +5,6 @@ span sha256:5d75b132ed2916777f9659c3ee008174c04e8215c31d6a52080199bdda61ae6d 541
 module fn fn.wasm sha256:7dafdc8e3887624751556ef4f7365042035ba132612d495478844ba6392ebeeb 1017 kind=1
 module clo-efe29147ad50c0fe clo-efe29147ad50c0fe.wasm sha256:4ed30fdb8c2cfab7738c022c269664bd297fc6fce6653ad256ae5ff1f1b5e21e 855 kind=1 cid=clo-efe29147ad50c0fe capc=3 argc=0
 module clo-c7e140fa552701a4 clo-c7e140fa552701a4.wasm sha256:847da22d77f3c82165644757dee0afa8be7573356a5629619172851bf0cc14ea 341 kind=1 cid=clo-c7e140fa552701a4 capc=1 argc=0
-module meta meta.wasm sha256:183392cca78adef3ad317cf725ef614bb9a686be310622abbdc74e1c6fa24d3f 656 kind=0
 leaf fn 0 "vs.core/rt-struct-get"
 leaf fn 1 "vs.core/prog--nth--2"
 leaf fn 2 "identity"
@@ -24,20 +23,6 @@ leaf clo-efe29147ad50c0fe 5 "vs.core/fr-tail-of-text"
 leaf clo-efe29147ad50c0fe 6 "vs.core/file-stamp-of-fd"
 leaf clo-efe29147ad50c0fe 7 "vs.core/num-equals"
 leaf clo-c7e140fa552701a4 0 "wasi/close"
-leaf meta 0 "vs.core/fr-tail-end"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01fr-tail-end"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01range"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/file-range-size
 inline vs.core/fr-restamp!
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-get"]]] [:any [:no-summary "vs.core/vector-nth2"]]]]
@@ -46,4 +31,4 @@ caps-path wasi:filesystem/preopens vs.core/fr-tail-end vs.core/fr-open-stamped w
 caps-path wasi:filesystem/types vs.core/fr-tail-end vs.core/fr-open-stamped wasi/open
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

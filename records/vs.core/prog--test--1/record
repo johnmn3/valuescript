@@ -3,7 +3,6 @@ name vs.core/prog--test--1
 source src/vs/core.vs
 span sha256:2f277d0bf6c620eb168888566a542fbe8970597de6498188fdee8718df28be51 213
 module fn fn.wasm sha256:4bd3986bcc5aaa3f21bd657111da442d7140e1b48b6df73416a2ac21fcc8cb86 713 kind=1
-module meta meta.wasm sha256:a056120fa6d980c6cdcd6c03630332578208420290554cb60c09c73b2cf89103 656 kind=0
 leaf fn 0 "vs.core/prog--meta--1"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/rt-nil"
@@ -13,22 +12,8 @@ leaf fn 5 "vs.core/rt-truthy?"
 leaf fn 6 "vs.core/rt-call0"
 leaf fn 7 "\x02:ok"
 leaf fn 8 "\x02:no-test"
-leaf meta 0 "vs.core/prog--test--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--test--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] :keyword]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

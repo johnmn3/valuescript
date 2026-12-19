@@ -3,7 +3,6 @@ name vs.macros/-f1-st-pos
 source src/vs/macros.vs
 span sha256:7a01f896400504a1aa0804bfcc30983a435a899cd73a5d33dc9037785129b20a 171
 module fn fn.wasm sha256:a628591d39c2b5f2143552f9788a2e79e6f6e0eafba18caa2c698ef9c7359b2d 7163 kind=1
-module meta meta.wasm sha256:d5ce77b079ca587ea6e5dd71fa46fa3687c18afab226eae706eed49754ab62ad 729 kind=0
 leaf fn 0 "vs.macros/-fnth"
 leaf fn 1 "take"
 leaf fn 2 "vs.macros/-strict-eq"
@@ -11,25 +10,8 @@ leaf fn 3 "take-nth"
 leaf fn 4 "map-indexed"
 leaf fn 5 "vs.core/rt-lng-bits"
 leaf fn 6 "vs.core/num-lt"
-leaf meta 0 "vs.macros/-f1-st-pos"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-f1-st-pos"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01kinds"
-leaf meta 10 "\x01j"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "\x02:private"
-leaf meta 13 "zipmap"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.macros/-f1-counted?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :long]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

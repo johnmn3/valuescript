@@ -1,14 +1,8 @@
-clojure.core/merge
 form-nth
-list
 scope-form-count
 vs.analyzer-scope/import-spec!
 vs.analyzer-scope/nsc-add-def!
 vs.core/num-inc
 vs.core/num-lt
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/when-core

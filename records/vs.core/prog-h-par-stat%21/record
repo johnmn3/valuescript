@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:85f1a70c003140e4414af219e5a85afdc10cadf8039391a07c77b2e1db9f313c 128
 module fn fn.wasm sha256:321aca341d02eac417f4cb4496ce3a648bd6b9813461a93173b12f1963f5bbb9 730 kind=1
 module clo-dbef1966e7c00c6b clo-dbef1966e7c00c6b.wasm sha256:9d8c59599365ffa9d13fdc64da5cfc1151e14595ca3ce0887adab93baf1fe074 434 kind=1 cid=clo-dbef1966e7c00c6b capc=1 argc=1
-module meta meta.wasm sha256:45b493013e6d1d70c747e4bd7b2f6e36bf86d0a28d7d079173d6052632dcd532 662 kind=0
 leaf fn 0 " vs-par-stats"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -17,20 +16,6 @@ leaf fn 8 "vs.core/prog-h-place-swap!"
 leaf clo-dbef1966e7c00c6b 0 "vs.core/prog--nth--2"
 leaf clo-dbef1966e7c00c6b 1 "vs.core/num-add"
 leaf clo-dbef1966e7c00c6b 2 "vs.core/prog--assoc--3"
-leaf meta 0 "vs.core/prog-h-par-stat!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-par-stat!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01i"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-par-place
 type 1 [:fn [[:long] :long]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
@@ -39,4 +24,4 @@ caps-path wasi:cli/stdout vs.core/prog-h-par-stat! vs.core/prog-h-place-swap! vs
 caps-path wasi:io/streams vs.core/prog-h-par-stat! vs.core/prog-h-place-swap! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

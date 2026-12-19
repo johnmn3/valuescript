@@ -3,7 +3,6 @@ name vs.macros/with-open-core
 source src/vs/macros.vs
 span sha256:465da6808717eed52a2bb1b52f527c3a3d2766c1acbd7fd65c735deaa9c169e8 551
 module fn fn.wasm sha256:8d58dae8b8c8ce3346345e696a43447022cb31048cf40584a9a85c926027598f 13610 kind=1
-module meta meta.wasm sha256:b890a850eb256f79e23aa48583aa2c83a77a8ebfebe4e9ce21086d73c11f5211 684 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "do"
@@ -23,21 +22,6 @@ leaf fn 15 "vs.core/num-gt"
 leaf fn 16 "with-open"
 leaf fn 17 "finally"
 leaf fn 18 ".close"
-leaf meta 0 "vs.macros/with-open-core"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01with-open-core"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01bindings"
-leaf meta 10 "\x01body"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-from
 inline vs.macros/-list2
 inline vs.macros/-list3
@@ -50,4 +34,4 @@ type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeLi
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

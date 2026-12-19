@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-box-local
 source src/vs/jit_wasm.vs
 span sha256:8dffa73bd18497dbb079b7c7461abf30583889cb722e332caae9ddb14fb2fd3d 186
-module fn fn.wasm sha256:592b4912c7c163d609679bf927fb9f2577ab17afa2444a193063e6808e59a537 1599 kind=1
+module fn fn.wasm sha256:6730d6fd61d5ebb677a62ea9451e17bce000721fe89ab18890f6afdca1e0a2d8 1456 kind=1
 leaf fn 0 "w5-emit-box-local (double)"
 leaf fn 1 "w5-emit-box-local (long)"
 leaf fn 2 "vs.jit-wasm/w5-unboxed-def"
@@ -22,9 +22,8 @@ leaf fn 15 "vs.core/rt-lng-bits"
 leaf fn 16 "vs.core/num-equals"
 inline vs.jit-wasm/w5-unboxed-refuse!
 inline vs.jit-wasm/w6-mt-dbl
-type 1 [:all [t0 t1] [] [:fn [[t0 :long t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-typed 0 any,long,any>any fn$t0
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

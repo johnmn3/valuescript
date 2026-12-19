@@ -3,7 +3,6 @@ name vs.analyzer/cljs-multi-variadic?
 source src/vs/analyzer.vs
 span sha256:01d7de9c343b42461dfd4e713f61812d31d1ff0e1ce9e388918ae518f2c4b6a8 507
 module fn fn.wasm sha256:a303134c9208e631b406eaa3c8f66655be9ac19e66c7c9bb73b9c1286a9139f1 3249 kind=1
-module meta meta.wasm sha256:6c41387407b31aa064eb4b12eed6ab1748c0ae45b38d7dd7cc20e15e9ae38dd4 779 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "js-nth"
@@ -11,25 +10,8 @@ leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "vs.core/num-gt"
 leaf fn 5 "vs.core/num-ge"
 leaf fn 6 "vs.analyzer/cljs-params-variadic?"
-leaf meta 0 "vs.analyzer/cljs-multi-variadic?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cljs-multi-variadic?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "a fn of two arities or more, one of them variadic"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01form"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-fn-arities-valid?
 type 1 [:all [t0] [] [:fn [[t0] [:or :boolean :nil]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -1,7 +1,5 @@
-clojure.core/merge
 form-count
 form-nth
-list
 reader-symbol-name
 vs.analyzer/__vs-jsConcat
 vs.analyzer/accumulator-1
@@ -14,9 +12,5 @@ vs.analyzer/make-vector
 vs.analyzer/rd-slurp-head
 vs.analyzer/reader-symbol
 vs.core/num-equals
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.reader-host/sym

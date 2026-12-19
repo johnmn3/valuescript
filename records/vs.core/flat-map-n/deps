@@ -1,12 +1,6 @@
-clojure.core/merge
-list
 mmap/i32
 vs.core/flat-varint-at
 vs.core/num-add
-vs.core/prog-h-def-meta!
 vs.core/rt-blob-off
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-struct-get
-vs.core/rt-var-of-fn
 vs.macros/defn-core

@@ -3,7 +3,6 @@ name vs.analyzer/eo-class-call
 source src/vs/analyzer.vs
 span sha256:029558903152b84680ac116d7703baf9fbdf6951cd2256d8ce579c61f45861f0 6602
 module fn fn.wasm sha256:9de4263951279a20a6076c3975d86ea74def0ba3827e776d3fe89669e62acc04 62354 kind=1
-module meta meta.wasm sha256:dc7798e213a498aef937de7a84d35e0b0dd08c220be52ca9b1333e15d67038b4 703 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-lt"
@@ -72,23 +71,6 @@ leaf fn 64 "unknown"
 leaf fn 65 "vs.analyzer/f1-core-extra-pure?"
 leaf fn 66 "pure"
 leaf fn 67 "impure"
-leaf meta 0 "vs.analyzer/eo-class-call"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-class-call"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01nm"
-leaf meta 11 "\x01c"
-leaf meta 12 "\x01env"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-all-of
 inline vs.analyzer/eo-args-escape
 inline vs.analyzer/eo-args-read
@@ -104,4 +86,4 @@ type 1 [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] [:or :nil :string] :l
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

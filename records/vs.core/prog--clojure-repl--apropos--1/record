@@ -6,7 +6,6 @@ module fn fn.wasm sha256:1a828c075125e423d8886b5133096a0586fae20cf708b7cb6a0f8d9
 module clo-ef39a9d240caffe4 clo-ef39a9d240caffe4.wasm sha256:dc981ffc835c0e00a4bec4c0e9e5480b76e646c74af82a0752e01d001a479b6b 891 kind=1 cid=clo-ef39a9d240caffe4 capc=2 argc=1
 module clo-d3974f51ef12d866 clo-d3974f51ef12d866.wasm sha256:7d541e40def229db1233a6d93be08aec8cf2ce0eb119ba4089d5a81807cbbd4b 2012 kind=1 cid=clo-d3974f51ef12d866 capc=2 argc=1
 module clo-598139e29d69b47a clo-598139e29d69b47a.wasm sha256:b23d94b282a8e3ba280bca8a67c6669307817c66376298f4abd24843660cfa6c 841 kind=1 cid=clo-598139e29d69b47a capc=3 argc=1
-module meta meta.wasm sha256:4604d934ee9bd59698c85d08a7609a22678bd72df4555a97f636b8cd352447c6 690 kind=0
 leaf fn 0 ""
 leaf fn 1 "vs.core/prog-h-doc-names"
 leaf fn 2 "vs.core/rt-accnew"
@@ -56,20 +55,6 @@ leaf clo-598139e29d69b47a 4 "vs.core/rt-str-find"
 leaf clo-598139e29d69b47a 5 "vs.core/rt-nil?"
 leaf clo-598139e29d69b47a 6 "vs.core/rt-mksym2"
 leaf clo-598139e29d69b47a 7 "vs.core/rt-accpush"
-leaf meta 0 "vs.core/prog--clojure-repl--apropos--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--clojure-repl--apropos--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01p"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--keys--1
 inline vs.core/prog--ns-publics--1
 inline vs.core/prog-h-repl-match?
@@ -77,4 +62,4 @@ type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/frame-create"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

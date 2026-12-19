@@ -3,7 +3,6 @@ name vs.core/line-range-first
 source src/vs/core.vs
 span sha256:40a42cf9db788d7a1da8bd713e3bfad0e3e8a23db560dfc7b58ce3535c1ab98d 271
 module fn fn.wasm sha256:62a444ff0445b395c8c57ff9ada91e01256a05ce7e84712505d250a929155236 1507 kind=1
-module meta meta.wasm sha256:2fb390be81a634a7f0b870a07c275a4cb33d88c7a18da37dcd69bbb502bb4c16 663 kind=0
 leaf fn 0 "vs.core/rt-struct-get"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "\x0a"
@@ -15,24 +14,10 @@ leaf fn 7 "vs.core/rt-lng-bits"
 leaf fn 8 "vs.core/num-equals"
 leaf fn 9 "vs.core/rt-ssub"
 leaf fn 10 "vs.core/rt-nil"
-leaf meta 0 "vs.core/line-range-first"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01line-range-first"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01lr"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/line-range-eol
 inline vs.core/line-range-line
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-ssub"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

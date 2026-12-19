@@ -3,7 +3,6 @@ name vs.core/prog--rem--2
 source src/vs/core.vs
 span sha256:b74f03f305519e6ab14757bfa2b55aa239289d5c75ac0e369106a200383832e3 214
 module fn fn.wasm sha256:3996e86b27be24571ed4c3dff706da470b9ab580ce4186b77a6e63ab57ba56fb 659 kind=1
-module meta meta.wasm sha256:4aecfa14638736882e4dc82d568f75f7c0a539f2acfec872f0292c43b3b84a72 666 kind=0
 leaf fn 0 "vs.core/rt-num"
 leaf fn 1 "vs.core/num-zero?"
 leaf fn 2 "vs.core/prog-h-div0"
@@ -11,22 +10,7 @@ leaf fn 3 "vs.core/rt-trunc-div"
 leaf fn 4 "vs.core/prog-h-quot-finite"
 leaf fn 5 "vs.core/rt-js-mul"
 leaf fn 6 "vs.core/rt-js-sub"
-leaf meta 0 "vs.core/prog--rem--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--rem--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-js-sub"]]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

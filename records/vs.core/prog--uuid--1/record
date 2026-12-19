@@ -3,7 +3,6 @@ name vs.core/prog--uuid--1
 source src/vs/core.vs
 span sha256:2556af36d21e685ab3273778a6e328613cbd3109df893b30615353c22e06cfdd 133
 module fn fn.wasm sha256:5c49258e51fd657acf2e3f0698ce5a6e7cf0dc5a361cea4945edfe6e1ee0d6e8 1186 kind=1
-module meta meta.wasm sha256:07a3d92019b1155956adb9862886f4c5aa65e30672aff6416fefa741c8366a6f 656 kind=0
 leaf fn 0 "vs.core/rt-raw?"
 leaf fn 1 "vs.core/rt-str?"
 leaf fn 2 "vs.core/rt-sym?"
@@ -20,20 +19,6 @@ leaf fn 12 "(string? s)"
 leaf fn 13 "vs.core/rt-scat"
 leaf fn 14 "vs.core/prog-h-throwable"
 leaf fn 15 "throw-error"
-leaf meta 0 "vs.core/prog--uuid--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--uuid--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--string?--1
 inline vs.core/prog-h-assert-fail
 inline vs.core/prog-h-fmt-lower
@@ -42,4 +27,4 @@ type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-passoc"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

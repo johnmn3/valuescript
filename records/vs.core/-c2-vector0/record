@@ -3,21 +3,7 @@ name vs.core/-c2-vector0
 source src/vs/core.vs
 span sha256:33bc6d0d2f26756a0016c195566d49d0d156dc7912eabc45e4bc23272064337a 24
 module fn fn.wasm sha256:a6e43568a818baf3e65aaff770aec6460f2ca7ded2babd78206b1c7bc0ddfad3 321 kind=1
-module meta meta.wasm sha256:8b9669b9fde25f1d7a075e9ccd03c0576b25b1d63049ec75da8c9d8026088f73 636 kind=0
-leaf meta 0 "vs.core/-c2-vector0"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-c2-vector0"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:tuple]]]
 caps
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

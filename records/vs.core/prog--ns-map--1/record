@@ -3,7 +3,6 @@ name vs.core/prog--ns-map--1
 source src/vs/core.vs
 span sha256:7cd58fea310ec32f3b69eb060790a7ebbfcd7779d68e68c3459ca5d6a5996b27 937
 module fn fn.wasm sha256:7b6d8fbf5dee0c22300369b5067586e9f0cd1cd780dfe4710867a892cf9beb14 4269 kind=1
-module meta meta.wasm sha256:788a94893b36f500500e5066ef0eef2cc614d24550fe355bcfd3674fd3baf817 660 kind=0
 leaf fn 0 "vs.core/prog--the-ns--1"
 leaf fn 1 "vs.core/rt-ns-name"
 leaf fn 2 "clojure.core"
@@ -33,20 +32,6 @@ leaf fn 25 "vs.core/rt-items"
 leaf fn 26 "vs.core/rt-state-fcount"
 leaf fn 27 "vs.core/prog--contains?--2"
 leaf fn 28 "interns"
-leaf meta 0 "vs.core/prog--ns-map--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--ns-map--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-core-map
 inline vs.core/prog-h-ns-get
 inline vs.core/prog-h-ns-of
@@ -54,4 +39,4 @@ type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-map0"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

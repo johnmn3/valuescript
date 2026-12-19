@@ -3,7 +3,6 @@ name vs.core/prog--repeatedly--2
 source src/vs/core.vs
 span sha256:af14e3a20fadff4ed47a0258a68280702002edd9c43e0cbf64c8c1089fbb130a 89
 module fn fn.wasm sha256:a249a7f20174a5824d7831435046b5010e425a82a608b98fd3f865cdc52b9927 1589 kind=1
-module meta meta.wasm sha256:462d406cf8fa4cecfd526620361636f7700e06975e60aceef611ec464a0ec864 680 kind=0
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/num-float?"
 leaf fn 2 "vs.core/num-int?"
@@ -14,24 +13,9 @@ leaf fn 6 "vs.core/rt-floor-div"
 leaf fn 7 "vs.core/rt-idx"
 leaf fn 8 "vs.core/prog--repeatedly--1"
 leaf fn 9 "vs.core/prog-h-lztk"
-leaf meta 0 "vs.core/prog--repeatedly--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--repeatedly--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "\x01f"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-lzcount
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/frame-create"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

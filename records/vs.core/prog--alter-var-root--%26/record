@@ -3,7 +3,6 @@ name vs.core/prog--alter-var-root--&
 source src/vs/core.vs
 span sha256:9d35c5edbd9fc78adad4016ea236aa45188a6d5dd996511c0d7c3ab38ee90e6b 251
 module fn fn.wasm sha256:aed45cb3e917ef9fa45c8c4f07533ef9f76ce51f10ed6179fd4aff9aa7fa3462 649 kind=1
-module meta meta.wasm sha256:db60f8d67c823abad3f4d698695340bb0dc630ddd8796e686cafc228dd7807f8 676 kind=0
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/rt-var?"
 leaf fn 2 "vs.core/prog-h-cast-error"
@@ -11,23 +10,9 @@ leaf fn 3 "vs.core/rt-vcount"
 leaf fn 4 "vs.core/rt-vslice"
 leaf fn 5 "vs.core/rt-nil"
 leaf fn 6 "vs.core/prog-h-var-swap!"
-leaf meta 0 "vs.core/prog--alter-var-root--&"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--alter-var-root--&"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-var-check
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-accvec"]]] [:any [:no-summary "vs.core/rt-rethrow"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

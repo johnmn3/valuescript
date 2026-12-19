@@ -3,7 +3,6 @@ name vs.core/prog--inst?--1
 source src/vs/core.vs
 span sha256:e1238224624e7aae8b7d44fbf1872c6e3977dfcc96d9b6472fc9bf1bfcae9fef 276
 module fn fn.wasm sha256:c7edbc996df15eea49528ca3e4ddbbb80d84eecc77d9b286b5f9a544f05534c3 1650 kind=1
-module meta meta.wasm sha256:e6d54d1d73afc73be8766f98c363c0df3dcc9688676d6319fc0fd1cc945a51a7 658 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
@@ -20,20 +19,6 @@ leaf fn 12 "vs.core/prog-h-proto-key"
 leaf fn 13 "\x02:impls"
 leaf fn 14 "\x02:inst-ms*"
 leaf fn 15 "default"
-leaf meta 0 "vs.core/prog--inst?--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--inst?--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/inst-protocol
 inline vs.core/prog-h-inst-impl
 inline vs.core/prog-h-inst?
@@ -41,4 +26,4 @@ type 1 [:fn [[[:any :call-any]] :boolean]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

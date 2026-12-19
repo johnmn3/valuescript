@@ -3,26 +3,8 @@ name vs.core/thread-pcalls
 source src/vs/core.vs
 span sha256:036c415acc8b702ebd4614b4c0a9c8d13845ab03a92f282dbafaf8de16e896cb 66
 module fn fn.wasm sha256:046dc5fe89034c94ab3fe234546bb0efb0d9de5b66b17171975cbb3201b45bd9 385 kind=1
-module meta meta.wasm sha256:81d05cafb5551a175bc1265046dca0700c811d658ad2538a6f1cd1613875d05f 726 kind=0
 leaf fn 0 "vs.core/prog--vec--1"
 leaf fn 1 "vs.core/prog-h-pcalls-of"
-leaf meta 0 "vs.core/thread-pcalls"
-leaf meta 1 "make-fn-value"
-leaf meta 2 "make-variadic-fn"
-leaf meta 3 "vs.core/rt-var-of-fnv"
-leaf meta 4 "\x02:ns"
-leaf meta 5 "vs.core"
-leaf meta 6 "vs.core/rt-ns-of"
-leaf meta 7 "\x02:name"
-leaf meta 8 "\x01thread-pcalls"
-leaf meta 9 "vs.core/rt-kvmap-own"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01&"
-leaf meta 12 "\x01fns"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[& t0] [:any [:no-summary "vs.core/rt-vec0"]]]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:clocks/monotonic-clock wasi:clocks/wall-clock wasi:io/poll wasi:io/streams
 caps-path wasi:cli/stderr vs.core/thread-pcalls vs.core/prog-h-pcalls-of vs.core/prog-h-pool-join vs.core/prog-h-future-deref vs.core/prog-h-vfuture-force vs.core/task-loop! vs.core/task-run-micro! vs.core/task-run! vs.core/task-report vs.core/rt-write
@@ -33,4 +15,4 @@ caps-path wasi:io/poll vs.core/thread-pcalls vs.core/prog-h-pcalls-of vs.core/pr
 caps-path wasi:io/streams vs.core/thread-pcalls vs.core/prog-h-pcalls-of vs.core/prog-h-pool-join vs.core/prog-h-future-deref vs.core/prog-h-vfuture-force vs.core/task-loop! vs.core/task-run-micro! vs.core/task-run! vs.core/task-report vs.core/rt-write
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

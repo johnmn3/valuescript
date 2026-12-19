@@ -3,7 +3,6 @@ name vs.jit-wasm/wclo-capture-module-for
 source src/vs/jit_wasm.vs
 span sha256:96aba4fbedf396f2a4cad75450a87dba6058ae33fef6a76fc8403dfd947ee73b 2396
 module fn fn.wasm sha256:44eed40a1f0dc1f0c1972098c0796f6257139b3560ee9054fe0ed4796f82d0f6 9309 kind=1
-module meta meta.wasm sha256:6360d0f4a61f3068f19f05fc805d5419f0bf19a619cf856d2639ac8b70fdced1 700 kind=0
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "body"
@@ -40,21 +39,6 @@ leaf fn 32 "vs.jit.wasm-builder/i32-const"
 leaf fn 33 "vs.jit.wasm-builder/wasm-buffer-call-indirect"
 leaf fn 34 "vs.jit.wasm-builder/code-section-end"
 leaf fn 35 "\x02:emitted"
-leaf meta 0 "vs.jit-wasm/wclo-capture-module-for"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01wclo-capture-module-for"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/ir-call-argc
@@ -70,4 +54,4 @@ type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

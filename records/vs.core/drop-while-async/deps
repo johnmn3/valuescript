@@ -1,14 +1,8 @@
-clojure.core/merge
-list
 vs.core/async-iter-source
 vs.core/async-st
 vs.core/async-st-put!
 vs.core/drop-while-async-step
 vs.core/make-async-iterator
 vs.core/prog-h-async-iterable?
-vs.core/prog-h-def-meta!
 vs.core/prog-h-drop-while-async-wasm
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

@@ -1,14 +1,8 @@
-clojure.core/merge
-list
 quote-array?
 quote-finite?
 quote-keyword-or-symbol?
 quote-nilish?
 quote-not-object?
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.ir/__vs-qBigintMarker
 vs.ir/__vs-qFloatMarker
 vs.ir/__vs-qIsBigint

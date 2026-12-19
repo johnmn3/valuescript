@@ -3,26 +3,10 @@ name vs.jit-wasm/w5-br
 source src/vs/jit_wasm.vs
 span sha256:7691a4f429d47cd61831004848c1cc6897c84d19d1053b7295b0d55499b327d5 180
 module fn fn.wasm sha256:972fdf357c4d929e7924967875f7f94bb7c7e70aef395b6d011f6011b209bfca 435 kind=1
-module meta meta.wasm sha256:961f1e70ef3b0c85df050ae258854113439e03638232c4dd42b0dbec16f0f5f2 665 kind=0
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-uleb"
 leaf fn 2 "\x02:ok"
-leaf meta 0 "vs.jit-wasm/w5-br"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-br"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01depth"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0] [] [:fn [[t0 :long] :keyword]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] :keyword]]]
 caps
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

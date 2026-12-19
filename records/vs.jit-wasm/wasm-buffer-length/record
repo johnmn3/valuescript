@@ -3,23 +3,8 @@ name vs.jit-wasm/wasm-buffer-length
 source src/vs/jit_wasm.vs
 span sha256:f1175bcb2a6e6f121968f12b260c7b7e86e68d846f7d13681a97306dd0e6b58e 74
 module fn fn.wasm sha256:e2881b68a6115c5f4d72173a36798bb564e7bf6ec8a3b1ad0bfc45d55fbc9fa9 369 kind=1
-module meta meta.wasm sha256:0d9a0d81e6f1a5f75dea27f21bc783b63bcd9f7837eb5233c9fa63087e816b8f 675 kind=0
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-length"
-leaf meta 0 "vs.jit-wasm/wasm-buffer-length"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01wasm-buffer-length"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit.wasm-builder/frame-slot-int"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-length"]]]]]
 caps
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

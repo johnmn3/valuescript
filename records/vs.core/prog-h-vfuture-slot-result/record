@@ -3,23 +3,8 @@ name vs.core/prog-h-vfuture-slot-result
 source src/vs/core.vs
 span sha256:fdce499897e7054e6817694d4f367b395a8c8dd7942deb18661c84e1121f122c 57
 module fn fn.wasm sha256:544e9e9e10d49a2312219819196629e76e6f426b7440d1eca70205b0737913cf 343 kind=1
-module meta meta.wasm sha256:a4222f7eae2597314e527dd651052929169a329f48e1ee5b072cae35600cb89d 685 kind=0
 leaf fn 0 "vs.core/rt-nil"
-leaf meta 0 "vs.core/prog-h-vfuture-slot-result"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-vfuture-slot-result"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01slot"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-nil"]]]]]
 caps
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

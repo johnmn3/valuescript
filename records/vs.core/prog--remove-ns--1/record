@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:1524bf55465956a4f63505f4662fde9a89d02fd5a40ccc33d6388d6c92010d7c 654
 module fn fn.wasm sha256:44014ac83ddc6f46afb901b4132c94a8d53330f94aadebd99e2b4a99ee33472b 2231 kind=1
 module clo-d42285cd426074d7 clo-d42285cd426074d7.wasm sha256:2abce8a6311d41d5ef65b1417a5d763ed8e807a339b4ce7ca359f9d67fa25ce0 499 kind=1 cid=clo-d42285cd426074d7 capc=1 argc=1
-module meta meta.wasm sha256:16ca90f5df3fd9ff91fb48eb55b41f064d9fbe4f05f45c9abee382b3ecc88773 666 kind=0
 leaf fn 0 "vs.core/rt-sym?"
 leaf fn 1 "vs.core/prog--namespace--1"
 leaf fn 2 "vs.core/rt-nil?"
@@ -44,20 +43,6 @@ leaf clo-d42285cd426074d7 2 "vs.core/-c2-get3"
 leaf clo-d42285cd426074d7 3 "vs.core/rt-map-dissoc"
 leaf clo-d42285cd426074d7 4 "vs.core/rt-passoc"
 leaf clo-d42285cd426074d7 5 "gone"
-leaf meta 0 "vs.core/prog--remove-ns--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--remove-ns--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ns-db-swap!
 inline vs.core/prog-h-ns-known?
 inline vs.core/prog-h-ns-sym
@@ -68,4 +53,4 @@ caps-path wasi:cli/stdout vs.core/prog--remove-ns--1 vs.core/prog-h-ns-db-swap! 
 caps-path wasi:io/streams vs.core/prog--remove-ns--1 vs.core/prog-h-ns-db-swap! vs.core/prog-h-place-swap! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

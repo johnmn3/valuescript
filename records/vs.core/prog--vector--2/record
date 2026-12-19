@@ -3,27 +3,11 @@ name vs.core/prog--vector--2
 source src/vs/core.vs
 span sha256:ae5f8dd1241806a6beb137ae0d973d960a3b1a9a333c8b13726389e093174ce2 75
 module fn fn.wasm sha256:f7b63d36c6728ca61ad62186141b00868d554d71513dfec9a0693869d9b77e92 382 kind=1
-module meta meta.wasm sha256:f092ab8ab235d2d321652ae3bdbf8c6b10f10fb4afa608caba64b853ee5e65c5 672 kind=0
 leaf fn 0 "vs.core/rt-vec0"
 leaf fn 1 "vs.core/rt-vconj-lin"
-leaf meta 0 "vs.core/prog--vector--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--vector--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--vector--1
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-vconj-lin"]]]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

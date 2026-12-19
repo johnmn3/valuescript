@@ -3,7 +3,6 @@ name vs.core/prog-h-ea-wake-all!
 source src/vs/core.vs
 span sha256:a938a776e614aef65480290dfaf443ff3ab3b26f0cba23e420f20d1c2117c75e 495
 module fn fn.wasm sha256:553e71b98be9a2f20b9d784791844cafb0f7014a9024b337c4ef502bae334a79 3376 kind=1
-module meta meta.wasm sha256:e78c70dd89e036b32cd196082d31542c3ac370fd85bf8d6ad3230db2948fe364 652 kind=0
 leaf fn 0 " vs-arr-parked"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -25,23 +24,10 @@ leaf fn 17 "vs.core/num-sub"
 leaf fn 18 "vs.core/prog-h-ea-skipped+!"
 leaf fn 19 "vs.core/prog-h-ea-relin!"
 leaf fn 20 "vs.core/num-lt"
-leaf meta 0 "vs.core/prog-h-ea-wake-all!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-ea-wake-all!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ea-parked
 inline vs.core/prog-h-ea-wake1
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-nil"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

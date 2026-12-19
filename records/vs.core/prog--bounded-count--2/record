@@ -3,7 +3,6 @@ name vs.core/prog--bounded-count--2
 source src/vs/core.vs
 span sha256:4a0a2cc2c1374792a7446a6983c69dfc16cbb40a638c73fb224ffe42d32f0947 206
 module fn fn.wasm sha256:188aaac29f39d98dadd4cd3528ddab01a55a796ce92d470d2cad5840086ce424 1618 kind=1
-module meta meta.wasm sha256:09238e3efde4e251cf6a0e3be2a8c284c914389209e7673917992f8734f0f8e0 686 kind=0
 leaf fn 0 "vs.core/prog--counted?--1"
 leaf fn 1 "vs.core/rt-cell?"
 leaf fn 2 "vs.core/rt-items"
@@ -16,24 +15,9 @@ leaf fn 8 "vs.core/prog--seq"
 leaf fn 9 "vs.core/rt-nil?"
 leaf fn 10 "vs.core/num-lt"
 leaf fn 11 "vs.core/prog--next"
-leaf meta 0 "vs.core/prog--bounded-count--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--bounded-count--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "\x01c"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-coll-count
 type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/frame-slot-int"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

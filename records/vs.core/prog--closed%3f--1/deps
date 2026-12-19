@@ -1,13 +1,7 @@
-clojure.core/merge
 js/kr.runtime_deref
-list
 vs.core/-atom-or-volatile?
-vs.core/prog-h-def-meta!
 vs.core/prog-h-stream-cell
 vs.core/prog-h-stream-closed?
 vs.core/prog-h-stream?
 vs.core/rt-atom-peek
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

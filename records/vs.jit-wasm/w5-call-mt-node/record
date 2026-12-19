@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-call-mt-node
 source src/vs/jit_wasm.vs
 span sha256:1707d66ef73c5bf4f1acfade0699582f55db148813e64fb10bc4fec2eb6048b1 3400
 module fn fn.wasm sha256:16b17bcb889a55cb01fcf809962732ad0b5768a9f9a6fab4203ad0d2d6663a31 6605 kind=1
-module meta meta.wasm sha256:276634e4ffc4c7c5480545b3c1e04da47dc16d89e48991f7f071d2c266aebef3 713 kind=0
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -34,26 +33,9 @@ leaf fn 26 "vs.jit-wasm/w5-host-frame?"
 leaf fn 27 "node-word-ref"
 leaf fn 28 "param-slot"
 leaf fn 29 "vs.jit-wasm/w5-call-mt-uni"
-leaf meta 0 "vs.jit-wasm/w5-call-mt-node"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-call-mt-node"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "\x01env"
-leaf meta 11 "\x01name"
-leaf meta 12 "\x01cn"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-uni-env?
 type 1 [:all [t0 t1 t2 t3 t4] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t4]] [:fn [[[:or :nil t0] [:or :nil t1] t2 t3] :long]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

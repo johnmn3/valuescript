@@ -3,32 +3,13 @@ name vs.core/prog--sorted-map--5
 source src/vs/core.vs
 span sha256:586b4a5b4a755e2ed0da7a2617b59aa468bca88f0eaa20251fc0610bb82c5941 65
 module fn fn.wasm sha256:4ef42a01d57741810345000c3fcf3e2072950bd807e5f28e1be51b2d2118024a 483 kind=1
-module meta meta.wasm sha256:f832f144d40466c80233c843a6746029cfd227b610a31528af86ae066dcbfe4e 716 kind=0
 leaf fn 0 "java.lang.IllegalArgumentException"
 leaf fn 1 "No value supplied for key: "
 leaf fn 2 "vs.core/prog--str--2"
 leaf fn 3 "vs.core/prog-h-throwable"
 leaf fn 4 "throw-error"
-leaf meta 0 "vs.core/prog--sorted-map--5"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--sorted-map--5"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "\x01c"
-leaf meta 12 "\x01d"
-leaf meta 13 "\x01e"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-coll-sorted-odd
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3 [:any :call-any]] :none]]]
 caps
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

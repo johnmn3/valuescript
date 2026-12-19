@@ -3,7 +3,6 @@ name vs.analyzer/f6-c9-site*
 source src/vs/analyzer.vs
 span sha256:cb50a84ad224843887fd0a5d4c39459930214223696cf63ef36332555ec73691 1660
 module fn fn.wasm sha256:1458319f4676a70780f7ec05aa2df3fa680afbf74a4d8f9d51741b0357dac577 8143 kind=1
-module meta meta.wasm sha256:1c1b6bc715d2cddeea4bbcf13f9471ff2a74a7bdb56a92b0f516f7c89ca9f0c5 673 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -33,21 +32,6 @@ leaf fn 25 "vs.analyzer/f1-purity"
 leaf fn 26 "pure"
 leaf fn 27 "vs.analyzer/f1-arg-purity"
 leaf fn 28 "count"
-leaf meta 0 "vs.analyzer/f6-c9-site*"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6-c9-site*"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01cx"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-local?
 inline vs.analyzer/f1-step-pure?
 inline vs.analyzer/f6-c9-core?
@@ -56,4 +40,4 @@ caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/f6-c9-site* vs.analyzer/f6-c9-emit vs.analyzer/f6-c9-walk-f1 vs.analyzer/f1-on? System/getenv
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

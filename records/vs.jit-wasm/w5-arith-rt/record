@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-arith-rt
 source src/vs/jit_wasm.vs
 span sha256:bfef1a1cb98bc2fd83851dd4d56f473b9855d5e7b1409ed872dbc6f01938676b 107
 module fn fn.wasm sha256:b9512ad6d2bc51ba0de2060e2f0752e9d59c67740a465a00f8bebfb655201365 1939 kind=1
-module meta meta.wasm sha256:1f138012b4d4951a256592ca7f4aff3acb5f4216a50f07bfe2a4bb4ff776e788 688 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "kind"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -11,24 +10,8 @@ leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "value"
 leaf fn 5 "vs.core/num-ge"
 leaf fn 6 "vs.core/num-le"
-leaf meta 0 "vs.jit-wasm/w5-arith-rt"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-arith-rt"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a0"
-leaf meta 10 "\x01a1"
-leaf meta 11 "\x01env"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-fold-safe-int-lit?
 type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] [:or :nil t1] t2] :long]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

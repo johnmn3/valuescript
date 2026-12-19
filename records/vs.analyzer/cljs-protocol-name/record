@@ -3,24 +3,9 @@ name vs.analyzer/cljs-protocol-name
 source src/vs/analyzer.vs
 span sha256:1359717402342451151a4673927a4fccc567764aedcb6bdc736021f29440ab1a 138
 module fn fn.wasm sha256:451cde5f18c1bc9cb971c08c6e6eff2bee0388340a61ba14b9a3a69e97a771d1 549 kind=1
-module meta meta.wasm sha256:c563c38667a4fbd4e1d696e5563e9e0ddc415d29d0f526a2184f18720d0e3237 674 kind=0
 leaf fn 0 "cljs.core."
-leaf meta 0 "vs.analyzer/cljs-protocol-name"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cljs-protocol-name"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :string]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

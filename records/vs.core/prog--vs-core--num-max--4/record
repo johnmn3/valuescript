@@ -3,26 +3,8 @@ name vs.core/prog--vs-core--num-max--4
 source src/vs/core.vs
 span sha256:fe4a0a1de5eaf05ab235cac6c22b7cc4d4e94ba70063c70420f8d09e195bc54f 106
 module fn fn.wasm sha256:91c7c54d472309ef728af25b86cfc404363589d585aec33071dd3703c9be1dd0 376 kind=1
-module meta meta.wasm sha256:a835284c1ff1cfe7d59d939b3c804f84f5ee961a5ce3e116bd03795ededbc2e5 716 kind=0
 leaf fn 0 "vs.core/num-max"
-leaf meta 0 "vs.core/prog--vs-core--num-max--4"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--vs-core--num-max--4"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "\x01c"
-leaf meta 12 "\x01d"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :max t0 t1 t5] [:Arith :max t5 t2 t6] [:Arith :max t6 t3 t4]] [:fn [[t0 t1 t2 t3] t4]]]
 caps
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

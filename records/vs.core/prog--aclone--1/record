@@ -3,7 +3,6 @@ name vs.core/prog--aclone--1
 source src/vs/core.vs
 span sha256:8476f5b8527bcc2b36b322e3fcabd06d6f417bbf82aacc2687b1ea72d63958f6 427
 module fn fn.wasm sha256:3a914be55692c93b3be4340c1cc59e64bdedc0a26d3f355589a09cb8f7378484 1317 kind=1
-module meta meta.wasm sha256:b3e6320fb81d4271d565ce4a62c5e5fb170ce2894e2c14f32d84ef3478ffd2de 660 kind=0
 leaf fn 0 "vs.core/prog-h-ea?"
 leaf fn 1 "vs.core/prog-h-ea-snapshot"
 leaf fn 2 "vs.core/prog-h-ea-new"
@@ -15,22 +14,8 @@ leaf fn 7 "vs.core/rt-aget1"
 leaf fn 8 "vs.core/rt-accpush"
 leaf fn 9 "vs.core/rt-arr-kind!"
 leaf fn 10 "vs.core/num-lt"
-leaf meta 0 "vs.core/prog--aclone--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--aclone--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-atom-new"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

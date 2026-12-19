@@ -1,13 +1,7 @@
-clojure.core/merge
-list
 vs.core/num-lt
-vs.core/prog-h-def-meta!
 vs.core/prog-h-rec-mat
 vs.core/rt-coll-map-dissoc
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-rec-struct?
 vs.core/rt-typed-kind
 vs.core/rt-untyped
-vs.core/rt-var-of-fn
 vs.macros/defn-core

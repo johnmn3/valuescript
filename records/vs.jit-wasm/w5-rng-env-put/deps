@@ -1,7 +1,6 @@
 nth
 vs.core/num-ge
 vs.core/num-le
-vs.core/rt-dbl-bits
 vs.jit-wasm/w5-env-put
 vs.jit-wasm/w5-rng-has-key
 vs.jit-wasm/w5-rng-hi-key

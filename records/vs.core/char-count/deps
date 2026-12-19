@@ -1,16 +1,10 @@
-clojure.core/merge
-list
 vs.core/line-range?
-vs.core/prog-h-def-meta!
 vs.core/prog-h-ea-alength
 vs.core/prog-h-ea?
 vs.core/prog-h-struct-call
 vs.core/rt-bin-len
 vs.core/rt-bin?
 vs.core/rt-cnt
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-text-count
 vs.core/rt-text?
-vs.core/rt-var-of-fn
 vs.macros/defn-core

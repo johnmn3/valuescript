@@ -3,7 +3,6 @@ name vs.jit-wasm/callee-off
 source src/vs/jit_wasm.vs
 span sha256:dd66d2a26034f5632750ba2daab70cd3c6eec58f7cbeb3905197939ff0297898 616
 module fn fn.wasm sha256:a7d02e7e3cb32ebee30041c999304dccb9e27977c87ec42d2028a5b6a70c69a7 1270 kind=1
-module meta meta.wasm sha256:8ef8b2a2d78a4266123cf94d4b37be00badf166c07e3d081d659c72f298b1e78 661 kind=0
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/-wsrn"
@@ -22,22 +21,8 @@ leaf fn 14 "js-nth"
 leaf fn 15 "jit-lookup-string"
 leaf fn 16 "vs.ir/vs-lookup-string"
 leaf fn 17 "vs.jit-wasm/wasm-intern-str"
-leaf meta 0 "vs.jit-wasm/callee-off"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01callee-off"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/wasm-intern-str"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,7 +3,6 @@ name vs.core/prog--split-with--2
 source src/vs/core.vs
 span sha256:e9f83fdea087a1b3d6fc6db9d79dec5531df6403bf94472f5968289c4ed89ccf 140
 module fn fn.wasm sha256:038ea024709797a8d842fcd05f29e5a0488055f3d204e376f92beae532e28c80 982 kind=1
-module meta meta.wasm sha256:c04d7a5b0eb8907b1eefdcf27a2b8685953a505a2fecb39e087a859bcdab6fca 680 kind=0
 leaf fn 0 "vs.core/rt-vec0"
 leaf fn 1 "vs.core/rt-map?"
 leaf fn 2 "vs.core/rt-sorted?"
@@ -16,24 +15,9 @@ leaf fn 8 "vs.core/prog-h-take-while-async-wasm"
 leaf fn 9 "vs.core/prog-h-lztakewhile"
 leaf fn 10 "vs.core/rt-vconj"
 leaf fn 11 "vs.core/prog--drop-while--2"
-leaf meta 0 "vs.core/prog--split-with--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--split-with--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01c"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--take-while--2
 type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/rt-vconj"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

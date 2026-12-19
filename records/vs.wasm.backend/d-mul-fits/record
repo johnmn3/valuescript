@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-mul-fits
 source src/vs/wasm/backend.vs
 span sha256:428d3f2fd311a45e891123e7b192829b634b5d78c9d96acb6c6df8957281959a 778
-module fn fn.wasm sha256:95990b4f867e304c1d8cd8ba303417c943002e37e4e512daad099dbb6469a626 2758 kind=1
+module fn fn.wasm sha256:397cf5a8ee5bf17c1d5566e0fb4ebb01d8c2e58b323689aaebddfe578600da64 2631 kind=1
 leaf fn 0 "\x01wasm\x00zero?"
 leaf fn 1 "\x01wasm\x00shr-u"
 leaf fn 2 "\x01wasm\x00bit-or"
@@ -16,11 +16,8 @@ leaf fn 9 "vs.core/num-lt"
 leaf fn 10 "vs.core/num-add"
 leaf fn 11 "vs.core/rt-lng-bits"
 leaf fn 12 "vs.core/num-equals"
-leaf fn 13 "vs.core/num-double"
 inline vs.wasm.backend/d-pow2
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :sub :long t3 t4] [:Join t0 t1 t6] [:Join t4 t3 t5]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/rt-flist2"]]]]]
-typed 0 any,any,any,long>any fn$t0
-typed 1 any,any,any,double>any fn$t1
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join t0 t1 t4]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

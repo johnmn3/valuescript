@@ -3,7 +3,6 @@ name vs.core/to-number-decimal
 source src/vs/core.vs
 span sha256:2279dea85779240fe63c1034732fab3a92d870759d5de3a47ca0de5db13dbc40 4018
 module fn fn.wasm sha256:86211f8f1e3b9ff2ce6fd2d4a97f15b264a62a20b001c0ff4487e886ec4d7b55 13066 kind=1
-module meta meta.wasm sha256:0e95cb8dcb31dfbdc8420103f2ecfeec637cfdac86cf336459641a9f93a8a6b5 664 kind=0
 leaf fn 0 "alength"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-lt"
@@ -23,23 +22,9 @@ leaf fn 15 "vs.core/num-double"
 leaf fn 16 "vs.core/num-mul"
 leaf fn 17 "js/Number.isFinite"
 leaf fn 18 "js/Math.trunc"
-leaf meta 0 "vs.core/to-number-decimal"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01to-number-decimal"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/to-number-digit?
 inline vs.core/to-number-whitespace?
 type 1 [:all [t0] [] [:fn [[t0] [:any :call-any]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

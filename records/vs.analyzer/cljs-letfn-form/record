@@ -3,7 +3,6 @@ name vs.analyzer/cljs-letfn-form
 source src/vs/analyzer.vs
 span sha256:17b7a9e84c2073a8574fcfb38ca93cd08b5c07364cac82b7c6430fefcb4d2f88 419
 module fn fn.wasm sha256:dfd40b15dd7b9ce824318c3f1f608addecd802e0989b2de96ae002b382484c81 2666 kind=1
-module meta meta.wasm sha256:b6f4d1bf73fe1724cf28477d3a11fd19f116612d3988f80a8165285f2641ca21 671 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.core/num-equals"
@@ -17,20 +16,6 @@ leaf fn 9 "vs.analyzer/reader-symbol"
 leaf fn 10 "vs.core/rt-lng-bits"
 leaf fn 11 "vs.core/num-lt"
 leaf fn 12 "vs.analyzer/make-list"
-leaf meta 0 "vs.analyzer/cljs-letfn-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cljs-letfn-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/form-slice
@@ -38,4 +23,4 @@ type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.analyzer/make-
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

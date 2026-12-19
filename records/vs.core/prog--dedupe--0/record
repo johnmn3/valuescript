@@ -3,24 +3,10 @@ name vs.core/prog--dedupe--0
 source src/vs/core.vs
 span sha256:20164cae66e2c45af5140748451dccccc8ada4e1228c59ac054be886c3bdb039 69
 module fn fn.wasm sha256:303d27e8c783851c0b4976357643f67e9164c678640dccf1e25926b1583884f6 400 kind=1
-module meta meta.wasm sha256:f2823f2c11c96dd8829e4ea2560f45df345a5eacb6ad2c3614c789ffde1283d5 644 kind=0
 leaf fn 0 "vs.core/rt-xf-new"
 leaf fn 1 "vs.core/prog-h-xf-face"
-leaf meta 0 "vs.core/prog--dedupe--0"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--dedupe--0"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-xf-callable"]]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

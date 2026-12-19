@@ -3,7 +3,6 @@ name vs.jit.runtime-abi/wretclo-module-for
 source src/vs/jit/runtime_abi.vs
 span sha256:202ef5b1e37b85d30be9de326f2d7f9934afe6f0c80f9a53c23d162545a97162 2151
 module fn fn.wasm sha256:e618b76fc3ec3cfb0fd84e1a9493830df6c52ddeeab5d349a2acb076de854cf0 2875 kind=1
-module meta meta.wasm sha256:c617afa007ffb1ceebc4399e14b082b635cbf9000fc9b651ee445be128118e88 702 kind=0
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.core/num-equals"
@@ -31,25 +30,10 @@ leaf fn 23 "vs.jit.wasm-builder/func-body-end"
 leaf fn 24 "vs.jit.wasm-builder/local-get"
 leaf fn 25 "vs.jit.wasm-builder/code-section-end"
 leaf fn 26 "\x02:emitted"
-leaf meta 0 "vs.jit.runtime-abi/wretclo-module-for"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit.runtime-abi"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01wretclo-module-for"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01fn"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit.runtime-abi/ir-body
 inline vs.jit.runtime-abi/param-count
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,7 +3,6 @@ name vs.core/prog--namespace--1
 source src/vs/core.vs
 span sha256:2fe7f60cae648d6bccacaceb3c039f7e9b083e94878ba0a336d7cb763ad2c274 897
 module fn fn.wasm sha256:a4291a87bc1047c34a2cd7d03ba9405defa6c442ce888fcbe2845c05947b0045 2154 kind=1
-module meta meta.wasm sha256:934e547affcc53af3b695c0f4ff6cfb3fa9f47348de27998ddb7322211d7d48e 666 kind=0
 leaf fn 0 "clojure.lang.Named"
 leaf fn 1 "getNamespace"
 leaf fn 2 "vs.core/prog-h-iface-method"
@@ -24,23 +23,9 @@ leaf fn 16 "namespace: not a symbol or keyword: "
 leaf fn 17 "vs.core/rt-str1"
 leaf fn 18 "vs.core/rt-scat"
 leaf fn 19 "vs.core/rt-call1"
-leaf meta 0 "vs.core/prog--namespace--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--namespace--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-misc-bidx
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-ssub"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

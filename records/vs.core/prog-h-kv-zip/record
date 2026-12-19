@@ -3,7 +3,6 @@ name vs.core/prog-h-kv-zip
 source src/vs/core.vs
 span sha256:9840151e8bb0b9609b86b1644c814265abc7d1cd6be2d7fa26d950c8d569c856 471
 module fn fn.wasm sha256:a3feb12d189423ccfeb2ccefb42e05de8a84cb467ae4f0b60a491b4054d30874 1807 kind=1
-module meta meta.wasm sha256:70d59db422bb469daabf8e334ec2151c4d019be09377f0f1b58f0e21afb7a806 670 kind=0
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/prog--even?"
 leaf fn 2 "vs.core/rt-vec0"
@@ -20,24 +19,9 @@ leaf fn 12 "No value supplied for key: "
 leaf fn 13 "vs.core/prog--str--2"
 leaf fn 14 "vs.core/prog-h-throwable"
 leaf fn 15 "throw-error"
-leaf meta 0 "vs.core/prog-h-kv-zip"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-kv-zip"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "\x01arr"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-sr-nokv
 type 1 [:all [t0 t1] [[:Counted t0]] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.core/rt-array-zipmap"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -5,7 +5,6 @@ second
 vs.core/num-equals
 vs.core/num-integer?
 vs.core/num-le
-vs.core/rt-dbl-bits
 vs.macros/and-core
 vs.macros/compare-core
 vs.macros/defn-core

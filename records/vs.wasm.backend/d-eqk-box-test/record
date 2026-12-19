@@ -2,8 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-eqk-box-test
 source src/vs/wasm/backend.vs
 span sha256:3402e4fb3ec3179849868a9c8f54cafaecfc37451c4efd6420b307c5d9d5cd33 1466
-module fn fn.wasm sha256:8f69a59d37491ee144397da2594aa1e2c076754f46b9d3cf4decf39abffe64c6 4179 kind=1
-module meta meta.wasm sha256:8e3ee177ef7ecb157174a5bb42ff2d4d1ce6729f784048bf4c974e09e81417cf 989 kind=0
+module fn fn.wasm sha256:3964f9a52e592b867970fac59f6dbe91c11db4ad6ba2d3d2a66a2ff0bbbf51f3 4242 kind=1
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/numbox-scratch"
 leaf fn 2 "vs.core/num-add"
@@ -11,68 +10,43 @@ leaf fn 3 "l"
 leaf fn 4 "str"
 leaf fn 5 "vs.reader-host/sym"
 leaf fn 6 "vs.jit-wasm/w5-eqk-k"
-leaf fn 7 "args"
-leaf fn 8 "vs.jit-wasm/ir-get"
-leaf fn 9 "value"
-leaf fn 10 "vs.core/num-sub"
-leaf fn 11 "vs.wasm.backend/d-emit-typed-node"
-leaf fn 12 "vs.wasm.backend/d-ah-hook"
-leaf fn 13 "vs.compiler-utils/pair-form"
-leaf fn 14 "vs.wasm.backend/rt-pos-link"
-leaf fn 15 "\x01wasm\x00if"
-leaf fn 16 "\x02:-"
-leaf fn 17 "\x02:i32"
-leaf fn 18 "\x01wasm\x00<u"
-leaf fn 19 "\x01wasm\x00local-tee"
-leaf fn 20 "vs.compiler-utils/dsl-list3"
-leaf fn 21 "\x01wasm\x00bit-xor"
-leaf fn 22 "vs.core/rt-lng-bits"
-leaf fn 23 "vs.jit-wasm/w5-eqk-neg"
-leaf fn 24 "vs.core/num-equals"
-leaf fn 25 "\x01wasm\x00not="
-leaf fn 26 "\x01wasm\x00="
-leaf fn 27 "vs.core/num-ge"
-leaf fn 28 "vs.core/num-lt"
-leaf fn 29 "vs.core/num-bnot"
-leaf fn 30 "\x01wasm\x00>=u"
-leaf fn 31 "\x01wasm\x00*"
-leaf fn 32 "\x01wasm\x00memory-size"
-leaf fn 33 "vs.compiler-utils/dsl-list1"
-leaf fn 34 "vs.wasm.backend/d-emit-test-generic"
-leaf fn 35 "\x01wasm\x00i32-load"
-leaf fn 36 "vs.compiler-utils/dsl-list2"
-leaf fn 37 "\x02:offset"
-leaf fn 38 "vs.compiler-utils/dsl-list4"
-leaf fn 39 "vs.compiler-utils/dsl-list6"
-leaf meta 0 "vs.wasm.backend/d-eqk-box-test"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-eqk-box-test"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "jw/w5-emit-eqk-box-test (T5 (3)): (= x K) of a boxed local and a literal K in [1, 65535] \xe2\x80\x94 a word below 65536 compared\x0a   raw with K (i32.ne for not=), an INT32 box inside the slab its @+16 payload, any other word the test as written"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01test"
-leaf meta 13 "\x01env"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
-inline vs.jit-wasm/call-arg
-inline vs.jit-wasm/ir-lit-int
+leaf fn 7 "vs.core/num-sub"
+leaf fn 8 "vs.wasm.backend/d-emit-typed-node"
+leaf fn 9 "vs.wasm.backend/d-ah-hook"
+leaf fn 10 "vs.compiler-utils/pair-form"
+leaf fn 11 "vs.wasm.backend/rt-pos-link"
+leaf fn 12 "\x01wasm\x00if"
+leaf fn 13 "\x02:-"
+leaf fn 14 "\x02:i32"
+leaf fn 15 "\x01wasm\x00<u"
+leaf fn 16 "\x01wasm\x00local-tee"
+leaf fn 17 "vs.compiler-utils/dsl-list3"
+leaf fn 18 "\x01wasm\x00bit-xor"
+leaf fn 19 "vs.core/rt-lng-bits"
+leaf fn 20 "vs.jit-wasm/w5-eqk-neg"
+leaf fn 21 "vs.core/num-equals"
+leaf fn 22 "\x01wasm\x00not="
+leaf fn 23 "\x01wasm\x00="
+leaf fn 24 "vs.core/num-ge"
+leaf fn 25 "vs.core/num-lt"
+leaf fn 26 "vs.core/num-bnot"
+leaf fn 27 "\x01wasm\x00>=u"
+leaf fn 28 "\x01wasm\x00*"
+leaf fn 29 "\x01wasm\x00memory-size"
+leaf fn 30 "vs.compiler-utils/dsl-list1"
+leaf fn 31 "vs.wasm.backend/d-emit-test-generic"
+leaf fn 32 "\x01wasm\x00i32-load"
+leaf fn 33 "vs.compiler-utils/dsl-list2"
+leaf fn 34 "\x02:offset"
+leaf fn 35 "vs.compiler-utils/dsl-list4"
+leaf fn 36 "vs.compiler-utils/dsl-list6"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-emit-typed
 inline vs.wasm.backend/int-form
 inline vs.wasm.backend/lsym
 inline vs.wasm.backend/slab-end
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist6"]]]]]
-caps wasi:cli/environment
-caps-path wasi:cli/environment vs.wasm.backend/d-eqk-box-test vs.wasm.backend/d-emit-typed vs.wasm.backend/d-emit-typed-node vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
+caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

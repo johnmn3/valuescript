@@ -3,28 +3,12 @@ name vs.analyzer/accumulator-find
 source src/vs/analyzer.vs
 span sha256:6d943d3f0d1ec26685f43c86cddb6129898e90167f46fb958eada33b5bb204d0 201
 module fn fn.wasm sha256:5f047dc333a99c5a8cb792f2d68e3b99c46bf46bdb2ed77cc4ecb1fbe4e564a1 1258 kind=1
-module meta meta.wasm sha256:e940acb3cfde9142ce80abebcf28b672b4cb6459c5c55727a9df8dbe688ecb0d 682 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "js-nth"
-leaf meta 0 "vs.analyzer/accumulator-find"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01accumulator-find"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01f"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-count
 type 1 [:all [t0 t1 t2 t3 t4] [[:Join :nil t1 t4] [:Join t4 :nil t3]] [:fn [[[:or :nil t0] [:fn [[[:or :nil t1]] t2]]] t3]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

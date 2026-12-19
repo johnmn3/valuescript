@@ -3,7 +3,6 @@ name vs.core/prog-h-var-get-forced
 source src/vs/core.vs
 span sha256:ca26ddc26b3cd8c140ef8cfa2149e9464f6a8f681c84d75258ed887b2455e630 313
 module fn fn.wasm sha256:ed81f28ce167f5400a393bcd5ed312f543ead7015c2ef0b693595817e4a6d75d 5473 kind=1
-module meta meta.wasm sha256:21d5b6f0a076094e79d6974ef9547a5296f40db986377df62a86d8342f9b9ae9 672 kind=0
 leaf fn 0 "vs.core/rt-var-get"
 leaf fn 1 "vs.core/num-long"
 leaf fn 2 "vs.core/prog-h-tuple?"
@@ -34,20 +33,6 @@ leaf fn 26 " vs-file-range?"
 leaf fn 27 "vs.core/fr-materialise-lines"
 leaf fn 28 " vs-flat-map?"
 leaf fn 29 "vs.core/flat-map->map"
-leaf meta 0 "vs.core/prog-h-var-get-forced"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-var-get-forced"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/deferred-text?
 inline vs.core/file-range?
 inline vs.core/flat-map?
@@ -59,4 +44,4 @@ caps-path wasi:cli/stdout vs.core/prog-h-var-get-forced vs.core/prog-h-var-root!
 caps-path wasi:io/streams vs.core/prog-h-var-get-forced vs.core/prog-h-var-root! vs.core/prog-h-var-notify vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

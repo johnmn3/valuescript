@@ -2,40 +2,16 @@ vs-record 1
 name vs.wasm.backend/d-rung-int-long
 source src/vs/wasm/backend.vs
 span sha256:2c4e4b0639d63f0ec2cceb56c3d933f343db9f77c1369ca1ef8305e2fc366931 793
-module fn fn.wasm sha256:a004fc372e37e076c5726b606f09624389031159e6b6f32efd3f5a6b425218b0 1727 kind=1
-module meta meta.wasm sha256:11950312bc9172411de7b03fd3ab79aa9b33a96a8556ee005cd4e218c151ff41 1044 kind=0
-leaf fn 0 "args"
-leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.wasm.backend/d-emit-rung"
-leaf fn 3 "\x01wasm\x00i64-extend-i32-s"
-leaf fn 4 "\x01wasm\x00i32-wrap-i64"
-leaf fn 5 "vs.compiler-utils/dsl-list2"
-leaf fn 6 "\x01wasm\x00*"
-leaf fn 7 "vs.compiler-utils/dsl-list3"
-leaf fn 8 "vs.core/rt-lng-bits"
-leaf fn 9 "vs.core/num-equals"
-leaf meta 0 "vs.wasm.backend/d-rung-int-long"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-rung-int-long"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-rung-int-long: the int casts (32 long \xc2\xb7 33 unchecked-int \xc2\xb7 34 unchecked-multiply-int) \xe2\x80\x94 a long itself; its low 32 bits\x0a   sign-extended; i32.mul of the two operands' low words, sign-extended (unit N: the int cast of a long wraps, so no range\x0a   test and no row)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01node"
-leaf meta 13 "\x01env"
-leaf meta 14 "\x01op"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "zipmap"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
-inline vs.jit-wasm/call-arg
-type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :long] [:any [:no-summary "vs.core/rt-flist2"]]]]]
+module fn fn.wasm sha256:5f7cebc59643edc8d98783feaaeaf8bfe762983a2de1230beda944a0fbdcce01 1657 kind=1
+leaf fn 0 "vs.wasm.backend/d-emit-rung"
+leaf fn 1 "\x01wasm\x00i64-extend-i32-s"
+leaf fn 2 "\x01wasm\x00i32-wrap-i64"
+leaf fn 3 "vs.compiler-utils/dsl-list2"
+leaf fn 4 "\x01wasm\x00*"
+leaf fn 5 "vs.compiler-utils/dsl-list3"
+leaf fn 6 "vs.core/rt-lng-bits"
+leaf fn 7 "vs.core/num-equals"
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/w5-rung-op"]]] [:any [:no-summary "vs.compiler-utils/dsl-list2"]]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,7 +3,6 @@ name vs.analyzer/java-deftype-form
 source src/vs/analyzer.vs
 span sha256:468b022f1cb825b13efe9eef7cea5670a818fa7a2ca974e941e3aaabcf1a8286 787
 module fn fn.wasm sha256:92b5da16fc5f02f7c3e58af75b704f5fb745b74f80edc9835bc0e27c4cdb36f2 2803 kind=1
-module meta meta.wasm sha256:183559f958218292b198fbfaad37b3d4e8ea67fef6e19bb04741cd28f6dfbe58 722 kind=0
 leaf fn 0 "vs.analyzer-scope/nsc-name"
 leaf fn 1 "--vs-record/"
 leaf fn 2 "str"
@@ -23,23 +22,6 @@ leaf fn 15 "vs.macros/expand-deftype-leg-k"
 leaf fn 16 "."
 leaf fn 17 "vs.analyzer/java-merge-overloads"
 leaf fn 18 "vs.macros/expand-java-type-leg"
-leaf meta 0 "vs.analyzer/java-deftype-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01java-deftype-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01type-name"
-leaf meta 11 "\x01ns"
-leaf meta 12 "\x01mut"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/__vs-jsConcat
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/deftype-kind
@@ -48,4 +30,4 @@ type 1 [:all [t0 t1 t2] [] [:fn [[t0 :string t1 t2] [:any [:no-summary "vs.analy
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

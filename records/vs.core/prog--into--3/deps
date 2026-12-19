@@ -1,16 +1,10 @@
-clojure.core/merge
-list
 vs.core/num-lt
 vs.core/prog--meta--1
 vs.core/prog--transduce--4
 vs.core/prog--transient--1
 vs.core/prog-h-conj-rf
-vs.core/prog-h-def-meta!
 vs.core/prog-h-editable?
 vs.core/prog-h-into-rf
 vs.core/prog-h-pred-vec?
 vs.core/rt-count
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

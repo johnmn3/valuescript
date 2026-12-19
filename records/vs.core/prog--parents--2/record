@@ -3,31 +3,15 @@ name vs.core/prog--parents--2
 source src/vs/core.vs
 span sha256:de712884f6517d2ff5a77832d34c6f3290991062ae7b45dc2aa7c831ca5bdcec 83
 module fn fn.wasm sha256:db17a4b93510b5651f6d7c5683c1517770fac7d285779930d86eeea2f4fe7eec 640 kind=1
-module meta meta.wasm sha256:4df6bbec3404595b128644de87401a1b9f4a4df8f5f9c1687b8b5ad3cc06ced2 676 kind=0
 leaf fn 0 "\x02:parents"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/-c2-get3"
 leaf fn 3 "vs.core/rt-nil?"
 leaf fn 4 "vs.core/prog--seq"
-leaf meta 0 "vs.core/prog--parents--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--parents--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01h"
-leaf meta 10 "\x01tag"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-hier-get
 inline vs.core/prog-h-not-empty
 type 1 [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-struct-shape"]]] [:any :call-any]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

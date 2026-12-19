@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-coerce
 source src/vs/jit_wasm.vs
 span sha256:7a000c74dc683fa122f17b8a555c0c74035c3a4da954203e1c7573a770e20fd8 8406
 module fn fn.wasm sha256:4aee733f107c69b0a015c9548b1193a875c122ad26edafdca80e82a54122a21d 21865 kind=1
-module meta meta.wasm sha256:38c1d7287855c01e07b3ff2b6562cd30f121efa6e6e74c54a4d7cdc402625b8a 693 kind=0
 leaf fn 0 "\x02:ok"
 leaf fn 1 "vs.jit.wasm-builder/f64-convert-i32-s"
 leaf fn 2 "vs.jit-wasm/uni-flag"
@@ -27,25 +26,9 @@ leaf fn 19 "vs.jit-wasm/numbox-scratch"
 leaf fn 20 "vs.core/num-ge"
 leaf fn 21 "vs.jit-wasm/w5-normalize-float-box"
 leaf fn 22 "vs.jit-wasm/emit-gap"
-leaf meta 0 "vs.jit-wasm/w5-coerce"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-coerce"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01produced"
-leaf meta 11 "\x01target"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-unbox-f64-inline
 inline vs.jit-wasm/w5-uni-unbox-i32
-type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.jit.wasm-builder/f64-convert-i32-s"]]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

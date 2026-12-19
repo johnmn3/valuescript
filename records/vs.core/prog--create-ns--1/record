@@ -3,7 +3,6 @@ name vs.core/prog--create-ns--1
 source src/vs/core.vs
 span sha256:8cb5fa552d34cbb46881d2d3d837bbe378f4cab0d79536c6ceb512db5ca9ae42 67
 module fn fn.wasm sha256:aae6f384618daa1080e61d6ec972d4fcd5a5439f73fb4a0baa6d9f2e34700754 736 kind=1
-module meta meta.wasm sha256:f6c4de95bd37d45f6d2dc13c2e22808b2d10c3a708c40c56d83a8289b298a92e 666 kind=0
 leaf fn 0 "vs.core/rt-sym?"
 leaf fn 1 "vs.core/prog--namespace--1"
 leaf fn 2 "vs.core/rt-nil?"
@@ -12,20 +11,6 @@ leaf fn 4 "/"
 leaf fn 5 "vs.core/rt-scat"
 leaf fn 6 "vs.core/prog-h-cast-error"
 leaf fn 7 "vs.core/prog-h-ns-create!"
-leaf meta 0 "vs.core/prog--create-ns--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--create-ns--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ns-sym
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-ns-of"]]]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
@@ -34,4 +19,4 @@ caps-path wasi:cli/stdout vs.core/prog--create-ns--1 vs.core/prog-h-ns-create! v
 caps-path wasi:io/streams vs.core/prog--create-ns--1 vs.core/prog-h-ns-create! vs.core/prog-h-ns-db-swap! vs.core/prog-h-place-swap! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

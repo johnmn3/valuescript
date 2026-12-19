@@ -3,7 +3,6 @@ name vs.core/prog-h-xfc-try
 source src/vs/core.vs
 span sha256:80fd542eefc2316c7aa7375813617bc1aa85dc3c76fc22bc373e34311bf4971b 432
 module fn fn.wasm sha256:63ec996058b52796aa88be0386eaa306bbad8f9441c963b7016bcb1c81794f99 4733 kind=1
-module meta meta.wasm sha256:355cd4eee6548bb81165e010b22b7a43414d42f0a5ae1586c3782d9979c4eb23 685 kind=0
 leaf fn 0 "vs.core/rt-vec?"
 leaf fn 1 "vs.core/prog-h-xfc-ops"
 leaf fn 2 "vs.core/num-lt"
@@ -24,25 +23,9 @@ leaf fn 16 "vs.core/prog-h-div0"
 leaf fn 17 "vs.core/rt-trunc-div"
 leaf fn 18 "vs.core/prog-h-quot-finite"
 leaf fn 19 "vs.core/prog-h-xfc-run"
-leaf meta 0 "vs.core/prog-h-xfc-try"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-xfc-try"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01r"
-leaf meta 10 "\x01init"
-leaf meta 11 "\x01c"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--quot--2
 inline vs.core/prog-h-c9-small?
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any :recursive-type] [:any :call-any]] [:any :recursive-type]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

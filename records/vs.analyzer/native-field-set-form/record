@@ -3,7 +3,6 @@ name vs.analyzer/native-field-set-form
 source src/vs/analyzer.vs
 span sha256:bc3e5c3d6831704ea78662a0b192304bb8e06bfa06512cbce7ceb25414be9c7f 943
 module fn fn.wasm sha256:d54edadcf0a697d8b543816e042b54f4cae8ee95c0def0a7e14dd60bc9703227 1063 kind=1
-module meta meta.wasm sha256:42b86e014f10e305022458d49b86a90835e292555df72990a32c31f5444d88e7 697 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "substring-from"
 leaf fn 2 "o__"
@@ -22,23 +21,8 @@ leaf fn 14 "prog-h-field-set!"
 leaf fn 15 "vs.analyzer/accumulator-5"
 leaf fn 16 "prog-h-set-prop!"
 leaf fn 17 "vs.analyzer/accumulator-3"
-leaf meta 0 "vs.analyzer/native-field-set-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01native-field-set-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01target"
-leaf meta 10 "\x01v"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

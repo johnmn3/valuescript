@@ -3,7 +3,6 @@ name vs.analyzer/tc-rw
 source src/vs/analyzer.vs
 span sha256:df19249d9ec7626906f0ae91163f243d6a8423d957937bbe408a9db2007fc7c2 698
 module fn fn.wasm sha256:b86f2424f8aa9522a739f8414ec6fdfacd8e32de911f5b0fcff2c8bc08e2d5a3 3018 kind=1
-module meta meta.wasm sha256:8f500a2568594871e662c4e9254d7d0cdf377eaeb1dedb4e3a358711285ac5e1 691 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "form-count"
@@ -21,27 +20,10 @@ leaf fn 13 "vs.analyzer/tc-code"
 leaf fn 14 "vs.analyzer/make-list"
 leaf fn 15 "vs.analyzer/tc-read"
 leaf fn 16 "vs.core/rt-drop-own"
-leaf meta 0 "vs.analyzer/tc-rw"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01tc-rw"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01cx"
-leaf meta 11 "\x01locals"
-leaf meta 12 "\x01ns"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/tc-rw-onto
 inline vs.analyzer/zh-l
 type 1 [:all [t0 t1 t2 t3] [[:Seqable t1 :string]] [:fn [[[:or :nil t0] t1 t2 [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

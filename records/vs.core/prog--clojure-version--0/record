@@ -3,22 +3,8 @@ name vs.core/prog--clojure-version--0
 source src/vs/core.vs
 span sha256:1fd1d3f7f61a6f983e6355e433472637ed3c453619caff615bd31462cbce5600 43
 module fn fn.wasm sha256:97feb32017eacc5f5be1746b61884922acbf8b4df27efc4f7f5120246d80399f 325 kind=1
-module meta meta.wasm sha256:296e63afc5fd4452b93f418f568859ec6cbdf9b98c84bc5fd16f0884a40beffb 662 kind=0
 leaf fn 0 "1.12.0"
-leaf meta 0 "vs.core/prog--clojure-version--0"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--clojure-version--0"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :string]]
 caps
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

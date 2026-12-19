@@ -3,7 +3,6 @@ name vs.analyzer/ty-rn
 source src/vs/analyzer.vs
 span sha256:a3834d59994cee1ff15e70ca86dc56b53fe6c9a9fb8a7c6c8ebc5be9b8f1a24c 1301
 module fn fn.wasm sha256:a7444e8c961df8fbe8908006176bf7a35cc4f6698c3c2da124594a825ef7f9e9 4524 kind=1
-module meta meta.wasm sha256:9553b6d15a164f53d7148a2add6e94f51cf1a65b05b31dc1ea8e7d7f5da19d59 662 kind=0
 leaf fn 0 "string?"
 leaf fn 1 "vs.analyzer/ty-var?"
 leaf fn 2 "get"
@@ -30,24 +29,9 @@ leaf fn 22 "vs.analyzer/ty-print"
 leaf fn 23 "vs.analyzer/ty-first-lt"
 leaf fn 24 "make-fn-value"
 leaf fn 25 "vs.analyzer/ty-msort"
-leaf meta 0 "vs.analyzer/ty-rn"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-rn"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01t"
-leaf meta 10 "\x01ren"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-rn-all
 type 1 [:fn [[:string [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] :string]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

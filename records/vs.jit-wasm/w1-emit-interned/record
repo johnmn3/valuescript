@@ -3,28 +3,12 @@ name vs.jit-wasm/w1-emit-interned
 source src/vs/jit_wasm.vs
 span sha256:efc99aa0f039a5c8c8a0bdc9b24b8eb30722ff164fe92b7e3004f0a04c832bc3 166
 module fn fn.wasm sha256:43071d84b91e802a8987c1759ee4fa76cff8e93494eb95b8b5384224c2a661ad 748 kind=1
-module meta meta.wasm sha256:ec507c755bfbdcbcbc5a907d44e4d0cfb55a153905b688b8ae8cf82078d86b1f 686 kind=0
 leaf fn 0 "vs.jit-wasm/-w1istr"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.jit-wasm/emit-gap"
 leaf fn 3 "vs.jit.wasm-builder/i32-const"
 leaf fn 4 "\x02:emitted"
-leaf meta 0 "vs.jit-wasm/w1-emit-interned"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w1-emit-interned"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] :keyword]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

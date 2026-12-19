@@ -3,21 +3,7 @@ name vs.core/prog--vs-core--num-addp--0
 source src/vs/core.vs
 span sha256:371c5a1a02ec8f7e07a2f56fa7aae8adf8b9d8439867558d35aeadc4c740b5b9 38
 module fn fn.wasm sha256:09753af34cb6969eafd8aed54af3913679e6dcaedf07f471d51cd3859600aa5f 315 kind=1
-module meta meta.wasm sha256:1054502b595547577f7992571f295b96c254b58bb2dbb4624130323b11d314ae 666 kind=0
-leaf meta 0 "vs.core/prog--vs-core--num-addp--0"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--vs-core--num-addp--0"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] :long]]
 caps
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

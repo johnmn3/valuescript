@@ -3,7 +3,6 @@ name vs.analyzer/core-dyn-kind
 source src/vs/analyzer.vs
 span sha256:87cc840f3e5fe3927deeb85d6c0aba037a1ddf2e5a107559d117e350aefbae96 1126
 module fn fn.wasm sha256:4fe6f194d96f7f83c43bd49294ba86a40e9a6bc9bf74cfa7ee0b5f27993ed46f 16274 kind=1
-module meta meta.wasm sha256:5166c7de9cf6012fd937d668bb6538ea8ca6e1d0777cb83bc16ca34bb6da1f43 665 kind=0
 leaf fn 0 "*print-length*"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -40,21 +39,7 @@ leaf fn 32 "*2"
 leaf fn 33 "*3"
 leaf fn 34 "*e"
 leaf fn 35 "*clojure-version*"
-leaf meta 0 "vs.analyzer/core-dyn-kind"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01core-dyn-kind"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

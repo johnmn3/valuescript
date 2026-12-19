@@ -3,7 +3,6 @@ name vs.core/char-count
 source src/vs/core.vs
 span sha256:51e13d97a65ba7b0c5e3194e2e66be1b504327d03f1626b6eb237e01d0e36b00 358
 module fn fn.wasm sha256:cb4c8ce735402bff5b84e6156824ee6fd277196ba07ef9fb2a2615f2bef35116 965 kind=1
-module meta meta.wasm sha256:f4e7ef42ac88b25392e7656ec8e64a60d9ebcaa05bf378229c0342d89edb6b85 650 kind=0
 leaf fn 0 "vs.core/rt-text?"
 leaf fn 1 "vs.core/rt-text-count"
 leaf fn 2 "vs.core/rt-bin?"
@@ -14,21 +13,7 @@ leaf fn 6 "vs.core/line-range?"
 leaf fn 7 " vs-line-range-count"
 leaf fn 8 "vs.core/prog-h-struct-call"
 leaf fn 9 "vs.core/rt-cnt"
-leaf meta 0 "vs.core/char-count"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01char-count"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-text-count"]]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

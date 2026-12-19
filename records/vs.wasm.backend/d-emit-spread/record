@@ -2,53 +2,47 @@ vs-record 1
 name vs.wasm.backend/d-emit-spread
 source src/vs/wasm/backend.vs
 span sha256:c11442219c23a3aff97069e0daf9da29d21306118bb6129edaca0f580cb88c9e 2867
-module fn fn.wasm sha256:02652503973068d11cb0ce6331884808c998b1779007c3aacf9e485c2bf84cbd 4945 kind=1
-leaf fn 0 "args"
-leaf fn 1 "vs.jit-wasm/ir-get"
-leaf fn 2 "vs.jit-wasm/ir-count"
-leaf fn 3 "vs.jit-wasm/w5-spread-off"
-leaf fn 4 "vs.compiler-utils/dsl-list0"
-leaf fn 5 "vs.wasm.backend/callee"
-leaf fn 6 "vs.compiler-utils/dsl-list*"
-leaf fn 7 "vs.core/rt-lng-bits"
-leaf fn 8 "vs.wasm.backend/d-host-operand-c"
-leaf fn 9 "vs.compiler-utils/dsl-list2"
-leaf fn 10 "vs.core/num-lt"
-leaf fn 11 "vs.wasm.backend/gap-mode"
-leaf fn 12 "lookup-value"
-leaf fn 13 "deref"
-leaf fn 14 "vs.core/num-equals"
-leaf fn 15 "vs.jit.runtime-abi/uni-frame-env-mode"
-leaf fn 16 "UNI-GAP"
-leaf fn 17 "w5-emit-spread: a call with no static name (the current frame gaps)"
-leaf fn 18 "println"
-leaf fn 19 "vs.jit-wasm/emit-gap"
-leaf fn 20 "\x02:dsl-gap"
-leaf fn 21 "vs.core/rt-kvmap-own"
-leaf fn 22 "throw-error"
-leaf fn 23 "vs.wasm.backend/__vs-session-exec?"
-leaf fn 24 "true?"
-leaf fn 25 "vs.jit-wasm/uni-callee-name"
-leaf fn 26 "vs.jit-wasm/wasm-intern-str"
-leaf fn 27 "make-fn-value "
-leaf fn 28 "vs.core/rt-text-subs3"
-leaf fn 29 "apply"
-leaf fn 30 "vs.jit-wasm/wu-fi-d2"
-leaf fn 31 "w5-emit-spread: the session's apply route has no name or no u.d2 (the current frame gaps)"
-leaf fn 32 "vs.wasm.backend/__vs-lit-intern"
-leaf fn 33 "vs.compiler-utils/dsl-list1"
-leaf fn 34 "vs.compiler-utils/form-conj"
-leaf fn 35 "vs.wasm.backend/host-type"
-leaf fn 36 "vs.compiler-utils/pair"
-inline vs.jit-wasm/call-arg
-inline vs.jit-wasm/ir-call-argc
+module fn fn.wasm sha256:777216f1050b184f9d5cb416f8b0d33179a16f1e638d0f4583b5719329205157 4190 kind=1
+leaf fn 0 "vs.jit-wasm/w5-spread-off"
+leaf fn 1 "vs.compiler-utils/dsl-list0"
+leaf fn 2 "vs.wasm.backend/callee"
+leaf fn 3 "vs.compiler-utils/dsl-list*"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "vs.core/num-lt"
+leaf fn 6 "vs.wasm.backend/d-host-operand-c"
+leaf fn 7 "vs.compiler-utils/dsl-list2"
+leaf fn 8 "vs.wasm.backend/gap-mode"
+leaf fn 9 "lookup-value"
+leaf fn 10 "deref"
+leaf fn 11 "vs.core/num-equals"
+leaf fn 12 "vs.jit.runtime-abi/uni-frame-env-mode"
+leaf fn 13 "UNI-GAP"
+leaf fn 14 "w5-emit-spread: a call with no static name (the current frame gaps)"
+leaf fn 15 "println"
+leaf fn 16 "vs.jit-wasm/emit-gap"
+leaf fn 17 "\x02:dsl-gap"
+leaf fn 18 "vs.core/rt-kvmap-own"
+leaf fn 19 "throw-error"
+leaf fn 20 "vs.wasm.backend/__vs-session-exec?"
+leaf fn 21 "true?"
+leaf fn 22 "vs.jit-wasm/uni-callee-name"
+leaf fn 23 "vs.jit-wasm/wasm-intern-str"
+leaf fn 24 "make-fn-value "
+leaf fn 25 "vs.core/rt-text-subs3"
+leaf fn 26 "apply"
+leaf fn 27 "vs.jit-wasm/wu-fi-d2"
+leaf fn 28 "w5-emit-spread: the session's apply route has no name or no u.d2 (the current frame gaps)"
+leaf fn 29 "vs.wasm.backend/__vs-lit-intern"
+leaf fn 30 "vs.compiler-utils/dsl-list1"
+leaf fn 31 "vs.compiler-utils/form-conj"
+leaf fn 32 "vs.wasm.backend/host-type"
+leaf fn 33 "vs.compiler-utils/pair"
 inline vs.wasm.backend/call-fi
 inline vs.wasm.backend/d-host-operand
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2] :string :string :string] [:any [:no-summary "vs.core/rt-flist2"]]]]]
-caps wasi:cli/environment
-caps-path wasi:cli/environment vs.wasm.backend/d-emit-spread vs.wasm.backend/d-host-operand vs.wasm.backend/d-host-operand-c vs.jit-wasm/w5-nilbool-kind vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/bind-init"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] :string :string :string] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -1,12 +1,9 @@
-clojure.core/merge
 js/kr.runtime_deref
-list
 vs.core/-atom-or-volatile?
 vs.core/deref
 vs.core/num-equals
 vs.core/num-not-equals
 vs.core/prog-h-bind-depth
-vs.core/prog-h-def-meta!
 vs.core/prog-h-throwable
 vs.core/prog-h-vfuture-cell
 vs.core/prog-h-vfuture-settle!
@@ -16,10 +13,8 @@ vs.core/prog-h-yield-scope
 vs.core/prog-h-yield-scope!
 vs.core/rt-atom-peek
 vs.core/rt-atom-write!
-vs.core/rt-kvmap-own
 vs.core/rt-nil
 vs.core/rt-nil?
-vs.core/rt-ns-of
 vs.core/rt-seqat
 vs.core/rt-thread-base
 vs.core/rt-thread-base!
@@ -28,7 +23,6 @@ vs.core/rt-thrown?
 vs.core/rt-try0
 vs.core/rt-txn
 vs.core/rt-txn!
-vs.core/rt-var-of-fn
 vs.core/task-loop!
 vs.core/task-seq
 vs.macros/defn-core

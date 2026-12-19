@@ -3,7 +3,6 @@ name vs.core/prog-h-var-state
 source src/vs/core.vs
 span sha256:f3efaea7a8fe715e44e7c65f5768ce3974caeb0372bbd990b79d5a38f19ea8ab 96
 module fn fn.wasm sha256:570832bd4c92c349b966420f2b68b32e7114524e0bc548203318e4264c561f6f 1082 kind=1
-module meta meta.wasm sha256:4ce2554c3817560bdb114d93f4a50801cdf18a27b7f08520ce7fc505f5831110 662 kind=0
 leaf fn 0 "vs.core/rt-var-flags"
 leaf fn 1 "vs.core/prog--bit-and--2"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -15,23 +14,9 @@ leaf fn 7 "vs.core/rt-scat"
 leaf fn 8 "vs.core/rt-var-find"
 leaf fn 9 "vs.core/rt-nil?"
 leaf fn 10 "vs.core/rt-map0"
-leaf meta 0 "vs.core/prog-h-var-state"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-var-state"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-vw
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-map0"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

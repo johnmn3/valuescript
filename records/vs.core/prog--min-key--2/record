@@ -3,23 +3,7 @@ name vs.core/prog--min-key--2
 source src/vs/core.vs
 span sha256:4a653f7d49882696f9bdbe19970226e5d443300366ea55a2c5f20bdde5e8a885 31
 module fn fn.wasm sha256:485d31a90eee63ac29041866f395020b5cf2d3b632763a17897e454a3bdf0632 313 kind=1
-module meta meta.wasm sha256:d182f06b2d27cb84679bd90a6b4f69cbb28f2943269a9defcc9c03fa418be606 674 kind=0
-leaf meta 0 "vs.core/prog--min-key--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--min-key--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01k"
-leaf meta 10 "\x01x"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] t1]]]
 caps
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

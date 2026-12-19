@@ -5,7 +5,6 @@ span sha256:c63985a6d7e90f5713190c138f0313df3f9907d0d6a31a8cebc99684de3e04b9 244
 module fn fn.wasm sha256:a81f47438dd71cc582e06374328d74192a6e28ab4ad76b7dcc7e565bdc6f69aa 2838 kind=1
 module clo-5d201519ffca0c11 clo-5d201519ffca0c11.wasm sha256:b8ba31cc1a68229bc29bf3c68621412fd62645af49c5ae027217e29160724933 1136 kind=1 cid=clo-5d201519ffca0c11 capc=0 argc=1
 module clo-92025d00184e6c7f clo-92025d00184e6c7f.wasm sha256:2597d45d7898f0b5babc944ed28809b756a2b35d4284f81bcd321b05e3d3ac1d 877 kind=1 cid=clo-92025d00184e6c7f capc=2 argc=1
-module meta meta.wasm sha256:1d5cc5bdce31d05ae47dc006863ef220a3633db8691d4963465ca4128db310d2 666 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "vs.core/rt-nil"
@@ -66,21 +65,6 @@ leaf clo-92025d00184e6c7f 8 "vs.core/rt-vec-lit"
 leaf clo-92025d00184e6c7f 9 "vs.core/rt-vconj"
 leaf clo-92025d00184e6c7f 10 "vs.core/rt-map0"
 leaf clo-92025d00184e6c7f 11 "vs.core/rt-passoc"
-leaf meta 0 "vs.core/prog-->!!--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-->!!--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "\x01v"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/-atom-or-volatile?
 inline vs.core/prog--swap-vals!--2
 inline vs.core/prog-h-stream-cell
@@ -102,4 +86,4 @@ caps-path wasi:io/poll vs.core/prog-->!!--2 vs.core/prog-h-future-deref vs.core/
 caps-path wasi:io/streams vs.core/prog-->!!--2 vs.core/prog--swap-vals!--2 vs.core/prog-h-state-swap-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

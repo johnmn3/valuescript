@@ -7,7 +7,6 @@ vs.core/num-equals
 vs.core/num-integer?
 vs.core/num-le
 vs.core/num-not-equals
-vs.core/rt-dbl-bits
 vs.core/rt-lng-bits
 vs.cost.infer/i32-lit?
 vs.macros/and-core

@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-emit-as-boxed
 source src/vs/jit_wasm.vs
 span sha256:56cdadd63e189ced482df9d133c89e02d60cdfd2547a65521afbdf7637543faf 1182
 module fn fn.wasm sha256:d4a6b65815345043dcd6cc19e05aacc0746efe917d0635dec420c35c2d5209d2 4014 kind=1
-module meta meta.wasm sha256:6c1e20104a210220f15166a10051888018244f24fd592c0d772027398b56aa83 717 kind=0
 leaf fn 0 "vs.jit-wasm/w5-emit-typed"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -30,23 +29,6 @@ leaf fn 22 "vs.jit-wasm/boxnil-fi"
 leaf fn 23 "vs.jit.wasm-builder/wasm-buffer-call"
 leaf fn 24 "vs.jit-wasm/boxbool-fi"
 leaf fn 25 "vs.jit-wasm/w5-coerce"
-leaf meta 0 "vs.jit-wasm/w5-emit-as-boxed"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-as-boxed"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01env"
-leaf meta 12 "\x01target"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-canon-box-kind
 inline vs.jit-wasm/w5-rung-type?
 inline vs.jit-wasm/w5-unboxed-refuse!
@@ -55,4 +37,4 @@ caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-emit-as-boxed vs.jit-wasm/w5-nilbool-kind vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

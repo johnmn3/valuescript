@@ -3,7 +3,6 @@ name vs.analyzer/ty-has-var?
 source src/vs/analyzer.vs
 span sha256:22ef1d64b1a32de6eb7fe6259c9954289e8fdf01aa0c7647dd9c44e523b533c9 910
 module fn fn.wasm sha256:f7d907186e40ac09dfe632714c4233e415c810ba1f81edca4e2594670a4d1ed6 3892 kind=1
-module meta meta.wasm sha256:a1141377f29f20abbf64100a3617645cde68ad3f2efd3d0790e3aa2a8be91308 660 kind=0
 leaf fn 0 "string?"
 leaf fn 1 "vs.analyzer/ty-var?"
 leaf fn 2 "vector?"
@@ -20,23 +19,9 @@ leaf fn 12 ":struct"
 leaf fn 13 ":key"
 leaf fn 14 ":Call"
 leaf fn 15 ":Arith"
-leaf meta 0 "vs.analyzer/ty-has-var?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-has-var?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01t"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-any-has-var?
 type 1 [:fn [[:none] :boolean]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

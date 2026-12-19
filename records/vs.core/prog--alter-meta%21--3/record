@@ -3,7 +3,6 @@ name vs.core/prog--alter-meta!--3
 source src/vs/core.vs
 span sha256:c7dc05f784e12d76eb2b41caa2c46ad4cc846dac8eb2eaa52ecf3cdfb1984a27 233
 module fn fn.wasm sha256:510b4fcabaa381dfc8fe06b33eedf52ce1e12f4b10ba12a8f3c86ce9bcf5bb25 1616 kind=1
-module meta meta.wasm sha256:b7a49c94f8f9996300c1f03c7cc1f2f8fe45935bb45a025bf8c7992421480e0a 694 kind=0
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/prog-h-var-meta-swap!"
@@ -28,22 +27,6 @@ leaf fn 20 "vs.core/rt-scat"
 leaf fn 21 " cannot be cast to class clojure.lang.IReference"
 leaf fn 22 "vs.core/rt-call2"
 leaf fn 23 "vs.core/prog--reset-meta!--2"
-leaf meta 0 "vs.core/prog--alter-meta!--3"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--alter-meta!--3"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01r"
-leaf meta 10 "\x01f"
-leaf meta 11 "\x01a"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ref-meta
 type 1 [:fn [[[:any :call-any] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-vslice"]]] [:any [:no-summary "vs.core/rt-rethrow"]]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
@@ -52,4 +35,4 @@ caps-path wasi:cli/stdout vs.core/prog--alter-meta!--3 vs.core/prog-h-atom-alter
 caps-path wasi:io/streams vs.core/prog--alter-meta!--3 vs.core/prog-h-atom-alter-meta! vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

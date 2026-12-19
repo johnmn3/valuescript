@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/-c2-nth3
 source src/vs/core.vs
 span sha256:c39f0f5a3a2861b368ca14fc228b46d6db2d444511afbccf1b75da96da4a658c 600
-module fn fn.wasm sha256:4484c76e9a737f9dcbef0711a2104c9b88f3e303cff4dbb0505b81801808ffb5 3527 kind=1
-module meta meta.wasm sha256:6d90eb21219d93059824c4df254f55fbb159c5b68bbc7025f123cdfe2e037819 683 kind=0
+module fn fn.wasm sha256:59762802d2aa41eab2fcaebdbaf5137f50425c7aa4aa04f0ad5bed23eb2f6b71 5999 kind=1
 leaf fn 0 "vs.core/line-view?"
 leaf fn 1 "vs.core/rt-num?"
 leaf fn 2 "vs.core/rt-nan?"
@@ -24,27 +23,12 @@ leaf fn 16 "vs.core/__vs-listSeqArm"
 leaf fn 17 "alength"
 leaf fn 18 "vs.core/coll-nth-oob"
 leaf fn 19 "vs.core/num-double"
-leaf fn 20 "aget"
-leaf meta 0 "vs.core/-c2-nth3"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-c2-nth3"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01coll"
-leaf meta 10 "\x01idx"
-leaf meta 11 "\x01not-found"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
+leaf fn 20 "vs.core/rt-lng-bits"
+leaf fn 21 "aget"
 inline vs.core/nth-list
 inline vs.core/tuple-nth3
 type 1 [:fn [[[:any :recursive-type] [:or :long :nil] [:any :recursive-type]] [:any :recursive-type]]]
 caps
 cons alloc
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

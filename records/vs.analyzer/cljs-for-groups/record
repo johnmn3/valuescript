@@ -3,7 +3,6 @@ name vs.analyzer/cljs-for-groups
 source src/vs/analyzer.vs
 span sha256:ccad05195ec2e340f91e6571c400c48fad4c5f77c288a7ee4059c8c3eb62269b 570
 module fn fn.wasm sha256:a6181d9fac23506d23d90553000b926a60f735b3b6417a4458b45c04218558f4 1725 kind=1
-module meta meta.wasm sha256:55b4a43e6e3c776075ba35b38f22a3e95cba811601d5e370285ca93b3f2f648e 669 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "form-count"
@@ -11,24 +10,10 @@ leaf fn 3 "vs.core/num-lt"
 leaf fn 4 "js-nth"
 leaf fn 5 "name"
 leaf fn 6 "vs.analyzer/reader-accum-push"
-leaf meta 0 "vs.analyzer/cljs-for-groups"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cljs-for-groups"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01bv"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/accumulator-3
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/reader-accum-new"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

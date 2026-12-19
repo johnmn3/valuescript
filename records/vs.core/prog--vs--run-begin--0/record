@@ -3,26 +3,12 @@ name vs.core/prog--vs--run-begin--0
 source src/vs/core.vs
 span sha256:8718e9e8bd1b0119a36f1c5b21abbe5491eefd7d33d12ac0b1ebb704a65fe918 1342
 module fn fn.wasm sha256:e7b78fc8f7c4b04518483d4ba119a044dd3f97a94806befb1d975bb289530321 462 kind=1
-module meta meta.wasm sha256:17189d63b35a0b503b8ffb9e060423648d269cb4393f196966848d6952669e99 658 kind=0
 leaf fn 0 "vs.core/rt-hold-reset"
 leaf fn 1 "vs.core/rt-floor-main"
 leaf fn 2 "vs.core/rt-nil"
 leaf fn 3 "vs.core/rt-mesh-hold"
 leaf fn 4 "vs.core/rt-take"
-leaf meta 0 "vs.core/prog--vs--run-begin--0"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--vs--run-begin--0"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-take"]]]]
 caps
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

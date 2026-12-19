@@ -3,7 +3,6 @@ name vs.jit-wasm/w6-module-for
 source src/vs/jit_wasm.vs
 span sha256:7b8b11f17564f8bd73425c9ef16b37250a4015107d31e422619cba0ab8a80546 1265
 module fn fn.wasm sha256:794cf437e3469b00a86964cd3b28a2a2ecd1182936297c25c5b0575771ac5a57 3264 kind=1
-module meta meta.wasm sha256:3f2f53bec5abf7b0a2740e42b85a959002666aeaf7b7f2e9e7b738379544913d 680 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.jit.wasm-builder/header"
 leaf fn 2 "vs.jit.wasm-builder/type-section-void"
@@ -26,21 +25,6 @@ leaf fn 18 "vs.core/rt-lng-bits"
 leaf fn 19 "vs.jit-wasm/emit-gap"
 leaf fn 20 "vs.jit-wasm/w6-local-bytes"
 leaf fn 21 "vs.jit-wasm/w6-emit-try-value-i32"
-leaf meta 0 "vs.jit-wasm/w6-module-for"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w6-module-for"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-code-begin
 inline vs.jit-wasm/w5-env-empty
 inline vs.jit-wasm/w6-emit-try-value
@@ -49,4 +33,4 @@ type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

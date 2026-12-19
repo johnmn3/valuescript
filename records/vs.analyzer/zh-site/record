@@ -50,9 +50,9 @@ inline vs.analyzer/zh-fallback-reduce
 inline vs.analyzer/zh-l
 inline vs.analyzer/zh-seed-sym
 inline vs.analyzer/zh-sym
-type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] [:or :nil t1]]]]
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] [:or :nil t1]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/zh-site vs.analyzer/shape-off? System/getenv
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

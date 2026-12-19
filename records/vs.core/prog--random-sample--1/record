@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:f8490b46dab81d13fada0d96afd5d9fc94abd0950331476cb22b25380626a7a2 104
 module fn fn.wasm sha256:f6e6db266164c4f5f157bd7cb56085e32019df50ca117221043bd136238672f7 469 kind=1
 module clo-0e923301d09939ae clo-0e923301d09939ae.wasm sha256:75f05ee218150995e2c8677c5b188712cfd546ccce2228352e1fb0da8615fefe 945 kind=1 cid=clo-0e923301d09939ae capc=1 argc=1
-module meta meta.wasm sha256:cafe3ee69fbb643eeb5f51a80bc1c059ca0e7718c3b05b9bf5361cec5a393e4c 674 kind=0
 leaf fn 0 "clo-0e923301d09939ae"
 leaf fn 1 "vs.core/rt-xf-new"
 leaf fn 2 "vs.core/prog-h-xf-face"
@@ -13,20 +12,6 @@ leaf clo-0e923301d09939ae 1 "vs.core/prog--unsigned-bit-shift-right--2"
 leaf clo-0e923301d09939ae 2 "vs.core/num-double"
 leaf clo-0e923301d09939ae 3 "vs.core/rt-num"
 leaf clo-0e923301d09939ae 4 "vs.core/num-lt"
-leaf meta 0 "vs.core/prog--random-sample--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--random-sample--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01p"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--filter--1
 inline vs.core/prog-h-rand-double
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-xf-callable"]]]]]
@@ -35,4 +20,4 @@ caps-path wasi:clocks/monotonic-clock vs.core/prog--random-sample--1 vs.core/pro
 caps-path wasi:clocks/wall-clock vs.core/prog--random-sample--1 vs.core/prog-h-rand-double vs.core/prog-h-rand-next vs.core/prog-h-rand-seed System/currentTimeMillis
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

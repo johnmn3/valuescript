@@ -1,12 +1,6 @@
-clojure.core/merge
-list
 vs.core/frame-slot-offset
 vs.core/prog--completing--1
 vs.core/prog--reduce--2
 vs.core/prog--sequence--2
 vs.core/prog--transduce--4
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

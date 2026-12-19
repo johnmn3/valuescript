@@ -1,7 +1,5 @@
-clojure.core/merge
 form-list?
 form-nth
-list
 reader-symbol-name
 reader-symbol?
 string-starts-with?
@@ -11,9 +9,5 @@ vs.analyzer/make-set-bang-node
 vs.analyzer/native-field-place?
 vs.analyzer/native-field-set-form
 vs.analyzer/vs-analyze
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core

@@ -1,5 +1,3 @@
-clojure.core/merge
-list
 not
 vs.compiler-utils/dsl-list*
 vs.compiler-utils/dsl-list0
@@ -16,10 +14,6 @@ vs.core/num-ge
 vs.core/num-inc
 vs.core/num-lt
 vs.core/num-sub
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.jit-wasm/-vcount
 vs.jit-wasm/-vempty
 vs.jit-wasm/-vnth

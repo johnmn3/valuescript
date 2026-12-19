@@ -1,10 +1,8 @@
-clojure.core/merge
 deref
 form-count
 form-list?
 form-nth
 form-vector?
-list
 nil?
 not
 reader-symbol-name
@@ -46,10 +44,6 @@ vs.analyzer/pl-sink-source
 vs.analyzer/pl-thread-walk
 vs.core/num-equals
 vs.core/num-gt
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/or-core

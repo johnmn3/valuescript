@@ -8,7 +8,6 @@ module clo-b2fec6b2eb96f397 clo-b2fec6b2eb96f397.wasm sha256:94d03e81bde6d4251f5
 module clo-c118b30e3dec18ab clo-c118b30e3dec18ab.wasm sha256:a39805f1e41e28338150aa0cfbb8f2a94155f65c5a5d251531cf62f304ddc37d 386 kind=1 cid=clo-c118b30e3dec18ab capc=0 argc=1
 module clo-926ccd3924e70a4c clo-926ccd3924e70a4c.wasm sha256:fc988f2dbeaf60479085362ee1454775ed96df981e27f48fd356d63277603d59 396 kind=1 cid=clo-926ccd3924e70a4c capc=0 argc=3
 module clo-5579e46361d7f166 clo-5579e46361d7f166.wasm sha256:b7a9cc0949fd8327500742742e69d0ffd2b8857434d8bc5e054656496fad6c56 414 kind=1 cid=clo-5579e46361d7f166 capc=1 argc=1
-module meta meta.wasm sha256:d10b961f9ac5f996228e8d0a0f06af29dfc0c417d81cc0f2798dead8491343fe 646 kind=0
 leaf fn 0 " vs-file-range-shape"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -71,19 +70,6 @@ leaf clo-926ccd3924e70a4c 0 "vs.core/fr-materialise-lines"
 leaf clo-926ccd3924e70a4c 1 "vs.core/prog--reduce--3"
 leaf clo-5579e46361d7f166 0 "vs.core/rt-struct-shape"
 leaf clo-5579e46361d7f166 1 "vs.core/num-equals"
-leaf meta 0 "vs.core/file-range-shape"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01file-range-shape"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/file-range-qname
 inline vs.core/prog--keyword--1
 inline vs.core/prog--str--2
@@ -95,4 +81,4 @@ caps-path wasi:cli/stdout vs.core/file-range-shape vs.core/prog-h-type-shape! vs
 caps-path wasi:io/streams vs.core/file-range-shape vs.core/prog-h-type-shape! vs.core/prog-h-type-note! vs.core/prog--swap!--2 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

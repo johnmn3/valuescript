@@ -1,11 +1,8 @@
-clojure.core/merge
-list
 vs.core/line-view-vec
 vs.core/line-view?
 vs.core/prog--vec--1
 vs.core/prog-h-cat
 vs.core/prog-h-conj-seqv
-vs.core/prog-h-def-meta!
 vs.core/prog-h-iface-method
 vs.core/prog-h-tuple?
 vs.core/rt-acclist
@@ -13,11 +10,8 @@ vs.core/rt-accnew
 vs.core/rt-accpush
 vs.core/rt-call2
 vs.core/rt-klist?
-vs.core/rt-kvmap-own
 vs.core/rt-lazy?
 vs.core/rt-nil?
-vs.core/rt-ns-of
 vs.core/rt-seqview?
-vs.core/rt-var-of-fn
 vs.core/vs-cons
 vs.macros/defn-core

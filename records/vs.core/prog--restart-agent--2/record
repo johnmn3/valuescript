@@ -3,23 +3,7 @@ name vs.core/prog--restart-agent--2
 source src/vs/core.vs
 span sha256:c1af18869c94e0f01ad90c7a2fc671acd9249f417cb4606bd4ed6c827fbec265 62
 module fn fn.wasm sha256:78ad7eb950c364f11063cf39de93e32602c38118e627fb44a3ef83e40f2acdca 361 kind=1
-module meta meta.wasm sha256:02fad1d26f11d9b1414fb61406ebeca7e4007f76c892634319a6340c29b8d0ac 686 kind=0
 leaf fn 0 "vs.core/prog-h-agent-restart"
-leaf meta 0 "vs.core/prog--restart-agent--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--restart-agent--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01s"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:any :call-any] t0] t0]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
 caps-path wasi:cli/stderr vs.core/prog--restart-agent--2 vs.core/prog-h-agent-restart vs.core/prog-h-atom-meta-assoc! vs.core/prog-h-atom-meta-swap! vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
@@ -27,4 +11,4 @@ caps-path wasi:cli/stdout vs.core/prog--restart-agent--2 vs.core/prog-h-agent-re
 caps-path wasi:io/streams vs.core/prog--restart-agent--2 vs.core/prog-h-agent-restart vs.core/prog-h-atom-meta-assoc! vs.core/prog-h-atom-meta-swap! vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

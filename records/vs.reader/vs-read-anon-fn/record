@@ -3,7 +3,6 @@ name vs.reader/vs-read-anon-fn
 source src/vs/reader.vs
 span sha256:caac0fb6e29b66f73c9f46361fca0635d6ac875af29f0adf5b9c05be4467461d 2704
 module fn fn.wasm sha256:7d34ee39a8cb6e20d16f2b91ca5710fc2b02677f49ca50e31dc25b1a36d143dc 1991 kind=1
-module meta meta.wasm sha256:c30cf164165ffe5bf55bd3a54a9f0083fd94ed7fad579f1757c6b8711389e49a 669 kind=0
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 ")"
 leaf fn 2 "vs.reader/vs-read-until"
@@ -26,23 +25,9 @@ leaf fn 18 "vs.reader/vs-has-bare-percent?"
 leaf fn 19 "let"
 leaf fn 20 "%1"
 leaf fn 21 "fn"
-leaf meta 0 "vs.reader/vs-read-anon-fn"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.reader"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-read-anon-fn"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01reader"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.reader/vs-read-list
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader/make-list"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

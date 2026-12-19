@@ -3,7 +3,6 @@ name vs.core/prog--yield--1
 source src/vs/core.vs
 span sha256:427fb43a278f91086ff1cb3dbea7ce4d16265222fdcb21c7ef2920c5d3ec6361 802
 module fn fn.wasm sha256:5dc326840451f7a7acd39b1d806fc443bf714b24173544acb60f6065281bea57 1256 kind=1
-module meta meta.wasm sha256:3f12c2bf22a5e65a7939163cbc04f143a69491458dfb7235fa6e60e1a1c61a83 658 kind=0
 leaf fn 0 "vs.core/prog-h-mesh-active?"
 leaf fn 1 "vs.core/prog-h-mesh-yield"
 leaf fn 2 " vs-yield-scope"
@@ -17,24 +16,10 @@ leaf fn 9 "vs.core/rt-nil"
 leaf fn 10 "vs.core/-c2-get3"
 leaf fn 11 "vs.core/rt-vec-lit"
 leaf fn 12 "vs.core/rt-atom-write!"
-leaf meta 0 "vs.core/prog--yield--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--yield--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-vfuture-settle!
 inline vs.core/prog-h-yield-scope
 type 1 [:all [t0] [] [:fn [[t0] t0]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

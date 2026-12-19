@@ -2,8 +2,7 @@ vs-record 1
 name vs.core/prog-h-cpr
 source src/vs/core.vs
 span sha256:3a6c14c9d85da845ec334c097ee11278d10b0e89dd0e80ef10755b31eedae1e8 559
-module fn fn.wasm sha256:2a9637139b11b4fe9b9506417787b1774b239676dc7f214b5134ea8509df23d6 4186 kind=1
-module meta meta.wasm sha256:8ccb9fb03d42234c8537d9cb5ab2e7177a6db8cab947fe17acbafc81ebe97e5a 676 kind=0
+module fn fn.wasm sha256:8ea8680a1e1ad7069c2b3c0d853dffee033d1d0d93f74c7f838a0f5f64b57fb9 2490 kind=1
 leaf fn 0 "vs.core/flat-promote"
 leaf fn 1 "vs.core/rt-seqat"
 leaf fn 2 "vs.core/rt-nil?"
@@ -30,26 +29,10 @@ leaf fn 22 "\""
 leaf fn 23 "vs.core/vs-pr-str"
 leaf fn 24 "vs.core/rt-char?"
 leaf fn 25 "vs.core/prog-h-print1"
-leaf meta 0 "vs.core/prog-h-cpr"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-cpr"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x0"
-leaf meta 10 "\x01st"
-leaf meta 11 "\x01d"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-cpr-leaf
 inline vs.core/prog-h-cpr-meta
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-seqat"]] [:tuple [:any [:no-summary "vs.core/rt-nil"]] [:any [:no-summary "vs.core/rt-nil"]] :boolean :boolean] :long] [:any [:no-summary "vs.core/rt-scat"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

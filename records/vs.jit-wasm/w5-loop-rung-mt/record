@@ -3,31 +3,15 @@ name vs.jit-wasm/w5-loop-rung-mt
 source src/vs/jit_wasm.vs
 span sha256:cd4e590d0bbdb3985d1bad32fa69db2b892591f0b47167a719697cb71104e420 137
 module fn fn.wasm sha256:77c86919ef5ba844d08fefc7bcce7bad11e73a35e280843ce59ea78b226ecf3c 1240 kind=1
-module meta meta.wasm sha256:e68af8564adf2dc8cbb9c08192ed776274f1d343644b4d9cd8a87df1a4cf7fe6 685 kind=0
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/w5-rng-loop-env"
 leaf fn 3 "vs.jit-wasm/w5-tail-rung-mt"
 leaf fn 4 "vs.core/rt-lng-bits"
 leaf fn 5 "vs.core/num-equals"
-leaf meta 0 "vs.jit-wasm/w5-loop-rung-mt"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-loop-rung-mt"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "\x01env"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/w5-rung-type?
 type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t2] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t3]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

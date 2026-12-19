@@ -3,26 +3,10 @@ name vs.analyzer/starts-with
 source src/vs/analyzer.vs
 span sha256:26c8e366567ee9a9ac1ff75108941683065b05e732916d0ef20636b08f9e3ee0 42
 module fn fn.wasm sha256:848578992d173631de6661afd61818e54a29c6d22f35b374842e623f0fec1a04 343 kind=1
-module meta meta.wasm sha256:934efc3e7922ff6c78e0c3c3e8fc1fc23d6b78f2870b18f3dff2a269a568b099 672 kind=0
 leaf fn 0 "startsWith"
-leaf meta 0 "vs.analyzer/starts-with"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01starts-with"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "\x01p"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:interop "startsWith"]]]]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

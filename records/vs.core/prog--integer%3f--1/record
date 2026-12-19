@@ -3,28 +3,13 @@ name vs.core/prog--integer?--1
 source src/vs/core.vs
 span sha256:22caf3022619402ed8df94128d7d25c46c35f080f5342637d8f4ea18a911d658 49
 module fn fn.wasm sha256:164a8d6b866373589d4f0d228673232cc1d9da56fe26fbfe3ece5ca3b4b9fe8b 738 kind=1
-module meta meta.wasm sha256:fa8706ca943b66ea7895bae9f9dddf814825ee2bd548c18fe098ed2ea93e5a02 664 kind=0
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/rt-float?"
 leaf fn 2 "vs.core/rt-isint?"
 leaf fn 3 "vs.core/rt-xnum?"
 leaf fn 4 "vs.core/rt-bigint?"
-leaf meta 0 "vs.core/prog--integer?--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--integer?--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-pred-int?
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-isint?"]]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

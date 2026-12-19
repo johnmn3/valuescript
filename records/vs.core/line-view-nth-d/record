@@ -3,7 +3,6 @@ name vs.core/line-view-nth-d
 source src/vs/core.vs
 span sha256:dc5501996eaef96d55fdbd05576a6c656ae1e4bad7d9f28b3c602e6b9079543a 576
 module fn fn.wasm sha256:2bbfab7399efc2e6c11c98764643d21367382dc1da53bb1b987335444e63c178 3242 kind=1
-module meta meta.wasm sha256:14e0f3dbba523cb5c2e4d3af3bde9d345c4eda39ecec5a39aa41f4bd8f952a2e 684 kind=0
 leaf fn 0 "vs.core/line-view-entry"
 leaf fn 1 "vs.core/rt-seqat"
 leaf fn 2 "vs.core/num-add"
@@ -17,26 +16,10 @@ leaf fn 9 "vs.core/num-le"
 leaf fn 10 "vs.core/num-sub"
 leaf fn 11 "vs.core/num-equals"
 leaf fn 12 "vs.core/line-view-grow-once!"
-leaf meta 0 "vs.core/line-view-nth-d"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01line-view-nth-d"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "\x01i"
-leaf meta 11 "\x01d"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/line-view-offs-count
 inline vs.core/line-view-past?
 type 1 [:fn [[[:any :recursive-type] [:any [:no-summary "vs.core/rt-trunc"]] [:any :recursive-type]] [:any :recursive-type]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

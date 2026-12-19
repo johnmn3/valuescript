@@ -3,7 +3,6 @@ name vs.core/prog-h-txn-deref
 source src/vs/core.vs
 span sha256:ca5370691fbe7d409ce86ea221da24fcf3b23398a3eba473425c6c0efc95eafd 95
 module fn fn.wasm sha256:35dc94e51dc315e8299d7c61287c2dcedf41894d431384c055ecc95f049f2f42 824 kind=1
-module meta meta.wasm sha256:f8ad2bdcc06cfd100f5da6d41a9278e45594acaf27b578f3202db3a7addeb392 674 kind=0
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"
 leaf fn 2 "vs.core/rt-atom-meta-get"
@@ -12,23 +11,8 @@ leaf fn 4 "ref"
 leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "vs.core/prog-h-txn-val"
 leaf fn 7 "js/kr.runtime_deref"
-leaf meta 0 "vs.core/prog-h-txn-deref"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-txn-deref"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01t"
-leaf meta 10 "\x01a"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-ref?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :call-any]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

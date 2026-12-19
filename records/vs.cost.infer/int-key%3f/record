@@ -2,7 +2,7 @@ vs-record 1
 name vs.cost.infer/int-key?
 source src/vs/cost/infer.vs
 span sha256:c07d9fa6a9ab2658e8232b6a220b9b52e6bb0196da21739aaf8ebc9cf7e3af21 514
-module fn fn.wasm sha256:289bdf39c57c1bdc9044fc9a9686e3a2addaa074319bdca0c29814c2d84438c7 2367 kind=1
+module fn fn.wasm sha256:bed62dc5adda767d9a4f7f37d13fb8ba02b539f7effc2712b2e42a10c2a5db12 2326 kind=1
 leaf fn 0 "\x02:lit"
 leaf fn 1 "first"
 leaf fn 2 "identical?"
@@ -11,16 +11,15 @@ leaf fn 4 "second"
 leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "nth"
 leaf fn 7 "vs.core/num-integer?"
-leaf fn 8 "vs.core/rt-dbl-bits"
-leaf fn 9 "vs.core/num-le"
-leaf fn 10 "\x02:call"
-leaf fn 11 "vs.core/num-rem"
-leaf fn 12 "vs.core/rt-count-raw"
-leaf fn 13 "vs.core/char-count"
-leaf fn 14 "vs.core/rt-lng-bits"
-leaf fn 15 "vs.core/num-not-equals"
+leaf fn 8 "vs.core/num-le"
+leaf fn 9 "\x02:call"
+leaf fn 10 "vs.core/num-rem"
+leaf fn 11 "vs.core/rt-count-raw"
+leaf fn 12 "vs.core/char-count"
+leaf fn 13 "vs.core/rt-lng-bits"
+leaf fn 14 "vs.core/num-not-equals"
 inline vs.cost.infer/i32-lit?
 type 1 [:all [t0 t1 t2 t3] [[:Counted t1] [:Seqable t0 t1] [:Seqable t1 t2] [:Seqable t2 t3]] [:fn [[t0] :boolean]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

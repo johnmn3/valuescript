@@ -1,10 +1,4 @@
-clojure.core/merge
-list
 vs.core/-c2-nth2
-vs.core/prog-h-def-meta!
 vs.core/prog-h-struct-entry
 vs.core/rt-call1
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

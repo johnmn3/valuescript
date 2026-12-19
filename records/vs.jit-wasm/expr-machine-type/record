@@ -2,10 +2,9 @@ vs-record 1
 name vs.jit-wasm/expr-machine-type
 source src/vs/jit_wasm.vs
 span sha256:3451feb061dad9ebcb14401c7e10f769e2fe2907caa220aa18c58511d2036f45 66
-module fn fn.wasm sha256:f3af8acde8b05d4d132bbfebb6e9c3c69d1717fa756c40b7f8a3880f96db6f2d 384 kind=1
+module fn fn.wasm sha256:3bfb5f4a8b62724921b9dcc4968ad687c18ad122a44936b147ce5c564b0a3d5a 356 kind=1
 leaf fn 0 "vs.jit-wasm/w13-expr-mt"
 type 1 [:all [t0 t1] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t1]] [:fn [[[:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t0]] :long]]]
-typed 0 any,any>long fn$t0
 caps
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

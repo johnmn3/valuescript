@@ -3,7 +3,6 @@ name vs.analyzer/vs-foreign-nodes
 source src/vs/analyzer.vs
 span sha256:7c8793fe351578a5ef8d58bad4e05e4ea780b01bf3ac40f68ce8f1c1c648a605 712
 module fn fn.wasm sha256:0e09087860285f4f28e169d41dc6916d8dcef210c82d1aa88fc80c584f7a13de 4070 kind=1
-module meta meta.wasm sha256:06ac2edf80c55fbcd1cff2421c31ba3616e404ef23f54edee7d42a5e79e0c50f 718 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.analyzer-scope/nsc-wasm-modules"
 leaf fn 2 "vs.analyzer-scope/nsc-wit-modules"
@@ -20,29 +19,12 @@ leaf fn 12 "vs.analyzer-scope/nsmod-set-bound!"
 leaf fn 13 "vs.core/num-lt"
 leaf fn 14 "vs.analyzer/vs-analyze"
 leaf fn 15 "vs.analyzer/vs-wit-module-forms"
-leaf meta 0 "vs.analyzer/vs-foreign-nodes"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-foreign-nodes"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "\x01ctx"
-leaf meta 11 "\x01scope"
-leaf meta 12 "\x01opts"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-foreign-analyze
-type 1 [:all [t0 t1 t2 t3] [[:Join [:or :nil t0] :boolean t2] [:Join [:or :nil t1] :nil t3]] [:fn [[[:any [:no-summary "make-ns-node"]] [:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.analyzer/reader-accum-new"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t0] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:any [:no-summary "make-ns-node"]] [:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/reader-accum-new"]]]]]
 caps wasi:cli/environment wasi:filesystem/preopens wasi:filesystem/types
 caps-path wasi:cli/environment vs.analyzer/vs-foreign-nodes vs.analyzer/vs-foreign-analyze vs.analyzer/vs-analyze vs.analyzer/vs-analyze-root vs.analyzer/rd-hook? vs.analyzer/rd-rewrite vs.analyzer/rd-held-index vs.analyzer/rd-trace! vs.analyzer/rd-trace? System/getenv
 caps-path wasi:filesystem/preopens vs.analyzer/vs-foreign-nodes vs.analyzer/vs-wasm-module-forms vs.analyzer/vs-foreign-bytes vs.analyzer/rt-slurp
 caps-path wasi:filesystem/types vs.analyzer/vs-foreign-nodes vs.analyzer/vs-wasm-module-forms vs.analyzer/vs-foreign-bytes vs.analyzer/rt-slurp
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

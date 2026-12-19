@@ -2,6 +2,5 @@ nil?
 vs.core/num-ge
 vs.core/num-integer?
 vs.core/num-le
-vs.core/rt-dbl-bits
 vs.macros/and-core
 vs.macros/defn-core

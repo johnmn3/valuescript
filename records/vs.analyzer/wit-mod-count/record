@@ -5,7 +5,7 @@ span sha256:ce4623e4f494d125be675c3e230e6bfa4152268c2732c63cbded44b2a5c592ce 98
 module fn fn.wasm sha256:7b56244070dee3c715a2caf7d88b0a1519b1b4b0bf4f4ca9585dc3ca9a21f7a0 403 kind=1
 leaf fn 0 "vs.analyzer-scope/nsc-wit-modules"
 leaf fn 1 "vs.analyzer-scope/nsmod-count"
-type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer-scope/frame-count"]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer-scope/nsmod-count"]]]]]
 caps
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

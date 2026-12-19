@@ -3,7 +3,6 @@ name vs.analyzer/eo-inline-fn
 source src/vs/analyzer.vs
 span sha256:008a77651f46c22a2bf8709dfd90e71146fdc3acdcef96b29116c8465cd6387c 2148
 module fn fn.wasm sha256:b7e350ded13c32e2cdd81f65a545dea5bed0a5be4157479f07b1a7a433f95292 7591 kind=1
-module meta meta.wasm sha256:d650c2a7297e7a8e722a3da37a3fd510a3ab98a47caaf8e85fddf4eff48a2095 705 kind=0
 leaf fn 0 "vs.analyzer/eo-depth"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -34,23 +33,6 @@ leaf fn 26 "vs.core/num-sub"
 leaf fn 27 "vs.analyzer/eo-lab"
 leaf fn 28 "vs.core/num-bnot"
 leaf fn 29 "vs.core/rt-drop-own"
-leaf meta 0 "vs.analyzer/eo-inline-fn"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01eo-inline-fn"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01args"
-leaf meta 11 "\x01all"
-leaf meta 12 "\x01env"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-amp
 inline vs.analyzer/eo-arities
 inline vs.analyzer/eo-body
@@ -60,4 +42,4 @@ type 1 [:fn [[[:any [:no-summary "form-nth"]] [:or :nil [:list [:any :ambiguous]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

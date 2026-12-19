@@ -3,31 +3,15 @@ name vs.core/prog--reader-conditional--2
 source src/vs/core.vs
 span sha256:5e72ba412bd8e92c427adcb38843b266b7bffd879cde7730699e9fe0d075ae70 79
 module fn fn.wasm sha256:cc7d2bd66c91f132221557ff9401886953e3b3002a6f5bc36f9e0e0bd20e9356 471 kind=1
-module meta meta.wasm sha256:96664654d8bfd363c5ee471d7e2e40d3ea66cc161608db16da1e6053e7719ddc 706 kind=0
 leaf fn 0 "vs.core/rt-map0"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "clojure.lang.ReaderConditional"
 leaf fn 3 "vs.core/rt-passoc"
 leaf fn 4 "\x02:form"
 leaf fn 5 "\x02:splicing?"
-leaf meta 0 "vs.core/prog--reader-conditional--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--reader-conditional--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01splicing"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-rc-of
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-passoc"]]]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

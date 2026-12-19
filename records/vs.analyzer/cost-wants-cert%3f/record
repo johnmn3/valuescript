@@ -3,27 +3,10 @@ name vs.analyzer/cost-wants-cert?
 source src/vs/analyzer.vs
 span sha256:6a81ff67afd89d1d1bfddb9402d071b446beb3c2dc2bb77952a83ec6013f337b 201
 module fn fn.wasm sha256:9dbb2c8b51158368626e1e5d7c889b20c5c09000711496890fe44bb700176ca8 637 kind=1
-module meta meta.wasm sha256:6d6b1a36a8b0295fdcc600e71adee1b9fce3d5311702dedf38499b064c6b9b26 706 kind=0
 leaf fn 0 "vs.analyzer/reader-symbol-meta-form"
 leaf fn 1 "vs.analyzer/cost-form-claims?"
 leaf fn 2 "vs.analyzer-scope/nsc-meta"
-leaf meta 0 "vs.analyzer/cost-wants-cert?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cost-wants-cert?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01name-sym"
-leaf meta 10 "\x01dmeta"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] t2] :boolean]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

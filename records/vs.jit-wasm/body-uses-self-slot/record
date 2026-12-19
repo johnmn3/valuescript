@@ -3,7 +3,6 @@ name vs.jit-wasm/body-uses-self-slot
 source src/vs/jit_wasm.vs
 span sha256:834cde91034028ea89252941e525a8c41d77189203f6f9c3b8e85b7bea9c094a 130
 module fn fn.wasm sha256:f29d2b9bf5780b2b1baf2ef41530a1b841286b96d7bc9862fa745c0ca4e6ab80 1199 kind=1
-module meta meta.wasm sha256:88ba399fa90882f78391acb96625c8679c14a43b269612d0273f7f0f5b04186b 679 kind=0
 leaf fn 0 "meta"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "selfSlot"
@@ -11,22 +10,8 @@ leaf fn 3 "get"
 leaf fn 4 "vs.core/num-lt"
 leaf fn 5 "body"
 leaf fn 6 "vs.jit-wasm/w7i-refs-slot?"
-leaf meta 0 "vs.jit-wasm/body-uses-self-slot"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01body-uses-self-slot"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w7i-self-slot
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

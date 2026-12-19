@@ -3,30 +3,13 @@ name vs.core/num-cmp2
 source src/vs/core.vs
 span sha256:6a6fc4cd83c8cd9181a1a94a139c8741bf97b796f7e0fd42383322f5d7a4db67 194
 module fn fn.wasm sha256:e30acece32ec97cecdfaa8c2838e1dfd727f6eab5bc34b3c63100514010daaed 1988 kind=1
-module meta meta.wasm sha256:81cac9c7c908a3e6d4e6f47bd14383307c138d949714bc88e1ddf6a578586780 670 kind=0
 leaf fn 0 "vs.core/num-lt"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "vs.core/num-le"
 leaf fn 3 "vs.core/num-ge"
 leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "vs.core/rt-lng-bits"
-leaf meta 0 "vs.core/num-cmp2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01num-cmp2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01k"
-leaf meta 10 "\x01a"
-leaf meta 11 "\x01b"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :boolean]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

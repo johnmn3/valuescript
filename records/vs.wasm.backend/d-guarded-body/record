@@ -3,7 +3,6 @@ name vs.wasm.backend/d-guarded-body
 source src/vs/wasm/backend.vs
 span sha256:741bbfb96f6e7296fbe23af702f7b50da8625147a2334d4ae77278e3c2ad28fa 351
 module fn fn.wasm sha256:f3910941b7f0cc5c003438060418dc74b5e171c4aaca2897df58d5e65ff608e7 819 kind=1
-module meta meta.wasm sha256:5c672229225cefd27c7cf11cc7c361d1a7c2380243985f305e0a12c9322ff8f6 1008 kind=0
 leaf fn 0 "vs.wasm.backend/d-guarded-parts"
 leaf fn 1 "\x01wasm\x00if"
 leaf fn 2 "\x02:-"
@@ -19,28 +18,9 @@ leaf fn 11 "vs.compiler-utils/acc-list"
 leaf fn 12 "vs.compiler-utils/form-conj"
 leaf fn 13 "vs.compiler-utils/dsl-list*"
 leaf fn 14 "vs.compiler-utils/dsl-list6"
-leaf meta 0 "vs.wasm.backend/d-guarded-body"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-guarded-body"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-guarded: the guarded frame's body \xe2\x80\x94 the test, then the rung body (aliases set, the local range remapped) or the boxed body, each a host offset.\x0a   The rung body is framed first, under the remap, and the remap is cleared before the boxed body is"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01irfn"
-leaf meta 13 "\x01env"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/d-guarded-if
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[t0 [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.core/rt-flist6"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1 [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/dsl-list6"]]]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

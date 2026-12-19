@@ -3,7 +3,6 @@ name vs.analyzer/pl-kv-reader?
 source src/vs/analyzer.vs
 span sha256:9382225fae51a5c50aac3c9f38164995bb444c7af9308ece9650e0af842e26f9 387
 module fn fn.wasm sha256:72eef88021813152b87028a3c804c819620cde18c7c8fa572cd03de39ae6a3a3 2147 kind=1
-module meta meta.wasm sha256:6a7610fdcc15428ba41369c842fec23da41588dabb899e75b7002d23cc68da22 706 kind=0
 leaf fn 0 "key"
 leaf fn 1 "vs.analyzer/f1-core-head?"
 leaf fn 2 "val"
@@ -15,25 +14,8 @@ leaf fn 7 "\x02:borrowed-read"
 leaf fn 8 "identical?"
 leaf fn 9 "vs.core/rt-lng-bits"
 leaf fn 10 "vs.core/num-equals"
-leaf meta 0 "vs.analyzer/pl-kv-reader?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pl-kv-reader?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01g"
-leaf meta 10 "\x01i"
-leaf meta 11 "\x01locals"
-leaf meta 12 "\x01ns"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted t3] [:Join [:tuple [:tuple [:any [:no-summary "form-nth"]] t0 :long]] [:vec [:tuple [:any [:no-summary "form-nth"]] [:any [:no-summary "form-nth"]] :long]] t6] [:Join [:tuple] t6 t3] [:Join t4 :nil [:or :nil t5]] [:Seqable t3 t4] [:Seqable t4 t7] [:Seqable t5 [:any [:no-summary "form-nth"]]]] [:fn [[t0 :string t1 [:or :nil t2]] [:or :boolean :nil]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

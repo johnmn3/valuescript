@@ -3,30 +3,14 @@ name vs.core/prog--splitv-at--2
 source src/vs/core.vs
 span sha256:755aa9c672991afbbf367779b4e4779a60240095ecf007a34ff1cba95aa1aa32 126
 module fn fn.wasm sha256:95fef620ab3ad3e52b5cedc48515dbab85e0213e411fb06cd09e248630c82c39 474 kind=1
-module meta meta.wasm sha256:879032d8a0129acd51d27bd9bb9aba286e5f2b72f4efea4cc72a56a0e996e128 678 kind=0
 leaf fn 0 "vs.core/rt-vec0"
 leaf fn 1 "vs.core/prog--take--2"
 leaf fn 2 "vs.core/prog--vec--1"
 leaf fn 3 "vs.core/rt-vconj"
 leaf fn 4 "vs.core/prog--drop--2"
-leaf meta 0 "vs.core/prog--splitv-at--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--splitv-at--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "\x01c"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-vtake
 type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/rt-vconj"]]]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,24 +3,9 @@ name vs.core/-atom?
 source src/vs/core.vs
 span sha256:c5405fb4d073133bf2c7a1a9257430a81117f490e0cde836164239d8d2928e7e 100
 module fn fn.wasm sha256:181cb9a65e8aacfd868620531e36ebe91a432ef869a9cb56e704456bf6669601 594 kind=1
-module meta meta.wasm sha256:b60854203e0eb915896b1dd491112475b22030f5713b0568643d67ad7c457fdc 642 kind=0
 leaf fn 0 "js/kr.runtime_atom_p"
 leaf fn 1 "vs.core/num-long"
-leaf meta 0 "vs.core/-atom?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-atom?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,31 +3,9 @@ name vs.core/prog--bit-and--8
 source src/vs/core.vs
 span sha256:9e8559b8ca53a84635de22168f84f381d742c9af6d1c767ef948cf226883f9cc 190
 module fn fn.wasm sha256:8c90a2642b7d4c6a1fbed0cb2979cc396e1f1e84cce267f8f99ab8e08a8fc3db 418 kind=1
-module meta meta.wasm sha256:9c053fa46d570b40ce9168d168232c3aa793f22f40b2f62f46b692414d818068 776 kind=0
 leaf fn 0 "vs.core/prog--bit-and--2"
-leaf meta 0 "vs.core/prog--bit-and--8"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--bit-and--8"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "\x01c"
-leaf meta 12 "\x01d"
-leaf meta 13 "\x01e"
-leaf meta 14 "\x01f"
-leaf meta 15 "\x01g"
-leaf meta 16 "\x01h"
-leaf meta 17 "vs.core/rt-vec-lit"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [] [:fn [[t0 t1 t2 t3 t4 t5 t6 t7] :long]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

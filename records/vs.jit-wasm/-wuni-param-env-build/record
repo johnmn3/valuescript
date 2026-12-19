@@ -3,7 +3,6 @@ name vs.jit-wasm/-wuni-param-env-build
 source src/vs/jit_wasm.vs
 span sha256:e55a1808a74f75b130b7e59e9b7b8e908d3bdc8e968f7c137454f490189f4a64 1401
 module fn fn.wasm sha256:dc922006fba607471e61c388c18393842bb0777722f404a8687e31065e2a5794 1375 kind=1
-module meta meta.wasm sha256:b8d236bf5c5bebb44539d630c2d6728c996cbb0e6e5a7912303e478fc2556fb4 697 kind=0
 leaf fn 0 "vs.jit-wasm/whost-param-env"
 leaf fn 1 "vs.jit-wasm/w5-rng-door-env"
 leaf fn 2 "vs.jit-wasm/w5-env-put"
@@ -21,21 +20,6 @@ leaf fn 13 "body"
 leaf fn 14 "vs.jit-wasm/w5-demote-env"
 leaf fn 15 "vs.jit-wasm/w5-ty-long-mask"
 leaf fn 16 "vs.jit-wasm/w5-guard-install"
-leaf meta 0 "vs.jit-wasm/-wuni-param-env-build"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-wuni-param-env-build"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01fn"
-leaf meta 10 "\x01rung?"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/ir-self-slot
 inline vs.jit-wasm/w5-rung-env
@@ -46,4 +30,4 @@ caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/-wuni-param-env-build vs.jit-wasm/w5-rng-door-env vs.jit-wasm/w5-f3r? vs.jit-wasm/w5-f3-bit? vs.jit-wasm/w5-f3-mask vs.jit-wasm/w5-f3-read-mask vs.jit-wasm/w5-f3-on-bit System/getenv
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,12 +3,8 @@ name vs.analyzer/def-meta-kind
 source src/vs/analyzer.vs
 span sha256:657ac80aa3503eb7c47003ad98d2a1223a55e594ca11dd935e47c7a59ff2c019 30
 module value value.wasm sha256:7afdc2b4920a6f7909e9fa8a6ed1bb413283af023fcb05aa56c636a51768b77c 351 kind=2
-module meta meta.wasm sha256:696dbbf01566d81ad04e3f94a77f667ec0e8119df438c7af8c60cb73c822c87f 415 kind=0
 leaf value 0 "atom"
-leaf meta 0 "vs.analyzer/def-meta-kind"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "vs.core/prog-h-def-var!"
 type 1 [:atom :nil]
 caps
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

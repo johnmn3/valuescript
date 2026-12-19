@@ -2,14 +2,13 @@ vs-record 1
 name vs.wasm.encode/lit-type
 source src/vs/wasm/encode.vs
 span sha256:c742816610f05d3ff453be67b9b09e673494bb3114cbb572639a5ff5b4bad578 197
-module fn fn.wasm sha256:7f0b6df2883d7b914e93dce0166ab054f4be276b9f3c9bb9b03e0c445aa1e7d5 919 kind=1
+module fn fn.wasm sha256:93c741d6bc6153a4deaf361e5faab19236f98038ce732d321d912e1aa42fdb42 886 kind=1
 leaf fn 0 "vs.core/num-integer?"
-leaf fn 1 "vs.core/rt-dbl-bits"
-leaf fn 2 "vs.core/num-ge"
-leaf fn 3 "vs.core/num-le"
-leaf fn 4 "\x02:i32"
-leaf fn 5 "\x02:f64"
+leaf fn 1 "vs.core/num-ge"
+leaf fn 2 "vs.core/num-le"
+leaf fn 3 "\x02:i32"
+leaf fn 4 "\x02:f64"
 type 1 [:all [t0 t1 t2] [[:Join :keyword t1 t2]] [:fn [[t0 [:or :nil t1]] t2]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,25 +3,10 @@ name vs.core/lazy-bare?
 source src/vs/core.vs
 span sha256:1d09bd422be09bd7d60a6d0dfe5a4ed2f6ef1bd19626fa5683f1964359dab9a5 314
 module fn fn.wasm sha256:76ebcda6a660bda5379f85ae303da447f4eb0be2178578840dc9a8c5a5779d64 1063 kind=1
-module meta meta.wasm sha256:34766a408c2064ce2b7cf3362f9a91ac6397d86aa534a816d17b3c8eb6413465 650 kind=0
 leaf fn 0 "vs.core/rt-lazy?"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.core/prog--vector?--1"
-leaf meta 0 "vs.core/lazy-bare?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01lazy-bare?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

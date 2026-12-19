@@ -3,30 +3,14 @@ name vs.analyzer/__vs-jsConcat
 source src/vs/analyzer.vs
 span sha256:657c7e78bf3eca5d510cc2ee86ab4253c717d663de4500a9a2235e08e0ba435a 334
 module fn fn.wasm sha256:8ded982f1d8c32c51af8dd1a6af1df7e5eb07c8785c83b41039925eb2c7db28a 1426 kind=1
-module meta meta.wasm sha256:304e58c8a81981f32a3a59f2adae510a7021c2f216aeee632b7824a2d2b8e987 676 kind=0
 leaf fn 0 "vs.analyzer/reader-accum-new"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "form-count"
 leaf fn 3 "vs.core/num-lt"
 leaf fn 4 "js-nth"
 leaf fn 5 "vs.analyzer/reader-accum-push"
-leaf meta 0 "vs.analyzer/__vs-jsConcat"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01__vs-jsConcat"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

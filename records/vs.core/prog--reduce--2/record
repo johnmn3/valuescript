@@ -3,7 +3,6 @@ name vs.core/prog--reduce--2
 source src/vs/core.vs
 span sha256:d46b8651a62cbac871efda1238954239727f26b12a5764dc77c651cf319e10c9 1784
 module fn fn.wasm sha256:e4605882ac1877bfe0587d20c235e800bd347392599a9060415884151d653b71 4776 kind=1
-module meta meta.wasm sha256:605cca3815f16e67864421e8570c68e4d59f1cc88da6f1896459e8a0ea28de39 672 kind=0
 leaf fn 0 "vs.core/rt-kvec?"
 leaf fn 1 "vs.core/prog-h-jview"
 leaf fn 2 "vs.core/rt-lazy?"
@@ -37,24 +36,9 @@ leaf fn 29 "vs.core/rt-hof-at"
 leaf fn 30 "vs.core/rt-lng-bits"
 leaf fn 31 "vs.core/rt-call2"
 leaf fn 32 "vs.core/prog-h-reduced?"
-leaf meta 0 "vs.core/prog--reduce--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--reduce--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01c"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-gen-kind
 type 1 [:fn [[[:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-hof-at"]]] [:any [:no-summary "vs.core/rt-hof-at"]]]] [:any :call-any]] [:any [:no-summary "vs.core/rt-call0"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

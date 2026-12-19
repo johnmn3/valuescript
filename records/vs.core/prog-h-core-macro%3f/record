@@ -3,7 +3,6 @@ name vs.core/prog-h-core-macro?
 source src/vs/core.vs
 span sha256:a38746b75ca53a5ee5a27b3082e9127dea9ab5a366d3d4ce8eab724b83bb81f5 278
 module fn fn.wasm sha256:9487bf1fb909417f5cd06554ff71561e41ab8585d12a7da7645671da9b5c6233 1416 kind=1
-module meta meta.wasm sha256:ca789305543f7a9222d367df0aa8211eec221781833dadbb800ad004d4219be7 667 kind=0
 leaf fn 0 " vs-core-macro-set"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -14,23 +13,9 @@ leaf fn 6 "vs.core/rt-cs-split"
 leaf fn 7 "vs.core/rt-var-set!"
 leaf fn 8 "vs.core/rt-setof"
 leaf fn 9 "vs.core/prog--contains?--2"
-leaf meta 0 "vs.core/prog-h-core-macro?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-core-macro?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-core-macro-names
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-map-has?"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

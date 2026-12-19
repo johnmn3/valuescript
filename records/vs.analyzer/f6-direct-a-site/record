@@ -3,7 +3,6 @@ name vs.analyzer/f6-direct-a-site
 source src/vs/analyzer.vs
 span sha256:c2c27c06b84f8765c7a707298fe0570eed7c48b12cdf2012d24f821c19a3700f 1374
 module fn fn.wasm sha256:7fd1d55fc7a780e24a9e474e8e35df3f231abdde3dcb71cdae1ff0132e613bf5 5945 kind=1
-module meta meta.wasm sha256:267cfe3e383658b9c81403f6c360691115ee7a0d336036d6a0625c5a010cc94d 683 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "vs.analyzer/rd-f1-norm"
@@ -26,21 +25,6 @@ leaf fn 18 "vs.analyzer/__vs-isNumberForm"
 leaf fn 19 "vs.analyzer/form-set?"
 leaf fn 20 "vs.macros/f6-reduced-scan"
 leaf fn 21 "F6-A off: RF / CFN not unit defns, INIT not simple, or a fn may make `reduced`"
-leaf meta 0 "vs.analyzer/f6-direct-a-site"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f6-direct-a-site"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01cx"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f6-direct-l3
 inline vs.analyzer/f6-direct-l4
 inline vs.analyzer/f6-direct-simple?
@@ -51,4 +35,4 @@ caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/f6-direct-a-site vs.analyzer/rd-f1-site vs.analyzer/f1-site vs.analyzer/f1-site0 vs.analyzer/f1-why? System/getenv
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

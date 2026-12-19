@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-served-long-if?
 source src/vs/jit_wasm.vs
 span sha256:ca8fe0ec9b5b213e5c267bc2a57a7e6b6a71e15fc6d694f1819c371a94f3c400 326
 module fn fn.wasm sha256:48e04886a6961d5673310a4b0d6f1abf599b2f785ff92ad7946df20b5e9eabe6 1938 kind=1
-module meta meta.wasm sha256:f6609648765da58e0cca011f6afb651647fb3f926ee8856566b51d057ce00530 691 kind=0
 leaf fn 0 "vs.jit-wasm/w5-f3-mask-memo"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -19,21 +18,6 @@ leaf fn 11 "vs.jit-wasm/uni-callee-name"
 leaf fn 12 "vs.interop/invoke"
 leaf fn 13 "vs.jit-wasm/w5-rung-mt"
 leaf fn 14 "vs.core/rt-lng-bits"
-leaf meta 0 "vs.jit-wasm/w5-served-long-if?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-served-long-if?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "\x01env"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-if-else
 inline vs.jit-wasm/ir-if-then
 inline vs.jit-wasm/w5-f3h?
@@ -41,4 +25,4 @@ type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-served-long-if? vs.jit-wasm/w5-f3h? vs.jit-wasm/w5-f3-bit? vs.jit-wasm/w5-f3-mask vs.jit-wasm/w5-f3-read-mask vs.jit-wasm/w5-f3-on-bit System/getenv
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

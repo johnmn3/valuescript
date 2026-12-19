@@ -1,10 +1,4 @@
-clojure.core/merge
-list
-vs.core/prog-h-def-meta!
 vs.core/prog-h-var-notify
 vs.core/prog-h-var-validate
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.core/rt-var-root!
 vs.macros/defn-core

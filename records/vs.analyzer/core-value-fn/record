@@ -3,7 +3,6 @@ name vs.analyzer/core-value-fn
 source src/vs/analyzer.vs
 span sha256:095d69e3a651ed0c035c2e55b9e346c3667bb9b458327b0cafde87396cc021d5 227
 module fn fn.wasm sha256:264d8590d92a172f8ac3f06e4c60d23d9315652c70dc4154b555a27016dd5e9b 2436 kind=1
-module meta meta.wasm sha256:fc26e134f8a9dc76959a56e9d144d974e8cf00c7f133d756939cc5479785b152 665 kind=0
 leaf fn 0 "print-method"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -14,21 +13,7 @@ leaf fn 6 "default-data-readers"
 leaf fn 7 "default-data-readers-map"
 leaf fn 8 "Inst"
 leaf fn 9 "inst-protocol"
-leaf meta 0 "vs.analyzer/core-value-fn"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01core-value-fn"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:or :nil :string]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

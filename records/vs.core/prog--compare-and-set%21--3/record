@@ -3,7 +3,6 @@ name vs.core/prog--compare-and-set!--3
 source src/vs/core.vs
 span sha256:742557dff61a241428e376e62ae4fa61f8db36ab7f88e66bc3647b1da1e167d9 331
 module fn fn.wasm sha256:c15d262e722a2fe3f2c992ba3e07adea81b94159f8ccd009a8fb597f73218651 1752 kind=1
-module meta meta.wasm sha256:d38e9ce59d95f87641985dfed9494f87b2caa20dc4eef0263477c0a4359c6cf0 708 kind=0
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "vs.core/-volatile?"
 leaf fn 2 "vs.core/rt-epoch-pin"
@@ -25,26 +24,10 @@ leaf fn 17 "vs.core/rt-scat"
 leaf fn 18 "vs.core/prog-h-throwable"
 leaf fn 19 "throw-error"
 leaf fn 20 "vs.core/rt-call3"
-leaf meta 0 "vs.core/prog--compare-and-set!--3"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--compare-and-set!--3"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01old"
-leaf meta 11 "\x01new"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/-atom-or-volatile?
 inline vs.core/prog-h-iatom-cas
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-struct-get"]] [:any [:no-summary "vs.core/rt-nil"]] [:any [:no-summary "vs.core/rt-ssub"]]] [:any [:no-summary "vs.core/rt-rethrow"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

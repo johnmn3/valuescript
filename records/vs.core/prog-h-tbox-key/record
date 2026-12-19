@@ -3,28 +3,12 @@ name vs.core/prog-h-tbox-key
 source src/vs/core.vs
 span sha256:da2a70079cd68e115a10642b829f2015cf2d7aa67e5a2de3da3ca6ff96f0ce68 122
 module fn fn.wasm sha256:07066a393e4b7824957c3d0108b8728b7b9eaa577d006462b093b1409a15a417 411 kind=1
-module meta meta.wasm sha256:5ff3814248a0e287fd4084ea4372abe3aeb8f58b239e72bfa26581fba9ad41f4 675 kind=0
 leaf fn 0 " vs-tbox "
 leaf fn 1 "vs.core/prog-h-str1"
 leaf fn 2 "vs.core/rt-scat"
 leaf fn 3 "/"
-leaf meta 0 "vs.core/prog-h-tbox-key"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-tbox-key"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01fid"
-leaf meta 10 "\x01nm"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:any :call-any] t0] [:any [:no-summary "vs.core/rt-scat"]]]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

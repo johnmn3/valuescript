@@ -3,25 +3,10 @@ name vs.analyzer/dialect-directive?
 source src/vs/analyzer.vs
 span sha256:d2f46662f02f4bd6d7e5e68a14b2a4e052276adeaec7b441a4170e3398e27112 138
 module fn fn.wasm sha256:8f2deabdee7a99224e0cc5756ea0484beb267ad6edcafb6db96ab527b66a0ffd 761 kind=1
-module meta meta.wasm sha256:8f389f5df760e64423bd3e337ac2e1eed396660560a46424acc88b75b1cc9d96 677 kind=0
 leaf fn 0 "--vs-dialect"
 leaf fn 1 "vs.core/num-equals"
-leaf meta 0 "vs.analyzer/dialect-directive?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01dialect-directive?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01head"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:or :boolean :nil]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

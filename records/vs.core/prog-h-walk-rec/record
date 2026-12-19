@@ -3,27 +3,9 @@ name vs.core/prog-h-walk-rec
 source src/vs/core.vs
 span sha256:5b63928baef430ce28d0e192dcea0ec7958bffd659dc6f5d5618a2ff8e5dba29 220
 module fn fn.wasm sha256:2d00a53842da3726c08f837e6b1cb643e31ed96c6579996c7c03675cbc6c54b8 553 kind=1
-module meta meta.wasm sha256:ec8e15defccac1de3a8d6505fb5e1acd13c3b0fa96f9e9edcaa63b50005b4b85 705 kind=0
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-walk-kids"
 leaf fn 2 "vs.core/prog-h-walk-node"
-leaf meta 0 "vs.core/prog-h-walk-rec"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-walk-rec"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01post"
-leaf meta 10 "\x01mode"
-leaf meta 11 "\x01f"
-leaf meta 12 "\x01form"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :boolean :nil] t0 [:any :recursive-type] [:any :call-any]] [:any [:no-summary "vs.core/rt-call1"]]]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
 caps-path wasi:cli/stderr vs.core/prog-h-walk-rec vs.core/prog-h-walk-node vs.core/rt-write
@@ -31,4 +13,4 @@ caps-path wasi:cli/stdout vs.core/prog-h-walk-rec vs.core/prog-h-walk-node vs.co
 caps-path wasi:io/streams vs.core/prog-h-walk-rec vs.core/prog-h-walk-node vs.core/rt-write
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

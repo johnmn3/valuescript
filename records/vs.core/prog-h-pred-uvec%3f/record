@@ -3,7 +3,6 @@ name vs.core/prog-h-pred-uvec?
 source src/vs/core.vs
 span sha256:7c4e6c84affb5c0f7ebda4f912ec75debd52405833fb9676607ca72a36de8525 90
 module fn fn.wasm sha256:04f6dd7d0b6ff04aab26b4df16b3514b46df8bf6d59cb0b297bb9735bc7fb6b0 1578 kind=1
-module meta meta.wasm sha256:ed957eb0375d9e142b06f87ccd2183eef0d3b2f98a01ab2b726f428290ebf986 664 kind=0
 leaf fn 0 "vs.core/line-view?"
 leaf fn 1 "vs.core/prog-h-tuple?"
 leaf fn 2 "vs.core/rt-kvec?"
@@ -13,22 +12,8 @@ leaf fn 5 "vs.core/rt-seqview?"
 leaf fn 6 "vs.core/rt-arr-kind"
 leaf fn 7 "vs.core/rt-lng-bits"
 leaf fn 8 "vs.core/num-equals"
-leaf meta 0 "vs.core/prog-h-pred-uvec?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-pred-uvec?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-pred-vec?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,27 +3,12 @@ name vs.jit-wasm/w6-string-literal?
 source src/vs/jit_wasm.vs
 span sha256:e5f47582fda297cd41c53b5b7a3f092782803330c990b617df618a2efdc73830 140
 module fn fn.wasm sha256:ab9dcabfd5ec7aa66a6ba8a9a2d0099ca4d4139f51595abf0e893e4f9588cb50 1661 kind=1
-module meta meta.wasm sha256:cbae1c228b6a4deda3ada8543e448c05a67fc0968ae2fc07d14a7a9844430543 677 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "kind"
 leaf fn 2 "vs.jit-wasm/ir-get"
 leaf fn 3 "vs.core/rt-lng-bits"
-leaf meta 0 "vs.jit-wasm/w6-string-literal?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w6-string-literal?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/ir-lit-kind
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

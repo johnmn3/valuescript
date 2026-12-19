@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:b7dfd3e8672344e4da8d668502538659d6d62d31d180fcd08b09708e0795486f 581
 module fn fn.wasm sha256:8746a4c257cde8bfb1d8a5dc57344fb0d94773c276edebf3ebef9c8602b43ec6 429 kind=1
 module clo-2d1c3a294986295e clo-2d1c3a294986295e.wasm sha256:8a696ea7965d3abe1b063bbc3590c4b6448f0df903c756c7485a1f82cbd747ae 2968 kind=1 cid=clo-2d1c3a294986295e capc=2 argc=0
-module meta meta.wasm sha256:8bb419f688ef8d087793d23a5d394f3d711c07c0194e5f33e7f4d44201548058 677 kind=0
 leaf fn 0 "clo-2d1c3a294986295e"
 leaf fn 1 "vs.core/lazy-seq*"
 leaf clo-2d1c3a294986295e 0 "vs.core/rt-vcount"
@@ -29,21 +28,6 @@ leaf clo-2d1c3a294986295e 18 "vs.core/prog-h-hof-apply-eager"
 leaf clo-2d1c3a294986295e 19 "vs.core/prog-h-hof-lzmapn"
 leaf clo-2d1c3a294986295e 20 "vs.core/frame-create"
 leaf clo-2d1c3a294986295e 21 "vs.core/num-lt"
-leaf meta 0 "vs.core/prog-h-hof-lzmapn"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-hof-lzmapn"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01cs"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-cell
 inline vs.core/prog-h-hof-apply
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-vec0"]]] [:any [:no-summary "vs.core/frame-create"]]]]
@@ -53,4 +37,4 @@ caps-path wasi:cli/stdout vs.core/prog-h-hof-lzmapn vs.core/prog-h-hof-apply vs.
 caps-path wasi:io/streams vs.core/prog-h-hof-lzmapn vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

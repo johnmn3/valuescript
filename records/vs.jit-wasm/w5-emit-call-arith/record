@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-emit-call-arith
 source src/vs/jit_wasm.vs
 span sha256:163108b75964c2725d0568249ef1ea1434aa8d05c248d661229c4b814debb5b8 12564
 module fn fn.wasm sha256:6227c529ca3247dbcb2a22cec7add53f37ca7c661fbaf0acac2251e3db9aa87e 62231 kind=1
-module meta meta.wasm sha256:214dc5e0ba6907770556499ca8ba888dd8b74a09df61a686720499caefc99f6c 732 kind=0
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -76,24 +75,6 @@ leaf fn 68 "vs.jit-wasm/emit-gap"
 leaf fn 69 "quote-finite?"
 leaf fn 70 "vs.jit.wasm-builder/f64-eq"
 leaf fn 71 "vs.jit-wasm/w5-emit-call-eq"
-leaf meta 0 "vs.jit-wasm/w5-emit-call-arith"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-call-arith"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01env"
-leaf meta 12 "\x01name"
-leaf meta 13 "\x01cn"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/w5-arith?
@@ -109,4 +90,4 @@ caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-emit-call-arith vs.jit-wasm/w5-emit-num-f64 vs.jit-wasm/w5-raw-read? vs.jit-wasm/w5-f3j? vs.jit-wasm/w5-f3-bit? vs.jit-wasm/w5-f3-mask vs.jit-wasm/w5-f3-read-mask vs.jit-wasm/w5-f3-on-bit System/getenv
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

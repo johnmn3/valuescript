@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-edn-delimited
 source src/vs/core.vs
 span sha256:6fdddebe8a4b196ec5fe773a3e2c22951bd57972244bcc24e5d7e92963bc355e 366
-module fn fn.wasm sha256:96bc815f35e826d88893f1b98066f3f975b324a9028d80ddafebdbae07cbce82 1878 kind=1
+module fn fn.wasm sha256:acc67d09100e9e2af87fe3fb4f5081549c283f32239448618635d644497e1ab6 1732 kind=1
 leaf fn 0 "vs.core/rt-accnew"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/prog-h-edn-read"
@@ -14,8 +14,7 @@ leaf fn 7 "vs.core/rt-vconj-lin"
 leaf fn 8 "vs.core/rt-accpush"
 inline vs.core/prog--vector--2
 type 1 [:all [t0 t1 t2 t3] [[:Get t1 [:key :default] t2] [:Get t1 [:key :readers] t3]] [:fn [[t0 :nil t1 :long] [:any :recursive-type]]]]
-typed 0 any,any,any,long>any fn$t0
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

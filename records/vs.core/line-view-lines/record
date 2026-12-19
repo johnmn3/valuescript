@@ -3,7 +3,6 @@ name vs.core/line-view-lines
 source src/vs/core.vs
 span sha256:c8625f3f9dc9ff6b8216970028c47a99f9add21d58814f81064b4f75fbc2bcd1 44
 module fn fn.wasm sha256:2694c7139e18fcb51a960f490521136ef185e446edd6cd27300a3f14c8f3ccec 1133 kind=1
-module meta meta.wasm sha256:4b4f7c5ec91d21046a64c664ff6c2c640f48a710b0a39eb7eaf0156f13038a2f 660 kind=0
 leaf fn 0 "vs.core/line-view-count"
 leaf fn 1 "vs.core/rt-accnew"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -12,23 +11,9 @@ leaf fn 4 "vs.core/line-view-nth-d"
 leaf fn 5 "vs.core/rt-accpush"
 leaf fn 6 "vs.core/rt-accvec"
 leaf fn 7 "vs.core/num-lt"
-leaf meta 0 "vs.core/line-view-lines"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01line-view-lines"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/line-view-vec
 type 1 [:fn [[[:any :recursive-type]] [:any [:no-summary "vs.core/rt-accvec"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:b64e890d792de5c99451de0a94174711315ddd59751651d2cfdd0b5c7a082a20 589
 module fn fn.wasm sha256:1b5e2d59e2eebf003171d2b873b6567dff684dd73b826c9fc8950b3d63b749f3 3048 kind=1
 module clo-ec98fe47cebe9373 clo-ec98fe47cebe9373.wasm sha256:ebddebb58e1434739977fc469cacda6ebb004ae0443f04f7853b50a37c2cce2a 358 kind=1 cid=clo-ec98fe47cebe9373 capc=0 argc=3
-module meta meta.wasm sha256:97658669c2cc0306fe005cb8f949f22c23f2eda4d0b66f5feca8c38bde0a72ec 679 kind=0
 leaf fn 0 "vs.core/rt-kw?"
 leaf fn 1 "vs.core/rt-sym?"
 leaf fn 2 "vs.core/prog--namespace--1"
@@ -42,21 +41,6 @@ leaf fn 33 "update-in"
 leaf fn 34 "vs.core/prog-h-state-commit-loop!"
 leaf fn 35 "vs.core/prog-h-state-swap-loop!"
 leaf clo-ec98fe47cebe9373 0 "vs.core/prog--derive--3"
-leaf meta 0 "vs.core/prog--derive--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--derive--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01tag"
-leaf meta 10 "\x01parent"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--swap!--4
 inline vs.core/prog-h-assert-fail
 inline vs.core/prog-h-hier-atom
@@ -69,4 +53,4 @@ caps-path wasi:cli/stdout vs.core/prog--derive--2 vs.core/prog--swap!--4 vs.core
 caps-path wasi:io/streams vs.core/prog--derive--2 vs.core/prog--swap!--4 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

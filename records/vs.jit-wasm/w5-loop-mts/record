@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-loop-mts
 source src/vs/jit_wasm.vs
 span sha256:a7310fd261bb0e090cdb42a67813e670db8df51249e11c5b2c8f8285a3e1e677 1006
 module fn fn.wasm sha256:3c0cad392aba17792ebcb3bddae12eb3f1a2af6b31ad12bcc3c8f0f977f4eae0 18286 kind=1
-module meta meta.wasm sha256:6bf754bfd63be08f173997c0d3776f98219c842a7487b2a3033de2f32a7b3bb4 677 kind=0
 leaf fn 0 "bindings"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/ir-count"
@@ -36,21 +35,6 @@ leaf fn 28 "vs.jit-wasm/w5-loop-env"
 leaf fn 29 "vs.core/num-mul"
 leaf fn 30 "vs.core/num-add"
 leaf fn 31 "vs.jit-wasm/w5-same-types?"
-leaf meta 0 "vs.jit-wasm/w5-loop-mts"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-loop-mts"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "\x01env"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/-vempty
 inline vs.jit-wasm/-vnth
@@ -63,4 +47,4 @@ type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] [:any [:no-summary "vs
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

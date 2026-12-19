@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-emit-self-call
 source src/vs/jit_wasm.vs
 span sha256:8e0c99f70becd605561d6c76673ec251c83fa63bb97f02ab89d511c70c1533b5 2021
 module fn fn.wasm sha256:6e2bab1255b384b438e93c27c2a653bf81940424c02103822c1108b2c0ba3350 7211 kind=1
-module meta meta.wasm sha256:289f78e6f7a97830bfd54af54053ea9e8dd226dd4621fbcf6fd2e2ad9d486ef0 702 kind=0
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.core/num-equals"
@@ -31,22 +30,6 @@ leaf fn 23 "identical?"
 leaf fn 24 "vs.jit-wasm/w5-typed-self-fits?"
 leaf fn 25 "vs.jit-wasm/w5-typed-park"
 leaf fn 26 "vs.jit-wasm/w5-emit-typed-self-call"
-leaf meta 0 "vs.jit-wasm/w5-emit-self-call"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-self-call"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01env"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/call-self-slot
 inline vs.jit-wasm/ir-call-argc
@@ -56,4 +39,4 @@ type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-emit-self-call vs.jit-wasm/w5-typed-self-fits? vs.jit-wasm/w5-rung-mt vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,7 +3,6 @@ name vs.analyzer/ty-vset-into
 source src/vs/analyzer.vs
 span sha256:d7aa1a401f1eb389269b96b20bc077e3ce89e54e41fcc61d6ebab78587a1f5e4 964
 module fn fn.wasm sha256:ff56eef43cf2a1d63d7dbe303a8ebe8b12567fbafb577c3f684b3c22239a3029 7127 kind=1
-module meta meta.wasm sha256:04ab6992361655a4e7c5e55aba34c114c09dee5ce7db8726e6fe3ba77627f19b 674 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "string?"
 leaf fn 2 "charCodeAt"
@@ -23,25 +22,10 @@ leaf fn 15 ":struct"
 leaf fn 16 ":key"
 leaf fn 17 ":Arith"
 leaf fn 18 ":Call"
-leaf meta 0 "vs.analyzer/ty-vset-into"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-vset-into"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01t"
-leaf meta 10 "\x01m"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-vset-from
 type 1 [:fn [[:none :none] :none]]
 link drop-hc   # a module calls the interop imports h.c0-2: a pair link keeps the template's member
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

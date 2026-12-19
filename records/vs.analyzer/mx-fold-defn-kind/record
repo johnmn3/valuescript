@@ -3,7 +3,6 @@ name vs.analyzer/mx-fold-defn-kind
 source src/vs/analyzer.vs
 span sha256:313515d40535a4cfdcea1395b821e0ad41624f96ea15762dda224c8e037de9a1 411
 module fn fn.wasm sha256:8a1a8e18715942c4eedb46c156b1cacfd6485b8b093e1098b55ad04ed414a730 1921 kind=1
-module meta meta.wasm sha256:7e394ef0af7e88a3b8ce117683764b8c90447ca05f58a2daca4bb42cda507f65 685 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
@@ -13,24 +12,9 @@ leaf fn 5 "defn-"
 leaf fn 6 "vs.analyzer-scope/nsc-resolve-alias"
 leaf fn 7 "clojure.core"
 leaf fn 8 "cljs.core"
-leaf meta 0 "vs.analyzer/mx-fold-defn-kind"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01mx-fold-defn-kind"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01ns"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/mx-core-ns?
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "reader-symbol-name"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

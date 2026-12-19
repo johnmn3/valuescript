@@ -3,7 +3,6 @@ name vs.analyzer/ty-pred-of
 source src/vs/analyzer.vs
 span sha256:4ff5eb21a7f246ce92ac1a789837f66ce929eece271ca459de661df9c8ea2600 1924
 module fn fn.wasm sha256:96154ae67f6e8835f40850fda72e52a1fa3a17d2c9d00697b3d979b47bf9b9c2 12169 kind=1
-module meta meta.wasm sha256:32fe538c1dd426097620af7962a22b3816d9a20279e7b320837d7f06842357fa 660 kind=0
 leaf fn 0 "vector?"
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
@@ -35,20 +34,6 @@ leaf fn 27 ":"
 leaf fn 28 ":Assoc"
 leaf fn 29 ":Call"
 leaf fn 30 "$str"
-leaf meta 0 "vs.analyzer/ty-pred-of"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-pred-of"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01raw"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-bad
 inline vs.analyzer/ty-bad?
 inline vs.analyzer/ty-drop
@@ -59,4 +44,4 @@ type 1 [:fn [[[:any [:no-instance :Seqable "[:tuple]"]]] [:vec [:any [:no-instan
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

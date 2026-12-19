@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-sc-need
 source src/vs/jit_wasm.vs
 span sha256:730dc8b858bbbb26feda087113ba189b22cb0d4ba148cb9fff9c46ba6d0d511a 860
 module fn fn.wasm sha256:d4c94d982d95c71219186d81d5b6e6f038fe26faa276361bb009f65684b3704e 5312 kind=1
-module meta meta.wasm sha256:2c90b398dd80899aec37aecf80e5482f2ece611237439839715d65e4fc906846 661 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "bindings"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -19,20 +18,6 @@ leaf fn 11 "vs.jit-wasm/-u5-core-name"
 leaf fn 12 "vs.jit-wasm/w5-lazy-ctor-name?"
 leaf fn 13 "args"
 leaf fn 14 "vs.jit-wasm/w5-sc-need-kids"
-leaf meta 0 "vs.jit-wasm/w5-sc-need"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-sc-need"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/bind-init
 inline vs.jit-wasm/ir-body
 inline vs.jit-wasm/nbinds
@@ -40,4 +25,4 @@ inline vs.jit-wasm/w5-lazy-arg-call?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :long]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

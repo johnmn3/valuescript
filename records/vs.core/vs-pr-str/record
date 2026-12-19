@@ -3,7 +3,6 @@ name vs.core/vs-pr-str
 source src/vs/core.vs
 span sha256:315a7f98bad565979124bbd80fe3e930e4b31c45c4255cf6384fff513f725b1d 2496
 module fn fn.wasm sha256:4b6d4727849ccaf4cfa0b3545aa22ba514e98810775f8d915a3b0abfba636928 9361 kind=1
-module meta meta.wasm sha256:2ed45c7c4a12f2d0b4bac50cb8a7627c4859ec43205a19e47ee2cd06c636ca5f 1039 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "vs.core/vector-count"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -46,26 +45,9 @@ leaf fn 38 " vs-struct-print"
 leaf fn 39 "vs.core/prog-h-struct-call"
 leaf fn 40 "vs.core/rt-nil?"
 leaf fn 41 "vs.core/coll-print-str-rest"
-leaf meta 0 "vs.core/vs-pr-str"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-pr-str"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "Clojure-style print-with-string. Slab-aware: type-byte switch\x0a   for HAMT / ArrayMap / Vec / Set / List with recursive sub-print,\x0a   over the eve read arms + the pure string-build primitives. A\x0a   non-Ref goes to `print-scalar`; a Ref of any other type (deftype,\x0a   slab-struct, \xe2\x80\xa6) to `coll-print-str-rest`, which prints\x0a   `#<Ref <off>>`."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01x"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/print-elems
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-ssub"]]] [:any [:no-summary "vs.core/__vs-strConcat"]]]]
 caps
 cons alloc
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

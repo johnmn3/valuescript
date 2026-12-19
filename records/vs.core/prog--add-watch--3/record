@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:bf18d0e4c528c9754a71278140613a3d359799b8bcecbb663f429fc4c29a2745 893
 module fn fn.wasm sha256:f7077f62c5f22086cb2e7547e9f52a749156d9899ee57b3260c40c4c04d713f8 933 kind=1
 module clo-86852395c369cdf7 clo-86852395c369cdf7.wasm sha256:9d5043fc0567b8974a048bedbb2206c893b1ed1fab2c37435114e22ff9a54a26 4722 kind=1 cid=clo-86852395c369cdf7 capc=0 argc=3
-module meta meta.wasm sha256:1102f84b6cb8b7b4de306ae308c0052f206b6b71a12810ea4acb30e369ec7e02 692 kind=0
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "vs.core/prog-h-var-add-watch"
 leaf fn 2 "vs.core/-volatile?"
@@ -37,22 +36,6 @@ leaf clo-86852395c369cdf7 16 "vs.core/rt-seqat"
 leaf clo-86852395c369cdf7 17 "vs.core/num-equals"
 leaf clo-86852395c369cdf7 18 "vs.core/num-lt"
 leaf clo-86852395c369cdf7 19 "vs.core/rt-vconj"
-leaf meta 0 "vs.core/prog--add-watch--3"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--add-watch--3"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01key"
-leaf meta 11 "\x01f"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-iref-check
 inline vs.core/prog-h-pred-vec?
 inline vs.core/prog-h-state-order-has?
@@ -63,4 +46,4 @@ caps-path wasi:cli/stdout vs.core/prog--add-watch--3 vs.core/prog-h-atom-meta-sw
 caps-path wasi:io/streams vs.core/prog--add-watch--3 vs.core/prog-h-atom-meta-swap! vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

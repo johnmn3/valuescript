@@ -3,7 +3,6 @@ name vs.core/prog--stream--0
 source src/vs/core.vs
 span sha256:091bc9f257db44557e16e9af570ee9e5677fbfa203def10c26269597817678a6 210
 module fn fn.wasm sha256:e2920223391d38736a1b2cac34c90a57f1994ccb2c3ea385a2e57cf1d60b457d 582 kind=1
-module meta meta.wasm sha256:aba247bf0273d4a33e094304603a87ea3ca0bc4b5286f1e98f53cbde4de99ddb 644 kind=0
 leaf fn 0 "vs.core/rt-map0"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "vs.thread/Stream"
@@ -14,22 +13,9 @@ leaf fn 6 "\x02:closed"
 leaf fn 7 "\x02:takers"
 leaf fn 8 "\x02:putters"
 leaf fn 9 "vs.core/rt-atom-new"
-leaf meta 0 "vs.core/prog--stream--0"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--stream--0"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-stream-state
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-passoc"]]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

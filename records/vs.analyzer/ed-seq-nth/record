@@ -3,7 +3,6 @@ name vs.analyzer/ed-seq-nth
 source src/vs/analyzer.vs
 span sha256:bc1f59373f46df95ab6b77872d7b88707fcb18453015d0fe7fcdc30a3da988d7 1992
 module fn fn.wasm sha256:960298b6dcf9c39f766825e89a6e702f58825e7503bc8707888f4f8b1b2887d7 6524 kind=1
-module meta meta.wasm sha256:e34d411f263d2238115d0ab04a3534b24a6a5c3098cb82323bf03ba6c2543336 693 kind=0
 leaf fn 0 "vec__"
 leaf fn 1 "str"
 leaf fn 2 "vs.analyzer/reader-symbol"
@@ -28,24 +27,8 @@ leaf fn 20 "as"
 leaf fn 21 "nth"
 leaf fn 22 "vs.analyzer/accumulator-4"
 leaf fn 23 "vs.core/num-add"
-leaf meta 0 "vs.analyzer/ed-seq-nth"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ed-seq-nth"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01binding"
-leaf meta 10 "\x01expr"
-leaf meta 11 "\x01ctr"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[:string [:any [:no-summary "vs.analyzer/reader-symbol"]] :string] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

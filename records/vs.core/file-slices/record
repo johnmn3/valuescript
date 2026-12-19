@@ -5,7 +5,6 @@ span sha256:4b17fecf6137be6ea0e0aff1d93b19acbc67adcbdfbbd187bcf27670fe8a8712 193
 module fn fn.wasm sha256:8738dc1956ae113033636091df24ee2deab89b69ce0159ab2c8db06620cf7d2c 1100 kind=1
 module clo-acce963e6a9c8c50 clo-acce963e6a9c8c50.wasm sha256:0a1205cfdc6b7172344a9932f5521ca7ebe4c24bc653bca5cd738e651d112bea 9368 kind=1 cid=clo-acce963e6a9c8c50 capc=4 argc=0
 module clo-aa10acbb30ad6691 clo-aa10acbb30ad6691.wasm sha256:847da22d77f3c82165644757dee0afa8be7573356a5629619172851bf0cc14ea 341 kind=1 cid=clo-aa10acbb30ad6691 capc=1 argc=0
-module meta meta.wasm sha256:46ea4d0c6820cb736b4b3058af5fab12b790b7d907961c8adcd0e075f7b6cf8a 668 kind=0
 leaf fn 0 "vs.core/rt-struct-get"
 leaf fn 1 "vs.core/prog--nth--2"
 leaf fn 2 "identity"
@@ -49,21 +48,6 @@ leaf clo-acce963e6a9c8c50 28 "vs.core/rt-vconj-lin"
 leaf clo-acce963e6a9c8c50 29 "vs.core/num-equals"
 leaf clo-acce963e6a9c8c50 30 "vs.core/file-stamp-of-fd"
 leaf clo-aa10acbb30ad6691 0 "wasi/close"
-leaf meta 0 "vs.core/file-slices"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01file-slices"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01range"
-leaf meta 10 "\x01k"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/file-range-size
 inline vs.core/fr-restamp!
 inline vs.core/prog--max--2
@@ -77,4 +61,4 @@ caps-path wasi:filesystem/preopens vs.core/file-slices vs.core/fr-open-stamped w
 caps-path wasi:filesystem/types vs.core/file-slices vs.core/fr-open-stamped wasi/open
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

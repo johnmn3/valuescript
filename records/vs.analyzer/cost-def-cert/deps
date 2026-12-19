@@ -1,6 +1,4 @@
-clojure.core/merge
 deref
-list
 nil?
 reset!
 vs.analyzer-scope/nsc-meta
@@ -11,9 +9,5 @@ vs.analyzer/reader-symbol-meta-form
 vs.analyzer/ty-def-seq
 vs.analyzer/ty-memo
 vs.core/num-add
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.cost.infer/analyzer-certificate
 vs.macros/defn-core

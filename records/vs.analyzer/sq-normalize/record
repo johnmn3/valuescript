@@ -3,7 +3,6 @@ name vs.analyzer/sq-normalize
 source src/vs/analyzer.vs
 span sha256:59d8c48d29da1759f165c7f47f56b3b59ff8ebdd08c026d5601f9f0a2b3fdc95 395
 module fn fn.wasm sha256:3ab437ffc01a1e5369b37de84d46fe4aa19f0763f53ed0727526d2841069b63b 2255 kind=1
-module meta meta.wasm sha256:1fb147f4949d3a3fb1297fde67214235957df9a38a6a75a4f79a44b845581794 675 kind=0
 leaf fn 0 "vs.analyzer/sq-has?"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.core/num-equals"
@@ -17,25 +16,10 @@ leaf fn 9 "vs.analyzer/make-list"
 leaf fn 10 "vs.analyzer/make-vector"
 leaf fn 11 "vs.reader-host/makeMap"
 leaf fn 12 "vs.reader-host/makeSet"
-leaf meta 0 "vs.analyzer/sq-normalize"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01sq-normalize"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01ns"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/reader-map
 inline vs.analyzer/sq-nested?
 type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0] [:any [:no-summary "form-nth"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

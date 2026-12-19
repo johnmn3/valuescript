@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-lngbox-test
 source src/vs/jit_wasm.vs
 span sha256:81748d88a42f8547055365296bd0f67282c3afb0092ebc387776541239b90366 2253
-module fn fn.wasm sha256:efb7ca418283fcd764c91e0c37b86a8c708551ffa6fb5333e67aef13cb49a08e 2773 kind=1
+module fn fn.wasm sha256:07de7c29a1380a804f41a02c6e396c214327c9d125fa06bad335653929ecbc6d 1795 kind=1
 leaf fn 0 "vs.jit.wasm-builder/local-get"
 leaf fn 1 "vs.jit.wasm-builder/i32-const-int"
 leaf fn 2 "vs.jit.wasm-builder/i32-ge-u"
@@ -23,8 +23,7 @@ leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-end"
 inline vs.jit-wasm/w5-emit-pow2
 inline vs.jit-wasm/w5-i64-const
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0] [] [:fn [[t0 :long] :keyword]]]
-typed 0 any,long>any fn$t0
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-end"]]]]]
 caps
-layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+layout none
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

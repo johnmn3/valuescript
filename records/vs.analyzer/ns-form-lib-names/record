@@ -3,7 +3,6 @@ name vs.analyzer/ns-form-lib-names
 source src/vs/analyzer.vs
 span sha256:83eba0dfb1f62298c4f204ee6a6f1f9e198595cc2a5ca793cd17b2891cede1dd 1713
 module fn fn.wasm sha256:b7ab368678c43a313d2eefd0a2fede7ce39d008516249e9823e26fd2e3d0032a 4015 kind=1
-module meta meta.wasm sha256:5415ef64ce753485c7af9cc5b8b61c95132951669c4705eb1c3888c470694752 675 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/rt-scope-open-mark"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -17,22 +16,8 @@ leaf fn 9 "vs.core/num-lt"
 leaf fn 10 "vs.analyzer-scope/ns-qual-name"
 leaf fn 11 "conj"
 leaf fn 12 "require"
-leaf meta 0 "vs.analyzer/ns-form-lib-names"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ns-form-lib-names"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0] [] [:fn [[t0] [:vec [:any [:no-summary "reader-symbol-name"]]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:vec [:any [:no-summary "vs.analyzer-scope/ns-qual-name"]]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

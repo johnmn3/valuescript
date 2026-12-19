@@ -3,22 +3,8 @@ name vs.core/prog--run-loop!--0
 source src/vs/core.vs
 span sha256:89c157766b0a21c13008b8059201007f9b980a8e41bb318b65623e2f8215f87d 58
 module fn fn.wasm sha256:41c2c450a4f0472f30bbe80a693beaaf127ef6130f54279acc9b202d8f499a6f 371 kind=1
-module meta meta.wasm sha256:331929fb79880d840d422c1f0f56e2a277eb7986b93738fb3c25fc57d3d16872 650 kind=0
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/task-loop!"
-leaf meta 0 "vs.core/prog--run-loop!--0"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--run-loop!--0"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-nil"]]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:clocks/monotonic-clock wasi:clocks/wall-clock wasi:io/poll wasi:io/streams
 caps-path wasi:cli/stderr vs.core/prog--run-loop!--0 vs.core/task-loop! vs.core/task-run-micro! vs.core/task-run! vs.core/task-report vs.core/rt-write
@@ -29,4 +15,4 @@ caps-path wasi:io/poll vs.core/prog--run-loop!--0 vs.core/task-loop! vs.core/tas
 caps-path wasi:io/streams vs.core/prog--run-loop!--0 vs.core/task-loop! vs.core/task-run-micro! vs.core/task-run! vs.core/task-report vs.core/rt-write
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

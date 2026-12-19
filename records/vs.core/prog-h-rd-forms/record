@@ -5,7 +5,6 @@ span sha256:4085a0cbae512ae208d11ded14deb6e9548aebefdc637a3ad14eaba235dc5fcb 237
 module fn fn.wasm sha256:b02a6731a65cc93c0ea3259542bb33fe283e656278400bedb8555ac0cf67fa24 528 kind=1
 module clo-4249c6c3aa76cde6 clo-4249c6c3aa76cde6.wasm sha256:0bc0f45b49e0c04dd7ac4b4b250ebf76b106f7c239f84f2acfed9f718f2554a0 374 kind=1 cid=clo-4249c6c3aa76cde6 capc=1 argc=0
 module clo-6ce51bc2ec384b92 clo-6ce51bc2ec384b92.wasm sha256:9f95328a8bd54d48869a2c315d887844441a2f1a33a7bd0576cff746e197c270 375 kind=1 cid=clo-6ce51bc2ec384b92 capc=0 argc=0
-module meta meta.wasm sha256:76aae5ae784e9d78e4c92cc6cf5f3713bfd21bb365340173e738334093d199a5 688 kind=0
 leaf fn 0 "vs.reader/set-read-mode!"
 leaf fn 1 "clo-4249c6c3aa76cde6"
 leaf fn 2 "vs.core/rt-nil"
@@ -13,24 +12,8 @@ leaf fn 3 "clo-6ce51bc2ec384b92"
 leaf fn 4 "vs.core/prog--try-runtime"
 leaf clo-4249c6c3aa76cde6 0 "vs.reader/read-string-all"
 leaf clo-6ce51bc2ec384b92 0 "vs.reader/set-read-mode!"
-leaf meta 0 "vs.core/prog-h-rd-forms"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-rd-forms"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "\x01mode"
-leaf meta 11 "\x01fs"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0] [] [:fn [[t0 :nil :nil] [:any [:no-summary "vs.core/rt-rethrow"]]]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-rethrow"]]]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

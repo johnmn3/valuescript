@@ -3,7 +3,6 @@ name vs.macros/auto-walk-form
 source src/vs/macros.vs
 span sha256:9ccd6b84858ff0f9c6de68f207016570df6839c7268eaf342f433b0409a3064d 361
 module fn fn.wasm sha256:1c82968c83dab3d994af4d94e4b97b155a25ae262e0a382ae280425504c00e2c 2279 kind=1
-module meta meta.wasm sha256:f6046eab7650b40480fc4ca75bbe0611307a69074d7912795e5ba72570a75c8d 685 kind=0
 leaf fn 0 "vs.macros/-defined?"
 leaf fn 1 "fn?"
 leaf fn 2 "vs.form-runtime/isNumberForm"
@@ -14,25 +13,10 @@ leaf fn 6 "vs.macros/-auto-walk-range"
 leaf fn 7 "vs.macros/-re-tag"
 leaf fn 8 "vs.form-runtime/isList"
 leaf fn 9 "vs.macros/auto-walk-list"
-leaf meta 0 "vs.macros/auto-walk-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01auto-walk-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01parallel?"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-js-obj?
 inline vs.macros/-val-eq
 type 1 [:fn [[[:any [:interop "undefined"]] :boolean] [:any [:interop "undefined"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

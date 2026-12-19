@@ -3,7 +3,6 @@ name vs.analyzer/ns-op-form
 source src/vs/analyzer.vs
 span sha256:c0813a2e46b593595ae205f4d3c66e67e035780850ed5640bdd05ba6767bdef4 2747
 module fn fn.wasm sha256:34bd4e34f7dff1770332816cf647f09d6cb561d4fbb4e88e512ba020e691d918 14918 kind=1
-module meta meta.wasm sha256:d66f8dc92e95be0caec4b51592fad343700ad16158419bbfccfc9867169bef5e 703 kind=0
 leaf fn 0 "vs.analyzer-scope/sc-parent"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.core/num-gt"
@@ -52,23 +51,6 @@ leaf fn 44 "vs.analyzer-scope/name-list"
 leaf fn 45 "exclude"
 leaf fn 46 "refer-clojure"
 leaf fn 47 "vs.analyzer/ns-op-require"
-leaf meta 0 "vs.analyzer/ns-op-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ns-op-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01op"
-leaf meta 10 "\x01form"
-leaf meta 11 "\x01scope"
-leaf meta 12 "\x01ns"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/ns-loaded?
 inline vs.analyzer/ns-op-throw
@@ -76,4 +58,4 @@ type 1 [:all [t0 t1 t2] [] [:fn [[:string t0 t1 t2] [:any [:no-summary "vs.analy
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

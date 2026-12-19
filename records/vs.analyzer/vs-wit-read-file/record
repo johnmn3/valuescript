@@ -3,28 +3,12 @@ name vs.analyzer/vs-wit-read-file
 source src/vs/analyzer.vs
 span sha256:46c2870282f32b92d91800df5f879090ec437bfdf4677817eb9185402706495a 274
 module fn fn.wasm sha256:033e4cbbd7c660022fe12e15d48410a8ee8180368ff3494b400aa29f971a1bfb 692 kind=1
-module meta meta.wasm sha256:735e6a6c40818447057d5b90e021641816f2cd01bb8323ea78b3552a4f14f160 686 kind=0
 leaf fn 0 "vs.analyzer/rt-slurp"
 leaf fn 1 ":require-wit "
 leaf fn 2 " \xe2\x80\x94 failed to read "
 leaf fn 3 " (looked from the source's directory and the working directory)"
 leaf fn 4 "str"
 leaf fn 5 "vs.reader/reader-error!"
-leaf meta 0 "vs.analyzer/vs-wit-read-file"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-wit-read-file"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01path"
-leaf meta 10 "\x01ns"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/vs-compile-error!
 type 1 [:fn [[:string :string] [:any [:no-summary "vs.reader/reader-error!"]]]]
 caps wasi:filesystem/preopens wasi:filesystem/types
@@ -34,4 +18,4 @@ caps-path wasi:filesystem/preopens vs.analyzer/vs-wit-read-file vs.analyzer/rt-s
 caps-path wasi:filesystem/types vs.analyzer/vs-wit-read-file vs.analyzer/rt-slurp
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

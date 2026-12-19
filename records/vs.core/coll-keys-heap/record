@@ -3,25 +3,10 @@ name vs.core/coll-keys-heap
 source src/vs/core.vs
 span sha256:ef033335832a11c7325daae61482470de6cf03f4af27391e57763f0cf81b8c95 64
 module fn fn.wasm sha256:c8c4c3e28ec99dbd494d9b12a13b39b67f8a13e714fa440b8cb18b31fb8f09ef 395 kind=1
-module meta meta.wasm sha256:62b53958d099758b3c6c3a337924f3d3378e4f8a773815fee318e6ee251aca26 661 kind=0
 leaf fn 0 "keys"
 leaf fn 1 "vs.core/coll-keys-vals-heap"
-leaf meta 0 "vs.core/coll-keys-heap"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01coll-keys-heap"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01coll"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :nil]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

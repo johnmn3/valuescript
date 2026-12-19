@@ -3,23 +3,8 @@ name vs.analyzer/accumulator-count
 source src/vs/analyzer.vs
 span sha256:afcd8066253c725de8bdc8809014ea7ab73c158a7ffd5d501f98fa3e2c8652a8 59
 module fn fn.wasm sha256:86e6cc0cbd095a0ef7cca59858f7498a797498972c11c285aad08b77ad9be969 586 kind=1
-module meta meta.wasm sha256:9c0ed5bbfb6dd9a60f5d867db25f9b9ca603d539049af52cd543e5c274db21d4 672 kind=0
 leaf fn 0 "form-count"
-leaf meta 0 "vs.analyzer/accumulator-count"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01accumulator-count"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :long]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

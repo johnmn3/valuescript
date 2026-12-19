@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:bed93c32ca9d0bb40e97d5604488da389ba4898f24346a3fd870e7c3a216b0b0 218
 module fn fn.wasm sha256:a99cfa1e0699a96f7ac7e6283f29935cb129e8f77731ea86ea0aa00adf2c2921 1693 kind=1
 module clo-b0a0c72591bcde53 clo-b0a0c72591bcde53.wasm sha256:b9a22338f0862437721b6f14f008175d70cf92b576c9f7464095ee5426bdcbb4 569 kind=1 cid=clo-b0a0c72591bcde53 capc=3 argc=1
-module meta meta.wasm sha256:25dfeee9a589b0add2870630af4548d58955bfa82a6185d042b096906539a010 690 kind=0
 leaf fn 0 "vs.core/rt-call2"
 leaf fn 1 "vs.core/rt-truthy?"
 leaf fn 2 "vs.core/prog--seq"
@@ -31,22 +30,6 @@ leaf clo-b0a0c72591bcde53 1 "vs.core/rt-seqat"
 leaf clo-b0a0c72591bcde53 2 "vs.core/rt-sorted-compare"
 leaf clo-b0a0c72591bcde53 3 "vs.core/rt-call2"
 leaf clo-b0a0c72591bcde53 4 "vs.core/rt-truthy?"
-leaf meta 0 "vs.core/prog--subseq--3"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--subseq--3"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01sc"
-leaf meta 10 "\x01test"
-leaf meta 11 "\x01key"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--take-while--2
 inline vs.core/prog-h-sc-from
 inline vs.core/prog-h-sc-head
@@ -56,4 +39,4 @@ type 1 [:all [t0 t1] [] [:fn [[[:any :call-any] t0 t1] [:any [:no-summary "vs.co
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

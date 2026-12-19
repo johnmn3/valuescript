@@ -3,25 +3,7 @@ name vs.core/prog--swap-vals!--4
 source src/vs/core.vs
 span sha256:0178c0ba860f9d6c7980fea1f47aa4cd3195ed51e0e5559f1fcd94d771c4d915 77
 module fn fn.wasm sha256:54437ba1c99023b48a672e88378f6f0d48b98afdf26bec4fc461bee5822010f3 390 kind=1
-module meta meta.wasm sha256:664f415131ceed7118ae5bee2c9b03fb54ce0f9f7731de18b9cc4289cebb060e 704 kind=0
 leaf fn 0 "vs.core/prog-h-state-swap-loop!"
-leaf meta 0 "vs.core/prog--swap-vals!--4"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--swap-vals!--4"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01f"
-leaf meta 11 "\x01x"
-leaf meta 12 "\x01y"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-seqat"]] [:any [:no-summary "vs.core/rt-vslice"]] [:any [:no-summary "vs.core/rt-nil"]]] [:any [:no-summary "vs.core/rt-rethrow"]]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
 caps-path wasi:cli/stderr vs.core/prog--swap-vals!--4 vs.core/prog-h-state-swap-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
@@ -29,4 +11,4 @@ caps-path wasi:cli/stdout vs.core/prog--swap-vals!--4 vs.core/prog-h-state-swap-
 caps-path wasi:io/streams vs.core/prog--swap-vals!--4 vs.core/prog-h-state-swap-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

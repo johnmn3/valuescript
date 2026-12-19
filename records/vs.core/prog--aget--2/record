@@ -3,7 +3,6 @@ name vs.core/prog--aget--2
 source src/vs/core.vs
 span sha256:84382f060a3a0eb8e9d57d09dec38ccd9f1d316a40a8260299bd7b5a3042c967 352
 module fn fn.wasm sha256:4579a95a72c2a56040e56e58c1742c9c9e3f4741ff60c909cf5e2be90d256a61 1812 kind=1
-module meta meta.wasm sha256:20489d12b73281c8081f72f153f4c412cf5177d2e698487004ab8525be2dacfd 668 kind=0
 leaf fn 0 "vs.core/rt-aget-door"
 leaf fn 1 "vs.core/rt-map?"
 leaf fn 2 "vs.core/rt-nil"
@@ -12,22 +11,7 @@ leaf fn 4 "vs.core/rt-aget1"
 leaf fn 5 "vs.core/prog-h-aget-nil"
 leaf fn 6 "vs.core/num-ge"
 leaf fn 7 "vs.core/num-lt"
-leaf meta 0 "vs.core/prog--aget--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--aget--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01k"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Arith :sub :long [:or :nil t0] t1] [:Join [:or :nil t0] :long [:any [:no-summary "vs.core/rt-struct-shape"]]] [:Join t1 [:or :nil t0] t2]] [:fn [[[:any :call-any] [:or :nil t0]] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

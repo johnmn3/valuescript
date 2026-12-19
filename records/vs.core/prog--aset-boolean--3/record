@@ -3,28 +3,11 @@ name vs.core/prog--aset-boolean--3
 source src/vs/core.vs
 span sha256:3a316264990abf2dd167195cc4f9b5e55ae1b2d58319913c3c58dd9c163c2060 79
 module fn fn.wasm sha256:e7ae0dff5b920a4ec0e207e7c69787d1d8c4fcd98a7b03acd19ece4a5d02f1be 387 kind=1
-module meta meta.wasm sha256:e7b35a5ba9d8514bfe3c5b3ded69cd1ca5da53c25f3114a6333dd6ef332e965b 696 kind=0
 leaf fn 0 "vs.core/rt-truthy?"
 leaf fn 1 "vs.core/prog--aset--3"
-leaf meta 0 "vs.core/prog--aset-boolean--3"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--aset-boolean--3"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01i"
-leaf meta 11 "\x01v"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--boolean--1
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] t2]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

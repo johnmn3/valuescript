@@ -6,7 +6,6 @@ module fn fn.wasm sha256:877f461c8f70cea3dd6014b6f4465fac65772e05dad3fd1825d562c
 module clo-f474c46ea793606e clo-f474c46ea793606e.wasm sha256:bd828030887c1d5a51c65a858962277b67ffdc34f257a70e47a3482e0c16ce01 1327 kind=1 cid=clo-f474c46ea793606e capc=2 argc=0
 module clo-1923f9a9c864fb96 clo-1923f9a9c864fb96.wasm sha256:97b152b1d5453970c2ad6de9c2c1a82d06a084faff52bd9766efecb25b34d893 409 kind=1 cid=clo-1923f9a9c864fb96 capc=2 argc=1
 module clo-e22933e8158d7829 clo-e22933e8158d7829.wasm sha256:7ca482ce427d1743eeba814c76c563dc4b9cefde30fe17389193de3ef973351f 1530 kind=1 cid=clo-e22933e8158d7829 capc=2 argc=0
-module meta meta.wasm sha256:c5b43f2d0c5bc01a2466a94d10d50b60c4ee01cdea5b0c032ee2c543a8d26606 684 kind=0
 leaf fn 0 "clo-f474c46ea793606e"
 leaf fn 1 "vs.core/lazy-seq*"
 leaf clo-f474c46ea793606e 0 "vs.core/prog--seq"
@@ -28,21 +27,6 @@ leaf clo-e22933e8158d7829 0 "vs.core/prog--seq"
 leaf clo-e22933e8158d7829 1 "vs.core/rt-nil?"
 leaf clo-e22933e8158d7829 2 "vs.core/prog--next"
 leaf clo-e22933e8158d7829 3 "vs.core/prog--rest"
-leaf meta 0 "vs.core/prog--partition-by--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--partition-by--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01c"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-cell
 inline vs.core/prog-h-lzdropstep
 inline vs.core/prog-h-pbcount
@@ -50,4 +34,4 @@ type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/fra
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

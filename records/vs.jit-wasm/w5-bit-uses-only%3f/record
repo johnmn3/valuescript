@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-bit-uses-only?
 source src/vs/jit_wasm.vs
 span sha256:a5d71bf19d797937c1016f522ac398c7b85760c0c5048cb018d76486072a11bb 751
 module fn fn.wasm sha256:4b4af525a490a810ddff2ed592378fdd050edd7dc2ff7ef8e19e265480f2f7d1 5163 kind=1
-module meta meta.wasm sha256:0914f7d0e23c31159195b58bfa461060a751627d7a84ab1642ebf1c6d7542e2c 690 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "slot"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -24,21 +23,6 @@ leaf fn 16 "bit-shift-right"
 leaf fn 17 "unsigned-bit-shift-right"
 leaf fn 18 "shift-left-i32"
 leaf fn 19 "vs.jit-wasm/w5-bit-uses-kids?"
-leaf meta 0 "vs.jit-wasm/w5-bit-uses-only?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-bit-uses-only?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "\x01slot"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/bind-init
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/call-core-name
@@ -51,4 +35,4 @@ inline vs.jit-wasm/w5-bitwise?
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:or :boolean :nil]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

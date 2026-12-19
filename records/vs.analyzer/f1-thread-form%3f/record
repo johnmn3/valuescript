@@ -3,30 +3,13 @@ name vs.analyzer/f1-thread-form?
 source src/vs/analyzer.vs
 span sha256:b7a77a979c8d4d3f22da552c463f74f8aa03b36b47def59180b555ecf1dcc5c2 151
 module fn fn.wasm sha256:32257fac011601d274350431e9f4ee0c2017db3c16c0a526fe13643b171433ec 790 kind=1
-module meta meta.wasm sha256:c2f6ea221a559669d093c136dbb402c47c25d6a0caca8d87fbb742128a44ec04 698 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "js-nth"
 leaf fn 3 "->>"
 leaf fn 4 "vs.analyzer/f1-core-head?"
-leaf meta 0 "vs.analyzer/f1-thread-form?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f1-thread-form?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01locals"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:or :boolean :nil]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

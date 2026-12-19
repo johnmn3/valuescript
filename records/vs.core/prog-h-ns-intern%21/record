@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:d97aea0986a480d0720be689d626386a401eb54e7397c114f1c5e54910d89da1 249
 module fn fn.wasm sha256:ce248df27221774291c3e3c86d373e732b45fccb0cfa8b3d5cd2aedc8cb85c63 1357 kind=1
 module clo-8fe5515d099a5248 clo-8fe5515d099a5248.wasm sha256:ed957df3d19b09eb21451c5126257f6d06a6d8572982b11b6233bd1ad24b562f 352 kind=1 cid=clo-8fe5515d099a5248 capc=2 argc=1
-module meta meta.wasm sha256:492d7da6b5bea8f79d426af2b25c530cd739b48a316a18683816f8c6574fef0f 664 kind=0
 leaf fn 0 "vs.core/rt-var-name"
 leaf fn 1 "/"
 leaf fn 2 "vs.core/rt-str-find"
@@ -24,20 +23,6 @@ leaf fn 15 "interns"
 leaf fn 16 "clo-8fe5515d099a5248"
 leaf fn 17 "vs.core/prog-h-ns-assoc-in!"
 leaf clo-8fe5515d099a5248 0 "vs.core/rt-passoc"
-leaf meta 0 "vs.core/prog-h-ns-intern!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-ns-intern!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-var-split
 type 1 [:all [t0] [] [:fn [[t0] t0]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
@@ -46,4 +31,4 @@ caps-path wasi:cli/stdout vs.core/prog-h-ns-intern! vs.core/prog-h-ns-assoc-in! 
 caps-path wasi:io/streams vs.core/prog-h-ns-intern! vs.core/prog-h-ns-assoc-in! vs.core/prog-h-ns-update! vs.core/prog-h-ns-db-swap! vs.core/prog-h-place-swap! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

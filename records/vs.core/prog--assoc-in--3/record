@@ -3,7 +3,6 @@ name vs.core/prog--assoc-in--3
 source src/vs/core.vs
 span sha256:a418e99141f754038caa7826c765bc92480bca21af1ed553b43ceed6bdc39c99 126
 module fn fn.wasm sha256:df697a5583796f73104a3eef4ca33fb7eed9da5b57a00ddd99d8f46139543f2d 1916 kind=1
-module meta meta.wasm sha256:06ff6f2c13a88a4259733943c7f003c0a445e35a684a0cb6c9d96de24bab245f 690 kind=0
 leaf fn 0 "vs.core/rt-lazy?"
 leaf fn 1 "vs.core/rt-items"
 leaf fn 2 "vs.core/prog-h-tuple?"
@@ -15,26 +14,10 @@ leaf fn 7 "vs.core/rt-seqn"
 leaf fn 8 "vs.core/rt-trap"
 leaf fn 9 "vs.core/num-sub"
 leaf fn 10 "vs.core/prog-h-coll-associn"
-leaf meta 0 "vs.core/prog--assoc-in--3"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--assoc-in--3"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01m"
-leaf meta 10 "\x01ks0"
-leaf meta 11 "\x01v"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-coll-lzpath
 inline vs.core/prog-h-coll-pathn
 type 1 [:all [t0] [] [:fn [[[:any :recursive-type] [:any [:no-summary "vs.core/rt-seq-from"]] t0] [:any [:no-summary "vs.core/rt-passoc"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

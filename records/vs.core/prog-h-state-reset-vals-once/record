@@ -3,7 +3,6 @@ name vs.core/prog-h-state-reset-vals-once
 source src/vs/core.vs
 span sha256:dbfd2cbca5b801e274c7f7ce36f6e5b3ed1b136bbe1004a1a6e9f6f5b24a9733 393
 module fn fn.wasm sha256:b8339be1a0edab25b7877bee36ee3acb59880a1f69101d44ab3a45641e957d3b 2140 kind=1
-module meta meta.wasm sha256:1fb3382b910b3aa1fd2b092fd921498288d8883debf5166102c937da99855eda 698 kind=0
 leaf fn 0 "validator"
 leaf fn 1 "vs.core/rt-atom-meta-get"
 leaf fn 2 "vs.core/rt-nil?"
@@ -30,21 +29,6 @@ leaf fn 22 "watch-order"
 leaf fn 23 "vs.core/prog-h-state-notify-w"
 leaf fn 24 "vs.core/rt-vec-lit"
 leaf fn 25 "swap!: CAS retry cap (1000) exhausted"
-leaf meta 0 "vs.core/prog-h-state-reset-vals-once"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-state-reset-vals-once"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01v"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-state-cap-exhausted
 inline vs.core/prog-h-state-notify
 inline vs.core/prog-h-state-validate
@@ -55,4 +39,4 @@ caps-path wasi:cli/stdout vs.core/prog-h-state-reset-vals-once vs.core/prog-h-st
 caps-path wasi:io/streams vs.core/prog-h-state-reset-vals-once vs.core/prog-h-state-notify vs.core/prog-h-state-notify-w vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

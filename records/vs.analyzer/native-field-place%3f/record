@@ -3,7 +3,6 @@ name vs.analyzer/native-field-place?
 source src/vs/analyzer.vs
 span sha256:e2e5450699cf5d38911ba76db420e22f65e40a115e326dd34fb5a7ac77b0e4f1 395
 module fn fn.wasm sha256:94d8754a37f319ce89b7667f83c3fb5afde3c6e16e4f4d8b58bbbc0040da9d1d 1656 kind=1
-module meta meta.wasm sha256:0f599e95074a591753f0e1fe2f41c68051ea89a398da508526d3155983897943 694 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
@@ -12,23 +11,8 @@ leaf fn 4 "--vs-field/"
 leaf fn 5 "substring-from"
 leaf fn 6 "str"
 leaf fn 7 "vs.analyzer-scope/nsc-defs-has?"
-leaf meta 0 "vs.analyzer/native-field-place?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01native-field-place?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01target"
-leaf meta 10 "\x01ns"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:or :boolean :nil]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/nsc-defs-has?"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

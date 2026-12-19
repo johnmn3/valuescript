@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-ah-hook
 source src/vs/jit_wasm.vs
 span sha256:30254fe77977b8d14bc0da6e134195053a1789623d20071cdf98d43464ba838a 309
 module fn fn.wasm sha256:9589e8a1a1d8bec8d5dad9d504cb7ea60cfccaac1306df218fbafb0077ebfbad 2455 kind=1
-module meta meta.wasm sha256:80b3f7edaf9ea5a1bf103c17e4526a2e1c69c51b9aed6baefac20f7005447cce 701 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.jit-wasm/w5-ah-cand-kind?"
@@ -16,27 +15,10 @@ leaf fn 8 "vs.jit-wasm/numbox-scratch"
 leaf fn 9 "vs.jit-wasm/w5-guard-count"
 leaf fn 10 "vs.core/num-add"
 leaf fn 11 "vs.jit.wasm-builder/local-tee"
-leaf meta 0 "vs.jit-wasm/w5-ah-hook"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-ah-hook"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01env"
-leaf meta 12 "\x01mt"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-ah-base
 inline vs.jit-wasm/w5-emit-hold
 inline vs.jit-wasm/w5-hold-mt?
 type 1 [:all [t0 t1 t2 t3 t4] [[:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t4]] [:fn [[t0 [:or :nil t1] [:or :nil t2] t3] t3]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

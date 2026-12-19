@@ -9,7 +9,7 @@ leaf fn 2 "vs.core/num-lt"
 leaf fn 3 "js-nth"
 leaf fn 4 "vs.analyzer/par-light-form?"
 leaf fn 5 "vs.core/num-add"
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] :long [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] :boolean]]]
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] :long [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] :boolean]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

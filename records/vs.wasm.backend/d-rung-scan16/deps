@@ -1,5 +1,3 @@
-clojure.core/merge
-list
 vs.compiler-utils/dsl-list*
 vs.compiler-utils/dsl-list2
 vs.compiler-utils/dsl-list3
@@ -8,10 +6,6 @@ vs.compiler-utils/dsl-list5
 vs.compiler-utils/dsl-list6
 vs.compiler-utils/vec-form
 vs.core/num-add
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.jit-wasm/call-arg
 vs.jit-wasm/numbox-scratch
 vs.jit-wasm/w5-v128-local

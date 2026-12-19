@@ -2,13 +2,12 @@ vs-record 1
 name vs.jit.wasm-numtype/mt->result-byte
 source src/vs/jit/wasm_numtype.vs
 span sha256:8f47d073941a1001871211079a8663ca5b7404be00614fb2c80c8019b948d3c5 108
-module fn fn.wasm sha256:df627f13d68d8e12e7c5c73aff71cd5f996111711c02c8752a4328e6b64e6fa8 782 kind=1
+module fn fn.wasm sha256:adf5666a3a9ba33f1c89f46d3b46ded1a59b6e27816e5c09fd003018b2305dcf 757 kind=1
 leaf fn 0 "\x02:float64"
 leaf fn 1 "identical?"
 leaf fn 2 "vs.jit.wasm-builder/ty-f64"
 leaf fn 3 "vs.jit.wasm-builder/ty-i32"
-type 1 [:all [t0] [] [:fn [[t0] :long]]]
-typed 0 any>long fn$t0
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.jit.wasm-builder/ty-f64"]]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

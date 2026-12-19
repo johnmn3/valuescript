@@ -3,7 +3,6 @@ name vs.analyzer/zh-read-ok?
 source src/vs/analyzer.vs
 span sha256:a42d663bb173a55ab2ad16b5c5c33c23b182723558aa98c3df0aba8f9e9ecb40 405
 module fn fn.wasm sha256:b2da08fe7ad324749a08664767ae0a4a1db168985f18ec95e3dedd2c6913e6e0 4019 kind=1
-module meta meta.wasm sha256:cb6adbde624ef46f2dd77e659bec9590ee6ed89186660ef6f596dbcda66b67c6 702 kind=0
 leaf fn 0 "vs.analyzer/zh-mentions?"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.core/num-gt"
@@ -17,23 +16,6 @@ leaf fn 9 "vs.core/rt-lng-bits"
 leaf fn 10 "vs.core/num-lt"
 leaf fn 11 "vs.analyzer/zh-read-ok?"
 leaf fn 12 "vs.analyzer/zh-capture-head?"
-leaf meta 0 "vs.analyzer/zh-read-ok?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01zh-read-ok?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01a"
-leaf meta 11 "\x01locals"
-leaf meta 12 "\x01ns"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/zh-core?
 inline vs.analyzer/zh-is?
 inline vs.analyzer/zh-kids-read-ok?
@@ -41,4 +23,4 @@ type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "form-nth"]] t0 t1 [:or :ni
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

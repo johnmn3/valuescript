@@ -1,5 +1,3 @@
-clojure.core/merge
-list
 vs.core/num-add
 vs.core/num-equals
 vs.core/num-ge
@@ -7,15 +5,11 @@ vs.core/num-gt
 vs.core/prog-h-clf-1
 vs.core/prog-h-clf-dir
 vs.core/prog-h-clf-group
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
 vs.core/rt-nil?
-vs.core/rt-ns-of
 vs.core/rt-scat
 vs.core/rt-seqat
 vs.core/rt-ssub
 vs.core/rt-str-byte?
 vs.core/rt-str-find
 vs.core/rt-strlen-gt?
-vs.core/rt-var-of-fn
 vs.macros/defn-core

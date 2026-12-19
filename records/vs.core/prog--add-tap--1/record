@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:7e6df193058dd7de8708b0c36f3ed8d74dc1b361ecfd49343243711797921abb 148
 module fn fn.wasm sha256:d802244d0cacf3f5f18ec7aa56093f6b8b981d75f77f22e1e8ee44e2b9aa2512 512 kind=1
 module clo-6b8c389957c55500 clo-6b8c389957c55500.wasm sha256:732a7cbaa779f49e2b8357b34edd275e4984e61eb9dd0896e8ff4090dda76020 1506 kind=1 cid=clo-6b8c389957c55500 capc=1 argc=1
-module meta meta.wasm sha256:9ccd32fb4bed738947886c09dda3273f514aca16aae675f083dd65f5e047de97 662 kind=0
 leaf fn 0 " vs-taps"
 leaf fn 1 "vs.core/rt-vec0"
 leaf fn 2 "vs.core/prog-h-place"
@@ -16,24 +15,10 @@ leaf clo-6b8c389957c55500 2 "vs.core/num-lt"
 leaf clo-6b8c389957c55500 3 "vs.core/rt-seqat"
 leaf clo-6b8c389957c55500 4 "vs.core/num-equals"
 leaf clo-6b8c389957c55500 5 "vs.core/rt-vconj"
-leaf meta 0 "vs.core/prog--add-tap--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--add-tap--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-tap-index
 inline vs.core/prog-h-taps-place
 type 1 [:all [t0] [] [:fn [[t0] :nil]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

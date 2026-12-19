@@ -1,17 +1,11 @@
 alength
-clojure.core/merge
 js/Array.isArray
-list
 nil?
 vs.core/char-code-at-0
 vs.core/coll-count-rest
 vs.core/js-typeof
 vs.core/num-equals
 vs.core/num-quot
-vs.core/prog-h-def-meta!
 vs.core/prog-h-throwable
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core
 vs.macros/or-core

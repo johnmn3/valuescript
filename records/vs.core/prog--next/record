@@ -3,7 +3,6 @@ name vs.core/prog--next
 source src/vs/core.vs
 span sha256:6b26f12454197c101c4268df35d7741726f0a1db24b448b8760388a5555e5c87 1617
 module fn fn.wasm sha256:0a540b7bb672cf0465aa8bf034db80f77a24b50c898ecd6998ecd694bb1583c1 2374 kind=1
-module meta meta.wasm sha256:824491806cf9775cafdeebbe54319b10318c607be1ec35a824dc8466f4837d53 651 kind=0
 leaf fn 0 "vs.core/rt-kroot?"
 leaf fn 1 "vs.core/rt-klist?"
 leaf fn 2 "vs.core/rt-seqn"
@@ -23,22 +22,8 @@ leaf fn 15 "vs.core/prog--next"
 leaf fn 16 "vs.core/rt-seqkind"
 leaf fn 17 "vs.core/num-long"
 leaf fn 18 "vs.core/prog-h-lzitems"
-leaf meta 0 "vs.core/prog--next"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--next"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01c0"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/frame-slot-offset"]]] [:any [:no-summary "vs.core/frame-slot-offset"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

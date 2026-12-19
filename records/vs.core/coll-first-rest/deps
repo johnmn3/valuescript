@@ -1,11 +1,9 @@
 aget
 alength
-clojure.core/merge
 ex-info
 hash-map
 js/Array.isArray
 js/undefined
-list
 nil?
 vs.core/-hostless-wall
 vs.core/__vs-strConcat
@@ -14,8 +12,4 @@ vs.core/coll-jsmap-tagged?
 vs.core/js-typeof
 vs.core/num-equals
 vs.core/num-gt
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

@@ -3,7 +3,6 @@ name vs.core/prog--chunk-cons--2
 source src/vs/core.vs
 span sha256:863bcd28e705ea6c1a430c8d82c456489750c20190233ba3cd2f2d34ca31d64d 378
 module fn fn.wasm sha256:4484fd63c764e9f0d2434dc7914bb10292daaf519dabdb9aef614b65eb43f922 3304 kind=1
-module meta meta.wasm sha256:f03829327959e94681c3a0a6b0f5c7455cb4411dbbc89000f558e45c46507fb3 681 kind=0
 leaf fn 0 "vs.core/rt-items"
 leaf fn 1 "vs.core/rt-lix"
 leaf fn 2 "vs.core/rt-hof-len"
@@ -14,24 +13,9 @@ leaf fn 6 "vs.core/rt-hof-at"
 leaf fn 7 "vs.core/rt-accpush"
 leaf fn 8 "vs.core/num-sub"
 leaf fn 9 "vs.core/frame-create"
-leaf meta 0 "vs.core/prog--chunk-cons--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--chunk-cons--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ch"
-leaf meta 10 "\x01r"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-lzchunk
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/frame-create"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

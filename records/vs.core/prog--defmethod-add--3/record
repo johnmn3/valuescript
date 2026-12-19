@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:84193d3e70f0ec8e85979dce92f0f1689187c959850ff1f91898b946e0d49ecf 247
 module fn fn.wasm sha256:7510cd8d4c3f97dcf3fa85b0a9e1539699288a3885892ae8152a0608f748cf11 1535 kind=1
 module clo-cb104adc4e10fb03 clo-cb104adc4e10fb03.wasm sha256:95e095dec5b04c530578a04e88a6b79ca2a32d0ca47bac495bd61e02f0286c65 356 kind=1 cid=clo-cb104adc4e10fb03 capc=0 argc=3
-module meta meta.wasm sha256:e936cdd17f30544fbc7db834836f400d81545f4ccc65334113d7147eecdb7f22 699 kind=0
 leaf fn 0 "vs.core/rt-mfn?"
 leaf fn 1 "vs.core/prog-h-mm-atom"
 leaf fn 2 "clo-cb104adc4e10fb03"
@@ -22,22 +21,6 @@ leaf fn 13 "defmethod: not a multimethod"
 leaf fn 14 "vs.core/prog-h-throwable"
 leaf fn 15 "throw-error"
 leaf clo-cb104adc4e10fb03 0 "vs.core/prog-h-mm-add"
-leaf meta 0 "vs.core/prog--defmethod-add--3"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--defmethod-add--3"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mf"
-leaf meta 10 "\x01v"
-leaf meta 11 "\x01f"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--swap!--4
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.core/rt-vslice"]] [:any [:no-summary "vs.core/rt-nil"]]] t0]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
@@ -46,4 +29,4 @@ caps-path wasi:cli/stdout vs.core/prog--defmethod-add--3 vs.core/prog--swap!--4 
 caps-path wasi:io/streams vs.core/prog--defmethod-add--3 vs.core/prog--swap!--4 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

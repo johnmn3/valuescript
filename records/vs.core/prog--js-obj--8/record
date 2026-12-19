@@ -3,34 +3,12 @@ name vs.core/prog--js-obj--8
 source src/vs/core.vs
 span sha256:3aad4ea4c2fe216556f3a40da8ee7025c6fe1d16f623011af51d96a3b5698cb3 94
 module fn fn.wasm sha256:0314678059cc124c5d04e797de5461b5b2cfc55b778928d9b07aacf159dba53e 454 kind=1
-module meta meta.wasm sha256:a1a18acbf4c84b7b2a67aed05e1845665a75819f457a90af11df534bd91efcc4 774 kind=0
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/rt-zipmap"
 leaf fn 2 "vs.core/rt-passoc"
-leaf meta 0 "vs.core/prog--js-obj--8"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--js-obj--8"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "\x01c"
-leaf meta 12 "\x01d"
-leaf meta 13 "\x01e"
-leaf meta 14 "\x01f"
-leaf meta 15 "\x01g"
-leaf meta 16 "\x01h"
-leaf meta 17 "vs.core/rt-vec-lit"
-leaf meta 18 "list"
-leaf meta 19 "merge"
-leaf meta 20 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--js-obj--6
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [] [:fn [[t0 t1 t2 t3 t4 t5 t6 t7] [:any [:no-summary "vs.core/rt-passoc"]]]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

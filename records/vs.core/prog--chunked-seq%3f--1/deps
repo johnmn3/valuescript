@@ -1,15 +1,9 @@
-clojure.core/merge
-list
 vs.core/lazy-seq?
 vs.core/num-equals
 vs.core/num-lt
-vs.core/prog-h-def-meta!
 vs.core/prog-h-lzclass
 vs.core/prog-h-lzk
 vs.core/rt-cell?
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-raw?
 vs.core/rt-seqview?
-vs.core/rt-var-of-fn
 vs.macros/defn-core

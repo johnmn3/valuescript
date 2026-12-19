@@ -3,7 +3,7 @@ name vs.jit-wasm/w5-eqk-k
 source src/vs/jit_wasm.vs
 span sha256:10c398cda38f39b29852ea5c5a98844e8dd98255d1107cd8f2c89dbd67ab8316 259
 module fn fn.wasm sha256:19f21a43dadaa912a61735f4adaa637cbcc91bee2fca78091b2cae8590a51a01 1290 kind=1
-module clo-395e14936ceaf1be clo-395e14936ceaf1be.wasm sha256:6d95ee9e4f6f9a2cd269d4e35a3bac4df75cc975184e6d162b27f5d55e160a4d 1369 kind=1 cid=clo-395e14936ceaf1be capc=0 argc=1
+module clo-395e14936ceaf1be clo-395e14936ceaf1be.wasm sha256:b1bb94ce5f88f9f82c10fe018993c7c84e06af02dd08b8f2bb1ef1f50c263944 1336 kind=1 cid=clo-395e14936ceaf1be capc=0 argc=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "clo-395e14936ceaf1be"
@@ -15,9 +15,8 @@ leaf clo-395e14936ceaf1be 1 "kind"
 leaf clo-395e14936ceaf1be 2 "vs.jit-wasm/ir-get"
 leaf clo-395e14936ceaf1be 3 "vs.core/rt-lng-bits"
 leaf clo-395e14936ceaf1be 4 "value"
-leaf clo-395e14936ceaf1be 5 "vs.core/rt-dbl-bits"
-leaf clo-395e14936ceaf1be 6 "vs.core/num-ge"
-leaf clo-395e14936ceaf1be 7 "vs.core/num-le"
+leaf clo-395e14936ceaf1be 5 "vs.core/num-ge"
+leaf clo-395e14936ceaf1be 6 "vs.core/num-le"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-lit-int
 inline vs.jit-wasm/w5-lit-i32?
@@ -26,4 +25,4 @@ typed 0 any>long fn$t0
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

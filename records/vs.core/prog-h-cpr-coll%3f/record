@@ -3,7 +3,6 @@ name vs.core/prog-h-cpr-coll?
 source src/vs/core.vs
 span sha256:51df3b1c53191334a1aeab38f378f695dfb20a1873a52ee7f429c1b482e7bc52 255
 module fn fn.wasm sha256:217f2cee0f3da42ca6040c56f13dbf6d4622a28b81be6f3a6e3f05d0c219d16d 2725 kind=1
-module meta meta.wasm sha256:5f7d11459ce18a9e39b46561ee105efe68d25478b089fc838797704346295869 662 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "vs.core/rt-nil"
@@ -26,20 +25,6 @@ leaf fn 18 "vs.core/rt-seqview?"
 leaf fn 19 "vs.core/rt-klist?"
 leaf fn 20 "vs.core/rt-lazy?"
 leaf fn 21 "vs.core/line-range?"
-leaf meta 0 "vs.core/prog-h-cpr-coll?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-cpr-coll?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-pred-seq?
 inline vs.core/prog-h-pred-vec?
 inline vs.core/prog-h-rec-fields
@@ -47,4 +32,4 @@ type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-truthy?"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-emit-rung-charcode
 source src/vs/jit_wasm.vs
 span sha256:4dcb00c0bcd5d88ab2fc73bbcbb9617be6e783025acd57f683850acd267342d7 3802
 module fn fn.wasm sha256:60244f67f51ca600f946d8b00913e8bc0b80a496c203690cb6af524bb524675c 4190 kind=1
-module meta meta.wasm sha256:8df4db369c1eb2def11ebdcb56559c1b12fde4ac8902bd1c8439427abd80ba89 710 kind=0
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.core/num-add"
 leaf fn 2 "vs.jit-wasm/-w6noff"
@@ -58,22 +57,6 @@ leaf fn 50 "throw-error"
 leaf fn 51 "vs.jit-wasm/w5-emit-box-local-raw"
 leaf fn 52 "vs.jit-wasm/wh-fi-ic1"
 leaf fn 53 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf meta 0 "vs.jit-wasm/w5-emit-rung-charcode"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-rung-charcode"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01env"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/interop-arg
 inline vs.jit-wasm/ir-interop-target
 inline vs.jit-wasm/w5-emit-box-local
@@ -86,4 +69,4 @@ caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-emit-rung-charcode vs.jit-wasm/w5-rung-mt vs.jit-wasm/w5-rung-call-mt vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

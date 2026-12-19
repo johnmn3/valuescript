@@ -2,7 +2,7 @@ vs-record 1
 name vs.wasm.backend/d-guard-test
 source src/vs/wasm/backend.vs
 span sha256:54150f2b9e39f6934d425a03342e3b3920d57825f759a3cb56b46c3d4a99c984 832
-module fn fn.wasm sha256:4ecd20e27064af46e26fc58ee7730e6a7c1c6a45f70dc4956de086744af4270d 4047 kind=1
+module fn fn.wasm sha256:d7a741b7b50b63d1238b98cbf6df5aac589781379e47190e78e5d5b6965bfed2 2156 kind=1
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.jit-wasm/w5-guard-has?"
 leaf fn 2 "vs.wasm.backend/d-guard-test-one"
@@ -22,9 +22,8 @@ leaf fn 15 "vs.compiler-utils/dsl-list3"
 leaf fn 16 "vs.compiler-utils/dsl-list6"
 leaf fn 17 "\x01wasm\x00bit-and"
 inline vs.wasm.backend/d-guard-test-arr
-type 1 [:all [t0] [] [:fn [[:long :long :long :long] [:or :nil t0]]]]
-typed 0 long,long,long,long>any fn$t0
+type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3] [:or :nil t4]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,26 +3,11 @@ name vs.core/prog-h-hier-set
 source src/vs/core.vs
 span sha256:4e84ea7e9c1531ab6be53519f7f99290c00dba3874e5b91f9b8e9acf7b2010dc 89
 module fn fn.wasm sha256:dbbb7b3f045b2a553c6672cb0ce2fe4325ceb39f027cc3f6a1660145849f3707 482 kind=1
-module meta meta.wasm sha256:80467e6485af83981edc40645a8f1f62a43e220c131bf61231121b1367e7573f 660 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/rt-setof"
-leaf meta 0 "vs.core/prog-h-hier-set"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-hier-set"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-setof"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

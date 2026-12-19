@@ -3,7 +3,6 @@ name vs.core/prog-h-pcalls-of
 source src/vs/core.vs
 span sha256:ea2a738606b1429ebbc39ecca1c8d6f25f4f2f34e105dd9a388dd415386b9dcc 390
 module fn fn.wasm sha256:e8079b0313228a728b844341ee0f69aac3261f066b6560775b5da491804d2593 3614 kind=1
-module meta meta.wasm sha256:e82b12a3df1054b0ca1b86520f1b67f06806ef11d95bbd8d1f24e653dbfa5c2b 662 kind=0
 leaf fn 0 "vs.core/rt-vcount"
 leaf fn 1 "vs.core/rt-vec0"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -25,20 +24,6 @@ leaf fn 17 "vs.core/prog-h-vfuture-from-slot"
 leaf fn 18 "vs.core/prog-h-vfuture-force"
 leaf fn 19 "vs.core/rt-vconj"
 leaf fn 20 "vs.core/prog-h-pool-join"
-leaf meta 0 "vs.core/prog-h-pcalls-of"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-pcalls-of"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--thread-future
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-accvec"]]] [:any [:no-summary "vs.core/rt-vec0"]]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:clocks/monotonic-clock wasi:clocks/wall-clock wasi:io/poll wasi:io/streams
@@ -50,4 +35,4 @@ caps-path wasi:io/poll vs.core/prog-h-pcalls-of vs.core/prog-h-pool-join vs.core
 caps-path wasi:io/streams vs.core/prog-h-pcalls-of vs.core/prog-h-pool-join vs.core/prog-h-future-deref vs.core/prog-h-vfuture-force vs.core/task-loop! vs.core/task-run-micro! vs.core/task-run! vs.core/task-report vs.core/rt-write
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

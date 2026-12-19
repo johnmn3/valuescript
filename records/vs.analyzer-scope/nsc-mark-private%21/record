@@ -3,27 +3,11 @@ name vs.analyzer-scope/nsc-mark-private!
 source src/vs/analyzer_scope.vs
 span sha256:883969febe2f6cfad77eb59095257ed7c06a6a8995f47db3d219195f6fa76939 75
 module fn fn.wasm sha256:0823bb4dcb7a136bc392f17b00f122d12517ce6b0bf2a455676bec21955f4f63 397 kind=1
-module meta meta.wasm sha256:88fb8665ce2709d1604d0fa674f806a6b8835e4c1711f839d0768df0a13a7d81 698 kind=0
 leaf fn 0 "--vs-private/"
 leaf fn 1 "str"
 leaf fn 2 "vs.analyzer-scope/nsc-add-def!"
-leaf meta 0 "vs.analyzer-scope/nsc-mark-private!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer-scope"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01nsc-mark-private!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ns"
-leaf meta 10 "\x01nm"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0 :string] :nil]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

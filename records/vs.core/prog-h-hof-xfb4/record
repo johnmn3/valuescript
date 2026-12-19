@@ -3,7 +3,6 @@ name vs.core/prog-h-hof-xfb4
 source src/vs/core.vs
 span sha256:df2d774f592fd5b24f4f7980d48beaa897bd6a2a39ba324920c375a229fab95f 1390
 module fn fn.wasm sha256:45196236cc4623c8dffffb96d09239deb6f0394f708ef342deaa8026096ced5f 4471 kind=1
-module meta meta.wasm sha256:5ee52ab5937e0238419ee02b8b6d9f2cdafb38d910b720cacf8e53810be31e2d 698 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/rt-seqat"
 leaf fn 2 "vs.core/num-lt"
@@ -17,26 +16,9 @@ leaf fn 9 "vs.core/rt-map-assoc"
 leaf fn 10 "vs.core/num-mul"
 leaf fn 11 "vs.core/num-add"
 leaf fn 12 "vs.core/rt-call2"
-leaf meta 0 "vs.core/prog-h-hof-xfb4"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-hof-xfb4"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01r"
-leaf meta 10 "\x01i"
-leaf meta 11 "\x01acc"
-leaf meta 12 "\x01x"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-hof-bump
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-hof-at"]] :long [:any [:no-summary "vs.core/rt-hof-at"]] [:any [:no-summary "vs.core/rt-nil"]]] [:any [:no-summary "vs.core/rt-hof-at"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,7 +3,6 @@ name vs.core/flat-map-equiv
 source src/vs/core.vs
 span sha256:ea45f9e9f0a0ad9320badb9ed3bd59c3f3ff148b29857d7e65e50ee17b1430a6 621
 module fn fn.wasm sha256:48247b10b6245794a4df182ff10f0e30a04bec04c8ae812e72117a1f3767146c 5331 kind=1
-module meta meta.wasm sha256:f9cd3dd52e97bb4dcc11bc70a7519cc8b6df2cfbfeda06a6923bcb3bcfb3d19c 688 kind=0
 leaf fn 0 "vs.core/num-long"
 leaf fn 1 "vs.core/prog-h-tuple?"
 leaf fn 2 " vs-flat-map?"
@@ -29,22 +28,6 @@ leaf fn 21 "vs.core/-c2-get3"
 leaf fn 22 "vs.core/rt-ident?"
 leaf fn 23 "vs.core/flat-map-row-g"
 leaf fn 24 "vs.core/num-lt"
-leaf meta 0 "vs.core/flat-map-equiv"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01flat-map-equiv"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01fm"
-leaf meta 10 "\x01x"
-leaf meta 11 "\x01strict"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/flat-map-key
 inline vs.core/flat-map?
 inline vs.core/prog-h-kv-map?
@@ -52,4 +35,4 @@ type 1 [:all [t0] [] [:fn [[[:any [:no-summary "vs.core/rt-nil"]] [:any :call-an
 caps
 cons alloc raw-memory
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

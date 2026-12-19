@@ -1,7 +1,5 @@
-clojure.core/merge
 conj
 deref
-list
 nil?
 not
 reader-symbol-name
@@ -35,11 +33,7 @@ vs.analyzer/mx-macro-for-head
 vs.analyzer/reader-accum-push
 vs.core/char-count
 vs.core/num-equals
-vs.core/prog-h-def-meta!
 vs.core/rt-drop-own
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core
 vs.reader-host/sym

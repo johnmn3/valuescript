@@ -3,7 +3,6 @@ name vs.analyzer/pass-fire!
 source src/vs/analyzer.vs
 span sha256:a22804bbcf4fc0b4c77920ab3a786c364ef77679bcac20d7f0b3a244cdea44a4 276
 module fn fn.wasm sha256:fbae27c1b8c9f07477ec37fa06b926d8babfb5330c56ce15e20693edfb94f847 2822 kind=1
-module meta meta.wasm sha256:b32460b759798500e5a809eca7cee8604e4a280ba52987e2eb2638d3689d8259 661 kind=0
 leaf fn 0 "vs.analyzer/pass-trace-armed"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -21,20 +20,6 @@ leaf fn 13 "vs.analyzer/pass-trace-rec"
 leaf fn 14 "conj"
 leaf fn 15 "VS_PASS_TRACE "
 leaf fn 16 "println"
-leaf meta 0 "vs.analyzer/pass-fire!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01pass-fire!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01pass"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/pass-trace-env?
 inline vs.analyzer/pass-trace-on?
 type 1 [:fn [[:string] :nil]]
@@ -42,4 +27,4 @@ caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/pass-fire! vs.analyzer/pass-trace-on? vs.analyzer/pass-trace-env? System/getenv
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

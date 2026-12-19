@@ -3,7 +3,6 @@ name vs.analyzer/zh-fresh-call?
 source src/vs/analyzer.vs
 span sha256:997d6b6eabefd9f135f8132beb77bd41d1fd4c47e2282ae1725b88bd824d3d53 570
 module fn fn.wasm sha256:da975d8497f392290f139bf5e80bb587901318f76ce354cd014a9387d4feefe8 3257 kind=1
-module meta meta.wasm sha256:6c898ad7d59aa0194f1667fb9ed33b03b649daf1e8b6e2c41230e84bc4b88c36 696 kind=0
 leaf fn 0 "vs.analyzer/eo-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -21,22 +20,6 @@ leaf fn 13 "str"
 leaf fn 14 "vs.analyzer-scope/nsc-defs-has?"
 leaf fn 15 "vs.analyzer/f1-qname"
 leaf fn 16 "vs.analyzer/eo-fresh-result?"
-leaf meta 0 "vs.analyzer/zh-fresh-call?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01zh-fresh-call?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01locals"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/eo-on?
 inline vs.analyzer/f1-local?
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :boolean]]]
@@ -44,4 +27,4 @@ caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/zh-fresh-call? vs.analyzer/eo-on? System/getenv
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

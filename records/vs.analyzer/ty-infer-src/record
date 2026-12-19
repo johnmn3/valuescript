@@ -3,7 +3,7 @@ name vs.analyzer/ty-infer-src
 source src/vs/analyzer.vs
 span sha256:6cd07dfad949d94579da2bf49587fd518dc7979a1a2e4fc4ad9a01dfb17f1dd2 1455
 module fn fn.wasm sha256:ca8c10bee2b1c7118099c6e3fee65d510c75a87e41a39ea2a2569f8d25f79239 2615 kind=1
-module clo-121f0cb60310efef clo-121f0cb60310efef.wasm sha256:ba14ff410e6e97fd13209e739d3c18b6ae810e026202c1ccf12adb1058c47156 456 kind=1 cid=clo-121f0cb60310efef capc=1 argc=0
+module clo-121f0cb60310efef clo-121f0cb60310efef.wasm sha256:a9284f04c60844556f6dd9d25bc14de12b52a3a0af53a855d91904a270b66fd2 425 kind=1 cid=clo-121f0cb60310efef capc=1 argc=0
 module clo-08ddaa6fcba25d63 clo-08ddaa6fcba25d63.wasm sha256:fdc4042c057ebf974204b5b004da1a63138debef8d66b69c3d8ed951c6ff4fd8 510 kind=1 cid=clo-08ddaa6fcba25d63 capc=0 argc=1
 module clo-7c55f89950efbce5 clo-7c55f89950efbce5.wasm sha256:10a75e95d3c7cff9cc9263fc78d5e17dd28222aed81f259fe24229292ce0ba17 362 kind=1 cid=clo-7c55f89950efbce5 capc=1 argc=0
 module clo-6f40ff9f952c2a63 clo-6f40ff9f952c2a63.wasm sha256:86b80274583c5aa1ecd05194832bcb7c0e2465e7f88339a3f84b3526f43bebfa 494 kind=1 cid=clo-6f40ff9f952c2a63 capc=1 argc=1
@@ -46,9 +46,8 @@ leaf fn 28 "clo-6c804835c7a91023"
 leaf fn 29 "clo-1208777c4c5b6f62"
 leaf fn 30 "clo-1ae15d73fd2c265e"
 leaf fn 31 "reduce"
-leaf clo-121f0cb60310efef 0 "vs.reader/make-reader-all"
-leaf clo-121f0cb60310efef 1 "vs.reader/vs-read-all"
-leaf clo-121f0cb60310efef 2 "vs.analyzer-scope/form-vec-from-acc"
+leaf clo-121f0cb60310efef 0 "vs.reader/read-string-all"
+leaf clo-121f0cb60310efef 1 "vs.analyzer-scope/form-vec-from-acc"
 leaf clo-08ddaa6fcba25d63 0 "java.lang.Throwable"
 leaf clo-08ddaa6fcba25d63 1 "vs.core/prog-h-catch?"
 leaf clo-08ddaa6fcba25d63 2 "throw-error"
@@ -100,10 +99,9 @@ inline vs.analyzer/form-vec
 inline vs.analyzer/ty-form-name
 inline vs.analyzer/ty-ns-form?
 inline vs.analyzer/ty-refusal
-inline vs.reader/read-string-all
 type 1 [:all [t0] [] [:fn [[t0] [:tuple]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/ty-infer-src vs.analyzer/vs-analyze vs.analyzer/vs-analyze-root vs.analyzer/rd-hook? vs.analyzer/rd-rewrite vs.analyzer/rd-held-index vs.analyzer/rd-trace! vs.analyzer/rd-trace? System/getenv
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

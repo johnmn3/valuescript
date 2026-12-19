@@ -3,24 +3,9 @@ name vs.jit-wasm/uni-predcall-kind
 source src/vs/jit_wasm.vs
 span sha256:f9c65f2e5f1466ec0d55b454e392905e66f4b5a9b03ec0662ecff781543c5d0a 71
 module fn fn.wasm sha256:6151bd24a3e4c35c82d57e8160821a4d882e9659e02351668a3eb8d48aaa319b 519 kind=1
-module meta meta.wasm sha256:13eee71f6e6e87ea237a9e5f387032bc7de4828e5f0dacdfebebfe14e54dc98a 675 kind=0
 leaf fn 0 "vs.jit-wasm/w7i-wu-predcall"
-leaf meta 0 "vs.jit-wasm/uni-predcall-kind"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01uni-predcall-kind"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :long]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

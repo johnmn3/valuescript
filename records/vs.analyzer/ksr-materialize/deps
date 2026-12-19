@@ -1,7 +1,5 @@
-clojure.core/merge
 form-count
 form-nth
-list
 vs.analyzer/ksr-slot-idx
 vs.analyzer/ksr-vec-push
 vs.analyzer/mx=
@@ -11,8 +9,4 @@ vs.analyzer/reader-map
 vs.core/num-add
 vs.core/num-ge
 vs.core/num-lt
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

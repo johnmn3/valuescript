@@ -3,7 +3,6 @@ name vs.analyzer/cost-meta-with-cert
 source src/vs/analyzer.vs
 span sha256:c5cb3bc5573e2f680efdeba958f93932c4a61b0d5e6bd203650f35ef89a256cd 661
 module fn fn.wasm sha256:64494726e8f5ffaddab37ff6dbb30649d5a446f75c951c799a96c9d059fe0af1 1026 kind=1
-module meta meta.wasm sha256:82b559a7a436f854ddb8e870394defac6ca49f0929fa1b7a3130cdf9661f4879 711 kind=0
 leaf fn 0 "merge"
 leaf fn 1 "clojure.core"
 leaf fn 2 "vs.reader-host/sym"
@@ -16,22 +15,6 @@ leaf fn 8 "vs.analyzer/make-list"
 leaf fn 9 "cert"
 leaf fn 10 "vs.cost"
 leaf fn 11 "vs.reader-host/makeMap"
-leaf meta 0 "vs.analyzer/cost-meta-with-cert"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cost-meta-with-cert"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01vm"
-leaf meta 10 "\x01cert"
-leaf meta 11 "\x01name-sym"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/reader-map
@@ -39,4 +22,4 @@ type 1 [:all [t0 t1 t2] [] [:fn [[[:or :nil t0] [:or :nil t1] t2] [:any [:no-sum
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

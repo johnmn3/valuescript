@@ -3,29 +3,14 @@ name vs.analyzer/purity-fn-form?
 source src/vs/analyzer.vs
 span sha256:3fea4d2bfb643cd333cb88d07639fb360048a398a5c5889f7009a42f9874c158 230
 module fn fn.wasm sha256:5e3494e9bf2671b8f04a7c8ef3d4442bd6a357726ce9a0e4d41f9bfd7b2be5d2 1234 kind=1
-module meta meta.wasm sha256:4e01c1538576a683537f7fddb10bdc65d3d5babb8fa361e7ee3b8936186f856b 675 kind=0
 leaf fn 0 "js-length"
 leaf fn 1 "vs.core/num-ge"
 leaf fn 2 "js-nth"
 leaf fn 3 "fn"
 leaf fn 4 "vs.core/num-equals"
 leaf fn 5 "fn*"
-leaf meta 0 "vs.analyzer/purity-fn-form?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01purity-fn-form?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01val-form"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:or :boolean :nil]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

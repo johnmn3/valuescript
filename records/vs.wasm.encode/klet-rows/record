@@ -3,7 +3,6 @@ name vs.wasm.encode/klet-rows
 source src/vs/wasm/encode.vs
 span sha256:18e1986c4e75b4556e460772153408c88fc6b3ac9f54e1b7090bfa3cd01424ab 468
 module fn fn.wasm sha256:6cc5fea278eeea023f54d1cd8b3292c2222a23b35ff63b4ab48a52619c272cbe 2081 kind=1
-module meta meta.wasm sha256:5f9f20a705771e0e85f2eef11db61ec39f740b4cf2640665035c1d91333f7f61 821 kind=0
 leaf fn 0 "vs.compiler-utils/form-count"
 leaf fn 1 "vs.compiler-utils/acc"
 leaf fn 2 "vs.compiler-utils/acc-list"
@@ -16,25 +15,7 @@ leaf fn 8 "vs.compiler-utils/dsl-list3"
 leaf fn 9 "vs.compiler-utils/acc+"
 leaf fn 10 "\x02:i32"
 leaf fn 11 "vs.core/num-ge"
-leaf meta 0 "vs.wasm.encode/klet-rows"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.encode"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01klet-rows"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "a let's declarations as the list form ((name type init) \xe2\x80\xa6)"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01dv"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "\x02:private"
-leaf meta 14 "zipmap"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.compiler-utils/acc-list"]]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

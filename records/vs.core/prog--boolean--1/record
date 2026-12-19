@@ -3,23 +3,8 @@ name vs.core/prog--boolean--1
 source src/vs/core.vs
 span sha256:93cd812e6c03085164924a5497ab5525afeb482de9e10a95e827e9276463b590 50
 module fn fn.wasm sha256:35bc3c04ea81dec5d7b2bc8f1d7f2537b4095e9a4aa832333dd9981977f7c8df 349 kind=1
-module meta meta.wasm sha256:3357cfc8632c54d44da3a20eb32f4a2eef179e1bd43eef1734cd0a9e86a0789f 662 kind=0
 leaf fn 0 "vs.core/rt-truthy?"
-leaf meta 0 "vs.core/prog--boolean--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--boolean--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-truthy?"]]]]]
 caps
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

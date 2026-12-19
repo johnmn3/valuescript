@@ -3,7 +3,6 @@ name vs.analyzer/cljs-type-part
 source src/vs/analyzer.vs
 span sha256:4b4c7ce817a3bd15c4c555647727e17c3ad74fa0f6f3d679dca5425f3843cf69 1009
 module fn fn.wasm sha256:27aff973abff49d61d9491da956b851c6fc757c9252d6481d1bacfc115af4c2e 6498 kind=1
-module meta meta.wasm sha256:1ff9648d582ede84ff62ef30b3087b963c89627f9a94157d33a5cec2bf925d79 713 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-lt"
@@ -15,25 +14,8 @@ leaf fn 7 "vs.analyzer/cljs-host-block?"
 leaf fn 8 "vs.analyzer/reader-accum-push"
 leaf fn 9 "vs.core/num-add"
 leaf fn 10 "vs.core/num-equals"
-leaf meta 0 "vs.analyzer/cljs-type-part"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cljs-type-part"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01start"
-leaf meta 11 "\x01ns"
-leaf meta 12 "\x01what"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Arith :add t4 :long t5] [:Arith :add t6 :long t7] [:Join t1 t5 t4] [:Join t4 t7 t8] [:Join t8 t7 t9] [:Join t9 t7 t6]] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,7 +3,6 @@ name vs.analyzer/native-cell-local
 source src/vs/analyzer.vs
 span sha256:e11aa3403045614dbcab5d5badfdb25f00ae126b7c51d0751d3c1cd0a50e3d49 261
 module fn fn.wasm sha256:d38c6b51c617444efc0d0ae8b34ca5f9e09f11acef8ac324521bfd4d36ffb10e 1665 kind=1
-module meta meta.wasm sha256:4cfaf692f6daa1e99ac92825ee721aec89444b51c42bdb45e9b542390a7b4f90 702 kind=0
 leaf fn 0 "vs.analyzer-scope/sc-lookup"
 leaf fn 1 "vs.analyzer-scope/bind-scope"
 leaf fn 2 "local"
@@ -12,25 +11,9 @@ leaf fn 4 "--vs-cell"
 leaf fn 5 "str"
 leaf fn 6 "--vs-nativemut/"
 leaf fn 7 "vs.analyzer-scope/nsc-defs-has?"
-leaf meta 0 "vs.analyzer/native-cell-local"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01native-cell-local"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ns"
-leaf meta 10 "\x01scope"
-leaf meta 11 "\x01nm"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/scope-local
-type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] :string] [:any :ambiguous]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1 :string] [:any :ambiguous]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,29 +3,14 @@ name vs.core/prog--stream?--1
 source src/vs/core.vs
 span sha256:8cffbbca37ff28a4b328da5ac9e31b200d2f825e78a6bbc2214828927425ca15 46
 module fn fn.wasm sha256:fcca0abadcc6aee9742c3e1d5fd3ee2e79f318a47495a0bb54adbb87210e7202 587 kind=1
-module meta meta.wasm sha256:e9b80c0976de7018f88d264317680824c3acaeedfff1bc84ea91bd4f4906e163 662 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "vs.core/rt-nil"
 leaf fn 3 "vs.core/-c2-get3"
 leaf fn 4 "vs.thread/Stream"
 leaf fn 5 "vs.core/num-equals"
-leaf meta 0 "vs.core/prog--stream?--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--stream?--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-stream?
 type 1 [:fn [[[:any :call-any]] :boolean]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

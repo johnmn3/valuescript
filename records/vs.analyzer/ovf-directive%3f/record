@@ -3,25 +3,10 @@ name vs.analyzer/ovf-directive?
 source src/vs/analyzer.vs
 span sha256:943736a10d8ace04c49f1900b3c28477a020e486a5c5c506e1535c731d366b9e 140
 module fn fn.wasm sha256:0f44fab30ed3e566b63cc9974ad1474f03797aa86474d1ea7972831dc3204554 767 kind=1
-module meta meta.wasm sha256:e83c7fe4b4c9c2e5a2316ad13234a4ce498754ccb9095c6c7c66f20b0063f2ad 669 kind=0
 leaf fn 0 "--vs-long-overflow"
 leaf fn 1 "vs.core/num-equals"
-leaf meta 0 "vs.analyzer/ovf-directive?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ovf-directive?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01head"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:or :boolean :nil]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

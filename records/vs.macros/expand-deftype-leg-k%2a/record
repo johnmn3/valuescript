@@ -3,7 +3,6 @@ name vs.macros/expand-deftype-leg-k*
 source src/vs/macros.vs
 span sha256:91e6d82375e4a03cb62ae6c519f988ece569f96c38234219e07f6d7d61f3f8af 135
 module fn fn.wasm sha256:5f1eded73f4714a0a37ef75c0c5389c8aac381b9c7e6b3df9bf29fd00b3c976f 1603 kind=1
-module meta meta.wasm sha256:25bf407bfc70f16264f566ed16265a18ab20ace6e5b59a6ef44cb0adf106618d 759 kind=0
 leaf fn 0 "vs.kernel-collections/reader_accum_new"
 leaf fn 1 "vs.form-runtime/isVector"
 leaf fn 2 "vs.form-runtime/isList"
@@ -14,28 +13,9 @@ leaf fn 6 "vs.kernel-collections/reader_accum_push"
 leaf fn 7 "vs.core/num-lt"
 leaf fn 8 "vs.form-runtime/makeVector"
 leaf fn 9 "vs.macros/expand-deftype-leg-kh*"
-leaf meta 0 "vs.macros/expand-deftype-leg-k*"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01expand-deftype-leg-k*"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01qname"
-leaf meta 10 "\x01tname"
-leaf meta 11 "\x01form"
-leaf meta 12 "\x01mut"
-leaf meta 13 "\x01kind"
-leaf meta 14 "\x01cellctor"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.macros/-vec0
 type 1 [:all [t0 t1 t2 t3 t4] [[:Join t0 :string :string]] [:fn [[t0 :string t1 t2 t3 t4] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

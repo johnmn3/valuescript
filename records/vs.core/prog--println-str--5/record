@@ -3,31 +3,12 @@ name vs.core/prog--println-str--5
 source src/vs/core.vs
 span sha256:f1a18b729a26498a9e648a31f70d962f968b8fef3332b3601b7333bcd1e1588d 96
 module fn fn.wasm sha256:234f5b4f39689e012b97e8cf610383beb913fa9c816317d8801407251cab8f00 441 kind=1
-module meta meta.wasm sha256:0ded4d58ecd7ebae0d36e6c8032c4ad257c61278b6e1ddc3b21555a14ab58e9d 718 kind=0
 leaf fn 0 "vs.core/rt-vec-lit"
 leaf fn 1 "vs.core/prog-h-pr-join"
 leaf fn 2 "\x0a"
 leaf fn 3 "vs.core/rt-scat"
-leaf meta 0 "vs.core/prog--println-str--5"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--println-str--5"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "\x01c"
-leaf meta 12 "\x01d"
-leaf meta 13 "\x01e"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 t4] [:any [:no-summary "vs.core/rt-scat"]]]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

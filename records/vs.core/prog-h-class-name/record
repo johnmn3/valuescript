@@ -3,7 +3,6 @@ name vs.core/prog-h-class-name
 source src/vs/core.vs
 span sha256:fa9c088ac7f837584f4c5366b5464356bef129c72037b7c4417df7dccd33fda9 2641
 module fn fn.wasm sha256:a113e06b7b3962010b430cbd7c66270d0d3f0f2907ef448d009209d6497a55ae 8758 kind=1
-module meta meta.wasm sha256:f0d2154154ad5abf0773a182f57591882fc2c50165c10975f75db956914e7e89 664 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 "nil"
 leaf fn 2 "vs.core/rt-char?"
@@ -78,20 +77,6 @@ leaf fn 70 "clojure.lang.AFunction"
 leaf fn 71 "vs.core/prog-h-struct?"
 leaf fn 72 "vs.core/prog-h-typed-cname"
 leaf fn 73 "java.lang.Object"
-leaf meta 0 "vs.core/prog-h-class-name"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-class-name"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--string?--1
 inline vs.core/prog-h-pred-seq?
 inline vs.core/prog-h-pred-vec?
@@ -99,4 +84,4 @@ inline vs.core/prog-h-reduced?
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/frame-slot-offset"]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

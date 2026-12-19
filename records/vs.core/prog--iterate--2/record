@@ -4,30 +4,14 @@ source src/vs/core.vs
 span sha256:943fbdac012a40fda7223d64535e240f50512ca1456c2512dfe3ca03d49bef76 128
 module fn fn.wasm sha256:88189d590077065e66d307de9eeca2337edb116ea4d5b7b9083b8396f3bf53a7 456 kind=1
 module clo-efd853cab4528bd8 clo-efd853cab4528bd8.wasm sha256:87967d7d926f8a47d008a3c29bd512c512c75ea62e640877ee3f577911faeea1 623 kind=1 cid=clo-efd853cab4528bd8 capc=2 argc=0
-module meta meta.wasm sha256:e81ab7af78ff186484eeb4c2d5cdc60b9afcb9f63c7ea18d3890cdb1243e0198 674 kind=0
 leaf fn 0 "clo-efd853cab4528bd8"
 leaf fn 1 "clojure.lang.Iterate"
 leaf fn 2 "vs.core/lazy-seq-gen-v"
 leaf clo-efd853cab4528bd8 0 "vs.core/prog-h-coll-iterate-next"
 leaf clo-efd853cab4528bd8 1 "vs.core/frame-create"
-leaf meta 0 "vs.core/prog--iterate--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--iterate--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01x"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-cell
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.core/rt-call1"]]] [:any [:no-summary "vs.core/frame-create"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

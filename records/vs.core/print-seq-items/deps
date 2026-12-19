@@ -1,8 +1,6 @@
 aget
 alength
-clojure.core/merge
 js-array?
-list
 nil?
 type-byte
 vs.core/__vs-hmKeysArm
@@ -16,12 +14,8 @@ vs.core/num-add
 vs.core/num-equals
 vs.core/num-ge
 vs.core/print-array-items
-vs.core/prog-h-def-meta!
 vs.core/prog-h-tuple?
 vs.core/rt-hm-get3
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.core/vector-count
 vs.core/vector-nth-arm
 vs.core/vs-pr-str

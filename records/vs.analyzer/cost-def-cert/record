@@ -3,7 +3,6 @@ name vs.analyzer/cost-def-cert
 source src/vs/analyzer.vs
 span sha256:6056080f17ccdf32d934f42826e4f22743427d637f1bf22a106e6800db241978 815
 module fn fn.wasm sha256:e4cd8252bcd7531ed91a5abed13d5e8c460eff8f9fb6be299e4c96777d4c8b42 1506 kind=1
-module meta meta.wasm sha256:2d37234a565090973b3223a8e69740ce150c15c47f176e895dc6d2b5fb82b659 751 kind=0
 leaf fn 0 "vs.analyzer/ty-memo"
 leaf fn 1 "lookup-value"
 leaf fn 2 "reset!"
@@ -16,29 +15,10 @@ leaf fn 8 "vs.analyzer-scope/nsc-meta"
 leaf fn 9 "vs.analyzer/cost-typed-core"
 leaf fn 10 "vs.analyzer/cost-form-text"
 leaf fn 11 "vs.cost.infer/analyzer-certificate"
-leaf meta 0 "vs.analyzer/cost-def-cert"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01cost-def-cert"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01qualified"
-leaf meta 10 "\x01name-sym"
-leaf meta 11 "\x01dmeta"
-leaf meta 12 "\x01ns"
-leaf meta 13 "\x01dnode"
-leaf meta 14 "\x01init"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/cost-wants-cert?
-type 1 [:all [t0 t1 t2] [] [:fn [[:string t0 [:any [:no-summary "form-nth"]] t1 [:any [:no-summary "form-nth"]] t2] [:any [:no-instance :Seqable "[:tuple :string [:named {:callees [:any [:no-summary \"vs.core/rt-kvmap-own\"]] :claims [:tuple] :lp [:any [:no-summary \"vs.core/rt-kvmap-own\"]]}]]"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:tuple :keyword t0 [:vec [:tuple [:any [:interop "slot"]] [:any [:interop "name"]] :nil]] [:any :ambiguous]] :nil t4] [:Join t4 :nil t5]] [:fn [[t0 t1 [:any [:no-summary "form-nth"]] t2 [:any [:no-summary "form-nth"]] t3] [:any [:no-summary "vs.cost.infer/analyzer-certificate"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/cost-def-cert vs.analyzer/cost-typed-core vs.analyzer/ty-infer-root-now! vs.analyzer/ty-infer-def! vs.analyzer/ty-trace? System/getenv
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

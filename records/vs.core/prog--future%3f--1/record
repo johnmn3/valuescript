@@ -3,7 +3,6 @@ name vs.core/prog--future?--1
 source src/vs/core.vs
 span sha256:fa9855aeedc0d270d6e4b22cb2fadce12d639e4b7cd089654d49cc9212b7193a 46
 module fn fn.wasm sha256:460732606188a9aa1f5e446cac7fa3fc697946838adb9644322e285de36ff27e 1359 kind=1
-module meta meta.wasm sha256:5468c96d80e2f19c8f1abf85d20f0f627c7d9af702ac29de6efcdbce7ea79534 662 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "vs.core/rt-sorted?"
 leaf fn 2 "\x02:vs-type"
@@ -18,22 +17,8 @@ leaf fn 10 "future"
 leaf fn 11 "clojure.core/Delay"
 leaf fn 12 "\x02:vs-future"
 leaf fn 13 "vs.core/rt-truthy?"
-leaf meta 0 "vs.core/prog--future?--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--future?--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-future?
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-truthy?"]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

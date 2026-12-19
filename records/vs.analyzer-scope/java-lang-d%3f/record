@@ -3,7 +3,6 @@ name vs.analyzer-scope/java-lang-d?
 source src/vs/analyzer_scope.vs
 span sha256:fe7d95a9732bcf5fbd274e4b95c57ec7392dbac69514077515a137de7fa5ef04 696
 module fn fn.wasm sha256:a22d8f03ede10268e5d04201df4effa62b2830d686a588fbee9ca950a6341d0b 3078 kind=1
-module meta meta.wasm sha256:26c0f253d930cd37cc35e9e8230ea27c25b567812b03867eaa5e4e75442f303e 675 kind=0
 leaf fn 0 "AbstractMethodError"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "AssertionError"
@@ -28,21 +27,7 @@ leaf fn 20 "UnsatisfiedLinkError"
 leaf fn 21 "UnsupportedClassVersionError"
 leaf fn 22 "VerifyError"
 leaf fn 23 "VirtualMachineError"
-leaf meta 0 "vs.analyzer-scope/java-lang-d?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer-scope"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01java-lang-d?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

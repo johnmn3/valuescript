@@ -3,7 +3,6 @@ name vs.core/coll-count-rest
 source src/vs/core.vs
 span sha256:f9ec84fb0a79fa54b9428e19953ea22d0fb86a8d24ad4fcd2982962c0fe9ab2b 1092
 module fn fn.wasm sha256:ddf8b458cc47cf51f6afd7d76d9f75e530b409bd4d3d9835143e7c56d21438a8 3981 kind=1
-module meta meta.wasm sha256:5334e8c012799325c81f49d8984bc0cdc6f80040addb25de00b1d58dc69a7122 663 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "vs.core/vs-count"
@@ -33,24 +32,10 @@ leaf fn 25 "count: can't apply to symbol"
 leaf fn 26 "length"
 leaf fn 27 "a plain JS object counts through Object.keys, and a transient through its class state"
 leaf fn 28 "count: can't apply to "
-leaf meta 0 "vs.core/coll-count-rest"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01coll-count-rest"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01coll"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/-hostless-wall
 inline vs.core/coll-jsmap-tagged?
 type 1 [:fn [[[:any :recursive-type]] [:any [:interop "length"]]]]
 caps
 cons alloc
 layout value collection
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

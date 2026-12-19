@@ -3,7 +3,6 @@ name vs.macros/defstruct-core
 source src/vs/macros.vs
 span sha256:0c5740cd0aca8c3e2c4dff1ea04c00f963691266aa6c7c724bd9fcc928201891 119
 module fn fn.wasm sha256:f59dbc2277605971aea10e95b482a69827c18f13916d617b1bf22d585a7f6c30 3170 kind=1
-module meta meta.wasm sha256:a71bd959608c898aad6f8eef6346b45607933c4bc1800b524d4a179b515e3258 678 kind=0
 leaf fn 0 "def"
 leaf fn 1 "vs.reader-host/sym"
 leaf fn 2 "create-struct"
@@ -16,21 +15,6 @@ leaf fn 8 "vs.core/num-lt"
 leaf fn 9 "vs.form-runtime/isVector"
 leaf fn 10 "vs.form-runtime/isList"
 leaf fn 11 "vs.form-runtime/makeList"
-leaf meta 0 "vs.macros/defstruct-core"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01defstruct-core"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01name"
-leaf meta 10 "\x01ks"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.macros/-acc-into
 inline vs.macros/-acc1
 inline vs.macros/-list3
@@ -40,4 +24,4 @@ type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.form-runtime/makeLi
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

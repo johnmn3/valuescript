@@ -1,11 +1,5 @@
-clojure.core/merge
-list
 vs.core/deferred-text-shape
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-struct-alloc-t
 vs.core/rt-struct-set-mut
 vs.core/rt-var-find
-vs.core/rt-var-of-fn
 vs.macros/defn-core

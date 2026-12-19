@@ -3,25 +3,10 @@ name vs.jit-wasm/wmf-typeidxs
 source src/vs/jit_wasm.vs
 span sha256:6c76c0872d3cf2066cd6ab05b31a1b2f08f31bbfacbad589335895fbbd34d8a5 87
 module fn fn.wasm sha256:b801a7e2e8117eae1764b24e733a30d8f9b19c5aeb7f42a58c792899207a9624 1302 kind=1
-module meta meta.wasm sha256:9c783029a8f2346512565762811b91fb78e90088c1b29b894f55214809630c9b 662 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.jit-wasm/-vconj"
 leaf fn 2 "vs.core/num-lt"
-leaf meta 0 "vs.jit-wasm/wmf-typeidxs"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01wmf-typeidxs"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01k"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [[:Conj [:or :nil t1] :long t2]] [:fn [[t0] [:or :nil t1]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -1,13 +1,7 @@
-clojure.core/merge
 deref
-list
 vs.analyzer/auto-walk-busy
 vs.analyzer/eo-note-def!
 vs.analyzer/eo-on?
 vs.analyzer/f1-walk-q
 vs.core/num-equals
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

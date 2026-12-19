@@ -2,8 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-recur
 source src/vs/jit_wasm.vs
 span sha256:c1969ae7600322b442352f8405f0429818220ed9865422edcecd1a18e5967ea7 3036
-module fn fn.wasm sha256:2bd6ac7cff9c1a401c3962df10a043d7f6a6f51cc68c82a031d8672520501553 32605 kind=1
-module meta meta.wasm sha256:fecf1eb5b5718e81a4d280d5f2f3e413470666ff2421b236729591b40935abe0 726 kind=0
+module fn fn.wasm sha256:98dfad6f4304037be2eb5476ce882a479af28ff633651d327f724ff0f1a54f38 32484 kind=1
 leaf fn 0 "vs.jit-wasm/-ir-node-block?"
 leaf fn 1 "args"
 leaf fn 2 "vs.jit-wasm/-ir-slab-get"
@@ -47,24 +46,6 @@ leaf fn 39 "vs.jit.wasm-builder/wasm-buffer-br-if"
 leaf fn 40 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 41 "vs.jit.wasm-builder/wasm-buffer-uleb"
 leaf fn 42 "\x02:recur"
-leaf meta 0 "vs.jit-wasm/w5-emit-recur"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-recur"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01env"
-leaf meta 12 "\x01depth"
-leaf meta 13 "\x01slots"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vnth
 inline vs.jit-wasm/recur-argc
@@ -86,4 +67,4 @@ type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10] [[:Conj [:or :nil t2] :long t4]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

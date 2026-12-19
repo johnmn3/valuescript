@@ -3,25 +3,9 @@ name vs.core/prog--pr--2
 source src/vs/core.vs
 span sha256:6c2cb80fd59afb993483357fd499a10446a762970419e6f1f9c651c88136cbff 72
 module fn fn.wasm sha256:01dd7e923291c69ebc2bec75c1d3dbf0853c33967c83f5dfb520e5d7395de45e 427 kind=1
-module meta meta.wasm sha256:3d332455283404968c2e3b72c84c3d649a77836308559ccdf8166062a39a349c 664 kind=0
 leaf fn 0 "vs.core/rt-vec-lit"
 leaf fn 1 "vs.core/prog-h-pr-join"
 leaf fn 2 "vs.core/rt-write"
-leaf meta 0 "vs.core/prog--pr--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--pr--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-write"]]]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
 caps-direct wasi:cli/stderr vs.core/rt-write
@@ -32,4 +16,4 @@ caps-path wasi:cli/stdout vs.core/prog--pr--2 vs.core/rt-write
 caps-path wasi:io/streams vs.core/prog--pr--2 vs.core/rt-write
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

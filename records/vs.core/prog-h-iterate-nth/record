@@ -3,26 +3,10 @@ name vs.core/prog-h-iterate-nth
 source src/vs/core.vs
 span sha256:1213535ad927ba93bf34e56b28a3ae284c81b586f6cf6f9d6dca50751845f745 170
 module fn fn.wasm sha256:71d2b738f1d21ffc7fcabd526ac52758198cb7b5aa47b1a5cbccb9803ddc63d8 1282 kind=1
-module meta meta.wasm sha256:9d0b6e829812a0b17cd229eff24f3f6dfe7c222ea45d5d4030b9e205c427ed65 678 kind=0
 leaf fn 0 "vs.core/rt-call1"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.core/num-sub"
-leaf meta 0 "vs.core/prog-h-iterate-nth"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-iterate-nth"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01c"
-leaf meta 10 "\x01i"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [[:Arith :sub t2 :long t3] [:Join t1 t3 t2]] [:fn [[t0 t1] [:any [:no-summary "vs.core/frame-slot-offset"]]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

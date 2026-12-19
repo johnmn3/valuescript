@@ -3,25 +3,9 @@ name vs.jit-wasm/mb-set-funcref-param
 source src/vs/jit_wasm.vs
 span sha256:8dbf612834e5e5082de9fc6531703d5467df4136bea24ba723fbc31de8e494a0 124
 module fn fn.wasm sha256:abdce318a1bbb674ed88698941bf04fb1259e5f90756f46e59df5c84599545ea 498 kind=1
-module meta meta.wasm sha256:952be1d49feccc1a4ce39b4d5dcb970329264fb751373b65646556dc4e573d09 694 kind=0
 leaf fn 0 "_wbSlab"
 leaf fn 1 "vs.jit.wasm-builder/wasm-buffer-set-add"
-leaf meta 0 "vs.jit-wasm/mb-set-funcref-param"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01mb-set-funcref-param"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01slot"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

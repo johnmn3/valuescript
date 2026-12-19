@@ -3,7 +3,6 @@ name vs.jit-wasm/wmf-all-native?
 source src/vs/jit_wasm.vs
 span sha256:065a03f882f19237a628d8c3ef3ed8a62f0b6f5cc255d7040724fbf466b3df0f 365
 module fn fn.wasm sha256:08de5ee79e081bde42e634f04d47e793e3f04c54369d357dedd3278c5464e977 3081 kind=1
-module meta meta.wasm sha256:40c401843b32974b7ea87123cd9935c8b1ec3c11f50e40202e1ae54f4c2bd858 670 kind=0
 leaf fn 0 "vs.jit-wasm/-vcount"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.jit-wasm/-vnth"
@@ -17,22 +16,8 @@ leaf fn 9 "vs.jit-wasm/w5-collect-pairs"
 leaf fn 10 "vs.core/num-equals"
 leaf fn 11 "vs.jit-wasm/body-uses-self-slot"
 leaf fn 12 "vs.core/num-lt"
-leaf meta 0 "vs.jit-wasm/wmf-all-native?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01wmf-all-native?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01fns"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w4-scalar-native?
 type 1 [:all [t0 t1] [[:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t1]] [:fn [[[:or :nil t0]] :boolean]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

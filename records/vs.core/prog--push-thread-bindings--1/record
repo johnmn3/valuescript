@@ -3,23 +3,8 @@ name vs.core/prog--push-thread-bindings--1
 source src/vs/core.vs
 span sha256:73880d3dde4c3c5809d9ecaf374d3f95bf1509c6a9a8426363ce942951a7c4f1 65
 module fn fn.wasm sha256:bb3c60ea3992147935a935fb6640df9f98f588f947926407eac56c1468bfcb6b 351 kind=1
-module meta meta.wasm sha256:bca6d31442d848ac11003a4e17adbfd67d3c007cd5a78c9a1b379fcfe5947940 688 kind=0
 leaf fn 0 "vs.core/rt-bind-push"
-leaf meta 0 "vs.core/prog--push-thread-bindings--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--push-thread-bindings--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01m"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-bind-push"]]]]]
 caps
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

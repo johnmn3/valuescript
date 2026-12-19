@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:2d3707b2959be79a9b9b78fb52bd96e1f587eace12e0271f47df2b3efe81db5f 158
 module fn fn.wasm sha256:f76912c52759cab39ddef365e7d04e12effd4ba173c7ebbbb0161e36389f1b3b 640 kind=1
 module clo-79edd35d7ae8d8e3 clo-79edd35d7ae8d8e3.wasm sha256:4866042ca2c1283019c530cda0a4d7f7245d3d5484f1240e94ddc646226161c8 380 kind=1 cid=clo-79edd35d7ae8d8e3 capc=1 argc=3
-module meta meta.wasm sha256:b249e9c8add01e6372e81203474af5f9485854560054b22b6f7188a97690051c 682 kind=0
 leaf fn 0 "clo-79edd35d7ae8d8e3"
 leaf fn 1 "vs.core/rt-map0"
 leaf fn 2 "vs.core/prog--reduce-kv"
@@ -13,24 +12,9 @@ leaf fn 4 "vs.core/rt-nil?"
 leaf fn 5 "vs.core/prog--with-meta--2"
 leaf clo-79edd35d7ae8d8e3 0 "vs.core/rt-call1"
 leaf clo-79edd35d7ae8d8e3 1 "vs.core/rt-passoc"
-leaf meta 0 "vs.core/prog--update-keys--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--update-keys--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01m"
-leaf meta 10 "\x01f"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-keep-meta
 type 1 [:all [t0] [] [:fn [[[:any :call-any] t0] [:any :call-any]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

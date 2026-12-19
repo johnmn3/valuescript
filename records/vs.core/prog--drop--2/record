@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:1258c8786b14b6ac1183ef7afb00e7a0556d00205062750af39963de77b5cfa7 386
 module fn fn.wasm sha256:c17e45531ecc75be0bd38a02d151af017e44f636a8e2f2ba9082f433467a8d6e 4011 kind=1
 module clo-8fb0be657789a91a clo-8fb0be657789a91a.wasm sha256:d9bee3a4929adb7ccedb714f4567c09b49ac5b5376c64a9f91e8e53dd3ae64d5 1333 kind=1 cid=clo-8fb0be657789a91a capc=2 argc=0
-module meta meta.wasm sha256:a88e841fe3325b4c8f0e9255256711c0c4a07e4f522145270b78b8fc8fd70da3 669 kind=0
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/num-float?"
 leaf fn 2 "vs.core/num-int?"
@@ -32,21 +31,6 @@ leaf clo-8fb0be657789a91a 1 "vs.core/rt-nil?"
 leaf clo-8fb0be657789a91a 2 "vs.core/prog--rest"
 leaf clo-8fb0be657789a91a 3 "vs.core/rt-lng-bits"
 leaf clo-8fb0be657789a91a 4 "vs.core/num-lt"
-leaf meta 0 "vs.core/prog--drop--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--drop--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n0"
-leaf meta 10 "\x01c"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-async-iterable?
 inline vs.core/prog-h-count-num
 inline vs.core/prog-h-lzcount
@@ -55,4 +39,4 @@ type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/rt-
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

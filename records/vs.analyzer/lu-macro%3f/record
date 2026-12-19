@@ -3,7 +3,6 @@ name vs.analyzer/lu-macro?
 source src/vs/analyzer.vs
 span sha256:499bdad8e91487535657522967c33c81cfd2d7aad9fe9020678c8cba96a95f1e 456
 module fn fn.wasm sha256:d366d7925723798868b4a6ebc571d00f2743dd97e3e7a0f257858e008d792be1 3397 kind=1
-module meta meta.wasm sha256:85c84dd6f499d2b92f2063511d923fd6391e0a848d3657cbc618d8f0bd6fc677 685 kind=0
 leaf fn 0 "vs.analyzer-scope/sc-lookup"
 leaf fn 1 "vs.macros/builtin-macro-name?"
 leaf fn 2 "vs.analyzer/mx-macro-ref-for-head"
@@ -16,27 +15,11 @@ leaf fn 8 "vs.core/num-lt"
 leaf fn 9 "/"
 leaf fn 10 "vs.core/num-gt"
 leaf fn 11 "vs.analyzer/__vs-nsReferMacro"
-leaf meta 0 "vs.analyzer/lu-macro?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01lu-macro?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01h"
-leaf meta 10 "\x01ns"
-leaf meta 11 "\x01scope"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/local-head?
 inline vs.analyzer/mx-macro-for-head
 inline vs.analyzer/ns-refer-macro
-type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] :boolean]]]
+type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:or :nil t1] [:or :nil t2]] :boolean]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

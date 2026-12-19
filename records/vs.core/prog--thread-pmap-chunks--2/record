@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:8ceeeeaae2a7836428574822b0e91753391a547ffb7bdb139094b8b5a8c0fbb3 230
 module fn fn.wasm sha256:487fb2a90f1357f6cb9dae38c7270bfc51088fbb8429699c743eb6c770997244 885 kind=1
 module clo-5c95c49276cb51de clo-5c95c49276cb51de.wasm sha256:74f939f8356dbe2200de350c36dccf1564091894183d4eae3e32380565c12d0f 392 kind=1 cid=clo-5c95c49276cb51de capc=1 argc=1
-module meta meta.wasm sha256:467fdab32de781a06f2db352ba1dcb116b02d4b9c8f2f319ab97d56ea334fdb8 701 kind=0
 leaf fn 0 "vs.core/prog--vec--1"
 leaf fn 1 "vs.core/rt-count"
 leaf fn 2 "vs.core/num-lt"
@@ -15,24 +14,9 @@ leaf fn 6 "vs.core/prog-h-hof-each"
 leaf fn 7 "vs.core/rt-accvec"
 leaf fn 8 "vs.core/prog-h-par-dispatch"
 leaf clo-5c95c49276cb51de 0 "vs.core/prog-h-par-stat!"
-leaf meta 0 "vs.core/prog--thread-pmap-chunks--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--thread-pmap-chunks--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01chunks"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--mapv
 type 1 [:fn [[[:fn [[[:any [:no-summary "vs.core/vector-nth2"]]] [:any [:no-summary "vs.core/rt-vec0"]]]] [:any [:no-summary "vs.core/rt-seq-from"]]] [:any [:no-summary "vs.core/rt-accvec"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,7 +3,6 @@ name vs.wasm.backend/d-rung-dbl-door
 source src/vs/wasm/backend.vs
 span sha256:b3db044de5ebc028d769e6dcb772aef6c89100815028af05eb0c00abb0e3f5d6 1313
 module fn fn.wasm sha256:b5ee088758a4674addac3e6054f1954edfb41046038632d7a801b45deaa9e30b 2949 kind=1
-module meta meta.wasm sha256:71f2c9763892a41fa77475766a188377382af26759bf0502e20e052fe1c8f312 1109 kind=0
 leaf fn 0 "vs.compiler-utils/form-nth"
 leaf fn 1 "vs.jit-wasm/w5-mmap-scratch"
 leaf fn 2 "l"
@@ -55,33 +54,13 @@ leaf fn 47 "vs.compiler-utils/form-conj"
 leaf fn 48 "vs.wasm.backend/callee"
 leaf fn 49 "vs.compiler-utils/dsl-list*"
 leaf fn 50 "\x01wasm\x00f64-load"
-leaf meta 0 "vs.wasm.backend/d-rung-dbl-door"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.wasm.backend"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01d-rung-dbl-door"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "w5-emit-rung-dbl-door: THE DOUBLE DOOR \xe2\x80\x94 the operand a, which the rung does not class, as the f64 its op needs: boxed into the\x0a   derived i32 scratch t; a Long in i32 ($i32p) unboxed and converted; else, unless t is a FLOAT64 block read in place\x0a   (d-f64box-test), the num-double row by name over the box, its FLOAT64 answer into t; then the double @+16"
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cx"
-leaf meta 12 "\x01a"
-leaf meta 13 "\x01env"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "zipmap"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.wasm.backend/cx-mb
 inline vs.wasm.backend/d-unbox-q
 inline vs.wasm.backend/dcall-form
 inline vs.wasm.backend/gap!
 inline vs.wasm.backend/lsym
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.core/rt-addr"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t5] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t6]] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
-caps wasi:cli/environment
-caps-path wasi:cli/environment vs.wasm.backend/d-rung-dbl-door vs.wasm.backend/d-emit-as-boxed vs.jit-wasm/w5-nilbool-kind vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/call-arg"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

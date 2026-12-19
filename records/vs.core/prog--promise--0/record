@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:ed445fd3423738e18ac26863e23dde0434db2caed3aa665f5b0651446b2108db 778
 module fn fn.wasm sha256:0cf5118e0374c2f5073ec883a565ae581a7ae7635a6458d08ca87fbe6415bacb 624 kind=1
 module clo-1adb2f2dd53a0562 clo-1adb2f2dd53a0562.wasm sha256:e1d7f8a40428471d8ab4b3695faa6f26a8c35491704a9463062f7433109bf791 425 kind=1 cid=clo-1adb2f2dd53a0562 capc=1 argc=2
-module meta meta.wasm sha256:e9d192c3faf26e2f6162257dfcfc8bfab93407bd7d00205380048783d88b8549 646 kind=0
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/rt-atom-new"
 leaf fn 2 "vs.core/rt-map0"
@@ -18,22 +17,9 @@ leaf fn 9 "vs.core/rt-vfn"
 leaf clo-1adb2f2dd53a0562 0 "vs.core/rt-seqkind"
 leaf clo-1adb2f2dd53a0562 1 "vs.core/rt-seqat"
 leaf clo-1adb2f2dd53a0562 2 "vs.core/prog-h-promise-deliver"
-leaf meta 0 "vs.core/prog--promise--0"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--promise--0"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-promise-atom
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-vfn"]]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

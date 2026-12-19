@@ -3,7 +3,6 @@ name vs.core/prog--disj!--2
 source src/vs/core.vs
 span sha256:e737de65a6ca4d7896361686ad3ac01865be0de3fe6c328a39560b6108b4ae05 162
 module fn fn.wasm sha256:03d141b03750b189c69515e548a33e8728743e8acff95085e5f9161113f54cd6 1511 kind=1
-module meta meta.wasm sha256:741b535ec444b0cbeef11f5efa029d443a9220e95caf162a2dee2684de6acb5a 670 kind=0
 leaf fn 0 "vs.core/rt-transient?"
 leaf fn 1 "vs.core/rt-transient-dissoc"
 leaf fn 2 "vs.core/rt-persisted?"
@@ -25,25 +24,10 @@ leaf fn 17 "disj: not a set: "
 leaf fn 18 "vs.core/rt-jstype"
 leaf fn 19 "vs.core/prog--str--2"
 leaf fn 20 "vs.core/rt-call2"
-leaf meta 0 "vs.core/prog--disj!--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--disj!--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01t"
-leaf meta 10 "\x01x"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--disj--2
 inline vs.core/prog-h-tr-done
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-transient-dissoc"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

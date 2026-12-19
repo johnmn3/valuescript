@@ -1,9 +1,7 @@
-clojure.core/merge
 deref
 form-count
 form-nth
 js-string?
-list
 nil?
 not
 reader-symbol-name
@@ -60,10 +58,6 @@ vs.analyzer/vs-analyze
 vs.analyzer/vs-child-opts
 vs.core/num-equals
 vs.core/num-gt
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core
 vs.macros/or-core

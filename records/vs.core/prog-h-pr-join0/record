@@ -3,7 +3,6 @@ name vs.core/prog-h-pr-join0
 source src/vs/core.vs
 span sha256:3a925c67cef385c1660f2c5be88b8967e8e5f4498a8d641c0d2e99972e75a14d 516
 module fn fn.wasm sha256:fa4cf4b289497c456f27602f72dfba6c9c490c70cf7245a21ac594eebe7c360e 1514 kind=1
-module meta meta.wasm sha256:b373c637e48bde8b5f0c7785add83bfcd00d2244836998a40f95939a2f7519fd 678 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 ""
 leaf fn 2 "vs.core/rt-vec-in?"
@@ -17,24 +16,9 @@ leaf fn 9 "vs.core/rt-scat"
 leaf fn 10 "vs.core/vs-pr-str"
 leaf fn 11 "vs.core/rt-lng-bits"
 leaf fn 12 " "
-leaf meta 0 "vs.core/prog-h-pr-join0"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-pr-join0"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01xs"
-leaf meta 10 "\x01print?"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-pr1
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-accvec"]] [:or :boolean :nil]] [:any [:no-summary "vs.core/rt-str1"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

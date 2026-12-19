@@ -3,7 +3,6 @@ name vs.analyzer/par-light-form?
 source src/vs/analyzer.vs
 span sha256:304ab5481c7e2c00e894552b47e120f44c1babafc7e0842ba8d903e8fbae5e6b 886
 module fn fn.wasm sha256:c9c65d98bebbdfd68bdc71970026d759f0cb87e89733128c2487e35ad41eb484 5743 kind=1
-module meta meta.wasm sha256:9ed10c49e48dc3e8419a68d64209e9d3914108459d6fe8b9630277e6eb4bbeca 698 kind=0
 leaf fn 0 "vs.analyzer/form-set?"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.core/num-equals"
@@ -23,27 +22,11 @@ leaf fn 15 "lookup-value"
 leaf fn 16 "deref"
 leaf fn 17 "vs.core/num-sub"
 leaf fn 18 "light"
-leaf meta 0 "vs.analyzer/par-light-form?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01par-light-form?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01locals"
-leaf meta 11 "\x01ns"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/f1-local?
 inline vs.analyzer/par-light-kids?
 inline vs.analyzer/par-light-q?
-type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] :boolean]]]
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t0]] :boolean]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

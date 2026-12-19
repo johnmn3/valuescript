@@ -3,7 +3,6 @@ name vs.analyzer/mx-expand
 source src/vs/analyzer.vs
 span sha256:923ad44b06f2723b87bfd2fc2900a55eddb8184fa62cd799d8358552673ae216 1322
 module fn fn.wasm sha256:2c42b92ac4a73f6f4d087ed7af27f1dedc2bd0dd70ff5feb34bc899b3a274e06 3575 kind=1
-module meta meta.wasm sha256:ba0a809fd6d184556449480c26563bf2c7e682b5e29b5e53b09a3de8f0328c12 701 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/mx-macro-ref-for-head"
 leaf fn 2 "vs.analyzer/rt-macro-edge"
@@ -30,27 +29,10 @@ leaf fn 22 "Wrong number of args ("
 leaf fn 23 ") passed to: "
 leaf fn 24 "vs.analyzer/mx-env-map"
 leaf fn 25 "vs.analyzer/mx-call-loaded"
-leaf meta 0 "vs.analyzer/mx-expand"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01mx-expand"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01um"
-leaf meta 10 "\x01form"
-leaf meta 11 "\x01scope"
-leaf meta 12 "\x01ns"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/mx-lookup
 inline vs.analyzer/vs-compile-error!
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 [:any [:no-summary "form-nth"]] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.reader/reader-error!"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

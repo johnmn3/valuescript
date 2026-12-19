@@ -4,7 +4,6 @@ source src/vs/core.vs
 span sha256:d0aab176b48da5141b625b3e62296bdf695b045ad8272a8c48b9415c61674a0c 183
 module fn fn.wasm sha256:0604b47c576a0cdf388656ae04a10b8384ce03d9c6c78d3f9ae8fb0ad39888df 1651 kind=1
 module clo-11f6291faba5a25c clo-11f6291faba5a25c.wasm sha256:825d96033cb546023c17f185812a8996ab254b28909cd6b6599ec34d225e5a3a 360 kind=1 cid=clo-11f6291faba5a25c capc=0 argc=3
-module meta meta.wasm sha256:785c757fdc1821d5bae5068a8f30afd89f42c1093151cd35bdeab51a7ad090a5 683 kind=0
 leaf fn 0 " vs-hierarchy-atom"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -27,21 +26,6 @@ leaf fn 18 "vs.core/prog-h-state-commit-loop!"
 leaf fn 19 "vs.core/prog-h-state-swap-loop!"
 leaf fn 20 "vs.core/rt-nil"
 leaf clo-11f6291faba5a25c 0 "vs.core/prog--underive--3"
-leaf meta 0 "vs.core/prog--underive--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--underive--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01tag"
-leaf meta 10 "\x01parent"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--swap!--4
 inline vs.core/prog-h-hier-atom
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-vslice"]] [:any [:no-summary "vs.core/rt-nil"]]] [:any [:no-summary "vs.core/rt-nil"]]]]
@@ -51,4 +35,4 @@ caps-path wasi:cli/stdout vs.core/prog--underive--2 vs.core/prog--swap!--4 vs.co
 caps-path wasi:io/streams vs.core/prog--underive--2 vs.core/prog--swap!--4 vs.core/prog-h-state-commit-loop! vs.core/prog-h-state-pinned-apply vs.core/prog-h-state-guarded-apply vs.core/prog-h-hof-apply vs.core/prog-h-hof-lzapply vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

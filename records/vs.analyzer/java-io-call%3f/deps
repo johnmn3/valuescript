@@ -1,8 +1,6 @@
-clojure.core/merge
 deref
 form-count
 form-nth
-list
 nil?
 not
 reader-symbol-name
@@ -16,10 +14,6 @@ vs.analyzer/scope-local
 vs.analyzer/string-form?
 vs.core/num-equals
 vs.core/num-ge
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core
 vs.macros/or-core

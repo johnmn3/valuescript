@@ -3,26 +3,11 @@ name vs.core/prog-h-hexval
 source src/vs/core.vs
 span sha256:88b2ea562d918c517fff00f340c5fcf9ff0fa01b26e0ed32aef3d85f21823694 81
 module fn fn.wasm sha256:9cc756f821c30a934970ea9c0a01ffd79857e1a80a2a5dd0648be4ee55d23812 1202 kind=1
-module meta meta.wasm sha256:ee7010598321cf53f4284663922d3599b5127b8a0697b1f596199807ad81be8a 656 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-le"
 leaf fn 2 "vs.core/num-sub"
 leaf fn 3 "vs.core/num-ge"
-leaf meta 0 "vs.core/prog-h-hexval"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-hexval"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01c"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [[:Arith :sub t0 :long t1]] [:fn [[t0] t1]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

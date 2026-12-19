@@ -3,7 +3,6 @@ name vs.core/prog-h-vfuture-from-slot
 source src/vs/core.vs
 span sha256:29575d3737cd179a422badb8aeebf9ca07685af27cd3b3f67bd982fa358f4c29 68
 module fn fn.wasm sha256:a98ebc1dd100a611f2926a4829f4f2d7ff62b32a2201b1bceca22dd5fc296981 569 kind=1
-module meta meta.wasm sha256:80ceb4b0008ba22ec5d718f59f8507c9832f9ddd38f718afd14deb3f7293c8fc 681 kind=0
 leaf fn 0 "vs.core/rt-map0"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "java.util.concurrent.FutureTask"
@@ -13,23 +12,9 @@ leaf fn 5 "vs.core/rt-nil"
 leaf fn 6 "vs.core/rt-volatile-new"
 leaf fn 7 "\x02:thunk"
 leaf fn 8 "\x02:slot"
-leaf meta 0 "vs.core/prog-h-vfuture-from-slot"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-vfuture-from-slot"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01slot"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-vfuture-new
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-passoc"]]]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,7 +3,6 @@ name vs.ir/vs-emit-ir-inner
 source src/vs/ir.vs
 span sha256:8a425541ce8b05e9faf7d59d89c25a86435604c2dbfe01b233d82413232b8598 2835
 module fn fn.wasm sha256:f35fd1b3939d66fee008271e9306bb8ff51852cc196506b98f3551fac52325f8 4635 kind=1
-module meta meta.wasm sha256:5b2c74f5be60a280aafe81706b26fc87c68fdee2c76c84f32ff6a46a9d10a81c 665 kind=0
 leaf fn 0 "vs.ir/js-number?"
 leaf fn 1 "vs.ir/__vs-anodeViewOf"
 leaf fn 2 "op"
@@ -69,23 +68,9 @@ leaf fn 61 "\""
 leaf fn 62 "str"
 leaf fn 63 "ex-info"
 leaf fn 64 "throw-error"
-leaf meta 0 "vs.ir/vs-emit-ir-inner"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.ir"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-emit-ir-inner"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01analyzed"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.ir/vs-ir-node
 type 1 [:fn [[[:any [:interop "body"]]] [:any [:no-summary "vs.ir/ir-symbol-ref-create"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

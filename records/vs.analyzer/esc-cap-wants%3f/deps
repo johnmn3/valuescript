@@ -1,12 +1,6 @@
-clojure.core/merge
-list
 vs.analyzer/esc-cap-site?
 vs.analyzer/esc-map-names
 vs.analyzer/f1-top-name
 vs.core/char-count
 vs.core/num-lt
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

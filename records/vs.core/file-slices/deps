@@ -1,5 +1,3 @@
-clojure.core/merge
-list
 vs.core/file-range-size
 vs.core/fr-open-stamped
 vs.core/fr-restamp!
@@ -17,16 +15,12 @@ vs.core/prog--nth--2
 vs.core/prog--quot--2
 vs.core/prog--vector--1
 vs.core/prog--vector--3
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
 vs.core/rt-nil
 vs.core/rt-nil?
-vs.core/rt-ns-of
 vs.core/rt-num?
 vs.core/rt-str-find
 vs.core/rt-strlen
 vs.core/rt-struct-get
-vs.core/rt-var-of-fn
 vs.core/rt-vconj
 vs.core/rt-vcount
 vs.core/rt-vec0

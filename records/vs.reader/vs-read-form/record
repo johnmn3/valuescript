@@ -3,7 +3,6 @@ name vs.reader/vs-read-form
 source src/vs/reader.vs
 span sha256:4ed36cdf467accc2d5de10557835c57d966eb30f771efc59fd89d21193f93669 2324
 module fn fn.wasm sha256:e299cb21c2e050e921ee4277b45ba6b05f75823c1f9697660c5bef872bc5d31a 5526 kind=1
-module meta meta.wasm sha256:95549e48ba63c08664d6f082f50a101f6cfe034a9e88b4809a133668dc60cdc1 663 kind=0
 leaf fn 0 "vs.reader/vs-skip-whitespace"
 leaf fn 1 "vs.reader/cursor-at-end?"
 leaf fn 2 "vs.reader/eof-sentinel"
@@ -33,22 +32,8 @@ leaf fn 25 "vs.reader/cursor-peek"
 leaf fn 26 "str"
 leaf fn 27 "vs.reader/reader-error!"
 leaf fn 28 "vs.reader/attach-loc"
-leaf meta 0 "vs.reader/vs-read-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.reader"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-read-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01reader"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :string]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

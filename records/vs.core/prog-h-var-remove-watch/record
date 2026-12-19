@@ -3,7 +3,6 @@ name vs.core/prog-h-var-remove-watch
 source src/vs/core.vs
 span sha256:6255af8924dd4bf92bda27566f062590f2909c6288f0c6b662a0993ad50754ea 235
 module fn fn.wasm sha256:bdd21291394263bd408540f06960e636afe14d35dd3c359c8fcee51c5cbed4be 1408 kind=1
-module meta meta.wasm sha256:1cd1dfeb93bb47ff283bc8b120dc894967740708bf4ca0d4244fcb9a3198fc5b 688 kind=0
 leaf fn 0 "vs.core/rt-var-flags"
 leaf fn 1 "vs.core/prog--bit-and--2"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -22,25 +21,10 @@ leaf fn 14 "vs.core/rt-map-dissoc"
 leaf fn 15 "vs.core/rt-passoc"
 leaf fn 16 "vs.core/rt-var-flags-swap!"
 leaf fn 17 "vs.core/rt-var-set!"
-leaf meta 0 "vs.core/prog-h-var-remove-watch"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-var-remove-watch"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "\x01k"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-var-state
 inline vs.core/prog-h-vw!
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] t0]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

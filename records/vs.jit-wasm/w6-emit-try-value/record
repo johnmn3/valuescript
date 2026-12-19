@@ -3,30 +3,13 @@ name vs.jit-wasm/w6-emit-try-value
 source src/vs/jit_wasm.vs
 span sha256:aa9a347af7f44294a846b83240396d3ff1d945e33e4025bc7bda1883d6a3e33d 211
 module fn fn.wasm sha256:0ef32b1874d172f88f0a084c3b6b4ed71ebaa3ed8e5f819af5e0b78c1b10221f 866 kind=1
-module meta meta.wasm sha256:7b83ba975c68f9591ab20a26a3cf5e0776890cae65aa8fec3e16f2402468ffc5 702 kind=0
 leaf fn 0 "vs.jit-wasm/w6-value-mt"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.jit-wasm/emit-gap"
 leaf fn 4 "vs.jit-wasm/w6-emit-try-value-i32"
-leaf meta 0 "vs.jit-wasm/w6-emit-try-value"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w6-emit-try-value"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "\x01env"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

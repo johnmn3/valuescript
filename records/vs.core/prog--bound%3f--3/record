@@ -3,30 +3,13 @@ name vs.core/prog--bound?--3
 source src/vs/core.vs
 span sha256:f12cf165e0fe35cdd036bcd48d977806feb28de2240773e6e670a07349e22509 83
 module fn fn.wasm sha256:4f9ffb8d46d96c6276b984e8ec2b4772690bacb275a0f089c9d368b3450a827a 1211 kind=1
-module meta meta.wasm sha256:7db7b07ba2ac81ace4ec686457d09b525fdc7dec9105bbaa06dc1a90b3b8bb8a 684 kind=0
 leaf fn 0 "vs.core/rt-var?"
 leaf fn 1 "vs.core/prog-h-cast-error"
 leaf fn 2 "vs.core/rt-thread-bound?"
 leaf fn 3 "vs.core/prog-h-has-root?"
-leaf meta 0 "vs.core/prog--bound?--3"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--bound?--3"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "\x01c"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--bound?--1
 inline vs.core/prog--bound?--2
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] :boolean]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

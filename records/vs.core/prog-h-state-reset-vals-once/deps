@@ -1,9 +1,6 @@
-clojure.core/merge
-list
 vs.core/num-add
 vs.core/num-equals
 vs.core/num-lt
-vs.core/prog-h-def-meta!
 vs.core/prog-h-state-cap-exhausted
 vs.core/prog-h-state-notify
 vs.core/prog-h-state-take
@@ -11,7 +8,4 @@ vs.core/prog-h-state-validate
 vs.core/rt-atom-cas-id!
 vs.core/rt-atom-mark!
 vs.core/rt-atom-retire!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

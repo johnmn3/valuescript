@@ -24,7 +24,6 @@ vs.core/num-gt
 vs.core/num-inc
 vs.core/num-le
 vs.core/num-lt
-vs.core/rt-drop-own
 vs.core/rt-supersede
 vs.jit-wasm/-vcount
 vs.jit-wasm/-vempty

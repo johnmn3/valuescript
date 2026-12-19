@@ -3,26 +3,11 @@ name vs.core/prog--atom?--1
 source src/vs/core.vs
 span sha256:8e96932db01dec961c8cdd3177912d864d4bdff336585d3173325fea17d4d8ed 101
 module fn fn.wasm sha256:2905494fa8e6a90d819db4736970f045cd93db2fda9f02d50364840c9048da8c 520 kind=1
-module meta meta.wasm sha256:994f6a576cab468783895d2bf6ddca4bdbafaa3e09c62cdb212c05e785be11c9 658 kind=0
 leaf fn 0 "vs.core/-atom?"
 leaf fn 1 "kind"
 leaf fn 2 "vs.core/rt-atom-meta-get"
 leaf fn 3 "vs.core/rt-nil?"
-leaf meta 0 "vs.core/prog--atom?--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--atom?--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-nil?"]]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

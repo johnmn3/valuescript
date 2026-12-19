@@ -3,22 +3,7 @@ name vs.analyzer/null-form?
 source src/vs/analyzer.vs
 span sha256:cbc42c43e77ef959bac12f460b5136e8bfe47e05a4f9a7e9c13207c6a0b0e030 30
 module fn fn.wasm sha256:016e62ebc36792abe668569f287ee539b07dd70071f4fab6f09ec56f0ff61815 390 kind=1
-module meta meta.wasm sha256:d00b308a43b1adbefbcca946afb778e8f86be1d46c8fdc47d5d797fa32dedf7f 658 kind=0
-leaf meta 0 "vs.analyzer/null-form?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01null-form?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

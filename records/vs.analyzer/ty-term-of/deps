@@ -1,7 +1,5 @@
-clojure.core/merge
 conj
 into
-list
 not
 nth
 reduce
@@ -24,11 +22,7 @@ vs.core/char-count
 vs.core/num-add
 vs.core/num-equals
 vs.core/num-lt
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-supersede
-vs.core/rt-var-of-fn
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/or-core

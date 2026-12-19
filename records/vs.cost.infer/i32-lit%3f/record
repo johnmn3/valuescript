@@ -2,7 +2,7 @@ vs-record 1
 name vs.cost.infer/i32-lit?
 source src/vs/cost/infer.vs
 span sha256:80ca3b7cc504201cbb964e3dc590bdf9e9fd6e0ad330dd8bafb594eaa2215e50 125
-module fn fn.wasm sha256:00c1290e5d1951f83519390771df0080f3f04dd309e8522146ea779a1b9ba04d 962 kind=1
+module fn fn.wasm sha256:c369c5b9bc581ef619ce4185ca4dcb86b42f077fd364aba6f3b9e17ba9642ac2 929 kind=1
 leaf fn 0 "\x02:lit"
 leaf fn 1 "first"
 leaf fn 2 "identical?"
@@ -11,9 +11,8 @@ leaf fn 4 "second"
 leaf fn 5 "vs.core/num-equals"
 leaf fn 6 "nth"
 leaf fn 7 "vs.core/num-integer?"
-leaf fn 8 "vs.core/rt-dbl-bits"
-leaf fn 9 "vs.core/num-le"
+leaf fn 8 "vs.core/num-le"
 type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] :boolean]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

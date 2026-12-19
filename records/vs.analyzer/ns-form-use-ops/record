@@ -3,7 +3,6 @@ name vs.analyzer/ns-form-use-ops
 source src/vs/analyzer.vs
 span sha256:3aeaac4adddce3dcd790ad3851a4073bf2b1bfcd4e49db8246404e34aad83093 1426
 module fn fn.wasm sha256:cb7ea41d400936279c42af9a26800be2dcf0a25f68766ca228eaeff26f7eda18 3379 kind=1
-module meta meta.wasm sha256:a6080ade2dceafd714dea02fef9132106f9f546b5ae60649192b6c44f876ab9b 685 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/rt-scope-open-mark"
 leaf fn 2 "vs.core/rt-lng-bits"
@@ -20,23 +19,8 @@ leaf fn 12 "require"
 leaf fn 13 "refer"
 leaf fn 14 "vs.analyzer-scope/spec-opt"
 leaf fn 15 "all"
-leaf meta 0 "vs.analyzer/ns-form-use-ops"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ns-form-use-ops"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01cur"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

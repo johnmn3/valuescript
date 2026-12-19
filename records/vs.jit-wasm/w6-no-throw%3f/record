@@ -3,7 +3,6 @@ name vs.jit-wasm/w6-no-throw?
 source src/vs/jit_wasm.vs
 span sha256:0442dbad2bed125a90897d7c691bac5aa170f32a44a8e9eebb36289a268b5b1b 1469
 module fn fn.wasm sha256:b8ba575d39df5daee353124da5ee4ed4155281565196ab7855a64edde4240127 4698 kind=1
-module meta meta.wasm sha256:f175a242e8ff0f589a7a10ce5ee9a2f78a9e29ea6872b5cbdf0bc2a2af021978 665 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "catches"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -20,20 +19,6 @@ leaf fn 12 "vs.core/rt-lng-bits"
 leaf fn 13 "vs.core/num-lt"
 leaf fn 14 "bindings"
 leaf fn 15 "vs.core/num-bnot"
-leaf meta 0 "vs.jit-wasm/w6-no-throw?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w6-no-throw?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/bind-init
 inline vs.jit-wasm/catch-body
 inline vs.jit-wasm/catch-count
@@ -51,4 +36,4 @@ inline vs.jit-wasm/try-finally
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:or :boolean :nil]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

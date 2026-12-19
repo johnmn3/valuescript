@@ -3,7 +3,6 @@ name vs.core/prog--char-name-string--1
 source src/vs/core.vs
 span sha256:56cc886bf0d6a04782a46fd0e3b3a2701fa8ed1110d277c701c713a0a6a0eefe 205
 module fn fn.wasm sha256:e0f803ef395353f055a3b4496d045799ca9050e6c1ba57051be8858b9d6e0f4f 3291 kind=1
-module meta meta.wasm sha256:5ef787803735bea7aef68894220a15b3e1cff20d0ec7b3ff5d86634573056441 680 kind=0
 leaf fn 0 "\x04\x0a"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -18,21 +17,7 @@ leaf fn 10 "\x04\x0c"
 leaf fn 11 "formfeed"
 leaf fn 12 "\x04\x0d"
 leaf fn 13 "return"
-leaf meta 0 "vs.core/prog--char-name-string--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--char-name-string--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01c"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:or :nil :string]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,7 +3,6 @@ name vs.core/prog--chunked-seq?--1
 source src/vs/core.vs
 span sha256:5d80d1f8650bd87af58aa89575e3bd76840b8b821a9ab5e499a5719da9b76183 534
 module fn fn.wasm sha256:0b40a9231c0e777964343d5bcc1e03f992ab841fc54b7ed2a13c13996f7260cd 1560 kind=1
-module meta meta.wasm sha256:0676c6b9b255f8f35bc0cbaf4b95998ab9a2d67d2300ddce5e0d12b95b3fa816 672 kind=0
 leaf fn 0 "vs.core/rt-cell?"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "vs.core/num-lt"
@@ -14,23 +13,9 @@ leaf fn 6 "clojure.lang.Range"
 leaf fn 7 "clojure.lang.PersistentVector$ChunkedSeq"
 leaf fn 8 "vs.core/rt-raw?"
 leaf fn 9 "vs.core/rt-seqview?"
-leaf meta 0 "vs.core/prog--chunked-seq?--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--chunked-seq?--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/lazy-seq?
 inline vs.core/prog-h-lzk
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-seqview?"]]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

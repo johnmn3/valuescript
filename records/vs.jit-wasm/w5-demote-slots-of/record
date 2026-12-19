@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-demote-slots-of
 source src/vs/jit_wasm.vs
 span sha256:8a8d346153abfc2806e240ddb9ff556933f315824924e1f4689bb9fd72f75500 391
 module fn fn.wasm sha256:966691a72ac711a951635d91574b0ba7fab1b8a08e4d22636f22a0c00614d903 35628 kind=1
-module meta meta.wasm sha256:e7bdabbb88c84c4ff95e3e7586756065f37b196f29a7bf55fe38cbc585f510f1 678 kind=0
 leaf fn 0 "vs.jit-wasm/-ACCB-TK"
 leaf fn 1 "lookup-value"
 leaf fn 2 "vs.core/num-equals"
@@ -21,20 +20,6 @@ leaf fn 13 "vs.jit-wasm/-acc-append"
 leaf fn 14 "vs.core/num-inc"
 leaf fn 15 "conj"
 leaf fn 16 "vs.core/num-lt"
-leaf meta 0 "vs.jit-wasm/w5-demote-slots-of"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-demote-slots-of"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01pairs"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-vconj
 inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vempty
@@ -44,4 +29,4 @@ type 1 [:all [t0 t1 t2 t3] [[:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

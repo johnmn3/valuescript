@@ -3,7 +3,6 @@ name vs.core/prog--closed?--1
 source src/vs/core.vs
 span sha256:3a5f78e7c366480bc9a3c034172faa4dd397779ef29d4e43ad6e69c9f792ee0f 201
 module fn fn.wasm sha256:f73f48c5a20932e99241d34675e3e83e31439624742eb40ce897e635c129e386 1051 kind=1
-module meta meta.wasm sha256:56d7ae667c9170f3fc2c189840733b9ffef08ae21283f0f2705b4a5a36e21376 662 kind=0
 leaf fn 0 "vs.core/rt-map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "vs.core/rt-nil"
@@ -17,20 +16,6 @@ leaf fn 9 "js/kr.runtime_deref"
 leaf fn 10 "vs.core/rt-atom-peek"
 leaf fn 11 "\x02:closed"
 leaf fn 12 "vs.core/rt-truthy?"
-leaf meta 0 "vs.core/prog--closed?--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--closed?--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/-atom-or-volatile?
 inline vs.core/prog-h-stream-cell
 inline vs.core/prog-h-stream-closed?
@@ -38,4 +23,4 @@ inline vs.core/prog-h-stream?
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-truthy?"]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

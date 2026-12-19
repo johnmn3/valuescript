@@ -2,54 +2,37 @@ vs-record 1
 name vs.jit-wasm/w5-emit-literal
 source src/vs/jit_wasm.vs
 span sha256:be628aa43d2cd76d9c810c0e40dd08671c57a3a4bbd1707f57c1bfdc4b4306a6 5100
-module fn fn.wasm sha256:a01859398c90c13a5a93a6b742a7657856f7c7c45c9355a6011eaab9636f2e33 9543 kind=1
-module meta meta.wasm sha256:e856b2143259e6785dc2f3891483506e153fa2824baead5bc93cf943cdd2f5ff 684 kind=0
+module fn fn.wasm sha256:982777baea5bb1358bc2d9da645279b1765c911d464cad15e88c359ac37ae003 9510 kind=1
 leaf fn 0 "kind"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "value"
-leaf fn 5 "vs.core/rt-dbl-bits"
-leaf fn 6 "vs.core/num-ge"
-leaf fn 7 "vs.core/num-le"
-leaf fn 8 "vs.jit.wasm-builder/i32-const-int"
-leaf fn 9 "vs.jit.wasm-builder/f64-const"
-leaf fn 10 "vs.jit-wasm/uni-flag"
-leaf fn 11 "vs.jit.wasm-builder/i32-const"
-leaf fn 12 "vs.jit-wasm/boolbox-abi"
-leaf fn 13 "vs.jit-wasm/boxnil-fi"
-leaf fn 14 "vs.jit.wasm-builder/wasm-buffer-call"
-leaf fn 15 "vs.jit-wasm/wh-fi-box-i32"
-leaf fn 16 "vs.jit-wasm/w6-mt-host"
-leaf fn 17 "vs.jit-wasm/boxbool-fi"
-leaf fn 18 "vs.jit-wasm/lit-float"
-leaf fn 19 "vs.jit-wasm/-w1istr"
-leaf fn 20 "vs.core/num-lt"
-leaf fn 21 "vs.jit-wasm/emit-gap"
-leaf fn 22 "vs.ir/vs-lookup-string"
-leaf fn 23 "vs.core/num-gt"
-leaf fn 24 "vs.core/num-bnot"
-leaf fn 25 "vs.core/num-sub"
-leaf fn 26 "vs.core/num-double"
-leaf meta 0 "vs.jit-wasm/w5-emit-literal"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-emit-literal"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mb"
-leaf meta 10 "\x01node"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "vs.core/num-le"
+leaf fn 7 "vs.jit.wasm-builder/i32-const-int"
+leaf fn 8 "vs.jit.wasm-builder/f64-const"
+leaf fn 9 "vs.jit-wasm/uni-flag"
+leaf fn 10 "vs.jit.wasm-builder/i32-const"
+leaf fn 11 "vs.jit-wasm/boolbox-abi"
+leaf fn 12 "vs.jit-wasm/boxnil-fi"
+leaf fn 13 "vs.jit.wasm-builder/wasm-buffer-call"
+leaf fn 14 "vs.jit-wasm/wh-fi-box-i32"
+leaf fn 15 "vs.jit-wasm/w6-mt-host"
+leaf fn 16 "vs.jit-wasm/boxbool-fi"
+leaf fn 17 "vs.jit-wasm/lit-float"
+leaf fn 18 "vs.jit-wasm/-w1istr"
+leaf fn 19 "vs.core/num-lt"
+leaf fn 20 "vs.jit-wasm/emit-gap"
+leaf fn 21 "vs.ir/vs-lookup-string"
+leaf fn 22 "vs.core/num-gt"
+leaf fn 23 "vs.core/num-bnot"
+leaf fn 24 "vs.core/num-sub"
+leaf fn 25 "vs.core/num-double"
 inline vs.jit-wasm/ir-lit-int
 inline vs.jit-wasm/ir-lit-kind
 inline vs.jit-wasm/w1-emit-interned
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

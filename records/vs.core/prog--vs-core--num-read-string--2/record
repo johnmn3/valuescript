@@ -3,25 +3,9 @@ name vs.core/prog--vs-core--num-read-string--2
 source src/vs/core.vs
 span sha256:568c22a4d34c114e9c4298945186fd087ea23a43476409075541bf9cdc5757fe 161
 module fn fn.wasm sha256:f4d9e32fed9f7d6388397d76123265e20d01b23fe00da913ad8c4dc96bd7001f 410 kind=1
-module meta meta.wasm sha256:4fb9beb1cc187895ebc4eb6aa97097077e52cadd72a9d475bde1b02d5d2c6a21 711 kind=0
 leaf fn 0 "vs.core/rt-read-mark"
 leaf fn 1 "vs.core/prog--read-string--2"
-leaf meta 0 "vs.core/prog--vs-core--num-read-string--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--vs-core--num-read-string--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01opts"
-leaf meta 10 "\x01s"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:any :recursive-type] t0] [:any [:no-summary "vs.core/__vs-amGetArm"]]]]]
 caps
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

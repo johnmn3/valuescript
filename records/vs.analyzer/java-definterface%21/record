@@ -3,7 +3,6 @@ name vs.analyzer/java-definterface!
 source src/vs/analyzer.vs
 span sha256:2090117b1eccca2990a1ac70620f1a349e63635a83d9041abc1cffe9f28a8cbb 254
 module fn fn.wasm sha256:5bcec9ada26e8ee20ef8343f11752afbabafcfd6c7c1991ef1a673d0243e253c 1724 kind=1
-module meta meta.wasm sha256:a4c6869f41dff7cb962a0f872f00bbc712e3aa13da50c1df3bec1a7e4c4dc3b3 690 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "--vs-java"
 leaf fn 2 "vs.analyzer-scope/nsc-add-def!"
@@ -18,24 +17,9 @@ leaf fn 10 "str"
 leaf fn 11 "vs.core/num-lt"
 leaf fn 12 "."
 leaf fn 13 "vs.analyzer-scope/nsc-add-import!"
-leaf meta 0 "vs.analyzer/java-definterface!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01java-definterface!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01ns"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/dashes-to-underscores
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] :nil]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/nsc-add-import!"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

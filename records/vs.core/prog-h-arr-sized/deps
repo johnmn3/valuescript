@@ -1,10 +1,4 @@
-clojure.core/merge
-list
 vs.core/prog-h-arr-default
 vs.core/prog-h-coll-mkarr
-vs.core/prog-h-def-meta!
 vs.core/rt-arr-kind!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

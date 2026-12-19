@@ -3,24 +3,9 @@ name vs.core/prog--transient?--1
 source src/vs/core.vs
 span sha256:ce387e53c271b24a0ab1e1230d476b26d4d03c305f5fd19cc0ec1167c9ccd859 86
 module fn fn.wasm sha256:6f50a2a3b2974f7087f0604aff7eb49685423c0c1506c2613f0f956cd12725ff 481 kind=1
-module meta meta.wasm sha256:b3779891640ed34b24b6f0b554b83c04da731921feb291e19b90da60f454c27e 668 kind=0
 leaf fn 0 "vs.core/rt-acc?"
 leaf fn 1 "vs.core/rt-transient?"
-leaf meta 0 "vs.core/prog--transient?--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--transient?--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-transient?"]]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

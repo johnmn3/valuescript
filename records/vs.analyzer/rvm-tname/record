@@ -3,29 +3,13 @@ name vs.analyzer/rvm-tname
 source src/vs/analyzer.vs
 span sha256:c9e61bac11ba4db4f699d6a83b089d5d19e0423b03cd00e3464e3bdc2cb13b6c 187
 module fn fn.wasm sha256:e82c93aeb596e65b11cf604a8b921220ea4f0e07673e0568d03bf1100090e8e5 1325 kind=1
-module meta meta.wasm sha256:45e46b143470ebeb7bfc0f2c6cc4ad5824f0dd2f996accb85f42a465dd82390b 672 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.core/num-sub"
 leaf fn 2 "vs.core/byte-subs"
 leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "vs.core/num-equals"
-leaf meta 0 "vs.analyzer/rvm-tname"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01rvm-tname"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01cf"
-leaf meta 10 "\x01from"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "reader-symbol-name"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

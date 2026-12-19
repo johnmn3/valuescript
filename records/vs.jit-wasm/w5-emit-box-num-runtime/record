@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-box-num-runtime
 source src/vs/jit_wasm.vs
 span sha256:749daf0ab86318aebbe2e786ffcdeeb5ea4fc56810e4124efa576b079682b9d0 1554
-module fn fn.wasm sha256:0a9936004be439993c47a7e847b73969b068abd7a44d720e197755d34be7821a 1454 kind=1
+module fn fn.wasm sha256:a871a366f740072fb209fd6890b53f1f3dcd75655efd067ad7447cffb9eee1c6 1421 kind=1
 leaf fn 0 "vs.jit-wasm/numbox-scratch"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "vs.jit-wasm/wh-fi-box-f64"
@@ -12,17 +12,16 @@ leaf fn 5 "vs.jit.wasm-builder/local-set"
 leaf fn 6 "vs.jit.wasm-builder/local-get"
 leaf fn 7 "vs.jit.wasm-builder/wasm-buffer-byte"
 leaf fn 8 "vs.jit.wasm-builder/f64-eq"
-leaf fn 9 "vs.core/rt-dbl-bits"
-leaf fn 10 "vs.jit.wasm-builder/f64-const"
-leaf fn 11 "vs.jit.wasm-builder/f64-ge"
-leaf fn 12 "vs.jit.wasm-builder/i32-and"
-leaf fn 13 "vs.jit.wasm-builder/f64-le"
-leaf fn 14 "vs.jit.wasm-builder/if-result-i32"
-leaf fn 15 "vs.jit.wasm-builder/i32-trunc-f64-s"
-leaf fn 16 "vs.jit-wasm/wh-fi-box-i32"
-leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 18 "vs.jit.wasm-builder/wasm-buffer-end"
+leaf fn 9 "vs.jit.wasm-builder/f64-const"
+leaf fn 10 "vs.jit.wasm-builder/f64-ge"
+leaf fn 11 "vs.jit.wasm-builder/i32-and"
+leaf fn 12 "vs.jit.wasm-builder/f64-le"
+leaf fn 13 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 14 "vs.jit.wasm-builder/i32-trunc-f64-s"
+leaf fn 15 "vs.jit-wasm/wh-fi-box-i32"
+leaf fn 16 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 17 "vs.jit.wasm-builder/wasm-buffer-end"
 type 1 [:all [t0] [] [:fn [[t0] :keyword]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

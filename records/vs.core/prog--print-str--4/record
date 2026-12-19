@@ -3,28 +3,10 @@ name vs.core/prog--print-str--4
 source src/vs/core.vs
 span sha256:c4389a558f99795ee03377a08cf0d0ecd2ba2312cee93f3d26ae54858f8d1274 67
 module fn fn.wasm sha256:aba00d557112ea2d5f4dc35ef4f94dd03c90f3c51c4719f53846635ef6081b92 405 kind=1
-module meta meta.wasm sha256:1c4df9bcecbc6eb709564f520be3968cc1eda466b8e738c3a2891a4df631e348 702 kind=0
 leaf fn 0 "vs.core/rt-vec-lit"
 leaf fn 1 "vs.core/prog-h-pr-join"
-leaf meta 0 "vs.core/prog--print-str--4"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--print-str--4"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "\x01c"
-leaf meta 12 "\x01d"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.core/rt-str1"]]]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,23 +3,8 @@ name vs.core/prog--clojure-repl--source-fn--1
 source src/vs/core.vs
 span sha256:1602b78d3ee9f60d8472ed135134f99ff3822fc4ab3bac7fe32f13e1f5136d8d 60
 module fn fn.wasm sha256:544e9e9e10d49a2312219819196629e76e6f426b7440d1eca70205b0737913cf 343 kind=1
-module meta meta.wasm sha256:7e83a55598723105c234da186d198d1d4c60522bdd7377135d27ed34238cf913 694 kind=0
 leaf fn 0 "vs.core/rt-nil"
-leaf meta 0 "vs.core/prog--clojure-repl--source-fn--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--clojure-repl--source-fn--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-nil"]]]]]
 caps
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

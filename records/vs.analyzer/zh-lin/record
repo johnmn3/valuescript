@@ -3,7 +3,6 @@ name vs.analyzer/zh-lin
 source src/vs/analyzer.vs
 span sha256:7c855bc24ba3a55ee6bb2d7fcc432b350cc117498526ce77485b3b55460e4563 1280
 module fn fn.wasm sha256:bfd21f6d87f8d8d71cca81fc1ad6fdf9b0a2395562bf39d238484723af8204b7 8106 kind=1
-module meta meta.wasm sha256:5c2eba12ffe7f7a0e09c50123bb90fae1040b000248a2275b8a63f663eafb0a0 692 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "form-count"
 leaf fn 2 "vs.core/num-lt"
@@ -35,28 +34,11 @@ leaf fn 27 "reduce"
 leaf fn 28 "vs.analyzer/zh-lin-reduce"
 leaf fn 29 "reduce-kv"
 leaf fn 30 "vs.analyzer/zh-lin-user"
-leaf meta 0 "vs.analyzer/zh-lin"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01zh-lin"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01a"
-leaf meta 11 "\x01locals"
-leaf meta 12 "\x01ns"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/zh-core?
 inline vs.analyzer/zh-is?
 inline vs.analyzer/zh-l
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Join :nil [:or :nil t2] [:or :nil t5]] [:Join :nil [:or :nil t2] [:or :nil t7]] [:Join :nil [:or :nil t2] [:or :nil t8]] [:Join :nil [:or :nil t2] [:or :nil t9]] [:Join :nil [:or :nil t5] t6] [:Join :nil t3 [:or :nil t4]] [:Join t2 :nil t3]] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t1]] [:or :nil t2]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Join :nil [:or :nil t2] [:or :nil t5]] [:Join :nil [:or :nil t2] [:or :nil t7]] [:Join :nil [:or :nil t2] [:or :nil t8]] [:Join :nil [:or :nil t2] [:or :nil t9]] [:Join :nil [:or :nil t5] t6] [:Join :nil t3 [:or :nil t4]] [:Join t2 :nil t3]] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t1]] [:or :nil t2]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

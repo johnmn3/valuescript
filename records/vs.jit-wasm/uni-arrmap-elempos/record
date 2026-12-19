@@ -3,7 +3,6 @@ name vs.jit-wasm/uni-arrmap-elempos
 source src/vs/jit_wasm.vs
 span sha256:88cbabda6792356939091c92e933b3d451b30b664bd1441c93d0a1c9dde1a334 101
 module fn fn.wasm sha256:2adc3f4331e170ce0f593d59a87b9dadb85d9e1ce0b92004eb7069ae09f6dab2 1800 kind=1
-module meta meta.wasm sha256:8847b077e894c216c6b529b56699a204c6daaa409418e45809de1f714390c336 677 kind=0
 leaf fn 0 "vs.jit-wasm/w7i-wu-arrmap"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -12,23 +11,9 @@ leaf fn 4 "lookup-value"
 leaf fn 5 "vs.core/num-ge"
 leaf fn 6 "vs.jit-wasm/emit-gap"
 leaf fn 7 "nth"
-leaf meta 0 "vs.jit-wasm/uni-arrmap-elempos"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01uni-arrmap-elempos"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w7i-am-elempos
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

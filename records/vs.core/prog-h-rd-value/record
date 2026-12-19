@@ -3,7 +3,6 @@ name vs.core/prog-h-rd-value
 source src/vs/core.vs
 span sha256:1678db7b48e7ae1e312a9dd4373d7f39cee8b2a09ca393c6122500284c5139be 118
 module fn fn.wasm sha256:ade8ecbe55ed92686b310250f0810025fd974ae26a23b6f8be19ebc55e89512f 1190 kind=1
-module meta meta.wasm sha256:e08d894cf867f19afc714f46e9ba6cdfa64a44908eb16e17f9d155a421c42aae 672 kind=0
 leaf fn 0 "vs.core/prog-h-misc-form-val0"
 leaf fn 1 "vs.core/rt-raw?"
 leaf fn 2 "vs.core/rt-nil"
@@ -15,25 +14,10 @@ leaf fn 7 "`"
 leaf fn 8 "vs.core/rt-str-find"
 leaf fn 9 "#"
 leaf fn 10 "vs.core/prog-h-rd-post"
-leaf meta 0 "vs.core/prog-h-rd-value"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-rd-value"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "\x01f"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-misc-form-val
 inline vs.core/prog-h-rd-special?
 type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.core/rt-fnth"]]] [:any [:no-summary "vs.core/rt-hof-at"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

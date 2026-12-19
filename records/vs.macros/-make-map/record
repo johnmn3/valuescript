@@ -3,7 +3,6 @@ name vs.macros/-make-map
 source src/vs/macros.vs
 span sha256:84c14823bca27be0797b86da6644167c8784f687d2a02eaf0e52e7a1da998f0a 68
 module fn fn.wasm sha256:d1105f1ddd130b8ea41905f14760a4c3e05d8cf667aed16384ceb6b821e43634 1500 kind=1
-module meta meta.wasm sha256:a66d3ae7dce12a5ba8d86df025386573651e295cb7652b78bb7b03cba8f7f753 715 kind=0
 leaf fn 0 "vs.form-runtime/isVector"
 leaf fn 1 "vs.form-runtime/isList"
 leaf fn 2 "vs.kernel-collections/reader_accum_new"
@@ -13,25 +12,9 @@ leaf fn 5 "vs.macros/-fnth"
 leaf fn 6 "vs.kernel-collections/reader_accum_push"
 leaf fn 7 "vs.core/num-lt"
 leaf fn 8 "vs.reader-host/makeMap"
-leaf meta 0 "vs.macros/-make-map"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-make-map"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01items"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "\x02:private"
-leaf meta 12 "zipmap"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.macros/-as-accum
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader-host/makeMap"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

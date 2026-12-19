@@ -3,7 +3,6 @@ name vs.core/line-range-count
 source src/vs/core.vs
 span sha256:870a9d46413616aa0b4682c05a7396a3e75cc817e8d487cc6318221638dc16f8 273
 module fn fn.wasm sha256:56be45ee2c2e0a74f3294cece87db006c7238b03cac98d9baf41e002de471fc6 969 kind=1
-module meta meta.wasm sha256:9e38cdfe9cbc1bf571d1fdd3b424a14d62951c77d8e69a9b436f507d4baffb95 663 kind=0
 leaf fn 0 "vs.core/rt-struct-get"
 leaf fn 1 "vs.core/num-lt"
 leaf fn 2 "\x0a"
@@ -11,22 +10,8 @@ leaf fn 3 "vs.core/rt-str-find"
 leaf fn 4 "vs.core/rt-nil?"
 leaf fn 5 "vs.core/num-add"
 leaf fn 6 "vs.core/rt-lng-bits"
-leaf meta 0 "vs.core/line-range-count"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01line-range-count"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01lr"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/line-range-eol
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

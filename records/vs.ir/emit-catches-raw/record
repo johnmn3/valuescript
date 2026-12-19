@@ -3,7 +3,6 @@ name vs.ir/emit-catches-raw
 source src/vs/ir.vs
 span sha256:f406531fad2c2d48112ebe6c32751e1174555194159bcfbfd4e3e516f07624b3 442
 module fn fn.wasm sha256:2b3d521f96724c656afda93c35c958c5281b23128372ba16e0ef91e26d18e9ee 1637 kind=1
-module meta meta.wasm sha256:bf80773b9edf825f0e2ae2cccb7d6393f781e4638e066037444cdfcc7583da1a 688 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-gt"
 leaf fn 2 "vs.core/rt-scope-open-mark"
@@ -14,24 +13,9 @@ leaf fn 6 "js-nth"
 leaf fn 7 "bindSlot"
 leaf fn 8 "vs.ir/reader-accum-push"
 leaf fn 9 "vs.reader/form-list-of"
-leaf meta 0 "vs.ir/emit-catches-raw"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.ir"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01emit-catches-raw"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01catches"
-leaf meta 10 "\x01emittedBodies"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.ir/ir-refs-vec
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.reader/form-list-of"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

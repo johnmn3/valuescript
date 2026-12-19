@@ -3,7 +3,6 @@ name vs.analyzer/ty-apply-fn!
 source src/vs/analyzer.vs
 span sha256:d5125d240a32be9746e40c0c78db26e9a15615f1eadf983b11437fd61457c66c 705
 module fn fn.wasm sha256:cda616d2c2d11b8f6d04028d4f18c647363046c17b50d838fc0ddc9ba0478389 2941 kind=1
-module meta meta.wasm sha256:0354236437b95d6765693536e53ab6eee061f645f2285391cf2a99bb3bd8aa5c 690 kind=0
 leaf fn 0 "vs.analyzer/ty-sub"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -33,22 +32,6 @@ leaf fn 25 "vs.analyzer/ty-arity-pick"
 leaf fn 26 "vs.core/num-lt"
 leaf fn 27 ":arity"
 leaf fn 28 "vs.core/rt-drop-own"
-leaf meta 0 "vs.analyzer/ty-apply-fn!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-apply-fn!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f0"
-leaf meta 10 "\x01ats"
-leaf meta 11 "\x01nm"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-any
 inline vs.analyzer/ty-any?
 inline vs.analyzer/ty-drop
@@ -59,4 +42,4 @@ type 1 [:all [t0 t1 t2 t3 t4] [[:Join :string t2 t3] [:Join :string t3 t1] [:Joi
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-emit-objmodel-arm
 source src/vs/jit_wasm.vs
 span sha256:b187b1d16190a4457a331f9e4e8df1ec5d21495be1c3a80488c0b0d9a9e07350 11244
-module fn fn.wasm sha256:fbe97b4ebec03a8566de5a63f643fa3940e0562901b925d8cf475a264e011625 13033 kind=1
+module fn fn.wasm sha256:afc46a4f8e91b6ef2ca62b51f89152b33d369651dc7da1a7476b56c753fb9b1a 12788 kind=1
 leaf fn 0 "conj-slab-arm"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -25,24 +25,25 @@ leaf fn 18 "vs.jit.wasm-builder/wasm-buffer-else"
 leaf fn 19 "vs.jit.wasm-builder/wasm-buffer-end"
 leaf fn 20 "vector-count"
 leaf fn 21 "hash-map-count"
-leaf fn 22 "hash-map-get-arm"
-leaf fn 23 "vector-nth-arm"
-leaf fn 24 "vs.jit-wasm/ir-count"
-leaf fn 25 "vs.jit-wasm/w6k-emit-int-off"
-leaf fn 26 "vs.jit-wasm/w5-uni-unbox-int"
-leaf fn 27 "vs.jit.wasm-builder/i32-lt-u"
-leaf fn 28 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 29 "vector-get-arm"
-leaf fn 30 "vs.jit-wasm/w6k-emit-veckey-int"
-leaf fn 31 "vs.jit-wasm/objmodel-emit-veckey-int-off"
-leaf fn 32 "vs.jit-wasm/w5-uni-unbox-i32"
-leaf fn 33 "vs.jit-wasm/objmodel-emit-coll-abs"
-leaf fn 34 "vs.jit-wasm/w6-emit-host-operand"
-leaf fn 35 "vs.jit-wasm/wu-fi-d3"
-leaf fn 36 "vs.jit-wasm/w5-emit-dcall"
-leaf fn 37 "vs.jit-wasm/w6-mt-host"
-leaf fn 38 "vs.jit-wasm/emit-gap"
-leaf fn 39 "vs.core/num-add"
+leaf fn 22 "vs.core/num-add"
+leaf fn 23 "hash-map-get-arm"
+leaf fn 24 "vector-nth-arm"
+leaf fn 25 "vs.jit-wasm/ir-count"
+leaf fn 26 "vs.jit-wasm/w6k-emit-int-off"
+leaf fn 27 "vs.jit-wasm/w5-uni-unbox-int"
+leaf fn 28 "vs.jit.wasm-builder/i32-lt-u"
+leaf fn 29 "vs.jit.wasm-builder/wasm-buffer-byte"
+leaf fn 30 "vector-get-arm"
+leaf fn 31 "vs.jit-wasm/w6k-emit-veckey-int"
+leaf fn 32 "vs.jit-wasm/objmodel-emit-veckey-int-off"
+leaf fn 33 "vs.jit-wasm/w5-uni-unbox-i32"
+leaf fn 34 "vs.jit-wasm/objmodel-emit-coll-abs"
+leaf fn 35 "vs.jit-wasm/w6-emit-host-operand"
+leaf fn 36 "vs.jit-wasm/wu-fi-d3"
+leaf fn 37 "vs.jit-wasm/w5-emit-dcall"
+leaf fn 38 "vs.jit-wasm/w6-mt-host"
+leaf fn 39 "vs.jit-wasm/emit-gap"
+leaf fn 40 "vs.core/num-double"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/ir-call-argc
 inline vs.jit-wasm/objmodel-emit-coll-abs
@@ -57,10 +58,11 @@ inline vs.jit-wasm/wu-fi-d1
 inline vs.jit-wasm/wu-fi-d2
 inline vs.jit-wasm/wu-fi-d3
 inline vs.jit-wasm/wu-fi-tr
-type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:any [:no-summary "vs.core/byte-subs"]] :long] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Conj [:or :nil t2] :long t3] [:Conj [:or :nil t2] [:any [:no-summary "vs.core/rt-addr"]] t4] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t5] [:Conj [:or :nil t2] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t6] [:Counted [:or :nil t2]] [:Seqable [:or :nil t2] t7]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:any [:no-summary "vs.core/byte-subs"]] [:any [:interop "_objmodelArmFi"]]] [:any [:no-summary "vs.jit-wasm/emit-gap"]]]]]
 typed 0 any,any,any,any,long>any fn$t0
+typed 1 any,any,any,any,double>any fn$t1
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.jit-wasm/w5-emit-objmodel-arm vs.jit-wasm/w5-emit-conjslab-arm vs.jit-wasm/w6-emit-host-operand vs.jit-wasm/w6-emit-host-operand-c vs.jit-wasm/w5-nilbool-kind vs.jit-wasm/w5-nilbool-node? vs.jit-wasm/w5-rung-op vs.jit-wasm/w5-rung-opname vs.jit-wasm/w5-f5? System/getenv
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

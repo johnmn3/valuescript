@@ -1,15 +1,9 @@
-clojure.core/merge
-list
 vs.core/async-iter-source
 vs.core/prog--concat--2
 vs.core/prog--list--1
 vs.core/prog-h-async-iterable?
 vs.core/prog-h-concat-async-wasm
 vs.core/prog-h-concat-async?
-vs.core/prog-h-def-meta!
 vs.core/prog-h-lzcat2
 vs.core/prog-h-lzcatz
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/defn-core

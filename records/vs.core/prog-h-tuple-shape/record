@@ -3,7 +3,6 @@ name vs.core/prog-h-tuple-shape
 source src/vs/core.vs
 span sha256:22692eb3302ce746a89df3bac071a79080496c4144d24a18b599c36684692adb 568
 module fn fn.wasm sha256:7511076cc57dcbcc4de24250e66dc78d05107e2db427760ab853c093e7f86099 9695 kind=1
-module meta meta.wasm sha256:838c75b9886fb5b150fb7a1d2f1a96a7f7a302eba3b716df7ee8dfcbfee6849d 678 kind=0
 leaf fn 0 "/"
 leaf fn 1 "vs.core/rt-text?"
 leaf fn 2 "vs.core/rt-num?"
@@ -25,25 +24,10 @@ leaf fn 17 "vs.tuple/n"
 leaf fn 18 "vs.core/prog-h-type-shape!"
 leaf fn 19 "vs.core/rt-var-set!"
 leaf fn 20 "vs.core/num-lt"
-leaf meta 0 "vs.core/prog-h-tuple-shape"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-tuple-shape"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01n"
-leaf meta 10 "\x01c"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--str--2
 inline vs.core/prog--str--3
 type 1 [:fn [[[:any :call-any] [:any :call-any]] [:any [:no-summary "vs.core/rt-shape-register"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

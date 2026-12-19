@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/zh-tail-iflet
 source src/vs/analyzer.vs
 span sha256:142c685f73d31990931aa25ba42cdb4b99c4500d8785c32df760a0123820baec 558
-module fn fn.wasm sha256:aea262a74f43dd995dce46c5cb4a7ffc3b2d55a2e5690084c8aedd6cc46d3f19 4968 kind=1
+module fn fn.wasm sha256:c9d1701fb3c09a64d53bce5e79d0d46dc97a5fe72c8d473b0993fea28346496c 4829 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
@@ -15,13 +15,10 @@ leaf fn 8 "vs.analyzer/zh-read-ok?"
 leaf fn 9 "vs.analyzer/zh-tail"
 leaf fn 10 "vs.analyzer/accumulator-4"
 leaf fn 11 "vs.analyzer/make-list"
-leaf fn 12 "vs.core/num-double"
 inline vs.analyzer/zh-binds?
 inline vs.analyzer/zh-l
-type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t2 :long t4]] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] t1 t2 [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
-typed 0 any,any,any,long,any,any>any fn$t0
-typed 1 any,any,any,double,any,any>any fn$t1
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t2 :long t4]] [:fn [[[:any [:no-summary "form-nth"]] [:or :nil t0] t1 t2 [:any [:no-summary "vs.macros/add-binding-locals"]] [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

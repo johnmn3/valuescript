@@ -1,9 +1,6 @@
-clojure.core/merge
-list
 vs.core/num-equals
 vs.core/num-lt
 vs.core/prog--assoc--3
-vs.core/prog-h-def-meta!
 vs.core/prog-h-throwable
 vs.core/prog-h-tr-check
 vs.core/prog-h-tr-done
@@ -12,12 +9,9 @@ vs.core/rt-acc-set
 vs.core/rt-acc?
 vs.core/rt-accpush
 vs.core/rt-int
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
 vs.core/rt-persisted?
 vs.core/rt-seqn
 vs.core/rt-store!
 vs.core/rt-transient-assoc
 vs.core/rt-transient?
-vs.core/rt-var-of-fn
 vs.macros/defn-core

@@ -3,30 +3,13 @@ name vs.macros/path-thread
 source src/vs/macros.vs
 span sha256:c78d4f9edca5e6dbb5bcabb57668f89eaece67395fe73092b0cb1e5ce20658fc 205
 module fn fn.wasm sha256:60d572b8a0f28afb60eef690ae779cf6051698a2e633fe0e8c396b17f99fc76a 1922 kind=1
-module meta meta.wasm sha256:14ce40e5042efb0dac48bf4f3798413bfa0bcf76698f6328ef03dcb2fc7681ff 688 kind=0
 leaf fn 0 "vs.form-runtime/formCount"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.macros/-fnth"
 leaf fn 3 "vs.macros/path-step"
 leaf fn 4 "vs.core/num-lt"
-leaf meta 0 "vs.macros/path-thread"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.macros"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01path-thread"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "\x01forms"
-leaf meta 11 "\x01last?"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 [:or :nil t2]] [:any [:no-summary "vs.form-runtime/makeList"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

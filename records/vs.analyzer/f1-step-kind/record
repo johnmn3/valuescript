@@ -3,7 +3,6 @@ name vs.analyzer/f1-step-kind
 source src/vs/analyzer.vs
 span sha256:ad63abd539dd95d4889a2515cb6e46407d6e1ede5e3bb516974ee9ff515c5f7b 333
 module fn fn.wasm sha256:97158262886776e70671cc470cd7bc416020173263c3d5627b8d548db9268da1 1508 kind=1
-module meta meta.wasm sha256:087de551d24d4a61e911f9cc90a5e91fb6cb9c35d8ebeea9257034fb863204d9 706 kind=0
 leaf fn 0 "form-count"
 leaf fn 1 "vs.core/num-equals"
 leaf fn 2 "js-nth"
@@ -13,25 +12,8 @@ leaf fn 5 "filter"
 leaf fn 6 "remove"
 leaf fn 7 "keep"
 leaf fn 8 "vs.analyzer/f1-core-head?"
-leaf meta 0 "vs.analyzer/f1-step-kind"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01f1-step-kind"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01c"
-leaf meta 10 "\x01len"
-leaf meta 11 "\x01locals"
-leaf meta 12 "\x01ns"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] [:or :nil :string]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

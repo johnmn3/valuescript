@@ -3,30 +3,14 @@ name vs.core/prog-h-var-field-miss!
 source src/vs/core.vs
 span sha256:c615e639c355b7886e63011087f9cfe4a8e121e436d1ec9ee9bf53f0aeb74ecd 216
 module fn fn.wasm sha256:92efa6a3c171e8927ca268551ea02c520fde0e1829ce949c045241fdfbfced35 515 kind=1
-module meta meta.wasm sha256:2a80949c3b21b22f2d8db056850e03432732f3b540495fb7064c7a7793ac1447 690 kind=0
 leaf fn 0 "java.lang.IllegalArgumentException"
 leaf fn 1 "No matching field found: "
 leaf fn 2 "vs.core/rt-scat"
 leaf fn 3 " for class clojure.lang.Var"
 leaf fn 4 "vs.core/prog-h-throwable"
 leaf fn 5 "throw-error"
-leaf meta 0 "vs.core/prog-h-var-field-miss!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-var-field-miss!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01v"
-leaf meta 10 "\x01mname"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] :none]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

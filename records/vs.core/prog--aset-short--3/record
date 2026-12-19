@@ -3,7 +3,6 @@ name vs.core/prog--aset-short--3
 source src/vs/core.vs
 span sha256:1e14d992b262a01fd20f3b3b65965614c562a01bb0dca03cd3dc987b657e4b9c 75
 module fn fn.wasm sha256:70708faa8524316f119ec7e885cbc2de149546da6ee36f95b43ff85c8737f9dc 1421 kind=1
-module meta meta.wasm sha256:0e83480ff8753402ae789be3e66d9ba309aeac2dc158ca767a00e15e13489fc2 692 kind=0
 leaf fn 0 "vs.core/rt-char?"
 leaf fn 1 "vs.core/rt-ch-code"
 leaf fn 2 "vs.core/rt-num?"
@@ -19,25 +18,9 @@ leaf fn 11 "vs.core/prog-h-throwable"
 leaf fn 12 "throw-error"
 leaf fn 13 "vs.core/rt-trunc"
 leaf fn 14 "vs.core/prog--aset--3"
-leaf meta 0 "vs.core/prog--aset-short--3"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--aset-short--3"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01i"
-leaf meta 11 "\x01v"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--short--1
 type 1 [:all [t0 t1 t2] [] [:fn [[t0 t1 t2] t2]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

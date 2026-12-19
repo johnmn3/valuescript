@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-typename-eq?
 source src/vs/jit_wasm.vs
 span sha256:3f8bef9bdaed6b99e19059df394188558dee670a44688d5820d685473688557c 206
 module fn fn.wasm sha256:def704b0a4c0b607bbeec79485fcfb510a6b9bfe767a6bc8dfde0d748fbe4414 2758 kind=1
-module meta meta.wasm sha256:ff0c55e409f23be7e1023290b60693a3f265f5b02d4c91bd5e8a006e39883aa2 685 kind=0
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.core/num-equals"
@@ -16,24 +15,9 @@ leaf fn 8 "vs.jit-wasm/w5-env-get"
 leaf fn 9 "vs.core/rt-lng-bits"
 leaf fn 10 "vs.jit-wasm/-wnkfl"
 leaf fn 11 "vs.core/num-gt"
-leaf meta 0 "vs.jit-wasm/w5-typename-eq?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-typename-eq?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "\x01env"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/call-arg
 inline vs.jit-wasm/w5-tk-operand?
 type 1 [:all [t0 t1 t2] [[:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t2]] [:fn [[[:or :nil t0] [:or :nil t1]] [:or :boolean :nil]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

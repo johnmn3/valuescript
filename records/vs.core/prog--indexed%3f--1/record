@@ -3,7 +3,6 @@ name vs.core/prog--indexed?--1
 source src/vs/core.vs
 span sha256:896f72be601958b83a30a5ff0fd9e7937675930bcfcd9f9e05eefe177d8e6f97 113
 module fn fn.wasm sha256:4b0c0c2fe8e0570aefa35c7436760dca5fdbfde8be4e34fa49bdde43a92a7ec3 1732 kind=1
-module meta meta.wasm sha256:2ab3fd6390a11422c15053989e4e356d36fe6a64a590d64a1b49779e33164b11 664 kind=0
 leaf fn 0 "clojure.lang.Indexed"
 leaf fn 1 "vs.core/prog-h-implements?"
 leaf fn 2 "vs.core/line-view?"
@@ -15,22 +14,8 @@ leaf fn 7 "vs.core/rt-seqview?"
 leaf fn 8 "vs.core/rt-arr-kind"
 leaf fn 9 "vs.core/rt-lng-bits"
 leaf fn 10 "vs.core/num-equals"
-leaf meta 0 "vs.core/prog--indexed?--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--indexed?--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-pred-uvec?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

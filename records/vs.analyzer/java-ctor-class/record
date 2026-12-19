@@ -3,7 +3,6 @@ name vs.analyzer/java-ctor-class
 source src/vs/analyzer.vs
 span sha256:3c1ee6a62eff912ee2752887918e6c6c31e81a4471c0126e4f7bc45ddf239fe6 337
 module fn fn.wasm sha256:b34d97a96e24655d85629571845bf848ac0ff709e9c59d952f91f68509f6111c 1570 kind=1
-module meta meta.wasm sha256:41a4824738f9d09797b33bd18979f6f0279dbde70cfeae6e81446d03a766f1a9 684 kind=0
 leaf fn 0 "vs.core/num-gt"
 leaf fn 1 "."
 leaf fn 2 "vs.analyzer-scope/nsc-name"
@@ -12,24 +11,9 @@ leaf fn 4 "vs.analyzer/cljs-lowering?"
 leaf fn 5 "vs.core/num-sub"
 leaf fn 6 "vs.core/byte-subs"
 leaf fn 7 "vs.analyzer-scope/class-name-for"
-leaf meta 0 "vs.analyzer/java-ctor-class"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01java-ctor-class"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01head"
-leaf meta 10 "\x01ns"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/java-lowering?
-type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any :ambiguous]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/class-name-for"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

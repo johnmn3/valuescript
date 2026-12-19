@@ -3,7 +3,6 @@ name vs.analyzer/meta-form-private?
 source src/vs/analyzer.vs
 span sha256:e04738499355f1e504f5281a3d94705092421d4d8b6c912536520fad62139889 774
 module fn fn.wasm sha256:d9817c8efadec437fc9f95a94a074efc14bcbbd0b167a561440858b0a972a532 2947 kind=1
-module meta meta.wasm sha256:96d65c04ef0d5d8bd08b3ad990cb4f6892f51908a1baec52c6e04e5611085ec1 675 kind=0
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "form-count"
@@ -14,22 +13,8 @@ leaf fn 6 "private"
 leaf fn 7 "vs.core/num-equals"
 leaf fn 8 "true"
 leaf fn 9 "vs.analyzer/meta-form-private?"
-leaf meta 0 "vs.analyzer/meta-form-private?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01meta-form-private?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01mf"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

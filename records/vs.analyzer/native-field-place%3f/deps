@@ -1,8 +1,6 @@
-clojure.core/merge
 form-count
 form-list?
 form-nth
-list
 nil?
 reader-symbol-name
 reader-symbol-ns
@@ -12,9 +10,5 @@ string-starts-with?
 substring-from
 vs.analyzer-scope/nsc-defs-has?
 vs.core/num-equals
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/defn-core

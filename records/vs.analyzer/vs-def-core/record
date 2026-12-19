@@ -3,7 +3,6 @@ name vs.analyzer/vs-def-core
 source src/vs/analyzer.vs
 span sha256:74e35ce29c2f0b7cc223ee76917879986104d753c023e47159c4a1a5d3c202a1 12510
 module fn fn.wasm sha256:9446faf19bc2eb3a9798a2b2571f248b2b3da7940b3a2deea0d58bc44cae537c 9603 kind=1
-module meta meta.wasm sha256:89b2a5fd4b0bd42ced9bd37e90004a74a490409a4a76e115ccb5ee2829f47d56 707 kind=0
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/ses-root-take!"
 leaf fn 2 "vs.analyzer/cljs-spelled"
@@ -73,26 +72,9 @@ leaf fn 65 "prog-h-def-meta!"
 leaf fn 66 "vs.analyzer/accumulator-3"
 leaf fn 67 "prog-h-def-var!"
 leaf fn 68 "vs.analyzer/form-vec"
-leaf meta 0 "vs.analyzer/vs-def-core"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-def-core"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01scope"
-leaf meta 11 "\x01ns"
-leaf meta 12 "\x01opts"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/def-declared-mark!
-type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :boolean t3] [:Join [:or :nil t2] :nil t4]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]] [:or :nil t1] [:or :nil t2]] [:any [:no-summary "vs.analyzer/make-def-node"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Join [:or :nil t2] :boolean t4] [:Join [:or :nil t3] :nil t5]] [:fn [[[:or :nil t0] [:or :nil t1] [:or :nil t2] [:or :nil t3]] [:any [:no-summary "vs.analyzer/make-def-node"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

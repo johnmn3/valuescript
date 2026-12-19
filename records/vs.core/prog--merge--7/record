@@ -3,31 +3,10 @@ name vs.core/prog--merge--7
 source src/vs/core.vs
 span sha256:e01e73efb905599ef549c262af5be9804114e7385de86ba1a2b83072f6e8b88b 102
 module fn fn.wasm sha256:3530315dff8f4a21e2bccfc50d5fad8a128d326f7500f771f8668b961e547678 385 kind=1
-module meta meta.wasm sha256:9dd8c4118bba4436ea2f6fecdeea1436ca201ea07dd21e4021f9c05ee0aba8df 756 kind=0
 leaf fn 0 "vs.core/prog--merge--2"
-leaf meta 0 "vs.core/prog--merge--7"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--merge--7"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "\x01c"
-leaf meta 12 "\x01d"
-leaf meta 13 "\x01e"
-leaf meta 14 "\x01f"
-leaf meta 15 "\x01g"
-leaf meta 16 "vs.core/rt-vec-lit"
-leaf meta 17 "list"
-leaf meta 18 "merge"
-leaf meta 19 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--merge--5
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-kvmap-own"]] [:any :call-any] [:any :call-any] [:any :call-any] [:any :call-any] [:any :call-any] [:any :call-any]] [:any :call-any]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

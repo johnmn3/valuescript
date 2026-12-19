@@ -3,30 +3,15 @@ name vs.core/flat-map-n
 source src/vs/core.vs
 span sha256:2b6659e01d6b3bab2f964f7f6322e51b518956485731e869b3706c457bde33d5 138
 module fn fn.wasm sha256:d961aab1000bf64937759eb206bc3a54b3ad408ad5d5cdceca0a6d5b7ad95487 1310 kind=1
-module meta meta.wasm sha256:ff4713acebab53d94328040f0af911f01a916e8dde156cc78ab1c620cf1dbc26 651 kind=0
 leaf fn 0 "vs.core/rt-struct-get"
 leaf fn 1 "vs.core/rt-blob-off"
 leaf fn 2 "vs.core/num-add"
 leaf fn 3 "mmap/i32"
 leaf fn 4 "mmap/u8"
 leaf fn 5 "vs.core/rt-lng-bits"
-leaf meta 0 "vs.core/flat-map-n"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01flat-map-n"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01fm"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/flat-varint-at
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "mmap/u8"]]]]]
 caps
 cons raw-memory
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

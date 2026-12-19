@@ -3,7 +3,6 @@ name vs.core/coll-hash-set-nonstorable
 source src/vs/core.vs
 span sha256:69df5ba77321bbf3e1db8bb76f094399c5000ed49d4c88ec16ebdb33ab0910a2 297
 module fn fn.wasm sha256:4d4920cb0467e8323549f0ec12b3b4836c2a3d2cff6e587dfb326259a8114365 4626 kind=1
-module meta meta.wasm sha256:81984426f24698d854dbe4b0b90fb3deba442c435f09f4660fc2a40a5290b4f4 684 kind=0
 leaf fn 0 "alength"
 leaf fn 1 "vs.core/rt-acc-sized"
 leaf fn 2 "vs.core/rt-scope-open-mark"
@@ -17,23 +16,9 @@ leaf fn 9 "vs.core/coll-tag"
 leaf fn 10 "vs.core/num-lt"
 leaf fn 11 "vs.core/num-double"
 leaf fn 12 "vs.core/num-equals"
-leaf meta 0 "vs.core/coll-hash-set-nonstorable"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01coll-hash-set-nonstorable"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01items"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/coll-set-idx
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.core/rt-acc-sized"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -2,12 +2,10 @@ vs-record 1
 name vs.jit-wasm/w5-op-fd
 source src/vs/jit_wasm.vs
 span sha256:8e367a84275cf7ffa36837b75486788e923d57e22e91115ad38bd4fe94643f9a 226
-module fn fn.wasm sha256:3a7faac426870ae103343daf5ba4c98fbaeda7431bbfbb9b7b6e3a67bf4b45bf 464 kind=1
+module fn fn.wasm sha256:0bb59a062ab34c80cfb8fa34594d37ac4393ee902f54f88f0656e48026adbdb4 381 kind=1
 leaf fn 0 "vs.jit.wasm-builder/wasm-buffer-byte"
-leaf fn 1 "vs.core/rt-lng-bits"
 inline vs.jit-wasm/w5-op
-type 1 [:all [t0] [] [:fn [[t0 :long] :keyword]]]
-typed 0 any,long>any fn$t0
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.jit.wasm-builder/wasm-buffer-byte"]]]]]
 caps
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

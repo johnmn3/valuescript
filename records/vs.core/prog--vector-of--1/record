@@ -3,7 +3,6 @@ name vs.core/prog--vector-of--1
 source src/vs/core.vs
 span sha256:0f69f48e60d531da37aedd152e7aa0be55c1208bb61fda620e404e40cbb12f53 67
 module fn fn.wasm sha256:7f6835534668f5d47e7a1db11b64ceba5291410a2d352d852c414e088f36867e 790 kind=1
-module meta meta.wasm sha256:023889c18a9cd6586843eb3bb024e2d9c40785d088fe220037cd0773db9a78d2 666 kind=0
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-vof-kind"
 leaf fn 2 "vs.core/rt-accnew"
@@ -14,23 +13,9 @@ leaf fn 6 "vs.core/prog--first"
 leaf fn 7 "vs.core/prog-h-arr-coerce"
 leaf fn 8 "vs.core/rt-accpush"
 leaf fn 9 "vs.core/prog--next"
-leaf meta 0 "vs.core/prog--vector-of--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--vector-of--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01t"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-vector-of
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-ssub"]]] [:any [:no-summary "vs.core/rt-hof-at"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

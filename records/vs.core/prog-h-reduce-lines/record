@@ -3,7 +3,6 @@ name vs.core/prog-h-reduce-lines
 source src/vs/core.vs
 span sha256:1f0fe27647caa44a3a83446ba63a591ada25ff181f3e0757a06f1b75decfb24a 507
 module fn fn.wasm sha256:33aa0aa04d5babfeee77248346f38c81afc4cb6d9440a6312b46bd82d298a27f 3211 kind=1
-module meta meta.wasm sha256:3ee71fbb6862d022edd1ef61f033b81b8a9b0f278045a460f072b648bf4ffff8 712 kind=0
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/rt-nil?"
 leaf fn 2 "vs.core/prog-h-read-line"
@@ -20,27 +19,13 @@ leaf fn 12 "vs.core/rt-call2"
 leaf fn 13 "vs.core/rt-num?"
 leaf fn 14 "vs.core/rt-kroot?"
 leaf fn 15 "vs.core/num-long"
-leaf meta 0 "vs.core/prog-h-reduce-lines"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-reduce-lines"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01init"
-leaf meta 11 "\x01c"
-leaf meta 12 "\x01seeded"
-leaf meta 13 "vs.core/rt-vec-lit"
-leaf meta 14 "list"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-lines-next
 inline vs.core/prog-h-reduced?
 type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 [:or :nil t3]] [:any [:no-summary "vs.core/rt-call0"]]]]]
-caps
+caps wasi:cli/stdin wasi:filesystem/types wasi:io/streams
+caps-path wasi:cli/stdin vs.core/prog-h-reduce-lines vs.core/prog-h-lines-next vs.core/prog-h-read-line vs.core/prog-h-stdin-more wasi/fd-read
+caps-path wasi:filesystem/types vs.core/prog-h-reduce-lines vs.core/prog-h-lines-next vs.core/prog-h-read-line vs.core/prog-h-stdin-more wasi/fd-read
+caps-path wasi:io/streams vs.core/prog-h-reduce-lines vs.core/prog-h-lines-next vs.core/prog-h-read-line vs.core/prog-h-stdin-more wasi/fd-read
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

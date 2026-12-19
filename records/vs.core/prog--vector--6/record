@@ -3,31 +3,11 @@ name vs.core/prog--vector--6
 source src/vs/core.vs
 span sha256:4fc4b6d4de137539839b6639a5c104d51ff65093ac1b371cb2f7e9b64cafe7e6 91
 module fn fn.wasm sha256:6c5293d8f9b29c942d11fe6da48ef74bc74cb96497e14ae6c4148d930b7f77d4 406 kind=1
-module meta meta.wasm sha256:95a7fcd5b61ffd9aa14a6e9a7d09ed9058e52b2019aa65ee2975c54a40312d21 720 kind=0
 leaf fn 0 "vs.core/rt-vec0"
 leaf fn 1 "vs.core/rt-vconj-lin"
-leaf meta 0 "vs.core/prog--vector--6"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--vector--6"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "\x01c"
-leaf meta 12 "\x01d"
-leaf meta 13 "\x01e"
-leaf meta 14 "\x01f"
-leaf meta 15 "vs.core/rt-vec-lit"
-leaf meta 16 "list"
-leaf meta 17 "merge"
-leaf meta 18 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--vector--5
 type 1 [:all [t0 t1 t2 t3 t4 t5] [] [:fn [[t0 t1 t2 t3 t4 t5] [:any [:no-summary "vs.core/rt-vconj-lin"]]]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

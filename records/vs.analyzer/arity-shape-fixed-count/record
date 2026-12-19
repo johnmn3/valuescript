@@ -3,23 +3,8 @@ name vs.analyzer/arity-shape-fixed-count
 source src/vs/analyzer.vs
 span sha256:afef8196bdfedb8110365ff0eee38e13bf9b57e28400cc6085e97a1682c3f533 49
 module fn fn.wasm sha256:60f89104fcc4f22239fbf4dd94e1565c7202385675b9f531181f76a4e8eeedd3 370 kind=1
-module meta meta.wasm sha256:af2ecf9efcc0bace31d8f0ead8ad081466157450440ad4c0b54f7e20c5db3197 684 kind=0
 leaf fn 0 "js-nth"
-leaf meta 0 "vs.analyzer/arity-shape-fixed-count"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01arity-shape-fixed-count"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01r"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "form-nth"]]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

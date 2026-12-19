@@ -3,7 +3,6 @@ name vs.analyzer-scope/nsc-add-js-module!
 source src/vs/analyzer_scope.vs
 span sha256:5a1d382b5eb80def411dd36eb3718c44e341615cdb0d476a37c994458d657e94 438
 module fn fn.wasm sha256:25d80cccdac8b066b25611c05787851baa2e20cb9f42840b46324419ba500f36 4853 kind=1
-module meta meta.wasm sha256:e584c3b843582c83b45d253778fdc21ad30c6dd435124856ca8c2eddb556b93f 753 kind=0
 leaf fn 0 "vs.analyzer-scope/ns-context-abs"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
@@ -20,24 +19,6 @@ leaf fn 12 "vs.core/num-lt"
 leaf fn 13 "vs.analyzer-scope/-map-put"
 leaf fn 14 "vs.analyzer-scope/register-refers"
 leaf fn 15 "vs.core/rt-drop-own"
-leaf meta 0 "vs.analyzer-scope/nsc-add-js-module!"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer-scope"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01nsc-add-js-module!"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ns"
-leaf meta 10 "\x01spec"
-leaf meta 11 "\x01alias"
-leaf meta 12 "\x01refers"
-leaf meta 13 "\x01version"
-leaf meta 14 "vs.core/rt-vec-lit"
-leaf meta 15 "list"
-leaf meta 16 "merge"
-leaf meta 17 "vs.core/prog-h-def-meta!"
 inline vs.analyzer-scope/-list-append-off
 inline vs.analyzer-scope/-nsmod-head!
 inline vs.analyzer-scope/-nsmod-mid!
@@ -50,4 +31,4 @@ type 1 [:all [t0 t1 t2 t3 t4] [[:Join [:or :nil t1] :nil [:or :nil t4]]] [:fn [[
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

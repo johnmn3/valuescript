@@ -5,7 +5,6 @@ span sha256:64dd50e257ca266e2275f826b546eb6beacc3221fdb64c76afbd94cc3729185c 304
 module fn fn.wasm sha256:cef6c2c21bcf9af3dce37988af3b6f1f219a58f190d314004c6958ea2bb35768 455 kind=1
 module clo-97da7f7dd26fe4d8 clo-97da7f7dd26fe4d8.wasm sha256:e0cd6239eaf371095cb4e967a5b85365be73835b3e37fa0de4c459dfcc2d1e7d 1499 kind=1 cid=clo-97da7f7dd26fe4d8 capc=1 argc=0
 module clo-15c2f24c54ef70c8 clo-15c2f24c54ef70c8.wasm sha256:eb338610ffd923e790ccf22a94e207e678ea3f1e85dfe47917a1f4c2a5ec5129 510 kind=1 cid=clo-15c2f24c54ef70c8 capc=0 argc=1
-module meta meta.wasm sha256:f7ae12f0ea16f45d2cee3122a3d0dafb560e6c980d037689bb473df23d5353d4 652 kind=0
 leaf fn 0 "clo-97da7f7dd26fe4d8"
 leaf fn 1 "clo-15c2f24c54ef70c8"
 leaf fn 2 "try-runtime"
@@ -24,23 +23,9 @@ leaf clo-97da7f7dd26fe4d8 11 "vs.core/num-equals"
 leaf clo-15c2f24c54ef70c8 0 "java.lang.Throwable"
 leaf clo-15c2f24c54ef70c8 1 "vs.core/prog-h-catch?"
 leaf clo-15c2f24c54ef70c8 2 "throw-error"
-leaf meta 0 "vs.analyzer/ty-read"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-read"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01s"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/ty-bad?
 type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-instance :Seqable "[:tuple]"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

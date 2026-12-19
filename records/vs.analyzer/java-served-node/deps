@@ -1,7 +1,5 @@
-clojure.core/merge
 form-count
 form-nth
-list
 reader-keyword
 reader-symbol?
 vs.analyzer-scope/host-coll-method?
@@ -27,10 +25,6 @@ vs.analyzer/vs-analyze
 vs.analyzer/vs-analyze-child
 vs.analyzer/vs-analyze-children
 vs.core/num-equals
-vs.core/prog-h-def-meta!
-vs.core/rt-kvmap-own
-vs.core/rt-ns-of
-vs.core/rt-var-of-fn
 vs.macros/and-core
 vs.macros/cond-core
 vs.macros/defn-core

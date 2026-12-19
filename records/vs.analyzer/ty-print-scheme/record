@@ -3,28 +3,13 @@ name vs.analyzer/ty-print-scheme
 source src/vs/analyzer.vs
 span sha256:7b7fc4057530eb06d2bff49d1e3214b6a932b01eea292c82bb95a25b34d2086c 114
 module fn fn.wasm sha256:0ce7c4c5866454b070996293bb290735ac47811f6f0a043840b122966a1fa31e 629 kind=1
-module meta meta.wasm sha256:a09d25d7e9b92ed2771c5ff2b3ce0003065c239cdbecaec231ddcb245bef5c7b 668 kind=0
 leaf fn 0 "nth"
 leaf fn 1 "vs.core/rt-count-raw"
 leaf fn 2 "vs.core/char-count"
 leaf fn 3 "vs.analyzer/ty-print"
 leaf fn 4 "vs.analyzer/ty-scheme-out"
-leaf meta 0 "vs.analyzer/ty-print-scheme"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ty-print-scheme"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01t"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[:string] [:any [:no-instance :Seqable "[:tuple :string [:or :nil [:tuple :string [:any [:no-instance :Seqable \"[:tuple t0 t1]\"]] [:any [:no-instance :Seqable \"[:tuple t0 t1]\"]] :string]]]"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

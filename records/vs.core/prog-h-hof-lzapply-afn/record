@@ -3,7 +3,6 @@ name vs.core/prog-h-hof-lzapply-afn
 source src/vs/core.vs
 span sha256:937be272e7dc922972ab78523c74d6ce70af1cdaa218b3539ed273c4a7b97130 1474
 module fn fn.wasm sha256:a2084303411562b7a067b39d8783535532fb897dade9185007ffe27d40561ce8 4866 kind=1
-module meta meta.wasm sha256:feeba5c093326de3d96bb701660d9ff7a4b502e27614f9996dd6f724b2b36bd5 687 kind=0
 leaf fn 0 "vs.core/prog--seq"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/rt-nil?"
@@ -35,21 +34,6 @@ leaf fn 27 "vs.core/rt-calln"
 leaf fn 28 "vs.core/rt-num?"
 leaf fn 29 "vs.core/rt-fn?"
 leaf fn 30 "vs.core/num-sub"
-leaf meta 0 "vs.core/prog-h-hof-lzapply-afn"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-hof-lzapply-afn"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01f"
-leaf meta 10 "\x01xs"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-hof-applyall
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-var-get"]] [:any :call-any]] [:any [:no-summary "vs.core/rt-vfn-call"]]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
@@ -58,4 +42,4 @@ caps-path wasi:cli/stdout vs.core/prog-h-hof-lzapply-afn vs.core/prog-h-hof-appl
 caps-path wasi:io/streams vs.core/prog-h-hof-lzapply-afn vs.core/prog-h-hof-apply-eager vs.core/prog-h-hof-spread vs.core/prog-h-hof-printn vs.core/rt-write
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

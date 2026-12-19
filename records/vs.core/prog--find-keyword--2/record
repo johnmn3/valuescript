@@ -3,29 +3,13 @@ name vs.core/prog--find-keyword--2
 source src/vs/core.vs
 span sha256:c82bc8a5faa48d353a7082878d60c3ce5de6efc212138bf8e1da9d0d4ef2ed43 207
 module fn fn.wasm sha256:6d0f6a5a56cd9f44b6d68c138e2c0e0e51a5e5cd331be765ecc9032f178ee3c6 527 kind=1
-module meta meta.wasm sha256:ba7def909c49c960b64b42aa8cdbce4d755e9f3d53cee6503cce859cf721f2fb 686 kind=0
 leaf fn 0 "vs.core/rt-nil?"
 leaf fn 1 ":"
 leaf fn 2 "vs.core/rt-scat"
 leaf fn 3 "vs.core/rt-kw-find"
 leaf fn 4 "/"
-leaf meta 0 "vs.core/prog--find-keyword--2"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--find-keyword--2"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01ns"
-leaf meta 10 "\x01nm"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kw-find"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

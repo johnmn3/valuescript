@@ -3,7 +3,6 @@ name vs.jit-wasm/-wcoff
 source src/vs/jit_wasm.vs
 span sha256:17701c07ad44163090cfff05aa968d9ebdb811f907f34cbd026e4240acb6549d 137
 module fn fn.wasm sha256:39f238ce09d988d592a07bb9533615b609ea6803323e281c6eed68a0dcaf6145 793 kind=1
-module meta meta.wasm sha256:526dff288fc550fb5cc406b605740d90188be314326d80effe6811309065575a 653 kind=0
 leaf fn 0 "fn"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.jit-wasm/-u5-symref-name-slab"
@@ -13,24 +12,10 @@ leaf fn 5 "vs.jit-wasm/w7i-tail-after-slash"
 leaf fn 6 "jit-lookup-string"
 leaf fn 7 "vs.ir/vs-lookup-string"
 leaf fn 8 "vs.jit-wasm/wasm-intern-str"
-leaf meta 0 "vs.jit-wasm/-wcoff"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01-wcoff"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/-u5-callee-off-name
 inline vs.jit-wasm/-wsrn
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/wasm-intern-str"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,7 +3,6 @@ name vs.reader/vs-read-keyword
 source src/vs/reader.vs
 span sha256:a9eca3ce9751fe3d1bd0933e4168a24ccce75b759087ae5832c9b676da0330b2 646
 module fn fn.wasm sha256:45d1caeb7875bf2fd6a8aca981725eb900cdab316e9cd64ac7bbc1d67d40b88e 3886 kind=1
-module meta meta.wasm sha256:6a4087b64b093e4035b366f3aac68557c6b65832e2201872daadde273b785a0a 669 kind=0
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 "vs.reader/cursor-peek-byte"
 leaf fn 2 "vs.core/num-equals"
@@ -24,24 +23,10 @@ leaf fn 16 "vs.core/rt-lng-bits"
 leaf fn 17 "vs.core/rt-text-subs3"
 leaf fn 18 "/"
 leaf fn 19 ":"
-leaf meta 0 "vs.reader/vs-read-keyword"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.reader"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-read-keyword"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01reader"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.reader/vs-read-token
 inline vs.reader/vs-token-slash
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "reader-keyword"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

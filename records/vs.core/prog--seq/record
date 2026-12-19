@@ -5,7 +5,6 @@ span sha256:de1201760806e3933938ce9473652862d7e303b3d64392b8012b49598dd6af5c 208
 module fn fn.wasm sha256:4e8164baa343e20c7ce9047cf82d976aaf77dd303d62a41b4f005b012bec3d6e 5258 kind=1
 module clo-30153f5c3875bda3 clo-30153f5c3875bda3.wasm sha256:ee03737cacb2979cd9389f78be81cc9d2d9183ccc7760a22116fabe2fbe71b73 1549 kind=1 cid=clo-30153f5c3875bda3 capc=3 argc=0
 module clo-59a7a552c373aec3 clo-59a7a552c373aec3.wasm sha256:0c4494a465b372a4d0e94b30aab2af2e1328d011d1a78e0dded0d1164ce077a3 356 kind=1 cid=clo-59a7a552c373aec3 capc=2 argc=0
-module meta meta.wasm sha256:67cc22844f97e9dd8c0b9d3a6e027c34bbf339efa2dcbd0437a1cf689a0bcda0 649 kind=0
 leaf fn 0 "vs.core/rt-kroot?"
 leaf fn 1 "vs.core/rt-klist?"
 leaf fn 2 "vs.core/rt-seqn"
@@ -61,24 +60,10 @@ leaf clo-30153f5c3875bda3 7 "vs.core/rt-seq-from"
 leaf clo-30153f5c3875bda3 8 "vs.core/rt-lng-bits"
 leaf clo-30153f5c3875bda3 9 "vs.core/num-equals"
 leaf clo-59a7a552c373aec3 0 "vs.core/rt-seq-from"
-leaf meta 0 "vs.core/prog--seq"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--seq"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01c0"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/prog-h-map-seq-class
 inline vs.core/prog-h-seq-plain
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/frame-slot-offset"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

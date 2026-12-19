@@ -3,7 +3,6 @@ name vs.jit-wasm/w5-unary-rt
 source src/vs/jit_wasm.vs
 span sha256:5ea450dd8f7e9b022833f67eeda9c548f49a004bd6d2de7e01dc401b481eb6e5 71
 module fn fn.wasm sha256:656f0cb6a327183a271c3a46206fd5d80e7c223753128b27ffdc150aee695437 1214 kind=1
-module meta meta.wasm sha256:4a7cdc4d2bbe6886fd5cf011cdcd46164bde71a7172392b6a7a62c86c55396c0 675 kind=0
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "kind"
 leaf fn 2 "vs.jit-wasm/ir-get"
@@ -11,23 +10,8 @@ leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "value"
 leaf fn 5 "vs.core/num-ge"
 leaf fn 6 "vs.core/num-le"
-leaf meta 0 "vs.jit-wasm/w5-unary-rt"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-unary-rt"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a0"
-leaf meta 10 "\x01env"
-leaf meta 11 "vs.core/rt-vec-lit"
-leaf meta 12 "list"
-leaf meta 13 "merge"
-leaf meta 14 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-fold-safe-int-lit?
 type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] :long]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

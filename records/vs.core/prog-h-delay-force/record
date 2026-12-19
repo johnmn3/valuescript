@@ -3,7 +3,6 @@ name vs.core/prog-h-delay-force
 source src/vs/core.vs
 span sha256:580410c4f572c3e190b2907a958ecf69d1d9816d5d26403ac190aa135cd26999 579
 module fn fn.wasm sha256:4fcf522e4a7178808b87837e568e5f181c00f9e0d83587bb3c6bf6fbb1c48d24 1808 kind=1
-module meta meta.wasm sha256:32d72d206374374a1d936c735233fd8aacdedd02012ab20070656da8032a0611 666 kind=0
 leaf fn 0 "\x02:cell"
 leaf fn 1 "vs.core/rt-nil"
 leaf fn 2 "vs.core/-c2-get3"
@@ -19,23 +18,9 @@ leaf fn 11 "vs.core/rt-try0"
 leaf fn 12 "vs.core/rt-thrown?"
 leaf fn 13 "vs.core/rt-vec-lit"
 leaf fn 14 "vs.core/rt-atom-write!"
-leaf meta 0 "vs.core/prog-h-delay-force"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-delay-force"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01d"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.core/-atom-or-volatile?
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-seqat"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

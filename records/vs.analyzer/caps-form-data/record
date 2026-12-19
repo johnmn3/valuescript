@@ -2,29 +2,27 @@ vs-record 1
 name vs.analyzer/caps-form-data
 source src/vs/analyzer.vs
 span sha256:cf818990a05f96e131747ee429d75fa42193cb8802042f66b5411336b14ea2de 880
-module fn fn.wasm sha256:42100c3e6d6eb1e4dbaa31e9ecf944146c0dafbfc9f04d0a88484d8b2db4d661 7131 kind=1
+module fn fn.wasm sha256:207c930f15426f3e7b949aa15cb18bb1737823bd6ca9a0324d98b903e87fd2c3 6851 kind=1
 leaf fn 0 "vs.core/rt-scope-open-mark"
 leaf fn 1 "vs.core/rt-lng-bits"
 leaf fn 2 "vs.core/num-equals"
 leaf fn 3 "vs.analyzer/js-number?"
-leaf fn 4 "vs.core/rt-kw-text"
-leaf fn 5 "vs.core/prog--namespace--1"
-leaf fn 6 "name"
-leaf fn 7 "keyword"
-leaf fn 8 "vs.analyzer/form-set?"
-leaf fn 9 "vs.core/rt-setof-own"
-leaf fn 10 "form-count"
-leaf fn 11 "vs.core/num-lt"
-leaf fn 12 "js-nth"
-leaf fn 13 "vs.analyzer/caps-form-data"
-leaf fn 14 "vs.core/rt-set-assoc"
-leaf fn 15 "conj"
-leaf fn 16 "vs.core/rt-supersede"
-leaf fn 17 "vs.core/rt-kvmap-own"
-leaf fn 18 "vs.core/rt-passoc"
-inline vs.reader/keyword-ns
+leaf fn 4 "vs.reader/keyword-ns"
+leaf fn 5 "name"
+leaf fn 6 "keyword"
+leaf fn 7 "vs.analyzer/form-set?"
+leaf fn 8 "vs.core/rt-setof-own"
+leaf fn 9 "form-count"
+leaf fn 10 "vs.core/num-lt"
+leaf fn 11 "js-nth"
+leaf fn 12 "vs.analyzer/caps-form-data"
+leaf fn 13 "vs.core/rt-set-assoc"
+leaf fn 14 "conj"
+leaf fn 15 "vs.core/rt-supersede"
+leaf fn 16 "vs.core/rt-kvmap-own"
+leaf fn 17 "vs.core/rt-passoc"
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.core/rt-setof-own"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

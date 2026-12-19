@@ -3,24 +3,9 @@ name vs.core/prog--clojure-pprint--write-out--1
 source src/vs/core.vs
 span sha256:66c27c42af92973aef5ceeddd8d8bae02c8984d51dce0b9a0972ddce03bb6e58 99
 module fn fn.wasm sha256:d4ef496df8cb7e6095bf9b330f3a4401e46e1525ab7cbdcb0c03c6cb31a989de 412 kind=1
-module meta meta.wasm sha256:e3425caef1b1f8d80408dd810b5096e48d936a42b3a3363db7b9b816fbbb640d 698 kind=0
 leaf fn 0 "vs.core/rt-nil"
 leaf fn 1 "vs.core/prog-h-pp-text"
 leaf fn 2 "vs.core/prog-h-pp-to"
-leaf meta 0 "vs.core/prog--clojure-pprint--write-out--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--clojure-pprint--write-out--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01x"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any :call-any]] [:any [:no-summary "vs.core/rt-nil"]]]]
 caps wasi:cli/stderr wasi:cli/stdout wasi:io/streams
 caps-path wasi:cli/stderr vs.core/prog--clojure-pprint--write-out--1 vs.core/prog-h-pp-to vs.core/rt-write
@@ -28,4 +13,4 @@ caps-path wasi:cli/stdout vs.core/prog--clojure-pprint--write-out--1 vs.core/pro
 caps-path wasi:io/streams vs.core/prog--clojure-pprint--write-out--1 vs.core/prog-h-pp-to vs.core/rt-write
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

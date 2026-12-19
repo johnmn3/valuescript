@@ -3,7 +3,6 @@ name vs.analyzer/lu-let-form
 source src/vs/analyzer.vs
 span sha256:f6a5bef0cd8bade9a93aee3decf53918d02da7d51a4bddbb6dd623a616141edb 3432
 module fn fn.wasm sha256:12a5dcd9309a12dd979c07c8287f04974cd88edeec0c6ed58826715cfda7cedb 13349 kind=1
-module meta meta.wasm sha256:d08317afefa1bab84fac07c86eb6411826f632e07c63cbb646c71fd7ba374447 692 kind=0
 leaf fn 0 "vs.analyzer/shape-off-keys"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -46,22 +45,6 @@ leaf fn 38 "vs.analyzer/lu-push"
 leaf fn 39 "do"
 leaf fn 40 "vs.analyzer/lu-after"
 leaf fn 41 "vs.analyzer/make-vector"
-leaf meta 0 "vs.analyzer/lu-let-form"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01lu-let-form"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01form"
-leaf meta 10 "\x01ns"
-leaf meta 11 "\x01scope"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-1
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/accumulator-3
@@ -76,9 +59,9 @@ inline vs.analyzer/lu-x?
 inline vs.analyzer/mx-acc-onto
 inline vs.analyzer/mx-next-n
 inline vs.analyzer/shape-off?
-type 1 [:all [t0] [] [:fn [[:nil [:or :nil t0] [:any [:no-summary "vs.analyzer-scope/frame-slot-offset"]]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+type 1 [:all [t0 t1] [] [:fn [[:nil [:or :nil t0] [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
 caps wasi:cli/environment
 caps-path wasi:cli/environment vs.analyzer/lu-let-form vs.analyzer/shape-off? System/getenv
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

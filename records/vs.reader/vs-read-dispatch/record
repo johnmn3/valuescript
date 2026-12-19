@@ -3,7 +3,6 @@ name vs.reader/vs-read-dispatch
 source src/vs/reader.vs
 span sha256:aef087278a9311f118a96e3aceed7b1c0a2d94e3a03ca16958f3001873ebd1fd 2145
 module fn fn.wasm sha256:345bb4719232676bce09bae8ba457a86680f884a6bb1cb846aa3cf4e0773b7aa 2687 kind=1
-module meta meta.wasm sha256:537caf99c9e8ad8f59f43381af4eeeebf2e2fa377a18a3c1a13d6a2bc45084d0 671 kind=0
 leaf fn 0 "vs.reader/cursor-advance-byte"
 leaf fn 1 "vs.reader/cursor-at-end?"
 leaf fn 2 "vs.reader/eof-error-after-hash!"
@@ -26,22 +25,8 @@ leaf fn 18 "#= is not supported (no read-time eval)"
 leaf fn 19 "vs.reader/reader-error!"
 leaf fn 20 "Unreadable form"
 leaf fn 21 "vs.reader/vs-read-tagged"
-leaf meta 0 "vs.reader/vs-read-dispatch"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.reader"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01vs-read-dispatch"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01reader"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.reader/eof-error-after-hash!"]]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

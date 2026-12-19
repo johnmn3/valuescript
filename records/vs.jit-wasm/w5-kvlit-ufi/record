@@ -3,27 +3,12 @@ name vs.jit-wasm/w5-kvlit-ufi
 source src/vs/jit_wasm.vs
 span sha256:e322425468fe43b58cae7e1fe8b4c4398442465263cf757e9839955300a5cb01 85
 module fn fn.wasm sha256:accff7787e0baf61d9db7823220eebf2417f5c31e71ed0ea58f416436fae475b 1223 kind=1
-module meta meta.wasm sha256:945dab5ae05fe40d61c0bc626707b0576b68439d0916ce7befa1503f171f2b15 662 kind=0
 leaf fn 0 "vs.core/rt-lng-bits"
 leaf fn 1 "vs.core/num-equals"
-leaf meta 0 "vs.jit-wasm/w5-kvlit-ufi"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-kvlit-ufi"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01k"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/wu-fi-d2
 inline vs.jit-wasm/wu-fi-d4
 inline vs.jit-wasm/wu-fi-d6
 type 1 [:all [t0] [] [:fn [[t0] :long]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

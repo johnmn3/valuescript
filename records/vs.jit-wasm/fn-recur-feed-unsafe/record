@@ -3,29 +3,14 @@ name vs.jit-wasm/fn-recur-feed-unsafe
 source src/vs/jit_wasm.vs
 span sha256:fad9271e8392adf86fd1431f7ba3e9cfd11d93ae9a8c878ebadd035ccea7204d 133
 module fn fn.wasm sha256:d70c435f752d0941635ccb95f20c94f089c5a8dc81f7a079dfc5bf553797ff35 1085 kind=1
-module meta meta.wasm sha256:34248f2952ef0ce0d057995d85943ac89ab8b9191d3734b0663dfdfe4001bca8 684 kind=0
 leaf fn 0 "body"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/num-equals"
 leaf fn 4 "vs.jit-wasm/w9e-w2-recur-scan"
-leaf meta 0 "vs.jit-wasm/fn-recur-feed-unsafe"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01fn-recur-feed-unsafe"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01fn-node"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w9e-none?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

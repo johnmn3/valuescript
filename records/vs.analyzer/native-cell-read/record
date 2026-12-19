@@ -3,7 +3,6 @@ name vs.analyzer/native-cell-read
 source src/vs/analyzer.vs
 span sha256:2b4815fe64c62b78c75a1affaa57381b26efa8991b0b0666eaa6594b230ef55a 168
 module fn fn.wasm sha256:263c9288a75a643f685b343c89b9c7cf356e463f19dc2a7f19bf966bfcaeb1dd 574 kind=1
-module meta meta.wasm sha256:6ec97ef6d58e5f29ba43a25f1d47260fd9e51d5e2c1c9bc6b35966ba0259c346 671 kind=0
 leaf fn 0 "prog-h-cell-get"
 leaf fn 1 "vs.core"
 leaf fn 2 "vs.reader-host/sym"
@@ -13,23 +12,9 @@ leaf fn 5 "vs.analyzer/reader-symbol"
 leaf fn 6 "vs.analyzer/reader-accum-new"
 leaf fn 7 "vs.analyzer/reader-accum-push"
 leaf fn 8 "vs.analyzer/make-list"
-leaf meta 0 "vs.analyzer/native-cell-read"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.analyzer"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01native-cell-read"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01nm"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 inline vs.analyzer/accumulator-2
 type 1 [:fn [[:string] [:any [:no-summary "vs.analyzer/make-list"]]]]
 caps
 cons alloc
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

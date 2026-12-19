@@ -9,7 +9,6 @@ module clo-96afb687955df3e0 clo-96afb687955df3e0.wasm sha256:b26b5fab3e8e0cda313
 module clo-959425ba796cc681 clo-959425ba796cc681.wasm sha256:f72f3802168e80614e555f6cebfb7a0896fbe634587e654232a7ee1a7a168e08 1524 kind=1 cid=clo-959425ba796cc681 capc=1 argc=1
 module clo-03068f2541c20b28 clo-03068f2541c20b28.wasm sha256:9166acece766ff68c980551ebf2c0bdc9c4716240ed5370bcfa8031d56a06657 416 kind=1 cid=clo-03068f2541c20b28 capc=1 argc=1
 module clo-a7f6d31e69a7e371 clo-a7f6d31e69a7e371.wasm sha256:6446815009d71b6187ef45a66538ade6d2882b4104a9e8b5cf8dcd26f82ebe0e 372 kind=1 cid=clo-a7f6d31e69a7e371 capc=1 argc=1
-module meta meta.wasm sha256:b812bce44644777ec5d46fce40113a409b36840927a6e57c56fc534b1c5c5f21 695 kind=0
 leaf fn 0 "clo-994c6f9e8d3d337c"
 leaf fn 1 "clo-37a6478c21078d01"
 leaf fn 2 "vs.jit-wasm/w7i-node-ref-count"
@@ -29,25 +28,9 @@ leaf clo-959425ba796cc681 2 "vs.jit-wasm/ir-count"
 leaf clo-959425ba796cc681 3 "vs.core/rt-lng-bits"
 leaf clo-959425ba796cc681 4 "vs.core/num-lt"
 leaf clo-a7f6d31e69a7e371 0 "vs.jit-wasm/w5-holds?"
-leaf meta 0 "vs.jit-wasm/w5-holds-kids?"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.jit-wasm"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01w5-holds-kids?"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01node"
-leaf meta 10 "\x01tk"
-leaf meta 11 "\x01lh"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 inline vs.jit-wasm/w5-any-n?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] :boolean] :boolean]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

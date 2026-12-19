@@ -3,25 +3,8 @@ name vs.core/prog--vs-core--num-addp--3
 source src/vs/core.vs
 span sha256:c5fbc00370520fd670cd210d9614f2796881b262616fb4468cb404a9ec9a973c 87
 module fn fn.wasm sha256:c45bec4de4d15c13cd242fb544d9e6a6f069360fbad52c60b6d745bd9c14f631 355 kind=1
-module meta meta.wasm sha256:b2b1f8ff0fe24c7e2e882969061bec5a70e694d2d28196e36c5840f6a7e96aa2 706 kind=0
 leaf fn 0 "vs.core/num-addp"
-leaf meta 0 "vs.core/prog--vs-core--num-addp--3"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--vs-core--num-addp--3"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01a"
-leaf meta 10 "\x01b"
-leaf meta 11 "\x01c"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "merge"
-leaf meta 15 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t0 t1 t4] [:Arith :add t4 t2 t3]] [:fn [[t0 t1 t2] t3]]]
 caps
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

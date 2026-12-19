@@ -3,7 +3,6 @@ name vs.core/prog-h-par-place
 source src/vs/core.vs
 span sha256:27b9e226d122794db6c37f0ca624df628e80723b9ae980e7587decc29b6ac816 196
 module fn fn.wasm sha256:cce800214ed5982e1d3c83ed65061ef36dc480dc1e4d74eea30a7909e798689c 622 kind=1
-module meta meta.wasm sha256:dfa1260091b3bcbc9abf35fe0676f454fd1d9f8872a2fe5452edc4e9a9319a65 646 kind=0
 leaf fn 0 " vs-par-stats"
 leaf fn 1 "vs.core/rt-var-find"
 leaf fn 2 "vs.core/rt-nil?"
@@ -11,22 +10,9 @@ leaf fn 3 "vs.core/rt-vec0"
 leaf fn 4 "vs.core/rt-vconj-lin"
 leaf fn 5 "vs.core/rt-atom-new"
 leaf fn 6 "vs.core/rt-var-put-absent!"
-leaf meta 0 "vs.core/prog-h-par-place"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog-h-par-place"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "vs.core/rt-vec-lit"
-leaf meta 10 "list"
-leaf meta 11 "merge"
-leaf meta 12 "vs.core/prog-h-def-meta!"
 inline vs.core/prog--vector--2
 type 1 [:fn [[] [:any [:no-summary "vs.core/rt-var-put-absent!"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

@@ -3,7 +3,6 @@ name vs.core/prog--vec--1
 source src/vs/core.vs
 span sha256:c56843ab3384a8cd453cf01016bc7a154cad783a86e127fa67af31051343908d 981
 module fn fn.wasm sha256:a03457f97c9b94a98b357d0e45d3dde90a1642cbaf8f5cc7c802991848eb842d 2811 kind=1
-module meta meta.wasm sha256:4268ba89b207065ff3c6bab325c141c0705ac837a2d4e53b37894b501569aef5 654 kind=0
 leaf fn 0 "vs.core/prog-h-jview"
 leaf fn 1 "vs.core/line-view?"
 leaf fn 2 "vs.core/line-view-vec"
@@ -26,22 +25,8 @@ leaf fn 18 "vs.core/rt-accvec"
 leaf fn 19 "vs.core/rt-seqn"
 leaf fn 20 "vs.core/rt-vconj-lin"
 leaf fn 21 "vs.core/num-lt"
-leaf meta 0 "vs.core/prog--vec--1"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.core"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01prog--vec--1"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:arglists"
-leaf meta 9 "\x01c"
-leaf meta 10 "vs.core/rt-vec-lit"
-leaf meta 11 "list"
-leaf meta 12 "merge"
-leaf meta 13 "vs.core/prog-h-def-meta!"
 type 1 [:fn [[[:any [:no-summary "vs.core/rt-seq-from"]]] [:any [:no-summary "vs.core/rt-hof-at"]]]]
 caps
 cons alloc
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

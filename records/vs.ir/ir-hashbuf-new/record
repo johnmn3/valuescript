@@ -3,26 +3,8 @@ name vs.ir/ir-hashbuf-new
 source src/vs/ir.vs
 span sha256:2133b778ab6e363ec2c37a09ddc59b59d9168d98917285692b049d0ecc7c0831 209
 module fn fn.wasm sha256:2bd3564b92ee767fec906ba1b9df57027b187ff1f3ad3cc3575d1f674bf32c25 319 kind=1
-module meta meta.wasm sha256:d5ba547ab15b730fa8939f0be9189904268a42aa465188c7ac6fb0ae9c5b27f4 876 kind=0
 leaf fn 0 ""
-leaf meta 0 "vs.ir/ir-hashbuf-new"
-leaf meta 1 "vs.core/rt-var-of-fn"
-leaf meta 2 "\x02:ns"
-leaf meta 3 "vs.ir"
-leaf meta 4 "vs.core/rt-ns-of"
-leaf meta 5 "\x02:name"
-leaf meta 6 "\x01ir-hashbuf-new"
-leaf meta 7 "vs.core/rt-kvmap-own"
-leaf meta 8 "\x02:doc"
-leaf meta 9 "A fresh byte buffer (an empty byte string). `cap` is accepted and\x0a   ignored \xe2\x80\x94 a byte string grows, so no capacity is needed; callers pass\x0a   one (vs-ir-sha passes -1)."
-leaf meta 10 "\x02:arglists"
-leaf meta 11 "\x01cap"
-leaf meta 12 "vs.core/rt-vec-lit"
-leaf meta 13 "list"
-leaf meta 14 "zipmap"
-leaf meta 15 "merge"
-leaf meta 16 "vs.core/prog-h-def-meta!"
 type 1 [:all [t0] [] [:fn [[t0] :string]]]
 caps
 layout none
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417

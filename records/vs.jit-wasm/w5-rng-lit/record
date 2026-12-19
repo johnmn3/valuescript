@@ -2,18 +2,17 @@ vs-record 1
 name vs.jit-wasm/w5-rng-lit
 source src/vs/jit_wasm.vs
 span sha256:ae020cd571d54048838421548324f5733e46225baf0ffb073fdcc5baf1591104 147
-module fn fn.wasm sha256:5b17515ce67f3d07e1e411b40620f48856d9bc20105a34c92229af591668ec94 1255 kind=1
+module fn fn.wasm sha256:8d3cc117ad0ecc88d534953ca5319285a8fd6bebe910767d58bc7fad8d254607 1222 kind=1
 leaf fn 0 "vs.core/num-equals"
 leaf fn 1 "kind"
 leaf fn 2 "vs.jit-wasm/ir-get"
 leaf fn 3 "vs.core/rt-lng-bits"
 leaf fn 4 "value"
-leaf fn 5 "vs.core/rt-dbl-bits"
-leaf fn 6 "vs.core/num-ge"
-leaf fn 7 "vs.core/num-le"
+leaf fn 5 "vs.core/num-ge"
+leaf fn 6 "vs.core/num-le"
 inline vs.jit-wasm/ir-lit-int
 inline vs.jit-wasm/w5-lit-i32?
 type 1 [:all [t0] [] [:fn [[[:or :nil t0]] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]]]]]
 caps
 layout value
-minter a110cc08e12931969b7d323b28149c8ff48da357cbba159f2a8326158d66ec0f
+minter dde1b3739bf838625553a001d95b4e1e44b109e053740553eb107e489a2fe417
