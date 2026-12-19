@@ -431,7 +431,7 @@
                 ;; never another name's). A filler claims the entry (key 1, which no name is) by CAS before it writes the Var
                 ;; and publishes the key, so two fillers never interleave; a reader that sees the same key before and after it
                 ;; loads the Var has a Var no filler was writing. The cache names Vars, so it holds no value: the hit reads the
-                ;; Var's ROOT live. A thread with a binding in force never reads it (vr-find-str, vr-cached).
+                ;; Var's ROOT live. A name bound on the reading thread is never read from it (vr-find-str, vr-cached: bnd_slot first).
                 ;; a 272 word is the cache's handle only if it is an atom block: past the header's small words and
                 ;; carrying the ATOM magic ($tbl_atom's check, program_runtime.vs). 0 means no cache yet. ANY other
                 ;; nonzero word — a stale 1 from the claim protocol this cell spoke before V02, or any non-atom
@@ -531,8 +531,8 @@
                       (wasm/return))
                     (kernel/ks_atomic_store32 (wasm/+ e 8) x)
                     (kernel/ks_atomic_store64 e (wasm/i64-extend-i32-u s))))
-                ;; vr-cached (name) -> the root value the cache answers for this name leaf, 0 on a miss or when this thread has a
-                ;; binding in force (its reads take vr-find-str's binding pass): the read program_runtime's lookup-value tries
+                ;; vr-cached (name) -> the root value the cache answers for this name leaf, 0 on a miss or when this thread binds the
+                ;; name (its reads take vr-find-str's binding pass): the read program_runtime's lookup-value tries
                 ;; first. The hit names the Var; its atom's value is read as ONE WORD with NO pin and NO keep (T8's read without a
                 ;; hold, 2026-12-03). THE PROOF: the Var and its atom are permanent (vr_intern), the cache block is permanent
                 ;; (vr_cache_blk), and the value word is a root the Var holds — the slot's hold while it is the root, and once a
@@ -542,9 +542,14 @@
                 ;; prog:lookup-value): 14 % of protocol-mono, 13 % of protocol-bi (the protocol table's var, before P2's call-site
                 ;; cache), 9 % of atom-swap — each read a pin (retire_begin_read / retire_end_read: two atomic RMWs on the
                 ;; thread's epoch word) and a scope keep (a counted hold, and its release at the scope's close)
+                ;; A thread with bindings in force misses only for a name one of them binds (bnd_slot, whose names' filter
+                ;; answers an unbound name without a walk): every other name's root is the read's answer, as vr-find-str's.
+                ;; MEASURED before (2026-12-18, K6 front composing usermanager under cohost's clojure.main frame of ten
+                ;; vars, gdb): 39,792 lookup-value calls, 39,791 of them past this cache to var_or_fnval and vr-find-str
                 (wasm/defn vr-cached [s]
                   (wasm/let [x 0]
-                    (wasm/when (kernel/bnd_n) (wasm/return 0))
+                    (wasm/when (kernel/bnd_n)
+                      (wasm/when (kernel/bnd_slot s) (wasm/return 0)))
                     (wasm/set! x (vr_cached s))
                     (wasm/when (wasm/zero? x) (wasm/return 0))
                     (vr_root x)))

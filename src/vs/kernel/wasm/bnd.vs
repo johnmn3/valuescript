@@ -27,6 +27,28 @@
      (wasm/global ThreadUnsafe_BND_N   {:mut :i32} 0)   ;; pairs on this thread's stack, markers included
      (wasm/global BND_PER_BLOCK 135)                    ;; (1088 - 8) / 8: one class-9 block
      (wasm/global ThreadUnsafe_BND_GEN {:mut :i32} 0)   ;; frames opened on this thread so far: the newest frame's generation
+     ;; THE NAMES' FILTER: two bits a name this thread's stack has bound since it was last empty ($bnd_bits), so bnd_slot
+     ;; answers a name no pair can name without walking the pairs. Bits only (rule 12: holds no value, names no block),
+     ;; set by bnd_append, cleared when a pop empties the stack; a stale bit costs a walk, never a wrong answer.
+     ;; MEASURED before (2026-12-18, K6 front composing usermanager, gdb): cohost's VS host keeps clojure.main's frame of
+     ;; ten vars for the whole run (cohost.hosts.vs root-core-vars!), and every var read walked its pairs and compared
+     ;; names by content — vr-find-str -> bnd_slot -> bnd_name_eq in the sampled stacks; 39,792 lookup-value calls,
+     ;; 39,791 past the identity cache, which a thread with any binding in force never read
+     (wasm/global ThreadUnsafe_BND_BLOOM {:mut :i64} :- :i64 0)
+
+     ;; a name's two filter bits: from its length and its first and last bytes, so two names of equal bytes (bnd_name_eq's
+     ;; relation) take the same bits; every bit (-1) for a name that is no string, which only its own leaf can equal
+     (wasm/defn- bnd_bits {:return :i64} [nm]
+       (wasm/let [n 0 l 0 f 0]
+         (wasm/when (wasm/<=u nm 65535) (wasm/return -1N))
+         (wasm/when (wasm/zero? (string_is_string nm)) (wasm/return -1N))
+         (wasm/set! n (string_length nm))
+         (wasm/when (wasm/zero? n) (wasm/return -1N))
+         (wasm/set! l (string_byte_at nm (wasm/- n 1)))
+         (wasm/set! f (string_byte_at nm 0))
+         (wasm/bit-or (wasm/shl 1N (wasm/i64-extend-i32-u (wasm/bit-and (wasm/+ (wasm/* n 7) l) 63)))
+                      (wasm/shl 1N (wasm/i64-extend-i32-u
+                                    (wasm/bit-and (wasm/+ (wasm/* f 5) (wasm/+ (wasm/* n 3) (wasm/* l 11))) 63))))))
 
      ;; bnd_n() -> the pairs on this thread's stack (0: no binding in force on this thread -- the readers' fast path)
      (wasm/defn bnd_n {:export true} []
@@ -49,6 +71,8 @@
          (wasm/i32-store (wasm/+ (wasm/+ b 8) (wasm/shl u 3)) nm)
          (wasm/i32-store (wasm/+ (wasm/+ b 8) (wasm/shl u 3)) v :offset 4)
          (wasm/i32-store b (wasm/+ u 1) :offset 4)
+         (wasm/when nm   ;; a frame's marker (name 0) names nothing
+           (wasm/global-set ThreadUnsafe_BND_BLOOM (wasm/bit-or (wasm/global-get ThreadUnsafe_BND_BLOOM) (bnd_bits nm))))
          (wasm/global-set ThreadUnsafe_BND_N (wasm/+ (wasm/global-get ThreadUnsafe_BND_N) 1))))
 
      ;; bnd_frame() -> the new depth: open a frame (its marker pair [0 gen], gen the frame's generation on this thread)
@@ -90,6 +114,7 @@
              ;; the pair lets its value go; the binding's body may have answered it, so the scope it ran in keeps it first
              (wasm/when v (wasm/drop (tally_release v 0)))
              (wasm/br l)))
+         (wasm/when (wasm/zero? (wasm/global-get ThreadUnsafe_BND_N)) (wasm/global-set ThreadUnsafe_BND_BLOOM 0N))
          (wasm/global-get ThreadUnsafe_BND_N)))
 
      ;; two names the same: one leaf, or two strings of equal bytes (vars.vs key_eq's relation)
@@ -110,8 +135,11 @@
 
      ;; bnd_slot(name) -> the address of the value of this thread's NEWEST binding of name, 0 when none is in force
      (wasm/defn bnd_slot {:export true} [nm]
-       (wasm/let [b 0 u 0 p 0 k 0]
+       (wasm/let [b 0 u 0 p 0 k 0 m :- :i64 0N]
          (wasm/when (wasm/zero? (wasm/global-get ThreadUnsafe_BND_N)) (wasm/return 0))
+         ;; THE NAMES' FILTER: a name whose two bits are not both set was bound by no pair on the stack
+         (wasm/set! m (bnd_bits nm))
+         (wasm/when (wasm/not= (wasm/bit-and (wasm/global-get ThreadUnsafe_BND_BLOOM) m) m) (wasm/return 0))
          (wasm/set! b (wasm/global-get ThreadUnsafe_BND_TOP))
          (wasm/block done
            (wasm/loop bl

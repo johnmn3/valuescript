@@ -17313,13 +17313,17 @@
              (wasm/set! i (wasm/+ i 1))
              (wasm/br tl)))
          (lk_rdu lv (wasm/+ q 1))))
-     ;; does the stream (the include bits $incb) carry closure $c's lifted def — a record whose def name is its cid?
-     (wasm/defn- ses_cidc [stg incb c]
+     ;; does the stream (the include bits $incb) carry closure $c's lifted def — a record whose def name is its cid? Only the
+     ;; records [lo, hi) are read: the include bits' first and last, which ses_wrec finds in its one pass over them. MEASURED
+     ;; before (2026-12-18, K6, THE SESSION compiling usermanager-example, 40 gdb samples): it read every record for every
+     ;; closure the session had lifted, twice a request — ses_cidc and its bit test in 15 of the 40
+     (wasm/defn- ses_cidc [stg incb c lo hi]
        (wasm/let [r 0 i 0 d 0]
          (wasm/set! r (wasm/i32-load stg :offset 4024))
+         (wasm/set! i lo)
          (wasm/block dd
            (wasm/loop dl
-             (wasm/br-if dd (wasm/>=u i (wasm/i32-load r)))
+             (wasm/br-if dd (wasm/>=u i hi))
              (wasm/when (lk_bget incb i)
                (wasm/set! d (wasm/i32-load (wasm/+ r (wasm/+ 16 (wasm/shl i 4))) :offset 8))
                (wasm/when (wasm/>u d 65535)
@@ -17335,7 +17339,7 @@
      ;; of the stream is given (its order; 0: fresh — else the installed one of its name and arity it redefines, ses_qof); tag 7 ·
      ;; n · (slot · arity)* the installed slots whose name the stream redefines at no arity of theirs (ses_lost); tag 0
      (wasm/defn- ses_wrec {:return :none} [stg ss fd incb]
-       (wasm/let [r 0 n 0 i 0 e 0 mb 0 m 0 len 0 name 0 def 0 store 0 cr 0 nc 0 c0 0 k 0 x 0]
+       (wasm/let [r 0 n 0 i 0 e 0 mb 0 m 0 len 0 name 0 def 0 store 0 cr 0 nc 0 c0 0 k 0 x 0 lo 0 hi 0]
          (wasm/set! r (wasm/i32-load stg :offset 4024))
          (wasm/set! n (wasm/if r (wasm/i32-load r) 0))
          (wasm/set! i 0)
@@ -17345,6 +17349,8 @@
              (wasm/when (wasm/zero? (lk_bget incb i))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br pl))
+             (wasm/when (wasm/zero? hi) (wasm/set! lo i))   ;; [lo, hi): the include bits' span, for ses_cidc
+             (wasm/set! hi (wasm/+ i 1))
              (wasm/set! e (wasm/+ r (wasm/+ 16 (wasm/shl i 4))))
              (ses_wu ss fd 5)
              (ses_wu ss fd i)
@@ -17374,7 +17380,7 @@
          (wasm/block yd
            (wasm/loop yl
              (wasm/br-if yd (wasm/>=u i nc))
-             (wasm/when (ses_cidc stg incb (wasm/i32-load (clo_row cr i))) (wasm/set! k (wasm/+ k 1)))
+             (wasm/when (ses_cidc stg incb (wasm/i32-load (clo_row cr i)) lo hi) (wasm/set! k (wasm/+ k 1)))
              (wasm/set! i (wasm/+ i 1))
              (wasm/br yl)))
          (ses_wu ss fd 2)
@@ -17385,7 +17391,7 @@
            (wasm/loop zl
              (wasm/br-if zd (wasm/>=u i nc))
              (wasm/set! e (clo_row cr i))
-             (wasm/when (wasm/zero? (ses_cidc stg incb (wasm/i32-load e)))
+             (wasm/when (wasm/zero? (ses_cidc stg incb (wasm/i32-load e) lo hi))
                (wasm/set! i (wasm/+ i 1))
                (wasm/br zl))
              (ses_wu ss fd (wasm/i32-load (wasm/i32-load e) :offset 16))
