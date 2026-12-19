@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/zl-s
+source src/vs/analyzer.vs
+span sha256:09a8fff15a3b69799d696a422429bf8644818e390e6c14f8938dfdd4898e0a2f 44
+module fn fn.wasm sha256:b076c2cc46e9c15b69335da238776cd27fe095fdd574bdc5c1d44243eabcf89c 400 kind=1
+leaf fn 0 "__zl"
+leaf fn 1 "str"
+leaf fn 2 "vs.reader-host/sym"
+inline vs.analyzer/zh-sp-u
+type 1 [:fn [[:string :string] [:any [:no-summary "vs.reader-host/sym"]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/zl-s" ["a" "k"] [1 :call "vs.analyzer/zh-sp-u" [2 :any "no-axiom str"]]]
+cost none :any 2
+layout none
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

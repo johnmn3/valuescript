@@ -1,0 +1,12 @@
+vs-record 1
+name vs.core/prog-h-lmap-new
+source src/vs/core.vs
+span sha256:67d223cc98242aac1387a41e1130afc26cf1e6537340457382cf5f3e11b4d56d 144
+module fn fn.wasm sha256:f02612f46333f6d368ca9c75e8ec5f3c63b8ea97d46ee0b3d982659b105ba5da 357 kind=1
+leaf fn 0 "vs.core/rt-arr-zeros"
+type 1 [:fn [[] [:any [:no-summary "vs.core/rt-arr-zeros"]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.core/prog-h-lmap-new" [] [1 :any "no-axiom vs.core/rt-arr-zeros"]]
+cost none :any 1
+layout none
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

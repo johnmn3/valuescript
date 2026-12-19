@@ -1,0 +1,11 @@
+vs-record 1
+name vs.analyzer/zl-plain?
+source src/vs/analyzer.vs
+span sha256:01070b45e7ec6a67f251d535cba6ef1e53c3ebfd25941128d5937a7775daaf60 78
+module fn fn.wasm sha256:9845c4f116caabdaa0343d1be930d8adb4b1463d7b7913bac9ee10ce4042c051 580 kind=1
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/zl-plain?" ["b"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :any "no-axiom nil?"] [4 :const :other]]]
+cost none :any 2
+layout value
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

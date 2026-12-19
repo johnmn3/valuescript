@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/zl-scan-body
+source src/vs/analyzer.vs
+span sha256:c375a1a30eb44ad4de5f70c9f28d7b9afa8754adf7b5704f2de3fe51d8192242 176
+module fn fn.wasm sha256:0ea55dfdd32f3dbb69833fe08e7f340f88bf8fc77e368c99ec337d773295c170 806 kind=1
+leaf fn 0 "nth"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "cons"
+leaf fn 4 "seq-rest"
+leaf fn 5 "vs.analyzer/zl-scan"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Arith :add t2 t2 t7] [:Arith :add t7 :long t8]] [:fn [[[:any [:no-summary "form-nth"]] :long t0 t1 t2 t3 t4 t5 [:any [:no-summary "vs.analyzer/make-vector"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t6] [:any [:no-summary "vs.analyzer/reader-accum-push"]]] [:any [:no-summary "vs.analyzer/reader-accum-push"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/zl-scan-body" ["x" "from" "mode" "a" "j" "bv" "L0" "G" "L" "locals" "ns" "acc"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :if [4 :any "no-axiom <"] [5 :call "vs.analyzer/zl-scan" [6 :any "no-axiom form-nth"] [7 :var "mode"] [8 :var "a"] [9 :var "j"] [10 :var "bv"] [11 :var "L0"] [12 :var "G"] [13 :var "L"] [14 :var "locals"] [15 :var "ns"] [16 :var "acc"]] [17 :var "acc"]]]]
+cost none :any 2
+layout value
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

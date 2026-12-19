@@ -1,0 +1,17 @@
+vs-record 1
+name vs.analyzer/zm-rd
+source src/vs/analyzer.vs
+span sha256:86335e0f3c2f43c2bc16b5b4d6caad947fafc7fcf62843b3f515921d4294352a 69
+module fn fn.wasm sha256:b926c50152efc3abd8e871bed6ae6684e4d4a6db7f5e9f683034ee60d157e971 448 kind=1
+leaf fn 0 "i64"
+leaf fn 1 "mmap"
+leaf fn 2 "vs.reader-host/sym"
+leaf fn 3 "vs.analyzer/accumulator-2"
+leaf fn 4 "vs.analyzer/make-list"
+inline vs.analyzer/zh-sp-l2
+type 1 [:all [t0] [] [:fn [[t0] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/zm-rd" ["addr"] [1 :call "vs.analyzer/zh-sp-l2" [2 :call "vs.reader-host/sym" [3 :const :other] [4 :const :other]] [5 :var "addr"]]]
+cost none :callee 2
+layout none
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

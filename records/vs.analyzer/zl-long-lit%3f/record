@@ -1,0 +1,14 @@
+vs-record 1
+name vs.analyzer/zl-long-lit?
+source src/vs/analyzer.vs
+span sha256:1b01ea7db525f4c4bfe41ff0fd9ffc92fb1892770935229482d92bab7a6751ad 75
+module fn fn.wasm sha256:44c43d5655c499e53663135c59c83c0aea4bd1694df071c6f54b48812d4be82b 496 kind=1
+leaf fn 0 "number?"
+leaf fn 1 "vs.core/rt-litkind"
+leaf fn 2 "values-equal"
+type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/zl-long-lit?" ["x"] [1 :if [2 :any "no-axiom number?"] [3 :any "no-axiom ="] [4 :const :other]]]
+cost none :any 2
+layout value
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

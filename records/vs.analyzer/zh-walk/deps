@@ -22,6 +22,7 @@ vs.analyzer/zh-body-lit-wrap
 vs.analyzer/zh-loop-site
 vs.analyzer/zh-site-or-spine
 vs.analyzer/zh-walk-kids
+vs.analyzer/zl-loop-site
 vs.macros/cond-core
 vs.macros/defn-core
 vs.macros/or-core

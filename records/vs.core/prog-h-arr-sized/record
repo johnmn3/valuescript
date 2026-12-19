@@ -1,26 +1,40 @@
 vs-record 1
 name vs.core/prog-h-arr-sized
 source src/vs/core.vs
-span sha256:7e621f14ef8a833988102cfd6250ee5965b0d379c57853d0e49a49d33a7a339c 91
-module fn fn.wasm sha256:48b20b8e2067091dc3fa242cdfcd576234ae0b244d356ad9323cd634e43971ee 1098 kind=1
-leaf fn 0 "vs.core/num-double"
-leaf fn 1 "values-equal"
-leaf fn 2 "vs.core/rt-char-of-code"
-leaf fn 3 "vs.core/rt-nil"
-leaf fn 4 "vs.core/rt-idx"
-leaf fn 5 "java.lang.NegativeArraySizeException"
-leaf fn 6 ""
-leaf fn 7 "vs.core/prog--str--2"
-leaf fn 8 "vs.core/prog-h-throwable"
-leaf fn 9 "throw-error"
-leaf fn 10 "vs.core/rt-acc-sized"
-leaf fn 11 "vs.core/rt-accpush"
-leaf fn 12 "vs.core/rt-arr-kind!"
+span sha256:32142dcd26659758e11cf86440231398a1b6c23a2a97f1f11fcfb56ce57ecee0 294
+module fn fn.wasm sha256:f807230d1cd04ac73a452b31329a2288c143394abe15b89e9a5d59c0e0465b89 2148 kind=1
+leaf fn 0 "less-than"
+leaf fn 1 "vs.core/rt-idx"
+leaf fn 2 ""
+leaf fn 3 "vs.core/rt-text?"
+leaf fn 4 "vs.core/rt-num?"
+leaf fn 5 "vs.core/rt-scat-int"
+leaf fn 6 "vs.core/rt-str1"
+leaf fn 7 "vs.core/prog-h-str1"
+leaf fn 8 "vs.core/rt-scat"
+leaf fn 9 "vs.core/rt-map0"
+leaf fn 10 "\x02:vs-type"
+leaf fn 11 "java.lang.NegativeArraySizeException"
+leaf fn 12 "vs.core/rt-passoc"
+leaf fn 13 "\x02:message"
+leaf fn 14 "throw-error"
+leaf fn 15 "vs.core/rt-arr-zeros"
+leaf fn 16 "vs.core/num-double"
+leaf fn 17 "values-equal"
+leaf fn 18 "vs.core/rt-char-of-code"
+leaf fn 19 "vs.core/rt-nil"
+leaf fn 20 "vs.core/prog--str--2"
+leaf fn 21 "vs.core/prog-h-throwable"
+leaf fn 22 "vs.core/rt-acc-sized"
+leaf fn 23 "vs.core/rt-accpush"
+leaf fn 24 "vs.core/rt-arr-kind!"
+inline vs.core/prog--str--2
 inline vs.core/prog-h-arr-default
 inline vs.core/prog-h-coll-mkarr
-type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/rt-arr-kind!"]]]]]
+inline vs.core/prog-h-throwable
+type 1 [:all [t0] [] [:fn [[t0 [:any :call-any]] [:any [:no-summary "vs.core/rt-arr-zeros"]]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.core/prog-h-arr-sized" ["k" "n"] [1 :any "no-axiom vs.core/rt-arr-kind!"]]
-cost none :any 1
+cost cir [0 :defn "vs.core/prog-h-arr-sized" ["k" "n"] [1 :if [2 :if [3 :any "no-axiom >"] [4 :any "no-axiom <"] [5 :const :other]] [6 :let "m" [7 :any "no-axiom vs.core/rt-idx"] [8 :if [9 :any "no-axiom <"] [10 :any "op throw"] [11 :any "no-axiom vs.core/rt-arr-zeros"]]] [12 :any "no-axiom vs.core/rt-arr-kind!"]]]
+cost none :any 3
 layout value
 minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

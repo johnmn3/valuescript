@@ -1,0 +1,15 @@
+vs-record 1
+name vs.analyzer/zl-body-ok?
+source src/vs/analyzer.vs
+span sha256:c395190b97670c4df09b8ee047edd96589ed289494f198a96853473bbc8ab7f9 285
+module fn fn.wasm sha256:6fdcbfcd19c88b02e8ddbb942912def6bc282c7b5a7949669704df6c3ce610b6 942 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/zl-ok?"
+leaf fn 3 "vs.analyzer/zl-tail-ok?"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t1 t1 t4] [:Arith :add t4 :long t5]] [:fn [[[:any [:no-summary "form-nth"]] :long t0 t1 t2 [:any [:no-summary "vs.analyzer/make-vector"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t3]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/zl-body-ok?" ["x" "from" "a" "j" "bv" "L" "locals" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :if [4 :any "no-axiom <"] [5 :loop [["i" [6 :var "from"]]] [7 :if [8 :any "no-axiom <"] [9 :if [10 :call "vs.analyzer/zl-ok?" [11 :any "no-axiom form-nth"] [12 :var "a"] [13 :var "locals"] [14 :var "ns"]] [15 :recur [16 :any "no-axiom +"]] [17 :const :other]] [18 :call "vs.analyzer/zl-tail-ok?" [19 :any "no-axiom form-nth"] [20 :var "a"] [21 :var "j"] [22 :var "bv"] [23 :var "L"] [24 :var "locals"] [25 :var "ns"]]]] [26 :const :other]]]]
+cost none :any 2
+layout value
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

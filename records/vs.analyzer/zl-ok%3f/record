@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/zl-ok?
+source src/vs/analyzer.vs
+span sha256:13525a09f943098316345ec04e047dac58aeb1ef21f16d75b2da0246656f1f58 288
+module fn fn.wasm sha256:a64d2352daa3bc339a624462d86487de8e9464e133ffd999debcbeb2ac1acc7d 2892 kind=1
+leaf fn 0 "vs.analyzer/zh-mentions?"
+leaf fn 1 "form-count"
+leaf fn 2 "js-nth"
+leaf fn 3 "vs.analyzer/zl-ok?"
+leaf fn 4 "count"
+leaf fn 5 "vs.analyzer/f1-core-head?"
+leaf fn 6 "values-equal"
+leaf fn 7 "vs.analyzer/zh-capture-head?"
+inline vs.analyzer/zl-count?
+inline vs.analyzer/zl-kids-ok?
+type 1 [:all [t0 t1 t2] [] [:fn [[[:any [:no-summary "form-nth"]] t0 t1 [:or :nil t2]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/zl-ok?" ["x" "a" "locals" "ns"] [1 :if [2 :any "no-axiom not"] [3 :const :other] [4 :if [5 :any "no-axiom reader-symbol?"] [6 :const :other] [7 :if [8 :any "no-axiom form-vector?"] [9 :call "vs.analyzer/zl-kids-ok?" [10 :var "x"] [11 :var "a"] [12 :var "locals"] [13 :var "ns"]] [14 :if [15 :any "no-axiom not"] [16 :const :other] [17 :if [18 :call "vs.analyzer/zl-count?" [19 :var "x"] [20 :var "a"] [21 :var "locals"] [22 :var "ns"]] [23 :const :other] [24 :if [25 :call "vs.analyzer/zh-capture-head?" [26 :var "x"] [27 :var "ns"]] [28 :const :other] [29 :call "vs.analyzer/zl-kids-ok?" [30 :var "x"] [31 :var "a"] [32 :var "locals"] [33 :var "ns"]]]]]]]]]
+cost none :any 2
+layout value
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

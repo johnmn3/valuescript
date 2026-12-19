@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/zh-walk
 source src/vs/analyzer.vs
-span sha256:2cebfc2f494b1218c7744503b930cf5ef5e51b000b27c2cc87d5de8d16a7d4a1 1126
-module fn fn.wasm sha256:6d8c185da166162f21b2ade4ff891f84edf3f97e5922c06fcdc3e6ed5881872a 6897 kind=1
+span sha256:7f3f8bf7bc207d7ced2079e1233f9c03bf0e8d3d441369a3b98356f577cb4f8b 1174
+module fn fn.wasm sha256:03a4ae3e4f3cbd3dfd65086ddd0a590001fb7d4d4e6081887f0a11fdde483a16 7082 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "js-nth"
 leaf fn 2 "values-equal"
@@ -16,28 +16,29 @@ leaf fn 9 "fn"
 leaf fn 10 "fn*"
 leaf fn 11 "vs.analyzer/zh-body-lit-wrap"
 leaf fn 12 "loop"
-leaf fn 13 "vs.analyzer/zh-loop-site"
-leaf fn 14 "vs.analyzer/sc-loop-site"
-leaf fn 15 "vs.analyzer/tc-loop-site"
-leaf fn 16 "vs.analyzer/h8-loop-site"
-leaf fn 17 "vs.analyzer/zh-site"
-leaf fn 18 "reduce"
-leaf fn 19 "count"
-leaf fn 20 "last"
-leaf fn 21 "vs.analyzer/zh-sp-site"
-leaf fn 22 "vs.analyzer/rm-site"
-leaf fn 23 "vs.analyzer/f1-form-locals"
-leaf fn 24 "vs.analyzer/reader-accum-new"
-leaf fn 25 "vs.analyzer/zh-walk"
-leaf fn 26 "vs.analyzer/reader-accum-push"
-leaf fn 27 "vs.analyzer/make-list"
-leaf fn 28 "vs.analyzer/make-vector"
+leaf fn 13 "vs.analyzer/zl-loop-site"
+leaf fn 14 "vs.analyzer/zh-loop-site"
+leaf fn 15 "vs.analyzer/sc-loop-site"
+leaf fn 16 "vs.analyzer/tc-loop-site"
+leaf fn 17 "vs.analyzer/h8-loop-site"
+leaf fn 18 "vs.analyzer/zh-site"
+leaf fn 19 "reduce"
+leaf fn 20 "count"
+leaf fn 21 "last"
+leaf fn 22 "vs.analyzer/zh-sp-site"
+leaf fn 23 "vs.analyzer/rm-site"
+leaf fn 24 "vs.analyzer/f1-form-locals"
+leaf fn 25 "vs.analyzer/reader-accum-new"
+leaf fn 26 "vs.analyzer/zh-walk"
+leaf fn 27 "vs.analyzer/reader-accum-push"
+leaf fn 28 "vs.analyzer/make-list"
+leaf fn 29 "vs.analyzer/make-vector"
 inline vs.analyzer/f1-local?
 inline vs.analyzer/zh-site-or-spine
 inline vs.analyzer/zh-walk-kids
 type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.form-runtime/makeVector"]] [:or :nil t0]] [:or :nil t1]]]]
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
-cost cir [0 :defn "vs.analyzer/zh-walk" ["f" "locals" "ns"] [1 :if [2 :any "no-axiom form-list?"] [3 :let "n" [4 :any "no-axiom form-count"] [5 :let "h" [6 :if [7 :any "no-axiom >"] [8 :any "no-axiom form-nth"] [9 :const nil]] [10 :let "hn" [11 :if [12 :if [13 :any "no-axiom nil?"] [14 :const :other] [15 :any "no-axiom reader-symbol?"]] [16 :if [17 :any "no-axiom nil?"] [18 :any "no-axiom reader-symbol-name"] [19 :const nil]] [20 :const nil]] [21 :if [22 :let "or__0" [23 :any "no-axiom ="] [24 :if [25 :var "or__0"] [26 :var "or__0"] [27 :let "or__1" [28 :if [29 :any "no-axiom nil?"] [30 :const :other] [31 :let "or__0'1" [32 :call "vs.analyzer/auto-walk-skip-head?" [33 :var "hn"]] [34 :if [35 :var "or__0'1"] [36 :var "or__0'1"] [37 :let "or__1'1" [38 :any "no-axiom ="] [39 :if [40 :var "or__1'1"] [41 :var "or__1'1"] [42 :let "or__2" [43 :any "no-axiom ="] [44 :if [45 :var "or__2"] [46 :var "or__2"] [47 :let "or__3" [48 :any "no-axiom ="] [49 :if [50 :var "or__3"] [51 :var "or__3"] [52 :any "no-axiom ="]]]]]]]]]] [53 :if [54 :var "or__1"] [55 :var "or__1"] [56 :if [57 :any "no-axiom reader-symbol?"] [58 :any "no-axiom not"] [59 :const :other]]]]]] [60 :const nil] [61 :let "f'1" [62 :if [63 :let "or__0'2" [64 :any "no-axiom ="] [65 :if [66 :var "or__0'2"] [67 :var "or__0'2"] [68 :any "no-axiom ="]]] [69 :call "vs.analyzer/zh-body-lit-wrap" [70 :var "f"]] [71 :var "f"]] [72 :let "s" [73 :if [74 :if [75 :any "no-axiom ="] [76 :any "no-axiom not"] [77 :const :other]] [78 :let "z" [79 :call "vs.analyzer/zh-loop-site" [80 :var "f'1"] [81 :var "locals"] [82 :var "ns"]] [83 :let "z2" [84 :if [85 :any "no-axiom nil?"] [86 :call "vs.analyzer/sc-loop-site" [87 :var "f'1"] [88 :var "locals"] [89 :var "ns"]] [90 :var "z"]] [91 :let "z3" [92 :if [93 :any "no-axiom nil?"] [94 :call "vs.analyzer/tc-loop-site" [95 :var "f'1"] [96 :var "locals"] [97 :var "ns"]] [98 :var "z2"]] [99 :if [100 :any "no-axiom nil?"] [101 :call "vs.analyzer/h8-loop-site" [102 :var "f'1"] [103 :var "locals"] [104 :var "ns"]] [105 :var "z3"]]]]] [106 :call "vs.analyzer/zh-site-or-spine" [107 :var "f'1"] [108 :var "locals"] [109 :var "ns"] [110 :var "hn"]]] [111 :if [112 :any "no-axiom nil?"] [113 :let "acc" [114 :call "vs.analyzer/zh-walk-kids" [115 :var "f'1"] [116 :call "vs.analyzer/f1-form-locals" [117 :var "f'1"] [118 :var "locals"]] [119 :var "ns"]] [120 :if [121 :any "no-axiom nil?"] [122 :const nil] [123 :call "vs.analyzer/make-list" [124 :var "acc"]]]] [125 :var "s"]]]]]]]] [126 :if [127 :any "no-axiom form-vector?"] [128 :let "acc'1" [129 :call "vs.analyzer/zh-walk-kids" [130 :var "f"] [131 :var "locals"] [132 :var "ns"]] [133 :if [134 :any "no-axiom nil?"] [135 :const nil] [136 :call "vs.analyzer/make-vector" [137 :var "acc'1"]]]] [138 :const nil]]]]
+cost cir [0 :defn "vs.analyzer/zh-walk" ["f" "locals" "ns"] [1 :if [2 :any "no-axiom form-list?"] [3 :let "n" [4 :any "no-axiom form-count"] [5 :let "h" [6 :if [7 :any "no-axiom >"] [8 :any "no-axiom form-nth"] [9 :const nil]] [10 :let "hn" [11 :if [12 :if [13 :any "no-axiom nil?"] [14 :const :other] [15 :any "no-axiom reader-symbol?"]] [16 :if [17 :any "no-axiom nil?"] [18 :any "no-axiom reader-symbol-name"] [19 :const nil]] [20 :const nil]] [21 :if [22 :let "or__0" [23 :any "no-axiom ="] [24 :if [25 :var "or__0"] [26 :var "or__0"] [27 :let "or__1" [28 :if [29 :any "no-axiom nil?"] [30 :const :other] [31 :let "or__0'1" [32 :call "vs.analyzer/auto-walk-skip-head?" [33 :var "hn"]] [34 :if [35 :var "or__0'1"] [36 :var "or__0'1"] [37 :let "or__1'1" [38 :any "no-axiom ="] [39 :if [40 :var "or__1'1"] [41 :var "or__1'1"] [42 :let "or__2" [43 :any "no-axiom ="] [44 :if [45 :var "or__2"] [46 :var "or__2"] [47 :let "or__3" [48 :any "no-axiom ="] [49 :if [50 :var "or__3"] [51 :var "or__3"] [52 :any "no-axiom ="]]]]]]]]]] [53 :if [54 :var "or__1"] [55 :var "or__1"] [56 :if [57 :any "no-axiom reader-symbol?"] [58 :any "no-axiom not"] [59 :const :other]]]]]] [60 :const nil] [61 :let "f'1" [62 :if [63 :let "or__0'2" [64 :any "no-axiom ="] [65 :if [66 :var "or__0'2"] [67 :var "or__0'2"] [68 :any "no-axiom ="]]] [69 :call "vs.analyzer/zh-body-lit-wrap" [70 :var "f"]] [71 :var "f"]] [72 :let "s" [73 :if [74 :if [75 :any "no-axiom ="] [76 :any "no-axiom not"] [77 :const :other]] [78 :let "z0" [79 :call "vs.analyzer/zl-loop-site" [80 :var "f'1"] [81 :var "locals"] [82 :var "ns"]] [83 :let "z" [84 :if [85 :any "no-axiom nil?"] [86 :call "vs.analyzer/zh-loop-site" [87 :var "f'1"] [88 :var "locals"] [89 :var "ns"]] [90 :var "z0"]] [91 :let "z2" [92 :if [93 :any "no-axiom nil?"] [94 :call "vs.analyzer/sc-loop-site" [95 :var "f'1"] [96 :var "locals"] [97 :var "ns"]] [98 :var "z"]] [99 :let "z3" [100 :if [101 :any "no-axiom nil?"] [102 :call "vs.analyzer/tc-loop-site" [103 :var "f'1"] [104 :var "locals"] [105 :var "ns"]] [106 :var "z2"]] [107 :if [108 :any "no-axiom nil?"] [109 :call "vs.analyzer/h8-loop-site" [110 :var "f'1"] [111 :var "locals"] [112 :var "ns"]] [113 :var "z3"]]]]]] [114 :call "vs.analyzer/zh-site-or-spine" [115 :var "f'1"] [116 :var "locals"] [117 :var "ns"] [118 :var "hn"]]] [119 :if [120 :any "no-axiom nil?"] [121 :let "acc" [122 :call "vs.analyzer/zh-walk-kids" [123 :var "f'1"] [124 :call "vs.analyzer/f1-form-locals" [125 :var "f'1"] [126 :var "locals"]] [127 :var "ns"]] [128 :if [129 :any "no-axiom nil?"] [130 :const nil] [131 :call "vs.analyzer/make-list" [132 :var "acc"]]]] [133 :var "s"]]]]]]]] [134 :if [135 :any "no-axiom form-vector?"] [136 :let "acc'1" [137 :call "vs.analyzer/zh-walk-kids" [138 :var "f"] [139 :var "locals"] [140 :var "ns"]] [141 :if [142 :any "no-axiom nil?"] [143 :const nil] [144 :call "vs.analyzer/make-vector" [145 :var "acc'1"]]]] [146 :const nil]]]]
 cost none :any 2
 layout value
 minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

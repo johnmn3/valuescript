@@ -1,0 +1,70 @@
+== fn
+vs-pos 1 relative
+b0+11 2 2 11 2 21
+b0+21 2 2 3 16 97
+b0+23 2 2 24 2 34
+b0+33 2 2 3 16 97
+b0+35 2 2 39 2 49
+b0+45 2 2 3 16 97
+b0+47 2 2 52 2 62
+b0+57 2 2 3 16 97
+b0+59 2 2 66 2 76
+b0+69 2 2 3 16 97
+b0+71 2 2 81 2 91
+b0+81 2 2 3 16 97
+b0+83 2 3 11 3 31
+b0+94 2 3 23 3 30
+b0+128 2 3 11 3 31
+b0+139 2 3 23 3 30
+b0+173 2 3 11 3 31
+b0+225 2 2 3 16 97
+b0+227 2 5 7 5 19 vs.analyzer/zh-is?
+b0+641 2 4 5 16 96 cond
+b0+643 2 5 20 5 56
+b0+661 2 4 5 16 96 cond
+b0+662 2 6 10 6 20
+b0+672 2 6 7 6 23
+b0+760 2 4 5 16 96 cond
+b0+762 2 6 24 6 53
+b0+776 2 4 5 16 96 cond
+b0+777 2 8 23 8 37
+b0+809 2 8 15 8 53
+b0+821 2 8 7 16 95
+b0+823 2 9 15 9 27 vs.analyzer/zl-s
+b0+845 2 8 7 16 95
+b0+847 2 10 27 10 41 vs.analyzer/zh-sym
+b0+855 2 10 17 10 45 vs.analyzer/zh-sp-l2
+b0+873 2 8 7 16 95
+b0+875 2 11 19 11 33 vs.analyzer/zh-sp-u
+b0+885 2 11 9 16 94 vs.analyzer/zh-sp-l4
+b0+887 2 11 44 11 56 vs.analyzer/zh-sym
+b0+895 2 11 34 11 64 vs.analyzer/zh-sp-l3
+b0+915 2 11 9 16 94 vs.analyzer/zh-sp-l4
+b0+917 2 12 29 12 43 vs.analyzer/zh-sp-u
+b0+927 2 12 19 12 100 vs.analyzer/zh-sp-l3
+b0+929 2 12 44 12 61 vs.analyzer/zl-store
+b0+1019 2 12 19 12 100 vs.analyzer/zh-sp-l3
+b0+1021 2 12 62 12 99
+b0+1039 2 12 19 12 100 vs.analyzer/zh-sp-l3
+b0+1059 2 11 9 16 94 vs.analyzer/zh-sp-l4
+b0+1061 2 13 29 13 43 vs.analyzer/zh-sym
+b0+1069 2 13 19 16 93 vs.analyzer/zh-sp-l4
+b0+1071 2 14 42 14 135
+b0+1073 2 14 69 14 84 vs.analyzer/zh-sym
+b0+1081 2 14 59 14 134 vs.analyzer/zh-sp-l2
+b0+1083 2 14 95 14 125 vs.analyzer/zh-sp-vsq
+b0+1091 2 14 85 14 133 vs.analyzer/zh-sp-l3
+b0+1111 2 14 59 14 134 vs.analyzer/zh-sp-l2
+b0+1129 2 14 42 14 135
+b0+1133 2 14 29 14 136
+b0+1137 2 13 19 16 93 vs.analyzer/zh-sp-l4
+b0+1139 2 15 29 15 46 vs.analyzer/zl-store
+b0+1229 2 13 19 16 93 vs.analyzer/zh-sp-l4
+b0+1231 2 16 29 16 92
+b0+1243 2 16 72 16 84 vs.analyzer/zh-sym
+b0+1251 2 16 62 16 91 vs.analyzer/zh-sp-l3
+b0+1273 2 16 29 16 92
+b0+1277 2 13 19 16 93 vs.analyzer/zh-sp-l4
+b0+1299 2 11 9 16 94 vs.analyzer/zh-sp-l4
+b0+1321 2 4 5 16 96 cond
+b0+1323 0 0 0 0 0

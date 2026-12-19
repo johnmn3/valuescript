@@ -1,0 +1,21 @@
+vs-record 1
+name vs.analyzer/zl-let-L
+source src/vs/analyzer.vs
+span sha256:99692ba23e3e1bc414f2e07f105850fc1c78b233aa3e7f6a33a8baf14b4dad03 358
+module fn fn.wasm sha256:0dad4cfed612c8d34f58db2583c0d7b443d55820403ea8afc7d2c345815b33bb 2232 kind=1
+leaf fn 0 "form-count"
+leaf fn 1 "js-nth"
+leaf fn 2 "vs.analyzer/zl-long?"
+leaf fn 3 "values-equal"
+leaf fn 4 "vs.analyzer/reader-accum-new"
+leaf fn 5 "vs.analyzer/reader-accum-push"
+leaf fn 6 "vs.analyzer/make-vector"
+leaf fn 7 "vs.macros/add-binding-locals"
+inline vs.analyzer/zl-with
+inline vs.analyzer/zl-without
+type 1 [:all [t0 t1 t2 t3 t4] [] [:fn [[t0 t1 t2 t3 [:or :nil t4]] [:any [:no-summary "vs.analyzer/make-vector"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/zl-let-L" ["bv" "L" "a" "locals" "ns"] [1 :let "nv" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 0]] ["L'1" [5 :var "L"]] ["l" [6 :var "locals"]]] [7 :if [8 :any "no-axiom <"] [9 :let "b" [10 :any "no-axiom form-nth"] [11 :let "nm" [12 :any "no-axiom reader-symbol-name"] [13 :recur [14 :any "no-axiom +"] [15 :if [16 :call "vs.analyzer/zl-long?" [17 :any "no-axiom form-nth"] [18 :var "L'1"] [19 :var "a"] [20 :var "l"] [21 :var "ns"]] [22 :call "vs.analyzer/zl-with" [23 :var "L'1"] [24 :var "nm"]] [25 :call "vs.analyzer/zl-without" [26 :var "L'1"] [27 :var "nm"]]] [28 :call "vs.macros/add-binding-locals" [29 :var "b"] [30 :var "l"]]]]] [31 :var "L'1"]]]]]
+cost none :any 2
+layout value
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
