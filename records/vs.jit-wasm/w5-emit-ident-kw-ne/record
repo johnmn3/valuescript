@@ -1,0 +1,27 @@
+vs-record 1
+name vs.jit-wasm/w5-emit-ident-kw-ne
+source src/vs/jit_wasm.vs
+span sha256:a9a57c61bea7233618c9d76b003b1c526f03f6b63d0107e7c631f0b360990ca1 1316
+module fn fn.wasm sha256:3228e653210d3760e935c2f5d0f035df90b6493af7bf25ae26d23b41c12adbbb 1522 kind=1
+leaf fn 0 "vs.jit-wasm/rt-pos-enter"
+leaf fn 1 "vs.jit-wasm/w5-emit-typed-node"
+leaf fn 2 "vs.jit-wasm/w5-ah-hook"
+leaf fn 3 "vs.jit-wasm/rt-pos-leave"
+leaf fn 4 "vs.jit.wasm-builder/i32-load"
+leaf fn 5 "vs.jit.wasm-builder/i32-const"
+leaf fn 6 "vs.jit.wasm-builder/i32-ne"
+leaf fn 7 "vs.jit.wasm-builder/i32-or"
+leaf fn 8 "vs.jit.wasm-builder/i32-lt-u"
+leaf fn 9 "vs.jit.wasm-builder/if-result-i32"
+leaf fn 10 "vs.jit.wasm-builder/i32-xor"
+leaf fn 11 "vs.jit.wasm-builder/i32-sub"
+leaf fn 12 "vs.jit.wasm-builder/i32-shl"
+leaf fn 13 "vs.jit.wasm-builder/wasm-buffer-else"
+leaf fn 14 "vs.jit.wasm-builder/wasm-buffer-end"
+inline vs.jit-wasm/w5-emit-typed
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t1] :long t2] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t3] [:Conj [:or :nil t1] [:any [:no-summary "vs.jit-wasm/frame-slot-int"]] t4] [:Counted [:or :nil t1]] [:Seqable [:or :nil t1] t5]] [:fn [[[:or :nil t0] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:any [:no-summary "vs.jit-wasm/frame-slot-offset"]] [:or :nil t1]] :keyword]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.jit-wasm/w5-emit-ident-kw-ne" ["mb" "x" "k" "env"] [1 :any "op do"]]
+cost none :any 1
+layout none
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

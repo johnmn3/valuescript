@@ -2,7 +2,7 @@ vs-record 1
 name vs.jit-wasm/w5-frame-def-set!
 source src/vs/jit_wasm.vs
 span sha256:849409294fd9fb0271b5f315a7f8f87363c40ecceeb5351d81edb6cce300c346 192
-module fn fn.wasm sha256:71304498e14b7bc8ad93505f44e8788f901275db6a5ae587366865b5ef3b48ce 1716 kind=1
+module fn fn.wasm sha256:bc0a7afe2580b23bb4ddaa3f4667d8b057f8e97d3743845a52d701635909c17b 1684 kind=1
 leaf fn 0 "some?"
 leaf fn 1 "greater-than"
 leaf fn 2 "vs.jit-wasm/w5-ty-def-nid"
@@ -13,10 +13,9 @@ leaf fn 6 "vs.jit-wasm/w5-unboxed-fn"
 leaf fn 7 "deref"
 leaf fn 8 "vs.jit-wasm/-u5-strget"
 leaf fn 9 "vs.jit-wasm/w5-unboxed-def"
-leaf fn 10 "vs.analyzer/ty-unboxed-names"
-leaf fn 11 "get"
-leaf fn 12 "vs.jit-wasm/w5-typed-calls-set!"
-leaf fn 13 "vs.jit-wasm/w5-typed-def-set!"
+leaf fn 10 "vs.analyzer/ty-unboxed?"
+leaf fn 11 "vs.jit-wasm/w5-typed-calls-set!"
+leaf fn 12 "vs.jit-wasm/w5-typed-def-set!"
 inline vs.jit-wasm/w5-ty-def-set!
 inline vs.jit-wasm/w5-unboxed-set!
 type 1 [:all [t0 t1 t2] [[:Join :long t2 :long] [:Join [:or :nil t0] :long [:or :nil t2]] [:Join [:tuple [:or :nil t1] [:or :nil :string] [:any :ambiguous]] :nil :nil]] [:fn [[[:or :nil t0] [:or :nil t1]] :nil]]]

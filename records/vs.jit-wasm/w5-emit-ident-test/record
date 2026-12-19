@@ -1,8 +1,8 @@
 vs-record 1
 name vs.jit-wasm/w5-emit-ident-test
 source src/vs/jit_wasm.vs
-span sha256:9151b94be36f7303cd863e74a28f00115f9b8f572db2d5748bb6b6ac1ac15ba7 468
-module fn fn.wasm sha256:adda8147c62168277bdc73322c2447c195844985a26aaf855787e1ed8a9f9ada 1621 kind=1
+span sha256:f426098b03842f1d4be0afa30978368ff4003f7fd68b7ddd69295e2b73744e8b 469
+module fn fn.wasm sha256:820364762e775ae7eeff94e89fd2f7b3dce683becbf2d4fbad19517b4478a754 1622 kind=1
 leaf fn 0 "args"
 leaf fn 1 "vs.jit-wasm/ir-get"
 leaf fn 2 "values-equal"
@@ -15,7 +15,7 @@ leaf fn 8 "vs.jit.wasm-builder/i32-eq"
 leaf fn 9 "vs.jit.wasm-builder/if-result-i32"
 leaf fn 10 "vs.jit.wasm-builder/i32-const"
 leaf fn 11 "vs.jit.wasm-builder/wasm-buffer-else"
-leaf fn 12 "vs.jit-wasm/w5-emit-test-generic"
+leaf fn 12 "vs.jit-wasm/w5-emit-ident-kw-miss"
 leaf fn 13 "vs.jit.wasm-builder/wasm-buffer-end"
 leaf fn 14 "vs.jit-wasm/w5-emit-ident-test-any"
 inline vs.jit-wasm/call-arg
