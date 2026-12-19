@@ -25,8 +25,9 @@ inline vs.analyzer/accumulator-2
 inline vs.analyzer/accumulator-3
 inline vs.analyzer/try-show
 inline vs.analyzer/vs-compile-error!
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer/catch-test-form" ["c" "ev" "scope" "ns"] [1 :let "t" [2 :if [3 :any "no-axiom >"] [4 :any "no-axiom form-nth"] [5 :const nil]] [6 :let "cls" [7 :if [8 :any "no-axiom reader-symbol?"] [9 :call "vs.analyzer/catch-class-name" [10 :var "t"] [11 :var "ns"]] [12 :const nil]] [13 :if [14 :call "vs.analyzer/try-default-catch?" [15 :var "c"]] [16 :const :other] [17 :if [18 :any "no-axiom not"] [19 :call "vs.analyzer/make-list" [20 :call "vs.analyzer/accumulator-3" [21 :call "vs.reader-host/sym" [22 :const :other] [23 :const :other]] [24 :var "cls"] [25 :var "ev"]]] [26 :if [27 :call "vs.analyzer/catch-predicate?" [28 :var "t"] [29 :var "scope"] [30 :var "ns"]] [31 :call "vs.analyzer/make-list" [32 :call "vs.analyzer/accumulator-2" [33 :var "t"] [34 :var "ev"]]] [35 :call "vs.analyzer/vs-compile-error!" [36 :any "no-axiom str"]]]]]]]]
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/catch-test-form" ["c" "ev" "scope" "ns"] [1 :let "t" [2 :if [3 :any "no-axiom >"] [4 :any "no-axiom form-nth"] [5 :const nil]] [6 :let "cls" [7 :if [8 :any "no-axiom reader-symbol?"] [9 :call "vs.analyzer/catch-class-name" [10 :var "t"] [11 :var "ns"]] [12 :const nil]] [13 :if [14 :call "vs.analyzer/try-default-catch?" [15 :var "c"]] [16 :const :other] [17 :if [18 :any "no-axiom not"] [19 :call "vs.analyzer/make-list" [20 :call "vs.analyzer/accumulator-3" [21 :call "vs.reader-host/sym" [22 :const :other] [23 :const :other]] [24 :var "cls"] [25 :var "ev"]]] [26 :if [27 :call "vs.analyzer/catch-predicate?" [28 :var "t"] [29 :var "scope"] [30 :var "ns"]] [31 :call "vs.analyzer/make-list" [32 :call "vs.analyzer/accumulator-2" [33 :var "t"] [34 :var "ev"]]] [35 :call "vs.analyzer/vs-compile-error!" [36 :any "str of other than a text and a raw number"]]]]]]]]
 cost none :any 3
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

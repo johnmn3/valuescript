@@ -21,8 +21,8 @@ inline vs.jit-wasm/-vcount
 inline vs.jit-wasm/-vempty
 inline vs.jit-wasm/-vnth
 type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Conj [:or :nil t3] [:any [:no-summary "vs.jit-wasm/emit-gap"]] t4] [:Counted [:or :nil t0]] [:Seqable [:or :nil t0] t5]] [:fn [[[:or :nil t0] t1 t2] [:or :nil t3]]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.jit-wasm/w5-vec-join-at" ["v" "i" "mt"] [1 :loop [["k" [2 :const 0]] ["out" [3 :call "vs.jit-wasm/-vempty"]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom inc"] [8 :call "vs.jit-wasm/-vconj" [9 :var "out"] [10 :if [11 :any "no-axiom ="] [12 :call "vs.jit-wasm/w5-join-skip" [13 :call "vs.jit-wasm/-vnth" [14 :var "v"] [15 :var "k"]] [16 :var "mt"]] [17 :call "vs.jit-wasm/-vnth" [18 :var "v"] [19 :var "k"]]]]] [20 :var "out"]]]]
 cost none :callee 3
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

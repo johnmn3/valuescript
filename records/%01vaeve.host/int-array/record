@@ -2,12 +2,44 @@ vs-record 1
 name vaeve.host/int-array
 source vendor/eve/adapters/core/vs/src/eve/host.vs
 span sha256:e7d28c02ea853bfce29506dd838b5016a93f9a04c478ce3e02a31068e5e5a61c 9
-order 1
+module meta meta.wasm sha256:f46a92598a0e09988d00c47fc5e2db704f654c970956cb2877eab609eb6b6dea 542 kind=0
+module meta.1 meta.1.wasm sha256:1782bca0956322bb99e3dbd224f70116ca423c1eb7a3cfd9b89b664b04aa87bb 784 kind=0
+module meta.2 meta.2.wasm sha256:f46a92598a0e09988d00c47fc5e2db704f654c970956cb2877eab609eb6b6dea 542 kind=0
+module meta.3 meta.3.wasm sha256:30e88a00a1dce7a15d98a8f8295ec2e1a0aa7cdbf0d8372d457d80f561b0aa5b 450 kind=0
 module fn fn.wasm sha256:0d6ddfe5bf5397cb5e59ccdc0fbc9a118fbbdc50f7b40cba21b0162cc783cc03 526 kind=1 arity=67
+leaf meta 0 "\x01vaeve.host/int-array"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "make-variadic-fn"
+leaf meta 3 "cons"
+leaf meta 4 "make-arity-fn"
+leaf meta.1 0 "eve.host/int-array"
+leaf meta.1 1 "vs.core/rt-var-of"
+leaf meta.1 2 "\x02:ns"
+leaf meta.1 3 "eve.host"
+leaf meta.1 4 "vs.core/rt-ns-of"
+leaf meta.1 5 "\x02:name"
+leaf meta.1 6 "\x01int-array"
+leaf meta.1 7 "vs.core/rt-kvmap-own"
+leaf meta.1 8 "\x02:arglists"
+leaf meta.1 9 "\x01&"
+leaf meta.1 10 "\x01args"
+leaf meta.1 11 "vs.core/rt-vec-lit"
+leaf meta.1 12 "list"
+leaf meta.1 13 "merge"
+leaf meta.1 14 "\x02:macro"
+leaf meta.1 15 "zipmap"
+leaf meta.1 16 "vs.core/prog-h-def-meta!"
+leaf meta.2 0 "\x01vaeve.host/int-array"
+leaf meta.2 1 "make-fn-value"
+leaf meta.2 2 "make-variadic-fn"
+leaf meta.2 3 "cons"
+leaf meta.2 4 "make-arity-fn"
+leaf meta.3 0 "eve.host/int-array"
+leaf meta.3 1 "vs.core/rt-var-of"
 leaf fn 0 "\x01clojure.core\x00int-array"
 leaf fn 1 "cons"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.host/int-array" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

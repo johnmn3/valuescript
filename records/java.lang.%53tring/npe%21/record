@@ -2,11 +2,16 @@ vs-record 1
 name java.lang.String/npe!
 source src/java/lang/String.vs
 span sha256:58350c70243ab0050eea560f33942f96ac1ba5fe53f24196ed8a7dad7b594d29 65
-module fn fn.wasm sha256:acbc9bcd2d5249aca94a4239525c8ef151e75a8587965b65a6af9fa6ab674f7b 484 kind=1 arity=65
-leaf fn 0 "java.lang.NullPointerException"
-leaf fn 1 "vs.interop/throw!"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+module fn fn.wasm sha256:d8248ee4712fbd10fff4e56dc4a93df74822a89f339e4ad0aa173fc81cd14b3d 575 kind=1 arity=65
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.NullPointerException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "\x02:cause"
+leaf fn 4 "vs.core/rt-kvmap-own"
+leaf fn 5 "throw-error"
+type 1 [:all [t0] [] [:fn [[t0] :none]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.String/npe!" ["msg"] [1 :call "vs.interop/throw!" [2 :const :other] [3 :var "msg"]]]
 cost none :callee 1
 layout value
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

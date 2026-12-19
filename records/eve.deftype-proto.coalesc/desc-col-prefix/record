@@ -29,8 +29,9 @@ leaf fn 3 "eve.deftype-proto.coalesc/DESC_DATA_LENGTH"
 leaf fn 4 "eve.deftype-proto.coalesc/DESC_LOCK_OWNER"
 leaf fn 5 "eve.deftype-proto.coalesc/DESC_RESERVED"
 leaf fn 6 "eve.deftype-proto.coalesc/DESC_RESERVED2"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.coalesc/desc-col-prefix" ["field"] [1 :if [2 :any "no-axiom =="] [3 :const 0] [4 :if [5 :any "no-axiom =="] [6 :const 12] [7 :if [8 :any "no-axiom =="] [9 :const 16] [10 :if [11 :any "no-axiom =="] [12 :const 20] [13 :if [14 :any "no-axiom =="] [15 :const 24] [16 :const 4]]]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

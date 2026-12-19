@@ -29,8 +29,9 @@ leaf fn 22 "\x02:i32"
 leaf fn 23 "vs.compiler-utils/dsl-list6"
 inline vs.wasm.backend/d-emit-as
 inline vs.wasm.backend/gap!
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]] [:any [:no-summary "vs.compiler-utils/pair"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-emit-if-value" ["cx" "node" "env"] [1 :let "rt" [2 :call "vs.jit-wasm/w5-value-mt" [3 :var "node"] [4 :var "env"]] [5 :let "test" [6 :call "vs.wasm.backend/d-emit-test" [7 :var "cx"] [8 :call "vs.jit-wasm/ir-if-test" [9 :var "node"]] [10 :var "env"]] [11 :let "th" [12 :call "vs.compiler-utils/pair-form" [13 :call "vs.wasm.backend/d-emit-as" [14 :var "cx"] [15 :call "vs.jit-wasm/ir-if-then" [16 :var "node"]] [17 :var "env"] [18 :var "rt"]]] [19 :let "els" [20 :call "vs.jit-wasm/ir-if-else" [21 :var "node"]] [22 :let "el" [23 :if [24 :any "no-axiom nil?"] [25 :if [26 :any "no-axiom ="] [27 :call "vs.wasm.backend/gap!" [28 :const :other]] [29 :const 0]] [30 :call "vs.compiler-utils/pair-form" [31 :call "vs.wasm.backend/d-emit-as" [32 :var "cx"] [33 :var "els"] [34 :var "env"] [35 :var "rt"]]]] [36 :call "vs.compiler-utils/pair" [37 :call "vs.compiler-utils/dsl-list6" [38 :any "op quote"] [39 :const :other] [40 :if [41 :any "no-axiom ="] [42 :const :other] [43 :const :other]] [44 :var "test"] [45 :var "th"] [46 :var "el"]] [47 :var "rt"]]]]]]]]
 cost none :callee 2
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

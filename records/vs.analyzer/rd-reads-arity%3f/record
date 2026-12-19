@@ -2,15 +2,20 @@ vs-record 1
 name vs.analyzer/rd-reads-arity?
 source src/vs/analyzer.vs
 span sha256:05856e1413ba001fc432b3483e6384fa2c2ca9c3e44b0656c29b1808654f73af 160
-module fn fn.wasm sha256:a35e015a2aa1367531131827b4e8f5b16b506e488ce2a64980094ff46a11beb3 1094 kind=1
+module fn fn.wasm sha256:73bd5bca61d59c0b19696d1e52f598d00c043b6b94b03eb3efffe6563a2a5d7f 1246 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "vs.analyzer/rd-binds"
 leaf fn 2 "values-equal"
 leaf fn 3 "form-count"
 leaf fn 4 "vs.analyzer/rd-reads?"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-double"
 inline vs.analyzer/rd-reads-kids?
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "form-nth"]] t0 :boolean :long] :boolean]]]
+typed 0 any,any,any,long>any fn$t0
+typed 1 any,any,any,double>any fn$t1
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/rd-reads-arity?" ["x" "nm" "sh" "i"] [1 :let "b" [2 :call "vs.analyzer/rd-binds" [3 :any "no-axiom form-nth"] [4 :var "nm"]] [5 :if [6 :any "no-axiom ="] [7 :const :other] [8 :call "vs.analyzer/rd-reads-kids?" [9 :var "x"] [10 :var "nm"] [11 :if [12 :any "no-axiom ="] [13 :const :other] [14 :var "sh"]] [15 :any "no-axiom +"]]]]]
 cost none :any 3
 layout value
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

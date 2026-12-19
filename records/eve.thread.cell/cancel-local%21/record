@@ -53,8 +53,9 @@ leaf fn 29 "mmap/add-i32!"
 leaf fn 30 "mmap/notify!"
 inline eve.thread-host/send!
 inline eve.thread.cell/cas!
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9] [[:Assoc t0 [:key :cancel-requested] :boolean t3] [:Assoc t0 [:key :state] :string [:map t4 t5]] [:Assoc t1 [:key :waiters] [:any [:no-summary "vs.core/rt-setof-own"]] t2] [:Get t0 [:key :cancel-requested] t6] [:Get t0 [:key :id] :string] [:Get t0 [:key :state] :string] [:Join :nil [:tuple t0 t0] [:or :nil t7]] [:Join [:map t4 t5] t8 t1] [:Join t2 :nil [:or :nil t0]] [:Join t3 t0 t8] [:Seqable t7 t9]] [:fn [[[:atom t0]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.cell/cancel-local!" ["e"] [1 :let "if_let__0" [2 :call "eve.thread.cell/cas!" [3 :var "e"] [4 :fn []]] [5 :if [6 :var "if_let__0"] [7 :let "vec__0" [8 :var "if_let__0"] [9 :let "old" [10 :any "no-axiom clojure.core/nth"] [11 :let "_" [12 :any "no-axiom clojure.core/nth"] [13 :any "op do"]]]] [14 :const :other]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

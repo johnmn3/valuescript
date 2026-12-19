@@ -62,8 +62,9 @@ inline eve.deftype-proto.alloc/bytes-i32
 inline eve.deftype-proto.alloc/node-base
 inline eve.deftype-proto.alloc/node-heap-array
 inline eve.map/skip-kv-at
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[t0 t1 t2 t3] [:any [:arity "vs.core/num-add" 3]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.map/kv-pos" ["sio" "node-off" "kvs" "di"] [1 :loop [["sio'1" [2 :var "sio"]] ["node-off'1" [3 :any "no-axiom vs.core/num-long"]] ["kvs'1" [4 :any "no-axiom vs.core/num-long"]] ["di'1" [5 :any "no-axiom vs.core/num-long"]]] [6 :let "a" [7 :call "eve.deftype-proto.alloc/node-heap-array" [8 :var "sio'1"] [9 :var "node-off'1"]] [10 :if [11 :any "no-axiom nil?"] [12 :loop [["i" [13 :const 0]] ["p" [14 :var "kvs'1"]]] [15 :if [16 :any "no-axiom =="] [17 :var "p"] [18 :recur [19 :op "inc" ["raw"] [20 :var "i"]] [21 :call "eve.map/skip-kv-at" [22 :var "sio'1"] [23 :var "node-off'1"] [24 :var "p"]]]]] [25 :let "base" [26 :call "eve.deftype-proto.alloc/node-base" [27 :var "sio'1"] [28 :var "node-off'1"]] [29 :loop [["i'1" [30 :const 0]] ["p'1" [31 :var "kvs'1"]]] [32 :if [33 :any "no-axiom =="] [34 :var "p'1"] [35 :let "vo" [36 :op "+" ["raw" "raw" "raw"] [37 :var "p'1"] [38 :const 4] [39 :call "eve.deftype-proto.alloc/bytes-i32" [40 :var "a"] [41 :op "+" ["box" "box"] [42 :var "base"] [43 :var "p'1"]]]] [44 :recur [45 :op "inc" ["raw"] [46 :var "i'1"]] [47 :op "+" ["raw" "raw" "raw"] [48 :var "vo"] [49 :const 4] [50 :call "eve.deftype-proto.alloc/bytes-i32" [51 :var "a"] [52 :op "+" ["box" "box"] [53 :var "base"] [54 :var "vo"]]]]]]]]]]]]]
 cost none :any 3
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

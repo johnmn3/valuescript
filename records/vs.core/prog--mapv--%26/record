@@ -2,13 +2,14 @@ vs-record 1
 name vs.core/prog--mapv--&
 source src/vs/core.vs
 span sha256:909d5656cf5d430e4e0f66ab9bc8388b7ff10abeb7aebc5e56f071eefcd77ce6 95
-module fn fn.wasm sha256:9619207408c060cff65440288bb6a31e05c0c6f962d69fd51df9738c2739c81c 456 kind=1
+module fn fn.wasm sha256:5ae9bf2c93fd8429fca0f88f02cf416ebd713c4029f6858184f83b441bc89f28 502 kind=1
 leaf fn 0 "vs.core/rt-seqat"
 leaf fn 1 "vs.core/prog-h-sr-args"
 leaf fn 2 "vs.core/rt-vcount"
 leaf fn 3 "vs.core/prog-h-hof-mapnx"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0] [[:Counted t0]] [:fn [[t0] [:any [:no-summary "vs.core/rt-hof-at"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog--mapv--&" ["v"] [1 :any "no-axiom vs.core/prog-h-hof-mapnx"]]
 cost none :any 1
 layout none
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

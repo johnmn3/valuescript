@@ -18,8 +18,9 @@ leaf fn 11 "\x02:cause"
 leaf fn 12 "throw-error"
 leaf fn 13 "assoc"
 leaf fn 14 "vs.core/rt-supersede"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "clojure.lang.PersistentArrayMap/createWithCheck" ["kvs"] [1 :let "kvs'1" [2 :any "no-axiom vec"] [3 :loop [["k" [4 :const 0]] ["m" [5 :any "no-axiom vs.core/rt-kvmap-own"]]] [6 :if [7 :any "no-axiom >="] [8 :var "m"] [9 :let "key" [10 :any "no-axiom nth"] [11 :if [12 :any "no-axiom contains?"] [13 :call "vs.interop/throw!" [14 :const :other] [15 :any "no-axiom str"]] [16 :recur [17 :any "no-axiom +"] [18 :any "no-axiom assoc"]]]]]]]]
+type 1 [:all [t0 t1] [[:Seqable t0 t1]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "clojure.lang.PersistentArrayMap/createWithCheck" ["kvs"] [1 :let "kvs'1" [2 :any "no-axiom vec"] [3 :loop [["k" [4 :const 0]] ["m" [5 :op "map" []]]] [6 :if [7 :any "no-axiom >="] [8 :var "m"] [9 :let "key" [10 :any "no-axiom nth"] [11 :if [12 :any "no-axiom contains?"] [13 :call "vs.interop/throw!" [14 :const :other] [15 :any "str of other than a text and a raw number"]] [16 :recur [17 :any "no-axiom +"] [18 :any "no-axiom assoc"]]]]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

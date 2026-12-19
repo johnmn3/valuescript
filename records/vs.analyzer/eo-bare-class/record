@@ -2,18 +2,23 @@ vs-record 1
 name vs.analyzer/eo-bare-class
 source src/vs/analyzer.vs
 span sha256:b3641e49c5ba7a13ff4e4cfda3762e54c73ebf9e9d71b11c38891123655dafa4 66
-module fn fn.wasm sha256:14b49bc88afa4810cfe58473c3d1dba7125459b7701451553a4580f471287232 868 kind=1
+module fn fn.wasm sha256:11867ea677721c277dda02790c4cd41b13e478521b8d05e16f58c03d7892c7d0 824 kind=1
 leaf fn 0 "vs.analyzer/eo-ns"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
 leaf fn 3 "vs.analyzer/eo-intrinsic-class"
-leaf fn 4 "values-equal"
-leaf fn 5 "vs.analyzer-scope/nsc-name"
-leaf fn 6 "/"
-leaf fn 7 "str"
+leaf fn 4 "vs.core/rt-lng-bits"
+leaf fn 5 "values-equal"
+leaf fn 6 "nil?"
+leaf fn 7 "vs.analyzer-scope/nsc-name"
+leaf fn 8 "/"
+leaf fn 9 "str"
 inline vs.analyzer/eo-bare-name
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:fn [[:string] :long]]
+typed 0 any>long fn$t0
+typed-call vs.analyzer/eo-intrinsic-class any>long
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-bare-class" ["nm"] [1 :call "vs.analyzer/eo-intrinsic-class" [2 :call "vs.analyzer/eo-bare-name" [3 :var "nm"]]]]
 cost none :callee 2
-layout value
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+layout none
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

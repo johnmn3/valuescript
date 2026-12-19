@@ -27,8 +27,9 @@ leaf fn 20 "values-equal"
 leaf fn 21 "greater-or-equal"
 leaf fn 22 "less-or-equal"
 leaf fn 23 "vs.core/rt-drop-own"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16] [[:Arith :add t2 [:any [:no-instance :Seqable "[:tuple t0 t1]"]] t3] [:Arith :add t3 [:any [:no-instance :Seqable "[:tuple t0 t1]"]] t4] [:Arith :add t4 [:any [:no-instance :Seqable "[:tuple t0 t1]"]] t5] [:Arith :mul :double t6 t7] [:Arith :mul :double t8 t9] [:Arith :mul t6 t8 t10] [:Arith :quot [:or :nil t0] :long t6] [:Arith :quot [:or :nil t1] :long t8] [:Arith :sub [:any [:no-instance :Seqable "[:tuple t0 t1]"]] t10 t2] [:Arith :sub t6 t11 t12] [:Arith :sub t7 t15 t11] [:Arith :sub t7 t6 t15] [:Arith :sub t8 t13 t14] [:Arith :sub t9 t16 t13] [:Arith :sub t9 t8 t16]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.StrictMath/multiplyHigh" ["a" "b"] [1 :let "pe" [2 :call "java.lang.StrictMath/-two-product" [3 :any "no-axiom quot"] [4 :any "no-axiom quot"]] [5 :let "p" [6 :any "no-axiom nth"] [7 :let "e" [8 :any "no-axiom nth"] [9 :let "lu__retf1205561062_0" [10 :let "hp" [11 :any "no-axiom *"] [12 :let "q" [13 :call "java.lang.StrictMath/-floor" [14 :var "hp"]] [15 :let "r" [16 :any "no-axiom *"] [17 :if [18 :any "no-axiom <"] [19 :any "no-axiom -"] [20 :var "q"]]]]] [21 :any "op do"]]]]]]
 cost none :any 3
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

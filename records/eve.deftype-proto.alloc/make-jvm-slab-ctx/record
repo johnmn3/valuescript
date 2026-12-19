@@ -102,8 +102,9 @@ leaf fn.4 62 "vs.core/num-min"
 inline eve.deftype-proto.data/slab-desc-offset
 inline eve.mem/-load-i32
 inline eve.slab-io/domain
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32 t33 t34 t35 t36 t37 t38 t39 t40 t41 t42] [[:Counted t0] [:Counted t13] [:Counted t20] [:Counted t2] [:Counted t7] [:Seqable t10 t28] [:Seqable t11 t29] [:Seqable t12 t30] [:Seqable t15 t31] [:Seqable t16 t32] [:Seqable t17 t33] [:Seqable t18 t34] [:Seqable t22 t35] [:Seqable t23 t36] [:Seqable t24 t37] [:Seqable t25 t38] [:Seqable t4 t39] [:Seqable t5 t40] [:Seqable t6 t41] [:Seqable t9 t42]] [:fn [[t0 t1] [:any [:arity "vs.core/num-add" 3]]] [[t2 t3 [:or :nil t4] [:or :nil t5] [:or :nil t6]] [:any [:arity "vs.core/num-add" 3]]] [[t7 t8 [:or :nil t9] [:or :nil t10] [:or :nil t11] [:or :nil t12]] [:any [:arity "vs.core/num-add" 3]]] [[t13 t14 [:or :nil t15] [:or :nil t16] [:or :nil t17] [:or :nil t18] t19] [:any [:arity "vs.core/num-add" 3]]] [[t20 t21 [:or :nil t22] [:or :nil t23] [:or :nil t24] [:or :nil t25] t26 t27] [:any [:arity "vs.core/num-add" 3]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.alloc/make-jvm-slab-ctx" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

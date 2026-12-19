@@ -2,11 +2,16 @@ vs-record 1
 name vs.analyzer/cvw-elem
 source src/vs/analyzer.vs
 span sha256:c476d9f2aaa8e7c56dbc7ff04be28d8a48394fd973fdb3508e166215d186b015 187
-module fn fn.wasm sha256:36412111d220bbd5b9b8c12a71b8fd6e5459a3c53e193d1c9f7006b9ee617bda 1140 kind=1
+module fn fn.wasm sha256:191ca20c8a6080b64072ab8443ea92c6653a10ad3281e25c6efbfe26b37f0ae4 1286 kind=1
 leaf fn 0 "js-nth"
 leaf fn 1 "values-equal"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+leaf fn 2 "vs.core/rt-lng-bits"
+leaf fn 3 "vs.core/num-double"
+type 1 [:all [t0 t1 t2 t3 t4] [[:Arith :add t2 t2 t3] [:Arith :add t3 :long t4]] [:fn [[t0 t1 t2] [:any [:no-summary "form-nth"]]]]]
+typed 0 any,any,long>any fn$t0
+typed 1 any,any,double>any fn$t1
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/cvw-elem" ["f" "sh" "i"] [1 :let "kind" [2 :any "no-axiom js-nth"] [3 :if [4 :any "no-axiom ="] [5 :any "no-axiom form-nth"] [6 :if [7 :any "no-axiom ="] [8 :any "no-axiom form-nth"] [9 :any "no-axiom form-nth"]]]]]
 cost none :any 2
 layout value
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

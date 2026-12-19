@@ -5,8 +5,9 @@ span sha256:ca0b70e970393f3b6a48cff18cc4fed0bb0b91bccb98db4e5afe3aa18974bffc 191
 module fn fn.wasm sha256:1adc318b37f8cbde53b943998acb754073e3650e3866c222b783734de839f159 839 kind=1 arity=65
 leaf fn 0 "values-equal"
 leaf fn 1 "quot"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Arith :add t2 t3 t4] [:Arith :mul :long t5 t6] [:Arith :mul t1 :long t2] [:Arith :quot t7 :long t5] [:Arith :sub t7 t6 t3] [:Join :long t4 t1] [:Join t0 t5 t7]] [:fn [[t0] t1]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.Long/-reverse32" ["u"] [1 :loop [["k" [2 :const 0]] ["u'1" [3 :var "u"]] ["r" [4 :const 0]]] [5 :if [6 :any "no-axiom ="] [7 :var "r"] [8 :recur [9 :any "no-axiom +"] [10 :any "no-axiom quot"] [11 :any "no-axiom +"]]]]]
 cost none :any 6
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

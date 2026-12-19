@@ -29929,6 +29929,22 @@
          (wasm/set! r (pg_string_intern p n))
          (wasm/when (wasm/<= r 0) (wasm/unreachable))
          r))
+     ;; THE INSTALL's summary text (boot.vs ses_install, THE TYPE TABLE's tag 11, U1 §2.6): n bytes at p as the text
+     ;; vs.analyzer/ty-install! keeps. Up to the largest bitmap class it is kernel string_intern, the install's call before;
+     ;; past it, one leaf ($leaf_of_buf), held for the run as an interned leaf is (tally_permanent). A leaf past one
+     ;; coalescing region is no block the tally counts, and is never freed either. kernel string_intern answers -1 past
+     ;; 10,216 B (string_create has no class past 10,240 B, string.vs), and ses_install handed that -1 to ty-install! as the
+     ;; text. MEASURED 2026-12-16 (pair a0388bd6, u7): every harvest over #19's records threw "block 000… is a block by
+     ;; content this slab does not hold" at `inst`. 32 summaries are past 10,216 B, eve.atom/jlog-checkpoint! the first; a
+     ;; synthetic summary installed at 10,216 B and threw at 10,217 B. vs.toolchain.session/builder-long-texts? looks for
+     ;; this name in a builder's .names: a builder without it gets no summary past 10,216 B in its bundle
+     (wasm/defn leg!stext [p n]
+       (wasm/let [r 0]
+         (wasm/when (wasm/<=u n 10216) (wasm/return (k_string_intern p n)))
+         (wasm/set! r (leaf_of_buf p n))
+         (wasm/when (wasm/<= r 0) (wasm/unreachable))
+         (wasm/when (wasm/<=u (wasm/+ n 24) 983040) (wasm/drop (kernel/tally_permanent r)))
+         r))
      ;; `__vs-lit-intern` [off] — a literal's LEAF (off: the boxed offset of the STRING_LEAF the emitter interned, its text led
      ;; by the UP1 A1 mark, jit_wasm.vs -w1istr) as THE LEAF RELOCATION's linked `_start` makes it: leg!intern's answer — the
      ;; canonical keyword for 0x02, the canonical char for 0x04, the string for 0x03 or no mark — boxed. THE SESSION's exec

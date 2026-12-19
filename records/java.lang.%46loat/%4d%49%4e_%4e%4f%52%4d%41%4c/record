@@ -5,8 +5,9 @@ span sha256:91e42aa1e2f17b8b47b2155d0f9c5cb3554c6755c5ef0409c486f35bde16955f 39
 module value value.wasm sha256:8e8199ac413574ab719b11e1de4b317ecdec8738603b5b8ae070e908043b7dbd 516 kind=2
 leaf value 0 "java.lang.Float/MIN_NORMAL"
 leaf value 1 "vs.core/rt-def-set!"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 :double
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.Float/MIN_NORMAL" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

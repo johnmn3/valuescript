@@ -16,8 +16,9 @@ leaf fn 9 "js-nth"
 leaf fn 10 "values-equal"
 inline vs.analyzer/vs-str-index
 inline vs.analyzer/wm-export-of
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0 t1] [] [:fn [[[:or :nil :string] t0 [:or :nil :string] t1] [:or :nil :string]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/vs-wit-export-name" ["pkg" "iface" "nm" "exports"] [1 :let "at" [2 :if [3 :any "no-axiom nil?"] [4 :const -1] [5 :call "vs.analyzer/vs-str-index" [6 :var "pkg"] [7 :const :other]]] [8 :let "base" [9 :if [10 :any "no-axiom <"] [11 :var "pkg"] [12 :any "no-axiom subs"]] [13 :let "full" [14 :if [15 :let "or__0" [16 :any "no-axiom nil?"] [17 :if [18 :var "or__0"] [19 :var "or__0"] [20 :any "no-axiom <"]]] [21 :const nil] [22 :any "no-axiom str"]] [23 :let "bare" [24 :if [25 :any "no-axiom nil?"] [26 :const nil] [27 :any "no-axiom str"]] [28 :if [29 :any "no-axiom not"] [30 :var "nm"] [31 :if [32 :let "and__0" [33 :var "full"] [34 :if [35 :var "and__0"] [36 :any "no-axiom not"] [37 :var "and__0"]]] [38 :var "full"] [39 :if [40 :let "and__0'1" [41 :var "bare"] [42 :if [43 :var "and__0'1"] [44 :any "no-axiom not"] [45 :var "and__0'1"]]] [46 :var "bare"] [47 :const nil]]]]]]]]]
 cost none :any 3
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

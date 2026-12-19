@@ -21,8 +21,9 @@ leaf fn 14 "java.lang.ClassCastException"
 leaf fn 15 "java.lang.Character/upper-cp"
 leaf fn 16 "values-not-equal"
 leaf fn 17 "values-equal"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29] [[:Arith :rem t1 :long t2] [:Arith :sub t3 :long t1] [:Join :long [:or :nil t0] t4] [:Join :long t11 t12] [:Join :long t12 t13] [:Join :long t14 t5] [:Join :long t15 t16] [:Join :long t4 t3] [:Join :long t5 t6] [:Join :long t7 t8] [:Join :long t9 t10] [:Join t1 t13 t19] [:Join t1 t16 t11] [:Join t1 t17 t24] [:Join t1 t18 t20] [:Join t1 t21 t22] [:Join t1 t22 t23] [:Join t1 t23 t15] [:Join t1 t3 t18] [:Join t1 t8 t9] [:Join t18 t19 t27] [:Join t18 t20 t25] [:Join t18 t25 t26] [:Join t18 t26 t21] [:Join t18 t27 t28] [:Join t18 t28 t29] [:Join t18 t29 t14] [:Join t3 t10 t17] [:Join t3 t6 t7]] [:fn [[[:or :nil t0]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.Character/isLowerCase" ["c"] [1 :call "java.lang.Character/lower-case-cp?" [2 :call "java.lang.Character/cp" [3 :var "c"]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

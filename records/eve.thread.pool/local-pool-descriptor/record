@@ -43,8 +43,9 @@ leaf fn 19 "\x02:keep-alive-ms"
 leaf fn 20 "\x02:rung"
 leaf fn 21 "\x02:form"
 leaf fn 22 "vs.core/rt-kvmap-own"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17] [[:Get t0 [:key :kind] t11] [:Get t0 [:key :mode] t12] [:Get t0 [:key :name] t13] [:Get t0 [:key :opts] t1] [:Get t0 [:key :size] t14] [:Get t0 [:key :state] [:atom t6]] [:Get t1 [:key :core] t2] [:Get t1 [:key :forms] t3] [:Get t1 [:key :keep-alive-ms] t4] [:Get t1 [:key :max] t5] [:Get t1 [:key :retry] [:or :nil t8]] [:Get t6 [:key :members] t7] [:Get t6 [:key :state] t9] [:Get t6 [:key :threads] t10] [:Join t8 :keyword t15] [:Seqable t10 t16] [:Seqable t7 t17]] [:fn [[t0] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.pool/local-pool-descriptor" ["p"] [1 :let "s" [2 :any "no-axiom deref"] [3 :any "no-axiom vs.core/rt-kvmap-own"]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

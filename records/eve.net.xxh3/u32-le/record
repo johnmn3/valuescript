@@ -27,8 +27,9 @@ leaf fn 2 "vs.core/rt-lng-bits"
 leaf fn 3 "vs.core/num-mul"
 leaf fn 4 "vs.core/num-add"
 leaf fn 5 "vs.core/num-inc"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0 t1 t2] [[:Arith :add t1 :long t2] [:Num t1]] [:fn [[t0 t1] [:any [:arity "vs.core/num-add" 4]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.xxh3/u32-le" ["bs" "i"] [1 :op "+" ["raw" "raw" "raw" "raw"] [2 :let "r__gdf1580761762_0" [3 :any "no-axiom vs.core/rt-nth-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--nth--2"] [7 :var "r__gdf1580761762_0"]]] [8 :op "*" ["raw" "raw"] [9 :const 256] [10 :let "v__gdf1580761762_1" [11 :var "bs"] [12 :let "i__gdf1580761762_1" [13 :op "inc" ["raw"] [14 :var "i"]] [15 :let "r__gdf1580761762_1" [16 :any "no-axiom vs.core/rt-nth-door"] [17 :if [18 :any "no-axiom vs.core/rt-same?"] [19 :any "no-axiom vs.core/prog--nth--2"] [20 :var "r__gdf1580761762_1"]]]]]] [21 :op "*" ["raw" "raw"] [22 :const 65536] [23 :let "v__gdf1580761762_2" [24 :var "bs"] [25 :let "i__gdf1580761762_2" [26 :op "+" ["raw" "raw"] [27 :var "i"] [28 :const 2]] [29 :let "r__gdf1580761762_2" [30 :any "no-axiom vs.core/rt-nth-door"] [31 :if [32 :any "no-axiom vs.core/rt-same?"] [33 :any "no-axiom vs.core/prog--nth--2"] [34 :var "r__gdf1580761762_2"]]]]]] [35 :op "*" ["raw" "raw"] [36 :const 16777216] [37 :let "v__gdf1580761762_3" [38 :var "bs"] [39 :let "i__gdf1580761762_3" [40 :op "+" ["raw" "raw"] [41 :var "i"] [42 :const 3]] [43 :let "r__gdf1580761762_3" [44 :any "no-axiom vs.core/rt-nth-door"] [45 :if [46 :any "no-axiom vs.core/rt-same?"] [47 :any "no-axiom vs.core/prog--nth--2"] [48 :var "r__gdf1580761762_3"]]]]]]]]
 cost none :any 3
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -73,8 +73,9 @@ inline eve.int32/i32
 inline eve.jlog/get-i32
 inline eve.jlog/slot-off
 inline eve.mem/-read-bytes
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Arith :add t3 t4 t5] [:Arith :add t6 t1 t7] [:Arith :mul :long t7 t4] [:Arith :mul :long t8 t6] [:Get t0 [:key :mask] :long] [:Get t0 [:key :nonce] t10] [:Get t0 [:key :r] t11] [:Get t9 [:key :data-off] t3] [:Get t9 [:key :n] t8] [:Join [:map :keyword t12] t0 t9] [:Seqable t0 [:tuple :keyword t12]]] [:fn [[t0 t1 t2] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.jlog/decode-at" ["log" "i" "seq"] [1 :let "r" [2 :let "r__gdf259946114_0" [3 :any "no-axiom vs.core/rt-get-door"] [4 :if [5 :any "no-axiom vs.core/rt-same?"] [6 :any "no-axiom vs.core/prog--get--2"] [7 :var "r__gdf259946114_0"]]] [8 :let "off" [9 :call "eve.jlog/slot-off" [10 :var "log"] [11 :const 0] [12 :var "i"]] [13 :let "h" [14 :call "eve.mem/-read-bytes" [15 :var "r"] [16 :var "off"] [17 :any "op var"]] [18 :let "s" [19 :call "eve.jlog/get-i32" [20 :var "h"] [21 :const 4]] [22 :if [23 :let "and__0" [24 :any "no-axiom =="] [25 :if [26 :var "and__0"] [27 :let "and__1" [28 :any "no-axiom =="] [29 :if [30 :var "and__1"] [31 :let "and__2" [32 :any "no-axiom =="] [33 :if [34 :var "and__2"] [35 :let "or__0" [36 :any "no-axiom nil?"] [37 :if [38 :var "or__0"] [39 :var "or__0"] [40 :any "no-axiom =="]]] [41 :var "and__2"]]] [42 :var "and__1"]]] [43 :var "and__0"]]] [44 :let "len" [45 :call "eve.jlog/get-i32" [46 :var "h"] [47 :const 24]] [48 :if [49 :let "and__0'1" [50 :any "no-axiom vs.core/num-le"] [51 :if [52 :var "and__0'1"] [53 :any "no-axiom vs.core/num-le"] [54 :var "and__0'1"]]] [55 :let "b" [56 :call "eve.mem/-read-bytes" [57 :var "r"] [58 :var "off"] [59 :op "+" ["box" "box" "box"] [60 :any "op var"] [61 :var "len"] [62 :const 4]]] [63 :if [64 :any "no-axiom =="] [65 :let "body" [66 :any "no-axiom clojure.core/byte-array"] [67 :any "op do"]] [68 :const nil]]] [69 :const nil]]] [70 :const nil]]]]]]]
 cost none :any 3
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -1,0 +1,20 @@
+vs-record 1
+name vs.cost.infer/empty-map?
+source src/vs/cost/infer.vs
+span sha256:c87f64312f49813a5e5c324883976cdb663684bb85a5488873d94a67a9bb9039 289
+module fn fn.wasm sha256:97617fd27bb6a1ef87b7378915d6a85c454366a92fb57932bf4c5320cd8a3441 897 kind=1
+leaf fn 0 "\x02:call"
+leaf fn 1 "first"
+leaf fn 2 "values-equal"
+leaf fn 3 "vs.core/rt-kvmap-own"
+leaf fn 4 "second"
+leaf fn 5 "nth"
+leaf fn 6 "count"
+leaf fn 7 "\x02:lit"
+leaf fn 8 "null"
+type 1 [:all [t0 t1 t2 t3] [[:Counted t1] [:Seqable [:or :nil t2] t3] [:Seqable t0 t1] [:Seqable t1 t2]] [:fn [[t0] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.cost.infer/empty-map?" ["x"] [1 :let "and__0" [2 :any "no-axiom ="] [3 :if [4 :var "and__0"] [5 :let "and__1" [6 :any "no-axiom ="] [7 :if [8 :var "and__1"] [9 :let "and__2" [10 :any "no-axiom ="] [11 :if [12 :var "and__2"] [13 :let "and__3" [14 :any "no-axiom ="] [15 :if [16 :var "and__3"] [17 :any "no-axiom ="] [18 :var "and__3"]]] [19 :var "and__2"]]] [20 :var "and__1"]]] [21 :var "and__0"]]]]
+cost none :any 2
+layout value
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

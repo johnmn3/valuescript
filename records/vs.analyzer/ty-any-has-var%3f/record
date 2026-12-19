@@ -6,8 +6,9 @@ module fn fn.wasm sha256:8e2299e980432a125d960fa69a086a3e4912c502245d85288e20fad
 leaf fn 0 "count"
 leaf fn 1 "nth"
 leaf fn 2 "vs.analyzer/ty-has-var?"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:fn [[:none :long] :boolean]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ty-any-has-var?" ["v" "from"] [1 :loop [["i" [2 :var "from"]]] [3 :if [4 :any "no-axiom <"] [5 :if [6 :call "vs.analyzer/ty-has-var?" [7 :any "no-axiom nth"]] [8 :const :other] [9 :recur [10 :any "no-axiom +"]]] [11 :const :other]]]]
 cost none :any 4
 layout value
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

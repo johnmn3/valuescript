@@ -6,4 +6,4 @@ module kbody k1.body sha256:79399bd1b53c181b7055bb3d517c9b51ec183ddec1267c7502bb
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/num-ushr/2"
 layout kernel
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

@@ -9,8 +9,9 @@ leaf fn 2 "do"
 leaf fn 3 "vs.analyzer/reader-symbol"
 leaf fn 4 "vs.analyzer/accumulator-3"
 leaf fn 5 "vs.analyzer/make-list"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0 t1] [] [:fn [[[:or :nil t0] t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/ua-do2" ["a" "b"] [1 :if [2 :if [3 :any "no-axiom nil?"] [4 :const :other] [5 :if [6 :any "no-axiom ="] [7 :const :other] [8 :if [9 :any "no-axiom ="] [10 :const :other] [11 :if [12 :any "no-axiom number?"] [13 :const :other] [14 :if [15 :any "no-axiom js-string?"] [16 :any "no-axiom not"] [17 :any "no-axiom reader-keyword?"]]]]]] [18 :var "b"] [19 :call "vs.analyzer/make-list" [20 :call "vs.analyzer/accumulator-3" [21 :call "vs.analyzer/reader-symbol" [22 :const :other]] [23 :var "a"] [24 :var "b"]]]]]
 cost none :any 3
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

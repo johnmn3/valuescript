@@ -148,8 +148,9 @@ inline eve.flat.chunk/handle-off
 inline eve.flat.chunk/host-bytes?
 inline eve.flat.chunk/open
 inline vs.interop/instance-of?
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:fn [[:nil] [:any :ambiguous]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/unpack" ["x"] [1 :if [2 :call "eve.flat.chunk/host-bytes?" [3 :var "x"]] [4 :let "c" [5 :call "eve.flat-io/chunk" [6 :var "x"]] [7 :if [8 :let "and__0" [9 :any "no-axiom vs.core/num-ge"] [10 :if [11 :var "and__0"] [12 :let "and__1" [13 :any "no-axiom =="] [14 :if [15 :var "and__1"] [16 :let "and__2" [17 :any "no-axiom =="] [18 :if [19 :var "and__2"] [20 :let "and__3" [21 :any "no-axiom =="] [22 :if [23 :var "and__3"] [24 :any "no-axiom =="] [25 :var "and__3"]]] [26 :var "and__2"]]] [27 :var "and__1"]]] [28 :var "and__0"]]] [29 :call "eve.flat.chunk/unpack" [30 :call "eve.flat.chunk/open" [31 :var "x"]]] [32 :var "x"]]] [33 :if [34 :call "eve.flat.chunk/flat-handle?" [35 :var "x"]] [36 :let "ctx" [37 :call "eve.flat.chunk/handle-ctx" [38 :var "x"]] [39 :any "op do"]] [40 :var "x"]]]]
 cost none :callee 2
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

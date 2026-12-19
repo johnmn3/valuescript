@@ -287,15 +287,24 @@
                 {:kind "WALLED" :nrow nrow :line (line (str "WALLED(compile rc " rc (if why (str ": " why) "") ")") nil)})
               (let [names (str t "/" stem ".names")
                     opts (vec (concat (b/repl-source-args ctx f) ["--dir" (str (:pwd ctx) "::/")]))
-                    argv (b/program-argv ctx opts module [] (or (marker-tier text) "interp"))
-                    native (fn [] (vec (concat [(b/aot ctx)] (if (fs/file? names) ["--names" names] []) opts [module])))
                     ;; THE MODULE'S NATIVE OBJECT IS BUILT UNDER THE COMPILE'S BOUND, not the run's: a run on the native
                     ;; engine (a REPL-mode file's --env, a `vs-test-tier: native` file) built it on its first run, inside
                     ;; the run's bound. MEASURED (2026-12-04, load ~14, the shipped pair): def_elision_world_test.vs under
                     ;; ^{:vs/repl true} links a 16,888,437 B module (the REPL engine in it); its `vs-aot --build` took
                     ;; ~154 s, its run then 1 s — where the suite (35c8fc3e0f6) read threading_qualified_heads, tl_04a and
-                    ;; up1_ns_reflection FAIL(timeout 60s) and pkt_c2_eval_repl's 240 s bound run out
-                    _ (when (= (first argv) (b/aot ctx)) (bounded ctx ctmo [(b/aot ctx) "--build" module] {}))
+                    ;; up1_ns_reflection FAIL(timeout 60s) and pkt_c2_eval_repl's 240 s bound run out.
+                    ;; ON EVERY TIER, AND BEFORE THE ARGV IS CHOSEN (U3 §4, 2026-12-16): the build ran only when the argv
+                    ;; was vs-aot already, so on the interpreter tier `vs-interp --promote`'s background build ran inside
+                    ;; the run's bound, and vs-interp does not wait for it (its build outlives a program that ends first).
+                    ;; Built first, program-argv's WARM IS NATIVE runs the module natively from its start, as on a warm box.
+                    ;; A file whose marker asks for the interpreter is not built; a build that fails leaves the module
+                    ;; unbuilt, and the interpreter runs it as before. MEASURED before (pair a0388bd686e1352b, 4 CPUs,
+                    ;; nothing else running, VS_TEST_TIMEOUT=600): u3_effect_rows_test.vs with its own cache entries
+                    ;; aside, compile 60.4 s and run 139.5 s (513 C texts, 418 objects and a 27.8 MB module.so built in
+                    ;; the run), where a warm box's run took 3.1 s — the first run read FAIL(timeout 120s)
+                    _ (when-not (= "interp" (marker-tier text)) (bounded ctx ctmo [(b/aot ctx) "--build" module] {}))
+                    argv (b/program-argv ctx opts module [] (or (marker-tier text) "interp"))
+                    native (fn [] (vec (concat [(b/aot ctx)] (if (fs/file? names) ["--names" names] []) opts [module])))
                     r (bounded ctx ftmo (if (= (first argv) (b/aot ctx)) (native) argv) {})
                     ;; an uninterpretable module (rc 70) or a trap (rc 134) on the interpreter tier falls back to native
                     r (if (and (not= (first argv) (b/aot ctx))

@@ -2,7 +2,7 @@ vs-record 1
 name java.lang.String/code-point-at
 source src/java/lang/String.vs
 span sha256:e8bc71fe71a7c4cf63542c2d8059dd3d46e7b0665dec6bc965a178e255a3426a 381
-module fn fn.wasm sha256:55fe8f549d71d5101d9db56faa95b405617b1a6ea43d45f0afd3fc1d0039e816 1887 kind=1 arity=66
+module fn fn.wasm sha256:7776ecba30898c21f8c15f498fca74b6665ac0e8870f4595e205fd7150ecd516 1978 kind=1 arity=66
 leaf fn 0 "java.lang.String/units"
 leaf fn 1 "count"
 leaf fn 2 "less-than"
@@ -10,12 +10,17 @@ leaf fn 3 "greater-or-equal"
 leaf fn 4 "Index "
 leaf fn 5 " out of bounds for length "
 leaf fn 6 "str"
-leaf fn 7 "java.lang.StringIndexOutOfBoundsException"
-leaf fn 8 "vs.interop/throw!"
-leaf fn 9 "nth"
-leaf fn 10 "less-or-equal"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+leaf fn 7 "\x02:vs-type"
+leaf fn 8 "java.lang.StringIndexOutOfBoundsException"
+leaf fn 9 "\x02:message"
+leaf fn 10 "\x02:cause"
+leaf fn 11 "vs.core/rt-kvmap-own"
+leaf fn 12 "throw-error"
+leaf fn 13 "nth"
+leaf fn 14 "less-or-equal"
+type 1 [:all [t0 t1 t2 t3] [[:Counted t0] [:Join [:or :nil [:seq t1]] [:or :nil [:seq t2]] [:or :nil t3]] [:Seqable t0 t1] [:Seqable t3 t2]] [:fn [[t0 :string] [:any [:arity "+" 3]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.String/code-point-at" ["s" "k"] [1 :let "us" [2 :call "java.lang.String/units" [3 :var "s"]] [4 :let "n" [5 :any "no-axiom count"] [6 :if [7 :let "or__0" [8 :any "no-axiom <"] [9 :if [10 :var "or__0"] [11 :var "or__0"] [12 :any "no-axiom >="]]] [13 :call "java.lang.String/sioobe!" [14 :any "no-axiom str"]] [15 :let "u" [16 :any "no-axiom nth"] [17 :if [18 :let "and__0" [19 :any "no-axiom >="] [20 :if [21 :var "and__0"] [22 :let "and__1" [23 :any "no-axiom <="] [24 :if [25 :var "and__1"] [26 :let "and__2" [27 :any "no-axiom <"] [28 :if [29 :var "and__2"] [30 :let "and__3" [31 :any "no-axiom >="] [32 :if [33 :var "and__3"] [34 :any "no-axiom <="] [35 :var "and__3"]]] [36 :var "and__2"]]] [37 :var "and__1"]]] [38 :var "and__0"]]] [39 :any "no-axiom +"] [40 :var "u"]]]]]]]
 cost none :callee 2
 layout value
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

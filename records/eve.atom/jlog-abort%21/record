@@ -33,8 +33,9 @@ leaf fn 5 "vs.core/num-add"
 leaf fn 6 "vs.core/num-uint"
 leaf fn 7 "vs.core/num-long"
 inline eve.int32/i32
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26 t27 t28 t29 t30 t31 t32] [[:Arith :add :long t3 t4] [:Arith :add :long t5 t6] [:Arith :add t1 :long t16] [:Arith :add t11 :long t12] [:Arith :add t13 t14 t15] [:Arith :add t7 :long t8] [:Arith :add t9 :long t10] [:Arith :mul :long t10 t14] [:Arith :mul :long t12 t5] [:Arith :mul :long t17 t7] [:Arith :mul :long t18 t9] [:Arith :mul :long t19 t11] [:Arith :mul :long t8 t20] [:Get t21 [:key :data-off] t13] [:Get t21 [:key :n] t18] [:Get t22 [:key :journal] t23] [:Get t22 [:key :slot-idx] :long] [:Get t23 [:key :log] t24] [:Get t24 [:key :mask] :long] [:Get t24 [:key :n] t3] [:Get t24 [:key :nonce] :long] [:Get t24 [:key :r] t27] [:Get t25 [:key :n] t17] [:Get t25 [:key :s] t28] [:Get t26 [:key :n] t19] [:Join [:map :keyword t29] t24 t25] [:Join [:map :keyword t30] t24 t21] [:Join [:map :keyword t31] t24 t26] [:Join [:map :keyword t32] t0 t22] [:Seqable t0 [:tuple :keyword t32]] [:Seqable t24 [:tuple :keyword t29]] [:Seqable t24 [:tuple :keyword t30]] [:Seqable t24 [:tuple :keyword t31]]] [:fn [[t0 t1 t2] :nil]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.atom/jlog-abort!" ["ds" "seq" "cnt"] [1 :any "op do"]]
 cost none :any 1
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

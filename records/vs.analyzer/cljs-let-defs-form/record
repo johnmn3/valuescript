@@ -1,8 +1,8 @@
 vs-record 1
 name vs.analyzer/cljs-let-defs-form
 source src/vs/analyzer.vs
-span sha256:bcf22a844ec204f324d09ab488e4580b0942290842aecae3ec74c59a7f9145b4 1478
-module fn fn.wasm sha256:d391bebca73f9df54626905b41e3f244afa147dc73ceac5cd036e11efdafe93b 2325 kind=1
+span sha256:bd69c80406a8d6d018c98fdc78d181bd7fefb3f78de9db40f52f7e7ea210c5ed 1308
+module fn fn.wasm sha256:8e73af554d1dbe23842e45c671301b60f02c7e7e6f37ddd92f06c71ee147fca4 1794 kind=1
 leaf fn 0 "form-count"
 leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "do"
@@ -12,26 +12,20 @@ leaf fn 5 "js-nth"
 leaf fn 6 "vs.analyzer/cljs-def-kind"
 leaf fn 7 "def"
 leaf fn 8 "vs.analyzer/make-list"
-leaf fn 9 "vs.analyzer/cljs-dialect"
-leaf fn 10 "lookup-value"
-leaf fn 11 "deref"
-leaf fn 12 "vs.analyzer-scope/nsc-name"
-leaf fn 13 "vs."
-leaf fn 14 "let"
-leaf fn 15 "cljs.core"
-leaf fn 16 "vs.reader-host/sym"
-leaf fn 17 "set-var!"
-leaf fn 18 "vs.cljs"
-leaf fn 19 "rt-var-set!"
-leaf fn 20 "vs.core"
-leaf fn 21 "/"
-leaf fn 22 "str"
-leaf fn 23 "vs.analyzer/cljs-def-value"
+leaf fn 9 "let"
+leaf fn 10 "cljs.core"
+leaf fn 11 "vs.reader-host/sym"
+leaf fn 12 "set-var!"
+leaf fn 13 "vs.cljs"
+leaf fn 14 "vs.analyzer-scope/nsc-name"
+leaf fn 15 "/"
+leaf fn 16 "str"
+leaf fn 17 "vs.analyzer/cljs-def-value"
 inline vs.analyzer/accumulator-3
-inline vs.analyzer/cljs-lowering?
 inline vs.analyzer/cljs-sym
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer/cljs-let-defs-form" ["form" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "decls" [4 :loop [["i" [5 :const 2]] ["acc" [6 :call "vs.analyzer/reader-accum-push" [7 :call "vs.analyzer/reader-accum-new"] [8 :call "vs.analyzer/reader-symbol" [9 :const :other]]]]] [10 :if [11 :any "no-axiom <"] [12 :let "x" [13 :any "no-axiom form-nth"] [14 :recur [15 :any "no-axiom +"] [16 :if [17 :any "no-axiom nil?"] [18 :var "acc"] [19 :call "vs.analyzer/reader-accum-push" [20 :var "acc"] [21 :call "vs.analyzer/make-list" [22 :call "vs.analyzer/accumulator-3" [23 :call "vs.analyzer/reader-symbol" [24 :const :other]] [25 :any "no-axiom form-nth"] [26 :const nil]]]]]]] [27 :var "acc"]]] [28 :let "cl" [29 :call "vs.analyzer/cljs-lowering?" [30 :var "ns"]] [31 :let "body" [32 :loop [["i'1" [33 :const 2]] ["acc'1" [34 :call "vs.analyzer/reader-accum-push" [35 :call "vs.analyzer/reader-accum-push" [36 :call "vs.analyzer/reader-accum-new"] [37 :if [38 :var "cl"] [39 :call "vs.reader-host/sym" [40 :const :other] [41 :const :other]] [42 :call "vs.reader-host/sym" [43 :const :other] [44 :const nil]]]] [45 :any "no-axiom form-nth"]]]] [46 :if [47 :any "no-axiom <"] [48 :let "x'1" [49 :any "no-axiom form-nth"] [50 :let "kind" [51 :call "vs.analyzer/cljs-def-kind" [52 :var "ns"] [53 :var "x'1"]] [54 :recur [55 :any "no-axiom +"] [56 :call "vs.analyzer/reader-accum-push" [57 :var "acc'1"] [58 :if [59 :any "no-axiom nil?"] [60 :var "x'1"] [61 :call "vs.analyzer/make-list" [62 :call "vs.analyzer/accumulator-3" [63 :if [64 :var "cl"] [65 :call "vs.analyzer/cljs-sym" [66 :const :other]] [67 :call "vs.reader-host/sym" [68 :const :other] [69 :const :other]]] [70 :any "no-axiom str"] [71 :call "vs.analyzer/cljs-def-value" [72 :var "kind"] [73 :var "x'1"]]]]]]]]] [74 :var "acc'1"]]] [75 :call "vs.analyzer/make-list" [76 :call "vs.analyzer/reader-accum-push" [77 :var "decls"] [78 :call "vs.analyzer/make-list" [79 :var "body"]]]]]]]]]
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/cljs-let-defs-form" ["form" "ns"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :let "decls" [4 :loop [["i" [5 :const 2]] ["acc" [6 :call "vs.analyzer/reader-accum-push" [7 :call "vs.analyzer/reader-accum-new"] [8 :call "vs.analyzer/reader-symbol" [9 :const :other]]]]] [10 :if [11 :any "no-axiom <"] [12 :let "x" [13 :any "no-axiom form-nth"] [14 :recur [15 :any "no-axiom +"] [16 :if [17 :any "no-axiom nil?"] [18 :var "acc"] [19 :call "vs.analyzer/reader-accum-push" [20 :var "acc"] [21 :call "vs.analyzer/make-list" [22 :call "vs.analyzer/accumulator-3" [23 :call "vs.analyzer/reader-symbol" [24 :const :other]] [25 :any "no-axiom form-nth"] [26 :const nil]]]]]]] [27 :var "acc"]]] [28 :let "body" [29 :loop [["i'1" [30 :const 2]] ["acc'1" [31 :call "vs.analyzer/reader-accum-push" [32 :call "vs.analyzer/reader-accum-push" [33 :call "vs.analyzer/reader-accum-new"] [34 :call "vs.reader-host/sym" [35 :const :other] [36 :const :other]]] [37 :any "no-axiom form-nth"]]]] [38 :if [39 :any "no-axiom <"] [40 :let "x'1" [41 :any "no-axiom form-nth"] [42 :let "kind" [43 :call "vs.analyzer/cljs-def-kind" [44 :var "ns"] [45 :var "x'1"]] [46 :recur [47 :any "no-axiom +"] [48 :call "vs.analyzer/reader-accum-push" [49 :var "acc'1"] [50 :if [51 :any "no-axiom nil?"] [52 :var "x'1"] [53 :call "vs.analyzer/make-list" [54 :call "vs.analyzer/accumulator-3" [55 :call "vs.analyzer/cljs-sym" [56 :const :other]] [57 :any "no-axiom str"] [58 :call "vs.analyzer/cljs-def-value" [59 :var "kind"] [60 :var "x'1"]]]]]]]]] [61 :var "acc'1"]]] [62 :call "vs.analyzer/make-list" [63 :call "vs.analyzer/reader-accum-push" [64 :var "decls"] [65 :call "vs.analyzer/make-list" [66 :var "body"]]]]]]]]
 cost none :any 2
 layout value
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

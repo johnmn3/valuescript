@@ -2,15 +2,28 @@ vs-record 1
 name java.lang.String/decode-bytes
 source src/java/lang/String.vs
 span sha256:c604a84d2b83536666c1e9f8e556df4cb6322bd7d42f9a7d14ea9e7ccf3dd0a2 273
-module fn fn.wasm sha256:5da6be68e2d48a6e66372849a9571f086ee3e85b0ec3a5ed412558944641eb04 820 kind=1 arity=66
-leaf fn 0 "java.lang.NullPointerException"
-leaf fn 1 "charsetName"
-leaf fn 2 "vs.interop/throw!"
-leaf fn 3 "java.io.UnsupportedEncodingException"
-leaf fn 4 "java.nio.charset.Charset/-canonical"
-leaf fn 5 "java.nio.charset.Charset/-decode"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+module fn fn.wasm sha256:12638107da9ed0ba5de67eee01348b5001503ab2eba8f7d9cc70a6944202c511 1306 kind=1 arity=66
+leaf fn 0 "\x02:vs-type"
+leaf fn 1 "java.lang.NullPointerException"
+leaf fn 2 "\x02:message"
+leaf fn 3 "charsetName"
+leaf fn 4 "\x02:cause"
+leaf fn 5 "vs.core/rt-kvmap-own"
+leaf fn 6 "throw-error"
+leaf fn 7 "java.io.UnsupportedEncodingException"
+leaf fn 8 "java.nio.charset.Charset/-canonical"
+leaf fn 9 "string?"
+leaf fn 10 "byte array is null"
+leaf fn 11 "bytes"
+leaf fn 12 "lookup-value"
+leaf fn 13 "byte"
+leaf fn 14 "map"
+leaf fn 15 "apply"
+leaf fn 16 "java.nio.charset.Charset/-decode-part"
+leaf fn 17 "first"
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Counted [:or :nil t1]] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :name] t2] [:Get [:or :nil t1] [:key :vs-type] t3] [:Join t3 :boolean t4] [:Seqable t0 t5]] [:fn [[[:or :nil t0] [:or :nil t1]] [:any [:no-instance :Seqable "[:tuple [:any :apply-unknown] :long]"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.String/decode-bytes" ["bs" "charset"] [1 :if [2 :any "no-axiom nil?"] [3 :call "java.lang.String/npe!" [4 :const :other]] [5 :call "java.nio.charset.Charset/-decode" [6 :call "java.nio.charset.Charset/-canonical" [7 :var "charset"] [8 :const :other]] [9 :var "bs"]]]]
 cost none :any 2
 layout value
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

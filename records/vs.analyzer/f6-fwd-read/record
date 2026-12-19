@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/f6-fwd-read
 source src/vs/analyzer.vs
 span sha256:865f6a7b455e00d06c95c058582245a0cf6796c8f3663ae5fd030e4032153fce 218
-module fn fn.wasm sha256:602f45f35672a72f4a7d7aea4fd1e3fb0912d166f2ef6ad4760ebd98df4f2534 788 kind=1
+module fn fn.wasm sha256:77d278f0d4469980267052347f191960eab0a0d67ef7cc8aa6382b8743e82098 810 kind=1
 leaf fn 0 "vs.analyzer/f6-fwd-mode"
 leaf fn 1 "lookup-value"
 leaf fn 2 "deref"
@@ -12,8 +12,10 @@ leaf fn 5 "System/getenv"
 leaf fn 6 "0"
 leaf fn 7 "why"
 leaf fn 8 "reset!"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:fn [[] :long]]
+typed 0 >long fn$t0
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/f6-fwd-read" [] [1 :let "m" [2 :any "no-axiom deref"] [3 :if [4 :any "no-axiom ="] [5 :let "e" [6 :call "System/getenv" [7 :const :other]] [8 :let "v" [9 :if [10 :any "no-axiom ="] [11 :const 1] [12 :if [13 :any "no-axiom ="] [14 :const 3] [15 :const 2]]] [16 :any "op do"]]] [17 :var "m"]]]]
 cost none :any 2
 layout value
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

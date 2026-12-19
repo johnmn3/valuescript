@@ -13,8 +13,9 @@ leaf fn 6 "lookup-value"
 leaf fn 7 "clo-4b5aa3636c14c0e2"
 leaf fn 8 "map"
 leaf fn 9 "apply"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0] [[:Seqable t0 :long]] [:fn [[[:or :nil t0]] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.base.bin/bin" ["x"] [1 :if [2 :any "no-axiom nil?"] [3 :any "no-axiom binary"] [4 :if [5 :any "no-axiom binary?"] [6 :var "x"] [7 :if [8 :any "no-axiom string?"] [9 :any "no-axiom vs.core/rt-bin-of"] [10 :if [11 :let "or__0" [12 :any "no-axiom symbol?"] [13 :if [14 :var "or__0"] [15 :var "or__0"] [16 :any "no-axiom keyword?"]]] [17 :any "no-axiom vs.core/rt-bin-of"] [18 :any "no-axiom apply"]]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -11,8 +11,9 @@ leaf fn 4 "dynamic"
 leaf fn 5 "values-equal"
 leaf fn 6 "redef"
 leaf fn 7 "vs.analyzer/f1-meta-rebind?"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0] [] [:fn [[[:or :nil t0]] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/f1-meta-rebind?" ["mf"] [1 :if [2 :any "no-axiom nil?"] [3 :const :other] [4 :if [5 :any "no-axiom form-map?"] [6 :loop [["i" [7 :const 0]]] [8 :if [9 :any "no-axiom <"] [10 :let "k" [11 :any "no-axiom form-nth"] [12 :if [13 :if [14 :any "no-axiom reader-keyword?"] [15 :let "or__0" [16 :any "no-axiom ="] [17 :if [18 :var "or__0"] [19 :var "or__0"] [20 :any "no-axiom ="]]] [21 :const :other]] [22 :let "v" [23 :any "no-axiom form-nth"] [24 :if [25 :any "no-axiom nil?"] [26 :recur [27 :any "no-axiom +"]] [28 :if [29 :any "no-axiom ="] [30 :recur [31 :any "no-axiom +"]] [32 :const :other]]]] [33 :recur [34 :any "no-axiom +"]]]] [35 :const :other]]] [36 :if [37 :any "no-axiom form-list?"] [38 :loop [["i'1" [39 :const 0]]] [40 :if [41 :any "no-axiom <"] [42 :if [43 :call "vs.analyzer/f1-meta-rebind?" [44 :any "no-axiom form-nth"]] [45 :const :other] [46 :recur [47 :any "no-axiom +"]]] [48 :const :other]]] [49 :const :other]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

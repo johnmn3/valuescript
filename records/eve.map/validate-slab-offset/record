@@ -39,8 +39,9 @@ leaf fn 13 "suspiciously large block-idx="
 leaf fn 14 "vs.core/num-long"
 inline eve.deftype-proto.alloc/decode-block-idx
 inline eve.deftype-proto.alloc/decode-class-idx
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0] [] [:fn [[t0] [:any :apply-unknown]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.map/validate-slab-offset" ["slab-off"] [1 :if [2 :any "no-axiom vs.core/num-not-equals"] [3 :let "class-idx" [4 :call "eve.deftype-proto.alloc/decode-class-idx" [5 :var "slab-off"]] [6 :let "block-idx" [7 :call "eve.deftype-proto.alloc/decode-block-idx" [8 :var "slab-off"]] [9 :if [10 :let "or__0" [11 :op "<" ["raw" "raw"] [12 :var "class-idx"] [13 :const 0]] [14 :if [15 :var "or__0"] [16 :var "or__0"] [17 :op ">" ["raw" "raw"] [18 :var "class-idx"] [19 :const 5]]]] [20 :call "vs.interop/java-str" [21 :const :other] [22 :var "class-idx"] [23 :const :other]] [24 :if [25 :op "<" ["raw" "raw"] [26 :var "block-idx"] [27 :const 0]] [28 :call "vs.interop/java-str" [29 :const :other] [30 :var "block-idx"]] [31 :if [32 :op ">" ["raw" "raw"] [33 :var "block-idx"] [34 :const 10000000]] [35 :call "vs.interop/java-str" [36 :const :other] [37 :var "block-idx"]] [38 :const nil]]]]]] [39 :const nil]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

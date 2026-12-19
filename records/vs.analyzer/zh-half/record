@@ -2,9 +2,11 @@ vs-record 1
 name vs.analyzer/zh-half
 source src/vs/analyzer.vs
 span sha256:5a438cb6e32b4f065847b677bca85b94f565fdfe30fee0cec730b13f16f82429 74
-module fn fn.wasm sha256:468d24be9f028f071f4e68748a01e326d43dc25148bf0abf65264f437e91c7df 474 kind=1
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+module fn fn.wasm sha256:3cca72684e8cbc43c7c25b2e9fd2ae3211230217b4b4476bcd3e74c5a8b910aa 499 kind=1
+type 1 [:all [t0] [] [:fn [[t0] :long]]]
+typed 0 any>long fn$t0
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/zh-half" ["n"] [1 :loop [["i" [2 :const 0]] ["h" [3 :const 0]]] [4 :if [5 :any "no-axiom <"] [6 :recur [7 :any "no-axiom +"] [8 :any "no-axiom +"]] [9 :var "h"]]]]
 cost none :any 5
 layout value
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -4,7 +4,7 @@ source src/java/io/Reader.vs
 span sha256:206800cd3266c2d151718f6843f58c61190fc2560780ec8efbd1140c3073959d 360
 module fn fn.wasm sha256:6847e15bbb75f23b3261b397b3b8f2b6efed03b74ddb98047e29ef43862605ed 650 kind=1 arity=65
 module fn.1 fn.1.wasm sha256:d4cd0d323436ce7531eb19b106ae87b0338192305521b7d597d84a19d5738775 508 kind=1 arity=66
-module fn.2 fn.2.wasm sha256:5714f3997677e598ced8bb78a4b1fbbc373a85cc8b8a0fd41b5dd93abe8a0b7a 2170 kind=1 arity=68
+module fn.2 fn.2.wasm sha256:bcae0c65fad1e481ce150e68d73a5a61b2233f1700b755d0a55c0c8c202d244d 2091 kind=1 arity=68
 leaf fn 0 "-readChars"
 leaf fn 1 "vs.interop/invoke"
 leaf fn 2 "first"
@@ -34,8 +34,9 @@ leaf fn.2 19 "a vector is not a mutable char array"
 leaf fn.2 20 "nth"
 leaf fn.2 21 "char"
 leaf fn.2 22 "aset"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted t2] [:Counted t4] [:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t5] [:Get [:or :nil t1] :keyword :keyword] [:Get [:or :nil t1] [:key :vs-type] t6] [:Get [:or :nil t3] :keyword :keyword] [:Get [:or :nil t3] [:key :vs-type] t7]] [:fn [[[:or :nil t0]] [:any :ambiguous]] [[[:or :nil t1] t2] [:any :apply-unknown]] [[[:or :nil t3] t4 :string :string] :long]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.io.Reader/-read" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value collection
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

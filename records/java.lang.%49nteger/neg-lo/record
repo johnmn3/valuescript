@@ -5,8 +5,9 @@ span sha256:0f01ca7668130d3d9c3ff69b2d26cdc10aa8083f37f68729c4d3a45260edcf56 23
 module value value.wasm sha256:f9e2b84678b3fce7943a7abea25280aca49deee0a35e8f180b33131efc71d324 514 kind=2
 leaf value 0 "java.lang.Integer/neg-lo"
 leaf value 1 "vs.core/rt-def-set!"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 :long
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.Integer/neg-lo" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

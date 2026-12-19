@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-arr-1
 source src/vs/core.vs
 span sha256:c2e9ae401b57c483909b87f1889ca287389ff28f6660177d17a77b3433869f6a 87
-module fn fn.wasm sha256:9a6b5fdaa4f53a276502b81ebce641cef7744935b03274bf8adcc5ba05e25235 877 kind=1
+module fn fn.wasm sha256:c0962af43ac1014b3470470073af306c941c42b3830c0f90afc364b9c7838433 1017 kind=1
 leaf fn 0 "vs.core/rt-num?"
 leaf fn 1 "vs.core/prog-h-arr-sized"
 leaf fn 2 "vs.core/rt-accnew"
@@ -13,9 +13,14 @@ leaf fn 6 "vs.core/prog--first"
 leaf fn 7 "vs.core/prog-h-arr-store"
 leaf fn 8 "vs.core/rt-accpush"
 leaf fn 9 "vs.core/prog--next"
+leaf fn 10 "vs.core/rt-lng-bits"
+leaf fn 11 "vs.core/num-double"
 inline vs.core/prog-h-arr-from
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:fn [[:long [:any :call-any]] [:any [:no-summary "vs.core/rt-arr-kind!"]]]]
+typed 0 long,any>any fn$t0
+typed 1 double,any>any fn$t1
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-arr-1" ["k" "x"] [1 :if [2 :any "no-axiom vs.core/rt-num?"] [3 :any "no-axiom vs.core/prog-h-arr-sized"] [4 :any "no-axiom vs.core/prog-h-arr-from"]]]
 cost none :any 2
 layout value
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

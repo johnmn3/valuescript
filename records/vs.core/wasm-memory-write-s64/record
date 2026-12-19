@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/wasm-memory-write-s64
 source src/vs/core.vs
 span sha256:fd845452a25939e90c84c9d474d0775f2584d8cc82807611c52ce35a2ab9f080 106
-module fn fn.wasm sha256:f6639a44278c82a33570dd203ceb4a43bcd89b22d53e694396d06a84f194d24d 989 kind=1
+module fn fn.wasm sha256:cc81f5404f38214b44e4c644c51fd7e1aaa1473bf60c3ba10f536db842d40c0d 1174 kind=1
 leaf fn 0 "vs.core/wasm-mem-base"
 leaf fn 1 "vs.core/rt-bigint?"
 leaf fn 2 "vs.core/num-mulp"
@@ -12,9 +12,14 @@ leaf fn 5 "vs.core/num-lt"
 leaf fn 6 "vs.core/num-subp"
 leaf fn 7 "vs.core/num-long"
 leaf fn 8 "mmap/i64!"
+leaf fn 9 "vs.core/rt-lng-bits"
+leaf fn 10 "vs.core/num-double"
 inline vs.core/wasm-mem-bits64
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6] [[:Arith :add [:any :call-any] t0 t2] [:Arith :mod t1 :long t3] [:Arith :sub t3 :long t4] [:Join :long t1 t5] [:Join t3 t4 t6]] [:fn [[[:any :recursive-type] t0 t1] :long]]]
+typed 0 any,long,long>long fn$t0
+typed 1 any,double,double>long fn$t1
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/wasm-memory-write-s64" ["mem" "off" "v"] [1 :any "op do"]]
 cost none :any 1
 layout value
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

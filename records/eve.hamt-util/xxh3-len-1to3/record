@@ -47,8 +47,9 @@ inline eve.hamt-util/rotl32
 inline eve.hamt-util/s32
 inline eve.hamt-util/ubyte
 inline eve.hamt-util/xor32
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0 t1 t2 t3] [[:Arith :mul t1 :long t2] [:Arith :quot t1 :long t3] [:Num t1]] [:fn [[t0 t1] [:tuple [:tuple :long :long] [:tuple :long :long]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.hamt-util/xxh3-len-1to3" ["buf" "len"] [1 :let "c1" [2 :call "eve.hamt-util/ubyte" [3 :var "buf"] [4 :const 0]] [5 :let "c2" [6 :call "eve.hamt-util/ubyte" [7 :var "buf"] [8 :op "quot" ["box" "box"] [9 :var "len"] [10 :const 2]]] [11 :let "c3" [12 :call "eve.hamt-util/ubyte" [13 :var "buf"] [14 :op "dec" ["box"] [15 :var "len"]]] [16 :let "combinedl" [17 :any "no-axiom vs.core/num-mod"] [18 :let "combinedh" [19 :call "eve.hamt-util/rotl32" [20 :call "eve.hamt-util/bswap32" [21 :var "combinedl"]] [22 :const 13]] [23 :let "bitflipl" [24 :call "eve.hamt-util/xor32" [25 :call "eve.hamt-util/s32" [26 :const 0]] [27 :call "eve.hamt-util/s32" [28 :const 4]]] [29 :let "bitfliph" [30 :call "eve.hamt-util/xor32" [31 :call "eve.hamt-util/s32" [32 :const 8]] [33 :call "eve.hamt-util/s32" [34 :const 12]]] [35 :any "vector-items"]]]]]]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

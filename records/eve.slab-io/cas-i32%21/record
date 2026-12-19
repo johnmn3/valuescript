@@ -31,8 +31,9 @@ leaf fn 5 "vs.core/num-add"
 leaf fn 6 "mmap/i32"
 leaf fn 7 "vs.core/num-uint"
 inline eve.slab-io/addr
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t0 :long t4] [:Arith :add t4 :long t5]] [:fn [[t0 :long t1 t2 t3] [:any [:no-summary "mmap/cas-i32!"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.slab-io/cas-i32!" ["s" "off" "f" "expected" "desired"] [1 :if [2 :any "no-axiom number?"] [3 :call "mmap/cas-i32!" [4 :call "eve.slab-io/addr" [5 :var "s"] [6 :var "off"] [7 :var "f"]] [8 :any "no-axiom vs.core/num-uint"] [9 :any "no-axiom vs.core/num-uint"]] [10 :call "eve.deftype-proto.alloc/-sio-cas-i32!" [11 :var "s"] [12 :var "off"] [13 :var "f"] [14 :var "expected"] [15 :var "desired"]]]]
 cost none :any 2
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

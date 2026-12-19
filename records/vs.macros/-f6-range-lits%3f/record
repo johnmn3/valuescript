@@ -14,8 +14,8 @@ leaf fn 7 "vs.macros/f6-long-lit"
 leaf fn 8 "vs.macros/-defined?"
 inline vs.macros/f6-sym-named?
 type 1 [:all [t0] [] [:fn [[t0] :boolean]]]
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.macros/-f6-range-lits?" ["src"] [1 :if [2 :call "vs.macros/f6-sym-named?" [3 :call "vs.macros/-fnth" [4 :var "src"] [5 :const 0]] [6 :const :other]] [7 :let "n" [8 :call "vs.form-runtime/formCount" [9 :var "src"]] [10 :if [11 :if [12 :any "no-axiom <"] [13 :const :other] [14 :any "no-axiom >"]] [15 :const :other] [16 :loop [["i" [17 :const 1]]] [18 :if [19 :any "no-axiom <"] [20 :if [21 :call "vs.macros/-defined?" [22 :call "vs.macros/f6-long-lit" [23 :call "vs.macros/-fnth" [24 :var "src"] [25 :var "i"]]]] [26 :recur [27 :any "no-axiom +"]] [28 :const :other]] [29 :const :other]]]]] [30 :const :other]]]
 cost none :callee 3
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

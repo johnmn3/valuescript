@@ -15,8 +15,9 @@ leaf fn 8 "subs"
 leaf fn 9 "str"
 leaf fn 10 "identity"
 leaf fn 11 "count"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "java.util.UUID/-long->hex16" ["x"] [1 :let "q" [2 :any "no-axiom quot"] [3 :let "hi" [4 :if [5 :let "and__0" [6 :any "no-axiom neg?"] [7 :if [8 :var "and__0"] [9 :any "no-axiom not"] [10 :var "and__0"]]] [11 :any "no-axiom -"] [12 :var "q"]] [13 :let "lo" [14 :any "no-axiom -"] [15 :any "no-axiom str"]]]]]
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12] [[:Arith :add t1 :long t2] [:Arith :mod t3 :long :long] [:Arith :mod t4 :long :long] [:Arith :mul t1 :long t7] [:Arith :mul t5 :long t6] [:Arith :quot t0 :long t5] [:Arith :quot t3 :long t8] [:Arith :quot t4 :long t9] [:Arith :sub t0 t7 t11] [:Arith :sub t5 :long t10] [:Join t10 t5 t1] [:Join t11 t8 t3] [:Join t12 t9 t4] [:Join t2 t1 t12]] [:fn [[t0] :string]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.util.UUID/-long->hex16" ["x"] [1 :let "q" [2 :any "no-axiom quot"] [3 :let "hi" [4 :if [5 :let "and__0" [6 :any "no-axiom neg?"] [7 :if [8 :var "and__0"] [9 :any "no-axiom not"] [10 :var "and__0"]]] [11 :any "no-axiom -"] [12 :var "q"]] [13 :let "lo" [14 :any "no-axiom -"] [15 :any "str of other than a text and a raw number"]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

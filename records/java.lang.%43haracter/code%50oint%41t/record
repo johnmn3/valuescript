@@ -1,29 +1,15 @@
 vs-record 1
 name java.lang.Character/codePointAt
 source src/java/lang/Character.vs
-span sha256:c5062be7b5a340840edabb84bd30fd4f2014d6793a89e3fae9d9c3c72eb8ddf2 582
-module fn fn.wasm sha256:0c568b2eb5c2e921112a1adc6b1d5129e79e674afe11b1ff9e3f6564a4f6c7f2 1800 kind=1 arity=66
-leaf fn 0 "string?"
-leaf fn 1 "java.lang.CharSequence"
-leaf fn 2 "map?"
-leaf fn 3 "\x02:vs-type"
-leaf fn 4 "get"
-leaf fn 5 "java.lang.Class"
-leaf fn 6 "values-equal"
-leaf fn 7 "\x02:name"
-leaf fn 8 "vs.interop/class-name-of"
-leaf fn 9 "vs.interop/linearize"
-leaf fn 10 "empty?"
-leaf fn 11 "first"
-leaf fn 12 "rest"
-leaf fn 13 "toString"
-leaf fn 14 "vs.interop/invoke"
-leaf fn 15 "str"
-leaf fn 16 "toCharArray"
-leaf fn 17 "nth"
-leaf fn 18 "int"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "java.lang.Character/codePointAt" ["s" "k"] [1 :let "s'1" [2 :if [3 :let "and__0" [4 :any "no-axiom not"] [5 :if [6 :var "and__0"] [7 :call "vs.interop/instance-of?" [8 :const :other] [9 :var "s"]] [10 :var "and__0"]]] [11 :any "no-axiom str"] [12 :var "s"]] [13 :let "units" [14 :call "vs.interop/invoke" [15 :var "s'1"] [16 :const :other]] [17 :any "no-axiom int"]]]]
-cost none :any 4
+span sha256:3ae8d223372ce2c4d9f662a02837230e497e3ee74c024c0c7528fbbc9f009e18 173
+module fn fn.wasm sha256:166392e8dfe967e26088f239bcb6a8487d90437ccd38b264f99f9749faeb413a 526 kind=1 arity=66
+leaf fn 0 "toCharArray"
+leaf fn 1 "vs.interop/invoke"
+leaf fn 2 "nth"
+leaf fn 3 "int"
+type 1 [:all [t0 t1] [[:Get [:or :nil t0] :keyword :keyword] [:Get [:or :nil t0] [:key :vs-type] t1]] [:fn [[[:or :nil t0] :long] :long]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "java.lang.Character/codePointAt" ["s" "k"] [1 :let "units" [2 :call "vs.interop/invoke" [3 :var "s"] [4 :const :other]] [5 :any "no-axiom int"]]]
+cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

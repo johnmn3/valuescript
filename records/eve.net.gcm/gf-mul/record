@@ -37,8 +37,9 @@ leaf fn 10 "vs.core/num-odd?"
 leaf fn 11 "eve.net.gcm/shift-right-1"
 leaf fn 12 "eve.net.gcm/R-BLOCK"
 inline eve.net.gcm/xor-bytes
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:arity "mapv" 3]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.net.gcm/gf-mul" ["x" "y"] [1 :loop [["i" [2 :const 0]] ["z" [3 :any "op var"]] ["v" [4 :var "y"]]] [5 :if [6 :any "no-axiom vs.core/num-equals"] [7 :var "z"] [8 :let "xi" [9 :any "no-axiom vs.core/num-mod"] [10 :let "z'1" [11 :if [12 :any "no-axiom vs.core/num-equals"] [13 :call "eve.net.gcm/xor-bytes" [14 :var "z"] [15 :var "v"]] [16 :var "z"]] [17 :let "v'1" [18 :if [19 :any "no-axiom vs.core/num-odd?"] [20 :call "eve.net.gcm/xor-bytes" [21 :call "eve.net.gcm/shift-right-1" [22 :var "v"]] [23 :any "op var"]] [24 :call "eve.net.gcm/shift-right-1" [25 :var "v"]]] [26 :recur [27 :op "inc" ["raw"] [28 :var "i"]] [29 :var "z'1"] [30 :var "v'1"]]]]]]]]
 cost none :any 3
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -2,15 +2,20 @@ vs-record 1
 name vs.core/wasm-memory-read-u64
 source src/vs/core.vs
 span sha256:683ca1d8753e8612c9cb2782ba3a38f23164b2fb2880b85352cef76af8977e40 242
-module fn fn.wasm sha256:cc0c3ae699f5e91e4276b03d00788b97048c947ba4664c774c2f924e353d117d 778 kind=1
+module fn fn.wasm sha256:eb84e0d6f7d17922177b3f5fda67872ec5bb484f11319333fab737fc6d0715cd 918 kind=1
 leaf fn 0 "vs.core/wasm-mem-base"
 leaf fn 1 "mmap/i64"
 leaf fn 2 "vs.core/num-neg?"
 leaf fn 3 "vs.core/num-mulp"
 leaf fn 4 "vs.core/num-addp"
+leaf fn 5 "vs.core/rt-lng-bits"
+leaf fn 6 "vs.core/num-double"
 inline vs.core/wasm-mem-two64
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0 t1] [[:Arith :add [:any :call-any] t0 t1]] [:fn [[[:any :recursive-type] t0] [:any [:no-summary "mmap/i64"]]]]]
+typed 0 any,long>any fn$t0
+typed 1 any,double>any fn$t1
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/wasm-memory-read-u64" ["mem" "off"] [1 :let "v" [2 :call "mmap/i64" [3 :any "no-axiom +"]] [4 :if [5 :any "no-axiom vs.core/num-neg?"] [6 :any "no-axiom vs.core/num-addp"] [7 :var "v"]]]]
 cost none :any 3
 layout value
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

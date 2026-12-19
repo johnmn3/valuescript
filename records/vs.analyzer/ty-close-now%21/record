@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/ty-close-now!
 source src/vs/analyzer.vs
 span sha256:abf53bbfc7874a18930ddafdd36b70e9e5b38cd8d580669ae6841ce0912b514b 3916
-module fn fn.wasm sha256:c6002b5650e8a8283fd24f0a5940c636361db5db24454a725e93d748d6197406 1720 kind=1
+module fn fn.wasm sha256:32309ffc955a0fcf8ba81e8398fe44f9840d63376d8d1cd859bcca24a846d272 1742 kind=1
 module clo-aa659fc1a06dc49a clo-aa659fc1a06dc49a.wasm sha256:316590e1adc759d4caad6a93be6effb6b70dcc50ba1012d599ccf1cf658f812b 733 kind=1 cid=clo-aa659fc1a06dc49a capc=1 argc=2
 module clo-347c789fd5ffd9d5 clo-347c789fd5ffd9d5.wasm sha256:dc30b2f6df4bfcea07ff4e90376f1ab5b891cf16c9e79187e1ebfefe11b19a1b 1077 kind=1 cid=clo-347c789fd5ffd9d5 capc=2 argc=2
 module clo-f1ddd40f39289990 clo-f1ddd40f39289990.wasm sha256:a022eb911ceec04d6d00ea43fdc4947892cff8118e27fdd25d264b02acaf5e6a 6600 kind=1 cid=clo-f1ddd40f39289990 capc=2 argc=0
@@ -152,8 +152,10 @@ inline vs.analyzer/ty-refusal
 inline vs.analyzer/ty-resolve-calls!
 inline vs.analyzer/ty-set-state!
 inline vs.analyzer/ty-settled?
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "vs.analyzer/ty-close-now!" [] [1 :let "env" [2 :any "no-axiom deref"] [3 :let "names" [4 :any "no-axiom reduce"] [5 :let "in-names" [6 :loop [["i" [7 :const 0]] ["m" [8 :any "no-axiom vs.core/rt-kvmap-own"]]] [9 :if [10 :any "no-axiom <"] [11 :recur [12 :any "no-axiom +"] [13 :any "no-axiom assoc"]] [14 :var "m"]]] [15 :let "edges" [16 :any "no-axiom reduce"] [17 :let "groups" [18 :call "vs.analyzer/ty-sccs" [19 :var "names"] [20 :var "edges"]] [21 :any "op do"]]]]]]]
+type 1 [:fn [[] :long]]
+typed 0 >long fn$t0
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "vs.analyzer/ty-close-now!" [] [1 :let "env" [2 :any "no-axiom deref"] [3 :let "names" [4 :any "no-axiom reduce"] [5 :let "in-names" [6 :loop [["i" [7 :const 0]] ["m" [8 :op "map" []]]] [9 :if [10 :any "no-axiom <"] [11 :recur [12 :any "no-axiom +"] [13 :any "no-axiom assoc"]] [14 :var "m"]]] [15 :let "edges" [16 :any "no-axiom reduce"] [17 :let "groups" [18 :call "vs.analyzer/ty-sccs" [19 :var "names"] [20 :var "edges"]] [21 :any "op do"]]]]]]]
 cost none :any 2
 layout value
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -68,8 +68,9 @@ leaf fn 40 "mapv"
 inline eve.encoding/arraycopy
 inline eve.jlog/get-i32
 inline eve.jlog/rid-at
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "eve.jlog/decode-commit-body" ["b"] [1 :let "delta" [2 :any "no-axiom vs.core/rt-kvmap-own"] [3 :if [4 :let "or__0" [5 :any "no-axiom vs.core/num-le"] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :any "no-axiom some?"]]] [10 :any "no-axiom assoc"] [11 :let "nb" [12 :call "eve.jlog/get-i32" [13 :var "b"] [14 :const 16]] [15 :let "vec__0" [16 :loop [["k" [17 :const 0]] ["p" [18 :const 20]] ["acc" [19 :any "no-axiom clojure.core/transient"]]] [20 :if [21 :op "<" ["raw" "raw"] [22 :var "k"] [23 :var "nb"]] [24 :let "len" [25 :call "eve.jlog/get-i32" [26 :var "b"] [27 :op "+" ["box" "box"] [28 :var "p"] [29 :const 12]]] [30 :let "bytes" [31 :any "no-axiom clojure.core/byte-array"] [32 :any "op do"]]] [33 :let "acc'1" [34 :any "no-axiom clojure.core/persistent!"] [35 :any "vector-items"]]]] [36 :let "blocks" [37 :any "no-axiom clojure.core/nth"] [38 :let "p'1" [39 :any "no-axiom clojure.core/nth"] [40 :let "np" [41 :call "eve.jlog/get-i32" [42 :var "b"] [43 :var "p'1"]] [44 :let "pins" [45 :any "no-axiom mapv"] [46 :any "no-axiom assoc"]]]]]]]]]]
+type 1 [:all [t0] [] [:fn [[t0] [:any [:arity "assoc" 5]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
+cost cir [0 :defn "eve.jlog/decode-commit-body" ["b"] [1 :let "delta" [2 :any "no-axiom vs.core/rt-kvmap-own"] [3 :if [4 :let "or__0" [5 :any "no-axiom vs.core/num-le"] [6 :if [7 :var "or__0"] [8 :var "or__0"] [9 :any "no-axiom some?"]]] [10 :any "no-axiom assoc"] [11 :let "nb" [12 :call "eve.jlog/get-i32" [13 :var "b"] [14 :const 16]] [15 :let "vec__0" [16 :loop [["k" [17 :const 0]] ["p" [18 :const 20]] ["acc" [19 :op "vector" []]]] [20 :if [21 :any "op < on a non-number"] [22 :let "len" [23 :call "eve.jlog/get-i32" [24 :var "b"] [25 :any "op + on a non-number"]] [26 :let "bytes" [27 :any "no-axiom clojure.core/byte-array"] [28 :any "op do"]]] [29 :any "vector-items"]]] [30 :let "blocks" [31 :any "no-axiom clojure.core/nth"] [32 :let "p'1" [33 :any "no-axiom clojure.core/nth"] [34 :let "np" [35 :call "eve.jlog/get-i32" [36 :var "b"] [37 :var "p'1"]] [38 :let "pins" [39 :any "no-axiom mapv"] [40 :any "no-axiom assoc"]]]]]]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

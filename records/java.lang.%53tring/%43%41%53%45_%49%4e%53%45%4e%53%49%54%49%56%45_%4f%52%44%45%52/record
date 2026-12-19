@@ -3,24 +3,29 @@ name java.lang.String/CASE_INSENSITIVE_ORDER
 source src/java/lang/String.vs
 span sha256:c1335f508816c915a21880758897ccc24a7e0a7ad93854f19a23f7de806da6d1 66
 order 1000000
-module fn fn.wasm sha256:ec347c971ecaf14ba3ebf0d340c0e36f285e23a491f14b986b23d4b769c46c94 1822 kind=1 arity=66
+module fn fn.wasm sha256:3c9c0618950f43099ddc8ff62c0c1f6e3e3104982ea771af3ab00dc8d11de520 1917 kind=1 arity=66
 leaf fn 0 "string?"
-leaf fn 1 "java.lang.NullPointerException"
-leaf fn 2 "Cannot read field \"value\" because \"anotherString\" is null"
-leaf fn 3 "vs.interop/throw!"
-leaf fn 4 "java.lang.ClassCastException"
-leaf fn 5 "class "
-leaf fn 6 "vs.interop/class-name-of"
-leaf fn 7 " cannot be cast to class java.lang.String"
-leaf fn 8 "str"
-leaf fn 9 "java.lang.String/units"
-leaf fn 10 "count"
-leaf fn 11 "values-equal"
-leaf fn 12 "nth"
-leaf fn 13 "java.lang.Character/upper-cp"
-leaf fn 14 "java.lang.Character/lower-cp"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+leaf fn 1 "\x02:vs-type"
+leaf fn 2 "java.lang.NullPointerException"
+leaf fn 3 "\x02:message"
+leaf fn 4 "Cannot read field \"value\" because \"anotherString\" is null"
+leaf fn 5 "\x02:cause"
+leaf fn 6 "vs.core/rt-kvmap-own"
+leaf fn 7 "throw-error"
+leaf fn 8 "class "
+leaf fn 9 "vs.interop/class-name-of"
+leaf fn 10 " cannot be cast to class java.lang.String"
+leaf fn 11 "str"
+leaf fn 12 "java.lang.ClassCastException"
+leaf fn 13 "java.lang.String/units"
+leaf fn 14 "count"
+leaf fn 15 "values-equal"
+leaf fn 16 "nth"
+leaf fn 17 "java.lang.Character/upper-cp"
+leaf fn 18 "java.lang.Character/lower-cp"
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Counted [:or :nil t1]] [:Counted t0] [:Join [:or :nil [:seq t2]] [:or :nil [:seq t3]] [:or :nil t4]] [:Join [:or :nil [:seq t5]] [:or :nil [:seq t6]] [:or :nil t7]] [:Seqable [:or :nil t1] t5] [:Seqable t0 t2] [:Seqable t4 t3] [:Seqable t7 t6]] [:fn [[t0 [:or :nil t1]] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.String/CASE_INSENSITIVE_ORDER" ["a" "b"] [1 :call "java.lang.String/compareToIgnoreCase*" [2 :var "a"] [3 :var "b"]]]
 cost none :callee 1
 layout value
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

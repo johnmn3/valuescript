@@ -68,8 +68,9 @@ inline eve.deftype-proto.alloc/node-at
 inline eve.deftype-proto.alloc/node-ctx*
 inline eve.deftype-proto.alloc/node-heap-bytes
 inline eve.slab-io/bytes-equal-at?
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0 t1 t2 t3 t4 t5] [[:Arith :add t0 :long t4] [:Arith :add t4 :long t5]] [:fn [[t0 t1 t2 t3] :boolean]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.deftype-proto.alloc/node-bytes-equal?" ["sio" "slab-off" "field-off" "b"] [1 :loop [["sio'1" [2 :var "sio"]] ["slab-off'1" [3 :any "no-axiom vs.core/num-long"]] ["field-off'1" [4 :any "no-axiom vs.core/num-long"]] ["b'1" [5 :var "b"]]] [6 :let "ctx" [7 :if [8 :any "no-axiom vs.core/num-equals"] [9 :var "sio'1"] [10 :call "eve.deftype-proto.alloc/node-ctx*" [11 :var "sio'1"]]] [12 :let "arr" [13 :if [14 :var "ctx"] [15 :call "eve.deftype-proto.alloc/node-heap-bytes" [16 :var "ctx"] [17 :var "slab-off'1"]] [18 :const nil]] [19 :if [20 :any "no-axiom nil?"] [21 :call "eve.slab-io/bytes-equal-at?" [22 :var "sio'1"] [23 :var "slab-off'1"] [24 :var "field-off'1"] [25 :var "b'1"]] [26 :let "a" [27 :var "arr"] [28 :let "b'2" [29 :var "b'1"] [30 :let "n" [31 :any "no-axiom clojure.core/alength"] [32 :let "i0" [33 :call "eve.deftype-proto.alloc/node-at" [34 :var "ctx"] [35 :var "slab-off'1"] [36 :var "field-off'1"]] [37 :loop [["j" [38 :const 0]]] [39 :if [40 :any "no-axiom =="] [41 :const :other] [42 :if [43 :any "no-axiom =="] [44 :recur [45 :op "inc" ["raw"] [46 :var "j"]]] [47 :const :other]]]]]]]]]]]]]
 cost none :any 3
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -43,8 +43,9 @@ leaf fn 12 "vs.core/rt-win-q2"
 leaf fn 13 "assoc"
 leaf fn 14 "vs.core/prog-h-state-swap-stmt4"
 leaf fn 15 "vs.core/num-long"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-kvmap-own"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/batch-parts" ["ctx" "off"] [1 :loop [["ctx'1" [2 :var "ctx"]] ["off'1" [3 :any "no-axiom vs.core/num-long"]]] [4 :let "or__0" [5 :let "c__gdf1292988872_0" [6 :any "no-axiom deref"] [7 :let "k__gdf1292988872_0" [8 :var "off'1"] [9 :let "r__gdf1292988872_0" [10 :any "no-axiom vs.core/rt-get-door"] [11 :if [12 :any "no-axiom vs.core/rt-same?"] [13 :any "no-axiom vs.core/prog--get--2"] [14 :var "r__gdf1292988872_0"]]]]] [15 :if [16 :var "or__0"] [17 :var "or__0"] [18 :let "p" [19 :call "eve.flat.chunk/batch-parts*" [20 :var "ctx'1"] [21 :var "off'1"]] [22 :any "op do"]]]]]]
 cost none :any 3
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pg_slot_child
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:b683739b9c72313ec450d7138f1acf28c5c12d4033fd27ac591455d853d7ef9d 637
-module kbody k1.body sha256:fd5384b0e746fa6dfc25308aedcbbe657cec1f512aeddeaa68ea8b0c18d40ef2 80 mode=k1
+module kbody k1.body sha256:c1bc2f818936f6b4d8941df6f76ea6abbfba721972c502be4a03ad40787f9847 80 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a

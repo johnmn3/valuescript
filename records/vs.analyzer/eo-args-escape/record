@@ -8,8 +8,9 @@ leaf fn 1 "js-nth"
 leaf fn 2 "vs.analyzer/eo-walk"
 leaf fn 3 "vs.analyzer/eo-fate!"
 inline vs.analyzer/eo-escape!
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:fn [[[:any [:no-summary "vs.analyzer/make-list"]] :long [:any :ambiguous]] :nil]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/eo-args-escape" ["f" "from" "env"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :var "from"]]] [5 :if [6 :any "no-axiom <"] [7 :any "op do"] [8 :const nil]]]]]
 cost none :any 2
 layout value
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -17,8 +17,9 @@ leaf fn 10 "vs.analyzer/make-list"
 inline vs.analyzer/accumulator-2
 inline vs.analyzer/lu-live-lit?
 inline vs.analyzer/mx-acc-onto
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0 t1] [] [:fn [[t0 [:or :nil t1]] [:any [:no-summary "vs.analyzer/make-list"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/lu-literal-form" ["form" "set?"] [1 :if [2 :call "vs.analyzer/lu-live-lit?" [3 :var "form"]] [4 :let "n" [5 :any "no-axiom form-count"] [6 :call "vs.analyzer/make-list" [7 :call "vs.analyzer/accumulator-2" [8 :call "vs.reader-host/sym" [9 :if [10 :var "set?"] [11 :const :other] [12 :const :other]] [13 :const :other]] [14 :if [15 :any "no-axiom ="] [16 :const nil] [17 :call "vs.analyzer/make-vector" [18 :call "vs.analyzer/mx-acc-onto" [19 :call "vs.analyzer/reader-accum-new"] [20 :var "form"] [21 :const 0] [22 :var "n"]]]]]]] [23 :const nil]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

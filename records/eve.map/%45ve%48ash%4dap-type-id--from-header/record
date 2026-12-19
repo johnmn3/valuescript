@@ -5,8 +5,9 @@ span sha256:0569b78d3f080783afc970ca0fbfa9b4f173d02338bd0724c37edc606fd95e47 327
 order 1
 module fn fn.wasm sha256:70b171bdb6632d46fe571c7adab181c105e4e86a2f9a0a9f8a0b034493a04cfe 486 kind=1 arity=66
 leaf fn 0 "eve.map/hash-map-from-header"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.core/rt-struct-alloc-t"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.map/EveHashMap-type-id--from-header" ["sio__f338752446_0__auto__" "header-off__f338752446_1__auto__"] [1 :call "eve.map/hash-map-from-header" [2 :var "sio__f338752446_0__auto__"] [3 :var "header-off__f338752446_1__auto__"]]]
 cost none :callee 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

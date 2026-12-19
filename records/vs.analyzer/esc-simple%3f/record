@@ -14,8 +14,9 @@ leaf fn 7 "cljs.core"
 leaf fn 8 "vs.analyzer/ua-cell-init?"
 leaf fn 9 "vs.analyzer/esc-simple?"
 inline vs.analyzer/ua-hn
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:fn [[[:any [:no-summary "form-nth"]]] :boolean]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/esc-simple?" ["v"] [1 :if [2 :any "no-axiom reader-symbol?"] [3 :const :other] [4 :if [5 :let "or__0" [6 :any "no-axiom form-list?"] [7 :if [8 :var "or__0"] [9 :var "or__0"] [10 :let "or__1" [11 :any "no-axiom form-vector?"] [12 :if [13 :var "or__1"] [14 :var "or__1"] [15 :let "or__2" [16 :any "no-axiom form-map?"] [17 :if [18 :var "or__2"] [19 :var "or__2"] [20 :call "vs.analyzer/form-set?" [21 :var "v"]]]]]]]] [22 :let "hn" [23 :call "vs.analyzer/ua-hn" [24 :var "v"]] [25 :let "n" [26 :if [27 :any "no-axiom form-list?"] [28 :any "no-axiom form-count"] [29 :const -1]] [30 :if [31 :any "no-axiom ="] [32 :const :other] [33 :if [34 :if [35 :any "no-axiom ="] [36 :if [37 :any "no-axiom reader-keyword?"] [38 :any "no-axiom reader-symbol?"] [39 :const :other]] [40 :const :other]] [41 :const :other] [42 :if [43 :call "vs.analyzer/ua-cell-init?" [44 :var "v"]] [45 :call "vs.analyzer/esc-simple?" [46 :any "no-axiom form-nth"]] [47 :if [48 :any "no-axiom form-list?"] [49 :const :other] [50 :let "m" [51 :any "no-axiom form-count"] [52 :loop [["j" [53 :const 0]]] [54 :if [55 :any "no-axiom <"] [56 :if [57 :call "vs.analyzer/esc-simple?" [58 :any "no-axiom form-nth"]] [59 :recur [60 :any "no-axiom +"]] [61 :const :other]] [62 :const :other]]]]]]]]]] [63 :const :other]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

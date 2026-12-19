@@ -8,8 +8,9 @@ leaf fn 1 "vs.analyzer/reader-accum-new"
 leaf fn 2 "js-nth"
 leaf fn 3 "vs.analyzer/f1-walk"
 leaf fn 4 "vs.analyzer/reader-accum-push"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0 t1] [] [:fn [[[:any [:no-summary "form-nth"]] [:any [:no-summary "vs.analyzer/make-vector"]] [:or :nil t0] :string] [:or :nil t1]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/f1-walk-kids" ["f" "locals" "ns" "top"] [1 :let "n" [2 :any "no-axiom form-count"] [3 :loop [["i" [4 :const 0]] ["changed" [5 :const :other]] ["acc" [6 :call "vs.analyzer/reader-accum-new"]]] [7 :if [8 :any "no-axiom <"] [9 :let "x" [10 :any "no-axiom form-nth"] [11 :let "w" [12 :call "vs.analyzer/f1-walk" [13 :var "x"] [14 :var "locals"] [15 :var "ns"] [16 :var "top"]] [17 :recur [18 :any "no-axiom +"] [19 :if [20 :any "no-axiom nil?"] [21 :var "changed"] [22 :const :other]] [23 :call "vs.analyzer/reader-accum-push" [24 :var "acc"] [25 :if [26 :any "no-axiom nil?"] [27 :var "x"] [28 :var "w"]]]]]] [29 :if [30 :var "changed"] [31 :var "acc"] [32 :const nil]]]]]]
 cost none :any 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -43,8 +43,9 @@ leaf fn 15 "eve.thread.pool/submit"
 leaf fn 16 "conj"
 leaf fn 17 "rest"
 leaf fn 18 "swap!"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8] [[:Conj t3 [:any :call-any] :keyword] [:Counted t3] [:Get t4 [:key :futs] t3] [:Get t4 [:key :more] t5] [:Join [:map :keyword t6] t1 t4] [:Seqable [:or :nil t7] t8] [:Seqable t1 [:tuple :keyword t6]] [:Seqable t5 t7]] [:fn [[t0 [:atom t1] t2] :nil]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.thread.pool/submit-through!" ["p" "st" "upto"] [1 :let "assoc__h8" [2 :any "op var"] [3 :loop [] [4 :let "map__0" [5 :any "no-axiom deref"] [6 :let "map__0'1" [7 :if [8 :any "no-axiom clojure.core/seq?"] [9 :any "no-axiom clojure.core/seq-to-map-for-destructuring"] [10 :var "map__0"]] [11 :let "futs" [12 :let "r__gdf1294938358_0" [13 :any "no-axiom vs.core/rt-get-door"] [14 :if [15 :any "no-axiom vs.core/rt-same?"] [16 :any "no-axiom vs.core/prog--get--2"] [17 :var "r__gdf1294938358_0"]]] [18 :let "more" [19 :let "r__gdf1294938358_1" [20 :any "no-axiom vs.core/rt-get-door"] [21 :if [22 :any "no-axiom vs.core/rt-same?"] [23 :any "no-axiom vs.core/prog--get--2"] [24 :var "r__gdf1294938358_1"]]] [25 :if [26 :let "and__0" [27 :any "no-axiom vs.core/num-le"] [28 :if [29 :var "and__0"] [30 :any "no-axiom some?"] [31 :var "and__0"]]] [32 :any "op do"] [33 :const nil]]]]]]]]]
 cost none :any 2
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

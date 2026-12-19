@@ -4,8 +4,9 @@ source src/vs/analyzer.vs
 span sha256:3c995904f1021d73e8c812b4c375d767bde183933a2401e230253dac3ee20931 247
 module fn fn.wasm sha256:285cc1c62c126e309ca0174ea95f7431bc87423efe17ac2bc4a2a00c4d128ba2 362 kind=1
 leaf fn 0 "vs.analyzer-scope/sc-fn-child"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0 t1] [] [:fn [[t0 t1] [:any [:no-summary "vs.analyzer-scope/sc-fn-child"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/scope-fn-child" ["s" "startSlot"] [1 :call "vs.analyzer-scope/sc-fn-child" [2 :var "s"] [3 :var "startSlot"]]]
 cost none :callee 1
 layout none
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

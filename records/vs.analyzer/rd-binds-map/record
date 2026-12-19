@@ -2,7 +2,7 @@ vs-record 1
 name vs.analyzer/rd-binds-map
 source src/vs/analyzer.vs
 span sha256:7e4b6ddfef6f72c90aabf7e57a8a139d8d3a5efe69453179735c42d3128bb028 704
-module fn fn.wasm sha256:84f9eb4ecfbb4b83238cea11bc6802f8862f287989313ab9b5d7dfe320c12315 2409 kind=1
+module fn fn.wasm sha256:fb696480938bbdf8d55b14a4a80e64e562932eae33b2a60d812a6f5cf203554e 2437 kind=1
 leaf fn 0 "js-length"
 leaf fn 1 "js-nth"
 leaf fn 2 "name"
@@ -16,8 +16,10 @@ leaf fn 9 "vs.analyzer/rd-binds"
 leaf fn 10 "or"
 leaf fn 11 "vs.analyzer/rd-count"
 inline vs.analyzer/rd-map-kw?
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0] [] [:fn [[[:any [:no-summary "polymorphic-nth"]] t0] :long]]]
+typed 0 any,any>long fn$t0
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.analyzer/rd-binds-map" ["p" "nm"] [1 :let "n" [2 :any "no-axiom polymorphic-count"] [3 :loop [["i" [4 :const 0]] ["r" [5 :const 0]]] [6 :if [7 :any "no-axiom <"] [8 :let "k" [9 :any "no-axiom polymorphic-nth"] [10 :let "v" [11 :any "no-axiom polymorphic-nth"] [12 :let "b" [13 :if [14 :call "vs.analyzer/rd-map-kw?" [15 :var "k"] [16 :const :other]] [17 :call "vs.analyzer/rd-binds-names" [18 :var "v"] [19 :var "nm"]] [20 :if [21 :call "vs.analyzer/rd-map-kw?" [22 :var "k"] [23 :const :other]] [24 :call "vs.analyzer/rd-binds-names" [25 :var "v"] [26 :var "nm"]] [27 :if [28 :call "vs.analyzer/rd-map-kw?" [29 :var "k"] [30 :const :other]] [31 :call "vs.analyzer/rd-binds-names" [32 :var "v"] [33 :var "nm"]] [34 :if [35 :call "vs.analyzer/rd-map-kw?" [36 :var "k"] [37 :const :other]] [38 :call "vs.analyzer/rd-binds" [39 :var "v"] [40 :var "nm"]] [41 :if [42 :call "vs.analyzer/rd-map-kw?" [43 :var "k"] [44 :const :other]] [45 :if [46 :any "no-axiom <"] [47 :const 2] [48 :const 0]] [49 :let "bk" [50 :call "vs.analyzer/rd-binds" [51 :var "k"] [52 :var "nm"]] [53 :if [54 :any "no-axiom ="] [55 :const 2] [56 :if [57 :any "no-axiom <"] [58 :const 2] [59 :var "bk"]]]]]]]]] [60 :if [61 :any "no-axiom ="] [62 :const 2] [63 :recur [64 :any "no-axiom +"] [65 :if [66 :any "no-axiom ="] [67 :const 1] [68 :var "r"]]]]]]] [69 :if [70 :any "no-axiom <"] [71 :const 2] [72 :var "r"]]]]]]
 cost none :any 2
 layout value
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

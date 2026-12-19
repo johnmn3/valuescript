@@ -10,8 +10,9 @@ leaf fn 3 "get"
 leaf fn 4 "\x02:i32"
 leaf fn 5 "\x02:none"
 leaf fn 6 "values-equal"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0] [] [:fn [[t0] [:any :ambiguous]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.encode/kernel-fn-ret" ["defn-form"] [1 :let "o" [2 :call "vs.compiler-utils/form-nth-or" [3 :var "defn-form"] [4 :const 2] [5 :const nil]] [6 :let "r" [7 :if [8 :any "no-axiom map?"] [9 :any "no-axiom get"] [10 :const nil]] [11 :if [12 :any "no-axiom nil?"] [13 :const :other] [14 :if [15 :any "no-axiom ="] [16 :const nil] [17 :var "r"]]]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -66,8 +66,9 @@ leaf fn 34 "vs.core/num-ulong"
 inline eve.flat-io/buf-off
 inline eve.flat-io/buf-pos
 inline eve.flat-io/buf-u8
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13 t14 t15 t16 t17 t18 t19 t20 t21 t22 t23 t24 t25 t26] [[:Counted t3] [:Get t0 [:key :b] [:atom t10]] [:Get t0 [:key :b] [:atom t11]] [:Get t0 [:key :b] [:atom t12]] [:Get t0 [:key :b] [:atom t13]] [:Get t0 [:key :b] [:atom t14]] [:Get t0 [:key :b] [:atom t15]] [:Get t0 [:key :b] [:atom t16]] [:Get t0 [:key :b] [:atom t17]] [:Get t0 [:key :b] [:atom t4]] [:Get t0 [:key :b] [:atom t5]] [:Get t0 [:key :b] [:atom t6]] [:Get t0 [:key :b] [:atom t7]] [:Get t0 [:key :b] [:atom t8]] [:Get t0 [:key :b] [:atom t9]] [:Get t0 [:key :p] [:atom :long]] [:Get t0 [:key :p] [:atom t18]] [:Get t0 [:key :width] t19] [:Join [:or :nil [:seq t26]] t21 t23] [:Join t20 :nil t21] [:Join t22 t23 [:or :nil t20]] [:Join t24 [:or :nil [:seq t25]] t22] [:Join t3 :nil t24] [:Seqable t20 t26] [:Seqable t3 t25]] [:fn [[t0 t1 [:fn [[] t2]] t3] [:any [:no-summary "vs.core/num-ulong"]]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.flat.chunk/write-offsets-node!" ["w" "tag" "head!" "child-offsets"] [1 :any "no-axiom vs.core/num-ulong"]]
 cost none :any 1
 layout value collection
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

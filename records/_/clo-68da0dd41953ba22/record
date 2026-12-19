@@ -1,22 +1,26 @@
 vs-record 1
 name clo-68da0dd41953ba22
 source src/java/lang/String.vs
-span sha256:002f26dd5f342d4e6d823b5db2c398565ff4398fafcd121eb2cbddb2382072d3 5437
-module clo-68da0dd41953ba22 clo-68da0dd41953ba22.wasm sha256:ec347c971ecaf14ba3ebf0d340c0e36f285e23a491f14b986b23d4b769c46c94 1822 kind=1 cid=clo-68da0dd41953ba22 capc=0 argc=2 arity=66
+span sha256:89ab22535653ebba15802b3ecb82e0563aa41289e5ceed627da89fe846f668df 5467
+module clo-68da0dd41953ba22 clo-68da0dd41953ba22.wasm sha256:3c9c0618950f43099ddc8ff62c0c1f6e3e3104982ea771af3ab00dc8d11de520 1917 kind=1 cid=clo-68da0dd41953ba22 capc=0 argc=2 arity=66
 leaf clo-68da0dd41953ba22 0 "string?"
-leaf clo-68da0dd41953ba22 1 "java.lang.NullPointerException"
-leaf clo-68da0dd41953ba22 2 "Cannot read field \"value\" because \"anotherString\" is null"
-leaf clo-68da0dd41953ba22 3 "vs.interop/throw!"
-leaf clo-68da0dd41953ba22 4 "java.lang.ClassCastException"
-leaf clo-68da0dd41953ba22 5 "class "
-leaf clo-68da0dd41953ba22 6 "vs.interop/class-name-of"
-leaf clo-68da0dd41953ba22 7 " cannot be cast to class java.lang.String"
-leaf clo-68da0dd41953ba22 8 "str"
-leaf clo-68da0dd41953ba22 9 "java.lang.String/units"
-leaf clo-68da0dd41953ba22 10 "count"
-leaf clo-68da0dd41953ba22 11 "values-equal"
-leaf clo-68da0dd41953ba22 12 "nth"
-leaf clo-68da0dd41953ba22 13 "java.lang.Character/upper-cp"
-leaf clo-68da0dd41953ba22 14 "java.lang.Character/lower-cp"
+leaf clo-68da0dd41953ba22 1 "\x02:vs-type"
+leaf clo-68da0dd41953ba22 2 "java.lang.NullPointerException"
+leaf clo-68da0dd41953ba22 3 "\x02:message"
+leaf clo-68da0dd41953ba22 4 "Cannot read field \"value\" because \"anotherString\" is null"
+leaf clo-68da0dd41953ba22 5 "\x02:cause"
+leaf clo-68da0dd41953ba22 6 "vs.core/rt-kvmap-own"
+leaf clo-68da0dd41953ba22 7 "throw-error"
+leaf clo-68da0dd41953ba22 8 "class "
+leaf clo-68da0dd41953ba22 9 "vs.interop/class-name-of"
+leaf clo-68da0dd41953ba22 10 " cannot be cast to class java.lang.String"
+leaf clo-68da0dd41953ba22 11 "str"
+leaf clo-68da0dd41953ba22 12 "java.lang.ClassCastException"
+leaf clo-68da0dd41953ba22 13 "java.lang.String/units"
+leaf clo-68da0dd41953ba22 14 "count"
+leaf clo-68da0dd41953ba22 15 "values-equal"
+leaf clo-68da0dd41953ba22 16 "nth"
+leaf clo-68da0dd41953ba22 17 "java.lang.Character/upper-cp"
+leaf clo-68da0dd41953ba22 18 "java.lang.Character/lower-cp"
 layout value
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 3d8cfced6b2864da30237aa2cf1ae4e5dfe8f1114724910d701ba8a817e5ecb2 cutoff=427bca2a7acd79afe75a298745d010bb89f1d731ab71e8e756953861322bb340,88322128e3d77bbeeb96cf8d0c8746779eea1058e27d9970f13d18ae7d2596c4,beae6c991ce1ad03c9eef178944926d8283025fe085b94cbfd512d69780f54f8,55fcc91c9ae8edbf6b3125616030d687c80b166ffa8a619f5cf640c3996430d1,db4409a6cbc846e781eea298b73bb3130b1da8e6d4aeac1244808d8a8f689e94,a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a,84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

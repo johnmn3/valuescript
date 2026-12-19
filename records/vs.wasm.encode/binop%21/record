@@ -31,8 +31,9 @@ inline vs.wasm.encode/number-form?
 inline vs.wasm.encode/op!
 inline vs.wasm.encode/refuse!
 inline vs.wasm.encode/widen
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0 t1 t2 t3 t4 t5 t6 t7] [[:Join :keyword t1 :string] [:Join :nil [:or :nil t1] t2] [:Join :nil t2 t3] [:Join [:or :nil :string] t5 t4] [:Join [:or :nil t1] :nil [:or :nil :string]] [:Join [:or :nil t1] [:or :nil :string] [:any [:no-summary "vs.compiler-utils/form-nth"]]] [:Join [:or :nil t1] t5 t6] [:Join t1 :nil t7] [:Join t1 [:or :nil t1] [:or :nil t1]] [:Join t1 t7 t5] [:Join t4 [:or :nil :string] [:or :nil :string]]] [:fn [[t0 :string [:or :nil t1] [:any [:no-summary "vs.compiler-utils/form-conj"]]] [:or :nil :string]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.encode/binop!" ["st" "form" "hint" "labels"] [1 :let "a" [2 :call "vs.compiler-utils/form-nth" [3 :var "form"] [4 :const 1]] [5 :let "b" [6 :call "vs.compiler-utils/form-nth" [7 :var "form"] [8 :const 2]] [9 :let "t" [10 :if [11 :let "and__0" [12 :call "vs.wasm.encode/number-form?" [13 :var "a"]] [14 :if [15 :var "and__0"] [16 :any "no-axiom not"] [17 :var "and__0"]]] [18 :let "tb" [19 :call "vs.wasm.encode/ftype" [20 :var "st"] [21 :var "b"] [22 :var "hint"]] [23 :any "op do"]] [24 :let "ta" [25 :call "vs.wasm.encode/enc!" [26 :var "st"] [27 :var "a"] [28 :var "hint"] [29 :var "labels"]] [30 :call "vs.wasm.encode/widen" [31 :var "ta"] [32 :call "vs.wasm.encode/enc!" [33 :var "st"] [34 :var "b"] [35 :var "ta"] [36 :var "labels"]]]]] [37 :any "op do"]]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

@@ -2,12 +2,17 @@ vs-record 1
 name vs.wasm.backend/d-rung-exact
 source src/vs/wasm/backend.vs
 span sha256:5f0d0fea679b8422163800b0a636dbda01133b45861a5ab84dc99f844f04a49f 571
-module fn fn.wasm sha256:658efc35e32eda41e09d904c9bf40ed6ea7f70e3826c980817aade41e140b237 958 kind=1
+module fn fn.wasm sha256:ad3baea72472e19ba8c72be448ebe39de1e0dde1184f42df045172d4d5939636 1110 kind=1
 leaf fn 0 "vs.wasm.backend/d-emit-rung"
 leaf fn 1 "vs.wasm.backend/d-long-checked"
 leaf fn 2 "values-equal"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+leaf fn 3 "vs.core/rt-lng-bits"
+leaf fn 4 "vs.core/num-double"
+type 1 [:all [t0] [] [:fn [[t0 [:any [:no-summary "vs.jit-wasm/ir-body"]] [:any [:no-instance :Seqable "[:tuple t0 t1]"]] [:any [:no-summary "vs.jit-wasm/w5-rung-op"]]] [:any [:no-summary "vs.compiler-utils/dsl-list4"]]]]]
+typed 0 any,any,any,long>any fn$t0
+typed 1 any,any,any,double>any fn$t1
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.wasm.backend/d-rung-exact" ["cx" "node" "env" "op"] [1 :let "x" [2 :call "vs.wasm.backend/d-emit-rung" [3 :var "cx"] [4 :call "vs.jit-wasm/call-arg" [5 :var "node"] [6 :const 0]] [7 :var "env"] [8 :const 242]] [9 :if [10 :any "no-axiom <="] [11 :call "vs.wasm.backend/d-long-checked" [12 :var "cx"] [13 :var "node"] [14 :any "no-axiom -"] [15 :var "x"] [16 :call "vs.wasm.backend/d-emit-rung" [17 :var "cx"] [18 :call "vs.jit-wasm/call-arg" [19 :var "node"] [20 :const 1]] [21 :var "env"] [22 :const 242]] [23 :const 2] [24 :const -1] [25 :const 0]] [26 :if [27 :any "no-axiom ="] [28 :call "vs.wasm.backend/d-long-checked" [29 :var "cx"] [30 :var "node"] [31 :const 2] [32 :const 0] [33 :var "x"] [34 :const 3] [35 :const -1] [36 :const 0]] [37 :call "vs.wasm.backend/d-long-checked" [38 :var "cx"] [39 :var "node"] [40 :if [41 :any "no-axiom ="] [42 :const 1] [43 :const 2]] [44 :var "x"] [45 :const 1] [46 :const 1] [47 :const -1] [48 :const 0]]]]]]
 cost none :callee 4
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a cutoff=49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

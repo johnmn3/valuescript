@@ -53,8 +53,9 @@ inline eve.mem/-cas-i32!
 inline eve.mem/-load-i32
 inline eve.process/now-ms
 inline eve.process/sleep-ms!
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0] [] [:fn [[t0] [:any :call-any]]]]
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "eve.atom/wait-hold-clear!" ["root-r"] [1 :let "t0" [2 :call "eve.process/now-ms"] [3 :loop [["i" [4 :const 0]]] [5 :let "hold" [6 :call "eve.mem/-load-i32" [7 :var "root-r"] [8 :any "op var"]] [9 :if [10 :any "no-axiom not"] [11 :if [12 :let "and__0" [13 :op ">" ["raw" "raw"] [14 :var "i"] [15 :const 1000]] [16 :if [17 :var "and__0"] [18 :call "eve.atom/hold-holder-stale?" [19 :var "root-r"] [20 :var "hold"] [21 :op "-" ["box" "box"] [22 :call "eve.process/now-ms"] [23 :var "t0"]]] [24 :var "and__0"]]] [25 :call "eve.mem/-cas-i32!" [26 :var "root-r"] [27 :any "op var"] [28 :var "hold"] [29 :const 0]] [30 :any "op do"]] [31 :const nil]]]]]]
 cost none :callee 2
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

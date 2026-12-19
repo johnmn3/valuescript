@@ -5,8 +5,9 @@ span sha256:10e0b26c326e8b7026a94f1489626329888e938334a4e5e3d7ed250f6d41b16c 17
 module value value.wasm sha256:7a7e2b6a901d82927c4da068cd2994ebfe56489b672cd44f49d8df1f6f2eed09 467 kind=2
 leaf value 0 "java.lang.Character/MIN_RADIX"
 leaf value 1 "vs.core/rt-def-set!"
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 :long
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "java.lang.Character/MIN_RADIX" [] [1 :any "no typed core"]]
 cost none :any 1
 layout value
-minter a0388bd686e1352bb6e231f758bc48f7e1aa6572769491289b734e46e515c88a
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

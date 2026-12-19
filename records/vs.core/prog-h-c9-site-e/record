@@ -2,7 +2,7 @@ vs-record 1
 name vs.core/prog-h-c9-site-e
 source src/vs/core.vs
 span sha256:8adb56c1f4f191b60ca681e14461940ec25837f658ab944882ec7d5f88109dfa 599
-module fn fn.wasm sha256:1237c8e4d007fcf05a7543682097a1ca2dba93d904b9255591755285d9c0b956 1548 kind=1
+module fn fn.wasm sha256:7944f9db793c4c32300253686f4715616835a11f48f6ecf93402dbfadfc5ad15 1718 kind=1
 module clo-c48f74a222a0a6a9 clo-c48f74a222a0a6a9.wasm sha256:58a3959cf956c3a9524af400925416072733c4bd4e1dc7136b6da895a67f7710 334 kind=1 cid=clo-c48f74a222a0a6a9 capc=0 argc=0
 module clo-e83423d216f98778 clo-e83423d216f98778.wasm sha256:43802e6a0b9862971b220c5c408ad4e37c8704e7ca0d6a77ade2c0b52197c507 521 kind=1 cid=clo-e83423d216f98778 capc=2 argc=1
 leaf fn 0 "vs.core/rt-nil?"
@@ -16,14 +16,19 @@ leaf fn 7 "\x02:vs.fold/rerun"
 leaf fn 8 "clo-c48f74a222a0a6a9"
 leaf fn 9 "clo-e83423d216f98778"
 leaf fn 10 "vs.core/prog-h-c9-site-s"
+leaf fn 11 "vs.core/rt-lng-bits"
+leaf fn 12 "vs.core/num-double"
 leaf clo-c48f74a222a0a6a9 0 "\x02:vs.fold/rerun"
 leaf clo-e83423d216f98778 0 "vs.core/rt-call2"
 leaf clo-e83423d216f98778 1 "\x02:vs.fold/none"
 leaf clo-e83423d216f98778 2 "vs.core/rt-ident?"
 leaf clo-e83423d216f98778 3 "\x02:vs.fold/none--empty"
 inline vs.core/file-range?
-cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
+type 1 [:all [t0 t1 t2 t3] [] [:fn [[:long [:any [:no-summary "vs.core/rt-nil"]] t0 t1 [:any [:no-summary "vs.core/rt-var-get"]] t2 t3] [:any [:no-summary "vs.core/frame-slot-offset"]]]]]
+typed 0 long,any,any,any,any,any,any>any fn$t0
+typed 1 double,any,any,any,any,any,any>any fn$t1
+cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.core/prog-h-c9-site-e" ["code" "rf" "xf" "init" "coll" "sl" "env"] [1 :if [2 :if [3 :any "no-axiom vs.core/rt-nil?"] [4 :any "no-axiom vs.core/file-range?"] [5 :const :other]] [6 :const :other] [7 :any "no-axiom vs.core/prog-h-c9-site-s"]]]
 cost none :any 3
 layout value collection
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
+minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f
