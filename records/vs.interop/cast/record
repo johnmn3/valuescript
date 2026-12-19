@@ -2,25 +2,22 @@ vs-record 1
 name vs.interop/cast
 source src/vs/interop.vs
 span sha256:e8e00e892e2ff9f81423522f27b8cd00ffe84795f0eeef8e7416cb1509ae5296 290
-module fn fn.wasm sha256:ca3b971d3cc87f5483d9da5aa3820d311ec8740d99bc3ab97193f5d44cdc7d97 1930 kind=1 arity=66
-leaf fn 0 "map?"
-leaf fn 1 "\x02:vs-type"
-leaf fn 2 "get"
-leaf fn 3 "java.lang.Class"
-leaf fn 4 "values-equal"
-leaf fn 5 "\x02:name"
-leaf fn 6 "vs.interop/class-name-of"
-leaf fn 7 "vs.interop/linearize"
-leaf fn 8 "empty?"
-leaf fn 9 "first"
-leaf fn 10 "rest"
-leaf fn 11 "java.lang.ClassCastException"
-leaf fn 12 "Cannot cast "
-leaf fn 13 " to "
-leaf fn 14 "str"
-leaf fn 15 "vs.interop/throw!"
+module fn fn.wasm sha256:2afaf1b20d18c5230eb7d63b4c3c5f078a1a52bba40466e7eed48bb1ed534298 1165 kind=1 arity=66
+leaf fn 0 "vs.interop/instance-of?"
+leaf fn 1 "java.lang.ClassCastException"
+leaf fn 2 "Cannot cast "
+leaf fn 3 "vs.interop/class-name-of"
+leaf fn 4 " to "
+leaf fn 5 "map?"
+leaf fn 6 "\x02:vs-type"
+leaf fn 7 "get"
+leaf fn 8 "java.lang.Class"
+leaf fn 9 "values-equal"
+leaf fn 10 "\x02:name"
+leaf fn 11 "str"
+leaf fn 12 "vs.interop/throw!"
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.interop/cast" ["c" "x"] [1 :if [2 :let "or__0" [3 :any "no-axiom nil?"] [4 :if [5 :var "or__0"] [6 :var "or__0"] [7 :call "vs.interop/instance-of?" [8 :var "c"] [9 :var "x"]]]] [10 :var "x"] [11 :call "vs.interop/throw!" [12 :const :other] [13 :any "no-axiom str"]]]]
 cost none :any 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

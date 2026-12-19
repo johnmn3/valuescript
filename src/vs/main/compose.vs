@@ -105,14 +105,18 @@
 (defn file? [ctx p] (fs/file? (path ctx p)))
 (defn directory? [ctx p] (fs/directory? (path ctx p)))
 
-(declare core-surface-text core-surface-key lang-ns-src?)
+(declare core-surface-text core-surface-key core-surface? lang-ns-src?)
 
 (defn read-source
   "The bytes of the file at `p`, or nil — a source on THE DEFAULT CORE's surface with cohost.core's functions referred
    into its namespace (core-surface-text)."
   [ctx p]
-  (when-let [t (fs/read-text (path ctx p))]
-    (core-surface-text ctx p t)))
+  ;; kept per file and its stat signature: one compile asks for the same source again and again. MEASURED before
+  ;; (2026-12-19 4:28 PM ET, usermanager's second launch, its link reused): each library file was opened 10 times and
+  ;; the served stream's `namespaces` 2,407 times in the 51 s the front took before the program ran
+  (let [f (path ctx p)
+        rd (fn [] (when-let [t (fs/read-text f)] (core-surface-text ctx p t)))]
+    (if-let [sig (fs/stat-sig f)] (memo ctx [:read-source f sig (core-surface? ctx p)] rd) (rd))))
 
 (defn libs-dir
   "LIBS_DIR: the libs/ beside the vs tree (\"${VSROOT%/*}/libs\")."
@@ -175,7 +179,10 @@
    does the stream carry `ns` (a line of its `namespaces`)."
   [ctx ns]
   (if-let [d (env ctx "VS_EVE_STREAM_USE")]
-    (boolean (some (fn [l] (= l ns)) (rd/source-lines (or (read-source ctx (str d "/namespaces")) ""))))
+    (let [f (str d "/namespaces")]
+      (contains? (memo ctx [:eve-stream-ns f (fs/stat-sig (path ctx f))]
+                       (fn [] (set (rd/source-lines (or (read-source ctx f) "")))))
+                 ns))
     false))
 
 (defn eve-stream-has-file?
@@ -262,14 +269,16 @@
 ;; of the 22 sources of src/repl/repl.vs and src/repl/host.vs for edit_compile's two keys — each source read whole and scanned
 ;; three times here (src/vs/repl/vocab.vs, 144,675 B: 459 ms under strace) on every start, nothing compiled.
 ;; Kept as vs.main.build keeps a digest — only for an absolute path and a cache home the environment names
-;; (XDG_CACHE_HOME or HOME) — and only for a source of the vs tree itself, read by a front the launcher named
-;; (VS_FRONT): a scratch copy (`vs -e`'s e.vs, a run's copy under TMPDIR) has a new path every run, and one kept file
-;; a run would only grow the cache. Otherwise the answer is read, as before.
+;; (XDG_CACHE_HOME or HOME), read by a front the launcher named (VS_FRONT) — for a source of the vs tree and for a
+;; library's source anywhere else, but never a scratch copy (`vs -e`'s e.vs, a run's copy under TMPDIR or /tmp): it
+;; has a new path every run, and one kept file a run would only grow the cache. Otherwise the answer is read, as
+;; before. MEASURED before (2026-12-19 4:31 PM ET, usermanager's second launch, its link reused): its libraries' 143
+;; sources lie outside the vs tree, and the front spent its first 13 s re-reading their requires
 (defn- requires-kept-file [ctx a]
   (let [home (or (env ctx "XDG_CACHE_HOME") (when-let [h (env ctx "HOME")] (str h "/.cache")))
-        v (:vsroot ctx)]
+        tmp (let [t (env ctx "TMPDIR")] (if (and t (str/starts-with? t "/")) (str (str/replace t #"/+$" "") "/") "/tmp/"))]
     (when (and home (str/starts-with? home "/") (env ctx "VS_FRONT")
-               (str/starts-with? v "/") (str/starts-with? a (str v "/")))
+               (str/starts-with? a "/") (not (str/starts-with? a tmp)) (not (str/starts-with? a "/tmp/")))
       (str home "/vs/req/" (str/replace a #"/" "%")))))
 
 (defn- front-sig

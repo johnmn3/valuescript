@@ -40,6 +40,9 @@
 ;; only place a class's supers or methods change
 (def -chains (atom {}))
 (def -methods (atom {}))
+;; a class's linearization as a set, for subclass? (and so every instance? of a class): computed once per class, emptied
+;; with -chains
+(def -isa (atom {}))
 ;; THE CALL CACHE (lane D2, 2026-11-23): {class {method {argument-count fn}}}, a registered method's fn once a call of
 ;; that count has run through -call-method (its arity proven) — read by `invoke`'s fixed arities with three map reads
 ;; and called with the arguments as they came: no "<class>#<method>" key string, no argument vector, no apply. Before
@@ -237,6 +240,7 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
                              :methods (merge (get old :methods) (get info :methods))
                              :interfaces (vec (distinct (concat (get old :interfaces) (get info :interfaces))))))))))
   (reset! -chains {})
+  (reset! -isa {})
   (reset! -methods {})
   (reset! -calls {})
   {:vs-type "java.lang.Class" :name fqcn})
@@ -445,12 +449,16 @@ J.IllegalAccessError J.IncompatibleClassChangeError -"])
 (defn subclass?
   "is class `child` (an fqcn) `parent` (an fqcn) or one of its subclasses / implementors"
   [parent child]
+  ;; one set lookup: the class's linearization kept as a set (-isa). MEASURED before (2026-12-19 5:13 PM ET,
+  ;; usermanager's reused launch, gdb samples of the program's load): instaparse building its grammar spent its time in
+  ;; cohost.core/deref -> (instance? clojure.lang.IDeref x) -> this walk of the class's supers, a seq step each
   (if (= parent child)
     true
-    (loop [cs (linearize child)]
-      (cond (empty? cs) false
-            (= (first cs) parent) true
-            :else (recur (rest cs))))))
+    (let [hit (get (deref -isa) child)
+          isa (if (nil? hit)
+                (let [s (set (linearize child))] (swap! -isa assoc child s) s)
+                hit)]
+      (contains? isa parent))))
 
 ;; the catch dispatch's view of the registry (UP1 A3): core.vs `prog-h-catch?` asks it whether a thrown throwable's
 ;; class is a clause's class or a subclass, past vs.core's own table of the JDK's throwables — the classes the shims

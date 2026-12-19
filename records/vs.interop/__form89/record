@@ -1,10 +1,11 @@
 vs-record 1
 name vs.interop/__form89
 source src/vs/interop.vs
-span sha256:23e7c84abc0ab27104b5964a6691d377fc3ad267c0b8985dac06a41cee79034a 95
-module meta meta.wasm sha256:0f7c8770dd34741ef79ff1a7375d77b609b66aa97797bf9ddecb4f3b60ee5273 480 kind=0
-leaf meta 0 "vs.interop/-pm-append"
-leaf meta 1 "make-fn-value"
-leaf meta 2 "vs.core/rt-var-set!"
+span sha256:0bca2b499ed6d1c7cf3c35add5c3541704a6d97b80399cc4f6fd5acfb91d74dd 44
+module meta meta.wasm sha256:89dac6ee230560c4e401e70970e4f943ca72af8f6113f36c4da16f9d26ae547e 495 kind=0
+leaf meta 0 " vs-str-object"
+leaf meta 1 "vs.interop/-str1"
+leaf meta 2 "make-fn-value"
+leaf meta 3 "vs.core/rt-var-set!"
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

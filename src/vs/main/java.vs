@@ -724,19 +724,32 @@
   (c/memo ctx [:vs-files d] (fn [] (vs-files-under* ctx d))))
 
 (defn- vs-files-under*
+  "The walk under `vs-files-under`: each entry's type read from the listing (fs/list-entries), so a directory and a
+   file are told apart without a stat; a link or an unknown type is stat'ed as before. MEASURED before (2026-12-19
+   4:00 PM ET, THE INCREMENTAL RUN's second launch of a two-line program, VS_COMPOSE_TRACE): java-libs of its one
+   library took 1,509 ms, the walks of the Java root's trees (~650 entries, two stats each) among it"
   [ctx d]
-  (let [names (fs/list-names (fs/absolute (:pwd ctx) d))]
-    (vec (mapcat (fn [nm]
+  (let [es (fs/list-entries (fs/absolute (:pwd ctx) d))]
+    (vec (mapcat (fn [[nm ty]]
                    (let [p (str d "/" nm)]
-                     (cond (c/directory? ctx p) (vs-files-under* ctx p)
+                     (cond (= ty 3) (vs-files-under* ctx p)
+                           (= ty 4) (if (str/ends-with? nm ".vs") [p] [])
+                           (c/directory? ctx p) (vs-files-under* ctx p)
                            (and (str/ends-with? nm ".vs") (c/file? ctx p)) [p]
                            :else [])))
-                 names))))
+                 es))))
 
 (defn- ns-name-line
   "The namespace a file's first `(ns NAME` line names (sed's `s/^[ \\t]*(ns[ \\t]\\{1,\\}\\([^ \\t()]*\\).*/\\1/p`), or nil."
   [src]
   (some (fn [l] (when-let [m (re-find #"^[ \t]*\(ns[ \t]+([^ \t()]*)" l)] (nth m 1))) (rd/source-lines src)))
+
+(defn- registers?
+  "Does the file `f` register a class (its text holds `register-class!`)? Kept on disk per file (c/disk-lines: its path
+   and stat signature), so shim-trees reads a file of the Java root's other trees (edit/, repl/, veil/, … ~110 files,
+   none registering) once, not on every launch."
+  [ctx f]
+  (= ["1"] (c/disk-lines ctx "regany-v1" f (fn [] [(if (neg? (.indexOf (text ctx f) "register-class!")) "0" "1")]))))
 
 (defn- shim-trees
   "The trees under the Java root `root` that rule (4) reads for registering files: a directory, but vs/, holding a
@@ -749,7 +762,7 @@
   (c/memo ctx [:shim-trees root]
           (fn []
             (vec (filter (fn [d] (and (not= "vs" (fs/basename d))
-                                      (some (fn [f] (not (neg? (.indexOf (text ctx f) "register-class!")))) (vs-files-under ctx d))))
+                                      (some (fn [f] (registers? ctx f)) (vs-files-under ctx d))))
                          (fs/glob-dirs (:pwd ctx) root ""))))))
 
 (defn java-libs

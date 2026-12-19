@@ -1,11 +1,8 @@
 vs-record 1
 name vs.interop/__form88
 source src/vs/interop.vs
-span sha256:0bca2b499ed6d1c7cf3c35add5c3541704a6d97b80399cc4f6fd5acfb91d74dd 44
-module meta meta.wasm sha256:89dac6ee230560c4e401e70970e4f943ca72af8f6113f36c4da16f9d26ae547e 495 kind=0
-leaf meta 0 " vs-str-object"
-leaf meta 1 "vs.interop/-str1"
-leaf meta 2 "make-fn-value"
-leaf meta 3 "vs.core/rt-var-set!"
+span sha256:aafb3a8b5242055accbb278d3f753a17525c84f3bb15c3a46f1d3f7e670eeab9 28
+module meta meta.wasm sha256:e2c98c0cf17dcb082fabccde54929bc951fa4f6e5ba442a9b4c0c5d29c7f66ba 433 kind=0
+leaf meta 0 "vs.core/prog-h-pr-install!"
 layout value
-minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db cutoff=84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f,5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

@@ -2,7 +2,7 @@ vs-record 1
 name vs.interop/instance-of?
 source src/vs/interop.vs
 span sha256:e8c884ede136ab1b15de7f8b1e93ceacead1e06fcb2cb110af1c02d9a6ab5ae9 265
-module fn fn.wasm sha256:d1e799eb75ea16d3c083ebcaaf2f2037d3c22b8012f416f43bdb67b6a48b3984 1379 kind=1 arity=66
+module fn fn.wasm sha256:656644c4f0c93974f194636499f2b639ec654eb335a64ea9c357152298fd32c6 1508 kind=1 arity=66
 leaf fn 0 "map?"
 leaf fn 1 "\x02:vs-type"
 leaf fn 2 "get"
@@ -10,12 +10,19 @@ leaf fn 3 "java.lang.Class"
 leaf fn 4 "values-equal"
 leaf fn 5 "\x02:name"
 leaf fn 6 "vs.interop/class-name-of"
-leaf fn 7 "vs.interop/linearize"
-leaf fn 8 "empty?"
-leaf fn 9 "first"
-leaf fn 10 "rest"
+leaf fn 7 "vs.interop/-isa"
+leaf fn 8 "lookup-value"
+leaf fn 9 "deref"
+leaf fn 10 "vs.interop/linearize"
+leaf fn 11 "set"
+leaf fn 12 "vs.core/rt-win-open"
+leaf fn 13 "vs.core/rt-win-q1"
+leaf fn 14 "vs.core/rt-win-q2"
+leaf fn 15 "assoc"
+leaf fn 16 "vs.core/prog-h-state-swap-stmt4"
+leaf fn 17 "contains?"
 cost v1 resources=blocks axioms=sha256:40ad3f356f1ecfdb3c6b4ce4630f1291c35e074edcb93ad026e799bab24e4103
 cost cir [0 :defn "vs.interop/instance-of?" ["c" "x"] [1 :let "want" [2 :if [3 :call "vs.interop/class?*" [4 :var "c"]] [5 :any "no-axiom get"] [6 :var "c"]] [7 :let "have" [8 :call "vs.interop/class-name-of" [9 :var "x"]] [10 :if [11 :any "no-axiom nil?"] [12 :const :other] [13 :call "vs.interop/subclass?" [14 :var "want"] [15 :var "have"]]]]]]
 cost none :callee 3
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

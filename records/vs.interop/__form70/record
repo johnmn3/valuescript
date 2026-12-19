@@ -1,11 +1,10 @@
 vs-record 1
 name vs.interop/__form70
 source src/vs/interop.vs
-span sha256:9ca0c8281571f49d234c9f3e3a32542762d8a70bc84cc1ff0e549831f1f3cbfe 199
-module meta meta.wasm sha256:a357a1df274e0c5caeeedc4dfafea9123740e0191d69e547ea528d63fed164b6 577 kind=0
-leaf meta 0 " vs-jinvokev"
-leaf meta 1 "clo-d5da09c09ee5e2d6"
+span sha256:38b87970a9f41f55f786f61d60a1aa1682198c0b07a2093b3820b694694805d3 79
+module meta meta.wasm sha256:90b4ecef7bc2d5f9fed1adcf963470c9f08c492fc6eb6e41aa457419bea9cb8a 535 kind=0
+leaf meta 0 " vs-jinvoke3"
+leaf meta 1 "clo-90cf661687836d1a"
 leaf meta 2 "vs.core/rt-var-set!"
-inline vs.interop/-iface-method
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

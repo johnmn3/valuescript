@@ -649,7 +649,9 @@
              pre (let [s (str/join pieces)]
                    (str (loop [s s] (if (str/ends-with? s "\n") (recur (.slice s 0 (dec (.-length s)))) s)) "\n"))
              d (str (tmpdir ctx) "/vs1-prelude-" (.slice (sha256-hex pre) 0 16))
-             pmap (loop [n 1 out [] ps (concat (when shp [["<eve shapes>" (fs/newlines (or (fs/read-text shp) ""))]])
+             ;; the prelude's line map is written with it, so only a writing compose counts its lines (THE INCREMENTAL
+             ;; RUN composes without writing, on every launch: fs/newlines over every library and the stream's shapes)
+             pmap (when write? (loop [n 1 out [] ps (concat (when shp [["<eve shapes>" (fs/newlines (or (fs/read-text shp) ""))]])
                                                (when carry [["<carried resources>" (fs/newlines carry)]])
                                                (when names-test [["src/vs/kernel/wasm/vs1_clojure_test.vs" (fs/newlines (or (c/read-source ctx ctest) ""))]])
                                                (map (fn [l] [(if (str/starts-with? l (str v "/")) (.slice l (inc (.-length v)) (.-length l)) l)
@@ -657,7 +659,7 @@
                                                     libs))]
                     (if (empty? ps)
                       (str/join (if (or (not= data "") rstart nsuser) (conj out (str n "\t<prelude>\n")) out))
-                      (let [[label k] (first ps)] (recur (+ n k) (conj out (str n "\t" label "\n")) (rest ps)))))]
+                      (let [[label k] (first ps)] (recur (+ n k) (conj out (str n "\t" label "\n")) (rest ps))))))]
          (when write?
            (fs/mkdirs d)
            (when-not (fs/file? (str d "/pre.vs")) (fs/write-file (str d "/pre.vs") pre))

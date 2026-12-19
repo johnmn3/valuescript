@@ -1,11 +1,11 @@
 vs-record 1
 name vs.interop/__form72
 source src/vs/interop.vs
-span sha256:70e7125f037d45c9e9a4228a2ffe949325afe255e072cc3f2860f20da2a698c3 102
-module meta meta.wasm sha256:617de0a0034debd27d8181968c49e4ec1dfcecdc8fadd0947dd9902dca4b409f 532 kind=0
-leaf meta 0 " vs-jmap?"
-leaf meta 1 "clo-e5a2efa681a5003d"
+span sha256:3bd491c14203ab178e8091d2906281902deac0cd99f38e1ba548acfb09263a2d 90
+module meta meta.wasm sha256:1b835a62ebca04242510aed8b65a684b8676dcbe9859603422556c81c93707c6 538 kind=0
+leaf meta 0 " vs-implements?"
+leaf meta 1 "clo-f66aa7bed540713c"
 leaf meta 2 "vs.core/rt-var-set!"
 inline vs.interop/subclass?
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b

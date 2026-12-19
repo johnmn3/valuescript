@@ -186,7 +186,10 @@
             _ (when-not (= raw (fs/read-text (str lay "/" logical))) (fs/write-file (str lay "/" logical) raw))
             _ (doseq [l libs] (when-not (= (:text l) (fs/read-text (str lay "/" (:logical l)))) (fs/write-file (str lay "/" (:logical l)) (:text l))))
             part (fn [] (ses/partition-set rec lay (conj (vec (remove (fn [n] (= n nsn)) lib-ns)) nsn) rd true (or long-overflow "wrap")))
-            p0 (part)
+            ;; A PROGRAM NO SESSION HOLDS (below): its records are not read — the whole compile links it from source
+            unfit (str rd "/session.unfit")
+            unfit? (fs/file? unfit)
+            p0 (when-not unfit? (part))
             spans (set (keep (fn [n] (when-let [s (:span (:record (get (:infos p0) n)))] (.slice s (inc (.indexOf s ":")))))
                              (:fresh p0)))
             need? (or (seq (:stale p0))
@@ -214,9 +217,17 @@
                                               (or eve "-") " " (or (when eve (fs/stat-sig eve)) "-") "\n"
                                               (str/join "\n" (remove (fn [f] (ses/def-head f)) all-forms))))
                                 0 16)))
+            ;; a program compiled whole (session.unfit) is linked from its forms alone: its link is keyed by each form's
+            ;; content, the session image, the served stream and the front, and reused without its records read.
+            ;; MEASURED before (2026-12-19 4:28 PM ET, usermanager's third launch): 1,779 record files read, ~6 s
+            whole-key (fn [] (.slice (ses/sha (str "vs-run-linked-whole 1\n" key "\n" stem "\n"
+                                                   (str/join " " (map ses/sha all-forms)) "\n"
+                                                   (or (when-let [f (env ctx "VS_FRONT")] (fs/stat-sig (b/path ctx f))) "-") "\n"
+                                                   (or eve "-") " " (or (when eve (fs/stat-sig eve)) "-")))
+                                     0 16))
             linked (fn [k] (let [d (str rd "/linked-" k) tw (str d "/" stem ".threads.wasm")]
                              (when (and (pos? (or (fs/size tw) 0)) (pos? (or (fs/size (str tw ".tcb.json")) 0))) d)))
-            hit (linked (lkey-of p0))]
+            hit (linked (if unfit? (whole-key) (lkey-of p0)))]
         (if hit
           (mesh-exec ctx (str hit "/" stem ".threads.wasm") (str hit "/" stem ".threads.names") workers args capture
                      (fn [] (b/mesh-link-map (assoc ctx :map-records rec :map-vsroot lay) hit stem)))
@@ -228,12 +239,23 @@
             ;; image's key: another image is asked again. MEASURED before (2026-12-19 3:38 PM ET, usermanager, pair
             ;; 5cbb6b1ce857d283): its harvest ran out of the slab at load 231 of 289 (9 min), then the session compile ran
             ;; out at record 24,509 and the launch exited 1 — the whole compile serves it (4/4 probes, 29 min)
-            unfit (str rd "/session.unfit")
             slab? (fn [t] (str/includes? (or t "") "no memory left in the slab"))
-            hv (when (and need? files (not (fs/file? unfit))) (inc-harvest! ctx img key lay rec files p0 eve))
+            hv (when (and need? files (not unfit?)) (inc-harvest! ctx img key lay rec files p0 eve))
             _ (when (and (false? hv) (slab? (fs/read-text (str rd "/harvest.refused"))))
                 (fs/write-file unfit "the harvest's session ran out of the slab (harvest.refused)\n"))
-            p (if hv (part) p0)
+            keep-link! (fn [ldir]
+                         (fn [t stem]
+                           (doseq [o (or (fs/list-names rd) [])] (when (str/starts-with? o "linked-") (fs/rm-rf (str rd "/" o))))
+                           (let [tmp (str ldir ".tmp")]
+                             (fs/rm-rf tmp)
+                             (fs/mkdirs tmp)
+                             (doseq [n [(str stem ".threads.wasm") (str stem ".threads.wasm.tcb.json") (str stem ".threads.names")]]
+                               (when (fs/file? (str t "/" n)) (fs/copy-file (str t "/" n) (str tmp "/" n))))
+                             (fs/rename tmp ldir))))
+            whole! (fn [] (mesh-run ctx0 file workers args capture (keep-link! (str rd "/linked-" (whole-key)))))]
+        (if (fs/file? unfit)
+          (whole!)
+        (let [p (if hv (part) p0)
             defs (inc-defs p)
             bkey (bkey-of p)
             bundle (str rd "/bundle-" (.slice bkey 0 16) ".vsrb")
@@ -242,17 +264,7 @@
                 (let [tmp (str bundle ".tmp-" ((or (:now ctx) (fn [] 0))))]
                   (with-out-str (records/bundle lay rec tmp tmp defs {:templates (ses/builder-templates? img) :types (ses/builder-types? img) :type-limit (when (ses/builder-types? img) (ses/type-limit img))}))
                   (fs/rename tmp bundle)))
-            ldir (str rd "/linked-" (lkey-of p))
-            keep-link! (fn [t stem]
-                         (doseq [o (or (fs/list-names rd) [])] (when (str/starts-with? o "linked-") (fs/rm-rf (str rd "/" o))))
-                         (let [tmp (str ldir ".tmp")]
-                           (fs/rm-rf tmp)
-                           (fs/mkdirs tmp)
-                           (doseq [n [(str stem ".threads.wasm") (str stem ".threads.wasm.tcb.json") (str stem ".threads.names")]]
-                             (when (fs/file? (str t "/" n)) (fs/copy-file (str t "/" n) (str tmp "/" n))))
-                           (fs/rename tmp ldir)))]
-        (if (fs/file? unfit)
-          (mesh-run ctx0 file workers args capture keep-link!)
+            ldir (str rd "/linked-" (lkey-of p))]
         (with-scratch ctx "vs-run"
           (fn [t]
             (let [src (str t "/" logical)
@@ -271,14 +283,14 @@
                 ;; the session ran out of the slab: noted, and this launch compiles the program whole
                 (and (not= 0 (:exit c)) (slab? (:log c)))
                 (do (fs/write-file unfit "the compile's session ran out of the slab\n")
-                    (mesh-run ctx0 file workers args capture keep-link!))
+                    (whole!))
                 (not= 0 (:exit c)) (do (b/err! ctx (:log c)) {:exit (:exit c) :out ""})
                 (not (and (pos? (or (fs/size tw) 0)) (pos? (or (fs/size (str tw ".tcb.json")) 0))))
                 (do (b/err! ctx (:log c))
                     (die (str "vs: cannot run " file " multi-threaded: the build's mesh link wrote no threads module (its stderr above) — a defect, not a mode") 70))
-                :else (do (keep-link! t stem)
+                :else (do ((keep-link! ldir) t stem)
                           (mesh-exec ctx tw (str t "/" stem ".threads.names") workers args capture
-                                     (fn [] (b/mesh-link-map (assoc cctx :map-records rec :map-vsroot lay) t stem)))))))))))))))
+                                     (fn [] (b/mesh-link-map (assoc cctx :map-records rec :map-vsroot lay) t stem))))))))))))))))
 
 (defn- eval-text
   "`eval`'s program: the file's text with eval-render.vs's print of the last value"

@@ -1,11 +1,10 @@
 vs-record 1
 name vs.interop/__form80
 source src/vs/interop.vs
-span sha256:9c1e59fe1bbb42049f533941ca2ed12bb84d9da6b9f84462aa27ab5fe152d1d9 45
-module meta meta.wasm sha256:3209500449fcb8f1231c05ca70b993f18e1f4f762d6d58d99b1a871cbb7a81c5 496 kind=0
-leaf meta 0 " vs-line-seq"
-leaf meta 1 "vs.interop/line-seq"
-leaf meta 2 "make-fn-value"
-leaf meta 3 "vs.core/rt-var-set!"
+span sha256:4a3b5b4f35ac768eac8e077b23acef1b4caa55a05ba98699d5fd12277dd6cd54 349
+module meta meta.wasm sha256:8eb2ba6f8d93b13ad596d2d6cd95214534b3af00f17bde627162057a1f8319b7 481 kind=0
+leaf meta 0 "vs.interop/line-source"
+leaf meta 1 "make-fn-value"
+leaf meta 2 "vs.core/rt-var-set!"
 layout value
-minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f cutoff=5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
+minter 5cbb6b1ce857d283148185ff423941f5c7d04329ab052bce66487395d070923b
