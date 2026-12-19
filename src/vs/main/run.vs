@@ -78,20 +78,28 @@
 
 (defn- inc-harvest!
   "the program's changed and new definitions compiled and their records written into rec -> true; false when the
-   harvest session refused a form (the run session then compiles the file whole and reports it). Under
-   `--long-overflow throw` (the context's :long-overflow) the harvest session is launched in the mode — the word
-   `ovfthrow` among its launch words (build.vs ovf-words) — and each record written says so (`overflow throw`)"
-  [ctx img key lay rec logical nsf p]
+   harvest session refused a form (the run session then compiles the file whole and reports it). `files` [[logical
+   nsf] …] in load order: the program's libraries (THE INCREMENTAL RUN's :lib-pieces) and the program last; each is
+   loaded after its ns form, the earlier ones' fresh definitions installed first, and before them the served stream's
+   bundle `eve` (its eve.vsrb, or nil) as the compile installs it (build.vs compile-session). Under `--long-overflow
+   throw` (the context's :long-overflow) the harvest session is launched in the mode — the word `ovfthrow` among its
+   launch words (build.vs ovf-words) — and each record written says so (`overflow throw`)"
+  [ctx img key lay rec files p eve]
   (let [w (str (fs/dirname rec) "/work")]
     (fs/rm-rf w)
     (fs/mkdirs w)
     (try
       (with-out-str (records/bundle lay rec (str w "/bundle.vsrb") (str w "/bundle.vsrb") (inc-defs p) {:templates (ses/builder-templates? img) :types (ses/builder-types? img) :type-limit (when (ses/builder-types? img) (ses/type-limit img))}))
-      (fs/copy-file (str lay "/" logical) (str w "/" logical))
+      (doseq [[logical _] files] (fs/copy-file (str lay "/" logical) (str w "/" logical)))
       (let [ovf (b/ovf-words ctx)
-            [stream mapping reqs] (ses/harvest-requests [[logical nsf logical]])
+            [stream mapping reqs] (ses/harvest-requests (mapv (fn [[logical nsf]] [logical nsf logical]) files))
+            ;; the served stream's bundle first (id 0), as the compile's session installs it ahead of the program's
+            [stream reqs] (if (and eve (fs/copy-file eve (str w "/eve.vsrb")))
+                            [(str (ses/request "inst" 0 "eve.vsrb") stream) (into [["inst" 0]] reqs)]
+                            [stream reqs])
             r (inc-session! ctx img w (into ["macros" "library"] ovf) stream)
-            {:keys [rows missing]} (ses/answer-rows (or (:out r) "") reqs)]
+            {:keys [rows missing]} (ses/answer-rows (or (:out r) "") reqs)
+            rows (if (= ["inst" 0] (first reqs)) (vec (rest rows)) rows)]
         (if (or missing (seq (ses/e-rows (vec (apply concat rows)))))
           false
           (do (fs/write-file (str w "/harvest.rows") (str (str/join "\n" (apply concat (rest rows))) "\n"))
@@ -105,9 +113,11 @@
 
 (defn- run-incremental
   "THE INCREMENTAL RUN of `file` (above) -> {:exit :out}, or nil when it does not serve this run (no session image, a
-   file that is not .vs, a program that composes libraries or a prelude in front of it, VS_RUN_SESSION=0): the caller
-   runs it whole. A prelude is what the whole compile links ahead of the file (build.vs compose's :pre): clojure.test's
+   file that is not .vs, a program whose prelude is more than its libraries, VS_RUN_SESSION=0): the caller runs it
+   whole. A prelude is what the whole compile links ahead of the file (build.vs compose's :pre): clojure.test's
    runtime (src/vs/kernel/wasm/vs1_clojure_test.vs, for a file that names clojure.test), carried data, eve's shapes.
+   A prelude of libraries alone (compose :lib-pieces) is served: each library's definitions are records of the
+   program's tree, harvested in load order before the program's, and installed with them (2026-12-19).
    THE SESSION's harvest and compile here read the file alone, so a served run of such a file lost them. MEASURED
    before (2026-12-12 8:38-8:43 PM ET, pair 3d8cfced6b2864da): `vs run test/vs/c2_assoc3_test.vs` and a probe file
    whose first deftest is (is (= 1 1)) each read `RUN-TRIP form 1 report-pass!` (exit 1) — report-pass! is the runtime's —
@@ -115,15 +125,31 @@
    2 passed."
   [ctx file workers args capture]
   (let [img (b/session-image ctx)
-        abs (fs/abs-file (:pwd ctx) file)]
-    (when (and img (str/ends-with? abs ".vs") (not= "0" (env ctx "VS_RUN_SESSION"))
-               (fs/file? (b/path ctx img)) (fs/file? abs)
-               (let [cm (b/compose ctx abs false)] (and (empty? (:libs cm)) (nil? (:pre cm)))))
+        abs (fs/abs-file (:pwd ctx) file)
+        ;; the compile's own decision (build.vs served-ctx, as compile-here makes it): the libraries the served stream
+        ;; carries leave the composed chain, and its bundle is installed instead. MEASURED before (2026-12-19 7:30 AM ET,
+        ;; a two-line program requiring one library): composed without it, the chain held 165 libraries — the Java
+        ;; prelude and clojure.lang the stream serves — and the harvest session compiled them all, 28 min, unfinished
+        ctx (if (and img (str/ends-with? abs ".vs") (fs/file? abs)) (b/served-ctx ctx abs) ctx)
+        cm (when (and img (str/ends-with? abs ".vs") (not= "0" (env ctx "VS_RUN_SESSION"))
+                      (fs/file? (b/path ctx img)) (fs/file? abs))
+             (b/compose ctx abs false))
+        eve (let [u (env ctx "VS_EVE_STREAM_USE")] (when (and u (pos? (or (fs/size (str u "/eve.vsrb")) 0))) (str u "/eve.vsrb")))]
+    ;; no prelude, or one of libraries alone (and the stream's shapes): :lib-pieces, empty when no library is left
+    (when (and cm (or (nil? (:pre cm)) (some? (:lib-pieces cm))))
       (let [img (b/path ctx img)
+            ;; the program's libraries (build.vs compose :lib-pieces), each kept in the records tree as its own
+            ;; source: the prelude's piece for it, under its path with `/` spelled `%` — so a library's definitions are
+            ;; records of this run's tree, reused by their spans as the program's own are
+            libs (mapv (fn [[l text]] (let [fs0 (ses/split-forms text)]
+                                         {:logical (str "lib" (str/replace l "/" "%")) :text text
+                                          :nsf (ses/ns-form fs0) :forms fs0}))
+                       (:lib-pieces cm))
             raw (or (fs/read-text abs) "")
             forms (ses/split-forms raw)
             nsf0 (ses/ns-form forms)
             nsn (or (inc-ns-name nsf0) "user")
+            lib-ns (vec (distinct (keep (fn [l] (inc-ns-name (:nsf l))) libs)))
             nsf (or nsf0 "(ns user)")
             ;; THE OVERFLOW MODE (build.vs ovf-words): a `--long-overflow throw` program's records live in a tree
             ;; of their own (the mode joins the key's hashed text; nothing for the default, so its key is what it
@@ -138,12 +164,16 @@
             _ (fs/mkdirs lay)
             _ (fs/mkdirs rec)
             _ (when-not (= raw (fs/read-text (str lay "/" logical))) (fs/write-file (str lay "/" logical) raw))
-            part (fn [] (ses/partition-set rec lay [nsn] rd true (or long-overflow "wrap")))
+            _ (doseq [l libs] (when-not (= (:text l) (fs/read-text (str lay "/" (:logical l)))) (fs/write-file (str lay "/" (:logical l)) (:text l))))
+            part (fn [] (ses/partition-set rec lay (conj (vec (remove (fn [n] (= n nsn)) lib-ns)) nsn) rd true (or long-overflow "wrap")))
             p0 (part)
             spans (set (keep (fn [n] (when-let [s (:span (:record (get (:infos p0) n)))] (.slice s (inc (.indexOf s ":")))))
                              (:fresh p0)))
-            need? (or (seq (:stale p0)) (some (fn [f] (and (ses/def-head f) (not (contains? spans (ses/sha f))))) forms))
-            p (if (and need? (inc-harvest! ctx img key lay rec logical nsf p0)) (part) p0)
+            need? (or (seq (:stale p0))
+                      (some (fn [f] (and (ses/def-head f) (not (contains? spans (ses/sha f))))) (concat (mapcat :forms libs) forms)))
+            ;; a library without an ns form would load in its predecessor's namespace: the whole harvest is refused
+            files (when (every? :nsf libs) (conj (mapv (fn [l] [(:logical l) (:nsf l)]) libs) [logical nsf]))
+            p (if (and need? files (inc-harvest! ctx img key lay rec files p0 eve)) (part) p0)
             defs (inc-defs p)
             bkey (ses/bundle-key "vs-run-incremental 1" (:infos p) defs (ses/builder-types? img)
                                           (when (ses/builder-types? img) (ses/type-limit img)))
