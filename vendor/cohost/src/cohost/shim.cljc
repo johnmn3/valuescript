@@ -1322,18 +1322,21 @@
 ;; seam identity (unit 3): when either side is an Eve-backed stand-in,
 ;; equiv is the value layer's contract (canonical forms equal); every
 ;; other value keeps the host's own answer
-;; K6: nil, a number, a string or a keyword on the left is no host object and no symbol, so lg-own answers absent and
-;; the answer is (= a b) — taken first, before the two adapter lookups (plain-symbol) and lg-own's predicates.
-;; MEASURED before (2026-12-19, gdb samples of the front composing usermanager, 284 s): cohost.core/= in 19 of 60
-;; samples, its time in plain-symbol's capability lookups and lg-own
-(def Util-equiv #?(:lg (fn [a b] (if (or (nil? a) (number? a) (string? a) (keyword? a))
-                                   (= a b)
-                                   (let [a (host/plain-symbol a) b (host/plain-symbol b) r (lg-own a "equals" [b])]
-                                     (if (identical? r absent) (= a b) (boolean r)))))
-                   :default (fn [a b] (if (or (memory/eve-value? a) (memory/eve-value? b)
-                                              (memory/eve-backed? a) (memory/eve-backed? b))
-                                         (memory/equiv a b)
-                                         (= a b)))))
+;; K6: two sides each nil, a number, a string or a keyword are neither an Eve stand-in (eve-value?: a map, which may
+;; wrap a scalar root) nor an Eve collection (eve-backed?), so the answer is (= a b), taken before eve-value? and
+;; eve-backed? (two map reads and the hosting atom's lookup each). MEASURED before (2026-12-19, gdb samples of the
+;; front composing usermanager, 284 s before its compile session started): cohost.core/= in 19 of 60 samples; its
+;; record (records/%01vacohost.core/%3d) inlines this :default arm — map?, :cohost/kind, cohost.memory/hosting by
+;; lookup-value, deref — for every comparison
+(def Util-equiv #?(:lg (fn [a b] (let [a (host/plain-symbol a) b (host/plain-symbol b) r (lg-own a "equals" [b])]
+                                   (if (identical? r absent) (= a b) (boolean r))))
+                   :default (fn [a b] (if (and (or (nil? a) (number? a) (string? a) (keyword? a))
+                                               (or (nil? b) (number? b) (string? b) (keyword? b)))
+                                        (= a b)
+                                        (if (or (memory/eve-value? a) (memory/eve-value? b)
+                                                (memory/eve-backed? a) (memory/eve-backed? b))
+                                          (memory/equiv a b)
+                                          (= a b))))))
 (def Util-equals Util-equiv)
 ;; seam compare (unit 4): an Eve-backed side compares by the
 ;; layer's canonical forms; Eve's types implement no Comparable

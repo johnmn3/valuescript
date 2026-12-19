@@ -1,30 +1,33 @@
 vs-record 1
 name cohost.shim/Util-equiv
 source vendor/cohost/src/cohost/shim.cljc
-span sha256:907dae4e7cb49cf49ffd7ea60b2618207e4242fe30497e3dd0b7105005ea447f 629
+span sha256:510e78ea3adfa3dd6a4ab2da46adbf5f1a22655eed882135f2a6241d83d47f3a 745
 module meta meta.wasm sha256:29d06e1e7888a389e800d4e84d0e66d7ede74409c4ad4c60ca0f46adb9410b32 490 kind=0
-module fn fn.wasm sha256:41d9562d50157a81e12cf71f1a871b131109557314753d03a34a69be46462911 1722 kind=1 arity=66
+module fn fn.wasm sha256:1c6e607a5611d29e03c7c6660686394746db4a587f7145e2b68797fdd3bf6945 2634 kind=1 arity=66
 leaf meta 0 "cohost.shim/Util-equiv"
 leaf meta 1 "vs.core/rt-var-of-fn"
 leaf meta 2 "vs.core/prog-h-def-var!"
-leaf fn 0 "map?"
-leaf fn 1 "\x02:cohost.memory/root"
-leaf fn 2 "\x02:cohost/kind"
-leaf fn 3 "vs.core/rt-get-door"
-leaf fn 4 "vs.core/prog--get--2"
-leaf fn 5 "identical?"
-leaf fn 6 "cohost.memory/hosting"
-leaf fn 7 "lookup-value"
-leaf fn 8 "deref"
-leaf fn 9 "\x02:value?"
-leaf fn 10 "boolean"
-leaf fn 11 "cohost.memory/canonical-form-of"
-leaf fn 12 "vs.core/num-equals"
+leaf fn 0 "number?"
+leaf fn 1 "string?"
+leaf fn 2 "keyword?"
+leaf fn 3 "vs.core/num-equals"
+leaf fn 4 "map?"
+leaf fn 5 "\x02:cohost.memory/root"
+leaf fn 6 "\x02:cohost/kind"
+leaf fn 7 "vs.core/rt-get-door"
+leaf fn 8 "vs.core/prog--get--2"
+leaf fn 9 "identical?"
+leaf fn 10 "cohost.memory/hosting"
+leaf fn 11 "lookup-value"
+leaf fn 12 "deref"
+leaf fn 13 "\x02:value?"
+leaf fn 14 "boolean"
+leaf fn 15 "cohost.memory/canonical-form-of"
 inline cohost.memory/equiv
 inline cohost.memory/eve-backed?
 inline cohost.memory/eve-value?
 cost v1 resources=blocks axioms=sha256:2b98e4ec2fac63cbb0aaa1c27fefe99cee21a4e8a2555d3d98156da3f70e7333
-cost cir [0 :defn "cohost.shim/Util-equiv" ["a" "b"] [1 :if [2 :let "or__0" [3 :call "cohost.memory/eve-value?" [4 :var "a"]] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :let "or__1" [9 :call "cohost.memory/eve-value?" [10 :var "b"]] [11 :if [12 :var "or__1"] [13 :var "or__1"] [14 :let "or__2" [15 :call "cohost.memory/eve-backed?" [16 :var "a"]] [17 :if [18 :var "or__2"] [19 :var "or__2"] [20 :call "cohost.memory/eve-backed?" [21 :var "b"]]]]]]]] [22 :call "cohost.memory/equiv" [23 :var "a"] [24 :var "b"]] [25 :any "no-axiom vs.core/num-equals"]]]
-cost none :callee 3
+cost cir [0 :defn "cohost.shim/Util-equiv" ["a" "b"] [1 :if [2 :let "and__0" [3 :let "or__0" [4 :any "no-axiom nil?"] [5 :if [6 :var "or__0"] [7 :var "or__0"] [8 :let "or__1" [9 :any "no-axiom number?"] [10 :if [11 :var "or__1"] [12 :var "or__1"] [13 :let "or__2" [14 :any "no-axiom string?"] [15 :if [16 :var "or__2"] [17 :var "or__2"] [18 :any "no-axiom keyword?"]]]]]]] [19 :if [20 :var "and__0"] [21 :let "or__0'1" [22 :any "no-axiom nil?"] [23 :if [24 :var "or__0'1"] [25 :var "or__0'1"] [26 :let "or__1'1" [27 :any "no-axiom number?"] [28 :if [29 :var "or__1'1"] [30 :var "or__1'1"] [31 :let "or__2'1" [32 :any "no-axiom string?"] [33 :if [34 :var "or__2'1"] [35 :var "or__2'1"] [36 :any "no-axiom keyword?"]]]]]]] [37 :var "and__0"]]] [38 :any "no-axiom vs.core/num-equals"] [39 :if [40 :let "or__0'2" [41 :call "cohost.memory/eve-value?" [42 :var "a"]] [43 :if [44 :var "or__0'2"] [45 :var "or__0'2"] [46 :let "or__1'2" [47 :call "cohost.memory/eve-value?" [48 :var "b"]] [49 :if [50 :var "or__1'2"] [51 :var "or__1'2"] [52 :let "or__2'2" [53 :call "cohost.memory/eve-backed?" [54 :var "a"]] [55 :if [56 :var "or__2'2"] [57 :var "or__2'2"] [58 :call "cohost.memory/eve-backed?" [59 :var "b"]]]]]]]] [60 :call "cohost.memory/equiv" [61 :var "a"] [62 :var "b"]] [63 :any "no-axiom vs.core/num-equals"]]]]
+cost none :any 4
 layout value
 minter 49864fb6c9476cf40e5c34091407ff552d1e7590fb35e862086a82966836c2db
