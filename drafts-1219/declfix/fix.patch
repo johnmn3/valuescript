@@ -1,0 +1,32 @@
+--- declfix/analyzer.orig	2026-12-19 13:52:46.189671080 +0000
++++ declfix/analyzer.vs	2026-12-19 13:52:53.792321954 +0000
+@@ -2044,7 +2044,15 @@
+             _sg (if (user-def-meta? ns) (cost-sigma-note! qualified cert) nil)   ;; U7 §7 Q1: a σ bound meters the module
+             vm (if (user-def-meta? ns) (cost-meta-with-cert (def-var-meta-form name-sym docstring ns dmeta declared?) cert name-sym) nil)
+             _rc (cost-record-note! qualified dnode init ns cert)   ;; U7 §3 step 6: a minting session's record certificate, every namespace
+-            _cp (caps-record-note! qualified)]   ;; U4 2.3: a minting session's caps lines for the same record
++            _cp (caps-record-note! qualified)   ;; U4 2.3: a minting session's caps lines for the same record
++            ;; THE DECLARED DEF, eager: a def with no metadata of its own, after a declare of this unit, resets the
++            ;; var's metadata as Clojure's def does — the declare's {:declared true} is not the def's. nil, which
++            ;; core.vs prog-h-var-meta fills from the var's name when it is read. MEASURED before (pair
++            ;; dde1b3739bf83862, test/vs/pkt_declared_def_test.vs): `(declare x) (def x 7)` left
++            ;; `(:declared (meta (var x)))` true — the statement was prog-h-def-var!, which leaves the map alone —
++            ;; while `(def x "doc" 7)` and a defn, whose statements store their own map, cleared it
++            undecl? (and (nil? vm) (not declared?) (user-def-meta? ns)
++                         (vs.analyzer-scope/nsc-defs-has? ns (str "--vs-declared/" name)))]
+         (def-declared-mark!
+         (if (or (not (user-def-meta? ns)) (not (nil? lazy)))
+           dnode
+@@ -2063,10 +2071,10 @@
+             (form-vec (vs.analyzer/reader-accum-push
+                         (let [a (vs.analyzer/reader-accum-push (vs.analyzer/reader-accum-new) dnode)]
+                           (if _ld (vs.analyzer/reader-accum-push a (vs-analyze name-sym scope ns opts1)) a))
+-                        (vs-analyze (if vm
++                        (vs-analyze (if (or vm undecl?)
+                                       (vs.analyzer/make-list (accumulator-3 (vs.reader-host/sym "prog-h-def-meta!" "vs.core")
+                                                                 (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "var") name-sym))
+-                                                                vm))
++                                                                (if vm vm (vs.analyzer/reader-symbol "nil"))))
+                                       (vs.analyzer/make-list (accumulator-2 (vs.reader-host/sym "prog-h-def-var!" "vs.core")
+                                                                 (vs.analyzer/make-list (accumulator-2 (vs.analyzer/reader-symbol "var") name-sym)))))
+                                     scope ns opts1)))))
