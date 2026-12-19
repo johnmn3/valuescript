@@ -17755,11 +17755,81 @@
   (let [names (make-vector (loop [i 2 acc (reader-accum-new)]
                              (if (< i (form-count f)) (recur (+ i 1) (h8-vec-names (form-nth f i) acc)) acc)))]
     (or (h8-has? names "count") (h8-has? names "conj") (h8-has? names "assoc"))))
-;; the site's test: conj's var holds the fn the site read, and each outer local the long values read is a fixed-width
-;; integer (int?: (long g) is then g itself)
-(defn zl-guard [hd gs fast fallback ns]
+;; THE FIRST TEST (2026-12-19): the buffer is taken only by a run whose loop takes a trip. The site reads the loop's
+;; first test as the entry would run it — the body one form, (if T A B) or a cond whose first test is T, the first arm
+;; alone going round or the first arm alone the exit; T a comparison (< <= > >= = == not=, pos? neg? zero?) of long
+;; literals, outer locals, long arithmetic over those, and loop names begun at a literal or an outer local, each name
+;; as its init — and the guard runs it after the int? tests (its outer locals are among them, so it throws
+;; nothing and runs nothing). A run whose first test sends it to the exit takes the other arm: the loop as written,
+;; ZH's. A loop of another shape gets no site. MEASURED before (pair 79125d533fbccbd4, vs.cost.pin, n = 0): a loop
+;; answering its vector made 7 blocks through the buffer — the array 2, three of the site's frame, the empty vector 2
+;; — against the as-written bound's 13/2 that vs.cost certifies the definition by (it reads a site as its other arm,
+;; infer.vs zl-site-else); its map 7 against 9/2. A loop of no trips now makes the blocks it made as written.
+;; zl-ft-opnd: the operand as the entry reads it, nil when it cannot
+(defn zl-ft-opnd [x a bv G l2 ns]
+  (cond
+    (zl-long-lit? x) x
+    (zl-count? x a l2 ns) 0   ;; (count v): the accumulator begins empty
+    ;; long arithmetic over outer locals alone ((* 2 n), (quot n 2)): it reads no loop name, runs nothing, throws nothing
+    (form-list? x) (if (zh-mentions? x a) nil (if (zl-long? x G a l2 ns) x nil))
+    (reader-symbol? x)
+      (if (nil? (reader-symbol-ns x))
+        (let [nm (reader-symbol-name x) nv (form-count bv)]
+          (if (= nm a)
+            nil
+            (let [q (loop [q 0] (if (< q nv) (if (= (reader-symbol-name (form-nth bv q)) nm) q (recur (+ q 2))) -1))]
+              (if (< q 0)
+                (if (f1-local? G nm) x nil)
+                (let [init (form-nth bv (+ q 1))]
+                  (cond (zl-long-lit? init) init
+                        (reader-symbol? init) (if (if (nil? (reader-symbol-ns init)) (f1-local? G (reader-symbol-name init)) false) init nil)
+                        :else nil))))))
+        nil)
+    :else nil))
+(defn zl-ft-test [t a bv G l2 ns]
+  (cond
+    (not (form-list? t)) nil
+    (if (= (form-count t) 3)
+      (or (zh-core? t "<" l2 ns) (zh-core? t "<=" l2 ns) (zh-core? t ">" l2 ns) (zh-core? t ">=" l2 ns)
+          (zh-core? t "=" l2 ns) (zh-core? t "==" l2 ns) (zh-core? t "not=" l2 ns))
+      false)
+      (let [x (zl-ft-opnd (form-nth t 1) a bv G l2 ns) y (zl-ft-opnd (form-nth t 2) a bv G l2 ns)]
+        (if (nil? x) nil (if (nil? y) nil (zh-sp-l3 (form-nth t 0) x y))))
+    (if (= (form-count t) 2)
+      (or (zh-core? t "pos?" l2 ns) (zh-core? t "neg?" l2 ns) (zh-core? t "zero?" l2 ns))
+      false)
+      (let [x (zl-ft-opnd (form-nth t 1) a bv G l2 ns)]
+        (if (nil? x) nil (zh-sp-l2 (form-nth t 0) x)))
+    :else nil))
+;; the arms x holds at from, from + step, …: 0 none holds a recur, 1 each does, 2 some do
+(defn zl-ft-rest [x from step]
+  (let [n (form-count x)]
+    (loop [i from all true none true]
+      (if (< i n)
+        (if (zh-mentions? (form-nth x i) "recur") (recur (+ i step) all false) (recur (+ i step) false none))
+        (cond none 0 all 1 :else 2)))))
+;; the first test as the guard runs it: t where the first arm alone goes round, its negation where every other arm does
+;; and the first is the exit; nil where the first test does not tell a trip from none
+(defn zl-ft-arms [t ra rs]
+  (cond (nil? t) nil
+        (if ra (= rs 0) false) t
+        (if ra false (= rs 1)) (zh-sp-l4 (zh-sp-u "if") t false true)
+        :else nil))
+(defn zl-first-test [f a bv G l2 ns]
+  (if (= (form-count f) 3)
+    (let [x (form-nth f 2)]
+      (cond
+        (if (zh-core? x "if" l2 ns) (= (form-count x) 4) false)
+          (zl-ft-arms (zl-ft-test (form-nth x 1) a bv G l2 ns) (zh-mentions? (form-nth x 2) "recur") (zl-ft-rest x 3 1))
+        (if (zh-core? x "cond" l2 ns) (if (zl-cond-shape? x) (> (form-count x) 4) false) false)
+          (zl-ft-arms (zl-ft-test (form-nth x 1) a bv G l2 ns) (zh-mentions? (form-nth x 2) "recur") (zl-ft-rest x 4 2))
+        :else nil))
+    nil))
+;; the site's test: conj's var holds the fn the site read, each outer local the long values or the first test read is a
+;; fixed-width integer (int?: (long g) is then g itself), and the loop's first test sends it on a trip (ft)
+(defn zl-guard [hd gs ft fast fallback ns]
   (zh-cap! hd ns)
-  (let [tst (loop [i (- (form-count gs) 1) t (zh-var-check hd)]
+  (let [tst (loop [i (- (form-count gs) 1) t (zh-sp-l4 (zh-sp-u "if") (zh-var-check hd) ft false)]
               (if (>= i 0)
                 (recur (- i 1) (zh-sp-l4 (zh-sp-u "if") (zh-sp-l2 (zh-sym "int?") (zh-sp-u (form-nth gs i))) t false))
                 t))]
@@ -17809,17 +17879,18 @@
                          L
                          (recur (loop [i 0 L L] (if (< i (form-count bad)) (recur (+ i 1) (zl-without L (form-nth bad i))) L))))))
                 kind (zl-kind bv j)
-                hd (if (zl-body-ok? f 2 a j bv L0 l2 ns) (zl-conj-head f kind a l2 ns) nil)]
+                ft (zl-first-test f a bv G l2 ns)   ;; THE FIRST TEST (above zl-guard); none, no site
+                hd (if (nil? ft) nil (if (zl-body-ok? f 2 a j bv L0 l2 ns) (zl-conj-head f kind a l2 ns) nil))]
             (if (nil? hd)
               nil
               (let [d (zl-s a "d") ln (zl-s a "n") cap (zl-s a "c")
                     b0 (zl-s a "b") d0 (zl-s a "d0")
                     cx (make-vector (accumulator-7 a j b0 d ln cap kind))
                     ;; the outer locals the long values read: by the inits of the loop's long names, by their recur
-                    ;; arguments, by a tail let's long inits, by the elements
+                    ;; arguments, by a tail let's long inits, by the elements — and those the first test reads
                     gs (zl-uniq (make-vector
                                   (zl-scan-body f 2 (zl-sc 1 a j bv L0 G) L0 l2 ns
-                                                (loop [q 0 acc (reader-accum-new)]
+                                                (loop [q 0 acc (zl-syms ft G (reader-accum-new))]
                                                   (if (< q nv)
                                                     (recur (+ q 2)
                                                            (if (f1-local? L0 (reader-symbol-name (form-nth bv q)))
@@ -17881,7 +17952,7 @@
                     ;; for a map's plain assoc — the board's ^:balanced map-assoc was refused `any` ([112 :any
                     ;; "no-axiom assoc"]; ZH's assoc! has its row)
                     z (zh-loop-site f locals ns)]
-                (zl-guard hd gs fast (if (nil? z) f z) ns))))
+                (zl-guard hd gs ft fast (if (nil? z) f z) ns))))
           nil)))))
 (defn zh-site-or-spine [f locals ns hn]
   (let [s (zh-site f locals ns)]

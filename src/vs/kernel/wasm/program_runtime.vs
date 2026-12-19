@@ -738,6 +738,7 @@
      (wasm/import kernel/thw_pin_top_set [:i32] :- :none)
      (wasm/import kernel/thw_meter [] :- :i64)              ;; THE METER (unit 7 step 9): the σ this thread has spent
      (wasm/import kernel/thw_meter_set [:i64] :- :none)
+     (wasm/import kernel/thw_meter_take [:i32])             ;; THE METER'S CHARGE, ONE CALL (2026-12-19): 1 = the fee is past meter_left
      ;; the boot's $gap shape (param i32) — the bake's single-tag merge binds this module's tag 0 to it
      (wasm/tag f1gap [:i32])
      ;; ── helpers ───────────────────────────────────────────────────────────
@@ -96738,17 +96739,15 @@
      ;; `program/leg:k.<name>`, as k.amc above): `i32.const fee · call k.mc · drop` at a metered block's start. When the
      ;; fee would take meter_left below 0, meter_left becomes 0 and the run ends with VS_METER_EXHAUSTED (96, through
      ;; : no `try` catches it); else the fee is taken. It answers 0, which the charge drops.
+     ;; ONE CALL (2026-12-19): the take and its test are the word's own module's (thread_word.vs thw_meter_take: the
+     ;; fee taken -> 0; past meter_left -> meter_left 0 and 1), so a charge is this frame and one leaf. MEASURED before
+     ;; (pair 79125d533fbccbd4, callgrind): thw_meter, the test here, thw_meter_set — 32 instructions a charge, 2.8 ns.
      (wasm/defn meter_charge {:export "leg:k.mc"} [fee]
-       (wasm/let [s :- :i64 0 f :- :i64 0]
-         (wasm/set! s (kernel/thw_meter))
-         (wasm/set! f (wasm/i64-extend-i32-u fee))
-         (wasm/when (wasm/>u f (wasm/- (wasm/i64-const "0x7fffffffffffffff") s))
-           (kernel/thw_meter_set (wasm/i64-const "0x7fffffffffffffff"))
-           ;; exit_unwind is typed (result i32) though it always throws: a void branch drops it (P2 2026-12-14 2:13 PM
-           ;; ET, wat2wasm: `type mismatch at end of function, expected [] but got [i32]`)
-           (wasm/drop (exit_unwind 96)))
-         (kernel/thw_meter_set (wasm/+ s f))
-         0))
+       (wasm/when (kernel/thw_meter_take fee)
+         ;; exit_unwind is typed (result i32) though it always throws: a void branch drops it (P2 2026-12-14 2:13 PM
+         ;; ET, wat2wasm: `type mismatch at end of function, expected [] but got [i32]`)
+         (wasm/drop (exit_unwind 96)))
+       0)
      ;; `(rt-meter-left)` -> meter_left, a Long
      (wasm/defn meter_left {:export "prog:vs.core/rt-meter-left"} []
        (mk_lng (wasm/- (wasm/i64-const "0x7fffffffffffffff") (kernel/thw_meter))))
@@ -96777,7 +96776,7 @@
      ;; has read n as a non-negative integer (core.vs prog-h-arr-sized); a count whose block would pass 2 GiB ends as
      ;; an allocation that cannot be met does ($oom_blk).
      (wasm/defn rt_arr_zeros {:export "prog:vs.core/rt-arr-zeros"} [k n]
-       (wasm/let [kk 0 m 0 cls 0 d 0 h 0 i 0]
+       (wasm/let [kk 0 m 0 cls 0 d 0 h 0]
          (wasm/set! kk (uzp k))
          (wasm/set! m (uzp n))
          (wasm/set! cls (wasm/if (wasm/>= kk 5) 2 1))
@@ -96789,12 +96788,8 @@
          (wasm/i32-store d 0 :offset 12)
          (wasm/i32-store (wasm/+ d 16) m)
          (wasm/i32-store (wasm/+ d 20) m)
-         (wasm/block done
-           (wasm/loop L
-             (wasm/br-if done (wasm/>= i m))
-             (wasm/i64-store (wasm/+ (wasm/+ d 24) (wasm/shl i 3)) 0N)
-             (wasm/set! i (wasm/+ i 1))
-             (wasm/br L)))
+         ;; every element written, in one fill (2026-12-19: a store an element was 7 instructions through ks.vs's shim)
+         (wasm/memory-fill (wasm/+ d 24) 0 (wasm/shl m 3))
          (wasm/set! h (acc_handle d 0))
          (wasm/i32-store h m :offset 8)
          (wasm/i32-store h cls :offset 4)
@@ -96809,7 +96804,7 @@
      ;; loop ends), as a builder is its pusher's while $acc_append grows it. A handle that is no raw array traps, as
      ;; $rt_str_fill_arr does on a shape that reached it anyway
      (wasm/defn rt_arr_resize {:export "prog:vs.core/rt-arr-resize!"} [a n]
-       (wasm/let [m 0 c 0 oc 0 cls 0 od 0 d 0 i 0]
+       (wasm/let [m 0 c 0 oc 0 cls 0 od 0 d 0]
          (wasm/when (wasm/zero? (acc_is a)) (wasm/unreachable))
          (wasm/set! cls (acc_rawk a))
          (wasm/when (wasm/zero? cls) (wasm/unreachable))
@@ -96826,18 +96821,12 @@
          (wasm/i32-store d 0 :offset 12)
          (wasm/i32-store (wasm/+ d 16) m)
          (wasm/i32-store (wasm/+ d 20) m)
-         (wasm/block copied
-           (wasm/loop C
-             (wasm/br-if copied (wasm/>= i c))
-             (wasm/i64-store (wasm/+ (wasm/+ d 24) (wasm/shl i 3)) (wasm/i64-load (wasm/+ (wasm/+ od 24) (wasm/shl i 3))))
-             (wasm/set! i (wasm/+ i 1))
-             (wasm/br C)))
-         (wasm/block done
-           (wasm/loop L
-             (wasm/br-if done (wasm/>= i m))
-             (wasm/i64-store (wasm/+ (wasm/+ d 24) (wasm/shl i 3)) 0N)
-             (wasm/set! i (wasm/+ i 1))
-             (wasm/br L)))
+         ;; the kept elements copied and the others written 0, each in one pass over its bytes. MEASURED before
+         ;; (2026-12-19, pair 79125d533fbccbd4, callgrind of a loop of 100,000 conj's through THE LONG BUFFER): a load
+         ;; and a store an element, each a call of ks.vs's shim — 52 instructions an element conjed, of the 92 the
+         ;; loop ran unmetered
+         (wasm/memory-copy (wasm/+ d 24) (wasm/+ od 24) (wasm/shl c 3))
+         (wasm/memory-fill (wasm/+ (wasm/+ d 24) (wasm/shl c 3)) 0 (wasm/shl (wasm/- m c) 3))
          (wasm/drop (kernel/tally_store a od d))
          (wasm/i32-store (wasm/+ a 24) d)
          (wasm/i32-store a m :offset 8)

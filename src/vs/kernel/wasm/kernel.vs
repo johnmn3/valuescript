@@ -222,7 +222,10 @@
       thw/kkl-body
       ;; tally.vs THE DESCRIPTOR MEMO's entries 4-7 (2026-12-18, EIGHT PAGES): twenty ThreadUnsafe_ globals. LAST, after
       ;; thread_word.vs's kkl-body, so every existing function and global keeps its index.
-      tl/memo-body-2 ]))
+      tl/memo-body-2
+      ;; thread_word.vs THE METER'S CHARGE, ONE CALL (2026-12-19): thw_meter_take, one function and no global. LAST,
+      ;; after tally.vs's memo-body-2, so every existing function and global keeps its index.
+      thw/meter-take-body ]))
 
 (def module-form
   (apply list (cons 'wasm/module module-body)))

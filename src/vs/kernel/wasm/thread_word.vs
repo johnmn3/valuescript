@@ -259,3 +259,22 @@
       (wasm/global-get ThreadUnsafe_THW_METER))
     (wasm/defn thw_meter_set {:export true :return :none} [v :- :i64]
       (wasm/global-set ThreadUnsafe_THW_METER v))])
+;; THE METER'S CHARGE, ONE CALL (2026-12-19; docs/metering.md, program_runtime.vs THE METER): `(thw_meter_take fee)`
+;; takes fee from this thread's meter and answers 0; where the fee would take meter_left below 0 it sets meter_left to
+;; 0 (the word to i64 max) and answers 1, and the caller ends the run. The same rule $meter_charge held, in the word's
+;; own module. MEASURED before (pair 79125d533fbccbd4, callgrind, the native engine): a charge was $meter_charge's
+;; frame around two calls of this module — thw_meter, then thw_meter_set — 32 instructions, 2.8 ns on the session box;
+;; the scoreboard's ^:balanced map-assoc makes 9 charges a key and ran 32.4 ns where the same loop unclaimed ran 2.8,
+;; its vec-conj 3 charges an element and 17.3 ns against 6.2. LAST in kernel.vs, after tally.vs's memo-body-2, so every
+;; existing function and global keeps its index. Rule 12's clauses are THE METER'S WORD's (above): the word is this
+;; thread's number and nothing else reads it.
+(def meter-take-body
+  '[(wasm/defn thw_meter_take {:export true} [fee]
+      (wasm/let [s :- :i64 0 f :- :i64 0]
+        (wasm/set! s (wasm/global-get ThreadUnsafe_THW_METER))
+        (wasm/set! f (wasm/i64-extend-i32-u fee))
+        (wasm/when (wasm/>u f (wasm/- (wasm/i64-const "0x7fffffffffffffff") s))
+          (wasm/global-set ThreadUnsafe_THW_METER (wasm/i64-const "0x7fffffffffffffff"))
+          (wasm/return 1))
+        (wasm/global-set ThreadUnsafe_THW_METER (wasm/+ s f))
+        0))])
