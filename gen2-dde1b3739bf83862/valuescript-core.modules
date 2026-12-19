@@ -1,0 +1,2791 @@
+# valuescript-core.modules — written by vs/toolchain/core-modules.vs from the builder beside it and vs/toolchain/core-set.tsv
+# drop <module> <funcidx> <name>: a builder function the template leaves out · leaf <module> <name>: a name that needs it
+drop	lib	106	vs.core/_atom-raw-deref
+drop	lib	107	vs.core/add-watch
+drop	lib	108	vs.core/array
+drop	lib	109	vs.core/async-to-array-step
+drop	lib	111	vs.core/drop-async-step
+drop	lib	112	vs.core/drop-while-async-step
+drop	lib	113	vs.core/filter-async-step
+drop	lib	116	vs.core/iter-seq
+drop	lib	117	vs.core/prog--add-watch--3
+drop	lib	14294	vs.core/tag-list
+drop	lib	14308	vs.core/set-disj-deep-one
+drop	lib	14309	vs.core/set-disj-deep-one
+drop	lib	14340	vs.core/map-arg?
+drop	lib	14341	vs.core/map-arg?
+drop	lib	14342	vs.core/all-map-or-nil?
+drop	lib	14343	vs.core/all-map-or-nil?
+drop	lib	14346	vs.core/merge-with-map-keys
+drop	lib	14347	vs.core/merge-with-map-keys
+drop	lib	14348	vs.core/merge-with-map-get
+drop	lib	14349	vs.core/merge-with-map-get
+drop	lib	14350	vs.core/merge-with-into
+drop	lib	14372	vs.core/prog-h-derefable?
+drop	lib	14373	vs.core/prog-h-derefable?
+drop	lib	14374	vs.core/prog-h-deref2
+drop	lib	14375	vs.core/prog-h-deref2
+drop	lib	14380	vs.core/compare-and-set!
+drop	lib	14381	vs.core/compare-and-set!
+drop	lib	14411	vs.core/prog-h-gen-force
+drop	lib	14418	vs.core/lazy-cell-cons
+drop	lib	14419	vs.core/lazy-cell-cons
+drop	lib	14446	vs.core/carrier-first
+drop	lib	14447	vs.core/carrier-first
+drop	lib	14455	vs.core/rest-carrier
+drop	lib	14456	vs.core/rest-carrier
+drop	lib	14458	vs.core/vs-nth
+drop	lib	14480	vs.core/node-seq
+drop	lib	14481	vs.core/node-seq
+drop	lib	14488	vs.core/vs-some
+drop	lib	14489	vs.core/vs-some
+drop	lib	14522	vs.core/vs-clj-to-js
+drop	lib	14523	vs.core/vs-js-to-clj
+drop	lib	14524	vs.core/vs-type-id
+drop	lib	14525	vs.core/vs-type-id
+drop	lib	14526	vs.core/map-type?
+drop	lib	14527	vs.core/map-type?
+drop	lib	14528	vs.core/sequential-type?
+drop	lib	14529	vs.core/sequential-type?
+drop	lib	14530	vs.core/known-collection-type?
+drop	lib	14531	vs.core/known-collection-type?
+drop	lib	14532	vs.core/map-count
+drop	lib	14533	vs.core/map-count
+drop	lib	14536	vs.core/map-get
+drop	lib	14537	vs.core/map-get
+drop	lib	14538	vs.core/map-has
+drop	lib	14539	vs.core/map-has
+drop	lib	14542	vs.core/equal-sets
+drop	lib	14543	vs.core/equal-sets
+drop	lib	14546	vs.core/seq-count
+drop	lib	14547	vs.core/seq-count
+drop	lib	14558	vs.core/vs-register-shape
+drop	lib	14559	vs.core/vs-lookup-shape
+drop	lib	14560	vs.core/vs-lookup-shape-by-signature
+drop	lib	14561	vs.core/vs-slab-struct-alloc
+drop	lib	14562	vs.core/vs-slab-struct-literal
+drop	lib	14563	vs.core/vs-slab-struct-get
+drop	lib	14564	vs.core/vs-slab-struct-set
+drop	lib	14565	vs.core/vs-slab-struct-shape-id
+drop	lib	14566	vs.core/vs-slab-struct-keys
+drop	lib	14567	vs.core/vs-is-slab-struct
+drop	lib	14568	vs.core/vs-shape-registry-to-map
+drop	lib	14569	vs.core/vs-shape-registry-from-data
+drop	lib	14570	vs.core/vs-lookup-type-by-name
+drop	lib	14571	vs.core/vs-def-type-array
+drop	lib	14572	vs.core/vs-def-type-array-count
+drop	lib	14573	vs.core/vs-def-type-nth
+drop	lib	14574	vs.core/vs-deftype-get-field
+drop	lib	14579	vs.core/vs-satisfies?
+drop	lib	14590	vs.core/js-falsy?
+drop	lib	14591	vs.core/js-falsy?
+drop	lib	14622	vs.core/tuple-get
+drop	lib	14623	vs.core/tuple-get
+drop	lib	14624	vs.core/tuple-nth
+drop	lib	14625	vs.core/tuple-nth
+drop	lib	14626	vs.core/tuple-nth3
+drop	lib	14627	vs.core/tuple-nth3
+drop	lib	14666	vs.core/async-iter-result
+drop	lib	14672	vs.core/prog-h-async-next
+drop	lib	14675	vs.core/prog-h-vfuture-resolve
+drop	lib	14676	vs.core/prog-h-vfuture-resolve
+drop	lib	14684	vs.core/async-st
+drop	lib	14692	vs.core/async-iterable
+drop	lib	147	vs.core/prog--remove-watch--2
+drop	lib	14711	vs.core/async-iter-source
+drop	lib	14712	vs.core/async-iter-source
+drop	lib	14719	vs.core/async-iter-end
+drop	lib	14893	vs.core/prog--inc
+drop	lib	14894	vs.core/prog--dec
+drop	lib	14896	vs.core/prog--zero?
+drop	lib	14897	vs.core/prog--zero?
+drop	lib	14900	vs.core/prog--neg?
+drop	lib	14901	vs.core/prog--neg?
+drop	lib	14906	vs.core/prog--number-negative?
+drop	lib	14907	vs.core/prog--number-negative?
+drop	lib	14950	vs.core/prog-h-seq-plain
+drop	lib	14951	vs.core/prog-h-seq-plain
+drop	lib	14952	vs.core/prog-h-map-seq-class
+drop	lib	14953	vs.core/prog-h-map-seq-class
+drop	lib	14991	vs.core/prog-h-takedrop-nonfinite
+drop	lib	14992	vs.core/prog-h-takedrop-nonfinite
+drop	lib	15004	vs.core/prog-h-count-num
+drop	lib	15005	vs.core/prog-h-count-num
+drop	lib	15032	vs.core/prog-h-kw-door?
+drop	lib	15033	vs.core/prog-h-kw-door?
+drop	lib	15048	vs.core/prog--take-last
+drop	lib	15049	vs.core/prog--take-last
+drop	lib	15055	vs.core/prog--nthrest
+drop	lib	15056	vs.core/prog--nthrest
+drop	lib	15057	vs.core/prog--nthnext
+drop	lib	15058	vs.core/prog--nthnext
+drop	lib	15224	vs.core/prog-h-cast-number
+drop	lib	15225	vs.core/prog-h-cast-number
+drop	lib	15297	vs.core/num-incx
+drop	lib	15298	vs.core/num-decx
+drop	lib	15299	vs.core/long-overflow-mode
+drop	lib	15563	vs.core/prog--sorted-map?--1
+drop	lib	15564	vs.core/prog--sorted-map?--1
+drop	lib	15565	vs.core/prog--sorted-set?--1
+drop	lib	15566	vs.core/prog--sorted-set?--1
+drop	lib	15567	vs.core/prog--object?--1
+drop	lib	15568	vs.core/prog--undefined?--1
+drop	lib	15569	vs.core/prog--undefined?--1
+drop	lib	15725	vs.core/prog-h-lzcc
+drop	lib	15726	vs.core/prog-h-lzcc
+drop	lib	15727	vs.core/prog-h-lzccs
+drop	lib	15728	vs.core/prog-h-lzccs
+drop	lib	15748	vs.core/prog-h-lzcall
+drop	lib	15749	vs.core/prog-h-lzcall
+drop	lib	15750	vs.core/prog-h-lzemit?
+drop	lib	15751	vs.core/prog-h-lzemit?
+drop	lib	15752	vs.core/prog-h-lzval
+drop	lib	15753	vs.core/prog-h-lzval
+drop	lib	15799	vs.core/prog-h-pmap-count
+drop	lib	158	vs.core/prog--volatile!--1
+drop	lib	15800	vs.core/prog-h-pmap-count
+drop	lib	15804	vs.core/prog-h-pmap-run
+drop	lib	15805	vs.core/prog-h-pmap-run
+drop	lib	15841	vs.core/fold-cache-arm!
+drop	lib	15843	vs.core/fold-cache-arm!
+drop	lib	15846	vs.core/prog-h-fold-slice-key
+drop	lib	15847	vs.core/prog-h-fold-slice-key
+drop	lib	15848	vs.core/prog-h-fold-slices
+drop	lib	15849	vs.core/prog-h-fold-slices
+drop	lib	15859	vs.core/prog--fold--4
+drop	lib	15863	vs.core/prog--fold--3
+drop	lib	15864	vs.core/prog--fold--2
+drop	lib	159	vs.core/prog--vreset!--2
+drop	lib	15906	vs.core/prog-h-chunk-head
+drop	lib	15907	vs.core/prog-h-chunk-head
+drop	lib	15933	vs.core/rt-window-parts
+drop	lib	15934	vs.core/rt-window-parts
+drop	lib	15937	vs.core/prog-h-reduce-count
+drop	lib	15938	vs.core/prog-h-reduce-count
+drop	lib	15945	vs.core/prog-h-reduce-iterate
+drop	lib	15946	vs.core/prog-h-reduce-iterate
+drop	lib	15947	vs.core/prog-h-cycle-next
+drop	lib	15948	vs.core/prog-h-cycle-next
+drop	lib	15949	vs.core/prog-h-reduce-cycle
+drop	lib	15950	vs.core/prog-h-reduce-cycle
+drop	lib	15958	vs.core/prog-h-reduce-vmap
+drop	lib	15959	vs.core/prog-h-reduce-vmap
+drop	lib	15987	vs.core/prog-h-print-reduced
+drop	lib	15988	vs.core/prog-h-print-reduced
+drop	lib	160	vs.core/remove-watch
+drop	lib	16010	vs.core/prog--not-any?
+drop	lib	16011	vs.core/prog--not-any?
+drop	lib	16012	vs.core/prog--not-every?
+drop	lib	16013	vs.core/prog--not-every?
+drop	lib	16040	vs.core/prog-h-xf-count
+drop	lib	16041	vs.core/prog-h-xf-count
+drop	lib	16060	vs.core/prog-h-hof-stages
+drop	lib	16061	vs.core/prog-h-hof-stages
+drop	lib	16072	vs.core/prog-h-xf-kind-recipe
+drop	lib	16073	vs.core/prog-h-xf-kind-recipe
+drop	lib	16074	vs.core/prog-h-xf-recipe
+drop	lib	16075	vs.core/prog-h-xf-recipe
+drop	lib	16076	vs.core/prog-h-xf-par-safe?
+drop	lib	16093	vs.core/prog-h-xv-full?
+drop	lib	16094	vs.core/prog-h-xv-full?
+drop	lib	16095	vs.core/prog-h-xv-park
+drop	lib	16108	vs.core/prog-h-xv-cells!
+drop	lib	16109	vs.core/prog-h-xv-cells!
+drop	lib	16145	vs.core/prog-h-xv-pull-lines
+drop	lib	16146	vs.core/prog-h-xv-pull-lines
+drop	lib	16154	vs.core/prog-h-xv-fill
+drop	lib	16155	vs.core/prog-h-xv-fill
+drop	lib	16169	vs.core/prog-h-xv-realized?
+drop	lib	16170	vs.core/prog-h-xv-realized?
+drop	lib	16171	vs.core/prog-h-xv-start
+drop	lib	16172	vs.core/prog-h-xv-start
+drop	lib	16202	vs.core/prog-h-lzseg
+drop	lib	16203	vs.core/prog-h-lzseg
+drop	lib	16204	vs.core/prog-h-lznthrest
+drop	lib	16205	vs.core/prog-h-lznthrest
+drop	lib	16242	vs.core/prog--sequence--&
+drop	lib	16243	vs.core/prog--sequence--&
+drop	lib	164	vs.core/thread-pcalls
+drop	lib	16412	vs.core/prog-h-sr-kvmap
+drop	lib	16413	vs.core/prog-h-sr-kvmap
+drop	lib	16420	vs.core/prog-h-sr-chain
+drop	lib	16421	vs.core/prog-h-sr-chain
+drop	lib	16444	vs.core/prog--sorted-set--&
+drop	lib	16448	vs.core/prog--interleave--&
+drop	lib	16453	vs.core/prog--max-key--&
+drop	lib	16454	vs.core/prog--min-key--&
+drop	lib	16458	vs.core/prog--<--&
+drop	lib	16459	vs.core/prog--<--&
+drop	lib	16460	vs.core/prog-->--&
+drop	lib	16461	vs.core/prog-->--&
+drop	lib	16462	vs.core/prog--<=--&
+drop	lib	16463	vs.core/prog--<=--&
+drop	lib	16464	vs.core/prog-->=--&
+drop	lib	16465	vs.core/prog-->=--&
+drop	lib	16466	vs.core/prog--not=--&
+drop	lib	16467	vs.core/prog--not=--&
+drop	lib	16476	vs.core/prog------&
+drop	lib	16477	vs.core/prog------&
+drop	lib	16480	vs.core/prog--bit-or--&
+drop	lib	16481	vs.core/prog--bit-or--&
+drop	lib	16482	vs.core/prog--bit-xor--&
+drop	lib	16483	vs.core/prog--bit-xor--&
+drop	lib	16486	vs.core/prog--disj--&
+drop	lib	16487	vs.core/prog--disj--&
+drop	lib	16490	vs.core/prog--juxt--&
+drop	lib	16495	vs.core/prog--==--&
+drop	lib	16496	vs.core/prog--==--&
+drop	lib	165	vs.core/volatile!
+drop	lib	16501	vs.core/prog--some-fn--&
+drop	lib	16503	vs.core/prog--every-pred--&
+drop	lib	166	vs.core/vreset!
+drop	lib	16697	vs.core/prog-h-concat-async?
+drop	lib	16698	vs.core/prog-h-concat-async?
+drop	lib	16720	vs.core/prog-h-i32?
+drop	lib	16721	vs.core/prog-h-i32?
+drop	lib	16796	vs.core/prog-h-lin-map?
+drop	lib	16797	vs.core/prog-h-lin-map?
+drop	lib	16798	vs.core/prog-h-lin-assoc
+drop	lib	16799	vs.core/prog-h-lin-assoc
+drop	lib	168	vs.core/vs-assoc-in
+drop	lib	16800	vs.core/prog-h-lin-asis?
+drop	lib	16801	vs.core/prog-h-lin-seal
+drop	lib	16802	vs.core/prog-h-lin-seal
+drop	lib	16822	vs.core/prog-h-jdt?
+drop	lib	16823	vs.core/prog-h-jdt?
+drop	lib	16985	vs.core/prog-h-aset-coerce
+drop	lib	16986	vs.core/prog-h-aset-coerce
+drop	lib	16995	vs.core/prog--js--kr-memory_pages--0
+drop	lib	16996	vs.core/prog-h-state-retire-stats
+drop	lib	16997	vs.core/prog--js--kr-retire_diff_stats--2
+drop	lib	16998	vs.core/prog--js--kr-retire_diff_stats--3
+drop	lib	16999	vs.core/prog-h-state-retire-count
+drop	lib	170	vs.core/vs-complement
+drop	lib	17000	vs.core/prog--js--kr-retire_diff_count--2
+drop	lib	17001	vs.core/prog--js--kr-retire_diff_count--3
+drop	lib	17002	vs.core/prog--js--kr-alloc_c15_audit--0
+drop	lib	17003	vs.core/prog--js--kr-ks_enable--1
+drop	lib	17004	vs.core/prog--js--kr-ks_enabled--0
+drop	lib	17005	vs.core/prog--js--kr-ks_disable--0
+drop	lib	17006	vs.core/prog--js--kr-ks_sync--0
+drop	lib	17007	vs.core/prog--js--kr-retire_counters--0
+drop	lib	17008	vs.core/prog--js--kr-retire_ledger_stats--0
+drop	lib	17009	vs.core/prog--js--kr-retire_free_stats--2
+drop	lib	17010	vs.core/prog--js--kr-retire_collect--2
+drop	lib	17015	vs.core/prog--js--kr-alloc_class_audit--0
+drop	lib	17016	vs.core/prog--js--kr-alloc_thread_stats--0
+drop	lib	17017	vs.core/prog--js--kr-alloc_page_info--1
+drop	lib	17018	vs.core/prog--js--kr-alloc_blocks--2
+drop	lib	17019	vs.core/prog--js--kr-alloc_blocks--2
+drop	lib	17020	vs.core/prog--js--kr-free_blocks--1
+drop	lib	17021	vs.core/prog--js--kr-alloc_big--1
+drop	lib	17022	vs.core/prog--js--kr-alloc_free_pairs--2
+drop	lib	17023	vs.core/prog--js--kr-alloc_owner_census--1
+drop	lib	17024	vs.core/prog--js--kr-alloc_owner_census--1
+drop	lib	17025	vs.core/prog--js--kr-alloc_my_pages--1
+drop	lib	17026	vs.core/prog--js--kr-alloc_my_pages--1
+drop	lib	17027	vs.core/prog--js--kr-region_ctr--0
+drop	lib	17028	vs.core/prog--js--kr-par_spawned--0
+drop	lib	17029	vs.core/prog--js--kr-par_serial--0
+drop	lib	17033	vs.core/prog--js--kr-alloc_set_thread_id--1
+drop	lib	17034	vs.core/prog--js--kr-alloc_release_pages--0
+drop	lib	17035	vs.core/prog--js--kr-alloc_trace_on--0
+drop	lib	17036	vs.core/prog--js--kr-alloc_trace_off--0
+drop	lib	17037	vs.core/prog--js--kr-alloc_trace--0
+drop	lib	17038	vs.core/prog--js--kr-alloc_trace--0
+drop	lib	17039	vs.core/prog--js--kr-blob_off--1
+drop	lib	17040	vs.core/prog--js--kr-retire_epoch_current--0
+drop	lib	17041	vs.core/prog--js--kr-retire_epoch_inc--0
+drop	lib	17042	vs.core/prog--js--kr-retire_begin_read--0
+drop	lib	17043	vs.core/prog--js--kr-retire_end_read--1
+drop	lib	17044	vs.core/prog--js--kr-retire_readers--1
+drop	lib	17045	vs.core/prog--js--kr-retire_min_safe_epoch--0
+drop	lib	17046	vs.core/prog--js--kr-retire_set_last_swept--1
+drop	lib	17047	vs.core/prog--js--kr-retire_sweep--0
+drop	lib	17049	vs.core/prog--js--kr-eek_key_hash--0
+drop	lib	17050	vs.core/prog--js--kr-reader_units--0
+drop	lib	17051	vs.core/prog--js--kr-unit_reclaimed--0
+drop	lib	17052	vs.core/prog--js--kr-unit_scan_visits--0
+drop	lib	17055	vs.core/prog-h-meta-side?
+drop	lib	17056	vs.core/prog-h-meta-side?
+drop	lib	17057	vs.core/prog-h-meta-same?
+drop	lib	17058	vs.core/prog-h-meta-same?
+drop	lib	17067	vs.core/prog-h-doc-meta-of
+drop	lib	17068	vs.core/prog-h-doc-meta-of
+drop	lib	17069	vs.core/prog-h-var-meta-declared?
+drop	lib	17070	vs.core/prog-h-var-meta-declared?
+drop	lib	17095	vs.core/prog-h-iref-refuse
+drop	lib	17096	vs.core/prog-h-iref-refuse
+drop	lib	17097	vs.core/prog-h-ref-meta
+drop	lib	17098	vs.core/prog-h-ref-meta
+drop	lib	17127	vs.core/prog-h-var-check
+drop	lib	17128	vs.core/prog-h-var-check
+drop	lib	17165	vs.core/prog-h-redef-set
+drop	lib	17166	vs.core/prog-h-redef-set
+drop	lib	172	vs.core/vs-constantly
+drop	lib	17207	vs.core/task-micro
+drop	lib	17208	vs.core/task-micro
+drop	lib	17209	vs.core/task-timers
+drop	lib	17210	vs.core/task-timers
+drop	lib	17213	vs.core/task-host
+drop	lib	17214	vs.core/task-host
+drop	lib	17216	vs.core/task-report
+drop	lib	17217	vs.core/task-report
+drop	lib	17240	vs.core/task-host-pending?
+drop	lib	17241	vs.core/task-host-pending?
+drop	lib	17242	vs.core/task-host-wait!
+drop	lib	17243	vs.core/task-host-wait!
+drop	lib	17244	vs.core/task-sleep!
+drop	lib	17245	vs.core/task-sleep!
+drop	lib	17249	vs.core/set-task-host!
+drop	lib	17250	vs.core/set-task-host!
+drop	lib	17285	vs.core/prog-h-yield-scope
+drop	lib	17294	vs.core/prog-h-slot-settled?
+drop	lib	17295	vs.core/prog-h-slot-settled?
+drop	lib	17301	vs.core/prog-h-await-timeout-ms
+drop	lib	17302	vs.core/prog-h-await-timeout-ms
+drop	lib	17311	vs.core/prog-h-future-cancelled?
+drop	lib	17312	vs.core/prog-h-future-cancelled?
+drop	lib	17325	vs.core/prog-h-taps-place
+drop	lib	17375	vs.core/prog-h-state-aset
+drop	lib	17376	vs.core/prog-h-state-aset
+drop	lib	17379	vs.core/prog-h-state-known?
+drop	lib	17395	vs.core/prog-h-iatom
+drop	lib	17396	vs.core/prog-h-iatom
+drop	lib	17397	vs.core/prog-h-iatom-acc4
+drop	lib	174	vs.core/vs-defprotocol
+drop	lib	17409	vs.core/prog-h-iatom-reset-vals
+drop	lib	17410	vs.core/prog-h-iatom-reset-vals
+drop	lib	17485	vs.core/prog-h-state-order-has?
+drop	lib	17486	vs.core/prog-h-state-order-has?
+drop	lib	17487	vs.core/prog-h-state-order-del
+drop	lib	17488	vs.core/prog-h-state-order-del
+drop	lib	175	vs.core/vs-empty?
+drop	lib	17546	vs.core/prog--delay*
+drop	lib	17587	vs.core/prog-h-out
+drop	lib	17588	vs.core/prog-h-in
+drop	lib	17589	vs.core/prog-h-writer-text
+drop	lib	176	vs.core/vs-extend-type
+drop	lib	17602	vs.core/prog-h-rd-text
+drop	lib	17603	vs.core/prog-h-rd-text
+drop	lib	17604	vs.core/prog-h-rd-pos
+drop	lib	17605	vs.core/prog-h-rd-pos
+drop	lib	17606	vs.core/prog-h-reader
+drop	lib	17607	vs.core/prog-h-reader
+drop	lib	17614	vs.core/prog-h-read-text
+drop	lib	17615	vs.core/prog-h-read-text
+drop	lib	17620	vs.core/prog-h-read-opts-eof
+drop	lib	17621	vs.core/prog-h-read-opts-eof
+drop	lib	17633	vs.core/prog-h-ws-byte?
+drop	lib	17634	vs.core/prog-h-ws-byte?
+drop	lib	17637	vs.core/prog-h-read+string
+drop	lib	17652	vs.core/prog-h-lines-source
+drop	lib	17658	vs.core/prog-h-lines-view
+drop	lib	17659	vs.core/prog-h-lines-view
+drop	lib	17663	vs.core/prog-h-kind?
+drop	lib	17664	vs.core/prog-h-kind?
+drop	lib	17670	vs.core/prog-h-ref-cast
+drop	lib	17671	vs.core/prog-h-ref-cast
+drop	lib	17672	vs.core/prog-h-invalid-state
+drop	lib	17673	vs.core/prog-h-ref-validate
+drop	lib	17674	vs.core/prog-h-ref-validate
+drop	lib	17675	vs.core/prog-h-meta-opt
+drop	lib	17676	vs.core/prog-h-meta-opt
+drop	lib	17691	vs.core/prog-h-txn-check
+drop	lib	17692	vs.core/prog-h-txn-check
+drop	lib	17698	vs.core/prog-h-txn-set
+drop	lib	17699	vs.core/prog-h-txn-set
+drop	lib	17713	vs.core/prog--alter--&
+drop	lib	17735	vs.core/prog-h-io!
+drop	lib	17736	vs.core/prog-h-io!
+drop	lib	17746	vs.core/prog-h-ref-hist!
+drop	lib	17747	vs.core/prog-h-ref-hist!
+drop	lib	17754	vs.core/prog-h-loaded-libs
+drop	lib	17755	vs.core/prog-h-loaded-libs
+drop	lib	17756	vs.core/prog-h-agent?
+drop	lib	17757	vs.core/prog-h-agent?
+drop	lib	17758	vs.core/prog-h-agent-cast
+drop	lib	17759	vs.core/prog-h-agent-cast
+drop	lib	17768	vs.core/prog--agent--&
+drop	lib	17769	vs.core/prog--agent--&
+drop	lib	17792	vs.core/prog--send--&
+drop	lib	17801	vs.core/prog--send-off--&
+drop	lib	17806	vs.core/prog--send-via--&
+drop	lib	17807	vs.core/prog-h-await-check
+drop	lib	17808	vs.core/prog-h-await-check
+drop	lib	17818	vs.core/prog--await--&
+drop	lib	17819	vs.core/prog--await--&
+drop	lib	17826	vs.core/prog--await-for--&
+drop	lib	17827	vs.core/prog--await-for--&
+drop	lib	17840	vs.core/prog--restart-agent--&
+drop	lib	17844	vs.core/prog-h-agent-opt!
+drop	lib	17845	vs.core/prog-h-agent-opt!
+drop	lib	17872	vs.core/prog-h-promise-atom
+drop	lib	179	vs.core/vs-get-in
+drop	lib	17910	vs.core/prog-h-vw-key
+drop	lib	17911	vs.core/prog-h-vw
+drop	lib	17912	vs.core/prog-h-vw
+drop	lib	17913	vs.core/prog-h-vw!
+drop	lib	17947	vs.core/prog-h-var-tail
+drop	lib	17948	vs.core/prog-h-var-tail
+drop	lib	17954	vs.core/prog-h-local-var
+drop	lib	17957	vs.core/prog-h-defonce
+drop	lib	17958	vs.core/prog-h-defonce
+drop	lib	17959	vs.core/prog-h-unbound
+drop	lib	17966	vs.core/prog-h-def-unbound
+drop	lib	17967	vs.core/prog-h-def-unbound
+drop	lib	17985	vs.core/prog-h-tbox
+drop	lib	17986	vs.core/prog-h-tbox
+drop	lib	17990	vs.core/prog-h-var-fn
+drop	lib	17991	vs.core/prog-h-var-fn
+drop	lib	17994	vs.core/prog-h-var-set-dynamic!
+drop	lib	17995	vs.core/prog-h-var-set-dynamic!
+drop	lib	17996	vs.core/prog-h-var-unbind-root!
+drop	lib	17997	vs.core/prog-h-var-alter-root!
+drop	lib	17998	vs.core/prog-h-var-symbol
+drop	lib	17999	vs.core/prog-h-var-symbol
+drop	lib	18013	vs.core/prog-h-ns-db0
+drop	lib	18020	vs.core/prog-h-pool-config-place
+drop	lib	18021	vs.core/prog-h-pool-config-place
+drop	lib	18022	vs.core/thread-pool-config
+drop	lib	18023	vs.core/thread-pool-config
+drop	lib	18038	vs.core/prog--thread-pcalls--&
+drop	lib	18041	vs.core/thread-configure-pool
+drop	lib	18042	vs.core/thread-configure-pool
+drop	lib	18049	vs.core/prog-h-ns-row
+drop	lib	18050	vs.core/prog-h-ns-gone
+drop	lib	18051	vs.core/prog-h-ns-names
+drop	lib	18059	vs.core/prog-h-ns-known?
+drop	lib	18060	vs.core/prog-h-ns-known?
+drop	lib	18066	vs.core/prog-h-ns-put!
+drop	lib	18078	vs.core/prog-h-ns-sym
+drop	lib	18079	vs.core/prog-h-ns-sym
+drop	lib	18084	vs.core/prog-h-core-macro-names
+drop	lib	18085	vs.core/prog-h-core-macro-names
+drop	lib	181	vs.core/vs-hash-map
+drop	lib	18101	vs.core/prog-h-load-ns
+drop	lib	18102	vs.core/prog-h-load-ns
+drop	lib	18115	vs.core/prog-h-use!
+drop	lib	18116	vs.core/prog-h-use!
+drop	lib	18123	vs.core/prog-h-ns-load-libs!
+drop	lib	18124	vs.core/prog-h-ns-load-libs!
+drop	lib	18125	vs.core/prog-h-ns-of
+drop	lib	18176	vs.core/prog-h-var-intern2
+drop	lib	18177	vs.core/prog-h-var-intern2
+drop	lib	18178	vs.core/prog-h-var-intern3
+drop	lib	18179	vs.core/prog-h-var-intern3
+drop	lib	18186	vs.core/prog-h-caps-ceiling
+drop	lib	18187	vs.core/prog-h-caps-open?
+drop	lib	18188	vs.core/prog-h-caps-open?
+drop	lib	18189	vs.core/prog-h-caps-names
+drop	lib	18190	vs.core/prog-h-caps-names
+drop	lib	18193	vs.core/prog-h-caps-outside
+drop	lib	18194	vs.core/prog-h-caps-outside
+drop	lib	18195	vs.core/prog-h-caps-join
+drop	lib	18196	vs.core/prog-h-caps-join
+drop	lib	18197	vs.core/prog-h-caps-refuse
+drop	lib	182	vs.core/vs-hash-set
+drop	lib	18200	vs.core/admit-store!
+drop	lib	18201	vs.core/admit-store!
+drop	lib	18202	vs.core/caps-intern
+drop	lib	18203	vs.core/caps-intern
+drop	lib	18204	vs.core/prog-h-caps-admit-found
+drop	lib	18205	vs.core/prog-h-caps-admit-found
+drop	lib	18209	vs.core/prog-h-ns-resolve
+drop	lib	18210	vs.core/prog-h-ns-resolve
+drop	lib	18225	vs.core/prog-h-str1n
+drop	lib	18226	vs.core/prog-h-str1n
+drop	lib	18282	vs.core/prog-h-bin-piece
+drop	lib	18283	vs.core/prog-h-bin-piece
+drop	lib	18284	vs.core/prog--binary--0
+drop	lib	18285	vs.core/prog--binary--1
+drop	lib	18286	vs.core/prog--binary--1
+drop	lib	18287	vs.core/prog--binary--2
+drop	lib	18288	vs.core/prog--binary--2
+drop	lib	18289	vs.core/prog--binary--3
+drop	lib	18290	vs.core/prog--binary--3
+drop	lib	18294	vs.core/prog--binary?--1
+drop	lib	183	vs.core/vs-identical?
+drop	lib	18301	vs.core/prog--binary-ubyte--2
+drop	lib	18302	vs.core/prog--binary-ubyte--2
+drop	lib	18303	vs.core/prog--slurp-bytes--1
+drop	lib	18304	vs.core/prog--slurp-bytes--1
+drop	lib	18336	vs.core/prog--clojure-string--last-index-of
+drop	lib	18337	vs.core/prog--clojure-string--last-index-of
+drop	lib	18349	vs.core/prog-h-cs-cidx
+drop	lib	18350	vs.core/prog-h-cs-cidx
+drop	lib	18357	vs.core/prog-h-byte-clamp
+drop	lib	18358	vs.core/prog-h-byte-clamp
+drop	lib	18363	vs.core/byte-index-of
+drop	lib	18364	vs.core/byte-index-of
+drop	lib	18365	vs.core/prog--vs-core--byte-index-of--3
+drop	lib	18366	vs.core/byte-last-index-of
+drop	lib	18367	vs.core/byte-last-index-of
+drop	lib	18368	vs.core/prog--vs-core--byte-last-index-of--3
+drop	lib	18372	vs.core/prog-h-jindex-needle
+drop	lib	18373	vs.core/prog-h-jindex-needle
+drop	lib	18399	vs.core/prog-h-misc-join-len
+drop	lib	18400	vs.core/prog-h-misc-join-len
+drop	lib	18419	vs.core/prog-h-pr1
+drop	lib	18420	vs.core/prog-h-pr1
+drop	lib	18429	vs.core/prog-h-inst?
+drop	lib	18430	vs.core/prog-h-inst?
+drop	lib	18432	vs.core/inst-protocol
+drop	lib	18433	vs.core/inst-protocol
+drop	lib	18436	vs.core/prog-h-inst-proto?
+drop	lib	18437	vs.core/prog-h-inst-proto?
+drop	lib	18438	vs.core/prog-h-inst-impl
+drop	lib	18439	vs.core/prog-h-inst-impl
+drop	lib	18440	vs.core/prog-h-inst-class
+drop	lib	18441	vs.core/prog-h-inst-class
+drop	lib	18450	vs.core/prog-h-proto-atom-sat?
+drop	lib	18451	vs.core/prog-h-proto-atom-sat?
+drop	lib	18455	vs.core/core-proto-extend!
+drop	lib	18456	vs.core/core-proto-extend!
+drop	lib	18461	vs.core/prog-h-via-text
+drop	lib	18462	vs.core/prog-h-via-text
+drop	lib	18489	vs.core/prog-h-lift-install!
+drop	lib	18490	vs.core/prog-h-lift-install!
+drop	lib	18492	vs.core/prog-h-strip-ns
+drop	lib	18493	vs.core/prog-h-strip-ns
+drop	lib	18497	vs.core/prog-h-pm-type-key
+drop	lib	18498	vs.core/prog-h-pm-type-key
+drop	lib	185	vs.core/vs-instance?
+drop	lib	18506	vs.core/prog-h-pm-write
+drop	lib	18507	vs.core/prog-h-pm-write
+drop	lib	18515	vs.core/print-method-mfn
+drop	lib	18679	vs.core/prog--println--0
+drop	lib	18680	vs.core/prog--println--1
+drop	lib	18681	vs.core/prog--println--1
+drop	lib	18682	vs.core/prog--println--2
+drop	lib	18683	vs.core/prog--println--3
+drop	lib	18684	vs.core/prog--println--4
+drop	lib	18685	vs.core/prog--println--5
+drop	lib	18686	vs.core/prog--println--6
+drop	lib	18687	vs.core/prog--println--7
+drop	lib	18688	vs.core/prog--println--8
+drop	lib	18689	vs.core/prog-h-gsym-tag
+drop	lib	18690	vs.core/prog-h-gsym-tag
+drop	lib	18691	vs.core/prog-h-gsym-k
+drop	lib	18692	vs.core/prog-h-gsym-k
+drop	lib	18693	vs.core/prog-h-gensym-form!
+drop	lib	18694	vs.core/prog-h-gensym-form!
+drop	lib	187	vs.core/vs-lazy-seq
+drop	lib	18702	vs.core/prog-h-tr-spent?
+drop	lib	18703	vs.core/prog-h-tr-spent?
+drop	lib	18734	vs.core/prog--disj!--&
+drop	lib	18735	vs.core/prog--disj!--&
+drop	lib	18760	vs.core/prog-h-re-seq-next
+drop	lib	18776	vs.core/prog--+'--1
+drop	lib	18777	vs.core/prog--+'--1
+drop	lib	18778	vs.core/prog--+'--2
+drop	lib	18779	vs.core/prog--+'--&
+drop	lib	18780	vs.core/prog--+'--&
+drop	lib	18781	vs.core/prog---'--1
+drop	lib	18782	vs.core/prog---'--2
+drop	lib	18783	vs.core/prog---'--&
+drop	lib	18784	vs.core/prog---'--&
+drop	lib	18787	vs.core/prog--*'--1
+drop	lib	18788	vs.core/prog--*'--1
+drop	lib	18789	vs.core/prog--*'--2
+drop	lib	18790	vs.core/prog--*'--&
+drop	lib	18791	vs.core/prog--*'--&
+drop	lib	18792	vs.core/prog--inc'--1
+drop	lib	18793	vs.core/prog--dec'--1
+drop	lib	188	vs.core/vs-list
+drop	lib	18830	vs.core/prog-h-replace1
+drop	lib	18831	vs.core/prog-h-replace1
+drop	lib	18855	vs.core/prog-h-count-any
+drop	lib	18856	vs.core/prog-h-count-any
+drop	lib	18872	vs.core/prog-h-uuid-of
+drop	lib	189	vs.core/vs-merge
+drop	lib	18902	vs.core/prog-h-hier-atom
+drop	lib	18903	vs.core/prog-h-hier-atom
+drop	lib	18909	vs.core/prog-h-hier-assignable?
+drop	lib	18910	vs.core/prog-h-hier-assignable?
+drop	lib	18911	vs.core/prog-h-hier-get
+drop	lib	18912	vs.core/prog-h-hier-has?
+drop	lib	18913	vs.core/prog-h-hier-has?
+drop	lib	18921	vs.core/prog-h-not-empty
+drop	lib	18922	vs.core/prog-h-not-empty
+drop	lib	18941	vs.core/prog-h-hier-tf
+drop	lib	18942	vs.core/prog-h-hier-tf
+drop	lib	18949	vs.core/prog-h-assert-fail
+drop	lib	18950	vs.core/prog-h-named?
+drop	lib	18951	vs.core/prog-h-named?
+drop	lib	19062	vs.core/prog-h-mfn-check
+drop	lib	19063	vs.core/prog-h-mfn-check
+drop	lib	19071	vs.core/prog-h-cast-num
+drop	lib	19072	vs.core/prog-h-cast-num
+drop	lib	19076	vs.core/prog--booleans--1
+drop	lib	19077	vs.core/prog--booleans--1
+drop	lib	19078	vs.core/prog--ints--1
+drop	lib	19079	vs.core/prog--ints--1
+drop	lib	19080	vs.core/prog--longs--1
+drop	lib	19081	vs.core/prog--longs--1
+drop	lib	19082	vs.core/prog--shorts--1
+drop	lib	19083	vs.core/prog--shorts--1
+drop	lib	19084	vs.core/prog--chars--1
+drop	lib	19085	vs.core/prog--chars--1
+drop	lib	19103	vs.core/prog-h-future-failed
+drop	lib	19104	vs.core/prog-h-future-failed
+drop	lib	19123	vs.core/prog-h-fmt-has?
+drop	lib	19124	vs.core/prog-h-fmt-has?
+drop	lib	19134	vs.core/prog-h-fmt-digit?
+drop	lib	19135	vs.core/prog-h-fmt-digit?
+drop	lib	19136	vs.core/prog-h-fmt-letter?
+drop	lib	19137	vs.core/prog-h-fmt-letter?
+drop	lib	19138	vs.core/prog-h-fmt-chr
+drop	lib	19141	vs.core/prog-h-fmt-ex
+drop	lib	19142	vs.core/prog-h-fmt-unknown
+drop	lib	19143	vs.core/prog-h-fmt-mismatch
+drop	lib	19144	vs.core/prog-h-fmt-bad-precision
+drop	lib	19145	vs.core/prog-h-fmt-bad-width
+drop	lib	19146	vs.core/prog-h-fmt-bad-flags
+drop	lib	19147	vs.core/prog-h-fmt-missing-width
+drop	lib	19148	vs.core/prog-h-fmt-missing-arg
+drop	lib	19149	vs.core/prog-h-fmt-bad-index
+drop	lib	19150	vs.core/prog-h-fmt-bad-index
+drop	lib	19151	vs.core/prog-h-fmt-conversion
+drop	lib	19152	vs.core/prog-h-fmt-sp
+drop	lib	19153	vs.core/prog-h-fmt-mk
+drop	lib	19181	vs.core/prog-h-fmt-upper
+drop	lib	19194	vs.core/prog-h-fmt-long-hash
+drop	lib	19196	vs.core/prog-h-fmt-long-hash
+drop	lib	192	vs.core/vs-nth
+drop	lib	19267	vs.core/prog-h-fmt-strip0
+drop	lib	19268	vs.core/prog-h-fmt-strip0
+drop	lib	19296	vs.core/prog-h-fmt-fill-sci
+drop	lib	19297	vs.core/prog-h-fmt-fill-sci
+drop	lib	193	vs.core/vs-partial
+drop	lib	19351	vs.core/prog-h-fmt-isa?
+drop	lib	19352	vs.core/prog-h-fmt-isa?
+drop	lib	19353	vs.core/prog-h-fmt-call
+drop	lib	19354	vs.core/prog-h-fmt-call
+drop	lib	19362	vs.core/prog-h-fmt-get
+drop	lib	19363	vs.core/prog-h-fmt-get
+drop	lib	19383	vs.core/prog--printf--&
+drop	lib	19384	vs.core/prog--printf--&
+drop	lib	19399	vs.core/prog-h-tm-via1
+drop	lib	19400	vs.core/prog-h-tm-via1
+drop	lib	19430	vs.core/prog-h-cs-acc-str
+drop	lib	19431	vs.core/prog-h-cs-acc-str
+drop	lib	19463	vs.core/prog--clojure-string--triml
+drop	lib	19464	vs.core/prog--clojure-string--trimr
+drop	lib	19465	vs.core/prog--clojure-string--trim-newline
+drop	lib	19466	vs.core/prog--clojure-string--trim-newline
+drop	lib	19467	vs.core/prog--clojure-string--capitalize
+drop	lib	19468	vs.core/prog--clojure-string--capitalize
+drop	lib	19469	vs.core/prog--clojure-string--reverse
+drop	lib	19470	vs.core/prog--clojure-string--reverse
+drop	lib	19474	vs.core/prog--clojure-string--re-quote-replacement
+drop	lib	19475	vs.core/prog--clojure-string--re-quote-replacement
+drop	lib	19476	vs.core/prog-h-cset-count
+drop	lib	19477	vs.core/prog-h-cset-count
+drop	lib	19478	vs.core/prog-h-cset-maxi
+drop	lib	19479	vs.core/prog-h-cset-maxi
+drop	lib	19480	vs.core/prog-h-cset-filter
+drop	lib	19481	vs.core/prog-h-cset-filter
+drop	lib	19482	vs.core/prog--clojure-set--union--&
+drop	lib	19483	vs.core/prog--clojure-set--union--&
+drop	lib	19484	vs.core/prog--clojure-set--intersection--&
+drop	lib	19485	vs.core/prog--clojure-set--intersection--&
+drop	lib	19486	vs.core/prog--clojure-set--difference--&
+drop	lib	19487	vs.core/prog--clojure-set--difference--&
+drop	lib	19488	vs.core/prog--clojure-set--select
+drop	lib	19489	vs.core/prog--clojure-set--select
+drop	lib	19490	vs.core/prog--clojure-set--project
+drop	lib	19491	vs.core/prog--clojure-set--project
+drop	lib	19492	vs.core/prog--clojure-set--rename-keys
+drop	lib	19493	vs.core/prog--clojure-set--rename-keys
+drop	lib	19494	vs.core/prog--clojure-set--rename
+drop	lib	19495	vs.core/prog--clojure-set--rename
+drop	lib	19496	vs.core/prog--clojure-set--index
+drop	lib	19497	vs.core/prog--clojure-set--index
+drop	lib	19498	vs.core/prog--clojure-set--map-invert
+drop	lib	19499	vs.core/prog--clojure-set--map-invert
+drop	lib	19500	vs.core/prog--clojure-set--join--&
+drop	lib	19501	vs.core/prog--clojure-set--join--&
+drop	lib	19502	vs.core/prog--clojure-set--subset?
+drop	lib	19503	vs.core/prog--clojure-set--subset?
+drop	lib	19504	vs.core/prog--clojure-set--superset?
+drop	lib	19505	vs.core/prog--clojure-set--superset?
+drop	lib	19506	vs.core/prog-h-walk-record?
+drop	lib	19507	vs.core/prog-h-walk-record?
+drop	lib	19515	vs.core/prog--clojure-walk--walk
+drop	lib	19516	vs.core/prog--clojure-walk--postwalk
+drop	lib	19517	vs.core/prog--clojure-walk--postwalk
+drop	lib	19518	vs.core/prog--clojure-walk--prewalk
+drop	lib	19519	vs.core/prog--clojure-walk--prewalk
+drop	lib	19520	vs.core/prog--clojure-walk--keywordize-keys
+drop	lib	19521	vs.core/prog--clojure-walk--keywordize-keys
+drop	lib	19522	vs.core/prog--clojure-walk--stringify-keys
+drop	lib	19523	vs.core/prog--clojure-walk--stringify-keys
+drop	lib	19524	vs.core/prog--clojure-walk--prewalk-replace
+drop	lib	19525	vs.core/prog--clojure-walk--prewalk-replace
+drop	lib	19526	vs.core/prog--clojure-walk--postwalk-replace
+drop	lib	19527	vs.core/prog--clojure-walk--postwalk-replace
+drop	lib	19528	vs.core/prog--clojure-walk--postwalk-demo
+drop	lib	19529	vs.core/prog--clojure-walk--postwalk-demo
+drop	lib	19530	vs.core/prog--clojure-walk--prewalk-demo
+drop	lib	19531	vs.core/prog--clojure-walk--prewalk-demo
+drop	lib	19532	vs.core/prog--clojure-walk--macroexpand-all
+drop	lib	19533	vs.core/prog--clojure-walk--macroexpand-all
+drop	lib	19534	vs.core/prog-h-edn-err
+drop	lib	19535	vs.core/prog-h-edn-cps
+drop	lib	19536	vs.core/prog-h-edn-cps
+drop	lib	19537	vs.core/prog-h-edn-at
+drop	lib	19538	vs.core/prog-h-edn-at
+drop	lib	196	vs.core/vs-select-keys
+drop	lib	19603	vs.core/prog--clojure-edn--read-string--&
+drop	lib	19604	vs.core/prog--clojure-edn--read-string--&
+drop	lib	19605	vs.core/prog--clojure-edn--read--&
+drop	lib	19606	vs.core/prog-h-repl
+drop	lib	19607	vs.core/prog-h-repl
+drop	lib	19623	vs.core/prog-h-in-ns
+drop	lib	19624	vs.core/prog-h-in-ns
+drop	lib	19625	vs.core/prog-h-clojure-version
+drop	lib	19642	vs.core/prog-h-future?
+drop	lib	19643	vs.core/prog-h-future?
+drop	lib	19660	vs.core/prog-h-waitable-set?
+drop	lib	19661	vs.core/prog-h-waitable-set?
+drop	lib	19662	vs.core/prog-h-ws-members
+drop	lib	19663	vs.core/prog-h-ws-members
+drop	lib	19666	vs.core/prog-h-ws-collection?
+drop	lib	19667	vs.core/prog-h-ws-collection?
+drop	lib	19680	vs.core/prog-h-ws-stuck
+drop	lib	19689	vs.core/prog-h-stream?
+drop	lib	19690	vs.core/prog-h-stream?
+drop	lib	19691	vs.core/prog-h-stream-check
+drop	lib	19692	vs.core/prog-h-stream-check
+drop	lib	19693	vs.core/prog-h-stream-cell
+drop	lib	19694	vs.core/prog-h-stream-state
+drop	lib	19695	vs.core/prog-h-stream-closed?
+drop	lib	19696	vs.core/prog-h-stream-takers
+drop	lib	19697	vs.core/prog-h-stream-putters
+drop	lib	19698	vs.core/prog-h-stream-closed-error
+drop	lib	19699	vs.core/prog-h-stream-pop-taker
+drop	lib	19700	vs.core/prog-h-stream-pop-taker
+drop	lib	19701	vs.core/prog-h-stream-pop-putter
+drop	lib	19702	vs.core/prog-h-stream-pop-putter
+drop	lib	19742	vs.core/prog-h-worker-handle
+drop	lib	19743	vs.core/prog-h-worker-handle?
+drop	lib	19744	vs.core/prog-h-worker-handle?
+drop	lib	19748	vs.core/prog-h-thread-providers
+drop	lib	19749	vs.core/prog-h-thread-providers
+drop	lib	19756	vs.core/prog--thread-spawn
+drop	lib	19757	vs.core/prog--thread-spawn
+drop	lib	19763	vs.core/prog--pcalls--&
+drop	lib	19764	vs.core/prog--pcalls--&
+drop	lib	19766	vs.core/prog-h-keep-meta
+drop	lib	19767	vs.core/prog-h-keep-meta
+drop	lib	19783	vs.core/prog-h-field-cell
+drop	lib	19784	vs.core/prog-h-field-cell?
+drop	lib	19785	vs.core/prog-h-field-cell?
+drop	lib	19786	vs.core/prog-h-cell-get
+drop	lib	19787	vs.core/prog-h-cell-get
+drop	lib	19791	vs.core/prog-h-dot-get
+drop	lib	19792	vs.core/prog-h-dot-get
+drop	lib	19795	vs.core/prog-h-field-set!
+drop	lib	19796	vs.core/prog-h-field-set!
+drop	lib	19853	vs.core/prog-h-fieldable?
+drop	lib	19854	vs.core/prog-h-fieldable?
+drop	lib	19861	vs.core/prog-h-shape-sig
+drop	lib	19862	vs.core/prog-h-shape-sig
+drop	lib	19868	vs.core/prog-h-struct-type
+drop	lib	19869	vs.core/prog-h-struct-type
+drop	lib	19870	vs.core/prog-h-struct-key
+drop	lib	19871	vs.core/prog-h-struct-key
+drop	lib	19872	vs.core/prog-h-struct-get
+drop	lib	19873	vs.core/prog-h-struct-get
+drop	lib	19876	vs.core/prog-h-struct-print
+drop	lib	19877	vs.core/prog-h-struct-print
+drop	lib	19894	vs.core/prog-h-rec-shape!
+drop	lib	19895	vs.core/prog-h-rec-shape!
+drop	lib	19901	vs.core/line-range-qname
+drop	lib	19917	vs.core/rt-text-bytes
+drop	lib	19918	vs.core/rt-text-bytes
+drop	lib	19926	vs.core/line-range-of
+drop	lib	19927	vs.core/line-range-of
+drop	lib	19928	vs.core/bw-view
+drop	lib	19929	vs.core/bw-view
+drop	lib	19930	vs.core/key-base
+drop	lib	19934	vs.core/line-range-eol
+drop	lib	19935	vs.core/line-range-eol
+drop	lib	19952	vs.core/prog-h-line-chunk
+drop	lib	19960	vs.core/prog-h-line-parts
+drop	lib	19961	vs.core/prog-h-line-parts
+drop	lib	19962	vs.core/line-chunk-of
+drop	lib	19963	vs.core/line-chunk-of
+drop	lib	19967	vs.core/prog-h-line-chunks-of
+drop	lib	19968	vs.core/prog-h-line-chunks-of
+drop	lib	19969	vs.core/prog-h-line-chunks
+drop	lib	19970	vs.core/prog-h-fold-line-chunks
+drop	lib	19971	vs.core/prog-h-fold-line-chunks
+drop	lib	19972	vs.core/prog-h-fold-counted?
+drop	lib	19973	vs.core/prog-h-fold-counted?
+drop	lib	19991	vs.core/file-range-qname
+drop	lib	20014	vs.core/deferred-text-qname
+drop	lib	20028	vs.core/flat-map-qname
+drop	lib	20029	vs.core/flat-map-shape
+drop	lib	20030	vs.core/flat-map-shape
+drop	lib	20038	vs.core/flat-map-hooks!
+drop	lib	20043	vs.core/flat-map
+drop	lib	20044	vs.core/flat-map
+drop	lib	20045	vs.core/flat-off-at
+drop	lib	20046	vs.core/flat-off-at
+drop	lib	20062	vs.core/flat-map-count
+drop	lib	20083	vs.core/flat-len-lt?
+drop	lib	20085	vs.core/flat-len-lt?
+drop	lib	201	vs.core/vs-update
+drop	lib	20133	vs.core/flat-map-hash
+drop	lib	20183	vs.core/prog-h-c9-small?
+drop	lib	20184	vs.core/prog-h-c9-small?
+drop	lib	20218	vs.core/prog-h-c9-seed
+drop	lib	20219	vs.core/prog-h-c9-seed
+drop	lib	20297	vs.core/line-view-qname
+drop	lib	203	vs.core/vs-vector
+drop	lib	20305	vs.core/line-view-shape
+drop	lib	20309	vs.core/line-view
+drop	lib	20319	vs.core/line-view-offs-done?
+drop	lib	20320	vs.core/line-view-offs-done?
+drop	lib	20325	vs.core/line-view-past?
+drop	lib	20326	vs.core/line-view-past?
+drop	lib	20327	vs.core/line-view-vec-put
+drop	lib	20328	vs.core/line-view-vec-put
+drop	lib	20379	vs.core/prog-h-qname-cname
+drop	lib	20380	vs.core/prog-h-qname-cname
+drop	lib	20381	vs.core/prog-h-make-type-object
+drop	lib	20382	vs.core/prog-h-make-type-object
+drop	lib	204	vs.core/vswap!
+drop	lib	20400	vs.core/prog-h-vtake
+drop	lib	20425	vs.core/prog-h-proxy-check
+drop	lib	20426	vs.core/prog-h-proxy-check
+drop	lib	20446	vs.core/prog--create-struct--&
+drop	lib	20447	vs.core/prog-h-struct-keys
+drop	lib	20448	vs.core/prog-h-struct-base
+drop	lib	20449	vs.core/prog-h-struct-base
+drop	lib	20450	vs.core/prog--struct-map--&
+drop	lib	20451	vs.core/prog--struct-map--&
+drop	lib	20462	vs.core/prog-h-ds-sym
+drop	lib	20463	vs.core/prog-h-ds-amp?
+drop	lib	20498	vs.core/prog-h-println
+drop	lib	20502	vs.core/prog-h-repl-doc
+drop	lib	20503	vs.core/prog-h-repl-doc
+drop	lib	20508	vs.core/prog-h-repl-dir
+drop	lib	20510	vs.core/prog-h-repl-match?
+drop	lib	20511	vs.core/prog-h-repl-match?
+drop	lib	20527	vs.core/prog-h-repl-source
+drop	lib	20556	vs.core/prog-h-pp-block
+drop	lib	20557	vs.core/prog-h-pp-block
+drop	lib	20574	vs.core/prog-h-pp-spaces
+drop	lib	20575	vs.core/prog-h-pp-spaces
+drop	lib	20583	vs.core/prog-h-pp-st
+drop	lib	20584	vs.core/prog-h-pp-st
+drop	lib	20594	vs.core/prog-h-pp-opt
+drop	lib	20595	vs.core/prog-h-pp-opt
+drop	lib	20596	vs.core/prog-h-pp-write
+drop	lib	20597	vs.core/prog-h-pp-write
+drop	lib	20600	vs.core/prog--clojure-pprint--write--&
+drop	lib	20601	vs.core/prog--clojure-pprint--write--&
+drop	lib	20614	vs.core/prog-h-pp-dashes
+drop	lib	20615	vs.core/prog-h-pp-dashes
+drop	lib	20638	vs.core/prog-h-clf-p
+drop	lib	20639	vs.core/prog-h-clf-p
+drop	lib	20645	vs.core/prog-h-clf-rep
+drop	lib	20646	vs.core/prog-h-clf-rep
+drop	lib	20659	vs.core/prog-h-clf-unsupported
+drop	lib	20667	vs.core/prog-h-clf
+drop	lib	20668	vs.core/prog--clojure-pprint--cl-format--&
+drop	lib	20669	vs.core/prog--clojure-pprint--cl-format--&
+drop	lib	20670	vs.core/prog-h-pp-formatter
+drop	lib	20673	vs.core/prog-h-pp-formatter-out
+drop	lib	20675	vs.core/prog-h-doc-chunk-0
+drop	lib	20676	vs.core/prog-h-doc-chunk-1
+drop	lib	20677	vs.core/prog-h-doc-chunk-2
+drop	lib	20678	vs.core/prog-h-doc-chunk-3
+drop	lib	20679	vs.core/prog-h-doc-chunk-4
+drop	lib	20680	vs.core/prog-h-doc-chunk-5
+drop	lib	20681	vs.core/prog-h-doc-chunk-6
+drop	lib	20682	vs.core/prog-h-doc-chunk-7
+drop	lib	20683	vs.core/prog-h-doc-chunk-8
+drop	lib	20684	vs.core/prog-h-doc-chunk-9
+drop	lib	20685	vs.core/prog-h-doc-chunk-10
+drop	lib	20686	vs.core/prog-h-doc-chunk-11
+drop	lib	20687	vs.core/prog-h-doc-chunk-12
+drop	lib	20688	vs.core/prog-h-doc-chunk-13
+drop	lib	20689	vs.core/prog-h-doc-chunk-14
+drop	lib	20690	vs.core/prog-h-doc-chunk-15
+drop	lib	20691	vs.core/prog-h-doc-chunk-16
+drop	lib	20692	vs.core/prog-h-doc-chunk-17
+drop	lib	20693	vs.core/prog-h-doc-chunk-18
+drop	lib	20694	vs.core/prog-h-doc-chunk-19
+drop	lib	20698	vs.core/prog-h-doc-chunk-23
+drop	lib	20699	vs.core/prog-h-doc-chunk-24
+drop	lib	20725	vs.core/prog-h-mm-dominates?
+drop	lib	20726	vs.core/prog-h-mm-dominates?
+drop	lib	20730	vs.core/prog-h-mm-resolve
+drop	lib	20731	vs.core/prog-h-mm-resolve
+drop	lib	20738	vs.core/prog-h-defmulti-kwr
+drop	lib	20739	vs.core/prog-h-defmulti-kwr
+drop	lib	20747	vs.core/prog-h-mm-prefer
+drop	lib	20748	vs.core/prog-h-mm-prefer
+drop	lib	20760	vs.core/prog-h-rd-mode
+drop	lib	20761	vs.core/prog-h-rd-mode
+drop	lib	20762	vs.core/prog-h-rd-fs
+drop	lib	20763	vs.core/prog-h-rd-fs
+drop	lib	20768	vs.core/prog-h-rd-special?
+drop	lib	20769	vs.core/prog-h-rd-special?
+drop	lib	20776	vs.core/prog-h-rd-head?
+drop	lib	20777	vs.core/prog-h-rd-head?
+drop	lib	20822	vs.core/prog-h-sq-c
+drop	lib	20823	vs.core/prog-h-l1
+drop	lib	20824	vs.core/prog-h-l2
+drop	lib	20825	vs.core/prog-h-l3
+drop	lib	20836	vs.core/prog-h-sq-apply
+drop	lib	20863	vs.core/prog-h-map-or0
+drop	lib	20864	vs.core/prog-h-map-or0
+drop	lib	20865	vs.core/prog-h-ptab-reg!
+drop	lib	20866	vs.core/prog-h-ptab-reg!
+drop	lib	20869	vs.core/prog-h-ptab-of
+drop	lib	20870	vs.core/prog-h-ptab-of
+drop	lib	20871	vs.core/prog-h-ptab-put!
+drop	lib	20872	vs.core/prog-h-ptab-put!
+drop	lib	20883	vs.core/prog-h-type-def!
+drop	lib	20884	vs.core/prog-h-proto-type!
+drop	lib	20885	vs.core/prog-h-proto-type!
+drop	lib	20892	vs.core/prog-h-host-pkg?
+drop	lib	20893	vs.core/prog-h-host-pkg?
+drop	lib	20898	vs.core/prog-h-extend-methods
+drop	lib	20899	vs.core/prog-h-extend-methods
+drop	lib	20902	vs.core/prog--extend--&
+drop	lib	20903	vs.core/prog--extend--&
+drop	lib	20910	vs.core/prog-h-rec-ext
+drop	lib	20911	vs.core/prog-h-rec-ext
+drop	lib	20914	vs.core/prog-h-arr-classes
+drop	lib	20915	vs.core/prog-h-arr-classes
+drop	lib	21041	vs.core/prog--sorted-map-by--&
+drop	lib	21042	vs.core/prog--sorted-map-by--&
+drop	lib	21045	vs.core/prog--sorted-set-by--&
+drop	lib	21046	vs.core/prog--sorted-set-by--&
+drop	lib	21047	vs.core/prog-h-sc-key
+drop	lib	21048	vs.core/prog-h-sc-key
+drop	lib	21049	vs.core/prog-h-sc-in?
+drop	lib	21050	vs.core/prog-h-sc-in?
+drop	lib	21051	vs.core/prog-h-sc-up?
+drop	lib	21052	vs.core/prog-h-sc-from
+drop	lib	21053	vs.core/prog-h-sc-head
+drop	lib	21054	vs.core/prog-h-sc-head
+drop	lib	21163	vs.core/prog-h-fileseq-join
+drop	lib	21164	vs.core/prog-h-fileseq-join
+drop	lib	21170	vs.core/prog--file-seq--1
+drop	lib	21173	vs.core/file-bytes
+drop	lib	21174	vs.core/file-bytes
+drop	lib	21175	vs.core/assert*
+drop	lib	21176	vs.core/assert*
+drop	lib	21202	vs.core/prog-h-ea-demote
+drop	lib	21206	vs.core/prog-h-ea-parked
+drop	lib	21207	vs.core/prog-h-ea-parked
+drop	lib	21210	vs.core/prog-h-ea-skip-hi
+drop	lib	21211	vs.core/prog-h-ea-skip-hi
+drop	lib	21226	vs.core/prog-h-ea-wake1
+drop	lib	21227	vs.core/prog-h-ea-wake1
+drop	lib	21231	vs.core/run-parked!
+drop	lib	21232	vs.core/rt-kstat-relinearize-skipped
+drop	lib	21233	vs.core/rt-kstat-relinearize-skipped
+drop	lib	21234	vs.core/rt-kstat-array-repr
+drop	lib	21235	vs.core/rt-kstat-array-repr
+drop	lib	21236	vs.core/rt-kstat-alloc-bytes
+drop	lib	21237	vs.core/prog-h-ea-of
+drop	lib	21265	vs.core/prog-h-fold-apply-chunks
+drop	lib	21266	vs.core/prog-h-fold-apply-chunks
+drop	lib	21267	vs.core/par-xf-apply
+drop	lib	21268	vs.core/par-xf-apply
+drop	lib	21277	vs.core/prog-h-nonzero32?
+drop	lib	21278	vs.core/prog-h-nonzero32?
+drop	lib	21287	vs.core/prog-h-child-cache
+drop	lib	21288	vs.core/prog-h-child-cache
+drop	lib	21293	vs.core/vs-v-int-array
+drop	lib	21294	vs.core/vs-v-long-array
+drop	lib	21295	vs.core/vs-v-float-array
+drop	lib	21296	vs.core/vs-v-float-array
+drop	lib	53	vs.core/vs-assoc
+drop	lib	54	vs.core/vs-conj
+drop	lib	55	vs.core/vs-disj
+drop	lib	56	vs.core/vs-dissoc
+drop	lib	57	vs.core/vs-pop
+drop	lib	97	vs.core/-c2-hash-map0
+drop	rx	4393	program/rx:ra
+drop	rx	4394	program/rx:cfree
+drop	rx	4418	program/rx:isdigit
+drop	rx	4421	program/rx:isalnum
+drop	rx	4423	program/rx:atolower
+drop	rx	4427	program/rx:u8step
+drop	rx	4436	program/rx:pred
+drop	rx	4482	program/rx:info
+drop	rx	4484	program/rx:study
+drop	rx	4849	program/rx:stepat
+drop	rx	4853	program/rx:assert
+drop	rx	4858	program/rx:g
+drop	rx	4859	program/rx:gset
+drop	rx	4862	program/rx:bt
+drop	rx	4887	program/rx:cnew
+drop	rx	4888	program/rx:xnew
+drop	rx	4889	program/rx:xfree
+drop	rx	4893	program/rx:exec
+leaf	lib	*'
+leaf	lib	+'
+leaf	lib	-'
+leaf	lib	--
+leaf	lib	-c2-hash-map0
+leaf	lib	/
+leaf	lib	<
+leaf	lib	<=
+leaf	lib	==
+leaf	lib	>
+leaf	lib	>=
+leaf	lib	_atom-raw-deref
+leaf	lib	add-watch
+leaf	lib	admit-store!
+leaf	lib	agent
+leaf	lib	all-map-or-nil?
+leaf	lib	alter
+leaf	lib	array
+leaf	lib	assert*
+leaf	lib	async-iter-end
+leaf	lib	async-iter-result
+leaf	lib	async-iter-source
+leaf	lib	async-iterable
+leaf	lib	async-st
+leaf	lib	async-to-array-step
+leaf	lib	await
+leaf	lib	await-for
+leaf	lib	binary
+leaf	lib	binary-ubyte
+leaf	lib	binary?
+leaf	lib	bit-or
+leaf	lib	bit-xor
+leaf	lib	booleans
+leaf	lib	bw-view
+leaf	lib	byte-index-of
+leaf	lib	byte-last-index-of
+leaf	lib	caps-intern
+leaf	lib	carrier-first
+leaf	lib	chars
+leaf	lib	clojure-edn--read
+leaf	lib	clojure-edn--read-string
+leaf	lib	clojure-pprint--cl-format
+leaf	lib	clojure-pprint--write
+leaf	lib	clojure-set--difference
+leaf	lib	clojure-set--index
+leaf	lib	clojure-set--intersection
+leaf	lib	clojure-set--join
+leaf	lib	clojure-set--map-invert
+leaf	lib	clojure-set--project
+leaf	lib	clojure-set--rename
+leaf	lib	clojure-set--rename-keys
+leaf	lib	clojure-set--select
+leaf	lib	clojure-set--subset?
+leaf	lib	clojure-set--superset?
+leaf	lib	clojure-set--union
+leaf	lib	clojure-string--capitalize
+leaf	lib	clojure-string--last-index-of
+leaf	lib	clojure-string--re-quote-replacement
+leaf	lib	clojure-string--reverse
+leaf	lib	clojure-string--trim-newline
+leaf	lib	clojure-string--triml
+leaf	lib	clojure-string--trimr
+leaf	lib	clojure-walk--keywordize-keys
+leaf	lib	clojure-walk--macroexpand-all
+leaf	lib	clojure-walk--postwalk
+leaf	lib	clojure-walk--postwalk-demo
+leaf	lib	clojure-walk--postwalk-replace
+leaf	lib	clojure-walk--prewalk
+leaf	lib	clojure-walk--prewalk-demo
+leaf	lib	clojure-walk--prewalk-replace
+leaf	lib	clojure-walk--stringify-keys
+leaf	lib	clojure-walk--walk
+leaf	lib	clojure.core/*'
+leaf	lib	clojure.core/+'
+leaf	lib	clojure.core/-'
+leaf	lib	clojure.core/<
+leaf	lib	clojure.core/<=
+leaf	lib	clojure.core/==
+leaf	lib	clojure.core/>
+leaf	lib	clojure.core/>=
+leaf	lib	clojure.core/add-watch
+leaf	lib	clojure.core/agent
+leaf	lib	clojure.core/alter
+leaf	lib	clojure.core/await
+leaf	lib	clojure.core/await-for
+leaf	lib	clojure.core/binary
+leaf	lib	clojure.core/binary-ubyte
+leaf	lib	clojure.core/binary?
+leaf	lib	clojure.core/bit-or
+leaf	lib	clojure.core/bit-xor
+leaf	lib	clojure.core/booleans
+leaf	lib	clojure.core/chars
+leaf	lib	clojure.core/create-struct
+leaf	lib	clojure.core/dec
+leaf	lib	clojure.core/dec'
+leaf	lib	clojure.core/disj
+leaf	lib	clojure.core/disj!
+leaf	lib	clojure.core/every-pred
+leaf	lib	clojure.core/extend
+leaf	lib	clojure.core/file-seq
+leaf	lib	clojure.core/inc
+leaf	lib	clojure.core/inc'
+leaf	lib	clojure.core/interleave
+leaf	lib	clojure.core/ints
+leaf	lib	clojure.core/juxt
+leaf	lib	clojure.core/longs
+leaf	lib	clojure.core/max-key
+leaf	lib	clojure.core/min-key
+leaf	lib	clojure.core/neg?
+leaf	lib	clojure.core/not-any?
+leaf	lib	clojure.core/not-every?
+leaf	lib	clojure.core/not=
+leaf	lib	clojure.core/nthnext
+leaf	lib	clojure.core/nthrest
+leaf	lib	clojure.core/object?
+leaf	lib	clojure.core/pcalls
+leaf	lib	clojure.core/printf
+leaf	lib	clojure.core/println
+leaf	lib	clojure.core/remove-watch
+leaf	lib	clojure.core/restart-agent
+leaf	lib	clojure.core/send
+leaf	lib	clojure.core/send-off
+leaf	lib	clojure.core/send-via
+leaf	lib	clojure.core/sequence
+leaf	lib	clojure.core/shorts
+leaf	lib	clojure.core/slurp-bytes
+leaf	lib	clojure.core/some-fn
+leaf	lib	clojure.core/sorted-map-by
+leaf	lib	clojure.core/sorted-map?
+leaf	lib	clojure.core/sorted-set
+leaf	lib	clojure.core/sorted-set-by
+leaf	lib	clojure.core/sorted-set?
+leaf	lib	clojure.core/struct-map
+leaf	lib	clojure.core/take-last
+leaf	lib	clojure.core/undefined?
+leaf	lib	clojure.core/volatile!
+leaf	lib	clojure.core/vreset!
+leaf	lib	clojure.core/zero?
+leaf	lib	clojure.edn/read
+leaf	lib	clojure.edn/read-string
+leaf	lib	clojure.set/difference
+leaf	lib	clojure.set/index
+leaf	lib	clojure.set/intersection
+leaf	lib	clojure.set/join
+leaf	lib	clojure.set/map-invert
+leaf	lib	clojure.set/project
+leaf	lib	clojure.set/rename
+leaf	lib	clojure.set/rename-keys
+leaf	lib	clojure.set/select
+leaf	lib	clojure.set/subset?
+leaf	lib	clojure.set/superset?
+leaf	lib	clojure.set/union
+leaf	lib	clojure.string/capitalize
+leaf	lib	clojure.string/last-index-of
+leaf	lib	clojure.string/re-quote-replacement
+leaf	lib	clojure.string/reverse
+leaf	lib	clojure.string/trim-newline
+leaf	lib	clojure.string/triml
+leaf	lib	clojure.string/trimr
+leaf	lib	clojure.walk/keywordize-keys
+leaf	lib	clojure.walk/macroexpand-all
+leaf	lib	clojure.walk/postwalk
+leaf	lib	clojure.walk/postwalk-demo
+leaf	lib	clojure.walk/postwalk-replace
+leaf	lib	clojure.walk/prewalk
+leaf	lib	clojure.walk/prewalk-demo
+leaf	lib	clojure.walk/prewalk-replace
+leaf	lib	clojure.walk/stringify-keys
+leaf	lib	clojure.walk/walk
+leaf	lib	compare-and-set!
+leaf	lib	core-proto-extend!
+leaf	lib	create-struct
+leaf	lib	dec
+leaf	lib	dec'
+leaf	lib	deferred-text-qname
+leaf	lib	delay*
+leaf	lib	disj
+leaf	lib	disj!
+leaf	lib	drop-async-step
+leaf	lib	drop-while-async-step
+leaf	lib	equal-sets
+leaf	lib	every-pred
+leaf	lib	extend
+leaf	lib	file-bytes
+leaf	lib	file-range-qname
+leaf	lib	file-seq
+leaf	lib	filter-async-step
+leaf	lib	flat-len-lt?
+leaf	lib	flat-map
+leaf	lib	flat-map-count
+leaf	lib	flat-map-hash
+leaf	lib	flat-map-hooks!
+leaf	lib	flat-map-qname
+leaf	lib	flat-map-shape
+leaf	lib	flat-off-at
+leaf	lib	fold
+leaf	lib	fold-cache-arm!
+leaf	lib	inc
+leaf	lib	inc'
+leaf	lib	inst-protocol
+leaf	lib	interleave
+leaf	lib	ints
+leaf	lib	iter-seq
+leaf	lib	js--kr-alloc_big
+leaf	lib	js--kr-alloc_blocks
+leaf	lib	js--kr-alloc_c15_audit
+leaf	lib	js--kr-alloc_class_audit
+leaf	lib	js--kr-alloc_free_pairs
+leaf	lib	js--kr-alloc_my_pages
+leaf	lib	js--kr-alloc_owner_census
+leaf	lib	js--kr-alloc_page_info
+leaf	lib	js--kr-alloc_release_pages
+leaf	lib	js--kr-alloc_set_thread_id
+leaf	lib	js--kr-alloc_thread_stats
+leaf	lib	js--kr-alloc_trace
+leaf	lib	js--kr-alloc_trace_off
+leaf	lib	js--kr-alloc_trace_on
+leaf	lib	js--kr-blob_off
+leaf	lib	js--kr-eek_key_hash
+leaf	lib	js--kr-free_blocks
+leaf	lib	js--kr-ks_disable
+leaf	lib	js--kr-ks_enable
+leaf	lib	js--kr-ks_enabled
+leaf	lib	js--kr-ks_sync
+leaf	lib	js--kr-memory_pages
+leaf	lib	js--kr-par_serial
+leaf	lib	js--kr-par_spawned
+leaf	lib	js--kr-reader_units
+leaf	lib	js--kr-region_ctr
+leaf	lib	js--kr-retire_begin_read
+leaf	lib	js--kr-retire_collect
+leaf	lib	js--kr-retire_counters
+leaf	lib	js--kr-retire_diff_count
+leaf	lib	js--kr-retire_diff_stats
+leaf	lib	js--kr-retire_end_read
+leaf	lib	js--kr-retire_epoch_current
+leaf	lib	js--kr-retire_epoch_inc
+leaf	lib	js--kr-retire_free_stats
+leaf	lib	js--kr-retire_ledger_stats
+leaf	lib	js--kr-retire_min_safe_epoch
+leaf	lib	js--kr-retire_readers
+leaf	lib	js--kr-retire_set_last_swept
+leaf	lib	js--kr-retire_sweep
+leaf	lib	js--kr-unit_reclaimed
+leaf	lib	js--kr-unit_scan_visits
+leaf	lib	js-falsy?
+leaf	lib	juxt
+leaf	lib	key-base
+leaf	lib	known-collection-type?
+leaf	lib	lazy-cell-cons
+leaf	lib	line-chunk-of
+leaf	lib	line-range-eol
+leaf	lib	line-range-of
+leaf	lib	line-range-qname
+leaf	lib	line-view
+leaf	lib	line-view-offs-done?
+leaf	lib	line-view-past?
+leaf	lib	line-view-qname
+leaf	lib	line-view-shape
+leaf	lib	line-view-vec-put
+leaf	lib	long-overflow-mode
+leaf	lib	longs
+leaf	lib	map-arg?
+leaf	lib	map-count
+leaf	lib	map-get
+leaf	lib	map-has
+leaf	lib	map-type?
+leaf	lib	max-key
+leaf	lib	merge-with-into
+leaf	lib	merge-with-map-get
+leaf	lib	merge-with-map-keys
+leaf	lib	min-key
+leaf	lib	neg?
+leaf	lib	node-seq
+leaf	lib	not-any?
+leaf	lib	not-every?
+leaf	lib	not=
+leaf	lib	nthnext
+leaf	lib	nthrest
+leaf	lib	num-decx
+leaf	lib	num-incx
+leaf	lib	number-negative?
+leaf	lib	object?
+leaf	lib	par-xf-apply
+leaf	lib	pcalls
+leaf	lib	print-method-mfn
+leaf	lib	printf
+leaf	lib	println
+leaf	lib	prog--*'--&
+leaf	lib	prog--*'--1
+leaf	lib	prog--*'--2
+leaf	lib	prog--+'--&
+leaf	lib	prog--+'--1
+leaf	lib	prog--+'--2
+leaf	lib	prog---'--&
+leaf	lib	prog---'--1
+leaf	lib	prog---'--2
+leaf	lib	prog------&
+leaf	lib	prog--<--&
+leaf	lib	prog--<=--&
+leaf	lib	prog--==--&
+leaf	lib	prog-->--&
+leaf	lib	prog-->=--&
+leaf	lib	prog--add-watch--3
+leaf	lib	prog--agent--&
+leaf	lib	prog--alter--&
+leaf	lib	prog--await--&
+leaf	lib	prog--await-for--&
+leaf	lib	prog--binary--0
+leaf	lib	prog--binary--1
+leaf	lib	prog--binary--2
+leaf	lib	prog--binary--3
+leaf	lib	prog--binary-ubyte--2
+leaf	lib	prog--binary?--1
+leaf	lib	prog--bit-or--&
+leaf	lib	prog--bit-xor--&
+leaf	lib	prog--booleans--1
+leaf	lib	prog--chars--1
+leaf	lib	prog--clojure-edn--read--&
+leaf	lib	prog--clojure-edn--read-string--&
+leaf	lib	prog--clojure-pprint--cl-format--&
+leaf	lib	prog--clojure-pprint--write--&
+leaf	lib	prog--clojure-set--difference--&
+leaf	lib	prog--clojure-set--index
+leaf	lib	prog--clojure-set--intersection--&
+leaf	lib	prog--clojure-set--join--&
+leaf	lib	prog--clojure-set--map-invert
+leaf	lib	prog--clojure-set--project
+leaf	lib	prog--clojure-set--rename
+leaf	lib	prog--clojure-set--rename-keys
+leaf	lib	prog--clojure-set--select
+leaf	lib	prog--clojure-set--subset?
+leaf	lib	prog--clojure-set--superset?
+leaf	lib	prog--clojure-set--union--&
+leaf	lib	prog--clojure-string--capitalize
+leaf	lib	prog--clojure-string--last-index-of
+leaf	lib	prog--clojure-string--re-quote-replacement
+leaf	lib	prog--clojure-string--reverse
+leaf	lib	prog--clojure-string--trim-newline
+leaf	lib	prog--clojure-string--triml
+leaf	lib	prog--clojure-string--trimr
+leaf	lib	prog--clojure-walk--keywordize-keys
+leaf	lib	prog--clojure-walk--macroexpand-all
+leaf	lib	prog--clojure-walk--postwalk
+leaf	lib	prog--clojure-walk--postwalk-demo
+leaf	lib	prog--clojure-walk--postwalk-replace
+leaf	lib	prog--clojure-walk--prewalk
+leaf	lib	prog--clojure-walk--prewalk-demo
+leaf	lib	prog--clojure-walk--prewalk-replace
+leaf	lib	prog--clojure-walk--stringify-keys
+leaf	lib	prog--clojure-walk--walk
+leaf	lib	prog--create-struct--&
+leaf	lib	prog--dec
+leaf	lib	prog--dec'--1
+leaf	lib	prog--delay*
+leaf	lib	prog--disj!--&
+leaf	lib	prog--disj--&
+leaf	lib	prog--every-pred--&
+leaf	lib	prog--extend--&
+leaf	lib	prog--file-seq--1
+leaf	lib	prog--fold--2
+leaf	lib	prog--fold--3
+leaf	lib	prog--fold--4
+leaf	lib	prog--inc
+leaf	lib	prog--inc'--1
+leaf	lib	prog--interleave--&
+leaf	lib	prog--ints--1
+leaf	lib	prog--js--kr-alloc_big--1
+leaf	lib	prog--js--kr-alloc_blocks--2
+leaf	lib	prog--js--kr-alloc_c15_audit--0
+leaf	lib	prog--js--kr-alloc_class_audit--0
+leaf	lib	prog--js--kr-alloc_free_pairs--2
+leaf	lib	prog--js--kr-alloc_my_pages--1
+leaf	lib	prog--js--kr-alloc_owner_census--1
+leaf	lib	prog--js--kr-alloc_page_info--1
+leaf	lib	prog--js--kr-alloc_release_pages--0
+leaf	lib	prog--js--kr-alloc_set_thread_id--1
+leaf	lib	prog--js--kr-alloc_thread_stats--0
+leaf	lib	prog--js--kr-alloc_trace--0
+leaf	lib	prog--js--kr-alloc_trace_off--0
+leaf	lib	prog--js--kr-alloc_trace_on--0
+leaf	lib	prog--js--kr-blob_off--1
+leaf	lib	prog--js--kr-eek_key_hash--0
+leaf	lib	prog--js--kr-free_blocks--1
+leaf	lib	prog--js--kr-ks_disable--0
+leaf	lib	prog--js--kr-ks_enable--1
+leaf	lib	prog--js--kr-ks_enabled--0
+leaf	lib	prog--js--kr-ks_sync--0
+leaf	lib	prog--js--kr-memory_pages--0
+leaf	lib	prog--js--kr-par_serial--0
+leaf	lib	prog--js--kr-par_spawned--0
+leaf	lib	prog--js--kr-reader_units--0
+leaf	lib	prog--js--kr-region_ctr--0
+leaf	lib	prog--js--kr-retire_begin_read--0
+leaf	lib	prog--js--kr-retire_collect--2
+leaf	lib	prog--js--kr-retire_counters--0
+leaf	lib	prog--js--kr-retire_diff_count--2
+leaf	lib	prog--js--kr-retire_diff_count--3
+leaf	lib	prog--js--kr-retire_diff_stats--2
+leaf	lib	prog--js--kr-retire_diff_stats--3
+leaf	lib	prog--js--kr-retire_end_read--1
+leaf	lib	prog--js--kr-retire_epoch_current--0
+leaf	lib	prog--js--kr-retire_epoch_inc--0
+leaf	lib	prog--js--kr-retire_free_stats--2
+leaf	lib	prog--js--kr-retire_ledger_stats--0
+leaf	lib	prog--js--kr-retire_min_safe_epoch--0
+leaf	lib	prog--js--kr-retire_readers--1
+leaf	lib	prog--js--kr-retire_set_last_swept--1
+leaf	lib	prog--js--kr-retire_sweep--0
+leaf	lib	prog--js--kr-unit_reclaimed--0
+leaf	lib	prog--js--kr-unit_scan_visits--0
+leaf	lib	prog--juxt--&
+leaf	lib	prog--longs--1
+leaf	lib	prog--max-key--&
+leaf	lib	prog--min-key--&
+leaf	lib	prog--neg?
+leaf	lib	prog--not-any?
+leaf	lib	prog--not-every?
+leaf	lib	prog--not=--&
+leaf	lib	prog--nthnext
+leaf	lib	prog--nthrest
+leaf	lib	prog--number-negative?
+leaf	lib	prog--object?--1
+leaf	lib	prog--pcalls--&
+leaf	lib	prog--printf--&
+leaf	lib	prog--println--0
+leaf	lib	prog--println--1
+leaf	lib	prog--println--2
+leaf	lib	prog--println--3
+leaf	lib	prog--println--4
+leaf	lib	prog--println--5
+leaf	lib	prog--println--6
+leaf	lib	prog--println--7
+leaf	lib	prog--println--8
+leaf	lib	prog--remove-watch--2
+leaf	lib	prog--restart-agent--&
+leaf	lib	prog--send--&
+leaf	lib	prog--send-off--&
+leaf	lib	prog--send-via--&
+leaf	lib	prog--sequence--&
+leaf	lib	prog--shorts--1
+leaf	lib	prog--slurp-bytes--1
+leaf	lib	prog--some-fn--&
+leaf	lib	prog--sorted-map-by--&
+leaf	lib	prog--sorted-map?--1
+leaf	lib	prog--sorted-set--&
+leaf	lib	prog--sorted-set-by--&
+leaf	lib	prog--sorted-set?--1
+leaf	lib	prog--struct-map--&
+leaf	lib	prog--take-last
+leaf	lib	prog--thread-pcalls--&
+leaf	lib	prog--thread-spawn
+leaf	lib	prog--undefined?--1
+leaf	lib	prog--volatile!--1
+leaf	lib	prog--vreset!--2
+leaf	lib	prog--vs-core--byte-index-of--3
+leaf	lib	prog--vs-core--byte-last-index-of--3
+leaf	lib	prog--zero?
+leaf	lib	prog-h-agent-cast
+leaf	lib	prog-h-agent-opt!
+leaf	lib	prog-h-agent?
+leaf	lib	prog-h-arr-classes
+leaf	lib	prog-h-aset-coerce
+leaf	lib	prog-h-assert-fail
+leaf	lib	prog-h-async-next
+leaf	lib	prog-h-await-check
+leaf	lib	prog-h-await-timeout-ms
+leaf	lib	prog-h-bin-piece
+leaf	lib	prog-h-byte-clamp
+leaf	lib	prog-h-c9-seed
+leaf	lib	prog-h-c9-small?
+leaf	lib	prog-h-caps-admit-found
+leaf	lib	prog-h-caps-ceiling
+leaf	lib	prog-h-caps-join
+leaf	lib	prog-h-caps-names
+leaf	lib	prog-h-caps-open?
+leaf	lib	prog-h-caps-outside
+leaf	lib	prog-h-caps-refuse
+leaf	lib	prog-h-cast-num
+leaf	lib	prog-h-cast-number
+leaf	lib	prog-h-cell-get
+leaf	lib	prog-h-child-cache
+leaf	lib	prog-h-chunk-head
+leaf	lib	prog-h-clf
+leaf	lib	prog-h-clf-p
+leaf	lib	prog-h-clf-rep
+leaf	lib	prog-h-clf-unsupported
+leaf	lib	prog-h-clojure-version
+leaf	lib	prog-h-concat-async?
+leaf	lib	prog-h-core-macro-names
+leaf	lib	prog-h-count-any
+leaf	lib	prog-h-count-num
+leaf	lib	prog-h-cs-acc-str
+leaf	lib	prog-h-cs-cidx
+leaf	lib	prog-h-cset-count
+leaf	lib	prog-h-cset-filter
+leaf	lib	prog-h-cset-maxi
+leaf	lib	prog-h-cycle-next
+leaf	lib	prog-h-def-unbound
+leaf	lib	prog-h-defmulti-kwr
+leaf	lib	prog-h-defonce
+leaf	lib	prog-h-deref2
+leaf	lib	prog-h-derefable?
+leaf	lib	prog-h-doc-chunk-0
+leaf	lib	prog-h-doc-chunk-1
+leaf	lib	prog-h-doc-chunk-10
+leaf	lib	prog-h-doc-chunk-11
+leaf	lib	prog-h-doc-chunk-12
+leaf	lib	prog-h-doc-chunk-13
+leaf	lib	prog-h-doc-chunk-14
+leaf	lib	prog-h-doc-chunk-15
+leaf	lib	prog-h-doc-chunk-16
+leaf	lib	prog-h-doc-chunk-17
+leaf	lib	prog-h-doc-chunk-18
+leaf	lib	prog-h-doc-chunk-19
+leaf	lib	prog-h-doc-chunk-2
+leaf	lib	prog-h-doc-chunk-23
+leaf	lib	prog-h-doc-chunk-24
+leaf	lib	prog-h-doc-chunk-3
+leaf	lib	prog-h-doc-chunk-4
+leaf	lib	prog-h-doc-chunk-5
+leaf	lib	prog-h-doc-chunk-6
+leaf	lib	prog-h-doc-chunk-7
+leaf	lib	prog-h-doc-chunk-8
+leaf	lib	prog-h-doc-chunk-9
+leaf	lib	prog-h-doc-meta-of
+leaf	lib	prog-h-dot-get
+leaf	lib	prog-h-ds-amp?
+leaf	lib	prog-h-ds-sym
+leaf	lib	prog-h-ea-demote
+leaf	lib	prog-h-ea-of
+leaf	lib	prog-h-ea-parked
+leaf	lib	prog-h-ea-skip-hi
+leaf	lib	prog-h-ea-wake1
+leaf	lib	prog-h-edn-at
+leaf	lib	prog-h-edn-cps
+leaf	lib	prog-h-edn-err
+leaf	lib	prog-h-extend-methods
+leaf	lib	prog-h-field-cell
+leaf	lib	prog-h-field-cell?
+leaf	lib	prog-h-field-set!
+leaf	lib	prog-h-fieldable?
+leaf	lib	prog-h-fileseq-join
+leaf	lib	prog-h-fmt-bad-flags
+leaf	lib	prog-h-fmt-bad-index
+leaf	lib	prog-h-fmt-bad-precision
+leaf	lib	prog-h-fmt-bad-width
+leaf	lib	prog-h-fmt-call
+leaf	lib	prog-h-fmt-chr
+leaf	lib	prog-h-fmt-conversion
+leaf	lib	prog-h-fmt-digit?
+leaf	lib	prog-h-fmt-ex
+leaf	lib	prog-h-fmt-fill-sci
+leaf	lib	prog-h-fmt-get
+leaf	lib	prog-h-fmt-has?
+leaf	lib	prog-h-fmt-isa?
+leaf	lib	prog-h-fmt-letter?
+leaf	lib	prog-h-fmt-long-hash
+leaf	lib	prog-h-fmt-mismatch
+leaf	lib	prog-h-fmt-missing-arg
+leaf	lib	prog-h-fmt-missing-width
+leaf	lib	prog-h-fmt-mk
+leaf	lib	prog-h-fmt-sp
+leaf	lib	prog-h-fmt-strip0
+leaf	lib	prog-h-fmt-unknown
+leaf	lib	prog-h-fmt-upper
+leaf	lib	prog-h-fold-apply-chunks
+leaf	lib	prog-h-fold-counted?
+leaf	lib	prog-h-fold-line-chunks
+leaf	lib	prog-h-fold-slice-key
+leaf	lib	prog-h-fold-slices
+leaf	lib	prog-h-future-cancelled?
+leaf	lib	prog-h-future-failed
+leaf	lib	prog-h-future?
+leaf	lib	prog-h-gen-force
+leaf	lib	prog-h-gensym-form!
+leaf	lib	prog-h-gsym-k
+leaf	lib	prog-h-gsym-tag
+leaf	lib	prog-h-hier-assignable?
+leaf	lib	prog-h-hier-atom
+leaf	lib	prog-h-hier-get
+leaf	lib	prog-h-hier-has?
+leaf	lib	prog-h-hier-tf
+leaf	lib	prog-h-hof-stages
+leaf	lib	prog-h-host-pkg?
+leaf	lib	prog-h-i32?
+leaf	lib	prog-h-iatom
+leaf	lib	prog-h-iatom-acc4
+leaf	lib	prog-h-iatom-reset-vals
+leaf	lib	prog-h-in
+leaf	lib	prog-h-in-ns
+leaf	lib	prog-h-inst-class
+leaf	lib	prog-h-inst-impl
+leaf	lib	prog-h-inst-proto?
+leaf	lib	prog-h-inst?
+leaf	lib	prog-h-invalid-state
+leaf	lib	prog-h-io!
+leaf	lib	prog-h-iref-refuse
+leaf	lib	prog-h-jdt?
+leaf	lib	prog-h-jindex-needle
+leaf	lib	prog-h-keep-meta
+leaf	lib	prog-h-kind?
+leaf	lib	prog-h-kw-door?
+leaf	lib	prog-h-l1
+leaf	lib	prog-h-l2
+leaf	lib	prog-h-l3
+leaf	lib	prog-h-lift-install!
+leaf	lib	prog-h-lin-asis?
+leaf	lib	prog-h-lin-assoc
+leaf	lib	prog-h-lin-map?
+leaf	lib	prog-h-lin-seal
+leaf	lib	prog-h-line-chunk
+leaf	lib	prog-h-line-chunks
+leaf	lib	prog-h-line-chunks-of
+leaf	lib	prog-h-line-parts
+leaf	lib	prog-h-lines-source
+leaf	lib	prog-h-lines-view
+leaf	lib	prog-h-load-ns
+leaf	lib	prog-h-loaded-libs
+leaf	lib	prog-h-local-var
+leaf	lib	prog-h-lzcall
+leaf	lib	prog-h-lzcc
+leaf	lib	prog-h-lzccs
+leaf	lib	prog-h-lzemit?
+leaf	lib	prog-h-lznthrest
+leaf	lib	prog-h-lzseg
+leaf	lib	prog-h-lzval
+leaf	lib	prog-h-make-type-object
+leaf	lib	prog-h-map-or0
+leaf	lib	prog-h-map-seq-class
+leaf	lib	prog-h-meta-opt
+leaf	lib	prog-h-meta-same?
+leaf	lib	prog-h-meta-side?
+leaf	lib	prog-h-mfn-check
+leaf	lib	prog-h-misc-join-len
+leaf	lib	prog-h-mm-dominates?
+leaf	lib	prog-h-mm-prefer
+leaf	lib	prog-h-mm-resolve
+leaf	lib	prog-h-named?
+leaf	lib	prog-h-nonzero32?
+leaf	lib	prog-h-not-empty
+leaf	lib	prog-h-ns-db0
+leaf	lib	prog-h-ns-gone
+leaf	lib	prog-h-ns-known?
+leaf	lib	prog-h-ns-load-libs!
+leaf	lib	prog-h-ns-names
+leaf	lib	prog-h-ns-of
+leaf	lib	prog-h-ns-put!
+leaf	lib	prog-h-ns-resolve
+leaf	lib	prog-h-ns-row
+leaf	lib	prog-h-ns-sym
+leaf	lib	prog-h-out
+leaf	lib	prog-h-pm-type-key
+leaf	lib	prog-h-pm-write
+leaf	lib	prog-h-pmap-count
+leaf	lib	prog-h-pmap-run
+leaf	lib	prog-h-pool-config-place
+leaf	lib	prog-h-pp-block
+leaf	lib	prog-h-pp-dashes
+leaf	lib	prog-h-pp-formatter
+leaf	lib	prog-h-pp-formatter-out
+leaf	lib	prog-h-pp-opt
+leaf	lib	prog-h-pp-spaces
+leaf	lib	prog-h-pp-st
+leaf	lib	prog-h-pp-write
+leaf	lib	prog-h-pr1
+leaf	lib	prog-h-print-reduced
+leaf	lib	prog-h-println
+leaf	lib	prog-h-promise-atom
+leaf	lib	prog-h-proto-atom-sat?
+leaf	lib	prog-h-proto-type!
+leaf	lib	prog-h-proxy-check
+leaf	lib	prog-h-ptab-of
+leaf	lib	prog-h-ptab-put!
+leaf	lib	prog-h-ptab-reg!
+leaf	lib	prog-h-qname-cname
+leaf	lib	prog-h-rd-fs
+leaf	lib	prog-h-rd-head?
+leaf	lib	prog-h-rd-mode
+leaf	lib	prog-h-rd-pos
+leaf	lib	prog-h-rd-special?
+leaf	lib	prog-h-rd-text
+leaf	lib	prog-h-re-seq-next
+leaf	lib	prog-h-read+string
+leaf	lib	prog-h-read-opts-eof
+leaf	lib	prog-h-read-text
+leaf	lib	prog-h-reader
+leaf	lib	prog-h-rec-ext
+leaf	lib	prog-h-rec-shape!
+leaf	lib	prog-h-redef-set
+leaf	lib	prog-h-reduce-count
+leaf	lib	prog-h-reduce-cycle
+leaf	lib	prog-h-reduce-iterate
+leaf	lib	prog-h-reduce-vmap
+leaf	lib	prog-h-ref-cast
+leaf	lib	prog-h-ref-hist!
+leaf	lib	prog-h-ref-meta
+leaf	lib	prog-h-ref-validate
+leaf	lib	prog-h-repl
+leaf	lib	prog-h-repl-dir
+leaf	lib	prog-h-repl-doc
+leaf	lib	prog-h-repl-match?
+leaf	lib	prog-h-repl-source
+leaf	lib	prog-h-replace1
+leaf	lib	prog-h-sc-from
+leaf	lib	prog-h-sc-head
+leaf	lib	prog-h-sc-in?
+leaf	lib	prog-h-sc-key
+leaf	lib	prog-h-sc-up?
+leaf	lib	prog-h-seq-plain
+leaf	lib	prog-h-shape-sig
+leaf	lib	prog-h-slot-settled?
+leaf	lib	prog-h-sq-apply
+leaf	lib	prog-h-sq-c
+leaf	lib	prog-h-sr-chain
+leaf	lib	prog-h-sr-kvmap
+leaf	lib	prog-h-state-aset
+leaf	lib	prog-h-state-known?
+leaf	lib	prog-h-state-order-del
+leaf	lib	prog-h-state-order-has?
+leaf	lib	prog-h-state-retire-count
+leaf	lib	prog-h-state-retire-stats
+leaf	lib	prog-h-str1n
+leaf	lib	prog-h-stream-cell
+leaf	lib	prog-h-stream-check
+leaf	lib	prog-h-stream-closed-error
+leaf	lib	prog-h-stream-closed?
+leaf	lib	prog-h-stream-pop-putter
+leaf	lib	prog-h-stream-pop-taker
+leaf	lib	prog-h-stream-putters
+leaf	lib	prog-h-stream-state
+leaf	lib	prog-h-stream-takers
+leaf	lib	prog-h-stream?
+leaf	lib	prog-h-strip-ns
+leaf	lib	prog-h-struct-base
+leaf	lib	prog-h-struct-get
+leaf	lib	prog-h-struct-key
+leaf	lib	prog-h-struct-keys
+leaf	lib	prog-h-struct-print
+leaf	lib	prog-h-struct-type
+leaf	lib	prog-h-takedrop-nonfinite
+leaf	lib	prog-h-taps-place
+leaf	lib	prog-h-tbox
+leaf	lib	prog-h-thread-providers
+leaf	lib	prog-h-tm-via1
+leaf	lib	prog-h-tr-spent?
+leaf	lib	prog-h-txn-check
+leaf	lib	prog-h-txn-set
+leaf	lib	prog-h-type-def!
+leaf	lib	prog-h-unbound
+leaf	lib	prog-h-use!
+leaf	lib	prog-h-uuid-of
+leaf	lib	prog-h-var-alter-root!
+leaf	lib	prog-h-var-check
+leaf	lib	prog-h-var-fn
+leaf	lib	prog-h-var-intern2
+leaf	lib	prog-h-var-intern3
+leaf	lib	prog-h-var-meta-declared?
+leaf	lib	prog-h-var-set-dynamic!
+leaf	lib	prog-h-var-symbol
+leaf	lib	prog-h-var-tail
+leaf	lib	prog-h-var-unbind-root!
+leaf	lib	prog-h-vfuture-resolve
+leaf	lib	prog-h-via-text
+leaf	lib	prog-h-vtake
+leaf	lib	prog-h-vw
+leaf	lib	prog-h-vw!
+leaf	lib	prog-h-vw-key
+leaf	lib	prog-h-waitable-set?
+leaf	lib	prog-h-walk-record?
+leaf	lib	prog-h-worker-handle
+leaf	lib	prog-h-worker-handle?
+leaf	lib	prog-h-writer-text
+leaf	lib	prog-h-ws-byte?
+leaf	lib	prog-h-ws-collection?
+leaf	lib	prog-h-ws-members
+leaf	lib	prog-h-ws-stuck
+leaf	lib	prog-h-xf-count
+leaf	lib	prog-h-xf-kind-recipe
+leaf	lib	prog-h-xf-par-safe?
+leaf	lib	prog-h-xf-recipe
+leaf	lib	prog-h-xv-cells!
+leaf	lib	prog-h-xv-fill
+leaf	lib	prog-h-xv-full?
+leaf	lib	prog-h-xv-park
+leaf	lib	prog-h-xv-pull-lines
+leaf	lib	prog-h-xv-realized?
+leaf	lib	prog-h-xv-start
+leaf	lib	prog-h-yield-scope
+leaf	lib	remove-watch
+leaf	lib	rest-carrier
+leaf	lib	restart-agent
+leaf	lib	rt-kstat-alloc-bytes
+leaf	lib	rt-kstat-array-repr
+leaf	lib	rt-kstat-relinearize-skipped
+leaf	lib	rt-text-bytes
+leaf	lib	rt-window-parts
+leaf	lib	run-parked!
+leaf	lib	send
+leaf	lib	send-off
+leaf	lib	send-via
+leaf	lib	seq-count
+leaf	lib	sequence
+leaf	lib	sequential-type?
+leaf	lib	set-disj-deep-one
+leaf	lib	set-task-host!
+leaf	lib	shorts
+leaf	lib	slurp-bytes
+leaf	lib	some-fn
+leaf	lib	sorted-map-by
+leaf	lib	sorted-map?
+leaf	lib	sorted-set
+leaf	lib	sorted-set-by
+leaf	lib	sorted-set?
+leaf	lib	struct-map
+leaf	lib	tag-list
+leaf	lib	take-last
+leaf	lib	task-host
+leaf	lib	task-host-pending?
+leaf	lib	task-host-wait!
+leaf	lib	task-micro
+leaf	lib	task-report
+leaf	lib	task-sleep!
+leaf	lib	task-timers
+leaf	lib	thread-configure-pool
+leaf	lib	thread-pcalls
+leaf	lib	thread-pool-config
+leaf	lib	thread-spawn
+leaf	lib	tuple-get
+leaf	lib	tuple-nth
+leaf	lib	tuple-nth3
+leaf	lib	undefined?
+leaf	lib	volatile!
+leaf	lib	vreset!
+leaf	lib	vs-assoc
+leaf	lib	vs-assoc-in
+leaf	lib	vs-clj-to-js
+leaf	lib	vs-complement
+leaf	lib	vs-conj
+leaf	lib	vs-constantly
+leaf	lib	vs-core--byte-index-of
+leaf	lib	vs-core--byte-last-index-of
+leaf	lib	vs-def-type-array
+leaf	lib	vs-def-type-array-count
+leaf	lib	vs-def-type-nth
+leaf	lib	vs-defprotocol
+leaf	lib	vs-deftype-get-field
+leaf	lib	vs-disj
+leaf	lib	vs-dissoc
+leaf	lib	vs-empty?
+leaf	lib	vs-extend-type
+leaf	lib	vs-get-in
+leaf	lib	vs-hash-map
+leaf	lib	vs-hash-set
+leaf	lib	vs-identical?
+leaf	lib	vs-instance?
+leaf	lib	vs-is-slab-struct
+leaf	lib	vs-js-to-clj
+leaf	lib	vs-lazy-seq
+leaf	lib	vs-list
+leaf	lib	vs-lookup-shape
+leaf	lib	vs-lookup-shape-by-signature
+leaf	lib	vs-lookup-type-by-name
+leaf	lib	vs-merge
+leaf	lib	vs-nth
+leaf	lib	vs-partial
+leaf	lib	vs-pop
+leaf	lib	vs-register-shape
+leaf	lib	vs-satisfies?
+leaf	lib	vs-select-keys
+leaf	lib	vs-shape-registry-from-data
+leaf	lib	vs-shape-registry-to-map
+leaf	lib	vs-slab-struct-alloc
+leaf	lib	vs-slab-struct-get
+leaf	lib	vs-slab-struct-keys
+leaf	lib	vs-slab-struct-literal
+leaf	lib	vs-slab-struct-set
+leaf	lib	vs-slab-struct-shape-id
+leaf	lib	vs-some
+leaf	lib	vs-type-id
+leaf	lib	vs-update
+leaf	lib	vs-v-float-array
+leaf	lib	vs-v-int-array
+leaf	lib	vs-v-long-array
+leaf	lib	vs-vector
+leaf	lib	vs.core/-c2-hash-map0
+leaf	lib	vs.core/_atom-raw-deref
+leaf	lib	vs.core/add-watch
+leaf	lib	vs.core/admit-store!
+leaf	lib	vs.core/all-map-or-nil?
+leaf	lib	vs.core/array
+leaf	lib	vs.core/assert*
+leaf	lib	vs.core/async-iter-end
+leaf	lib	vs.core/async-iter-result
+leaf	lib	vs.core/async-iter-source
+leaf	lib	vs.core/async-iterable
+leaf	lib	vs.core/async-st
+leaf	lib	vs.core/async-to-array-step
+leaf	lib	vs.core/bw-view
+leaf	lib	vs.core/byte-index-of
+leaf	lib	vs.core/byte-last-index-of
+leaf	lib	vs.core/caps-intern
+leaf	lib	vs.core/carrier-first
+leaf	lib	vs.core/compare-and-set!
+leaf	lib	vs.core/core-proto-extend!
+leaf	lib	vs.core/deferred-text-qname
+leaf	lib	vs.core/drop-async-step
+leaf	lib	vs.core/drop-while-async-step
+leaf	lib	vs.core/equal-sets
+leaf	lib	vs.core/file-bytes
+leaf	lib	vs.core/file-range-qname
+leaf	lib	vs.core/filter-async-step
+leaf	lib	vs.core/flat-len-lt?
+leaf	lib	vs.core/flat-map
+leaf	lib	vs.core/flat-map-count
+leaf	lib	vs.core/flat-map-hash
+leaf	lib	vs.core/flat-map-hooks!
+leaf	lib	vs.core/flat-map-qname
+leaf	lib	vs.core/flat-map-shape
+leaf	lib	vs.core/flat-off-at
+leaf	lib	vs.core/fold-cache-arm!
+leaf	lib	vs.core/inst-protocol
+leaf	lib	vs.core/iter-seq
+leaf	lib	vs.core/js-falsy?
+leaf	lib	vs.core/key-base
+leaf	lib	vs.core/known-collection-type?
+leaf	lib	vs.core/lazy-cell-cons
+leaf	lib	vs.core/line-chunk-of
+leaf	lib	vs.core/line-range-eol
+leaf	lib	vs.core/line-range-of
+leaf	lib	vs.core/line-range-qname
+leaf	lib	vs.core/line-view
+leaf	lib	vs.core/line-view-offs-done?
+leaf	lib	vs.core/line-view-past?
+leaf	lib	vs.core/line-view-qname
+leaf	lib	vs.core/line-view-shape
+leaf	lib	vs.core/line-view-vec-put
+leaf	lib	vs.core/long-overflow-mode
+leaf	lib	vs.core/map-arg?
+leaf	lib	vs.core/map-count
+leaf	lib	vs.core/map-get
+leaf	lib	vs.core/map-has
+leaf	lib	vs.core/map-type?
+leaf	lib	vs.core/merge-with-into
+leaf	lib	vs.core/merge-with-map-get
+leaf	lib	vs.core/merge-with-map-keys
+leaf	lib	vs.core/node-seq
+leaf	lib	vs.core/num-decx
+leaf	lib	vs.core/num-incx
+leaf	lib	vs.core/par-xf-apply
+leaf	lib	vs.core/print-method-mfn
+leaf	lib	vs.core/prog--*'--&
+leaf	lib	vs.core/prog--*'--1
+leaf	lib	vs.core/prog--*'--2
+leaf	lib	vs.core/prog--+'--&
+leaf	lib	vs.core/prog--+'--1
+leaf	lib	vs.core/prog--+'--2
+leaf	lib	vs.core/prog---'--&
+leaf	lib	vs.core/prog---'--1
+leaf	lib	vs.core/prog---'--2
+leaf	lib	vs.core/prog------&
+leaf	lib	vs.core/prog--<--&
+leaf	lib	vs.core/prog--<=--&
+leaf	lib	vs.core/prog--==--&
+leaf	lib	vs.core/prog-->--&
+leaf	lib	vs.core/prog-->=--&
+leaf	lib	vs.core/prog--add-watch--3
+leaf	lib	vs.core/prog--agent--&
+leaf	lib	vs.core/prog--alter--&
+leaf	lib	vs.core/prog--await--&
+leaf	lib	vs.core/prog--await-for--&
+leaf	lib	vs.core/prog--binary--0
+leaf	lib	vs.core/prog--binary--1
+leaf	lib	vs.core/prog--binary--2
+leaf	lib	vs.core/prog--binary--3
+leaf	lib	vs.core/prog--binary-ubyte--2
+leaf	lib	vs.core/prog--binary?--1
+leaf	lib	vs.core/prog--bit-or--&
+leaf	lib	vs.core/prog--bit-xor--&
+leaf	lib	vs.core/prog--booleans--1
+leaf	lib	vs.core/prog--chars--1
+leaf	lib	vs.core/prog--clojure-edn--read--&
+leaf	lib	vs.core/prog--clojure-edn--read-string--&
+leaf	lib	vs.core/prog--clojure-pprint--cl-format--&
+leaf	lib	vs.core/prog--clojure-pprint--write--&
+leaf	lib	vs.core/prog--clojure-set--difference--&
+leaf	lib	vs.core/prog--clojure-set--index
+leaf	lib	vs.core/prog--clojure-set--intersection--&
+leaf	lib	vs.core/prog--clojure-set--join--&
+leaf	lib	vs.core/prog--clojure-set--map-invert
+leaf	lib	vs.core/prog--clojure-set--project
+leaf	lib	vs.core/prog--clojure-set--rename
+leaf	lib	vs.core/prog--clojure-set--rename-keys
+leaf	lib	vs.core/prog--clojure-set--select
+leaf	lib	vs.core/prog--clojure-set--subset?
+leaf	lib	vs.core/prog--clojure-set--superset?
+leaf	lib	vs.core/prog--clojure-set--union--&
+leaf	lib	vs.core/prog--clojure-string--capitalize
+leaf	lib	vs.core/prog--clojure-string--last-index-of
+leaf	lib	vs.core/prog--clojure-string--re-quote-replacement
+leaf	lib	vs.core/prog--clojure-string--reverse
+leaf	lib	vs.core/prog--clojure-string--trim-newline
+leaf	lib	vs.core/prog--clojure-string--triml
+leaf	lib	vs.core/prog--clojure-string--trimr
+leaf	lib	vs.core/prog--clojure-walk--keywordize-keys
+leaf	lib	vs.core/prog--clojure-walk--macroexpand-all
+leaf	lib	vs.core/prog--clojure-walk--postwalk
+leaf	lib	vs.core/prog--clojure-walk--postwalk-demo
+leaf	lib	vs.core/prog--clojure-walk--postwalk-replace
+leaf	lib	vs.core/prog--clojure-walk--prewalk
+leaf	lib	vs.core/prog--clojure-walk--prewalk-demo
+leaf	lib	vs.core/prog--clojure-walk--prewalk-replace
+leaf	lib	vs.core/prog--clojure-walk--stringify-keys
+leaf	lib	vs.core/prog--clojure-walk--walk
+leaf	lib	vs.core/prog--create-struct--&
+leaf	lib	vs.core/prog--dec
+leaf	lib	vs.core/prog--dec'--1
+leaf	lib	vs.core/prog--delay*
+leaf	lib	vs.core/prog--disj!--&
+leaf	lib	vs.core/prog--disj--&
+leaf	lib	vs.core/prog--every-pred--&
+leaf	lib	vs.core/prog--extend--&
+leaf	lib	vs.core/prog--file-seq--1
+leaf	lib	vs.core/prog--fold--2
+leaf	lib	vs.core/prog--fold--3
+leaf	lib	vs.core/prog--fold--4
+leaf	lib	vs.core/prog--inc
+leaf	lib	vs.core/prog--inc'--1
+leaf	lib	vs.core/prog--interleave--&
+leaf	lib	vs.core/prog--ints--1
+leaf	lib	vs.core/prog--js--kr-alloc_big--1
+leaf	lib	vs.core/prog--js--kr-alloc_blocks--2
+leaf	lib	vs.core/prog--js--kr-alloc_c15_audit--0
+leaf	lib	vs.core/prog--js--kr-alloc_class_audit--0
+leaf	lib	vs.core/prog--js--kr-alloc_free_pairs--2
+leaf	lib	vs.core/prog--js--kr-alloc_my_pages--1
+leaf	lib	vs.core/prog--js--kr-alloc_owner_census--1
+leaf	lib	vs.core/prog--js--kr-alloc_page_info--1
+leaf	lib	vs.core/prog--js--kr-alloc_release_pages--0
+leaf	lib	vs.core/prog--js--kr-alloc_set_thread_id--1
+leaf	lib	vs.core/prog--js--kr-alloc_thread_stats--0
+leaf	lib	vs.core/prog--js--kr-alloc_trace--0
+leaf	lib	vs.core/prog--js--kr-alloc_trace_off--0
+leaf	lib	vs.core/prog--js--kr-alloc_trace_on--0
+leaf	lib	vs.core/prog--js--kr-blob_off--1
+leaf	lib	vs.core/prog--js--kr-eek_key_hash--0
+leaf	lib	vs.core/prog--js--kr-free_blocks--1
+leaf	lib	vs.core/prog--js--kr-ks_disable--0
+leaf	lib	vs.core/prog--js--kr-ks_enable--1
+leaf	lib	vs.core/prog--js--kr-ks_enabled--0
+leaf	lib	vs.core/prog--js--kr-ks_sync--0
+leaf	lib	vs.core/prog--js--kr-memory_pages--0
+leaf	lib	vs.core/prog--js--kr-par_serial--0
+leaf	lib	vs.core/prog--js--kr-par_spawned--0
+leaf	lib	vs.core/prog--js--kr-reader_units--0
+leaf	lib	vs.core/prog--js--kr-region_ctr--0
+leaf	lib	vs.core/prog--js--kr-retire_begin_read--0
+leaf	lib	vs.core/prog--js--kr-retire_collect--2
+leaf	lib	vs.core/prog--js--kr-retire_counters--0
+leaf	lib	vs.core/prog--js--kr-retire_diff_count--2
+leaf	lib	vs.core/prog--js--kr-retire_diff_count--3
+leaf	lib	vs.core/prog--js--kr-retire_diff_stats--2
+leaf	lib	vs.core/prog--js--kr-retire_diff_stats--3
+leaf	lib	vs.core/prog--js--kr-retire_end_read--1
+leaf	lib	vs.core/prog--js--kr-retire_epoch_current--0
+leaf	lib	vs.core/prog--js--kr-retire_epoch_inc--0
+leaf	lib	vs.core/prog--js--kr-retire_free_stats--2
+leaf	lib	vs.core/prog--js--kr-retire_ledger_stats--0
+leaf	lib	vs.core/prog--js--kr-retire_min_safe_epoch--0
+leaf	lib	vs.core/prog--js--kr-retire_readers--1
+leaf	lib	vs.core/prog--js--kr-retire_set_last_swept--1
+leaf	lib	vs.core/prog--js--kr-retire_sweep--0
+leaf	lib	vs.core/prog--js--kr-unit_reclaimed--0
+leaf	lib	vs.core/prog--js--kr-unit_scan_visits--0
+leaf	lib	vs.core/prog--juxt--&
+leaf	lib	vs.core/prog--longs--1
+leaf	lib	vs.core/prog--max-key--&
+leaf	lib	vs.core/prog--min-key--&
+leaf	lib	vs.core/prog--neg?
+leaf	lib	vs.core/prog--not-any?
+leaf	lib	vs.core/prog--not-every?
+leaf	lib	vs.core/prog--not=--&
+leaf	lib	vs.core/prog--nthnext
+leaf	lib	vs.core/prog--nthrest
+leaf	lib	vs.core/prog--number-negative?
+leaf	lib	vs.core/prog--object?--1
+leaf	lib	vs.core/prog--pcalls--&
+leaf	lib	vs.core/prog--printf--&
+leaf	lib	vs.core/prog--println--0
+leaf	lib	vs.core/prog--println--1
+leaf	lib	vs.core/prog--println--2
+leaf	lib	vs.core/prog--println--3
+leaf	lib	vs.core/prog--println--4
+leaf	lib	vs.core/prog--println--5
+leaf	lib	vs.core/prog--println--6
+leaf	lib	vs.core/prog--println--7
+leaf	lib	vs.core/prog--println--8
+leaf	lib	vs.core/prog--remove-watch--2
+leaf	lib	vs.core/prog--restart-agent--&
+leaf	lib	vs.core/prog--send--&
+leaf	lib	vs.core/prog--send-off--&
+leaf	lib	vs.core/prog--send-via--&
+leaf	lib	vs.core/prog--sequence--&
+leaf	lib	vs.core/prog--shorts--1
+leaf	lib	vs.core/prog--slurp-bytes--1
+leaf	lib	vs.core/prog--some-fn--&
+leaf	lib	vs.core/prog--sorted-map-by--&
+leaf	lib	vs.core/prog--sorted-map?--1
+leaf	lib	vs.core/prog--sorted-set--&
+leaf	lib	vs.core/prog--sorted-set-by--&
+leaf	lib	vs.core/prog--sorted-set?--1
+leaf	lib	vs.core/prog--struct-map--&
+leaf	lib	vs.core/prog--take-last
+leaf	lib	vs.core/prog--thread-pcalls--&
+leaf	lib	vs.core/prog--thread-spawn
+leaf	lib	vs.core/prog--undefined?--1
+leaf	lib	vs.core/prog--volatile!--1
+leaf	lib	vs.core/prog--vreset!--2
+leaf	lib	vs.core/prog--vs-core--byte-index-of--3
+leaf	lib	vs.core/prog--vs-core--byte-last-index-of--3
+leaf	lib	vs.core/prog--zero?
+leaf	lib	vs.core/prog-h-agent-cast
+leaf	lib	vs.core/prog-h-agent-opt!
+leaf	lib	vs.core/prog-h-agent?
+leaf	lib	vs.core/prog-h-arr-classes
+leaf	lib	vs.core/prog-h-aset-coerce
+leaf	lib	vs.core/prog-h-assert-fail
+leaf	lib	vs.core/prog-h-async-next
+leaf	lib	vs.core/prog-h-await-check
+leaf	lib	vs.core/prog-h-await-timeout-ms
+leaf	lib	vs.core/prog-h-bin-piece
+leaf	lib	vs.core/prog-h-byte-clamp
+leaf	lib	vs.core/prog-h-c9-seed
+leaf	lib	vs.core/prog-h-c9-small?
+leaf	lib	vs.core/prog-h-caps-admit-found
+leaf	lib	vs.core/prog-h-caps-ceiling
+leaf	lib	vs.core/prog-h-caps-join
+leaf	lib	vs.core/prog-h-caps-names
+leaf	lib	vs.core/prog-h-caps-open?
+leaf	lib	vs.core/prog-h-caps-outside
+leaf	lib	vs.core/prog-h-caps-refuse
+leaf	lib	vs.core/prog-h-cast-num
+leaf	lib	vs.core/prog-h-cast-number
+leaf	lib	vs.core/prog-h-cell-get
+leaf	lib	vs.core/prog-h-child-cache
+leaf	lib	vs.core/prog-h-chunk-head
+leaf	lib	vs.core/prog-h-clf
+leaf	lib	vs.core/prog-h-clf-p
+leaf	lib	vs.core/prog-h-clf-rep
+leaf	lib	vs.core/prog-h-clf-unsupported
+leaf	lib	vs.core/prog-h-clojure-version
+leaf	lib	vs.core/prog-h-concat-async?
+leaf	lib	vs.core/prog-h-core-macro-names
+leaf	lib	vs.core/prog-h-count-any
+leaf	lib	vs.core/prog-h-count-num
+leaf	lib	vs.core/prog-h-cs-acc-str
+leaf	lib	vs.core/prog-h-cs-cidx
+leaf	lib	vs.core/prog-h-cset-count
+leaf	lib	vs.core/prog-h-cset-filter
+leaf	lib	vs.core/prog-h-cset-maxi
+leaf	lib	vs.core/prog-h-cycle-next
+leaf	lib	vs.core/prog-h-def-unbound
+leaf	lib	vs.core/prog-h-defmulti-kwr
+leaf	lib	vs.core/prog-h-defonce
+leaf	lib	vs.core/prog-h-deref2
+leaf	lib	vs.core/prog-h-derefable?
+leaf	lib	vs.core/prog-h-doc-chunk-0
+leaf	lib	vs.core/prog-h-doc-chunk-1
+leaf	lib	vs.core/prog-h-doc-chunk-10
+leaf	lib	vs.core/prog-h-doc-chunk-11
+leaf	lib	vs.core/prog-h-doc-chunk-12
+leaf	lib	vs.core/prog-h-doc-chunk-13
+leaf	lib	vs.core/prog-h-doc-chunk-14
+leaf	lib	vs.core/prog-h-doc-chunk-15
+leaf	lib	vs.core/prog-h-doc-chunk-16
+leaf	lib	vs.core/prog-h-doc-chunk-17
+leaf	lib	vs.core/prog-h-doc-chunk-18
+leaf	lib	vs.core/prog-h-doc-chunk-19
+leaf	lib	vs.core/prog-h-doc-chunk-2
+leaf	lib	vs.core/prog-h-doc-chunk-23
+leaf	lib	vs.core/prog-h-doc-chunk-24
+leaf	lib	vs.core/prog-h-doc-chunk-3
+leaf	lib	vs.core/prog-h-doc-chunk-4
+leaf	lib	vs.core/prog-h-doc-chunk-5
+leaf	lib	vs.core/prog-h-doc-chunk-6
+leaf	lib	vs.core/prog-h-doc-chunk-7
+leaf	lib	vs.core/prog-h-doc-chunk-8
+leaf	lib	vs.core/prog-h-doc-chunk-9
+leaf	lib	vs.core/prog-h-doc-meta-of
+leaf	lib	vs.core/prog-h-dot-get
+leaf	lib	vs.core/prog-h-ds-amp?
+leaf	lib	vs.core/prog-h-ds-sym
+leaf	lib	vs.core/prog-h-ea-demote
+leaf	lib	vs.core/prog-h-ea-of
+leaf	lib	vs.core/prog-h-ea-parked
+leaf	lib	vs.core/prog-h-ea-skip-hi
+leaf	lib	vs.core/prog-h-ea-wake1
+leaf	lib	vs.core/prog-h-edn-at
+leaf	lib	vs.core/prog-h-edn-cps
+leaf	lib	vs.core/prog-h-edn-err
+leaf	lib	vs.core/prog-h-extend-methods
+leaf	lib	vs.core/prog-h-field-cell
+leaf	lib	vs.core/prog-h-field-cell?
+leaf	lib	vs.core/prog-h-field-set!
+leaf	lib	vs.core/prog-h-fieldable?
+leaf	lib	vs.core/prog-h-fileseq-join
+leaf	lib	vs.core/prog-h-fmt-bad-flags
+leaf	lib	vs.core/prog-h-fmt-bad-index
+leaf	lib	vs.core/prog-h-fmt-bad-precision
+leaf	lib	vs.core/prog-h-fmt-bad-width
+leaf	lib	vs.core/prog-h-fmt-call
+leaf	lib	vs.core/prog-h-fmt-chr
+leaf	lib	vs.core/prog-h-fmt-conversion
+leaf	lib	vs.core/prog-h-fmt-digit?
+leaf	lib	vs.core/prog-h-fmt-ex
+leaf	lib	vs.core/prog-h-fmt-fill-sci
+leaf	lib	vs.core/prog-h-fmt-get
+leaf	lib	vs.core/prog-h-fmt-has?
+leaf	lib	vs.core/prog-h-fmt-isa?
+leaf	lib	vs.core/prog-h-fmt-letter?
+leaf	lib	vs.core/prog-h-fmt-long-hash
+leaf	lib	vs.core/prog-h-fmt-mismatch
+leaf	lib	vs.core/prog-h-fmt-missing-arg
+leaf	lib	vs.core/prog-h-fmt-missing-width
+leaf	lib	vs.core/prog-h-fmt-mk
+leaf	lib	vs.core/prog-h-fmt-sp
+leaf	lib	vs.core/prog-h-fmt-strip0
+leaf	lib	vs.core/prog-h-fmt-unknown
+leaf	lib	vs.core/prog-h-fmt-upper
+leaf	lib	vs.core/prog-h-fold-apply-chunks
+leaf	lib	vs.core/prog-h-fold-counted?
+leaf	lib	vs.core/prog-h-fold-line-chunks
+leaf	lib	vs.core/prog-h-fold-slice-key
+leaf	lib	vs.core/prog-h-fold-slices
+leaf	lib	vs.core/prog-h-future-cancelled?
+leaf	lib	vs.core/prog-h-future-failed
+leaf	lib	vs.core/prog-h-future?
+leaf	lib	vs.core/prog-h-gen-force
+leaf	lib	vs.core/prog-h-gensym-form!
+leaf	lib	vs.core/prog-h-gsym-k
+leaf	lib	vs.core/prog-h-gsym-tag
+leaf	lib	vs.core/prog-h-hier-assignable?
+leaf	lib	vs.core/prog-h-hier-atom
+leaf	lib	vs.core/prog-h-hier-get
+leaf	lib	vs.core/prog-h-hier-has?
+leaf	lib	vs.core/prog-h-hier-tf
+leaf	lib	vs.core/prog-h-hof-stages
+leaf	lib	vs.core/prog-h-host-pkg?
+leaf	lib	vs.core/prog-h-i32?
+leaf	lib	vs.core/prog-h-iatom
+leaf	lib	vs.core/prog-h-iatom-acc4
+leaf	lib	vs.core/prog-h-iatom-reset-vals
+leaf	lib	vs.core/prog-h-in
+leaf	lib	vs.core/prog-h-in-ns
+leaf	lib	vs.core/prog-h-inst-class
+leaf	lib	vs.core/prog-h-inst-impl
+leaf	lib	vs.core/prog-h-inst-proto?
+leaf	lib	vs.core/prog-h-inst?
+leaf	lib	vs.core/prog-h-invalid-state
+leaf	lib	vs.core/prog-h-io!
+leaf	lib	vs.core/prog-h-iref-refuse
+leaf	lib	vs.core/prog-h-jdt?
+leaf	lib	vs.core/prog-h-jindex-needle
+leaf	lib	vs.core/prog-h-keep-meta
+leaf	lib	vs.core/prog-h-kind?
+leaf	lib	vs.core/prog-h-kw-door?
+leaf	lib	vs.core/prog-h-l1
+leaf	lib	vs.core/prog-h-l2
+leaf	lib	vs.core/prog-h-l3
+leaf	lib	vs.core/prog-h-lift-install!
+leaf	lib	vs.core/prog-h-lin-asis?
+leaf	lib	vs.core/prog-h-lin-assoc
+leaf	lib	vs.core/prog-h-lin-map?
+leaf	lib	vs.core/prog-h-lin-seal
+leaf	lib	vs.core/prog-h-line-chunk
+leaf	lib	vs.core/prog-h-line-chunks
+leaf	lib	vs.core/prog-h-line-chunks-of
+leaf	lib	vs.core/prog-h-line-parts
+leaf	lib	vs.core/prog-h-lines-source
+leaf	lib	vs.core/prog-h-lines-view
+leaf	lib	vs.core/prog-h-load-ns
+leaf	lib	vs.core/prog-h-loaded-libs
+leaf	lib	vs.core/prog-h-local-var
+leaf	lib	vs.core/prog-h-lzcall
+leaf	lib	vs.core/prog-h-lzcc
+leaf	lib	vs.core/prog-h-lzccs
+leaf	lib	vs.core/prog-h-lzemit?
+leaf	lib	vs.core/prog-h-lznthrest
+leaf	lib	vs.core/prog-h-lzseg
+leaf	lib	vs.core/prog-h-lzval
+leaf	lib	vs.core/prog-h-make-type-object
+leaf	lib	vs.core/prog-h-map-or0
+leaf	lib	vs.core/prog-h-map-seq-class
+leaf	lib	vs.core/prog-h-meta-opt
+leaf	lib	vs.core/prog-h-meta-same?
+leaf	lib	vs.core/prog-h-meta-side?
+leaf	lib	vs.core/prog-h-mfn-check
+leaf	lib	vs.core/prog-h-misc-join-len
+leaf	lib	vs.core/prog-h-mm-dominates?
+leaf	lib	vs.core/prog-h-mm-prefer
+leaf	lib	vs.core/prog-h-mm-resolve
+leaf	lib	vs.core/prog-h-named?
+leaf	lib	vs.core/prog-h-nonzero32?
+leaf	lib	vs.core/prog-h-not-empty
+leaf	lib	vs.core/prog-h-ns-db0
+leaf	lib	vs.core/prog-h-ns-gone
+leaf	lib	vs.core/prog-h-ns-known?
+leaf	lib	vs.core/prog-h-ns-load-libs!
+leaf	lib	vs.core/prog-h-ns-names
+leaf	lib	vs.core/prog-h-ns-of
+leaf	lib	vs.core/prog-h-ns-put!
+leaf	lib	vs.core/prog-h-ns-resolve
+leaf	lib	vs.core/prog-h-ns-row
+leaf	lib	vs.core/prog-h-ns-sym
+leaf	lib	vs.core/prog-h-out
+leaf	lib	vs.core/prog-h-pm-type-key
+leaf	lib	vs.core/prog-h-pm-write
+leaf	lib	vs.core/prog-h-pmap-count
+leaf	lib	vs.core/prog-h-pmap-run
+leaf	lib	vs.core/prog-h-pool-config-place
+leaf	lib	vs.core/prog-h-pp-block
+leaf	lib	vs.core/prog-h-pp-dashes
+leaf	lib	vs.core/prog-h-pp-formatter
+leaf	lib	vs.core/prog-h-pp-formatter-out
+leaf	lib	vs.core/prog-h-pp-opt
+leaf	lib	vs.core/prog-h-pp-spaces
+leaf	lib	vs.core/prog-h-pp-st
+leaf	lib	vs.core/prog-h-pp-write
+leaf	lib	vs.core/prog-h-pr1
+leaf	lib	vs.core/prog-h-print-reduced
+leaf	lib	vs.core/prog-h-println
+leaf	lib	vs.core/prog-h-promise-atom
+leaf	lib	vs.core/prog-h-proto-atom-sat?
+leaf	lib	vs.core/prog-h-proto-type!
+leaf	lib	vs.core/prog-h-proxy-check
+leaf	lib	vs.core/prog-h-ptab-of
+leaf	lib	vs.core/prog-h-ptab-put!
+leaf	lib	vs.core/prog-h-ptab-reg!
+leaf	lib	vs.core/prog-h-qname-cname
+leaf	lib	vs.core/prog-h-rd-fs
+leaf	lib	vs.core/prog-h-rd-head?
+leaf	lib	vs.core/prog-h-rd-mode
+leaf	lib	vs.core/prog-h-rd-pos
+leaf	lib	vs.core/prog-h-rd-special?
+leaf	lib	vs.core/prog-h-rd-text
+leaf	lib	vs.core/prog-h-re-seq-next
+leaf	lib	vs.core/prog-h-read+string
+leaf	lib	vs.core/prog-h-read-opts-eof
+leaf	lib	vs.core/prog-h-read-text
+leaf	lib	vs.core/prog-h-reader
+leaf	lib	vs.core/prog-h-rec-ext
+leaf	lib	vs.core/prog-h-rec-shape!
+leaf	lib	vs.core/prog-h-redef-set
+leaf	lib	vs.core/prog-h-reduce-count
+leaf	lib	vs.core/prog-h-reduce-cycle
+leaf	lib	vs.core/prog-h-reduce-iterate
+leaf	lib	vs.core/prog-h-reduce-vmap
+leaf	lib	vs.core/prog-h-ref-cast
+leaf	lib	vs.core/prog-h-ref-hist!
+leaf	lib	vs.core/prog-h-ref-meta
+leaf	lib	vs.core/prog-h-ref-validate
+leaf	lib	vs.core/prog-h-repl
+leaf	lib	vs.core/prog-h-repl-dir
+leaf	lib	vs.core/prog-h-repl-doc
+leaf	lib	vs.core/prog-h-repl-match?
+leaf	lib	vs.core/prog-h-repl-source
+leaf	lib	vs.core/prog-h-replace1
+leaf	lib	vs.core/prog-h-sc-from
+leaf	lib	vs.core/prog-h-sc-head
+leaf	lib	vs.core/prog-h-sc-in?
+leaf	lib	vs.core/prog-h-sc-key
+leaf	lib	vs.core/prog-h-sc-up?
+leaf	lib	vs.core/prog-h-seq-plain
+leaf	lib	vs.core/prog-h-shape-sig
+leaf	lib	vs.core/prog-h-slot-settled?
+leaf	lib	vs.core/prog-h-sq-apply
+leaf	lib	vs.core/prog-h-sq-c
+leaf	lib	vs.core/prog-h-sr-chain
+leaf	lib	vs.core/prog-h-sr-kvmap
+leaf	lib	vs.core/prog-h-state-aset
+leaf	lib	vs.core/prog-h-state-known?
+leaf	lib	vs.core/prog-h-state-order-del
+leaf	lib	vs.core/prog-h-state-order-has?
+leaf	lib	vs.core/prog-h-state-retire-count
+leaf	lib	vs.core/prog-h-state-retire-stats
+leaf	lib	vs.core/prog-h-str1n
+leaf	lib	vs.core/prog-h-stream-cell
+leaf	lib	vs.core/prog-h-stream-check
+leaf	lib	vs.core/prog-h-stream-closed-error
+leaf	lib	vs.core/prog-h-stream-closed?
+leaf	lib	vs.core/prog-h-stream-pop-putter
+leaf	lib	vs.core/prog-h-stream-pop-taker
+leaf	lib	vs.core/prog-h-stream-putters
+leaf	lib	vs.core/prog-h-stream-state
+leaf	lib	vs.core/prog-h-stream-takers
+leaf	lib	vs.core/prog-h-stream?
+leaf	lib	vs.core/prog-h-strip-ns
+leaf	lib	vs.core/prog-h-struct-base
+leaf	lib	vs.core/prog-h-struct-get
+leaf	lib	vs.core/prog-h-struct-key
+leaf	lib	vs.core/prog-h-struct-keys
+leaf	lib	vs.core/prog-h-struct-print
+leaf	lib	vs.core/prog-h-struct-type
+leaf	lib	vs.core/prog-h-takedrop-nonfinite
+leaf	lib	vs.core/prog-h-taps-place
+leaf	lib	vs.core/prog-h-tbox
+leaf	lib	vs.core/prog-h-thread-providers
+leaf	lib	vs.core/prog-h-tm-via1
+leaf	lib	vs.core/prog-h-tr-spent?
+leaf	lib	vs.core/prog-h-txn-check
+leaf	lib	vs.core/prog-h-txn-set
+leaf	lib	vs.core/prog-h-type-def!
+leaf	lib	vs.core/prog-h-unbound
+leaf	lib	vs.core/prog-h-use!
+leaf	lib	vs.core/prog-h-uuid-of
+leaf	lib	vs.core/prog-h-var-alter-root!
+leaf	lib	vs.core/prog-h-var-check
+leaf	lib	vs.core/prog-h-var-fn
+leaf	lib	vs.core/prog-h-var-intern2
+leaf	lib	vs.core/prog-h-var-intern3
+leaf	lib	vs.core/prog-h-var-meta-declared?
+leaf	lib	vs.core/prog-h-var-set-dynamic!
+leaf	lib	vs.core/prog-h-var-symbol
+leaf	lib	vs.core/prog-h-var-tail
+leaf	lib	vs.core/prog-h-var-unbind-root!
+leaf	lib	vs.core/prog-h-vfuture-resolve
+leaf	lib	vs.core/prog-h-via-text
+leaf	lib	vs.core/prog-h-vtake
+leaf	lib	vs.core/prog-h-vw
+leaf	lib	vs.core/prog-h-vw!
+leaf	lib	vs.core/prog-h-vw-key
+leaf	lib	vs.core/prog-h-waitable-set?
+leaf	lib	vs.core/prog-h-walk-record?
+leaf	lib	vs.core/prog-h-worker-handle
+leaf	lib	vs.core/prog-h-worker-handle?
+leaf	lib	vs.core/prog-h-writer-text
+leaf	lib	vs.core/prog-h-ws-byte?
+leaf	lib	vs.core/prog-h-ws-collection?
+leaf	lib	vs.core/prog-h-ws-members
+leaf	lib	vs.core/prog-h-ws-stuck
+leaf	lib	vs.core/prog-h-xf-count
+leaf	lib	vs.core/prog-h-xf-kind-recipe
+leaf	lib	vs.core/prog-h-xf-par-safe?
+leaf	lib	vs.core/prog-h-xf-recipe
+leaf	lib	vs.core/prog-h-xv-cells!
+leaf	lib	vs.core/prog-h-xv-fill
+leaf	lib	vs.core/prog-h-xv-full?
+leaf	lib	vs.core/prog-h-xv-park
+leaf	lib	vs.core/prog-h-xv-pull-lines
+leaf	lib	vs.core/prog-h-xv-realized?
+leaf	lib	vs.core/prog-h-xv-start
+leaf	lib	vs.core/prog-h-yield-scope
+leaf	lib	vs.core/remove-watch
+leaf	lib	vs.core/rest-carrier
+leaf	lib	vs.core/rt-kstat-alloc-bytes
+leaf	lib	vs.core/rt-kstat-array-repr
+leaf	lib	vs.core/rt-kstat-relinearize-skipped
+leaf	lib	vs.core/rt-text-bytes
+leaf	lib	vs.core/rt-window-parts
+leaf	lib	vs.core/run-parked!
+leaf	lib	vs.core/seq-count
+leaf	lib	vs.core/sequential-type?
+leaf	lib	vs.core/set-disj-deep-one
+leaf	lib	vs.core/set-task-host!
+leaf	lib	vs.core/tag-list
+leaf	lib	vs.core/task-host
+leaf	lib	vs.core/task-host-pending?
+leaf	lib	vs.core/task-host-wait!
+leaf	lib	vs.core/task-micro
+leaf	lib	vs.core/task-report
+leaf	lib	vs.core/task-sleep!
+leaf	lib	vs.core/task-timers
+leaf	lib	vs.core/thread-configure-pool
+leaf	lib	vs.core/thread-pcalls
+leaf	lib	vs.core/thread-pool-config
+leaf	lib	vs.core/tuple-get
+leaf	lib	vs.core/tuple-nth
+leaf	lib	vs.core/tuple-nth3
+leaf	lib	vs.core/volatile!
+leaf	lib	vs.core/vreset!
+leaf	lib	vs.core/vs-assoc
+leaf	lib	vs.core/vs-assoc-in
+leaf	lib	vs.core/vs-clj-to-js
+leaf	lib	vs.core/vs-complement
+leaf	lib	vs.core/vs-conj
+leaf	lib	vs.core/vs-constantly
+leaf	lib	vs.core/vs-def-type-array
+leaf	lib	vs.core/vs-def-type-array-count
+leaf	lib	vs.core/vs-def-type-nth
+leaf	lib	vs.core/vs-defprotocol
+leaf	lib	vs.core/vs-deftype-get-field
+leaf	lib	vs.core/vs-disj
+leaf	lib	vs.core/vs-dissoc
+leaf	lib	vs.core/vs-empty?
+leaf	lib	vs.core/vs-extend-type
+leaf	lib	vs.core/vs-get-in
+leaf	lib	vs.core/vs-hash-map
+leaf	lib	vs.core/vs-hash-set
+leaf	lib	vs.core/vs-identical?
+leaf	lib	vs.core/vs-instance?
+leaf	lib	vs.core/vs-is-slab-struct
+leaf	lib	vs.core/vs-js-to-clj
+leaf	lib	vs.core/vs-lazy-seq
+leaf	lib	vs.core/vs-list
+leaf	lib	vs.core/vs-lookup-shape
+leaf	lib	vs.core/vs-lookup-shape-by-signature
+leaf	lib	vs.core/vs-lookup-type-by-name
+leaf	lib	vs.core/vs-merge
+leaf	lib	vs.core/vs-nth
+leaf	lib	vs.core/vs-partial
+leaf	lib	vs.core/vs-pop
+leaf	lib	vs.core/vs-register-shape
+leaf	lib	vs.core/vs-satisfies?
+leaf	lib	vs.core/vs-select-keys
+leaf	lib	vs.core/vs-shape-registry-from-data
+leaf	lib	vs.core/vs-shape-registry-to-map
+leaf	lib	vs.core/vs-slab-struct-alloc
+leaf	lib	vs.core/vs-slab-struct-get
+leaf	lib	vs.core/vs-slab-struct-keys
+leaf	lib	vs.core/vs-slab-struct-literal
+leaf	lib	vs.core/vs-slab-struct-set
+leaf	lib	vs.core/vs-slab-struct-shape-id
+leaf	lib	vs.core/vs-some
+leaf	lib	vs.core/vs-type-id
+leaf	lib	vs.core/vs-update
+leaf	lib	vs.core/vs-v-float-array
+leaf	lib	vs.core/vs-v-int-array
+leaf	lib	vs.core/vs-v-long-array
+leaf	lib	vs.core/vs-vector
+leaf	lib	vs.core/vswap!
+leaf	lib	vswap!
+leaf	lib	zero?
+leaf	rx	ROW/clo-0
+leaf	rx	ROW/clo-1
+leaf	rx	ROW/fnv-1
+leaf	rx	ROW/fnv-2
+leaf	rx	ROW/fnv-3
+leaf	rx	char-replace
+leaf	rx	clo-583f2710517cd006
+leaf	rx	clo-598139e29d69b47a
+leaf	rx	clo-75d5c75be256398b
+leaf	rx	clo-ef39a9d240caffe4
+leaf	rx	clojure-repl--find-doc
+leaf	rx	clojure.core/re-find
+leaf	rx	clojure.core/re-matcher
+leaf	rx	clojure.core/re-matches
+leaf	rx	clojure.core/re-pattern
+leaf	rx	clojure.core/re-seq
+leaf	rx	invoke/d1
+leaf	rx	invoke/d2
+leaf	rx	invoke/d3
+leaf	rx	prog--clojure-repl--find-doc--1
+leaf	rx	prog--re-find--1
+leaf	rx	prog--re-find--2
+leaf	rx	prog--re-matcher--2
+leaf	rx	prog--re-matches--2
+leaf	rx	prog--re-pattern--1
+leaf	rx	prog--re-seq--2
+leaf	rx	prog--vs--regex--1
+leaf	rx	prog-h-re-seq-next
+leaf	rx	prog-h-repl-match?
+leaf	rx	program/prog:vs.core/rt-byte-replace
+leaf	rx	program/prog:vs.core/rt-re-find
+leaf	rx	program/prog:vs.core/rt-re-find-m
+leaf	rx	program/prog:vs.core/rt-re-matcher
+leaf	rx	program/prog:vs.core/rt-re-matches
+leaf	rx	program/prog:vs.core/rt-re-pattern
+leaf	rx	program/prog:vs.core/rt-re-seq
+leaf	rx	program/prog:vs.core/rt-re-seq-from
+leaf	rx	program/prog:vs.core/rt-rgxl
+leaf	rx	re-find
+leaf	rx	re-matcher
+leaf	rx	re-matches
+leaf	rx	re-pattern
+leaf	rx	re-seq
+leaf	rx	vs--regex
+leaf	rx	vs.core/char-replace
+leaf	rx	vs.core/prog--clojure-repl--find-doc--1
+leaf	rx	vs.core/prog--re-find--1
+leaf	rx	vs.core/prog--re-find--2
+leaf	rx	vs.core/prog--re-matcher--2
+leaf	rx	vs.core/prog--re-matches--2
+leaf	rx	vs.core/prog--re-pattern--1
+leaf	rx	vs.core/prog--re-seq--2
+leaf	rx	vs.core/prog--vs--regex--1
+leaf	rx	vs.core/prog-h-re-seq-next
+leaf	rx	vs.core/prog-h-repl-match?
+leaf	rx	vs.core/rt-byte-replace
+leaf	rx	vs.core/rt-re-find
+leaf	rx	vs.core/rt-re-find-m
+leaf	rx	vs.core/rt-re-matcher
+leaf	rx	vs.core/rt-re-matches
+leaf	rx	vs.core/rt-re-pattern
+leaf	rx	vs.core/rt-re-seq
+leaf	rx	vs.core/rt-re-seq-from
+leaf	rx	vs.core/rt-rgxl
+leaf	rx	vs.core/vs--regex
+leaf	rx.read	ROW/clo-0
+leaf	rx.read	ROW/clo-1
+leaf	rx.read	ROW/clo-2
+leaf	rx.read	ROW/fnv-0
+leaf	rx.read	ROW/fnv-1
+leaf	rx.read	ROW/fnv-2
+leaf	rx.read	ROW/fnv-3
+leaf	rx.read	TYPED/member
+leaf	rx.read	_start
+leaf	rx.read	clo-11b8ed0849bc703e
+leaf	rx.read	clo-14ab126d9fd82337
+leaf	rx.read	clo-6baece73c6753dc4
+leaf	rx.read	clo-821b05114f52562c
+leaf	rx.read	clojure-edn--read
+leaf	rx.read	clojure-edn--read-string
+leaf	rx.read	clojure.core/load-string
+leaf	rx.read	clojure.core/read
+leaf	rx.read	clojure.core/read-string
+leaf	rx.read	clojure.edn/read
+leaf	rx.read	clojure.edn/read-string
+leaf	rx.read	invoke/d0
+leaf	rx.read	invoke/d1
+leaf	rx.read	invoke/d2
+leaf	rx.read	invoke/d3
+leaf	rx.read	load-string
+leaf	rx.read	prog--clojure-edn--read--&
+leaf	rx.read	prog--clojure-edn--read-string--&
+leaf	rx.read	prog--load-string--1
+leaf	rx.read	prog--read--0
+leaf	rx.read	prog--read--1
+leaf	rx.read	prog--read--2
+leaf	rx.read	prog--read--3
+leaf	rx.read	prog--read--4
+leaf	rx.read	prog--read-string--1
+leaf	rx.read	prog--read-string--2
+leaf	rx.read	prog--vs-core--num-read-string--1
+leaf	rx.read	prog--vs-core--num-read-string--2
+leaf	rx.read	prog-h-edn-coll
+leaf	rx.read	prog-h-edn-delimited
+leaf	rx.read	prog-h-edn-dispatch
+leaf	rx.read	prog-h-edn-meta
+leaf	rx.read	prog-h-edn-nsmap
+leaf	rx.read	prog-h-edn-number
+leaf	rx.read	prog-h-edn-read
+leaf	rx.read	prog-h-edn-tagged
+leaf	rx.read	read
+leaf	rx.read	read-string
+leaf	rx.read	vs-core--num-read-string
+leaf	rx.read	vs.analyzer/analyze-tail
+leaf	rx.read	vs.analyzer/auto-walk-analyze
+leaf	rx.read	vs.analyzer/caps-compile-check
+leaf	rx.read	vs.analyzer/class-value-node
+leaf	rx.read	vs.analyzer/cljs-js-symbol
+leaf	rx.read	vs.analyzer/core-head-form
+leaf	rx.read	vs.analyzer/cost-def-cert
+leaf	rx.read	vs.analyzer/eo-binding-classes
+leaf	rx.read	vs.analyzer/eo-infer-source
+leaf	rx.read	vs.analyzer/eo-source-run!
+leaf	rx.read	vs.analyzer/host-new
+leaf	rx.read	vs.analyzer/java-call-node
+leaf	rx.read	vs.analyzer/java-invoke-node
+leaf	rx.read	vs.analyzer/java-served-node
+leaf	rx.read	vs.analyzer/leg-new
+leaf	rx.read	vs.analyzer/literal-dup-node
+leaf	rx.read	vs.analyzer/prop-get-node
+leaf	rx.read	vs.analyzer/vs-analyze
+leaf	rx.read	vs.analyzer/vs-analyze-all
+leaf	rx.read	vs.analyzer/vs-analyze-call
+leaf	rx.read	vs.analyzer/vs-analyze-child
+leaf	rx.read	vs.analyzer/vs-analyze-children
+leaf	rx.read	vs.analyzer/vs-analyze-defmacro
+leaf	rx.read	vs.analyzer/vs-analyze-expansion
+leaf	rx.read	vs.analyzer/vs-analyze-list
+leaf	rx.read	vs.analyzer/vs-analyze-list-tail
+leaf	rx.read	vs.analyzer/vs-analyze-list-tail2
+leaf	rx.read	vs.analyzer/vs-analyze-macro-call
+leaf	rx.read	vs.analyzer/vs-analyze-map
+leaf	rx.read	vs.analyzer/vs-analyze-map0
+leaf	rx.read	vs.analyzer/vs-analyze-root
+leaf	rx.read	vs.analyzer/vs-analyze-set
+leaf	rx.read	vs.analyzer/vs-analyze-set0
+leaf	rx.read	vs.analyzer/vs-analyze-stmts
+leaf	rx.read	vs.analyzer/vs-analyze-symbol
+leaf	rx.read	vs.analyzer/vs-analyze-vector
+leaf	rx.read	vs.analyzer/vs-body
+leaf	rx.read	vs.analyzer/vs-case
+leaf	rx.read	vs.analyzer/vs-def
+leaf	rx.read	vs.analyzer/vs-def-core
+leaf	rx.read	vs.analyzer/vs-defprotocol
+leaf	rx.read	vs.analyzer/vs-deftype
+leaf	rx.read	vs.analyzer/vs-dispatch-special
+leaf	rx.read	vs.analyzer/vs-do
+leaf	rx.read	vs.analyzer/vs-extend-type
+leaf	rx.read	vs.analyzer/vs-fn
+leaf	rx.read	vs.analyzer/vs-fn*
+leaf	rx.read	vs.analyzer/vs-fn-arity
+leaf	rx.read	vs.analyzer/vs-fn-core
+leaf	rx.read	vs.analyzer/vs-foreign-analyze
+leaf	rx.read	vs.analyzer/vs-foreign-nodes
+leaf	rx.read	vs.analyzer/vs-if
+leaf	rx.read	vs.analyzer/vs-js*
+leaf	rx.read	vs.analyzer/vs-js-await
+leaf	rx.read	vs.analyzer/vs-let
+leaf	rx.read	vs.analyzer/vs-let*
+leaf	rx.read	vs.analyzer/vs-let-bind!
+leaf	rx.read	vs.analyzer/vs-let-bind0!
+leaf	rx.read	vs.analyzer/vs-let-core
+leaf	rx.read	vs.analyzer/vs-letfn
+leaf	rx.read	vs.analyzer/vs-letfn-core
+leaf	rx.read	vs.analyzer/vs-letfn-core-1
+leaf	rx.read	vs.analyzer/vs-letfn-hoistable
+leaf	rx.read	vs.analyzer/vs-loop
+leaf	rx.read	vs.analyzer/vs-loop*
+leaf	rx.read	vs.analyzer/vs-new
+leaf	rx.read	vs.analyzer/vs-ns
+leaf	rx.read	vs.analyzer/vs-quote
+leaf	rx.read	vs.analyzer/vs-recur
+leaf	rx.read	vs.analyzer/vs-set!
+leaf	rx.read	vs.analyzer/vs-set-host!
+leaf	rx.read	vs.analyzer/vs-set-host-place!
+leaf	rx.read	vs.analyzer/vs-syntax-quote
+leaf	rx.read	vs.analyzer/vs-throw
+leaf	rx.read	vs.analyzer/vs-try
+leaf	rx.read	vs.analyzer/vs-try-core
+leaf	rx.read	vs.analyzer/vs-var
+leaf	rx.read	vs.analyzer/vs-var-of
+leaf	rx.read	vs.core/num-read-string
+leaf	rx.read	vs.core/prog--clojure-edn--read--&
+leaf	rx.read	vs.core/prog--clojure-edn--read-string--&
+leaf	rx.read	vs.core/prog--load-string--1
+leaf	rx.read	vs.core/prog--read--0
+leaf	rx.read	vs.core/prog--read--1
+leaf	rx.read	vs.core/prog--read--2
+leaf	rx.read	vs.core/prog--read--3
+leaf	rx.read	vs.core/prog--read--4
+leaf	rx.read	vs.core/prog--read-string--1
+leaf	rx.read	vs.core/prog--read-string--2
+leaf	rx.read	vs.core/prog--vs-core--num-read-string--1
+leaf	rx.read	vs.core/prog--vs-core--num-read-string--2
+leaf	rx.read	vs.core/prog-h-edn-coll
+leaf	rx.read	vs.core/prog-h-edn-delimited
+leaf	rx.read	vs.core/prog-h-edn-dispatch
+leaf	rx.read	vs.core/prog-h-edn-meta
+leaf	rx.read	vs.core/prog-h-edn-nsmap
+leaf	rx.read	vs.core/prog-h-edn-number
+leaf	rx.read	vs.core/prog-h-edn-read
+leaf	rx.read	vs.core/prog-h-edn-tagged
+leaf	rx.read	vs.cost.infer/analyzer-certificate
+leaf	rx.text	ROW/fnv-2
+leaf	rx.text	ROW/fnv-3
+leaf	rx.text	clojure.string/replace
+leaf	rx.text	clojure.string/replace-first
+leaf	rx.text	clojure.string/split
+leaf	rx.text	invoke/d2
+leaf	rx.text	invoke/d3
+leaf	rx.text	program/prog:clojure.string/replace
+leaf	rx.text	program/prog:clojure.string/replace-first
+leaf	rx.text	program/prog:clojure.string/split
+leaf	rx.text	program/prog:clojure.string/split/3
