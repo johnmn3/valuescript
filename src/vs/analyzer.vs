@@ -11909,9 +11909,10 @@
                 (let [acc (f1-walk-kids f (f1-form-locals f locals) ns top)]
                   (if (nil? acc) nil (make-list acc))))))
             (par-or-emit site locals ns top f)))))))
+    ;; a vector read with metadata is kept as it was read (ksr-walk's note: a rebuilt form has none)
     (form-vector? f)
     (let [acc (f1-walk-kids f locals ns top)]
-      (if (nil? acc) nil (make-vector acc)))
+      (if (nil? acc) nil (if (nil? (reader-form-meta-form f)) (make-vector acc) nil)))
     :else nil))
 ;; the top-level form with every site rewritten, arm 1's defns before it: (do h… form); the form itself when no site
 ;; qualified. The defns are top-level forms: a top-level do is unrolled (boot.vs e4_emit), so each is its own def root.
@@ -17821,8 +17822,9 @@
             (if (nil? s)
               (let [acc (zh-walk-kids f (f1-form-locals f locals) ns)] (if (nil? acc) nil (make-list acc)))
               s))))
+    ;; a vector read with metadata is kept as it was read (ksr-walk's note: a rebuilt form has none)
     (form-vector? f)
-      (let [acc (zh-walk-kids f locals ns)] (if (nil? acc) nil (make-vector acc)))
+      (let [acc (zh-walk-kids f locals ns)] (if (nil? acc) nil (if (nil? (reader-form-meta-form f)) (make-vector acc) nil)))
     :else nil))
 (defn zh-has? [form]
   (if (form-list? form)
@@ -20004,18 +20006,28 @@
                 r))
             walked))
         :else (ksr-walk-generic form ns locals redefs)))
+    ;; A LITERAL READ WITH METADATA IS KEPT AS IT WAS READ: the reader keys a form's metadata by the form itself
+    ;; (reader-form-meta-form), so a rebuilt vector or map has none. MEASURED before (shipped pair 84d843e7bb4b9a9b,
+    ;; 2026-12-19): in any top-level form this walk enters — one holding a 3-argument reduce or a loop with a map
+    ;; literal for an init — every vector and map literal lost its metadata:
+    ;;   (defn r1 [xs] (let [v ^{:a 1} [1 2]] [(reduce + 0 xs) (meta v)]))   (r1 [1 2]) -> [3 nil]; Clojure [3 {:a 1}]
+    ;;   (loop [m ^{:a 1} {}] (meta m)) -> nil
     (form-vector? form)
-    (make-vector (loop [i 0
-                        a (reader-accum-new)]
-                   (if (< i (form-count form))
-                     (recur (+ i 1) (reader-accum-push a (ksr-walk (form-nth form i) ns locals redefs)))
-                     a)))
+    (if (nil? (reader-form-meta-form form))
+      (make-vector (loop [i 0
+                          a (reader-accum-new)]
+                     (if (< i (form-count form))
+                       (recur (+ i 1) (reader-accum-push a (ksr-walk (form-nth form i) ns locals redefs)))
+                       a)))
+      form)
     (form-map? form)
-    (reader-map (loop [i 0
-                       a (reader-accum-new)]
-                  (if (< i (form-count form))
-                    (recur (+ i 1) (reader-accum-push a (ksr-walk (form-nth form i) ns locals redefs)))
-                    a)))
+    (if (nil? (reader-form-meta-form form))
+      (reader-map (loop [i 0
+                         a (reader-accum-new)]
+                    (if (< i (form-count form))
+                      (recur (+ i 1) (reader-accum-push a (ksr-walk (form-nth form i) ns locals redefs)))
+                      a)))
+      form)
     :else form))
 
 (defn ksr-walk-top [form ns]
