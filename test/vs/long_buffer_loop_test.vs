@@ -103,9 +103,17 @@
   (is (= 5000000 (repeated 5000 1000)) "five thousand buffers made, grown and let go")
   (is (= [[0 1 4 9 16 25 36 49 64] [0 1 4 9 16 25 36 49 64 81] 9 10] (keeps 9)) "one call's vector is not the next call's"))
 
+;; under a rebinding of conj the loop answers what the loop as written answers. The twins take their accumulator as an
+;; argument, so no site owns it. (Clojure answers [[4] 1] for both. VS answers [[0 1 4] 5] for both: MEASURED
+;; 2026-12-19, shipped pair 84d843e7bb4b9a9b, a rebinding of a core fn reaches no compiled call of it —
+;; (with-redefs [conj (fn [v x] [x])] ((fn [v x] (conj v x)) [1 2] 3)) answers [1 2 3], Clojure [3].)
+(defn sq-onto [v0 n] (loop [i 0 v v0] (if (< i n) (recur (inc i) (conj v (* i i))) v)))
+(defn cnt-onto [v0 n] (loop [i 0 v v0] (if (< i n) (recur (inc i) (conj v i)) (count v))))
+
 (deftest conj-rebound-takes-the-loop-as-written
-  (let [r (with-redefs [conj (fn [v x] [x])] [(sq 3) (cnt 5)])]
-    (is (= [[4] 1] r)))
+  (let [r (with-redefs [conj (fn [v x] [x])] [(sq 3) (cnt 5)])
+        w (with-redefs [conj (fn [v x] [x])] [(sq-onto [] 3) (cnt-onto [] 5)])]
+    (is (= w r)))
   (is (= [0 1 4] (sq 3)) "and the binding's end gives the loop its conj back"))
 
 (deftest a-long-run

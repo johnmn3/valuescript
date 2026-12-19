@@ -87,9 +87,16 @@
   (is (= 500000 (repeated 5000 100)) "five thousand tables made, grown and let go")
   (is (= [{0 0, 1 1, 2 4} {0 0, 1 1, 2 4, 3 9} 3 4] (keeps 3)) "one call's map is not the next call's"))
 
+;; under a rebinding of assoc the loop answers what the loop as written answers (the twins take their map as an
+;; argument, so no site owns it; long_buffer_loop_test.vs conj-rebound-takes-the-loop-as-written has what Clojure and VS
+;; each answer)
+(defn sqs-onto [m0 n] (loop [i 0 m m0] (if (< i n) (recur (inc i) (assoc m i (* i i))) m)))
+(defn cnt-onto [m0 n] (loop [i 0 m m0] (if (< i n) (recur (inc i) (assoc m (rem i 1000) i)) (count m))))
+
 (deftest assoc-rebound-takes-the-loop-as-written
-  (let [r (with-redefs [assoc (fn [m k v] {k v})] [(sqs 3) (cnt 5)])]
-    (is (= [{2 4} 1] r)))
+  (let [r (with-redefs [assoc (fn [m k v] {k v})] [(sqs 3) (cnt 5)])
+        w (with-redefs [assoc (fn [m k v] {k v})] [(sqs-onto {} 3) (cnt-onto {} 5)])]
+    (is (= w r)))
   (is (= {0 0, 1 1, 2 4} (sqs 3)) "and the binding's end gives the loop its assoc back"))
 
 (deftest loops-left-as-written
