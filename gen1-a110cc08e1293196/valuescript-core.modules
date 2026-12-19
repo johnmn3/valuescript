@@ -1,0 +1,374 @@
+# valuescript-core.modules — written by vs/toolchain/core-modules.vs from the builder beside it and vs/toolchain/core-set.tsv
+# drop <module> <funcidx> <name>: a builder function the template leaves out · leaf <module> <name>: a name that needs it
+drop	lib	106	vs.core/_atom-raw-deref
+drop	lib	107	vs.core/add-watch
+drop	lib	108	vs.core/array
+drop	lib	109	vs.core/async-to-array-step
+drop	lib	111	vs.core/drop-async-step
+drop	lib	112	vs.core/drop-while-async-step
+drop	lib	113	vs.core/filter-async-step
+drop	lib	116	vs.core/iter-seq
+drop	lib	117	vs.core/prog--add-watch--3
+drop	lib	147	vs.core/prog--remove-watch--2
+drop	lib	158	vs.core/prog--volatile!--1
+drop	lib	159	vs.core/prog--vreset!--2
+drop	lib	160	vs.core/remove-watch
+drop	lib	164	vs.core/thread-pcalls
+drop	lib	165	vs.core/volatile!
+drop	lib	166	vs.core/vreset!
+drop	lib	168	vs.core/vs-assoc-in
+drop	lib	170	vs.core/vs-complement
+drop	lib	172	vs.core/vs-constantly
+drop	lib	174	vs.core/vs-defprotocol
+drop	lib	175	vs.core/vs-empty?
+drop	lib	176	vs.core/vs-extend-type
+drop	lib	179	vs.core/vs-get-in
+drop	lib	181	vs.core/vs-hash-map
+drop	lib	182	vs.core/vs-hash-set
+drop	lib	183	vs.core/vs-identical?
+drop	lib	185	vs.core/vs-instance?
+drop	lib	187	vs.core/vs-lazy-seq
+drop	lib	188	vs.core/vs-list
+drop	lib	189	vs.core/vs-merge
+drop	lib	192	vs.core/vs-nth
+drop	lib	193	vs.core/vs-partial
+drop	lib	196	vs.core/vs-select-keys
+drop	lib	201	vs.core/vs-update
+drop	lib	203	vs.core/vs-vector
+drop	lib	204	vs.core/vswap!
+drop	lib	53	vs.core/vs-assoc
+drop	lib	54	vs.core/vs-conj
+drop	lib	55	vs.core/vs-disj
+drop	lib	56	vs.core/vs-dissoc
+drop	lib	57	vs.core/vs-pop
+drop	lib	97	vs.core/-c2-hash-map0
+drop	rx	4393	program/rx:ra
+drop	rx	4394	program/rx:cfree
+drop	rx	4418	program/rx:isdigit
+drop	rx	4421	program/rx:isalnum
+drop	rx	4423	program/rx:atolower
+drop	rx	4427	program/rx:u8step
+drop	rx	4436	program/rx:pred
+drop	rx	4482	program/rx:info
+drop	rx	4484	program/rx:study
+drop	rx	4849	program/rx:stepat
+drop	rx	4853	program/rx:assert
+drop	rx	4858	program/rx:g
+drop	rx	4859	program/rx:gset
+drop	rx	4862	program/rx:bt
+drop	rx	4887	program/rx:cnew
+drop	rx	4888	program/rx:xnew
+drop	rx	4889	program/rx:xfree
+drop	rx	4893	program/rx:exec
+leaf	lib	-c2-hash-map0
+leaf	lib	_atom-raw-deref
+leaf	lib	add-watch
+leaf	lib	array
+leaf	lib	async-to-array-step
+leaf	lib	clojure.core/add-watch
+leaf	lib	clojure.core/remove-watch
+leaf	lib	clojure.core/volatile!
+leaf	lib	clojure.core/vreset!
+leaf	lib	drop-async-step
+leaf	lib	drop-while-async-step
+leaf	lib	filter-async-step
+leaf	lib	iter-seq
+leaf	lib	prog--add-watch--3
+leaf	lib	prog--remove-watch--2
+leaf	lib	prog--volatile!--1
+leaf	lib	prog--vreset!--2
+leaf	lib	remove-watch
+leaf	lib	thread-pcalls
+leaf	lib	volatile!
+leaf	lib	vreset!
+leaf	lib	vs-assoc
+leaf	lib	vs-assoc-in
+leaf	lib	vs-complement
+leaf	lib	vs-conj
+leaf	lib	vs-constantly
+leaf	lib	vs-defprotocol
+leaf	lib	vs-disj
+leaf	lib	vs-dissoc
+leaf	lib	vs-empty?
+leaf	lib	vs-extend-type
+leaf	lib	vs-get-in
+leaf	lib	vs-hash-map
+leaf	lib	vs-hash-set
+leaf	lib	vs-identical?
+leaf	lib	vs-instance?
+leaf	lib	vs-lazy-seq
+leaf	lib	vs-list
+leaf	lib	vs-merge
+leaf	lib	vs-nth
+leaf	lib	vs-partial
+leaf	lib	vs-pop
+leaf	lib	vs-select-keys
+leaf	lib	vs-update
+leaf	lib	vs-vector
+leaf	lib	vs.core/-c2-hash-map0
+leaf	lib	vs.core/_atom-raw-deref
+leaf	lib	vs.core/add-watch
+leaf	lib	vs.core/array
+leaf	lib	vs.core/async-to-array-step
+leaf	lib	vs.core/drop-async-step
+leaf	lib	vs.core/drop-while-async-step
+leaf	lib	vs.core/filter-async-step
+leaf	lib	vs.core/iter-seq
+leaf	lib	vs.core/prog--add-watch--3
+leaf	lib	vs.core/prog--remove-watch--2
+leaf	lib	vs.core/prog--volatile!--1
+leaf	lib	vs.core/prog--vreset!--2
+leaf	lib	vs.core/remove-watch
+leaf	lib	vs.core/thread-pcalls
+leaf	lib	vs.core/volatile!
+leaf	lib	vs.core/vreset!
+leaf	lib	vs.core/vs-assoc
+leaf	lib	vs.core/vs-assoc-in
+leaf	lib	vs.core/vs-complement
+leaf	lib	vs.core/vs-conj
+leaf	lib	vs.core/vs-constantly
+leaf	lib	vs.core/vs-defprotocol
+leaf	lib	vs.core/vs-disj
+leaf	lib	vs.core/vs-dissoc
+leaf	lib	vs.core/vs-empty?
+leaf	lib	vs.core/vs-extend-type
+leaf	lib	vs.core/vs-get-in
+leaf	lib	vs.core/vs-hash-map
+leaf	lib	vs.core/vs-hash-set
+leaf	lib	vs.core/vs-identical?
+leaf	lib	vs.core/vs-instance?
+leaf	lib	vs.core/vs-lazy-seq
+leaf	lib	vs.core/vs-list
+leaf	lib	vs.core/vs-merge
+leaf	lib	vs.core/vs-nth
+leaf	lib	vs.core/vs-partial
+leaf	lib	vs.core/vs-pop
+leaf	lib	vs.core/vs-select-keys
+leaf	lib	vs.core/vs-update
+leaf	lib	vs.core/vs-vector
+leaf	lib	vs.core/vswap!
+leaf	lib	vswap!
+leaf	rx	ROW/clo-0
+leaf	rx	ROW/clo-1
+leaf	rx	ROW/fnv-1
+leaf	rx	ROW/fnv-2
+leaf	rx	ROW/fnv-3
+leaf	rx	char-replace
+leaf	rx	clo-583f2710517cd006
+leaf	rx	clo-598139e29d69b47a
+leaf	rx	clo-75d5c75be256398b
+leaf	rx	clo-ef39a9d240caffe4
+leaf	rx	clojure-repl--find-doc
+leaf	rx	clojure.core/re-find
+leaf	rx	clojure.core/re-matcher
+leaf	rx	clojure.core/re-matches
+leaf	rx	clojure.core/re-pattern
+leaf	rx	clojure.core/re-seq
+leaf	rx	invoke/d1
+leaf	rx	invoke/d2
+leaf	rx	invoke/d3
+leaf	rx	prog--clojure-repl--find-doc--1
+leaf	rx	prog--re-find--1
+leaf	rx	prog--re-find--2
+leaf	rx	prog--re-matcher--2
+leaf	rx	prog--re-matches--2
+leaf	rx	prog--re-pattern--1
+leaf	rx	prog--re-seq--2
+leaf	rx	prog--vs--regex--1
+leaf	rx	prog-h-re-seq-next
+leaf	rx	prog-h-repl-match?
+leaf	rx	program/prog:vs.core/rt-byte-replace
+leaf	rx	program/prog:vs.core/rt-re-find
+leaf	rx	program/prog:vs.core/rt-re-find-m
+leaf	rx	program/prog:vs.core/rt-re-matcher
+leaf	rx	program/prog:vs.core/rt-re-matches
+leaf	rx	program/prog:vs.core/rt-re-pattern
+leaf	rx	program/prog:vs.core/rt-re-seq
+leaf	rx	program/prog:vs.core/rt-re-seq-from
+leaf	rx	program/prog:vs.core/rt-rgxl
+leaf	rx	re-find
+leaf	rx	re-matcher
+leaf	rx	re-matches
+leaf	rx	re-pattern
+leaf	rx	re-seq
+leaf	rx	vs--regex
+leaf	rx	vs.core/char-replace
+leaf	rx	vs.core/prog--clojure-repl--find-doc--1
+leaf	rx	vs.core/prog--re-find--1
+leaf	rx	vs.core/prog--re-find--2
+leaf	rx	vs.core/prog--re-matcher--2
+leaf	rx	vs.core/prog--re-matches--2
+leaf	rx	vs.core/prog--re-pattern--1
+leaf	rx	vs.core/prog--re-seq--2
+leaf	rx	vs.core/prog--vs--regex--1
+leaf	rx	vs.core/prog-h-re-seq-next
+leaf	rx	vs.core/prog-h-repl-match?
+leaf	rx	vs.core/rt-byte-replace
+leaf	rx	vs.core/rt-re-find
+leaf	rx	vs.core/rt-re-find-m
+leaf	rx	vs.core/rt-re-matcher
+leaf	rx	vs.core/rt-re-matches
+leaf	rx	vs.core/rt-re-pattern
+leaf	rx	vs.core/rt-re-seq
+leaf	rx	vs.core/rt-re-seq-from
+leaf	rx	vs.core/rt-rgxl
+leaf	rx	vs.core/vs--regex
+leaf	rx.read	ROW/clo-0
+leaf	rx.read	ROW/clo-1
+leaf	rx.read	ROW/clo-2
+leaf	rx.read	ROW/fnv-0
+leaf	rx.read	ROW/fnv-1
+leaf	rx.read	ROW/fnv-2
+leaf	rx.read	ROW/fnv-3
+leaf	rx.read	TYPED/member
+leaf	rx.read	_start
+leaf	rx.read	clo-11b8ed0849bc703e
+leaf	rx.read	clo-14ab126d9fd82337
+leaf	rx.read	clo-6baece73c6753dc4
+leaf	rx.read	clo-821b05114f52562c
+leaf	rx.read	clojure-edn--read
+leaf	rx.read	clojure-edn--read-string
+leaf	rx.read	clojure.core/load-string
+leaf	rx.read	clojure.core/read
+leaf	rx.read	clojure.core/read-string
+leaf	rx.read	clojure.edn/read
+leaf	rx.read	clojure.edn/read-string
+leaf	rx.read	invoke/d0
+leaf	rx.read	invoke/d1
+leaf	rx.read	invoke/d2
+leaf	rx.read	invoke/d3
+leaf	rx.read	load-string
+leaf	rx.read	prog--clojure-edn--read--&
+leaf	rx.read	prog--clojure-edn--read-string--&
+leaf	rx.read	prog--load-string--1
+leaf	rx.read	prog--read--0
+leaf	rx.read	prog--read--1
+leaf	rx.read	prog--read--2
+leaf	rx.read	prog--read--3
+leaf	rx.read	prog--read--4
+leaf	rx.read	prog--read-string--1
+leaf	rx.read	prog--read-string--2
+leaf	rx.read	prog--vs-core--num-read-string--1
+leaf	rx.read	prog--vs-core--num-read-string--2
+leaf	rx.read	prog-h-edn-coll
+leaf	rx.read	prog-h-edn-delimited
+leaf	rx.read	prog-h-edn-dispatch
+leaf	rx.read	prog-h-edn-meta
+leaf	rx.read	prog-h-edn-nsmap
+leaf	rx.read	prog-h-edn-number
+leaf	rx.read	prog-h-edn-read
+leaf	rx.read	prog-h-edn-tagged
+leaf	rx.read	read
+leaf	rx.read	read-string
+leaf	rx.read	vs-core--num-read-string
+leaf	rx.read	vs.analyzer/analyze-tail
+leaf	rx.read	vs.analyzer/auto-walk-analyze
+leaf	rx.read	vs.analyzer/caps-compile-check
+leaf	rx.read	vs.analyzer/class-value-node
+leaf	rx.read	vs.analyzer/cljs-js-symbol
+leaf	rx.read	vs.analyzer/core-head-form
+leaf	rx.read	vs.analyzer/cost-def-cert
+leaf	rx.read	vs.analyzer/eo-binding-classes
+leaf	rx.read	vs.analyzer/eo-infer-source
+leaf	rx.read	vs.analyzer/eo-source-run!
+leaf	rx.read	vs.analyzer/host-new
+leaf	rx.read	vs.analyzer/java-call-node
+leaf	rx.read	vs.analyzer/java-invoke-node
+leaf	rx.read	vs.analyzer/java-served-node
+leaf	rx.read	vs.analyzer/leg-new
+leaf	rx.read	vs.analyzer/literal-dup-node
+leaf	rx.read	vs.analyzer/prop-get-node
+leaf	rx.read	vs.analyzer/vs-analyze
+leaf	rx.read	vs.analyzer/vs-analyze-all
+leaf	rx.read	vs.analyzer/vs-analyze-call
+leaf	rx.read	vs.analyzer/vs-analyze-child
+leaf	rx.read	vs.analyzer/vs-analyze-children
+leaf	rx.read	vs.analyzer/vs-analyze-defmacro
+leaf	rx.read	vs.analyzer/vs-analyze-expansion
+leaf	rx.read	vs.analyzer/vs-analyze-list
+leaf	rx.read	vs.analyzer/vs-analyze-list-tail
+leaf	rx.read	vs.analyzer/vs-analyze-list-tail2
+leaf	rx.read	vs.analyzer/vs-analyze-macro-call
+leaf	rx.read	vs.analyzer/vs-analyze-map
+leaf	rx.read	vs.analyzer/vs-analyze-map0
+leaf	rx.read	vs.analyzer/vs-analyze-root
+leaf	rx.read	vs.analyzer/vs-analyze-set
+leaf	rx.read	vs.analyzer/vs-analyze-set0
+leaf	rx.read	vs.analyzer/vs-analyze-stmts
+leaf	rx.read	vs.analyzer/vs-analyze-symbol
+leaf	rx.read	vs.analyzer/vs-analyze-vector
+leaf	rx.read	vs.analyzer/vs-body
+leaf	rx.read	vs.analyzer/vs-case
+leaf	rx.read	vs.analyzer/vs-def
+leaf	rx.read	vs.analyzer/vs-def-core
+leaf	rx.read	vs.analyzer/vs-defprotocol
+leaf	rx.read	vs.analyzer/vs-deftype
+leaf	rx.read	vs.analyzer/vs-dispatch-special
+leaf	rx.read	vs.analyzer/vs-do
+leaf	rx.read	vs.analyzer/vs-extend-type
+leaf	rx.read	vs.analyzer/vs-fn
+leaf	rx.read	vs.analyzer/vs-fn*
+leaf	rx.read	vs.analyzer/vs-fn-arity
+leaf	rx.read	vs.analyzer/vs-fn-core
+leaf	rx.read	vs.analyzer/vs-foreign-analyze
+leaf	rx.read	vs.analyzer/vs-foreign-nodes
+leaf	rx.read	vs.analyzer/vs-if
+leaf	rx.read	vs.analyzer/vs-js*
+leaf	rx.read	vs.analyzer/vs-js-await
+leaf	rx.read	vs.analyzer/vs-let
+leaf	rx.read	vs.analyzer/vs-let*
+leaf	rx.read	vs.analyzer/vs-let-bind!
+leaf	rx.read	vs.analyzer/vs-let-bind0!
+leaf	rx.read	vs.analyzer/vs-let-core
+leaf	rx.read	vs.analyzer/vs-letfn
+leaf	rx.read	vs.analyzer/vs-letfn-core
+leaf	rx.read	vs.analyzer/vs-letfn-core-1
+leaf	rx.read	vs.analyzer/vs-letfn-hoistable
+leaf	rx.read	vs.analyzer/vs-loop
+leaf	rx.read	vs.analyzer/vs-loop*
+leaf	rx.read	vs.analyzer/vs-new
+leaf	rx.read	vs.analyzer/vs-ns
+leaf	rx.read	vs.analyzer/vs-quote
+leaf	rx.read	vs.analyzer/vs-recur
+leaf	rx.read	vs.analyzer/vs-set!
+leaf	rx.read	vs.analyzer/vs-set-host!
+leaf	rx.read	vs.analyzer/vs-set-host-place!
+leaf	rx.read	vs.analyzer/vs-syntax-quote
+leaf	rx.read	vs.analyzer/vs-throw
+leaf	rx.read	vs.analyzer/vs-try
+leaf	rx.read	vs.analyzer/vs-try-core
+leaf	rx.read	vs.analyzer/vs-var
+leaf	rx.read	vs.analyzer/vs-var-of
+leaf	rx.read	vs.core/num-read-string
+leaf	rx.read	vs.core/prog--clojure-edn--read--&
+leaf	rx.read	vs.core/prog--clojure-edn--read-string--&
+leaf	rx.read	vs.core/prog--load-string--1
+leaf	rx.read	vs.core/prog--read--0
+leaf	rx.read	vs.core/prog--read--1
+leaf	rx.read	vs.core/prog--read--2
+leaf	rx.read	vs.core/prog--read--3
+leaf	rx.read	vs.core/prog--read--4
+leaf	rx.read	vs.core/prog--read-string--1
+leaf	rx.read	vs.core/prog--read-string--2
+leaf	rx.read	vs.core/prog--vs-core--num-read-string--1
+leaf	rx.read	vs.core/prog--vs-core--num-read-string--2
+leaf	rx.read	vs.core/prog-h-edn-coll
+leaf	rx.read	vs.core/prog-h-edn-delimited
+leaf	rx.read	vs.core/prog-h-edn-dispatch
+leaf	rx.read	vs.core/prog-h-edn-meta
+leaf	rx.read	vs.core/prog-h-edn-nsmap
+leaf	rx.read	vs.core/prog-h-edn-number
+leaf	rx.read	vs.core/prog-h-edn-read
+leaf	rx.read	vs.core/prog-h-edn-tagged
+leaf	rx.read	vs.cost.infer/analyzer-certificate
+leaf	rx.text	ROW/fnv-2
+leaf	rx.text	ROW/fnv-3
+leaf	rx.text	clojure.string/replace
+leaf	rx.text	clojure.string/replace-first
+leaf	rx.text	clojure.string/split
+leaf	rx.text	invoke/d2
+leaf	rx.text	invoke/d3
+leaf	rx.text	program/prog:clojure.string/replace
+leaf	rx.text	program/prog:clojure.string/replace-first
+leaf	rx.text	program/prog:clojure.string/split
+leaf	rx.text	program/prog:clojure.string/split/3
