@@ -17315,7 +17315,13 @@
         b)
       (= m 2))))
 (defn zl-s [a k] (zh-sp-u (str a "__zl" k)))
-(defn zl-long-lit? [x] (if (number? x) (= (vs.core/rt-litkind x) 2) false))
+;; an integer token: an INT32 (the kernel's rt-int32?: the box of one in i32 range) or a LONG (rt-litkind 2: one past
+;; it). Not rt-long?, the kernel's lngp, which admits integral doubles and BigInts (macros.vs -agg-helper-defn).
+;; MEASURED 2026-12-19 (pair 8b2717b7d6ca5bf5): the test read rt-litkind 2 alone, so `0` was no long, no loop local
+;; fed from one was, and neither scoreboard row was rewritten (vec-conj 250-269 ns, map-assoc 720-753: the loops as ZH
+;; left them)
+(defn zl-long-lit? [x]
+  (if (number? x) (if (vs.core/rt-int32? x) true (= (vs.core/rt-litkind x) 2)) false))
 (defn zl-plain? [b] (if (reader-symbol? b) (nil? (reader-symbol-ns b)) false))
 (defn zl-count? [x a locals ns]
   (if (zh-core? x "count" locals ns) (if (= (form-count x) 2) (zh-is? (form-nth x 1) a) false) false))
@@ -17714,7 +17720,13 @@
     (loop [i 0 out (f1-locals0)] (if (< i n) (recur (+ i 1) (zl-with out (form-nth v i))) out))))
 (defn zl-loop-site [f locals ns]
   (let [bv (if (> (form-count f) 2) (form-nth f 1) nil)
-        p (if (if (zl-on?) (if (nil? bv) false (if (form-vector? bv) (= 0 (bit-and (form-count bv) 1)) false)) false)
+        ;; a user namespace of the Clojure dialect only: there an integer token is a long and core's arithmetic over
+        ;; longs answers a long (num-literal-node's rule); the CLJS dialect's numbers are JS's
+        p (if (if (zl-on?)
+                (if (if (text-chars-ns? ns) (not (cljs-lowering? ns)) false)
+                  (if (nil? bv) false (if (form-vector? bv) (= 0 (bit-and (form-count bv) 1)) false))
+                  false)
+                false)
             (zl-acc-pos bv)
             -1)]
     (if (< p 0)
