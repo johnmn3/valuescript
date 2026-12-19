@@ -411,13 +411,22 @@
       (is (= k3 (class-of (pin/measure (fn [] (carry n a))) 3)) (str n " trips: the carried vector gets no builder handle")))
     (is (= (+ k3 1) (class-of (pin/measure (fn [] (grows (nth [1] 0) a))) 3)) "a loop that conjs onto it gets one")))
 
+;; The builder at an empty seed is read on a loop whose element is no long by its form. `mk`'s are, and since THE
+;; LONG BUFFER (analyzer.vs zl-loop-site, 2026-12-19) mk opens no builder: it writes its longs into a raw array, which
+;; at no trips is 5 blocks too — the row's bound holds for it, by the last line — two of them class 3 where the
+;; builder's handle is one (MEASURED, pair 91a4d72e8b862b93: mk at no trips read [[3 3 3] [4 3 3] [5 1 1] [6 1 1]
+;; [7 1 0]], 9 blocks, its empty vector made through rt-arr-vec; prog-h-lbuf-vec answers the empty vector itself since)
+(defn mk-kw [n] (loop [i 0 v []] (if (< i n) (recur (inc i) (conj v :x)) v)))
+
 (deftest scope-builder-empty
   (let [row (axioms/row "scope/builder" [])
-        m (pin/measure (call-of mk (nth [0] 0)))
-        x (- (:blocks m) (:blocks (axioms/row "vector" [])) (:blocks (axioms/row "scope/carry" [])))]
+        m (pin/measure (call-of mk-kw (nth [0] 0)))
+        x (- (:blocks m) (:blocks (axioms/row "vector" [])) (:blocks (axioms/row "scope/carry" [])))
+        lb (pin/measure (call-of mk (nth [0] 0)))]
     (is (within? row x 0) (pr-str m))
     (is (= 5 (:blocks m)) (pr-str m))
-    (is (= 1 (class-of m 3)) "the builder's handle, class 3")))
+    (is (= 1 (class-of m 3)) "the builder's handle, class 3")
+    (is (<= (:blocks lb) (:blocks m)) (str "the long buffer at no trips, within the builder's blocks: " (pr-str lb)))))
 
 (defn grow-from [v n] (loop [i 0 w v] (if (< i n) (recur (inc i) (conj w i)) w)))
 
