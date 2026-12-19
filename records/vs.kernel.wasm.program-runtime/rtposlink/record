@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/rtposlink
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:96de81352d04f3d5e61d03ae96b0b768518f058bf6048d5a927d560d8203abd7 382
-module kbody k1.body sha256:23f355d55966883077613a7a6b8985802b530c1e2abee00fb737db12d99a61d4 60 mode=k1
+module kbody k1.body sha256:816122ee86f544c9d07f829613e12a4e0ee5c822e335f4ea21f821adc8a22e1f 60 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.wasm.backend/rt-pos-link"
 layout kernel

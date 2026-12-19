@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/hgallowunres
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:90f5026c0c2079d50c38c3e7bb46028f0445e23707d00620dcb83e643b0b6b91 61
-module kbody k1.body sha256:3daa5a0f51679e3bac971a283271b04b720cea67ff26db32d5716413e3ba153f 10 mode=k1
+module kbody k1.body sha256:067ac519c82336cfe7c96bc1e1fbe9fb995b59deb62a04300246de8527fa978e 10 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

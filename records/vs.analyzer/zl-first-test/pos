@@ -1,0 +1,42 @@
+== fn
+vs-pos 1 relative
+b0+19 2 2 10 2 24
+b0+102 2 2 7 2 27
+b0+192 2 2 3 10 9
+b0+194 2 3 13 3 27
+b0+226 2 3 5 9 20
+b0+228 2 5 13 5 36 vs.analyzer/zh-core?
+b0+565 2 5 9 5 64
+b0+567 2 5 40 5 54
+b0+650 2 5 37 5 57
+b0+660 2 5 9 5 64
+b0+746 2 4 7 9 19 cond
+b0+748 2 6 35 6 49
+b0+780 2 6 23 6 63
+b0+794 2 6 11 6 121 vs.analyzer/zl-ft-arms
+b0+796 2 6 78 6 92
+b0+828 2 6 64 6 101
+b0+834 2 6 11 6 121 vs.analyzer/zl-ft-arms
+b0+836 2 6 102 6 120 vs.analyzer/zl-ft-rest
+b0+1504 2 6 11 6 121 vs.analyzer/zl-ft-arms
+b0+2065 2 4 7 9 19 cond
+b0+2066 2 7 13 7 38 vs.analyzer/zh-core?
+b0+2403 2 7 9 7 96
+b0+2405 2 7 43 7 61 vs.analyzer/zl-cond-shape?
+b0+2899 2 7 39 7 89
+b0+2901 2 7 65 7 79
+b0+2984 2 7 62 7 82
+b0+2994 2 7 39 7 89
+b0+3000 2 7 9 7 96
+b0+3086 2 4 7 9 19 cond
+b0+3088 2 8 35 8 49
+b0+3120 2 8 23 8 63
+b0+3134 2 8 11 8 121 vs.analyzer/zl-ft-arms
+b0+3136 2 8 78 8 92
+b0+3168 2 8 64 8 101
+b0+3174 2 8 11 8 121 vs.analyzer/zl-ft-arms
+b0+3176 2 8 102 8 120 vs.analyzer/zl-ft-rest
+b0+3844 2 8 11 8 121 vs.analyzer/zl-ft-arms
+b0+4405 2 4 7 9 19 cond
+b0+4412 2 2 3 10 9
+b0+4418 0 0 0 0 0

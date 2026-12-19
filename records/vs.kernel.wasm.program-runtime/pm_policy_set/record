@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_policy_set
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:b3dbd7e1593c2732078fee216b899748b7aab6210738e82ea1f30c2c235828a3 436
-module kbody k1.body sha256:49e9c076ce2bd64d4448f7a19c30986d91832045aab885e3dfd01100b840e571 70 mode=k1
+module kbody k1.body sha256:295cfbb6a4e67999dcc1c4a183813d940eb05e9c10977927730c9f859fb78dcf 70 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-tier-policy!"
 layout kernel

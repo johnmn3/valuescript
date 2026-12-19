@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/xf_callable
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:4dfb492aa5b4ae66716cc06402a364d8f1c46617a673e945a44b0afcf82d8c63 83
-module kbody k1.body sha256:074a9fbd18fc9fe53e66117421b7de11de1a3c7c89cd63bcc8614e86d389217c 9 mode=k1
+module kbody k1.body sha256:75877a0e3729d6838f0095e720a59807c2bc25ce15021687de5a47640808b85d 9 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-xf-callable"
 layout kernel

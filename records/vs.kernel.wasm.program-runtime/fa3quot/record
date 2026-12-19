@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa3quot
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:e09070d41f7077bae2817832109762fc98138f7c5b84636dd012049334def471 74
-module kbody k1.body sha256:d8bb9c03b643c044c19e63ebc546617b23cecaef74bc7c850a067ec832bcce3e 11 mode=k1
+module kbody k1.body sha256:33e08ae307017d0e17a578a7ba0e4be2cffeca2b97aa57cb9d7c694aecb98c37 11 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/num-quot/2"
 layout kernel

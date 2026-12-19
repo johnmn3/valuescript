@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_volatile_new_meta
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:040fa06ee06dd04e041ba2827b3f13bace9294e784938cc7bdbcbf0802c0f631 710
-module kbody k1.body sha256:2892a67523bdf69a6802aff5a8933688470bd44492f101a3c64f6b3a47823a82 119 mode=k1
+module kbody k1.body sha256:bb368e41c3b24e32666ebcc44aa9a2947d5cfb38f11e87dbb1af604a946f368b 119 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-volatile-new-meta"
 layout kernel

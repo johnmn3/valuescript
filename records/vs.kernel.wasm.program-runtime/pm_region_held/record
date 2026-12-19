@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_region_held
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:337021fcf6e76391412834f7018c02cc5b505aa0afb9c168f2d22036acb1c84c 133
-module kbody k1.body sha256:cb393a46490b266308a03751ccdd235efe36771af6760f4378a39d1ab3006a5f 15 mode=k1
+module kbody k1.body sha256:c41866c3ff994adf551ab88b15f3a84c93969c7e000ee3beebe27478930c01fb 15 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-region-held?"
 layout kernel

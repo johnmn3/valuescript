@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fs_filestat
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:83b411a4b8b7333d3fd140beffa61adbdde540dada3fa2fe00c1e6b44cb8a697 258
-module kbody k1.body sha256:9a92a1bae6a17d3617df5691604d23fd4ccf5a250c87a0546ac111c071bed136 25 mode=k1
+module kbody k1.body sha256:82880d88e71d51e1243ffab16c50af3493e6c401080d07d276a214249b8c41e3 25 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:wasi/path-filestat/1"
 layout kernel

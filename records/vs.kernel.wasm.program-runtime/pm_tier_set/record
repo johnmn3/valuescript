@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/pm_tier_set
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:33d9b200525021213f4446f2cf7bdbe8842de3fa57726d1bdffc5373e3f38b98 430
-module kbody k1.body sha256:9195d33296e93e49d59fa90dff0ba6f7f05773c64e071396ee75489ff85882ea 70 mode=k1
+module kbody k1.body sha256:ca2f0598552720f858c28d3449ee624b7a62a224c22e233d8f1e284256703084 70 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-page-tier!"
 layout kernel

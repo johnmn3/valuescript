@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/cb_recurwrap
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:904ad4d0275b2d04e7f956b29a691d46e9826038076f0016bc7bdeda06fd230d 2977
-module kbody k1.body sha256:6b0bcd7a20ecdd4ae7858ec885b42030a280f67392a07346fa5d6e47d5992bc0 696 mode=k1
+module kbody k1.body sha256:9b0f0a34cd863746e772bff53922089ab64da2d692bec751f6199ce77c675660 696 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 layout kernel
 minter 84d843e7bb4b9a9b8595fa26866a44430d2c7dc3aaeba2cb44aec5930791c57f

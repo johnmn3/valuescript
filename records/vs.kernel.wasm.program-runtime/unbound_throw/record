@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/unbound_throw
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:446d62903bd3deeea4edd520336438865c2f82820a665328850959f1190e59ff 469
-module kbody k1.body sha256:af444ea469cfa3d206835c207b2deb0ef18d6ca420a883c108031082599228c0 82 mode=k1
+module kbody k1.body sha256:9036249c1aabe50101e855d319164de84ec6854d07d427d4c823fe31eee75954 82 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-unbound-throw"
 layout kernel

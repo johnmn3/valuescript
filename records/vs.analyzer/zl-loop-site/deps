@@ -33,6 +33,7 @@ vs.analyzer/zl-acc-pos
 vs.analyzer/zl-base
 vs.analyzer/zl-body-ok?
 vs.analyzer/zl-conj-head
+vs.analyzer/zl-first-test
 vs.analyzer/zl-guard
 vs.analyzer/zl-kind
 vs.analyzer/zl-long?

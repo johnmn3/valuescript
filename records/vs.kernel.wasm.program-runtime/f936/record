@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/f936
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:2fc199504e0e06efee8cacb98e34a10121fed7937271652fcce065a4bcc4e4f6 227
-module kbody k1.body sha256:8901a5e4d6cb9df05a22e7fcb445e6d49c115ea71c5e7f86da809501771b65f2 61 mode=k1
+module kbody k1.body sha256:55a300b25d5e2f6d66594b17da40cb2645246f91dfbffae52762113f4269109b 61 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:make-variadic-fn/2"
 layout kernel

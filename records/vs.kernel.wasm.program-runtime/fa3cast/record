@@ -2,7 +2,7 @@ vs-record 1
 name vs.kernel.wasm.program-runtime/fa3cast
 source src/vs/kernel/wasm/program_runtime.vs
 span sha256:49cb36a8df5ba103e3a5981567ad89f9e95d638a33b23fd1938f5e351e74fb26 121
-module kbody k1.body sha256:dba4f34e668113480bbe51174ff1159424429b84cfd934d747eb25e02bd2fd6c 20 mode=k1
+module kbody k1.body sha256:3e3576586c4bfe3fe58d8eca9a328091add2b655efb56d7ac2df1548a56a7492 20 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/num-cast/1"
 layout kernel

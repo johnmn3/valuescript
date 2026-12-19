@@ -1,8 +1,8 @@
 vs-record 1
 name vs.kernel.wasm.program-runtime/rt_arr_zeros
 source src/vs/kernel/wasm/program_runtime.vs
-span sha256:8dca42f2cf5353dff755121946b85a1f2895e915b2f99cc52595c3e2315a180f 1003
-module kbody k1.body sha256:4ad9112be46d229bb165813f8f1fd22e611b4146baaaa9bc0073ee52d5d04da2 191 mode=k1
+span sha256:5d3a3685d5c9ebd30bfb61f448b8541ed3b558e181a4780632a0058a628a81bd 945
+module kbody k1.body sha256:d6e2b21df981997cf291d9cea0260b92abc37509363f6e1a40d6826ff4ac5ad5 168 mode=k1
 link kernel   # a kernel port defn: the bake places its body in its port module (kernel-assemble)
 link export "prog:vs.core/rt-arr-zeros"
 layout kernel
